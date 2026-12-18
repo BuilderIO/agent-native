@@ -50,7 +50,12 @@ import {
   type InteractCaptureMode,
 } from "../shared/interact-capture.js";
 import { itemAt } from "../shared/item-at.js";
-import { diffFrameAgainstCapture } from "../shared/pending-changes.js";
+import {
+  changeLanded,
+  changeKey,
+  diffFrameAgainstCapture,
+  type PendingChange,
+} from "../shared/pending-changes.js";
 import { annotateScreenHtmlForPersist } from "../shared/screen-annotation.js";
 import createFile from "./create-file.js";
 import deleteFile from "./delete-file.js";
@@ -71,8 +76,8 @@ type CaptureErrorCode =
   | "capture_file_storage_unavailable"
   | "capture_resource_type_refused"
   | "capture_frame_not_found"
-  | "capture_frame_has_edits"
-  | "capture_refresh_not_saved";
+  | "capture_refresh_not_saved"
+  | "capture_build_change_unreadable";
 
 const errors: ActionErrors<CaptureErrorCode> = defineActionErrors(
   "capture_needs_live_page",
@@ -88,8 +93,8 @@ const errors: ActionErrors<CaptureErrorCode> = defineActionErrors(
   "capture_file_storage_unavailable",
   "capture_resource_type_refused",
   "capture_frame_not_found",
-  "capture_frame_has_edits",
   "capture_refresh_not_saved",
+  "capture_build_change_unreadable",
 );
 
 const DEFAULT_CAPTURE_WIDTH = 1440;
@@ -201,41 +206,54 @@ async function prepareAppFrame(
   };
 }
 
-const builtChangeSchema = z.object({
-  nodeId: z.string(),
-  property: z.string(),
-  after: z.string(),
-});
+const sentChangeSchema = z
+  .object({
+    nodeId: z.string(),
+    property: z.string(),
+    before: z.string(),
+    after: z.string(),
+    anchor: z.object({
+      file: z.string(),
+      line: z.number(),
+      column: z.number(),
+    }),
+  })
+  .passthrough();
 
-const changeKey = (change: z.infer<typeof builtChangeSchema>) =>
-  `${change.nodeId}|${change.property}|${change.after}`;
-
-async function sentChangeKeys(
+async function sentChanges(
   designId: string,
   frameId: string,
-  batchId: string | undefined,
-): Promise<Set<string>> {
-  if (!batchId) return new Set();
+): Promise<Array<{ batchId: string | null; change: PendingChange }>> {
   const rows = await getDb()
-    .select({ change: schema.designFusionEdits.change })
+    .select({
+      batchId: schema.designFusionEdits.batchId,
+      change: schema.designFusionEdits.change,
+    })
     .from(schema.designFusionEdits)
     .where(
       and(
         eq(schema.designFusionEdits.designId, designId),
-        eq(schema.designFusionEdits.batchId, batchId),
         eq(schema.designFusionEdits.frameId, frameId),
         eq(schema.designFusionEdits.status, "sent"),
       ),
     )
     .limit(MAX_BUILD_CHANGES);
-  return new Set(
-    rows.flatMap((row) => {
-      const change = builtChangeSchema.safeParse(
-        JSON.parse(row.change ?? "null"),
+  return rows.map((row) => {
+    const change: unknown = JSON.parse(row.change ?? "null");
+    if (!sentChangeSchema.safeParse(change).success) {
+      errors.fail(
+        "A sent build change could not be read back.",
+        "capture_build_change_unreadable",
+        { statusCode: 500 },
       );
-      return change.success ? [changeKey(change.data)] : [];
-    }),
-  );
+    }
+    return { batchId: row.batchId, change: change as PendingChange };
+  });
+}
+
+interface RefreshedFrame {
+  frame: { id: string; filename: string; content: string };
+  unbuilt: PendingChange[];
 }
 
 async function frameToRefresh(
@@ -243,7 +261,8 @@ async function frameToRefresh(
   frameId: string,
   appFrame: unknown,
   buildBatchId: string | undefined,
-): Promise<{ id: string; filename: string; content: string }> {
+  discardEdits: boolean,
+): Promise<RefreshedFrame> {
   if (!appFrame) {
     errors.fail(
       "Refresh needs a capture from the running app.",
@@ -260,19 +279,31 @@ async function frameToRefresh(
       { statusCode: 404 },
     );
   }
-  const built = await sentChangeKeys(designId, frameId, buildBatchId);
-  const unbuilt = diffFrameAgainstCapture(
+  if (discardEdits) return { frame, unbuilt: [] };
+  const { elements } = capture.capture;
+  const sent = await sentChanges(designId, frameId);
+  const sentKeys = new Set(sent.map(({ change }) => changeKey(change)));
+  const edits = diffFrameAgainstCapture(
     { id: frameId, html: frame.content },
-    { html: capture.html, elements: capture.capture.elements },
-  ).filter((change) => !built.has(changeKey(change)));
-  if (unbuilt.length > 0) {
-    errors.fail(
-      "This frame has edits that aren't in the code yet. Build or undo them before refreshing it.",
-      "capture_frame_has_edits",
-      { statusCode: 409 },
-    );
-  }
-  return frame;
+    { html: capture.html, elements },
+  ).filter((change) => !sentKeys.has(changeKey(change)));
+  const editKeys = new Set(edits.map(changeKey));
+  const undos = sent
+    .filter(
+      ({ batchId, change }) =>
+        batchId === buildBatchId &&
+        change.property !== "add" &&
+        change.property !== "remove",
+    )
+    .map(({ change }) => change)
+    .map((change) => ({
+      ...change,
+      before: change.after,
+      after: change.before,
+    }))
+    .filter((undo) => changeLanded(undo, frame.content, elements))
+    .filter((undo) => !editKeys.has(changeKey(undo)));
+  return { frame, unbuilt: [...edits, ...undos] };
 }
 
 async function readFrameFile(
@@ -358,7 +389,7 @@ export default defineAction({
       .min(1)
       .optional()
       .describe(
-        "Refresh after a Build: the batch whose changes this frame is waiting on. Skips the pending-edits refusal for that frame, then marks each change landed or missed and re-applies the missed ones.",
+        "Refresh after a Build: the batch whose changes this frame is waiting on. Marks each change landed or missed and re-applies the missed ones.",
       ),
     refreshFrameId: z
       .string()
@@ -366,6 +397,12 @@ export default defineAction({
       .optional()
       .describe(
         "Refresh: replace this captured app frame with the new capture instead of adding a screen. Needs app. The frame keeps its place, and its previous capture stays in its history.",
+      ),
+    discardEdits: z
+      .boolean()
+      .optional()
+      .describe(
+        "Refresh: drop the frame's unbuilt edits, and the edits of the Build being settled that missed, and show the new capture as is. Without it, those edits are re-applied and any that cannot be placed come back in build.unplaced.",
       ),
     size: z
       .object({ width: dimension, height: dimension })
@@ -386,7 +423,19 @@ export default defineAction({
     message: z.string(),
     appCapture: z.object({ firstCapture: z.boolean() }).optional(),
     build: z
-      .object({ landed: z.number(), missed: z.number(), reapplied: z.number() })
+      .object({
+        landed: z.number(),
+        missed: z.number(),
+        reapplied: z.number(),
+        unplaced: z.array(
+          z.object({
+            nodeId: z.string(),
+            property: z.string(),
+            before: z.string(),
+            after: z.string(),
+          }),
+        ),
+      })
       .optional(),
     _receipt: z.object({
       changed: z.boolean(),
@@ -407,6 +456,7 @@ export default defineAction({
       app,
       refreshFrameId,
       buildBatchId,
+      discardEdits,
     },
     context,
   ) => {
@@ -417,6 +467,13 @@ export default defineAction({
     const studio =
       (app ?? refreshFrameId ?? buildBatchId) !== undefined &&
       (await isAnStudioEnabled(designId));
+    if (studio && discardEdits && !refreshFrameId) {
+      errors.fail(
+        "discardEdits only goes with a refresh.",
+        "capture_app_invalid",
+        { statusCode: 400 },
+      );
+    }
     if (studio && buildBatchId && !refreshFrameId) {
       errors.fail(
         "A Build's batch id only goes with the frame being refreshed.",
@@ -558,14 +615,20 @@ export default defineAction({
 
     const refreshed =
       studio && refreshFrameId
-        ? await frameToRefresh(designId, refreshFrameId, appFrame, buildBatchId)
+        ? await frameToRefresh(
+            designId,
+            refreshFrameId,
+            appFrame,
+            buildBatchId,
+            discardEdits === true,
+          )
         : null;
     if (refreshed && appFrame) {
       await updateFile.run(
-        { id: refreshed.id, content: appFrame.html },
+        { id: refreshed.frame.id, content: appFrame.html },
         context,
       );
-      const written = await readFrameFile(designId, refreshed.id);
+      const written = await readFrameFile(designId, refreshed.frame.id);
       if (
         written?.content !== annotateScreenHtmlForPersist(appFrame.html, "html")
       ) {
@@ -578,8 +641,8 @@ export default defineAction({
     }
     const created = refreshed
       ? {
-          ...refreshed,
-          urlPath: `/design/${encodeURIComponent(designId)}?editorView=overview&screen=${encodeURIComponent(refreshed.id)}`,
+          ...refreshed.frame,
+          urlPath: `/design/${encodeURIComponent(designId)}?editorView=overview&screen=${encodeURIComponent(refreshed.frame.id)}`,
         }
       : await createFile.run(
           {
@@ -604,11 +667,12 @@ export default defineAction({
           html: annotateScreenHtmlForPersist(appFrame.html, "html"),
           designId,
           frameId: created.id,
+          sourceScreenId: sourceFileId,
         });
       } catch (error) {
         if (refreshed) {
           await updateFile.run(
-            { id: refreshed.id, content: refreshed.content },
+            { id: refreshed.frame.id, content: refreshed.frame.content },
             context,
           );
         } else {
@@ -700,8 +764,14 @@ export default defineAction({
     });
 
     const settled =
-      refreshed && buildBatchId
-        ? await settleBuildBatch(designId, buildBatchId, refreshed.id, context)
+      refreshed && (buildBatchId || refreshed.unbuilt.length > 0)
+        ? await settleBuildBatch(
+            designId,
+            buildBatchId,
+            refreshed.frame.id,
+            context,
+            { reapply: refreshed.unbuilt, keepMissed: discardEdits !== true },
+          )
         : null;
 
     const { placement } = placed;
@@ -723,7 +793,21 @@ export default defineAction({
       ...(savedCapture
         ? { appCapture: { firstCapture: firstAppCapture } }
         : {}),
-      ...(settled ? { build: settled } : {}),
+      ...(settled
+        ? {
+            build: {
+              ...settled,
+              unplaced: settled.unplaced.map(
+                ({ nodeId, property, before, after }) => ({
+                  nodeId,
+                  property,
+                  before,
+                  after,
+                }),
+              ),
+            },
+          }
+        : {}),
       _receipt: designOutputWriteReceipt(designId, 1),
     };
   },

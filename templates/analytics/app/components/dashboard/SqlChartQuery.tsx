@@ -2,6 +2,11 @@ import { useDemoModeStatus } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { DashboardPanelDescription } from "@agent-native/toolkit/app/dashboard-charts/DashboardPanelDescription";
 import {
+  ExtendedChartRenderer,
+  HorizontalBarRenderer,
+  SkippedRowsNote,
+} from "@agent-native/toolkit/app/dashboard-charts/extended-chart-renderers";
+import {
   DEFAULT_COLORS,
   TABLE_PLACEHOLDER_MIN_HEIGHT_CLASS,
   TABLE_SKELETON_ROWS,
@@ -30,14 +35,16 @@ import {
   ExtensionSlot,
 } from "@agent-native/toolkit/app/extensions";
 import {
+  isStackedConfig,
   limitChartRows,
   planPanelRender,
   resolveSeriesColors,
 } from "@agent-native/toolkit/dashboard/panel-render-contract";
-import type {
-  SqlPanel,
-  ChartType,
-  TableColumnConfig,
+import {
+  isExtendedChartType,
+  type SqlPanel,
+  type ChartType,
+  type TableColumnConfig,
 } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import { IconRefresh } from "@tabler/icons-react";
 import {
@@ -56,6 +63,7 @@ import { useSqlQuery, type SqlQueryResult } from "@/lib/sql-query";
 import { serializePanelSql } from "@/pages/adhoc/sql-dashboard/panel-sql";
 
 import { ANALYTICS_CHART_HOST } from "./analytics-chart-host";
+import { buildChartCsv, downloadCsvFile } from "./chart-csv";
 import { DashboardPanelSkeleton } from "./DashboardPanelSkeleton";
 import {
   extensionPanelHeightKey,
@@ -443,6 +451,44 @@ function SqlChartContent({
     reportedStatus,
   ]);
 
+  // A table exports its own rows, as shown; every other chart exports the
+  // query's rows. Rows kept from the previous filters belong to no current
+  // scope, so they export nothing.
+  const exportsChartRows =
+    !isSection &&
+    !isExtension &&
+    panel.chartType !== "table" &&
+    !showsSkeleton &&
+    !error &&
+    !isShowingPreviousFilters &&
+    rawRows.length > 0;
+  const exportIncomplete =
+    result?.truncated === true || result?.partial === true;
+  const incompleteNote = t("sqlDashboard.chartCsvIncomplete");
+  useEffect(() => {
+    if (!onExportCsvChange || panel.chartType === "table") return;
+    if (!exportsChartRows) {
+      onExportCsvChange(null);
+      return;
+    }
+    onExportCsvChange(() => {
+      const date = new Date().toISOString().slice(0, 10);
+      downloadCsvFile(
+        `${panel.id}-${date}.csv`,
+        buildChartCsv(rawRows, exportIncomplete ? incompleteNote : undefined),
+      );
+    });
+    return () => onExportCsvChange(null);
+  }, [
+    onExportCsvChange,
+    panel.chartType,
+    panel.id,
+    exportsChartRows,
+    rawRows,
+    exportIncomplete,
+    incompleteNote,
+  ]);
+
   if (isSection) {
     return (
       <div className="px-1 py-2">
@@ -660,11 +706,18 @@ function SqlChartContent({
     // "No data".
     return plan.rows.length === 0
       ? withNotice(noData)
-      : withConfigWarning(noData);
+      : withConfigWarning(
+          <>
+            {noData}
+            <SkippedRowsNote skipped={plan.extended?.skipped ?? []} />
+          </>,
+        );
   }
 
   if (chartType === "metric") {
-    return withConfigWarning(<MetricRenderer rows={rows} panel={panel} />);
+    return withConfigWarning(
+      <MetricRenderer rows={rows} panel={panel} onDatumClick={onDatumClick} />,
+    );
   }
 
   if (chartType === "table") {
@@ -710,6 +763,41 @@ function SqlChartContent({
     );
   }
 
+  if (isExtendedChartType(chartType)) {
+    return withConfigWarning(
+      withPointLimit(
+        <ExtendedChartRenderer
+          chartType={chartType}
+          rows={chartRows}
+          xKey={xKey}
+          yKeys={yKeys}
+          extended={plan.extended}
+          colors={colors}
+          seriesColors={seriesColors}
+          panel={panel}
+          onDatumClick={onDatumClick}
+        />,
+      ),
+    );
+  }
+
+  if (chartType === "bar" && panel.config?.orientation === "horizontal") {
+    return withConfigWarning(
+      withPointLimit(
+        <HorizontalBarRenderer
+          rows={chartRows}
+          xKey={xKey}
+          yKeys={yKeys}
+          colors={seriesColors}
+          yFormatter={yFormatter}
+          stacked={isStackedConfig(panel.config, chartType)}
+          panel={panel}
+          onDatumClick={onDatumClick}
+        />,
+      ),
+    );
+  }
+
   if (chartType === "bar") {
     return withConfigWarning(
       withPointLimit(
@@ -719,7 +807,7 @@ function SqlChartContent({
           yKeys={yKeys}
           colors={seriesColors}
           yFormatter={yFormatter}
-          stacked={panel.config?.stacked === true}
+          stacked={isStackedConfig(panel.config, chartType)}
           panel={panel}
           onDatumClick={onDatumClick}
         />,
@@ -785,7 +873,7 @@ function SqlChartContent({
         colors={seriesColors}
         yFormatter={yFormatter}
         chartType={chartType}
-        stacked={panel.config?.stacked === true}
+        stacked={isStackedConfig(panel.config, chartType)}
         panel={panel}
         onDatumClick={onDatumClick}
       />,

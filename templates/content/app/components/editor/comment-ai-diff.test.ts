@@ -196,6 +196,23 @@ describe("wordDiff", () => {
       { kind: "same", text: "\nWorld" },
     ]);
   });
+
+  it("diffs code by names and keeps each change of a rename apart", () => {
+    const before =
+      "const [expense] = load();\nlog(expense.total);\nreturn expense";
+    const after = before.replace(/\bexpense\b/g, "receipt");
+    expect(wordDiff(before, after, { code: true })).toEqual([
+      { kind: "same", text: "const [" },
+      { kind: "removed", text: "expense" },
+      { kind: "added", text: "receipt" },
+      { kind: "same", text: "] = load();\nlog(" },
+      { kind: "removed", text: "expense" },
+      { kind: "added", text: "receipt" },
+      { kind: "same", text: ".total);\nreturn " },
+      { kind: "removed", text: "expense" },
+      { kind: "added", text: "receipt" },
+    ]);
+  });
 });
 
 describe("trimDiffContext", () => {

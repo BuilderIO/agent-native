@@ -25,9 +25,15 @@ describe("docs image loading", () => {
         const eagerHeroArtwork = image.includes(
           'className="as-generated-primary"',
         );
+        // oracle-change: Store screenshots are eager only in hero slots, checked in the rendered page tests.
+        const storeScreenshot =
+          file === path.join(appDir, "components/store-site/store-tiles.tsx") &&
+          image.includes('loading={hero ? "eager" : "lazy"}');
         if (
           (eagerHeroArtwork && image.includes('loading="lazy"')) ||
-          (!eagerHeroArtwork && !image.includes('loading="lazy"')) ||
+          (!eagerHeroArtwork &&
+            !storeScreenshot &&
+            !image.includes('loading="lazy"')) ||
           !image.includes('decoding="async"')
         ) {
           violations.push(

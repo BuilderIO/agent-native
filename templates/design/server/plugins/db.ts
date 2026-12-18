@@ -840,6 +840,11 @@ CREATE INDEX IF NOT EXISTS design_motion_bridge_receipt_challenges_chain_idx
     );
     CREATE INDEX IF NOT EXISTS an_studio_apps_owner_idx ON an_studio_apps (owner_email)`,
   },
+  {
+    version: 66,
+    name: "design-frame-capture-source-screen",
+    sql: `ALTER TABLE design_frame_captures ADD COLUMN IF NOT EXISTS source_screen_id TEXT`,
+  },
 ];
 
 export const designVisualEditPendingBigintRevisionMigration =

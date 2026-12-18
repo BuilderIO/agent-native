@@ -3,6 +3,39 @@
 All notable user-facing changes to Clips are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-15
+
+### Added
+
+- You can add one or more recordings to a space from your library without moving them out of their folders.
+
+### Improved
+
+- Search in Clips finds recordings and meetings by meaning as well as words, so a question finds the call where it was discussed even in other words, anywhere in an hour-long transcript. The best matches come first, with your own and recently watched recordings ahead of equally good ones, and every word of a search can match anywhere in a transcript instead of only side by side. A match by meaning says so and opens the recording at its start.
+
+### Fixed
+
+- Trash only shows recordings you own
+
+## 2026-12-14
+
+### Fixed
+
+- In Trash, a clip's menu now says Restore and Delete forever instead of Archive and Move to trash.
+
+## 2026-12-11
+
+### Fixed
+
+- A clip opened from a share link stays on screen after a brief server error, and retrying a comment no longer posts it twice.
+- Recording saved notifications fit their text and Copy link button again.
+
+## 2026-12-10
+
+### Fixed
+
+- The meeting pill in Clips desktop stays where you drag it and stays closed when you collapse it, and its chat answers questions instead of always saying it couldn't confirm AI is ready.
+
 ## 2026-12-08
 
 ### Improved
@@ -188,6 +221,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Dictation falls back to the default microphone when the saved microphone is unplugged
 - Recording thumbnails show hours for longer clips.
 
 ## 2026-11-04
@@ -1265,55 +1299,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - Activity is now the default recording tab, and Clips only shows AI setup after confirming no provider is connected.
 - Clip buffering now shows buffering copy after playback starts.
 - Fresh recordings now open with the complete video
-
-## 2026-08-04
-
-### Improved
-
-- Cleaner Library controls with a simpler New recording button and icon-only sort control
-- Recording buttons are now text-only for a cleaner Clips interface.
-- Upload and Loom imports now live under one Import menu
-
-### Fixed
-
-- Save settings now matches the other Clips settings buttons.
-- Signing out now takes effect immediately after verifying a new account.
-
-## 2026-08-03
-
-### Added
-
-- Get a monthly recap email showing how many people and AI agents watched your Clips.
-- Get an email the first time an AI agent reads one of your Clips.
-
-### Improved
-
-- Clip cleanup, titles, and meeting summaries now use Luna by default when Builder is connected.
-- Restart during a recording now immediately starts a fresh take instead of cancelling.
-
-### Fixed
-
-- The desktop app now opens directly beneath its tray icon on first launch.
-
-## 2026-08-01
-
-### Fixed
-
-- Email notifications for comments and reactions now actually send, and General settings is one Preferences card instead of five
-- Recordings stored in private S3-compatible buckets finalize and play correctly.
-
-## 2026-07-31
-
-### Added
-
-- Editor timeline now shows video frames behind the waveform, generated server-side as a single sprite image
-- Email notifications now go out when someone comments on or reacts to your recording, following your Settings preference.
-- You can now set a default visibility for new recordings in Settings, so clips no longer default to public unless you choose that.
-
-### Improved
-
-- Agent views now show the agent's name from the link it was given, and unidentified agents are labeled Unknown agent with their user-agent on hover.
-- Clip cards and the watch/share page header now show agent views next to human views without opening view details.
-- The Agent-Native logo stays visible when the sidebar is collapsed and toggles the sidebar when clicked.
 
 For the full list of updates, see the [changelog folder](./changelog/).

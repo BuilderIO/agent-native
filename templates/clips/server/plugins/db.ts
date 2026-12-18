@@ -8,10 +8,20 @@ import {
   type MigrationRunResult,
 } from "@agent-native/core/db";
 import { registerEvent } from "@agent-native/core/event-bus";
+import {
+  searchIndexMigration,
+  semanticSearchMigration,
+  semanticVectorStoreMigration,
+} from "@agent-native/core/search";
 import { z } from "zod";
 
 import "../db/index.js";
 import * as schema from "../db/schema.js";
+import {
+  meetingSearchIndex,
+  recordingSearchIndex,
+  transcriptSearchIndex,
+} from "../db/search.js";
 import {
   captureMarkersMigration,
   captureSessionPendingOutcomeMigration,
@@ -238,7 +248,7 @@ const captureMarkersMigrationEntry = {
 }; // raw-sql-ok: fixed additive DDL with no runtime interpolation; db.spec.ts and motion-capture.test.ts apply it on PGlite.
 
 const multipartStagingMigrationEntry = {
-  version: 114,
+  version: 121,
   name: "multipart-staging-parts",
   sql: multipartStagingMigration,
 }; // raw-sql-ok: fixed additive DDL with no runtime interpolation; s3-upload-provider.test.ts applies it on PGlite.
@@ -1520,6 +1530,34 @@ export const migrations = runMigrations(
     captureTablesMigrationEntry,
     captureSessionPendingOutcomeEntry,
     captureMarkersMigrationEntry,
+    searchIndexMigration(recordingSearchIndex, {
+      version: 114,
+      name: "search-index-recordings",
+    }),
+    searchIndexMigration(transcriptSearchIndex, {
+      version: 115,
+      name: "search-index-recording-transcripts",
+    }),
+    searchIndexMigration(meetingSearchIndex, {
+      version: 116,
+      name: "search-index-meetings",
+    }),
+    semanticSearchMigration(recordingSearchIndex, {
+      version: 117,
+      name: "search-embeddings-recordings",
+    }),
+    semanticSearchMigration(transcriptSearchIndex, {
+      version: 118,
+      name: "search-embeddings-recording-transcripts",
+    }),
+    semanticSearchMigration(meetingSearchIndex, {
+      version: 119,
+      name: "search-embeddings-meetings",
+    }),
+    semanticVectorStoreMigration({
+      version: 120,
+      name: "search-vectors-1024",
+    }),
     multipartStagingMigrationEntry,
   ]),
   { table: "clips_migrations" },

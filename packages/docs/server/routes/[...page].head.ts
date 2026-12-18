@@ -65,6 +65,7 @@ export default async function docsHeadHandler(event: H3Event) {
   const isLegacyRecovery = isLegacyChunkRecoveryRequest(requestUrl);
   appendVary(headers, ["Accept", "Accept-Encoding"]);
   applyDocsSsrCacheKeyHeaders(headers, {
+    pathname: requestUrl.pathname,
     varyByQuery: isCloudGettingStartedPath(requestUrl),
     varyByLegacyRecovery: isLegacyRecovery,
   });

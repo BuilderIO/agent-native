@@ -14,6 +14,7 @@ import {
   isContextOverflowMessage,
   isProviderTokenRateLimitMessage,
   isRejectedRequestErrorCode,
+  isStudioLimitMessage,
   PROVIDER_TRANSIENT_REJECTION_ERROR_CODE,
 } from "../agent/engine/error-detail.js";
 import {
@@ -159,7 +160,9 @@ export interface NormalizedChatError {
 }
 
 function isServerChosenVisitorMessage(text: string): boolean {
-  return text === GATEWAY_UNAVAILABLE_VISITOR_MESSAGE;
+  return (
+    text === GATEWAY_UNAVAILABLE_VISITOR_MESSAGE || isStudioLimitMessage(text)
+  );
 }
 
 type ErrorTranslate = (
@@ -546,6 +549,10 @@ export function normalizeChatError(
       message: PROVIDER_TRANSIENT_REJECTION_MESSAGE,
       details: text,
     };
+  }
+
+  if (code === "an_studio_limit_reached") {
+    return { message: text };
   }
 
   if (

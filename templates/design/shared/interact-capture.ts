@@ -209,12 +209,14 @@ export function parseInteractCaptureApp(
       variant?: unknown;
       tokens?: unknown;
       dataBound?: unknown;
+      text?: unknown;
     };
     const tokens = parseTokens(marks.tokens);
     elements[nodeId] = {
       anchor: { file: anchor.file, line: anchor.line, column: anchor.column },
       ...(boundedString(marks.variant, 64) ? { variant: marks.variant } : {}),
       ...(tokens ? { tokens } : {}),
+      ...(boundedString(marks.text, 80) ? { text: marks.text } : {}),
       ...(Array.isArray(marks.dataBound) && marks.dataBound.includes("text")
         ? { dataBound: ["text"] }
         : {}),

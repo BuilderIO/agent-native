@@ -21,6 +21,7 @@ const workspaceOnlyPackageAllowlist = new Set([
   "@agent-native/code-agents-ui",
   "@agent-native/embedding",
   "@agent-native/migrate",
+  "@agent-native/mods",
   "@agent-native/shared-app-config",
 ]);
 

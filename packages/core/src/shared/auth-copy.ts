@@ -43,6 +43,8 @@ export interface NativeAuthCopy {
   emailPlaceholder: string;
   builderSignupDisclosure: string;
   builderSignupNewAccountDisclosure: string;
+  /** Joins the app's terms to Builder's in one sentence; English only. */
+  builderSignupCombinedPrefix?: string;
   legalPrefix: string;
   legalTerms: string;
   legalConnector: string;
@@ -93,7 +95,7 @@ const TWO_FACTOR_COPY = {
 export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   "en-US": {
     ...TWO_FACTOR_COPY,
-    googleButton: "Sign in with Google",
+    googleButton: "Continue with Google",
     chatgptButton: "Continue with ChatGPT",
     ssoButton: "Continue with SSO",
     ssoEmailPlaceholder: "Work email",
@@ -113,6 +115,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
       "You also create a Builder.io account and agree to Builder’s",
     builderSignupNewAccountDisclosure:
       "If you’re new, you also create a Builder.io account and agree to Builder’s",
+    builderSignupCombinedPrefix: "and Builder.io’s",
     legalPrefix: "By signing up, you accept our",
     legalTerms: "Terms",
     legalConnector: "and",
@@ -145,7 +148,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   },
   "zh-CN": {
     ...TWO_FACTOR_COPY,
-    googleButton: "使用 Google 登录",
+    googleButton: "使用 Google 继续",
     chatgptButton: "使用 ChatGPT 继续",
     ssoButton: "使用 SSO 继续",
     ssoEmailPlaceholder: "工作邮箱",
@@ -194,7 +197,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   },
   "zh-TW": {
     ...TWO_FACTOR_COPY,
-    googleButton: "使用 Google 登入",
+    googleButton: "使用 Google 繼續",
     chatgptButton: "使用 ChatGPT 繼續",
     ssoButton: "使用 SSO 繼續",
     ssoEmailPlaceholder: "工作電子郵件",
@@ -243,7 +246,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   },
   "es-ES": {
     ...TWO_FACTOR_COPY,
-    googleButton: "Iniciar sesión con Google",
+    googleButton: "Continuar con Google",
     chatgptButton: "Continuar con ChatGPT",
     ssoButton: "Continuar con SSO",
     ssoEmailPlaceholder: "Correo de trabajo",
@@ -295,7 +298,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   },
   "fr-FR": {
     ...TWO_FACTOR_COPY,
-    googleButton: "Se connecter avec Google",
+    googleButton: "Continuer avec Google",
     chatgptButton: "Continuer avec ChatGPT",
     ssoButton: "Continuer avec SSO",
     ssoEmailPlaceholder: "E-mail professionnel",
@@ -346,7 +349,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   },
   "de-DE": {
     ...TWO_FACTOR_COPY,
-    googleButton: "Mit Google anmelden",
+    googleButton: "Mit Google fortfahren",
     chatgptButton: "Mit ChatGPT fortfahren",
     ssoButton: "Mit SSO fortfahren",
     ssoEmailPlaceholder: "Arbeits-E-Mail",
@@ -398,7 +401,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   },
   "ja-JP": {
     ...TWO_FACTOR_COPY,
-    googleButton: "Google でサインイン",
+    googleButton: "Google で続行",
     chatgptButton: "ChatGPT で続行",
     ssoButton: "SSO で続行",
     ssoEmailPlaceholder: "仕事用メールアドレス",
@@ -452,7 +455,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   },
   "ko-KR": {
     ...TWO_FACTOR_COPY,
-    googleButton: "Google로 로그인",
+    googleButton: "Google로 계속",
     chatgptButton: "ChatGPT로 계속",
     ssoButton: "SSO로 계속",
     ssoEmailPlaceholder: "회사 이메일",
@@ -503,7 +506,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   },
   "pt-BR": {
     ...TWO_FACTOR_COPY,
-    googleButton: "Entrar com Google",
+    googleButton: "Continuar com Google",
     chatgptButton: "Continuar com ChatGPT",
     ssoButton: "Continuar com SSO",
     ssoEmailPlaceholder: "E-mail de trabalho",
@@ -554,7 +557,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   },
   "hi-IN": {
     ...TWO_FACTOR_COPY,
-    googleButton: "Google से साइन इन करें",
+    googleButton: "Google के साथ जारी रखें",
     chatgptButton: "ChatGPT के साथ जारी रखें",
     ssoButton: "SSO के साथ जारी रखें",
     ssoEmailPlaceholder: "कार्य ईमेल",
@@ -605,7 +608,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   },
   "ar-SA": {
     ...TWO_FACTOR_COPY,
-    googleButton: "تسجيل الدخول باستخدام Google",
+    googleButton: "المتابعة باستخدام Google",
     chatgptButton: "المتابعة باستخدام ChatGPT",
     ssoButton: "المتابعة باستخدام SSO",
     ssoEmailPlaceholder: "البريد الإلكتروني للعمل",

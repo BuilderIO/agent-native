@@ -1,0 +1,44 @@
+---
+title: "Cloner et lancer des applications"
+description: "La compétence install-app configure un checkout Git pour votre propre version d'une application. Sur macOS, vous pouvez lui donner un lanceur séparé dans le Dock."
+---
+
+# Cloner et lancer des applications
+
+La compétence `install-app` donne à votre agent de codage un moyen de configurer une application que vous pouvez modifier. Après avoir [configuré la CLI](/docs/mod-cli/#setup), vous pouvez aussi exécuter chaque étape vous-même.
+
+## Choisir une source {#source}
+
+Un ID de catalogue sélectionne une révision épinglée. Une coordonnée GitHub accepte une branche, une étiquette ou un commit optionnels. Ces exemples sont des alternatives. Les deux utilisent le nom de dossier `excalidraw`.
+
+```bash
+npx an-mod install excalidraw --no-setup
+```
+
+```bash
+npx an-mod install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84 --dir ~/Projects/apps
+```
+
+Le checkout par défaut est `~/.agent-native/apps/excalidraw`. La CLI refuse d'écraser un dossier existant. Avec un dossier parent personnalisé, répétez `--dir ~/Projects/apps` dans les commandes suivantes ou définissez `AGENT_NATIVE_APPS_DIR`. Pour un checkout que vous avez déjà, sautez l'installation et [passez son chemin](/docs/mod-cli-stack/#target) à `--repo`.
+
+## Vérifier la commande de lancement {#launch}
+
+Le résultat inclut la racine du checkout, le commit, la commande de configuration et la commande de lancement. Vérifiez d'abord le README et les scripts du projet. Seul Excalidraw du catalogue bénéficie d'une configuration automatique des dépendances. Si vous avez utilisé `--no-setup`, exécutez la configuration indiquée dans le checkout avant de l'ouvrir.
+
+```bash
+npx an-mod open excalidraw
+```
+
+La CLI cherche un script de paquet nommé `start`, `dev` ou `serve`, dans cet ordre. Les projets sans script ont besoin de leurs propres instructions de lancement. Un ID de processus confirme le démarrage. Ouvrez un dessin et faites une modification pour vérifier que l'application fonctionne.
+
+## Conserver un lanceur dans le Dock {#dock}
+
+Sur macOS, `npx an-mod install excalidraw --dock` crée le checkout et le lanceur ensemble. Si l'application est déjà enregistrée, ajoutez seulement le lanceur.
+
+```bash
+npx an-mod shortcut add excalidraw
+```
+
+Ouvrez `~/Applications` dans le Finder et glissez **Excalidraw Custom.app** vers le Dock. Chaque lanceur suit le modèle de nommage `<App> Custom.app`. La CLI ne touche pas aux préférences du Dock.
+
+Le lanceur ouvre le dernier résultat local de mod dans un worktree détaché. Sans résultat de mod, il ouvre le checkout enregistré. Pour retirer le lanceur, glissez son icône hors du Dock et exécutez `npx an-mod shortcut remove excalidraw`. Votre checkout reste en place.

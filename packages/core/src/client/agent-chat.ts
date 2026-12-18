@@ -594,9 +594,7 @@ export function filterAgentChatContextItems(
   return items.filter(
     (item) =>
       (!item.targetThreadId || item.targetThreadId === threadId?.trim()) &&
-      (!namespace ||
-        !item.contextNamespace ||
-        item.contextNamespace.trim() === namespace),
+      (!item.contextNamespace || item.contextNamespace.trim() === namespace),
   );
 }
 

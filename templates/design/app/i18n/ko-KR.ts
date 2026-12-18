@@ -135,11 +135,10 @@ export default {
     loadError: "체크리스트를 불러오지 못했습니다",
     retry: "다시 시도",
     steps: {
-      createDesign: "첫 디자인 만들기",
-      useRealData: "실제 데이터 사용",
+      buildApp: "첫 앱 만들기",
+      makeEdits: "첫 편집 하기",
       shareFeedback: "피드백을 위해 공유",
       inviteTeammate: "팀원 초대",
-      saveTemplate: "디자인을 템플릿으로 저장",
     },
   },
   settings: {
@@ -1079,10 +1078,23 @@ export default {
     },
   },
   anStudioLimit: {
-    daily: "오늘의 크레딧을 모두 사용했습니다. {{time}}에 초기화됩니다.",
-    monthly:
-      "워크스페이스의 이번 달 크레딧을 모두 사용했습니다. {{time}}에 초기화됩니다.",
-    apps: "앱 {{count}}개 한도에 도달했습니다. 새로 만들려면 하나를 삭제하세요.",
+    daily: "{{time}}까지 크레딧이 없습니다",
+    monthly: "워크스페이스의 크레딧이 {{time}}까지 없습니다",
+    apps: "앱 {{count}}개 한도에 도달했습니다",
+    creditsBody:
+      "에이전트가 앱을 만들거나 업데이트하려면 크레딧이 필요합니다. 디자인은 계속 직접 편집할 수 있습니다. 프롬프트는 입력란에 그대로 있습니다.",
+    creditsBodyJoined:
+      "에이전트가 앱을 만들거나 업데이트하려면 크레딧이 필요합니다. 디자인은 계속 직접 편집할 수 있습니다. 프롬프트는 입력란에 그대로 있습니다. 이전에 신청하신 대기자 명단 요청이 접수되어 있습니다.",
+    appsBody:
+      "더 이상 필요 없는 앱을 삭제해 공간을 만들거나, 앱 추가 대기자 명단에 등록하세요. 프롬프트는 입력란에 그대로 있습니다.",
+    appsBodyJoined:
+      "더 이상 필요 없는 앱을 삭제해 공간을 만드세요. 프롬프트는 입력란에 그대로 있습니다. 이전에 신청하신 대기자 명단 요청이 접수되어 있습니다.",
+    joinWaitlist: "대기자 명단 등록",
+    ok: "확인",
+    done: "완료",
+    close: "닫기",
+    joinedTitle: "대기자 명단에 등록되었습니다",
+    joinFailed: "대기자 명단에 등록하지 못했습니다. 다시 시도하세요.",
     deleteApp: "오래된 앱 삭제",
   },
   appRuns: {
@@ -1374,24 +1386,11 @@ export default {
       },
       unreadable: "캡처하려고 페이지를 읽지 못했습니다.",
       failed: "캔버스에 캡처하지 못했습니다.",
-      refreshed: "앱에서 {{name}}을(를) 새로 고침했습니다",
-      refreshedBuild:
-        "{{name}}을(를) 새로 고쳤습니다: {{landed}}개 반영됨, {{missed}}개 누락됨",
-      pending: "대기 중 {{count}}개",
-      pendingHint:
-        "아직 코드에 반영되지 않은 이 프레임의 편집입니다. Build 메뉴에서 반영하세요.",
-      codeChanged: "코드 변경됨",
-      codeChangedHint:
-        "에이전트가 이 프레임의 코드를 변경했습니다. Interact에서 열거나 캔버스 사본을 새로고침하세요.",
-      statusUnknown: "상태 알 수 없음",
-      statusUnknownHint: "이 프레임의 코드가 변경되었는지 확인할 수 없습니다.",
-      origin: "캡처 위치",
+      notInPreview: "미리보기에 없음",
+      notInPreviewAtWidth: "이 너비에서는 미리보기에 없음",
       originWidth: "너비 {{width}}px",
       askAgent: "에이전트에게 묻기",
       openInInteract: "Interact에서 열기",
-      refreshFrame: "앱에서 새로고침",
-      refreshFrameWarning:
-        "이 프레임을 앱의 현재 페이지로 바꿉니다. 캔버스 사본에서 한 편집 내용은 사라질 수 있습니다.",
       deleteFrame: "프레임 삭제",
       captured: "캔버스에 캡처됨: {{name}}",
       showOnCanvas: "캔버스에 표시",
@@ -1727,35 +1726,39 @@ export default {
       binary: "바이너리 파일",
       select: "파일을 선택하세요",
     },
+    liveFrame: {
+      badge: "라이브: 실행 중인 앱",
+      building: "빌드 중",
+      locked: "라이브 앱입니다. 편집할 수 없습니다.",
+      makeCopy: "사본 만들기",
+      inspectorTitle: "라이브 · {{route}}",
+      inspectorBody:
+        "실행 중인 앱입니다. 앱이 바뀔 때마다 업데이트됩니다. 인터랙트에서 둘러볼 수 있지만 편집할 수는 없습니다.",
+      built: "{{name}}을(를) {{route}}에 빌드했습니다",
+      copyOf: "{{route}}의 사본",
+      made: "생성",
+      differs: "라이브와 다른 점",
+      frames_other: "프레임 {{count}}개",
+    },
+    buildChip: {
+      placeholder: "질문하거나 선택 항목 변경…",
+      note: "메모 추가(선택 사항)",
+      label: "{{name}} 빌드 · {{detail}}",
+      places_other: "{{count}}곳",
+      overlap: "둘 다 {{route}}을(를) 변경합니다. 에이전트가 합칩니다.",
+      stale:
+        "이 사본은 {{time}}의 {{route}}을(를) 기반으로 합니다. 그 이후 앱이 바뀌었습니다.",
+      buildOnLatest: "최신 버전에 빌드",
+      refreshFirst: "먼저 사본 새로 고침",
+      send: "보내기",
+      remove: "제거",
+    },
     build: {
-      trigger: "빌드",
-      dismiss: "변경 취소",
-      text: "텍스트",
-      loadError: "변경 사항을 불러오지 못했습니다",
-      truncated: "처음 50개 프레임만 변경 사항을 확인합니다",
-      cannotDismiss: "이 변경은 여기서 취소할 수 없습니다",
-      added: "추가됨",
-      removed: "삭제됨",
       copies: "빌드하면 사본 {{count}}개가 모두 바뀝니다",
       justThisOne: "이것만",
       justThisOneFailed: "이 설정을 변경하지 못했습니다",
-      run: "변경 사항 빌드",
-      finished: "빌드 완료",
-      result:
-        "{{landed}}개 반영됨, {{missed}}개 누락됨, {{waiting}}개 새로 고침 대기 중",
-      files: "변경된 파일: {{files}}",
-      filesUnknown: "어떤 파일이 변경되었는지 알 수 없습니다",
-      statusLanded: "반영됨",
-      statusMissed: "누락됨",
-      statusSent: "새로 고침 대기 중",
-      statusFailed: "적용되지 않음",
-      switchTitle: "빌드하지 않은 변경 사항이 있는 채로 나갈까요?",
-      switchDescription: "아직 앱 코드에 없는 변경 사항: {{count}}개.",
-      stay: "머무르기",
-      discard: "삭제",
       textFromData:
-        "이 텍스트는 데이터에서 온 것입니다. 에이전트에게 변경을 요청하세요.",
-      askAgent: "에이전트에게 요청",
+        "이 텍스트는 데이터에서 온 것입니다. Build가 해당 데이터가 정의된 곳에서 변경합니다.",
     },
     signUpToSave: "가입",
     signUpToSaveDescription:
@@ -1797,6 +1800,10 @@ export default {
       askAgent: "에이전트에게 질문",
       more: "더 많은 도구",
       options: "{{tool}} 옵션",
+    },
+    orgAutoSwitch: {
+      switched: "{{org}}(으)로 전환했습니다",
+      failed: "조직을 전환하지 못했습니다",
     },
     toolHint: {
       done: "완료",
@@ -2454,6 +2461,8 @@ export default {
     copyAgentPrompt: "에이전트 프롬프트 복사",
   },
   layersPanel: {
+    stressText: "텍스트 늘리기",
+    checkTapZones: "터치 영역 확인",
     title: "레이어",
     screens: "프레임",
     pages: "페이지",
@@ -2607,6 +2616,9 @@ export default {
     decideDescription: "판단해서 계속 진행하세요.",
   },
   promptDialog: {
+    experiment: "발상 확장",
+    experimentHint:
+      "요청 사항을 지키면서 더 과감한 레이아웃과 상호작용을 탐색합니다.",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets 이미지 선택기",
     loadingAssetsPicker: "Assets 선택기 로드 중",
@@ -3387,9 +3399,14 @@ export default {
   fusionApp: {
     banner: {
       starting: "앱을 시작하는 중…",
-      building: "앱을 빌드하는 중…",
       buildFailed: "앱을 빌드하지 못했습니다",
       retry: "다시 시도",
+    },
+    setup: {
+      title: "앱을 설정하는 중",
+      project: "프로젝트 준비 중",
+      install: "필요한 항목 설치 중",
+      start: "앱 시작 중",
     },
     menu: {
       previewOrPublish: "앱 미리 보기 또는 게시",

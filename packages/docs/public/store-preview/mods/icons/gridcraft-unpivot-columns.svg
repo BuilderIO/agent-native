@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="gc-unpivot-bg" x1="10" y1="2" x2="54" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22A85C"/>
+      <stop offset="1" stop-color="#136A38"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#gc-unpivot-bg)"/>
+  <rect x="10" y="12" width="44" height="12" rx="4" fill="#FFFFFF"/>
+  <rect x="12" y="14" width="12" height="8" rx="2" fill="#1F9D55"/>
+  <path d="M27 12v12M40 12v12" stroke="#C5E9D3" stroke-width="2.5"/>
+  <path d="M18 30v9a8 8 0 0 0 8 8h5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m27 41 6 6-6 6" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="38" y="30" width="16" height="24" rx="4" fill="#FFFFFF"/>
+  <path d="M38 38h16M38 46h16" stroke="#C5E9D3" stroke-width="2.5"/>
+  <rect x="40" y="32" width="5" height="4" rx="1" fill="#1F9D55"/>
+  <rect x="40" y="40" width="5" height="4" rx="1" fill="#1F9D55"/>
+  <rect x="40" y="48" width="5" height="4" rx="1" fill="#1F9D55"/>
+</svg>

@@ -39,6 +39,7 @@ const toolkitCatalogDir = path.join(
 );
 const toolkitPropLocalizedSources = new Set([
   "packages/toolkit/src/app/auth/AuthPage.tsx",
+  "packages/toolkit/src/app/house/mod-store-ui.tsx",
 ]);
 const pluralSuffixes = new Set(["zero", "one", "two", "few", "many", "other"]);
 const supportedLocaleSet = new Set<string>(SUPPORTED_LOCALES);

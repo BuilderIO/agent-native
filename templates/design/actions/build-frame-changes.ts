@@ -4,6 +4,10 @@ import {
   isOutsideAgentCall,
 } from "@agent-native/core/action";
 import { createFusionAgentFeed } from "@agent-native/core/server";
+import {
+  getRequestOrgId,
+  getRequestUserEmail,
+} from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq, lt } from "drizzle-orm";
 import { nanoid } from "nanoid";
@@ -44,9 +48,15 @@ export default defineAction({
     openWorldHint: true,
   },
   description:
-    "Build: send the pending changes on the design's captured frames (each frame compared with its capture) to the app's coding agent in one run, so it writes them into the draft. Returns how many changes were sent and which files changed (null when the run's files are unknown). The changes stay pending until each frame is refreshed, which marks them landed or missed.",
+    "Builds the pending canvas edits of the chosen captured frames (or all when frameIds is omitted) and asks the app's coding agent to apply them and report what it did. Returns how many changes were sent and which files changed (null when the run's files are unknown). Only copies carry edits; the live frame is the running app and has none.",
   schema: z.object({
     designId: z.string().describe("Design project ID backed by a Builder app."),
+    frameIds: z
+      .array(z.string())
+      .optional()
+      .describe(
+        "Build only these captured frames' pending changes. Omit to build every frame.",
+      ),
   }),
   outputSchema: z.object({
     sentCount: z.number(),
@@ -56,7 +66,7 @@ export default defineAction({
   }),
   needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
   mcpTool: false,
-  run: async ({ designId }, ctx) => {
+  run: async ({ designId, frameIds }, ctx) => {
     await requireAnStudio();
     const access = await assertAccess("design", designId, "editor");
     const design = access.resource as typeof schema.designs.$inferSelect;
@@ -67,7 +77,10 @@ export default defineAction({
       });
     }
 
-    const pending = await collectPendingChanges(designId);
+    const chosen = frameIds ? new Set(frameIds) : null;
+    const pending = (await collectPendingChanges(designId)).filter(
+      (change) => !chosen || chosen.has(change.frameId),
+    );
     if (pending.length === 0) {
       return {
         sentCount: 0,
@@ -105,6 +118,13 @@ export default defineAction({
 
     const batchId = nanoid();
     const forBatch = eq(schema.designFusionEdits.batchId, batchId);
+    const editorEmail = getRequestUserEmail();
+    if (!editorEmail) {
+      fail("Sign in to edit.", {
+        errorCode: "unauthenticated",
+        statusCode: 401,
+      });
+    }
     await db.insert(schema.designFusionEdits).values(
       changes.map((change) => ({
         id: nanoid(),
@@ -115,6 +135,8 @@ export default defineAction({
         change: JSON.stringify(change),
         status: "unconfirmed" as const,
         batchId,
+        ownerEmail: editorEmail,
+        orgId: getRequestOrgId(),
         sentAt: startedAt,
         updatedAt: startedAt,
       })),
@@ -132,7 +154,7 @@ export default defineAction({
         {
           projectId: fusionApp.projectId,
           branchName: fusionApp.branchName,
-          prompt: buildPrompt(changes),
+          prompt: await buildPrompt(designId, changes),
           fireAndForget: false,
           timeoutMs: APP_RUN_MAX_WAIT_MS,
           onEvent: feed.onEvent,

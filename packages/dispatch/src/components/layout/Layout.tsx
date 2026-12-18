@@ -31,6 +31,7 @@ import {
 import { appBasePath, appPath } from "@agent-native/core/client/api-path";
 import {
   readClientAppState,
+  setClientAppState,
   writeClientAppState,
 } from "@agent-native/core/client/application-state";
 import { getBrowserTabId } from "@agent-native/core/client/browser-tab-id";
@@ -59,6 +60,7 @@ import {
   ownDraftRows,
   useOwnershipChatHistory,
 } from "@agent-native/toolkit/app/chat/ownership-history";
+import { DESKTOP_DOWNLOAD_URL } from "@agent-native/toolkit/app/desktop-download";
 import { FeedbackButton } from "@agent-native/toolkit/app/feedback";
 import { NotificationsBell } from "@agent-native/toolkit/app/notifications";
 import {
@@ -127,6 +129,7 @@ import {
   useChatHistoryIncludesExternal,
   writeChatHistoryIncludesExternal,
 } from "../../lib/chat-history-source";
+import { isPublicDispatchHost } from "../../lib/dispatch-host";
 import { getDispatchRunThreadContext } from "../../lib/dispatch-run-thread.js";
 import {
   chatFirstExternalApps,
@@ -924,6 +927,28 @@ export function NavContent({
   onChatFirstAppOpen,
   onChatFirstAppsRetry,
 }: DispatchNavContentProps) {
+  const t = useT();
+  const links = extensions?.utilityLinks ?? [];
+  const showDownload =
+    typeof window !== "undefined" &&
+    window.self === window.top &&
+    !chatFirstEmbedded &&
+    !isElectronEmbeddedSearch(window.location.search) &&
+    new URLSearchParams(window.location.search).get("embedded") !== "1" &&
+    !isPublicDispatchHost() &&
+    !links.some((link) => link.href === DESKTOP_DOWNLOAD_URL);
+  const utilityLinks = showDownload
+    ? [
+        ...links,
+        {
+          id: "download-desktop",
+          label: t("agentPanel.downloadDesktop"),
+          href: DESKTOP_DOWNLOAD_URL,
+          external: true,
+          icon: <IconDeviceDesktop />,
+        },
+      ]
+    : links;
   if (chatFirstMode) {
     return (
       <DispatchChatFirstNav
@@ -943,14 +968,14 @@ export function NavContent({
         onNewChat={onChatFirstNewChat}
         onOpenApp={onChatFirstAppOpen}
         onRefreshApps={onChatFirstAppsRetry}
-        utilityLinks={extensions?.utilityLinks}
+        utilityLinks={utilityLinks}
       />
     );
   }
   return (
     <DispatchStandardNav
       onNavigate={onNavigate}
-      extensions={extensions}
+      extensions={{ ...extensions, utilityLinks }}
       brandName={brandName}
       brandIcon={brandIcon}
       collapsed={collapsed}
@@ -1742,7 +1767,7 @@ function DispatchLayout({
   const persistChatFirstPane = useCallback(
     (pane: DispatchChatFirstPane | null) => {
       setChatFirstPane(pane);
-      void writeClientAppState(CHAT_FIRST_PANE_STATE_KEY, pane).catch(() => {
+      void setClientAppState(CHAT_FIRST_PANE_STATE_KEY, pane).catch(() => {
         setChatFirstNotice(
           "The app pane opened locally, but its focus could not be synced.",
         );

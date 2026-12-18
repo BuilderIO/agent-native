@@ -5,6 +5,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { useEffect } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import * as storeFlag from "./components/store-site/store-site-flag";
 import { useAssistantReady, useShellSettled } from "./shell-ready";
 
 const {
@@ -329,13 +330,21 @@ describe("RootShell tree stability", () => {
     expect(navigateMock).not.toHaveBeenCalled();
   });
 
-  it("revalidates a cold GitHub star count once", async () => {
-    vi.useFakeTimers();
-    const { RootShell } = await import("./root");
-    render(<RootShell mounted={false} />);
+  it.each([
+    { store: true, retries: 0 },
+    { store: false, retries: 1 },
+  ])(
+    "revalidates a cold GitHub star count $retries times with store=$store",
+    async ({ store, retries }) => {
+      using enabled = vi.spyOn(storeFlag, "STORE_SITE_ENABLED", "get");
+      enabled.mockReturnValue(store);
+      vi.useFakeTimers();
+      const { RootShell } = await import("./root");
+      render(<RootShell mounted={false} />);
 
-    await vi.advanceTimersByTimeAsync(1_500);
+      await vi.advanceTimersByTimeAsync(1_500);
 
-    expect(revalidateMock).toHaveBeenCalledTimes(1);
-  });
+      expect(revalidateMock).toHaveBeenCalledTimes(retries);
+    },
+  );
 });

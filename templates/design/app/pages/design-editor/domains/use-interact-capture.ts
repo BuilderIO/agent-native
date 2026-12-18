@@ -77,7 +77,6 @@ export interface InteractCaptureControls {
   stopSelect: () => void;
   capture: (target: InteractCaptureTarget) => void;
   capturing: boolean;
-  refreshFrameName: string | null;
   pick: InteractPick | null;
   selectPickStep: (layerId: string) => void;
   selectCaptureDisabledReason: string | null;
@@ -222,7 +221,7 @@ export function useInteractCapture({
     id: string;
     name: string;
     mode: "page" | "visible";
-    buildBatchId?: string;
+    route: string;
   } | null;
   t: Translate;
   designId: string | undefined;
@@ -366,14 +365,23 @@ export function useInteractCapture({
       frame: HTMLIFrameElement,
       sourceFileId: string,
       mode: InteractCaptureMode,
-      refreshing?: { id: string; name: string; buildBatchId?: string },
     ) => {
       const { t } = latestRef.current;
       if (!designId) return;
-      const showOnCanvasAction = (screenId: string) => ({
-        children: t("designEditor.interactCapture.showOnCanvas"),
-        onClick: () => latestRef.current.showOnCanvas(screenId),
-      });
+      // An action toast never times out, so the action has to close it.
+      const addShowOnCanvasToast = (screenId: string, title: string) => {
+        const id = toast.add({
+          type: "success",
+          title,
+          actionProps: {
+            children: t("designEditor.interactCapture.showOnCanvas"),
+            onClick: () => {
+              latestRef.current.showOnCanvas(screenId);
+              toast.close(id);
+            },
+          },
+        });
+      };
       setCapturing(true);
       const startedAt = performance.now();
       try {
@@ -408,10 +416,6 @@ export function useInteractCapture({
           html: result.html,
           mode,
           ...(result.app ? { app: result.app } : {}),
-          ...(refreshing ? { refreshFrameId: refreshing.id } : {}),
-          ...(refreshing?.buildBatchId
-            ? { buildBatchId: refreshing.buildBatchId }
-            : {}),
           viewport: {
             width: capDimension(result.viewport.width),
             height: capDimension(result.viewport.height),
@@ -436,22 +440,6 @@ export function useInteractCapture({
               }
             : {}),
         });
-        if (refreshing) {
-          toast.add({
-            type: "success",
-            actionProps: showOnCanvasAction(refreshing.id),
-            title: saved.build
-              ? t("designEditor.interactCapture.refreshedBuild", {
-                  name: refreshing.name,
-                  landed: saved.build.landed,
-                  missed: saved.build.missed,
-                })
-              : t("designEditor.interactCapture.refreshed", {
-                  name: refreshing.name,
-                }),
-          });
-          return;
-        }
         if (saved.appCapture) {
           const captured: AppEventProperties["app_frame_captured"] = {
             scope:
@@ -465,10 +453,9 @@ export function useInteractCapture({
           };
           trackDesignRelay("app_frame_captured", captured);
         }
-        toast.add({
-          type: "success",
-          actionProps: showOnCanvasAction(saved.id),
-          title: pageClipped
+        addShowOnCanvasToast(
+          saved.id,
+          pageClipped
             ? t("designEditor.interactCapture.capturedPageTop", {
                 name: saved.filename,
                 max: CAPTURE_MAX_DIMENSION_PX.toLocaleString(),
@@ -477,7 +464,7 @@ export function useInteractCapture({
             : t("designEditor.interactCapture.captured", {
                 name: saved.filename,
               }),
-        });
+        );
       } catch (error) {
         toast.add({
           type: "error",
@@ -514,19 +501,12 @@ export function useInteractCapture({
         });
         return;
       }
-      if (target === "refresh") {
-        if (refreshFrame) {
-          void saveCapture(frame, screenId, refreshFrame.mode, refreshFrame);
-        }
-        return;
-      }
       void saveCapture(frame, screenId, target === "page" ? "page" : "visible");
     },
     [
       activeScreen?.id,
       canEditDesign,
       capturing,
-      refreshFrame,
       refuseUnsupported,
       saveCapture,
       startSelect,
@@ -534,17 +514,29 @@ export function useInteractCapture({
     ],
   );
 
+  // A pending id naming the open live screen asks for a whole-page copy of it.
+  const pendingRefreshMode = !pendingRefreshId
+    ? null
+    : activeScreen?.id === pendingRefreshId
+      ? "page"
+      : refreshFrame?.id === pendingRefreshId
+        ? refreshFrame.mode
+        : null;
   const readyForPendingRefresh =
     interactActive &&
     !capturing &&
-    Boolean(pendingRefreshId) &&
-    refreshFrame?.id === pendingRefreshId &&
+    pendingRefreshMode !== null &&
     Boolean(activeScreen && readyScreenIds.has(activeScreen.id));
   useEffect(() => {
     if (!readyForPendingRefresh) return;
     onPendingRefreshStarted?.();
-    capture("refresh");
-  }, [readyForPendingRefresh, capture, onPendingRefreshStarted]);
+    capture(pendingRefreshMode);
+  }, [
+    readyForPendingRefresh,
+    pendingRefreshMode,
+    capture,
+    onPendingRefreshStarted,
+  ]);
 
   const resolvePick = useCallback(
     async (
@@ -895,7 +887,6 @@ export function useInteractCapture({
     stopSelect,
     capture,
     capturing,
-    refreshFrameName: refreshFrame?.name ?? null,
     pick,
     selectPickStep,
     selectCaptureDisabledReason,

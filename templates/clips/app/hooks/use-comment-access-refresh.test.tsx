@@ -6,8 +6,9 @@ import {
 } from "@tanstack/react-query";
 import React, { act, useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, assert, expect, it, vi } from "vitest";
 
+import { readPublicRecording } from "../lib/public-recording-read";
 import {
   useCommentAccessRefresh,
   useCommentAccessToken,
@@ -218,6 +219,86 @@ it("rethrows a renewal Error as is and wraps any other failure as its cause", as
         cause: "fake non-error failure",
       });
     });
+    expect(shareFetch).toHaveBeenCalledTimes(3);
+  } finally {
+    act(() => root.unmount());
+    queryClient.clear();
+  }
+});
+
+it("keeps an unlocked clip through a renewal's server error, and still locks it on a password refusal", async () => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+  const shareKey = ["public-recording", "fake-unlocked-share"];
+  const replies = [
+    {
+      status: 200,
+      body: { recording: { id: "clip-1", commentAccessToken: "fake-proof" } },
+    },
+    { status: 503, body: { error: "fake server error" } },
+    {
+      status: 401,
+      body: { error: "Password required", passwordRequired: true },
+    },
+  ];
+  const shareFetch = vi.fn(() => {
+    const reply = replies.shift();
+    assert.isDefined(reply, "Expected a share read");
+    const shown = queryClient.getQueryData<{
+      data?: { recording?: unknown };
+    }>(shareKey)?.data?.recording;
+    return readPublicRecording(
+      new Response(JSON.stringify(reply.body), {
+        status: reply.status,
+        headers: { "Content-Type": "application/json" },
+      }),
+      Boolean(shown),
+    );
+  });
+  let getToken!: (refusedToken?: string | null) => Promise<unknown>;
+  let shownClip: unknown;
+  function Probe() {
+    const shareQ = useQuery({ queryKey: shareKey, queryFn: shareFetch });
+    getToken = useCommentAccessToken(shareQ, shareKey);
+    const clipId = shareQ.data?.data?.recording?.id ?? null;
+    useEffect(() => {
+      shownClip = clipId;
+    }, [clipId]);
+    return null;
+  }
+  const waitForClip = async (clip: string | null) => {
+    for (let turn = 0; shownClip !== clip && turn < 100; turn++) {
+      await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
+    }
+    expect(shownClip).toBe(clip);
+  };
+  const root = createRoot(document.createElement("div"));
+  try {
+    act(() =>
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <Probe />
+        </QueryClientProvider>,
+      ),
+    );
+    await waitForClip("clip-1");
+
+    await act(async () => {
+      await expect(getToken("fake-proof")).rejects.toThrow("fake server error");
+    });
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
+    expect(shownClip).toBe("clip-1");
+    expect(queryClient.getQueryData(shareKey)).toMatchObject({
+      ok: true,
+      data: { recording: { id: "clip-1" } },
+    });
+
+    await act(async () => {
+      await expect(getToken("fake-proof")).rejects.toThrow("Password required");
+    });
+    await waitForClip(null);
     expect(shareFetch).toHaveBeenCalledTimes(3);
   } finally {
     act(() => root.unmount());

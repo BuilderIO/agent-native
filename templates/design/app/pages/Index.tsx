@@ -3,6 +3,7 @@ import {
   useAgentEngineConfigured,
 } from "@agent-native/core/client/agent-chat";
 import {
+  callAction,
   useActionQuery,
   useActionMutation,
   useSession,
@@ -92,10 +93,9 @@ import { useDetectedFigmaComposerLink } from "@/components/editor/FigmaLinkCompo
 import { HomeFigmaLinkBubble } from "@/components/editor/HomeFigmaLinkBubble";
 import { useHomeImport } from "@/components/editor/HomeImportButton";
 import { useHomePromptContext } from "@/components/editor/HomePromptContext";
-import PromptPopover from "@/components/editor/PromptDialog";
-import type {
-  PromptTemplateOption,
-  UploadedFile,
+import PromptPopover, {
+  type PromptTemplateOption,
+  type UploadedFile,
 } from "@/components/editor/PromptDialog";
 import {
   DesignHomeLibrary,
@@ -109,6 +109,7 @@ import {
 import { type DesignActivePerson } from "@/components/home/DesignPresenceAvatars";
 import { homeGreetingName } from "@/components/home/home-greeting";
 import { HomeHero } from "@/components/home/HomeHero";
+import { LimitDialog, type AppStartLimit } from "@/components/home/LimitDialog";
 import { QueryErrorState } from "@/components/QueryErrorState";
 import { DesignTemplateLibrary } from "@/components/templates/DesignTemplateLibrary";
 import { useDesignArchive } from "@/hooks/use-design-archive";
@@ -199,9 +200,24 @@ function readDesignSearchFilter(search: string, urlFilter?: DesignFilter) {
   return search.trim() && stored === "mine" ? "all" : stored;
 }
 
+async function readAppStartLimit(): Promise<AppStartLimit | null> {
+  try {
+    const { limit, onWaitlist } = await callAction(
+      "check-app-limits",
+      {},
+      { method: "GET", timeoutMs: 5_000 },
+    );
+    return limit ? { ...limit, onWaitlist } : null;
+  } catch {
+    // coercion-ok: this check only spares an empty design; starting the app still enforces every limit.
+    return null;
+  }
+}
+
 export default function Index() {
   const t = useT();
-  const { formatDate: formatLocaleDate } = useFormatters();
+  const { formatResetTime } = useFormatters();
+  const [startLimit, setStartLimit] = useState<AppStartLimit | null>(null);
   const location = useLocation();
   const navigationType = useNavigationType();
   const navigate = useNavigate();
@@ -1130,7 +1146,7 @@ export default function Index() {
               error instanceof Error && error.message
                 ? error.message
                 : String(error);
-            const limitNotice = anStudioLimitNotice(error, t, formatLocaleDate);
+            const limitNotice = anStudioLimitNotice(error, t, formatResetTime);
             if (limitNotice) {
               sendToDesignAgentChat({
                 message: prompt,
@@ -1208,6 +1224,7 @@ export default function Index() {
       createFromTemplateMutation,
       anStudioFlag.status,
       createFusionAppMutation,
+      formatResetTime,
       fullAppBuildingEnabled,
       handleGenerateDesignTitle,
       homeBriefsFor,
@@ -1235,6 +1252,13 @@ export default function Index() {
       throw error;
     }
   }, [createDesign, navigate, t]);
+
+  const checkAppStartLimit = useCallback(async () => {
+    if (!fullAppBuildingEnabled || newDesignMode !== "app") return true;
+    const limit = await readAppStartLimit();
+    if (limit) setStartLimit(limit);
+    return !limit;
+  }, [fullAppBuildingEnabled, newDesignMode]);
 
   const handleSkipToEditor = useCallback(async () => {
     if (selectedTemplate && newDesignMode === "design") {
@@ -1401,6 +1425,9 @@ export default function Index() {
                   inline
                   open
                   onOpenChange={() => {}}
+                  showDesignControls={
+                    newDesignMode === "design" && !newTemplateId
+                  }
                   composerComponent={PromptComposer}
                   composerRef={composerRef}
                   showModelSelector
@@ -1435,6 +1462,7 @@ export default function Index() {
                       : t("promptDialog.goToCanvas")
                   }
                   submissionDisabled={anStudioFlag.status === "loading"}
+                  onBeforeSubmit={checkAppStartLimit}
                   onSubmit={handleSubmitPrompt}
                   onSubmitError={() => {
                     submissionErrorRef.current = true;
@@ -1695,6 +1723,8 @@ export default function Index() {
           </ClientOnly>
         </PromptHome>
       </HomeHero>
+
+      <LimitDialog limit={startLimit} onClose={() => setStartLimit(null)} />
 
       <AlertDialog
         open={!!deleteId || bulkDeleteOpen}
