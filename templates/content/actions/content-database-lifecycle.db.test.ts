@@ -693,7 +693,10 @@ describe("database-scoped document properties", () => {
           databaseId: inaccessible.databaseId,
         }),
       ),
-    ).rejects.toThrow();
+    ).rejects.toMatchObject({
+      errorCode: "DATABASE_CONTEXT_NOT_FOUND",
+      statusCode: 404,
+    });
   });
 
   it("keeps the requested membership separate from Page body hydration", async () => {
