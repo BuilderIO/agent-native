@@ -198,6 +198,19 @@ type SharePageLoaderData = {
 
 type SharePanel = "comments" | "transcript" | "agent";
 
+/** Where a viewer on Comments lands once comments are off. A screenshot has no
+ * transcript tab and the Desktop host has no Agent tab, so that viewer stays on
+ * Comments rather than on a hidden panel. */
+export function panelWhenCommentsOff(
+  current: SharePanel,
+  isImage: boolean,
+  desktopHostChat: boolean,
+): SharePanel {
+  if (current !== "comments") return current;
+  if (!isImage) return "transcript";
+  return desktopHostChat ? current : "agent";
+}
+
 type PendingAccountAction =
   | { intent: "comment"; atMs: number }
   | { intent: "react"; emoji: string };
@@ -730,9 +743,13 @@ export default function ShareRoute() {
       // every manual tab click (including away from Comments), and
       // `panelParam === "comments"` would then re-select Comments right
       // back, trapping the viewer on the deep link for the whole session.
-      // A screenshot has no transcript tab to fall back to.
-      const fallback = isImageRecording(recording) ? "agent" : "transcript";
-      setPanel((current) => (current === "comments" ? fallback : current));
+      setPanel((current) =>
+        panelWhenCommentsOff(
+          current,
+          isImageRecording(recording),
+          desktopHostChat,
+        ),
+      );
       return;
     }
     if (panelParam === "comments") {
@@ -742,7 +759,13 @@ export default function ShareRoute() {
     // shares with the same `panelParam`/`enableComments` values still re-runs
     // this effect instead of leaving `panel` on whatever the previous share
     // left it at.
-  }, [panelParam, recording?.enableComments, selectCommentsPanel, shareId]);
+  }, [
+    desktopHostChat,
+    panelParam,
+    recording?.enableComments,
+    selectCommentsPanel,
+    shareId,
+  ]);
   const {
     dismiss: dismissProcessingToast,
     error: failProcessingToast,

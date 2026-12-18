@@ -107,7 +107,11 @@ vi.mock("@agent-native/core/sharing", () => ({
   resolveAccess: () => Promise.resolve(null),
 }));
 
-import ShareRoute, { loader, meta } from "./share.$shareId";
+import ShareRoute, {
+  loader,
+  meta,
+  panelWhenCommentsOff,
+} from "./share.$shareId";
 
 const SHARE_ID = "clip-1";
 
@@ -137,6 +141,25 @@ function loaderData(overrides: Record<string, unknown>) {
     ...overrides,
   };
 }
+
+describe("panelWhenCommentsOff", () => {
+  it("sends a screenshot viewer to the Agent tab in a browser", () => {
+    expect(panelWhenCommentsOff("comments", true, false)).toBe("agent");
+  });
+
+  it("keeps a screenshot viewer off the hidden Agent tab in the Desktop host", () => {
+    expect(panelWhenCommentsOff("comments", true, true)).toBe("comments");
+  });
+
+  it("sends a video viewer to the transcript either way", () => {
+    expect(panelWhenCommentsOff("comments", false, false)).toBe("transcript");
+    expect(panelWhenCommentsOff("comments", false, true)).toBe("transcript");
+  });
+
+  it("leaves a viewer who already picked another tab where they are", () => {
+    expect(panelWhenCommentsOff("transcript", true, false)).toBe("transcript");
+  });
+});
 
 describe("share page when the public recording read answers Not found", () => {
   let container: HTMLDivElement;

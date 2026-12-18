@@ -537,6 +537,29 @@ export function meta() {
 }
 
 type SidePanel = "transcript" | "comments" | "debug" | "settings" | "agent";
+
+/** Search params after dropping the legacy agent-sidebar param, or null when
+ * the URL needs no rewrite. The Desktop host has no local Agent panel, so it
+ * never keeps or produces `panel=agent`. */
+export function normalizeAgentPanelParams(
+  params: URLSearchParams,
+  desktopHostChat: boolean,
+): URLSearchParams | null {
+  const legacyAgentSidebar = params.get(AGENT_SIDEBAR_QUERY_PARAM);
+  const hostAgentPanel = desktopHostChat && params.get("panel") === "agent";
+  if (legacyAgentSidebar === null && !hostAgentPanel) return null;
+  const next = new URLSearchParams(params);
+  next.delete(AGENT_SIDEBAR_QUERY_PARAM);
+  if (desktopHostChat) {
+    if (hostAgentPanel) next.delete("panel");
+  } else if (
+    !next.has("panel") &&
+    legacyAgentSidebar === AGENT_SIDEBAR_QUERY_VALUE_OPEN
+  ) {
+    next.set("panel", "agent");
+  }
+  return next;
+}
 type ToolbarPanel = Exclude<SidePanel, "comments">;
 
 const WORKFLOW_MENU_ITEMS: Array<{
@@ -1409,7 +1432,8 @@ export default function RecordingPage() {
       (!canEdit && panel === "settings") ||
       (!browserDiagnostics && panel === "debug") ||
       (recording && !canReadComments && panel === "comments") ||
-      (isImage && panel === "transcript")
+      (isImage && panel === "transcript") ||
+      (desktopHostChat && panel === "agent")
     ) {
       setPanel(defaultPanel);
     }
@@ -1418,27 +1442,18 @@ export default function RecordingPage() {
     canEdit,
     canReadComments,
     defaultPanel,
+    desktopHostChat,
     isImage,
     panel,
     recording,
   ]);
 
   useEffect(() => {
-    const legacyAgentSidebar = searchParams.get(AGENT_SIDEBAR_QUERY_PARAM);
-    if (legacyAgentSidebar !== null) {
-      const nextParams = new URLSearchParams(searchParams);
-      nextParams.delete(AGENT_SIDEBAR_QUERY_PARAM);
-      if (
-        !nextParams.has("panel") &&
-        legacyAgentSidebar === AGENT_SIDEBAR_QUERY_VALUE_OPEN
-      ) {
-        nextParams.set("panel", "agent");
-      }
-      setSearchParams(nextParams, { replace: true });
-    }
+    const nextParams = normalizeAgentPanelParams(searchParams, desktopHostChat);
+    if (nextParams) setSearchParams(nextParams, { replace: true });
 
     if (panelParam === "agent") {
-      setPanel("agent");
+      setPanel(desktopHostChat ? defaultPanel : "agent");
       return;
     }
     if (panelParam === "comments") {
@@ -1463,6 +1478,8 @@ export default function RecordingPage() {
   }, [
     browserDiagnostics,
     canEdit,
+    defaultPanel,
+    desktopHostChat,
     isCompactLayout,
     panelParam,
     recording?.enableComments,

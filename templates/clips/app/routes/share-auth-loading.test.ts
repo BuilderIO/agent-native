@@ -318,14 +318,12 @@ describe("authenticated recording route loading", () => {
     expect(effect).toContain('if (panelParam === "comments") {');
     expect(effect).toContain("selectCommentsPanel();");
 
-    expect(effect).toContain(
-      'setPanel((current) => (current === "comments" ? fallback : current));',
-    );
-    // ...and a screenshot has no transcript tab either, so its fallback is
-    // the agent rather than a tab that is never rendered for it.
-    expect(effect).toContain(
-      'const fallback = isImageRecording(recording) ? "agent" : "transcript";',
-    );
+    expect(effect).toContain("panelWhenCommentsOff(");
+    expect(effect).toContain("isImageRecording(recording)");
+    // A screenshot has no transcript tab either, so its fallback is the agent
+    // rather than a tab that is never rendered for it, except in the Desktop
+    // host where the Agent tab is hidden too.
+    expect(shareRoute).toContain('return desktopHostChat ? current : "agent";');
   });
 
   it("does not re-select comments every time the viewer changes tabs", () => {
