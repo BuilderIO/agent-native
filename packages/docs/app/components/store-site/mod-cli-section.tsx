@@ -1,9 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 import {
-  IconArrowRight,
   IconCopy,
-  IconPlayerPauseFilled,
-  IconPlayerPlayFilled,
   IconSparkles,
   IconTerminal2,
   IconX,
@@ -81,10 +78,12 @@ export function ModCliSection() {
   const copy = useModCopy();
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
-  const { frameRef, step, select, toggle, paused } = useDemoSteps(
-    durations,
-    hovered || focused,
-  );
+  const [copies, setCopies] = useState(0);
+  const { frameRef, step } = useDemoSteps(durations, {
+    suspended: hovered || focused,
+    reducedStep: 0,
+    restartKey: copies,
+  });
   const slides = examples.map((example) => {
     const { repo, id, source } = example;
     const app = repo === "code-server" ? "VS Code" : appName(repo);
@@ -105,8 +104,7 @@ export function ModCliSection() {
       lines: commands(example),
     };
   });
-  const current = slides[step];
-  const pause = () => select(step);
+  const pause = () => setCopies((count) => count + 1);
   const label =
     "m-0 flex items-center gap-2 text-sm font-medium text-[var(--b-text-secondary)]";
 
@@ -125,56 +123,24 @@ export function ModCliSection() {
     >
       <GridInner className="grid items-center gap-[var(--spacing-10)] px-[var(--b-hero-px)] py-[var(--spacing-16)] lg:grid-cols-[0.85fr_1.15fr]">
         <div className="flex min-w-0 flex-col items-start gap-4">
-          <div className="flex items-center gap-4">
-            <div className="mod-cli-layers">
-              {slides.map(({ repo }, index) => (
-                <img
-                  key={repo}
-                  className="mod-cli-slide"
-                  aria-hidden={index !== step}
-                  src={
-                    repo === "code-server"
-                      ? "/store-preview/icons/code-server.svg"
-                      : icon(repo)
-                  }
-                  alt=""
-                  width={52}
-                  height={52}
-                  loading="lazy"
-                  decoding="async"
-                />
-              ))}
-            </div>
-            <div className="flex items-center">
-              {slides.map(({ repo, app }, index) => (
-                <button
-                  key={repo}
-                  type="button"
-                  aria-label={app}
-                  title={app}
-                  aria-pressed={index === step}
-                  onClick={() => select(index)}
-                  className="group grid h-10 w-7 cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0 focus-visible:outline-2"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--b-text-secondary)] opacity-40 group-hover:opacity-100 group-aria-pressed:w-5 group-aria-pressed:bg-[var(--b-text-primary)] group-aria-pressed:opacity-100 motion-safe:transition-[width,opacity] motion-safe:duration-300" />
-                </button>
-              ))}
-            </div>
-            <IconButton
-              dimBorder
-              aria-label={
-                paused
-                  ? t("store.play", { app: current.app })
-                  : t("store.pause", { app: current.app })
-              }
-              onClick={toggle}
-            >
-              {paused ? (
-                <IconPlayerPlayFilled size={14} aria-hidden />
-              ) : (
-                <IconPlayerPauseFilled size={14} aria-hidden />
-              )}
-            </IconButton>
+          <div className="mod-cli-layers">
+            {slides.map(({ repo }, index) => (
+              <img
+                key={repo}
+                className="mod-cli-slide"
+                aria-hidden={index !== step}
+                src={
+                  repo === "code-server"
+                    ? "/store-preview/icons/code-server.svg"
+                    : icon(repo)
+                }
+                alt=""
+                width={52}
+                height={52}
+                loading="lazy"
+                decoding="async"
+              />
+            ))}
           </div>
           <div className="mod-cli-layers">
             {slides.map(({ repo, title, body }, index) => (
@@ -199,12 +165,7 @@ export function ModCliSection() {
             to={path("/docs/mod-cli")}
             className="inline-flex items-center gap-2 text-[length:var(--b-t-paragraph-2)] font-medium text-[var(--b-text-primary)] underline-offset-4 hover:underline"
           >
-            {t("store.cliSetup")}{" "}
-            <IconArrowRight
-              className="shrink-0 rtl:rotate-180"
-              size={18}
-              aria-hidden
-            />
+            {t("store.cliSetup")}
           </Link>
         </div>
         <div className="mod-cli-layers mod-cli-deck">

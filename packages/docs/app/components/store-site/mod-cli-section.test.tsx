@@ -102,25 +102,35 @@ it("rotates only while visible and stops for hover, focus and copy", async () =>
   fireEvent.blur(button("Copy code"));
   await tick();
   expect(headline("VS Code")).toBeDefined();
+  await tick(8000);
   fireEvent.click(button("Copy code"));
-  await tick();
+  await tick(2000);
   expect(headline("VS Code")).toBeDefined();
   expect(copyText).toHaveBeenLastCalledWith(
     'npx an-mod find "Vertical Tabs" --repo code-server\nnpx an-mod info code-server-vertical-tabs',
   );
-  fireEvent.click(button("Play VS Code demo"));
-  await tick();
+  await tick(7000);
   expect(headline("Zed")).toBeDefined();
 });
 
-it("keeps reduced motion still and lets visitors switch commands and prompts together", async () => {
+it("keeps the quickstart still with reduced motion and exposes only copy buttons", async () => {
   vi.useFakeTimers();
   vi.mocked(copyText).mockResolvedValue(true);
   showSection(true);
   await tick(20);
-  const initial = screen.getByRole("button", { pressed: true });
-  await tick();
-  expect(initial.getAttribute("aria-pressed")).toBe("true");
+  await tick(27000);
+  expect(headline("Excalidraw")).toBeDefined();
+  expect(screen.getAllByRole("button")).toEqual([
+    button("Copy code"),
+    button("Copy prompt"),
+  ]);
+});
+
+it("rotates commands and prompts together using the catalog’s source availability", async () => {
+  vi.useFakeTimers();
+  vi.mocked(copyText).mockResolvedValue(true);
+  showSection();
+  await tick(20);
   const catalog: {
     mods: Array<{ id: string; app: string; title: string; source?: unknown }>;
   } = JSON.parse(
@@ -141,9 +151,8 @@ it("keeps reduced motion still and lets visitors switch commands and prompts tog
     ["OpenCode", "opencode", "opencode-diff-bookmarks", "Diff bookmarks"],
     ["Excalidraw", "excalidraw", "excalidraw-paste-table", "Paste table"],
   ] as const) {
-    fireEvent.click(button(app));
+    await tick();
     expect(headline(app)).toBeDefined();
-    expect(button(app).getAttribute("aria-pressed")).toBe("true");
     fireEvent.click(button("Copy code"));
     const listing = catalog.mods.find((entry) => entry.id === id);
     expect(listing).toMatchObject({ app: repo, title: mod });
@@ -156,7 +165,5 @@ it("keeps reduced motion still and lets visitors switch commands and prompts tog
     fireEvent.click(button("Copy prompt"));
     expect(copyText).toHaveBeenLastCalledWith(expect.stringContaining(app));
     expect(copyText).toHaveBeenLastCalledWith(expect.stringContaining(mod));
-    await tick();
-    expect(headline(app)).toBeDefined();
   }
 });
