@@ -7,7 +7,7 @@ import {
   IconSearch,
 } from "@tabler/icons-react";
 import { useState } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import {
@@ -77,7 +77,23 @@ export function StoreApps() {
   const t = useT();
   const [sort, setSort] = useState("category");
   const [params, setParams] = useSearchParams();
-  const tab = tabs.find((id) => id === params.get("tab")) ?? "discover";
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const tab = /\/apps\/mods\/?$/.test(pathname)
+    ? "mods"
+    : (tabs.find((id) => id === params.get("tab")) ?? "discover");
+  function tabPath(next: Tab, group?: string) {
+    if (next === "mods") return storePath("/apps/mods");
+    if (next === "discover") return storePath("/apps");
+    return storePath(
+      "/apps",
+      "?tab=apps" + (group ? "&category=" + group : ""),
+    );
+  }
+  function setTab(next: Tab, group?: string) {
+    setSort("category");
+    void navigate(tabPath(next, group));
+  }
   const selected =
     tab === "mods"
       ? mods.find((mod) => mod.id === params.get("mod"))
@@ -96,18 +112,6 @@ export function StoreApps() {
     tab === "apps"
       ? appGroups.find((group) => group.id === params.get("category"))
       : undefined;
-  function setTab(next: Tab, group?: string) {
-    const updated = new URLSearchParams(params);
-    updated.delete("mod");
-    updated.delete("app");
-    if (next === "discover") updated.delete("tab");
-    else updated.set("tab", next);
-    updated.delete("q");
-    if (group) updated.set("category", group);
-    else updated.delete("category");
-    setSort("category");
-    setParams(updated);
-  }
   const term = query.trim().toLowerCase();
   const results = (category ? appsInGroup(category.id) : storeApps)
     .filter((app) =>
@@ -127,13 +131,23 @@ export function StoreApps() {
     apps: t("store.apps"),
     mods: t("guides.mods"),
   };
-  function onKeyDown(event: React.KeyboardEvent, index: number) {
+  function onKeyDown(
+    event: React.KeyboardEvent<HTMLAnchorElement>,
+    index: number,
+  ) {
+    if (event.key === " ") {
+      event.preventDefault();
+      event.currentTarget.click();
+      return;
+    }
     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
     if (!step) return;
     const next = tabs.at((index + step + tabs.length) % tabs.length);
     if (!next) return;
-    setTab(next);
-    document.getElementById("store-tab-" + next)?.focus();
+    event.preventDefault();
+    const target = document.getElementById("store-tab-" + next);
+    target?.focus();
+    target?.click();
   }
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
@@ -142,9 +156,11 @@ export function StoreApps() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <h1 className="m-0 mb-3 text-[length:var(--b-hero-title-size)] tracking-[-0.04em] leading-tight font-medium">
-                {t("store.storeName")}
+                {tab === "mods" ? t("guides.mods") : t("store.storeName")}
               </h1>
-              <p className={muted}>{t("store.intro")}</p>
+              <p className={muted}>
+                {tab === "mods" ? t("store.installBody") : t("store.intro")}
+              </p>
             </div>
             <div className="flex max-w-full flex-wrap items-center gap-3">
               <label className="flex w-full items-center gap-3 rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 py-3 focus-within:ring-2 sm:w-[320px]">
@@ -179,25 +195,25 @@ export function StoreApps() {
             className="flex gap-1 overflow-x-auto border-0 border-b border-solid border-[var(--b-border-default)] [scrollbar-width:none]"
           >
             {tabs.map((id, index) => (
-              <button
+              <Link
                 key={id}
                 id={"store-tab-" + id}
                 role="tab"
-                type="button"
+                to={tabPath(id)}
                 aria-selected={tab === id}
                 aria-controls="store-tabpanel"
                 tabIndex={tab === id ? 0 : -1}
-                onClick={() => setTab(id)}
+                onClick={() => setSort("category")}
                 onKeyDown={(event) => onKeyDown(event, index)}
                 className={
-                  "-mb-px cursor-pointer whitespace-nowrap border-0 border-b-2 border-solid bg-transparent px-4 py-3 text-[15px] font-medium " +
+                  "-mb-px cursor-pointer whitespace-nowrap border-0 border-b-2 border-solid bg-transparent px-4 py-3 text-[15px] font-medium no-underline hover:no-underline " +
                   (tab === id
                     ? "border-[var(--b-text-primary)] text-[var(--b-text-primary)]"
                     : "border-transparent text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)]")
                 }
               >
                 {labels[id]}
-              </button>
+              </Link>
             ))}
           </div>
           <div

@@ -1,6 +1,24 @@
 import enUS from "../../i18n/en-US";
-import { sitePathForLocale } from "../docs-locale";
+import { routeLocaleFromPathname, sitePathForLocale } from "../docs-locale";
 import { type App, storeApps } from "./store-content";
+import { listingCopy } from "./store-listing-copy";
+import { modName, modSummary } from "./store-mods-copy";
+import { modsForApp } from "./store-mods-data";
+
+export const modsHub = {
+  path: "/apps/mods/",
+  title: enUS.guides.mods + " · Agent-Native",
+  description: enUS.store.installBody,
+};
+
+// Old Desktop shares can include an app filter, search or selected mod.
+// Keep those on the existing browser until a more specific page exists.
+export function storeSharePath(url: URL) {
+  const params = url.searchParams;
+  if (params.get("tab") !== "mods") return;
+  if (params.has("app") || params.has("mod") || params.has("q")) return;
+  return sitePathForLocale(modsHub.path, routeLocaleFromPathname(url.pathname));
+}
 
 export function storeAppPage(app: App, copy = enUS.store) {
   const description = copy.summaries[app.id as keyof typeof copy.summaries];
@@ -17,7 +35,8 @@ export function storeAppPage(app: App, copy = enUS.store) {
 // The router loads the active Vite mode's environment before prerendering.
 export function buildStorePages(storeFlag: string | undefined) {
   if (storeFlag === "false") return [];
-  return storeApps.map((app) => {
+  const pages = storeApps.map((app) => {
+    const listing = listingCopy(app.id);
     const { path, title, description } = storeAppPage(app);
     return {
       path,
@@ -28,6 +47,14 @@ export function buildStorePages(storeFlag: string | undefined) {
         "",
         description,
         "",
+        ...(listing
+          ? [
+              listing.overview,
+              "",
+              ...listing.features.map((feature) => "- " + feature),
+              "",
+            ]
+          : []),
         ...(app.source ? [`- [${enUS.store.source}](${app.source})`] : []),
         `- [${enUS.store.download}](/download/)`,
         `- [${enUS.store.all}](/apps/)`,
@@ -35,4 +62,28 @@ export function buildStorePages(storeFlag: string | undefined) {
       ].join("\n"),
     };
   });
+  return [
+    ...pages,
+    {
+      ...modsHub,
+      markdown: [
+        "# " + enUS.guides.mods,
+        "",
+        modsHub.description,
+        "",
+        ...storeApps.flatMap((app) => {
+          const list = modsForApp(app.id);
+          if (!list.length) return [];
+          return [
+            "## [" + app.name + "](" + storeAppPage(app).path + ")",
+            "",
+            ...list.map(
+              (mod) => "- " + modName(mod.id) + " · " + modSummary(mod.id),
+            ),
+            "",
+          ];
+        }),
+      ].join("\n"),
+    },
+  ];
 }

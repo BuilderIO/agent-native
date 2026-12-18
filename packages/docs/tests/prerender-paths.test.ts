@@ -78,6 +78,11 @@ describe("isRequestRenderedAppPath", () => {
     expect(isRequestRenderedAppPath("/apps/community/nomad/")).toBe(true);
     expect(isRequestRenderedAppPath("/apps/")).toBe(true);
     expect(isRequestRenderedAppPath("/es-es/apps/")).toBe(true);
+    expect(isRequestRenderedAppPath("/apps/mods/")).toBe(true);
+    expect(isRequestRenderedAppPath("/es-es/apps/mods/")).toBe(true);
+    expect(isRequestRenderedAppPath("/apps/mods/figcraft-classic-tools/")).toBe(
+      false,
+    );
     expect(isRequestRenderedAppPath("/es-es/apps/calendar/")).toBe(false);
   });
 });

@@ -179,7 +179,8 @@ describe("SiteHeader search", () => {
 
     for (const [name, path] of [
       ["Apps", "/apps/"],
-      ["Mods", "/apps/?tab=mods"],
+      // oracle-change: the Mods tab now has a dedicated URL.
+      ["Mods", "/apps/mods/"],
       ["Download for macOS", "/download/"],
       ["Framework", "/framework/"],
       ["Docs", "/docs/desktop/"],

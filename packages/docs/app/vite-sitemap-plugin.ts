@@ -212,6 +212,7 @@ export function isRequestRenderedAppPath(pagePath: string): boolean {
   // Store links encode the selected tab, category, or mod in the query.
   return (
     pathWithoutLocale === "/apps" ||
+    pathWithoutLocale === "/apps/mods" ||
     pathWithoutLocale.startsWith("/apps/community/")
   );
 }
@@ -517,7 +518,7 @@ function buildDocsSitePages(rootDir: string): DocsSitePage[] {
 
 ${enUS.store.title} ${enUS.store.tagline}
 
-[Browse apps](/apps/) · [Browse mods](/apps/?tab=mods) · [Framework](/framework/)
+[Browse apps](/apps/) · ${VITE_STORE_SITE === "false" ? "" : "[Browse mods](/apps/mods/) · "}[Framework](/framework/)
 `,
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/_index.tsx")),
     },

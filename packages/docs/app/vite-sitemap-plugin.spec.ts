@@ -16,6 +16,9 @@ import { loadSiteContentFromDisk } from "../lib/site-content-node";
 import { inventoryPublicAssets } from "../nitro.config";
 import { DOCS_LOCALES, sitePathForLocale } from "./components/docs-locale";
 import { storeApps } from "./components/store-site/store-content";
+import { listingCopy } from "./components/store-site/store-listing-copy";
+import { modSummary } from "./components/store-site/store-mods-copy";
+import { mods } from "./components/store-site/store-mods-data";
 import { buildStorePages } from "./components/store-site/store-pages";
 import enUS from "./i18n/en-US";
 import {
@@ -77,6 +80,21 @@ describe("docs agent web generation", () => {
       expect(paths).toContain("/es-es/legal/acceptable-use/");
       expect(paths).toContain("/apps/calendar/");
       expect(buildStorePages("false")).toEqual([]);
+      const hub = pages.find((page) => page.path === "/apps/mods/");
+      for (const mod of mods) {
+        expect(hub?.markdown).toContain(modSummary(mod.id));
+        expect(hub?.markdown).toContain("/apps/store/" + mod.app + "/");
+      }
+      for (const app of storeApps) {
+        const detail = pages.find(
+          (page) => page.path === "/apps/store/" + app.id + "/",
+        );
+        const listing = listingCopy(app.id);
+        if (!listing) throw new Error("Missing listing for " + app.id);
+        expect(detail?.markdown).toContain(listing.overview);
+        for (const feature of listing.features)
+          expect(detail?.markdown).toContain(feature);
+      }
       expect(
         paths.filter((path) => path.startsWith("/apps/store/")).sort(),
       ).toEqual(storeApps.map((app) => "/apps/store/" + app.id + "/").sort());
