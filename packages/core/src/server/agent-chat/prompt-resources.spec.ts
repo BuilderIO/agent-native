@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildCompactSkillsSummary,
   promptResourceBlock,
+  promptResourceManifestSections,
   type PromptSection,
   resourceScopeForOwner,
   selectPromptSectionsWithinBudget,
@@ -163,6 +164,26 @@ describe("resourceScopeForOwner", () => {
 });
 
 describe("promptResourceBlock", () => {
+  it("records each injected skill as a required context-xray source", () => {
+    const path = "skills/reporting/SKILL.md";
+    const block = promptResourceBlock({
+      name: "reporting",
+      scope: "workspace",
+      path,
+      content: "Check the original query.",
+      requiredSkill: true,
+    });
+
+    expect(promptResourceManifestSections(block ?? "")).toEqual([
+      expect.objectContaining({
+        label: "Required skill: reporting",
+        governance: "required",
+        content: "\nCheck the original query.\n",
+        sourceRef: { scope: "workspace", path },
+      }),
+    ]);
+  });
+
   it("breaks a closing tag smuggled into the body", () => {
     const block = promptResourceBlock({
       name: "LEARNINGS.md",
@@ -219,6 +240,36 @@ describe("buildCompactSkillsSummary", () => {
     expect(summary).toContain("Review risky changes.");
   });
 
+  it("leaves out skills with disable-model-invocation and appends when_to_use", () => {
+    const summary = buildCompactSkillsSummary(
+      [
+        {
+          meta: {
+            name: "manual",
+            description: "Run by hand.",
+            disableModelInvocation: true,
+          },
+        },
+        {
+          meta: {
+            name: "auto",
+            description: "Review risky changes.",
+            whenToUse: "Before a merge.",
+          },
+        },
+      ],
+      "docs-search",
+    );
+    expect(summary).not.toContain("manual");
+    expect(summary).toContain("Review risky changes. Before a merge.");
+    expect(
+      buildCompactSkillsSummary(
+        [{ meta: { name: "manual", disableModelInvocation: true } }],
+        "docs-search",
+      ),
+    ).toBeNull();
+  });
+
   it("returns nothing when there is no read tool or no skill", () => {
     expect(buildCompactSkillsSummary(skills, null)).toBeNull();
     expect(buildCompactSkillsSummary([], "docs-search")).toBeNull();
@@ -232,5 +283,59 @@ describe("buildCompactSkillsSummary", () => {
     expect(buildCompactSkillsSummary(many, "read-skill")).toContain(
       '5 more codebase skills. Use `read-skill --query "<topic>"`',
     );
+  });
+
+  it.each([1, 60])(
+    "uses a custom ceiling of %i without reordering skills",
+    (maxEntries) => {
+      const many = Array.from({ length: 65 }, (_, index) => ({
+        meta: { name: `skill-${index}` },
+      }));
+      const summary = buildCompactSkillsSummary(many, "read-skill", {
+        maxEntries,
+      });
+      expect(
+        [...String(summary).matchAll(/^- `([^`]+)`/gm)].map(
+          (match) => match[1],
+        ),
+      ).toEqual(many.slice(0, maxEntries).map((skill) => skill.meta.name));
+      expect(summary).toContain(`${65 - maxEntries} more codebase skills`);
+    },
+  );
+
+  it.each([
+    [undefined, `${"x".repeat(179)}….`],
+    [1, "…."],
+    [5, "xxxx…."],
+    [500, `${"x".repeat(240)}.`],
+  ])(
+    "shortens descriptions before punctuation with limit %s",
+    (maxDescriptionChars, expected) => {
+      const summary = buildCompactSkillsSummary(
+        [{ meta: { name: "long", description: "x".repeat(240) } }],
+        "read-skill",
+        { maxDescriptionChars },
+      );
+      expect(summary).toContain(` - ${expected} Read with`);
+    },
+  );
+
+  it("normalizes whitespace and composes both helper options", () => {
+    const summary = buildCompactSkillsSummary(
+      [
+        {
+          meta: {
+            name: "normalized",
+            description: "  Read\n  this\t carefully! ",
+          },
+        },
+        { meta: { name: "omitted" } },
+      ],
+      "read-skill",
+      { maxEntries: 1, maxDescriptionChars: 100 },
+    );
+    expect(summary).toContain(" - Read this carefully! Read with");
+    expect(summary).toContain("1 more codebase skills");
+    expect(summary).not.toContain('slug "skill-omitted"');
   });
 });

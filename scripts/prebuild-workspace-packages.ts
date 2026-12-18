@@ -97,6 +97,15 @@ function exportedDistOutputs(packageDir: string): string[] {
 
 const targets: PackageTarget[] = [
   {
+    id: "actions",
+    name: "@agent-native/actions",
+    dir: "packages/actions",
+    expectedOutputs: [
+      ...exportedDistOutputs("packages/actions"),
+      "dist/cli.js",
+    ],
+  },
+  {
     id: "agentkit",
     name: "@agent-native/agentkit",
     dir: "packages/agentkit",
@@ -217,6 +226,7 @@ const targets: PackageTarget[] = [
 const modeTargets: Record<PrebuildMode, string[]> = {
   "agentkit-acceptance": ["agentkit", "design-system", "toolkit", "core"],
   dev: [
+    "actions",
     "agentkit",
     "recap-cli",
     "shared-app-config",
@@ -231,6 +241,7 @@ const modeTargets: Record<PrebuildMode, string[]> = {
     "otel",
   ],
   postinstall: [
+    "actions",
     "agentkit",
     "recap-cli",
     "shared-app-config",
@@ -294,11 +305,33 @@ function clearStaleBuildInfo(
 }
 
 const mode = readMode();
-const selectedTargets = modeTargets[mode].map((id) => {
+const modeSelection = modeTargets[mode].map((id) => {
   const target = targets.find((candidate) => candidate.id === id);
   if (!target) throw new Error(`Unknown prebuild target: ${id}`);
   return target;
 });
+// The CI dist cache restores node_modules/.cache, so that alone doesn't mean pnpm installed the package.
+const isInstalled = (target: PackageTarget) => {
+  const modules = path.join(target.dir, "node_modules");
+  return (
+    existsSync(modules) &&
+    readdirSync(modules).some((entry) => entry !== ".cache")
+  );
+};
+const selectedTargets =
+  mode === "postinstall" ? modeSelection.filter(isInstalled) : modeSelection;
+const skippedTargets = modeSelection.filter(
+  (target) => !selectedTargets.includes(target),
+);
+
+if (skippedTargets.length > 0) {
+  console.log(
+    `[prebuild-workspace-packages] Skipping packages this install left out: ${skippedTargets
+      .map((target) => target.name)
+      .join(", ")}`,
+  );
+}
+if (selectedTargets.length === 0) process.exit(0);
 
 for (const target of selectedTargets) {
   clearStaleBuildInfo(target, { force: mode === "agentkit-acceptance" });

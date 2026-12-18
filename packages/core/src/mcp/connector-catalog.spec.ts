@@ -128,6 +128,7 @@ vi.mock("../server/embed-route.js", () => ({
 vi.mock("./oauth-store.js", () => ({
   MCP_OAUTH_ACCESS_TOKEN_TTL: "30d",
   MCP_OAUTH_ACCESS_TOKEN_TTL_SECONDS: 30 * 86400,
+  getOAuthGrantStanding: vi.fn(async () => "active"),
   getOAuthClient: vi.fn(async () => null),
 }));
 
@@ -1168,7 +1169,10 @@ describe("connector-catalog tier — no connectorCatalog declared", () => {
       run: async () => ({ ok: true }),
     };
     const actions = {
-      "set-resource-visibility": setResourceVisibility,
+      "set-resource-visibility": {
+        ...setResourceVisibility,
+        mcpTool: undefined,
+      },
       "declared-read": read,
       "declared-write": write,
       "unrelated-read": read,

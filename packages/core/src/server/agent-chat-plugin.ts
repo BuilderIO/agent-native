@@ -17,7 +17,6 @@ import {
   getMethod,
   getQuery,
   getHeader,
-  getRequestIP,
   readBody as readH3Body,
   type H3Event,
 } from "h3";
@@ -34,8 +33,7 @@ import {
 } from "../a2a/artifact-response.js";
 import {
   hasConfiguredA2ASecret,
-  isLoopbackAddress,
-  isTrustedLocalRuntime,
+  isTrustedLocalRequest,
 } from "../a2a/auth-policy.js";
 import {
   sanitizeA2ACorrelationId,
@@ -65,6 +63,12 @@ import {
   writeAgentAppModelDefaultSettings,
 } from "../agent/app-model-defaults.js";
 import { approvalKeyWithArguments } from "../agent/approval-key.js";
+import {
+  assertBuilderModelsSelectable,
+  BuilderModelNotSelectableError,
+  ensureBuilderModelKnown,
+} from "../agent/builder-gateway-models.js";
+import { createChatRunHandler } from "../agent/chat-run-handler.js";
 import { CHATGPT_SUBSCRIPTION_ENGINE_NAME } from "../agent/chatgpt-subscription-contract.js";
 import { readDefaultAgentEngineSetting } from "../agent/default-agent-engine.js";
 import { DEFAULT_ANTHROPIC_MODEL } from "../agent/default-model.js";
@@ -103,7 +107,6 @@ import {
 } from "../agent/execution-fence.js";
 import { hostedHarnessSystemPrompt } from "../agent/harness/hosted.js";
 import {
-  createProductionAgentHandler,
   endsAtContinuationBoundary,
   actionsToEngineTools,
   executeAgentToolCall,
@@ -135,6 +138,10 @@ import {
   resolveProviderModelSelectionAtScope,
   type EffectiveProviderModelSelection,
 } from "../agent/provider-model-selection.js";
+import {
+  readThreadAtTurnStart,
+  resolveEditableThreadAtTurnStart,
+} from "../agent/run-context.js";
 import { isRunFailureRetryable } from "../agent/run-failure-retry.js";
 import { startRun, type ActiveRun } from "../agent/run-manager.js";
 import {
@@ -167,6 +174,10 @@ import {
   type ThreadAnnotationSnapshotConflict,
 } from "../agent/thread-data-builder.js";
 import { appendThreadDebugHistory } from "../agent/thread-debug-history.js";
+import {
+  createListToolApprovalPoliciesEntry,
+  LIST_TOOL_APPROVAL_POLICIES_ACTION,
+} from "../agent/tool-approval-list.js";
 import { denyAgentToolApproval } from "../agent/tool-approval-store.js";
 import { attachToolSearch } from "../agent/tool-search.js";
 import type {
@@ -178,6 +189,7 @@ import type {
 } from "../agent/types.js";
 import { getAppConfig } from "../app-config/index.js";
 import { readAppStateForCurrentTab } from "../application-state/script-helpers.js";
+import { isReversibleWriteInlineApprovalAction } from "../approval/reversible-write-policy.js";
 import { runChatThreadDataMigrations } from "../chat-threads/migrations.js";
 import {
   ChatThreadSourceAppRequiredError,
@@ -201,6 +213,7 @@ import {
   retryQueuedSubmissionReceipt,
   renewQueuedSubmissionClaim,
   resolveRunThreadScope,
+  hasThreadAccess,
   resolveThreadAccess,
   resolveThreadAppAccessScope,
   listThreads,
@@ -242,6 +255,7 @@ import {
 } from "../file-upload/thread-image-history.js";
 import {
   filterFrameworkToolGroups,
+  frameworkGroupEnabled,
   resolveFrameworkTools,
   type FrameworkToolGroup,
 } from "../framework-tools.js";
@@ -332,11 +346,7 @@ import {
   reconcileStaleAgentTeamRuns,
   reconcileAgentTeamRunsForOwner,
 } from "./agent-teams.js";
-import {
-  getSession,
-  isLoopbackRequest,
-  registerAuthPublicPaths,
-} from "./auth.js";
+import { getSession, registerAuthPublicPaths } from "./auth.js";
 import { captureError } from "./capture-error.js";
 import { chatTitleRequestFromBody, generateChatTitle } from "./chat-title.js";
 import type { CliWrapperFlags } from "./cli-wrapper-flags.js";
@@ -355,7 +365,11 @@ import { getOrigin } from "./google-oauth.js";
 import { readBody } from "./h3-helpers.js";
 import { loadHostedHarnessConfig } from "./hosted-harness-policy.js";
 import { startIntervalJob } from "./interval-job.js";
-import { isDirectLoopbackRequest } from "./loopback.js";
+import { isLocalDevLoopbackRequest } from "./local-dev-identity.js";
+import {
+  isDirectLoopbackRequest,
+  isLoopbackTrustedEnvironment,
+} from "./loopback.js";
 import { getModelFamilyOverlay } from "./prompts/index.js";
 import { scheduleQueuedSubmissionInboxDrain } from "./queued-submission-inbox-drain.js";
 import {
@@ -565,7 +579,7 @@ import {
   filterDelegatedRegistry,
   filterMcpOnlyActions,
   filterPublicAgentActions,
-  filterDirectA2AActions,
+  resolveDirectA2AAction,
   filterReadOnlyActions,
   isSelectedA2AReceiver,
   shouldSelectedA2AReceiverOwnObjective,
@@ -605,6 +619,9 @@ import { resolveAgentChatMcpOptions } from "./agent-chat/mcp-options.js";
 import {
   resolveA2AAgentDelegationEnabled,
   type AgentChatPluginOptions,
+  type AgentChatRunCompleteOutcome,
+  type AgentChatRunNotStartedDetails,
+  type AgentChatRunProjectionOutcome,
   type NitroPluginDef,
 } from "./agent-chat/plugin-options.js";
 import { finalizeClaimedAgentChatProcessRunFailure } from "./agent-chat/process-run-failure.js";
@@ -639,6 +656,7 @@ import {
   parseSkillFrontmatter,
 } from "./agent-chat/skill-frontmatter.js";
 import { authorizeSweepTrigger } from "./agent-chat/sweep-trigger-auth.js";
+import { privilegedSessionRefusal } from "./privileged-operation.js";
 import { shouldDisableInProcessSweeps } from "./sweep-runtime.js";
 
 export { loadResourcesForPrompt };
@@ -723,7 +741,7 @@ export async function runPostAgentRunComplete(
   callback: AgentChatPluginOptions["onAgentRunComplete"] | undefined,
   scope: AgentChatScope | null | undefined,
   run: ActiveRun,
-  outcome: { turnContinues: boolean } = { turnContinues: false },
+  outcome: AgentChatRunCompleteOutcome = { turnContinues: false },
 ): Promise<void> {
   if (!callback) return;
   try {
@@ -742,6 +760,24 @@ export async function runPostAgentRunComplete(
       },
     });
     console.error("[agent-chat] post-agent-run observer failed:", error);
+  }
+}
+
+export async function notifyRunNotStarted(
+  callback: AgentChatPluginOptions["onAgentRunNotStarted"] | undefined,
+  details: AgentChatRunNotStartedDetails,
+): Promise<void> {
+  if (!callback) return;
+  try {
+    await callback(details);
+  } catch (error) {
+    captureError(error, {
+      route: "agent-chat",
+      aiTraceId: details.runId,
+      tags: { source: "agent-chat", failureClass: "run-not-started-observer" },
+      extra: { runId: details.runId, threadId: details.threadId },
+    });
+    console.error("[agent-chat] run-not-started observer failed:", error);
   }
 }
 
@@ -789,7 +825,9 @@ export function assertAgentChatRunProjectionUpdated(
 
 export async function runAgentChatRunCompletionHooksAfterProjection(
   persistProjection: () => Promise<void>,
-  runCompletionHooks: () => Promise<void>,
+  runCompletionHooks: (
+    projection: AgentChatRunProjectionOutcome,
+  ) => Promise<void>,
 ): Promise<void> {
   let projectionFailed = false;
   let projectionError: unknown;
@@ -801,7 +839,11 @@ export async function runAgentChatRunCompletionHooksAfterProjection(
   }
 
   try {
-    await runCompletionHooks();
+    await runCompletionHooks(
+      projectionFailed
+        ? { status: "failed", error: projectionError }
+        : { status: "updated" },
+    );
   } catch (error) {
     if (projectionFailed) {
       throw new AggregateError(
@@ -1619,7 +1661,8 @@ export function createAgentChatPlugin(
       // AGENT_MODE=production forces production agent constraints even in dev
       const canToggle =
         (env === "development" || env === "test") &&
-        getAppConfig().agent.mode !== "production";
+        getAppConfig().agent.mode !== "production" &&
+        isLoopbackTrustedEnvironment();
       const routePath = options?.path ?? "/_agent-native/agent-chat";
       const streamTokenPath =
         routePath.replace(/\/+$/, "") + AGENT_CHAT_STREAM_TOKEN_SUFFIX;
@@ -2755,18 +2798,16 @@ export function createAgentChatPlugin(
         connect: options?.connectApps,
         durableBackgroundRuns: options?.durableBackgroundRuns,
         executeReadOnlyAction: async ({ action, input, invocationId }) => {
-          const actions = filterDirectA2AActions(
+          const resolved = resolveDirectA2AAction(
             externalFullActions ?? externalActions,
             mcpOptions,
+            action,
+            getRequestContext()?.a2aIdentityAssurance,
           );
-          const entry = actions[action];
-          if (!entry) {
-            return {
-              status: "failed" as const,
-              output:
-                "Unknown or unavailable read-only action. Direct cross-app action mode only accepts explicitly exposed read-only operations; retry creates, updates, deletes, sends, saves, publishes, and other side effects with a natural-language message.",
-            };
+          if ("refused" in resolved) {
+            return { status: "failed" as const, output: resolved.refused };
           }
+          const entry = resolved.entry;
 
           const result = await executeAgentToolCall({
             actions: { [action]: entry },
@@ -2783,7 +2824,7 @@ export function createAgentChatPlugin(
           if (result.status === "approval_required") {
             return {
               status: "failed" as const,
-              output: "Read-only action unexpectedly requires approval",
+              output: "Direct action unexpectedly requires approval",
             };
           }
           return a2aActionResult(result);
@@ -2962,12 +3003,17 @@ export function createAgentChatPlugin(
               }
             }
           }
+          const a2aCredentialOrgId = getRequestOrgId();
           const a2aEngine = await resolveEngine({
             engineOption: options?.engine,
             apiKey: ownerApiKey,
             apiKeyEnvVar: ownerApiKeyEnvVar,
             apiKeyProvenance: ownerApiKeyProvenance,
             appId: options?.appId,
+            credentialIdentity: {
+              userEmail,
+              ...(a2aCredentialOrgId ? { orgId: a2aCredentialOrgId } : {}),
+            },
           });
 
           const devActive = isDevMode();
@@ -3776,6 +3822,8 @@ export function createAgentChatPlugin(
             ? { taskCandidates: mcpOptions.taskCandidates }
             : {}),
           ...(mcpOptions.readOnlyResources ? { readOnlyResources: true } : {}),
+          ...(mcpOptions.servesAnSkill ? { servesAnSkill: true } : {}),
+          ...(mcpOptions.skills?.length ? { skills: mcpOptions.skills } : {}),
           ...(mcpOptions.connectorCatalog
             ? { connectorCatalog: mcpOptions.connectorCatalog }
             : {}),
@@ -4036,7 +4084,10 @@ export function createAgentChatPlugin(
       // HTTP/frontend surface keeps the full `*All` sets so actions with
       // `agentTool: false` (hidden from every agent tool list) remain callable
       // via `useActionMutation` / `callAction` / `/_agent-native/actions/<name>`.
+      let approvalListActions: Record<string, ActionEntry> = {};
       const httpActions: Record<string, ActionEntry> = {
+        [LIST_TOOL_APPROVAL_POLICIES_ACTION]:
+          createListToolApprovalPoliciesEntry(() => approvalListActions),
         ...discoveredActionsAll,
         ...templateScriptsAll,
         ...engineScripts,
@@ -4355,7 +4406,7 @@ export function createAgentChatPlugin(
                 run.runId,
               );
             }),
-          async () => {
+          async (projection) => {
             // Checkpoint creation is part of durable turn completion. The helper
             // catches and reports its own failures, so a broken app checkpoint does
             // not strand the run while a successful checkpoint cannot be lost when
@@ -4369,7 +4420,7 @@ export function createAgentChatPlugin(
               options?.onAgentRunComplete,
               chatScope,
               run,
-              { turnContinues: endsAtContinuationBoundary(run) },
+              { turnContinues: endsAtContinuationBoundary(run), projection },
             );
           },
         );
@@ -4644,12 +4695,12 @@ export function createAgentChatPlugin(
               });
             }
             const sourceAppId = pluginSourceAppId(options, getAppConfig());
-            if (sourceAppId) {
+            if (sourceAppId && !thread.source?.appId) {
               await setThreadSourceIfMissing(threadId, ownerEmail, {
                 appId: sourceAppId,
               });
             }
-            const access = await resolveThreadAccess(
+            const access = await hasThreadAccess(
               ownerEmail,
               threadId,
               "editor",
@@ -4843,6 +4894,7 @@ export function createAgentChatPlugin(
         message: string;
         attachments?: AgentChatAttachment[];
         queuedMessageId?: string;
+        queuedMessageClaimId?: string;
         agentKitMessageId?: string;
         submissionExpiresAt?: unknown;
         retryContext: RefusedTurnRetryContext;
@@ -4856,6 +4908,12 @@ export function createAgentChatPlugin(
           { failure_code: details.failure.code, stage: "not_started" },
           options?.appId,
         );
+        await notifyRunNotStarted(options?.onAgentRunNotStarted, {
+          runId: details.runId,
+          turnId: details.turnId,
+          threadId: details.threadId,
+          failure: details.failure,
+        });
         try {
           await persistSubmittedUserMessage(details);
         } catch (error) {
@@ -4889,7 +4947,7 @@ export function createAgentChatPlugin(
           });
         }
 
-        const existingThread = await getThread(details.threadId);
+        const existingThread = await readThreadAtTurnStart(details.threadId);
         if (!existingThread) return undefined;
         if (
           threadScopeMismatch(
@@ -4904,11 +4962,10 @@ export function createAgentChatPlugin(
         }
 
         const orgId = await getOrgIdFromEvent(details.event);
-        const thread = await resolveThreadAccess(
+        const thread = await resolveEditableThreadAtTurnStart(
           details.ownerEmail,
           details.threadId,
-          "editor",
-          { orgId },
+          orgId,
         );
         if (!thread)
           throw createError({
@@ -5506,7 +5563,8 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           : "";
 
       const prodHandlerActions = leanPrompt ? leanActions : prodActions;
-      const prodHandler = createProductionAgentHandler({
+      approvalListActions = prodHandlerActions;
+      const prodHandler = createChatRunHandler({
         assertAiSetupReady: requireAgentChatAiSetup,
         actions: prodHandlerActions,
         systemPrompt: async (event: any) => {
@@ -5626,6 +5684,10 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
         },
         model: resolveConfiguredAgentModel(options),
         appId: options?.appId,
+        workspaceAppDiscovery: frameworkGroupEnabled(
+          disabledFrameworkGroups,
+          "workspaceApps",
+        ),
         hostedHarnessConfig,
         apiKey: options?.apiKey,
         ...resolveInteractiveAgentRunOptions(options),
@@ -5734,7 +5796,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
 
       const anonymousHandler =
         options?.anonymousOwner && options.anonymousReadOnly !== false
-          ? createProductionAgentHandler({
+          ? createChatRunHandler({
               assertAiSetupReady: requireAgentChatAiSetup,
               actions: anonymousReadOnlyActions,
               systemPrompt: async (event: any) => {
@@ -5811,8 +5873,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           : null;
 
       // Build the dev handler (with filesystem/bash/db tools) if environment allows toggling
-      let devHandler: ReturnType<typeof createProductionAgentHandler> | null =
-        null;
+      let devHandler: ReturnType<typeof createChatRunHandler> | null = null;
       if (canToggle) {
         const { createDevScriptRegistry } =
           await import("../scripts/dev/index.js");
@@ -5919,7 +5980,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
         // call back into the fully-assembled devActions registry.
         devRunCodeToolActions = devActions;
         reservedActionRegistries.push(devActions);
-        devHandler = createProductionAgentHandler({
+        devHandler = createChatRunHandler({
           assertAiSetupReady: requireAgentChatAiSetup,
           actions: devActions,
           resolveAdditionalActions: (details) =>
@@ -6010,6 +6071,10 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           },
           model: resolveConfiguredAgentModel(options),
           appId: options?.appId,
+          workspaceAppDiscovery: frameworkGroupEnabled(
+            disabledFrameworkGroups,
+            "workspaceApps",
+          ),
           apiKey: options?.apiKey,
           ...resolveInteractiveAgentRunOptions(options),
           jevContextCompact: leanPrompt || lazyContext,
@@ -6174,17 +6239,12 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               setResponseStatus(event, 401);
               return { error: "Invalid or expired processor token" };
             }
-          } else {
-            const loopback = isLoopbackAddress(
-              getRequestIP(event, { xForwardedFor: false }),
-            );
-            if (!isTrustedLocalRuntime({ loopback })) {
-              setResponseStatus(event, 503);
-              return {
-                error:
-                  "Agent Teams processor not configured — set A2A_SECRET on this deployment (or A2A_ALLOW_UNSIGNED_INTERNAL=1 for trusted local dev).",
-              };
-            }
+          } else if (!isTrustedLocalRequest(event)) {
+            setResponseStatus(event, 503);
+            return {
+              error:
+                "Agent Teams processor not configured — set A2A_SECRET on this deployment (or A2A_ALLOW_UNSIGNED_INTERNAL=1 for trusted local dev).",
+            };
           }
 
           try {
@@ -6228,6 +6288,9 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                   })) ??
                   engine.defaultModel ??
                   resolvedModel;
+                if (engine.name === "builder") {
+                  await ensureBuilderModelKnown(modelCandidate);
+                }
                 const model = normalizeModelForEngine(engine, modelCandidate);
                 // Intentionally NOT setting `initialToolNames` here (unlike
                 // schedulerDeps/dispatcher above). `AgentTeamRunConfig.actions`
@@ -6383,7 +6446,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               ? { orgScope: "personal" as const }
               : {}),
             requestOrigin: getForwardedRequestOrigin(event),
-            isLoopbackRequest: isLoopbackRequest(event),
+            isLoopbackRequest: isLocalDevLoopbackRequest(event),
             isDirectLoopbackRequest: isDirectLoopbackRequest(event),
           },
           async () => {
@@ -6480,6 +6543,8 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             setResponseStatus(event, 405);
             return { error: "Method not allowed" };
           }
+          const privilegedRefusal = await privilegedSessionRefusal(event);
+          if (privilegedRefusal) return privilegedRefusal;
 
           const ctx = await resolveModelDefaultsContext(event);
           if (ctx.ok === false) {
@@ -6558,7 +6623,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                   ? { orgScope: "personal" as const }
                   : {}),
                 requestOrigin: getForwardedRequestOrigin(event),
-                isLoopbackRequest: isLoopbackRequest(event),
+                isLoopbackRequest: isLocalDevLoopbackRequest(event),
                 isDirectLoopbackRequest: isDirectLoopbackRequest(event),
               },
               () => listChatGPTSubscriptionModels(ctx.userEmail),
@@ -6571,14 +6636,16 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               };
             }
           }
-          if (
-            entry.name === "builder" &&
-            normalizeModelForEngine(entry, model) !== model
-          ) {
-            setResponseStatus(event, 400);
-            return {
-              error: `Model "${model}" is not supported by Builder. Choose one of: ${entry.supportedModels.join(", ")}`,
-            };
+          if (entry.name === "builder") {
+            try {
+              await assertBuilderModelsSelectable([model]);
+            } catch (error) {
+              if (!(error instanceof BuilderModelNotSelectableError)) {
+                throw error;
+              }
+              setResponseStatus(event, error.statusCode);
+              return { error: error.message };
+            }
           }
 
           await writeAgentAppModelDefaultSettings(
@@ -6607,6 +6674,8 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             setResponseStatus(event, 405);
             return { error: "Method not allowed" };
           }
+          const privilegedRefusal = await privilegedSessionRefusal(event);
+          if (privilegedRefusal) return privilegedRefusal;
 
           const body = await readBody(event);
           const { key, provider: rawProvider } = body as {
@@ -6769,6 +6838,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           const skills: Array<{
             name: string;
             description?: string;
+            argumentHint?: string;
             path: string;
             source: "codebase" | "resource";
           }> = [];
@@ -6811,6 +6881,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               skills.push({
                 name: skillName,
                 description: skill.meta.description || fm.description,
+                ...(fm.argumentHint ? { argumentHint: fm.argumentHint } : {}),
                 path: `${skill.dir}/SKILL.md`,
                 source: "codebase",
               });
@@ -6887,6 +6958,9 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                       skills.push({
                         name: skillName,
                         description: fm.description,
+                        ...(fm.argumentHint
+                          ? { argumentHint: fm.argumentHint }
+                          : {}),
                         path: skillRelPath,
                         source: "codebase",
                       });
@@ -6961,6 +7035,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             skills.push({
               name: skillName,
               description: fm.description,
+              ...(fm.argumentHint ? { argumentHint: fm.argumentHint } : {}),
               path: r.path,
               source: "resource",
             });
@@ -7426,9 +7501,12 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           });
           const titleRequestContext = {
             userEmail: ownerEmail,
+            ...(titleOwnerContext.authUserId
+              ? { authUserId: titleOwnerContext.authUserId }
+              : {}),
             ...orgScope,
             requestOrigin: getForwardedRequestOrigin(event),
-            isLoopbackRequest: isLoopbackRequest(event),
+            isLoopbackRequest: isLocalDevLoopbackRequest(event),
             isDirectLoopbackRequest: isDirectLoopbackRequest(event),
           };
           await runWithRequestContext(titleRequestContext, () =>
@@ -7968,6 +8046,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 ? { startMessageId }
                 : {}),
               startedAt: run.startedAt,
+              ...(run.model == null ? {} : { model: run.model }),
               status: run.status,
               heartbeatAt: run.heartbeatAt,
               completedAt: run.completedAt,
@@ -9002,7 +9081,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                     userEmail: owner,
                     ...orgScope,
                     requestOrigin: getForwardedRequestOrigin(event),
-                    isLoopbackRequest: isLoopbackRequest(event),
+                    isLoopbackRequest: isLocalDevLoopbackRequest(event),
                     isDirectLoopbackRequest: isDirectLoopbackRequest(event),
                   },
                   () => requireAgentChatAiSetup(),
@@ -10579,16 +10658,10 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             };
           }
 
-          // Validate + HMAC-authenticate the self-dispatch and prepare the
-          // background-worker body. Pure decision (unit-tested in
-          // durable-background.spec.ts); the route only wires it to h3. This
-          // handler DOES have the h3 event, so it can see the real socket
-          // peer — thread the loopback signal through so unsigned local-dev
-          // self-dispatch (no A2A_SECRET) still works over 127.0.0.1/::1.
           const prepared = prepareProcessRunRequest(
             processBody,
             getHeader(event, "authorization"),
-            isLoopbackAddress(getRequestIP(event, { xForwardedFor: false })),
+            event,
           );
           if (!prepared.ok) {
             // DIAGNOSTIC: record the auth/validation failure ONTO the run
@@ -10696,6 +10769,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             runtimeGlobals.__AGENT_NATIVE_BACKGROUND_RUNTIME_EXPECTED__ = true;
           }
           let stopBackgroundSetupHeartbeat = true;
+          let workerHandlerInvoked = false;
           const reportFailureFinalizationError = (error: unknown) => {
             console.error(
               "[agent-chat] _process-run failure finalization failed:",
@@ -10834,6 +10908,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               if (turnGrant)
                 event.context[VERIFIED_TURN_GRANT_CONTEXT_KEY] = turnGrant;
             }
+            workerHandlerInvoked = true;
             const result = await invokeAgentChatHandler(event);
             const responseStatus = getResponseStatus(event);
             if (responseStatus >= 400) {
@@ -10871,14 +10946,16 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 runId: prepared.runId,
               },
             });
-            try {
-              await finalizeClaimedAgentChatProcessRunFailure(
-                prepared.runId,
-                err,
-              );
-            } catch (finalizationError) {
-              stopBackgroundSetupHeartbeat = false;
-              reportFailureFinalizationError(finalizationError);
+            if (workerHandlerInvoked) {
+              try {
+                await finalizeClaimedAgentChatProcessRunFailure(
+                  prepared.runId,
+                  err,
+                );
+              } catch (finalizationError) {
+                stopBackgroundSetupHeartbeat = false;
+                reportFailureFinalizationError(finalizationError);
+              }
             }
             setResponseStatus(event, 500);
             return { error: "process-run failed" };
@@ -10935,7 +11012,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             return { error: "Method not allowed" };
           }
           setResponseHeader(event, "Cache-Control", "no-store");
-          return { [AGENT_NATIVE_SUBMISSION_DEADLINES_CAPABILITY_ID]: true };
+          return agentChatCapabilities(httpActions);
         }),
       );
 
@@ -11014,6 +11091,9 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               : []),
             ...(job?.meta.mcpTools ?? []),
           ],
+          ...(options?.resolveActionSurface
+            ? { resolveActionSurface: options.resolveActionSurface }
+            : {}),
           apiKey: options?.apiKey,
           model: resolveConfiguredAgentModel(options),
           appId: options?.appId,
@@ -11245,23 +11325,6 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               return null;
             });
             const triggerAvailability = scheduledTriggerAvailability();
-            if (unclaimedBackgroundRuns === null) {
-              setResponseStatus(event, 500);
-              return {
-                ok: false,
-                staleRunsReaped,
-                expiredAgentHarnessFollowUps,
-                expiredAgentHarnessApprovals,
-                staleAgentTeamRuns,
-                queuedSubmissionDrain,
-                chatHealth,
-                automationFailureAlerts,
-                unclaimedBackgroundRuns,
-                appSweepHandlers,
-                jobsSkipped: true,
-                jobsSkippedReason: "unclaimed-background-sweep-failed",
-              };
-            }
             const incompleteSteps = [
               staleRunReapIncomplete && "staleRunsReaped",
               agentHarnessFollowUpRecoveryIncomplete &&
@@ -11275,6 +11338,9 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 "queuedSubmissionDrain",
               (staleAgentTeamRuns === null || staleAgentTeamRuns.failed > 0) &&
                 "staleAgentTeamRuns",
+              (unclaimedBackgroundRuns === null ||
+                unclaimedBackgroundRuns.failed > 0) &&
+                "unclaimedBackgroundRuns",
             ].filter((step): step is string => typeof step === "string");
             if (incompleteSteps.length > 0) {
               console.error("[recurring-jobs] Sweep incomplete:", {
@@ -11287,6 +11353,24 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 automationFailureAlerts,
                 appSweepHandlers,
               });
+            }
+            if (unclaimedBackgroundRuns === null) {
+              setResponseStatus(event, 500);
+              return {
+                ok: false,
+                staleRunsReaped,
+                expiredAgentHarnessFollowUps,
+                expiredAgentHarnessApprovals,
+                staleAgentTeamRuns,
+                queuedSubmissionDrain,
+                chatHealth,
+                automationFailureAlerts,
+                unclaimedBackgroundRuns,
+                appSweepHandlers,
+                incompleteSteps,
+                jobsSkipped: true,
+                jobsSkippedReason: "unclaimed-background-sweep-failed",
+              };
             }
             if (!triggerAvailability.available) {
               if (incompleteSteps.length > 0) {
@@ -11312,6 +11396,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 automationFailureAlerts,
                 unclaimedBackgroundRuns,
                 appSweepHandlers,
+                incompleteSteps,
                 jobsSkipped: true,
                 jobsSkippedReason: triggerAvailability.reason,
               };
@@ -11331,6 +11416,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                   automationFailureAlerts,
                   unclaimedBackgroundRuns,
                   appSweepHandlers,
+                  incompleteSteps,
                 };
               }
               await recordNetlifyIdleSweep({
@@ -11357,8 +11443,10 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               console.error("[recurring-jobs] Sweep route failed:", error);
               setResponseStatus(event, 500);
               return {
+                ok: false,
                 error: "Recurring-job sweep failed",
                 staleRunsReaped,
+                expiredAgentHarnessFollowUps,
                 expiredAgentHarnessApprovals,
                 staleAgentTeamRuns,
                 queuedSubmissionDrain,
@@ -11366,6 +11454,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 automationFailureAlerts,
                 unclaimedBackgroundRuns,
                 appSweepHandlers,
+                incompleteSteps: [...incompleteSteps, "processRecurringJobs"],
               };
             }
           }),
@@ -11691,6 +11780,9 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
         await import("../triggers/dispatcher.js");
       await initTriggerDispatcher({
         getActions: getBackgroundActionEntries,
+        ...(options?.resolveActionSurface
+          ? { resolveActionSurface: options.resolveActionSurface }
+          : {}),
         getWorkspaceAppContext: getBackgroundWorkspaceAppContext,
         getSystemPrompt: async (owner: string) => {
           const resources = await loadResourcesForPrompt(
@@ -11822,6 +11914,26 @@ export function capabilitiesRouteMatches(
     capabilitiesRouteRequestPath(event),
     capabilitiesPath,
   );
+}
+
+export const ASK_BEFORE_ROW_CHANGES_CAPABILITY_ID =
+  "x-agent-native-ask-before-row-changes" as const;
+
+export function agentChatCapabilities(
+  actions: Record<
+    string,
+    Pick<ActionEntry, "needsApproval" | "userTurn" | "requiresUserTurn">
+  >,
+): Record<string, true> {
+  const usesRowChangeApproval = Object.values(actions).some((entry) =>
+    isReversibleWriteInlineApprovalAction(entry),
+  );
+  return {
+    [AGENT_NATIVE_SUBMISSION_DEADLINES_CAPABILITY_ID]: true,
+    ...(usesRowChangeApproval
+      ? { [ASK_BEFORE_ROW_CHANGES_CAPABILITY_ID]: true }
+      : {}),
+  };
 }
 
 export function matchesCapabilitiesRoutePath(

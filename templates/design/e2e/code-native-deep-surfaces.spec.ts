@@ -202,7 +202,10 @@ test("component boolean and text prop controls persist through reload", async ({
     "data-agent-native-prop-disabled",
     "true",
   );
-  const labelInput = componentSection.locator("input").first();
+  const labelInput = componentSection.getByRole("textbox", {
+    name: "label",
+    exact: true,
+  });
   await expect(labelInput).toHaveValue("Initial label");
   await labelInput.fill("Updated label");
   await waitForAction(page, "apply-component-prop-edit", async () => {
@@ -229,7 +232,9 @@ test("component boolean and text prop controls persist through reload", async ({
     "Updated label",
   );
   await expect(
-    page.getByTestId("component-section").locator("input").first(),
+    page
+      .getByTestId("component-section")
+      .getByRole("textbox", { name: "label", exact: true }),
   ).toHaveValue("Updated label");
 });
 
@@ -349,4 +354,53 @@ test("export actions include multi-file content across HTML, SVG, ZIP, and PDF p
   expect(pdf.files.map((file: { filename: string }) => file.filename)).toEqual(
     expect.arrayContaining(["index.html", "secondary.html", "theme.css"]),
   );
+});
+
+test("standalone HTML mounts a React screen with responsive CSS and a working event handler", async ({
+  app,
+  browser,
+}) => {
+  const created = await postAction(app.page, "create-design", {
+    title: "Standalone React counter",
+  });
+  app.adopt(created.id);
+  await postAction(app.page, "create-file", {
+    designId: created.id,
+    filename: "Counter.jsx",
+    fileType: "jsx",
+    content: `import { useState } from "react";
+      const css = ".counter{display:flex;flex-direction:row;gap:14px}@media(max-width:600px){.counter{flex-direction:column;gap:8px}}";
+      export default function Counter() {
+        const [count, setCount] = useState(0);
+        return <><style>{css}</style><main className="counter" data-agent-native-node-id="card">
+          <button data-agent-native-node-id="button" onClick={() => setCount(count + 1)}>Increment</button>
+          <output data-agent-native-node-id="count">{count}</output>
+        </main></>;
+      }`,
+  });
+  const exported = await postAction(app.page, "export-html", {
+    id: created.id,
+  });
+  const preview = await browser.newPage();
+  try {
+    await preview.route(/^https?:/, (route) => route.abort());
+    for (const [width, direction, gap] of [
+      [1440, "row", "14px"],
+      [390, "column", "8px"],
+    ] as const) {
+      await preview.setViewportSize({ width, height: 800 });
+      await preview.setContent(exported.html);
+      const card = preview.locator('[data-agent-native-node-id="card"]');
+      await expect(card).toHaveCSS("flex-direction", direction);
+      await expect(card).toHaveCSS("gap", gap);
+      const count = card.locator('[data-agent-native-node-id="count"]');
+      await expect(count).toHaveText("0");
+      const button = card.locator('[data-agent-native-node-id="button"]');
+      await expect(button).toHaveText("Increment");
+      await button.click();
+      await expect(count).toHaveText("1");
+    }
+  } finally {
+    await preview.close();
+  }
 });

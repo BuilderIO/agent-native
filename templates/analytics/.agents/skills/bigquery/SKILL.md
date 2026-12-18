@@ -42,19 +42,18 @@ table; `BIGQUERY_PROJECT_ID` is only the default project.
 
 ## Warehouse Table Priority (CRITICAL)
 
-**Always prefer dbt-built warehouse tables before raw source tables.** They are warehouse data, not owner-approved Semantic Layer definitions; for an owner-defined metric, use the dbt step (step 0 of the source order) first.
+**Prefer curated, modeled tables over raw source tables.** dbt-built models are warehouse data, not owner-approved Semantic Layer definitions; for an owner-defined metric, use the dbt step (step 0 of the source order) first.
 
-1. `dbt_mart.*` — dbt-built, first choice for business-level data (deals, contracts, subscriptions, customers, companies).
-2. `dbt_analytics.*` — dbt-built, first choice for reporting views and aggregated metrics.
-3. `dbt_staging_bigquery.*` — for raw staged data (pageviews, signups) when dbt_mart/analytics don't have it.
-4. `dbt_intermediate.*` — for joins/transforms when no mart or analytics table exists.
-5. `analytics.*` / `amplitude.*` / raw tables — last resort only, when no dbt equivalent exists.
+The datasets the connection can read come from its BigQuery IAM grants, not from this app. Discover them with `find-data` and `search-bigquery-schema`; never assume a dataset exists because another warehouse has it. Among what is visible:
 
-**Never query raw source tables if a dbt model covers the same data.** dbt models
+1. Mart or reporting models (dbt marts, dimensional and aggregate tables) for business-level questions.
+2. Staging or intermediate models when no mart covers the data.
+3. Raw source tables only when no modeled table covers the same data.
+
+**Never query raw source tables if a modeled table covers the same data.** Models
 are deduplicated, tested, and have canonical column names. Raw tables may have
-duplicates, schema drift, and inconsistent naming.
-
-**Avoid `dbt_dev.*`** — development schema, excluded globally.
+duplicates, schema drift, and inconsistent naming. Skip development or personal
+schemas (for example `dbt_dev` or `dbt_<name>`) unless the user asks for them.
 
 ## Always Bound Queries by Date
 
@@ -141,18 +140,9 @@ prefer saving a reviewed dictionary update once the meaning is clear.
   corrective attempts; only surface to the user if it still fails or the error
   is non-recoverable (missing credentials, permission, quota).
 
-## Column Name Differences (Common Bug Sources)
+## Column Names
 
-| Spec Column           | Actual Column              | Table           |
-| --------------------- | -------------------------- | --------------- |
-| `first_pageview_date` | `created_date` (TIMESTAMP) | first_pageviews |
-| `channel` (pageviews) | `first_touch_channel`      | all_pageviews   |
-| `referrer`            | `c_referrer`               | all_pageviews   |
-| `referrer_channel`    | `session_channel`          | all_pageviews   |
-| `user_create_date`    | `user_create_d`            | product_signups |
-| `deal_stage`          | `stage_name`               | dim_deals       |
-| `deal_amount`         | `amount`                   | dim_deals       |
-
+Spec documents and dashboards often name columns differently from the table.
 Always verify with `search-bigquery-schema` before writing SQL against an unfamiliar table.
 
 ## Join Paths — Identity Stitching Rule

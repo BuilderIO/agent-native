@@ -7,6 +7,7 @@ import {
   AUTH_SIGNUP_INVITE_ONLY_CODE,
 } from "../shared/auth-copy.js";
 import { hasAutoJoinDomainMatch } from "./auto-join-domain.js";
+import { askSignupPolicies, hasSignupPolicies } from "./signup-policies.js";
 
 export const INVITE_ONLY_SIGNUP_CODE = AUTH_SIGNUP_INVITE_ONLY_CODE;
 
@@ -60,31 +61,50 @@ export function isDeploymentEmailDomainRefused(
   return !isDeploymentEmailDomainAllowed(email);
 }
 
-export async function isSignupAdmitted(user: {
-  email?: string | null;
-  emailVerified?: boolean | null;
-}): Promise<boolean> {
-  const access = getAppConfig().access;
-  if (!isDeploymentEmailAllowed(user)) return false;
-  if (access.signup === "open") return true;
-
-  const email = user.email?.trim().toLowerCase();
-  if (!email) return false;
-  if (isBootstrapAdmin(email)) return true;
-
+async function hasPendingInvitation(email: string): Promise<boolean> {
   try {
-    const { rows: invitations } = await getDbExec().execute({
+    const { rows } = await getDbExec().execute({
       sql: `SELECT 1 FROM org_invitations
             WHERE LOWER(email) = ? AND status = 'pending'
             LIMIT 1`,
       args: [email],
     });
-    if (invitations.length > 0) return true;
+    return rows.length > 0;
   } catch (error) {
     if (!isMissingInvitationsTable(error)) throw error;
+    return false;
   }
-  if (user.emailVerified !== true) return false;
-  return hasAutoJoinDomainMatch(email);
+}
+
+export async function isSignupAdmitted(user: {
+  email?: string | null;
+  emailVerified?: boolean | null;
+}): Promise<boolean> {
+  const { signup } = getAppConfig().access;
+  if (!isDeploymentEmailAllowed(user)) return false;
+  const appDecides = signup === "app";
+  if (signup === "open" && !hasSignupPolicies()) return true;
+
+  const email = user.email?.trim().toLowerCase();
+  if (!email) return false;
+  if (isBootstrapAdmin(email)) return true;
+
+  const emailVerified = user.emailVerified === true;
+  let invited: boolean | undefined;
+  if (signup === "invited") {
+    invited = await hasPendingInvitation(email);
+    if (!invited && !(emailVerified && (await hasAutoJoinDomainMatch(email)))) {
+      return false;
+    }
+  }
+  if (!hasSignupPolicies()) return !appDecides;
+
+  const answer = await askSignupPolicies({
+    email,
+    emailVerified,
+    hasPendingInvitation: invited ?? (await hasPendingInvitation(email)),
+  });
+  return answer === "admitted" || (answer === undefined && !appDecides);
 }
 
 export async function enforceSignupAdmission(

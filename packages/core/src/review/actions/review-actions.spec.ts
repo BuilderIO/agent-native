@@ -25,11 +25,20 @@ const rawClient = {
       return { rows, rowsAffected: rows.length };
     }
     const info = await stmt.run(...args);
+    if (
+      input.sql.includes("UPDATE agent_review_comments") &&
+      input.sql.includes("revision = revision + 1")
+    ) {
+      const run = afterReviewCommentUpdate.run;
+      afterReviewCommentUpdate.run = null;
+      await run?.();
+    }
     return { rows: [], rowsAffected: info.changes };
   }),
 };
 
 vi.mock("../../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => rawClient,
   isProductionServerlessFunctionRuntime: () => false,
 }));
@@ -48,6 +57,9 @@ vi.mock("../../file-upload/registry.js", async (importOriginal) => ({
 // Runs once after an action reads a comment, as a write landing between that
 // read and the action's save would.
 const afterCommentRead = vi.hoisted(() => ({
+  run: null as null | (() => Promise<void>),
+}));
+const afterReviewCommentUpdate = vi.hoisted(() => ({
   run: null as null | (() => Promise<void>),
 }));
 vi.mock("../store.js", async (importOriginal) => {
@@ -125,7 +137,8 @@ const { __resetStoreLedgerSnapshotForTests } =
 
 beforeEach(async () => {
   afterCommentRead.run = null;
-  pglite = await createTestPglite();
+  afterReviewCommentUpdate.run = null;
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   __resetStoreLedgerSnapshotForTests();
   rawClient.execute.mockClear();
   __resetReviewInitForTests();
@@ -458,6 +471,39 @@ it("lets a resource choose who may resolve its threads", async () => {
   ).resolves.toMatchObject({ resolved: true });
 });
 
+it("refuses to resolve a thread on a resource whose comments the app writes", async () => {
+  const message = "Deck comments are written with the deck's own actions.";
+  registerReviewableResource({
+    type: "deck",
+    resolveAccess: () => ({
+      role: "owner",
+      ownerEmail: OWNER_EMAIL,
+      orgId: null,
+      visibility: "private",
+    }),
+    comments: { resolveRole: "viewer" },
+    commentsWrittenByApp: message,
+  });
+  const onDeck = await insertReviewComment({
+    resourceType: "deck",
+    resourceId: "deck-1",
+    body: "Review",
+    ownerEmail: OWNER_EMAIL,
+  });
+
+  await expect(
+    resolveReviewThreadAction.run(
+      { resourceType: "deck", resourceId: "deck-1", threadId: onDeck.threadId },
+      { userEmail: OWNER_EMAIL, caller: "frontend" },
+    ),
+  ).rejects.toThrow(message);
+  const { rows } = await pglite.query(
+    "SELECT status FROM agent_review_comments WHERE id = $1",
+    [onDeck.id],
+  );
+  expect(rows).toEqual([{ status: "open" }]);
+});
+
 describe("review actions", () => {
   it("claims a notification recipient once across concurrent retries", async () => {
     const [first, second] = await Promise.all([
@@ -668,6 +714,61 @@ describe("review actions", () => {
         { userEmail: EDITOR_EMAIL, caller: "frontend" },
       ),
     ).rejects.toThrow("submission ID conflicts");
+  });
+
+  it("returns not_found for missing and wrong-resource comments", async () => {
+    const comment = await insertReviewComment({
+      resourceType: "doc",
+      resourceId: "public",
+      body: "Review",
+      authorEmail: COMMENTER_EMAIL,
+      visibility: "public",
+    });
+    const edit = (commentId: string, resourceId: string) =>
+      updateReviewCommentAction.run(
+        { resourceType: "doc", resourceId, commentId, body: "Updated" },
+        { userEmail: EDITOR_EMAIL },
+      );
+
+    await expect(edit("missing-comment", "private")).rejects.toMatchObject({
+      statusCode: 404,
+      errorCode: "not_found",
+    });
+    await expect(edit(comment.id, "private")).rejects.toMatchObject({
+      statusCode: 404,
+      errorCode: "not_found",
+    });
+  });
+
+  it("returns not_found when a comment disappears after its update", async () => {
+    const comment = await insertReviewComment({
+      resourceType: "doc",
+      resourceId: "public",
+      body: "Review",
+      authorEmail: COMMENTER_EMAIL,
+      visibility: "public",
+    });
+    afterReviewCommentUpdate.run = async () => {
+      await rawClient.execute({
+        sql: "DELETE FROM agent_review_comments WHERE id = ?",
+        args: [comment.id],
+      });
+    };
+
+    await expect(
+      updateReviewCommentAction.run(
+        {
+          resourceType: "doc",
+          resourceId: "public",
+          commentId: comment.id,
+          body: "Updated",
+        },
+        { userEmail: COMMENTER_EMAIL },
+      ),
+    ).rejects.toMatchObject({
+      statusCode: 404,
+      errorCode: "not_found",
+    });
   });
 
   it("lets authors edit bodies and editors move anchors within the resource", async () => {

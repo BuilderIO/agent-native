@@ -53,3 +53,26 @@ describe("withDefaultSocialImage", () => {
     expect(metaProperty(meta, "og:type")).toBe("website");
   });
 });
+
+describe("Agent-Native homepage metadata", () => {
+  it("shares the product slogan and image across search and social cards", async () => {
+    const { STORE_META } = await import("./components/store-site/store-meta");
+    const meta = STORE_META.home;
+    const slogan = "Apps that adapt to every person.";
+    // oracle-change: Store metadata uses the same middle dot as listing titles.
+    const title = "Agent-Native · " + slogan;
+    expect(meta).toContainEqual({ title });
+    expect(metaProperty(meta, "og:title")).toBe(title);
+    expect(meta).toContainEqual({ name: "twitter:title", content: title });
+    const description = metaProperty(meta, "og:description");
+    expect(description).toContain("open-source apps");
+    for (const name of ["description", "twitter:description"]) {
+      expect(meta).toContainEqual({ name, content: description });
+    }
+    const image = metaProperty(meta, "og:image");
+    expect.assert(image);
+    expect(new URL(image).searchParams.get("title")).toBe(slogan);
+    expect(meta).toContainEqual({ name: "twitter:image", content: image });
+    expect(metaProperty(withDefaultSocialImage([]), "og:image")).toBe(image);
+  });
+});

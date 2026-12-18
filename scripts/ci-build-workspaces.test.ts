@@ -4,7 +4,9 @@ import test from "node:test";
 import {
   buildPasses,
   isPrerenderConfig,
+  parseShard,
   parseWorkspaceFilters,
+  shardNames,
 } from "./ci-build-workspaces.ts";
 
 test("recognizes a React Router config that prerenders", () => {
@@ -111,8 +113,46 @@ test("runs a single pass when nothing selected prerenders", () => {
   );
 });
 
+test("deals each heavy app to a different shard", () => {
+  const names = [
+    "@agent-native/docs",
+    "a",
+    "b",
+    "content",
+    "dispatch",
+    "slides",
+    "z",
+  ];
+  assert.deepEqual(
+    [2, 3, 4].map((index) =>
+      shardNames(names, { index, total: 4 }).filter((n) =>
+        ["content", "dispatch", "slides"].includes(n),
+      ),
+    ),
+    [["content"], ["dispatch"], ["slides"]],
+  );
+});
+
 test("refuses missing or malformed workspace filters", () => {
   assert.throws(() => parseWorkspaceFilters(undefined), /--full/);
   assert.throws(() => parseWorkspaceFilters('{"a":1}'), /JSON array/);
   assert.deepEqual(parseWorkspaceFilters('["a...", "b"]'), ["a...", "b"]);
+});
+
+test("shards cover every workspace exactly once", () => {
+  const names = ["d", "a", "@agent-native/docs", "c", "b", "e"];
+  const parts = [1, 2, 3].map((index) =>
+    shardNames(names, { index, total: 3 }),
+  );
+  assert.deepEqual(parts, [
+    ["@agent-native/docs"],
+    ["a", "c", "e"],
+    ["b", "d"],
+  ]);
+  assert.deepEqual(parseShard(["--shard=2/3"]), { index: 2, total: 3 });
+  assert.throws(() => parseShard(["--shard=4/3"]));
+  assert.deepEqual(
+    [1, 2].map((index) => shardNames(["a", "b", "c"], { index, total: 2 })),
+    [["a", "c"], ["b"]],
+  );
 });

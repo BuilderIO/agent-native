@@ -2135,6 +2135,9 @@ export function renderFirstPartyAnalyticsBigQuerySql(
   );
 }
 
+// Must match the LIMIT in renderFirstPartyAnalyticsBigQueryRequestSql.
+const FIRST_PARTY_BIGQUERY_ROW_LIMIT = 5000;
+
 export function renderFirstPartyAnalyticsBigQueryRequestSql(
   scopedSql: string,
   args: Array<string | null>,
@@ -2159,6 +2162,8 @@ export async function queryFirstPartyAnalyticsInBigQuery(
     signal?: AbortSignal;
     /** Stopped by this or by `timeoutMs`, the job is left for a later call. */
     resumeAfter?: AbortSignal;
+    claimJob?: () => Promise<boolean>;
+    onUncachedResult?: () => void;
     trace?: BigQueryQueryTrace;
   } = {},
 ): Promise<AnalyticsQueryResult> {
@@ -2203,6 +2208,10 @@ export async function queryFirstPartyAnalyticsInBigQuery(
         maxBytesBilled: options.maxBytesBilled,
         ...(signal ? { signal } : {}),
         ...(resumeAfter ? { resumeAfter } : {}),
+        ...(options.claimJob ? { claimJob: options.claimJob } : {}),
+        ...(options.onUncachedResult
+          ? { onUncachedResult: options.onUncachedResult }
+          : {}),
         ...(options.trace ? { trace: options.trace } : {}),
         ...(eventsSource?.source === "model" && sourceGeneration
           ? { sourceGeneration }
@@ -2230,7 +2239,12 @@ export async function queryFirstPartyAnalyticsInBigQuery(
       ? { providerCacheHit: result.providerCacheHit }
       : {}),
     ...(result.fetchedAt !== undefined ? { fetchedAt: result.fetchedAt } : {}),
-    ...(result.truncated !== undefined ? { truncated: result.truncated } : {}),
+    // A full page may have hit the LIMIT, so it can't be called complete.
+    ...(result.rows.length >= FIRST_PARTY_BIGQUERY_ROW_LIMIT
+      ? { truncated: true }
+      : result.truncated !== undefined
+        ? { truncated: result.truncated }
+        : {}),
     ...(result.partial !== undefined ? { partial: result.partial } : {}),
   };
 }

@@ -117,6 +117,10 @@ export function booleanProp(description: string): BooleanPropDef {
 export const CONTROL_SIZES = ["sm", "md"] as const;
 export type ControlSize = (typeof CONTROL_SIZES)[number];
 
+/** The sizes of a bar of icon targets: the control sizes and `lg` (32px). */
+export const BAR_SIZES = ["sm", "md", "lg"] as const;
+export type BarSize = (typeof BAR_SIZES)[number];
+
 /** The step of the `--control-height-*` tokens each control size draws from. */
 export const CONTROL_SIZE_STEPS: Readonly<
   Record<ControlSize, ControlHeightStep>
@@ -125,8 +129,11 @@ export const CONTROL_SIZE_STEPS: Readonly<
   md: "3",
 };
 
+/** The sizes of a Badge: `sm` (20px), the standard, and `xs` (16px) beside running text. */
+export const BADGE_SIZES = ["xs", "sm"] as const;
+
 /** `size` over a component's subset of the size names. */
-export function sizeProp<const V extends ControlSize>(
+export function sizeProp<const V extends BarSize | "xs">(
   values: readonly V[],
   defaultValue: NoInfer<V>,
   measures = "Control height",
@@ -137,9 +144,11 @@ export function sizeProp<const V extends ControlSize>(
   return enumProp(values, `${measures}: ${heights}.`, defaultValue);
 }
 
-const CONTROL_HEIGHT_PX: Readonly<Record<ControlSize, number>> = {
+const CONTROL_HEIGHT_PX: Readonly<Record<BarSize | "xs", number>> = {
+  xs: 16,
   sm: 20,
   md: 24,
+  lg: 32,
 };
 
 /** `variant` over a component's subset of the variants. */
@@ -161,8 +170,8 @@ export const colorProp: EnumPropDef<Color> = enumProp(
  */
 export const popupColorProp: EnumPropDef<Color> = enumProp(
   COLORS,
-  "The scale the highlighted row draws from; gray unless set.",
-  "gray",
+  "The scale the highlighted row draws from; the accent unless set.",
+  "accent",
 );
 
 export const highContrastProp: BooleanPropDef = booleanProp(
@@ -176,6 +185,7 @@ export const radiusProp: EnumPropDef<Radius> = enumProp<Radius>(
 
 /** The data attribute a prop is written to: `highContrast` is `data-high-contrast`. */
 export function propAttribute(name: string): string {
+  if (!/[A-Z]/.test(name)) return `data-${name}`;
   return `data-${name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`;
 }
 
@@ -189,11 +199,15 @@ export function propAttributes(
   defs: PropDefs,
   props: object,
 ): Record<string, string | undefined> {
-  const values: Readonly<Record<string, unknown>> = { ...props };
+  const values = props as Readonly<Record<string, unknown>>;
   const attributes: Record<string, string | undefined> = {};
   for (const [name, def] of Object.entries(defs)) {
+    if (def.type !== "enum" && def.type !== "boolean") continue;
+    const given = Object.prototype.propertyIsEnumerable.call(values, name)
+      ? values[name]
+      : undefined;
     if (def.type === "enum") {
-      const value = values[name] ?? def.default;
+      const value = given ?? def.default;
       if (value === undefined) continue;
       if (typeof value !== "string" || !def.values.includes(value)) {
         throw new TypeError(
@@ -201,8 +215,8 @@ export function propAttributes(
         );
       }
       attributes[propAttribute(name)] = value;
-    } else if (def.type === "boolean") {
-      if (values[name] === true) attributes[propAttribute(name)] = "";
+    } else if (given === true) {
+      attributes[propAttribute(name)] = "";
     }
   }
   return attributes;
@@ -213,6 +227,7 @@ export const TEXT_WEIGHTS = [
   "light",
   "regular",
   "medium",
+  "strong",
   "semibold",
   "bold",
 ] as const;

@@ -26,10 +26,21 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/tooltip";
 import { IconLock } from "@tabler/icons-react";
-import { useEffect, useId, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useId,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 
 import { SettingsGroup, SettingsRow } from "../../settings/SettingsRow.js";
-import { useSettingsShell } from "../../settings/shell/context.js";
+import {
+  useSettingsPageHeader,
+  useSettingsShell,
+} from "../../settings/shell/context.js";
 import { settingsPageHref } from "../../settings/shell/routing.js";
 import {
   OrgIconControl,
@@ -45,6 +56,33 @@ import {
   PendingLabel,
 } from "../TeamPrimitives.js";
 import { OrgPageGate, orgRoleLabel } from "./OrgPageGate.js";
+
+const OrgGeneralPageActionsContext = createContext<ReactNode>(null);
+
+/**
+ * Opt-in: puts `actions` in the Organization page's sticky header, for an app
+ * that adds its own organization-level action such as creating another one.
+ * Pages outside the provider render exactly as before.
+ */
+export function OrgGeneralPageActionsProvider({
+  actions,
+  children,
+}: {
+  actions: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <OrgGeneralPageActionsContext.Provider value={actions}>
+      {children}
+    </OrgGeneralPageActionsContext.Provider>
+  );
+}
+
+function OrgGeneralHeaderActions({ actions }: { actions: ReactNode }) {
+  const header = useMemo(() => ({ action: actions }), [actions]);
+  useSettingsPageHeader(header);
+  return null;
+}
 
 function OrgNameControl({ org }: { org: OrgInfo }) {
   const t = useT();
@@ -222,9 +260,13 @@ function OrgGeneralContent({ org }: { org: OrgInfo }) {
   const t = useT();
   const isOwnerOrAdmin = org.role === "owner" || org.role === "admin";
   const orgName = org.orgName ?? "";
+  const headerActions = useContext(OrgGeneralPageActionsContext);
 
   return (
     <div className="space-y-8">
+      {headerActions ? (
+        <OrgGeneralHeaderActions actions={headerActions} />
+      ) : null}
       <PendingInvitationsCard />
       {org.domainMatches?.length ? (
         <JoinByDomainCard matches={org.domainMatches} />

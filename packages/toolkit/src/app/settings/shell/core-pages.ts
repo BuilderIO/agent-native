@@ -25,6 +25,7 @@ import {
   IconPlugConnected,
   IconServer,
   IconServerBolt,
+  IconShieldCheck,
   IconShieldLock,
   IconTopologyRing2,
   IconUserCircle,
@@ -342,6 +343,29 @@ export const CORE_SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
     legacyTabIds: ["agent", "agent:overview", "providers"],
     keywords: "model llm provider default model max iterations limits",
     searchEntries: MODEL_PAGE_SEARCH_ENTRIES,
+  }),
+  defineSettingsPage({
+    id: "approvals",
+    group: "agent",
+    order: 15,
+    labelKey: label("approvals"),
+    icon: IconShieldCheck,
+    component: lazy(() =>
+      import("../../agent-page/ApprovalsTab.js").then(({ ApprovalsTab }) => ({
+        default: ApprovalsTab,
+      })),
+    ),
+    legacyTabIds: ["approvals", "agent:approvals"],
+    keywords:
+      "approvals no approvals ask always allow don't ask confirm review card locked actions",
+    searchEntries: [
+      {
+        id: "no-approvals",
+        labelKey: "agentChat.approvals.noApprovals",
+        keywords: "no approvals run without asking skip approval cards",
+        anchor: "no-approvals",
+      },
+    ],
   }),
   defineSettingsPage({
     id: "instructions",

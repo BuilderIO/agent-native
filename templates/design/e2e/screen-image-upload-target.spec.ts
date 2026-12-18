@@ -137,7 +137,7 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
     "the versioned mirror-only save intentionally returns a conflict",
   );
   app.allowFailure(
-    /^error toast This screen changed elsewhere\. Your last edit was not saved\.$/,
+    /^error toast This page changed elsewhere\. Your last edit was not saved\.$/,
     "the conflict is reported to the user",
   );
   const uploadTimeline: Array<Record<string, unknown>> = [];
@@ -346,9 +346,10 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
     const screens = layers.locator('[role="treeitem"][aria-level="1"]');
     await expect(screens).toHaveCount(2);
 
+    // oracle-change: a Layers row is one treeitem with no inner row button, so the treeitem itself is clicked.
     const selectScreen = async (name: "Screen A" | "Screen B") => {
       const row = screens.filter({ hasText: name });
-      await row.locator("[data-layer-row-button]").click();
+      await row.click();
       await expect(row).toHaveAttribute("aria-selected", "true");
       return row;
     };
@@ -361,7 +362,10 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
       })
       .first();
     await fill.getByRole("button", { name: "Open color picker" }).click();
-    await page.getByRole("button", { name: "Image", exact: true }).click();
+    await page
+      .getByRole("dialog", { name: "Color picker" })
+      .getByRole("button", { name: "Image", exact: true })
+      .click();
     await page.getByRole("button", { name: "Choose image…" }).click();
 
     await page.route(uploadRoute, async (route) => {
@@ -401,11 +405,13 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
       sourceText: "Screen A source",
     });
 
+    // oracle-change: the image pane has no Image URL textbox any more, so the open picker is identified by its Choose image button
     const imagePicker = page.getByRole("dialog").filter({
-      has: page.getByRole("textbox", { name: "Image URL" }),
+      has: page.getByRole("button", { name: "Choose image…" }),
     });
     await expect(imagePicker).toBeVisible();
-    await page.getByRole("heading", { name: "Layers", exact: true }).click();
+    // oracle-change: the Layers heading is now a collapse toggle, so clicking it would hide the tree; Escape closes the picker without touching the Layers tree.
+    await page.keyboard.press("Escape");
     await expect(imagePicker).toBeHidden();
     const screenBRow = await selectScreen("Screen B");
     const screenBHtmlBefore = await readScreenHtml(page, designId, screenBId);
@@ -505,11 +511,14 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
     } else {
       expect(staleUpdateResponse.status(), staleUpdateBody).toBe(409);
     }
+    // oracle-change: Base UI toasts also announce their title in a hidden alert, so the visible toast is read from the Notifications region.
     await expect(
-      page.getByText(
-        "This screen changed elsewhere. Your last edit was not saved.",
-        { exact: true },
-      ),
+      page
+        .getByRole("region", { name: /^Notifications/ })
+        .getByText(
+          "This page changed elsewhere. Your last edit was not saved.",
+          { exact: true },
+        ),
     ).toBeVisible();
     const staleUploadSave = uploadTimeline.find(
       (event) =>
@@ -623,7 +632,10 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
       })
       .first();
     await retryFill.getByRole("button", { name: "Open color picker" }).click();
-    await page.getByRole("button", { name: "Image", exact: true }).click();
+    await page
+      .getByRole("dialog", { name: "Color picker" })
+      .getByRole("button", { name: "Image", exact: true })
+      .click();
     await page.getByRole("button", { name: "Choose image…" }).click();
     const retryUploadResponsePromise = page.waitForResponse(
       (response) =>
@@ -685,11 +697,7 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
         new Promise<void>((resolve) => setTimeout(resolve, 5_000)),
       ]);
     }
-    await page.unroute(uploadRoute).catch(() => {});
-    await page.unroute(pollRoute).catch(() => {});
-    await page.unroute(eventsRoute).catch(() => {});
-    await page.unroute(designReadRoute).catch(() => {});
-    await page.unroute(batchedReadRoute).catch(() => {});
+    await page.unrouteAll({ behavior: "wait" });
   }
 });
 test("active Screen upload conflict preserves SQL and live-collaboration source", async ({
@@ -707,7 +715,7 @@ test("active Screen upload conflict preserves SQL and live-collaboration source"
     "the versioned mirror-only save intentionally returns a conflict",
   );
   app.allowFailure(
-    /^error toast This screen changed elsewhere\. Your last edit was not saved\.$/,
+    /^error toast This page changed elsewhere\. Your last edit was not saved\.$/,
     "the conflict is reported to the user",
   );
   const marker = "Screen A source updated during active upload";
@@ -856,22 +864,25 @@ test("active Screen upload conflict preserves SQL and live-collaboration source"
       await route.continue();
     });
 
-    const collabStateResponsePromise = page.waitForResponse(
-      (response) =>
-        response.url().includes(`/_agent-native/collab/${screenAId}/state`),
-      { timeout: 20_000 },
-    );
+    const collabStateResponsePromise = page
+      .waitForResponse(
+        (response) =>
+          response.url().includes(`/_agent-native/collab/${screenAId}/state`),
+        { timeout: 20_000 },
+      )
+      .then(async (response) => ({
+        status: response.status(),
+        body: (await response.json()) as { state?: string },
+      }));
     await app.open(designId);
     const collabStateResponse = await collabStateResponsePromise;
-    const collabState = (await collabStateResponse.json()) as {
-      state?: string;
-    };
-    expect(collabStateResponse.status()).toBe(200);
+    const collabState = collabStateResponse.body;
+    expect(collabStateResponse.status).toBe(200);
     expect(collabState.state).toBeTruthy();
     timeline.push({
       ms: Date.now() - timelineStart,
       event: "screen-a-collab-state-ready",
-      status: collabStateResponse.status(),
+      status: collabStateResponse.status,
       hasState: Boolean(collabState.state),
     });
 
@@ -889,7 +900,7 @@ test("active Screen upload conflict preserves SQL and live-collaboration source"
     const screenARow = layers
       .locator('[role="treeitem"][aria-level="1"]')
       .filter({ hasText: "Screen A" });
-    await screenARow.locator("[data-layer-row-button]").click();
+    await screenARow.click();
     await expect(screenARow).toHaveAttribute("aria-selected", "true");
     const fill = page
       .locator("section")
@@ -898,18 +909,23 @@ test("active Screen upload conflict preserves SQL and live-collaboration source"
       })
       .first();
     await fill.getByRole("button", { name: "Open color picker" }).click();
-    await page.getByRole("button", { name: "Image", exact: true }).click();
+    await page
+      .getByRole("dialog", { name: "Color picker" })
+      .getByRole("button", { name: "Image", exact: true })
+      .click();
     await page.getByRole("button", { name: "Choose image…" }).click();
     await page
       .locator('input[type="file"][accept="image/*"]')
       .setInputFiles(IMAGE_FIXTURE);
     await uploadStarted;
 
+    // oracle-change: the image pane has no Image URL textbox any more, so the open picker is identified by its Choose image button
     const imagePicker = page.getByRole("dialog").filter({
-      has: page.getByRole("textbox", { name: "Image URL" }),
+      has: page.getByRole("button", { name: "Choose image…" }),
     });
     await expect(imagePicker).toBeVisible();
-    await page.getByRole("heading", { name: "Layers", exact: true }).click();
+    // oracle-change: the Layers heading is now a collapse toggle, so clicking it would hide the tree; Escape closes the picker without touching the Layers tree.
+    await page.keyboard.press("Escape");
     await expect(imagePicker).toBeHidden();
     const screenAShell = page.locator(
       `[data-screen-shell][data-frame-id="${screenAId}"]`,
@@ -928,23 +944,23 @@ test("active Screen upload conflict preserves SQL and live-collaboration source"
       screenAShell.locator("iframe[data-design-preview-iframe]").first(),
     ).toBeVisible();
     await page
-      .locator('[data-design-top-bar] [data-design-mode="interact"]')
+      .locator('[data-design-bottom-toolbar] button[aria-label="Interact"]')
       .click();
     await expect(screenAShell).toHaveAttribute(
       "data-screen-interact-mode",
       "true",
     );
     // Interact has no Exit button of its own: the mode switch is the way back.
-    const modeSwitch = page.locator(
-      "[data-design-top-bar] [data-design-mode-switch]",
-    );
+    const modeSwitch = page.locator("[data-design-bottom-toolbar]");
     await expect(
-      modeSwitch.locator('[data-design-mode="interact"]'),
+      modeSwitch.locator('button[aria-label="Interact"]'),
     ).toHaveAttribute("aria-pressed", "true");
     await expect(
-      modeSwitch.locator('[data-design-mode="edit"]'),
+      modeSwitch.locator('button[aria-label="Design"]'),
     ).toHaveAttribute("aria-pressed", "false");
-    await expect(modeSwitch.locator('[data-design-mode="edit"]')).toBeEnabled();
+    await expect(
+      modeSwitch.locator('button[aria-label="Design"]'),
+    ).toBeEnabled();
     await expect(
       page.locator(`[data-screen-shell][data-frame-id="${screenBId}"]`),
     ).toHaveAttribute("data-screen-interact-mode", "false");
@@ -1056,11 +1072,14 @@ test("active Screen upload conflict preserves SQL and live-collaboration source"
     expect(requestBody.syncCollab, JSON.stringify(timeline)).toBe(false);
     expect(fileUpdateResponse.status(), JSON.stringify(timeline)).toBe(409);
     expect(fileUpdateBody.skippedStaleMirror).not.toBe(true);
+    // oracle-change: Base UI toasts also announce their title in a hidden alert, so the visible toast is read from the Notifications region.
     await expect(
-      page.getByText(
-        "This screen changed elsewhere. Your last edit was not saved.",
-        { exact: true },
-      ),
+      page
+        .getByRole("region", { name: /^Notifications/ })
+        .getByText(
+          "This page changed elsewhere. Your last edit was not saved.",
+          { exact: true },
+        ),
     ).toBeVisible();
 
     releaseBrowserReads();
@@ -1279,7 +1298,7 @@ test("accepted Screen-root image upload persists and renders its source", async 
     const screenARow = layers
       .locator('[role="treeitem"][aria-level="1"]')
       .filter({ hasText: "Screen A" });
-    await screenARow.locator("[data-layer-row-button]").click();
+    await screenARow.click();
     await expect(screenARow).toHaveAttribute("aria-selected", "true");
     const fill = page
       .locator("section")
@@ -1288,7 +1307,10 @@ test("accepted Screen-root image upload persists and renders its source", async 
       })
       .first();
     await fill.getByRole("button", { name: "Open color picker" }).click();
-    await page.getByRole("button", { name: "Image", exact: true }).click();
+    await page
+      .getByRole("dialog", { name: "Color picker" })
+      .getByRole("button", { name: "Image", exact: true })
+      .click();
     await page.getByRole("button", { name: "Choose image…" }).click();
 
     const uploadResponsePromise = page.waitForResponse(
@@ -1304,18 +1326,20 @@ test("accepted Screen-root image upload persists and renders its source", async 
       await readBodyFill(page, await readScreenHtml(page, designId, screenAId)),
     ).toMatchObject({ backgroundImage: "" });
 
+    // oracle-change: the image pane has no Image URL textbox any more, so the open picker is identified by its Choose image button
     const imagePicker = page.getByRole("dialog").filter({
-      has: page.getByRole("textbox", { name: "Image URL" }),
+      has: page.getByRole("button", { name: "Choose image…" }),
     });
     await expect(imagePicker).toBeVisible();
-    await page.getByRole("heading", { name: "Layers", exact: true }).click();
+    // oracle-change: the Layers heading is now a collapse toggle, so clicking it would hide the tree; Escape closes the picker without touching the Layers tree.
+    await page.keyboard.press("Escape");
     await expect(imagePicker).toBeHidden();
     const screenAShell = page.locator(
       `[data-screen-shell][data-frame-id="${screenAId}"]`,
     );
     await screenAShell.locator("[data-frame-title]").first().dblclick();
     await page
-      .locator('[data-design-top-bar] [data-design-mode="interact"]')
+      .locator('[data-design-bottom-toolbar] button[aria-label="Interact"]')
       .click();
     await expect(screenAShell).toHaveAttribute(
       "data-screen-interact-mode",
@@ -1408,7 +1432,7 @@ test("accepted Screen-root image upload persists and renders its source", async 
       .getByRole("tree", { name: "Layers" })
       .locator('[role="treeitem"][aria-level="1"]')
       .filter({ hasText: "Screen A" });
-    await reloadedScreenARow.locator("[data-layer-row-button]").click();
+    await reloadedScreenARow.click();
     await expect(reloadedScreenARow).toHaveAttribute("aria-selected", "true");
     const reloadedScreenAShell = page.locator(
       `[data-screen-shell][data-frame-id="${screenAId}"]`,
@@ -1419,7 +1443,7 @@ test("accepted Screen-root image upload persists and renders its source", async 
     await expect(reloadedScreenTitle).toBeVisible({ timeout: 30_000 });
     await reloadedScreenTitle.dblclick();
     await page
-      .locator('[data-design-top-bar] [data-design-mode="interact"]')
+      .locator('[data-design-bottom-toolbar] button[aria-label="Interact"]')
       .click();
     const reloadedFrame = page.frameLocator(screenAIframeSelector);
     await expect

@@ -17,9 +17,13 @@ import { isFirstRunOnboardingEnabled } from "@agent-native/core/client/onboardin
 import { AgentNativeRouteWarmup } from "@agent-native/core/client/route-warmup";
 import {
   EMBEDDED_THEME_CHANGE_EVENT,
+  THEME_STORAGE_KEY_ATTRIBUTE,
   applyEmbeddedThemeUpdate,
+  getUrlColorSchemeOverride,
+  isTrustedEmbeddedThemeMessage,
   parseEmbeddedThemeUpdate,
   themeStorageKeyForApp,
+  type ResolvedTheme,
 } from "@agent-native/core/client/theme";
 import { useThemeFamily } from "@agent-native/core/client/ui";
 import { scheduleAfterPaint } from "@agent-native/core/client/use-after-paint";
@@ -38,7 +42,15 @@ import { Toaster } from "@agent-native/toolkit/ui/sonner";
 import { TooltipProvider } from "@agent-native/toolkit/ui/tooltip";
 import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
 import { ThemeProvider, type Attribute, useTheme } from "next-themes";
-import React, { useContext, useEffect, useLayoutEffect, useRef } from "react";
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useInRouterContext } from "react-router";
 
 import { RequireSession } from "../auth/RequireSession.js";
@@ -67,6 +79,10 @@ import { BuilderSignupStartupGate } from "./BuilderSignupActivation.js";
 declare const __AGENT_NATIVE_APP_CONFIG__: Parameters<
   typeof isFirstRunOnboardingEnabled
 >[1];
+import {
+  HostedThemeChoiceContext,
+  type HostedThemeChoice,
+} from "./theme-choice.js";
 import {
   THEME_FAMILY_PENDING_ATTRIBUTE,
   THEME_FAMILY_PREPAINT_STYLE,
@@ -109,6 +125,9 @@ export interface AppProvidersProps {
 
   /** See `RequireSessionProps.signedOutHref`. */
   signedOutHref?: () => string | null;
+
+  /** See `RequireSessionProps.revealWhileLoading`. */
+  revealWhileLoading?: () => boolean;
 
   skipFirstRunOnboarding?: boolean;
 
@@ -417,20 +436,92 @@ function readDocumentTitleFallback(): string {
   return normalizeDocumentTitle(metadataTitle, "Agent-Native");
 }
 
-function EmbeddedThemeSync() {
-  const { setTheme } = useTheme();
+type StoredThemeRead =
+  | { readable: true; value: string | null }
+  | { readable: false };
+
+function readStoredTheme(key: string): StoredThemeRead {
+  try {
+    return { readable: true, value: window.localStorage.getItem(key) };
+  } catch (error) {
+    console.warn(`Couldn't read the saved theme under "${key}".`, error);
+    return { readable: false };
+  }
+}
+
+function writeStoredTheme(key: string, value: string | null): void {
+  try {
+    if (value === null) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, value);
+  } catch (error) {
+    console.warn(`Couldn't save the theme under "${key}".`, error);
+  }
+}
+
+function EmbeddedThemeSync({
+  storageKey,
+  initialUrlTheme,
+  onInitialUrlThemeApplied,
+  children,
+}: {
+  storageKey: string;
+  initialUrlTheme?: ResolvedTheme | undefined;
+  onInitialUrlThemeApplied?: (() => void) | undefined;
+  children: React.ReactNode;
+}) {
+  const { theme, setTheme } = useTheme();
+  const [hostedFrom, setHostedFrom] = useState<{
+    savedChoice: string | undefined;
+  } | null>(null);
+  const themeRef = useRef(theme);
+  const hostVarNamesRef = useRef(new Set<string>());
 
   useEffect(() => {
-    const applyUpdate = (
-      update: ReturnType<typeof parseEmbeddedThemeUpdate>,
-    ) => {
+    themeRef.current = theme;
+  }, [theme]);
+
+  const applyUpdate = useCallback(
+    (update: ReturnType<typeof parseEmbeddedThemeUpdate>) => {
       if (!update) return;
       applyEmbeddedThemeUpdate(document.documentElement, update);
+      for (const name of Object.keys(update.vars ?? {})) {
+        hostVarNamesRef.current.add(name);
+      }
+      setHostedFrom((current) => current ?? { savedChoice: themeRef.current });
+      const savedChoice = readStoredTheme(storageKey);
       setTheme(update.theme);
-    };
+      if (savedChoice.readable) writeStoredTheme(storageKey, savedChoice.value);
+    },
+    [setTheme, storageKey],
+  );
 
+  const hosted = useMemo<HostedThemeChoice | null>(
+    () =>
+      hostedFrom
+        ? {
+            savedChoice: hostedFrom.savedChoice,
+            release: () => {
+              const root = document.documentElement;
+              for (const name of hostVarNamesRef.current) {
+                root.style.removeProperty(name);
+              }
+              hostVarNamesRef.current.clear();
+              setHostedFrom(null);
+            },
+          }
+        : null,
+    [hostedFrom],
+  );
+
+  useEffect(() => {
+    if (!initialUrlTheme) return;
+    applyUpdate({ theme: initialUrlTheme });
+    onInitialUrlThemeApplied?.();
+  }, [applyUpdate, initialUrlTheme, onInitialUrlThemeApplied]);
+
+  useEffect(() => {
     const onMessage = (event: MessageEvent) => {
-      if (window.parent === window || event.source !== window.parent) return;
+      if (!isTrustedEmbeddedThemeMessage(event)) return;
       applyUpdate(parseEmbeddedThemeUpdate(event.data));
     };
 
@@ -445,7 +536,29 @@ function EmbeddedThemeSync() {
       window.removeEventListener("message", onMessage);
       window.removeEventListener(EMBEDDED_THEME_CHANGE_EVENT, onThemeChange);
     };
-  }, [setTheme]);
+  }, [applyUpdate]);
+
+  return (
+    <HostedThemeChoiceContext.Provider value={hosted}>
+      {children}
+    </HostedThemeChoiceContext.Provider>
+  );
+}
+
+function StartupThemeKeySync({ storageKey }: { storageKey: string }) {
+  const { theme } = useTheme();
+
+  useEffect(() => {
+    const startupKey = document.documentElement.getAttribute(
+      THEME_STORAGE_KEY_ATTRIBUTE,
+    );
+    if (!startupKey || startupKey === storageKey) return;
+    const saved = readStoredTheme(storageKey);
+    if (!saved.readable || saved.value === null) return;
+    const startup = readStoredTheme(startupKey);
+    if (startup.readable && startup.value === saved.value) return;
+    writeStoredTheme(startupKey, saved.value);
+  }, [storageKey, theme]);
 
   return null;
 }
@@ -599,6 +712,10 @@ function ProvidersInner({
       ) : null}
       <WriteFailureToaster />
       {toaster}
+      <RuntimeConfigNotice />
+      {showEnvironmentBadge ? (
+        <EnvironmentBadge showProduction={showProductionEnvironmentBadge} />
+      ) : null}
     </>
   );
   const localizedChildren =
@@ -612,6 +729,12 @@ function ProvidersInner({
 
   const resolvedThemeStorageKey =
     themeStorageKey ?? themeStorageKeyForApp(injectedAgentNativeAppId());
+  const [pendingInitialUrlTheme, setPendingInitialUrlTheme] = useState<
+    ResolvedTheme | undefined
+  >(() => getUrlColorSchemeOverride() ?? undefined);
+  const clearPendingInitialUrlTheme = useCallback(() => {
+    setPendingInitialUrlTheme(undefined);
+  }, []);
 
   const content = (
     <TooltipProvider delayDuration={tooltipDelayDuration}>
@@ -628,11 +751,7 @@ function ProvidersInner({
       {ownsDocument ? (
         <DocumentTitleGuard fallbackTitle={documentTitleFallback} />
       ) : null}
-      <RuntimeConfigNotice />
       <RoutedAppEnhancements settingsShortcut={settingsShortcut} />
-      {showEnvironmentBadge ? (
-        <EnvironmentBadge showProduction={showProductionEnvironmentBadge} />
-      ) : null}
     </TooltipProvider>
   );
 
@@ -642,13 +761,20 @@ function ProvidersInner({
         <ThemeProvider
           attribute={themeAttribute}
           defaultTheme={defaultTheme}
+          forcedTheme={pendingInitialUrlTheme}
           storageKey={resolvedThemeStorageKey}
           enableSystem
           disableTransitionOnChange={disableThemeTransitions}
           scriptProps={clientOnly ? CLIENT_ONLY_THEME_SCRIPT_PROPS : undefined}
         >
-          <EmbeddedThemeSync />
-          {content}
+          <EmbeddedThemeSync
+            storageKey={resolvedThemeStorageKey}
+            initialUrlTheme={pendingInitialUrlTheme}
+            onInitialUrlThemeApplied={clearPendingInitialUrlTheme}
+          >
+            <StartupThemeKeySync storageKey={resolvedThemeStorageKey} />
+            {content}
+          </EmbeddedThemeSync>
         </ThemeProvider>
       ) : (
         content
@@ -672,6 +798,7 @@ export function AppProviders({
   skeletonLayout,
   sessionBypass = false,
   signedOutHref,
+  revealWhileLoading,
   skipFirstRunOnboarding = false,
   builderSignupExperiment,
   builderSignupHostedHosts,
@@ -741,6 +868,7 @@ export function AppProviders({
       bypass={sessionBypass}
       fallback={fallback}
       signedOutHref={signedOutHref}
+      revealWhileLoading={revealWhileLoading}
     >
       {sessionBypass ? (
         <>

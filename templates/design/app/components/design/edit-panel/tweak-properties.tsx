@@ -1,25 +1,18 @@
-import type { TweakDefinition } from "@shared/api";
-
-import { Label } from "@/components/ui/label";
+import { Field, FieldLabel } from "@agent-native/toolkit/ui/base-ui/field";
+import {
+  InspectorGrid,
+  InspectorSelectPopup,
+} from "@agent-native/toolkit/ui/base-ui/inspector";
 import {
   Select,
-  SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
+} from "@agent-native/toolkit/ui/base-ui/select";
+import { Switch } from "@agent-native/toolkit/ui/base-ui/switch";
+import type { TweakDefinition } from "@shared/api";
 
 import { ScrubInput } from "../inspector";
-import {
-  INSPECTOR_GRID_ACTION_GUTTER_SPAN,
-  INSPECTOR_GRID_ACTION_PAIR_SPAN,
-  INSPECTOR_GRID_ACTION_SPAN,
-  INSPECTOR_GRID_COLUMNS,
-  INSPECTOR_GRID_PAINT_FIELD_SPAN,
-  InspectorGrid,
-  InspectorGridCell,
-} from "./inspector-grid";
 import { ColorInput } from "./panel-primitives";
 
 type TweakValue = string | number | boolean;
@@ -46,10 +39,7 @@ function numericTweakValue(tweak: TweakDefinition, value: TweakValue) {
 
 function TweakLabel({ label }: { label: string }) {
   return (
-    <p
-      className="design-sidebar-field-label min-w-0 truncate text-muted-foreground"
-      title={label}
-    >
+    <p className="type-body-small min-w-0 truncate text-fg-muted" title={label}>
       {label}
     </p>
   );
@@ -79,9 +69,7 @@ function TweakScrubField({
       step={tweak.step ?? 1}
       {...(unit ? { unit } : {})}
       precision={stepPrecision(tweak.step)}
-      className="w-full min-w-0 gap-0"
-      labelClassName="h-6 w-7 justify-center gap-0 rounded-l-md rounded-r-none border border-r-0 border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] text-muted-foreground [&>span]:sr-only"
-      inputClassName="h-6 min-w-0 rounded-l-none rounded-r-md border-[var(--design-editor-control-border)] border-l-0 bg-[var(--design-editor-control-bg)] px-0 text-left shadow-none focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)]"
+      className="w-full min-w-0"
     />
   );
 }
@@ -100,29 +88,21 @@ function TweakSliderPair({
   const valueOf = (tweak: TweakDefinition) =>
     values[tweak.id] ?? tweak.defaultValue;
   return (
-    <InspectorGrid
-      className="design-inspector-pair-fields items-center"
-      layout="label-action-rows"
-      data-tweak-row="slider"
-    >
-      <InspectorGridCell span={INSPECTOR_GRID_ACTION_PAIR_SPAN}>
+    <InspectorGrid className="items-center" data-tweak-row="slider">
+      <div className="min-w-0">
         <TweakLabel label={left.label} />
-      </InspectorGridCell>
-      <InspectorGridCell span={INSPECTOR_GRID_ACTION_GUTTER_SPAN} ariaHidden />
-      <InspectorGridCell span={INSPECTOR_GRID_ACTION_PAIR_SPAN}>
+      </div>
+      <div className="col-span-2 min-w-0">
         {right ? <TweakLabel label={right.label} /> : null}
-      </InspectorGridCell>
-      <InspectorGridCell span={INSPECTOR_GRID_ACTION_GUTTER_SPAN} ariaHidden />
-      <InspectorGridCell span={INSPECTOR_GRID_ACTION_SPAN} ariaHidden />
-      <InspectorGridCell span={INSPECTOR_GRID_ACTION_PAIR_SPAN}>
+      </div>
+      <div className="min-w-0">
         <TweakScrubField
           tweak={left}
           value={valueOf(left)}
           onChange={onChange}
         />
-      </InspectorGridCell>
-      <InspectorGridCell span={INSPECTOR_GRID_ACTION_GUTTER_SPAN} ariaHidden />
-      <InspectorGridCell span={INSPECTOR_GRID_ACTION_PAIR_SPAN}>
+      </div>
+      <div className="col-span-2 min-w-0">
         {right ? (
           <TweakScrubField
             tweak={right}
@@ -130,9 +110,7 @@ function TweakSliderPair({
             onChange={onChange}
           />
         ) : null}
-      </InspectorGridCell>
-      <InspectorGridCell span={INSPECTOR_GRID_ACTION_GUTTER_SPAN} ariaHidden />
-      <InspectorGridCell span={INSPECTOR_GRID_ACTION_SPAN} ariaHidden />
+      </div>
     </InspectorGrid>
   );
 }
@@ -147,26 +125,18 @@ function TweakColorRow({
   onChange: TweakChange;
 }) {
   return (
-    <InspectorGrid
-      className="design-inspector-pair-fields items-center"
-      layout="label-field-action"
-      data-tweak-row="color"
-    >
-      <InspectorGridCell span={INSPECTOR_GRID_COLUMNS}>
+    <InspectorGrid className="items-center" data-tweak-row="color">
+      <div className="col-span-3 min-w-0">
         <TweakLabel label={tweak.label} />
-      </InspectorGridCell>
-      <InspectorGridCell span={INSPECTOR_GRID_PAINT_FIELD_SPAN}>
+      </div>
+      <div className="col-span-2 min-w-0">
         <ColorInput
           label={tweak.label}
           value={String(value)}
           onChange={(next) => onChange(tweak.id, next)}
           supportedPaintTypes={SOLID_ONLY_PAINT_TYPES}
-          documentColors={(tweak.options ?? []).map(
-            (option) => option.color ?? option.value,
-          )}
         />
-      </InspectorGridCell>
-      <InspectorGridCell span={INSPECTOR_GRID_ACTION_SPAN} ariaHidden />
+      </div>
     </InspectorGrid>
   );
 }
@@ -181,39 +151,30 @@ function TweakSelectRow({
   onChange: TweakChange;
 }) {
   return (
-    <InspectorGrid
-      className="design-inspector-pair-fields items-center"
-      layout="label-field-action"
-      data-tweak-row="segment"
-    >
-      <InspectorGridCell span={INSPECTOR_GRID_COLUMNS}>
+    <InspectorGrid className="items-center" data-tweak-row="segment">
+      <div className="col-span-3 min-w-0">
         <TweakLabel label={tweak.label} />
-      </InspectorGridCell>
-      <InspectorGridCell span={INSPECTOR_GRID_PAINT_FIELD_SPAN}>
+      </div>
+      <div className="col-span-2 min-w-0">
         <Select
+          aria-label={tweak.label}
           value={String(value)}
-          onValueChange={(next) => onChange(tweak.id, next)}
+          onValueChange={(next) => {
+            if (next !== null) onChange(tweak.id, next);
+          }}
         >
-          <SelectTrigger
-            aria-label={tweak.label}
-            className="h-6 w-full min-w-0 rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 !text-[11px] shadow-none focus:ring-1 focus:ring-[var(--design-editor-accent-color)]"
-          >
+          <SelectTrigger className="w-full min-w-0">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent>
+          <InspectorSelectPopup>
             {(tweak.options ?? []).map((option) => (
-              <SelectItem
-                key={option.value}
-                value={option.value}
-                className="!text-[11px]"
-              >
+              <SelectItem key={option.value} value={option.value}>
                 {option.label}
               </SelectItem>
             ))}
-          </SelectContent>
+          </InspectorSelectPopup>
         </Select>
-      </InspectorGridCell>
-      <InspectorGridCell span={INSPECTOR_GRID_ACTION_SPAN} ariaHidden />
+      </div>
     </InspectorGrid>
   );
 }
@@ -229,36 +190,27 @@ function TweakToggleRow({
 }) {
   const switchId = `design-tweak-${tweak.id}`;
   return (
-    <InspectorGrid
-      className="items-center"
-      layout="field-action"
-      data-tweak-row="toggle"
-    >
-      <InspectorGridCell
-        span={INSPECTOR_GRID_COLUMNS - INSPECTOR_GRID_ACTION_SPAN}
-        className="flex h-6 items-center"
-      >
-        <Label
-          htmlFor={switchId}
-          className="design-sidebar-field-label min-w-0 truncate text-muted-foreground"
-          title={tweak.label}
-        >
-          {tweak.label}
-        </Label>
-      </InspectorGridCell>
-      <InspectorGridCell
-        span={INSPECTOR_GRID_ACTION_SPAN}
-        className="flex items-center justify-center"
-      >
-        <Switch
-          id={switchId}
-          size="sm"
-          aria-label={tweak.label}
-          checked={value === true || value === "true"}
-          onCheckedChange={(checked) => onChange(tweak.id, checked)}
-        />
-      </InspectorGridCell>
-    </InspectorGrid>
+    <Field className="contents">
+      <InspectorGrid className="items-center" data-tweak-row="toggle">
+        <div className="col-span-2 flex h-6 min-w-0 items-center">
+          <FieldLabel
+            htmlFor={switchId}
+            className="type-body-small min-w-0 truncate text-fg-muted"
+            title={tweak.label}
+          >
+            {tweak.label}
+          </FieldLabel>
+        </div>
+        <div className="flex min-w-0 items-center justify-center">
+          <Switch
+            id={switchId}
+            aria-label={tweak.label}
+            checked={value === true || value === "true"}
+            onCheckedChange={(checked) => onChange(tweak.id, checked)}
+          />
+        </div>
+      </InspectorGrid>
+    </Field>
   );
 }
 

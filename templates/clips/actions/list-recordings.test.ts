@@ -5,6 +5,9 @@ const mockMeetingWhere = vi.hoisted(() =>
   vi.fn(async () => [{ id: "meeting-rec-1" }, { id: null }]),
 );
 const mockRows = vi.hoisted(() => vi.fn(async () => []));
+const mockGetRequestUserEmail = vi.hoisted(() =>
+  vi.fn(() => "viewer@example.com" as string | undefined),
+);
 const mockRowsWhere = vi.hoisted(() =>
   vi.fn(() => ({
     orderBy: vi.fn(() => ({
@@ -105,7 +108,7 @@ vi.mock("@agent-native/core", () => ({
 }));
 
 vi.mock("@agent-native/core/server/request-context", () => ({
-  getRequestUserEmail: () => "viewer@example.com",
+  getRequestUserEmail: mockGetRequestUserEmail,
 }));
 
 vi.mock("@agent-native/core/user-profile/server", () => ({
@@ -415,12 +418,18 @@ describe.each([
   {
     view: "archive" as const,
     statusFilter: { kind: "is-not-null", column: "recordings.archivedAt" },
+    ownerFilter: undefined,
   },
   {
     view: "trash" as const,
     statusFilter: { kind: "is-not-null", column: "recordings.trashedAt" },
+    ownerFilter: {
+      kind: "owner-email",
+      column: "recordings.ownerEmail",
+      email: "viewer@example.com",
+    },
   },
-])("list-recordings $view count", ({ view, statusFilter }) => {
+])("list-recordings $view count", ({ view, statusFilter, ownerFilter }) => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
@@ -435,10 +444,34 @@ describe.each([
         conditions: expect.arrayContaining([
           { kind: "access-filter" },
           statusFilter,
+          ...(ownerFilter ? [ownerFilter] : []),
         ]),
       }),
     );
     expect(result).toEqual({ recordings: [], total: 3 });
+  });
+});
+
+describe("list-recordings trash access", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockGetRequestUserEmail.mockReturnValue("viewer@example.com");
+  });
+
+  it("fails closed when the caller has no user email", async () => {
+    mockGetRequestUserEmail.mockReturnValue(undefined);
+
+    try {
+      await action.run(action.schema.parse({ view: "trash", countOnly: true }));
+
+      expect(mockCountWhere).toHaveBeenCalledWith(
+        expect.objectContaining({
+          conditions: expect.arrayContaining([{ kind: "sql", text: "1 = 0" }]),
+        }),
+      );
+    } finally {
+      mockGetRequestUserEmail.mockReturnValue("viewer@example.com");
+    }
   });
 });
 
@@ -665,5 +698,58 @@ describe("list-recordings Library source", () => {
       kind: "not",
       value: uploadedFromContent(),
     });
+  });
+});
+
+describe("list-recordings search", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("matches titles, descriptions, and transcripts case-insensitively", async () => {
+    await action.run(
+      action.schema.parse({
+        view: "library",
+        search: "  ONBOARDING  ",
+        countOnly: true,
+      }),
+    );
+
+    const whereArg = mockCountWhere.mock.calls[0]?.[0] as {
+      conditions: Array<{ kind: string; text?: string }>;
+    };
+    const searchSql = whereArg.conditions.find(
+      (c) => c.kind === "sql" && c.text?.includes("LIKE"),
+    );
+    expect(searchSql?.text).toContain("lower(");
+    expect(searchSql?.text).toContain("recording_id");
+    expect(whereArg.conditions).not.toContainEqual({
+      kind: "is-null",
+      column: "recordings.folderId",
+    });
+  });
+
+  it("keeps root folderId IS NULL scope when searching screenshots (kind=image)", async () => {
+    await action.run(
+      action.schema.parse({
+        view: "library",
+        kind: "image",
+        search: "onboarding",
+        countOnly: true,
+      }),
+    );
+
+    const whereArg = mockCountWhere.mock.calls[0]?.[0] as {
+      conditions: Array<{ kind: string; column?: string }>;
+    };
+    expect(whereArg.conditions).toContainEqual({
+      kind: "is-null",
+      column: "recordings.folderId",
+    });
+  });
+
+  it("points agents at navigate for showing filtered Library results", () => {
+    expect(action.tool.description).toMatch(/navigate/i);
+    expect(action.tool.description).toMatch(/search/i);
   });
 });

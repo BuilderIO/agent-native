@@ -13,6 +13,7 @@ import { recordAgentRun } from "../observability/metrics.js";
 import { parseServiceIdentityEmail } from "../org/service-identity.js";
 import { ServicePrincipalRefusedError } from "../org/service-principal-guard.js";
 import { captureError } from "../server/capture-error.js";
+import { shouldOmitChatEventFromHistory } from "../shared/private-snapshot.js";
 import { isNonProgressEventType } from "../shared/progress-events.js";
 import {
   EXECUTION_LEASE_LOST_ABORT_REASON,
@@ -37,7 +38,6 @@ import {
   MissingExecutionFenceError,
   StaleExecutionFenceError,
   withExecutionFence,
-  withExecutionLeaseRequested,
   type ExecutionFence,
 } from "./execution-fence.js";
 import { LeaseRenewalDiagnostics } from "./lease-renewal-diagnostics.js";
@@ -54,6 +54,7 @@ import {
   insertRunEvents,
   updateRunStatusIfRunning,
   markRunAborted,
+  abortRunAfterExecutionLeaseClaimFailure,
   markRunAbortedAtSafeBoundary,
   markRunThreadProjectionPending,
   getRunAbortState,
@@ -78,7 +79,6 @@ import {
   getLastTerminalRunEvent,
   resolveErroredRunTerminalEvent,
   setRunError,
-  setRunTerminalReason,
   setRunTerminalReasonIfStatus,
   persistRunCheckpointEvent,
   recordRunDiagnostic,
@@ -220,11 +220,19 @@ export async function readAbortStateBeforeDeadline<TState>(
   return null;
 }
 
-const MAX_PENDING_HEARTBEATS = 2;
+const MAX_UNSETTLED_HEARTBEATS = 4;
 
 export const DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS = 40_000;
 
 export const HOSTED_SOFT_TIMEOUT_CEILING_MS = 40_000;
+
+/**
+ * Foreground soft timeout on hosts that stream a response for as long as it
+ * runs (Cloud Run, Fly, Render). It is a checkpoint just under a 30-minute
+ * service request timeout, not a slice: Cloud Run's timeout caps the whole
+ * streamed request, so a run past it would die without a checkpoint.
+ */
+export const LONG_RUNNING_HOST_RUN_SOFT_TIMEOUT_MS = 25 * 60_000;
 
 export const DEFAULT_BACKGROUND_NO_PROGRESS_TIMEOUT_MS =
   RUN_NO_PROGRESS_HARD_TIMEOUT_MS;
@@ -543,15 +551,48 @@ export function isHostedRuntime(): boolean {
   );
 }
 
+/**
+ * A hosted runtime without a short request wall. Netlify, Lambda, Vercel and
+ * Cloudflare end a synchronous request within about a minute, which is what
+ * the 40s foreground ceiling exists for; these hosts do not.
+ */
+function isLongRunningHostedRuntime(): boolean {
+  if (!isHostedRuntime()) return false;
+  if (
+    process.env.SITE_ID || // guard:allow-env-credential -- Netlify's read-only public site identifier is a runtime host marker, not a user credential.
+    (process.env.NETLIFY && process.env.NETLIFY !== "false") ||
+    process.env.AWS_LAMBDA_FUNCTION_NAME ||
+    process.env.CF_PAGES ||
+    process.env.VERCEL ||
+    process.env.VERCEL_ENV
+  ) {
+    return false;
+  }
+  return Boolean(
+    process.env.K_SERVICE || process.env.FLY_APP_NAME || process.env.RENDER,
+  );
+}
+
+/** The hosted runtimes whose foreground runs get the 40s ceiling. */
+export function isShortRequestWallRuntime(): boolean {
+  return isHostedRuntime() && !isLongRunningHostedRuntime();
+}
+
 export function resolveRunSoftTimeoutMs(
   overrideMs?: number,
   options?: ResolveRunSoftTimeoutOptions,
 ): number {
   const hosted = isHostedRuntime();
+  const longRunningHost = isLongRunningHostedRuntime();
   const background = options?.backgroundFunction === true;
+  const hostedForegroundCeilingMs =
+    getAppConfig().agent.hostedRunSoftTimeoutCeilingMs ??
+    (longRunningHost
+      ? LONG_RUNNING_HOST_RUN_SOFT_TIMEOUT_MS
+      : HOSTED_SOFT_TIMEOUT_CEILING_MS);
   const ceiling = background
     ? BACKGROUND_SOFT_TIMEOUT_CEILING_MS
-    : HOSTED_SOFT_TIMEOUT_CEILING_MS;
+    : hostedForegroundCeilingMs;
   const clampHosted = (ms: number): number =>
     hosted && ms > ceiling ? ceiling : ms;
 
@@ -563,9 +604,10 @@ export function resolveRunSoftTimeoutMs(
   if (background) {
     return hosted ? BACKGROUND_SOFT_TIMEOUT_CEILING_MS : 0;
   }
-  return options?.useHostedDefault && hosted
-    ? DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS
-    : 0;
+  if (!options?.useHostedDefault || !hosted) return 0;
+  return longRunningHost
+    ? hostedForegroundCeilingMs
+    : Math.min(DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS, hostedForegroundCeilingMs);
 }
 
 export function resolveCompletedRunRetentionMs(): number {
@@ -613,6 +655,8 @@ function isTerminalRunEvent(event: AgentChatEvent): boolean {
 
 interface PendingRunEventPublication {
   runEvent: RunEvent;
+  bumpsProgress: boolean;
+  progressCarried?: boolean;
   resolve: () => void;
   reject: (error: unknown) => void;
   settled: boolean;
@@ -626,6 +670,7 @@ interface PendingRunEventWrite {
 interface RunEventBatch {
   events: Array<{ seq: number; eventAt: number; eventData: string }>;
   pendingWrite: PendingRunEventWrite;
+  bumpsProgress: boolean;
 }
 
 function isBatchableRunEvent(event: AgentChatEvent): boolean {
@@ -633,6 +678,16 @@ function isBatchableRunEvent(event: AgentChatEvent): boolean {
     event.type !== "tool_start" &&
     event.type !== "tool_done" &&
     !isTerminalRunEvent(event)
+  );
+}
+
+const retainedPrivateRepliesWithText = new WeakSet<AgentChatEvent>();
+const retainedPrivateCompletedUiTools = new WeakSet<AgentChatEvent>();
+
+export function carriesAssistantText(event: AgentChatEvent): boolean {
+  return (
+    event.type === "text" &&
+    (event.text.trim().length > 0 || retainedPrivateRepliesWithText.has(event))
   );
 }
 
@@ -654,15 +709,14 @@ function isBatchableRunEvent(event: AgentChatEvent): boolean {
  */
 export function endsAfterToolResultWithoutAssistantFinal(
   run: ActiveRun,
-  privateCompletedUiTools: ReadonlySet<number> = new Set(),
 ): boolean {
   let toolResultAfterLastAssistantText = false;
-  for (const { event, seq } of run.events) {
+  for (const { event } of run.events) {
     if (event.type === "done" && event.reason === "action_settled") {
       toolResultAfterLastAssistantText = false;
       continue;
     }
-    if (event.type === "text" && event.text.trim().length > 0) {
+    if (carriesAssistantText(event)) {
       toolResultAfterLastAssistantText = false;
       continue;
     }
@@ -672,7 +726,7 @@ export function endsAfterToolResultWithoutAssistantFinal(
         event.isError === true ||
         (event.chatUI === undefined &&
           event.mcpApp === undefined &&
-          !privateCompletedUiTools.has(seq));
+          !retainedPrivateCompletedUiTools.has(event));
       continue;
     }
     if (
@@ -701,7 +755,7 @@ export function endsDuringActionPreparation(run: ActiveRun): boolean {
       continue;
     }
     if (
-      (event.type === "text" && event.text.trim().length > 0) ||
+      carriesAssistantText(event) ||
       event.type === "tool_start" ||
       event.type === "tool_done" ||
       event.type === "approval_required" ||
@@ -1000,7 +1054,6 @@ export function startRun(
     },
   };
   let softTimedOut = false;
-  let checkpointBoundaryStarted = false;
   let resolveFinalized: () => void = () => {};
   let rejectFinalized: (reason?: unknown) => void = () => {};
   let resolveLivenessReady: (ready: boolean) => void = () => {};
@@ -1034,8 +1087,7 @@ export function startRun(
   threadToRun.set(threadId, runId);
 
   let privateTurn = false;
-  const privateAssistantTextSequences = new Set<number>();
-  const privateCompletedUiTools = new Set<number>();
+  const privateReplyEventsForCompletion = new WeakMap<RunEvent, RunEvent>();
   const safeRunError = (error: unknown) =>
     privateTurn ? new Error("Private content omitted") : error;
 
@@ -1120,47 +1172,46 @@ export function startRun(
   };
 
   let executionLeaseClaimFailed = false;
+  const handleExecutionLeaseClaimFailure = (error: unknown): undefined => {
+    executionLeaseClaimFailed = true;
+    abortInMemoryRun(
+      run,
+      error instanceof TurnExecutionLeaseBusyError
+        ? "execution-lease-busy"
+        : "execution-lease-claim-failed",
+    );
+    captureError(error, {
+      route: "/_agent-native/agent-chat",
+      aiTraceId: runId,
+      tags: {
+        source: "agent-run-manager",
+        phase: "execution-lease-claim",
+        errorCode:
+          error instanceof TurnExecutionLeaseBusyError
+            ? error.code
+            : "execution_lease_claim_failed",
+      },
+      extra: { runId, threadId, turnId: run.turnId },
+    });
+    return undefined;
+  };
   const executionFencePromise: Promise<ExecutionFence | undefined> =
     options?.executionLease
       ? insertRunPromise
           .then(() => claimTurnExecutionLease(threadId, run.turnId, runId))
-          .catch((error: unknown) => {
-            executionLeaseClaimFailed = true;
-            abortInMemoryRun(
-              run,
-              error instanceof TurnExecutionLeaseBusyError
-                ? "execution-lease-busy"
-                : "execution-lease-claim-failed",
-            );
-            captureError(error, {
-              route: "/_agent-native/agent-chat",
-              aiTraceId: runId,
-              tags: {
-                source: "agent-run-manager",
-                phase: "execution-lease-claim",
-                errorCode:
-                  error instanceof TurnExecutionLeaseBusyError
-                    ? error.code
-                    : "execution_lease_claim_failed",
-              },
-              extra: { runId, threadId, turnId: run.turnId },
-            });
-            return undefined;
-          })
+          .catch(handleExecutionLeaseClaimFailure)
       : Promise.resolve(undefined);
   const withWorkerFence = async <T>(
     work: () => Promise<T>,
     fenceOptions?: { outlivesStop?: boolean },
   ): Promise<T> => {
     if (!options?.executionLease) return work();
-    return withExecutionLeaseRequested(async () => {
-      const fence = await executionFencePromise;
-      if (!fence) throw new MissingExecutionFenceError();
-      return withExecutionFence(
-        fenceOptions?.outlivesStop ? { ...fence, outlivesStop: true } : fence,
-        work,
-      );
-    });
+    const fence = await executionFencePromise;
+    if (!fence) throw new MissingExecutionFenceError();
+    return withExecutionFence(
+      fenceOptions?.outlivesStop ? { ...fence, outlivesStop: true } : fence,
+      work,
+    );
   };
 
   let persistenceChain: Promise<void> = Promise.resolve();
@@ -1236,7 +1287,10 @@ export function startRun(
         }
         pendingEventWrites.shift();
         for (const publication of pending.publications) {
-          publishRunEvent(publication.runEvent);
+          publishRunEvent(publication.runEvent, {
+            bumpsProgress: publication.bumpsProgress,
+            carried: publication.progressCarried === true,
+          });
           if (publication.settled) continue;
           publication.settled = true;
           publication.resolve();
@@ -1332,6 +1386,7 @@ export function startRun(
     if (
       !progressWritePending ||
       progressWriteInFlight ||
+      openEventBatch ||
       run.status !== "running"
     ) {
       return;
@@ -1375,6 +1430,22 @@ export function startRun(
   const bumpProgressIfDue = () => {
     progressWritePending = true;
     scheduleProgressWrite();
+  };
+  const takeProgressBumpForFlush = (batchBumpsProgress: boolean): boolean => {
+    if (
+      (!batchBumpsProgress && !progressWritePending) ||
+      progressWriteInFlight ||
+      run.status !== "running" ||
+      Date.now() - lastProgressBumpAt < PROGRESS_BUMP_INTERVAL_MS
+    ) {
+      return false;
+    }
+    if (progressWriteTimer) clearTimeout(progressWriteTimer);
+    progressWriteTimer = null;
+    progressWritePending = false;
+    lastProgressBumpAt = Date.now();
+    progressWriteAttempts += 1;
+    return true;
   };
   const shouldBumpProgressForEvent = (event: AgentChatEvent): boolean => {
     if (event.type === "clear") {
@@ -1571,7 +1642,6 @@ export function startRun(
     )
       return checkpointRunBoundaryTask;
     checkpointAbortInFlight = true;
-    checkpointBoundaryStarted = true;
     const task = (async () => {
       let checkpointPersisted = false;
       try {
@@ -1814,7 +1884,7 @@ export function startRun(
       !abort.signal.aborted &&
       !ownTerminalStatusEstablished
     ) {
-      status = await getRunStatus(runId);
+      status = state.status;
       if (status !== null && status !== "running") {
         const pendingStatusWrite = terminalStatusWrite;
         if (pendingStatusWrite) {
@@ -1907,23 +1977,20 @@ export function startRun(
   let heartbeatInFlight = false;
   let livenessResolved = false;
   let heartbeatAttempt = 0;
-  let pendingHeartbeats = 0;
+  let unsettledHeartbeats = 0;
   const leaseRenewalDiagnostics = options?.executionLease
     ? new LeaseRenewalDiagnostics(runId, {
         intervalMs: 1_500,
         attemptDeadlineMs: HEARTBEAT_ATTEMPT_DEADLINE_MS,
-        maxPending: MAX_PENDING_HEARTBEATS,
+        maxPending: MAX_UNSETTLED_HEARTBEATS,
       })
     : undefined;
   const heartbeatTimer: ReturnType<typeof setInterval> = setInterval(() => {
-    if (!heartbeatInFlight && pendingHeartbeats < MAX_PENDING_HEARTBEATS) {
+    if (!heartbeatInFlight && unsettledHeartbeats < MAX_UNSETTLED_HEARTBEATS) {
       heartbeatInFlight = true;
-      const measurement = leaseRenewalDiagnostics?.start(pendingHeartbeats);
-      pendingHeartbeats += 1;
+      const measurement = leaseRenewalDiagnostics?.start(unsettledHeartbeats);
+      unsettledHeartbeats += 1;
       const attempt = ++heartbeatAttempt;
-      // One renewal stuck acquiring a connection must not hold the slot until
-      // the lease lapses, so a later tick retries while it settles. Only one
-      // retry may overlap it, or a stalled pool would fill with renewals.
       const releaseStuckHeartbeat = setTimeout(() => {
         measurement?.deadlineReached();
         if (heartbeatAttempt === attempt) heartbeatInFlight = false;
@@ -1971,7 +2038,7 @@ export function startRun(
         })
         .finally(() => {
           clearTimeout(releaseStuckHeartbeat);
-          pendingHeartbeats -= 1;
+          unsettledHeartbeats -= 1;
           if (heartbeatAttempt === attempt) heartbeatInFlight = false;
         });
     }
@@ -2104,7 +2171,10 @@ export function startRun(
     );
   };
 
-  const publishRunEvent = (runEvent: RunEvent) => {
+  const publishRunEvent = (
+    runEvent: RunEvent,
+    progress?: { bumpsProgress: boolean; carried: boolean },
+  ) => {
     const retainedEvent =
       runEvent.event.omitFromPersistedHistory === true
         ? {
@@ -2116,18 +2186,18 @@ export function startRun(
         : runEvent;
     if (
       runEvent.event.omitFromPersistedHistory === true &&
-      runEvent.event.type === "text" &&
-      runEvent.event.text.trim().length > 0
-    ) {
-      privateAssistantTextSequences.add(runEvent.seq);
-    }
-    if (
-      runEvent.event.omitFromPersistedHistory === true &&
       runEvent.event.type === "tool_done" &&
       (runEvent.event.chatUI !== undefined ||
         runEvent.event.mcpApp !== undefined)
     ) {
-      privateCompletedUiTools.add(runEvent.seq);
+      retainedPrivateCompletedUiTools.add(retainedEvent.event);
+    }
+    if (
+      runEvent.event.omitFromPersistedHistory === true &&
+      runEvent.event.type === "text" &&
+      runEvent.event.text.trim().length > 0
+    ) {
+      retainedPrivateRepliesWithText.add(retainedEvent.event);
     }
     run.events.push(retainedEvent);
     for (const subscriber of run.subscribers) {
@@ -2138,11 +2208,15 @@ export function startRun(
       }
     }
     trackInFlightWork(runEvent.event);
-    if (shouldBumpProgressForEvent(runEvent.event)) {
+    if (
+      progress
+        ? progress.bumpsProgress
+        : shouldBumpProgressForEvent(runEvent.event)
+    ) {
       lastRealProgressAt = Date.now();
       consecutiveEmptyModelCalls = 0;
       modelCallHadProgress = true;
-      bumpProgressIfDue();
+      if (!progress?.carried) bumpProgressIfDue();
     } else if (runEvent.event.type === "model_stream") {
       if (runEvent.event.status === "start") {
         modelCallHadProgress = false;
@@ -2156,6 +2230,7 @@ export function startRun(
   const queueRunEvent = (
     pendingWrite: PendingRunEventWrite,
     runEvent: RunEvent,
+    bumpsProgress: boolean,
   ): Promise<void> => {
     let resolve!: () => void;
     let reject!: (error: unknown) => void;
@@ -2165,6 +2240,7 @@ export function startRun(
     });
     const pendingPublication: PendingRunEventPublication = {
       runEvent,
+      bumpsProgress,
       resolve,
       reject,
       settled: false,
@@ -2192,10 +2268,29 @@ export function startRun(
       return publication;
     }
     if (privateTurn && runEvent.event.omitFromPersistedHistory !== true) {
-      runEvent = {
-        ...runEvent,
-        event: { ...runEvent.event, omitFromPersistedHistory: true },
-      };
+      if (shouldOmitChatEventFromHistory(runEvent.event, true)) {
+        runEvent = {
+          ...runEvent,
+          event: { ...runEvent.event, omitFromPersistedHistory: true },
+        };
+      } else if (runEvent.event.type === "text") {
+        runEvent = {
+          ...runEvent,
+          event: { type: "text", text: runEvent.event.text },
+        };
+        const omittedReply: AgentChatEvent = {
+          type: "text",
+          text: "",
+          omitFromPersistedHistory: true,
+        };
+        if (carriesAssistantText(runEvent.event)) {
+          retainedPrivateRepliesWithText.add(omittedReply);
+        }
+        privateReplyEventsForCompletion.set(runEvent, {
+          ...runEvent,
+          event: omittedReply,
+        });
+      }
     }
     const eventData = JSON.stringify(runEvent.event);
     const persistedEventData =
@@ -2203,6 +2298,7 @@ export function startRun(
         ? persistedRunEventData(eventData)
         : eventData;
     const eventAt = Date.now();
+    const bumpsProgress = shouldBumpProgressForEvent(runEvent.event);
     const retryOnce = async (write: () => Promise<void>) => {
       try {
         await write();
@@ -2228,16 +2324,34 @@ export function startRun(
       if (!openEventBatch) {
         const batch: RunEventBatch = {
           events: [],
+          bumpsProgress: false,
           pendingWrite: {
             publications: [],
             write: () => {
               if (openEventBatch === batch) openEventBatch = null;
               return (async () => {
-                await waitForRunInsert();
-                if (servicePrincipalStartRefused) return;
-                await retryOnce(() =>
-                  withWorkerFence(() => insertRunEvents(runId, batch.events)),
-                );
+                let bumpProgress = false;
+                try {
+                  await waitForRunInsert();
+                  if (servicePrincipalStartRefused) return;
+                  bumpProgress = takeProgressBumpForFlush(batch.bumpsProgress);
+                  await retryOnce(() =>
+                    withWorkerFence(() =>
+                      insertRunEvents(runId, batch.events, { bumpProgress }),
+                    ),
+                  );
+                  if (bumpProgress) {
+                    for (const publication of batch.pendingWrite.publications) {
+                      publication.progressCarried = true;
+                    }
+                    consecutiveProgressWriteFailures = 0;
+                  }
+                } catch (error) {
+                  if (bumpProgress) progressWritePending = true;
+                  throw error;
+                } finally {
+                  scheduleProgressWrite();
+                }
               })();
             },
           },
@@ -2250,7 +2364,12 @@ export function startRun(
         eventAt,
         eventData: persistedEventData,
       });
-      publication = queueRunEvent(openEventBatch.pendingWrite, runEvent);
+      if (bumpsProgress) openEventBatch.bumpsProgress = true;
+      publication = queueRunEvent(
+        openEventBatch.pendingWrite,
+        runEvent,
+        bumpsProgress,
+      );
     } else {
       // Anything emitted after this event must not persist before it.
       openEventBatch = null;
@@ -2262,7 +2381,7 @@ export function startRun(
           ),
       };
       pendingEventWrites.push(pendingWrite);
-      publication = queueRunEvent(pendingWrite, runEvent);
+      publication = queueRunEvent(pendingWrite, runEvent, bumpsProgress);
     }
 
     if (!options?.surfacePersistenceError) publication.catch(() => {});
@@ -2275,7 +2394,7 @@ export function startRun(
     if (run.status === "aborted" && abort.signal.aborted)
       return Promise.resolve();
     if (event.omitFromPersistedHistory === true) privateTurn = true;
-    const eventWithPrivacy = privateTurn
+    const eventWithPrivacy = shouldOmitChatEventFromHistory(event, privateTurn)
       ? { ...event, omitFromPersistedHistory: true as const }
       : event;
 
@@ -2309,9 +2428,16 @@ export function startRun(
 
   const startDriver = async (): Promise<void> => {
     if (options?.executionLease) {
-      if (executionLeaseClaimFailed || abort.signal.aborted) return;
+      if (!(await executionFencePromise)) {
+        if (!executionLeaseClaimFailed) {
+          handleExecutionLeaseClaimFailure(
+            new Error("Turn execution lease claim did not return a fence"),
+          );
+        }
+        return;
+      }
       await withWorkerFence(async () => {
-        if (executionLeaseClaimFailed || abort.signal.aborted) return;
+        if (abort.signal.aborted) return;
         await inspectSqlAbortState(false);
         consecutiveAbortCheckFailures = 0;
         if (isRunAborted()) return;
@@ -2517,14 +2643,21 @@ export function startRun(
             terminalEventForcesErroredStatus(terminalEvent)
               ? "errored"
               : run.status;
+          const completionEvents = privateTurnForCompletion
+            ? run.events.map(
+                (event) => privateReplyEventsForCompletion.get(event) ?? event,
+              )
+            : run.events;
           const completionRun: ActiveRun =
-            terminalEventForCompletion || completionStatus !== run.status
+            terminalEventForCompletion ||
+            completionStatus !== run.status ||
+            completionEvents !== run.events
               ? {
                   ...run,
                   status: completionStatus,
                   events: completionEvent
-                    ? [...run.events, completionEvent]
-                    : run.events,
+                    ? [...completionEvents, completionEvent]
+                    : completionEvents,
                 }
               : run;
           if (!executionLeaseClaimFailed) {
@@ -2562,17 +2695,6 @@ export function startRun(
               ? "truncated"
               : "completed";
       run.status = finalStatus;
-      const runForCompletionChecks: ActiveRun = privateTurn
-        ? {
-            ...run,
-            events: run.events.map((runEvent) =>
-              privateAssistantTextSequences.has(runEvent.seq) &&
-              runEvent.event.type === "text"
-                ? { ...runEvent, event: { ...runEvent.event, text: "..." } }
-                : runEvent,
-            ),
-          }
-        : run;
       const shouldAutoContinueAfterUnfinishedTurn =
         finalStatus === "completed" &&
         !checkpointStatusReadFailed &&
@@ -2581,11 +2703,8 @@ export function startRun(
           terminalEventForCompletion?.event.type === "done" &&
           terminalEventForCompletion.event.reason === "action_settled"
         ) &&
-        (endsAfterToolResultWithoutAssistantFinal(
-          runForCompletionChecks,
-          privateCompletedUiTools,
-        ) ||
-          endsDuringActionPreparation(runForCompletionChecks)) &&
+        (endsAfterToolResultWithoutAssistantFinal(run) ||
+          endsDuringActionPreparation(run)) &&
         (!terminalEventForCompletion ||
           (terminalEventForCompletion.event.type === "done" &&
             terminalEventForCompletion.event.reason !== "user"));
@@ -2623,18 +2742,10 @@ export function startRun(
       );
       const terminalStatusOptions = {
         ...(threadProjectionPending ? { threadProjectionPending: true } : {}),
-        ...(checkpointBoundaryStarted || persistedStatus === "truncated"
-          ? { terminalReason }
-          : {}),
+        terminalReason,
       };
       const persistTerminalStatus = () =>
-        Object.keys(terminalStatusOptions).length === 0
-          ? updateRunStatusIfRunning(runId, persistedStatus)
-          : updateRunStatusIfRunning(
-              runId,
-              persistedStatus,
-              terminalStatusOptions,
-            );
+        updateRunStatusIfRunning(runId, persistedStatus, terminalStatusOptions);
       const persistOwnTerminalState = async (
         persist: () => Promise<boolean>,
       ) => {
@@ -2711,6 +2822,10 @@ export function startRun(
             source: "agent-run-manager",
             phase: "terminal-status-persistence",
             errorCode: "run_terminal_status_persistence_failed",
+            terminalErrorKind:
+              error instanceof StaleExecutionFenceError
+                ? "stale_execution_fence"
+                : "unclassified",
           },
           extra: { runId, threadId, turnId: run.turnId },
         });
@@ -2847,17 +2962,15 @@ export function startRun(
           try {
             await insertRunPromise;
             abortStatusAttempted = true;
-            const persistAtomicAbort = () =>
-              markRunAborted(
-                runId,
-                run.abortReason ?? "execution-lease-claim-failed",
-              );
-            const aborted = executionLeaseClaimFailed
-              ? await persistAtomicAbort()
-              : await withWorkerFence(persistAtomicAbort);
-            terminalPersistenceEstablished = aborted
-              ? true
-              : await reconcileTerminalRun();
+            const reason = run.abortReason ?? "execution-lease-claim-failed";
+            if (executionLeaseClaimFailed) {
+              terminalPersistenceEstablished =
+                await abortRunAfterExecutionLeaseClaimFailure(runId, reason);
+            } else {
+              terminalPersistenceEstablished =
+                (await withWorkerFence(() => markRunAborted(runId, reason))) ||
+                (await reconcileTerminalRun());
+            }
           } catch (error) {
             terminalPersistenceEstablished = false;
             reportTerminalStatusPersistenceError(error);
@@ -2903,11 +3016,6 @@ export function startRun(
               reportTerminalStatusPersistenceError(error);
             }
             if (statusUpdated) {
-              if (!checkpointBoundaryStarted) {
-                await withWorkerFence(() =>
-                  setRunTerminalReason(runId, terminalReason),
-                );
-              }
               terminalPersistenceEstablished = !terminalPersistenceError;
             } else {
               terminalPersistenceEstablished = await reconcileTerminalRun();
@@ -3043,14 +3151,17 @@ export function startRun(
           const fence = await executionFencePromise;
           if (fence) await releaseTurnExecutionLease(fence);
         } catch (error) {
-          captureError(error, {
+          captureError(safeRunError(error), {
             route: "/_agent-native/agent-chat",
             aiTraceId: runId,
             tags: {
               source: "agent-run-manager",
               phase: "execution-lease-release",
-              errorCode:
-                error instanceof Error && "code" in error
+              errorCode: privateTurn
+                ? error instanceof StaleExecutionFenceError
+                  ? "stale_execution_fence"
+                  : "execution_lease_release_failed"
+                : error instanceof Error && "code" in error
                   ? String((error as Error & { code?: unknown }).code)
                   : "execution_lease_release_failed",
             },

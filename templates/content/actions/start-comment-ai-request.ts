@@ -5,6 +5,7 @@ import {
   commentAiSubmittedModeSchema,
   startCommentAiRequest,
 } from "../server/lib/comment-ai.js";
+import { commentAiChangeResource } from "../server/lib/document-change-resource.js";
 
 export default defineAction({
   description:
@@ -23,5 +24,7 @@ export default defineAction({
     model: z.string().trim().min(1).max(120).optional(),
     engine: z.string().trim().min(1).max(80).optional(),
   }),
+  mcpTool: false,
   run: startCommentAiRequest,
+  changeResource: commentAiChangeResource,
 });

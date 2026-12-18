@@ -6,3 +6,29 @@ find the full documentation for it [in our repository](https://github.com/change
 
 We have a quick list of common questions to get you started engaging with this project in
 [our documentation](https://github.com/changesets/changesets/blob/main/docs/common-questions.md).
+
+## Releasing the Mods CLI
+
+`@agent-native/mods`, `an-mod` and `an-mods` form one fixed Changesets group.
+Include the packages you change in a patch or minor changeset. For changes to
+the bundled catalog in `packages/docs/public/mods/index.json`, include
+`@agent-native/mods`. The existing stable, nightly and dev workflows version all
+three together. Keep the aliases on `workspace:*` so `pnpm pack` writes the
+exact CLI version, including any snapshot suffix. The publisher checks that
+version is fetchable before uploading either alias.
+
+### First publication
+
+An npm maintainer needs permission to create a public package in
+`@agent-native` and claim both unscoped names. Coordinate this before merging
+because the next scheduled nightly can attempt the first upload. The existing
+workflow can bootstrap new packages with its approved first-publish access.
+For a separately authorized interactive bootstrap with 2FA, use the tarballs
+from `pnpm pack`, starting with the scoped package. Publish the aliases only
+once that exact dependency can be installed.
+
+Once each package exists, configure its [npm trusted publisher](https://docs.npmjs.com/trusted-publishers/)
+for GitHub Actions, owner `BuilderIO`, repository `agent-native`, workflow
+`auto-publish.yml`, environment `npm-publish`. Enable both `npm publish` and
+`npm dist-tag`. Schedule setup within two days of the next workflow publication
+so npm can validate the configuration before it expires.

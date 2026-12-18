@@ -2,6 +2,7 @@ import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
 import { NATIVE_EFFECT_SCRIPT_TYPE } from "@shared/native-effects";
 
 import type { ExportSettingsValue } from "@/components/design/inspector";
+import { DEFAULT_EXPORT_QUALITY } from "@/components/design/inspector/export-format-settings";
 import type { ElementInfo } from "@/components/design/types";
 import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
 import {
@@ -408,7 +409,9 @@ export async function runRenderPngCapture(
         else reject(new PngCaptureError("blob-failed"));
       },
       mimeType,
-      mimeType === "image/png" ? undefined : 0.95,
+      mimeType === "image/png"
+        ? undefined
+        : (settings?.quality ?? DEFAULT_EXPORT_QUALITY) / 100,
     );
   });
   return { blob, width, height, scale };

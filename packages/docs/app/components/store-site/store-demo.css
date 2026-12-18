@@ -1,0 +1,823 @@
+/*
+ * Store homepage demos. The stage is a fixed 80em wide scene: every size inside
+ * is in em, so the whole mock scales with its container. Small containers zoom
+ * the camera into the action instead of shrinking text to nothing.
+ */
+.sd-frame {
+  container-type: inline-size;
+  width: 100%;
+}
+.sd-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--sd-ratio, 16 / 10);
+  overflow: hidden;
+  border: 1px solid var(--b-border-default);
+  border-radius: 14px;
+  font-size: calc(100cqw / 80);
+  line-height: 1.3;
+  color: #1d2030;
+  background: linear-gradient(135deg, #dfe7ff 0%, #f5e2f2 55%, #ffeedd 100%);
+  box-shadow: 0 18px 44px -20px rgba(28, 30, 36, 0.26);
+  user-select: none;
+  text-align: start;
+}
+.sd-stage *,
+.sd-stage *::before,
+.sd-stage *::after {
+  box-sizing: border-box;
+}
+.sd-cam,
+.sd-in {
+  position: absolute;
+  inset: 0;
+}
+.sd-cam {
+  transform-origin: var(--ox, 50%) var(--oy, 50%);
+  transition:
+    transform 0.9s cubic-bezier(0.45, 0, 0.2, 1),
+    transform-origin 0.9s cubic-bezier(0.45, 0, 0.2, 1);
+}
+@container (max-width: 640px) {
+  .sd-cam {
+    transform: scale(var(--zs, 1));
+  }
+}
+/* The loop restarts from a cut, not by playing the story backwards. */
+.sd-stage[data-step="0"] *,
+.sd-stage[data-step="0"] *::before,
+.sd-stage[data-step="0"] *::after {
+  transition: none !important;
+}
+.sd-stage[data-step="0"] .sd-in {
+  animation: sd-fade 0.6s ease both;
+}
+@keyframes sd-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sd-stage *,
+  .sd-stage *::before,
+  .sd-stage *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Windows */
+.sd-win {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 1.2em;
+  box-shadow:
+    0 0 0 1px rgba(20, 24, 48, 0.08),
+    0 2.4em 5em -1.8em rgba(20, 24, 48, 0.38);
+  transition:
+    opacity 0.6s,
+    transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.sd-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  height: 3.4em;
+  padding: 0 1.3em;
+  background: #f6f7fa;
+  border-bottom: 1px solid #e8eaf0;
+}
+.sd-bar b {
+  font-size: 1.3em;
+  font-weight: 600;
+}
+.sd-bar img {
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 0.45em;
+  object-fit: contain;
+}
+.sd-dots {
+  display: flex;
+  gap: 0.55em;
+  margin-inline-end: 0.6em;
+}
+.sd-dots i {
+  width: 0.95em;
+  height: 0.95em;
+  border-radius: 50%;
+  background: #ff6058;
+}
+.sd-dots i:nth-child(2) {
+  background: #ffbd2e;
+}
+.sd-dots i:nth-child(3) {
+  background: #28c941;
+}
+
+/* FigCraft */
+.sd-fig {
+  inset: 2.5em 3em;
+}
+.sd-fig[data-on="false"] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+.sd-fbody {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.sd-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  background: #fff;
+  transition:
+    transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1),
+    opacity 0.5s;
+}
+.sd-tools-side {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5.8em;
+  flex-direction: column;
+  padding: 1.3em 0;
+  border-inline-end: 1px solid #e8eaf0;
+  z-index: 2;
+}
+.sd-tools-top {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4.6em;
+  padding: 0 1.4em;
+  border-bottom: 1px solid #e8eaf0;
+  transform: translateY(-100%);
+  opacity: 0;
+  z-index: 2;
+}
+.sd-tools-top .sd-doc {
+  margin-inline-start: auto;
+  font-size: 1.2em;
+  color: #6b7186;
+}
+.sd-tool {
+  width: 3.5em;
+  height: 3.5em;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 0.9em;
+  color: #4a5068;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    box-shadow 0.4s,
+    opacity 0.4s,
+    transform 0.5s cubic-bezier(0.3, 1.4, 0.4, 1);
+}
+.sd-tool svg {
+  width: 1.9em;
+  height: 1.9em;
+}
+.sd-tool[data-active="true"] {
+  background: #eef3ff;
+  color: #4668ff;
+}
+.sd-tool-new {
+  opacity: 0;
+  transform: scale(0.4);
+}
+.sd-tool-new[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+  color: #4668ff;
+  background: #eef3ff;
+  box-shadow: 0 0 0 0.3em rgba(70, 104, 255, 0.25);
+}
+.sd-tool-new[data-active="true"] {
+  background: #4668ff;
+  color: #fff;
+  box-shadow: none;
+}
+.sd-canvas {
+  position: absolute;
+  inset: 0 17.5em 0 5.8em;
+  display: grid;
+  place-items: center;
+  background-color: #f1f2f7;
+  background-image: radial-gradient(#d6d9e5 0.1em, transparent 0.1em);
+  background-size: 1.6em 1.6em;
+  transition: inset 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.sd-fig[data-mods="true"] .sd-tools-side {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+.sd-fig[data-mods="true"] .sd-tools-top {
+  transform: none;
+  opacity: 1;
+}
+.sd-fig[data-mods="true"] .sd-canvas {
+  inset: 4.6em 17.5em 0 0;
+}
+.sd-fig[data-lite="true"] .sd-canvas {
+  inset: 0 0 0 5.8em;
+}
+.sd-fig[data-lite="true"] .sd-layers {
+  display: none;
+}
+.sd-layers {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 17.5em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+  padding: 1.4em 1.1em;
+  background: #fff;
+  border-inline-start: 1px solid #e8eaf0;
+  z-index: 2;
+}
+.sd-layers h4 {
+  margin: 0 0 0.6em 0.5em;
+  font-size: 1.15em;
+  font-weight: 600;
+  color: #8a90a4;
+}
+.sd-layer {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  height: 4.4em;
+  padding: 0 0.8em;
+  border-radius: 0.9em;
+  font-size: 1.25em;
+  transition:
+    height 0.7s cubic-bezier(0.3, 0.7, 0.2, 1),
+    gap 0.7s,
+    background 0.4s;
+}
+.sd-layer:first-of-type {
+  background: #eef3ff;
+}
+.sd-layer i {
+  flex: none;
+  width: 2.2em;
+  height: 2.2em;
+  border-radius: 0.5em;
+  background: linear-gradient(135deg, #ffb86b, #ff7a8a);
+  transition:
+    width 0.7s,
+    height 0.7s;
+}
+.sd-layer:nth-of-type(2) i {
+  background: #e3e6ef;
+}
+.sd-layer:nth-of-type(3) i {
+  background: #ffcf5c;
+  border-radius: 50%;
+}
+.sd-layer:nth-of-type(4) i {
+  background: linear-gradient(135deg, #7a63d6, #3b3a8f);
+}
+.sd-layer:nth-of-type(5) i {
+  background: linear-gradient(135deg, #ff9d7a, #7a63d6);
+}
+.sd-layer:nth-of-type(6) i {
+  background: #fff;
+  box-shadow: inset 0 0 0 0.15em #c3c8d6;
+}
+.sd-fig[data-mods="true"] .sd-layer {
+  height: 2.5em;
+  gap: 0.7em;
+}
+.sd-fig[data-mods="true"] .sd-layer i {
+  width: 1.3em;
+  height: 1.3em;
+}
+
+/* Poster artwork */
+.sd-poster {
+  position: relative;
+  container-type: inline-size;
+  flex: none;
+  width: var(--pw, 20em);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 0.8em;
+  background: linear-gradient(
+    180deg,
+    #ffb86b 0%,
+    #ff7a8a 36%,
+    #7a63d6 74%,
+    #3b3a8f 100%
+  );
+  box-shadow: 0 1.2em 2.6em -1em rgba(20, 24, 48, 0.5);
+  transition: transform 0.5s;
+}
+.sd-poster[data-pulse="true"] {
+  transform: scale(1.03);
+}
+.sd-sun {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 46cqw;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, #fff4b8, #ffcf5c 58%, #ffa63d);
+}
+.sd-sea {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 36%;
+}
+.sd-sea svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sd-ttlbox {
+  position: absolute;
+  inset-inline-start: 8cqw;
+  top: 8cqw;
+  display: inline-grid;
+}
+.sd-ttlbox::after {
+  content: "";
+  position: absolute;
+  inset: -2.2cqw -3cqw;
+  border: 0.22em solid #4668ff;
+  border-radius: 1.4cqw;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.sd-ttlbox[data-edit="true"]::after {
+  opacity: 1;
+}
+.sd-ttl {
+  grid-area: 1 / 1;
+  font-size: 17cqw;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: #fff;
+  transition:
+    opacity 0.5s,
+    transform 0.5s,
+    filter 0.5s;
+}
+.sd-ttl[data-on="false"] {
+  opacity: 0;
+  transform: translateY(0.12em);
+  filter: blur(0.06em);
+}
+.sd-sub {
+  position: absolute;
+  inset-inline-start: 8.4cqw;
+  top: 45cqw;
+  font-size: 5.2cqw;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+}
+.sd-lock {
+  position: absolute;
+  inset-inline-end: 1.4em;
+  top: 1.4em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.5em 1.1em;
+  border-radius: 99em;
+  background: #fff;
+  color: #1d2030;
+  font-size: 1.25em;
+  font-weight: 600;
+  box-shadow: 0 0.6em 1.6em -0.6em rgba(20, 24, 48, 0.4);
+  opacity: 0;
+  transform: translateY(-0.6em);
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+}
+.sd-lock[data-on="true"] {
+  opacity: 1;
+  transform: none;
+}
+.sd-lock svg {
+  width: 1.2em;
+  height: 1.2em;
+  color: #4668ff;
+}
+
+/* Prompt bar, chips */
+.sd-prompt {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 2em;
+  margin-inline: auto;
+  width: 48em;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 0.9em 1em 0.9em 1.6em;
+  border-radius: 99em;
+  background: #fff;
+  box-shadow:
+    0 1.4em 3.2em -1em rgba(20, 24, 48, 0.38),
+    0 0 0 1px rgba(20, 24, 48, 0.08);
+  font-size: 1.45em;
+  z-index: 5;
+  transition:
+    opacity 0.45s,
+    transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.sd-prompt[data-on="false"] {
+  opacity: 0;
+  transform: translateY(1em);
+}
+.sd-prompt > svg {
+  flex: none;
+  width: 1.3em;
+  height: 1.3em;
+  color: #4668ff;
+}
+.sd-prompt span {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+.sd-send {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  background: #1d2030;
+  color: #fff;
+}
+.sd-send svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.sd-caret::after {
+  content: "";
+  display: inline-block;
+  width: 0.12em;
+  height: 1.05em;
+  margin-inline-start: 0.1em;
+  vertical-align: text-bottom;
+  background: #4668ff;
+  animation: sd-blink 1s steps(2) infinite;
+}
+@keyframes sd-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.sd-chip {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 2.6em;
+  margin-inline: auto;
+  width: max-content;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.75em 1.5em;
+  border-radius: 99em;
+  background: #1d2030;
+  color: #fff;
+  font-size: 1.45em;
+  font-weight: 600;
+  z-index: 6;
+  opacity: 0;
+  transform: translateY(0.8em);
+  transition:
+    opacity 0.4s,
+    transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.sd-chip[data-on="true"] {
+  opacity: 1;
+  transform: none;
+}
+.sd-chip[data-above="true"] {
+  bottom: 9.4em;
+}
+.sd-chip svg {
+  width: 1.2em;
+  height: 1.2em;
+  color: #6df0a6;
+}
+.sd-pulse {
+  display: inline-flex;
+  gap: 0.25em;
+}
+.sd-pulse i {
+  width: 0.4em;
+  height: 0.4em;
+  border-radius: 50%;
+  background: #fff;
+  animation: sd-bounce 1s ease-in-out infinite;
+}
+.sd-pulse i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.sd-pulse i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes sd-bounce {
+  50% {
+    opacity: 0.25;
+    transform: translateY(-0.2em);
+  }
+}
+
+.sd-btn {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.5em;
+  padding: 0.85em 1.8em;
+  border-radius: 99em;
+  background: #1d2030;
+  color: #fff;
+  font-size: 1.4em;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+.sd-btn[data-press="true"] {
+  transform: scale(0.94);
+}
+
+/* Text edit box on the poster headline handled by .sd-ttlbox; DeckCraft */
+.sd-deck {
+  inset: 4em 2em 4em auto;
+  width: 33em;
+}
+.sd-dbody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4em;
+  padding: 1.6em;
+  background: #f3f4f8;
+  min-height: 0;
+}
+.sd-slide {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  padding: 2em;
+  border-radius: 0.9em;
+  background: #fff;
+  box-shadow: 0 0.8em 2em -1em rgba(20, 24, 48, 0.4);
+}
+.sd-slide h5 {
+  margin: 0;
+  font-size: 2.2em;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  max-width: 7em;
+}
+.sd-bars {
+  display: grid;
+  gap: 0.8em;
+  margin-top: 1.4em;
+  width: 11em;
+}
+.sd-bars i {
+  display: block;
+  height: 0.8em;
+  border-radius: 0.4em;
+  background: #e3e6ee;
+}
+.sd-bars i:nth-child(2) {
+  width: 80%;
+}
+.sd-bars i:nth-child(3) {
+  width: 60%;
+}
+.sd-slot {
+  position: absolute;
+  inset-inline-end: 2em;
+  top: 2em;
+  bottom: 2em;
+  aspect-ratio: 3 / 4;
+  border: 0.2em dashed #c3c8d6;
+  border-radius: 0.7em;
+}
+.sd-slot > * {
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 0.5s,
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sd-slot[data-filled="true"] {
+  border-color: transparent;
+}
+.sd-slot[data-filled="true"] > * {
+  opacity: 1;
+  transform: none;
+}
+.sd-thumbs {
+  display: flex;
+  gap: 1em;
+}
+.sd-thumb {
+  flex: 1;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.5em;
+  background: #fff;
+  box-shadow: 0 0 0 1px #e1e4ec;
+}
+.sd-thumb[data-active="true"] {
+  box-shadow: 0 0 0 0.2em #4668ff;
+}
+
+/* Comment thread */
+.sd-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3em;
+  height: 3em;
+  border-radius: 50% 50% 50% 0.3em;
+  background: #4668ff;
+  color: #fff;
+  box-shadow: 0 0.6em 1.4em -0.4em rgba(70, 104, 255, 0.7);
+  z-index: 4;
+}
+.sd-pin svg {
+  width: 1.5em;
+  height: 1.5em;
+}
+.sd-thread {
+  position: absolute;
+  width: 23em;
+  padding: 1.3em 1.4em;
+  border-radius: 1.2em;
+  background: #fff;
+  box-shadow:
+    0 1.6em 3.4em -1em rgba(20, 24, 48, 0.4),
+    0 0 0 1px rgba(20, 24, 48, 0.08);
+  font-size: 1.2em;
+  z-index: 5;
+  opacity: 0;
+  transform: translateY(0.6em);
+  transition:
+    opacity 0.4s,
+    transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.sd-thread[data-on="true"] {
+  opacity: 1;
+  transform: none;
+}
+.sd-thread p {
+  margin: 0;
+  min-height: 3.9em;
+  line-height: 1.35;
+}
+.sd-reply {
+  display: flex;
+  gap: 0.7em;
+  align-items: flex-start;
+  margin-top: 0.9em;
+  padding-top: 0.9em;
+  border-top: 1px solid #e8eaf0;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  padding-top: 0;
+  border-top-width: 0;
+  transition:
+    opacity 0.4s,
+    max-height 0.5s;
+}
+.sd-reply[data-on="true"] {
+  opacity: 1;
+  max-height: 8em;
+  padding-top: 0.9em;
+  border-top-width: 1px;
+}
+.sd-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.2em;
+  height: 2.2em;
+  border-radius: 50%;
+  background: #d97757;
+  color: #fff;
+}
+.sd-avatar svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+.sd-ghost {
+  position: absolute;
+  z-index: 12;
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    left 0.95s cubic-bezier(0.5, 0, 0.2, 1),
+    top 0.95s cubic-bezier(0.5, 0, 0.2, 1),
+    width 0.95s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.sd-ghost[data-on="true"] {
+  opacity: 1;
+}
+
+/* Cursor */
+.sd-cursor {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 2.8em;
+  height: 2.8em;
+  margin: -0.35em 0 0 -0.45em;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    left 0.9s cubic-bezier(0.45, 0, 0.2, 1),
+    top 0.9s cubic-bezier(0.45, 0, 0.2, 1),
+    opacity 0.3s;
+}
+.sd-cursor[data-on="true"] {
+  opacity: 1;
+}
+.sd-cursor svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0.15em 0.25em rgba(0, 0, 0, 0.35));
+  transition: transform 0.15s;
+}
+.sd-cursor[data-click="true"] svg {
+  transform: scale(0.82);
+}
+.sd-cursor::after {
+  content: "";
+  position: absolute;
+  left: 0.2em;
+  top: 0.25em;
+  width: 1.8em;
+  height: 1.8em;
+  border-radius: 50%;
+  border: 0.2em solid #4668ff;
+  opacity: 0;
+}
+.sd-cursor[data-click="true"]::after {
+  animation: sd-ping 0.6s ease-out;
+}
+@keyframes sd-ping {
+  from {
+    opacity: 0.9;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+/* FigCraft "Mods" pill in the title bar */
+.sd-modbtn {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.35em 1em;
+  border-radius: 99em;
+  font-size: 1.15em;
+  font-weight: 600;
+  background: #f1f2f6;
+  color: #4a5068;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    box-shadow 0.3s,
+    transform 0.2s;
+}
+.sd-modbtn svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+.sd-modbtn[data-hot="true"] {
+  background: #4668ff;
+  color: #fff;
+  box-shadow: 0 0 0 0.25em rgba(70, 104, 255, 0.3);
+}

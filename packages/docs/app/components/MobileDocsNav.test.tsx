@@ -14,6 +14,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { docsI18nCatalog } from "../i18n";
 import { getDocsNavSections } from "./docsNavItems";
 import MobileDocsNav from "./MobileDocsNav";
+import { DocsSections } from "./store-site/desktop-guides";
 
 afterEach(() => {
   cleanup();
@@ -51,6 +52,36 @@ function openNav() {
 }
 
 describe("MobileDocsNav", () => {
+  it("marks the Mod CLI tab on a nested guide and opens the CLI group", () => {
+    render(
+      <MemoryRouter initialEntries={["/docs/mod-cli-reference/"]}>
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale="en-US"
+        >
+          <DocsSections />
+          <MobileDocsNav />
+        </AgentNativeI18nProvider>
+      </MemoryRouter>,
+    );
+    expect(
+      screen
+        .getByRole("link", { name: "Mod CLI", current: "page" })
+        .getAttribute("href"),
+    ).toBe("/docs/mod-cli/");
+    openNav();
+    expect(
+      screen
+        .getByRole("button", { name: "Mod CLI" })
+        .getAttribute("aria-expanded"),
+    ).toBe("true");
+    expect(
+      screen
+        .getByRole("link", { name: "Create and publish mods" })
+        .getAttribute("href"),
+    ).toBe("/docs/mod-cli-publish/");
+  });
+
   it("keeps sections and nested groups collapsed until opened", () => {
     const sections = getDocsNavSections("en-US");
     const section = sections.find(
@@ -114,6 +145,77 @@ describe("MobileDocsNav", () => {
       screen
         .getByRole("button", { name: group.label })
         .getAttribute("aria-expanded"),
+    ).toBe("true");
+  });
+  it("keeps the active parent indicators after opening another group", () => {
+    const deployment = getDocsNavSections("en-US").find(
+      (section) => section.id === "deployment",
+    );
+    const hosting = deployment?.items.find(
+      (item) => item.id === "deployment-providers",
+    );
+    const databases = deployment?.items.find(
+      (item) => item.id === "database-providers",
+    );
+    if (!deployment || !hosting || !databases) {
+      throw new Error("Expected deployment navigation groups");
+    }
+
+    renderMobileNav("/docs/docker/");
+    openNav();
+    const sectionButton = screen.getByRole("button", {
+      name: deployment.title,
+    });
+    const hostingButton = screen.getByRole("button", { name: hosting.label });
+    const otherButton = screen.getByRole("button", { name: databases.label });
+
+    expect(sectionButton.getAttribute("data-active-descendant")).toBe("true");
+    expect(hostingButton.getAttribute("data-active-descendant")).toBe("true");
+    expect(otherButton.hasAttribute("data-active-descendant")).toBe(false);
+
+    fireEvent.click(otherButton);
+    expect(hostingButton.getAttribute("aria-expanded")).toBe("false");
+    expect(hostingButton.getAttribute("data-active-descendant")).toBe("true");
+    fireEvent.click(sectionButton);
+    expect(sectionButton.getAttribute("aria-expanded")).toBe("false");
+    expect(sectionButton.getAttribute("data-active-descendant")).toBe("true");
+  });
+
+  it("marks both sections for a page listed twice", () => {
+    const sections = getDocsNavSections("en-US");
+    const integrations = sections.find(
+      (section) => section.id === "integrations",
+    );
+    const toolkit = sections.find((section) => section.id === "toolkits");
+    const toolkitGroup = toolkit?.items.find((item) =>
+      item.children?.some((child) => child.to === "/docs/notifications/"),
+    );
+    if (!integrations || !toolkit || !toolkitGroup) {
+      throw new Error("Expected two navigation placements for Notifications");
+    }
+
+    renderMobileNav("/docs/notifications/");
+    openNav();
+    expect(
+      screen
+        .getByRole("button", { name: integrations.title })
+        .getAttribute("data-active-descendant"),
+    ).toBe("true");
+    expect(
+      screen
+        .getByRole("button", { name: toolkit.title })
+        .getAttribute("data-active-descendant"),
+    ).toBe("true");
+    const toolkitButton = screen.getByRole("button", {
+      name: toolkit.title,
+    });
+    if (toolkitButton.getAttribute("aria-expanded") !== "true") {
+      fireEvent.click(toolkitButton);
+    }
+    expect(
+      screen
+        .getByRole("button", { name: toolkitGroup.label })
+        .getAttribute("data-active-descendant"),
     ).toBe("true");
   });
 

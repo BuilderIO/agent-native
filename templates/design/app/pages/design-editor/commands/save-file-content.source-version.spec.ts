@@ -1,10 +1,10 @@
+// oracle-change: update-file no longer reports a skipped checkpoint, so the version-history-unavailable toast was removed
 import {
   sourceContentHash,
   sourceContentPatch,
 } from "@shared/source-workspace";
 import type { QueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   createDesignSaveOutboxEntry,
@@ -16,9 +16,9 @@ import {
   coalescePendingFileContentSave,
   type FileContentSaveRequest,
 } from "@/pages/design-editor/editor-state";
+import { recordedToast as toast } from "@/test-support/sonner-shaped-toast";
 
 import {
-  __clearVersionHistoryWarningsForTests,
   runFileContentSaveKeepalive,
   runSaveFileContent,
   type SaveFileContentArgs,
@@ -35,11 +35,16 @@ function deferred<T>() {
 }
 
 describe("runSaveFileContent source version", () => {
-  beforeEach(() => {
-    __clearVersionHistoryWarningsForTests();
-  });
-
-  it("waits for the queued outbox entry and keeps it replayable after a failed save", async () => {
+  it.each([
+    ["network failure", new TypeError("Failed to fetch")],
+    [
+      "account switch",
+      Object.assign(new Error("Account changed"), {
+        status: 412,
+        errorCode: "save_actor_changed",
+      }),
+    ],
+  ] as const)("replays the journaled save after %s", async (_reason, error) => {
     const pending: FileContentSaveRequest = {
       id: "screen-outbox-stall",
       content: "<main>saved</main>",
@@ -100,7 +105,7 @@ describe("runSaveFileContent source version", () => {
       current: {},
     };
     const mutateAsync = vi.fn(async () => {
-      throw new TypeError("Failed to fetch");
+      throw error;
     });
     const acknowledgeOutboxEntry = vi.fn(
       async (acknowledgedEntry: DesignSaveOutboxEntry) => {
@@ -162,8 +167,8 @@ describe("runSaveFileContent source version", () => {
       expectedVersionHash: "base",
     };
     const warnChangesWillRetry = vi.fn();
-    const errorToast = vi
-      .spyOn(toast, "error")
+    const errorToast = toast.error
+      .mockClear()
       .mockImplementation(() => "test-toast");
     vi.stubGlobal("navigator", { onLine: false });
     const mutateAsync = vi.fn(async () => {
@@ -703,8 +708,8 @@ describe("runSaveFileContent source version", () => {
       {
         current: {},
       };
-    const conflictToast = vi
-      .spyOn(toast, "error")
+    const conflictToast = toast.error
+      .mockClear()
       .mockImplementation(() => "test-toast");
     const fileSaveChainsRef: SaveFileContentArgs["fileSaveChainsRef"] = {
       current: {},
@@ -1077,8 +1082,8 @@ describe("runSaveFileContent source version", () => {
         } as unknown as SaveFileContentArgs["updateFileMutation"],
         warnChangesWillRetry: vi.fn(),
       };
-      const errorToast = vi
-        .spyOn(toast, "error")
+      const errorToast = toast.error
+        .mockClear()
         .mockImplementation(() => "test-toast");
 
       try {
@@ -1145,7 +1150,13 @@ describe("runSaveFileContent source version", () => {
       operationRevision: 1,
       expectedVersionHash: "hash-of-original-source",
     };
-    const setQueryData = vi.fn();
+    const callOrder: string[] = [];
+    const setQueryData = vi.fn((_queryKey: unknown, _updater: unknown) => {
+      callOrder.push("setQueryData");
+    });
+    const onPersistedFileVersion = vi.fn(() => {
+      callOrder.push("onPersistedFileVersion");
+    });
     const fileSaveChainsRef: SaveFileContentArgs["fileSaveChainsRef"] = {
       current: {},
     };
@@ -1159,6 +1170,7 @@ describe("runSaveFileContent source version", () => {
       latestFileSaveForUnloadRef: { current: {} },
       rollbackPendingLocalFileContent: vi.fn(),
       markPendingLocalFileContent: vi.fn(),
+      onPersistedFileVersion,
       queryClient: {
         setQueryData,
         invalidateQueries: vi.fn(),
@@ -1178,6 +1190,11 @@ describe("runSaveFileContent source version", () => {
     runSaveFileContent(args, pending);
     await fileSaveChainsRef.current[pending.id];
 
+    expect(onPersistedFileVersion).toHaveBeenCalledWith(pending.id, {
+      content: pending.content,
+      updatedAt: "saved-version",
+    });
+    expect(callOrder).toEqual(["onPersistedFileVersion", "setQueryData"]);
     expect(setQueryData).toHaveBeenCalledWith(
       ["action", "get-design", { id: designId, includeFileContent: false }],
       expect.any(Function),
@@ -1195,72 +1212,17 @@ describe("runSaveFileContent source version", () => {
       ],
     });
   });
+});
 
-  it("shows exactly one version-history-unavailable toast per design across repeated skipped-checkpoint saves", async () => {
-    const designId = "design-43";
-    const buildPending = (
-      content: string,
-      operationRevision: number,
-    ): FileContentSaveRequest => ({
-      id: "screen-a",
-      content,
-      syncCollab: true,
-      operationSource: "tab-a",
-      operationRevision,
-      expectedVersionHash: "hash-of-original-source",
-    });
-    const warningToast = vi
-      .spyOn(toast, "warning")
-      .mockImplementation(() => "test-toast");
-    const buildArgs = (): SaveFileContentArgs => ({
-      acknowledgeOutboxEntry: vi.fn(async () => {}),
-      canEditDesignRef: { current: true },
-      createFileSaveOutboxEntry: vi.fn(() => null),
-      designId,
-      fileSaveChainsRef: { current: {} },
-      journalOutboxEntry: vi.fn(async () => true),
-      latestFileSaveForUnloadRef: { current: {} },
-      rollbackPendingLocalFileContent: vi.fn(),
-      markPendingLocalFileContent: vi.fn(),
-      queryClient: {
-        setQueryData: vi.fn(),
-        invalidateQueries: vi.fn(),
-      } as unknown as QueryClient,
-      setPatchProof: vi.fn(),
-      t: (key) => key,
-      updateFileMutation: {
-        mutateAsync: vi.fn(async (input: { content: string }) => ({
-          updated: true,
-          versionHash: sourceContentHash(input.content),
-          checkpoint: { skipped: true, reason: "blob-storage-unavailable" },
-        })),
-      } as unknown as SaveFileContentArgs["updateFileMutation"],
-      warnChangesWillRetry: vi.fn(),
-    });
-
-    try {
-      const firstArgs = buildArgs();
-      const firstPending = buildPending("<main>large design content</main>", 1);
-      runSaveFileContent(firstArgs, firstPending);
-      await firstArgs.fileSaveChainsRef.current[firstPending.id];
-
-      const secondArgs = buildArgs();
-      const secondPending = buildPending(
-        "<main>large design content, edited</main>",
-        2,
-      );
-      runSaveFileContent(secondArgs, secondPending);
-      await secondArgs.fileSaveChainsRef.current[secondPending.id];
-
-      expect(warningToast).toHaveBeenCalledTimes(1);
-      expect(warningToast).toHaveBeenCalledWith(
-        "designEditor.toasts.versionHistoryUnavailable",
-        expect.objectContaining({
-          id: `design-version-history-unavailable:${designId}`,
-        }),
-      );
-    } finally {
-      warningToast.mockRestore();
-    }
-  });
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  return {
+    toast: sonnerShapedToast({
+      error: vi.fn(),
+      warning: vi.fn(),
+      success: vi.fn(),
+      info: vi.fn(),
+    }),
+  };
 });

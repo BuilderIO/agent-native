@@ -12,16 +12,23 @@ export {
   FILTER_NOBODY,
   FILTER_OPERATORS,
   FILTER_RELATIVE_DAYS,
+  filterDateInstant,
   filterDatePresets,
   filterDateRangeDays,
   filterDateRangeToken,
+  filterDateValueHasTime,
+  filterItemRules,
+  filterOperatorsAcceptedFor,
   filterOperatorsFor,
   filterOperatorTakesManyValues,
   filterOperatorTakesValue,
+  filterOperatorValueCount,
   filterToday,
   findFilterField,
+  findFilterGroup,
   findFilterRule,
   hasIncompleteFilterRules,
+  incompleteFilterRuleIds,
   isDefaultFilterState,
   isFilterOperator,
   isFilterRuleComplete,
@@ -32,12 +39,14 @@ export {
   pinnedFilterValue,
   pruneFilterState,
   removeFilterItem,
+  resolveFilterDateBound,
   resolveFilterDay,
   setFilterMode,
   setPinnedFilter,
   updateFilterRule,
   type FilterCellValue,
   type FilterCounts,
+  type FilterDateBound,
   type FilterDateRange,
   type FilterDateUnit,
   type FilterField,
@@ -52,6 +61,22 @@ export {
   type FilterRulePatch,
   type FilterState,
 } from "./model.js";
+export {
+  duplicateFilterLine,
+  FILTER_GROUP_LEVELS,
+  filterGroupLevel,
+  filterJoinIsWhole,
+  filterLineJoin,
+  filterLineParent,
+  groupFilterLineWith,
+  joinFilterLine,
+  moveFilterLine,
+  takeFilterLineOut,
+  ungroupFilterLine,
+  type FilterJoinResult,
+  type FilterLineOptions,
+  type FilterLinePlace,
+} from "./lines.js";
 export {
   filterSearchKey,
   filterStateKey,
@@ -68,6 +93,17 @@ export {
 export { searchFilterFields, type FilterSearchResult } from "./search.js";
 export { useFilterText, type FilterText } from "./text.js";
 export { FilterBar, type FilterBarProps } from "./FilterBar.js";
+export {
+  FilterFieldPicker,
+  FilterOperatorSelect,
+  FilterRuleEditor,
+} from "./FilterEditors.js";
+export {
+  FilterMenu,
+  FilterMenuWords,
+  type FilterMenuProps,
+  type FilterMenuWordsProps,
+} from "./FilterMenu.js";
 export {
   FilterButton,
   FilterPanel,

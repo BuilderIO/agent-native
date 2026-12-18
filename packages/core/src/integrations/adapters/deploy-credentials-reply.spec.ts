@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("../../secrets/storage.js", () => ({
+  prefetchAppSecrets: async () => {},
   readAppSecret: vi.fn(async () => null),
   readAppSecretMeta: vi.fn(async () => null),
   readAppSecrets: vi.fn(async () => new Map()),
@@ -9,6 +10,14 @@ vi.mock("../../secrets/storage.js", () => ({
 }));
 vi.mock("../../org/context.js", () => ({
   resolveOrgIdForEmail: vi.fn(async () => null),
+}));
+vi.mock("../../org/membership.js", () => ({
+  isOrgMember: async (orgId: string, email: string) =>
+    email === `admin@${orgId}.example`,
+}));
+vi.mock("../../org/orgless-access.js", () => ({
+  canManageDeploymentWithoutOrg: (email: string) =>
+    email === "deployment@example.test",
 }));
 const integrationOwnerOrgs = new Map<string, string>();
 vi.mock("../config-store.js", () => ({
@@ -33,6 +42,8 @@ vi.mock("../../db/client.js", async (importOriginal) => ({
 import { resolveSecret } from "../../server/credential-provider.js";
 import { runWithRequestContext } from "../../server/request-context.js";
 import { withBotReplyCredentials } from "../bot-reply-credentials.js";
+import { setMessagingChannelEnabled } from "../channel-settings.js";
+import { setMountedChannels } from "../mounted-channels.js";
 import {
   clearMicrosoftTeamsAccessTokenCache,
   microsoftTeamsAdapter,
@@ -42,6 +53,7 @@ import { whatsappAdapter } from "./whatsapp.js";
 
 const KEYS = [
   "TELEGRAM_BOT_TOKEN",
+  "TELEGRAM_WEBHOOK_SECRET",
   "WHATSAPP_ACCESS_TOKEN",
   "WHATSAPP_PHONE_NUMBER_ID",
   "MICROSOFT_TEAMS_APP_ID",
@@ -57,6 +69,7 @@ let urls: string[] = [];
 let replyStatus = 200;
 
 beforeEach(() => {
+  integrationOwnerOrgs.clear();
   saved.NODE_ENV = process.env.NODE_ENV;
   process.env.NODE_ENV = "production";
   for (const key of [...KEYS, ...WEBHOOK_CHECK_KEYS]) {
@@ -91,6 +104,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  setMountedChannels(null);
   for (const [key, value] of Object.entries(saved)) {
     if (value === undefined) delete process.env[key];
     else process.env[key] = value;
@@ -219,9 +233,34 @@ describe("replies use bot credentials set as environment variables in production
   });
 });
 
+it("checks an unowned bot during deployment admin setup without granting ordinary access", async () => {
+  const userEmail = "deployment@example.test";
+  const setEnabled = vi.fn(async () => {});
+  setMountedChannels({
+    adapters: [telegramAdapter()],
+    webhookUrl: () => "https://app.example.test/webhook",
+    setEnabled,
+    registerWebhook: async () => ({ ok: true, message: "unused" }),
+  });
+  await runWithRequestContext({ userEmail }, async () => {
+    expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
+    const result = await setMessagingChannelEnabled(
+      { userEmail, caller: "frontend" },
+      "telegram",
+      true,
+    );
+    expect(result.channel.configured).toBe(true);
+    expect(setEnabled).toHaveBeenCalledWith(
+      "telegram",
+      true,
+      expect.objectContaining({ actorEmail: userEmail }),
+    );
+    expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
+  });
+});
+
 describe("the deployed bot belongs to the organization that owns the integration", () => {
   beforeEach(() => {
-    integrationOwnerOrgs.clear();
     for (const platform of ["telegram", "whatsapp", "microsoft-teams"]) {
       integrationOwnerOrgs.set(platform, "org-a");
     }

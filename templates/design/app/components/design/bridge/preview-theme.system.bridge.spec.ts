@@ -88,6 +88,26 @@ describe("preview theme bridge with System (no scheme sent)", () => {
     expect(root.style.getPropertyValue("color-scheme")).toBe("dark");
   });
 
+  it("reports the scheme the design renders as authored", () => {
+    const post = vi.mocked(window.parent.postMessage);
+    const lastAuthored = () =>
+      (
+        post.mock.calls[post.mock.calls.length - 1]?.[0] as
+          | { authored?: unknown }
+          | undefined
+      )?.authored;
+
+    install();
+    sendScheme(null);
+    expect(lastAuthored()).toBe("light");
+
+    delete (window as { __anPreviewTheme?: unknown }).__anPreviewTheme;
+    document.documentElement.classList.add("dark");
+    install();
+    sendScheme(null);
+    expect(lastAuthored()).toBe("dark");
+  });
+
   it("leaves prefers-color-scheme rules unwritten", () => {
     const style = document.createElement("style");
     style.textContent =

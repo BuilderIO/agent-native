@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { AgentConnectionRequiredError, fail } from "../action.js";
 import {
   getWorkspaceConnectionProvider,
+  isOwnerBoundOAuthProvider,
   type WorkspaceConnectionTemplateUse,
 } from "../connections/catalog.js";
 import {
@@ -41,6 +42,7 @@ import {
 } from "../oauth-tokens/index.js";
 import { resolveSecret } from "../server/credential-provider.js";
 import { resolveGoogleProviderCredentialCandidates } from "../server/google-oauth-credentials.js";
+import { verificationAccessToken } from "../server/google-verification.js";
 import { getCredentialContext } from "../server/request-context.js";
 import { mergeDefinitionsById } from "../shared/merge-by-id.js";
 import { parseRetryAfterMs } from "../shared/retry-after.js";
@@ -76,6 +78,7 @@ import {
   type ProviderQuotaExhaustedDetail,
 } from "./quota-governor.js";
 
+export { dbtCloudHosts, type DbtCloudHosts } from "./dbt-cloud.js";
 export {
   registerProviderCallGate,
   listProviderCallGates,
@@ -443,7 +446,8 @@ export type ProviderApiAuthKind =
 export interface ProviderApiConfig {
   id: ProviderApiId;
   label: string;
-  defaultBaseUrl: string;
+  /** Absent when every request takes its URL from the connection. */
+  defaultBaseUrl?: string;
   requiresConnectionId?: boolean;
   requiresWorkspaceConnection?: boolean;
   baseUrlCredentialKey?: string;
@@ -647,6 +651,7 @@ interface OAuthTokens {
   expires_in?: number;
   token_type?: string;
   scope?: string;
+  personalProviderOAuth?: boolean;
   sigma_api_base_url?: string;
   sigma_token_url?: string;
   sigma_client_id?: string;
@@ -940,7 +945,6 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
   dbt: {
     id: "dbt",
     label: "dbt Semantic Layer",
-    defaultBaseUrl: "https://wg204.semantic-layer.us1.dbt.com/api/graphql",
     baseUrlConnectionConfigKey: "semanticLayerBaseUrl",
     baseUrlMustMatchAllowedHost: true,
     requiresConnectionId: true,
@@ -1812,8 +1816,10 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
     defaultBaseUrl: "https://slack.com/api",
     bodyOkField: "ok",
     auth: {
-      type: "bearer",
-      keys: ["SLACK_BOT_TOKEN"],
+      type: "oauth-bearer-or-bearer-key",
+      oauthProvider: "slack",
+      tokenLabel: "Slack OAuth token",
+      key: "SLACK_BOT_TOKEN",
       workspaceProvider: "slack",
     },
     credentialKeys: ["SLACK_BOT_TOKEN", "SLACK_BOT_TOKEN_2"],
@@ -1878,7 +1884,7 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
   },
   twitter: {
     id: "twitter",
-    label: "Twitter/X via twitterapi.io",
+    label: "Twitter/X via TwitterAPI.io",
     defaultBaseUrl: "https://api.twitterapi.io",
     auth: {
       type: "api-key-header",
@@ -1886,13 +1892,14 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
       header: "X-API-Key",
     },
     credentialKeys: ["TWITTER_BEARER_TOKEN"],
-    docsUrls: ["https://twitterapi.io/docs"],
+    docsUrls: ["https://docs.twitterapi.io/"],
     templateUses: ["analytics"],
     examples: [
       {
-        label: "User tweets",
+        label: "Look up a user",
         method: "GET",
-        path: "/twitter/user/last_tweets",
+        path: "/twitter/user/info",
+        query: { userName: "<username>" },
       },
     ],
   },
@@ -2022,7 +2029,7 @@ export function listProviderApiCatalog(
   return configs.map((config) => ({
     id: config.id,
     label: config.label,
-    defaultBaseUrl: config.defaultBaseUrl,
+    defaultBaseUrl: config.defaultBaseUrl ?? null,
     requiresConnectionId: config.requiresConnectionId ?? false,
     baseUrlCredentialKey: config.baseUrlCredentialKey ?? null,
     auth: describeAuth(config.auth),
@@ -2806,12 +2813,15 @@ function providerAccessErrorGuidance(
  * exception is the provider's own remote MCP endpoint, which may receive it as
  * a per-request bearer (`mcp-client/workspace-connection-servers.ts`); it is
  * still never stored on the server config or shown to the agent.
+ * Pass the operation's requiredScopes with a workspace connection to verify
+ * both the connection grant and the scopes on the stored token.
  */
 export async function resolveProviderApiOAuthAccessToken(
   args: {
     provider: ProviderApiId;
     connectionId?: string | null;
     accountId?: string | null;
+    requiredScopes?: readonly string[];
   },
   runtime: ProviderApiRuntimeOptions,
 ): Promise<ProviderApiOAuthAccessToken> {
@@ -2873,6 +2883,7 @@ export async function resolveProviderApiOAuthAccessToken(
         workspaceProvider: oauthAuth.workspaceProvider,
         connectionId: args.connectionId,
         accountId: args.accountId,
+        requiredScopes: args.requiredScopes,
       })
     : await resolveOAuthBearerToken({
         auth: oauthAuth,
@@ -2895,6 +2906,49 @@ export async function resolveProviderApiOAuthAccessToken(
     connectionId: credential.connectionId ?? null,
     connectionLabel: credential.connectionLabel ?? null,
   };
+}
+
+/**
+ * The token a `bearer` provider sends, for a caller that sets its own
+ * Authorization header, such as an MCP server behind the same connection.
+ */
+export async function resolveProviderApiBearerToken(
+  runtime: ProviderApiRuntime,
+  args: { provider: ProviderApiId; connectionId?: string | null },
+): Promise<string> {
+  const options = providerApiRuntimeOptions.get(runtime);
+  if (!options) {
+    throw new Error(
+      "resolveProviderApiBearerToken needs a runtime from createProviderApiRuntime.",
+    );
+  }
+  await assertProviderAllowedAsync(args.provider, options);
+  const config = getProviderApiConfig(args.provider, options.providerOverrides);
+  if (config.auth.type !== "bearer") {
+    throw new Error(
+      `Provider API ${args.provider} does not use a bearer token.`,
+    );
+  }
+  if (config.requiresConnectionId && !args.connectionId?.trim()) {
+    throw new Error(
+      `${config.label} Provider API requests require a workspace connectionId.`,
+    );
+  }
+  const ctx = requireRuntimeCredentialContext(
+    options,
+    config.credentialKeys[0] ?? config.id,
+  );
+  const credential = await resolveAnyCredential({
+    provider: config.id,
+    workspaceProvider: config.auth.workspaceProvider,
+    keys: config.auth.keys,
+    ctx,
+    runtime: options,
+    ...(args.connectionId !== undefined
+      ? { connectionId: args.connectionId }
+      : {}),
+  });
+  return credential.value;
 }
 
 const GITHUB_REPO_FILES_DEFAULT_MAX = 1_000;
@@ -4240,6 +4294,9 @@ async function resolveBaseUrl(
       typeof configured === "string" && configured.trim()
         ? configured.trim()
         : config.defaultBaseUrl;
+    if (!value) {
+      throw new Error(`${config.label} connection has no URL configured.`);
+    }
     let url: URL;
     try {
       url = new URL(value);
@@ -4266,7 +4323,12 @@ async function resolveBaseUrl(
       owner: workspaceConnectionEndpointOwner(resolved.connection),
     };
   }
-  if (!config.baseUrlCredentialKey) return { url: config.defaultBaseUrl };
+  if (!config.baseUrlCredentialKey) {
+    if (!config.defaultBaseUrl) {
+      throw new Error(`${config.label} has no base URL configured.`);
+    }
+    return { url: config.defaultBaseUrl };
+  }
   const auth = config.auth;
   const workspaceProvider =
     "workspaceProvider" in auth ? auth.workspaceProvider : undefined;
@@ -4278,7 +4340,11 @@ async function resolveBaseUrl(
     args,
     workspaceProvider,
   });
-  const url = (configured?.value || config.defaultBaseUrl).replace(/\/+$/, "");
+  const configuredUrl = configured?.value || config.defaultBaseUrl;
+  if (!configuredUrl) {
+    throw new Error(`${config.label} has no base URL configured.`);
+  }
+  const url = configuredUrl.replace(/\/+$/, "");
   if (
     !isValidProviderApiBaseUrlForConfig(config, url) ||
     (config.id === "sigma" && !normalizeSigmaDirectApiBaseUrl(url))
@@ -5127,10 +5193,7 @@ async function resolveAnyCredential(options: {
     const credential = await resolveOptionalCredential({ ...options, key });
     if (credential?.value) return credential;
   }
-  const scopeGap = await describeCredentialScopeGap(
-    options.keys,
-    options.ctx,
-  ).catch(() => null);
+  const scopeGap = await describeGenericScopeGap(options.keys, options);
   if (options.workspaceProvider && !scopeGap) {
     return throwWorkspaceConnectionRequired({
       runtime: options.runtime,
@@ -5140,9 +5203,8 @@ async function resolveAnyCredential(options: {
     });
   }
   throw new Error(
-    `${options.provider} credential not configured. Tried: ${options.keys.join(
-      ", ",
-    )}${scopeGap ? `. ${scopeGap}` : ""}`,
+    `${options.provider} credential not configured. ` +
+      `${scopeGap ? `${scopeGap} ` : ""}Tried: ${options.keys.join(", ")}`,
   );
 }
 
@@ -5156,10 +5218,7 @@ async function resolveRequiredCredential(options: {
 }): Promise<ProviderApiResolvedCredential> {
   const credential = await resolveOptionalCredential(options);
   if (credential?.value) return credential;
-  const scopeGap = await describeCredentialScopeGap([options.key], options.ctx)
-    // coercion-ok: only enriches an error we throw either way — losing the scope
-    // hint still surfaces the real "not configured" failure, never a success.
-    .catch(() => null);
+  const scopeGap = await describeGenericScopeGap([options.key], options);
   if (options.workspaceProvider && !scopeGap) {
     return throwWorkspaceConnectionRequired({
       runtime: options.runtime,
@@ -5169,7 +5228,25 @@ async function resolveRequiredCredential(options: {
     });
   }
   throw new Error(
-    `${options.key} not configured${scopeGap ? `. ${scopeGap}` : ""}`,
+    scopeGap
+      ? `${options.provider} credential not configured. ${scopeGap} Tried: ${options.key}`
+      : `${options.key} not configured`,
+  );
+}
+
+async function describeGenericScopeGap(
+  keys: readonly string[],
+  options: {
+    workspaceProvider: string | undefined;
+    ctx: CredentialContext;
+    connectionId?: string | null;
+  },
+): Promise<string | null> {
+  if (options.workspaceProvider && options.connectionId?.trim()) return null;
+  return (
+    describeCredentialScopeGap(keys, options.ctx)
+      // coercion-ok: only enriches an error we throw either way, never a success.
+      .catch(() => null)
   );
 }
 
@@ -5429,6 +5506,7 @@ async function resolveOAuthBearerToken(options: {
   ownerEmail?: string | null;
   salesforceLoginUrl?: string | null;
   connectionId?: string | null;
+  requiredScopes?: readonly string[];
 }): Promise<ProviderApiResolvedCredential> {
   if (credentialUseLedgerOrgCredentialsOnly()) {
     throw new Error(
@@ -5441,9 +5519,14 @@ async function resolveOAuthBearerToken(options: {
     options.auth.oauthProvider,
     ownerEmail,
   );
+  const eligibleAccounts = accounts.filter(
+    (entry) =>
+      options.connectionId ||
+      !(entry.tokens as OAuthTokens).personalProviderOAuth,
+  );
   const account = requestedAccountId
-    ? accounts.find((entry) => entry.accountId === requestedAccountId)
-    : accounts[0];
+    ? eligibleAccounts.find((entry) => entry.accountId === requestedAccountId)
+    : eligibleAccounts[0];
   if (
     !account &&
     options.auth.oauthProvider === "google_sheets" &&
@@ -5540,20 +5623,58 @@ async function resolveOAuthBearerToken(options: {
     );
   }
   const tokens = account.tokens as OAuthTokens;
+  if (
+    options.requiredScopes?.some(
+      (scope) => !oauthTokenScopes(tokens).includes(scope),
+    )
+  ) {
+    return throwWorkspaceConnectionRequired({
+      runtime: options.runtime,
+      provider: options.auth.oauthProvider,
+      connectionId: options.connectionId ?? null,
+      message: `${options.auth.tokenLabel} is missing required OAuth scopes.`,
+      reason: "reauthorize",
+    });
+  }
   const preserveSharedGoogleGrant =
     options.auth.oauthProvider === "google" &&
     Boolean(options.auth.workspaceProvider);
   let token: string;
   try {
-    token = await getValidOAuthAccessToken({
-      oauthProvider: options.auth.oauthProvider,
-      accountId: account.accountId,
-      ownerEmail,
-      tokens,
-      preserveTokensOnPermanentFailure: preserveSharedGoogleGrant,
-      salesforceLoginUrl: options.salesforceLoginUrl,
-    });
+    const verification = preserveSharedGoogleGrant
+      ? verificationAccessToken(
+          options.auth.workspaceProvider,
+          options.ctx.userEmail,
+          ownerEmail,
+          account.accountId,
+          options.requiredScopes,
+        )
+      : undefined;
+    token =
+      verification ??
+      (await getValidOAuthAccessToken({
+        oauthProvider: options.auth.oauthProvider,
+        accountId: account.accountId,
+        ownerEmail,
+        tokens,
+        ...(options.requiredScopes
+          ? { requiredScopes: options.requiredScopes }
+          : {}),
+        preserveTokensOnPermanentFailure: preserveSharedGoogleGrant,
+        ...(options.salesforceLoginUrl !== undefined
+          ? { salesforceLoginUrl: options.salesforceLoginUrl }
+          : {}),
+      }));
   } catch (error) {
+    if (error instanceof PersonalOAuthReauthorizationError) {
+      return throwWorkspaceConnectionRequired({
+        runtime: options.runtime,
+        provider: options.auth.oauthProvider,
+        connectionId: options.connectionId ?? null,
+        message: error.message,
+        reason: "reauthorize",
+      });
+    }
     if (
       preserveSharedGoogleGrant &&
       options.auth.workspaceProvider &&
@@ -5651,6 +5772,7 @@ async function resolveOptionalConnectionBoundOAuthBearerToken(options: {
   connectionId?: string | null;
   accountId?: string | null;
   allowUnbound?: boolean;
+  requiredScopes?: readonly string[];
 }): Promise<ProviderApiResolvedCredential | null> {
   const requestedConnectionId = options.connectionId?.trim();
   const requestedAccountId = options.accountId?.trim();
@@ -5661,7 +5783,7 @@ async function resolveOptionalConnectionBoundOAuthBearerToken(options: {
       provider: options.workspaceProvider,
       connectionId: requestedConnectionId,
       accountId: requestedAccountId,
-      ...(options.workspaceProvider === "bigquery"
+      ...(isOwnerBoundOAuthProvider(options.workspaceProvider)
         ? { connectionOwnerEmail: options.ctx.userEmail }
         : {}),
       requireConnected: true,
@@ -5707,6 +5829,42 @@ async function resolveOptionalConnectionBoundOAuthBearerToken(options: {
       reason: "reauthorize",
     });
   }
+  const connection = resolved.connection;
+  const personal = isPersonalProviderConnection(connection);
+  if (personal && !requestedConnectionId && !requestedAccountId) return null;
+  if (personal && (!requestedConnectionId || !options.requiredScopes?.length)) {
+    return throwWorkspaceConnectionRequired({
+      runtime: options.runtime,
+      provider: options.workspaceProvider,
+      connectionId: requestedConnectionId ?? null,
+      message:
+        "Personal OAuth requires a selected connection and operation scopes.",
+    });
+  }
+  if (
+    (personal &&
+      (connection.config.workspaceConnectionScope !== "user" ||
+        options.ctx.credentialScope === "org" ||
+        connection.ownerEmail.toLowerCase() !==
+          options.ctx.userEmail.toLowerCase() ||
+        connection.orgId !== options.ctx.orgId)) ||
+    options.requiredScopes?.some(
+      (scope) =>
+        !connection.scopes.includes(scope) ||
+        (connection.explicitGrant &&
+          !connection.explicitGrant.scopes.includes(scope)),
+    )
+  ) {
+    return throwWorkspaceConnectionRequired({
+      runtime: options.runtime,
+      provider: options.workspaceProvider,
+      connectionId: requestedConnectionId ?? null,
+      message: `${options.auth.tokenLabel} is unavailable for this scope.`,
+    });
+  }
+  const requiredScopes = personal
+    ? [...new Set([...connection.scopes, ...(options.requiredScopes ?? [])])]
+    : options.requiredScopes;
   const connectionAccountId = resolved.connection.accountId?.trim();
   if (!connectionAccountId) {
     if (options.allowUnbound) return null;
@@ -5726,6 +5884,7 @@ async function resolveOptionalConnectionBoundOAuthBearerToken(options: {
     accountId: connectionAccountId,
     ownerEmail: resolved.connection.ownerEmail,
     connectionId: resolved.connection.id,
+    requiredScopes,
     salesforceLoginUrl:
       options.auth.oauthProvider === "salesforce" &&
       typeof resolved.connection.config?.salesforceLoginUrl === "string"
@@ -5735,11 +5894,17 @@ async function resolveOptionalConnectionBoundOAuthBearerToken(options: {
   const endpointOwner = workspaceConnectionEndpointOwner(resolved.connection);
   return {
     ...credential,
-    scope: endpointOwner.scope,
-    scopeId: endpointOwner.scopeId,
+    scope: personal ? "user" : endpointOwner.scope,
+    scopeId: personal ? connection.ownerEmail : endpointOwner.scopeId,
     connectionId: endpointOwner.connectionId,
     connectionLabel: resolved.connection.label,
   };
+}
+
+function isPersonalProviderConnection(connection: {
+  config?: WorkspaceConnection["config"];
+}): boolean {
+  return connection.config?.personalProviderOAuth === true;
 }
 
 function isPermanentGoogleOAuthRefreshFailure(error: unknown): boolean {
@@ -5756,9 +5921,19 @@ async function getValidOAuthAccessToken(options: {
   accountId: string;
   ownerEmail: string;
   tokens: OAuthTokens;
+  requiredScopes?: readonly string[];
   preserveTokensOnPermanentFailure?: boolean;
   salesforceLoginUrl?: string | null;
 }): Promise<string> {
+  if (
+    options.tokens.personalProviderOAuth &&
+    (options.oauthProvider === "slack" || options.oauthProvider === "zoom")
+  ) {
+    return resolvePersonalProviderOAuthAccess({
+      ...options,
+      provider: options.oauthProvider,
+    });
+  }
   const accessToken =
     options.tokens.access_token ?? options.tokens.accessToken ?? "";
   if (!accessToken) {
@@ -5777,7 +5952,12 @@ async function getValidOAuthAccessToken(options: {
 
   const refreshToken =
     options.tokens.refresh_token ?? options.tokens.refreshToken;
-  if (!refreshToken) return accessToken;
+  if (!refreshToken) {
+    if (options.oauthProvider === "zoom" && expiresAt <= Date.now()) {
+      throw new Error("Zoom OAuth token has expired.");
+    }
+    return accessToken;
+  }
   if (
     options.oauthProvider === "google" ||
     options.oauthProvider === "google-docs" ||
@@ -5815,6 +5995,179 @@ async function getValidOAuthAccessToken(options: {
   throw new Error(
     `${options.oauthProvider} OAuth token is expired and automatic refresh is not configured for provider-api.`,
   );
+}
+
+class PersonalOAuthReauthorizationError extends Error {}
+
+function oauthTokenScopes(tokens: OAuthTokens): string[] {
+  return typeof tokens.scope === "string"
+    ? tokens.scope.split(/[\s,]+/).filter(Boolean)
+    : [];
+}
+
+async function resolvePersonalProviderOAuthAccess(options: {
+  provider: "slack" | "zoom";
+  accountId: string;
+  ownerEmail: string;
+  tokens: OAuthTokens;
+  requiredScopes?: readonly string[];
+}): Promise<string> {
+  const slack = options.provider === "slack";
+  const label = slack ? "Slack" : "Zoom";
+  const shouldRefresh = (tokens: OAuthTokens, now: number) =>
+    typeof tokens.expiry_date === "number" &&
+    tokens.expiry_date <= now + 60_000;
+  const tokens = shouldRefresh(options.tokens, Date.now())
+    ? await resolveOAuthTokenBundleAccess<OAuthTokens>(
+        {
+          provider: options.provider,
+          accountId: options.accountId,
+          resource: "provider-api",
+          owner: { scope: "user", id: options.ownerEmail },
+        },
+        {
+          storageOwner: options.ownerEmail,
+          shouldRefresh,
+          refresh: async (stored) => {
+            const refreshToken = stored.refresh_token;
+            if (!refreshToken)
+              throw new PersonalOAuthReauthorizationError(
+                `${label} OAuth token has expired.`,
+              );
+            const prefix = options.provider.toUpperCase();
+            const [clientId, clientSecret] = await Promise.all([
+              resolveSecret(`${prefix}_CLIENT_ID`),
+              resolveSecret(`${prefix}_CLIENT_SECRET`),
+            ]);
+            if (!clientId || !clientSecret) {
+              throw new Error(
+                `${prefix}_CLIENT_ID and ${prefix}_CLIENT_SECRET are required to refresh ${label} OAuth tokens.`,
+              );
+            }
+            const { response, data } = await fetchBoundedOAuthRefreshJson<{
+              ok?: boolean;
+              access_token?: string;
+              refresh_token?: string;
+              expires_in?: number;
+              token_type?: string;
+              scope?: string;
+              error?: string;
+              reason?: string;
+            }>(
+              slack
+                ? "https://slack.com/api/oauth.v2.access"
+                : "https://zoom.us/oauth/token",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/x-www-form-urlencoded",
+                  ...(slack
+                    ? {}
+                    : {
+                        Authorization: `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString("base64")}`,
+                      }),
+                },
+                redirect: "error",
+                body: new URLSearchParams({
+                  grant_type: "refresh_token",
+                  refresh_token: refreshToken,
+                  ...(slack
+                    ? { client_id: clientId, client_secret: clientSecret }
+                    : {}),
+                }),
+              },
+              label,
+            );
+            if (
+              ["invalid_grant", "invalid_refresh_token", "token_revoked"].some(
+                (code) => data.error === code || data.reason === code,
+              )
+            ) {
+              throw new PersonalOAuthReauthorizationError(
+                `${label} OAuth refresh was refused. Reconnect the account.`,
+              );
+            }
+            const { expires_in: expiresIn } = data;
+            if (
+              !response.ok ||
+              (slack && (data.ok !== true || data.token_type !== "user")) ||
+              typeof data.access_token !== "string" ||
+              !data.access_token ||
+              typeof data.refresh_token !== "string" ||
+              !data.refresh_token ||
+              typeof expiresIn !== "number" ||
+              !Number.isFinite(expiresIn) ||
+              expiresIn <= 0
+            ) {
+              throw new Error(
+                `${label} OAuth refresh failed (${response.status}).`,
+              );
+            }
+            return {
+              ...stored,
+              access_token: data.access_token,
+              refresh_token: data.refresh_token,
+              expiry_date: Date.now() + expiresIn * 1_000,
+              ...(data.scope === undefined ? {} : { scope: data.scope }),
+            };
+          },
+        },
+      )
+    : options.tokens;
+  const accessToken = tokens.access_token;
+  const heldScopes = oauthTokenScopes(tokens);
+  if (
+    !tokens.personalProviderOAuth ||
+    !accessToken ||
+    (!slack && !Number.isFinite(tokens.expiry_date)) ||
+    (tokens.expiry_date !== undefined &&
+      (!Number.isFinite(tokens.expiry_date) ||
+        tokens.expiry_date <= Date.now())) ||
+    !heldScopes.length ||
+    options.requiredScopes?.some((scope) => !heldScopes.includes(scope))
+  ) {
+    throw new PersonalOAuthReauthorizationError(
+      `${label} OAuth credential is expired or missing required access.`,
+    );
+  }
+  const { response, data } = await fetchBoundedOAuthRefreshJson<{
+    ok?: boolean;
+    id?: string;
+    error?: string;
+  }>(
+    slack
+      ? "https://slack.com/api/auth.test"
+      : "https://api.zoom.us/v2/users/me",
+    {
+      method: slack ? "POST" : "GET",
+      headers: { Authorization: `Bearer ${accessToken}` },
+      redirect: "error",
+    },
+    label,
+  );
+  if (
+    response.status === 401 ||
+    (slack &&
+      [
+        "invalid_auth",
+        "token_revoked",
+        "token_expired",
+        "account_inactive",
+      ].some((code) => data.error === code))
+  ) {
+    throw new PersonalOAuthReauthorizationError(
+      `${label} OAuth credential was revoked or has expired.`,
+    );
+  }
+  if (
+    !response.ok ||
+    (slack ? data.ok !== true : typeof data.id !== "string" || !data.id)
+  ) {
+    throw new Error(
+      `${label} OAuth credential could not be validated (${response.status}).`,
+    );
+  }
+  return accessToken;
 }
 
 async function refreshSigmaOAuthToken(options: {
@@ -7133,7 +7486,7 @@ export function providerApiResponseOutcomeForUrl(
 ): Pick<ProviderApiHttpResponse, "ok" | "statusText"> {
   const target = new URL(url);
   const config = Object.values(PROVIDER_CONFIGS).find((candidate) => {
-    if (!candidate.bodyOkField) return false;
+    if (!candidate.bodyOkField || !candidate.defaultBaseUrl) return false;
     const base = new URL(candidate.defaultBaseUrl);
     const path = base.pathname.replace(/\/$/, "");
     return (

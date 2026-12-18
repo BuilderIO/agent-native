@@ -25,7 +25,7 @@ import { getDb, schema } from "../server/db/index.js";
 import {
   recordCalendarFetchError,
   recordCalendarFetchSuccess,
-  resolveCalendarAccessToken,
+  resolveCalendarAccess,
   shouldMarkNeedsReauth,
   storedCalendarId,
 } from "../server/lib/calendar-event-meetings.js";
@@ -55,6 +55,7 @@ export default defineAction({
       ),
     allAccounts: z.boolean().default(false),
   }),
+  mcpTool: false,
   run: async (args) => {
     const db = getDb();
     const where = args.allAccounts
@@ -86,12 +87,14 @@ export default defineAction({
       let perAccountEvents = 0;
       let perAccountMeetings = 0;
       try {
-        const accessToken = await resolveCalendarAccessToken(account);
-        if (!accessToken) {
+        const tokenAccess = await resolveCalendarAccess(account);
+        if (!tokenAccess.ok) {
           await recordCalendarFetchError(
             account,
-            new Error("Token refresh failed"),
-            { needsReauth: true },
+            new Error(tokenAccess.reason),
+            {
+              needsReauth: true,
+            },
           );
           errors.push({
             accountId: account.id,
@@ -99,6 +102,7 @@ export default defineAction({
           });
           continue;
         }
+        const accessToken = tokenAccess.accessToken;
 
         const { items, error: calendarError } = await listEnabledCalendarEvents(
           {

@@ -19,11 +19,48 @@ import {
   mergeThreadDataForClientSave,
   normalizeThreadRepository,
   sanitizeThreadDataForPrivateActions,
+  recoverThreadHistoryForRequest,
   threadDataToEngineMessages,
   upsertAssistantMessage,
   upsertUserMessage,
 } from "./thread-data-builder.js";
 import type { RunEvent } from "./types.js";
+
+describe("recovered history for inline fallback", () => {
+  it("excludes only the stored current submission, including attachment-only prompts", () => {
+    const prior = [
+      { role: "user", content: [{ type: "text", text: "Same prompt" }] },
+      { role: "assistant", content: [{ type: "text", text: "Prior reply" }] },
+    ];
+    const current = {
+      role: "user",
+      content: [{ type: "text", text: "Same prompt" }],
+      metadata: { custom: { submittedTurnId: "current" } },
+    };
+    const expected = [
+      { role: "user", content: [{ type: "text", text: "Same prompt" }] },
+      { role: "assistant", content: [{ type: "text", text: "Prior reply" }] },
+    ];
+    expect(
+      recoverThreadHistoryForRequest(
+        { messages: [...prior, current] },
+        { excludeSubmittedTurnId: "current" },
+      ),
+    ).toEqual(expected);
+    expect(
+      recoverThreadHistoryForRequest(
+        { messages: [...prior, { ...current, content: [] }] },
+        { excludeSubmittedTurnId: "current" },
+      ),
+    ).toEqual(expected);
+    expect(
+      recoverThreadHistoryForRequest(
+        { messages: prior },
+        { excludeSubmittedTurnId: "current" },
+      ),
+    ).toEqual(expected);
+  });
+});
 
 describe("foldUnstartedTurnFailure", () => {
   it("answers a refused turn with a typed notice and a failed run, once", () => {
@@ -335,6 +372,31 @@ describe("a client thread save after a refused turn", () => {
 });
 
 describe("extractThreadMeta", () => {
+  it("names a voice-only snapshot from completed prompts without exposing hidden context", () => {
+    const prompt = (text: string) => ({
+      role: "user",
+      parts: [{ type: "text", text }],
+    });
+    const repo = {
+      messages: [],
+      agentKit: {
+        messages: [
+          { role: "assistant", parts: [{ type: "text", text: "Hello" }] },
+          prompt("<context>Private</context>Compare two designs"),
+          prompt("Show the changes"),
+          { ...prompt("Partial"), status: "streaming" },
+        ],
+      },
+    };
+    expect(extractThreadMeta(repo)).toEqual({
+      title: "Compare two designs",
+      preview: "Show the changes",
+    });
+    expect(extractThreadMeta({ ...repo, _titleOverride: "Review" }).title).toBe(
+      "Review",
+    );
+  });
+
   it.each([
     [
       "<context>Private instructions</context>\nPlan   next week",
@@ -7389,14 +7451,34 @@ describe("live-client marker", () => {
 });
 
 describe("private run projections survive snapshot sanitizing", () => {
-  it("recognizes a folded private run and redacts the entire combined reply", () => {
+  it("keeps assistant text when sanitizing, saving and reloading a folded private run", () => {
+    const privateActions = new Set(["private-action"]);
     const repo = {
       messages: [
         {
           message: {
             id: "folded",
             role: "assistant",
-            content: [{ type: "text", text: "private reply" }],
+            content: [
+              { type: "text", text: "The reply.", result: "hidden text field" },
+              { type: "reasoning", text: "hidden reasoning" },
+              {
+                type: "tool-call",
+                toolName: "private-action",
+                args: { input: "hidden input" },
+                result: { type: "text", text: "hidden tool result" },
+              },
+              {
+                type: "text",
+                text: "hidden marked text",
+                omitFromPersistedHistory: true,
+              },
+              {
+                type: "text",
+                toolName: "private-action",
+                text: "hidden tool text",
+              },
+            ],
             metadata: {
               runId: "later-run",
               custom: { foldedRunIds: ["private-run", "later-run"] },
@@ -7407,11 +7489,115 @@ describe("private run projections survive snapshot sanitizing", () => {
     };
     expect(hasPrivateRunProjections(repo, ["private-run"])).toBe(true);
     expect(hasPrivateRunProjections(repo, ["unknown-run"])).toBe(false);
-    const sanitized = sanitizeThreadDataForPrivateActions(repo, new Set(), [
-      { runId: "private-run", omitFromPersistedHistory: true },
+    const sanitized = sanitizeThreadDataForPrivateActions(
+      repo,
+      privateActions,
+      [{ runId: "private-run", omitFromPersistedHistory: true }],
+    );
+    expect(hasPrivateRunProjections(sanitized, ["private-run"])).toBe(true);
+    expect(sanitized).toMatchObject({
+      messages: [
+        {
+          message: {
+            content: [
+              { type: "text", text: "The reply.", omitFromModelHistory: true },
+            ],
+            metadata: {
+              runId: "later-run",
+              custom: { foldedRunIds: ["private-run", "later-run"] },
+            },
+          },
+        },
+      ],
+    });
+    expect(JSON.stringify(sanitized)).not.toContain("hidden");
+    const saved = mergeThreadDataForClientSave(sanitized, repo, {
+      privateActionNames: privateActions,
+    });
+    const reloaded = sanitizeThreadDataForPrivateActions(
+      JSON.parse(JSON.stringify(saved)),
+      privateActions,
+    );
+    expect(reloaded).toEqual(saved);
+    expect(saved.messages[0].message.content).toEqual([
+      { type: "text", text: "The reply.", omitFromModelHistory: true },
     ]);
-    expect(JSON.stringify(sanitized)).not.toContain("private reply");
+    expect(JSON.stringify(reloaded)).not.toContain("hidden");
+    expect(JSON.stringify(threadDataToEngineMessages(reloaded))).not.toContain(
+      "The reply.",
+    );
   });
+
+  it.each([false, true])(
+    "stores assistant text and applies tool privacy when private is %s",
+    (privateTurn) => {
+      const privateFlag = privateTurn
+        ? { omitFromPersistedHistory: true as const }
+        : {};
+      const input = { value: "action input" };
+      const message = buildAssistantMessage(
+        [
+          { seq: 0, event: { type: "text", text: "Starting." } },
+          {
+            seq: 1,
+            event: {
+              type: "tool_start",
+              id: "call",
+              tool: "action",
+              input,
+              ...privateFlag,
+            },
+          },
+          {
+            seq: 2,
+            event: {
+              type: "tool_done",
+              id: "call",
+              tool: "action",
+              result: "action result",
+              ...privateFlag,
+            },
+          },
+          {
+            seq: 3,
+            event: { type: "thinking", text: "Thinking.", ...privateFlag },
+          },
+          { seq: 4, event: { type: "text", text: "Finished." } },
+        ],
+        "run",
+      );
+      expect(message?.content).toEqual([
+        { type: "text", text: "Starting." },
+        {
+          type: "tool-call",
+          toolCallId: "call",
+          toolName: "action",
+          args: privateTurn ? {} : input,
+          argsText: privateTurn ? "{}" : JSON.stringify(input),
+          result: privateTurn ? "[Private content omitted]" : "action result",
+          ...privateFlag,
+        },
+        ...(privateTurn ? [] : [{ type: "reasoning", text: "Thinking." }]),
+        {
+          type: "text",
+          text: "Finished.",
+          ...(privateTurn ? { omitFromModelHistory: true } : {}),
+        },
+      ]);
+      const replay = threadDataToEngineMessages({ messages: [{ message }] });
+      expect(replay).toEqual([
+        {
+          role: "assistant",
+          content: [
+            {
+              type: "text",
+              text: privateTurn ? "Starting." : "Starting.\nFinished.",
+            },
+          ],
+        },
+      ]);
+    },
+  );
 
   it("still attributes a redacted server-projected reply to its private run", () => {
     const message = buildAssistantMessage(

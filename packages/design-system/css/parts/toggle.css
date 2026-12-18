@@ -2,7 +2,7 @@
  * Part: toggle
  *
  *   <button class="toggle" aria-pressed               Base UI Toggle
- *           data-size="sm|md" data-variant="ghost|soft|surface|outline"
+ *           data-size="sm|md" data-variant="ghost|soft|surface|outline|solid"
  *           [data-color="accent|gray|danger|warning|success|info"]
  *           [data-high-contrast] [data-radius] [data-pressed] [data-disabled]>
  *
@@ -19,11 +19,12 @@
     --control-line-height: var(--control-line-height-3);
     --_height: var(--control-height-3);
     --_icon: var(--control-icon-size-3);
-    --_radius: var(--radius-3);
+    --_radius: var(--radius-2);
     --_padding: var(--space-2);
 
     display: inline-flex;
     flex-shrink: 0;
+    max-inline-size: 100%;
     align-items: center;
     justify-content: center;
     gap: var(--space-1);
@@ -65,7 +66,6 @@
   /* ---- sizes ---- */
 
   .toggle[data-size="sm"] {
-    --_radius: var(--radius-2);
     --control-font-size: var(--control-font-size-2);
     --control-line-height: var(--control-line-height-2);
     --_height: var(--control-height-2);
@@ -77,6 +77,11 @@
   .toggle[data-variant="ghost"] {
     background-color: transparent;
     color: var(--accent-text);
+  }
+
+  .toggle[data-variant="solid"] {
+    background-color: var(--accent-solid);
+    color: var(--accent-contrast);
   }
 
   .toggle[data-variant="soft"] {
@@ -105,6 +110,10 @@
       background-color: var(--accent-a3);
     }
 
+    .toggle[data-variant="solid"]:hover {
+      background-color: var(--accent-solid-hover);
+    }
+
     .toggle[data-variant="soft"]:hover {
       background-color: var(--accent-a4);
     }
@@ -131,6 +140,19 @@
       [data-pressed]
     ) {
     background-color: var(--accent-a3);
+  }
+
+  .toggle[aria-pressed="mixed"] {
+    position: relative;
+  }
+
+  .toggle[aria-pressed="mixed"]::after {
+    position: absolute;
+    inset-block-end: 1px;
+    inline-size: var(--space-2);
+    border-block-end: 2px dashed currentColor;
+    content: "";
+    pointer-events: none;
   }
 
   .toggle:active {
@@ -173,5 +195,10 @@
 
   .toggle:is(:disabled, [data-disabled])[data-pressed] {
     background-color: var(--gray-a4);
+  }
+  @media (forced-colors: active) {
+    .toggle[data-pressed] {
+      border-block-end: 2px solid Highlight;
+    }
   }
 }

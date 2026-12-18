@@ -12,8 +12,8 @@
  *
  * Radix Themes' slider on the system's scale: a 6px track with a thumb
  * 12px larger, inside a 24px control row, so the whole row takes the pointer. The range fills with the nearest
- * color's track step; the thumb is a raised dot ringed in its indicator
- * step. Surface draws the track as a gray field with an edge, soft as a
+ * color's track step; the thumb is a plain raised dot with a gray ring that
+ * stops at the track's ends. Surface draws the track as a gray field with an edge, soft as a
  * tint. A pill unless `radius` sets the control shape. Vertical sliders fill
  * their container's height.
  */
@@ -87,11 +87,12 @@
     box-sizing: border-box;
     width: var(--_thumb);
     height: var(--_thumb);
-    border: 2px solid var(--accent-indicator);
     border-radius: calc(var(--_radius) * var(--corner-scale, 1));
     corner-shape: var(--corner-shape, round);
     background-color: var(--surface-raised);
-    box-shadow: var(--shadow-2);
+    box-shadow:
+      0 0 0 1px var(--gray-a6),
+      0 1px 3px var(--shadow-tint-a3);
     outline-style: none;
   }
 
@@ -99,8 +100,6 @@
     outline: var(--focus-ring-width) solid var(--line-focus);
     outline-offset: var(--focus-ring-offset);
   }
-
-  /* ---- sizes ---- */
 
   /* ---- variants ---- */
 
@@ -121,10 +120,6 @@
     background-color: var(--accent-12);
   }
 
-  .slider[data-high-contrast] .slider-thumb {
-    border-color: var(--accent-12);
-  }
-
   /* ---- disabled ---- */
 
   .slider[data-disabled] .slider-control {
@@ -141,7 +136,30 @@
   }
 
   .slider[data-disabled][data-variant] .slider-thumb {
-    border-color: var(--gray-a6);
-    box-shadow: none;
+    box-shadow: 0 0 0 1px var(--gray-a6);
+  }
+
+  @media (forced-colors: active) {
+    .slider-track,
+    .slider-thumb {
+      border: 1px solid ButtonText;
+    }
+
+    .slider[data-variant] .slider-indicator {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+
+    .slider[data-disabled][data-variant] .slider-indicator {
+      background-color: GrayText;
+    }
+
+    .slider[data-disabled][data-variant] :is(.slider-track, .slider-thumb) {
+      border-color: GrayText;
+    }
+
+    .slider-thumb:has(:focus-visible) {
+      outline: var(--focus-ring-width) solid Highlight;
+    }
   }
 }

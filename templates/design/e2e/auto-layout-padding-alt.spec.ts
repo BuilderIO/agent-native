@@ -34,7 +34,8 @@ async function openAndSelectFrame(app: App, padding: string) {
   await app.page.mouse.click(besideChild.x, besideChild.y);
   await expect.poll(() => app.selectedLayers()).toEqual(["Padding Frame"]);
   const layout = app.page
-    .getByRole("heading", { name: "Auto layout", exact: true })
+    // oracle-change: the Auto layout section merged into the Layout section
+    .getByRole("heading", { name: "Layout", exact: true })
     .locator("xpath=ancestor::section");
   await expect(layout).toBeVisible();
   return { id, layout };
@@ -61,7 +62,12 @@ test("Alt-scrubbing an unlinked padding side mirrors its opposite side", async (
     await expect(layout.getByLabel(side, { exact: true })).toHaveValue("10");
   }
   const before = await app.savedNodes(id);
-  const box = (await top.boundingBox())!;
+  // oracle-change: the rebuilt number field scrubs from its leading icon area, not from the input text
+  const box = await top
+    .locator("xpath=ancestor::*[contains(@class,'number-field')][1]")
+    .locator(".number-field-scrub-area")
+    .boundingBox();
+  if (!box) throw new Error("scrub area is not visible");
 
   await app.page.keyboard.down("Alt");
   await app.page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);

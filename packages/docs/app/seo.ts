@@ -1,16 +1,16 @@
 import {
-  AGENT_NATIVE_DEFAULT_SOCIAL_IMAGE,
   AGENT_NATIVE_SOCIAL_IMAGE_PATH,
-  defaultSocialImageMeta as coreDefaultSocialImageMeta,
   withAgentNativeSocialImageCacheBuster,
   withDefaultSocialImage as coreWithDefaultSocialImage,
 } from "@agent-native/core/shared";
 import type { MetaDescriptor } from "react-router";
 
-const SITE_URL = "https://www.agent-native.com";
+import enUS from "./i18n/en-US";
+
+export const SITE_URL = "https://www.agent-native.com";
 const DOCS_SOCIAL_IMAGE_ACCENT = "Agent-Native Docs";
 
-export const DEFAULT_SOCIAL_IMAGE = AGENT_NATIVE_DEFAULT_SOCIAL_IMAGE;
+export const DEFAULT_SOCIAL_IMAGE = agentNativeSocialImageUrl(enUS.store.title);
 
 export function agentNativeSocialImageUrl(
   title: string,
@@ -25,10 +25,6 @@ export function agentNativeSocialImageUrl(
     url.searchParams.set("accentText", accentText);
   }
   return url.toString();
-}
-
-export function defaultSocialImageMeta(): MetaDescriptor[] {
-  return coreDefaultSocialImageMeta() as MetaDescriptor[];
 }
 
 function hasMetaProperty(meta: MetaDescriptor[], property: string): boolean {

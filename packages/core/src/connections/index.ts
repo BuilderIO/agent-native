@@ -2,6 +2,7 @@ export {
   WORKSPACE_CONNECTION_PROVIDERS,
   defineWorkspaceConnectionProvider,
   getWorkspaceConnectionProvider,
+  isOwnerBoundOAuthProvider,
   isWorkspaceConnectionProviderId,
   listWorkspaceConnectionProviders,
   listWorkspaceConnectionProvidersForCapability,
@@ -55,3 +56,14 @@ export {
   type ProviderReaderRuntimeOptions,
   type ProviderReaderRuntimeResponse,
 } from "./reader.js";
+
+export {
+  GOOGLE_SUITE_DEFAULT_PROVIDER_IDS,
+  GOOGLE_SUITE_PROVIDER_IDS,
+  googleSuiteGrants,
+  googleSuiteScopes,
+  isGoogleSuiteProviderId,
+  parseGoogleSuiteProviderIds,
+  type GoogleSuiteProviderId,
+  type GoogleSuiteServiceGrant,
+} from "./google-suite.js";

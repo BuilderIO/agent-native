@@ -38,9 +38,11 @@ import {
   AreaChart,
   Bar,
   BarChart,
+  Brush,
   CartesianGrid,
   Cell,
   ComposedChart,
+  ErrorBar,
   getRelativeCoordinate,
   Legend,
   Line,
@@ -64,6 +66,12 @@ import {
   trimToWidth,
   type CategoryAxisPlan,
 } from "../../dashboard/chart-axis-labels.js";
+import {
+  type ColumnRange,
+  type ConditionalCellTint,
+  conditionalCellTint,
+  conditionalColumnRange,
+} from "../../dashboard/conditional-format.js";
 import { csvCell } from "../../dashboard/csv.js";
 import {
   funnelOutcomeShare,
@@ -97,9 +105,11 @@ import {
 } from "../../dashboard/metric-comparison.js";
 import {
   isNumericLikeValue,
+  percentStackApplies,
   type ChartPointLimit,
   type HeatmapKeys,
 } from "../../dashboard/panel-render-contract.js";
+import type { SqlPanelConfig } from "../../dashboard/sql-dashboard-types.js";
 import type {
   SqlPanel,
   ChartType,
@@ -110,6 +120,10 @@ import {
   numberTableColumns,
   tableQuantity,
 } from "../../dashboard/table-columns.js";
+import {
+  labelSubtotalRows,
+  subtotalLevel,
+} from "../../dashboard/table-subtotals.js";
 import {
   FUNNEL_OUTCOME_FILLS,
   FUNNEL_OUTCOME_SEGMENTS,
@@ -169,7 +183,7 @@ import {
 
 const PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 const DEFAULT_TABLE_PAGE_SIZE = 25;
-const EMPTY_DRILLDOWN_SERIES: string[] = [];
+export const EMPTY_DRILLDOWN_SERIES: string[] = [];
 
 export const DEFAULT_COLORS = [
   "var(--brand-blue)",
@@ -189,12 +203,12 @@ const CHART_TOOLTIP_WRAPPER_STYLE: CSSProperties = {
   pointerEvents: "none",
 };
 
-const CHART_TOOLTIP_PROPS = {
+export const CHART_TOOLTIP_PROPS = {
   allowEscapeViewBox: { x: true, y: true },
   wrapperStyle: CHART_TOOLTIP_WRAPPER_STYLE,
 } as const;
 
-const BAR_TOOLTIP_CURSOR_PROPS = {
+export const BAR_TOOLTIP_CURSOR_PROPS = {
   fill: "hsl(var(--muted))",
   fillOpacity: 0.32,
   stroke: "hsl(var(--border))",
@@ -209,7 +223,7 @@ const CHART_LEGEND_WRAPPER_STYLE: CSSProperties = {
   paddingTop: 8,
 };
 
-const CHART_LEGEND_PROPS = {
+export const CHART_LEGEND_PROPS = {
   iconSize: 8,
   wrapperStyle: CHART_LEGEND_WRAPPER_STYLE,
 } as const;
@@ -217,7 +231,11 @@ const CHART_LEGEND_PROPS = {
 const CHART_RESIZE_DEBOUNCE_MS = 50;
 const LEGEND_ACTION_CLOSE_DELAY_MS = 600;
 
-function ChartResponsiveContainer({ children }: { children: ReactNode }) {
+export function ChartResponsiveContainer({
+  children,
+}: {
+  children: ReactNode;
+}) {
   return (
     <ResponsiveContainer
       width="100%"
@@ -267,7 +285,7 @@ export function formatSqlChartError(error: unknown): string {
   return readableMessage || "This chart could not be loaded. Try again.";
 }
 
-function stringifyValue(value: unknown): string {
+export function stringifyValue(value: unknown): string {
   if (typeof value === "string") return value;
   if (value == null) return "";
   if (typeof value === "object") return JSON.stringify(value);
@@ -276,7 +294,10 @@ function stringifyValue(value: unknown): string {
     : JSON.stringify(value);
 }
 
-function formatYValue(value: number, formatter?: ChartValueFormatter): string {
+export function formatYValue(
+  value: number,
+  formatter?: ChartValueFormatter,
+): string {
   if (formatter === "currency") return formatDollars(value);
   if (formatter === "percent") {
     const pct = value <= 1 && value >= -1 ? value * 100 : value;
@@ -286,7 +307,7 @@ function formatYValue(value: number, formatter?: ChartValueFormatter): string {
   return value.toLocaleString();
 }
 
-const Y_AXIS_BASE_PROPS = {
+export const Y_AXIS_BASE_PROPS = {
   stroke: "hsl(var(--muted-foreground))",
   fontSize: 12,
   tickLine: false,
@@ -312,6 +333,7 @@ type ChartAxisValues = {
   rows: Record<string, unknown>[];
   keys: string[];
   stacked?: boolean | undefined;
+  stackedKeys?: ReadonlySet<string> | undefined;
 };
 
 // Duration axes step in clean units ("6 hours") rather than the decimal
@@ -326,7 +348,7 @@ function durationAxisProps(values: ChartAxisValues, keys: string[]) {
     for (const key of keys) {
       const value = Number(row[key]);
       if (!Number.isFinite(value)) continue;
-      if (values.stacked) {
+      if (values.stacked || values.stackedKeys?.has(key)) {
         if (value < 0) below += value;
         else above += value;
       } else {
@@ -398,6 +420,115 @@ function renderChartYAxes(
 
 function seriesAxisId(plan: DualAxisPlan, key: string): string | undefined {
   return plan.enabled ? plan.sideFor(key) : undefined;
+}
+
+const SERIES_CURVES = {
+  smooth: "monotone",
+  linear: "linear",
+  step: "stepAfter",
+} as const;
+
+function seriesCurve(panel: SqlPanel) {
+  return SERIES_CURVES[panel.config?.curve ?? "smooth"];
+}
+
+/** `stackMode: "percent"` on a chart that reads it, whatever its rows hold. */
+function requestsPercentStack(panel: SqlPanel): boolean {
+  return percentStackApplies(panel.chartType, panel.config, [], []);
+}
+
+/** A percent stack has one share axis, so it never splits series across two. */
+function valueAxisConfig(panel: SqlPanel): SqlPanelConfig | undefined {
+  if (!requestsPercentStack(panel) || !panel.config) return panel.config;
+  const config = { ...panel.config };
+  delete config.rightYKeys;
+  return config;
+}
+
+function PercentYAxis() {
+  return (
+    <YAxis
+      {...Y_AXIS_BASE_PROPS}
+      domain={[0, 1]}
+      tickFormatter={(value: number) => `${Math.round(value * 100)}%`}
+    />
+  );
+}
+
+export function errorBar(panel: SqlPanel, key: string, direction?: "x" | "y") {
+  const errorKey = panel.config?.errorKeys?.[key];
+  if (typeof errorKey !== "string" || !errorKey) return null;
+  // Error columns are in the series' units; a percent stack plots shares.
+  if (requestsPercentStack(panel)) return null;
+  return (
+    <ErrorBar
+      dataKey={errorKey}
+      width={4}
+      strokeWidth={1}
+      stroke="hsl(var(--muted-foreground))"
+      {...(direction ? { direction } : {})}
+      isAnimationActive={false}
+    />
+  );
+}
+
+/**
+ * The rows a brushed chart shows. Recharts indexes a brushed chart's points and
+ * clicks within the window, so a click maps back through `rows`, not all rows.
+ */
+export function useBrushWindow(
+  rows: Record<string, unknown>[],
+  enabled: boolean,
+) {
+  const [brushWindow, setBrushWindow] = useState<{
+    rows: Record<string, unknown>[];
+    start: number;
+    end: number;
+  } | null>(null);
+  const current = brushWindow && brushWindow.rows === rows ? brushWindow : null;
+  // The Brush is controlled by this window: Recharts keeps its own range
+  // across a data change, and clicks would then map into the wrong rows.
+  const startIndex = current?.start ?? 0;
+  const endIndex = current?.end ?? Math.max(rows.length - 1, 0);
+  const visibleRows = useMemo(
+    () =>
+      enabled && current ? rows.slice(current.start, current.end + 1) : rows,
+    [enabled, current, rows],
+  );
+  const onChange = useCallback(
+    (range: { startIndex?: number; endIndex?: number }) => {
+      if (range.startIndex === undefined || range.endIndex === undefined) {
+        return;
+      }
+      setBrushWindow({ rows, start: range.startIndex, end: range.endIndex });
+    },
+    [rows],
+  );
+  return { visibleRows, onChange, startIndex, endIndex };
+}
+
+export function ChartBrush({
+  dataKey,
+  formatLabel,
+  brushWindow,
+}: {
+  dataKey: (row: Record<string, unknown>) => unknown;
+  formatLabel: (value: unknown) => string;
+  brushWindow: ReturnType<typeof useBrushWindow>;
+}) {
+  return (
+    <Brush
+      dataKey={dataKey}
+      height={22}
+      travellerWidth={8}
+      stroke="hsl(var(--muted-foreground))"
+      fill="hsl(var(--card))"
+      tickFormatter={formatLabel}
+      startIndex={brushWindow.startIndex}
+      endIndex={brushWindow.endIndex}
+      onChange={brushWindow.onChange}
+    />
+  );
 }
 
 export function seriesValueFormatter(
@@ -654,7 +785,7 @@ function formatSeriesLabel(value: string): string {
   return truncateLabel(metric || value);
 }
 
-function usesPrometheusPresentation(panel: SqlPanel): boolean {
+export function usesPrometheusPresentation(panel: SqlPanel): boolean {
   return panel.source === "prometheus" || panel.source === "demo";
 }
 
@@ -667,7 +798,7 @@ export function formatSeriesLabelForPanel(
   return usesPrometheusPresentation(panel) ? formatSeriesLabel(value) : value;
 }
 
-function formatXLabel(
+export function formatXLabel(
   value: string,
   panel: SqlPanel,
   includeWeekday = false,
@@ -695,7 +826,10 @@ export function formatSqlChartTooltipLabel(
   return formatXLabel(value, panel, isDailyChartKey(xKey));
 }
 
-function shouldShowLegend(panel: SqlPanel, seriesCount: number): boolean {
+export function shouldShowLegend(
+  panel: SqlPanel,
+  seriesCount: number,
+): boolean {
   return panel.config?.legend !== false && seriesCount > 0;
 }
 
@@ -765,7 +899,7 @@ export function getHiddenSeriesKeysAfterFilter(
   return new Set(keys.filter((key) => key !== filteredKey));
 }
 
-function useSeriesVisibility(keys: string[]): {
+export function useSeriesVisibility(keys: string[]): {
   hiddenKeys: Set<string>;
   visibleKeys: string[];
   toggleSeries: (key: string) => void;
@@ -1001,7 +1135,7 @@ export function ChartFillHeight({ children }: { children: ReactNode }) {
   );
 }
 
-function ChartFrame({
+export function ChartFrame({
   panel,
   legendKeys,
   colors,
@@ -1017,13 +1151,15 @@ function ChartFrame({
   panel: SqlPanel;
   legendKeys: string[];
   colors: string[];
-  hiddenKeys?: Set<string>;
-  onToggleLegendKey?: (key: string) => void;
-  onFilterLegendKey?: (key: string) => void;
-  showCustomLegend?: boolean;
+  hiddenKeys?: Set<string> | undefined;
+  onToggleLegendKey?: ((key: string) => void) | undefined;
+  onFilterLegendKey?: ((key: string) => void) | undefined;
+  showCustomLegend?: boolean | undefined;
   footer?: ReactNode;
-  drilldownItems?: (offset: number, limit: number) => AccessibleDrilldownPage;
-  onDatumClick?: DatumClickHandler;
+  drilldownItems?:
+    | ((offset: number, limit: number) => AccessibleDrilldownPage)
+    | undefined;
+  onDatumClick?: DatumClickHandler | undefined;
   children: ReactNode;
 }) {
   const fill = useContext(ChartFillHeightContext);
@@ -1105,7 +1241,7 @@ export function ChartTooltip({
   stacked,
   seriesOrder,
 }: {
-  active?: boolean;
+  active?: boolean | undefined;
   payload?: Array<{
     color?: string;
     dataKey?: string | number;
@@ -1113,7 +1249,7 @@ export function ChartTooltip({
     value?: unknown;
   }>;
   label?: unknown;
-  coordinate?: { x?: number; y?: number };
+  coordinate?: { x?: number; y?: number } | undefined;
   labelFormatter?: (value: string) => string;
   seriesNameFormatter?: (value: string) => string;
   valueFormatter?: (value: number, name?: string | number) => string;
@@ -1237,6 +1373,7 @@ export function ChartPointLimitNote({ limit }: { limit: ChartPointLimit }) {
 }
 
 export interface ChartDatum {
+  /** '' for a metric tile, which is one number rather than a point. */
   x: string;
   /** Set when the row's x is null, which `x` alone can't tell from ''. */
   xIsNull?: true;
@@ -1327,7 +1464,7 @@ function chartDrilldownItems(
   return { items, total };
 }
 
-function useChartDrilldownItems(
+export function useChartDrilldownItems(
   rows: Record<string, unknown>[],
   xKey: string,
   seriesKeys: string[],
@@ -1496,7 +1633,7 @@ function ChartDrilldownList({
   );
 }
 
-function rowDatum(
+export function rowDatum(
   rows: Record<string, unknown>[],
   index: unknown,
   xKey: string,
@@ -1592,7 +1729,7 @@ function useChartClick(
   };
 }
 
-function chartSeriesClickProps(
+export function chartSeriesClickProps(
   rows: Record<string, unknown>[],
   xKey: string,
   series: string | undefined,
@@ -1623,10 +1760,14 @@ type TableRendererRowClick = (
 export function MetricRenderer({
   rows,
   panel,
+  onDatumClick,
 }: {
   rows: Record<string, unknown>[];
   panel: SqlPanel;
+  /** Makes the tile a button; its datum's `x` is '' because a tile has no point. */
+  onDatumClick?: DatumClickHandler | undefined;
 }) {
+  const t = useT();
   const row = rows[0];
   const valueCol = detectMetricValueColumn(row, panel.config?.yKey);
 
@@ -1645,13 +1786,31 @@ export function MetricRenderer({
     formatValue: (change) => formatMetricValue(change, format),
   });
 
-  return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-1.5 py-2 text-center">
+  const content = (
+    <>
       <div className="text-3xl font-bold">{value}</div>
       {comparison ? (
         <MetricComparisonLine comparison={comparison} format={format} />
       ) : null}
-    </div>
+    </>
+  );
+  if (!onDatumClick) {
+    return (
+      <div className="flex flex-1 flex-col items-center justify-center gap-1.5 py-2 text-center">
+        {content}
+      </div>
+    );
+  }
+  const showRows = t("sqlDashboard.metricShowRows");
+  return (
+    <button
+      type="button"
+      title={showRows}
+      onClick={() => onDatumClick({ x: "", value: raw })}
+      className="-mx-2 flex flex-1 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-md px-2 py-2 text-center transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      {content}
+    </button>
   );
 }
 
@@ -1909,6 +2068,32 @@ export function buildTableClipboardText(
   return tableRows.map((row) => row.map(clipboardCell).join("\t")).join("\n");
 }
 
+// Full class names so Tailwind finds them. The pinned column scrolls over the
+// others, so it keeps its opaque background and takes the text color only.
+const CONDITIONAL_TINT_CLASS = {
+  positive: { 1: "bg-success/10", 2: "bg-success/20 text-success" },
+  negative: { 1: "bg-destructive/10", 2: "bg-destructive/20 text-destructive" },
+  warning: { 1: "bg-warning/10", 2: "bg-warning/20 text-warning" },
+} as const;
+const CONDITIONAL_PINNED_TINT_CLASS = {
+  positive: "text-success",
+  negative: "text-destructive",
+  warning: "text-warning",
+} as const;
+
+function conditionalTintClass(
+  tint: ConditionalCellTint | null,
+  pinned: boolean,
+): string | undefined {
+  if (!tint) return undefined;
+  if (pinned) {
+    return tint.strength === 2
+      ? CONDITIONAL_PINNED_TINT_CLASS[tint.tone]
+      : undefined;
+  }
+  return CONDITIONAL_TINT_CLASS[tint.tone]?.[tint.strength];
+}
+
 function renderDeltaCell(value: unknown): ReactNode {
   const numeric = numericTableValue(value);
   if (numeric === null) {
@@ -1931,11 +2116,11 @@ function renderDeltaCell(value: unknown): ReactNode {
   const critical = Math.abs(numeric) > 30;
   return (
     <span
-      className={`inline-flex items-center justify-end gap-1 ${colorClass}`}
+      className={`inline-flex max-w-full items-center justify-end gap-1 ${colorClass}`}
     >
-      {Arrow && <Arrow className="h-3.5 w-3.5" />}
-      <span>{text}</span>
-      {critical && <IconAlertTriangle className="h-3.5 w-3.5" />}
+      {Arrow && <Arrow className="h-3.5 w-3.5 shrink-0" />}
+      <span className="min-w-0 truncate">{text}</span>
+      {critical && <IconAlertTriangle className="h-3.5 w-3.5 shrink-0" />}
     </span>
   );
 }
@@ -1986,8 +2171,14 @@ export function tableFillColumn(
 const MIN_TABLE_COLUMN_WIDTH = 48;
 const MIN_FILL_COLUMN_WIDTH = 96;
 const TABLE_HEAD_CELL_CLASS =
-  "sticky top-0 z-1 h-9 whitespace-nowrap border-b border-border bg-card align-middle text-xs font-medium text-muted-foreground";
+  "sticky top-0 z-2 h-9 whitespace-nowrap border-b border-border bg-card align-middle text-xs font-medium text-muted-foreground";
 const TABLE_BODY_CELL_CLASS = "h-10 px-3 whitespace-nowrap";
+const PINNED_CELL_CLASS =
+  "sticky start-0 after:pointer-events-none after:absolute after:inset-y-0 after:end-0 after:w-px after:bg-border after:opacity-0 group-data-scrolled/table:after:opacity-100";
+const PINNED_HEAD_CELL_CLASS = `${PINNED_CELL_CLASS} z-3`;
+const PINNED_BODY_CELL_CLASS = `${PINNED_CELL_CLASS} z-1 overflow-hidden text-ellipsis bg-inherit bg-linear-to-r from-[hsl(var(--table-surface,var(--card)))] to-[hsl(var(--table-surface,var(--card)))] forced-colors:bg-[Canvas] before:pointer-events-none before:absolute before:inset-0 before:-z-1 before:bg-inherit`;
+const PINNED_COLUMN_MAX_VAR = "--table-pinned-max";
+const PINNED_COLUMN_CAP_CLASS = "@max-sm:[--table-pinned-max:50cqi]";
 // Other text columns stop at this width and end in an ellipsis.
 const TABLE_TEXT_MAX_WIDTH_CLASS = "max-w-80";
 const COLUMN_DRAG_MIME = "application/x-analytics-table-column";
@@ -1995,11 +2186,21 @@ const COLUMN_DRAG_MIME = "application/x-analytics-table-column";
 // A set width must also be the cell's max-width: with max-width 0 Chrome
 // resolves the preferred width to 0 and the column collapses to its padding.
 function sizedColumnClass(col: TableColumnConfig): string {
-  return col.width ? " overflow-hidden text-ellipsis" : "";
+  return col.width ? "overflow-hidden text-ellipsis" : "";
 }
 
-function sizedColumnStyle(width: number | undefined) {
+function sizedColumnStyle(width: number | string | undefined) {
   return width ? { width, maxWidth: width } : undefined;
+}
+
+function pinnedColumnCap(handle: HTMLElement): number {
+  const table = handle.closest("table");
+  const boxWidth = table?.parentElement?.clientWidth;
+  if (!table || !boxWidth) return Infinity;
+  if (!getComputedStyle(table).getPropertyValue(PINNED_COLUMN_MAX_VAR)) {
+    return Infinity;
+  }
+  return Math.round(boxWidth / 2);
 }
 
 export function TableRenderer({
@@ -2030,7 +2231,10 @@ export function TableRenderer({
   const { sessionReplays } = useDashboardPanelChartHost();
   const t = useT();
   const config = panel.config;
-  const sortable = config?.sortable !== false;
+  const subtotalKey = config?.subtotalKey || undefined;
+  // A rollup query orders each subtotal after its group; a header sort would
+  // scatter them.
+  const sortable = config?.sortable !== false && !subtotalKey;
   const editable = onSaveColumns !== undefined;
   const personalResize = onColumnWidthChange !== undefined;
   const resizable = editable || personalResize;
@@ -2039,12 +2243,14 @@ export function TableRenderer({
   const savedColumns = useMemo<TableColumnConfig[]>(() => {
     if (config?.columns?.length) {
       const configured = config.columns.filter(
-        (c) => !c.hidden && rowKeys.has(c.key),
+        (c) => !c.hidden && c.key !== subtotalKey && rowKeys.has(c.key),
       );
       if (configured.length > 0) return configured;
     }
-    return Object.keys(rows[0]).map((key) => ({ key }));
-  }, [config?.columns, rows, rowKeys]);
+    return Object.keys(rows[0] ?? {})
+      .filter((key) => key !== subtotalKey)
+      .map((key) => ({ key }));
+  }, [config?.columns, rows, rowKeys, subtotalKey]);
 
   // A viewer's own widths are drawn over the saved ones but never saved:
   // edits start from `editableColumns`, which reads the panel config.
@@ -2099,6 +2305,19 @@ export function TableRenderer({
     startWidth: number;
     width: number;
   } | null>(null);
+
+  const [pinnedHeader, setPinnedHeader] = useState<HTMLTableCellElement | null>(
+    null,
+  );
+  const [pinnedWidth, setPinnedWidth] = useState(0);
+  useEffect(() => {
+    if (!pinnedHeader || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() =>
+      setPinnedWidth(Math.ceil(pinnedHeader.getBoundingClientRect().width)),
+    );
+    observer.observe(pinnedHeader);
+    return () => observer.disconnect();
+  }, [pinnedHeader]);
 
   const renameKeyRef = useRef<string | null>(null);
   const [renamingKey, setRenamingKey] = useState<string | null>(null);
@@ -2155,10 +2374,14 @@ export function TableRenderer({
   const handleResizeEnd = (event: ReactPointerEvent<HTMLSpanElement>) => {
     if (resize === null) return;
     setResize(null);
-    const width = Math.max(
+    const dragged = Math.max(
       MIN_TABLE_COLUMN_WIDTH,
       Math.round(resize.startWidth + event.clientX - resize.startX),
     );
+    const width =
+      resize.key === pinnedKey
+        ? Math.min(dragged, pinnedColumnCap(event.currentTarget))
+        : dragged;
     if (width === resize.startWidth) return;
     if (personalResize) onColumnWidthChange(resize.key, width);
     else updateColumn(resize.key, { width });
@@ -2172,6 +2395,8 @@ export function TableRenderer({
     const width = resize?.key === col.key ? resize.width : col.width;
     const cell = (
       <th
+        ref={col.key === pinnedKey ? setPinnedHeader : undefined}
+        data-table-pinned={col.key === pinnedKey || undefined}
         aria-sort={
           sort
             ? sort.direction === "asc"
@@ -2212,6 +2437,7 @@ export function TableRenderer({
           TABLE_HEAD_CELL_CLASS,
           "px-3",
           numberColumns.has(col.key) ? "text-right" : "text-left",
+          col.key === pinnedKey && PINNED_HEAD_CELL_CLASS,
           // No `relative` for the resize handle: the sticky header already
           // anchors it, and twMerge would drop `sticky` for it.
           sortable && "cursor-pointer select-none hover:text-foreground",
@@ -2353,6 +2579,62 @@ export function TableRenderer({
               </ContextMenuRadioGroup>
             </ContextMenuSubContent>
           </ContextMenuSub>
+          <ContextMenuSub>
+            <ContextMenuSubTrigger>
+              {t("sqlDashboard.columnConditionalFormat")}
+            </ContextMenuSubTrigger>
+            <ContextMenuSubContent>
+              {/* Rules are written by the agent; picking a scale keeps them,
+                  and Off clears both. */}
+              <ContextMenuRadioGroup
+                value={
+                  col.conditionalFormat?.scale ??
+                  (col.conditionalFormat?.rules?.length ? "rules" : "off")
+                }
+                onValueChange={(value) => {
+                  if (value === "off") {
+                    updateColumn(col.key, { conditionalFormat: undefined });
+                  } else if (value === "rules") {
+                    updateColumn(col.key, {
+                      conditionalFormat: {
+                        rules: col.conditionalFormat?.rules ?? [],
+                      },
+                    });
+                  } else if (
+                    value === "higher-is-better" ||
+                    value === "lower-is-better"
+                  ) {
+                    updateColumn(col.key, {
+                      conditionalFormat: {
+                        ...col.conditionalFormat,
+                        scale: value,
+                      },
+                    });
+                  }
+                }}
+              >
+                <ContextMenuRadioItem value="off">
+                  {t("sqlDashboard.columnConditionalFormatOff")}
+                </ContextMenuRadioItem>
+                {/* A scale needs a number column; see conditionalRanges. */}
+                {numberColumns.has(col.key) ? (
+                  <>
+                    <ContextMenuRadioItem value="higher-is-better">
+                      {t("sqlDashboard.columnConditionalFormatHigherBetter")}
+                    </ContextMenuRadioItem>
+                    <ContextMenuRadioItem value="lower-is-better">
+                      {t("sqlDashboard.columnConditionalFormatLowerBetter")}
+                    </ContextMenuRadioItem>
+                  </>
+                ) : null}
+                {col.conditionalFormat?.rules?.length ? (
+                  <ContextMenuRadioItem value="rules">
+                    {t("sqlDashboard.columnConditionalFormatRules")}
+                  </ContextMenuRadioItem>
+                ) : null}
+              </ContextMenuRadioGroup>
+            </ContextMenuSubContent>
+          </ContextMenuSub>
           <ContextMenuSeparator />
           <ContextMenuItem
             disabled={columns.length <= 1}
@@ -2370,21 +2652,96 @@ export function TableRenderer({
     return limit != null && rows.length > limit ? rows.slice(0, limit) : rows;
   }, [rows, config?.limit]);
 
+  // Number columns and color scales read detail rows only: a grand total
+  // would set every scale's top, and its label is text in a number column.
+  const detailRows = useMemo(
+    () =>
+      subtotalKey
+        ? limitedRows.filter((row) => subtotalLevel(row, subtotalKey) === 0)
+        : limitedRows,
+    [limitedRows, subtotalKey],
+  );
+  const subtotalLabel = t("sqlDashboard.subtotalLabel");
+  const labeledRows = useMemo(
+    () =>
+      subtotalKey
+        ? labelSubtotalRows(
+            limitedRows,
+            subtotalKey,
+            savedColumns.map((col) => col.key),
+            subtotalLabel,
+          )
+        : limitedRows,
+    [limitedRows, subtotalKey, savedColumns, subtotalLabel],
+  );
+  const grandTotalLevel = useMemo(
+    () =>
+      subtotalKey
+        ? Math.max(
+            0,
+            ...limitedRows.map((row) => subtotalLevel(row, subtotalKey)),
+          )
+        : 0,
+    [limitedRows, subtotalKey],
+  );
+  const rowLevel = (row: Record<string, unknown>) =>
+    subtotalKey ? subtotalLevel(row, subtotalKey) : 0;
+  // A subtotal row has no single record to open.
+  const rowClickable = (row: Record<string, unknown>) =>
+    onRowClick !== undefined && rowLevel(row) === 0;
+  // Muted matches the card in dark mode, so subtotals tint from the
+  // foreground instead.
+  const subtotalRowClass = (level: number) =>
+    level > 0 &&
+    (level === grandTotalLevel
+      ? "bg-foreground/10 font-semibold"
+      : "bg-foreground/5 font-semibold");
+
   const [sortColumns, setSortColumns] = useState<TableSort[]>([]);
   const [requestedPage, setPage] = useState(0);
   const [pageSize, setPageSize] = useState(DEFAULT_TABLE_PAGE_SIZE);
 
   // Formats, not widths, decide these, so resizing a column doesn't redo it.
   const numberColumns = useMemo(
-    () => numberTableColumns(savedColumns, limitedRows),
-    [savedColumns, limitedRows],
+    () => numberTableColumns(savedColumns, detailRows),
+    [savedColumns, detailRows],
   );
+
+  // Scales read every row, not just the page, so a band means the same thing
+  // on every page. Only number columns get one: numberColumns rejects mixed
+  // units such as "3 PRs" beside "2 days", which no single range can order.
+  const conditionalRanges = useMemo(() => {
+    const ranges = new Map<string, ColumnRange | null>();
+    for (const col of savedColumns) {
+      if (col.conditionalFormat?.scale && numberColumns.has(col.key)) {
+        ranges.set(col.key, conditionalColumnRange(detailRows, col.key));
+      }
+    }
+    return ranges;
+  }, [savedColumns, detailRows, numberColumns]);
 
   const sortedRows = useMemo(() => {
     return sortable
-      ? sortTableRows(limitedRows, sortColumns, savedColumns, numberColumns)
-      : limitedRows;
-  }, [limitedRows, sortColumns, sortable, savedColumns, numberColumns]);
+      ? sortTableRows(labeledRows, sortColumns, savedColumns, numberColumns)
+      : labeledRows;
+  }, [labeledRows, sortColumns, sortable, savedColumns, numberColumns]);
+
+  // A breakdown sums the result's rows, so subtotals would count twice.
+  const detailResultRows = useMemo(
+    () =>
+      subtotalKey
+        ? rows.filter((row) => subtotalLevel(row, subtotalKey) === 0)
+        : rows,
+    [rows, subtotalKey],
+  );
+  // The breakdown sheet steps through these; a subtotal has no record to open.
+  const navigableRows = useMemo(
+    () =>
+      subtotalKey
+        ? sortedRows.filter((row) => subtotalLevel(row, subtotalKey) === 0)
+        : sortedRows,
+    [sortedRows, subtotalKey],
+  );
 
   const pageCount = Math.ceil(sortedRows.length / pageSize);
   // A refresh can return fewer rows than the page a viewer was on; show the
@@ -2392,6 +2749,7 @@ export function TableRenderer({
   const page = Math.min(requestedPage, Math.max(pageCount - 1, 0));
   const displayRows = sortedRows.slice(page * pageSize, (page + 1) * pageSize);
 
+  const pinnedKey = columns[0]?.key;
   const fillKey = tableFillColumn(columns, numberColumns);
   // The fill column's max-width of 0 drops its content from the table's
   // minimum width, so it takes only the spare width; a width set on it (saved
@@ -2402,14 +2760,41 @@ export function TableRenderer({
     width: number | undefined,
     part: "head" | "body",
   ): CSSProperties => {
+    const pinned = key === pinnedKey;
+    const maxWidth = pinned ? `var(${PINNED_COLUMN_MAX_VAR}, none)` : undefined;
+    const capped = (size: number) =>
+      pinned
+        ? `min(${size}px, var(${PINNED_COLUMN_MAX_VAR}, ${size}px))`
+        : size;
     if (key === fillKey) {
-      const minWidth = Math.max(width ?? 0, MIN_FILL_COLUMN_WIDTH);
-      return part === "head" ? { minWidth } : { maxWidth: 0, minWidth };
+      const minWidth = capped(Math.max(width ?? 0, MIN_FILL_COLUMN_WIDTH));
+      return part === "head"
+        ? { maxWidth, minWidth }
+        : { maxWidth: 0, minWidth };
     }
-    return sizedColumnStyle(width) ?? { width: 1 };
+    return sizedColumnStyle(width && capped(width)) ?? { width: 1, maxWidth };
   };
   const bodyCellStyle = (col: TableColumnConfig) =>
     columnStyle(col.key, col.width, "body");
+  const bodyCellClass = (
+    col: TableColumnConfig,
+    raw: unknown,
+    subtotal: boolean,
+  ) =>
+    cn(
+      TABLE_BODY_CELL_CLASS,
+      sizedColumnClass(col),
+      col.key === pinnedKey && PINNED_BODY_CELL_CLASS,
+      !subtotal &&
+        conditionalTintClass(
+          conditionalCellTint(
+            raw,
+            col.conditionalFormat,
+            conditionalRanges.get(col.key) ?? null,
+          ),
+          col.key === pinnedKey,
+        ),
+    );
   const textSpanClass = (col: TableColumnConfig) =>
     cn(
       "block truncate",
@@ -2488,11 +2873,24 @@ export function TableRenderer({
   return (
     <div className="space-y-1">
       <div
-        className={`relative overflow-auto ${TABLE_SCROLL_MAX_HEIGHT_CLASS}`}
+        className={`group/table @container relative isolate overflow-auto scroll-ps-(--table-pinned-width) has-[[data-table-pinned]_:focus]:scroll-ps-0 ${TABLE_SCROLL_MAX_HEIGHT_CLASS}`}
+        style={
+          pinnedWidth
+            ? ({ "--table-pinned-width": `${pinnedWidth}px` } as CSSProperties)
+            : undefined
+        }
+        onScroll={({ currentTarget }) =>
+          currentTarget.toggleAttribute(
+            "data-scrolled",
+            currentTarget.scrollLeft !== 0,
+          )
+        }
       >
         {/* Separate borders keep the sticky header's bottom border in place
             while rows scroll under it. */}
-        <table className="w-full border-separate border-spacing-0 text-sm">
+        <table
+          className={`w-full border-separate border-spacing-0 text-sm ${PINNED_COLUMN_CAP_CLASS}`}
+        >
           <thead>
             <tr>
               {columns.map((col) => renderHeaderCell(col))}
@@ -2532,15 +2930,16 @@ export function TableRenderer({
                 key={i}
                 className={cn(
                   "[&>td]:border-b [&>td]:border-border/50 [&:last-child>td]:border-b-0",
-                  onRowClick
+                  subtotalRowClass(rowLevel(row)),
+                  rowClickable(row)
                     ? "cursor-pointer focus-visible:outline-none"
-                    : "hover:bg-muted/40",
+                    : rowLevel(row) === 0 && "hover:bg-muted/40",
                   isRowActive?.(row)
                     ? "bg-foreground/10"
-                    : onRowClick &&
+                    : rowClickable(row) &&
                         "hover:bg-accent/60 focus-visible:bg-accent/60",
                 )}
-                {...(onRowClick
+                {...(onRowClick && rowLevel(row) === 0
                   ? {
                       tabIndex: 0,
                       "data-no-panel-chat-select": "",
@@ -2551,14 +2950,14 @@ export function TableRenderer({
                         ) {
                           return;
                         }
-                        onRowClick(row, sortedRows, rows);
+                        onRowClick(row, navigableRows, detailResultRows);
                       },
                       onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
                         // Keys on a link or button inside the row are theirs.
                         if (event.target !== event.currentTarget) return;
                         if (event.key === "Enter" || event.key === " ") {
                           event.preventDefault();
-                          onRowClick(row, sortedRows, rows);
+                          onRowClick(row, navigableRows, detailResultRows);
                           return;
                         }
                         if (
@@ -2567,16 +2966,23 @@ export function TableRenderer({
                         )
                           return;
                         const offset = event.key === "ArrowDown" ? 1 : -1;
-                        const next = displayRows[i + offset];
-                        const sibling =
+                        // Subtotal rows take no focus; step over them.
+                        const ahead =
                           offset === 1
-                            ? event.currentTarget.nextElementSibling
-                            : event.currentTarget.previousElementSibling;
-                        if (!next || !(sibling instanceof HTMLElement)) return;
+                            ? displayRows.slice(i + 1)
+                            : displayRows.slice(0, i).reverse();
+                        const next = ahead.find(
+                          (candidate) => rowLevel(candidate) === 0,
+                        );
+                        if (next === undefined) return;
+                        const target = displayRows.indexOf(next);
+                        const sibling =
+                          event.currentTarget.parentElement?.children[target];
+                        if (!(sibling instanceof HTMLElement)) return;
                         event.preventDefault();
                         sibling.focus();
                         if (isRowActive?.(row))
-                          onRowClick(next, sortedRows, rows);
+                          onRowClick(next, navigableRows, detailResultRows);
                       },
                     }
                   : {})}
@@ -2592,8 +2998,9 @@ export function TableRenderer({
                     return (
                       <td
                         key={col.key}
-                        className={`${TABLE_BODY_CELL_CLASS}${sizedColumnClass(col)}`}
+                        className={bodyCellClass(col, raw, rowLevel(row) > 0)}
                         style={bodyCellStyle(col)}
+                        data-table-pinned={col.key === pinnedKey || undefined}
                       >
                         {safeHref ? (
                           <a
@@ -2644,11 +3051,14 @@ export function TableRenderer({
                     <td
                       key={col.key}
                       className={cn(
-                        TABLE_BODY_CELL_CLASS,
+                        bodyCellClass(col, raw, rowLevel(row) > 0),
                         numeric && "text-right tabular-nums",
-                        sizedColumnClass(col),
                       )}
                       style={bodyCellStyle(col)}
+                      data-table-pinned={col.key === pinnedKey || undefined}
+                      title={
+                        numeric && col.key === pinnedKey ? formatted : undefined
+                      }
                     >
                       {replayHref ? (
                         <span className="inline-flex max-w-full flex-col gap-0.5">
@@ -2785,6 +3195,7 @@ export function PieRenderer({
             cx="50%"
             cy="50%"
             outerRadius={80}
+            innerRadius={panel.config?.donut === true ? 48 : 0}
             label={(props: any) =>
               `${seriesNameFormatter(String(props.name))} ${((props.percent ?? 0) * 100).toFixed(0)}%`
             }
@@ -2835,7 +3246,7 @@ const LEVEL_CATEGORY_AXIS: CategoryAxisPlan = {
  * every row, shifting later values onto the wrong labels, so null gets its own
  * tick. Rows keep their null: a drill-down filters on the value, not this label.
  */
-function useChartXValue(xKey: string) {
+export function useChartXValue(xKey: string) {
   const noXValueLabel = useT()("sqlDashboard.noXValue");
   return useCallback(
     (row: Record<string, unknown>) => row[xKey] ?? noXValueLabel,
@@ -3033,6 +3444,14 @@ export function BarRenderer({
   const chartMargin = useDataNoteChartMargin(dataNoteLayout.shaded);
   const xPadding = useEventMarkerAxisPadding(eventGroups, rows, xKey);
   const { hiddenKeys, toggleSeries, filterSeries } = useSeriesVisibility(yKeys);
+  const percent = percentStackApplies(
+    panel.chartType,
+    panel.config,
+    rows,
+    yKeys,
+  );
+  const brush = panel.config?.brush === true;
+  const brushWindow = useBrushWindow(rows, brush);
   const drilldownSeriesKeys = useMemo(
     () =>
       panel.config?.pivot
@@ -3046,8 +3465,8 @@ export function BarRenderer({
     [panel.config?.pivot, yKeys, hiddenKeys],
   );
   const dualAxis = useMemo(
-    () => resolveDualAxis(yKeys, panel.config, seriesNameFormatter),
-    [yKeys, panel.config, seriesNameFormatter],
+    () => resolveDualAxis(yKeys, valueAxisConfig(panel), seriesNameFormatter),
+    [yKeys, panel, seriesNameFormatter],
   );
   const valueFormatter = useMemo(
     () =>
@@ -3087,6 +3506,7 @@ export function BarRenderer({
           key={JSON.stringify(yKeys)}
           data={rows}
           margin={chartMargin.margin}
+          stackOffset={percent ? "expand" : undefined}
         >
           {categoryLabels ? (
             <CategoryXAxis
@@ -3096,17 +3516,21 @@ export function BarRenderer({
             />
           ) : (
             <EvenlySpacedXAxis
-              rows={rows}
+              rows={brushWindow.visibleRows}
               dataKey={xValue}
               formatLabel={xLabelFormatter}
               padding={xPadding}
             />
           )}
-          {renderChartYAxes(dualAxis, yFormatter, {
-            rows,
-            keys: yKeys.filter((key) => !hiddenKeys.has(key)),
-            stacked,
-          })}
+          {percent ? (
+            <PercentYAxis />
+          ) : (
+            renderChartYAxes(dualAxis, yFormatter, {
+              rows,
+              keys: yKeys.filter((key) => !hiddenKeys.has(key)),
+              stacked,
+            })
+          )}
           <CartesianGrid
             strokeDasharray="3 3"
             stroke="hsl(var(--border))"
@@ -3150,14 +3574,23 @@ export function BarRenderer({
               hide={hiddenKeys.has(key)}
               isAnimationActive={false}
               {...chartSeriesClickProps(
-                rows,
+                brushWindow.visibleRows,
                 xKey,
                 panel.config?.pivot ? key : undefined,
                 key,
                 onDatumClick,
               )}
-            />
+            >
+              {errorBar(panel, key)}
+            </Bar>
           ))}
+          {brush ? (
+            <ChartBrush
+              dataKey={xValue}
+              formatLabel={xLabelFormatter}
+              brushWindow={brushWindow}
+            />
+          ) : null}
           {renderEventMarkers(
             eventGroups,
             dualAxis.enabled ? "left" : undefined,
@@ -3176,6 +3609,7 @@ export function ComboRenderer({
   colors,
   yFormatter,
   barKeys,
+  stacked,
   panel,
   onDatumClick,
 }: {
@@ -3185,6 +3619,7 @@ export function ComboRenderer({
   colors: string[];
   yFormatter?: ChartValueFormatter | undefined;
   barKeys: string[];
+  stacked?: boolean;
   panel: SqlPanel;
   onDatumClick?: DatumClickHandler | undefined;
 }) {
@@ -3267,6 +3702,7 @@ export function ComboRenderer({
         <ComposedChart
           data={rows}
           margin={chartMargin.margin}
+          stackOffset={stacked ? "sign" : undefined}
           {...chartClick.props}
         >
           {chartClick.locator}
@@ -3287,6 +3723,7 @@ export function ComboRenderer({
           {renderChartYAxes(dualAxis, yFormatter, {
             rows,
             keys: yKeys.filter((key) => !hiddenKeys.has(key)),
+            stackedKeys: stacked ? barKeySet : undefined,
           })}
           <CartesianGrid
             strokeDasharray="3 3"
@@ -3324,6 +3761,13 @@ export function ComboRenderer({
                 yAxisId={seriesAxisId(dualAxis, key)}
                 fill={colors[i % colors.length]}
                 radius={[4, 4, 0, 0]}
+                stackId={
+                  stacked
+                    ? dualAxis.enabled
+                      ? `stack-${seriesAxisId(dualAxis, key)}`
+                      : "stack"
+                    : undefined
+                }
                 hide={hiddenKeys.has(key)}
                 isAnimationActive={false}
                 {...chartSeriesClickProps(
@@ -3408,6 +3852,11 @@ export function TimeSeriesRenderer({
   const dataNotes = usePanelDataNotes(panel);
   const { hiddenKeys, visibleKeys, toggleSeries, filterSeries } =
     useSeriesVisibility(yKeys);
+  const percent =
+    chartType === "area" &&
+    percentStackApplies(chartType, panel.config, rows, yKeys);
+  const curve = seriesCurve(panel);
+  const brush = panel.config?.brush === true;
   const drilldownSeriesKeys = useMemo(
     () => (panel.config?.pivot ? visibleKeys : EMPTY_DRILLDOWN_SERIES),
     [panel.config?.pivot, visibleKeys],
@@ -3417,8 +3866,8 @@ export function TimeSeriesRenderer({
     [panel.config?.pivot, visibleKeys],
   );
   const dualAxis = useMemo(
-    () => resolveDualAxis(yKeys, panel.config, seriesNameFormatter),
-    [yKeys, panel.config, seriesNameFormatter],
+    () => resolveDualAxis(yKeys, valueAxisConfig(panel), seriesNameFormatter),
+    [yKeys, panel, seriesNameFormatter],
   );
   const valueFormatter = useMemo(
     () =>
@@ -3453,7 +3902,15 @@ export function TimeSeriesRenderer({
   const eventGroups = useEventMarkerGroups(panelEvents, chartRows, xKey);
   const chartMargin = useDataNoteChartMargin(dataNoteLayout.shaded);
   const xPadding = useEventMarkerAxisPadding(eventGroups, chartRows, xKey);
-  const chartClick = useChartClick(chartRows, xKey, onDatumClick);
+  const brushWindow = useBrushWindow(chartRows, brush);
+  const chartClick = useChartClick(brushWindow.visibleRows, xKey, onDatumClick);
+  const brushControl = brush ? (
+    <ChartBrush
+      dataKey={xValue}
+      formatLabel={xLabelFormatter}
+      brushWindow={brushWindow}
+    />
+  ) : null;
 
   if (chartType === "line") {
     return (
@@ -3482,7 +3939,7 @@ export function TimeSeriesRenderer({
           >
             {chartClick.locator}
             <EvenlySpacedXAxis
-              rows={chartRows}
+              rows={brushWindow.visibleRows}
               dataKey={xValue}
               formatLabel={xLabelFormatter}
               padding={xPadding}
@@ -3521,7 +3978,7 @@ export function TimeSeriesRenderer({
             {series.map((item, i) => (
               <Line
                 key={item.solidKey}
-                type="monotone"
+                type={curve}
                 dataKey={item.solidKey}
                 name={seriesNameFormatter(item.key)}
                 yAxisId={seriesAxisId(dualAxis, item.key)}
@@ -3531,19 +3988,21 @@ export function TimeSeriesRenderer({
                 hide={hiddenKeys.has(item.key)}
                 isAnimationActive={false}
                 {...chartSeriesClickProps(
-                  chartRows,
+                  brushWindow.visibleRows,
                   xKey,
                   panel.config?.pivot ? item.key : undefined,
                   item.solidKey,
                   onDatumClick,
                 )}
-              />
+              >
+                {errorBar(panel, item.key)}
+              </Line>
             ))}
             {series.map((item, i) =>
               item.partialKey ? (
                 <Line
                   key={item.partialKey}
-                  type="monotone"
+                  type={curve}
                   dataKey={item.partialKey}
                   name={seriesNameFormatter(item.key)}
                   yAxisId={seriesAxisId(dualAxis, item.key)}
@@ -3554,7 +4013,7 @@ export function TimeSeriesRenderer({
                   hide={hiddenKeys.has(item.key)}
                   isAnimationActive={false}
                   {...chartSeriesClickProps(
-                    chartRows,
+                    brushWindow.visibleRows,
                     xKey,
                     panel.config?.pivot ? item.key : undefined,
                     item.partialKey,
@@ -3568,6 +4027,7 @@ export function TimeSeriesRenderer({
               dualAxis.enabled ? "left" : undefined,
               setEventHovered,
             )}
+            {brushControl}
           </LineChart>
         </ChartResponsiveContainer>
       </ChartFrame>
@@ -3599,6 +4059,7 @@ export function TimeSeriesRenderer({
           key={JSON.stringify(yKeys)}
           data={chartRows}
           margin={chartMargin.margin}
+          stackOffset={percent ? "expand" : undefined}
           {...chartClick.props}
         >
           {chartClick.locator}
@@ -3628,16 +4089,20 @@ export function TimeSeriesRenderer({
             </defs>
           )}
           <EvenlySpacedXAxis
-            rows={chartRows}
+            rows={brushWindow.visibleRows}
             dataKey={xValue}
             formatLabel={xLabelFormatter}
             padding={xPadding}
           />
-          {renderChartYAxes(dualAxis, yFormatter, {
-            rows,
-            keys: visibleKeys,
-            stacked,
-          })}
+          {percent ? (
+            <PercentYAxis />
+          ) : (
+            renderChartYAxes(dualAxis, yFormatter, {
+              rows,
+              keys: visibleKeys,
+              stacked,
+            })
+          )}
           <CartesianGrid
             strokeDasharray="3 3"
             stroke="hsl(var(--border))"
@@ -3669,7 +4134,7 @@ export function TimeSeriesRenderer({
           {series.map((item, i) => (
             <Area
               key={item.solidKey}
-              type="monotone"
+              type={curve}
               dataKey={item.solidKey}
               name={seriesNameFormatter(item.key)}
               yAxisId={seriesAxisId(dualAxis, item.key)}
@@ -3681,7 +4146,7 @@ export function TimeSeriesRenderer({
               hide={hiddenKeys.has(item.key)}
               isAnimationActive={false}
               {...chartSeriesClickProps(
-                chartRows,
+                brushWindow.visibleRows,
                 xKey,
                 panel.config?.pivot ? item.key : undefined,
                 item.solidKey,
@@ -3693,7 +4158,7 @@ export function TimeSeriesRenderer({
             item.partialKey ? (
               <Area
                 key={item.partialKey}
-                type="monotone"
+                type={curve}
                 dataKey={item.partialKey}
                 name={seriesNameFormatter(item.key)}
                 yAxisId={seriesAxisId(dualAxis, item.key)}
@@ -3706,7 +4171,7 @@ export function TimeSeriesRenderer({
                 hide={hiddenKeys.has(item.key)}
                 isAnimationActive={false}
                 {...chartSeriesClickProps(
-                  chartRows,
+                  brushWindow.visibleRows,
                   xKey,
                   panel.config?.pivot ? item.key : undefined,
                   item.partialKey,
@@ -3720,6 +4185,7 @@ export function TimeSeriesRenderer({
             dualAxis.enabled ? "left" : undefined,
             setEventHovered,
           )}
+          {brushControl}
         </AreaChart>
       </ChartResponsiveContainer>
     </ChartFrame>

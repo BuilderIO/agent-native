@@ -1,4 +1,5 @@
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
+import { MutationObserver, QueryClient } from "@tanstack/react-query";
 import type { RefObject } from "react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -12,16 +13,33 @@ function ref<T>(current: T): RefObject<T> {
 }
 
 function deferredCreateFileMutation() {
-  let onSuccess: ((result: { id: string }) => void) | undefined;
+  const pending: ((result: { id: string }) => void)[] = [];
+  const observer = new MutationObserver(new QueryClient(), {
+    mutationFn: (_input: unknown) =>
+      new Promise<{ id: string }>((resolve) => pending.push(resolve)),
+  });
+  observer.subscribe(() => {});
+  const calls: Promise<unknown>[] = [];
+  const run = (
+    input: unknown,
+    options?: Parameters<typeof observer.mutate>[1],
+  ) => {
+    const call = observer.mutate(input, options);
+    calls.push(call);
+    return call;
+  };
   const createFileMutation = {
-    mutate: vi.fn((_input: unknown, options: any) => {
-      onSuccess = options.onSuccess;
-    }),
+    mutate: (...args: Parameters<typeof run>) => void run(...args),
+    mutateAsync: run,
   };
   return {
     createFileMutation:
       createFileMutation as unknown as CreateScreenFrameArgs["createFileMutation"],
-    complete: () => onSuccess?.({ id: "created-screen" }),
+    complete: async (id = "created-screen") => {
+      await vi.waitFor(() => expect(pending).not.toHaveLength(0));
+      pending.shift()?.({ id });
+      await calls.shift();
+    },
   };
 }
 
@@ -35,7 +53,7 @@ const latestGeometry: CanvasFrameGeometryById = {
   addedWhilePending: { x: 1100, y: 20, width: 300, height: 200 },
 };
 
-function expectLatestGeometryOnCreate(
+async function expectLatestGeometryOnCreate(
   startCreate: (
     designDataJsonRef: RefObject<Record<string, unknown>>,
     createFileMutation: ReturnType<typeof deferredCreateFileMutation>,
@@ -54,7 +72,7 @@ function expectLatestGeometryOnCreate(
   designDataJsonRef.current = {
     canvasFrames: latestGeometry,
   };
-  deferred.complete();
+  await deferred.complete();
 
   expect(writeFrameGeometrySnapshot).toHaveBeenCalledTimes(1);
   const written = writeFrameGeometrySnapshot.mock.calls[0]?.[0] as
@@ -70,8 +88,8 @@ describe("screen creation geometry snapshots", () => {
   it.each([
     ["toolbar Add Screen", runAddScreen],
     ["drawn Screen frame", runCreateScreenFrame],
-  ])("uses current geometry after %s finishes", (_label, runCommand) => {
-    expectLatestGeometryOnCreate(
+  ])("uses current geometry after %s finishes", async (_label, runCommand) => {
+    await expectLatestGeometryOnCreate(
       (designDataJsonRef, deferred, writeFrameGeometrySnapshot) => {
         const shared = {
           canEditDesign: true,
@@ -81,6 +99,7 @@ describe("screen creation geometry snapshots", () => {
           focusCreatedScreen: vi.fn(),
           id: "design-1",
           optimisticallyInsertCreatedFile: vi.fn(),
+          pendingBlankScreenFilenamesRef: ref(new Set<string>()),
           queryClient: { invalidateQueries: vi.fn() } as never,
           recordFileCreationHistoryEntry: vi.fn(),
           t: (key: string) => key,
@@ -105,7 +124,73 @@ describe("screen creation geometry snapshots", () => {
     );
   });
 
-  it("places toolbar Add Screen after visible breakpoint previews", () => {
+  it("keeps both screens when Add Screen runs again before the first saves", async () => {
+    const deferred = deferredCreateFileMutation();
+    const designDataJsonRef = ref<Record<string, unknown>>({});
+    const recordFileCreationHistoryEntry = vi.fn();
+    const args = {
+      canEditDesign: true,
+      createFileMutation: deferred.createFileMutation,
+      designDataJsonRef,
+      files: [],
+      focusCreatedScreen: vi.fn(),
+      id: "design-1",
+      optimisticallyInsertCreatedFile: vi.fn(),
+      overviewScreens: [],
+      pendingBlankScreenFilenamesRef: ref(new Set<string>()),
+      queryClient: { invalidateQueries: vi.fn() } as never,
+      recordFileCreationHistoryEntry,
+      t: (key: string) => key,
+      writeFrameGeometrySnapshot: (canvasFrames: CanvasFrameGeometryById) => {
+        designDataJsonRef.current = { canvasFrames };
+      },
+    } as AddScreenArgs;
+
+    runAddScreen(args);
+    runAddScreen(args);
+    await deferred.complete("first");
+    await deferred.complete("second");
+
+    expect(recordFileCreationHistoryEntry).toHaveBeenCalledTimes(2);
+    const frames = designDataJsonRef.current
+      .canvasFrames as Partial<CanvasFrameGeometryById>;
+    expect(Number(frames.second?.x)).toBeGreaterThanOrEqual(
+      Number(frames.first?.x) + Number(frames.first?.width),
+    );
+  });
+
+  it("requests a distinct filename when Add Screen runs again before the first saves", () => {
+    const deferred = deferredCreateFileMutation();
+    const mutateAsync = vi.fn(deferred.createFileMutation.mutateAsync);
+    const args = {
+      canEditDesign: true,
+      createFileMutation: {
+        mutateAsync,
+      } as unknown as AddScreenArgs["createFileMutation"],
+      designDataJsonRef: ref<Record<string, unknown>>({}),
+      files: [],
+      focusCreatedScreen: vi.fn(),
+      id: "design-1",
+      optimisticallyInsertCreatedFile: vi.fn(),
+      overviewScreens: [],
+      pendingBlankScreenFilenamesRef: ref(new Set<string>()),
+      queryClient: { invalidateQueries: vi.fn() } as never,
+      recordFileCreationHistoryEntry: vi.fn(),
+      t: (key: string) => key,
+      writeFrameGeometrySnapshot: vi.fn(),
+    } as AddScreenArgs;
+
+    runAddScreen(args);
+    runAddScreen(args);
+
+    expect(
+      mutateAsync.mock.calls.map(
+        ([input]) => (input as { filename: string }).filename,
+      ),
+    ).toEqual(["screen-1.html", "screen-2.html"]);
+  });
+
+  it("places toolbar Add Screen after visible breakpoint previews", async () => {
     const deferred = deferredCreateFileMutation();
     const writeFrameGeometrySnapshot = vi.fn();
     const designDataJsonRef = ref<Record<string, unknown>>({
@@ -123,6 +208,7 @@ describe("screen creation geometry snapshots", () => {
       focusCreatedScreen: vi.fn(),
       id: "design-1",
       optimisticallyInsertCreatedFile: vi.fn(),
+      pendingBlankScreenFilenamesRef: ref(new Set<string>()),
       overviewScreens: [
         {
           id: "screen-1",
@@ -150,7 +236,7 @@ describe("screen creation geometry snapshots", () => {
       writeFrameGeometrySnapshot,
     });
 
-    deferred.complete();
+    await deferred.complete();
 
     const written = writeFrameGeometrySnapshot.mock.calls[0]?.[0] as
       | CanvasFrameGeometryById

@@ -1,0 +1,44 @@
+---
+title: "克隆并启动应用"
+description: "install-app 技能为你的应用版本设置一个 Git 工作副本。在 macOS 上，你可以给它在程序坞里加一个单独的启动器。"
+---
+
+# 克隆并启动应用
+
+`install-app` 技能为你的编码智能体提供一种设置可编辑应用的方法。在[设置 CLI](/docs/mod-cli/#setup)之后，你也可以自己执行每一步。
+
+## 选择来源 {#source}
+
+目录 ID 会选择一个固定修订版本。GitHub 坐标接受可选的分支、标签或提交。这些示例是互替方案，两者都使用文件夹名 `excalidraw`。
+
+```bash
+npx an-mod install excalidraw --no-setup
+```
+
+```bash
+npx an-mod install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84 --dir ~/Projects/apps
+```
+
+默认工作副本位于 `~/.agent-native/apps/excalidraw`。CLI 会拒绝覆盖已有目录。使用自定义父目录时，后续命令要重复 `--dir ~/Projects/apps`，或设置 `AGENT_NATIVE_APPS_DIR`。如果你已有工作副本，跳过安装并把它的路径[传给](/docs/mod-cli-stack/#target) `--repo`。
+
+## 检查启动命令 {#launch}
+
+结果包括工作副本根目录、提交、设置命令和启动命令。请先查看项目的 README 和脚本。只有目录中的 Excalidraw 会自动设置依赖。如果你用了 `--no-setup`，打开前要在工作副本里运行报告的设置命令。
+
+```bash
+npx an-mod open excalidraw
+```
+
+CLI 会按顺序查找名为 `start`、`dev` 或 `serve` 的包脚本。没有这类脚本的项目需要自己提供启动说明。进程 ID 确认已启动。打开一幅图并做一次编辑以确认应用可用。
+
+## 在程序坞保留启动器 {#dock}
+
+在 macOS 上，`npx an-mod install excalidraw --dock` 会同时创建工作副本和启动器。如果应用已注册，只需添加启动器即可。
+
+```bash
+npx an-mod shortcut add excalidraw
+```
+
+在 Finder 中打开 `~/Applications`，把 **Excalidraw Custom.app** 拖到程序坞。每个启动器都遵循 `<App> Custom.app` 命名模式。CLI 不会改动程序坞偏好设置。
+
+启动器会在独立工作树中打开最新的本地 mod 结果。没有 mod 结果时，它打开已注册的工作副本。要移除启动器，把它的图标拖出程序坞，并运行 `npx an-mod shortcut remove excalidraw`。你的工作副本会保留原样。

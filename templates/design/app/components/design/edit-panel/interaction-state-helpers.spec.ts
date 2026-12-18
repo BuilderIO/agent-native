@@ -212,7 +212,10 @@ describe("patchAuthoredInlineStyles", () => {
 
   it("carries supported color while ignoring properties outside the snapshot", () => {
     expect(
-      patchAuthoredInlineStyles({}, { color: "red", fontWeight: "700" }),
+      patchAuthoredInlineStyles(
+        {},
+        { color: "red", textTransform: "uppercase" },
+      ),
     ).toEqual({ color: "red" });
   });
 
@@ -276,5 +279,22 @@ describe("clearAuthoredSizeStylesForCommit", () => {
     expect(
       clearAuthoredSizeStylesForCommit(undefined, { width: "120px" }),
     ).toBe(undefined);
+  });
+});
+
+describe("authored font tokens", () => {
+  it("carries a committed font family and weight onto the snapshot", () => {
+    expect(
+      patchAuthoredInlineStyles(
+        {},
+        {
+          fontFamily: "var(--font-display)",
+          fontWeight: "var(--font-weight-bold)",
+        },
+      ),
+    ).toEqual({
+      fontFamily: "var(--font-display)",
+      fontWeight: "var(--font-weight-bold)",
+    });
   });
 });

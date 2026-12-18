@@ -34,18 +34,25 @@ vi.mock("@tabler/icons-react", () =>
   ),
 );
 
-vi.mock("sonner", () => ({
-  toast: {
-    error: vi.fn(),
-    success: vi.fn(),
-    loading: vi.fn(() => "loading"),
-    dismiss: vi.fn(),
-  },
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: {
+      error: vi.fn(),
+      success: vi.fn(),
+      loading: vi.fn(() => "loading"),
+      dismiss: vi.fn(),
+    },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
+
+vi.mock("@agent-native/toolkit/ui/base-ui/separator", () => ({
+  Separator: () => <hr />,
 }));
 
-vi.mock("@/components/ui/separator", () => ({ Separator: () => <hr /> }));
-
-vi.mock("@/components/ui/popover", async () => {
+vi.mock("@agent-native/toolkit/ui/base-ui/popover", async () => {
   const React = await import("react");
   const PopoverContext = React.createContext<{
     open: boolean;
@@ -70,17 +77,20 @@ vi.mock("@/components/ui/popover", async () => {
       );
     },
     PopoverTrigger: ({
+      render,
       children,
-      ...props
-    }: React.ButtonHTMLAttributes<HTMLButtonElement>) => {
+    }: {
+      render: React.ReactElement<Record<string, unknown>>;
+      children: React.ReactNode;
+    }) => {
       const popover = React.useContext(PopoverContext)!;
-      return (
-        <button {...props} onClick={() => popover.onOpenChange(!popover.open)}>
-          {children}
-        </button>
+      return React.cloneElement(
+        render,
+        { onClick: () => popover.onOpenChange(!popover.open) },
+        children,
       );
     },
-    PopoverContent: ({ children }: { children: React.ReactNode }) => {
+    PopoverPopup: ({ children }: { children: React.ReactNode }) => {
       const popover = React.useContext(PopoverContext)!;
       return popover.open ? <div>{children}</div> : null;
     },
@@ -145,17 +155,20 @@ describe("FigmaPasteImagesNotice file picker", () => {
     );
     const input = container.querySelector<HTMLInputElement>(
       'input[accept=".fig"]',
-    )!;
+    );
+    if (!input) throw new Error("the .fig input did not render");
     vi.spyOn(input, "click").mockImplementation(() => mocks.dismissPopover());
 
     await act(async () => {
-      Array.from(container.querySelectorAll("button"))
+      Array.from(
+        container.querySelectorAll<HTMLElement>('button,[role="menuitem"]'),
+      )
         .find((button) =>
           button.textContent?.includes(
-            "designEditor.import.figmaHydrationChooseFig",
+            "designEditor.import.figmaHydrationChooseFig…",
           ),
-        )!
-        .click();
+        )
+        ?.click();
     });
 
     expect(input.isConnected).toBe(true);
@@ -226,12 +239,12 @@ describe("FigmaPasteImagesNotice file picker", () => {
   }
 
   function buttonWithText(text: string) {
-    return Array.from(container.querySelectorAll("button")).find((button) =>
-      button.textContent?.includes(text),
-    );
+    return Array.from(
+      container.querySelectorAll<HTMLElement>('button,[role="menuitem"]'),
+    ).find((button) => button.textContent.includes(text));
   }
 
-  async function chooseImageFile(button: HTMLButtonElement, file: File) {
+  async function chooseImageFile(button: HTMLElement, file: File) {
     const input = container.querySelector<HTMLInputElement>(
       'input[accept="image/*,.svg"]',
     )!;

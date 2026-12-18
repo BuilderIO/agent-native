@@ -1,0 +1,890 @@
+import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
+import {
+  mkdtempSync,
+  readdirSync,
+  rmSync,
+  mkdirSync,
+  writeFileSync,
+  readFileSync,
+  existsSync,
+  realpathSync,
+  statSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { test } from "node:test";
+
+import { shortcut } from "../src/apps.ts";
+import { catalogData, listing } from "../src/catalog.ts";
+import { paths, remoteLocation } from "../src/packages.ts";
+import { hash, withLease, rootOf } from "../src/runtime.ts";
+import { job } from "../src/updates.ts";
+const cli = resolve("src/cli.ts");
+const git = (cwd, ...args) =>
+  execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
+function setup(t, runnable = false) {
+  const home = realpathSync(mkdtempSync(join(tmpdir(), "an-mods-")));
+  t.after(() => rmSync(home, { recursive: true, force: true }));
+  const repo = join(home, "fixture");
+  mkdirSync(repo);
+  git(repo, "init", "-q", "-b", "main");
+  const file = join(repo, "item.txt");
+  writeFileSync(file, "original\n");
+  writeFileSync(join(repo, "README.md"), "baseline\n");
+  if (runnable) {
+    writeFileSync(
+      join(repo, "package.json"),
+      JSON.stringify({ scripts: { start: "node start.js" } }),
+    );
+    writeFileSync(
+      join(repo, "start.js"),
+      'require("node:fs").writeFileSync(process.env.HOME + "/ran", process.cwd())',
+    );
+  }
+  git(repo, "add", ".");
+  git(
+    repo,
+    "-c",
+    "user.email=test@example.invalid",
+    "-c",
+    "user.name=Fixture",
+    "commit",
+    "-qm",
+    "Base",
+  );
+  const base = git(repo, "rev-parse", "HEAD");
+  const env = {
+    ...process.env,
+    HOME: home,
+    USERPROFILE: home,
+    T3CODE_HOME: join(home, ".agent-native-desktop"),
+    AGENT_NATIVE_APPS_DIR: "",
+    GIT_CONFIG_GLOBAL: "/dev/null",
+    GIT_CONFIG_COUNT: "1",
+    GIT_CONFIG_KEY_0: "url.file://" + home + "/.insteadOf",
+    GIT_CONFIG_VALUE_0: "https://github.com/example/",
+    GIT_AUTHOR_NAME: "Fixture",
+    GIT_AUTHOR_EMAIL: "test@example.invalid",
+    GIT_COMMITTER_NAME: "Fixture",
+    GIT_COMMITTER_EMAIL: "test@example.invalid",
+  };
+  git(home, "clone", "-q", "--bare", repo, "fixture.git");
+  function call(args, code = 0, cwd = home) {
+    const r = spawnSync(process.execPath, [cli, ...args, "--json"], {
+      cwd,
+      env,
+      encoding: "utf8",
+    });
+    assert.equal(
+      r.status,
+      code,
+      JSON.stringify([args, r.stderr, r.stdout.slice(0, 800)]),
+    );
+    const result = JSON.parse(r.stdout);
+    assert.equal(result.protocolVersion, 1);
+    return result;
+  }
+  function mod(id) {
+    const dir = join(home, id);
+    mkdirSync(dir);
+    const man = {
+      schemaVersion: 2,
+      id,
+      app: "fixture",
+      version: 1,
+      title: id,
+      description: id,
+      summary: id,
+      author: "Fixture",
+      base,
+      kind: "source",
+      defaultOn: false,
+      target: { repo: "example/fixture", subdir: "." },
+      metadata: {
+        intent: "Include " + id,
+        checks: [{ file: "item.txt", includes: id }],
+      },
+    };
+    writeFileSync(join(dir, "mod.json"), JSON.stringify(man));
+    writeFileSync(join(dir, "README.md"), id);
+    writeFileSync(file, id + "\n");
+    writeFileSync(
+      join(dir, "changes.patch"),
+      execFileSync("git", ["diff", "--full-index"], { cwd: repo }),
+    );
+    writeFileSync(file, "original\n");
+    return dir;
+  }
+  return { home, call, base, repo, mod, env };
+}
+test("clone, plan, apply, edit a real conflict, verify, remove and roll back without touching the original index", (t) => {
+  const { home, call, mod, base } = setup(t);
+  const { root } = call([
+    "install",
+    "example/fixture@" + base,
+    "--dir",
+    join(home, "my apps"),
+  ]);
+  const run = (args, code) => call(args, code, root);
+  const first = mod("first"),
+    second = mod("second");
+  const original = join(root, "item.txt");
+  writeFileSync(original, "staged\n");
+  git(root, "add", "item.txt");
+  writeFileSync(original, "personal\n");
+  const staged = git(root, "write-tree");
+  const plan = run(["add", first, "--plan"]);
+  assert.equal(plan.state, "planned");
+  assert.equal(run(["list"]).published, false);
+  const one = run(["add", first]);
+  assert.equal(git(root, "show", one.branch + ":item.txt"), "first");
+  const clash = run(["add", second], 4);
+  assert.match(clash.brief, /^```text\n[\s\S]+\n```$/);
+  assert.equal(run(["status"]).commit, one.commit);
+  const resolveOp = ["resolve", clash.operation];
+  const file = join(clash.candidate, "item.txt");
+  writeFileSync(file, "first and second\n");
+  writeFileSync(join(clash.candidate, "extra"), "unsafe");
+  run([...resolveOp, "--verify"], 2);
+  rmSync(join(clash.candidate, "extra"));
+  run([...resolveOp, "--verify"]);
+  writeFileSync(file, "first and second changed\n");
+  run([...resolveOp, "--commit"], 3);
+  run([...resolveOp, "--verify"]);
+  const two = run([...resolveOp, "--commit"]);
+  assert.equal(two.mods[1].adapted, true);
+  assert.equal(run([...resolveOp, "--commit"]).commit, two.commit);
+  assert.equal(run(["remove", "second"]).payload, one.payload);
+  assert.equal(run(["rollback"]).payload, two.payload);
+  assert.equal(git(root, "rev-parse", "HEAD"), base);
+  assert.equal(git(root, "write-tree"), staged);
+  assert.equal(readFileSync(original, "utf8"), "personal\n");
+  assert.equal(
+    git(root, "show", one.branch + ":item.txt"),
+    "first and second changed",
+  );
+});
+test("a linked checkout cannot take the live writer's lease", (t) => {
+  const { home, repo, call, mod } = setup(t);
+  const linked = join(home, "linked");
+  git(repo, "worktree", "add", "-q", "--detach", linked);
+  const dir = mod("first");
+  withLease(rootOf(repo).common, () => {
+    assert.equal(call(["add", dir], 3, linked).state, "busy_or_stale");
+  });
+  assert.equal(call(["status"], 0, linked).published, false);
+});
+test("the macOS launcher quotes paths and removes only its own bundle", (t) => {
+  const { home } = setup(t);
+  const app = {
+    root: join(home, "O'Brien & apps"),
+    name: "Draw & Paint",
+    id: "paint",
+    launch: ["npm", "run", "start"],
+  };
+  const folder = join(home, "Applications");
+  const bundle = shortcut(app, "add", folder);
+  const plist = join(bundle, "Contents/Info.plist");
+  assert.match(readFileSync(plist, "utf8"), /Draw &amp; Paint Custom/);
+  if (process.platform === "darwin") execFileSync("plutil", ["-lint", plist]);
+  const script = join(bundle, "Contents/MacOS/launch");
+  assert.ok(statSync(script).mode & 0o100);
+  execFileSync("sh", ["-n", script]);
+  assert.throws(() => shortcut({ ...app, root: home }, "remove", folder));
+  shortcut(app, "remove", folder);
+  assert.equal(existsSync(bundle), false);
+});
+test("the public catalog distinguishes aliases, source mods and Desktop listings", () => {
+  const data = catalogData(
+    JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
+  );
+  assert.equal(data.mods.length, 147);
+  const source = data.mods.filter((m) => m.source);
+  assert.equal(source.length, 64);
+  assert.equal(source.filter((m) => m.id !== m.source.id).length, 7);
+  assert.equal(
+    listing(data, "excalidraw-code"),
+    listing(data, "excalidraw-code-window"),
+  );
+  assert.equal(data.mods.find((m) => m.app === "ghostty").status, "desktop");
+  assert.throws(() =>
+    catalogData({ ...data, mods: [...data.mods, data.mods[0]] }),
+  );
+});
+test("the singular alias and VS Code search lead to the published listing", (t) => {
+  const { call } = setup(t);
+  assert.match(call(["--help"]).help, /^npx an-mod /);
+  const file = resolve("../docs/public/mods/index.json");
+  for (const alias of ["vscode", "VS Code", "Code OSS", "Visual Studio Code"]) {
+    const result = call([
+      "find",
+      "Route comments",
+      "--repo",
+      alias,
+      "--catalog",
+      file,
+    ]);
+    assert.deepEqual(
+      result.mods.map((m) => m.id),
+      ["code-server-route-comments"],
+    );
+    assert.equal(
+      result.mods[0].url,
+      "https://www.agent-native.com/apps/?tab=mods&mod=code-server-route-comments",
+    );
+  }
+});
+test("search matches the Store's aliases and normalized words in any order", (t) => {
+  const { call } = setup(t);
+  const catalog = ["--catalog", resolve("../docs/public/mods/index.json")];
+  for (const command of ["search", "find"]) {
+    const result = call([command, "comments", "VS_Code", "route", ...catalog]);
+    assert.deepEqual(
+      result.mods.map((m) => m.id),
+      ["code-server-route-comments"],
+    );
+    assert.equal(
+      call([command, "table-paste", "--repo", "excalidraw", ...catalog]).mods[0]
+        .id,
+      "excalidraw-paste-table",
+    );
+  }
+});
+
+test("schedules pin the worker and never invoke npx", () => {
+  const task = job("/bin/node", "/a b/worker.js", true);
+  assert.match(task.plist, /Weekday/);
+  assert.match(task.timer, /Mon /);
+  assert.match(task.service, /Type=oneshot/);
+  assert.ok(task.windows.includes("WEEKLY"));
+  assert.doesNotMatch(JSON.stringify(task), /npx/);
+});
+test("unsafe patch formats fail closed", () => {
+  for (const name of [
+    ".git/config",
+    "../bad",
+    ".agent-native/mods.lock.json",
+    ".github/workflows/run.yml",
+    ".env",
+  ])
+    assert.throws(() =>
+      paths(
+        "diff --git a/" +
+          name +
+          " b/" +
+          name +
+          "\n--- a/" +
+          name +
+          "\n+++ b/" +
+          name +
+          "\n@@ -1 +1 @@\n-a\n+b\n",
+      ),
+    );
+});
+test("publication dry run and immutable Git reference round trip", (t) => {
+  const { call, mod } = setup(t);
+  const folder = mod("feature"),
+    args = ["publish", folder, "--to", "example/fixture/mods/feature"];
+  const dry = call([...args, "--dry-run"]);
+  assert.equal(dry.files.length, 3);
+  const published = call(args);
+  assert.equal(dry.digest, published.digest);
+  const { root } = call(["install", "example/fixture"]);
+  const result = call(["add", published.ref], 0, root);
+  assert.equal(result.mods[0].source, published.ref);
+  writeFileSync(join(folder, "secret.txt"), "private");
+  call(args, 2);
+});
+
+test("a multi-add publishes nothing on conflict and refuses stale or checked-out results", (t) => {
+  const { home, call, mod } = setup(t);
+  const { root } = call(["install", "example/fixture"]);
+  const first = mod("alpha"),
+    second = mod("beta");
+  const op = call(["add", first, second], 4, root);
+  assert.equal(call(["list"], 0, root).published, false);
+  writeFileSync(join(op.candidate, "item.txt"), "alpha and beta\n");
+  call(["resolve", op.operation, "--verify"], 0, root);
+  const published = call(["add", first], 0, root);
+  call(["resolve", op.operation, "--commit"], 3, root);
+  git(
+    root,
+    "worktree",
+    "add",
+    "-q",
+    join(home, "checked-out"),
+    published.branch,
+  );
+  call(["rollback"], 3, root);
+  assert.equal(call(["status"], 0, root).commit, published.commit);
+});
+
+test("authoring captures the selected diff and excludes private state", (t) => {
+  const { call } = setup(t);
+  const { root } = call(["install", "example/fixture"]);
+  writeFileSync(join(root, "item.txt"), "updated\n");
+  const { patch } = call(["diff"], 0, root);
+  const { dir } = call(["init", "sample"], 0, root);
+  assert.equal(readFileSync(join(dir, "changes.patch"), "utf8"), patch);
+  const file = join(dir, "mod.json");
+  const manifest = JSON.parse(readFileSync(file, "utf8"));
+  Object.assign(manifest, {
+    summary: "Sample",
+    author: "Fixture",
+    description: "Sample edit",
+  });
+  manifest.metadata.intent = "Update item";
+  writeFileSync(file, JSON.stringify(manifest));
+  assert.equal(call(["validate", dir]).manifest.id, "sample");
+  writeFileSync(
+    join(dir, "changes.patch"),
+    patch.replace(/@@ .+ @@/, "@@ -1,100 +1,200 @@"),
+  );
+  call(["validate", dir], 2);
+});
+
+test("an explicit offline catalog finds aliases, rejects host-only listings and handles manual checks", (t) => {
+  const { call } = setup(t);
+  const args = ["--catalog", resolve("../docs/public/mods/index.json")];
+  assert.equal(
+    call(["info", "excalidraw-code", ...args]).mod.id,
+    "excalidraw-code-window",
+  );
+  assert.equal(
+    call(["find", "code window", "--repo", "excalidraw", ...args]).mods.length,
+    1,
+  );
+  const { root } = call(["install", "example/fixture"]);
+  call(["add", "mail-priority-inbox", ...args], 2, root);
+  assert.equal(call(["updates", "status"]).enabled, false);
+  assert.equal(
+    call(["update", "--check", ...args]).reports[0].upstream,
+    "unverified",
+  );
+  assert.equal(
+    call(["update", "--check", "--scheduled", ...args]).state,
+    "skipped",
+  );
+});
+
+test("GitHub URLs, shorthand and raw links resolve to a repository, ref and folder", () => {
+  const url = "https://github.com/o/r.git";
+  assert.deepEqual(
+    [
+      "https://github.com/o/r",
+      "https://github.com/o/r/",
+      "https://github.com/o/r.git",
+      "https://www.github.com/o/r?tab=readme#top",
+      "github:o/r",
+    ]
+      .map((input) => remoteLocation(input))
+      .map(({ repo, url, path, ref, tail }) => [repo, url, path, ref, tail]),
+    Array(5).fill(["o/r", url, "", undefined, undefined]),
+  );
+  const split = (input) => remoteLocation(input).tail;
+  assert.deepEqual(split("https://github.com/o/r/tree/main/a/b"), [
+    "main",
+    "a",
+    "b",
+  ]);
+  assert.deepEqual(split("https://github.com/o/r/blob/main/a/mod.json"), [
+    "main",
+    "a",
+  ]);
+  assert.deepEqual(split("https://github.com/o/r/blob/v1/a/changes.patch"), [
+    "v1",
+    "a",
+  ]);
+  assert.deepEqual(split("https://github.com/o/r/blob/main/mod.json"), [
+    "main",
+  ]);
+  assert.deepEqual(
+    split("https://raw.githubusercontent.com/o/r/main/a/mod.json"),
+    ["main", "a"],
+  );
+  assert.deepEqual(
+    split("https://raw.githubusercontent.com/o/r/refs/heads/dev/a/mod.json"),
+    ["dev", "a"],
+  );
+  assert.deepEqual(split("https://github.com/o/r/tree/feature%20x/a"), [
+    "feature x",
+    "a",
+  ]);
+  assert.deepEqual(split("https://github.com/o/r/tree/main/a/%2e%2e/b"), [
+    "main",
+    "b",
+  ]);
+  const shorthand = remoteLocation("github:o/r/mods/a@v2");
+  assert.deepEqual([shorthand.path, shorthand.ref], ["mods/a", "v2"]);
+  for (const bad of [
+    "https://example.com/o/r",
+    "http://github.com/o/r",
+    "https://token@github.com/o/r",
+    "https://github.com/o",
+    "https://github.com/o/r/issues/1",
+    "https://github.com/o/r/tree",
+    "https://github.com/o/r/tree/main/a%2Fb",
+    "github:o/r/../x",
+    "github:o/r/.git/x",
+    "github:o/r@../x",
+  ])
+    assert.throws(() => remoteLocation(bad), undefined, bad);
+});
+
+test("any GitHub URL form installs a published mod and rolls it back", (t) => {
+  const { call, mod, base, env } = setup(t);
+  const published = call([
+    "publish",
+    mod("feature"),
+    "--to",
+    "example/fixture/mods/feature",
+  ]);
+  const branch = published.branch.replace("refs/heads/", "");
+  const commit = published.ref.split("@")[1];
+  const root = "https://github.com/example/fixture";
+  const pkg = root + "/tree/" + branch + "/mods/feature";
+  assert.equal(published.url, root + "/tree/" + commit + "/mods/feature");
+  assert.equal(published.install, "npx an-mod add " + published.url);
+  const forms = [
+    pkg,
+    published.url,
+    root + "/tree/" + commit + "/mods/feature",
+    root + "/blob/" + branch + "/mods/feature/mod.json",
+    root + "/blob/" + commit + "/mods/feature/changes.patch",
+    "https://raw.githubusercontent.com/example/fixture/" +
+      branch +
+      "/mods/feature/mod.json",
+    "github:example/fixture/mods/feature@" + commit,
+  ];
+  for (const form of forms) {
+    const info = call(["info", form]).mod;
+    assert.equal(info.id, "feature");
+    assert.equal(info.source, "example/fixture/mods/feature@" + commit);
+    assert.equal(info.url, root + "/tree/" + commit + "/mods/feature");
+    assert.deepEqual(info.files, [{ file: "item.txt", added: 1, removed: 1 }]);
+  }
+  const { root: target } = call(["install", "example/fixture@" + base]);
+  const before = git(target, "status", "--short");
+  const plan = call(["add", pkg, "--plan"]);
+  assert.equal(plan.target, target);
+  assert.equal(plan.steps[0].source, "example/fixture/mods/feature@" + commit);
+  assert.equal(git(target, "status", "--short"), before);
+  const applied = call(["add", forms[3]], 0, target);
+  assert.equal(
+    applied.mods[0].source,
+    "example/fixture/mods/feature@" + commit,
+  );
+  assert.equal(git(target, "show", applied.branch + ":item.txt"), "feature");
+  call(["remove", "feature"], 0, target);
+  const text = spawnSync(
+    process.execPath,
+    [cli, "add", "github:example/fixture/mods/feature@" + commit],
+    { cwd: target, env, encoding: "utf8" },
+  );
+  assert.equal(text.status, 0, text.stderr);
+  assert.match(
+    text.stderr,
+    /Applying feature \(feature v1\) by Fixture\n  from https:\/\/github\.com\/example\/fixture\/tree\/\w+\/mods\/feature\n  1 file\(s\), \+1 -1: item\.txt/,
+  );
+  call(["rollback"], 0, target);
+  assert.equal(git(target, "show", applied.branch + ":item.txt"), "original");
+});
+
+test("GitHub URLs report missing mods, private or absent repositories and bad refs", (t) => {
+  const { home, call, mod } = setup(t);
+  const published = call([
+    "publish",
+    mod("feature"),
+    "--to",
+    "example/fixture/mods/feature",
+  ]);
+  const branch = published.branch.replace("refs/heads/", "");
+  const fail = (ref, pattern, code = 2) => {
+    const r = call(["info", ref], code);
+    assert.match(r.error, pattern, ref);
+  };
+  fail(
+    "https://github.com/example/missing",
+    /Cannot read github\.com\/example\/missing/,
+    1,
+  );
+  fail(
+    "https://github.com/example/fixture/tree/" + branch + "/mods/absent",
+    /Missing mod\.json in example\/fixture\/mods\/absent@/,
+  );
+  fail(
+    "https://github.com/example/fixture/tree/" + branch,
+    /Missing mod\.json in example\/fixture@/,
+  );
+  fail(
+    "https://github.com/example/fixture/tree/nope/mods/feature",
+    /No branch or tag named nope/,
+  );
+  fail(
+    "github:example/fixture/mods/feature@nope",
+    /No such branch, tag or commit/,
+    2,
+  );
+  fail(
+    "https://github.com/example/fixture/tree/main/.git/config",
+    /Unsafe path/,
+  );
+  fail("https://example.com/example/fixture", /Expected an https/);
+  const dir = join(home, "badmod-src");
+  mkdirSync(dir);
+  git(dir, "init", "-q", "-b", "main");
+  for (const [name, text] of [
+    ["mod.json", "{}"],
+    ["README.md", "x"],
+    ["changes.patch", "not a patch\n"],
+  ])
+    writeFileSync(join(dir, name), text);
+  git(dir, "add", ".");
+  git(
+    dir,
+    "-c",
+    "user.email=t@example.invalid",
+    "-c",
+    "user.name=T",
+    "commit",
+    "-qm",
+    "bad",
+  );
+  git(home, "clone", "-q", "--bare", dir, "badmod.git");
+  const r = call(["info", "https://github.com/example/badmod"], 2);
+  assert.match(
+    r.error,
+    /Invalid source package|Ordinary Git diff|Expected an ordinary Git diff/,
+  );
+});
+
+test("a repository root can hold the mod and a tree URL can name the root", (t) => {
+  const { home, call, mod, base } = setup(t);
+  const src = mod("rooted");
+  const dir = join(home, "rootmod");
+  mkdirSync(dir);
+  git(dir, "init", "-q", "-b", "main");
+  for (const name of ["mod.json", "README.md", "changes.patch"])
+    writeFileSync(join(dir, name), readFileSync(join(src, name)));
+  git(dir, "add", ".");
+  git(
+    dir,
+    "-c",
+    "user.email=t@example.invalid",
+    "-c",
+    "user.name=T",
+    "commit",
+    "-qm",
+    "mod",
+  );
+  git(home, "clone", "-q", "--bare", dir, "rootmod.git");
+  const commit = git(dir, "rev-parse", "HEAD");
+  for (const ref of [
+    "https://github.com/example/rootmod",
+    "https://github.com/example/rootmod/tree/main",
+    "https://github.com/example/rootmod/blob/main/mod.json",
+    "github:example/rootmod",
+  ]) {
+    const info = call(["info", ref]).mod;
+    assert.equal(info.source, "example/rootmod@" + commit);
+    assert.equal(info.url, "https://github.com/example/rootmod/tree/" + commit);
+  }
+  const { root } = call(["install", "example/fixture@" + base]);
+  const applied = call(["add", "https://github.com/example/rootmod"], 0, root);
+  assert.equal(git(root, "show", applied.branch + ":item.txt"), "rooted");
+});
+
+test("the inventory finds old custom installs and targets one live stack across CLI and Desktop name collisions", (t) => {
+  const { home, call, mod, env } = setup(t);
+  const dir = join(home, "custom");
+  const { root } = call(["install", "example/fixture", "--dir", dir]);
+  const target = ["--repo", "fixture"];
+  const applied = call(["add", mod("first"), ...target], 0, dir);
+  assert.equal(applied.root, root);
+  assert.equal(call(["list", ...target], 0, dir).commit, applied.commit);
+  const desktop = join(env.T3CODE_HOME, "userdata/launcher-packages/fixture");
+  mkdirSync(desktop, { recursive: true });
+  const meta = join(desktop, "installed.json");
+  writeFileSync(
+    meta,
+    JSON.stringify({ checkedAt: 123, sha256: "a".repeat(64), version: "1" }),
+  );
+  assert.deepEqual(
+    call(["list", "--apps"], 0, root).apps.map((a) => a.root),
+    [root, desktop],
+  );
+  assert.equal(call(["status", "--repo", "desktop:fixture"]).root, desktop);
+  call(["open", "fixture"], 3);
+  call(["add", mod("another")], 3);
+  call(["remove", "first", ...target], 3, dir);
+  assert.equal(
+    call(["status", ...target, "--dir", dir]).commit,
+    applied.commit,
+  );
+  assert.deepEqual(call(["remove", "first", ...target, "--dir", dir]).mods, []);
+  assert.equal(readdirSync(join(home, ".agent-native/mods/apps")).length, 1);
+  assert.deepEqual(readdirSync(desktop), ["installed.json"]);
+});
+
+test("add refuses ambiguous installs, mixed metadata and changed origins before opening a transaction", (t) => {
+  const { home, call, mod, repo } = setup(t);
+  const ref = mod("first");
+  const add = ["add", ref];
+  const dir = join(home, "custom");
+  const { root } = call(["install", "example/fixture", "--dir", dir]);
+  const other = call([
+    "install",
+    "example/fixture",
+    "--dir",
+    join(home, "second"),
+  ]);
+  call(add, 3, root);
+  assert.equal(call([...add, "--dir", dir, "--plan"]).target, root);
+  assert.equal(
+    call([...add, "--repo", other.root, "--plan"]).target,
+    other.root,
+  );
+  const second = mod("second-mod");
+  const file = join(second, "mod.json");
+  const manifest = JSON.parse(readFileSync(file));
+  writeFileSync(file, JSON.stringify({ ...manifest, app: "different" }));
+  call([...add, second, "--dir", dir], 2);
+  git(
+    root,
+    "remote",
+    "set-url",
+    "origin",
+    "https://github.com/another/fixture.git",
+  );
+  call([...add, "--dir", dir], 2, repo);
+  assert.equal(call(["status"], 0, root).published, false);
+  assert.equal(call(["status"], 0, other.root).published, false);
+});
+
+test("Desktop source and project discovery follows the saved edition without executing its commands", (t) => {
+  const { home, call, base, env } = setup(t);
+  env.T3CODE_HOME = join(home, "isolated");
+  const parent = join(env.T3CODE_HOME, "userdata/launcher-packages");
+  const dir = join(parent, "editor-source/excalidraw");
+  const root = join(dir, "workspace-abc123");
+  mkdirSync(root, { recursive: true });
+  git(root, "init", "-q");
+  const active = {
+    id: "workspace-abc123",
+    revision: base,
+    basePatchDigest: "a".repeat(64),
+  };
+  const saved = { id: "edition-def456", digest: "b".repeat(64) };
+  mkdirSync(join(dir, saved.id));
+  const id = "excalidraw:" + "c".repeat(64);
+  writeFileSync(
+    join(dir, saved.id, "adapted.json"),
+    JSON.stringify([{ id, patch: "private" }]),
+  );
+  const file = join(dir, "editions.json");
+  writeFileSync(
+    file,
+    JSON.stringify({ active, saved, reviewedUndo: ["removed"] }),
+  );
+  const project = join(parent, "projects/app-" + "1".repeat(24));
+  mkdirSync(join(project, "workspace"), { recursive: true });
+  const projectFile = join(project, "editions.json");
+  writeFileSync(projectFile, JSON.stringify({ updatedAt: 12 }));
+  assert.equal(call(["list"]).apps.length, 1);
+  const projectId = "v" + "2".repeat(24);
+  mkdirSync(join(project, projectId));
+  writeFileSync(
+    projectFile,
+    JSON.stringify({
+      updatedAt: 12,
+      displayName: "My project",
+      saved: { id: projectId, digest: "d".repeat(64) },
+    }),
+  );
+  mkdirSync(join(parent, "usage"));
+  const lastOpenedAt = new Date().toISOString();
+  writeFileSync(
+    join(parent, "usage/excalidraw.json"),
+    JSON.stringify({ lastOpenedAt }),
+  );
+  assert.equal(call(["list"]).apps.length, 2);
+  const target = ["--repo", "excalidraw"];
+  const state = call(["status", ...target]);
+  assert.equal(state.root, root);
+  assert.equal(state.lastOpenedAt, lastOpenedAt);
+  assert.deepEqual(state.mods, [{ id }]);
+  const catalog = ["--catalog", resolve("../docs/public/mods/index.json")];
+  const review = call(["add", "excalidraw-code", ...target, ...catalog]);
+  assert.deepEqual(call(["add", "excalidraw-code", ...catalog]), review);
+  assert.equal(review.state, "requires_desktop");
+  assert.equal(
+    review.url,
+    "agentnative-app://store/mod/excalidraw-code-window",
+  );
+  call(["add", "mail-priority-inbox", ...target, ...catalog], 2);
+  call(["open", "excalidraw"], 2);
+  call(["rollback", ...target], 2);
+  call(["remove", "first", "--repo", root], 2);
+  assert.equal(existsSync(join(root, ".git/agent-native")), false);
+  assert.equal(existsSync(join(home, ".agent-native/mods/apps")), false);
+  writeFileSync(
+    file,
+    JSON.stringify({ active: { ...active, id: "../outside" } }),
+  );
+  call(["status", ...target], 2);
+  assert.equal(call(["list", "--apps"]).warnings.length, 1);
+});
+
+test("only successful spawns including a copied shortcut mark use, and schedules ignore idle apps before loading the catalog", (t) => {
+  const { home, call, base, env } = setup(t, true);
+  const app = call(["install", "example/fixture"]);
+  const folder = join(home, ".agent-native/mods");
+  const file = join(folder, "apps", readdirSync(join(folder, "apps"))[0]);
+  const registry = () => JSON.parse(readFileSync(file, "utf8"));
+  const save = (value) => writeFileSync(file, JSON.stringify(value));
+  const catalog = join(home, "index.json");
+  const manual = ["update", "--check", "--catalog", catalog];
+  function scheduled() {
+    writeFileSync(
+      join(folder, "updates.json"),
+      JSON.stringify({ enabled: true, next: new Date(0).toISOString() }),
+    );
+    return call([...manual, "--scheduled"]).reports;
+  }
+  const original = registry();
+  for (const lastOpenedAt of [
+    undefined,
+    "invalid",
+    new Date(Date.now() - 31 * 86400000).toISOString(),
+    new Date(Date.now() + 86400000).toISOString(),
+  ]) {
+    save({ ...original, lastOpenedAt });
+    assert.deepEqual(scheduled(), []);
+  }
+  function pin(commit) {
+    writeFileSync(
+      catalog,
+      JSON.stringify({
+        schemaVersion: 1,
+        desktop: base,
+        apps: [
+          {
+            id: "fixture",
+            name: "Fixture",
+            repo: "example/fixture",
+            base: commit,
+          },
+        ],
+        mods: [],
+      }),
+    );
+  }
+  pin("b".repeat(40));
+  assert.equal(call(manual).reports[0].upstream, true);
+  save({ ...original, launch: ["npm", "run", "start", "--unsafe"] });
+  call(["open", "fixture"], 2);
+  assert.equal(registry().lastOpenedAt, undefined);
+  save(original);
+  const result = call(["open", "fixture", "--foreground"]);
+  assert.equal(readFileSync(join(home, "ran"), "utf8"), app.root);
+  assert.equal(registry().lastOpenedAt, result.lastOpenedAt);
+  assert.match(scheduled()[0].next, /Updates available/);
+  const status = () =>
+    call([
+      "status",
+      "--repo",
+      "fixture",
+      "--dir",
+      join(home, ".agent-native/apps"),
+    ]);
+  assert.match(status().next, /Updates available/);
+  const dirty = join(app.root, "dirty");
+  writeFileSync(dirty, "keep");
+  assert.equal(scheduled()[0].skipped, "dirty");
+  assert.equal(readFileSync(dirty, "utf8"), "keep");
+  assert.equal(status().next, undefined);
+  rmSync(dirty);
+  pin(base);
+  assert.equal(scheduled()[0].next, undefined);
+  assert.equal(git(app.root, "rev-parse", "HEAD"), base);
+  save(original);
+  const bundle = shortcut(app, "add", join(home, "Applications"));
+  execFileSync(join(bundle, "Contents/MacOS/launch"), [], { env });
+  assert.ok(Date.parse(registry().lastOpenedAt));
+});
+
+test("catalog drift follows Store receipts and the current published commit", (t) => {
+  const { home, base, mod, call, repo } = setup(t);
+  const parent = join(home, "custom apps");
+  const { root } = call(["install", "example/fixture", "--dir", parent]);
+  const folder = mod("color");
+  const objects = join(home, ".agent-native/mods/objects");
+  mkdirSync(objects, { recursive: true });
+  function cache(file) {
+    const data = readFileSync(join(folder, file));
+    const key = hash(data);
+    writeFileSync(join(objects, key), data);
+    return key;
+  }
+  const patch = cache("changes.patch");
+  const source = {
+    id: "color",
+    base,
+    version: 1,
+    manifest: cache("mod.json"),
+    patch,
+    identity: patch,
+  };
+  const catalog = join(home, "index.json");
+  const args = ["--catalog", catalog];
+  const inspect = () => call(["update", "--check", ...args]).reports[0];
+  function publish() {
+    writeFileSync(
+      catalog,
+      JSON.stringify({
+        schemaVersion: 1,
+        desktop: base,
+        apps: [
+          { id: "fixture", name: "Fixture", repo: "example/fixture", base },
+        ],
+        mods: [
+          {
+            app: "fixture",
+            id: "fixture-color",
+            title: "Color",
+            summary: "Change color",
+            source,
+          },
+        ],
+      }),
+    );
+  }
+  publish();
+  const add = ["add", "fixture-color", ...args];
+  git(
+    repo,
+    "remote",
+    "add",
+    "origin",
+    "https://github.com/example/unrelated.git",
+  );
+  assert.equal(call([...add, "--plan"], 0, repo).target, root);
+  call([...add, "--repo", repo], 2);
+  call([...add, "--dir", join(home, "missing")], 2, root);
+  assert.equal(existsSync(join(repo, ".git/agent-native")), false);
+  assert.equal(call(add, 0, repo).root, root);
+  assert.equal(existsSync(join(repo, ".git/agent-native")), false);
+  assert.equal(inspect().next, undefined);
+  source.patch = "f".repeat(64);
+  publish();
+  writeFileSync(
+    join(home, ".agent-native/mods/updates.json"),
+    JSON.stringify({ enabled: true }),
+  );
+  assert.match(inspect().next, /npx an-mod info color/);
+  call(["remove", "color"], 0, root);
+  assert.equal(call(["status"], 0, root).next, undefined);
+  call(["add", folder], 0, root);
+  assert.deepEqual(inspect().mods, []);
+});

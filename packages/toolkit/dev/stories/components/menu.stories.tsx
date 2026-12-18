@@ -13,6 +13,7 @@ import {
   IconTrash,
 } from "@tabler/icons-react";
 import * as React from "react";
+import { expect, waitFor, within } from "storybook/test";
 
 import { Button } from "../../../src/ui/base-ui/button.js";
 import {
@@ -21,6 +22,7 @@ import {
   MenuPopup,
   MenuGroup,
   MenuItem,
+  MenuLinkItem,
   MenuGroupLabel,
   MenuRadioGroup,
   MenuRadioItem,
@@ -31,7 +33,19 @@ import {
   MenuSubmenuTrigger,
   MenuTrigger,
 } from "../../../src/ui/base-ui/menu.js";
+import {
+  Select,
+  SelectGroup,
+  SelectGroupLabel,
+  SelectItem,
+  SelectPopup,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "../../../src/ui/base-ui/select.js";
+import { ThemeProvider } from "../../../src/ui/base-ui/theme-provider.js";
 import { propControls } from "../prop-controls.js";
+import guide from "./menu.docs.md?raw";
 
 type MenuProps = MenuPopupOwnProps;
 
@@ -175,7 +189,10 @@ function HighlightSample(props: MenuProps) {
 const meta = {
   title: "Components/Menu",
   component: Menu,
-  parameters: { layout: "fullscreen" },
+  parameters: {
+    docs: { description: { component: guide } },
+    layout: "fullscreen",
+  },
   args: controls.args,
   argTypes: controls.argTypes,
 } satisfies Omit<Meta<MenuProps>, "component"> & {
@@ -198,12 +215,12 @@ export const Playground: Story = {
 /** The highlighted row in each variant and color, then in high contrast. */
 export const Variants: Story = {
   render: () => (
-    <div className="flex flex-col gap-6 p-8">
+    <div className="grid gap-6 p-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr))]">
       {[false, true].map((highContrast) =>
         menuPopupProps.variant.values.map((variant) => (
           <div
             key={`${variant}-${String(highContrast)}`}
-            className="flex flex-wrap items-start gap-4"
+            className="flex flex-wrap items-start gap-2"
           >
             {COLORS.map((color) => (
               <HighlightSample
@@ -213,7 +230,7 @@ export const Variants: Story = {
                 highContrast={highContrast}
               />
             ))}
-            <span className="text-xs text-fg-muted">
+            <span className="order-first w-full text-xs text-fg-muted">
               {variant}
               {highContrast ? ", high contrast" : ""}
             </span>
@@ -231,6 +248,142 @@ export const States: Story = {
       <MenuSample pinned />
     </div>
   ),
+};
+
+const COMPACT_ROWS = ["Move", "Hand tool", "Scale"];
+
+function CompactSelect() {
+  const [container, setContainer] = React.useState<HTMLDivElement | null>(null);
+  return (
+    <div className="flex w-48 flex-col gap-1">
+      <span className="text-xs text-fg-muted">Select, size sm</span>
+      <Select
+        aria-label="Tool"
+        size="sm"
+        defaultValue="Move"
+        open
+        onOpenChange={() => {}}
+        modal={false}
+      >
+        <SelectTrigger>
+          <SelectValue />
+        </SelectTrigger>
+        {container ? (
+          <SelectPopup container={container} finalFocus={false}>
+            <SelectGroup>
+              <SelectGroupLabel>Tools</SelectGroupLabel>
+              {COMPACT_ROWS.map((row) => (
+                <SelectItem key={row} value={row}>
+                  {row}
+                </SelectItem>
+              ))}
+            </SelectGroup>
+            <SelectSeparator />
+            <SelectItem value="Other" disabled>
+              Other
+            </SelectItem>
+          </SelectPopup>
+        ) : null}
+      </Select>
+      <div ref={setContainer} className="h-44" />
+    </div>
+  );
+}
+
+function CompactMenu() {
+  const [container, setContainer] = React.useState<HTMLDivElement | null>(null);
+  return (
+    <div className="flex w-48 flex-col gap-1">
+      <span className="text-xs text-fg-muted">Menu, size sm</span>
+      <Menu open modal={false} onOpenChange={() => {}}>
+        <MenuTrigger render={trigger}>Tool</MenuTrigger>
+        {container ? (
+          <MenuPopup size="sm" container={container} finalFocus={false}>
+            <MenuGroupLabel>Tools</MenuGroupLabel>
+            {COMPACT_ROWS.map((row) => (
+              <MenuItem key={row}>{row}</MenuItem>
+            ))}
+            <MenuSeparator />
+            <MenuItem disabled>Other</MenuItem>
+          </MenuPopup>
+        ) : null}
+      </Menu>
+      <div ref={setContainer} className="h-44" />
+    </div>
+  );
+}
+
+/** A compact menu and a compact select share one list definition: same row height, padding, type and separators. */
+export const Compact: Story = {
+  render: () => (
+    <div className="flex gap-8 p-8">
+      <CompactSelect />
+      <CompactMenu />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    await waitFor(async () => {
+      const rows = canvasElement.ownerDocument.querySelectorAll(
+        ".menu-popup[data-size='sm'] .menu-item, .select-popup[data-size='sm'] .select-item",
+      );
+      await expect(rows.length).toBeGreaterThan(5);
+      for (const row of rows)
+        await expect(row.getBoundingClientRect().height).toBe(24);
+    });
+  },
+};
+
+/** A compact menu taller than its space scrolls, and fades the clipped edge. */
+export const Overflow: Story = {
+  render: () => (
+    <div className="flex h-72 items-start p-8">
+      <Menu open modal={false} onOpenChange={() => {}}>
+        <MenuTrigger render={trigger}>Blend mode</MenuTrigger>
+        <MenuPopup
+          size="sm"
+          finalFocus={false}
+          style={
+            { "--menu-compact-max-height": "12rem" } as React.CSSProperties
+          }
+        >
+          {[
+            "Normal",
+            "Darken",
+            "Multiply",
+            "Color burn",
+            "Lighten",
+            "Screen",
+            "Color dodge",
+            "Overlay",
+            "Soft light",
+            "Hard light",
+            "Difference",
+            "Exclusion",
+            "Hue",
+            "Saturation",
+            "Color",
+            "Luminosity",
+          ].map((mode) => (
+            <MenuItem key={mode}>{mode}</MenuItem>
+          ))}
+        </MenuPopup>
+      </Menu>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    await waitFor(async () => {
+      const popup = canvasElement.ownerDocument.querySelector(
+        ".menu-popup[data-size='sm']",
+      );
+      await expect(popup?.hasAttribute("data-overflow-end")).toBe(true);
+      await expect(popup?.hasAttribute("data-overflow-start")).toBe(false);
+    });
+    canvasElement.ownerDocument
+      .querySelector<HTMLElement>(
+        ".menu-popup[data-size='sm'] [role='menuitem']",
+      )
+      ?.focus();
+  },
 };
 
 /** Icons on some rows: the menu reserves the column for the rest. */
@@ -258,4 +411,117 @@ export const Interactive: Story = {
       <MenuSample pinned={false} {...args} />
     </div>
   ),
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const trigger = canvas.getByRole("button", { name: "Open menu" });
+    const page = within(canvasElement.ownerDocument.body);
+    trigger.focus();
+    await userEvent.keyboard("{ArrowDown}");
+    const first = await page.findByRole("menuitem", { name: "Rename" });
+    await waitFor(() => expect(first).toHaveFocus());
+    await userEvent.keyboard("{End}");
+    await waitFor(() =>
+      expect(
+        page.getByRole("menuitem", { name: "Move to trash" }),
+      ).toHaveFocus(),
+    );
+    await userEvent.keyboard("{ArrowUp}");
+    const submenu = page.getByRole("menuitem", { name: "Export" });
+    await waitFor(() => expect(submenu).toHaveFocus());
+    const rtl = getComputedStyle(trigger).direction === "rtl";
+    await expect(getComputedStyle(submenu).direction).toBe(rtl ? "rtl" : "ltr");
+    await userEvent.keyboard(rtl ? "{ArrowLeft}" : "{ArrowRight}");
+    const pdf = await page.findByRole("menuitem", { name: "PDF" });
+    await waitFor(() => expect(pdf).toHaveFocus());
+    await expect(getComputedStyle(pdf).direction).toBe(rtl ? "rtl" : "ltr");
+    await userEvent.keyboard(rtl ? "{ArrowRight}" : "{ArrowLeft}");
+    await waitFor(() => expect(submenu).toHaveFocus());
+    await waitFor(() => expect(pdf).not.toBeInTheDocument());
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(trigger).toHaveFocus());
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() => expect(page.getByRole("menu")).toBeVisible());
+  },
+};
+
+export const RightToLeft: Story = {
+  render: (args) => (
+    <ThemeProvider dir="rtl" className="p-8">
+      <MenuSample pinned={false} {...args} />
+    </ThemeProvider>
+  ),
+  play: Interactive.play,
+};
+
+export const TabFromSubmenu: Story = {
+  render: () => (
+    <div className="flex gap-2 p-8">
+      <MenuSample pinned={false} />
+      <Button>Save document</Button>
+    </div>
+  ),
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const trigger = canvas.getByRole("button", { name: "Open menu" });
+    trigger.focus();
+    await userEvent.keyboard("{ArrowDown}");
+    const submenu = await page.findByRole("menuitem", { name: "Export" });
+    submenu.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    const pdf = await page.findByRole("menuitem", { name: "PDF" });
+    await waitFor(() => expect(pdf).toHaveFocus());
+    await userEvent.tab();
+    await waitFor(() =>
+      expect(
+        canvas.getByRole("button", { name: "Save document" }),
+      ).toHaveFocus(),
+    );
+    await waitFor(() => expect(page.queryByRole("menu")).toBeNull());
+    await userEvent.click(trigger);
+    await waitFor(() =>
+      expect(page.getByRole("menuitem", { name: "Export" })).toBeVisible(),
+    );
+  },
+};
+
+export const Links: Story = {
+  render: (args) => (
+    <Menu>
+      <MenuTrigger render={trigger}>Component guides</MenuTrigger>
+      <MenuPopup {...args}>
+        <MenuLinkItem
+          href="./?path=/docs/components-button--docs"
+          target="_top"
+          closeOnClick
+        >
+          Button
+        </MenuLinkItem>
+        <MenuLinkItem
+          href="./?path=/docs/components-dialog--docs"
+          target="_top"
+          closeOnClick
+        >
+          Dialog
+        </MenuLinkItem>
+      </MenuPopup>
+    </Menu>
+  ),
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const trigger = canvas.getByRole("button", { name: "Component guides" });
+    trigger.focus();
+    await userEvent.keyboard("{ArrowDown}");
+    const button = await page.findByRole("menuitem", { name: "Button" });
+    await waitFor(() => expect(button).toHaveFocus());
+    await userEvent.keyboard("{ArrowDown}");
+    const dialog = page.getByRole("menuitem", { name: "Dialog" });
+    await waitFor(() => expect(dialog).toHaveFocus());
+    await expect(dialog).toHaveAttribute(
+      "href",
+      "./?path=/docs/components-dialog--docs",
+    );
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(trigger).toHaveFocus());
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() => expect(page.getByRole("menu")).toBeVisible());
+  },
 };

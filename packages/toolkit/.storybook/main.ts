@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import type { StorybookConfig } from "@storybook/react-vite";
 import tailwindcss from "@tailwindcss/vite";
+import remarkGfm from "remark-gfm";
 import type { Manifests } from "storybook/internal/types";
 import { mergeConfig } from "vite";
 
@@ -14,9 +15,19 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const config: StorybookConfig & {
   experimental_manifests?: (manifests: Manifests) => Manifests;
 } = {
-  stories: ["../dev/stories/**/*.mdx", "../dev/stories/**/*.stories.tsx"],
+  staticDirs: [{ from: "../../design-system-react/dist", to: "/" }],
+  stories: [
+    "../dev/stories/**/*.mdx",
+    "../dev/stories/**/*.stories.tsx",
+    "../../../templates/design/storybook/*.stories.tsx",
+  ],
   addons: [
-    "@storybook/addon-docs",
+    {
+      name: "@storybook/addon-docs",
+      options: {
+        mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } },
+      },
+    },
     "@storybook/addon-a11y",
     "@storybook/addon-mcp",
     "@storybook/addon-vitest",
@@ -32,6 +43,7 @@ const config: StorybookConfig & {
         path.resolve(here, "../src/app/shared"),
       ],
       "@agent-native/toolkit",
+      path.resolve(here, ".."),
     ),
   typescript: {
     reactDocgen: "react-docgen-typescript",
@@ -46,6 +58,14 @@ const config: StorybookConfig & {
       plugins: [tailwindcss(), migrationStatus(path.resolve(here, "../../.."))],
       resolve: {
         alias: [
+          {
+            find: "@",
+            replacement: path.resolve(here, "../../../templates/design/app"),
+          },
+          {
+            find: "@shared",
+            replacement: path.resolve(here, "../../../templates/design/shared"),
+          },
           {
             find: /^@agent-native\/design-system$/,
             replacement: path.resolve(here, "../../design-system/src/index.ts"),

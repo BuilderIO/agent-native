@@ -68,7 +68,6 @@ import {
   type FormEvent,
   type ReactNode,
 } from "react";
-import { toast } from "sonner";
 
 import { McpIntegrationDialog } from "../resources/McpIntegrationDialog.js";
 import { McpIntegrationLogo } from "../resources/McpIntegrationLogo.js";
@@ -83,6 +82,7 @@ import {
 } from "../settings/shell/context.js";
 import type { SettingsPageContext } from "../settings/shell/registry.js";
 import { submitToAgent } from "../shared/index.js";
+import { toast } from "../shared/toast.js";
 import { connectedServerIntegrationId } from "./connected-server-id.js";
 import {
   BrandMark,

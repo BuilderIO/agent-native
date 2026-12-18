@@ -285,6 +285,8 @@ const APP_PROVIDED_DEPLOY_CREDENTIAL_KEYS = new Set([
   // signed-in member's connect flow has to read it from the environment.
   "ZOOM_CLIENT_ID",
   "ZOOM_CLIENT_SECRET",
+  "GITHUB_INTEGRATION_CLIENT_ID",
+  "GITHUB_INTEGRATION_CLIENT_SECRET",
   "SLACK_BOT_TOKEN",
   // Signs events from the deployed Slack app, not the integration owner's identity.
   "SLACK_SIGNING_SECRET",
@@ -324,7 +326,7 @@ export function hasDeploymentMessagingBotCredentials(
 ): boolean {
   if (isHostedWorkspaceRuntime()) return false;
   for (const [key, keyPlatform] of MESSAGING_BOT_DEPLOY_CREDENTIAL_PLATFORMS) {
-    if (keyPlatform === platform && process.env[key]) return true;
+    if (keyPlatform === platform && readDeployCredentialEnv(key)) return true;
   }
   return false;
 }
@@ -340,19 +342,32 @@ function isMessagingBotReplyDelivery(key: string | undefined): boolean {
   );
 }
 
-async function isMessagingBotIntegrationOwnerRequest(
+async function canUseMessagingBotForOwnerOrSetup(
   key: string,
   email: string,
 ): Promise<boolean> {
   const platform = messagingBotPlatformForKey(key);
-  if (!platform || isHostedWorkspaceRuntime()) return false;
-  if (getRequestContext()?.agentRunAnonymous === true) return false;
+  if (!platform || isHostedWorkspaceRuntime() || !readDeployCredentialEnv(key))
+    return false;
+  const context = getRequestContext();
+  if (
+    context?.agentRunAnonymous ||
+    context?.integration?.principalType === "service"
+  )
+    return false;
   const { getIntegrationConfig } =
     await import("../integrations/config-store.js");
   const config = await getIntegrationConfig(platform);
-  const ownerOrgId: unknown = config?.configData.ownerOrgId;
-  if (typeof ownerOrgId === "string") return getRequestOrgId() === ownerOrgId;
-  return email.trim().toLowerCase() === config?.owner?.trim().toLowerCase();
+  const owner = config?.owner?.trim();
+  if (!owner) return context?.integrationSetupPlatform === platform;
+  const ownerOrgId = config?.configData.ownerOrgId;
+  if (ownerOrgId == null)
+    return email.trim().toLowerCase() === owner.toLowerCase();
+  if (typeof ownerOrgId !== "string" || getRequestOrgId() !== ownerOrgId)
+    return false;
+  // An installation can supply an org for an unlinked service principal.
+  const { isOrgMember } = await import("../org/membership.js");
+  return isOrgMember(ownerOrgId, email);
 }
 
 /**
@@ -1012,7 +1027,8 @@ async function resolveScopedBuilderCredentials(
   let scopeAttempted = "user";
   let orgLookupCause: unknown;
   try {
-    const { readAppSecrets } = await import("../secrets/storage.js");
+    const { prefetchAppSecrets, readAppSecrets } =
+      await import("../secrets/storage.js");
     const traceScope = async (
       creds: BuilderResolvedCredentials,
       scopeId: string,
@@ -1109,6 +1125,19 @@ async function resolveScopedBuilderCredentials(
     if (orgLookupCause !== undefined) {
       return { creds: null, lookupFailed: true, cause: orgLookupCause };
     }
+    await prefetchAppSecrets({
+      keys: BUILDER_CREDENTIAL_KEYS,
+      scopes: [
+        { scope: "user", scopeId: email },
+        ...(orgId
+          ? [
+              { scope: "org" as const, scopeId: orgId },
+              { scope: "workspace" as const, scopeId: orgId },
+            ]
+          : []),
+        { scope: "workspace", scopeId: `solo:${email}` },
+      ],
+    }).catch(() => undefined);
     let personal: BuilderResolvedCredentials | null = null;
     let personalReadError: AppSecretDecryptionError | undefined;
     try {
@@ -1202,8 +1231,9 @@ export async function resolveHasBuilderPrivateKey(): Promise<boolean> {
 }
 
 export async function resolveHasCompleteBuilderConnection(): Promise<boolean> {
-  const creds = await resolveBuilderCredentials();
-  return !!(creds.privateKey && creds.publicKey);
+  const { hasUsableBuilderConnection } =
+    await import("../agent/engine/registry.js");
+  return hasUsableBuilderConnection();
 }
 
 /**
@@ -2432,22 +2462,22 @@ export async function getBuilderKeyConnections(
 // ---------------------------------------------------------------------------
 
 /**
- * Warm this request's secret memo for many keys with one read per scope.
+ * Warm this request's secret memo for many keys with one statement.
  *
  * `resolveSecret` walks four scopes per key, so a status endpoint asking about
- * a dozen keys costs ~50 round trips against a remote database. Reading each
- * scope once for the whole key set collapses that to four, and the subsequent
- * `resolveSecret` calls answer from the per-request memo — same precedence,
- * same identity scoping, no new cache to invalidate.
+ * a dozen keys costs ~50 round trips against a remote database. Reading every
+ * scope for the whole key set at once collapses that to one, and the
+ * subsequent `resolveSecret` calls answer from the per-request memo — same
+ * precedence, same identity scoping, no new cache to invalidate.
  *
- * Best-effort on purpose: `readAppSecrets` only memoizes keys a statement
- * actually covered, so a failure here leaves each key's own lookup to run and
- * report the failure. It must never turn an unreadable store into "not set".
+ * Best-effort on purpose: a failed statement memoizes nothing, so each key's
+ * own lookup runs and reports the failure. It must never turn an unreadable
+ * store into "not set".
  */
 export async function prefetchSecrets(keys: readonly string[]): Promise<void> {
   const email = getRequestUserEmail();
   if (!email || keys.length === 0) return;
-  const { readAppSecrets } = await import("../secrets/storage.js");
+  const { prefetchAppSecrets } = await import("../secrets/storage.js");
   const syntheticTraffic = getRequestContext()?.isSyntheticTraffic === true;
   const orgId = syntheticTraffic
     ? undefined
@@ -2465,9 +2495,7 @@ export async function prefetchSecrets(keys: readonly string[]): Promise<void> {
   if (!syntheticTraffic) {
     scopes.push({ scope: "workspace", scopeId: `solo:${email}` });
   }
-  await Promise.all(
-    scopes.map((s) => readAppSecrets({ keys, ...s }).catch(() => undefined)),
-  );
+  await prefetchAppSecrets({ keys, scopes }).catch(() => undefined);
 }
 
 /**
@@ -2538,6 +2566,7 @@ export async function resolveSecretPairs(
 
   const email = getRequestUserEmail();
   if (!email) return readEnvironmentPairs();
+  await prefetchSecrets(keyPairs.flat());
 
   let lookupFailed = false;
   let cause: unknown;
@@ -2733,6 +2762,7 @@ export async function resolveSecretDetailed(
   let lookupFailed = false;
   let cause: unknown;
   if (email) {
+    await prefetchSecrets([key]);
     try {
       const { readAppSecret } = await import("../secrets/storage.js");
       // A restricted member's own provider keys stay stored but unused: skip
@@ -2912,9 +2942,9 @@ export async function resolveSecretDetailed(
     let envAllowed = isBuilderCredentialKey(key)
       ? canUseBuilderDeployCredentialFallbackForRequest()
       : canUseDeployCredentialFallbackForRequest(key);
-    if (!envAllowed && process.env[key]) {
+    if (!envAllowed && MESSAGING_BOT_DEPLOY_CREDENTIAL_PLATFORMS.has(key)) {
       try {
-        envAllowed = await isMessagingBotIntegrationOwnerRequest(key, email);
+        envAllowed = await canUseMessagingBotForOwnerOrSetup(key, email);
       } catch (err) {
         return { value: null, lookupFailed: true, cause: err };
       }
@@ -2968,13 +2998,6 @@ export function getBuilderProxyOrigin(): string {
     process.env.AIR_HOST ||
     process.env.BUILDER_API_HOST ||
     "https://api.builder.io"
-  );
-}
-
-export function getBuilderGatewayBaseUrl(): string {
-  return (
-    process.env.BUILDER_GATEWAY_BASE_URL ||
-    "https://api.builder.io/agent-native/gateway/v1"
   );
 }
 

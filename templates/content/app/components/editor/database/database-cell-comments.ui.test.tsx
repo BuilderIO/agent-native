@@ -2,15 +2,28 @@
 
 import type { ContentDatabaseItem, DocumentProperty } from "@shared/api";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, type ReactNode } from "react";
+import { act, type ReactNode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-import { richEditor, setRichEditorValue } from "../comment-composer-test-utils";
-import { DatabaseCellComments } from "./database-cell-comments";
+import {
+  richEditor,
+  richEditorValue,
+  setRichEditorValue,
+} from "../comment-composer-test-utils";
+import {
+  DatabaseCellComments,
+  DatabaseCellCommentsContainerContext,
+} from "./database-cell-comments";
 import { DatabaseItemCommentsContext } from "./database-item-comments";
 
 vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => ({
@@ -98,6 +111,7 @@ let listFails: boolean;
 // When set, a resolve fails once `failResolve` is called.
 let resolveFails: boolean;
 let failResolve: () => void;
+let addCommentAnswer: number | Promise<number>;
 const openComments = vi.fn();
 const json = (body: unknown) =>
   new Response(JSON.stringify(body), {
@@ -114,6 +128,13 @@ const fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       : json({ comments: stored });
   }
   if (url.includes("add-comment")) {
+    const answer = await addCommentAnswer;
+    if (answer !== 200) {
+      return new Response(JSON.stringify({ error: "Refused" }), {
+        status: answer,
+        headers: { "content-type": "application/json" },
+      });
+    }
     stored = [
       ...stored,
       { ...comment("posted", "status"), content: body.content },
@@ -144,6 +165,7 @@ beforeEach(() => {
   stored = [];
   listFails = false;
   resolveFails = false;
+  addCommentAnswer = 200;
   vi.mocked(toast.error).mockClear();
   client = new QueryClient({
     defaultOptions: { mutations: { retry: false }, queries: { retry: false } },
@@ -202,6 +224,21 @@ const startButton = () =>
   container.querySelector<HTMLButtonElement>(
     "[data-database-cell-comment-start]",
   )!;
+
+function FullScreen({ children }: { children: ReactNode }) {
+  const [element, setElement] = useState<HTMLDivElement | null>(null);
+  return (
+    <Dialog open>
+      <DialogContent ref={setElement} closeLabel="Close">
+        <DialogTitle>Tasks</DialogTitle>
+        <DialogDescription>Tasks</DialogDescription>
+        <DatabaseCellCommentsContainerContext.Provider value={element}>
+          {children}
+        </DatabaseCellCommentsContainerContext.Provider>
+      </DialogContent>
+    </Dialog>
+  );
+}
 
 function stubHover(canHover: boolean) {
   vi.stubGlobal(
@@ -522,6 +559,197 @@ describe("Comments on a Collection table cell", () => {
     await settle();
     expect(card()).toBeNull();
     expect(client.getQueryState(rows)?.isInvalidated).toBe(true);
+  });
+
+  it("leaves the rest of the page clickable while a card is open", async () => {
+    stored = [comment("t-status", "status")];
+    await render(
+      cell(
+        row(
+          { canComment: true, canEdit: true },
+          {
+            open: 1,
+            properties: { status: { open: 1, latestThreadId: "t-status" } },
+          },
+        ),
+      ),
+    );
+    await act(async () =>
+      container
+        .querySelector<HTMLButtonElement>("[data-database-cell-comments]")
+        ?.click(),
+    );
+    await settle();
+    expect(card()?.getAttribute("data-database-cell-comment-card")).toBe(
+      "read",
+    );
+    expect(document.body.style.pointerEvents).not.toBe("none");
+  });
+
+  it("starts a comment from a cell in a full-screen view, whose dialog keeps focus inside it", async () => {
+    stored = [comment("t-status", "status")];
+    await render(
+      <FullScreen>
+        {cell(
+          row(
+            { canComment: true, canEdit: true },
+            {
+              open: 1,
+              properties: { status: { open: 1, latestThreadId: "t-status" } },
+            },
+          ),
+        )}
+      </FullScreen>,
+    );
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]');
+    const start = dialog?.querySelector<HTMLButtonElement>(
+      "[data-database-cell-comment-start]",
+    );
+    const composer = () => richEditor(card() ?? undefined);
+    expect(start).toBeTruthy();
+    start?.focus();
+    await act(async () => start?.click());
+    await settle();
+    expect(card()?.getAttribute("data-database-cell-comment-card")).toBe(
+      "start",
+    );
+    expect(dialog?.contains(card())).toBe(true);
+    expect(document.activeElement).toBe(composer());
+
+    await act(async () => start?.click());
+    await settle();
+    expect(card()).toBeNull();
+
+    const marker = dialog?.querySelector<HTMLButtonElement>(
+      "[data-database-cell-comments]",
+    );
+    marker?.focus();
+    await act(async () => marker?.click());
+    await settle();
+    expect(card()?.getAttribute("data-database-cell-comment-card")).toBe(
+      "read",
+    );
+    start?.focus();
+    await act(async () => start?.click());
+    await settle();
+    expect(card()?.getAttribute("data-database-cell-comment-card")).toBe(
+      "start",
+    );
+    expect(document.activeElement).toBe(composer());
+  });
+
+  it("keeps focus in the card when a comment posted in a full-screen view becomes its thread", async () => {
+    await render(
+      <FullScreen>{cell(row({ canComment: true, canEdit: true }))}</FullScreen>,
+    );
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]');
+    const start = dialog?.querySelector<HTMLButtonElement>(
+      "[data-database-cell-comment-start]",
+    );
+    start?.focus();
+    await act(async () => start?.click());
+    await settle();
+    const composer = richEditor(card() ?? undefined);
+    expect(document.activeElement).toBe(composer);
+    if (composer) await setRichEditorValue(composer, "Should this be Done?");
+    const send = button(card() ?? document, "comments.submit");
+    expect(send).toBeTruthy();
+    await act(async () => send?.click());
+    await settle();
+    await settle();
+    expect(card()?.querySelector('[data-thread-card="posted"]')).not.toBeNull();
+    expect(composer?.isConnected).toBe(false);
+    expect(card()?.contains(document.activeElement)).toBe(true);
+  });
+
+  function holdAddComment() {
+    const answers: ((status: number) => void)[] = [];
+    addCommentAnswer = new Promise<number>((resolve) => answers.push(resolve));
+    return (status: number) =>
+      act(async () => answers.forEach((answer) => answer(status)));
+  }
+
+  async function draftInFullScreen() {
+    await render(
+      <FullScreen>{cell(row({ canComment: true, canEdit: true }))}</FullScreen>,
+    );
+    const start = document.querySelector<HTMLButtonElement>(
+      '[role="dialog"] [data-database-cell-comment-start]',
+    );
+    start?.focus();
+    await act(async () => start?.click());
+    await settle();
+    const composer = richEditor(card() ?? undefined);
+    expect(document.activeElement).toBe(composer);
+    if (composer) await setRichEditorValue(composer, "Should this be Done?");
+    return composer;
+  }
+
+  async function sendWith(way: "Enter" | "Send", composer: HTMLElement | null) {
+    if (way === "Enter") {
+      await act(async () => {
+        composer?.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key: "Enter",
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+      });
+      return;
+    }
+    const send = button(card() ?? document, "comments.submit");
+    send?.focus();
+    await act(async () => send?.click());
+  }
+
+  it.each(["Enter", "Send"] as const)(
+    "keeps focus in a full-screen card while a comment sent with %s waits for the server",
+    async (way) => {
+      const answer = holdAddComment();
+      const composer = await draftInFullScreen();
+      await sendWith(way, composer);
+      await settle();
+      expect(calls("add-comment")).toHaveLength(1);
+      expect(document.activeElement).toBe(card());
+
+      await answer(200);
+      await settle();
+      await settle();
+      expect(
+        card()?.querySelector('[data-thread-card="posted"]'),
+      ).not.toBeNull();
+      expect(document.activeElement).toBe(card());
+    },
+  );
+
+  it.each(["Enter", "Send"] as const)(
+    "puts focus back in a full-screen card's composer when a comment sent with %s is refused",
+    async (way) => {
+      const answer = holdAddComment();
+      const composer = await draftInFullScreen();
+      await sendWith(way, composer);
+      await settle();
+      expect(document.activeElement).toBe(card());
+
+      await answer(400);
+      await settle();
+      expect(toast.error).toHaveBeenCalled();
+      expect(composer?.isConnected).toBe(true);
+      expect(document.activeElement).toBe(composer);
+      expect(composer && richEditorValue(composer)).toBe(
+        "Should this be Done?",
+      );
+    },
+  );
+
+  it("names the card for assistive technology", async () => {
+    await render(cell(row({ canComment: true, canEdit: true })));
+    await act(async () => startButton().click());
+    await settle();
+    expect(card()?.getAttribute("role")).toBe("dialog");
+    expect(card()?.getAttribute("aria-label")).toBe("comments.commentTitle");
+    expect(card()?.getAttribute("tabindex")).toBe("-1");
   });
 
   it("offers no way to start a comment to someone who can only view", async () => {

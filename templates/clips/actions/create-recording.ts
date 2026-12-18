@@ -13,6 +13,7 @@ import { eq } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import { withReservedHostedClipAllowance } from "../server/lib/hosted-clip-allowance.js";
+import { inheritedMotionCaptureMetadataJson } from "../server/lib/original-capture-metadata.js";
 import { trackRecordingCreated } from "../server/lib/recording-created.js";
 import {
   builderGatewayFailure,
@@ -143,6 +144,7 @@ export default defineAction({
   description:
     "Create a new recording row in 'uploading' status and return its id plus the chunk upload URL template. The frontend POSTs chunks to /api/uploads/:id/chunk?index=N&total=T&isFinal=0|1, then finalizes on the last chunk. Recorders can pass app/window title context for an immediate fallback title.",
   schema: createRecordingSchema,
+  mcpTool: "search",
   run: async (args, actionContext) => {
     const id = args.id || nanoid();
     const now = new Date().toISOString();
@@ -201,6 +203,14 @@ export default defineAction({
 
       await snapshotUploadRecoveryPolicy(ownerEmail, organizationId, id);
 
+      const inheritedCaptureMetadataJson = args.captureMetadata
+        ? null
+        : await inheritedMotionCaptureMetadataJson({
+            recordingSource: args.recordingSource,
+            originalRecordingId: args.recordingAttemptId,
+            ownerEmail,
+          });
+
       return {
         uploaded: null,
         db,
@@ -209,6 +219,7 @@ export default defineAction({
         visibility,
         spaceIds,
         recordingPlatform,
+        inheritedCaptureMetadataJson,
       };
     })().catch((error: unknown) => {
       if (isActionContractError(error)) throw error;
@@ -249,6 +260,7 @@ export default defineAction({
       visibility,
       spaceIds,
       recordingPlatform,
+      inheritedCaptureMetadataJson,
     } = prepared;
 
     const storage = await resolveClipsVideoStorage({
@@ -363,6 +375,9 @@ export default defineAction({
         visibility,
         width: args.width ?? 0,
         height: args.height ?? 0,
+        captureMetadataJson: args.captureMetadata
+          ? JSON.stringify(args.captureMetadata)
+          : inheritedCaptureMetadataJson,
         ownerEmail,
         storageMode,
         createdAt: now,
@@ -719,6 +734,7 @@ export default defineAction({
       abortUrl: `/api/uploads/${id}/abort`,
       uploadChunkUrlTemplate: `/api/uploads/${id}/chunk?index={index}&total={total}&isFinal={isFinal}`,
       uploadMode,
+      storageMode,
       // Hosted-only per-take cap; the mode was decided above, so recorders
       // need not trust a stale storage probe. Own storage is uncapped.
       maxClipDurationMs:

@@ -20,7 +20,9 @@ import { IconLayoutBoard, IconRefresh } from "@tabler/icons-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
-import { ImageLightbox } from "@/components/editor/ImageLightbox";
+import { useChatMedia } from "@/components/editor/chat-media";
+import { useFormMediaSrc } from "@/components/editor/form-canvas/form-media-links";
+import { ImageLightbox, usePageImage } from "@/components/editor/ImageLightbox";
 import { imageDisplaySrc } from "@/components/editor/private-media-src";
 import { Button } from "@/components/ui/button";
 import { SourceEmbedFrame } from "@/components/ui/source-embed-frame";
@@ -55,6 +57,11 @@ function UnreadableScreen() {
   );
 }
 
+function focusScreenButton(image: HTMLImageElement) {
+  image.closest("button")?.focus({ preventScroll: true });
+  image.scrollIntoView({ block: "nearest" });
+}
+
 function ScreenPicture({
   image,
   alt,
@@ -67,9 +74,11 @@ function ScreenPicture({
   const t = useT();
   const [failed, setFailed] = useState(false);
   const [expanded, setExpanded] = useState(false);
-  const [opener, setOpener] = useState<HTMLElement | null>(null);
-  const src = imageDisplaySrc(image.src);
-  if (failed) {
+  const [pageImage, setPageImage] = usePageImage(focusScreenButton);
+  const chatMedia = useChatMedia();
+  const linkedSrc = imageDisplaySrc(useFormMediaSrc(image.src));
+  const src = chatMedia ? chatMedia.src(image.src) : linkedSrc;
+  if (failed || !src) {
     return (
       <div
         role="img"
@@ -86,14 +95,12 @@ function ScreenPicture({
         type="button"
         aria-haspopup="dialog"
         title={t("editor.media.expandImage")}
-        onClick={(event) => {
-          setOpener(event.currentTarget);
-          setExpanded(true);
-        }}
+        onClick={() => setExpanded(true)}
         style={{ maxWidth: screenWidth }}
         className="mx-auto block w-full cursor-zoom-in rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <img
+          ref={setPageImage}
           src={src}
           alt={alt}
           width={image.width}
@@ -110,7 +117,7 @@ function ScreenPicture({
         onOpenChange={setExpanded}
         src={src}
         alt={alt}
-        returnFocus={opener}
+        origin={pageImage}
       />
     </>
   );
@@ -129,6 +136,8 @@ function DesignScreenView({
 }) {
   const t = useT();
   const { locale } = useLocale();
+  // A page shown in a chat sends no events of its own.
+  const tracks = useChatMedia() === null;
   const pinnedOn = useMemo(() => {
     const date = new Date(data.capturedAt);
     return Number.isNaN(date.getTime())
@@ -165,7 +174,11 @@ function DesignScreenView({
         href={data.screen.url}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={() => trackEvent("design_screen_comments_opened", {})}
+        onClick={
+          tracks
+            ? () => trackEvent("design_screen_comments_opened", {})
+            : undefined
+        }
         className="rounded-md px-2 py-1 text-xs text-muted-foreground underline-offset-2 hover:bg-muted hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {status.openComments === 1
@@ -180,7 +193,7 @@ function DesignScreenView({
       meta={meta}
       href={data.screen.url}
       openLabel={t("designScreen.openInDesign")}
-      onOpen={() => trackEvent("design_screen_opened", {})}
+      onOpen={tracks ? () => trackEvent("design_screen_opened", {}) : undefined}
       actions={
         comments || actions ? (
           <>
@@ -270,6 +283,17 @@ function DesignScreenRead({ data, ctx }: BlockReadProps<DesignScreenData>) {
   const screen = useMemo(() => readDesignScreenData(data), [data]);
   return screen ? (
     <DesignScreenReader data={screen} ctx={ctx} />
+  ) : (
+    <UnreadableScreen />
+  );
+}
+
+export function SavedDesignScreenRead({
+  data,
+}: BlockReadProps<DesignScreenData>) {
+  const screen = useMemo(() => readDesignScreenData(data), [data]);
+  return screen ? (
+    <DesignScreenView data={screen} status={null} />
   ) : (
     <UnreadableScreen />
   );

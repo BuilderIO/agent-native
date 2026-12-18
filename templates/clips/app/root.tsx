@@ -1,11 +1,7 @@
 import { configureTracking } from "@agent-native/core/client/analytics";
 import { agentNativePath, appPath } from "@agent-native/core/client/api-path";
-import {
-  createAgentNativeQueryClient,
-  getBrowserTabId,
-  useDbSync,
-  useSession,
-} from "@agent-native/core/client/hooks";
+import { getBrowserTabId } from "@agent-native/core/client/browser-tab-id";
+import { createAgentNativeQueryClient } from "@agent-native/core/client/create-query-client";
 import {
   getLocaleInitScript,
   type LocaleCode,
@@ -13,7 +9,9 @@ import {
   type LocalizationPreference,
   useT,
 } from "@agent-native/core/client/i18n";
-import { getThemeInitScript } from "@agent-native/core/client/ui";
+import { getThemeInitScript } from "@agent-native/core/client/theme";
+import { useDbSync } from "@agent-native/core/client/use-db-sync";
+import { useSession } from "@agent-native/core/client/use-session";
 import { resolveLocaleFromRequest } from "@agent-native/core/server";
 import { DevOverlay } from "@agent-native/toolkit/app/dev-overlay";
 import { AppProviders } from "@agent-native/toolkit/app/providers";
@@ -30,7 +28,11 @@ import {
   useLocation,
   useRouteLoaderData,
 } from "react-router";
-import type { LinksFunction, LoaderFunctionArgs } from "react-router";
+import type {
+  LinksFunction,
+  LoaderFunctionArgs,
+  ShouldRevalidateFunctionArgs,
+} from "react-router";
 import { toast } from "sonner";
 
 import { BugReportDialog } from "@/components/bug-report/bug-report-dialog";
@@ -99,6 +101,13 @@ export async function loader({
     dir: resolved.dir,
     messages,
   };
+}
+
+export function shouldRevalidate({
+  defaultShouldRevalidate,
+  formMethod,
+}: ShouldRevalidateFunctionArgs) {
+  return formMethod ? defaultShouldRevalidate : false;
 }
 
 const THEME_INIT_SCRIPT_SELECTOR = "script[data-agent-native-theme-init]";

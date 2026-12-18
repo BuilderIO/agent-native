@@ -20,14 +20,24 @@
 
 import { createHash, randomUUID } from "node:crypto";
 
+import { requestScopedMap } from "../cache/index.js";
 import {
   getDbExec,
+  getEnclosingTransactionDbExec,
   getRuntimeDatabaseUrl,
   isLocalDatabase,
 } from "../db/client.js";
 import { ensureColumnExists, ensureTableExists } from "../db/ddl-guard.js";
 import { isDeployedServerRuntime } from "../db/server-runtime.js";
+import { sql, type SqlFragment } from "../db/sql.js";
 import { defineStore } from "../db/store-registry.js";
+import {
+  ensureIdentitySubjectsTable,
+  findSubjectId,
+  normalizeSubjectEmail,
+  resolveSubjectId,
+  userScopeMatch,
+} from "../identity/subjects.js";
 import { invalidateAgentEngineStatusCache } from "../server/agent-engine-status-cache.js";
 import { isLoopbackHost } from "../server/origin-allowlist.js";
 import { getRequestContext } from "../server/request-context.js";
@@ -102,6 +112,17 @@ export function ensureTable(): Promise<void> {
   return appSecretsStore.ready();
 }
 
+function scopeIdMatch(scope: SecretScope, scopeId: string): SqlFragment {
+  return scope === "user"
+    ? userScopeMatch(scopeId)
+    : sql`scope_id = ${sql.value(scopeId)}`;
+}
+
+async function ensureScopeTables(scope: SecretScope): Promise<void> {
+  await ensureTable();
+  if (scope === "user") await ensureIdentitySubjectsTable();
+}
+
 export function last4(value: string): string {
   if (!value) return "";
   if (value.length <= 4) return "••••";
@@ -172,10 +193,9 @@ async function assertWriteKeepsSecretsReadable(ref: SecretRef): Promise<void> {
   if (!isDevelopmentProcessOnSharedDatabase()) return;
   // Check the whole scope: a new key has no row of its own, and a scope can
   // mix rows from processes with different key material.
-  const { rows } = await getDbExec().execute({
-    sql: `SELECT encrypted_value, shared_encrypted_value FROM app_secrets WHERE scope = ? AND scope_id = ?`,
-    args: [ref.scope, ref.scopeId],
-  });
+  const { rows } = await getDbExec().execute(
+    sql`SELECT encrypted_value, shared_encrypted_value FROM app_secrets WHERE scope = ${sql.value(ref.scope)} AND ${scopeIdMatch(ref.scope, ref.scopeId)}`,
+  );
   if (!rows.every((row) => usesThisProcessKey(row))) {
     throw new AppSecretKeyMismatchError(ref);
   }
@@ -187,7 +207,7 @@ async function assertWriteKeepsSecretsReadable(ref: SecretRef): Promise<void> {
  * record's id.
  */
 export async function writeAppSecret(args: WriteSecretArgs): Promise<string> {
-  await ensureTable();
+  await ensureScopeTables(args.scope);
   const {
     key,
     value,
@@ -205,6 +225,8 @@ export async function writeAppSecret(args: WriteSecretArgs): Promise<string> {
     );
   }
   await assertWriteKeepsSecretsReadable(args);
+  const storedScopeId =
+    scope === "user" ? await resolveSubjectId(scopeId) : scopeId;
   const client = getDbExec();
   const now = Date.now();
   const encrypted = encryptLegacyValue(value);
@@ -255,7 +277,7 @@ export async function writeAppSecret(args: WriteSecretArgs): Promise<string> {
   const upsertArgs = [
     id,
     scope,
-    scopeId,
+    storedScopeId,
     key,
     encrypted,
     sharedEncrypted,
@@ -283,22 +305,13 @@ export async function updateAppSecretUrlAllowlist(
   ref: SecretRef,
   origins: readonly string[],
 ): Promise<boolean> {
-  await ensureTable();
-  const { rows } = await getDbExec().execute({
-    sql: `UPDATE app_secrets SET url_allowlist = ?, updated_at = ?
-      WHERE scope = ? AND scope_id = ? AND key = ?
+  await ensureScopeTables(ref.scope);
+  const { rows } = await getDbExec()
+    .execute(sql`UPDATE app_secrets SET url_allowlist = ${sql.value(JSON.stringify(origins))}, updated_at = ${sql.value(Date.now())}
+      WHERE scope = ${sql.value(ref.scope)} AND ${scopeIdMatch(ref.scope, ref.scopeId)} AND key = ${sql.value(ref.key)}
         AND created_by IS NULL
-        AND (description IS NULL OR description NOT LIKE ?)
-      RETURNING id`,
-    args: [
-      JSON.stringify(origins),
-      Date.now(),
-      ref.scope,
-      ref.scopeId,
-      ref.key,
-      `${VAULT_SYNC_DESCRIPTION_PREFIX}%`,
-    ],
-  });
+        AND (description IS NULL OR description NOT LIKE ${sql.value(`${VAULT_SYNC_DESCRIPTION_PREFIX}%`)})
+      RETURNING id`);
   if (rows.length === 0) return false;
   invalidateRequestSecret(ref);
   invalidateOptionalKeyCache();
@@ -413,24 +426,12 @@ async function populateSharedAppSecret(
  * several times per request (engine detection, config resolution, usability
  * checks), and against a remote database each probe is a network round trip.
  */
-const _requestSecretsCache = new WeakMap<
-  object,
-  Map<string, ReadSecretResult | null>
->();
-
-function requestSecretsCache(): Map<string, ReadSecretResult | null> | null {
-  const ctx = getRequestContext();
-  if (!ctx || typeof ctx !== "object") return null;
-  let cache = _requestSecretsCache.get(ctx);
-  if (!cache) {
-    cache = new Map();
-    _requestSecretsCache.set(ctx, cache);
-  }
-  return cache;
-}
+const requestSecretsCache = requestScopedMap<ReadSecretResult | null>();
 
 function secretCacheKey(ref: SecretRef): string {
-  return `${ref.scope}|${ref.scopeId}|${ref.key}`;
+  const scopeId =
+    ref.scope === "user" ? normalizeSubjectEmail(ref.scopeId) : ref.scopeId;
+  return `${ref.scope}|${scopeId}|${ref.key}`;
 }
 
 function invalidateRequestSecret(ref: SecretRef): void {
@@ -471,7 +472,7 @@ function warnUndecryptableSecret(ref: SecretRef): void {
   );
 }
 
-type AppSecretsReadQuery = { sql: string; args: unknown[] };
+type AppSecretsReadQuery = SqlFragment;
 
 /**
  * True only when the database says the app_secrets table itself is missing.
@@ -479,6 +480,17 @@ type AppSecretsReadQuery = { sql: string; args: unknown[] };
  * for connectivity, permission, or syntax errors both hides the real failure
  * and can introduce DDL onto a latency-sensitive read path.
  */
+function isMissingRelationError(error: unknown, table: string): boolean {
+  if (!(error instanceof Error)) return false;
+  const code = (error as Error & { code?: unknown }).code;
+  const message = error.message.toLowerCase();
+  if (!message.includes(table)) return false;
+  return (
+    code === "42P01" ||
+    (message.includes("relation") && message.includes("does not exist"))
+  );
+}
+
 export function isMissingAppSecretsTableError(error: unknown): boolean {
   if (!(error instanceof Error)) return false;
   const codeValue = (error as Error & { code?: unknown }).code;
@@ -495,12 +507,20 @@ export function isMissingAppSecretsTableError(error: unknown): boolean {
 }
 
 async function executeAppSecretsRead(query: AppSecretsReadQuery) {
+  const readsSubjects = query.sql.includes("identity_");
+  if (readsSubjects && getEnclosingTransactionDbExec({ allowUnscoped: true }))
+    await ensureIdentitySubjectsTable();
   const client = getDbExec();
   try {
     return await client.execute(query);
   } catch (error) {
-    if (!isMissingAppSecretsTableError(error)) throw error;
+    const subjectsMissing =
+      isMissingRelationError(error, "identity_subjects") ||
+      isMissingRelationError(error, "identity_retired_emails") ||
+      isMissingRelationError(error, "identity_rekeys");
+    if (!subjectsMissing && !isMissingAppSecretsTableError(error)) throw error;
     await ensureTable();
+    if (readsSubjects) await ensureIdentitySubjectsTable();
     return client.execute(query);
   }
 }
@@ -520,14 +540,14 @@ export async function readAppSecret(
   return result;
 }
 
-async function readAppSecretUncached(
+/** Bypasses the request cache, for reads under a lock another writer held. */
+export async function readAppSecretUncached(
   ref: SecretRef,
 ): Promise<ReadSecretResult | null> {
   const { key, scope, scopeId } = ref;
-  const { rows } = await executeAppSecretsRead({
-    sql: `SELECT encrypted_value, shared_encrypted_value, updated_at, id FROM app_secrets WHERE scope = ? AND scope_id = ? AND key = ? LIMIT 1`,
-    args: [scope, scopeId, key],
-  });
+  const { rows } = await executeAppSecretsRead(
+    sql`SELECT encrypted_value, shared_encrypted_value, updated_at, id FROM app_secrets WHERE scope = ${sql.value(scope)} AND ${scopeIdMatch(scope, scopeId)} AND key = ${sql.value(key)} LIMIT 1`,
+  );
   if (rows.length === 0) return null;
   let decrypted: ReturnType<typeof decryptAppSecretValue>;
   try {
@@ -580,11 +600,9 @@ export async function readAppSecrets(args: {
   }
   if (keys.length === 0) return results;
 
-  const placeholders = keys.map(() => "?").join(", ");
-  const { rows } = await executeAppSecretsRead({
-    sql: `SELECT key, encrypted_value, shared_encrypted_value, updated_at, id FROM app_secrets WHERE scope = ? AND scope_id = ? AND key IN (${placeholders})`,
-    args: [args.scope, args.scopeId, ...keys],
-  });
+  const { rows } = await executeAppSecretsRead(
+    sql`SELECT key, encrypted_value, shared_encrypted_value, updated_at, id FROM app_secrets WHERE scope = ${sql.value(args.scope)} AND ${scopeIdMatch(args.scope, args.scopeId)} AND key IN ${sql.in(keys)}`,
+  );
   for (const row of rows) {
     const key = String(row.key ?? "");
     if (!key) continue;
@@ -628,6 +646,84 @@ export async function readAppSecrets(args: {
   return results;
 }
 
+/**
+ * Fill this request's memo for every key at every scope with one statement, so
+ * a credential's scope waterfall answers from memory. A row that cannot be
+ * decrypted is left out of the memo: the read that needs it reports the
+ * failure. Throws when the statement fails; without a request memo it does
+ * nothing.
+ */
+export async function prefetchAppSecrets(args: {
+  keys: readonly string[];
+  scopes: ReadonlyArray<{ scope: SecretScope; scopeId: string }>;
+}): Promise<void> {
+  const cache = requestSecretsCache();
+  if (!cache) return;
+  const misses = new Set<string>();
+  const keys = new Set<string>();
+  const scopes = new Map<string, { scope: SecretScope; scopeId: string }>();
+  for (const key of args.keys) {
+    if (!key) continue;
+    for (const { scope, scopeId } of args.scopes) {
+      const cacheKey = secretCacheKey({ key, scope, scopeId });
+      if (cache.has(cacheKey)) continue;
+      misses.add(cacheKey);
+      keys.add(key);
+      scopes.set(`${scope}|${scopeId}`, { scope, scopeId });
+    }
+  }
+  if (misses.size === 0) return;
+
+  const keyList = [...keys];
+  const scopeList = [...scopes.values()];
+  const { rows } = await executeAppSecretsRead(
+    sql.join(
+      scopeList.map(
+        ({ scope, scopeId }, index) =>
+          sql`SELECT CAST(${sql.value(index)} AS INTEGER) AS scope_index, key, encrypted_value, shared_encrypted_value, updated_at, id FROM app_secrets WHERE scope = ${sql.value(scope)} AND ${scopeIdMatch(scope, scopeId)} AND key IN ${sql.in(keyList)}`,
+      ),
+      sql` UNION ALL `,
+    ),
+  );
+  const answered = new Map<string, ReadSecretResult | undefined>();
+  for (const row of rows) {
+    const ref: SecretRef = {
+      key: String(row.key ?? ""),
+      ...scopeList[Number(row.scope_index)],
+    };
+    const cacheKey = secretCacheKey(ref);
+    if (!misses.has(cacheKey)) continue;
+    try {
+      const decrypted = decryptAppSecretValue(
+        row.encrypted_value as string,
+        row.shared_encrypted_value as string | null,
+      );
+      if (decrypted.needsSharedCiphertext) {
+        await populateSharedAppSecret(
+          row.id,
+          decrypted.value,
+          decrypted.sharedCiphertextToReplace ?? null,
+        );
+      }
+      answered.set(cacheKey, {
+        value: decrypted.value,
+        last4: last4(decrypted.value),
+        updatedAt: Number(row.updated_at ?? 0),
+      });
+    } catch {
+      answered.set(cacheKey, undefined);
+    }
+  }
+  for (const cacheKey of misses) {
+    if (!answered.has(cacheKey)) {
+      cache.set(cacheKey, null);
+      continue;
+    }
+    const result = answered.get(cacheKey);
+    if (result) cache.set(cacheKey, result);
+  }
+}
+
 export async function getAppSecretMeta(
   ref: SecretRef,
 ): Promise<{ last4: string; updatedAt: number } | null> {
@@ -666,11 +762,10 @@ export interface AppSecretSummary {
 }
 
 export async function hasAppSecret(ref: SecretRef): Promise<boolean> {
-  await ensureTable();
-  const { rows } = await getDbExec().execute({
-    sql: `SELECT 1 FROM app_secrets WHERE scope = ? AND scope_id = ? AND key = ? LIMIT 1`,
-    args: [ref.scope, ref.scopeId, ref.key],
-  });
+  await ensureScopeTables(ref.scope);
+  const { rows } = await getDbExec().execute(
+    sql`SELECT 1 FROM app_secrets WHERE scope = ${sql.value(ref.scope)} AND ${scopeIdMatch(ref.scope, ref.scopeId)} AND key = ${sql.value(ref.key)} LIMIT 1`,
+  );
   return rows.length > 0;
 }
 
@@ -692,10 +787,9 @@ function appSecretRowVersion(
 export async function readAppSecretVersion(
   ref: SecretRef,
 ): Promise<string | null> {
-  const { rows } = await executeAppSecretsRead({
-    sql: `SELECT encrypted_value, shared_encrypted_value FROM app_secrets WHERE scope = ? AND scope_id = ? AND key = ? LIMIT 1`,
-    args: [ref.scope, ref.scopeId, ref.key],
-  });
+  const { rows } = await executeAppSecretsRead(
+    sql`SELECT encrypted_value, shared_encrypted_value FROM app_secrets WHERE scope = ${sql.value(ref.scope)} AND ${scopeIdMatch(ref.scope, ref.scopeId)} AND key = ${sql.value(ref.key)} LIMIT 1`,
+  );
   const row = rows[0];
   return row
     ? appSecretRowVersion(row.encrypted_value, row.shared_encrypted_value)
@@ -705,13 +799,12 @@ export async function readAppSecretVersion(
 export async function readAppSecretMeta(
   ref: SecretRef,
 ): Promise<SecretMeta | null> {
-  await ensureTable();
+  await ensureScopeTables(ref.scope);
   const { key, scope, scopeId } = ref;
   const client = getDbExec();
-  const { rows } = await client.execute({
-    sql: `SELECT id, encrypted_value, shared_encrypted_value, description, url_allowlist, label, provider, created_by, created_at, updated_at FROM app_secrets WHERE scope = ? AND scope_id = ? AND key = ? LIMIT 1`,
-    args: [scope, scopeId, key],
-  });
+  const { rows } = await client.execute(
+    sql`SELECT id, encrypted_value, shared_encrypted_value, description, url_allowlist, label, provider, created_by, created_at, updated_at FROM app_secrets WHERE scope = ${sql.value(scope)} AND ${scopeIdMatch(scope, scopeId)} AND key = ${sql.value(key)} LIMIT 1`,
+  );
   if (rows.length === 0) return null;
   const row = rows[0];
   let last4Value = "";
@@ -757,12 +850,11 @@ export async function listAppSecretsForScope(
   scope: SecretScope,
   scopeId: string,
 ): Promise<SecretMeta[]> {
-  await ensureTable();
+  await ensureScopeTables(scope);
   const client = getDbExec();
-  const { rows } = await client.execute({
-    sql: `SELECT id, key, encrypted_value, shared_encrypted_value, description, url_allowlist, label, provider, created_by, created_at, updated_at FROM app_secrets WHERE scope = ? AND scope_id = ? ORDER BY updated_at DESC`,
-    args: [scope, scopeId],
-  });
+  const { rows } = await client.execute(
+    sql`SELECT id, key, encrypted_value, shared_encrypted_value, description, url_allowlist, label, provider, created_by, created_at, updated_at FROM app_secrets WHERE scope = ${sql.value(scope)} AND ${scopeIdMatch(scope, scopeId)} ORDER BY updated_at DESC`,
+  );
   const results: SecretMeta[] = [];
   for (const row of rows) {
     let last4Value = "";
@@ -807,11 +899,10 @@ export async function readAppSecretMetaById(target: {
   scope: SecretScope;
   scopeId: string;
 }): Promise<SecretMeta | null> {
-  await ensureTable();
-  const { rows } = await getDbExec().execute({
-    sql: `SELECT key FROM app_secrets WHERE id = ? AND scope = ? AND scope_id = ? LIMIT 1`,
-    args: [target.id, target.scope, target.scopeId],
-  });
+  await ensureScopeTables(target.scope);
+  const { rows } = await getDbExec().execute(
+    sql`SELECT key FROM app_secrets WHERE id = ${sql.value(target.id)} AND scope = ${sql.value(target.scope)} AND ${scopeIdMatch(target.scope, target.scopeId)} LIMIT 1`,
+  );
   if (rows.length === 0) return null;
   return readAppSecretMeta({
     key: String(rows[0].key),
@@ -829,11 +920,10 @@ export async function listAppSecretSummaries(
   scope: SecretScope,
   scopeId: string,
 ): Promise<AppSecretSummary[]> {
-  await ensureTable();
-  const { rows } = await getDbExec().execute({
-    sql: `SELECT id, key, description, label, provider, created_by, created_at, updated_at FROM app_secrets WHERE scope = ? AND scope_id = ? ORDER BY updated_at DESC`,
-    args: [scope, scopeId],
-  });
+  await ensureScopeTables(scope);
+  const { rows } = await getDbExec().execute(
+    sql`SELECT id, key, description, label, provider, created_by, created_at, updated_at FROM app_secrets WHERE scope = ${sql.value(scope)} AND ${scopeIdMatch(scope, scopeId)} ORDER BY updated_at DESC`,
+  );
   return rows.map((row) => ({
     id: String(row.id),
     key: String(row.key),
@@ -874,12 +964,11 @@ export async function updateAppSecretById(
   target: { id: string; scope: SecretScope; scopeId: string },
   patch: UpdateAppSecretPatch,
 ): Promise<{ key: string; previousKey: string } | null> {
-  await ensureTable();
+  await ensureScopeTables(target.scope);
   const client = getDbExec();
-  const { rows } = await client.execute({
-    sql: `SELECT key FROM app_secrets WHERE id = ? AND scope = ? AND scope_id = ? LIMIT 1`,
-    args: [target.id, target.scope, target.scopeId],
-  });
+  const { rows } = await client.execute(
+    sql`SELECT key FROM app_secrets WHERE id = ${sql.value(target.id)} AND scope = ${sql.value(target.scope)} AND ${scopeIdMatch(target.scope, target.scopeId)} LIMIT 1`,
+  );
   if (rows.length === 0) return null;
   const previousKey = String(rows[0].key);
   const key = patch.key ?? previousKey;
@@ -889,10 +978,9 @@ export async function updateAppSecretById(
   }
 
   if (key !== previousKey) {
-    const { rows: clash } = await client.execute({
-      sql: `SELECT 1 FROM app_secrets WHERE scope = ? AND scope_id = ? AND key = ? LIMIT 1`,
-      args: [target.scope, target.scopeId, key],
-    });
+    const { rows: clash } = await client.execute(
+      sql`SELECT 1 FROM app_secrets WHERE scope = ${sql.value(target.scope)} AND ${scopeIdMatch(target.scope, target.scopeId)} AND key = ${sql.value(key)} LIMIT 1`,
+    );
     if (clash.length > 0) throw new AppSecretKeyConflictError(key);
   }
 
@@ -912,38 +1000,17 @@ export async function updateAppSecretById(
 
   // Each CASE flag says whether the patch carries that field: a field left out
   // keeps its stored value, and an explicit null clears it.
-  const { rows: updated } = await client.execute({
-    sql: `UPDATE app_secrets SET
-        key = CASE WHEN ? THEN ? ELSE key END,
-        encrypted_value = CASE WHEN ? THEN ? ELSE encrypted_value END,
-        shared_encrypted_value = CASE WHEN ? THEN ? ELSE shared_encrypted_value END,
-        label = CASE WHEN ? THEN ? ELSE label END,
-        provider = CASE WHEN ? THEN ? ELSE provider END,
-        description = CASE WHEN ? THEN ? ELSE description END,
-        created_by = COALESCE(created_by, ?),
-        updated_at = ?
-      WHERE id = ? AND scope = ? AND scope_id = ?
-      RETURNING id`,
-    args: [
-      patch.key !== undefined,
-      patch.key ?? null,
-      patch.value !== undefined,
-      encrypted,
-      patch.value !== undefined,
-      sharedEncrypted,
-      patch.label !== undefined,
-      patch.label ?? null,
-      patch.provider !== undefined,
-      patch.provider ?? null,
-      patch.description !== undefined,
-      patch.description ?? null,
-      patch.adoptedBy ?? null,
-      Date.now(),
-      target.id,
-      target.scope,
-      target.scopeId,
-    ],
-  });
+  const { rows: updated } = await client.execute(sql`UPDATE app_secrets SET
+        key = CASE WHEN ${sql.value(patch.key !== undefined)} THEN ${sql.value(patch.key ?? null)} ELSE key END,
+        encrypted_value = CASE WHEN ${sql.value(patch.value !== undefined)} THEN ${sql.value(encrypted)} ELSE encrypted_value END,
+        shared_encrypted_value = CASE WHEN ${sql.value(patch.value !== undefined)} THEN ${sql.value(sharedEncrypted)} ELSE shared_encrypted_value END,
+        label = CASE WHEN ${sql.value(patch.label !== undefined)} THEN ${sql.value(patch.label ?? null)} ELSE label END,
+        provider = CASE WHEN ${sql.value(patch.provider !== undefined)} THEN ${sql.value(patch.provider ?? null)} ELSE provider END,
+        description = CASE WHEN ${sql.value(patch.description !== undefined)} THEN ${sql.value(patch.description ?? null)} ELSE description END,
+        created_by = COALESCE(created_by, ${sql.value(patch.adoptedBy ?? null)}),
+        updated_at = ${sql.value(Date.now())}
+      WHERE id = ${sql.value(target.id)} AND scope = ${sql.value(target.scope)} AND ${scopeIdMatch(target.scope, target.scopeId)}
+      RETURNING id`);
   if (updated.length === 0) return null;
 
   for (const staleKey of new Set([previousKey, key])) {
@@ -968,12 +1035,11 @@ export async function deleteAppSecretById(target: {
   scope: SecretScope;
   scopeId: string;
 }): Promise<boolean> {
-  await ensureTable();
+  await ensureScopeTables(target.scope);
   const client = getDbExec();
-  const { rows } = await client.execute({
-    sql: `DELETE FROM app_secrets WHERE id = ? AND scope = ? AND scope_id = ? RETURNING key`,
-    args: [target.id, target.scope, target.scopeId],
-  });
+  const { rows } = await client.execute(
+    sql`DELETE FROM app_secrets WHERE id = ${sql.value(target.id)} AND scope = ${sql.value(target.scope)} AND ${scopeIdMatch(target.scope, target.scopeId)} RETURNING key`,
+  );
   if (rows.length === 0) return false;
   invalidateRequestSecret({
     key: String(rows[0].key),
@@ -1003,13 +1069,12 @@ function parseAllowlist(raw: string | null): string[] | null {
 }
 
 export async function deleteAppSecret(ref: SecretRef): Promise<boolean> {
-  await ensureTable();
+  await ensureScopeTables(ref.scope);
   const { key, scope, scopeId } = ref;
   const client = getDbExec();
-  const { rowsAffected } = await client.execute({
-    sql: `DELETE FROM app_secrets WHERE scope = ? AND scope_id = ? AND key = ?`,
-    args: [scope, scopeId, key],
-  });
+  const { rowsAffected } = await client.execute(
+    sql`DELETE FROM app_secrets WHERE scope = ${sql.value(scope)} AND ${scopeIdMatch(scope, scopeId)} AND key = ${sql.value(key)}`,
+  );
   invalidateRequestSecret(ref);
   invalidateOptionalKeyCache();
   invalidateAgentEngineStatusCache();
@@ -1054,10 +1119,20 @@ export async function deleteAppSecretsIfVersions(
     throw new Error("Atomic secret removal requires transaction support.");
   }
 
-  const entries = [...unique.values()].sort((a, b) =>
+  const requested = [...unique.values()].sort((a, b) =>
     JSON.stringify([a.ref.scope, a.ref.scopeId, a.ref.key]).localeCompare(
       JSON.stringify([b.ref.scope, b.ref.scopeId, b.ref.key]),
     ),
+  );
+  const entries = await Promise.all(
+    requested.map(async (entry) => {
+      if (entry.ref.scope !== "user") return entry;
+      await ensureIdentitySubjectsTable();
+      const subjectId = await findSubjectId(entry.ref.scopeId);
+      return subjectId
+        ? { ...entry, ref: { ...entry.ref, scopeId: subjectId } }
+        : entry;
+    }),
   );
   const identity = (row: Record<string, unknown>) =>
     JSON.stringify([row.scope, row.scope_id, row.key]);
@@ -1120,7 +1195,7 @@ export async function deleteAppSecretsIfVersions(
   }
 
   if (!deleted) return false;
-  for (const { ref } of entries) invalidateRequestSecret(ref);
+  for (const { ref } of requested) invalidateRequestSecret(ref);
   invalidateOptionalKeyCache();
   invalidateAgentEngineStatusCache();
   return true;

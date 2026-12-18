@@ -36,6 +36,10 @@ import {
 } from "../server/credential-provider.js";
 import { readOrgMemberRole } from "../server/personal-provider-key-policy.js";
 import {
+  getRequestContext,
+  runWithRequestContext,
+} from "../server/request-context.js";
+import {
   signShortLivedToken,
   verifyShortLivedToken,
 } from "../server/short-lived-token.js";
@@ -441,6 +445,28 @@ async function readChannelStatus(
   access: ChannelAccess,
   baseUrl: string | null,
 ): Promise<MessagingChannelStatus> {
+  const context = getRequestContext();
+  const read = () =>
+    readChannelStatusForCaller(mounted, adapter, access, baseUrl);
+  if (
+    access.canManage &&
+    context?.userEmail === access.email &&
+    canManageDeploymentWithoutOrg(access.email)
+  ) {
+    return runWithRequestContext(
+      { ...context, integrationSetupPlatform: adapter.platform },
+      read,
+    );
+  }
+  return read();
+}
+
+async function readChannelStatusForCaller(
+  mounted: MountedChannels,
+  adapter: PlatformAdapter,
+  access: ChannelAccess,
+  baseUrl: string | null,
+): Promise<MessagingChannelStatus> {
   const credentialKeys = adapter.getRequiredEnvKeys();
   const credentials = await readCredentialStatuses(credentialKeys, access);
   const unreadableCredentials = credentials.filter(
@@ -758,6 +784,13 @@ export async function saveMessagingChannelCredentials(
         details: { key },
       });
     }
+    const validationError = adapter.validateCredential?.(key, value);
+    if (validationError) {
+      fail(validationError, {
+        errorCode: "invalid_channel_credentials",
+        details: { key },
+      });
+    }
     writes.push([key, value]);
   }
   const targets = await Promise.all(
@@ -939,9 +972,18 @@ export async function registerMessagingChannelWebhook(
   }
   const registration = await mounted.registerWebhook(platform, baseUrl);
   if (registration.ok === false) {
+    const details: Record<string, unknown> = {
+      ...(registration.upstreamStatus !== undefined
+        ? { upstreamStatus: registration.upstreamStatus }
+        : {}),
+      ...(registration.retryAfterSeconds !== undefined
+        ? { retryAfterSeconds: registration.retryAfterSeconds }
+        : {}),
+    };
     fail(registration.error, {
       statusCode: registration.statusCode,
       errorCode: "webhook_registration_failed",
+      ...(Object.keys(details).length > 0 ? { details } : {}),
     });
   }
   const channel = await readChannelStatus(mounted, adapter, access, baseUrl);

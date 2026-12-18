@@ -1,0 +1,63 @@
+---
+title: "Create and publish mods"
+description: "The publish-mod skill turns a small Git diff into a source package. Review the patch locally before sharing a commit-pinned link."
+---
+
+# Create and publish mods
+
+A source mod is a folder with three files. The `publish-mod` skill can prepare them for review and show you exactly where they would go before you authorize a push.
+
+## Capture one change {#capture}
+
+Suppose you changed a menu label in Excalidraw. In the checkout with your edits, inspect the diff against the commit you started from. The [CLI](/docs/mod-cli/) includes tracked edits and excludes untracked files and the `.agent-native` directory.
+
+```bash
+npx an-mod diff --base HEAD
+npx an-mod init clear-menu-label --base HEAD
+```
+
+Check that the diff contains only your intended change. The CLI writes `.agent-native/mods/clear-menu-label/` and refuses to overwrite an existing package.
+
+## Complete the package {#package}
+
+- **mod.json** holds the identity, version, target and intent. Keep the generated `schemaVersion: 2`, a stable lowercase `id`, the `app` slug and the full base commit. Fill in `title`, `summary`, `description` and `author`. Increase the positive integer `version` for each update.
+- **README.md** explains what changes, how to try it and what to check after removal.
+- **changes.patch** contains ordinary Git text additions and edits. Keep every path inside the target directory. Deletions, symlinks and Git metadata changes are refused.
+
+For example, these fields in `mod.json` describe a change to an English menu label. Replace the file and text with the ones you actually changed.
+
+```json
+{
+  "target": { "repo": "excalidraw/excalidraw", "subdir": "." },
+  "metadata": {
+    "intent": "Clarify the menu item for exporting an image",
+    "checks": [
+      {
+        "file": "packages/excalidraw/locales/en.json",
+        "includes": "Export image"
+      }
+    ]
+  }
+}
+```
+
+Checks look for literal text. If you have no file checks, keep `metadata.checks` as an empty array. Validate the folder, then test [applying and removing the mod](/docs/mod-cli-stack/) in a separate clean checkout.
+
+```bash
+npx an-mod validate .agent-native/mods/clear-menu-label
+```
+
+## Share a pinned link {#share}
+
+Replace `owner/repo` with an existing GitHub repository you control. The preview shows the destination, digest and file list.
+
+```bash
+npx an-mod publish .agent-native/mods/clear-menu-label \
+  --to owner/repo/mods/clear-menu-label --dry-run
+```
+
+Check the repository’s visibility and read all three files for private data. When you have permission to push, repeat the command without `--dry-run`. The CLI pushes a review branch and returns a reference in the form `owner/repo/mods/clear-menu-label@commit`.
+
+A teammate can pass that reference to `npx an-mod add` with `--plan`. Merge the review branch before publishing a higher version to the same path. Store submission is a separate step.
+
+Your mod is shareable as soon as it is on GitHub. In the meantime, anyone can install your mod right now directly from your GitHub URL with `npx an-mod add <your-github-url>`. The `publish` result includes the pinned `url` to share. See [Install any mod from a GitHub URL](/docs/mod-cli-stack/#github).

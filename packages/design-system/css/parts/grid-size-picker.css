@@ -10,11 +10,12 @@
  *     <span class="grid-size-picker-label">              "4 × Auto", over the preview
  *   <div class="popover-popup">
  *     <div class="grid-size-picker-panel">
- *       <div class="grid-size-picker-fields" [data-auto]>
- *         <div class="input number-field">               columns
+ *       <div class="grid-size-picker-fields">
+ *         <div class="input number-field">               columns, icon slot
  *         <span class="grid-size-picker-times">          ×
- *         <div class="input number-field">               rows, unless auto
- *         <button class="select-trigger">                Auto or Fixed
+ *         <div class="input number-field">               rows, "Auto" when empty
+ *           <div class="input-slot grid-size-picker-sizing" data-side="right">
+ *             <button class="select-trigger">            Auto or Fixed
  *       <div class="grid-size-picker-matrix" role="grid">
  *         <div class="grid-size-picker-row" role="row">
  *           <div class="grid-size-picker-cell" role="gridcell"
@@ -30,10 +31,11 @@
  * auto rows keep a cell's height and run past the bottom edge, clipped, to
  * show they continue. The height never changes; past the columns a square
  * tile holds at three eighths of a cell each, the width grows to fit them,
- * rounded up to the 8px grid. In the popover, matrix cells are 16px on a
- * 4px gap, filled in the neutral fill; the size a pointer or the arrow keys
- * preview, or the committed size while none is previewed, fills in the
- * accent.
+ * rounded up to the 8px grid. The popover takes a menu's width; the matrix
+ * keeps whole-pixel cells at its start edge instead of sharing that width,
+ * since twelve columns can't split it evenly: each square cell holds a 16px
+ * mark with 2px between marks, filled in the neutral fill; the size a pointer or the arrow keys preview, or the committed
+ * size while none is previewed, fills in the soft accent with an accent edge.
  */
 
 @layer components {
@@ -113,21 +115,40 @@
 
   /* ---- popover ---- */
 
+  .popover-popup.grid-size-picker-popup {
+    width: min(var(--menu-min-width, 15rem), var(--available-width, 100vi));
+    padding: var(--space-2);
+  }
+
   .grid-size-picker-panel {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
+    gap: var(--space-1);
   }
 
   .grid-size-picker-fields {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    gap: var(--space-1);
+    gap: var(--space-2);
   }
 
-  .grid-size-picker-fields[data-auto] {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  /* The Auto/Fixed chevron is a split segment of the rows field. */
+  .grid-size-picker-fields .input-slot.grid-size-picker-sizing {
+    --_edge: 0px;
+    --_gap: 0px;
+
+    align-self: stretch;
+    border-inline-start: 1px solid var(--line-subtle);
+  }
+
+  .grid-size-picker-sizing .select-trigger {
+    justify-content: center;
+    width: var(--control-height-3);
+    height: 100%;
+    padding: 0;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
   }
 
   .grid-size-picker-times {
@@ -137,36 +158,44 @@
   }
 
   .grid-size-picker-matrix {
+    --_matrix-cell: calc(var(--control-height-1) + var(--space-1) / 2);
+
     display: flex;
     flex-direction: column;
-    align-self: center;
-    gap: var(--space-1);
+    align-self: start;
     outline-style: none;
   }
 
   .grid-size-picker-row {
-    display: flex;
-    gap: var(--space-1);
+    display: grid;
+    grid-template-columns: repeat(12, var(--_matrix-cell));
+    grid-auto-rows: var(--_matrix-cell);
   }
 
   .grid-size-picker-cell {
-    flex: none;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    outline-style: none;
+  }
+
+  .grid-size-picker-cell::before {
+    content: "";
     width: var(--control-height-1);
     height: var(--control-height-1);
     box-sizing: border-box;
     border-radius: calc(var(--shape-control) * var(--corner-scale, 1) / 2);
     corner-shape: var(--corner-shape, round);
     background-color: var(--fill-neutral);
-    cursor: pointer;
-    outline-style: none;
     transition: background-color var(--duration-1) var(--ease-standard);
   }
 
-  .grid-size-picker-cell[data-highlighted] {
+  .grid-size-picker-cell[data-highlighted]::before {
     background-color: var(--accent-a5);
+    box-shadow: inset 0 0 0 1px var(--accent-a8);
   }
 
-  .grid-size-picker-cell:focus-visible {
+  .grid-size-picker-cell:focus-visible::before {
     outline: var(--focus-ring-width) solid var(--line-focus);
     outline-offset: var(--focus-ring-offset);
   }
@@ -177,5 +206,15 @@
     line-height: var(--control-line-height-3);
     font-variant-numeric: tabular-nums;
     text-align: center;
+  }
+  @media (forced-colors: active) {
+    .grid-size-picker-preview-cell,
+    .grid-size-picker-cell::before {
+      border: 1px solid ButtonText;
+    }
+    .grid-size-picker-cell[data-highlighted]::before {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
   }
 }

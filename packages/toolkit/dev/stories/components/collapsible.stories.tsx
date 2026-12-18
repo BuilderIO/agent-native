@@ -7,11 +7,12 @@ import {
   CollapsiblePanel,
   CollapsibleTrigger,
 } from "../../../src/ui/base-ui/collapsible.js";
+import guide from "./collapsible.docs.md?raw";
 
 const meta = {
   title: "Components/Collapsible",
   component: Collapsible,
-  parameters: { layout: "padded" },
+  parameters: { docs: { description: { component: guide } }, layout: "padded" },
   args: {
     defaultOpen: false,
     disabled: false,
@@ -69,9 +70,11 @@ export const States: Story = {
             <IconChevronDown className="collapsible-chevron" aria-hidden />
           </CollapsibleTrigger>
           <CollapsiblePanel>
-            {open
-              ? "Twelve clips across four folders."
-              : "Three files changed today."}
+            <div className="px-2 pt-1 text-xs text-fg-muted">
+              {open
+                ? "Twelve clips across four folders."
+                : "Three files changed today."}
+            </div>
           </CollapsiblePanel>
         </Collapsible>
       ))}

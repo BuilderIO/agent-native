@@ -65,19 +65,6 @@ export function shouldBeginCanvasPan(args: { button: number; tool: string }) {
   );
 }
 
-export function shouldShowBreakpointMenuAffordance(args: {
-  canEdit: boolean;
-  hasRemoveOrChangeWidth: boolean;
-  isActive: boolean;
-  menuOpen: boolean;
-}): boolean {
-  return (
-    args.canEdit &&
-    args.hasRemoveOrChangeWidth &&
-    (args.isActive || args.menuOpen)
-  );
-}
-
 export function shouldClearSelectionOnEmptyCanvasClick(gesture: {
   hasMoved: boolean;
   additive: boolean;

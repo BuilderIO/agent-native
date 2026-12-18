@@ -4,8 +4,10 @@ import {
 } from "@agent-native/core/client/hooks";
 import type { ContentDatabase, ContentDatabaseSource } from "@shared/api";
 import type {
+  GitHubBotStatus,
   GitHubFolderPreview,
   GitHubLinkBlockedReason,
+  GitHubSourceMode,
   GitHubSourceProblemCode,
 } from "@shared/github-source";
 import { useQueryClient } from "@tanstack/react-query";
@@ -17,6 +19,7 @@ import {
   contentSpaceFilesDatabaseId,
   invalidateContentQueries,
 } from "./use-content-action-mutation";
+import { githubSyncNowMutationOptions } from "./use-content-database";
 import { contentSyncInvalidatePredicate } from "./use-db-sync";
 
 type GitHubFolderAction = "link-github-folder" | "sync-github-folder";
@@ -36,6 +39,7 @@ export interface GitHubFolderSyncSummary {
 export interface LinkGitHubFolderRequest {
   databaseId: string;
   url: string;
+  mode?: GitHubSourceMode;
   dryRun?: boolean;
 }
 
@@ -44,6 +48,8 @@ export type LinkGitHubFolderResponse =
       dryRun: true;
       database: ContentDatabase;
       preview: GitHubFolderPreview;
+      bot: GitHubBotStatus | null;
+      modes: GitHubSourceMode[];
       canLink: boolean;
       blocked: string | null;
       blockedReason: GitHubLinkBlockedReason | null;
@@ -62,6 +68,7 @@ export interface CreateGitHubCollectionRequest {
   url: string;
   spaceId: string;
   parentId?: string | null;
+  mode?: GitHubSourceMode;
   dryRun?: boolean;
   idempotencyKey?: string;
 }
@@ -71,6 +78,8 @@ export type CreateGitHubCollectionResponse =
       dryRun: true;
       preview: GitHubFolderPreview;
       title: string;
+      bot: GitHubBotStatus | null;
+      modes: GitHubSourceMode[];
       summary: string;
     }
   | {
@@ -114,9 +123,13 @@ export function useRefreshAfterGitHubFolder() {
 function useGitHubFolderMutation<TData, TVariables>(
   actionName: GitHubFolderAction,
   changesRows: (variables: TVariables, data: TData | undefined) => boolean,
+  refreshingSourceId?: string,
 ) {
   const refresh = useRefreshAfterGitHubFolder();
   return useActionMutation<TData, TVariables>(actionName, {
+    ...(refreshingSourceId
+      ? githubSyncNowMutationOptions(refreshingSourceId)
+      : {}),
     skipActionQueryInvalidation: true,
     onSettled: (data, _error, variables) => {
       if (changesRows(variables as TVariables, data)) refresh(actionName);
@@ -138,13 +151,15 @@ export function useLinkGitHubFolder() {
  */
 export function useSyncGitHubFolder({
   refresh = true,
-}: { refresh?: boolean } = {}) {
+  refreshingSourceId,
+}: { refresh?: boolean; refreshingSourceId?: string } = {}) {
   return useGitHubFolderMutation<
     SyncGitHubFolderResponse,
     { databaseId: string }
   >(
     "sync-github-folder",
     (_variables, data) => refresh && data?.sync.state !== "busy",
+    refreshingSourceId,
   );
 }
 

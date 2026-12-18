@@ -353,7 +353,7 @@ souhaitez une forme de produit complète.
 
 Chaque application Agent-Native finit par avoir besoin d'un endroit où les utilisateurs peuvent configurer leur agent : définir des instructions permanentes, consulter ce qu'il a fait, connecter des serveurs MCP, gérer des automatisations et contrôler l'accès. Construire cette interface de zéro représente beaucoup de travail. Agent-Native propose un composant pleine page préconfiguré, `AgentTabsPage`, qui couvre tout cela sur douze onglets.
 
-Les modèles officiels ne la montent pas : les paramètres couvrent le même périmètre (Agent › Model, Instructions, Memory, Skills, Files et Sub-agents, ainsi que les pages Automations et MCP server de l'application), `/agent` redirige vers les paramètres, et `agentPageHref="/settings/agent"` sur `AgentSidebar` ouvre Settings › Agent › Model. Montez `AgentTabsPage` sur sa propre route lorsqu'une application veut toute la surface de l'agent sur une seule page.
+Les modèles officiels ne la montent pas : les paramètres couvrent le même périmètre (Agent › Model, Approvals, Instructions, Memory, Skills, Files et Sub-agents, ainsi que les pages Automations et MCP server de l'application), `/agent` redirige vers les paramètres, et `agentPageHref="/settings/agent"` sur `AgentSidebar` ouvre Settings › Agent › Model. Montez `AgentTabsPage` sur sa propre route lorsqu'une application veut toute la surface de l'agent sur une seule page.
 
 ```tsx filename="app/routes/agent.tsx"
 import { AgentTabsPage } from "@agent-native/toolkit/app/agent-page";

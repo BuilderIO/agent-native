@@ -12,20 +12,7 @@
     />
     <path
       d="M163.2 0H208L139.2 120.002H94.4004L163.2 0Z"
-      fill="url(#agent-native-cyan)"
+      fill="#000"
     />
   </g>
-  <defs>
-    <linearGradient
-      id="agent-native-cyan"
-      x1="178"
-      y1="122"
-      x2="205"
-      y2="-68"
-      gradientUnits="userSpaceOnUse"
-    >
-      <stop stop-color="#00B5FF" />
-      <stop offset="1" stop-color="#48FFE4" />
-    </linearGradient>
-  </defs>
 </svg>

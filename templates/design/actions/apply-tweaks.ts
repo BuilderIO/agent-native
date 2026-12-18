@@ -11,6 +11,10 @@ import {
 import { snapshotDesignBeforeAgentEdit } from "../server/lib/design-versions.js";
 import { assertVisualEditCapabilityDesign } from "../server/lib/visual-edit-capability.js";
 import {
+  migrateLegacyTokens,
+  withoutTokenKeys,
+} from "../shared/design-token-store.js";
+import {
   isSafeCssTokenValue,
   readTweakSelectionsRevision,
   tweakSelectionsHash,
@@ -84,13 +88,19 @@ export default defineAction({
   }),
   capabilityScopes: ["visual-edit"],
   run: async (
-    { designId, selections, expectedSelectionsHash, inFlightSelectionsHash },
+    {
+      designId,
+      selections: rawSelections,
+      expectedSelectionsHash,
+      inFlightSelectionsHash,
+    },
     context,
   ) => {
     assertVisualEditCapabilityDesign(designId);
     await assertAccess("design", designId, "editor");
     await snapshotDesignBeforeAgentEdit(designId, context);
 
+    const selections = withoutTokenKeys(rawSelections);
     const readSelections = (data: DesignDataRecord) =>
       data.tweakSelections &&
       typeof data.tweakSelections === "object" &&
@@ -125,8 +135,11 @@ export default defineAction({
         }
         if (alreadyApplied) return prevData;
         return {
-          ...prevData,
-          tweakSelections: { ...persistedSelections, ...selections },
+          ...migrateLegacyTokens(prevData),
+          tweakSelections: {
+            ...withoutTokenKeys(persistedSelections),
+            ...selections,
+          },
           tweaksAppliedAt: updatedAt,
         };
       },

@@ -60,14 +60,14 @@ describe("dispatch Tailwind styles", () => {
     );
   });
 
-  it("keeps the full-page composer on the shared wide width contract", () => {
+  it("caps the home composer at the hero column width", () => {
     const stylesheet = fs.readFileSync(
-      path.join(packageRoot, "src/styles/dispatch.css"),
+      path.join(packageRoot, "src/styles/home.css"),
       "utf-8",
     );
 
     expect(stylesheet).toMatch(
-      /\.dispatch-chat-panel\.agentkit-chat\[data-empty=\\?"true\\?"\]\[data-empty-composer-placement=\\?"center\\?"\][\s\S]*?\.agent-composer-area \{[\s\S]*?max-width: min\(750px, 100%\);/,
+      /\.dispatch-chat-panel\s+\.agentkit-chat\[data-empty="true"\]\[data-empty-composer-placement="center"\]\s+\.agent-composer-area \{[\s\S]*?max-width: 800px;/,
     );
   });
 

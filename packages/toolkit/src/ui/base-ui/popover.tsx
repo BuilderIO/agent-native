@@ -6,8 +6,12 @@ import { Popover as BasePopover } from "@base-ui/react/popover";
 import * as React from "react";
 
 import { cn } from "../../utils.js";
+import { scopePortal } from "./overlay-scope.js";
+import { partClassName } from "./part-class.js";
 import { splitPositionerProps } from "./positioning.js";
 import { splitProps } from "./props.js";
+
+const PopoverPortal = scopePortal(BasePopover.Portal);
 
 /**
  * A floating panel that opens from a button for related content or controls, on
@@ -31,10 +35,6 @@ export const PopoverTrigger = BasePopover.Trigger;
  */
 export const PopoverClose = BasePopover.Close;
 
-type PopupProps = Omit<BasePopover.Popup.Props, "className"> & {
-  className?: string;
-};
-
 type PositionerProps = Pick<
   BasePopover.Positioner.Props,
   | "anchor"
@@ -51,13 +51,17 @@ type PositionerProps = Pick<
   | "positionMethod"
 >;
 
-type PopoverPopupProps = PopupProps &
+type PopoverPopupProps = BasePopover.Popup.Props &
   PositionerProps &
   PopoverPopupOwnProps & {
     /** Where the popover mounts; the document body by default. */
     container?: BasePopover.Portal.Props["container"];
     /** Keep the popup in the DOM while closed. */
     keepMounted?: boolean;
+    /** Hides the popup when its anchor is clipped. */
+    hideWhenDetached?: boolean;
+    /** The panel's width: pixels, or a CSS length such as `var(--anchor-width)`. */
+    width?: number | string;
   };
 
 /**
@@ -68,13 +72,39 @@ type PopoverPopupProps = PopupProps &
  */
 const PopoverPopup = React.forwardRef<HTMLDivElement, PopoverPopupProps>(
   (props, ref) => {
-    const [attributes, { className, container, keepMounted, ...rest }] =
-      splitProps(popoverPopupProps, props);
+    const [
+      attributes,
+      {
+        className,
+        container,
+        hideWhenDetached,
+        keepMounted,
+        width,
+        style,
+        ...rest
+      },
+    ] = splitProps(popoverPopupProps, props);
     const [positioner, popup] = splitPositionerProps(rest);
+    const widthStyle =
+      width === undefined
+        ? undefined
+        : ({
+            "--popover-width": typeof width === "number" ? `${width}px` : width,
+          } as React.CSSProperties);
+    const sized =
+      widthStyle === undefined
+        ? style
+        : typeof style === "function"
+          ? (state: BasePopover.Popup.State) => ({
+              ...style(state),
+              ...widthStyle,
+            })
+          : { ...style, ...widthStyle };
     return (
-      <BasePopover.Portal container={container} keepMounted={keepMounted}>
+      <PopoverPortal container={container} keepMounted={keepMounted}>
         <BasePopover.Positioner
           className="popover-positioner"
+          data-hide-when-detached={hideWhenDetached ? "" : undefined}
           align="center"
           sideOffset={4}
           {...positioner}
@@ -82,12 +112,13 @@ const PopoverPopup = React.forwardRef<HTMLDivElement, PopoverPopupProps>(
           <BasePopover.Popup
             ref={ref}
             data-slot="popover-content"
-            className={cn("popover-popup", className)}
+            className={partClassName("popover-popup", className)}
             {...popup}
             {...attributes}
+            style={sized}
           />
         </BasePopover.Positioner>
-      </BasePopover.Portal>
+      </PopoverPortal>
     );
   },
 );
@@ -100,15 +131,53 @@ PopoverPopup.displayName = "PopoverPopup";
  */
 const PopoverTitle = React.forwardRef<
   HTMLHeadingElement,
-  Omit<BasePopover.Title.Props, "className"> & { className?: string }
+  BasePopover.Title.Props
 >(({ className, ...props }, ref) => (
   <BasePopover.Title
     ref={ref}
-    className={cn("popover-title", className)}
+    className={partClassName("popover-title", className)}
     {...props}
   />
 ));
 PopoverTitle.displayName = "PopoverTitle";
+
+/**
+ * A row at the top of the popover: an optional leading icon, the title (with an
+ * optional accessory beside it) and trailing actions. Children are the title.
+ *
+ * @import import { PopoverHeader } from "@agent-native/toolkit/ui/base-ui/popover";
+ */
+const PopoverHeader = React.forwardRef<
+  HTMLDivElement,
+  Omit<React.ComponentPropsWithoutRef<"div">, "title"> & {
+    icon?: React.ReactNode;
+    accessory?: React.ReactNode;
+    actions?: React.ReactNode;
+  }
+>(({ className, icon, accessory, actions, children, ...props }, ref) => (
+  <div ref={ref} className={cn("popover-header", className)} {...props}>
+    {icon ? <span className="popover-header-icon">{icon}</span> : null}
+    <div className="popover-header-title">
+      {children}
+      {accessory}
+    </div>
+    {actions ? <div className="popover-header-actions">{actions}</div> : null}
+  </div>
+));
+PopoverHeader.displayName = "PopoverHeader";
+
+/**
+ * The popover's content stack, under the header.
+ *
+ * @import import { PopoverBody } from "@agent-native/toolkit/ui/base-ui/popover";
+ */
+const PopoverBody = React.forwardRef<
+  HTMLDivElement,
+  React.ComponentPropsWithoutRef<"div">
+>(({ className, ...props }, ref) => (
+  <div ref={ref} className={cn("popover-body", className)} {...props} />
+));
+PopoverBody.displayName = "PopoverBody";
 
 /**
  * A sentence under the title that the popover is described by.
@@ -117,11 +186,11 @@ PopoverTitle.displayName = "PopoverTitle";
  */
 const PopoverDescription = React.forwardRef<
   HTMLParagraphElement,
-  Omit<BasePopover.Description.Props, "className"> & { className?: string }
+  BasePopover.Description.Props
 >(({ className, ...props }, ref) => (
   <BasePopover.Description
     ref={ref}
-    className={cn("popover-description", className)}
+    className={partClassName("popover-description", className)}
     {...props}
   />
 ));
@@ -132,20 +201,21 @@ PopoverDescription.displayName = "PopoverDescription";
  *
  * @import import { PopoverArrow } from "@agent-native/toolkit/ui/base-ui/popover";
  */
-const PopoverArrow = React.forwardRef<
-  HTMLDivElement,
-  Omit<BasePopover.Arrow.Props, "className"> & { className?: string }
->(({ className, ...props }, ref) => (
-  <BasePopover.Arrow
-    ref={ref}
-    className={cn("popover-arrow", className)}
-    {...props}
-  />
-));
+const PopoverArrow = React.forwardRef<HTMLDivElement, BasePopover.Arrow.Props>(
+  ({ className, ...props }, ref) => (
+    <BasePopover.Arrow
+      ref={ref}
+      className={partClassName("popover-arrow", className)}
+      {...props}
+    />
+  ),
+);
 PopoverArrow.displayName = "PopoverArrow";
 
 export {
   PopoverArrow,
+  PopoverBody,
+  PopoverHeader,
   PopoverPopup,
   PopoverDescription,
   PopoverTitle,

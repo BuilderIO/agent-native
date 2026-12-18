@@ -10,6 +10,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   Autocomplete,
+  AutocompleteTrigger,
   AutocompleteClear,
   AutocompleteCollection,
   AutocompleteEmpty,
@@ -41,7 +42,7 @@ function Sample({
   onValueChange?: (value: string) => void;
   input?: Pick<
     AutocompleteInputProps,
-    "size" | "variant" | "color" | "radius" | "disabled"
+    "className" | "style" | "size" | "variant" | "color" | "radius" | "disabled"
   >;
   popup?: Pick<AutocompletePopupProps, "variant" | "color" | "highContrast">;
 }) {
@@ -49,7 +50,7 @@ function Sample({
     <Autocomplete items={FRUITS} onValueChange={onValueChange}>
       <AutocompleteInput aria-label="Fruit" {...input}>
         <InputSlot side="right">
-          <AutocompleteClear />
+          <AutocompleteClear render={<button data-action="clear" />} />
         </InputSlot>
       </AutocompleteInput>
       <AutocompletePopup {...popup}>
@@ -89,7 +90,348 @@ async function key(name: string) {
   });
 }
 
+function highlighted() {
+  return document.getElementById(
+    input().getAttribute("aria-activedescendant") ?? "",
+  )?.textContent;
+}
+
 describe("Autocomplete", () => {
+  it.each(["data-backed", "compound"] as const)(
+    "keeps a keyboard-highlighted result when %s results are reordered",
+    async (kind) => {
+      const onChoose = vi.fn();
+      function Result({ item }: { item: string }) {
+        return (
+          <AutocompleteItem value={item} onClick={() => onChoose(item)}>
+            {item}
+          </AutocompleteItem>
+        );
+      }
+      const sample = (items: string[]) => (
+        <Autocomplete
+          items={kind === "data-backed" ? items : undefined}
+          inline
+          open
+          filter={null}
+          autoHighlight="always"
+        >
+          <AutocompleteInput aria-label="Fruit" />
+          <AutocompleteList>
+            {kind === "data-backed"
+              ? (item: string) => <Result key={item} item={item} />
+              : items.map((item) => <Result key={item} item={item} />)}
+          </AutocompleteList>
+        </Autocomplete>
+      );
+      const view = render(sample(["Ask agent"]));
+      await type("fruit");
+      expect(highlighted()).toBe("Ask agent");
+      view.rerender(sample(["Apple", "Banana", "Ask agent"]));
+      expect(highlighted()).toBe("Apple");
+
+      await key("ArrowDown");
+      expect(highlighted()).toBe("Banana");
+      await act(async () => {
+        view.rerender(sample(["Cherry", "Apple", "Banana", "Ask agent"]));
+      });
+      expect(highlighted()).toBe("Banana");
+      await key("Enter");
+      expect(onChoose).toHaveBeenCalledExactlyOnceWith("Banana");
+    },
+  );
+
+  it("restores a recreated item across groups while pointer highlighting is off", async () => {
+    type Choice = { key: string; label: string };
+    type Group = { name: string; items: Choice[] };
+    const onChoose = vi.fn();
+    const onMouseMove = vi.fn();
+    const sample = (groups: Group[]) => (
+      <Autocomplete<Choice>
+        items={groups}
+        inline
+        open
+        autoHighlight="always"
+        highlightItemOnHover={false}
+        getItemId={(item) => item.key}
+        itemToStringValue={(item) => item.label}
+      >
+        <AutocompleteInput aria-label="Fruit" />
+        <AutocompleteList>
+          {(group: Group) => (
+            <AutocompleteGroup key={group.name} items={group.items}>
+              <AutocompleteGroupLabel>{group.name}</AutocompleteGroupLabel>
+              <AutocompleteCollection>
+                {(item: Choice) => (
+                  <AutocompleteItem
+                    key={item.key}
+                    value={item}
+                    render={<div data-choice={item.key} />}
+                    onMouseMove={onMouseMove}
+                    onClick={() => onChoose(item.key)}
+                  >
+                    {item.label}
+                  </AutocompleteItem>
+                )}
+              </AutocompleteCollection>
+            </AutocompleteGroup>
+          )}
+        </AutocompleteList>
+      </Autocomplete>
+    );
+
+    const view = render(
+      sample([
+        {
+          name: "Current",
+          items: [
+            { key: "a", label: "Apple" },
+            { key: "b", label: "Banana" },
+          ],
+        },
+        { name: "Other", items: [{ key: "c", label: "Cherry" }] },
+      ]),
+    );
+    await key("ArrowDown");
+    expect(highlighted()).toBe("Banana");
+    fireEvent.mouseMove(screen.getByRole("option", { name: "Cherry" }));
+    expect(highlighted()).toBe("Banana");
+    expect(onMouseMove).toHaveBeenCalledTimes(1);
+
+    await act(async () => {
+      view.rerender(
+        sample([
+          {
+            name: "Current",
+            items: [
+              { key: "d", label: "Date" },
+              { key: "a", label: "Apple" },
+            ],
+          },
+          {
+            name: "Other",
+            items: [
+              { key: "c", label: "Cherry" },
+              { key: "b", label: "Ripe banana" },
+            ],
+          },
+        ]),
+      );
+    });
+    expect(highlighted()).toBe("Ripe banana");
+    expect(onMouseMove).toHaveBeenCalledTimes(1);
+    await key("Enter");
+    expect(onChoose).toHaveBeenCalledExactlyOnceWith("b");
+  });
+
+  it("keeps a pointer-highlighted result until a new query resets it", async () => {
+    const sample = (items: string[]) => (
+      <Autocomplete
+        items={items}
+        inline
+        open
+        filter={null}
+        autoHighlight="always"
+      >
+        <AutocompleteInput aria-label="Fruit" />
+        <AutocompleteList>
+          {(item: string) => (
+            <AutocompleteItem key={item} value={item}>
+              {item}
+            </AutocompleteItem>
+          )}
+        </AutocompleteList>
+      </Autocomplete>
+    );
+    const view = render(sample(["Apple", "Banana"]));
+    fireEvent.mouseMove(screen.getByRole("option", { name: "Banana" }));
+    expect(highlighted()).toBe("Banana");
+
+    await act(async () => {
+      view.rerender(sample(["Cherry", "Apple", "Banana"]));
+    });
+    expect(highlighted()).toBe("Banana");
+    await type("new search");
+    expect(highlighted()).toBe("Cherry");
+    view.rerender(sample(["Apricot", "Cherry", "Apple", "Banana"]));
+    expect(highlighted()).toBe("Apricot");
+  });
+
+  it("does not restore a removed result when it returns", async () => {
+    const sample = (items: string[]) => (
+      <Autocomplete
+        items={items}
+        inline
+        open
+        filter={null}
+        autoHighlight="always"
+      >
+        <AutocompleteInput aria-label="Fruit" />
+        <AutocompleteList>
+          {(item: string) => (
+            <AutocompleteItem key={item} value={item}>
+              {item}
+            </AutocompleteItem>
+          )}
+        </AutocompleteList>
+      </Autocomplete>
+    );
+    const view = render(sample(["Apple", "Banana"]));
+    await key("ArrowDown");
+    expect(highlighted()).toBe("Banana");
+    await act(async () => {
+      view.rerender(sample(["Cherry"]));
+    });
+    expect(highlighted()).toBe("Cherry");
+    await act(async () => {
+      view.rerender(sample(["Cherry", "Banana"]));
+    });
+    expect(highlighted()).toBe("Cherry");
+  });
+
+  it("clears deliberate selection when a controlled popup closes", async () => {
+    const sample = (items: string[], open: boolean) => (
+      <Autocomplete
+        items={items}
+        open={open}
+        filter={null}
+        autoHighlight="always"
+      >
+        <AutocompleteInput aria-label="Fruit" />
+        <AutocompletePopup>
+          <AutocompleteList>
+            {(item: string) => (
+              <AutocompleteItem key={item} value={item}>
+                {item}
+              </AutocompleteItem>
+            )}
+          </AutocompleteList>
+        </AutocompletePopup>
+      </Autocomplete>
+    );
+    const view = render(sample(["Apple", "Banana"], true));
+    await key("ArrowDown");
+    expect(highlighted()).toBe("Banana");
+    await act(async () => {
+      view.rerender(sample(["Cherry", "Apple", "Banana"], false));
+    });
+    expect(input().getAttribute("aria-expanded")).toBe("false");
+    await act(async () => {
+      view.rerender(sample(["Cherry", "Apple", "Banana"], true));
+    });
+    expect(highlighted()).toBe("Cherry");
+  });
+
+  it("updates frame classes and styles as the popup opens and closes", async () => {
+    render(
+      <Sample
+        input={{
+          className: (state) => (state.open ? "expanded" : undefined),
+          style: (state) => ({ opacity: state.open ? 1 : 0.9 }),
+        }}
+      />,
+    );
+    const field = screen.getByRole("combobox");
+    const frame = field.closest<HTMLElement>(".input");
+    expect(frame?.style.opacity).toBe("0.9");
+    await act(async () => {
+      fireEvent.keyDown(field, { key: "ArrowDown" });
+    });
+    await screen.findByRole("listbox");
+    expect(frame?.classList.contains("expanded")).toBe(true);
+    expect(frame?.style.opacity).toBe("1");
+    await act(async () => {
+      fireEvent.keyDown(field, { key: "Escape" });
+    });
+    expect(frame?.classList.contains("expanded")).toBe(false);
+    expect(frame?.style.opacity).toBe("0.9");
+  });
+
+  it("keeps default action names when an optional label is undefined", () => {
+    render(
+      <Autocomplete items={["Rust"]} defaultValue="Rust">
+        <AutocompleteInput aria-label="Language">
+          <AutocompleteTrigger aria-label={undefined} />
+          <AutocompleteClear aria-label={undefined} />
+        </AutocompleteInput>
+      </Autocomplete>,
+    );
+    expect(
+      screen.getByRole("button", { name: "Show suggestions" }),
+    ).toBeDefined();
+    expect(screen.getByRole("button", { name: "Clear" })).toBeDefined();
+  });
+
+  it("preserves the accessible names of rendered action buttons", () => {
+    render(
+      <Autocomplete items={["Rust"]} defaultValue="Rust">
+        <AutocompleteInput aria-label="Language">
+          <AutocompleteTrigger render={<button>Choose language</button>} />
+          <AutocompleteClear render={<button title="Reset language" />} />
+        </AutocompleteInput>
+      </Autocomplete>,
+    );
+    expect(
+      screen.getByRole("button", { name: "Choose language" }),
+    ).toBeDefined();
+    expect(
+      screen.getByRole("button", { name: "Reset language" }),
+    ).toBeDefined();
+  });
+
+  it("uses the visible names of custom trigger and clear actions", () => {
+    render(
+      <Autocomplete items={["Rust"]} defaultValue="Rust">
+        <AutocompleteInput aria-label="Language">
+          <AutocompleteTrigger render={<button />}>
+            <span>Choose language</span>
+          </AutocompleteTrigger>
+          <AutocompleteClear render={<button />}>
+            <span>Reset language</span>
+          </AutocompleteClear>
+        </AutocompleteInput>
+      </Autocomplete>,
+    );
+    expect(
+      screen.getByRole("button", { name: "Choose language" }),
+    ).toBeDefined();
+    expect(
+      screen.getByRole("button", { name: "Reset language" }),
+    ).toBeDefined();
+  });
+
+  it("keeps each inline list associated with its own named input", () => {
+    render(
+      <>
+        {["Source", "Destination"].map((label) => (
+          <Autocomplete
+            key={label}
+            aria-label={label}
+            items={FRUITS}
+            inline
+            open
+          >
+            <AutocompleteInput aria-label={label + " search"} />
+            <AutocompleteList>
+              {(fruit: string) => (
+                <AutocompleteItem key={fruit} value={fruit}>
+                  {fruit}
+                </AutocompleteItem>
+              )}
+            </AutocompleteList>
+          </Autocomplete>
+        ))}
+      </>,
+    );
+    for (const label of ["Source", "Destination"]) {
+      const list = screen.getByRole("listbox", { name: label });
+      expect(
+        screen
+          .getByRole("combobox", { name: label + " search" })
+          .getAttribute("aria-controls"),
+      ).toBe(list.id);
+    }
+  });
   it("draws the field as the input part with Input's defaults", () => {
     render(<Sample />);
     const frame = input().parentElement;
@@ -133,8 +475,9 @@ describe("Autocomplete", () => {
     const listbox = await screen.findByRole("listbox");
     expect(listbox.classList.contains("autocomplete-list")).toBe(true);
     const popup = listbox.closest<HTMLElement>(".autocomplete-popup");
-    expect(popup?.dataset.variant).toBe("soft");
-    expect(popup?.dataset.color).toBe("gray");
+    // oracle-change: popups default to the solid accent highlight, the menu's selection style
+    expect(popup?.dataset.variant).toBe("solid");
+    expect(popup?.dataset.color).toBe("accent");
     expect(popup?.dataset.size).toBe("sm");
     expect(popup?.parentElement?.className).toContain(
       "autocomplete-positioner",
@@ -202,6 +545,7 @@ describe("Autocomplete", () => {
     await type("ban");
     const clear = screen.getByRole("button", { name: "Clear", hidden: true });
     expect(clear.className).toContain("autocomplete-clear");
+    expect(clear.dataset.action).toBe("clear");
     await act(async () => {
       fireEvent.click(clear);
     });
@@ -254,8 +598,9 @@ describe("Autocomplete", () => {
       </Autocomplete>,
     );
     const list = screen.getByRole("listbox");
-    expect(list.dataset.variant).toBe("soft");
-    expect(list.dataset.color).toBe("gray");
+    // oracle-change: popups default to the solid accent highlight
+    expect(list.dataset.variant).toBe("solid");
+    expect(list.dataset.color).toBe("accent");
     expect(list.dataset.size).toBe("md");
     expect(screen.getAllByRole("option")).toHaveLength(4);
   });

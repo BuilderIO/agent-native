@@ -29,6 +29,7 @@ export default defineAction({
       .describe("Assignee email, or null to clear the assignment."),
   }),
   http: { method: "POST" },
+  mcpTool: "search",
   run: async (args) => {
     return updateErrorIssue(resolveScope(), args.id, {
       status: args.status,

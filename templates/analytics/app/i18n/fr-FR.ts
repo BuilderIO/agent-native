@@ -759,7 +759,7 @@ export default {
     uploadFile: "Télécharger le fichier",
     googleSheetsExport: "Export Google Sheets",
     googleSheetsExportDescription:
-      "Exportez les rapports du tableau de bord vers Google Sheets grâce à une connexion Google partagée.",
+      "Exportez les rapports du tableau de bord vers Google Sheets dans votre propre Google Drive.",
     connected: "Connecté",
     googleSheets: "Google Sheets",
     open: "Ouvrir",
@@ -989,6 +989,13 @@ export default {
     chartTypeFunnel: "Entonnoir",
     chartTypeHeatmap: "Carte thermique",
     chartTypeCallout: "Alerte",
+    chartTypeScatter: "Nuage de points",
+    chartTypeRadar: "Radar",
+    chartTypeRadialBar: "Barres radiales",
+    chartTypeTreemap: "Carte proportionnelle",
+    chartTypeSunburst: "Rayons de soleil",
+    chartTypeSankey: "Sankey",
+    chartTypeWaterfall: "Cascade",
     chartTypeSection: "Section",
     chartTypeExtension: "Visualisation personnalisée",
     failedToSavePanel: "Échec de l'enregistrement du panneau",
@@ -1409,6 +1416,10 @@ export default {
     collapseDescription: "Réduire la description",
     expandDescription: "Développer la description",
     drilldownChartPoints: "Points du graphique",
+    drilldownMetricAggregateOnly:
+      "Cette tuile n’a pas de requête d’enregistrements : voici le résultat de sa propre requête.",
+    chartCsvIncomplete:
+      "Export incomplet : la requête n’a renvoyé qu’une partie de ses lignes.",
     drilldownPreviousPage: "Page précédente des points du graphique",
     drilldownNextPage: "Page suivante des points du graphique",
     drilldownPageRange: "Affichage de {{start}} à {{end}} sur {{total}}",
@@ -2215,6 +2226,10 @@ export default {
     flagsUnavailable: "Les indicateurs de fonctionnalités sont indisponibles",
     flagsUnreachable:
       "Le répertoire de l'espace de travail est inaccessible. Réessayez lorsqu'il sera disponible.",
+    verifiedFlagChangeOrg:
+      "Vérifié à {{time}} : {{flag}} dans {{app}} est réglé sur {{availability}} pour cette organisation.",
+    verifiedFlagChangeGlobal:
+      "Vérifié à {{time}} : {{flag}} dans {{app}} est réglé sur {{availability}} pour toutes les organisations.",
     flagsEmpty: "Aucune application n'a signalé d'indicateur",
     flagsEmptyDetail:
       "Les indicateurs enregistrés apparaîtront ici lorsque les applications connectées seront prêtes.",
@@ -2287,6 +2302,12 @@ export default {
     addDefinition: "Ajouter une définition",
     adminOnlyNote:
       "Seuls les administrateurs de l'organisation peuvent modifier les définitions.",
+    dbtEmpty: "Aucune métrique dbt pour l’instant.",
+    dbtLoadFailed: "Impossible de charger les métriques dbt. Réessayez.",
+    dbtNotConnected:
+      "Connectez dbt Cloud dans Paramètres › Intégrations pour afficher ses métriques ici.",
+    dbtPartial: "Certaines métriques dbt n’ont pas pu être lues.",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "Définitions",
     edit: "Modifier",
     editNamed: "Modifier {{name}}",
@@ -2336,12 +2357,7 @@ export default {
     scheduleFailed: "La planification n’a pas pu être enregistrée.",
     saving: "Enregistrement…",
     saveSchedule: "Enregistrer la planification",
-    dbtRepository: "dépôt dbt",
-    repository: "Dépôt",
-    repositoryReadFailed: "Le dépôt n’a pas pu être chargé.",
     notSet: "Non défini",
-    saveRepository: "Enregistrer le dépôt",
-    repositoryFailed: "Le dépôt n’a pas pu être enregistré.",
     runRunning: "En cours",
     runSucceeded: "Réussie",
     runFailed: "Échec",
@@ -2353,6 +2369,16 @@ export default {
     noRuns: "Aucune création d’index n’a encore été exécutée.",
     dictionary: "Dictionnaire",
     dbtStatus: "Statut",
+    dbtMcp: "MCP dbt",
+    dbtMcpEndpoint: "Point de terminaison",
+    dbtMcpAvailable: "Disponible pour l’agent",
+    dbtMcpUnavailable: "Indisponible",
+    dbtMcpNeedsConnection:
+      "Nécessite une connexion Semantic Layer fonctionnelle.",
+    dbtMcpUnsupportedHost:
+      "L’URL du Semantic Layer ne désigne pas un hôte de compte dbt Cloud.",
+    dbtMcpSeveralConnections:
+      "Analytics dispose de plusieurs connexions dbt : l’agent ne sait donc pas quel MCP de compte utiliser. N’en gardez qu’une.",
     dbtEnvironmentId: "ID d’environnement",
     dbtEnvironmentPlaceholder: "Exemple : 123456",
     dbtSemanticLayerUrl: "URL de base de Semantic Layer",
@@ -2363,11 +2389,20 @@ export default {
     dbtAdminOnly:
       "Seuls les administrateurs de l’organisation peuvent modifier cette connexion.",
     dbtReadFailed: "La connexion dbt n’a pas pu être chargée.",
+    dbtConnectionRestricted:
+      "Analytics dispose d'une connexion dbt limitée à d'autres personnes, vous ne pouvez donc ni la voir ni la modifier ici. Un administrateur peut modifier son accès dans les paramètres de connexion de l'espace de travail.",
     dbtSeveralConnections:
       "Plusieurs connexions dbt sont accordées à Analytics, donc ce panneau ne peut en modifier aucune. Supprimez les connexions en trop dans Paramètres → Intégrations pour n'en garder qu'une.",
     dbtSave: "Enregistrer la connexion",
     dbtChecking: "Vérification",
     dbtSaveFailed: "La connexion dbt n’a pas pu être enregistrée.",
+    dbtDisconnect: "Déconnecter",
+    dbtDisconnectTitle: "Déconnecter dbt Cloud ?",
+    dbtDisconnectDescription:
+      "Analytics cesse d’utiliser ce compte dbt, et le jeton dbt de l’organisation est supprimé, sauf si la connexion dbt d’une autre app l’utilise encore. Pour utiliser un autre compte dbt, configurez-le à nouveau ensuite.",
+    dbtDisconnectFailed: "Impossible de déconnecter dbt Cloud.",
+    dbtTokenCleanupFailed:
+      "dbt Cloud est déconnecté, mais son jeton enregistré n'a pas pu être supprimé. Déconnectez à nouveau pour le supprimer.",
   },
   dataNotes: {
     since: "Depuis le {{date}}",
@@ -2379,6 +2414,15 @@ export default {
     addedBy: "Ajouté par {{email}}",
     more: "+{{count}} de plus",
     flagLabel: "Notes sur les données",
+  },
+  citedIn: {
+    menu: "Cité dans",
+    menuTooltip: "Pages Content contenant des graphiques de ce tableau de bord",
+    empty:
+      "Aucune page Content que vous pouvez ouvrir ne contient encore de graphiques de ce tableau de bord",
+    unavailable: "Impossible de joindre Content. Réessayez dans une minute.",
+    untitledPage: "Sans titre",
+    more: "Content n'a vérifié que les pages modifiées le plus récemment ; il peut y en avoir d'autres.",
   },
   annotations: {
     menu: "Annotations",

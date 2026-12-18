@@ -27,6 +27,7 @@ type ReactRouterManifestRoute = {
   clientLoaderModule?: string;
   hydrateFallbackModule?: string;
   imports?: string[];
+  css?: string[];
 };
 
 type ReactRouterManifest = {
@@ -42,6 +43,11 @@ type WarmupRouteObject = {
 
 type LinkWarmupMode = Exclude<AgentNativeRouteWarmupStrategy, "off" | "marked">;
 
+type NetworkInformationLike = {
+  saveData?: boolean;
+  effectiveType?: string;
+};
+
 declare global {
   interface Window {
     __reactRouterContext?: { basename?: string };
@@ -50,6 +56,7 @@ declare global {
 }
 
 const PREFETCH_ATTR = "data-an-prefetch";
+const PREFETCH_HREF_ATTR = "data-an-prefetch-href";
 // WebKit checks once, 3 seconds after the window's load event, for link
 // preloads nothing has used yet, and logs "was preloaded using link preload but
 // not used within a few seconds" for each one. Warmed route modules are for
@@ -63,8 +70,15 @@ const PREFETCH_ATTR = "data-an-prefetch";
 // event would still be reported; the HTTP cache and intent preloads cover clicks
 // meanwhile.
 const MODULE_WARMUP_DELAY_AFTER_LOAD_MS = 4_000;
+const IDLE_MANIFEST_LOAD_FALLBACK_MS = 2_500;
+const IDLE_MANIFEST_BATCH_SIZE = 2;
+const IDLE_MANIFEST_BATCH_DELAY_MS = 60;
+const IDLE_MANIFEST_MAX_ASSETS = 32;
+const VIEWPORT_OBSERVER_ROOT_MARGIN = "300px 0px";
+
 const warmedDataRoutes = new Set<string>();
 const warmedRouteAssets = new Set<string>();
+const warmedCssAssets = new Set<string>();
 const fetchedRouteAssets = new Set<string>();
 // A later scan retries a failed fetch, at most twice and no sooner than 5
 // seconds after the last failure, so page updates during an outage don't set
@@ -82,6 +96,32 @@ let cachedManifestRouteTree: WarmupRouteObject[] = [];
 
 export interface AgentNativeRouteWarmupProps {
   config?: AgentNativeRouteWarmupConfigInput;
+}
+
+export interface WarmRouteOptions {
+  data?: boolean;
+  intent?: boolean;
+}
+
+function isWebKitEngine(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent || "";
+  return (
+    /AppleWebKit/i.test(ua) &&
+    !/Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS/i.test(ua)
+  );
+}
+
+function isSlowOrSaveDataConnection(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const connection = (
+    navigator as Navigator & { connection?: NetworkInformationLike }
+  ).connection;
+  if (!connection) return false;
+  if (connection.saveData) return true;
+  return (
+    connection.effectiveType === "2g" || connection.effectiveType === "slow-2g"
+  );
 }
 
 function parseBuildTimeRouteWarmupConfig(
@@ -126,6 +166,12 @@ function normalizeBasename(basename: string | undefined): string {
   return basename.startsWith("/") ? basename.replace(/\/+$/, "") : "/";
 }
 
+function isWithinBasename(pathname: string): boolean {
+  const basename = normalizeBasename(window.__reactRouterContext?.basename);
+  if (basename === "/") return true;
+  return pathname === basename || pathname.startsWith(`${basename}/`);
+}
+
 function stripBasename(pathname: string): string {
   const basename = normalizeBasename(window.__reactRouterContext?.basename);
   if (basename === "/") return pathname;
@@ -155,17 +201,24 @@ function hrefUrl(href: string): URL | null {
 
 function isWarmableRouteUrl(url: URL): boolean {
   if (url.origin !== window.location.origin) return false;
+  if (!isWithinBasename(url.pathname)) return false;
   if (url.pathname === window.location.pathname && url.hash) return false;
   if (isServerServedPath(url.pathname)) return false;
   if (/\.\w+$/.test(url.pathname)) return false;
   return true;
 }
 
-function isWarmableAnchor(link: HTMLAnchorElement): boolean {
-  if (link.hasAttribute("download")) return false;
-  if (link.target && link.target !== "_self") return false;
-  const url = hrefUrl(link.href);
-  return url ? isWarmableRouteUrl(url) : false;
+function hrefForWarmableElement(element: Element): string | null {
+  if (element instanceof HTMLAnchorElement) {
+    if (element.hasAttribute("download")) return null;
+    if (element.target && element.target !== "_self") return null;
+    const url = hrefUrl(element.href);
+    return url && isWarmableRouteUrl(url) ? url.href : null;
+  }
+  const explicitHref = element.getAttribute(PREFETCH_HREF_ATTR)?.trim();
+  if (!explicitHref) return null;
+  const url = hrefUrl(explicitHref);
+  return url && isWarmableRouteUrl(url) ? url.href : null;
 }
 
 function dataRouteUrlForHref(href: string): string | null {
@@ -208,50 +261,26 @@ function dataRouteUrlsForHref(href: string): string[] {
   });
   if (loaderRoutes.length === 0) return [];
 
-  const serverLoaderRoutes = loaderRoutes.filter((match) => {
-    const routeId = match.route.id;
-    const route = routeId ? routes[routeId] : undefined;
-    if (!route) return false;
-    return !route.hasClientLoader && !route.clientLoaderModule;
-  });
-  const clientLoaderRoutes = loaderRoutes.filter((match) => {
-    const routeId = match.route.id;
+  const isClientLoaderRoute = (routeId: string | undefined) => {
     const route = routeId ? routes[routeId] : undefined;
     return (
       route?.hasClientLoader === true || Boolean(route?.clientLoaderModule)
     );
-  });
-
-  const routeDataUrls: string[] = [];
-  const addRouteDataUrl = (routeIds?: string[]) => {
-    const routeDataUrl = new URL(dataUrl);
-    stripEmptyIndexParams(routeDataUrl);
-    if (routeIds?.length) {
-      routeDataUrl.searchParams.set("_routes", routeIds.join(","));
-    }
-    routeDataUrls.push(routeDataUrl.href);
   };
-
-  if (serverLoaderRoutes.length > 0) {
-    addRouteDataUrl(
-      clientLoaderRoutes.length > 0
-        ? serverLoaderRoutes
-            .map((match) => match.route.id)
-            .filter((routeId): routeId is string => Boolean(routeId))
-        : undefined,
+  const serverLoaderRouteIds = loaderRoutes
+    .map((match) => match.route.id)
+    .filter(
+      (routeId): routeId is string =>
+        Boolean(routeId) && !isClientLoaderRoute(routeId),
     );
-  }
+  if (serverLoaderRouteIds.length === 0) return [];
 
-  for (const match of clientLoaderRoutes) {
-    const routeId = match.route.id;
-    if (!routeId) continue;
-    const routeDataUrl = new URL(dataUrl);
-    stripEmptyIndexParams(routeDataUrl);
-    routeDataUrl.searchParams.set("_routes", routeId);
-    routeDataUrls.push(routeDataUrl.href);
+  const routeDataUrl = new URL(dataUrl);
+  stripEmptyIndexParams(routeDataUrl);
+  if (serverLoaderRouteIds.length < loaderRoutes.length) {
+    routeDataUrl.searchParams.set("_routes", serverLoaderRouteIds.join(","));
   }
-
-  return routeDataUrls;
+  return [routeDataUrl.href];
 }
 
 function stripEmptyIndexParams(url: URL): void {
@@ -338,35 +367,61 @@ export function isClientRouteUrl(url: URL): boolean {
   );
 }
 
-function assetUrlForManifestPath(assetPath: string): string | null {
+const JS_ASSET_PATH_RE = /\/assets\/[^/?#]+\.m?js$/;
+const CSS_ASSET_PATH_RE = /\/assets\/[^/?#]+\.css$/;
+
+function assetUrlForManifestPath(
+  assetPath: string,
+  pattern: RegExp = JS_ASSET_PATH_RE,
+): string | null {
   try {
     const url = new URL(assetPath, window.location.origin);
     if (url.origin !== window.location.origin) return null;
-    if (!/\/assets\/[^/?#]+\.m?js$/.test(url.pathname)) return null;
+    if (!pattern.test(url.pathname)) return null;
     return url.href;
   } catch {
     return null;
   }
 }
 
+function moduleAssetUrlsForRoute(route: ReactRouterManifestRoute): string[] {
+  const assetUrls: string[] = [];
+  for (const assetPath of [
+    route.module,
+    route.clientActionModule,
+    route.clientLoaderModule,
+    route.hydrateFallbackModule,
+    ...(route.imports ?? []),
+  ]) {
+    if (!assetPath) continue;
+    const assetUrl = assetUrlForManifestPath(assetPath, JS_ASSET_PATH_RE);
+    if (assetUrl) assetUrls.push(assetUrl);
+  }
+  return assetUrls;
+}
+
+function cssAssetUrlsForRoute(route: ReactRouterManifestRoute): string[] {
+  const cssUrls: string[] = [];
+  for (const assetPath of route.css ?? []) {
+    if (!assetPath) continue;
+    const cssUrl = assetUrlForManifestPath(assetPath, CSS_ASSET_PATH_RE);
+    if (cssUrl) cssUrls.push(cssUrl);
+  }
+  return cssUrls;
+}
+
 function hasWarmableRouteAssets(): boolean {
   for (const route of Object.values(
     window.__reactRouterManifest?.routes ?? {},
   )) {
-    for (const assetPath of [
-      route.module,
-      route.clientActionModule,
-      route.clientLoaderModule,
-      route.hydrateFallbackModule,
-      ...(route.imports ?? []),
-    ]) {
-      if (assetPath && assetUrlForManifestPath(assetPath)) return true;
-    }
+    if (moduleAssetUrlsForRoute(route).length > 0) return true;
   }
   return false;
 }
 
-function routeAssetUrlsForHref(href: string): string[] {
+function matchedManifestRoutesForHref(
+  href: string,
+): ReactRouterManifestRoute[] {
   const manifest = window.__reactRouterManifest;
   if (!manifest?.routes) return [];
 
@@ -380,81 +435,212 @@ function routeAssetUrlsForHref(href: string): string[] {
       url.pathname,
       basename,
     ) ?? [];
-  const assetUrls: string[] = [];
+  const matchedRoutes: ReactRouterManifestRoute[] = [];
 
+  const routeMap = new Map(Object.entries(manifest.routes));
   for (const match of matches) {
     const routeId = match.route.id;
     if (!routeId) continue;
-    const route = manifest.routes[routeId];
-    if (!route) continue;
-    for (const assetPath of [
-      route.module,
-      route.clientActionModule,
-      route.clientLoaderModule,
-      route.hydrateFallbackModule,
-      ...(route.imports ?? []),
-    ]) {
-      if (!assetPath) continue;
-      const assetUrl = assetUrlForManifestPath(assetPath);
-      if (assetUrl) assetUrls.push(assetUrl);
-    }
+    const route = routeMap.get(routeId);
+    if (route) matchedRoutes.push(route);
   }
+  return matchedRoutes;
+}
 
+function routeAssetUrlsForHref(href: string): string[] {
+  const assetUrls: string[] = [];
+  for (const route of matchedManifestRoutesForHref(href)) {
+    assetUrls.push(...moduleAssetUrlsForRoute(route));
+  }
   return assetUrls;
 }
 
-function seedExistingModulepreloads() {
+function routeCssUrlsForHref(href: string): string[] {
+  const cssUrls: string[] = [];
+  for (const route of matchedManifestRoutesForHref(href)) {
+    cssUrls.push(...cssAssetUrlsForRoute(route));
+  }
+  return cssUrls;
+}
+
+const IDLE_SKIP_ROUTE_RE =
+  /(?:^|\/|\.)(?:embed|share|book|booking|visual-|p\.|p\/|sign-in|signin|login|reset-password|join|access-request|cdn-cgi|oauth|callback)/i;
+
+const IDLE_PRIORITY_ROUTE_RE =
+  /(?:^|\/|\.)(?:page|settings|home|inbox|thread|database|meeting|deck|design|chat|trash|library|tasks|calendar|documents|notes|projects|workspace)/i;
+
+function idleManifestAssets(): { modules: string[]; css: string[] } {
+  const manifest = window.__reactRouterManifest;
+  if (!manifest?.routes) return { modules: [], css: [] };
+
+  const routes = Object.values(manifest.routes).filter((route) => {
+    if (route.id === "root") return false;
+    const descriptor = `${route.id} ${route.path ?? ""}`;
+    if (IDLE_SKIP_ROUTE_RE.test(descriptor)) return false;
+    return true;
+  });
+
+  routes.sort((a, b) => {
+    const aPri = IDLE_PRIORITY_ROUTE_RE.test(`${a.id} ${a.path ?? ""}`) ? 0 : 1;
+    const bPri = IDLE_PRIORITY_ROUTE_RE.test(`${b.id} ${b.path ?? ""}`) ? 0 : 1;
+    if (aPri !== bPri) return aPri - bPri;
+    return a.id.localeCompare(b.id);
+  });
+
+  const modules: string[] = [];
+  const seenModules = new Set<string>();
+  const css: string[] = [];
+  const seenCss = new Set<string>();
+
+  for (const route of routes) {
+    for (const assetUrl of moduleAssetUrlsForRoute(route)) {
+      if (
+        warmedRouteAssets.has(assetUrl) ||
+        fetchedRouteAssets.has(assetUrl) ||
+        seenModules.has(assetUrl)
+      ) {
+        continue;
+      }
+      seenModules.add(assetUrl);
+      modules.push(assetUrl);
+      if (modules.length >= IDLE_MANIFEST_MAX_ASSETS) break;
+    }
+    for (const cssUrl of cssAssetUrlsForRoute(route)) {
+      if (warmedCssAssets.has(cssUrl) || seenCss.has(cssUrl)) continue;
+      seenCss.add(cssUrl);
+      css.push(cssUrl);
+    }
+    if (modules.length >= IDLE_MANIFEST_MAX_ASSETS) break;
+  }
+
+  return { modules, css };
+}
+
+function seedExistingDocumentAssets() {
   for (const link of document.querySelectorAll<HTMLLinkElement>(
     'link[rel="modulepreload"][href]',
   )) {
     warmedRouteAssets.add(link.href);
   }
+  for (const script of document.querySelectorAll<HTMLScriptElement>(
+    'script[type="module"][src]',
+  )) {
+    if (script.src) warmedRouteAssets.add(script.src);
+  }
+  for (const link of document.querySelectorAll<HTMLLinkElement>(
+    'link[rel="stylesheet"][href]',
+  )) {
+    warmedCssAssets.add(link.href);
+  }
 }
 
-function warmRouteAssetsForHref(href: string) {
-  for (const assetUrl of routeAssetUrlsForHref(href)) {
-    if (warmedRouteAssets.has(assetUrl)) continue;
-    warmedRouteAssets.add(assetUrl);
+function warmModuleAssetUrl(
+  assetUrl: string,
+  priority: "low" | "high" = "low",
+) {
+  if (warmedRouteAssets.has(assetUrl)) return;
+  warmedRouteAssets.add(assetUrl);
 
-    const link = document.createElement("link");
-    link.rel = "modulepreload";
-    link.href = assetUrl;
-    link.setAttribute(ROUTE_WARMUP_PRELOAD_ATTRIBUTE, "true");
-    document.head.appendChild(link);
+  const link = document.createElement("link");
+  link.rel = "modulepreload";
+  link.href = assetUrl;
+  link.setAttribute("fetchpriority", priority);
+  link.setAttribute(ROUTE_WARMUP_PRELOAD_ATTRIBUTE, "true");
+  document.head.appendChild(link);
+}
+
+function fetchAssetIntoHttpCache(
+  assetUrl: string,
+  seenSet: Set<string>,
+  priority: "low" | "high" = "low",
+): Promise<void> | undefined {
+  if (seenSet.has(assetUrl)) return undefined;
+  const failed = failedRouteAssetFetches.get(assetUrl);
+  if (
+    failed &&
+    (failed.attempts >= ROUTE_ASSET_FETCH_ATTEMPTS ||
+      Date.now() < failed.retryAt)
+  ) {
+    return undefined;
+  }
+  seenSet.add(assetUrl);
+  const onFailure = () => {
+    seenSet.delete(assetUrl);
+    failedRouteAssetFetches.set(assetUrl, {
+      attempts: (failed?.attempts ?? 0) + 1,
+      retryAt: Date.now() + ROUTE_ASSET_RETRY_DELAY_MS,
+    });
+  };
+  return window
+    .fetch(assetUrl, { credentials: "same-origin", priority })
+    .then((response) => {
+      if (response.ok) {
+        failedRouteAssetFetches.delete(assetUrl);
+        return response.arrayBuffer().then(() => undefined);
+      }
+      onFailure();
+    })
+    .catch(onFailure);
+}
+
+function warmCssAssetUrl(cssUrl: string, priority: "low" | "high" = "low") {
+  void fetchAssetIntoHttpCache(cssUrl, warmedCssAssets, priority);
+}
+
+function warmRouteAssetsForHref(href: string, fromIntent = false) {
+  const priority = fromIntent ? "high" : "low";
+  for (const assetUrl of routeAssetUrlsForHref(href)) {
+    warmModuleAssetUrl(assetUrl, priority);
+  }
+  for (const cssUrl of routeCssUrlsForHref(href)) {
+    warmCssAssetUrl(cssUrl, priority);
   }
 }
 
 function fetchRouteAssetsForHref(href: string) {
   for (const assetUrl of routeAssetUrlsForHref(href)) {
-    if (warmedRouteAssets.has(assetUrl) || fetchedRouteAssets.has(assetUrl)) {
-      continue;
+    if (warmedRouteAssets.has(assetUrl)) continue;
+    void fetchAssetIntoHttpCache(assetUrl, fetchedRouteAssets, "low");
+  }
+  for (const cssUrl of routeCssUrlsForHref(href)) {
+    warmCssAssetUrl(cssUrl, "low");
+  }
+}
+
+/**
+ * Imperatively warm a route's JS/CSS modules (and optionally its `.data`
+ * loader) before navigation — useful for buttons, dropdown items, or shortcuts
+ * that call `navigate()` instead of rendering an `<a href>`.
+ */
+export function warmRoute(href: string, options: WarmRouteOptions = {}): void {
+  if (typeof window === "undefined") return;
+  if (isSlowOrSaveDataConnection()) return;
+  const url = hrefUrl(href);
+  if (!url || !isWarmableRouteUrl(url)) return;
+  if (!hasReactRouterManifestRoutes() || !hasWarmableRouteAssets()) return;
+
+  seedExistingDocumentAssets();
+  const intent = options.intent ?? true;
+  if (!intent && isWebKitEngine()) {
+    fetchRouteAssetsForHref(url.href);
+  } else {
+    warmRouteAssetsForHref(url.href, intent);
+  }
+
+  if (options.data) {
+    for (const dataUrl of dataRouteUrlsForHref(url.href)) {
+      if (warmedDataRoutes.has(dataUrl)) continue;
+      warmedDataRoutes.add(dataUrl);
+      void window
+        .fetch(dataUrl, {
+          credentials: "same-origin",
+          cache: "force-cache",
+          priority: intent ? "high" : "low",
+        })
+        .catch(() => {
+          warmedDataRoutes.delete(dataUrl);
+        });
     }
-    const failed = failedRouteAssetFetches.get(assetUrl);
-    if (
-      failed &&
-      (failed.attempts >= ROUTE_ASSET_FETCH_ATTEMPTS ||
-        Date.now() < failed.retryAt)
-    ) {
-      continue;
-    }
-    fetchedRouteAssets.add(assetUrl);
-    const onFailure = () => {
-      fetchedRouteAssets.delete(assetUrl);
-      failedRouteAssetFetches.set(assetUrl, {
-        attempts: (failed?.attempts ?? 0) + 1,
-        retryAt: Date.now() + ROUTE_ASSET_RETRY_DELAY_MS,
-      });
-    };
-    window
-      .fetch(assetUrl, { credentials: "same-origin", priority: "low" })
-      .then((response) => {
-        if (response.ok) {
-          failedRouteAssetFetches.delete(assetUrl);
-          return response.arrayBuffer();
-        }
-        onFailure();
-      })
-      .catch(onFailure);
   }
 }
 
@@ -485,11 +671,37 @@ function afterUnusedPreloadCheck(callback: () => void): () => void {
   };
 }
 
+function scheduleIdleTask(callback: () => void): () => void {
+  const ric = (
+    window as Window & {
+      requestIdleCallback?: (
+        cb: () => void,
+        opts?: { timeout?: number },
+      ) => number;
+      cancelIdleCallback?: (id: number) => void;
+    }
+  ).requestIdleCallback;
+  const cic = (
+    window as Window & {
+      cancelIdleCallback?: (id: number) => void;
+    }
+  ).cancelIdleCallback;
+
+  if (typeof ric === "function") {
+    const id = ric(callback, { timeout: 1_500 });
+    return () => {
+      if (typeof cic === "function") cic(id);
+    };
+  }
+  const timer = window.setTimeout(callback, 200);
+  return () => window.clearTimeout(timer);
+}
+
 function linkWarmupMode(
-  link: HTMLAnchorElement,
+  element: Element,
   strategy: AgentNativeRouteWarmupStrategy,
 ): LinkWarmupMode | "none" {
-  const explicit = link.getAttribute(PREFETCH_ATTR)?.trim().toLowerCase();
+  const explicit = element.getAttribute(PREFETCH_ATTR)?.trim().toLowerCase();
   if (explicit === "none" || explicit === "off" || explicit === "false") {
     return "none";
   }
@@ -504,7 +716,7 @@ function linkWarmupMode(
   return strategy;
 }
 
-function selectorWarmupMode(link: HTMLAnchorElement): "render" | "none" {
+function selectorWarmupMode(link: Element): "render" | "none" {
   const explicit = link.getAttribute(PREFETCH_ATTR)?.trim().toLowerCase();
   return explicit === "none" || explicit === "off" || explicit === "false"
     ? "none"
@@ -540,6 +752,7 @@ function resetRouteWarmupCachesForTests() {
   cachedManifestRouteTree = [];
   warmedDataRoutes.clear();
   warmedRouteAssets.clear();
+  warmedCssAssets.clear();
   fetchedRouteAssets.clear();
   failedRouteAssetFetches.clear();
 }
@@ -552,10 +765,7 @@ export function AgentNativeRouteWarmup({
     if (resolved.strategy === "off") {
       return;
     }
-    const connection = (
-      navigator as Navigator & { connection?: { saveData?: boolean } }
-    ).connection;
-    if (connection?.saveData) return;
+    if (isSlowOrSaveDataConnection()) return;
 
     const hasManifestRoutes = hasReactRouterManifestRoutes();
     const hasRouteAssets = hasManifestRoutes && hasWarmableRouteAssets();
@@ -563,18 +773,24 @@ export function AgentNativeRouteWarmup({
     const warmModules = resolved.modules && hasRouteAssets;
     if (!warmData && !warmModules) return;
 
-    if (warmModules) seedExistingModulepreloads();
+    if (warmModules) seedExistingDocumentAssets();
 
-    const queue: Array<{ dataUrl: string; href: string }> = [];
+    const webkit = isWebKitEngine();
+    const queue: Array<{ dataUrl: string; href: string; fromIntent: boolean }> =
+      [];
     const queuedDataRoutes = new Set<string>();
     const dataRetryAttempts = new Map<string, number>();
     const retryTimers = new Set<number>();
-    const observedLinks = new WeakSet<HTMLAnchorElement>();
+    const observedElements = new WeakSet<Element>();
     const heldModuleHrefs = new Set<string>();
-    let modulesHeld = warmModules;
+    const heldManifestAssetUrls = new Set<string>();
+    let modulesHeld = warmModules && webkit;
     let active = 0;
     let stopped = false;
     let scheduleTimer: number | undefined;
+    let idleLoadTimer: number | undefined;
+    let idleBatchTimer: number | undefined;
+    let cancelIdleStart: (() => void) | undefined;
 
     const scheduleDataRetry = (dataUrl: string, href: string) => {
       if (stopped) return;
@@ -607,6 +823,7 @@ export function AgentNativeRouteWarmup({
           .fetch(item.dataUrl, {
             credentials: "same-origin",
             cache: "force-cache",
+            priority: item.fromIntent ? "high" : "low",
           })
           .then((response) => {
             if (response.ok) {
@@ -637,7 +854,7 @@ export function AgentNativeRouteWarmup({
         heldModuleHrefs.add(href);
         fetchRouteAssetsForHref(href);
       } else if (warmModules) {
-        warmRouteAssetsForHref(href);
+        warmRouteAssetsForHref(href, fromIntent);
       }
       if (!warmData) return;
       for (const dataUrl of dataRouteUrlsForHref(href)) {
@@ -645,7 +862,11 @@ export function AgentNativeRouteWarmup({
         warmedDataRoutes.add(dataUrl);
         if (queuedDataRoutes.has(dataUrl)) continue;
         queuedDataRoutes.add(dataUrl);
-        queue.push({ dataUrl, href });
+        if (fromIntent) {
+          queue.unshift({ dataUrl, href, fromIntent });
+        } else {
+          queue.push({ dataUrl, href, fromIntent });
+        }
       }
       pump();
     }
@@ -653,41 +874,47 @@ export function AgentNativeRouteWarmup({
     const viewportObserver =
       typeof IntersectionObserver === "undefined"
         ? null
-        : new IntersectionObserver((entries) => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
-              const link = entry.target as HTMLAnchorElement;
-              viewportObserver?.unobserve(link);
-              warmHref(link.href);
-            }
-          });
+        : new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                const element = entry.target;
+                viewportObserver?.unobserve(element);
+                const href = hrefForWarmableElement(element);
+                if (href) warmHref(href);
+              }
+            },
+            { rootMargin: VIEWPORT_OBSERVER_ROOT_MARGIN },
+          );
 
     const scan = () => {
-      if (warmModules) seedExistingModulepreloads();
+      if (warmModules) seedExistingDocumentAssets();
 
       for (const link of renderWarmupLinksForSelector(resolved.selector)) {
-        if (!isWarmableAnchor(link)) continue;
+        const href = hrefForWarmableElement(link);
+        if (!href) continue;
         const mode = selectorWarmupMode(link);
         if (mode === "none") continue;
-        warmHref(link.href);
+        warmHref(href);
       }
 
-      for (const link of document.querySelectorAll<HTMLAnchorElement>(
-        "a[href]",
+      for (const element of document.querySelectorAll(
+        `a[href], [${PREFETCH_HREF_ATTR}]`,
       )) {
-        if (!isWarmableAnchor(link)) continue;
-        const mode = linkWarmupMode(link, resolved.strategy);
+        const href = hrefForWarmableElement(element);
+        if (!href) continue;
+        const mode = linkWarmupMode(element, resolved.strategy);
         if (mode === "none") continue;
         if (mode === "render") {
-          warmHref(link.href);
+          warmHref(href);
           continue;
         }
         if (mode === "viewport") {
           if (!viewportObserver) {
-            warmHref(link.href);
-          } else if (!observedLinks.has(link)) {
-            observedLinks.add(link);
-            viewportObserver.observe(link);
+            warmHref(href);
+          } else if (!observedElements.has(element)) {
+            observedElements.add(element);
+            viewportObserver.observe(element);
           }
         }
       }
@@ -704,24 +931,88 @@ export function AgentNativeRouteWarmup({
     const warmFromIntent = (event: Event) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
-      const link = target.closest<HTMLAnchorElement>("a[href]");
-      if (!link || !isWarmableAnchor(link)) return;
-      const mode = linkWarmupMode(link, resolved.strategy);
+      const element = target.closest(`a[href], [${PREFETCH_HREF_ATTR}]`);
+      if (!element) return;
+      const href = hrefForWarmableElement(element);
+      if (!href) return;
+      const mode = linkWarmupMode(element, resolved.strategy);
       if (mode === "none") return;
-      // Hover, touch and focus usually come just before a click, so they
-      // preload right away even during the hold: the click uses the preload
-      // before WebKit's check, and an early click doesn't wait for the module
-      // to compile.
-      warmHref(link.href, true);
+      warmHref(href, true);
     };
 
-    const cancelModuleHold = warmModules
-      ? afterUnusedPreloadCheck(() => {
-          modulesHeld = false;
-          for (const href of heldModuleHrefs) warmRouteAssetsForHref(href);
-          heldModuleHrefs.clear();
-        })
-      : undefined;
+    const cancelModuleHold =
+      warmModules && webkit
+        ? afterUnusedPreloadCheck(() => {
+            modulesHeld = false;
+            for (const href of heldModuleHrefs) warmRouteAssetsForHref(href);
+            heldModuleHrefs.clear();
+            for (const assetUrl of heldManifestAssetUrls) {
+              warmModuleAssetUrl(assetUrl, "low");
+            }
+            heldManifestAssetUrls.clear();
+          })
+        : undefined;
+
+    const shouldIdleWarmManifest =
+      warmModules &&
+      (resolved.strategy === "viewport" || resolved.strategy === "render");
+    let idleStarted = false;
+    const startIdleManifestWarmup = () => {
+      if (stopped || idleStarted) return;
+      idleStarted = true;
+      if (idleLoadTimer !== undefined) {
+        window.clearTimeout(idleLoadTimer);
+        idleLoadTimer = undefined;
+      }
+      cancelIdleStart = scheduleIdleTask(() => {
+        if (stopped) return;
+        seedExistingDocumentAssets();
+        const { modules, css } = idleManifestAssets();
+        for (const cssUrl of css) warmCssAssetUrl(cssUrl, "low");
+
+        let index = 0;
+        const pumpIdleBatch = () => {
+          if (stopped || index >= modules.length) return;
+          const batch = modules.slice(index, index + IDLE_MANIFEST_BATCH_SIZE);
+          index += batch.length;
+          for (const assetUrl of batch) {
+            if (modulesHeld) {
+              heldManifestAssetUrls.add(assetUrl);
+              if (!warmedRouteAssets.has(assetUrl)) {
+                void fetchAssetIntoHttpCache(
+                  assetUrl,
+                  fetchedRouteAssets,
+                  "low",
+                );
+              }
+            } else {
+              warmModuleAssetUrl(assetUrl, "low");
+            }
+          }
+          if (index < modules.length) {
+            idleBatchTimer = window.setTimeout(
+              pumpIdleBatch,
+              IDLE_MANIFEST_BATCH_DELAY_MS,
+            );
+          }
+        };
+        pumpIdleBatch();
+      });
+    };
+
+    if (shouldIdleWarmManifest) {
+      if (document.readyState === "complete") {
+        startIdleManifestWarmup();
+      } else {
+        window.addEventListener("load", startIdleManifestWarmup, {
+          once: true,
+        });
+        idleLoadTimer = window.setTimeout(
+          startIdleManifestWarmup,
+          IDLE_MANIFEST_LOAD_FALLBACK_MS,
+        );
+      }
+    }
 
     schedule();
     const observer = new MutationObserver(schedule);
@@ -729,10 +1020,14 @@ export function AgentNativeRouteWarmup({
       subtree: true,
       childList: true,
       attributes: true,
-      attributeFilter: [PREFETCH_ATTR, "href"],
+      attributeFilter: [PREFETCH_ATTR, PREFETCH_HREF_ATTR, "href"],
     });
 
     document.addEventListener("pointerover", warmFromIntent, {
+      capture: true,
+      passive: true,
+    });
+    document.addEventListener("pointerdown", warmFromIntent, {
       capture: true,
       passive: true,
     });
@@ -745,12 +1040,17 @@ export function AgentNativeRouteWarmup({
     return () => {
       stopped = true;
       cancelModuleHold?.();
+      cancelIdleStart?.();
+      window.removeEventListener("load", startIdleManifestWarmup);
       if (scheduleTimer !== undefined) window.clearTimeout(scheduleTimer);
+      if (idleLoadTimer !== undefined) window.clearTimeout(idleLoadTimer);
+      if (idleBatchTimer !== undefined) window.clearTimeout(idleBatchTimer);
       for (const timer of retryTimers) window.clearTimeout(timer);
       retryTimers.clear();
       observer.disconnect();
       viewportObserver?.disconnect();
       document.removeEventListener("pointerover", warmFromIntent, true);
+      document.removeEventListener("pointerdown", warmFromIntent, true);
       document.removeEventListener("touchstart", warmFromIntent, true);
       document.removeEventListener("focusin", warmFromIntent, true);
     };
@@ -763,12 +1063,15 @@ export const __routeWarmupInternalsForTests = {
   getManifestRouteTree,
   hasReactRouterManifestRoutes,
   hasWarmableRouteAssets,
+  idleManifestAssets,
   isClientRouteUrl,
+  isWebKitEngine,
   parseBuildTimeRouteWarmupConfig,
   dataRouteUrlForHref,
   dataRouteUrlsForHref,
   renderWarmupLinksForSelector,
   routeAssetUrlsForHref,
+  routeCssUrlsForHref,
   resetRouteWarmupCachesForTests,
   warmRouteAssetsForHref,
 };

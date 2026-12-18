@@ -8,6 +8,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "../../../src/ui/base-ui/tooltip.js";
+import guide from "./tooltip.docs.md?raw";
 
 interface TooltipCase {
   id: string;
@@ -38,7 +39,7 @@ function TooltipSection() {
           {CASES.map((testCase) => (
             <Tooltip key={testCase.id} open>
               <TooltipTrigger
-                render={<Button variant="surface" color="gray" size="sm" />}
+                render={<Button variant="soft" color="gray" size="md" />}
               >
                 {testCase.label}
               </TooltipTrigger>
@@ -62,7 +63,11 @@ function TooltipSection() {
 
 const meta = {
   title: "Components/Tooltip",
-  parameters: { layout: "fullscreen" },
+  component: TooltipPopup,
+  parameters: {
+    docs: { description: { component: guide } },
+    layout: "fullscreen",
+  },
 } satisfies Meta;
 
 export default meta;

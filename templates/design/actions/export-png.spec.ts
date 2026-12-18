@@ -154,6 +154,28 @@ describe("export-png", () => {
     });
   });
 
+  it("keeps a non-Latin screen name in the download filename", async () => {
+    takeDesignScreenshotRun.mockResolvedValueOnce({
+      ok: true,
+      designId: "design_1",
+      fileId: "file_1",
+      filename: "価格ページ.html",
+      capturedAt: "2026-09-09T00:00:00.000Z",
+      screenshots: [
+        {
+          viewport: { label: "desktop-1440", widthPx: 1440, heightPx: 900 },
+          url: "https://files.example.test/screen.png",
+          persisted: true,
+          bytes: 42,
+        },
+      ],
+    });
+
+    await expect(
+      action.run({ fileId: "file_1", width: 1440 }),
+    ).resolves.toMatchObject({ filename: "価格ページ.png" });
+  });
+
   it("defaults to one desktop render", async () => {
     takeDesignScreenshotRun.mockResolvedValueOnce({
       ok: true,

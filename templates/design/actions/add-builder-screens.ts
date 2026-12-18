@@ -45,6 +45,7 @@ export default defineAction({
       .optional()
       .describe("Iframe viewport height. Defaults to 900."),
   }),
+  mcpTool: "search",
   run: async ({ designId, paths, width, height }, ctx) => {
     if (!(await isFullAppBuildingEnabled(ctx))) {
       fail("Full app building is not enabled", {
@@ -83,7 +84,6 @@ export default defineAction({
       screens: screens.map((screen) => ({
         fileId: screen.fileId,
         path: screen.path,
-        url: screen.url,
         title: screen.title,
         width: screen.width,
         height: screen.height,

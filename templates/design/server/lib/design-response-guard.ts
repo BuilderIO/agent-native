@@ -1,10 +1,20 @@
+import { captureTarget } from "@agent-native/core/design-harness";
+import {
+  DEFAULT_LOCALE,
+  type BuiltinLocaleCode,
+} from "@agent-native/core/localization";
+import { resolveUserLocale } from "@agent-native/core/localization/user-locale";
 import type {
   AgentLoopFinalResponseGuardContext,
   AgentLoopFinalResponseGuardResult,
 } from "@agent-native/core/server";
+import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { splitAgentChatContextFromMessage } from "@agent-native/core/shared";
 
-import { DESIGN_OUTPUT_ACTIONS } from "../../shared/generation-output-receipt.js";
+import {
+  DESIGN_OUTPUT_ACTIONS,
+  isAssetsImageTool,
+} from "../../shared/generation-output-receipt.js";
 import { DESIGN_MUTATION_REQUIRED_DIRECTIVE } from "../../shared/mutation-turn.js";
 import {
   isRepromptSelectionMessage,
@@ -14,11 +24,13 @@ import {
 const DESIGN_MUTATION_ACTIONS = new Set([
   // Full-app designs: the change lands in the Builder branch's code.
   "send-builder-message",
+  "container-commit",
   "apply-builder-edits",
   "apply-component-prop-edit",
   "apply-source-edit",
   "apply-tweaks",
   "apply-visual-edit",
+  "build-frame-changes",
   "create-design",
   "create-design-from-template",
   "create-component",
@@ -174,21 +186,52 @@ function normalizeToolName(name: unknown): string {
     .replace(/[\s_]+/g, "-");
 }
 
+function userMessageText(
+  message: AgentLoopFinalResponseGuardContext["messages"][number],
+): string {
+  if (message.role !== "user") return "";
+  return message.content
+    .flatMap((part) => (part.type === "text" ? [part.text] : []))
+    .join("\n");
+}
+
 function latestUserText(
   messages: AgentLoopFinalResponseGuardContext["messages"],
 ): string {
-  for (let index = messages.length - 1; index >= 0; index -= 1) {
-    const message = messages[index];
-    if (message?.role !== "user" || !Array.isArray(message.content)) {
-      continue;
-    }
-    const text = message.content
-      .filter((part: any) => part?.type === "text")
-      .map((part: any) => String(part.text ?? ""))
-      .join("\n");
+  for (const message of [...messages].reverse()) {
+    const text = userMessageText(message);
     if (text.trim()) return text;
   }
   return "";
+}
+
+function isInternalPrompt(text: string): boolean {
+  return (
+    text.includes("<response-guard>") ||
+    text.startsWith("Continue from where you left off")
+  );
+}
+
+function currentTurnUserTexts(
+  messages: AgentLoopFinalResponseGuardContext["messages"],
+): string[] {
+  let start = 0;
+  let previous: (typeof messages)[number] | null = null;
+  for (const [index, message] of messages.entries()) {
+    const text = userMessageText(message);
+    const startsTurn =
+      text.trim() !== "" &&
+      !isInternalPrompt(text) &&
+      (previous === null ||
+        (previous.role === "assistant" &&
+          !previous.content.some((part) => part.type === "tool-call")));
+    if (startsTurn) start = index;
+    previous = message;
+  }
+  return messages
+    .slice(start)
+    .map(userMessageText)
+    .filter((text) => text.trim() && !isInternalPrompt(text));
 }
 
 function parseResult(content: string): Record<string, unknown> | null {
@@ -223,6 +266,7 @@ function hasSuccessfulMutation(
     if (result.isError) return false;
 
     const name = normalizeToolName(result.name);
+    if (isAssetsImageTool(name)) return true;
     if (!DESIGN_MUTATION_ACTIONS.has(name)) return false;
 
     const parsed = parseResult(String(result.content ?? ""));
@@ -236,7 +280,11 @@ function hasSuccessfulMutation(
     if (name === "send-builder-message") {
       return parsed.completed === true && !parsed.error;
     }
+    if (name === "container-commit") return parsed.status === "committed";
     if (name === "apply-builder-edits") {
+      return typeof parsed.sentCount === "number" && parsed.sentCount > 0;
+    }
+    if (name === "build-frame-changes") {
       return typeof parsed.sentCount === "number" && parsed.sentCount > 0;
     }
 
@@ -557,9 +605,220 @@ function requiresPersistedDesignOutput(composedRequest: string): boolean {
   return looksLikeDesignMutationRequest(message);
 }
 
-export function designFinalResponseGuard(
+const noDesignChangesSavedLoaders: Record<
+  BuiltinLocaleCode,
+  () => Promise<string>
+> = {
+  "en-US": async () =>
+    (await import("../../app/i18n/en-US.js")).default.responseGuard
+      .noDesignChangesSaved,
+  "zh-CN": async () =>
+    (await import("../../app/i18n/zh-CN.js")).default.responseGuard
+      .noDesignChangesSaved,
+  "zh-TW": async () =>
+    (await import("../../app/i18n/zh-TW.js")).default.responseGuard
+      .noDesignChangesSaved,
+  "es-ES": async () =>
+    (await import("../../app/i18n/es-ES.js")).default.responseGuard
+      .noDesignChangesSaved,
+  "fr-FR": async () =>
+    (await import("../../app/i18n/fr-FR.js")).default.responseGuard
+      .noDesignChangesSaved,
+  "de-DE": async () =>
+    (await import("../../app/i18n/de-DE.js")).default.responseGuard
+      .noDesignChangesSaved,
+  "ja-JP": async () =>
+    (await import("../../app/i18n/ja-JP.js")).default.responseGuard
+      .noDesignChangesSaved,
+  "ko-KR": async () =>
+    (await import("../../app/i18n/ko-KR.js")).default.responseGuard
+      .noDesignChangesSaved,
+  "pt-BR": async () =>
+    (await import("../../app/i18n/pt-BR.js")).default.responseGuard
+      .noDesignChangesSaved,
+  "hi-IN": async () =>
+    (await import("../../app/i18n/hi-IN.js")).default.responseGuard
+      .noDesignChangesSaved,
+  "ar-SA": async () =>
+    (await import("../../app/i18n/ar-SA.js")).default.responseGuard
+      .noDesignChangesSaved,
+};
+
+async function noDesignChangesSavedLabel(): Promise<string> {
+  try {
+    const locale = await resolveUserLocale(getRequestUserEmail());
+    return await noDesignChangesSavedLoaders[locale]();
+  } catch (error) {
+    // coercion-ok: label locale is cosmetic; the guard's decision is unaffected.
+    console.warn("[design-response-guard] locale label unavailable", error);
+    return noDesignChangesSavedLoaders[DEFAULT_LOCALE]();
+  }
+}
+
+const CHAT_ATTACHMENT_ERROR_TAG =
+  /<chat-attachment-(?:processing|read)-error[\s>]/;
+
+function thrownErrorCode(content: string): string | null {
+  const match = /\(errorCode:\s*([\w-]+)\)(?![\s\S]*\(errorCode:)/.exec(
+    content,
+  );
+  return match?.[1] ?? null;
+}
+
+const UNREADABLE_ATTACHMENT_ERROR_CODES = new Set([
+  "composer_peer_unavailable",
+  "composer_reference_unavailable",
+]);
+const UNREADABLE_READ_ATTACHMENT_CODES = new Set([
+  "attachment_not_stored",
+  "attachment_reread_failed",
+  "attachment_read_failed",
+]);
+const CAPABILITY_MISSING_ERROR_CODES = new Set([
+  "full_app_building_disabled",
+  "builder_project_not_configured",
+]);
+
+function isBlockerResult(
+  result: AgentLoopFinalResponseGuardContext["toolResults"][number],
+): boolean {
+  const content = result.content;
+  if (result.isError) {
+    const code = thrownErrorCode(content);
+    return (
+      code !== null &&
+      (UNREADABLE_ATTACHMENT_ERROR_CODES.has(code) ||
+        CAPABILITY_MISSING_ERROR_CODES.has(code))
+    );
+  }
+
+  const name = normalizeToolName(result.name);
+  if (
+    name !== "read-attachment" &&
+    name !== "import-document" &&
+    name !== "create-builder-app" &&
+    name !== "migrate-inline-design-to-app"
+  ) {
+    return false;
+  }
+  const parsed = parseResult(content);
+  if (!parsed) return false;
+
+  if (name === "read-attachment") {
+    return (
+      typeof parsed.error === "string" &&
+      typeof parsed.errorCode === "string" &&
+      UNREADABLE_READ_ATTACHMENT_CODES.has(parsed.errorCode)
+    );
+  }
+  if (name === "import-document") {
+    return (
+      Array.isArray(parsed.files) &&
+      parsed.files.length > 0 &&
+      parsed.files.every(
+        (file) =>
+          !isRecord(file) ||
+          !isRecord(file.designHints) ||
+          typeof file.designHints.extractedText !== "string" ||
+          file.designHints.extractedText.trim() === "",
+      )
+    );
+  }
+  return parsed.status === "not-configured";
+}
+
+function hasStructuralBlocker(
   context: AgentLoopFinalResponseGuardContext,
-): AgentLoopFinalResponseGuardResult | null {
+): boolean {
+  if (
+    [context.requestText ?? "", ...currentTurnUserTexts(context.messages)].some(
+      (text) => CHAT_ATTACHMENT_ERROR_TAG.test(text),
+    )
+  ) {
+    return true;
+  }
+
+  return context.toolResults.some(
+    (result, index) =>
+      isBlockerResult(result) &&
+      !context.toolResults
+        .slice(index + 1)
+        .some(
+          (later) =>
+            normalizeToolName(later.name) === normalizeToolName(result.name) &&
+            !later.isError &&
+            !isBlockerResult(later),
+        ),
+  );
+}
+
+// Only check screens offered for inspection by this turn's generation action.
+// A later scoped repair invalidates the earlier render of the same screen.
+function pendingDesignReview(
+  results: AgentLoopFinalResponseGuardContext["toolResults"],
+) {
+  const targets = new Map<string, typeof captureTarget._output>();
+  const checked = new Map<string, Set<number>>();
+  let planned = false;
+  for (const result of results) {
+    const name = normalizeToolName(result.name);
+    if (name === "start-design-task" && !result.isError) planned = true;
+    if (!planned || result.isError) continue;
+    if (name === "generate-design") {
+      const saved = parseResult(result.content);
+      if (!Array.isArray(saved?.verification)) continue;
+      for (const item of saved.verification) {
+        const target = captureTarget.safeParse(item);
+        if (!target.success) continue;
+        targets.set(target.data.fileId, target.data);
+        checked.delete(target.data.fileId);
+      }
+    } else if (name === "edit-design") {
+      const edit = parseResult(result.content);
+      if (edit?.changed === true && typeof edit.fileId === "string")
+        checked.delete(edit.fileId);
+    } else if (name === "take-design-screenshot") {
+      // Agent history appends attachment descriptions after the JSON. Keep
+      // truncation markers in the payload so incomplete captures fail closed.
+      const notes = result.content.search(/\n\n\[image(?: #|: )/);
+      const render = parseResult(
+        notes < 0 ? result.content : result.content.slice(0, notes),
+      );
+      // Do not ask the model to restart an unavailable browser.
+      if (render?.ok === false) return [];
+      if (render?.ok !== true || typeof render.fileId !== "string") continue;
+      const target = targets.get(render.fileId);
+      const shots = render.screenshots;
+      if (!target || !Array.isArray(shots)) continue;
+      const sizes = checked.get(render.fileId) ?? new Set<number>();
+      target.widths.forEach((width, i) => {
+        if (
+          shots.some(
+            (shot) =>
+              isRecord(shot) &&
+              isRecord(shot.viewport) &&
+              shot.viewport.widthPx === width &&
+              (!target.heights || shot.viewport.heightPx === target.heights[i]),
+          )
+        )
+          sizes.add(i);
+      });
+      checked.set(render.fileId, sizes);
+    }
+  }
+  return [...targets.values()].flatMap(({ fileId, widths, heights }) => {
+    const sizes = checked.get(fileId);
+    const missing = (_: number, i: number) => !sizes?.has(i);
+    const remaining = widths.filter(missing);
+    return remaining.length
+      ? [{ fileId, widths: remaining, heights: heights?.filter(missing) }]
+      : [];
+  });
+}
+
+export async function designFinalResponseGuard(
+  context: AgentLoopFinalResponseGuardContext,
+): Promise<AgentLoopFinalResponseGuardResult | null> {
   if (context.executionMode === "plan") return null;
 
   const requestText =
@@ -576,23 +835,32 @@ export function designFinalResponseGuard(
     ) ||
     hasSuccessfulMutation(context.toolResults)
   ) {
+    const pending = pendingDesignReview(context.toolResults);
+    if (pending.length) {
+      return {
+        retryMessage:
+          "The saved screen still needs a render check. Call take-design-screenshot for these targets, inspect the images and repair confirmed issues in place. Do not regenerate the design. If rendering is unavailable, state the limitation. " +
+          JSON.stringify(pending),
+        fallbackMessage:
+          "The design was saved, but I could not verify every requested viewport.",
+        maxRetries: 1,
+      };
+    }
     return null;
   }
 
   return {
     retryMessage:
       "This is a design-changing request, so a text-only answer is not completion. " +
-      "Continue in this turn and call the appropriate mutating Design action. " +
-      "For a new design, create the project if needed and then call `generate-design` " +
+      "Either call the appropriate mutating Design action in this turn, or say plainly what blocks you. " +
+      "For a new design, plan with start-design-task if needed, create the project if needed and then call `generate-design` " +
       "or `present-design-variants`; for an existing design, read it and call `edit-design`. " +
       "If an image or asset is involved, finish with `insert-asset` when placement is needed. " +
       "Do not claim the design is created, updated, or ready until the action result proves " +
       "that content was persisted.",
-    exhaustedDraftPrefix:
-      "Unverified — no Design action saved content in this turn, so nothing below is confirmed to exist in your design.",
+    exhaustedDraftPrefix: await noDesignChangesSavedLabel(),
     fallbackMessage:
       "I couldn't confirm that a Design artifact was saved, so I haven't marked this request complete. Please retry.",
-    maxRetries: 1,
-    expandToolSurface: true,
+    maxRetries: hasStructuralBlocker(context) ? 0 : 1,
   };
 }

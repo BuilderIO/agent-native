@@ -631,3 +631,22 @@ describe("PresenterView without an audience", () => {
     expect(within(presenter.container).getByText("1 / 3")).toBeTruthy();
   });
 });
+
+describe("PresenterView timer", () => {
+  it("counts wall-clock time when interval ticks are delayed", () => {
+    vi.useFakeTimers();
+    try {
+      const presenter = render(
+        <PresenterView slides={slides} deckId="deck-1" />,
+      );
+      vi.setSystemTime(Date.now() + 60_000);
+      act(() => {
+        vi.advanceTimersByTime(1000);
+      });
+
+      expect(within(presenter.container).getByText("01:01")).toBeTruthy();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

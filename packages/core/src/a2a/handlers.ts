@@ -19,7 +19,9 @@ import {
   renewTaskExecutionLease,
   TURN_EXECUTION_LEASE_MS,
 } from "../agent/run-store.js";
+import { normalizeBrowserTabId } from "../application-state/script-helpers.js";
 import { uploadFile } from "../file-upload/registry.js";
+import { createBrowserTabTargetSlot } from "../mcp/browser-tab-target.js";
 import {
   MCP_CHAT_TURN_FIELD,
   admitMcpChatTurn,
@@ -34,15 +36,30 @@ import {
 } from "../org/service-principal-guard.js";
 import { runWithProviderInteractiveScope } from "../provider-api/interactive-scope.js";
 import { findWorkspaceDispatchAgent } from "../server/agent-discovery.js";
+import {
+  readBrowserTabIdHeader,
+  readViewportModeHeader,
+} from "../server/agent-run-context.js";
 import { withConfiguredAppBasePath } from "../server/app-base-path.js";
 import { getOrigin, isConfiguredAppOrigin } from "../server/google-oauth.js";
 import {
   DEFAULT_UPLOAD_MAX_FILE_BYTES,
   isAllowedUploadMimeType,
 } from "../server/h3-helpers.js";
-import { markExplicitPersonalOrgScope } from "../server/request-context.js";
-import { fireInternalDispatch } from "../server/self-dispatch.js";
+import {
+  markExplicitPersonalOrgScope,
+  type RequestContext,
+  type RequestRunContext,
+} from "../server/request-context.js";
+import {
+  fireInternalDispatch,
+  UnsignedHandoffRefusedError,
+} from "../server/self-dispatch.js";
 import { agentChat } from "../shared/agent-chat.js";
+import {
+  normalizeViewportMode,
+  type ViewportMode,
+} from "../shared/viewport-mode.js";
 import { track } from "../tracking/registry.js";
 import {
   hasConfiguredA2ASecret,
@@ -53,6 +70,10 @@ import {
   decideIncomingA2AActionCall,
   hasA2AActionCallHooks,
 } from "./call-hooks.js";
+import {
+  isChannelAccountEmail,
+  normalizeChannelRequesterEmail,
+} from "./channel-requester.js";
 import { callAction } from "./client.js";
 import { sanitizeA2ACorrelationMetadata } from "./correlation.js";
 import { runAsA2AForegroundCall } from "./foreground-call-scope.js";
@@ -255,6 +276,58 @@ function requestOriginForContext(
     return metadataOrigin;
   }
   return receiverOrigin;
+}
+
+function eventContextRecord(
+  event: H3Event | undefined,
+): Record<string, unknown> | undefined {
+  if (!event) return undefined;
+  return (event as { context?: Record<string, unknown> }).context;
+}
+
+function resolveA2ABrowserTabId(
+  metadata: Record<string, unknown> | undefined,
+  event: H3Event | undefined,
+): string | undefined {
+  const fromContext = normalizeBrowserTabId(
+    eventContextRecord(event)?.__a2aBrowserTabId,
+  );
+  if (fromContext) return fromContext;
+  const fromHeader = event ? readBrowserTabIdHeader(event) : undefined;
+  if (fromHeader) return fromHeader;
+  return normalizeBrowserTabId(metadata?.browserTabId) ?? undefined;
+}
+
+function resolveA2AViewportMode(
+  metadata: Record<string, unknown> | undefined,
+  event: H3Event | undefined,
+): ViewportMode | undefined {
+  return (
+    normalizeViewportMode(eventContextRecord(event)?.__a2aViewportMode) ??
+    (event ? readViewportModeHeader(event) : undefined) ??
+    normalizeViewportMode(metadata?.viewportMode)
+  );
+}
+
+function buildA2ARunContext(input: {
+  verifiedEmail?: string | undefined;
+  identityAssurance?: "user" | "organization" | "org-member" | undefined;
+  browserTabId?: string | undefined;
+  viewportMode?: ViewportMode | undefined;
+}): RequestRunContext | undefined {
+  const canTargetUserTab =
+    Boolean(input.verifiedEmail) &&
+    input.identityAssurance !== "organization" &&
+    !parseServiceIdentityEmail(input.verifiedEmail);
+  const browserTabTarget =
+    canTargetUserTab && input.browserTabId
+      ? createBrowserTabTargetSlot(input.browserTabId)
+      : undefined;
+  if (!browserTabTarget && !input.viewportMode) return undefined;
+  return {
+    ...(browserTabTarget ? { browserTabTarget } : {}),
+    ...(input.viewportMode ? { viewportMode: input.viewportMode } : {}),
+  };
 }
 
 function trustedA2AMetadata(
@@ -490,8 +563,31 @@ async function processClaimedA2ATask(
     });
     return;
   }
+  let channelMember = channelMemberGrant(
+    verifiedEmail,
+    verifiedOrgId,
+    identityAssurance,
+    processorMeta.channelRequester,
+  );
+  if (channelMember) {
+    try {
+      const { isOrgMemberForA2A } = await import("../org/membership.js");
+      const stillMember = await isOrgMemberForA2A(
+        channelMember.orgId,
+        channelMember.requesterEmail,
+        event,
+      );
+      if (!stillMember) channelMember = undefined;
+    } catch (error) {
+      await resetStuckA2ATaskForRetry(taskId, Date.now() + 1_000);
+      throw error;
+    }
+  }
   const requestOrigin =
     requestOriginFromMetadata(processorMeta) ?? requestOriginFromEvent(event);
+  const browserTabId =
+    normalizeBrowserTabId(processorMeta.browserTabId) ?? undefined;
+  const viewportMode = normalizeViewportMode(processorMeta.viewportMode);
   const contextId =
     (processorMeta.contextId as string | null | undefined) ?? undefined;
   const callerMetadata =
@@ -515,12 +611,24 @@ async function processClaimedA2ATask(
       event.context.__a2aServicePrincipalAllowedActions =
         servicePrincipalAllowedActions;
     }
+    if (channelMember) {
+      event.context.__a2aChannelMember = {
+        requesterEmail: channelMember.requesterEmail,
+        orgId: channelMember.orgId,
+      };
+    }
     if (verifiedEmail && !resolvedOrgId) markExplicitPersonalOrgScope(event);
   }
 
   try {
     const { runWithRequestContext } =
       await import("../server/request-context.js");
+    const run = buildA2ARunContext({
+      verifiedEmail,
+      identityAssurance,
+      browserTabId,
+      viewportMode,
+    });
     await runWithRequestContext(
       {
         userEmail: verifiedEmail,
@@ -532,7 +640,9 @@ async function processClaimedA2ATask(
           : verifiedEmail
             ? { orgScope: "personal" as const }
             : {}),
+        ...(channelMember ? { verifiedChannelMember: channelMember } : {}),
         ...(requestOrigin ? { requestOrigin } : {}),
+        ...(run ? { run } : {}),
       },
       () =>
         runHandlerAndPersist(
@@ -791,6 +901,45 @@ class A2AArtifactStorageError extends Error {
   }
 }
 
+function channelMemberGrant(
+  verifiedEmail: string | undefined,
+  verifiedOrgId: string | undefined,
+  identityAssurance: string | undefined,
+  requester: unknown,
+): RequestContext["verifiedChannelMember"] {
+  const userEmail = verifiedEmail?.trim().toLowerCase();
+  const orgId = verifiedOrgId?.trim();
+  const requesterEmail = normalizeChannelRequesterEmail(requester);
+  if (
+    !userEmail ||
+    !orgId ||
+    !requesterEmail ||
+    identityAssurance !== "user" ||
+    !isChannelAccountEmail(userEmail)
+  ) {
+    return undefined;
+  }
+  return { userEmail, orgId, requesterEmail };
+}
+
+function channelMemberFromEvent(
+  event: { context?: Record<string, unknown> } | undefined,
+  verifiedEmail: string | undefined,
+  verifiedOrgId: string | undefined,
+  identityAssurance: string | undefined,
+): RequestContext["verifiedChannelMember"] {
+  const verified = event?.context?.__a2aChannelMember as
+    | { requesterEmail?: unknown; orgId?: unknown }
+    | undefined;
+  if (!verified || verified.orgId !== verifiedOrgId) return undefined;
+  return channelMemberGrant(
+    verifiedEmail,
+    verifiedOrgId,
+    identityAssurance,
+    verified.requesterEmail,
+  );
+}
+
 async function withA2ARequestContext<T>(
   metadata: Record<string, unknown> | undefined,
   event: any,
@@ -811,9 +960,23 @@ async function withA2ARequestContext<T>(
       ? rawIdentityAssurance
       : undefined;
   const requestOrigin = requestOriginForContext(metadata, event);
+  const browserTabId = resolveA2ABrowserTabId(metadata, event);
+  const viewportMode = resolveA2AViewportMode(metadata, event);
+  const run = buildA2ARunContext({
+    verifiedEmail,
+    identityAssurance,
+    browserTabId,
+    viewportMode,
+  });
   if (event?.context && verifiedEmail && !verifiedOrgId) {
     markExplicitPersonalOrgScope(event);
   }
+  const channelMember = channelMemberFromEvent(
+    event,
+    verifiedEmail,
+    verifiedOrgId,
+    identityAssurance,
+  );
 
   return runWithRequestContext(
     {
@@ -824,7 +987,9 @@ async function withA2ARequestContext<T>(
         : verifiedEmail
           ? { orgScope: "personal" as const }
           : {}),
+      ...(channelMember ? { verifiedChannelMember: channelMember } : {}),
       ...(requestOrigin ? { requestOrigin } : {}),
+      ...(run ? { run } : {}),
     },
     fn,
   ) as Promise<T>;
@@ -1172,7 +1337,19 @@ async function handleSend(
     const orgDomainHint =
       (event?.context?.__a2aOrgDomain as string | undefined) ?? undefined;
     const requestOrigin = requestOriginForContext(metadata, event);
+    const browserTabId = resolveA2ABrowserTabId(metadata, event);
+    const viewportMode = resolveA2AViewportMode(metadata, event);
     const safeMetadata = trustedA2AMetadata(metadata, event);
+    const channelMemberForTask = channelMemberFromEvent(
+      event,
+      verifiedEmail,
+      typeof event?.context?.__a2aVerifiedOrgId === "string"
+        ? event.context.__a2aVerifiedOrgId
+        : undefined,
+      typeof event?.context?.__a2aIdentityAssurance === "string"
+        ? event.context.__a2aIdentityAssurance
+        : undefined,
+    );
 
     const taskMetadata: Record<string, unknown> = {
       ...(safeMetadata ?? {}),
@@ -1185,7 +1362,12 @@ async function handleSend(
         ...(typeof event?.context?.__a2aVerifiedOrgId === "string"
           ? { verifiedOrgId: event.context.__a2aVerifiedOrgId }
           : {}),
+        ...(channelMemberForTask
+          ? { channelRequester: channelMemberForTask.requesterEmail }
+          : {}),
         ...(requestOrigin ? { requestOrigin } : {}),
+        ...(browserTabId ? { browserTabId } : {}),
+        ...(viewportMode ? { viewportMode } : {}),
         contextId: contextId ?? null,
         callerMetadata: safeMetadata ?? null,
         sourceContext: sourceContext ?? null,
@@ -1239,6 +1421,13 @@ async function handleSend(
     try {
       await fireProcessTaskDispatch(event, task.id, config);
     } catch (err) {
+      if (err instanceof UnsignedHandoffRefusedError) {
+        await updateTask(task.id, {
+          state: "failed",
+          message: taskFailureMessage(err, err.message),
+        });
+        return { ...jsonRpcError(0, -32001, err.message), _id: 0 };
+      }
       console.error("[a2a] Failed to dispatch process-task:", err);
     }
 

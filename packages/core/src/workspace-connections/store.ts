@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import {
   getWorkspaceConnectionProvider,
+  isOwnerBoundOAuthProvider,
   listWorkspaceConnectionProviders,
   type WorkspaceConnectionCapability,
   type WorkspaceConnectionProvider,
@@ -693,6 +694,19 @@ async function filterWorkspaceConnectionsForUser(
       (connection): connection is SerializedWorkspaceConnection =>
         connection !== null,
     ),
+  );
+}
+
+// Another member's grant of an owner-bound OAuth provider stays theirs even
+// when shared with the org: using it would act as them.
+function usableByCaller(
+  connection: SerializedWorkspaceConnection,
+  scope: ReturnType<typeof requireWorkspaceConnectionScope>,
+): boolean {
+  return (
+    !isOwnerBoundOAuthProvider(connection.provider) ||
+    connection.config.credentialMode !== "oauth" ||
+    connection.ownerEmail.trim().toLowerCase() === scope.ownerEmail
   );
 }
 
@@ -1604,10 +1618,9 @@ export async function resolveWorkspaceConnectionForApp({
     includeDisabled:
       includeDisabled || Boolean(normalizedConnectionId || normalizedAccountId),
   });
-  const userConnections = await filterWorkspaceConnectionsForUser(
-    requestedConnections,
-    scope,
-  );
+  const userConnections = (
+    await filterWorkspaceConnectionsForUser(requestedConnections, scope)
+  ).filter((connection) => usableByCaller(connection, scope));
   const normalizedConnectionOwnerEmail = connectionOwnerEmail
     ?.trim()
     .toLowerCase();
@@ -1747,10 +1760,9 @@ export async function resolveWorkspaceConnectionsForApp({
     provider,
     includeDisabled,
   });
-  const userConnections = await filterWorkspaceConnectionsForUser(
-    requestedConnections,
-    scope,
-  );
+  const userConnections = (
+    await filterWorkspaceConnectionsForUser(requestedConnections, scope)
+  ).filter((connection) => usableByCaller(connection, scope));
   const grants = await listWorkspaceConnectionGrants({
     provider,
     appId: normalizedAppId,
@@ -2281,16 +2293,43 @@ export async function revokeWorkspaceConnectionGrant(
   return result.rowsAffected > 0;
 }
 
-export async function deleteWorkspaceConnection(id: string): Promise<boolean> {
+/**
+ * With `exclusiveToApp`, deletes only while that app is the connection's sole
+ * allowed app and no other app holds a grant, checked in the DELETE itself so
+ * access granted after the caller's own check is not revoked.
+ */
+export async function deleteWorkspaceConnection(
+  id: string,
+  options: { exclusiveToApp?: string } = {},
+): Promise<boolean> {
   await ensureWorkspaceConnectionsTable();
   const client = getDbExec();
   const table = workspaceConnectionsTable();
   const grantsTable = workspaceConnectionGrantsTable();
   const scope = requireWorkspaceConnectionScope();
   const where = scopedWhere(scope);
-  const result = await client.execute({
-    sql: `DELETE FROM ${table} WHERE id = ? AND ${where.sql}`,
+  // raw-sql-ok: the table name is a constant and the scope clause binds its values
+  const existing = await client.execute({
+    sql: `SELECT provider FROM ${table} WHERE id = ? AND ${where.sql}`,
     args: [id, ...where.args],
+  });
+  const provider = existing.rows[0]?.provider;
+  // raw-sql-ok: the table name is a constant and every value is bound
+  const exclusive = options.exclusiveToApp
+    ? {
+        sql: ` AND allowed_apps_json::jsonb = ?::jsonb AND NOT EXISTS (SELECT 1 FROM ${grantsTable} WHERE connection_id = ? AND app_id <> ? AND ${where.sql})`,
+        args: [
+          JSON.stringify([options.exclusiveToApp]),
+          id,
+          options.exclusiveToApp,
+          ...where.args,
+        ],
+      }
+    : { sql: "", args: [] };
+  // raw-sql-ok: constant table name and clauses; every value is bound
+  const result = await client.execute({
+    sql: `DELETE FROM ${table} WHERE id = ? AND ${where.sql}${exclusive.sql}`,
+    args: [id, ...where.args, ...exclusive.args],
   });
   if (result.rowsAffected > 0) {
     await client.execute({
@@ -2300,6 +2339,7 @@ export async function deleteWorkspaceConnection(id: string): Promise<boolean> {
     await notifyWorkspaceConnectionLifecycle({
       type: "connection-deleted",
       connectionId: id,
+      provider: typeof provider === "string" ? provider : null,
       ownerEmail: scope.ownerEmail,
       orgId: scope.orgId,
     });

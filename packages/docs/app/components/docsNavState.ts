@@ -1,8 +1,6 @@
 import { comparableDocsPath } from "./docs-locale";
 import type { NavItem, NavSection } from "./docsNavItems";
 
-export const ALWAYS_OPEN_SECTION_INDEX = 0;
-
 function normalizePath(pathname: string) {
   return pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
 }
@@ -13,13 +11,20 @@ export function isDocsNavItemActive(itemPath: string, pathname: string) {
   );
 }
 
-function sectionContainsActive(section: NavSection, pathname: string) {
-  return section.items.some(
-    (item) =>
-      (item.to ? isDocsNavItemActive(item.to, pathname) : false) ||
-      item.children?.some((child) =>
-        child.to ? isDocsNavItemActive(child.to, pathname) : false,
-      ),
+function itemContainsActive(item: NavItem, pathname: string): boolean {
+  return (
+    Boolean(item.to && isDocsNavItemActive(item.to, pathname)) ||
+    Boolean(item.children?.some((child) => itemContainsActive(child, pathname)))
+  );
+}
+
+export function sectionContainsActive(section: NavSection, pathname: string) {
+  return section.items.some((item) => itemContainsActive(item, pathname));
+}
+
+export function groupContainsActive(item: NavItem, pathname: string) {
+  return Boolean(
+    item.children?.some((child) => itemContainsActive(child, pathname)),
   );
 }
 
@@ -31,23 +36,37 @@ export function docsNavGroupClipId(item: NavItem) {
   return `docs-sidebar-group-${item.id}`;
 }
 
-export function getActiveDocsNavGroupId(
+function findActiveGroupPath(
+  items: NavItem[],
+  pathname: string,
+): string[] | null {
+  for (const item of items) {
+    if (item.to && isDocsNavItemActive(item.to, pathname)) return [];
+    const nested = item.children
+      ? findActiveGroupPath(item.children, pathname)
+      : null;
+    if (nested) return isDocsNavGroupItem(item) ? [item.id, ...nested] : nested;
+  }
+  return null;
+}
+
+/** Ids of the groups to expand, outermost first, to reveal the active page. */
+export function getActiveDocsNavGroupPath(
   sections: NavSection[],
   pathname: string,
 ) {
   for (const section of sections) {
-    for (const item of section.items) {
-      if (
-        isDocsNavGroupItem(item) &&
-        item.children?.some(
-          (child) => child.to && isDocsNavItemActive(child.to, pathname),
-        )
-      ) {
-        return item.id;
-      }
-    }
+    const path = findActiveGroupPath(section.items, pathname);
+    if (path) return path;
   }
-  return null;
+  return [];
+}
+
+export function getActiveDocsNavGroupId(
+  sections: NavSection[],
+  pathname: string,
+) {
+  return getActiveDocsNavGroupPath(sections, pathname)[0] ?? null;
 }
 
 export function getActiveDocsNavSectionId(
@@ -58,7 +77,7 @@ export function getActiveDocsNavSectionId(
     sectionContainsActive(section, pathname),
   );
 
-  if (activeSectionIndex <= ALWAYS_OPEN_SECTION_INDEX) {
+  if (activeSectionIndex < 0 || sections.at(activeSectionIndex)?.open) {
     return null;
   }
 

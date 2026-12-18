@@ -50,7 +50,13 @@ let container: HTMLDivElement;
 let attached: FigmaLinkReference[][];
 let attachFile: ReturnType<typeof vi.fn<(file: File) => void>>;
 
-function render(tree: FigmaLinkTree) {
+function render(
+  tree: FigmaLinkTree,
+  loaders: Partial<{
+    loadLink: (url: string) => Promise<FigmaLinkTree>;
+    loadPage: () => Promise<{ frames: FigmaLinkReference[] }>;
+  }> = {},
+) {
   attached = [];
   attachFile = vi.fn<(file: File) => void>();
   act(() =>
@@ -59,8 +65,8 @@ function render(tree: FigmaLinkTree) {
         open
         onOpenChange={() => {}}
         figmaConnected
-        loadLink={async () => tree}
-        loadPage={async () => ({ frames: [] })}
+        loadLink={loaders.loadLink ?? (async () => tree)}
+        loadPage={loaders.loadPage ?? (async () => ({ frames: [] }))}
         onAttachLinks={(references) => attached.push(references)}
         onAttachFile={attachFile}
       />,
@@ -68,7 +74,7 @@ function render(tree: FigmaLinkTree) {
   );
 }
 
-async function typeLink(value: string) {
+async function enterLink(value: string) {
   const input = document.querySelector<HTMLInputElement>('input[type="url"]');
   if (!input) throw new Error("no link input");
   await act(async () => {
@@ -79,6 +85,10 @@ async function typeLink(value: string) {
     setter?.call(input, value);
     input.dispatchEvent(new Event("input", { bubbles: true }));
   });
+}
+
+async function typeLink(value: string) {
+  await enterLink(value);
   await act(() => new Promise((resolve) => setTimeout(resolve, 300)));
 }
 
@@ -86,11 +96,20 @@ const checkbox = (label: string) => {
   const target = [...document.querySelectorAll("label")].find(
     (element) => element.textContent === label,
   );
-  const box = target && document.getElementById(target.htmlFor);
+  const box = target?.querySelector('[role="checkbox"]');
   if (!box) throw new Error(`no checkbox for ${label}`);
   return box;
 };
-const click = (element: Element) => act(() => (element as HTMLElement).click());
+const toggle = (label: string) => {
+  const target = [...document.querySelectorAll("label")].find(
+    (element) => element.textContent === label,
+  );
+  const input = target?.querySelector("input");
+  if (!input) throw new Error(`no checkbox input for ${label}`);
+  return act(async () => (input as HTMLElement).click());
+};
+const click = (element: Element) =>
+  act(async () => (element as HTMLElement).click());
 const addButton = () => {
   const button = [...document.querySelectorAll("button")].find(
     (element) => element.textContent === "homeContext.figmaAddToPrompt",
@@ -111,6 +130,63 @@ afterEach(() => {
 });
 
 describe("FigmaAttachDialog link picker", () => {
+  it("uses a single request when the user submits before link loading starts automatically", async () => {
+    vi.useFakeTimers();
+    try {
+      const tree = {
+        pages: [launch],
+        preselected: [],
+        preselectedPages: [],
+        expandedPages: [],
+      };
+      let resolveResponse!: (value: FigmaLinkTree) => void;
+      const response = new Promise<FigmaLinkTree>((resolve) => {
+        resolveResponse = resolve;
+      });
+      const loadLink = vi
+        .fn<(url: string) => Promise<FigmaLinkTree>>()
+        .mockReturnValueOnce(response)
+        .mockRejectedValue(new Error("Figma rate limited the request"));
+      render(tree, { loadLink });
+      await enterLink(FILE);
+      await click(addButton());
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(300);
+      });
+      await act(async () => resolveResponse(tree));
+
+      expect(loadLink).toHaveBeenCalledExactlyOnceWith(FILE);
+      expect(checkbox("OG").getAttribute("aria-checked")).toBe("false");
+      expect(document.body.textContent).not.toContain("Figma rate limited");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("loads the only page's frames on the first click when the file returns a page outline", async () => {
+    const loadPage = vi.fn().mockResolvedValue({ frames: launch.frames });
+    render(
+      {
+        pages: [{ ...launch, frames: null }],
+        preselected: [],
+        preselectedPages: [],
+        expandedPages: [],
+      },
+      { loadPage },
+    );
+    await typeLink(FILE);
+    const showFrames = document.querySelector(
+      '[aria-label="homeContext.figmaShowFrames"]',
+    );
+    if (!showFrames) throw new Error("no page expansion button");
+    await click(showFrames);
+
+    expect(loadPage).toHaveBeenCalledOnce();
+    await toggle("OG");
+    await click(addButton());
+    expect(attached).toEqual([[frame("1:2", "Launch", "OG")]]);
+  });
+
   it("adds several whole pages and single frames in one go", async () => {
     render({
       pages: [launch, archive],
@@ -120,7 +196,7 @@ describe("FigmaAttachDialog link picker", () => {
     });
     await typeLink(FILE);
 
-    await click(checkbox("Launch"));
+    await toggle("Launch");
     expect(checkbox("Launch").getAttribute("aria-checked")).toBe("true");
     // Archive is collapsed; open it and pick its frame on its own.
     const archiveTrigger = [
@@ -130,7 +206,7 @@ describe("FigmaAttachDialog link picker", () => {
     ].find((_, index) => index === 1);
     if (!archiveTrigger) throw new Error("no archive trigger");
     await click(archiveTrigger);
-    await click(checkbox("Old"));
+    await toggle("Old");
     await click(addButton());
 
     expect(attached).toEqual([
@@ -153,7 +229,7 @@ describe("FigmaAttachDialog link picker", () => {
     expect(document.body.textContent).not.toContain(
       "homeContext.figmaPageFrameCap",
     );
-    await click(checkbox("Launch"));
+    await toggle("Launch");
     expect(document.body.textContent).toContain(
       "homeContext.figmaPageFrameCap",
     );
@@ -174,7 +250,7 @@ describe("FigmaAttachDialog link picker", () => {
     await typeLink(`${FILE}?node-id=1-1`);
 
     expect(checkbox("Launch").getAttribute("aria-checked")).toBe("true");
-    await click(checkbox("Promo"));
+    await toggle("Promo");
     expect(checkbox("Launch").getAttribute("aria-checked")).toBe("mixed");
     await click(addButton());
 

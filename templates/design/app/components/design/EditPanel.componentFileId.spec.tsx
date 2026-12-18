@@ -42,7 +42,7 @@ vi.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ setQueryData: vi.fn(), invalidateQueries: vi.fn() }),
 }));
 
-vi.mock("@/components/ui/select", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/select", () => ({
   Select: ({
     onValueChange,
   }: {
@@ -52,26 +52,28 @@ vi.mock("@/components/ui/select", () => ({
     onValueChange?.("outline");
     return null;
   },
-  SelectContent: () => null,
+  SelectPopup: () => null,
   SelectItem: () => null,
   SelectTrigger: () => null,
   SelectValue: () => null,
 }));
 
-vi.mock("@/components/ui/tooltip", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/tooltip", () => ({
   Tooltip: ({ children }: { children?: unknown }) => children as never,
   TooltipTrigger: ({ children }: { children?: unknown }) => children as never,
-  TooltipContent: () => null,
+  TooltipPopup: () => null,
   TooltipProvider: ({ children }: { children?: unknown }) => children as never,
 }));
-vi.mock("@/components/ui/button", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/button", () => ({
   Button: ({ children }: { children?: unknown }) => children as never,
+  IconButton: ({ children }: { children?: unknown }) => children as never,
 }));
-vi.mock("@/components/ui/label", () => ({
-  Label: ({ children }: { children?: unknown }) => children as never,
+vi.mock("@agent-native/toolkit/ui/base-ui/input", () => ({
+  Input: () => null,
 }));
-vi.mock("@/components/ui/input", () => ({ Input: () => null }));
-vi.mock("@/components/ui/switch", () => ({ Switch: () => null }));
+vi.mock("@agent-native/toolkit/ui/base-ui/switch", () => ({
+  Switch: () => null,
+}));
 
 import { ComponentSection } from "./EditPanel";
 

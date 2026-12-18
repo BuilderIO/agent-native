@@ -8,8 +8,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { useEffect, useRef, useState } from "react";
 
 import { ComposerNotice } from "../../composer/composer-notice.js";
-import { Button } from "../../ui/button.js";
-import { Spinner } from "../../ui/spinner.js";
+import { Button } from "../../ui/base-ui/button.js";
 
 export interface RunStuckBannerProps {
   threadId: string | null | undefined;
@@ -379,7 +378,7 @@ export function RunStuckBanner({
           reconcile === "unsettled" ? (
             <Button
               type="button"
-              size="xs"
+              size="sm"
               onClick={() => window.location.reload()}
             >
               {t("agentChat.recovery.reload")}
@@ -451,27 +450,22 @@ export function RunStuckBanner({
         <>
           <Button
             type="button"
-            size="xs"
+            size="sm"
             onClick={handleRetry}
             disabled={busyType !== "none"}
-            aria-busy={busyType === "retry" || undefined}
+            loading={busyType === "retry"}
           >
-            {busyType === "retry" ? (
-              <Spinner className="size-4" aria-hidden="true" />
-            ) : null}
             {t("agentChat.common.retry")}
           </Button>
           <Button
             type="button"
-            size="xs"
+            size="sm"
             variant="outline"
+            color="gray"
             onClick={handleCancel}
             disabled={busyType !== "none"}
-            aria-busy={busyType === "cancel" || undefined}
+            loading={busyType === "cancel"}
           >
-            {busyType === "cancel" ? (
-              <Spinner className="size-4" aria-hidden="true" />
-            ) : null}
             {t("agentChat.common.cancel")}
           </Button>
         </>

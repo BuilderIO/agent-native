@@ -3,13 +3,14 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Switch } from "../../../src/ui/base-ui/switch.js";
 import { propControls } from "../prop-controls.js";
+import guide from "./switch.docs.md?raw";
 
 const controls = propControls(switchProps);
 
 const meta = {
   title: "Components/Switch",
   component: Switch,
-  parameters: { layout: "padded" },
+  parameters: { layout: "padded", docs: { description: { component: guide } } },
   args: { ...controls.args, defaultChecked: true, disabled: false },
   argTypes: controls.argTypes,
 } satisfies Meta<typeof Switch>;
@@ -67,12 +68,10 @@ export const Radius: Story = {
   render: (args) => (
     <div className="flex items-center gap-4">
       {RADII.map((radius) => (
-        <Switch
-          key={radius}
-          {...args}
-          radius={radius}
-          aria-label={`Radius ${radius}`}
-        />
+        <div key={radius} className="grid justify-items-center gap-2">
+          <span className="text-xs text-fg-muted">{radius}</span>
+          <Switch {...args} radius={radius} aria-label={`Radius ${radius}`} />
+        </div>
       ))}
     </div>
   ),

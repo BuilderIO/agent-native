@@ -7,10 +7,13 @@
  *       <button class="toolbar-button"                      Toolbar.Button
  *               [data-pressed] [data-popup-open] [data-disabled]>
  *       <a class="toolbar-link">                            Toolbar.Link
+ *     [data-toolbar-disclosure]                             a narrow caret button
+ *                                                           beside its group's main button
  *     <div class="toolbar-separator">                       Toolbar.Separator
  *
  * A row of ghost gray controls a step apart, groups divided by hairlines.
- * md and sm are the 24 and 20px control heights, and every button,
+ * md and sm are the 24 and 20px control heights, lg is 32px for a bar of
+ * icon targets, and every button,
  * link and toggle in the toolbar takes it. A button that renders as another
  * part, such as a Toggle or a Button, keeps that part's colors: the
  * toolbar's own colors sit in `:where()` so any part's rule wins over them,
@@ -37,11 +40,37 @@
     --_toolbar-icon-size: var(--control-icon-size-2);
   }
 
+  .toolbar[data-size="lg"] {
+    --_toolbar-height: var(--control-height-4);
+    --_toolbar-radius: var(--radius-4);
+    --_toolbar-icon-size: var(--control-icon-size-4);
+  }
+
   .toolbar,
   .toolbar-group {
     display: flex;
     align-items: center;
     gap: var(--space-1);
+  }
+
+  .toolbar-group:has(> [data-toolbar-disclosure]) {
+    gap: 0;
+  }
+
+  .toolbar[data-size="lg"] .toolbar-button:not([data-toolbar-disclosure]) {
+    border-radius: calc(var(--_toolbar-radius) * var(--corner-scale, 1));
+  }
+
+  .toolbar[data-size] .toolbar-button[data-toolbar-disclosure] {
+    min-width: var(--control-height-1);
+    width: var(--control-height-1);
+    padding: 0;
+    border-radius: var(--radius-2);
+  }
+
+  .toolbar[data-size] .toolbar-button[data-toolbar-disclosure] svg {
+    width: var(--control-icon-size-1);
+    height: var(--control-icon-size-1);
   }
 
   .toolbar[data-orientation="vertical"],
@@ -52,6 +81,7 @@
   :where(.toolbar-button, .toolbar-link) {
     display: inline-flex;
     flex-shrink: 0;
+    max-inline-size: 100%;
     align-items: center;
     justify-content: center;
     gap: var(--space-1);
@@ -96,7 +126,9 @@
   }
 
   @media (hover: hover) {
-    :where(.toolbar-button, .toolbar-link):where(:not([data-disabled])):hover {
+    :where(.toolbar-button, .toolbar-link):where(
+        :not(:disabled, [data-disabled])
+      ):hover {
       background-color: var(--fill-hover);
       color: var(--fg-default);
     }
@@ -112,7 +144,7 @@
     outline-offset: var(--focus-ring-offset);
   }
 
-  :where(.toolbar-button):where([data-disabled]) {
+  :where(.toolbar-button):where(:disabled, [data-disabled]) {
     cursor: not-allowed;
     background-color: transparent;
     color: var(--fg-disabled);

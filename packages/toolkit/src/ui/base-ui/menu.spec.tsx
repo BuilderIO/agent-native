@@ -28,6 +28,7 @@ import {
   MenuTrigger,
   type MenuPopupProps,
 } from "./menu.js";
+import { PopupSizeProvider } from "./popup-size.js";
 
 afterEach(cleanup);
 
@@ -283,11 +284,24 @@ describe("Menu on Base UI", () => {
             <MenuGroupLabel>Danger zone</MenuGroupLabel>
             <MenuItem>Delete</MenuItem>
           </MenuGroup>
+          <MenuRadioGroup defaultValue="name">
+            <MenuGroupLabel>Sort by</MenuGroupLabel>
+            <MenuRadioItem value="name">Name</MenuRadioItem>
+          </MenuRadioGroup>
         </MenuPopup>
       </Menu>,
     );
     expect(await screen.findByRole("menu")).toBeTruthy();
-    expect(screen.getByRole("group")).toBeTruthy();
+    expect(
+      screen
+        .getByRole("group", { name: "Danger zone" })
+        .contains(screen.getByRole("menuitem", { name: "Delete" })),
+    ).toBe(true);
+    expect(
+      screen
+        .getByRole("group", { name: "Sort by" })
+        .contains(screen.getByRole("menuitemradio", { name: "Name" })),
+    ).toBe(true);
   });
 });
 
@@ -386,13 +400,14 @@ describe("menu trailing slot", () => {
 });
 
 describe("menu props", () => {
-  it("writes soft and gray on the popup by default", async () => {
+  // oracle-change: menus default to the solid accent highlight
+  it("writes solid and accent on the popup by default", async () => {
     render(<BasicMenu />);
     const menu = await openMenu(
       screen.getByRole("button", { name: "Actions" }),
     );
-    expect(menu.dataset.variant).toBe("soft");
-    expect(menu.dataset.color).toBe("gray");
+    expect(menu.dataset.variant).toBe("solid");
+    expect(menu.dataset.color).toBe("accent");
     expect(menu.dataset.highContrast).toBeUndefined();
   });
 
@@ -468,5 +483,96 @@ describe("menu props", () => {
       variant: "solid",
       color: "danger",
     });
+  });
+});
+
+describe("Menu size", () => {
+  function SizedMenu({ size }: { size?: "sm" | "md" }) {
+    return (
+      <Menu>
+        <MenuTrigger render={<Button />}>Open</MenuTrigger>
+        <MenuPopup {...(size ? { size } : {})}>
+          <MenuItem>Rename</MenuItem>
+        </MenuPopup>
+      </Menu>
+    );
+  }
+
+  it("is md by default", async () => {
+    render(<SizedMenu />);
+    const menu = await openMenu(screen.getByRole("button", { name: "Open" }));
+    expect(menu.getAttribute("data-size")).toBe("md");
+  });
+
+  it("takes size sm from its prop", async () => {
+    render(<SizedMenu size="sm" />);
+    const menu = await openMenu(screen.getByRole("button", { name: "Open" }));
+    expect(menu.getAttribute("data-size")).toBe("sm");
+  });
+
+  it("takes the size a PopupSizeProvider sets, unless the popup passes its own", async () => {
+    render(
+      <PopupSizeProvider size="sm">
+        <SizedMenu />
+      </PopupSizeProvider>,
+    );
+    const menu = await openMenu(screen.getByRole("button", { name: "Open" }));
+    expect(menu.getAttribute("data-size")).toBe("sm");
+    cleanup();
+    render(
+      <PopupSizeProvider size="sm">
+        <SizedMenu size="md" />
+      </PopupSizeProvider>,
+    );
+    const own = await openMenu(screen.getByRole("button", { name: "Open" }));
+    expect(own.getAttribute("data-size")).toBe("md");
+  });
+});
+
+describe("Menu overflow edges", () => {
+  function OverflowMenu({ size }: { size?: "sm" | "md" }) {
+    return (
+      <Menu>
+        <MenuTrigger render={<Button />}>Open</MenuTrigger>
+        <MenuPopup {...(size ? { size } : {})}>
+          <MenuItem>Rename</MenuItem>
+        </MenuPopup>
+      </Menu>
+    );
+  }
+
+  function measure(menu: HTMLElement, scrollTop: number) {
+    Object.defineProperty(menu, "clientHeight", {
+      configurable: true,
+      value: 100,
+    });
+    Object.defineProperty(menu, "scrollHeight", {
+      configurable: true,
+      value: 300,
+    });
+    menu.scrollTop = scrollTop;
+    fireEvent.scroll(menu);
+  }
+
+  it("marks each clipped edge of a compact popup as it scrolls", async () => {
+    render(<OverflowMenu size="sm" />);
+    const menu = await openMenu(screen.getByRole("button", { name: "Open" }));
+    measure(menu, 0);
+    expect(menu.hasAttribute("data-overflow-start")).toBe(false);
+    expect(menu.hasAttribute("data-overflow-end")).toBe(true);
+    measure(menu, 100);
+    expect(menu.hasAttribute("data-overflow-start")).toBe(true);
+    expect(menu.hasAttribute("data-overflow-end")).toBe(true);
+    measure(menu, 200);
+    expect(menu.hasAttribute("data-overflow-start")).toBe(true);
+    expect(menu.hasAttribute("data-overflow-end")).toBe(false);
+  });
+
+  it("leaves the default size without the attributes", async () => {
+    render(<OverflowMenu />);
+    const menu = await openMenu(screen.getByRole("button", { name: "Open" }));
+    measure(menu, 100);
+    expect(menu.hasAttribute("data-overflow-start")).toBe(false);
+    expect(menu.hasAttribute("data-overflow-end")).toBe(false);
   });
 });

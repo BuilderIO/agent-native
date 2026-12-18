@@ -27,6 +27,9 @@ export const organizationSettings = table("organization_settings", {
   })
     .notNull()
     .default("public"),
+  enforceDefaultVisibility: boolean("enforce_default_visibility")
+    .notNull()
+    .default(false),
   createdAt: text("created_at").notNull().default(now()),
   updatedAt: text("updated_at").notNull().default(now()),
 });
@@ -164,6 +167,7 @@ export const recordings = table("recordings", {
   videoSizeBytes: integer("video_size_bytes").notNull().default(0),
   width: integer("width").notNull().default(0),
   height: integer("height").notNull().default(0),
+  captureMetadataJson: text("capture_metadata_json"),
   hasAudio: boolean("has_audio").notNull().default(true),
   hasCamera: boolean("has_camera").notNull().default(false),
   // 'rich' once a recorder's separate tracks were finalized beside the
@@ -981,3 +985,43 @@ export const hostedClipAllowances = table(
     ),
   }),
 );
+export const captureHosts = table("clips_capture_hosts", {
+  id: text("id").primaryKey(),
+  ownerEmail: text("owner_email").notNull(),
+  secretHash: text("secret_hash").notNull(),
+  kind: text("kind").notNull(),
+  label: text("label").notNull(),
+  surface: text("surface").notNull(),
+  state: text("state").notNull(),
+  activeSessionId: text("active_session_id"),
+  expiresAt: text("expires_at").notNull(),
+  createdAt: text("created_at").notNull(),
+});
+
+export const captureSessions = table("clips_capture_sessions", {
+  id: text("id").primaryKey(),
+  ownerEmail: text("owner_email").notNull(),
+  hostId: text("host_id").notNull(),
+  requestId: text("request_id").notNull(),
+  captureMode: text("capture_mode").notNull(),
+  maxDurationMs: integer("max_duration_ms").notNull(),
+  state: text("state").notNull(),
+  recordingId: text("recording_id"),
+  startedAtMs: real("started_at_ms"),
+  startUncertaintyMs: real("start_uncertainty_ms"),
+  observedFrameRate: real("observed_frame_rate"),
+  error: text("error"),
+  pendingOutcome: text("pending_outcome"),
+  createdAt: text("created_at").notNull(),
+  updatedAt: text("updated_at").notNull(),
+});
+
+export const captureMarkers = table("clips_capture_markers", {
+  id: text("id").primaryKey(),
+  sessionId: text("session_id").notNull(),
+  label: text("label").notNull(),
+  kind: text("kind").notNull(),
+  requestedAt: text("requested_at").notNull(),
+  mediaTimeMs: real("media_time_ms"),
+  uncertaintyMs: real("uncertainty_ms"),
+});

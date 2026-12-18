@@ -15,13 +15,14 @@ import {
   CalloutText,
 } from "../../../src/ui/base-ui/callout.js";
 import { propControls } from "../prop-controls.js";
+import guide from "./callout.docs.md?raw";
 
 const controls = propControls(calloutProps);
 
 const meta = {
   title: "Components/Callout",
   component: Callout,
-  parameters: { layout: "padded" },
+  parameters: { layout: "padded", docs: { description: { component: guide } } },
   args: {
     ...controls.args,
     children: (
@@ -36,7 +37,7 @@ const meta = {
   argTypes: controls.argTypes,
   decorators: [
     (Story) => (
-      <div className="w-140">
+      <div className="w-full max-w-[560px]">
         <Story />
       </div>
     ),
@@ -53,7 +54,7 @@ export const Playground: Story = {};
 /** Every variant in every color, then in high contrast. */
 export const Variants: Story = {
   render: () => (
-    <div className="flex flex-col gap-6">
+    <div className="grid grid-cols-2 gap-6">
       {[false, true].map((highContrast) =>
         calloutProps.variant.values.map((variant) => (
           <div

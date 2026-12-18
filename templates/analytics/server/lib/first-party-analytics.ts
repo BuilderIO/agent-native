@@ -17,7 +17,10 @@ import {
   runWithRequestContext,
   testIdentitySql,
 } from "@agent-native/core/server";
-import { testIdentityEmailSql } from "@agent-native/core/shared";
+import {
+  legacyStoredTestIdentityEmailSql,
+  testIdentityEmailSql,
+} from "@agent-native/core/shared";
 import { accessFilter } from "@agent-native/core/sharing";
 import { and, eq, getTableName, isNull, lt, or, sql } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
@@ -28,7 +31,10 @@ import type { TrafficEnvironment } from "../../shared/traffic-environment.js";
 import { getDb, schema } from "../db/index.js";
 import { scrubEventUrlFields } from "./analytics-url-scrub.js";
 import { OutsideAgentBigQueryRefusalError } from "./bigquery-agent-context.js";
-import type { BigQueryQueryTrace } from "./bigquery.js";
+import {
+  BigQueryJobNotClaimedError,
+  type BigQueryQueryTrace,
+} from "./bigquery.js";
 import {
   EXCEPTION_EVENT_NAME,
   ingestAnalyticsExceptionEvents,
@@ -155,6 +161,8 @@ export interface AnalyticsQueryOptions {
    * being cancelled. See RunQueryOptions.resumeAfter.
    */
   resumable?: { deadline?: AbortSignal };
+  claimJob?: () => Promise<boolean>;
+  onUncachedResult?: () => void;
   trace?: BigQueryQueryTrace;
 }
 
@@ -1485,14 +1493,20 @@ function freshnessClause(tableName: string, parameter: number): string {
 function withConfiguredTestIdentities(sql: string): string {
   const marker = "an_test_identity_column";
   const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const [head, ...rest] = testIdentityEmailSql(marker).split(marker);
-  const builtIn = new RegExp(
-    `${escape(head!)}([A-Za-z_][\\w.]*)${rest.map(escape).join("\\1")}`,
-    "g",
-  );
-  return sql.replace(builtIn, (_match, column: string) =>
-    testIdentitySql(column),
-  );
+  for (const render of [
+    testIdentityEmailSql,
+    legacyStoredTestIdentityEmailSql,
+  ]) {
+    const [head = "", ...rest] = render(marker).split(marker);
+    const builtIn = new RegExp(
+      `${escape(head)}([A-Za-z_][\\w.]*)${rest.map(escape).join("\\1")}`,
+      "g",
+    );
+    sql = sql.replace(builtIn, (_match, column: string) =>
+      testIdentitySql(column),
+    );
+  }
+  return sql;
 }
 
 export function scopedAnalyticsSql(
@@ -2004,6 +2018,10 @@ export async function queryFirstPartyAnalyticsWithBackend(
             timeoutMs: remainingTime(),
             signal,
             ...(resumeAfter ? { resumeAfter } : {}),
+            ...(options.claimJob ? { claimJob: options.claimJob } : {}),
+            ...(options.onUncachedResult
+              ? { onUncachedResult: options.onUncachedResult }
+              : {}),
             ...(options.trace ? { trace: options.trace } : {}),
           }),
           signal,
@@ -2017,7 +2035,8 @@ export async function queryFirstPartyAnalyticsWithBackend(
         const failure = normalizeFailure(error);
         if (
           !options.signal?.aborted &&
-          !(failure instanceof OutsideAgentBigQueryRefusalError)
+          !(failure instanceof OutsideAgentBigQueryRefusalError) &&
+          !(failure instanceof BigQueryJobNotClaimedError)
         ) {
           await recordBigQueryPressure(queryOutcomeFromError(failure));
         }

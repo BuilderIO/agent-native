@@ -19,6 +19,7 @@ export default defineAction({
   description:
     "Disconnect a local-folder source without deleting its local files or the SQL-backed Content pages it materialized.",
   schema: z.object({ sourceId: z.string().min(1) }),
+  mcpTool: false,
   run: async ({ sourceId }) => {
     const db = getDb();
     const [target] = await db
@@ -40,7 +41,10 @@ export default defineAction({
       target.source.sourceType !== LOCAL_FOLDER_SOURCE_TYPE ||
       !target.database.spaceId
     ) {
-      throw new Error(`Local folder source "${sourceId}" not found`);
+      throw new ActionContractError(
+        `Local folder source "${sourceId}" not found`,
+        { errorCode: "LOCAL_FOLDER_SOURCE_NOT_FOUND", statusCode: 404 },
+      );
     }
     await resolveContentSpaceAccess(target.database.spaceId, "editor");
     const spaceId = target.database.spaceId;

@@ -8,6 +8,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Field, FieldLabel } from "../../../src/ui/base-ui/field.js";
 import { TextArea } from "../../../src/ui/base-ui/text-area.js";
 import { propControls } from "../prop-controls.js";
+import guide from "./text-area.docs.md?raw";
 
 const controls = propControls(textAreaProps);
 
@@ -16,7 +17,7 @@ const VARIANTS = textAreaProps.variant.values;
 const meta = {
   title: "Components/Text Area",
   component: TextArea,
-  parameters: { layout: "padded" },
+  parameters: { layout: "padded", docs: { description: { component: guide } } },
   args: {
     ...controls.args,
     placeholder: "Add a note",
@@ -44,13 +45,15 @@ export const Sizes: Story = {
   render: (args) => (
     <div className="flex flex-col gap-3">
       {CONTROL_SIZES.map((size) => (
-        <TextArea
-          key={size}
-          {...args}
-          size={size}
-          aria-label={`Size ${size}`}
-          placeholder={`Size ${size}`}
-        />
+        <label key={size} className="grid gap-1 text-xs text-fg-muted">
+          {size}
+          <TextArea
+            {...args}
+            size={size}
+            aria-label={`Size ${size}`}
+            placeholder="Leave a note"
+          />
+        </label>
       ))}
     </div>
   ),

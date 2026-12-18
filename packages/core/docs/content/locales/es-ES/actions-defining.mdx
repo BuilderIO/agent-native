@@ -130,6 +130,13 @@ El framework descubre automáticamente cada archivo en `actions/` y lo monta al 
             "Cuando es true (o cuando el predicado devuelve true), un fallo tras la propia escritura de esta acción es un fallo conocido que el modelo puede corregir y reintentar, en lugar de bloquear la herramienta durante el resto del turno actual. Resérvalo para acciones que sean seguras de volver a ejecutar tras cualquier error. Un rechazo antes de cualquier escritura no necesita esta opción. Consulta Escrituras seguras para reintentar más abajo.",
         },
         {
+          name: "automatic",
+          type: "boolean | ((input) => boolean)",
+          optional: true,
+          description:
+            'Marca una escritura que la app hace por su cuenta, sin ningún gesto del usuario: al cargar, al montar, con un temporizador o como registro de experimentos y uso. Sus eventos action_started, action_completed y action_failed llevan action_kind "automatic" en lugar de "write", así que los recuentos de uso del producto la dejan fuera. Un predicado marca solo las llamadas para las que devuelve true. Solo afecta a la analítica: nunca uses readOnly para silenciar una escritura.',
+        },
+        {
           name: "agentTool",
           type: "boolean",
           optional: true,
@@ -405,9 +412,9 @@ if (!email) {
 }
 ```
 
-El navegador recibe `{ error, errorCode, details }`. `useActionQuery()`, `useActionMutation()` y `callAction()` lo exponen como un `Error` que lleva `status`, `errorCode`, `details` y `actionMessage`.
+El navegador recibe `{ error, errorCode, details }`. `useActionQuery()`, `useActionMutation()` y `callAction()` lo exponen como un `Error` que lleva `status`, `errorCode` y `details`. Muestra su mensaje con `actionErrorMessage()`, descrito abajo.
 
-`error.message` conserva un prefijo `Action <name> failed:`, que encaja en una consola y se lee mal en un toast. `actionErrorMessage()` devuelve solo el texto que escribió la acción, o `undefined` si nadie redactó uno:
+`error.message` conserva un prefijo `Action <name> failed:`, que encaja en una consola y se lee mal en un toast. `actionErrorMessage()` elige el mensaje en este orden. Un rechazo 4xx de confianza, tipado y legible para quien llama (por ejemplo, `fail()`) devuelve su mensaje. Si no hay ninguno, devuelve el texto conocido del catálogo de la app. En otro caso devuelve el fallback que pases, o `undefined` si no pasas ninguno:
 
 ```tsx
 import {
@@ -421,7 +428,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-Un corte de red, una página de error HTML de un proxy y una simple línea de estado no redactan ningún mensaje. Por eso devuelven `undefined` en lugar de una cadena que una UI mostraría por error. Combínala siempre con tus propios textos.
+Un fallo inesperado del servidor (`action_execution_failed`), una respuesta 5xx, un corte de red, un error de validación, un error HTML o JSON de un proxy y una simple línea de estado nunca exponen texto del servidor o del proxy como mensaje escrito por la acción. Los mensajes que el framework escribe para el agente (`transaction_conflict`, `save_conflict`, `approval_required`, `ui_capability_required`) o para la validación de la solicitud (`invalid_action_request_body`, `mcp_widget_query_too_large`) tampoco son texto escrito por la acción. Combínala siempre con tus propios textos.
 
 ### Qué produce cada lanzamiento {#failure-shapes}
 

@@ -23,13 +23,14 @@ import {
 } from "../../../src/ui/base-ui/item.js";
 import { Switch } from "../../../src/ui/base-ui/switch.js";
 import { propControls } from "../prop-controls.js";
+import guide from "./item.docs.md?raw";
 
 const controls = propControls(itemProps);
 
 const meta = {
   title: "Components/Item",
   component: Item,
-  parameters: { layout: "padded" },
+  parameters: { layout: "padded", docs: { description: { component: guide } } },
   args: {
     ...controls.args,
     children: (
@@ -50,7 +51,7 @@ const meta = {
   argTypes: controls.argTypes,
   decorators: [
     (Story) => (
-      <div className="w-140">
+      <div className="w-full max-w-sm">
         <Story />
       </div>
     ),
@@ -101,6 +102,51 @@ export const Variants: Story = {
           </ItemGroup>
         </section>
       ))}
+    </div>
+  ),
+};
+
+/** `sm` is a compact 40px row with no inline padding, for lists in a popover; `xs` adds 8px of inline padding for a popover with 4px of padding. */
+export const Sizes: Story = {
+  render: () => (
+    <ItemGroup>
+      {itemProps.size.values.map((size) => (
+        <Item key={size} size={size}>
+          <ItemMedia>
+            <IconMail />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>Error emails</ItemTitle>
+          </ItemContent>
+          <ItemActions>
+            <Badge color="gray">{size}</Badge>
+          </ItemActions>
+        </Item>
+      ))}
+    </ItemGroup>
+  ),
+};
+
+/** Captioned groups of `xs` rows, as in a people list inside a popover. */
+export const CompactPeople: Story = {
+  render: () => (
+    <div style={{ width: 272 }}>
+      <ItemGroup size="xs">
+        <ItemGroupLabel>In this file</ItemGroupLabel>
+        {["Vee", "Ana"].map((name) => (
+          <Item key={name} size="xs" render={<button type="button" />}>
+            <ItemMedia>
+              <Avatar>
+                <AvatarFallback>{name.charAt(0)}</AvatarFallback>
+              </Avatar>
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>{name}</ItemTitle>
+              <ItemDescription>Viewing Home</ItemDescription>
+            </ItemContent>
+          </Item>
+        ))}
+      </ItemGroup>
     </div>
   ),
 };

@@ -1,6 +1,14 @@
 import { createHmac } from "node:crypto";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 
 import { resetAppConfigForTests } from "../app-config/index.js";
 import { decodeOAuthState, encodeOAuthState } from "../server/google-oauth.js";
@@ -10,6 +18,7 @@ import { createIntegrationsPlugin } from "./plugin.js";
 import type { PlatformAdapter } from "./types.js";
 
 const getSessionMock = vi.hoisted(() => vi.fn());
+const isLoopbackRequestMock = vi.hoisted(() => vi.fn(() => true));
 const getOrgContextMock = vi.hoisted(() =>
   vi.fn(async () => ({ orgId: "org-qa", role: "owner" })),
 );
@@ -57,6 +66,9 @@ const failIntegrationCampaignTaskDeliveryContainmentMock = vi.hoisted(() =>
 );
 const markTaskCompletedMock = vi.hoisted(() => vi.fn());
 const markTaskFailedMock = vi.hoisted(() => vi.fn());
+const queueIntegrationFailureNoticeMock = vi.hoisted(() =>
+  vi.fn(async () => "unavailable"),
+);
 const markTaskRetryableMock = vi.hoisted(() => vi.fn());
 const markTaskDeliveryRetryableMock = vi.hoisted(() => vi.fn());
 const stageTaskDeliveryPayloadMock = vi.hoisted(() => vi.fn());
@@ -158,6 +170,7 @@ vi.mock("../org/context.js", () => ({
 
 vi.mock("../server/request-context.js", () => ({
   getRequestContext: vi.fn(() => undefined),
+  getRequestRunContext: vi.fn(() => undefined),
   hasRequestContext: vi.fn(() => false),
   markRequestBoundaryInstalled: vi.fn(),
   runWithRequestContext: runWithRequestContextMock,
@@ -240,6 +253,11 @@ vi.mock("./integration-durable-dispatch.js", async () => {
   };
 });
 
+vi.mock("./integration-failure-notice.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./integration-failure-notice.js")>()),
+  queueIntegrationFailureNotice: queueIntegrationFailureNoticeMock,
+}));
+
 vi.mock("./google-docs-poller.js", () => ({
   startGoogleDocsPoller: startGoogleDocsPollerMock,
   stopGoogleDocsPoller: stopGoogleDocsPollerMock,
@@ -263,6 +281,15 @@ vi.mock("../resources/store.js", () => ({
     owner === "workspace" || owner.startsWith("workspace:"),
   ensurePersonalDefaults: vi.fn(async () => {}),
   resourceGet: resourceGetMock,
+  resourceGetMany: (ids: string[]) =>
+    Promise.all(ids.map(() => resourceGetMock())),
+  resourceGetManySettled: (ids: string[]) =>
+    Promise.allSettled(ids.map(() => resourceGetMock())),
+  withResourceReadSnapshot: (
+    _owners: unknown,
+    _paths: unknown,
+    read: () => Promise<unknown>,
+  ) => read(),
   resourceGetByPath: resourceGetByPathMock,
   resourceList: resourceListMock,
   resourceListAccessible: resourceListAccessibleMock,
@@ -472,6 +499,11 @@ function clearDeploymentUrlEnv() {
   }
   resetAppConfigForTests();
 }
+
+vi.mock("../server/loopback.js", async (importActual) => ({
+  ...(await importActual<typeof import("../server/loopback.js")>()),
+  isLoopbackRequest: isLoopbackRequestMock,
+}));
 
 describe("integrations plugin routes", () => {
   const originalNodeEnv = process.env.NODE_ENV;
@@ -816,6 +848,54 @@ describe("integrations plugin routes", () => {
       },
     });
   });
+
+  it("refuses a Slack install from the AUTH_DISABLED identity off loopback", async () => {
+    getSessionMock.mockResolvedValue({ email: "dev@local.test" });
+    getOrgContextMock.mockResolvedValue({ orgId: null, role: null });
+    isLoopbackRequestMock.mockReturnValue(false);
+    onTestFinished(() => {
+      isLoopbackRequestMock.mockReturnValue(true);
+    });
+    const nitroApp = createNitroApp();
+    await createIntegrationsPlugin({ adapters: [] })(nitroApp);
+
+    const result = await dispatch(
+      nitroApp,
+      "/_agent-native/integrations/slack/oauth/install?return=%2Fmessaging",
+    );
+
+    expect(result.status).toBe(403);
+    expect(result.body).toMatchObject({
+      errorCode: "privileged_operation_refused",
+    });
+    expect(resolveSecretMock).not.toHaveBeenCalled();
+  });
+
+  it.each(["disconnect", "test"])(
+    "refuses to %s a Slack installation for the AUTH_DISABLED identity off loopback",
+    async (action) => {
+      getSessionMock.mockResolvedValue({ email: "dev@local.test" });
+      isLoopbackRequestMock.mockReturnValue(false);
+      onTestFinished(() => {
+        isLoopbackRequestMock.mockReturnValue(true);
+      });
+      const nitroApp = createNitroApp();
+      await createIntegrationsPlugin({ adapters: [] })(nitroApp);
+
+      const result = await dispatch(
+        nitroApp,
+        "/_agent-native/integrations/installations",
+        "POST",
+        { id: "install-1", action },
+      );
+
+      expect(result.status).toBe(403);
+      expect(result.body).toMatchObject({
+        errorCode: "privileged_operation_refused",
+      });
+      expect(getOrgContextMock).not.toHaveBeenCalled();
+    },
+  );
 
   it("resolves Slack OAuth credentials inside the signed-in request context", async () => {
     getSessionMock.mockResolvedValue({
@@ -1814,13 +1894,13 @@ describe("integrations plugin routes", () => {
       "POST",
     );
 
-    expect(result.status).toBe(502);
+    expect(result.status).toBe(422);
     expect(result.body).toEqual({
       error: "Telegram setWebhook failed: Bad Request: webhook URL is invalid",
     });
   });
 
-  it("surfaces non-JSON Telegram setWebhook failures as provider errors", async () => {
+  it("surfaces upstream Telegram setWebhook 5xx outages as dependency failures with 424", async () => {
     getSessionMock.mockResolvedValueOnce({ email: "owner@example.test" });
     resolveSecretMock.mockImplementation((key: string) =>
       key === "TELEGRAM_BOT_TOKEN"
@@ -1850,10 +1930,278 @@ describe("integrations plugin routes", () => {
       "POST",
     );
 
-    expect(result.status).toBe(502);
+    expect(result.status).toBe(424);
     expect(result.body).toEqual({
       error: "Telegram setWebhook failed: HTTP 502",
+      upstreamStatus: 502,
     });
+  });
+
+  it("surfaces network failures reaching Telegram as dependency errors with 424", async () => {
+    getSessionMock.mockResolvedValueOnce({ email: "owner@example.test" });
+    resolveSecretMock.mockImplementation((key: string) =>
+      key === "TELEGRAM_BOT_TOKEN"
+        ? "telegram-bot-token-example"
+        : key === "TELEGRAM_WEBHOOK_SECRET"
+          ? "telegram-webhook-secret-example"
+          : null,
+    );
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw new Error("fetch failed: connect ECONNREFUSED");
+      }),
+    );
+    const nitroApp = createNitroApp();
+    await createIntegrationsPlugin({
+      adapters: [{ ...adapter, platform: "telegram", label: "Telegram" }],
+    })(nitroApp);
+
+    const result = await dispatch(
+      nitroApp,
+      "/_agent-native/integrations/telegram/setup",
+      "POST",
+    );
+
+    expect(result.status).toBe(424);
+    expect(result.body).toEqual({
+      error: "Telegram setWebhook request failed",
+    });
+  });
+
+  it("surfaces non-JSON responses from Telegram as dependency failures with 424", async () => {
+    getSessionMock.mockResolvedValueOnce({ email: "owner@example.test" });
+    resolveSecretMock.mockImplementation((key: string) =>
+      key === "TELEGRAM_BOT_TOKEN"
+        ? "telegram-bot-token-example"
+        : key === "TELEGRAM_WEBHOOK_SECRET"
+          ? "telegram-webhook-secret-example"
+          : null,
+    );
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response("<html><body>Service Unavailable</body></html>", {
+            status: 200,
+            headers: { "Content-Type": "text/html" },
+          }),
+      ),
+    );
+    const nitroApp = createNitroApp();
+    await createIntegrationsPlugin({
+      adapters: [{ ...adapter, platform: "telegram", label: "Telegram" }],
+    })(nitroApp);
+
+    const result = await dispatch(
+      nitroApp,
+      "/_agent-native/integrations/telegram/setup",
+      "POST",
+    );
+
+    expect(result.status).toBe(424);
+    expect(result.body).toEqual({
+      error: "Telegram setWebhook failed: invalid response",
+      upstreamStatus: 200,
+    });
+  });
+
+  it("surfaces malformed JSON HTTP 200 responses from Telegram as dependency failures with 424", async () => {
+    getSessionMock.mockResolvedValueOnce({ email: "owner@example.test" });
+    resolveSecretMock.mockImplementation((key: string) =>
+      key === "TELEGRAM_BOT_TOKEN"
+        ? "telegram-bot-token-example"
+        : key === "TELEGRAM_WEBHOOK_SECRET"
+          ? "telegram-webhook-secret-example"
+          : null,
+    );
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify({ unexpected: true }), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          }),
+      ),
+    );
+    const nitroApp = createNitroApp();
+    await createIntegrationsPlugin({
+      adapters: [{ ...adapter, platform: "telegram", label: "Telegram" }],
+    })(nitroApp);
+
+    const result = await dispatch(
+      nitroApp,
+      "/_agent-native/integrations/telegram/setup",
+      "POST",
+    );
+
+    expect(result.status).toBe(424);
+    expect(result.body).toEqual({
+      error: "Telegram setWebhook failed: invalid response",
+      upstreamStatus: 200,
+    });
+  });
+
+  it("preserves Telegram parameters.retry_after in retryAfterSeconds and Retry-After header for Telegram 429", async () => {
+    getSessionMock.mockResolvedValueOnce({ email: "owner@example.test" });
+    resolveSecretMock.mockImplementation((key: string) =>
+      key === "TELEGRAM_BOT_TOKEN"
+        ? "telegram-bot-token-example"
+        : key === "TELEGRAM_WEBHOOK_SECRET"
+          ? "telegram-webhook-secret-example"
+          : null,
+    );
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({
+              ok: false,
+              description: "Too Many Requests: retry after 500",
+              error_code: 429,
+              parameters: { retry_after: 500 },
+            }),
+            {
+              status: 429,
+              headers: { "Content-Type": "application/json" },
+            },
+          ),
+      ),
+    );
+    const nitroApp = createNitroApp();
+    await createIntegrationsPlugin({
+      adapters: [{ ...adapter, platform: "telegram", label: "Telegram" }],
+    })(nitroApp);
+
+    const result = await dispatch(
+      nitroApp,
+      "/_agent-native/integrations/telegram/setup",
+      "POST",
+    );
+
+    expect(result.status).toBe(429);
+    expect(result.headers.get("retry-after")).toBe("500");
+    expect(result.body).toEqual({
+      error: "Telegram setWebhook failed: Too Many Requests: retry after 500",
+      upstreamStatus: 429,
+      retryAfterSeconds: 500,
+    });
+  });
+
+  it("surfaces Telegram 429 rate limits as retryable 429 responses with upstreamStatus, retryAfterSeconds, and Retry-After header", async () => {
+    getSessionMock.mockResolvedValueOnce({ email: "owner@example.test" });
+    resolveSecretMock.mockImplementation((key: string) =>
+      key === "TELEGRAM_BOT_TOKEN"
+        ? "telegram-bot-token-example"
+        : key === "TELEGRAM_WEBHOOK_SECRET"
+          ? "telegram-webhook-secret-example"
+          : null,
+    );
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({
+              ok: false,
+              description: "Too Many Requests: retry after 30",
+              error_code: 429,
+              parameters: { retry_after: 30 },
+            }),
+            {
+              status: 429,
+              headers: { "Content-Type": "application/json" },
+            },
+          ),
+      ),
+    );
+    const nitroApp = createNitroApp();
+    await createIntegrationsPlugin({
+      adapters: [{ ...adapter, platform: "telegram", label: "Telegram" }],
+    })(nitroApp);
+
+    const result = await dispatch(
+      nitroApp,
+      "/_agent-native/integrations/telegram/setup",
+      "POST",
+    );
+
+    expect(result.status).toBe(429);
+    expect(result.headers.get("retry-after")).toBe("30");
+    expect(result.body).toEqual({
+      error: "Telegram setWebhook failed: Too Many Requests: retry after 30",
+      upstreamStatus: 429,
+      retryAfterSeconds: 30,
+    });
+  });
+
+  it("surfaces upstream Telegram 408 request timeouts as dependency failures with 424", async () => {
+    getSessionMock.mockResolvedValueOnce({ email: "owner@example.test" });
+    resolveSecretMock.mockImplementation((key: string) =>
+      key === "TELEGRAM_BOT_TOKEN"
+        ? "telegram-bot-token-example"
+        : key === "TELEGRAM_WEBHOOK_SECRET"
+          ? "telegram-webhook-secret-example"
+          : null,
+    );
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response("Request Timeout", {
+            status: 408,
+            headers: { "Content-Type": "text/plain" },
+          }),
+      ),
+    );
+    const nitroApp = createNitroApp();
+    await createIntegrationsPlugin({
+      adapters: [{ ...adapter, platform: "telegram", label: "Telegram" }],
+    })(nitroApp);
+
+    const result = await dispatch(
+      nitroApp,
+      "/_agent-native/integrations/telegram/setup",
+      "POST",
+    );
+
+    expect(result.status).toBe(424);
+    expect(result.body).toEqual({
+      error: "Telegram setWebhook failed: HTTP 408",
+      upstreamStatus: 408,
+    });
+  });
+
+  it("rejects Telegram webhook setup when TELEGRAM_WEBHOOK_SECRET contains invalid characters", async () => {
+    getSessionMock.mockResolvedValueOnce({ email: "owner@example.test" });
+    resolveSecretMock.mockImplementation((key: string) =>
+      key === "TELEGRAM_BOT_TOKEN"
+        ? "telegram-bot-token-example"
+        : key === "TELEGRAM_WEBHOOK_SECRET"
+          ? "invalid<secret>,"
+          : null,
+    );
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const nitroApp = createNitroApp();
+    await createIntegrationsPlugin({
+      adapters: [{ ...adapter, platform: "telegram", label: "Telegram" }],
+    })(nitroApp);
+
+    const result = await dispatch(
+      nitroApp,
+      "/_agent-native/integrations/telegram/setup",
+      "POST",
+    );
+
+    expect(result.status).toBe(400);
+    expect(result.body).toEqual({
+      error:
+        "TELEGRAM_WEBHOOK_SECRET must be 1–256 characters and contain only letters, digits, '_' and '-'.",
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("answers POST platform verification challenges before requiring enablement", async () => {
@@ -2006,9 +2354,40 @@ describe("integrations plugin routes", () => {
     expect(result.status).toBe(503);
     expect(result.body).toEqual({
       error:
-        "A2A_SECRET not configured — internal token signing is required to process integration tasks in production.",
+        "A2A_SECRET not configured — internal token signing is required to process integration tasks outside local development.",
     });
   });
+
+  it.each([
+    ["process-task", { taskId: "task-remote" }, "integration tasks"],
+    [
+      "process-a2a-continuation",
+      { continuationId: "continuation-remote" },
+      "A2A continuations",
+    ],
+  ])(
+    "refuses an unsigned %s request that is not local in development",
+    async (route, body, subject) => {
+      delete process.env.A2A_SECRET;
+      process.env.NODE_ENV = "development";
+      isLoopbackRequestMock.mockReturnValueOnce(false);
+      const nitroApp = createNitroApp();
+      await createIntegrationsPlugin({ adapters: [adapter] })(nitroApp);
+
+      const result = await dispatch(
+        nitroApp,
+        `/_agent-native/integrations/${route}`,
+        "POST",
+        body,
+      );
+
+      expect(result.status).toBe(503);
+      expect(result.body).toEqual({
+        error: `A2A_SECRET not configured — internal token signing is required to process ${subject} outside local development.`,
+      });
+      expect(isLoopbackRequestMock).toHaveBeenCalled();
+    },
+  );
 
   it("rejects unsigned durable recovery sweeps", async () => {
     process.env.A2A_SECRET = "test-secret";
@@ -2233,6 +2612,61 @@ describe("integrations plugin routes", () => {
         expect(markTaskRetryableMock).not.toHaveBeenCalled();
       }
       expect(markTaskCompletedMock).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
+    { notice: "queued", retried: 0, failed: 0 },
+    { notice: "busy", retried: 1, failed: 0 },
+    { notice: "unavailable", retried: 0, failed: 1 },
+  ])(
+    "handles a last failed try when the failure notice is $notice",
+    async ({ notice, retried, failed }) => {
+      process.env.NODE_ENV = "development";
+      const task = {
+        id: "last-try-task",
+        platform: "fake",
+        externalThreadId: "thread-last-try",
+        payload: JSON.stringify({
+          incoming: {
+            platform: "fake",
+            externalThreadId: "thread-last-try",
+            text: "hello",
+            platformContext: {},
+            timestamp: 1,
+          },
+        }),
+        ownerEmail: "owner+qa@example.com",
+        orgId: null,
+        status: "processing",
+        attempts: 3,
+        errorMessage: null,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        completedAt: null,
+      };
+      claimPendingTaskMock.mockResolvedValueOnce(task);
+      processIntegrationTaskMock.mockRejectedValueOnce(
+        new Error("setup failed"),
+      );
+      queueIntegrationFailureNoticeMock.mockResolvedValueOnce(notice);
+      const nitroApp = createNitroApp();
+      await createIntegrationsPlugin({ adapters: [adapter] })(nitroApp);
+
+      const result = await dispatch(
+        nitroApp,
+        "/_agent-native/integrations/process-task",
+        "POST",
+        { taskId: task.id },
+      );
+
+      expect(result.status).toBe(500);
+      expect(queueIntegrationFailureNoticeMock).toHaveBeenCalledWith(
+        task.id,
+        "setup failed",
+      );
+      expect(markTaskRetryableMock).toHaveBeenCalledTimes(retried);
+      expect(markTaskFailedMock).toHaveBeenCalledTimes(failed);
     },
   );
 
@@ -3020,6 +3454,73 @@ describe("integrations plugin routes", () => {
     expect(markTaskRetryableMock).not.toHaveBeenCalled();
     expect(markTaskCompletedMock).not.toHaveBeenCalled();
   });
+
+  it.each(["telegram", "whatsapp", "microsoft-teams"])(
+    "restores the stored %s service scope for a reply retry",
+    async (platform) => {
+      process.env.NODE_ENV = "production";
+      process.env.A2A_SECRET = "fake-task-signing-key";
+      const context = await vi.importActual<
+        typeof import("../server/request-context.js")
+      >("../server/request-context.js");
+      const { getRequestContext } =
+        await import("../server/request-context.js");
+      vi.mocked(getRequestContext).mockImplementation(
+        context.getRequestContext,
+      );
+      onTestFinished(() => {
+        vi.mocked(getRequestContext).mockReset();
+      });
+      runWithRequestContextMock.mockImplementation((ctx, fn) =>
+        context.runWithRequestContext(
+          ctx as import("../server/request-context.js").RequestContext,
+          fn,
+        ),
+      );
+      const task = {
+        ...claimedTask(2),
+        platform,
+        ownerEmail: `integration@${platform}`,
+      };
+      task.payload = JSON.stringify({
+        kind: "response-delivery",
+        principalType: "service",
+        incoming: { ...JSON.parse(task.payload).incoming, platform },
+        message: { text: "retry", platformContext: {} },
+      });
+      claimPendingTaskMock.mockResolvedValueOnce(task);
+      let seen;
+      const nitroApp = createNitroApp();
+      await createIntegrationsPlugin({
+        adapters: [
+          {
+            ...adapter,
+            platform,
+            async sendResponse() {
+              seen = getRequestContext();
+              return { status: "delivered" };
+            },
+          },
+        ],
+      })(nitroApp);
+      const result = await dispatch(
+        nitroApp,
+        "/_agent-native/integrations/process-task",
+        "POST",
+        { taskId: task.id },
+        signedTaskHeaders(task.id),
+      );
+      expect(result.status).toBe(200);
+      expect(seen).toMatchObject({
+        userEmail: task.ownerEmail,
+        defaultAgentEngineScope: "deployment",
+        isIntegrationCaller: true,
+        integrationReplyPlatform: platform,
+      });
+      expect(processIntegrationTaskMock).not.toHaveBeenCalled();
+      expect(markTaskCompletedMock).toHaveBeenCalledWith(task.id);
+    },
+  );
 
   it("delivers a response checkpoint without rerunning the mutation", async () => {
     process.env.NODE_ENV = "development";

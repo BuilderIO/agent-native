@@ -80,9 +80,11 @@ describe("WorkspaceAppRoute", () => {
       expect.any(Function),
     );
 
-    routeState.hostProps?.navigateToTopWindow?.("/mail");
+    routeState.hostProps?.navigateToTopWindow?.("/mail", { replace: true });
 
-    expect(routeState.navigateToWorkspaceApp).toHaveBeenCalledWith("/mail");
+    expect(routeState.navigateToWorkspaceApp).toHaveBeenCalledWith("/mail", {
+      replace: true,
+    });
   });
 
   it("keeps the iframe synchronized with standalone deep-link navigation", async () => {
