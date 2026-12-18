@@ -1,8 +1,11 @@
 import { assertAccess } from "@agent-native/core/sharing";
-import { and, eq, inArray, isNotNull } from "drizzle-orm";
+import { and, asc, eq, inArray, isNotNull } from "drizzle-orm";
 
 import updateFile from "../../actions/update-file.js";
-import { ALREADY_BUILT_STATUSES } from "../../shared/build-status.js";
+import {
+  ALREADY_BUILT_STATUSES,
+  newestStatusByKey,
+} from "../../shared/build-status.js";
 import {
   changeKey,
   changeLanded,
@@ -45,21 +48,30 @@ export async function collectPendingChanges(
       ),
     );
   }
-  const settled = await getDb()
-    .select({ change: schema.designFusionEdits.change })
+  const history = await getDb()
+    .select({
+      change: schema.designFusionEdits.change,
+      status: schema.designFusionEdits.status,
+    })
     .from(schema.designFusionEdits)
-    .where(
-      and(
-        eq(schema.designFusionEdits.designId, designId),
-        inArray(schema.designFusionEdits.status, [...ALREADY_BUILT_STATUSES]),
-      ),
-    );
-  const sentOrMissed = new Set(
-    settled.flatMap((row) =>
-      row.change ? [changeKey(JSON.parse(row.change) as PendingChange)] : [],
+    .where(eq(schema.designFusionEdits.designId, designId))
+    .orderBy(asc(schema.designFusionEdits.sentAt));
+  const statusByKey = newestStatusByKey(
+    history.flatMap((row) =>
+      row.change
+        ? [
+            {
+              change: JSON.parse(row.change) as PendingChange,
+              status: row.status,
+            },
+          ]
+        : [],
     ),
   );
-  return changes.filter((change) => !sentOrMissed.has(changeKey(change)));
+  return changes.filter((change) => {
+    const status = statusByKey.get(changeKey(change));
+    return !ALREADY_BUILT_STATUSES.some((built) => built === status);
+  });
 }
 
 function capped(value: string, max: number): string {
