@@ -8,7 +8,10 @@ import {
 import { sitePathForLocale } from "../components/docs-locale";
 import { AppDetail } from "../components/store-site/store-apps";
 import { apps, appScreenshots } from "../components/store-site/store-content";
-import { pageMeta } from "../components/store-site/store-meta";
+import {
+  markdownAlternate,
+  pageMeta,
+} from "../components/store-site/store-meta";
 import { storeAppPage } from "../components/store-site/store-pages";
 import {
   STORE_SITE_ENABLED,
@@ -45,16 +48,7 @@ export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
   const url = SITE_URL + sitePathForLocale(path, params.locale);
   return [
     ...tags,
-    ...(!params.locale
-      ? [
-          {
-            tagName: "link",
-            rel: "alternate",
-            type: "text/markdown",
-            href: SITE_URL + path.slice(0, -1) + ".md",
-          },
-        ]
-      : []),
+    ...(!params.locale ? [markdownAlternate(path)] : []),
     {
       "script:ld+json": {
         "@context": "https://schema.org",

@@ -177,7 +177,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
           apps,
           {
             label: t("guides.mods"),
-            href: storePath("/apps", "?tab=mods"),
+            href: storePath("/apps/mods"),
             analyticsEvent: "nav_mods_click",
           },
           {
