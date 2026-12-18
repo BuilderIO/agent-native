@@ -347,7 +347,11 @@ async function logFusionRun(
         else unlistedTools.add(tool);
       }
     } else if (step.type === "tool_result") {
-      const result = (step.result ?? {}) as Record<string, unknown>;
+      const readable =
+        typeof step.result === "object" &&
+        step.result !== null &&
+        !Array.isArray(step.result);
+      const result = (readable ? step.result : {}) as Record<string, unknown>;
       const knownId = str(result.tool_use_id) ?? str(result.id);
       // Same pairing as the Fusion feed: no id (or one never started) finishes the oldest open call.
       const key =
@@ -356,9 +360,10 @@ async function logFusionRun(
       const filePath = key ? writesAwaitingResult.get(key) : undefined;
       if (key && filePath) {
         writesAwaitingResult.delete(key);
-        if (result.is_error === false) {
+        const failed = result.is_error;
+        if (readable && (failed === undefined || failed === false)) {
           changed.add(filePath);
-        } else if (result.is_error !== true) {
+        } else if (!readable || failed !== true) {
           unlistedTools.add("unreadable tool result");
         }
       }

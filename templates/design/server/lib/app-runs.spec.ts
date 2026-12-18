@@ -147,7 +147,7 @@ describe("runFusionAgent", () => {
         name: "Write",
         content: JSON.stringify({ file_path: "app/new.tsx" }),
       },
-      { type: "tool_result", result: { is_error: false } },
+      { type: "tool_result", result: { content: "ok" } },
     ]);
 
     await runFusionAgent({ designId: "d1", kind: "build" }, args);
@@ -171,22 +171,17 @@ describe("runFusionAgent", () => {
     );
   });
 
-  it("marks the files unknown when an edit's result or error flag is unreadable", async () => {
+  it.each([
+    ["a non-boolean error flag", { is_error: "yes" }],
+    ["no result", null],
+  ])("marks the files unknown for an edit with %s", async (_, result) => {
     sendWithSteps([
       {
         type: "tool",
         name: "Edit",
-        id: "t1",
         content: JSON.stringify({ file_path: "app/root.tsx" }),
       },
-      { type: "tool_result", result: { tool_use_id: "t1", is_error: "yes" } },
-      {
-        type: "tool",
-        name: "Edit",
-        id: "t2",
-        content: JSON.stringify({ file_path: "app/a.tsx" }),
-      },
-      { type: "tool_result", result: null },
+      { type: "tool_result", result },
     ]);
 
     await runFusionAgent({ designId: "d1", kind: "build" }, args);
