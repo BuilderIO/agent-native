@@ -31,7 +31,7 @@ describe("deck refine prompt in the Desktop host", () => {
         type?: string;
         data?: Record<string, unknown>;
       };
-      if (envelope?.type === "agentNative.submitChat" && envelope.data) {
+      if (envelope.type === "agentNative.submitChat" && envelope.data) {
         posts.push(envelope.data);
       }
     });
@@ -48,15 +48,17 @@ describe("deck refine prompt in the Desktop host", () => {
     await Promise.resolve();
 
     expect(posts).toHaveLength(1);
-    expect(posts[0]).toMatchObject({
+    const post = posts.at(0);
+    if (!post) throw new Error("expected one submitted chat post");
+    expect(post).toMatchObject({
       message: expect.stringContaining("Refine this deck"),
       submit: true,
       context: expect.stringContaining("Deck ID: deck-1"),
     });
-    expect(posts[0].context).toEqual(
+    expect(post.context).toEqual(
       expect.stringContaining("Deck title: Quarterly review"),
     );
-    expect(posts[0].context).toEqual(expect.stringContaining("Slide count: 7"));
+    expect(post.context).toEqual(expect.stringContaining("Slide count: 7"));
     expect(events).not.toContain("agent-panel:open");
   });
 });

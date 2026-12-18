@@ -63,7 +63,10 @@ import { AccessPasswordPrompt } from "@/components/player/access-password-prompt
 import { ChapterList } from "@/components/player/chapter-list";
 import { ClipAgentWebMcp } from "@/components/player/clip-agent-webmcp";
 import { ClipsShareTrigger } from "@/components/player/clips-share-trigger";
-import { CommentsPanel } from "@/components/player/comments-panel";
+import {
+  type Comment,
+  CommentsPanel,
+} from "@/components/player/comments-panel";
 import {
   AccountGateDialog,
   type AccountGateIntent,
@@ -1977,20 +1980,22 @@ export default function ShareRoute() {
                       />
                     ) : (
                       <CommentsPanel
-                        getCommentAccessToken={
-                          recording.commentAccessToken
-                            ? getCommentAccessToken
-                            : undefined
-                        }
-                        commentAccessToken={
-                          recording.commentAccessToken ?? undefined
-                        }
+                        {...(recording.commentAccessToken
+                          ? {
+                              commentAccessToken: recording.commentAccessToken,
+                              getCommentAccessToken,
+                            }
+                          : {})}
                         recordingId={recording.id}
                         comments={comments}
                         currentMs={playbackMs}
                         getCurrentMs={resolvePlaybackMs}
-                        currentUserEmail={session?.email}
-                        currentUserName={session?.name}
+                        {...(session?.email
+                          ? { currentUserEmail: session.email }
+                          : {})}
+                        {...(session?.name
+                          ? { currentUserName: session.name }
+                          : {})}
                         enableComments={recording.enableComments}
                         canComment={viewerCanComment}
                         canReopenAnyThread={viewerCanEdit}
@@ -2003,12 +2008,18 @@ export default function ShareRoute() {
                           agentAccessToken,
                           session?.email ?? null,
                         ]}
-                        selectComments={(d: any) => d?.data?.comments}
-                        applyComments={(d: any, next) =>
+                        selectComments={(d) =>
+                          (d as { data?: { comments?: Comment[] } } | undefined)
+                            ?.data?.comments
+                        }
+                        applyComments={(d, next) =>
                           d
                             ? {
-                                ...d,
-                                data: { ...(d.data ?? {}), comments: next },
+                                ...(d as object),
+                                data: {
+                                  ...((d as { data?: object }).data ?? {}),
+                                  comments: next,
+                                },
                               }
                             : d
                         }
