@@ -25,6 +25,19 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
 }));
 afterEach(cleanup);
 
+function findMod(id: string) {
+  const mod = mods.find((entry) => entry.id === id);
+  if (!mod) throw new Error(`Missing Store entry for ${id}`);
+  return mod;
+}
+
+function missingFiles(images: string[]) {
+  return images.filter(
+    (image) =>
+      !existsSync(resolve(import.meta.dirname, "../../../public" + image)),
+  );
+}
+
 it.each(mods.filter(hasModDetail))(
   "links $id to its host and exact Desktop entry",
   (mod) => {
@@ -48,7 +61,7 @@ it.each(mods.filter(hasModDetail))(
 );
 
 it("compares the selected mod and hands its public ID to Desktop", () => {
-  const mod = mods.find(({ id }) => id === "figcraft-classic-tools")!;
+  const mod = findMod("figcraft-classic-tools");
   render(
     <MemoryRouter
       initialEntries={[
@@ -91,7 +104,7 @@ it("compares the selected mod and hands its public ID to Desktop", () => {
 });
 
 it("keeps unillustrated listings and single-theme captures out of search", () => {
-  const iconOnly = mods.find(({ id }) => id === "appflowy-assistant")!;
+  const iconOnly = findMod("appflowy-assistant");
   expect(hasModDetail(iconOnly)).toBe(false);
   const illustrated = mods.filter(hasModDetail);
   expect(illustrated.map((mod) => mod.id)).toEqual(
@@ -102,26 +115,18 @@ it("keeps unillustrated listings and single-theme captures out of search", () =>
     ]),
   );
   for (const mod of illustrated) {
-    const detail = modDetail(mod)!;
+    const detail = modDetail(mod);
+    if (!detail) throw new Error(`Missing detail for ${mod.id}`);
     const images = [detail.before, detail.screenshot];
     if (detail.otherTheme)
       images.push(detail.otherTheme.before, detail.otherTheme.screenshot);
     expect(new Set(images).size).toBe(images.length);
-    for (const image of images) {
-      expect(
-        existsSync(resolve(import.meta.dirname, "../../../public" + image)),
-        image,
-      ).toBe(true);
-    }
+    expect(missingFiles(images)).toEqual([]);
     expect(isModIndexable(mod)).toBe(
       !!detail.verifiedInApp && images.length === 4,
     );
   }
-  expect(
-    isModIndexable(
-      mods.find((mod) => mod.id === "hyperframes-linked-narration")!,
-    ),
-  ).toBe(false);
+  expect(isModIndexable(findMod("hyperframes-linked-narration"))).toBe(false);
 });
 
 it("frames feature close-ups within the original Store captures", () => {
@@ -133,29 +138,23 @@ it("frames feature close-ups within the original Store captures", () => {
     </MemoryRouter>,
   );
   for (const mod of featured) {
-    const { focus, width, height, screenshot } = modArtwork(mod)!;
-    if ("closeUps" in focus) {
-      expect(
-        container.querySelector(`img[src="${focus.closeUps.after}"]`),
-      ).toBeTruthy();
-      for (const image of [focus.closeUps.before, focus.closeUps.after]) {
-        expect(
-          existsSync(resolve(import.meta.dirname, "../../../public" + image)),
-          image,
-        ).toBe(true);
-      }
-      continue;
-    }
-    for (const [x, y] of [focus.after, focus.before ?? focus.after]) {
+    const art = modArtwork(mod);
+    if (!art) throw new Error(`Missing artwork for ${mod.id}`);
+    const { focus, width, height, screenshot } = art;
+    const closeUps = "closeUps" in focus ? focus.closeUps : undefined;
+    const displayed = closeUps?.after ?? screenshot;
+    expect(container.querySelector(`img[src="${displayed}"]`)).toBeTruthy();
+    const files = closeUps
+      ? [screenshot, closeUps.before, closeUps.after]
+      : [screenshot];
+    expect(missingFiles(files)).toEqual([]);
+    const origins =
+      "after" in focus ? [focus.after, focus.before ?? focus.after] : [];
+    for (const [x, y] of origins) {
       expect(x).toBeGreaterThanOrEqual(0);
       expect(y).toBeGreaterThanOrEqual(0);
       expect(x + focus.width).toBeLessThanOrEqual(width);
       expect(y + focus.height).toBeLessThanOrEqual(height);
     }
-    expect(container.querySelector(`img[src="${screenshot}"]`)).toBeTruthy();
-    expect(
-      existsSync(resolve(import.meta.dirname, "../../../public" + screenshot)),
-      screenshot,
-    ).toBe(true);
   }
 });
