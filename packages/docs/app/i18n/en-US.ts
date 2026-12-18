@@ -2412,6 +2412,10 @@ const enUS = {
     body: "Available for Mac with Apple silicon. Join the Windows or Linux waitlist below to get an email when your version is ready.",
     bodyWithIntel:
       "Available for Mac with Apple silicon or Intel. Join the Windows or Linux waitlist below to get an email when your version is ready.",
+    bodyWithLinux:
+      "Available for Mac and Linux. Join the Windows waitlist below to get an email when your version is ready.",
+    installLinux:
+      "Make the downloaded .AppImage file executable with chmod +x, then run it.",
     joined: "You're on the waitlist. We'll email you when it's ready.",
     openDesktop: "Open Agent-Native",
     downloadInstaller: "Download installer",
@@ -2438,6 +2442,12 @@ const enUS = {
         primaryIntel: "Download for Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      linux: {
+        primary: "Download for Linux (x64)",
+        primaryArm64: "Download for Linux (arm64)",
+        gridPrimary: "x64",
+        gridAlternative: "arm64",
       },
     },
   },

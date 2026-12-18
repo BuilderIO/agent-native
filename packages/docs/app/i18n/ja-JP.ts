@@ -2423,6 +2423,10 @@ const jaJP = {
     body: "Appleシリコン搭載のMacで利用できます。Windows版またはLinux版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
     bodyWithIntel:
       "AppleシリコンまたはIntel搭載のMacで利用できます。Windows版またはLinux版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
+    bodyWithLinux:
+      "MacとLinuxで利用できます。Windows版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
+    installLinux:
+      "ダウンロードした .AppImage ファイルを chmod +x で実行可能にしてから起動してください。",
     joined: "登録が完了しました。リリース時にメールでお知らせします。",
     openDesktop: "Agent-Native を開く",
     downloadInstaller: "インストーラーをダウンロード",
@@ -2449,6 +2453,12 @@ const jaJP = {
         primaryIntel: "Intel 向けをダウンロード",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      linux: {
+        primary: "Linux (x64) 向けをダウンロード",
+        primaryArm64: "Linux (arm64) 向けをダウンロード",
+        gridPrimary: "x64",
+        gridAlternative: "arm64",
       },
     },
   },

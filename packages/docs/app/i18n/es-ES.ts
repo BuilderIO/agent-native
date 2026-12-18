@@ -2459,6 +2459,10 @@ const esES = {
     body: "Disponible para Mac con chip de Apple. Apúntate a la lista de espera de Windows o Linux para recibir un correo cuando tu versión esté disponible.",
     bodyWithIntel:
       "Disponible para Mac con chip de Apple o Intel. Apúntate a la lista de espera de Windows o Linux para recibir un correo cuando tu versión esté disponible.",
+    bodyWithLinux:
+      "Disponible para Mac y Linux. Apúntate a la lista de espera de Windows para recibir un correo cuando tu versión esté disponible.",
+    installLinux:
+      "Haz ejecutable el archivo .AppImage descargado con chmod +x y ábrelo.",
     joined:
       "Ya estás en la lista. Te avisaremos por correo cuando esté disponible.",
     openDesktop: "Abrir Agent-Native",
@@ -2486,6 +2490,12 @@ const esES = {
         primaryIntel: "Descargar para Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      linux: {
+        primary: "Descargar para Linux (x64)",
+        primaryArm64: "Descargar para Linux (arm64)",
+        gridPrimary: "x64",
+        gridAlternative: "arm64",
       },
     },
   },

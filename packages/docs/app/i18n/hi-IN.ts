@@ -2399,6 +2399,10 @@ const hiIN = {
     body: "Apple सिलिकॉन वाले Mac के लिए उपलब्ध है। Windows या Linux का वर्शन तैयार होने पर ईमेल पाने के लिए नीचे वेटलिस्ट में शामिल हों।",
     bodyWithIntel:
       "Apple सिलिकॉन या Intel वाले Mac के लिए उपलब्ध है। Windows या Linux का वर्शन तैयार होने पर ईमेल पाने के लिए नीचे वेटलिस्ट में शामिल हों।",
+    bodyWithLinux:
+      "Mac और Linux के लिए उपलब्ध है। Windows का वर्शन तैयार होने पर ईमेल पाने के लिए नीचे वेटलिस्ट में शामिल हों।",
+    installLinux:
+      "डाउनलोड की गई .AppImage फ़ाइल को chmod +x से एक्ज़ीक्यूटेबल बनाएँ, फिर उसे चलाएँ।",
     joined: "आप वेटलिस्ट में हैं। वर्शन तैयार होने पर हम आपको ईमेल करेंगे।",
     openDesktop: "Agent-Native खोलें",
     downloadInstaller: "Installer डाउनलोड करें",
@@ -2425,6 +2429,12 @@ const hiIN = {
         primaryIntel: "Intel के लिए डाउनलोड करें",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      linux: {
+        primary: "Linux (x64) के लिए डाउनलोड करें",
+        primaryArm64: "Linux (arm64) के लिए डाउनलोड करें",
+        gridPrimary: "x64",
+        gridAlternative: "arm64",
       },
     },
   },
