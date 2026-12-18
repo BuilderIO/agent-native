@@ -2130,13 +2130,13 @@ describe("s3FileUploadProvider", () => {
     });
 
     it.each([
-      "after abort",
-      "after abort with a lost PUT response",
-      "between abort's object and row deletes",
-      "during a bucket failure after the first delete",
+      ["after abort", null],
+      ["after abort with a lost PUT response", "lost PUT response"],
+      ["between abort's object and row deletes", null],
+      ["during a bucket failure after the first delete", "NoSuchBucket"],
     ])(
       "leaves no staged object when a held chunk write lands %s",
-      async (when) => {
+      async (when, expectedError) => {
         const s3 = useFakeS3();
         const { session } = await stageTwoChunks("recording-abort-race.webm");
         const bucketFetch = s3.fetch.getMockImplementation();
@@ -2151,9 +2151,8 @@ describe("s3FileUploadProvider", () => {
         });
         let stale: Promise<unknown> = Promise.resolve();
         let releasedDuringAbort = false;
-        const failDelete =
-          when === "during a bucket failure after the first delete";
-        const loseResponse = when === "after abort with a lost PUT response";
+        const failDelete = expectedError === "NoSuchBucket";
+        const loseResponse = expectedError === "lost PUT response";
         let bucketUnavailable = false;
         s3.fetch.mockImplementation(async (rawUrl, init) => {
           if (init?.method === "PUT" && rawUrl.includes(".multipart/")) {
@@ -2196,23 +2195,26 @@ describe("s3FileUploadProvider", () => {
         await writing;
         await abortS3Session(session);
         releaseWrite();
-        if (failDelete || loseResponse) {
-          await expect(stale).rejects.toThrow(
-            loseResponse ? "lost PUT response" : "NoSuchBucket",
-          );
-          const rows = await stagingRows();
-          expect(rows).toHaveLength(1);
-          expect(s3.objects.has(String(rows[0]?.object_key))).toBe(true);
-          bucketUnavailable = false;
-          expect(
-            await sweepS3MultipartStaging("own", Date.now() + 2 * day),
-          ).toEqual({
-            checked: 1,
-            cleared: 1,
-          });
-        } else {
-          await stale;
-        }
+        const [result] = await Promise.allSettled([stale]);
+        const message =
+          result.status === "rejected" ? String(result.reason) : null;
+        const matches =
+          expectedError === null
+            ? message === null
+            : message?.includes(expectedError);
+        expect(matches).toBe(true);
+
+        const retained = expectedError ? 1 : 0;
+        const rows = await stagingRows();
+        expect(rows).toHaveLength(retained);
+        const stored = rows.filter((row) =>
+          s3.objects.has(String(row.object_key)),
+        );
+        expect(stored).toHaveLength(retained);
+        bucketUnavailable = false;
+        expect(
+          await sweepS3MultipartStaging("own", Date.now() + 2 * day),
+        ).toEqual({ checked: retained, cleared: retained });
 
         expect(await stagingRows()).toEqual([]);
         expect(
