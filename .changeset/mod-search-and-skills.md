@@ -2,4 +2,4 @@
 "@agent-native/mods": patch
 ---
 
-Find the installed app automatically when adding a mod, search the Store with `an-mod search`, and install four companion skills with `an-mod skills install`.
+Run `npx an-mod add excalidraw-paste-table` to target the installed app automatically. If several copies match, choose one with `--dir` or `--repo`. Search the Store with `npx an-mod search "paste table"` or the existing `find` alias. Run `npx an-mod skills install` to install the four companion skills.
