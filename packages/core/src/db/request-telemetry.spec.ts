@@ -197,6 +197,18 @@ describe("database request telemetry", () => {
       );
     });
 
+    it("keeps app functions whose names resemble the database layer's", () => {
+      const stack = [
+        "Error",
+        "    at withDbTimeout (file:///app/.output/server/chunks/nitro.mjs:30:5)",
+        "    at NeonPreparedQuery.execute (file:///app/node_modules/drizzle-orm/index.mjs:1:1)",
+        "    at async getSession (file:///app/.output/server/chunks/nitro.mjs:90:5)",
+        "    at async executeTool (file:///app/.output/server/chunks/nitro.mjs:99:5)",
+      ].join("\n");
+
+      expect(databaseCallSite(stack)).toBe("getSession<executeTool");
+    });
+
     it("names the caller behind a generic settings read", () => {
       const stack = [
         "Error",

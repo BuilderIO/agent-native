@@ -219,11 +219,17 @@ export function beginDatabaseOperation(
   };
 }
 
-// Frames of the database layer itself (the driver, Drizzle, core's own
-// wrappers), of runtime built-ins, and of generic helpers every subsystem
-// reads through, which would hide the caller that wanted the data.
-const SKIPPED_FRAME =
-  /execute|Execute|withDbTimeout|execAnnotated|beginDatabaseOperation|captureStack|Pglite|Drizzle|Session|Prepared|QueryPromise|Promise|processTicksAndRejections|^(?:AsyncLocalStorage|AsyncResource|Array|Map|Set|Generator|AsyncGenerator|Function|Reflect|process)\.|^(?:getSetting|inTransactionCallback|withDatabaseErrorProvenance|withResourceReadSnapshot)$/;
+// Frames to look past: core's database layer (by exact name, so an app
+// function like `executeTool` still counts), methods of driver, Drizzle and
+// runtime classes, and generic helpers every subsystem reads through, which
+// would hide the caller that wanted the data.
+const SKIPPED_FRAME = new RegExp(
+  [
+    "^(?:captureStack|beginDatabaseOperation|withDbTimeout|withTransactionStatementTimeout|execAnnotated|execute|executePglite|runPgliteTransaction|queryNeonClient|queryNeonClientWithStatementTimeout|queryNeonHttp|inTransactionCallback|withDatabaseErrorProvenance|processTicksAndRejections)$",
+    "^(?:Pg\\w*|PGlite\\w*|Pglite\\w*|Neon\\w*|NodePg\\w*|Postgres\\w*|\\w+PreparedQuery|QueryPromise|Query|Pool|BoundPool|Client|Promise|AsyncLocalStorage|AsyncResource|Array|Map|Set|Generator|AsyncGenerator|Function|Reflect|process)\\.",
+    "^(?:getSetting|withResourceReadSnapshot)$",
+  ].join("|"),
+);
 // Past the caller and its caller, a query started synchronously shows sync
 // frames that the same query's async stack leaves out, splitting one site.
 const CALL_SITE_DEPTH = 2;
@@ -249,7 +255,7 @@ export function databaseCallSite(stack: string): string {
   for (const line of stack.split("\n")) {
     const frame = /^\s*at (?:async )?([^\s(]+) \(/.exec(line)?.[1];
     if (!frame) continue;
-    const name = frame.replace(/^Object\./, "");
+    const name = frame.replace(/^(?:Object|Module)\./, "");
     if (SKIPPED_FRAME.test(name)) continue;
     if (names[names.length - 1] !== name) names.push(name);
     if (names.length === CALL_SITE_DEPTH) break;
