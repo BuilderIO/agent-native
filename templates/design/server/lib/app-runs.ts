@@ -326,19 +326,29 @@ async function logFusionRun(
 
   const changed = new Set<string>();
   const unlistedTools = new Set<string>();
+  const writesAwaitingResult = new Map<string, string>();
   const onEvent = (step: Record<string, unknown>) => {
     if (step.type === "file" || step.type === "diff") {
       const filePath = str(step.filePath);
       if (filePath) changed.add(filePath);
     } else if (step.type === "tool") {
-      const tool = str(step.name);
+      const tool = str(step.name) ?? str(step.toolName);
       if (!tool || !TOOLS_THAT_NAME_EVERY_FILE_THEY_WRITE.has(tool)) {
         unlistedTools.add(tool ?? "unnamed");
       } else if (FILE_WRITING_TOOLS.has(tool)) {
         // Edit's file step is never streamed, so its input is the only place the path appears.
         const filePath = toolFilePath(step.content);
-        if (filePath) changed.add(filePath);
+        const id = str(step.id);
+        if (filePath && id) writesAwaitingResult.set(id, filePath);
         else unlistedTools.add(tool);
+      }
+    } else if (step.type === "tool_result") {
+      const result = (step.result ?? {}) as Record<string, unknown>;
+      const id = str(result.tool_use_id);
+      const filePath = id ? writesAwaitingResult.get(id) : undefined;
+      if (id && filePath) {
+        writesAwaitingResult.delete(id);
+        if (result.is_error !== true) changed.add(filePath);
       }
     }
     args.onEvent?.(step);
@@ -367,7 +377,10 @@ async function logFusionRun(
   const recorded = await finishRun(id, run.buildBatchId, {
     outcome,
     summary: (result.response ?? result.error)?.slice(0, MAX_SUMMARY_LENGTH),
-    changedFiles: streamSeen && unlistedTools.size === 0 ? [...changed] : null,
+    changedFiles:
+      streamSeen && unlistedTools.size === 0 && writesAwaitingResult.size === 0
+        ? [...changed]
+        : null,
   });
   if (recorded) trackFinished(outcome);
   return result;

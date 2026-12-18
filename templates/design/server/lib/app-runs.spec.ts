@@ -126,13 +126,22 @@ describe("runFusionAgent", () => {
     expect(mocks.send).not.toHaveBeenCalled();
   });
 
-  it("logs a completed run with the files its edit tools wrote", async () => {
+  it("logs a completed run with only the files its edit tools wrote successfully", async () => {
     sendWithSteps([
       {
         type: "tool",
-        name: "Edit",
+        toolName: "Edit",
+        id: "t1",
         content: JSON.stringify({ file_path: "app/routes/index.tsx" }),
       },
+      {
+        type: "tool",
+        name: "Edit",
+        id: "t2",
+        content: JSON.stringify({ file_path: "app/root.tsx" }),
+      },
+      { type: "tool_result", result: { tool_use_id: "t2", is_error: true } },
+      { type: "tool_result", result: { tool_use_id: "t1", is_error: false } },
     ]);
 
     await runFusionAgent({ designId: "d1", kind: "build" }, args);
