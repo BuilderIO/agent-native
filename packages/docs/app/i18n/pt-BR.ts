@@ -428,6 +428,7 @@ const ptBR = {
     popularMods: "Mods populares",
     searchMods: "Buscar mods",
     viewMod: "Ver mod",
+    overview: "Visão geral",
     sort: "Ordenar por",
     category: "Categoria",
     stars: "Estrelas no GitHub",

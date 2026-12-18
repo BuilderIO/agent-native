@@ -429,6 +429,7 @@ const esES = {
     popularMods: "Mods populares",
     searchMods: "Buscar mods",
     viewMod: "Ver mod",
+    overview: "Resumen",
     sort: "Ordenar por",
     category: "Categoría",
     stars: "Estrellas de GitHub",

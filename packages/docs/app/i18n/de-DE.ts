@@ -430,6 +430,7 @@ const deDE = {
     popularMods: "Beliebte Mods",
     searchMods: "Mods suchen",
     viewMod: "Mod ansehen",
+    overview: "Überblick",
     sort: "Sortieren nach",
     category: "Kategorie",
     stars: "GitHub-Sterne",

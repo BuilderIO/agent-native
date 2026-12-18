@@ -380,6 +380,7 @@ const zhCN = {
     popularMods: "热门模组",
     searchMods: "搜索模组",
     viewMod: "查看模组",
+    overview: "概览",
     sort: "排序方式",
     category: "分类",
     stars: "GitHub 星标",

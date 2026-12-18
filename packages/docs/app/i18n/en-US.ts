@@ -422,6 +422,7 @@ const enUS = {
     popularMods: "Popular mods",
     searchMods: "Search mods",
     viewMod: "View mod",
+    overview: "Overview",
     sort: "Sort by",
     category: "Category",
     stars: "GitHub stars",

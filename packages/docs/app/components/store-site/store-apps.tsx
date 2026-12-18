@@ -28,11 +28,12 @@ import {
 } from "./store-content";
 import { useListingCopy } from "./store-listing-copy";
 import { ModRail, ModRows, ModsBrowser, StoreMods } from "./store-mods";
-import { featuredMods, mods, modAppIds } from "./store-mods-data";
+import { featuredMods, mods, modAppIds, modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { StoreDisclaimer } from "./store-parts";
 import { Rail } from "./store-rail";
 import { matchesSearch, useModSearch } from "./store-search";
+import { StoreSectionNav } from "./store-section-nav";
 import { useStorePath } from "./store-site-flag";
 import snapshot from "./store-stars.json";
 import {
@@ -424,56 +425,68 @@ export function AppDetail({ app }: { app: App }) {
   const canOpenInDesktop = storeApps.some((entry) => entry.id === app.id);
   const template = app.url.startsWith("/") ? storePath(app.url) : undefined;
   const legacyUrl = !canOpenInDesktop && !template && app.url;
+  const hasMods = modsForApp(app.id).length > 0;
 
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
-      <PageSection gridLines="edges">
+      <PageSection gridLines="edges" className="overflow-clip!">
         <GridInner className={panel}>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <Link
-              data-an-prefetch="viewport"
-              className="inline-flex items-center gap-2 text-sm"
-              to={storePath("/apps")}
-            >
-              <IconArrowLeft size={16} />
-              {t("store.all")}
-            </Link>
-            {app.source && (
-              <a
-                className="ms-auto inline-flex items-center gap-1.5 text-sm text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)]"
-                href={app.source}
+          <div id="overview" className="flex scroll-mt-36 flex-col gap-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <Link
+                data-an-prefetch="viewport"
+                className="inline-flex items-center gap-2 text-sm"
+                to={storePath("/apps")}
               >
-                {t("store.source")}{" "}
-                <IconArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            )}
-          </div>
-          <div className="@container flex items-center gap-4">
-            <AppIcon app={app} size={56} />
-            <h1 className="min-w-0 break-normal hyphens-none m-0 text-[length:min(var(--b-hero-title-size),calc((100cqw-72px)/7.5))] font-medium leading-tight tracking-[-0.035em]">
-              {app.name}
-            </h1>
-          </div>
-          <p className="m-0 text-xl">{t(`store.summaries.${app.id}`)}</p>
-          {listing && (
-            <p className={`${muted} max-w-[68ch] text-base`}>
-              {listing.overview}
-            </p>
-          )}
-          {(canOpenInDesktop || template || legacyUrl) && (
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              {canOpenInDesktop && <StoreActions type="app" id={app.id} />}
-              {legacyUrl && (
-                <a className="text-sm hover:underline" href={legacyUrl}>
-                  {t("store.open", { app: app.name })}
+                <IconArrowLeft size={16} />
+                {t("store.all")}
+              </Link>
+              {app.source && (
+                <a
+                  className="ms-auto inline-flex items-center gap-1.5 text-sm text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)]"
+                  href={app.source}
+                >
+                  {t("store.source")}{" "}
+                  <IconArrowUpRight size={16} aria-hidden="true" />
                 </a>
               )}
-              {template && (
-                <Link className="text-sm hover:underline" to={template}>
-                  {t("store.view")}
-                </Link>
-              )}
             </div>
+            <div className="@container flex items-center gap-4">
+              <AppIcon app={app} size={56} />
+              <h1 className="min-w-0 break-normal hyphens-none m-0 text-[length:min(var(--b-hero-title-size),calc((100cqw-72px)/7.5))] font-medium leading-tight tracking-[-0.035em]">
+                {app.name}
+              </h1>
+            </div>
+            <p className="m-0 text-xl">{t(`store.summaries.${app.id}`)}</p>
+            {listing && (
+              <p className={`${muted} max-w-[68ch] text-base`}>
+                {listing.overview}
+              </p>
+            )}
+            {(canOpenInDesktop || template || legacyUrl) && (
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                {canOpenInDesktop && <StoreActions type="app" id={app.id} />}
+                {legacyUrl && (
+                  <a className="text-sm hover:underline" href={legacyUrl}>
+                    {t("store.open", { app: app.name })}
+                  </a>
+                )}
+                {template && (
+                  <Link className="text-sm hover:underline" to={template}>
+                    {t("store.view")}
+                  </Link>
+                )}
+              </div>
+            )}
+          </div>
+          {hasMods && (
+            <StoreSectionNav
+              label={t("store.storeName")}
+              sections={[
+                { id: "overview", label: t("store.overview") },
+                { id: "mods", label: t("guides.mods") },
+              ]}
+            />
           )}
           {shots.length > 0 && (
             <div
