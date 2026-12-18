@@ -2,7 +2,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { IconBrandAppleFilled, IconTerminal2 } from "@tabler/icons-react";
 import { Link } from "react-router";
 
-import { useDesktopDownloadPath, useStorePath } from "./store-site-flag";
+import { useDesktopDownloadPath } from "./store-site-flag";
 
 export function MacDownload({
   compact,
@@ -28,22 +28,5 @@ export function MacDownload({
       <Icon size={compact ? 16 : 19} aria-hidden="true" />
       {linux ? t("downloadPage.platforms.linux.primary") : t("store.download")}
     </Link>
-  );
-}
-
-export function StoreCtas() {
-  const t = useT();
-  const storePath = useStorePath();
-  return (
-    <div className="flex flex-wrap items-center justify-center gap-3">
-      <MacDownload />
-      <Link
-        data-an-prefetch="render"
-        className="inline-flex min-h-11 items-center rounded-full border border-solid border-[var(--border)] px-5 text-[15px] font-semibold text-[var(--fg)] no-underline hover:bg-[var(--surface)]"
-        to={storePath("/apps")}
-      >
-        {t("store.browse")}
-      </Link>
-    </div>
   );
 }

@@ -29,10 +29,15 @@ describe("docs image loading", () => {
         const storeScreenshot =
           file === path.join(appDir, "components/store-site/store-tiles.tsx") &&
           image.includes('loading={hero ? "eager" : "lazy"}');
+        // oracle-change: film posters are eager only for the hero film, which renders above the fold.
+        const filmPoster =
+          file === path.join(appDir, "components/store-site/home-media.tsx") &&
+          image.includes('loading={eager ? "eager" : "lazy"}');
         if (
           (eagerHeroArtwork && image.includes('loading="lazy"')) ||
           (!eagerHeroArtwork &&
             !storeScreenshot &&
+            !filmPoster &&
             !image.includes('loading="lazy"')) ||
           !image.includes('decoding="async"')
         ) {

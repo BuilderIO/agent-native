@@ -58,14 +58,16 @@ describe("Agent-Native homepage metadata", () => {
   it("shares the product slogan and image across search and social cards", async () => {
     const { STORE_META } = await import("./components/store-site/store-meta");
     const meta = STORE_META.home;
-    const slogan = "Apps that adapt to every person.";
-    // oracle-change: Store metadata uses the same middle dot as listing titles.
-    const title = "Agent-Native · " + slogan;
+    // oracle-change(packages/docs/app/seo.test.ts): the homepage now leads with customizing open-source apps; the share image carries the hero line instead of the old slogan.
+    const slogan = "Your apps should adapt to you.";
+    const title =
+      "Agent-Native · Customize open-source apps with your AI agent";
     expect(meta).toContainEqual({ title });
     expect(metaProperty(meta, "og:title")).toBe(title);
     expect(meta).toContainEqual({ name: "twitter:title", content: title });
     const description = metaProperty(meta, "og:description");
     expect(description).toContain("open-source apps");
+    expect(description).toContain("Tell your AI agent what to change");
     for (const name of ["description", "twitter:description"]) {
       expect(meta).toContainEqual({ name, content: description });
     }

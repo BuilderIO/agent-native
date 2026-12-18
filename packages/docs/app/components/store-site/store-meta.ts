@@ -1,6 +1,7 @@
 import enUS from "../../i18n/en-US";
 import { localeAlternates } from "../../lib/site-content-seo";
 import {
+  HERO_LINE,
   SITE_URL,
   agentNativeSocialImageUrl,
   withDefaultSocialImage,
@@ -40,7 +41,7 @@ export function pageMeta(
   );
 }
 export const STORE_META = {
-  home: pageMeta("Agent-Native · " + title, title),
+  home: pageMeta("Agent-Native · " + title.replace(/\.$/, ""), HERO_LINE),
   apps: pageMeta(apps + " · Agent-Native"),
 };
 
