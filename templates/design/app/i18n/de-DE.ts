@@ -3495,6 +3495,8 @@ export default {
     banner: {
       starting: "Deine App wird gestartet…",
       buildFailed: "Deine App konnte nicht erstellt werden",
+      buildTimedOut:
+        "Keine Antwort von der App. Die Änderungen könnten noch ankommen; prüfe den Live-Frame, bevor du erneut baust",
       retry: "Erneut versuchen",
     },
     setup: {

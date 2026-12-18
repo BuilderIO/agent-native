@@ -3,6 +3,7 @@ import {
   useActionQuery,
 } from "@agent-native/core/client/hooks";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { hasTimedOutBuild } from "@shared/build-status";
 import { getFrameGroupBounds } from "@shared/canvas-math";
 import { type CodeLayerNode } from "@shared/code-layer";
 import {
@@ -794,6 +795,13 @@ export function useEditorModes({
         id: "build-failed",
         type: "error",
         title: t("fusionApp.banner.buildFailed"),
+      });
+    }
+    if (hasTimedOutBuild(designBuild.changes ?? [])) {
+      toast.add({
+        id: "build-timed-out",
+        type: "error",
+        title: t("fusionApp.banner.buildTimedOut"),
       });
     }
     const landed = new Set(

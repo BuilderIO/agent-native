@@ -68,6 +68,19 @@ export interface EnsureFusionContainerResult {
   errorSource?: "container" | "request";
 }
 
+export type BuilderRefusalCode =
+  | "builder_busy"
+  | "builder_out_of_credits"
+  | "builder_unreachable";
+
+const BUILDER_REFUSAL_CODES: Partial<Record<number, BuilderRefusalCode>> = {
+  402: "builder_out_of_credits",
+  409: "builder_busy",
+  502: "builder_unreachable",
+  503: "builder_unreachable",
+  504: "builder_unreachable",
+};
+
 export interface SendFusionMessageResult {
   sent: boolean;
   /**
@@ -85,6 +98,8 @@ export interface SendFusionMessageResult {
   unconfirmed?: boolean;
   response?: string;
   error?: string;
+  /** Set when Builder refused the message or could not be reached, so callers can show the reason. */
+  errorCode?: BuilderRefusalCode;
   /**
    * The message was not dispatched before this call gave up. Unlike a refusal,
    * it says nothing about the branch: a cold container can take longer than
@@ -457,6 +472,9 @@ export async function sendFusionBranchMessage(
         sent: false,
         error:
           text.slice(0, 500) || `branch message failed (${response.status})`,
+        ...(BUILDER_REFUSAL_CODES[response.status]
+          ? { errorCode: BUILDER_REFUSAL_CODES[response.status] }
+          : {}),
       };
     }
     await readNdjsonStream(response, (chunk) => {
@@ -515,9 +533,13 @@ export async function sendFusionBranchMessage(
         timedOut: true,
       };
     }
+    // Once dispatched, a dropped stream is an unconfirmed run, not an unreachable Builder.
     return {
       sent: false,
       error: error instanceof Error ? error.message : String(error),
+      // dispatched is set inside the stream callback, which TypeScript does not follow here.
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- see the comment above
+      ...(dispatched ? {} : { errorCode: "builder_unreachable" as const }),
     };
   } finally {
     clearTimeout(timer);
