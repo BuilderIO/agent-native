@@ -307,8 +307,8 @@ export const mods = [
   {
     id: "rustyfiles-adaptive-layout",
     app: "rustyfiles",
-    width: 1280,
-    height: 800,
+    width: 2176,
+    height: 1360,
     openApp: true,
   },
   {
@@ -541,6 +541,8 @@ export type Mod = (typeof mods)[number];
 export type ModAppId = Mod["app"];
 
 export function modImage(mod: Mod) {
+  if (mod.id === "rustyfiles-adaptive-layout")
+    return "/store-preview/apps/rustyfiles-2.webp";
   if (mod.id === "last-project") return "/store-preview/mods/last-project.svg";
   if (mod.id === "squoosh-batch-compression")
     return "/store-preview/mods/squoosh-batch-compression-detail.webp";
@@ -581,8 +583,6 @@ export const featuredMods = [
   "openclaw-session-brief-export",
   "chrome-devtools-responsive-bar",
   "chrome-devtools-quick-ports",
-  "storybook-story-jump",
-  "storybook-viewport-bar",
   "figcraft-classic-tools",
   "figcraft-compare-gaps",
   "figcraft-stress-test-text",
@@ -594,6 +594,15 @@ export const featuredMods = [
   "mail-priority-inbox",
   "calendar-conflict-preview",
 ].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
+
+export const showcasePairs = [
+  ["figcraft-classic-tools", "excalidraw-code-window"],
+  ["squoosh-batch-compression", "zen-agent-split-view"],
+  ["zen-ask-my-tabs", "figcraft-compare-gaps"],
+  ["excalidraw-dark", "zen-website-redesign"],
+  ["photocraft-darkroom", "pdfcraft-find-blanks"],
+] as const satisfies readonly [Mod["id"], Mod["id"]][];
+
 // Apps that have at least one mod, in catalog order.
 export const modAppIds = [...new Set(mods.map((mod) => mod.app))];
 

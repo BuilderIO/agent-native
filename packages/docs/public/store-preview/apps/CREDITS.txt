@@ -2105,10 +2105,13 @@ https://raw.githubusercontent.com/usememos/.github/main/assets/previews/timeline
 https://raw.githubusercontent.com/zed-industries/zed/main/assets/readme/screenshot.png
 https://raw.githubusercontent.com/dream-num/univer/main/docs/img/readme/workspace.webp
 
-Open WebUI (frame from the project demo)
-https://cdn.openwebui.com/open-webui-demo.gif
+Open WebUI v0.14.0 (open-webui.webp)
+Local capture of the unmodified frontend from the published Python wheel with
+sample chat history and a Python example. The name and logo are unchanged.
+https://pypi.org/project/open-webui/0.14.0/
+See the Open WebUI license above.
 
-OpenClaw 2026.12.13 (local Control UI capture, model settings)
+OpenClaw 2026.12.13 (local Control UI capture, chat with fictional session data)
 https://github.com/openclaw/openclaw
 
 Syncthing (Getting Started guide)
@@ -2127,7 +2130,10 @@ https://mintcdn.com/dripart/Y1vvksJIVhyGxEpl/images/tutorial/gettingstarted/resu
 https://mintcdn.com/dripart/OltlUSVBSNcJsDMs/images/tutorial/basic/text-image-workflow.jpg
 
 Zen Browser, https://zen-browser.app/
-zen-1.webp is a frame from /media/split-views/video.mp4.
+zen.webp is a local capture of Zen Browser 1.27b in split view with two sample pages.
+The Blue Marble (NASA / Apollo 17 crew) and Earthrise (NASA / Bill Anders):
+https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg
+https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg
 zen-2.webp and zen-3.webp are /media/glance/poster.webp and /media/compact-mode/poster.webp.
 Zen icon from https://zen-browser.app/favicon.svg, rasterized at 256px.
 
@@ -2142,6 +2148,9 @@ openDAW is a trademark of its authors. No endorsement or trademark license is im
 The application icon uses the unmodified vector mark from packages/app/studio/public/favicon.svg at commit 8984bf5adf302d12e2da3a00200fc24e086d946e on a dark studio tile:
 https://github.com/andremichelle/openDAW/blob/8984bf5adf302d12e2da3a00200fc24e086d946e/packages/app/studio/public/favicon.svg
 Screenshots are local Electron 44 captures of our local build of openDAW Studio 0.5.2 (8984bf5adf302d12e2da3a00200fc24e086d946e).
+opendaw.webp shows a multitrack audio project from the Strip Silence mod preview.
+opendaw-2.webp shows a MIDI arrangement and piano roll from the Select Alternates mod preview.
+Both projects use sample data.
 Unofficial local build from upstream AGPL-3.0-or-later source; not made or endorsed by openDAW's authors.
 The GNU Affero General Public License v3 text appears above under "Readest and drawDB".
 
@@ -2181,7 +2190,19 @@ profile, account, or private project data was used.
 
 CodeEdit (https://github.com/CodeEditApp/CodeEdit)
 Compositor (https://github.com/robbietilton/Compositor)
-Lapce (https://github.com/lapce/lapce)
-RustyFiles (https://github.com/gelenmedya/rustyfiles)
 The editor previews for these apps show their Desktop Store mods in use with sample files.
 Product names and marks belong to their respective owners.
+
+Lapce (Apache-2.0), copyright Lapce contributors.
+lapce.webp is the upstream v0.4.6 screenshot with its black backdrop trimmed,
+resized and converted to WebP. The modal editing mod preview is a local capture.
+https://github.com/lapce/lapce/blob/b012cef466741528f338879fa708355217fc40bd/extra/images/screenshot.png
+See the Apache License above under "HyperFrames, StackEdit and JSON Crack".
+
+RustyFiles (MIT), copyright (c) 2026 Özer Güzel (gelenmedya).
+Local captures of the official macOS v1.3.0 release with sample folders.
+rustyfiles.webp shows the default list layout. rustyfiles-2.webp shows the
+adaptive layout mod with photo tiles and a solid background.
+Sample photos from Unsplash via picsum.photos.
+https://github.com/gelenmedya/rustyfiles/tree/e8df0b4388445d16aad6bc0143b88ce3465b6105
+See the MIT License above. These previews do not imply endorsement.
