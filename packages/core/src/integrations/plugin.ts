@@ -2675,7 +2675,7 @@ export function createIntegrationsPlugin(
                 return "delivery-retry" as const;
               }
               if (
-                result?.status === "superseded" ||
+                result.status === "superseded" ||
                 result?.status === "campaign-pending" ||
                 result?.status === "campaign-active"
               ) {

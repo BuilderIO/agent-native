@@ -50,7 +50,9 @@ const handlePushNotificationMock = vi.hoisted(() => vi.fn());
 const verifyGoogleDocsPushNotificationMock = vi.hoisted(() =>
   vi.fn(async () => true),
 );
-const processIntegrationTaskMock = vi.hoisted(() => vi.fn());
+const processIntegrationTaskMock = vi.hoisted(() =>
+  vi.fn().mockResolvedValue({ status: "completed" }),
+);
 const recordIntegrationResponseDeliveryMock = vi.hoisted(() => vi.fn());
 const handleWebhookMock = vi.hoisted(() =>
   vi.fn(async () => ({ status: 200, body: "ok" })),
@@ -1719,7 +1721,7 @@ describe("integrations plugin routes", () => {
     task.ownerEmail = "personal+qa@example.test";
     task.orgId = null;
     claimPendingTaskMock.mockResolvedValueOnce(task);
-    processIntegrationTaskMock.mockResolvedValueOnce(undefined);
+    processIntegrationTaskMock.mockResolvedValueOnce({ status: "completed" });
     const nitroApp = createNitroApp();
     await createIntegrationsPlugin({ adapters: [adapter] })(nitroApp);
 
@@ -2640,7 +2642,8 @@ describe("integrations plugin routes", () => {
 
   it("restricts an uncertain album retry to the worker's own attempt", async () => {
     process.env.NODE_ENV = "development";
-    const { MessageGroupStateUnknownError } = await import("./message-group.js");
+    const { MessageGroupStateUnknownError } =
+      await import("./message-group.js");
     const task = claimedTask(2);
     claimPendingTaskMock.mockResolvedValueOnce(task);
     const failure = new MessageGroupStateUnknownError(task.id, "lost", "down");
@@ -2656,9 +2659,13 @@ describe("integrations plugin routes", () => {
     );
 
     expect(result.status).toBe(500);
-    expect(markTaskRetryableMock).toHaveBeenCalledWith(task.id, failure.message, {
-      expectedAttempts: task.attempts,
-    });
+    expect(markTaskRetryableMock).toHaveBeenCalledWith(
+      task.id,
+      failure.message,
+      {
+        expectedAttempts: task.attempts,
+      },
+    );
     expect(markTaskCompletedMock).not.toHaveBeenCalled();
   });
 
@@ -4494,7 +4501,7 @@ describe("integrations plugin routes", () => {
       );
       const task = claimedTask(1);
       claimPendingTaskMock.mockResolvedValueOnce(task);
-      processIntegrationTaskMock.mockResolvedValueOnce(undefined);
+      processIntegrationTaskMock.mockResolvedValueOnce({ status: "completed" });
       const processor = await dispatch(
         nitroApp,
         "/_agent-native/integrations/process-task",
