@@ -229,7 +229,7 @@ test("unsafe patch formats fail closed", () => {
     );
 });
 test("publication dry run and immutable Git reference round trip", (t) => {
-  const { home, call, mod } = setup(t);
+  const { call, mod } = setup(t);
   const folder = mod("feature"),
     args = ["publish", folder, "--to", "example/fixture/mods/feature"];
   const dry = call([...args, "--dry-run"]);
