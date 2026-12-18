@@ -327,28 +327,40 @@ async function logFusionRun(
   const changed = new Set<string>();
   const unlistedTools = new Set<string>();
   const writesAwaitingResult = new Map<string, string>();
+  const openTools: string[] = [];
+  let toolsSeen = 0;
   const onEvent = (step: Record<string, unknown>) => {
     if (step.type === "file" || step.type === "diff") {
       const filePath = str(step.filePath);
       if (filePath) changed.add(filePath);
     } else if (step.type === "tool") {
       const tool = str(step.name) ?? str(step.toolName);
+      const key = str(step.id) ?? `unnumbered-${toolsSeen}`;
+      toolsSeen += 1;
+      openTools.push(key);
       if (!tool || !TOOLS_THAT_NAME_EVERY_FILE_THEY_WRITE.has(tool)) {
         unlistedTools.add(tool ?? "unnamed");
       } else if (FILE_WRITING_TOOLS.has(tool)) {
         // Edit's file step is never streamed, so its input is the only place the path appears.
         const filePath = toolFilePath(step.content);
-        const id = str(step.id);
-        if (filePath && id) writesAwaitingResult.set(id, filePath);
+        if (filePath) writesAwaitingResult.set(key, filePath);
         else unlistedTools.add(tool);
       }
     } else if (step.type === "tool_result") {
       const result = (step.result ?? {}) as Record<string, unknown>;
-      const id = str(result.tool_use_id);
-      const filePath = id ? writesAwaitingResult.get(id) : undefined;
-      if (id && filePath) {
-        writesAwaitingResult.delete(id);
-        if (result.is_error !== true) changed.add(filePath);
+      const knownId = str(result.tool_use_id) ?? str(result.id);
+      // Same pairing as the Fusion feed: no id (or one never started) finishes the oldest open call.
+      const key =
+        knownId && openTools.includes(knownId) ? knownId : openTools[0];
+      if (key) openTools.splice(openTools.indexOf(key), 1);
+      const filePath = key ? writesAwaitingResult.get(key) : undefined;
+      if (key && filePath) {
+        writesAwaitingResult.delete(key);
+        if (result.is_error === undefined || result.is_error === false) {
+          changed.add(filePath);
+        } else if (result.is_error !== true) {
+          unlistedTools.add("unreadable error flag");
+        }
       }
     }
     args.onEvent?.(step);

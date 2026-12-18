@@ -142,6 +142,12 @@ describe("runFusionAgent", () => {
       },
       { type: "tool_result", result: { tool_use_id: "t2", is_error: true } },
       { type: "tool_result", result: { tool_use_id: "t1", is_error: false } },
+      {
+        type: "tool",
+        name: "Write",
+        content: JSON.stringify({ file_path: "app/new.tsx" }),
+      },
+      { type: "tool_result", result: {} },
     ]);
 
     await runFusionAgent({ designId: "d1", kind: "build" }, args);
@@ -160,8 +166,26 @@ describe("runFusionAgent", () => {
     expect(mocks.update).toHaveBeenCalledWith(
       expect.objectContaining({
         outcome: "completed",
-        changedFiles: ["app/routes/index.tsx"],
+        changedFiles: ["app/routes/index.tsx", "app/new.tsx"],
       }),
+    );
+  });
+
+  it("marks the files unknown when an edit's error flag isn't a boolean", async () => {
+    sendWithSteps([
+      {
+        type: "tool",
+        name: "Edit",
+        id: "t1",
+        content: JSON.stringify({ file_path: "app/root.tsx" }),
+      },
+      { type: "tool_result", result: { tool_use_id: "t1", is_error: "yes" } },
+    ]);
+
+    await runFusionAgent({ designId: "d1", kind: "build" }, args);
+
+    expect(mocks.update).toHaveBeenCalledWith(
+      expect.objectContaining({ outcome: "completed", changedFiles: null }),
     );
   });
 
