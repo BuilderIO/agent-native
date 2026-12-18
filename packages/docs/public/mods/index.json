@@ -1454,8 +1454,8 @@
     {
       "id": "pdfcraft-find-blanks",
       "app": "pdfcraft",
-      "title": "Find blanks",
-      "summary": "Select likely blank backs in a duplex scan so you can review and delete them together.",
+      "title": "Find blank pages",
+      "summary": "Review likely blank pages in a double-sided scan and delete only the pages you select.",
       "url": "https://www.agent-native.com/apps/mods/pdfcraft-find-blanks/",
       "status": "source",
       "source": {

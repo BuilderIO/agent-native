@@ -229,7 +229,6 @@ function useDesktopWaitlist(platform: "Windows" | "Linux") {
           body: JSON.stringify({
             email: trimmed,
             source: "desktop_" + os + "_waitlist",
-            template: "desktop-" + os,
             useCase: "docs_build_online_waitlist",
             pageUrl: window.location.origin + window.location.pathname,
           }),

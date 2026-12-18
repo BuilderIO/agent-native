@@ -12,7 +12,6 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   "chrome-devtools": {
-    alternative: "Polypane",
     overview:
       "Inspect a local page beside Chromium DevTools in a separate session. Your personal browser profile stays separate.",
     features: [
@@ -102,7 +101,6 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   storybook: {
-    alternative: "Chromatic",
     overview:
       "Open a running local Storybook beside your coding agent. Enter the local address to inspect your component stories in an isolated tab.",
     features: [
@@ -251,8 +249,6 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
       "Write in Markdown with headings, links and lists",
       "Preview the formatted page beside your draft",
       "Draft articles, READMEs and notes in the browser",
-      "Work on READMEs, articles and notes",
-      "See headings and lists as you type",
     ],
   },
   brave: {
@@ -264,7 +260,6 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
       "Adjust Shields for an individual site",
       "Ask Leo to summarize a long article",
       "Browse the web with a Chromium-based engine",
-      "Open sites without ad clutter",
     ],
   },
   readest: {
@@ -458,9 +453,8 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   plannotator: {
-    alternative: "Google Docs",
     overview:
-      "Plannotator is a free, open-source alternative to Google Docs for reviewing a plan before work begins. Read through a proposal, revise the wording and attach questions to the passages that need a decision.",
+      "Plannotator helps you review a plan before work begins. Read through a proposal, revise the wording and attach questions to the passages that need a decision.",
     features: [
       "Review a plan before work begins",
       "Revise a proposal in a Markdown editor",
@@ -470,9 +464,8 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   jsoncrack: {
-    alternative: "Postman",
     overview:
-      "JSON Crack is a free, open-source alternative to Postman for making sense of JSON responses. It turns a long, nested file into a diagram, so you can see how records fit together.",
+      "JSON Crack helps you visualize JSON responses. It turns a long, nested file into a diagram, so you can see how records fit together.",
     features: [
       "Turn nested data into a visual diagram",
       "See how records fit together at a glance",
@@ -552,9 +545,8 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   worldmonitor: {
-    alternative: "Dataminr",
     overview:
-      "World Monitor is a free, open-source alternative to Dataminr for following global news and events on a live map. It brings reporting, weather and economic data into one dashboard, so you can see where events happen.",
+      "World Monitor helps you follow global news and events on a live map. It brings reporting, weather and economic data into one dashboard, so you can see where events happen.",
     features: [
       "Follow global news on a live map",
       "See weather alongside world events",
@@ -670,9 +662,8 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   jspaint: {
-    alternative: "Adobe Fresco",
     overview:
-      "JS Paint is a free, open-source alternative to Adobe Fresco that brings the familiar feel of classic Microsoft Paint to the browser. Start a quick sketch or simple image edit right away with a small toolbox and a visible palette.",
+      "JS Paint brings the familiar feel of classic Microsoft Paint to the browser. Start a quick sketch or simple image edit right away with a small toolbox and a visible palette.",
     features: [
       "Sketch quickly with a small, familiar toolbox",
       "Draw pixel art with a mouse or touchscreen",
@@ -763,9 +754,8 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   fontcraft: {
-    alternative: "Glyphs",
     overview:
-      "FontCraft is a free, open-source alternative to Glyphs for managing the fonts you choose for brands, publications and digital products. Bring your font folders into one visual library and compare how families set the same words.",
+      "FontCraft helps you manage the fonts you choose for brands, publications and digital products. Bring your font folders into one visual library and compare how families set the same words.",
     features: [
       "Bring your font folders into one visual library",
       "Compare how different families set the same words",

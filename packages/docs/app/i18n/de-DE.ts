@@ -4,22 +4,15 @@ const deDE = {
   alternatives: {
     hub: "Open-Source-Alternativen",
     title: "Open-Source-Alternativen zu {{product}}",
-    intro: "Probiere {{apps}} mit Agent-Native aus.",
     workflow: "Funktionen",
-    test: "Was sollte ich vor dem Wechsel von {{product}} testen?",
-    customize: "Wie passe ich {{app}} an?",
-    where: "Wo laufen die Mods?",
-    answer:
-      "Mods ändern {{app}} in Agent-Native. Sie werden nicht in {{product}} installiert.",
-    tryMods:
-      "Installiere einen Mod mit einem Klick oder beschreibe deinem Agenten die Änderung, etwa Claude, Codex oder Gemini CLI. Verbundene Dienste und KI-Modelle können ein Konto erfordern.",
     compare: "Vergleichen",
-    swatches:
-      "Um Farbfelder in FigCraft anzuheften, bitte deinen Agenten, Lieblingsfarben auch nach erneutem Öffnen der Datei über den zuletzt verwendeten Farben zu halten.",
     trials: {
-      polypane: "Prüfe das Layout in Smartphone- und Tabletbreite.",
-      chromatic:
-        "Teste die Steuerelemente einer lokalen Story bei zwei Breiten.",
+      "google-docs":
+        "Prüfe eine Kopie in WordCraft mit aktivierter Änderungsverfolgung. Wenn ihr gleichzeitig am Dokument arbeitet, teste diese Funktion vor dem Wechsel.",
+      outlook:
+        "MailCraft öffnet ein lokales Beispielpostfach. Probiere das Lesen und Sortieren ohne echtes Konto aus.",
+      figma:
+        "Öffne eine Figma-Datei in OpenPencil. Verbinde in FigCraft zwei Ansichten zu einem klickbaren Prototyp, bevor du eine gemeinsame Bibliothek überträgst.",
       "google-photos":
         "Erstelle unter Linux x64 ein Album und prüfe Zeitleiste und Favoriten.",
       finder: "Wechsle in einem Fotoordner zwischen Kacheln und Liste.",
@@ -38,16 +31,10 @@ const deDE = {
         "Prüfe die Vorschau einer Markdown-Tabelle und eines Codeblocks beim Bearbeiten.",
       "google-chrome":
         "Teste Anmeldung und Bezahlung mit aktiviertem Trackerschutz.",
-      kindle:
-        "Markiere eine Stelle in einem lokalen Buch und prüfe deine Notizen nach dem erneuten Öffnen.",
       onenote:
         "Importiere eine Kopie. Änderungen in NoteCraft gehen beim Schließen des Tabs verloren.",
       "google-sheets":
         "Teste Formeln und Filter. Diese Univer-Version kann Excel-Dateien weder importieren noch exportieren.",
-      outlook:
-        "MailCraft zeigt Offline-Beispiele. Teste dein IMAP-Konto mit Mailspring.",
-      spark:
-        "Verbinde zwei IMAP-Konten und prüfe die Absenderadresse jeder Antwort.",
       "vs-code":
         "Öffne ein Testprojekt und suche deine wichtigsten Erweiterungen in Open VSX.",
       warp: "Teile das Terminal und teste deine Tastenkürzel in beiden Bereichen.",
@@ -59,40 +46,18 @@ const deDE = {
         "Lass eine Datei ändern und vergleiche die Erklärung mit dem Git-Diff.",
       "dbdiagram-io":
         "Verknüpfe zwei Tabellen und prüfe den Fremdschlüssel im erzeugten SQL.",
-      "google-docs":
-        "Kommentiere einen Absatz in Plannotator und teste Überarbeitungen in WordCraft.",
-      postman:
-        "Visualisiere eine JSON-Antwort in JSON Crack. Sende Anfragen mit einem separaten Client.",
-      hex: "Ändere eine Python-Zelle und prüfe, welche Diagramme sich aktualisieren.",
       tableplus:
         "Teste eine Leseabfrage in DBeaver und prüfe die Spaltentypen.",
       amplitude:
         "Verbinde dein PostHog-Cloud-Projekt und vergleiche den Funnel im selben Zeitraum.",
       omnigraffle:
         "Ergänze einen Zweig im DOT-Graphen und prüfe das automatische Layout.",
-      mindmeister:
-        "Erstelle eine Karte aus Markdown und verschiebe eine Überschrift mit Unterpunkten.",
-      dataminr:
-        "Prüfe eine Region. World Monitor zeigt öffentliche Nachrichten und setzt Einstellungen beim Schließen zurück.",
-      "autodesk-fusion":
-        "Exportiere ein Teil als STEP und prüfe die Maße im nächsten CAD-Programm.",
       midjourney:
         "Starte den Beispielablauf und prüfe die benötigten Modelldateien und den Speicherbedarf.",
-      aseprite:
-        "Animiere ein kleines Sprite und prüfe Timing und transparente Ränder.",
-      fresco: "Teste die Pinsel von JS Paint an einer kleinen Pixelskizze.",
-      glyphs:
-        "Vergleiche zwei Schriftfamilien in FontCraft. Zum Zeichnen neuer Glyphen brauchst du einen Schrifteditor.",
-      "cricut-design-space":
-        "Schneide eine Schablone mit einem O und prüfe, ob die Mitte hält.",
       "final-cut-pro":
         "Schneide ein Interview aus zwei Perspektiven und prüfe die Lippensynchronität.",
       "ableton-live":
         "Kombiniere Beat und Melodie und achte auf Lücken am Loop-Ende.",
-      animate:
-        "Animiere eine Vektorform zwischen zwei Posen und prüfe die Zwischenbilder.",
-      figma:
-        "Verknüpfe zwei Ansichten und teste den Prototyp auf einem schmalen Bildschirm, bevor du eine gemeinsame Bibliothek überträgst.",
       photoshop:
         "Bearbeite eine Maske in einer PSD-Kopie mit Ebenen. Öffne die Datei erneut und vergleiche Kanten und Übergänge.",
       illustrator:
@@ -162,6 +127,227 @@ const deDE = {
       "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
   },
   store: {
+    modsDescription:
+      "Finde Mods nach App oder Aufgabe, sieh dir die Änderungen an und öffne die Mods in Agent-Native.",
+    univerLimit:
+      "Diese Version von Univer kann keine Excel-Dateien importieren oder exportieren.",
+    modGuides: {
+      "photocraft-darkroom": {
+        task: "Farben in einem Foto gezielt betonen",
+        workflow:
+          "Begutachte eine Farbkorrektur in Darkroom Layout direkt am Foto. Wähle einen Bereich in Color & Tone und bewege den Sättigungsregler schrittweise. Beobachte Bergschatten und Himmel zugleich, damit ein tieferes Blau die Felskanten nicht ausbleicht.",
+        alt: "Ein Bergsee füllt die PhotoCraft-Leinwand zwischen den Panels Layers und Color Adjustments.",
+      },
+      "appflowy-export-markdown": {
+        task: "Notizordner als Markdown exportieren",
+        workflow:
+          "Öffne das Menü neben einer Seite oder einem Bereich und wähle Export Markdown. Lege einen Zielordner für den neuen Ordner fest und prüfe in einem Texteditor Überschriften, Listen und Codeblöcke. Für den gesamten Arbeitsbereich beginnst du unter Settings in Manage data. Datenbanken und Anhänge bleiben in AppFlowy.",
+        alt: "Der Befehl Export Markdown neben einem Veröffentlichungsplan mit Checkliste und Tabelle.",
+        link: "AppFlowy-Nutzer zum Exportieren einer Notizsammlung",
+      },
+      "dbeaver-copy-mermaid": {
+        task: "Datenbankdiagramm in eine README übernehmen",
+        workflow:
+          "Wähle verwandte Tabellen im Datenbanknavigator von DBeaver, klicke mit der rechten Maustaste und wähle Copy Mermaid. Vergleiche das Diagramm mit dem erzeugten Markdown vor dem Einfügen in deine README. Wenn sich eine Spalte ändert, kannst du das Diagramm als Text direkt neben dem Code bearbeiten.",
+        alt: "Teams, Projekte und Meilensteine, verbunden über Fremdschlüssel, neben dem Mermaid-Quelltext.",
+        link: "Eine Bitte um Mermaid-Diagramme in DBeaver",
+      },
+      "excalidraw-highlight-words": {
+        task: "Teil eines Absatzes hervorheben",
+        workflow:
+          "Doppelklicke ein Textfeld und markiere nur die gewünschten Wörter. Wähle eine Farbe unter Highlight. Wenn sich die Frist verschiebt, bearbeite den Satz direkt an Ort und Stelle. Klicke in die Hervorhebung, um ihre Farbe zu ändern, ohne den Rest des Absatzes zu verschieben.",
+        alt: "Freitagmittag, gelb hervorgehoben, innerhalb eines handschriftlichen Absatzes.",
+        link: "Warum Excalidraw-Nutzer Hervorhebung auf Wortebene wollten",
+      },
+      "excalidraw-paste-table": {
+        task: "Tabellenzellen als Tabelle einfügen",
+        workflow:
+          "Kopiere einen Bereich mit Spaltenüberschriften, füge ihn auf die Leinwand ein und wähle Table. Doppelklicke eine Zelle und drücke Enter, um ihren Text zu bearbeiten. Du kannst das ganze Raster verschieben, wenn sich der Plan ändert, und später trotzdem einen einzelnen Meilenstein aktualisieren.",
+        alt: "Ein Einfügedialog zeigt eine Projektübersicht mit getrennten Optionen für Text und Table.",
+        link: "Die Bitte der Excalidraw-Community um bearbeitbare Tabellen",
+      },
+      "figcraft-compare-gaps": {
+        task: "Abstände zwischen Karten messen",
+        workflow:
+          "Wähle eine Reihe benachbarter Ebenen oder ihren Rahmen und wähle View → Compare gaps. Lies die Abstände zwischen den Nachbarkarten ab. Hier beträgt der mittlere Abstand 20 Pixel und die übrigen 16 Pixel, sodass du genau siehst, wo die Reihe ihren Rhythmus verliert.",
+        alt: "Vier Dashboard-Karten mit Abständen von 16, 20 und 16 Pixeln und dem mittleren Abstand in Rot markiert.",
+      },
+      "figcraft-merge-shades": {
+        task: "Fast identische Farben zusammenführen",
+        workflow:
+          "Wähle den Rahmen, den du bereinigen willst, und wähle Edit → Merge shades. FigCraft gruppiert ähnliche Farben und schlägt in jeder Gruppe den häufigsten Farbton vor. Wähle einen anderen Farbton, wenn dein Designsystem einen vorgibt, und prüfe die Gruppen vor dem Zusammenführen.",
+        alt: "Ein Finanz-Dashboard mit Gruppen ähnlicher grauer, violetter und grüner Farbflächen im Panel Merge shades.",
+        link: "Wie Figma-Designer mit fast identischen Farben umgehen",
+      },
+      "figcraft-simulate-colorblindness": {
+        task: "Prüfen, ob Linien unterscheidbar bleiben",
+        workflow:
+          "Öffne View → Color vision und wähle Deuteranopia. Verfolge jede Linie von der Legende bis zum Kreuzungspunkt der beiden Linien. Wenn du die Orientierung verlierst, versuche eine gestrichelte Linie oder eine direkte Beschriftung. Schalte mit Normal zurück zur Originalpalette.",
+        alt: "Ein Verkehrsdiagramm in der Deuteranopia-Vorschau bei geöffnetem Menü Color vision.",
+        beforeAlt:
+          "Das ursprüngliche Besucherdiagramm mit roten und grünen Linien im Modus Normal.",
+        link: "Werkzeuge zur Farbwahrnehmung, die Figma-Designer nutzen",
+      },
+      "figcraft-stress-test-text": {
+        task: "Schaltflächentexte vor der Übersetzung testen",
+        workflow:
+          "Wähle einen Rahmen und wähle Text → Stress test text. Eine vorübergehende Kopie erscheint etwa 35% länger neben dem Original. Vergleiche die beiden Checkout-Schaltflächen und achte auf abgeschnittene Buchstaben oder eine zweite Zeile, bevor du entscheidest, wie viel Platz du einplanst.",
+        alt: "Eine Tarifkarte neben einer längeren, akzentuierten Fassung, deren Schaltflächentext nicht mehr passt.",
+        link: "Wie Designteams Layouts für mehrere Sprachen prüfen",
+      },
+      "ghostty-toggle-tabs": {
+        task: "Zurück zum zuletzt aktiven Terminal-Tab springen",
+        workflow:
+          "Öffne Agent-Native mit aktiviertem Accessibility-Zugriff unter macOS. Besuche zwei Tabs in einem Ghostty-Fenster. Drücke ⌘B, um zum vorherigen Tab zurückzukehren, auch während ein Logstrom läuft. Drücke erneut, um zu deiner Shell zurückzukehren. Mit ⌘9 wählst du weiterhin den Tab ganz rechts.",
+        alt: "Die Shell in Tab 9 ist wieder aktiv. Die Logs bleiben in Tab 2 geöffnet.",
+        beforeAlt:
+          "In einem Ghostty-Fenster laufen in Tab 2 die Logs und in Tab 9 die Shell.",
+        link: "Die Ghostty-Bitte um eine Tastenkombination für den zuletzt aktiven Tab",
+      },
+      "opendaw-strip-silence": {
+        task: "Stille zwischen Gesangsphrasen entfernen",
+        workflow:
+          "Klicke mit der rechten Maustaste auf einen Audiobereich und wähle Strip silence. Prüfe die schraffierten Lücken vor dem Anwenden der Bearbeitung. Senke Threshold, um eine leise Silbe zu behalten, erhöhe Min gap für einen kurzen Atemzug und passe Fade an, um die Schnitte weicher zu gestalten. Die übrigen Phrasen bleiben mit den anderen Spuren im Takt.",
+        alt: "Eine Gesangswellenform, geteilt in sechs Phrasen, mit Reglern für Threshold, Min gap und Fade.",
+        link: "Wie Ableton-Nutzer Pausen aus aufgenommenen Clips schneiden",
+      },
+      "openpencil-merge-shades": {
+        task: "Farben in einer Reihe von Icons vereinheitlichen",
+        workflow:
+          "Wähle die Icon-Rahmen und wähle Edit → Merge shades. OpenPencil vergleicht sichtbare Vollflächen und Konturen und nutzt dann den häufigsten Farbton jeder Gruppe. Prüfe die Konturen vor den Hintergründen. War ein feiner Unterschied gewollt, mache das Zusammenführen in einem Schritt rückgängig.",
+        alt: "Sechs ausgewählte Navigationsicons mit passenden kohlegrauen Hintergründen und weißen Konturen.",
+        link: "Eine Figma-Diskussion zum Bereinigen ähnlicher Farben",
+      },
+      "openpencil-remap-fonts": {
+        task: "Schriften ersetzen und fehlende Schnitte zuordnen",
+        workflow:
+          "Wähle Text → Remap fonts und lege den Bereich auf die Auswahl oder die ganze Seite fest. Wähle die neue Schrift und prüfe dann die Zuordnungen der Schnitte. Fehlt Semibold, versuche Medium für diese Zeile und behalte Bold für Überschriften. Prüfe die Anzahl betroffener Ebenen vor dem Anwenden.",
+        alt: "Eine Schriftzuordnung von Inter zu IBM Plex Sans mit Semibold zugeordnet zu Medium über zwölf Ebenen.",
+        link: "Wie Figma-Nutzer Schriften in einem Design ersetzen",
+      },
+      "openpencil-simulate-colorblindness": {
+        task: "Ein Design mit anderem Farbsehen vorschauen",
+        workflow:
+          "Wähle View → Color vision und vergleiche Protanopia mit Tritanopia anhand desselben Diagramms. Prüfe, ob sich die Reihen für Online und Filiale noch unterscheiden lassen. Wähle Normal, um die Ansicht wiederherzustellen. Die Vorschau lässt Füllungen und Konturen des Dokuments unverändert.",
+        alt: "Bei simulierter Deuteranopie sehen die beiden Linien für monatliche Bestellungen fast gleich aus.",
+        beforeAlt:
+          "Das Menü Color vision neben einem Monatsdiagramm der Bestellungen mit roter und grüner Reihe.",
+        link: "Eine Diskussion über Vorschauen für Farbsehen in der Designarbeit",
+      },
+      "openpencil-spacing-guides": {
+        task: "Abstände zwischen Preistarifen prüfen",
+        workflow:
+          "Wähle die Preis-Karten gemeinsam aus und wähle View → Compare gaps oder drücke Alt+Shift+R. Lies die Pixelabstände zwischen benachbarten Karten ab. Stimmen die meisten überein, fällt die Ausnahme auf. Vergleiche die Abstände auf beiden Seiten des hervorgehobenen Tarifs vor dem Verschieben.",
+        alt: "Eine Reihe von vier gemeinsam ausgewählten Preis-Karten mit betontem Pro plan.",
+      },
+      "openpencil-stress-test-text": {
+        task: "Überlauf in einem übersetzten Layout erkennen",
+        workflow:
+          "Wähle einen Rahmen und drücke Alt+Shift+T. OpenPencil legt rechts eine vorübergehende Kopie mit akzentuiertem, längerem Text ab. Prüfe die Schaltfläche für die Testphase und scanne dann die Leistungsliste nach Zusatzzeilen. Die längeren Beschriftungen simulieren Ausdehnung, sodass du das Layout vor Eintreffen der Übersetzungen testen kannst.",
+        alt: "Zwei Fassungen einer Abo-Karte mit der längeren Beschriftung für die Testphase, am rechten Rand abgeschnitten.",
+        link: "Wie Teams längere Übersetzungen in einem Design testen",
+      },
+      "openslide-print-handouts": {
+        task: "Drei Folien pro Seite mit Notizen drucken",
+        workflow:
+          "Öffne Download und wähle Print handouts. Jede A4-Seite verbindet drei Folienminiaturen mit acht linierten Zeilen pro Folie. Speichere zuerst ein PDF, um kleine Diagrammbeschriftungen zu prüfen, und drucke dann Exemplare für den Raum. Eine kurze letzte Seite behält denselben Platz zum Schreiben.",
+        alt: "Zwei Handout-Seiten mit Folienminiaturen links und liniertem Platz für Notizen rechts.",
+        link: "PowerPoint-Nutzer zum Freihalten von Platz für handschriftliche Notizen",
+      },
+      "pdfcraft-find-blanks": {
+        task: "Leere Rückseiten in einem doppelseitig gescannten PDF finden",
+        workflow:
+          "Wähle Edit → Pages → Find blank pages. PDFCraft prüft den Scan lokal und markiert vermutete Leerseiten. Sieh dir die markierten Miniaturen nach blassen Unterschriften, Bleistiftspuren oder einem kurzen letzten Absatz an. Wähle Seiten ab, die du behalten musst, bevor du den Rest gemeinsam löschst.",
+        alt: "Der Befehl Find blank pages im Menü mit den PDF-Seitenminiaturen.",
+        link: "Wie Acrobat-Nutzer leere Seiten in Scans behandeln",
+      },
+      "photocraft-separate-texture": {
+        task: "Textur und Ton mit Frequenztrennung trennen",
+        workflow:
+          "Wähle eine sichtbare Pixelebene in einem 8-bit RGB-Foto und wähle Image → Separate texture. Erhöhe in der Tone-Vorschau Radius, bis feine Details verschwinden, größere Kanten aber scharf bleiben. Wechsle zu Texture, um die Details zu prüfen, wende dann die Trennung an und retuschiere beide Ebenen unabhängig.",
+        alt: "Eine Nahaufnahme von Orangenschale mit der Tone-Vorschau und einem Trennungsradius von drei Pixeln.",
+        link: "Retuscheure im Gespräch über Frequenztrennung in Photoshop",
+      },
+      "squoosh-limit-size": {
+        task: "Ein JPEG auf 200 KB komprimieren",
+        workflow:
+          "Wähle MozJPEG, gib 200 KB in Limit size ein und klicke auf Fit. Prüfe die resultierende Dateigröße und bewege die Trennlinie über feine Details wie Fell. Wirkt das Bild zu weich, verkleinere es zuerst und passe die Größe erneut an, bevor du herunterlädst.",
+        alt: "Squoosh vergleicht ein Foto von einem Roten Panda mit der komprimierten Fassung unter einem Ziel von 200 KB.",
+        link: "Photoshop-Nutzer zum Einhalten einer Upload-Grenze für JPEGs",
+      },
+      "univer-compare-sheets": {
+        task: "Zwei Fassungen einer Tabelle vergleichen",
+        workflow:
+          "Klicke mit der rechten Maustaste auf den Tab des Originalblatts, wähle Compare sheets und wähle das überarbeitete Blatt. Nutze eine stabile Kennung wie einen Produktcode, um Zeilen zu paaren. Prüfe im Vergleichsblatt geänderte Preise getrennt von hinzugefügten oder entfernten Positionen, sodass sich ein umsortiertes Angebot leichter prüfen lässt.",
+        alt: "Ein Vergleichsblatt mit alten und neuen Preisen, Differenzen und farbcodiert markierten hinzugefügten und entfernten Zeilen.",
+        link: "Ein Excel-Nutzer vergleicht überarbeitete Schätzungen",
+      },
+      "univer-formula-auditor": {
+        task: "Eine Formel bis zu ihren Eingaben zurückverfolgen",
+        workflow:
+          "Wähle die Summe und wähle Formulas → Audit formulas. Lies die Zwischenwerte in der Seitenleiste, um zum ersten unerwarteten Ergebnis zu gelangen. Folge Precedents, um zu sehen, welche Zellen die Formel speisen, und prüfe dann Dependents, welche anderen Summen eine Korrektur betreffen würde.",
+        alt: "Eine Umsatzprognose mit hervorgehobenen Zellen einer Berechnung neben Formel und Ergebnis.",
+      },
+      "univer-match-names": {
+        task: "Firmennamen über zwei Listen abgleichen",
+        workflow:
+          "Wähle die erste Liste, klicke mit der rechten Maustaste und wähle Match names. Wähle den zweiten Bereich und prüfe, ob die erste Zeile Überschriften enthält. Prüfe unsichere Paare, bevor du dich auf die Ergebnisse verlässt. Eine Schreibvariante kann dieselbe Firma bezeichnen, aber zwei ähnliche Namen können auch getrennte Konten sein.",
+        alt: "Das neue Blatt unterscheidet eindeutige und mögliche Treffer sowie Namen ohne Zuordnung.",
+        beforeAlt:
+          "Abrechnungs- und CRM-Konten neben Übereinstimmungswerten und einer Zahl der Paare, die geprüft werden müssen.",
+        link: "Eine Excel-Diskussion zum Abgleichen uneinheitlicher Namen",
+      },
+      "univer-split-rows": {
+        task: "Eine Liste in einer Zelle in einzelne Zeilen teilen",
+        workflow:
+          "Wähle die Spalte mit der Gästeliste, klicke mit der rechten Maustaste und wähle Split rows. Kommas, Semikola und Zeilenumbrüche trennen die Namen. Setze einen Namen wie „Lee, Kim“ in doppelte Anführungszeichen, um ihn zusammenzuhalten. Das neue Blatt wiederholt Veranstaltung, Uhrzeit und Raum für jeden Gast.",
+        alt: "Eine Zeile pro Gast mit wiederholtem Veranstaltungsdatum, Uhrzeit und Raum neben jedem Namen.",
+        link: "Ein Excel-Nutzer wandelt Teilnehmerlisten in Zeilen um",
+      },
+      "univer-unpivot-columns": {
+        task: "Monatsspalten in Zeilen umformen",
+        workflow:
+          "Wähle die Verkaufstabelle und wähle Unpivot columns im Kontextmenü. Behalte Customer und Region als Kennungen. Benenne die beiden neuen Spalten Date und Sales und prüfe dann die Vorschau vor dem Erstellen des Blatts. Jeder Monat erhält nun eine eigene Zeile mit zugeordnetem Kunden.",
+        alt: "Im neuen Umsatzblatt hat jeder Kunde eine Zeile pro Monat.",
+        beforeAlt:
+          "Monatliche Verkaufsspalten neben einer Vorschau der Felder Customer, Region, Date und Sales.",
+        link: "Eine Excel-Diskussion zum Umformen monatlicher Berichte in Zeilen",
+      },
+      "zed-compare-syntax": {
+        task: "Code-Diff ohne Formatierungsrauschen lesen",
+        workflow:
+          "Öffne eine Datei mit lokalen Änderungen und führe Compare syntax aus dem Task Runner von Zed aus oder drücke ⌥⇧⌘D. Prüfe die Änderungen gegen Git HEAD. Eine geänderte Berechnung fällt auf, selbst nachdem ein Formatter die ganze Datei umbrochen hat. Der Task nutzt Difftastic, wenn installiert.",
+        alt: "Eine TypeScript-Datei über einem Syntaxvergleich, der den geänderten Ausdruck isoliert.",
+        link: "Zed-Nutzer bitten um Unterstützung für Difftastic",
+      },
+      "zed-open-workspace": {
+        task: "Einen VS Code-Arbeitsbereich in Zed öffnen",
+        workflow:
+          "Führe Open workspace aus dem Task Runner von Zed aus oder drücke ⌥⇧⌘O. Wähle eine .code-workspace-Datei, um ihre lokalen Ordner in einem Fenster zu öffnen. Klappe jede Projektwurzel in der Seitenleiste auf und prüfe, ob API, gemeinsame Bibliothek und Web-Client alle vorhanden sind.",
+        alt: "Ein Zed-Projektbaum mit mehreren geöffneten lokalen Ordnern neben einem TypeScript-Editor.",
+        link: "Die Zed-Bitte um Unterstützung für .code-workspace",
+      },
+      "zen-snooze-tabs": {
+        task: "Einen Browser-Tab für morgen zurückbringen",
+        workflow:
+          "Öffne Snooze tabs auf der Seite, die du erneut besuchen willst. Wähle Tomorrow 9 AM oder lege eine eigene Uhrzeit fest. Der Tab verlässt den Arbeitsbereich, bis er fällig ist. Brauchst du ihn früher, finde die Seite in der Liste der zurückgestellten Tabs und wähle Wake now.",
+        alt: "Ein Reiseartikel mit Auswahl für morgen, nächste Woche oder eine eigene Zeit und der Aktion Wake now.",
+        link: "Der Ansatz eines Zen-Nutzers zum Zurückstellen von Tabs",
+      },
+      "code-server-vertical-tabs": {
+        task: "Einen offenen Editor in einer vertikalen Tabliste finden",
+        workflow:
+          "Öffne die Tabs-Ansicht in der Seitenleiste und tippe einen Teil eines Dateinamens in Filter open tabs. Die Ergebnisse bleiben nach Editor gruppiert, sodass du zwei Dateien namens index.ts anhand ihrer Gruppe unterscheiden kannst. Wähle den Eintrag, um zur Datei zurückzukehren.",
+        alt: "Eine vertikale Liste offener TypeScript-Dateien, geteilt in zwei Editorgruppen neben der aktiven Datei.",
+      },
+      "excalidraw-export-grid": {
+        task: "Zeichnung mit Raster exportieren",
+        workflow:
+          "Öffne Export image und aktiviere Include grid. Prüfe den Grundriss in der Vorschau und speichere ihn als PNG oder SVG. Du kannst das PNG auch direkt in ein Dokument kopieren. Hintergrund und Dunkelmodus lassen sich unabhängig vom Raster einstellen.",
+        alt: "Ein Grundriss in der Exportvorschau mit aktiviertem Raster.",
+        link: "Warum sich Excalidraw-Nutzer ein Raster im Export wünschen",
+      },
+    },
     modSummaries: {
       "excalidraw-code-window":
         "Hebe die Syntax von Codebeispielen in einer Excalidraw-Skizze farbig hervor.",
@@ -197,6 +383,7 @@ const deDE = {
       },
     },
     modDetail: {
+      alternativeTitle: "Alternative zu {{product}}",
       narrationExample:
         "Die Nahaufnahme zeigt das separate Narration-Bedienfeld mit Beispieluntertiteln und simuliertem Ton.",
       before: "Vorher",

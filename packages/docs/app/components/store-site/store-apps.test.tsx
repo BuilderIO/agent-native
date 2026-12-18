@@ -71,6 +71,37 @@ it("shows each app once and accepts a localized category in search", () => {
   }
 });
 
+it("defers app tiles outside the first visible pair", () => {
+  const { container } = render(
+    <MemoryRouter initialEntries={["/apps/?tab=apps"]}>
+      <StoreApps />
+    </MemoryRouter>,
+  );
+  const tiles = container.querySelectorAll('img[src^="/store-preview/apps/"]');
+  expect(tiles.length).toBeGreaterThan(2);
+  tiles.forEach((image, index) => {
+    expect(image.getAttribute("loading")).toBe(index < 2 ? "eager" : "lazy");
+  });
+});
+
+it("loads the first app screenshot eagerly and defers the rest", () => {
+  const app = storeApps.find((entry) => entry.id === "photocraft");
+  if (!app) throw new Error("Missing PhotoCraft listing");
+  const { container } = render(
+    <MemoryRouter>
+      <AppDetail app={app} />
+    </MemoryRouter>,
+  );
+  const shots = container.querySelectorAll(
+    'img[src^="/store-preview/apps/photocraft"]',
+  );
+  expect(Array.from(shots, (shot) => shot.getAttribute("loading"))).toEqual([
+    "eager",
+    "lazy",
+    "lazy",
+  ]);
+});
+
 it("opens the localized installer chooser from the selected mod", () => {
   render(
     <MemoryRouter initialEntries={["/fr-fr/apps/?tab=mods&mod=simple-sidebar"]}>
@@ -79,7 +110,7 @@ it("opens the localized installer chooser from the selected mod", () => {
   );
 
   expect(
-    screen.getByRole("link", { name: "store.download" }).getAttribute("href"),
+    screen.getByRole("link", { name: "header.download" }).getAttribute("href"),
   ).toBe("/fr-fr/download/");
 });
 
@@ -168,8 +199,9 @@ it("opens Desktop collection and search links, then clears them across tabs", ()
   expect(container.querySelector('[href*="/store/mail/"]')).toBeNull();
   fireEvent.click(screen.getByRole("tab", { name: "guides.mods" }));
   expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("");
-  expect(container.querySelector("li a")?.getAttribute("href")).toContain(
-    "mod=photocraft-darkroom",
+  // oracle-change: Darkroom now has a localized permalink instead of a Store query.
+  expect(container.querySelector("li a")?.getAttribute("href")).toBe(
+    "/fr-fr/apps/mods/photocraft-darkroom/",
   );
   fireEvent.change(screen.getByRole("searchbox"), {
     target: { value: "excalidraw-slides" },
@@ -178,7 +210,7 @@ it("opens Desktop collection and search links, then clears them across tabs", ()
     container.querySelector('[href*="mod=excalidraw-slides"]'),
   ).toBeTruthy();
   expect(
-    container.querySelector('[href*="mod=photocraft-darkroom"]'),
+    container.querySelector('[href*="/apps/mods/photocraft-darkroom/"]'),
   ).toBeNull();
 });
 it("leads Discover with apps and links directly into a category", () => {
@@ -223,7 +255,7 @@ it.each([
     );
     expect(
       screen
-        .getByRole("link", { name: "store.openInApp" })
+        .getByRole("link", { name: "store.openInAgentNative" })
         .getAttribute("href"),
     ).toBe("agentnative-app://store/mod/" + mod);
     expect((screen.getByRole("combobox") as HTMLSelectElement).value).toBe(app);
@@ -231,14 +263,14 @@ it.each([
     fireEvent.click(screen.getByRole("button", { name: "store.seeAllMods" }));
     expect(
       screen
-        .getByRole("link", { name: "store.openInApp" })
+        .getByRole("link", { name: "store.openInAgentNative" })
         .getAttribute("href"),
     ).toBe("agentnative-app://store/?tab=mods");
   },
 );
 
 it.each(["excalidraw", "posthog", "figcraft", "design", "clips"])(
-  "prioritizes Agent-Native and offers a localized Mac download for %s",
+  "prioritizes the localized download and offers a Desktop link for %s",
   (id) => {
     const app = storeApps.find((app) => app.id === id);
     if (!app) throw new Error("Missing Store listing");
@@ -254,9 +286,10 @@ it.each(["excalidraw", "posthog", "figcraft", "design", "clips"])(
     );
     const open = screen.getByRole("link", { name: "store.openInAgentNative" });
     expect(open.getAttribute("href")).toBe("agentnative-app://store/app/" + id);
-    const download = screen.getByRole("link", { name: "store.download" });
+    const download = screen.getByRole("link", { name: "header.download" });
     expect(download.getAttribute("href")).toBe("/fr-fr/download/");
-    expect(open.nextElementSibling).toBe(download);
+    // oracle-change: The web installer precedes the custom protocol for cold visits.
+    expect(download.nextElementSibling).toBe(open);
     expect(screen.queryByText(/store\.(web|desktop|project)\b/)).toBeNull();
     expect(screen.queryByRole("link", { name: "store.open" })).toBeNull();
   },
@@ -275,7 +308,7 @@ it("offers the Linux x64 download on the Immich listing", () => {
       .getByRole("link", { name: "downloadPage.platforms.linux.primary" })
       .getAttribute("href"),
   ).toBe("/fr-fr/download/");
-  expect(screen.queryByRole("link", { name: "store.download" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
 });
 
 it.each([
@@ -309,7 +342,9 @@ it("resolves an incoming search and strips unknown parameters before returning t
   );
   expect(screen.getByRole("searchbox").getAttribute("value")).toBe("T3 Code");
   expect(
-    screen.getByRole("link", { name: "store.openInApp" }).getAttribute("href"),
+    screen
+      .getByRole("link", { name: "store.openInAgentNative" })
+      .getAttribute("href"),
   ).toBe("agentnative-app://store/?tab=apps&category=develop&q=T3+Code");
   expect(screen.getByText("T3 Code")).toBeTruthy();
   expect(screen.queryByText("FigCraft")).toBeNull();
@@ -331,7 +366,7 @@ it.each(["tab=apps&category=media", "tab=mods&app=t3"])(
     );
     expect(
       screen
-        .getByRole("link", { name: "store.openInApp" })
+        .getByRole("link", { name: "store.openInAgentNative" })
         .getAttribute("href"),
     ).toBe(base);
   },
@@ -346,7 +381,9 @@ it("never forwards an unrecognized mod or invokes an action", () => {
     </MemoryRouter>,
   );
   expect(
-    screen.getByRole("link", { name: "store.openInApp" }).getAttribute("href"),
+    screen
+      .getByRole("link", { name: "store.openInAgentNative" })
+      .getAttribute("href"),
   ).toBe("agentnative-app://store/?tab=mods&app=t3");
 });
 

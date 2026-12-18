@@ -7,6 +7,8 @@ import {
 } from "./store-alternatives-data";
 import { appScreenshots } from "./store-content";
 import { listingCopy } from "./store-listing-copy";
+import { isModIndexable } from "./store-mod-details";
+import { modSummary } from "./store-mods-copy";
 import { modsForApp } from "./store-mods-data";
 
 export function comparisonPage(
@@ -24,49 +26,29 @@ export function comparisonPage(
   const primary = cover.apps[0];
   const summary = (id: string) =>
     store.summaries[id as keyof typeof store.summaries];
-  const description = guide
-    ? copy.intro.replace(
-        "{{apps}}",
-        new Intl.ListFormat(locale, { type: "disjunction" }).format(
-          guide.apps.map((app) => app.name),
-        ),
-      ) +
-      " " +
-      (guide.apps.length === 1 ? summary(primary.id) : store.intro)
-    : store.tagline;
-  const host = guide?.apps.find((app) => modsForApp(app.id).length > 0);
   if (guide && !Object.hasOwn(copy.trials, guide.slug)) {
     throw new Error(
       "Missing switching advice for " + guide.slug + " in " + locale,
     );
   }
-  const questions = guide
-    ? [
-        {
-          q: copy.test.replace("{{product}}", guide.name),
-          a: copy.trials[guide.slug as keyof typeof copy.trials],
-        },
-        {
-          q: copy.customize.replace("{{app}}", primary.name),
-          a:
-            guide.slug === "figma"
-              ? copy.tryMods + " " + copy.swatches
-              : host === primary
-                ? copy.tryMods
-                : store.promptBody,
-        },
-        ...(host
-          ? [
-              {
-                q: copy.where,
-                a: copy.answer
-                  .replace("{{app}}", host.name)
-                  .replace("{{product}}", guide.name),
-              },
-            ]
-          : []),
-      ]
-    : [];
+  const trial = guide
+    ? copy.trials[guide.slug as keyof typeof copy.trials]
+    : store.tagline;
+  const description =
+    guide?.slug === "excel" ? trial + " " + store.univerLimit : trial;
+  const guideCopy: Partial<Record<string, { task: string }>> = store.modGuides;
+  const summaries: Partial<Record<string, string>> = store.modSummaries;
+  const tasks = (guide?.apps ?? []).flatMap((app) =>
+    modsForApp(app.id).flatMap((mod) => {
+      const summary =
+        locale === "en-US"
+          ? modSummary(mod.id)
+          : (guideCopy[mod.id]?.task ?? summaries[mod.id]);
+      return summary && (locale === "en-US" || isModIndexable(mod))
+        ? [{ mod, summary, host: app.name }]
+        : [];
+    }),
+  );
   const items = guide
     ? guide.apps.map((app) => ({
         name: app.name,
@@ -90,8 +72,9 @@ export function comparisonPage(
     title,
     description,
     path,
-    questions,
+
     items,
+    tasks,
     locale,
     shot: cover.shot,
     imageAlt: primary.name,

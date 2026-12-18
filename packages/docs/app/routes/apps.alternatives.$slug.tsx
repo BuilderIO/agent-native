@@ -39,14 +39,14 @@ export async function loader({
 
 export const meta: MetaFunction<typeof loader> = ({ loaderData: page }) => {
   if (!page) return [{ name: "robots", content: "noindex" }];
-  const { title, description, path, locale, questions, items } = page;
+  const { title, description, path, locale, items } = page;
   const site = "https://www.agent-native.com";
   const url = (path: string) => site + sitePathForLocale(path, locale);
   const crumbs: [string, string][] = [
     [page.appsLabel, "/apps"],
     [page.hub, alternativesPath],
   ];
-  if (questions.length) crumbs.push([title, path]);
+  if (page.path !== alternativesPath) crumbs.push([title, path]);
   const graph = [
     {
       "@type": "BreadcrumbList",
@@ -64,7 +64,8 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData: page }) => {
         "@type": "ListItem",
         position: i + 1,
         item: {
-          "@type": questions.length ? "SoftwareApplication" : "WebPage",
+          "@type":
+            page.path !== alternativesPath ? "SoftwareApplication" : "WebPage",
           name: item.name,
           url: url(item.path),
           image: site + item.image,
@@ -72,18 +73,6 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData: page }) => {
         },
       })),
     },
-    ...(questions.length
-      ? [
-          {
-            "@type": "FAQPage",
-            mainEntity: questions.map(({ q, a }) => ({
-              "@type": "Question",
-              name: q,
-              acceptedAnswer: { "@type": "Answer", text: a },
-            })),
-          },
-        ]
-      : []),
   ];
   return withDefaultSocialImage(
     [
