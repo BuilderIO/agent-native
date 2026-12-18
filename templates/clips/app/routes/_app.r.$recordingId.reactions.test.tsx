@@ -268,8 +268,7 @@ describe("recording page with comments off", () => {
 
     expect(agentTab()).toBeUndefined();
     expect(
-      document.querySelector('[role="tab"][aria-selected="true"]')
-        ?.textContent,
+      document.querySelector('[role="tab"][aria-selected="true"]')?.textContent,
     ).toBe("Transcript");
     let prevented = true;
     await act(async () => {

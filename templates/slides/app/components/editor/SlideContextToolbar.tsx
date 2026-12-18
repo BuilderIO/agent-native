@@ -1465,66 +1465,66 @@ export function SlideContextToolbar({
         {kind &&
           onOpenAgent &&
           ((quickPicks.length > 0 && onAgentQuickPick) || !desktopChat) && (
-          <>
-            <Divider />
-            {quickPicks.length > 0 && onAgentQuickPick ? (
-              <DropdownMenu
-                onOpenChange={(open) => {
-                  if (open) onOpenAgent();
-                }}
-              >
+            <>
+              <Divider />
+              {quickPicks.length > 0 && onAgentQuickPick ? (
+                <DropdownMenu
+                  onOpenChange={(open) => {
+                    if (open) onOpenAgent();
+                  }}
+                >
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <DropdownMenuTrigger asChild>
+                        <button
+                          type="button"
+                          className={agentButtonClass}
+                          aria-label={t("contextToolbar.editWithAgent")}
+                        >
+                          <IconRobot className="size-4" />
+                          <IconChevronDown className="size-3" />
+                        </button>
+                      </DropdownMenuTrigger>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      {t("contextToolbar.editWithAgent")}
+                    </TooltipContent>
+                  </Tooltip>
+                  <DropdownMenuContent
+                    align="end"
+                    className="w-44"
+                    {...surfaceProps}
+                  >
+                    {quickPicks.map(({ pick, label, icon: PickIcon }) => (
+                      <DropdownMenuItem
+                        key={pick}
+                        onSelect={() => onAgentQuickPick(pick)}
+                      >
+                        <PickIcon className="size-4" />
+                        {label}
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <DropdownMenuTrigger asChild>
-                      <button
-                        type="button"
-                        className={agentButtonClass}
-                        aria-label={t("contextToolbar.editWithAgent")}
-                      >
-                        <IconRobot className="size-4" />
-                        <IconChevronDown className="size-3" />
-                      </button>
-                    </DropdownMenuTrigger>
+                    <button
+                      type="button"
+                      className={agentButtonClass}
+                      aria-label={t("contextToolbar.editWithAgent")}
+                      onClick={onOpenAgent}
+                    >
+                      <IconRobot className="size-4" />
+                    </button>
                   </TooltipTrigger>
                   <TooltipContent>
                     {t("contextToolbar.editWithAgent")}
                   </TooltipContent>
                 </Tooltip>
-                <DropdownMenuContent
-                  align="end"
-                  className="w-44"
-                  {...surfaceProps}
-                >
-                  {quickPicks.map(({ pick, label, icon: PickIcon }) => (
-                    <DropdownMenuItem
-                      key={pick}
-                      onSelect={() => onAgentQuickPick(pick)}
-                    >
-                      <PickIcon className="size-4" />
-                      {label}
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    type="button"
-                    className={agentButtonClass}
-                    aria-label={t("contextToolbar.editWithAgent")}
-                    onClick={onOpenAgent}
-                  >
-                    <IconRobot className="size-4" />
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  {t("contextToolbar.editWithAgent")}
-                </TooltipContent>
-              </Tooltip>
-            )}
-          </>
-        )}
+              )}
+            </>
+          )}
       </div>
       {onToggleLayers && (
         <ToolbarButton

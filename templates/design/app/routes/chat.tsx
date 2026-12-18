@@ -1,6 +1,6 @@
 import { markAgentChatHomeHandoff } from "@agent-native/core/client/agent-chat";
-import { useHostChat } from "@agent-native/core/client/host-chat";
 import { getBrowserTabId } from "@agent-native/core/client/hooks";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { AgentChatSurface } from "@agent-native/toolkit/app/chat";
 import { useEffect } from "react";

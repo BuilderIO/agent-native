@@ -56,7 +56,9 @@ async function renderChat() {
 describe("/chat", () => {
   it("keeps the full-page chat on the standalone web app", async () => {
     await renderChat();
-    expect(container.querySelector("[data-testid=chat-surface]")).not.toBeNull();
+    expect(
+      container.querySelector("[data-testid=chat-surface]"),
+    ).not.toBeNull();
   });
 
   it("sends Desktop back to the design because Desktop owns the chat", async () => {

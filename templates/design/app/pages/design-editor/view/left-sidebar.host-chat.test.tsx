@@ -142,8 +142,12 @@ describe("left column agent chat", () => {
 
   it("keeps the starter templates for an empty design when the host owns chat", async () => {
     const empty = { designIsEmpty: true, chatMessageCount: 0 };
-    expect((await renderSidebar(true, "edit", empty)).filePanelFirstRun).not.toBeNull();
-    expect((await renderSidebar(false, "edit", empty)).filePanelFirstRun).toBeNull();
+    expect(
+      (await renderSidebar(true, "edit", empty)).filePanelFirstRun,
+    ).not.toBeNull();
+    expect(
+      (await renderSidebar(false, "edit", empty)).filePanelFirstRun,
+    ).toBeNull();
     expect(
       (await renderSidebar(true, "edit", { designIsEmpty: false }))
         .filePanelFirstRun,

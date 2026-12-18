@@ -5,8 +5,8 @@ import {
   appBasePath,
   appPath,
 } from "@agent-native/core/client/api-path";
-import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useSession, getBrowserTabId } from "@agent-native/core/client/hooks";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { buildSignInReturnHref } from "@agent-native/core/client/sign-in-return";
 import { usePersistentSidebarCollapsed } from "@agent-native/toolkit/app-shell";
