@@ -26,6 +26,8 @@ npx an-mod find "paste table" --repo excalidraw --json
 
 ## Applications et découverte {#apps}
 
+Utilisez `list --apps` pour retrouver les installations de la CLI et de Desktop. En cas de doublon, choisissez un dossier CLI avec `--dir` ou utilisez `desktop:excalidraw`. Sous macOS, `open` peut lancer une app dans le profil par défaut de Desktop. Gérez ses mods dans Desktop. Pour un mod compatible du Store, `add` fournit un lien de vérification.
+
 | Commande                | Comportement                                                                                                                                                                                                                    |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `install <app>`         | Clone un slug du catalogue ou `owner/repo@ref`. La réf est optionnelle. Utilisez `--no-setup` pour sauter la configuration automatique, `--dock` pour un lanceur macOS ou `--desktop-base` pour une recette Desktop disponible. |
@@ -59,6 +61,8 @@ La découverte essaie l'index en direct, puis un cache validé, puis le catalogu
 | `publish [dir] --to owner/repo/path` | Envoie une branche d'examen pour le dossier sélectionné ou le dossier courant. Utilisez `--dry-run` pour prévisualiser sans envoyer. |
 
 ## Vérifications de mise à jour {#updates}
+
+Les vérifications planifiées concernent les apps de la CLI ouvertes au cours des 30 derniers jours. Le lancement avec `open` ou le raccourci macOS enregistre `lastOpenedAt`. Utilisez `update --check` pour inclure les apps inactives et `updates status` pour voir les changements. La vérification ne fait appel à aucune IA et ne lance aucun rebase.
 
 `update --check` compare les applications enregistrées avec le catalogue. Le planificateur passe aussi `--scheduled` pour sauter les exécutions non dues. Les vérifications sautent les cibles sales, occupées ou hors ligne et n'appliquent jamais de mods.
 

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import {
   mkdtempSync,
+  readdirSync,
   rmSync,
   mkdirSync,
   writeFileSync,
@@ -17,12 +18,12 @@ import { test } from "node:test";
 import { shortcut } from "../src/apps.ts";
 import { catalogData, listing } from "../src/catalog.ts";
 import { paths, remoteLocation } from "../src/packages.ts";
-import { withLease, rootOf } from "../src/runtime.ts";
+import { hash, withLease, rootOf } from "../src/runtime.ts";
 import { job } from "../src/updates.ts";
 const cli = resolve("src/cli.ts");
 const git = (cwd, ...args) =>
   execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
-function setup(t) {
+function setup(t, runnable = false) {
   const home = realpathSync(mkdtempSync(join(tmpdir(), "an-mods-")));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const repo = join(home, "fixture");
@@ -31,6 +32,16 @@ function setup(t) {
   const file = join(repo, "item.txt");
   writeFileSync(file, "original\n");
   writeFileSync(join(repo, "README.md"), "baseline\n");
+  if (runnable) {
+    writeFileSync(
+      join(repo, "package.json"),
+      JSON.stringify({ scripts: { start: "node start.js" } }),
+    );
+    writeFileSync(
+      join(repo, "start.js"),
+      'require("node:fs").writeFileSync(process.env.HOME + "/ran", process.cwd())',
+    );
+  }
   git(repo, "add", ".");
   git(
     repo,
@@ -46,6 +57,9 @@ function setup(t) {
   const env = {
     ...process.env,
     HOME: home,
+    USERPROFILE: home,
+    T3CODE_HOME: join(home, ".agent-native-desktop"),
+    AGENT_NATIVE_APPS_DIR: "",
     GIT_CONFIG_GLOBAL: "/dev/null",
     GIT_CONFIG_COUNT: "1",
     GIT_CONFIG_KEY_0: "url.file://" + home + "/.insteadOf",
@@ -561,4 +575,247 @@ test("a repository root can hold the mod and a tree URL can name the root", (t) 
   const { root } = call(["install", "example/fixture@" + base]);
   const applied = call(["add", "https://github.com/example/rootmod"], 0, root);
   assert.equal(git(root, "show", applied.branch + ":item.txt"), "rooted");
+});
+
+test("the inventory finds old custom installs and targets one live stack across CLI and Desktop name collisions", (t) => {
+  const { home, call, mod, env } = setup(t);
+  const dir = join(home, "custom");
+  const { root } = call(["install", "example/fixture", "--dir", dir]);
+  const target = ["--repo", "fixture"];
+  const applied = call(["add", mod("first"), ...target], 0, dir);
+  assert.equal(applied.root, root);
+  assert.equal(call(["list", ...target], 0, dir).commit, applied.commit);
+  const desktop = join(env.T3CODE_HOME, "userdata/launcher-packages/fixture");
+  mkdirSync(desktop, { recursive: true });
+  const meta = join(desktop, "installed.json");
+  writeFileSync(
+    meta,
+    JSON.stringify({ checkedAt: 123, sha256: "a".repeat(64), version: "1" }),
+  );
+  assert.deepEqual(
+    call(["list", "--apps"], 0, root).apps.map((a) => a.root),
+    [root, desktop],
+  );
+  assert.equal(call(["status", "--repo", "desktop:fixture"]).root, desktop);
+  call(["open", "fixture"], 3);
+  call(["remove", "first", ...target], 3, dir);
+  assert.equal(
+    call(["status", ...target, "--dir", dir]).commit,
+    applied.commit,
+  );
+  assert.deepEqual(call(["remove", "first", ...target, "--dir", dir]).mods, []);
+  assert.equal(readdirSync(join(home, ".agent-native/mods/apps")).length, 1);
+  assert.deepEqual(readdirSync(desktop), ["installed.json"]);
+});
+
+test("Desktop source and project discovery follows the saved edition without executing its commands", (t) => {
+  const { home, call, base, env } = setup(t);
+  env.T3CODE_HOME = join(home, "isolated");
+  const parent = join(env.T3CODE_HOME, "userdata/launcher-packages");
+  const dir = join(parent, "editor-source/excalidraw");
+  const root = join(dir, "workspace-abc123");
+  mkdirSync(root, { recursive: true });
+  git(root, "init", "-q");
+  const active = {
+    id: "workspace-abc123",
+    revision: base,
+    basePatchDigest: "a".repeat(64),
+  };
+  const saved = { id: "edition-def456", digest: "b".repeat(64) };
+  mkdirSync(join(dir, saved.id));
+  const id = "excalidraw:" + "c".repeat(64);
+  writeFileSync(
+    join(dir, saved.id, "adapted.json"),
+    JSON.stringify([{ id, patch: "private" }]),
+  );
+  const file = join(dir, "editions.json");
+  writeFileSync(
+    file,
+    JSON.stringify({ active, saved, reviewedUndo: ["removed"] }),
+  );
+  const project = join(parent, "projects/app-" + "1".repeat(24));
+  mkdirSync(join(project, "workspace"), { recursive: true });
+  const projectFile = join(project, "editions.json");
+  writeFileSync(projectFile, JSON.stringify({ updatedAt: 12 }));
+  assert.equal(call(["list"]).apps.length, 1);
+  const projectId = "v" + "2".repeat(24);
+  mkdirSync(join(project, projectId));
+  writeFileSync(
+    projectFile,
+    JSON.stringify({
+      updatedAt: 12,
+      displayName: "My project",
+      saved: { id: projectId, digest: "d".repeat(64) },
+    }),
+  );
+  mkdirSync(join(parent, "usage"));
+  const lastOpenedAt = new Date().toISOString();
+  writeFileSync(
+    join(parent, "usage/excalidraw.json"),
+    JSON.stringify({ lastOpenedAt }),
+  );
+  assert.equal(call(["list"]).apps.length, 2);
+  const target = ["--repo", "excalidraw"];
+  const state = call(["status", ...target]);
+  assert.equal(state.root, root);
+  assert.equal(state.lastOpenedAt, lastOpenedAt);
+  assert.deepEqual(state.mods, [{ id }]);
+  const catalog = ["--catalog", resolve("../docs/public/mods/index.json")];
+  const review = call(["add", "excalidraw-code", ...target, ...catalog]);
+  assert.equal(review.state, "requires_desktop");
+  assert.equal(
+    review.url,
+    "agentnative-app://store/mod/excalidraw-code-window",
+  );
+  call(["add", "mail-priority-inbox", ...target, ...catalog], 2);
+  call(["open", "excalidraw"], 2);
+  call(["rollback", ...target], 2);
+  call(["remove", "first", "--repo", root], 2);
+  assert.equal(existsSync(join(root, ".git/agent-native")), false);
+  assert.equal(existsSync(join(home, ".agent-native/mods/apps")), false);
+  writeFileSync(
+    file,
+    JSON.stringify({ active: { ...active, id: "../outside" } }),
+  );
+  call(["status", ...target], 2);
+  assert.equal(call(["list", "--apps"]).warnings.length, 1);
+});
+
+test("only successful spawns including a copied shortcut mark use, and schedules ignore idle apps before loading the catalog", (t) => {
+  const { home, call, base, env } = setup(t, true);
+  const app = call(["install", "example/fixture"]);
+  const folder = join(home, ".agent-native/mods");
+  const file = join(folder, "apps", readdirSync(join(folder, "apps"))[0]);
+  const registry = () => JSON.parse(readFileSync(file, "utf8"));
+  const save = (value) => writeFileSync(file, JSON.stringify(value));
+  const catalog = join(home, "index.json");
+  const manual = ["update", "--check", "--catalog", catalog];
+  function scheduled() {
+    writeFileSync(
+      join(folder, "updates.json"),
+      JSON.stringify({ enabled: true, next: new Date(0).toISOString() }),
+    );
+    return call([...manual, "--scheduled"]).reports;
+  }
+  const original = registry();
+  for (const lastOpenedAt of [
+    undefined,
+    "invalid",
+    new Date(Date.now() - 31 * 86400000).toISOString(),
+    new Date(Date.now() + 86400000).toISOString(),
+  ]) {
+    save({ ...original, lastOpenedAt });
+    assert.deepEqual(scheduled(), []);
+  }
+  function pin(commit) {
+    writeFileSync(
+      catalog,
+      JSON.stringify({
+        schemaVersion: 1,
+        desktop: base,
+        apps: [
+          {
+            id: "fixture",
+            name: "Fixture",
+            repo: "example/fixture",
+            base: commit,
+          },
+        ],
+        mods: [],
+      }),
+    );
+  }
+  pin("b".repeat(40));
+  assert.equal(call(manual).reports[0].upstream, true);
+  save({ ...original, launch: ["npm", "run", "start", "--unsafe"] });
+  call(["open", "fixture"], 2);
+  assert.equal(registry().lastOpenedAt, undefined);
+  save(original);
+  const result = call(["open", "fixture", "--foreground"]);
+  assert.equal(readFileSync(join(home, "ran"), "utf8"), app.root);
+  assert.equal(registry().lastOpenedAt, result.lastOpenedAt);
+  assert.match(scheduled()[0].next, /Updates available/);
+  const status = () =>
+    call([
+      "status",
+      "--repo",
+      "fixture",
+      "--dir",
+      join(home, ".agent-native/apps"),
+    ]);
+  assert.match(status().next, /Updates available/);
+  const dirty = join(app.root, "dirty");
+  writeFileSync(dirty, "keep");
+  assert.equal(scheduled()[0].skipped, "dirty");
+  assert.equal(readFileSync(dirty, "utf8"), "keep");
+  assert.equal(status().next, undefined);
+  rmSync(dirty);
+  pin(base);
+  assert.equal(scheduled()[0].next, undefined);
+  assert.equal(git(app.root, "rev-parse", "HEAD"), base);
+  save(original);
+  const bundle = shortcut(app, "add", join(home, "Applications"));
+  execFileSync(join(bundle, "Contents/MacOS/launch"), [], { env });
+  assert.ok(Date.parse(registry().lastOpenedAt));
+});
+
+test("catalog drift follows Store receipts and the current published commit", (t) => {
+  const { home, base, mod, call } = setup(t);
+  const { root } = call(["install", "example/fixture"]);
+  const folder = mod("color");
+  const objects = join(home, ".agent-native/mods/objects");
+  mkdirSync(objects, { recursive: true });
+  function cache(file) {
+    const data = readFileSync(join(folder, file));
+    const key = hash(data);
+    writeFileSync(join(objects, key), data);
+    return key;
+  }
+  const patch = cache("changes.patch");
+  const source = {
+    id: "color",
+    base,
+    version: 1,
+    manifest: cache("mod.json"),
+    patch,
+    identity: patch,
+  };
+  const catalog = join(home, "index.json");
+  const args = ["--catalog", catalog];
+  const inspect = () => call(["update", "--check", ...args]).reports[0];
+  function publish() {
+    writeFileSync(
+      catalog,
+      JSON.stringify({
+        schemaVersion: 1,
+        desktop: base,
+        apps: [
+          { id: "fixture", name: "Fixture", repo: "example/fixture", base },
+        ],
+        mods: [
+          {
+            app: "fixture",
+            id: "fixture-color",
+            title: "Color",
+            summary: "Change color",
+            source,
+          },
+        ],
+      }),
+    );
+  }
+  publish();
+  call(["add", "fixture-color", ...args], 0, root);
+  assert.equal(inspect().next, undefined);
+  source.patch = "f".repeat(64);
+  publish();
+  writeFileSync(
+    join(home, ".agent-native/mods/updates.json"),
+    JSON.stringify({ enabled: true }),
+  );
+  assert.match(inspect().next, /npx an-mod info color/);
+  call(["remove", "color"], 0, root);
+  assert.equal(call(["status"], 0, root).next, undefined);
+  call(["add", folder], 0, root);
+  assert.deepEqual(inspect().mods, []);
 });

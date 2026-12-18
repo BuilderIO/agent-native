@@ -26,6 +26,8 @@ npx an-mod find "paste table" --repo excalidraw --json
 
 ## Apps and discovery {#apps}
 
+Use `list --apps` to find existing CLI and Desktop installs. For duplicate IDs, choose a CLI folder with `--dir` or use `desktop:excalidraw`. On macOS, `open` can ask Desktop to launch an app in its default profile. Manage Desktop mods there. For a matching Store mod, `add` returns a review link.
+
 | Command                 | Behavior                                                                                                                                                                                    |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `install <app>`         | Clone a catalog slug or `owner/repo@ref`. The ref is optional. Use `--no-setup` to skip automatic setup, `--dock` for a macOS launcher or `--desktop-base` for an available Desktop recipe. |
@@ -59,6 +61,8 @@ Discovery tries the live index, then a validated cache, then the bundled catalog
 | `publish [dir] --to owner/repo/path` | Push a review branch for the selected folder or current directory. Use `--dry-run` to preview without pushing. |
 
 ## Update checks {#updates}
+
+Scheduled checks cover CLI apps opened in the past 30 days. A launch through `open` or the macOS shortcut records `lastOpenedAt`. Run `update --check` to include idle apps. Check `updates status` for changes. Checks never invoke AI or rebase code.
 
 `update --check` compares registered apps with the catalog. The scheduler also passes `--scheduled` to skip runs that are not due. Checks skip dirty, busy or offline targets and never apply mods.
 

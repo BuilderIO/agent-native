@@ -19,6 +19,20 @@ Omit `--dock` outside macOS. It creates `~/Applications/Excalidraw Custom.app`. 
 
 Install accepts a catalog slug or `owner/repo@ref`. It checks out a pinned commit in `~/.agent-native/apps/<slug>`. Use `--dir <apps-home>` or `AGENT_NATIVE_APPS_DIR` to change the parent directory. Excalidraw uses Yarn Classic. Use `--no-setup` to skip its dependency install. Other projects report the inferred setup and launch commands. Review the repository before running its scripts. Open starts the project's start or dev script, using a detached worktree for a published result. A started process still needs a functional check.
 
+## Find an app on this computer
+
+```sh
+npx an-mod list --apps
+npx an-mod status --repo excalidraw
+npx an-mod open excalidraw
+```
+
+Outside Git, plain `list` and `status` also list installs. Inside Git, they show the current stack. The inventory reads existing CLI registrations from `~/.agent-native/mods/apps`, including custom folders, and reads Desktop directly from `~/.agent-native-desktop/userdata/launcher-packages`. Set `T3CODE_HOME` to select another Desktop home for inspection. There is no import step or second copy.
+
+For a duplicate ID, use `--dir ~/Projects/apps` to select one CLI parent or use `desktop:excalidraw` as the app ID. Use `./excalidraw` for a local Git path. `AGENT_NATIVE_APPS_DIR` scopes discovery to that CLI parent. CLI apps keep the same checkout, published branch and mod receipts when opened from Desktop.
+
+The CLI reads Desktop packages, stock and source editions, supported native app records and saved local projects. Desktop checks some mods against the built edition, so the CLI reports only recorded IDs. Check Desktop for the complete set. On macOS, `open desktop:excalidraw` sends the same shortcut argument as Desktop’s launcher, `--launcher-open-app=agentnative-app://open/excalidraw`. A `requested` result confirms dispatch. Open custom profiles and other platforms from Desktop itself. For a Desktop app, adding one matching Store mod returns `requires_desktop` and a review link such as `agentnative-app://store/mod/excalidraw-code-window`. Finish changes in Desktop. The CLI never edits its files.
+
 ## Work in an existing repository
 
 Run from a Git checkout or pass `--repo <path>`. Add accepts a Store ID, a local mod folder, or `owner/repo/path@commit`. The target is committed HEAD. Staged changes, untracked files and the checked-out branch stay in place. One repository lease covers linked worktrees. A multi-add publishes a single branch update after every mod passes source checks. Each mod has a commit and the branch tracks `.agent-native/mods.lock.json`. Review with `git diff HEAD <branch>` and use a separate checkout to build or run tests. The tool refuses to update a checked-out result branch.
@@ -76,4 +90,8 @@ npx @agent-native/skills add ./packages/mods --copy --skill apply-mod --project
 
 ## Optional checks
 
-Run `update --check` manually. For registered apps, `updates enable --daily` or `--weekly` installs a user job at 10 AM local time, on Mondays for weekly checks. It uses a copied worker and the installed Node runtime through launchd, systemd user timers or Task Scheduler. Checks report catalog drift and skip dirty, busy or offline targets. They never apply, build or publish code. Use `updates status` and `updates disable` to inspect and remove the job.
+Run `update --check` to check all registered CLI apps in scope, including idle ones. For automatic checks, `updates enable --daily` or `--weekly` installs a user job at 10 AM local time, on Mondays for weekly checks. It uses a copied worker and the installed Node runtime through launchd, systemd user timers or Task Scheduler. Run the same enable command after upgrading to refresh the worker.
+
+The job checks CLI apps opened in the last 30 days. If none qualify, it skips the catalog request. A successful process start via `open` or the macOS shortcut records `lastOpenedAt` in ISO format. Recreate older shortcuts with `shortcut remove` and `shortcut add` to refresh the bundled CLI. Desktop records its own opens in `usage/<id>.json` under its launcher directory and manages those updates separately.
+
+Checks skip dirty, busy or offline targets. A changed catalog pin or Store patch prompts a review in `updates status`, `status` and `open`. The job never invokes AI, applies patches, rebases, builds or publishes. Use `updates disable` to remove it.

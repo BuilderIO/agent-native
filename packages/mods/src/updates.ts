@@ -1,17 +1,12 @@
-import {
-  cpSync,
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
+import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { xml } from "./apps.ts";
 import { catalog } from "./catalog.ts";
+import { origin as upstreamRepo } from "./packages.ts";
+import { cliApps } from "./registry.ts";
 import {
   check,
   command,
@@ -89,7 +84,7 @@ export function updates(action: string, weekly = false) {
         !enable || info.weekly === weekly,
         "Disable before changing frequency",
       );
-      return info;
+      if (!enable) return info;
     }
     const worker = join(stateHome(), "worker");
     const cli = join(worker, "cli.js");
@@ -106,6 +101,7 @@ export function updates(action: string, weekly = false) {
       if (dist !== worker)
         cpSync(dist, worker, { recursive: true, verbatimSymlinks: true });
       save(join(worker, "package.json"), { type: "module" });
+      if (info.enabled) return info;
     }
     const spec = job(process.execPath, cli, weekly);
     const created: string[] = [];
@@ -178,49 +174,95 @@ export function updates(action: string, weekly = false) {
     return next;
   });
 }
+const recent = (value?: string) => {
+  if (typeof value !== "string") return false;
+  const age = Date.now() - Date.parse(value);
+  return age >= 0 && age <= 30 * 86400000;
+};
+
+export function updateNotice(root: string, commit: string) {
+  const last = status().last;
+  if (!recent(last?.checked) || !Array.isArray(last.reports)) return;
+  return last.reports.find(
+    (row: { root?: string; commit?: string }) =>
+      row.root === root && row.commit === commit,
+  )?.next;
+}
+
 export async function checkUpdates(file?: string, scheduled = false) {
   const due = () => {
     const info = status();
     return !scheduled || (info.enabled && Date.parse(info.next) <= Date.now());
   };
   if (!due()) return { state: "skipped", reason: "not due" };
-  const { data, origin } = await catalog(file);
+  const { apps: eligible, warnings } = cliApps({
+    include: (app) => !scheduled || recent(app.lastOpenedAt),
+  });
+  const source = eligible.length ? await catalog(file) : undefined;
   return withLease(stateHome(), () => {
     if (!due()) return { state: "skipped", reason: "not due" };
-    const folder = join(stateHome(), "apps");
     const reports = [];
-    for (const name of existsSync(folder) ? readdirSync(folder) : []) {
-      if (!name.endsWith(".json")) continue;
+    for (const app of eligible) {
+      if (!source) break;
+      const { data, origin } = source;
+      const target = { app: app.id, root: app.root };
       try {
-        const app = json(join(folder, name));
         const { common } = rootOf(app.root);
         reports.push(
           withLease(common, () => {
-            const state = project(app.root).status();
             if (git(app.root, ["status", "--porcelain"]))
-              return { app: app.id, skipped: "dirty" };
+              return { ...target, skipped: "dirty" };
             if (origin === "cache" || origin === "bundled")
-              return { app: app.id, skipped: "offline" };
-            const latest = data.apps.find((a) => a.id === app.id)?.base;
-            return {
-              app: app.id,
-              upstream: latest ? latest !== app.base : "unverified",
-              mods: state.mods
-                .filter((m) =>
+              return { ...target, skipped: "offline" };
+            const state = project(app.root).status();
+            const repo = upstreamRepo(app.root);
+            const latest = data.apps.find(
+              (a) =>
+                a.id === app.id && a.repo.toLowerCase() === repo?.toLowerCase(),
+            )?.base;
+            const upstream = latest ? latest !== app.base : "unverified";
+            const mods = state.mods
+              .filter(
+                (m) =>
+                  m.alias &&
                   data.mods.some(
                     (row) =>
-                      row.source?.id === m.id && row.source.patch !== m.digest,
+                      row.app === app.id &&
+                      row.id === m.alias &&
+                      row.source?.id === m.id &&
+                      row.source.patch !== m.digest,
                   ),
-                )
-                .map((m) => m.id),
+              )
+              .map((m) => m.id);
+            const changes = [...(upstream === true ? ["app"] : []), ...mods];
+            return {
+              ...target,
+              commit: state.commit,
+              upstream,
+              ...(upstream === true && { current: app.base, latest }),
+              mods,
+              ...(changes.length && {
+                next:
+                  "Updates available for " +
+                  app.id +
+                  " (" +
+                  changes.join(", ") +
+                  "). " +
+                  (mods.length
+                    ? "Review with npx an-mod info " + mods[0] + ". "
+                    : "") +
+                  "Ask your agent to review the changes in " +
+                  app.root +
+                  " before updating.",
+              }),
             };
           }),
         );
-      } catch (e) {
-        reports.push({ target: name, skipped: String(e) });
+      } catch (error) {
+        reports.push({ ...target, skipped: String(error) });
       }
     }
-    const last = { checked: new Date().toISOString(), reports };
+    const last = { checked: new Date().toISOString(), reports, warnings };
     const info = status();
     if (info.enabled)
       save(config(), {

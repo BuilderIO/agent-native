@@ -26,6 +26,8 @@ npx an-mod find "paste table" --repo excalidraw --json
 
 ## 应用与发现 {#apps}
 
+用 `list --apps` 查找 CLI 和 Desktop 已安装的应用。如果 ID 重复，请用 `--dir` 选择 CLI 文件夹，或指定 `desktop:excalidraw`。在 macOS 上，`open` 可以在 Desktop 默认配置中启动应用。请在 Desktop 中管理其模组。对于匹配的商店模组，`add` 会返回查看链接。
+
 | 命令                    | 行为                                                                                                                                               |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `install <app>`         | 克隆目录别名或 `owner/repo@ref`。ref 可省略。用 `--no-setup` 跳过自动设置，用 `--dock` 创建 macOS 启动器，用 `--desktop-base` 应用可用的桌面配方。 |
@@ -59,6 +61,8 @@ npx an-mod find "paste table" --repo excalidraw --json
 | `publish [dir] --to owner/repo/path` | 为所选文件夹或当前目录推送一个审查分支。用 `--dry-run` 预览而不推送。       |
 
 ## 更新检查 {#updates}
+
+定时检查仅涵盖最近 30 天内打开过的 CLI 应用。通过 `open` 或 macOS 快捷方式启动时会记录 `lastOpenedAt`。用 `update --check` 检查包括闲置应用在内的所有应用，用 `updates status` 查看变化。检查不会调用 AI 或执行变基。
 
 `update --check` 把已注册应用与目录进行比较。调度器还会传入 `--scheduled` 以跳过未到期的运行。检查会跳过有未提交更改、忙碌或离线的目标，并且从不应用 mod。
 
