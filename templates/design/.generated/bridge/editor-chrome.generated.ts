@@ -4599,6 +4599,12 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
       );
       var cursor = null;
+      var anchored = Array.prototype.some.call(
+        next.children,
+        function(node) {
+          return !!present[node.outerHTML];
+        }
+      );
       Array.prototype.slice.call(next.children).forEach(function(node) {
         var key = node.outerHTML;
         var match = present[key] && present[key].shift();
@@ -4619,7 +4625,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         var inserted = document.importNode(node, true);
         document.head.insertBefore(
           inserted,
-          cursor ? cursor.nextSibling : document.head.firstChild
+          cursor ? cursor.nextSibling : anchored ? document.head.firstChild : null
         );
         cursor = inserted;
       });

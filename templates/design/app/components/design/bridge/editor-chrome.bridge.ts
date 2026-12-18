@@ -1251,6 +1251,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     );
     // Insert after the previous source node so later CSS keeps winning the cascade.
     var cursor: Node | null = null;
+    // With no live node to anchor on, the top of the head would put new CSS
+    // ahead of every older rule; append instead.
+    var anchored = Array.prototype.some.call(
+      next.children,
+      function (node: Element) {
+        return !!present[node.outerHTML];
+      },
+    );
     Array.prototype.slice.call(next.children).forEach(function (node: Element) {
       var key = node.outerHTML;
       var match = present[key] && present[key].shift();
@@ -1272,7 +1280,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var inserted = document.importNode(node, true);
       document.head.insertBefore(
         inserted,
-        cursor ? (cursor as Node).nextSibling : document.head.firstChild,
+        cursor
+          ? (cursor as Node).nextSibling
+          : anchored
+            ? document.head.firstChild
+            : null,
       );
       cursor = inserted;
     });
