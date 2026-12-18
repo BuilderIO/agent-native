@@ -159,9 +159,10 @@ export function skillUsageRecorder(
       await mutateUserSetting(email, SKILL_USES, (value) => {
         const days = recentUsage(value, today);
         const turns = recentSkillTurns(value?.turns, today);
-        if (turns[fingerprint] === undefined) {
-          const bucket = (days[today] ??= {});
+        if (!Object.hasOwn(turns, fingerprint)) {
+          const bucket: Record<string, number> = { ...days[today] };
           bucket[key] = (bucket[key] ?? 0) + 1;
+          days[today] = bucket;
           turns[fingerprint] = today;
         }
         return { ...days, turns };

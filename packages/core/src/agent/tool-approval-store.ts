@@ -469,33 +469,23 @@ export async function resolveAgentToolApprovalTurnId(binding: {
   const hashes = approvalKeys.map((key) =>
     approvalGrantDigest("approval-key", key),
   );
-  const placeholders = hashes.map(() => "?").join(", ");
-  const exactApprovalFilter = binding.approvalId ? "AND id = ?" : "";
-  const approvalIdArgs = binding.approvalId ? [binding.approvalId] : [];
-  const result = await getDbExec().execute({
-    sql: `SELECT turn_id, skill_read_scope FROM agent_tool_approvals
-      WHERE owner_email = ?
-        AND ((org_id IS NULL AND CAST(? AS TEXT) IS NULL) OR org_id = CAST(? AS TEXT))
-        AND ((thread_id IS NULL AND CAST(? AS TEXT) IS NULL) OR thread_id = CAST(? AS TEXT))
-        AND approval_key_hash IN (${placeholders})
+  const exactApprovalFilter = binding.approvalId
+    ? sql`AND id = ${sql.value(binding.approvalId)}`
+    : sql``;
+  const result = await getDbExec().execute(
+    sql`SELECT turn_id, skill_read_scope FROM agent_tool_approvals
+      WHERE owner_email = ${sql.value(binding.ownerEmail)}
+        AND ((org_id IS NULL AND CAST(${sql.value(binding.orgId ?? null)} AS TEXT) IS NULL) OR org_id = CAST(${sql.value(binding.orgId ?? null)} AS TEXT))
+        AND thread_id = ${sql.value(binding.threadId)}
+        AND approval_key_hash IN ${sql.in(hashes)}
         ${exactApprovalFilter}
         AND status = 'pending'
-        AND expires_at > ?
+        AND expires_at > ${sql.value(now)}
         AND turn_id IS NOT NULL`,
-    args: [
-      binding.ownerEmail,
-      binding.orgId ?? null,
-      binding.orgId ?? null,
-      binding.threadId,
-      binding.threadId,
-      ...hashes,
-      ...approvalIdArgs,
-      now,
-    ],
-  });
+  );
 
   const turnIds = new Set(
-    (result.rows ?? [])
+    result.rows
       .map((row: unknown) => {
         const value = (row as { turn_id?: unknown }).turn_id;
         return typeof value === "string" && value.trim() ? value.trim() : null;
@@ -653,5 +643,5 @@ export async function isSkillReadApproved(
       Date.now(),
     ],
   });
-  return (rows ?? []).length > 0;
+  return rows.length > 0;
 }

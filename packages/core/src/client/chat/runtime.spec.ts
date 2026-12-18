@@ -6631,7 +6631,9 @@ describe("createAgentNativeChatRuntime", () => {
       expect(
         events.find((event) => event.type === "approval-request"),
       ).toMatchObject({ offerSkillRead: true, askId: "ask-read" });
-      const resumed = await session.continueTurn!({
+      if (!session.continueTurn)
+        throw new Error("Missing approval continuation");
+      const resumed = await session.continueTurn({
         turnId: first.id,
         approval: {
           id: "ask-read",

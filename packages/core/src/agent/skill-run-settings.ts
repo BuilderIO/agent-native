@@ -150,7 +150,9 @@ export function requestedSkillToolScopes(
 ): Map<string, string> {
   const scopes = new Map<string, string>();
   if (skills.size !== 1) return scopes;
-  const [ref, content] = [...skills][0]!;
+  const entry = skills.entries().next();
+  if (entry.done) return scopes;
+  const [ref, content] = entry.value;
   if (
     ref.type !== "skill" ||
     ref.source !== "resource" ||

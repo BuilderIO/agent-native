@@ -886,9 +886,9 @@ describe("skill read approvals", () => {
     const result = await pglite.query<{ id: string }>(
       "SELECT id FROM agent_tool_approvals WHERE tool_name = 'check-page'",
     );
-    expect((await invoke("one", true, result.rows[0]!.id)).status).toBe(
-      "completed",
-    );
+    const approval = result.rows[0];
+    if (!approval) throw new Error("Expected a pending read approval");
+    expect((await invoke("one", true, approval.id)).status).toBe("completed");
     expect((await invoke("two", true)).status).toBe("completed");
     expect((await invoke("three", false)).status).toBe("approval_required");
     expect(run).toHaveBeenCalledTimes(2);

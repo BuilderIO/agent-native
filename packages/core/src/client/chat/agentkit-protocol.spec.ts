@@ -5821,7 +5821,8 @@ describe("createAgentKitProtocolAdapter", () => {
     ).toMatchObject({
       request: { id: "read-ask", metadata: { offerSkillRead: true } },
     });
-    const next = await transport.resumeRun!({
+    if (!transport.resumeRun) throw new Error("Missing approval resume");
+    const next = await transport.resumeRun({
       threadId,
       runId,
       resume: [
@@ -5835,7 +5836,8 @@ describe("createAgentKitProtocolAdapter", () => {
         }),
       ],
     });
-    await drain(transport.subscribeToRun({ threadId, runId: next!.runId }));
+    if (!next) throw new Error("Approval did not resume the run");
+    await drain(transport.subscribeToRun({ threadId, runId: next.runId }));
     expect(continueTurn).toHaveBeenCalledWith(
       expect.objectContaining({
         approval: expect.objectContaining({

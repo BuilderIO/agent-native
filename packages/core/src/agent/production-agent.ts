@@ -16455,7 +16455,7 @@ export function createProductionAgentHandler(
           ),
         ]
       : requestedApprovedToolCalls;
-    let resumingImportedSkill = false;
+    const resumedApproval = { importedSkill: false };
     const resolvedApprovalTurnId =
       ownerEmail && threadId && approvedToolCallsForExecution?.length
         ? await resolveAgentToolApprovalTurnId({
@@ -16465,7 +16465,7 @@ export function createProductionAgentHandler(
             requestedTurnId: requestTurnId,
             approvalKeys: approvedToolCallsForExecution,
             onImportedSkillRun: () => {
-              resumingImportedSkill = true;
+              resumedApproval.importedSkill = true;
             },
             ...(requestedApprovedToolCallAskIds
               ? { approvalId: requestedApprovedToolCallAskIds[0] }
@@ -18095,7 +18095,7 @@ export function createProductionAgentHandler(
         : systemPrompt;
 
     const importedSkillRun =
-      resumingImportedSkill ||
+      resumedApproval.importedSkill ||
       requestReferences.some(
         (ref) => ref.type === "skill" && ref.source === "resource",
       );
