@@ -14,6 +14,7 @@ import {
   setJustThisOne,
   type PendingChange,
 } from "@shared/pending-changes";
+import { sourceContentHash } from "@shared/source-workspace";
 import { useCallback, useMemo, useRef } from "react";
 
 import type { DesignFile } from "./types";
@@ -103,11 +104,17 @@ export function usePendingChanges({
     { enabled: active },
   );
   const baselines = data?.baselines;
-  const { data: builds } = useActionQuery<{
+  const { data: listed } = useActionQuery<{
+    changes: PendingChange[];
     statusByKey: Record<string, BuildRow["status"]>;
-    running: boolean;
-  }>("read-build-batch", { designId: designId ?? "" }, { enabled: active });
-  const statusByKey = builds?.statusByKey;
+    savedHashByFrame: Record<string, string>;
+  }>("list-frame-changes", { designId: designId ?? "" }, { enabled: active });
+  const statusByKey = listed?.statusByKey;
+  const { data: builds } = useActionQuery<{ running: boolean }>(
+    "read-build-batch",
+    { designId: designId ?? "" },
+    { enabled: active },
+  );
   const running = builds?.running ?? false;
 
   const diffCache = useRef(
@@ -117,18 +124,32 @@ export function usePendingChanges({
     >(),
   );
   const diffed = useMemo(() => {
-    if (!baselines) return [];
+    if (!baselines || !listed) return [];
+    const authorByNode = new Map(
+      listed.changes.map((c) => [`${c.frameId}|${c.nodeId}`, c.author]),
+    );
     return Object.entries(baselines).flatMap(([frameId, baseline]) => {
       const html = getScreenContent(frameId);
+      // The server diff is authoritative; only unsaved local edits are diffed here.
+      if (listed.savedHashByFrame[frameId] === sourceContentHash(html)) {
+        return listed.changes.filter((c) => c.frameId === frameId);
+      }
       const cached = diffCache.current.get(frameId);
       if (cached?.html === html && cached.baseline === baseline) {
         return cached.changes;
       }
-      const next = diffFrameAgainstCapture({ id: frameId, html }, baseline);
+      const next = diffFrameAgainstCapture({ id: frameId, html }, baseline).map(
+        (c) => ({
+          ...c,
+          author: authorByNode.get(`${frameId}|${c.nodeId}`) ?? {
+            kind: "user" as const,
+          },
+        }),
+      );
       diffCache.current.set(frameId, { html, baseline, changes: next });
       return next;
     });
-  }, [baselines, files, activeContent, getScreenContent]);
+  }, [baselines, listed, files, activeContent, getScreenContent]);
   const changes = useMemo(
     () =>
       diffed.filter((change) => {

@@ -11,6 +11,7 @@ import {
   type EditIntent,
 } from "./code-layer.js";
 import { normalizePath, samePath } from "./file-paths.js";
+import { styleDeclarations as styleRules } from "./frame-element-edits.js";
 import { itemAt } from "./item-at.js";
 
 export interface PendingChange {
@@ -24,7 +25,14 @@ export interface PendingChange {
   placedAfter?: SourceAnchor;
   lookalikes?: number;
   fromData?: boolean;
+  author?: ChangeAuthor;
+  rule?: true;
 }
+
+export type ChangeAuthor = { kind: "user" } | { kind: "agent"; runId: string };
+
+// Style-rule changes have no element to anchor to, so they are listed but never built.
+export const RULE_ANCHOR: SourceAnchor = { file: "", line: 0, column: 0 };
 
 export const MAX_CHANGES_PER_BUILD = 200;
 
@@ -109,7 +117,10 @@ export function diffFrameAgainstCapture(
     before: string,
     after: string,
     scope: PendingChange["scope"] = "all-copies",
-    extra?: Pick<PendingChange, "placedAfter" | "lookalikes" | "fromData">,
+    extra?: Pick<
+      PendingChange,
+      "placedAfter" | "lookalikes" | "fromData" | "rule"
+    >,
   ) =>
     changes.push({
       frameId: frame.id,
@@ -151,6 +162,13 @@ export function diffFrameAgainstCapture(
     const variantAfter = attribute(current, VARIANT_ATTRIBUTE) ?? "";
     if (variantBefore !== variantAfter) {
       emit(id, anchor, "variant", variantBefore, variantAfter, scope);
+    }
+    const classBefore = (attribute(base, "class") ?? "").trim();
+    const classAfter = (attribute(current, "class") ?? "").trim();
+    if (
+      classBefore.split(/\s+/).join(" ") !== classAfter.split(/\s+/).join(" ")
+    ) {
+      emit(id, anchor, "class", classBefore, classAfter, scope);
     }
     const was = styleDeclarations(base);
     const now = styleDeclarations(current);
@@ -223,7 +241,26 @@ export function diffFrameAgainstCapture(
     }
   };
 
-  walk(parseFragment(capture.html), parseFragment(frame.html), undefined);
+  const baseTree = parseFragment(capture.html);
+  const currentTree = parseFragment(frame.html);
+  walk(baseTree, currentTree, undefined);
+  const was = styleRules(baseTree);
+  const now = styleRules(currentTree);
+  for (const key of new Set([...was.keys(), ...now.keys()])) {
+    if (was.get(key) === now.get(key)) continue;
+    const property = key.replace(/#\d+$/, "").split("|").pop() ?? key;
+    emit(
+      key,
+      RULE_ANCHOR,
+      property,
+      was.get(key) ?? "",
+      now.get(key) ?? "",
+      "all-copies",
+      {
+        rule: true,
+      },
+    );
+  }
   return changes;
 }
 
@@ -296,9 +333,10 @@ export function setElementVariant(
 
 export function dismissPendingChange(
   html: string,
-  change: Pick<PendingChange, "nodeId" | "property" | "before">,
+  change: Pick<PendingChange, "nodeId" | "property" | "before" | "rule">,
   capture: { html: string },
 ): string | null {
+  if (change.rule) return null;
   if (change.property === "remove") {
     return reinsertRemoved(html, change, capture.html);
   }
@@ -316,19 +354,27 @@ export function dismissPendingChange(
               value: change.before,
               ...(change.before ? {} : { operation: "remove" as const }),
             }
-          : change.before
+          : change.property === "class"
             ? {
-                kind: "style",
+                kind: "attribute",
                 target,
-                property: change.property,
+                name: "class",
                 value: change.before,
+                ...(change.before ? {} : { operation: "remove" as const }),
               }
-            : {
-                kind: "style",
-                operation: "remove",
-                target,
-                property: change.property,
-              };
+            : change.before
+              ? {
+                  kind: "style",
+                  target,
+                  property: change.property,
+                  value: change.before,
+                }
+              : {
+                  kind: "style",
+                  operation: "remove",
+                  target,
+                  property: change.property,
+                };
   const edit = applyVisualEdit(html, intent);
   return edit.result.status === "applied" ? edit.content : null;
 }
@@ -405,6 +451,11 @@ export function changeLanded(
   if (change.property === "text") {
     return targets.every((el) => ownText(el) === change.after);
   }
+  if (change.property === "class") {
+    return targets.every(
+      (el) => (attribute(el, "class") ?? "").trim() === change.after.trim(),
+    );
+  }
   const wanted = change.after.toLowerCase().replace(/\s+/g, " ").trim();
   return targets.every(
     (el) =>
@@ -472,19 +523,27 @@ export function reapplyChange(
         ? { kind: "deleteNode", target }
         : change.property === "text"
           ? { kind: "textContent", target, value: change.after }
-          : change.after
+          : change.property === "class"
             ? {
-                kind: "style",
+                kind: "attribute",
                 target,
-                property: change.property,
+                name: "class",
                 value: change.after,
+                ...(change.after ? {} : { operation: "remove" as const }),
               }
-            : {
-                kind: "style",
-                operation: "remove",
-                target,
-                property: change.property,
-              };
+            : change.after
+              ? {
+                  kind: "style",
+                  target,
+                  property: change.property,
+                  value: change.after,
+                }
+              : {
+                  kind: "style",
+                  operation: "remove",
+                  target,
+                  property: change.property,
+                };
     const edit = applyVisualEdit(content, intent);
     if (edit.result.status === "applied") {
       content = edit.content;

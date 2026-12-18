@@ -28,7 +28,9 @@ function elementSignatures(root: Tree.DocumentFragment): Map<string, string> {
 
 // Nested at-rules are flattened to their inner rules, so a media-scoped rule
 // shares a target with the same selector outside it.
-function styleDeclarations(root: Tree.DocumentFragment): Map<string, string> {
+export function styleDeclarations(
+  root: Tree.DocumentFragment,
+): Map<string, string> {
   const out = new Map<string, string>();
   const walk = (parent: Tree.ParentNode) => {
     for (const node of parent.childNodes) {
