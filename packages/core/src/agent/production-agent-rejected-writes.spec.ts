@@ -146,8 +146,8 @@ async function runCalls(
       ...(resumed?.history ?? []),
     ],
     actions,
-    // A call that times out never runs, so a tight limit turns a slow CI
-    // runner into a missing write. Stay under vitest's 5 s test timeout.
+    // A call on a slow CI runner has taken over a second, and a timed-out
+    // call fails these tests with a confusing missing-write assertion.
     toolLimits: { timeoutMs: 4000 },
     ...(approveCalls
       ? {
