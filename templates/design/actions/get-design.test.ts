@@ -80,6 +80,10 @@ vi.mock("@agent-native/core/sharing", async (importOriginal) => ({
   resolveAccess: mocks.resolveAccess,
 }));
 
+vi.mock("../server/lib/first-prompt-intake.js", () => ({
+  isDesignFirstPromptNoQuestionsEnabled: () => false,
+}));
+
 vi.mock("@agent-native/core/server", () => ({
   currentRequestUserIsOrgAdmin: (...args: unknown[]) =>
     mocks.currentRequestUserIsOrgAdmin(...args),
@@ -232,6 +236,57 @@ describe("get-design", () => {
     expect(result.data).not.toContain("example-private-bridge-token");
   });
 
+  it("never returns the container preview URL to the model", async () => {
+    const preview = "https://abc123.builder.my";
+    mocks.resolveAccess.mockResolvedValueOnce({
+      role: "editor",
+      resource: {
+        ...mocks.state.reviewResource,
+        data: JSON.stringify({
+          fusionApp: { previewUrl: preview, status: "ready" },
+          screenMetadata: {
+            file_123: {
+              sourceType: "fusion",
+              url: `${preview}/`,
+              previewUrl: `${preview}/`,
+            },
+          },
+        }),
+      },
+    });
+    mocks.selectChain.orderBy.mockResolvedValueOnce([
+      {
+        id: "file_123",
+        filename: "home.html",
+        fileType: "html",
+        content: `${preview}/`,
+      },
+    ]);
+
+    const result = await action.run({ id: "design_123" });
+
+    expect(JSON.stringify(result)).not.toContain(preview);
+  });
+
+  it("keeps the container preview URL for the editor", async () => {
+    const preview = "https://abc123.builder.my";
+    mocks.resolveAccess.mockResolvedValueOnce({
+      role: "editor",
+      resource: {
+        ...mocks.state.reviewResource,
+        data: JSON.stringify({ fusionApp: { previewUrl: preview } }),
+      },
+    });
+
+    const result = await action.run({ id: "design_123" }, {
+      userEmail: "editor@example.com",
+      orgId: "org-a",
+      caller: "frontend",
+    } as never);
+
+    expect(JSON.stringify(result)).toContain(preview);
+  });
+
   it.each([
     { userEmail: undefined, sourceRole: "viewer", canPersistSource: false },
     {
@@ -312,7 +367,11 @@ describe("get-design", () => {
       });
 
       expect(mocks.resolveAccess).toHaveBeenCalledWith("design", "design_123");
-      expect(result).toMatchObject({ id: "design_123", accessRole: role });
+      expect(result).toMatchObject({
+        id: "design_123",
+        accessRole: role,
+        skipIntakeQuestions: false,
+      });
     },
   );
 

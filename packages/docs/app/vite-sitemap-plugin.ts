@@ -3,7 +3,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import type { Plugin } from "vite";
+import { loadEnv, type Plugin } from "vite";
 
 import {
   buildSitemapXml as buildAgentWebSitemapXml,
@@ -43,6 +43,7 @@ import {
   type DocsLocale,
 } from "./components/docs-locale";
 import { isRedirectedDocsPath } from "./components/docs-slug-redirects";
+import { buildStorePages } from "./components/store-site/store-pages";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
 
@@ -192,17 +193,27 @@ export function buildPrerenderPaths(): string[] {
         !draftSlugs.has(page.docSlug) &&
         page.docSlug !== "getting-started" &&
         !isRedirectedDocsPath(page.path) &&
-        !isDynamicCommunityPath(page.path),
+        !isRequestRenderedAppPath(page.path) &&
+        // Translated pages are ~90% of the prerender; deploys still build them.
+        !(
+          process.env.AGENT_NATIVE_DOCS_PRERENDER_DEFAULT_LOCALE_ONLY ===
+            "true" &&
+          normalizeLocaleCode(page.path.split("/").filter(Boolean)[0])
+        ),
     )
     .map((page) => page.path);
 }
 
-export function isDynamicCommunityPath(pagePath: string): boolean {
+export function isRequestRenderedAppPath(pagePath: string): boolean {
   const segments = pagePath.split("/").filter(Boolean);
   const pathWithoutLocale = normalizeLocaleCode(segments[0])
     ? `/${segments.slice(1).join("/")}`
-    : pagePath;
-  return pathWithoutLocale.startsWith("/apps/community/");
+    : `/${segments.join("/")}`;
+  // Store links encode the selected tab, category, or mod in the query.
+  return (
+    pathWithoutLocale === "/apps" ||
+    pathWithoutLocale.startsWith("/apps/community/")
+  );
 }
 
 export function buildAgentWebPages(rootDir: string): AgentWebPage[] {
@@ -311,6 +322,11 @@ export function buildSiteContentPages(content: SiteContent): AgentWebPage[] {
 type DocsSitePage = AgentWebPage & { docSlug?: string; draft?: boolean };
 
 function buildDocsSitePages(rootDir: string): DocsSitePage[] {
+  const { VITE_STORE_SITE } = loadEnv(
+    process.env.NODE_ENV ?? "production",
+    rootDir,
+    "VITE_STORE_SITE",
+  );
   const gitLastmod = createLastmodLookup(rootDir);
   const docsDir = path.resolve(rootDir, "../core/docs/content");
   const legalPolicyPath = (filename: string) =>
@@ -496,11 +512,12 @@ function buildDocsSitePages(rootDir: string): DocsSitePage[] {
     {
       path: "/",
       title: "Agent-Native",
-      description:
-        "Framework for building agentic apps where AI agents and UI share the same database and state.",
+      description: enUS.store.tagline,
       markdown: `# Agent-Native
 
-Agent-Native is an open source framework for building apps where AI agents and UI share the same database, actions, and application state.
+${enUS.store.title} ${enUS.store.tagline}
+
+[Browse apps](/apps/) · [Browse mods](/apps/?tab=mods) · [Framework](/framework/)
 `,
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/_index.tsx")),
     },
@@ -589,10 +606,11 @@ Agent-Native is an open source framework for building apps where AI agents and U
     {
       path: sitePathForLocale("/apps"),
       title: "Agent-Native Apps",
-      description: "Cloneable SaaS apps built with Agent-Native.",
-      markdown:
-        "# Agent-Native Apps\n\nCloneable SaaS apps built with Agent-Native.\n",
-      lastmod: gitLastmod(path.resolve(rootDir, "app/routes/templates.tsx")),
+      description: enUS.store.tagline,
+      markdown: `# Agent-Native Apps\n\n${enUS.store.tagline}\n`,
+      lastmod: gitLastmod(
+        path.resolve(rootDir, "app/components/store-site/store-content.ts"),
+      ),
     },
     {
       path: sitePathForLocale("/pricing"),
@@ -615,6 +633,7 @@ Agent-Native is an open source framework for building apps where AI agents and U
     ...buildSiteContentPages(loadSiteContentFromDisk(rootDir)),
     ...docsPages,
     ...localizedDocsPages,
+    ...buildStorePages(VITE_STORE_SITE),
     ...templatePages,
     ...communityPages,
   ]);

@@ -1,16 +1,36 @@
+import type {
+  ClientLoaderFunctionArgs,
+  LoaderFunctionArgs,
+} from "react-router";
+
 import { StoreApps } from "../components/store-site/store-apps";
-import { STORE_META } from "../components/store-site/store-meta";
-import { STORE_SITE_ENABLED } from "../components/store-site/store-site-flag";
+import { storeAppsMeta } from "../components/store-site/store-meta";
+import {
+  STORE_SITE_ENABLED,
+  isPreview,
+  storeRequestEnabled,
+  useStoreSite,
+} from "../components/store-site/store-site-flag";
 import TemplatesPage, {
-  loader,
+  loader as loadTemplates,
   meta as templatesMeta,
 } from "./templates._index";
 
-export { loader };
+export function loader({ request }: LoaderFunctionArgs) {
+  return storeRequestEnabled(request) ? null : loadTemplates();
+}
+export function clientLoader({
+  request,
+  serverLoader,
+}: ClientLoaderFunctionArgs) {
+  return storeRequestEnabled(request) ? null : serverLoader<typeof loader>();
+}
 
-export const meta = () =>
-  STORE_SITE_ENABLED ? STORE_META.apps : templatesMeta();
+export const meta: import("react-router").MetaFunction = ({ location }) =>
+  STORE_SITE_ENABLED || isPreview(location.search)
+    ? storeAppsMeta(location.search)
+    : templatesMeta();
 
 export default function AppsIndex() {
-  return STORE_SITE_ENABLED ? <StoreApps /> : <TemplatesPage />;
+  return useStoreSite() ? <StoreApps /> : <TemplatesPage />;
 }

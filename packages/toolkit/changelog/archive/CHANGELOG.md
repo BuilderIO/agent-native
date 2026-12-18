@@ -1,3 +1,33 @@
+## 0.19.4
+
+### Patch Changes
+
+- e29fee8: Add a shared hook for browser-persisted sidebar collapse preferences.
+- cef8c06: Route Clips' shadcn UI primitives through the shared Toolkit while preserving its intentional line-tab variant.
+- Release all public npm packages with a patch version bump.
+- 73c36ce: Preserve non-overlapping local edits when a newer authoritative rich-document revision arrives, and report overlapping changes without replacing the local draft.
+
+## 0.19.3
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 760d108: Add an opt-in DataGrid edge affordance that reveals horizontally scrollable content without replacing the native scroll surface.
+
+## 0.19.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 0566ce9: Expose resolved composer model selections so hosts can preserve them during attachment and recovery flows.
+
+## 0.19.1
+
+### Patch Changes
+
+- e74593d: Keep the auth marketing learn-more action in a dedicated top-right layout row.
+- Release all public npm packages with a patch version bump.
+
 ## 0.19.0
 
 ### Minor Changes

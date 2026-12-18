@@ -810,6 +810,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "AIプロバイダーがこのリクエストを一時的に拒否しました。通常は1分以内に解消するので、再試行してください。",
   "errorMessages.startNewChat": "新しいチャットを開始",
+  "errorMessages.outOfCreditsUntil":
+    "{{time}}までクレジットがありません。エージェントへのメッセージにはクレジットが必要です。",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "ワークスペースのクレジットは{{time}}までありません。エージェントが返信するにはクレジットが必要です。",
   "errorMessages.addCreditsInBuilder": "Builderでクレジットを追加",
   "feedback.inaccurate": "不正確",
   "feedback.keyboardHint": "{{shortcut}} Enter で送信",
@@ -3100,6 +3104,8 @@ const messages: ToolkitAgentChatTranslation = {
     "ZIP または .skill ファイルは 1 つずつ追加してください。",
   "settingsResources.skills.import.readFailed":
     "{{name}} を読み込めませんでした。",
+  "settingsResources.skills.import.timedOut":
+    "読み込みに時間がかかりすぎました。もう一度試すか、スキル 1 つ分のフォルダーへのリンクを貼り付けてください。",
   "settingsResources.skills.import.tooManyFiles":
     "ファイルが {{files}} 個あり、上限の 300 個を超えています。",
   "settingsResources.skills.import.tooLarge":
@@ -4012,6 +4018,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.chartPointLimitNewest":
     "{{total}} 件中、最新の {{shown}} 件のポイントを表示しています",
   "sqlDashboard.waterfallTotal": "合計",
+  "sqlDashboard.subtotalLabel": "合計",
   "sqlDashboard.waterfallSubtotal": "小計",
   "sqlDashboard.waterfallIncrease": "増加",
   "sqlDashboard.waterfallDecrease": "減少",
@@ -4028,6 +4035,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "描画されなかった行（ソース列とターゲット列がない）: {{formattedCount}}",
   "sqlDashboard.collapseDescription": "説明を折りたたむ",
+  "sqlDashboard.columnConditionalFormat": "値で色分け",
+  "sqlDashboard.columnConditionalFormatOff": "オフ",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "高いほど良い",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "低いほど良い",
+  "sqlDashboard.columnConditionalFormatRules": "カスタムルール",
   "sqlDashboard.columnFormat": "形式",
   "sqlDashboard.columnFormatCurrency": "通貨",
   "sqlDashboard.columnFormatDate": "日付",
@@ -4042,6 +4054,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": '"{{name}}" を表示',
   "sqlDashboard.columnShowHidden": "非表示の列を表示",
   "sqlDashboard.drilldownChartPoints": "グラフのデータポイント",
+  "sqlDashboard.metricShowRows": "この数値のデータを表示",
   "sqlDashboard.drilldownNextPage": "グラフのデータポイントの次のページ",
   "sqlDashboard.drilldownPageRange":
     "全{{total}}件中{{start}}～{{end}}件を表示",

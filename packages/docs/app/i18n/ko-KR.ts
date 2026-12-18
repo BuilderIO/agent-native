@@ -1,14 +1,55 @@
 import type { PluralLocaleMessages } from "./en-US";
 
 const koKR = {
+  guides: {
+    mods: "모드",
+    appTitle: "첫 데스크톱 앱 사용하기",
+    appIntro:
+      "Apple Silicon Mac에서 FigCraft를 사용해 보세요. AI 제공업체에 연결하지 않고도 그림을 그리고 저장할 수 있습니다.",
+    install: "Agent-Native 설치",
+    installBody:
+      "다운로드한 DMG를 열고 Agent-Native를 응용 프로그램 폴더로 드래그한 다음 실행하세요. 설정을 건너뛰려면 Set up later와 Start without an agent를 차례로 선택하세요.",
+    open: "FigCraft 열기",
+    openBody:
+      "App Store에서 FigCraft를 찾아 Get을 선택하세요. My Apps에서 열고 새 파일에 사각형을 그리세요.",
+    save: "저장 후 다시 열기",
+    saveBody:
+      "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
+  },
   store: {
-    title: "한 사람 한 사람에게 맞춰지는 앱",
-    tagline: "에이전트와 함께 앱을 다운로드하고 수정하세요.",
-    start: "이미 써 보고 싶었던 오픈 소스 앱으로 시작하세요.",
+    storeName: "스토어",
+    discover: "둘러보기",
+    appsAndMods: "앱과 모드",
+    openInApp: "앱에서 열기",
+    openInAgentNative: "Agent-Native에서 열기",
+    seeAllMods: "모든 모드 보기",
+    seeAll: "모두 보기",
+    featured: "추천 앱",
+    creative: "창작 도구",
+    communication: "커뮤니케이션",
+    data: "데이터 및 다이어그램",
+    media: "오디오 및 동영상",
+    popularMods: "인기 모드",
+    searchMods: "모드 검색",
+    viewMod: "모드 보기",
+    sort: "정렬 기준",
+    category: "카테고리",
+    stars: "GitHub 스타",
+    name: "이름",
+    productivity: "생산성",
+    documents: "문서와 메모",
+    utilities: "브라우저 및 유틸리티",
+    develop: "개발 도구",
+    modsShelf: "무료 모드",
+    title: "나에게 맞춰지는 앱.",
+    tagline:
+      "무료 오픈 소스 앱으로 시작하세요. 커뮤니티 모드를 설치하거나 에이전트에게 원하는 변경을 요청하세요.",
+    demo: "FigCraft에 모드 두 개를 설치하고 Claude에게 텍스트만 편집하는 도구를 요청합니다.",
+    steps: "마음껏 맞춤 설정할 수 있는 무료 앱으로 가득한 스토어.",
+    start:
+      "메일을 정리하고 주간 계획을 세우거나 코드를 작성하고 디자인을 스케치하세요.",
     browseAll: "모든 앱 보기",
-    photoTitle: "PhotoCraft 편집 과정 보기",
-    photoEdit:
-      "PhotoCraft에 내장된 색조·채도 조정 레이어로 파란색을 청록색으로 바꿔 보세요. 레이어를 켜고 끄며 비교할 수 있습니다.",
+    mods: "무료 모드",
     create: "나만의 앱을 만드세요.",
     framework:
       "Agent-Native 프레임워크로 사람과 에이전트가 같은 도구와 데이터를 사용해 함께 앱을 맞춤 설정합니다.",
@@ -16,8 +57,7 @@ const koKR = {
     download: "macOS용 다운로드",
     browse: "앱 둘러보기",
     apps: "앱",
-    intro:
-      "오픈 소스 앱 {{total}}개를 만나보세요. 데스크톱 지원은 앱마다 다릅니다.",
+    intro: "무료 오픈 소스 앱을 둘러보세요.",
     search: "앱 검색",
     results: "검색 결과",
     more: "다른 앱",
@@ -28,6 +68,7 @@ const koKR = {
     all: "모든 앱",
     get: "Agent-Native 다운로드",
     source: "소스 보기",
+    concept: "콘셉트 미리보기",
     explore: "더 둘러보기",
     open: "{{app}} 열기",
     desktop: "데스크톱 미리보기",
@@ -35,7 +76,34 @@ const koKR = {
     project: "원본 프로젝트",
     pause: "{{app}} 데모 일시 정지",
     play: "{{app}} 데모 재생",
+    view: "앱 보기",
+    promptTitle: "원하는 변경 사항을 말하고 결과를 확인하세요.",
+    promptBody:
+      "원하는 내용을 편하게 설명하고 에이전트가 앱을 바꾸는 모습을 지켜보세요.",
+    selectionTitle: "앱을 연결하는 하나의 에이전트.",
+    selectionBody:
+      "FigCraft 댓글에서 @Claude를 태그하면 포스터를 수정해 바로 슬라이드에 추가할 수 있어요.",
+    installTitle: "모드를 골라 한 번에 설치하세요.",
+    installBody:
+      "T3 Code에 간편한 사이드바와 답변이 필요한 채팅을 모아 보는 받은편지함을 함께 추가하세요.",
+    sidebarMod: "채팅을 고정하고 답장을 한눈에 확인하세요.",
+    pickerMod: "에이전트에게 바꿀 페이지 요소를 알려 주세요.",
+    cornersMod: "버튼과 입력란의 모서리를 각지게 만드세요.",
+    scrollMod: "스크롤 막대를 더 쉽게 잡으세요.",
     summaries: {
+      appflowy: "노트와 데이터베이스로 프로젝트를 계획하세요.",
+      dbeaver: "데이터베이스를 쿼리하고 테이블을 확인하세요.",
+      posthog: "PostHog 프로젝트의 대시보드를 살펴보세요.",
+      plannotator: "계획에 주석을 달고 변경 사항을 검토하세요.",
+      hyperframes: "HTML로 만든 모션 그래픽을 미리 보세요.",
+      clips: "화면을 녹화해 사용법을 공유하세요.",
+      design: "무한 캔버스에서 앱을 만드세요.",
+      mail: "기존 Gmail 받은편지함에서 메일을 읽고 답장하세요.",
+      calendar: "사용 중인 Google Calendar와 동기화하세요.",
+      "super-productivity": "작업을 계획하고 소요 시간을 기록하세요.",
+      readest: "전자책을 읽고 구절을 강조하거나 메모하세요.",
+      marimo: "반응형 Python 노트북에서 데이터를 살펴보세요.",
+      drawdb: "데이터베이스 테이블을 설계하고 SQL을 생성하세요.",
       figcraft: "인터페이스와 인터랙티브 프로토타입 설계.",
       photocraft: "사진과 마스크, PSD 레이어 편집.",
       vectorcraft: "벡터 그리기와 경로 조정.",
@@ -55,11 +123,11 @@ const koKR = {
       notecraft: "OneNote 가져오기. 탭을 닫으면 변경 사항이 사라집니다.",
       mailcraft: "오프라인에서 예제 메일과 일정 및 연락처 탐색.",
       artcraft: "AI로 이미지와 동영상 생성.",
-      "craft-launcher": "ArtCraft 카탈로그 사본을 오프라인으로 탐색.",
       anicraft: "2D 벡터 애니메이션 제작.",
       fontcraft: "글꼴 비교 및 관리.",
       loopcraft: "비트 제작과 편곡.",
       stencilcraft: "절단용 도안 제작.",
+      opencode: "원하는 AI 모델로 코드를 작성하고 편집하세요.",
       t3: "코딩 에이전트와 프로젝트 관리.",
       excalidraw: "공유 화이트보드에 그리기.",
       mermaid: "텍스트로 순서도와 시퀀스 다이어그램 만들기.",
@@ -69,6 +137,31 @@ const koKR = {
       svgedit: "아이콘 그리기와 SVG 편집.",
       jspaint: "클래식 픽셀 브러시로 그리기.",
       graphviz: "DOT 그래프 렌더링 및 내보내기.",
+      memos: "비공개 노트에 빠르게 메모하세요.",
+      "open-webui": "연결한 AI 모델과 비공개 워크스페이스에서 대화하세요.",
+      zen: "세로 탭과 분할 보기가 있는 워크스페이스에서 탐색하세요.",
+      syncthing: "폴더를 다른 기기와 비공개로 동기화하세요.",
+      openslide: "React로 인터랙티브 덱을 만들고 같은 프로젝트에서 발표하세요.",
+      brave: "트래커를 차단하고 읽고 있는 페이지에 대해 Leo에게 물어보세요.",
+      univer: "스프레드시트를 만들고 선택한 셀에 대해 에이전트에게 물어보세요.",
+      mailspring: "키보드 중심 받은편지함에서 여러 계정의 메일을 읽으세요.",
+      "code-server":
+        "Open VSX 확장 프로그램과 비공개 프로필로 로컬 프로젝트를 편집하세요.",
+      zed: "격리된 프로필의 네이티브 GPU 가속 편집기에서 코드를 편집하세요.",
+      ghostty: "분할과 탭을 지원하는 빠른 네이티브 터미널을 실행하세요.",
+      openclaw:
+        "Control UI가 있는 비공개 로컬 에이전트 워크스페이스를 실행하세요.",
+      markmap: "Markdown 개요를 인터랙티브 마인드맵으로 바꾸세요.",
+      worldmonitor:
+        "공개 뉴스 대시보드를 둘러보세요. 설정은 닫으면 초기화됩니다.",
+      openpencil:
+        "Figma 파일을 편집 가능한 레이아웃으로 바꾸고 React 코드를 내보내세요.",
+      sculta:
+        "웹과 인쇄용 3D 부품을 모델링한 뒤 .glb, .stl, .step으로 내보내세요.",
+      comfyui: "노드로 이미지 워크플로를 만드세요.",
+      pixelorama:
+        "픽셀 아트를 그리고 스프라이트를 프레임 단위로 애니메이션하세요.",
+      opencut: "클립을 자르고 타임라인에 영상, 오디오, 제목을 배치하세요.",
     },
   },
   siteContent: {
@@ -193,9 +286,10 @@ const koKR = {
     translationViewOriginal: "영어 원문 보기",
   },
   search: {
-    dialogLabel: "문서 검색",
-    placeholder: "문서 검색...",
-    empty: "입력해서 모든 문서를 검색하세요",
+    dialogLabel: "검색",
+    placeholder: "검색…",
+    empty: "앱, 모드 및 문서 검색",
+    loading: "문서 검색 중…",
     toggleChatSidebar: "채팅 사이드바 전환",
     loadError: "검색을 불러오지 못했습니다. 다시 시도해 주세요.",
     retry: "다시 시도",
@@ -645,7 +739,7 @@ const koKR = {
       body: "에이전트와 UI가 동일한 기능을 공유합니다. 원하는 LLM을 사용해 어디에나 배포하세요.",
     },
     footer: {
-      tagline: "에이전틱 애플리케이션 프레임워크.",
+      tagline: "나에게 맞춰지는 앱.",
       framework: "프레임워크",
       ecosystem: "에코시스템",
       community: "커뮤니티",
@@ -682,18 +776,21 @@ const koKR = {
   },
   templatesPage: {
     launchApps: {
-      mail: { name: "메일", description: "이메일을 읽고 정리하고 답장하세요." },
+      mail: {
+        name: "메일",
+        description: "기존 Gmail 받은편지함에서 메일을 읽고 답장하세요.",
+      },
       calendar: {
         name: "캘린더",
-        description: "한 주를 계획하고 회의 일정을 잡으세요.",
+        description: "사용 중인 Google Calendar와 동기화하세요.",
       },
       content: {
         name: "문서",
-        description: "공유 문서를 작성하고 정리하세요.",
+        description: "Notion 워크스페이스의 페이지를 동기화하세요.",
       },
       "team-chat": {
         name: "팀 채팅",
-        description: "채널과 스레드에서 팀 대화를 이어가세요.",
+        description: "팀의 Slack 워크스페이스를 연결하세요.",
       },
       design: {
         name: "디자인",
@@ -2299,8 +2396,16 @@ const koKR = {
     },
   },
   downloadPage: {
+    getNotified: "알림 받기",
     title: "Agent-Native 다운로드",
-    body: "회의, 디자인, 프레젠테이션, 데이터, 일정 관리, 이메일 등을 위한 에이전틱 앱을 하나의 데스크톱 앱에서 사용해 보세요.",
+    body: "Apple Silicon이 탑재된 Mac에서 사용할 수 있습니다. 아래에서 Windows 또는 Linux 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
+    bodyWithIntel:
+      "Apple Silicon 또는 Intel이 탑재된 Mac에서 사용할 수 있습니다. 아래에서 Windows 또는 Linux 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
+    bodyWithLinux:
+      "Mac과 Linux에서 사용할 수 있습니다. 아래에서 Windows 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
+    installLinux:
+      "다운로드한 .AppImage 파일에 chmod +x로 실행 권한을 준 다음 실행하세요.",
+    joined: "대기자 명단에 등록되었습니다. 출시 시 이메일로 알려드립니다.",
     openDesktop: "Agent-Native 열기",
     downloadInstaller: "설치 프로그램 다운로드",
     downloadStarted: "다운로드가 시작되었습니다",
@@ -2323,8 +2428,15 @@ const koKR = {
     platforms: {
       mac: {
         primary: "Apple Silicon용 다운로드",
+        primaryIntel: "Intel용 다운로드",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      linux: {
+        primary: "Linux (x64)용 다운로드",
+        primaryArm64: "Linux (arm64)용 다운로드",
+        gridPrimary: "x64",
+        gridAlternative: "arm64",
       },
     },
   },

@@ -1,14 +1,54 @@
 import type { PluralLocaleMessages } from "./en-US";
 
 const jaJP = {
+  guides: {
+    mods: "Mod",
+    appTitle: "デスクトップアプリを使ってみる",
+    appIntro:
+      "Apple シリコン搭載の Mac で FigCraft を試しましょう。AI プロバイダーに接続せずに描画と保存ができます。",
+    install: "Agent-Native をインストール",
+    installBody:
+      "ダウンロードした DMG を開き、Agent-Native を「アプリケーション」にドラッグして起動します。設定を省くには Set up later、Start without an agent の順に選びます。",
+    open: "FigCraft を開く",
+    openBody:
+      "App Store で FigCraft を探して Get を選びます。My Apps から開き、新規ファイルに長方形を描きます。",
+    save: "保存して開き直す",
+    saveBody:
+      "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
+  },
   store: {
-    title: "一人ひとりに合わせて変わるアプリ",
-    tagline: "エージェントとアプリをダウンロードしてカスタマイズ。",
-    start: "使ってみたいオープンソースのアプリから始めましょう。",
+    storeName: "ストア",
+    discover: "見つける",
+    appsAndMods: "アプリと Mod",
+    openInApp: "アプリで開く",
+    openInAgentNative: "Agent-Native で開く",
+    seeAllMods: "すべての Mod を見る",
+    seeAll: "すべて表示",
+    featured: "注目のアプリ",
+    creative: "クリエイティブツール",
+    communication: "コミュニケーション",
+    data: "データと図表",
+    media: "音声と動画",
+    popularMods: "人気のMod",
+    searchMods: "Modを検索",
+    viewMod: "Modを見る",
+    sort: "並べ替え",
+    category: "カテゴリ",
+    stars: "GitHubスター数",
+    name: "名前",
+    productivity: "仕事効率化",
+    documents: "ドキュメントとメモ",
+    utilities: "ブラウザとユーティリティ",
+    develop: "開発ツール",
+    modsShelf: "無料のMod",
+    title: "一人ひとりに合わせて変わるアプリ。",
+    tagline:
+      "無料のオープンソースアプリにコミュニティの Mod を入れたり、エージェントに変更を頼んだりできます。",
+    demo: "FigCraft に Mod を2つ入れ、Claude に文字だけを編集するツールを頼みます。",
+    steps: "自由自在にカスタマイズできる無料アプリがそろうストア。",
+    start: "メールの整理から週の計画、コーディング、デザインの下書きまで。",
     browseAll: "すべてのアプリを見る",
-    photoTitle: "PhotoCraft の操作を見てみよう。",
-    photoEdit:
-      "PhotoCraft 標準の色相・彩度調整レイヤーで青を青緑に変えます。レイヤーの表示を切り替えて違いを比べましょう。",
+    mods: "無料のモッド",
     create: "自分だけのアプリを作ろう。",
     framework:
       "Agent-Native フレームワークなら、人とエージェントが同じツールとデータを使って一緒にアプリをカスタマイズできます。",
@@ -16,8 +56,7 @@ const jaJP = {
     download: "macOS版をダウンロード",
     browse: "アプリを見る",
     apps: "アプリ",
-    intro:
-      "{{total}} 件のオープンソースアプリ。デスクトップ対応はアプリによって異なります。",
+    intro: "無料のオープンソースアプリを探しましょう。",
     search: "アプリを検索",
     results: "検索結果",
     more: "その他のアプリ",
@@ -28,6 +67,7 @@ const jaJP = {
     all: "すべてのアプリ",
     get: "Agent-Native をダウンロード",
     source: "ソースを見る",
+    concept: "コンセプト映像",
     explore: "さらに見る",
     open: "{{app}} を開く",
     desktop: "デスクトッププレビュー",
@@ -35,7 +75,34 @@ const jaJP = {
     project: "元のプロジェクト",
     pause: "{{app}} デモを一時停止",
     play: "{{app}} デモを再生",
+    view: "アプリを見る",
+    promptTitle: "変えたいところを伝えて、結果を確認。",
+    promptBody:
+      "自分の言葉で希望を伝えると、エージェントがアプリを変更する様子を確認できます。",
+    selectionTitle: "アプリをつなぐエージェント。",
+    selectionBody:
+      "FigCraft のコメントで @Claude に頼めば、ポスターを修正してそのままスライドに追加できます。",
+    installTitle: "Mod を選んでまとめてインストール。",
+    installBody:
+      "T3 Code にシンプルなサイドバーと返信待ちのチャット用の受信箱を一度に追加できます。",
+    sidebarMod: "チャットを固定し、返信をひと目で確認。",
+    pickerMod: "ページ上で変更したい要素をエージェントに指定。",
+    cornersMod: "ボタンや入力欄の角を四角くします。",
+    scrollMod: "スクロールバーをつかみやすくします。",
     summaries: {
+      appflowy: "ノートとデータベースでプロジェクトを計画。",
+      dbeaver: "データベースを検索してテーブルを確認。",
+      posthog: "PostHogのダッシュボードを表示。",
+      plannotator: "計画に注釈を付けて変更をレビュー。",
+      hyperframes: "HTMLで作ったアニメーションをプレビュー。",
+      clips: "画面を録画して手順を共有。",
+      design: "無限のキャンバスでアプリを作成。",
+      mail: "いつもの Gmail でメールを読んで返信できます。",
+      calendar: "お使いの Google カレンダーと同期できます。",
+      "super-productivity": "タスクを計画し、作業時間を記録。",
+      readest: "電子書籍を読み、ハイライトやメモを追加。",
+      marimo: "リアクティブな Python ノートブックでデータを分析。",
+      drawdb: "データベースのテーブルを設計し、SQL を生成。",
       figcraft: "画面と対話型プロトタイプを設計。",
       photocraft: "写真、マスク、PSDレイヤーを編集。",
       vectorcraft: "ベクターを描いてパスを調整。",
@@ -55,11 +122,11 @@ const jaJP = {
       notecraft: "OneNoteを読み込み。タブを閉じると変更は失われます。",
       mailcraft: "サンプルのメール、予定、連絡先をオフラインで確認。",
       artcraft: "AIで画像と動画を生成。",
-      "craft-launcher": "ArtCraftのカタログをオフラインで閲覧。",
       anicraft: "2Dベクターをアニメーション化。",
       fontcraft: "フォントを比較、整理。",
       loopcraft: "ビートを組み曲をアレンジ。",
       stencilcraft: "カット用の型紙を作成。",
+      opencode: "好みの AI モデルでコードを作成・編集できます。",
       t3: "コーディングエージェントとプロジェクトを管理。",
       excalidraw: "共有ホワイトボードに描画。",
       mermaid: "文章をフローチャートやシーケンス図に変換。",
@@ -69,6 +136,35 @@ const jaJP = {
       svgedit: "アイコンを描いてSVGを編集。",
       jspaint: "昔ながらのドット絵を描画。",
       graphviz: "DOTグラフを描画して出力。",
+      memos: "プライベートなノートにすばやくメモ。",
+      "open-webui":
+        "接続したAIモデルと、プライベートなワークスペースでチャット。",
+      zen: "縦型タブと分割ビューのワークスペースでブラウズ。",
+      syncthing: "フォルダを他のデバイスとプライベートに同期。",
+      openslide:
+        "Reactでインタラクティブなデッキを作り、同じプロジェクトからプレゼン。",
+      brave: "トラッカーをブロックし、読んでいるページについて Leo に質問。",
+      univer:
+        "スプレッドシートを作り、選択したセルについてエージェントに質問。",
+      mailspring: "キーボード中心の受信トレイで複数アカウントのメールを読む。",
+      "code-server":
+        "Open VSX拡張機能とプライベートなプロファイルでローカルプロジェクトを編集。",
+      zed: "独立したプロファイルのネイティブなGPU高速化エディターでコードを編集。",
+      ghostty: "分割とタブに対応した高速なネイティブターミナルを実行。",
+      openclaw:
+        "Control UI付きのプライベートなローカルエージェントワークスペースを実行。",
+      markmap:
+        "Markdownのアウトラインをインタラクティブなマインドマップに変換。",
+      worldmonitor:
+        "公開ニュースダッシュボードを閲覧。設定は閉じるとリセット。",
+      openpencil:
+        "Figmaファイルを編集可能なレイアウトに変換し、Reactコードを書き出し。",
+      sculta:
+        "Webと印刷用の3Dパーツをモデリングし、.glb、.stl、.stepで書き出し。",
+      comfyui: "ノードで画像ワークフローを構築。",
+      pixelorama: "ドット絵を描き、スプライトを1コマずつアニメーション。",
+      opencut:
+        "クリップをトリミングし、動画、音声、タイトルをタイムラインに配置。",
     },
   },
   siteContent: {
@@ -195,9 +291,10 @@ const jaJP = {
     translationViewOriginal: "英語の原文を見る",
   },
   search: {
-    dialogLabel: "ドキュメントを検索",
-    placeholder: "ドキュメントを検索...",
-    empty: "入力してすべてのドキュメントを検索",
+    dialogLabel: "検索",
+    placeholder: "検索…",
+    empty: "アプリ、Mod、ドキュメントを検索",
+    loading: "ドキュメントを検索中…",
     toggleChatSidebar: "チャットサイドバーを切り替え",
     loadError: "検索を読み込めませんでした。もう一度お試しください。",
     retry: "もう一度試す",
@@ -647,7 +744,7 @@ const jaJP = {
       body: "エージェントと UI は同じ機能を共有します。好きな LLM を持ち込み、どこにでもデプロイできます。",
     },
     footer: {
-      tagline: "agentic アプリケーションのための framework。",
+      tagline: "一人ひとりに合わせて変わるアプリ。",
       framework: "フレームワーク",
       ecosystem: "エコシステム",
       community: "コミュニティ",
@@ -686,19 +783,19 @@ const jaJP = {
     launchApps: {
       mail: {
         name: "メール",
-        description: "メールを読み、整理し、返信できます。",
+        description: "いつもの Gmail でメールを読んで返信できます。",
       },
       calendar: {
         name: "カレンダー",
-        description: "週の予定を立て、会議を設定できます。",
+        description: "お使いの Google カレンダーと同期できます。",
       },
       content: {
         name: "ドキュメント",
-        description: "共有ドキュメントを作成して整理できます。",
+        description: "Notion ワークスペースのページを同期できます。",
       },
       "team-chat": {
         name: "チームチャット",
-        description: "チャンネルやスレッドでチームと会話できます。",
+        description: "チームの Slack ワークスペースに接続できます。",
       },
       design: {
         name: "デザイン",
@@ -2322,8 +2419,16 @@ const jaJP = {
     },
   },
   downloadPage: {
+    getNotified: "通知を受け取る",
     title: "Agent-Native をダウンロード",
-    body: "会議、デザイン、プレゼンテーション、データ、スケジューリング、メールなど向けのエージェント型アプリを、1 つのデスクトップアプリでお試しください。",
+    body: "Appleシリコン搭載のMacで利用できます。Windows版またはLinux版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
+    bodyWithIntel:
+      "AppleシリコンまたはIntel搭載のMacで利用できます。Windows版またはLinux版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
+    bodyWithLinux:
+      "MacとLinuxで利用できます。Windows版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
+    installLinux:
+      "ダウンロードした .AppImage ファイルを chmod +x で実行可能にしてから起動してください。",
+    joined: "登録が完了しました。リリース時にメールでお知らせします。",
     openDesktop: "Agent-Native を開く",
     downloadInstaller: "インストーラーをダウンロード",
     downloadStarted: "ダウンロードを開始しました",
@@ -2346,8 +2451,15 @@ const jaJP = {
     platforms: {
       mac: {
         primary: "Apple Silicon 向けをダウンロード",
+        primaryIntel: "Intel 向けをダウンロード",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      linux: {
+        primary: "Linux (x64) 向けをダウンロード",
+        primaryArm64: "Linux (arm64) 向けをダウンロード",
+        gridPrimary: "x64",
+        gridAlternative: "arm64",
       },
     },
   },

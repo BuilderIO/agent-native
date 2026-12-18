@@ -100,12 +100,7 @@ export type DatabaseSettingsPanel =
   | "group";
 
 type PendingSourceCandidate = {
-  sourceType:
-    | "mock-local"
-    | "builder-cms"
-    | "local-table"
-    | "notion-database"
-    | "analytics-panel";
+  sourceType: "mock-local" | "builder-cms" | "local-table" | "notion-database";
   sourceName: string;
   sourceTable: string;
   displayName: string;

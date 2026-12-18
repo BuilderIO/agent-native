@@ -790,6 +790,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "رفض مزوّد الذكاء الاصطناعي هذا الطلب مؤقتًا. عادةً ما يُحل هذا خلال دقيقة — أعد المحاولة.",
   "errorMessages.startNewChat": "بدء محادثة جديدة",
+  "errorMessages.outOfCreditsUntil":
+    "نفدت أرصدتك حتى {{time}}. تحتاج الرسائل إلى الوكيل إلى أرصدة.",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "نفدت أرصدة مساحة عملك حتى {{time}}. يحتاج الوكيل إلى أرصدة للرد.",
   "errorMessages.addCreditsInBuilder": "إضافة أرصدة في Builder",
   "feedback.inaccurate": "غير دقيق",
   "feedback.keyboardHint": "{{shortcut}} Enter للإرسال",
@@ -3246,6 +3250,8 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.import.oneZip":
     "أضف ملف ZIP أو .skill واحدًا في كل مرة.",
   "settingsResources.skills.import.readFailed": "تعذّرت قراءة {{name}}.",
+  "settingsResources.skills.import.timedOut":
+    "استغرقت القراءة وقتًا طويلًا. حاول مرة أخرى، أو استخدم رابط مجلد مهارة واحدة.",
   "settingsResources.skills.import.tooManyFiles":
     "هذه {{files}} ملفات، وهذا يتجاوز حد 300 ملف.",
   "settingsResources.skills.import.tooLarge":
@@ -4220,6 +4226,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.chartPointLimitNewest":
     "عرض أحدث {{shown}} من أصل {{total}} نقطة",
   "sqlDashboard.waterfallTotal": "الإجمالي",
+  "sqlDashboard.subtotalLabel": "الإجمالي",
   "sqlDashboard.waterfallSubtotal": "الإجمالي الفرعي",
   "sqlDashboard.waterfallIncrease": "زيادة",
   "sqlDashboard.waterfallDecrease": "انخفاض",
@@ -4236,6 +4243,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "صفوف لم تُرسم (لا توجد أعمدة للمصدر والهدف): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "طي الوصف",
+  "sqlDashboard.columnConditionalFormat": "التلوين حسب القيمة",
+  "sqlDashboard.columnConditionalFormatOff": "إيقاف",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "الأعلى أفضل",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "الأدنى أفضل",
+  "sqlDashboard.columnConditionalFormatRules": "قواعد مخصصة",
   "sqlDashboard.columnFormat": "التنسيق",
   "sqlDashboard.columnFormatCurrency": "عملة",
   "sqlDashboard.columnFormatDate": "تاريخ",
@@ -4250,6 +4262,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": 'إظهار "{{name}}"',
   "sqlDashboard.columnShowHidden": "إظهار الأعمدة المخفية",
   "sqlDashboard.drilldownChartPoints": "نقاط المخطط",
+  "sqlDashboard.metricShowRows": "عرض بيانات هذا الرقم",
   "sqlDashboard.drilldownNextPage": "الصفحة التالية لنقاط المخطط",
   "sqlDashboard.drilldownPageRange":
     "عرض {{start}}–{{end}} من إجمالي {{total}}",

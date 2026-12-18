@@ -1,14 +1,56 @@
 import type { PluralLocaleMessages } from "./en-US";
 
 const frFR = {
+  guides: {
+    mods: "Mods",
+    appTitle: "Utiliser votre première application de bureau",
+    appIntro:
+      "Essayez FigCraft sur un Mac avec puce Apple. Vous pouvez dessiner et enregistrer sans connecter de fournisseur d’IA.",
+    install: "Installer Agent-Native",
+    installBody:
+      "Ouvrez le DMG, faites glisser Agent-Native dans Applications et lancez-le depuis ce dossier. Pour passer la configuration, choisissez Set up later puis Start without an agent.",
+    open: "Ouvrir FigCraft",
+    openBody:
+      "Dans App Store, cherchez FigCraft et cliquez sur Get. Ouvrez-le depuis My Apps, créez un fichier et dessinez un rectangle.",
+    save: "Enregistrer et rouvrir",
+    saveBody:
+      "Appuyez sur ⌘S, choisissez un dossier puis confirmez avec Enregistrer. Si vous annulez, répétez ⌘S. Fermez le fichier et vérifiez votre dessin avec File → Open.",
+  },
   store: {
-    title: "Des applications qui s’adaptent à chacun",
-    tagline: "Téléchargez et modifiez des applications avec des agents.",
-    start: "Partez d’une application libre qui vous plaît déjà.",
+    storeName: "Boutique",
+    discover: "Découvrir",
+    appsAndMods: "Applications et mods",
+    openInApp: "Ouvrir dans l’application",
+    openInAgentNative: "Ouvrir dans Agent-Native",
+    seeAllMods: "Voir tous les mods",
+    seeAll: "Tout voir",
+    featured: "Apps en vedette",
+    creative: "Création",
+    communication: "Communication",
+    data: "Données et diagrammes",
+    media: "Audio et vidéo",
+    popularMods: "Mods populaires",
+    searchMods: "Rechercher des mods",
+    viewMod: "Voir le mod",
+    sort: "Trier par",
+    category: "Catégorie",
+    stars: "Étoiles GitHub",
+    name: "Nom",
+    productivity: "Productivité",
+    documents: "Documents et notes",
+    utilities: "Navigateurs et utilitaires",
+    develop: "Développement",
+    modsShelf: "Mods gratuits",
+    title: "Des applis qui s’adaptent à vous.",
+    tagline:
+      "Partez d’applis libres et gratuites. Installez des mods de la communauté ou dites à votre agent quoi changer.",
+    demo: "Installez deux mods dans FigCraft et demandez à Claude un outil pour ne modifier que le texte.",
+    steps:
+      "Toute une boutique d’applis gratuites et personnalisables à l’infini.",
+    start:
+      "Triez vos e-mails, planifiez votre semaine, codez ou esquissez une maquette.",
     browseAll: "Voir toutes les applications",
-    photoTitle: "Découvrez PhotoCraft en action.",
-    photoEdit:
-      "Avec le calque de réglage Teinte/Saturation intégré à PhotoCraft, changez les bleus en turquoise. Masquez puis réaffichez le calque pour comparer.",
+    mods: "Mods gratuits",
     create: "Créez votre application.",
     framework:
       "Avec le framework Agent-Native, utilisateurs et agents partagent outils et données pour personnaliser l’application ensemble.",
@@ -16,8 +58,7 @@ const frFR = {
     download: "Télécharger pour macOS",
     browse: "Explorer les applications",
     apps: "Applications",
-    intro:
-      "Découvrez {{total}} applications libres. La compatibilité avec la version de bureau varie.",
+    intro: "Découvrez des applications libres et gratuites.",
     search: "Rechercher une application",
     results: "Résultats",
     more: "Autres applications",
@@ -28,6 +69,7 @@ const frFR = {
     all: "Toutes les applications",
     get: "Télécharger Agent-Native",
     source: "Voir le code source",
+    concept: "Aperçu du concept",
     explore: "À découvrir aussi",
     open: "Ouvrir {{app}}",
     desktop: "Aperçu sur ordinateur",
@@ -35,7 +77,34 @@ const frFR = {
     project: "Projet source",
     pause: "Suspendre la démo {{app}}",
     play: "Lire la démo {{app}}",
+    view: "Voir l’app",
+    promptTitle: "Décrivez un changement et voyez le résultat.",
+    promptBody:
+      "Dites à votre agent ce que vous voulez avec vos propres mots et regardez-le modifier l’application.",
+    selectionTitle: "Un agent pour toutes vos applis.",
+    selectionBody:
+      "Mentionnez @Claude dans FigCraft pour modifier l’affiche et l’ajouter à votre présentation sans exporter de fichier.",
+    installTitle: "Choisissez vos mods et installez-les ensemble.",
+    installBody:
+      "Ajoutez à T3 Code une barre latérale simplifiée et une boîte de réception pour les discussions en attente en une seule fois.",
+    sidebarMod: "Épinglez vos discussions et repérez les réponses.",
+    pickerMod: "Indiquez à votre agent quel élément modifier sur la page.",
+    cornersMod: "Réduisez l’arrondi des boutons et des champs.",
+    scrollMod: "Saisissez plus facilement les barres de défilement.",
     summaries: {
+      appflowy: "Planifiez vos projets avec des notes et des bases de données.",
+      dbeaver: "Interrogez des bases de données et examinez des tables.",
+      posthog: "Explorez les tableaux de bord de votre projet PostHog.",
+      plannotator: "Annotez des plans et examinez les modifications.",
+      hyperframes: "Prévisualisez des animations créées en HTML.",
+      clips: "Enregistrez votre écran et partagez un tutoriel.",
+      design: "Créez des apps sur un canevas infini.",
+      mail: "Lisez vos messages et répondez depuis votre boîte Gmail.",
+      calendar: "Synchronisez votre agenda Google existant.",
+      "super-productivity": "Planifiez vos tâches et suivez le temps passé.",
+      readest: "Lisez des livres numériques, surlignez et prenez des notes.",
+      marimo: "Explorez vos données dans un notebook Python réactif.",
+      drawdb: "Concevez des tables et générez du SQL.",
       figcraft: "Créez des interfaces et prototypes interactifs.",
       photocraft: "Retouchez photos, masques et calques PSD.",
       vectorcraft: "Dessinez des vecteurs et ajustez les tracés.",
@@ -57,11 +126,12 @@ const frFR = {
       mailcraft:
         "Explorez hors ligne une messagerie, des agendas et des contacts de démonstration.",
       artcraft: "Créez des images et des vidéos par IA.",
-      "craft-launcher": "Consultez une copie hors ligne du catalogue ArtCraft.",
       anicraft: "Animez des dessins vectoriels 2D.",
       fontcraft: "Comparez et organisez les polices.",
       loopcraft: "Programmez des rythmes et arrangez des morceaux.",
       stencilcraft: "Dessinez des pochoirs à découper.",
+      opencode:
+        "Écrivez et modifiez du code avec le modèle d’IA de votre choix.",
       t3: "Gérez agents de programmation et projets.",
       excalidraw: "Dessinez sur un tableau blanc partagé.",
       mermaid:
@@ -72,6 +142,38 @@ const frFR = {
       svgedit: "Dessinez des icônes et modifiez des SVG.",
       jspaint: "Peignez avec des pinceaux pixel classiques.",
       graphviz: "Visualisez des graphes DOT et exportez des diagrammes.",
+      memos: "Prenez des notes rapides dans un carnet privé.",
+      "open-webui":
+        "Discutez avec les modèles d'IA que vous connectez, dans un espace privé.",
+      zen: "Naviguez dans des espaces de travail avec onglets verticaux et vues scindées.",
+      syncthing:
+        "Gardez vos dossiers synchronisés avec vos autres appareils, en privé.",
+      openslide:
+        "Créez des présentations interactives en React et présentez depuis le même projet.",
+      brave:
+        "Bloquez les traqueurs et interrogez Leo sur la page que vous lisez.",
+      univer:
+        "Créez des feuilles de calcul et interrogez votre agent sur les cellules sélectionnées.",
+      mailspring:
+        "Lisez le courrier de plusieurs comptes dans une boîte de réception pensée pour le clavier.",
+      "code-server":
+        "Modifiez un projet local avec des extensions Open VSX et un profil privé.",
+      zed: "Modifiez du code dans un éditeur natif accéléré par GPU avec un profil isolé.",
+      ghostty: "Utilisez un terminal natif et rapide avec volets et onglets.",
+      openclaw: "Lancez un espace d'agent local privé avec une Control UI.",
+      markmap:
+        "Transformez des plans Markdown en cartes mentales interactives.",
+      worldmonitor:
+        "Parcourez un tableau de bord d'actualités public. Les réglages sont réinitialisés à la fermeture.",
+      openpencil:
+        "Transformez des fichiers Figma en mises en page modifiables et exportez du code React.",
+      sculta:
+        "Modélisez des pièces 3D pour le web et l'impression, puis exportez en .glb, .stl ou .step.",
+      comfyui: "Créez des workflows d'images à partir de nœuds.",
+      pixelorama:
+        "Dessinez du pixel art et animez des sprites image par image.",
+      opencut:
+        "Découpez des clips et organisez vidéo, audio et titres sur une timeline.",
     },
   },
   siteContent: {
@@ -205,9 +307,10 @@ const frFR = {
     translationViewOriginal: "Voir l'original en anglais",
   },
   search: {
-    dialogLabel: "Rechercher la documentation",
-    placeholder: "Rechercher la documentation...",
-    empty: "Saisissez une requête pour chercher dans toute la documentation",
+    dialogLabel: "Rechercher",
+    placeholder: "Rechercher…",
+    empty: "Rechercher dans les apps, les mods et la documentation",
+    loading: "Recherche dans la documentation…",
     toggleChatSidebar: "Afficher ou masquer la barre latérale du chat",
     loadError: "La recherche n’a pas pu se charger. Réessayez.",
     retry: "Réessayer",
@@ -658,7 +761,7 @@ const frFR = {
       body: "L’agent et l’UI partagent les mêmes capacités. Apportez votre propre LLM et déployez où vous voulez.",
     },
     footer: {
-      tagline: "Le framework des applications agentic.",
+      tagline: "Des applis qui s’adaptent à vous.",
       framework: "Framework",
       ecosystem: "Écosystème",
       community: "Communauté",
@@ -697,20 +800,19 @@ const frFR = {
     launchApps: {
       mail: {
         name: "Messagerie",
-        description: "Lisez, classez et traitez vos e-mails.",
+        description: "Lisez vos messages et répondez depuis votre boîte Gmail.",
       },
       calendar: {
         name: "Agenda",
-        description: "Planifiez votre semaine et vos réunions.",
+        description: "Synchronisez votre agenda Google existant.",
       },
       content: {
         name: "Documents",
-        description: "Rédigez et organisez des documents partagés.",
+        description: "Synchronisez les pages de votre espace Notion.",
       },
       "team-chat": {
         name: "Chat d’équipe",
-        description:
-          "Échangez en équipe dans des canaux et des fils de discussion.",
+        description: "Connectez l’espace Slack de votre équipe.",
       },
       design: {
         name: "Design",
@@ -2365,8 +2467,17 @@ const frFR = {
     },
   },
   downloadPage: {
+    getNotified: "Me prévenir",
     title: "Télécharger Agent-Native",
-    body: "Essayez des applications agentiques pour les réunions, le design, les présentations, les données, la planification, l'e-mail et plus encore, le tout dans une seule application de bureau.",
+    body: "Disponible sur Mac avec puce Apple. Inscrivez-vous ci-dessous pour recevoir un e-mail dès la sortie de la version Windows ou Linux.",
+    bodyWithIntel:
+      "Disponible sur Mac avec puce Apple ou Intel. Inscrivez-vous ci-dessous pour recevoir un e-mail dès la sortie de la version Windows ou Linux.",
+    bodyWithLinux:
+      "Disponible sur Mac et Linux. Inscrivez-vous ci-dessous pour recevoir un e-mail dès la sortie de la version Windows.",
+    installLinux:
+      "Rendez le fichier .AppImage téléchargé exécutable avec chmod +x, puis lancez-le.",
+    joined:
+      "Vous êtes sur la liste d’attente. Nous vous préviendrons par e-mail dès la sortie.",
     openDesktop: "Ouvrir Agent-Native",
     downloadInstaller: "Télécharger l'installateur",
     downloadStarted: "Téléchargement démarré",
@@ -2389,8 +2500,15 @@ const frFR = {
     platforms: {
       mac: {
         primary: "Télécharger pour Apple Silicon",
+        primaryIntel: "Télécharger pour Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      linux: {
+        primary: "Télécharger pour Linux (x64)",
+        primaryArm64: "Télécharger pour Linux (arm64)",
+        gridPrimary: "x64",
+        gridAlternative: "arm64",
       },
     },
   },

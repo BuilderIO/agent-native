@@ -1550,6 +1550,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "Le fournisseur d'IA a temporairement refusé cette demande. Cela se résout généralement en moins d'une minute : réessayez.",
   "errorMessages.startNewChat": "Démarrer une nouvelle discussion",
+  "errorMessages.outOfCreditsUntil":
+    "Vous n'avez plus de crédits jusqu'à {{time}}. Les messages à l'agent nécessitent des crédits.",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "Votre espace de travail n'a plus de crédits jusqu'à {{time}}. L'agent a besoin de crédits pour répondre.",
   "errorMessages.addCreditsInBuilder": "Ajouter des crédits dans Builder",
   "feedback.inaccurate": "Inexact",
   "feedback.keyboardHint": "{{shortcut}} Entrée pour envoyer",
@@ -3310,6 +3314,8 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.import.oneZip":
     "Ajoutez un seul fichier ZIP ou .skill à la fois.",
   "settingsResources.skills.import.readFailed": "Impossible de lire {{name}}.",
+  "settingsResources.skills.import.timedOut":
+    "La lecture a pris trop de temps. Réessayez, ou collez le lien du dossier d'une seule compétence.",
   "settingsResources.skills.import.tooManyFiles":
     "Cela fait {{files}} fichiers, au-delà de la limite de 300.",
   "settingsResources.skills.import.tooLarge":
@@ -4285,6 +4291,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.chartPointLimitNewest":
     "Affichage des {{shown}} points les plus récents sur {{total}}",
   "sqlDashboard.waterfallTotal": "Total",
+  "sqlDashboard.subtotalLabel": "Total",
   "sqlDashboard.waterfallSubtotal": "Sous-total",
   "sqlDashboard.waterfallIncrease": "Hausse",
   "sqlDashboard.waterfallDecrease": "Baisse",
@@ -4301,6 +4308,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "Lignes non tracées (aucune colonne source et cible) : {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Réduire la description",
+  "sqlDashboard.columnConditionalFormat": "Colorer selon la valeur",
+  "sqlDashboard.columnConditionalFormatOff": "Désactivé",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "Plus élevé est mieux",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "Plus bas est mieux",
+  "sqlDashboard.columnConditionalFormatRules": "Règles personnalisées",
   "sqlDashboard.columnFormat": "Format",
   "sqlDashboard.columnFormatCurrency": "Devise",
   "sqlDashboard.columnFormatDate": "Date",
@@ -4315,6 +4327,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": "Afficher « {{name}} »",
   "sqlDashboard.columnShowHidden": "Afficher les colonnes masquées",
   "sqlDashboard.drilldownChartPoints": "Points du graphique",
+  "sqlDashboard.metricShowRows": "Afficher les données de ce nombre",
   "sqlDashboard.drilldownNextPage": "Page suivante des points du graphique",
   "sqlDashboard.drilldownPageRange":
     "Affichage de {{start}} à {{end}} sur {{total}}",

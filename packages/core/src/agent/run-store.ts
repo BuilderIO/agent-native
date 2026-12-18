@@ -4750,6 +4750,8 @@ function omitPersistedRunEventContent(event: Record<string, unknown>) {
     case "text":
     case "thinking":
       return { ...base, text: "" };
+    case "clear":
+      return event.allText === true ? { ...base, allText: true } : base;
     case "suggestions":
       return { ...base, suggestions: [] };
     case "rich_event":

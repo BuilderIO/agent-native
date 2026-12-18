@@ -73,8 +73,7 @@ export const INTERACT_CAPTURE_OPTIONS = [
   ["pick", "capturePick"],
 ] as const;
 export type InteractCaptureTarget =
-  | (typeof INTERACT_CAPTURE_OPTIONS)[number][0]
-  | "refresh";
+  (typeof INTERACT_CAPTURE_OPTIONS)[number][0];
 
 type ToolbarGroup = {
   id: ToolbarGroupId;
@@ -305,7 +304,6 @@ export function DesignBottomToolbar({
   onInteractComment,
   interactCommentActive = false,
   onCapture,
-  refreshFrameName,
   selectCaptureDisabledReason,
   onModeChange,
   showModeTabs,
@@ -332,7 +330,6 @@ export function DesignBottomToolbar({
   onInteractComment?: () => void;
   interactCommentActive?: boolean;
   onCapture?: (target: InteractCaptureTarget) => void;
-  refreshFrameName?: string | null | undefined;
   selectCaptureDisabledReason?: string | null | undefined;
   onModeChange: (mode: EditorMode) => void;
   showModeTabs: boolean;
@@ -584,19 +581,6 @@ export function DesignBottomToolbar({
     const label = t("designEditor.responsiveInteract.capture");
     const icon = <CameraIcon />;
     const options = [
-      ...(refreshFrameName
-        ? [
-            {
-              key: "refresh",
-              label: t("designEditor.responsiveInteract.captureRefresh", {
-                name: refreshFrameName,
-              }),
-              icon: null,
-              disabled: Boolean(selectCaptureReason),
-              onSelect: () => onCapture("refresh"),
-            },
-          ]
-        : []),
       ...INTERACT_CAPTURE_OPTIONS.map(([target, key]) => ({
         key: target,
         label: t(`designEditor.responsiveInteract.${key}`),

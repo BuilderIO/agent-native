@@ -53,6 +53,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { requireAddedLines } from "./lib/changed-lines.mjs";
+import { applyGraduatedBaseline } from "./lib/graduated-baselines.mjs";
 
 const REPO_ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -159,7 +160,7 @@ function checkLine(lineText) {
 function main() {
   const added = requireAddedLines(REPO_ROOT, "guard-no-raw-colors");
 
-  const violations = [];
+  const found = [];
 
   for (const [absFile, lineNumbers] of added) {
     const relPath = path.relative(REPO_ROOT, absFile).replace(/\\/g, "/");
@@ -183,7 +184,7 @@ function main() {
       const violation = checkLine(lineText);
       if (!violation) continue;
 
-      violations.push({
+      found.push({
         relPath,
         lineNumber,
         text: lineText.trim(),
@@ -191,6 +192,13 @@ function main() {
       });
     }
   }
+
+  const { remaining: violations } = applyGraduatedBaseline(
+    "no-raw-colors",
+    found,
+    (violation) => violation.relPath,
+    { root: REPO_ROOT },
+  );
 
   if (violations.length === 0) {
     console.log("guard-no-raw-colors: OK");

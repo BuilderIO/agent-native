@@ -88,3 +88,9 @@ operations should enter Studio as complete non-destructive edit capabilities:
 guided zooms, cursor treatment, recording backgrounds, aspect-ratio canvases,
 and motion treatment. Do not expose placeholder controls before the edit model,
 preview, export, actions, and agent context can all represent the operation.
+
+## Trash access
+
+Trashed recordings are visible only to their owner, regardless of organization or
+public sharing. Trash lists, recording pages, thumbnails, and video media follow
+the same owner-only rule.

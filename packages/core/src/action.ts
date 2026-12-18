@@ -1065,9 +1065,51 @@ export type ActionMcpAppHtmlBuilder = (ctx: {
   actionName: string;
   appId?: string;
   requestOrigin?: string;
+  basePath?: string;
+  /** What the MCP server tells a result view. */
+  resultView?: {
+    /** The app's public open route, which a desktop link stands for. */
+    openPath: string;
+    /** Whether the caller is served the view's declared read tool. */
+    canRead: boolean;
+  };
   catalogMode?: "app" | "directory";
   startToolName?: string;
 }) => string;
+
+/** Where a result view's read tool finds one argument. */
+export type ActionMcpAppResultViewArgSource =
+  | `input.${string}`
+  | `result.${string}`
+  | `link.${string}`;
+
+export interface ActionMcpAppResultViewRead {
+  /** The name of a `readOnly: true` action served to the same caller. */
+  tool: string;
+  /**
+   * Each argument's sources, tried in order: a field of the tool's input, a
+   * field of its result, or a query parameter of its open link. The view calls
+   * the tool only when every argument has a value.
+   */
+  args: Record<string, readonly ActionMcpAppResultViewArgSource[]>;
+}
+
+export interface ActionMcpAppResultView {
+  /**
+   * Builds what the view draws from a successful call. It reaches the view in
+   * the result's `_meta` and never the model. `null` or `undefined` sends
+   * nothing.
+   */
+  data: (ctx: { args: Record<string, unknown>; result: unknown }) => unknown;
+  /**
+   * The read tool the view calls through the host when the host kept the
+   * result's `_meta` from it. Its structured result must be something the
+   * view's component can parse.
+   */
+  read?: ActionMcpAppResultViewRead;
+  /** The app view a directory listing serves in place of this one. */
+  directoryResource: ActionMcpAppResourceConfig;
+}
 
 export interface ActionMcpAppResourceConfig {
   uri?: string;
@@ -1076,6 +1118,8 @@ export interface ActionMcpAppResourceConfig {
   description?: string;
   html: string | ActionMcpAppHtmlBuilder;
   requiresEmbedSession?: boolean;
+  /** Set by `embedApp({ source: "result" })`. */
+  resultView?: ActionMcpAppResultView;
   mimeType?: typeof MCP_APP_MIME_TYPE;
   _meta?: Record<string, unknown>;
   csp?: ActionMcpAppCsp | ActionMcpAppCspBuilder;
@@ -1395,6 +1439,20 @@ interface DefineActionWithSchema<
    *  in an MCP host: minting credentials, changing passwords, members or
    *  provider keys needs the owner's own signed-in browser. */
   requiresSignedInBrowser?: boolean;
+  /**
+   * Marks a call that writes credentials or deployment configuration, or
+   * sends requests out with stored credentials. It runs only for an identity
+   * that is one person's, on every surface (the app UI, HTTP, MCP, A2A, agent
+   * tool calls): never for an anonymous public session, or for the
+   * AUTH_DISABLED dev identity outside the developer's own machine, which
+   * every visitor of a public no-login app shares. Pass a predicate when only
+   * some calls are privileged, such as a `set` beside a `get`; it sees the
+   * validated arguments, and a predicate that throws counts as privileged.
+   * `requiresSignedInBrowser: true` implies `privileged: true`.
+   */
+  privileged?:
+    | boolean
+    | ((input: StandardSchemaV1.InferOutput<TSchema>) => boolean);
   /** Returns an embed start URL that another app on its own origin minted
    *  for the caller, which the MCP server keeps instead of re-minting. */
   opensAnotherAppEmbed?: boolean;
@@ -1505,7 +1563,8 @@ interface DefineActionWithSchema<
   persistInBrowser?: boolean;
   /** `false` keeps this action's arguments and result out of persisted chat
    *  history, execution journals, and traces. The live turn still receives the
-   *  full result. Following assistant content in that turn is omitted too. */
+   *  full result. Visible assistant prose remains in chat history and may
+   *  quote data from the action. */
   persistInChatHistory?: boolean;
   /** Names the shareable resource a mutating call changes so the `action`
    *  change event also reaches every collaborator who can read it, not only the
@@ -1684,6 +1743,8 @@ interface DefineActionWithParams<
    *  in an MCP host: minting credentials, changing passwords, members or
    *  provider keys needs the owner's own signed-in browser. */
   requiresSignedInBrowser?: boolean;
+  /** See `privileged` on the schema form above. */
+  privileged?: boolean | ((input: InferParams<TParams>) => boolean);
   /** Returns an embed start URL that another app on its own origin minted
    *  for the caller, which the MCP server keeps instead of re-minting. */
   opensAnotherAppEmbed?: boolean;
@@ -1792,6 +1853,8 @@ export interface ActionDefinition<TInput, TReturn> {
   readonly maxBodyBytes?: number;
   readonly uiOnly?: boolean;
   readonly requiresSignedInBrowser?: boolean;
+  /** See `privileged` on the action options. */
+  readonly privileged?: boolean | ((input: TInput) => boolean);
   readonly opensAnotherAppEmbed?: boolean;
   readonly agentTool?: boolean;
   readonly mcpTool?: ActionMcpTool;
@@ -2104,10 +2167,26 @@ export function defineAction(options: any) {
       () => options.run(args, ctx),
     );
   };
+  // An action that needs the owner's own signed-in browser needs the owner,
+  // which an identity every visitor shares is not.
+  const privileged =
+    options.privileged === true || typeof options.privileged === "function"
+      ? (options.privileged as boolean | ((input: unknown) => boolean))
+      : options.privileged === undefined &&
+          options.requiresSignedInBrowser === true
+        ? true
+        : undefined;
+  const privilegeCheckedRun = privileged
+    ? wrapRunWithPrivilegedCaller(handlerRun, privileged)
+    : handlerRun;
   const accessCheckedRun =
     typeof options.authorize === "function" || options.access
-      ? wrapRunWithAccess(handlerRun, options.access, options.authorize)
-      : handlerRun;
+      ? wrapRunWithAccess(
+          privilegeCheckedRun,
+          options.access,
+          options.authorize,
+        )
+      : privilegeCheckedRun;
   // Access checks query the database too, so they convert the same way.
   const guardedRun = async (
     args: any,
@@ -2570,6 +2649,7 @@ export function defineAction(options: any) {
     ...(options.requiresSignedInBrowser === true
       ? { requiresSignedInBrowser: true }
       : {}),
+    ...(privileged ? { privileged } : {}),
     ...(options.opensAnotherAppEmbed === true
       ? { opensAnotherAppEmbed: true }
       : {}),
@@ -2759,6 +2839,44 @@ function wrapRunWithAccess(
       }
     }
     return run(args, ctx);
+  };
+}
+
+function callIsPrivileged(
+  privileged: boolean | ((input: unknown) => boolean),
+  input: unknown,
+): boolean {
+  if (typeof privileged !== "function") return privileged;
+  try {
+    return privileged(input) !== false;
+  } catch {
+    return true;
+  }
+}
+
+function wrapRunWithPrivilegedCaller<TArgs, TResult>(
+  run: (
+    args: TArgs,
+    ctx?: ActionRunContext,
+    gateArgs?: () => unknown,
+  ) => Promise<TResult>,
+  privileged: boolean | ((input: unknown) => boolean),
+): (
+  args: TArgs,
+  ctx?: ActionRunContext,
+  gateArgs?: () => unknown,
+) => Promise<TResult> {
+  return async function privilegeCheckedRun(
+    args: TArgs,
+    ctx?: ActionRunContext,
+    gateArgs: () => unknown = () => args,
+  ) {
+    if (callIsPrivileged(privileged, gateArgs())) {
+      const { assertPrivilegedActionCaller } =
+        await import("./server/privileged-operation.js");
+      assertPrivilegedActionCaller(ctx);
+    }
+    return run(args, ctx, gateArgs);
   };
 }
 

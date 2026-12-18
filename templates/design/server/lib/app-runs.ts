@@ -204,11 +204,14 @@ export async function runFusionAgent(
   args: SendArgs,
 ): Promise<SendFusionMessageResult> {
   const result = await sendWithRunLog(run, args);
-  if (result.completed) await markRunFinished(run.designId);
+  // An unconfirmed run may still have written files, and the preview only
+  // reloads on this stamp.
+  if (result.completed || result.unconfirmed || result.timedOut)
+    await markRunFinished(run.designId);
   return result;
 }
 
-async function markRunFinished(designId: string): Promise<void> {
+export async function markRunFinished(designId: string): Promise<void> {
   const at = new Date().toISOString();
   try {
     await mutateDesignData({

@@ -1353,12 +1353,25 @@ export async function getContentDatabasePageResponse(
         .filter((item) => item.document.canView)
         .map((item) => item.document.id)
     : [];
-  const [sourceSnapshots, bodyPrefixByDocumentId] = await Promise.all([
+  const reviewPages = serializedItems
+    .filter(
+      ({ document }) =>
+        document.canView && document.source?.writeMode === "review",
+    )
+    .map(({ document }) => document);
+  const [sourceSnapshots, github, bodyPrefixByDocumentId] = await Promise.all([
     options.includeSources === false
       ? []
       : getAllContentDatabaseSourceSnapshots(database, {
-          documentIds: limit !== null ? [...serializedDocumentIds] : undefined,
+          ...(limit !== null
+            ? { documentIds: [...serializedDocumentIds] }
+            : {}),
         }),
+    reviewPages.length
+      ? import("./_github-sender.js").then(({ readGitHubPageStatuses }) =>
+          readGitHubPageStatuses(reviewPages, database.id),
+        )
+      : undefined,
     // Only the start of each returned page's body, and only when a view
     // shows it. Filters and sorts that run here have already cut the page.
     // The read takes one character more to tell a longer body from one that
@@ -1468,6 +1481,14 @@ export async function getContentDatabasePageResponse(
         })
       : sources;
   const pagedPrimary = pagedSources[0] ?? null;
+  if (github) {
+    for (const { document } of pageItems) {
+      const status = github.get(document.id);
+      if (status && document.source) {
+        document.source = { ...document.source, ...status };
+      }
+    }
+  }
 
   const federatedItems = federateSources({
     items: pageItems,

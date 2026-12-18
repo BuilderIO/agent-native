@@ -13,7 +13,9 @@ import {
   isProviderConnectionError,
   isProviderConnectionErrorMessage,
   isRejectedRequestErrorCode,
+  isStudioLimitMessage,
   isTerminalRecoveryErrorCode,
+  studioLimitKind,
 } from "./error-detail.js";
 
 describe("describeErrorWithCauses", () => {
@@ -542,5 +544,31 @@ describe("request_not_read", () => {
         'Model "gpt-test" did not read the request',
       ),
     ).toBe("request_not_read");
+  });
+});
+
+describe("classifyProviderError AN Studio daily cap", () => {
+  it("keeps an_studio_limit_reached instead of retagging the 429 as http_429", () => {
+    const err = Object.assign(new Error("Daily credit limit reached."), {
+      statusCode: 429,
+      errorCode: "an_studio_limit_reached",
+    });
+    expect(classifyProviderError(err).errorCode).toBe(
+      "an_studio_limit_reached",
+    );
+  });
+});
+
+describe("studioLimitKind", () => {
+  it.each([
+    ["Daily credit limit reached. Resets at 5pm.", "daily"],
+    ["Error: Daily credit limit reached. Resets at 5pm.", "daily"],
+    ["This workspace's monthly credit limit is reached.", "monthly"],
+    ["Error: This workspace's monthly credit limit is reached.", "monthly"],
+    ["The agent said: Daily credit limit reached.", null],
+    ["Error: something else", null],
+  ])("reads %j as %j", (text, kind) => {
+    expect(studioLimitKind(text)).toBe(kind);
+    expect(isStudioLimitMessage(text)).toBe(kind !== null);
   });
 });

@@ -14,7 +14,7 @@ import {
 import { Link } from "react-router";
 
 import { sendAhrefsEvent } from "../../lib/ahrefs-analytics";
-import { appsDomainUrl, useAppsDomainCutover } from "../apps-domain-cutover";
+import { useAppsDomainCutover } from "../apps-domain-cutover";
 import { BuildOnlinePopover } from "../BuilderWaitlistPopover";
 import { sitePathForLocale } from "../docs-locale";
 import {
@@ -150,11 +150,10 @@ export function TemplateShowcase() {
               return (
                 <Link
                   key={app.slug}
-                  to={
-                    appsCutover
-                      ? appsDomainUrl(app.slug)
-                      : sitePathForLocale(app.href, locale)
-                  }
+                  to={sitePathForLocale(
+                    appsCutover ? "/download" : app.href,
+                    locale,
+                  )}
                   className={CARD_CLASS}
                   onClick={() =>
                     sendAhrefsEvent("homepage_carousel_card_click", {

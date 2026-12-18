@@ -17,6 +17,11 @@ const SOURCE_INDEX_WARNING =
 const mocks = vi.hoisted(() => {
   const state = {
     entries: [] as DictionaryEntry[],
+    dbtMetrics: {
+      status: "available",
+      metrics: [] as Array<{ name: string; description?: string }>,
+    },
+    dictionaryArgs: [] as Array<Record<string, unknown>>,
     sources: [] as Array<{ id: string; label: string; status: string }>,
     sourceIndexStatus: "available" as SourceIndexStatus,
     scanCoverage: {
@@ -39,15 +44,19 @@ const mocks = vi.hoisted(() => {
 });
 
 vi.mock("@agent-native/core/client/hooks", () => ({
-  callAction: async (name: string) => {
+  callAction: async (name: string, args: Record<string, unknown>) => {
     if (name !== "list-data-dictionary") {
       throw new Error(`Unexpected action: ${name}`);
     }
+    mocks.dictionaryArgs.push(args);
     return mocks.page();
   },
   useActionQuery: (name: string) => {
     if (name === "list-data-dictionary") {
       return { data: mocks.page(), isLoading: false, isError: false };
+    }
+    if (name === "list-dbt-semantic-metrics") {
+      return { data: mocks.dbtMetrics, isLoading: false, isError: false };
     }
     if (name === "get-brain-overview") {
       return {
@@ -180,6 +189,8 @@ describe("SemanticLayer", () => {
         aiGenerated: true,
       },
     ];
+    mocks.dbtMetrics = { status: "available", metrics: [] };
+    mocks.dictionaryArgs = [];
     mocks.mutateAsync.mockClear();
     queryClient = new QueryClient({
       defaultOptions: { queries: { retry: false } },
@@ -232,6 +243,31 @@ describe("SemanticLayer", () => {
     if (!button) throw new Error(`No button labelled ${text}`);
     return button;
   }
+
+  it("lists live dbt metrics read-only and leaves dbt index entries out of definitions", async () => {
+    mocks.dbtMetrics = {
+      status: "available",
+      metrics: [
+        { name: "nbms_created", description: "New business meetings." },
+      ],
+    };
+    await renderPage();
+
+    const dbtRow = row("nbms_created");
+    expect(dbtRow.textContent).toContain("New business meetings.");
+    expect(dbtRow.querySelector("button")).toBeNull();
+    expect(mocks.dictionaryArgs[0]).toMatchObject({
+      excludeSourceKind: "dbt",
+    });
+  });
+
+  it("says dbt metrics failed to load instead of showing an empty list", async () => {
+    mocks.dbtMetrics = { status: "failed", metrics: [] };
+    await renderPage();
+
+    expect(container.textContent).toContain("semanticLayer.dbtLoadFailed");
+    expect(container.textContent).not.toContain("semanticLayer.dbtEmpty");
+  });
 
   it("labels deprecated entries with the deprecated status", async () => {
     await renderPage();

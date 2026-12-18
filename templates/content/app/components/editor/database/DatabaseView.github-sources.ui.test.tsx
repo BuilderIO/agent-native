@@ -76,7 +76,6 @@ function sourcesList(
       builderSpaceLabel={null}
       onOpenBuilder={onOpenBuilder}
       onOpenNotion={onOpenNotion}
-      onOpenAnalytics={vi.fn()}
       onOpenLocalFolder={vi.fn()}
       showLocalFolder={false}
       githubPlace={emptyCollection}

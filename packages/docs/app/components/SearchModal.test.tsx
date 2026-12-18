@@ -26,7 +26,6 @@ const state = vi.hoisted(() => ({
 }));
 
 vi.mock("@agent-native/toolkit/app/chat", () => ({
-  BuilderSetupCard: () => null,
   chatModelSelectionStorageKey: (namespace?: string | null) =>
     namespace
       ? `agent-native:chat-models:selection:${namespace}`
@@ -41,9 +40,6 @@ vi.mock("@agent-native/toolkit/app/chat", () => ({
     return { selectedEngine: state.selectedEngine };
   },
 }));
-vi.mock("@agent-native/toolkit/app/chat/chat/run-recovery", () => ({
-  BuilderSetupCard: () => null,
-}));
 vi.mock("@agent-native/toolkit/app/chat/composer", () => ({
   isLocalRuntimeEngine: (engine: string) => engine === "ollama",
 }));
@@ -54,23 +50,25 @@ vi.mock("@agent-native/core/client/i18n", async (importOriginal) => {
   return {
     ...actual,
     useLocale: () => ({ locale: "en-US" }),
-    useT: () => (key: string, values?: Record<string, string>) => {
-      const messages: Record<string, string> = {
-        "header.askAssistant": "Ask AI",
-        "search.browseAllDocs": "Browse all docs",
-        "search.dialogLabel": "Search documentation",
-        "search.empty": "Type to search across all documentation",
-        "search.loadError": "Search couldn't load. Try again.",
-        "search.noResults": `No results found for "${values?.query ?? ""}"`,
-        "search.placeholder": "Search documentation...",
-        "search.retry": "Try again",
-        "search.toggleChatSidebar": "Toggle chat sidebar",
-        "theme.dark": "dark",
-        "theme.light": "light",
-        "theme.toggle": "Toggle theme",
-      };
-      return messages[key] ?? key;
-    },
+    useT:
+      () =>
+      (key: string, values?: { query?: string; defaultValue?: string }) => {
+        const messages: Partial<Record<string, string>> = {
+          "header.askAssistant": "Ask AI",
+          "search.browseAllDocs": "Browse all docs",
+          "search.dialogLabel": "Search",
+          "search.empty": "Search apps, mods, and docs",
+          "search.loadError": "Search couldn't load. Try again.",
+          "search.noResults": `No results found for "${values?.query ?? ""}"`,
+          "search.placeholder": "Search…",
+          "search.retry": "Try again",
+          "search.toggleChatSidebar": "Toggle chat sidebar",
+          "theme.dark": "dark",
+          "theme.light": "light",
+          "theme.toggle": "Toggle theme",
+        };
+        return messages[key] ?? values?.defaultValue ?? key;
+      },
   };
 });
 
@@ -158,9 +156,7 @@ describe("SearchModal", () => {
         </MemoryRouter>,
       );
 
-      const emptyState = screen.getByText(
-        "Type to search across all documentation",
-      );
+      const emptyState = screen.getByText("Search apps, mods, and docs");
       const themeAction = screen.getByRole("button", {
         name: "Toggle theme",
       });
@@ -185,6 +181,26 @@ describe("SearchModal", () => {
     } finally {
       window.removeEventListener("agent-panel:toggle", toggleSidebar);
     }
+  });
+
+  it("finds apps and mods before the documentation index resolves", () => {
+    buildSearchIndexAsyncMock.mockReturnValue(new Promise(() => {}));
+    render(
+      <MemoryRouter initialEntries={["/apps/"]}>
+        <SearchModal open onClose={vi.fn()} />
+      </MemoryRouter>,
+    );
+
+    const search = screen.getByRole("textbox", { name: "Search" });
+    fireEvent.change(search, { target: { value: "T3 Code" } });
+    expect(
+      screen.getByRole("link", { name: /T3 Code/ }).getAttribute("href"),
+    ).toBe("/apps/store/t3/");
+
+    fireEvent.change(search, { target: { value: "Simple Sidebar" } });
+    expect(
+      screen.getByRole("link", { name: /Simple Sidebar/ }).getAttribute("href"),
+    ).toBe("/apps/?tab=mods&mod=simple-sidebar");
   });
 
   it("uses the docs chat selection to allow a configured local model", async () => {
@@ -223,7 +239,7 @@ describe("SearchModal", () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it("disables Ask AI until an LLM provider is configured", () => {
+  it("keeps search available while an AI provider is missing", async () => {
     buildSearchIndexAsyncMock.mockResolvedValue([]);
     state.providerStatus = "missing";
 
@@ -234,12 +250,12 @@ describe("SearchModal", () => {
     );
 
     fireEvent.change(screen.getByRole("textbox"), {
-      target: { value: "How do I configure chat?" },
+      target: { value: "unmatched-search-zzzzz" },
     });
-    const askButton = screen.getByRole("button", { name: /Ask AI/ });
-    expect((askButton as HTMLButtonElement).disabled).toBe(true);
-    fireEvent.click(askButton);
-    expect(vi.mocked(submitToAgent)).not.toHaveBeenCalled();
+    expect(
+      screen.queryByRole("button", { name: /Ask AI|Connect AI/ }),
+    ).toBeNull();
+    expect(await screen.findByText(/No results found/)).toBeTruthy();
   });
 
   it("keeps a first question pending beyond the submit buffer lifetime", async () => {

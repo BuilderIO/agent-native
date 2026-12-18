@@ -41,6 +41,10 @@ import {
   type TableColumnConfig,
 } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import { numberTableColumns } from "@agent-native/toolkit/dashboard/table-columns";
+import {
+  labelSubtotalRows,
+  subtotalLevel,
+} from "@agent-native/toolkit/dashboard/table-subtotals";
 
 import {
   interpolate,
@@ -839,21 +843,41 @@ function renderTableHtml(
   if (rows.length === 0) {
     return { html: noteHtml("No rows returned."), text: "No rows returned." };
   }
+  // As on the dashboard: the rollup level column is hidden, and subtotal
+  // rows are labeled, bold, and left out of number-column detection.
+  const subtotalKey = panel.config?.subtotalKey || undefined;
   const rowKeys = new Set(Object.keys(rows[0]));
   const configured = (panel.config?.columns ?? []).filter(
-    (column) => !column.hidden && rowKeys.has(column.key),
+    (column) =>
+      !column.hidden && column.key !== subtotalKey && rowKeys.has(column.key),
   );
   const columns: TableColumnConfig[] = configured.length
     ? configured
-    : Object.keys(rows[0]).map((key) => ({ key }));
+    : [...rowKeys].filter((key) => key !== subtotalKey).map((key) => ({ key }));
 
   const configLimit = panel.config?.limit;
   const limit = Math.min(
     configLimit ?? EMAIL_TABLE_ROW_CAP,
     EMAIL_TABLE_ROW_CAP,
   );
-  const visible = rows.slice(0, limit);
-  const numberColumns = numberTableColumns(columns, rows);
+  const visible = subtotalKey
+    ? labelSubtotalRows(
+        rows.slice(0, limit),
+        subtotalKey,
+        columns.map((column) => column.key),
+        "Total",
+      )
+    : rows.slice(0, limit);
+  const numberColumns = numberTableColumns(
+    columns,
+    subtotalKey
+      ? rows.filter((row) => subtotalLevel(row, subtotalKey) === 0)
+      : rows,
+  );
+  const rowWeight = (row: Record<string, unknown>) =>
+    subtotalKey && subtotalLevel(row, subtotalKey) > 0
+      ? "font-weight:600;"
+      : "";
   // Unformatted numbers get thousands separators, as on the dashboard.
   const cellText = (value: unknown, column: TableColumnConfig) =>
     formatCell(
@@ -877,7 +901,7 @@ function renderTableHtml(
             const href = safeLinkHref(
               column.linkKey ? row[column.linkKey] : raw,
             );
-            return `<td style="${CELL_STYLE}">${
+            return `<td style="${CELL_STYLE}${rowWeight(row)}">${
               href
                 ? `<a href="${escapeHtml(href)}" style="color:#2563eb;">${escapeHtml(formatted)}</a>`
                 : escapeHtml(formatted)
@@ -885,7 +909,7 @@ function renderTableHtml(
           }
           return `<td style="${
             numberColumns.has(column.key) ? NUMBER_CELL_STYLE : CELL_STYLE
-          }">${escapeHtml(formatted)}</td>`;
+          }${rowWeight(row)}">${escapeHtml(formatted)}</td>`;
         })
         .join("");
       return `<tr>${cells}</tr>`;

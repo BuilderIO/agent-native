@@ -793,6 +793,10 @@ const messages = {
   "errorMessages.providerTransientRejection":
     "The AI provider temporarily refused this request. This usually clears within a minute — retry.",
   "errorMessages.startNewChat": "Start new chat",
+  "errorMessages.outOfCreditsUntil":
+    "You're out of credits until {{time}}. Messages to the agent need credits.",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "Your workspace is out of credits until {{time}}. The agent needs credits to reply.",
   "errorMessages.addCreditsInBuilder": "Add credits in Builder",
   "feedback.inaccurate": "Inaccurate",
   "feedback.keyboardHint": "{{shortcut}} Enter to send",
@@ -3099,6 +3103,8 @@ const messages = {
   "settingsResources.skills.import.oneZip":
     "Add one ZIP or .skill file at a time.",
   "settingsResources.skills.import.readFailed": "Couldn't read {{name}}.",
+  "settingsResources.skills.import.timedOut":
+    "Reading that took too long. Try again, or link to one skill's folder.",
   "settingsResources.skills.import.tooManyFiles":
     "That's {{files}} files, over the 300-file limit.",
   "settingsResources.skills.import.tooLarge":
@@ -4013,6 +4019,7 @@ const messages = {
   "sqlDashboard.chartPointLimitNewest":
     "Showing the newest {{shown}} of {{total}} points",
   "sqlDashboard.waterfallTotal": "Total",
+  "sqlDashboard.subtotalLabel": "Total",
   "sqlDashboard.waterfallSubtotal": "Subtotal",
   "sqlDashboard.waterfallIncrease": "Increase",
   "sqlDashboard.waterfallDecrease": "Decrease",
@@ -4029,6 +4036,11 @@ const messages = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "Rows not drawn (no source and target columns): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Collapse description",
+  "sqlDashboard.columnConditionalFormat": "Color by value",
+  "sqlDashboard.columnConditionalFormatOff": "Off",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "Higher is better",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "Lower is better",
+  "sqlDashboard.columnConditionalFormatRules": "Custom rules",
   "sqlDashboard.columnFormat": "Format",
   "sqlDashboard.columnFormatCurrency": "Currency",
   "sqlDashboard.columnFormatDate": "Date",
@@ -4043,6 +4055,7 @@ const messages = {
   "sqlDashboard.columnShow": 'Show "{{name}}"',
   "sqlDashboard.columnShowHidden": "Show hidden columns",
   "sqlDashboard.drilldownChartPoints": "Chart points",
+  "sqlDashboard.metricShowRows": "Show the data for this number",
   "sqlDashboard.drilldownNextPage": "Next page of chart points",
   "sqlDashboard.drilldownPageRange": "Showing {{start}}–{{end}} of {{total}}",
   "sqlDashboard.drilldownPreviousPage": "Previous page of chart points",

@@ -15,6 +15,9 @@ import {
 import { loadSiteContentFromDisk } from "../lib/site-content-node";
 import { inventoryPublicAssets } from "../nitro.config";
 import { DOCS_LOCALES, sitePathForLocale } from "./components/docs-locale";
+import { storeApps } from "./components/store-site/store-content";
+import { buildStorePages } from "./components/store-site/store-pages";
+import enUS from "./i18n/en-US";
 import {
   SITE_URL,
   buildAgentWebPages,
@@ -73,6 +76,17 @@ describe("docs agent web generation", () => {
       expect(paths).toContain("/es-es/privacy/");
       expect(paths).toContain("/es-es/legal/acceptable-use/");
       expect(paths).toContain("/apps/calendar/");
+      expect(buildStorePages("false")).toEqual([]);
+      expect(
+        paths.filter((path) => path.startsWith("/apps/store/")).sort(),
+      ).toEqual(storeApps.map((app) => "/apps/store/" + app.id + "/").sort());
+      const figcraft = pages.find(
+        (page) => page.path === "/apps/store/figcraft/",
+      );
+      expect(figcraft?.markdown).toContain(enUS.store.summaries.figcraft);
+      expect(figcraft?.markdown).toContain(
+        "https://github.com/storytold/figcraft",
+      );
     },
     AGENT_WEB_GENERATION_TIMEOUT_MS,
   );
@@ -516,7 +530,7 @@ describe("docs agent web generation", () => {
     const terms = pages.find((page) => page.path === "/es-es/terms/");
 
     expect(privacy?.markdown).toContain(
-      "# Agent-Native Privacy Policy\n\nUpdated September 3, 2026\nEffective date: September 3, 2026",
+      "# Agent-Native Privacy Policy\n\nUpdated December 16, 2026\nEffective date: September 3, 2026",
     );
     expect(terms?.markdown).toContain("/es-es/legal/acceptable-use/");
     expect(terms?.markdown).not.toContain("](/legal/acceptable-use)");

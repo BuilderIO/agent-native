@@ -1,14 +1,55 @@
 import enUS from "./en-US";
 
 const deDE = {
+  guides: {
+    mods: "Mods",
+    appTitle: "Deine erste Desktop-App",
+    appIntro:
+      "Probiere FigCraft auf einem Mac mit Apple-Chip aus. Du kannst ohne KI-Anbieter zeichnen und speichern.",
+    install: "Agent-Native installieren",
+    installBody:
+      "Öffne die DMG-Datei, ziehe Agent-Native in den Programme-Ordner und starte es dort. Mit Set up later und Start without an agent überspringst du die Einrichtung.",
+    open: "FigCraft öffnen",
+    openBody:
+      "Suche im App Store nach FigCraft und wähle Get. Öffne es über My Apps, erstelle eine Datei und zeichne ein Rechteck.",
+    save: "Speichern und erneut öffnen",
+    saveBody:
+      "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
+  },
   store: {
-    title: "Apps, die sich jedem Menschen anpassen",
-    tagline: "Apps mit Agenten herunterladen und anpassen.",
-    start: "Starte mit einer Open-Source-App, die du ohnehin nutzen möchtest.",
+    storeName: "Store",
+    discover: "Entdecken",
+    appsAndMods: "Apps und Mods",
+    openInApp: "In der App öffnen",
+    openInAgentNative: "In Agent-Native öffnen",
+    seeAllMods: "Alle Mods ansehen",
+    seeAll: "Alle anzeigen",
+    featured: "Empfohlene Apps",
+    creative: "Kreativtools",
+    communication: "Kommunikation",
+    data: "Daten und Diagramme",
+    media: "Audio und Video",
+    popularMods: "Beliebte Mods",
+    searchMods: "Mods suchen",
+    viewMod: "Mod ansehen",
+    sort: "Sortieren nach",
+    category: "Kategorie",
+    stars: "GitHub-Sterne",
+    name: "Name",
+    productivity: "Produktivität",
+    documents: "Dokumente und Notizen",
+    utilities: "Browser und Hilfsprogramme",
+    develop: "Entwicklertools",
+    modsShelf: "Kostenlose Mods",
+    title: "Apps, die sich dir anpassen.",
+    tagline:
+      "Starte mit kostenlosen Open-Source-Apps. Installiere Community-Mods oder sage deinem Agenten, was du ändern möchtest.",
+    demo: "Installiere zwei FigCraft-Mods und bitte Claude um ein Werkzeug nur für Text.",
+    steps: "Ein ganzer Store voller kostenloser, unbegrenzt anpassbarer Apps.",
+    start:
+      "Sortiere E-Mails, plane deine Woche, schreibe Code oder skizziere ein Design.",
     browseAll: "Alle Apps ansehen",
-    photoTitle: "PhotoCraft in Aktion",
-    photoEdit:
-      "Mit der Einstellungsebene für Farbton und Sättigung in PhotoCraft wird Blau zu Türkis. Blende die Ebene zum Vergleich aus und wieder ein.",
+    mods: "Kostenlose Mods",
     create: "Erstelle deine eigene App.",
     framework:
       "Mit dem Agent-Native Framework können Menschen und Agenten dieselben Werkzeuge und Daten nutzen und die App gemeinsam anpassen.",
@@ -16,8 +57,7 @@ const deDE = {
     download: "Für macOS herunterladen",
     browse: "Apps entdecken",
     apps: "Anwendungen",
-    intro:
-      "Entdecke {{total}} Open-Source-Apps. Die Desktop-Unterstützung variiert.",
+    intro: "Entdecke kostenlose Open-Source-Apps.",
     search: "Apps suchen",
     results: "Ergebnisse",
     more: "Weitere Apps",
@@ -28,6 +68,7 @@ const deDE = {
     all: "Alle Apps",
     get: "Agent-Native herunterladen",
     source: "Quellcode ansehen",
+    concept: "Konzeptvorschau",
     explore: "Mehr entdecken",
     open: "{{app}} öffnen",
     desktop: "Desktop-Vorschau",
@@ -35,7 +76,34 @@ const deDE = {
     project: "Quellprojekt",
     pause: "{{app}}-Demo pausieren",
     play: "{{app}}-Demo abspielen",
+    view: "App ansehen",
+    promptTitle: "Beschreibe eine Änderung und sieh das Ergebnis.",
+    promptBody:
+      "Sag deinem Agenten in einfachen Worten, was du möchtest. Sieh zu, wie er die App anpasst.",
+    selectionTitle: "Ein Agent für deine Apps.",
+    selectionBody:
+      "Markiere @Claude in FigCraft, um das Poster zu ändern und direkt in deine Präsentation einzufügen.",
+    installTitle: "Mods auswählen und zusammen installieren.",
+    installBody:
+      "Wähle für T3 Code eine einfache Seitenleiste und einen Posteingang für offene Fragen und installiere beides auf einmal.",
+    sidebarMod: "Chats anheften und Antworten schnell erkennen.",
+    pickerMod: "Zeige deinem Agenten das Seitenelement, das er ändern soll.",
+    cornersMod: "Weniger abgerundete Schaltflächen und Felder.",
+    scrollMod: "Scrollleisten leichter greifen.",
     summaries: {
+      appflowy: "Plane Projekte mit Notizen und Datenbanken.",
+      dbeaver: "Frage Datenbanken ab und prüfe Tabellen.",
+      posthog: "Erkunde Dashboards aus deinem PostHog-Projekt.",
+      plannotator: "Kommentiere Pläne und prüfe Änderungen.",
+      hyperframes: "Zeige mit HTML erstellte Animationen an.",
+      clips: "Nimm deinen Bildschirm auf und teile eine Anleitung.",
+      design: "Erstelle Apps auf einer unendlichen Leinwand.",
+      mail: "Lies und beantworte E-Mails in deinem Gmail-Postfach.",
+      calendar: "Synchronisiere deinen bestehenden Google Kalender.",
+      "super-productivity": "Plane Aufgaben und erfasse deine Zeit.",
+      readest: "Lies E-Books, markiere Textstellen und mache Notizen.",
+      marimo: "Untersuche Daten in einem reaktiven Python-Notebook.",
+      drawdb: "Entwirf Datenbanktabellen und generiere SQL.",
       figcraft: "Gestalte Oberflächen und interaktive Prototypen.",
       photocraft: "Bearbeite Fotos, Masken und PSD-Ebenen.",
       vectorcraft: "Zeichne Vektoren und passe Pfade an.",
@@ -56,11 +124,11 @@ const deDE = {
         "Importiere OneNote-Dateien. Beim Schließen des Tabs gehen Änderungen verloren.",
       mailcraft: "Erkunde Beispielpostfach, Kalender und Kontakte offline.",
       artcraft: "Erstelle Bilder und Videos mit KI.",
-      "craft-launcher": "Durchsuche eine Offlinekopie des ArtCraft-Katalogs.",
       anicraft: "Animiere 2D-Vektorgrafiken.",
       fontcraft: "Vergleiche und ordne Schriften.",
       loopcraft: "Programmiere Beats und arrangiere Songs.",
       stencilcraft: "Gestalte Schablonen für den Zuschnitt.",
+      opencode: "Schreibe und bearbeite Code mit dem KI-Modell deiner Wahl.",
       t3: "Verwalte Programmieragenten und Projekte.",
       excalidraw: "Skizziere Ideen auf einem gemeinsamen Whiteboard.",
       mermaid: "Erzeuge Fluss- und Sequenzdiagramme aus Text.",
@@ -70,6 +138,36 @@ const deDE = {
       svgedit: "Zeichne Symbole und bearbeite SVGs.",
       jspaint: "Male mit klassischen Pixelpinseln.",
       graphviz: "Visualisiere DOT-Graphen und exportiere Diagramme.",
+      memos: "Halte schnelle Notizen in einem privaten Notizbuch fest.",
+      "open-webui":
+        "Chatte mit KI-Modellen, die du verbindest, in einem privaten Arbeitsbereich.",
+      zen: "Surfe in Arbeitsbereichen mit vertikalen Tabs und geteilten Ansichten.",
+      syncthing: "Halte Ordner privat mit deinen anderen Geräten synchron.",
+      openslide:
+        "Erstelle interaktive Präsentationen in React und präsentiere direkt aus demselben Projekt.",
+      brave: "Blockiere Tracker und frage Leo zur Seite, die du gerade liest.",
+      univer:
+        "Erstelle Tabellen und frage deinen Agenten zu ausgewählten Zellen.",
+      mailspring:
+        "Lies E-Mails mehrerer Konten in einem tastaturfreundlichen Posteingang.",
+      "code-server":
+        "Bearbeite ein lokales Projekt mit Open VSX-Erweiterungen und einem privaten Profil.",
+      zed: "Bearbeite Code in einem nativen, GPU-beschleunigten Editor mit isoliertem Profil.",
+      ghostty:
+        "Nutze ein schnelles, natives Terminal mit geteilten Ansichten und Tabs.",
+      openclaw:
+        "Betreibe einen privaten lokalen Agenten-Arbeitsbereich mit Control UI.",
+      markmap: "Verwandle Markdown-Gliederungen in interaktive Mindmaps.",
+      worldmonitor:
+        "Erkunde ein öffentliches Nachrichten-Dashboard. Einstellungen werden beim Schließen zurückgesetzt.",
+      openpencil:
+        "Verwandle Figma-Dateien in bearbeitbare Layouts und exportiere React-Code.",
+      sculta:
+        "Modelliere 3D-Teile für Web und Druck und exportiere sie als .glb, .stl oder .step.",
+      comfyui: "Erstelle Bild-Workflows aus Knoten.",
+      pixelorama: "Zeichne Pixel Art und animiere Sprites Bild für Bild.",
+      opencut:
+        "Schneide Clips und ordne Video, Audio und Titel auf einer Zeitleiste an.",
     },
   },
   siteContent: {
@@ -202,9 +300,10 @@ const deDE = {
     translationViewOriginal: "Original auf Englisch ansehen",
   },
   search: {
-    dialogLabel: "Dokumentation durchsuchen",
-    placeholder: "Dokumentation durchsuchen...",
-    empty: "Tippe, um die gesamte Dokumentation zu durchsuchen",
+    dialogLabel: "Suche",
+    placeholder: "Suche…",
+    empty: "Apps, Mods und Dokumentation durchsuchen",
+    loading: "Dokumentation wird durchsucht…",
     toggleChatSidebar: "Chat-Seitenleiste umschalten",
     loadError: "Die Suche konnte nicht geladen werden. Erneut versuchen.",
     retry: "Erneut versuchen",
@@ -656,7 +755,7 @@ const deDE = {
       body: "Agent und UI nutzen dieselben Funktionen. Bring dein eigenes LLM mit und deploye überall.",
     },
     footer: {
-      tagline: "Das Framework für agentische Anwendungen.",
+      tagline: "Apps, die sich dir anpassen.",
       framework: "Framework",
       ecosystem: "Ökosystem",
       community: "Community",
@@ -695,19 +794,19 @@ const deDE = {
     launchApps: {
       mail: {
         name: "Mail",
-        description: "E-Mails lesen, organisieren und beantworten.",
+        description: "Lies und beantworte E-Mails in deinem Gmail-Postfach.",
       },
       calendar: {
         name: "Kalender",
-        description: "Die Woche planen und Termine vereinbaren.",
+        description: "Synchronisiere deinen bestehenden Google Kalender.",
       },
       content: {
         name: "Dokumente",
-        description: "Gemeinsame Dokumente schreiben und organisieren.",
+        description: "Synchronisiere Seiten aus deinem Notion-Workspace.",
       },
       "team-chat": {
         name: "Teamchat",
-        description: "Teamgespräche in Kanälen und Threads führen.",
+        description: "Verbinde den Slack-Workspace deines Teams.",
       },
       design: {
         name: "Design",
@@ -2357,8 +2456,17 @@ const deDE = {
     },
   },
   downloadPage: {
+    getNotified: "Benachrichtigen lassen",
     title: "Agent-Native herunterladen",
-    body: "Probieren Sie agentische Apps für Meetings, Design, Präsentationen, Daten, Terminplanung, E-Mail und mehr aus – alles in einer Desktop-App.",
+    body: "Verfügbar für Macs mit Apple Chip. Trag dich unten für Windows oder Linux ein, um zum Start eine E-Mail zu erhalten.",
+    bodyWithIntel:
+      "Verfügbar für Macs mit Apple Chip oder Intel. Trag dich unten für Windows oder Linux ein, um zum Start eine E-Mail zu erhalten.",
+    bodyWithLinux:
+      "Verfügbar für Mac und Linux. Trag dich unten für Windows ein, um zum Start eine E-Mail zu erhalten.",
+    installLinux:
+      "Mach die heruntergeladene .AppImage-Datei mit chmod +x ausführbar und starte sie dann.",
+    joined:
+      "Du stehst auf der Warteliste. Wir melden uns per E-Mail, sobald es so weit ist.",
     openDesktop: "Agent-Native öffnen",
     downloadInstaller: "Installer herunterladen",
     downloadStarted: "Download gestartet",
@@ -2381,8 +2489,15 @@ const deDE = {
     platforms: {
       mac: {
         primary: "Für Apple Silicon herunterladen",
+        primaryIntel: "Für Intel herunterladen",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      linux: {
+        primary: "Für Linux (x64) herunterladen",
+        primaryArm64: "Für Linux (arm64) herunterladen",
+        gridPrimary: "x64",
+        gridAlternative: "arm64",
       },
     },
   },

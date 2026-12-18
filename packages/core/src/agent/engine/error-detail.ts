@@ -81,6 +81,24 @@ export const PROVIDER_TRANSIENT_REJECTION_ERROR_CODE =
 
 export const PROVIDER_RATE_LIMITED_ERROR_CODE = "provider_rate_limited";
 
+const STUDIO_LIMIT_PATTERN =
+  /^(?:Error: )?(?:(Daily credit limit reached\.)|This workspace's monthly credit limit is reached\.)/;
+
+/**
+ * Design's Studio credit cap. Its 429 body can arrive coded as plain
+ * `rate_limited` (the status fallback), so it is recognised by its
+ * server-authored text.
+ */
+export function studioLimitKind(text: string): "daily" | "monthly" | null {
+  const match = STUDIO_LIMIT_PATTERN.exec(text);
+  if (!match) return null;
+  return match[1] ? "daily" : "monthly";
+}
+
+export function isStudioLimitMessage(text: string): boolean {
+  return studioLimitKind(text) !== null;
+}
+
 export function isCreditsLimitErrorCode(errorCode?: string): boolean {
   const code = errorCode?.trim().toLowerCase();
   return code === "http_402" || code?.startsWith("credits-limit") === true;
@@ -357,6 +375,10 @@ function wrappedHttpStatus(err: unknown): number | undefined {
   return undefined;
 }
 
+// A 429 from our own daily cap must not be retagged `http_429`: the client
+// renders that as a provider rate limit and hides the reset time.
+export const AN_STUDIO_LIMIT_ERROR_CODE = "an_studio_limit_reached";
+
 export function classifyProviderError(
   err: unknown,
   timedOut = false,
@@ -410,6 +432,14 @@ export function classifyProviderError(
         : undefined;
 
   const retryAfterMs = extractRetryAfterMs(err);
+
+  const explicitCode = (err as { errorCode?: unknown } | null)?.errorCode;
+  if (explicitCode === AN_STUDIO_LIMIT_ERROR_CODE) {
+    return {
+      errorCode: explicitCode,
+      ...(statusCode !== undefined ? { statusCode } : {}),
+    };
+  }
 
   return {
     // Tag every known status as `http_<status>` (not just 401) so a rate limit

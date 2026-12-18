@@ -740,4 +740,20 @@ describe("DashboardPanelChart", () => {
       container.querySelector("[data-chart-point-limit]")?.textContent,
     ).toBe('sqlDashboard.chartPointLimitNewest {"shown":"400","total":"450"}');
   });
+
+  it("opens a metric tile's drill-down when a click handler is passed", async () => {
+    const onDatumClick = vi.fn();
+    await render(
+      <DashboardPanelChart
+        panel={panel("metric", { yKey: "people" })}
+        rows={[{ people: 130 }]}
+        onDatumClick={onDatumClick}
+      />,
+    );
+    const tile = container.querySelector<HTMLButtonElement>(
+      'button[title="sqlDashboard.metricShowRows"]',
+    );
+    await act(async () => tile?.click());
+    expect(onDatumClick).toHaveBeenCalledWith({ x: "", value: 130 });
+  });
 });

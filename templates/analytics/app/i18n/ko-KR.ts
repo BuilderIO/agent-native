@@ -725,7 +725,7 @@ export default {
     uploadFile: "파일 업로드",
     googleSheetsExport: "Google Sheets 내보내기",
     googleSheetsExportDescription:
-      "공유 Google 연결을 통해 대시보드 보고서를 Google Sheets로 내보냅니다.",
+      "대시보드 보고서를 내 Google 드라이브의 Google Sheets로 내보냅니다.",
     connected: "연결됨",
     googleSheets: "Google Sheets",
     open: "열려 있는",
@@ -1364,6 +1364,9 @@ export default {
     collapseDescription: "설명 접기",
     expandDescription: "설명 펼치기",
     drilldownChartPoints: "차트 데이터 포인트",
+    drilldownMetricAggregateOnly:
+      "이 타일에는 레코드 쿼리가 없으므로 타일 자체 쿼리의 결과를 표시합니다.",
+    chartCsvIncomplete: "불완전한 내보내기: 쿼리가 행의 일부만 반환했습니다.",
     drilldownPreviousPage: "차트 데이터 포인트 이전 페이지",
     drilldownNextPage: "차트 데이터 포인트 다음 페이지",
     drilldownPageRange: "총 {{total}}개 중 {{start}}–{{end}}개 표시",
@@ -2206,6 +2209,12 @@ export default {
   semanticLayer: {
     addDefinition: "정의 추가",
     adminOnlyNote: "조직 관리자만 정의를 변경할 수 있습니다.",
+    dbtEmpty: "아직 dbt 지표가 없습니다.",
+    dbtLoadFailed: "dbt 지표를 불러오지 못했습니다. 다시 시도하세요.",
+    dbtNotConnected:
+      "설정 › 통합에서 dbt Cloud를 연결하면 여기에 지표가 표시됩니다.",
+    dbtPartial: "일부 dbt 지표를 읽지 못했습니다.",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "정의",
     edit: "편집",
     editNamed: "{{name}} 편집",

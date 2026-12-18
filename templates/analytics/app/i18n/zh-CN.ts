@@ -691,7 +691,7 @@ export default {
     uploadFile: "上传文件",
     googleSheetsExport: "Google Sheets 导出",
     googleSheetsExportDescription:
-      "通过共享的 Google 连接将仪表板报告导出到 Google Sheets。",
+      "将仪表板报告导出到您自己 Google 云端硬盘中的 Google Sheets。",
     connected: "已连接",
     googleSheets: "Google Sheets",
     open: "打开",
@@ -1310,6 +1310,9 @@ export default {
     collapseDescription: "折叠说明",
     expandDescription: "展开说明",
     drilldownChartPoints: "图表数据点",
+    drilldownMetricAggregateOnly:
+      "此卡片没有记录查询，因此这里显示的是卡片自身查询的结果。",
+    chartCsvIncomplete: "导出不完整：查询仅返回了部分行。",
     drilldownPreviousPage: "上一页图表数据点",
     drilldownNextPage: "下一页图表数据点",
     drilldownPageRange: "显示第 {{start}}–{{end}} 项，共 {{total}} 项",
@@ -2114,6 +2117,11 @@ export default {
   semanticLayer: {
     addDefinition: "添加定义",
     adminOnlyNote: "只有组织管理员可以修改定义。",
+    dbtEmpty: "尚无 dbt 指标。",
+    dbtLoadFailed: "无法加载 dbt 指标。请重试。",
+    dbtNotConnected: "在 设置 › 集成 中连接 dbt Cloud，即可在此列出其指标。",
+    dbtPartial: "部分 dbt 指标无法读取。",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "定义",
     edit: "编辑",
     editNamed: "编辑 {{name}}",

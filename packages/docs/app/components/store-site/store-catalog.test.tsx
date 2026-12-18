@@ -1,0 +1,149 @@
+// @vitest-environment jsdom
+
+import { cleanup, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import { afterEach, expect, it, vi } from "vitest";
+
+import { loader, meta } from "../../routes/apps.store.$slug";
+import { AppDetail, StoreApps } from "./store-apps";
+import { STORE_META, storeAppsMeta } from "./store-meta";
+
+vi.mock("@agent-native/core/client/i18n", async (original) => ({
+  ...(await original<typeof import("@agent-native/core/client/i18n")>()),
+  useLocale: () => ({ locale: "en-US" }),
+  useT: () => (key: string, options?: { defaultValue?: string }) =>
+    options?.defaultValue ?? key,
+}));
+afterEach(cleanup);
+
+function openStore(query: string) {
+  return render(
+    <MemoryRouter initialEntries={["/apps/?" + query]}>
+      <StoreApps />
+    </MemoryRouter>,
+  );
+}
+
+function loadApp(slug: string) {
+  return loader({
+    params: { slug },
+    request: new Request(
+      "https://www.agent-native.com/apps/store/" + slug + "/",
+    ),
+  });
+}
+
+it("publishes a matching app identity and Markdown link only for listed apps", () => {
+  const result = loadApp("figcraft");
+  if (!("app" in result)) throw new Error("Missing Store detail");
+  const { app } = result;
+  function tags(slug: string) {
+    return meta({
+      loaderData: { app: { ...app, id: slug } },
+      matches: [],
+      params: { slug },
+      location: {
+        pathname: "/apps/store/" + slug + "/",
+        search: "?q=unrelated",
+        hash: "",
+        state: null,
+        key: "default",
+      },
+    });
+  }
+  const listed = tags(app.id);
+  const url = "https://www.agent-native.com/apps/store/figcraft/";
+  expect(listed).toContainEqual(
+    expect.objectContaining({
+      rel: "alternate",
+      type: "text/markdown",
+      href: url.slice(0, -1) + ".md",
+    }),
+  );
+  expect(listed).toContainEqual({
+    "script:ld+json": expect.objectContaining({
+      "@graph": expect.arrayContaining([
+        expect.objectContaining({
+          "@type": "SoftwareApplication",
+          name: "FigCraft",
+          url,
+        }),
+        expect.objectContaining({ "@type": "BreadcrumbList" }),
+      ]),
+    }),
+  });
+  const retired = tags("retired-app");
+  expect(retired).toContainEqual({ name: "robots", content: "noindex" });
+  expect(retired).not.toContainEqual(
+    expect.objectContaining({ type: "text/markdown" }),
+  );
+});
+
+it("finds the four public Agent-Native apps in Store search", () => {
+  const { container } = openStore("tab=apps&q=Agent-Native");
+  function paths(selector: string) {
+    return Array.from(
+      container.querySelectorAll<HTMLAnchorElement>(selector),
+      (link) => link.pathname,
+    ).sort((a, b) => a.localeCompare(b));
+  }
+  expect(paths('a[href^="/apps/"]:not([href^="/apps/store/"])')).toEqual([
+    "/apps/clips/",
+    "/apps/design/",
+  ]);
+  expect(paths("[data-app-rows] a")).toEqual([
+    "/apps/store/calendar/",
+    "/apps/store/clips/",
+    "/apps/store/design/",
+    "/apps/store/mail/",
+  ]);
+});
+
+it.each(["mail", "calendar"])(
+  "opens %s in Desktop without sending visitors to a different template",
+  (slug) => {
+    const result = loadApp(slug);
+    if (!("app" in result)) throw new Error("Missing public app");
+    render(
+      <MemoryRouter>
+        <AppDetail app={result.app} />
+      </MemoryRouter>,
+    );
+    expect(
+      screen
+        .getByRole("link", { name: "store.openInAgentNative" })
+        .getAttribute("href"),
+    ).toBe("agentnative-app://store/app/" + slug);
+    expect(
+      screen.getByRole("link", { name: "store.download" }).getAttribute("href"),
+    ).toBe("/download/");
+    expect(screen.queryByRole("link", { name: "store.source" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "store.view" })).toBeNull();
+  },
+);
+
+it.each(["docs", "merge", "chat", "tasks", "meetings", "content"])(
+  "returns a 404 for a shared non-Store app URL (%s)",
+  (slug) => {
+    expect(loadApp(slug)).toMatchObject({ data: null, init: { status: 404 } });
+  },
+);
+
+it.each([
+  ["merge-review-draft-tray", "merge"],
+  ["content-promise-checklist", "docs"],
+  ["meetings-to-tasks", "meetings"],
+  ["local-assistant-mentions", "agent-native"],
+])("falls back to the public Mods tab for a stale %s share", (mod, app) => {
+  const query = "tab=mods&mod=" + mod + "&app=" + app;
+  const { container } = openStore(query);
+  expect(storeAppsMeta("?" + query)).toEqual(STORE_META.apps);
+  expect((screen.getByRole("combobox") as HTMLSelectElement).value).toBe("all");
+  expect(
+    screen.getByRole("link", { name: "store.openInApp" }).getAttribute("href"),
+  ).toBe("agentnative-app://store/?tab=mods");
+  expect(container.querySelector('[href*="mod=' + mod + '"]')).toBeNull();
+  expect(
+    container.querySelector('[href*="mod=figcraft-agent-mentions"]'),
+  ).toBeTruthy();
+});

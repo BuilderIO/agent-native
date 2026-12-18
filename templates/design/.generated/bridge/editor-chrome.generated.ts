@@ -4517,27 +4517,33 @@ export const editorChromeBridgeScript: string = `"use strict";
         document.head.children,
         function(node) {
           var key = node.outerHTML;
-          present[key] = (present[key] || 0) + 1;
+          (present[key] || (present[key] = [])).push(node);
         }
       );
-      var anchor = document.head.firstChild;
+      var cursor = null;
       Array.prototype.slice.call(next.children).forEach(function(node) {
         var key = node.outerHTML;
-        if (present[key]) {
-          present[key] -= 1;
+        var match = present[key] && present[key].shift();
+        if (match) {
+          cursor = match;
           return;
         }
         var signature = previousSourceHtml === null ? headNodeSignature(node) : "";
         if (signature) {
           var existing = findHeadNodeBySignature(signature);
           if (existing) {
-            var nextAnchor = existing.nextSibling;
-            document.head.replaceChild(document.importNode(node, true), existing);
-            if (anchor === existing) anchor = nextAnchor;
+            var replacement = document.importNode(node, true);
+            document.head.replaceChild(replacement, existing);
+            cursor = replacement;
             return;
           }
         }
-        document.head.insertBefore(document.importNode(node, true), anchor);
+        var inserted = document.importNode(node, true);
+        document.head.insertBefore(
+          inserted,
+          cursor ? cursor.nextSibling : document.head.firstChild
+        );
+        cursor = inserted;
       });
       scheduleScreenRootStyleSnapshot();
     }
@@ -4841,7 +4847,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (el instanceof HTMLIFrameElement && !isSourceOwned(el) && el.getAttribute("aria-hidden") === "true" && el.offsetWidth === 0 && el.offsetHeight === 0) {
         return false;
       }
-      return !(isOverlayElement(el) || el.closest("[data-agent-native-edit-overlay]"));
+      return !(isOverlayElement(el) || el.closest("[data-agent-native-edit-overlay]") || // Sonner's toast region is app chrome, not a screen layer.
+      el.matches('section[aria-label^="Notifications"][aria-live]'));
     }
     function serializeRuntimeLayerSnapshot2(excludedRoot, preparedImageSources, unavailableImageSources) {
       var snapshot = serializeRuntimeLayerSnapshot(
@@ -25665,6 +25672,12 @@ export const editorChromeBridgeScript: string = `"use strict";
       var programmaticFlag = !!e && e.agentNativeProgrammaticTextEdit === true;
       var rawTargetFallback = programmaticFlag && !isRejectedRawTextEditTarget(eventTarget) ? eventTarget : null;
       var target = programmaticFlag ? rawTargetFallback || findTextEditTarget(eventTarget) : findTextEditTarget(elementFromEditorPoint(e.clientX, e.clientY)) || findTextEditTarget(eventTarget) || rawTargetFallback;
+      if (!target && !programmaticFlag && eventTarget) {
+        var dataTextHost = eventTarget.closest(
+          "[" + TEXT_FROM_DATA_ATTRIBUTE + "]"
+        );
+        if (dataTextHost && hasTextContent(dataTextHost)) target = dataTextHost;
+      }
       if (!target || target.nodeType !== 1) {
         if (!programmaticFlag) {
           var descendHit = elementFromEditorPoint(e.clientX, e.clientY);
@@ -25697,15 +25710,6 @@ export const editorChromeBridgeScript: string = `"use strict";
               postElementSelect(selectedEl, e);
             }
           }
-        }
-        return;
-      }
-      if (target.closest("[" + TEXT_FROM_DATA_ATTRIBUTE + "]") || target.querySelector("[" + TEXT_FROM_DATA_ATTRIBUTE + "]")) {
-        var dataTextFallback = selectionTargetForHit(target);
-        if (dataTextFallback && !isLayerInteractionBlocked(dataTextFallback)) {
-          selectedEl = dataTextFallback;
-          positionOverlay(selectionOverlay, selectedEl);
-          postElementSelect(selectedEl, e);
         }
         return;
       }

@@ -195,11 +195,17 @@ function AddSkillSteps({
       return true;
     } catch (failure) {
       if (generation.current !== run) return false;
-      setError(errorText(failure));
+      setError(importProblem(failure));
       setGithubApp(githubConnectApp(failure));
       return false;
     }
   };
+
+  // A gateway timeout comes back with no message of its own.
+  const importProblem = (failure: unknown): string =>
+    (failure as RefusedImport | null)?.status === 504
+      ? t("agentChat.settingsResources.skills.import.timedOut")
+      : errorText(failure);
 
   const filesProblem = (failure: unknown): string => {
     if (!(failure instanceof SkillFilesError)) return errorText(failure);
@@ -306,7 +312,7 @@ function AddSkillSteps({
         });
         if (!refreshed || generation.current !== run) return;
       }
-      setError(errorText(failure));
+      setError(importProblem(failure));
       setGithubApp(githubConnectApp(failure));
     }
   };

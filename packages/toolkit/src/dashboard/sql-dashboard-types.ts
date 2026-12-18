@@ -114,6 +114,31 @@ export const CHART_VALUE_FORMATTERS = [
 
 export type ChartValueFormatter = (typeof CHART_VALUE_FORMATTERS)[number];
 
+/** How a matched or scaled table cell is tinted. */
+export type ConditionalTone = "positive" | "negative" | "warning";
+
+export interface ConditionalFormatRule {
+  /**
+   * Comparisons read the cell as the query returned it ("$1,200" and
+   * durations included), not as the column format displays it: a percent
+   * column holding 0.12 compares as 0.12. "=" and "!=" also match text.
+   */
+  op: ">" | ">=" | "<" | "<=" | "=" | "!=";
+  value: number | string;
+  tone: ConditionalTone;
+}
+
+/** Table only: tint a column's cells by their value. */
+export interface ColumnConditionalFormat {
+  /** Checked in order; the first rule that matches tints the cell. */
+  rules?: ConditionalFormatRule[];
+  /**
+   * Tints every number from the column's lowest to its highest value. Rules
+   * win over the scale for the cells they match.
+   */
+  scale?: "higher-is-better" | "lower-is-better";
+}
+
 export interface TableColumnConfig {
   key: string;
   label?: string;
@@ -121,6 +146,7 @@ export interface TableColumnConfig {
   linkKey?: string;
   hidden?: boolean;
   width?: number;
+  conditionalFormat?: ColumnConditionalFormat | undefined;
 }
 
 export interface PivotConfig {
@@ -197,10 +223,17 @@ export interface SqlPanelConfig {
   valueLabels?: Record<string, string>;
   comparison?: MetricComparisonConfig;
   sortable?: boolean;
+  /**
+   * Table only: a column holding each row's rollup level, such as
+   * `GROUPING(region) + GROUPING(product)` from a `GROUP BY ROLLUP` query.
+   * Rows above 0 draw as subtotals in query order, the highest as the grand
+   * total; the column itself is hidden and header sorting is off.
+   */
+  subtotalKey?: string;
   columns?: TableColumnConfig[];
   /** Table only: columns a clicked row can be split by in the side panel. */
   breakdowns?: PanelBreakdown[];
-  /** Record query for a clicked chart point; uses drillX, drillXIsNull and drillSeries variables. */
+  /** Record query for a clicked chart point or metric tile; uses drillX, drillXIsNull and drillSeries variables. */
   drilldown?: PanelDrilldown | null;
   limit?: number;
   /** Bar only: "horizontal" draws a bar per category from the left axis. */

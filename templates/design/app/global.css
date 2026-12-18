@@ -207,6 +207,24 @@ svg[data-design-icon] {
   --agent-kit-user-message-surface: var(--surface-raised);
 }
 
+[data-design-agent-panel] .agentkit-chat-footer {
+  padding-block-end: max(var(--space-2), env(safe-area-inset-bottom));
+}
+
+[data-design-agent-panel]
+  [data-agentkit-host-suggestions-layout="wrap"]
+  [data-agent-suggestion-chip="true"] {
+  block-size: auto;
+  max-inline-size: 100%;
+  min-block-size: var(--control-height-3);
+  min-inline-size: 0;
+  padding-block: var(--space-1);
+  justify-content: flex-start;
+  overflow-wrap: anywhere;
+  text-align: start;
+  white-space: normal;
+}
+
 [data-design-agent-panel]
   [data-agent-composer-slot="area"][data-agent-composer-variant="default"] {
   padding: 0;

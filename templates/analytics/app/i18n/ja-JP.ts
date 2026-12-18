@@ -742,7 +742,7 @@ export default {
     uploadFile: "ファイルをアップロードする",
     googleSheetsExport: "Google スプレッドシートへのエクスポート",
     googleSheetsExportDescription:
-      "共有 Google 接続を使用してダッシュボードレポートを Google スプレッドシートにエクスポートします。",
+      "ダッシュボードレポートを自分の Google ドライブの Google スプレッドシートにエクスポートします。",
     connected: "接続済み",
     googleSheets: "Google Sheets",
     open: "開ける",
@@ -1388,6 +1388,10 @@ export default {
     collapseDescription: "説明を折りたたむ",
     expandDescription: "説明を展開する",
     drilldownChartPoints: "グラフのデータポイント",
+    drilldownMetricAggregateOnly:
+      "このタイルにはレコードクエリがないため、タイル自身のクエリ結果を表示しています。",
+    chartCsvIncomplete:
+      "不完全なエクスポート: クエリは行の一部のみを返しました。",
     drilldownPreviousPage: "グラフのデータポイントの前のページ",
     drilldownNextPage: "グラフのデータポイントの次のページ",
     drilldownPageRange: "全{{total}}件中{{start}}～{{end}}件を表示",
@@ -2259,6 +2263,13 @@ export default {
   semanticLayer: {
     addDefinition: "定義を追加",
     adminOnlyNote: "組織の管理者のみが定義を変更できます。",
+    dbtEmpty: "dbt のメトリクスはまだありません。",
+    dbtLoadFailed:
+      "dbt のメトリクスを読み込めませんでした。もう一度お試しください。",
+    dbtNotConnected:
+      "設定 › 連携 で dbt Cloud を接続すると、ここにメトリクスが表示されます。",
+    dbtPartial: "一部の dbt メトリクスを読み取れませんでした。",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "定義",
     edit: "編集",
     editNamed: "{{name}} を編集",

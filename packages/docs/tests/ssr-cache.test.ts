@@ -29,6 +29,17 @@ function assetsBlockOf(headers: string): string {
 }
 
 describe("Docs SSR cache key wrapper", () => {
+  it.each(["/apps/", "/ja-jp/apps/_.data"])(
+    "varies the Store response by its filters at %s",
+    (pathname) => {
+      const headers = new Headers();
+      applyDocsSsrCacheKeyHeaders(headers, { pathname });
+      expect(headers.get("netlify-vary")).toBe(
+        "query=_routes|index|preview|appsCutover|tab|app|mod|category|q",
+      );
+    },
+  );
+
   afterEach(() => {
     vi.unstubAllEnvs();
   });
@@ -48,6 +59,21 @@ describe("Docs SSR cache key wrapper", () => {
     applyDocsSsrCacheKeyHeaders(headers);
 
     expect(headers.get("netlify-vary")).toBe("query=_routes|index");
+  });
+
+  it.each([
+    "/framework/",
+    "/fr-fr/framework",
+    "/docs/desktop/",
+    "/es-es/docs/mods.data",
+    "/apps/store/figcraft/_.data",
+  ])("separates public 404s and Store previews for %s", (pathname) => {
+    vi.stubEnv("NETLIFY", "true");
+    const headers = new Headers({ "netlify-vary": "query=_routes|index" });
+
+    applyDocsSsrCacheKeyHeaders(headers, { pathname });
+
+    expect(headers.get("netlify-vary")).toBe("query=_routes|index|preview");
   });
 
   it("preserves full-query variation for query-sensitive docs responses", () => {

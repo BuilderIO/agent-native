@@ -610,6 +610,7 @@ interface PackageShard {
 interface Lane {
   lane: string;
   filters: string;
+  installFilter: string;
   packages: string[];
   packageShards: PackageShard[];
   files: number;
@@ -867,9 +868,14 @@ function toLanes(bins: LaneBin[], coreMode: "changed" | "full"): Lane[] {
       const packages = b.items
         .filter((item) => !item.shard)
         .map((item) => item.name);
+      const installed = b.items.map((item) => item.name);
       return {
         lane: `lane-${i + 1}`,
         filters: packages.map((p) => `--filter ${p}`).join(" "),
+        // Core tests load templates and plugins outside Core's dependency graph.
+        installFilter: b.coreShard
+          ? ""
+          : `{.} ${[...new Set(installed)].map((n) => `${n}...`).join(" ")}`,
         packages,
         packageShards: b.items.flatMap((item) =>
           item.shard
