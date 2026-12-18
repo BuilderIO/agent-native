@@ -4,7 +4,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
-import { loader } from "../../routes/apps.store.$slug";
+import { loader, meta } from "../../routes/apps.store.$slug";
 import { AppDetail, StoreApps } from "./store-apps";
 import { STORE_META, storeAppsMeta } from "./store-meta";
 
@@ -32,6 +32,51 @@ function loadApp(slug: string) {
     ),
   });
 }
+
+it("publishes a matching app identity and Markdown link only for listed apps", () => {
+  function tags(slug: string) {
+    const result = loadApp(slug);
+    if (!("app" in result)) throw new Error("Missing Store detail");
+    return meta({
+      loaderData: result,
+      matches: [],
+      params: { slug },
+      location: {
+        pathname: "/apps/store/" + slug + "/",
+        search: "?q=unrelated",
+        hash: "",
+        state: null,
+        key: "default",
+      },
+    });
+  }
+  const listed = tags("figcraft");
+  const url = "https://www.agent-native.com/apps/store/figcraft/";
+  expect(listed).toContainEqual(
+    expect.objectContaining({
+      rel: "alternate",
+      type: "text/markdown",
+      href: url.slice(0, -1) + ".md",
+    }),
+  );
+  expect(listed).toContainEqual({
+    "script:ld+json": expect.objectContaining({
+      "@graph": expect.arrayContaining([
+        expect.objectContaining({
+          "@type": "SoftwareApplication",
+          name: "FigCraft",
+          url,
+        }),
+        expect.objectContaining({ "@type": "BreadcrumbList" }),
+      ]),
+    }),
+  });
+  const retired = tags("readest");
+  expect(retired).toContainEqual({ name: "robots", content: "noindex" });
+  expect(retired).not.toContainEqual(
+    expect.objectContaining({ type: "text/markdown" }),
+  );
+});
 
 it("finds the four public Agent-Native apps in Store search", () => {
   const { container } = openStore("tab=apps&q=Agent-Native");

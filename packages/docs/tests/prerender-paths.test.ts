@@ -49,6 +49,8 @@ describe("buildPrerenderPaths", () => {
     expect(paths).toContain("/ja-jp/docs/actions-overview/");
     expect(paths).toContain("/about/");
     expect(paths).toContain("/apps/calendar/");
+    expect(paths).toContain("/apps/store/figcraft/");
+    expect(paths).not.toContain("/apps/store/readest/");
     expect(paths.every((page) => !isRedirectedDocsPath(page))).toBe(true);
 
     expect(paths.filter((page) => page !== page.toLowerCase())).toEqual([]);
