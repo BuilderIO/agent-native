@@ -1,4 +1,5 @@
-import { existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
@@ -94,6 +95,25 @@ describe("Store categories", () => {
     expect(storeApps.map((app) => app.id)).toEqual(expected);
   });
 });
+
+it.each(["zen", "openclaw"])(
+  "refreshes the cached %s preview when its image changes",
+  (id) => {
+    const app = storeApps.find((entry) => entry.id === id);
+    if (!app) throw new Error(`Missing ${id} listing`);
+    const file = new URL(
+      `../../../public/store-preview/apps/${id}.webp`,
+      import.meta.url,
+    );
+    const revision = createHash("sha256")
+      .update(readFileSync(file))
+      .digest("hex")
+      .slice(0, 12);
+    expect(appScreenshots(app).at(0)?.src).toBe(
+      `/store-preview/apps/${id}.webp?v=${revision}`,
+    );
+  },
+);
 
 it("ships every advertised screenshot and unique mod destination", () => {
   const images = storeApps.flatMap((app) =>
