@@ -234,6 +234,10 @@ export async function writeAwarenessRow(
              WHERE doc_id = ? AND client_id = ?
            )`
       : `VALUES (?, ?, '', ?, ?, TRUE, ?, ?, NULL, ?)`;
+    // A token clear comes from the tab that owns the row even when its actor
+    // changed, and the tab's counter is shared across actors. Recording that
+    // clear's sequence fences off the owner's writes still in flight, which
+    // the resume-after-clear arm below would otherwise accept.
     const { rows } = await client.execute({
       sql: `INSERT INTO _collab_awareness
               (doc_id, client_id, state, last_seen, client_sequence, cleared,
@@ -250,6 +254,10 @@ export async function writeAwarenessRow(
               client_sequence = CASE
                 WHEN _collab_awareness.actor_email IS NOT DISTINCT FROM EXCLUDED.actor_email
                   THEN ${nextClientSequence}
+                WHEN _collab_awareness.client_sequence_raw = 0
+                     AND EXCLUDED.client_sequence_raw = 0
+                     AND EXCLUDED.client_sequence > _collab_awareness.client_sequence
+                  THEN EXCLUDED.client_sequence
                 ELSE _collab_awareness.client_sequence
               END,
               client_sequence_raw = CASE

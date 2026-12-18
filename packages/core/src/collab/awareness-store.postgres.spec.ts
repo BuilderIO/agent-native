@@ -90,6 +90,54 @@ describe("writeAwarenessRow on Postgres", () => {
     });
   });
 
+  it("bounds the resume to the usual advance past the clear", async () => {
+    await writeAwarenessRow("doc-bound", 44, "{}", 1_000, 1, false, "o@x.test");
+    await writeAwarenessRow("doc-bound", 44, "", 1_001, 4, true, "o@x.test");
+
+    await expect(
+      writeAwarenessRow("doc-bound", 44, "{}", 1_002, 261, false, "o@x.test"),
+    ).resolves.toBe(false);
+    await expect(
+      writeAwarenessRow("doc-bound", 44, "{}", 1_003, 260, false, "o@x.test"),
+    ).resolves.toBe(true);
+  });
+
+  it("refuses the owner's in-flight write after the tab's token clear under another actor", async () => {
+    const owner = (seq: number) =>
+      writeAwarenessRow(
+        "doc-token",
+        45,
+        `{"seq":${seq}}`,
+        1_000 + seq,
+        seq,
+        false,
+        "owner@x.test",
+        "tab-token-hash",
+      );
+    await owner(1);
+    await owner(2);
+    await owner(3);
+    await expect(
+      writeAwarenessRow(
+        "doc-token",
+        45,
+        "",
+        1_005,
+        5,
+        true,
+        "other@x.test",
+        "tab-token-hash",
+      ),
+    ).resolves.toBe(true);
+
+    await expect(owner(4)).resolves.toBe(false);
+
+    expect(await storedRow("doc-token", 45)).toMatchObject({
+      state: "",
+      cleared: true,
+    });
+  });
+
   it("does not let another actor resume over a cleared row", async () => {
     await writeAwarenessRow("doc-actor", 43, "{}", 1_000, 1, false, "a@x.test");
     await writeAwarenessRow("doc-actor", 43, "", 1_001, 2, true, "a@x.test");

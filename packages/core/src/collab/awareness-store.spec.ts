@@ -197,7 +197,11 @@ vi.mock("../db/client.js", async () => {
               ? 1
               : row.client_sequence + 1
             : incomingSequence
-          : row.client_sequence;
+          : row.client_sequence_raw === 0 &&
+              incomingRawSequence === 0 &&
+              incomingSequence > row.client_sequence
+            ? incomingSequence
+            : row.client_sequence;
         row.client_sequence_raw = sameActor
           ? sequence > MAX_AWARENESS_CLIENT_SEQUENCE
             ? sequence
