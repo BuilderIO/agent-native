@@ -3,6 +3,7 @@ import type { Mod } from "./store-mods-data";
 
 // Keep the original T3 summary keys so translated locales stay intact.
 const names: Record<Mod["id"], string> = {
+  ...enUS.store.modNames,
   "clips-copy-chapters": "Copy chapters",
   "clips-loop-selection": "Loop selection",
   "design-check-tap-zones": "Check tap zones",

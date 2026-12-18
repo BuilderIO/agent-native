@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="filmcraft-copy-chapters" x1="12" y1="2" x2="52" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9C65F6"/>
+      <stop offset="1" stop-color="#5126B5"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#filmcraft-copy-chapters)"/>
+  <path d="M15 16h12v19l-6-4.7L15 35Z" fill="#FFF"/>
+  <path d="M35 19h14M35 30h10M15 43h34" stroke="#FFF" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="13" y="49" width="21" height="3" rx="1.5" fill="#D3B8FF"/>
+</svg>

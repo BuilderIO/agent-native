@@ -1,6 +1,19 @@
+import enUS from "../../i18n/en-US";
 import type { Listing } from "./store-listing-copy";
 
 export const listings: Readonly<Record<string, Listing | undefined>> = {
+  opendesign: {
+    overview: enUS.store.listing.opendesign.overview,
+    features: Object.values(enUS.store.listing.opendesign.features),
+  },
+  pireel: {
+    overview: enUS.store.listing.pireel.overview,
+    features: Object.values(enUS.store.listing.pireel.features),
+  },
+  presenton: {
+    overview: enUS.store.listing.presenton.overview,
+    features: Object.values(enUS.store.listing.presenton.features),
+  },
   audacity: {
     alternative: "Adobe Audition",
     overview:

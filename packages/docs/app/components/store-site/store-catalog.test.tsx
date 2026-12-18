@@ -160,7 +160,10 @@ it.each([
   const query = "tab=mods&mod=" + mod + "&app=" + app;
   const { container } = openStore(query);
   expect(storeAppsMeta("?" + query)).toEqual(STORE_META.apps);
-  expect((screen.getByRole("combobox") as HTMLSelectElement).value).toBe("all");
+  // oracle-change: The filter button opens a searchable combobox.
+  expect(screen.getByRole("button", { name: /store.search/ }).textContent).toBe(
+    "store.all",
+  );
   expect(
     screen.queryByRole("link", { name: "store.openInAgentNative" }),
   ).toBeNull();

@@ -310,7 +310,203 @@ const zhCN = {
         link: "为什么 Excalidraw 用户希望导出时保留网格",
       },
     },
+    listing: {
+      opendesign: {
+        overview: "在本地版 OpenDesign 中审阅原型，针对具体元素提问。",
+        features: {
+          "0": "检查代码",
+          "1": "将评论固定到元素上",
+          "2": "浏览设计模板",
+        },
+      },
+      pireel: {
+        overview:
+          "在时间线上修剪和排列片段，设置字幕样式并导出 MP4。此版本不提供云端 AI 或转录功能。",
+        features: {
+          "0": "导入视频片段",
+          "1": "设置字幕样式",
+          "2": "导出 MP4 文件",
+        },
+      },
+      presenton: {
+        overview:
+          "在本地版 Presenton 中手动制作幻灯片，或使用自行配置的模型生成幻灯片。",
+        features: { "0": "编辑幻灯片文字", "1": "更改布局", "2": "审阅大纲" },
+      },
+    },
+    modNames: {
+      "drawdb-copy-join": "复制 JOIN",
+      "drawdb-find-unindexed-keys": "查找未建索引的键",
+      "stackedit-paste-table": "粘贴表格",
+      "stackedit-check-anchors": "检查锚点",
+      "mermaid-rename-node": "预览重命名",
+      "mermaid-number-edges": "为边编号",
+      "plannotator-check-overlaps": "检查重叠",
+      "plannotator-check-anchors": "检查锚点",
+      "open-webui-compare-answers": "比较回答",
+      "open-webui-collect-code": "收集代码",
+      "svgedit-select-matching-paint": "选择相同填色",
+      "svgedit-merge-shades": "合并相近色",
+      "graphviz-trace-branch": "追踪分支",
+      "graphviz-shortest-route": "最短路径",
+      "jsoncrack-create-patch": "创建补丁",
+      "jsoncrack-find-outliers": "查找异常项",
+      "dbeaver-compare-results": "比较结果",
+      "figcraft-check-tap-zones": "检查点按区域",
+      "openpencil-preview-breakpoints": "预览断点",
+      "openslide-speaker-teleprompter": "演讲提词器",
+      "hyperframes-zoom-clicks": "点击缩放",
+      "pdfcraft-interleave-scans": "交错合并扫描件",
+      "pdfcraft-split-spreads": "拆分跨页",
+      "jspaint-mirror-brush": "镜像画笔",
+      "jspaint-tile-preview": "平铺预览",
+      "deckcraft-estimate-pacing": "估算讲解时间",
+      "deckcraft-flag-overflow": "标记溢出",
+      "wordcraft-find-repeats": "查找重复段落",
+      "wordcraft-check-acronyms": "检查缩写",
+      "designcraft-size-cover": "计算封面尺寸",
+      "designcraft-weigh-copies": "估算印刷重量",
+      "cadcraft-total-paths": "汇总路径长度",
+      "cadcraft-group-circles": "分组圆形",
+      "filmcraft-copy-chapters": "复制章节",
+      "filmcraft-zoom-clicks": "点击缩放",
+      "soundcraft-select-alternates": "隔一个音符选择一次",
+      "soundcraft-strum-chords": "和弦扫弦",
+      "materialcraft-find-dead-ends": "查找断路",
+      "materialcraft-trace-impact": "追踪影响",
+      "effectcraft-find-gaps": "查找空缺",
+      "effectcraft-find-busy-frames": "查找重叠高峰",
+      "notecraft-show-backlinks": "显示反向链接",
+      "notecraft-find-broken-links": "查找失效链接",
+      "mailcraft-split-inbox": "分栏收件箱",
+      "mailcraft-check-audience": "检查收件人",
+      "vectorcraft-compare-gaps": "比较间距",
+      "vectorcraft-flag-fractional-edges": "标记小数像素边缘",
+      "lightcraft-focus-peaking": "对焦峰值",
+      "lightcraft-blink-compare": "闪烁对比",
+      "solidcraft-check-bed-fit": "检查打印平台",
+      "solidcraft-compare-blanks": "比较毛坯",
+      "texturecraft-check-seams": "检查接缝",
+      "texturecraft-budget-maps": "贴图内存预算",
+      "photocraft-check-fringes": "检查杂边",
+      "posthog-rotate-dashboards": "轮播仪表盘",
+      "opendesign-comments": "设计反馈",
+      "opendesign-check-tap-targets": "检查点按区域",
+      "presenton-comments": "演示文稿反馈",
+      "presenton-flag-overflow": "标记溢出",
+      "pireel-import-captions": "导入字幕",
+      "pireel-correct-all": "查找和替换",
+      "musescore-find-parallels": "查找平行五八度",
+      "musescore-check-page-turns": "检查翻页位置",
+      "audacity-detect-plosives": "检测爆破音",
+      "audacity-tame-sibilance": "抑制齿音",
+    },
     modSummaries: {
+      "drawdb-copy-join": "复制两个表之间最短的 SQL JOIN。",
+      "drawdb-find-unindexed-keys": "查找没有匹配索引的外键。",
+      "stackedit-paste-table":
+        "将电子表格中的单元格区域粘贴到编辑器中，生成 Markdown 表格。",
+      "stackedit-check-anchors":
+        "在预览中右键点击标题链接，查找失效链接并跳转到对应的 Markdown 代码。",
+      "mermaid-rename-node": "重命名节点 ID 前，查看所有受影响的行。",
+      "mermaid-number-edges": "查看 linkStyle 编号，并从边跳转到对应代码。",
+      "plannotator-check-overlaps":
+        "发送反馈前，在涉及相同文字的修改之间跳转。",
+      "plannotator-check-anchors": "从无效链接直接跳到它在 Markdown 中的位置。",
+      "open-webui-compare-answers":
+        "查看同一问题的两个回答中哪些词或行发生了变化。",
+      "open-webui-collect-code":
+        "将回答中的所有代码块按顺序下载为一个 Markdown 文件。",
+      "svgedit-select-matching-paint":
+        "选中具有相同纯色填充或描边的未锁定可见图形，不触及渐变或继承样式。",
+      "svgedit-merge-shades":
+        "从调色板预览近似纯色填充，并在一次撤销步骤中合并。",
+      "graphviz-trace-branch":
+        "右键点击任意已渲染节点即可调暗不可达节点，无需改写 DOT 源码。按 Escape 键清除。",
+      "graphviz-shortest-route":
+        "右键点击起始节点并选择目标节点，即可高亮两者间最少的有向边路径。按 Escape 键清除。",
+      "jsoncrack-create-patch":
+        "打开 Tools，针对粘贴的 JSON 生成并导出 RFC 6902 JSON Patch 编辑列表。",
+      "jsoncrack-find-outliers":
+        "右键点击数组即可跳转到缺少键或值类型不一致的对象。按 Escape 键清除。",
+      "dbeaver-compare-results":
+        "找出两个已打开的 SQL 结果中新增、删除和更改的单元格。",
+      "figcraft-check-tap-zones": "在 Dev Mode 中检查点击目标尺寸和热区重叠。",
+      "openpencil-preview-breakpoints":
+        "以手机、平板和桌面宽度查看同一结账页面，提前发现因换行而移出屏幕的按钮。",
+      "openslide-speaker-teleprompter":
+        "阅读自动滚动的演讲者备注，同时查看下一张幻灯片和已用时间。",
+      "hyperframes-zoom-clicks": "使用录屏的点击日志放大被点击的控件。",
+      "pdfcraft-interleave-scans":
+        "将一叠正面扫描页和一叠倒序背面扫描页合并为一份页序正确的 PDF。",
+      "pdfcraft-split-spreads":
+        "将每张图像包含两页书页的扫描件按阅读顺序拆分为可单独阅读的单页。",
+      "jspaint-mirror-brush": "通过水平或垂直镜像画笔，一笔画出对称图形。",
+      "jspaint-tile-preview":
+        "在绘制中心图块的同时，在实时 3x3 网格中预览无缝图案。",
+      "deckcraft-estimate-pacing":
+        "找出朗读演讲者备注所需时间超过设定时长的幻灯片。",
+      "deckcraft-flag-overflow": "跳转到自动调整后文字仍超出边框的文本框。",
+      "wordcraft-find-repeats": "在文档中内容相同的段落之间跳转。",
+      "wordcraft-check-acronyms": "找出在写明全称之前就已使用的缩写。",
+      "designcraft-size-cover":
+        "计算胶装书的书脊宽度、折线位置和完整封面尺寸。",
+      "designcraft-weigh-copies": "估算单本或整批印刷品的纸张重量。",
+      "cadcraft-total-paths": "按图层汇总路径长度，复制总数用于估算切割成本。",
+      "cadcraft-group-circles": "比较圆的直径，并按图层复制圆心坐标。",
+      "filmcraft-copy-chapters":
+        "将时间线标记预览为 YouTube 章节并复制时间戳。",
+      "filmcraft-zoom-clicks":
+        "将录制的点击转换为视频片段上可编辑的缩放关键帧。",
+      "soundcraft-select-alternates":
+        "按音高选中每隔一次的 MIDI 音符，以便调整力度。",
+      "soundcraft-strum-chords":
+        "一次性将 MIDI 和弦的音符从低到高或从高到低依次错开。",
+      "materialcraft-find-dead-ends": "跳转到未连接任何材质输出的分支。",
+      "materialcraft-trace-impact":
+        "查看从所选节点到受其影响的各个输出的最短路径。",
+      "effectcraft-find-gaps": "跳转到工作区内没有启用任何视觉图层的帧。",
+      "effectcraft-find-busy-frames":
+        "跳转到可见图层最多的区间，查看哪些图层相互重叠。",
+      "notecraft-show-backlinks":
+        "打开笔记本中其他页面里链接到当前页面的引用段落。",
+      "notecraft-find-broken-links":
+        "从搜索中扫描笔记本并列出无法解析的本地链接目标，且不创建新页面。",
+      "mailcraft-split-inbox":
+        "在收件箱中将邮件列表和自动通知与直接对话清晰分开。",
+      "mailcraft-check-audience":
+        "在全部回复时高亮显示自上次回复以来新增的收件人，并同时呈现外部和仿冒地址检查结果。",
+      "vectorcraft-compare-gaps":
+        "直接在画布上标出一排选中形状中那一处不均匀的间距。",
+      "vectorcraft-flag-fractional-edges":
+        "导出前，按你的导出比例列出边缘落在整像素之间的形状。",
+      "lightcraft-focus-peaking": "高亮清晰的边缘，检查对焦效果。",
+      "lightcraft-blink-compare":
+        "在完全相同的平移和缩放下来回切换两张照片，让细微的对焦和曝光差异一目了然。",
+      "solidcraft-check-bed-fit":
+        "按六个轴向检查实体与打印机成型空间和边缘余量的匹配情况。",
+      "solidcraft-compare-blanks":
+        "按实体比较矩形方料与圆棒毛坯的余量、去除体积与材料利用率。",
+      "texturecraft-check-seams":
+        "将合成通道的对边与邻近像素梯度对比，并标出最明显的平铺接缝。",
+      "texturecraft-budget-maps":
+        "按贴图集和通道估算含多级渐远纹理的显存占用，并对比全分辨率与半分辨率格式。",
+      "photocraft-check-fringes": "在选择并遮住中识别浅色和深色底色光晕杂边。",
+      "posthog-rotate-dashboards":
+        "在团队共用的一块屏幕上全屏轮播产品、收入和可靠性仪表盘。",
+      "opendesign-comments": "在 OpenDesign 评论中提及 @Claude。",
+      "opendesign-check-tap-targets": "在当前预览尺寸下查找过小的按钮和链接。",
+      "presenton-comments": "让 @Claude 优化单页幻灯片。",
+      "presenton-flag-overflow": "跳转到文字被裁切的幻灯片。",
+      "pireel-import-captions": "将 SRT 文件导入时间线，生成可编辑的字幕。",
+      "pireel-correct-all": "批量更正字幕中的名称或短语，保留原有时间。",
+      "musescore-find-parallels":
+        "使用原生选中状态逐步定位两个声部之间的平行五度与平行八度。",
+      "musescore-check-page-turns": "跳转到休止时间不足以翻页的分谱分页处。",
+      "audacity-detect-plosives":
+        "为语音录音中的爆破音和砰声添加标记，方便逐个修复。",
+      "audacity-tame-sibilance": "柔化语音录音中刺耳的 S 和 SH 声。",
+
       "excalidraw-code-window": "为 Excalidraw 草图中的代码片段添加语法高亮。",
       "super-productivity-focus3":
         "固定今天的三项要事。折叠其余任务后，紧急任务仍然可见。",
@@ -415,6 +611,10 @@ const zhCN = {
     cornersMod: "减少按钮和输入框的圆角。",
     scrollMod: "让滚动条更容易拖动。",
     summaries: {
+      opendesign: "直接在原型上标注反馈。",
+      pireel: "在 Mac 上编辑视频和字幕。",
+      presenton: "创建和编辑演示文稿。",
+
       audacity: "离线录制和编辑多轨音频。",
       "chrome-devtools": "在 Chromium 中检查本地网页。",
       codeedit: "用 Swift 原生编辑器编辑项目。",
