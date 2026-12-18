@@ -2400,6 +2400,10 @@ const koKR = {
     body: "Apple Silicon이 탑재된 Mac에서 사용할 수 있습니다. 아래에서 Windows 또는 Linux 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
     bodyWithIntel:
       "Apple Silicon 또는 Intel이 탑재된 Mac에서 사용할 수 있습니다. 아래에서 Windows 또는 Linux 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
+    bodyWithLinux:
+      "Mac과 Linux에서 사용할 수 있습니다. 아래에서 Windows 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
+    installLinux:
+      "다운로드한 .AppImage 파일에 chmod +x로 실행 권한을 준 다음 실행하세요.",
     joined: "대기자 명단에 등록되었습니다. 출시 시 이메일로 알려드립니다.",
     openDesktop: "Agent-Native 열기",
     downloadInstaller: "설치 프로그램 다운로드",
@@ -2426,6 +2430,12 @@ const koKR = {
         primaryIntel: "Intel용 다운로드",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      linux: {
+        primary: "Linux (x64)용 다운로드",
+        primaryArm64: "Linux (arm64)용 다운로드",
+        gridPrimary: "x64",
+        gridAlternative: "arm64",
       },
     },
   },

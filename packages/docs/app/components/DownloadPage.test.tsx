@@ -46,6 +46,13 @@ vi.mock("@agent-native/core/client/i18n", () => ({
       "downloadPage.runFromSourceBody": "Run locally.",
       "downloadPage.bodyWithIntel":
         "Available for Mac with Apple silicon or Intel.",
+      "downloadPage.bodyWithLinux": "Available for Mac and Linux.",
+      "downloadPage.installLinux":
+        "Make the downloaded .AppImage file executable with chmod +x, then run it.",
+      "downloadPage.platforms.linux.primary": "Download for Linux (x64)",
+      "downloadPage.platforms.linux.primaryArm64": "Download for Linux (arm64)",
+      "downloadPage.platforms.linux.gridPrimary": "x64",
+      "downloadPage.platforms.linux.gridAlternative": "arm64",
       "downloadPage.platforms.mac.primary": "Download for Apple Silicon",
       "downloadPage.platforms.mac.primaryIntel": "Download for Intel",
       "downloadPage.platforms.mac.gridPrimary": "Apple Silicon",
@@ -78,6 +85,25 @@ const productionManifest = {
       url: "https://downloads.example.com/production.dmg",
       size: 123,
       kind: "mac-arm64",
+    },
+  ],
+};
+
+const linuxManifest = {
+  ...productionManifest,
+  assets: [
+    ...productionManifest.assets,
+    {
+      name: "Agent-Native-1.2.3-x64.AppImage",
+      url: "https://downloads.example.com/v1.2.3/Agent-Native-1.2.3-x64.AppImage",
+      size: 123,
+      kind: "linux-appimage-x64",
+    },
+    {
+      name: "Agent-Native-1.2.3-arm64.AppImage",
+      url: "https://downloads.example.com/v1.2.3/Agent-Native-1.2.3-arm64.AppImage",
+      size: 123,
+      kind: "linux-appimage-arm64",
     },
   ],
 };
@@ -576,5 +602,92 @@ describe("DownloadPage", () => {
     );
     expect(screen.queryByRole("link", { name: /Intel/ })).toBeNull();
     expect(screen.getByText("Intel")).toBeTruthy();
+  });
+
+  describe("Linux AppImage", () => {
+    const linuxUserAgent = "Mozilla/5.0 (X11; Linux x86_64)";
+
+    function serve(manifest: typeof productionManifest) {
+      fetchMock.mockResolvedValue({ ok: true, json: async () => manifest });
+    }
+
+    it("lists live x64 and arm64 AppImage downloads and leaves only Windows on the waitlist", async () => {
+      serve(linuxManifest);
+      render(<DownloadPage />);
+      const x64 = await screen.findByRole("link", { name: /^x64/ });
+      expect(x64.getAttribute("href")).toBe(linuxManifest.assets[1]?.url);
+      expect(
+        screen.getByRole("link", { name: /^arm64/ }).getAttribute("href"),
+      ).toBe(linuxManifest.assets[2]?.url);
+      expect(screen.getByText("Available for Mac and Linux.")).toBeTruthy();
+      expect(
+        screen.getByRole("button", { name: "Get notified · Windows" }),
+      ).toBeTruthy();
+      expect(
+        screen.queryByRole("button", { name: "Get notified · Linux" }),
+      ).toBeNull();
+      // Only the missing Intel Mac row says "Coming soon"; Linux does not.
+      expect(screen.getAllByText("Coming soon")).toHaveLength(1);
+      fireEvent.click(x64);
+      expect(await screen.findByText(/chmod \+x, then run it\./)).toBeTruthy();
+      expect(trackEvent).toHaveBeenCalledWith(
+        "desktop download",
+        expect.objectContaining({
+          platform: "linux",
+          arch: "linux-appimage-x64",
+        }),
+      );
+    });
+
+    it("makes the AppImage the hero download for Linux visitors", async () => {
+      Object.defineProperty(window.navigator, "userAgent", {
+        configurable: true,
+        value: linuxUserAgent,
+      });
+      serve(linuxManifest);
+      render(<DownloadPage />);
+      expect(
+        (
+          await screen.findByRole("link", {
+            name: "Download for Linux (x64)",
+          })
+        ).getAttribute("href"),
+      ).toBe(linuxManifest.assets[1]?.url);
+      expect(
+        screen.getByRole("link", { name: "Download for Linux (arm64)" }),
+      ).toBeTruthy();
+      expect(
+        screen.queryByRole("link", { name: "Download for Apple Silicon" }),
+      ).toBeNull();
+      expect(
+        screen.queryByRole("button", { name: "Linux · Get notified" }),
+      ).toBeNull();
+    });
+
+    it("omits the arm64 row when the release only carries an x64 AppImage", async () => {
+      serve({
+        ...linuxManifest,
+        assets: linuxManifest.assets.slice(0, 2),
+      });
+      render(<DownloadPage />);
+      await screen.findByRole("link", { name: /^x64/ });
+      expect(screen.queryByRole("link", { name: /^arm64/ })).toBeNull();
+    });
+
+    it("falls back to the Linux waitlist when the release has no AppImage", async () => {
+      Object.defineProperty(window.navigator, "userAgent", {
+        configurable: true,
+        value: linuxUserAgent,
+      });
+      render(<DownloadPage />);
+      expect(
+        await screen.findByRole("button", { name: "Linux · Get notified" }),
+      ).toBeTruthy();
+      expect(
+        screen.getByRole("button", { name: "Get notified · Linux" }),
+      ).toBeTruthy();
+      expect(screen.queryByRole("link", { name: /AppImage|x64/ })).toBeNull();
+      expect(screen.queryByText("Available for Mac and Linux.")).toBeNull();
+    });
   });
 });

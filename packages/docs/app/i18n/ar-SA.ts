@@ -2405,6 +2405,10 @@ const arSA = {
     body: "متاح لأجهزة Mac المزودة بشرائح Apple. انضم أدناه إلى قائمة انتظار Windows أو Linux لتلقي رسالة بريد إلكتروني عند توفر إصدارك.",
     bodyWithIntel:
       "متاح لأجهزة Mac المزودة بشرائح Apple أو Intel. انضم أدناه إلى قائمة انتظار Windows أو Linux لتلقي رسالة بريد إلكتروني عند توفر إصدارك.",
+    bodyWithLinux:
+      "متاح لأجهزة Mac وLinux. انضم أدناه إلى قائمة انتظار Windows لتلقي رسالة بريد إلكتروني عند توفر إصدارك.",
+    installLinux:
+      "اجعل ملف ‎.AppImage الذي نزّلته قابلاً للتنفيذ باستخدام chmod +x، ثم شغّله.",
     joined:
       "انضممت إلى قائمة الانتظار. سنرسل إليك رسالة بريد إلكتروني عند توفر الإصدار.",
     openDesktop: "افتح Agent-Native",
@@ -2432,6 +2436,12 @@ const arSA = {
         primaryIntel: "تنزيل لإصدار Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      linux: {
+        primary: "تنزيل لنظام Linux ‏(x64)",
+        primaryArm64: "تنزيل لنظام Linux ‏(arm64)",
+        gridPrimary: "x64",
+        gridAlternative: "arm64",
       },
     },
   },

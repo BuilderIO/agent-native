@@ -2339,6 +2339,9 @@ const messages = {
     body: "目前支援搭載 Apple 晶片的 Mac。加入下方的 Windows 或 Linux 候補名單，版本推出時我們會以電子郵件通知你。",
     bodyWithIntel:
       "目前支援搭載 Apple 晶片或 Intel 晶片的 Mac。加入下方的 Windows 或 Linux 候補名單，版本推出時我們會以電子郵件通知你。",
+    bodyWithLinux:
+      "目前支援 Mac 和 Linux。加入下方的 Windows 候補名單，版本推出時我們會以電子郵件通知你。",
+    installLinux: "使用 chmod +x 讓下載的 .AppImage 檔案可執行，然後執行它。",
     joined: "已加入候補名單。版本推出時我們會以電子郵件通知你。",
     openDesktop: "開啟 Agent-Native",
     downloadInstaller: "下載安裝程式",
@@ -2365,6 +2368,12 @@ const messages = {
         primaryIntel: "下載 Intel 版本",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      linux: {
+        primary: "下載 Linux (x64) 版本",
+        primaryArm64: "下載 Linux (arm64) 版本",
+        gridPrimary: "x64",
+        gridAlternative: "arm64",
       },
     },
   },
