@@ -1,5 +1,8 @@
 // @vitest-environment jsdom
 
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import {
   act,
@@ -118,6 +121,14 @@ it("keeps reduced motion still and lets visitors switch commands and prompts tog
   const initial = screen.getByRole("button", { pressed: true });
   await tick();
   expect(initial.getAttribute("aria-pressed")).toBe("true");
+  const catalog: {
+    mods: Array<{ id: string; app: string; title: string; source?: unknown }>;
+  } = JSON.parse(
+    readFileSync(
+      resolve(import.meta.dirname, "../../../public/mods/index.json"),
+      "utf8",
+    ),
+  );
   for (const [app, repo, id, mod] of [
     ["VS Code", "code-server", "code-server-vertical-tabs", "Vertical Tabs"],
     ["Zed", "zed", "zed-compare-syntax", "Compare syntax"],
@@ -134,7 +145,9 @@ it("keeps reduced motion still and lets visitors switch commands and prompts tog
     expect(headline(app)).toBeDefined();
     expect(button(app).getAttribute("aria-pressed")).toBe("true");
     fireEvent.click(button("Copy code"));
-    const source = repo === "excalidraw" || repo === "opencode";
+    const listing = catalog.mods.find((entry) => entry.id === id);
+    expect(listing).toMatchObject({ app: repo, title: mod });
+    const source = Boolean(listing?.source);
     const text = vi.mocked(copyText).mock.lastCall?.[0];
     expect(text).toContain(
       source ? `npx an-mod add ${id} --repo ${repo}` : `npx an-mod info ${id}`,

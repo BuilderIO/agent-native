@@ -105,7 +105,7 @@ export function ModCliSection() {
       lines: commands(example),
     };
   });
-  const current = slides[step]!;
+  const current = slides[step];
   const pause = () => select(step);
   const label =
     "m-0 flex items-center gap-2 text-sm font-medium text-[var(--b-text-secondary)]";
