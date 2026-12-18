@@ -14,7 +14,11 @@ import {
   storeApps,
 } from "./store-content";
 import { listingCopy } from "./store-listing-copy";
-import { hasModDetail, isModIndexable, modDetail } from "./store-mod-details";
+import {
+  hasPublicModPage,
+  isModIndexable,
+  modDetail,
+} from "./store-mod-details";
 import { modName, modSummary } from "./store-mods-copy";
 import { mods, modsForApp, type Mod } from "./store-mods-data";
 import type { useStorePath } from "./store-site-flag";
@@ -32,9 +36,7 @@ export const modsHub = modsHubPage();
 
 export function publicMod(id: string | undefined | null) {
   const mod = mods.find((entry) => entry.id === id);
-  return mod && hasModDetail(mod) && storeApps.some((app) => app.id === mod.app)
-    ? mod
-    : undefined;
+  return mod && hasPublicModPage(mod) ? mod : undefined;
 }
 
 export function storeModPath(mod: Mod) {

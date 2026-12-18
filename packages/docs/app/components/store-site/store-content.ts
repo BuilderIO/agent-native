@@ -2,6 +2,7 @@ export type App = {
   id: string;
   name: string;
   category: string;
+  aliases?: string[];
   source: string;
   url: string;
   version?: string;
@@ -561,11 +562,12 @@ export const apps: App[] = [
   },
   {
     id: "code-server",
-    name: "Code OSS", // i18n-ignore: upstream product name
+    name: "VS Code (Open Source)", // i18n-ignore: upstream product name
     category: "Development",
     source: "https://github.com/coder/code-server",
     url: "",
-    icon: "code-server.png",
+    icon: "code-server.svg",
+    aliases: ["VS Code", "vscode", "Visual Studio Code", "Code OSS"],
   },
   {
     id: "zed",

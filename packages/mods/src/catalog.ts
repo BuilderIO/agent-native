@@ -16,6 +16,7 @@ import {
 export interface App {
   id: string;
   name: string;
+  aliases?: string[];
   repo: string;
   base?: string;
   recipe?: { file: string; digest: string }[];
@@ -69,6 +70,11 @@ export function catalogData(input: unknown) {
       slug(app.id) &&
         repoName(app.repo) &&
         typeof app.name === "string" &&
+        (app.aliases === undefined ||
+          (Array.isArray(app.aliases) &&
+            app.aliases.every(
+              (alias) => typeof alias === "string" && alias.trim(),
+            ))) &&
         (!app.base || oid(app.base)) &&
         !ids.has(app.id),
       "Invalid catalog target: " + app.id,

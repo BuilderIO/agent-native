@@ -265,6 +265,10 @@ it.each([
     "openpencil",
     "openpencil-simulate-colorblindness",
   ],
+  ["vscode", "code-server", "code-server-vertical-tabs"],
+  ["Code OSS", "code-server", "code-server-vertical-tabs"],
+  ["Visual Studio Code", "code-server", "code-server-vertical-tabs"],
+  ["VS Code", "code-server", "code-server-vertical-tabs"],
   ["delete blank pages", "pdfcraft", "pdfcraft-find-blanks"],
   ["unpivot", "univer", "univer-unpivot-columns"],
 ])("finds %s in Apps and Mods for %s", (query, app, id) => {

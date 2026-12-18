@@ -19,7 +19,8 @@ export { catalogData } from "./catalog.ts";
 export { project, localMod };
 export { validate } from "./packages.ts";
 export { Failure } from "./runtime.ts";
-const help = `agent-native-mods (Node 24+ and Git)
+const help = `npx an-mod <command> (Node 24+ and Git)
+Also available as npx @agent-native/mods.
   install <slug|owner/repo[@ref]> [--dir <apps-home>] [--dock] [--desktop-base] [--no-setup]
   open <app> | shortcut add|remove <app>
   find [query] [--repo <target>] | info <ref> [--catalog <file>]
@@ -136,7 +137,11 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     const app =
       data.apps.find(
         (a) =>
-          a.id === repo || a.repo.toLowerCase() === coordinate?.toLowerCase(),
+          a.id === repo ||
+          a.repo.toLowerCase() === coordinate?.toLowerCase() ||
+          a.aliases?.some(
+            (alias) => alias.toLowerCase() === coordinate?.toLowerCase(),
+          ),
       )?.id ?? repo;
     const mods = data.mods.filter(
       (m) =>

@@ -1,6 +1,6 @@
 import enUS from "../../i18n/en-US";
 import { storeApps } from "./store-content";
-import { listingCopy } from "./store-listing-copy";
+import { listings } from "./store-listing-data";
 import { modImage, mods, type Mod } from "./store-mods-data";
 
 type ModFrame = {
@@ -247,8 +247,7 @@ function workflowGuide(mod: Mod, copy: typeof enUS.store) {
   const id = mod.id;
   if (!isGuide(id) || !("width" in mod)) return;
   const screenshot = modImage(mod);
-  const alternative =
-    alternatives[mod.app] ?? listingCopy(mod.app)?.alternative;
+  const alternative = alternatives[mod.app] ?? listings[mod.app]?.alternative;
   if (!screenshot || !alternative) return;
   const guide = copy.modGuides[id];
   const comparison = comparisons[id];
@@ -291,6 +290,10 @@ export function modDetail(mod: Mod, copy = enUS.store) {
 
 export function hasModDetail(mod: Mod) {
   return !!modDetail(mod);
+}
+
+export function hasPublicModPage(mod: Mod) {
+  return hasModDetail(mod) && storeApps.some((app) => app.id === mod.app);
 }
 
 export function isModIndexable(mod: Mod) {
