@@ -84,6 +84,12 @@ describe("choosing a style from the brief", () => {
       tone: choice.tone,
     });
     expect(tones).toContain(choice.tone);
+    expect(
+      resolveDesignStyle(
+        { ...intent, tone: "toString" } as unknown as typeof intent,
+        [],
+      ).style.id,
+    ).toBe(choice.style.id);
   });
 
   it("applies a requested color family over the preset's palette", () => {

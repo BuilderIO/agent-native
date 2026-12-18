@@ -280,10 +280,10 @@ function presetForTone(
 ): { tone: Tone; id: string } {
   // A tone outside the vocabulary can still arrive from callers that skip the
   // schema; try every tone in order rather than throwing.
-  const ranked = Object.hasOwn(nearestTones, requested)
-    ? nearestTones[requested]
+  const order = Object.hasOwn(nearestTones, requested)
+    ? [requested, ...nearestTones[requested]]
     : tones;
-  for (const tone of [requested, ...ranked]) {
+  for (const tone of order) {
     const id = candidates[tone];
     if (id) return { tone, id };
   }
