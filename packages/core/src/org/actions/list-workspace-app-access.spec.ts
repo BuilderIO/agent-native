@@ -167,7 +167,11 @@ describe("list-workspace-app-access", () => {
     ]);
   });
 
-  it.each([{ id: " " }, { id: "bad", path: "//other.example.test" }])(
+  it.each([
+    { id: ".." },
+    { id: " " },
+    { id: "bad", path: "//other.example.test" },
+  ])(
     "uses the configured list when inventory metadata is malformed (%j)",
     async (entry) => {
       vi.stubEnv("A2A_SECRET", "test-deployment-secret");

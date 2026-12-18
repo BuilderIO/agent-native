@@ -1066,6 +1066,7 @@ function parseWorkspaceAppsManifest(
 
 function parseWorkspaceAppsGatewayResponse(
   parsed: unknown,
+  requireComplete: boolean,
 ): WorkspaceAppSummary[] | null {
   const rawApps =
     parsed && typeof parsed === "object" && !Array.isArray(parsed)
@@ -1077,7 +1078,11 @@ function parseWorkspaceAppsGatewayResponse(
   const apps = parseWorkspaceAppsManifest(parsed, () => {
     invalidUrlCount += 1;
   });
-  if (!apps || apps.length + invalidUrlCount !== rawApps.length) return null;
+  if (
+    !apps ||
+    apps.length + (requireComplete ? 0 : invalidUrlCount) !== rawApps.length
+  )
+    return null;
   const ids = new Set(apps.map((app) => app.id.toLowerCase()));
   return ids.size === apps.length ? apps : null;
 }
@@ -2276,7 +2281,7 @@ async function readWorkspaceAppsFromGateway(
         },
       );
     }
-    const apps = parseWorkspaceAppsGatewayResponse(payload);
+    const apps = parseWorkspaceAppsGatewayResponse(payload, orgAccessInventory);
     if (!apps) {
       throw new ActionContractError(
         "Workspace apps gateway returned an invalid response.",

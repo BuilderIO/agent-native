@@ -1007,6 +1007,25 @@ describe("listWorkspaceApps", () => {
     expect(apps.map((app) => app.id)).toEqual(["dispatch"]);
   });
 
+  it("uses configured inventory when a partial gateway result drops a mount", async () => {
+    vi.stubEnv("WORKSPACE_GATEWAY_URL", "http://127.0.0.1:8080");
+    stubManifest();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        Response.json([
+          { id: "dispatch", path: "/dispatch", url: "not-a-url" },
+          { id: "live", path: "/live" },
+        ]),
+      ),
+    );
+    const apps = await runWithRequestContext(
+      { userEmail: "admin@example.test", orgId: "org-123" },
+      listWorkspaceAppsForOrgAccessInventory,
+    );
+    expect(apps.map((app) => app.id)).toEqual(["dispatch"]);
+  });
+
   it("refuses non-admin inventory requests before gateway discovery", async () => {
     mocks.state.orgRole = "member";
     const fetchMock = vi.fn();

@@ -149,6 +149,11 @@ function configuredWorkspaceDirectory(): string | null {
     // never turns a registry read into an unconditional access grant.
     return null;
   }
+  return workspaceInventoryDirectory();
+}
+
+function workspaceInventoryDirectory(): string | null {
+  const workspace = getAppConfig().workspace;
   const orgDirectoryUrl = workspace.orgDirectoryUrl?.trim();
   if (orgDirectoryUrl) return orgDirectoryUrl;
 
@@ -251,7 +256,7 @@ function workspaceAppsFromManifest(
 export async function currentWorkspaceAppInventoryForAccessList(
   context: WorkspaceAppAccessContext,
 ) {
-  const directory = configuredWorkspaceDirectory();
+  const directory = workspaceInventoryDirectory();
   if (!directory) return null;
   const auth = await resolveHostedWorkspaceAppAuth(
     directory,
@@ -286,15 +291,18 @@ function validWorkspaceAppPath(path: unknown): path is string {
   return url.origin === base && url.pathname === path;
 }
 
+function inventoryPath(app: WorkspaceAppRegistryEntry) {
+  return app.path === undefined
+    ? `/${encodeURIComponent(app.id.trim())}`
+    : app.path;
+}
+
 function inventoryPresentation(app: WorkspaceAppRegistryEntry) {
   const id = app.id.trim();
   if (!id) throw new Error("Workspace app inventory contains an empty app ID.");
   const name =
     typeof app.name === "string" && app.name.trim() ? app.name.trim() : id;
-  const path =
-    typeof app.path === "string" && app.path.trim()
-      ? app.path.trim()
-      : `/${encodeURIComponent(id)}`;
+  const path = inventoryPath(app);
   if (!validWorkspaceAppPath(path)) {
     throw new Error("Workspace app inventory contains an invalid app path.");
   }
@@ -638,9 +646,7 @@ async function fetchHostedWorkspaceAppRegistry(
         Array.isArray(body) ||
         (body as { inventoryKind?: unknown }).inventoryKind !== "org-access" ||
         apps?.some(
-          (app) =>
-            !app.id.trim() ||
-            (app.path !== undefined && !validWorkspaceAppPath(app.path)),
+          (app) => !app.id.trim() || !validWorkspaceAppPath(inventoryPath(app)),
         ))
     ) {
       return workspaceAppAccessUnavailable("registry-malformed-response", {

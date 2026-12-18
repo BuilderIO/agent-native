@@ -1144,43 +1144,49 @@ describe("isWorkspaceAppAccessAllowed", () => {
     expect(mocks.execute).not.toHaveBeenCalled();
   });
 
-  it("lists apps discovered by Dispatch after the startup manifest", async () => {
-    vi.stubEnv("A2A_SECRET", "test-a2a-secret");
-    vi.stubEnv(
-      "AGENT_NATIVE_WORKSPACE_APPS_JSON",
-      JSON.stringify([{ id: "dispatch" }, { id: "programs" }]),
-    );
-    vi.stubEnv(
-      "AGENT_NATIVE_ORG_DIRECTORY_URL",
-      "https://dispatch.example.test",
-    );
-    const fetchMock = vi.fn().mockResolvedValue(
-      new Response(
-        JSON.stringify({
-          inventoryKind: "org-access",
-          apps: [{ id: "programs" }, { id: "new-live-app" }],
-        }),
-        { headers: { "content-type": "application/json" } },
-      ),
-    );
-    vi.stubGlobal("fetch", fetchMock);
+  it.each(["auto", "database"])(
+    "lists apps discovered after startup with %s authorization",
+    async (store) => {
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE_AUTH_MODE", "shared");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_ACCESS_STORE", store);
+      vi.stubEnv("A2A_SECRET", "test-a2a-secret");
+      vi.stubEnv(
+        "AGENT_NATIVE_WORKSPACE_APPS_JSON",
+        JSON.stringify([{ id: "dispatch" }, { id: "programs" }]),
+      );
+      vi.stubEnv(
+        "AGENT_NATIVE_ORG_DIRECTORY_URL",
+        "https://dispatch.example.test",
+      );
+      const fetchMock = vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            inventoryKind: "org-access",
+            apps: [{ id: "programs" }, { id: "new-live-app" }],
+          }),
+          { headers: { "content-type": "application/json" } },
+        ),
+      );
+      vi.stubGlobal("fetch", fetchMock);
 
-    const ids = await currentWorkspaceAppInventoryForAccessList({
-      email: "member@example.com",
-      orgId: null,
-    });
+      const ids = await currentWorkspaceAppInventoryForAccessList({
+        email: "member@example.com",
+        orgId: null,
+      });
 
-    if (ids?.status !== "available")
-      throw new Error("Expected an authenticated app inventory");
-    expect(ids.apps.map((app) => app.id).sort()).toEqual([
-      "new-live-app",
-      "programs",
-    ]);
-    expect(fetchMock).toHaveBeenCalledOnce();
-    expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
-      "/_agent-native/actions/list-workspace-apps",
-    );
-  });
+      if (ids?.status !== "available")
+        throw new Error("Expected an authenticated app inventory");
+      expect(ids.apps.map((app) => app.id).sort()).toEqual([
+        "new-live-app",
+        "programs",
+      ]);
+      expect(fetchMock).toHaveBeenCalledOnce();
+      expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
+        "/_agent-native/actions/list-workspace-apps",
+      );
+    },
+  );
 
   it("keeps verified dynamic app metadata for the access settings list", async () => {
     vi.stubEnv("A2A_SECRET", "test-a2a-secret");
