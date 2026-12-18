@@ -89,5 +89,5 @@ it.each([
   expect(enUS.store.trademarkNotice).toBe(notice);
   expect(messages.store.trademarkNotice).toBeTruthy();
   expect(messages.store.trademarkNotice).not.toBe(notice);
-  expect(messages.store.trademarkNotice).not.toContain("—");
+  expect(messages.store.trademarkNotice).not.toContain("\u2014");
 });
