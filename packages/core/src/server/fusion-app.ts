@@ -430,7 +430,7 @@ export async function sendFusionBranchMessage(
   const timeoutMs = args.timeoutMs ?? DEFAULT_SEND_MESSAGE_TIMEOUT_MS;
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
-  let dispatched = false;
+  const stream = { dispatched: false };
   let finished = false;
   let finalText: string | undefined;
   let errorMessage: string | undefined;
@@ -479,14 +479,14 @@ export async function sendFusionBranchMessage(
     }
     await readNdjsonStream(response, (chunk) => {
       const type = asString(chunk.type);
-      if (type === "sending-message") dispatched = true;
+      if (type === "sending-message") stream.dispatched = true;
       if (type === "error") {
         errorMessage =
           asString(chunk.error) ?? asString(chunk.message) ?? "Message failed";
         return true;
       }
       if (type === "ai") {
-        dispatched = true;
+        stream.dispatched = true;
         const event = chunk.event;
         if (event && typeof event === "object") {
           const ev = event as Record<string, unknown>;
@@ -517,7 +517,7 @@ export async function sendFusionBranchMessage(
     });
   } catch (error) {
     if (controller.signal.aborted) {
-      if (dispatched) {
+      if (stream.dispatched) {
         // Fire-and-forget never waits for the run, so dispatch is the outcome.
         if (fireAndForget) return { sent: true };
         return {
@@ -537,23 +537,23 @@ export async function sendFusionBranchMessage(
     return {
       sent: false,
       error: error instanceof Error ? error.message : String(error),
-      // dispatched is set inside the stream callback, which TypeScript does not follow here.
-      // oxlint-disable-next-line typescript/no-unnecessary-condition -- see the comment above
-      ...(dispatched ? {} : { errorCode: "builder_unreachable" as const }),
+      ...(stream.dispatched
+        ? {}
+        : { errorCode: "builder_unreachable" as const }),
     };
   } finally {
     clearTimeout(timer);
   }
 
-  if (errorMessage) return { sent: dispatched, error: errorMessage };
+  if (errorMessage) return { sent: stream.dispatched, error: errorMessage };
   // Only the agent's own `done` event means the run finished. A stream that
   // ends without it (cut off, or no body) was at most dispatched.
   if (!finished) {
     // Fire-and-forget never waits for the run, so dispatch is the outcome.
-    if (fireAndForget) return { sent: dispatched };
+    if (fireAndForget) return { sent: stream.dispatched };
     return {
-      sent: dispatched,
-      ...(dispatched ? { unconfirmed: true } : {}),
+      sent: stream.dispatched,
+      ...(stream.dispatched ? { unconfirmed: true } : {}),
       error: "The app agent's run ended before it finished",
     };
   }
