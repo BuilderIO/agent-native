@@ -1024,6 +1024,10 @@ export default {
     promoteCustomBlockMessage:
       'Promote the custom block "{{title}}" into reusable native Analytics app code.',
     fullScreen: "Full screen",
+    viewData: "View data",
+    panelViewLabel: "Panel view",
+    chartView: "Chart",
+    dataView: "Data",
     refresh: "Refresh",
     refreshing: "Refreshing...",
     updating: "Updating",
