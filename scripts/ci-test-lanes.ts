@@ -497,6 +497,7 @@ function listCoreSrcTests(coreDir: string): string[] {
 }
 
 function readCoreFastTestFiles(since?: string): string[] {
+  // pnpm writes workspace engine warnings to stdout before Vitest’s JSON on Node 22.
   const args = [
     "--loglevel=error",
     "--filter",
