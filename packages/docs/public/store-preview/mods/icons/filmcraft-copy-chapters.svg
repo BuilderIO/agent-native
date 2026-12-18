@@ -1,12 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
   <defs>
-    <linearGradient id="filmcraft-copy-chapters" x1="12" y1="2" x2="52" y2="62" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#9C65F6"/>
-      <stop offset="1" stop-color="#5126B5"/>
-    </linearGradient>
+  <linearGradient id="bg" x1=".2" x2=".74" y2="1"><stop offset="0%" stop-color="#676bf0"/><stop offset="50%" stop-color="#452493"/><stop offset="100%" stop-color="#1b123c"/></linearGradient>
+  <linearGradient id="cool" x2="0" y2="1"><stop offset="0%" stop-color="#78ceff"/><stop offset="50%" stop-color="#5168ea"/><stop offset="100%" stop-color="#5023aa"/></linearGradient>
+  <linearGradient id="gold" x2="0" y2="1"><stop offset="0%" stop-color="#fff9b3"/><stop offset="50%" stop-color="#ffd473"/><stop offset="100%" stop-color="#fb8c25"/></linearGradient>
   </defs>
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#filmcraft-copy-chapters)"/>
-  <path d="M15 16h12v19l-6-4.7L15 35Z" fill="#FFF"/>
-  <path d="M35 19h14M35 30h10M15 43h34" stroke="#FFF" stroke-width="4.5" stroke-linecap="round"/>
-  <rect x="13" y="49" width="21" height="3" rx="1.5" fill="#D3B8FF"/>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <g transform="rotate(-7 32 32)">
+  <rect x="10" y="16" width="44" height="40" rx="4" fill="#171b48" opacity=".22"/>
+  <rect x="10" y="13" width="44" height="40" rx="4" fill="#171b48"/>
+  <rect x="14" y="16" width="4" height="3" rx="1" fill="#fff" opacity=".8"/>
+  <rect x="21" y="16" width="4" height="3" rx="1" fill="#fff" opacity=".8"/>
+  <rect x="28" y="16" width="4" height="3" rx="1" fill="#fff" opacity=".8"/>
+  <rect x="35" y="16" width="4" height="3" rx="1" fill="#fff" opacity=".8"/>
+  <rect x="42" y="16" width="4" height="3" rx="1" fill="#fff" opacity=".8"/>
+  <rect x="14" y="47" width="4" height="3" rx="1" fill="#fff" opacity=".8"/>
+  <rect x="21" y="47" width="4" height="3" rx="1" fill="#fff" opacity=".8"/>
+  <rect x="28" y="47" width="4" height="3" rx="1" fill="#fff" opacity=".8"/>
+  <rect x="35" y="47" width="4" height="3" rx="1" fill="#fff" opacity=".8"/>
+  <rect x="42" y="47" width="4" height="3" rx="1" fill="#fff" opacity=".8"/>
+  <rect x="15" y="22" width="34" height="22" rx="3" fill="url(#cool)"/>
+  <path fill="#fff" d="M26 25V41L39 33Z"/></g>
+  <path fill="url(#gold)" d="M40 6H53V32L46 26L40 32Z"/>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
 </svg>

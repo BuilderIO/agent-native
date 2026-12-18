@@ -1,13 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="paper" x1="10" y1="0" x2="50" y2="64" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FF664F"/>
-      <stop offset="1" stop-color="#C81746"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="15" fill="url(#paper)"/>
-  <path d="M17 10h17l12 12v24a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Z" fill="white"/>
-  <path d="M34 10v9a3 3 0 0 0 3 3h9Z" fill="#FFB6A7"/>
-  <path d="m45 45 9 9" stroke="#471537" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="38" cy="38" r="11" fill="white" stroke="#471537" stroke-width="4.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="bg" x1="0.16" y1="0" x2="0.87" y2="1"><stop offset="0.00" stop-color="#FF8D74"/><stop offset="1.00" stop-color="#D13553"/></linearGradient><linearGradient id="gl" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".26"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="sh" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.6" flood-color="#0b0420" flood-opacity=".34"/></filter></defs>
+<rect width="64" height="64" rx="15" fill="url(#bg)"/><rect width="64" height="64" rx="15" fill="url(#gl)"/>
+
+<g filter="url(#sh)"><rect x="8" y="11" width="25" height="33" rx="3.500" fill="#fff" transform="rotate(-9 20 28)"/><rect x="29" y="9" width="25" height="33" rx="3.500" fill="#fff" transform="rotate(9 42 26)"/></g>
+<g fill="#F2B3BC" transform="rotate(-9 20 28)"><rect x="12" y="16" width="14" height="2.600" rx="1.300"/><rect x="12" y="21" width="17" height="2.600" rx="1.300"/><rect x="12" y="26" width="11" height="2.600" rx="1.300"/></g>
+<rect x="33.500" y="14" width="16" height="22" rx="2.500" fill="none" stroke="#E7778A" stroke-width="1.600" stroke-dasharray="2.600 2.600" transform="rotate(9 42 26)"/>
+<g filter="url(#sh)"><circle cx="40" cy="39" r="12" fill="#fff" fill-opacity=".28"/></g>
+<circle cx="40" cy="39" r="10" fill="#fff" fill-opacity=".85"/><circle cx="40" cy="39" r="10" fill="none" stroke="#2C0B18" stroke-width="3.600"/><path d="M47.500 46.500L56 55" stroke="#2C0B18" stroke-width="5"/><path d="M34 35.500a7 7 0 0 1 5-3" stroke="#fff" stroke-width="2" fill="none" opacity=".9"/>
+<rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
 </svg>

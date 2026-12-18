@@ -1,14 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="blue" x2="0" y2="1">
-      <stop stop-color="#599bff"/>
-      <stop offset="1" stop-color="#224bd4"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="15" fill="url(#blue)"/>
-  <g stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none">
-    <rect x="10" y="13" width="44" height="33" rx="5"/>
-    <path d="M32 47v6m-9 0h18M26 22h19M26 30h19M26 38h12"/>
-  </g>
-  <path fill="#fff" d="M16 25l7 5-7 5z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="bg" x1="0.16" y1="0" x2="0.87" y2="1"><stop offset="0.00" stop-color="#3A4260"/><stop offset="1.00" stop-color="#0D0F18"/></linearGradient><linearGradient id="gl" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".26"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="sh" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.6" flood-color="#0b0420" flood-opacity=".34"/></filter></defs>
+<rect width="64" height="64" rx="15" fill="url(#bg)"/><rect width="64" height="64" rx="15" fill="url(#gl)"/>
+
+<path d="M12 8h40l7 40H5Z" fill="#fff" fill-opacity=".07"/>
+<g filter="url(#sh)"><path d="M13 9h38l6.500 38h-51Z" fill="#171B2B"/></g><path d="M13 9h38l6.500 38h-51Z" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.200"/>
+<rect x="15" y="14" width="34" height="3.200" rx="1.600" fill="#FFD26A" fill-opacity=".3"/><rect x="13" y="22" width="38" height="3.600" rx="1.800" fill="#FFD26A" fill-opacity=".5"/>
+<rect x="11" y="29.500" width="42" height="9" rx="3" fill="#FFB629"/><rect x="15" y="32.500" width="32" height="3.200" rx="1.600" fill="#3B2300"/>
+<rect x="12" y="42.500" width="38" height="2.800" rx="1.400" fill="#FFD26A" fill-opacity=".28"/>
+<path d="M4 34l6-3.500v7Z M60 34l-6-3.500v7Z" fill="#FFB629"/><path d="M20 53h24" stroke="#fff" stroke-opacity=".3" stroke-width="3"/>
+<rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
 </svg>
