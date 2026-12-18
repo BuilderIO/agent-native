@@ -949,19 +949,21 @@ describe("listWorkspaceApps", () => {
 
   it("scopes live mounts to the admin's organization and retains disabled apps without writing", async () => {
     vi.stubEnv("WORKSPACE_GATEWAY_URL", "http://127.0.0.1:8080");
+    vi.stubEnv("APP_BASE_PATH", "/dispatch");
     stubManifest([{ id: "retired", name: "Retired", path: "/retired" }]);
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () =>
-        Response.json(
-          ["alpha", "beta", "new"].map((id) => ({
-            id,
-            name: id,
-            path: "/" + id,
-          })),
-        ),
+    mocks.settings.set("dispatch-app-creation-settings:org:alpha", {
+      archivedAppIds: ["alpha"],
+    });
+    const fetchMock = vi.fn(async (_url: URL) =>
+      Response.json(
+        ["alpha", "beta", "new"].map((id) => ({
+          id,
+          name: id,
+          path: "/" + id,
+        })),
       ),
     );
+    vi.stubGlobal("fetch", fetchMock);
     mocks.state.workspaceApps = ["alpha", "beta"].map((id) => ({
       id,
       org_id: id,
@@ -972,6 +974,9 @@ describe("listWorkspaceApps", () => {
       const apps = await runWithRequestContext(
         { userEmail: "admin@example.test", orgId },
         listWorkspaceAppsForOrgAccessInventory,
+      );
+      expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
+        "http://127.0.0.1:8080/_workspace/apps",
       );
       expect(apps.map((app) => app.id).sort()).toEqual([orgId, "new"]);
       expect(apps.find((app) => app.id === orgId)?.orgEnabled).toBe(false);

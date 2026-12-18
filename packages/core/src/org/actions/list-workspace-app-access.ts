@@ -47,6 +47,7 @@ export default defineAction({
           id,
           {
             id,
+            canManage: true,
             name: String(row.name ?? row.id ?? ""),
             description:
               typeof row.description === "string" ? row.description : null,
@@ -71,7 +72,7 @@ export default defineAction({
     for (const id of unbuiltWorkspaceAppIds(apps.keys(), active))
       apps.delete(id);
     for (const app of active) {
-      if (!apps.has(app.id)) apps.set(app.id, app);
+      if (!apps.has(app.id)) apps.set(app.id, { ...app, canManage: false });
     }
     return {
       ...(unavailable ? { inventoryFallback: unavailable.reason } : {}),

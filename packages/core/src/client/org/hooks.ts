@@ -491,6 +491,7 @@ export interface WorkspaceAppAccess {
   description: string | null;
   path: string;
   mode: WorkspaceAppAccessMode;
+  canManage?: boolean;
 }
 
 export function useWorkspaceAppAccess(options: { enabled?: boolean } = {}) {

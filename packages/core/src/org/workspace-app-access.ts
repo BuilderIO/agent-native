@@ -273,6 +273,19 @@ export async function currentWorkspaceAppInventoryForAccessList(
   };
 }
 
+function validWorkspaceAppPath(path: unknown): path is string {
+  if (
+    typeof path !== "string" ||
+    !path.startsWith("/") ||
+    path.startsWith("//")
+  )
+    return false;
+  const base = "https://workspace-app.invalid";
+  if (!URL.canParse(path, base)) return false;
+  const url = new URL(path, base);
+  return url.origin === base && url.pathname === path;
+}
+
 function inventoryPresentation(app: WorkspaceAppRegistryEntry) {
   const id = app.id.trim();
   if (!id) throw new Error("Workspace app inventory contains an empty app ID.");
@@ -282,12 +295,7 @@ function inventoryPresentation(app: WorkspaceAppRegistryEntry) {
     typeof app.path === "string" && app.path.trim()
       ? app.path.trim()
       : `/${encodeURIComponent(id)}`;
-  const url = new URL(path, "https://workspace-app.invalid");
-  if (
-    url.origin !== "https://workspace-app.invalid" ||
-    url.pathname !== path ||
-    path.startsWith("//")
-  ) {
+  if (!validWorkspaceAppPath(path)) {
     throw new Error("Workspace app inventory contains an invalid app path.");
   }
   return {
@@ -323,13 +331,7 @@ function configuredWorkspaceApp(appId: string): {
     throw new Error(`Workspace app ${appId} has invalid manifest metadata.`);
   }
 
-  const path = new URL(app.path, "https://workspace-app.invalid");
-  if (
-    path.origin !== "https://workspace-app.invalid" ||
-    path.pathname !== app.path ||
-    path.search ||
-    path.hash
-  ) {
+  if (!validWorkspaceAppPath(app.path)) {
     throw new Error(`Workspace app ${appId} has an invalid manifest path.`);
   }
 
@@ -628,19 +630,24 @@ async function fetchHostedWorkspaceAppRegistry(
     const body: unknown =
       // coercion-ok: malformed registry JSON is an authorization failure.
       await response.json().catch(() => null);
+    const apps = workspaceAppsFromResponse(body);
     if (
       auth.url.searchParams.get("orgAccessInventory") === "true" &&
       (!body ||
         typeof body !== "object" ||
         Array.isArray(body) ||
-        (body as { inventoryKind?: unknown }).inventoryKind !== "org-access")
+        (body as { inventoryKind?: unknown }).inventoryKind !== "org-access" ||
+        apps?.some(
+          (app) =>
+            !app.id.trim() ||
+            (app.path !== undefined && !validWorkspaceAppPath(app.path)),
+        ))
     ) {
       return workspaceAppAccessUnavailable("registry-malformed-response", {
         upstreamStatus: response.status,
         audience: auth.audience,
       });
     }
-    const apps = workspaceAppsFromResponse(body);
     return apps
       ? { status: "available", apps }
       : workspaceAppAccessUnavailable("registry-malformed-response", {

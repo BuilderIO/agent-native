@@ -105,6 +105,7 @@ describe("workspace access listing runtime", () => {
     expect(result.apps).toEqual([
       {
         id: "new-app",
+        canManage: false,
         name: "New",
         description: null,
         path: "/new",
@@ -112,6 +113,7 @@ describe("workspace access listing runtime", () => {
       },
       {
         id: "personal-app",
+        canManage: true,
         name: "Personal",
         description: null,
         path: "/personal",
@@ -171,6 +173,7 @@ describe("workspace access listing runtime", () => {
     expect(result.apps).toEqual([
       {
         id: "shared",
+        canManage: false,
         name: "Shared",
         description: null,
         path: "/shared",
@@ -198,6 +201,7 @@ describe("workspace access listing runtime", () => {
     expect(result.apps).toEqual([
       {
         id: "dynamic",
+        canManage: false,
         name: "Dynamic",
         description: null,
         path: "/dynamic",

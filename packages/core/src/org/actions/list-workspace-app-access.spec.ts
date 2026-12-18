@@ -95,6 +95,7 @@ describe("list-workspace-app-access", () => {
     expect(result.apps).toEqual([
       {
         id: "programs",
+        canManage: true,
         name: "Programs",
         description: null,
         path: "/programs",
@@ -165,6 +166,30 @@ describe("list-workspace-app-access", () => {
       { id: "second-app", org_enabled: false },
     ]);
   });
+
+  it.each([{ id: " " }, { id: "bad", path: "//other.example.test" }])(
+    "uses the configured list when inventory metadata is malformed (%j)",
+    async (entry) => {
+      vi.stubEnv("A2A_SECRET", "test-deployment-secret");
+      vi.stubEnv(
+        "AGENT_NATIVE_ORG_DIRECTORY_URL",
+        "https://bad-inventory.example.test",
+      );
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async () =>
+          Response.json({ inventoryKind: "org-access", apps: [entry] }),
+        ),
+      );
+      const result = await listApps(
+        JSON.stringify([
+          { id: "programs", name: "Programs", path: "/programs" },
+        ]),
+      );
+      expect(result.inventoryFallback).toBe("registry-malformed-response");
+      expect(result.apps.map((app) => app.id)).toEqual(["programs"]);
+    },
+  );
 
   it("preserves the full list without a workspace manifest", async () => {
     const result = await listApps();

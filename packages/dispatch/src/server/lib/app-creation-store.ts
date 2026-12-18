@@ -2157,7 +2157,12 @@ async function readWorkspaceAppsFromGateway(
     // The hosted registry is keyed by organization domain, so an org that has
     // none (a new Builder-connected account) has no hosted workspace to read.
     // A failed domain lookup still throws above.
-    if (requestContext.orgId && !orgDomain) return { kind: "domainless" };
+    if (
+      requestContext.orgId &&
+      !orgDomain &&
+      !(orgAccessInventory && isLocalGateway)
+    )
+      return { kind: "domainless" };
     if (requestContext.orgId) {
       try {
         orgSecret =
@@ -2287,7 +2292,7 @@ async function readWorkspaceAppsFromGateway(
   try {
     if (isLocalGateway) {
       const localResponse = await fetch(
-        gatewayUrl(WORKSPACE_APPS_GATEWAY_PATH),
+        new URL(WORKSPACE_APPS_GATEWAY_PATH, baseUrl.origin),
         {
           headers,
           ...protectedRedirect,
@@ -2814,10 +2819,8 @@ export async function listWorkspaceAppsForOrgAccessInventory() {
   // Listing must not register an app or copy another org's presentation.
   // Only the deployment manifest can identify a shared mount.
   const shared = new Map(configured?.map((app) => [app.id, app]));
-  const archived = new Set(await listArchivedAppIds());
-  const ready = mounted.filter(
-    (app) => app.status === "ready" && !app.archived && !archived.has(app.id),
-  );
+  // Archiving hides a mount from the launcher, not from access administration.
+  const ready = mounted.filter((app) => app.status === "ready");
   const db = getDb();
   const records = new Map<
     string,
