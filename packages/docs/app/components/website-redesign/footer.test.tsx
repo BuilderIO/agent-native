@@ -68,6 +68,7 @@ describe("Footer", () => {
     ]);
     expect(hrefOf("Browse all apps")).toBe("/apps/");
     expect(hrefOf("Mods")).toBe("/apps/mods/");
+    expect(hrefOf("Open-source alternatives")).toBe("/apps/alternatives/");
     expect(hrefOf("Overview")).toBe("/framework/");
   });
 

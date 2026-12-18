@@ -23,7 +23,8 @@ export function Rail({
 }) {
   const t = useT();
   const rail = useRef<HTMLUListElement>(null);
-  const count = Children.count(children);
+  const items = Children.toArray(children);
+  const count = items.length;
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(true);
   useEffect(() => {
@@ -63,8 +64,13 @@ export function Rail({
         ref={rail}
         className={`m-0 grid grid-flow-col auto-cols-[100%] sm:auto-cols-[calc((100%-1rem)/2)] list-none snap-x snap-mandatory gap-x-4 overflow-x-auto overscroll-x-contain p-0 py-1 motion-safe:scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${layout}`}
       >
-        {Children.map(children, (child) => (
-          <li className="min-w-0 snap-start [&>a]:focus-visible:-outline-offset-2">
+        {/* Snap targets belong to slots. Otherwise the browser follows the
+            first server-rendered item when the visit order takes over. */}
+        {items.map((child, index) => (
+          <li
+            key={index}
+            className="min-w-0 snap-start [&>a]:focus-visible:-outline-offset-2"
+          >
             {child}
           </li>
         ))}

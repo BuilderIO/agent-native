@@ -175,14 +175,7 @@ function Catalog() {
           </Link>
         </div>
         <FeaturedApps />
-        <AppRows list={homeRows} />
-        <Link
-          to={storePath("/apps/alternatives")}
-          className={link + " self-start"}
-        >
-          {t("alternatives.hub")}{" "}
-          <IconArrowRight size={18} aria-hidden className="rtl:rotate-180" />
-        </Link>
+        <AppRows list={homeRows} scroll />
       </GridInner>
     </PageSection>
   );
@@ -403,9 +396,9 @@ export function StoreHome() {
       <Spacer />
       <Catalog />
       <Spacer />
-      <Subscriptions />
-      <Spacer />
       <Change />
+      <Spacer />
+      <Subscriptions />
       <Spacer />
       <Mods />
       <Spacer />

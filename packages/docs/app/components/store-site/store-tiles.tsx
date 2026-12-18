@@ -3,20 +3,10 @@ import { IconChevronRight } from "@tabler/icons-react";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { Link } from "react-router";
 
-import { type App, appScreenshots, featuredApps } from "./store-content";
+import { type App, appScreenshots } from "./store-content";
+import { featuredTiles, type TileTheme } from "./store-palettes";
 import { Rail } from "./store-rail";
 import { useStorePath } from "./store-site-flag";
-
-// Pastel tile tints from the desktop Store. Cycled by position in a row.
-export const tints = [
-  "from-[#ece9ff] to-[#c9c2ff]",
-  "from-[#d9f6ee] to-[#a8dfe9]",
-  "from-[#ffeed8] to-[#fbc9ad]",
-  "from-[#ffe1ef] to-[#f2b4d2]",
-  "from-[#e3f1ff] to-[#b7d6f7]",
-  "from-[#eaf6d6] to-[#c5e39b]",
-];
-export const tint = (index: number) => tints.at(index % tints.length) ?? "";
 
 const asset = "/store-preview/icons/";
 const pill =
@@ -47,21 +37,9 @@ export function AppIcon({ app, size }: { app: App; size: number }) {
   );
 }
 
-const tones: Record<string, string> = {
-  photocraft: "from-[#07303e] to-[#196e7d] text-white",
-  figcraft: "from-[#c8efeb] to-[#94d9ed] text-[#0e3c56]",
-  hyperframes: "from-[#ffdfb5] to-[#ffaf94] text-[#4c251f]",
-  calendar: "from-[#ffe5cb] to-[#ffae9b] text-[#581b21]",
-  mail: "from-[#dbefff] to-[#8fbcff] text-[#092858]",
-  t3: "from-[#43267a] to-[#9779f5] text-white",
-  opencode: "from-[#173672] to-[#3675b3] text-white",
-  dbeaver: "from-[#28224c] to-[#5255a9] text-white",
-  "super-productivity": "from-[#baf5df] to-[#6cd7c7] text-[#073c36]",
-  plannotator: "from-[#d4f5ff] to-[#7ac5fb] text-[#103354]",
-};
 export function FeatureCard({
   to,
-  art,
+  theme,
   name,
   summary,
   image,
@@ -72,7 +50,7 @@ export function FeatureCard({
   action,
 }: {
   to: string;
-  art: string;
+  theme: TileTheme;
   name: string;
   summary: string;
   image: string;
@@ -86,7 +64,7 @@ export function FeatureCard({
     <Link
       data-an-prefetch="viewport"
       to={to}
-      className={`group @container block h-full overflow-hidden rounded-2xl bg-linear-to-br no-underline hover:no-underline ${tones[art] ?? "from-[#dedcff] to-[#aca5fa] text-[#242052]"}`}
+      className={`group @container block h-full overflow-hidden rounded-2xl bg-linear-to-br no-underline hover:no-underline ${theme.surface}`}
     >
       <div
         className={`flex h-full min-h-[215px] items-center justify-between gap-[3cqw] p-[5cqw] @min-[470px]:min-h-[255px] ${closeUp ? "@max-[500px]:flex-col-reverse @max-[500px]:gap-5" : ""}`}
@@ -101,7 +79,9 @@ export function FeatureCard({
           <p className="m-0 text-[clamp(13px,3cqw,16px)] leading-snug">
             {summary}
           </p>
-          <span className="mt-1 max-w-full rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-black">
+          <span
+            className={`mt-1 max-w-full rounded-full px-4 py-1.5 text-sm font-semibold ${theme.action}`}
+          >
             {action}
           </span>
         </div>
@@ -126,13 +106,21 @@ export function FeatureCard({
     </Link>
   );
 }
-export function PromoTile({ app, eager }: { app: App; eager?: boolean }) {
+export function PromoTile({
+  app,
+  theme,
+  eager,
+}: {
+  app: App;
+  theme: TileTheme;
+  eager?: boolean;
+}) {
   const t = useT();
   const path = useStorePath();
   return (
     <FeatureCard
       to={path("/apps/store/" + app.id)}
-      art={app.id}
+      theme={theme}
       name={app.name}
       summary={t(`store.summaries.${app.id}`)}
       image={appScreenshots(app)[0]?.src ?? asset + app.icon}
@@ -214,8 +202,13 @@ export const rowGrid = "grid gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3";
 export function FeaturedApps({ eager = false }: { eager?: boolean }) {
   return (
     <Rail>
-      {featuredApps.map((app, index) => (
-        <PromoTile key={app.id} app={app} eager={eager && index < 2} />
+      {featuredTiles.map(({ item: app, theme }, index) => (
+        <PromoTile
+          key={app.id}
+          app={app}
+          theme={theme}
+          eager={eager && index < 2}
+        />
       ))}
     </Rail>
   );

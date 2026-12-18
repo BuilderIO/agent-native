@@ -3428,8 +3428,7 @@ const enUS = {
     prompt: "Prompt",
     use: "Use",
     appsTitle: "A whole store of free, infinitely customizable apps.",
-    appsBody:
-      "Clear your inbox, plan your week, write code or sketch a design.",
+    appsBody: "Sketch a design, edit photos, write code or browse the web.",
     subscriptionTitle: "Use your existing subscription",
     subscriptionBody:
       "Use your ChatGPT plan with Codex or your Claude plan with Claude Code. Agent-Native also works with Antigravity, Muse Code, Cursor, OpenCode, and more.",

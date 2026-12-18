@@ -11,7 +11,8 @@ import {
 const screenshotResultSchema = toolResultSchema.extend({
   images: z.array(
     z.object({
-      width: z.number(),
+      // Only PNG captures report a width.
+      width: z.number().optional(),
       mediaType: z.string(),
       data: z.string(),
     }),
@@ -34,7 +35,7 @@ export default defineAction({
     projectInstructions: z.string().optional(),
     screenshots: z.array(
       z.object({
-        width: z.number(),
+        width: z.number().optional(),
         // null when file storage is not configured.
         url: z.string().nullable(),
         uploadError: z.string().optional(),
@@ -59,7 +60,7 @@ export default defineAction({
           const uploaded = await uploadFile({
             data: Buffer.from(image.data, "base64"),
             mimeType: image.mediaType,
-            filename: `design-${designId}-app-${image.width}.${image.mediaType.split("/")[1] ?? "png"}`,
+            filename: `design-${designId}-app${image.width ? `-${image.width}` : ""}.${image.mediaType.split("/")[1] ?? "png"}`,
             ...(ownerEmail ? { ownerEmail } : {}),
           });
           return { width: image.width, url: uploaded?.url ?? null };
@@ -80,7 +81,7 @@ export default defineAction({
       _agentImages: result.images.map((image) => ({
         data: image.data,
         mediaType: image.mediaType,
-        label: `${params.path} (${image.width}px)`,
+        label: image.width ? `${params.path} (${image.width}px)` : params.path,
       })),
     };
   },

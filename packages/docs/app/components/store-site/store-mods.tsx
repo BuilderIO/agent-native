@@ -11,17 +11,19 @@ import {
   type ModAppId,
   modAppIds,
   featuredMods,
+  showcasePairs,
   modImage,
   modIcon,
   mods,
   modsForApp,
 } from "./store-mods-data";
 import { modHref, modsHub } from "./store-pages";
+import { themedTiles, tint, type TileTheme } from "./store-palettes";
 import { Rail } from "./store-rail";
 import { useModSearch } from "./store-search";
-import { useShelfItems } from "./store-shelf";
+import { useModShelf } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
-import { AppIcon, FeatureCard, promoGrid, rowGrid, tint } from "./store-tiles";
+import { AppIcon, FeatureCard, promoGrid, rowGrid } from "./store-tiles";
 
 const t3 = apps.find((app) => app.id === "t3");
 
@@ -49,7 +51,7 @@ function AppBadge({ app, size }: { app: ModAppId; size: number }) {
   return storeApp ? <AppIcon app={storeApp} size={size} /> : null;
 }
 
-function ModTile({ mod }: { mod: Mod }) {
+function ModTile({ mod, theme }: { mod: Mod; theme: TileTheme }) {
   const path = useStorePath();
   const copy = useModCopy();
   const t = useT();
@@ -58,7 +60,7 @@ function ModTile({ mod }: { mod: Mod }) {
   return image ? (
     <FeatureCard
       to={modHref(path, mod)}
-      art={mod.app}
+      theme={theme}
       name={copy.name(mod.id)}
       summary={copy.summary(mod.id)}
       action={t("store.viewMod")}
@@ -74,11 +76,11 @@ const candidates = featuredMods.filter(
   (mod) => canPromote(mod.app) && modImage(mod),
 );
 
-export function DiscoverMods() {
-  const { picks, rows } = useShelfItems(mods, candidates, true);
+export function DiscoverMods({ previous }: { previous: readonly TileTheme[] }) {
+  const { picks, rows } = useModShelf(mods, candidates, true);
   return (
     <>
-      {picks.length > 0 && <ModPromoGrid list={picks} />}
+      {picks.length > 0 && <ModPromoGrid list={picks} previous={previous} />}
       {rows.length > 0 && <ModRows list={rows} scroll />}
     </>
   );
@@ -98,16 +100,26 @@ export function isPromoMod(mod: Mod) {
   );
 }
 
-export function ModPromoGrid({ list }: { list: readonly Mod[] }) {
+export function ModPromoGrid({
+  list,
+  previous,
+}: {
+  list: readonly Mod[];
+  previous?: readonly TileTheme[] | undefined;
+}) {
+  return <ModTileGrid tiles={themedTiles(list, previous)} />;
+}
+
+function ModTileGrid({ tiles }: { tiles: { item: Mod; theme: TileTheme }[] }) {
   return (
     <div className={promoGrid}>
-      {list.map((mod) => (
+      {tiles.map(({ item: mod, theme }) => (
         <div
           key={mod.id}
           id={"mod-" + mod.id}
           className="scroll-mt-36 rounded-2xl outline-offset-4 data-[highlighted=true]:outline-2 data-[highlighted=true]:outline-[var(--b-text-primary)] data-[highlighted=true]:outline-solid"
         >
-          <ModTile mod={mod} />
+          <ModTile mod={mod} theme={theme} />
         </div>
       ))}
     </div>
@@ -161,12 +173,22 @@ export function ModRows({
     <div className={rowGrid}>{rows}</div>
   );
 }
+
+const showcase: Mod[] = showcasePairs.flat().map((id) => {
+  const mod = mods.find((item) => item.id === id);
+  if (!mod || !canPromote(mod.app) || !modImage(mod))
+    throw new Error("Missing Store showcase artwork for " + id);
+  return mod;
+});
+
 // Store Mods tab: every real mod, filtered by app with the All apps dropdown.
 export function ModsBrowser({
+  previous,
   term,
   selected,
   appId,
 }: {
+  previous?: readonly TileTheme[] | undefined;
   term: string;
   selected: Mod | undefined;
   appId: ModAppId | "all";
@@ -188,10 +210,36 @@ export function ModsBrowser({
   }
   const matches = useModSearch(term);
   const list = (appId === "all" ? mods : modsForApp(appId)).filter(matches);
-  const { picks, rows } = useShelfItems(
+  const isDefault = appId === "all" && !term && !selected;
+  const { picks, rows } = useModShelf(
     list,
-    term || selected ? [] : candidates,
+    isDefault || term || selected ? [] : candidates,
   );
+  const tiles = themedTiles(isDefault ? showcase : picks, previous);
+  const sections = modAppIds.flatMap((id) => {
+    const items = rows.filter(
+      (mod) => mod.app === id && !(isDefault && showcase.includes(mod)),
+    );
+    return items.length
+      ? [
+          <section key={id} className="mt-3 flex flex-col gap-2">
+            <h3 className="m-0 text-xl font-medium">{appName(id)}</h3>
+            <ModRows list={items} />
+          </section>,
+        ]
+      : [];
+  });
+
+  // Insert from the end so the offsets count only app sections.
+  const sectionCount = sections.length;
+  const pairs = Math.ceil(tiles.length / 2);
+  for (let i = pairs - 1; i >= 0; i--) {
+    sections.splice(
+      Math.floor((i * sectionCount) / pairs),
+      0,
+      <ModTileGrid key={"pair-" + i} tiles={tiles.slice(i * 2, i * 2 + 2)} />,
+    );
+  }
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -219,7 +267,6 @@ export function ModsBrowser({
           />
         </span>
       </div>
-      {picks.length > 0 && <ModPromoGrid list={picks} />}
       {selected && (
         <article className="grid gap-6 rounded-2xl border border-solid border-[var(--b-border-default)] p-5 md:grid-cols-2">
           {art && frame ? (
@@ -303,16 +350,7 @@ export function ModsBrowser({
       {!selected && !list.length && (
         <p role="status">{t("store.results")} · 0</p>
       )}
-      {modAppIds.map((id) => {
-        const items = rows.filter((mod) => mod.app === id);
-        if (!items.length) return null;
-        return (
-          <section key={id} className="mt-3 flex flex-col gap-2">
-            <h3 className="m-0 text-xl font-medium">{appName(id)}</h3>
-            <ModRows list={items} />
-          </section>
-        );
-      })}
+      {sections}
     </section>
   );
 }
