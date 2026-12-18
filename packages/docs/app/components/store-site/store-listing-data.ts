@@ -1,6 +1,116 @@
 import type { Listing } from "./store-listing-copy";
 
 export const listings: Readonly<Record<string, Listing | undefined>> = {
+  audacity: {
+    alternative: "Adobe Audition",
+    overview:
+      "Record and edit multitrack audio offline on an Apple silicon Mac. This edition keeps external plug-ins and cloud sharing off.",
+    features: [
+      "Record several tracks",
+      "Trim clips in the waveform",
+      "Apply built-in effects",
+    ],
+  },
+  "chrome-devtools": {
+    alternative: "Polypane",
+    overview:
+      "Inspect a local page beside Chromium DevTools in a separate session. Your personal browser profile stays separate.",
+    features: [
+      "Inspect elements and computed styles",
+      "Read console messages and network requests",
+      "Check responsive layouts at preset widths",
+    ],
+  },
+  codeedit: {
+    alternative: "Visual Studio Code",
+    overview:
+      "Edit a project in a native Swift editor on an Apple silicon Mac. Other copies of CodeEdit can share recent projects and some macOS preferences.",
+    features: [
+      "Navigate a project tree",
+      "Compare files in split editors",
+      "Run commands in the integrated terminal",
+    ],
+  },
+  compositor: {
+    alternative: "Adobe Photoshop",
+    overview:
+      "Arrange images on a zoomable canvas on an Apple silicon Mac running macOS 26 or later. Recent files can appear in other copies of Compositor.",
+    features: [
+      "Compose images in layers",
+      "Zoom in for detail work",
+      "Use the Navigator mod to keep the whole canvas in view",
+    ],
+  },
+  helio: {
+    alternative: "Ableton Live",
+    overview:
+      "Sketch melodies and arrange MIDI parts in a piano roll on an Apple silicon Mac. Follow scale highlights as you write.",
+    features: [
+      "Arrange multiple MIDI tracks",
+      "Choose a scale for your melody",
+      "Revisit earlier versions of a composition",
+    ],
+  },
+  immich: {
+    alternative: "Google Photos",
+    overview:
+      "Browse a private library of photos and videos on Linux x64. Immich keeps the library on this computer.",
+    features: [
+      "Browse photos on a timeline",
+      "Group photos into albums",
+      "Mark favorites for easy access",
+    ],
+  },
+  lapce: {
+    alternative: "Visual Studio Code",
+    overview:
+      "Write code in a Rust editor with language server support on an Apple silicon Mac. Turn on Vim controls to navigate without leaving the keyboard.",
+    features: [
+      "Navigate files in a workspace",
+      "Edit with Vim keybindings",
+      "Highlight matching brackets",
+    ],
+  },
+  musescore: {
+    alternative: "Sibelius",
+    overview:
+      "Write sheet music and listen to the result on an Apple silicon Mac. Start a score for a single instrument or arrange parts for an ensemble.",
+    features: [
+      "Choose instruments for a score",
+      "Write lead sheets and guitar tablature",
+      "Play back parts while editing",
+    ],
+  },
+  opendaw: {
+    alternative: "Ableton Live",
+    overview:
+      "Arrange audio and MIDI in a multitrack studio. The first build requires Node.js 23 or later and Rust nightly with the wasm32 target.",
+    features: [
+      "Edit melodies in the piano roll",
+      "Mix tracks with synthesizers and samplers",
+      "Trim quiet passages with Strip silence",
+    ],
+  },
+  rustyfiles: {
+    alternative: "Finder",
+    overview:
+      "Browse files in tiles or lists on an Apple silicon Mac running macOS 26 or later. Nearby sharing and automatic organization are off.",
+    features: [
+      "Jump between folders using the path bar",
+      "Browse photos and videos as tiles",
+      "Use a solid window for higher contrast",
+    ],
+  },
+  storybook: {
+    alternative: "Chromatic",
+    overview:
+      "Open a running local Storybook beside your coding agent. Enter the local address to inspect your component stories in an isolated tab.",
+    features: [
+      "Browse stories for individual components",
+      "Change props using interactive controls",
+      "Check components at different viewport widths",
+    ],
+  },
   design: {
     alternative: "Figma",
     overview:
@@ -130,7 +240,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
       "Track the time you spend on each task",
       "Block out your day with a planner",
       "Keep tasks in local storage with no account",
-      "Install mods for focus limits or an All Tasks view",
+      "Pin three priorities or reschedule overdue tasks",
     ],
   },
   stackedit: {
@@ -225,7 +335,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
       "Calculate with formulas",
       "Format cells to organize your data",
       "Filter and sort rows",
-      "Comment on cells",
+      "Ask @Claude or @ChatGPT about a cell in a comment",
       "Save each finished edit on your Mac",
     ],
   },

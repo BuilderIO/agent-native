@@ -4,7 +4,7 @@ const koKR = {
   alternatives: {
     hub: "오픈 소스 대안",
     title: "{{product}} 대체 오픈 소스 앱",
-    intro: "Mac에서 Agent-Native로 {{apps}} 앱을 사용해 보세요.",
+    intro: "Agent-Native에서 {{apps}}을(를) 사용해 보세요.",
     workflow: "주요 기능",
     test: "{{product}}에서 옮기기 전에 무엇을 테스트해야 하나요?",
     customize: "{{app}} 앱을 어떻게 맞춤 설정하나요?",
@@ -17,6 +17,12 @@ const koKR = {
     swatches:
       "FigCraft でスウォッチを固定したい場合は、ファイルを開き直しても最近使った色の上にお気に入りの色を表示するようエージェントに依頼してみてください。",
     trials: {
+      polypane: "휴대폰과 태블릿 너비에서 레이아웃을 확인하세요.",
+      chromatic: "로컬 스토리를 열고 두 가지 너비에서 컨트롤을 테스트하세요.",
+      "google-photos":
+        "Linux x64에서 앨범을 만들고 타임라인과 즐겨찾기를 확인하세요.",
+      finder: "사진 폴더에서 타일과 목록을 전환해 보세요.",
+      sibelius: "짧은 악보를 입력하고 재생과 기보를 확인하세요.",
       superhuman: "키보드로 대화를 정리한 뒤 다시 찾아보세요.",
       "apple-notes": "메모 세 개에 태그를 달고 본문에서 단어를 검색하세요.",
       chatgpt: "내 모델을 연결하고 자주 쓰는 질문의 답변을 비교하세요.",
@@ -166,8 +172,8 @@ const koKR = {
         after: "같은 레이어가 선택된 상태에서 상단에 고정된 도구 모음",
       },
       pdfcraft: {
-        before: "PDF에 이미 텍스트가 있어 건너뛴 청구서 스캔본",
-        after: "선택한 영역만 교체 대상으로 표시된 화면",
+        before: "기존 청구서 번호 유지",
+        after: "수정한 합계를 교체 대상으로 선택",
       },
       hyperframes: {
         before: "원래 자막과 비교할 새 녹음",
@@ -182,7 +188,7 @@ const koKR = {
       figcraft:
         "View → Panels에서 Classic UI를 선택하세요. 왼쪽에서 레이어를 선택한 다음 오른쪽에서 채우기 설정을 조정하세요. 같은 메뉴에서 이전 화면으로 돌아가도 캔버스의 요소는 그대로 유지됩니다.",
       pdfcraft:
-        "Scan & OCR에서 Compare embedded text를 켜고 OCR을 실행하세요. 강조 표시된 각 영역을 원본 페이지와 대조하세요. 예를 들어 청구서 번호는 그대로 두고 잘못 인식된 합계 금액만 수정하세요.",
+        "OCR Verify에서 포함된 텍스트를 새 스캔 결과와 비교하세요. 청구서 번호는 유지하고 올바른 합계를 선택한 후 변경 사항을 적용하세요.",
       hyperframes:
         "Narration에서 자막을 선택하고 문구를 수정한 다음 녹음본을 선택하세요. 두 녹음본을 모두 들어 보고 새 녹음이 다음 큐 전에 끝나는지 확인하세요. 변경 사항을 적용하면 텍스트와 오디오가 함께 업데이트됩니다.",
       alternative: "{{product}}의 무료 오픈 소스 대안인 {{app}}",
@@ -264,6 +270,17 @@ const koKR = {
     cornersMod: "버튼과 입력란의 모서리를 각지게 만드세요.",
     scrollMod: "스크롤 막대를 더 쉽게 잡으세요.",
     summaries: {
+      audacity: "오프라인에서 여러 오디오 트랙을 녹음하고 편집하세요.",
+      "chrome-devtools": "Chromium에서 로컬 웹페이지를 검사하세요.",
+      codeedit: "Swift로 만든 네이티브 편집기에서 프로젝트를 편집하세요.",
+      compositor: "확대 가능한 캔버스에 이미지를 레이어로 배치하세요.",
+      helio: "피아노 롤에서 MIDI 파트를 작성하세요.",
+      immich: "Linux x64에서 사진과 동영상을 로컬로 정리하세요.",
+      lapce: "내장 Vim 명령으로 코드를 편집하세요.",
+      musescore: "악보를 작성하고 각 파트를 들어보세요.",
+      opendaw: "클립을 배열하고 트랙을 믹싱하세요.",
+      rustyfiles: "목록이나 타일로 파일을 탐색하세요.",
+      storybook: "로컬 Storybook에서 구성 요소를 미리 보세요.",
       appflowy: "노트와 데이터베이스로 프로젝트를 계획하세요.",
       dbeaver: "데이터베이스를 쿼리하고 테이블을 확인하세요.",
       posthog: "PostHog 프로젝트의 대시보드를 살펴보세요.",

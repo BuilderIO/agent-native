@@ -28,7 +28,9 @@ it("groups public listings by product and keeps their canonical paths", () => {
   expect(alternativesForApp("code-server")).toContainEqual(
     expect.objectContaining({ path: "/apps/alternatives/vs-code/" }),
   );
-  expect(alternativesForApp("opencut")).toContainEqual(
+  // oracle-change: FilmCraft remains available for CapCut workflows after OpenCut left Desktop browsing.
+  expect(alternativesForApp("opencut")).toEqual([]);
+  expect(alternativesForApp("filmcraft")).toContainEqual(
     expect.objectContaining({ path: "/apps/alternatives/capcut/" }),
   );
   for (const guide of alternatives) {

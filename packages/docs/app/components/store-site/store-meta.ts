@@ -39,8 +39,8 @@ export function pageMeta(
   );
 }
 export const STORE_META = {
-  home: pageMeta("Agent-Native — " + title, title),
-  apps: pageMeta(apps + " — Agent-Native"),
+  home: pageMeta("Agent-Native · " + title, title),
+  apps: pageMeta(apps + " · Agent-Native"),
 };
 
 export function storeAppsMeta(search: string) {

@@ -12,6 +12,7 @@ import {
   highlights,
   homeRows,
   groupForApp,
+  mixApps,
   relatedApps,
 } from "./store-content";
 import { featuredMods, mods, modIcon, modImage } from "./store-mods-data";
@@ -27,12 +28,40 @@ describe("Store categories", () => {
       "calendar",
       "clips",
       "design",
+      "memos",
+      "comfyui",
+      "zen",
+      "openpencil",
+      "univer",
+      "code-server",
+      "openslide",
+      "openclaw",
+      "ghostty",
+      "brave",
+      "syncthing",
+      "open-webui",
+      "zed",
+      "musescore",
+      "helio",
+      "audacity",
     ]);
     expect(
       appsInGroup("develop")
         .slice(0, 2)
         .map((app) => app.id),
-    ).toEqual(["code-server", "zed"]);
+    ).toEqual(["code-server", "chrome-devtools"]);
+  });
+  it("keeps audio tools in order when separating the Craft editors", () => {
+    expect(mixApps(appsInGroup("media")).map((app) => app.id)).toEqual([
+      "opendaw",
+      "musescore",
+      "helio",
+      "filmcraft",
+      "audacity",
+      "soundcraft",
+      "hyperframes",
+      "effectcraft",
+    ]);
   });
   it("features every store section on the home page with distinct apps and artwork", () => {
     const shown = [...featuredApps, ...homeRows];
@@ -63,9 +92,21 @@ describe("Store categories", () => {
       ).toBeLessThanOrEqual(2);
     }
   });
-  // oracle-change: Desktop parity lists marimo, readest, fontcraft, anicraft, stencilcraft and loopcraft in browsing
-  it("lists every catalog group once and keeps legacy apps in browsing", () => {
+  // oracle-change: Desktop hides retired apps from discovery while their public detail links remain valid.
+  it("lists every group once and preserves retired detail links outside browsing", () => {
     const expected = appGroups.flatMap((group) => [...group.ids]);
+    for (const id of [
+      "marimo",
+      "readest",
+      "opencut",
+      "mailspring",
+      "pixelorama",
+      "markmap",
+      "worldmonitor",
+    ]) {
+      expect(apps.some((app) => app.id === id)).toBe(true);
+      expect(storeApps.some((app) => app.id === id)).toBe(false);
+    }
     expect(new Set(expected).size).toEqual(expected.length);
     expect(storeApps.map((app) => app.id)).toEqual(expected);
   });
@@ -77,7 +118,8 @@ it("ships every advertised screenshot and unique mod destination", () => {
       .map((shot) => shot.src)
       .concat("/store-preview/icons/" + app.icon),
   );
-  const targets = new Set(storeApps.map((app) => app.id));
+  // oracle-change: Desktop still promotes mods for existing Mailspring installations.
+  const targets = new Set([...storeApps.map((app) => app.id), "mailspring"]);
   for (const mod of mods) expect(targets).toContain(mod.app);
   for (const mod of featuredMods) expect(modImage(mod)).toBeTruthy();
   expect(new Set(mods.map((m) => m.id)).size).toBe(mods.length);

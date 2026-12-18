@@ -7,6 +7,10 @@ export type App = {
   version?: string;
   icon: string;
 };
+export function isLinuxOnly(appId: string | undefined) {
+  return appId === "immich";
+}
+
 export const firstPartyNames = {
   mail: "Agent-Native Mail",
   calendar: "Agent-Native Calendar",
@@ -15,6 +19,102 @@ export const firstPartyNames = {
 } as const;
 
 export const apps: App[] = [
+  {
+    id: "audacity",
+    name: "Audacity",
+    category: "Audio",
+    source: "https://github.com/audacity/audacity",
+    url: "https://www.audacityteam.org/",
+    version: "4.0.2",
+    icon: "audacity.png",
+  },
+  {
+    id: "chrome-devtools",
+    name: "Chrome DevTools", // i18n-ignore: upstream product name
+    category: "Developer tools",
+    source: "https://github.com/ChromeDevTools/devtools-frontend",
+    url: "",
+    icon: "chrome-devtools.svg",
+  },
+  {
+    id: "codeedit",
+    name: "CodeEdit",
+    category: "Developer tools",
+    source: "https://github.com/CodeEditApp/CodeEdit",
+    url: "https://www.codeedit.app/",
+    version: "0.3.6",
+    icon: "codeedit.svg",
+  },
+  {
+    id: "compositor",
+    name: "Compositor",
+    category: "Design",
+    source: "https://github.com/robbietilton/Compositor",
+    url: "https://github.com/robbietilton/Compositor",
+    version: "1.9.5",
+    icon: "compositor.svg",
+  },
+  {
+    id: "helio",
+    name: "Helio",
+    category: "Audio",
+    source: "https://github.com/helio-fm/helio-sequencer",
+    url: "https://helio.fm/",
+    version: "3.18",
+    icon: "helio.png",
+  },
+  {
+    id: "immich",
+    name: "Immich",
+    category: "Photography",
+    source: "https://github.com/immich-app/immich",
+    url: "",
+    icon: "immich.svg",
+  },
+  {
+    id: "lapce",
+    name: "Lapce",
+    category: "Developer tools",
+    source: "https://github.com/lapce/lapce",
+    url: "https://lap.dev/",
+    version: "0.4.6",
+    icon: "lapce.svg",
+  },
+  {
+    id: "musescore",
+    name: "MuseScore Studio", // i18n-ignore: upstream product name
+    category: "Audio",
+    source: "https://github.com/musescore/MuseScore",
+    url: "https://musescore.org/",
+    version: "4.7.8",
+    icon: "musescore.png",
+  },
+  {
+    id: "opendaw",
+    name: "openDAW",
+    category: "Music",
+    source: "https://github.com/andremichelle/openDAW",
+    url: "",
+    version: "0.5.2",
+    icon: "opendaw.svg",
+  },
+  {
+    id: "rustyfiles",
+    name: "RustyFiles",
+    category: "Productivity",
+    source: "https://github.com/gelenmedya/rustyfiles",
+    url: "https://github.com/gelenmedya/rustyfiles",
+    version: "1.3.0",
+    icon: "rustyfiles.svg",
+  },
+  {
+    id: "storybook",
+    name: "Storybook",
+    category: "Developer tools",
+    source: "https://github.com/storybookjs/storybook",
+    url: "",
+    icon: "storybook.svg",
+  },
   {
     id: "design",
     name: firstPartyNames.design,
@@ -561,6 +661,10 @@ const shotSizes: Partial<
     [1600, 940],
   ],
   appflowy: [[1248, 756]],
+  audacity: [
+    [1600, 1000],
+    [1600, 1000],
+  ],
   brave: [
     [1600, 1045],
     [1600, 999],
@@ -574,6 +678,10 @@ const shotSizes: Partial<
     [1200, 750],
     [1200, 750],
   ],
+  "chrome-devtools": [
+    [1280, 800],
+    [1440, 900],
+  ],
   clips: [
     [1200, 750],
     [1200, 750],
@@ -582,9 +690,17 @@ const shotSizes: Partial<
     [1519, 988],
     [1519, 988],
   ],
+  codeedit: [
+    [1280, 800],
+    [1440, 900],
+  ],
   comfyui: [
     [1200, 952],
     [2640, 1384],
+  ],
+  compositor: [
+    [1280, 800],
+    [1440, 900],
   ],
   dbeaver: [[1600, 1034]],
   deckcraft: [
@@ -634,9 +750,17 @@ const shotSizes: Partial<
     [2000, 1250],
     [2000, 1250],
   ],
+  helio: [
+    [1600, 1000],
+    [1600, 1000],
+  ],
   hyperframes: [
     [2880, 1800],
     [1280, 800],
+  ],
+  immich: [
+    [960, 600],
+    [1180, 737],
   ],
   jsoncrack: [
     [2880, 1800],
@@ -646,6 +770,7 @@ const shotSizes: Partial<
     [2020, 1380],
     [888, 555],
   ],
+  lapce: [[1280, 800]],
   lightcraft: [
     [3200, 2000],
     [3200, 2000],
@@ -680,6 +805,10 @@ const shotSizes: Partial<
     [2880, 1800],
     [2880, 1800],
   ],
+  musescore: [
+    [1600, 1000],
+    [1600, 1000],
+  ],
   notecraft: [
     [1440, 900],
     [1440, 900],
@@ -690,6 +819,11 @@ const shotSizes: Partial<
   opencode: [
     [2880, 1800],
     [2880, 1800],
+  ],
+  opendaw: [
+    [1600, 1000],
+    [1600, 1000],
+    [1600, 1000],
   ],
   openpencil: [
     [1600, 1039],
@@ -718,6 +852,10 @@ const shotSizes: Partial<
   ],
   posthog: [[1644, 1164]],
   readest: [[1440, 930]],
+  rustyfiles: [
+    [1280, 800],
+    [1440, 900],
+  ],
   sculta: [
     [1272, 644],
     [1272, 644],
@@ -737,6 +875,10 @@ const shotSizes: Partial<
     [1120, 760],
     [1120, 760],
     [1120, 760],
+  ],
+  storybook: [
+    [1280, 800],
+    [1440, 900],
   ],
   "super-productivity": [
     [2880, 1800],
@@ -784,7 +926,6 @@ export function appScreenshots(app: App): Screenshot[] {
 
 // Keep old detail links working without offering retired apps in browse or search.
 export const appGroups = [
-  // The web catalog also links to the T3 host for visitors without Desktop.
   {
     id: "productivity",
     ids: ["calendar", "super-productivity"],
@@ -802,12 +943,11 @@ export const appGroups = [
       "pdfcraft",
       "notecraft",
       "stackedit",
-      "readest",
     ],
   },
   {
     id: "communication",
-    ids: ["mail", "mailspring", "mailcraft", "clips"],
+    ids: ["mail", "mailcraft", "clips"],
   },
   {
     id: "creative",
@@ -815,6 +955,7 @@ export const appGroups = [
       "figcraft",
       "design",
       "photocraft",
+      "immich",
       "openpencil",
       "excalidraw",
       "vectorcraft",
@@ -822,58 +963,51 @@ export const appGroups = [
       "designcraft",
       "comfyui",
       "squoosh",
-      "sculta",
       "cadcraft",
       "solidcraft",
       "texturecraft",
       "materialcraft",
-      "fontcraft",
-      "stencilcraft",
-      "pixelorama",
       "svgedit",
       "jspaint",
+      "compositor",
     ],
   },
   {
     id: "media",
     ids: [
+      "opendaw",
+      "musescore",
+      "helio",
+      "audacity",
       "hyperframes",
       "filmcraft",
       "soundcraft",
-      "opencut",
       "effectcraft",
-      "loopcraft",
-      "anicraft",
     ],
   },
   {
     id: "develop",
     ids: [
       "code-server",
+      "chrome-devtools",
+      "storybook",
       "zed",
+      "lapce",
+      "codeedit",
       "ghostty",
       "opencode",
       "openclaw",
       "t3",
       "plannotator",
-      "marimo",
     ],
   },
   {
     id: "data",
-    ids: [
-      "dbeaver",
-      "posthog",
-      "drawdb",
-      "mermaid",
-      "graphviz",
-      "markmap",
-      "jsoncrack",
-    ],
+    ids: ["dbeaver", "posthog", "drawdb", "mermaid", "graphviz", "jsoncrack"],
   },
   {
     id: "utilities",
-    ids: ["zen", "brave", "syncthing", "open-webui", "worldmonitor"],
+    ids: ["zen", "brave", "rustyfiles", "syncthing", "open-webui"],
   },
 ] as const;
 export type AppGroupId = (typeof appGroups)[number]["id"];
@@ -890,6 +1024,24 @@ export function groupForApp(app: App) {
     "creative"
   );
 }
+const desktopPromos = [
+  "memos",
+  "comfyui",
+  "zen",
+  "openpencil",
+  "univer",
+  "code-server",
+  "openslide",
+  "openclaw",
+  "ghostty",
+  "brave",
+  "syncthing",
+  "open-webui",
+  "zed",
+  "musescore",
+  "helio",
+  "audacity",
+];
 export const featuredApps = appsById([
   "excalidraw",
   "photocraft",
@@ -899,23 +1051,25 @@ export const featuredApps = appsById([
   "calendar",
   "clips",
   "design",
+  ...desktopPromos,
 ]);
 export const appsTabPicks = appsById([
   "calendar",
   "excalidraw",
   "mail",
   "photocraft",
-  "hyperframes",
   "figcraft",
+  "hyperframes",
   "clips",
   "design",
+  ...desktopPromos,
 ]);
 export const homeRows = appsById([
   "super-productivity",
   "t3",
   "dbeaver",
   "appflowy",
-  "zen",
+  "immich",
   "squoosh",
 ]);
 
@@ -928,7 +1082,18 @@ export function mixApps(list: App[]) {
   )
     return list;
   const mixed = list.filter(craft);
-  const interval = Math.max(2, list.length / (others.length + 1));
+  if (mixed.length <= others.length + 1) {
+    // Leave a slot between later Craft editors without moving earlier apps unnecessarily.
+    let next = 0;
+    mixed.forEach((app, i) => {
+      const last = list.length - 1 - 2 * (mixed.length - i - 1);
+      const index = Math.min(last, Math.max(next, list.indexOf(app)));
+      others.splice(index, 0, app);
+      next = index + 2;
+    });
+    return others;
+  }
+  const interval = 1 + (mixed.length - 1) / others.length;
   others.forEach((app, i) =>
     mixed.splice(1 + Math.floor(i * interval), 0, app),
   );

@@ -4,7 +4,7 @@ const frFR = {
   alternatives: {
     hub: "Alternatives open source",
     title: "Alternatives open source à {{product}}",
-    intro: "Essayez {{apps}} sur votre Mac avec Agent-Native.",
+    intro: "Essayez {{apps}} avec Agent-Native.",
     workflow: "Fonctionnalités",
     test: "Que tester avant de quitter {{product}} ?",
     customize: "Comment personnaliser {{app}} ?",
@@ -17,6 +17,15 @@ const frFR = {
     swatches:
       "Pour épingler des nuances dans FigCraft, demandez à votre agent de garder les couleurs favorites au-dessus des couleurs récentes, même après la réouverture du fichier.",
     trials: {
+      polypane: "Vérifiez la mise en page sur téléphone et tablette.",
+      chromatic:
+        "Ouvrez une story locale et testez ses commandes à deux largeurs.",
+      "google-photos":
+        "Créez un album sous Linux x64 et vérifiez la chronologie et les favoris.",
+      finder:
+        "Ouvrez un dossier de photos et alternez entre mosaïque et liste.",
+      sibelius:
+        "Saisissez une courte partition et vérifiez la lecture et la notation.",
       superhuman: "Archivez un fil au clavier, puis retrouvez-le.",
       "apple-notes":
         "Étiquetez trois notes et cherchez un mot dans leur contenu.",
@@ -180,8 +189,8 @@ const frFR = {
         after: "Même calque sélectionné, barre d’outils ancrée en haut",
       },
       pdfcraft: {
-        before: "Facture numérisée ignorée, car le PDF contient déjà du texte",
-        after: "Seule la zone sélectionnée est marquée pour le remplacement",
+        before: "Le numéro de facture original est conservé",
+        after: "Le total corrigé est sélectionné pour le remplacement",
       },
       hyperframes: {
         before: "Nouvelle prise à comparer avec le sous-titre d’origine",
@@ -197,7 +206,7 @@ const frFR = {
       figcraft:
         "Dans « View → Panels », choisissez « Classic UI ». Sélectionnez un calque à gauche, puis ajustez son remplissage à droite. Revenez à l’interface précédente via le même menu sans rien déplacer sur la zone de travail.",
       pdfcraft:
-        "Dans « Scan & OCR », activez « Compare embedded text » et lancez la reconnaissance de texte. Comparez chaque zone en surbrillance avec le contenu de la page. Par exemple, gardez le numéro de facture d’origine et corrigez uniquement le montant total mal reconnu.",
+        "Dans OCR Verify, comparez le texte intégré au nouveau scan. Conservez le numéro de facture, sélectionnez le total corrigé et appliquez les modifications.",
       hyperframes:
         "Dans « Narration », sélectionnez un sous-titre, modifiez la ligne et choisissez un enregistrement. Écoutez les deux prises et vérifiez que la nouvelle se termine avant le prochain repère. Appliquez la modification pour mettre à jour le texte et l’audio en même temps.",
       alternative:
@@ -282,6 +291,18 @@ const frFR = {
     cornersMod: "Réduisez l’arrondi des boutons et des champs.",
     scrollMod: "Saisissez plus facilement les barres de défilement.",
     summaries: {
+      audacity: "Enregistrez et montez plusieurs pistes audio hors ligne.",
+      "chrome-devtools": "Inspectez des pages locales dans Chromium.",
+      codeedit: "Modifiez vos projets dans un éditeur natif en Swift.",
+      compositor:
+        "Disposez les images par calques sur une zone de travail avec zoom.",
+      helio: "Composez des pistes MIDI sur une grille de piano.",
+      immich: "Classez vos photos et vidéos en local sous Linux x64.",
+      lapce: "Modifiez le code avec les commandes Vim intégrées.",
+      musescore: "Écrivez des partitions et écoutez chaque partie.",
+      opendaw: "Séquencez des clips et mixez des pistes.",
+      rustyfiles: "Parcourez les fichiers en liste ou en mosaïque.",
+      storybook: "Prévisualisez les composants de votre Storybook local.",
       appflowy: "Planifiez vos projets avec des notes et des bases de données.",
       dbeaver: "Interrogez des bases de données et examinez des tables.",
       posthog: "Explorez les tableaux de bord de votre projet PostHog.",

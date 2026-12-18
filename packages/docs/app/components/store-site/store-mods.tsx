@@ -2,7 +2,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { IconArrowRight, IconChevronDown } from "@tabler/icons-react";
 import { Link, useSearchParams } from "react-router";
 
-import { apps } from "./store-content";
+import { apps, isLinuxOnly } from "./store-content";
 import { ModCloseUp } from "./store-mod-detail";
 import { modArtwork, modDetail } from "./store-mod-details";
 import { useModCopy } from "./store-mods-copy";
@@ -124,6 +124,7 @@ export function ModsBrowser({
   const appName = useAppName();
   const [params, setParams] = useSearchParams();
   const art = selected && modArtwork(selected);
+  const preview = selected && modImage(selected);
   const frame = art?.listing?.wide ?? (selected && modDetail(selected)) ?? art;
   function setAppId(id: string) {
     const next = new URLSearchParams(params);
@@ -147,12 +148,12 @@ export function ModsBrowser({
         <h2 className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]">
           {t("store.modsShelf")}
         </h2>
-        <span className="relative inline-flex shrink-0">
+        <span className="relative inline-flex min-w-0 max-w-full">
           <select
             aria-label={copy.filterByApp}
             value={appId}
             onChange={(event) => setAppId(event.target.value)}
-            className="cursor-pointer appearance-none rounded-full border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] py-1.5 pr-9 pl-3.5 text-sm font-medium text-[var(--b-text-primary)]"
+            className="max-w-full cursor-pointer appearance-none rounded-full border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] py-1.5 pr-9 pl-3.5 text-sm font-medium text-[var(--b-text-primary)]"
           >
             <option value="all">{copy.allApps}</option>
             {modAppIds.map((id) => (
@@ -200,16 +201,18 @@ export function ModsBrowser({
             <div
               className={`relative aspect-[16/10] overflow-hidden rounded-xl bg-linear-to-br ${tint(2)}`}
             >
-              {modImage(selected) ? (
-                <img
-                  src={modImage(selected)}
-                  width={960}
-                  height={600}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 size-full object-contain"
-                />
+              {preview ? (
+                <a href={preview} className="absolute inset-0 cursor-zoom-in">
+                  <img
+                    src={preview}
+                    width={"width" in selected ? selected.width : undefined}
+                    height={"height" in selected ? selected.height : undefined}
+                    alt={copy.name(selected.id)}
+                    loading="lazy"
+                    decoding="async"
+                    className="size-full object-contain"
+                  />
+                </a>
               ) : (
                 <div className="absolute inset-0 grid place-items-center">
                   <img
@@ -236,7 +239,7 @@ export function ModsBrowser({
             <p className="m-0 text-[var(--b-text-secondary)]">
               {copy.summary(selected.id)}
             </p>
-            <MacDownload />
+            <MacDownload linux={isLinuxOnly(selected.app)} />
             <button
               type="button"
               className="cursor-pointer bg-transparent text-sm text-[var(--b-text-primary)]"

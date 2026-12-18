@@ -4,7 +4,7 @@ const zhCN = {
   alternatives: {
     hub: "开源替代方案",
     title: "{{product}} 的开源替代方案",
-    intro: "在 Mac 上通过 Agent-Native 试用 {{apps}}。",
+    intro: "通过 Agent-Native 试用 {{apps}}。",
     workflow: "主要功能",
     test: "从 {{product}} 迁移前应该测试什么？",
     customize: "如何自定义 {{app}}？",
@@ -17,6 +17,11 @@ const zhCN = {
     swatches:
       "想在 FigCraft 中固定色板？可以让智能体将常用颜色置于最近使用的颜色上方，并在重新打开文件后保留设置。",
     trials: {
+      polypane: "检查手机和平板电脑宽度下的页面布局。",
+      chromatic: "打开本地故事，在两种宽度下测试控件。",
+      "google-photos": "在 Linux x64 上创建相册，检查时间线和收藏夹。",
+      finder: "打开照片文件夹，切换平铺和列表视图。",
+      sibelius: "输入一段简短乐谱，检查播放和记谱效果。",
       superhuman: "用键盘归档一个会话，再搜索它。",
       "apple-notes": "给三条笔记加标签，再按正文中的词搜索。",
       chatgpt: "先连接自己的模型，再比较常用提示词的回复。",
@@ -127,8 +132,8 @@ const zhCN = {
         after: "选中同一图层，工具栏固定在顶部",
       },
       pdfcraft: {
-        before: "PDF 已有文本，因此跳过了扫描的发票",
-        after: "仅所选区域标记为待替换",
+        before: "保留原始发票号码",
+        after: "已选择替换为更正后的总额",
       },
       hyperframes: {
         before: "准备好与原字幕对比的新录音",
@@ -143,7 +148,7 @@ const zhCN = {
       figcraft:
         "在“View → Panels”中选择“Classic UI”。在左侧选中图层，然后在右侧调整填充设置。从同一菜单切回原来的界面时，画布上的所有元素都会保持原位。",
       pdfcraft:
-        "在“Scan & OCR”中开启“Compare embedded text”，然后运行 OCR。对照原页面逐一核对高亮区域。例如，保留原发票号码，只更正识别有误的合计金额。",
+        "在 OCR Verify 中比较嵌入文本与新扫描结果。保留发票号码，选择更正后的总额，然后应用更改。",
       hyperframes:
         "在“Narration”中选中一条字幕，编辑该行文字，然后选择一段录音。试听两段录音，确认新录音能在下一个提示点之前播完。应用更改即可同时更新文字和音频。",
       alternative: "{{app}}，一款可替代 {{product}} 的免费开源应用",
@@ -221,6 +226,17 @@ const zhCN = {
     cornersMod: "减少按钮和输入框的圆角。",
     scrollMod: "让滚动条更容易拖动。",
     summaries: {
+      audacity: "离线录制和编辑多轨音频。",
+      "chrome-devtools": "在 Chromium 中检查本地网页。",
+      codeedit: "用 Swift 原生编辑器编辑项目。",
+      compositor: "在可缩放的画布上分层排列图片。",
+      helio: "用钢琴卷帘编写 MIDI 声部。",
+      immich: "在 Linux x64 上本地整理照片和视频。",
+      lapce: "用内置 Vim 命令编辑代码。",
+      musescore: "编写乐谱并试听各声部。",
+      opendaw: "编排片段并混合音轨。",
+      rustyfiles: "以列表或平铺方式浏览文件。",
+      storybook: "预览本地 Storybook 中的组件。",
       appflowy: "用笔记和数据库规划项目。",
       dbeaver: "查询数据库并查看表格。",
       posthog: "浏览 PostHog 项目中的仪表板。",

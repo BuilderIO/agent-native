@@ -14,6 +14,21 @@ type Destination =
 // catalog selection so unrelated website parameters never reach the OS.
 function storeLink(target: Destination) {
   const root = "agentnative-app://store/";
+  // These native editors have Store listings but no direct Desktop protocol slug.
+  if (
+    target.type === "app" &&
+    [
+      "compositor",
+      "codeedit",
+      "lapce",
+      "rustyfiles",
+      "musescore",
+      "helio",
+      "audacity",
+    ].includes(target.id)
+  ) {
+    return root + "?tab=apps&q=" + encodeURIComponent(target.id);
+  }
   if ("id" in target)
     return root + target.type + "/" + encodeURIComponent(target.id);
   if (target.type === "discover") return root;

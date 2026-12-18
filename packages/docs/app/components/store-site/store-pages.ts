@@ -1,7 +1,7 @@
 import enUS from "../../i18n/en-US";
 import { routeLocaleFromPathname, sitePathForLocale } from "../docs-locale";
 import { alternativesForApp } from "./store-alternatives-data";
-import { type App, storeApps } from "./store-content";
+import { type App, apps, isLinuxOnly, storeApps } from "./store-content";
 import { listingCopy } from "./store-listing-copy";
 import { hasModDetail, isModIndexable, modDetail } from "./store-mod-details";
 import { modName, modSummary } from "./store-mods-copy";
@@ -179,7 +179,7 @@ export function buildStorePages(storeFlag: string | undefined) {
           (guide) => "- " + comparisonLink(guide),
         ),
         ...(app.source ? [`- [${enUS.store.source}](${app.source})`] : []),
-        `- [${enUS.store.download}](/download/)`,
+        `- [${isLinuxOnly(app.id) ? enUS.downloadPage.platforms.linux.primary : enUS.store.download}](/download/)`,
         `- [${enUS.store.all}](/apps/)`,
         "",
       ].join("\n"),
@@ -195,7 +195,7 @@ export function buildStorePages(storeFlag: string | undefined) {
         "",
         modsHub.description,
         "",
-        ...storeApps.flatMap((app) => {
+        ...apps.flatMap((app) => {
           const list = modsForApp(app.id);
           if (!list.length) return [];
           return [

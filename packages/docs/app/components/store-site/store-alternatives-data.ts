@@ -14,11 +14,10 @@ type ListedId = (typeof appGroups)[number]["ids"][number];
 // Include adjacent workflows only when the guide explains the narrower fit.
 const additionalMatches: Partial<Record<ListedId, string[]>> = {
   mail: ["Gmail"],
-  mailspring: ["Microsoft Outlook"],
+  compositor: ["Pixelmator Pro"],
   stackedit: ["Notion"],
   mermaid: ["Miro"],
   filmcraft: ["Premiere Pro", "CapCut"],
-  opencut: ["Premiere Pro"],
   photocraft: ["Pixelmator Pro"],
   lightcraft: ["Pixelmator Pro"],
   dbeaver: ["DataGrip"],

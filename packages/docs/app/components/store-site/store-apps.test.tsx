@@ -200,6 +200,8 @@ it("leads Discover with apps and links directly into a category", () => {
 });
 
 it.each([
+  ["pdfcraft-find-blanks", "pdfcraft"],
+  ["excalidraw-highlight-words", "excalidraw"],
   ["mail-compose-dock", "mail"],
   ["calendar-conflict-preview", "calendar"],
   ["excalidraw-slides", "excalidraw"],
@@ -257,6 +259,41 @@ it.each(["excalidraw", "posthog", "figcraft", "design", "clips"])(
     expect(open.nextElementSibling).toBe(download);
     expect(screen.queryByText(/store\.(web|desktop|project)\b/)).toBeNull();
     expect(screen.queryByRole("link", { name: "store.open" })).toBeNull();
+  },
+);
+
+it("offers the Linux x64 download on the Immich listing", () => {
+  const app = storeApps.find((app) => app.id === "immich");
+  if (!app) throw new Error("Missing Immich listing");
+  render(
+    <MemoryRouter>
+      <AppDetail app={app} />
+    </MemoryRouter>,
+  );
+  expect(
+    screen
+      .getByRole("link", { name: "downloadPage.platforms.linux.primary" })
+      .getAttribute("href"),
+  ).toBe("/fr-fr/download/");
+  expect(screen.queryByRole("link", { name: "store.download" })).toBeNull();
+});
+
+it.each([
+  ["code-server-modern-workbench", "app/code-server"],
+  ["codeedit-focused-defaults", "?tab=apps&q=codeedit"],
+])(
+  "opens the Desktop host for a mod without a protocol slug (%s)",
+  (mod, path) => {
+    render(
+      <MemoryRouter initialEntries={["/apps/?tab=mods&mod=" + mod]}>
+        <StoreApps />
+      </MemoryRouter>,
+    );
+    expect(
+      screen
+        .getByRole("link", { name: "store.openInAgentNative" })
+        .getAttribute("href"),
+    ).toBe("agentnative-app://store/" + path);
   },
 );
 
@@ -324,5 +361,4 @@ it("uses the selected mod for the link preview and ignores arbitrary query text"
   expect(storeAppsMeta("?tab=apps&mod=excalidraw-dark")).toEqual(
     STORE_META.apps,
   );
-  // oracle-change: marimo and readest are now listed in Store browsing, so the retired-link test no longer applies
 });
