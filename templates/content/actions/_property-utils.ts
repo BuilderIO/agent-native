@@ -1,3 +1,4 @@
+import { fail } from "@agent-native/core/action";
 import { alias } from "@agent-native/core/db/schema";
 import { parseIconValue } from "@agent-native/core/icons";
 import {
@@ -262,6 +263,13 @@ export async function getDatabaseMembershipForDocument(
   return row ?? null;
 }
 
+function failDatabaseContextNotFound(): never {
+  return fail("Database context not found", {
+    errorCode: "DATABASE_CONTEXT_NOT_FOUND",
+    statusCode: 404,
+  });
+}
+
 export async function resolvePropertyDatabaseForDocument(
   document: DocumentRow,
   databaseId?: string,
@@ -270,7 +278,7 @@ export async function resolvePropertyDatabaseForDocument(
 ): Promise<ContentDatabaseRow | null> {
   if (databaseId) {
     const database = await getDatabaseById(databaseId);
-    if (!database) throw new Error(`Database "${databaseId}" not found`);
+    if (!database) return failDatabaseContextNotFound();
     if (options.requireDatabaseAccess !== false) {
       await assertAccess("document", database.documentId, role, undefined, {
         skipResourceBody: true,
@@ -288,9 +296,7 @@ export async function resolvePropertyDatabaseForDocument(
           eq(schema.contentDatabaseItems.documentId, document.id),
         ),
       );
-    if (!membership) {
-      throw new Error("Document is not part of this database.");
-    }
+    if (!membership) return failDatabaseContextNotFound();
     return database;
   }
 
