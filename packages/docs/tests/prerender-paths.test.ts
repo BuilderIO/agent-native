@@ -52,7 +52,8 @@ describe("buildPrerenderPaths", () => {
     expect(paths).toContain("/ja-jp/docs/actions-overview/");
     expect(paths).toContain("/about/");
     expect(paths).toContain("/apps/calendar/");
-    expect(paths).toContain("/apps/store/figcraft/");
+    // oracle-change: legacy apps are excluded from Store app pages.
+    expect(paths).not.toContain("/apps/store/figcraft/");
     // oracle-change: Readest returned to the public catalog. Cover the whole current browse list.
     expect(
       paths.filter((path) => path.startsWith("/apps/store/")).sort(),
