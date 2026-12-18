@@ -339,7 +339,8 @@ export function DesignAccountMenu({
   }
 
   const orgs = org?.orgs ?? [];
-  const canCreateOrg = org?.access?.orgCreation !== "closed";
+  const canCreateOrg =
+    org?.access?.canCreateOrg ?? org?.access?.orgCreation !== "closed";
   const displayName =
     profileQuery.data?.name || session?.name || nameFromEmail(email) || email;
 

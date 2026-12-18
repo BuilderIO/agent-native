@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockExecute = vi.fn();
 const mockTransaction = vi.fn(
@@ -190,6 +190,10 @@ import {
   cancelOrgInvitation,
   changeOrgMemberRole,
 } from "./handlers.js";
+import {
+  clearOrgCreationPoliciesForTests,
+  registerOrgCreationPolicy,
+} from "./org-creation-policies.js";
 import {
   cachedMemberships,
   __resetProcessMemberOrgCacheForTests,
@@ -486,6 +490,75 @@ describe("org handlers", () => {
       expect.objectContaining({ _url: expect.any(String) }),
     );
     expect(createOrganization).not.toHaveBeenCalled();
+  });
+
+  describe("restricted organization creation", () => {
+    const create = () =>
+      createOrgHandler(makeEvent("/_agent-native/org", { name: "Client" }));
+
+    beforeEach(() => {
+      process.env.ORG_CREATION = "restricted";
+      process.env.AUTH_BOOTSTRAP_ADMINS = "operator@example.test";
+      resetAppConfigForTests();
+      vi.mocked(createOrganization).mockResolvedValue({
+        id: "org-new",
+        name: "Client",
+        role: "owner",
+      } as Awaited<ReturnType<typeof createOrganization>>);
+    });
+
+    afterEach(() => {
+      clearOrgCreationPoliciesForTests();
+    });
+
+    it("creates an organization for an account the app's policy allows", async () => {
+      registerOrgCreationPolicy({
+        id: "owners",
+        allow: () => ({ status: "allowed" }),
+      });
+
+      await expect(create()).resolves.toEqual({
+        id: "org-new",
+        name: "Client",
+        role: "owner",
+      });
+      expect(createOrganization).toHaveBeenCalledWith(
+        "Client",
+        "member@example.test",
+        "owner",
+        expect.objectContaining({ event: expect.anything() }),
+      );
+    });
+
+    it("refuses an account no policy allows", async () => {
+      await expect(create()).rejects.toMatchObject({ statusCode: 403 });
+      expect(createOrganization).not.toHaveBeenCalled();
+    });
+
+    it("refuses an unconfirmed account the policy would allow", async () => {
+      registerOrgCreationPolicy({
+        id: "owners",
+        allow: () => ({ status: "allowed" }),
+      });
+      mockGetSession.mockResolvedValue({
+        email: "member@example.test",
+        emailVerified: false,
+      });
+
+      await expect(create()).rejects.toMatchObject({ statusCode: 403 });
+      expect(createOrganization).not.toHaveBeenCalled();
+    });
+
+    it("lets a bootstrap admin create another organization instead of joining one", async () => {
+      mockGetSession.mockResolvedValue({
+        email: "operator@example.test",
+        emailVerified: true,
+      });
+      mockExecute.mockResolvedValue({ rows: [{ id: "existing-org" }] });
+
+      await expect(create()).resolves.toMatchObject({ id: "org-new" });
+      expect(mockBootstrapAdminOrganization).not.toHaveBeenCalled();
+    });
   });
 
   it("keeps a federated removal atomic across the local and identity rosters", async () => {

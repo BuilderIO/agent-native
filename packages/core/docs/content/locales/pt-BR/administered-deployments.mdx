@@ -59,6 +59,35 @@ Salvo as exceções abaixo, uma conta só é criada se uma política retornar `a
 
 Com `open` ou `invited`, uma política registrada pode recusar alguém que essa configuração admitiria. Ela não pode admitir alguém que a configuração recusaria.
 
+## Deixe seu aplicativo decidir quem pode criar uma organização
+
+Quando uma implantação atende muitos clientes, cada um com a própria organização, defina `ORG_CREATION=restricted` e registre uma política de criação de organizações. Uma conta que a política permite pode criar quantas organizações quiser:
+
+```ts filename="server/plugins/org-creation.ts"
+import { registerOrgCreationPolicy } from "@agent-native/core/org";
+import { defineNitroPlugin } from "@agent-native/core/server";
+
+import { hasBusinessPlan } from "../lib/customers.js";
+
+export default defineNitroPlugin(() => {
+  registerOrgCreationPolicy({
+    id: "business-owners",
+    async allow({ email }) {
+      const allowed = await hasBusinessPlan(email);
+      return { status: allowed ? "allowed" : "refused" };
+    },
+  });
+});
+```
+
+Uma organização só é criada se uma política retornar `allowed`, ou se a conta estiver em `AUTH_BOOTSTRAP_ADMINS`. Sem nenhuma política registrada, só esses endereços podem criar uma. Retornar `undefined` significa que ela não tem opinião. Um erro, ou a falta de resposta em cinco segundos, conta como recusa. Se você registrar várias, basta uma recusa.
+
+- **Só endereços confirmados:** o e-mail da conta precisa estar verificado, seja ela de um administrador de bootstrap ou não. A política não é consultada sobre administradores de bootstrap.
+- **Todos os caminhos:** a verificação também vale quando uma ação chama `createOrganization`. Uma organização copiada do hub de identidade de outro aplicativo não é verificada de novo.
+- **Sem organizações automáticas:** `AUTO_CREATE_DEFAULT_ORG` é ignorado. Ao contrário do que acontece com `open` e `closed`, um administrador de bootstrap não entra numa organização existente ao fazer login.
+- **Contas sem organização:** como com `closed`, elas não podem executar ações nem o agente até criar uma organização ou entrar em uma. As telas de organização do framework só oferecem a criação às contas que podem criar, e orientam as demais a pedir acesso a um administrador.
+- **Velocidade e efeitos colaterais:** o aplicativo consulta a política sempre que carrega os dados de organização da conta, para decidir se oferece a criação, e uma mesma criação pode consultá-la mais de uma vez. Ela deve ser rápida e não deve alterar dados.
+
 ## Chaves e funções da empresa
 
 Em uma implantação administrada, um proprietário ou administrador salva a chave LLM da empresa para a organização na configuração do provedor e ativa **Restringir chaves de API pessoais** (`manage-provider-key-policy`) para manter os membros nos provedores da empresa. A restrição impede que os membros salvem ou usem chaves pessoais de provedores; as chaves armazenadas são preservadas e voltam a funcionar quando a configuração é desativada. Proprietários e administradores ainda podem manter uma chave pessoal como alternativa.

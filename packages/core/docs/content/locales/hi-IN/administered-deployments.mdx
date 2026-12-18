@@ -59,6 +59,35 @@ export default defineNitroPlugin(() => {
 
 `open` या `invited` के साथ registered policy ऐसे व्यक्ति को मना कर सकती है जिसे वह setting अनुमति देती। वह ऐसे व्यक्ति को अनुमति नहीं दे सकती जिसे वह setting मना करती।
 
+## आपका app तय करे कि कौन organization बना सकता है
+
+जब एक deployment कई customers को सेवा देता है और हर customer की अपनी organization होती है, तो `ORG_CREATION=restricted` सेट करें और एक organization creation policy register करें। जिस account को policy अनुमति देती है, वह कितनी भी organizations बना सकता है:
+
+```ts filename="server/plugins/org-creation.ts"
+import { registerOrgCreationPolicy } from "@agent-native/core/org";
+import { defineNitroPlugin } from "@agent-native/core/server";
+
+import { hasBusinessPlan } from "../lib/customers.js";
+
+export default defineNitroPlugin(() => {
+  registerOrgCreationPolicy({
+    id: "business-owners",
+    async allow({ email }) {
+      const allowed = await hasBusinessPlan(email);
+      return { status: allowed ? "allowed" : "refused" };
+    },
+  });
+});
+```
+
+Organization तभी बनती है जब कोई policy `allowed` लौटाए, या account `AUTH_BOOTSTRAP_ADMINS` में हो। कोई policy register न हो, तो सिर्फ़ ये पते organization बना सकते हैं। `undefined` लौटाने का मतलब है कि उसकी कोई राय नहीं। Error आना या पाँच सेकंड में जवाब न मिलना इनकार माना जाता है। कई policies हों तो एक का इनकार काफ़ी है।
+
+- **सिर्फ़ confirm किए गए पते:** account का email verified होना चाहिए, चाहे वह bootstrap admin हो या नहीं। Bootstrap admins के बारे में policy से नहीं पूछा जाता।
+- **हर रास्ता:** जब कोई action `createOrganization` को call करता है, तब भी यह जाँच लागू होती है। किसी दूसरे app के identity hub से copy की गई organization दोबारा नहीं जाँची जाती।
+- **कोई automatic organization नहीं:** `AUTO_CREATE_DEFAULT_ORG` को अनदेखा किया जाता है। `open` और `closed` के उलट, bootstrap admin sign-in पर किसी मौजूदा organization में नहीं जुड़ता।
+- **बिना organization वाले accounts:** `closed` की तरह, जब तक वे कोई organization बना न लें या उसमें जुड़ न जाएँ, तब तक वे actions या agent नहीं चला सकते। Built-in organization screens organization बनाने का विकल्प सिर्फ़ उन accounts को दिखाती हैं जिन्हें इसकी अनुमति है, और बाकी को administrator से संपर्क करने को कहती हैं।
+- **Speed और side effects:** app हर बार account की organization details load करते समय policy से पूछता है, ताकि तय कर सके कि organization बनाने का विकल्प दिखाए या नहीं, और एक ही creation में policy से एक से ज़्यादा बार पूछा जा सकता है। इसलिए policy तेज़ होनी चाहिए और उसे कोई data नहीं बदलना चाहिए।
+
 ## कंपनी की keys और roles
 
 प्रशासित deployment में, organization का owner या admin provider setup से company की LLM key को organization के लिए सहेजता है और सदस्यों को company providers पर रखने के लिए **व्यक्तिगत API keys प्रतिबंधित करें** (`manage-provider-key-policy`) चालू करता है। यह प्रतिबंध सदस्यों को अपनी personal provider keys सहेजने या उपयोग करने से रोकता है; उनकी सहेजी हुई keys बनी रहती हैं और setting बंद होने पर फिर काम करती हैं। Owners और admins fallback के रूप में personal key रख सकते हैं।

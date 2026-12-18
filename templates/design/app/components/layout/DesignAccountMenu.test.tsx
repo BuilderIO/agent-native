@@ -30,7 +30,10 @@ const mocks = vi.hoisted(() => ({
     | {
         orgId: string | null;
         orgs: { orgId: string; orgName: string }[];
-        access?: { orgCreation: "open" | "closed" };
+        access?: {
+          orgCreation: "open" | "closed" | "restricted";
+          canCreateOrg?: boolean;
+        };
       }
     | undefined,
 }));
@@ -188,6 +191,24 @@ describe("DesignAccountMenu", () => {
     await openMenu();
     expect(item("agentChat.accountMenu.createOrganization")).toBeUndefined();
   });
+
+  it.each([
+    [false, false],
+    [true, true],
+  ])(
+    "under restricted creation, offers Create organization only when the account may (%s)",
+    async (canCreateOrg, offered) => {
+      mocks.org = {
+        orgId: "org-1",
+        orgs: [{ orgId: "org-1", orgName: "Acme" }],
+        access: { orgCreation: "restricted", canCreateOrg },
+      };
+      await openMenu();
+      expect(
+        item("agentChat.accountMenu.createOrganization") !== undefined,
+      ).toBe(offered);
+    },
+  );
 
   it("holds only Create organization, Settings and Log out as actions", async () => {
     await openMenu();

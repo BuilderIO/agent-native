@@ -1,3 +1,5 @@
+import { createPolicyRegistry } from "./policy-registry.js";
+
 /** A request to create an account. */
 export interface SignupAdmissionRequest {
   /** Lowercased and trimmed. Not proof of ownership: see `emailVerified`. */
@@ -35,11 +37,17 @@ export interface SignupAdmissionPolicy {
 /** How long one policy may take before the sign-up is refused. */
 export const SIGNUP_POLICY_TIMEOUT_MS = 5_000;
 
-const globals = globalThis as typeof globalThis & {
-  __agentNativeSignupPolicies?: Map<string, SignupAdmissionPolicy>;
-};
-const policies: Map<string, SignupAdmissionPolicy> =
-  (globals.__agentNativeSignupPolicies ??= new Map());
+const policies = createPolicyRegistry<
+  SignupAdmissionPolicy,
+  SignupAdmissionRequest,
+  "admitted"
+>({
+  label: "signup policy",
+  globalKey: "__agentNativeSignupPolicies",
+  grant: "admitted",
+  timeoutMs: SIGNUP_POLICY_TIMEOUT_MS,
+  decide: (policy, request) => policy.admit(request),
+});
 
 /**
  * Register a signup policy: an app's own code deciding who may create an
@@ -53,79 +61,23 @@ const policies: Map<string, SignupAdmissionPolicy> =
 export function registerSignupAdmission(
   policy: SignupAdmissionPolicy,
 ): () => void {
-  if (!policy.id) throw new Error("A signup policy needs an id.");
-  const existing = policies.get(policy.id);
-  if (
-    existing &&
-    existing !== policy &&
-    process.env.NODE_ENV !== "development"
-  ) {
-    throw new Error(
-      `Signup policy "${policy.id}" is already registered by another module.`,
-    );
-  }
-  policies.set(policy.id, policy);
-  return () => {
-    if (policies.get(policy.id) === policy) policies.delete(policy.id);
-  };
+  return policies.register(policy);
 }
 
 export function hasSignupPolicies(): boolean {
-  return policies.size > 0;
+  return policies.has();
 }
 
 export function clearSignupPoliciesForTests(): void {
-  policies.clear();
-}
-
-const POLICY_TIMED_OUT = Symbol("signup-policy-timed-out");
-
-async function askSignupPolicy(
-  policy: SignupAdmissionPolicy,
-  request: SignupAdmissionRequest,
-): Promise<"admitted" | "refused" | undefined> {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  try {
-    const decision = await Promise.race([
-      Promise.resolve(policy.admit({ ...request })),
-      new Promise<typeof POLICY_TIMED_OUT>((resolve) => {
-        timer = setTimeout(
-          () => resolve(POLICY_TIMED_OUT),
-          SIGNUP_POLICY_TIMEOUT_MS,
-        );
-      }),
-    ]);
-    if (decision === POLICY_TIMED_OUT) {
-      console.error(`[signup-policy] "${policy.id}" timed out`);
-      return "refused";
-    }
-    if (decision === undefined) return undefined;
-    const status: unknown = (decision as { status?: unknown } | null)?.status;
-    if (status === "admitted" || status === "refused") return status;
-    console.error(
-      `[signup-policy] "${policy.id}" returned an invalid decision`,
-    );
-    return "refused";
-  } catch (error) {
-    console.error(`[signup-policy] "${policy.id}" failed`, error);
-    return "refused";
-  } finally {
-    clearTimeout(timer);
-  }
+  policies.clearForTests();
 }
 
 /**
  * Ask every registered policy about a new account. Undefined when none has an
  * opinion.
  */
-export async function askSignupPolicies(
+export function askSignupPolicies(
   request: SignupAdmissionRequest,
 ): Promise<"admitted" | "refused" | undefined> {
-  let admitted = false;
-  for (const policy of [...policies.values()]) {
-    const answer = await askSignupPolicy(policy, request);
-    if (answer === "refused") return "refused";
-    if (answer === "admitted") admitted = true;
-  }
-  return admitted ? "admitted" : undefined;
+  return policies.ask(request);
 }

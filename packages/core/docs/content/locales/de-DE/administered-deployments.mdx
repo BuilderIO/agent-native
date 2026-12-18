@@ -59,6 +59,35 @@ Abgesehen von den Ausnahmen unten wird ein Konto nur erstellt, wenn eine Richtli
 
 Mit `open` oder `invited` kann eine registrierte Richtlinie jemanden ablehnen, den diese Einstellung zulassen würde. Sie kann niemanden zulassen, den die Einstellung ablehnt.
 
+## Die App entscheiden lassen, wer eine Organisation erstellen darf
+
+Wenn eine Bereitstellung viele Kunden mit jeweils eigener Organisation bedient, setzen Sie `ORG_CREATION=restricted` und registrieren Sie eine Richtlinie für die Organisationserstellung. Ein Konto, das die Richtlinie zulässt, kann beliebig viele Organisationen erstellen:
+
+```ts filename="server/plugins/org-creation.ts"
+import { registerOrgCreationPolicy } from "@agent-native/core/org";
+import { defineNitroPlugin } from "@agent-native/core/server";
+
+import { hasBusinessPlan } from "../lib/customers.js";
+
+export default defineNitroPlugin(() => {
+  registerOrgCreationPolicy({
+    id: "business-owners",
+    async allow({ email }) {
+      const allowed = await hasBusinessPlan(email);
+      return { status: allowed ? "allowed" : "refused" };
+    },
+  });
+});
+```
+
+Eine Organisation wird nur erstellt, wenn eine Richtlinie `allowed` zurückgibt oder das Konto in `AUTH_BOOTSTRAP_ADMINS` steht. Ist keine Richtlinie registriert, können nur diese Adressen eine erstellen. `undefined` bedeutet keine Meinung. Ein Fehler oder keine Antwort innerhalb von fünf Sekunden gilt als Ablehnung. Bei mehreren Richtlinien genügt eine Ablehnung.
+
+- **Nur bestätigte Adressen:** Die E-Mail-Adresse des Kontos muss bestätigt sein, auch bei Bootstrap-Admins. Zu Bootstrap-Admins wird die Richtlinie nicht befragt.
+- **Jeder Weg:** Die Prüfung gilt auch, wenn eine Action `createOrganization` aufruft. Eine aus dem Identity Hub einer anderen App übernommene Organisation wird nicht erneut geprüft.
+- **Keine automatischen Organisationen:** `AUTO_CREATE_DEFAULT_ORG` wird ignoriert. Anders als bei `open` und `closed` tritt ein Bootstrap-Admin bei der Anmeldung keiner bestehenden Organisation bei.
+- **Konten ohne Organisation:** Wie bei `closed` können sie weder Actions noch den Agenten ausführen, bis sie eine Organisation erstellen oder einer beitreten. Die eingebauten Organisationsansichten bieten die Erstellung nur Konten an, die eine erstellen dürfen, und bitten die anderen, sich an einen Administrator zu wenden.
+- **Geschwindigkeit und Nebenwirkungen:** Die App befragt die Richtlinie jedes Mal, wenn sie die Organisationsdaten des Kontos lädt, um zu entscheiden, ob sie die Erstellung anbietet, und eine Erstellung kann sie mehrmals befragen. Sie sollte schnell sein und keine Daten ändern.
+
 ## Unternehmensschlüssel und Rollen
 
 Bei einer administrierten Bereitstellung speichert ein Owner oder Admin den LLM-Schlüssel des Unternehmens über die Provider-Einrichtung für die Organisation und aktiviert **Persönliche API-Schlüssel einschränken** (`manage-provider-key-policy`), damit Mitglieder die Unternehmensprovider nutzen. Die Einschränkung verhindert, dass Mitglieder persönliche Providerschlüssel speichern oder verwenden; gespeicherte Schlüssel bleiben erhalten und funktionieren wieder, sobald die Einstellung deaktiviert wird. Owner und Admins können weiterhin einen persönlichen Schlüssel als Rückfalloption behalten.

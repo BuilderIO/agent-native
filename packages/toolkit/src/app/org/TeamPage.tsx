@@ -122,7 +122,10 @@ export function TeamPage({
           {!org?.orgId ? (
             <NoOrgCard
               description={createOrgDescription}
-              orgCreation={org?.access?.orgCreation}
+              canCreateOrg={
+                org?.access?.canCreateOrg ??
+                org?.access?.orgCreation !== "closed"
+              }
             />
           ) : (
             <MembersCard key={org.orgId} appRoles={appRoles} />
