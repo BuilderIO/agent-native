@@ -62,11 +62,22 @@ describe("native auth copy", () => {
     expect(copy.welcomeToApp).toContain("{appName}");
     expect(copy.welcomeSubtitle.trim()).not.toBe("");
     expect(copy.sendMagicLink.trim()).not.toBe("");
+    expect(copy.signupVerifiedEmailRequired.trim()).not.toBe("");
+    expect(copy.signupVerifiedEmailRequired).not.toBe(copy.signupInviteOnly);
     expect(copy.builderSignupDisclosure).toContain("Builder.io");
     expect(copy.sharedAccountHeadline).toContain("Agent-Native");
     expect(copy.emailLinkContinueTitle.trim()).not.toBe("");
     expect(copy.emailLinkContinueMessage.trim()).not.toBe("");
     expect(copy.emailLinkContinueAction.trim()).not.toBe("");
+  });
+
+  it("translates the verified email requirement for each non-English locale", () => {
+    const translations = LOCALES.filter((locale) => locale !== "en-US").map(
+      (locale) => NATIVE_AUTH_COPY[locale].signupVerifiedEmailRequired,
+    );
+    expect(translations).not.toContain(
+      NATIVE_AUTH_COPY["en-US"].signupVerifiedEmailRequired,
+    );
   });
 
   it("keeps Google sign-in timeout copy user-facing in every locale", () => {
