@@ -6,6 +6,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
 import frFR from "../../i18n/fr-FR";
+import { ShellSettledProvider } from "../../shell-ready";
 import { AppDetail, StoreApps } from "./store-apps";
 import { apps, storeApps } from "./store-content";
 import { STORE_META, storeAppsMeta } from "./store-meta";
@@ -70,6 +71,29 @@ it("shows each app once and accepts a localized category in search", () => {
     });
     expect(links()).toContain(`/fr-fr/apps/store/${id}/`);
   }
+});
+
+it("keeps Zen and Zed in large tiles and Storybook in compact rows after hydration", () => {
+  const { container } = render(
+    <ShellSettledProvider value>
+      <MemoryRouter initialEntries={["/apps/"]}>
+        <StoreApps />
+      </MemoryRouter>
+    </ShellSettledProvider>,
+  );
+  const checkTiles = () => {
+    for (const id of ["zen", "zed"]) {
+      expect(
+        container.querySelector(`a[href$="/store/${id}/"] h3`),
+      ).toBeTruthy();
+    }
+    const storybook = container.querySelector('a[href$="/store/storybook/"]');
+    expect(storybook).toBeTruthy();
+    expect(storybook?.querySelector("h3")).toBeNull();
+  };
+  checkTiles();
+  fireEvent.click(screen.getByRole("tab", { name: "store.apps" }));
+  checkTiles();
 });
 
 it("defers app tiles outside the first visible pair", () => {
@@ -200,10 +224,10 @@ it("opens Desktop collection and search links, then clears them across tabs", ()
   expect(container.querySelector('[href*="/store/mail/"]')).toBeNull();
   fireEvent.click(screen.getByRole("tab", { name: "guides.mods" }));
   expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("");
-  // oracle-change: Darkroom now has a localized permalink instead of a Store query.
+  // oracle-change: the default Mods page now leads with the FigCraft showcase pair.
   expect(
     container.querySelector("#store-tabpanel a")?.getAttribute("href"),
-  ).toBe("/fr-fr/apps/mods/photocraft-darkroom/");
+  ).toBe("/fr-fr/apps/mods/figcraft-classic-tools/");
   fireEvent.change(screen.getByRole("searchbox"), {
     target: { value: "excalidraw-slides" },
   });
@@ -244,7 +268,7 @@ it("leads Discover with apps and links directly into a category", () => {
     expect(images).toHaveLength(2);
     for (const image of images)
       expect(image.getAttribute("src")).not.toMatch(
-        /\/(musescore|helio|syncthing|clips)\.webp/,
+        /\/(musescore|helio|syncthing|clips|storybook)\.webp/,
       );
   }
   const picks = (section: Element) =>
@@ -462,7 +486,19 @@ it("keeps Discover highlight colors when opening Apps and Mods", () => {
   fireEvent.click(screen.getByRole("tab", { name: "store.apps" }));
   expect(cards()).toEqual(discover.slice(4, -2));
   fireEvent.click(screen.getByRole("tab", { name: "guides.mods" }));
-  expect(cards()).toEqual(modCards);
+  // oracle-change: the default Mods page intersperses five showcase pairs,
+  // each pair keeping distinct highlight colors, including the Discover pair.
+  const modPageCards = cards();
+  expect(modPageCards).toHaveLength(10);
+  expect(new Set(modPageCards.map((card) => card.href)).size).toBe(10);
+  for (let index = 0; index < modPageCards.length; index += 2) {
+    expect(modPageCards[index]?.gradient).not.toBe(
+      modPageCards[index + 1]?.gradient,
+    );
+  }
+  expect(modPageCards.map((card) => card.href)).toEqual(
+    expect.arrayContaining(modCards.map((card) => card.href)),
+  );
 });
 
 it("keeps each horizontal snap target in its slot when the visit order replaces the server order", () => {

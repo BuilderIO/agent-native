@@ -3485,7 +3485,7 @@ const deDE = {
     appsTitle:
       "Ein ganzer Store voller kostenloser, unbegrenzt anpassbarer Apps.",
     appsBody:
-      "Sortiere E-Mails, plane deine Woche, schreibe Code oder skizziere ein Design.",
+      "Skizziere einen Entwurf, bearbeite Fotos, schreibe Code oder surfe im Web.",
     subscriptionTitle: "Nutze dein bestehendes Abo",
     subscriptionBody:
       "Nutze dein ChatGPT-Abo mit Codex oder dein Claude-Abo mit Claude Code. Agent-Native unterstützt auch Antigravity, Muse Code, Cursor, OpenCode und weitere Tools.",

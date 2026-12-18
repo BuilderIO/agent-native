@@ -55,7 +55,21 @@ export const D = {
 } as const;
 
 const asset = (p: string) => `/films/${p}`;
-export const icon = (id: string) => asset(`icons/${id}.png`);
+const STORE_ICONS: Partial<Record<string, string>> = {
+  zen: "/store-preview/icons/zen.png",
+  comfyui: "/store-preview/icons/comfyui.svg",
+  openpencil: "/store-preview/icons/openpencil.svg",
+  zed: "/store-preview/icons/zed.png",
+  ghostty: "/store-preview/icons/ghostty.png",
+  squoosh: "/store-preview/icons/squoosh.svg",
+};
+export const icon = (id: string) =>
+  STORE_ICONS[id] ??
+  (id.startsWith("/")
+    ? id
+    : id.endsWith(".svg")
+      ? asset(`icons/${id}`)
+      : asset(`icons/${id}.png`));
 
 const ui: CSSProperties = {
   fontFamily: FONT.product,
@@ -77,11 +91,12 @@ export function AppIcon({
     <img
       loading="lazy"
       decoding="async"
-      src={id.endsWith(".svg") ? asset(`icons/${id}`) : icon(id)}
+      src={icon(id)}
       style={{
         width: size,
         height: size,
         borderRadius: radius ?? size * 0.22,
+        objectFit: "contain",
         display: "block",
         flex: "none",
       }}
