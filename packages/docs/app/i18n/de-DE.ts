@@ -37,6 +37,8 @@ const deDE = {
     stars: "GitHub-Sterne",
     name: "Name",
     productivity: "Produktivität",
+    documents: "Dokumente und Notizen",
+    utilities: "Browser und Hilfsprogramme",
     develop: "Entwicklertools",
     modsShelf: "Kostenlose Mods",
     title: "Apps, die sich dir anpassen.",
@@ -136,6 +138,36 @@ const deDE = {
       svgedit: "Zeichne Symbole und bearbeite SVGs.",
       jspaint: "Male mit klassischen Pixelpinseln.",
       graphviz: "Visualisiere DOT-Graphen und exportiere Diagramme.",
+      memos: "Halte schnelle Notizen in einem privaten Notizbuch fest.",
+      "open-webui":
+        "Chatte mit KI-Modellen, die du verbindest, in einem privaten Arbeitsbereich.",
+      zen: "Surfe in Arbeitsbereichen mit vertikalen Tabs und geteilten Ansichten.",
+      syncthing: "Halte Ordner privat mit deinen anderen Geräten synchron.",
+      openslide:
+        "Erstelle interaktive Präsentationen in React und präsentiere direkt aus demselben Projekt.",
+      brave: "Blockiere Tracker und frage Leo zur Seite, die du gerade liest.",
+      univer:
+        "Erstelle Tabellen und frage deinen Agenten zu ausgewählten Zellen.",
+      mailspring:
+        "Lies E-Mails mehrerer Konten in einem tastaturfreundlichen Posteingang.",
+      "code-server":
+        "Bearbeite ein lokales Projekt mit Open VSX-Erweiterungen und einem privaten Profil.",
+      zed: "Bearbeite Code in einem nativen, GPU-beschleunigten Editor mit isoliertem Profil.",
+      ghostty:
+        "Nutze ein schnelles, natives Terminal mit geteilten Ansichten und Tabs.",
+      openclaw:
+        "Betreibe einen privaten lokalen Agenten-Arbeitsbereich mit Control UI.",
+      markmap: "Verwandle Markdown-Gliederungen in interaktive Mindmaps.",
+      worldmonitor:
+        "Erkunde ein öffentliches Nachrichten-Dashboard. Einstellungen werden beim Schließen zurückgesetzt.",
+      openpencil:
+        "Verwandle Figma-Dateien in bearbeitbare Layouts und exportiere React-Code.",
+      sculta:
+        "Modelliere 3D-Teile für Web und Druck und exportiere sie als .glb, .stl oder .step.",
+      comfyui: "Erstelle Bild-Workflows aus Knoten.",
+      pixelorama: "Zeichne Pixel Art und animiere Sprites Bild für Bild.",
+      opencut:
+        "Schneide Clips und ordne Video, Audio und Titel auf einer Zeitleiste an.",
     },
   },
   siteContent: {

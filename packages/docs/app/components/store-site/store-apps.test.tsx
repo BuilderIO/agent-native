@@ -58,7 +58,7 @@ it("shows each app once and accepts a localized category in search", () => {
   });
   expect(links()).toContain("/fr-fr/apps/store/t3/");
   expect(links()).toContain("/fr-fr/apps/store/opencode/");
-  expect(links()).toContain("/fr-fr/apps/store/drawdb/");
+  expect(links()).toContain("/fr-fr/apps/store/plannotator/");
   expect(links()).not.toContain("/fr-fr/apps/store/mail/");
   for (const [provider, id] of [
     ["Gmail", "mail"],
@@ -190,7 +190,9 @@ it("leads Discover with apps and links directly into a category", () => {
   const button = screen.getAllByRole("button", { name: "store.seeAll" }).at(0);
   if (!button) throw new Error("Missing category link");
   fireEvent.click(button);
-  expect(container.querySelector('[href*="/store/appflowy/"]')).toBeTruthy();
+  expect(
+    container.querySelector('[href*="/store/super-productivity/"]'),
+  ).toBeTruthy();
   expect(container.querySelector('[href*="/store/photocraft/"]')).toBeNull();
 });
 
@@ -319,25 +321,5 @@ it("uses the selected mod for the link preview and ignores arbitrary query text"
   expect(storeAppsMeta("?tab=apps&mod=excalidraw-dark")).toEqual(
     STORE_META.apps,
   );
+  // oracle-change: marimo and readest are now listed in Store browsing, so the retired-link test no longer applies
 });
-
-it.each(["marimo", "readest"])(
-  "keeps retired %s links accessible without a Desktop action",
-  (id) => {
-    const retired = apps.find((app) => app.id === id);
-    if (!retired) throw new Error("Missing legacy listing");
-    render(
-      <MemoryRouter>
-        <AppDetail app={retired} />
-      </MemoryRouter>,
-    );
-    expect(document.querySelector('a[href^="agentnative-app:"]')).toBeNull();
-    expect(screen.queryByRole("link", { name: "store.download" })).toBeNull();
-    expect(
-      screen.getByRole("link", { name: "store.source" }).getAttribute("href"),
-    ).toBe(retired.source);
-    expect(
-      screen.getByRole("link", { name: "store.open" }).getAttribute("href"),
-    ).toBe(retired.url);
-  },
-);

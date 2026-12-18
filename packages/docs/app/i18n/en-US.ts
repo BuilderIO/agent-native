@@ -35,6 +35,8 @@ const enUS = {
     stars: "GitHub stars",
     name: "Name",
     productivity: "Productivity",
+    documents: "Documents and notes",
+    utilities: "Browsers and utilities",
     develop: "Developer tools",
     modsShelf: "Free mods",
     title: "Apps that adapt to every person.",
@@ -133,6 +135,30 @@ const enUS = {
       svgedit: "Draw vector icons and edit SVG files.",
       jspaint: "Paint with pixel brushes and a classic toolbox.",
       graphviz: "Render DOT graphs and export diagrams.",
+      memos: "Capture quick notes in a private notebook.",
+      "open-webui": "Chat with AI models you connect, in a private workspace.",
+      zen: "Browse in workspaces with vertical tabs and split views.",
+      syncthing: "Keep folders in step with your other devices, privately.",
+      openslide:
+        "Build interactive decks in React and present from the same project.",
+      brave: "Block trackers and ask Leo about the page you’re reading.",
+      univer: "Build spreadsheets and ask your agent about selected cells.",
+      mailspring:
+        "Read mail from several accounts with a keyboard-first inbox.",
+      "code-server":
+        "Edit a local project with Open VSX extensions and a private profile.",
+      zed: "Edit code in a native GPU-accelerated editor with an isolated profile.",
+      ghostty: "Run a fast, native terminal with splits and tabs.",
+      openclaw: "Run a private local agent workspace with a Control UI.",
+      markmap: "Turn Markdown outlines into interactive mind maps.",
+      worldmonitor: "Explore a public news dashboard. Settings reset on close.",
+      openpencil:
+        "Turn Figma files into editable layouts and export React code.",
+      sculta:
+        "Model 3D parts for web and printing, then export .glb, .stl or .step.",
+      comfyui: "Build image workflows from nodes.",
+      pixelorama: "Draw pixel art and animate sprites one frame at a time.",
+      opencut: "Trim clips and arrange video, audio and titles on a timeline.",
     },
   },
   siteContent: {

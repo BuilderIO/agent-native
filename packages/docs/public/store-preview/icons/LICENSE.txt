@@ -84,6 +84,26 @@ wordcraft.png
 Copyright (c) 2026 ArtCraft Team and the WordCraft contributors
 https://github.com/storytold/wordcraft/blob/main/assets/app-icon/hicolor/128x128/apps/ai.storyteller.wordcraft.png
 
+Hosted app artwork
+
+The following unmodified icons and screenshots of the MIT-licensed interfaces
+identify the upstream hosted apps. The screenshots were captured on 2026-12-13
+with original sample content. No user documents or third-party media are included.
+
+hosted/excalidraw.png
+Copyright (c) 2020 Excalidraw
+https://github.com/excalidraw/excalidraw/blob/3eeb6026bc7f25884491fbadc1941aaffe0ed104/public/apple-touch-icon.png
+
+hosted/markmap.png and ../previews/markmap.png
+Copyright (c) 2020 Gerald
+PNG decoded from brandImage in https://github.com/markmap/markmap/blob/f5c2f161f2ad1d02da48a5fedfe3a0fc0cf9e772/packages/page/src/client/brand.ts
+https://markmap.js.org/editor with a sample video outline in Cards mode
+
+hosted/opencut.png and ../previews/opencut.png
+Copyright 2025-2026 OpenCut
+https://github.com/OpenCut-app/opencut-classic/blob/cf5e79e919144200294fb9fed22a222592a0aeea/apps/web/public/icons/android-icon-192x192.png
+https://opencut.app/projects with an original title card on the timeline
+
 MIT License
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -103,3 +123,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+For the unmodified hosted icons for Super Productivity, Pixelorama, Readest,
+marimo, drawDB, DBeaver, Memos, Syncthing, OpenClaw, Open WebUI and ComfyUI, see “Store screenshots and app icons” for sources and license terms. The Syncthing icon is original Agent-Native artwork.

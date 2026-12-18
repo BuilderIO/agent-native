@@ -2,6 +2,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import {
   IconArrowLeft,
   IconArrowUpRight,
+  IconCheck,
   IconBrandAppleFilled,
   IconSearch,
 } from "@tabler/icons-react";
@@ -23,13 +24,14 @@ import {
   storeApps,
   appsInGroup,
 } from "./store-content";
+import { useListingCopy } from "./store-listing-copy";
 import { ModRail, ModRows, ModsBrowser, StoreMods } from "./store-mods";
 import { featuredMods, mods, modAppIds } from "./store-mods-data";
 import { OpenInApp } from "./store-open";
 import { Rail } from "./store-rail";
 import { useStorePath } from "./store-site-flag";
 import snapshot from "./store-stars.json";
-import { AppIcon, AppRow, PromoTile, Shelf } from "./store-tiles";
+import { AppIcon, AppRow, PromoTile, Shelf, tint } from "./store-tiles";
 
 const title =
   "m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]";
@@ -339,6 +341,7 @@ export function AppDetail({ app }: { app: App }) {
   const storePath = useStorePath();
   const t = useT();
   const shots = appScreenshots(app);
+  const listing = useListingCopy(app.id);
   const canOpenInDesktop = storeApps.some((entry) => entry.id === app.id);
   const template = app.url.startsWith("/") ? storePath(app.url) : undefined;
   const legacyUrl = !canOpenInDesktop && !template && app.url;
@@ -372,6 +375,11 @@ export function AppDetail({ app }: { app: App }) {
             </h1>
           </div>
           <p className="m-0 text-xl">{t(`store.summaries.${app.id}`)}</p>
+          {listing && (
+            <p className={`${muted} max-w-[68ch] text-base`}>
+              {listing.overview}
+            </p>
+          )}
           {(canOpenInDesktop || template || legacyUrl) && (
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               {canOpenInDesktop && (
@@ -406,23 +414,41 @@ export function AppDetail({ app }: { app: App }) {
               }
             >
               {shots.map((shot, index) => (
-                <img
+                <div
                   key={shot.src}
-                  loading="lazy"
-                  decoding="async"
-                  src={shot.src}
-                  width={shot.width}
-                  height={shot.height}
-                  style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
-                  alt={
-                    shots.length > 1
-                      ? `${app.name} ${index + 1}/${shots.length}`
-                      : app.name
-                  }
-                  className="h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)] object-contain"
-                />
+                  className={`flex items-center justify-center rounded-2xl bg-linear-to-br p-4 sm:p-8 ${tint(storeApps.findIndex((entry) => entry.id === app.id) + index)}`}
+                >
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={shot.src}
+                    width={shot.width}
+                    height={shot.height}
+                    style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
+                    alt={
+                      shots.length > 1
+                        ? `${app.name} ${index + 1}/${shots.length}`
+                        : app.name
+                    }
+                    className="block h-auto max-h-[560px] w-auto max-w-full rounded-lg object-contain shadow-xl"
+                  />
+                </div>
               ))}
             </div>
+          )}
+          {listing && listing.features.length > 0 && (
+            <ul className="m-0 grid list-none gap-x-8 gap-y-3 p-0 text-[15px] leading-snug sm:grid-cols-2">
+              {listing.features.map((feature) => (
+                <li key={feature} className="flex items-start gap-2.5">
+                  <IconCheck
+                    size={18}
+                    className="mt-px shrink-0 text-[var(--b-text-secondary)]"
+                    aria-hidden="true"
+                  />
+                  {feature}
+                </li>
+              ))}
+            </ul>
           )}
           <StoreMods appId={app.id} />
           <h2 className={title}>{t("store.explore")}</h2>
