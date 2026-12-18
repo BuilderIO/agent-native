@@ -15,23 +15,44 @@ afterEach(() => {
   }
 });
 
-function buildProject(fakeVite: string): string {
+function buildProject(
+  fakeBuild: string,
+  opts: { reactRouter?: boolean } = {},
+): string {
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "an-build-stdout-"));
   tmpRoots.push(cwd);
-  const bin = path.join(cwd, "node_modules", ".bin");
+  const modules = path.join(cwd, "node_modules");
+  const bin = path.join(modules, ".bin");
+  const command = opts.reactRouter ? "react-router" : "vite";
   fs.mkdirSync(bin, { recursive: true });
   fs.writeFileSync(path.join(cwd, "package.json"), "{}");
   fs.writeFileSync(
-    path.join(bin, "vite"),
-    `#!${process.execPath}\n${fakeVite}\n`,
+    path.join(bin, command),
+    `#!${process.execPath}\n${fakeBuild}\n`,
     { mode: 0o755 },
   );
+  if (opts.reactRouter) {
+    fs.writeFileSync(path.join(cwd, "react-router.config.ts"), "export {};\n");
+    for (const pkg of ["react-router", "vite"]) {
+      const dir = path.join(modules, pkg);
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, "package.json"), '{"main":"index.js"}');
+      fs.writeFileSync(path.join(dir, "index.js"), "module.exports = {};\n");
+    }
+    const devDir = path.join(modules, "@react-router", "dev");
+    fs.mkdirSync(devDir, { recursive: true });
+    fs.writeFileSync(path.join(devDir, "package.json"), "{}");
+    fs.writeFileSync(path.join(devDir, "vite.js"), "module.exports = {};\n");
+  }
   return cwd;
 }
 
 function runBuild(
   cwd: string,
-  opts: { closeStdoutAfterBuildingMarker: boolean },
+  opts: {
+    closeStdoutAfterBuildingMarker: boolean;
+    pauseOutputReadersMs?: number;
+  },
 ): Promise<{ status: number | null; stdout: string; stderr: string }> {
   const require = createRequire(import.meta.url);
   const cli = fileURLToPath(new URL("./index.ts", import.meta.url));
@@ -47,16 +68,24 @@ function runBuild(
     );
     let stdout = "";
     let stderr = "";
-    let closed = false;
+    let outputHandled = false;
+    let resumeOutputTimer: ReturnType<typeof setTimeout> | undefined;
     child.stdout.on("data", (chunk: Buffer) => {
       stdout += chunk.toString();
-      if (
-        opts.closeStdoutAfterBuildingMarker &&
-        !closed &&
-        stdout.includes("Building...")
-      ) {
-        closed = true;
-        child.stdout.destroy();
+      const marker = stdout.includes("Building...")
+        ? "Building..."
+        : "Building (React Router framework mode)...";
+      if (!outputHandled && stdout.includes(marker)) {
+        outputHandled = true;
+        if (opts.pauseOutputReadersMs) {
+          child.stdout.pause();
+          child.stderr.pause();
+          resumeOutputTimer = setTimeout(() => {
+            child.stdout.resume();
+            child.stderr.resume();
+          }, opts.pauseOutputReadersMs);
+        }
+        if (opts.closeStdoutAfterBuildingMarker) child.stdout.destroy();
       }
     });
     child.stderr.on("data", (chunk: Buffer) => {
@@ -69,6 +98,7 @@ function runBuild(
     child.on("error", reject);
     child.on("close", (status) => {
       clearTimeout(timer);
+      if (resumeOutputTimer) clearTimeout(resumeOutputTimer);
       resolve({ status, stdout, stderr });
     });
   });
@@ -93,6 +123,34 @@ describe.skipIf(process.platform === "win32")("agent-native build", () => {
     expect(result.stderr).not.toContain("Unexpected error");
     expect(result.stderr).not.toContain("EPIPE");
     expect(result.status).toBe(0);
+  }, 40000);
+
+  it("keeps React Router failure output visible while downstream readers pause", async () => {
+    const cwd = buildProject(
+      `
+        async function main() {
+          const { once } = await import("node:events");
+          async function write(stream, value) {
+            if (!stream.write(value)) await once(stream, "drain");
+          }
+          const output = Buffer.alloc(8 * 1024 * 1024, "x");
+          await write(process.stdout, output);
+          await write(process.stderr, output);
+          await write(process.stderr, "FINAL_REACT_ROUTER_DIAGNOSTIC\\n");
+          process.exitCode = 3;
+        }
+        void main();
+      `,
+      { reactRouter: true },
+    );
+
+    const result = await runBuild(cwd, {
+      closeStdoutAfterBuildingMarker: false,
+      pauseOutputReadersMs: 1500,
+    });
+
+    expect(result.stderr).toContain("FINAL_REACT_ROUTER_DIAGNOSTIC");
+    expect(result.status).toBe(3);
   }, 40000);
 
   it("keeps ordinary build failures visible with the child exit code", async () => {

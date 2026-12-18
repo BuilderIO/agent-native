@@ -472,12 +472,48 @@ function runBuildStep(
       shell: opts.shell ?? process.platform === "win32",
       env: opts.env ?? process.env,
     });
+    let pendingOutputWrites = 0;
+    let childClosed = false;
+    let failure:
+      | { exitCode: number; signal: NodeJS.Signals | null }
+      | undefined;
+
+    const reportFailureWhenDrained = () => {
+      if (!failure || !childClosed || pendingOutputWrites > 0) return;
+      const { exitCode, signal } = failure;
+      failure = undefined;
+      const report = buildStepFailureReport({
+        label: opts.label,
+        exitCode,
+        signal,
+        template: inferFirstPartyTemplate(process.cwd()),
+      });
+      const err = report.error;
+      captureCliException(err, {
+        handled: false,
+        tags: report.tags,
+        extra: report.extra,
+      });
+      reportToSentryAndExit(exitCode, err, {
+        fingerprint: report.fingerprint,
+        tags: report.tags,
+        extra: report.extra,
+      });
+    };
+
+    const relayOutput = (stream: NodeJS.WriteStream, chunk: Buffer) => {
+      pendingOutputWrites += 1;
+      stream.write(chunk, () => {
+        pendingOutputWrites -= 1;
+        reportFailureWhenDrained();
+      });
+    };
 
     child.stdout?.on("data", (chunk: Buffer) => {
-      if (!buildStdoutClosed) process.stdout.write(chunk);
+      if (!buildStdoutClosed) relayOutput(process.stdout, chunk);
     });
     child.stderr?.on("data", (chunk: Buffer) => {
-      process.stderr.write(chunk);
+      relayOutput(process.stderr, chunk);
     });
 
     child.on("error", (err) => {
@@ -501,23 +537,13 @@ function runBuildStep(
         resolve();
         return;
       }
-      const report = buildStepFailureReport({
-        label: opts.label,
-        exitCode,
-        signal: signal ?? null,
-        template: inferFirstPartyTemplate(process.cwd()),
-      });
-      const err = report.error;
-      captureCliException(err, {
-        handled: false,
-        tags: report.tags,
-        extra: report.extra,
-      });
-      reportToSentryAndExit(exitCode, err, {
-        fingerprint: report.fingerprint,
-        tags: report.tags,
-        extra: report.extra,
-      });
+      failure = { exitCode, signal: signal ?? null };
+      reportFailureWhenDrained();
+    });
+
+    child.on("close", () => {
+      childClosed = true;
+      reportFailureWhenDrained();
     });
   });
 }
