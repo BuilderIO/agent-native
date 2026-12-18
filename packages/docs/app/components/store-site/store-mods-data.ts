@@ -1,5 +1,3 @@
-import { apps } from "./store-content";
-
 export const mods = [
   { id: "simple-sidebar", app: "t3", width: 960, height: 600 },
   { id: "mail-priority-inbox", app: "mail", width: 1440, height: 900 },
@@ -77,9 +75,9 @@ export const mods = [
     height: 1000,
     openApp: true,
   },
-  { id: "brave-clean-toolbar", app: "brave", useAppIcon: true, openApp: true },
-  { id: "brave-compact-chrome", app: "brave", useAppIcon: true, openApp: true },
-  { id: "brave-vertical-tabs", app: "brave", useAppIcon: true, openApp: true },
+  { id: "brave-clean-toolbar", app: "brave", openApp: true },
+  { id: "brave-compact-chrome", app: "brave", openApp: true },
+  { id: "brave-vertical-tabs", app: "brave", openApp: true },
   {
     id: "chrome-devtools-quick-ports",
     app: "chrome-devtools",
@@ -102,19 +100,16 @@ export const mods = [
   {
     id: "codeedit-minimal-chrome",
     app: "codeedit",
-    useAppIcon: true,
     openApp: true,
   },
   {
     id: "codeedit-terminal-comfort",
     app: "codeedit",
-    useAppIcon: true,
     openApp: true,
   },
   {
     id: "compositor-follow-system",
     app: "compositor",
-    useAppIcon: true,
     openApp: true,
   },
   {
@@ -169,7 +164,6 @@ export const mods = [
   {
     id: "ghostty-assistant-handoff",
     app: "ghostty",
-    useAppIcon: true,
     openApp: true,
   },
   {
@@ -182,7 +176,6 @@ export const mods = [
   {
     id: "ghostty-macos-comfort",
     app: "ghostty",
-    useAppIcon: true,
     openApp: true,
   },
   {
@@ -199,14 +192,13 @@ export const mods = [
     height: 1600,
     openApp: true,
   },
-  { id: "helio-custom-scale", app: "helio", useAppIcon: true, openApp: true },
+  { id: "helio-custom-scale", app: "helio", openApp: true },
   {
     id: "lapce-focused-defaults",
     app: "lapce",
-    useAppIcon: true,
     openApp: true,
   },
-  { id: "lapce-minimal-chrome", app: "lapce", useAppIcon: true, openApp: true },
+  { id: "lapce-minimal-chrome", app: "lapce", openApp: true },
   {
     id: "lapce-modal-editing",
     app: "lapce",
@@ -314,7 +306,6 @@ export const mods = [
   {
     id: "rustyfiles-solid-surface",
     app: "rustyfiles",
-    useAppIcon: true,
     openApp: true,
   },
   {
@@ -344,7 +335,7 @@ export const mods = [
     openApp: true,
   },
   { id: "zed-open-workspace", app: "zed", width: 1440, height: 900 },
-  { id: "zed-quiet-defaults", app: "zed", useAppIcon: true, openApp: true },
+  { id: "zed-quiet-defaults", app: "zed", openApp: true },
   {
     id: "zen-agent-split-view",
     app: "zen",
@@ -366,8 +357,8 @@ export const mods = [
     height: 860,
     openApp: true,
   },
-  { id: "zen-compact-sidebar", app: "zen", useAppIcon: true, openApp: true },
-  { id: "zen-dual-toolbar", app: "zen", useAppIcon: true, openApp: true },
+  { id: "zen-compact-sidebar", app: "zen", openApp: true },
+  { id: "zen-dual-toolbar", app: "zen", openApp: true },
   {
     id: "zen-link-scrolling",
     app: "zen",
@@ -375,7 +366,7 @@ export const mods = [
     height: 900,
     openApp: true,
   },
-  { id: "zen-right-sidebar", app: "zen", useAppIcon: true, openApp: true },
+  { id: "zen-right-sidebar", app: "zen", openApp: true },
   {
     id: "zen-smart-history",
     app: "zen",
@@ -947,11 +938,6 @@ export const modsForApp = (app: string) =>
   mods.filter((mod) => mod.app === app);
 
 export function modIcon(mod: Mod) {
-  if ("useAppIcon" in mod) {
-    const host = apps.find((app) => app.id === mod.app);
-    if (!host) throw new Error("Missing Store app for " + mod.id);
-    return "/store-preview/icons/" + host.icon;
-  }
   const id =
     mod.id === "figcraft-agent-mentions" ||
     mod.id === "photocraft-agent-mentions"
@@ -959,5 +945,6 @@ export function modIcon(mod: Mod) {
       : mod.id === "figcraft-original-tabs"
         ? "original-tabs"
         : mod.id;
-  return "/store-preview/mods/icons/" + id + ".svg";
+  // Bump the Desktop artwork revision when replacing icons at the same paths.
+  return `/store-preview/mods/icons/${id}.svg?v=3dafdb1392`;
 }

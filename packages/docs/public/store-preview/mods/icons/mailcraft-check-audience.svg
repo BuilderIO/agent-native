@@ -1,15 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="mc-audience-bg" x1="10" y1="2" x2="54" y2="62" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#1E7CE0"/>
-      <stop offset="1" stop-color="#0F4B99"/>
-    </linearGradient>
-  </defs>
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#mc-audience-bg)"/>
-  <circle cx="24" cy="24" r="7" fill="#FFFFFF"/>
-  <path d="M12 46c0-6.6 5.4-12 12-12s12 5.4 12 12" fill="#FFFFFF"/>
-  <circle cx="43" cy="24" r="6" fill="#F6B73C"/>
-  <path d="M35 45c.8-5.2 4.4-9 9-9 4.9 0 8.8 3.9 9 9" fill="#F6B73C"/>
-  <circle cx="48" cy="16" r="6" fill="#0F4B99"/>
-  <path d="M48 13v6M45 16h6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="bg" x1="0.16" y1="0" x2="0.87" y2="1"><stop offset="0.00" stop-color="#3DBEFF"/><stop offset="1.00" stop-color="#2A4FDD"/></linearGradient><linearGradient id="gl" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".26"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="sh" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.6" flood-color="#0b0420" flood-opacity=".34"/></filter></defs>
+<rect width="64" height="64" rx="15" fill="url(#bg)"/><rect width="64" height="64" rx="15" fill="url(#gl)"/>
+
+<g filter="url(#sh)"><rect x="7" y="8" width="50" height="26" rx="5.500" fill="#fff"/></g>
+<path d="M10 12l22 14 22-14" fill="none" stroke="#B9CBF2" stroke-width="2.400"/><rect x="12" y="27" width="22" height="2.800" rx="1.400" fill="#C9D6F4"/>
+<g filter="url(#sh)"><circle cx="17" cy="46" r="8" fill="#7C5CFF" stroke="#fff" stroke-width="2.200"/><circle cx="32" cy="46" r="8" fill="#25C9A0" stroke="#fff" stroke-width="2.200"/><circle cx="47" cy="46" r="8" fill="#FF9F43" stroke="#fff" stroke-width="2.200"/></g>
+<g fill="#fff"><circle cx="17" cy="44" r="2.600"/><path d="M12 51a5 4 0 0 1 10 0Z"/><circle cx="32" cy="44" r="2.600"/><path d="M27 51a5 4 0 0 1 10 0Z"/><circle cx="47" cy="44" r="2.600"/><path d="M42 51a5 4 0 0 1 10 0Z"/></g>
+<g filter="url(#sh)"><circle cx="54" cy="36" r="6" fill="#E5284B" stroke="#fff" stroke-width="1.800"/></g><path d="M54 33v3.500" stroke="#fff" stroke-width="2"/><circle cx="54" cy="39" r="1.100" fill="#fff"/>
+<rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
 </svg>

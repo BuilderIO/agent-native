@@ -169,8 +169,8 @@ it("ships every advertised screenshot and unique mod destination", () => {
     ...mods.map(modIcon),
     ...mods.map(modImage).filter(Boolean),
   ]) {
-    expect(existsSync(new URL("../../../public" + path, import.meta.url))).toBe(
-      true,
-    );
+    const asset = new URL("../../../public" + path, import.meta.url);
+    asset.search = "";
+    expect(existsSync(asset)).toBe(true);
   }
 });

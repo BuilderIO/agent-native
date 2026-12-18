@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#1e1b2e"/>
-  <rect x="13" y="15" width="38" height="8" rx="4" fill="#6366f1"/>
-  <rect x="13" y="28" width="38" height="8" rx="4" fill="#f59e0b"/>
-  <rect x="13" y="41" width="38" height="8" rx="4" fill="#6366f1"/>
-  <circle cx="46" cy="32" r="3" fill="#1e1b2e"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs><linearGradient id="g" x1=".16" x2=".87" y2="1"><stop stop-color="#eaf67a"/><stop offset=".58" stop-color="#7cc944"/><stop offset="1" stop-color="#1b7a50"/></linearGradient><linearGradient id="c" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8ecff"/></linearGradient><radialGradient id="h" cx=".25" cy=".1" r=".8"><stop stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#g)"/><rect width="64" height="64" rx="15" fill="url(#h)"/>
+  <rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
+  <rect x="7" y="11" width="50" height="46" rx="8" fill="#0a0f33" fill-opacity="0.2"/><rect x="7" y="9" width="50" height="46" rx="8" fill="url(#c)"/><path d="M14 49h37M14 49V16" stroke="#c9dccb" stroke-width="2"/>
+<circle cx="20" cy="40" r="2.600" fill="#4aa84a"/><circle cx="24" cy="34" r="2.600" fill="#4aa84a"/><circle cx="28" cy="38" r="2.600" fill="#4aa84a"/><circle cx="32" cy="30" r="2.600" fill="#4aa84a"/><circle cx="36" cy="33" r="2.600" fill="#4aa84a"/><circle cx="40" cy="27" r="2.600" fill="#4aa84a"/><circle cx="26" cy="44" r="2.600" fill="#4aa84a"/><circle cx="34" cy="41" r="2.600" fill="#4aa84a"/><circle cx="44" cy="22" r="2.600" fill="none"/>
+<circle cx="47" cy="19" r="6.500" fill="#ff4f6a" fill-opacity=".18"/><circle cx="47" cy="19" r="3.400" fill="#ff4f6a"/><circle cx="47" cy="19" r="7.800" fill="none" stroke="#ff4f6a" stroke-width="1.800" stroke-dasharray="3 2.400"/>
 </svg>
