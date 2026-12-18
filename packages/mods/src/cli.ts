@@ -8,7 +8,7 @@ try {
   if (machine) console.log(JSON.stringify(output));
   else if (typeof result.patch === "string") process.stdout.write(result.patch);
   else if (typeof result.help === "string") console.log(result.help);
-  else if (args.includes("find") && Array.isArray(result.mods))
+  else if (result.catalogOrigin && Array.isArray(result.mods))
     console.log(
       result.mods
         .map(

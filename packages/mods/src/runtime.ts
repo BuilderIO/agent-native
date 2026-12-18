@@ -121,14 +121,17 @@ export function rootOf(dir: string) {
   const common = realpathSync(
     git(root, ["rev-parse", "--path-format=absolute", "--git-common-dir"]),
   );
-  for (const path of [root, common])
-    check(
-      !/(?:^|[\\/])(?:launcher-packages|\.agent-native-desktop|\.t3[\\/]userdata)(?:[\\/]|$)/i.test(
-        path,
-      ),
-      "Desktop owns this checkout",
-    );
+  assertCliPath(root);
+  assertCliPath(common);
   return { root, common };
+}
+export function assertCliPath(path: string) {
+  check(
+    !/(?:^|[\\/])(?:launcher-packages|\.agent-native-desktop|\.t3[\\/]userdata)(?:[\\/]|$)/i.test(
+      path,
+    ),
+    "Desktop owns this checkout",
+  );
 }
 function boot() {
   if (process.platform === "linux")

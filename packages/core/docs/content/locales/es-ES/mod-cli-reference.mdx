@@ -35,6 +35,8 @@ npx an-mod add excalidraw-paste-table --plan
 
 ## Aplicaciones y descubrimiento {#apps}
 
+Usa `list --apps` para encontrar las instalaciones de la CLI y Desktop. Si hay IDs duplicados, elige la carpeta de la CLI con `--dir` o usa `desktop:excalidraw`. En macOS, `open` permite iniciar una app en el perfil predeterminado de Desktop. Gestiona allí sus mods. Para un mod compatible de la tienda, `add` devuelve un enlace de revisión.
+
 | Comando                 | Comportamiento                                                                                                                                                                                                            |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `install <app>`         | Clona un slug del catálogo o `owner/repo@ref`. La ref es opcional. Usa `--no-setup` para omitir la configuración automática, `--dock` para un lanzador de macOS o `--desktop-base` para una receta de Desktop disponible. |
@@ -69,6 +71,8 @@ El descubrimiento prueba el índice en vivo, luego una caché validada y luego e
 | `publish [dir] --to owner/repo/path` | Hace push de una rama de revisión para la carpeta seleccionada o la carpeta actual. Usa `--dry-run` para previsualizar sin hacer push. |
 
 ## Comprobaciones de actualización {#updates}
+
+Las comprobaciones programadas solo incluyen las apps de la CLI abiertas en los últimos 30 días. Al iniciar con `open` o el acceso directo de macOS se registra `lastOpenedAt`. Usa `update --check` para incluir apps inactivas y `updates status` para consultar cambios. La comprobación no usa IA ni ejecuta rebase.
 
 `update --check` compara las aplicaciones registradas con el catálogo. El programador también pasa `--scheduled` para omitir ejecuciones no vencidas. Las comprobaciones omiten destinos sucios, ocupados o sin conexión y nunca aplican mods.
 

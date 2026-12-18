@@ -51,6 +51,10 @@ on:
       - "packages/frame/**"
       - "packages/migrate/**"
       - "packages/shared-app-config/**"
+      - "packages/mods/**"
+      - "packages/an-mod/**"
+      - "packages/an-mods/**"
+      - "packages/docs/public/mods/index.json"
       - ".changeset/**"
       - ".github/workflows/auto-publish.yml"
       - "scripts/changeset-publish-sequential.ts"
@@ -206,6 +210,10 @@ jobs:
             packages/frame/**
             packages/migrate/**
             packages/shared-app-config/**
+            packages/mods/**
+            packages/an-mod/**
+            packages/an-mods/**
+            packages/docs/public/mods/index.json
             .changeset/**
             .github/workflows/auto-publish.yml
             scripts/changeset-publish-sequential.ts
@@ -665,7 +673,10 @@ jobs:
                 . == "@agent-native/recap-cli" or
                 . == "@agent-native/scheduling" or
                 . == "@agent-native/skills" or
-                . == "@agent-native/toolkit"))
+                . == "@agent-native/toolkit" or
+                . == "@agent-native/mods" or
+                . == "an-mod" or
+                . == "an-mods"))
             | .id + ".md"
           ' "$hold/status.json" > "$hold/eligible.txt"
           for file in "${pending[@]}"; do
@@ -693,6 +704,9 @@ jobs:
           --filter '@agent-native/scheduling...'
           --filter '@agent-native/skills...'
           --filter '@agent-native/toolkit...'
+          --filter '@agent-native/mods...'
+          --filter 'an-mod...'
+          --filter 'an-mods...'
           run build
 
       - name: Create stable Release PR or publish to npm

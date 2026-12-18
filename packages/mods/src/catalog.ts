@@ -159,6 +159,33 @@ export async function catalog(file?: string) {
   atomic(cache, text);
   return { data, origin: "live" };
 }
+export function search(data: Catalog, term: string, app?: string) {
+  const normalize = (text: string) =>
+    text
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/[-_\s]+/g, " ")
+      .trim();
+  const words = normalize(term).split(" ");
+  const apps = new Map(data.apps.map((a) => [a.id, a]));
+  return data.mods.filter((m) => {
+    if (app && m.app !== app) return false;
+    const target = apps.get(m.app);
+    const text = normalize(
+      [
+        m.id,
+        m.source?.id,
+        m.title,
+        m.summary,
+        m.app,
+        target?.name,
+        target?.repo,
+        ...(target?.aliases ?? []),
+      ].join(" "),
+    );
+    return words.every((word) => text.includes(word));
+  });
+}
 export function listing(data: Catalog, ref: string) {
   const mod = data.mods.find((m) => m.id === ref || m.source?.id === ref);
   check(mod, "No such mod: " + ref);
@@ -197,6 +224,11 @@ export async function fromStore(data: Catalog, ref: string) {
   );
   const app = data.apps.find((a) => a.id === row.app);
   check(app, "Unknown source target");
+  check(
+    manifest.target === undefined ||
+      manifest.target?.repo?.toLowerCase() === app.repo.toLowerCase(),
+    "Package target does not match catalog",
+  );
   return {
     manifest,
     patch,

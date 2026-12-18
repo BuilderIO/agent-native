@@ -188,7 +188,7 @@ export function StoreApps() {
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges">
         <GridInner className={panel}>
-          <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_20rem]">
             <div>
               <h1 className="m-0 mb-3 text-[length:var(--b-hero-title-size)] tracking-[-0.04em] leading-tight font-medium">
                 {tab === "mods" ? t("guides.mods") : t("store.storeName")}
@@ -205,8 +205,8 @@ export function StoreApps() {
                 </Link>
               )}
             </div>
-            <div className="flex max-w-full flex-wrap items-center gap-3">
-              <label className="flex w-full items-center gap-3 rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 py-3 focus-within:ring-2 sm:w-[320px]">
+            <div className="flex min-w-0 flex-col items-start gap-3">
+              <label className="flex w-full items-center gap-3 rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 py-3 focus-within:ring-2">
                 <IconSearch size={20} aria-hidden />
                 <input
                   aria-label={t(
@@ -218,22 +218,10 @@ export function StoreApps() {
                   placeholder={t(
                     tab === "mods" ? "store.searchMods" : "store.search",
                   )}
-                  className="w-full border-0 bg-transparent text-base outline-none"
+                  className="min-w-0 w-full border-0 bg-transparent text-base outline-none"
                 />
               </label>
-              {selected ? (
-                <StoreActions type="mod" id={selected.id} />
-              ) : tab === "mods" ? (
-                <StoreActions type="mods" app={modApp} query={query} />
-              ) : tab === "discover" && !term ? (
-                <StoreActions type="discover" />
-              ) : (
-                <StoreActions
-                  type="apps"
-                  category={category?.id}
-                  query={query}
-                />
-              )}
+              {selected && <StoreActions type="mod" id={selected.id} />}
             </div>
           </div>
           <div

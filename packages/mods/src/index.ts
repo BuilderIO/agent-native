@@ -1,9 +1,19 @@
-import { existsSync } from "node:fs";
+import { existsSync, realpathSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 
-import { install, installed, openApp, shortcut, target } from "./apps.ts";
-import { catalog, fromStore, listing } from "./catalog.ts";
+import { install, openApp, shortcut } from "./apps.ts";
 import {
+  catalog,
+  type Catalog,
+  type Listing,
+  fromStore,
+  listing,
+  search,
+} from "./catalog.ts";
+import { openDesktop } from "./desktop.ts";
+import {
+  type Mod,
   init,
   localMod,
   publish,
@@ -12,27 +22,42 @@ import {
   diff,
   origin,
 } from "./packages.ts";
-import { check, Failure, rootOf } from "./runtime.ts";
+import { installed, inventory, modInstall, repoId } from "./registry.ts";
+import { check, Failure, git, rootOf, slug } from "./runtime.ts";
+import { installSkills } from "./skills.ts";
 import { project } from "./transaction.ts";
-import { checkUpdates, updates } from "./updates.ts";
+import { checkUpdates, updates, updateNotice } from "./updates.ts";
 
 export { catalogData } from "./catalog.ts";
 export { project, localMod };
 export { validate } from "./packages.ts";
 export { Failure } from "./runtime.ts";
+function inCheckout() {
+  for (let path = process.cwd(); ; path = dirname(path)) {
+    if (existsSync(join(path, ".git"))) return true;
+    if (dirname(path) === path) return false;
+  }
+}
 const help = `npx an-mod <command> (Node 24+ and Git)
 Also available as npx @agent-native/mods.
+  list --apps | status --repo <app> (use --dir <parent> or desktop:<app> for duplicates)
   install <slug|owner/repo[@ref]> [--dir <apps-home>] [--dock] [--desktop-base] [--no-setup]
   open <app> | shortcut add|remove <app>
-  find [query] [--repo <target>] | info <ref|github-url> [--catalog <file>]
+  skills install [--agent <name>] [--global] [--yes]
+  search [query] (alias: find) [--repo <target>] | info <ref|github-url> [--catalog <file>]
   add <ref|github-url>... [--repo <target>] [--plan] | list | status | remove <id>... | rollback
   resolve <operation> --verify|--commit
   init <id> | diff [--base <ref>] | validate [dir] | publish [dir] --to <owner/repo/path> [--dry-run]
   updates enable [--daily|--weekly] | updates status | updates disable | update --check
-All commands accept --json. Use --repo for a local checkout or installed app.
+All commands accept --json. For skills install --json, also pass --yes.
+Add finds the mod’s installed app. Use --repo for a local checkout or installed app.
 A mod ref is a Store ID, a folder, owner/repo/path@ref, github:owner/repo/path or a github.com URL
 (repo, /tree/<ref>/<path> or /blob/<ref>/<path>/mod.json).`;
 const flags = {
+  agent: "s",
+  global: "",
+  yes: "",
+  apps: "",
   scheduled: "",
   foreground: "",
   json: "",
@@ -57,10 +82,11 @@ const allowed: Record<string, string[]> = {
   install: ["dir", "dock", "no-setup", "desktop-base", "catalog"],
   open: ["dir", "foreground"],
   shortcut: ["dir"],
-  find: ["catalog", "repo", "dir"],
+  skills: ["agent", "global", "yes"],
+  search: ["catalog", "repo", "dir"],
   info: ["catalog"],
   add: ["plan", "catalog", "repo", "dir"],
-  list: ["repo", "dir"],
+  list: ["repo", "dir", "apps"],
   status: ["repo", "dir"],
   remove: ["repo", "dir"],
   rollback: ["repo", "dir"],
@@ -74,7 +100,7 @@ const allowed: Record<string, string[]> = {
 };
 const isRemote = (ref: string) =>
   ref.includes("/") || /^(?:https?|github):/i.test(ref);
-function announce(mod: ReturnType<typeof remoteMod>) {
+function announce(mod: Mod) {
   const { title, id, version, author, files, url } = summary(mod);
   const added = files.reduce((n, f) => n + f.added, 0),
     removed = files.reduce((n, f) => n + f.removed, 0);
@@ -97,7 +123,8 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     }
   })();
   const v = parsed.values,
-    [action, ...p] = parsed.positionals;
+    [command, ...p] = parsed.positionals,
+    action = command === "find" ? "search" : command;
   if (!action || v.help || action === "help") return { help };
   check(
     Object.hasOwn(allowed, action) &&
@@ -105,6 +132,10 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
         (key) => key === "json" || allowed[action]?.includes(key),
       ),
     "Unknown command or option. See --help.",
+  );
+  check(
+    v.repo !== "" && v.dir !== "",
+    "Expected a nonempty target or directory",
   );
   const value = (key: string) =>
     typeof v[key] === "string" ? (v[key] as string) : undefined;
@@ -117,6 +148,11 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
       "Invalid arguments for " + action,
     );
   const first = p[0] ?? "";
+  if (action === "skills") {
+    count(1);
+    check(first === "install", "Use skills install");
+    return installSkills(value("agent"), !!v.global, !!v.yes, !!v.json);
+  }
   if (action === "install") {
     count(1);
     return install(
@@ -130,18 +166,21 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   }
   if (action === "open") {
     count(1);
-    return (await openApp(installed(first, dir), !!v.foreground)) as Record<
-      string,
-      unknown
-    >;
+    const app = installed(first, dir);
+    check(app, "Unknown installed app");
+    if (app.owner === "desktop") return openDesktop(app);
+    const result = await openApp(app, !!v.foreground);
+    return { ...result, next: updateNotice(app.root, String(result.commit)) };
   }
   if (action === "shortcut") {
     count(2);
     check(process.platform === "darwin", "Shortcuts require macOS");
-    return { bundle: shortcut(installed(p[1] ?? "", dir), first) };
+    const app = installed(p[1] ?? "", dir);
+    check(app?.owner === "cli", "Manage this shortcut in Desktop");
+    return { bundle: shortcut(app, first) };
   }
-  if (action === "find" || action === "info") {
-    count(action === "find" ? 0 : 1, 1);
+  if (action === "search" || action === "info") {
+    if (action === "info") count(1);
     if (action === "info" && (existsSync(first) || isRemote(first)))
       return {
         mod: summary(existsSync(first) ? localMod(first) : remoteMod(first)),
@@ -150,25 +189,19 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     if (action === "info")
       return { mod: listing(data, first), catalogOrigin, reason };
     const coordinate =
-      repo && existsSync(repo) ? origin(rootOf(repo).root) : repo;
+      repo && existsSync(repo)
+        ? origin(rootOf(repo).root)
+        : repo?.replace(/^desktop:/, "");
     const app =
       data.apps.find(
         (a) =>
-          a.id === repo ||
+          a.id === coordinate ||
           a.repo.toLowerCase() === coordinate?.toLowerCase() ||
           a.aliases?.some(
             (alias) => alias.toLowerCase() === coordinate?.toLowerCase(),
           ),
       )?.id ?? repo;
-    const mods = data.mods.filter(
-      (m) =>
-        (!repo || m.app === app) &&
-        [m.id, m.source?.id, m.title, m.summary, m.app]
-          .join(" ")
-          .toLowerCase()
-          .includes(first.toLowerCase()),
-    );
-    return { mods, catalogOrigin, reason };
+    return { mods: search(data, p.join(" "), app), catalogOrigin, reason };
   }
   if (action === "updates") {
     count(1);
@@ -194,7 +227,89 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     check(to, "Supply --to owner/repo/path");
     return publish(first || ".", to, !!v["dry-run"]);
   }
-  const root = rootOf(target(repo, dir)).root;
+  const inspect = action === "list" || action === "status";
+  if (inspect) count(0);
+  if (v.apps || (inspect && !repo && !inCheckout())) {
+    check(!repo, "Use --apps without --repo");
+    return inventory(dir);
+  }
+  if (action === "add") count(1, 100);
+  const add = action === "add" ? await prepareAdd(p, file) : undefined;
+  const app =
+    !repo && add
+      ? modInstall(add.app, add.repo, dir)
+      : repo && (slug(repo) || repo.startsWith("desktop:"))
+        ? installed(repo, dir, !!dir || repo.startsWith("desktop:"))
+        : undefined;
+  if (
+    app &&
+    repo &&
+    !dir &&
+    !repo.startsWith("desktop:") &&
+    existsSync(repo) &&
+    realpathSync(repo) !== app.root
+  )
+    throw new Failure(
+      3,
+      "Ambiguous app and local path. Use ./" +
+        repo +
+        " or select an install with --dir or desktop:<app>.",
+    );
+  if (app?.owner === "desktop") {
+    if (inspect) return { ...app };
+    if (add?.listing) {
+      const mod = add.listing;
+      check(
+        mod.app === app.id && mod.id.length <= 80,
+        "Choose a Store mod for " + app.id,
+      );
+      const url = "agentnative-app://store/mod/" + mod.id;
+      return {
+        state: "requires_desktop",
+        url,
+        next: "Review this mod in Desktop at " + url,
+      };
+    }
+    throw new Failure(
+      2,
+      "Desktop owns this app. Manage changes in Desktop at agentnative-app://store/app/" +
+        app.id,
+    );
+  }
+  if (add && !app && !repo)
+    check(
+      !dir && !process.env.AGENT_NATIVE_APPS_DIR && inCheckout(),
+      "No matching install. Run an-mod install " +
+        add.app +
+        " or pass --repo <path>.",
+    );
+  const root = rootOf(app?.root ?? repo ?? ".").root;
+  if (add) {
+    check(
+      add.repo,
+      "This listing requires Desktop and has no standalone source patch",
+    );
+    check(
+      !app || app.id === add.app || app.id === repoId(add.repo),
+      "Mod targets " + add.app,
+    );
+    const remote = origin(root);
+    check(
+      remote
+        ? remote.toLowerCase() === add.repo.toLowerCase()
+        : !app &&
+            (repo ||
+              (add.localBase &&
+                !git(root, ["remote"]) &&
+                git(root, ["rev-parse", "HEAD"]) === add.localBase)),
+      "Mod targets " +
+        add.repo +
+        ". Choose a matching install or pass --repo <path>.",
+    );
+    const mods = await add.load();
+    if (!v.plan && !v.json) for (const mod of mods) if (mod.url) announce(mod);
+    return project(root).change(mods, [], !!v.plan);
+  }
   if (action === "diff") {
     count(0);
     return { patch: diff(root, value("base") ?? "HEAD") };
@@ -204,9 +319,17 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     return init(root, first, value("base") ?? "HEAD");
   }
   const targetRepo = project(root);
-  if (action === "status" || action === "list") {
-    count(0);
-    return targetRepo.status();
+  if (inspect) {
+    const current = targetRepo.status();
+    return {
+      ...current,
+      next: updateNotice(root, current.commit),
+      ...(app && {
+        owner: app.owner,
+        id: app.id,
+        lastOpenedAt: app.lastOpenedAt,
+      }),
+    };
   }
   if (action === "rollback") {
     count(0);
@@ -218,19 +341,60 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     return targetRepo.resume(first, v.verify ? "verify" : "commit");
   }
   count(1, 100);
-  if (action === "remove") return targetRepo.change([], p);
-  let store;
-  const mods = [];
-  for (const ref of p) {
-    if (existsSync(ref)) mods.push(localMod(ref));
-    else if (isRemote(ref)) {
-      const mod = remoteMod(ref);
-      if (!v.plan && !args.includes("--json")) announce(mod);
-      mods.push(mod);
+  return targetRepo.change([], p);
+}
+
+async function prepareAdd(refs: string[], file?: string) {
+  let store: Catalog | undefined;
+  const pending: {
+    app: string;
+    repo: string | undefined;
+    localBase?: string | undefined;
+    listing?: Listing;
+    load: () => Mod | Promise<Mod>;
+  }[] = [];
+  for (const ref of refs) {
+    const local = existsSync(ref);
+    if (local || isRemote(ref)) {
+      const mod = local ? localMod(ref) : remoteMod(ref);
+      pending.push({
+        app: mod.manifest.app,
+        repo: mod.repo,
+        localBase: local ? mod.manifest.base : undefined,
+        load: () => mod,
+      });
     } else {
-      store ??= (await catalog(file)).data;
-      mods.push(await fromStore(store, ref));
+      const data = (store ??= (await catalog(file)).data);
+      const row = listing(data, ref);
+      pending.push({
+        app: row.app,
+        repo: data.apps.find((a) => a.id === row.app)?.repo,
+        listing: row,
+        load: () => fromStore(data, ref),
+      });
     }
   }
-  return targetRepo.change(mods, [], !!v.plan);
+  const first = pending[0];
+  check(
+    first &&
+      pending.every(
+        (m) =>
+          m.app === first.app &&
+          m.repo?.toLowerCase() === first.repo?.toLowerCase(),
+      ),
+    "Choose mods for the same app and repository",
+  );
+  return {
+    app: first.app,
+    repo: first.repo,
+    localBase: pending.every((item) => item.localBase === first.localBase)
+      ? first.localBase
+      : undefined,
+    listing: pending.length === 1 ? first.listing : undefined,
+    load: async () => {
+      const mods: Mod[] = [];
+      for (const mod of pending) mods.push(await mod.load());
+      return mods;
+    },
+  };
 }

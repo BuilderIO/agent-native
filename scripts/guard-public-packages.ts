@@ -9,7 +9,7 @@ const repoRoot = path.resolve(
   "..",
 );
 
-const npmPublishAllowlist = new Set(NPM_PUBLISH_PACKAGE_NAMES);
+const npmPublishAllowlist = new Set<string>(NPM_PUBLISH_PACKAGE_NAMES);
 
 const workspaceOnlyPackageAllowlist = new Set([
   "@agent-native/agent-browser-extension",
@@ -21,7 +21,6 @@ const workspaceOnlyPackageAllowlist = new Set([
   "@agent-native/code-agents-ui",
   "@agent-native/embedding",
   "@agent-native/migrate",
-  "@agent-native/mods",
   "@agent-native/shared-app-config",
 ]);
 
@@ -125,6 +124,13 @@ function unpublishedAssetImportFailures(
   return result;
 }
 
+function isManagedPackage(name?: string): name is string {
+  return (
+    !!name &&
+    (name.startsWith("@agent-native/") || npmPublishAllowlist.has(name))
+  );
+}
+
 function readWorkspacePackageNames(): Set<string> {
   const names = new Set<string>();
   for (const entry of fs.readdirSync(packagesDir, { withFileTypes: true })) {
@@ -134,7 +140,7 @@ function readWorkspacePackageNames(): Set<string> {
     if (!fs.existsSync(packageJsonPath)) continue;
 
     const pkg = readJson<PackageJson>(packageJsonPath);
-    if (pkg.name?.startsWith("@agent-native/")) {
+    if (isManagedPackage(pkg.name)) {
       names.add(pkg.name);
     }
   }
@@ -202,7 +208,7 @@ for (const entry of fs.readdirSync(packagesDir, { withFileTypes: true })) {
   if (!fs.existsSync(packageJsonPath)) continue;
 
   const pkg = readJson<PackageJson>(packageJsonPath);
-  if (!pkg.name?.startsWith("@agent-native/")) continue;
+  if (!isManagedPackage(pkg.name)) continue;
 
   failures.push(
     ...localWorkspaceDependencyFailures(
