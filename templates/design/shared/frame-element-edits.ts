@@ -36,8 +36,9 @@ function styleDeclarations(html: string): Map<string, string> {
       if (node.tagName === "style") {
         const css = node.childNodes.map((c) => ("value" in c ? c.value : ""));
         for (const rule of css.join("").matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-          const selector = (rule[1] ?? "").trim().replace(/\s+/g, " ");
-          for (const decl of (rule[2] ?? "").split(";")) {
+          const [, rawSelector = "", body = ""] = rule;
+          const selector = rawSelector.trim().replace(/\s+/g, " ");
+          for (const decl of body.split(";")) {
             const colon = decl.indexOf(":");
             if (colon < 1) continue;
             out.set(
