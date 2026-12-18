@@ -173,7 +173,7 @@ it("links to the Mods catalog and renders every mod on the hub", () => {
   for (const mod of mods) {
     const href = "/apps/?tab=mods&mod=" + mod.id;
     const link = links.find((item) => item.getAttribute("href") === href);
-    expect(link?.textContent, href).toContain(modName(mod.id));
+    expect(link?.textContent).toContain(modName(mod.id));
   }
 });
 
