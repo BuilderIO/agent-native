@@ -369,6 +369,8 @@ const zhCN = {
     openInApp: "在应用中打开",
     openInAgentNative: "在 Agent-Native 中打开",
     seeAllMods: "查看所有模组",
+    trademarkNotice:
+      "所有商标均归其各自所有者所有。收录并不表示存在关联或获得认可。",
     seeAll: "查看全部",
     featured: "精选应用",
     creative: "创意工具",

@@ -411,6 +411,8 @@ const enUS = {
     openInApp: "Open in app",
     openInAgentNative: "Open in Agent-Native",
     seeAllMods: "See all mods",
+    trademarkNotice:
+      "All trademarks belong to their respective owners. Listings do not imply affiliation or endorsement.",
     seeAll: "See all",
     featured: "Featured apps",
     creative: "Creative tools",

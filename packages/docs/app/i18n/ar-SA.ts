@@ -394,6 +394,8 @@ const arSA = {
     openInApp: "فتح في التطبيق",
     openInAgentNative: "فتح في Agent-Native",
     seeAllMods: "عرض كل التعديلات",
+    trademarkNotice:
+      "جميع العلامات التجارية مملوكة لأصحابها. لا تعني القوائم وجود أي ارتباط أو تأييد.",
     seeAll: "عرض الكل",
     featured: "تطبيقات مميزة",
     creative: "أدوات إبداعية",

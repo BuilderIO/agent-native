@@ -404,6 +404,8 @@ const jaJP = {
     openInApp: "アプリで開く",
     openInAgentNative: "Agent-Native で開く",
     seeAllMods: "すべての Mod を見る",
+    trademarkNotice:
+      "すべての商標は、それぞれの所有者に帰属します。掲載は、提携や推奨を示すものではありません。",
     seeAll: "すべて表示",
     featured: "注目のアプリ",
     creative: "クリエイティブツール",

@@ -418,6 +418,8 @@ const esES = {
     openInApp: "Abrir en la aplicación",
     openInAgentNative: "Abrir en Agent-Native",
     seeAllMods: "Ver todos los mods",
+    trademarkNotice:
+      "Todas las marcas pertenecen a sus respectivos propietarios. Los listados no implican afiliación ni respaldo.",
     seeAll: "Ver todo",
     featured: "Apps destacadas",
     creative: "Herramientas creativas",

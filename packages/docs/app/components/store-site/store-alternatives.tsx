@@ -16,7 +16,7 @@ import type { comparisonPage } from "./store-comparison";
 import { appGroups, groupForApp } from "./store-content";
 import { ModRows } from "./store-mods";
 import { StoreActions } from "./store-open";
-import { MacDownload } from "./store-parts";
+import { MacDownload, StoreDisclaimer } from "./store-parts";
 import { useStorePath } from "./store-site-flag";
 import {
   AppIcon,
@@ -239,6 +239,7 @@ export function StoreAlternatives({ page }: { page: Page }) {
           {guide ? <Guide guide={guide} page={page} /> : <Hub page={page} />}
         </GridInner>
       </PageSection>
+      <StoreDisclaimer />
     </div>
   );
 }
