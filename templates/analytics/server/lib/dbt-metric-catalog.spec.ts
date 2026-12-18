@@ -194,6 +194,29 @@ describe("loadDbtMetricCatalog", () => {
       expect(mocks.executeProviderApiRequest).toHaveBeenCalledTimes(2);
     });
 
+    it("stops answering from the expired catalog once its refresh fails", async () => {
+      mocks.executeProviderApiRequest.mockResolvedValueOnce(
+        metricPage(1, 1, ["revenue"]),
+      );
+      await loadDbtMetricCatalog({ orgId: "org-1" });
+      vi.setSystemTime(Date.now() + 11 * 60_000);
+      mocks.executeProviderApiRequest.mockRejectedValue(
+        new Error("dbt Cloud unavailable"),
+      );
+
+      const stale = await loadDbtMetricCatalog({ orgId: "org-1" });
+      expect(stale.status === "loaded" && stale.catalogs[0]?.status).toBe(
+        "ready",
+      );
+
+      await vi.waitFor(async () => {
+        const next = await loadDbtMetricCatalog({ orgId: "org-1" });
+        expect(next.status === "loaded" && next.catalogs[0]?.status).toBe(
+          "failed",
+        );
+      });
+    });
+
     it("waits for a fresh catalog once the old one is more than an hour past expiry", async () => {
       mocks.executeProviderApiRequest.mockResolvedValueOnce(
         metricPage(1, 1, ["revenue"]),

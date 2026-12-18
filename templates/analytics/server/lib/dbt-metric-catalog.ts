@@ -250,7 +250,10 @@ function connectionCatalog(
   const started = fetchMetricCatalog(connectionId, environmentId)
     .then((catalog) => {
       if (pendingCatalogs.get(key) !== started) return catalog;
-      if (catalog.status !== "failed") {
+      // A failed refresh retires the expired catalog, so the next chat
+      // reports the failure instead of an old catalog as current.
+      if (catalog.status === "failed") catalogCache.delete(key);
+      else {
         catalogCache.delete(key);
         if (catalogCache.size >= MAX_CACHED_CATALOGS) {
           const oldest = catalogCache.keys().next().value;
