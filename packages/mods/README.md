@@ -1,6 +1,6 @@
 # Agent-Native Mods
 
-Find source mods, inspect their patches and apply them on a review branch. Requires Node 24+, Git and a Git author identity. No Desktop installation or account is needed. Apps can have their own setup requirements.
+Find source mods, inspect their patches and apply them on a review branch. Requires Node 22.18+, Git and a Git author identity. No Desktop installation or account is needed. Apps can have their own setup requirements.
 
 ## Try it
 
@@ -17,7 +17,7 @@ npx an-mod open excalidraw
 
 On macOS, add `--dock` to the install command for a launcher. It creates `~/Applications/Excalidraw Custom.app`. Drag the bundle to the Dock to keep it there. Manage it with `shortcut add excalidraw` and `shortcut remove excalidraw`. The CLI leaves Dock preferences alone.
 
-Install accepts a catalog slug or `owner/repo@ref`. It checks out a pinned commit in `~/.agent-native/apps/<slug>`. Use `--dir <apps-home>` or `AGENT_NATIVE_APPS_DIR` to change the parent directory. Excalidraw uses Yarn Classic. Use `--no-setup` to skip its dependency install. Other projects report the inferred setup and launch commands. Review the repository before running its scripts. Open starts the project's start or dev script, using a detached worktree for a published result. A started process still needs a functional check.
+Install accepts a catalog slug or `owner/repo@ref`. It checks out a pinned commit in `~/.agent-native/apps/<slug>`. Use `--dir <apps-home>` or `AGENT_NATIVE_APPS_DIR` to change the parent directory. The pinned Excalidraw revision requires Node 22.x and Yarn Classic 1.22.22. Use the latest Node 22.x for both installation and launch. Use `--no-setup` to skip its dependency install. Other projects report the inferred setup and launch commands. Review the repository before running its scripts. Open starts the project's start or dev script, using a detached worktree for a published result. A started process still needs a functional check.
 
 ## Find an app on this computer
 
@@ -112,6 +112,6 @@ The last skill prepares a package and asks before pushing. Installation only mak
 
 Run `update --check` to check all registered CLI apps in scope, including idle ones. For automatic checks, `updates enable --daily` or `--weekly` installs a user job at 10 AM local time, on Mondays for weekly checks. It uses a copied worker and the installed Node runtime through launchd, systemd user timers or Task Scheduler. Run the same enable command after upgrading to refresh the worker.
 
-The job checks CLI apps opened in the last 30 days. If none qualify, it skips the catalog request. A successful process start via `open` or the macOS shortcut records `lastOpenedAt` in ISO format. Recreate older shortcuts with `shortcut remove` and `shortcut add` to refresh the bundled CLI. Desktop records its own opens in `usage/<id>.json` under its launcher directory and manages those updates separately.
+The job checks CLI apps opened in the last 30 days. If none qualify, it skips the catalog request. The CLI and macOS shortcut record `lastOpenedAt` when the command exits successfully or stays running for two seconds. An immediate launch error leaves the previous timestamp unchanged. Recreate older shortcuts with `shortcut remove` and `shortcut add` to refresh the bundled CLI. Desktop records its own opens in `usage/<id>.json` under its launcher directory and manages those updates separately.
 
 Checks skip dirty, busy or offline targets. A changed catalog pin or Store patch prompts a review in `updates status`, `status` and `open`. The job never invokes AI, applies patches, rebases, builds or publishes. Use `updates disable` to remove it.

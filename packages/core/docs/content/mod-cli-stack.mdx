@@ -36,7 +36,9 @@ npx an-mod status
 
 The CLI starts from committed HEAD or the existing stack. It applies patches in a private worktree and updates one review branch after all steps pass. Your branch, index and untracked files stay in place. In the target checkout, run `git diff HEAD <branch>` with the returned branch name. Build and test the app separately.
 
-## Install any mod from a GitHub URL {#github}
+## Install a mod from a GitHub URL {#github}
+
+CLI 0.1.0 accepts standalone packages with `mod.json`. For a repository published by Desktop with `mod.t3mod.json`, use Desktop or a newer CLI that supports the Desktop format.
 
 A mod does not need a Store listing. Pass its GitHub URL to `add`, the same way you would pass a Store ID. `info` shows the manifest, files and pinned commit without changing anything.
 

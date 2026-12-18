@@ -36,7 +36,9 @@ npx an-mod status
 
 CLI 从已提交的 HEAD 或现有栈开始。它在私有工作树中应用补丁，并在所有步骤通过后更新一个审查分支。你的分支、索引和未跟踪文件都会保留原样。在目标工作副本中，用返回的分支名运行 `git diff HEAD <branch>`。请单独构建和测试应用。
 
-## 从 GitHub URL 安装任意 mod {#github}
+## 从 GitHub URL 安装 mod {#github}
+
+CLI 0.1.0 支持包含 `mod.json` 的独立软件包。对于通过 Desktop 发布且包含 `mod.t3mod.json` 的仓库，请使用 Desktop 或支持 Desktop 格式的新版 CLI。
 
 mod 不需要商店条目。像传入商店 ID 一样，把它的 GitHub URL 传给 `add` 即可。`info` 会显示清单、文件和固定的提交，不会改动任何内容。
 

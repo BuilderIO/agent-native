@@ -38,7 +38,7 @@ function inCheckout() {
     if (dirname(path) === path) return false;
   }
 }
-const help = `npx an-mod <command> (Node 24+ and Git)
+const help = `npx an-mod <command> (Node 22.18+ and Git, use Node 22.x for Excalidraw)
 Also available as npx @agent-native/mods.
   list --apps | status --repo <app> (use --dir <parent> or desktop:<app> for duplicates)
   install <slug|owner/repo[@ref]> [--dir <apps-home>] [--dock] [--desktop-base] [--no-setup]
