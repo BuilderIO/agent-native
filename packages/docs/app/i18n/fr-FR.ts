@@ -420,6 +420,8 @@ const frFR = {
     openInApp: "Ouvrir dans l’application",
     openInAgentNative: "Ouvrir dans Agent-Native",
     seeAllMods: "Voir tous les mods",
+    trademarkNotice:
+      "Toutes les marques appartiennent à leurs propriétaires respectifs. Les fiches n’impliquent aucune affiliation ni aucun parrainage.",
     seeAll: "Tout voir",
     featured: "Apps en vedette",
     creative: "Création",

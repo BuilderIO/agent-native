@@ -30,6 +30,7 @@ import { useListingCopy } from "./store-listing-copy";
 import { ModRail, ModRows, ModsBrowser, StoreMods } from "./store-mods";
 import { featuredMods, mods, modAppIds } from "./store-mods-data";
 import { StoreActions } from "./store-open";
+import { StoreDisclaimer } from "./store-parts";
 import { Rail } from "./store-rail";
 import { matchesSearch, useModSearch } from "./store-search";
 import { useStorePath } from "./store-site-flag";
@@ -410,6 +411,7 @@ export function StoreApps() {
           </Link>
         </GridInner>
       </PageSection>
+      <StoreDisclaimer />
     </div>
   );
 }
@@ -525,6 +527,7 @@ export function AppDetail({ app }: { app: App }) {
           <PromoRow list={relatedApps(app)} />
         </GridInner>
       </PageSection>
+      <StoreDisclaimer />
     </div>
   );
 }

@@ -367,6 +367,8 @@ const messages = {
     openInApp: "在應用程式中開啟",
     openInAgentNative: "在 Agent-Native 中開啟",
     seeAllMods: "查看所有模組",
+    trademarkNotice:
+      "所有商標均屬其各自所有者所有。收錄並不表示存在關聯或獲得認可。",
     seeAll: "查看全部",
     featured: "精選應用程式",
     creative: "創作工具",

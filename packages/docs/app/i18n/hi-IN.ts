@@ -388,6 +388,8 @@ const hiIN = {
     openInApp: "ऐप में खोलें",
     openInAgentNative: "Agent-Native में खोलें",
     seeAllMods: "सभी मॉड देखें",
+    trademarkNotice:
+      "सभी ट्रेडमार्क उनके संबंधित स्वामियों के हैं। लिस्टिंग किसी संबद्धता या समर्थन का संकेत नहीं देती हैं।",
     seeAll: "सभी देखें",
     featured: "चुनिंदा ऐप्स",
     creative: "रचनात्मक टूल",

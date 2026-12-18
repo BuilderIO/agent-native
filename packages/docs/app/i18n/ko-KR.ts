@@ -406,6 +406,8 @@ const koKR = {
     openInApp: "앱에서 열기",
     openInAgentNative: "Agent-Native에서 열기",
     seeAllMods: "모든 모드 보기",
+    trademarkNotice:
+      "모든 상표는 해당 소유자에게 있습니다. 목록 게재는 제휴나 보증을 의미하지 않습니다.",
     seeAll: "모두 보기",
     featured: "추천 앱",
     creative: "창작 도구",

@@ -417,6 +417,8 @@ const ptBR = {
     openInApp: "Abrir no aplicativo",
     openInAgentNative: "Abrir no Agent-Native",
     seeAllMods: "Ver todos os mods",
+    trademarkNotice:
+      "Todas as marcas pertencem aos respectivos proprietários. As listagens não implicam afiliação nem endosso.",
     seeAll: "Ver tudo",
     featured: "Apps em destaque",
     creative: "Ferramentas criativas",

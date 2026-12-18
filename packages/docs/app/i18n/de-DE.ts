@@ -419,6 +419,8 @@ const deDE = {
     openInApp: "In der App öffnen",
     openInAgentNative: "In Agent-Native öffnen",
     seeAllMods: "Alle Mods ansehen",
+    trademarkNotice:
+      "Alle Marken gehören ihren jeweiligen Inhabern. Einträge bedeuten keine Verbindung zu oder Billigung durch die Markeninhaber.",
     seeAll: "Alle anzeigen",
     featured: "Empfohlene Apps",
     creative: "Kreativtools",

@@ -11,6 +11,7 @@ import {
 import { storeModMeta } from "../components/store-site/store-meta";
 import { StoreModDetail } from "../components/store-site/store-mod-detail";
 import { modComparison, publicMod } from "../components/store-site/store-pages";
+import { StoreDisclaimer } from "../components/store-site/store-parts";
 import {
   STORE_SITE_ENABLED,
   storeRequestEnabled,
@@ -85,6 +86,7 @@ export default function Detail() {
           <StoreModDetail mod={result.mod} />
         </GridInner>
       </PageSection>
+      <StoreDisclaimer />
     </div>
   );
 }
