@@ -2568,8 +2568,8 @@ async function resolveLegacySessionEmail(
     await ensureSessionTable();
   }
   const client = getDbExec();
-  const { rows } = await retrySessionRead(() =>
-    retryIfSessionsMissing(() =>
+  const { rows } = await retryIfSessionsMissing(() =>
+    retrySessionRead(() =>
       client.execute({
         sql: `SELECT email, created_at FROM sessions WHERE token = ?`,
         args: [token],
