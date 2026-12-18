@@ -725,17 +725,21 @@ const DESIGN_FEEDBACK_REGEX_CASES = [
 // Complaints only: a request that names a style ("add a purple gradient",
 // "use the default fonts") is not friction.
 const GENERIC_VISUAL_DESIGN_RE =
-  /\bai[- ]?slop\b|\b(?:looks?|feels?|it['’]?s|so|too|still|very|really)\s+(?:so\s+|too\s+|really\s+|very\s+|pretty\s+)?(?:generic|bland|boring|templated|cookie[- ]cutter|ai[- ]generated)\b|\blooks? like (?:every|any) other (?:app|site|saas|dashboard|ai)\b|\b(?:still|just|stuck (?:on|with))\s+(?:the\s+)?(?:inter|gr[ae]y|default (?:gr[ae]y|fonts?|palette|theme|shadcn))\b|\b(?:no|stop|without|ditch|lose|remove|another|not another)\s+(?:the\s+|a\s+)?purple gradients?\b|\bpurple gradients? again\b/i;
+  /\bai[- ]?slop\b|\b(?:looks?|feels?|looking)\s+(?:so\s+|too\s+|really\s+|very\s+|pretty\s+|kind of\s+)?(?:generic|bland|boring|templated|cookie[- ]cutter|ai[- ]generated)\b|\b(?:ui|design|styling|visuals?|palette|colou?rs?|theme|layout|page|screen|app|dashboard)\s+(?:is|are|looks?|feels?)\s+(?:so\s+|too\s+|really\s+|very\s+|pretty\s+)?(?:generic|bland|boring|templated|cookie[- ]cutter)\b|\blooks? like (?:every|any) other (?:app|site|saas|dashboard|ai)\b|\b(?:still|stuck (?:on|with))\s+(?:the\s+)?(?:inter\b|default (?:gr[ae]y|fonts?|palette|theme|shadcn)|gr[ae]y (?:palette|theme|placeholder))|\b(?:no more\s+|not another\s+|stop (?:using |with )?(?:the |a )?)purple gradients?\b|\bpurple gradients? again\b/i;
 
 const GENERIC_VISUAL_DESIGN_REGEX_CASES = [
   [true, "This looks so generic."],
   [true, "AI slop again."],
   [true, "Why is it still Inter?"],
   [true, "It's still the default gray."],
+  [true, "The palette is so bland."],
   [true, "Not another purple gradient."],
   [true, "Looks like every other SaaS dashboard."],
   [false, "Add a purple gradient to the hero."],
+  [false, "Add another purple gradient to the footer."],
   [false, "Use the default fonts."],
+  [false, "Just the default fonts are fine."],
+  [false, "The return type is so generic it hides bugs."],
   [false, "Build a generic SaaS dashboard for invoices."],
   [false, "Add generic error handling."],
 ];
