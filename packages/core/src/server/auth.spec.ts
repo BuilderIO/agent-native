@@ -7664,6 +7664,69 @@ describe("server/auth", () => {
       expect((result as { email?: string }).email).toBe("legacy@example.test");
     });
 
+    it("reads the active Better Auth session again after a transient Neon login failure when no legacy row exists", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      delete process.env.AUTH_DISABLED;
+
+      const neonLoginFailure = new Error(
+        "server login has been failing, cached error: server conn crashed? (server_login_retry)",
+      );
+      let activeReads = 0;
+      const betterAuth = { api: { getSession: vi.fn(async () => null) } };
+      vi.doMock("./better-auth-instance.js", async (importOriginal) => ({
+        ...(await importOriginal<object>()),
+        getBetterAuth: vi.fn(async () => betterAuth),
+        getBetterAuthSync: () => betterAuth,
+      }));
+      vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
+        getDbExec: () => ({
+          execute: vi.fn(async (query: any) => {
+            const sql = typeof query === "string" ? query : query.sql;
+            if (sql?.includes("SELECT u.email, s.expires_at")) {
+              activeReads += 1;
+              if (activeReads === 1) throw neonLoginFailure;
+              const now = Date.now();
+              return {
+                rows: [
+                  {
+                    email: "active@example.test",
+                    expires_at: new Date(now + 60_000).toISOString(),
+                    created_at: new Date(now).toISOString(),
+                    updated_at: new Date(now).toISOString(),
+                  },
+                ],
+              };
+            }
+            return { rows: [] };
+          }),
+        }),
+        isLocalDatabase: () => true,
+        retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
+        describeDbError: (error: unknown) => String(error),
+      }));
+
+      const { autoMountAuth, isSessionResolutionUnavailable } =
+        await import("./auth.js");
+      const app = createMockApp();
+      await expect(autoMountAuth(app)).resolves.toBe(true);
+      const sessionHandler = app.use.mock.calls.find(
+        (call: any[]) => call[0] === "/_agent-native/auth/session",
+      )?.[1];
+      const event = createMockEvent({
+        path: "/_agent-native/auth/session",
+        headers: { cookie: "an_session=active-session-token" },
+      });
+      const result = await sessionHandler(event);
+
+      expect(activeReads).toBe(2);
+      expect(event.res.status).not.toBe(503);
+      expect(isSessionResolutionUnavailable(event)).toBe(false);
+      expect((result as { email?: string }).email).toBe("active@example.test");
+    });
+
     it("does not wait on a database failure that a retry cannot fix", async () => {
       const { sessionReadRetryDelayMs } = await import("./auth.js");
       // A cooldown longer than the budget, or an unrelated error, must fail fast:

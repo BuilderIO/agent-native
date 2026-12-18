@@ -1745,10 +1745,12 @@ async function resolveActiveBetterAuthSessionToken(
 ): Promise<{ email: string; rolled: boolean } | null> {
   try {
     const client = getDbExec();
-    const { rows } = await client.execute({
-      sql: 'SELECT u.email, s.expires_at, s.created_at, s.updated_at FROM "session" s JOIN "user" u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > NOW() LIMIT 1',
-      args: [token],
-    });
+    const { rows } = await retrySessionRead(() =>
+      client.execute({
+        sql: 'SELECT u.email, s.expires_at, s.created_at, s.updated_at FROM "session" s JOIN "user" u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > NOW() LIMIT 1',
+        args: [token],
+      }),
+    );
     const email = normalizeAuthEmail(rows[0]?.email ?? rows[0]?.[0]);
     if (!email) return null;
     const expiresMs = parseTimestampMs(rows[0]?.expires_at ?? rows[0]?.[1]);
