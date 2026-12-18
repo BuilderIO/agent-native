@@ -33,6 +33,27 @@
 - An invalid Clips library response shows an error instead of an empty
   library.
 
+## 0.1.231
+
+### Patch Changes
+
+- Updated dependencies [c1356b5]
+- Updated dependencies [85ff08f]
+- Updated dependencies [d266c60]
+- Updated dependencies [47608cd]
+- Updated dependencies [0d484a6]
+- Updated dependencies
+- Updated dependencies [b490b21]
+- Updated dependencies [14a5555]
+- Updated dependencies [3e47690]
+- Updated dependencies [91a654e]
+- Updated dependencies [762d9dd]
+- Updated dependencies [cb94d01]
+- Updated dependencies [4df60d9]
+- Updated dependencies [0741425]
+  - @agent-native/core@0.245.1
+  - @agent-native/agentkit@0.245.1
+
 ## 0.1.230
 
 ### Patch Changes
@@ -3143,49 +3164,5 @@
 - Updated dependencies [facb1ed]
 - Updated dependencies [35eb1e6]
   - @agent-native/core@0.178.1
-
-## 0.1.132
-
-### Patch Changes
-
-- Updated dependencies [e8b291e]
-- Updated dependencies [632665b]
-- Updated dependencies [8acd379]
-- Updated dependencies [b21d29c]
-- Updated dependencies [92297ec]
-- Updated dependencies [e57a58a]
-- Updated dependencies [0a64d41]
-- Updated dependencies [09ec5c0]
-- Updated dependencies [094cc5b]
-- Updated dependencies [b6bd189]
-- Updated dependencies [840cb6c]
-- Updated dependencies [8fafe18]
-- Updated dependencies [804113d]
-- Updated dependencies [d7408c3]
-- Updated dependencies [4822dad]
-- Updated dependencies [554c771]
-- Updated dependencies [4822dad]
-- Updated dependencies [4822dad]
-- Updated dependencies [5c1b5e0]
-- Updated dependencies [d26705c]
-- Updated dependencies [74c9585]
-- Updated dependencies
-- Updated dependencies [999dc70]
-- Updated dependencies [6e02aa4]
-- Updated dependencies [8f0c972]
-- Updated dependencies [e57a58a]
-- Updated dependencies [bc67356]
-- Updated dependencies [9b801b6]
-- Updated dependencies [dffb4b8]
-- Updated dependencies [de384ae]
-- Updated dependencies [4822dad]
-- Updated dependencies [d1d8495]
-- Updated dependencies [e89b114]
-- Updated dependencies [de384ae]
-- Updated dependencies [46391ca]
-- Updated dependencies [6b397ca]
-- Updated dependencies [be49675]
-- Updated dependencies [d3386d0]
-  - @agent-native/core@0.178.0
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

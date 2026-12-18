@@ -51,6 +51,29 @@
   - @agent-native/toolkit@0.18.0
   - @agent-native/recap-cli@0.5.21
 
+## 0.245.1
+
+### Patch Changes
+
+- c1356b5: Collaborative presence no longer gets stuck after a tab is restored from the browser's back/forward cache on hosts that do not run the recurring sweep.
+- 85ff08f: Builder gateway model requests on Cloud Run, Fly, and Render are no longer cut off at 45 seconds. Those hosts stream long requests, so a slow first response now waits for the 120-second first-event deadline. Netlify, AWS Lambda, Vercel, and Cloudflare Pages keep the 45-second cap their request walls need.
+- d266c60: Expose a reactive desktop starter mod flag for optional template controls.
+- 47608cd: Show a Studio credit limit in chat as its local reset time with nothing to retry, add `formatResetTime` to `useFormatters()`, and accept Design's waitlist use cases for more credits and apps.
+- 0d484a6: Hand GET Google sign-in requests from Agent-Native Desktop to the system browser via the signed desktop OAuth handoff and browser-binding cookie so passkeys and password managers work outside embedded webviews.
+- Release all public npm packages with a patch version bump.
+- b490b21: Document the Mod CLI and four Agent Skills for cloning apps, applying patches and publishing source mods.
+- 14a5555: Support Node.js 22.18 and later so the CLI can install and launch the pinned Excalidraw revision on Node 22. Report immediate launch failures without marking the app as recently opened. Clarify which GitHub publication formats work with CLI 0.1.0.
+- 3e47690: Install Mod skills directly from GitHub and use commands supported by the installed CLI, including version 0.1.0.
+- 91a654e: Let apps skip analytics scripts on selected server-rendered pages. Content uses this to keep tracking scripts out of chat previews.
+- 762d9dd: Document how to find existing Desktop and CLI installs and check recently opened apps for updates.
+- cb94d01: Allow sites to curate the short llms.txt directory while keeping every page in the full archive and sitemaps.
+- 4df60d9: Return missing review comment updates as typed `not_found` 404 errors.
+- 0741425: Stop a tool socket call from landing on a socket that is closing after a failed token refresh.
+- Updated dependencies
+  - @agent-native/actions@0.1.16
+  - @agent-native/agentkit@0.245.1
+  - @agent-native/recap-cli@0.5.127
+
 ## 0.245.0
 
 ### Minor Changes
@@ -4684,65 +4707,5 @@
 - Updated dependencies
   - @agent-native/toolkit@0.19.7
   - @agent-native/recap-cli@0.5.29
-
-## 0.178.0
-
-### Minor Changes
-
-- 8acd379: Add user-controlled experiments to shared settings, search, and action surfaces.
-- 46391ca: Store the rendered HTML/text body of every transactional email send alongside the existing send-log record, and show it in the Dispatch send log detail dialog so an org admin can see exactly what was sent, not just the redacted provider request. Magic links, password-reset/verification links, JWT-shaped tokens, and OTP/verification codes are redacted from the body before it is persisted, since `email_log` is org-admin readable. The list query never returns bodies (fetched lazily per row via a new `get-email-log-body` action once a row is opened), and the sandboxed HTML preview now carries a restrictive CSP so a body can't load remote tracking images/styles.
-
-### Patch Changes
-
-- e8b291e: Use the shared mouse-reactive wave animation as the branded auth background across all templates.
-- 632665b: Allow apps to register custom BCP-47 locales with catalog metadata and English framework fallback.
-- b21d29c: Clarify first-run capability requirements, make the Builder services popover a bulleted list, and let users skip manual key setup.
-- 92297ec: Show the Builder reconnect path when an OAuth-backed gateway request returns a bare 403.
-- e57a58a: Let app history restores prepare pending edits and apply the committed result before chat reports success.
-- 0a64d41: Remove unused `p-limit` dependency and dead unexported `usePausingInterval` hook.
-- 09ec5c0: Keep docs links on client-side navigation without intercepting non-app same-origin paths.
-- 094cc5b: Set a fast interaction-feedback standard across generated Agent-Native app instructions and shared frontend guidance.
-- b6bd189: Suppress telemetry for `+autoz` QA identities across the shared tracking paths.
-- 840cb6c: Add recipient, sender, and template inclusion and exclusion filters to the transactional email send log action and Dispatch controls.
-- 8fafe18: Keep the email verification resend countdown visible and current until it expires.
-- 804113d: Enforce the package's Node.js 22.22.0 minimum in the CLI before scaffolding.
-- d7408c3: Fix trigger error caching and webhook retries, fail closed on unreadable turn budgets, verify process run failure terminal status, optimize extension list queries, and validate Google service account token_uri against SSRF.
-- 4822dad: Keep workspace app discovery and A2A calls working on protected Vercel previews.
-- 554c771: Keep share dialogs readable while additive migrations are pending, and let
-  ordinary iframe pages load cross-origin subresources. Improve new-project setup
-  and Slack identity recovery guidance. Keep Cloudflare Workers builds below the
-  static-header rule limit, allow local Ollama endpoints on local non-production
-  servers, surface provider-setting errors, keep one PGlite client across dev
-  reload realms, permit the optional terminal build in fresh scaffolds, and
-  clarify standalone deployment.
-- 4822dad: Keep standalone usage metrics visible when token usage has no configured app identity.
-- 4822dad: Preserve Vite assets for colliding workspace app ids and reconcile deployed app registry records.
-- 5c1b5e0: Fix the default social/OG image's advertised MIME type to match the actual asset (JPEG, not PNG) via a new `AGENT_NATIVE_DEFAULT_SOCIAL_IMAGE_TYPE` export, and add the guard's documented opt-out pragma to the fixed brand-palette color literals in the OG image generators.
-- d26705c: Use Google’s canonical identity scopes for browser sign-in.
-- 74c9585: Restore organization scope for legacy connect tokens that predate the JWT org claim.
-- Release all public npm packages with a patch version bump.
-- 999dc70: Keep application-owned job YAML when updating an existing automation. Status, enable/disable, and schedule writes patch named keys instead of rebuilding the markdown from known fields.
-- 6e02aa4: Reject failed or incomplete provider-save responses, display the confirmed saved model, keep fallback provider/model pairs consistent, and keep provider controls reachable in narrow viewports.
-- 8f0c972: Record when a share notification was actually emailed (`notified_at` on share
-  tables) so follow-up email can tell a deliberate share from a silent access
-  grant.
-- e57a58a: Keep Cloudflare SSR builds compatible with current Yjs editor imports.
-- bc67356: Fix a crash on the auth/signup page (`NotFoundError: removeChild`) caused by the ocean background's dynamically-loaded renderer chunk sharing tuning/color modules with the auth entry chunk, which made the browser re-import and re-execute the entry chunk's hydration a second time. The shared values now live in their own module, and hydration is guarded to run only once as a backstop.
-- 9b801b6: Preserve organization scope when HTTP actions authenticate with an MCP token.
-- dffb4b8: Refresh page-local WebMCP clients when an in-app browser reconnect replaces the model context.
-- de384ae: Preserve complete structured MCP action results for clients without inline apps, so mutation receipts remain available when display text is shortened.
-- 4822dad: Restore Dispatch access for all authenticated organization members.
-- d1d8495: Preserve mounted app routes across settings navigation and surface failed Builder connection authorization immediately.
-- e89b114: Keep Google and email authentication as the only visible sign-in choices while optionally bootstrapping a Dispatch session and local cross-app session after sign-in. The handoff uses a short-lived, one-time server-side handle and preserves existing local accounts and cookies.
-- de384ae: Include core actions in the agent tool catalog when an app supplies a static action registry, so audit history remains discoverable while respecting disabled framework tool groups.
-- 6b397ca: Create Builder projects from the `agent-native-starter` template by default while preserving the deprecated repository-backed project helpers.
-- be49675: Ignore malformed runtime database URL aliases and fall back to a usable database URL.
-- d3386d0: WebMCP no longer excludes an action just because it declares `needsApproval`. The action stays discoverable, and a call is refused with an `approval_required` error telling the caller to ask the user to confirm in chat only when that call's actual arguments trip the predicate.
-- Updated dependencies [e8b291e]
-- Updated dependencies [4915b82]
-- Updated dependencies
-- Updated dependencies [3bde94f]
-  - @agent-native/toolkit@0.19.6
-  - @agent-native/recap-cli@0.5.28
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

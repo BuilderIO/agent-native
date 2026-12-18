@@ -1,5 +1,11 @@
 # @agent-native/creative-context
 
+## 0.8.96
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.8.95
 
 ### Patch Changes
@@ -624,12 +630,6 @@
 ### Patch Changes
 
 - a53a789: Clean up and streamline the Creative Context share tab interface.
-- Release all public npm packages with a patch version bump.
-
-## 0.7.22
-
-### Patch Changes
-
 - Release all public npm packages with a patch version bump.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

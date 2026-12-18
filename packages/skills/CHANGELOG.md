@@ -1,5 +1,26 @@
 # @agent-native/skills
 
+## 0.4.31
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [c1356b5]
+- Updated dependencies [85ff08f]
+- Updated dependencies [d266c60]
+- Updated dependencies [47608cd]
+- Updated dependencies [0d484a6]
+- Updated dependencies
+- Updated dependencies [b490b21]
+- Updated dependencies [14a5555]
+- Updated dependencies [3e47690]
+- Updated dependencies [91a654e]
+- Updated dependencies [762d9dd]
+- Updated dependencies [cb94d01]
+- Updated dependencies [4df60d9]
+- Updated dependencies [0741425]
+  - @agent-native/core@0.245.1
+
 ## 0.4.30
 
 ### Patch Changes
@@ -3173,22 +3194,5 @@
 - Updated dependencies [be49675]
 - Updated dependencies [d3386d0]
   - @agent-native/core@0.178.0
-
-## 0.2.722
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [48a4eca]
-- Updated dependencies [48a4eca]
-- Updated dependencies [5c0e4c7]
-- Updated dependencies
-- Updated dependencies [7a24645]
-- Updated dependencies [050fad2]
-- Updated dependencies [a6fb3c6]
-- Updated dependencies [d891beb]
-- Updated dependencies [c050912]
-- Updated dependencies [e5e6962]
-  - @agent-native/core@0.177.1
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).
