@@ -2,6 +2,7 @@ import { existsSync, lstatSync, realpathSync, readdirSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 
 import { desktopApps, type DesktopApp } from "./desktop.ts";
+import { origin } from "./packages.ts";
 import {
   assertCliPath,
   appHome,
@@ -150,6 +151,31 @@ export function installed(key: string, dir?: string, required = true) {
   );
   check(!required || apps.length, "Unknown installed app: " + id);
   return apps[0];
+}
+
+export function modInstall(id: string, repo: string | undefined, dir?: string) {
+  const app = installed(id, dir, false);
+  if (!repo) return app;
+  // An owner/repo install uses the repository name, which may differ from the Store ID.
+  const name = repoId(repo);
+  if (name === id || !slug(name)) return app;
+  const matches = cliApps({ dir, id: name }).apps.filter(
+    (a) => origin(a.root)?.toLowerCase() === repo.toLowerCase(),
+  );
+  check(
+    matches.length + Number(!!app) <= 1,
+    "Multiple installs of " +
+      id +
+      ". Select one with --repo <path> or --dir <parent>.",
+    3,
+  );
+  return app ?? matches[0];
+}
+
+export function repoId(repo: string) {
+  return basename(repo)
+    .toLowerCase()
+    .replace(/[^a-z0-9-]/g, "-");
 }
 
 export function opened(app: Installed) {
