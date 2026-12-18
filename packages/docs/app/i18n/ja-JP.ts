@@ -118,6 +118,14 @@ const jaJP = {
       "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
   },
   store: {
+    cliTitle: "自分だけの Excalidraw を作る",
+    cliBody:
+      "オープンソースのアプリを複製し、Git ブランチで Mod を組み合わせて自作の Mod を公開できます。macOS では Excalidraw Custom.app を Dock にドラッグします。",
+    cliSetup: "CLI とエージェントスキルを設定する",
+    cliTerminal: "ターミナル",
+    cliSkills: "エージェントスキル",
+    cliPrompt:
+      "自分用の Excalidraw をセットアップしてください。表計算のセルをキャンバスに貼り付けられるように Paste table を追加してから、アプリを開いてください。",
     modsDescription:
       "アプリや作業から Mod を探し、変更内容を確認して Agent-Native で開けます。",
     univerLimit:
@@ -3148,6 +3156,12 @@ const jaJP = {
     },
   },
   nav: {
+    modCli: "モッド CLI",
+    modStart: "クイックスタート",
+    modInstall: "アプリの複製と起動",
+    modStack: "Mod の検索と組み合わせ",
+    modPublish: "Mod の作成と公開",
+    modReference: "CLI リファレンス",
     overview: "概要",
     coreArchitecture: "コアアーキテクチャ",
     dataAuthGovernance: "データ、認証、ガバナンス",

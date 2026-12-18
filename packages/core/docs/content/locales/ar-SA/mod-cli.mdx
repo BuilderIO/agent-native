@@ -1,0 +1,67 @@
+---
+title: "واجهة سطر الأوامر للMods ومهارات الوكيل"
+description: "تمنحك واجهة سطر الأوامر للMods نسخة محلية من تطبيق مفتوح المصدر. أضف ميزة على فرع Git من الطرفية أو باستخدام وكيل برمجة."
+---
+
+# واجهة سطر الأوامر للMods ومهارات الوكيل
+
+تمنحك واجهة سطر الأوامر للMods نسخة شخصية من تطبيق مفتوح المصدر. في هذا الدليل السريع ستضيف [Paste table](/apps/mods/excalidraw-paste-table/) إلى Excalidraw حتى تتمكن من لصق خلايا جدول البيانات على لوحة الرسم. يبقى التغيير على فرع Git منفصل.
+
+## إعداد واجهة سطر الأوامر {#setup}
+
+تحتاج إلى Node.js 24 أو أحدث و Git مع ضبط الاسم والبريد الإلكتروني و pnpm. يستخدم Excalidraw أيضا Yarn Classic. يمكنك العمل بدون حساب Agent-Native أو تطبيق Desktop.
+
+تتوفر واجهة سطر الأوامر من [المصدر](https://github.com/BuilderIO/agent-native/tree/2a34b7e300a0773252f2218cef986337a30c45a4/packages/mods). في Bash أو Zsh ابنها مرة واحدة وعين اختصارا لجلسة الطرفية هذه.
+
+```bash
+git clone https://github.com/BuilderIO/agent-native.git
+cd agent-native
+git fetch origin 2a34b7e300a0773252f2218cef986337a30c45a4
+git switch --detach FETCH_HEAD
+pnpm install --frozen-lockfile
+pnpm --filter @agent-native/mods build
+alias an-mods="node '$PWD/packages/mods/dist/cli.js'"
+```
+
+بعد النشر على npm سيشغل `npx @agent-native/mods` و `npx an-mods` و `npx an-mod` واجهة سطر الأوامر نفسها. وحتى ذلك الحين استخدم الاختصار أعلاه.
+
+## تجربة Paste table {#paste-table}
+
+على macOS ينشئ `--dock` مشغلا يمكنك سحبه إلى Dock. اترك ذلك العلم على المنصات الأخرى. راجع [مصدر Excalidraw](https://github.com/excalidraw/excalidraw) قبل تشغيل نصوصه البرمجية.
+
+```bash
+an-mods install excalidraw --dock
+an-mods find "paste table" --repo excalidraw
+an-mods add excalidraw-paste-table --repo excalidraw --plan
+```
+
+تحقق من الهدف والملفات والأساس في الخطة. عندما تطابق ما تريد طبق التصحيح وشغل النتيجة.
+
+```bash
+an-mods add excalidraw-paste-table --repo excalidraw
+an-mods open excalidraw
+```
+
+انسخ صفي خلايا والصقهما على لوحة الرسم واختر **Table**. حرر خلية للتحقق من عمل الجدول. للتراجع عن آخر تغيير شغل `an-mods rollback --repo excalidraw`.
+
+## إعداد مهارات الوكيل {#skills}
+
+تعلم المهارات الأربع وكيل البرمجة سير العمل نفسه. من جذر مستودع Agent-Native ثبت المهارات التي تريدها في مشروعك.
+
+```bash
+npx skills add ./packages/mods --skill install-app
+npx skills add ./packages/mods --skill find-mods
+npx skills add ./packages/mods --skill apply-mod
+npx skills add ./packages/mods --skill publish-mod
+```
+
+يعمل مثبت Agent-Native أيضا. على سبيل المثال شغل `npx @agent-native/skills add ./packages/mods --copy --skill apply-mod --project`. إذا بنيت من المصدر أعط وكيلك المسار المطلق إلى `packages/mods/dist/cli.js` واطلب منه تشغيل ذلك الملف باستخدام Node بدلا من `npx an-mods`. لن يرث Shell جديد الاختصار الخاص بك.
+
+| المهارة                                     | جرب أن تطلب                                                                |
+| ------------------------------------------- | -------------------------------------------------------------------------- |
+| [install-app](/docs/mod-cli-install/)       | أعدد نسختي الخاصة من Excalidraw وأنشئ مشغلا على macOS.                     |
+| [find-mods](/docs/mod-cli-stack/)           | ابحث عن Mod يحول خلايا جدول البيانات إلى جدول. أظهر لي الملفات التي يمسها. |
+| [apply-mod](/docs/mod-cli-stack/#conflicts) | طبق Paste table واحتفظ بالMods السابقة وأظهر لي الفرق.                     |
+| [publish-mod](/docs/mod-cli-publish/)       | حزم تغييراتي وعاين الوجهة. توقف قبل الدفع.                                 |
+
+تسرد [مرجعية واجهة سطر الأوامر](/docs/mod-cli-reference/) الأوامر والأعلام ورموز الخروج للنصوص البرمجية.

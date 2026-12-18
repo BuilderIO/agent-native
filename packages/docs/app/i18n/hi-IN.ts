@@ -101,6 +101,14 @@ const hiIN = {
       "⌘S दबाएँ, फ़ोल्डर चुनें और Save दबाएँ। रद्द करने पर फिर से ⌘S दबाएँ। फ़ाइल बंद करें और File → Open से अपना चित्र जाँचें।",
   },
   store: {
+    cliTitle: "अपना Excalidraw बनाएँ",
+    cliBody:
+      "ओपन सोर्स ऐप क्लोन करें, Git ब्रांच में कई मॉड जोड़ें और अपने मॉड प्रकाशित करें। macOS पर Excalidraw Custom.app को Dock में खींचें।",
+    cliSetup: "CLI और एजेंट स्किल सेट अप करें",
+    cliTerminal: "टर्मिनल",
+    cliSkills: "एजेंट स्किल",
+    cliPrompt:
+      "मेरे लिए Excalidraw की एक अलग कॉपी सेट अप करें। Paste table जोड़ें ताकि मैं स्प्रेडशीट के सेल कैनवस पर पेस्ट कर सकूँ, फिर ऐप खोलें।",
     modsDescription:
       "ऐप या काम के हिसाब से मॉड खोजें, बदलाव देखें और उन्हें Agent-Native में खोलें।",
     univerLimit:
@@ -3104,6 +3112,12 @@ const hiIN = {
     },
   },
   nav: {
+    modCli: "मॉड CLI",
+    modStart: "त्वरित शुरुआत",
+    modInstall: "ऐप क्लोन करें और चलाएँ",
+    modStack: "मॉड खोजें और जोड़ें",
+    modPublish: "मॉड बनाएँ और प्रकाशित करें",
+    modReference: "CLI संदर्भ",
     overview: "ओवरव्यू",
     coreArchitecture: "कोर आर्किटेक्चर",
     dataAuthGovernance: "डेटा, auth और governance",

@@ -1,0 +1,67 @@
+---
+title: "मॉड CLI और एजेंट स्किल"
+description: "मॉड CLI आपको किसी ओपन-सोर्स ऐप की स्थानीय प्रति देता है। अपने टर्मिनल से या कोडिंग एजेंट के साथ किसी Git ब्रांच पर फीचर जोड़ें।"
+---
+
+# मॉड CLI और एजेंट स्किल
+
+मॉड CLI आपको किसी ओपन-सोर्स ऐप की व्यक्तिगत प्रति देता है। इस त्वरित शुरुआत में आप Excalidraw में [Paste table](/apps/mods/excalidraw-paste-table/) जोड़ेंगे ताकि स्प्रेडशीट सेल को कैनवास पर चिपकाया जा सके। परिवर्तन एक अलग Git ब्रांच पर रहता है।
+
+## CLI सेट अप करें {#setup}
+
+आपको Node.js 24 या इससे बाद का संस्करण, नाम और ईमेल कॉन्फ़िगर किए गए Git के साथ pnpm की आवश्यकता है। Excalidraw Yarn Classic का भी उपयोग करता है। आप Agent-Native खाते या Desktop ऐप के बिना काम कर सकते हैं।
+
+CLI [स्रोत](https://github.com/BuilderIO/agent-native/tree/2a34b7e300a0773252f2218cef986337a30c45a4/packages/mods) से उपलब्ध है। Bash या Zsh में इसे एक बार बनाएँ और इस टर्मिनल सत्र के लिए एक शॉर्टकट सेट करें।
+
+```bash
+git clone https://github.com/BuilderIO/agent-native.git
+cd agent-native
+git fetch origin 2a34b7e300a0773252f2218cef986337a30c45a4
+git switch --detach FETCH_HEAD
+pnpm install --frozen-lockfile
+pnpm --filter @agent-native/mods build
+alias an-mods="node '$PWD/packages/mods/dist/cli.js'"
+```
+
+npm प्रकाशन के बाद `npx @agent-native/mods`, `npx an-mods` और `npx an-mod` एक ही CLI चलाएंगे। तब तक ऊपर दिए गए शॉर्टकट का उपयोग करें।
+
+## Paste table आज़माएँ {#paste-table}
+
+macOS पर `--dock` एक लॉन्चर बनाता है जिसे आप Dock में खींच सकते हैं। अन्य प्लेटफ़ॉर्म पर वह फ़्लैग छोड़ दें। इसके स्क्रिप्ट चलाने से पहले [Excalidraw स्रोत](https://github.com/excalidraw/excalidraw) की समीक्षा करें।
+
+```bash
+an-mods install excalidraw --dock
+an-mods find "paste table" --repo excalidraw
+an-mods add excalidraw-paste-table --repo excalidraw --plan
+```
+
+प्लान में लक्ष्य, फ़ाइलें और आधार जाँचें। जब वे आपकी इच्छा से मेल खाएँ तो पैच लगाएँ और परिणाम लॉन्च करें।
+
+```bash
+an-mods add excalidraw-paste-table --repo excalidraw
+an-mods open excalidraw
+```
+
+सेल की दो पंक्तियाँ कॉपी करें और उन्हें कैनवास पर चिपकाएँ और **Table** चुनें। तालिका के काम करने की जाँच के लिए किसी सेल को संपादित करें। अंतिम परिवर्तन को वापस करने के लिए `an-mods rollback --repo excalidraw` चलाएँ।
+
+## एजेंट स्किल सेट अप करें {#skills}
+
+चार स्किल एक कोडिंग एजेंट को वही कार्यप्रवाह सिखाती हैं। Agent-Native रिपॉज़िटरी रूट से अपनी परियोजना में वे स्किल इंस्टॉल करें जिन्हें आप चाहते हैं।
+
+```bash
+npx skills add ./packages/mods --skill install-app
+npx skills add ./packages/mods --skill find-mods
+npx skills add ./packages/mods --skill apply-mod
+npx skills add ./packages/mods --skill publish-mod
+```
+
+Agent-Native इंस्टॉलर भी काम करता है। उदाहरण के लिए `npx @agent-native/skills add ./packages/mods --copy --skill apply-mod --project` चलाएँ। यदि आपने स्रोत से बनाया है तो अपने एजेंट को `packages/mods/dist/cli.js` का पूर्ण पथ दें और उसे `npx an-mods` के स्थान पर Node के साथ वह फ़ाइल चलाने के लिए कहें। नया शेल आपके alias को विरासत में नहीं लेगा।
+
+| स्किल                                       | पूछकर आज़माएँ                                                                                         |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| [install-app](/docs/mod-cli-install/)       | मेरी Excalidraw की अपनी प्रति सेट अप करें और macOS लॉन्चर बनाएँ।                                      |
+| [find-mods](/docs/mod-cli-stack/)           | ऐसा मॉड खोजें जो स्प्रेडशीट सेल को तालिका में बदल देता है। मुझे वे फ़ाइलें दिखाएँ जिन्हें वह छूता है। |
+| [apply-mod](/docs/mod-cli-stack/#conflicts) | Paste table लगाएँ, मेरे पहले के मॉड बनाए रखें और मुझे diff दिखाएँ।                                    |
+| [publish-mod](/docs/mod-cli-publish/)       | मेरे परिवर्तनों को पैकेज करें और गंतव्य का पूर्वावलोकन दिखाएँ। पुश करने से पहले रुकें।                |
+
+[CLI संदर्भ](/docs/mod-cli-reference/) स्क्रिप्टों के लिए कमांड, फ़्लैग और निकास कोड सूचीबद्ध करता है।

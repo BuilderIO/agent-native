@@ -125,6 +125,14 @@ const enUS = {
       "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
   },
   store: {
+    cliTitle: "Build your own Excalidraw",
+    cliBody:
+      "Clone an open-source app, stack mods on a Git branch, and publish your own. On macOS, drag Excalidraw Custom.app to your Dock.",
+    cliSetup: "Set up the CLI and Agent Skills",
+    cliTerminal: "Terminal",
+    cliSkills: "Agent Skills",
+    cliPrompt:
+      "Set up my own copy of Excalidraw. Add Paste table so I can paste spreadsheet cells onto the canvas, then open the app.",
     modsDescription:
       "Find mods by app or task, see what changes and open them in Agent-Native.",
     univerLimit: "This edition of Univer cannot import or export Excel files.",
@@ -3142,6 +3150,12 @@ const enUS = {
     },
   },
   nav: {
+    modCli: "Mod CLI",
+    modStart: "Quickstart",
+    modInstall: "Clone and launch apps",
+    modStack: "Find and stack mods",
+    modPublish: "Create and publish mods",
+    modReference: "CLI reference",
     overview: "Overview",
     coreArchitecture: "Core Architecture",
     dataAuthGovernance: "Data, Auth & Governance",

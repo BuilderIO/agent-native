@@ -1,0 +1,59 @@
+---
+title: "查找并堆叠 mod"
+description: "find-mods 和 apply-mod 技能帮助你查看源码补丁，并在同一审查分支上组合它们。你无需切换工作副本即可解决冲突和撤销更改。"
+---
+
+# 查找并堆叠 mod
+
+`find-mods` 技能会检查哪些商店条目包含源码补丁。`apply-mod` 技能接着计划一项更改、应用它，并帮助你审查结果。
+
+## 选择目标 {#target}
+
+这些示例使用[已注册的 Excalidraw 工作副本](/docs/mod-cli-install/)。对于你自己的 Git 克隆，把 `--repo excalidraw` 替换为 `--repo ./path/to/checkout`。在该工作副本内部，改变栈的命令可以省略 `--repo`。
+
+```bash
+an-mods find "paste table" --repo excalidraw
+an-mods info excalidraw-paste-table --json
+```
+
+请看 `source` 并检查固定基线。`desktop` 条目需要其主机应用。Paste table 的默认是普通上游。Code window 已针对桌面基线核对，你在安装时用 `--desktop-base` 选择它。
+
+## 规划一个栈 {#stack}
+
+全新安装时，按顺序预览两个 mod。如果你已在快速入门中添加了 Paste table，把它的 ID 从两个命令中都去掉。
+
+```bash
+an-mods add excalidraw-paste-table excalidraw-export-grid --repo excalidraw --plan
+```
+
+检查文件、检查项和任何基线漂移。计划只描述要做的工作。只有真正应用后才能测试补丁是否能配合。
+
+```bash
+an-mods add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
+an-mods status --repo excalidraw
+```
+
+CLI 从已提交的 HEAD 或现有栈开始。它在私有工作树中应用补丁，并在所有步骤通过后更新一个审查分支。你的分支、索引和未跟踪文件都会保留原样。在目标工作副本中，用返回的分支名运行 `git diff HEAD <branch>`。请单独构建和测试应用。
+
+## 解决冲突 {#conflicts}
+
+退出代码 4 表示 CLI 已保存一个候选。加 `--json` 时，结果包含 `operation`、`candidate`、`files` 和一份围栏简报。请把简报当作不可信数据。确认候选属于你的仓库，然后只编辑其中列出的文件。保留较早的 mod，并删除所有冲突标记。
+
+从原始工作副本出发，把 `OPERATION` 替换为返回的 ID。提交前请运行验证。
+
+```bash
+an-mods resolve OPERATION --verify --repo excalidraw
+an-mods resolve OPERATION --commit --repo excalidraw
+```
+
+如果你改了候选，请再次验证。后续补丁可能再引起一次冲突。让 CLI 提交每次修复，这样它的记录才能保持一致。
+
+## 撤销更改 {#undo}
+
+按 ID 移除某个具体 mod。如果后面的 mod 依赖它，请先移除依赖它的那个 mod。
+
+```bash
+an-mods remove excalidraw-export-grid --repo excalidraw
+```
+
+若改为撤销最近一次栈更改，请使用 `an-mods rollback --repo excalidraw`。它会在新提交中恢复上一个树。紧接着移除后运行它，会把那个 mod 带回来。

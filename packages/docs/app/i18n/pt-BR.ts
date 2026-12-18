@@ -126,6 +126,14 @@ const ptBR = {
       "Pressione ⌘S, escolha uma pasta e confirme em Salvar. Se cancelar, pressione ⌘S de novo. Feche o arquivo e confira o desenho em File → Open.",
   },
   store: {
+    cliTitle: "Crie seu próprio Excalidraw",
+    cliBody:
+      "Clone um app de código aberto, combine mods em uma branch do Git e publique os seus. No macOS, arraste Excalidraw Custom.app para o Dock.",
+    cliSetup: "Configurar a CLI e as habilidades do agente",
+    cliTerminal: "Terminal",
+    cliSkills: "Habilidades do agente",
+    cliPrompt:
+      "Instale uma cópia do Excalidraw para mim. Adicione Paste table para colar células de planilhas na tela e abra o app.",
     modsDescription:
       "Encontre mods por app ou tarefa, veja o que muda e abra os mods no Agent-Native.",
     univerLimit:
@@ -3186,6 +3194,12 @@ const ptBR = {
     },
   },
   nav: {
+    modCli: "CLI de mods",
+    modStart: "Início rápido",
+    modInstall: "Clonar e abrir apps",
+    modStack: "Encontrar e combinar mods",
+    modPublish: "Criar e publicar mods",
+    modReference: "Referência da CLI",
     overview: "Visão geral",
     coreArchitecture: "Arquitetura principal",
     dataAuthGovernance: "Dados, autenticação e governança",

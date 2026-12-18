@@ -1,0 +1,67 @@
+---
+title: "Mod CLI e habilidades do agente"
+description: "A Mod CLI oferece uma cópia local de um aplicativo de código aberto. Adicione um recurso em uma branch do Git pelo terminal ou com um agente de código."
+---
+
+# Mod CLI e habilidades do agente
+
+A Mod CLI oferece uma cópia pessoal de um aplicativo de código aberto. Neste início rápido, você adicionará [Paste table](/apps/mods/excalidraw-paste-table/) ao Excalidraw para colar células de planilha em uma tela. A mudança fica em uma branch do Git separada.
+
+## Configure a CLI {#setup}
+
+Você precisa de Node.js 24 ou versão posterior, do Git com seu nome e e-mail configurados e do pnpm. O Excalidraw também usa o Yarn Classic. Você pode trabalhar sem uma conta Agent-Native ou sem o aplicativo Desktop.
+
+A CLI está disponível no [código-fonte](https://github.com/BuilderIO/agent-native/tree/2a34b7e300a0773252f2218cef986337a30c45a4/packages/mods). No Bash ou no Zsh, compile-a uma vez e defina um atalho para esta sessão do terminal.
+
+```bash
+git clone https://github.com/BuilderIO/agent-native.git
+cd agent-native
+git fetch origin 2a34b7e300a0773252f2218cef986337a30c45a4
+git switch --detach FETCH_HEAD
+pnpm install --frozen-lockfile
+pnpm --filter @agent-native/mods build
+alias an-mods="node '$PWD/packages/mods/dist/cli.js'"
+```
+
+Após a publicação no npm, `npx @agent-native/mods`, `npx an-mods` e `npx an-mod` executarão a mesma CLI. Até lá, use o atalho acima.
+
+## Experimente o Paste table {#paste-table}
+
+No macOS, `--dock` cria um lançador que você pode arrastar para o Dock. Omita essa flag em outras plataformas. Revise o [código-fonte do Excalidraw](https://github.com/excalidraw/excalidraw) antes de executar seus scripts.
+
+```bash
+an-mods install excalidraw --dock
+an-mods find "paste table" --repo excalidraw
+an-mods add excalidraw-paste-table --repo excalidraw --plan
+```
+
+Confira o alvo, os arquivos e a base no plano. Quando eles corresponderem ao que você deseja, aplique o patch e abra o resultado.
+
+```bash
+an-mods add excalidraw-paste-table --repo excalidraw
+an-mods open excalidraw
+```
+
+Copie duas linhas de células, cole-as na tela e escolha **Table**. Edite uma célula para verificar que a tabela funciona. Para desfazer a última mudança, execute `an-mods rollback --repo excalidraw`.
+
+## Configure as habilidades do agente {#skills}
+
+As quatro habilidades ensinam a um agente de código o mesmo fluxo de trabalho. Na raiz do repositório Agent-Native, instale no seu projeto as habilidades desejadas.
+
+```bash
+npx skills add ./packages/mods --skill install-app
+npx skills add ./packages/mods --skill find-mods
+npx skills add ./packages/mods --skill apply-mod
+npx skills add ./packages/mods --skill publish-mod
+```
+
+O instalador do Agent-Native também funciona. Por exemplo, execute `npx @agent-native/skills add ./packages/mods --copy --skill apply-mod --project`. Se você compilou a partir do código-fonte, informe ao seu agente o caminho absoluto de `packages/mods/dist/cli.js` e peça que ele execute esse arquivo com o Node no lugar de `npx an-mods`. Um novo shell não herdará o seu alias.
+
+| Skill                                       | Experimente perguntar                                                                               |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [install-app](/docs/mod-cli-install/)       | Configure minha própria cópia do Excalidraw e crie um lançador para macOS.                          |
+| [find-mods](/docs/mod-cli-stack/)           | Encontre um mod que transforme células de planilha em tabela. Mostre-me os arquivos que ele altera. |
+| [apply-mod](/docs/mod-cli-stack/#conflicts) | Aplique o Paste table, mantenha meus mods anteriores e mostre-me o diff.                            |
+| [publish-mod](/docs/mod-cli-publish/)       | Empacote minhas mudanças e visualize o destino. Pare antes de fazer push.                           |
+
+A [referência da CLI](/docs/mod-cli-reference/) lista os comandos, as flags e os códigos de saída para scripts.

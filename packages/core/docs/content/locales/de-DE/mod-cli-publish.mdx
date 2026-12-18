@@ -1,0 +1,61 @@
+---
+title: "Mods erstellen und veröffentlichen"
+description: "Der Skill publish-mod verwandelt ein kleines Git-Diff in ein Quellpaket. Prüfen Sie den Patch lokal, bevor Sie einen an einen Commit gebundenen Link teilen."
+---
+
+# Mods erstellen und veröffentlichen
+
+Ein Quell-Mod ist ein Ordner mit drei Dateien. Der Skill `publish-mod` kann sie für die Prüfung vorbereiten und Ihnen genau zeigen, wohin sie gelangen würden, bevor Sie einen Push freigeben.
+
+## Erfassen Sie eine Änderung {#capture}
+
+Angenommen, Sie haben eine Menübeschriftung in Excalidraw geändert. Prüfen Sie im Checkout mit Ihren Änderungen das Diff gegen den Commit, von dem Sie gestartet sind. Die [CLI](/docs/mod-cli/) umfasst verfolgte Bearbeitungen und schließt nicht verfolgte Dateien und das Verzeichnis `.agent-native` aus.
+
+```bash
+an-mods diff --base HEAD
+an-mods init clear-menu-label --base HEAD
+```
+
+Prüfen Sie, ob das Diff nur Ihre beabsichtigte Änderung enthält. Die CLI schreibt `.agent-native/mods/clear-menu-label/` und verweigert das Überschreiben eines vorhandenen Pakets.
+
+## Vervollständigen Sie das Paket {#package}
+
+- **mod.json** enthält Identität, Version, Ziel und Absicht. Behalten Sie das generierte `schemaVersion: 2`, eine stabile `id` in Kleinschreibung, den `app`-Slug und den vollständigen Basis-Commit. Füllen Sie `title`, `summary`, `description` und `author` aus. Erhöhen Sie die positive ganzzahlige `version` bei jedem Update.
+- **README.md** erklärt, was sich ändert, wie man es ausprobiert und was nach dem Entfernen zu prüfen ist.
+- **changes.patch** enthält gewöhnliche Text-Ergänzungen und Bearbeitungen von Git. Behalten Sie jeden Pfad innerhalb des Zielverzeichnisses. Löschungen, Symlinks und Änderungen an Git-Metadaten werden abgelehnt.
+
+Zum Beispiel beschreiben diese Felder in `mod.json` eine Änderung an einer englischen Menübeschriftung. Ersetzen Sie Datei und Text durch die von Ihnen tatsächlich geänderten.
+
+```json
+{
+  "target": { "repo": "excalidraw/excalidraw", "subdir": "." },
+  "metadata": {
+    "intent": "Clarify the menu item for exporting an image",
+    "checks": [
+      {
+        "file": "packages/excalidraw/locales/en.json",
+        "includes": "Export image"
+      }
+    ]
+  }
+}
+```
+
+Prüfungen suchen nach wörtlichem Text. Wenn Sie keine Dateiprüfungen haben, behalten Sie `metadata.checks` als leeres Array. Validieren Sie den Ordner und testen Sie dann das [Anwenden und Entfernen des Mods](/docs/mod-cli-stack/) in einem separaten sauberen Checkout.
+
+```bash
+an-mods validate .agent-native/mods/clear-menu-label
+```
+
+## Teilen Sie einen gebundenen Link {#share}
+
+Ersetzen Sie `owner/repo` durch ein vorhandenes GitHub-Repository, das Sie kontrollieren. Die Vorschau zeigt Ziel, Digest und Dateiliste.
+
+```bash
+an-mods publish .agent-native/mods/clear-menu-label \
+  --to owner/repo/mods/clear-menu-label --dry-run
+```
+
+Prüfen Sie die Sichtbarkeit des Repositorys und lesen Sie alle drei Dateien auf private Daten. Wenn Sie die Berechtigung zum Pushen haben, wiederholen Sie den Befehl ohne `--dry-run`. Die CLI pusht einen Prüf-Branch und gibt eine Referenz in der Form `owner/repo/mods/clear-menu-label@commit` zurück.
+
+Ein Teammitglied kann diese Referenz mit `--plan` an `an-mods add` übergeben. Fügen Sie den Prüf-Branch zusammen, bevor Sie eine höhere Version an demselben Pfad veröffentlichen. Die Store-Einreichung ist ein separater Schritt.

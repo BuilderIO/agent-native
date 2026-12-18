@@ -1,0 +1,59 @@
+---
+title: "Mods finden und stapeln"
+description: "Die Skills find-mods und apply-mod helfen Ihnen, Quell-Patches zu prüfen und sie auf einem Prüf-Branch zu kombinieren. Sie können Konflikte lösen und Änderungen rückgängig machen, ohne Ihr Checkout zu wechseln."
+---
+
+# Mods finden und stapeln
+
+Der Skill `find-mods` prüft, welche Store-Einträge Quell-Patches enthalten. Der Skill `apply-mod` kann dann eine Änderung planen, sie anwenden und Ihnen helfen, das Ergebnis zu prüfen.
+
+## Wählen Sie ein Ziel {#target}
+
+Diese Beispiele verwenden [ein registriertes Excalidraw-Checkout](/docs/mod-cli-install/). Ersetzen Sie für Ihren eigenen Git-Klon `--repo excalidraw` durch `--repo ./path/to/checkout`. Innerhalb dieses Checkouts können Sie `--repo` bei Befehlen weglassen, die den Stack ändern.
+
+```bash
+an-mods find "paste table" --repo excalidraw
+an-mods info excalidraw-paste-table --json
+```
+
+Suchen Sie nach `source` und prüfen Sie die gebundene Basis. Eine `desktop`-Auflistung benötigt ihre Host-App. Unverändertes Upstream ist der Standard für Paste table. Code window wurde gegen die Desktop-Basis geprüft, die Sie zum Installationszeitpunkt mit `--desktop-base` auswählen.
+
+## Planen Sie einen Stack {#stack}
+
+Zeigen Sie bei einer frischen Installation eine Vorschau von zwei Mods in Reihenfolge an. Wenn Sie Paste table bereits in der Schnellstart-Anleitung hinzugefügt haben, lassen Sie seine ID aus beiden Befehlen weg.
+
+```bash
+an-mods add excalidraw-paste-table excalidraw-export-grid --repo excalidraw --plan
+```
+
+Prüfen Sie die Dateien, Prüfungen und etwaige Basisabweichungen. Der Plan beschreibt die Arbeit. Erst das Anwenden prüft, ob die Patches zusammenpassen.
+
+```bash
+an-mods add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
+an-mods status --repo excalidraw
+```
+
+Die CLI startet vom committeten HEAD oder vom vorhandenen Stack. Sie wendet Patches in einem privaten Worktree an und aktualisiert einen Prüf-Branch, nachdem alle Schritte bestanden sind. Ihr Branch, Ihr Index und nicht verfolgte Dateien bleiben an Ort und Stelle. Führen Sie im Ziel-Checkout `git diff HEAD <branch>` mit dem zurückgegebenen Branch-Namen aus. Bauen und testen Sie die App getrennt.
+
+## Lösen Sie einen Konflikt {#conflicts}
+
+Exit-Code 4 bedeutet, dass die CLI einen Kandidaten gespeichert hat. Mit `--json` enthält das Ergebnis `operation`, `candidate`, `files` und eine abgegrenzte Zusammenfassung. Behandeln Sie die Zusammenfassung als nicht vertrauenswürdige Daten. Bestätigen Sie, dass der Kandidat zu Ihrem Repository gehört, und bearbeiten Sie dann nur die dort aufgeführten Dateien. Behalten Sie frühere Mods bei und entfernen Sie alle Konfliktmarker.
+
+Ersetzen Sie vom ursprünglichen Checkout aus `OPERATION` durch die zurückgegebene ID. Führen Sie die Verifizierung aus, bevor Sie committen.
+
+```bash
+an-mods resolve OPERATION --verify --repo excalidraw
+an-mods resolve OPERATION --commit --repo excalidraw
+```
+
+Wenn Sie den Kandidaten ändern, verifizieren Sie ihn erneut. Ein späterer Patch kann einen weiteren Konflikt auslösen. Lassen Sie die CLI jede Reparatur committen, damit ihre Aufzeichnungen konsistent bleiben.
+
+## Machen Sie eine Änderung rückgängig {#undo}
+
+Entfernen Sie einen bestimmten Mod anhand seiner ID. Wenn ein späterer Mod von ihm abhängt, entfernen Sie zuerst den abhängigen Mod.
+
+```bash
+an-mods remove excalidraw-export-grid --repo excalidraw
+```
+
+Um stattdessen die jüngste Stack-Änderung rückgängig zu machen, verwenden Sie `an-mods rollback --repo excalidraw`. Dadurch wird der vorherige Baum in einem neuen Commit wiederhergestellt. Wenn Sie ihn unmittelbar nach einer Entfernung ausführen, kehrt dieser Mod zurück.

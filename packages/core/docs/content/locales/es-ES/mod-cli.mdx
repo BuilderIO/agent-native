@@ -1,0 +1,67 @@
+---
+title: "Mod CLI y habilidades del agente"
+description: "Mod CLI te ofrece una copia local de una aplicación de código abierto. Añade una funcionalidad en una rama de Git desde tu terminal o con un agente de código."
+---
+
+# Mod CLI y habilidades del agente
+
+Mod CLI te ofrece una copia personal de una aplicación de código abierto. En esta introducción rápida, añadirás [Paste table](/apps/mods/excalidraw-paste-table/) a Excalidraw para poder pegar celdas de una hoja de cálculo en un lienzo. El cambio vive en una rama de Git separada.
+
+## Configura la CLI {#setup}
+
+Necesitas Node.js 24 o una versión posterior, Git con tu nombre y correo configurados y pnpm. Excalidraw también usa Yarn Classic. Puedes trabajar sin una cuenta de Agent-Native ni la aplicación de escritorio.
+
+La CLI está disponible desde el [código fuente](https://github.com/BuilderIO/agent-native/tree/2a34b7e300a0773252f2218cef986337a30c45a4/packages/mods). En Bash o Zsh, compílala una vez y define un alias para esta sesión de terminal.
+
+```bash
+git clone https://github.com/BuilderIO/agent-native.git
+cd agent-native
+git fetch origin 2a34b7e300a0773252f2218cef986337a30c45a4
+git switch --detach FETCH_HEAD
+pnpm install --frozen-lockfile
+pnpm --filter @agent-native/mods build
+alias an-mods="node '$PWD/packages/mods/dist/cli.js'"
+```
+
+Tras su publicación en npm, `npx @agent-native/mods`, `npx an-mods` y `npx an-mod` ejecutarán la misma CLI. Hasta entonces, usa el alias anterior.
+
+## Prueba Paste table {#paste-table}
+
+En macOS, `--dock` crea un lanzador que puedes arrastrar al Dock. Omite esa opción en otras plataformas. Revisa el [código fuente de Excalidraw](https://github.com/excalidraw/excalidraw) antes de ejecutar sus scripts.
+
+```bash
+an-mods install excalidraw --dock
+an-mods find "paste table" --repo excalidraw
+an-mods add excalidraw-paste-table --repo excalidraw --plan
+```
+
+Comprueba el destino, los archivos y la base en el plan. Cuando coincidan con lo que deseas, aplica el parche y abre el resultado.
+
+```bash
+an-mods add excalidraw-paste-table --repo excalidraw
+an-mods open excalidraw
+```
+
+Copia dos filas de celdas, pégalas en el lienzo y elige **Table**. Edita una celda para comprobar que la tabla funciona. Para deshacer el último cambio, ejecuta `an-mods rollback --repo excalidraw`.
+
+## Configura las habilidades del agente {#skills}
+
+Las cuatro habilidades enseñan a un agente de código el mismo flujo de trabajo. Desde la raíz del repositorio de Agent-Native, instala en tu proyecto las habilidades que desees.
+
+```bash
+npx skills add ./packages/mods --skill install-app
+npx skills add ./packages/mods --skill find-mods
+npx skills add ./packages/mods --skill apply-mod
+npx skills add ./packages/mods --skill publish-mod
+```
+
+El instalador de Agent-Native también funciona. Por ejemplo, ejecuta `npx @agent-native/skills add ./packages/mods --copy --skill apply-mod --project`. Si compilaste desde el código fuente, proporciona a tu agente la ruta absoluta de `packages/mods/dist/cli.js` y pídele que ejecute ese archivo con Node en lugar de `npx an-mods`. Una nueva shell no heredará tu alias.
+
+| Skill                                       | Qué preguntar                                                                                               |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| [install-app](/docs/mod-cli-install/)       | Configura mi propia copia de Excalidraw y crea un lanzador para macOS.                                      |
+| [find-mods](/docs/mod-cli-stack/)           | Busca un mod que convierta celdas de una hoja de cálculo en una tabla. Muéstrame los archivos que modifica. |
+| [apply-mod](/docs/mod-cli-stack/#conflicts) | Aplica Paste table, conserva mis mods anteriores y muéstrame el diff.                                       |
+| [publish-mod](/docs/mod-cli-publish/)       | Empaqueta mis cambios y muestra una vista previa del destino. Detente antes de hacer push.                  |
+
+La [referencia de la CLI](/docs/mod-cli-reference/) enumera los comandos, las opciones y los códigos de salida para scripts.

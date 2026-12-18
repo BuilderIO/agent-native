@@ -1,0 +1,67 @@
+---
+title: "Mod CLI와 Agent Skills"
+description: "Mod CLI는 오픈 소스 앱의 로컬 사본을 제공합니다. 터미널이나 코딩 에이전트로 Git 브랜치에서 기능을 추가합니다."
+---
+
+# Mod CLI와 Agent Skills
+
+Mod CLI는 오픈 소스 앱의 개인 사본을 제공합니다. 이 빠른 시작 가이드에서는 스프레드시트 셀을 캔버스에 붙여넣을 수 있도록 Excalidraw에 [Paste table](/apps/mods/excalidraw-paste-table/)을 추가합니다. 변경 사항은 별도 Git 브랜치에 저장됩니다.
+
+## CLI 설정하기 {#setup}
+
+Node.js 24 이상, 이름과 이메일이 설정된 Git, pnpm이 필요합니다. Excalidraw는 Yarn Classic도 사용합니다. Agent-Native 계정이나 Desktop 앱 없이도 작업할 수 있습니다.
+
+CLI는 [소스](https://github.com/BuilderIO/agent-native/tree/2a34b7e300a0773252f2218cef986337a30c45a4/packages/mods)에서 사용할 수 있습니다. Bash나 Zsh에서는 한 번 빌드하고 이 터미널 세션용 바로 가기를 설정합니다.
+
+```bash
+git clone https://github.com/BuilderIO/agent-native.git
+cd agent-native
+git fetch origin 2a34b7e300a0773252f2218cef986337a30c45a4
+git switch --detach FETCH_HEAD
+pnpm install --frozen-lockfile
+pnpm --filter @agent-native/mods build
+alias an-mods="node '$PWD/packages/mods/dist/cli.js'"
+```
+
+npm에 게시된 후에는 `npx @agent-native/mods`, `npx an-mods`, `npx an-mod`로 동일한 CLI를 실행할 수 있습니다. 그 전에는 위의 바로 가기를 사용하세요.
+
+## Paste table 시도하기 {#paste-table}
+
+macOS에서는 `--dock`을 사용하면 Dock으로 끌어다 놓을 수 있는 실행기를 만들 수 있습니다. 다른 플랫폼에서는 이 플래그를 생략하세요. 스크립트를 실행하기 전에 [Excalidraw 소스](https://github.com/excalidraw/excalidraw)를 검토하세요.
+
+```bash
+an-mods install excalidraw --dock
+an-mods find "paste table" --repo excalidraw
+an-mods add excalidraw-paste-table --repo excalidraw --plan
+```
+
+계획에서 대상, 파일, 베이스를 확인하세요. 원하는 내용과 일치하면 패치를 적용하고 결과를 실행합니다.
+
+```bash
+an-mods add excalidraw-paste-table --repo excalidraw
+an-mods open excalidraw
+```
+
+셀 두 행을 복사해 캔버스에 붙여넣고 **테이블**을 선택하세요. 셀을 편집해 테이블이 작동하는지 확인하세요. 마지막 변경을 되돌리려면 `an-mods rollback --repo excalidraw`를 실행합니다.
+
+## Agent Skills 설정하기 {#skills}
+
+네 가지 스킬은 코딩 에이전트에게 동일한 워크플로를 가르칩니다. Agent-Native 저장소 루트에서 원하는 스킬을 프로젝트에 설치하세요.
+
+```bash
+npx skills add ./packages/mods --skill install-app
+npx skills add ./packages/mods --skill find-mods
+npx skills add ./packages/mods --skill apply-mod
+npx skills add ./packages/mods --skill publish-mod
+```
+
+Agent-Native 설치 프로그램도 동작합니다. 예를 들어 `npx @agent-native/skills add ./packages/mods --copy --skill apply-mod --project`를 실행합니다. 소스에서 빌드했다면 에이전트에게 `packages/mods/dist/cli.js`의 절대 경로를 알려 주고 `npx an-mods` 대신 Node로 해당 파일을 실행해 달라고 요청하세요. 새 셸은 별칭을 상속받지 않습니다.
+
+| 스킬                                        | 시도해 볼 요청                                                                    |
+| ------------------------------------------- | --------------------------------------------------------------------------------- |
+| [install-app](/docs/mod-cli-install/)       | Excalidraw 사본을 설정하고 macOS 실행기를 만들어 주세요.                          |
+| [find-mods](/docs/mod-cli-stack/)           | 스프레드시트 셀을 테이블로 바꾸는 mod를 찾아 주세요. 변경되는 파일을 보여 주세요. |
+| [apply-mod](/docs/mod-cli-stack/#conflicts) | Paste table을 적용하고 이전 mod를 유지하면서 차이점을 보여 주세요.                |
+| [publish-mod](/docs/mod-cli-publish/)       | 변경 사항을 패키징하고 대상을 미리 보세요. 푸시하기 전에 멈춰 주세요.             |
+
+[CLI 참조](/docs/mod-cli-reference/)에는 스크립트용 명령, 플래그, 종료 코드가 나열되어 있습니다.

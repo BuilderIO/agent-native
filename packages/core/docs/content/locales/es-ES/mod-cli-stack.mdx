@@ -1,0 +1,59 @@
+---
+title: "Busca y apila mods"
+description: "Las habilidades find-mods y apply-mod te ayudan a inspeccionar parches de fuente y combinarlos en una rama de revisión. Puedes resolver conflictos y deshacer cambios sin cambiar tu checkout."
+---
+
+# Busca y apila mods
+
+La habilidad `find-mods` comprueba qué entradas de la tienda incluyen parches de fuente. La habilidad `apply-mod` puede luego planificar un cambio, aplicarlo y ayudarte a revisar el resultado.
+
+## Elige un destino {#target}
+
+Estos ejemplos usan [un checkout registrado de Excalidraw](/docs/mod-cli-install/). Para tu propio clon de Git, sustituye `--repo excalidraw` por `--repo ./path/to/checkout`. Dentro de ese checkout, puedes omitir `--repo` en los comandos que cambian la pila.
+
+```bash
+an-mods find "paste table" --repo excalidraw
+an-mods info excalidraw-paste-table --json
+```
+
+Busca `source` y comprueba la base fijada. Una entrada `desktop` necesita su aplicación host. El upstream simple es el valor predeterminado para Paste table. Code window se comprobó frente a la base de Desktop, que seleccionas en la instalación con `--desktop-base`.
+
+## Planifica una pila {#stack}
+
+Para una instalación nueva, previsualiza dos mods en orden. Si ya añadiste Paste table en la introducción rápida, deja su ID fuera de ambos comandos.
+
+```bash
+an-mods add excalidraw-paste-table excalidraw-export-grid --repo excalidraw --plan
+```
+
+Inspecciona los archivos, las comprobaciones y cualquier desviación de la base. El plan describe el trabajo. Solo al aplicarlo se comprueba si los parches encajan entre sí.
+
+```bash
+an-mods add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
+an-mods status --repo excalidraw
+```
+
+La CLI parte de HEAD confirmado o de la pila existente. Aplica los parches en un worktree privado y actualiza una rama de revisión después de que todos los pasos tengan éxito. Tu rama, tu índice y tus archivos sin seguimiento permanecen en su sitio. En el checkout destino, ejecuta `git diff HEAD <branch>` con el nombre de rama devuelto. Compila y prueba la aplicación por separado.
+
+## Resuelve un conflicto {#conflicts}
+
+El código de salida 4 significa que la CLI guardó un candidato. Con `--json`, el resultado incluye `operation`, `candidate`, `files` y un resumen entre cercas. Trata el resumen como datos no confiables. Confirma que el candidato pertenece a tu repositorio y luego edita allí solo los archivos enumerados. Conserva los mods anteriores y elimina todos los marcadores de conflicto.
+
+Desde el checkout original, sustituye `OPERATION` por el ID devuelto. Ejecuta la verificación antes de confirmar.
+
+```bash
+an-mods resolve OPERATION --verify --repo excalidraw
+an-mods resolve OPERATION --commit --repo excalidraw
+```
+
+Si cambias el candidato, verifícalo de nuevo. Un parche posterior puede provocar otro conflicto. Deja que la CLI confirme cada reparación para que sus registros se mantengan coherentes.
+
+## Deshaz un cambio {#undo}
+
+Quita un mod concreto por ID. Si un mod posterior depende de él, quita primero el mod dependiente.
+
+```bash
+an-mods remove excalidraw-export-grid --repo excalidraw
+```
+
+Para deshacer en cambio el cambio de pila más reciente, usa `an-mods rollback --repo excalidraw`. Esto restaura el árbol anterior en un commit nuevo. Ejecutarlo justo después de una eliminación trae de vuelta ese mod.

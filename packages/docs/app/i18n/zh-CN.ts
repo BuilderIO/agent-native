@@ -88,6 +88,14 @@ const zhCN = {
       "按 ⌘S，选择文件夹并确认保存。若取消，请再按 ⌘S。关闭文件，通过 File → Open 查看刚才的图形。",
   },
   store: {
+    cliTitle: "打造自己的 Excalidraw",
+    cliBody:
+      "克隆开源应用，在 Git 分支上叠加多个模组，还能发布自己制作的模组。在 macOS 上，将 Excalidraw Custom.app 拖到程序坞即可。",
+    cliSetup: "设置 CLI 和智能体技能",
+    cliTerminal: "终端",
+    cliSkills: "智能体技能",
+    cliPrompt:
+      "帮我设置一个独立的 Excalidraw 副本，添加 Paste table 模组，让我可以将电子表格中的单元格粘贴到画布上，然后打开应用。",
     modsDescription:
       "按应用或任务查找模组，了解具体变化并在 Agent-Native 中打开。",
     univerLimit: "此版本的 Univer 无法导入或导出 Excel 文件。",
@@ -3016,6 +3024,12 @@ const zhCN = {
     },
   },
   nav: {
+    modCli: "模组 CLI",
+    modStart: "快速入门",
+    modInstall: "克隆并启动应用",
+    modStack: "查找并叠加模组",
+    modPublish: "创建并发布模组",
+    modReference: "CLI 参考",
     overview: "概览",
     coreArchitecture: "核心架构",
     dataAuthGovernance: "数据、认证与治理",

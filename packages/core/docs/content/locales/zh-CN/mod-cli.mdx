@@ -1,0 +1,67 @@
+---
+title: "Mod CLI 与 Agent Skills"
+description: "Mod CLI 让你在本地拥有一份开源应用的副本。在终端或使用编码智能体时，可以在 Git 分支上添加功能。"
+---
+
+# Mod CLI 与 Agent Skills
+
+Mod CLI 让你拥有一份开源应用的个人副本。在本快速入门中，你将把 [Paste table](/apps/mods/excalidraw-paste-table/) 添加到 Excalidraw，以便把电子表格单元格粘贴到画布上。更改位于单独的 Git 分支上。
+
+## 设置 CLI {#setup}
+
+你需要 Node.js 24 或更高版本、已配置姓名和邮箱的 Git 以及 pnpm。Excalidraw 还使用 Yarn Classic。没有 Agent-Native 账户或桌面应用也能工作。
+
+该 CLI 可从[源码](https://github.com/BuilderIO/agent-native/tree/2a34b7e300a0773252f2218cef986337a30c45a4/packages/mods)获取。在 Bash 或 Zsh 中，先构建一次，并为当前终端会话设置快捷方式。
+
+```bash
+git clone https://github.com/BuilderIO/agent-native.git
+cd agent-native
+git fetch origin 2a34b7e300a0773252f2218cef986337a30c45a4
+git switch --detach FETCH_HEAD
+pnpm install --frozen-lockfile
+pnpm --filter @agent-native/mods build
+alias an-mods="node '$PWD/packages/mods/dist/cli.js'"
+```
+
+发布到 npm 后，`npx @agent-native/mods`、`npx an-mods` 和 `npx an-mod` 将运行同一个 CLI。在此之前请使用上面的快捷方式。
+
+## 试用 Paste table {#paste-table}
+
+在 macOS 上，`--dock` 会创建一个可拖入程序坞的启动器。在其他平台上请省略该标志。运行脚本前请先查看 [Excalidraw 源码](https://github.com/excalidraw/excalidraw)。
+
+```bash
+an-mods install excalidraw --dock
+an-mods find "paste table" --repo excalidraw
+an-mods add excalidraw-paste-table --repo excalidraw --plan
+```
+
+在计划中检查目标、文件和基线。符合预期后，应用补丁并启动结果。
+
+```bash
+an-mods add excalidraw-paste-table --repo excalidraw
+an-mods open excalidraw
+```
+
+复制两行单元格，把它们粘贴到画布上并选择**表格**。编辑一个单元格以确认表格可用。要撤销上一次更改，请运行 `an-mods rollback --repo excalidraw`。
+
+## 设置 Agent Skills {#skills}
+
+这四个技能教会编码智能体同一套工作流。在 Agent-Native 仓库根目录下，把需要的技能安装到你的项目中。
+
+```bash
+npx skills add ./packages/mods --skill install-app
+npx skills add ./packages/mods --skill find-mods
+npx skills add ./packages/mods --skill apply-mod
+npx skills add ./packages/mods --skill publish-mod
+```
+
+Agent-Native 安装器也可以使用。例如运行 `npx @agent-native/skills add ./packages/mods --copy --skill apply-mod --project`。如果你从源码构建，请把 `packages/mods/dist/cli.js` 的绝对路径告诉智能体，并让它用 Node 运行该文件来代替 `npx an-mods`。新的 shell 不会继承别名。
+
+| 技能                                        | 可以尝试的说法                                                 |
+| ------------------------------------------- | -------------------------------------------------------------- |
+| [install-app](/docs/mod-cli-install/)       | 为我设置一份 Excalidraw 副本并创建一个 macOS 启动器。          |
+| [find-mods](/docs/mod-cli-stack/)           | 找一个能把电子表格单元格变成表格的 mod。告诉我它改动哪些文件。 |
+| [apply-mod](/docs/mod-cli-stack/#conflicts) | 应用 Paste table，保留我之前的 mod 并给我看差异。              |
+| [publish-mod](/docs/mod-cli-publish/)       | 把我的更改打包并预览目标位置。在推送前停住。                   |
+
+[CLI 参考](/docs/mod-cli-reference/)列出了供脚本使用的命令、标志和退出代码。
