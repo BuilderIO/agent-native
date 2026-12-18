@@ -4,6 +4,7 @@ import { fail, type ActionRunContext } from "@agent-native/core/action";
 import { isLaunchDarklyFlagEnabled } from "@agent-native/core/launchdarkly";
 import {
   FusionToolSocketError,
+  getAppConfig,
   openFusionToolSocket,
   type FusionToolSocket,
 } from "@agent-native/core/server";
@@ -31,12 +32,19 @@ export const CONTAINER_TOOL_NAMES = [
   "container-commit",
 ] as const;
 
+// The flag targets this host so only the design-api Cloud Run deploy, not Netlify or local, can turn the tools on.
+function deployHost(): string | null {
+  const url = getAppConfig().app.url;
+  return url && URL.canParse(url) ? new URL(url).host : null;
+}
+
 export function isContainerToolsEnabled(): Promise<boolean> {
   return isLaunchDarklyFlagEnabled(
     CONTAINER_TOOLS_FLAG_KEY,
     {
       userEmail: getRequestUserEmail() ?? null,
       orgId: getRequestOrgId() ?? null,
+      deployHost: deployHost(),
     },
     false,
   );
