@@ -2,7 +2,10 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
+import { format } from "oxfmt";
+
 import { apps } from "../../docs/app/components/store-site/store-content";
+import { hasPublicModPage } from "../../docs/app/components/store-site/store-mod-details";
 import { mods } from "../../docs/app/components/store-site/store-mods-data";
 import {
   modName,
@@ -29,10 +32,10 @@ const comparisons: Record<
   string,
   { stock: string; payload: string; recipe: string }
 > = {
-  "2a696b17c934e47bf6422aa2d670e0a5ba6cc07b1ff25f6f983545aff6522823": {
+  "3f4c1876c7ebe6f63b0a53672246f381f2d4c816f47dbef983870aed6e998889": {
     recipe: "desktop",
     stock: "0ba393614836934528b473a2da57bf610c54d2ab",
-    payload: "d254aaccb31f05828bd6d0a3796a001d262528e6",
+    payload: "e62aa7f6ff172d6bee4dec3a684046ac4fa84f49",
   },
   "3f4c8e719b70d42407d9166ccffeaebd22114e6d43221c9edda4a8932624e04f": {
     recipe: "upstream",
@@ -70,7 +73,7 @@ for (const path of Object.keys(JSON.parse(read("source-lock.json")))) {
 const index = {
   schemaVersion: 1,
   desktop: commit,
-  apps: apps.flatMap(({ id, name, source }) => {
+  apps: apps.flatMap(({ id, name, source, aliases }) => {
     const repo = /^https:\/\/github.com\/([\w.-]+\/[\w.-]+)/.exec(source)?.[1];
     if (!repo) return [];
     const base = targets.get(id);
@@ -80,22 +83,29 @@ const index = {
           .sort()
           .map((file) => ({ file, digest: hash(read(id + "/" + file)) }))
       : undefined;
-    return [{ id, name, repo, base, recipe }];
+    return [{ id, name, aliases, repo, base, recipe }];
   }),
-  mods: mods.map(({ id, app }) => ({
-    id,
-    app,
-    title: modName(id),
-    summary: modSummary(id),
-    url: "https://www.agent-native.com/apps/mods/" + id + "/",
-    status: packages.has(id) ? "source" : "desktop",
-    source: packages.get(id),
-  })),
+  mods: mods.map((mod) => {
+    const { id, app } = mod;
+    return {
+      id,
+      app,
+      title: modName(id),
+      summary: modSummary(id),
+      url:
+        "https://www.agent-native.com/apps/" +
+        (hasPublicModPage(mod) ? "mods/" + id + "/" : "?tab=mods&mod=" + id),
+      status: packages.has(id) ? "source" : "desktop",
+      source: packages.get(id),
+    };
+  }),
 };
 for (const id of targets.keys())
   if (!index.apps.some((a) => a.id === id)) throw Error("Missing target " + id);
-const json = JSON.stringify(index, null, 2) + "\n";
-writeFileSync("../docs/public/mods/index.json", json);
+const output = "../docs/public/mods/index.json";
+const { code, errors } = await format(output, JSON.stringify(index, null, 2));
+if (errors.length) throw Error(errors.map((e) => e.message).join("\n"));
+writeFileSync(output, code);
 console.log(
   index.mods.length,
   "listings,",

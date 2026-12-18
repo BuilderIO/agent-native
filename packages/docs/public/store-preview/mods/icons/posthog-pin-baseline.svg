@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Pin baseline">
+  <rect width="64" height="64" rx="14" fill="#191928"/>
+  <path fill="#f9bd2b" d="M19 11h26v6h-4v12l7 7v3H16v-3l7-7V17h-4z"/>
+  <path fill="#fff" d="M30 39h4v11l-2 5-2-5z"/>
+  <path stroke="#f65c32" stroke-width="4" stroke-linecap="round" d="M10 49h13m18 0h13"/>
+</svg>

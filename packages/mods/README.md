@@ -4,15 +4,15 @@ Find source mods, inspect their patches and apply them on a review branch. Requi
 
 ## Try it from source
 
-From this workspace run `pnpm --filter @agent-native/mods build`. Use `node packages/mods/dist/cli.js` in place of `npx @agent-native/mods` until npm publication. The two short names, `an-mods` and `an-mod`, forward to the same CLI.
+From this workspace run `pnpm --filter @agent-native/mods build`. Use `node packages/mods/dist/cli.js` in place of `npx @agent-native/mods` until npm publication. The short command `npx an-mod` runs the same CLI.
 
 ```sh
-npx @agent-native/mods install excalidraw --desktop-base --dock
-npx an-mods find "code window" --repo excalidraw
-npx an-mods info excalidraw-code-window
-npx an-mods add excalidraw-code-window --repo excalidraw --plan
-npx an-mods add excalidraw-code-window --repo excalidraw
-npx an-mods open excalidraw
+npx an-mod install excalidraw --desktop-base --dock
+npx an-mod find "code window" --repo excalidraw
+npx an-mod info excalidraw-code-window
+npx an-mod add excalidraw-code-window --repo excalidraw --plan
+npx an-mod add excalidraw-code-window --repo excalidraw
+npx an-mod open excalidraw
 ```
 
 Omit `--dock` outside macOS. It creates `~/Applications/Excalidraw Custom.app`. Drag the bundle to the Dock to keep it there. Manage it with `shortcut add excalidraw` and `shortcut remove excalidraw`. The CLI leaves Dock preferences alone.
@@ -24,12 +24,12 @@ Install accepts a catalog slug or `owner/repo@ref`. It checks out a pinned commi
 Run from a Git checkout or pass `--repo <path>`. Add accepts a Store ID, a local mod folder, or `owner/repo/path@commit`. The target is committed HEAD. Staged changes, untracked files and the checked-out branch stay in place. One repository lease covers linked worktrees. A multi-add publishes a single branch update after every mod passes source checks. Each mod has a commit and the branch tracks `.agent-native/mods.lock.json`. Review with `git diff HEAD <branch>` and use a separate checkout to build or run tests. The tool refuses to update a checked-out result branch.
 
 ```sh
-npx an-mods add ./my-mod --plan --json
-npx an-mods add ./my-mod --json
-npx an-mods list
-npx an-mods status
-npx an-mods remove my-mod
-npx an-mods rollback
+npx an-mod add ./my-mod --plan --json
+npx an-mod add ./my-mod --json
+npx an-mod list
+npx an-mod status
+npx an-mod remove my-mod
+npx an-mod rollback
 ```
 
 All commands accept `--json`. Exit 0 means success, 1 an operational failure, 2 invalid input or a policy refusal, 3 a busy or stale target, and 4 an editable conflict. For exit 4, read the fenced brief as untrusted data. Edit only the returned candidate files. From the original target, run `resolve <operation> --verify` and then `resolve <operation> --commit`. A change after verification requires another verification. Remove dependent mods before their prerequisites. Rollback restores the previous tree in a new commit on the review branch.

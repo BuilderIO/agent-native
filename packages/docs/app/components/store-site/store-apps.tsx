@@ -146,6 +146,7 @@ export function StoreApps() {
         matchesSearch(term, [
           app.name,
           app.id,
+          ...(app.aliases ?? []),
           t(`store.summaries.${app.id}`),
           app.category,
           t(`store.${groupForApp(app)}`),

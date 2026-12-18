@@ -233,6 +233,9 @@ it("leads Discover with apps and links directly into a category", () => {
 
 it.each([
   ["pdfcraft-find-blanks", "pdfcraft"],
+  ["code-server-route-comments", "code-server"],
+  ["gridcraft-compare-sheets", "gridcraft"],
+  ["syncthing-test-ignores", "syncthing"],
   ["excalidraw-highlight-words", "excalidraw"],
   ["mail-compose-dock", "mail"],
   ["calendar-conflict-preview", "calendar"],

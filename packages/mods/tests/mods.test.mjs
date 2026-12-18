@@ -185,9 +185,9 @@ test("the public catalog distinguishes aliases, source mods and Desktop listings
   const data = catalogData(
     JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
   );
-  assert.equal(data.mods.length, 121);
+  assert.equal(data.mods.length, 147);
   const source = data.mods.filter((m) => m.source);
-  assert.equal(source.length, 53);
+  assert.equal(source.length, 64);
   assert.equal(source.filter((m) => m.id !== m.source.id).length, 7);
   assert.equal(
     listing(data, "excalidraw-code"),
@@ -197,6 +197,29 @@ test("the public catalog distinguishes aliases, source mods and Desktop listings
   assert.throws(() =>
     catalogData({ ...data, mods: [...data.mods, data.mods[0]] }),
   );
+});
+test("the singular alias and VS Code search lead to the published listing", (t) => {
+  const { call } = setup(t);
+  assert.match(call(["--help"]).help, /^npx an-mod /);
+  const file = resolve("../docs/public/mods/index.json");
+  for (const alias of ["vscode", "VS Code", "Code OSS", "Visual Studio Code"]) {
+    const result = call([
+      "find",
+      "Route comments",
+      "--repo",
+      alias,
+      "--catalog",
+      file,
+    ]);
+    assert.deepEqual(
+      result.mods.map((m) => m.id),
+      ["code-server-route-comments"],
+    );
+    assert.equal(
+      result.mods[0].url,
+      "https://www.agent-native.com/apps/?tab=mods&mod=code-server-route-comments",
+    );
+  }
 });
 test("schedules pin the worker and never invoke npx", () => {
   const task = job("/bin/node", "/a b/worker.js", true);
