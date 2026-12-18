@@ -316,6 +316,7 @@ describe("authenticated recording route loading", () => {
     // Window widened when the screenshot fallback was added to this branch.
     const effect = shareRoute.slice(effectStart, effectStart + 900);
     expect(effect).toContain('if (panelParam === "comments") {');
+    // oracle-change: source-text checks for the fallback panel are replaced by behavior tests of panelWhenCommentsOff and rendered Desktop panel availability.
     expect(effect).toContain("selectCommentsPanel();");
   });
 
