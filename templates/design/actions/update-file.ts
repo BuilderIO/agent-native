@@ -460,6 +460,7 @@ export default defineAction({
           previousContent: string | null,
           nextContent: string,
           persistedFileType: string | null,
+          storedContent: string | null,
         ) => {
           const lockedFileType = fileType ?? persistedFileType ?? file.fileType;
           const changesType =
@@ -494,11 +495,13 @@ export default defineAction({
             .update(schema.designs)
             .set({ updatedAt: now, ...(data === undefined ? {} : { data }) })
             .where(eq(schema.designs.id, file.designId));
-          if (previousContent !== null) {
+          // Diffed against the stored row: with collab on, the live text
+          // already holds a user's edit before the save arrives.
+          if (previousContent !== null && storedContent !== null) {
             await recordFrameElementEdits(tx, {
               designId: file.designId,
               frameId: id,
-              before: previousContent,
+              before: storedContent,
               after: nextContent,
             });
           }
@@ -869,6 +872,7 @@ export default defineAction({
                   null,
                   confirmed.content,
                   persistedFile.fileType,
+                  null,
                 );
                 return;
               }
@@ -897,6 +901,7 @@ export default defineAction({
             skippedStaleOperation || skippedStaleMirror ? null : liveContent,
             content !== undefined && !skipContentWrite ? content : liveContent,
             persistedFile.fileType,
+            persistedFile.content,
           );
           persistedUpdatedAt = now;
           return;

@@ -1,3 +1,4 @@
+import type { DbExec } from "@agent-native/core/db";
 import { getRequestRunContext } from "@agent-native/core/server/request-context";
 import { nanoid } from "nanoid";
 
@@ -13,28 +14,49 @@ export function currentEditor(): string {
   return runId ? `agent:${runId}` : "user";
 }
 
-export async function recordFrameElementEdits(
-  tx: Tx,
-  input: {
-    designId: string;
-    frameId: string;
-    before: string;
-    after: string;
-  },
-): Promise<void> {
-  if (input.before === input.after) return;
-  const targets = changedFrameTargets(input.before, input.after);
-  if (targets.length === 0) return;
+function frameElementEditRows(input: {
+  designId: string;
+  frameId: string;
+  before: string;
+  after: string;
+}) {
   const editedAt = new Date().toISOString();
   const editedBy = currentEditor();
-  await tx.insert(schema.designFrameElementEdits).values(
-    targets.map((target) => ({
-      id: nanoid(),
-      designId: input.designId,
-      frameId: input.frameId,
-      target,
-      editedBy,
-      editedAt,
-    })),
-  );
+  return changedFrameTargets(input.before, input.after).map((target) => ({
+    id: nanoid(),
+    designId: input.designId,
+    frameId: input.frameId,
+    target,
+    editedBy,
+    editedAt,
+  }));
+}
+
+export async function recordFrameElementEdits(
+  tx: Tx,
+  input: Parameters<typeof frameElementEditRows>[0],
+): Promise<void> {
+  const rows = frameElementEditRows(input);
+  if (rows.length === 0) return;
+  await tx.insert(schema.designFrameElementEdits).values(rows);
+}
+
+/** For callers inside a raw `DbExec` transaction, which has no query builder. */
+export async function recordFrameElementEditsRaw(
+  tx: DbExec,
+  input: Parameters<typeof frameElementEditRows>[0],
+): Promise<void> {
+  for (const row of frameElementEditRows(input)) {
+    await tx.execute({
+      sql: "INSERT INTO design_frame_element_edits (id, design_id, frame_id, target, edited_by, edited_at) VALUES (?, ?, ?, ?, ?, ?)",
+      args: [
+        row.id,
+        row.designId,
+        row.frameId,
+        row.target,
+        row.editedBy,
+        row.editedAt,
+      ],
+    });
+  }
 }

@@ -53,6 +53,7 @@ import {
   withSourceFileWriteLock,
 } from "../source-workspace.js";
 import { withServerOwnedTweakSelectionsRevisionJson } from "./design-data-mutation.js";
+import { recordFrameElementEdits } from "./frame-element-edits.js";
 import {
   firstRow,
   visualEditCapabilityDesignScope,
@@ -2035,6 +2036,12 @@ export async function restoreDesignVersion(args: {
                   "A design file changed while history was being restored. Refresh and try again.",
                 );
               }
+              await recordFrameElementEdits(tx, {
+                designId: args.designId,
+                frameId: id,
+                before: existing.content,
+                after: restored.content,
+              });
               if (affected === undefined) {
                 const confirmed = firstRow(
                   await tx
@@ -2072,6 +2079,12 @@ export async function restoreDesignVersion(args: {
                 contentOperationResultHash: null,
                 createdAt: targetFile.createdAt ?? updatedAt,
                 updatedAt,
+              });
+              await recordFrameElementEdits(tx, {
+                designId: args.designId,
+                frameId: restored.id,
+                before: "",
+                after: restored.content,
               });
             }
           }

@@ -54,8 +54,14 @@ function styleDeclarations(html: string): Map<string, string> {
   return out;
 }
 
+function stripNodeIds(html: string): string {
+  return html.replace(/\s+data-agent-native-node-id="[^"]*"/g, "");
+}
+
 /** Node ids, and `selector|property` for style rules, that differ between two saves of one frame. */
 export function changedFrameTargets(before: string, after: string): string[] {
+  // The editor stamps node ids on first open; that is not an edit by anyone.
+  if (stripNodeIds(before) === stripNodeIds(after)) return [];
   const targets: string[] = [];
   const pairs: Array<[Map<string, string>, Map<string, string>]> = [
     [elementSignatures(before), elementSignatures(after)],

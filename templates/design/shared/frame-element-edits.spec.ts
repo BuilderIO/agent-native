@@ -13,4 +13,13 @@ describe("changedFrameTargets", () => {
       "a",
     ]);
   });
+
+  it("ignores a save that only stamps node ids", () => {
+    expect(
+      changedFrameTargets(
+        "<p>Hi</p><p>Yo</p>",
+        '<p data-agent-native-node-id="a">Hi</p><p data-agent-native-node-id="b">Yo</p>',
+      ),
+    ).toEqual([]);
+  });
 });
