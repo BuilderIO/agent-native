@@ -9,10 +9,11 @@ description: "an-mod-search와 an-mod-add 스킬은 소스 패치를 확인하�
 
 ## 대상 고르기 {#target}
 
-이 예시들은 [등록된 Excalidraw 체크아웃](/docs/mod-cli-install/)을 사용합니다. 본인 Git 복제본에서는 `--repo excalidraw`를 `--repo ./path/to/checkout`으로 교체하세요. 해당 체크아웃 안에서는 스택을 바꾸는 명령에서 `--repo`를 생략할 수 있습니다.
+[Excalidraw 체크아웃](/docs/mod-cli-install/)에서 다음 명령을 실행하세요. 예시에서는 기본 폴더를 사용합니다. 다른 복제본을 사용하거나 설치본이 여러 개라면 각 단계에서 `--repo <path>`로 같은 체크아웃을 지정하세요.
 
 ```bash
-npx an-mod find "paste table" --repo excalidraw
+cd ~/.agent-native/apps/excalidraw
+npx an-mod find "paste table"
 npx an-mod info excalidraw-paste-table --json
 ```
 
@@ -23,14 +24,14 @@ npx an-mod info excalidraw-paste-table --json
 새 설치의 경우 mod 두 개를 순서대로 미리 보세요. 빠른 시작 가이드에서 이미 Paste table을 추가했다면 두 명령 모두에서 해당 ID를 빼세요.
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw --plan
+npx an-mod add excalidraw-paste-table excalidraw-export-grid --plan
 ```
 
 파일, 검사, 베이스 이탈을 확인하세요. 계획은 작업을 설명합니다. 실제로 적용해야 패치가 함께 맞는지 테스트할 수 있습니다.
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
-npx an-mod status --repo excalidraw
+npx an-mod add excalidraw-paste-table excalidraw-export-grid
+npx an-mod status
 ```
 
 CLI는 커밋된 HEAD나 기존 스택에서 시작합니다. 비공개 워크트리에서 패치를 적용하고 모든 단계가 통과한 뒤 하나의 검토 브랜치를 업데이트합니다. 브랜치, 인덱스, 추적되지 않은 파일은 그대로 남습니다. 대상 체크아웃에서 반환된 브랜치 이름으로 `git diff HEAD <branch>`를 실행하세요. 앱 빌드와 테스트는 별도로 합니다.
@@ -42,7 +43,7 @@ mod에 스토어 항목은 필요하지 않습니다. 스토어 ID를 넘기듯 
 ```bash
 npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
 npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
-npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --repo excalidraw
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label
 ```
 
 다음 형식을 사용할 수 있습니다.
@@ -63,8 +64,8 @@ CLI는 브랜치나 태그를 커밋으로 확정하고 잠금 파일 기록에 
 원본 체크아웃에서 `OPERATION`을 반환된 ID로 교체하세요. 커밋하기 전에 검증을 실행하세요.
 
 ```bash
-npx an-mod resolve OPERATION --verify --repo excalidraw
-npx an-mod resolve OPERATION --commit --repo excalidraw
+npx an-mod resolve OPERATION --verify
+npx an-mod resolve OPERATION --commit
 ```
 
 후보를 바꾸면 다시 검증하세요. 이후 패치가 또 다른 충돌을 일으킬 수 있습니다. 기록이 일관되도록 각 복구는 CLI가 커밋하게 하세요.
@@ -74,7 +75,7 @@ npx an-mod resolve OPERATION --commit --repo excalidraw
 ID로 특정 mod를 제거하세요. 이후 mod가 그것에 종속되어 있으면 종속된 mod를 먼저 제거하세요.
 
 ```bash
-npx an-mod remove excalidraw-export-grid --repo excalidraw
+npx an-mod remove excalidraw-export-grid
 ```
 
-대신 가장 최근 스택 변경을 되돌리려면 `npx an-mod rollback --repo excalidraw`를 사용하세요. 이전 트리가 새 커밋으로 복원됩니다. 제거 직후 실행하면 해당 mod가 돌아옵니다.
+대신 가장 최근 스택 변경을 되돌리려면 `npx an-mod rollback`를 사용하세요. 이전 트리가 새 커밋으로 복원됩니다. 제거 직후 실행하면 해당 mod가 돌아옵니다.

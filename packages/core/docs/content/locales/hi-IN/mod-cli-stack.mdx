@@ -9,10 +9,11 @@ description: "an-mod-search और an-mod-add स्किल आपको स�
 
 ## लक्ष्य चुनें {#target}
 
-ये उदाहरण [पंजीकृत Excalidraw चेकआउट](/docs/mod-cli-install/) का उपयोग करते हैं। अपने Git क्लोन के लिए `--repo excalidraw` को `--repo ./path/to/checkout` से बदलें। उस चेकआउट के अंदर आप स्टैक बदलने वाले कमांड पर `--repo` छोड़ सकते हैं।
+ये कमांड [अपने Excalidraw चेकआउट](/docs/mod-cli-install/) में चलाएँ। उदाहरण में डिफ़ॉल्ट फ़ोल्डर का इस्तेमाल किया गया है। अगर आप किसी दूसरे क्लोन का इस्तेमाल करते हैं या आपके पास कई इंस्टॉलेशन हैं, तो हर चरण में `--repo <path>` से वही चेकआउट चुनें।
 
 ```bash
-npx an-mod find "paste table" --repo excalidraw
+cd ~/.agent-native/apps/excalidraw
+npx an-mod find "paste table"
 npx an-mod info excalidraw-paste-table --json
 ```
 
@@ -23,14 +24,14 @@ npx an-mod info excalidraw-paste-table --json
 नई इंस्टॉलेशन के लिए क्रम में दो मॉड का पूर्वावलोकन करें। यदि आपने त्वरित शुरुआत में Paste table पहले ही जोड़ा है तो दोनों कमांड से उसकी ID छोड़ दें।
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw --plan
+npx an-mod add excalidraw-paste-table excalidraw-export-grid --plan
 ```
 
 फ़ाइलों, जाँचों और किसी आधार बहाव का निरीक्षण करें। प्लान कार्य का वर्णन करता है। केवल उसे लगाने से ही आज़माया जाता है कि पैच एक साथ बैठते हैं या नहीं।
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
-npx an-mod status --repo excalidraw
+npx an-mod add excalidraw-paste-table excalidraw-export-grid
+npx an-mod status
 ```
 
 CLI कमिट किए HEAD या मौजूदा स्टैक से शुरू होता है। यह निजी वर्कट्री में पैच लगाता है और सभी चरण पास होने के बाद एक समीक्षा ब्रांच अपडेट करता है। आपका ब्रांच, सूचकांक और अनट्रैक फ़ाइलें अपनी जगह पर रहती हैं। लक्ष्य चेकआउट में लौटाए ब्रांच नाम के साथ `git diff HEAD <branch>` चलाएँ। ऐप को अलग से बनाएँ और आज़माएँ।
@@ -42,7 +43,7 @@ mod के लिए Store लिस्टिंग ज़रूरी नही
 ```bash
 npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
 npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
-npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --repo excalidraw
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label
 ```
 
 ये रूप स्वीकार किए जाते हैं:
@@ -63,8 +64,8 @@ CLI ब्रांच या टैग को कमिट में बदल�
 मूल चेकआउट से `OPERATION` को लौटाई ID से बदलें। कमिट करने से पहले सत्यापन चलाएँ।
 
 ```bash
-npx an-mod resolve OPERATION --verify --repo excalidraw
-npx an-mod resolve OPERATION --commit --repo excalidraw
+npx an-mod resolve OPERATION --verify
+npx an-mod resolve OPERATION --commit
 ```
 
 यदि आप उम्मीदवार बदलते हैं तो उसे फिर से सत्यापित करें। बाद का पैच एक और टकराव उठा सकता है। CLI से प्रत्येक मरम्मत कमिट करवाएँ ताकि उसके रिकॉर्ड संगत बने रहें।
@@ -74,7 +75,7 @@ npx an-mod resolve OPERATION --commit --repo excalidraw
 ID से किसी विशिष्ट मॉड को हटाएँ। यदि बाद का मॉड उस पर निर्भर है तो पहले निर्भर मॉड हटाएँ।
 
 ```bash
-npx an-mod remove excalidraw-export-grid --repo excalidraw
+npx an-mod remove excalidraw-export-grid
 ```
 
-इसके बजाय नवीनतम स्टैक परिवर्तन को वापस करने के लिए `npx an-mod rollback --repo excalidraw` का उपयोग करें। यह नए कमिट में पिछला ट्री पुनर्स्थापित करता है। हटाने के तुरंत बाद इसे चलाने से वह मॉड वापस आ जाता है।
+इसके बजाय नवीनतम स्टैक परिवर्तन को वापस करने के लिए `npx an-mod rollback` का उपयोग करें। यह नए कमिट में पिछला ट्री पुनर्स्थापित करता है। हटाने के तुरंत बाद इसे चलाने से वह मॉड वापस आ जाता है।

@@ -9,10 +9,11 @@ description: "an-mod-search スキルと an-mod-add スキルは、ソース パ
 
 ## ターゲットを選ぶ {#target}
 
-これらの例では[登録済み Excalidraw チェックアウト](/docs/mod-cli-install/)を使用します。自身の Git クローンについては、`--repo excalidraw` を `--repo ./path/to/checkout` に置き換えてください。そのチェックアウト内では、スタックを変更するコマンドで `--repo` を省略できます。
+[Excalidraw のチェックアウト](/docs/mod-cli-install/)で以下のコマンドを実行します。例では既定のフォルダーを使います。別のクローンを使う場合やインストール先が複数ある場合は、各手順で `--repo <path>` を使って同じチェックアウトを指定してください。
 
 ```bash
-npx an-mod find "paste table" --repo excalidraw
+cd ~/.agent-native/apps/excalidraw
+npx an-mod find "paste table"
 npx an-mod info excalidraw-paste-table --json
 ```
 
@@ -23,14 +24,14 @@ npx an-mod info excalidraw-paste-table --json
 新規インストールの場合は、2 つの mod を順にプレビューします。クイックスタートで既に Paste table を追加している場合は、両コマンドからその ID を除いてください。
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw --plan
+npx an-mod add excalidraw-paste-table excalidraw-export-grid --plan
 ```
 
 ファイル、チェック、ベースのドリフトを確認してください。プランは作業内容を表します。実際に適用して初めて、パッチが一緒に動作するかテストできます。
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
-npx an-mod status --repo excalidraw
+npx an-mod add excalidraw-paste-table excalidraw-export-grid
+npx an-mod status
 ```
 
 CLI はコミット済み HEAD または既存スタックから開始します。秘密のワークツリーでパッチを適用し、すべての手順が通った後に 1 つのレビュー ブランチを更新します。ブランチ、インデックス、未追跡ファイルはそのまま残ります。ターゲット チェックアウトで、返されたブランチ名を使って `git diff HEAD <branch>` を実行してください。アプリのビルドとテストは別に行います。
@@ -42,7 +43,7 @@ mod に Store のリスティングは必要ありません。Store ID を渡す
 ```bash
 npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
 npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
-npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --repo excalidraw
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label
 ```
 
 次の形式を使えます。
@@ -63,8 +64,8 @@ CLI はブランチやタグをコミットに解決し、ロックファイル�
 元のチェックアウトから、`OPERATION` を返された ID に置き換えてください。コミット前に検証を実行します。
 
 ```bash
-npx an-mod resolve OPERATION --verify --repo excalidraw
-npx an-mod resolve OPERATION --commit --repo excalidraw
+npx an-mod resolve OPERATION --verify
+npx an-mod resolve OPERATION --commit
 ```
 
 候補を変更した場合は、再度検証してください。後続のパッチで別の競合が発生することもあります。記録を一貫させるため、各修復は CLI にコミットさせてください。
@@ -74,7 +75,7 @@ npx an-mod resolve OPERATION --commit --repo excalidraw
 特定の mod を ID で削除します。後続の mod がそれに依存している場合は、依存する mod を先に削除してください。
 
 ```bash
-npx an-mod remove excalidraw-export-grid --repo excalidraw
+npx an-mod remove excalidraw-export-grid
 ```
 
-代わりに直近のスタック変更を取り消すには、`npx an-mod rollback --repo excalidraw` を使用します。これにより以前のツリーが新しいコミットで復元されます。削除直後に実行すると、その mod が戻ります。
+代わりに直近のスタック変更を取り消すには、`npx an-mod rollback` を使用します。これにより以前のツリーが新しいコミットで復元されます。削除直後に実行すると、その mod が戻ります。

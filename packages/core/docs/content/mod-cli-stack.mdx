@@ -9,10 +9,11 @@ The `an-mod-search` skill checks which Store entries include source patches. The
 
 ## Pick a target {#target}
 
-These examples use [a registered Excalidraw checkout](/docs/mod-cli-install/). For your own Git clone, replace `--repo excalidraw` with `--repo ./path/to/checkout`. Inside that checkout, you can omit `--repo` on commands that change the stack.
+Run these commands in [your Excalidraw checkout](/docs/mod-cli-install/). The example uses the default folder. For a different clone or multiple installs, use `--repo <path>` to select the same checkout throughout.
 
 ```bash
-npx an-mod find "paste table" --repo excalidraw
+cd ~/.agent-native/apps/excalidraw
+npx an-mod find "paste table"
 npx an-mod info excalidraw-paste-table --json
 ```
 
@@ -23,14 +24,14 @@ Look for `source` and check the pinned base. A `desktop` listing needs its host 
 For a fresh installation, preview two mods in order. If you already added Paste table in the quickstart, leave its ID out of both commands.
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw --plan
+npx an-mod add excalidraw-paste-table excalidraw-export-grid --plan
 ```
 
 Inspect the files, checks and any base drift. The plan describes the work. Only applying it tests whether the patches fit together.
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
-npx an-mod status --repo excalidraw
+npx an-mod add excalidraw-paste-table excalidraw-export-grid
+npx an-mod status
 ```
 
 The CLI starts from committed HEAD or the existing stack. It applies patches in a private worktree and updates one review branch after all steps pass. Your branch, index and untracked files stay in place. In the target checkout, run `git diff HEAD <branch>` with the returned branch name. Build and test the app separately.
@@ -42,7 +43,7 @@ A mod does not need a Store listing. Pass its GitHub URL to `add`, the same way 
 ```bash
 npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
 npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
-npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --repo excalidraw
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label
 ```
 
 These forms are accepted:
@@ -63,8 +64,8 @@ Exit code 4 means the CLI saved a candidate. With `--json`, the result includes 
 From the original checkout, replace `OPERATION` with the returned ID. Run verification before committing.
 
 ```bash
-npx an-mod resolve OPERATION --verify --repo excalidraw
-npx an-mod resolve OPERATION --commit --repo excalidraw
+npx an-mod resolve OPERATION --verify
+npx an-mod resolve OPERATION --commit
 ```
 
 If you change the candidate, verify it again. A later patch can raise another conflict. Let the CLI commit each repair so its records stay consistent.
@@ -74,7 +75,7 @@ If you change the candidate, verify it again. A later patch can raise another co
 Remove a specific mod by ID. If a later mod depends on it, remove the dependent mod first.
 
 ```bash
-npx an-mod remove excalidraw-export-grid --repo excalidraw
+npx an-mod remove excalidraw-export-grid
 ```
 
-To undo the most recent stack change instead, use `npx an-mod rollback --repo excalidraw`. This restores the previous tree in a new commit. Running it immediately after a removal brings that mod back.
+To undo the most recent stack change instead, use `npx an-mod rollback`. This restores the previous tree in a new commit. Running it immediately after a removal brings that mod back.

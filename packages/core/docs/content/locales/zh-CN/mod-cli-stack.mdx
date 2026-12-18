@@ -9,10 +9,11 @@ description: "an-mod-search 和 an-mod-add 技能帮助你查看源码补丁，�
 
 ## 选择目标 {#target}
 
-这些示例使用[已注册的 Excalidraw 工作副本](/docs/mod-cli-install/)。对于你自己的 Git 克隆，把 `--repo excalidraw` 替换为 `--repo ./path/to/checkout`。在该工作副本内部，改变栈的命令可以省略 `--repo`。
+在 [Excalidraw 工作副本](/docs/mod-cli-install/)中运行以下命令。示例使用默认文件夹。如果使用其他克隆或有多个安装副本，请在每一步用 `--repo <path>` 指定同一个工作副本。
 
 ```bash
-npx an-mod find "paste table" --repo excalidraw
+cd ~/.agent-native/apps/excalidraw
+npx an-mod find "paste table"
 npx an-mod info excalidraw-paste-table --json
 ```
 
@@ -23,14 +24,14 @@ npx an-mod info excalidraw-paste-table --json
 全新安装时，按顺序预览两个 mod。如果你已在快速入门中添加了 Paste table，把它的 ID 从两个命令中都去掉。
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw --plan
+npx an-mod add excalidraw-paste-table excalidraw-export-grid --plan
 ```
 
 检查文件、检查项和任何基线漂移。计划只描述要做的工作。只有真正应用后才能测试补丁是否能配合。
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
-npx an-mod status --repo excalidraw
+npx an-mod add excalidraw-paste-table excalidraw-export-grid
+npx an-mod status
 ```
 
 CLI 从已提交的 HEAD 或现有栈开始。它在私有工作树中应用补丁，并在所有步骤通过后更新一个审查分支。你的分支、索引和未跟踪文件都会保留原样。在目标工作副本中，用返回的分支名运行 `git diff HEAD <branch>`。请单独构建和测试应用。
@@ -42,7 +43,7 @@ mod 不需要商店条目。像传入商店 ID 一样，把它的 GitHub URL 传
 ```bash
 npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
 npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
-npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --repo excalidraw
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label
 ```
 
 支持以下形式：
@@ -63,8 +64,8 @@ CLI 会把分支或标签解析为提交，并在锁文件回执中记录 `owner
 从原始工作副本出发，把 `OPERATION` 替换为返回的 ID。提交前请运行验证。
 
 ```bash
-npx an-mod resolve OPERATION --verify --repo excalidraw
-npx an-mod resolve OPERATION --commit --repo excalidraw
+npx an-mod resolve OPERATION --verify
+npx an-mod resolve OPERATION --commit
 ```
 
 如果你改了候选，请再次验证。后续补丁可能再引起一次冲突。让 CLI 提交每次修复，这样它的记录才能保持一致。
@@ -74,7 +75,7 @@ npx an-mod resolve OPERATION --commit --repo excalidraw
 按 ID 移除某个具体 mod。如果后面的 mod 依赖它，请先移除依赖它的那个 mod。
 
 ```bash
-npx an-mod remove excalidraw-export-grid --repo excalidraw
+npx an-mod remove excalidraw-export-grid
 ```
 
-若改为撤销最近一次栈更改，请使用 `npx an-mod rollback --repo excalidraw`。它会在新提交中恢复上一个树。紧接着移除后运行它，会把那个 mod 带回来。
+若改为撤销最近一次栈更改，请使用 `npx an-mod rollback`。它会在新提交中恢复上一个树。紧接着移除后运行它，会把那个 mod 带回来。

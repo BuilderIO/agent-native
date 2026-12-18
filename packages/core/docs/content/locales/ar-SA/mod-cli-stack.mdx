@@ -9,10 +9,11 @@ description: "تساعد مهارتا an-mod-search و an-mod-add في فحص ت
 
 ## اختيار هدف {#target}
 
-تستخدم هذه الأمثلة [استنساخ Excalidraw مسجلا](/docs/mod-cli-install/). لاستنساخ Git الخاص بك استبدل `--repo excalidraw` بـ `--repo ./path/to/checkout`. داخل ذلك الاستنساخ يمكنك حذف `--repo` من الأوامر التي تغير المكدس.
+شغّل هذه الأوامر في [نسخة Excalidraw المحلية](/docs/mod-cli-install/). يستخدم المثال المجلد الافتراضي. إذا كنت تستخدم نسخة أخرى أو لديك عدة تثبيتات، فحدّد النسخة نفسها في كل خطوة باستخدام `--repo <path>`.
 
 ```bash
-npx an-mod find "paste table" --repo excalidraw
+cd ~/.agent-native/apps/excalidraw
+npx an-mod find "paste table"
 npx an-mod info excalidraw-paste-table --json
 ```
 
@@ -23,14 +24,14 @@ npx an-mod info excalidraw-paste-table --json
 للتثبيت الجديد عاين Modين بالترتيب. إذا كنت أضفت Paste table بالفعل في الدليل السريع اترك معرفه خارج كلا الأمرين.
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw --plan
+npx an-mod add excalidraw-paste-table excalidraw-export-grid --plan
 ```
 
 افحص الملفات والفحوص وأي انحراف في الأساس. تصف الخطة العمل. فقط تطبيقها يختبر ما إذا كانت التصحيحات تناسب بعضها بعضا.
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
-npx an-mod status --repo excalidraw
+npx an-mod add excalidraw-paste-table excalidraw-export-grid
+npx an-mod status
 ```
 
 تبدأ واجهة سطر الأوامر من HEAD الملتزم أو المكدس الموجود. تطبق التصحيحات في شجرة عمل خاصة وتحدث فرع مراجعة واحدا بعد نجاح كل الخطوات. يبقى فرعك وفهرسك وملفاتك غير المتتبعة في مكانها. في الاستنساخ الهدف شغل `git diff HEAD <branch>` مع اسم الفرع المعاد. ابن التطبيق واختبره بشكل منفصل.
@@ -42,7 +43,7 @@ npx an-mod status --repo excalidraw
 ```bash
 npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
 npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
-npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --repo excalidraw
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label
 ```
 
 الصيغ المقبولة:
@@ -63,8 +64,8 @@ npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --r
 من الاستنساخ الأصلي استبدل `OPERATION` بالمعرف المعاد. شغل التحقق قبل الالتزام.
 
 ```bash
-npx an-mod resolve OPERATION --verify --repo excalidraw
-npx an-mod resolve OPERATION --commit --repo excalidraw
+npx an-mod resolve OPERATION --verify
+npx an-mod resolve OPERATION --commit
 ```
 
 إذا غيرت المرشح تحقق منه مجددا. قد يثير تصحيح لاحق تعارضا آخر. دع واجهة سطر الأوامر تلتزم بكل إصلاح حتى تبقى سجلاتها متسقة.
@@ -74,7 +75,7 @@ npx an-mod resolve OPERATION --commit --repo excalidraw
 أزل Mod محددا بالمعرف. إذا كان Mod لاحق يعتمد عليه أزل الـMod التابع أولا.
 
 ```bash
-npx an-mod remove excalidraw-export-grid --repo excalidraw
+npx an-mod remove excalidraw-export-grid
 ```
 
-للتراجع عن أحدث تغيير مكدس بدلا من ذلك استخدم `npx an-mod rollback --repo excalidraw`. يستعيد الشجرة السابقة في التزام جديد. تشغيله فورا بعد إزالة يعيد ذلك الـMod.
+للتراجع عن أحدث تغيير مكدس بدلا من ذلك استخدم `npx an-mod rollback`. يستعيد الشجرة السابقة في التزام جديد. تشغيله فورا بعد إزالة يعيد ذلك الـMod.

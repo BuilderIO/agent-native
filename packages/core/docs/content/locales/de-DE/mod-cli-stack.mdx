@@ -9,10 +9,11 @@ Der Skill `an-mod-search` prüft, welche Store-Einträge Quell-Patches enthalten
 
 ## Wählen Sie ein Ziel {#target}
 
-Diese Beispiele verwenden [ein registriertes Excalidraw-Checkout](/docs/mod-cli-install/). Ersetzen Sie für Ihren eigenen Git-Klon `--repo excalidraw` durch `--repo ./path/to/checkout`. Innerhalb dieses Checkouts können Sie `--repo` bei Befehlen weglassen, die den Stack ändern.
+Führen Sie diese Befehle in [Ihrem Excalidraw-Checkout](/docs/mod-cli-install/) aus. Das Beispiel verwendet den Standardordner. Bei einem anderen Klon oder mehreren Installationen wählen Sie mit `--repo <path>` bei jedem Schritt dasselbe Checkout aus.
 
 ```bash
-npx an-mod find "paste table" --repo excalidraw
+cd ~/.agent-native/apps/excalidraw
+npx an-mod find "paste table"
 npx an-mod info excalidraw-paste-table --json
 ```
 
@@ -23,14 +24,14 @@ Suchen Sie nach `source` und prüfen Sie die gebundene Basis. Eine `desktop`-Auf
 Zeigen Sie bei einer frischen Installation eine Vorschau von zwei Mods in Reihenfolge an. Wenn Sie Paste table bereits in der Schnellstart-Anleitung hinzugefügt haben, lassen Sie seine ID aus beiden Befehlen weg.
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw --plan
+npx an-mod add excalidraw-paste-table excalidraw-export-grid --plan
 ```
 
 Prüfen Sie die Dateien, Prüfungen und etwaige Basisabweichungen. Der Plan beschreibt die Arbeit. Erst das Anwenden prüft, ob die Patches zusammenpassen.
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
-npx an-mod status --repo excalidraw
+npx an-mod add excalidraw-paste-table excalidraw-export-grid
+npx an-mod status
 ```
 
 Die CLI startet vom committeten HEAD oder vom vorhandenen Stack. Sie wendet Patches in einem privaten Worktree an und aktualisiert einen Prüf-Branch, nachdem alle Schritte bestanden sind. Ihr Branch, Ihr Index und nicht verfolgte Dateien bleiben an Ort und Stelle. Führen Sie im Ziel-Checkout `git diff HEAD <branch>` mit dem zurückgegebenen Branch-Namen aus. Bauen und testen Sie die App getrennt.
@@ -42,7 +43,7 @@ Ein Mod braucht keinen Store-Eintrag. Übergeben Sie seine GitHub-URL an `add`, 
 ```bash
 npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
 npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
-npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --repo excalidraw
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label
 ```
 
 Diese Formen werden akzeptiert:
@@ -63,8 +64,8 @@ Exit-Code 4 bedeutet, dass die CLI einen Kandidaten gespeichert hat. Mit `--json
 Ersetzen Sie vom ursprünglichen Checkout aus `OPERATION` durch die zurückgegebene ID. Führen Sie die Verifizierung aus, bevor Sie committen.
 
 ```bash
-npx an-mod resolve OPERATION --verify --repo excalidraw
-npx an-mod resolve OPERATION --commit --repo excalidraw
+npx an-mod resolve OPERATION --verify
+npx an-mod resolve OPERATION --commit
 ```
 
 Wenn Sie den Kandidaten ändern, verifizieren Sie ihn erneut. Ein späterer Patch kann einen weiteren Konflikt auslösen. Lassen Sie die CLI jede Reparatur committen, damit ihre Aufzeichnungen konsistent bleiben.
@@ -74,7 +75,7 @@ Wenn Sie den Kandidaten ändern, verifizieren Sie ihn erneut. Ein späterer Patc
 Entfernen Sie einen bestimmten Mod anhand seiner ID. Wenn ein späterer Mod von ihm abhängt, entfernen Sie zuerst den abhängigen Mod.
 
 ```bash
-npx an-mod remove excalidraw-export-grid --repo excalidraw
+npx an-mod remove excalidraw-export-grid
 ```
 
-Um stattdessen die jüngste Stack-Änderung rückgängig zu machen, verwenden Sie `npx an-mod rollback --repo excalidraw`. Dadurch wird der vorherige Baum in einem neuen Commit wiederhergestellt. Wenn Sie ihn unmittelbar nach einer Entfernung ausführen, kehrt dieser Mod zurück.
+Um stattdessen die jüngste Stack-Änderung rückgängig zu machen, verwenden Sie `npx an-mod rollback`. Dadurch wird der vorherige Baum in einem neuen Commit wiederhergestellt. Wenn Sie ihn unmittelbar nach einer Entfernung ausführen, kehrt dieser Mod zurück.
