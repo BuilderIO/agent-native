@@ -43,6 +43,7 @@ import {
   type DocsLocale,
 } from "./components/docs-locale";
 import { isRedirectedDocsPath } from "./components/docs-slug-redirects";
+import { buildStorePages } from "./components/store-site/store-pages";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
 
@@ -623,6 +624,7 @@ ${enUS.store.title} ${enUS.store.tagline}
     ...buildSiteContentPages(loadSiteContentFromDisk(rootDir)),
     ...docsPages,
     ...localizedDocsPages,
+    ...buildStorePages(process.env.VITE_STORE_SITE),
     ...templatePages,
     ...communityPages,
   ]);
