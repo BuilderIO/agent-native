@@ -9,6 +9,7 @@ import frFR from "../../i18n/fr-FR";
 import { AppDetail, StoreApps } from "./store-apps";
 import { apps, storeApps } from "./store-content";
 import { STORE_META, storeAppsMeta } from "./store-meta";
+import { Rail } from "./store-rail";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
   ...(await original<typeof import("@agent-native/core/client/i18n")>()),
@@ -429,4 +430,56 @@ it("uses the selected mod for the link preview and ignores arbitrary query text"
   expect(storeAppsMeta("?tab=apps&mod=excalidraw-dark")).toEqual(
     STORE_META.apps,
   );
+});
+
+it("keeps Discover highlight colors when opening Apps and Mods", () => {
+  const { container } = render(
+    <MemoryRouter initialEntries={["/apps/"]}>
+      <StoreApps />
+    </MemoryRouter>,
+  );
+  const cards = () =>
+    Array.from(
+      container.querySelectorAll("#store-tabpanel a:has(h3)"),
+      (link) => ({
+        href: link.getAttribute("href"),
+        gradient: Array.from(link.classList)
+          .filter(
+            (token) => token.startsWith("from-") || token.startsWith("to-"),
+          )
+          .join(" "),
+      }),
+    );
+  const discover = cards();
+  const firstRows = discover.slice(0, 6);
+  expect(firstRows).toHaveLength(6);
+  expect(new Set(firstRows.map((card) => card.gradient)).size).toBe(6);
+  const modCards = discover.filter((card) =>
+    card.href?.includes("/apps/mods/"),
+  );
+  expect(modCards).toHaveLength(2);
+  expect(modCards[0]?.gradient).not.toBe(modCards[1]?.gradient);
+  fireEvent.click(screen.getByRole("tab", { name: "store.apps" }));
+  expect(cards()).toEqual(discover.slice(4, -2));
+  fireEvent.click(screen.getByRole("tab", { name: "guides.mods" }));
+  expect(cards()).toEqual(modCards);
+});
+
+it("keeps each horizontal snap target in its slot when the visit order replaces the server order", () => {
+  const shelf = (ids: string[]) => (
+    <Rail compact>
+      {ids.map((id) => (
+        <a key={id} href={"/apps/store/" + id}>
+          {id}
+        </a>
+      ))}
+    </Rail>
+  );
+  const { rerender } = render(
+    shelf(["figcraft", "design", "lightcraft", "svgedit"]),
+  );
+  const first = screen.getAllByRole("listitem").at(0);
+  rerender(shelf(["svgedit", "lightcraft", "design", "figcraft"]));
+  expect(screen.getAllByRole("listitem")[0]).toBe(first);
+  expect(first?.textContent).toBe("svgedit");
 });

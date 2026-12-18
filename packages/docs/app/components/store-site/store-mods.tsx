@@ -17,11 +17,12 @@ import {
   modsForApp,
 } from "./store-mods-data";
 import { modHref, modsHub } from "./store-pages";
+import { themedTiles, tint, type TileTheme } from "./store-palettes";
 import { Rail } from "./store-rail";
 import { useModSearch } from "./store-search";
-import { useShelfItems } from "./store-shelf";
+import { useModShelf } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
-import { AppIcon, FeatureCard, promoGrid, rowGrid, tint } from "./store-tiles";
+import { AppIcon, FeatureCard, promoGrid, rowGrid } from "./store-tiles";
 
 const t3 = apps.find((app) => app.id === "t3");
 
@@ -49,7 +50,7 @@ function AppBadge({ app, size }: { app: ModAppId; size: number }) {
   return storeApp ? <AppIcon app={storeApp} size={size} /> : null;
 }
 
-function ModTile({ mod }: { mod: Mod }) {
+function ModTile({ mod, theme }: { mod: Mod; theme: TileTheme }) {
   const path = useStorePath();
   const copy = useModCopy();
   const t = useT();
@@ -58,7 +59,7 @@ function ModTile({ mod }: { mod: Mod }) {
   return image ? (
     <FeatureCard
       to={modHref(path, mod)}
-      art={mod.app}
+      theme={theme}
       name={copy.name(mod.id)}
       summary={copy.summary(mod.id)}
       action={t("store.viewMod")}
@@ -74,11 +75,11 @@ const candidates = featuredMods.filter(
   (mod) => canPromote(mod.app) && modImage(mod),
 );
 
-export function DiscoverMods() {
-  const { picks, rows } = useShelfItems(mods, candidates, true);
+export function DiscoverMods({ previous }: { previous: readonly TileTheme[] }) {
+  const { picks, rows } = useModShelf(mods, candidates, true);
   return (
     <>
-      {picks.length > 0 && <ModPromoGrid list={picks} />}
+      {picks.length > 0 && <ModPromoGrid list={picks} previous={previous} />}
       {rows.length > 0 && <ModRows list={rows} scroll />}
     </>
   );
@@ -98,16 +99,22 @@ export function isPromoMod(mod: Mod) {
   );
 }
 
-export function ModPromoGrid({ list }: { list: readonly Mod[] }) {
+export function ModPromoGrid({
+  list,
+  previous,
+}: {
+  list: readonly Mod[];
+  previous?: readonly TileTheme[] | undefined;
+}) {
   return (
     <div className={promoGrid}>
-      {list.map((mod) => (
+      {themedTiles(list, previous).map(({ item: mod, theme }) => (
         <div
           key={mod.id}
           id={"mod-" + mod.id}
           className="scroll-mt-36 rounded-2xl outline-offset-4 data-[highlighted=true]:outline-2 data-[highlighted=true]:outline-[var(--b-text-primary)] data-[highlighted=true]:outline-solid"
         >
-          <ModTile mod={mod} />
+          <ModTile mod={mod} theme={theme} />
         </div>
       ))}
     </div>
@@ -163,10 +170,12 @@ export function ModRows({
 }
 // Store Mods tab: every real mod, filtered by app with the All apps dropdown.
 export function ModsBrowser({
+  previous,
   term,
   selected,
   appId,
 }: {
+  previous?: readonly TileTheme[] | undefined;
   term: string;
   selected: Mod | undefined;
   appId: ModAppId | "all";
@@ -188,10 +197,7 @@ export function ModsBrowser({
   }
   const matches = useModSearch(term);
   const list = (appId === "all" ? mods : modsForApp(appId)).filter(matches);
-  const { picks, rows } = useShelfItems(
-    list,
-    term || selected ? [] : candidates,
-  );
+  const { picks, rows } = useModShelf(list, term || selected ? [] : candidates);
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -219,7 +225,7 @@ export function ModsBrowser({
           />
         </span>
       </div>
-      {picks.length > 0 && <ModPromoGrid list={picks} />}
+      {picks.length > 0 && <ModPromoGrid list={picks} previous={previous} />}
       {selected && (
         <article className="grid gap-6 rounded-2xl border border-solid border-[var(--b-border-default)] p-5 md:grid-cols-2">
           {art && frame ? (

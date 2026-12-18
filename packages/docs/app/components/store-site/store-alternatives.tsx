@@ -16,15 +16,10 @@ import type { comparisonPage } from "./store-comparison";
 import { appGroups, groupForApp } from "./store-content";
 import { ModRows } from "./store-mods";
 import { StoreActions } from "./store-open";
+import { themedTiles, tint } from "./store-palettes";
 import { MacDownload, StoreDisclaimer } from "./store-parts";
 import { useStorePath } from "./store-site-flag";
-import {
-  AppIcon,
-  FeatureCard,
-  Shelf,
-  StoreScreenshot,
-  tint,
-} from "./store-tiles";
+import { AppIcon, FeatureCard, Shelf, StoreScreenshot } from "./store-tiles";
 
 type Page = ReturnType<typeof comparisonPage>;
 const panel =
@@ -67,6 +62,9 @@ function GuideLinks({ list }: { list: Comparison[] }) {
 function Hub({ page }: { page: Page }) {
   const path = useStorePath();
   const t = useT();
+  const promos = alternatives
+    .slice(0, 2)
+    .map((guide) => ({ id: guide.apps[0].id, ...guide }));
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-6">
@@ -77,13 +75,12 @@ function Hub({ page }: { page: Page }) {
         <MacDownload />
       </div>
       <div className="grid gap-5 md:grid-cols-2">
-        {alternatives
-          .slice(0, 2)
-          .map(({ slug, name, apps, shot, path: href }) => (
+        {themedTiles(promos).map(
+          ({ item: { slug, name, apps, shot, path: href }, theme }) => (
             <FeatureCard
               key={slug}
               name={name}
-              art={apps[0].id}
+              theme={theme}
               action={t("alternatives.compare")}
               image={shot.src}
               dimensions={shot}
@@ -91,7 +88,8 @@ function Hub({ page }: { page: Page }) {
               summary={apps[0].name}
               to={path(href)}
             />
-          ))}
+          ),
+        )}
       </div>
       {appGroups.map((group) => {
         const list = alternatives

@@ -15,10 +15,8 @@ import {
 import {
   type App,
   appGroups,
-  eligibleApp,
   type AppGroupId,
   mixApps,
-  featuredApps,
   firstPartyNames,
   groupForApp,
   relatedApps,
@@ -30,10 +28,11 @@ import { useListingCopy } from "./store-listing-copy";
 import { DiscoverMods, ModRows, ModsBrowser, StoreMods } from "./store-mods";
 import { mods, modAppIds, modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
+import { tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { matchesSearch, useModSearch } from "./store-search";
 import { StoreSectionNav } from "./store-section-nav";
-import { useShelfItems } from "./store-shelf";
+import { useAppShelves } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
 import snapshot from "./store-stars.json";
 import {
@@ -44,7 +43,6 @@ import {
   PromoTile,
   Shelf,
   StoreScreenshot,
-  tint,
 } from "./store-tiles";
 
 const title =
@@ -67,34 +65,49 @@ function count(app: App) {
     ] ?? 0
   );
 }
-function AppShelf({
-  id,
-  eager,
-  onSeeAll,
+function AppShelves({
+  shelves,
+  previous,
+  category,
+  discover,
+  setTab,
 }: {
-  id: AppGroupId;
-  eager: boolean;
-  onSeeAll?: (() => void) | undefined;
-}) {
+  category?: AppGroupId | undefined;
+  discover: boolean;
+  setTab: (next: Tab, group?: string) => void;
+} & ReturnType<typeof useAppShelves>) {
   const t = useT();
-  const group = appsInGroup(id);
-  const discover = !!onSeeAll;
-  const { picks, rows } = useShelfItems(
-    group,
-    group.filter((app) => eligibleApp(app) && !featuredApps.includes(app)),
-    discover,
-  );
   return (
-    <Shelf title={t(`store.${id}`)} onSeeAll={onSeeAll}>
-      {picks.length > 0 && (
-        <div className={promoGrid}>
-          {picks.map((app) => (
-            <PromoTile key={app.id} app={app} eager={eager} />
-          ))}
-        </div>
+    <>
+      {shelves
+        .filter((shelf) => !category || shelf.id === category)
+        .map(({ id, tiles, rows }, index) => (
+          <Shelf
+            key={id}
+            title={t(`store.${id}`)}
+            onSeeAll={discover ? () => setTab("apps", id) : undefined}
+          >
+            {tiles.length > 0 && (
+              <div className={promoGrid}>
+                {tiles.map(({ item: app, theme }) => (
+                  <PromoTile
+                    key={app.id}
+                    app={app}
+                    theme={theme}
+                    eager={!discover && index === 0}
+                  />
+                ))}
+              </div>
+            )}
+            <AppRows list={discover ? rows : mixApps(rows)} scroll={discover} />
+          </Shelf>
+        ))}
+      {discover && (
+        <Shelf title={t("store.popularMods")} onSeeAll={() => setTab("mods")}>
+          <DiscoverMods previous={previous} />
+        </Shelf>
       )}
-      <AppRows list={discover ? rows : mixApps(rows)} scroll={discover} />
-    </Shelf>
+    </>
   );
 }
 
@@ -108,6 +121,7 @@ export function StoreApps() {
   const tab = /\/apps\/mods\/?$/.test(pathname)
     ? "mods"
     : (tabs.find((id) => id === params.get("tab")) ?? "discover");
+  const overview = useAppShelves(tab === "discover");
   function tabPath(next: Tab, group?: string) {
     if (next === "mods") return storePath("/apps/mods");
     if (next === "discover") return storePath("/apps");
@@ -296,6 +310,7 @@ export function StoreApps() {
               </section>
             ) : tab === "mods" ? (
               <ModsBrowser
+                previous={overview.previous}
                 term={term}
                 selected={selected}
                 appId={modApp ?? "all"}
@@ -341,26 +356,12 @@ export function StoreApps() {
                     )}
                   />
                 ) : (
-                  (category ? [category] : appGroups).map(({ id }, index) => (
-                    <AppShelf
-                      key={id}
-                      id={id}
-                      eager={tab === "apps" && index === 0}
-                      onSeeAll={
-                        tab === "discover"
-                          ? () => setTab("apps", id)
-                          : undefined
-                      }
-                    />
-                  ))
-                )}
-                {tab === "discover" && (
-                  <Shelf
-                    title={t("store.popularMods")}
-                    onSeeAll={() => setTab("mods")}
-                  >
-                    <DiscoverMods />
-                  </Shelf>
+                  <AppShelves
+                    {...overview}
+                    category={category?.id}
+                    discover={tab === "discover"}
+                    setTab={setTab}
+                  />
                 )}
               </>
             )}
