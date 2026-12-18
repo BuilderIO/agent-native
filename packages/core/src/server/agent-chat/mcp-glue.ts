@@ -87,7 +87,9 @@ async function hydrateEntry(
 ): Promise<void> {
   const config = await buildMergedConfig(entry.principal);
   if (managers.get(key) !== entry) return;
-  await entry.manager.reconfigure(config);
+  // A chat turn waits on this refresh, so a server that keeps failing (a
+  // revoked token answers 401 every time) is retried without holding it.
+  await entry.manager.reconfigure(config, { failedServers: "background" });
   entry.configuredAt = Date.now();
 }
 

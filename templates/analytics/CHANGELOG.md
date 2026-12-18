@@ -3,6 +3,24 @@
 All notable user-facing changes to Agent-Native Analytics are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-18
+
+### Added
+
+- Chart panels now have a View data option that shows the rows behind the chart, with a Chart/Data toggle in full screen.
+
+## 2026-12-17
+
+### Improved
+
+- Inside Agent-Native Desktop, Analytics opens on dashboards and leaves chat to the Desktop sidebar instead of showing a second Ask chat.
+
+## 2026-12-15
+
+### Fixed
+
+- Google Sheets export now saves each person's export to their own Google Drive, using their own Sheets connection.
+
 ## 2026-12-14
 
 ### Added

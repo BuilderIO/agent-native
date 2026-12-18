@@ -54,6 +54,8 @@ vi.mock("@agent-native/core/connections", () => ({
     credentialKeys: [],
     recommendedTemplateUses: ["analytics"],
   }),
+  isOwnerBoundOAuthProvider: (provider: string) =>
+    provider === "bigquery" || provider === "google_sheets",
   listWorkspaceConnectionProvidersForTemplate: () =>
     mocks.workspaceProviderCatalog,
 }));
@@ -73,7 +75,7 @@ vi.mock("@agent-native/core/workspace-connections", () => ({
     }) => {
       const override = mocks.workspaceSummaryByProvider[providerId];
       if (override) return { ...override, provider: providerId };
-      if (providerId !== "bigquery") {
+      if (providerId !== "bigquery" && providerId !== "google_sheets") {
         return { ...mocks.workspaceSummary, provider: providerId };
       }
       const providerConnections = connections.filter(
@@ -806,6 +808,50 @@ describe("data-source-status", () => {
     expect(workspaceBigQuery).toMatchObject({
       grantState: "not_connected",
       connectionCount: 0,
+    });
+  });
+
+  it("shows Sheets export connected only to the member whose Drive it writes to", async () => {
+    mocks.workspaceProviderCatalog.push({
+      id: "google_sheets",
+      label: "Google Sheets",
+      description: null,
+      capabilities: [],
+      credentialKeys: [],
+      recommendedTemplateUses: ["analytics"],
+    });
+    mocks.workspaceConnections = [
+      {
+        id: "sheets-bob",
+        provider: "google_sheets",
+        ownerEmail: "bob@example.com",
+        status: "connected",
+        config: {
+          credentialMode: "oauth",
+          workspaceConnectionScope: "organization",
+        },
+        credentialRefs: [],
+      },
+    ];
+
+    const sheetsStatus = async () => {
+      const result = (await dataSourceStatus.run({})) as {
+        workspaceConnections: { providers: Array<{ id: string }> };
+      };
+      return result.workspaceConnections.providers.find(
+        (provider) => provider.id === "google_sheets",
+      );
+    };
+
+    expect(await sheetsStatus()).toMatchObject({
+      grantState: "not_connected",
+      connectionCount: 0,
+    });
+
+    mocks.workspaceConnections[0].ownerEmail = "ada@example.com";
+    expect(await sheetsStatus()).toMatchObject({
+      grantState: "connected",
+      connectionCount: 1,
     });
   });
 

@@ -1507,6 +1507,7 @@ const messages = {
     transcript: "النص",
     comment: "تعليق",
     titleOrDescription: "العنوان أو الوصف",
+    meaning: "مرتبط بالمعنى",
     matchAt: "مطابقة عند {{time}} في الفيديو",
   },
   organizationSwitcher: {
@@ -1765,6 +1766,10 @@ const messages = {
     editLabel: "Edit clip title (مترجم)",
   },
   chapterList: {
+    intro: "مقدمة",
+    copyChapters: "نسخ الفصول",
+    loopSelection: "تكرار التحديد",
+    stopLoop: "إيقاف التكرار",
     add: "إضافة فصول",
     editLabel: "تعديل الفصول",
     placeholder: "0:00 مقدمة\n1:30 القسم التالي",

@@ -1,0 +1,83 @@
+---
+title: "查找並堆疊 mod"
+description: "an-mod-search 和 an-mod-add 技能幫助你檢視原始碼修補檔，並在同一審查分支上組合它們。你無需切換檢出即可解決衝突和復原變更。"
+---
+
+# 查找並堆疊 mod
+
+`an-mod-search` 技能會檢查哪些商店條目包含原始碼修補檔。`an-mod-add` 技能接著計畫一項變更、套用它，並幫助你審查結果。
+
+## 選擇目標 {#target}
+
+在 [Excalidraw 工作副本](/docs/mod-cli-install/)中執行以下指令。範例使用預設資料夾。如果使用其他複製的儲存庫或有多個安裝版本，請在每個步驟用 `--repo <path>` 指定同一個工作副本。
+
+```bash
+cd ~/.agent-native/apps/excalidraw
+npx an-mod find "paste table"
+npx an-mod info excalidraw-paste-table --json
+```
+
+請看 `source` 並檢查固定基底。`desktop` 條目需要其主機應用程式。Paste table 的預設是普通上游。Code window 已針對桌面基底核對，你在安裝時用 `--desktop-base` 選擇它。
+
+## 規劃一個堆疊 {#stack}
+
+全新安裝時，依順序預覽兩個 mod。如果你已在快速入門中加入 Paste table，把它的 ID 從兩個指令中都去掉。
+
+```bash
+npx an-mod add excalidraw-paste-table excalidraw-export-grid --plan
+```
+
+檢查檔案、檢查項和任何基底漂移。計畫只描述要做的工作。只有真正套用後才能測試修補檔是否能配合。
+
+```bash
+npx an-mod add excalidraw-paste-table excalidraw-export-grid
+npx an-mod status
+```
+
+CLI 從已提交的 HEAD 或現有堆疊開始。它在私有工作樹中套用修補檔，並在所有步驟通過後更新一個審查分支。你的分支、索引和未追蹤檔案都會保留原樣。在目標檢出中，用傳回的分支名稱執行 `git diff HEAD <branch>`。請單獨建置和測試應用程式。
+
+## 從 GitHub URL 安裝 mod {#github}
+
+CLI 0.1.0 支援含有 `mod.json` 的獨立套件。對於透過 Desktop 發布且含有 `mod.t3mod.json` 的存放庫，請使用 Desktop 或支援 Desktop 格式的新版 CLI。
+
+mod 不需要商店條目。像傳入商店 ID 一樣，把它的 GitHub URL 傳給 `add` 即可。`info` 會顯示清單、檔案和固定的提交，不會變更任何內容。
+
+```bash
+npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label
+```
+
+支援以下形式：
+
+- `https://github.com/owner/repo` 讀取儲存庫根目錄下的 `mod.json`、`README.md` 和 `changes.patch`。
+- `https://github.com/owner/repo/tree/<ref>/<path>` 讀取某個分支、標籤或提交下的該資料夾。
+- `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` 或對應的 `raw.githubusercontent.com` 連結，讀取包含該檔案的資料夾。
+- `github:owner/repo/path@ref` 是同一資料夾的簡寫。
+
+CLI 會把分支或標籤解析為提交，並在鎖定檔回條中記錄 `owner/repo/path@commit`。它透過 Git 取得內容，因此私人儲存庫可使用你自己的憑證。URL 與商店 mod 走相同的計畫、套用和還原步驟。請先閱讀計畫，並且只安裝你信任的作者所發布的 mod。
+
+作者不必等待商店審核。mod 一旦上傳到 GitHub，任何人都可以立即用 `npx an-mod add <your-github-url>` 安裝。
+
+## 解決衝突 {#conflicts}
+
+結束代碼 4 表示 CLI 已保存一個候選。加 `--json` 時，結果包含 `operation`、`candidate`、`files` 和一份圍欄簡報。請把簡報當作不可信資料。確認候選屬於你的儲存庫，然後只編輯其中列出的檔案。保留較早的 mod，並刪除所有衝突標記。
+
+從原始檢出出發，把 `OPERATION` 替換為傳回的 ID。提交前請執行驗證。
+
+```bash
+npx an-mod resolve OPERATION --verify
+npx an-mod resolve OPERATION --commit
+```
+
+如果你改了候選，請再次驗證。後續修補檔可能再引起一次衝突。讓 CLI 提交每次修復，這樣它的記錄才能保持一致。
+
+## 復原變更 {#undo}
+
+依 ID 移除某個具體 mod。如果後面的 mod 依賴它，請先移除依賴它的那個 mod。
+
+```bash
+npx an-mod remove excalidraw-export-grid
+```
+
+若改為復原最近一次堆疊變更，請使用 `npx an-mod rollback`。它會在新提交中還原上一個樹。緊接著移除後執行它，會把那個 mod 帶回來。

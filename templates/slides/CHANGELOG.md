@@ -3,6 +3,12 @@
 All notable user-facing changes to Agent-Native Slides are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-17
+
+### Improved
+
+- Inside Agent-Native Desktop, Slides leaves chat to the Desktop sidebar: the full-page chat, the Open chat pill and the open-agent-only toolbar button no longer appear.
+
 ## 2026-12-09
 
 ### Fixed

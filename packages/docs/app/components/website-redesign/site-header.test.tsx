@@ -38,6 +38,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+  vi.unstubAllGlobals();
 });
 
 function renderHeader(starCount: number | null = 1234, path = "/") {
@@ -113,14 +114,29 @@ describe("SiteHeader search", () => {
     expect(header?.querySelector(".absolute.top-full")).toBeTruthy();
   });
 
-  it("renders the server-provided GitHub star count", () => {
+  it("tracks macOS downloads and preserves the cutover query", () => {
+    const sendEvent = vi.fn();
+    vi.stubGlobal("AhrefsAnalytics", { sendEvent });
+    renderHeader(4647, "/?appsCutover=1");
+    const download = screen.getByRole("link", { name: "Download for macOS" });
+    expect(download.getAttribute("href")).toBe("/download/?appsCutover=1");
+    fireEvent.click(download);
+    expect(screen.getByTestId("location").textContent).toBe("/download/");
+    expect(sendEvent.mock.calls).toEqual([["nav_download_click", undefined]]);
+  });
+
+  it("renders the server-provided GitHub star count on the legacy site", () => {
+    using rollback = vi.spyOn(storeFlag, "useStoreSite");
+    rollback.mockReturnValue(false);
     renderHeader(4647);
     expect(
       screen.getAllByRole("link", { name: "GitHub — 4.6k stars" }),
     ).toHaveLength(1);
   });
 
-  it("reserves the GitHub button width without a server count", () => {
+  it("reserves the legacy GitHub button width without a server count", () => {
+    using rollback = vi.spyOn(storeFlag, "useStoreSite");
+    rollback.mockReturnValue(false);
     renderHeader(null);
     expect(screen.getByRole("link", { name: "GitHub" }).className).toContain(
       "min-w-[96px]",
@@ -136,7 +152,7 @@ describe("SiteHeader search", () => {
   it("opens the modal from the search trigger", async () => {
     renderHeader();
 
-    fireEvent.click(screen.getAllByRole("button", { name: "Search docs" })[0]);
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
 
     expect(await screen.findByTestId("search-modal")).toBeTruthy();
   });
@@ -161,9 +177,12 @@ describe("SiteHeader search", () => {
     fireEvent.click(toggle);
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
 
+    expect(screen.queryByRole("link", { name: /Mod CLI/ })).toBeNull();
     for (const [name, path] of [
       ["Apps", "/apps/"],
-      ["Download", "/download/"],
+      // oracle-change: the Mods tab now has a dedicated URL.
+      ["Mods", "/apps/mods/"],
+      ["Download for macOS", "/download/"],
       ["Framework", "/framework/"],
       ["Docs", "/docs/desktop/"],
     ] as const) {

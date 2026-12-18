@@ -46,6 +46,13 @@ vi.mock("@agent-native/core/client/i18n", () => ({
       "downloadPage.runFromSourceBody": "Run locally.",
       "downloadPage.bodyWithIntel":
         "Available for Mac with Apple silicon or Intel.",
+      "downloadPage.bodyWithLinux": "Available for Mac and Linux.",
+      "downloadPage.installLinux":
+        "Make the downloaded .AppImage file executable with chmod +x, then run it.",
+      "downloadPage.platforms.linux.primary": "Download for Linux (x64)",
+      "downloadPage.platforms.linux.primaryArm64": "Download for Linux (arm64)",
+      "downloadPage.platforms.linux.gridPrimary": "x64",
+      "downloadPage.platforms.linux.gridAlternative": "arm64",
       "downloadPage.platforms.mac.primary": "Download for Apple Silicon",
       "downloadPage.platforms.mac.primaryIntel": "Download for Intel",
       "downloadPage.platforms.mac.gridPrimary": "Apple Silicon",
@@ -53,6 +60,7 @@ vi.mock("@agent-native/core/client/i18n", () => ({
       "buildFromScratch.joinWaitlist": "Join waitlist",
       "buildFromScratch.emailLabel": "Email",
       "buildFromScratch.submitError": "Please try again",
+      "downloadPage.getNotified": "Get notified",
       "downloadPage.joined": "You're on the waitlist.",
       "downloadPage.comingSoon": "Coming soon",
       "common.copyCommand": "Copy command",
@@ -77,6 +85,25 @@ const productionManifest = {
       url: "https://downloads.example.com/production.dmg",
       size: 123,
       kind: "mac-arm64",
+    },
+  ],
+};
+
+const linuxManifest = {
+  ...productionManifest,
+  assets: [
+    ...productionManifest.assets,
+    {
+      name: "Agent-Native-1.2.3-x64.AppImage",
+      url: "https://downloads.example.com/v1.2.3/Agent-Native-1.2.3-x64.AppImage",
+      size: 123,
+      kind: "linux-appimage-x64",
+    },
+    {
+      name: "Agent-Native-1.2.3-arm64.AppImage",
+      url: "https://downloads.example.com/v1.2.3/Agent-Native-1.2.3-arm64.AppImage",
+      size: 123,
+      kind: "linux-appimage-arm64",
     },
   ],
 };
@@ -231,11 +258,14 @@ describe("DownloadPage", () => {
       ).toBe(productionManifest.assets[0]?.url),
     );
     fireEvent.click(
-      screen.getByRole("button", { name: "Windows · Join waitlist" }),
+      screen.getByRole("button", { name: "Windows · Get notified" }),
     );
-    expect(document.activeElement).toBe(
-      screen.getByRole("textbox", { name: "Windows · Email" }),
-    );
+    const email = await screen.findByRole("textbox", {
+      name: "Windows · Email",
+    });
+    await waitFor(() => expect(document.activeElement).toBe(email));
+    fireEvent.keyDown(email, { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(
       screen
         .getAllByRole("link")
@@ -250,6 +280,12 @@ describe("DownloadPage", () => {
     async (platform) => {
       render(<DownloadPage />);
       await screen.findByRole("link", { name: "Download for Apple Silicon" });
+      expect(screen.queryByRole("textbox")).toBeNull();
+      const trigger = screen.getByRole("button", {
+        name: "Get notified · " + platform,
+      });
+      fireEvent.click(trigger);
+      expect(screen.getAllByRole("textbox")).toHaveLength(1);
       const input = screen.getByRole("textbox", {
         name: platform + " · Email",
       });
@@ -273,13 +309,17 @@ describe("DownloadPage", () => {
       const [path, options] = lastCall;
       expect(path).toBe("/_agent-native/builder/branch-waitlist");
       expect(options.method).toBe("POST");
-      expect(JSON.parse(options.body)).toMatchObject({
+      const body = JSON.parse(options.body);
+      expect(body).toMatchObject({
         email: "reader@example.com",
         source: "desktop_" + platform.toLowerCase() + "_waitlist",
-        template: "desktop-" + platform.toLowerCase(),
       });
+      expect(body).not.toHaveProperty("template");
       await screen.findByText("You're on the waitlist.");
-      expect(screen.getAllByRole("textbox")).toHaveLength(1);
+      expect(screen.queryByRole("textbox")).toBeNull();
+      fireEvent.click(trigger);
+      fireEvent.click(trigger);
+      await screen.findByText("You're on the waitlist.");
       expect(JSON.stringify(trackEvent.mock.calls)).not.toContain(
         "reader@example.com",
       );
@@ -563,5 +603,92 @@ describe("DownloadPage", () => {
     );
     expect(screen.queryByRole("link", { name: /Intel/ })).toBeNull();
     expect(screen.getByText("Intel")).toBeTruthy();
+  });
+
+  describe("Linux AppImage", () => {
+    const linuxUserAgent = "Mozilla/5.0 (X11; Linux x86_64)";
+
+    function serve(manifest: typeof productionManifest) {
+      fetchMock.mockResolvedValue({ ok: true, json: async () => manifest });
+    }
+
+    it("lists live x64 and arm64 AppImage downloads and leaves only Windows on the waitlist", async () => {
+      serve(linuxManifest);
+      render(<DownloadPage />);
+      const x64 = await screen.findByRole("link", { name: /^x64/ });
+      expect(x64.getAttribute("href")).toBe(linuxManifest.assets[1]?.url);
+      expect(
+        screen.getByRole("link", { name: /^arm64/ }).getAttribute("href"),
+      ).toBe(linuxManifest.assets[2]?.url);
+      expect(screen.getByText("Available for Mac and Linux.")).toBeTruthy();
+      expect(
+        screen.getByRole("button", { name: "Get notified · Windows" }),
+      ).toBeTruthy();
+      expect(
+        screen.queryByRole("button", { name: "Get notified · Linux" }),
+      ).toBeNull();
+      // Only the missing Intel Mac row says "Coming soon"; Linux does not.
+      expect(screen.getAllByText("Coming soon")).toHaveLength(1);
+      fireEvent.click(x64);
+      expect(await screen.findByText(/chmod \+x, then run it\./)).toBeTruthy();
+      expect(trackEvent).toHaveBeenCalledWith(
+        "desktop download",
+        expect.objectContaining({
+          platform: "linux",
+          arch: "linux-appimage-x64",
+        }),
+      );
+    });
+
+    it("makes the AppImage the hero download for Linux visitors", async () => {
+      Object.defineProperty(window.navigator, "userAgent", {
+        configurable: true,
+        value: linuxUserAgent,
+      });
+      serve(linuxManifest);
+      render(<DownloadPage />);
+      expect(
+        (
+          await screen.findByRole("link", {
+            name: "Download for Linux (x64)",
+          })
+        ).getAttribute("href"),
+      ).toBe(linuxManifest.assets[1]?.url);
+      expect(
+        screen.getByRole("link", { name: "Download for Linux (arm64)" }),
+      ).toBeTruthy();
+      expect(
+        screen.queryByRole("link", { name: "Download for Apple Silicon" }),
+      ).toBeNull();
+      expect(
+        screen.queryByRole("button", { name: "Linux · Get notified" }),
+      ).toBeNull();
+    });
+
+    it("omits the arm64 row when the release only carries an x64 AppImage", async () => {
+      serve({
+        ...linuxManifest,
+        assets: linuxManifest.assets.slice(0, 2),
+      });
+      render(<DownloadPage />);
+      await screen.findByRole("link", { name: /^x64/ });
+      expect(screen.queryByRole("link", { name: /^arm64/ })).toBeNull();
+    });
+
+    it("falls back to the Linux waitlist when the release has no AppImage", async () => {
+      Object.defineProperty(window.navigator, "userAgent", {
+        configurable: true,
+        value: linuxUserAgent,
+      });
+      render(<DownloadPage />);
+      expect(
+        await screen.findByRole("button", { name: "Linux · Get notified" }),
+      ).toBeTruthy();
+      expect(
+        screen.getByRole("button", { name: "Get notified · Linux" }),
+      ).toBeTruthy();
+      expect(screen.queryByRole("link", { name: /AppImage|x64/ })).toBeNull();
+      expect(screen.queryByText("Available for Mac and Linux.")).toBeNull();
+    });
   });
 });

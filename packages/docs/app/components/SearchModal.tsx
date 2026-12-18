@@ -5,22 +5,35 @@ import {
   useAgentEngineConfigured,
   useChatModels,
 } from "@agent-native/toolkit/app/chat";
-import { BuilderSetupCard } from "@agent-native/toolkit/app/chat/chat/run-recovery";
 import { isLocalRuntimeEngine } from "@agent-native/toolkit/app/chat/composer";
 import { submitToAgent } from "@agent-native/toolkit/app/shared";
 import {
+  IconApps,
+  IconFileText,
   IconLayoutSidebarRight,
+  IconPuzzle,
   IconMessage,
   IconMoon,
   IconSun,
 } from "@tabler/icons-react";
-import { useState, useEffect, useRef, useCallback } from "react";
+import {
+  useState,
+  useEffect,
+  useRef,
+  useCallback,
+  type MouseEvent,
+} from "react";
 import { createPortal } from "react-dom";
-import { useNavigate, Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 import { useAssistantReady } from "../shell-ready";
 import { buildSearchIndexAsync, type SearchEntry } from "./docs-content";
 import { docsPathForSlug } from "./docs-locale";
+import { storeApps } from "./store-site/store-content";
+import { useModCopy } from "./store-site/store-mods-copy";
+import { mods } from "./store-site/store-mods-data";
+import { modHref } from "./store-site/store-pages";
+import { useStorePath, useStoreSite } from "./store-site/store-site-flag";
 import { useDocsTheme } from "./ThemeToggle";
 
 const cachedIndexes = new Map<string, SearchEntry[]>();
@@ -73,9 +86,15 @@ function highlightMatch(text: string, query: string) {
   );
 }
 
-function search(query: string, index: SearchEntry[]): SearchEntry[] {
+type SearchResult = SearchEntry & { kind?: "app" | "mod" };
+
+function resultHref(entry: SearchEntry) {
+  return entry.sectionId ? `${entry.path}#${entry.sectionId}` : entry.path;
+}
+
+function search(query: string, index: SearchResult[]): SearchResult[] {
   if (!query.trim()) return [];
-  const q = query.toLowerCase();
+  const q = query.trim().toLowerCase();
   const words = q.split(/\s+/).filter(Boolean);
 
   const scored = index
@@ -97,6 +116,7 @@ function search(query: string, index: SearchEntry[]): SearchEntry[] {
       if (pageLower.includes(q)) score += isPageEntry ? 25 : 5;
       if (textLower.includes(q)) score += 20;
       if (sectionLower.includes(q)) score += 30;
+      if (sectionLower === q) score += 100;
 
       return { entry, score };
     })
@@ -119,12 +139,17 @@ export function SearchModal({
   const searchGeneration = useRef(0);
   const ensureAssistantReady = useAssistantReady();
   const [activeIdx, setActiveIdx] = useState(0);
-  const [index, setIndex] = useState<SearchEntry[]>([]);
+  const [docsIndex, setDocsIndex] = useState<{
+    locale: string;
+    entries: SearchEntry[];
+  } | null>(null);
   const [indexError, setIndexError] = useState<unknown>(null);
   const [retryCount, setRetryCount] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
-  const activeItemRef = useRef<HTMLButtonElement>(null);
+  const activeItemRef = useRef<HTMLButtonElement | HTMLAnchorElement | null>(
+    null,
+  );
   const previousFocusRef = useRef<Element | null>(null);
   const navigate = useNavigate();
   const { locale } = useLocale();
@@ -139,12 +164,44 @@ export function SearchModal({
   const providerStatusCheck = useAgentEngineConfigured(
     shouldCheckProviderStatus,
   );
-  const providerStatus = shouldCheckProviderStatus
-    ? providerStatusCheck.state
-    : "configured";
-  const chatReady = providerStatus === "configured";
+  const chatReady =
+    !shouldCheckProviderStatus || providerStatusCheck.state === "configured";
   const { theme, toggleTheme } = useDocsTheme();
-  const results = search(query, index);
+  const store = useStoreSite();
+  const storePath = useStorePath();
+  const modCopy = useModCopy();
+  const docs = docsIndex?.locale === locale ? docsIndex.entries : null;
+  const catalog: SearchResult[] =
+    store && query.trim()
+      ? [
+          ...storeApps.map(
+            (app): SearchResult => ({
+              kind: "app",
+              page: t("store.apps"),
+              path: storePath("/apps/store/" + app.id),
+              section: app.name,
+              sectionId: "",
+              text: t(`store.summaries.${app.id}`),
+              keywords: app.id + " " + app.category,
+            }),
+          ),
+          ...mods.map(
+            (mod): SearchResult => ({
+              kind: "mod",
+              page: t("guides.mods"),
+              path: modHref(storePath, mod),
+              section: modCopy.name(mod.id),
+              sectionId: "",
+              text: modCopy.summary(mod.id),
+              keywords:
+                mod.id +
+                " " +
+                (mod.app === "t3" ? "T3 Code" : modCopy.appName(mod.app)),
+            }),
+          ),
+        ]
+      : [];
+  const results = search(query, [...catalog, ...(docs ?? [])]);
   const themeSearchTerms = [
     t("theme.toggle"),
     t("theme.light"),
@@ -198,25 +255,20 @@ export function SearchModal({
     submitToAgent(message);
   }, [chatReady, submitting, ensureAssistantReady, onClose, query]);
 
-  const retryProviderStatus = useCallback(() => {
-    window.dispatchEvent(new Event("agent-engine:configured-changed"));
-  }, []);
-
   useEffect(() => {
     if (!open) return;
     let cancelled = false;
     const cached = getCachedSearchIndex(locale);
     if (cached) {
-      setIndex(cached);
+      setDocsIndex({ locale, entries: cached });
       setIndexError(null);
       return;
     }
-    setIndex([]);
     setIndexError(null);
     void loadSearchIndex(locale)
       .then((loaded) => {
         if (cancelled) return;
-        setIndex(loaded);
+        setDocsIndex({ locale, entries: loaded });
         setIndexError(null);
       })
       .catch((error: unknown) => {
@@ -256,9 +308,7 @@ export function SearchModal({
 
   const go = useCallback(
     (entry: SearchEntry) => {
-      void navigate(
-        entry.sectionId ? `${entry.path}#${entry.sectionId}` : entry.path,
-      );
+      void navigate(resultHref(entry));
       onClose();
     },
     [navigate, onClose],
@@ -271,12 +321,16 @@ export function SearchModal({
         onClose();
       } else if (e.key === "ArrowDown") {
         e.preventDefault();
-        const maxIndex = askAiIndex;
+        const maxIndex = Math.max(0, askAiIndex - (chatReady ? 0 : 1));
         setActiveIdx((i) => Math.min(i + 1, maxIndex));
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
         setActiveIdx((i) => Math.max(i - 1, 0));
-      } else if (e.key === "Enter") {
+      } else if (
+        e.key === "Enter" &&
+        e.target === inputRef.current &&
+        !e.isComposing
+      ) {
         e.preventDefault();
         if (showThemeAction && activeIdx === 0) {
           toggleTheme();
@@ -289,7 +343,7 @@ export function SearchModal({
           onClose();
           return;
         }
-        if (activeIdx === askAiIndex) {
+        if (chatReady && activeIdx === askAiIndex) {
           submitAskAi();
           return;
         }
@@ -326,6 +380,7 @@ export function SearchModal({
     results,
     activeIdx,
     askAiIndex,
+    chatReady,
     go,
     onClose,
     resultIndexOffset,
@@ -339,7 +394,13 @@ export function SearchModal({
   const actionButtons = actionItems.map((action, i) => (
     <button
       key={action}
-      ref={i === activeIdx ? activeItemRef : undefined}
+      ref={
+        i === activeIdx
+          ? (node) => {
+              activeItemRef.current = node;
+            }
+          : undefined
+      }
       type="button"
       onClick={() => {
         if (action === "theme") toggleTheme();
@@ -440,25 +501,14 @@ export function SearchModal({
         {/* results */}
         <div className="max-h-[400px] overflow-y-auto">
           {query.trim() ? actionButtons : null}
-          {indexError ? (
-            <div className="px-4 py-8 text-center text-sm text-[var(--fg-secondary)]">
-              <p className="mb-3">{t("search.loadError")}</p>
-              <button
-                type="button"
-                onClick={() => setRetryCount((count) => count + 1)}
-                className="inline-flex items-center rounded-md border border-[var(--docs-border)] px-3 py-1.5 text-xs text-[var(--fg)] transition hover:border-[var(--fg-secondary)]"
-              >
-                {t("search.retry")}
-              </button>
-            </div>
-          ) : query.trim() === "" ? (
+          {query.trim() === "" ? (
             <div className="px-4 pt-8 text-center text-sm text-[var(--fg-secondary)]">
               {t("search.empty")}
               <div className="-mx-4 mt-6 border-t border-[var(--docs-border)] py-2">
                 {actionButtons}
               </div>
             </div>
-          ) : results.length === 0 && actionItems.length === 0 ? (
+          ) : docs && results.length === 0 && actionItems.length === 0 ? (
             <div className="px-4 py-8 text-center text-sm text-[var(--fg-secondary)]">
               <p className="mb-3">{t("search.noResults", { query })}</p>
               <Link
@@ -471,138 +521,155 @@ export function SearchModal({
             </div>
           ) : (
             <div className={results.length > 0 ? "py-2" : undefined}>
-              {results.map((entry, i) => (
-                <button
-                  key={`${entry.path}-${entry.sectionId}`}
-                  ref={
-                    i + resultIndexOffset === activeIdx
-                      ? activeItemRef
-                      : undefined
-                  }
-                  onClick={() => go(entry)}
-                  onMouseEnter={() => setActiveIdx(i + resultIndexOffset)}
-                  className={`flex w-full flex-col gap-1 px-4 py-3 text-start transition ${
-                    i + resultIndexOffset === activeIdx
-                      ? "bg-[var(--docs-accent)]/10"
-                      : "hover:bg-[var(--bg-secondary)]"
-                  }`}
-                >
-                  <div className="flex items-center gap-2">
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke={
-                        i + resultIndexOffset === activeIdx
-                          ? "var(--docs-accent)"
-                          : "var(--fg-secondary)"
-                      }
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="shrink-0"
-                      aria-hidden="true"
-                    >
-                      <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
-                      <polyline points="13 2 13 9 20 9" />
-                    </svg>
-                    {entry.section !== entry.page && (
-                      <>
-                        <span className="text-xs text-[var(--fg-secondary)]">
-                          {entry.page}
-                        </span>
-                        <span className="text-xs text-[var(--fg-secondary)]">
-                          ›
-                        </span>
-                      </>
-                    )}
-                    <span
-                      className={`text-sm font-medium ${i + resultIndexOffset === activeIdx ? "text-[var(--docs-accent)]" : "text-[var(--fg)]"}`}
-                    >
-                      {entry.section}
-                    </span>
-                    {i + resultIndexOffset === activeIdx && (
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="var(--fg-secondary)"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="ms-auto shrink-0 rtl:-scale-x-100"
+              {results.map((entry, i) => {
+                const Icon =
+                  entry.kind === "app"
+                    ? IconApps
+                    : entry.kind === "mod"
+                      ? IconPuzzle
+                      : IconFileText;
+                return (
+                  <Link
+                    to={resultHref(entry)}
+                    data-an-prefetch="viewport"
+                    key={`${entry.path}-${entry.sectionId}`}
+                    ref={
+                      i + resultIndexOffset === activeIdx
+                        ? (node) => {
+                            activeItemRef.current = node;
+                          }
+                        : undefined
+                    }
+                    onClick={(event: MouseEvent<HTMLAnchorElement>) => {
+                      if (
+                        !event.metaKey &&
+                        !event.ctrlKey &&
+                        !event.shiftKey &&
+                        !event.altKey
+                      )
+                        onClose();
+                    }}
+                    onMouseEnter={() => setActiveIdx(i + resultIndexOffset)}
+                    className={`flex w-full flex-col gap-1 px-4 py-3 text-start no-underline transition ${
+                      i + resultIndexOffset === activeIdx
+                        ? "bg-[var(--docs-accent)]/10"
+                        : "hover:bg-[var(--bg-secondary)]"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <Icon
+                        size={14}
+                        stroke={1.5}
+                        className="shrink-0 text-[var(--fg-secondary)]"
                         aria-hidden="true"
+                      />
+                      {entry.section !== entry.page && (
+                        <>
+                          <span className="text-xs text-[var(--fg-secondary)]">
+                            {entry.page}
+                          </span>
+                          <span className="text-xs text-[var(--fg-secondary)]">
+                            ›
+                          </span>
+                        </>
+                      )}
+                      <span
+                        className={`text-sm font-medium ${i + resultIndexOffset === activeIdx ? "text-[var(--docs-accent)]" : "text-[var(--fg)]"}`}
                       >
-                        <polyline points="9 10 4 15 9 20" />
-                        <path d="M20 4v7a4 4 0 0 1-4 4H4" />
-                      </svg>
-                    )}
-                  </div>
-                  <div className="ps-[22px] text-xs leading-relaxed">
-                    {highlightMatch(entry.text, query)}
-                  </div>
-                </button>
-              ))}
+                        {entry.section}
+                      </span>
+                      {i + resultIndexOffset === activeIdx && (
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="var(--fg-secondary)"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="ms-auto shrink-0 rtl:-scale-x-100"
+                          aria-hidden="true"
+                        >
+                          <polyline points="9 10 4 15 9 20" />
+                          <path d="M20 4v7a4 4 0 0 1-4 4H4" />
+                        </svg>
+                      )}
+                    </div>
+                    <div className="ps-[22px] text-xs leading-relaxed">
+                      {highlightMatch(entry.text, query)}
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+          {query.trim() && !docs && (
+            <div
+              className="px-4 py-3 text-sm text-[var(--fg-secondary)]"
+              role="status"
+            >
+              {indexError ? (
+                <>
+                  {t("search.loadError")}{" "}
+                  <button
+                    type="button"
+                    onClick={() => setRetryCount((count) => count + 1)}
+                    className="underline"
+                  >
+                    {t("search.retry")}
+                  </button>
+                </>
+              ) : (
+                t("search.loading")
+              )}
             </div>
           )}
         </div>
 
-        <div className="border-t border-[var(--docs-border)] py-2">
-          {providerStatus === "missing" ? (
-            <BuilderSetupCard attached fullWidth layout="sidebar" />
-          ) : providerStatus === "unavailable" ? (
-            <div
-              className="mx-3 mb-1 flex items-center justify-between gap-3 rounded-md border border-[var(--docs-border)] bg-[var(--bg-secondary)] px-3 py-2 text-sm text-[var(--fg-secondary)]"
-              role="status"
+        {chatReady && (
+          <div className="border-t border-[var(--docs-border)] py-2">
+            <button
+              ref={
+                activeIdx === askAiIndex
+                  ? (node) => {
+                      activeItemRef.current = node;
+                    }
+                  : undefined
+              }
+              type="button"
+              onClick={() => void submitAskAi()}
+              onMouseEnter={() => setActiveIdx(askAiIndex)}
+              disabled={submitting}
+              aria-busy={submitting}
+              className={`flex w-full items-center gap-3 px-4 py-3 text-start text-sm transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                activeIdx === askAiIndex
+                  ? "bg-[var(--docs-accent)]/10"
+                  : "hover:bg-[var(--bg-secondary)]"
+              }`}
             >
-              <span>{t("agentChat.setup.providerStatusUnavailable")}</span>
-              {providerStatus === "unavailable" ? (
-                <button
-                  type="button"
-                  className="shrink-0 font-medium text-[var(--fg)] underline-offset-4 hover:underline"
-                  onClick={retryProviderStatus}
-                >
-                  {t("agentChat.common.retry")}
-                </button>
-              ) : null}
-            </div>
-          ) : null}
-          <button
-            ref={activeIdx === askAiIndex ? activeItemRef : undefined}
-            type="button"
-            onClick={submitAskAi}
-            onMouseEnter={() => setActiveIdx(askAiIndex)}
-            disabled={!chatReady || submitting}
-            aria-busy={submitting}
-            className={`flex w-full items-center gap-3 px-4 py-3 text-start text-sm transition disabled:cursor-not-allowed disabled:opacity-50 ${
-              activeIdx === askAiIndex
-                ? "bg-[var(--docs-accent)]/10"
-                : "hover:bg-[var(--bg-secondary)]"
-            }`}
-          >
-            <IconMessage
-              size={16}
-              stroke={1.5}
-              className="shrink-0 text-[var(--docs-accent)]"
-              aria-hidden="true"
-            />
-            <span className="min-w-0 truncate font-medium text-[var(--fg)]">
-              {t("header.askAssistant")}
+              <IconMessage
+                size={16}
+                stroke={1.5}
+                className="shrink-0 text-[var(--docs-accent)]"
+                aria-hidden="true"
+              />
+              <span className="min-w-0 truncate font-medium text-[var(--fg)]">
+                {t("header.askAssistant")}
+                {query.trim() ? (
+                  <span className="font-normal text-[var(--fg-secondary)]">
+                    : "{query}"
+                  </span>
+                ) : null}
+              </span>
               {query.trim() ? (
-                <span className="font-normal text-[var(--fg-secondary)]">
-                  : "{query}"
-                </span>
+                <kbd className="ms-auto shrink-0 text-[10px] text-[var(--fg-secondary)]">
+                  ↵
+                </kbd>
               ) : null}
-            </span>
-            {query.trim() ? (
-              <kbd className="ms-auto shrink-0 text-[10px] text-[var(--fg-secondary)]">
-                ↵
-              </kbd>
-            ) : null}
-          </button>
-        </div>
+            </button>
+          </div>
+        )}
       </div>
     </div>,
     document.body,

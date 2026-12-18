@@ -6,165 +6,9 @@ settings:
 
 catalogs:
   default:
-    '@assistant-ui/react':
-      specifier: ^0.12.19
-      version: 0.12.28
-    '@assistant-ui/store':
-      specifier: 0.2.13
-      version: 0.2.13
-    '@assistant-ui/tap':
-      specifier: 0.5.16
-      version: 0.5.16
-    '@modelcontextprotocol/ext-apps':
-      specifier: 2.0.4
-      version: 2.0.4
-    '@playwright/test':
-      specifier: 1.63.0
-      version: 1.63.0
-    '@radix-ui/react-dialog':
-      specifier: ^1.1.19
-      version: 1.1.19
-    '@radix-ui/react-dropdown-menu':
-      specifier: ^2.1.20
-      version: 2.1.20
-    '@radix-ui/react-hover-card':
-      specifier: ^1.1.19
-      version: 1.1.19
-    '@radix-ui/react-popover':
-      specifier: ^1.1.19
-      version: 1.1.19
-    '@radix-ui/react-select':
-      specifier: ^2.3.3
-      version: 2.3.3
-    '@radix-ui/react-tooltip':
-      specifier: ^1.2.12
-      version: 1.2.12
-    '@tabler/icons-react':
-      specifier: 3.44.0
-      version: 3.44.0
-    '@tailwindcss/vite':
-      specifier: ^4.2.4
-      version: 4.3.1
-    '@tiptap/core':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/extension-blockquote':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/extension-bubble-menu':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/extension-code':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/extension-code-block-lowlight':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/extension-collaboration':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/extension-collaboration-caret':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/extension-floating-menu':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/extension-horizontal-rule':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/extension-image':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/extension-link':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/extension-placeholder':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/extension-table':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/extension-table-cell':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/extension-table-header':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/extension-table-row':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/extension-task-item':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/extension-task-list':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/pm':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/react':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/starter-kit':
-      specifier: 3.31.4
-      version: 3.31.4
-    '@tiptap/y-tiptap':
-      specifier: 3.0.7
-      version: 3.0.7
-    '@vitejs/plugin-react':
-      specifier: ^6.0.3
-      version: 6.0.3
-    clsx:
-      specifier: ^2.1.1
-      version: 2.1.1
     h3:
       specifier: ^2.0.1
       version: 2.0.1
-    highlight.js:
-      specifier: ^11.11.1
-      version: 11.11.1
-    linkedom:
-      specifier: ^0.18.13
-      version: 0.18.13
-    listhen:
-      specifier: ^1.9.1
-      version: 1.10.0
-    lowlight:
-      specifier: ^3.3.0
-      version: 3.3.0
-    next-themes:
-      specifier: ^0.4.6
-      version: 0.4.6
-    oxfmt:
-      specifier: 0.56.0
-      version: 0.56.0
-    playwright:
-      specifier: 1.63.0
-      version: 1.63.0
-    react-router:
-      specifier: 8.1.0
-      version: 8.1.0
-    recharts:
-      specifier: ^3.9.2
-      version: 3.9.2
-    sonner:
-      specifier: ^2.0.7
-      version: 2.0.7
-    tailwind-merge:
-      specifier: ^3.5.0
-      version: 3.6.0
-    tailwindcss:
-      specifier: ^4.2.4
-      version: 4.3.1
-    tiptap-markdown:
-      specifier: ^0.9.0
-      version: 0.9.0
-    tsx:
-      specifier: ^4.20.3
-      version: 4.21.0
-    typescript:
-      specifier: npm:@typescript/typescript6@^6.0.2
-      version: 6.0.2
     typescript-7:
       specifier: npm:typescript@^7.0.2
       version: 7.0.2
@@ -174,18 +18,9 @@ catalogs:
     vitest:
       specifier: ^5.1.2
       version: 5.1.2
-    y-protocols:
-      specifier: ^1.0.7
-      version: 1.0.7
-    yaml:
-      specifier: ^2.9.0
-      version: 2.9.0
     yjs:
       specifier: ^13.6.33
       version: 13.6.33
-    zod:
-      specifier: ^4.6.7
-      version: 4.6.7
 
 overrides:
   react: 19.2.7
@@ -2587,6 +2422,18 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.5)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@20.12.0)(jsdom@30.1.2(@noble/hashes@2.4.0)(canvas@3.2.3))(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.1)(tsx@4.23.15)(yaml@2.9.0))
 
+  packages/an-mod:
+    dependencies:
+      '@agent-native/mods':
+        specifier: workspace:*
+        version: link:../mods
+
+  packages/an-mods:
+    dependencies:
+      '@agent-native/mods':
+        specifier: workspace:*
+        version: link:../mods
+
   packages/browser-control-extension-core:
     devDependencies:
       '@types/chrome':
@@ -3372,6 +3219,9 @@ importers:
       '@fontsource-variable/geist-mono':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource-variable/inter':
+        specifier: ^5.3.0
+        version: 5.3.0
       '@radix-ui/react-context-menu':
         specifier: ^2.3.7
         version: 2.3.7(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -3769,6 +3619,18 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.5)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@20.12.0)(jsdom@30.1.2(@noble/hashes@2.4.0)(canvas@3.2.3))(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.1)(tsx@4.23.15)(yaml@2.9.0))
+
+  packages/mods:
+    devDependencies:
+      '@types/node':
+        specifier: ^25.9.2
+        version: 25.9.3
+      tsx:
+        specifier: ^4.21.0
+        version: 4.23.15
+      typescript:
+        specifier: 'catalog:'
+        version: '@typescript/typescript6@6.0.2'
 
   packages/otel:
     dependencies:
@@ -4169,6 +4031,9 @@ importers:
       date-fns:
         specifier: ^4.4.0
         version: 4.4.0
+      drizzle-orm:
+        specifier: '>=0.45.2'
+        version: 0.45.3(@electric-sql/pglite@0.5.9)(@libsql/client@0.15.15)(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.1)(@types/better-sqlite3@7.6.13)(better-sqlite3@12.11.1)(kysely@0.28.17)(pg@8.22.0)(postgres@3.4.9)
       embla-carousel-react:
         specifier: ^8.6.0
         version: 8.6.0(react@19.2.7)
@@ -4193,6 +4058,9 @@ importers:
       openai:
         specifier: ^7.43.0
         version: 7.43.0(google-auth-library@10.7.0)(undici@7.28.0)(ws@8.23.0)(zod@4.6.7)
+      postcss:
+        specifier: '>=8'
+        version: 8.5.32
       qrcode.react:
         specifier: 4.2.0
         version: 4.2.0(react@19.2.7)
@@ -4695,7 +4563,7 @@ importers:
         version: 5.2.8
       '@google/genai':
         specifier: ^1.52.0
-        version: 1.52.0(@modelcontextprotocol/sdk@1.30.0(zod@4.6.7))
+        version: 1.52.0(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))
       '@tabler/icons-react':
         specifier: 'catalog:'
         version: 3.44.0(react@19.2.7)
@@ -5860,7 +5728,7 @@ importers:
     dependencies:
       '@agent-native/core':
         specifier: ^0.219.0
-        version: 0.219.0(733dc8aba90458bece27834cd96424ce)
+        version: 0.219.0(9a61196bda63a7961bae16b88e93c274)
       postgres:
         specifier: ^3.4.9
         version: 3.4.9
@@ -7684,7 +7552,7 @@ importers:
         version: 5.2.7
       '@google/genai':
         specifier: ^1.42.0
-        version: 1.52.0(@modelcontextprotocol/sdk@1.30.0(zod@4.6.7))
+        version: 1.52.0(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))
       '@tabler/icons-react':
         specifier: 'catalog:'
         version: 3.44.0(react@19.2.7)
@@ -8247,8 +8115,8 @@ packages:
   '@agent-native/agentkit@0.219.0':
     resolution: {integrity: sha512-aMCbnImC617tDfQrEyUuSy5gbdaBILacVgnHBIVYF5jikIWqCIUyYHvQMvhNCsMYlrcjkWBL9Y7ETs3ub5Cm5w==}
 
-  '@agent-native/core-corpus@0.237.2':
-    resolution: {integrity: sha512-5zQ0tMLtisuhcVKPRvC9JaK/YfkbqhH6DxFW1tdFGT0G7PTIQ19/1/Zu2xXxEqz+8za74TA1le8J+yw+joy1RQ==}
+  '@agent-native/core-corpus@0.245.0':
+    resolution: {integrity: sha512-VaFIXFSfTR2JEdvrHClri+5l0kh1QwmjaToh9qn9I1vZcCvoAIuHzlj1omICcprYcetss1y0TH+EhoCUD5d78A==}
 
   '@agent-native/core@0.219.0':
     resolution: {integrity: sha512-twQ73+RmBujEvC4O1ezowkADUK83jfMO71E7KMqBbNENWbItZfBmS1czOEtT1MVEgyZOFRtrQ0lyCQBgpSFWTA==}
@@ -11709,16 +11577,6 @@ packages:
       react:
         optional: true
       react-dom:
-        optional: true
-
-  '@modelcontextprotocol/sdk@1.30.0':
-    resolution: {integrity: sha512-xKd8OIzlqNzcqcNumGAa6g+PW2kjD5vrpcKOnfldAUPP3j7lnqMPwlTXQm8gF+UwH72z0lqaRbjr9hqGz0eITA==}
-    engines: {node: '>=18'}
-    peerDependencies:
-      '@cfworker/json-schema': ^4.1.1
-      zod: ^3.25 || ^4.0
-    peerDependenciesMeta:
-      '@cfworker/json-schema':
         optional: true
 
   '@modelcontextprotocol/sdk@1.32.2':
@@ -25696,10 +25554,10 @@ snapshots:
       '@ag-ui/core': 0.0.59
       '@noble/hashes': 2.4.0
 
-  '@agent-native/core-corpus@0.237.2':
+  '@agent-native/core-corpus@0.245.0':
     optional: true
 
-  '@agent-native/core@0.219.0(733dc8aba90458bece27834cd96424ce)':
+  '@agent-native/core@0.219.0(9a61196bda63a7961bae16b88e93c274)':
     dependencies:
       '@agent-native/agentkit': 0.219.0
       '@agent-native/recap-cli': 0.5.88(playwright@1.63.0)
@@ -25754,7 +25612,7 @@ snapshots:
       yjs: 13.6.33
       zod: 4.6.7
     optionalDependencies:
-      '@agent-native/core-corpus': 0.237.2
+      '@agent-native/core-corpus': 0.245.0
       '@ai-sdk/anthropic': 3.0.86(zod@4.6.7)
       '@ai-sdk/cohere': 3.0.39(zod@4.6.7)
       '@ai-sdk/google': 3.0.152(zod@4.6.7)
@@ -28741,14 +28599,14 @@ snapshots:
 
   '@fontsource/poppins@5.2.7': {}
 
-  '@google/genai@1.52.0(@modelcontextprotocol/sdk@1.30.0(zod@4.6.7))':
+  '@google/genai@1.52.0(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))':
     dependencies:
       google-auth-library: 10.7.0
       p-retry: 4.6.2
       protobufjs: 7.6.4
       ws: 8.22.0
     optionalDependencies:
-      '@modelcontextprotocol/sdk': 1.30.0(zod@4.6.7)
+      '@modelcontextprotocol/sdk': 1.32.2(zod@4.6.7)
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -28757,7 +28615,6 @@ snapshots:
   '@hono/node-server@1.19.14(hono@4.12.27)':
     dependencies:
       hono: 4.12.27
-    optional: true
 
   '@hookform/resolvers@5.4.0(react-hook-form@7.80.0(react@19.2.7))':
     dependencies:
@@ -29042,7 +28899,7 @@ snapshots:
 
   '@img/sharp-wasm32@0.34.5':
     dependencies:
-      '@emnapi/runtime': 1.11.1
+      '@emnapi/runtime': 1.11.3
     optional: true
 
   '@img/sharp-wasm32@0.35.3':
@@ -29374,29 +29231,6 @@ snapshots:
       '@modelcontextprotocol/server': 2.4.0
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)
-
-  '@modelcontextprotocol/sdk@1.30.0(zod@4.6.7)':
-    dependencies:
-      '@hono/node-server': 1.19.14(hono@4.12.27)
-      ajv: 8.20.0
-      ajv-formats: 3.0.1(ajv@8.20.0)
-      content-type: 1.0.5
-      cors: 2.8.6
-      cross-spawn: 7.0.6
-      eventsource: 3.0.7
-      eventsource-parser: 3.1.1
-      express: 5.2.1
-      express-rate-limit: 8.5.2(express@5.2.1)
-      hono: 4.12.27
-      jose: 6.2.3
-      json-schema-typed: 8.0.2
-      pkce-challenge: 5.0.1
-      raw-body: 3.0.2
-      zod: 4.6.7
-      zod-to-json-schema: 3.25.2(zod@4.6.7)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
 
   '@modelcontextprotocol/sdk@1.32.2(zod@4.6.7)':
     dependencies:
@@ -35593,7 +35427,7 @@ snapshots:
 
   '@types/ws@8.18.1':
     dependencies:
-      '@types/node': 25.9.3
+      '@types/node': 22.20.0
 
   '@types/yargs-parser@21.0.3': {}
 
@@ -36333,9 +36167,9 @@ snapshots:
       obug: 3.0.0
       std-env: 4.3.0
       tinyrainbow: 3.2.0
-      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.5)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@20.12.0)(jsdom@30.1.2(@noble/hashes@2.4.0)(canvas@3.2.3))(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.1)(tsx@4.21.0)(yaml@2.9.0))
+      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@22.20.0)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@20.12.0)(jsdom@29.1.1(@noble/hashes@2.4.0)(canvas@3.2.3))(vite@8.3.8(@types/node@22.20.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.1)(tsx@4.21.0)(yaml@2.9.0))
     optionalDependencies:
-      '@vitest/browser': 5.1.2(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.1)(tsx@4.21.0)(yaml@2.9.0))(vitest@5.1.2)
+      '@vitest/browser': 5.1.2(vite@8.3.8(@types/node@22.20.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.1)(tsx@4.21.0)(yaml@2.9.0))(vitest@5.1.2)
 
   '@vitest/expect@3.2.4':
     dependencies:
@@ -36490,7 +36324,7 @@ snapshots:
       pathe: 2.0.3
       sirv: 3.0.2
       tinyrainbow: 3.2.0
-      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.5)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@20.12.0)(jsdom@30.1.2(@noble/hashes@2.4.0)(canvas@3.2.3))(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.1)(tsx@4.21.0)(yaml@2.9.0))
+      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@22.20.0)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@20.12.0)(jsdom@29.1.1(@noble/hashes@2.4.0)(canvas@3.2.3))(vite@8.3.8(@types/node@22.20.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.1)(tsx@4.21.0)(yaml@2.9.0))
 
   '@vitest/utils@3.2.4':
     dependencies:
@@ -37326,7 +37160,7 @@ snapshots:
 
   buffer-image-size@0.6.4:
     dependencies:
-      '@types/node': 25.9.3
+      '@types/node': 22.20.0
 
   buffer@5.7.1:
     dependencies:
@@ -37731,7 +37565,6 @@ snapshots:
     dependencies:
       object-assign: 4.1.1
       vary: 1.1.2
-    optional: true
 
   cose-base@1.0.3:
     dependencies:
@@ -39251,7 +39084,6 @@ snapshots:
     dependencies:
       express: 5.2.1
       ip-address: 10.2.0
-    optional: true
 
   express@5.2.1:
     dependencies:
@@ -39725,13 +39557,13 @@ snapshots:
 
   happy-dom@20.12.0:
     dependencies:
-      '@types/node': 25.9.3
+      '@types/node': 22.20.0
       '@types/whatwg-mimetype': 3.0.2
       '@types/ws': 8.18.1
       buffer-image-size: 0.6.4
       entities: 7.0.1
       whatwg-mimetype: 3.0.0
-      ws: 8.22.0
+      ws: 8.23.0
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -39869,8 +39701,7 @@ snapshots:
 
   hls.js@1.6.16: {}
 
-  hono@4.12.27:
-    optional: true
+  hono@4.12.27: {}
 
   hookable@6.1.1: {}
 
@@ -40128,8 +39959,7 @@ snapshots:
 
   iobuffer@5.4.0: {}
 
-  ip-address@10.2.0:
-    optional: true
+  ip-address@10.2.0: {}
 
   ipaddr.js@1.9.1: {}
 
@@ -40436,8 +40266,7 @@ snapshots:
 
   json-schema-traverse@1.0.0: {}
 
-  json-schema-typed@8.0.2:
-    optional: true
+  json-schema-typed@8.0.2: {}
 
   json-schema@0.4.0: {}
 
@@ -40858,9 +40687,9 @@ snapshots:
 
   magicast@0.5.5:
     dependencies:
-      '@babel/parser': 7.29.7
-      '@babel/types': 7.29.7
-      source-map-js: 1.2.2
+      '@babel/parser': 7.29.15
+      '@babel/types': 7.29.15
+      source-map-js: 1.2.4
 
   makeerror@1.0.12:
     dependencies:
@@ -44112,7 +43941,7 @@ snapshots:
     dependencies:
       '@img/colour': 1.1.0
       detect-libc: 2.1.2
-      semver: 7.8.0
+      semver: 7.8.5
     optionalDependencies:
       '@img/sharp-darwin-arm64': 0.34.5
       '@img/sharp-darwin-x64': 0.34.5
@@ -46355,7 +46184,6 @@ snapshots:
   zod-to-json-schema@3.25.2(zod@4.6.7):
     dependencies:
       zod: 4.6.7
-    optional: true
 
   zod@3.25.76: {}
 

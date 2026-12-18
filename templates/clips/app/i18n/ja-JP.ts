@@ -1517,6 +1517,7 @@ const messages = {
     transcript: "文字起こし",
     comment: "コメント",
     titleOrDescription: "タイトルまたは説明",
+    meaning: "意味が近い",
     matchAt: "動画内の {{time}} に一致",
   },
   organizationSwitcher: {
@@ -1784,6 +1785,10 @@ const messages = {
     editLabel: "Edit clip title (ローカライズ済み)",
   },
   chapterList: {
+    intro: "はじめに",
+    copyChapters: "チャプターをコピー",
+    loopSelection: "選択範囲をループ再生",
+    stopLoop: "ループ再生を停止",
     add: "チャプターを追加",
     editLabel: "チャプターを編集",
     placeholder: "0:00 はじめに\n1:30 次のセクション",

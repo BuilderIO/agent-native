@@ -1091,10 +1091,23 @@ export default {
     },
   },
   anStudioLimit: {
-    daily: "Has usado los créditos de hoy. Se restablecen a las {{time}}.",
-    monthly:
-      "Tu espacio de trabajo ha usado los créditos de este mes. Se restablecen a las {{time}}.",
-    apps: "Has alcanzado el límite de {{count}} aplicaciones. Elimina una para crear otra.",
+    daily: "Te has quedado sin créditos hasta {{time}}",
+    monthly: "Tu espacio de trabajo se ha quedado sin créditos hasta {{time}}",
+    apps: "Has alcanzado el límite de {{count}} apps",
+    creditsBody:
+      "El agente necesita créditos para crear o actualizar apps. Puedes seguir editando tus diseños a mano. Tu prompt sigue en el cuadro.",
+    creditsBodyJoined:
+      "El agente necesita créditos para crear o actualizar apps. Puedes seguir editando tus diseños a mano. Tu prompt sigue en el cuadro. Ya tenemos registrada tu solicitud anterior para la lista de espera.",
+    appsBody:
+      "Elimina una app que ya no necesites para hacer sitio, o únete a la lista de espera para más apps. Tu prompt sigue en el cuadro.",
+    appsBodyJoined:
+      "Elimina una app que ya no necesites para hacer sitio. Tu prompt sigue en el cuadro. Ya tenemos registrada tu solicitud anterior para la lista de espera.",
+    joinWaitlist: "Unirme a la lista de espera",
+    ok: "Aceptar",
+    done: "Listo",
+    close: "Cerrar",
+    joinedTitle: "Estás en la lista de espera",
+    joinFailed: "No se pudo unir a la lista de espera. Inténtalo de nuevo.",
     deleteApp: "Eliminar una app antigua",
   },
   appRuns: {
@@ -1404,38 +1417,11 @@ export default {
       },
       unreadable: "No se pudo leer la página para capturarla.",
       failed: "No se pudo capturar en el lienzo.",
-      refreshed: "{{name}} actualizado desde la app",
-      refreshedBuild:
-        "{{name}} actualizado: {{landed}} aplicados, {{missed}} fallidos",
-      pending: "{{count}} pendientes",
-      pendingHint:
-        "Editado en el lienzo. Estas ediciones no están en el código de la app.",
-      codeChanged: "Código cambiado",
-      codeChangedHint:
-        "Un agente cambió el código de este marco. Ábrelo en Interact o actualiza la copia del lienzo.",
-      building: "Compilando",
-      buildFailed: "Error al compilar",
-      statusUnknown: "Estado desconocido",
       notInPreview: "No está en la vista previa",
       notInPreviewAtWidth: "No está en la vista previa con este ancho",
-      statusUnknownHint:
-        "No se pudo comprobar si el código de este marco cambió.",
-      origin: "Capturado de",
       originWidth: "{{width}} px de ancho",
       askAgent: "Preguntar al agente",
       openInInteract: "Abrir en Interact",
-      buildFrame: "Compilar este marco",
-      refreshKeep: "Conservar mis ediciones",
-      refreshReplace: "Reemplazar con la nueva captura",
-      refreshNew: "Capturar como marco nuevo",
-      replaceConfirmTitle: "¿Quitar tus ediciones de este marco?",
-      replaceConfirmDescription:
-        "Al reemplazarlo con la nueva captura se descartan las ediciones que hiciste aquí. No se puede deshacer.",
-      refreshReplaceAction: "Reemplazar",
-      refreshUnplaced:
-        "Algunas ediciones de {{name}} no se pudieron conservar. El agente las está aplicando.",
-      refreshUnplacedPrompt:
-        "Al actualizar {{name}} no se pudieron aplicar estas ediciones a la nueva captura. Aplica cada una en ese marco con edit-design y cuéntame qué hiciste:\n{{edits}}",
       deleteFrame: "Eliminar marco",
       captured: "Capturado en el lienzo como {{name}}",
       showOnCanvas: "Mostrar en el lienzo",
@@ -1775,36 +1761,41 @@ export default {
       binary: "Archivo binario",
       select: "Selecciona un archivo",
     },
+    liveFrame: {
+      badge: "En vivo: la app en ejecución",
+      building: "Compilando",
+      locked: "Esta es la app en vivo. No se puede editar.",
+      makeCopy: "Hacer una copia",
+      inspectorTitle: "En vivo · {{route}}",
+      inspectorBody:
+        "La app en ejecución. Se actualiza cada vez que cambia la app. Navégala en Interactuar; no se puede editar.",
+      built: "{{name}} compilado en {{route}}",
+      copyOf: "Copia de {{route}}",
+      made: "Creada",
+      differs: "Diferencias con la versión en vivo",
+      frames_one: "{{count}} marco",
+      frames_many: "{{count}} marcos",
+      frames_other: "{{count}} marcos",
+    },
+    buildChip: {
+      placeholder: "Pregunta o cambia la selección…",
+      note: "Añade una nota (opcional)",
+      label: "Compilar {{name}} · {{detail}}",
+      places_one: "{{count}} lugar",
+      places_many: "{{count}} lugares",
+      places_other: "{{count}} lugares",
+      overlap: "Ambos cambian {{route}}. El agente los combinará.",
+      stale:
+        "Esta copia se basa en {{route}} de {{time}}. La app ha cambiado desde entonces.",
+      buildOnLatest: "Compilar sobre lo último",
+      refreshFirst: "Actualizar la copia primero",
+      send: "Enviar",
+      remove: "Quitar",
+    },
     build: {
-      trigger: "Build",
-      dismiss: "Descartar cambio",
-      retry: "Reintentar",
-      text: "Texto",
-      loadError: "No se pudieron cargar tus cambios",
-      truncated: "Solo se revisan los primeros 50 frames en busca de cambios",
-      cannotDismiss: "Este cambio no se puede descartar aquí",
-      added: "Añadido",
-      removed: "Eliminado",
       copies: "Build cambia las {{count}} copias",
       justThisOne: "Solo este",
       justThisOneFailed: "No se pudo cambiar este ajuste",
-      run: "Ejecutar Build",
-      finished: "Build terminado",
-      nothingToBuild: "No hay cambios pendientes para compilar",
-      result:
-        "{{landed}} aplicados, {{missed}} fallidos, {{waiting}} esperando actualización",
-      files: "Archivos modificados: {{files}}",
-      filesUnknown: "No se sabe qué archivos cambiaron",
-      statusLanded: "En el código",
-      statusMissed: "No encontrado",
-      statusSent: "Enviado",
-      statusNotSent: "No enviado",
-      statusFailed: "No aplicado",
-      discard: "Descartar",
-      checkAppTitle: "¿Reintentar este cambio?",
-      checkAppDescription:
-        "Builder puede seguir aplicando este cambio. Revisa primero la app.",
-      checkAppCancel: "Cancelar",
       textFromData:
         "Este texto viene de datos. Build lo cambiará donde se definen esos datos.",
     },
@@ -2531,6 +2522,8 @@ export default {
     copyAgentPrompt: "Copiar prompt del agente",
   },
   layersPanel: {
+    stressText: "Alargar texto",
+    checkTapZones: "Revisar zonas táctiles",
     title: "Capas",
     screens: "Marcos",
     pages: "Páginas",
@@ -3492,9 +3485,14 @@ export default {
   fusionApp: {
     banner: {
       starting: "Iniciando tu app…",
-      building: "Creando tu app…",
       buildFailed: "No se pudo crear tu app",
       retry: "Reintentar",
+    },
+    setup: {
+      title: "Configurando tu app",
+      project: "Preparando tu proyecto",
+      install: "Instalando lo necesario",
+      start: "Iniciando tu app",
     },
     menu: {
       previewOrPublish: "Previsualizar o publicar la app",

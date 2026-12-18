@@ -7,6 +7,9 @@ const h3 = vi.hoisted(() => ({
 }));
 
 vi.mock("@agent-native/core/server", () => ({
+  startGoogleVerification: vi.fn(
+    async () => new Response(null, { status: 403 }),
+  ),
   DESKTOP_OAUTH_HANDOFF_HEADER: "x-agent-native-oauth-handoff",
   desktopOAuthHandoffScheme: (value: unknown) =>
     value === "agentnative-app" ? value : undefined,
@@ -65,6 +68,14 @@ describe("Clips Google sign-in start from Desktop", () => {
     vi.clearAllMocks();
   });
 
+  it("delegates verification without starting a normal sign-in", async () => {
+    h3.getMethod.mockReturnValue("GET");
+    h3.getQuery.mockReturnValue({ verification: "1" });
+    const response = await authUrl({} as never);
+    expect(response).toMatchObject({ status: 403 });
+    expect(core.startGoogleVerification).toHaveBeenCalledOnce();
+    expect(core.resolveGoogleSignInCredentials).not.toHaveBeenCalled();
+  });
   it("marks a Desktop flow for the system browser and binds it to the app view", async () => {
     request({ "x-agent-native-oauth-handoff": "agentnative-app" }, {});
     await authUrl({} as never);

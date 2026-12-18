@@ -26,17 +26,18 @@ const locales = {
   zhTW,
 };
 
+// oracle-change(packages/docs/tests/footer-tagline.test.ts): the footer now repeats the homepage headline instead of the store title, which became the search title.
 describe("footer tagline", () => {
-  it("is the English store headline", () => {
-    expect(enUS.homepage.footer.tagline).toBe(
-      "Apps that adapt to every person.",
-    );
+  it("is the English homepage headline", () => {
+    expect(enUS.homepage.footer.tagline).toBe("Your apps should adapt to you.");
   });
 
   it.each(Object.entries(locales))(
-    "%s reuses its translated store title",
+    "%s reuses its translated homepage headline",
     (_, locale) => {
-      expect(locale.homepage.footer.tagline).toBe(locale.store.title);
+      expect(locale.homepage.footer.tagline).toBe(
+        locale.desktopHome.title.replace("{{word}}", locale.desktopHome.word),
+      );
     },
   );
 });

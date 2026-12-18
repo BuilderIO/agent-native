@@ -689,7 +689,7 @@ export default {
     uploadFile: "上傳檔案",
     googleSheetsExport: "Google Sheets 匯出",
     googleSheetsExportDescription:
-      "透過共用的 Google 連線將儀表板報告匯出至 Google Sheets。",
+      "將儀表板報告匯出至您自己 Google 雲端硬碟中的 Google Sheets。",
     connected: "已連線",
     googleSheets: "Google Sheets",
     open: "開啟",
@@ -1458,6 +1458,10 @@ export default {
     promoteCustomBlockMessage:
       "將自訂區塊「{{title}}」提升為可重複使用的原生 Analytics 應用程式碼。",
     fullScreen: "全螢幕",
+    viewData: "檢視資料",
+    panelViewLabel: "面板檢視",
+    chartView: "圖表",
+    dataView: "資料",
     refresh: "重新整理",
     refreshing: "正在重新整理...",
     updating: "更新中",
@@ -2114,6 +2118,11 @@ export default {
   semanticLayer: {
     addDefinition: "新增定義",
     adminOnlyNote: "只有組織管理員可以修改定義。",
+    dbtEmpty: "尚無 dbt 指標。",
+    dbtLoadFailed: "無法載入 dbt 指標。請再試一次。",
+    dbtNotConnected: "在 設定 › 整合 中連接 dbt Cloud，即可在此列出其指標。",
+    dbtPartial: "部分 dbt 指標無法讀取。",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "定義",
     edit: "編輯",
     editNamed: "編輯 {{name}}",

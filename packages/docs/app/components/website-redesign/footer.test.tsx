@@ -6,8 +6,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
-import { templates } from "../TemplateCard";
-import { FOOTER_APPS, Footer } from "./footer";
+import { Footer } from "./footer";
 
 vi.mock("@agent-native/toolkit/app/feedback", () => ({
   FeedbackButton: () => null,
@@ -52,38 +51,43 @@ function hrefOf(name: string): string | null {
   return screen.getByRole("link", { name }).getAttribute("href");
 }
 
+// oracle-change(packages/docs/app/components/website-redesign/footer.test.tsx): the footer no longer lists each framework template; it links the Store, Mods, framework docs, resources, community and company pages instead.
 describe("Footer", () => {
-  it("lists the same apps as the app catalog", () => {
-    expect(FOOTER_APPS).toEqual(
-      templates.map(({ slug, name }) => ({ slug, name })),
+  it("leads with apps and mods, then the framework", () => {
+    const { container } = renderFooter("en-US");
+
+    const headings = Array.from(container.querySelectorAll("footer nav")).map(
+      (nav) => nav.getAttribute("aria-label"),
     );
+    expect(headings).toEqual([
+      "Apps",
+      "Framework",
+      "Resources",
+      "Community",
+      "Company",
+    ]);
+    expect(hrefOf("Browse all apps")).toBe("/apps/");
+    expect(hrefOf("Mods")).toBe("/apps/mods/");
+    expect(hrefOf("Overview")).toBe("/framework/");
   });
 
-  it("links every app page, About, and the key docs", () => {
+  it("links About and the key docs", () => {
     renderFooter("en-US");
 
-    for (const app of FOOTER_APPS) {
-      expect(hrefOf(app.name)).toBe(`/apps/${app.slug}/`);
-    }
     expect(hrefOf("About Agent-Native")).toBe("/about/");
     expect(hrefOf("What is Agent-Native?")).toBe("/docs/what-is-agent-native/");
     expect(hrefOf("Key Concepts")).toBe("/docs/key-concepts/");
+    expect(hrefOf("Articles")).toBe("/articles/");
   });
 
-  it.each([
-    ["en-US", "/download/"],
-    ["es-ES", "/es-es/download/"],
-  ] as const)(
-    "omits the workspace control plane on the %s download page",
-    (locale, path) => {
-      renderFooter(locale, path);
+  it("no longer lists individual framework templates", () => {
+    renderFooter("en-US");
 
-      expect(screen.queryByRole("link", { name: "Dispatch" })).toBeNull();
-      expect(hrefOf("Chat")).toContain("/apps/chat/");
-    },
-  );
+    expect(screen.queryByRole("link", { name: "Slides" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Dispatch" })).toBeNull();
+  });
 
-  it("keeps the new links in the reader's locale", () => {
+  it("keeps the links in the reader's locale", () => {
     const { container } = renderFooter("es-ES");
 
     const hrefs = Array.from(
@@ -91,7 +95,8 @@ describe("Footer", () => {
     ).map((link) => link.getAttribute("href"));
     expect(hrefs).toEqual(
       expect.arrayContaining([
-        "/es-es/apps/chat/",
+        "/es-es/apps/",
+        "/es-es/apps/mods/",
         "/es-es/articles/",
         "/es-es/use-cases/",
         "/es-es/about/",

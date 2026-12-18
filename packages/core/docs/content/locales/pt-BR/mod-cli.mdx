@@ -1,0 +1,61 @@
+---
+title: "Mod CLI e habilidades do agente"
+description: "A Mod CLI oferece uma cópia local de um aplicativo de código aberto. Adicione um recurso em uma branch do Git pelo terminal ou com um agente de código."
+---
+
+# Mod CLI e habilidades do agente
+
+A Mod CLI oferece uma cópia pessoal de um aplicativo de código aberto. Neste início rápido, você adicionará [Paste table](/apps/mods/excalidraw-paste-table/) ao Excalidraw para colar células de planilha em uma tela. A mudança fica em uma branch do Git separada.
+
+## Configure a CLI {#setup}
+
+Para instalar e abrir esta versão do Excalidraw, use a versão mais recente do Node.js 22.x (a partir da 22.18) e o Yarn Classic 1.22.22. Configure seu nome e e-mail no Git. A CLI 0.1.0 pode avisar que espera o Node 24, mas o aplicativo exige o Node 22 ou anterior.
+
+Execute `npx an-mod` ou use o pacote `npx @agent-native/mods`.
+
+## Experimente o Paste table {#paste-table}
+
+Revise o [código-fonte do Excalidraw](https://github.com/excalidraw/excalidraw) antes de executar seus scripts.
+
+Com `an-mod` 0.1.0, use `find` e execute `add` na cópia de destino. O exemplo usa a pasta de instalação padrão.
+
+```bash
+npx an-mod install excalidraw
+npx an-mod find "paste table"
+cd ~/.agent-native/apps/excalidraw
+npx an-mod add excalidraw-paste-table --plan
+```
+
+Confira o alvo, os arquivos e a base no plano. Quando eles corresponderem ao que você deseja, aplique o patch e abra o resultado.
+
+```bash
+npx an-mod add excalidraw-paste-table
+npx an-mod open excalidraw
+```
+
+Copie duas linhas de células, cole-as na tela e escolha **Table**. Edite uma célula para verificar que a tabela funciona. Para desfazer a última mudança, execute `npx an-mod rollback`.
+
+## Configure as habilidades do agente {#skills}
+
+Execute este comando na pasta do projeto para instalar as quatro habilidades.
+
+```bash
+npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
+```
+
+Se `npx an-mod --help` listar `skills install`, você também pode usar este atalho.
+
+```bash
+npx an-mod skills install
+```
+
+A instalação disponibiliza as habilidades. Se o agente aceitar comandos com barra, experimente um exemplo por vez. Caso contrário, peça ao agente para usar a habilidade pelo nome. Pule as etapas que já concluiu no terminal.
+
+| Teste no chat                                                      | O que o agente faz                                                                                |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | Prepara uma cópia editável do Excalidraw e informa o caminho.                                     |
+| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Busca Paste table e verifica se inclui um patch de código-fonte.                                  |
+| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | Aplica o patch em uma branch separada e mostra as alterações.                                     |
+| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | Empacota as alterações como `my-mod` e mostra o destino. O envio exige sua autorização explícita. |
+
+A [referência da CLI](/docs/mod-cli-reference/) lista os comandos, as flags e os códigos de saída para scripts.

@@ -34,7 +34,7 @@ style.imagery; // image direction for the selected imagery role
 
 `designGuides` हर `guideIdSchema` मान को उस विषय के संक्षिप्त मार्गदर्शन से जोड़ता है, जैसे `charts`, `mobile` या `interaction`। इस टेक्स्ट में किसी उत्पाद टूल का नाम नहीं है। जिस होस्ट के पास किसी प्रविष्टि के लिए अपने टूल हैं, जैसे Design का `edit` और `multi-screen` मार्गदर्शन, वह `designGuides` को स्प्रेड करके उन प्रविष्टियों को बदल सकता है।
 
-`experimentDirection(planningStep?)` एक निर्माण अनुरोध के लिए Diverge के निर्देश लौटाता है। `planningStep` वैकल्पिक टेक्स्ट है जो होस्ट की प्लानिंग कॉल का नाम बताता है और उस वाक्य से पहले जोड़ा जाता है जो उसके `direction` और `outline` को भरता है।
+`experimentDirection(planningStep?)` एक निर्माण अनुरोध के लिए Diverge के निर्देश लौटाता है। `planningStep` वैकल्पिक टेक्स्ट है जो होस्ट की प्लानिंग कॉल का नाम बताता है और उस वाक्य से पहले जोड़ा जाता है जो उसके `direction` और `outline` को भरता है। `plannedExperimentDirection()` प्लानिंग कॉल के अपने परिणाम के लिए वही टेक्स्ट लौटाता है, उस वाक्य के बिना जो `direction` और `outline` को भरता है।
 
 ## रेंडर जाँच
 
