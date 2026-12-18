@@ -1372,7 +1372,7 @@ describe("head style order for an appended :root style", () => {
             Array.from(document.querySelectorAll("head style"))
               .map((node) => node.textContent)
               .filter((text) => text.startsWith(":root"))
-              .at(-1),
+              .pop(),
           ),
         ).toBe(":root{--c:blue}");
       });
