@@ -84,7 +84,9 @@ async function writeRef(
          target_key, storage_fingerprint, created_at, updated_at, cleanup_id)
       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $8, $9)
       ON CONFLICT (staging_key, upload_id, byte_offset, byte_length) DO UPDATE SET
-        cleanup_id = COALESCE(excluded.cleanup_id, multipart_staging_parts.cleanup_id),
+        cleanup_id = CASE WHEN multipart_staging_parts.cleanup_id IS NULL
+                          THEN excluded.cleanup_id
+                          ELSE COALESCE(excluded.cleanup_id, $10) END,
         updated_at = CASE WHEN excluded.cleanup_id IS NULL THEN excluded.updated_at
                           ELSE multipart_staging_parts.updated_at END`,
     args: [
@@ -97,6 +99,7 @@ async function writeRef(
       upload.storageFingerprint,
       now,
       cleanupId,
+      randomUUID(),
     ],
   });
 }
@@ -135,7 +138,14 @@ export async function stageChunk(
   const objectKey = stagedChunkObjectKey(upload, offset, bytes.byteLength);
   const ref = { offset, length: bytes.byteLength, objectKey };
   await writeRef(upload, ref, null);
-  await store.putObject(objectKey, bytes);
+  try {
+    await store.putObject(objectKey, bytes);
+  } catch (error) {
+    // The bucket may have stored the bytes after abort removed our row.
+    // Refresh the reference and supersede any earlier cleanup for the sweep.
+    await writeRef(upload, ref, null);
+    throw error;
+  }
   const { rows } = await getDbExec().execute({
     sql: `SELECT 1 AS present FROM multipart_staging_parts
       WHERE staging_key = $1 AND upload_id = $2

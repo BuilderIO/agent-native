@@ -2131,6 +2131,7 @@ describe("s3FileUploadProvider", () => {
 
     it.each([
       "after abort",
+      "after abort with a lost PUT response",
       "between abort's object and row deletes",
       "during a bucket failure after the first delete",
     ])(
@@ -2152,6 +2153,7 @@ describe("s3FileUploadProvider", () => {
         let releasedDuringAbort = false;
         const failDelete =
           when === "during a bucket failure after the first delete";
+        const loseResponse = when === "after abort with a lost PUT response";
         let bucketUnavailable = false;
         s3.fetch.mockImplementation(async (rawUrl, init) => {
           if (init?.method === "PUT" && rawUrl.includes(".multipart/")) {
@@ -2168,8 +2170,12 @@ describe("s3FileUploadProvider", () => {
             });
           }
           const res = await bucketFetch(rawUrl, init);
+          if (loseResponse && init?.method === "PUT") {
+            throw new Error("lost PUT response");
+          }
           if (
             when !== "after abort" &&
+            !loseResponse &&
             !releasedDuringAbort &&
             init?.method === "DELETE" &&
             rawUrl.endsWith(`/${2 * mib}-${mib}`)
@@ -2190,8 +2196,10 @@ describe("s3FileUploadProvider", () => {
         await writing;
         await abortS3Session(session);
         releaseWrite();
-        if (failDelete) {
-          await expect(stale).rejects.toThrow("NoSuchBucket");
+        if (failDelete || loseResponse) {
+          await expect(stale).rejects.toThrow(
+            loseResponse ? "lost PUT response" : "NoSuchBucket",
+          );
           const rows = await stagingRows();
           expect(rows).toHaveLength(1);
           expect(s3.objects.has(String(rows[0]?.object_key))).toBe(true);
