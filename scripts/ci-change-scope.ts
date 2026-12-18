@@ -111,7 +111,10 @@ const RELATED_SCRIPT_TESTS = new Map<string, string | readonly string[]>([
   ],
   [
     ".github/workflows/auto-publish.yml",
-    "scripts/package-release-workflow.test.ts",
+    [
+      "scripts/package-release-workflow.test.ts",
+      "scripts/package-release-nightly-timeout.test.ts",
+    ],
   ],
 ]);
 const GUARD_SCOPE_FILES = new Set([
