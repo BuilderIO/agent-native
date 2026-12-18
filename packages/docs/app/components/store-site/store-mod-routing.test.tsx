@@ -188,7 +188,7 @@ it("returns a 404 for missing and unillustrated slugs", () => {
   }
 });
 
-it("publishes an eligible record in the sitemap input, both related mirrors and localized schema", () => {
+it("indexes mod details without restoring unlisted app pages", () => {
   const mod = published.find((item) => item.id === "figcraft-classic-tools");
   if (!mod) throw new Error("Missing Classic UI");
   const index = vi
@@ -197,16 +197,15 @@ it("publishes an eligible record in the sitemap input, both related mirrors and 
   try {
     const path = "/apps/mods/" + mod.id + "/";
     const pages = buildStorePages(undefined);
-    for (const ref of ["/apps/mods/", "/apps/store/figcraft/"]) {
-      expect(pages.find((page) => page.path === ref)?.markdown).toContain(
-        "](" + path + ")",
-      );
-    }
-    for (const source of [path, "/apps/store/figcraft/"]) {
-      expect(pages.find((page) => page.path === source)?.markdown).toContain(
-        "](/apps/alternatives/figma/)",
-      );
-    }
+    const detail = pages.find((page) => page.path === path);
+    expect(detail?.markdown).toContain("](/apps/alternatives/figma/)");
+    // oracle-change: unlisted apps no longer generate Store pages.
+    expect(pages.some((page) => page.path === "/apps/store/figcraft/")).toBe(
+      false,
+    );
+    expect(
+      pages.find((page) => page.path === "/apps/mods/")?.markdown,
+    ).toContain("](" + path + ")");
     expect(buildStorePages("false")).toEqual([]);
     const tags = storeModMeta(mod, "de-de", true, deDE.store);
     expect(tags).toContainEqual(

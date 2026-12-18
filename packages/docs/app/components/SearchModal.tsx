@@ -29,7 +29,7 @@ import { Link, useNavigate } from "react-router";
 import { useAssistantReady } from "../shell-ready";
 import { buildSearchIndexAsync, type SearchEntry } from "./docs-content";
 import { docsPathForSlug } from "./docs-locale";
-import { storeApps } from "./store-site/store-content";
+import { apps } from "./store-site/store-content";
 import { useModCopy } from "./store-site/store-mods-copy";
 import { mods } from "./store-site/store-mods-data";
 import { modHref } from "./store-site/store-pages";
@@ -174,7 +174,7 @@ export function SearchModal({
   const catalog: SearchResult[] =
     store && query.trim()
       ? [
-          ...storeApps.map(
+          ...apps.map(
             (app): SearchResult => ({
               kind: "app",
               page: t("store.apps"),

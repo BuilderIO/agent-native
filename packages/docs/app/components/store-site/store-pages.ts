@@ -1,7 +1,7 @@
 import enUS from "../../i18n/en-US";
 import { routeLocaleFromPathname, sitePathForLocale } from "../docs-locale";
 import { alternativesForApp } from "./store-alternatives-data";
-import { type App, storeApps } from "./store-content";
+import { apps, type App, storeApps } from "./store-content";
 import { listingCopy } from "./store-listing-copy";
 import { hasModDetail, isModIndexable, modDetail } from "./store-mod-details";
 import { modName, modSummary } from "./store-mods-copy";
@@ -21,7 +21,7 @@ export const modsHub = modsHubPage();
 
 export function publicMod(id: string | undefined | null) {
   const mod = mods.find((entry) => entry.id === id);
-  return mod && hasModDetail(mod) && storeApps.some((app) => app.id === mod.app)
+  return mod && hasModDetail(mod) && apps.some((app) => app.id === mod.app)
     ? mod
     : undefined;
 }
@@ -31,7 +31,7 @@ export function storeModPath(mod: Mod) {
 }
 
 export function storeModPage(mod: Mod, copy = enUS.store) {
-  const app = storeApps.find((entry) => entry.id === mod.app);
+  const app = apps.find((entry) => entry.id === mod.app);
   const detail = modDetail(mod);
   if (!app || !detail)
     throw new Error("Missing Store mod detail for " + mod.id);
@@ -195,7 +195,7 @@ export function buildStorePages(storeFlag: string | undefined) {
         "",
         modsHub.description,
         "",
-        ...storeApps.flatMap((app) => {
+        ...apps.flatMap((app) => {
           const list = modsForApp(app.id);
           if (!list.length) return [];
           return [

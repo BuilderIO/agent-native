@@ -100,7 +100,7 @@ export const apps: App[] = [
   {
     id: "calendar",
     name: firstPartyNames.calendar,
-    category: "Communication",
+    category: "Productivity",
     source: "",
     url: "",
     icon: "app-calendar.png",
@@ -784,97 +784,9 @@ export function appScreenshots(app: App): Screenshot[] {
 
 // Keep old detail links working without offering retired apps in browse or search.
 export const appGroups = [
-  // The web catalog also links to the T3 host for visitors without Desktop.
-  {
-    id: "productivity",
-    ids: ["calendar", "super-productivity"],
-  },
-  {
-    id: "documents",
-    ids: [
-      "appflowy",
-      "memos",
-      "wordcraft",
-      "gridcraft",
-      "univer",
-      "deckcraft",
-      "openslide",
-      "pdfcraft",
-      "notecraft",
-      "stackedit",
-      "readest",
-    ],
-  },
-  {
-    id: "communication",
-    ids: ["mail", "mailspring", "mailcraft", "clips"],
-  },
-  {
-    id: "creative",
-    ids: [
-      "figcraft",
-      "design",
-      "photocraft",
-      "openpencil",
-      "excalidraw",
-      "vectorcraft",
-      "lightcraft",
-      "designcraft",
-      "comfyui",
-      "squoosh",
-      "sculta",
-      "cadcraft",
-      "solidcraft",
-      "texturecraft",
-      "materialcraft",
-      "fontcraft",
-      "stencilcraft",
-      "pixelorama",
-      "svgedit",
-      "jspaint",
-    ],
-  },
-  {
-    id: "media",
-    ids: [
-      "hyperframes",
-      "filmcraft",
-      "soundcraft",
-      "opencut",
-      "effectcraft",
-      "loopcraft",
-      "anicraft",
-    ],
-  },
-  {
-    id: "develop",
-    ids: [
-      "code-server",
-      "zed",
-      "ghostty",
-      "opencode",
-      "openclaw",
-      "t3",
-      "plannotator",
-      "marimo",
-    ],
-  },
-  {
-    id: "data",
-    ids: [
-      "dbeaver",
-      "posthog",
-      "drawdb",
-      "mermaid",
-      "graphviz",
-      "markmap",
-      "jsoncrack",
-    ],
-  },
-  {
-    id: "utilities",
-    ids: ["zen", "brave", "syncthing", "open-webui", "worldmonitor"],
-  },
+  { id: "productivity", ids: ["calendar"] },
+  { id: "communication", ids: ["mail", "clips"] },
+  { id: "creative", ids: ["design"] },
 ] as const;
 export type AppGroupId = (typeof appGroups)[number]["id"];
 function appsById(ids: readonly string[]) {
@@ -890,34 +802,9 @@ export function groupForApp(app: App) {
     "creative"
   );
 }
-export const featuredApps = appsById([
-  "excalidraw",
-  "photocraft",
-  "hyperframes",
-  "figcraft",
-  "mail",
-  "calendar",
-  "clips",
-  "design",
-]);
-export const appsTabPicks = appsById([
-  "calendar",
-  "excalidraw",
-  "mail",
-  "photocraft",
-  "hyperframes",
-  "figcraft",
-  "clips",
-  "design",
-]);
-export const homeRows = appsById([
-  "super-productivity",
-  "t3",
-  "dbeaver",
-  "appflowy",
-  "zen",
-  "squoosh",
-]);
+export const featuredApps = appsById(["clips", "design"]);
+export const appsTabPicks = appsById(["clips", "design", "mail", "calendar"]);
+export const homeRows = appsById(["mail", "calendar"]);
 
 const craft = (app: App) => app.id.endsWith("craft");
 export function mixApps(list: App[]) {

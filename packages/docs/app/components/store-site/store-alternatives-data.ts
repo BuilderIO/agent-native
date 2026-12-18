@@ -1,18 +1,17 @@
 import {
   appScreenshots,
-  storeApps,
+  apps,
   type App,
-  type appGroups,
   type Screenshot,
 } from "./store-content";
 import { listingCopy } from "./store-listing-copy";
 
 export const alternativesPath = "/apps/alternatives/";
 
-type ListedId = (typeof appGroups)[number]["ids"][number];
+type AppId = (typeof apps)[number]["id"];
 
 // Include adjacent workflows only when the guide explains the narrower fit.
-const additionalMatches: Partial<Record<ListedId, string[]>> = {
+const additionalMatches = {
   mail: ["Gmail"],
   mailspring: ["Microsoft Outlook"],
   stackedit: ["Notion"],
@@ -25,7 +24,7 @@ const additionalMatches: Partial<Record<ListedId, string[]>> = {
   drawdb: ["Lucidchart"],
   graphviz: ["Lucidchart"],
   wordcraft: ["Google Docs"],
-};
+} satisfies Partial<Record<AppId, string[]>>;
 
 const slugs: Record<string, string> = {
   "Visual Studio Code": "vs-code",
@@ -60,14 +59,13 @@ function buildComparisons() {
       throw new Error("Ambiguous comparison slug: " + slug);
     if (!guide.apps.includes(app)) guide.apps.push(app);
   }
-  for (const app of storeApps) {
+  for (const app of apps) {
     const listing = listingCopy(app.id);
-    if (!listing) throw new Error("Missing Store listing for " + app.id);
-    add(listing.alternative, app);
+    if (listing) add(listing.alternative, app);
   }
   for (const [id, names] of Object.entries(additionalMatches)) {
-    const app = storeApps.find((entry) => entry.id === id);
-    if (!app) throw new Error("Unlisted alternative: " + id);
+    const app = apps.find((entry) => entry.id === id);
+    if (!app) throw new Error("Missing app for alternative: " + id);
     for (const name of names) add(name, app);
   }
   // The first app supplies both the screenshot and the desktop CTA.
