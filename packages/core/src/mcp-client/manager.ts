@@ -585,6 +585,7 @@ export class McpClientManager {
   private reconfigureQueue: Promise<unknown> = Promise.resolve();
   private readonly toolRefreshes = new Map<string, Promise<void>>();
   private readonly failedServerRetries = new Set<ServerEntry>();
+  private retryAbort = new AbortController();
 
   constructor(config: McpConfig | null, options: McpClientManagerOptions = {}) {
     this.config = config;
@@ -734,9 +735,10 @@ export class McpClientManager {
   private async connectEntry(
     entry: ServerEntry,
     sdk: SdkModules,
+    signal = this.signal,
   ): Promise<void> {
     try {
-      await this.connectServer(entry, sdk);
+      await this.connectServer(entry, sdk, signal);
       console.log(
         `[mcp-client] connected to ${entry.id}: ${entry.tools.length} tools`,
       );
@@ -775,7 +777,11 @@ export class McpClientManager {
     const sdk = await this.loadSdk((failed.config.type ?? "stdio") === "stdio");
     if (!sdk) return;
     const fresh = newServerEntry(failed.id, failed.config);
-    await this.connectEntry(fresh, sdk);
+    // stop() aborts this so a connect with no timeout cannot outlive it.
+    const signal = this.signal
+      ? AbortSignal.any([this.signal, this.retryAbort.signal])
+      : this.retryAbort.signal;
+    await this.connectEntry(fresh, sdk, signal);
     // A reconfigure or stop that ran meanwhile already decided this server.
     if (this.servers.get(failed.id) !== failed) {
       await this.closeEntry(fresh);
@@ -783,11 +789,14 @@ export class McpClientManager {
     }
     this.servers.set(failed.id, fresh);
     this.emitChange();
+    // A runtime error leaves the failed entry's client and transport open.
+    await this.closeEntry(failed);
   }
 
   private async connectServer(
     entry: ServerEntry,
     sdk: SdkModules,
+    signal: AbortSignal | undefined,
   ): Promise<void> {
     const cfg = entry.config;
     const { Client } = sdk;
@@ -994,7 +1003,7 @@ export class McpClientManager {
         Promise.resolve(client.connect(transport)),
         `MCP server ${entry.id} connect`,
         timeoutMs,
-        this.signal,
+        signal,
       );
       if (callbackError) {
         // Auto-negotiation can report its rejected probe before fallback succeeds.
@@ -1012,7 +1021,7 @@ export class McpClientManager {
         Promise.resolve(client.listTools()),
         `MCP server ${entry.id} tools/list`,
         timeoutMs,
-        this.signal,
+        signal,
       );
       if (callbackError) throw callbackError;
       const { tools, unusableTools } = readListedTools(entry.id, listed);
@@ -1692,6 +1701,8 @@ export class McpClientManager {
       const entries = Array.from(this.servers.values());
       this.servers.clear();
       this.started = false;
+      this.retryAbort.abort();
+      this.retryAbort = new AbortController();
       await Promise.all(entries.map((entry) => this.closeEntry(entry)));
     });
     this.reconfigureQueue = task.catch(() => {
