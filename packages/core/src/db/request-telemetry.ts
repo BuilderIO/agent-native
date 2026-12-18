@@ -19,6 +19,8 @@ export interface DatabaseRequestTelemetry {
   slowestOperationMs: number;
   activeOperationCount: number;
   activeWindowStartedAt?: number;
+  /** Queries per issuing call site, while `trackDatabaseCallSites` is on. */
+  callSites?: Map<string, { count: number; totalMs: number }>;
 }
 
 const STORAGE_KEY = Symbol.for(
@@ -156,6 +158,10 @@ export function beginDatabaseOperation(
   const telemetry = currentDatabaseTelemetry();
   if (!telemetry) return () => {};
 
+  const callSite =
+    telemetry.callSites && operation === "query"
+      ? databaseCallSite(captureStack())
+      : undefined;
   const startedAt = Date.now();
   if (telemetry.activeOperationCount === 0) {
     telemetry.activeWindowStartedAt = startedAt;
@@ -183,6 +189,16 @@ export function beginDatabaseOperation(
       telemetry.queryTotalMs += duration;
     }
 
+    if (callSite && telemetry.callSites) {
+      const site = telemetry.callSites.get(callSite);
+      if (site) {
+        site.count += 1;
+        site.totalMs += duration;
+      } else {
+        telemetry.callSites.set(callSite, { count: 1, totalMs: duration });
+      }
+    }
+
     if (outcome !== "success") telemetry.errorCount += 1;
     if (outcome === "timeout") telemetry.timeoutCount += 1;
 
@@ -201,6 +217,65 @@ export function beginDatabaseOperation(
       telemetry.activeWindowStartedAt = undefined;
     }
   };
+}
+
+// Frames of the database layer itself (the driver, Drizzle, core's own
+// wrappers), of runtime built-ins, and of generic helpers every subsystem
+// reads through, which would hide the caller that wanted the data.
+const SKIPPED_FRAME =
+  /execute|Execute|withDbTimeout|execAnnotated|beginDatabaseOperation|captureStack|Pglite|Drizzle|Session|Prepared|QueryPromise|Promise|processTicksAndRejections|^(?:AsyncLocalStorage|AsyncResource|Array|Map|Set|Generator|AsyncGenerator|Function|Reflect|process)\.|^(?:getSetting|inTransactionCallback|withDatabaseErrorProvenance|withResourceReadSnapshot)$/;
+// Past the caller and its caller, a query started synchronously shows sync
+// frames that the same query's async stack leaves out, splitting one site.
+const CALL_SITE_DEPTH = 2;
+
+function captureStack(): string {
+  const limit = Error.stackTraceLimit;
+  // The database layer alone is several frames deep.
+  Error.stackTraceLimit = 40;
+  try {
+    return new Error().stack ?? "";
+  } finally {
+    Error.stackTraceLimit = limit;
+  }
+}
+
+/**
+ * Names a query by the two functions above the database layer, innermost
+ * first: `readSettingRaw<resolveOwnerEngineApiKey`. Built servers bundle
+ * every module into a few files, so only function names survive.
+ */
+export function databaseCallSite(stack: string): string {
+  const names: string[] = [];
+  for (const line of stack.split("\n")) {
+    const frame = /^\s*at (?:async )?([^\s(]+) \(/.exec(line)?.[1];
+    if (!frame) continue;
+    const name = frame.replace(/^Object\./, "");
+    if (SKIPPED_FRAME.test(name)) continue;
+    if (names[names.length - 1] !== name) names.push(name);
+    if (names.length === CALL_SITE_DEPTH) break;
+  }
+  return names.length > 0 ? names.join("<") : "unknown";
+}
+
+/** Record which call sites issue the current request's queries from now on. */
+export function trackDatabaseCallSites(): void {
+  const telemetry = getStorage().getStore();
+  if (telemetry && !telemetry.callSites) telemetry.callSites = new Map();
+}
+
+/**
+ * Stop recording call sites and return the busiest, by query count:
+ * `site=count/ms`. `undefined` when this request was not recording them.
+ */
+export function takeDatabaseCallSites(limit: number): string[] | undefined {
+  const telemetry = getStorage().getStore();
+  const callSites = telemetry?.callSites;
+  if (!telemetry || !callSites) return undefined;
+  delete telemetry.callSites;
+  return [...callSites.entries()]
+    .sort(([, a], [, b]) => b.count - a.count || b.totalMs - a.totalMs)
+    .slice(0, limit)
+    .map(([site, { count, totalMs }]) => `${site}=${count}/${totalMs}ms`);
 }
 
 export function recordDatabaseRetry(): void {

@@ -4,7 +4,10 @@ import { withDbTimeout } from "./client.js";
 import {
   beginDatabaseOperation,
   createDatabaseRequestTelemetry,
+  databaseCallSite,
   runWithDatabaseRequestTelemetry,
+  takeDatabaseCallSites,
+  trackDatabaseCallSites,
 } from "./request-telemetry.js";
 
 afterEach(() => {
@@ -117,5 +120,95 @@ describe("database request telemetry", () => {
       vi.resetModules();
       globals[storageKey] = savedStorage;
     }
+  });
+
+  describe("call sites", () => {
+    async function readSettingRaw() {
+      return withDbTimeout("query", async () => [], 1_000, undefined, {
+        sql: "SELECT value FROM settings WHERE key = ?",
+      });
+    }
+    async function resolveEngine() {
+      await readSettingRaw();
+      await readSettingRaw();
+    }
+    async function loadThread() {
+      return withDbTimeout("query", async () => [], 1_000, undefined, {
+        sql: "SELECT * FROM chat_threads WHERE id = ?",
+      });
+    }
+
+    it("counts the request's queries by the functions that issued them", async () => {
+      const telemetry = createDatabaseRequestTelemetry();
+
+      const sites = await runWithDatabaseRequestTelemetry(
+        telemetry,
+        async () => {
+          trackDatabaseCallSites();
+          await resolveEngine();
+          await loadThread();
+          return takeDatabaseCallSites(10);
+        },
+      );
+
+      expect(sites).toHaveLength(2);
+      expect(sites?.[0]).toMatch(/^readSettingRaw<resolveEngine=2\/\d+ms$/);
+      expect(sites?.[1]).toMatch(/^loadThread(<[^=]+)?=1\/\d+ms$/);
+    });
+
+    it("stops counting once the call sites are taken", async () => {
+      const telemetry = createDatabaseRequestTelemetry();
+
+      const [first, second] = await runWithDatabaseRequestTelemetry(
+        telemetry,
+        async () => {
+          trackDatabaseCallSites();
+          await loadThread();
+          const taken = takeDatabaseCallSites(10);
+          await loadThread();
+          return [taken, takeDatabaseCallSites(10)];
+        },
+      );
+
+      expect(first).toHaveLength(1);
+      expect(second).toBeUndefined();
+      expect(telemetry.queryCount).toBe(2);
+    });
+
+    it("names a bundled server's query by function names past the driver and Drizzle", () => {
+      const stack = [
+        "Error",
+        "    at captureStack (file:///app/.output/server/chunks/nitro.mjs:10:5)",
+        "    at beginDatabaseOperation (file:///app/.output/server/chunks/nitro.mjs:20:5)",
+        "    at withDbTimeout (file:///app/.output/server/chunks/nitro.mjs:30:5)",
+        "    at Object.execute (file:///app/.output/server/chunks/nitro.mjs:40:5)",
+        "    at NeonPreparedQuery.execute (file:///app/node_modules/drizzle-orm/index.mjs:1:1)",
+        "    at QueryPromise.then (file:///app/node_modules/drizzle-orm/index.mjs:2:1)",
+        "    at new Promise (<anonymous>)",
+        "    at async getThread (file:///app/.output/server/chunks/nitro.mjs:50:5)",
+        "    at async getThread (file:///app/.output/server/chunks/nitro.mjs:51:5)",
+        "    at async resolveAccessibleRequestThread (file:///app/.output/server/chunks/nitro.mjs:60:5)",
+        "    at async handleAgentChatEvent (file:///app/.output/server/chunks/nitro.mjs:70:5)",
+        "    at async Object.handler (file:///app/.output/server/chunks/nitro.mjs:80:5)",
+      ].join("\n");
+
+      expect(databaseCallSite(stack)).toBe(
+        "getThread<resolveAccessibleRequestThread",
+      );
+    });
+
+    it("names the caller behind a generic settings read", () => {
+      const stack = [
+        "Error",
+        "    at withDbTimeout (file:///app/.output/server/chunks/nitro.mjs:30:5)",
+        "    at async readSettingRaw (file:///app/.output/server/chunks/nitro.mjs:90:5)",
+        "    at async getSetting (file:///app/.output/server/chunks/nitro.mjs:95:5)",
+        "    at async resolveOwnerEngineApiKey (file:///app/.output/server/chunks/nitro.mjs:99:5)",
+      ].join("\n");
+
+      expect(databaseCallSite(stack)).toBe(
+        "readSettingRaw<resolveOwnerEngineApiKey",
+      );
+    });
   });
 });
