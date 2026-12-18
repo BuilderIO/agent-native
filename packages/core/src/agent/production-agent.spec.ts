@@ -8735,6 +8735,7 @@ describe("createProductionAgentHandler", () => {
         requestedTurnId: "turn-background-approval",
         approvalKeys: [approvalKey],
         approvalId,
+        onImportedSkillRun: expect.any(Function),
       });
       expect(completedRun?.status).toBe("completed");
       expect(outerStream).not.toHaveBeenCalled();
