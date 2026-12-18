@@ -1,3 +1,4 @@
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import {
   FONT_FAMILY_OPTIONS,
@@ -397,6 +398,7 @@ export function SlideContextToolbar({
   };
 }) {
   const t = useT();
+  const desktopChat = useHostChat() === "desktop";
   const surfaceProps: SurfaceProps = onReturnFocus
     ? {
         ...inlineEditSurfaceProps,
@@ -1460,7 +1462,9 @@ export function SlideContextToolbar({
             <IconMessageCircle className="size-4" />
           </ToolbarButton>
         )}
-        {kind && onOpenAgent && (
+        {kind &&
+          onOpenAgent &&
+          ((quickPicks.length > 0 && onAgentQuickPick) || !desktopChat) && (
           <>
             <Divider />
             {quickPicks.length > 0 && onAgentQuickPick ? (

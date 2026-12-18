@@ -21,6 +21,14 @@ const mocks = vi.hoisted(() => ({
   queries: new Map<string, Record<string, unknown>>(),
   mutations: new Map<string, Record<string, unknown>>(),
   mutationCalls: [] as { name: string; args: unknown }[],
+  hostChat: null as string | null,
+}));
+
+vi.mock("@agent-native/core/client/host-chat", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/core/client/host-chat")
+  >()),
+  useHostChat: () => mocks.hostChat,
 }));
 
 vi.mock("@agent-native/core/client/hooks", async (importOriginal) => {
@@ -181,6 +189,7 @@ describe("recording page with comments off", () => {
   });
 
   afterEach(() => {
+    mocks.hostChat = null;
     act(() => root.unmount());
     queryClient.clear();
     container.remove();
@@ -191,13 +200,14 @@ describe("recording page with comments off", () => {
     recordingId: string,
     settings: { enableComments: boolean; enableReactions: boolean },
     comments: unknown[] = [],
+    search = "",
   ) {
     mocks.playerData = playerData(recordingId, settings, comments);
     await act(async () => {
       root.render(
         <QueryClientProvider client={queryClient}>
           <TooltipProvider>
-            <MemoryRouter initialEntries={[`/r/${recordingId}`]}>
+            <MemoryRouter initialEntries={[`/r/${recordingId}${search}`]}>
               <Routes>
                 <Route path="/r/:recordingId" element={<RecordingPage />} />
               </Routes>
@@ -213,6 +223,60 @@ describe("recording page with comments off", () => {
       (button) => button.textContent.trim() === "React",
     );
   }
+
+  function agentTab() {
+    return Array.from(document.querySelectorAll('[role="tab"]')).find(
+      (tab) => tab.textContent.trim() === "Agent",
+    );
+  }
+
+  function pressAskShortcut() {
+    const event = new KeyboardEvent("keydown", {
+      key: "i",
+      metaKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    document.body.dispatchEvent(event);
+    return event.defaultPrevented;
+  }
+
+  it("keeps the Agent tab and Cmd+I ask shortcut in the standalone app", async () => {
+    await renderRecording(
+      "rec-standalone-agent",
+      { enableComments: true, enableReactions: true },
+      [],
+      "?panel=agent",
+    );
+
+    expect(agentTab()?.getAttribute("aria-selected")).toBe("true");
+    let prevented = false;
+    await act(async () => {
+      prevented = pressAskShortcut();
+    });
+    expect(prevented).toBe(true);
+  });
+
+  it("leaves chat to Agent-Native Desktop: no Agent tab, deep link or Cmd+I capture", async () => {
+    mocks.hostChat = "desktop";
+    await renderRecording(
+      "rec-desktop-agent",
+      { enableComments: true, enableReactions: true },
+      [],
+      "?panel=agent",
+    );
+
+    expect(agentTab()).toBeUndefined();
+    expect(
+      document.querySelector('[role="tab"][aria-selected="true"]')
+        ?.textContent,
+    ).toBe("Transcript");
+    let prevented = true;
+    await act(async () => {
+      prevented = pressAskShortcut();
+    });
+    expect(prevented).toBe(false);
+  });
 
   it("shows the owner the comment box while comments are on", async () => {
     await renderRecording("rec-comments-on", {
