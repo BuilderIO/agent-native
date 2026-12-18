@@ -4600,7 +4600,7 @@ test("selects the release workflow test when the publish workflow changes", () =
   const scope = classifyChangedPaths([".github/workflows/auto-publish.yml"]);
 
   assert.deepEqual(scope.scriptTests, [
-    "scripts/ci-build-workspaces.test.ts",
+    "scripts/auto-publish-build-step.test.ts",
     "scripts/package-release-workflow.test.ts",
   ]);
 });
@@ -5015,6 +5015,7 @@ test(
         "scripts/guard-no-unbounded-table-reads.test.ts",
         "scripts/deploy-alerts-workflow.test.ts",
         "scripts/package-release-workflow.test.ts",
+        "scripts/auto-publish-build-step.test.ts",
         "scripts/feedback-fix-proof.test.ts",
         "scripts/qa-deploy-paths-lib.ts",
         "scripts/design-e2e-regression-pins.ts",

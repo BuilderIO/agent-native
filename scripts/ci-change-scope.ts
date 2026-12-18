@@ -113,7 +113,7 @@ const RELATED_SCRIPT_TESTS = new Map<string, string | readonly string[]>([
     ".github/workflows/auto-publish.yml",
     [
       "scripts/package-release-workflow.test.ts",
-      "scripts/ci-build-workspaces.test.ts",
+      "scripts/auto-publish-build-step.test.ts",
     ],
   ],
 ]);

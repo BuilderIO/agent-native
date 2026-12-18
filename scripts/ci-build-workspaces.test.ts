@@ -1,8 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import test from "node:test";
-
-import { parse } from "yaml";
 
 import {
   buildPasses,
@@ -193,31 +190,4 @@ test("shards cover every workspace exactly once", () => {
     [1, 2].map((index) => shardNames(["a", "b", "c"], { index, total: 2 })),
     [["a", "c"], ["b"]],
   );
-});
-
-test("snapshot publish jobs build through the helper with community templates", () => {
-  const workflow = parse(
-    readFileSync(".github/workflows/auto-publish.yml", "utf8"),
-  ) as {
-    jobs: Record<string, { steps: { name?: string; run?: string }[] }>;
-  };
-
-  for (const jobName of ["publish-nightly", "publish-dev-snapshot"]) {
-    const steps = workflow.jobs[jobName].steps;
-    const buildSteps = steps.filter(
-      (step) => step.name === "Build all packages",
-    );
-    assert.equal(buildSteps.length, 1, `${jobName} builds exactly once`);
-    assert.equal(
-      String(buildSteps[0].run).trim(),
-      "node --experimental-strip-types scripts/ci-build-workspaces.ts --full --include-community-templates",
-      jobName,
-    );
-    const next = steps[steps.indexOf(buildSteps[0]) + 1];
-    assert.match(
-      String(next?.name),
-      /^Publish .* sequentially$/,
-      `${jobName} publishes immediately after the build`,
-    );
-  }
 });
