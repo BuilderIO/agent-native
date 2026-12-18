@@ -278,7 +278,12 @@ function presetForTone(
   candidates: Partial<Record<Tone, string>>,
   requested: Tone,
 ): { tone: Tone; id: string } {
-  for (const tone of [requested, ...nearestTones[requested]]) {
+  // A tone outside the vocabulary can still arrive from callers that skip the
+  // schema; try every tone in order rather than throwing.
+  const ranked = Object.hasOwn(nearestTones, requested)
+    ? nearestTones[requested]
+    : tones;
+  for (const tone of [requested, ...ranked]) {
     const id = candidates[tone];
     if (id) return { tone, id };
   }

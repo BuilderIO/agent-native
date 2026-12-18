@@ -74,6 +74,18 @@ describe("choosing a style from the brief", () => {
     expect(choice.fallback).toBeUndefined();
   });
 
+  it("falls back to a declared tone when an unknown tone skips the schema", () => {
+    const intent = { layout: "hero", tone: "loud" } as unknown as Parameters<
+      typeof resolveDesignStyle
+    >[0];
+    const choice = resolveDesignStyle(intent, []);
+    expect(choice.fallback).toEqual({
+      requestedTone: "loud",
+      tone: choice.tone,
+    });
+    expect(tones).toContain(choice.tone);
+  });
+
   it("applies a requested color family over the preset's palette", () => {
     const intent = { layout: "schedule", tone: "technical" } as const;
     expect(chooseDesignStyle(intent, []).params.palette).not.toBe("cobalt");
