@@ -2472,6 +2472,8 @@ ${sourceGenerationCacheKey(options.sourceGeneration)}`
         }
         jobLocation = listed.location;
         usage.location = jobLocation;
+        if (agentAdmission)
+          await agentGate?.submitted(agentAdmission, "accepted", jobLocation);
         continue;
       }
       data = (await pollRes.json()) as BigQueryGetQueryResultsResponse;
