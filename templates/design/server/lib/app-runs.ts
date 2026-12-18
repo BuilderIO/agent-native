@@ -162,6 +162,7 @@ function toolFilePath(content: unknown): string | undefined {
       ? str(input.file_path)
       : undefined;
   } catch {
+    // coercion-ok: the caller marks the run's files unknown when no path comes back
     return undefined;
   }
 }
