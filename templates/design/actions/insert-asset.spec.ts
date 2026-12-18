@@ -16,8 +16,10 @@ const mocks = vi.hoisted(() => {
   function makeWhereResult(rows: unknown[]) {
     const promise = Promise.resolve(rows) as Promise<unknown[]> & {
       limit: (n: number) => Promise<unknown[]>;
+      for: () => Promise<unknown[]>;
     };
     promise.limit = vi.fn().mockResolvedValue(rows);
+    promise.for = vi.fn().mockResolvedValue([{ data: "{}" }]);
     return promise;
   }
 

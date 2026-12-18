@@ -59,7 +59,7 @@ import {
 import { annotateScreenHtmlForPersist } from "../shared/screen-annotation.js";
 import createFile from "./create-file.js";
 import deleteFile from "./delete-file.js";
-import updateFile, { type LiveFrameRefreshContext } from "./update-file.js";
+import updateFile from "./update-file.js";
 import { assertDesignWidgetWriteScope } from "./widget-write-scope.js";
 
 type CaptureErrorCode =

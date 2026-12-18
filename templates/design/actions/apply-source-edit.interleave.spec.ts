@@ -279,6 +279,7 @@ vi.mock("@agent-native/core/sharing", () => ({
 
 vi.mock("../server/lib/screen-frame-type-store.js", () => ({
   persistScreenFrameType: vi.fn().mockResolvedValue(undefined),
+  readDesignDataForUpdate: vi.fn(async () => ({})),
 }));
 
 vi.mock("../server/lib/design-versions.js", () => ({
