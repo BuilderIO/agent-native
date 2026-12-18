@@ -4605,6 +4605,12 @@ test("selects the release workflow test when the publish workflow changes", () =
   ]);
 });
 
+test("selects the workspace build test when the workspace build script changes", () => {
+  const scope = classifyChangedPaths(["scripts/ci-build-workspaces.ts"]);
+
+  assert.deepEqual(scope.scriptTests, ["scripts/ci-build-workspaces.test.ts"]);
+});
+
 test("scopes qa_static_apps to changed template slugs for template-only edits", () => {
   const scoped = classifyChangedPaths(["templates/mail/app/routes/home.tsx"]);
   assert.equal(scoped.checks.qa_static, true);
