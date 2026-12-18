@@ -141,7 +141,7 @@ function boot() {
   return null;
 }
 // Publish a populated directory. A contender cannot rename over a nonempty lease.
-export function withLease<T>(common: string, fn: () => T) {
+export function withLease<T>(common: string, fn: (id: string) => T) {
   const parent = join(common, "agent-native"),
     lock = join(parent, "writer"),
     id = randomUUID(),
@@ -188,7 +188,7 @@ export function withLease<T>(common: string, fn: () => T) {
         );
     }
     try {
-      return fn();
+      return fn(id);
     } finally {
       if (current().id === id) {
         renameSync(lock, staging);
