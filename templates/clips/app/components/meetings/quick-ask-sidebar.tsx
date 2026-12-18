@@ -77,8 +77,44 @@ interface QuickAskSidebarProps {
 }
 
 export function QuickAskSidebar(props: QuickAskSidebarProps) {
-  if (useHostChat() === "desktop") return null;
+  if (useHostChat() === "desktop") {
+    return <DesktopQuickAskHandoff {...props} />;
+  }
   return <QuickAskPanel {...props} />;
+}
+
+function DesktopQuickAskHandoff({
+  meetingId,
+  meetingTitle,
+  segments,
+}: QuickAskSidebarProps) {
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const askParam = params.get("ask")?.trim();
+    if (askParam) {
+      sendToAgentChat({
+        message: askParam,
+        context: JSON.stringify({
+          meetingId,
+          meetingTitle: meetingTitle ?? null,
+          transcript: (segments ?? []).slice(-200),
+        }),
+        submit: true,
+        openSidebar: false,
+        background: false,
+      });
+    }
+    if (!params.has("chat") && !params.has("ask")) return;
+    params.delete("chat");
+    params.delete("ask");
+    const nextQuery = params.toString();
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ""}${window.location.hash}`,
+    );
+  }, [meetingId, meetingTitle, segments]);
+  return null;
 }
 
 function QuickAskPanel({
