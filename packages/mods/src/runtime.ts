@@ -76,10 +76,14 @@ export function command(
   cwd: string,
   program: string,
   args: string[],
-  input?: string,
-  index?: string,
+  options: {
+    input?: string | undefined;
+    index?: string | undefined;
+    env?: NodeJS.ProcessEnv;
+  } = {},
 ) {
-  const env = { ...process.env };
+  const { input, index } = options;
+  const env = { ...(options.env ?? process.env) };
   for (const name of [
     "GIT_DIR",
     "GIT_INDEX_FILE",
@@ -115,7 +119,7 @@ export const git = (
   args: string[],
   input?: string,
   index?: string,
-) => command(cwd, "git", args, input, index).trimEnd();
+) => command(cwd, "git", args, { input, index }).trimEnd();
 export function rootOf(dir: string) {
   const root = realpathSync(git(dir, ["rev-parse", "--show-toplevel"]));
   const common = realpathSync(
@@ -137,7 +141,7 @@ function boot() {
   if (process.platform === "linux")
     return readFileSync("/proc/sys/kernel/random/boot_id", "utf8").trim();
   if (process.platform === "darwin")
-    return command("/", "sysctl", ["-n", "kern.boottime"]).trim();
+    return command("/", "/usr/sbin/sysctl", ["-n", "kern.boottime"]).trim();
   return null;
 }
 // Publish a populated directory. A contender cannot rename over a nonempty lease.

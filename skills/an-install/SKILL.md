@@ -5,7 +5,9 @@ description: Set up a customizable source checkout and launcher. Use when someon
 
 Example: `/an-install excalidraw`
 
-Use Node 22.18 or newer and Git. For the pinned Excalidraw checkout use the latest Node 22.x and Yarn Classic 1.22.22 for both install and open. CLI 0.1.0 may warn about its Node 24 requirement. Do not disable engine checks. Confirm the intended upstream and apps directory. Check `npx an-mod --help`. If it lists `list --apps`, run `npx an-mod list --apps --json` and reuse the existing install. For duplicate IDs, select the CLI parent with `--dir` or use `desktop:<id>`. On macOS, `open desktop:<id>` requests a launch in the default Desktop profile. Verify the app opened. Complete Desktop changes in Desktop.
+Use Node 22.18 or newer and Git. Confirm the intended upstream and apps directory. Check `npx an-mod --help`. If it lists `list --apps`, run `npx an-mod list --apps --json` and reuse the existing install. For duplicate IDs, select the CLI parent with `--dir` or use `desktop:<id>`. On macOS, `open desktop:<id>` requests a launch in the default Desktop profile. Verify the app opened. Complete Desktop changes in Desktop.
+
+For Excalidraw, check for `automatic Node 22 selection` in help. If present, let the CLI select Node 22 and Yarn Classic 1.22.22 for install and open. If unavailable or selection fails, find a local Node 22.18+ in the 22.x line and Yarn Classic 1.22.22. Use a version manager's per-command execution or prefix PATH for just those commands. Verify `node -v` and `yarn -v` there. Never change global defaults, edit shell profiles or disable engine checks. CLI 0.1.0 may warn about Node 24. If setup failed after registration, reuse the checkout and finish setup there before retrying open.
 
 On 0.1.0, skip inventory and Desktop commands. Check the requested apps directory, `AGENT_NATIVE_APPS_DIR` or the default `~/.agent-native/apps` for the app first. Reuse a matching registered CLI checkout and pass its custom parent with `--dir` on later commands. Never replace an existing folder or write into a Desktop profile.
 

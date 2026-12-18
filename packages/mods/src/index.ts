@@ -38,7 +38,8 @@ function inCheckout() {
     if (dirname(path) === path) return false;
   }
 }
-const help = `npx an-mod <command> (Node 22.18+ and Git, use Node 22.x for Excalidraw)
+const help = `npx an-mod <command> (Node 22.18+ and Git)
+Excalidraw uses automatic Node 22 selection on macOS and Linux (arm64/x64).
 Also available as npx @agent-native/mods.
   list --apps | status --repo <app> (use --dir <parent> or desktop:<app> for duplicates)
   install <slug|owner/repo[@ref]> [--dir <apps-home>] [--dock] [--desktop-base] [--no-setup]

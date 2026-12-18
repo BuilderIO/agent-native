@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import {
   cpSync,
@@ -12,12 +12,12 @@ import {
   writeFileSync,
 } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, join } from "node:path";
+import { delimiter, dirname, isAbsolute, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 import { type Catalog, payload } from "./catalog.ts";
-import { fetchRepo, remoteRef } from "./packages.ts";
+import { fetchRepo, origin, remoteRef } from "./packages.ts";
 import {
   type Installed,
   installed,
@@ -28,6 +28,8 @@ import {
 } from "./registry.ts";
 import {
   appHome,
+  stateHome,
+  Failure,
   assertCliPath,
   check,
   git,
@@ -109,6 +111,95 @@ export function shortcut(
   }
   return bundle;
 }
+// Only the pinned Excalidraw toolchain is eligible. Never pass a package
+// name, version or command from a downloaded checkout to npm exec.
+function appEnvironment(app: Installed, cwd: string) {
+  if (
+    app.id !== "excalidraw" ||
+    app.launch[0] !== "yarn" ||
+    origin(app.root) !== "excalidraw/excalidraw"
+  )
+    return;
+  const pkg = json(join(cwd, "package.json"));
+  if (
+    pkg.engines?.node !== "18.0.0 - 22.x.x" ||
+    pkg.packageManager !== "yarn@1.22.22"
+  )
+    return;
+
+  const home = stateHome();
+  function version(program: string, env: NodeJS.ProcessEnv) {
+    const result = spawnSync(program, ["--version"], {
+      cwd: home,
+      env,
+      encoding: "utf8",
+      timeout: 10000,
+    });
+    return result.status === 0 ? result.stdout.trim() : undefined;
+  }
+  const yarn = "1.22.22";
+  if (
+    version("node", process.env)?.startsWith("v22.") &&
+    version("yarn", process.env) === yarn
+  )
+    return process.env;
+
+  const retry =
+    "Excalidraw needs Node 22.x and Yarn Classic " +
+    yarn +
+    ". Check npm access or put them on PATH for this command only, then retry with " +
+    openCommand(app);
+  const { platform, arch } = process;
+  check(
+    (platform === "darwin" || platform === "linux") &&
+      (arch === "arm64" || arch === "x64"),
+    retry,
+    1,
+  );
+  const node =
+    platform === "darwin" && arch === "arm64"
+      ? "node-bin-darwin-arm64"
+      : `node-${platform}-${arch}`;
+  const pinned = "22.24.0";
+  // Resolve outside the checkout so neither .npmrc nor its local executables
+  // participate. Reuse just npm's bin directory in the app's child processes.
+  let bin;
+  try {
+    bin = command(home, "npm", [
+      "exec",
+      "--yes",
+      "--prefer-offline",
+      "--ignore-scripts",
+      "--package=" + node + "@" + pinned,
+      "--package=yarn@" + yarn,
+      "--",
+      "node",
+      "-p",
+      "process.env.PATH",
+    ])
+      .trim()
+      .split(delimiter)[0];
+  } catch (error) {
+    throw new Failure(1, retry, {
+      npmCode: (error as NodeJS.ErrnoException).code,
+    });
+  }
+  check(bin && isAbsolute(bin), retry, 1);
+  const env = { ...process.env, PATH: bin + delimiter + process.env.PATH };
+  check(
+    version("node", env) === "v" + pinned && version("yarn", env) === yarn,
+    retry,
+    1,
+  );
+  return env;
+}
+
+function openCommand(app: Installed) {
+  return (
+    "npx an-mod open " + app.id + " --dir " + shellQuote(dirname(app.root))
+  );
+}
+
 export async function install(
   input: string,
   data: Catalog | undefined,
@@ -186,14 +277,19 @@ export async function install(
     known?.id === "excalidraw" &&
     known.repo === "excalidraw/excalidraw" &&
     app.setup.length > 0;
-  if (prepare) command(root, runner, app.setup.slice(1));
+  if (prepare)
+    command(root, runner, app.setup.slice(1), {
+      env: appEnvironment(app, root) ?? process.env,
+    });
   return {
     ...app,
     prepared: prepare,
     shortcut: dock ? shortcut(app, "add") : undefined,
-    next: script
-      ? "cd " + shellQuote(root) + " && " + app.launch.join(" ")
-      : "Inspect the project's README for launch instructions.",
+    next: prepare
+      ? openCommand(app)
+      : script
+        ? "cd " + shellQuote(root) + " && " + app.launch.join(" ")
+        : "Inspect the project's README for launch instructions.",
   };
 }
 export async function openApp(app: Installed, foreground = false) {
@@ -214,11 +310,18 @@ export async function openApp(app: Installed, foreground = false) {
       "Launch checkout changed",
       3,
     );
-    if (app.setup[0] && !existsSync(join(cwd, "node_modules")))
-      command(cwd, app.setup[0], app.setup.slice(1));
   }
+  const runtime = appEnvironment(app, cwd);
+  const env = runtime ?? process.env;
+  if (
+    (state.published || runtime) &&
+    app.setup[0] &&
+    !existsSync(join(cwd, "node_modules"))
+  )
+    command(cwd, app.setup[0], app.setup.slice(1), { env });
   const child = spawn(executable, app.launch.slice(1), {
     cwd,
+    env,
     detached: !foreground,
     stdio: "ignore",
   });
