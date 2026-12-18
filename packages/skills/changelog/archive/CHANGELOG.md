@@ -1,3 +1,20 @@
+## 0.2.722
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [48a4eca]
+- Updated dependencies [48a4eca]
+- Updated dependencies [5c0e4c7]
+- Updated dependencies
+- Updated dependencies [7a24645]
+- Updated dependencies [050fad2]
+- Updated dependencies [a6fb3c6]
+- Updated dependencies [d891beb]
+- Updated dependencies [c050912]
+- Updated dependencies [e5e6962]
+  - @agent-native/core@0.177.1
+
 ## 0.2.721
 
 ### Patch Changes

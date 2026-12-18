@@ -3,6 +3,12 @@
 All notable user-facing changes to Design are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-18
+
+### Fixed
+
+- The review agent can now edit captured frames in app designs; live app frames still stay read-only.
+
 ## 2026-12-17
 
 ### Added
@@ -11,12 +17,18 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Improved
 
+- Inside Agent-Native Desktop, the full-page Design chat sends you back to the design, and an empty design still offers its starter templates.
 - Long agent suggestions now wrap within the Design sidebar, with less empty space below the composer
+
+### Fixed
+
+- The inspector aligns position and size values and keeps minimum and maximum dimensions readable in narrow panels.
 
 ## 2026-12-16
 
 ### Improved
 
+- When you hit a credit or app limit, Design now says so before starting the app, shows when credits come back in your local time, and offers a waitlist.
 - An idle open design sends far fewer background requests to the server.
 - Each route now has one live frame you copy to edit, and Build is a chip in the selection composer.
 
@@ -2184,23 +2196,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 ### Fixed
 
 - X and Y are always whole numbers now. Drawing or dropping something while zoomed out used to commit a position like 192.1px, and the inspector showed the fraction back to you; every placement, drag, resize, and constraint change now lands on a whole pixel. The big nudge (Shift plus an arrow key) moved from 10px to 8px so it steps along the same grid, and board frames finally respect the nudge amounts you configure.
-
-## 2026-08-27
-
-### Added
-
-- Outermost frames now show their name above them on the canvas, and clicking the name selects the frame.
-
-### Improved
-
-- Pasting a frame from Figma now preserves union-shape outlines and clips masked artwork to the selected shape.
-- Imported layouts retain their source positions, and large images remain available when the design is exported.
-- Grid auto layout places a frame's children in cells and draws the grid on canvas, with a track picker and separate column and row gap fields.
-- Pasting a frame from Figma uses the same conversion path as file import; union shapes keep their outlines, and masked artwork is clipped to the intended shape.
-- Figma import preserves source layout, and large images remain available when the design is exported back.
-
-### Fixed
-
-- Answered design questions now continue in the existing design instead of creating a duplicate.
 
 For the full list of updates, see the [changelog folder](./changelog/).

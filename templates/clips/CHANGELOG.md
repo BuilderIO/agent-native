@@ -3,6 +3,12 @@
 All notable user-facing changes to Clips are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-17
+
+### Improved
+
+- Inside Agent-Native Desktop, Clips leaves chat to the Desktop sidebar instead of showing its own Agent tab, Ask about this clip and meeting quick ask.
+
 ## 2026-12-15
 
 ### Added
@@ -1283,21 +1289,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - Deleting a recording returns cleanly to the library, and Fit to width fits the whole timeline.
 - Desktop full-screen recordings now normalize microphone level while recording, so clips are no longer quieter than the rest of your library.
 - Hide clip insights from viewers without analytics access
-
-## 2026-08-05
-
-### Improved
-
-- Clips can copy a linked email preview for public recordings
-- Clips overlays now use clean surfaces without clipped shadows
-- Clips remembers your playback position when you reopen a clip.
-- Comment and video reaction pickers now include eyes and mind-blown reactions consistently.
-- Preparing recording now uses a clean, shadow-free status card
-
-### Fixed
-
-- Activity is now the default recording tab, and Clips only shows AI setup after confirming no provider is connected.
-- Clip buffering now shows buffering copy after playback starts.
-- Fresh recordings now open with the complete video
 
 For the full list of updates, see the [changelog folder](./changelog/).
