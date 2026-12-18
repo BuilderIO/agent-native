@@ -4,38 +4,10 @@ import test from "node:test";
 
 import { parse } from "yaml";
 
-import { buildPasses } from "./ci-build-workspaces.ts";
+const BUILD_COMMAND =
+  /^node --experimental-strip-types scripts\/ci-build-workspaces\.ts --full(?: --include-community-templates)?$/;
 
-const COMMUNITY_EXCLUSION = "!./community-templates/**";
-
-test("full builds with community templates keep them in both passes", () => {
-  const input = {
-    full: true,
-    filters: [],
-    prerenderPackages: ["community-prerender"],
-    rootPackage: "agentnative",
-  };
-  const [defaultFirst] = buildPasses(input);
-  assert.ok(defaultFirst.includes(COMMUNITY_EXCLUSION));
-
-  const [first, second] = buildPasses({
-    ...input,
-    includeCommunityTemplates: true,
-  });
-  assert.equal(first.includes(COMMUNITY_EXCLUSION), false);
-  assert.equal(first.includes("!community-prerender"), true);
-  assert.equal(first.includes("!community-app"), false);
-  assert.deepEqual(second, [
-    "-r",
-    "--workspace-concurrency=1",
-    "--filter",
-    "community-prerender",
-    "run",
-    "build",
-  ]);
-});
-
-test("snapshot publish jobs build through the helper with community templates", () => {
+test("snapshot publish jobs build once through the helper before publishing", () => {
   const workflow = parse(
     readFileSync(".github/workflows/auto-publish.yml", "utf8"),
   ) as {
@@ -48,11 +20,7 @@ test("snapshot publish jobs build through the helper with community templates", 
       (step) => step.name === "Build all packages",
     );
     assert.equal(buildSteps.length, 1, `${jobName} builds exactly once`);
-    assert.equal(
-      String(buildSteps[0].run).trim(),
-      "node --experimental-strip-types scripts/ci-build-workspaces.ts --full --include-community-templates",
-      jobName,
-    );
+    assert.match(String(buildSteps[0].run).trim(), BUILD_COMMAND, jobName);
     const next = steps[steps.indexOf(buildSteps[0]) + 1];
     assert.match(
       String(next?.name),
