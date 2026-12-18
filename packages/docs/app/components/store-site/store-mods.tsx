@@ -3,6 +3,8 @@ import { IconArrowRight, IconChevronDown } from "@tabler/icons-react";
 import { Link, useSearchParams } from "react-router";
 
 import { apps } from "./store-content";
+import { ModCloseUp } from "./store-mod-detail";
+import { modArtwork } from "./store-mod-details";
 import { useModCopy } from "./store-mods-copy";
 import {
   type Mod,
@@ -53,6 +55,7 @@ export function ModRail({ list = featuredMods }: { list?: readonly Mod[] }) {
     <Rail>
       {list.map((mod) => {
         const image = modImage(mod);
+        const detail = modArtwork(mod);
         return image ? (
           <FeatureCard
             key={mod.id}
@@ -62,6 +65,7 @@ export function ModRail({ list = featuredMods }: { list?: readonly Mod[] }) {
             summary={copy.summary(mod.id)}
             action={t("store.viewMod")}
             image={image}
+            closeUp={detail && <ModCloseUp detail={detail} />}
             badge={<AppBadge app={mod.app} size={36} />}
           />
         ) : null;
@@ -118,6 +122,7 @@ export function ModsBrowser({
   const copy = useModCopy();
   const appName = useAppName();
   const [params, setParams] = useSearchParams();
+  const art = selected && modArtwork(selected);
   function setAppId(id: string) {
     const next = new URLSearchParams(params);
     next.delete("mod");
@@ -163,33 +168,51 @@ export function ModsBrowser({
       </div>
       {selected && (
         <article className="grid gap-6 rounded-2xl border border-solid border-[var(--b-border-default)] p-5 md:grid-cols-2">
-          <div
-            className={`relative aspect-[16/10] overflow-hidden rounded-xl bg-linear-to-br ${tint(2)}`}
-          >
-            {modImage(selected) ? (
+          {art ? (
+            <a
+              href={art.screenshot}
+              className="grid min-w-0 cursor-zoom-in content-center gap-3 rounded-xl"
+            >
+              <ModCloseUp detail={art} />
               <img
-                src={modImage(selected)}
-                width={960}
-                height={600}
-                alt=""
+                src={art.screenshot}
+                width={art.width}
+                height={art.height}
                 loading="lazy"
                 decoding="async"
-                className="absolute inset-0 size-full object-contain"
+                alt={copy.name(selected.id)}
+                className="h-auto w-full rounded-xl"
               />
-            ) : (
-              <div className="absolute inset-0 grid place-items-center">
+            </a>
+          ) : (
+            <div
+              className={`relative aspect-[16/10] overflow-hidden rounded-xl bg-linear-to-br ${tint(2)}`}
+            >
+              {modImage(selected) ? (
                 <img
+                  src={modImage(selected)}
+                  width={960}
+                  height={600}
+                  alt=""
                   loading="lazy"
                   decoding="async"
-                  width={96}
-                  height={96}
-                  className="rounded-2xl"
-                  src={modIcon(selected)}
-                  alt=""
+                  className="absolute inset-0 size-full object-contain"
                 />
-              </div>
-            )}
-          </div>
+              ) : (
+                <div className="absolute inset-0 grid place-items-center">
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width={96}
+                    height={96}
+                    className="rounded-2xl"
+                    src={modIcon(selected)}
+                    alt=""
+                  />
+                </div>
+              )}
+            </div>
+          )}
           <div className="flex flex-col items-start justify-center gap-4">
             <div className="flex items-center gap-3">
               <AppBadge app={selected.app} size={36} />

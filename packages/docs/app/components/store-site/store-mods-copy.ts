@@ -1,11 +1,10 @@
 import { useT } from "@agent-native/core/client/i18n";
 
+import enUS from "../../i18n/en-US";
 import { firstPartyNames } from "./store-content";
 import type { ModAppId } from "./store-mods-data";
 
-// English defaults for the Mods catalog. Keys live under store.mods.*; the two
-// original T3 mods keep their existing store.sidebarMod and store.pickerMod
-// summaries so translated locales stay intact.
+// Keep the original T3 summary keys so translated locales stay intact.
 const names: Partial<Record<string, string>> = {
   "photocraft-agent-mentions": "Agent mentions",
   "figcraft-agent-mentions": "Agent mentions",
@@ -48,15 +47,12 @@ const summaries: Partial<Record<string, string>> = {
   "photocraft-comments": "Leave a note on the selected layer.",
   "photocraft-darkroom":
     "Edit photos edge to edge with the controls tucked away.",
-  "opencode-review": "Mark a file reviewed and jump to the next diff.",
   "posthog-dense": "Fit more charts on each dashboard.",
   "last-project": "Press ⌘N to start a chat in your current or last project.",
   inbox: "Find chats that need a response.",
   "excalidraw-dark": "Keep ink and photo colors true.",
   "excalidraw-slides": "Sort slides left to right.",
   "dbeaver-assistant": "Ask about selected SQL without running it.",
-  "super-productivity-focus3":
-    "Pin three tasks for today and fold the rest away.",
   "super-productivity-freshstart":
     "Reschedule overdue tasks without moving deadlines.",
   "super-productivity-alltasks": "Search tasks across all your projects.",
@@ -72,18 +68,7 @@ const summaries: Partial<Record<string, string>> = {
   "mail-compose-dock": "Keep your inbox in view while writing a new message.",
   "mail-unanswered-questions":
     "Check every question in a message before you reply.",
-  "figcraft-classic-tools":
-    "Dock tools across the top, with Layers on the left and Design on the right.",
-  "photocraft-history-wipe":
-    "Drag a divider to compare the canvas with a pinned history state.",
-  "pdfcraft-compare-ocr":
-    "Compare embedded text with a new scan and choose which regions to replace.",
-  "hyperframes-linked-narration":
-    "Audition a new take and replace a caption and its audio together.",
-  "squoosh-batch-compression":
-    "Compare sizes and download JPEGs from a batch of images.",
-  "excalidraw-code-window":
-    "Add editable code blocks with syntax colors and optional window controls.",
+  ...enUS.store.modSummaries,
 };
 
 // The existing localized summaries.
@@ -133,7 +118,7 @@ export function useModCopy() {
       const legacy = legacySummaryKeys[id];
       return legacy
         ? t(legacy, { defaultValue: modSummary(id) })
-        : s(`${id}.summary`, modSummary(id));
+        : t(`store.modSummaries.${id}`, { defaultValue: modSummary(id) });
     },
   };
 }

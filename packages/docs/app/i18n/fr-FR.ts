@@ -156,6 +156,57 @@ const frFR = {
       "Appuyez sur ⌘S, choisissez un dossier puis confirmez avec Enregistrer. Si vous annulez, répétez ⌘S. Fermez le fichier et vérifiez votre dessin avec File → Open.",
   },
   store: {
+    modSummaries: {
+      "excalidraw-code-window":
+        "Ajoutez la coloration syntaxique aux extraits de code dans un croquis Excalidraw.",
+      "super-productivity-focus3":
+        "Épinglez trois priorités pour aujourd’hui. Les tâches urgentes restent visibles quand vous repliez les autres.",
+      "squoosh-batch-compression":
+        "Comparez la taille des fichiers et téléchargez chaque JPEG compressé séparément.",
+      "opencode-review":
+        "Marquez un fichier comme vérifié et passez à la différence suivante.",
+      "figcraft-classic-tools":
+        "Ancrez les outils en haut, avec les calques à gauche et les options de conception à droite.",
+      "photocraft-history-wipe":
+        "Faites glisser le séparateur pour comparer la zone de travail avec une version épinglée dans l’historique.",
+      "pdfcraft-compare-ocr":
+        "Comparez le texte intégré à une nouvelle numérisation et choisissez les zones à remplacer.",
+      "hyperframes-linked-narration":
+        "Écoutez une nouvelle prise et remplacez le sous-titre et le son en une seule fois.",
+    },
+    modImages: {
+      figcraft: {
+        before: "Barre d’outils flottante sous le calque sélectionné",
+        after: "Même calque sélectionné, barre d’outils ancrée en haut",
+      },
+      pdfcraft: {
+        before: "Facture numérisée ignorée, car le PDF contient déjà du texte",
+        after: "Seule la zone sélectionnée est marquée pour le remplacement",
+      },
+      hyperframes: {
+        before: "Nouvelle prise à comparer avec le sous-titre d’origine",
+        after:
+          "Sous-titre et enregistrement mis à jour avec la possibilité d’annuler",
+      },
+    },
+    modDetail: {
+      narrationExample:
+        "Le gros plan montre le panneau Narration seul, avec des sous-titres d’exemple et un son simulé.",
+      before: "Avant",
+      after: "Après",
+      figcraft:
+        "Dans « View → Panels », choisissez « Classic UI ». Sélectionnez un calque à gauche, puis ajustez son remplissage à droite. Revenez à l’interface précédente via le même menu sans rien déplacer sur la zone de travail.",
+      pdfcraft:
+        "Dans « Scan & OCR », activez « Compare embedded text » et lancez la reconnaissance de texte. Comparez chaque zone en surbrillance avec le contenu de la page. Par exemple, gardez le numéro de facture d’origine et corrigez uniquement le montant total mal reconnu.",
+      hyperframes:
+        "Dans « Narration », sélectionnez un sous-titre, modifiez la ligne et choisissez un enregistrement. Écoutez les deux prises et vérifiez que la nouvelle se termine avant le prochain repère. Appliquez la modification pour mettre à jour le texte et l’audio en même temps.",
+      alternative:
+        "{{app}}, une alternative gratuite et open source à {{product}}",
+      toolbarDiscussion:
+        "Pourquoi des utilisateurs de Figma demandent une barre d’outils en haut",
+      customize:
+        "Dans Agent-Native, lancez l’installation d’un clic sur « Get ». Indiquez ensuite à votre agent ce que vous souhaitez modifier.",
+    },
     storeName: "Boutique",
     discover: "Découvrir",
     appsAndMods: "Applications et mods",
