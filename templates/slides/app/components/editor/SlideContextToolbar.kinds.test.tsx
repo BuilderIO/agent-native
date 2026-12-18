@@ -5,6 +5,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
 
+const hostChat = vi.hoisted(() => ({ value: null as string | null }));
+vi.mock("@agent-native/core/client/host-chat", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/core/client/host-chat")
+  >()),
+  useHostChat: () => hostChat.value,
+}));
+
 import type { SlideStyleSnapshot } from "./slide-style";
 import { SlideContextToolbar } from "./SlideContextToolbar";
 
@@ -64,7 +72,30 @@ function renderToolbar(
 }
 
 describe("contextual toolbar kinds", () => {
-  afterEach(cleanup);
+  afterEach(() => {
+    hostChat.value = null;
+    cleanup();
+  });
+
+  it("keeps the quick-pick menu but drops the panel-only agent button in the Desktop host", () => {
+    hostChat.value = "desktop";
+    renderToolbar({
+      snapshot: snapshot({ isText: true, tagName: "H2" }),
+      onOpenAgent: vi.fn(),
+      onAgentQuickPick: vi.fn(),
+    });
+    expect(screen.getByRole("button", { name: "Edit with agent" })).toBeTruthy();
+    cleanup();
+    renderToolbar({ snapshot: snapshot(), onOpenAgent: vi.fn() });
+    expect(
+      screen.queryByRole("button", { name: "Edit with agent" }),
+    ).toBeNull();
+  });
+
+  it("keeps the panel-only agent button outside the Desktop host", () => {
+    renderToolbar({ snapshot: snapshot(), onOpenAgent: vi.fn() });
+    expect(screen.getByRole("button", { name: "Edit with agent" })).toBeTruthy();
+  });
 
   it("shows the insert cluster and no agent button when nothing is selected", () => {
     renderToolbar({ leading: <button type="button">Insert</button> });

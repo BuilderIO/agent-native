@@ -1,4 +1,5 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
@@ -61,6 +62,7 @@ export function ProviderCorpusJobNotifier() {
   const { auth, isLoading } = useAuth();
   const t = useT();
   const navigate = useNavigate();
+  const desktopHostChat = useHostChat() === "desktop";
   const seenRef = useRef<Record<string, string> | null>(null);
   const { data, refetch } = useActionQuery(
     "provider-corpus-jobs",
@@ -91,13 +93,17 @@ export function ProviderCorpusJobNotifier() {
       const key = notificationKey(entry);
       if (seen[entry.job.id] === key) continue;
 
-      showJobToast(entry, () => navigate("/ask"), t);
+      showJobToast(
+        entry,
+        desktopHostChat ? null : () => navigate("/ask"),
+        t,
+      );
       seen[entry.job.id] = key;
       changed = true;
     }
 
     if (changed) writeSeenJobs(seen);
-  }, [data, navigate, t]);
+  }, [data, desktopHostChat, navigate, t]);
 
   return null;
 }
@@ -137,7 +143,7 @@ export function providerCorpusJobIsIncomplete(
 
 function showJobToast(
   entry: ProviderCorpusJobEntry,
-  openAsk: () => void, // i18n-ignore TypeScript helper signature
+  openAsk: (() => void) | null, // i18n-ignore TypeScript helper signature
   t: ReturnType<typeof useT>, // i18n-ignore TypeScript helper type
 ) {
   const incomplete = providerCorpusJobIsIncomplete(entry);
@@ -165,10 +171,14 @@ function showJobToast(
     id: `provider-corpus-job-${entry.job.id}-${entry.job.status}`,
     description,
     duration: entry.job.status === "completed" ? 14_000 : 20_000,
-    action: {
-      label: t("providerCorpusNotifier.openAsk"),
-      onClick: openAsk,
-    },
+    ...(openAsk
+      ? {
+          action: {
+            label: t("providerCorpusNotifier.openAsk"),
+            onClick: openAsk,
+          },
+        }
+      : {}),
   };
 
   if (entry.job.status === "failed" || incomplete) {

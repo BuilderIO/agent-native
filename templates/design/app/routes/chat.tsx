@@ -1,9 +1,10 @@
 import { markAgentChatHomeHandoff } from "@agent-native/core/client/agent-chat";
 import { getBrowserTabId } from "@agent-native/core/client/hooks";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { AgentChatSurface } from "@agent-native/toolkit/app/chat";
 import { useEffect } from "react";
-import { useLocation, useNavigate, useParams } from "react-router";
+import { Navigate, useLocation, useNavigate, useParams } from "react-router";
 
 import { DesignComposerContextProvider } from "@/components/editor/DesignComposerContextProvider";
 import { DESIGN_CHAT_STORAGE_KEY } from "@/lib/agent-chat";
@@ -25,6 +26,11 @@ export function meta() {
 }
 
 export default function ChatRoute() {
+  if (useHostChat() === "desktop") return <Navigate to="/" replace />;
+  return <ChatPage />;
+}
+
+function ChatPage() {
   const { threadId } = useParams();
   const location = useLocation();
   const navigate = useNavigate();

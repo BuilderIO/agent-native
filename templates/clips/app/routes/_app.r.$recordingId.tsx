@@ -13,6 +13,7 @@ import {
   writeClientAppState,
   useChangeVersions,
 } from "@agent-native/core/client/hooks";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { useLab } from "@agent-native/core/client/labs";
 import {
@@ -930,8 +931,10 @@ export default function RecordingPage() {
     setSearchParams,
     setSidePanelCollapsed,
   ]);
+  const desktopHostChat = useHostChat() === "desktop";
   const openAgentPanel = useCallback(
     (options?: { leaveEditor?: boolean }) => {
+      if (desktopHostChat) return;
       if (recordingId) {
         trackEvent("builtin_agent_used", {
           app_name: "clips",
@@ -944,7 +947,7 @@ export default function RecordingPage() {
       }
       openSidePanel("agent", options);
     },
-    [openSidePanel, recordingId],
+    [desktopHostChat, openSidePanel, recordingId],
   );
   const transcriptKickedRef = useRef<string | null>(null);
   const [processingTimeout, setProcessingTimeout] = useState(false);
@@ -3090,9 +3093,11 @@ export default function RecordingPage() {
             {t("recordingPage.transcript")}
           </ViewerTabsTrigger>
         )}
-        <ViewerTabsTrigger value="agent">
-          {t("sharePage.agent")}
-        </ViewerTabsTrigger>
+        {desktopHostChat ? null : (
+          <ViewerTabsTrigger value="agent">
+            {t("sharePage.agent")}
+          </ViewerTabsTrigger>
+        )}
         {browserDiagnostics ? (
           <ViewerTabsTrigger value="debug">
             <span className="flex items-center justify-center gap-1.5">
@@ -3273,6 +3278,7 @@ export default function RecordingPage() {
             markers={playerDataQ.data?.captureMarkers ?? []}
             onSeek={(ms) => playerRef.current?.seek(ms)}
           />
+          {desktopHostChat ? null : (
           <AgentPanel
             composerContextProvider={ClipsComposerContextProvider}
             emptyStateText={t("recordingPage.askAboutClip")}
@@ -3289,6 +3295,7 @@ export default function RecordingPage() {
             showHeader={false}
             showTabBar={false}
           />
+          )}
         </TabsContent>
         {browserDiagnostics ? (
           <TabsContent
@@ -3448,10 +3455,14 @@ export default function RecordingPage() {
                 none of those, so those actions are hidden. */}
             {isImage ? null : (
               <>
-                <DropdownMenuItem onSelect={() => openAgentPanel()}>
-                  {t("recordingPage.askAboutClip")}
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
+                {desktopHostChat ? null : (
+                  <>
+                    <DropdownMenuItem onSelect={() => openAgentPanel()}>
+                      {t("recordingPage.askAboutClip")}
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                  </>
+                )}
                 <DropdownMenuSub>
                   <DropdownMenuSubTrigger>
                     {t("recordingPage.enhanceRecording")}

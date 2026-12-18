@@ -3,6 +3,7 @@ import {
   useAgentEngineConfigured,
   useChatModels,
 } from "@agent-native/core/client/agent-chat";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { BuilderSetupCard } from "@agent-native/toolkit/app/chat/chat/run-recovery";
 import { isLocalRuntimeEngine } from "@agent-native/toolkit/composer";
@@ -75,7 +76,12 @@ interface QuickAskSidebarProps {
   segments?: TranscriptSegment[] | null;
 }
 
-export function QuickAskSidebar({
+export function QuickAskSidebar(props: QuickAskSidebarProps) {
+  if (useHostChat() === "desktop") return null;
+  return <QuickAskPanel {...props} />;
+}
+
+function QuickAskPanel({
   meetingId,
   meetingTitle,
   segments,

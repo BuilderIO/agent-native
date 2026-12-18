@@ -20,6 +20,7 @@ import {
   usePollLoop,
   useSession,
 } from "@agent-native/core/client/hooks";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import {
   useIsMcpAppWidgetEmbed,
@@ -998,6 +999,7 @@ export default function DeckEditor() {
     wasNewDeckCreation.current = true;
   }
   const widgetEmbed = useIsMcpAppWidgetEmbed();
+  const desktopHostChat = useHostChat() === "desktop";
   const readOnlyWidget = useIsMcpDirectoryWidgetReadOnlyEmbed();
   const writeWidget = useIsMcpDirectoryWidgetWriteEmbed();
   const directoryWidget = readOnlyWidget || writeWidget;
@@ -6395,7 +6397,8 @@ export default function DeckEditor() {
         )}
       </div>
 
-      {!widgetEmbed && (
+      {/* Its Refine action only opens the local agent panel, which Desktop replaces. */}
+      {!widgetEmbed && !desktopHostChat && (
         <FirstOutputNextStepBar
           key={id}
           appId="slides"

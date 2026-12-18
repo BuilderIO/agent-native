@@ -6,6 +6,7 @@ import {
   appPath,
 } from "@agent-native/core/client/api-path";
 import { useSession, getBrowserTabId } from "@agent-native/core/client/hooks";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { buildSignInReturnHref } from "@agent-native/core/client/sign-in-return";
 import { usePersistentSidebarCollapsed } from "@agent-native/toolkit/app-shell";
@@ -595,6 +596,7 @@ export default function ShareRoute() {
   const [refreshSessionAfterAuth, setRefreshSessionAfterAuth] = useState(false);
   const [processingTimeout, setProcessingTimeout] = useState(false);
   const [panel, setPanel] = useState<SharePanel>("comments");
+  const desktopHostChat = useHostChat() === "desktop";
   const { collapsed: sidePanelCollapsed, setCollapsed: setSidePanelCollapsed } =
     usePersistentSidebarCollapsed({
       storageKey: "clips:share-sidebar-collapsed",
@@ -1878,9 +1880,11 @@ export default function ShareRoute() {
                     {t("sharePage.transcript")}
                   </ViewerTabsTrigger>
                 )}
-                <ViewerTabsTrigger value="agent">
-                  {t("sharePage.agent")}
-                </ViewerTabsTrigger>
+                {desktopHostChat ? null : (
+                  <ViewerTabsTrigger value="agent">
+                    {t("sharePage.agent")}
+                  </ViewerTabsTrigger>
+                )}
               </ViewerTabsList>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -1987,7 +1991,8 @@ export default function ShareRoute() {
               value="agent"
               className="mt-0 flex min-h-0 flex-1 flex-col overflow-y-auto"
             >
-              {sessionStatus === "loading" ||
+              {desktopHostChat ||
+              sessionStatus === "loading" ||
               sessionStatus === "signing-out" ? null : session ? (
                 <AgentPanel
                   composerContextProvider={ClipsComposerContextProvider}

@@ -8,6 +8,7 @@ import {
   useActionQuery,
 } from "@agent-native/core/client/hooks";
 import { oauthRedirectUri } from "@agent-native/core/client/host";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { useOrgRole } from "@agent-native/core/client/org";
 import { mcpIntegrationLogo } from "@agent-native/core/client/resources/mcp-integration-logos";
@@ -1282,6 +1283,7 @@ function DataSourceDetail({
   onSaved: () => void;
 }) {
   const t = useT();
+  const desktopHostChat = useHostChat() === "desktop";
   const [currentStep, setCurrentStep] = useState(0);
   const [inputValues, setInputValues] = useState<Record<string, string>>({});
   const [showLocalCredentials, setShowLocalCredentials] = useState(false);
@@ -1341,7 +1343,7 @@ function DataSourceDetail({
 
   return (
     <div className="space-y-4">
-      {focused && ready && showAskContinuation && (
+      {focused && ready && showAskContinuation && !desktopHostChat && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-emerald-500/10 p-3">
           <span className="flex items-center gap-2 text-xs font-medium text-emerald-600 dark:text-emerald-400">
             <IconCheck className="h-3.5 w-3.5" />

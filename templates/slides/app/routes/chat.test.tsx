@@ -38,6 +38,10 @@ vi.mock("@agent-native/toolkit/app/chat", async (importOriginal) => ({
     return null;
   },
 }));
+const hostChat = vi.hoisted(() => ({ value: null as string | null }));
+vi.mock("@agent-native/core/client/host-chat", () => ({
+  useHostChat: () => hostChat.value,
+}));
 vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/client/i18n")>()),
   useT: () => (key: string, values?: Record<string, unknown>) =>
@@ -53,12 +57,28 @@ import { publishSlidesSelection } from "@/lib/slide-agent-context";
 import ChatRoute from "./chat";
 
 afterEach(() => {
+  hostChat.value = null;
   cleanup();
   publishSlidesSelection(null);
   chatSurfaceMock.mockClear();
 });
 
 describe("Slides chat route", () => {
+  it("sends the Desktop host back to the app instead of rendering a local chat", () => {
+    hostChat.value = "desktop";
+    const { getByText } = render(
+      <MemoryRouter initialEntries={["/chat?deckId=deck-1"]}>
+        <Routes>
+          <Route path="/chat" element={<ChatRoute />} />
+          <Route path="/" element={<p>home</p>} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(getByText("home")).toBeTruthy();
+    expect(chatSurfaceMock).not.toHaveBeenCalled();
+  });
+
   it("updates the scope label and agent context after slide navigation", () => {
     render(
       <MemoryRouter initialEntries={["/chat?deckId=deck-1"]}>
