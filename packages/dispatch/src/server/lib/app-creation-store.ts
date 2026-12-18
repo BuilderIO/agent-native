@@ -1971,12 +1971,6 @@ async function filterWorkspaceAppsByAccess(
     );
 }
 
-function filterOrgAccessInventory(
-  apps: WorkspaceAppSummary[],
-): WorkspaceAppSummary[] {
-  return apps.filter((app) => app.status === "ready" && !app.archived);
-}
-
 async function filterOrganizationVisibleWorkspaceApps(
   apps: WorkspaceAppSummary[],
   orgId: string,
@@ -2120,7 +2114,9 @@ function readWorkspaceAppsFromEnv(): WorkspaceAppSummary[] | null {
   return null;
 }
 
-async function readWorkspaceAppsFromGateway(): Promise<WorkspaceAppDiscovery | null> {
+async function readWorkspaceAppsFromGateway(
+  orgAccessInventory = false,
+): Promise<WorkspaceAppDiscovery | null> {
   const configuredBase = getAppConfig().workspace.gatewayUrl?.trim();
   if (!configuredBase) return null;
   const baseUrl = workspaceGatewayBaseUrl();
@@ -2244,13 +2240,31 @@ async function readWorkspaceAppsFromGateway(): Promise<WorkspaceAppDiscovery | n
   const protectedRedirect = protectionHeaders["x-vercel-protection-bypass"]
     ? { redirect: "manual" as const }
     : {};
-  const readAppsResponse = async (response: Response) => {
+  const readAppsResponse = async (
+    response: Response,
+    requireInventory = false,
+  ) => {
     let payload: unknown;
     try {
       payload = await response.json();
     } catch {
       throw new ActionContractError(
         "Workspace apps gateway returned an unreadable response.",
+        {
+          statusCode: 503,
+          errorCode: "workspace_gateway_invalid_response",
+        },
+      );
+    }
+    if (
+      requireInventory &&
+      (!payload ||
+        typeof payload !== "object" ||
+        !("inventoryKind" in payload) ||
+        payload.inventoryKind !== "org-access")
+    ) {
+      throw new ActionContractError(
+        "Workspace gateway did not return an admin inventory.",
         {
           statusCode: 503,
           errorCode: "workspace_gateway_invalid_response",
@@ -2303,6 +2317,8 @@ async function readWorkspaceAppsFromGateway(): Promise<WorkspaceAppDiscovery | n
 
     if (isSameOriginGateway || !authHeaders.Authorization) return null;
     const actionUrl = gatewayUrl(WORKSPACE_APPS_ACTION_PATH);
+    if (orgAccessInventory)
+      actionUrl.searchParams.set("orgAccessInventory", "true");
     actionUrl.searchParams.set("includeAgentCards", "false");
     actionUrl.searchParams.set("audience", "all");
     const actionResponse = await fetch(actionUrl, {
@@ -2327,7 +2343,7 @@ async function readWorkspaceAppsFromGateway(): Promise<WorkspaceAppDiscovery | n
         },
       );
     }
-    return await readAppsResponse(actionResponse);
+    return await readAppsResponse(actionResponse, orgAccessInventory);
   } catch (error) {
     if (error instanceof ActionContractError) {
       logWorkspaceAppsGatewayFailure(error, attempt, undefined);
@@ -2659,7 +2675,7 @@ export async function updateWorkspaceAppMetadata(input: {
 
 async function listWorkspaceAppsWithPrincipal(
   options: ListWorkspaceAppsOptions = {},
-  principal: "user" | "organization" | "org-access-inventory" = "user",
+  principal: "user" | "organization" = "user",
 ): Promise<WorkspaceAppSummary[]> {
   const finalize = async (
     apps: WorkspaceAppSummary[],
@@ -2676,14 +2692,12 @@ async function listWorkspaceAppsWithPrincipal(
       : recorded.filter((app) => !app.archived);
     const candidates = filterAppsByAudience(listed, options.audience);
     const visible =
-      principal === "org-access-inventory"
-        ? filterOrgAccessInventory(candidates)
-        : principal === "organization"
-          ? await filterOrganizationVisibleWorkspaceApps(
-              candidates,
-              requireWorkspaceAppOrgId(),
-            )
-          : await filterWorkspaceAppsByAccess(candidates, recordOrgIds);
+      principal === "organization"
+        ? await filterOrganizationVisibleWorkspaceApps(
+            candidates,
+            requireWorkspaceAppOrgId(),
+          )
+        : await filterWorkspaceAppsByAccess(candidates, recordOrgIds);
     return maybeIncludeAgentCards(visible, options);
   };
   let gatewayDenial: WorkspaceAppsGatewayAuthorizationError | null = null;
@@ -2697,28 +2711,7 @@ async function listWorkspaceAppsWithPrincipal(
   if (gatewayApps?.kind === "apps") {
     return finalize(gatewayApps.apps);
   }
-  const gatewayUrl = getAppConfig().workspace.gatewayUrl?.trim();
-  const gatewayBase = gatewayUrl ? workspaceGatewayBaseUrl() : null;
-  const requestOrigin = getRequestContext()?.requestOrigin;
-  const sameOriginHostedGateway =
-    gatewayBase !== null &&
-    !!requestOrigin &&
-    !isLocalWorkspaceGateway(gatewayBase) &&
-    URL.canParse(requestOrigin) &&
-    new URL(requestOrigin).origin === gatewayBase.origin;
-  if (
-    principal === "org-access-inventory" &&
-    gatewayUrl &&
-    !sameOriginHostedGateway
-  ) {
-    if (gatewayDenial) throw gatewayDenial;
-    throw new WorkspaceAppsGatewayAuthorizationError(
-      503,
-      "workspace_gateway_inventory_unavailable",
-      "Workspace apps gateway could not provide a complete admin inventory.",
-    );
-  }
-  if (gatewayDenial?.statusCode && gatewayDenial.statusCode >= 500) {
+  if (gatewayDenial && gatewayDenial.statusCode >= 500) {
     throw gatewayDenial;
   }
   const unverified =
@@ -2783,19 +2776,79 @@ export function listWorkspaceApps(
   return listWorkspaceAppsWithPrincipal(options, "user");
 }
 
-export async function listWorkspaceAppsForOrgAccessInventory(): Promise<
-  Array<Pick<WorkspaceAppSummary, "id" | "name" | "path">>
-> {
-  requireWorkspaceAppOrgId();
+export async function listWorkspaceAppsForOrgAccessInventory() {
+  const orgId = requireWorkspaceAppOrgId();
   const role = await requestOwnerRole();
   if (role !== "owner" && role !== "admin") {
     throw new WorkspaceAppMetadataAuthorizationError();
   }
-  const mountedApps = await listWorkspaceAppsWithPrincipal(
-    { includeAgentCards: false, includeArchived: false, audience: "all" },
-    "org-access-inventory",
+
+  let gateway: WorkspaceAppDiscovery | null;
+  try {
+    gateway = await readWorkspaceAppsFromGateway(true);
+  } catch (error) {
+    if (!isActionContractError(error) || error.statusCode !== 503) throw error;
+    console.warn("[dispatch] workspace inventory unavailable", error.errorCode);
+    gateway = null;
+  }
+
+  const configured =
+    readWorkspaceAppsFromEnv() ?? readWorkspaceAppsFromManifestFile();
+  let mounted = gateway?.kind === "apps" ? gateway.apps : null;
+  if (
+    !mounted &&
+    !getAppConfig().workspace.gatewayUrl &&
+    isLocalAppCreationRuntime()
+  ) {
+    const root = findWorkspaceRoot();
+    if (root) mounted = await readWorkspaceAppsFromFilesystem(root);
+  }
+  mounted ??= configured;
+  if (!mounted) {
+    throw new ActionContractError("Workspace app inventory is unavailable.", {
+      statusCode: 503,
+      errorCode: "workspace_gateway_inventory_unavailable",
+    });
+  }
+
+  // Listing must not register an app or copy another org's presentation.
+  // Only the deployment manifest can identify a shared mount.
+  const shared = new Map(configured?.map((app) => [app.id, app]));
+  const archived = new Set(await listArchivedAppIds());
+  const ready = mounted.filter(
+    (app) => app.status === "ready" && !app.archived && !archived.has(app.id),
   );
-  return mountedApps.map(({ id, name, path }) => ({ id, name, path }));
+  const db = getDb();
+  const records = new Map<
+    string,
+    { orgId: string | null; orgEnabled: boolean }
+  >();
+  for (let start = 0; start < ready.length; start += 500) {
+    const ids = ready.slice(start, start + 500).map((app) => app.id);
+    const rows = await db
+      .select({
+        id: workspaceApps.id,
+        orgId: workspaceApps.orgId,
+        orgEnabled: workspaceApps.orgEnabled,
+      })
+      .from(workspaceApps)
+      .where(inArray(workspaceApps.id, ids));
+    for (const row of rows) records.set(row.id, row);
+  }
+  return ready.flatMap((app) => {
+    const row = records.get(app.id);
+    const source = row && row.orgId !== orgId ? shared.get(app.id) : app;
+    if (!source) return [];
+    const enabled = row?.orgId === orgId ? row.orgEnabled : source.orgEnabled;
+    return [
+      {
+        id: source.id,
+        name: source.name,
+        path: source.path,
+        ...(enabled === false ? { orgEnabled: false } : {}),
+      },
+    ];
+  });
 }
 
 export async function listOrganizationVisibleWorkspaceApps(): Promise<

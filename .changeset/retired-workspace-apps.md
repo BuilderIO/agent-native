@@ -3,4 +3,4 @@
 "@agent-native/dispatch": patch
 ---
 
-Hide retired workspace apps from organization access settings, without hiding disabled mounted apps. Show registry discovery failures instead of returning an unfiltered list.
+Hide retired workspace apps from organization access settings, without hiding disabled mounted apps. Use the configured app list when discovery is unavailable and respect explicit access denials.

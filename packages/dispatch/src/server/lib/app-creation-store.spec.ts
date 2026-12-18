@@ -117,17 +117,23 @@ const mocks = vi.hoisted(() => {
       }),
     })),
     getDb: vi.fn(() => ({
-      select: vi.fn(() => ({
+      select: vi.fn((fields: Record<string, unknown>) => ({
         from: vi.fn(() => ({
           where: vi.fn(async () =>
-            state.workspaceApps
-              .filter(
-                (app) =>
-                  app.org_id === "org-123" &&
-                  app.visibility === "org" &&
-                  app.org_enabled === 1,
-              )
-              .map((app) => ({ id: String(app.id) })),
+            "orgId" in fields
+              ? state.workspaceApps.map((app) => ({
+                  id: app.id,
+                  orgId: app.org_id,
+                  orgEnabled: app.org_enabled,
+                }))
+              : state.workspaceApps
+                  .filter(
+                    (app) =>
+                      app.org_id === "org-123" &&
+                      app.visibility === "org" &&
+                      app.org_enabled === 1,
+                  )
+                  .map((app) => ({ id: String(app.id) })),
           ),
         })),
       })),
@@ -929,27 +935,83 @@ describe("listWorkspaceApps", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("fails admin inventory for a domainless hosted organization instead of using the manifest", async () => {
+  it("uses the deployment manifest for a domainless organization", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("WORKSPACE_GATEWAY_URL", "https://workspace.example.test");
+    stubManifest();
+    mocks.getOrgDomain.mockResolvedValueOnce(null);
+    const apps = await runWithRequestContext(
+      { userEmail: "admin@example.test", orgId: "org-123" },
+      listWorkspaceAppsForOrgAccessInventory,
+    );
+    expect(apps.map((app) => app.id)).toEqual(["dispatch"]);
+  });
+
+  it("scopes live mounts to the admin's organization and retains disabled apps without writing", async () => {
+    vi.stubEnv("WORKSPACE_GATEWAY_URL", "http://127.0.0.1:8080");
+    stubManifest([{ id: "retired", name: "Retired", path: "/retired" }]);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        Response.json(
+          ["alpha", "beta", "new"].map((id) => ({
+            id,
+            name: id,
+            path: "/" + id,
+          })),
+        ),
+      ),
+    );
+    mocks.state.workspaceApps = ["alpha", "beta"].map((id) => ({
+      id,
+      org_id: id,
+      visibility: "private",
+      org_enabled: false,
+    }));
+    for (const orgId of ["alpha", "beta"]) {
+      const apps = await runWithRequestContext(
+        { userEmail: "admin@example.test", orgId },
+        listWorkspaceAppsForOrgAccessInventory,
+      );
+      expect(apps.map((app) => app.id).sort()).toEqual([orgId, "new"]);
+      expect(apps.find((app) => app.id === orgId)?.orgEnabled).toBe(false);
+    }
+    expect(
+      mocks.executedSql.filter((sql) =>
+        /\b(INSERT|UPDATE|DELETE)\b/i.test(sql),
+      ),
+    ).toEqual([]);
+  });
+
+  it("requests an admin inventory upstream and falls back to configuration for a legacy filtered response", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("A2A_SECRET", "test-deployment-secret");
+    vi.stubEnv("WORKSPACE_GATEWAY_URL", "https://workspace.example.test");
+    stubManifest();
+    const fetchMock = vi.fn(async (_url: URL) =>
+      Response.json([{ id: "filtered", path: "/filtered", name: "Filtered" }]),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const apps = await runWithRequestContext(
+      { userEmail: "admin@example.test", orgId: "org-123" },
+      listWorkspaceAppsForOrgAccessInventory,
+    );
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
+      "orgAccessInventory=true",
+    );
+    expect(apps.map((app) => app.id)).toEqual(["dispatch"]);
+  });
+
+  it("refuses non-admin inventory requests before gateway discovery", async () => {
+    mocks.state.orgRole = "member";
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
-    vi.stubEnv("NODE_ENV", "production");
-    vi.stubEnv("A2A_SECRET", "test-a2a-secret");
-    vi.stubEnv("WORKSPACE_GATEWAY_URL", "https://agent-workspace.builder.io");
-    stubManifest([
-      { id: "dispatch", name: "Dispatch", path: "/dispatch" },
-      { id: "retired", name: "Retired", path: "/retired" },
-    ]);
-    mocks.getOrgDomain.mockResolvedValueOnce(null);
-
     await expect(
       runWithRequestContext(
-        { userEmail: "admin@example.test", orgId: "org-123" },
-        () => listWorkspaceAppsForOrgAccessInventory(),
+        { userEmail: "member@example.test", orgId: "org-123" },
+        listWorkspaceAppsForOrgAccessInventory,
       ),
-    ).rejects.toMatchObject({
-      statusCode: 503,
-      errorCode: "workspace_gateway_inventory_unavailable",
-    });
+    ).rejects.toMatchObject({ statusCode: 403 });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

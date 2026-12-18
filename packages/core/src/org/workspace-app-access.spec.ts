@@ -36,7 +36,6 @@ vi.mock("./federation.js", () => ({
 
 import {
   checkWorkspaceAppAccess,
-  currentWorkspaceAppIdsForAccessList,
   currentWorkspaceAppInventoryForAccessList,
   checkWorkspaceAppAccessFromRows,
   isWorkspaceAppAccessAllowed,
@@ -1166,13 +1165,17 @@ describe("isWorkspaceAppAccessAllowed", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
 
-    const ids = await currentWorkspaceAppIdsForAccessList({
+    const ids = await currentWorkspaceAppInventoryForAccessList({
       email: "member@example.com",
       orgId: null,
     });
 
-    if (!ids) throw new Error("Expected an authenticated app inventory");
-    expect([...ids].sort()).toEqual(["new-live-app", "programs"]);
+    if (ids?.status !== "available")
+      throw new Error("Expected an authenticated app inventory");
+    expect(ids.apps.map((app) => app.id).sort()).toEqual([
+      "new-live-app",
+      "programs",
+    ]);
     expect(fetchMock).toHaveBeenCalledOnce();
     expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
       "/_agent-native/actions/list-workspace-apps",
@@ -1210,14 +1213,18 @@ describe("isWorkspaceAppAccessAllowed", () => {
         email: "inventory@example.test",
         orgId: null,
       }),
-    ).resolves.toEqual([
-      {
-        id: "dynamic-app",
-        name: "Dynamic App",
-        description: null,
-        path: "/dynamic-app",
-      },
-    ]);
+    ).resolves.toEqual({
+      status: "available",
+      apps: [
+        {
+          mode: "all",
+          id: "dynamic-app",
+          name: "Dynamic App",
+          description: null,
+          path: "/dynamic-app",
+        },
+      ],
+    });
   });
 
   it("reports a failed registry read instead of returning an unfiltered app inventory", async () => {
@@ -1232,13 +1239,14 @@ describe("isWorkspaceAppAccessAllowed", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     await expect(
-      currentWorkspaceAppIdsForAccessList({
+      currentWorkspaceAppInventoryForAccessList({
         email: "admin@example.com",
         orgId: null,
       }),
-    ).rejects.toThrow(
-      "Workspace app inventory unavailable: registry-http-error",
-    );
+    ).resolves.toMatchObject({
+      status: "unavailable",
+      reason: "registry-http-error",
+    });
     expect(fetchMock).toHaveBeenCalledOnce();
     expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
       "orgAccessInventory=true",
@@ -1259,13 +1267,14 @@ describe("isWorkspaceAppAccessAllowed", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     await expect(
-      currentWorkspaceAppIdsForAccessList({
+      currentWorkspaceAppInventoryForAccessList({
         email: "admin@example.com",
         orgId: null,
       }),
-    ).rejects.toThrow(
-      "Workspace app inventory unavailable: registry-malformed-response",
-    );
+    ).resolves.toMatchObject({
+      status: "unavailable",
+      reason: "registry-malformed-response",
+    });
     expect(fetchMock).toHaveBeenCalledOnce();
   });
 
@@ -1285,13 +1294,14 @@ describe("isWorkspaceAppAccessAllowed", () => {
     );
 
     await expect(
-      currentWorkspaceAppIdsForAccessList({
+      currentWorkspaceAppInventoryForAccessList({
         email: "admin@example.com",
         orgId: null,
       }),
-    ).rejects.toThrow(
-      "Workspace app inventory unavailable: registry-malformed-response",
-    );
+    ).resolves.toMatchObject({
+      status: "unavailable",
+      reason: "registry-malformed-response",
+    });
   });
 
   it("requests the admin inventory so disabled mounted apps remain manageable", async () => {
@@ -1314,12 +1324,16 @@ describe("isWorkspaceAppAccessAllowed", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
 
-    const ids = await currentWorkspaceAppIdsForAccessList({
+    const ids = await currentWorkspaceAppInventoryForAccessList({
       email: "admin@example.com",
       orgId: null,
     });
-    if (!ids) throw new Error("Expected an authenticated app inventory");
-    expect([...ids].sort()).toEqual(["disabled-mounted", "live-mounted"]);
+    if (ids?.status !== "available")
+      throw new Error("Expected an authenticated app inventory");
+    expect(ids.apps.map((app) => app.id).sort()).toEqual([
+      "disabled-mounted",
+      "live-mounted",
+    ]);
     expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
       "orgAccessInventory=true",
     );

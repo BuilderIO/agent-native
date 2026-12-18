@@ -219,7 +219,7 @@ function workspaceAppsFromResponse(
   return apps as WorkspaceAppRegistryEntry[];
 }
 
-export function workspaceAppsFromManifest(
+function workspaceAppsFromManifest(
   appsJson: string | undefined,
 ): WorkspaceAppRegistryEntry[] | null {
   if (appsJson === undefined) return null;
@@ -246,20 +246,34 @@ export function workspaceAppsFromManifest(
   return apps;
 }
 
-/**
- * The Access settings list follows the runtime gateway registry, not only
- * the startup manifest. Missing discovery must not silently hide live apps.
- */
-export type WorkspaceAppAccessInventoryEntry = {
-  id: string;
-  name: string;
-  description: string | null;
-  path: string;
-};
+// Only the admin inventory is complete. A user-filtered registry can omit
+// disabled apps, so it must never be used as an inventory during rollout.
+export async function currentWorkspaceAppInventoryForAccessList(
+  context: WorkspaceAppAccessContext,
+) {
+  const directory = configuredWorkspaceDirectory();
+  if (!directory) return null;
+  const auth = await resolveHostedWorkspaceAppAuth(
+    directory,
+    context,
+    normalizedEmail(context.email),
+  );
+  if (isWorkspaceAppAccessUnavailable(auth)) return reportUnavailable(auth);
+  const url = new URL(auth.url);
+  url.searchParams.set("orgAccessInventory", "true");
+  const registry = await getHostedWorkspaceAppRegistry({
+    ...auth,
+    url,
+    requestKey: `${auth.requestKey}:org-access-inventory`,
+  });
+  if (registry.status === "unavailable") return reportUnavailable(registry);
+  return {
+    status: "available" as const,
+    apps: registry.apps.map(inventoryPresentation),
+  };
+}
 
-function inventoryPresentation(
-  app: WorkspaceAppRegistryEntry,
-): WorkspaceAppAccessInventoryEntry {
+function inventoryPresentation(app: WorkspaceAppRegistryEntry) {
   const id = app.id.trim();
   if (!id) throw new Error("Workspace app inventory contains an empty app ID.");
   const name =
@@ -268,55 +282,21 @@ function inventoryPresentation(
     typeof app.path === "string" && app.path.trim()
       ? app.path.trim()
       : `/${encodeURIComponent(id)}`;
-  if (!path.startsWith("/") || path.startsWith("//") || /[?#]/.test(path)) {
+  const url = new URL(path, "https://workspace-app.invalid");
+  if (
+    url.origin !== "https://workspace-app.invalid" ||
+    url.pathname !== path ||
+    path.startsWith("//")
+  ) {
     throw new Error("Workspace app inventory contains an invalid app path.");
   }
   return {
     id,
     name,
-    description: typeof app.description === "string" ? app.description : null,
     path,
+    mode: workspaceAppIsDisabled(app) ? "disabled" : "all",
+    description: typeof app.description === "string" ? app.description : null,
   };
-}
-
-export async function currentWorkspaceAppInventoryForAccessList(
-  context: WorkspaceAppAccessContext,
-): Promise<ReadonlyArray<WorkspaceAppAccessInventoryEntry> | null> {
-  const directory = configuredWorkspaceDirectory();
-  if (directory) {
-    const auth = await resolveHostedWorkspaceAppAuth(
-      directory,
-      context,
-      normalizedEmail(context.email),
-    );
-    if (isWorkspaceAppAccessUnavailable(auth)) {
-      throw new Error(`Workspace app inventory unavailable: ${auth.reason}`);
-    }
-    const inventoryUrl = new URL(auth.url);
-    inventoryUrl.searchParams.set("orgAccessInventory", "true");
-    const registry = await getHostedWorkspaceAppRegistry({
-      ...auth,
-      url: inventoryUrl,
-      requestKey: `${auth.requestKey}:org-access-inventory`,
-    });
-    if (registry.status === "unavailable") {
-      throw new Error(
-        `Workspace app inventory unavailable: ${registry.reason}`,
-      );
-    }
-    return registry.apps.map(inventoryPresentation);
-  }
-
-  const manifest = workspaceAppsFromManifest(getAppConfig().workspace.appsJson);
-  return manifest ? manifest.map(inventoryPresentation) : null;
-}
-
-/** Backward-compatible ID-only helper for access checks and existing callers. */
-export async function currentWorkspaceAppIdsForAccessList(
-  context: WorkspaceAppAccessContext,
-): Promise<ReadonlySet<string> | null> {
-  const apps = await currentWorkspaceAppInventoryForAccessList(context);
-  return apps ? new Set(apps.map((app) => app.id)) : null;
 }
 
 function workspaceAppIsDisabled(app: WorkspaceAppRegistryEntry): boolean {
@@ -377,19 +357,10 @@ export function unbuiltWorkspaceAppIds(
   return [...ids].filter((id) => !known.has(id));
 }
 
-export function listConfiguredWorkspaceApps(): Array<{
-  id: string;
-  name: string;
-  description: string | null;
-  path: string;
-}> {
+export function listConfiguredWorkspaceApps() {
   const apps =
     workspaceAppsFromManifest(getAppConfig().workspace.appsJson) ?? [];
-  return apps.flatMap((entry) => {
-    const id = entry.id.trim();
-    const meta = configuredWorkspaceAppMetadata(id);
-    return meta ? [{ id, ...meta }] : [];
-  });
+  return apps.map(inventoryPresentation);
 }
 
 // Metadata for a deployment-configured workspace app, or null when the id is
