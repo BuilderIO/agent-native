@@ -285,9 +285,10 @@ const hiIN = {
     translationViewOriginal: "अंग्रेज़ी में मूल पेज देखें",
   },
   search: {
-    dialogLabel: "दस्तावेज़ खोजें",
-    placeholder: "दस्तावेज़ खोजें...",
-    empty: "सभी दस्तावेज़ों में खोजने के लिए टाइप करें",
+    dialogLabel: "खोजें",
+    placeholder: "खोजें…",
+    empty: "ऐप्स, मॉड और दस्तावेज़ खोजें",
+    loading: "दस्तावेज़ों में खोज जारी है…",
     toggleChatSidebar: "चैट साइडबार बदलें",
     loadError: "खोज लोड नहीं हो सकी। फिर से कोशिश करें।",
     retry: "फिर से कोशिश करें",

@@ -67,6 +67,7 @@ export function FeatureCard({
 }) {
   return (
     <Link
+      data-an-prefetch="viewport"
       to={to}
       className={`group @container block h-full overflow-hidden rounded-2xl bg-linear-to-br no-underline hover:no-underline ${tones[art] ?? "from-[#dedcff] to-[#aca5fa] text-[#242052]"}`}
     >
@@ -115,6 +116,7 @@ export function AppRow({ app }: { app: App }) {
   const storePath = useStorePath();
   return (
     <Link
+      data-an-prefetch="viewport"
       to={storePath("/apps/store/" + app.id)}
       className="group @container flex min-w-0 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline transition-colors hover:bg-[var(--b-bg-raised)] hover:no-underline"
     >

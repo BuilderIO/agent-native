@@ -291,9 +291,10 @@ const jaJP = {
     translationViewOriginal: "英語の原文を見る",
   },
   search: {
-    dialogLabel: "ドキュメントを検索",
-    placeholder: "ドキュメントを検索...",
-    empty: "入力してすべてのドキュメントを検索",
+    dialogLabel: "検索",
+    placeholder: "検索…",
+    empty: "アプリ、Mod、ドキュメントを検索",
+    loading: "ドキュメントを検索中…",
     toggleChatSidebar: "チャットサイドバーを切り替え",
     loadError: "検索を読み込めませんでした。もう一度お試しください。",
     retry: "もう一度試す",

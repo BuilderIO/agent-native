@@ -303,9 +303,10 @@ const ptBR = {
     translationViewOriginal: "Ver o original em inglês",
   },
   search: {
-    dialogLabel: "Pesquisar documentação",
-    placeholder: "Pesquisar documentação...",
-    empty: "Digite para pesquisar em toda a documentação",
+    dialogLabel: "Pesquisar",
+    placeholder: "Pesquisar…",
+    empty: "Pesquise apps, mods e documentação",
+    loading: "Pesquisando na documentação…",
     toggleChatSidebar: "Alternar barra lateral do chat",
     loadError: "A busca não pôde ser carregada. Tente novamente.",
     retry: "Tentar novamente",

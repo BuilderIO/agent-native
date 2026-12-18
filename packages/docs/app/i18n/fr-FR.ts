@@ -307,9 +307,10 @@ const frFR = {
     translationViewOriginal: "Voir l'original en anglais",
   },
   search: {
-    dialogLabel: "Rechercher la documentation",
-    placeholder: "Rechercher la documentation...",
-    empty: "Saisissez une requête pour chercher dans toute la documentation",
+    dialogLabel: "Rechercher",
+    placeholder: "Rechercher…",
+    empty: "Rechercher dans les apps, les mods et la documentation",
+    loading: "Recherche dans la documentation…",
     toggleChatSidebar: "Afficher ou masquer la barre latérale du chat",
     loadError: "La recherche n’a pas pu se charger. Réessayez.",
     retry: "Réessayer",

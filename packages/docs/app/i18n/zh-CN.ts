@@ -274,9 +274,10 @@ const zhCN = {
     translationViewOriginal: "查看英文原文",
   },
   search: {
-    dialogLabel: "搜索文档",
-    placeholder: "搜索文档...",
-    empty: "输入内容以搜索所有文档",
+    dialogLabel: "搜索",
+    placeholder: "搜索…",
+    empty: "搜索应用、模组和文档",
+    loading: "正在搜索文档…",
     toggleChatSidebar: "切换聊天侧边栏",
     loadError: "搜索加载失败。请重试。",
     retry: "重试",

@@ -306,9 +306,10 @@ const enUS = {
     viewAllApps: "View all apps",
   },
   search: {
-    dialogLabel: "Search documentation",
-    placeholder: "Search documentation...",
-    empty: "Type to search across all documentation",
+    dialogLabel: "Search",
+    placeholder: "Search…",
+    empty: "Search apps, mods, and docs",
+    loading: "Searching docs…",
     toggleChatSidebar: "Toggle chat sidebar",
     loadError: "Search couldn't load. Try again.",
     retry: "Try again",

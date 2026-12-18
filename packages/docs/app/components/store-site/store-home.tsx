@@ -46,7 +46,11 @@ export function StoreHome() {
               </h2>
               <p className={body}>{t("store.start")}</p>
             </div>
-            <Link className={link} to={storePath("/apps")}>
+            <Link
+              data-an-prefetch="viewport"
+              className={link}
+              to={storePath("/apps")}
+            >
               {t("store.browseAll")} <IconArrowRight size={18} aria-hidden />
             </Link>
           </div>
@@ -101,7 +105,11 @@ export function StoreHome() {
         <GridInner className="flex flex-col items-center gap-[var(--spacing-6)] px-[var(--b-hero-px)] py-[var(--spacing-20)] text-center">
           <h2 className={heading}>{t("store.create")}</h2>
           <p className={body}>{t("store.framework")}</p>
-          <Link className={link} to={storePath("/framework")}>
+          <Link
+            data-an-prefetch="viewport"
+            className={link}
+            to={storePath("/framework")}
+          >
             {t("store.build")} <IconArrowRight size={18} aria-hidden />
           </Link>
         </GridInner>

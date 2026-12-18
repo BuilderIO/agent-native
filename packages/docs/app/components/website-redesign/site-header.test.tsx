@@ -152,7 +152,7 @@ describe("SiteHeader search", () => {
   it("opens the modal from the search trigger", async () => {
     renderHeader();
 
-    fireEvent.click(screen.getAllByRole("button", { name: "Search docs" })[0]);
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
 
     expect(await screen.findByTestId("search-modal")).toBeTruthy();
   });

@@ -328,7 +328,11 @@ export function StoreApps() {
             <Link to={storePath("/apps/design")}>{firstPartyNames.design}</Link>
             .
           </p>
-          <Link to={storePath("/framework")} className="self-start underline">
+          <Link
+            data-an-prefetch="viewport"
+            to={storePath("/framework")}
+            className="self-start underline"
+          >
             {t("store.begin")}
           </Link>
         </GridInner>
@@ -352,6 +356,7 @@ export function AppDetail({ app }: { app: App }) {
         <GridInner className={panel}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
+              data-an-prefetch="viewport"
               className="inline-flex items-center gap-2 text-sm"
               to={storePath("/apps")}
             >
