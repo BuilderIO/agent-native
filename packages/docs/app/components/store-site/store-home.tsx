@@ -263,6 +263,8 @@ function Subscriptions() {
               >
                 {icon ? (
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={`/providers/${icon}.svg`}
                     width={26}
                     height={26}
