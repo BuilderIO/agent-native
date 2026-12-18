@@ -24,6 +24,10 @@ afterEach(cleanup);
 const site = "https://www.agent-native.com";
 const { hasModDetail, isModIndexable, modDetail } = eligibility;
 const published = mods.filter(hasModDetail);
+const comparisonPaths = new Map([
+  ["figcraft-classic-tools", "/apps/alternatives/figma/"],
+  ["pdfcraft-compare-ocr", "/apps/alternatives/acrobat/"],
+]);
 
 it.each(published)(
   "opens the exact mod from $id with unrelated query parameters",
@@ -67,13 +71,11 @@ it.each(published)(
               anchor.getAttribute("href") === "/apps/store/" + mod.app + "/",
           ),
       ).toBe(true);
-      if (mod.id === "figcraft-classic-tools") {
-        expect(
-          screen
-            .getByRole("link", { name: "alternatives.title" })
-            .getAttribute("href"),
-        ).toBe("/apps/alternatives/figma/");
-      }
+      expect(
+        screen
+          .queryByRole("link", { name: "alternatives.title" })
+          ?.getAttribute("href"),
+      ).toBe(comparisonPaths.get(mod.id));
       const encoded = mod.id.replaceAll("-", "%2D");
       const old = new URL(
         site +
@@ -114,40 +116,27 @@ it("indexes only complete records and uses each original screenshot for sharing"
     const image = site + detail.screenshot;
     expect(tags).toContainEqual({ property: "og:image", content: image });
     expect(tags).toContainEqual({ name: "twitter:image", content: image });
-    if (detail.alternative) {
-      for (const key of [
-        "title",
-        "og:title",
-        "twitter:title",
-        "description",
-        "og:description",
-        "twitter:description",
-      ]) {
-        const tag = tags.find(
-          (item) =>
-            ("name" in item && item.name === key) ||
-            ("property" in item && item.property === key) ||
-            (key === "title" && "title" in item),
-        );
-        expect(
-          tag &&
-            ("title" in tag ? tag.title : "content" in tag ? tag.content : ""),
-        ).toContain(detail.alternative);
-      }
-    }
-    const excluded = { name: "robots", content: "noindex" };
-    const mirror = expect.objectContaining({
-      type: "text/markdown",
-      href: site + path.slice(0, -1) + ".md",
-    });
-    if (!isModIndexable(mod)) {
-      expect(tags).toContainEqual(excluded);
-      expect(tags).not.toContainEqual(mirror);
-      expect(tags.some((tag) => "script:ld+json" in tag)).toBe(false);
-      continue;
-    }
-    expect(tags).not.toContainEqual(excluded);
-    expect(tags).toContainEqual(mirror);
+    const indexable = isModIndexable(mod);
+    expect(
+      tags.filter((tag) => "name" in tag && tag.name === "robots"),
+    ).toEqual(indexable ? [] : [{ name: "robots", content: "noindex" }]);
+    const mirrors = tags.filter(
+      (tag) => "type" in tag && tag.type === "text/markdown",
+    );
+    expect(mirrors).toEqual(
+      indexable
+        ? [
+            {
+              tagName: "link",
+              rel: "alternate",
+              type: "text/markdown",
+              href: site + path.slice(0, -1) + ".md",
+            },
+          ]
+        : [],
+    );
+    expect(tags.some((tag) => "script:ld+json" in tag)).toBe(indexable);
+    if (!indexable) continue;
     expect(pages.find((page) => page.path === path)?.markdown).toContain(
       detail.workflow,
     );
@@ -165,6 +154,25 @@ it("indexes only complete records and uses each original screenshot for sharing"
     });
   }
 });
+
+it.each(published.filter((mod) => modDetail(mod)?.alternative))(
+  "names the commercial alternative in titles and descriptions for $id",
+  (mod) => {
+    const product = modDetail(mod)?.alternative;
+    if (!product) throw new Error(mod.id);
+    const content = expect.stringContaining(product);
+    expect(storeModMeta(mod, undefined, true)).toEqual(
+      expect.arrayContaining([
+        { title: content },
+        { property: "og:title", content },
+        { name: "twitter:title", content },
+        { name: "description", content },
+        { property: "og:description", content },
+        { name: "twitter:description", content },
+      ]),
+    );
+  },
+);
 
 it("returns a 404 for missing and unillustrated slugs", () => {
   const request = new Request(site + "/apps/mods/unknown/");
