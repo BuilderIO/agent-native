@@ -105,7 +105,6 @@ describe("diffFrameAgainstCapture", () => {
     );
     expect(summary(changes)).toEqual([["b", "text", "One", "Uno"]]);
     const [change] = changes;
-    if (!change) throw new Error("expected one change");
     expect(change.anchor).toEqual(at(1));
     expect(change.inherited).toBe(true);
     expect(changeLanded(change, baseline.html, withoutB)).toBe(false);
