@@ -67,9 +67,9 @@ async function renderRoute(path: string) {
 
 it.each([
   "/apps/",
-  "/apps/store/" + storeApps[0].id + "/",
+  "/apps/store/" + storeApps.find(Boolean)?.id + "/",
   "/apps/mods/" + mods.find(hasPublicModPage)?.id + "/",
-  "/apps/alternatives/" + alternatives[0].slug + "/",
+  "/apps/alternatives/" + alternatives.find(Boolean)?.slug + "/",
 ])("shows the trademark notice once on %s", async (path) => {
   expect(await renderRoute(path)).toHaveLength(1);
 });
