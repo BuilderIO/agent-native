@@ -1301,6 +1301,7 @@ export default {
       shareAndPeople: "共有と参加者",
       resizeLeftPanel: "左パネルのサイズを変更",
       resizeInspector: "インスペクターのサイズを変更",
+      inspector: "インスペクター",
       whatsNew: "新機能",
       search: "検索",
       hideFilePanel: "ファイルパネルを非表示",

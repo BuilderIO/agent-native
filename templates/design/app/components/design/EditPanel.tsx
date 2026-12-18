@@ -872,7 +872,7 @@ function SelectionHeader({
   return (
     <DesignSelectionHeader
       data-design-inspector-header
-      className="sticky top-0 z-10"
+      className="sticky top-0 z-10 bg-surface-nav"
       actions={
         <div className="flex items-center gap-1">
           {showCreateComponentAction ? (
@@ -928,7 +928,7 @@ function ScreenSelectionHeader({
   return (
     <DesignSelectionHeader
       data-design-inspector-header
-      className="sticky top-0 z-10"
+      className="sticky top-0 z-10 bg-surface-nav"
       actions={
         <div className="flex items-center gap-1">
           {route ? <span title={route}>{route}</span> : null}
@@ -2512,6 +2512,8 @@ export const EditPanel = memo(function EditPanel({
           ) : (
             <>
               <DesignPropertyInspector
+                aria-label={t("designEditor.columnHead.inspector")}
+                tabIndex={0}
                 className="min-h-0 flex-1 overscroll-contain"
                 onWheelCapture={() => {
                   userScrollIntentRef.current = true;

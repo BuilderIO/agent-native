@@ -99,6 +99,30 @@ svg[data-design-icon] {
   background: color-mix(in oklab, var(--fg-subtle) 60%, transparent);
 }
 
+/* The inspector is the one scroller users must find and grab after trackpad
+   scrolling: a 10px hit area around a 6px thumb. Chromium ignores
+   ::-webkit-scrollbar once scrollbar-width/-color are set, so the standard
+   properties are only the fallback for engines without it. */
+.design-property-inspector::-webkit-scrollbar {
+  width: 10px;
+}
+.design-property-inspector::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--fg-subtle) 65%, transparent);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+.design-property-inspector::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--fg-subtle) 85%, transparent);
+  background-clip: padding-box;
+}
+@supports not selector(::-webkit-scrollbar) {
+  .design-property-inspector {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--fg-subtle) 65%, transparent)
+      transparent;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

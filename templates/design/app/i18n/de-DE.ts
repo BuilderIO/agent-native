@@ -1313,6 +1313,7 @@ export default {
       shareAndPeople: "Teilen und Personen",
       resizeLeftPanel: "Linkes Panel anpassen",
       resizeInspector: "Inspektor anpassen",
+      inspector: "Inspektor",
       whatsNew: "Neuigkeiten",
       search: "Suchen",
       hideFilePanel: "Dateibereich ausblenden",

@@ -1284,6 +1284,7 @@ export default {
       shareAndPeople: "शेयर और लोग",
       resizeLeftPanel: "बायाँ पैनल का आकार बदलें",
       resizeInspector: "इंस्पेक्टर का आकार बदलें",
+      inspector: "इंस्पेक्टर",
       whatsNew: "नया क्या है",
       search: "खोजें",
       hideFilePanel: "फ़ाइल पैनल छिपाएँ",
