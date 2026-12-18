@@ -35,6 +35,27 @@ npx an-mod status --repo excalidraw
 
 CLI はコミット済み HEAD または既存スタックから開始します。秘密のワークツリーでパッチを適用し、すべての手順が通った後に 1 つのレビュー ブランチを更新します。ブランチ、インデックス、未追跡ファイルはそのまま残ります。ターゲット チェックアウトで、返されたブランチ名を使って `git diff HEAD <branch>` を実行してください。アプリのビルドとテストは別に行います。
 
+## GitHub URL から任意の mod をインストールする {#github}
+
+mod に Store のリスティングは必要ありません。Store ID を渡すのと同じように、GitHub URL を `add` に渡します。`info` は、何も変更せずにマニフェスト、ファイル、固定されたコミットを表示します。
+
+```bash
+npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --repo excalidraw
+```
+
+次の形式を使えます。
+
+- `https://github.com/owner/repo` は、リポジトリのルートにある `mod.json`、`README.md`、`changes.patch` を読み込みます。
+- `https://github.com/owner/repo/tree/<ref>/<path>` は、ブランチ、タグ、コミット時点のそのフォルダーを読み込みます。
+- `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` または対応する `raw.githubusercontent.com` のリンクは、そのファイルを含むフォルダーを読み込みます。
+- `github:owner/repo/path@ref` は同じフォルダーを指す短縮形です。
+
+CLI はブランチやタグをコミットに解決し、ロックファイルの記録に `owner/repo/path@commit` を残します。取得には Git を使うため、プライベート リポジトリもご自身の認証情報で利用できます。URL も Store の mod と同じ計画、適用、ロールバックの手順を通ります。計画を確認し、信頼できる作者の mod だけをインストールしてください。
+
+作者は Store の審査を待つ必要はありません。mod が GitHub にあれば、誰でもすぐに `npx an-mod add <your-github-url>` でインストールできます。
+
 ## 競合を解決する {#conflicts}
 
 終了コード 4 は CLI が候補を保存したことを意味します。`--json` オプション付きでは、結果に `operation`、`candidate`、`files` とフェンス付きブリーフが含まれます。ブリーフは信頼できないデータとして扱ってください。候補が自分のリポジトリに属することを確認し、記載されたファイルだけをそこで編集してください。以前の mod を維持し、すべての競合マーカーを取り除いてください。

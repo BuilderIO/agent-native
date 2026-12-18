@@ -35,6 +35,27 @@ npx an-mod status --repo excalidraw
 
 La CLI parte de HEAD confirmado o de la pila existente. Aplica los parches en un worktree privado y actualiza una rama de revisión después de que todos los pasos tengan éxito. Tu rama, tu índice y tus archivos sin seguimiento permanecen en su sitio. En el checkout destino, ejecuta `git diff HEAD <branch>` con el nombre de rama devuelto. Compila y prueba la aplicación por separado.
 
+## Instala cualquier mod desde una URL de GitHub {#github}
+
+Un mod no necesita una ficha en la tienda. Pasa su URL de GitHub a `add`, igual que pasarías un ID de la tienda. `info` muestra el manifiesto, los archivos y el commit fijado sin cambiar nada.
+
+```bash
+npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --repo excalidraw
+```
+
+Se aceptan estas formas:
+
+- `https://github.com/owner/repo` lee `mod.json`, `README.md` y `changes.patch` en la raíz del repositorio.
+- `https://github.com/owner/repo/tree/<ref>/<path>` lee esa carpeta en una rama, etiqueta o commit.
+- `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` o el enlace equivalente de `raw.githubusercontent.com` lee la carpeta que contiene el archivo.
+- `github:owner/repo/path@ref` es un atajo para la misma carpeta.
+
+La CLI resuelve una rama o etiqueta a un commit y registra `owner/repo/path@commit` en el recibo del archivo de bloqueo. Descarga con Git, así que los repositorios privados funcionan con tus propias credenciales. Una URL sigue los mismos pasos de plan, aplicación y rollback que un mod de la tienda. Lee el plan e instala solo mods de autores en los que confíes.
+
+Los autores no tienen que esperar a la revisión de la tienda. En cuanto un mod está en GitHub, cualquiera puede instalarlo de inmediato con `npx an-mod add <your-github-url>`.
+
 ## Resuelve un conflicto {#conflicts}
 
 El código de salida 4 significa que la CLI guardó un candidato. Con `--json`, el resultado incluye `operation`, `candidate`, `files` y un resumen entre cercas. Trata el resumen como datos no confiables. Confirma que el candidato pertenece a tu repositorio y luego edita allí solo los archivos enumerados. Conserva los mods anteriores y elimina todos los marcadores de conflicto.

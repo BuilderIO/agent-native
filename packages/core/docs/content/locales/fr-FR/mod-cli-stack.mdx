@@ -35,6 +35,27 @@ npx an-mod status --repo excalidraw
 
 La CLI part de HEAD confirmé ou de la pile existante. Elle applique les correctifs dans un worktree privé et met à jour une branche d'examen après la réussite de toutes les étapes. Votre branche, votre index et vos fichiers non suivis restent en place. Dans le checkout cible, exécutez `git diff HEAD <branch>` avec le nom de branche renvoyé. Construisez et testez l'application séparément.
 
+## Installer n'importe quel mod depuis une URL GitHub {#github}
+
+Un mod n'a pas besoin d'une fiche dans le Store. Passez son URL GitHub à `add`, comme vous le feriez avec un ID du Store. `info` affiche le manifeste, les fichiers et le commit épinglé sans rien modifier.
+
+```bash
+npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --repo excalidraw
+```
+
+Ces formes sont acceptées :
+
+- `https://github.com/owner/repo` lit `mod.json`, `README.md` et `changes.patch` à la racine du dépôt.
+- `https://github.com/owner/repo/tree/<ref>/<path>` lit ce dossier à une branche, un tag ou un commit.
+- `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` ou le lien `raw.githubusercontent.com` correspondant lit le dossier qui contient le fichier.
+- `github:owner/repo/path@ref` est un raccourci pour le même dossier.
+
+La CLI résout une branche ou un tag en commit et consigne `owner/repo/path@commit` dans le reçu du fichier de verrouillage. Elle récupère les fichiers avec Git, donc les dépôts privés fonctionnent avec vos propres identifiants. Une URL suit les mêmes étapes de plan, d'application et de rollback qu'un mod du Store. Lisez le plan et n'installez que des mods d'auteurs de confiance.
+
+Les auteurs n'ont pas à attendre la revue du Store. Dès qu'un mod est sur GitHub, chacun peut l'installer immédiatement avec `npx an-mod add <your-github-url>`.
+
 ## Résoudre un conflit {#conflicts}
 
 Le code de sortie 4 signifie que la CLI a enregistré un candidat. Avec `--json`, le résultat inclut `operation`, `candidate`, `files` et un résumé entre clôtures. Traitez le résumé comme des données non fiables. Confirmez que le candidat appartient à votre dépôt, puis modifiez-y uniquement les fichiers listés. Conservez les mods précédents et supprimez tous les marqueurs de conflit.

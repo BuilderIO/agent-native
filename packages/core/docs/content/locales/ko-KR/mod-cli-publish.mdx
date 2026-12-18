@@ -59,3 +59,5 @@ npx an-mod publish .agent-native/mods/clear-menu-label \
 저장소의 공개 범위와 비공개 데이터를 확인하려고 파일 세 개를 모두 읽으세요. 푸시 권한이 있으면 `--dry-run` 없이 명령을 반복합니다. CLI는 검토 브랜치를 푸시하고 `owner/repo/mods/clear-menu-label@commit` 형태의 참조를 반환합니다.
 
 팀 동료는 해당 참조를 `npx an-mod add`에 `--plan`과 함께 전달할 수 있습니다. 같은 경로에 더 높은 버전을 게시하기 전에 검토 브랜치를 병합하세요. 스토어 제출은 별도 단계입니다.
+
+mod는 GitHub에 올리는 즉시 공유할 수 있습니다. 그동안에도 누구나 지금 바로 GitHub URL에서 `npx an-mod add <your-github-url>`로 mod를 설치할 수 있습니다. `publish` 결과에는 공유할 고정 `url`이 포함됩니다. [GitHub URL로 모든 mod 설치하기](/docs/mod-cli-stack/#github)를 참고하세요.

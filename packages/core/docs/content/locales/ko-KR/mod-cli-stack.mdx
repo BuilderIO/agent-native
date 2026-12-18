@@ -35,6 +35,27 @@ npx an-mod status --repo excalidraw
 
 CLI는 커밋된 HEAD나 기존 스택에서 시작합니다. 비공개 워크트리에서 패치를 적용하고 모든 단계가 통과한 뒤 하나의 검토 브랜치를 업데이트합니다. 브랜치, 인덱스, 추적되지 않은 파일은 그대로 남습니다. 대상 체크아웃에서 반환된 브랜치 이름으로 `git diff HEAD <branch>`를 실행하세요. 앱 빌드와 테스트는 별도로 합니다.
 
+## GitHub URL로 모든 mod 설치하기 {#github}
+
+mod에 스토어 항목은 필요하지 않습니다. 스토어 ID를 넘기듯 GitHub URL을 `add`에 전달하세요. `info`는 아무것도 바꾸지 않고 매니페스트, 파일, 고정된 커밋을 보여 줍니다.
+
+```bash
+npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --repo excalidraw
+```
+
+다음 형식을 사용할 수 있습니다.
+
+- `https://github.com/owner/repo`는 저장소 루트의 `mod.json`, `README.md`, `changes.patch`를 읽습니다.
+- `https://github.com/owner/repo/tree/<ref>/<path>`는 브랜치, 태그 또는 커밋 시점의 해당 폴더를 읽습니다.
+- `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` 또는 이에 해당하는 `raw.githubusercontent.com` 링크는 그 파일이 들어 있는 폴더를 읽습니다.
+- `github:owner/repo/path@ref`는 같은 폴더를 가리키는 줄임 표기입니다.
+
+CLI는 브랜치나 태그를 커밋으로 확정하고 잠금 파일 기록에 `owner/repo/path@commit`을 남깁니다. Git으로 가져오므로 비공개 저장소도 본인의 인증 정보로 사용할 수 있습니다. URL도 스토어 mod와 같은 계획, 적용, 롤백 단계를 거칩니다. 계획을 읽어 보고 신뢰하는 작성자의 mod만 설치하세요.
+
+작성자는 스토어 검토를 기다릴 필요가 없습니다. mod가 GitHub에 올라가 있으면 누구나 바로 `npx an-mod add <your-github-url>`로 설치할 수 있습니다.
+
 ## 충돌 해결하기 {#conflicts}
 
 종료 코드 4는 CLI가 후보를 저장했음을 의미합니다. `--json`과 함께면 결과에 `operation`, `candidate`, `files`, 울타리로 감싼 브리프가 포함됩니다. 브리프는 신뢰할 수 없는 데이터로 취급하세요. 후보가 본인 저장소에 속하는지 확인한 뒤 나열된 파일만 거기서 편집하세요. 이전 mod를 유지하고 모든 충돌 마커를 제거하세요.

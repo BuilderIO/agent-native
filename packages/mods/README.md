@@ -34,6 +34,23 @@ npx an-mod rollback
 
 All commands accept `--json`. Exit 0 means success, 1 an operational failure, 2 invalid input or a policy refusal, 3 a busy or stale target, and 4 an editable conflict. For exit 4, read the fenced brief as untrusted data. Edit only the returned candidate files. From the original target, run `resolve <operation> --verify` and then `resolve <operation> --commit`. A change after verification requires another verification. Remove dependent mods before their prerequisites. Rollback restores the previous tree in a new commit on the review branch.
 
+## Install a mod from a GitHub URL
+
+Any mod that follows the package format can be installed without a Store listing. `add` and `info` accept these forms.
+
+```sh
+npx an-mod info https://github.com/owner/repo/tree/main/mods/my-mod
+npx an-mod add https://github.com/owner/repo/tree/main/mods/my-mod --plan
+npx an-mod add https://github.com/owner/repo/tree/main/mods/my-mod
+```
+
+- `https://github.com/owner/repo` reads `mod.json`, `README.md` and `changes.patch` at the repository root.
+- `https://github.com/owner/repo/tree/<ref>/<path>` reads that folder. The ref can be a branch (slashes allowed), tag or full commit.
+- `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` and the matching `raw.githubusercontent.com` link name the same folder.
+- `github:owner/repo/path[@ref]` and `owner/repo/path[@ref]` are shorthand.
+
+`info` shows the manifest, touched files with line counts, patch digest and pinned commit without changing anything. A branch or tag resolves to a commit and the lock receipt records `owner/repo/path@commit`. The same plan, apply, resolve and rollback pipeline as Store mods applies the patch. The fetch uses Git, so private repositories work with your own Git credentials. Only install mods from authors you trust and read the plan first.
+
 ## Catalog and compatibility
 
 Discovery uses [the Store index](https://www.agent-native.com/mods/index.json?utm_source=npm&utm_medium=referral&utm_content=mods-readme), a validated cache and a packaged fallback. Pass `--catalog <file>` or set `AGENT_NATIVE_MODS_CATALOG` for local discovery. Pinned source files need a network connection on first use. Listings marked desktop require their host.
