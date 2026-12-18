@@ -719,6 +719,12 @@ export const CanvasContextMenu = forwardRef<
     [hiddenActionSet],
   );
 
+  const checks = usePreviewCheckItems({
+    open: open && !disabled,
+    screenId: disabled ? undefined : previewChecks?.screenId,
+    labels: previewChecks,
+  });
+
   if (disabled) {
     return <>{children}</>;
   }
@@ -742,11 +748,6 @@ export const CanvasContextMenu = forwardRef<
   ));
   const hasSelection =
     (selectedCount > 0 || selectedLayerCount > 0) && !emptyCanvasTarget;
-  const checks = usePreviewCheckItems({
-    open,
-    screenId: previewChecks?.screenId,
-    labels: previewChecks,
-  });
   const multipleLayers = selectedLayerCount > 1;
   const singleLayerCreationActions = !multipleLayers && !isComponentInstance;
 
