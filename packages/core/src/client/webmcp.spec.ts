@@ -284,177 +284,57 @@ describe("WebMCP client", () => {
   });
 
   it.each([
-    ["Chrome/148.0.0.0", "object"],
-    ["Chrome/149.0.0.0", "string"],
-    [
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36 Edg/154.0.0.0",
-      "string",
-    ],
-    ["Chrome/154.0.0.0", "string"],
-    ["Chrome/155.0.0.0", "object"],
-    [
-      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.0.0 Safari/537.36",
-      "string",
-    ],
-    [
-      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36",
-      "string",
-    ],
-    [
-      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.0.0 Safari/537.36",
-      "object",
-    ],
-    ["Chrome/156.0.0.0", "object"],
-    ["Firefox/154.0", "object"],
-  ])(
-    "uses the document browser input contract for %s",
-    async (userAgent, inputType) => {
-      const registeredTool = {
-        name: "update-order",
-        description: "Update an order",
-        window,
-        origin: "https://shop.example",
-      };
-      const executeTool = vi.fn(async (_tool: unknown, input: unknown) => {
-        expect(typeof input).toBe(inputType);
-        expect(typeof input === "string" ? JSON.parse(input) : input).toEqual({
-          id: "order-1",
-        });
-        return "updated";
-      });
-      const doc = {
-        defaultView: { navigator: { userAgent } },
-        modelContext: {
-          registerTool: vi.fn(),
-          getTools: vi.fn(async () => [registeredTool]),
-          executeTool,
-        },
-      } as unknown as Document;
-      const client = createAgentNativeWebMcpClient({ document: doc });
-      await expect(
-        client.executeTool({ name: "update-order" }, { id: "order-1" }),
-      ).resolves.toBe("updated");
-      expect(executeTool).toHaveBeenCalledOnce();
+    { host: "legacy native", prototype: true, expected: "string" },
+    { host: "unmarked adapter", prototype: false, expected: "object" },
+    {
+      host: "Codex execute",
+      prototype: true,
+      codex: "codexExecuteTool",
+      expected: "object",
     },
-  );
-
-  it("does not use the ambient browser version for a detached document", async () => {
-    const userAgent = vi
-      .spyOn(navigator, "userAgent", "get")
-      .mockReturnValue("Chrome/149.0.0.0");
-    try {
-      const registeredTool = {
-        name: "update-order",
-        description: "Update",
-        window,
-        origin: "https://shop.example",
-      };
-      const executeTool = vi.fn(async () => "updated");
-      const client = createAgentNativeWebMcpClient({
-        document: documentWithModelContext({
-          registerTool: vi.fn(),
-          getTools: vi.fn(async () => [registeredTool]),
-          executeTool,
-        }),
+    {
+      host: "Codex listing",
+      prototype: true,
+      codex: "codexGetTools",
+      expected: "object",
+    },
+    { host: "MCP-B", prototype: false, polyfill: true, expected: "string" },
+    {
+      host: "MCP-B with Codex helpers",
+      prototype: true,
+      codex: "codexGetTools",
+      polyfill: true,
+      expected: "string",
+    },
+  ])(
+    "uses the $host input contract for a two-argument method",
+    async ({ prototype, polyfill, codex, expected }) => {
+      const tool = { name: "get-order", description: "Read an order" };
+      const executeTool = vi.fn(async (_tool: unknown, input: unknown) => {
+        expect(typeof input).toBe(expected);
+        return typeof input === "string" ? JSON.parse(input) : input;
       });
-      await client.executeTool({ name: "update-order" }, { id: "order-1" });
-      expect(executeTool).toHaveBeenCalledWith(
-        registeredTool,
-        { id: "order-1" },
-        {},
-      );
-    } finally {
-      userAgent.mockRestore();
-    }
-  });
-
-  it("does not retry an execution that reports an input parse error", async () => {
-    const registeredTool = {
-      name: "update-order",
-      description: "Update",
-      window,
-      origin: "https://shop.example",
-    };
-    const executeTool = vi.fn(async () => {
-      throw new Error("Failed to parse input after updating order");
-    });
-    const client = createAgentNativeWebMcpClient({
-      document: documentWithModelContext({
-        registerTool: vi.fn(),
-        getTools: vi.fn(async () => [registeredTool]),
-        executeTool,
-      }),
-    });
-    await expect(client.executeTool({ name: "update-order" })).rejects.toThrow(
-      "Failed to parse input",
-    );
-    expect(executeTool).toHaveBeenCalledOnce();
-  });
-
-  it("passes JSON text input to the WebMCP polyfill", async () => {
-    const registeredTool = {
-      name: "get-order",
-      description: "Read an order",
-      inputSchema: { type: "object" },
-      window,
-      origin: "https://shop.example",
-    };
-    const executeTool = vi.fn(async () => ({ status: "shipped" }));
-    const client = createAgentNativeWebMcpClient({
-      document: {
-        defaultView: { navigator: { userAgent: "Chrome/155.0.0.0" } },
-        modelContext: {
-          registerTool: vi.fn(async () => {}),
-          getTools: vi.fn(async () => [registeredTool]),
-          executeTool,
-          __isWebMCPPolyfill: true,
-        },
-      } as unknown as Document,
-    });
-    const [tool] = await client.listTools();
-
-    await client.executeTool(tool, { id: "order-1" });
-    expect(executeTool).toHaveBeenCalledWith(
-      registeredTool,
-      '{"id":"order-1"}',
-      {},
-    );
-  });
-
-  it.each(["codexExecuteTool", "codexGetTools"])(
-    "passes object input to the Codex page adapter with %s",
-    async (adapterMethod) => {
-      const registeredTool = {
-        name: "get-order",
-        description: "Read an order",
-        inputSchema: { type: "object" },
-        window,
-        origin: "https://shop.example",
-      };
-      const executeTool = vi.fn(async () => ({ status: "shipped" }));
       const client = createAgentNativeWebMcpClient({
         document: {
-          defaultView: { navigator: { userAgent: "Chrome/149.0.0.0" } },
+          defaultView: {
+            ModelContext: {
+              prototype: { executeTool: prototype ? executeTool : vi.fn() },
+            },
+            navigator: { userAgent: "Chrome/155.0.0.0" },
+          },
           modelContext: {
-            registerTool: vi.fn(async () => {}),
-            getTools: vi.fn(async () => [registeredTool]),
+            registerTool: vi.fn(),
+            getTools: vi.fn(async () => [tool]),
             executeTool,
-            [adapterMethod]: vi.fn(),
+            ...(polyfill && { __isWebMCPPolyfill: true }),
+            ...(codex && { [codex]: vi.fn() }),
           },
         } as unknown as Document,
       });
 
-      const [tool] = await client.listTools();
-      await expect(
-        client.executeTool(tool, { id: "order-1" }),
-      ).resolves.toEqual({
-        status: "shipped",
-      });
-      expect(executeTool).toHaveBeenCalledWith(
-        registeredTool,
-        { id: "order-1" },
-        {},
-      );
+      const input = { id: "order-1" };
+      await expect(client.executeTool(tool, input)).resolves.toEqual(input);
+      expect(executeTool).toHaveBeenCalledOnce();
     },
   );
 

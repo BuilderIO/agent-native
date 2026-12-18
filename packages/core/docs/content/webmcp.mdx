@@ -115,11 +115,10 @@ if (!tool) throw new Error("create-deck is unavailable in this tab");
 const input = { title: "Customer onboarding", slides: [] };
 const ctx = document.modelContext;
 const legacyChrome =
+  ctx.executeTool === document.defaultView?.ModelContext?.prototype?.executeTool &&
+  ctx.executeTool.length === 2 &&
   typeof ctx.codexExecuteTool !== "function" &&
-  typeof ctx.codexGetTools !== "function" &&
-  /\b(?:HeadlessChrome|Chrome|Chromium)\/(?:149|15[0-4])(?:\.|\s|$)/.test(
-    document.defaultView?.navigator.userAgent ?? "",
-  );
+  typeof ctx.codexGetTools !== "function";
 const args =
   ctx.__isWebMCPPolyfill === true || legacyChrome
     ? JSON.stringify(input)
@@ -133,12 +132,15 @@ actions, that callback uses the shared action dispatcher with the current
 browser session. Agents should list tools immediately before each mutation and
 pass the descriptor returned by that listing. They should not call an internal
 action `run()` function, hand-build an authenticated HTTP request, or use the
-visible developer console as the transport. MCP-B and Chrome 149–154 expect
-JSON text. Chrome 155+ and the Codex page adapter expect an object. Unknown
-hosts default to object input. Choose the format before calling the tool, and
-do not retry a raw call solely to change its input format after an error.
+visible developer console as the transport.
 
-<!-- i18n-copy-ignore: localized WebMCP pages are short summaries without this raw-call detail. -->
+Chrome 149–154 requires JSON text. Chrome 155 made the input argument
+optional when it switched to objects. Check the number of required
+arguments only on the document's native method. Adapters can have the same
+signature. The Codex adapter and unknown hosts receive objects. MCP-B's
+marked context still takes JSON text even when Codex helpers are present,
+because the call goes through MCP-B's `executeTool`. Never repeat a call
+to try another format. The action may already have run.
 
 For agents that use the MCP-B local relay, the page also needs the relay's
 browser embed script and the local MCP server must be configured in the agent
