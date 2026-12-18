@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Logo } from "../ds/logo";
+import { entry } from "../kit/data";
 import { ms, rise } from "../kit/Scene";
 import { DISPLAY, FONT } from "../kit/theme";
 
@@ -164,98 +165,99 @@ function Badge({ children, stage }: { children: ReactNode; stage: Stage }) {
 // Drawn inside the camera layer, so it zooms and pans with the window instead of leaving black edges.
 // One palette per app (so clips differ); `mirror` flips it for the second clip of the same app.
 type Blob = [string, number, number, number]; // color, x, y (1920×1080 stage px), radius
-const PAL: Record<string, { base: [string, string]; blobs: Blob[] }> = {
-  hero: {
-    base: ["#ff9a6b", "#7b4be0"],
-    blobs: [
-      ["#ffd3a8", 200, 120, 820],
-      ["#ff6f61", 1750, 200, 760],
-      ["#9b7bff", 1600, 1000, 900],
-      ["#ffb26b", 150, 1000, 700],
-    ],
-  },
-  agent: {
-    base: ["#4f7cff", "#b06bff"],
-    blobs: [
-      ["#7de2ff", 180, 140, 800],
-      ["#ff9ad5", 1780, 180, 760],
-      ["#6a5cff", 1650, 1000, 900],
-      ["#ffb38a", 160, 980, 700],
-    ],
-  },
-  excalidraw: {
-    base: ["#6d5dfc", "#c26dfb"],
-    blobs: [
-      ["#b4a8ff", 200, 150, 800],
-      ["#ff9bd2", 1750, 160, 760],
-      ["#7f6bff", 1600, 1000, 900],
-      ["#f6c1ff", 180, 1000, 700],
-    ],
-  },
-  readest: {
-    base: ["#f59e0b", "#e8577a"],
-    blobs: [
-      ["#ffe08a", 200, 150, 800],
-      ["#ff9a76", 1750, 160, 760],
-      ["#d9467a", 1600, 1000, 900],
-      ["#ffd0a0", 180, 1000, 700],
-    ],
-  },
-  calendar: {
-    base: ["#2f7cf6", "#22b8d9"],
-    blobs: [
-      ["#9ad8ff", 200, 150, 800],
-      ["#7aa2ff", 1750, 160, 760],
-      ["#36e0c8", 1600, 1000, 900],
-      ["#c3d6ff", 180, 1000, 700],
-    ],
-  },
-  t3: {
-    base: ["#10a37f", "#3b82f6"],
-    blobs: [
-      ["#8ef0c6", 200, 150, 800],
-      ["#6ee7f9", 1750, 160, 760],
-      ["#2563eb", 1600, 1000, 900],
-      ["#c7f9a8", 180, 1000, 700],
-    ],
-  },
-  figcraft: {
-    base: ["#ec4899", "#f97316"],
-    blobs: [
-      ["#ffb3d9", 200, 150, 800],
-      ["#ffc56b", 1750, 160, 760],
-      ["#c026d3", 1600, 1000, 900],
-      ["#ff8fa3", 180, 1000, 700],
-    ],
-  },
-  superprod: {
-    base: ["#4f46e5", "#0ea5e9"],
-    blobs: [
-      ["#a5b4fc", 200, 150, 800],
-      ["#7dd3fc", 1750, 160, 760],
-      ["#8b5cf6", 1600, 1000, 900],
-      ["#bae6fd", 180, 1000, 700],
-    ],
-  },
-  mail: {
-    base: ["#f2665e", "#f59e7a"],
-    blobs: [
-      ["#ffc2a8", 200, 150, 800],
-      ["#ff7a8a", 1750, 160, 760],
-      ["#c2417a", 1600, 1000, 900],
-      ["#ffe1b0", 180, 1000, 700],
-    ],
-  },
-  stackedit: {
-    base: ["#0d9488", "#6366f1"],
-    blobs: [
-      ["#99f6e4", 200, 150, 800],
-      ["#a5b4fc", 1750, 160, 760],
-      ["#14b8a6", 1600, 1000, 900],
-      ["#c7d2fe", 180, 1000, 700],
-    ],
-  },
-};
+const PAL: Partial<Record<string, { base: [string, string]; blobs: Blob[] }>> =
+  {
+    hero: {
+      base: ["#ff9a6b", "#7b4be0"],
+      blobs: [
+        ["#ffd3a8", 200, 120, 820],
+        ["#ff6f61", 1750, 200, 760],
+        ["#9b7bff", 1600, 1000, 900],
+        ["#ffb26b", 150, 1000, 700],
+      ],
+    },
+    agent: {
+      base: ["#4f7cff", "#b06bff"],
+      blobs: [
+        ["#7de2ff", 180, 140, 800],
+        ["#ff9ad5", 1780, 180, 760],
+        ["#6a5cff", 1650, 1000, 900],
+        ["#ffb38a", 160, 980, 700],
+      ],
+    },
+    excalidraw: {
+      base: ["#6d5dfc", "#c26dfb"],
+      blobs: [
+        ["#b4a8ff", 200, 150, 800],
+        ["#ff9bd2", 1750, 160, 760],
+        ["#7f6bff", 1600, 1000, 900],
+        ["#f6c1ff", 180, 1000, 700],
+      ],
+    },
+    readest: {
+      base: ["#f59e0b", "#e8577a"],
+      blobs: [
+        ["#ffe08a", 200, 150, 800],
+        ["#ff9a76", 1750, 160, 760],
+        ["#d9467a", 1600, 1000, 900],
+        ["#ffd0a0", 180, 1000, 700],
+      ],
+    },
+    calendar: {
+      base: ["#2f7cf6", "#22b8d9"],
+      blobs: [
+        ["#9ad8ff", 200, 150, 800],
+        ["#7aa2ff", 1750, 160, 760],
+        ["#36e0c8", 1600, 1000, 900],
+        ["#c3d6ff", 180, 1000, 700],
+      ],
+    },
+    t3: {
+      base: ["#10a37f", "#3b82f6"],
+      blobs: [
+        ["#8ef0c6", 200, 150, 800],
+        ["#6ee7f9", 1750, 160, 760],
+        ["#2563eb", 1600, 1000, 900],
+        ["#c7f9a8", 180, 1000, 700],
+      ],
+    },
+    figcraft: {
+      base: ["#ec4899", "#f97316"],
+      blobs: [
+        ["#ffb3d9", 200, 150, 800],
+        ["#ffc56b", 1750, 160, 760],
+        ["#c026d3", 1600, 1000, 900],
+        ["#ff8fa3", 180, 1000, 700],
+      ],
+    },
+    superprod: {
+      base: ["#4f46e5", "#0ea5e9"],
+      blobs: [
+        ["#a5b4fc", 200, 150, 800],
+        ["#7dd3fc", 1750, 160, 760],
+        ["#8b5cf6", 1600, 1000, 900],
+        ["#bae6fd", 180, 1000, 700],
+      ],
+    },
+    mail: {
+      base: ["#f2665e", "#f59e7a"],
+      blobs: [
+        ["#ffc2a8", 200, 150, 800],
+        ["#ff7a8a", 1750, 160, 760],
+        ["#c2417a", 1600, 1000, 900],
+        ["#ffe1b0", 180, 1000, 700],
+      ],
+    },
+    stackedit: {
+      base: ["#0d9488", "#6366f1"],
+      blobs: [
+        ["#99f6e4", 200, 150, 800],
+        ["#a5b4fc", 1750, 160, 760],
+        ["#14b8a6", 1600, 1000, 900],
+        ["#c7d2fe", 180, 1000, 700],
+      ],
+    },
+  };
 export function paletteFor(id: string) {
   const k = [
     "excal",
@@ -282,8 +284,7 @@ export function paletteFor(id: string) {
     )[k ?? ""] ?? "hero"
   );
 }
-export const backdropBase = (k: string) =>
-  Object.hasOwn(PAL, k) ? PAL[k].base[1] : "#0a0a0a";
+export const backdropBase = (k: string) => PAL[k]?.base[1] ?? "#0a0a0a";
 export function Backdrop({
   t,
   k,
@@ -293,7 +294,7 @@ export function Backdrop({
   k: string;
   mirror?: boolean;
 }) {
-  const p = PAL[k] ?? PAL.hero;
+  const p = PAL[k] ?? entry(PAL, "hero");
   const PAD_X = 960,
     PAD_Y = 540; // oversized so camera moves never reach an edge
   const layers = p.blobs.map(([c, x, y, r], i) => {

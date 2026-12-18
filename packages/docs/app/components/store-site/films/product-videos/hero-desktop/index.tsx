@@ -1,3 +1,4 @@
+import { at } from "../../kit/data";
 import { EASE_IN_OUT, GENTLE, ms, press, rise } from "../../kit/Scene";
 import { Easing, interpolate } from "../../runtime";
 import type { Beat, Video } from "../film";
@@ -77,7 +78,9 @@ function padKey([sec, u, v, z0, e]: Key): Key {
       break;
     z *= 0.96;
   }
-  return [sec, (fx - OX) / SCALE, (fy - OY) / SCALE, z, e];
+  const fu = (fx - OX) / SCALE;
+  const fv = (fy - OY) / SCALE;
+  return e ? [sec, fu, fv, z, e] : [sec, fu, fv, z];
 }
 export function padKeys(keys: Key[]): Key[] {
   const hit = padded.get(keys);
@@ -89,9 +92,9 @@ export function padKeys(keys: Key[]): Key[] {
 export function cam(t: number, rawKeys: Key[], pad = false) {
   const keys = pad ? padKeys(rawKeys) : rawKeys;
   let i = 0;
-  while (i < keys.length - 1 && t >= s(keys[i + 1][0])) i++;
-  const a = keys[i];
-  const b = keys[Math.min(i + 1, keys.length - 1)];
+  while (i < keys.length - 1 && t >= s(at(keys, i + 1)[0])) i++;
+  const a = at(keys, i);
+  const b = at(keys, Math.min(i + 1, keys.length - 1));
   if (a === b || t <= s(a[0])) return { fu: a[1], fv: a[2], z: a[3] };
   // A move starts at its previous key's time, so holds are written as two keys.
   const p = interpolate(t, [s(a[0]), s(b[0])], [0, 1], {
@@ -193,12 +196,13 @@ export const typed = (
 // Pointer path in window units: [second it arrives, u, v]. Travel uses the kit's glide durations.
 export type P = [number, number, number];
 export function pointer(t: number, path: P[]) {
-  let x = path[0][1];
-  let y = path[0][2];
-  for (const [at, u, v] of path) {
+  const start = at(path, 0);
+  let x = start[1];
+  let y = start[2];
+  for (const [arrive, u, v] of path) {
     const d = Math.hypot(u - x, v - y);
     const dur = Math.round(Math.min(20, Math.max(9, 7 + d / 22)));
-    const end = s(at);
+    const end = s(arrive);
     if (t <= end - dur) break;
     const p = interpolate(t, [end - dur, end], [0, 1], {
       extrapolateLeft: "clamp",

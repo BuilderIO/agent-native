@@ -11,6 +11,7 @@ import {
   IconThumbUp,
 } from "@tabler/icons-react";
 
+import { at } from "../../kit/data";
 import { EASE_IN_OUT, EASE_OUT } from "../../kit/Scene";
 import { clip, ring } from "./frame";
 import type { ClipSpec } from "./frame";
@@ -200,7 +201,7 @@ export function Mail({
   av?: (i: number) => number;
 }) {
   let y = TOP;
-  const all = 21 - Math.round(4 * fold(NEWS[NEWS.length - 1]));
+  const all = 21 - Math.round(4 * fold(at(NEWS, NEWS.length - 1)));
   return (
     <div
       style={{
@@ -275,7 +276,7 @@ export function Mail({
       >
         Today{" "}
         <span style={{ color: "#6e6e6e" }}>
-          {ROWS.length - Math.round(4 * fold(NEWS[NEWS.length - 1]))}
+          {ROWS.length - Math.round(4 * fold(at(NEWS, NEWS.length - 1)))}
         </span>
       </div>
       {ROWS.map(([from, subj, snip, date, unread, news], i) => {

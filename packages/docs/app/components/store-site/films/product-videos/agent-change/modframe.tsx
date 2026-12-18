@@ -1,6 +1,7 @@
 import { IconCheck, IconSearch, IconX } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
+import { at } from "../../kit/data";
 import { GENTLE, ms, press, rise } from "../../kit/Scene";
 import type { Beat, Video } from "../film";
 import {
@@ -339,19 +340,21 @@ export function modClip(spec: ModSpec, pad = false): Video {
     [4.45 + shift, ...DRAWER_KEY],
     [T.land, ...spec.frame, GENTLE],
   ];
-  const gv = getV(picks[0]);
+  const gv = getV(at(picks, 0));
   const path: P[] = [
     [0.4, 560, 330],
     [1.1, ...PUZZLE],
     [2.7, 880, gv + 2],
     [3.35, GET_U, gv],
-    ...picks.slice(1).map((pk, k): P => [gets[k + 1] - 0.1, GET_U, getV(pk)]),
+    ...picks
+      .slice(1)
+      .map((pk, k): P => [at(gets, k + 1) - 0.1, GET_U, getV(pk)]),
   ];
   const clicks = [T.open, ...gets];
 
   function Scene({ t }: { t: number }) {
-    const r = (at: number, d = 280, e?: (x: number) => number) =>
-      rise(t, s(at), ms(d), e);
+    const r = (sec: number, d = 280, e?: (x: number) => number) =>
+      rise(t, s(sec), ms(d), e);
     const drawer =
       rise(t, s(T.drawerIn), ms(420), DRAWER) *
       (1 - rise(t, s(T.close), ms(300), DRAWER));
@@ -359,16 +362,16 @@ export function modClip(spec: ModSpec, pad = false): Video {
     const states = spec.mods.map((_, i): 0 | 1 | 2 => {
       const k = picks.indexOf(i);
       if (k < 0) return 0;
-      return t >= s(addeds[k]) ? 2 : t >= s(gets[k] + 0.05) ? 1 : 0;
+      return t >= s(at(addeds, k)) ? 2 : t >= s(at(gets, k) + 0.05) ? 1 : 0;
     });
     const presses = spec.mods.map((_, i) =>
-      picks.includes(i) ? press(t, s(gets[picks.indexOf(i)])) : 1,
+      picks.includes(i) ? press(t, s(at(gets, picks.indexOf(i)))) : 1,
     );
     const hovers = spec.mods.map((_, i) => {
       const k = picks.indexOf(i);
       if (k < 0) return 0;
-      const from = k === 0 ? 2.45 : gets[k] - 0.4;
-      const to = k < picks.length - 1 ? gets[k + 1] - 0.4 : T.close;
+      const from = k === 0 ? 2.45 : at(gets, k) - 0.4;
+      const to = k < picks.length - 1 ? at(gets, k + 1) - 0.4 : T.close;
       return r(from, 200) * (1 - r(to, 150));
     });
     const { fu, fv, z } = cam(t, KEYS, pad);

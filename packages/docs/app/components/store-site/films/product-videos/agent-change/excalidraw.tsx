@@ -23,6 +23,7 @@ import {
 } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 
+import { at } from "../../kit/data";
 import { EASE_IN_OUT } from "../../kit/Scene";
 import { continueRender, delayRender } from "../../runtime";
 import fontUrl from "./Excalifont-Regular.woff2";
@@ -154,15 +155,15 @@ function outline(sh: Shape, seed: number, pass: number) {
       ]);
     }
   } else if (sh.kind === "diamond") {
-    const c = [
+    const c: [number, number][] = [
       [x + w / 2, y],
       [x + w, y + h / 2],
       [x + w / 2, y + h],
       [x, y + h / 2],
     ];
     for (let i = 0; i <= 4; i++) {
-      const [ax, ay] = c[i % 4],
-        [bx, by] = c[(i + 1) % 4];
+      const [ax, ay] = at(c, i % 4),
+        [bx, by] = at(c, (i + 1) % 4);
       for (let k = 0; k < 4; k++)
         pts.push([
           lerp(ax, bx, k / 4 + 0.04) + R() * j,
@@ -182,10 +183,10 @@ function outline(sh: Shape, seed: number, pass: number) {
       [x, y + rr],
     ];
     for (let i = 0; i <= 8; i++) {
-      const [ax, ay] = c[i % 8];
+      const [ax, ay] = at(c, i % 8);
       pts.push([ax + R() * j, ay + R() * j]);
       if (i % 2 === 0) {
-        const [bx, by] = c[(i + 1) % 8];
+        const [bx, by] = at(c, (i + 1) % 8);
         pts.push([
           lerp(ax, bx, 0.5) + R() * j,
           lerp(ay, by, 0.5) + R() * j * 1.4,
@@ -194,12 +195,13 @@ function outline(sh: Shape, seed: number, pass: number) {
     }
   }
   // Catmull-Rom → smooth path
-  let d = `M${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)}`;
+  const first = at(pts, 0);
+  let d = `M${first[0].toFixed(2)} ${first[1].toFixed(2)}`;
   for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[Math.max(0, i - 1)],
-      p1 = pts[i],
-      p2 = pts[i + 1],
-      p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const p0 = at(pts, Math.max(0, i - 1)),
+      p1 = at(pts, i),
+      p2 = at(pts, i + 1),
+      p3 = at(pts, Math.min(pts.length - 1, i + 2));
     d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(2)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(2)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(2)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(2)} ${p2[0].toFixed(2)} ${p2[1].toFixed(2)}`;
   }
   return d;
@@ -319,10 +321,11 @@ const MP = [
 ] as const;
 const bez = (u: number): [number, number] => {
   const k = 1 - u;
-  const c = [k * k * k, 3 * k * k * u, 3 * k * u * u, u * u * u];
+  const [c0, c1, c2, c3] = [k * k * k, 3 * k * k * u, 3 * k * u * u, u * u * u];
+  const [m0, m1, m2, m3] = MP;
   return [
-    c.reduce((a, w, i) => a + w * MP[i][0], 0),
-    c.reduce((a, w, i) => a + w * MP[i][1], 0),
+    c0 * m0[0] + c1 * m1[0] + c2 * m2[0] + c3 * m3[0],
+    c0 * m0[1] + c1 * m1[1] + c2 * m2[1] + c3 * m3[1],
   ];
 };
 const MP_D = `M${MP[0][0]} ${MP[0][1]} C${MP[1][0]} ${MP[1][1]} ${MP[2][0]} ${MP[2][1]} ${MP[3][0]} ${MP[3][1]}`;
@@ -383,28 +386,31 @@ function Board({
   motion,
 }: {
   tidy: number[];
-  fills?: number[];
-  motion?: Motion;
+  fills?: number[] | undefined;
+  motion?: Motion | undefined;
 }) {
-  const sh = Object.fromEntries(
-    ELS.map((e, i) => [e.id, shapeAt(e, tidy[i])]),
-  ) as Record<string, Shape>;
-  const right = (k: string): [number, number] => [
-    sh[k].x + sh[k].w + 6,
-    sh[k].y + sh[k].h / 2,
-  ];
-  const left = (k: string): [number, number] => [
-    sh[k].x - 6,
-    sh[k].y + sh[k].h / 2,
-  ];
-  const bottom = (k: string): [number, number] => [
-    sh[k].x + sh[k].w / 2,
-    sh[k].y + sh[k].h + 6,
-  ];
-  const top = (k: string): [number, number] => [
-    sh[k].x + sh[k].w / 2,
-    sh[k].y - 6,
-  ];
+  const shapes = new Map(ELS.map((e, i) => [e.id, shapeAt(e, at(tidy, i))]));
+  const shape = (k: string): Shape => {
+    const found = shapes.get(k);
+    if (!found) throw new RangeError(`Excalidraw film has no shape "${k}"`);
+    return found;
+  };
+  const right = (k: string): [number, number] => {
+    const s = shape(k);
+    return [s.x + s.w + 6, s.y + s.h / 2];
+  };
+  const left = (k: string): [number, number] => {
+    const s = shape(k);
+    return [s.x - 6, s.y + s.h / 2];
+  };
+  const bottom = (k: string): [number, number] => {
+    const s = shape(k);
+    return [s.x + s.w / 2, s.y + s.h + 6];
+  };
+  const top = (k: string): [number, number] => {
+    const s = shape(k);
+    return [s.x + s.w / 2, s.y - 6];
+  };
   const m = 1 - Math.min(...tidy); // messiness for arrow bows
   const avg = tidy.reduce((a, b) => a + b, 0) / tidy.length;
   const bow = (v: number) => v * (1 - avg);
@@ -458,7 +464,7 @@ function Board({
         no
       </text>
       {ELS.map((e, i) => (
-        <ShapeEl key={e.id} e={e} p={tidy[i]} fp={fills?.[i] ?? 1} />
+        <ShapeEl key={e.id} e={e} p={at(tidy, i)} fp={fills?.[i] ?? 1} />
       ))}
       {motion && motion.draw > 0 && <MotionPath m={motion} />}
     </svg>
@@ -622,8 +628,8 @@ export function Excalidraw({
   hl: number;
   tidy: number[];
   press: number;
-  fills?: number[];
-  motion?: Motion;
+  fills?: number[] | undefined;
+  motion?: Motion | undefined;
 }) {
   useHand();
   return (

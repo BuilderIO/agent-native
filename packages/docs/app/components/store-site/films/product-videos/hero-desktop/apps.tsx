@@ -41,6 +41,7 @@ import {
 } from "@tabler/icons-react";
 import type { CSSProperties, ReactNode } from "react";
 
+import { at } from "../../kit/data";
 import { AppIcon, D, Spinner } from "./ui";
 
 // The two apps v2 adds beside Mail, rebuilt from the Desktop gallery screenshots
@@ -121,7 +122,7 @@ function Flag({
   style,
   below,
 }: {
-  p?: number;
+  p?: number | undefined;
   ratio: string;
   children: ReactNode;
   style?: CSSProperties;
@@ -180,7 +181,7 @@ function Phone({
   label: string;
   badge?: string;
   selected?: boolean;
-  flags?: number[];
+  flags?: number[] | undefined;
 }) {
   const w = 122;
   return (
@@ -1993,7 +1994,7 @@ export function MailDark({
               style={{
                 position: "absolute",
                 left: 14,
-                top: 5 + HEAD[gi],
+                top: 5 + at(HEAD, gi),
                 height: HH,
                 display: "flex",
                 alignItems: "center",
@@ -2014,8 +2015,8 @@ export function MailDark({
             </div>
           ))}
           {ROWS.map((r, i) => {
-            const y = i * RH + (SLOT[i] - i * RH) * prio;
-            const high = GROUPS[0][2].includes(i);
+            const y = i * RH + (at(SLOT, i) - i * RH) * prio;
+            const high = at(GROUPS, 0)[2].includes(i);
             return (
               <div
                 key={i}

@@ -26,6 +26,7 @@ import {
 } from "@tabler/icons-react";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 
+import { entry } from "../../kit/data";
 import { FONT } from "../../kit/theme";
 
 // Agent-Native Desktop, rebuilt from apps/web/src/components/launcher (latest main) and the
@@ -277,7 +278,7 @@ export function Sidebar({
 }: {
   nav: "store" | "none";
   recent: RecentRow[];
-  hover?: string;
+  hover?: string | undefined;
 }) {
   let y = 169;
   return (
@@ -711,7 +712,7 @@ function StoreRow({
   x: number;
   id: string;
   name: string;
-  stars?: string;
+  stars?: string | undefined;
   desc: string;
   cta: ReactNode;
 }) {
@@ -774,7 +775,7 @@ function StoreRow({
 export type StoreApp = {
   id: string;
   name: string;
-  stars?: string;
+  stars?: string | undefined;
   desc: string;
 };
 const STORE_MAIL: StoreApp = {
@@ -2250,7 +2251,7 @@ const EVENTS: [number, number, number, string, string][] = [
   [4, 11, 11.75, "Editorial sync", "b"],
   [4, 12, 13, "Friday studio lunch", "o"],
 ];
-const EVC: Record<string, [string, string, string]> = {
+const EVC: Partial<Record<string, [string, string, string]>> = {
   b: ["#d8ecfb", "#3a8fd6", "#123a5c"],
   g: ["#d7f4e1", "#2f9e5c", "#11402a"],
   p: ["#ece3fb", "#8a5bd6", "#33195c"],
@@ -2411,7 +2412,7 @@ export function Calendar({
         />
       ))}
       {EVENTS.map(([d, s, e, t, c], k) => {
-        const [bg, bar, ink] = EVC[c];
+        const [bg, bar, ink] = entry(EVC, c);
         return (
           <div
             key={k}

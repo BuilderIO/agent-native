@@ -58,7 +58,7 @@ const Flag = ({ p, children }: { p: number; children: ReactNode }) => (
   </span>
 );
 
-function Editor({ plain }: { plain?: (i: number) => number }) {
+function Editor({ plain }: { plain?: ((i: number) => number) | undefined }) {
   const h2 = (t: string) => (
     <div style={{ fontSize: 10.5, fontWeight: 700, margin: "15px 0 9px" }}>
       <Mark>## </Mark>
@@ -219,11 +219,13 @@ function Preview({ plain }: { plain?: boolean }) {
             {cell("Time", true)}
             {cell("Distance", true, true)}
           </tr>
-          {[
-            ["Lookout", "06:10", "1.2 km"],
-            ["Lighthouse", "07:25", "4.8 km"],
-            ["Glass Beach", "09:00", "7.4 km"],
-          ].map((r) => (
+          {(
+            [
+              ["Lookout", "06:10", "1.2 km"],
+              ["Lighthouse", "07:25", "4.8 km"],
+              ["Glass Beach", "09:00", "7.4 km"],
+            ] as const
+          ).map((r) => (
             <tr key={r[0]} style={{ borderBottom: "0.5px solid #383838" }}>
               {cell(r[0])}
               {cell(r[1])}
@@ -266,7 +268,7 @@ export function StackEdit({
   f: number;
   btn: number;
   hl: number;
-  plain?: (i: number) => number;
+  plain?: ((i: number) => number) | undefined;
   tip?: number;
 }) {
   // f: 0 = split, 1 = focus. Editor column: left 0..HALF → centered 340 wide.

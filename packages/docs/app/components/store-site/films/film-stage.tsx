@@ -25,11 +25,12 @@ export default function FilmStage({
   ready.current = onReady;
 
   useEffect(() => {
-    if (!Object.hasOwn(FILMS, name)) return;
     const load = FILMS[name];
+    if (!load) return;
     let live = true;
     void Promise.all([
       load(),
+      // coercion-ok: a failed font load still plays the film in the fallback font
       document.fonts.load('16px "Inter Variable"').catch(() => []),
     ]).then(([film]) => {
       if (live) setVideo(film);

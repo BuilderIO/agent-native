@@ -267,9 +267,9 @@ export function TextBand({
       }}
     >
       {lines.map((c, i) => {
-        const next = lines[i + 1];
+        const next = lines.at(i + 1);
         const inP = c.at <= 0 ? 1 : rise(f, c.at + ms(80), ms(250));
-        const outP = i + 1 < lines.length ? rise(f, next.at, ms(150)) : 0;
+        const outP = next ? rise(f, next.at, ms(150)) : 0;
         if (inP <= 0 || outP >= 1) return null;
         return (
           <div

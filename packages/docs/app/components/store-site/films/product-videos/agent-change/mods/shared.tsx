@@ -43,7 +43,7 @@ export const hlFor = (r: (at: number, d?: number) => number, at: number) =>
 export const noop = () => 0;
 export const stay = (i: number) => i;
 
-export const ROWS: Record<string, ModRow[]> = {
+export const ROWS = {
   excalidraw: [
     {
       name: "Color fills",
@@ -222,4 +222,4 @@ export const ROWS: Record<string, ModRow[]> = {
       color: "#a8d7bf",
     },
   ],
-};
+} satisfies Record<string, ModRow[]>;

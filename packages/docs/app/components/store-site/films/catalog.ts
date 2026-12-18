@@ -2,7 +2,7 @@ import type { Video } from "./product-videos/film";
 
 type Loader = () => Promise<Video>;
 
-export const FILMS: Record<string, Loader> = {
+export const FILMS: Partial<Record<string, Loader>> = {
   "hero-desktop": () =>
     import("./product-videos/hero-desktop/v6").then((m) => m.V8),
   "one-agent": () => import("./product-videos/one-agent/v6").then((m) => m.V9),

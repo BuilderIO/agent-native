@@ -36,7 +36,7 @@ const T = {
   docsOk: 4.3,
   docsOut: 5.6,
   tasksTab: 5.85,
-  task: [6.15, 6.4, 6.65],
+  task: [6.15, 6.4, 6.65] as const,
   tasksOut: 8.0,
   calTab: 8.2,
   cal: 8.5,

@@ -28,6 +28,7 @@ import {
   IconClockPause,
 } from "@tabler/icons-react";
 
+import { at } from "../../kit/data";
 import { EASE_IN_OUT } from "../../kit/Scene";
 import { clip, ring } from "./frame";
 import type { ClipSpec } from "./frame";
@@ -54,7 +55,7 @@ const TASKS: [string, Proj, number, "prio" | "today" | ""][] = [
   ["Order archival packing sleeves", "hs", 15, ""],
 ];
 const SORTED = TASKS.map((_, i) => i).sort(
-  (a, b) => TASKS[a][2] - TASKS[b][2] || a - b,
+  (a, b) => at(TASKS, a)[2] - at(TASKS, b)[2] || a - b,
 );
 const RANK = TASKS.map((_, i) => SORTED.indexOf(i));
 const est = (m: number) => (m >= 60 ? `${m / 60}h` : `${m}m`);
@@ -432,7 +433,7 @@ export function SuperProd({
             key={title}
             style={{
               position: "absolute",
-              zIndex: 1 + Math.abs(RANK[i] - i),
+              zIndex: 1 + Math.abs(at(RANK, i) - i),
               left: LIST_L,
               right: LIST_R,
               top: y,
@@ -647,8 +648,9 @@ const SPEC: ClipSpec = {
     const hl = r(T.change + 0.05, 200) * (1 - r(T.change + 1.9, 260));
     // rows glide to their sorted slot, 40ms stagger by destination, 700ms in-out
     const sort = (i: number) => {
-      const p = r(T.change + 0.35 + RANK[i] * 0.04, 700, EASE_IN_OUT);
-      return i + (RANK[i] - i) * p;
+      const rank = at(RANK, i);
+      const p = r(T.change + 0.35 + rank * 0.04, 700, EASE_IN_OUT);
+      return i + (rank - i) * p;
     };
     return <SuperProd chip={chip} hl={hl} sort={sort} />;
   },

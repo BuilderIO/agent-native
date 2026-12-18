@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 
+import { at } from "../kit/data";
 import { useSceneFrame } from "../kit/Scene";
 import { AbsoluteFill } from "../runtime";
 
@@ -21,7 +22,7 @@ export type Video = {
 
 export const starts = (beats: Beat[]) =>
   beats.reduce<number[]>(
-    (a, _, i) => [...a, i ? a[i - 1] + beats[i - 1].len : 0],
+    (a, _, i) => [...a, i ? at(a, i - 1) + at(beats, i - 1).len : 0],
     [],
   );
 export const totalFrames = (beats: Beat[]) =>
@@ -32,11 +33,11 @@ export function Film({ video }: { video: Video }) {
   const sf = useSceneFrame();
   const st = starts(video.beats);
   let i = video.beats.length - 1;
-  while (i > 0 && sf < st[i]) i--;
-  const C = video.beats[i].C;
+  while (i > 0 && sf < at(st, i)) i--;
+  const C = at(video.beats, i).C;
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: video.background }}>
-      <C f={sf - st[i]} />
+      <C f={sf - at(st, i)} />
     </AbsoluteFill>
   );
 }

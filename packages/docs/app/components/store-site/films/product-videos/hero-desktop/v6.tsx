@@ -179,13 +179,14 @@ function Scene({ t, pad = false }: { t: number; pad?: boolean }) {
     ),
   };
   // cards follow their column: [col, index in column]
-  const cards = [
+  const slots: [number, number][] = [
     [0, 0],
     [0, 1],
     [1, 0],
     [1, 1],
     [2, 0],
-  ].map(([c, k]) =>
+  ];
+  const cards = slots.map(([c, k]) =>
     rise(t, s(T.board + 0.12) + ms(60) * c + ms(60) * k, ms(300)),
   );
 

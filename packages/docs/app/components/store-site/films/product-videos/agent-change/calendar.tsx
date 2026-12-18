@@ -10,6 +10,7 @@ import {
 } from "@tabler/icons-react";
 import { Fragment } from "react";
 
+import { at } from "../../kit/data";
 import { EASE_IN_OUT } from "../../kit/Scene";
 import { clip, ring } from "./frame";
 import type { ClipSpec } from "./frame";
@@ -436,7 +437,7 @@ export function Week({
       <div
         style={{
           position: "absolute",
-          left: lefts[2] - 2.5,
+          left: at(lefts, 2) - 2.5,
           top: now - 2.5,
           width: 5,
           height: 5,
@@ -462,7 +463,7 @@ export function Week({
       {EV.map(([d, a, b, title, time, lane = 0, lanes = 1, past, tent], ei) => {
         const kind = Object.hasOwn(KIND, title) ? KIND[title] : undefined;
         const k = kind ? cp(ei) : 0;
-        const w = widths[d];
+        const w = at(widths, d);
         const lw = (w - 5) / lanes;
         const step = lw;
         return (
@@ -470,7 +471,7 @@ export function Week({
             key={title}
             style={{
               position: "absolute",
-              left: lefts[d] + 2 + lane * step,
+              left: at(lefts, d) + 2 + lane * step,
               width: lw - 1.5,
               top: y(a) + 1,
               height: (b - a) * HOUR - 2,

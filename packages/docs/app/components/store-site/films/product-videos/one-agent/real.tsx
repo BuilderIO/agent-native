@@ -56,9 +56,9 @@ const C = {
 export type Row = {
   app: string;
   title: string;
-  outcome?: string;
+  outcome?: string | undefined;
   p: number;
-  hl?: number;
+  hl?: number | undefined;
 };
 
 function AppTag({ id, name, p = 1 }: { id: string; name: string; p?: number }) {
@@ -898,9 +898,8 @@ export function Tasks({
                   ? { ...t0, due: reviewDue, red: reviewDue === "Today" }
                   : t0;
               const before = add.slice(0, i).reduce((a, p) => a + p, 0);
-              return (add[i] ?? 0) > 0
-                ? line(t, before * TR, add[i], true)
-                : null;
+              const added = add[i] ?? 0;
+              return added > 0 ? line(t, before * TR, added, true) : null;
             })}
             {OLD.map((t, i) => line(t, (n + i) * TR, 1, false))}
           </div>
