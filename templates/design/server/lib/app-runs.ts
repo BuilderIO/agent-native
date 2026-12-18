@@ -152,6 +152,20 @@ export function outcomeForResult(
   return "failed";
 }
 
+const FILE_WRITING_TOOLS = new Set(["Write", "Edit", "MultiEdit"]);
+
+function toolFilePath(content: unknown): string | undefined {
+  if (typeof content !== "string") return undefined;
+  try {
+    const input: unknown = JSON.parse(content);
+    return input && typeof input === "object" && "file_path" in input
+      ? str(input.file_path)
+      : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 const TOOLS_THAT_NAME_EVERY_FILE_THEY_WRITE = new Set([
   "Read",
   "Write",
@@ -317,8 +331,14 @@ async function logFusionRun(
       if (filePath) changed.add(filePath);
     } else if (step.type === "tool") {
       const tool = str(step.name);
-      if (!tool || !TOOLS_THAT_NAME_EVERY_FILE_THEY_WRITE.has(tool))
+      if (!tool || !TOOLS_THAT_NAME_EVERY_FILE_THEY_WRITE.has(tool)) {
         unlistedTools.add(tool ?? "unnamed");
+      } else if (FILE_WRITING_TOOLS.has(tool)) {
+        // Edit's file step is never streamed, so its input is the only place the path appears.
+        const filePath = toolFilePath(step.content);
+        if (filePath) changed.add(filePath);
+        else unlistedTools.add(tool);
+      }
     }
     args.onEvent?.(step);
   };

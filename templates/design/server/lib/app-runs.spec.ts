@@ -128,8 +128,11 @@ describe("runFusionAgent", () => {
 
   it("logs a completed run with the files its edit tools wrote", async () => {
     sendWithSteps([
-      { type: "tool", name: "Edit" },
-      { type: "diff", filePath: "app/routes/index.tsx" },
+      {
+        type: "tool",
+        name: "Edit",
+        content: JSON.stringify({ file_path: "app/routes/index.tsx" }),
+      },
     ]);
 
     await runFusionAgent({ designId: "d1", kind: "build" }, args);
@@ -150,6 +153,16 @@ describe("runFusionAgent", () => {
         outcome: "completed",
         changedFiles: ["app/routes/index.tsx"],
       }),
+    );
+  });
+
+  it("marks the files unknown when an edit tool's path can't be read", async () => {
+    sendWithSteps([{ type: "tool", name: "Edit", content: "{" }]);
+
+    await runFusionAgent({ designId: "d1", kind: "build" }, args);
+
+    expect(mocks.update).toHaveBeenCalledWith(
+      expect.objectContaining({ outcome: "completed", changedFiles: null }),
     );
   });
 
