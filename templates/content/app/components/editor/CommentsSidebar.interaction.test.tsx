@@ -1736,6 +1736,24 @@ describe("comment review interactions", () => {
     expect(onActivateThread).toHaveBeenLastCalledWith("two");
   });
 
+  it("opens a comment on the first click on already selected words", () => {
+    const onActivateThread = vi.fn();
+    render(null, [thread("one")], "inline", { onActivateThread });
+    const card = container.querySelector<HTMLElement>(
+      '[data-thread-card="one"]',
+    );
+    if (!card) throw new Error("Missing comment card");
+
+    getSelection()?.selectAllChildren(card);
+    expect(getSelection()?.toString()).toBeTruthy();
+    act(() => {
+      card.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+      card.click();
+    });
+    expect(onActivateThread).toHaveBeenCalledWith("one");
+    getSelection()?.removeAllRanges();
+  });
+
   it("holds a suggested request's place until its suggestion loads", () => {
     const commentAi = suggestedCommentAi("suggestion-one");
 
