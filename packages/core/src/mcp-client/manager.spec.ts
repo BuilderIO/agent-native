@@ -1961,6 +1961,45 @@ describe("McpClientManager", () => {
       await mgr.stop();
     });
 
+    it("waits for a running tool call before closing the client its retry replaced", async () => {
+      let finishCall!: () => void;
+      serverFixtures["retry-bin"].callImpl = () =>
+        new Promise((resolve) => {
+          finishCall = () =>
+            resolve({ content: [{ type: "text", text: "done" }] });
+        });
+      const mgr = new McpClientManager(config);
+      await mgr.start();
+      const call = mgr.callTool("mcp__retry__ok", {});
+      await vi.waitFor(() => expect(finishCall).toBeTypeOf("function"));
+      fakeClients.at(-1)?.onerror?.(new Error("stream dropped"));
+
+      await mgr.reconfigure(config, { failedServers: "background" });
+      await vi.waitFor(() => expect(mgr.getStatus().errors).toEqual({}));
+      expect(retryTransports[0]?.closed).toBe(false);
+
+      finishCall();
+      await expect(call).resolves.toBeDefined();
+      await vi.waitFor(() => expect(retryTransports[0]?.closed).toBe(true));
+      await mgr.stop();
+    });
+
+    it("abandons a retry whose connect never settles when a reconfigure drops the server", async () => {
+      nextFailure = new Error("temporary handshake failure");
+      const mgr = new McpClientManager(config, { connectTimeoutMs: 0 });
+      await mgr.start();
+      nextFailure = null;
+      vi.setSystemTime(Date.now() + 31_000);
+      holdConnect = new Promise(() => {});
+
+      await mgr.reconfigure(config, { failedServers: "background" });
+      expect(connectAttempts).toBe(2);
+      await mgr.reconfigure({ servers: {} });
+
+      await vi.waitFor(() => expect(retryTransports[1]?.closed).toBe(true));
+      await mgr.stop();
+    });
+
     it("abandons a retry whose connect never settles when the manager stops", async () => {
       nextFailure = new Error("temporary handshake failure");
       const mgr = new McpClientManager(config, { connectTimeoutMs: 0 });
