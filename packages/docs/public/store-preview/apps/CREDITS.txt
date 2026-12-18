@@ -1259,15 +1259,6 @@ Telegram is a trademark of its owner, and Skyline is not made or endorsed by Tel
 AppFlowy (AGPL-3.0) is a trademark of AppFlowy.IO. Its unmodified application icon, taken from the signed 0.15.3 release, identifies the app. https://github.com/AppFlowy-IO/AppFlowy
 Edited AppFlowy builds are labelled as modified. This listing is not made or endorsed by AppFlowy.
 
-Agent-Native Git
-The tile icon is the rebranded icon of the Agent-Native Git fork, unchanged. It ships in this repository as
-app/static/logos/prod/icon-logo-legacy.icns inside agent-native/mods/github-desktop/002-rebrand-and-gates.patch,
-released under the MIT license of this repository. It does not use GitHub's logo or mascot.
-The card artwork (previews/agent-native-git.webp) is an original illustration made for this project under the same
-license. It shows abstract added and removed lines and a comment bubble, not a capture of the app.
-Agent-Native Git is an unofficial fork of GitHub Desktop (MIT, https://github.com/desktop/desktop). It is not made or
-endorsed by GitHub.
-
 Mailspring
 The Mailspring tile icon is original artwork made for this project, released under the MIT license of this
 repository. It does not use Mailspring's logo. The listing is an unofficial build of Mailspring
@@ -2135,13 +2126,6 @@ ComfyUI (workflow tutorials)
 https://mintcdn.com/dripart/Y1vvksJIVhyGxEpl/images/tutorial/gettingstarted/result.png
 https://mintcdn.com/dripart/OltlUSVBSNcJsDMs/images/tutorial/basic/text-image-workflow.jpg
 
-agent-native/mods/openpencil/openpencil-comments/assets/preview.webp
-  Captured from the local OpenPencil build with Canvas comments enabled.
-  Sample design and simulated assistant response, no account data.
-
-agent-native/mods/openslide/openslide-comments/assets/preview.webp
-  Local Open Slide build with Slide comments enabled and a simulated reply.
-
 Zen Browser, https://zen-browser.app/
 zen-1.webp is a frame from /media/split-views/video.mp4.
 zen-2.webp and zen-3.webp are /media/glance/poster.webp and /media/compact-mode/poster.webp.
@@ -2152,3 +2136,52 @@ brave-2.webp from /home-assets/images/desktop-brave-allrecipes.png.
 brave-1.webp and brave-3.webp from /leo/images/demo.png and /leo/images/easy-to-access-desktop.png.
 Brave icon from /static-assets/images/cropped-brave_appicon_release-192x192.png.
 These upstream images identify the original browsers. Leo is Brave's own assistant.
+
+openDAW (AGPL-3.0-or-later), copyright Andre Michelle and openDAW contributors.
+openDAW is a trademark of its authors. No endorsement or trademark license is implied.
+The application icon uses the unmodified vector mark from packages/app/studio/public/favicon.svg at commit 8984bf5adf302d12e2da3a00200fc24e086d946e on a dark studio tile:
+https://github.com/andremichelle/openDAW/blob/8984bf5adf302d12e2da3a00200fc24e086d946e/packages/app/studio/public/favicon.svg
+Screenshots are local Electron 44 captures of our local build of openDAW Studio 0.5.2 (8984bf5adf302d12e2da3a00200fc24e086d946e).
+Unofficial local build from upstream AGPL-3.0-or-later source; not made or endorsed by openDAW's authors.
+The GNU Affero General Public License v3 text appears above under "Readest and drawDB".
+
+Immich, https://immich.app/
+Immich gallery and mod screenshots show the local v3.4.3 web app with generated sample images.
+The Store app and mod icons are original Agent-Native artwork.
+
+MuseScore Studio 4.7.8, https://github.com/musescore/MuseScore (GPL-3.0-only)
+musescore.webp: Captured from the verified official Apple silicon MuseScore 4.app
+  with a blank score (--session-type start-with-new).
+musescore-2.webp: Captured from MuseScore 4.app rendering a synthetic MusicXML/MSCZ
+  piano etude fixture inside an isolated Store profile.
+MuseScore Studio icon extracted at 256px from Contents/Resources/AppIcon.icns of
+  MuseScore-Studio-4.7.8.261202124.dmg.
+
+Helio 3.18, https://github.com/helio-fm/helio-sequencer (GPL-3.0-only)
+helio.webp: Captured from the verified official Apple silicon Helio.app scale picker
+  with the Custom scale mod enabled (Studio Blues scale in Documents/Helio/scales.json).
+helio-2.webp: Captured from Helio.app after applying Studio Blues to a synthetic piano
+  roll project and reopening it from the isolated Store profile.
+Helio icon extracted at 256px from Contents/Resources/Icon.icns of helio-3.18.dmg.
+
+Audacity 4.0.2, https://github.com/audacity/audacity (GPL-3.0-only)
+audacity.webp and audacity-2.webp: Captured from the verified official Apple silicon
+  Audacity 4.app running inside the macOS Seatbelt sandbox at 125% display scaling
+  with a synthetic stereo WAV fixture loaded.
+Audacity icon extracted at 256px from Contents/Resources/AppIcon.icns of
+  audacity-macOS-4.0.2-arm64.dmg.
+
+Chrome DevTools and Storybook (Local Web Developer Tools Pack)
+The chrome-devtools.svg and storybook.svg tile icons and mod-promo SVG icons are original artwork
+made for this project under the MIT license of this repository.
+The Chrome DevTools and Storybook app and mod
+screenshots were captured locally on macOS from isolated synthetic loopback UI servers running
+with the Desktop controls and sample pages. No personal browser
+profile, account, or private project data was used.
+
+CodeEdit (https://github.com/CodeEditApp/CodeEdit)
+Compositor (https://github.com/robbietilton/Compositor)
+Lapce (https://github.com/lapce/lapce)
+RustyFiles (https://github.com/gelenmedya/rustyfiles)
+The editor previews for these apps show their Desktop Store mods in use with sample files.
+Product names and marks belong to their respective owners.

@@ -58,9 +58,9 @@ const details: Partial<Record<Mod["id"], Omit<ModDetail, "workflow">>> = {
   },
   "pdfcraft-compare-ocr": {
     key: "pdfcraft",
-    width: 1440,
-    height: 900,
-    focus: { before: [582, 444], after: [1047, 82], width: 333, height: 142 },
+    width: 1280,
+    height: 800,
+    focus: { after: [884, 93], width: 394, height: 520 },
     theme: "light",
     alternative: "Adobe Acrobat",
     before: "/store-preview/mods/pdfcraft-compare-ocr-before.webp",
@@ -99,9 +99,9 @@ const cardArt: Partial<Record<Mod["id"], Omit<ModArtwork, "screenshot">>> = {
     focus: { after: [715, 520], width: 1290, height: 490 },
   },
   "super-productivity-focus3": {
-    width: 2880,
-    height: 1800,
-    focus: { after: [810, 224], width: 826, height: 452 },
+    width: 2160,
+    height: 1440,
+    focus: { after: [468, 0], width: 1340, height: 640 },
   },
   "squoosh-batch-compression": {
     width: 1170,
@@ -121,9 +121,9 @@ const cardArt: Partial<Record<Mod["id"], Omit<ModArtwork, "screenshot">>> = {
     },
   },
   "opencode-review": {
-    width: 2400,
+    width: 960,
     height: 600,
-    focus: { after: [1515, 0], width: 885, height: 401 },
+    focus: { after: [0, 0], width: 960, height: 390 },
   },
 };
 

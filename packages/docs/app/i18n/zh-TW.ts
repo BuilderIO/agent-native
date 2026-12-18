@@ -2,7 +2,7 @@ const messages = {
   alternatives: {
     hub: "開放原始碼替代方案",
     title: "{{product}} 的開放原始碼替代方案",
-    intro: "在 Mac 上透過 Agent-Native 試用 {{apps}}。",
+    intro: "在 Agent-Native 中試用 {{apps}}。",
     workflow: "主要功能",
     test: "從 {{product}} 移轉前該測試什麼？",
     customize: "如何自訂 {{app}}？",
@@ -15,6 +15,11 @@ const messages = {
     swatches:
       "想在 FigCraft 中釘選色票，可以請代理程式將常用顏色放在最近使用的顏色上方，並在重新開啟檔案後保留設定。",
     trials: {
+      polypane: "檢查手機和平板寬度下的頁面配置。",
+      chromatic: "開啟本機故事，在兩種寬度下測試控制項。",
+      "google-photos": "在 Linux x64 上建立相簿，檢查時間軸和喜好項目。",
+      finder: "開啟相片資料夾，切換磚塊與清單檢視。",
+      sibelius: "輸入一段簡短的樂譜，檢查播放與記譜效果。",
       superhuman: "用鍵盤封存一則對話，再搜尋看看。",
       "apple-notes": "替三則筆記加標籤，再用內文中的詞搜尋。",
       chatgpt: "先連接自己的模型，再比較常用提示詞的回覆。",
@@ -125,8 +130,8 @@ const messages = {
         after: "選取相同圖層，工具列固定在頂端",
       },
       pdfcraft: {
-        before: "PDF 已有文字，因此略過掃描的發票",
-        after: "僅將所選區域標記為待取代",
+        before: "保留原始發票號碼",
+        after: "已選取以修正後的總額取代",
       },
       hyperframes: {
         before: "準備好與原字幕比對的新錄音",
@@ -141,7 +146,7 @@ const messages = {
       figcraft:
         "在「View → Panels」中選擇「Classic UI」。在左側選取圖層，再到右側調整填色。從同一個選單切回原本的介面時，畫布上的所有元素都會留在原位。",
       pdfcraft:
-        "在「Scan & OCR」中開啟「Compare embedded text」，再執行 OCR。對照原始頁面，逐一核對醒目標示的區域。舉例來說，保留原本的發票號碼，只修正辨識錯誤的總金額。",
+        "在 OCR Verify 中比較內嵌文字和新掃描結果。保留發票號碼，選取修正後的總額，然後套用變更。",
       hyperframes:
         "在「Narration」中選取一則字幕，編輯該行文字，再選擇一段錄音。試聽兩段錄音，確認新錄音能在下一個提示點前播完。套用變更即可同時更新文字和音訊。",
       alternative: "{{app}}，可替代 {{product}} 的免費開放原始碼應用程式",
@@ -219,6 +224,17 @@ const messages = {
     cornersMod: "減少按鈕和輸入欄的圓角。",
     scrollMod: "讓捲軸更容易拖曳。",
     summaries: {
+      audacity: "離線錄製及編輯多軌音訊。",
+      "chrome-devtools": "在 Chromium 中檢查本機網頁。",
+      codeedit: "使用 Swift 原生編輯器編輯專案。",
+      compositor: "在可縮放的畫布上分層排列圖片。",
+      helio: "使用鋼琴捲軸編寫 MIDI 聲部。",
+      immich: "在 Linux x64 上於本機整理相片和影片。",
+      lapce: "使用內建 Vim 指令編輯程式碼。",
+      musescore: "編寫樂譜並試聽各聲部。",
+      opendaw: "編排片段並混合音軌。",
+      rustyfiles: "以清單或磚塊方式瀏覽檔案。",
+      storybook: "預覽本機 Storybook 的元件。",
       appflowy: "用筆記和資料庫規劃專案。",
       dbeaver: "查詢資料庫並查看資料表。",
       posthog: "瀏覽 PostHog 專案的儀表板。",

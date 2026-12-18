@@ -4,7 +4,7 @@ const esES = {
   alternatives: {
     hub: "Alternativas de código abierto",
     title: "Alternativas de código abierto a {{product}}",
-    intro: "Prueba {{apps}} en tu Mac con Agent-Native.",
+    intro: "Prueba {{apps}} con Agent-Native.",
     workflow: "Qué puedes hacer",
     test: "¿Qué conviene probar antes de dejar {{product}}?",
     customize: "¿Cómo personalizo {{app}}?",
@@ -17,6 +17,14 @@ const esES = {
     swatches:
       "Para fijar muestras en FigCraft, pide a tu agente que mantenga los colores favoritos sobre los recientes incluso al volver a abrir el archivo.",
     trials: {
+      polypane: "Comprueba el diseño en anchos de móvil y tableta.",
+      chromatic:
+        "Abre una historia local y prueba sus controles con dos anchos.",
+      "google-photos":
+        "Crea un álbum en Linux x64 y revisa la cronología y los favoritos.",
+      finder: "Abre una carpeta de fotos y alterna entre mosaicos y listas.",
+      sibelius:
+        "Escribe una partitura breve y comprueba la reproducción y la notación.",
       superhuman: "Archiva un hilo con el teclado y vuelve a buscarlo.",
       "apple-notes": "Etiqueta tres notas y busca una palabra del texto.",
       chatgpt:
@@ -179,8 +187,8 @@ const esES = {
           "La misma capa seleccionada con la barra de herramientas fija arriba",
       },
       pdfcraft: {
-        before: "Se omite la factura escaneada porque el PDF ya contiene texto",
-        after: "Solo se ha marcado la zona seleccionada para sustituirla",
+        before: "Se conserva el número de factura original",
+        after: "Se selecciona el total corregido para sustituirlo",
       },
       hyperframes: {
         before: "Nueva toma lista para comparar con el subtítulo original",
@@ -195,7 +203,7 @@ const esES = {
       figcraft:
         "Elige «Classic UI» en «View → Panels». Selecciona una capa a la izquierda y ajusta su relleno a la derecha. Vuelve a la interfaz anterior desde el mismo menú sin mover nada en el lienzo.",
       pdfcraft:
-        "En «Scan & OCR», activa «Compare embedded text» y ejecuta el reconocimiento de texto. Coteja cada zona resaltada con el contenido de la página. Por ejemplo, conserva el número de factura original y corrige solo el total que se haya leído mal.",
+        "En OCR Verify, compara el texto incrustado con un nuevo escaneo. Conserva el número de factura, selecciona el total corregido y aplica los cambios.",
       hyperframes:
         "En «Narration», selecciona un subtítulo, edita la línea y elige una grabación. Escucha ambas tomas y comprueba que la nueva termine antes de la siguiente entrada. Aplica el cambio para actualizar el texto y el audio a la vez.",
       alternative:
@@ -280,6 +288,17 @@ const esES = {
     cornersMod: "Redondea menos las esquinas de botones y campos.",
     scrollMod: "Agarra las barras de desplazamiento con facilidad.",
     summaries: {
+      audacity: "Graba y edita varias pistas de audio sin conexión.",
+      "chrome-devtools": "Inspecciona páginas locales en Chromium.",
+      codeedit: "Edita proyectos en un editor nativo en Swift.",
+      compositor: "Organiza imágenes por capas en un lienzo con zoom.",
+      helio: "Compón partes MIDI en un piano roll.",
+      immich: "Organiza fotos y vídeos en local en Linux x64.",
+      lapce: "Edita código con los controles de Vim integrados.",
+      musescore: "Escribe partituras y escucha cada parte.",
+      opendaw: "Secuencia clips y mezcla pistas.",
+      rustyfiles: "Explora archivos en listas o mosaicos.",
+      storybook: "Previsualiza componentes de tu Storybook local.",
       appflowy: "Planifica proyectos con notas y bases de datos.",
       dbeaver: "Consulta bases de datos y examina tablas.",
       posthog: "Explora los paneles de tu proyecto de PostHog.",

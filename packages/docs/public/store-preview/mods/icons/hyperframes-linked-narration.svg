@@ -1,6 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
-  <defs><linearGradient id="g" x1=".16" x2=".87" y2="1"><stop stop-color="#79cbff"/><stop offset=".58" stop-color="#6166ef"/><stop offset="1" stop-color="#5424af"/></linearGradient></defs>
-  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#g)"/>
-  <rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
-  <rect x="9" y="22" width="4" height="10" rx="3" fill="#65f8e4"/><rect x="15" y="17" width="4" height="20" rx="3" fill="#fff"/><rect x="21" y="11.5" width="4" height="31" rx="3" fill="#fff"/><rect x="27" y="19.5" width="4" height="15" rx="3" fill="#65f8e4"/><rect x="33" y="14" width="4" height="26" rx="3" fill="#fff"/><rect x="39" y="8" width="4" height="38" rx="3" fill="#fff"/><rect x="45" y="19" width="4" height="16" rx="3" fill="#65f8e4"/><rect x="51" y="22.5" width="4" height="9" rx="3" fill="#fff"/><rect x="10" y="48" width="16" height="5" rx="3" fill="#65f8e4"/><rect x="29" y="48" width="25" height="5" rx="3" fill="#ffdf72"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="jade" x2="0.34" y2="1">
+      <stop stop-color="#19bc8b"/>
+      <stop offset="1" stop-color="#055451"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#jade)"/>
+  <g fill="none" stroke-linecap="round" stroke-width="5.33">
+    <path stroke="#fff" d="M10.67 24v5.33M21.33 16v21.33M32 10.67v32M42.67 18.67v16M53.33 24v5.33"/>
+    <path stroke="#92ffdc" d="M13.33 50.67h13.34m10.66 0h13.34"/>
+  </g>
 </svg>

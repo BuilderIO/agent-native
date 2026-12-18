@@ -4,7 +4,7 @@ const ptBR = {
   alternatives: {
     hub: "Alternativas de código aberto",
     title: "Alternativas de código aberto ao {{product}}",
-    intro: "Experimente {{apps}} no Mac com o Agent-Native.",
+    intro: "Experimente {{apps}} com o Agent-Native.",
     workflow: "O que você pode fazer",
     test: "O que testar antes de sair do {{product}}?",
     customize: "Como personalizar o {{app}}?",
@@ -17,6 +17,14 @@ const ptBR = {
     swatches:
       "Para fixar amostras no FigCraft, peça ao agente que mantenha as cores favoritas acima das recentes mesmo após reabrir o arquivo.",
     trials: {
+      polypane: "Confira o layout nas larguras de celular e tablet.",
+      chromatic:
+        "Abra uma história local e teste os controles em duas larguras.",
+      "google-photos":
+        "Crie um álbum no Linux x64 e confira a linha do tempo e os favoritos.",
+      finder: "Abra uma pasta de fotos e alterne entre blocos e listas.",
+      sibelius:
+        "Escreva uma partitura curta e confira a reprodução e a notação.",
       superhuman: "Arquive uma conversa pelo teclado e encontre-a novamente.",
       "apple-notes": "Marque três notas e busque uma palavra do texto.",
       chatgpt:
@@ -177,8 +185,8 @@ const ptBR = {
           "A mesma camada selecionada com a barra de ferramentas fixa no topo",
       },
       pdfcraft: {
-        before: "Fatura digitalizada ignorada porque o PDF já contém texto",
-        after: "Apenas a área selecionada está marcada para substituição",
+        before: "O número original da fatura é mantido",
+        after: "O total corrigido está selecionado para substituição",
       },
       hyperframes: {
         before: "Nova gravação pronta para comparar com a legenda original",
@@ -193,7 +201,7 @@ const ptBR = {
       figcraft:
         "Em “View → Panels”, escolha “Classic UI”. Selecione uma camada à esquerda e ajuste o preenchimento à direita. Volte à interface anterior pelo mesmo menu sem tirar nada do lugar na tela de desenho.",
       pdfcraft:
-        "Em “Scan & OCR”, ative “Compare embedded text” e execute o OCR. Compare cada área destacada com o conteúdo da página. Por exemplo, mantenha o número original da fatura e corrija apenas o valor total que foi lido incorretamente.",
+        "No OCR Verify, compare o texto incorporado com a nova digitalização. Mantenha o número da fatura, selecione o total corrigido e aplique as alterações.",
       hyperframes:
         "Em “Narration”, selecione uma legenda, edite a linha e escolha uma gravação. Ouça as duas gravações e confira se a nova termina antes da próxima deixa. Aplique a alteração para atualizar o texto e o áudio ao mesmo tempo.",
       alternative:
@@ -278,6 +286,17 @@ const ptBR = {
     cornersMod: "Deixe os cantos de botões e campos mais retos.",
     scrollMod: "Agarre as barras de rolagem com mais facilidade.",
     summaries: {
+      audacity: "Grave e edite várias faixas de áudio offline.",
+      "chrome-devtools": "Inspecione páginas locais no Chromium.",
+      codeedit: "Edite projetos em um editor nativo em Swift.",
+      compositor: "Organize imagens em camadas em uma tela com zoom.",
+      helio: "Componha partes MIDI no piano roll.",
+      immich: "Organize fotos e vídeos localmente no Linux x64.",
+      lapce: "Edite código com os comandos integrados do Vim.",
+      musescore: "Escreva partituras e ouça cada parte.",
+      opendaw: "Organize clipes e misture faixas.",
+      rustyfiles: "Navegue pelos arquivos em listas ou blocos.",
+      storybook: "Visualize componentes no Storybook local.",
       appflowy: "Planeje projetos com notas e bancos de dados.",
       dbeaver: "Consulte bancos de dados e examine tabelas.",
       posthog: "Explore os painéis do seu projeto PostHog.",

@@ -4,6 +4,7 @@ import { Link } from "react-router";
 
 import { featuredApps, homeRows } from "./store-content";
 import { ModRail } from "./store-mods";
+import { featuredMods } from "./store-mods-data";
 import { Rail } from "./store-rail";
 import { useStorePath } from "./store-site-flag";
 import { AppRow, PromoTile, rowGrid } from "./store-tiles";
@@ -43,7 +44,15 @@ export function ModsShelf() {
           {t("store.seeAllMods")} <IconArrowRight size={18} aria-hidden />
         </Link>
       </div>
-      <ModRail />{" "}
+      <ModRail
+        list={featuredMods
+          .filter(
+            (mod, index) =>
+              featuredMods.findIndex((entry) => entry.app === mod.app) ===
+              index,
+          )
+          .slice(0, 6)}
+      />
     </>
   );
 }

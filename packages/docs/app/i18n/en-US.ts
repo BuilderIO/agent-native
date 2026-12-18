@@ -2,7 +2,7 @@ const enUS = {
   alternatives: {
     hub: "Open-source alternatives",
     title: "Open-source alternatives to {{product}}",
-    intro: "Try {{apps}} on your Mac with Agent-Native.",
+    intro: "Try {{apps}} with Agent-Native.",
     workflow: "What you can do",
     test: "What should I test before switching from {{product}}?",
     customize: "How can I customize {{app}}?",
@@ -15,6 +15,12 @@ const enUS = {
     swatches:
       "For swatch pinning in FigCraft, try asking your agent to keep favorite colors above recent colors, even after you reopen the file.",
     trials: {
+      polypane: "Check a responsive page at phone and tablet widths.",
+      chromatic: "Open a local story and test its controls at two widths.",
+      "google-photos":
+        "Make an album on Linux x64 and check the timeline and favorites.",
+      finder: "Open a photo folder and switch between tiles and lists.",
+      sibelius: "Enter a short score and check part playback and notation.",
       superhuman: "Use the keyboard to clear a thread and find it again later.",
       "apple-notes":
         "Tag three short notes. Try finding one by a word from its body.",
@@ -177,9 +183,8 @@ const enUS = {
         after: "The same layer selected with the toolbar docked at the top",
       },
       pdfcraft: {
-        before:
-          "A scanned invoice skipped because the PDF already contains text",
-        after: "Only the selected region is marked for replacement",
+        before: "The original invoice number is kept",
+        after: "The corrected total is selected for replacement",
       },
       hyperframes: {
         before: "A new take ready to compare with the original caption",
@@ -194,7 +199,7 @@ const enUS = {
       figcraft:
         "Choose Classic UI under View → Panels. Select a layer on the left, then adjust its fill on the right. Switch back from the same menu without moving anything on the canvas.",
       pdfcraft:
-        "In Scan & OCR, turn on Compare embedded text and run OCR. Check each highlighted region against the page. Keep the original invoice number, for example, and replace just the misread total.",
+        "In OCR Verify, compare the embedded text with a fresh scan. Keep the original invoice number, select the corrected total and apply the changes together.",
       hyperframes:
         "Select a caption in Narration, edit the line and choose a recording. Listen to both takes and check that the new one fits before the next cue. Apply the change to update the text and audio together.",
       alternative: "{{app}}, a free, open-source alternative to {{product}}",
@@ -275,6 +280,17 @@ const enUS = {
     cornersMod: "Give buttons and fields sharper corners.",
     scrollMod: "Make scrollbars easier to grab.",
     summaries: {
+      audacity: "Record and edit multitrack audio offline.",
+      "chrome-devtools": "Inspect local web pages in Chromium.",
+      codeedit: "Edit projects in a native Swift editor.",
+      compositor: "Arrange images in layers on a zoomable canvas.",
+      helio: "Write MIDI parts in a piano roll.",
+      immich: "Organize photos and videos locally on Linux x64.",
+      lapce: "Edit code with built-in Vim controls.",
+      musescore: "Write scores and listen to each part.",
+      opendaw: "Sequence clips and mix tracks.",
+      rustyfiles: "Browse files in lists or tiles.",
+      storybook: "Preview components from your local Storybook.",
       appflowy: "Plan projects with notes and databases.",
       dbeaver: "Query databases and inspect tables.",
       posthog: "Explore dashboards from your PostHog project.",

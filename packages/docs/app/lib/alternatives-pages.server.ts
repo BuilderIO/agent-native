@@ -2,6 +2,7 @@ import type { AgentWebPage } from "../../../core/src/agent-web/index";
 import { sitePathForLocale, type DocsLocale } from "../components/docs-locale";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import { comparisonPage } from "../components/store-site/store-comparison";
+import { isLinuxOnly } from "../components/store-site/store-content";
 import { modName, modSummary } from "../components/store-site/store-mods-copy";
 import { modsForApp } from "../components/store-site/store-mods-data";
 import ar from "../i18n/ar-SA";
@@ -44,6 +45,9 @@ export function buildAlternativesPages(
         messages[locale],
         guide,
       );
+      const download = isLinuxOnly(guide?.apps[0].id)
+        ? messages[locale].downloadPage.platforms.linux.primary
+        : store.download;
       return {
         title,
         path: sitePathForLocale(path, locale),
@@ -82,7 +86,7 @@ export function buildAlternativesPages(
             : []),
           ...questions.flatMap(({ q, a }) => ["", "## " + q, "", a]),
           "",
-          "[" + store.download + "](" + url("/download") + ")",
+          "[" + download + "](" + url("/download") + ")",
           "",
         ].join("\n"),
       };

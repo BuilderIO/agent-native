@@ -4,7 +4,7 @@ const deDE = {
   alternatives: {
     hub: "Open-Source-Alternativen",
     title: "Open-Source-Alternativen zu {{product}}",
-    intro: "Probiere {{apps}} mit Agent-Native auf deinem Mac aus.",
+    intro: "Probiere {{apps}} mit Agent-Native aus.",
     workflow: "Funktionen",
     test: "Was sollte ich vor dem Wechsel von {{product}} testen?",
     customize: "Wie passe ich {{app}} an?",
@@ -17,6 +17,14 @@ const deDE = {
     swatches:
       "Um Farbfelder in FigCraft anzuheften, bitte deinen Agenten, Lieblingsfarben auch nach erneutem Öffnen der Datei über den zuletzt verwendeten Farben zu halten.",
     trials: {
+      polypane: "Prüfe das Layout in Smartphone- und Tabletbreite.",
+      chromatic:
+        "Teste die Steuerelemente einer lokalen Story bei zwei Breiten.",
+      "google-photos":
+        "Erstelle unter Linux x64 ein Album und prüfe Zeitleiste und Favoriten.",
+      finder: "Wechsle in einem Fotoordner zwischen Kacheln und Liste.",
+      sibelius:
+        "Gib eine kurze Partitur ein und prüfe Wiedergabe und Notation.",
       superhuman: "Archiviere einen Verlauf per Tastatur und suche ihn wieder.",
       "apple-notes": "Tagge drei Notizen und suche nach einem Wort im Text.",
       chatgpt:
@@ -178,9 +186,8 @@ const deDE = {
         after: "Dieselbe Ebene mit oben angedockter Werkzeugleiste",
       },
       pdfcraft: {
-        before:
-          "Die gescannte Rechnung wird übersprungen, weil das PDF bereits Text enthält",
-        after: "Nur der ausgewählte Bereich ist zum Ersetzen markiert",
+        before: "Die ursprüngliche Rechnungsnummer bleibt erhalten",
+        after: "Der korrigierte Gesamtbetrag ist zum Ersetzen ausgewählt",
       },
       hyperframes: {
         before:
@@ -197,7 +204,7 @@ const deDE = {
       figcraft:
         "Wähle unter „View → Panels“ die Option „Classic UI“. Wähle links eine Ebene aus und passe rechts ihre Füllung an. Über dasselbe Menü wechselst du zurück, ohne dass sich auf der Arbeitsfläche etwas verschiebt.",
       pdfcraft:
-        "Aktiviere in „Scan & OCR“ die Option „Compare embedded text“ und starte die Texterkennung. Vergleiche jeden markierten Bereich mit dem Original auf der Seite. Behalte zum Beispiel die ursprüngliche Rechnungsnummer bei und korrigiere nur den falsch erkannten Gesamtbetrag.",
+        "Vergleiche in OCR Verify den eingebetteten Text mit einem neuen Scan. Behalte die Rechnungsnummer, wähle den korrigierten Gesamtbetrag und übernimm die Änderungen.",
       hyperframes:
         "Wähle in „Narration“ einen Untertitel aus, bearbeite die Zeile und wähle eine Aufnahme. Hör dir beide Aufnahmen an und prüfe, ob die neue vor dem nächsten Einsatz endet. Übernimm die Änderung, um Text und Ton zusammen zu aktualisieren.",
       alternative:
@@ -281,6 +288,17 @@ const deDE = {
     cornersMod: "Weniger abgerundete Schaltflächen und Felder.",
     scrollMod: "Scrollleisten leichter greifen.",
     summaries: {
+      audacity: "Nimm mehrere Audiospuren offline auf und bearbeite sie.",
+      "chrome-devtools": "Untersuche lokale Webseiten in Chromium.",
+      codeedit: "Bearbeite Projekte in einem nativen Swift-Editor.",
+      compositor: "Ordne Bildebenen auf einer zoombaren Leinwand an.",
+      helio: "Schreibe MIDI-Spuren in der Pianorolle.",
+      immich: "Organisiere Fotos und Videos lokal unter Linux x64.",
+      lapce: "Bearbeite Code mit integrierten Vim-Befehlen.",
+      musescore: "Schreibe Partituren und höre einzelne Stimmen an.",
+      opendaw: "Arrangiere Clips und mische Spuren.",
+      rustyfiles: "Durchsuche Dateien in Listen oder Kacheln.",
+      storybook: "Sieh dir Komponenten aus deinem lokalen Storybook an.",
       appflowy: "Plane Projekte mit Notizen und Datenbanken.",
       dbeaver: "Frage Datenbanken ab und prüfe Tabellen.",
       posthog: "Erkunde Dashboards aus deinem PostHog-Projekt.",

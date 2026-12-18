@@ -13,7 +13,7 @@ import {
   type Comparison,
 } from "./store-alternatives-data";
 import type { comparisonPage } from "./store-comparison";
-import { appGroups, groupForApp } from "./store-content";
+import { appGroups, groupForApp, isLinuxOnly } from "./store-content";
 import { ModRows } from "./store-mods";
 import { modsForApp } from "./store-mods-data";
 import { OpenInApp } from "./store-open";
@@ -121,7 +121,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <OpenInApp type="app" id={primary.id} />
             <Link className={link} to={path("/download")}>
-              {t("store.download")}{" "}
+              {isLinuxOnly(primary.id)
+                ? t("downloadPage.platforms.linux.primary")
+                : t("store.download")}{" "}
               <IconArrowRight
                 size={16}
                 aria-hidden

@@ -77,16 +77,16 @@ export function FeatureCard({
         className={`flex h-full min-h-[215px] items-center justify-between gap-[3cqw] p-[5cqw] @min-[470px]:min-h-[255px] ${closeUp ? "@max-[500px]:flex-col-reverse @max-[500px]:gap-5" : ""}`}
       >
         <div
-          className={`flex w-[44%] min-w-min flex-col items-start gap-3 ${closeUp ? "@max-[500px]:w-full" : ""}`}
+          className={`flex w-[44%] min-w-0 flex-col items-start gap-3 ${closeUp ? "@max-[500px]:w-full" : ""}`}
         >
-          <h3 className="m-0 flex items-center gap-3 text-[clamp(14px,5.5cqw,32px)] font-bold leading-[1.08] tracking-[-0.035em] break-normal hyphens-none">
+          <h3 className="m-0 flex items-center gap-3 text-[clamp(14px,5.5cqw,32px)] font-bold leading-[1.08] tracking-[-0.035em] [overflow-wrap:anywhere]">
             {closeUp && badge}
             {name}
           </h3>
           <p className="m-0 text-[clamp(13px,3cqw,16px)] leading-snug">
             {summary}
           </p>
-          <span className="mt-1 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-black">
+          <span className="mt-1 max-w-full rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-black">
             {action}
           </span>
         </div>

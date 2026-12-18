@@ -4,6 +4,7 @@ import {
   IconArrowUpRight,
   IconCheck,
   IconBrandAppleFilled,
+  IconTerminal2,
   IconSearch,
 } from "@tabler/icons-react";
 import { useState } from "react";
@@ -15,6 +16,7 @@ import {
   appGroups,
   highlights,
   mixApps,
+  isLinuxOnly,
   appsTabPicks,
   featuredApps,
   firstPartyNames,
@@ -179,7 +181,11 @@ export function StoreApps() {
                 />
               </label>
               {selected ? (
-                <OpenInApp type="mod" id={selected.id} />
+                "openApp" in selected ? (
+                  <OpenInApp type="app" id={selected.app} />
+                ) : (
+                  <OpenInApp type="mod" id={selected.id} />
+                )
               ) : tab === "mods" ? (
                 <OpenInApp type="mods" app={modApp} query={query} />
               ) : tab === "discover" && !term ? (
@@ -293,12 +299,16 @@ export function StoreApps() {
                         ? group
                             .filter(
                               (app) =>
-                                !featuredApps.slice(0, 4).includes(app) ||
+                                !featuredApps.includes(app) ||
                                 app.url.startsWith("https:"),
                             )
                             .slice(0, 8)
                         : group;
                     const promos = highlights(list, group);
+                    const rows =
+                      tab === "discover" && promos.length >= 2
+                        ? list.filter((app) => !promos.includes(app))
+                        : list;
                     return (
                       <Shelf
                         key={id}
@@ -314,7 +324,7 @@ export function StoreApps() {
                         )}
                         <AppRows
                           list={mixApps(
-                            tab === "discover" ? list.slice(0, 6) : list,
+                            tab === "discover" ? rows.slice(0, 6) : rows,
                           )}
                         />
                       </Shelf>
@@ -362,6 +372,9 @@ export function AppDetail({ app }: { app: App }) {
   const t = useT();
   const shots = appScreenshots(app);
   const listing = useListingCopy(app.id);
+  const PlatformIcon = isLinuxOnly(app.id)
+    ? IconTerminal2
+    : IconBrandAppleFilled;
   const canOpenInDesktop = storeApps.some((entry) => entry.id === app.id);
   const template = app.url.startsWith("/") ? storePath(app.url) : undefined;
   const legacyUrl = !canOpenInDesktop && !template && app.url;
@@ -410,8 +423,10 @@ export function AppDetail({ app }: { app: App }) {
                     className="inline-flex items-center gap-2 text-sm font-medium hover:underline"
                     to={storePath("/download")}
                   >
-                    <IconBrandAppleFilled size={16} aria-hidden="true" />
-                    {t("store.download")}
+                    <PlatformIcon size={16} aria-hidden="true" />
+                    {isLinuxOnly(app.id)
+                      ? t("downloadPage.platforms.linux.primary")
+                      : t("store.download")}
                   </Link>
                 </>
               )}

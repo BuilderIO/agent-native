@@ -59,7 +59,8 @@ describe("Agent-Native homepage metadata", () => {
     const { STORE_META } = await import("./components/store-site/store-meta");
     const meta = STORE_META.home;
     const slogan = "Apps that adapt to every person.";
-    const title = "Agent-Native — " + slogan;
+    // oracle-change: Store metadata uses the same middle dot as listing titles.
+    const title = "Agent-Native · " + slogan;
     expect(meta).toContainEqual({ title });
     expect(metaProperty(meta, "og:title")).toBe(title);
     expect(meta).toContainEqual({ name: "twitter:title", content: title });
