@@ -42,9 +42,9 @@ const HEADER = `/* Generated from app/global.css by scripts/app-palette.ts. Do n
 export function readShadcnValues(css: string): { light: Values; dark: Values } {
   const blocks = { light: {} as Values, dark: {} as Values };
   const rule = /(?:^|\n)(:root|\.dark)\s*\{([^}]*)\}/g;
-  for (const [, selector, body] of css.matchAll(rule)) {
+  for (const [, selector, body = ""] of css.matchAll(rule)) {
     const target = selector === ":root" ? blocks.light : blocks.dark;
-    for (const [, name = "", value = ""] of (body ?? "").matchAll(
+    for (const [, name = "", value = ""] of body.matchAll(
       /--([a-z0-9-]+)\s*:\s*([^;]+);/gi,
     )) {
       target[name] = value.trim();
@@ -90,6 +90,11 @@ function color(values: Values, slot: string): string {
   return hex;
 }
 
+// The generator builds both appearances; the one a palette doesn't use gets
+// this stand-in ground and is discarded.
+// guard:allow-raw-color — a throwaway input to the generator, never painted
+const UNUSED_GROUND = { light: "#ffffff", dark: "#111111" };
+
 // A dark-ground palette in :root (or a light one in .dark) is still generated
 // for the ground it has: a light scale on a dark background has no readable
 // text step, and the toolkit's generator refuses it.
@@ -100,8 +105,8 @@ function scales(ds: DesignSystem, values: Values): AppearanceTokens {
     brand: color(values, "primary"),
     gray: color(values, "muted-foreground"),
     background: dark
-      ? { light: "#ffffff", dark: background }
-      : { light: background, dark: "#111111" },
+      ? { light: UNUSED_GROUND.light, dark: background }
+      : { light: background, dark: UNUSED_GROUND.dark },
     ...(values.destructive && {
       status: { danger: color(values, "destructive") },
     }),
