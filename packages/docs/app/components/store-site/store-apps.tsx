@@ -27,7 +27,7 @@ import {
   appsInGroup,
 } from "./store-content";
 import { useListingCopy } from "./store-listing-copy";
-import { ModShelf, ModRows, ModsBrowser, StoreMods } from "./store-mods";
+import { DiscoverMods, ModRows, ModsBrowser, StoreMods } from "./store-mods";
 import { mods, modAppIds, modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { StoreDisclaimer } from "./store-parts";
@@ -359,7 +359,7 @@ export function StoreApps() {
                     title={t("store.popularMods")}
                     onSeeAll={() => setTab("mods")}
                   >
-                    <ModShelf list={mods} scroll />
+                    <DiscoverMods />
                   </Shelf>
                 )}
               </>

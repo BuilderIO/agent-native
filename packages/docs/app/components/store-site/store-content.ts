@@ -1041,15 +1041,15 @@ export function eligibleApp(app: App) {
   return canPromote(app.id) && appScreenshots(app).length > 0;
 }
 export const homeRows = appsById([
-  "mail",
   "zen",
-  "design",
-  "super-productivity",
   "t3",
-  "dbeaver",
+  "zed",
   "appflowy",
-  "immich",
-  "squoosh",
+  "open-webui",
+  "ghostty",
+  "mail",
+  "super-productivity",
+  "dbeaver",
 ]);
 
 const craft = (app: App) => app.id.endsWith("craft");

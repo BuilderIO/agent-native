@@ -74,18 +74,12 @@ const candidates = featuredMods.filter(
   (mod) => canPromote(mod.app) && modImage(mod),
 );
 
-export function ModShelf({
-  list,
-  scroll = false,
-}: {
-  list: readonly Mod[];
-  scroll?: boolean;
-}) {
-  const { picks, rows } = useShelfItems(list, candidates, scroll);
+export function DiscoverMods() {
+  const { picks, rows } = useShelfItems(mods, candidates, true);
   return (
     <>
       {picks.length > 0 && <ModPromoGrid list={picks} />}
-      {rows.length > 0 && <ModRows list={rows} scroll={scroll} />}
+      {rows.length > 0 && <ModRows list={rows} scroll />}
     </>
   );
 }

@@ -251,7 +251,9 @@ it("leads Discover with apps and links directly into a category", () => {
       section.querySelectorAll('img[src^="/store-preview/apps/"]'),
       (image) => image.closest("a")?.pathname,
     );
-  const creativePicks = picks(categories[0]);
+  const creativePicks = picks(
+    screen.getByRole("region", { name: "store.creative" }),
+  );
   const button = screen.getAllByRole("button", { name: "store.seeAll" }).at(0);
   if (!button) throw new Error("Missing category link");
   fireEvent.click(button);

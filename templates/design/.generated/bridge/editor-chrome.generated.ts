@@ -4599,7 +4599,22 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
       );
       var cursor = null;
-      Array.prototype.slice.call(next.children).forEach(function(node) {
+      var remaining = {};
+      Object.keys(present).forEach(function(key) {
+        remaining[key] = (present[key] || []).length;
+      });
+      var lastMatched = -1;
+      Array.prototype.forEach.call(
+        next.children,
+        function(node, index) {
+          var key = node.outerHTML;
+          if (remaining[key]) {
+            remaining[key] -= 1;
+            lastMatched = index;
+          }
+        }
+      );
+      Array.prototype.slice.call(next.children).forEach(function(node, index) {
         var key = node.outerHTML;
         var match = present[key] && present[key].shift();
         if (match) {
@@ -4619,7 +4634,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         var inserted = document.importNode(node, true);
         document.head.insertBefore(
           inserted,
-          cursor ? cursor.nextSibling : document.head.firstChild
+          index > lastMatched ? null : cursor ? cursor.nextSibling : document.head.firstChild
         );
         cursor = inserted;
       });
