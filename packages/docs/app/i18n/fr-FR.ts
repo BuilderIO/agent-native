@@ -1,6 +1,145 @@
 import type { PluralLocaleMessages } from "./en-US";
 
 const frFR = {
+  alternatives: {
+    hub: "Alternatives open source",
+    title: "Alternatives open source à {{product}}",
+    intro: "Essayez {{apps}} sur votre Mac avec Agent-Native.",
+    workflow: "Fonctionnalités",
+    test: "Que tester avant de quitter {{product}} ?",
+    customize: "Comment personnaliser {{app}} ?",
+    where: "Où les mods fonctionnent-ils ?",
+    answer:
+      "Les mods modifient {{app}} dans Agent-Native. Ils ne s’installent pas dans {{product}}.",
+    tryMods:
+      "Installez un mod en un clic ou décrivez une modification à votre agent, par exemple Claude, Codex ou Gemini CLI. Les services connectés et les modèles d’IA peuvent nécessiter un compte.",
+    compare: "Comparer",
+    swatches:
+      "Pour épingler des nuances dans FigCraft, demandez à votre agent de garder les couleurs favorites au-dessus des couleurs récentes, même après la réouverture du fichier.",
+    trials: {
+      superhuman: "Archivez un fil au clavier, puis retrouvez-le.",
+      "apple-notes":
+        "Étiquetez trois notes et cherchez un mot dans leur contenu.",
+      chatgpt:
+        "Connectez votre modèle et comparez sa réponse à une demande habituelle.",
+      arc: "Ouvrez deux espaces de travail et vérifiez quels onglets reviennent au redémarrage.",
+      dropbox:
+        "Synchronisez un dossier test entre deux appareils puis déconnectez-en un.",
+      pitch:
+        "Créez une diapositive interactive en React et projetez-la sur l’écran prévu.",
+      typora:
+        "Collez un tableau Markdown et du code, puis vérifiez l’aperçu en les modifiant.",
+      "google-chrome":
+        "Testez la connexion et le paiement avec le blocage des traqueurs activé.",
+      kindle:
+        "Ouvrez un livre local, surlignez un passage et retrouvez vos notes à la réouverture.",
+      onenote:
+        "Importez une copie. Les modifications de NoteCraft disparaissent à la fermeture de l’onglet.",
+      "google-sheets":
+        "Recréez une feuille avec formules et filtres. Cette version d’Univer ne lit ni n’exporte les fichiers Excel.",
+      outlook:
+        "MailCraft présente des exemples hors ligne. Testez votre compte IMAP dans Mailspring.",
+      spark:
+        "Connectez deux comptes IMAP et vérifiez l’adresse d’envoi des réponses.",
+      "vs-code":
+        "Ouvrez un projet test et cherchez vos extensions indispensables dans Open VSX.",
+      warp: "Divisez le terminal et testez vos raccourcis dans les deux volets.",
+      "claude-code":
+        "Connectez un fournisseur de modèles et vérifiez le diff d’une petite modification.",
+      manus:
+        "Examinez une session locale avant d’activer les canaux ou les tâches planifiées.",
+      conductor:
+        "Demandez une modification sur un fichier et comparez l’explication au diff Git.",
+      "dbdiagram-io":
+        "Reliez deux tables et vérifiez la clé étrangère du SQL généré.",
+      "google-docs":
+        "Annotez un passage dans Plannotator et testez les révisions dans WordCraft.",
+      postman:
+        "Visualisez une réponse JSON dans JSON Crack. Gardez un client pour envoyer les requêtes.",
+      hex: "Modifiez une cellule Python et vérifiez quels graphiques sont actualisés.",
+      tableplus:
+        "Testez une requête en lecture seule dans DBeaver et vérifiez les types de colonnes.",
+      amplitude:
+        "Connectez votre projet PostHog Cloud et comparez l’entonnoir sur la même période.",
+      omnigraffle:
+        "Ajoutez une branche à un graphe DOT et vérifiez la disposition automatique.",
+      mindmeister:
+        "Transformez un plan Markdown en carte et déplacez un titre avec ses sous-titres.",
+      dataminr:
+        "Vérifiez une région. World Monitor affiche les actualités publiques et réinitialise les réglages à la fermeture.",
+      "autodesk-fusion":
+        "Exportez une pièce en STEP et vérifiez ses dimensions dans votre outil de CAO.",
+      midjourney:
+        "Lancez le flux initial puis vérifiez les modèles et la mémoire nécessaires.",
+      aseprite:
+        "Animez un petit sprite et vérifiez le rythme et les bords transparents.",
+      fresco:
+        "Testez les pinceaux de JS Paint sur un croquis en pixels avant de passer à une peinture.",
+      glyphs:
+        "Comparez deux familles dans FontCraft. Gardez un éditeur pour dessiner les glyphes.",
+      "cricut-design-space":
+        "Découpez un pochoir avec un O et vérifiez que le centre reste attaché.",
+      "final-cut-pro":
+        "Montez un entretien à deux angles et vérifiez la synchronisation des voix.",
+      "ableton-live":
+        "Superposez rythme et mélodie et écoutez la jonction de la boucle.",
+      animate:
+        "Animez une forme vectorielle entre deux poses et examinez les images intermédiaires.",
+      figma:
+        "Reliez deux écrans et testez le prototype sur un écran étroit avant de transférer une bibliothèque partagée.",
+      photoshop:
+        "Modifiez un masque dans une copie d’un PSD multicalque. Rouvrez le fichier et comparez les contours et la fusion.",
+      illustrator:
+        "Testez un logo aux tracés imbriqués. Vérifiez ses courbes à la taille d’impression et son icône à 16 pixels.",
+      notion:
+        "Recréez un projet avec une note et une base de données. Vérifiez les liens entre les fiches et les droits de l’équipe.",
+      capcut:
+        "Montez une vidéo verticale en musique. Vérifiez le cadrage et la synchronisation du son sur téléphone.",
+      gmail:
+        "Gardez votre compte Gmail. Répondez dans un fil et vérifiez les envois dans les deux clients.",
+      "google-calendar":
+        "Gardez votre compte Google. Comparez la prochaine réunion récurrente sur les deux calendriers dans plusieurs fuseaux horaires.",
+      miro: "Dessinez un arbre de décision à deux. Préférez-vous le dessin libre ou un diagramme modifiable en texte ?",
+      "premiere-pro":
+        "Montez une scène avec dialogues et musique. Vérifiez la synchronisation à chaque coupe.",
+      pixelmator:
+        "Sur un portrait détaillé, comparez une retouche masquée à un réglage des couleurs sur le fichier brut.",
+      lightroom:
+        "Développez une photo brute à contre-jour. Vérifiez le détail des ombres et les tons chair.",
+      "after-effects":
+        "Recréez un générique court. Vérifiez le rythme et la transparence sur la vidéo de fond.",
+      indesign:
+        "Composez une double page avec un titre sur plusieurs colonnes. Contrôlez les lignes, les fonds perdus et les marges sur une épreuve.",
+      acrobat:
+        "Déplacez deux pages dans une copie du PDF. Contrôlez les liens, la sélection du texte et la protection.",
+      powerpoint:
+        "Recréez une diapositive avec des polices personnalisées et un graphique. Vérifiez les retours à la ligne en projection.",
+      excel:
+        "Copiez une feuille avec des formules. Modifiez une valeur et comparez les totaux, les dates et les arrondis.",
+      word: "Mettez en forme des titres et tableaux. Comparez les sauts de page et les polices sur un autre ordinateur.",
+      todoist:
+        "Planifiez trois tâches avec des échéances distinctes. Chronométrez une session et vérifiez les reports au lendemain.",
+      loom: "Enregistrez un tutoriel court. Vérifiez les petits caractères, le son du micro et les droits d’accès au lien.",
+      cursor:
+        "Demandez une modification dans un projet de test. Examinez les différences et lancez les tests avant de l’accepter.",
+      datagrip:
+        "Utilisez une base de test en lecture seule. Comparez le résultat d’une requête et les types des colonnes.",
+      lucidchart:
+        "Dessinez une relation un-à-plusieurs. Choisissez entre un diagramme modifiable, du SQL et une source texte.",
+      tinypng:
+        "Compressez un logo transparent et une photo. Comparez les tailles et examinez les contours à taille réelle.",
+      audition:
+        "Enregistrez une voix sur un fond sonore. Repérez au casque les saturations et les transitions brusques.",
+      autocad:
+        "Dessinez une pièce cotée. Vérifiez les unités, les dimensions et l’échelle sur papier.",
+      solidworks:
+        "Modélisez un support à deux trous. Changez une cote et vérifiez les contraintes.",
+      "substance-3d-painter":
+        "Peignez sur une couture UV. Examinez-la sous plusieurs angles avant de texturer le modèle.",
+      "substance-3d-designer":
+        "Créez un matériau répétitif à différentes échelles. Vérifiez les raccords sous plusieurs éclairages.",
+    },
+  },
   guides: {
     mods: "Mods",
     appTitle: "Utiliser votre première application de bureau",

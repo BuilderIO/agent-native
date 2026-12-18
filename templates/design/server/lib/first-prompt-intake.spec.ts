@@ -8,7 +8,7 @@ import {
   type ActionEntry,
 } from "@agent-native/core/server";
 import { mockEvent } from "h3";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   DESIGN_INTAKE_QUESTION_TOOL_NAMES,
@@ -78,7 +78,12 @@ function firstItem<T>(items: readonly T[]): T {
 }
 
 describe("Design first-prompt intake graduation", () => {
+  beforeEach(() => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+  });
+
   afterEach(() => {
+    vi.unstubAllEnvs();
     delete process.env.DESIGN_SKIP_FIRST_PROMPT_QUESTIONS;
     delete process.env.AGENT_QUESTION_INTAKE_EXPERIMENT_ENABLED;
     delete process.env.AGENT_QUESTION_INTAKE_EXPERIMENT_DISABLED;

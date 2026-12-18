@@ -51,7 +51,7 @@ export function applyDocsSsrCacheKeyHeaders(
   }
   if (
     options.pathname &&
-    /^\/(?:[a-z]{2}-[a-z]{2}\/)?apps$/i.test(
+    /^\/(?:[a-z]{2}-[a-z]{2}\/)?apps(?:\/mods)?$/i.test(
       normalizeDocsCachePathname(options.pathname),
     ) &&
     headers.get("netlify-vary")?.trim().toLowerCase() !== "query"
@@ -88,6 +88,7 @@ export function isMutableCommunityAppPath(pathname: string): boolean {
   return (
     appsPath[0] === "apps" &&
     (appsPath.length === 1 ||
+      (appsPath[1] === "mods" && appsPath.length === 2) ||
       (appsPath[1] === "community" && appsPath.length >= 3))
   );
 }

@@ -6,7 +6,10 @@ import { afterEach, expect, it, vi } from "vitest";
 
 import { loader, meta } from "../../routes/apps.store.$slug";
 import { AppDetail, StoreApps } from "./store-apps";
-import { STORE_META, storeAppsMeta } from "./store-meta";
+import { STORE_META, storeAppsMeta, storeHubMeta } from "./store-meta";
+import { modName } from "./store-mods-copy";
+import { mods } from "./store-mods-data";
+import { storeSharePath } from "./store-pages";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
   ...(await original<typeof import("@agent-native/core/client/i18n")>()),
@@ -87,10 +90,10 @@ it("finds the four public Agent-Native apps in Store search", () => {
       (link) => link.pathname,
     ).sort((a, b) => a.localeCompare(b));
   }
-  expect(paths('a[href^="/apps/"]:not([href^="/apps/store/"])')).toEqual([
-    "/apps/clips/",
-    "/apps/design/",
-  ]);
+  // oracle-change: tab navigation now uses anchors. Count template links separately.
+  expect(
+    paths('a[href^="/apps/"]:not([href^="/apps/store/"]):not([role="tab"])'),
+  ).toEqual(["/apps/clips/", "/apps/design/"]);
   expect(paths("[data-app-rows] a")).toEqual([
     "/apps/store/calendar/",
     "/apps/store/clips/",
@@ -146,4 +149,65 @@ it.each([
   expect(
     container.querySelector('[href*="mod=figcraft-agent-mentions"]'),
   ).toBeTruthy();
+});
+
+it("links to the Mods catalog and renders every mod on the hub", () => {
+  const browse = openStore("");
+  expect(
+    screen.getByRole("tab", { name: "guides.mods" }).getAttribute("href"),
+  ).toBe("/apps/mods/");
+  browse.unmount();
+  render(
+    <MemoryRouter initialEntries={["/apps/mods/"]}>
+      <StoreApps />
+    </MemoryRouter>,
+  );
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+    "guides.mods",
+  );
+  expect(
+    screen.getByRole("link", { name: "store.openInApp" }).getAttribute("href"),
+  ).toBe("agentnative-app://store/?tab=mods");
+  // Compare the DOM attributes directly. The selector engine missed links containing &.
+  const links = screen.getAllByRole("link");
+  for (const mod of mods) {
+    const href = "/apps/?tab=mods&mod=" + mod.id;
+    const link = links.find((item) => item.getAttribute("href") === href);
+    expect(link?.textContent).toContain(modName(mod.id));
+  }
+});
+
+it("only advertises the unfiltered English mod mirror and excludes filter text", () => {
+  const mirror = expect.objectContaining({
+    type: "text/markdown",
+    href: "https://www.agent-native.com/apps/mods.md",
+  });
+  expect(storeHubMeta("", true)).toContainEqual(mirror);
+  expect(storeHubMeta("", true, "fr-fr")).not.toContainEqual(mirror);
+  for (const key of ["app", "mod", "category", "q"]) {
+    const tags = storeHubMeta("?" + key + "=private-text", true);
+    expect(tags).toContainEqual({ name: "robots", content: "noindex" });
+    expect(tags).not.toContainEqual(mirror);
+    expect(JSON.stringify(tags)).not.toContain("private-text");
+  }
+});
+
+it("consolidates the old Mods tab without losing an app, query or selection", () => {
+  const share = (path: string) =>
+    storeSharePath(new URL(path, "https://www.agent-native.com"));
+  expect(share("/apps/?tab=mods")).toBe("/apps/mods/");
+  expect(share("/fr-fr/apps/?tab=mods&utm_source=desktop")).toBe(
+    "/fr-fr/apps/mods/",
+  );
+  expect(share("/apps/?tab=apps")).toBeUndefined();
+  // oracle-change: filtered Desktop shares now land on the Mods hub with their filters intact.
+  expect(share("/apps/?tab=mods&app=t3")).toBe("/apps/mods/?app=t3");
+  expect(share("/apps/?tab=mods&q=sidebar")).toBe("/apps/mods/?q=sidebar");
+  expect(
+    share("/fr-fr/apps/?tab=mods&app=figcraft&q=a%26b+%23&install=true"),
+  ).toBe("/fr-fr/apps/mods/?app=figcraft&q=a%26b+%23");
+  expect(share("/apps/?tab=apps&category=media&q=photo")).toBeUndefined();
+  for (const filter of ["mod=simple-sidebar", "mod=unknown"]) {
+    expect(share("/apps/?tab=mods&" + filter)).toBeUndefined();
+  }
 });

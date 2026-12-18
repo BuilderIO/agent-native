@@ -16,6 +16,9 @@ import { loadSiteContentFromDisk } from "../lib/site-content-node";
 import { inventoryPublicAssets } from "../nitro.config";
 import { DOCS_LOCALES, sitePathForLocale } from "./components/docs-locale";
 import { storeApps } from "./components/store-site/store-content";
+import { listingCopy } from "./components/store-site/store-listing-copy";
+import { modSummary } from "./components/store-site/store-mods-copy";
+import { mods } from "./components/store-site/store-mods-data";
 import { buildStorePages } from "./components/store-site/store-pages";
 import enUS from "./i18n/en-US";
 import {
@@ -77,6 +80,21 @@ describe("docs agent web generation", () => {
       expect(paths).toContain("/es-es/legal/acceptable-use/");
       expect(paths).toContain("/apps/calendar/");
       expect(buildStorePages("false")).toEqual([]);
+      const hub = pages.find((page) => page.path === "/apps/mods/");
+      for (const mod of mods) {
+        expect(hub?.markdown).toContain(modSummary(mod.id));
+        expect(hub?.markdown).toContain("/apps/store/" + mod.app + "/");
+      }
+      for (const app of storeApps) {
+        const detail = pages.find(
+          (page) => page.path === "/apps/store/" + app.id + "/",
+        );
+        const listing = listingCopy(app.id);
+        if (!listing) throw new Error("Missing listing for " + app.id);
+        expect(detail?.markdown).toContain(listing.overview);
+        for (const feature of listing.features)
+          expect(detail?.markdown).toContain(feature);
+      }
       expect(
         paths.filter((path) => path.startsWith("/apps/store/")).sort(),
       ).toEqual(storeApps.map((app) => "/apps/store/" + app.id + "/").sort());
@@ -326,6 +344,16 @@ describe("docs agent web generation", () => {
     AGENT_WEB_GENERATION_TIMEOUT_MS,
   );
 
+  it("lists comparison pages in the discovery feed", () => {
+    expect(pages.map((page) => page.path)).toEqual(
+      expect.arrayContaining([
+        "/apps/alternatives/",
+        "/apps/alternatives/figma/",
+        "/fr-fr/apps/alternatives/photoshop/",
+      ]),
+    );
+  });
+
   it("publishes substantial About and Contact Markdown mirrors", () => {
     for (const path of ["/about/", "/contact/"]) {
       const page = pages.find((candidate) => candidate.path === path);
@@ -347,6 +375,18 @@ describe("docs agent web generation", () => {
 
     afterAll(() => {
       fs.rmSync(outputRoot, { recursive: true, force: true });
+    });
+
+    it("publishes visible comparisons and app links in both agent guides", () => {
+      const read = (file: string) =>
+        fs.readFileSync(path.join(clientDir, file), "utf8");
+      expect(read("llms.txt")).toContain(
+        "[Open-source alternatives to Adobe Photoshop](https://www.agent-native.com/apps/alternatives/photoshop/)",
+      );
+      expect(read("llms-full.txt")).toContain(
+        "[PhotoCraft](https://www.agent-native.com/fr-fr/apps/store/photocraft/)",
+      );
+      expect(read("apps/alternatives/photoshop.md")).toContain("layered PSD");
     });
 
     it(
