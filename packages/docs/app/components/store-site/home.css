@@ -1,0 +1,459 @@
+/* Homepage pieces that Tailwind utilities can't express cleanly: the drawn
+   "adapt", the route diagrams, and the app player. Everything sits on the
+   page-grid tracks, so cells stay transparent and the grid's own vertical
+   rules show through; only horizontal rules are drawn here. */
+
+.home-adapt-word {
+  position: relative;
+  display: inline-block;
+  width: 2.53em;
+  white-space: nowrap;
+  vertical-align: baseline;
+  color: transparent;
+}
+.home-adapt-word::selection {
+  color: transparent;
+  background: var(--b-border-default);
+}
+.home-adapt-word svg {
+  position: absolute;
+  top: 0.06em;
+  left: 0;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: var(--b-text-primary);
+  pointer-events: none;
+}
+.home-adapt-word svg:first-of-type {
+  transition: opacity 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (forced-colors: active), print {
+  .home-adapt-word {
+    width: auto;
+    color: inherit;
+  }
+  .home-adapt-word svg {
+    display: none;
+  }
+}
+
+.home-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--b-bg-inset);
+}
+
+.home-film-frame,
+.home-player-stage {
+  position: relative;
+}
+.home-film {
+  display: grid;
+  overflow: hidden;
+}
+.home-film > * {
+  grid-area: 1 / 1;
+}
+.home-film-stage {
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 280ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.home-film-stage[data-ready] {
+  opacity: 1;
+}
+.home-film-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--b-border-subtle);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--b-bg-raised) 80%, transparent);
+  color: var(--b-text-primary);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 150ms ease-out;
+}
+.home-film-toggle:hover,
+.home-film-toggle:focus-visible {
+  opacity: 1;
+}
+.home-film-toggle:focus-visible {
+  outline: 2px solid var(--b-text-primary);
+  outline-offset: 2px;
+}
+
+/* Sections well below the fold skip layout and paint until they near the
+   viewport. Sizes are measured placeholders; `auto` keeps the real size once
+   a section has rendered, so the scrollbar settles after first view. */
+.home-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+.home-defer-player {
+  contain-intrinsic-size: auto 1019px;
+}
+.home-defer-agent {
+  contain-intrinsic-size: auto 919px;
+}
+.home-defer-end {
+  contain-intrinsic-size: auto 570px;
+}
+@media (max-width: 767px) {
+  .home-defer-player {
+    contain-intrinsic-size: auto 526px;
+  }
+  .home-defer-agent {
+    contain-intrinsic-size: auto 374px;
+  }
+  .home-defer-end {
+    contain-intrinsic-size: auto 589px;
+  }
+}
+
+.home-cell {
+  border-top: 1px solid var(--b-border-subtle);
+}
+
+/* Route diagrams: one full-width row per route, label in the first column,
+   the path across the other two. Both rows share their end points. */
+.home-route {
+  --knot: clamp(170px, 15vw, 220px);
+  --lead: 26px;
+  --knot-w: min(100% - 2 * var(--lead), var(--knot) * 1.8);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  margin: 0;
+  border-top: 1px solid var(--b-border-subtle);
+}
+.home-route figcaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--spacing-10);
+  font-size: var(--b-t-heading-5);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--b-text-primary);
+}
+.home-route-mark {
+  width: 24px;
+  height: auto;
+}
+.home-route-path {
+  position: relative;
+  grid-column: span 2;
+  height: var(--knot);
+  margin: var(--spacing-4) var(--spacing-10) var(--spacing-6);
+  color: var(--b-text-secondary);
+}
+.home-route-path:not([data-tangle]) {
+  height: calc(var(--knot) * 0.65);
+}
+.home-route-path ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-route-line {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 1.2px;
+  background: currentColor;
+  transform: translateY(-50%);
+}
+.home-route-path[data-tangle] .home-route-line {
+  background: linear-gradient(
+    90deg,
+    currentColor 0 calc(50% - var(--knot-w) / 2 + 1px),
+    transparent 0 calc(50% + var(--knot-w) / 2 - 1px),
+    currentColor 0
+  );
+}
+.home-route-path::before,
+.home-route-path::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border: 1.6px solid;
+  border-radius: 50%;
+  background: var(--b-bg-page);
+}
+.home-route-path::before {
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+.home-route-path::after {
+  right: 0;
+  transform: translate(50%, -50%);
+  background: currentColor;
+}
+.home-route-knot {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--knot-w);
+  translate: -50% 0;
+}
+.home-route-knot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke-width: 0.7;
+}
+.home-route li {
+  position: absolute;
+  top: 50%;
+  padding: 2px 0.4em;
+  border-radius: 8px;
+  background: var(--b-bg-page);
+  box-shadow: 0 0 0 3px var(--b-bg-page);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--b-text-primary);
+  translate: -50% -50%;
+}
+.home-route-path:not([data-tangle]) li:nth-child(1) {
+  left: 25%;
+}
+.home-route-path:not([data-tangle]) li:nth-child(2) {
+  left: 50%;
+}
+.home-route-path:not([data-tangle]) li:nth-child(3) {
+  left: 75%;
+}
+.home-route-end {
+  position: absolute;
+  top: calc(50% + 14px);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: var(--b-text-secondary);
+}
+.home-route-end:first-of-type {
+  left: -6px;
+}
+.home-route-end:last-of-type {
+  right: -6px;
+}
+
+/* Feature rows: copy in one grid column, the recording across the other two.
+   Mirrored rows put the copy on the right so stacked sections alternate. */
+.home-feature-head {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.home-feature-copy {
+  grid-column: span 2;
+  padding: var(--spacing-16) var(--spacing-10) var(--spacing-12);
+}
+.home-feature-media {
+  border-top: 1px solid var(--b-border-subtle);
+}
+.home-player-stage {
+  display: grid;
+  overflow: hidden;
+  width: 100%;
+}
+.home-player-stage > .home-film {
+  grid-area: 1 / 1;
+  transition:
+    opacity 280ms cubic-bezier(0.23, 1, 0.32, 1),
+    filter 280ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 280ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.home-player-stage > .home-film[data-entering] {
+  opacity: 0;
+  filter: blur(6px);
+  transform: scale(1.015);
+}
+
+/* App picker: a full-width row of tabs on top of the clip, one per app,
+   divided by the page hairline. The playing tab's bottom edge fills with
+   the clip's progress. */
+.home-feature-controls {
+  display: none;
+}
+.home-picks-row {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  border-top: 1px solid var(--b-border-subtle);
+}
+.home-picks {
+  display: grid;
+  grid-column: span 8;
+  grid-template-columns: subgrid;
+}
+.home-pick-more {
+  text-decoration: none;
+}
+.home-pick-more:hover {
+  text-decoration: none;
+}
+.home-pick {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  min-width: 0;
+  padding: var(--spacing-5) var(--spacing-2);
+  border: 0;
+  border-left: 1px solid var(--b-border-subtle);
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--b-text-secondary);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.home-picks .home-pick:first-child {
+  border-left: 0;
+}
+.home-pick img {
+  opacity: 0.5;
+  filter: grayscale(1);
+  transition:
+    opacity 0.15s ease,
+    filter 0.15s ease;
+}
+.home-pick:hover {
+  color: var(--b-text-primary);
+  background: var(--b-bg-raised);
+}
+.home-pick:hover img,
+.home-pick[aria-selected="true"] img {
+  opacity: 1;
+  filter: none;
+}
+.home-pick[aria-selected="true"] {
+  color: var(--b-text-primary);
+  background: var(--b-bg-raised);
+}
+.home-pick:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--b-text-primary);
+  outline-offset: -2px;
+}
+.home-pick-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home-pick-bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  opacity: 0;
+  overflow: hidden;
+}
+.home-pick-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--b-text-primary);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+.home-pick[aria-selected="true"] .home-pick-bar {
+  opacity: 1;
+}
+
+@media (max-width: 1023px) {
+  .home-feature-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-feature-copy {
+    grid-column: auto;
+    padding: var(--spacing-12) var(--spacing-8) var(--spacing-6);
+  }
+  .home-feature-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-2);
+    padding: 0 var(--spacing-8) var(--spacing-6);
+  }
+  /* Tabs are sized in whole fractions of the row so their dividers land on
+     the page grid lines at rest; snapping keeps them there after a swipe. */
+  .home-picks-row {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    container-type: inline-size;
+  }
+  .home-picks-row::-webkit-scrollbar {
+    display: none;
+  }
+  .home-picks {
+    display: flex;
+  }
+  .home-pick {
+    flex: 0 0 calc(100cqw / 6);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 767px) {
+  .home-pick {
+    flex-basis: calc(100cqw / 3);
+  }
+  .home-feature-controls {
+    padding-inline: var(--spacing-6);
+  }
+  .home-route {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-route figcaption {
+    padding: var(--spacing-8) var(--spacing-6) 0;
+  }
+  .home-route-path {
+    grid-column: auto;
+    margin: var(--spacing-4) var(--spacing-8) var(--spacing-10);
+  }
+  .home-feature-copy {
+    padding-inline: var(--spacing-6);
+  }
+  /* Mobile: both rows drop the end labels to the bottom edge so they line up. */
+  .home-route-path .home-route-end {
+    top: calc(100% + 6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-player-stage > .home-film,
+  .home-film-stage,
+  .home-film-toggle,
+  .home-pick,
+  .home-pick img {
+    transition: none;
+  }
+}

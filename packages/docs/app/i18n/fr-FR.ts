@@ -129,8 +129,9 @@ const frFR = {
       "Appuyez sur ⌘S, choisissez un dossier puis confirmez avec Enregistrer. Si vous annulez, répétez ⌘S. Fermez le fichier et vérifiez votre dessin avec File → Open.",
   },
   store: {
-    cliTitle: "Personnalisez {{app}} à votre façon",
-    cliBody: "Trouvez {{mod}} pour {{app}} et découvrez ce qui change.",
+    cliTitle: "Utilisez la CLI ou les compétences de l’agent",
+    cliBody:
+      "Recherchez, installez et mettez à jour des mods dans le terminal ou demandez à votre agent de programmation de le faire.",
     cliSetup: "Configurer la CLI et les compétences de l’agent",
     cliTerminal: "Terminal",
     cliSkills: "Compétences de l’agent",
@@ -434,22 +435,15 @@ const frFR = {
     utilities: "Navigateurs et utilitaires",
     develop: "Développement",
     modsShelf: "Mods gratuits",
-    title: "Des applis qui s’adaptent à vous.",
+    title: "Personnalisez des applis libres avec votre agent IA.",
     tagline:
-      "Partez d’applis libres et gratuites. Installez des mods de la communauté ou dites à votre agent quoi changer.",
+      "Des applis libres et gratuites que vous pouvez faire vôtres. Dites à votre agent IA quoi changer ou installez des mods de la communauté. Fonctionne avec votre abonnement Claude ou ChatGPT.",
     demo: "Installez deux mods dans FigCraft et demandez à Claude un outil pour ne modifier que le texte.",
-    steps:
-      "Toute une boutique d’applis gratuites et personnalisables à l’infini.",
-    start:
-      "Triez vos e-mails, planifiez votre semaine, codez ou esquissez une maquette.",
     browseAll: "Voir toutes les applications",
     mods: "Mods gratuits",
-    create: "Créez votre application.",
     framework:
       "Avec le framework Agent-Native, utilisateurs et agents partagent outils et données pour personnaliser l’application ensemble.",
-    build: "Commencer à créer",
     download: "Télécharger pour macOS",
-    browse: "Explorer les applications",
     apps: "Applications",
     intro: "Découvrez des applications libres et gratuites.",
     search: "Rechercher une application",
@@ -462,24 +456,12 @@ const frFR = {
     all: "Toutes les applications",
     get: "Télécharger Agent-Native",
     source: "Voir le code source",
-    concept: "Aperçu du concept",
     explore: "À découvrir aussi",
     open: "Ouvrir {{app}}",
     desktop: "Aperçu sur ordinateur",
     web: "Application web",
     project: "Projet source",
-    pause: "Suspendre la démo {{app}}",
-    play: "Lire la démo {{app}}",
     view: "Voir l’app",
-    promptTitle: "Décrivez un changement et voyez le résultat.",
-    promptBody:
-      "Dites à votre agent ce que vous voulez avec vos propres mots et regardez-le modifier l’application.",
-    selectionTitle: "Un agent pour toutes vos applis.",
-    selectionBody:
-      "Mentionnez @Claude dans FigCraft pour modifier l’affiche et l’ajouter à votre présentation sans exporter de fichier.",
-    installTitle: "Choisissez vos mods et installez-les ensemble.",
-    installBody:
-      "Ajoutez à T3 Code une barre latérale simplifiée et une boîte de réception pour les discussions en attente en une seule fois.",
     sidebarMod: "Épinglez vos discussions et repérez les réponses.",
     pickerMod: "Indiquez à votre agent quel élément modifier sur la page.",
     cornersMod: "Réduisez l’arrondi des boutons et des champs.",
@@ -1166,11 +1148,12 @@ const frFR = {
       body: "L’agent et l’UI partagent les mêmes capacités. Apportez votre propre LLM et déployez où vous voulez.",
     },
     footer: {
-      tagline: "Des applis qui s’adaptent à vous.",
+      tagline: "Vos applis devraient s’adapter à vous.",
       framework: "Framework",
-      ecosystem: "Écosystème",
+      resources: "Ressources",
       community: "Communauté",
-      legal: "Mentions légales",
+      company: "Entreprise",
+      overview: "Présentation",
       docs: "Documentation",
       download: "Télécharger",
       apps: "Apps",
@@ -3487,6 +3470,59 @@ const frFR = {
     formsIntegrations: "Utilisation multi-apps",
     docsComponents: "Docs Components",
     formsDevelopers: "Guide développeur",
+  },
+  desktopHome: {
+    title: "Vos applis devraient s’{{word}} à vous.",
+    word: "adapter",
+    intro:
+      "Installez des applis gratuites et open source, puis modifiez-les avec votre propre agent IA ou avec des mods de la communauté.",
+    explore: "Explorer les applis",
+    heroVideo:
+      "Agent-Native Desktop avec la boutique ouverte à côté d’un chat avec l’agent",
+    frictionTitle: "Personnalisez votre appli. Gardez-la à jour.",
+    frictionBody:
+      "Les agents IA savent modifier le code, mais l’installation, les builds et les mises à jour restent à votre charge.",
+    onYourOwn: "Seul",
+    withAgentNative: "Avec Agent-Native",
+    routeStart: "Appli open source",
+    routeEnd: "Votre appli sur mesure",
+    clone: "Cloner",
+    setUp: "Configurer",
+    edit: "Modifier",
+    build: "Compiler",
+    debug: "Déboguer",
+    rebuild: "Recompiler",
+    update: "Mettre à jour",
+    pick: "Choisir",
+    prompt: "Demander",
+    use: "Utiliser",
+    appsTitle:
+      "Toute une boutique d’applis gratuites et personnalisables à l’infini.",
+    appsBody:
+      "Triez vos e-mails, planifiez votre semaine, codez ou esquissez une maquette.",
+    subscriptionTitle: "Utilisez votre abonnement actuel",
+    subscriptionBody:
+      "Utilisez votre abonnement ChatGPT avec Codex ou Claude avec Claude Code. Agent-Native fonctionne aussi avec Antigravity, Muse Code, Cursor, OpenCode et bien d’autres.",
+    changeTitle: "Demandez une modification à votre agent",
+    changeBody:
+      "Décrivez ce que vous voulez avec vos mots. Votre agent effectue la modification directement dans l’appli.",
+    changeVideo: "Un agent modifie {{app}} à partir d’une demande dans le chat",
+    modsTitle: "Installez des mods de la communauté",
+    modsBody:
+      "Un mod est une modification créée et partagée par quelqu’un. Installez-en un en un clic, ou partagez le vôtre.",
+    browseMods: "Voir tous les mods",
+    modVideo: "Un mod de la communauté s’installe dans {{app}}",
+    agentTitle: "Un seul agent pour toutes vos applis",
+    agentBody:
+      "Votre agent lit dans une appli et agit dans une autre. Sans copier-coller.",
+    agentVideo: "Un agent lit dans une appli et agit dans une autre",
+    pauseFilm: "Mettre l'animation en pause",
+    playFilm: "Lire l'animation",
+    endTitle: "Faites de chaque appli la vôtre",
+    endBody:
+      "Parce que personne n’utilise une appli exactement de la même façon.",
+    source: "Agent-Native Desktop est {{link}}.",
+    sourceLink: "gratuit et open source",
   },
 } satisfies PluralLocaleMessages;
 

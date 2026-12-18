@@ -10,7 +10,12 @@ import enUS from "./i18n/en-US";
 export const SITE_URL = "https://www.agent-native.com";
 const DOCS_SOCIAL_IMAGE_ACCENT = "Agent-Native Docs";
 
-export const DEFAULT_SOCIAL_IMAGE = agentNativeSocialImageUrl(enUS.store.title);
+export const HERO_LINE = enUS.desktopHome.title.replace(
+  "{{word}}",
+  enUS.desktopHome.word,
+);
+
+export const DEFAULT_SOCIAL_IMAGE = agentNativeSocialImageUrl(HERO_LINE);
 
 export function agentNativeSocialImageUrl(
   title: string,

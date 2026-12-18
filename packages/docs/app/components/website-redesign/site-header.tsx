@@ -1,5 +1,6 @@
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import {
+  IconBrandAppleFilled,
   IconBrandGithub,
   IconMenu2,
   IconLayoutSidebarRight,
@@ -22,7 +23,6 @@ import {
   sitePathForLocale,
 } from "../docs-locale";
 import MobileDocsNav from "../MobileDocsNav";
-import { MacDownload } from "../store-site/store-parts";
 import {
   useStorePath,
   useKeepStorePreview,
@@ -39,8 +39,6 @@ import { LogoContextMenu } from "./logo-context-menu";
 const SearchModal = lazy(() =>
   import("../SearchModal").then((m) => ({ default: m.SearchModal })),
 );
-
-const DISCORD_URL = "https://discord.gg/qm82StQ2NC";
 
 const GITHUB_REPO_URL = "https://github.com/BuilderIO/agent-native";
 
@@ -154,14 +152,19 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
     analyticsEvent: "nav_download_click",
   };
   const downloadButton = (
-    <MacDownload
-      compact
-      to={download.href}
+    <Button
+      variant="cta"
+      icon={null}
+      href={download.href}
+      className="self-start font-[family-name:var(--b-font-sans)]! font-medium! tracking-[-0.01em]!"
       onClick={() => {
         sendAhrefsEvent(download.analyticsEvent);
         setMobileOpen(false);
       }}
-    />
+    >
+      <IconBrandAppleFilled size={16} aria-hidden="true" />
+      {t("store.download")}
+    </Button>
   );
   const docs = {
     label: t("header.docs"),
@@ -188,13 +191,6 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
           docs,
         ]
       : [docs, apps, ...(appsCutover ? [download] : [])]),
-    {
-      label: "Discord",
-      href: DISCORD_URL,
-      external: true,
-      showArrow: true,
-      analyticsEvent: "nav_discord_click",
-    },
   ];
   const slug = docsSlugFromPathname(location.pathname);
   const showFrameworkMenu =
