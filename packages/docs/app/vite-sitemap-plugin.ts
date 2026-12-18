@@ -3,7 +3,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import type { Plugin } from "vite";
+import { loadEnv, type Plugin } from "vite";
 
 import {
   buildSitemapXml as buildAgentWebSitemapXml,
@@ -322,6 +322,11 @@ export function buildSiteContentPages(content: SiteContent): AgentWebPage[] {
 type DocsSitePage = AgentWebPage & { docSlug?: string; draft?: boolean };
 
 function buildDocsSitePages(rootDir: string): DocsSitePage[] {
+  const { VITE_STORE_SITE } = loadEnv(
+    process.env.NODE_ENV ?? "production",
+    rootDir,
+    "VITE_STORE_SITE",
+  );
   const gitLastmod = createLastmodLookup(rootDir);
   const docsDir = path.resolve(rootDir, "../core/docs/content");
   const legalPolicyPath = (filename: string) =>
@@ -628,7 +633,7 @@ ${enUS.store.title} ${enUS.store.tagline}
     ...buildSiteContentPages(loadSiteContentFromDisk(rootDir)),
     ...docsPages,
     ...localizedDocsPages,
-    ...buildStorePages(process.env.VITE_STORE_SITE),
+    ...buildStorePages(VITE_STORE_SITE),
     ...templatePages,
     ...communityPages,
   ]);
