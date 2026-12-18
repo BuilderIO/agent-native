@@ -88,7 +88,7 @@ interface NativeModelContext {
 interface NativeContextDocument extends Document {
   readonly defaultView:
     | (Document["defaultView"] & {
-        ModelContext?: { prototype: NativeModelContext };
+        ModelContext?: { prototype?: NativeModelContext };
       })
     | null;
   modelContext?: NativeModelContext;

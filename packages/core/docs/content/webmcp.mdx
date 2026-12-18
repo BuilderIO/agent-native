@@ -115,7 +115,8 @@ if (!tool) throw new Error("create-deck is unavailable in this tab");
 const input = { title: "Customer onboarding", slides: [] };
 const ctx = document.modelContext;
 const legacyChrome =
-  ctx.executeTool === document.defaultView?.ModelContext?.prototype?.executeTool &&
+  ctx.executeTool ===
+    document.defaultView?.ModelContext?.prototype?.executeTool &&
   ctx.executeTool.length === 2 &&
   typeof ctx.codexExecuteTool !== "function" &&
   typeof ctx.codexGetTools !== "function";
