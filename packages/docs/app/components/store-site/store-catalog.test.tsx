@@ -7,6 +7,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { loader, meta } from "../../routes/apps.store.$slug";
 import { AppDetail, StoreApps } from "./store-apps";
 import { STORE_META, storeAppsMeta, storeHubMeta } from "./store-meta";
+import { modName } from "./store-mods-copy";
 import { mods } from "./store-mods-data";
 import { storeSharePath } from "./store-pages";
 
@@ -156,7 +157,7 @@ it("links to the Mods catalog and renders every mod on the hub", () => {
     screen.getByRole("tab", { name: "guides.mods" }).getAttribute("href"),
   ).toBe("/apps/mods/");
   browse.unmount();
-  const { container } = render(
+  render(
     <MemoryRouter initialEntries={["/apps/mods/"]}>
       <StoreApps />
     </MemoryRouter>,
@@ -167,10 +168,12 @@ it("links to the Mods catalog and renders every mod on the hub", () => {
   expect(
     screen.getByRole("link", { name: "store.openInApp" }).getAttribute("href"),
   ).toBe("agentnative-app://store/?tab=mods");
+  // Compare the DOM attributes directly. The selector engine missed links containing &.
+  const links = screen.getAllByRole("link");
   for (const mod of mods) {
-    expect(
-      container.querySelector('a[href="/apps/?tab=mods&mod=' + mod.id + '"]'),
-    ).toBeTruthy();
+    const href = "/apps/?tab=mods&mod=" + mod.id;
+    const link = links.find((item) => item.getAttribute("href") === href);
+    expect(link?.textContent, href).toContain(modName(mod.id));
   }
 });
 

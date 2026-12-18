@@ -23,19 +23,19 @@ function redirectStoreShare(request: Request) {
   if (!STORE_SITE_ENABLED) return;
   const target = storeSharePath(new URL(request.url));
   if (target)
-    throw withSsrHtmlContentType(redirect(target, 301), { varyByQuery: true });
+    return withSsrHtmlContentType(redirect(target, 301), { varyByQuery: true });
 }
 
 export function loader({ request }: LoaderFunctionArgs) {
-  redirectStoreShare(request);
-  return storeRequestEnabled(request) ? null : loadTemplates();
+  if (!storeRequestEnabled(request)) return loadTemplates();
+  return redirectStoreShare(request) ?? null;
 }
 export function clientLoader({
   request,
   serverLoader,
 }: ClientLoaderFunctionArgs) {
-  redirectStoreShare(request);
-  return storeRequestEnabled(request) ? null : serverLoader<typeof loader>();
+  if (!storeRequestEnabled(request)) return serverLoader<typeof loader>();
+  return redirectStoreShare(request) ?? null;
 }
 
 export const meta: import("react-router").MetaFunction = ({ location }) =>
