@@ -1,0 +1,383 @@
+import {
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { basename, join, resolve } from "node:path";
+
+import {
+  check,
+  command,
+  git,
+  hash,
+  json,
+  oid,
+  read,
+  repoName,
+  save,
+  slug,
+} from "./runtime.ts";
+
+export interface Manifest {
+  schemaVersion: number;
+  kind: "source";
+  id: string;
+  app: string;
+  title: string;
+  description: string;
+  summary: string;
+  author: string;
+  defaultOn: false;
+  version: number;
+  base: string;
+  target?: { repo: string; subdir: string };
+  metadata: { intent: string; checks?: { file: string; includes: string }[] };
+}
+export interface Mod {
+  proof?: import("./catalog.ts").Proof | undefined;
+  manifest: Manifest;
+  patch: string;
+  source: string;
+  repo: string;
+  alias?: string;
+  identity?: string;
+}
+export function safePath(path: string) {
+  check(
+    typeof path === "string" &&
+      path.length > 0 &&
+      !/[\s\\:\x00-\x1f~*?\[\]]/.test(path) &&
+      !path.startsWith("-") &&
+      path
+        .split("/")
+        .every(
+          (p) =>
+            p &&
+            !p.endsWith(".") &&
+            !/^\.(?:git(?:hub|modules|attributes)?|agent-native|env(?:\..*)?)$/i.test(
+              p,
+            ),
+        ),
+    "Unsafe path: " + path,
+  );
+  return path;
+}
+export function paths(patch: string) {
+  check(
+    typeof patch === "string" &&
+      patch.endsWith("\n") &&
+      !patch.includes("\0") &&
+      Buffer.byteLength(patch) <= 2097152,
+    "Expected a nonempty text patch of at most 2 MiB",
+  );
+  const files: string[] = [];
+  const lines = patch.slice(0, -1).split("\n");
+  let i = 0;
+  while (i < lines.length) {
+    const head = /^diff --git a\/(\S+) b\/\1$/.exec(lines[i++] ?? "");
+    check(head?.[1], "Expected an ordinary Git diff");
+    const path = safePath(head[1]);
+    files.push(path);
+    const added = lines[i] === "new file mode 100644";
+    if (added) i++;
+    if (/^index [0-9a-f]+\.\.[0-9a-f]+(?: 100644)?$/.test(lines[i] ?? "")) i++;
+    check(
+      lines[i++] === "--- " + (added ? "/dev/null" : "a/" + path) &&
+        lines[i++] === "+++ b/" + path,
+      "Only regular text additions and edits are allowed",
+    );
+    let edits = 0;
+    while (lines[i]?.startsWith("@@ ")) {
+      const hunk = /^@@ -\d+(?:,(\d+))? \+\d+(?:,(\d+))? @@/.exec(
+        lines[i++] ?? "",
+      );
+      check(hunk, "Malformed hunk");
+      let before = Number(hunk[1] ?? 1),
+        after = Number(hunk[2] ?? 1);
+      while (before || after) {
+        const line = lines[i++];
+        check(
+          line !== undefined && (!line || /^[ +-]/.test(line)),
+          "Truncated hunk",
+        );
+        if (line[0] !== "+") before--;
+        if (line[0] !== "-") after--;
+        check(before >= 0 && after >= 0, "Hunk length mismatch");
+        if (line[0] === "+" || line[0] === "-") edits++;
+        if (lines[i] === "\\ No newline at end of file") i++;
+      }
+    }
+    check(edits, "Missing file edits");
+  }
+  check(
+    files.length &&
+      new Set(files.map((f) => f.toLowerCase())).size === files.length,
+    "Invalid or duplicate patch paths",
+  );
+  return files;
+}
+export function validate(input: unknown, patch: string, legacy = false) {
+  check(
+    input &&
+      typeof input === "object" &&
+      "kind" in input &&
+      input.kind === "source" &&
+      "defaultOn" in input &&
+      input.defaultOn === false &&
+      "metadata" in input &&
+      input.metadata,
+    "Invalid source package",
+  );
+  const m = input as Manifest;
+  check(
+    ((legacy && m.schemaVersion === 1) || m.schemaVersion === 2) &&
+      slug(m.app) &&
+      slug(m.id) &&
+      oid(m.base) &&
+      Number.isSafeInteger(m.version) &&
+      m.version > 0,
+    "Invalid source manifest or base",
+  );
+  for (const t of [
+    m.title,
+    m.author,
+    m.description,
+    m.summary,
+    m.metadata.intent,
+  ])
+    check(typeof t === "string" && t.trim(), "Missing manifest text or intent");
+  const files = paths(patch);
+  if (m.schemaVersion === 2) {
+    check(
+      m.target && repoName(m.target.repo) && Array.isArray(m.metadata.checks),
+      "Supply target.repo, target.subdir and metadata.checks",
+    );
+    if (m.target.subdir !== ".") {
+      const root = safePath(m.target.subdir) + "/";
+      check(
+        files.every((f) => f.startsWith(root)),
+        "Patch outside target subdirectory",
+      );
+    }
+  }
+  for (const c of m.metadata.checks ?? [])
+    check(
+      typeof c.includes === "string" && c.includes && safePath(c.file),
+      "Invalid declarative check",
+    );
+  return files;
+}
+const filenames = ["mod.json", "README.md", "changes.patch"];
+export function localMod(folder: string) {
+  const dir = resolve(folder);
+  check(
+    existsSync(dir) &&
+      lstatSync(dir).isDirectory() &&
+      filenames.every((name) => existsSync(join(dir, name))) &&
+      readdirSync(dir).every((name) => filenames.includes(name)),
+    "Expected only mod.json, README.md and changes.patch",
+  );
+  const manifest: Manifest = json(join(dir, "mod.json")),
+    patch = read(join(dir, "changes.patch"));
+  const text = read(join(dir, "README.md"), 131072);
+  check(
+    text.trim() && read(join(dir, "mod.json"), 65536),
+    "Missing README or manifest",
+  );
+  validate(manifest, patch);
+  check(manifest.target, "Missing target");
+  const digest = hash(JSON.stringify(filenames.map((f) => read(join(dir, f)))));
+  return {
+    manifest,
+    patch,
+    source: "local:" + digest,
+    repo: manifest.target.repo,
+    digest,
+  };
+}
+export function remoteRef(input: string) {
+  const [coordinate = "", ref, ...rest] = input.split("@"),
+    [owner, name, ...parts] = coordinate.split("/");
+  const repo = owner + "/" + name;
+  check(
+    name &&
+      repoName(repo) &&
+      !rest.length &&
+      (ref === undefined ||
+        (/^[\w][\w./-]*$/.test(ref) && !ref.includes(".."))),
+    "Expected owner/repo[/path][@ref]",
+  );
+  return {
+    repo,
+    url: "https://github.com/" + repo + ".git",
+    path: parts.length ? safePath(parts.join("/")) : "",
+    ref,
+  };
+}
+export function fetchRepo(dir: string, url: string, ref = "HEAD") {
+  git(dir, ["init", "-q"]);
+  git(dir, ["remote", "add", "origin", url]);
+  git(dir, ["fetch", "--no-tags", "--depth=1", "origin", ref]);
+  const commit = git(dir, ["rev-parse", "FETCH_HEAD^{commit}"]);
+  git(dir, ["checkout", "-q", "--detach", commit]);
+  return commit;
+}
+function temporary<T>(fn: (dir: string) => T) {
+  const dir = mkdtempSync(join(tmpdir(), "an-mod-"));
+  try {
+    return fn(dir);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+function child(root: string, path: string) {
+  let dir = root;
+  for (const part of path.split("/")) {
+    dir = join(dir, part);
+    if (existsSync(dir))
+      check(lstatSync(dir).isDirectory(), "Expected a real directory");
+  }
+  return dir;
+}
+export function remoteMod(input: string) {
+  const { repo, url, ref, path } = remoteRef(input);
+  return temporary((dir) => {
+    const commit = fetchRepo(dir, url, ref);
+    if (!path) {
+      const folder = join(dir, ".git", "package");
+      mkdirSync(folder);
+      for (const f of filenames)
+        writeFileSync(join(folder, f), read(join(dir, f)));
+      return { ...localMod(folder), source: repo + "@" + commit };
+    }
+    return {
+      ...localMod(child(dir, path)),
+      source: repo + "/" + path + "@" + commit,
+    };
+  });
+}
+export function origin(root: string) {
+  const remote = git(root, ["remote"]).split("\n").includes("origin")
+    ? git(root, ["config", "--get", "remote.origin.url"])
+    : "";
+  return /^(?:git@github\.com:|https:\/\/github\.com\/|ssh:\/\/git@github\.com\/)([^/]+\/[^/]+?)(?:\.git)?\/?$/i.exec(
+    remote,
+  )?.[1];
+}
+export function diff(root: string, base: string) {
+  check(/^[\w][\w./~-]*$/.test(base), "Invalid base");
+  return command(root, "git", [
+    "diff",
+    "--no-ext-diff",
+    "--no-textconv",
+    "--no-renames",
+    "--full-index",
+    base,
+    "--",
+    ".",
+    ":(exclude).agent-native",
+  ]);
+}
+export function init(root: string, id: string, base: string) {
+  check(slug(id), "Supply a lowercase mod ID");
+  const repo = origin(root) ?? "local/" + basename(root);
+  check(repoName(repo), "Use a GitHub origin or a simple directory name");
+  const dir = child(root, ".agent-native/mods/" + id);
+  check(!existsSync(dir), "Package already exists");
+  const patch = diff(root, base);
+  const manifest = {
+    schemaVersion: 2,
+    kind: "source",
+    defaultOn: false,
+    app: basename(repo)
+      .toLowerCase()
+      .replace(/[^a-z0-9-]/g, "-"),
+    id,
+    version: 1,
+    title: id,
+    summary: "",
+    description: "",
+    author: "",
+    base: git(root, ["rev-parse", "--verify", base + "^{commit}"]),
+    target: { repo, subdir: "." },
+    metadata: { intent: "", checks: [] },
+  };
+  mkdirSync(dir, { recursive: true });
+  save(join(dir, "mod.json"), manifest);
+  writeFileSync(join(dir, "README.md"), "# " + id + "\n");
+  writeFileSync(join(dir, "changes.patch"), patch);
+  return {
+    dir,
+    next: "Describe the change in mod.json and README.md, review changes.patch, then validate.",
+  };
+}
+export function publish(dir: string, to: string, dry: boolean) {
+  const { repo, path, url, ref } = remoteRef(to);
+  check(path && !ref, "Supply a stable owner/repo/path destination");
+  const mod = localMod(dir);
+  const contents = filenames.map((file) => read(join(dir, file)));
+  check(hash(JSON.stringify(contents)) === mod.digest, "Source changed", 3);
+  check(
+    !/(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|sk-)[\w-]{20,}|\/(Users|home)\/[^/]+\/|[A-Za-z]:\\Users\\)/i.test(
+      contents.join("\n"),
+    ),
+    "Remove private paths or credentials before publishing",
+  );
+  const details = {
+    to,
+    files: filenames,
+    digest: mod.digest,
+    visibility: "inherits destination",
+    privacy: "checked common credentials and home paths",
+  };
+  if (dry) return { ...details, state: "planned" };
+  return temporary((root) => {
+    fetchRepo(root, url);
+    const dest = child(root, path);
+    mkdirSync(dest, { recursive: true });
+    if (readdirSync(dest).length) {
+      const prev = localMod(dest);
+      check(
+        prev.manifest.id === mod.manifest.id &&
+          prev.manifest.app === mod.manifest.app &&
+          prev.manifest.version < mod.manifest.version,
+        "Use the same identity and increase version",
+      );
+    }
+    filenames.forEach((file, i) => {
+      const text = contents[i];
+      check(text, "Missing file content");
+      writeFileSync(join(dest, file), text);
+    });
+    git(root, ["add", "--", path]);
+    git(root, [
+      "commit",
+      "-q",
+      "-m",
+      "Publish " + mod.manifest.id + " v" + mod.manifest.version,
+    ]);
+    const commit = git(root, ["rev-parse", "HEAD"]),
+      branch =
+        "refs/heads/mods/" + mod.manifest.id + "-" + mod.digest.slice(0, 12);
+    check(
+      filenames.every(
+        (file, i) =>
+          command(root, "git", ["show", commit + ":" + path + "/" + file]) ===
+          contents[i],
+      ),
+      "Committed bytes changed",
+    );
+    git(root, ["push", "origin", commit + ":" + branch]);
+    check(
+      git(root, ["ls-remote", "origin", branch]).startsWith(commit + "\t"),
+      "Published ref did not match",
+      1,
+    );
+    return { ...details, ref: repo + "/" + path + "@" + commit, branch };
+  });
+}
