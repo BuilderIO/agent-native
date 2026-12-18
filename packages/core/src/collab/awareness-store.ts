@@ -238,6 +238,7 @@ export async function writeAwarenessRow(
     // changed, and the tab's counter is shared across actors. Recording that
     // clear's sequence fences off the owner's writes still in flight, which
     // the resume-after-clear arm below would otherwise accept.
+    // raw-sql-ok: interpolates only numeric module constants and fixed SQL fragments; values are bound.
     const { rows } = await client.execute({
       sql: `INSERT INTO _collab_awareness
               (doc_id, client_id, state, last_seen, client_sequence, cleared,
