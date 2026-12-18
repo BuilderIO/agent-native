@@ -405,6 +405,7 @@ const arSA = {
     popularMods: "تعديلات شائعة",
     searchMods: "البحث عن تعديلات",
     viewMod: "عرض التعديل",
+    overview: "نظرة عامة",
     sort: "ترتيب حسب",
     category: "الفئة",
     stars: "نجوم GitHub",

@@ -415,6 +415,7 @@ const jaJP = {
     popularMods: "人気のMod",
     searchMods: "Modを検索",
     viewMod: "Modを見る",
+    overview: "概要",
     sort: "並べ替え",
     category: "カテゴリ",
     stars: "GitHubスター数",

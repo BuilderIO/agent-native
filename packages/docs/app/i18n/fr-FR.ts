@@ -431,6 +431,7 @@ const frFR = {
     popularMods: "Mods populaires",
     searchMods: "Rechercher des mods",
     viewMod: "Voir le mod",
+    overview: "Aperçu",
     sort: "Trier par",
     category: "Catégorie",
     stars: "Étoiles GitHub",

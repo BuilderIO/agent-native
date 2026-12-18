@@ -399,6 +399,7 @@ const hiIN = {
     popularMods: "लोकप्रिय मॉड",
     searchMods: "मॉड खोजें",
     viewMod: "मॉड देखें",
+    overview: "अवलोकन",
     sort: "क्रम बदलें",
     category: "श्रेणी",
     stars: "GitHub स्टार",

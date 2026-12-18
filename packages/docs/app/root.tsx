@@ -354,7 +354,7 @@ function DocsChrome({ children }: { children: React.ReactNode }) {
     // from a token system the brand palette knows nothing about. Painting --bg
     // here is what actually decides the page color, on every route.
     <div
-      className="min-h-screen w-full min-w-0 overflow-x-clip bg-[var(--bg)]"
+      className="min-h-screen w-full min-w-0 shrink-0 overflow-x-clip bg-[var(--bg)]"
       onClick={handleClick}
     >
       <ScrollManager />
