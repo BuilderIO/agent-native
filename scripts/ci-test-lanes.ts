@@ -497,7 +497,17 @@ function listCoreSrcTests(coreDir: string): string[] {
 }
 
 function readCoreFastTestFiles(since?: string): string[] {
-  const args = ["--filter", CORE, "exec", "vitest", "list", "--dir", "src"];
+  // pnpm writes workspace engine warnings to stdout before Vitest's JSON on Node 22.
+  const args = [
+    "--silent",
+    "--filter",
+    CORE,
+    "exec",
+    "vitest",
+    "list",
+    "--dir",
+    "src",
+  ];
   if (since) args.push("--changed", since);
   args.push("--filesOnly", "--json", "--passWithNoTests");
   for (const exclude of FAST_TEST_EXCLUDES) {
