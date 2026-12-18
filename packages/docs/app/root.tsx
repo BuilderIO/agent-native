@@ -126,22 +126,6 @@ const JSON_LD = JSON.stringify({
       description:
         "Open source framework for building agentic applications where AI agents and UI share the same database and state.",
     },
-    {
-      "@type": "SoftwareApplication",
-      name: "Agent-Native",
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "Cross-platform",
-      description:
-        "Open source framework for building agentic applications where AI agents and UI share the same database and state.",
-      url: SITE_URL,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      license: "https://opensource.org/licenses/MIT",
-      sourceOrganization: {
-        "@type": "Organization",
-        name: "Builder.io",
-        url: "https://builder.io",
-      },
-    },
   ],
 });
 

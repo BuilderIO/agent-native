@@ -344,6 +344,16 @@ describe("docs agent web generation", () => {
     AGENT_WEB_GENERATION_TIMEOUT_MS,
   );
 
+  it("lists comparison pages in the discovery feed", () => {
+    expect(pages.map((page) => page.path)).toEqual(
+      expect.arrayContaining([
+        "/apps/alternatives/",
+        "/apps/alternatives/figma/",
+        "/fr-fr/apps/alternatives/photoshop/",
+      ]),
+    );
+  });
+
   it("publishes substantial About and Contact Markdown mirrors", () => {
     for (const path of ["/about/", "/contact/"]) {
       const page = pages.find((candidate) => candidate.path === path);
@@ -365,6 +375,18 @@ describe("docs agent web generation", () => {
 
     afterAll(() => {
       fs.rmSync(outputRoot, { recursive: true, force: true });
+    });
+
+    it("publishes visible comparisons and app links in both agent guides", () => {
+      const read = (file: string) =>
+        fs.readFileSync(path.join(clientDir, file), "utf8");
+      expect(read("llms.txt")).toContain(
+        "[Open-source alternatives to Adobe Photoshop](https://www.agent-native.com/apps/alternatives/photoshop/)",
+      );
+      expect(read("llms-full.txt")).toContain(
+        "[PhotoCraft](https://www.agent-native.com/fr-fr/apps/store/photocraft/)",
+      );
+      expect(read("apps/alternatives/photoshop.md")).toContain("layered PSD");
     });
 
     it(
