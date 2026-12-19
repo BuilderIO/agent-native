@@ -11720,6 +11720,7 @@ describe("run manager soft timeout", () => {
     });
 
     it("keeps named run error messages out of agent_run_terminal", async () => {
+      vi.mocked(recordAgentRun).mockClear();
       startRun(
         "run-tracking-error",
         "thread-tracking-error",
@@ -11746,6 +11747,9 @@ describe("run manager soft timeout", () => {
           error_cause: "unknown",
         }),
         expect.anything(),
+      );
+      expect(recordAgentRun).toHaveBeenCalledWith(
+        expect.objectContaining({ status: "errored", errorCode: "unknown" }),
       );
       expect(setRunError).toHaveBeenCalledWith(
         "run-tracking-error",
