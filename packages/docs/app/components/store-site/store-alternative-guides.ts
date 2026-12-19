@@ -139,33 +139,32 @@ const guides: Partial<Record<string, Reading>> = {
     ],
   },
   capcut: {
-    lead: "FilmCraft can zoom in on each click in a screen tutorial and export captions separately. Its Zoom clicks mod takes a list of click times and positions, so it works best if your recorder saves those alongside the video. If you deliver H.264 MP4 files, check the export before you switch.",
+    lead: "FilmCraft is a good fit if you edit on a computer and want to cut the footage, mix the sound and time the captions yourself. If you usually trim a clip on your phone, add automatic captions and post it, CapCut is the easier choice.",
     options: {
       filmcraft: {
-        fit: "Zoom in on each step of a screen recording.",
+        fit: "Edit a screen recording on your desktop.",
         detail:
-          "Select an unlocked four-second clip without Scale or Position keyframes. With the Zoom clicks mod installed, open Timeline → Zoom clicks. The screenshot shows three clicks. For a two-click test, paste the rows below, set 150% and choose Add keyframes. The first zoom lands a quarter of the way across the frame at one second. The second lands on the right at three seconds. For your own clicks, count seconds from the start of the trimmed clip and measure each coordinate from 0 to 1, starting at the top left.",
+          "In a software tutorial, the button you click can be tiny on a phone. FilmCraft’s Zoom clicks mod lets you draw attention to it without cutting away from the recording. If your recorder saved where and when you clicked, you can use that list to create zooms and adjust them on the timeline. A video alone won’t tell the mod where you clicked.",
         illustration: {
           mod: "filmcraft-zoom-clicks",
-          alt: "FilmCraft’s Zoom clicks dialog with three sample positions and the zoom set to 150%.",
+          alt: "FilmCraft’s Zoom clicks panel shows the path between clicks in a screen recording.",
         },
-        example: "seconds,x,y\n1,0.25,0.5\n3,0.75,0.5",
       },
     },
     notes: [
       {
-        title: "What happened on export", // i18n-ignore: English editorial edition only.
+        title: "Automatic captions or a separate subtitle file?", // i18n-ignore: English editorial edition only.
         detail:
-          "In FilmCraft 0.21.1, two clicks produced 16 editable keyframes. We verified all 96 frames of the Motion JPEG MOV. Reopening the project and exporting again produced an identical file. The H.264 MP4 encoder failed to start in our test. If your client requires MP4, try a short export on your machine before editing the full video.",
-        label: "FilmCraft source and issues", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/storytold/filmcraft",
-      },
-      {
-        title: "Do you need automatic captions?", // i18n-ignore: English editorial edition only.
-        detail:
-          "CapCut can generate captions from speech. In FilmCraft we verified two ways to deliver existing captions. Burn them into the picture so they’re always visible, or export an SRT file for a player that lets viewers switch them off. We didn’t test speech recognition.",
+          "CapCut can turn speech into a first draft of your subtitles. If you already have the words timed, FilmCraft gives you a choice. Make the captions part of the picture for a muted social feed, or save them separately so viewers can turn them off.",
         label: "How CapCut generates captions", // i18n-ignore: English editorial edition only.
         url: "https://www.capcut.com/help/how-to-recognise-subtitles",
+      },
+      {
+        title: "What to check before an MP4 delivery", // i18n-ignore: English editorial edition only.
+        detail:
+          "If a client needs an MP4, try exporting a short clip before moving the project. FilmCraft’s web editor produced a playable MOV in our test, but the MP4 export failed. If you need to send a draft today, check that the recipient can open a MOV first.",
+        label: "FilmCraft project and issue tracker", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/filmcraft",
       },
     ],
   },
