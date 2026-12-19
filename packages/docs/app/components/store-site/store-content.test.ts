@@ -198,14 +198,14 @@ it("ships every advertised screenshot and unique mod destination", () => {
 });
 
 it("keeps download selections routable and rejects retired offers", () => {
-  for (const mod of mods) {
+  for (const mod of mods.filter((entry) => entry.app === "mailspring")) {
+    expect(storeDestination({ type: "mod", id: mod.id })).toBeUndefined();
+  }
+  for (const mod of mods.filter((entry) => entry.app !== "mailspring")) {
     const target = storeDestination({ type: "mod", id: mod.id });
-    if (mod.app === "mailspring") {
-      expect(target).toBeUndefined();
-      continue;
-    }
-    expect(target?.mod?.id).toBe(mod.id);
-    expect(readStoreDestination(target!.hash)?.desktop).toBe(target!.desktop);
+    if (!target) throw new Error(`Missing download destination for ${mod.id}`);
+    expect(target.mod?.id).toBe(mod.id);
+    expect(readStoreDestination(target.hash)?.desktop).toBe(target.desktop);
   }
   for (const id of [
     "codeedit-focused-defaults",
