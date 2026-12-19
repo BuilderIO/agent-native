@@ -51,6 +51,20 @@
   - @agent-native/toolkit@0.18.0
   - @agent-native/recap-cli@0.5.21
 
+## 0.245.2
+
+### Patch Changes
+
+- 188c14a: LaunchDarkly contexts can carry a `deployHost` attribute so flags can target one deploy.
+- Release all public npm packages with a patch version bump.
+- 6501dae: Agent chat no longer waits on reconnecting an MCP server that failed earlier. The refresh before a turn retries it in the background, after 30 seconds for a transient failure or 5 minutes for a refused credential, so a server that answers 401 every time no longer adds its round trip to every message.
+- 959b279: Chat requests start connecting the caller's MCP servers before request preparation, and idle MCP connections are kept for an hour instead of 15 minutes, so the first chat after a quiet spell starts sooner.
+- d165909: Explain when a workspace requires a verified email address during sign-up instead of telling people to request an invitation.
+- Updated dependencies
+  - @agent-native/actions@0.1.17
+  - @agent-native/agentkit@0.245.2
+  - @agent-native/recap-cli@0.5.128
+
 ## 0.245.1
 
 ### Patch Changes
@@ -4674,38 +4688,5 @@
   - @agent-native/agentkit@0.2.0
   - @agent-native/toolkit@0.20.0
   - @agent-native/recap-cli@0.5.30
-
-## 0.178.1
-
-### Patch Changes
-
-- 35eb1e6: Preserve the Design "Make this a real app" waitlist use case for Forms routing.
-- 1f6d412: Propagate request continuations to actions so background cache writes can finish reliably.
-- 2a2f929: Make the Builder.io free credits card header in first-run setup start the
-  activation flow. The header arrow looked like the card's affordance but was
-  decorative, so clicking it did nothing while the neighboring "Use my own keys"
-  card was clickable end to end.
-- 2b9e4aa: Keep the All chats history popover open when launched from the agent panel menu.
-- e5364ac: Keep request-independent login pages on the local auth surface for PR preview hosts.
-- 4676e71: Show popular OpenRouter models in the chat picker and preserve custom selections.
-- b7c56a1: Settings → Integrations → Keys now reports the value each app actually uses and where it comes from (personal, workspace, Vault, or environment) instead of only the row it wrote itself, so keys synced from the Dispatch Vault no longer look unset. The "+ New" menu keeps a custom-key row visible and turns typed text into a custom key. The Dispatch Vault add/edit dialogs are key-first, and its access card explains how apps see Vault keys.
-- Release all public npm packages with a patch version bump.
-- 7eebc21: Open MCP OAuth setup in a new tab so the current app stays available.
-- 6a0f973: Preserve exact pending action inputs when resuming an approved tool call.
-- facb1ed: Preserve the prerendered Netlify root shell for explicitly public apps.
-- 63f77f0: Prevent Cmd/Ctrl+K from reaching an outer host while a command menu input is focused.
-- 0fcdb36: Keep the command picker above navigation drawers by using the shared dialog stacking order.
-- 63bc52e: Keep the Builder connect OAuth callback on the preview origin the popup was opened on. In a workspace deploy behind a Builder-hosted preview, the callback origin resolved to the loopback workspace gateway, so Builder returned the authorization code to the visitor's own machine instead of the preview server holding the pending flow, and the connect popup failed with "No active Builder connect flow found. Restart the connection from Settings."
-- b3262c3: Remove Sentry source maps from production build artifacts without blocking deploys when their upload fails.
-- b7c56a1: Harden security across CLI action runners and scheduling actions: safely tokenize and quote CLI arguments in fallback action routes to prevent shell command injection, require viewer access on routing form responses, and enforce access checks on event type ID queries.
-- 0dc7290: Simplify device authorization screen by removing the redundant accordion heading and toggle, and using Tabler terminal icon.
-- d986fe3: Add Turn Into App as a built-in exported skill, installable through `agent-native skills add turn-into-app` and shown in the interactive skill picker, alongside `an`, `visual-plan`, and the other framework skills.
-- facb1ed: Warm the grouped and per-client-loader `.data` URLs React Router requests during navigation.
-- 35eb1e6: Shine the running "Working" chat status label so long turns still look active.
-- Updated dependencies [35eb1e6]
-- Updated dependencies [4676e71]
-- Updated dependencies
-  - @agent-native/toolkit@0.19.7
-  - @agent-native/recap-cli@0.5.29
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).
