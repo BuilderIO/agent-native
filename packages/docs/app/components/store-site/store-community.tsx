@@ -22,7 +22,7 @@ const apps: Record<Id, [string, string, string, string]> = {
     "Photoshop",
     "brands/photoshop.png",
     "Precise **retouching and layer controls** kept people using it.",
-    "**Subscription costs and cancellation fees** prompted some to leave.",
+    "Four Reddit reports raised **subscription costs or cancellation fees**.",
   ],
   figcraft: [
     "FigCraft",
@@ -200,6 +200,17 @@ export function CommunityReports({ app }: { app: string }) {
                   }
                 />
               </p>
+              {id === "photoshop" && (
+                <p className="mt-2 mb-0 text-sm leading-relaxed text-[var(--b-text-secondary)]">
+                  <a
+                    className="underline underline-offset-4"
+                    href={directory + "photoshop.md#reddit"}
+                  >
+                    One photography discussion
+                  </a>{" "}
+                  supplied 13 of the 25 positive Reddit reports.
+                </p>
+              )}
             </article>
           );
         })}

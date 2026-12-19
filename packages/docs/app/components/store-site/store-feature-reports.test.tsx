@@ -115,6 +115,12 @@ it.each(["photocraft", "figcraft", "miro", "vs-code"])(
     }
     if (app === "photocraft") {
       expect(
+        view.getByText(/supplied 13 of the 25 positive Reddit reports/),
+      ).toBeTruthy();
+      expect(
+        view.getByText("One photography discussion").getAttribute("href"),
+      ).toMatch(/photoshop\.md#reddit$/);
+      expect(
         view.getByRole("link", {
           name: /PhotoCraft · Hacker News · 17 Positive, 3 Mixed, 8 Negative/,
         }),
