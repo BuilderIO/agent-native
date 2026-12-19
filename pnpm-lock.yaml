@@ -4480,6 +4480,9 @@ importers:
       globals:
         specifier: ^16.3.0
         version: 16.5.0
+      happy-dom:
+        specifier: 20.12.0
+        version: 20.12.0
       input-otp:
         specifier: ^1.4.2
         version: 1.4.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -4673,6 +4676,9 @@ importers:
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
+      happy-dom:
+        specifier: 20.12.0
+        version: 20.12.0
       next-themes:
         specifier: ^0.4.6
         version: 0.4.6(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -4803,6 +4809,9 @@ importers:
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
+      happy-dom:
+        specifier: 20.12.0
+        version: 20.12.0
       next-themes:
         specifier: ^0.4.6
         version: 0.4.6(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -5526,6 +5535,9 @@ importers:
       fake-indexeddb:
         specifier: ^6.2.5
         version: 6.2.5
+      happy-dom:
+        specifier: 20.12.0
+        version: 20.12.0
       input-otp:
         specifier: ^1.4.2
         version: 1.4.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -5587,6 +5599,9 @@ importers:
       '@types/chrome':
         specifier: ^0.2.0
         version: 0.2.0
+      happy-dom:
+        specifier: 20.12.0
+        version: 20.12.0
       tsx:
         specifier: 'catalog:'
         version: 4.21.0
@@ -6007,6 +6022,9 @@ importers:
       drizzle-kit:
         specifier: ^0.31.10
         version: 0.31.10
+      happy-dom:
+        specifier: 20.12.0
+        version: 20.12.0
       next-themes:
         specifier: ^0.4.6
         version: 0.4.6(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -6342,6 +6360,9 @@ importers:
       esbuild:
         specifier: ^0.27.7
         version: 0.27.7
+      happy-dom:
+        specifier: 20.12.0
+        version: 20.12.0
       next-themes:
         specifier: ^0.4.6
         version: 0.4.6(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -6448,6 +6469,9 @@ importers:
       '@types/react-dom':
         specifier: 19.2.3
         version: 19.2.3(@types/react@19.2.17)
+      happy-dom:
+        specifier: 20.12.0
+        version: 20.12.0
       oxfmt:
         specifier: 'catalog:'
         version: 0.56.0(svelte@5.59.2(@typescript-eslint/types@8.70.0))
@@ -6900,6 +6924,9 @@ importers:
       drizzle-kit:
         specifier: ^0.31.10
         version: 0.31.10
+      happy-dom:
+        specifier: 20.12.0
+        version: 20.12.0
       next-themes:
         specifier: ^0.4.6
         version: 0.4.6(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -7457,6 +7484,9 @@ importers:
       embla-carousel-react:
         specifier: ^8.6.0
         version: 8.6.0(react@19.2.7)
+      happy-dom:
+        specifier: 20.12.0
+        version: 20.12.0
       input-otp:
         specifier: ^1.4.2
         version: 1.4.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -8038,6 +8068,9 @@ importers:
       embla-carousel-react:
         specifier: ^8.6.0
         version: 8.6.0(react@19.2.7)
+      happy-dom:
+        specifier: 20.12.0
+        version: 20.12.0
       input-otp:
         specifier: ^1.4.2
         version: 1.4.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
