@@ -197,13 +197,12 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   "open-webui": {
     alternative: "ChatGPT",
     overview:
-      "Open WebUI is a free, open-source alternative to ChatGPT for chatting with AI models you choose. It starts with nothing connected, and your conversations, prompts and notes stay in a private database on your Mac.",
+      "Open WebUI lets you chat with a model on your Mac or connect to a provider. If you use a remote model, your messages go to that provider.",
     features: [
       "Chat with a model you run yourself",
       "Connect a provider you already use",
       "Keep conversations in a private local database",
       "Save prompts and notes for later",
-      "Start with no account and no data leaving your Mac",
     ],
   },
   zen: {
@@ -302,12 +301,10 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   notecraft: {
     alternative: "Microsoft OneNote",
     overview:
-      "NoteCraft is a free, open-source alternative to Microsoft OneNote for keeping written notes, sketches and reference material together. Notebooks live in ordinary folders on your device, so you decide how to organize and back them up.",
+      "NoteCraft is a free, open-source alternative to Microsoft OneNote for keeping written notes, sketches and reference material together. Use this edition as a scratchpad. Edits last only until you close the tab.",
     features: [
       "Keep notes, sketches and references on one page",
       "Place a diagram beside meeting notes",
-      "Store notebooks in ordinary folders on your device",
-      "Organize and back up notebooks your own way",
       "Edit as long as the tab stays open",
     ],
   },
@@ -362,7 +359,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   mailcraft: {
     alternative: "Microsoft Outlook",
     overview:
-      "MailCraft is a free, open-source alternative to Microsoft Outlook that brings messages, appointments, contacts and tasks into one window. It opens with a sample inbox offline, so you can explore the layout right away.",
+      "This offline demo of MailCraft lets you explore mail, appointments, contacts and tasks with sample messages. You can’t connect your Outlook inbox here.",
     features: [
       "Browse messages in a familiar folder and reading pane",
       "Keep appointments, contacts and tasks in one window",

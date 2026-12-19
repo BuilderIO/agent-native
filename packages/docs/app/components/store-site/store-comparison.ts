@@ -26,6 +26,12 @@ export function guideTitle(
   locale: string,
   fallback: string,
 ) {
+  if (locale === "en-US") {
+    if (guide.slug === "chatgpt") return "Open WebUI as a ChatGPT alternative";
+    if (guide.slug === "outlook")
+      return "Inside the MailCraft demo for Outlook users";
+    if (guide.slug === "amplitude") return "PostHog vs Amplitude";
+  }
   return (
     (locale === "en-US" ? editorChoice(guide.slug)?.title : undefined) ??
     fallback
@@ -75,7 +81,7 @@ export function comparisonPage(
     ? copy.trials[guide.slug as keyof typeof copy.trials]
     : copy.intro;
   const description =
-    guide?.slug === "excel"
+    guide?.slug === "excel" && !reading
       ? trial + " " + store.univerLimit
       : (choice?.lead ?? reading?.lead ?? trial);
   const guideCopy: Partial<Record<string, { task: string }>> = store.modGuides;

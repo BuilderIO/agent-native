@@ -1,5 +1,8 @@
+import { appsGuides } from "./store-switch-apps";
+import { artsGuides } from "./store-switch-arts";
+import { docsGuides } from "./store-switch-docs";
 // English editorial guides. The Store supplies names, images and actions separately.
-type Reading = {
+export type Reading = {
   lead: string;
   options: Partial<
     Record<string, { fit: string; detail: string; example?: string }>
@@ -13,6 +16,9 @@ type Reading = {
 };
 
 const guides: Partial<Record<string, Reading>> = {
+  ...docsGuides,
+  ...appsGuides,
+  ...artsGuides,
   arc: {
     lead: "Zen can import Spaces and pinned tabs directly from an Arc profile on Mac or Windows. If all you have is Arc Data Export.md, you can rebuild your sidebar one Space at a time. Both routes work without mods.",
     options: {

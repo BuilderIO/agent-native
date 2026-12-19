@@ -26,7 +26,7 @@ it("offers the editable source and exports with the cover first and the draft re
       Number(match[1]),
     );
   }
-  expect(widths("Six-page PDF")).toEqual([336, 337, 338, 339, 340, 341]);
+  expect(widths("Original PDF")).toEqual([336, 337, 338, 339, 340, 341]);
   expect(widths("Client PDF")).toEqual([337, 336, 338, 339, 341]);
   expect(download("FigCraft file").includes("document.json")).toBe(true);
 });
