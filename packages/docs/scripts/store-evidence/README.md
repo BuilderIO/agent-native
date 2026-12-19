@@ -104,3 +104,15 @@ Start with the reader’s decision. For a named pair, explain the practical trad
 3. **Inspect the full scroll.** Use real projects with attribution. Compare the same artwork within a pair, vary the example between sections and keep controls in frame. On a phone, check every switcher, table and disclosure. Read just the headings and highlighted phrases, then just the captions. Each pass should tell a coherent story.
 4. **Challenge the recommendation.** Find a task the recommendation gets wrong. Look for a dominant thread, a missing competitor, an untested export or a default setting that changes the conclusion. Keep per-product praise and complaints together. Put sample arithmetic in the method. A grade needs a named subject, a reason and a link to the evidence. Leave incomparable or untested results unscored.
 5. **Iterate on a sample.** Compare a full desktop and mobile render with the previous version. Check the first screen, one expanded answer and the path from summary to evidence. Record what improved, what remains uncertain and what to test next before extending the format.
+
+## How we grade FigCraft
+
+December 2026. The letters use the same editorial scale as PhotoCraft. They describe the tasks below. We keep file measurements and forum feedback separate.
+
+- **Interface · A−.** In the same music player design we could find the frame, artwork and labels in the layer tree. This is a narrow comparison of navigation. It does not measure learning time.
+- **Features · B.** Auto layout and component overrides survived saving and reopening. A designer who depends on shared team libraries still needs to check their publishing workflow. The browser build could publish a component but could not add a library from another file.
+- **File compatibility.** Both importers opened 25 files. For each of the 21 comparable previews, we counted pixels within 16 levels per RGB channel, then took the median across files. A high match can hide a missing detail. The [file results](fig-files/README.md) do not establish that every layer stays editable.
+
+## Reading the alternatives scorecards
+
+The fraction counts rows marked Supported in the feature table. Every row has the same weight. We show unknowns separately so sparse documentation is visible. Partial support and optional mods have their own labels in the table. The task beside each app is an editorial recommendation. A specialized editor may be the best choice even when it covers fewer rows.
