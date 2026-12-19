@@ -141,7 +141,7 @@ export function comparisonPage(
     decision,
     reverse:
       guide?.slug === "tldraw" && choice
-        ? "We selected all five shapes in each tldraw file and pasted them into a blank Excalidraw scene. Both times, the three labels came back as one editable text object. The same clipboard data restored all five shapes in a new tldraw document. Keep the original if you need to edit the diagram again."
+        ? "Keep the original Excalidraw file if you plan to revise the diagram. Pasting either version back into Excalidraw gave us the labels in a single text box. The boxes and arrows were only editable when we pasted into tldraw."
         : undefined,
     primaryId: primary.id,
     shot: choice?.artwork ?? appScreenshots(primary).at(0) ?? cover.shot,
