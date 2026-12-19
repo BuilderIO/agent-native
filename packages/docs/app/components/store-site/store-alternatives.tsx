@@ -1,3 +1,4 @@
+import { PhotoQuickReview } from "./store-quick-review";
 import { ComparisonQuestions } from "./store-comparison-questions";
 import { DesignFidelity, PsdFidelity } from "./store-file-fidelity";
 import { DesignTrial } from "./store-design-trial";
@@ -460,7 +461,11 @@ function ReadingNotes({
           onClick={() => setExpanded(!expanded)}
         >
           {expanded ? "Hide sources" : "View sources"}
-          <span aria-hidden>{expanded ? "−" : "+"}</span>
+          <IconChevronDown
+            size={16}
+            aria-hidden
+            className={expanded ? "rotate-180" : ""}
+          />
         </button>
       </div>
       {app && <CommunityReports app={app} />}
@@ -783,6 +788,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           page={page}
         />
       </div>
+      {report && <PhotoQuickReview />}
       {(group || decision) && <SectionNav pair={Boolean(decision)} />}
       {page.choice && (
         <Differences

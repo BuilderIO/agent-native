@@ -22,3 +22,5 @@ psd/ — Photoshop and PhotoCraft exports and pixel comparisons of psd-tools fix
 fig-files/ — Embedded previews, matched renders and difference images. See scripts/store-evidence/fig-files/manifest.json for each source and logs/ for repository licenses.
 storefront/ — Fictional Aural designs and exports. Source artwork and prompt in scripts/store-evidence/storefront/.
 psd/summit-*.webp — The separate 11-layer mountain example uses Pexels 417173. Images are reduced from large0.png and web/Summit0.png. The difference view multiplies absolute RGB differences by 100 before resizing. See scripts/store-evidence/psd-import/make-report.py for the original pixel comparison.
+night-drive-figcraft.webp and night-drive-figma.webp — Our captures of the Hero frame in OpenPencil’s public demo.fig. MIT © 2026 Danila Poyarkov and OpenPencil contributors. https://github.com/open-pencil/open-pencil/blob/2ea014df270a273389cf264b847b48e99f02f46c/public/demo.fig
+storefront/neon.webp and storefront/sonnet.webp — Independent fictional storefront designs from Gemini 4 Neon High and Claude Sonnet 5.5. SVGs and brief in scripts/store-evidence/storefront/.

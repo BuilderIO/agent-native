@@ -3,24 +3,26 @@ import { evidenceUrl } from "./store-photo-report-data";
 import { Highlights } from "./store-highlights";
 
 const concepts = [
-  ["figma", "Headphones on midnight blue"],
-  ["figcraft", "Dark navigation"],
-  ["openpencil", "Illustrated headphones"],
+  ["neon", "Gemini Neon"],
+  ["sonnet", "Claude Sonnet 5.5"],
 ] as const;
 const exportsByApp = [
   [
     "Figma-figma",
     "Figma",
+    "SVG export",
     "With Outline text off, all 62 labels stayed text. Figma changed the typeface to Inter.",
   ],
   [
     "FigCraft-figma",
     "FigCraft",
-    "The default SVG export converted the lettering to paths. A recipient can’t retype a price directly.",
+    "Default SVG",
+    "The default turned letters into paths. Turning off text outlines kept all 62 labels editable.",
   ],
   [
     "OpenPencil-figma",
     "OpenPencil",
+    "SVG export",
     "The core exporter kept all 62 text elements. Check the spacing before you ship.",
   ],
 ] as const;
@@ -35,76 +37,76 @@ export function DesignTrial() {
       className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-7"
     >
       <h2 className="m-0 text-2xl font-medium tracking-tight">
-        AI generation comparison
+        One design brief, two AI models
       </h2>
       <p className="my-4 text-[var(--b-text-secondary)] leading-relaxed lg:max-w-[75%]">
-        <Highlights text="We gave Muse the same brief three times. **Design a premium headphone shop** with category navigation, a hero illustration and three product cards. Explore the proposals, then see what happened when we put the first design through all three editors." />
+        <Highlights text="We asked two models to **design a storefront for a premium audio brand**. Both had to show a price and a way to buy. We left the rest up to them. Select a model to see its design, then open the SVG to try it in your editor." />
       </p>
-      <div className="grid gap-4 md:grid-cols-[3fr_1fr]">
-        <a href={directory + current[0] + ".svg"}>
-          <img
-            src={image + current[0] + ".webp"}
-            width={1440}
-            height={900}
-            loading="lazy"
-            alt={"Aural audio storefront · " + current[1]}
-            className="block w-full rounded-xl"
-          />
-        </a>
-        <div
-          className="grid grid-cols-3 gap-3 md:grid-cols-1"
-          role="group"
-          aria-label="AI storefront proposals"
+      <div className="mb-4 flex flex-wrap items-center gap-4 text-sm">
+        {concepts.map(([file, label], i) => (
+          <button
+            type="button"
+            key={file}
+            aria-pressed={selected === i}
+            onClick={() => setSelected(i)}
+            className="cursor-pointer border-b-2 border-transparent py-2 text-[var(--b-text-secondary)] aria-pressed:border-white aria-pressed:text-white"
+          >
+            {label}
+          </button>
+        ))}
+        <a
+          className="ms-auto underline underline-offset-4"
+          href={directory + current[0] + ".svg"}
         >
-          {concepts.map(([file, label], index) => (
-            <button
-              type="button"
-              aria-label={label}
-              key={file}
-              aria-pressed={selected === index}
-              onClick={() => setSelected(index)}
-              className="relative min-h-16 cursor-pointer overflow-hidden rounded-lg opacity-65 hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-2 aria-pressed:ring-white aria-pressed:ring-offset-2 aria-pressed:ring-offset-black"
-            >
-              <img
-                className="absolute inset-0 size-full object-cover"
-                loading="lazy"
-                src={image + file + ".webp"}
-                alt=""
-              />
-            </button>
-          ))}
-        </div>
+          View SVG
+        </a>
       </div>
+      <a href={directory + current[0] + ".svg"}>
+        <img
+          className="block w-full rounded-xl"
+          width={1440}
+          height={900}
+          loading="lazy"
+          src={image + current[0] + ".webp"}
+          alt={current[1] + " design for Aural"}
+        />
+      </a>
       <h3 className="mb-2 mt-7 text-xl font-medium">
         Can you change the price after export?
       </h3>
       <p className="mb-5 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
-        Each editor received the same SVG. We checked whether its exported file
-        still contained editable text. Select an image to inspect the actual
-        file.
+        To compare editors, we used{" "}
+        <a
+          className="underline underline-offset-4"
+          href={directory + "figma.svg"}
+        >
+          one shared storefront
+        </a>{" "}
+        from an earlier Muse run. All three editors could keep the prices
+        editable. The key was whether the SVG exporter converted letters to
+        outlines.
       </p>
-      <div className="grid gap-6 md:grid-cols-3">
-        {exportsByApp.map(([file, label, caption]) => (
-          <figure key={file} className="m-0">
-            <a href={directory + file + ".svg"}>
-              <img
-                src={image + file + ".webp"}
-                width={1440}
-                height={900}
-                loading="lazy"
-                alt={label + " storefront export"}
-                className="w-full rounded-lg"
-              />
-            </a>
-            <figcaption className="mt-3 text-sm leading-relaxed text-[var(--b-text-secondary)]">
-              <span className="mb-1 block text-base text-[var(--b-text-primary)]">
-                {label}
-              </span>
+      <dl className="m-0">
+        {exportsByApp.map(([file, label, download, caption]) => (
+          <div
+            key={file}
+            className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 border-t border-[var(--b-border-subtle)] py-4 md:grid-cols-[8rem_1fr_auto]"
+          >
+            <dt>{label}</dt>
+            <dd className="m-0 col-span-2 row-start-2 text-[var(--b-text-secondary)] leading-relaxed md:col-span-1 md:col-start-2 md:row-start-1">
               {caption}
-            </figcaption>
-          </figure>
+            </dd>
+            <dd className="m-0 col-start-2 row-start-1 md:col-start-3">
+              <a
+                className="text-sm underline underline-offset-4"
+                href={directory + file + ".svg"}
+              >
+                {download}
+              </a>
+            </dd>
+          </div>
         ))}
-      </div>
+      </dl>
       <a
         className="mt-5 inline-block text-sm underline underline-offset-4"
         href={directory + "README.md"}

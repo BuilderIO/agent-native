@@ -23,6 +23,18 @@ const questions: Record<string, Question[]> = {
       "See timings and test conditions",
       "#performance",
     ],
+    [
+      "Why does my PSD look different if all the layers are still there?",
+      "The editor can preserve a layer while **drawing its effects differently**. We saw this with patterns and color adjustments. Compare an exported PNG with the original before you flatten a file or send it to print.",
+      "Inspect the pixel differences",
+      "#file-compatibility",
+    ],
+    [
+      "Can I reuse my Photoshop actions in PhotoCraft?",
+      "**Some actions need changes.** PhotoCraft stops at a step it can’t run and names that step. Try your action on a copy of one photo before applying it to a whole shoot.",
+      "Check action support",
+      "#matrix-actions",
+    ],
   ],
   figma: [
     [
@@ -42,6 +54,18 @@ const questions: Record<string, Question[]> = {
       "In Figma, put each page in its own top-level frame, then choose **File → Export frames to PDF**. Figma reads the frames from the top left, so check the order before sending it. If you only need some frames, copy those to a separate page first.",
       "Figma’s export guide",
       "https://www.figma.com/blog/our-path-to-creating-the-highest-quality-pdf-exporter/",
+    ],
+    [
+      "Can a developer change the text in my exported SVG?",
+      "**Only if the letters are still text.** Figma kept our prices editable with Outline text switched off. In FigCraft, turn off text outlines before exporting. OpenPencil kept the text, but some spacing changed.",
+      "Compare the same storefront in three editors",
+      "#design-test",
+    ],
+    [
+      "Does FigCraft keep auto layout when I reopen a design?",
+      "**Yes, in the native file we tried.** We widened one button after reopening the file. The frame grew and the adjacent button moved with it. If you share a component library, test the links between files separately.",
+      "Check the layout test",
+      "#matrix-layout",
     ],
   ],
   miro: [
@@ -63,6 +87,18 @@ const questions: Record<string, Question[]> = {
       "See how each editor handles Mermaid",
       "#matrix-mermaid-editing",
     ],
+    [
+      "Can I run a timed vote in Excalidraw?",
+      "**You can vote with dots, but you’ll need to count them yourself.** For a workshop with a deadline and an automatic tally, Miro offers timed voting on eligible plans.",
+      "Compare workshop tools",
+      "#matrix-timed-voting",
+    ],
+    [
+      "Which file should I share so someone else can edit my diagram?",
+      "Send **the .excalidraw file or the Mermaid source**. A screenshot is fine for a slide, but it won’t let a teammate change a label or reconnect an arrow.",
+      "Compare editable backups",
+      "#matrix-editable-backups",
+    ],
   ],
   "vs-code": [
     [
@@ -82,6 +118,18 @@ const questions: Record<string, Question[]> = {
       "**A formatter can delay the save.** On an offline Mac, Zed 0.174.6 waited about two seconds for a formatter installation to time out. With formatting off, the same file saved in 25 milliseconds. If only one file type feels slow, check its formatter first.",
       "See the offline save tests",
       evidenceUrl.replace("/README.md", "/editors/save-offline.md"),
+    ],
+    [
+      "Is the open-source version the same as the VS Code I download from Microsoft?",
+      "**They share an editor core.** Microsoft adds proprietary parts to its distribution. The browser edition here runs through code-server, so the extension catalog and remote workflow differ.",
+      "See what you can customize",
+      "#matrix-customize-the-source",
+    ],
+    [
+      "Can a teammate join my coding session without Live Share?",
+      "**Zed includes project sharing.** For a team working in code-server, CodeTogether is another option. Agree on the tool first so a teammate can join before you start debugging.",
+      "Compare collaboration options",
+      "#matrix-live-collaboration",
     ],
   ],
 };

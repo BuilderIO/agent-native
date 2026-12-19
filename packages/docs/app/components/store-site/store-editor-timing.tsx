@@ -1,17 +1,20 @@
 import { IconChevronDown } from "@tabler/icons-react";
-import workflow from "../../../scripts/store-evidence/psd-import/workflow/summary.json";
-import large from "../../../scripts/store-evidence/psd-import/large.json";
-import saves from "../../../scripts/store-evidence/editors/save/results.json";
-import { DataDate } from "./store-data-date";
-import { Highlights } from "./store-highlights";
+import type { ReactNode } from "react";
+
 import launches from "../../../scripts/store-evidence/editors/access/results.json";
 import desktop from "../../../scripts/store-evidence/editors/edit/desktop.json";
 import oss from "../../../scripts/store-evidence/editors/edit/oss.json";
-import { evidenceUrl } from "./store-photo-report-data";
-import type { ReactNode } from "react";
-import photo from "../../../scripts/store-evidence/photocraft/results.json";
-import photoshop from "../../../scripts/store-evidence/photocraft/photoshop/results.json";
+import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import imports from "../../../scripts/store-evidence/fig-import/results.json";
+import photoshop from "../../../scripts/store-evidence/photocraft/photoshop/results.json";
+import photo from "../../../scripts/store-evidence/photocraft/results.json";
+import large from "../../../scripts/store-evidence/psd-import/large.json";
+import workflow from "../../../scripts/store-evidence/psd-import/workflow/summary.json";
+import editable from "../../../scripts/store-evidence/storefront/editable.json";
+import storefront from "../../../scripts/store-evidence/storefront/figma/results.json";
+import { DataDate } from "./store-data-date";
+import { Highlights } from "./store-highlights";
+import { evidenceUrl } from "./store-photo-report-data";
 
 type Row = { task: string; values: number[]; image?: string };
 export function TimingChart({ names, rows }: { names: string[]; rows: Row[] }) {
@@ -159,7 +162,7 @@ export function EditorTiming() {
     }));
   return (
     <TimingSection
-      summary="The file changed on disk first in **Zed** among the three editors we drove by keyboard. In a separate test using the same extension, **VS Code saved faster than its browser counterpart**. Compare times within each row."
+      summary="We added one character to a **10 MiB file** and saved it in all five editors. **Zed** finished first by keyboard. With the same extension, **VS Code** saved sooner than the browser version running on a local server. Compare editors within each row."
       method={evidenceUrl.replace("/README.md", "/editors/README.md")}
       details="More file sizes, single edits and test conditions"
       more={
@@ -196,12 +199,6 @@ export function EditorTiming() {
         own scale
       </p>
       <SpeedRow
-        label="Open a large file"
-        note="50 MiB plain text"
-        names={names}
-        values={opens.find((row) => row.task === "50 MiB text file")!.values}
-      />
-      <SpeedRow
         label="Edit and save by keyboard"
         note="10 MiB · One character"
         names={["Zed", "Lapce", "CodeEdit"]}
@@ -216,6 +213,12 @@ export function EditorTiming() {
         note="10 MiB · One character"
         names={names}
         values={[saves.medians.VS, saves.medians.OSS]}
+      />
+      <SpeedRow
+        label="Open a large file"
+        note="50 MiB plain text"
+        names={names}
+        values={opens.find((row) => row.task === "50 MiB text file")!.values}
       />
       <SpeedRow
         label="Launch to first file access"
@@ -245,6 +248,8 @@ function SpeedRow({
   const colors: Record<string, string> = {
     "VS Code": "bg-sky-300",
     "VS Code (OSS)": "bg-violet-300",
+    FigCraft: "bg-sky-300",
+    "OpenPencil core": "bg-violet-300",
     Zed: "bg-amber-200",
     CodeEdit: "bg-emerald-300",
     Lapce: "bg-rose-300",
@@ -408,42 +413,74 @@ export function ImportTiming() {
       return (sorted[3]! + sorted[4]!) / 2;
     }),
   }));
+  const svgTimes = ["FigCraft", "OpenPencil"].map((name) => {
+    const times = editable.trials
+      .filter((r) => r.name === name && r.trial > 0)
+      .map((r) => r.ms)
+      .sort((a, b) => a - b);
+    return times[Math.floor(times.length / 2)]!;
+  });
+  const download = (format: keyof typeof storefront.elapsedMs) =>
+    Number(storefront.elapsedMs[format].median.toFixed(1));
   return (
     <TimingSection
-      summary="We measured two different jobs. First, **importing a local .fig file** into FigCraft and OpenPencil. Then, **exporting a finished design** from Figma. The import times below stop before the editor draws the canvas."
-      details="What the import times include"
-      method={evidenceUrl.replace("/README.md", "/fig-import/README.md")}
+      summary="All three tools kept **all 62 labels editable** when we exported the same storefront as an SVG. Figma’s web downloads took **less than half a second** at the median in each format. We measured the other two tools in memory, so their times exclude the download."
+      details="How we timed exports and imports"
+      method={evidenceUrl.replace("/README.md", "/storefront/README.md")}
       more={
-        <p className="lg:max-w-[75%]">
-          We loaded each file into memory eight times after a warm-up on an M4
-          Max. FigCraft received an editor command while OpenPencil’s importer
-          ran directly. Neither time includes drawing the design on screen. We
-          stopped the OpenPencil run after 90 seconds.
-        </p>
+        <div className="mb-5 space-y-3 lg:max-w-[75%]">
+          <p>
+            We used an Apple M4 Max and took the median of seven exports after a
+            warm-up. We turned off text outlines in Figma and FigCraft. We
+            ignored repeated spaces when checking the labels. Figma substituted
+            Inter for Arial, so the lettering can still look different.
+          </p>
+          <p>
+            We timed eight imports per file after a warm-up. FigCraft received
+            an editor command for both tests. We called OpenPencil’s library
+            directly, which skips that overhead. Neither local test includes
+            drawing the canvas.
+          </p>
+          <a
+            className="inline-block text-sm underline underline-offset-4"
+            href={evidenceUrl.replace("/README.md", "/fig-import/README.md")}
+          >
+            Import files, code and results
+          </a>
+        </div>
       }
     >
-      <TimingChart names={names} rows={rows} />
-      <h3 className="mt-7 text-lg">Export the storefront from Figma</h3>
-      <p className="my-3 lg:max-w-[75%] text-[var(--b-text-secondary)]">
-        In the Figma web editor we timed seven downloads per format, from
-        pressing Export to the file appearing on disk. These numbers include the
-        browser and file transfer.
+      <h3 className="mt-6 mb-2 text-lg">Download the storefront from Figma</h3>
+      <p className="mb-4 text-[var(--b-text-secondary)]">
+        From pressing Export to the file appearing on disk in Chrome.
       </p>
       <TimingChart
         names={["Figma web"]}
         rows={[
-          { task: "PNG", values: [394.5] },
-          { task: "SVG with editable text", values: [459.3] },
-          { task: "PDF", values: [346.5] },
-          { task: "JPEG", values: [387] },
+          { task: "SVG with editable text", values: [download("svg")] },
+          { task: "PNG", values: [download("png")] },
+          { task: "PDF", values: [download("pdf")] },
+          { task: "JPEG", values: [download("jpg")] },
         ]}
       />
-      <a
-        href={evidenceUrl.replace("/README.md", "/storefront/figma/README.md")}
-        className="mb-5 inline-block text-sm underline underline-offset-4"
-      >
-        Figma export measurements
-      </a>
+      <h3 className="mt-7 mb-2 text-lg">Generate the same SVG locally</h3>
+      <p className="mb-4 text-[var(--b-text-secondary)]">
+        We stopped when the SVG was ready in memory. FigCraft’s time includes
+        sending a command to the editor. OpenPencil ran as a library.
+      </p>
+      <SpeedRow
+        label="SVG with editable text"
+        note="Median · No download"
+        names={names}
+        values={svgTimes}
+      />
+      <h3 className="mt-7 mb-2 text-lg">Import a local .fig file</h3>
+      <p className="mb-4 text-[var(--b-text-secondary)]">
+        Both readers opened all four files in under a second at the median. The
+        curved logo lost its text alignment in FigCraft. Select a thumbnail to
+        see OpenPencil’s rendering.
+      </p>
+      <TimingChart names={names} rows={rows} />
     </TimingSection>
   );
 }

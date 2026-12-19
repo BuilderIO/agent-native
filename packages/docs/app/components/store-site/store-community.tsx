@@ -29,7 +29,7 @@ const apps: Record<Id, [string, string, string, string]> = {
     "Photoshop",
     "brands/photoshop.png",
     "Precise **retouching and layer controls** kept people using it.",
-    "Four Reddit reports raised **subscription costs or cancellation fees**.",
+    "People objected to **subscription costs and cancellation fees**.",
   ],
   figcraft: [
     "FigCraft",
@@ -41,7 +41,7 @@ const apps: Record<Id, [string, string, string, string]> = {
     "Figma",
     "brands/figma.png",
     "Teams liked **editing together** and refining designs on one canvas.",
-    "Complaints about **branching and prototyping** came from a thread asking about frustrations.",
+    "Designers described friction with **branching and prototyping**.",
   ],
   miro: [
     "Miro",
@@ -127,7 +127,7 @@ function Breakdown({ id, source }: { id: Id; source: "hn" | "reddit" }) {
       {values ? (
         <span className="flex items-center gap-2">
           <span className="text-xs tabular-nums text-[var(--b-text-secondary)]">
-            {total} reports
+            {total ? total + " reports" : "No firsthand reports"}
           </span>
           <span
             className="flex flex-1 h-2.5 rounded-sm gap-px overflow-hidden"
@@ -172,24 +172,11 @@ export function sentimentIndex(id: Id) {
   };
 }
 function SentimentIndex({ ids }: { ids: Id[] }) {
-  const ranking = ids
-    .map(sentimentIndex)
-    .sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+  const summaries = ids.map(sentimentIndex);
   return (
     <div className="mb-7">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="m-0 text-lg font-medium">
-          Sentiment in these discussions
-        </h3>
-        <a
-          href={directory + "README.md#how-the-sentiment-index-works"}
-          className="text-sm underline underline-offset-4"
-        >
-          How we scored it
-        </a>
-      </div>
       <ol className="my-4 grid list-none grid-cols-2 gap-x-5 gap-y-4 p-0 md:flex md:flex-wrap">
-        {ranking.map(({ id, total, score }) => (
+        {summaries.map(({ id, total, score }) => (
           <li
             key={id}
             className="min-w-0 flex-1 border-s border-[var(--b-border-default)] ps-3"
@@ -224,16 +211,11 @@ function SentimentIndex({ ids }: { ids: Id[] }) {
               )}
             </div>
             <div className="text-xs text-[var(--b-text-secondary)]">
-              {total} reports
+              {total ? total + " reports" : "No firsthand reports"}
             </div>
           </li>
         ))}
       </ol>
-      <p className="m-0 lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]">
-        Positive reports count in full, mixed reports count half and negative
-        reports count zero. We leave scores blank below 20 reports. The forums
-        attract different audiences, so a lead here can reflect who showed up.
-      </p>
     </div>
   );
 }
@@ -250,15 +232,10 @@ export function CommunityReports({ app }: { app: string }) {
             {label}
           </span>
         ))}
-        <a
-          className="underline underline-offset-4"
-          href={directory + "README.md"}
-        >
-          How we counted
-        </a>
       </div>
       <div className="grid gap-x-8 gap-y-5 md:grid-cols-2">
         {ids.map((id) => {
+          if (!sentimentIndex(id).total) return null;
           const [name, icon, praise, criticism] = apps[id];
           return (
             <article
@@ -276,62 +253,19 @@ export function CommunityReports({ app }: { app: string }) {
               <Breakdown id={id} source="hn" />
               <Breakdown id={id} source="reddit" />
               <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)]">
-                <Highlights
-                  text={
-                    praise
-                      ? praise + " " + criticism
-                      : "We couldn’t find firsthand accounts of using the released editor in the discussions we reviewed."
-                  }
-                />
+                <Highlights text={praise + " " + criticism} />
               </p>
-              {id === "photocraft" && (
-                <p className="mt-2 mb-0 text-sm leading-relaxed text-[var(--b-text-secondary)]">
-                  66 of 77 Reddit reports came from{" "}
-                  <a
-                    className="underline underline-offset-4"
-                    href={directory + "photocraft.md#reddit"}
-                  >
-                    r/ArtCraftAI
-                  </a>
-                  .
-                </p>
-              )}
-              {id === "figma" && (
-                <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
-                  <a
-                    className="underline underline-offset-4"
-                    href={directory + "figma.md#reddit"}
-                  >
-                    That discussion
-                  </a>{" "}
-                  supplied 14 of the 19 negative Reddit reports.
-                </p>
-              )}
-              {id === "photoshop" && (
-                <p className="mt-2 mb-0 text-sm leading-relaxed text-[var(--b-text-secondary)]">
-                  <a
-                    className="underline underline-offset-4"
-                    href={directory + "photoshop.md#reddit"}
-                  >
-                    One photography discussion
-                  </a>{" "}
-                  supplied 13 of the 25 positive Reddit reports.
-                </p>
-              )}
             </article>
           );
         })}
       </div>
       <div className="mt-5 flex flex-wrap justify-between gap-3 text-sm text-[var(--b-text-secondary)]">
-        <p className="m-0 lg:max-w-[75%]">
-          Selected firsthand reports include older versions. The counts don’t
-          measure overall satisfaction.{" "}
-          {app === "miro"
-            ? "Mermaid covers several editors."
-            : app === "vs-code"
-              ? "All four Zed threads came from r/ZedEditor. Some code-server reports date back to 2019."
-              : "Each row links to its sources."}
-        </p>
+        <a
+          href={directory + "README.md"}
+          className="underline underline-offset-4"
+        >
+          Methodology and sources
+        </a>
         <DataDate section="sentiment" />
       </div>
     </>

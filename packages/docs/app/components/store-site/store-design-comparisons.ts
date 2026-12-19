@@ -11,12 +11,12 @@ const guides = {
     alt: "PhotoCraft with a photo of an alpine lake open",
     galleryPair: {
       app: {
-        src: "/store-preview/samples/summit-photocraft.webp",
-        alt: "PhotoCraft with the Summit mountain photo and its layers open",
+        src: "/store-preview/samples/curves-photocraft.webp",
+        alt: "A sunset in PhotoCraft with the Curves adjustment expanded",
       },
       original: {
-        src: "/store-preview/samples/summit-photoshop.webp",
-        alt: "Photoshop with the same Summit photo open and the Details layer selected",
+        src: "/store-preview/samples/curves-photoshop.webp",
+        alt: "The same sunset in Photoshop with the Curves properties open",
       },
     },
     editor: {
@@ -26,25 +26,25 @@ const guides = {
       alt: "Photoshop with the same alpine lake photograph open",
     },
     canvas:
-      "PhotoCraft shows the blend mode beside each layer. You can see which layers use Overlay or Multiply without selecting them first.",
+      "Lift the left side of the curve to brighten the waves. PhotoCraft shows a histogram behind the curve so you can see how much of the photo sits in shadow.",
     originalCanvas:
-      "In Photoshop, select a layer to see its blend mode and opacity above the layer list. The Properties panel also shows its size and position.",
+      "In Photoshop, the Curves adjustment has its own mask. Paint black on the mask over the sky to keep the adjustment on the water.",
     detail: {
-      src: "/store-preview/samples/curves-photocraft.webp",
-      alt: "A sunset in PhotoCraft with the Curves adjustment expanded",
+      src: "/store-preview/samples/riviera-editor.webp",
+      alt: "Riviera poster with five layers visible in PhotoCraft",
       caption:
-        "To brighten the waves without washing out the sky, lift the left side of the curve and keep the right side in place. PhotoCraft shows the curve above the layers.",
+        "The title, coastline, sun and sky sit on separate layers. Select the sun to move it without disturbing the lettering.",
     },
     originalDetail: {
-      src: "/store-preview/samples/curves-photoshop.webp",
-      alt: "The same sunset in Photoshop with the Curves properties open",
+      src: "/store-preview/samples/riviera-photoshop.webp",
+      alt: "Riviera poster with the same layers in Photoshop",
       caption:
-        "In Photoshop, the Curves adjustment has its own mask. Paint black on the mask over the sky to keep the adjustment on the water.",
+        "Photoshop opens the same five layers. The title is an image in this file, so changing the wording means replacing the lettering.",
     },
     mod: "photocraft-history-wipe",
     customize: "The editing interface",
     overview:
-      "We opened **the same layered photo** in each editor. Look at the Layers panel on the right to see how each app shows blend modes and opacity.",
+      "How would you **brighten the waves without washing out the sunset**? Both editors put the Curves controls above the Layers panel, so you can adjust the light and choose where the change applies.",
     summary:
       "The biggest difference is **what you need to deliver**. For a finished JPEG, you can judge the result by eye. For a layered PSD, your client also needs to be able to change the headline, swap a photo and keep the effects intact.",
     example:
@@ -69,17 +69,17 @@ const guides = {
       "openpencil-remap-fonts",
       "openpencil-spacing-guides",
     ],
-    alt: "FigCraft with an audio store design and the Layers panel open",
+    alt: "FigCraft showing the Night Drive music player with its Hero frame in the Layers panel",
     editor: {
-      src: "/store-preview/samples/storefront-figma.webp",
+      src: "/store-preview/samples/night-drive-figma.webp",
       width: 2304,
-      height: 1320,
-      alt: "Figma with the same audio store design selected and the layout controls visible",
+      height: 1376,
+      alt: "The same Night Drive player on the Figma canvas with the Layers panel open",
     },
     canvas:
-      "FigCraft groups the imported storefront under a single entry in Layers. Expand it to work on a smaller part of the page.",
+      "FigCraft fits the player to the canvas. Expand Hero in the Layers panel to find the artwork, song title and playback controls.",
     originalCanvas:
-      "With the storefront selected, Figma shows its dimensions, position and colors in the right sidebar.",
+      "Figma keeps the instructions above the player in the same section. Select Hero in the Layers panel to work on the player on its own.",
     detail: {
       src: "/store-preview/apps/figcraft.webp",
       alt: "Three mobile travel screens side by side on the FigCraft canvas",
@@ -95,7 +95,7 @@ const guides = {
     mod: "figcraft-compare-gaps",
     customize: "The design interface",
     overview:
-      "We imported **the same storefront SVG** in both editors. The layout will feel familiar if you use Figma. Layers sit on the left and the controls for your selection sit on the right.",
+      "We opened **the same music player design** from OpenPencil’s public demo in both editors. Look for the Hero frame in the Layers panel on the left.",
     summary:
       "The choice often comes down to **how your team shares work**. A standalone prototype is handy when the client needs to present offline. A shared link is easier when the design changes between reviews.",
     example:

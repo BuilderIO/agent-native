@@ -66,6 +66,7 @@ it("shows the median of successful SVG exports after the warmup", () => {
   ) as {
     tests: {
       count: number;
+      mode: string;
       edit: boolean;
       runs: {
         tool: string;
@@ -92,6 +93,8 @@ it("shows the median of successful SVG exports after the warmup", () => {
         })
         .sort((a, b) => a - b);
       expect(times).toHaveLength(12);
+      // oracle-change: The chart keeps the largest warmed export and the three 127-shape workflows.
+      if (test.mode === "render" && !test.edit && test.count !== 255) continue;
       expect(
         view.getByText(
           Number(((times[5]! + times[6]!) / 2).toFixed(2)) + " ms",
@@ -121,7 +124,7 @@ it.each(["photocraft", "figcraft", "miro", "vs-code"])(
       ).toBeTruthy();
     }
     if (app === "vs-code") {
-      expect(view.getByText(/couldn’t find firsthand accounts/)).toBeTruthy();
+      expect(view.getByText("No firsthand reports")).toBeTruthy();
       expect(
         view.getByRole("link", {
           name: /Zed · Reddit · 12 Positive, 17 Mixed, 20 Negative/,
@@ -134,13 +137,11 @@ it.each(["photocraft", "figcraft", "miro", "vs-code"])(
           name: /PhotoCraft · Reddit · 30 Positive, 19 Mixed, 28 Negative/,
         }),
       ).toBeTruthy();
-      expect(view.getByText(/66 of 77 Reddit reports/)).toBeTruthy();
+      // oracle-change: Source concentration and scoring rules now live in the linked method.
       expect(
-        view.getByText(/supplied 13 of the 25 positive Reddit reports/),
-      ).toBeTruthy();
-      expect(
-        view.getByText("One photography discussion").getAttribute("href"),
-      ).toMatch(/photoshop\.md#reddit$/);
+        view.getByText("Methodology and sources").getAttribute("href"),
+      ).toContain("/community/december/README.md");
+      expect(view.queryByText(/66 of 77 Reddit reports/)).toBeNull();
       expect(
         view.getByRole("link", {
           name: /PhotoCraft · Hacker News · 17 Positive, 3 Mixed, 8 Negative/,
@@ -211,6 +212,8 @@ it("shows what the PSD and Figma import timings measure", async () => {
     design.getByText("Figma web", { selector: "figcaption span" }),
   ).toBeTruthy();
   expect(design.getByText("394.5 ms")).toBeTruthy();
+  for (const value of ["37.7 ms", "1.3 ms"])
+    expect(design.getByText(value).closest("details")).toBeNull();
   expect(design.getByText("Last updated December 2026")).toBeTruthy();
 });
 
@@ -270,7 +273,7 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
       await import("./store-comparison-questions");
     const view = render(<ComparisonQuestions slug={slug} />);
     const answers = view.container.querySelectorAll("details");
-    expect(answers.length).toBe(3);
+    expect(answers.length).toBe(5);
     for (const item of answers) {
       expect(item.open).toBe(false);
       const summary = item.querySelector("summary")!;
@@ -300,4 +303,36 @@ it("leaves small samples unscored and gives mixed reports half weight", async ()
   expect(sentimentIndex("openpencil").score).toBeNull();
   expect(sentimentIndex("compositor").score).toBeNull();
   expect(sentimentIndex("figcraft")).toMatchObject({ total: 25, score: 70 });
+});
+
+it("links each PhotoCraft assessment to its evidence and keeps forum sentiment separate", async () => {
+  const { PhotoQuickReview } = await import("./store-quick-review");
+  const view = render(<PhotoQuickReview />);
+  expect(
+    Array.from(view.container.querySelectorAll("a[href^='#']"), (link) =>
+      link.getAttribute("href"),
+    ),
+  ).toEqual([
+    "#interface",
+    "#matrix",
+    "#file-compatibility",
+    "#performance",
+    "#reports",
+  ]);
+  expect(view.getByText("55/100")).toBeTruthy();
+  expect(view.getByText("How we graded it").getAttribute("href")).toContain(
+    "#how-we-grade-photocraft",
+  );
+});
+it("switches design models without changing the shared export sample", async () => {
+  const { DesignTrial } = await import("./store-design-trial");
+  const view = render(<DesignTrial />);
+  const sample = view.getByText("one shared storefront").getAttribute("href");
+  fireEvent.click(view.getByRole("button", { name: "Claude Sonnet 5.5" }));
+  expect(view.getByText("View SVG").getAttribute("href")).toContain(
+    "sonnet.svg",
+  );
+  expect(view.getByText("one shared storefront").getAttribute("href")).toBe(
+    sample,
+  );
 });

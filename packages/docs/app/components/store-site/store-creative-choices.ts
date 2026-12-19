@@ -3,7 +3,7 @@
 export const creativeChoices = {
   figma: {
     artwork: {
-      src: "/store-preview/samples/storefront-figcraft.webp",
+      src: "/store-preview/samples/night-drive-figcraft.webp",
       width: 1800,
       height: 1060,
     },
