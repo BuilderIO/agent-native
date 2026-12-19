@@ -5,7 +5,15 @@ import { docsGuides } from "./store-switch-docs";
 export type Reading = {
   lead: string;
   options: Partial<
-    Record<string, { fit: string; detail: string; example?: string }>
+    Record<
+      string,
+      {
+        fit: string;
+        detail: string;
+        example?: string;
+        illustration?: { mod: string; alt: string };
+      }
+    >
   >;
   comparison?: {
     columns: readonly [string, string, string];
@@ -186,6 +194,36 @@ const guides: Partial<Record<string, Reading>> = {
           "If reviewers still edit the original document, keep it available. A PNG preserves the appearance but loses the relationships between shapes. If you need those connections, try a Visio export and check the result in a compatible editor. Recreate one branch and check that a teammate can change it before committing to a switch.",
         label: "Lucid’s export formats", // i18n-ignore: English editorial edition only.
         url: "https://help.lucid.co/hc/en-us/articles/16324571257492-Export-or-print-a-Lucid-document",
+      },
+    ],
+  },
+  capcut: {
+    lead: "FilmCraft is a free, open-source video editor for desktop. It’s a good fit for cutting an interview or zooming in on a screen recording. If you mostly trim clips on your phone, add automatic captions and post them, CapCut is the easier choice.",
+    options: {
+      filmcraft: {
+        fit: "Edit a screen recording on your desktop.",
+        detail:
+          "In a software tutorial, the button you click can be tiny on a phone. FilmCraft’s Zoom clicks mod lets you draw attention to it without cutting away from the recording. If your recorder saved where and when you clicked, you can use that list to create zooms and adjust them on the timeline. A video alone won’t tell the mod where you clicked.",
+        illustration: {
+          mod: "filmcraft-zoom-clicks",
+          alt: "FilmCraft’s Zoom clicks panel shows the path between clicks in a screen recording.",
+        },
+      },
+    },
+    notes: [
+      {
+        title: "How do you add captions?", // i18n-ignore: English editorial edition only.
+        detail:
+          "CapCut can turn speech into a first draft of your subtitles. If you already have the words timed, FilmCraft gives you a choice. Make the captions part of the picture for a muted social feed, or save them separately so viewers can turn them off.",
+        label: "How CapCut generates captions", // i18n-ignore: English editorial edition only.
+        url: "https://www.capcut.com/help/how-to-recognise-subtitles",
+      },
+      {
+        title: "Can you export for free?", // i18n-ignore: English editorial edition only.
+        detail:
+          "We exported a captioned tutorial from a local build of FilmCraft with the MP4 fix applied without signing in or paying. There was no visible watermark. If you need an MP4, try a short clip first. The web release we tried could export MOV, but its MP4 encoder failed.",
+        label: "Follow the MP4 fix", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/filmcraft/pull/4636",
       },
     ],
   },

@@ -591,10 +591,12 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               </div>
               {shot && (
                 <StoreScreenshot
-                  {...shot}
+                  {...(guideIllustration(page, app.id) ?? {
+                    ...shot,
+                    alt: app.name,
+                  })}
                   hero={false}
                   className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"
-                  alt={app.name}
                 />
               )}
             </div>
@@ -680,4 +682,21 @@ export function StoreAlternatives({ page }: { page: Page }) {
       <StoreDisclaimer />
     </div>
   );
+}
+
+function guideIllustration(page: Page, appId: string) {
+  const illustration = page.reading?.options[appId]?.illustration;
+  const exampleMod =
+    illustration &&
+    page.tasks.find(
+      ({ mod }) => mod.app === appId && mod.id === illustration.mod,
+    )?.mod;
+  return exampleMod && "width" in exampleMod
+    ? {
+        src: modImage(exampleMod),
+        width: exampleMod.width,
+        height: exampleMod.height,
+        alt: illustration.alt,
+      }
+    : undefined;
 }
