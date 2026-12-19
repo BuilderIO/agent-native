@@ -312,11 +312,17 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   )?.markdown;
   assert.isDefined(markdown);
   for (const content of [html, markdown]) {
-    expect(content).toContain("https://whiteboard.puter.com/");
+    expect(content).toContain("Customize the source");
+    expect(content).toContain("How voting works in Miro");
+    expect(content.indexOf("Where they differ")).toBeLessThan(
+      content.indexOf("For a team retrospective"),
+    );
     expect(content).toContain("https://help.miro.com/");
     for (const app of ["excalidraw", "mermaid"]) {
       const get = content.indexOf("/download/#store=app/" + app);
-      expect(get).toBeGreaterThan(content.indexOf("Before you move a board"));
+      // oracle-change: Compare first, then show each editor before migration and workshop advice.
+      expect(get).toBeGreaterThan(content.indexOf("Customize the source"));
+      expect(get).toBeLessThan(content.indexOf("Moving an existing board"));
       expect(content).toContain("/apps/store/" + app + "/");
     }
   }

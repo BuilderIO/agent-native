@@ -7,6 +7,10 @@ export type Reading = {
   options: Partial<
     Record<string, { fit: string; detail: string; example?: string }>
   >;
+  comparison?: {
+    columns: readonly [string, string, string];
+    rows: readonly (readonly [string, string, string, string])[];
+  };
   notes: readonly {
     title: string;
     detail: string;
@@ -86,7 +90,42 @@ const guides: Partial<Record<string, Reading>> = {
     ],
   },
   miro: {
-    lead: "Do you need a shared canvas, a diagram you can revise in Git or a place to run a vote? Each calls for a different tool.",
+    lead: "What do you use Miro for? Choose Excalidraw to sketch on a shared canvas or Mermaid Live Editor to keep diagrams in your docs. If you run workshops with voting and timers, Miro still has the edge.",
+    comparison: {
+      columns: ["Miro", "Excalidraw", "Mermaid Live Editor"],
+      rows: [
+        [
+          "Best for",
+          "**Facilitating workshops** with a group",
+          "**Sketching together** as ideas change",
+          "**Documenting a process** alongside code",
+        ],
+        [
+          "Editing a diagram",
+          "Arrange shapes and sticky notes by hand",
+          "Draw freehand or drag shapes into place",
+          "Edit text and let Mermaid lay out the diagram",
+        ],
+        [
+          "Working together",
+          "Share a board and leave comments",
+          "Invite others to a live drawing session",
+          "Share a link or review changes in Git",
+        ],
+        [
+          "Team voting",
+          "Built in on paid and Education plans",
+          "Mark choices by hand",
+          "Use a separate polling tool",
+        ],
+        [
+          "Customize the source",
+          "No. Extend Miro through its API",
+          "**Yes.** Edit the drawing tools or add a mod",
+          "**Yes.** Change the editor or add a mod",
+        ],
+      ],
+    },
     options: {
       excalidraw: {
         fit: "Sketch with teammates and move ideas around by hand.",
@@ -103,18 +142,18 @@ const guides: Partial<Record<string, Reading>> = {
     },
     notes: [
       {
-        title: "Running a timed vote?", // i18n-ignore: English editorial edition only.
+        title: "Moving an existing board", // i18n-ignore: English editorial edition only.
         detail:
-          "For a retrospective, try Puter Whiteboard. People can write notes privately, reveal them together and vote on what to discuss. It runs in the browser outside Agent-Native.",
-        label: "Puter Whiteboard", // i18n-ignore: English editorial edition only.
-        url: "https://whiteboard.puter.com/",
-      },
-      {
-        title: "Before you move a board", // i18n-ignore: English editorial edition only.
-        detail:
-          "Keep Miro if your team needs to revisit comments on the original board. Export a PDF for the layout and a CSV for the sticky-note text. Try rebuilding one frame and ask a teammate to edit it before moving the rest.",
+          "Keep the original board if you need its comment history. A PDF preserves the layout and a CSV gives you the sticky-note text. Neither gives you an editable copy of the board in the new tool.",
         label: "Miro’s export options", // i18n-ignore: English editorial edition only.
         url: "https://help.miro.com/hc/en-us/articles/360017572754-How-to-export-your-board",
+      },
+      {
+        title: "For a team retrospective", // i18n-ignore: English editorial edition only.
+        detail:
+          "Drawing dots beside ideas in Excalidraw works for an informal show of hands. If votes need to stay private until everyone finishes, Miro can collect them on the board and reveal the results together.",
+        label: "How voting works in Miro", // i18n-ignore: English editorial edition only.
+        url: "https://help.miro.com/hc/en-us/articles/360017572274-Voting",
       },
     ],
   },

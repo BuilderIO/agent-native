@@ -42,6 +42,15 @@ export function buildAlternativesPages(
       const diagram = messages[locale].alternatives.diagram;
       const sample = (label: string, file: string) =>
         `[${label}](https://www.agent-native.com/store-preview/samples/${file})`;
+      const notes =
+        reading?.notes.flatMap((note) => [
+          "## " + note.title,
+          "",
+          note.detail,
+          "",
+          "[" + note.label + "](" + note.url + ")",
+          "",
+        ]) ?? [];
       return {
         title,
         path: sitePathForLocale(path, locale),
@@ -110,14 +119,22 @@ export function buildAlternativesPages(
           ...(decision
             ? ["## " + decision.customize, decision.example, ""]
             : []),
-          ...(reading?.notes.flatMap((note) => [
-            "## " + note.title,
-            "",
-            note.detail,
-            "",
-            "[" + note.label + "](" + note.url + ")",
-            "",
-          ]) ?? []),
+          ...(reading?.comparison
+            ? [
+                "## Where they differ",
+                "",
+                ...reading.comparison.rows.flatMap(([key, ...cells]) => [
+                  "### " + key,
+                  "",
+                  ...cells.map(
+                    (cell, index) =>
+                      reading.comparison?.columns[index] + " · " + cell,
+                  ),
+                  "",
+                ]),
+              ]
+            : []),
+          ...(items.length === 1 ? notes : []),
           ...items.flatMap((item) => {
             const app = guide?.apps.find((entry) => entry.name === item.name);
             const option = app && reading?.options[app.id];
@@ -157,6 +174,7 @@ export function buildAlternativesPages(
               "",
             ];
           }),
+          ...(items.length > 1 ? notes : []),
           ...(choice && tasks.length
             ? [
                 customizationLabel(choice.columns[0]),

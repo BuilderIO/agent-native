@@ -184,39 +184,74 @@ function Hub({ page }: { page: Page }) {
   );
 }
 
-function ComparisonDetails({
-  choice,
+function Differences({
+  options,
+  columns,
+  rows,
 }: {
-  choice: NonNullable<Page["choice"]>;
+  options?: Comparison["apps"];
+  columns: readonly string[];
+  rows: readonly (readonly [string, ...string[]])[];
 }) {
-  const { columns, rows, voices, sources } = choice;
+  const grid =
+    columns.length === 3
+      ? "md:grid-cols-[1fr_1.4fr_1.4fr_1.4fr]"
+      : "md:grid-cols-[1fr_2fr_2fr]";
   return (
-    <>
-      <section id="differences">
-        <h2 className="mb-5 text-2xl font-medium tracking-tight">
-          {"Where they differ"}
-        </h2>
+    <section id="differences">
+      <h2
+        id="differences-heading"
+        className="mb-5 text-2xl font-medium tracking-tight"
+      >
+        {"Where they differ"}
+      </h2>
+      <div role="table" aria-labelledby="differences-heading">
         <div
-          className="hidden gap-8 pb-4 font-semibold md:grid md:grid-cols-[1fr_2fr_2fr]"
-          aria-hidden
+          role="row"
+          className={"hidden gap-8 pb-4 font-medium md:grid " + grid}
         >
-          <span />
-          {columns.map((name) => (
-            <span key={name}>{name}</span>
-          ))}
+          <span role="columnheader">
+            <span className="sr-only">Feature</span>
+          </span>
+          {columns.map((name) => {
+            const app = options?.find((item) => item.name === name);
+            return (
+              <span role="columnheader" key={name}>
+                {app ? (
+                  <a
+                    className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
+                    href={"#option-" + app.id}
+                  >
+                    <AppIcon app={app} size={24} />
+                    {name}
+                    <IconArrowRight size={15} aria-hidden />
+                  </a>
+                ) : (
+                  name
+                )}
+              </span>
+            );
+          })}
         </div>
-        {rows.map(([key, left, right]) => (
+        {rows.map(([key, ...cells]) => (
           <div
             key={key}
-            className="grid gap-3 border-t border-[var(--b-border-subtle)] py-5 md:grid-cols-[1fr_2fr_2fr] md:gap-8"
+            role="row"
+            className={
+              "grid gap-3 border-t border-[var(--b-border-subtle)] py-5 md:gap-8 " +
+              grid
+            }
           >
-            <h3 className="m-0 text-base font-semibold">{key}</h3>
-            {[left, right].map((description, i) => (
-              <p
+            <div role="rowheader" className="m-0 text-base font-medium">
+              {key}
+            </div>
+            {cells.map((description, i) => (
+              <div
+                role="cell"
                 key={columns[i]}
                 className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)]"
               >
-                <strong className="font-medium text-[var(--b-text-primary)] md:sr-only">
+                <strong className="font-medium text-[var(--b-text-primary)] md:hidden">
                   {columns[i]}
                   {" · "}
                 </strong>
@@ -232,11 +267,24 @@ function ComparisonDetails({
                     part
                   ),
                 )}
-              </p>
+              </div>
             ))}
           </div>
         ))}
-      </section>
+      </div>
+    </section>
+  );
+}
+
+function ComparisonDetails({
+  choice,
+}: {
+  choice: NonNullable<Page["choice"]>;
+}) {
+  const { columns, rows, voices, sources } = choice;
+  return (
+    <>
+      <Differences columns={columns} rows={rows} />
       <section
         id="reports"
         className="grid gap-8 border-y border-[var(--b-border-subtle)] py-8 md:grid-cols-[2fr_1fr] md:gap-14"
@@ -379,6 +427,29 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const image =
     highlight && (modDetail(highlight)?.screenshot ?? modImage(highlight));
   if (!first) throw new Error("Missing comparison items for " + guide.slug);
+  const notes = page.reading && (
+    <div
+      className={
+        "grid gap-7 border-t border-[var(--b-border-subtle)] pt-7 " +
+        (page.reading.notes.length > 1 ? "md:grid-cols-2" : "")
+      }
+    >
+      {page.reading.notes.map((note) => (
+        <section key={note.title} className="max-w-prose">
+          <h2 className="m-0 text-xl font-medium tracking-tight">
+            {note.title}
+          </h2>
+          <p className="mt-2 mb-3 leading-relaxed text-[var(--b-text-secondary)]">
+            {note.detail}
+          </p>
+          <a href={note.url} className={link}>
+            {note.label}
+            <IconArrowUpRight size={16} aria-hidden />
+          </a>
+        </section>
+      ))}
+    </div>
+  );
   const neighbors = reading[guide.slug];
   const related = alternatives
     .filter(
@@ -434,7 +505,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </div>
         </Link>
       )}
-      {!page.choice && apps.length > 1 && (
+      {page.reading?.comparison && (
+        <Differences options={apps} {...page.reading.comparison} />
+      )}
+      {!page.choice && !page.reading?.comparison && apps.length > 1 && (
         <div
           className={
             apps.length === 3
@@ -461,29 +535,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           ))}
         </div>
       )}
-      {page.reading && (
-        <div
-          className={
-            "grid gap-7 border-t border-[var(--b-border-subtle)] pt-7 " +
-            (page.reading.notes.length > 1 ? "md:grid-cols-2" : "")
-          }
-        >
-          {page.reading.notes.map((note) => (
-            <section key={note.title} className="max-w-prose">
-              <h2 className="m-0 text-xl font-medium tracking-tight">
-                {note.title}
-              </h2>
-              <p className="mt-2 mb-3 leading-relaxed text-[var(--b-text-secondary)]">
-                {note.detail}
-              </p>
-              <a href={note.url} className={link}>
-                {note.label}
-                <IconArrowUpRight size={16} aria-hidden />
-              </a>
-            </section>
-          ))}
-        </div>
-      )}
+      {single && notes}
       {apps.map((app, i) => {
         const item = page.items.at(i);
         if (!item) throw new Error("Missing comparison item for " + app.id);
@@ -561,6 +613,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </section>
         );
       })}
+      {!single && notes}
       {apps.map((app) => {
         const tasks = page.tasks.filter(
           ({ mod }) => mod.app === app.id && mod.id !== highlight?.id,
