@@ -4,6 +4,7 @@ import {
   IconArrowRight,
   IconArrowUpRight,
 } from "@tabler/icons-react";
+import { useState } from "react";
 import { Link } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
@@ -273,6 +274,76 @@ const reading: Partial<Record<string, string[]>> = {
   acrobat: ["word"],
 };
 
+function ComparisonHero({
+  apps,
+  page,
+}: {
+  apps: Comparison["apps"][number][];
+  page: Page;
+}) {
+  const [active, setActive] = useState(0);
+  const windows = apps
+    .flatMap((app, i) => {
+      const shot = i === 0 ? page.shot : appScreenshots(app).at(0);
+      return shot
+        ? [{ app, shot, alt: i === 0 ? page.imageAlt : app.name }]
+        : [];
+    })
+    .slice(0, 3);
+  const step = windows.length === 3 ? 9 : 14;
+  const offset = (windows.length - 1) * step;
+  return (
+    <div className="min-w-0">
+      <div
+        className={
+          "relative aspect-[8/5] overflow-hidden rounded-2xl bg-linear-to-br " +
+          tint(appGroups.findIndex((g) => g.id === groupForApp(apps[0])))
+        }
+      >
+        {windows.map(({ app, shot, alt }, i) => {
+          const depth = (i - active + windows.length) % windows.length;
+          return (
+            <StoreScreenshot
+              key={app.id}
+              {...shot}
+              hero
+              alt={alt}
+              className="absolute rounded-lg shadow-xl ring-1 ring-black/10 motion-safe:transition-[left,top]"
+              style={{
+                width: 90 - offset + "%",
+                left: 5 + depth * step + "%",
+                top: 7 + offset - depth * step + "%",
+                height: 86 - offset + "%",
+                objectFit: "cover",
+                objectPosition: "top left",
+                zIndex: windows.length - depth,
+              }}
+            />
+          );
+        })}
+      </div>
+      {windows.length > 1 && (
+        <div className="mt-3 flex flex-wrap justify-center gap-1">
+          {windows.map(({ app }, i) => (
+            <button
+              type="button"
+              key={app.id}
+              aria-pressed={active === i}
+              onClick={() => setActive(i)}
+              className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-sm text-[var(--b-text-secondary)] hover:bg-white/5 aria-pressed:bg-white/10 aria-pressed:text-[var(--b-text-primary)]"
+            >
+              <AppIcon app={app} size={22} />
+              <span className={i === active ? "" : "sr-only lg:not-sr-only"}>
+                {app.name}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const path = useStorePath();
   const t = useT();
@@ -300,29 +371,12 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     .slice(0, 3);
   return (
     <>
-      <div
-        className={page.choice ? "grid items-center gap-8 md:grid-cols-2" : ""}
-      >
+      <div className="grid items-center gap-8 md:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-5">
           <h1 className={title}>{page.title}</h1>
           <p className={body}>{page.description}</p>
         </div>
-        {page.choice && (
-          <Link
-            to={path(first.path)}
-            className={
-              "block rounded-2xl bg-linear-to-br p-[6%] " +
-              tint(appGroups.findIndex((g) => g.id === groupForApp(primary)))
-            }
-          >
-            <StoreScreenshot
-              {...page.shot}
-              hero
-              className="block h-auto w-full rounded-lg shadow-xl"
-              alt={page.imageAlt}
-            />
-          </Link>
-        )}
+        <ComparisonHero key={guide.slug} apps={apps} page={page} />
       </div>
       {page.choice && <ComparisonDetails choice={page.choice} />}
       {guide.slug === "tldraw" ? (
@@ -407,7 +461,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         const item = page.items.at(i);
         if (!item) throw new Error("Missing comparison item for " + app.id);
         const option = page.reading?.options[app.id];
-        const shot = !page.choice && appScreenshots(app).at(0);
+        const shot = !page.choice && appScreenshots(app).at(1);
         return (
           <section
             id={"option-" + app.id}

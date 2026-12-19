@@ -323,5 +323,8 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   const intro = html.split('id="option-excalidraw"')[0];
   expect(intro).toContain('href="#option-mermaid"');
   expect(intro).not.toContain("agentnative-app:");
-  expect(intro).not.toContain("/store-preview/apps/");
+  // oracle-change: Both editors now appear before any install action.
+  for (const app of alternatives.find((g) => g.slug === "miro")!.apps) {
+    expect(intro).toContain(appScreenshots(app)[0].src);
+  }
 });

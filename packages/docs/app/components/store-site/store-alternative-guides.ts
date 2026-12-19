@@ -14,28 +14,42 @@ type Reading = {
 
 const guides: Partial<Record<string, Reading>> = {
   arc: {
-    lead: "Arc announced a December 22, 2026 shutdown. If you have an export, check which Spaces and folders it contains before deciding how to rebuild your sidebar.",
+    lead: "Zen can import Spaces and pinned tabs directly from an Arc profile on Mac or Windows. If all you have is Arc Data Export.md, you can rebuild your sidebar one Space at a time. Both routes work without mods.",
     options: {
       zen: {
-        fit: "Organize open tabs by project in a Firefox-based browser.",
+        fit: "Bring your Arc Spaces into a Firefox-based browser with vertical tabs.",
         detail:
-          "Start with one Space from your export. Create a Zen workspace, open its most important links and pin the ones you use every day. Switch workspaces and restart the browser to check what stays visible. Test a site that depends on a Chrome extension before moving your other projects.",
+          "Try Zen’s built-in Glance for the links you used to open in Arc’s Peek. In a regular tab, hold Alt (Option on Mac) and click a link to preview it over the current page. If you miss Arc’s tab cleanup, the optional Archive idle tabs mod lets you clear old tabs in one pass and restore them later. Use Snooze tabs for a page you want back tomorrow.",
       },
     },
     notes: [
       {
-        title: "What the export contains", // i18n-ignore: English editorial edition only.
+        title: "Save a copy of your sidebar", // i18n-ignore: English editorial edition only.
         detail:
-          "While Arc is accessible, use Settings → Advanced → Export Spaces and tabs. Arc Data Export.md lists links by Space. Keep that file somewhere private. Save Easels separately. Arc says Boosts can’t be exported.",
+          "Arc set December 22, 2026 as its shutdown date. If Arc still opens, go to Settings → Advanced → Export Data. Keep Arc Data Export.md private. On Mac, save your Easels separately under Window → View Library → Easels → Export All Easels. Arc can’t export Boosts.",
         label: "Arc’s export instructions", // i18n-ignore: English editorial edition only.
         url: "https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc",
       },
       {
-        title: "If keeping your sidebar matters most", // i18n-ignore: English editorial edition only.
+        title: "Import from the original computer", // i18n-ignore: English editorial edition only.
         detail:
-          "Dia offers a direct import of Spaces, Favorites, pinned tabs and folders from Arc. If you still have the original browser data, check that route before rebuilding your setup from a Markdown file.",
-        label: "Moving from Arc to Dia", // i18n-ignore: English editorial edition only.
-        url: "https://resources.arc.net/hc/en-us/articles/44413129117591-Move-from-Arc-to-Dia",
+          "Search Zen’s settings for “Import Data” and choose Arc. Pick a profile if prompted, then select “Spaces and pinned tabs” to bring over your sidebar. Look for your Favorites in Zen’s Essentials. Check one folder against your saved links before removing Arc.",
+        label: "How Zen imports Arc profiles", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/zen-browser/desktop/blob/1.26b/src/zen/migration/ZenProfileMigrators.sys.mjs#L89-L96",
+      },
+      {
+        title: "If you only have the Markdown file", // i18n-ignore: English editorial edition only.
+        detail:
+          "The Markdown export is a list of links. Open Arc Data Export.md in a text editor. For each Space you want to keep, create a workspace in Zen’s sidebar. Open the links you use daily and pin those tabs. For a folder of reference links, open them together, select the tabs, right-click and choose “Bookmark Tabs…” to save them as a group.",
+        label: "Bookmark a group of tabs in Zen", // i18n-ignore: English editorial edition only.
+        url: "https://docs.zen-browser.app/user-manual/bookmarks",
+      },
+      {
+        title: "Check work and personal logins", // i18n-ignore: English editorial edition only.
+        detail:
+          "If you used two Arc profiles, open the same site in both Zen workspaces. Check the account menu in each. If both show the same login, assign a different default container to each workspace and open the site in fresh tabs. Containers separate cookies. History and extensions are still shared.",
+        label: "Zen workspaces and containers", // i18n-ignore: English editorial edition only.
+        url: "https://docs.zen-browser.app/user-manual/workspaces",
       },
     ],
   },

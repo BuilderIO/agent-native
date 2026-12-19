@@ -20,7 +20,7 @@ import { comparisonPage } from "../components/store-site/store-comparison";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
 import { localeAlternates } from "../lib/site-content-seo";
-import { withDefaultSocialImage } from "../seo";
+import { SITE_URL, withDefaultSocialImage } from "../seo";
 
 export async function loader({
   params,
@@ -37,11 +37,22 @@ export async function loader({
   return comparisonPage(locale, messages, guide);
 }
 
-export const meta: MetaFunction<typeof loader> = ({ loaderData: page }) => {
+export const meta: MetaFunction<typeof loader> = ({
+  loaderData: page,
+  params,
+}) => {
   if (!page) return [{ name: "robots", content: "noindex" }];
   const { title, description, path, locale, items } = page;
-  const site = "https://www.agent-native.com";
-  const url = (path: string) => site + sitePathForLocale(path, locale);
+  const image =
+    SITE_URL + "/store-preview/social/" + (params.slug ?? "index") + ".jpg";
+  const imageAlt = params.slug
+    ? items
+        .filter((item) => !item.image.startsWith("/store-preview/icons/"))
+        .slice(0, 3)
+        .map((item) => item.name)
+        .join(", ")
+    : "PhotoCraft, FigCraft, Excalidraw";
+  const url = (path: string) => SITE_URL + sitePathForLocale(path, locale);
   const crumbs: [string, string][] = [
     [page.appsLabel, "/apps"],
     [page.hub, alternativesPath],
@@ -68,7 +79,7 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData: page }) => {
             page.path !== alternativesPath ? "SoftwareApplication" : "WebPage",
           name: item.name,
           url: url(item.path),
-          image: site + item.image,
+          image: SITE_URL + item.image,
           description: item.features?.join(". ") ?? item.description,
         },
       })),
@@ -78,12 +89,22 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData: page }) => {
     [
       { title: title + " | Agent-Native" },
       { name: "description", content: description },
-      { property: "og:image", content: site + page.shot.src },
-      { property: "og:image:width", content: String(page.shot.width) },
-      { property: "og:image:height", content: String(page.shot.height) },
-      { property: "og:image:alt", content: page.imageAlt },
-      { name: "twitter:image", content: site + page.shot.src },
-      { name: "twitter:image:alt", content: page.imageAlt },
+      { name: "robots", content: "max-image-preview:large" },
+      { property: "og:title", content: title },
+      { property: "og:type", content: params.slug ? "article" : "website" },
+      { property: "og:locale", content: locale.replace("-", "_") },
+      ...DOCS_LOCALES.filter((other) => other !== locale).map((other) => ({
+        property: "og:locale:alternate",
+        content: other.replace("-", "_"),
+      })),
+      { property: "og:image", content: image },
+      { property: "og:image:secure_url", content: image },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: imageAlt },
+      { name: "twitter:image", content: image },
+      { name: "twitter:image:alt", content: imageAlt },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
       {
@@ -97,7 +118,7 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData: page }) => {
         "script:ld+json": { "@context": "https://schema.org", "@graph": graph },
       },
     ],
-    site + page.shot.src,
+    image,
   );
 };
 
