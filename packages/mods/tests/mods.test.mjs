@@ -180,6 +180,34 @@ test("clone, plan, apply, edit a real conflict, verify, remove and roll back wit
     "first and second changed",
   );
 });
+test("a failed ref update cannot turn verification into publication or replay an older edit", (t) => {
+  const { repo, call, mod } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const one = run(["add", mod("first")]);
+  const clash = run(["add", mod("second")], 4);
+  const file = join(clash.candidate, "item.txt");
+  const resolve = (mode, code) => run(["resolve", clash.operation, mode], code);
+
+  writeFileSync(file, "first and second\n");
+  resolve("--verify");
+  const lock = join(rootOf(repo).common, "refs/heads", one.branch + ".lock");
+  writeFileSync(lock, "", { flag: "wx" });
+  assert.match(resolve("--commit", 1).error, /cannot lock ref/);
+  rmSync(lock);
+  assert.equal(run(["status"]).commit, one.commit);
+
+  writeFileSync(file, "first and second revised\n");
+  resolve("--commit", 3);
+  assert.equal(resolve("--verify").state, "verified");
+  assert.equal(run(["status"]).commit, one.commit);
+  const result = resolve("--commit");
+  assert.equal(
+    git(repo, "show", result.branch + ":item.txt"),
+    "first and second revised",
+  );
+  assert.equal(existsSync(clash.candidate), false);
+  assert.equal(run(["rollback"]).payload, one.payload);
+});
 test("retry after a stopped writer removes only its clean unpublished checkout", (t) => {
   if (process.platform !== "linux" && process.platform !== "darwin")
     return t.skip("Lease recovery requires a boot identifier");

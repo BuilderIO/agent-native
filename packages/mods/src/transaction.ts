@@ -68,6 +68,7 @@ interface Operation {
   steps: Change[];
   verified?: string;
   result?: string;
+  retry?: { cursor: string; step: Change; verified: string };
 }
 export function project(dir: string) {
   const { root, common } = rootOf(dir);
@@ -227,6 +228,7 @@ export function project(dir: string) {
       }
   }
   function apply(o: Operation, mode?: "verify" | "commit") {
+    const resolving = mode === "commit";
     const dir = o.workspace;
     guard(o);
     check(
@@ -342,6 +344,10 @@ export function project(dir: string) {
       }
       if (mode === "commit")
         check(o.verified === after, "Candidate changed. Verify it again.", 3);
+      // The receipt reaches disk before Git moves the ref. Keep the last
+      // checked step so a retry must pass through verification again.
+      if (resolving && o.steps.length === 1)
+        o.retry = { cursor: o.cursor, step, verified: after };
       o.cursor = commit(
         after,
         o.cursor,
@@ -524,7 +530,13 @@ export function project(dir: string) {
       if (o.result) {
         check(oid(o.result), "Invalid journal result", 3);
         if (target() === o.result) return { operation: id, ...status() };
-        return publish(o, o.result);
+        guard(o);
+        check(o.retry, "Interrupted operation. Start the change again.", 3);
+        o.cursor = o.retry.cursor;
+        o.steps = [o.retry.step];
+        o.verified = o.retry.verified;
+        delete o.retry;
+        delete o.result;
       }
       return apply(o, mode);
     });
@@ -543,6 +555,7 @@ export function project(dir: string) {
         old = previous.expected || previous.head;
       const result = commit(tree(old), expected, "Roll back source mods");
       const { stack } = state(old);
+      delete previous.retry;
       return publish({ ...previous, id, expected, head, root, stack }, result);
     });
   }
