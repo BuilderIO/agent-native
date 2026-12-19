@@ -554,7 +554,12 @@ it("offers the Linux x64 download on the Immich listing", () => {
 
 it.each([
   ["code-server-modern-workbench", "app/code-server"],
-  ["codeedit-focused-defaults", "?tab=apps&q=codeedit"],
+  // oracle-change: Desktop retired settings-only offers and added these editor tools.
+  ["codeedit-review-changes", "?tab=apps&q=codeedit"],
+  ["compositor-compare-edits", "?tab=apps&q=compositor"],
+  ["helio-arpeggio-patterns", "?tab=apps&q=helio"],
+  ["lapce-review-changes", "?tab=apps&q=lapce"],
+  ["rustyfiles-compare-folders", "?tab=apps&q=rustyfiles"],
   ["audacity-detect-plosives", "app/audacity"],
   ["musescore-check-page-turns", "app/musescore"],
 ])(
