@@ -36,7 +36,7 @@ export function installSkills(
     "--no-lockfile",
     ...(agent ? ["--agent", agent] : []),
     ...(global ? ["--global"] : []),
-    ...(yes ? ["--yes"] : []),
+    ...(yes ? ["--yes", "--json"] : []),
   ];
   const npm = process.env.npm_execpath;
   const viaNpm =
@@ -49,10 +49,48 @@ export function installSkills(
   const result = spawnSync(
     viaNpm ? process.execPath : "npx",
     viaNpm ? [viaNpm, ...args] : args,
-    { stdio: ["inherit", json ? 2 : "inherit", "inherit"] },
+    {
+      encoding: "utf8",
+      stdio: ["inherit", yes ? "pipe" : "inherit", "inherit"],
+    },
   );
   if (result.error) throw result.error;
-  if (result.status !== 0) throw new Failure(1, "Skill installer failed");
   // The interactive installer prints its own outcome and exits zero even on cancellation.
-  return yes ? { skills: skillNames } : {};
+  if (!yes) {
+    check(result.status === 0, "Skill installer failed", 1);
+    return {};
+  }
+
+  // Project exclusions also exit zero. Only claim skills installed for an agent.
+  check(result.stdout, "Skill installer failed", 1);
+  let report: unknown;
+  try {
+    report = JSON.parse(result.stdout);
+  } catch {
+    throw new Failure(1, "Invalid skill installer report");
+  }
+  check(Array.isArray(report), "Invalid skill installer report", 1);
+  const skills = skillNames.filter((name) =>
+    report.some(
+      (entry) =>
+        entry?.name === name &&
+        entry.status === "installed" &&
+        Array.isArray(entry.agents) &&
+        entry.agents.length > 0,
+    ),
+  );
+  const missing = skillNames.filter((name) => !skills.includes(name));
+  if (result.status !== 0 || missing.length) {
+    const reason = report.find(
+      (entry) => typeof entry?.error === "string",
+    )?.error;
+    const message = missing.length
+      ? "Skills not installed: " + missing.join(", ")
+      : "Skill installer failed";
+    throw new Failure(1, reason ? message + ". " + reason : message, {
+      skills,
+      missing,
+    });
+  }
+  return { skills };
 }
