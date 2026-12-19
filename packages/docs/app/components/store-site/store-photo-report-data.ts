@@ -68,7 +68,7 @@ const reports: Partial<Record<string, Report>> = {
         "Open a layered PSD",
         "verified",
         "verified",
-        "Photoshop and a modified build of PhotoCraft 0.24.6 both opened the Riviera poster with five separate layers. Its lettering is made of pixels, so you can’t retype it.",
+        "Photoshop and the standard web version of PhotoCraft both opened the Riviera poster with five separate layers. Its lettering is made of pixels, so you can’t retype it.",
         samples + "riviera.psd",
         psd,
       ],
@@ -77,7 +77,7 @@ const reports: Partial<Record<string, Report>> = {
         "Layer masks",
         "verified",
         "verified",
-        "Both editors let you hide part of a layer without erasing it.",
+        "Both editors let you hide part of a layer without erasing it. PhotoCraft kept a blank mask when we reopened the PSD. We haven’t checked painted edges.",
         photo + "#L119-L125",
         adobe + "create-masks/layer-masks/edit-and-refine-layer-masks.html",
       ],
@@ -86,7 +86,7 @@ const reports: Partial<Record<string, Report>> = {
         "Curves adjustment layers",
         "verified",
         "verified",
-        "Reopen the curve to change the contrast without altering the original pixels.",
+        "PhotoCraft reopened the Curves controls. We left the curve at its default, so we can’t say whether custom points survive.",
         photo + "#L103-L105",
         adobe +
           "adjust-color/color-corrections/apply-color-adjustments-with-adjustments-panel.html",
@@ -96,7 +96,7 @@ const reports: Partial<Record<string, Report>> = {
         "Editable filters",
         "verified",
         "verified",
-        "In both editors, filters applied to a Smart Object can be adjusted later.",
+        "We could still adjust Gaussian Blur on a Smart Object after reopening the PSD in PhotoCraft. Support varies by filter.",
         photo,
         adjustments,
       ],
@@ -126,7 +126,7 @@ const reports: Partial<Record<string, Report>> = {
         "Text and masks in saved PSDs",
         "unknown",
         "verified",
-        "Opening a PSD is only half the job. We haven’t confirmed that Photoshop can still edit both after PhotoCraft saves the file.",
+        "New text stayed editable in PhotoCraft and a blank mask reopened. We haven’t confirmed that Photoshop can edit both.",
         pinned + "/docs/file-format-parity.md",
         psd,
       ],
@@ -262,7 +262,10 @@ export type FeatureGrid = {
   }[];
 };
 export function featureReport(slug: string): FeatureGrid | undefined {
-  const editing = ["layout", "components", "libraries", "inspection", "fig"];
+  const editing =
+    slug === "photoshop"
+      ? ["masks", "curves", "smart-filters", "history"]
+      : ["layout", "components", "libraries", "inspection", "fig"];
   const pair = reports[slug];
   if (!pair) return groupReport(slug);
   return {
@@ -274,14 +277,17 @@ export function featureReport(slug: string): FeatureGrid | undefined {
       note,
       sources:
         id === "open-psd"
-          ? ["photocraft/README.md", "photocraft/photoshop/README.md"].map(
-              (path) => evidenceUrl.replace("/README.md", "/" + path),
-            )
-          : slug === "figma" && editing.includes(id)
+          ? [
+              "photocraft/editing/README.md",
+              "photocraft/photoshop/README.md",
+            ].map((path) => evidenceUrl.replace("/README.md", "/" + path))
+          : editing.includes(id)
             ? [
                 evidenceUrl.replace(
                   "/README.md",
-                  "/figcraft/editing/README.md",
+                  slug === "photoshop"
+                    ? "/photocraft/editing/README.md"
+                    : "/figcraft/editing/README.md",
                 ),
                 b,
               ]
@@ -290,14 +296,15 @@ export function featureReport(slug: string): FeatureGrid | undefined {
       tested:
         id === "open-psd"
           ? [0, 1]
-          : slug === "figma" && ["shapes", "pdf", ...editing].includes(id)
+          : editing.includes(id) ||
+              (slug === "figma" && ["shapes", "pdf"].includes(id))
             ? [0]
             : [],
     })),
   };
 }
 export const evidenceUrl =
-  "https://github.com/BuilderIO/agent-native/blob/34acff3059c2320064a4ad654c71c749a6fdf1de/packages/docs/scripts/store-evidence/README.md";
+  "https://github.com/BuilderIO/agent-native/blob/9537af6f831e2a716c6560ce02826e144d6f6a8d/packages/docs/scripts/store-evidence/README.md";
 export const evidenceNote =
   "Checks indicate support confirmed in testing or from project and extension sources. Expand a row for evidence and limitations.";
 export function featureReportMarkdown(slug: string) {

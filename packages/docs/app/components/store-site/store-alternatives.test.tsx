@@ -79,7 +79,9 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain("mod=photocraft-history-wipe");
   expect(html).toContain("Unverified");
   expect(html).toContain("Toggle Last State");
-  expect(html).toContain("modified build of PhotoCraft");
+  // oracle-change: We also opened Riviera in the official, unmodified web release.
+  expect(html).toContain("standard web version of PhotoCraft");
+  expect(html).toContain("photocraft/editing/README.md");
   // oracle-change: One support mark accepts primary sources or direct results.
   expect(html).toContain(
     "support confirmed in testing or from project and extension sources",

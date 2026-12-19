@@ -115,6 +115,12 @@ it.each(["photocraft", "figcraft", "miro", "vs-code"])(
     }
     if (app === "photocraft") {
       expect(
+        view.getByRole("link", {
+          name: /PhotoCraft · Reddit · 30 Positive, 19 Mixed, 28 Negative/,
+        }),
+      ).toBeTruthy();
+      expect(view.getByText(/66 of 77 Reddit reports/)).toBeTruthy();
+      expect(
         view.getByText(/supplied 13 of the 25 positive Reddit reports/),
       ).toBeTruthy();
       expect(
@@ -212,4 +218,15 @@ it("keeps verified file operations separate from untested cross-app handoff", as
     groupReport("miro")!.rows.find((row) => row.id === "sticky-notes")!
       .values[1],
   ).toBe("partial");
+});
+
+it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
+  const { featureReport } = await import("./store-photo-report-data");
+  const rows = featureReport("photoshop")!.rows;
+  for (const id of ["masks", "curves", "smart-filters", "history"]) {
+    const row = rows.find((item) => item.id === id)!;
+    expect(row.tested).toEqual([0]);
+    expect(row.sources[0]).toContain("/photocraft/editing/README.md");
+  }
+  expect(rows.find((item) => item.id === "psd-handoff")!.tested).toEqual([]);
 });

@@ -200,6 +200,18 @@ export function CommunityReports({ app }: { app: string }) {
                   }
                 />
               </p>
+              {id === "photocraft" && (
+                <p className="mt-2 mb-0 text-sm leading-relaxed text-[var(--b-text-secondary)]">
+                  66 of 77 Reddit reports came from{" "}
+                  <a
+                    className="underline underline-offset-4"
+                    href={directory + "photocraft.md#reddit"}
+                  >
+                    r/ArtCraftAI
+                  </a>
+                  .
+                </p>
+              )}
               {id === "figma" && (
                 <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
                   <a
