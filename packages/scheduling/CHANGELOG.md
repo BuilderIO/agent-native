@@ -1,5 +1,13 @@
 # @agent-native/scheduling
 
+## 0.4.22
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/toolkit@0.245.3
+
 ## 0.4.21
 
 ### Patch Changes
@@ -1573,16 +1581,5 @@
 - Updated dependencies [7a9238c]
 - Updated dependencies [ccad889]
   - @agent-native/toolkit@0.20.0
-
-## 0.1.61
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- b7c56a1: Harden security across CLI action runners and scheduling actions: safely tokenize and quote CLI arguments in fallback action routes to prevent shell command injection, require viewer access on routing form responses, and enforce access checks on event type ID queries.
-- Updated dependencies [35eb1e6]
-- Updated dependencies [4676e71]
-- Updated dependencies
-  - @agent-native/toolkit@0.19.7
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

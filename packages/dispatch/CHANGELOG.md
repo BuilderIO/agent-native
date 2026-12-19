@@ -1,5 +1,15 @@
 # @agent-native/dispatch
 
+## 0.43.22
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.245.3
+  - @agent-native/design-system@0.245.3
+  - @agent-native/toolkit@0.245.3
+
 ## 0.43.21
 
 ### Patch Changes
@@ -1926,16 +1936,5 @@
 - Updated dependencies [7a9238c]
 - Updated dependencies [ccad889]
   - @agent-native/toolkit@0.20.0
-
-## 0.36.1
-
-### Patch Changes
-
-- b7c56a1: Settings → Integrations → Keys now reports the value each app actually uses and where it comes from (personal, workspace, Vault, or environment) instead of only the row it wrote itself, so keys synced from the Dispatch Vault no longer look unset. The "+ New" menu keeps a custom-key row visible and turns typed text into a custom key. The Dispatch Vault add/edit dialogs are key-first, and its access card explains how apps see Vault keys.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [35eb1e6]
-- Updated dependencies [4676e71]
-- Updated dependencies
-  - @agent-native/toolkit@0.19.7
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

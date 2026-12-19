@@ -1,5 +1,14 @@
 # @agent-native/toolkit
 
+## 0.245.3
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.245.3
+  - @agent-native/design-system@0.245.3
+
 ## 0.245.2
 
 ### Patch Changes
@@ -2171,13 +2180,5 @@
 - Release all public npm packages with a patch version bump.
 - 7a9238c: Support `.eml` chat attachments and present upload errors in a compact, dismissible banner.
 - ccad889: Add an `unstyled` mode to `SharedRichEditor` so hosts can edit text in place without the shared prose typography or wrapper box.
-
-## 0.19.7
-
-### Patch Changes
-
-- 35eb1e6: Align dropdown submenu trigger icon spacing with menu items (`gap-2`).
-- 4676e71: Show popular OpenRouter models in the chat picker and preserve custom selections.
-- Release all public npm packages with a patch version bump.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

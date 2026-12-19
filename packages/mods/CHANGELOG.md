@@ -1,5 +1,13 @@
 # @agent-native/mods
 
+## 0.1.3
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- bad0af8: Use `npx an-mod` consistently in CLI help, the quickstart and the command reference.
+- b3000de: Keep `npx an-mod` as the command and use `@agent-native/mod` for its implementation. Existing releases remain installable.
+
 ## 0.1.2
 
 ### Patch Changes
