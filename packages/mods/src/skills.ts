@@ -62,7 +62,7 @@ export function installSkills(
     return {};
   }
 
-  // Project exclusions also exit zero. Only claim skills installed for an agent.
+  // Project exclusions also exit zero.
   check(result.stdout, "Skill installer failed", 1);
   let report: unknown;
   try {
@@ -71,13 +71,20 @@ export function installSkills(
     throw new Failure(1, "Invalid skill installer report");
   }
   check(Array.isArray(report), "Invalid skill installer report", 1);
+  // A category conflict can omit one agent from an otherwise installed skill.
+  const installed = report.filter(
+    (entry) =>
+      skillNames.includes(entry?.name) &&
+      entry.status === "installed" &&
+      Array.isArray(entry.agents),
+  );
+  const agents = [...new Set(installed.flatMap((entry) => entry.agents))];
   const skills = skillNames.filter((name) =>
-    report.some(
+    installed.some(
       (entry) =>
-        entry?.name === name &&
-        entry.status === "installed" &&
-        Array.isArray(entry.agents) &&
-        entry.agents.length > 0,
+        entry.name === name &&
+        agents.length > 0 &&
+        agents.every((agent) => entry.agents.includes(agent)),
     ),
   );
   const missing = skillNames.filter((name) => !skills.includes(name));
@@ -86,7 +93,9 @@ export function installSkills(
       (entry) => typeof entry?.error === "string",
     )?.error;
     const message = missing.length
-      ? "Skills not installed: " + missing.join(", ")
+      ? (agents.length > 1
+          ? "Skills not installed for all agents: "
+          : "Skills not installed: ") + missing.join(", ")
       : "Skill installer failed";
     throw new Failure(1, reason ? message + ". " + reason : message, {
       skills,
