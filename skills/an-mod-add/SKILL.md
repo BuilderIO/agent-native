@@ -17,4 +17,6 @@ A `<ref>` is a Store ID, a local mod folder, `owner/repo/path@ref`, `github:owne
 4. From the original target run `npx an-mod resolve <operation> --verify --json`, then `npx an-mod resolve <operation> --commit --json`. Repeat for a later conflict. Reverify if the candidate changed.
 5. Inspect `git diff HEAD <branch>` and the tracked lock. Test the feature from a separate checkout, or use `open` for a managed app. Report the branch, checks and any unverified behavior. Do not merge or push without authorization.
 
+For ⌘I inside Ghostty on macOS without Desktop, use the source package `BuilderIO/agent-native/mods/ghostty-natural-language-terminal` with a compatible Ghostty 1.4.0 checkout. Inspect and plan it as above. Build the resulting branch separately and check that Escape dismisses the panel and Insert adds text without submitting it. Keep the original signed app and shell configuration intact. Report whether the custom build was actually opened and tested.
+
 Use `remove <id>...` to reverse specific changes or `rollback` to restore the previous stack. Confirm the resulting payload and the original checkout's status.
