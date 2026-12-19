@@ -75,11 +75,11 @@ const trials = [
     image: "/store-preview/samples/lightcraft-compare.png",
     width: 1440,
     height: 960,
-    alt: "Two photos of the same lunar bootprint in LightCraft, one upright and one tilted.",
+    alt: "LightCraft shows the upright bootprint on the left and the angled shot on the right. The angled shot has five stars and a pick flag.",
     instructions:
-      "These shots look nearly identical in a filmstrip. Put them side by side and the angle of the bootprint jumps out. Zoom in on the tread and you can judge the detail in both photos without losing your place.",
+      "Download both JPEGs and import them into LightCraft. Select the pair, open Compare and zoom in on the tread. Both views move together. Which angle makes the ridges easier to see?",
     check:
-      "When you’ve chosen a favorite, click its thumbnail before exporting. In LightCraft, flagging a photo as a pick still leaves both shots selected.",
+      "Flagging your favorite leaves both photos selected. To export just your pick, click its thumbnail first.",
     caption: // i18n-ignore: English editorial exercise
       "Buzz Aldrin photographed the same bootprint from two angles during Apollo 11. Photos courtesy of NASA.",
     samples: [
