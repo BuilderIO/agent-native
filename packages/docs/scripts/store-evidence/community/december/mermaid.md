@@ -4,7 +4,7 @@
 
 ## Hacker News
 
-20 positive · 9 mixed · 13 negative
+26 positive · 12 mixed · 16 negative
 
 - [2026-12-11 · positive](https://news.ycombinator.com/item?id=50850062) · Found it easier to spot state machine edge cases in a diagram.
 - [2026-10-28 · positive](https://news.ycombinator.com/item?id=50278665) · Used diagrams to think through requirements before writing code.
@@ -48,6 +48,18 @@
 - [2025-07-01 · mixed](https://news.ycombinator.com/item?id=44434069) · Disliked syntax and appearance but appreciated static site support.
 - [2025-06-06 · negative](https://news.ycombinator.com/item?id=44203442) · Had text clipped or obscured in Markdown diagrams.
 - [2025-05-24 · negative](https://news.ycombinator.com/item?id=44078521) · Found text diagramming tools insufficient for work.
+- [2026-12-10 · positive](https://news.ycombinator.com/item?id=50845603) · Asking an AI coding tool for Mermaid diagrams proved really helpful in practice, with native rendering a pleasant surprise and sequence diagrams the commenter's go-to request.
+- [2026-10-23 · positive](https://news.ycombinator.com/item?id=50212771) · After experimenting more often with Mermaid in a notes vault, the commenter finds markup far less time-consuming than a canvas plugin for illustrating networks, helped by LLMs writing the markup from context.
+- [2026-10-18 · mixed](https://news.ycombinator.com/item?id=50145290) · The commenter got better diagram results with D2 but notes it is not as ubiquitous as Mermaid.
+- [2026-10-18 · negative](https://news.ycombinator.com/item?id=50145018) · The commenter consistently finds Mermaid output hard to read compared with a newer rendering approach for the same diagrams.
+- [2026-10-18 · negative](https://news.ycombinator.com/item?id=50141285) · The commenter switched away because a competing text diagram language offered easier syntax, while also objecting to Mermaid's AI push.
+- [2026-10-14 · negative](https://news.ycombinator.com/item?id=50097303) · The commenter greatly dislikes Mermaid because diagrams over about six nodes become a spaghetti mess, layout is barely influenceable, and lines collide with labels and nodes.
+- [2026-08-30 · positive](https://news.ycombinator.com/item?id=49496750) · The commenter has been using Mermaid to build attack trees kept up to date while exploring a codebase for vulnerabilities, a practice predating LLMs that is now much faster.
+- [2025-12-17 · positive](https://news.ycombinator.com/item?id=46299014) · From the commenter's experience, an AI assistant is really good at one-shotting Mermaid UML diagrams, making them a practical representation choice by diagram type.
+- [2025-11-27 · mixed](https://news.ycombinator.com/item?id=46070892) · The commenter's own Mermaid diagrams look less pretty than coworkers' Miro diagrams, but are composable, version-controlled, and many times faster to create for complex diagrams.
+- [2025-11-24 · positive](https://news.ycombinator.com/item?id=46033899) · Discovering Mermaid changed how the commenter communicates and iterates on flows and higher-level designs.
+- [2024-12-18 · positive](https://news.ycombinator.com/item?id=42447541) · The commenter reports having had success getting LLMs to produce Mermaid.js output for a different use case.
+- [2024-12-06 · mixed](https://news.ycombinator.com/item?id=42340563) · After using Mermaid for years, the commenter found a timeline-focused alternative instantly easier for that kind of diagram.
 
 ## Reddit
 

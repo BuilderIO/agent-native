@@ -306,5 +306,68 @@
     "sentiment": "mixed",
     "summary": "Liked it for live discussions but chose another tool for more detailed diagrams.",
     "topic": "collaboration"
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=41506518",
+    "date": "2024-09-10",
+    "sentiment": "positive",
+    "topic": "AI-assisted Mermaid drafting",
+    "summary": "Uses the built-in AI feature to generate a Mermaid starting point despite not knowing the syntax well, then tweaks and extends the result."
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=44362743",
+    "date": "2025-06-24",
+    "sentiment": "mixed",
+    "topic": "self-hosting via Nextcloud",
+    "summary": "Found self-hosting through Nextcloud the best experience, with a file-based workflow and working collaboration, despite a finicky setup involving reverse proxies."
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=45295286",
+    "date": "2025-09-18",
+    "sentiment": "mixed",
+    "topic": "iPad support",
+    "summary": "Used it alongside a rival canvas tool for quick spec work but was surprised by poor iPad support, finding the website workable yet clunkier than a native app."
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=47571853",
+    "date": "2026-03-30",
+    "sentiment": "negative",
+    "topic": "AI diagram generation quality",
+    "summary": "Tried the MCP integration shortly after release and found the generated diagrams too raw and unpolished, sticking with Mermaid for now."
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=47573911",
+    "date": "2026-03-30",
+    "sentiment": "mixed",
+    "topic": "feature limits",
+    "summary": "Has used it for years and loves it but often reaches for more powerful tools at its limits, asking for basics such as bold and italic text."
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=47573924",
+    "date": "2026-03-30",
+    "sentiment": "positive",
+    "topic": "embedding in a personal project",
+    "summary": "Embedded it in a personal project to add version-control integration and rates it among the highest-quality tools in their workflow for staying out of the way."
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=47574093",
+    "date": "2026-03-30",
+    "sentiment": "positive",
+    "topic": "low-friction sketching at work",
+    "summary": "Used it weekly at a contracted workplace to sketch ideas for communication and found it excellent for low-friction sketches, contrasting with the heavier replacement later adopted."
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=48958044",
+    "date": "2026-07-18",
+    "sentiment": "positive",
+    "topic": "todo and thought board",
+    "summary": "Now uses it as a todo and thought board at work after spending too much time organising in a notes app."
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=50526714",
+    "date": "2026-11-17",
+    "sentiment": "positive",
+    "topic": "custom diagrams versus strict modelling",
+    "summary": "Tried structured C4 modelling a few times but was annoyed by its strictness, preferring a custom diagram in this tool that shows only what they intend even though it will not auto-update."
   }
 ]

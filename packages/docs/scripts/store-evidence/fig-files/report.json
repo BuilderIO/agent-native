@@ -1,0 +1,4097 @@
+{
+  "versions": {
+    "FigCraft": "0.21.0",
+    "OpenPencil": "0.18.0"
+  },
+  "timing": "Cold CLI elapsed ms including startup, import, info and JSON serialization. One sequential invocation per app per file.",
+  "results": [
+    {
+      "id": "grida-blank",
+      "source": "https://github.com/gridaco/grida/blob/d8dd4912485aaf1444bcc21cab4c002f0a363ca4/fixtures/test-fig/L0/blank.fig",
+      "commit": "d8dd4912485aaf1444bcc21cab4c002f0a363ca4",
+      "license": "Apache-2.0",
+      "licenseURL": "https://github.com/gridaco/grida/blob/d8dd4912485aaf1444bcc21cab4c002f0a363ca4/LICENSE",
+      "bytes": 25924,
+      "sha256": "509bd292c62bdffdd13a3105f63a8584907749fdb2b22b05e768ae7296de09b5",
+      "file": "files/grida-blank.fig",
+      "thumbnail.png": "thumbnails/grida-blank.png",
+      "meta.json": "thumbnails/grida-blank.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 45.38,
+        "log": "logs/grida-blank.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/grida-blank.fig",
+          "images": 0,
+          "missingFonts": [],
+          "name": "blank",
+          "nodes": 1,
+          "notes": [],
+          "pages": [
+            {
+              "frames": [],
+              "id": 2,
+              "name": "Page 1",
+              "nodes": 0,
+              "topLevel": 0
+            }
+          ],
+          "styles": 0,
+          "variables": 0
+        },
+        "defaultExport": {
+          "exit": 1,
+          "ms": 12.55,
+          "log": "logs/grida-blank.FigCraft.render",
+          "diagnostic": "error: the page is empty: nothing to render\n",
+          "scale": 12.5,
+          "output": "renders/grida-blank.FigCraft.png"
+        },
+        "region": {
+          "exit": 0,
+          "ms": 18.14,
+          "log": "logs/grida-blank.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/grida-blank.FigCraft.png",
+        "rawSize": [
+          400,
+          400
+        ]
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 903.97,
+        "log": "logs/grida-blank.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:1",
+              "name": "Page 1",
+              "nodes": 0
+            }
+          ],
+          "totalNodes": 0,
+          "types": {},
+          "fonts": []
+        },
+        "defaultExport": {
+          "exit": 1,
+          "ms": 629.38,
+          "log": "logs/grida-blank.OpenPencil.render",
+          "diagnostic": "Error: Nothing to export\n    at Object.exportContent (file://./node_modules/@open-pencil/core/dist/io/formats/raster/adapter.js:64:21)\n    at async exportFromFile (file://./node_modules/@open-pencil/cli/dist/commands-Orh5vezL.mjs:1778:28)\n    at async Object.run (file://./node_modules/@open-pencil/cli/dist/commands-Orh5vezL.mjs:1919:8)\n    at async runCommand (file://./node_modules/citty/dist/index.mjs:228:47)\n    at async runCommand (file://./node_modules/citty/dist/index.mjs:217:5)\n    at async runMain (file://./node_modules/citty/dist/index.mjs:394:10) \n\n",
+          "scale": 12.5,
+          "output": "renders/grida-blank.OpenPencil.png"
+        },
+        "region": {
+          "page": "Page 1",
+          "index": 0,
+          "subject": {
+            "pageId": "0:1"
+          },
+          "scale": 12.5,
+          "parseMs": 26.410708,
+          "totalMs": 48.55599999999998
+        },
+        "regionPNG": "matched/grida-blank.OpenPencil.png",
+        "rawSize": [
+          400,
+          400
+        ]
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.9607843160629272,
+            "g": 0.9607843160629272,
+            "b": 0.9607843160629272,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 400,
+            "height": 400
+          },
+          "render_coordinates": {
+            "x": 0,
+            "y": 0,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "page": "Page 1",
+        "scale": 12.5
+      },
+      "excluded": "Blank document"
+    },
+    {
+      "id": "grida-components",
+      "source": "https://github.com/gridaco/grida/blob/d8dd4912485aaf1444bcc21cab4c002f0a363ca4/fixtures/test-fig/L0/components.fig",
+      "commit": "d8dd4912485aaf1444bcc21cab4c002f0a363ca4",
+      "license": "Apache-2.0",
+      "licenseURL": "https://github.com/gridaco/grida/blob/d8dd4912485aaf1444bcc21cab4c002f0a363ca4/LICENSE",
+      "bytes": 29545,
+      "sha256": "1fbdc089f3ab1ad5f7866d7ee37c096de34cb3c07ec26222991f4954dc022437",
+      "file": "files/grida-components.fig",
+      "thumbnail.png": "thumbnails/grida-components.png",
+      "meta.json": "thumbnails/grida-components.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 12.51,
+        "log": "logs/grida-components.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/grida-components.fig",
+          "images": 0,
+          "missingFonts": [],
+          "name": "components",
+          "nodes": 17,
+          "notes": [],
+          "pages": [
+            {
+              "frames": [
+                {
+                  "height": 100.0,
+                  "id": 3,
+                  "name": "red",
+                  "type": "COMPONENT",
+                  "width": 100.0
+                },
+                {
+                  "height": 100.0,
+                  "id": 4,
+                  "name": "blue",
+                  "type": "COMPONENT",
+                  "width": 100.0
+                }
+              ],
+              "id": 2,
+              "name": "components",
+              "nodes": 2,
+              "topLevel": 2
+            },
+            {
+              "frames": [
+                {
+                  "height": 260.0,
+                  "id": 6,
+                  "name": "components-set",
+                  "type": "COMPONENT_SET",
+                  "width": 140.0
+                }
+              ],
+              "id": 5,
+              "name": "components-set",
+              "nodes": 3,
+              "topLevel": 1
+            },
+            {
+              "frames": [
+                {
+                  "height": 100.0,
+                  "id": 10,
+                  "name": "red",
+                  "type": "INSTANCE",
+                  "width": 100.0
+                },
+                {
+                  "height": 100.0,
+                  "id": 11,
+                  "name": "blue",
+                  "type": "INSTANCE",
+                  "width": 100.0
+                },
+                {
+                  "height": 100.0,
+                  "id": 12,
+                  "name": "components-set",
+                  "type": "INSTANCE",
+                  "width": 100.0
+                },
+                {
+                  "height": 100.0,
+                  "id": 13,
+                  "name": "components-set",
+                  "type": "INSTANCE",
+                  "width": 100.0
+                }
+              ],
+              "id": 9,
+              "name": "instances",
+              "nodes": 4,
+              "topLevel": 4
+            },
+            {
+              "frames": [
+                {
+                  "height": 100.0,
+                  "id": 15,
+                  "name": "red",
+                  "type": "INSTANCE",
+                  "width": 100.0
+                },
+                {
+                  "height": 100.0,
+                  "id": 16,
+                  "name": "blue",
+                  "type": "INSTANCE",
+                  "width": 100.0
+                },
+                {
+                  "height": 100.0,
+                  "id": 17,
+                  "name": "components-set",
+                  "type": "INSTANCE",
+                  "width": 100.0
+                },
+                {
+                  "height": 100.0,
+                  "id": 18,
+                  "name": "components-set",
+                  "type": "INSTANCE",
+                  "width": 100.0
+                }
+              ],
+              "id": 14,
+              "name": "instances-with-overrides",
+              "nodes": 4,
+              "topLevel": 4
+            }
+          ],
+          "styles": 0,
+          "variables": 0
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 13.3,
+          "log": "logs/grida-components.FigCraft.render",
+          "diagnostic": "",
+          "scale": 1.6,
+          "output": "renders/grida-components.FigCraft.png",
+          "size": [
+            400,
+            160
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 10.65,
+          "log": "logs/grida-components.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/grida-components.FigCraft.png",
+        "rawSize": [
+          400,
+          400
+        ],
+        "metrics": {
+          "mae": 0.0,
+          "pctOver16": 0.0,
+          "diff": "diffs/grida-components.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 586.69,
+        "log": "logs/grida-components.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "1:6",
+              "name": "components",
+              "nodes": 2
+            },
+            {
+              "id": "0:1",
+              "name": "components-set",
+              "nodes": 3
+            },
+            {
+              "id": "1:13",
+              "name": "instances",
+              "nodes": 4
+            },
+            {
+              "id": "11:4",
+              "name": "instances-with-overrides",
+              "nodes": 4
+            }
+          ],
+          "totalNodes": 13,
+          "types": {
+            "COMPONENT": 4,
+            "COMPONENT_SET": 1,
+            "INSTANCE": 8
+          },
+          "fonts": []
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 614.2,
+          "log": "logs/grida-components.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 1.6,
+          "output": "renders/grida-components.OpenPencil.png",
+          "size": [
+            400,
+            160
+          ]
+        },
+        "region": {
+          "page": "instances-with-overrides",
+          "index": 3,
+          "subject": {
+            "pageId": "1:6"
+          },
+          "scale": 1.6,
+          "parseMs": 10.499707999999998,
+          "totalMs": 20.139291000000014
+        },
+        "regionPNG": "matched/grida-components.OpenPencil.png",
+        "rawSize": [
+          400,
+          400
+        ],
+        "metrics": {
+          "mae": 0.2877,
+          "pctOver16": 1.57,
+          "diff": "diffs/grida-components.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.9607843160629272,
+            "g": 0.9607843160629272,
+            "b": 0.9607843160629272,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 400,
+            "height": 400
+          },
+          "render_coordinates": {
+            "x": 0,
+            "y": 0,
+            "width": 250,
+            "height": 250
+          }
+        },
+        "page": "instances-with-overrides",
+        "scale": 1.6
+      },
+      "strip": "diffs/grida-components.comparison.png"
+    },
+    {
+      "id": "grida-frame",
+      "source": "https://github.com/gridaco/grida/blob/d8dd4912485aaf1444bcc21cab4c002f0a363ca4/fixtures/test-fig/L0/frame.fig",
+      "commit": "d8dd4912485aaf1444bcc21cab4c002f0a363ca4",
+      "license": "Apache-2.0",
+      "licenseURL": "https://github.com/gridaco/grida/blob/d8dd4912485aaf1444bcc21cab4c002f0a363ca4/LICENSE",
+      "bytes": 26269,
+      "sha256": "bf0687512d9a4a7733c319df81785d3c89033301a6fa943d762d7f278f70b293",
+      "file": "files/grida-frame.fig",
+      "thumbnail.png": "thumbnails/grida-frame.png",
+      "meta.json": "thumbnails/grida-frame.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 8.89,
+        "log": "logs/grida-frame.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/grida-frame.fig",
+          "images": 0,
+          "missingFonts": [],
+          "name": "frame",
+          "nodes": 15,
+          "notes": [],
+          "pages": [
+            {
+              "frames": [
+                {
+                  "height": 100.0,
+                  "id": 3,
+                  "name": "frame",
+                  "type": "FRAME",
+                  "width": 320.0
+                }
+              ],
+              "id": 2,
+              "name": "page-with-frame",
+              "nodes": 4,
+              "topLevel": 1
+            },
+            {
+              "frames": [
+                {
+                  "height": 100.0,
+                  "id": 8,
+                  "name": "frame",
+                  "type": "FRAME",
+                  "width": 320.0
+                }
+              ],
+              "id": 7,
+              "name": "page-with-frame-with-clip",
+              "nodes": 4,
+              "topLevel": 1
+            },
+            {
+              "frames": [],
+              "id": 12,
+              "name": "page-with-group",
+              "nodes": 4,
+              "topLevel": 1
+            }
+          ],
+          "styles": 0,
+          "variables": 0
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 11.05,
+          "log": "logs/grida-frame.FigCraft.render",
+          "diagnostic": "",
+          "scale": 1.25,
+          "output": "renders/grida-frame.FigCraft.png",
+          "size": [
+            400,
+            125
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 11.1,
+          "log": "logs/grida-frame.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/grida-frame.FigCraft.png",
+        "rawSize": [
+          400,
+          125
+        ],
+        "metrics": {
+          "mae": 0.0,
+          "pctOver16": 0.0,
+          "diff": "diffs/grida-frame.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 555.93,
+        "log": "logs/grida-frame.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:1",
+              "name": "page-with-frame",
+              "nodes": 4
+            },
+            {
+              "id": "2:17",
+              "name": "page-with-frame-with-clip",
+              "nodes": 4
+            },
+            {
+              "id": "1:11",
+              "name": "page-with-group",
+              "nodes": 4
+            }
+          ],
+          "totalNodes": 12,
+          "types": {
+            "FRAME": 2,
+            "ROUNDED_RECTANGLE": 9,
+            "GROUP": 1
+          },
+          "fonts": []
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 618.76,
+          "log": "logs/grida-frame.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 1.25,
+          "output": "renders/grida-frame.OpenPencil.png",
+          "size": [
+            400,
+            125
+          ]
+        },
+        "region": {
+          "page": "page-with-frame",
+          "index": 0,
+          "subject": {
+            "pageId": "0:1"
+          },
+          "scale": 1.25,
+          "parseMs": 4.24350000000004,
+          "totalMs": 7.22704200000004
+        },
+        "regionPNG": "matched/grida-frame.OpenPencil.png",
+        "rawSize": [
+          400,
+          125
+        ],
+        "metrics": {
+          "mae": 0.0033,
+          "pctOver16": 0.0,
+          "diff": "diffs/grida-frame.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.9607843160629272,
+            "g": 0.9607843160629272,
+            "b": 0.9607843160629272,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 400,
+            "height": 125
+          },
+          "render_coordinates": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 100
+          }
+        },
+        "page": "page-with-frame",
+        "scale": 1.25
+      },
+      "strip": "diffs/grida-frame.comparison.png"
+    },
+    {
+      "id": "grida-stroke",
+      "source": "https://github.com/gridaco/grida/blob/d8dd4912485aaf1444bcc21cab4c002f0a363ca4/fixtures/test-fig/L0/stroke.fig",
+      "commit": "d8dd4912485aaf1444bcc21cab4c002f0a363ca4",
+      "license": "Apache-2.0",
+      "licenseURL": "https://github.com/gridaco/grida/blob/d8dd4912485aaf1444bcc21cab4c002f0a363ca4/LICENSE",
+      "bytes": 28874,
+      "sha256": "78a355e70c5afd61cda2246f7388c5a69aa751f423e971e05979b7a454eebbae",
+      "file": "files/grida-stroke.fig",
+      "thumbnail.png": "thumbnails/grida-stroke.png",
+      "meta.json": "thumbnails/grida-stroke.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 9.56,
+        "log": "logs/grida-stroke.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/grida-stroke.fig",
+          "images": 0,
+          "missingFonts": [],
+          "name": "L0/stroke",
+          "nodes": 7,
+          "notes": [],
+          "pages": [
+            {
+              "frames": [],
+              "id": 2,
+              "name": "main",
+              "nodes": 6,
+              "topLevel": 6
+            }
+          ],
+          "styles": 0,
+          "variables": 0
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 14.28,
+          "log": "logs/grida-stroke.FigCraft.render",
+          "diagnostic": "",
+          "scale": 3.6363636363636362,
+          "output": "renders/grida-stroke.FigCraft.png",
+          "size": [
+            219,
+            364
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 11.03,
+          "log": "logs/grida-stroke.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/grida-stroke.FigCraft.png",
+        "rawSize": [
+          291,
+          400
+        ],
+        "metrics": {
+          "mae": 0.7906,
+          "pctOver16": 1.4648,
+          "diff": "diffs/grida-stroke.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 544.83,
+        "log": "logs/grida-stroke.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:1",
+              "name": "main",
+              "nodes": 6
+            }
+          ],
+          "totalNodes": 6,
+          "types": {
+            "VECTOR": 6
+          },
+          "fonts": []
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 661.05,
+          "log": "logs/grida-stroke.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 3.6363636363636362,
+          "output": "renders/grida-stroke.OpenPencil.png",
+          "size": [
+            291,
+            400
+          ]
+        },
+        "region": {
+          "page": "main",
+          "index": 0,
+          "subject": {
+            "pageId": "0:1"
+          },
+          "scale": 3.6363636363636362,
+          "parseMs": 3.2741660000000365,
+          "totalMs": 10.935708000000034
+        },
+        "regionPNG": "matched/grida-stroke.OpenPencil.png",
+        "rawSize": [
+          291,
+          400
+        ],
+        "metrics": {
+          "mae": 0.7605,
+          "pctOver16": 1.8076,
+          "diff": "diffs/grida-stroke.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 291,
+            "height": 400
+          },
+          "render_coordinates": {
+            "x": -10,
+            "y": 0,
+            "width": 80,
+            "height": 110
+          }
+        },
+        "page": "main",
+        "scale": 3.6363636363636362
+      },
+      "strip": "diffs/grida-stroke.comparison.png"
+    },
+    {
+      "id": "grida-vector",
+      "source": "https://github.com/gridaco/grida/blob/d8dd4912485aaf1444bcc21cab4c002f0a363ca4/fixtures/test-fig/L0/vector.fig",
+      "commit": "d8dd4912485aaf1444bcc21cab4c002f0a363ca4",
+      "license": "Apache-2.0",
+      "licenseURL": "https://github.com/gridaco/grida/blob/d8dd4912485aaf1444bcc21cab4c002f0a363ca4/LICENSE",
+      "bytes": 29631,
+      "sha256": "e56cad14662539cfed67593879c12aa7785cbe41fbd470deff6b5a476cbddc10",
+      "file": "files/grida-vector.fig",
+      "thumbnail.png": "thumbnails/grida-vector.png",
+      "meta.json": "thumbnails/grida-vector.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 8.97,
+        "log": "logs/grida-vector.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/grida-vector.fig",
+          "images": 0,
+          "missingFonts": [],
+          "name": "vector",
+          "nodes": 2,
+          "notes": [],
+          "pages": [
+            {
+              "frames": [],
+              "id": 2,
+              "name": "vector",
+              "nodes": 1,
+              "topLevel": 1
+            }
+          ],
+          "styles": 0,
+          "variables": 0
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 11.49,
+          "log": "logs/grida-vector.FigCraft.render",
+          "diagnostic": "",
+          "scale": 4.279775569081142,
+          "output": "renders/grida-vector.FigCraft.png",
+          "size": [
+            396,
+            325
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 11.33,
+          "log": "logs/grida-vector.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/grida-vector.FigCraft.png",
+        "rawSize": [
+          400,
+          327
+        ],
+        "metrics": {
+          "mae": 0.3276,
+          "pctOver16": 0.6453,
+          "diff": "diffs/grida-vector.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 576.69,
+        "log": "logs/grida-vector.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:1",
+              "name": "vector",
+              "nodes": 1
+            }
+          ],
+          "totalNodes": 1,
+          "types": {
+            "VECTOR": 1
+          },
+          "fonts": []
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 616.65,
+          "log": "logs/grida-vector.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 4.279775569081142,
+          "output": "renders/grida-vector.OpenPencil.png",
+          "size": [
+            401,
+            330
+          ]
+        },
+        "region": {
+          "page": "vector",
+          "index": 0,
+          "subject": {
+            "pageId": "0:1"
+          },
+          "scale": 4.279775569081142,
+          "parseMs": 2.776416999999981,
+          "totalMs": 10.304500000000019
+        },
+        "regionPNG": "matched/grida-vector.OpenPencil.png",
+        "rawSize": [
+          400,
+          327
+        ],
+        "metrics": {
+          "mae": 0.7174,
+          "pctOver16": 0.9725,
+          "diff": "diffs/grida-vector.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.9607843160629272,
+            "g": 0.9607843160629272,
+            "b": 0.9607843160629272,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 400,
+            "height": 327
+          },
+          "render_coordinates": {
+            "x": -46.48433303833008,
+            "y": -38.50002670288086,
+            "width": 93.46284484863281,
+            "height": 76.33499145507812
+          }
+        },
+        "page": "vector",
+        "scale": 4.279775569081142
+      },
+      "strip": "diffs/grida-vector.comparison.png"
+    },
+    {
+      "id": "open-pencil-checkout",
+      "source": "https://github.com/open-pencil/open-pencil/blob/2ea014df270a273389cf264b847b48e99f02f46c/packages/docs/developers/comark/checkout.fig",
+      "commit": "2ea014df270a273389cf264b847b48e99f02f46c",
+      "license": "MIT",
+      "licenseURL": "https://github.com/open-pencil/open-pencil/blob/2ea014df270a273389cf264b847b48e99f02f46c/LICENSE",
+      "bytes": 98580,
+      "sha256": "64105ec5f9baf55151e6f4f784e5ab5fb73322f94aca115e2b17d0636b9b033a",
+      "file": "files/open-pencil-checkout.fig",
+      "thumbnail.png": "thumbnails/open-pencil-checkout.png",
+      "meta.json": "thumbnails/open-pencil-checkout.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 158.59,
+        "log": "logs/open-pencil-checkout.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/open-pencil-checkout.fig",
+          "images": 0,
+          "missingFonts": [
+            {
+              "family": "Roboto Mono",
+              "layers": 4,
+              "shownIn": [
+                "Inter"
+              ]
+            }
+          ],
+          "name": "Untitled",
+          "nodes": 46,
+          "notes": [],
+          "pages": [
+            {
+              "frames": [
+                {
+                  "height": 707.0,
+                  "id": 3,
+                  "name": "Checkout",
+                  "type": "FRAME",
+                  "width": 720.0
+                },
+                {
+                  "height": 85.0,
+                  "id": 43,
+                  "name": "Button",
+                  "type": "COMPONENT_SET",
+                  "width": 275.0
+                }
+              ],
+              "id": 2,
+              "name": "Checkout",
+              "nodes": 45,
+              "topLevel": 2
+            }
+          ],
+          "styles": 0,
+          "variables": 4
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 25.52,
+          "log": "logs/open-pencil-checkout.FigCraft.render",
+          "diagnostic": "",
+          "scale": 0.4317032040472175,
+          "output": "renders/open-pencil-checkout.FigCraft.png",
+          "size": [
+            508,
+            306
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 21.35,
+          "log": "logs/open-pencil-checkout.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/open-pencil-checkout.FigCraft.png",
+        "rawSize": [
+          512,
+          315
+        ],
+        "metrics": {
+          "mae": 1.724,
+          "pctOver16": 2.6389,
+          "diff": "diffs/open-pencil-checkout.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 569.86,
+        "log": "logs/open-pencil-checkout.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "442905163:2",
+              "name": "Checkout",
+              "nodes": 45
+            }
+          ],
+          "totalNodes": 45,
+          "types": {
+            "SPEC": 1,
+            "TEXT": 20,
+            "INSTANCE": 2,
+            "FRAME": 16,
+            "RECTANGLE": 3,
+            "COMPONENT_SET": 1,
+            "COMPONENT": 2
+          },
+          "fonts": [
+            "Inter",
+            "Roboto Mono"
+          ]
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 2241.54,
+          "log": "logs/open-pencil-checkout.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 0.4317032040472175,
+          "output": "renders/open-pencil-checkout.OpenPencil.png",
+          "size": [
+            501,
+            312
+          ]
+        },
+        "region": {
+          "page": "Checkout",
+          "index": 0,
+          "subject": {
+            "pageId": "442905163:2"
+          },
+          "scale": 0.4317032040472175,
+          "parseMs": 11.295083999999974,
+          "totalMs": 1244.769292
+        },
+        "regionPNG": "matched/open-pencil-checkout.OpenPencil.png",
+        "rawSize": [
+          512,
+          315
+        ],
+        "metrics": {
+          "mae": 0.7567,
+          "pctOver16": 0.7403,
+          "diff": "diffs/open-pencil-checkout.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.9599999785423279,
+            "g": 0.9599999785423279,
+            "b": 0.9599999785423279,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 512,
+            "height": 315
+          },
+          "render_coordinates": {
+            "x": -11,
+            "y": -7,
+            "width": 1186,
+            "height": 729
+          }
+        },
+        "page": "Checkout",
+        "scale": 0.4317032040472175
+      },
+      "strip": "diffs/open-pencil-checkout.comparison.png"
+    },
+    {
+      "id": "open-pencil-demo",
+      "source": "https://github.com/open-pencil/open-pencil/blob/2ea014df270a273389cf264b847b48e99f02f46c/public/demo.fig",
+      "commit": "2ea014df270a273389cf264b847b48e99f02f46c",
+      "license": "MIT",
+      "licenseURL": "https://github.com/open-pencil/open-pencil/blob/2ea014df270a273389cf264b847b48e99f02f46c/LICENSE",
+      "bytes": 295110,
+      "sha256": "08bab1969ed5557c88546a508cafb990fe1f179f4be3c0ff5d4c211d485c07d7",
+      "file": "files/open-pencil-demo.fig",
+      "thumbnail.png": "thumbnails/open-pencil-demo.png",
+      "meta.json": "thumbnails/open-pencil-demo.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 36.68,
+        "log": "logs/open-pencil-demo.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/open-pencil-demo.fig",
+          "images": 4,
+          "missingFonts": [],
+          "name": "Untitled",
+          "nodes": 601,
+          "notes": [
+            "non-default slot settings are not represented and were skipped (×2)"
+          ],
+          "pages": [
+            {
+              "frames": [
+                {
+                  "height": 1192.0,
+                  "id": 3,
+                  "name": "1 · Hello",
+                  "type": "SECTION",
+                  "width": 1456.0
+                },
+                {
+                  "height": 1084.0,
+                  "id": 63,
+                  "name": "2 · Slots",
+                  "type": "SECTION",
+                  "width": 1736.0
+                },
+                {
+                  "height": 936.0,
+                  "id": 200,
+                  "name": "3 · Controls",
+                  "type": "SECTION",
+                  "width": 1016.0
+                },
+                {
+                  "height": 1192.0,
+                  "id": 279,
+                  "name": "4 · Modes",
+                  "type": "SECTION",
+                  "width": 1496.0
+                },
+                {
+                  "height": 875.0,
+                  "id": 371,
+                  "name": "5 · Shaders",
+                  "type": "SECTION",
+                  "width": 1600.0
+                },
+                {
+                  "height": 1084.0,
+                  "id": 414,
+                  "name": "6 · Code",
+                  "type": "SECTION",
+                  "width": 936.0
+                },
+                {
+                  "height": 776.0,
+                  "id": 486,
+                  "name": "7 · Lint",
+                  "type": "SECTION",
+                  "width": 936.0
+                },
+                {
+                  "height": 1313.0,
+                  "id": 530,
+                  "name": "8 · Yours",
+                  "type": "SECTION",
+                  "width": 1216.0
+                }
+              ],
+              "id": 2,
+              "name": "Tour",
+              "nodes": 600,
+              "topLevel": 8
+            }
+          ],
+          "styles": 0,
+          "variables": 26
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 47.87,
+          "log": "logs/open-pencil-demo.FigCraft.render",
+          "diagnostic": "",
+          "scale": 0.050532964863797866,
+          "output": "renders/open-pencil-demo.FigCraft.png",
+          "size": [
+            88,
+            512
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 50.96,
+          "log": "logs/open-pencil-demo.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/open-pencil-demo.FigCraft.png",
+        "rawSize": [
+          88,
+          512
+        ],
+        "metrics": {
+          "mae": 1.4043,
+          "pctOver16": 3.0162,
+          "diff": "diffs/open-pencil-demo.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 725.64,
+        "log": "logs/open-pencil-demo.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "1628051250:2",
+              "name": "Tour",
+              "nodes": 600
+            }
+          ],
+          "totalNodes": 600,
+          "types": {
+            "SECTION": 8,
+            "FRAME": 264,
+            "TEXT": 130,
+            "INSTANCE": 56,
+            "RECTANGLE": 8,
+            "VECTOR": 116,
+            "COMPONENT": 15,
+            "COMPONENT_SET": 3
+          },
+          "fonts": [
+            "Inter"
+          ]
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 854.46,
+          "log": "logs/open-pencil-demo.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 0.050532964863797866,
+          "output": "renders/open-pencil-demo.OpenPencil.png",
+          "size": [
+            88,
+            512
+          ]
+        },
+        "region": {
+          "page": "Tour",
+          "index": 0,
+          "subject": {
+            "pageId": "1628051250:2"
+          },
+          "scale": 0.050532964863797866,
+          "parseMs": 105.46395900000016,
+          "totalMs": 201.19320900000002
+        },
+        "regionPNG": "matched/open-pencil-demo.OpenPencil.png",
+        "rawSize": [
+          88,
+          512
+        ],
+        "metrics": {
+          "mae": 0.0005,
+          "pctOver16": 0.0,
+          "diff": "diffs/open-pencil-demo.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.054901961237192154,
+            "g": 0.054901961237192154,
+            "b": 0.07058823853731155,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 88,
+            "height": 512
+          },
+          "render_coordinates": {
+            "x": 0,
+            "y": 0,
+            "width": 1736,
+            "height": 10132
+          }
+        },
+        "page": "Tour",
+        "scale": 0.050532964863797866
+      },
+      "strip": "diffs/open-pencil-demo.comparison.png"
+    },
+    {
+      "id": "open-pencil-circle-text",
+      "source": "https://github.com/open-pencil/open-pencil/blob/2ea014df270a273389cf264b847b48e99f02f46c/tests/fixtures/circle-text.fig",
+      "commit": "2ea014df270a273389cf264b847b48e99f02f46c",
+      "license": "MIT",
+      "licenseURL": "https://github.com/open-pencil/open-pencil/blob/2ea014df270a273389cf264b847b48e99f02f46c/LICENSE",
+      "bytes": 155324,
+      "sha256": "23fd94a2593021ca996d96ebe33701aca0831936299f2b2da6819f3709f6136a",
+      "file": "files/open-pencil-circle-text.fig",
+      "thumbnail.png": "thumbnails/open-pencil-circle-text.png",
+      "meta.json": "thumbnails/open-pencil-circle-text.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 160.46,
+        "log": "logs/open-pencil-circle-text.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/open-pencil-circle-text.fig",
+          "images": 0,
+          "missingFonts": [
+            {
+              "family": "Galada",
+              "layers": 1,
+              "shownIn": [
+                "Inter"
+              ]
+            }
+          ],
+          "name": "ArnoWithCircleText",
+          "nodes": 6,
+          "notes": [
+            "style settings of some vector segments aren't supported; those segments use the layer's stroke",
+            "text path uses unsupported vertical placement; text imports off its path"
+          ],
+          "pages": [
+            {
+              "frames": [
+                {
+                  "height": 607.0,
+                  "id": 3,
+                  "name": "DomeSticker",
+                  "type": "FRAME",
+                  "width": 607.0
+                }
+              ],
+              "id": 2,
+              "name": "Page 1",
+              "nodes": 5,
+              "topLevel": 1
+            }
+          ],
+          "styles": 0,
+          "variables": 0
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 28.82,
+          "log": "logs/open-pencil-circle-text.FigCraft.render",
+          "diagnostic": "",
+          "scale": 0.6589785831960461,
+          "output": "renders/open-pencil-circle-text.FigCraft.png",
+          "size": [
+            400,
+            400
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 30.47,
+          "log": "logs/open-pencil-circle-text.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/open-pencil-circle-text.FigCraft.png",
+        "rawSize": [
+          400,
+          400
+        ],
+        "metrics": {
+          "mae": 14.2919,
+          "pctOver16": 12.8381,
+          "diff": "diffs/open-pencil-circle-text.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 587.37,
+        "log": "logs/open-pencil-circle-text.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:1",
+              "name": "Page 1",
+              "nodes": 5
+            }
+          ],
+          "totalNodes": 5,
+          "types": {
+            "FRAME": 1,
+            "ELLIPSE": 1,
+            "GROUP": 1,
+            "VECTOR": 1,
+            "TEXT": 1
+          },
+          "fonts": [
+            "Galada"
+          ]
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 1436.69,
+          "log": "logs/open-pencil-circle-text.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 0.6589785831960461,
+          "output": "renders/open-pencil-circle-text.OpenPencil.png",
+          "size": [
+            318,
+            326
+          ]
+        },
+        "region": {
+          "page": "Page 1",
+          "index": 0,
+          "subject": {
+            "pageId": "0:1"
+          },
+          "scale": 0.6589785831960461,
+          "parseMs": 6.5279169999998885,
+          "totalMs": 363.796959
+        },
+        "regionPNG": "matched/open-pencil-circle-text.OpenPencil.png",
+        "rawSize": [
+          400,
+          400
+        ],
+        "metrics": {
+          "mae": 1.4055,
+          "pctOver16": 3.875,
+          "diff": "diffs/open-pencil-circle-text.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "b": 0.11764705926179886,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 400,
+            "height": 400
+          },
+          "render_coordinates": {
+            "x": 0,
+            "y": 0,
+            "width": 607,
+            "height": 607
+          }
+        },
+        "page": "Page 1",
+        "scale": 0.6589785831960461
+      },
+      "strip": "diffs/open-pencil-circle-text.comparison.png"
+    },
+    {
+      "id": "open-pencil-gold-preview",
+      "source": "https://github.com/open-pencil/open-pencil/blob/2ea014df270a273389cf264b847b48e99f02f46c/tests/fixtures/gold-preview.fig",
+      "commit": "2ea014df270a273389cf264b847b48e99f02f46c",
+      "license": "MIT",
+      "licenseURL": "https://github.com/open-pencil/open-pencil/blob/2ea014df270a273389cf264b847b48e99f02f46c/LICENSE",
+      "bytes": 550091,
+      "sha256": "8e54efe5f1e11a1bf3cce669a4de8e3fa42047f4325472da2d8cd3b152c2da33",
+      "file": "files/open-pencil-gold-preview.fig",
+      "thumbnail.png": "thumbnails/open-pencil-gold-preview.png",
+      "meta.json": "thumbnails/open-pencil-gold-preview.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 195.78,
+        "log": "logs/open-pencil-gold-preview.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/open-pencil-gold-preview.fig",
+          "images": 3,
+          "missingFonts": [],
+          "name": "Untitled",
+          "nodes": 2336,
+          "notes": [
+            "style settings of some vector segments aren't supported; those segments use the layer's stroke (×4)"
+          ],
+          "pages": [
+            {
+              "frames": [
+                {
+                  "height": 760.0,
+                  "id": 3,
+                  "name": "Preview Thumbnail",
+                  "type": "FRAME",
+                  "width": 1270.0
+                }
+              ],
+              "id": 2,
+              "name": "Page 1",
+              "nodes": 887,
+              "topLevel": 1
+            }
+          ],
+          "styles": 33,
+          "variables": 292
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 194.22,
+          "log": "logs/open-pencil-gold-preview.FigCraft.render",
+          "diagnostic": "",
+          "scale": 0.31496062992125984,
+          "output": "renders/open-pencil-gold-preview.FigCraft.png",
+          "size": [
+            400,
+            240
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 239.53,
+          "log": "logs/open-pencil-gold-preview.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/open-pencil-gold-preview.FigCraft.png",
+        "rawSize": [
+          400,
+          240
+        ],
+        "metrics": {
+          "mae": 5.9518,
+          "pctOver16": 8.2155,
+          "diff": "diffs/open-pencil-gold-preview.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 891.35,
+        "log": "logs/open-pencil-gold-preview.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:1",
+              "name": "Page 1",
+              "nodes": 887
+            }
+          ],
+          "totalNodes": 887,
+          "types": {
+            "FRAME": 196,
+            "GROUP": 11,
+            "ROUNDED_RECTANGLE": 59,
+            "VECTOR": 173,
+            "ELLIPSE": 9,
+            "INSTANCE": 256,
+            "TEXT": 178,
+            "POLYGON": 5
+          },
+          "fonts": [
+            "Inter"
+          ]
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 1105.45,
+          "log": "logs/open-pencil-gold-preview.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 0.31496062992125984,
+          "output": "renders/open-pencil-gold-preview.OpenPencil.png",
+          "size": [
+            400,
+            240
+          ]
+        },
+        "region": {
+          "page": "Page 1",
+          "index": 0,
+          "subject": {
+            "pageId": "0:1"
+          },
+          "scale": 0.31496062992125984,
+          "parseMs": 302.00708299999997,
+          "totalMs": 376.8058329999999
+        },
+        "regionPNG": "matched/open-pencil-gold-preview.OpenPencil.png",
+        "rawSize": [
+          400,
+          239
+        ],
+        "metrics": {
+          "mae": 7.085,
+          "pctOver16": 8.5921,
+          "diff": "diffs/open-pencil-gold-preview.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "b": 0.11764705926179886,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 400,
+            "height": 239
+          },
+          "render_coordinates": {
+            "x": 0,
+            "y": 0,
+            "width": 1270,
+            "height": 760
+          }
+        },
+        "page": "Page 1",
+        "scale": 0.31496062992125984
+      },
+      "strip": "diffs/open-pencil-gold-preview.comparison.png"
+    },
+    {
+      "id": "open-pencil-slots",
+      "source": "https://github.com/open-pencil/open-pencil/blob/2ea014df270a273389cf264b847b48e99f02f46c/tests/fixtures/slots.fig",
+      "commit": "2ea014df270a273389cf264b847b48e99f02f46c",
+      "license": "MIT",
+      "licenseURL": "https://github.com/open-pencil/open-pencil/blob/2ea014df270a273389cf264b847b48e99f02f46c/LICENSE",
+      "bytes": 45710,
+      "sha256": "5d3c0855b44db5552c8ac801225062b5f4d88bed08fc7e1a72b829cbb00b29a6",
+      "file": "files/open-pencil-slots.fig",
+      "thumbnail.png": "thumbnails/open-pencil-slots.png",
+      "meta.json": "thumbnails/open-pencil-slots.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 14.54,
+        "log": "logs/open-pencil-slots.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/open-pencil-slots.fig",
+          "images": 0,
+          "missingFonts": [],
+          "name": "Untitled",
+          "nodes": 98,
+          "notes": [
+            "non-default slot settings are not represented and were skipped",
+            "preferred slot component keys cannot be resolved to file nodes and were skipped"
+          ],
+          "pages": [
+            {
+              "frames": [
+                {
+                  "height": 40.0,
+                  "id": 3,
+                  "name": "C",
+                  "type": "COMPONENT",
+                  "width": 200.0
+                },
+                {
+                  "height": 60.0,
+                  "id": 5,
+                  "name": "W",
+                  "type": "COMPONENT",
+                  "width": 220.0
+                },
+                {
+                  "height": 40.0,
+                  "id": 8,
+                  "name": "direct",
+                  "type": "INSTANCE",
+                  "width": 200.0
+                },
+                {
+                  "height": 60.0,
+                  "id": 10,
+                  "name": "placed",
+                  "type": "INSTANCE",
+                  "width": 220.0
+                }
+              ],
+              "id": 2,
+              "name": "Page 1",
+              "nodes": 10,
+              "topLevel": 4
+            },
+            {
+              "frames": [
+                {
+                  "height": 155.0,
+                  "id": 14,
+                  "name": "Card empty slot",
+                  "type": "COMPONENT",
+                  "width": 240.0
+                },
+                {
+                  "height": 114.0,
+                  "id": 17,
+                  "name": "Card default content",
+                  "type": "COMPONENT",
+                  "width": 240.0
+                },
+                {
+                  "height": 32.0,
+                  "id": 22,
+                  "name": "Item",
+                  "type": "COMPONENT",
+                  "width": 208.0
+                },
+                {
+                  "height": 155.0,
+                  "id": 24,
+                  "name": "List",
+                  "type": "COMPONENT",
+                  "width": 240.0
+                },
+                {
+                  "height": 315.0,
+                  "id": 27,
+                  "name": "Panel",
+                  "type": "COMPONENT_SET",
+                  "width": 320.0
+                },
+                {
+                  "height": 155.0,
+                  "id": 34,
+                  "name": "A untouched",
+                  "type": "INSTANCE",
+                  "width": 240.0
+                },
+                {
+                  "height": 98.0,
+                  "id": 37,
+                  "name": "A filled",
+                  "type": "INSTANCE",
+                  "width": 240.0
+                },
+                {
+                  "height": 114.0,
+                  "id": 42,
+                  "name": "B untouched",
+                  "type": "INSTANCE",
+                  "width": 240.0
+                },
+                {
+                  "height": 134.0,
+                  "id": 47,
+                  "name": "B modified",
+                  "type": "INSTANCE",
+                  "width": 240.0
+                },
+                {
+                  "height": 114.0,
+                  "id": 53,
+                  "name": "B cleared",
+                  "type": "INSTANCE",
+                  "width": 240.0
+                },
+                {
+                  "height": 114.0,
+                  "id": 56,
+                  "name": "B reset",
+                  "type": "INSTANCE",
+                  "width": 240.0
+                },
+                {
+                  "height": 155.0,
+                  "id": 61,
+                  "name": "D untouched",
+                  "type": "INSTANCE",
+                  "width": 240.0
+                },
+                {
+                  "height": 123.0,
+                  "id": 64,
+                  "name": "D two items",
+                  "type": "INSTANCE",
+                  "width": 240.0
+                },
+                {
+                  "height": 215.0,
+                  "id": 71,
+                  "name": "D violations",
+                  "type": "INSTANCE",
+                  "width": 240.0
+                },
+                {
+                  "height": 70.0,
+                  "id": 83,
+                  "name": "Panel small filled",
+                  "type": "INSTANCE",
+                  "width": 240.0
+                },
+                {
+                  "height": 70.0,
+                  "id": 87,
+                  "name": "Panel switched to large",
+                  "type": "INSTANCE",
+                  "width": 320.0
+                },
+                {
+                  "height": 188.0,
+                  "id": 91,
+                  "name": "A nested",
+                  "type": "INSTANCE",
+                  "width": 240.0
+                }
+              ],
+              "id": 13,
+              "name": "Slots fixture",
+              "nodes": 86,
+              "topLevel": 17
+            }
+          ],
+          "styles": 0,
+          "variables": 1
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 15.68,
+          "log": "logs/open-pencil-slots.FigCraft.render",
+          "diagnostic": "",
+          "scale": 0.2789400278940028,
+          "output": "renders/open-pencil-slots.FigCraft.png",
+          "size": [
+            146,
+            51
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 18.71,
+          "log": "logs/open-pencil-slots.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/open-pencil-slots.FigCraft.png",
+        "rawSize": [
+          335,
+          400
+        ],
+        "metrics": {
+          "mae": 1.4041,
+          "pctOver16": 2.3657,
+          "diff": "diffs/open-pencil-slots.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 572.29,
+        "log": "logs/open-pencil-slots.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:1",
+              "name": "Page 1",
+              "nodes": 10
+            },
+            {
+              "id": "13:14",
+              "name": "Slots fixture",
+              "nodes": 86
+            }
+          ],
+          "totalNodes": 96,
+          "types": {
+            "COMPONENT": 8,
+            "TEXT": 38,
+            "INSTANCE": 23,
+            "FRAME": 18,
+            "ROUNDED_RECTANGLE": 8,
+            "COMPONENT_SET": 1
+          },
+          "fonts": [
+            "Inter"
+          ]
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 666.92,
+          "log": "logs/open-pencil-slots.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 0.2789400278940028,
+          "output": "renders/open-pencil-slots.OpenPencil.png",
+          "size": [
+            95,
+            36
+          ]
+        },
+        "region": {
+          "page": "Slots fixture",
+          "index": 1,
+          "subject": {
+            "pageId": "0:1"
+          },
+          "scale": 0.2789400278940028,
+          "parseMs": 13.115749999999935,
+          "totalMs": 24.419624999999996
+        },
+        "regionPNG": "matched/open-pencil-slots.OpenPencil.png",
+        "rawSize": [
+          335,
+          400
+        ],
+        "metrics": {
+          "mae": 1.3238,
+          "pctOver16": 2.5343,
+          "diff": "diffs/open-pencil-slots.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "b": 0.11764705926179886,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 335,
+            "height": 400
+          },
+          "render_coordinates": {
+            "x": 0,
+            "y": 0,
+            "width": 1200,
+            "height": 1434
+          }
+        },
+        "page": "Slots fixture",
+        "scale": 0.2789400278940028
+      },
+      "strip": "diffs/open-pencil-slots.comparison.png"
+    },
+    {
+      "id": "open-pencil-variable-override-precedence",
+      "source": "https://github.com/open-pencil/open-pencil/blob/2ea014df270a273389cf264b847b48e99f02f46c/tests/fixtures/variable-override-precedence.fig",
+      "commit": "2ea014df270a273389cf264b847b48e99f02f46c",
+      "license": "MIT",
+      "licenseURL": "https://github.com/open-pencil/open-pencil/blob/2ea014df270a273389cf264b847b48e99f02f46c/LICENSE",
+      "bytes": 41243,
+      "sha256": "636796f9c78161e084ebd972b5a7d78a7d7c5211e48047e576249946d3237e78",
+      "file": "files/open-pencil-variable-override-precedence.fig",
+      "thumbnail.png": "thumbnails/open-pencil-variable-override-precedence.png",
+      "meta.json": "thumbnails/open-pencil-variable-override-precedence.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 14.38,
+        "log": "logs/open-pencil-variable-override-precedence.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/open-pencil-variable-override-precedence.fig",
+          "images": 0,
+          "missingFonts": [],
+          "name": "Untitled",
+          "nodes": 42,
+          "notes": [],
+          "pages": [
+            {
+              "frames": [
+                {
+                  "height": 500.0,
+                  "id": 3,
+                  "name": "O",
+                  "type": "FRAME",
+                  "width": 500.0
+                },
+                {
+                  "height": 100.0,
+                  "id": 12,
+                  "name": "E",
+                  "type": "FRAME",
+                  "width": 100.0
+                },
+                {
+                  "height": 300.0,
+                  "id": 14,
+                  "name": "S",
+                  "type": "SECTION",
+                  "width": 500.0
+                },
+                {
+                  "height": 200.0,
+                  "id": 20,
+                  "name": "Rotated frame",
+                  "type": "FRAME",
+                  "width": 200.0
+                },
+                {
+                  "height": 40.0,
+                  "id": 23,
+                  "name": "_button-small",
+                  "type": "COMPONENT",
+                  "width": 160.0
+                }
+              ],
+              "id": 2,
+              "name": "Page 1",
+              "nodes": 22,
+              "topLevel": 6
+            },
+            {
+              "frames": [
+                {
+                  "height": 60.0,
+                  "id": 26,
+                  "name": "_alert",
+                  "type": "COMPONENT",
+                  "width": 200.0
+                },
+                {
+                  "height": 60.0,
+                  "id": 29,
+                  "name": "same-literal",
+                  "type": "INSTANCE",
+                  "width": 200.0
+                },
+                {
+                  "height": 60.0,
+                  "id": 32,
+                  "name": "different-literal",
+                  "type": "INSTANCE",
+                  "width": 200.0
+                },
+                {
+                  "height": 60.0,
+                  "id": 35,
+                  "name": "_alert-staged",
+                  "type": "COMPONENT",
+                  "width": 200.0
+                },
+                {
+                  "height": 60.0,
+                  "id": 38,
+                  "name": "staged",
+                  "type": "INSTANCE",
+                  "width": 200.0
+                },
+                {
+                  "height": 60.0,
+                  "id": 41,
+                  "name": "return-to-inherited",
+                  "type": "INSTANCE",
+                  "width": 200.0
+                }
+              ],
+              "id": 25,
+              "name": "798 override precedence",
+              "nodes": 18,
+              "topLevel": 6
+            }
+          ],
+          "styles": 0,
+          "variables": 1
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 17.23,
+          "log": "logs/open-pencil-variable-override-precedence.FigCraft.render",
+          "diagnostic": "",
+          "scale": 0.5555555555555556,
+          "output": "renders/open-pencil-variable-override-precedence.FigCraft.png",
+          "size": [
+            644,
+            500
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 16.2,
+          "log": "logs/open-pencil-variable-override-precedence.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/open-pencil-variable-override-precedence.FigCraft.png",
+        "rawSize": [
+          400,
+          245
+        ],
+        "metrics": {
+          "mae": 1.2673,
+          "pctOver16": 1.6199,
+          "diff": "diffs/open-pencil-variable-override-precedence.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 551.54,
+        "log": "logs/open-pencil-variable-override-precedence.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:1",
+              "name": "Page 1",
+              "nodes": 22
+            },
+            {
+              "id": "9:1459",
+              "name": "798 override precedence",
+              "nodes": 18
+            }
+          ],
+          "totalNodes": 40,
+          "types": {
+            "FRAME": 7,
+            "ROUNDED_RECTANGLE": 10,
+            "GROUP": 1,
+            "SECTION": 1,
+            "RECTANGLE": 1,
+            "COMPONENT": 3,
+            "TEXT": 7,
+            "INSTANCE": 10
+          },
+          "fonts": [
+            "Inter"
+          ]
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 656.88,
+          "log": "logs/open-pencil-variable-override-precedence.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 0.5555555555555556,
+          "output": "renders/open-pencil-variable-override-precedence.OpenPencil.png",
+          "size": [
+            644,
+            500
+          ]
+        },
+        "region": {
+          "page": "798 override precedence",
+          "index": 1,
+          "subject": {
+            "pageId": "0:1"
+          },
+          "scale": 0.5555555555555556,
+          "parseMs": 7.001666000000114,
+          "totalMs": 13.298208000000159
+        },
+        "regionPNG": "matched/open-pencil-variable-override-precedence.OpenPencil.png",
+        "rawSize": [
+          400,
+          244
+        ],
+        "metrics": {
+          "mae": 1.0808,
+          "pctOver16": 1.7357,
+          "diff": "diffs/open-pencil-variable-override-precedence.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "b": 0.11764705926179886,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 400,
+            "height": 244
+          },
+          "render_coordinates": {
+            "x": 0,
+            "y": 100,
+            "width": 720,
+            "height": 440
+          }
+        },
+        "page": "798 override precedence",
+        "scale": 0.5555555555555556
+      },
+      "strip": "diffs/open-pencil-variable-override-precedence.comparison.png"
+    },
+    {
+      "id": "openfig-core-OpenFigs",
+      "source": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/test-fixtures/OpenFigs.fig",
+      "commit": "0d67354fcd6d14c37b89c42f55330faf0a79e1ce",
+      "license": "MIT",
+      "licenseURL": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/README.md",
+      "bytes": 48052,
+      "sha256": "eecd50d4d4135ab4b146bbbb7079b7b0743ee0325f2b8e6f2b37454b59c79c4b",
+      "file": "files/openfig-core-OpenFigs.fig",
+      "thumbnail.png": "thumbnails/openfig-core-OpenFigs.png",
+      "meta.json": "thumbnails/openfig-core-OpenFigs.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 9.28,
+        "log": "logs/openfig-core-OpenFigs.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/openfig-core-OpenFigs.fig",
+          "images": 0,
+          "missingFonts": [],
+          "name": "OpenFigs",
+          "nodes": 3,
+          "notes": [],
+          "pages": [
+            {
+              "frames": [
+                {
+                  "height": 587.447509765625,
+                  "id": 3,
+                  "name": "WhiteOpenFigOutlinedIcon",
+                  "type": "FRAME",
+                  "width": 545.7288818359375
+                }
+              ],
+              "id": 2,
+              "name": "Page 1",
+              "nodes": 2,
+              "topLevel": 1
+            }
+          ],
+          "styles": 0,
+          "variables": 0
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 11.82,
+          "log": "logs/openfig-core-OpenFigs.FigCraft.render",
+          "diagnostic": "",
+          "scale": 0.6809118999578171,
+          "output": "renders/openfig-core-OpenFigs.FigCraft.png",
+          "size": [
+            372,
+            400
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 12.74,
+          "log": "logs/openfig-core-OpenFigs.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/openfig-core-OpenFigs.FigCraft.png",
+        "rawSize": [
+          372,
+          400
+        ],
+        "metrics": {
+          "mae": 0.8204,
+          "pctOver16": 1.5995,
+          "diff": "diffs/openfig-core-OpenFigs.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 533.65,
+        "log": "logs/openfig-core-OpenFigs.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:1",
+              "name": "Page 1",
+              "nodes": 2
+            }
+          ],
+          "totalNodes": 2,
+          "types": {
+            "FRAME": 1,
+            "VECTOR": 1
+          },
+          "fonts": []
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 620.74,
+          "log": "logs/openfig-core-OpenFigs.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 0.6809118999578171,
+          "output": "renders/openfig-core-OpenFigs.OpenPencil.png",
+          "size": [
+            373,
+            401
+          ]
+        },
+        "region": {
+          "page": "Page 1",
+          "index": 0,
+          "subject": {
+            "pageId": "0:1"
+          },
+          "scale": 0.6809118999578171,
+          "parseMs": 2.9654169999998885,
+          "totalMs": 12.736041999999998
+        },
+        "regionPNG": "matched/openfig-core-OpenFigs.OpenPencil.png",
+        "rawSize": [
+          372,
+          400
+        ],
+        "metrics": {
+          "mae": 0.8808,
+          "pctOver16": 2.2272,
+          "diff": "diffs/openfig-core-OpenFigs.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "b": 0.11764705926179886,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 372,
+            "height": 400
+          },
+          "render_coordinates": {
+            "x": -654.9322509765625,
+            "y": -792.8812255859375,
+            "width": 545.7288818359375,
+            "height": 587.447509765625
+          }
+        },
+        "page": "Page 1",
+        "scale": 0.6809118999578171
+      },
+      "strip": "diffs/openfig-core-OpenFigs.comparison.png"
+    },
+    {
+      "id": "openfig-core-circle",
+      "source": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/test-fixtures/circle.fig",
+      "commit": "0d67354fcd6d14c37b89c42f55330faf0a79e1ce",
+      "license": "MIT",
+      "licenseURL": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/README.md",
+      "bytes": 32231,
+      "sha256": "5f8d89ce07c06615323ad5406cacc41e8da78d8fc0439ad0cdb2c2ba7e0d4038",
+      "file": "files/openfig-core-circle.fig",
+      "thumbnail.png": "thumbnails/openfig-core-circle.png",
+      "meta.json": "thumbnails/openfig-core-circle.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 9.82,
+        "log": "logs/openfig-core-circle.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/openfig-core-circle.fig",
+          "images": 0,
+          "missingFonts": [],
+          "name": "circle",
+          "nodes": 3,
+          "notes": [],
+          "pages": [
+            {
+              "frames": [
+                {
+                  "height": 350.0,
+                  "id": 3,
+                  "name": "Frame 1",
+                  "type": "FRAME",
+                  "width": 350.0
+                }
+              ],
+              "id": 2,
+              "name": "Page 1",
+              "nodes": 2,
+              "topLevel": 1
+            }
+          ],
+          "styles": 0,
+          "variables": 0
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 11.11,
+          "log": "logs/openfig-core-circle.FigCraft.render",
+          "diagnostic": "",
+          "scale": 1.1428571428571428,
+          "output": "renders/openfig-core-circle.FigCraft.png",
+          "size": [
+            400,
+            400
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 10.7,
+          "log": "logs/openfig-core-circle.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/openfig-core-circle.FigCraft.png",
+        "rawSize": [
+          400,
+          400
+        ],
+        "metrics": {
+          "mae": 0.1835,
+          "pctOver16": 0.4969,
+          "diff": "diffs/openfig-core-circle.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 565.72,
+        "log": "logs/openfig-core-circle.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:1",
+              "name": "Page 1",
+              "nodes": 2
+            }
+          ],
+          "totalNodes": 2,
+          "types": {
+            "FRAME": 1,
+            "ELLIPSE": 1
+          },
+          "fonts": []
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 618.62,
+          "log": "logs/openfig-core-circle.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 1.1428571428571428,
+          "output": "renders/openfig-core-circle.OpenPencil.png",
+          "size": [
+            400,
+            400
+          ]
+        },
+        "region": {
+          "page": "Page 1",
+          "index": 0,
+          "subject": {
+            "pageId": "0:1"
+          },
+          "scale": 1.1428571428571428,
+          "parseMs": 2.638332999999875,
+          "totalMs": 10.25191599999971
+        },
+        "regionPNG": "matched/openfig-core-circle.OpenPencil.png",
+        "rawSize": [
+          400,
+          400
+        ],
+        "metrics": {
+          "mae": 0.2042,
+          "pctOver16": 0.955,
+          "diff": "diffs/openfig-core-circle.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "b": 0.11764705926179886,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 400,
+            "height": 400
+          },
+          "render_coordinates": {
+            "x": 5.684341886080802e-14,
+            "y": 2.842170943040401e-14,
+            "width": 350,
+            "height": 350
+          }
+        },
+        "page": "Page 1",
+        "scale": 1.1428571428571428
+      },
+      "strip": "diffs/openfig-core-circle.comparison.png"
+    },
+    {
+      "id": "openfig-core-circle-and-rounded-rectangle-outline-stroke",
+      "source": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/test-fixtures/vector-network/circle-and-rounded-rectangle-outline-stroke.fig",
+      "commit": "0d67354fcd6d14c37b89c42f55330faf0a79e1ce",
+      "license": "MIT",
+      "licenseURL": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/README.md",
+      "bytes": 34693,
+      "sha256": "996c40d5d80d4f7a51288749935b8a7b4793a971066c35e5ecfedb0893df7e39",
+      "file": "files/openfig-core-circle-and-rounded-rectangle-outline-stroke.fig",
+      "thumbnail.png": "thumbnails/openfig-core-circle-and-rounded-rectangle-outline-stroke.png",
+      "meta.json": "thumbnails/openfig-core-circle-and-rounded-rectangle-outline-stroke.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 9.22,
+        "log": "logs/openfig-core-circle-and-rounded-rectangle-outline-stroke.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/openfig-core-circle-and-rounded-rectangle-outline-stroke.fig",
+          "images": 0,
+          "missingFonts": [],
+          "name": "circle-and-rounded-rectangle",
+          "nodes": 5,
+          "notes": [],
+          "pages": [
+            {
+              "frames": [],
+              "id": 2,
+              "name": "Page 1",
+              "nodes": 4,
+              "topLevel": 4
+            }
+          ],
+          "styles": 0,
+          "variables": 0
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 17.16,
+          "log": "logs/openfig-core-circle-and-rounded-rectangle-outline-stroke.FigCraft.render",
+          "diagnostic": "",
+          "scale": 0.7692307692307693,
+          "output": "renders/openfig-core-circle-and-rounded-rectangle-outline-stroke.FigCraft.png",
+          "size": [
+            400,
+            167
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 10.62,
+          "log": "logs/openfig-core-circle-and-rounded-rectangle-outline-stroke.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/openfig-core-circle-and-rounded-rectangle-outline-stroke.FigCraft.png",
+        "rawSize": [
+          400,
+          167
+        ],
+        "metrics": {
+          "mae": 0.7203,
+          "pctOver16": 1.8847,
+          "diff": "diffs/openfig-core-circle-and-rounded-rectangle-outline-stroke.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 537.61,
+        "log": "logs/openfig-core-circle-and-rounded-rectangle-outline-stroke.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:1",
+              "name": "Page 1",
+              "nodes": 4
+            }
+          ],
+          "totalNodes": 4,
+          "types": {
+            "VECTOR": 4
+          },
+          "fonts": []
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 647.15,
+          "log": "logs/openfig-core-circle-and-rounded-rectangle-outline-stroke.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 0.7692307692307693,
+          "output": "renders/openfig-core-circle-and-rounded-rectangle-outline-stroke.OpenPencil.png",
+          "size": [
+            400,
+            167
+          ]
+        },
+        "region": {
+          "page": "Page 1",
+          "index": 0,
+          "subject": {
+            "pageId": "0:1"
+          },
+          "scale": 0.7692307692307693,
+          "parseMs": 3.0587500000001455,
+          "totalMs": 6.643125000000055
+        },
+        "regionPNG": "matched/openfig-core-circle-and-rounded-rectangle-outline-stroke.OpenPencil.png",
+        "rawSize": [
+          400,
+          167
+        ],
+        "metrics": {
+          "mae": 0.5093,
+          "pctOver16": 2.0449,
+          "diff": "diffs/openfig-core-circle-and-rounded-rectangle-outline-stroke.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "b": 0.11764705926179886,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 400,
+            "height": 167
+          },
+          "render_coordinates": {
+            "x": -269,
+            "y": -150,
+            "width": 520,
+            "height": 217
+          }
+        },
+        "page": "Page 1",
+        "scale": 0.7692307692307693
+      },
+      "strip": "diffs/openfig-core-circle-and-rounded-rectangle-outline-stroke.comparison.png"
+    },
+    {
+      "id": "openfig-core-coloradjusted",
+      "source": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/test-fixtures/vector-network/coloradjusted.fig",
+      "commit": "0d67354fcd6d14c37b89c42f55330faf0a79e1ce",
+      "license": "MIT",
+      "licenseURL": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/README.md",
+      "bytes": 2205552,
+      "sha256": "000a801d0e9f6951de7c1f489baa453c8a147697403785d5f7fcb8576e791805",
+      "file": "files/openfig-core-coloradjusted.fig",
+      "thumbnail.png": "thumbnails/openfig-core-coloradjusted.png",
+      "meta.json": "thumbnails/openfig-core-coloradjusted.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 18.1,
+        "log": "logs/openfig-core-coloradjusted.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/openfig-core-coloradjusted.fig",
+          "images": 1,
+          "missingFonts": [],
+          "name": "Untitled",
+          "nodes": 2,
+          "notes": [],
+          "pages": [
+            {
+              "frames": [],
+              "id": 2,
+              "name": "Page 1",
+              "nodes": 1,
+              "topLevel": 1
+            }
+          ],
+          "styles": 0,
+          "variables": 0
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 82.3,
+          "log": "logs/openfig-core-coloradjusted.FigCraft.render",
+          "diagnostic": "",
+          "scale": 0.15625,
+          "output": "renders/openfig-core-coloradjusted.FigCraft.png",
+          "size": [
+            400,
+            300
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 76.39,
+          "log": "logs/openfig-core-coloradjusted.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/openfig-core-coloradjusted.FigCraft.png",
+        "rawSize": [
+          400,
+          300
+        ],
+        "metrics": {
+          "mae": 5.7766,
+          "pctOver16": 9.5458,
+          "diff": "diffs/openfig-core-coloradjusted.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 554.39,
+        "log": "logs/openfig-core-coloradjusted.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:1",
+              "name": "Page 1",
+              "nodes": 1
+            }
+          ],
+          "totalNodes": 1,
+          "types": {
+            "ROUNDED_RECTANGLE": 1
+          },
+          "fonts": []
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 1074.16,
+          "log": "logs/openfig-core-coloradjusted.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 0.15625,
+          "output": "renders/openfig-core-coloradjusted.OpenPencil.png",
+          "size": [
+            400,
+            300
+          ]
+        },
+        "region": {
+          "page": "Page 1",
+          "index": 0,
+          "subject": {
+            "pageId": "0:1"
+          },
+          "scale": 0.15625,
+          "parseMs": 5.442625000000135,
+          "totalMs": 385.43779099999983
+        },
+        "regionPNG": "matched/openfig-core-coloradjusted.OpenPencil.png",
+        "rawSize": [
+          400,
+          300
+        ],
+        "metrics": {
+          "mae": 5.2448,
+          "pctOver16": 6.1067,
+          "diff": "diffs/openfig-core-coloradjusted.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "b": 0.11764705926179886,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 400,
+            "height": 300
+          },
+          "render_coordinates": {
+            "x": -1284,
+            "y": -827,
+            "width": 2560,
+            "height": 1920
+          }
+        },
+        "page": "Page 1",
+        "scale": 0.15625
+      },
+      "strip": "diffs/openfig-core-coloradjusted.comparison.png"
+    },
+    {
+      "id": "openfig-core-corner-radius-middle-dot-20",
+      "source": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/test-fixtures/vector-network/corner-radius-middle-dot-20.fig",
+      "commit": "0d67354fcd6d14c37b89c42f55330faf0a79e1ce",
+      "license": "MIT",
+      "licenseURL": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/README.md",
+      "bytes": 35197,
+      "sha256": "46cba181920fb1d018f6fdbe2d85301129dc78a0efc62a06bb7eaab9aab6e67f",
+      "file": "files/openfig-core-corner-radius-middle-dot-20.fig",
+      "thumbnail.png": "thumbnails/openfig-core-corner-radius-middle-dot-20.png",
+      "meta.json": "thumbnails/openfig-core-corner-radius-middle-dot-20.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 8.89,
+        "log": "logs/openfig-core-corner-radius-middle-dot-20.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/openfig-core-corner-radius-middle-dot-20.fig",
+          "images": 0,
+          "missingFonts": [],
+          "name": "corner-radius-middle-dot-20",
+          "nodes": 2,
+          "notes": [],
+          "pages": [
+            {
+              "frames": [],
+              "id": 2,
+              "name": "Page 1",
+              "nodes": 1,
+              "topLevel": 1
+            }
+          ],
+          "styles": 0,
+          "variables": 0
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 11.33,
+          "log": "logs/openfig-core-corner-radius-middle-dot-20.FigCraft.render",
+          "diagnostic": "",
+          "scale": 2.469837659691638,
+          "output": "renders/openfig-core-corner-radius-middle-dot-20.FigCraft.png",
+          "size": [
+            331,
+            352
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 11.32,
+          "log": "logs/openfig-core-corner-radius-middle-dot-20.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/openfig-core-corner-radius-middle-dot-20.FigCraft.png",
+        "rawSize": [
+          364,
+          400
+        ],
+        "metrics": {
+          "mae": 0.1802,
+          "pctOver16": 0.8388,
+          "diff": "diffs/openfig-core-corner-radius-middle-dot-20.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 547.71,
+        "log": "logs/openfig-core-corner-radius-middle-dot-20.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:1",
+              "name": "Page 1",
+              "nodes": 1
+            }
+          ],
+          "totalNodes": 1,
+          "types": {
+            "VECTOR": 1
+          },
+          "fonts": []
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 628.61,
+          "log": "logs/openfig-core-corner-radius-middle-dot-20.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 2.469837659691638,
+          "output": "renders/openfig-core-corner-radius-middle-dot-20.OpenPencil.png",
+          "size": [
+            364,
+            401
+          ]
+        },
+        "region": {
+          "page": "Page 1",
+          "index": 0,
+          "subject": {
+            "pageId": "0:1"
+          },
+          "scale": 2.469837659691638,
+          "parseMs": 2.527208000000428,
+          "totalMs": 8.360625000000255
+        },
+        "regionPNG": "matched/openfig-core-corner-radius-middle-dot-20.OpenPencil.png",
+        "rawSize": [
+          363,
+          400
+        ],
+        "metrics": {
+          "mae": 0.167,
+          "pctOver16": 0.803,
+          "diff": "diffs/openfig-core-corner-radius-middle-dot-20.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "b": 0.11764705926179886,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 363,
+            "height": 400
+          },
+          "render_coordinates": {
+            "x": -291.9140625,
+            "y": -164.47280883789062,
+            "width": 147.15728759765625,
+            "height": 161.95396423339844
+          }
+        },
+        "page": "Page 1",
+        "scale": 2.469837659691638
+      },
+      "strip": "diffs/openfig-core-corner-radius-middle-dot-20.comparison.png"
+    },
+    {
+      "id": "openfig-core-curvy-squiggle",
+      "source": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/test-fixtures/vector-network/curvy-squiggle.fig",
+      "commit": "0d67354fcd6d14c37b89c42f55330faf0a79e1ce",
+      "license": "MIT",
+      "licenseURL": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/README.md",
+      "bytes": 36968,
+      "sha256": "df53c20015daa6438169ed9c98f0757b7557d0a28644b8b88860489fddfed451",
+      "file": "files/openfig-core-curvy-squiggle.fig",
+      "thumbnail.png": "thumbnails/openfig-core-curvy-squiggle.png",
+      "meta.json": "thumbnails/openfig-core-curvy-squiggle.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 9.55,
+        "log": "logs/openfig-core-curvy-squiggle.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/openfig-core-curvy-squiggle.fig",
+          "images": 0,
+          "missingFonts": [],
+          "name": "curvy-squiggle",
+          "nodes": 3,
+          "notes": [
+            "vectors without geometry are empty"
+          ],
+          "pages": [
+            {
+              "frames": [],
+              "id": 2,
+              "name": "Page 1",
+              "nodes": 2,
+              "topLevel": 2
+            }
+          ],
+          "styles": 0,
+          "variables": 0
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 11.01,
+          "log": "logs/openfig-core-curvy-squiggle.FigCraft.render",
+          "diagnostic": "",
+          "scale": 0.8334862671767599,
+          "output": "renders/openfig-core-curvy-squiggle.FigCraft.png",
+          "size": [
+            395,
+            249
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 11.47,
+          "log": "logs/openfig-core-curvy-squiggle.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/openfig-core-curvy-squiggle.FigCraft.png",
+        "rawSize": [
+          400,
+          254
+        ],
+        "metrics": {
+          "mae": 0.3149,
+          "pctOver16": 1.4555,
+          "diff": "diffs/openfig-core-curvy-squiggle.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 545.03,
+        "log": "logs/openfig-core-curvy-squiggle.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:1",
+              "name": "Page 1",
+              "nodes": 2
+            }
+          ],
+          "totalNodes": 2,
+          "types": {
+            "VECTOR": 2
+          },
+          "fonts": []
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 621.84,
+          "log": "logs/openfig-core-curvy-squiggle.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 0.8334862671767599,
+          "output": "renders/openfig-core-curvy-squiggle.OpenPencil.png",
+          "size": [
+            402,
+            255
+          ]
+        },
+        "region": {
+          "page": "Page 1",
+          "index": 0,
+          "subject": {
+            "pageId": "0:1"
+          },
+          "scale": 0.8334862671767599,
+          "parseMs": 2.3710829999999987,
+          "totalMs": 7.496791999999914
+        },
+        "regionPNG": "matched/openfig-core-curvy-squiggle.OpenPencil.png",
+        "rawSize": [
+          400,
+          253
+        ],
+        "metrics": {
+          "mae": 0.3555,
+          "pctOver16": 1.7411,
+          "diff": "diffs/openfig-core-curvy-squiggle.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "b": 0.11764705926179886,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 400,
+            "height": 253
+          },
+          "render_coordinates": {
+            "x": -327.5105285644531,
+            "y": -201.4886474609375,
+            "width": 479.91192626953125,
+            "height": 303.76495361328125
+          }
+        },
+        "page": "Page 1",
+        "scale": 0.8334862671767599
+      },
+      "strip": "diffs/openfig-core-curvy-squiggle.comparison.png"
+    },
+    {
+      "id": "openfig-core-straight-2-point-line",
+      "source": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/test-fixtures/vector-network/straight-2-point-line.fig",
+      "commit": "0d67354fcd6d14c37b89c42f55330faf0a79e1ce",
+      "license": "MIT",
+      "licenseURL": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/README.md",
+      "bytes": 31819,
+      "sha256": "142a92771c49289510d0a025736d62fa49e9e3a9ff3477bd483f2436b1cd8c7b",
+      "file": "files/openfig-core-straight-2-point-line.fig",
+      "thumbnail.png": "thumbnails/openfig-core-straight-2-point-line.png",
+      "meta.json": "thumbnails/openfig-core-straight-2-point-line.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 10.54,
+        "log": "logs/openfig-core-straight-2-point-line.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/openfig-core-straight-2-point-line.fig",
+          "images": 0,
+          "missingFonts": [],
+          "name": "straight-2-point-line",
+          "nodes": 2,
+          "notes": [],
+          "pages": [
+            {
+              "frames": [],
+              "id": 2,
+              "name": "Page 1",
+              "nodes": 1,
+              "topLevel": 1
+            }
+          ],
+          "styles": 0,
+          "variables": 0
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 11.32,
+          "log": "logs/openfig-core-straight-2-point-line.FigCraft.render",
+          "diagnostic": "",
+          "scale": 2.0715921982755487,
+          "output": "renders/openfig-core-straight-2-point-line.FigCraft.png",
+          "size": [
+            395,
+            106
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 10.51,
+          "log": "logs/openfig-core-straight-2-point-line.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/openfig-core-straight-2-point-line.FigCraft.png",
+        "rawSize": [
+          400,
+          126
+        ],
+        "metrics": {
+          "mae": 0.1004,
+          "pctOver16": 0.5952,
+          "diff": "diffs/openfig-core-straight-2-point-line.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 566.1,
+        "log": "logs/openfig-core-straight-2-point-line.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:1",
+              "name": "Page 1",
+              "nodes": 1
+            }
+          ],
+          "totalNodes": 1,
+          "types": {
+            "VECTOR": 1
+          },
+          "fonts": []
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 620.7,
+          "log": "logs/openfig-core-straight-2-point-line.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 2.0715921982755487,
+          "output": "renders/openfig-core-straight-2-point-line.OpenPencil.png",
+          "size": [
+            401,
+            127
+          ]
+        },
+        "region": {
+          "page": "Page 1",
+          "index": 0,
+          "subject": {
+            "pageId": "0:1"
+          },
+          "scale": 2.0715921982755487,
+          "parseMs": 2.3885840000002645,
+          "totalMs": 4.897334000000228
+        },
+        "regionPNG": "matched/openfig-core-straight-2-point-line.OpenPencil.png",
+        "rawSize": [
+          400,
+          126
+        ],
+        "metrics": {
+          "mae": 0.1038,
+          "pctOver16": 0.6429,
+          "diff": "diffs/openfig-core-straight-2-point-line.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "b": 0.11764705926179886,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 400,
+            "height": 126
+          },
+          "render_coordinates": {
+            "x": -230.29409790039062,
+            "y": 1.1260499954223633,
+            "width": 193.08819580078125,
+            "height": 60.70357894897461
+          }
+        },
+        "page": "Page 1",
+        "scale": 2.0715921982755487
+      },
+      "strip": "diffs/openfig-core-straight-2-point-line.comparison.png"
+    },
+    {
+      "id": "openfig-core-word-outline-stroke",
+      "source": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/test-fixtures/vector-network/word-outline-stroke.fig",
+      "commit": "0d67354fcd6d14c37b89c42f55330faf0a79e1ce",
+      "license": "MIT",
+      "licenseURL": "https://github.com/OpenFig-org/openfig-core/blob/0d67354fcd6d14c37b89c42f55330faf0a79e1ce/README.md",
+      "bytes": 38423,
+      "sha256": "40867c7e3152fb1016901c24d84c142cc9ad23ece387026a8bc75fffcbb6488b",
+      "file": "files/openfig-core-word-outline-stroke.fig",
+      "thumbnail.png": "thumbnails/openfig-core-word-outline-stroke.png",
+      "meta.json": "thumbnails/openfig-core-word-outline-stroke.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 9.55,
+        "log": "logs/openfig-core-word-outline-stroke.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/openfig-core-word-outline-stroke.fig",
+          "images": 0,
+          "missingFonts": [],
+          "name": "word-outline-stroke",
+          "nodes": 11,
+          "notes": [],
+          "pages": [
+            {
+              "frames": [],
+              "id": 2,
+              "name": "Page 1",
+              "nodes": 10,
+              "topLevel": 1
+            }
+          ],
+          "styles": 0,
+          "variables": 0
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 10.92,
+          "log": "logs/openfig-core-word-outline-stroke.FigCraft.render",
+          "diagnostic": "",
+          "scale": 1.5400095592634386,
+          "output": "renders/openfig-core-word-outline-stroke.FigCraft.png",
+          "size": [
+            400,
+            73
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 10.53,
+          "log": "logs/openfig-core-word-outline-stroke.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/openfig-core-word-outline-stroke.FigCraft.png",
+        "rawSize": [
+          400,
+          73
+        ],
+        "metrics": {
+          "mae": 1.7042,
+          "pctOver16": 3.0616,
+          "diff": "diffs/openfig-core-word-outline-stroke.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 548.5,
+        "log": "logs/openfig-core-word-outline-stroke.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:1",
+              "name": "Page 1",
+              "nodes": 10
+            }
+          ],
+          "totalNodes": 10,
+          "types": {
+            "GROUP": 1,
+            "VECTOR": 9
+          },
+          "fonts": []
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 610.04,
+          "log": "logs/openfig-core-word-outline-stroke.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 1.5400095592634386,
+          "output": "renders/openfig-core-word-outline-stroke.OpenPencil.png",
+          "size": [
+            400,
+            73
+          ]
+        },
+        "region": {
+          "page": "Page 1",
+          "index": 0,
+          "subject": {
+            "pageId": "0:1"
+          },
+          "scale": 1.5400095592634386,
+          "parseMs": 2.6470000000003893,
+          "totalMs": 5.444042000000081
+        },
+        "regionPNG": "matched/openfig-core-word-outline-stroke.OpenPencil.png",
+        "rawSize": [
+          400,
+          73
+        ],
+        "metrics": {
+          "mae": 1.6969,
+          "pctOver16": 4.0308,
+          "diff": "diffs/openfig-core-word-outline-stroke.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "b": 0.11764705926179886,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 400,
+            "height": 73
+          },
+          "render_coordinates": {
+            "x": -141.36363220214844,
+            "y": -71.54545593261719,
+            "width": 259.7386474609375,
+            "height": 47.272727966308594
+          }
+        },
+        "page": "Page 1",
+        "scale": 1.5400095592634386
+      },
+      "strip": "diffs/openfig-core-word-outline-stroke.comparison.png"
+    },
+    {
+      "id": "openfig-cli-basic-shapes",
+      "source": "https://github.com/OpenFig-org/openfig-cli/blob/05f662bfad105d3fd8da8e0cdc0b4e0113e69799/test/fixtures/figs/reference/basic-shapes.fig",
+      "commit": "05f662bfad105d3fd8da8e0cdc0b4e0113e69799",
+      "license": "MIT",
+      "licenseURL": "https://github.com/OpenFig-org/openfig-cli/blob/05f662bfad105d3fd8da8e0cdc0b4e0113e69799/LICENSE",
+      "bytes": 49363,
+      "sha256": "c7cd6d3a8b338b28ea41c9a101f5eb0eecf731c562111025f9aec5d4ad87b028",
+      "file": "files/openfig-cli-basic-shapes.fig",
+      "thumbnail.png": "thumbnails/openfig-cli-basic-shapes.png",
+      "meta.json": "thumbnails/openfig-cli-basic-shapes.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 9.77,
+        "log": "logs/openfig-cli-basic-shapes.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/openfig-cli-basic-shapes.fig",
+          "images": 0,
+          "missingFonts": [],
+          "name": "Untitled",
+          "nodes": 9,
+          "notes": [],
+          "pages": [
+            {
+              "frames": [
+                {
+                  "height": 280.0,
+                  "id": 3,
+                  "name": "basic_shapes",
+                  "type": "FRAME",
+                  "width": 267.0
+                }
+              ],
+              "id": 2,
+              "name": "Page 1",
+              "nodes": 8,
+              "topLevel": 1
+            }
+          ],
+          "styles": 0,
+          "variables": 0
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 15.24,
+          "log": "logs/openfig-cli-basic-shapes.FigCraft.render",
+          "diagnostic": "",
+          "scale": 1.4285714285714286,
+          "output": "renders/openfig-cli-basic-shapes.FigCraft.png",
+          "size": [
+            382,
+            400
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 14.04,
+          "log": "logs/openfig-cli-basic-shapes.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/openfig-cli-basic-shapes.FigCraft.png",
+        "rawSize": [
+          382,
+          400
+        ],
+        "metrics": {
+          "mae": 1.239,
+          "pctOver16": 2.1693,
+          "diff": "diffs/openfig-cli-basic-shapes.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 556.73,
+        "log": "logs/openfig-cli-basic-shapes.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:1",
+              "name": "Page 1",
+              "nodes": 8
+            }
+          ],
+          "totalNodes": 8,
+          "types": {
+            "FRAME": 1,
+            "GROUP": 1,
+            "ROUNDED_RECTANGLE": 1,
+            "LINE": 1,
+            "VECTOR": 1,
+            "ELLIPSE": 1,
+            "POLYGON": 1,
+            "STAR": 1
+          },
+          "fonts": []
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 634.05,
+          "log": "logs/openfig-cli-basic-shapes.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 1.4285714285714286,
+          "output": "renders/openfig-cli-basic-shapes.OpenPencil.png",
+          "size": [
+            382,
+            400
+          ]
+        },
+        "region": {
+          "page": "Page 1",
+          "index": 0,
+          "subject": {
+            "pageId": "0:1"
+          },
+          "scale": 1.4285714285714286,
+          "parseMs": 2.6802920000000086,
+          "totalMs": 19.356500000000324
+        },
+        "regionPNG": "matched/openfig-cli-basic-shapes.OpenPencil.png",
+        "rawSize": [
+          381,
+          400
+        ],
+        "metrics": {
+          "mae": 0.8469,
+          "pctOver16": 1.9265,
+          "diff": "diffs/openfig-cli-basic-shapes.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "b": 0.11764705926179886,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 381,
+            "height": 400
+          },
+          "render_coordinates": {
+            "x": -307.8027648925781,
+            "y": -186,
+            "width": 267,
+            "height": 280
+          }
+        },
+        "page": "Page 1",
+        "scale": 1.4285714285714286
+      },
+      "strip": "diffs/openfig-cli-basic-shapes.comparison.png"
+    },
+    {
+      "id": "openfig-cli-clip-test",
+      "source": "https://github.com/OpenFig-org/openfig-cli/blob/05f662bfad105d3fd8da8e0cdc0b4e0113e69799/test/fixtures/figs/reference/clip-test.fig",
+      "commit": "05f662bfad105d3fd8da8e0cdc0b4e0113e69799",
+      "license": "MIT",
+      "licenseURL": "https://github.com/OpenFig-org/openfig-cli/blob/05f662bfad105d3fd8da8e0cdc0b4e0113e69799/LICENSE",
+      "bytes": 28830,
+      "sha256": "9007435e519d652f7b52da67825003d024571cfc24897e6d03c926ae31efa6ed",
+      "file": "files/openfig-cli-clip-test.fig",
+      "thumbnail.png": "thumbnails/openfig-cli-clip-test.png",
+      "meta.json": "thumbnails/openfig-cli-clip-test.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 9.75,
+        "log": "logs/openfig-cli-clip-test.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/openfig-cli-clip-test.fig",
+          "images": 0,
+          "missingFonts": [],
+          "name": "clip_test",
+          "nodes": 5,
+          "notes": [],
+          "pages": [
+            {
+              "frames": [
+                {
+                  "height": 100.0,
+                  "id": 3,
+                  "name": "clip_on",
+                  "type": "FRAME",
+                  "width": 100.0
+                },
+                {
+                  "height": 100.0,
+                  "id": 5,
+                  "name": "clip_off",
+                  "type": "FRAME",
+                  "width": 100.0
+                }
+              ],
+              "id": 2,
+              "name": "Page 1",
+              "nodes": 4,
+              "topLevel": 2
+            }
+          ],
+          "styles": 0,
+          "variables": 0
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 11.51,
+          "log": "logs/openfig-cli-clip-test.FigCraft.render",
+          "diagnostic": "",
+          "scale": 1.7937219730941705,
+          "output": "renders/openfig-cli-clip-test.FigCraft.png",
+          "size": [
+            395,
+            180
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 10.13,
+          "log": "logs/openfig-cli-clip-test.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/openfig-cli-clip-test.FigCraft.png",
+        "rawSize": [
+          400,
+          187
+        ],
+        "metrics": {
+          "mae": 0.2586,
+          "pctOver16": 1.0267,
+          "diff": "diffs/openfig-cli-clip-test.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 561.34,
+        "log": "logs/openfig-cli-clip-test.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:1",
+              "name": "Page 1",
+              "nodes": 4
+            }
+          ],
+          "totalNodes": 4,
+          "types": {
+            "FRAME": 2,
+            "ELLIPSE": 2
+          },
+          "fonts": []
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 617.97,
+          "log": "logs/openfig-cli-clip-test.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 1.7937219730941705,
+          "output": "renders/openfig-cli-clip-test.OpenPencil.png",
+          "size": [
+            400,
+            187
+          ]
+        },
+        "region": {
+          "page": "Page 1",
+          "index": 0,
+          "subject": {
+            "pageId": "0:1"
+          },
+          "scale": 1.7937219730941705,
+          "parseMs": 3.4905829999997877,
+          "totalMs": 8.674874999999702
+        },
+        "regionPNG": "matched/openfig-cli-clip-test.OpenPencil.png",
+        "rawSize": [
+          400,
+          187
+        ],
+        "metrics": {
+          "mae": 0.2056,
+          "pctOver16": 1.0388,
+          "diff": "diffs/openfig-cli-clip-test.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "b": 0.11764705926179886,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 400,
+            "height": 187
+          },
+          "render_coordinates": {
+            "x": 0,
+            "y": 0,
+            "width": 223,
+            "height": 104
+          }
+        },
+        "page": "Page 1",
+        "scale": 1.7937219730941705
+      },
+      "strip": "diffs/openfig-cli-clip-test.comparison.png"
+    },
+    {
+      "id": "openfig-cli-medium-complex",
+      "source": "https://github.com/OpenFig-org/openfig-cli/blob/05f662bfad105d3fd8da8e0cdc0b4e0113e69799/test/fixtures/figs/reference/medium-complex.fig",
+      "commit": "05f662bfad105d3fd8da8e0cdc0b4e0113e69799",
+      "license": "MIT",
+      "licenseURL": "https://github.com/OpenFig-org/openfig-cli/blob/05f662bfad105d3fd8da8e0cdc0b4e0113e69799/LICENSE",
+      "bytes": 870716,
+      "sha256": "5126634984cb7a441c8c12583f0cef916cf01dee8084c107a2d6abf75b54928e",
+      "file": "files/openfig-cli-medium-complex.fig",
+      "thumbnail.png": "thumbnails/openfig-cli-medium-complex.png",
+      "meta.json": "thumbnails/openfig-cli-medium-complex.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 132.77,
+        "log": "logs/openfig-cli-medium-complex.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/openfig-cli-medium-complex.fig",
+          "images": 0,
+          "missingFonts": [
+            {
+              "family": "Avenir Next",
+              "layers": 16,
+              "shownIn": [
+                "Inter"
+              ]
+            }
+          ],
+          "name": "medium_complex",
+          "nodes": 389,
+          "notes": [
+            "style settings of some vector segments aren't supported; those segments use the layer's stroke (×2)"
+          ],
+          "pages": [
+            {
+              "frames": [
+                {
+                  "height": 609.0,
+                  "id": 3,
+                  "name": "GreatSeal",
+                  "type": "FRAME",
+                  "width": 731.0
+                }
+              ],
+              "id": 2,
+              "name": "Great Seal Page",
+              "nodes": 3,
+              "topLevel": 1
+            },
+            {
+              "frames": [
+                {
+                  "height": 1024.0,
+                  "id": 7,
+                  "name": "how-to",
+                  "type": "FRAME",
+                  "width": 1247.0
+                },
+                {
+                  "height": 626.0,
+                  "id": 78,
+                  "name": "Lady",
+                  "type": "FRAME",
+                  "width": 413.0
+                }
+              ],
+              "id": 6,
+              "name": "Page 2",
+              "nodes": 118,
+              "topLevel": 2
+            },
+            {
+              "frames": [
+                {
+                  "height": 384.0,
+                  "id": 126,
+                  "name": "User Bio",
+                  "type": "FRAME",
+                  "width": 675.0
+                },
+                {
+                  "height": 952.0,
+                  "id": 158,
+                  "name": "bike lady",
+                  "type": "FRAME",
+                  "width": 1102.0
+                }
+              ],
+              "id": 125,
+              "name": "Page 3",
+              "nodes": 35,
+              "topLevel": 3
+            }
+          ],
+          "styles": 0,
+          "variables": 0
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 156.56,
+          "log": "logs/openfig-cli-medium-complex.FigCraft.render",
+          "diagnostic": "",
+          "scale": 0.5471956224350205,
+          "output": "renders/openfig-cli-medium-complex.FigCraft.png",
+          "size": [
+            400,
+            334
+          ]
+        },
+        "region": {
+          "exit": 0,
+          "ms": 156.84,
+          "log": "logs/openfig-cli-medium-complex.FigCraft.slice",
+          "diagnostic": ""
+        },
+        "regionPNG": "matched/openfig-cli-medium-complex.FigCraft.png",
+        "rawSize": [
+          400,
+          334
+        ],
+        "metrics": {
+          "mae": 2.542,
+          "pctOver16": 7.4362,
+          "diff": "diffs/openfig-cli-medium-complex.FigCraft.png"
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 592.67,
+        "log": "logs/openfig-cli-medium-complex.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "3:93",
+              "name": "Great Seal Page",
+              "nodes": 3
+            },
+            {
+              "id": "0:1",
+              "name": "Page 2",
+              "nodes": 118
+            },
+            {
+              "id": "1:274",
+              "name": "Page 3",
+              "nodes": 35
+            }
+          ],
+          "totalNodes": 156,
+          "types": {
+            "FRAME": 10,
+            "BOOLEAN_OPERATION": 17,
+            "VECTOR": 89,
+            "INSTANCE": 21,
+            "GROUP": 2,
+            "TEXT": 17
+          },
+          "fonts": [
+            "Avenir Next",
+            "Inter"
+          ]
+        },
+        "defaultExport": {
+          "exit": 0,
+          "ms": 812.72,
+          "log": "logs/openfig-cli-medium-complex.OpenPencil.render",
+          "diagnostic": "",
+          "scale": 0.5471956224350205,
+          "output": "renders/openfig-cli-medium-complex.OpenPencil.png",
+          "size": [
+            400,
+            334
+          ]
+        },
+        "region": {
+          "page": "Great Seal Page",
+          "index": 0,
+          "subject": {
+            "pageId": "3:93"
+          },
+          "scale": 0.5471956224350205,
+          "parseMs": 36.501374999999825,
+          "totalMs": 204.63670899999988
+        },
+        "regionPNG": "matched/openfig-cli-medium-complex.OpenPencil.png",
+        "rawSize": [
+          400,
+          333
+        ],
+        "metrics": {
+          "mae": 11.9359,
+          "pctOver16": 15.7755,
+          "diff": "diffs/openfig-cli-medium-complex.OpenPencil.png"
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "viewport": {
+        "metadata": {
+          "background_color": {
+            "r": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "b": 0.11764705926179886,
+            "a": 1
+          },
+          "thumbnail_size": {
+            "width": 400,
+            "height": 333
+          },
+          "render_coordinates": {
+            "x": 0,
+            "y": 0,
+            "width": 731,
+            "height": 609
+          }
+        },
+        "page": "Great Seal Page",
+        "scale": 0.5471956224350205
+      },
+      "strip": "diffs/openfig-cli-medium-complex.comparison.png"
+    },
+    {
+      "id": "convert-to-fig-template",
+      "source": "https://github.com/josephtoscano-io/convert-to-fig/blob/321bf277d8200e65568eaf41b30299376892246f/template.fig",
+      "commit": "321bf277d8200e65568eaf41b30299376892246f",
+      "license": "MIT",
+      "licenseURL": "https://github.com/josephtoscano-io/convert-to-fig/blob/321bf277d8200e65568eaf41b30299376892246f/LICENSE",
+      "bytes": 25511,
+      "sha256": "af73219336a76524b21f559b775fda67739c932f2819d9820915827828a5b2d4",
+      "file": "files/convert-to-fig-template.fig",
+      "meta.json": "thumbnails/convert-to-fig-template.json",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 9.62,
+        "log": "logs/convert-to-fig-template.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/convert-to-fig-template.fig",
+          "images": 0,
+          "missingFonts": [],
+          "name": "template",
+          "nodes": 1,
+          "notes": [],
+          "pages": [
+            {
+              "frames": [],
+              "id": 2,
+              "name": "Page 1",
+              "nodes": 0,
+              "topLevel": 0
+            }
+          ],
+          "styles": 0,
+          "variables": 0
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 527.4,
+        "log": "logs/convert-to-fig-template.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:1",
+              "name": "Page 1",
+              "nodes": 0
+            }
+          ],
+          "totalNodes": 0,
+          "types": {},
+          "fonts": []
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "excluded": "No embedded thumbnail"
+    },
+    {
+      "id": "figlens-design",
+      "source": "https://github.com/runkids/figlens/blob/43b5922a356d1d5cb48d2e4b4825ffffcdb4df5e/examples/first-success/design.fig",
+      "commit": "43b5922a356d1d5cb48d2e4b4825ffffcdb4df5e",
+      "license": "MIT",
+      "licenseURL": "https://github.com/runkids/figlens/blob/43b5922a356d1d5cb48d2e4b4825ffffcdb4df5e/LICENSE",
+      "bytes": 1615,
+      "sha256": "bd571867ce39471b45fc257538e785c25751a924e5485234cdb59c62ca2515e0",
+      "file": "files/figlens-design.fig",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 117.45,
+        "log": "logs/figlens-design.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/figlens-design.fig",
+          "images": 1,
+          "missingFonts": [
+            {
+              "family": "Figlens Blocks",
+              "layers": 2,
+              "shownIn": [
+                "Inter"
+              ]
+            }
+          ],
+          "name": "figlens-design",
+          "nodes": 7,
+          "notes": [
+            "image fills whose image isn't in the file show a missing-image placeholder and keep its name"
+          ],
+          "pages": [
+            {
+              "frames": [
+                {
+                  "height": 180.0,
+                  "id": 3,
+                  "name": "First success",
+                  "type": "FRAME",
+                  "width": 320.0
+                }
+              ],
+              "id": 2,
+              "name": "Examples",
+              "nodes": 6,
+              "topLevel": 1
+            }
+          ],
+          "styles": 0,
+          "variables": 0
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 543.23,
+        "log": "logs/figlens-design.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:10",
+              "name": "Examples",
+              "nodes": 6
+            }
+          ],
+          "totalNodes": 6,
+          "types": {
+            "FRAME": 2,
+            "RECTANGLE": 1,
+            "TEXT": 2,
+            "VECTOR": 1
+          },
+          "fonts": [
+            "Figlens Blocks"
+          ]
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "excluded": "No embedded thumbnail"
+    },
+    {
+      "id": "figma-import-sample",
+      "source": "https://github.com/Tasmanian-Cloud/figma-import/blob/c93973b59198f7bcc2aadc22ed81feab4f5882f1/fixtures/sample.fig",
+      "commit": "c93973b59198f7bcc2aadc22ed81feab4f5882f1",
+      "license": "MIT",
+      "licenseURL": "https://github.com/Tasmanian-Cloud/figma-import/blob/c93973b59198f7bcc2aadc22ed81feab4f5882f1/LICENSE",
+      "bytes": 401,
+      "sha256": "42b15c81ea87fd5808f3ef22bf00c5b6273f2c3b155feb667c633648f4f2a3dd",
+      "file": "files/figma-import-sample.fig",
+      "FigCraft": {
+        "exit": 0,
+        "ms": 12.52,
+        "log": "logs/figma-import-sample.FigCraft.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "file": "files/figma-import-sample.fig",
+          "images": 0,
+          "missingFonts": [],
+          "name": "figma-import-sample",
+          "nodes": 4,
+          "notes": [],
+          "pages": [
+            {
+              "frames": [
+                {
+                  "height": 640.0,
+                  "id": 3,
+                  "name": "Hero",
+                  "type": "FRAME",
+                  "width": 1440.0
+                }
+              ],
+              "id": 2,
+              "name": "Landing Page",
+              "nodes": 3,
+              "topLevel": 1
+            }
+          ],
+          "styles": 0,
+          "variables": 0
+        }
+      },
+      "OpenPencil": {
+        "exit": 0,
+        "ms": 519.25,
+        "log": "logs/figma-import-sample.OpenPencil.json",
+        "diagnostic": "",
+        "opened": true,
+        "info": {
+          "pages": [
+            {
+              "id": "0:2",
+              "name": "Landing Page",
+              "nodes": 3
+            }
+          ],
+          "totalNodes": 3,
+          "types": {
+            "FRAME": 1,
+            "TEXT": 1,
+            "RECTANGLE": 1
+          },
+          "fonts": [
+            "Inter"
+          ]
+        }
+      },
+      "pageNodeCountsAgree": true,
+      "excluded": "No embedded thumbnail"
+    }
+  ],
+  "counts": {
+    "FigCraft": {
+      "attempted": 25,
+      "opened": 25,
+      "medianMs": 10.54,
+      "maxMs": 195.78,
+      "scored": 21,
+      "medianMAE": 0.8204,
+      "medianPctOver16": 1.6199,
+      "defaultExportFailures": [
+        "grida-blank"
+      ]
+    },
+    "OpenPencil": {
+      "attempted": 25,
+      "opened": 25,
+      "medianMs": 556.73,
+      "maxMs": 903.97,
+      "scored": 21,
+      "medianMAE": 0.7567,
+      "medianPctOver16": 1.7411,
+      "defaultExportFailures": [
+        "grida-blank"
+      ]
+    }
+  },
+  "method": {
+    "source": "25 distinct SHA-256 values. License is the pinned repository declaration, not independent rights clearance of embedded artwork. Original thumbnail.png from the archive, not a verified independent Figma export.",
+    "viewport": "Use client_meta.render_coordinates at longest preview edge / longest document edge. FigCraft runs an in-memory slice export on the selected page. OpenPencil core runs renderRegionToImage. Trim only excess right/bottom rounding pixels. No resize, registration or best-fit adjustment. Composite transparency over metadata background.",
+    "selection": "First page except grida-components (instances-with-overrides), open-pencil-slots (Slots fixture), open-pencil-variable-override-precedence (798 override precedence). Pages chosen by matching visible content and geometry. Blank excluded.",
+    "metrics": "RGB mean absolute channel error 0–255, and percentage of pixels where any channel differs by more than 16/255. Difference PNGs show absolute RGB error amplified 4x and clipped. Fonts, antialiasing, sampling and thumbnail generation can affect scores.",
+    "timing": "Only info runs are used for opening times. Default first-page render diagnostics are separate from the viewport runs.",
+    "versions": {
+      "FigCraft": "https://github.com/storytold/figcraft/releases/tag/v0.21.0",
+      "OpenPencil": "https://www.npmjs.com/package/@open-pencil/core/v/0.18.0"
+    }
+  },
+  "observations": {
+    "open-pencil-circle-text": "FigCraft places lettering across the face. Its import notes flag unsupported text path placement and Galada substitution. OpenPencil follows the curve.",
+    "openfig-cli-medium-complex": "OpenPencil lacks the crossed utensils and inner shield detail visible in the preview and FigCraft.",
+    "openfig-core-coloradjusted": "Both renders differ in photo color from the embedded preview.",
+    "grida-blank": "Empty by design. Both default page exports report no content. Explicit region rendering succeeds but is excluded from fidelity statistics."
+  }
+}

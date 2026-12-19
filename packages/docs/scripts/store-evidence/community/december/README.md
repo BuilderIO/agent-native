@@ -11,3 +11,11 @@ We kept sources separate. Report dates can predate current releases. The same pe
 The short highlights describe recurring experiences. They are editorial summaries, not exact quotes or measured rankings. Follow the original links below to check context.
 
 [Independent second reading of all Hacker News reports](audit/README.md)
+
+## Additional searches in December 2026
+
+For Mermaid and Excalidraw we searched Hacker News comments from 2024 through the collection date by product name. We checked the original comment IDs through Firebase, compared authors in memory against each existing product sample and retained one additional report per previously unseen author. This added 12 Mermaid and nine Excalidraw reports. The earlier independent regrade covers the original sample only. We found two firsthand OpenPencil comments and no qualifying feedback for Robbie Tilton’s Compositor. Neither has enough evidence here for a score.
+
+## How the sentiment index works
+
+We give positive reports one point, mixed reports half a point and negative reports zero. Divide the sum by the number of reports in both bars and multiply by 100. A score of 50 could mean every report was mixed or that praise and criticism were evenly split. Read the separate bars to see which. We show scores only from 20 reports up. This editorial cutoff does not eliminate bias. A single discussion can dominate a smaller sample. A person may post on both forums and the mix of communities varies by product.

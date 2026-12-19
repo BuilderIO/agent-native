@@ -4,6 +4,12 @@ December 19, 2026 · [Diagram benchmark](#diagram-benchmark) · [Prompt](#one-pr
 
 A check indicates support confirmed by an official reference or a hands-on result. Expand a feature on the site for the evidence. A mod gets its own link. A partial result names the limitation. Unknown means we could not confirm support. We do not treat missing evidence as a failure.
 
+## File compatibility and performance
+
+- [PhotoCraft and Photoshop](psd-import/README.md) — 26 PSDs, matched exports, a return trip to Photoshop and a timed edit.
+- [FigCraft and OpenPencil](fig-files/README.md) — 25 public designs, including 21 comparisons against embedded previews.
+- [Storefront designs](storefront/README.md) — source artwork, prompts and SVG exports. [Figma handoff](storefront/figma/README.md) covers component links and export times.
+
 ## Diagram benchmark
 
 [Runner](diagram-export.mjs) · [Inputs and all timings](../../public/store-preview/samples/diagram-export.json)

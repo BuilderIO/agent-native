@@ -292,5 +292,89 @@
     "sentiment": "negative",
     "summary": "Found text diagramming tools insufficient for work.",
     "topic": "editing"
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=50845603",
+    "date": "2026-12-10",
+    "sentiment": "positive",
+    "topic": "AI-assisted code visualization",
+    "summary": "Asking an AI coding tool for Mermaid diagrams proved really helpful in practice, with native rendering a pleasant surprise and sequence diagrams the commenter's go-to request."
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=50212771",
+    "date": "2026-10-23",
+    "sentiment": "positive",
+    "topic": "Knowledge notes and markup speed",
+    "summary": "After experimenting more often with Mermaid in a notes vault, the commenter finds markup far less time-consuming than a canvas plugin for illustrating networks, helped by LLMs writing the markup from context."
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=50145290",
+    "date": "2026-10-18",
+    "sentiment": "mixed",
+    "topic": "Output quality versus ubiquity",
+    "summary": "The commenter got better diagram results with D2 but notes it is not as ubiquitous as Mermaid."
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=50145018",
+    "date": "2026-10-18",
+    "sentiment": "negative",
+    "topic": "Readability of rendered output",
+    "summary": "The commenter consistently finds Mermaid output hard to read compared with a newer rendering approach for the same diagrams."
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=50141285",
+    "date": "2026-10-18",
+    "sentiment": "negative",
+    "topic": "Syntax ease of use",
+    "summary": "The commenter switched away because a competing text diagram language offered easier syntax, while also objecting to Mermaid's AI push."
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=50097303",
+    "date": "2026-10-14",
+    "sentiment": "negative",
+    "topic": "Layout scalability and label collisions",
+    "summary": "The commenter greatly dislikes Mermaid because diagrams over about six nodes become a spaghetti mess, layout is barely influenceable, and lines collide with labels and nodes."
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=49496750",
+    "date": "2026-08-30",
+    "sentiment": "positive",
+    "topic": "Security attack trees",
+    "summary": "The commenter has been using Mermaid to build attack trees kept up to date while exploring a codebase for vulnerabilities, a practice predating LLMs that is now much faster."
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=46299014",
+    "date": "2025-12-17",
+    "sentiment": "positive",
+    "topic": "AI generation of UML diagrams",
+    "summary": "From the commenter's experience, an AI assistant is really good at one-shotting Mermaid UML diagrams, making them a practical representation choice by diagram type."
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=46070892",
+    "date": "2025-11-27",
+    "sentiment": "mixed",
+    "topic": "Aesthetics versus speed and version control",
+    "summary": "The commenter's own Mermaid diagrams look less pretty than coworkers' Miro diagrams, but are composable, version-controlled, and many times faster to create for complex diagrams."
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=46033899",
+    "date": "2025-11-24",
+    "sentiment": "positive",
+    "topic": "Communicating flows and designs",
+    "summary": "Discovering Mermaid changed how the commenter communicates and iterates on flows and higher-level designs."
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=42447541",
+    "date": "2024-12-18",
+    "sentiment": "positive",
+    "topic": "AI generation success",
+    "summary": "The commenter reports having had success getting LLMs to produce Mermaid.js output for a different use case."
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=42340563",
+    "date": "2024-12-06",
+    "sentiment": "mixed",
+    "topic": "Ease of use for timelines",
+    "summary": "After using Mermaid for years, the commenter found a timeline-focused alternative instantly easier for that kind of diagram."
   }
 ]

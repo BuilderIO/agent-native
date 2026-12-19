@@ -8,7 +8,7 @@ def read(file):
     return json.loads((root/file).read_text())
 reddit = read("reddit/reports.json") + read("reddit/other.json")
 result = {}
-names = {"photocraft":"PhotoCraft","photoshop":"Photoshop","figcraft":"FigCraft","figma":"Figma","miro":"Miro","mermaid":"Mermaid","excalidraw":"Excalidraw","vscode":"VS Code","code-server":"code-server","lapce":"Lapce","codeedit":"CodeEdit","zed":"Zed"}
+names = {"compositor":"Compositor","openpencil":"OpenPencil","photocraft":"PhotoCraft","photoshop":"Photoshop","figcraft":"FigCraft","figma":"Figma","miro":"Miro","mermaid":"Mermaid","excalidraw":"Excalidraw","vscode":"VS Code","code-server":"code-server","lapce":"Lapce","codeedit":"CodeEdit","zed":"Zed"}
 for app,name in names.items():
     file = f"hn-{app}.json"
     records = read("../"+file) if app in ("photocraft","figcraft") else read("hn/"+file) if (root/"hn"/file).exists() else []

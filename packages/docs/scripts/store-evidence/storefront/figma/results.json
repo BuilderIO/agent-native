@@ -1,0 +1,49 @@
+{
+  "measured": "2026-12-19",
+  "platform": "Apple M4 Max, Chrome 159.0.8154.108, Figma Design web",
+  "elapsedMs": {
+    "png": {
+      "warmup": 1259.7430833848193,
+      "n": 7,
+      "median": 394.4919583154842,
+      "minimum": 339.54654168337584,
+      "maximum": 447.7915415773168
+    },
+    "svg": {
+      "warmup": 653.5372500075027,
+      "n": 7,
+      "median": 459.3152500456199,
+      "minimum": 430.00616668723524,
+      "maximum": 605.1059582969174
+    },
+    "pdf": {
+      "warmup": 428.4040832426399,
+      "n": 7,
+      "median": 346.51270834729075,
+      "minimum": 294.05449994374067,
+      "maximum": 454.9603749765083
+    },
+    "jpg": {
+      "warmup": 472.0246666111052,
+      "n": 7,
+      "median": 387.02650007326156,
+      "minimum": 310.3132917312905,
+      "maximum": 433.8972499826923
+    }
+  },
+  "textElements": 62,
+  "labelsChangedOnlyInWhitespace": 7,
+  "sourceFonts": [
+    "Arial, Helvetica, sans-serif"
+  ],
+  "exportedFonts": [
+    "Inter"
+  ],
+  "undoRestoredCrop": true,
+  "sha256": {
+    "buttons.fig": "66aca7be64d7ab99cdb36e55b7a209ff187fcbf28df6fb5875f61d04e0b5c230",
+    "shop.svg": "de094a7eb880f335ffad32d7f464da6858a70176fb9c28567e8c7432e97f6bfd",
+    "Figma-shop.svg": "f838f957b8c32a52e52e765a51b70dc4fa745d88207fb662daffed9457ca9bad",
+    "Figma-shop.png": "2eb1d0155efd4d8ffd3a2e6fc188d69cd1c4d8ce4ed81bb8599ab81de3261b28"
+  }
+}

@@ -4,7 +4,7 @@
 
 ## Hacker News
 
-26 positive · 5 mixed · 13 negative
+31 positive · 8 mixed · 14 negative
 
 - [2026-11-13 · negative](https://news.ycombinator.com/item?id=50479501) · Struggled to manage multiple system design diagrams.
 - [2026-10-17 · mixed](https://news.ycombinator.com/item?id=50133371) · Found it suitable for systems but choosing shapes interrupted free-form thinking.
@@ -50,6 +50,15 @@
 - [2024-01-18 · negative](https://news.ycombinator.com/item?id=39036565) · Disliked the keyboard commands.
 - [2023-12-21 · positive](https://news.ycombinator.com/item?id=38719087) · Used it for many tasks and strongly recommended it.
 - [2023-12-03 · mixed](https://news.ycombinator.com/item?id=38504060) · Liked it for live discussions but chose another tool for more detailed diagrams.
+- [2024-09-10 · positive](https://news.ycombinator.com/item?id=41506518) · Uses the built-in AI feature to generate a Mermaid starting point despite not knowing the syntax well, then tweaks and extends the result.
+- [2025-06-24 · mixed](https://news.ycombinator.com/item?id=44362743) · Found self-hosting through Nextcloud the best experience, with a file-based workflow and working collaboration, despite a finicky setup involving reverse proxies.
+- [2025-09-18 · mixed](https://news.ycombinator.com/item?id=45295286) · Used it alongside a rival canvas tool for quick spec work but was surprised by poor iPad support, finding the website workable yet clunkier than a native app.
+- [2026-03-30 · negative](https://news.ycombinator.com/item?id=47571853) · Tried the MCP integration shortly after release and found the generated diagrams too raw and unpolished, sticking with Mermaid for now.
+- [2026-03-30 · mixed](https://news.ycombinator.com/item?id=47573911) · Has used it for years and loves it but often reaches for more powerful tools at its limits, asking for basics such as bold and italic text.
+- [2026-03-30 · positive](https://news.ycombinator.com/item?id=47573924) · Embedded it in a personal project to add version-control integration and rates it among the highest-quality tools in their workflow for staying out of the way.
+- [2026-03-30 · positive](https://news.ycombinator.com/item?id=47574093) · Used it weekly at a contracted workplace to sketch ideas for communication and found it excellent for low-friction sketches, contrasting with the heavier replacement later adopted.
+- [2026-07-18 · positive](https://news.ycombinator.com/item?id=48958044) · Now uses it as a todo and thought board at work after spending too much time organising in a notes app.
+- [2026-11-17 · positive](https://news.ycombinator.com/item?id=50526714) · Tried structured C4 modelling a few times but was annoyed by its strictness, preferring a custom diagram in this tool that shows only what they intend even though it will not auto-update.
 
 ## Reddit
 
