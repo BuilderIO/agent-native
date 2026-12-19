@@ -252,12 +252,6 @@ describe("DownloadPage", () => {
         configurable: true,
         value: ua,
       });
-      fetchMock.mockImplementation(async (url: string) => ({
-        ok: true,
-        status: 200,
-        json: async () =>
-          url === "/api/desktop-link" ? { ok: true } : productionManifest,
-      }));
       const { container } = render(
         <DownloadPage hash="#store=mod/ghostty-toggle-tabs" />,
       );
@@ -268,6 +262,7 @@ describe("DownloadPage", () => {
       const field = screen.getByRole("textbox", {
         name: "downloadPage.emailAddress",
       });
+      fetchMock.mockResolvedValueOnce(Response.json({ ok: true }));
       fireEvent.change(field, { target: { value: "tester@example.org" } });
       fireEvent.click(
         screen.getByRole("button", { name: "downloadPage.emailSend" }),

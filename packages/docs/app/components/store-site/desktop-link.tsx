@@ -127,7 +127,10 @@ export function DesktopLinkForm({
         )}
       </Description>
       {status !== "sent" && (
-        <form className="flex flex-col gap-3" onSubmit={submit}>
+        <form
+          className="flex flex-col gap-3"
+          onSubmit={(event) => void submit(event)}
+        >
           <label htmlFor={id} className="sr-only">
             {t("downloadPage.emailAddress")}
           </label>
