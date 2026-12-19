@@ -140,12 +140,12 @@ export const creativeChoices = {
       ],
       [
         "Comparing two photos",
-        "**Shift+C opens Compare** with linked zoom and pan. C alone opens Crop. The optional Blink Compare mod alternates the two shots in place.",
-        "In Lightroom desktop, **choose Two up** in Compare and turn on Link Zoom. In Classic, press C in Library to see Select and Candidate side by side.",
+        "Zoom in on a detail and **both photos move together**. The optional Blink Compare mod flips between the shots in the same spot, so small changes stand out.",
+        "Lightroom and Classic both let you **compare shots side by side**. Classic also lets you zoom in on one photo while keeping the other in full view.",
       ],
       [
         "Sorting a shoot",
-        "**Flag keepers and rejects** with P and X. Search for rating:>3 flag:pick to narrow hundreds of shots to four- and five-star picks.",
+        "**Filter by flag and star rating** to see just the favorites you’ve marked for a client.",
         "Classic keeps a desktop catalog. Sync a collection to **review picks on your phone** or on the web.",
       ],
       [

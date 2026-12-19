@@ -35,7 +35,7 @@ it.each(["lightroom"])(
     const src = screen.getByRole("img").getAttribute("src");
     // oracle-change: The exercise now uses a guest capture and both original photos.
     expect(src).toBe("/store-preview/samples/lightcraft-compare.png");
-    for (const frame of ["5877", "5878"]) {
+    for (const frame of ["Upright shot", "Angled shot"]) {
       const link = screen.getByRole("link", { name: new RegExp(frame) });
       expect(link.hasAttribute("download")).toBe(true);
       const file = readFileSync(

@@ -71,20 +71,20 @@ const trials = [
   },
   {
     slug: "lightroom",
-    heading: "Pick one frame and export just that photo", // i18n-ignore: English editorial exercise
+    heading: "Which shot would you keep?", // i18n-ignore: English editorial exercise
     image: "/store-preview/samples/lightcraft-compare.png",
     width: 1440,
     height: 960,
-    alt: "LightCraft shows the same lunar bootprint upright in frame 5877 and at an angle in 5878.",
+    alt: "Two photos of the same lunar bootprint in LightCraft, one upright and one tilted.",
     instructions:
-      "Import both photos in LightCraft. Select 5877 beside 5878 in the filmstrip and press Shift+C. Compare the angle of the heel. To alternate the frames in one pane, install the optional Blink Compare mod and choose View → Before/After → Blink Compare. Press Esc before rating so you can see which frame is active.",
+      "These shots look nearly identical in a filmstrip. Put them side by side and the angle of the bootprint jumps out. Zoom in on the tread and you can judge the detail in both photos without losing your place.",
     check:
-      "With 5878 active, press 5 to give it five stars and P to pick it. File → Export still includes both photos. Cancel, press D and click just the 5878 thumbnail. Reopen Export and check that the button says “Export 1 Photo”.",
+      "When you’ve chosen a favorite, click its thumbnail before exporting. In LightCraft, flagging a photo as a pick still leaves both shots selected.",
     caption: // i18n-ignore: English editorial exercise
-      "NASA / Buzz Aldrin, Apollo 11. In our LightCraft 0.22.0 test the exported JPEG kept the five-star rating. Its metadata didn’t include the Pick flag.",
+      "Buzz Aldrin photographed the same bootprint from two angles during Apollo 11. Photos courtesy of NASA.",
     samples: [
-      ["Frame 5877 (JPEG, 5.2 MB)", "AS11-40-5877.jpg"],
-      ["Frame 5878 (JPEG, 5.1 MB)", "AS11-40-5878.jpg"],
+      ["Upright shot (JPEG)", "AS11-40-5877.jpg"],
+      ["Angled shot (JPEG)", "AS11-40-5878.jpg"],
     ] as const,
   },
   {
