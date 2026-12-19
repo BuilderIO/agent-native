@@ -143,6 +143,22 @@ describe("SqlChart refresh feedback", () => {
   const loadingSkeleton = () =>
     container.querySelector('[data-dashboard-report-loading="true"]');
 
+  it("shows localized guidance for invalid panel SQL", async () => {
+    mocks.query.data = { rows: [] };
+    mocks.query.error = Object.assign(
+      new Error("Action query-dashboard-panel failed: Internal server error"),
+      { errorCode: "invalid_panel_sql" },
+    );
+
+    await act(async () => {
+      root.render(<SqlChart panel={metricPanel} />);
+    });
+
+    expect(container.querySelector('[role="alert"] p')?.textContent).toBe(
+      "common.invalidPanelSql",
+    );
+  });
+
   it("keeps the last rows visible with a compact notice while the same query refreshes", async () => {
     await act(async () => {
       root.render(<SqlChart panel={metricPanel} />);
