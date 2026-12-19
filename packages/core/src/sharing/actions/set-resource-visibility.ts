@@ -34,6 +34,8 @@ import {
 
 type Visibility = "private" | "org" | "public";
 
+const VISIBILITIES: Visibility[] = ["private", "org", "public"];
+
 /** The most resources one call may change, so a batch stays one bounded request. */
 const MAX_VISIBILITY_BATCH = 100;
 /** Public followers checked and prepared at once. */
@@ -184,7 +186,7 @@ async function readGrants(
 
 export default defineAction({
   description:
-    "Change the coarse visibility of one or more shareable resources: 'private' keeps them owner-only, 'org' shares them with all members of the owner's organization, 'public' makes them accessible to anyone with the link. Pass role to choose what those people can do: with 'org', view, comment, or edit; with 'public', view or comment. Leaving 'org' or 'public' removes its role. Visibility changes require owner or admin role. Some types carry related resources with them, such as a Content page's sub-pages: they go public with the resource and leave public with it, and `followersChanged` says how many changed. To change several resources of the same type, pass resourceIds instead of calling once per resource: every resource is checked before any changes, and the result lists each one as changed or unchanged.",
+    "Change the coarse visibility of one or more shareable resources: 'private' keeps them owner-only, 'org' shares them with all members of the owner's organization, 'public' makes them accessible to anyone with the link. Pass role to choose what those people can do: with 'org', view, comment, or edit; with 'public', view or comment. Leaving 'org' or 'public' removes its role. Visibility changes require owner or admin role. Some types carry related resources with them, such as a Content page's sub-pages: opening the resource wider (to the organization or the public) opens the narrower ones with it, narrowing it takes the ones still at its old visibility along, and `followersChanged` says how many changed. To change several resources of the same type, pass resourceIds instead of calling once per resource: every resource is checked before any changes, and the result lists each one as changed or unchanged.",
   toolCallable: false,
   mcpApp: {
     compactCatalog: true,
@@ -525,14 +527,8 @@ export default defineAction({
       for (const resourceId of ids) prepared.push(await prepare(resourceId));
     }
 
-    // A resource's public followers, such as a page's sub-pages, go public
-    // with it and leave public with it, in this same all-or-nothing write.
-    // They are what the change does, not what was asked for, so the result
-    // counts them apart. A widget grant pinned to the resource covers taking
-    // them back from public, which only narrows access, but not carrying
-    // them public or giving the organization more than view access to them,
-    // which would share more than the one resource it names.
     const followers: PreparedChange[] = [];
+    const narrowingFollowers = new Set<PreparedChange>();
     const seenFollowers = new Set(ids);
     // Counted across every resource in the call, so a batch can't carry
     // more than one resource could.
@@ -542,14 +538,19 @@ export default defineAction({
     const collectFollowers = async (): Promise<PreparedChange[]> => {
       if (!reg.publicFollowers) return [];
       const found: PreparedChange[] = [];
+      let widens = false;
       for (const change of prepared) {
         const from = change.access.resource.visibility as Visibility;
         if (!change.visibilityChanged) continue;
-        if (args.visibility !== "public" && from !== "public") continue;
-        // Going public carries the followers that aren't public yet; leaving
-        // public carries the ones that still are.
+        const widening =
+          VISIBILITIES.indexOf(args.visibility) > VISIBILITIES.indexOf(from);
+        const wanted = widening
+          ? VISIBILITIES.slice(0, VISIBILITIES.indexOf(args.visibility))
+          : [from];
         const followerIds = await reg.publicFollowers(change.access.resource, {
-          isPublic: args.visibility !== "public",
+          isPublic: wanted.includes("public"),
+          visibilities: wanted,
+          narrowing: !widening,
         });
         const fresh: string[] = [];
         for (const followerId of followerIds) {
@@ -583,21 +584,34 @@ export default defineAction({
                   return null;
                 }
                 const current = access.resource.visibility as Visibility;
-                if (current === args.visibility) return null;
-                // Leaving public moves only the followers still public.
-                if (args.visibility !== "public" && current !== "public") {
+                if (
+                  !wanted.includes(current) ||
+                  (widening &&
+                    args.visibility === "org" &&
+                    (access.resource.orgId ?? null) !==
+                      (change.access.resource.orgId ?? null))
+                ) {
+                  seenFollowers.delete(followerId);
+                  carried--;
                   return null;
                 }
                 return prepare(followerId, { access });
               }),
           );
-          for (const follower of checked) if (follower) found.push(follower);
+          for (const follower of checked) {
+            if (!follower) continue;
+            found.push(follower);
+            if (widening) widens = true;
+            else narrowingFollowers.add(follower);
+          }
         }
       }
       if (found.length > 0 && ctx?.caller === "mcp-widget-write") {
-        if (args.visibility === "public") {
+        if (widens) {
           fail(
-            "Making this public would make its sub-pages public too. Do it in the app, where the share dialog shows them.",
+            args.visibility === "public"
+              ? "Making this public would make its sub-pages public too. Do it in the app, where the share dialog shows them."
+              : "Opening this to the organization would open its sub-pages to it too. Do it in the app.",
             { errorCode: "followers_need_app", statusCode: 403 },
           );
         }
@@ -738,17 +752,13 @@ export default defineAction({
       for (const grant of change.grants) await writeGrant(change, grant);
     };
     try {
-      // Leaving public, the followers go first. A request that dies part-way
-      // can't put anything back, but it leaves the resource still public: its
-      // share dialog still counts the followers left, and making the same
-      // change again takes them along.
-      const writeOrder =
-        args.visibility === "public"
-          ? toWrite
-          : [
-              ...followers,
-              ...toWrite.filter((change) => !followerChanges.has(change)),
-            ];
+      const writeOrder = [
+        ...followers
+          .filter((change) => narrowingFollowers.has(change))
+          .reverse(),
+        ...toWrite.filter((change) => !followerChanges.has(change)),
+        ...followers.filter((change) => !narrowingFollowers.has(change)),
+      ];
       for (const change of writeOrder) await write(change);
       // A follower created while this ran, such as a sub-page added under
       // the page, copied the old visibility after the walk above. Walking
@@ -765,7 +775,10 @@ export default defineAction({
         late.length > 0;
         late = await collectLate()
       ) {
-        for (const change of late) {
+        for (const change of [
+          ...late.filter((change) => narrowingFollowers.has(change)).reverse(),
+          ...late.filter((change) => !narrowingFollowers.has(change)),
+        ]) {
           followers.push(change);
           followerChanges.add(change);
           toWrite.push(change);
