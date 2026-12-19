@@ -36,7 +36,8 @@ import { fileURLToPath } from "node:url";
 export const TEST_PATH =
   /(^|\/)(__tests__|e2e)\/|^tests?\/|\.(test|spec|e2e)\.[cm]?[jt]sx?$|^\.changeset\/.+\.md$/;
 
-export const DOC_PATH = /(^|\/)(docs|changelog)\/.+\.mdx?$|(^|\/)README\.mdx?$/;
+export const DOC_PATH =
+  /(^|\/)(docs|changelog)\/.+\.mdx?$|(^|\/)README\.mdx?$|^templates\/[^/]+\/\.builder\/skills\/[^/]+\/SKILL\.md$/;
 
 const RIDES_ALONG = /^\.changeset\/|(^|\/)changelog\//;
 
