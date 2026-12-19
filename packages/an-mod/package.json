@@ -1,6 +1,6 @@
 {
   "name": "an-mod",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Find and apply source mods on a separate Git branch",
   "license": "MIT",
   "repository": {

@@ -1,5 +1,16 @@
 # an-mod
 
+## 0.1.3
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- b3000de: Keep `npx an-mod` as the command and use `@agent-native/mod` for its implementation. Existing releases remain installable.
+- Updated dependencies
+- Updated dependencies [bad0af8]
+- Updated dependencies [b3000de]
+  - @agent-native/mod@0.1.3
+
 ## 0.1.2
 
 ### Patch Changes

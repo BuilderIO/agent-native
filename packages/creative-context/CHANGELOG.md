@@ -1,5 +1,11 @@
 # @agent-native/creative-context
 
+## 0.8.98
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.8.97
 
 ### Patch Changes
@@ -624,11 +630,5 @@
 - fba0dbc: Let a host declare the role that recording generation provenance requires, so drafting in a resource you can only read no longer fails on its own provenance write.
 - Release all public npm packages with a patch version bump.
 - bd3e96e: Use the shared serverless Chromium runtime for Design exports and copy it for apps that declare Playwright directly.
-
-## 0.7.24
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).
