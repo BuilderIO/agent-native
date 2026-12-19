@@ -126,6 +126,7 @@ describe("docs agent web generation", () => {
         );
         const listing = listingCopy(app.id);
         if (!listing) throw new Error("Missing listing for " + app.id);
+        // oracle-change: Store app pages replaced the overview and feature bullets with editorial paragraphs.
         for (const paragraph of appDescriptions[app.id] ?? [listing.overview])
           expect(detail?.markdown).toContain(paragraph);
       }
