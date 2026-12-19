@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { fireEvent, render, cleanup } from "@testing-library/react";
 import { it, expect, afterEach } from "vitest";
 import { groupReport } from "./store-group-report-data";
-import { GroupReport } from "./store-group-report";
+
 import { alternatives } from "./store-alternatives-data";
 import { FeatureReport } from "./store-photo-report";
 import { DiagramTiming } from "./store-diagram-timing";
@@ -21,20 +21,28 @@ it.each(["vs-code", "miro"])(
       expect(row.values).toHaveLength(report.apps.length);
       expect(row.sources).toHaveLength(report.apps.length);
       row.sources.forEach((url, i) => {
-        if (!url) expect(row.values[i]).toBe("Unverified");
-        else expect(new URL(url).protocol).toBe("https:");
+        if (!url) expect(row.values[i]).toBe("unknown");
+        else
+          expect(new URL(url, "https://www.agent-native.com").protocol).toBe(
+            "https:",
+          );
       });
     }
-    const view = render(<GroupReport guide={guide} report={report} />);
-    const picker = view.getByRole("combobox");
-    fireEvent.change(picker, { target: { value: "2" } });
-    expect(
-      view.getByRole("columnheader", { name: report.apps[2] }).className,
-    ).not.toContain("hidden");
+    const view = render(<FeatureReport slug={slug} guide={guide} />);
+    expect(view.queryByRole("combobox")).toBeNull();
+    for (const name of report.apps)
+      expect(view.getByRole("columnheader", { name })).toBeTruthy();
+    if (slug === "miro")
+      expect(
+        view.getByRole("link", { name: /Tidy diagram/ }).getAttribute("href"),
+      ).toBe("/apps/mods/excalidraw-tidy-diagram/");
+    expect(view.getByRole("region").className).toContain("overflow-x-auto");
+    const row = view.getByText(report.rows[0]!.note).closest("tr")!;
+    expect(row.hidden).toBe(true);
     fireEvent.click(view.getByText("See the full report"));
-    expect(view.getByText(report.rows[0]!.note)).toBeTruthy();
+    expect(row.hidden).toBe(false);
     fireEvent.click(view.getByText("Show summary"));
-    expect(view.queryByText(report.rows[0]!.note)).toBeNull();
+    expect(row.hidden).toBe(true);
   },
 );
 it.each(["figma", "photoshop"])(
@@ -43,38 +51,48 @@ it.each(["figma", "photoshop"])(
     const view = render(<FeatureReport slug={slug} />);
     fireEvent.click(view.getByText("See the full report"));
     const buttons = view.container.querySelectorAll(
-      "tbody button[aria-expanded=true]",
+      "tbody th button[aria-expanded=true]",
     );
     expect(buttons.length).toBeGreaterThan(5);
     fireEvent.click(buttons[0]!);
     expect(
-      view.container.querySelectorAll("tbody button[aria-expanded=true]"),
+      view.container.querySelectorAll("tbody th button[aria-expanded=true]"),
     ).toHaveLength(buttons.length - 1);
   },
 );
 it("shows the median of successful SVG exports after the warmup", () => {
-  const { runs } = JSON.parse(
+  const { tests } = JSON.parse(
     readFileSync("public/store-preview/samples/diagram-export.json", "utf8"),
   ) as {
-    runs: {
-      tool: string;
-      ms: number;
-      valid: boolean;
-      labels: number;
-      warmup: boolean;
+    tests: {
+      count: number;
+      edit: boolean;
+      runs: {
+        tool: string;
+        warmup: boolean;
+        valid: boolean;
+        labels: number;
+        colored?: number;
+        ms: number;
+      }[];
     }[];
   };
   const view = render(<DiagramTiming />);
-  for (const app of ["Mermaid", "Excalidraw"]) {
-    const times = runs
-      .filter((x) => !x.warmup && x.tool === app)
-      .map((x) => {
-        expect(x.valid).toBe(true);
-        expect(x.labels).toBe(127);
-        return x.ms;
-      })
-      .sort((a, b) => a - b);
-    expect(times).toHaveLength(11);
-    expect(view.getByText(Math.round(times[5]!) + " ms")).toBeTruthy();
-  }
+  expect(tests).toHaveLength(5);
+  for (const test of tests)
+    for (const app of ["Mermaid", "Excalidraw"]) {
+      const times = test.runs
+        .filter((x) => !x.warmup && x.tool === app)
+        .map((x) => {
+          expect(x.valid).toBe(true);
+          expect(x.labels).toBe(test.count);
+          if (test.edit) expect(x.colored).toBe(test.count);
+          return x.ms;
+        })
+        .sort((a, b) => a - b);
+      expect(times).toHaveLength(12);
+      expect(
+        view.getByText(((times[5]! + times[6]!) / 2).toFixed(1) + " ms"),
+      ).toBeTruthy();
+    }
 });

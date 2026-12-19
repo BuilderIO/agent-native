@@ -1,6 +1,5 @@
 import { groupReport } from "./store-group-report-data";
-// English editorial edition. Only repeatable hands-on evidence earns "verified".
-// The reference product is assessed against its own documentation.
+// Support can be verified from first-party references. Hands-on checks are identified separately.
 const adobe = "https://helpx.adobe.com/photoshop/desktop/";
 const pinned =
   "https://github.com/storytold/photocraft/blob/3d66f4ef4448acd3ff969884df052d4b8cacf2f7";
@@ -21,7 +20,6 @@ const formats = fc + "/docs/file-format-parity.md";
 const samples = "/store-preview/samples/";
 export const labels = {
   verified: "Verified",
-  documented: "Documented",
   partial: "Partial",
   missing: "Unavailable",
   unknown: "Unverified",
@@ -32,7 +30,7 @@ type Feature = readonly [
   id: string,
   name: string,
   left: Status,
-  right: "documented" | "partial" | "unknown" | "missing",
+  right: "verified" | "partial" | "unknown" | "missing",
   note: string,
   leftSource: string,
   rightSource: string,
@@ -41,7 +39,7 @@ type Feature = readonly [
 export type Report = {
   app: string;
   original: string;
-  basis: string;
+
   rows: readonly Feature[];
 };
 export const reportCopy = {
@@ -54,14 +52,12 @@ const reports: Partial<Record<string, Report>> = {
   photoshop: {
     app: "PhotoCraft",
     original: "Photoshop",
-    basis:
-      "Checks mark hands-on results. The book marks published guidance, including what Adobe documents for Photoshop.",
     rows: [
       [
         "open-psd",
         "Open a layered PSD",
         "verified",
-        "documented",
+        "verified",
         "The Riviera poster opened with separate layers in a modified build of PhotoCraft 0.24.6. Its lettering is made of pixels, so you can’t retype it.",
         samples + "riviera.psd",
         psd,
@@ -69,8 +65,8 @@ const reports: Partial<Record<string, Report>> = {
       [
         "masks",
         "Layer masks",
-        "documented",
-        "documented",
+        "verified",
+        "verified",
         "Both editors let you hide part of a layer without erasing it.",
         photo + "#L119-L125",
         adobe + "create-masks/layer-masks/edit-and-refine-layer-masks.html",
@@ -78,8 +74,8 @@ const reports: Partial<Record<string, Report>> = {
       [
         "curves",
         "Curves adjustment layers",
-        "documented",
-        "documented",
+        "verified",
+        "verified",
         "Reopen the curve to change the contrast without altering the original pixels.",
         photo + "#L103-L105",
         adobe +
@@ -88,8 +84,8 @@ const reports: Partial<Record<string, Report>> = {
       [
         "smart-filters",
         "Editable filters",
-        "documented",
-        "documented",
+        "verified",
+        "verified",
         "In both editors, filters applied to a Smart Object can be adjusted later.",
         photo,
         adjustments,
@@ -97,8 +93,8 @@ const reports: Partial<Record<string, Report>> = {
       [
         "history",
         "Compare edits",
-        "documented",
-        "documented",
+        "verified",
+        "verified",
         "Toggle Last State switches between edits in PhotoCraft. Photoshop lets you revisit snapshots in the History panel.",
         photo + "#L167",
         adobe +
@@ -119,7 +115,7 @@ const reports: Partial<Record<string, Report>> = {
         "psd-handoff",
         "Text and masks in saved PSDs",
         "unknown",
-        "documented",
+        "verified",
         "Opening a PSD is only half the job. We haven’t confirmed that Photoshop can still edit both after PhotoCraft saves the file.",
         pinned + "/docs/file-format-parity.md",
         psd,
@@ -128,7 +124,7 @@ const reports: Partial<Record<string, Report>> = {
         "actions",
         "Photoshop actions",
         "partial",
-        "documented",
+        "verified",
         "An action can load in PhotoCraft but stop at an unsupported step. The editor names the step so you can replace it.",
         pinned + "/docs/atn.md#L10-L14",
         adobe +
@@ -138,7 +134,7 @@ const reports: Partial<Record<string, Report>> = {
         "plugins",
         "Photoshop UXP panels",
         "missing",
-        "documented",
+        "verified",
         "PhotoCraft has its own plug-in format. Photoshop panels won’t load there.",
         pinned + "/docs/gaps.md",
         adobe + "app-integrations/install-and-manage-marketplace-plugins.html",
@@ -148,14 +144,12 @@ const reports: Partial<Record<string, Report>> = {
   figma: {
     app: "FigCraft",
     original: "Figma",
-    basis:
-      "Checks mark hands-on results. The book means we relied on the product’s documentation.",
     rows: [
       [
         "shapes",
         "Rectangles and ellipses",
         "verified",
-        "documented",
+        "verified",
         "We drew both shapes and could undo each one separately with Classic UI enabled.",
         fig,
         figma + "360040450133-Shape-tools",
@@ -163,8 +157,8 @@ const reports: Partial<Record<string, Report>> = {
       [
         "layout",
         "Auto layout",
-        "documented",
-        "documented",
+        "verified",
+        "verified",
         "Set spacing and padding once so a frame can adapt when its contents change.",
         fig,
         figma + "360040451373-Guide-to-auto-layout-in-Figma",
@@ -172,8 +166,8 @@ const reports: Partial<Record<string, Report>> = {
       [
         "components",
         "Reusable components",
-        "documented",
-        "documented",
+        "verified",
+        "verified",
         "Build a button once and reuse instances throughout your design.",
         fig,
         figma + "39723547036055-Components-collection-Library-fundamentals",
@@ -181,8 +175,8 @@ const reports: Partial<Record<string, Report>> = {
       [
         "libraries",
         "Shared libraries",
-        "documented",
-        "documented",
+        "verified",
+        "verified",
         "FigCraft can link a local library file or use your own server. Figma hosts shared libraries on eligible plans.",
         fc + "/docs/components-parity.md#libraries",
         libraries,
@@ -190,8 +184,8 @@ const reports: Partial<Record<string, Report>> = {
       [
         "prototypes",
         "Interactive prototypes",
-        "documented",
-        "documented",
+        "verified",
+        "verified",
         "FigCraft can export a standalone HTML prototype. Figma lets you share a link that follows your latest changes.",
         fig,
         sharing,
@@ -200,7 +194,7 @@ const reports: Partial<Record<string, Report>> = {
         "collaboration",
         "Live collaboration",
         "partial",
-        "documented",
+        "verified",
         "FigCraft’s live sessions are in preview and need a local network or a server. Figma hosts the shared file.",
         fig,
         sharing,
@@ -208,8 +202,8 @@ const reports: Partial<Record<string, Report>> = {
       [
         "inspection",
         "Developer inspection",
-        "documented",
-        "documented",
+        "verified",
+        "verified",
         "Both expose spacing and component properties. Figma’s Dev Mode access depends on the seat and plan.",
         fig,
         figma + "15023124644247-Guide-to-Dev-Mode-in-Figma",
@@ -218,7 +212,7 @@ const reports: Partial<Record<string, Report>> = {
         "pdf",
         "Multipage PDF export",
         "verified",
-        "documented",
+        "verified",
         "Each frame in the Fieldwork design became a separate page in a single PDF.",
         samples + "fieldwork-original.pdf",
         figma + "13402894554519-Export-formats-and-settings-for-static-designs",
@@ -227,7 +221,7 @@ const reports: Partial<Record<string, Report>> = {
         "fig",
         "Edit and save .fig files",
         "partial",
-        "documented",
+        "verified",
         "FigCraft can open a local Figma file, but exporting back to .fig is experimental. Keep the original.",
         formats,
         figma + "360040028114-Export-static-designs-from-Figma",
@@ -245,65 +239,69 @@ const reports: Partial<Record<string, Report>> = {
     ],
   },
 };
-export function featureReport(slug: string) {
-  return reports[slug];
+export type FeatureGrid = {
+  apps: string[];
+  rows: {
+    id: string;
+    name: string;
+    values: Status[];
+    note: string;
+    sources: string[];
+    mod?: string;
+    tested?: number[];
+  }[];
+};
+export function featureReport(slug: string): FeatureGrid | undefined {
+  const pair = reports[slug];
+  if (!pair) return groupReport(slug);
+  return {
+    apps: [pair.app, pair.original],
+    rows: pair.rows.map(([id, name, left, right, note, a, b, mod]) => ({
+      id,
+      name,
+      values: [left, right],
+      note,
+      sources: [a, b],
+      mod,
+      tested: (slug === "figma" ? ["shapes", "pdf"] : ["open-psd"]).includes(id)
+        ? [0]
+        : [],
+    })),
+  };
 }
+export const evidenceUrl =
+  "https://github.com/BuilderIO/agent-native/blob/SteveSewell/store-eight-page-pilot/packages/docs/scripts/store-evidence/README.md";
+export const evidenceNote =
+  "Checks indicate support confirmed in testing or from project and extension sources. Expand a row for evidence and limitations.";
 export function featureReportMarkdown(slug: string) {
   const report = featureReport(slug);
-  const guide = groupReport(slug);
-  if (guide)
-    return [
-      "## Where they differ",
-      "",
-      reportCopy.date,
-      "",
-      ...guide.rows.flatMap(({ name, values, note, sources }) => [
-        "### " + name,
-        "",
-        ...guide.apps.map(
-          (app, i) =>
-            "- " +
-            app +
-            " · " +
-            (sources[i]
-              ? "[" + values[i] + "](" + sources[i] + ")"
-              : values[i]),
-        ),
-        "",
-        note,
-        "",
-      ]),
-    ];
   if (!report) return [];
   return [
     "## " + reportCopy.heading,
     "",
     reportCopy.date,
     "",
-    report.basis,
+    evidenceNote,
     "",
-    ...report.rows.flatMap(
-      ([, name, left, right, note, leftUrl, rightUrl, mod]) => [
-        "### " + name,
-        "",
-        "[" +
-          report.app +
+    "[How we verify features](" + evidenceUrl + "#feature-checks)",
+    "",
+    ...report.rows.flatMap(({ name, values, note, sources, mod, tested }) => [
+      "### " + name,
+      "",
+      ...report.apps.map((app, i) => {
+        const status = values[i]!;
+        const text =
+          app +
           " · " +
-          labels[left] +
-          (mod ? " · " + mod : "") +
-          "](" +
-          leftUrl +
-          ") · [" +
-          report.original +
-          " · " +
-          labels[right] +
-          "](" +
-          rightUrl +
-          ")",
-        "",
-        note,
-        "",
-      ],
-    ),
+          (status === "mod" ? mod : labels[status]) +
+          (tested?.includes(i) ? " (hands-on)" : "");
+        return (
+          "- " + (sources[i] ? "[" + text + "](" + sources[i] + ")" : text)
+        );
+      }),
+      "",
+      note,
+      "",
+    ]),
   ];
 }

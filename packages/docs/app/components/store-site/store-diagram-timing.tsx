@@ -1,6 +1,14 @@
+import { evidenceUrl, reportCopy } from "./store-photo-report-data";
 const results = [
-  { name: "Mermaid", time: 104.8 },
-  { name: "Excalidraw", time: 147 },
+  { name: "Mermaid", times: [7.3, 25.1, 96.35, 202.75, 99.55] },
+  { name: "Excalidraw", times: [9.25, 32.1, 122.65, 265.65, 9.9] },
+];
+const tasks = [
+  "7 shapes",
+  "31 shapes",
+  "127 shapes",
+  "255 shapes",
+  "Recolor 127 shapes",
 ];
 export function DiagramTiming() {
   return (
@@ -26,7 +34,13 @@ export function DiagramTiming() {
             href="/store-preview/samples/ticket-flow.mmd"
             download
           >
-            Download the AI’s Mermaid source
+            Download Mermaid source
+          </a>{" "}
+          <a
+            className="ms-3 text-sm underline underline-offset-4"
+            href={evidenceUrl + "#one-prompt-two-diagrams"}
+          >
+            Prompt and outputs
           </a>
         </div>
         <div className="grid grid-cols-2 gap-3">
@@ -60,65 +74,93 @@ export function DiagramTiming() {
           ))}
         </div>
       </section>
-      <section className="grid items-start gap-6 border-t border-[var(--b-border-subtle)] pt-8 md:grid-cols-2 md:gap-12">
-        <div>
+      <section
+        id="performance"
+        className="min-w-0 scroll-mt-24 border-t border-[var(--b-border-subtle)] pt-8"
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-y-2">
           <h2 className="m-0 text-2xl font-medium tracking-tight">
-            How fast is a larger diagram?
+            Performance comparison
           </h2>
-          <p className="mt-3 max-w-prose text-base leading-relaxed text-[var(--b-text-secondary)]">
-            If you keep diagrams in Git, Mermaid can turn the text directly into
-            an SVG. Excalidraw takes an extra step that’s useful in a workshop.
-            You can drag individual shapes around before exporting.
-          </p>
-          <p className="mt-3 text-base leading-relaxed text-[var(--b-text-secondary)]">
-            On a map of 127 software modules, the difference was about four
-            hundredths of a second. Choose based on how you want to edit.
-          </p>
+          <time
+            className="text-sm text-[var(--b-text-secondary)]"
+            dateTime="2026-12-19"
+          >
+            Tested {reportCopy.date}
+          </time>
         </div>
+        <p className="my-4 max-w-[76ch] leading-relaxed text-[var(--b-text-secondary)]">
+          Mermaid produced an SVG faster at every size. Excalidraw took longer
+          to import the text, but once the shapes were on the canvas, changing
+          all their outlines and exporting again was much faster.
+        </p>
         <figure className="m-0">
-          <figcaption className="mb-5 text-base">
-            Median time to produce an SVG · 127 shapes
+          <figcaption className="mb-5 flex flex-wrap items-center justify-between gap-3 text-sm">
+            <span>Median time to SVG · Lower is faster</span>
+            <span className="inline-flex gap-5">
+              {results.map(({ name }, i) => (
+                <span className="inline-flex items-center gap-2" key={name}>
+                  <span
+                    className={
+                      "size-3 rounded-sm " +
+                      (i ? "bg-violet-300" : "bg-sky-300")
+                    }
+                  />
+                  {name}
+                </span>
+              ))}
+            </span>
           </figcaption>
-          {results.map(({ name, time }, i) => (
+          {tasks.map((task, index) => (
             <div
-              key={name}
-              className="mb-4 grid grid-cols-[6rem_1fr_4rem] items-center gap-3 text-sm"
+              key={task}
+              className="grid items-center gap-2 border-t border-[var(--b-border-subtle)] py-4 md:grid-cols-[12rem_1fr]"
             >
-              <span>{name}</span>
-              <div className="h-4 rounded-sm bg-white/5">
-                <div
-                  className={
-                    "h-full rounded-sm " + (i ? "bg-violet-300" : "bg-sky-300")
-                  }
-                  style={{ width: (100 * time) / 160 + "%" }}
-                />
+              <span>{task}</span>
+              <div className="space-y-2">
+                {results.map(({ name, times }, i) => (
+                  <div
+                    key={name}
+                    className="grid grid-cols-[1fr_5rem] items-center gap-3 text-sm tabular-nums"
+                  >
+                    <span className="sr-only">{name}</span>
+                    <div className="h-3 rounded-sm bg-white/5">
+                      <div
+                        className={
+                          "h-full rounded-sm " +
+                          (i ? "bg-violet-300" : "bg-sky-300")
+                        }
+                        style={{ width: (100 * times[index]!) / 300 + "%" }}
+                      />
+                    </div>
+                    <span className="text-end">
+                      {times[index]!.toFixed(1)} ms
+                    </span>
+                  </div>
+                ))}
               </div>
-              <span className="text-end tabular-nums">
-                {Math.round(time)} ms
-              </span>
             </div>
           ))}
-          <details className="mt-5 text-sm leading-relaxed text-[var(--b-text-secondary)]">
-            <summary className="cursor-pointer text-[var(--b-text-primary)]">
-              How we tested
-            </summary>
-            <p className="my-3">
-              We ran the same text through both rendering libraries 11 times
-              after a warmup, alternating the order on an M4 Max in offline
-              Chromium 159. Mermaid 11.15 rendered directly. Excalidraw 0.18.1
-              used mermaid-to-excalidraw 2.2.2 with font embedding off. All
-              labels survived. These times exclude opening the apps, downloading
-              fonts and saving to disk.
-            </p>
-            <a
-              className="underline underline-offset-4"
-              href="/store-preview/samples/diagram-export.json"
-              download
-            >
-              Download the diagram source and timings
-            </a>
-          </details>
         </figure>
+        <p className="mt-4 text-sm leading-relaxed text-[var(--b-text-secondary)]">
+          12 runs per task on an Apple M4 Max in Chromium 159. We timed the
+          rendering libraries, excluding app startup and file writes.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-5 text-sm underline-offset-4">
+          <a className="underline" href={evidenceUrl + "#diagram-benchmark"}>
+            Method and code
+          </a>
+          <a
+            className="underline"
+            href="/store-preview/samples/diagram-export.json"
+            download
+          >
+            Diagrams and raw results
+          </a>
+          <a className="underline" href="#performance">
+            Link to performance
+          </a>
+        </div>
       </section>
     </>
   );

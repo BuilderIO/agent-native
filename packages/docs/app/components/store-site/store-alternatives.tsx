@@ -35,7 +35,7 @@ import { themedTiles, tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { groupReport } from "./store-group-report-data";
 import { DiagramTiming } from "./store-diagram-timing";
-import { GroupReport } from "./store-group-report";
+
 import { FeatureReport } from "./store-photo-report";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, FeatureCard, Shelf, StoreScreenshot } from "./store-tiles";
@@ -633,7 +633,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </div>
         </section>
       )}
-      {group && <GroupReport report={group} guide={guide} />}
+      {group && <FeatureReport slug={guide.slug} guide={guide} />}
       {page.reading?.comparison && (
         <Differences
           guide={guide}

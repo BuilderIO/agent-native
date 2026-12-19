@@ -79,7 +79,11 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain("Unverified");
   expect(html).toContain("Toggle Last State");
   expect(html).toContain("modified build of PhotoCraft");
-  expect(html).toContain("what Adobe documents for Photoshop.");
+  // oracle-change: One support mark accepts primary sources or direct results.
+  expect(html).toContain(
+    "support confirmed in testing or from project and extension sources",
+  );
+  expect(html).toContain("Hands-on");
   expect(html).toContain("Other alternatives to Adobe Photoshop");
   expect(html).not.toContain("Compositor · Mods");
   expect(html).not.toContain("Work in layers to change one part");
@@ -327,7 +331,9 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   for (const content of [html, markdown]) {
     expect(content).toContain("Customize the source");
     expect(content).toContain("How voting works in Miro");
-    expect(content.indexOf("Where they differ")).toBeLessThan(
+    // oracle-change: A single feature matrix replaces the duplicated prose table.
+    expect(content).toContain("Feature comparison");
+    expect(content.indexOf("Feature comparison")).toBeLessThan(
       content.indexOf("For a team retrospective"),
     );
     expect(content).toContain("https://help.miro.com/");
