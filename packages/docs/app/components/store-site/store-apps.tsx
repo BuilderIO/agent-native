@@ -1,4 +1,4 @@
-import { useT } from "@agent-native/core/client/i18n";
+import { useLocale, useT } from "@agent-native/core/client/i18n";
 import {
   IconArrowLeft,
   IconArrowUpRight,
@@ -10,7 +10,9 @@ import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 
 import { useShellSettled } from "../../shell-ready";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
+import { GuideLinks } from "./store-alternatives";
 import { alternativesForApp } from "./store-alternatives-data";
+import { appDescriptions } from "./store-app-descriptions";
 import {
   type App,
   appGroups,
@@ -525,18 +527,13 @@ export function AppDetail({ app }: { app: App }) {
       peer.id !== app.id &&
       listingCopy(peer.id)?.alternative === comparisonGuide.name,
   );
-  const primary = peers?.length ? comparisonGuide : undefined;
+  const { locale } = useLocale();
   const customIntro = customizationIntro(app.id, t);
-  const intro = customIntro ?? (comparison ? summary : listing?.overview);
-  const guideLink = (guide: (typeof guides)[number]) => (
-    <Link
-      className="text-sm font-medium underline underline-offset-4"
-      key={guide.slug}
-      to={storePath(guide.path)}
-    >
-      {t("alternatives.title", { product: guide.name })}
-    </Link>
-  );
+  const editorial = locale === "en-US" ? appDescriptions[app.id] : undefined;
+  const alternative = (editorial || customIntro) && listing?.alternative;
+  const intro = alternative || comparison ? summary : undefined;
+  const description =
+    editorial ?? (listing ? [customIntro ?? listing.overview] : []);
 
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
@@ -559,11 +556,11 @@ export function AppDetail({ app }: { app: App }) {
                     {app.name}
                   </h1>
                   <p className="m-0 mt-1 text-lg leading-snug text-[var(--b-text-secondary)]">
-                    {customIntro && listing?.alternative
+                    {alternative
                       ? t("store.freeAlternative", {
                           defaultValue:
                             "Free, open-source alternative to {{product}}",
-                          product: listing.alternative,
+                          product: alternative,
                         })
                       : tagline}
                   </p>
@@ -609,28 +606,35 @@ export function AppDetail({ app }: { app: App }) {
           ) : shots.length > 1 ? (
             <Rail key={app.id}>{screenshots}</Rail>
           ) : null}
-          {listing && listing.features.length > 0 && (
-            <ul className="m-0 grid list-none gap-x-8 gap-y-3 p-0 text-[15px] leading-snug sm:grid-cols-2">
-              {listing.features.map((feature) => (
-                <li key={feature} className="list-disc ms-4">
-                  {feature}
-                </li>
-              ))}
-            </ul>
+          {description.length > 0 && (
+            <Shelf title={t("store.modDetail.about", { app: app.name })}>
+              <div className="flex max-w-[72ch] flex-col gap-4 text-base leading-relaxed">
+                {description.map((paragraph) => (
+                  <p key={paragraph} className="m-0">
+                    {paragraph}
+                  </p>
+                ))}
+                {!editorial &&
+                  !customIntro &&
+                  listing &&
+                  listing.features.length > 0 && (
+                    <ul className="m-0 list-disc space-y-1 ps-5">
+                      {listing.features.slice(0, 3).map((feature) => (
+                        <li key={feature}>{feature}</li>
+                      ))}
+                    </ul>
+                  )}
+              </div>
+            </Shelf>
           )}
-          {guides.filter((guide) => guide !== primary).map(guideLink)}
           <StoreMods appId={app.id} />
+          {guides.length > 0 && (
+            <Shelf title={t("alternatives.hub")}>
+              <GuideLinks list={guides} />
+            </Shelf>
+          )}
           {comparisonGuide && peers?.length ? (
             <Shelf
-              action={
-                <Link
-                  className="inline-flex shrink-0 items-center gap-1 text-sm font-medium hover:underline"
-                  to={storePath(comparisonGuide.path)}
-                >
-                  {t("alternatives.compare")}
-                  <IconChevronRight size={16} aria-hidden="true" />
-                </Link>
-              }
               title={t("store.otherAlternatives", {
                 product: comparisonGuide.name,
                 defaultValue: "Other alternatives to {{product}}",

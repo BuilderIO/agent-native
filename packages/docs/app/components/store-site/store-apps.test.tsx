@@ -563,16 +563,19 @@ it.each([
   });
   const product =
     id === "openpencil" || id === "figcraft" ? "figma" : "photoshop";
-  const comparison = "/fr-fr/apps/alternatives/" + product + "/";
-  expect(
-    Array.from(section.querySelectorAll("a"), (link) =>
+  // oracle-change: All comparisons now live in a single reading section.
+  const reading = screen.getByRole("region", { name: "alternatives.hub" });
+  const links = (root: Element) =>
+    Array.from(root.querySelectorAll("a"), (link) =>
       link.getAttribute("href"),
-    ).sort(),
-  ).toEqual(
-    [
-      comparison,
-      ...peers.map((peer) => "/fr-fr/apps/store/" + peer + "/"),
-    ].sort(),
+    ).sort();
+  expect(links(reading)).toEqual(
+    (product === "photoshop" ? ["photoshop", "pixelmator"] : ["figma"]).map(
+      (slug) => "/fr-fr/apps/alternatives/" + slug + "/",
+    ),
+  );
+  expect(links(section)).toEqual(
+    peers.map((peer) => "/fr-fr/apps/store/" + peer + "/").sort(),
   );
 });
 

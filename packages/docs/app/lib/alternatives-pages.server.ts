@@ -1,3 +1,7 @@
+import {
+  photoRows,
+  reportCopy,
+} from "../components/store-site/store-photo-report-data";
 import type { AgentWebPage } from "../../../core/src/agent-web/index";
 import { sitePathForLocale, type DocsLocale } from "../components/docs-locale";
 import { alternatives } from "../components/store-site/store-alternatives-data";
@@ -138,6 +142,46 @@ export function buildAlternativesPages(
                   : []),
               ]
             : []),
+          ...(guide?.slug === "photoshop" && locale === "en-US"
+            ? [
+                "## " + reportCopy.heading,
+                "",
+                reportCopy.date,
+                "",
+                reportCopy.order,
+                "",
+                reportCopy.test,
+                "",
+                reportCopy.scope,
+                "",
+                ...photoRows.flatMap(
+                  ([, task, status, label, url, note, ps, src, detail]) => [
+                    "### " + task,
+                    "",
+                    "PhotoCraft · " +
+                      status +
+                      ". " +
+                      note +
+                      " [" +
+                      label +
+                      "](" +
+                      (url === "#riviera"
+                        ? "/store-preview/samples/riviera.psd"
+                        : url) +
+                      ")",
+                    "",
+                    "Photoshop · " +
+                      ps +
+                      ". " +
+                      detail +
+                      " [Adobe docs](" +
+                      src +
+                      ")",
+                    "",
+                  ],
+                ),
+              ]
+            : []),
           ...(reading?.comparison
             ? [
                 "## Where they differ",
@@ -171,7 +215,9 @@ export function buildAlternativesPages(
                       ? ["", "```", option.example, "```"]
                       : []),
                   ]
-                : (item.features?.map((feature) => "- " + feature) ?? [])),
+                : choice
+                  ? []
+                  : (item.features?.map((feature) => "- " + feature) ?? [])),
               ...(app
                 ? [
                     "[" +

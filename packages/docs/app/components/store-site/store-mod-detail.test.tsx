@@ -47,19 +47,26 @@ it.each(mods.filter(hasModDetail))(
         <StoreModDetail mod={mod} />
       </MemoryRouter>,
     );
-    const heroes = container.querySelectorAll('figure img[loading="eager"]');
-    expect(heroes).toHaveLength(1);
-    const badge = heroes[0]
-      ?.closest("a")
-      ?.querySelector('img[src^="/store-preview/icons/"]');
-    expect(badge?.getAttribute("alt")).toBe("");
-    expect(heroes[0]?.getAttribute("decoding")).toBe("async");
-    expect(heroes[0]?.closest("a")?.getAttribute("href")).toBe(
-      heroes[0]?.getAttribute("src"),
+    const heroes = container.querySelectorAll('article a img[loading="eager"]');
+    expect(heroes).toHaveLength(modDetail(mod)?.before ? 2 : 1);
+    for (const hero of heroes) {
+      expect(hero.getAttribute("decoding")).toBe("async");
+      expect(hero.closest("a")?.getAttribute("href")).toBe(
+        hero.getAttribute("src"),
+      );
+      expect(
+        hero.closest("a")?.querySelector('img[src^="/store-preview/icons/"]'),
+      ).toBeNull();
+    }
+    const host = container.querySelector(
+      `header a[href="/apps/store/${mod.app}/"]`,
     );
+    expect(host?.textContent).toBeTruthy();
     expect(
-      container.querySelector(`a[href="/apps/store/${mod.app}/"]`),
-    ).toBeTruthy();
+      host
+        ?.querySelector('img[src^="/store-preview/icons/"]')
+        ?.getAttribute("alt"),
+    ).toBe("");
     expect(
       screen
         .getByRole("link", {
@@ -155,23 +162,12 @@ it("compares the selected mod and hands its public ID to Desktop", () => {
     "/store-preview/mods/figcraft-classic-tools-light-after.webp",
     "/store-preview/mods/figcraft-classic-tools-dark-after.webp",
   ];
-  expect(shots()).toEqual(afterShots);
-  const before = screen.getByRole("tab", { name: "store.modDetail.before" });
-  const after = screen.getByRole("tab", { name: "store.modDetail.after" });
-  const panel = screen.getByRole("tabpanel");
-  expect(before.tabIndex).toBe(-1);
-  expect(after.getAttribute("aria-controls")).toBe(panel.id);
-  fireEvent.click(before);
-  expect(before.tabIndex).toBe(0);
-  expect(panel.getAttribute("aria-labelledby")).toBe(before.id);
+  // oracle-change: Both images are visible together, so tab selection and focus no longer apply.
   expect(shots()).toEqual([
     "/store-preview/mods/figcraft-classic-tools-light-before.webp",
     "/store-preview/mods/figcraft-classic-tools-dark-before.webp",
+    ...afterShots,
   ]);
-  fireEvent.keyDown(before, { key: "ArrowRight" });
-  expect(document.activeElement).toBe(after);
-  expect(panel.getAttribute("aria-labelledby")).toBe(after.id);
-  expect(shots()).toEqual(afterShots);
 });
 
 it("keeps unillustrated listings and incomplete comparisons out of search", () => {
@@ -282,7 +278,7 @@ it.each([
   "ghostty-toggle-tabs",
   "univer-match-names",
   "univer-unpivot-columns",
-])("toggles the verified pair for %s at its natural dimensions", (id) => {
+])("shows the verified pair for %s at its natural dimensions", (id) => {
   const mod = findMod(id);
   const detail = modDetail(mod);
   if (!detail || !("id" in detail) || !detail.before) throw new Error(id);
@@ -295,10 +291,10 @@ it.each([
     ["before", detail.before],
     ["after", detail],
   ] as const) {
-    fireEvent.click(
-      screen.getByRole("tab", { name: "store.modDetail." + step }),
-    );
     const image = screen.getByAltText(frame.alt);
+    expect(
+      image.closest("figure")?.querySelector("figcaption")?.textContent,
+    ).toBe("store.modDetail." + step);
     expect(image.getAttribute("src")).toBe(frame.screenshot);
     expect(image.getAttribute("width")).toBe(String(frame.width));
     expect(image.getAttribute("height")).toBe(String(frame.height));

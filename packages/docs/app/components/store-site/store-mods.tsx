@@ -289,6 +289,7 @@ export function ModsBrowser({
   appId: ModAppId | "all";
 }) {
   const t = useT();
+  const path = useStorePath();
   const copy = useModCopy();
   const appName = useAppName();
   const [params, setParams] = useSearchParams();
@@ -417,10 +418,20 @@ export function ModsBrowser({
             </div>
           )}
           <div className="flex flex-col items-start justify-center gap-4">
-            <div className="flex items-center gap-3">
-              <AppBadge app={selected.app} size={36} />
-              {appName(selected.app)}
-            </div>
+            {apps.some((app) => app.id === selected.app) ? (
+              <Link
+                className="flex items-center gap-3 hover:underline"
+                to={path("/apps/store/" + selected.app + "/")}
+              >
+                <AppBadge app={selected.app} size={36} />
+                {appName(selected.app)}
+              </Link>
+            ) : (
+              <span className="flex items-center gap-3">
+                <AppBadge app={selected.app} size={36} />
+                {appName(selected.app)}
+              </span>
+            )}
             <h3 className="m-0 text-2xl font-semibold">
               {copy.name(selected.id)}
             </h3>

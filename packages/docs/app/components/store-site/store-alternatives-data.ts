@@ -14,6 +14,7 @@ type ListedId = (typeof appGroups)[number]["ids"][number];
 // Include adjacent workflows only when the guide explains the narrower fit.
 const additionalMatches: Partial<Record<ListedId, string[]>> = {
   excalidraw: ["tldraw"],
+  zed: ["Visual Studio Code"],
   mail: ["Gmail"],
   compositor: ["Pixelmator Pro"],
   stackedit: ["Notion"],

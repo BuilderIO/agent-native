@@ -1,3 +1,4 @@
+import { appDescriptions } from "./store-app-descriptions";
 import enUS from "../../i18n/en-US";
 import {
   routeLocaleFromPathname,
@@ -262,14 +263,9 @@ export function buildStorePages(storeFlag: string | undefined) {
         "",
         description,
         "",
-        ...(listing
-          ? [
-              listing.overview,
-              "",
-              ...listing.features.map((feature) => "- " + feature),
-              "",
-            ]
-          : []),
+        ...(
+          appDescriptions[app.id] ?? (listing ? [listing.overview] : [])
+        ).flatMap((paragraph) => [paragraph, ""]),
         ...(related.length
           ? ["## " + enUS.guides.mods, "", ...related.map(modBullet), ""]
           : []),

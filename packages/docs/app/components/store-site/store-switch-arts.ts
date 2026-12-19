@@ -212,16 +212,20 @@ export const artsGuides: Partial<Record<string, Reading>> = {
   "vs-code": {
     lead: "Some of what feels like VS Code is really the set of extensions you’ve collected over the years. That’s the part we’d look at first.",
     takeaway:
-      "Choose **VS Code (Open Source)** for the familiar layout and Open VSX. On an Apple silicon Mac, consider **Lapce for Vim controls** or **CodeEdit for a native interface**.",
+      "Choose **VS Code (Open Source)** for the familiar layout and Open VSX. On an Apple silicon Mac, try **Zed for multi-file edits**, Lapce for Vim controls or CodeEdit for a native interface.",
     perspective: {
       heading: "What would you miss in an empty editor?", // i18n-ignore: English editorial edition only.
-      text: "Try opening a project in VS Code’s **Empty Profile**. If you miss a debugger before you’ve finished your first change, check whether the same publisher offers it on Open VSX. We’d keep VS Code for that project if the answer is no. If your usual terminal commands and shortcuts are enough, Lapce and CodeEdit are both worth a look.", // i18n-ignore: English editorial edition only.
+      text: "Try opening a project in VS Code’s **Empty Profile**. If you miss a debugger before you’ve finished your first change, check whether the same publisher offers it on Open VSX. We’d keep VS Code for that project if the answer is no. If the first thing you miss is a workspace with several folders, Zed can open those folders together with a mod.", // i18n-ignore: English editorial edition only.
     },
     options: {
       "code-server": {
         fit: "Keep the file tree, terminal and Git tools in one window.",
         detail:
           "This edition uses code-server to open a local project in a separate profile. Try your usual formatter on a single file, review the Git diff and run the project’s tests in the terminal. If your work depends on a debugger, set a breakpoint and make sure execution stops there.",
+      },
+      zed: {
+        fit: "Edit related pieces of code from several files in one view.",
+        detail: "When a rename touches a component, its tests and a shared type, Zed lets you edit the matching lines together. If you keep several projects in a **.code-workspace file**, the Open workspace mod opens the local folders in one window. You’ll still need to set up your editor preferences and extensions separately.",
       },
       lapce: {
         fit: "Navigate and edit with Vim keys.",

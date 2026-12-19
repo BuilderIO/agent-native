@@ -70,7 +70,18 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain('href="/apps/store/photocraft/"');
   expect(html).toContain('href="agentnative-app://store/app/photocraft"');
   expect(html).toContain("layered PSD");
-  expect(html).toContain("Work in layers to change one part");
+  // oracle-change: The feature report replaces the duplicate product bullet list.
+  expect(html).toContain('href="#matrix"');
+  expect(html).toContain('id="matrix"');
+  expect(html).toContain('id="matrix-psd-handoff"');
+  expect(html).toContain('href="#history-wipe"');
+  expect(html).toContain("Unverified");
+  expect(html).toContain("Toggle Last State");
+  expect(html).toContain("modified build of PhotoCraft");
+  expect(html).toContain("We didn’t run Photoshop");
+  expect(html).toContain("Other alternatives to Adobe Photoshop");
+  expect(html).not.toContain("Compositor · Mods");
+  expect(html).not.toContain("Work in layers to change one part");
   // oracle-change: Lead with the deliverable and a specific reason to keep Photoshop.
   expect(html).toContain("keep the master in Photoshop");
   expect(html).not.toContain("Open source Adobe Photoshop alternative");
