@@ -154,7 +154,7 @@ function ComparisonDetails({
                   index === 1 ? (
                     <strong
                       key={part}
-                      className="font-semibold text-[var(--b-text-primary)]"
+                      className="font-normal text-[var(--b-text-primary)]"
                     >
                       {part}
                     </strong>
