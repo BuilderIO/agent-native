@@ -257,7 +257,7 @@ describe("DownloadPage", () => {
       const draft = new URL(
         screen
           .getByRole("link", { name: "downloadPage.emailDraft" })
-          .getAttribute("href")!,
+          .getAttribute("href") ?? "",
       );
       expect(draft.protocol).toBe("mailto:");
       expect(draft.searchParams.get("body")).toBe(
