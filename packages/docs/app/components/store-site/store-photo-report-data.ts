@@ -304,7 +304,7 @@ export function featureReport(slug: string): FeatureGrid | undefined {
   };
 }
 export const evidenceUrl =
-  "https://github.com/BuilderIO/agent-native/blob/9537af6f831e2a716c6560ce02826e144d6f6a8d/packages/docs/scripts/store-evidence/README.md";
+  "https://github.com/BuilderIO/agent-native/blob/08df8431e69314ce34a6a354199823367a69065d/packages/docs/scripts/store-evidence/README.md";
 export const evidenceNote =
   "Checks indicate support confirmed in testing or from project and extension sources. Expand a row for evidence and limitations.";
 export function featureReportMarkdown(slug: string) {

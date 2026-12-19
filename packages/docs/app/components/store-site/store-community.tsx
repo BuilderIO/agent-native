@@ -28,7 +28,7 @@ const apps: Record<Id, [string, string, string, string]> = {
     "FigCraft",
     "icons/figcraft.png",
     "Designers used **AI to build reusable layouts** from brand guidelines.",
-    "**Imported components lost links** and some large files froze.",
+    "Two people hit errors **sharing work online**.",
   ],
   figma: [
     "Figma",
@@ -77,7 +77,7 @@ const apps: Record<Id, [string, string, string, string]> = {
     "Zed",
     "icons/zed.png",
     "Users praised **responsiveness** and working alongside coding agents.",
-    "One developer preferred **reviewing AI edits in VS Code**.",
+    "Some missed **VS Code extensions** they relied on.",
   ],
 };
 const colors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
@@ -196,7 +196,7 @@ export function CommunityReports({ app }: { app: string }) {
                   text={
                     praise
                       ? praise + " " + criticism
-                      : "The only account we found described changing the source code. That tells us little about using the released editor."
+                      : "We couldn’t find firsthand accounts of using the released editor in the discussions we reviewed."
                   }
                 />
               </p>
@@ -245,7 +245,7 @@ export function CommunityReports({ app }: { app: string }) {
           {app === "miro"
             ? "Mermaid covers several editors."
             : app === "vs-code"
-              ? "Lapce reports on Hacker News span 2022–25. Many code-server reports cover tablets."
+              ? "All four Zed threads came from r/ZedEditor. Some code-server reports date back to 2019."
               : "Each row links to its sources."}
         </p>
         <DataDate section="sentiment" />

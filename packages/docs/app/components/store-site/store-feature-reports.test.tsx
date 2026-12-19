@@ -113,6 +113,21 @@ it.each(["photocraft", "figcraft", "miro", "vs-code"])(
       expect(links[1]?.href).toMatch(/#reddit$/);
       expect(card.closest("details")).toBeNull();
     }
+    if (app === "figcraft") {
+      expect(
+        view.getByRole("link", {
+          name: /FigCraft · Reddit · 15 Positive, 5 Mixed, 5 Negative/,
+        }),
+      ).toBeTruthy();
+    }
+    if (app === "vs-code") {
+      expect(view.getByText(/couldn’t find firsthand accounts/)).toBeTruthy();
+      expect(
+        view.getByRole("link", {
+          name: /Zed · Reddit · 12 Positive, 17 Mixed, 20 Negative/,
+        }),
+      ).toBeTruthy();
+    }
     if (app === "photocraft") {
       expect(
         view.getByRole("link", {
