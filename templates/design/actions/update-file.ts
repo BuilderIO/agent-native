@@ -38,6 +38,7 @@ import {
 import {
   affectedRowCount,
   getDesignSourceMutationExec,
+  assertLiveFrameWritable,
   lockDesignFilesTable,
   readLiveSourceFile,
   readPreparedSourceText,
@@ -107,6 +108,9 @@ function fileNotFound(id: string): Error & { statusCode?: number } {
   err.statusCode = 404;
   return err;
 }
+
+/** Set only by capture-screen-to-canvas's Refresh save; never agent-controllable. */
+export type LiveFrameRefreshContext = { liveFrameRefresh?: boolean };
 
 export default defineAction({
   description:
@@ -450,6 +454,14 @@ export default defineAction({
     let storedLegacyEmailIds: ReadonlySet<string> = new Set();
     const runMutation = (lease?: PreparedYDocMutationLease) =>
       withDesignSourceMutationTransaction(file.designId, async (tx) => {
+        await assertLiveFrameWritable(tx, {
+          designId: file.designId,
+          fileId: id,
+          filename: file.filename,
+          refresh:
+            (context as LiveFrameRefreshContext | undefined)
+              ?.liveFrameRefresh === true,
+        });
         // An explicit frame type commits with the content write, so a failed
         // write leaves neither behind. A skipped write passes null for
         // previousContent: its request lost to a newer one, so its type must

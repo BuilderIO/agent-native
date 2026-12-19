@@ -25,6 +25,7 @@ import {
 } from "../shared/html-integrity.js";
 import { assertHubSpotEmailFileType } from "../shared/hubspot-email-authoring.js";
 import { isHubSpotEmailHtml } from "../shared/hubspot-email.js";
+import { appFrameScope } from "../shared/interact-location.js";
 import { assertLockedLayersPreserved } from "../shared/locked-layers.js";
 import {
   SOURCE_FILE_NOT_FOUND_ERROR_CODE,
@@ -39,7 +40,10 @@ import {
   withScreenFrameTypeLayout,
   type StoredScreenFrameType,
 } from "../shared/screen-frame-type.js";
-import { designSourceTypeFromData } from "../shared/source-mode.js";
+import {
+  designSourceTypeFromData,
+  normalizeDesignSourceType,
+} from "../shared/source-mode.js";
 import type { DesignSourceType } from "../shared/source-mode.js";
 import {
   languageForSourcePath,
@@ -586,6 +590,37 @@ export async function writeInlineSourceFile(
   });
 }
 
+/**
+ * A live frame is the Fusion app itself. Writing it would be overwritten by
+ * the next capture, so edits go to a copy. Refresh is the one allowed write.
+ */
+export async function assertLiveFrameWritable(
+  tx: DesignSourceMutationTransaction,
+  input: {
+    designId: string;
+    fileId: string;
+    filename: string | null | undefined;
+    refresh: boolean;
+  },
+): Promise<void> {
+  if (input.refresh || isBoardFile(input.filename ?? "")) return;
+  const data = await readDesignDataForUpdate(tx, input.designId);
+  const screenMetadata = data.screenMetadata;
+  const metadata =
+    screenMetadata && typeof screenMetadata === "object"
+      ? (screenMetadata as Record<string, unknown>)[input.fileId]
+      : undefined;
+  const sourceType =
+    normalizeDesignSourceType(
+      (metadata as { sourceType?: unknown } | undefined)?.sourceType,
+    ) ?? designSourceTypeFromData(data);
+  if (sourceType !== "fusion" || appFrameScope(metadata) !== null) return;
+  fail(
+    "This is the live app and can't be edited. Copy it first: call navigate with copyLiveFrame: true, then edit the copy.",
+    { errorCode: "live_frame_locked", statusCode: 409 },
+  );
+}
+
 async function writeInlineSourceFileContent(
   req: {
     designId: string;
@@ -631,6 +666,12 @@ async function writeInlineSourceFileContent(
       if (!currentFile) {
         throw new Error("Source file not found.");
       }
+      await assertLiveFrameWritable(tx, {
+        designId: req.designId,
+        fileId: req.file.id,
+        filename: currentFile.filename,
+        refresh: false,
+      });
       let hasCollaborationState = false;
       try {
         hasCollaborationState = await hasCollabState(req.file.id);

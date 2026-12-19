@@ -249,6 +249,30 @@ describe("writeInlineSourceFilesBatch", () => {
     );
   });
 
+  it("refuses a write to a live frame, naming navigate copyLiveFrame", async () => {
+    await execute("UPDATE designs SET data = ? WHERE id = ?", [
+      JSON.stringify({
+        sourceType: "fusion",
+        screenMetadata: { [SOURCE_ID]: { sourceType: "fusion" } },
+      }),
+      DESIGN_ID,
+    ]);
+
+    await expect(
+      writeInlineSourceFile({
+        designId: DESIGN_ID,
+        file: sourceFile(SOURCE_ID, "source.html", SOURCE_BASE),
+        content: SOURCE_NEXT,
+      }),
+    ).rejects.toThrow("copyLiveFrame");
+    const files = (
+      await execute("SELECT content FROM design_files WHERE id = ?", [
+        SOURCE_ID,
+      ])
+    ).rows;
+    expect(files).toEqual([{ content: SOURCE_BASE }]);
+  });
+
   it("stores a single-file write's frame type with its content, and not when it fails", async () => {
     const designData = async () => {
       const [design] = (
