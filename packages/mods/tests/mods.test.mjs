@@ -442,6 +442,37 @@ test("retry reports the next conflict after Git wrote it before the interruption
   );
   assert.equal(git(repo, "show", result.commit + ":item.txt"), edited.trim());
 });
+test("a conflict can adapt clean files from the same patch without replacing staged drafts", (t) => {
+  const { repo, call, mod } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const first = run(["add", mod("first")]);
+  const note = join(repo, "README.md");
+  writeFileSync(note, "second note\n");
+  const second = mod("second");
+  writeFileSync(note, "baseline\n");
+  const { candidate, operation } = run(["add", second], 4);
+  const resolve = (flag, code) => run(["resolve", operation, flag], code);
+  const clean = join(candidate, "README.md");
+  assert.equal(git(candidate, "show", ":README.md"), "second note");
+  writeFileSync(join(candidate, "item.txt"), "first and second\n");
+  writeFileSync(clean, "private draft\n");
+  git(candidate, "add", "README.md");
+  writeFileSync(clean, "edited note\n");
+  resolve("--verify", 3);
+  assert.equal(git(candidate, "show", ":README.md"), "private draft");
+  assert.equal(readFileSync(clean, "utf8"), "edited note\n");
+  assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+  writeFileSync(clean, "second note\n");
+  git(candidate, "add", "README.md");
+  writeFileSync(clean, "edited note\n");
+  assert.equal(resolve("--verify").state, "verified");
+  const result = resolve("--commit");
+  assert.equal(git(repo, "show", result.commit + ":README.md"), "edited note");
+  assert.equal(
+    git(repo, "show", result.commit + ":item.txt"),
+    "first and second",
+  );
+});
 test("retry keeps a clean trailing mod distinct from the resolved conflict", (t) => {
   const { repo, call, mod, home, env } = setup(t);
   const run = (args, code) => call(args, code, repo);
