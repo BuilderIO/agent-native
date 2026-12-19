@@ -4,6 +4,66 @@ import { Highlights } from "./store-highlights";
 
 type Question = [question: string, answer: string, label: string, href: string];
 const questions: Record<string, Question[]> = {
+  lightroom: [
+    [
+      "Will importing my Lightroom catalog move my photos?",
+      "**Your originals stay where they are.** Choose Create a new library when you import the Classic catalog in LightCraft. Ratings and flags carry over, but Smart Collections become regular albums. New photos won’t join those albums automatically.",
+      "LightCraft’s catalog import guide",
+      "https://github.com/storytold/lightcraft/blob/84fad67b66816941bd8b35adf86f60ec5155413c/docs/lightroom-catalog-import.md",
+    ],
+    [
+      "Why did LightCraft export both photos when I only picked one?",
+      "**Export uses the selection.** The pick flag marks a favorite without changing which thumbnails are selected. Click the winning thumbnail on its own and look for “Export 1 Photo” before you save.",
+      "Try it with the two Apollo photos",
+      "#sample-files",
+    ],
+    [
+      "Why do my RAW photos look different with the same settings?",
+      "The editors interpret camera color and adjustments differently. **Compare finished exports** before changing a preset. A soft preview can look sharp at full size, while a difference in skin tone or highlight detail can remain.",
+      "See a photographer’s comparison",
+      "https://www.manuelrossi.com/en/blog/lightcraft-free-lightroom-clone/",
+    ],
+  ],
+  illustrator: [
+    [
+      "Can I open an Illustrator file in VectorCraft?",
+      "**Yes, if the .ai file contains a PDF-compatible copy.** If it won’t open, ask the designer to save it again with Create PDF Compatible File enabled. Keep the original for revisions that depend on live effects.",
+      "Adobe’s save options",
+      "https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/save-artwork-in-illustrator-ai-format.html",
+    ],
+    [
+      "Should I outline the text in a logo before sending it?",
+      "**Keep an editable master.** Outlines preserve the letter shapes when a client lacks the font, but the client can’t type a new name. If they need both, send an outlined copy alongside the editable artwork and identify the font.",
+      "Try editing the sample logo",
+      "#sample-files",
+    ],
+    [
+      "Is a print-ready PDF enough for the next designer?",
+      "Only if they need the finished artwork. **PDF/X is for print delivery.** If they’ll need to change an Illustrator effect, send the original .ai file as well.",
+      "Adobe’s PDF options",
+      "https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/pdf-x-standards-compatibility-general-options.html",
+    ],
+  ],
+  tldraw: [
+    [
+      "Can I move an Excalidraw diagram into tldraw without redrawing it?",
+      "**Our labels and connectors survived the paste**, but three different fills turned gray. If color tells readers what’s approved or blocked, check those shapes first. Keep the original drawing for revisions.",
+      "Compare the two drawings",
+      "#sample-files",
+    ],
+    [
+      "Which whiteboard works better for breakout groups?",
+      "**Use tldraw for separate pages** when groups need their own space in one document. Use Excalidraw frames if the point of the exercise is to connect everyone’s ideas on a single canvas.",
+      "Compare sharing and organization",
+      "#differences",
+    ],
+    [
+      "Does the tldraw license apply if I just share a drawing?",
+      "**Sharing a drawing and embedding the editor are different uses.** The production license key is for developers building with the SDK. If you plan to put a whiteboard inside your product, check the SDK terms before choosing.",
+      "Read the tldraw SDK license",
+      "https://tldraw.dev/community/license",
+    ],
+  ],
   photoshop: [
     [
       "Can I send a PhotoCraft PSD back to someone using Photoshop?",

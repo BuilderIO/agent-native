@@ -3,7 +3,7 @@ import { dataDate } from "./store-data-date";
 import { groupReport } from "./store-group-report-data";
 // Support can be verified from first-party references. Hands-on checks are identified separately.
 export const evidenceUrl =
-  "https://github.com/BuilderIO/agent-native/blob/d8465ff52c51c7c02e4a64e23b1794834712811b/packages/docs/scripts/store-evidence/README.md";
+  "https://github.com/BuilderIO/agent-native/blob/a241bb5553bec47604320ef81c20894ed089cc5f/packages/docs/scripts/store-evidence/README.md";
 const photoEditing = evidenceUrl.replace(
   "/README.md",
   "/photocraft/editing/README.md",

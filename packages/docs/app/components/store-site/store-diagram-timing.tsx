@@ -88,14 +88,14 @@ export function DiagramPerformance() {
     <TimingSection
       summary="**Mermaid was faster at turning text into a diagram.** For repeat exports, **Excalidraw reused the layout** and took about a tenth of the time. We timed the two libraries in a browser. Miro’s hosted board wasn’t part of this test."
       method={evidenceUrl + "#diagram-benchmark"}
-      details="How we timed SVG exports"
       more={
         <>
           <p className="text-sm text-[var(--b-text-secondary)]">
             We ran each task 12 times in Chromium on an Apple M4 Max. The first
-            export starts on a fresh page with the libraries loaded. The larger
-            diagram uses warmed libraries. Timing ends when the SVG is ready,
-            before saving to disk.
+            export starts on a fresh page with the libraries loaded. The first
+            three tasks use 127 shapes. The larger diagram uses 255 shapes and
+            warmed libraries. Timing ends when the SVG is ready, before saving
+            to disk.
           </p>
           <a
             className="text-sm underline"
@@ -113,11 +113,11 @@ export function DiagramPerformance() {
   );
 }
 const actions = [
-  { task: "127 shapes · First export from text", values: [124.65, 189.1] },
-  { task: "127 shapes · Reopen and export", values: [107.0, 10.8] },
-  { task: "127 shapes · Recolor borders and export", values: [98.7, 10.5] },
+  { task: "First export from text", values: [124.65, 189.1] },
+  { task: "Reopen and export", values: [107.0, 10.8] },
+  { task: "Recolor borders and export", values: [98.7, 10.5] },
   {
-    task: "255 shapes · Export from text after warm-up",
+    task: "Export a larger diagram after warm-up",
     values: [206.2, 290.55],
   },
 ];

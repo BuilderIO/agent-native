@@ -286,6 +286,14 @@ export function PsdFidelity() {
 }
 
 import designs from "../../../scripts/store-evidence/fig-files/summary.json";
+export function designMatch(key: "figcraft" | "pencil") {
+  const values = designs
+    .map((row) => row[key])
+    .filter((v) => v !== null)
+    .sort((a, b) => a - b);
+  const median = values[Math.floor(values.length / 2)]!;
+  return { values, match: (100 - median).toFixed(2) + "%" };
+}
 const designExamples = [
   ["open-pencil-circle-text", "Curved logo"],
   ["openfig-cli-medium-complex", "Shield"],
@@ -331,19 +339,15 @@ export function DesignFidelity() {
       </p>
       <div className="my-6 grid gap-5 lg:grid-cols-2 lg:gap-10">
         {(["figcraft", "pencil"] as const).map((key, i) => {
-          const values = designs
-            .map((row) => row[key])
-            .filter((v) => v !== null)
-            .sort((a, b) => a - b);
-          const median = values[Math.floor(values.length / 2)]!;
+          const { values, match } = designMatch(key);
           return (
             <MatchBar
               key={key}
               name={
                 (i === 0 ? "FigCraft" : "OpenPencil") +
                 " · " +
-                median.toFixed(2) +
-                "% median pixel difference"
+                match +
+                " median pixel match"
               }
               labels={["files under 1%", "files at 1–5%", "files over 5%"]}
               counts={[
@@ -370,9 +374,10 @@ export function DesignFidelity() {
       </div>
       <FileGallery files={files} />
       <p className="mt-5 lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]">
-        Each bar groups designs by the share of pixels that changed. Embedded
-        previews can be out of date, and fonts and smoothing affect the result.
-        In a separate browser test, the{" "}
+        The match is the median share of pixels within 16 levels out of 255 in
+        each color channel. The bars group files by how many pixels fell outside
+        that tolerance. Embedded previews can be out of date, and fonts and
+        smoothing affect the result. In a separate browser test, the{" "}
         <a
           className="underline underline-offset-4"
           href={evidenceUrl.replace("/README.md", "/fig-import/README.md")}

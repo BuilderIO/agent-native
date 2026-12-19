@@ -95,13 +95,11 @@ export function TimingSection({
   children,
   more,
   method,
-  details,
 }: {
   summary: string;
   children: ReactNode;
   more: ReactNode;
   method: string;
-  details: string;
 }) {
   return (
     <section
@@ -117,7 +115,7 @@ export function TimingSection({
       {children}
       <details className="group border-t border-[var(--b-border-subtle)]">
         <summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden py-4 text-sm">
-          {details}
+          Methodology
           <IconChevronDown
             size={17}
             aria-hidden
@@ -125,11 +123,14 @@ export function TimingSection({
           />
         </summary>
         {more}
-      </details>
-      <div className="flex flex-wrap justify-between gap-3">
-        <a className="text-sm underline underline-offset-4" href={method}>
+        <a
+          className="inline-block my-4 text-sm underline underline-offset-4"
+          href={method}
+        >
           Test setup, code and results
         </a>
+      </details>
+      <div className="mt-2">
         <DataDate section="performance" />
       </div>
     </section>
@@ -164,7 +165,6 @@ export function EditorTiming() {
     <TimingSection
       summary="We added one character to a **10 MiB file** and saved it in all five editors. **Zed** finished first by keyboard. With the same extension, **VS Code** saved sooner than the browser version running on a local server. Compare editors within each row."
       method={evidenceUrl.replace("/README.md", "/editors/README.md")}
-      details="More file sizes, single edits and test conditions"
       more={
         <>
           <h3 className="my-3 text-lg font-medium">Open a file</h3>
@@ -286,15 +286,22 @@ function SpeedRow({
 }
 
 export function PhotoTiming() {
+  const seconds = (ms: number) => (ms / 1000).toFixed(2);
   return (
     <TimingSection
-      summary="On the same Mac, **Photoshop finished the edit sooner**. We opened a 145 MiB mountain photo, inverted the top layer and saved a PNG. PhotoCraft’s browser test includes waiting for the screen to update. Photoshop ran a desktop script."
-      details="How we timed the mountain photo and a smaller poster"
+      summary={`Opening an 11-layer photo, inverting one layer and saving a PNG took **${seconds(workflow.photoshop.medianMs)} seconds in Photoshop** and **${seconds(workflow.photocraft.medianMs)} seconds in PhotoCraft** on the same Mac. Only the browser test included waiting for the image to redraw.`}
       method={evidenceUrl.replace("/README.md", "/psd-import/README.md")}
       more={
         <div className="mb-5">
           <p className="lg:max-w-[75%]">
-            For the{" "}
+            We used an M4 Max and a 145 MiB PSD built from a{" "}
+            <a
+              className="underline"
+              href="https://www.pexels.com/photo/417173/"
+            >
+              mountain photo
+            </a>
+            . After a warm-up, we took the median of five runs. In the{" "}
             <a
               className="underline"
               href={evidenceUrl.replace(
@@ -304,31 +311,11 @@ export function PhotoTiming() {
             >
               complete edit
             </a>
-            , we kept the inversion. The two PNGs differed by at most two levels
-            per color channel. We timed the individual steps separately. We used
-            the same M4 Max and took the median of five runs after a warm-up.
-            The 3,600 × 2,400 image came from{" "}
-            <a
-              className="underline"
-              href="https://www.pexels.com/photo/417173/"
-            >
-              Pexels
-            </a>
-            . We undid the edit before saving. Both exports ended on disk, with
-            different quality settings. Desktop redraw time can add to the wait.
+            , both apps saved the inverted image. Their PNGs differed by at most
+            two levels per color channel. In separate tests we undid the edit
+            before exporting. The apps used different compression settings.
           </p>
-          <h3 className="text-base">
-            For comparison, a small five-layer poster
-          </h3>
-          <TimingChart
-            names={["PhotoCraft", "Photoshop"]}
-            rows={[
-              {
-                task: "Open a five-layer PSD",
-                values: [photo.medianMs, photoshop.medianMs],
-              },
-            ]}
-          />
+          <h3 className="text-base">Opening the Riviera poster</h3>
           <div className="grid gap-4 md:grid-cols-2">
             {[
               ["PhotoCraft", "editor"],
@@ -355,23 +342,27 @@ export function PhotoTiming() {
             seven times after a warm-up on one M4 Max. Photoshop opened a local
             file. PhotoCraft ran in Chromium with the file already in memory. We
             stopped when each editor reported the selected layer, before
-            checking the screen. A separate simulated drop in PhotoCraft took
-            348 ms and opened two tabs for one file. We excluded that run
-            because it followed a different path. We haven’t confirmed the
-            duplicate tab with a manual drag.
+            checking the screen. The{" "}
+            <a
+              className="underline"
+              href={evidenceUrl.replace("/README.md", "/photocraft/README.md")}
+            >
+              poster results
+            </a>{" "}
+            include the warm-up and the excluded drag-and-drop test.
           </p>
         </div>
       }
     >
       <TimingChart
-        names={["PhotoCraft", "Photoshop"]}
+        names={["PhotoCraft web", "Photoshop desktop"]}
         rows={[
           {
-            task: "Open, invert and save PNG",
+            task: "Complete edit",
             values: [workflow.photocraft.medianMs, workflow.photoshop.medianMs],
           },
           {
-            task: "Open the PSD",
+            task: "Open the 145 MiB PSD",
             values: [large.photocraft.openMs, large.photoshop.openMs],
           },
           {
@@ -388,16 +379,43 @@ export function PhotoTiming() {
           },
         ]}
       />
+      <p className="my-4 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
+        We timed the individual steps separately. Opening a smaller five-layer
+        poster after warm-up took PhotoCraft{" "}
+        <span className="text-[var(--b-text-primary)]">
+          {Number(photo.medianMs.toFixed(2))} ms
+        </span>{" "}
+        and Photoshop{" "}
+        <span className="text-[var(--b-text-primary)]">
+          {Number(photoshop.medianMs.toFixed(2))} ms
+        </span>
+        .
+      </p>
     </TimingSection>
   );
 }
 
+export function importMedian(
+  file: (typeof imports.files)[number],
+  key: "FigCraft" | "OpenPencil",
+) {
+  const sorted = file.trials
+    .slice(1)
+    .map((run) => run[key].ms)
+    .sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return (sorted[mid]! + sorted[Math.floor((sorted.length - 1) / 2)]!) / 2;
+}
+export const playerImport = importMedian(
+  imports.files.find((file) => file.name === "demo.fig")!,
+  "FigCraft",
+);
 export function ImportTiming() {
   const tasks: Record<string, string> = {
     "slots.fig": "Slot components",
     "circle-text.fig": "Curved logo",
-    "demo.fig": "Product tour",
-    "gold-preview.fig": "Gold preview",
+    "demo.fig": "Music player",
+    "gold-preview.fig": "Design system preview",
   };
   const names = ["FigCraft", "OpenPencil core"];
   const rows = imports.files.map((file) => ({
@@ -405,13 +423,9 @@ export function ImportTiming() {
     image:
       "/store-preview/samples/fig-files/open-pencil-" +
       file.name.replace(".fig", ".png"),
-    values: (["FigCraft", "OpenPencil"] as const).map((key) => {
-      const sorted = file.trials
-        .slice(1)
-        .map((run) => run[key].ms)
-        .sort((a, b) => a - b);
-      return (sorted[3]! + sorted[4]!) / 2;
-    }),
+    values: (["FigCraft", "OpenPencil"] as const).map((key) =>
+      importMedian(file, key),
+    ),
   }));
   const svgTimes = ["FigCraft", "OpenPencil"].map((name) => {
     const times = editable.trials
@@ -424,8 +438,7 @@ export function ImportTiming() {
     Number(storefront.elapsedMs[format].median.toFixed(1));
   return (
     <TimingSection
-      summary="All three tools kept **all 62 labels editable** when we exported the same storefront as an SVG. Figma’s web downloads took **less than half a second** at the median in each format. We measured the other two tools in memory, so their times exclude the download."
-      details="How we timed exports and imports"
+      summary="Both tools read all four .fig files in **under half a second** at the median. OpenPencil’s library was quicker on three files. FigCraft’s import command was faster on the design system preview. We stopped the clock before either tool drew the canvas."
       method={evidenceUrl.replace("/README.md", "/storefront/README.md")}
       more={
         <div className="mb-5 space-y-3 lg:max-w-[75%]">
@@ -450,37 +463,32 @@ export function ImportTiming() {
         </div>
       }
     >
-      <h3 className="mt-6 mb-2 text-lg">Download the storefront from Figma</h3>
-      <p className="mb-4 text-[var(--b-text-secondary)]">
-        From pressing Export to the file appearing on disk in Chrome.
-      </p>
+      <h3 className="mt-6 mb-3 text-lg">Local imports and exports</h3>
       <TimingChart
-        names={["Figma web"]}
-        rows={[
-          { task: "SVG with editable text", values: [download("svg")] },
-          { task: "PNG", values: [download("png")] },
-          { task: "PDF", values: [download("pdf")] },
-          { task: "JPEG", values: [download("jpg")] },
-        ]}
-      />
-      <h3 className="mt-7 mb-2 text-lg">Generate the same SVG locally</h3>
-      <p className="mb-4 text-[var(--b-text-secondary)]">
-        We stopped when the SVG was ready in memory. FigCraft’s time includes
-        sending a command to the editor. OpenPencil ran as a library.
-      </p>
-      <SpeedRow
-        label="SVG with editable text"
-        note="Median · No download"
         names={names}
-        values={svgTimes}
+        rows={[...rows, { task: "Export editable SVG", values: svgTimes }]}
       />
-      <h3 className="mt-7 mb-2 text-lg">Import a local .fig file</h3>
-      <p className="mb-4 text-[var(--b-text-secondary)]">
-        Both readers opened all four files in under a second at the median. The
-        curved logo lost its text alignment in FigCraft. Select a thumbnail to
-        see OpenPencil’s rendering.
-      </p>
-      <TimingChart names={names} rows={rows} />
+      <figure className="m-0 mt-7">
+        <figcaption className="mb-3 text-lg">
+          <span>Figma web</span> · Download the storefront
+        </figcaption>
+        <p className="mb-4 text-[var(--b-text-secondary)] lg:max-w-[75%]">
+          Each format took under half a second to download at the median. These
+          times include saving to disk, which the local SVG test skips.
+        </p>
+        <dl className="m-0 grid grid-cols-2 gap-y-3 border-t border-[var(--b-border-subtle)] pt-4 sm:grid-cols-4">
+          {(["svg", "png", "pdf", "jpg"] as const).map((format) => (
+            <div key={format}>
+              <dt className="text-sm text-[var(--b-text-secondary)]">
+                {format === "jpg" ? "JPEG" : format.toUpperCase()}
+              </dt>
+              <dd className="m-0 mt-1 text-lg tabular-nums">
+                {download(format)} ms
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </figure>
     </TimingSection>
   );
 }

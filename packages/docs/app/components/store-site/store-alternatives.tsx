@@ -1,4 +1,4 @@
-import { PhotoQuickReview } from "./store-quick-review";
+import { PhotoQuickReview, GroupQuickReview } from "./store-quick-review";
 import { ComparisonQuestions } from "./store-comparison-questions";
 import { DesignFidelity, PsdFidelity } from "./store-file-fidelity";
 import { DesignTrial } from "./store-design-trial";
@@ -788,7 +788,8 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           page={page}
         />
       </div>
-      {report && <PhotoQuickReview />}
+      {decision && <PhotoQuickReview figma={guide.slug === "figma"} />}
+      {group && <GroupQuickReview group={group} />}
       {(group || decision) && <SectionNav pair={Boolean(decision)} />}
       {page.choice && (
         <Differences

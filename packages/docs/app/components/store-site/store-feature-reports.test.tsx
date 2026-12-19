@@ -313,6 +313,7 @@ it("links each PhotoCraft assessment to its evidence and keeps forum sentiment s
       link.getAttribute("href"),
     ),
   ).toEqual([
+    "#differences",
     "#interface",
     "#matrix",
     "#file-compatibility",
@@ -324,15 +325,32 @@ it("links each PhotoCraft assessment to its evidence and keeps forum sentiment s
     "#how-we-grade-photocraft",
   );
 });
-it("switches design models without changing the shared export sample", async () => {
+it("distinguishes generated art from the shared export fixture", async () => {
   const { DesignTrial } = await import("./store-design-trial");
   const view = render(<DesignTrial />);
-  const sample = view.getByText("one shared storefront").getAttribute("href");
-  fireEvent.click(view.getByRole("button", { name: "Claude Sonnet 5.5" }));
-  expect(view.getByText("View SVG").getAttribute("href")).toContain(
-    "sonnet.svg",
-  );
-  expect(view.getByText("one shared storefront").getAttribute("href")).toBe(
-    sample,
-  );
+  expect(
+    view.getByText("one shared storefront").getAttribute("href"),
+  ).toContain("figma.svg");
+  expect(
+    view.getByText("View SVG").closest("a")?.getAttribute("href"),
+  ).toContain("neon.svg");
 });
+
+it("links FigCraft’s scorecard to the matching measurements", async () => {
+  const { PhotoQuickReview } = await import("./store-quick-review");
+  const view = render(<PhotoQuickReview figma />);
+  expect(view.getByText("98.38%").closest("a")?.hash).toBe(
+    "#file-compatibility",
+  );
+  expect(view.getByText("164 ms").closest("a")?.hash).toBe("#performance");
+});
+it.each(["lightroom", "illustrator", "tldraw"])(
+  "starts %s switching questions closed",
+  async (slug) => {
+    const { ComparisonQuestions } =
+      await import("./store-comparison-questions");
+    const view = render(<ComparisonQuestions slug={slug} />);
+    expect(view.container.querySelectorAll("details")).toHaveLength(3);
+    expect(view.container.querySelector("details[open]")).toBeNull();
+  },
+);
