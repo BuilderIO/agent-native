@@ -9,6 +9,7 @@ import {
   type QaBuildWitness,
 } from "./qa-build-evidence.ts";
 import { readCalendarSettingsFocus } from "./qa-calendar-focus.ts";
+import { DECKS_HOME_READ_ONLY_TARGET } from "./qa-decks-home.ts";
 import {
   formatQaEmailLinkFailure,
   LABS_QA_ORIGIN,
@@ -50,6 +51,7 @@ type Step =
   | { fill: string; value: string }
   | { expectText: string }
   | { expectVisible: string }
+  | { expectHidden: string }
   | { expectAttr: string; attr: string; value: string }
   | { expectValue: string; value: string }
   | {
@@ -67,9 +69,9 @@ interface Target {
   path?: string;
   write?: "forms" | "app-state" | "none" | "shared-object";
   sharedObject?: { peerSlot: string };
-  steps?: Step[];
-  verify?: Step[];
-  cleanup?: { action: string; input?: Record<string, unknown> }[];
+  steps?: readonly Step[];
+  verify?: readonly Step[];
+  cleanup?: readonly { action: string; input?: Record<string, unknown> }[];
 }
 
 interface StepResult {
@@ -80,6 +82,7 @@ interface StepResult {
 }
 
 const PRESETS: Record<string, Target> = {
+  "decks-home-read-only": DECKS_HOME_READ_ONLY_TARGET,
   "forms-seeded": {
     app: "forms-2",
     write: "forms",
@@ -548,6 +551,11 @@ async function runStep(page: Page, step: Step): Promise<void> {
       .locator(s.expectVisible)
       .first()
       .waitFor({ state: "visible", timeout: 20_000 });
+  else if ("expectHidden" in s)
+    await page
+      .locator(s.expectHidden)
+      .first()
+      .waitFor({ state: "hidden", timeout: 20_000 });
   else if ("expectValue" in s) {
     const actual = await page
       .locator(s.expectValue)
