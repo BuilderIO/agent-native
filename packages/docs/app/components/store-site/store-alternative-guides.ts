@@ -153,18 +153,18 @@ const guides: Partial<Record<string, Reading>> = {
     },
     notes: [
       {
-        title: "Automatic captions or a separate subtitle file?", // i18n-ignore: English editorial edition only.
+        title: "How do you add captions?", // i18n-ignore: English editorial edition only.
         detail:
           "CapCut can turn speech into a first draft of your subtitles. If you already have the words timed, FilmCraft gives you a choice. Make the captions part of the picture for a muted social feed, or save them separately so viewers can turn them off.",
         label: "How CapCut generates captions", // i18n-ignore: English editorial edition only.
         url: "https://www.capcut.com/help/how-to-recognise-subtitles",
       },
       {
-        title: "What to check before an MP4 delivery", // i18n-ignore: English editorial edition only.
+        title: "Can you export for free?", // i18n-ignore: English editorial edition only.
         detail:
-          "If a client needs an MP4, try exporting a short clip before moving the project. FilmCraft’s web editor produced a playable MOV in our test, but the MP4 export failed. If you need to send a draft today, check that the recipient can open a MOV first.",
-        label: "FilmCraft project and issue tracker", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/storytold/filmcraft",
+          "We exported a captioned tutorial from a local build of FilmCraft without signing in or paying. There was no visible watermark. If you need an MP4, try a short clip first. The web release we tried could export MOV, but its MP4 encoder failed.",
+        label: "Follow the MP4 fix", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/filmcraft/pull/4636",
       },
     ],
   },
