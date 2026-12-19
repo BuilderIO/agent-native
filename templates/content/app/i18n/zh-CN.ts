@@ -16,6 +16,11 @@ const database = {
   failedToTurnOnSubItems: "无法开启子项",
   searchForAParent: "搜索父项",
   removeParent: "移除父项",
+  keyboardCellLabel: "{{column}}：{{value}}",
+  keyboardCellEmpty: "空",
+  keyboardCellHint: "按 Enter 键或直接输入即可更改，按 {{open}} 打开页面。",
+  keyboardCellReadOnlyHint: "按 {{open}} 打开页面。",
+  keyboardSteppedOut: "行。按方向键返回单元格，按 Tab 键离开表格。",
   dependencies: "依赖关系",
   dependenciesBlockedByColumnName: "受阻于",
   dependenciesBlockingColumnName: "阻止",
@@ -2150,6 +2155,9 @@ const overrides = {
     labDependencies: "依赖关系",
     labDependenciesDescription:
       "为集合添加“受阻于”和“阻止”列，让每一行都能标明它在等待哪些行。",
+    labKeyboardEditing: "键盘编辑",
+    labKeyboardEditingDescription:
+      "用方向键在集合的表格中移动，按 Enter 键或直接输入即可更改单元格。",
     labSaveCheck: "页面保存检查",
     labSaveCheckDescription:
       "比较您输入时 Content 保存的内容与新保存方式会保存的内容。页面照常保存，结果中绝不包含您写的内容。",

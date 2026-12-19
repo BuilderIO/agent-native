@@ -16,6 +16,13 @@ const database = {
   failedToTurnOnSubItems: "하위 항목을 켜지 못했습니다",
   searchForAParent: "상위 항목 검색",
   removeParent: "상위 항목 제거",
+  keyboardCellLabel: "{{column}}: {{value}}",
+  keyboardCellEmpty: "비어 있음",
+  keyboardCellHint:
+    "Enter 키를 누르거나 입력하면 변경할 수 있고, {{open}} 키로 페이지를 엽니다.",
+  keyboardCellReadOnlyHint: "{{open}} 키로 페이지를 엽니다.",
+  keyboardSteppedOut:
+    "행. 화살표 키를 누르면 셀로 돌아가고, Tab 키를 누르면 표에서 나갑니다.",
   dependencies: "종속성",
   dependenciesBlockedByColumnName: "차단 원인",
   dependenciesBlockingColumnName: "차단 대상",
@@ -2144,6 +2151,9 @@ const overrides = {
     labDependencies: "종속성",
     labDependenciesDescription:
       "컬렉션에 ‘차단 원인’과 ‘차단 대상’ 열을 추가해 각 행이 어떤 행을 기다리는지 표시할 수 있게 합니다.",
+    labKeyboardEditing: "키보드로 편집",
+    labKeyboardEditingDescription:
+      "화살표 키로 컬렉션의 표를 이동하고, Enter 키를 누르거나 바로 입력해 셀을 변경합니다.",
     labSaveCheck: "페이지 저장 확인",
     labSaveCheckDescription:
       "입력하는 동안 Content가 저장하는 내용을 새로운 저장 방식이 저장할 내용과 비교합니다. 페이지는 평소대로 저장되며 결과에는 작성한 내용이 포함되지 않습니다.",

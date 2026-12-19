@@ -16,6 +16,13 @@ const database = {
   failedToTurnOnSubItems: "تعذر تشغيل العناصر الفرعية",
   searchForAParent: "البحث عن عنصر أصل",
   removeParent: "إزالة العنصر الأصل",
+  keyboardCellLabel: "{{column}}: {{value}}",
+  keyboardCellEmpty: "فارغ",
+  keyboardCellHint:
+    "اضغط على Enter أو اكتب لتغييرها، أو اضغط {{open}} لفتح الصفحة.",
+  keyboardCellReadOnlyHint: "اضغط {{open}} لفتح الصفحة.",
+  keyboardSteppedOut:
+    "الصفوف. اضغط على مفتاح سهم للعودة إلى الخلايا، أو Tab لمغادرة الجدول.",
   dependencies: "التبعيات",
   dependenciesBlockedByColumnName: "محجوب بواسطة",
   dependenciesBlockingColumnName: "يحجب",
@@ -2125,6 +2132,9 @@ const overrides = {
     labDependencies: "التبعيات",
     labDependenciesDescription:
       "يضيف إلى المجموعة عمودي «محجوب بواسطة» و«يحجب»، ليتمكن كل صف من تحديد الصفوف التي ينتظرها.",
+    labKeyboardEditing: "التحرير باستخدام لوحة المفاتيح",
+    labKeyboardEditingDescription:
+      "تنقّل في جداول المجموعة بمفاتيح الأسهم، وغيّر الخلية بالضغط على Enter أو بالكتابة مباشرة.",
     labSaveCheck: "فحص حفظ الصفحات",
     labSaveCheckDescription:
       "يقارن ما يحفظه Content أثناء الكتابة بما ستحفظه طريقة الحفظ الجديدة. تُحفظ صفحاتك كالمعتاد، ولا تتضمن النتائج كتاباتك أبدًا.",

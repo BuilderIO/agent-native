@@ -89,7 +89,11 @@ import {
 } from "@shared/database-table-columns";
 import { GITHUB_PULL_REQUESTS_SOURCE_TYPE } from "@shared/github-pull-requests";
 import { GITHUB_SOURCE_TYPE } from "@shared/github-source";
-import { CONTENT_DEPENDENCIES, CONTENT_SUB_ITEMS } from "@shared/labs";
+import {
+  CONTENT_DEPENDENCIES,
+  CONTENT_KEYBOARD_EDITING,
+  CONTENT_SUB_ITEMS,
+} from "@shared/labs";
 import {
   type DocumentPropertyOptionColor,
   countWords,
@@ -502,6 +506,10 @@ import {
   databaseTableColumnWidths,
   measureDatabaseLabel,
 } from "./table-column-widths";
+import {
+  DatabaseTableKeyboard,
+  type DatabaseKeyboardCell,
+} from "./table-keyboard";
 import { DatabaseTimelineView } from "./TimelineView";
 import type { DatabaseFiltersChange, DatabaseSortsChange } from "./types";
 import { useConnectNotionHere } from "./use-connect-notion-here";
@@ -7122,6 +7130,13 @@ function DatabaseTableView({
   }).canRemoveSelected;
   const subItemsLab = useLabState(CONTENT_SUB_ITEMS).enabled;
   const dependenciesLab = useLabState(CONTENT_DEPENDENCIES).enabled;
+  const keyboardLab = useLabState(CONTENT_KEYBOARD_EDITING).enabled;
+  const saveRowTitle = useSaveRowTitle(databaseDocumentId);
+  const setCellProperty = useSetDocumentProperty(
+    databaseDocumentId,
+    databaseId,
+    databaseDocumentId,
+  );
   const bulkEditableProperties = databaseBulkEditableProperties(properties, {
     subItemsParent: subItemsLab,
     blockedBy: dependenciesLab,
@@ -7493,6 +7508,119 @@ function DatabaseTableView({
   const onRowOpenPage = useStableCallback(onOpenPage);
   const onRowUpdateWidgetTitle = useStableCallback(onUpdateWidgetRowTitle);
 
+  function keyboardItem(rowId: string) {
+    return (
+      rowItems.find((item) => item.id === rowId) ??
+      items.find((item) => item.id === rowId)
+    );
+  }
+
+  function keyboardCell(rowId: string, columnId: string): DatabaseKeyboardCell {
+    const item = keyboardItem(rowId);
+    if (!item) return { kind: "read" };
+    const context = nesting?.rows.get(item.id)?.context === true;
+    const rowCanEdit = canEdit && !context;
+    if (columnId === "name") {
+      const widgetTitle =
+        canEditRows &&
+        !context &&
+        !databaseItemIsSourceBacked(item, sources) &&
+        (!grouped || !!item.rowRevision);
+      if (
+        isViewOnlyGitHubPage(item.document.source) ||
+        (!rowCanEdit && !widgetTitle)
+      ) {
+        return { kind: "read" };
+      }
+      return {
+        kind: "text",
+        value: item.document.title,
+        multiline: false,
+        save: (title) => {
+          void saveRowTitle(
+            item,
+            title,
+            widgetTitle ? onRowUpdateWidgetTitle : undefined,
+          );
+          return true;
+        },
+      };
+    }
+    const column = properties.find(
+      (property) => property.definition.id === columnId,
+    );
+    if (!column) return { kind: "read" };
+    const property = databaseItemPropertyForColumn(item, column);
+    const type = property.definition.type;
+    if (!rowCanEdit || !property.editable || type === "blocks") {
+      return { kind: "read" };
+    }
+    if (type === "checkbox") {
+      return {
+        kind: "toggle",
+        checked: property.value === true,
+        toggle: () => void onRowToggleCheckbox(item, property),
+      };
+    }
+    if (
+      type === "text" ||
+      type === "number" ||
+      type === "url" ||
+      type === "email" ||
+      type === "phone"
+    ) {
+      return {
+        kind: "text",
+        value:
+          typeof property.value === "string" ||
+          typeof property.value === "number"
+            ? String(property.value)
+            : "",
+        multiline: type === "text",
+        save: (text) => {
+          const blank = text.trim() === "";
+          if (type === "number" && !blank && !Number.isFinite(Number(text))) {
+            toast.error(dbText("enterAValidNumber"));
+            return false;
+          }
+          setCellProperty
+            .mutateAsync({
+              documentId: item.document.id,
+              propertyId: property.definition.id,
+              value: type === "number" && blank ? null : text,
+            })
+            .catch(() => undefined);
+          return true;
+        },
+      };
+    }
+    return {
+      kind: "popover",
+      documentId: item.document.id,
+      propertyId: property.definition.id,
+      acceptsText:
+        type === "select" ||
+        type === "status" ||
+        type === "multi_select" ||
+        type === "person" ||
+        type === "relation" ||
+        type === "place",
+    };
+  }
+
+  function keyboardColumnName(columnId: string) {
+    if (columnId === "name") return dbText("name");
+    return (
+      properties.find((property) => property.definition.id === columnId)
+        ?.definition.name ?? ""
+    );
+  }
+
+  function openKeyboardRow(rowId: string) {
+    const item = keyboardItem(rowId);
+    if (item) onRowPreview(item);
+  }
+
   async function removeSelectedRows(selectedSnapshot: ContentDatabaseItem[]) {
     if (selectedSnapshot.length === 0) return;
     setConfirmRemoveSelectedOpen(false);
@@ -7857,6 +7985,7 @@ function DatabaseTableView({
               }}
               renderHeader={() => (
                 <DatabaseTableGrid
+                  data-database-table-header=""
                   className="sticky top-0 z-30 grid border-y border-border/35 bg-background text-xs font-medium text-muted-foreground/80"
                   propertyIds={properties.map(
                     (property) => property.definition.id,
@@ -8004,7 +8133,12 @@ function DatabaseTableView({
                       {dbText("loadingDatabase")}
                     </div>
                   ) : (
-                    <>
+                    <DatabaseTableKeyboard
+                      enabled={keyboardLab}
+                      columnName={keyboardColumnName}
+                      resolveCell={keyboardCell}
+                      onOpen={openKeyboardRow}
+                    >
                       {databaseViewHasNoMatchingPages(
                         items.length,
                         hasSearch,
@@ -8020,6 +8154,7 @@ function DatabaseTableView({
                         ? groups.map((group) => (
                             <DatabaseGroupedTableSection
                               key={group.id}
+                              keyboard={keyboardLab}
                               group={group}
                               properties={properties}
                               columnWidths={columnWidths}
@@ -8064,6 +8199,9 @@ function DatabaseTableView({
                         : firstPaintRowItems.map((item, index) => (
                             <DatabaseTableRow
                               key={item.id}
+                              keyboardRowKey={
+                                keyboardLab ? `:${item.id}` : undefined
+                              }
                               item={item}
                               nesting={nesting?.rows.get(item.id) ?? null}
                               onSubItemsOpenChange={nesting?.onOpenChange}
@@ -8160,7 +8298,7 @@ function DatabaseTableView({
                         actionColumnWidth={actionColumnWidth}
                         onCalculationChange={onCalculationChange}
                       />
-                    </>
+                    </DatabaseTableKeyboard>
                   )}
                 </>
               )}
@@ -13447,6 +13585,7 @@ function NewDatabaseRow({
   return (
     <DatabaseTableGrid
       type="button"
+      data-database-new-row=""
       aria-label={label}
       disabled={disabled}
       className={cn(
@@ -17653,6 +17792,7 @@ export function databaseGroupIsCollapsed(
 }
 
 function DatabaseGroupedTableSection({
+  keyboard,
   group,
   properties,
   columnWidths,
@@ -17682,6 +17822,7 @@ function DatabaseGroupedTableSection({
   onDeletedPreviewItem,
   onOpenPage,
 }: {
+  keyboard: boolean;
   group: DatabaseBoardGroup;
   properties: DocumentProperty[];
   columnWidths: Record<string, number>;
@@ -17749,6 +17890,7 @@ function DatabaseGroupedTableSection({
           {group.items.map((item, index) => (
             <DatabaseTableRow
               key={`${group.id}-${item.id}`}
+              keyboardRowKey={keyboard ? `${group.id}:${item.id}` : undefined}
               item={item}
               databaseDocumentId={databaseDocumentId}
               workspaceCatalog={workspaceCatalog}
@@ -17840,6 +17982,7 @@ export function databaseItemPropertyForColumn(
 // Pass only stable handlers and values; one per-render closure or object here
 // redraws every row again.
 const DatabaseTableRow = memo(function DatabaseTableRow({
+  keyboardRowKey,
   item,
   nesting = null,
   onSubItemsOpenChange,
@@ -17870,6 +18013,7 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
   onUpdateWidgetRowTitle,
   onOpenPage,
 }: {
+  keyboardRowKey?: string | undefined;
   item: ContentDatabaseItem;
   nesting?: DatabaseSubItemRow | null;
   onSubItemsOpenChange?:
@@ -17944,7 +18088,9 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
         nesting?.context && "opacity-55",
       )}
       data-database-row-id={item.id}
+      data-database-row-key={keyboardRowKey}
       data-database-row-preview-open={previewOpen ? "" : undefined}
+      positionedCells={keyboardRowKey !== undefined}
       sizedToColumns
       propertyIds={properties.map((property) => property.definition.id)}
       widths={Object.fromEntries(
@@ -18497,6 +18643,57 @@ export function DatabaseSubItemToggle({
   );
 }
 
+function useSaveRowTitle(databaseDocumentId: string) {
+  const queryClient = useQueryClient();
+  const updateDocument = useUpdateDocument();
+  return useStableCallback(
+    async (
+      item: ContentDatabaseItem,
+      nextTitle: string,
+      onUpdateWidgetRowTitle?: (
+        item: ContentDatabaseItem,
+        title: string,
+      ) => Promise<void>,
+    ): Promise<boolean> => {
+      if (nextTitle === item.document.title) return true;
+      if (onUpdateWidgetRowTitle) {
+        try {
+          await onUpdateWidgetRowTitle(item, nextTitle);
+        } catch (error) {
+          toast.error(dbText("somethingWentWrong"), {
+            description:
+              error instanceof Error
+                ? error.message
+                : dbText("somethingWentWrong"),
+          });
+          return false;
+        }
+        return true;
+      }
+      try {
+        await updateDocument.mutateAsync({
+          id: item.document.id,
+          title: nextTitle,
+        });
+      } catch (error) {
+        reportWriteFailure(error);
+        return false;
+      }
+      await queryClient.invalidateQueries({
+        queryKey: [
+          "action",
+          "get-content-database",
+          { documentId: databaseDocumentId },
+        ],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ["action", "list-documents"],
+      });
+      return true;
+    },
+  );
+}
+
 export function RowNameCell({
   item,
   nesting,
@@ -18529,8 +18726,7 @@ export function RowNameCell({
   onTitleEditStarted: () => void;
   onPreview: () => void;
 }) {
-  const queryClient = useQueryClient();
-  const updateDocument = useUpdateDocument();
+  const saveRowTitle = useSaveRowTitle(databaseDocumentId);
   const [title, setTitle] = useState(item.document.title);
   const [editingTitle, setEditingTitle] = useState(false);
   const rowTitleInputRef = useRef<HTMLInputElement>(null);
@@ -18562,40 +18758,8 @@ export function RowNameCell({
   async function saveTitle(nextTitle: string) {
     if (!canEditTitle) return;
     setEditingTitle(false);
-    if (nextTitle === item.document.title) return;
-    if (onUpdateWidgetRowTitle) {
-      try {
-        await onUpdateWidgetRowTitle(item, nextTitle);
-      } catch (error) {
-        setTitle(item.document.title);
-        toast.error(dbText("somethingWentWrong"), {
-          description:
-            error instanceof Error
-              ? error.message
-              : dbText("somethingWentWrong"),
-        });
-      }
-      return;
-    }
-    try {
-      await updateDocument.mutateAsync({
-        id: item.document.id,
-        title: nextTitle,
-      });
-    } catch (error) {
-      reportWriteFailure(error);
-      return;
-    }
-    await queryClient.invalidateQueries({
-      queryKey: [
-        "action",
-        "get-content-database",
-        { documentId: databaseDocumentId },
-      ],
-    });
-    await queryClient.invalidateQueries({
-      queryKey: ["action", "list-documents"],
-    });
+    const saved = await saveRowTitle(item, nextTitle, onUpdateWidgetRowTitle);
+    if (!saved && onUpdateWidgetRowTitle) setTitle(item.document.title);
   }
 
   function cancelTitleEdit() {

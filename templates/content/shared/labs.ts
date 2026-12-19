@@ -60,6 +60,15 @@ export const CONTENT_DEPENDENCIES = defineLab({
     "dependencies blocked by blocking blockers depends on waiting tasks",
 });
 
+export const CONTENT_KEYBOARD_EDITING = defineLab({
+  key: "content.keyboard-editing",
+  displayName: "Keyboard editing",
+  description:
+    "Move through a collection's tables with the arrow keys, and change a cell by pressing Enter or just typing.",
+  keywords:
+    "keyboard keys arrows shortcuts navigate edit cells table spreadsheet typing",
+});
+
 /**
  * Compare what the editor saves with the page body built from the live copy,
  * without changing what is saved. It never moves a page onto the live copy:
@@ -78,6 +87,7 @@ export const CONTENT_LABS = defineLabs([
   CONTENT_RULES,
   CONTENT_SUB_ITEMS,
   CONTENT_DEPENDENCIES,
+  CONTENT_KEYBOARD_EDITING,
   CONTENT_SAVE_CHECK,
   CONTENT_SLASH_ADVANCED_CODE,
   CONTENT_SLASH_LAYOUTS,
