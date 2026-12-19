@@ -1357,7 +1357,7 @@ test("catalog drift follows Store receipts and the current published commit", (t
   assert.deepEqual(inspect().mods, []);
 });
 
-test("interactive skills setup leaves the outcome to the installer even on a zero-exit cancellation", (t) => {
+test("skills setup distinguishes cancellation, exclusions and completed installs", (t) => {
   if (process.platform === "win32") return t.skip("Uses a POSIX npx fixture");
   const { home, env, call } = setup(t);
   const npx = join(home, "npx");
@@ -1375,5 +1375,26 @@ test("interactive skills setup leaves the outcome to the installer even on a zer
   assert.equal(result.stdout, "Installation cancelled\n");
   assert.equal(call(args, 2).state, "invalid");
   writeFileSync(npx, "#!/bin/sh\nexit 1\n");
-  assert.equal(call([...args, "--yes"], 1).state, "error");
+  const install = [...args, "--yes"];
+  assert.equal(call(install, 1).state, "error");
+
+  const names = ["an-install", "an-mod-add", "an-mod-search", "an-mod-publish"];
+  const report = names.map((name) => ({
+    name,
+    status: "installed",
+    agents: ["Codex"],
+  }));
+  const reply = () =>
+    writeFileSync(npx, `#!/bin/sh\necho '${JSON.stringify(report)}'\n`);
+  reply();
+  assert.deepEqual(call(install).skills, names);
+  report[3] = { name: "an-mod-publish", status: "skipped" };
+  reply();
+  const partial = call(install, 1);
+  assert.equal(partial.state, "error");
+  assert.deepEqual(partial.missing, ["an-mod-publish"]);
+  assert.deepEqual(partial.skills, names.slice(0, 3));
+  report[3] = { name: "an-mod-publish", status: "installed", agents: [] };
+  reply();
+  assert.deepEqual(call(install, 1).missing, ["an-mod-publish"]);
 });
