@@ -1088,8 +1088,6 @@ describe("isWorkspaceAppAccessAllowed", () => {
       "AGENT_NATIVE_ORG_DIRECTORY_URL",
       "https://dispatch.example.test",
     );
-    // The second call for the same caller is answered by the registry read the
-    // first call made, so the only other request is the ownerless-app claim.
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(
@@ -1097,6 +1095,11 @@ describe("isWorkspaceAppAccessAllowed", () => {
           JSON.stringify([{ id: "allowed-app" }, { id: "another-app" }]),
           { headers: { "content-type": "application/json" } },
         ),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify([]), {
+          headers: { "content-type": "application/json" },
+        }),
       )
       .mockResolvedValueOnce(
         new Response(JSON.stringify({ allowed: false }), {
@@ -1118,9 +1121,9 @@ describe("isWorkspaceAppAccessAllowed", () => {
       }),
     ).resolves.toBe(false);
 
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
-      "https://dispatch.example.test/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all",
+      "https://dispatch.example.test/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all&appId=allowed-app",
     );
     expect(fetchMock.mock.calls[0]?.[1]).toEqual(
       expect.objectContaining({
@@ -1132,9 +1135,12 @@ describe("isWorkspaceAppAccessAllowed", () => {
       }),
     );
     expect(String(fetchMock.mock.calls[1]?.[0])).toBe(
+      "https://dispatch.example.test/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all&appId=private-app",
+    );
+    expect(String(fetchMock.mock.calls[2]?.[0])).toBe(
       "https://dispatch.example.test/_agent-native/actions/claim-workspace-app-organization",
     );
-    expect(fetchMock.mock.calls[1]?.[1]).toEqual(
+    expect(fetchMock.mock.calls[2]?.[1]).toEqual(
       expect.objectContaining({
         method: "POST",
         body: JSON.stringify({ appId: "private-app" }),
@@ -1526,7 +1532,7 @@ describe("isWorkspaceAppAccessAllowed", () => {
     ).resolves.toBe(true);
 
     expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
-      "https://community.example.test/dispatch/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all",
+      "https://community.example.test/dispatch/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all&appId=account-expert",
     );
     expect(mocks.execute).not.toHaveBeenCalled();
   });
@@ -1558,7 +1564,7 @@ describe("isWorkspaceAppAccessAllowed", () => {
     ).resolves.toBe(true);
 
     expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
-      "https://community.example.test/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all",
+      "https://community.example.test/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all&appId=account-expert",
     );
     expect(mocks.execute).not.toHaveBeenCalled();
   });
@@ -1671,7 +1677,7 @@ describe("isWorkspaceAppAccessAllowed", () => {
     ).resolves.toBe(true);
 
     expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
-      "https://community.example.test/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all",
+      "https://community.example.test/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all&appId=account-expert",
     );
     expect(mocks.execute).not.toHaveBeenCalled();
   });
@@ -1716,11 +1722,11 @@ describe("isWorkspaceAppAccessAllowed", () => {
     ).resolves.toBe(true);
 
     expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
-      "http://127.0.0.1:8080/dispatch/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all",
+      "http://127.0.0.1:8080/dispatch/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all&appId=analytics",
     );
   });
 
-  it("shares pending registry lists across apps and rechecks after invalidation", async () => {
+  it("isolates app-scoped registry reads and rechecks after invalidation", async () => {
     vi.stubEnv("A2A_SECRET", "test-a2a-secret");
     vi.stubEnv(
       "AGENT_NATIVE_ORG_DIRECTORY_URL",
@@ -1749,17 +1755,16 @@ describe("isWorkspaceAppAccessAllowed", () => {
       email: "member@example.com",
       orgId: null,
     });
-    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
 
     const otherUser = isWorkspaceAppAccessAllowed("analytics", {
       email: "another@example.com",
       orgId: null,
     });
-    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
-    pendingResponses[0]?.(
-      responseFor([{ id: "analytics" }, { id: "content", orgEnabled: false }]),
-    );
-    pendingResponses[1]?.(responseFor([{ id: "analytics" }]));
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
+    pendingResponses[0]?.(responseFor([{ id: "analytics" }]));
+    pendingResponses[1]?.(responseFor([{ id: "content", orgEnabled: false }]));
+    pendingResponses[2]?.(responseFor([{ id: "analytics" }]));
 
     await expect(
       Promise.all([...concurrent, otherApp, otherUser]),
@@ -1775,7 +1780,7 @@ describe("isWorkspaceAppAccessAllowed", () => {
         orgId: null,
       }),
     ).resolves.toBe(true);
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
 
     invalidateMemberOrgCaches();
     await expect(
@@ -1784,7 +1789,7 @@ describe("isWorkspaceAppAccessAllowed", () => {
         orgId: null,
       }),
     ).resolves.toBe(false);
-    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
   });
 
   it("isolates pending registry lists by user, org, and signing credential", async () => {
@@ -2003,6 +2008,7 @@ describe("isWorkspaceAppAccessAllowed", () => {
       }),
     ).resolves.toBe(false);
     expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain("appId=analytics");
   });
 
   it("honors a local organization disable before hosted registry access", async () => {
