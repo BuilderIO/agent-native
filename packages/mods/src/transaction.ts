@@ -756,9 +756,27 @@ export function project(dir: string) {
                 index,
               );
             const conflicts = stages(scratch);
+            const actual = stages();
+            if (conflicts !== actual) {
+              // A user may have already staged some resolutions. Recreate
+              // only those paths from disk, leaving any other draft distinct.
+              const names = (entries: string) =>
+                new Set(
+                  entries
+                    .split("\0")
+                    .filter(Boolean)
+                    .map((entry) => entry.slice(entry.indexOf("\t") + 1)),
+                );
+              const pending = names(actual);
+              const resolved = [...names(conflicts)].filter(
+                (file) => !pending.has(file),
+              );
+              if (resolved.length)
+                git(dir, ["add", "--", ...resolved], undefined, scratch);
+            }
             check(
               conflicts &&
-                conflicts === stages() &&
+                stages(scratch) === actual &&
                 changes(scratch) === changes(),
               "Cannot replay the next mod. Review the candidate.",
               3,
