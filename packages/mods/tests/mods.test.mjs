@@ -796,6 +796,31 @@ test("the inventory finds old custom installs and targets one live stack across 
   assert.deepEqual(readdirSync(desktop), ["installed.json"]);
 });
 
+test("a scoped rollback cannot fall back to another checkout", (t) => {
+  const { home, call, mod } = setup(t);
+  const first = join(home, "first");
+  const second = join(home, "second");
+  const install = (dir) =>
+    call(["install", "example/fixture", "--dir", dir]).root;
+  const here = install(first);
+  const there = install(second);
+  const ref = mod("blue");
+  const applied = call(["add", ref, "--dir", first]);
+  const other = call(["add", ref, "--dir", second]);
+  const scope = ["--dir", second];
+  call(["rollback", ...scope], 2, here);
+  call(["remove", "blue", "--repo", ".", ...scope], 2, here);
+  assert.equal(call(["status"], 0, here).commit, applied.commit);
+  assert.equal(call(["status"], 0, there).commit, other.commit);
+  assert.deepEqual(
+    call(["status", ...scope], 0, here).apps.map((a) => a.root),
+    [there],
+  );
+  call(["rollback", "--repo", "fixture", ...scope], 0, here);
+  assert.deepEqual(call(["status"], 0, there).mods, []);
+  assert.equal(call(["status"], 0, here).commit, applied.commit);
+});
+
 test("add refuses ambiguous installs, mixed metadata and changed origins before opening a transaction", (t) => {
   const { home, call, mod, repo } = setup(t);
   const ref = mod("first");

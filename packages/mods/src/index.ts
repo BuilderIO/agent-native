@@ -233,7 +233,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   }
   const inspect = action === "list" || action === "status";
   if (inspect) count(0);
-  if (v.apps || (inspect && !repo && !inCheckout())) {
+  if (v.apps || (inspect && !repo && (dir || !inCheckout()))) {
     check(!repo, "Use --apps without --repo");
     return inventory(dir);
   }
@@ -287,6 +287,10 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
         add.app +
         " or pass --repo <path>.",
     );
+  check(
+    !dir || app,
+    "Use --dir with --repo <app> to select an install, or use --repo <path> alone.",
+  );
   const checkout = rootOf(app?.root ?? repo ?? ".");
   const { root } = checkout;
   if (add) {
