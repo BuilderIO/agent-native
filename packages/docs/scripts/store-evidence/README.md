@@ -50,14 +50,14 @@ The instructions below describe how to repeat our checks. They are not transcrip
 
 [Microsoft VS Code large files](vscode/README.md) · [FigCraft open and PDF export](figcraft/README.md)
 
-[PhotoCraft layered PSD](photocraft/README.md)
+[PhotoCraft layered PSD](photocraft/README.md) · [Photoshop with the same file](photocraft/photoshop/README.md)
 
 ## Paired tests and community reports
 
 - [Editor launches and large files](editors/README.md)
 - [FigCraft and OpenPencil SVG round trips](svg/README.md)
-- [Hacker News sample and exclusions](community/hn.md)
-- [Selected Reddit accounts](community/README.md)
+- [Hacker News sample and exclusions](community/december/hn/README.md)
+- [Selected Reddit accounts](community/december/reddit/README.md)
 - [Reviews with test files and version details](community/reviews.md)
 
 ### How to update the samples
@@ -71,3 +71,7 @@ For each comment ask whether the writer personally used the product. Record the 
 [Latest mentions for PhotoCraft, Photoshop, FigCraft and Figma](community/hn-sample.md)
 
 [Opening Figma files in FigCraft and OpenPencil](fig-import/README.md)
+
+[AI-generated ticket exported by FigCraft and OpenPencil](rail-ticket/README.md)
+
+[Community reports for twelve products](community/december/README.md)

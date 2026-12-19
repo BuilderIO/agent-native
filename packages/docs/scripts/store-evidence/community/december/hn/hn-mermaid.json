@@ -1,0 +1,296 @@
+[
+  {
+    "date": "2026-12-11T08:14:12Z",
+    "url": "https://news.ycombinator.com/item?id=50850062",
+    "sentiment": "positive",
+    "summary": "Found it easier to spot state machine edge cases in a diagram.",
+    "topic": "clarity"
+  },
+  {
+    "date": "2026-10-28T18:30:20Z",
+    "url": "https://news.ycombinator.com/item?id=50278665",
+    "sentiment": "positive",
+    "summary": "Used diagrams to think through requirements before writing code.",
+    "topic": "planning"
+  },
+  {
+    "date": "2026-10-18T15:25:53Z",
+    "url": "https://news.ycombinator.com/item?id=50141905",
+    "sentiment": "negative",
+    "summary": "Found running a browser too heavy for Markdown to SVG conversion.",
+    "topic": "rendering"
+  },
+  {
+    "date": "2026-10-18T09:46:39Z",
+    "url": "https://news.ycombinator.com/item?id=50139527",
+    "sentiment": "negative",
+    "summary": "Needed workarounds to integrate styling and dark mode.",
+    "topic": "styling"
+  },
+  {
+    "date": "2026-10-18T07:30:57Z",
+    "url": "https://news.ycombinator.com/item?id=50138796",
+    "sentiment": "negative",
+    "summary": "Had trouble with CSS variables for light and dark themes.",
+    "topic": "styling"
+  },
+  {
+    "date": "2026-10-17T20:21:27Z",
+    "url": "https://news.ycombinator.com/item?id=50134757",
+    "sentiment": "negative",
+    "summary": "Found complex diagrams frustrating to lay out.",
+    "topic": "layout"
+  },
+  {
+    "date": "2026-10-14T16:48:35Z",
+    "url": "https://news.ycombinator.com/item?id=50090728",
+    "sentiment": "positive",
+    "summary": "Used generated charts to understand execution flow.",
+    "topic": "clarity"
+  },
+  {
+    "date": "2026-09-28T09:07:28Z",
+    "url": "https://news.ycombinator.com/item?id=49875374",
+    "sentiment": "positive",
+    "summary": "Switched for easier setup and native rendering on GitHub.",
+    "topic": "integration"
+  },
+  {
+    "date": "2026-09-26T21:07:23Z",
+    "url": "https://news.ycombinator.com/item?id=49860550",
+    "sentiment": "mixed",
+    "summary": "Liked sequence and Gantt diagrams but struggled with flowchart positioning.",
+    "topic": "layout"
+  },
+  {
+    "date": "2026-09-26T20:35:54Z",
+    "url": "https://news.ycombinator.com/item?id=49860294",
+    "sentiment": "negative",
+    "summary": "Struggled to get diagrams ready for presentation.",
+    "topic": "layout"
+  },
+  {
+    "date": "2026-09-26T19:38:43Z",
+    "url": "https://news.ycombinator.com/item?id=49859823",
+    "sentiment": "mixed",
+    "summary": "Liked Mermaid but switched tools for more complex diagrams.",
+    "topic": "layout"
+  },
+  {
+    "date": "2026-09-26T19:28:51Z",
+    "url": "https://news.ycombinator.com/item?id=49859743",
+    "sentiment": "negative",
+    "summary": "Reported recurring issues without specifying which ones.",
+    "topic": "reliability"
+  },
+  {
+    "date": "2026-09-10T14:29:06Z",
+    "url": "https://news.ycombinator.com/item?id=49644332",
+    "sentiment": "negative",
+    "summary": "Needed extensive workarounds to produce the desired diagram.",
+    "topic": "control"
+  },
+  {
+    "date": "2026-09-07T00:51:40Z",
+    "url": "https://news.ycombinator.com/item?id=49592539",
+    "sentiment": "mixed",
+    "summary": "Preferred Mermaid for sequence diagrams and D2 for other diagrams.",
+    "topic": "clarity"
+  },
+  {
+    "date": "2026-08-30T07:13:04Z",
+    "url": "https://news.ycombinator.com/item?id=49496394",
+    "sentiment": "positive",
+    "summary": "Used separate Markdown files to understand code paths.",
+    "topic": "clarity"
+  },
+  {
+    "date": "2026-08-18T12:51:46Z",
+    "url": "https://news.ycombinator.com/item?id=49344906",
+    "sentiment": "negative",
+    "summary": "Had to rebuild a blog after each small change to see the result.",
+    "topic": "preview"
+  },
+  {
+    "date": "2026-08-12T08:34:03Z",
+    "url": "https://news.ycombinator.com/item?id=49269380",
+    "sentiment": "mixed",
+    "summary": "ELK improved personal diagrams but still fell short for presentations.",
+    "topic": "layout"
+  },
+  {
+    "date": "2026-08-12T04:53:10Z",
+    "url": "https://news.ycombinator.com/item?id=49267934",
+    "sentiment": "negative",
+    "summary": "Switched to D2 after struggling with Dagre layout.",
+    "topic": "layout"
+  },
+  {
+    "date": "2026-07-09T06:01:06Z",
+    "url": "https://news.ycombinator.com/item?id=48841558",
+    "sentiment": "mixed",
+    "summary": "Liked Mermaid but struggled to get good agent output.",
+    "topic": "generation"
+  },
+  {
+    "date": "2026-07-08T18:17:15Z",
+    "url": "https://news.ycombinator.com/item?id=48835378",
+    "sentiment": "positive",
+    "summary": "Used GPT to turn a project description into a diagram in Lucid.",
+    "topic": "generation"
+  },
+  {
+    "date": "2026-05-28T08:12:58Z",
+    "url": "https://news.ycombinator.com/item?id=48306119",
+    "sentiment": "positive",
+    "summary": "Got good results including diagrams in a Markdown publishing pipeline.",
+    "topic": "integration"
+  },
+  {
+    "date": "2026-05-07T22:12:49Z",
+    "url": "https://news.ycombinator.com/item?id=48055821",
+    "sentiment": "mixed",
+    "summary": "Liked the architecture diagram but disliked the renderer’s upsell.",
+    "topic": "rendering"
+  },
+  {
+    "date": "2026-04-21T22:10:17Z",
+    "url": "https://news.ycombinator.com/item?id=47855252",
+    "sentiment": "positive",
+    "summary": "Got consistent diagrams from Claude.",
+    "topic": "generation"
+  },
+  {
+    "date": "2026-04-20T07:06:15Z",
+    "url": "https://news.ycombinator.com/item?id=47831194",
+    "sentiment": "negative",
+    "summary": "Preferred SVG output over Mermaid’s default appearance.",
+    "topic": "styling"
+  },
+  {
+    "date": "2026-04-19T19:28:52Z",
+    "url": "https://news.ycombinator.com/item?id=47826920",
+    "sentiment": "positive",
+    "summary": "Used generated diagrams and PNG conversion in an engineering proposal.",
+    "topic": "generation"
+  },
+  {
+    "date": "2026-04-15T19:19:36Z",
+    "url": "https://news.ycombinator.com/item?id=47783909",
+    "sentiment": "mixed",
+    "summary": "Liked text editing but wanted better rendering.",
+    "topic": "rendering"
+  },
+  {
+    "date": "2026-03-30T18:32:46Z",
+    "url": "https://news.ycombinator.com/item?id=47577950",
+    "sentiment": "positive",
+    "summary": "Valued tracking changes to diagrams in Git.",
+    "topic": "versioning"
+  },
+  {
+    "date": "2026-03-30T15:48:28Z",
+    "url": "https://news.ycombinator.com/item?id=47575796",
+    "sentiment": "positive",
+    "summary": "Used Claude to visualize traces from large log files.",
+    "topic": "generation"
+  },
+  {
+    "date": "2026-03-30T14:59:39Z",
+    "url": "https://news.ycombinator.com/item?id=47575194",
+    "sentiment": "positive",
+    "summary": "Found small edits and bulk publishing easier.",
+    "topic": "editing"
+  },
+  {
+    "date": "2026-03-30T12:17:15Z",
+    "url": "https://news.ycombinator.com/item?id=47573308",
+    "sentiment": "positive",
+    "summary": "Preferred it for process flows and interaction models.",
+    "topic": "planning"
+  },
+  {
+    "date": "2026-01-29T13:36:05Z",
+    "url": "https://news.ycombinator.com/item?id=46810022",
+    "sentiment": "positive",
+    "summary": "Liked combining Mermaid and Markdown for documentation.",
+    "topic": "integration"
+  },
+  {
+    "date": "2025-11-24T03:55:38Z",
+    "url": "https://news.ycombinator.com/item?id=46030206",
+    "sentiment": "positive",
+    "summary": "Reported reliable results inside Obsidian.",
+    "topic": "integration"
+  },
+  {
+    "date": "2025-10-29T08:06:31Z",
+    "url": "https://news.ycombinator.com/item?id=45744006",
+    "sentiment": "positive",
+    "summary": "Valued editable SVG and HTML output for generated diagrams.",
+    "topic": "rendering"
+  },
+  {
+    "date": "2025-10-24T14:43:11Z",
+    "url": "https://news.ycombinator.com/item?id=45695157",
+    "sentiment": "negative",
+    "summary": "Hit limits documenting complex financial models with Markdown and diagrams.",
+    "topic": "complexity"
+  },
+  {
+    "date": "2025-09-26T14:32:26Z",
+    "url": "https://news.ycombinator.com/item?id=45386947",
+    "sentiment": "positive",
+    "summary": "Used live dependency diagrams to keep meetings focused.",
+    "topic": "planning"
+  },
+  {
+    "date": "2025-09-05T03:25:44Z",
+    "url": "https://news.ycombinator.com/item?id=45134727",
+    "sentiment": "mixed",
+    "summary": "Liked the language but found free editors limiting.",
+    "topic": "editing"
+  },
+  {
+    "date": "2025-07-26T16:53:17Z",
+    "url": "https://news.ycombinator.com/item?id=44695431",
+    "sentiment": "positive",
+    "summary": "Used Gemini to extend diagrams.",
+    "topic": "editing"
+  },
+  {
+    "date": "2025-07-24T21:44:16Z",
+    "url": "https://news.ycombinator.com/item?id=44676635",
+    "sentiment": "positive",
+    "summary": "Used diagrams to explain relationships in prompts.",
+    "topic": "clarity"
+  },
+  {
+    "date": "2025-07-16T23:12:23Z",
+    "url": "https://news.ycombinator.com/item?id=44587847",
+    "sentiment": "positive",
+    "summary": "Found snapshots useful for editing a book.",
+    "topic": "planning"
+  },
+  {
+    "date": "2025-07-01T14:08:51Z",
+    "url": "https://news.ycombinator.com/item?id=44434069",
+    "sentiment": "mixed",
+    "summary": "Disliked syntax and appearance but appreciated static site support.",
+    "topic": "styling"
+  },
+  {
+    "date": "2025-06-06T18:03:39Z",
+    "url": "https://news.ycombinator.com/item?id=44203442",
+    "sentiment": "negative",
+    "summary": "Had text clipped or obscured in Markdown diagrams.",
+    "topic": "layout"
+  },
+  {
+    "date": "2025-05-24T03:25:11Z",
+    "url": "https://news.ycombinator.com/item?id=44078521",
+    "sentiment": "negative",
+    "summary": "Found text diagramming tools insufficient for work.",
+    "topic": "editing"
+  }
+]

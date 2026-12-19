@@ -1,0 +1,482 @@
+[
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Remote work",
+    "summary": "Edited a personal wiki while a script committed changes.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/15lqvyz/anyone_else_hosting_codeserver/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "mixed",
+    "topic": "Extensions",
+    "summary": "Python completion worked but import and type errors were not highlighted.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/15lqvyz/anyone_else_hosting_codeserver/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Remote work",
+    "summary": "Used an iPad to work on a much more powerful host.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/15lqvyz/anyone_else_hosting_codeserver/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "negative",
+    "topic": "Extensions",
+    "summary": "Could not run the desired remote SSH and Docker extensions.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/15lqvyz/anyone_else_hosting_codeserver/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Remote work",
+    "summary": "Developed in a browser on ChromeOS hardware.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/19577lf/should_i_selfhost_codeserver/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Remote work",
+    "summary": "Used a browser to manage home lab projects.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/19577lf/should_i_selfhost_codeserver/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Remote work",
+    "summary": "Resumed the same work on different devices including an iPad.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/19577lf/should_i_selfhost_codeserver/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "mixed",
+    "topic": "Session continuity",
+    "summary": "Liked the editor but had trouble carrying browser state between machines.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/1kmn8yb/codeserver_but_persistent_between_browsers/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "negative",
+    "topic": "Extensions",
+    "summary": "Reported a blank page when opening SQLTools.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/1kmn8yb/codeserver_but_persistent_between_browsers/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Remote work",
+    "summary": "Used a Raspberry Pi to avoid upgrading laptop memory.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/1uf16rc/repurposed_pi5_as_a_codeserver_and_it_saved_me/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "lapce",
+    "sentiment": "negative",
+    "topic": "Usability",
+    "summary": "Found the editor uncomfortable to use and missing familiar features.",
+    "url": "https://www.reddit.com/r/rust/comments/1uin0gp/what_do_you_think_about_the_lapce_editor_how_does/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "lapce",
+    "sentiment": "mixed",
+    "topic": "Reliability",
+    "summary": "Liked the editor but found the Windows version unstable.",
+    "url": "https://www.reddit.com/r/rust/comments/1uin0gp/what_do_you_think_about_the_lapce_editor_how_does/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "lapce",
+    "sentiment": "negative",
+    "topic": "Reliability",
+    "summary": "Bugs prevented adoption as a daily editor.",
+    "url": "https://www.reddit.com/r/rust/comments/1uin0gp/what_do_you_think_about_the_lapce_editor_how_does/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "lapce",
+    "sentiment": "mixed",
+    "topic": "Extensions",
+    "summary": "Liked performance but wanted more language tooling.",
+    "url": "https://www.reddit.com/r/rust/comments/1bbyr9w/rust_bytes_meet_lapce_a_powerful_code_editor/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "lapce",
+    "sentiment": "mixed",
+    "topic": "Reliability",
+    "summary": "Liked the editor but encountered recurring crashes and interface issues.",
+    "url": "https://www.reddit.com/r/rust/comments/1bbyr9w/rust_bytes_meet_lapce_a_powerful_code_editor/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "positive",
+    "topic": "Usability",
+    "summary": "Enjoyed the editor after adjusting to the workflow.",
+    "url": "https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "positive",
+    "topic": "Project management",
+    "summary": "Liked being able to switch projects without an extension.",
+    "url": "https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "mixed",
+    "topic": "Extensions",
+    "summary": "Liked agent support but found gaps in the extension catalog.",
+    "url": "https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "mixed",
+    "topic": "Performance",
+    "summary": "Found quick startup but struggled opening large files.",
+    "url": "https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Worked with Python files of several thousand lines without trouble.",
+    "url": "https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "positive",
+    "topic": "Usability",
+    "summary": "Found the interface lighter.",
+    "url": "https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Accessibility",
+    "summary": "Reported problems with a keyboard navigation tool on Mac.",
+    "url": "https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "mixed",
+    "topic": "Agent tools",
+    "summary": "Liked the editor but found its AI features unreliable.",
+    "url": "https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Performance",
+    "summary": "Reported choppier scrolling than VS Code on Mac.",
+    "url": "https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Found the editor fast and light on resources after switching.",
+    "url": "https://www.reddit.com/r/TechImpact/comments/1yhe5mi/do_you_still_use_vs_code_or_have_you_moved_on_to/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Reported better responsiveness and lower memory use than VS Code.",
+    "url": "https://www.reddit.com/r/TechImpact/comments/1yhe5mi/do_you_still_use_vs_code_or_have_you_moved_on_to/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Usability",
+    "summary": "Missed HTML preview and found the terminal slow.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "positive",
+    "topic": "Usability",
+    "summary": "Liked the combination of a simple interface and optional advanced capabilities.",
+    "url": "https://www.reddit.com/r/TechImpact/comments/1yhe5mi/do_you_still_use_vs_code_or_have_you_moved_on_to/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Debugging",
+    "summary": "Preferred Visual Studio after trying the debugger several times.",
+    "url": "https://www.reddit.com/r/TechImpact/comments/1yhe5mi/do_you_still_use_vs_code_or_have_you_moved_on_to/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Performance",
+    "summary": "Moved to Kate because the editor felt slow.",
+    "url": "https://www.reddit.com/r/TechImpact/comments/1yhe5mi/do_you_still_use_vs_code_or_have_you_moved_on_to/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Performance",
+    "summary": "Reported higher memory use than Zed.",
+    "url": "https://www.reddit.com/r/TechImpact/comments/1yhe5mi/do_you_still_use_vs_code_or_have_you_moved_on_to/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "positive",
+    "topic": "Session continuity",
+    "summary": "Valued reopening unsaved notes after closing the editor.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "mixed",
+    "topic": "Performance",
+    "summary": "Liked the editor but removed features to reduce memory usage.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Had no trouble with speed or resource use.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "positive",
+    "topic": "Extensions",
+    "summary": "Preferred keeping the extension catalog over a faster alternative.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "mixed",
+    "topic": "Performance",
+    "summary": "Liked the capabilities but found the application heavy.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Performance",
+    "summary": "Left over resource use and startup delays for quick tasks.",
+    "url": "https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Found scrolling smoother than Zed on a Mac.",
+    "url": "https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "miro",
+    "sentiment": "negative",
+    "topic": "Hosting and cost",
+    "summary": "Wanted to switch away from cloud hosting and subscription terms.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/1jtjtj3/b2b_replacing_miro_with_excalidraw_feasible/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "miro",
+    "sentiment": "positive",
+    "topic": "Diagramming",
+    "summary": "Found the editor adequate for the diagrams they made.",
+    "url": "https://www.reddit.com/r/ExperiencedDevs/comments/1bei9xv/what_tool_do_you_use_to_make_diagramsschemas/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "miro",
+    "sentiment": "mixed",
+    "topic": "Performance",
+    "summary": "Valued collaboration but found the editor slow.",
+    "url": "https://www.reddit.com/r/ExperiencedDevs/comments/1bei9xv/what_tool_do_you_use_to_make_diagramsschemas/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "miro",
+    "sentiment": "positive",
+    "topic": "Collaboration",
+    "summary": "Tried moving to FigJam but found the tradeoffs too large.",
+    "url": "https://www.reddit.com/r/ProductManagement/comments/17egx8n/pms_which_whiteboarding_tools_are_you_using_and/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "miro",
+    "sentiment": "positive",
+    "topic": "Templates",
+    "summary": "Preferred the template variety for planning and workshops.",
+    "url": "https://www.reddit.com/r/ProductManagement/comments/17egx8n/pms_which_whiteboarding_tools_are_you_using_and/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "miro",
+    "sentiment": "positive",
+    "topic": "Presentations",
+    "summary": "Received positive feedback when presenting directly from a board.",
+    "url": "https://www.reddit.com/r/ProductManagement/comments/11ykq01/tool_talk_do_you_use_figmafigjam_or_miro/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "miro",
+    "sentiment": "mixed",
+    "topic": "Collaboration",
+    "summary": "Enjoyed the board but found FigJam more practical alongside Figma.",
+    "url": "https://www.reddit.com/r/ProductManagement/comments/11ykq01/tool_talk_do_you_use_figmafigjam_or_miro/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "miro",
+    "sentiment": "mixed",
+    "topic": "Templates",
+    "summary": "Liked the tools and shapes but ran into free plan board limits.",
+    "url": "https://www.reddit.com/r/ProductManagement/comments/11ykq01/tool_talk_do_you_use_figmafigjam_or_miro/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "miro",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Reported faster work than with Mural during a team exercise.",
+    "url": "https://www.reddit.com/r/ProductManagement/comments/11ykq01/tool_talk_do_you_use_figmafigjam_or_miro/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "excalidraw",
+    "sentiment": "mixed",
+    "topic": "Sketching",
+    "summary": "Found the Obsidian integration useful for sketches but disliked the interface and AI features.",
+    "url": "https://www.reddit.com/r/ObsidianMD/comments/1yn1q3p/alternative_to_excalidraw_for_use_in_obsidian_not/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "excalidraw",
+    "sentiment": "negative",
+    "topic": "File export",
+    "summary": "Reported saving and high-resolution export problems on large tutoring boards.",
+    "url": "https://www.reddit.com/r/TechNook/comments/1xhiimg/excalidraw_vs_eraser_vs_miro_what_do_you_use_to/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "excalidraw",
+    "sentiment": "positive",
+    "topic": "Sketching",
+    "summary": "Used sketches in slide decks and Confluence and shared a whiteboard on Zoom.",
+    "url": "https://www.reddit.com/r/ExperiencedDevs/comments/1bei9xv/what_tool_do_you_use_to_make_diagramsschemas/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "excalidraw",
+    "sentiment": "positive",
+    "topic": "Usability",
+    "summary": "Found the interface simple and easy to use.",
+    "url": "https://www.reddit.com/r/ProductManagement/comments/17egx8n/pms_which_whiteboarding_tools_are_you_using_and/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "mermaid",
+    "sentiment": "mixed",
+    "topic": "Styling",
+    "summary": "Found suitable diagram types but struggled with styling.",
+    "url": "https://www.reddit.com/r/ObsidianMD/comments/1yn1q3p/alternative_to_excalidraw_for_use_in_obsidian_not/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "mermaid",
+    "sentiment": "positive",
+    "topic": "Text editing",
+    "summary": "Preferred scripting diagrams over manual drawing for many tasks.",
+    "url": "https://www.reddit.com/r/ExperiencedDevs/comments/1bei9xv/what_tool_do_you_use_to_make_diagramsschemas/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "mermaid",
+    "sentiment": "positive",
+    "topic": "Version control",
+    "summary": "Stored database diagrams in Markdown alongside schema changes.",
+    "url": "https://www.reddit.com/r/ExperiencedDevs/comments/1bei9xv/what_tool_do_you_use_to_make_diagramsschemas/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "mermaid",
+    "sentiment": "positive",
+    "topic": "Version control",
+    "summary": "Used native support in an Azure DevOps wiki.",
+    "url": "https://www.reddit.com/r/ExperiencedDevs/comments/1bei9xv/what_tool_do_you_use_to_make_diagramsschemas/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "mermaid",
+    "sentiment": "mixed",
+    "topic": "Text editing",
+    "summary": "Liked fast diagram creation but moved detailed work to Miro.",
+    "url": "https://www.reddit.com/r/ExperiencedDevs/comments/1bei9xv/what_tool_do_you_use_to_make_diagramsschemas/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "mermaid",
+    "sentiment": "negative",
+    "topic": "Agent tools",
+    "summary": "Reported disappointing results creating diagrams with Claude Code.",
+    "url": "https://www.reddit.com/r/ClaudeCode/comments/1xawhaa/whats_the_best_way_to_create_diagrams_with_claude/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "mermaid",
+    "sentiment": "positive",
+    "topic": "Version control",
+    "summary": "Valued GitHub rendering and version history.",
+    "url": "https://www.reddit.com/r/bioinformatics/comments/1rcxyvg/what_tool_do_you_recommend_for_diagramming_a/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "mermaid",
+    "sentiment": "positive",
+    "topic": "Text editing",
+    "summary": "Found the syntax approachable and the output usable.",
+    "url": "https://www.reddit.com/r/foss/comments/1ygvokc/trying_to_draw_a_flowchart_or_diagram_without/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "codeedit",
+    "sentiment": "mixed",
+    "topic": "Find and replace",
+    "summary": "A developer got find and replace working after modifying the code, but struggled to target the active document.",
+    "url": "https://www.reddit.com/r/SwiftUI/comments/1qwe9uv/neon_vision_editor_a_lightweight_and_modern_text/",
+    "sampledAt": "2026-12-19"
+  }
+]

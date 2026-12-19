@@ -1,0 +1,310 @@
+[
+  {
+    "date": "2026-11-13T07:10:50Z",
+    "url": "https://news.ycombinator.com/item?id=50479501",
+    "sentiment": "negative",
+    "summary": "Struggled to manage multiple system design diagrams.",
+    "topic": "organization"
+  },
+  {
+    "date": "2026-10-17T17:59:00Z",
+    "url": "https://news.ycombinator.com/item?id=50133371",
+    "sentiment": "mixed",
+    "summary": "Found it suitable for systems but choosing shapes interrupted free-form thinking.",
+    "topic": "sketching"
+  },
+  {
+    "date": "2026-09-26T22:13:07Z",
+    "url": "https://news.ycombinator.com/item?id=49861034",
+    "sentiment": "negative",
+    "summary": "Found it difficult for models to calculate positions and handle large amounts of scene data.",
+    "topic": "ai"
+  },
+  {
+    "date": "2026-09-26T17:17:23Z",
+    "url": "https://news.ycombinator.com/item?id=49858591",
+    "sentiment": "negative",
+    "summary": "Preferred Mermaid after trying to create diagrams with an agent.",
+    "topic": "ai"
+  },
+  {
+    "date": "2026-09-14T12:52:17Z",
+    "url": "https://news.ycombinator.com/item?id=49696004",
+    "sentiment": "positive",
+    "summary": "Preferred the deliberately hand-drawn appearance.",
+    "topic": "style"
+  },
+  {
+    "date": "2026-07-19T01:32:12Z",
+    "url": "https://news.ycombinator.com/item?id=48964203",
+    "sentiment": "positive",
+    "summary": "Found freehand drawing worked well with a mouse.",
+    "topic": "sketching"
+  },
+  {
+    "date": "2026-06-18T05:22:06Z",
+    "url": "https://news.ycombinator.com/item?id=48581149",
+    "sentiment": "mixed",
+    "summary": "Enjoyed the thinking time involved in drawing diagrams despite how long it took.",
+    "topic": "sketching"
+  },
+  {
+    "date": "2026-03-30T22:12:23Z",
+    "url": "https://news.ycombinator.com/item?id=47580359",
+    "sentiment": "negative",
+    "summary": "Reported trouble with arrows while resizing elements.",
+    "topic": "connectors"
+  },
+  {
+    "date": "2026-03-30T17:12:50Z",
+    "url": "https://news.ycombinator.com/item?id=47577014",
+    "sentiment": "mixed",
+    "summary": "Liked the tool but found its appearance unsuitable for customer diagrams.",
+    "topic": "style"
+  },
+  {
+    "date": "2026-03-30T17:03:48Z",
+    "url": "https://news.ycombinator.com/item?id=47576890",
+    "sentiment": "negative",
+    "summary": "Saved drawings as separate files because managing multiple scenes was awkward.",
+    "topic": "organization"
+  },
+  {
+    "date": "2026-03-30T16:28:28Z",
+    "url": "https://news.ycombinator.com/item?id=47576371",
+    "sentiment": "negative",
+    "summary": "Had trouble managing a growing collection of drawings.",
+    "topic": "organization"
+  },
+  {
+    "date": "2026-03-30T09:13:09Z",
+    "url": "https://news.ycombinator.com/item?id=47572128",
+    "sentiment": "positive",
+    "summary": "Liked using it for daily diagramming.",
+    "topic": "diagrams"
+  },
+  {
+    "date": "2026-03-30T08:53:34Z",
+    "url": "https://news.ycombinator.com/item?id=47572016",
+    "sentiment": "positive",
+    "summary": "Added diagrams directly inside Obsidian notes.",
+    "topic": "obsidian"
+  },
+  {
+    "date": "2026-03-30T08:35:06Z",
+    "url": "https://news.ycombinator.com/item?id=47571904",
+    "sentiment": "positive",
+    "summary": "Reopened a tab to find a drawing preserved without signing in.",
+    "topic": "storage"
+  },
+  {
+    "date": "2026-03-30T08:10:30Z",
+    "url": "https://news.ycombinator.com/item?id=47571719",
+    "sentiment": "positive",
+    "summary": "Praised the selection tools after frequent use at work.",
+    "topic": "interface"
+  },
+  {
+    "date": "2026-03-30T07:58:43Z",
+    "url": "https://news.ycombinator.com/item?id=47571644",
+    "sentiment": "positive",
+    "summary": "Preferred the available styles to those in draw.io.",
+    "topic": "style"
+  },
+  {
+    "date": "2026-02-04T06:54:01Z",
+    "url": "https://news.ycombinator.com/item?id=46882402",
+    "sentiment": "positive",
+    "summary": "Enjoyed working with both Keynote and Excalidraw.",
+    "topic": "fit"
+  },
+  {
+    "date": "2025-10-17T03:58:49Z",
+    "url": "https://news.ycombinator.com/item?id=45613203",
+    "sentiment": "positive",
+    "summary": "Could focus on rough ideas without obsessing over alignment.",
+    "topic": "sketching"
+  },
+  {
+    "date": "2025-10-17T03:36:55Z",
+    "url": "https://news.ycombinator.com/item?id=45613106",
+    "sentiment": "positive",
+    "summary": "Liked it for making interface mockups.",
+    "topic": "mockups"
+  },
+  {
+    "date": "2025-08-06T15:05:27Z",
+    "url": "https://news.ycombinator.com/item?id=44813007",
+    "sentiment": "positive",
+    "summary": "Used an extension to keep editable diagrams inside PNGs for documentation.",
+    "topic": "storage"
+  },
+  {
+    "date": "2025-05-28T17:31:13Z",
+    "url": "https://news.ycombinator.com/item?id=44118480",
+    "sentiment": "positive",
+    "summary": "Found diagrams neater than on a physical whiteboard.",
+    "topic": "sketching"
+  },
+  {
+    "date": "2025-05-24T04:30:31Z",
+    "url": "https://news.ycombinator.com/item?id=44078786",
+    "sentiment": "negative",
+    "summary": "Encountered lag while drawing a large authentication flow.",
+    "topic": "performance"
+  },
+  {
+    "date": "2025-05-24T03:53:34Z",
+    "url": "https://news.ycombinator.com/item?id=44078635",
+    "sentiment": "positive",
+    "summary": "Enjoyed using a familiar tool during a system design interview.",
+    "topic": "interviews"
+  },
+  {
+    "date": "2025-04-02T18:04:20Z",
+    "url": "https://news.ycombinator.com/item?id=43559472",
+    "sentiment": "positive",
+    "summary": "Enjoyed making diagrams with it for years.",
+    "topic": "diagrams"
+  },
+  {
+    "date": "2025-03-15T13:48:23Z",
+    "url": "https://news.ycombinator.com/item?id=43372516",
+    "sentiment": "negative",
+    "summary": "Returned to paper after trying the editor and putting off learning it.",
+    "topic": "learning"
+  },
+  {
+    "date": "2025-03-15T09:25:05Z",
+    "url": "https://news.ycombinator.com/item?id=43371252",
+    "sentiment": "negative",
+    "summary": "Found it a poor fit for their work environment.",
+    "topic": "integrations"
+  },
+  {
+    "date": "2025-03-15T04:54:12Z",
+    "url": "https://news.ycombinator.com/item?id=43370087",
+    "sentiment": "positive",
+    "summary": "Preferred freehand sketches for planning and explaining systems.",
+    "topic": "sketching"
+  },
+  {
+    "date": "2025-02-19T20:43:01Z",
+    "url": "https://news.ycombinator.com/item?id=43107399",
+    "sentiment": "positive",
+    "summary": "Enjoyed using the tool.",
+    "topic": "fit"
+  },
+  {
+    "date": "2025-02-17T21:41:09Z",
+    "url": "https://news.ycombinator.com/item?id=43083567",
+    "sentiment": "positive",
+    "summary": "Liked using it regularly.",
+    "topic": "fit"
+  },
+  {
+    "date": "2024-12-24T18:57:17Z",
+    "url": "https://news.ycombinator.com/item?id=42504039",
+    "sentiment": "positive",
+    "summary": "Made quick diagrams without design training.",
+    "topic": "diagrams"
+  },
+  {
+    "date": "2024-11-14T13:50:34Z",
+    "url": "https://news.ycombinator.com/item?id=42136112",
+    "sentiment": "positive",
+    "summary": "Liked how arrows snapped into place.",
+    "topic": "connectors"
+  },
+  {
+    "date": "2024-11-04T22:17:01Z",
+    "url": "https://news.ycombinator.com/item?id=42046575",
+    "sentiment": "mixed",
+    "summary": "Found it useful for quick sketches but less polished than Lucid.",
+    "topic": "interface"
+  },
+  {
+    "date": "2024-09-12T15:43:23Z",
+    "url": "https://news.ycombinator.com/item?id=41522162",
+    "sentiment": "negative",
+    "summary": "Found wireframing fiddly even with libraries.",
+    "topic": "mockups"
+  },
+  {
+    "date": "2024-07-01T17:52:29Z",
+    "url": "https://news.ycombinator.com/item?id=40848312",
+    "sentiment": "positive",
+    "summary": "Preferred the small toolset and default colors for sketches.",
+    "topic": "sketching"
+  },
+  {
+    "date": "2024-06-26T21:19:52Z",
+    "url": "https://news.ycombinator.com/item?id=40804699",
+    "sentiment": "negative",
+    "summary": "Found it too basic for detailed technical diagrams.",
+    "topic": "diagrams"
+  },
+  {
+    "date": "2024-06-26T20:11:48Z",
+    "url": "https://news.ycombinator.com/item?id=40804115",
+    "sentiment": "negative",
+    "summary": "Became less enthusiastic after frequent use at work.",
+    "topic": "fit"
+  },
+  {
+    "date": "2024-06-21T02:57:51Z",
+    "url": "https://news.ycombinator.com/item?id=40745695",
+    "sentiment": "positive",
+    "summary": "Liked the freedom of movement on a MacBook.",
+    "topic": "navigation"
+  },
+  {
+    "date": "2024-06-13T05:52:34Z",
+    "url": "https://news.ycombinator.com/item?id=40666348",
+    "sentiment": "positive",
+    "summary": "Liked combining drawings and notes inside Obsidian.",
+    "topic": "obsidian"
+  },
+  {
+    "date": "2024-05-02T01:11:17Z",
+    "url": "https://news.ycombinator.com/item?id=40231669",
+    "sentiment": "positive",
+    "summary": "Enjoyed the freedom to sketch without constraints.",
+    "topic": "sketching"
+  },
+  {
+    "date": "2024-04-05T06:12:51Z",
+    "url": "https://news.ycombinator.com/item?id=39939173",
+    "sentiment": "positive",
+    "summary": "Liked being able to discard or save quick wireframes.",
+    "topic": "mockups"
+  },
+  {
+    "date": "2024-03-11T21:01:44Z",
+    "url": "https://news.ycombinator.com/item?id=39673197",
+    "sentiment": "positive",
+    "summary": "Preferred the plugin to using Obsidian Canvas.",
+    "topic": "obsidian"
+  },
+  {
+    "date": "2024-01-18T02:00:52Z",
+    "url": "https://news.ycombinator.com/item?id=39036565",
+    "sentiment": "negative",
+    "summary": "Disliked the keyboard commands.",
+    "topic": "shortcuts"
+  },
+  {
+    "date": "2023-12-21T11:11:13Z",
+    "url": "https://news.ycombinator.com/item?id=38719087",
+    "sentiment": "positive",
+    "summary": "Used it for many tasks and strongly recommended it.",
+    "topic": "fit"
+  },
+  {
+    "date": "2023-12-03T01:51:07Z",
+    "url": "https://news.ycombinator.com/item?id=38504060",
+    "sentiment": "mixed",
+    "summary": "Liked it for live discussions but chose another tool for more detailed diagrams.",
+    "topic": "collaboration"
+  }
+]
