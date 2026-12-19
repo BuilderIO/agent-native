@@ -573,6 +573,30 @@ it.each([
   );
 });
 
+it("keeps Get on phones and links to Remap fonts only in Mods", () => {
+  const ua = vi.spyOn(navigator, "userAgent", "get").mockReturnValue("iPhone");
+  onTestFinished(() => ua.mockRestore());
+  const app = storeApps.find((entry) => entry.id === "openpencil");
+  if (!app) throw new Error("Missing OpenPencil");
+  const { container } = render(
+    <MemoryRouter>
+      <AppDetail app={app} />
+    </MemoryRouter>,
+  );
+  expect(
+    screen
+      .getByRole("link", { name: "store.modDetail.get" })
+      .getAttribute("href"),
+  ).toBe("/fr-fr/download/#store=app/openpencil");
+  expect(container.querySelector('a[href^="agentnative-app:"]')).toBeNull();
+  expect(
+    screen.queryByRole("button", { name: "downloadPage.copyDesktop" }),
+  ).toBeNull();
+  const links = container.querySelectorAll('a[href*="openpencil-remap-fonts"]');
+  expect(links).toHaveLength(1);
+  expect(links[0]?.closest("#mods")).toBeTruthy();
+});
+
 it("keeps all three OpenPencil screenshots in one horizontal Store rail", () => {
   const app = storeApps.find((entry) => entry.id === "openpencil");
   if (!app) throw new Error("Missing OpenPencil");

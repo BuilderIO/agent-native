@@ -57,7 +57,6 @@ export function StoreActions(target: StoreTarget) {
   const download = useDesktopDownloadPath(destination);
   if (!destination) return null;
   const { app, mod, directMod, search } = destination;
-  if (mobile) return <CopyDesktopLink key={download} href={download} />;
   const primary = (
     <Button
       variant="cta"
@@ -69,6 +68,7 @@ export function StoreActions(target: StoreTarget) {
         : t("store.modDetail.get")}
     </Button>
   );
+  if (mobile) return primary;
   return (
     <div className="flex max-w-full flex-wrap items-center justify-end gap-x-5 gap-y-3">
       <a

@@ -23,11 +23,9 @@ import {
   appsInGroup,
 } from "./store-content";
 import { listingCopy, listingText, useListingCopy } from "./store-listing-copy";
-import { isModIndexable, modDetail } from "./store-mod-details";
 import { DiscoverMods, ModRows, ModsBrowser, StoreMods } from "./store-mods";
-import { mods, modAppIds, modsForApp, type Mod } from "./store-mods-data";
+import { mods, modAppIds, modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
-import { storeModPath } from "./store-pages";
 import { tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { Rail } from "./store-rail";
@@ -462,14 +460,6 @@ export function StoreApps() {
   );
 }
 
-const featuredWorkflows = new Set<Mod["id"]>([
-  "photocraft-separate-texture",
-  "figcraft-stress-test-text",
-  "openpencil-remap-fonts",
-  "excalidraw-paste-table",
-  "pdfcraft-find-blanks",
-]);
-
 function customizationIntro(id: string, t: ReturnType<typeof useT>) {
   switch (id) {
     case "excalidraw":
@@ -525,10 +515,6 @@ export function AppDetail({ app }: { app: App }) {
   const template = app.url.startsWith("/") ? storePath(app.url) : undefined;
   const legacyUrl = !canOpenInDesktop && !template && app.url;
   const appMods = modsForApp(app.id);
-  const workflow = appMods.find(
-    (mod) => featuredWorkflows.has(mod.id) && isModIndexable(mod),
-  );
-  const detail = workflow && modDetail(workflow);
   const guides = alternativesForApp(app.id);
   const comparisonGuide = guides.find(
     (guide) => guide.name === listing?.alternative,
@@ -539,8 +525,7 @@ export function AppDetail({ app }: { app: App }) {
       peer.id !== app.id &&
       listingCopy(peer.id)?.alternative === comparisonGuide.name,
   );
-  const primary =
-    peers?.length || (detail && "id" in detail) ? comparisonGuide : undefined;
+  const primary = peers?.length ? comparisonGuide : undefined;
   const customIntro = customizationIntro(app.id, t);
   const intro = customIntro ?? (comparison ? summary : listing?.overview);
   const guideLink = (guide: (typeof guides)[number]) => (
@@ -604,17 +589,6 @@ export function AppDetail({ app }: { app: App }) {
               {template && (
                 <Link className="hover:underline" to={template}>
                   {t("store.view")}
-                </Link>
-              )}
-              {primary && !peers?.length && guideLink(primary)}
-              {workflow && detail && "id" in detail && (
-                <Link
-                  className="underline underline-offset-4"
-                  to={storePath(storeModPath(workflow))}
-                >
-                  {t(`store.modGuides.${detail.id}.task`, {
-                    defaultValue: detail.task,
-                  })}
                 </Link>
               )}
               {app.source && (
