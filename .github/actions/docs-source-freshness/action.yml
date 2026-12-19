@@ -50,18 +50,36 @@ runs:
             // A run that started from the newest source publishes unless the
             // live deploy is already newer. Asking again for the newest on
             // main after a build lets a busy main refuse every build.
+            // Netlify rate limits this lookup under load. Honor Retry-After for
+            // 429s (bounded), and keep 5xx and transport errors to 3 attempts.
+            const maxRateLimitAttempts = 6;
+            const maxOtherAttempts = 3;
+            const maxDelayMs = 120_000;
+            const retryDelayMs = (res, attempt) => {
+              const header = res.headers.get("retry-after");
+              const seconds = header === null || !header.trim() ? Number.NaN : Number(header);
+              if (Number.isFinite(seconds) && seconds >= 0) return Math.min(seconds * 1_000, maxDelayMs);
+              const retryAt = Number.isNaN(seconds) ? Date.parse(header ?? "") : Number.NaN;
+              if (Number.isFinite(retryAt)) return Math.min(Math.max(0, retryAt - Date.now()), maxDelayMs);
+              return Math.min(2_000 * 2 ** (attempt - 1), maxDelayMs);
+            };
             let response;
-            for (let attempt = 1; attempt <= 3; attempt += 1) {
-              if (attempt > 1) await new Promise((resolve) => setTimeout(resolve, 2_000 * (attempt - 1)));
+            for (let attempt = 1; ; attempt += 1) {
               try {
                 response = await fetch(`https://api.netlify.com/api/v1/sites/${encodeURIComponent(liveSiteId)}`, {
                   headers: { Authorization: `Bearer ${process.env.NETLIFY_AUTH_TOKEN}` },
                 });
               } catch (error) {
-                if (attempt === 3) throw error;
+                if (attempt >= maxOtherAttempts) throw error;
+                await new Promise((resolve) => setTimeout(resolve, Math.min(2_000 * 2 ** (attempt - 1), maxDelayMs)));
                 continue;
               }
-              if (response.ok || (response.status < 500 && response.status !== 429)) break;
+              const retryable =
+                response.status === 429
+                  ? attempt < maxRateLimitAttempts
+                  : response.status >= 500 && attempt < maxOtherAttempts;
+              if (!retryable) break;
+              await new Promise((resolve) => setTimeout(resolve, retryDelayMs(response, attempt)));
             }
             if (!response.ok) {
               core.setFailed(`Netlify site ${liveSiteId} lookup failed with HTTP ${response.status}.`);

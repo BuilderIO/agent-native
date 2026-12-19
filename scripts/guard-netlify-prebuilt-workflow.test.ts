@@ -3489,7 +3489,9 @@ describe("production Netlify site concurrency guard", () => {
       eventName = "push",
       failOnStale = true,
     }: {
-      responses: Array<Error | { status: number; body?: unknown }>;
+      responses: Array<
+        Error | { status: number; body?: unknown; retryAfter?: string }
+      >;
       compareStatus?: string;
       compareError?: Error & { status?: number };
       sourceExists?: boolean;
@@ -3502,6 +3504,7 @@ describe("production Netlify site concurrency guard", () => {
       const infos: string[] = [];
       const warnings: string[] = [];
       const fetched: Array<{ url: string; authorization: string }> = [];
+      const delays: number[] = [];
       const compared: unknown[] = [];
       const readCommits: unknown[] = [];
       const fetch = async (
@@ -3514,6 +3517,10 @@ describe("production Netlify site concurrency guard", () => {
         return {
           ok: next.status >= 200 && next.status < 300,
           status: next.status,
+          headers: {
+            get: (name: string) =>
+              name === "retry-after" ? (next.retryAfter ?? null) : null,
+          },
           json: async () => next.body,
         };
       };
@@ -3572,7 +3579,10 @@ describe("production Netlify site concurrency guard", () => {
           },
         },
         fetch,
-        (resolve: () => void) => resolve(),
+        (resolve: () => void, ms: number) => {
+          delays.push(ms);
+          resolve();
+        },
       );
       return {
         outputs,
@@ -3581,6 +3591,7 @@ describe("production Netlify site concurrency guard", () => {
         infos,
         warnings,
         fetched,
+        delays,
         compared,
         readCommits,
       };
@@ -3712,6 +3723,47 @@ describe("production Netlify site concurrency guard", () => {
       "Netlify site site-fw lookup failed with HTTP 503.",
     ]);
     assert.equal(failedLookup.fetched.length, 3);
+    // A 429 is retried on Retry-After (seconds or HTTP date, capped) and
+    // recovers once Netlify stops limiting the lookup.
+    const rateLimitedThenRecovered = await runLiveCheck({
+      responses: [
+        { status: 429, retryAfter: "7" },
+        { status: 429, retryAfter: "100000" },
+        { status: 429 },
+        { status: 429 },
+        { status: 429 },
+        liveDeploy(liveTitle),
+      ],
+    });
+    assert.equal(rateLimitedThenRecovered.outputs.current, "true");
+    assert.deepEqual(rateLimitedThenRecovered.failures, []);
+    assert.equal(rateLimitedThenRecovered.fetched.length, 6);
+    assert.deepEqual(
+      rateLimitedThenRecovered.delays,
+      [7_000, 120_000, 8_000, 16_000, 32_000],
+    );
+    const dateDelay = (
+      await runLiveCheck({
+        responses: [
+          {
+            status: 429,
+            retryAfter: new Date(Date.now() + 30_000).toUTCString(),
+          },
+          liveDeploy(liveTitle),
+        ],
+      })
+    ).delays[0]!;
+    assert.ok(dateDelay > 20_000 && dateDelay <= 30_000);
+    // Exhausting the 429 budget fails closed instead of reporting current.
+    const rateLimitedForever = await runLiveCheck({
+      responses: [{ status: 429, retryAfter: "1" }],
+    });
+    assert.equal(rateLimitedForever.outputs.current, "false");
+    assert.deepEqual(rateLimitedForever.failures, [
+      "Netlify site site-fw lookup failed with HTTP 429.",
+    ]);
+    assert.equal(rateLimitedForever.fetched.length, 6);
+    assert.deepEqual(rateLimitedForever.compared, []);
     const deniedLookup = await runLiveCheck({ responses: [{ status: 401 }] });
     assert.deepEqual(deniedLookup.failures, [
       "Netlify site site-fw lookup failed with HTTP 401.",
@@ -3753,6 +3805,105 @@ describe("production Netlify site concurrency guard", () => {
     assert.match(String(wait?.if), /steps\.deploy\.outputs\.deploy_id != ''/);
     assert.match(String(purge?.if), /steps\.deploy\.outputs\.deploy_id != ''/);
     assert.match(String(lock?.if), /steps\.deploy\.outputs\.deploy_id != ''/);
+  });
+
+  it("retries the docs pause lookup on 429 and fails closed when it never recovers", async () => {
+    const workflow = readWorkflow(
+      ".github/workflows/deploy-docs-production.yml",
+    );
+    const pauseStep = (
+      (workflow.jobs as Record<string, Workflow>)["pause-netlify-builds"]!
+        .steps as Array<Workflow>
+    ).find((step) => step.id === "pause");
+    assert(pauseStep);
+    const pauseScript = /node <<'NODE'\n([\s\S]*?)\n\s*NODE\s*$/.exec(
+      String(pauseStep.run),
+    )?.[1];
+    assert(pauseScript);
+
+    const runPause = async (
+      responses: Array<{ status: number; retryAfter?: string; body?: unknown }>,
+    ) => {
+      const delays: number[] = [];
+      const outputs: string[] = [];
+      let fetchCount = 0;
+      const fakeProcess = {
+        env: { NETLIFY_AUTH_TOKEN: "netlify-token", GITHUB_OUTPUT: "out" },
+        exitCode: undefined as number | undefined,
+      };
+      const errors: string[] = [];
+      new Function(
+        "require",
+        "process",
+        "fetch",
+        "setTimeout",
+        "console",
+        "AbortSignal",
+        pauseScript,
+      )(
+        () => ({
+          readFileSync: () => JSON.stringify({ fw: { siteId: "site-fw" } }),
+          appendFileSync: (_path: string, text: string) => outputs.push(text),
+        }),
+        fakeProcess,
+        async () => {
+          const next = responses[Math.min(fetchCount++, responses.length - 1)]!;
+          const text = JSON.stringify(next.body ?? {});
+          return {
+            ok: next.status >= 200 && next.status < 300,
+            status: next.status,
+            headers: {
+              get: (name: string) =>
+                name === "retry-after" ? (next.retryAfter ?? null) : null,
+            },
+            text: async () => text,
+          };
+        },
+        (resolve: () => void, ms: number) => {
+          delays.push(ms);
+          resolve();
+        },
+        { warn: () => {}, log: () => {}, error: (m: string) => errors.push(m) },
+        { timeout: () => undefined },
+      );
+      // The script starts its work without returning the promise.
+      for (
+        let tick = 0;
+        tick < 1_000 &&
+        fakeProcess.exitCode === undefined &&
+        !outputs.some((text) => text.includes("cutover_acquired"));
+        tick += 1
+      ) {
+        await new Promise((resolve) => setImmediate(resolve));
+      }
+      return {
+        delays,
+        outputs,
+        errors,
+        fetchCount,
+        exitCode: fakeProcess.exitCode,
+      };
+    };
+
+    const recovered = await runPause([
+      { status: 429, retryAfter: "3" },
+      { status: 429 },
+      { status: 429, retryAfter: "100000" },
+      { status: 429 },
+      { status: 429 },
+      { status: 200, body: { build_settings: {} } },
+    ]);
+    assert.equal(recovered.exitCode, undefined);
+    assert.equal(recovered.fetchCount, 6);
+    assert.deepEqual(recovered.delays, [3_000, 2_000, 120_000, 4_000, 5_000]);
+    assert.match(recovered.outputs.join(""), /was_stopped=false/);
+    assert.match(recovered.outputs.join(""), /cutover_acquired=false/);
+
+    const exhausted = await runPause([{ status: 429, retryAfter: "1" }]);
+    assert.equal(exhausted.exitCode, 1);
+    assert.equal(exhausted.fetchCount, 6);
+    assert.match(exhausted.errors.join("\n"), /failed with HTTP 429/);
+    assert.deepEqual(exhausted.outputs, []);
   });
 
   it("smoke-tests app health while keeping static docs on a shell-only probe", () => {
