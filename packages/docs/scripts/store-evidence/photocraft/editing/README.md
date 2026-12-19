@@ -12,3 +12,26 @@ We opened the [Riviera poster](../../../../public/store-preview/samples/riviera.
 | Convert that text layer to a Smart Object and apply Gaussian Blur. | Double-clicking the filter after reopening brought back the saved radius of 1 px. Other filters may behave differently. | [Smart Object](out-smart.json) |
 
 Run `node inspect.mjs your-copy.psd` to inspect the saved layer records. The [reader](inspect.mjs) covers these eight-bit PSD examples. It does not render pixels or test whether the controls work. We checked the controls separately in the editor.
+
+## Photoshop handoff
+
+December 19, 2026 · Photoshop 2027 (28.1.0) on an M4 Mac
+
+Photoshop opened the original poster and all four PhotoCraft exports. **The new headline stayed editable.** Photoshop asked for a replacement for Inter Regular on this Mac. We accepted the substitution on a disposable copy, changed the wording and read it back. That confirms the type layer survived. The replacement font could still change the layout.
+
+- **Masks.** The Layers panel showed linked white masks on Spring / Title and Exposure 1. The test used blank masks. It tells us nothing about painted edges or feathering.
+- **Curves.** Photoshop identified the default adjustment as a Curves layer. We did not test a custom curve.
+- **Smart Object.** Photoshop recognized the object. We could not confirm that the blur was still adjustable in Photoshop. Our script failed to read the filter properties.
+
+[Selected Photoshop readbacks](photoshop.tsv) · [Layers panel showing both masks](masks.png)
+
+To repeat the check, make the four copies above, open each in Photoshop and inspect the Layers panel. In the text copy, replace HELLO with a longer word. Check the font and line breaks before sending a client the file. For the filter, expand the Smart Object and try opening Gaussian Blur again.
+
+We matched the SHA-256 of each input to the layer records above and closed the copies without saving. The Photoshop script read each layer’s name and kind. Here is the text check with logging omitted. Run it only on the disposable text copy.
+
+```js
+var layer = app.activeDocument.layers.getByName("HELLO");
+var before = layer.textItem.contents;
+layer.textItem.contents = "HELLO-EDITED-EMBER25";
+var after = layer.textItem.contents;
+```
