@@ -33,6 +33,9 @@ import { StoreActions } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
 import { themedTiles, tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
+import { groupReport } from "./store-group-report-data";
+import { DiagramTiming } from "./store-diagram-timing";
+import { GroupReport } from "./store-group-report";
 import { FeatureReport } from "./store-photo-report";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, FeatureCard, Shelf, StoreScreenshot } from "./store-tiles";
@@ -527,6 +530,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       ))}
     </div>
   );
+  const group = page.locale === "en-US" && groupReport(guide.slug);
   const neighbors = reading[guide.slug];
   const related = alternatives
     .filter(
@@ -568,22 +572,17 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {page.choice && page.locale === "en-US" && (
         <FeatureReport slug={guide.slug} />
       )}
-      {decision && (
-        <div className="max-w-prose">
-          <h2 className="m-0 text-3xl font-medium tracking-tight">
-            {report
-              ? "Working with layers in PhotoCraft"
-              : "Customizing " + primary.name}
-          </h2>
-          <p className={body + " mt-3"}>
-            {guide.slug === "figma"
-              ? "FigCraft lets you change the editor as well as the design. Mods can change how you present work to a client or where your tools sit while you design."
-              : "Editing a layered file and reviewing a finished retouch call for different tools. PhotoCraft opens the layers directly. An optional mod adds a slider for reviewing your changes."}
-          </p>
-        </div>
-      )}
       {guide.slug === "tldraw" ? (
         <DiagramTrial reverse={page.reverse} />
+      ) : guide.slug === "figma" && page.locale === "en-US" ? (
+        <details className="border-t border-[var(--b-border-subtle)] pt-5">
+          <summary className="cursor-pointer text-base">
+            See the sample design and compare PDF exports
+          </summary>
+          <div className="mt-5">
+            <StoreTrial slug="figma" />
+          </div>
+        </details>
       ) : report ? (
         <div id="riviera" className="scroll-mt-24">
           <StoreTrial slug={guide.slug} />
@@ -634,6 +633,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </div>
         </section>
       )}
+      {group && <GroupReport report={group} guide={guide} />}
       {page.reading?.comparison && (
         <Differences
           guide={guide}
@@ -641,38 +641,41 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           {...page.reading.comparison}
         />
       )}
-      {!page.choice && !page.reading?.comparison && apps.length > 1 && (
-        <section>
-          <h2 className="mb-5 text-2xl font-medium tracking-tight">
-            {page.locale === "en-US" ? "Top alternatives" : page.hub}
-          </h2>
-          <div
-            className={
-              apps.length === 3
-                ? "grid gap-x-8 md:grid-cols-3"
-                : "grid gap-x-8 sm:grid-cols-2"
-            }
-          >
-            {apps.map((app, i) => (
-              <a
-                key={app.id}
-                href={"#option-" + app.id}
-                className="group flex gap-4 border-t border-[var(--b-border-subtle)] py-5 no-underline hover:no-underline"
-              >
-                <AppIcon app={app} size={36} />
-                <span className="min-w-0">
-                  <span className="block font-medium text-[var(--b-text-primary)] group-hover:underline underline-offset-4">
-                    {app.name} ↓
+      {!group &&
+        !page.choice &&
+        !page.reading?.comparison &&
+        apps.length > 1 && (
+          <section>
+            <h2 className="mb-5 text-2xl font-medium tracking-tight">
+              {page.locale === "en-US" ? "Top alternatives" : page.hub}
+            </h2>
+            <div
+              className={
+                apps.length === 3
+                  ? "grid gap-x-8 md:grid-cols-3"
+                  : "grid gap-x-8 sm:grid-cols-2"
+              }
+            >
+              {apps.map((app, i) => (
+                <a
+                  key={app.id}
+                  href={"#option-" + app.id}
+                  className="group flex gap-4 border-t border-[var(--b-border-subtle)] py-5 no-underline hover:no-underline"
+                >
+                  <AppIcon app={app} size={36} />
+                  <span className="min-w-0">
+                    <span className="block font-medium text-[var(--b-text-primary)] group-hover:underline underline-offset-4">
+                      {app.name} ↓
+                    </span>
+                    <span className="mt-1 block leading-relaxed text-[var(--b-text-secondary)]">
+                      {page.items[i]?.description}
+                    </span>
                   </span>
-                  <span className="mt-1 block leading-relaxed text-[var(--b-text-secondary)]">
-                    {page.items[i]?.description}
-                  </span>
-                </span>
-              </a>
-            ))}
-          </div>
-        </section>
-      )}
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
       {!compared &&
         apps.map((app, i) => {
           const item = page.items.at(i);
@@ -753,9 +756,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           );
         })}
       {notes}
-      {page.locale === "en-US" && !page.choice && (
-        <FeatureReport slug={guide.slug} />
-      )}
+      {group && guide.slug === "miro" && <DiagramTiming />}
       {apps.map((app) => {
         if (compared && app !== primary) return null;
         const tasks = page.tasks.filter(

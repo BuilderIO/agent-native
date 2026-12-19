@@ -55,13 +55,14 @@ const trials = [
     image: "/store-preview/samples/fieldwork.webp",
     width: 1800,
     height: 1072,
-    heading: "Put the cover first without moving frames", // i18n-ignore: English editorial exercise
+    heading: "What changes when you export a PDF?", // i18n-ignore: English editorial exercise
     instructions:
-      "Figma can export multiple frames as a single PDF. In this FigCraft brand guide, the brand story comes before the cover, and the sketches are still in progress.",
+      "Both editors can turn frames into a multipage PDF. Keep the design file if someone needs to edit the frames. A PDF is for sharing the finished pages.",
     check:
-      "FigCraft’s PDF page order mod lets you put the cover first and leave the sketches out of the client PDF. Every frame stays in place on the canvas.",
+      "We used FigCraft’s PDF page order mod to move the cover and omit a draft. All five pages matched the originals visually, right down to the printed page numbers. Those still need updating by hand.",
     alt: "FigCraft’s PDF page order dialog with Cover above Brand story and Exploration unchecked",
-    caption: // i18n-ignore: English editorial exercise
+    // i18n-ignore: English editorial exercise
+    caption:
       "PDF page order works with visible top-level frames on one page. The two PDFs below show the original and the client version.",
     samples: [
       ["Original PDF", "fieldwork-original.pdf"],
@@ -80,7 +81,8 @@ const trials = [
       "Download both JPEGs and import them into LightCraft. Select the pair, open Compare and zoom in on the tread. Both views move together. Which angle makes the ridges easier to see?",
     check:
       "Flagging your favorite leaves both photos selected. To export just your pick, click its thumbnail first.",
-    caption: // i18n-ignore: English editorial exercise
+    // i18n-ignore: English editorial exercise
+    caption:
       "Buzz Aldrin photographed the same bootprint from two angles during Apollo 11. Photos courtesy of NASA.",
     samples: [
       ["Upright shot (JPEG)", "AS11-40-5877.jpg"],

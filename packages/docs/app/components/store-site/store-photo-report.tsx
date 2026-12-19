@@ -25,7 +25,6 @@ import {
 
 const marks = {
   verified: [IconCheck, "bg-emerald-400/15 text-emerald-400"],
-  supported: [IconCheck, "bg-emerald-400/15 text-emerald-400"],
   documented: [IconBook2, "bg-white/5 text-[var(--b-text-secondary)]"],
   mod: [IconPlus, "bg-lime-300/15 text-lime-300"],
   partial: [IconCircleHalf2, "bg-amber-400/15 text-amber-300"],
@@ -50,9 +49,11 @@ const sourceLink =
   "inline-flex items-center gap-1 text-sm text-[var(--b-text-primary)] underline underline-offset-4";
 export function FeatureReport({ slug }: { slug: string }) {
   const report = featureReport(slug);
-  const [expanded, setExpanded] = useState<string>();
+  const [expanded, setExpanded] = useState<string[]>([]);
+
   if (!report) return null;
   const { app, original, rows, basis } = report;
+  const all = expanded.length === rows.length;
   const legend: Status[] = [
     "verified",
     "documented",
@@ -127,7 +128,7 @@ export function FeatureReport({ slug }: { slug: string }) {
           <tbody>
             {rows.map(
               ([id, name, left, right, note, leftURL, rightURL, mod]) => {
-                const open = expanded === id;
+                const open = expanded.includes(id);
                 const key = "matrix-" + id;
                 return (
                   <Fragment key={id}>
@@ -143,7 +144,13 @@ export function FeatureReport({ slug }: { slug: string }) {
                               className="flex min-h-11 w-full cursor-pointer items-center gap-2 py-2 pe-2 text-left after:absolute after:inset-0 md:text-base"
                               aria-expanded={open}
                               aria-controls={key + "-notes"}
-                              onClick={() => setExpanded(open ? undefined : id)}
+                              onClick={() => {
+                                setExpanded(
+                                  open
+                                    ? expanded.filter((item) => item !== id)
+                                    : [...expanded, id],
+                                );
+                              }}
                             >
                               <IconChevronDown
                                 className={
@@ -220,6 +227,16 @@ export function FeatureReport({ slug }: { slug: string }) {
           </tbody>
         </table>
       </TooltipProvider>
+      <button
+        type="button"
+        className="mt-4 cursor-pointer text-sm underline underline-offset-4"
+        aria-expanded={all}
+        onClick={() => {
+          setExpanded(all ? [] : rows.map((row) => row[0]));
+        }}
+      >
+        {all ? "Show summary" : "See the full report"}
+      </button>
     </section>
   );
 }

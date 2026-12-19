@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-19",
+  "machine": "Apple M4 Max",
+  "browser": "159.0.8154.6",
+  "source": "flowchart TD\nN0[Module 000] --> N1[Module 001]\nN0[Module 000] --> N2[Module 002]\nN1[Module 001] --> N3[Module 003]\nN1[Module 001] --> N4[Module 004]\nN2[Module 002] --> N5[Module 005]\nN2[Module 002] --> N6[Module 006]\nN3[Module 003] --> N7[Module 007]\nN3[Module 003] --> N8[Module 008]\nN4[Module 004] --> N9[Module 009]\nN4[Module 004] --> N10[Module 010]\nN5[Module 005] --> N11[Module 011]\nN5[Module 005] --> N12[Module 012]\nN6[Module 006] --> N13[Module 013]\nN6[Module 006] --> N14[Module 014]\nN7[Module 007] --> N15[Module 015]\nN7[Module 007] --> N16[Module 016]\nN8[Module 008] --> N17[Module 017]\nN8[Module 008] --> N18[Module 018]\nN9[Module 009] --> N19[Module 019]\nN9[Module 009] --> N20[Module 020]\nN10[Module 010] --> N21[Module 021]\nN10[Module 010] --> N22[Module 022]\nN11[Module 011] --> N23[Module 023]\nN11[Module 011] --> N24[Module 024]\nN12[Module 012] --> N25[Module 025]\nN12[Module 012] --> N26[Module 026]\nN13[Module 013] --> N27[Module 027]\nN13[Module 013] --> N28[Module 028]\nN14[Module 014] --> N29[Module 029]\nN14[Module 014] --> N30[Module 030]\nN15[Module 015] --> N31[Module 031]\nN15[Module 015] --> N32[Module 032]\nN16[Module 016] --> N33[Module 033]\nN16[Module 016] --> N34[Module 034]\nN17[Module 017] --> N35[Module 035]\nN17[Module 017] --> N36[Module 036]\nN18[Module 018] --> N37[Module 037]\nN18[Module 018] --> N38[Module 038]\nN19[Module 019] --> N39[Module 039]\nN19[Module 019] --> N40[Module 040]\nN20[Module 020] --> N41[Module 041]\nN20[Module 020] --> N42[Module 042]\nN21[Module 021] --> N43[Module 043]\nN21[Module 021] --> N44[Module 044]\nN22[Module 022] --> N45[Module 045]\nN22[Module 022] --> N46[Module 046]\nN23[Module 023] --> N47[Module 047]\nN23[Module 023] --> N48[Module 048]\nN24[Module 024] --> N49[Module 049]\nN24[Module 024] --> N50[Module 050]\nN25[Module 025] --> N51[Module 051]\nN25[Module 025] --> N52[Module 052]\nN26[Module 026] --> N53[Module 053]\nN26[Module 026] --> N54[Module 054]\nN27[Module 027] --> N55[Module 055]\nN27[Module 027] --> N56[Module 056]\nN28[Module 028] --> N57[Module 057]\nN28[Module 028] --> N58[Module 058]\nN29[Module 029] --> N59[Module 059]\nN29[Module 029] --> N60[Module 060]\nN30[Module 030] --> N61[Module 061]\nN30[Module 030] --> N62[Module 062]\nN31[Module 031] --> N63[Module 063]\nN31[Module 031] --> N64[Module 064]\nN32[Module 032] --> N65[Module 065]\nN32[Module 032] --> N66[Module 066]\nN33[Module 033] --> N67[Module 067]\nN33[Module 033] --> N68[Module 068]\nN34[Module 034] --> N69[Module 069]\nN34[Module 034] --> N70[Module 070]\nN35[Module 035] --> N71[Module 071]\nN35[Module 035] --> N72[Module 072]\nN36[Module 036] --> N73[Module 073]\nN36[Module 036] --> N74[Module 074]\nN37[Module 037] --> N75[Module 075]\nN37[Module 037] --> N76[Module 076]\nN38[Module 038] --> N77[Module 077]\nN38[Module 038] --> N78[Module 078]\nN39[Module 039] --> N79[Module 079]\nN39[Module 039] --> N80[Module 080]\nN40[Module 040] --> N81[Module 081]\nN40[Module 040] --> N82[Module 082]\nN41[Module 041] --> N83[Module 083]\nN41[Module 041] --> N84[Module 084]\nN42[Module 042] --> N85[Module 085]\nN42[Module 042] --> N86[Module 086]\nN43[Module 043] --> N87[Module 087]\nN43[Module 043] --> N88[Module 088]\nN44[Module 044] --> N89[Module 089]\nN44[Module 044] --> N90[Module 090]\nN45[Module 045] --> N91[Module 091]\nN45[Module 045] --> N92[Module 092]\nN46[Module 046] --> N93[Module 093]\nN46[Module 046] --> N94[Module 094]\nN47[Module 047] --> N95[Module 095]\nN47[Module 047] --> N96[Module 096]\nN48[Module 048] --> N97[Module 097]\nN48[Module 048] --> N98[Module 098]\nN49[Module 049] --> N99[Module 099]\nN49[Module 049] --> N100[Module 100]\nN50[Module 050] --> N101[Module 101]\nN50[Module 050] --> N102[Module 102]\nN51[Module 051] --> N103[Module 103]\nN51[Module 051] --> N104[Module 104]\nN52[Module 052] --> N105[Module 105]\nN52[Module 052] --> N106[Module 106]\nN53[Module 053] --> N107[Module 107]\nN53[Module 053] --> N108[Module 108]\nN54[Module 054] --> N109[Module 109]\nN54[Module 054] --> N110[Module 110]\nN55[Module 055] --> N111[Module 111]\nN55[Module 055] --> N112[Module 112]\nN56[Module 056] --> N113[Module 113]\nN56[Module 056] --> N114[Module 114]\nN57[Module 057] --> N115[Module 115]\nN57[Module 057] --> N116[Module 116]\nN58[Module 058] --> N117[Module 117]\nN58[Module 058] --> N118[Module 118]\nN59[Module 059] --> N119[Module 119]\nN59[Module 059] --> N120[Module 120]\nN60[Module 060] --> N121[Module 121]\nN60[Module 060] --> N122[Module 122]\nN61[Module 061] --> N123[Module 123]\nN61[Module 061] --> N124[Module 124]\nN62[Module 062] --> N125[Module 125]\nN62[Module 062] --> N126[Module 126]",
+  "runs": [
+    {
+      "tool": "Mermaid",
+      "warmup": true,
+      "ms": 128.6,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Excalidraw",
+      "warmup": true,
+      "ms": 198.6,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Excalidraw",
+      "warmup": false,
+      "ms": 160.3,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Mermaid",
+      "warmup": false,
+      "ms": 112,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Mermaid",
+      "warmup": false,
+      "ms": 108.7,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Excalidraw",
+      "warmup": false,
+      "ms": 155.3,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Excalidraw",
+      "warmup": false,
+      "ms": 154.8,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Mermaid",
+      "warmup": false,
+      "ms": 109.3,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Mermaid",
+      "warmup": false,
+      "ms": 117.7,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Excalidraw",
+      "warmup": false,
+      "ms": 149.7,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Excalidraw",
+      "warmup": false,
+      "ms": 148.6,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Mermaid",
+      "warmup": false,
+      "ms": 106,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Mermaid",
+      "warmup": false,
+      "ms": 104.8,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Excalidraw",
+      "warmup": false,
+      "ms": 147,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Excalidraw",
+      "warmup": false,
+      "ms": 144.8,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Mermaid",
+      "warmup": false,
+      "ms": 101.3,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Mermaid",
+      "warmup": false,
+      "ms": 101,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Excalidraw",
+      "warmup": false,
+      "ms": 143.2,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Excalidraw",
+      "warmup": false,
+      "ms": 143.7,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Mermaid",
+      "warmup": false,
+      "ms": 103.5,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Mermaid",
+      "warmup": false,
+      "ms": 99.7,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Excalidraw",
+      "warmup": false,
+      "ms": 141.2,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Excalidraw",
+      "warmup": false,
+      "ms": 142.2,
+      "labels": 127,
+      "valid": true
+    },
+    {
+      "tool": "Mermaid",
+      "warmup": false,
+      "ms": 99.9,
+      "labels": 127,
+      "valid": true
+    }
+  ]
+}

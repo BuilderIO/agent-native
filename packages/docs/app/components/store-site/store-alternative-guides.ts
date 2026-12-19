@@ -144,43 +144,8 @@ const guides: Partial<Record<string, Reading>> = {
     takeaway:
       "Choose **Excalidraw for live sketching** or **Mermaid for diagrams in docs**. Keep **Miro for facilitated workshops**.",
     perspective: {
-      heading: "When to keep Miro", // i18n-ignore: English editorial edition only.
-      text: "The biggest difference is **how much structure you want on the board**. Excalidraw gives everyone a pen and an open canvas. Mermaid gives the team a diagram they can maintain in a document. Miro brings the board, comments and workshop tools together in one place.", // i18n-ignore: English editorial edition only.
-    },
-    comparison: {
-      columns: ["Miro", "Excalidraw", "Mermaid Live Editor"],
-      rows: [
-        [
-          "Best for",
-          "**Facilitating workshops** with a group",
-          "**Sketching together** as ideas change",
-          "**Documenting a process** alongside code",
-        ],
-        [
-          "Editing a diagram",
-          "Arrange shapes and sticky notes by hand",
-          "Draw freehand or drag shapes into place",
-          "Edit text and let Mermaid lay out the diagram",
-        ],
-        [
-          "Working together",
-          "Share a board and leave comments",
-          "Invite others to a live drawing session",
-          "Share a link or review changes in Git",
-        ],
-        [
-          "Team voting",
-          "Built in on paid and Education plans",
-          "Mark choices by hand",
-          "Use a separate polling tool",
-        ],
-        [
-          "Customize the source",
-          "No. Extend Miro through its API",
-          "**Yes.** Edit the drawing tools or add a mod",
-          "**Yes.** Change the editor or add a mod",
-        ],
-      ],
+      heading: "Who edits the diagram next?",
+      text: "If a teammate needs to move a box during a call, **start with a shared canvas**. If the diagram has to stay in sync with a code change, **review the diagram alongside the code**. That distinction matters more than how the finished image looks.",
     },
     options: {
       excalidraw: {
