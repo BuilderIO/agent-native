@@ -63,7 +63,15 @@ describe("docs agent web generation", () => {
     for (const locale of DOCS_LOCALES) {
       const guides = storeMessages[locale].store.modGuides;
       expect(Object.keys(guides).sort()).toEqual([...ids].sort());
-      for (const [id, guide] of Object.entries(guides)) {
+      // oracle-change: The pending SVG-Edit comparison must stay out of every public mirror.
+      const { "svgedit-merge-shades": pending, ...published } = guides;
+      expect(pending.workflow).toBeTruthy();
+      expect(
+        byPath.has(
+          sitePathForLocale("/apps/mods/svgedit-merge-shades/", locale),
+        ),
+      ).toBe(false);
+      for (const [id, guide] of Object.entries(published)) {
         const path = sitePathForLocale("/apps/mods/" + id + "/", locale);
         const page = byPath.get(path);
         expect(page?.title).toContain(guide.task);
@@ -432,8 +440,9 @@ describe("docs agent web generation", () => {
       expect(read("apps/store/univer.md")).toContain(
         "](/apps/mods/univer-unpivot-columns/)",
       );
+      // oracle-change: The English Photoshop guide now compares both editors by name.
       expect(read("llms.txt")).toContain(
-        "[Open-source alternatives to Adobe Photoshop](https://www.agent-native.com/apps/alternatives/photoshop/)",
+        "[PhotoCraft vs. Photoshop](https://www.agent-native.com/apps/alternatives/photoshop/)",
       );
       expect(read("llms-full.txt")).toContain(
         "[PhotoCraft](https://www.agent-native.com/fr-fr/apps/store/photocraft/)",

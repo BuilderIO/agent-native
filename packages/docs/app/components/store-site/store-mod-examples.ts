@@ -5,6 +5,7 @@ export type ModExample = {
   heading: string;
   example: string;
   sample?: string;
+  language?: "typescript" | "json";
 };
 
 const examples: Partial<Record<Mod["id"], ModExample>> = {
@@ -43,10 +44,10 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   },
   "excalidraw-paste-table": {
     intro:
-      "Bring a spreadsheet range onto the canvas as a grid you can move together and edit one cell at a time.",
+      "The grid is made of editable shapes and labels. You can move it as a group, ungroup it to rearrange cells, or keep editing it after removing the mod.",
     heading: "Try it with a release plan",
     example:
-      "Copy the sample and paste it onto a blank part of the canvas. Choose Table. You should see four columns with the headings in the first row. Change Mobile search from May 09 to May 12, then drag the table beside your roadmap. Check that each owner stays with the right milestone.",
+      "After pasting, change the Mobile search milestone from May 09 to May 12. Drag the grid beside your roadmap and check that Leon stays on the same row. If the Table option doesn’t appear, check that every row has the same number of cells and that the range contains at most 1,000 cells.",
     sample:
       "Workstream\tOwner\tMilestone\tStatus\nOnboarding\tMina\tMay 06\tIn review\nMobile search\tLeon\tMay 09\tIn progress\nReporting\tAri\tMay 14\tReady\nHelp center\tNoor\tMay 21\tPlanned",
   },
@@ -55,14 +56,14 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Arrange connected shapes in rows while keeping their arrows attached.",
     heading: "Keep a note out of the flow",
     example:
-      "Draw a request that branches into two checks, Cache and Auth. Connect both checks to Queue. Lock a note beside the diagram, then tidy the flow. The checks should sit side by side between Request and Queue. The note should stay exactly where you left it.",
+      "Draw a request that branches into two checks, Cache and Auth. Connect both checks to Queue. Lock a note beside the diagram, then tidy the flow. Follow both paths into Queue. If a box ends up on its own, undo the layout and check that the arrow snaps to the box instead of merely touching its edge.",
   },
   "figcraft-classic-tools": {
     intro:
       "Classic UI moves the floating tools into a fixed bar above the canvas.",
-    heading: "Draw along the bottom edge",
+    heading: "Keep tools in reach when the canvas is crowded",
     example:
-      "Zoom in on the footer of a mobile screen until it sits near the bottom of the window. Draw a rectangle around the home indicator. The toolbar stays above your work, and you can undo the rectangle without leaving the layout.",
+      "Select a layer near the bottom of a phone layout, then switch to Classic UI. The fixed toolbar leaves the bottom edge clear while you adjust the layer. On a narrow display, close a sidebar or widen the window if the compact toolbar remains.",
   },
   "figcraft-compare-gaps": {
     intro:
@@ -164,7 +165,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   },
   "pdfcraft-find-blanks": {
     intro:
-      "The mod selects likely blank pages in a scan and leaves the final decision to you.",
+      "Review blank backs from a double-sided scan before discarding any pages.",
     heading: "Keep the signed back of a form",
     example:
       "Suppose a six-page scan flags pages 2, 4 and 6, but page 4 has faint initials. Command-click its thumbnail on Mac or Ctrl-click it on Windows to keep it. Confirm that only 2 and 6 remain selected. One Undo restores both pages after deletion.",
@@ -172,9 +173,9 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   "photocraft-darkroom": {
     intro:
       "A dark workspace gives the photo more room by floating the Layers and Color Adjustments panels over the canvas.",
-    heading: "Check a crop against the edges of the frame",
+    heading: "Compare workspaces without changing the photo",
     example:
-      "Open a landscape with a narrow strip of sky above a peak. Before you crop, look at the space above the summit and below its reflection. Switch back to Essentials to see the same composition in your usual workspace.",
+      "Keep the same photo open and switch back to Essentials. Notice how much of the image fits between the docked panels. Return to Darkroom and compare the edges of the frame with the floating controls in place. Changing layouts leaves your adjustment layers intact.",
   },
   "photocraft-separate-texture": {
     intro:
@@ -245,24 +246,26 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     heading: "Spot a change to free shipping",
     example:
       "Start with a committed TypeScript function that returns subtotal >= 50. Reindent the function and change >= to >. The comparison should draw your eye to the operator. Try a subtotal of exactly 50 to see why that one character matters.",
+    language: "typescript",
     sample:
       "export function shipsFree(subtotal: number) {\n  return subtotal >= 50\n}",
   },
   "zed-open-workspace": {
     intro:
-      "A workspace importer opens local folders listed in a VS Code workspace file.",
+      "Open the local folders from a VS Code workspace together in Zed. Remote folders, settings and tasks stay behind.",
     heading: "Open a book alongside its illustrations",
     example:
       "Save the sample as book.code-workspace beside two folders named chapters and artwork. Both should appear as project roots. If only one appears, check the folder names against the file. Relative paths start from the directory that contains book.code-workspace.",
+    language: "json",
     sample:
       '{\n  "folders": [\n    { "path": "chapters" },\n    { "path": "artwork" }\n  ]\n}',
   },
   "zen-snooze-tabs": {
     intro:
-      "A snooze timer closes a tab and reopens it in its workspace when it’s due.",
-    heading: "Revisit a train timetable before leaving",
+      "Set a time for a tab to reopen, then take it out of your current window.",
+    heading: "What if Zen is closed at wake-up time?",
     example:
-      "If you plan to leave at 4 PM, set the timetable to return at 3:45 PM. Keep the browser open while you work. When the page comes back, check the departure time and platform while you still have fifteen minutes to adjust your plans.",
+      "An overdue tab is scheduled to reopen when Zen next starts. Zen first tries to restore the closed tab with its workspace. If the session is gone, it opens the saved URL in a regular window. Save unfinished form entries before snoozing.",
   },
 };
 

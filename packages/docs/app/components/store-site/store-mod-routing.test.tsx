@@ -100,6 +100,22 @@ it.each(published)(
   },
 );
 
+it("publishes the flowchart result but holds the unreleased SVG comparison", () => {
+  const pages = buildStorePages(undefined);
+  const flowchart = pages.find(
+    (page) => page.path === "/apps/mods/excalidraw-tidy-diagram/",
+  );
+  expect(flowchart?.markdown).toContain("excalidraw-tidy-diagram-result.webp");
+  expect(flowchart?.markdown).toContain("#store=mod/excalidraw-tidy-diagram");
+  const svg = publicMod("svgedit-merge-shades");
+  if (!svg) throw new Error("Missing SVG-Edit guide");
+  expect(storeModMeta(svg, undefined, true)).toContainEqual({
+    name: "robots",
+    content: "noindex",
+  });
+  expect(pages.some((page) => page.path === storeModPath(svg))).toBe(false);
+});
+
 it("indexes only complete records and uses each original screenshot for sharing", () => {
   const pages = buildStorePages(undefined).filter(
     (p) => p.path.startsWith("/apps/mods/") && p.path !== "/apps/mods/",

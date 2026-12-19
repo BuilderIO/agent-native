@@ -67,7 +67,9 @@ export function StoreActions(target: StoreTarget) {
       >
         {isLinuxOnly(app.id)
           ? t("downloadPage.platforms.linux.primary")
-          : t("header.download")}
+          : mod
+            ? t("store.get")
+            : t("header.download")}
       </Button>
       <a
         href={destination.desktop}

@@ -68,7 +68,9 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain('href="agentnative-app://store/app/photocraft"');
   expect(html).toContain("layered PSD");
   expect(html).toContain("Work in layers to change one part");
-  expect(html).toContain("Open source Adobe Photoshop alternative");
+  // oracle-change: The lead explains the alternative once instead of repeating it under the app name.
+  expect(html).toContain("a free, open-source Photoshop alternative");
+  expect(html).not.toContain("Open source Adobe Photoshop alternative");
   // oracle-change: The actual migration test is now the lead, without generic FAQs.
   expect(html).toContain(page.description);
   expect(html).not.toContain("How can I customize");
@@ -99,6 +101,52 @@ it.each(["polypane", "chromatic", "fresco", "postman"])(
       expect(await loader({ params: { slug, locale }, request })).toMatchObject(
         { init: { status: 404 } },
       );
+    }
+  },
+);
+
+it.each([
+  ["figma", "figcraft", "Classic UI", "https://www.figma.com/pricing/"],
+  [
+    "photoshop",
+    "photocraft",
+    "History wipe",
+    "https://www.adobe.com/products/photoshop/plans.html",
+  ],
+])(
+  "pairs the %s trial with the featured editor and plan source",
+  async (slug, app, mod, source) => {
+    const path = "/apps/alternatives/" + slug + "/";
+    const page = await loader({
+      params: { slug },
+      request: new Request(siteUrl + path),
+    });
+    if (!("title" in page)) throw new Error("Expected a comparison");
+    expect(page.items[0]?.path).toBe("/apps/store/" + app + "/");
+    expect(
+      page.tasks.filter((t) => t.mod.app === app).length,
+    ).toBeLessThanOrEqual(3);
+    expect(
+      page.tasks.some(({ mod }) =>
+        ["compositor-follow-system", "compositor-navigator"].includes(mod.id),
+      ),
+    ).toBe(false);
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter initialEntries={[path]}>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const markdown = buildAlternativesPages(undefined).find(
+      (entry) => entry.path === path,
+    )?.markdown;
+    expect(html).toContain('href="agentnative-app://store/app/' + app + '"');
+    expect(html).toContain('src="/store-preview/apps/' + app + ".webp");
+    for (const content of [html, markdown]) {
+      expect(content).toContain(source);
+      expect(content).toContain(mod);
+      expect(content).toContain("/download/#store=app/" + app);
     }
   },
 );

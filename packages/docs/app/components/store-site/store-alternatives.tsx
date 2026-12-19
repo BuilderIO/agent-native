@@ -15,8 +15,11 @@ import {
 import type { comparisonPage } from "./store-comparison";
 import { appGroups, canPromote, groupForApp } from "./store-content";
 import { listingText } from "./store-listing-copy";
+import { modDetail } from "./store-mod-details";
 import { ModRows } from "./store-mods";
+import { modImage } from "./store-mods-data";
 import { StoreActions } from "./store-open";
+import { modHref } from "./store-pages";
 import { themedTiles, tint } from "./store-palettes";
 import { MacDownload, StoreDisclaimer } from "./store-parts";
 import { useStorePath } from "./store-site-flag";
@@ -112,14 +115,24 @@ function Hub({ page }: { page: Page }) {
 function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const path = useStorePath();
   const t = useT();
-  const primary = guide.apps[0];
-  const first = page.items.at(0);
+  const { decision } = page;
+  const primary =
+    guide.apps.find((app) => app.id === page.primaryId) ?? guide.apps[0];
+  const apps = [primary, ...guide.apps.filter((app) => app !== primary)];
+  const first = page.items[0];
+  const highlight = page.tasks.find(
+    (task) => task.mod.id === decision?.mod,
+  )?.mod;
+  const image =
+    highlight && (modDetail(highlight)?.screenshot ?? modImage(highlight));
   if (!first) throw new Error("Missing comparison items for " + guide.slug);
   const related = alternatives
     .filter(
       (entry) =>
         entry !== guide &&
-        groupForApp(entry.apps[0]) === groupForApp(primary) &&
+        (decision
+          ? decision.relatedGuides.includes(entry.slug)
+          : groupForApp(entry.apps[0]) === groupForApp(primary)) &&
         entry.apps.every((app) => canPromote(app.id)),
     )
     .slice(0, 3);
@@ -142,10 +155,53 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             {...page.shot}
             hero
             className="block h-auto w-full rounded-lg shadow-xl"
-            alt={primary.name}
+            alt={page.imageAlt}
           />
         </Link>
       </div>
+      {decision && (
+        <div className="grid gap-7 border-y border-[var(--b-border-subtle)] py-8 md:grid-cols-2 md:gap-12">
+          <section>
+            <h2 className="mb-3 text-2xl font-medium tracking-tight">
+              {decision.test}
+            </h2>
+            <p className={body}>{decision.trial}</p>
+          </section>
+          <section>
+            <h2 className="mb-3 text-2xl font-medium tracking-tight">
+              {decision.costTitle}
+            </h2>
+            <p className={body}>{decision.cost}</p>
+            <a className={link + " mt-3"} href={decision.url}>
+              {decision.source}
+              <IconArrowUpRight size={16} aria-hidden />
+            </a>
+          </section>
+        </div>
+      )}
+      {decision && highlight && image && (
+        <Link
+          to={modHref(path, highlight)}
+          className="grid items-center gap-6 no-underline md:grid-cols-2 md:gap-12"
+        >
+          <StoreScreenshot
+            src={image}
+            hero={false}
+            alt={decision.modAlt}
+            className="w-full rounded-xl border border-[var(--b-border-subtle)]"
+          />
+          <div>
+            <h2 className="mb-3 text-2xl font-medium tracking-tight text-[var(--b-text-primary)]">
+              {decision.customize}
+            </h2>
+            <p className={body}>{decision.example}</p>
+            <span className={link + " mt-4"}>
+              {t("store.viewMod")}
+              <IconArrowRight size={16} aria-hidden />
+            </span>
+          </div>
+        </Link>
+      )}
       <table className="w-full table-fixed border-collapse text-start text-sm leading-relaxed sm:text-base">
         <thead>
           <tr className="text-[var(--b-text-secondary)]">
@@ -161,7 +217,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </tr>
         </thead>
         <tbody>
-          {guide.apps.map((app, i) => {
+          {apps.map((app, i) => {
             const item = page.items.at(i);
             if (!item) throw new Error("Missing comparison item for " + app.id);
             const { comparison, summary } = listingText(app.id, t);
@@ -178,7 +234,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                     <AppIcon app={app} size={36} />
                     <span className="[overflow-wrap:anywhere]">{app.name}</span>
                   </Link>
-                  {comparison && (
+                  {!decision && comparison && (
                     <span className="mt-2 block text-sm font-normal text-[var(--b-text-secondary)]">
                       {comparison}
                     </span>
@@ -210,8 +266,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           })}
         </tbody>
       </table>
-      {guide.apps.map((app) => {
-        const tasks = page.tasks.filter(({ mod }) => mod.app === app.id);
+      {apps.map((app) => {
+        const tasks = page.tasks.filter(
+          ({ mod }) => mod.app === app.id && mod.id !== highlight?.id,
+        );
         return tasks.length ? (
           <Shelf key={app.id} title={app.name + " · " + t("guides.mods")}>
             <ModRows

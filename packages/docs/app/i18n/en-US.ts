@@ -138,7 +138,7 @@ const enUS = {
       "photocraft-darkroom": {
         task: "Focus on the colors in a photo",
         workflow:
-          "In Darkroom Layout, use the photograph itself to judge a color adjustment. Pick a range in Color & Tone, then move the saturation slider a little at a time. Watch the mountain shadows as well as the sky so a deeper blue doesn’t wash out the detail in the rocks.",
+          "PhotoCraft opens in Darkroom the first time you use the mod. To return later, choose Darkroom in the workspace switcher. Pick a range in Color & Tone, then move the saturation slider a little at a time. Watch the mountain shadows as well as the sky so a deeper blue doesn’t wash out the detail in the rocks.",
         alt: "A mountain lake fills the PhotoCraft canvas between the Layers and Color Adjustments panels.",
       },
       "appflowy-export-markdown": {
@@ -169,7 +169,7 @@ const enUS = {
       "excalidraw-paste-table": {
         task: "Spreadsheet cells as an editable table",
         workflow:
-          "Copy the cells you want, including the header row. Paste them onto the Excalidraw canvas and choose Table in the paste dialog. To change a value, double-click the cell and press Enter to edit its text.",
+          "Copy a range from a spreadsheet, including the header row. Paste them onto the Excalidraw canvas and choose Table in the paste dialog. To change a value, double-click the cell and press Enter to edit its text.",
         detailAlt:
           "A pasted May release plan table on the Excalidraw canvas lists workstreams, owners, milestones and status.",
         alt: "A paste dialog previews a project schedule with separate Text and Table choices.",
@@ -287,12 +287,28 @@ const enUS = {
         alt: "A close-up of orange peel with the Tone preview and a three-pixel separation radius.",
         link: "Retouchers discussing frequency separation in Photoshop",
       },
+      "excalidraw-tidy-diagram": {
+        task: "Straighten a tangled flowchart",
+        workflow:
+          "Select the shapes and arrows, right-click a shape and choose Tidy diagram. The branches line up side by side and the arrows stay connected. Locked shapes stay where you put them. Undo restores the original layout.",
+        beforeAlt:
+          "The two branches of the flowchart sit at different heights, with Worker off to the left.",
+        alt: "Cache and Auth sit side by side below Request. Both lead to Queue, then Worker. The locked box remains on the right.",
+      },
+      "svgedit-merge-shades": {
+        task: "Merge near-identical fill colors in an SVG",
+        workflow:
+          "Choose Merge shades from the SVG-Edit menu. Check the preview and uncheck any solid fills you want to keep separate. Choose Merge to apply the checked groups or press Escape to cancel. One Undo restores all the original shades.",
+        beforeAlt:
+          "The preview groups four blue shapes, two green shapes and three red shapes.",
+        alt: "SVG-Edit reports nine shapes merged. The orange and navy rectangles keep their colors.",
+      },
       "squoosh-limit-size": {
         task: "Compress a JPEG to fit a 200 KB limit",
         workflow:
-          "Choose MozJPEG, enter 200 KB in Limit size and click Fit. Check the resulting file size and move the divider across fine detail such as fur. If the image looks too soft, resize it first and fit it again before downloading.",
-        alt: "Squoosh comparing a red panda photo with its compressed version under a 200 KB target.",
-        link: "Photoshop users on meeting a JPEG upload limit",
+          "Choose MozJPEG, enter 200 KB in Limit size and click Fit. For this photo, Fit lowered the quality from 75 to 17 and the file size from 862,478 to 198,558 bytes. Drag the divider over the fur to check the detail. If even the lowest quality exceeds the limit, resize the image and try again.",
+        beforeAlt: "The JPEG at quality 75 exceeds the 200 KB limit.",
+        alt: "The same photo at quality 17 fits under 200 KB.",
       },
       "univer-compare-sheets": {
         task: "Compare two versions of a spreadsheet",
@@ -337,7 +353,7 @@ const enUS = {
       "zed-compare-syntax": {
         task: "Read a code diff without formatting noise",
         workflow:
-          "Open a file with local edits and run Compare syntax from Zed’s task runner, or press ⌥⇧⌘D. Review the changes against Git HEAD. A changed calculation stands out even after a formatter has rewrapped the whole file. The task uses Difftastic when installed.",
+          "Open a file with local edits and run Compare syntax from Zed’s task runner, or press ⌥⇧⌘D. Review the changes against Git HEAD. A changed calculation stands out even after a formatter has rewrapped the whole file. Zed uses Difftastic if available. Otherwise the mod compares the code with its built-in parser.",
         detailAlt:
           "Zed reports no syntax changes in pricing.ts after ignoring 57 lines of formatting changes.",
         alt: "A TypeScript file above a syntax comparison that isolates the changed expression.",
@@ -492,7 +508,7 @@ const enUS = {
       "svgedit-select-matching-paint":
         "Select unlocked visible shapes with the same solid fill or stroke without touching gradients or inherited styles.",
       "svgedit-merge-shades":
-        "Preview near-identical solid fills from the palette and consolidate them in one undo step.",
+        "Preview similar fill colors, choose which shades to merge and undo all the changes at once.",
       "graphviz-trace-branch":
         "Right-click any rendered node to dim unreachable nodes without rewriting your DOT source. Press Escape to clear.",
       "graphviz-shortest-route":
@@ -627,6 +643,7 @@ const enUS = {
       },
     },
     modDetail: {
+      selectMod: "In the {{app}} listing, choose {{name}} under Mods.",
       narrationExample:
         "The close-up shows the Narration panel on its own with sample captions and simulated audio.",
       before: "Before",

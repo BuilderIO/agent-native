@@ -131,7 +131,14 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
             </Link>
           </div>
         </div>
-        <StoreActions type="mod" id={mod.id} />
+        <div className="flex min-w-0 flex-col items-start gap-2 lg:items-end">
+          <StoreActions type="mod" id={mod.id} />
+          {"openApp" in mod && (
+            <p className="m-0 text-sm text-[var(--b-text-secondary)]">
+              {t("store.modDetail.selectMod", { app: app.name, name })}
+            </p>
+          )}
+        </div>
       </header>
       {"id" in detail ? (
         <figure className="m-0 grid min-w-0 items-center gap-5 lg:grid-cols-[2fr_3fr] lg:gap-10">
@@ -235,7 +242,9 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
 function WorkedExample({ value }: { value: ModExample }) {
   const [copied, setCopied] = useState<boolean>();
   const { sample } = value;
-  const rows = sample?.split("\n").map((row) => row.split("\t"));
+  const rows = value.language
+    ? undefined
+    : sample?.split("\n").map((row) => row.split("\t"));
   return (
     <section className="mt-4 grid min-w-0 gap-5 border-t border-solid border-[var(--b-border-subtle)] pt-8 lg:grid-cols-[2fr_3fr] lg:gap-10">
       <div className="flex min-w-0 flex-col items-start gap-3">
@@ -248,7 +257,7 @@ function WorkedExample({ value }: { value: ModExample }) {
             className="cursor-pointer rounded-lg border border-solid border-[var(--b-border-default)] px-4 py-2 text-sm font-medium hover:bg-[var(--b-bg-raised)]"
             onClick={async () => setCopied(await copyText(sample))}
           >
-            Copy sample data
+            {value.language ? "Copy code" : "Copy sample data"}
           </button>
         )}
         <span role="status" className="empty:hidden text-sm">
@@ -256,10 +265,15 @@ function WorkedExample({ value }: { value: ModExample }) {
             ? null
             : copied
               ? "Copied"
-              : "Select the cells and copy them manually."}
+              : "Select the example and copy it manually."}
         </span>
       </div>
       <div className="flex min-w-0 flex-col gap-4">
+        {value.language && (
+          <pre className="m-0 max-w-full overflow-x-auto rounded-xl bg-[var(--b-bg-raised)] p-4 text-sm">
+            <code>{sample}</code>
+          </pre>
+        )}
         {rows && (
           <div className="overflow-x-auto rounded-xl border border-solid border-[var(--b-border-subtle)]">
             <table
@@ -348,6 +362,7 @@ function ComparisonTabs({
                 height={50}
                 className="block rounded-md"
                 loading="lazy"
+                decoding="async"
               />
             </button>
           ))}

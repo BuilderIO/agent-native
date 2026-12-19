@@ -113,10 +113,20 @@ function modMarkdown(
           "",
           example.example,
           "",
-          ...(example.sample ? ["~~~tsv", example.sample, "~~~", ""] : []),
+          ...(example.sample
+            ? ["~~~" + (example.language ?? "tsv"), example.sample, "~~~", ""]
+            : []),
         ]
       : []),
-    `[${messages.store.download}](${path("/download/") + storeDownloadHash({ type: "mod", id: mod.id })})`,
+    ...("openApp" in mod
+      ? [
+          messages.store.modDetail.selectMod
+            .replace("{{app}}", app.name)
+            .replace("{{name}}", name),
+          "",
+        ]
+      : []),
+    `[${messages.store.get}](${path("/download/") + storeDownloadHash({ type: "mod", id: mod.id })})`,
     "",
     ...("id" in detail && detail.before
       ? [`![${detail.before.alt}](${detail.before.screenshot})`, ""]

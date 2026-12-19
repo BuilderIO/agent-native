@@ -281,12 +281,27 @@ const koKR = {
         alt: "Tone 미리보기와 세 픽셀 분리 반경이 있는 오렌지 껍질 근접 촬영.",
         link: "Photoshop에서 주파수 분리를 논의하는 리터처",
       },
+      "excalidraw-tidy-diagram": {
+        task: "복잡하게 얽힌 순서도 정리하기",
+        workflow:
+          "도형과 화살표를 선택한 다음 도형을 마우스 오른쪽 버튼으로 클릭하고 Tidy diagram을 선택하세요. 화살표 연결을 유지하면서 두 갈래가 나란히 정렬됩니다. 잠긴 도형은 그대로 있습니다. 실행 취소로 원래 배치를 복원할 수 있습니다.",
+        beforeAlt: "두 갈래의 높이가 다르고 Worker가 왼쪽으로 치우쳐 있습니다.",
+        alt: "Request 아래에 Cache와 Auth가 나란히 있고 두 경로 모두 Queue를 거쳐 Worker로 이어집니다. 잠긴 상자는 오른쪽에 그대로 있습니다.",
+      },
+      "svgedit-merge-shades": {
+        task: "SVG에서 거의 같은 채우기 색상 통합하기",
+        workflow:
+          "SVG-Edit 메뉴에서 Merge shades를 선택하세요. 미리 보기에서 따로 유지하려는 단색 채우기의 체크를 해제하세요. Merge를 눌러 선택한 그룹을 적용하거나 Esc로 취소하세요. 실행 취소 한 번으로 모든 색상이 복원됩니다.",
+        beforeAlt:
+          "미리 보기에 파란 도형 4개, 초록 도형 2개, 빨간 도형 3개가 색상별로 묶여 있습니다.",
+        alt: "SVG-Edit에 도형 9개를 처리했다는 메시지가 보입니다. 주황색과 남색 직사각형은 원래 색을 유지합니다.",
+      },
       "squoosh-limit-size": {
         task: "200 KB 제한에 맞게 JPEG 압축하기",
         workflow:
-          "MozJPEG를 선택하고 Limit size에 200 KB를 입력한 뒤 Fit을 클릭합니다. 결과 파일 크기를 확인하고 털 같은 미세 디테일 부분에서 구분선을 움직입니다. 이미지가 너무 부드러우면 먼저 크기를 조정하고 다시 맞춘 뒤 다운로드합니다.",
-        alt: "200 KB 목표 아래에서 압축 전후 레서판다 사진을 비교하는 Squoosh.",
-        link: "JPEG 업로드 제한을 맞추는 방법에 대해 이야기하는 Photoshop 사용자",
+          "MozJPEG를 선택하고 Limit size에 200 KB를 입력한 뒤 Fit을 클릭하세요. 이 사진의 품질은 75에서 17로, 파일 크기는 862,478바이트에서 198,558바이트로 줄었습니다. 구분선을 털 위로 드래그해 세부 묘사를 확인하세요. 품질을 최저로 낮춰도 한도를 초과하면 이미지 크기를 줄이고 다시 시도하세요.",
+        beforeAlt: "품질 75의 JPEG가 200 KB를 초과합니다.",
+        alt: "같은 사진이 품질 17에서 200 KB 미만입니다.",
       },
       "univer-compare-sheets": {
         task: "스프레드시트 두 버전 비교하기",
@@ -486,7 +501,7 @@ const koKR = {
       "svgedit-select-matching-paint":
         "그라데이션이나 상속된 스타일은 건드리지 않고 동일한 단색 채우기 또는 선이 있는 잠금 해제된 표시 도형을 선택합니다.",
       "svgedit-merge-shades":
-        "팔레트에서 거의 동일한 단색 채우기를 미리 보고 한 번의 실행 취소 단계로 통합합니다.",
+        "비슷한 채우기 색상을 미리 보고 합칠 색상을 선택하세요. 모든 변경 사항을 한 번에 되돌릴 수 있습니다.",
       "graphviz-trace-branch":
         "렌더링된 노드를 마우스 오른쪽 버튼으로 클릭해 DOT 소스를 수정하지 않고 도달할 수 없는 노드를 흐리게 표시합니다. Escape 키로 해제합니다.",
       "graphviz-shortest-route":
@@ -621,6 +636,7 @@ const koKR = {
       },
     },
     modDetail: {
+      selectMod: "{{app}} 페이지의 모드에서 {{name}}을 선택하세요.",
       narrationExample:
         "확대 이미지는 예시 자막과 모의 오디오로 Narration 패널만 따로 보여 줍니다.",
       before: "변경 전",

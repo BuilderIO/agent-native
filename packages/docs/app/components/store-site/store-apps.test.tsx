@@ -269,8 +269,9 @@ it("opens the localized installer chooser from the selected mod", () => {
     </MemoryRouter>,
   );
 
+  // oracle-change: The mod download names the desktop app it installs.
   expect(
-    screen.getByRole("link", { name: "header.download" }).getAttribute("href"),
+    screen.getByRole("link", { name: "store.get" }).getAttribute("href"),
   ).toBe("/fr-fr/download/#store=mod/simple-sidebar");
 });
 

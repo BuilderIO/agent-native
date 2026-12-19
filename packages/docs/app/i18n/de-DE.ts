@@ -290,12 +290,28 @@ const deDE = {
           "PhotoCraft zeigt das Zitrusfoto. Über dem ursprünglichen Hintergrund liegen die Ebenen „Texture“ und „Tone“ in der Gruppe „Frequency Separation“.",
         link: "Retuscheure im Gespräch über Frequenztrennung in Photoshop",
       },
+      "excalidraw-tidy-diagram": {
+        task: "Ein unübersichtliches Flussdiagramm ordnen",
+        workflow:
+          "Wähle die Formen und Pfeile aus, klicke mit der rechten Maustaste auf eine Form und wähle Tidy diagram. Die Zweige stehen dann nebeneinander und die Pfeile bleiben verbunden. Gesperrte Formen bleiben an ihrem Platz. Mit Rückgängig stellst du die alte Anordnung wieder her.",
+        beforeAlt:
+          "Die Zweige sind unterschiedlich hoch angeordnet, Worker steht weit links.",
+        alt: "Cache und Auth stehen nebeneinander unter Request. Beide führen zu Queue und weiter zu Worker. Das gesperrte Feld bleibt rechts.",
+      },
+      "svgedit-merge-shades": {
+        task: "Ähnliche Füllfarben in einer SVG-Datei zusammenführen",
+        workflow:
+          "Wähle im SVG-Edit-Menü die Option Merge shades. Prüfe die Vorschau und entferne die Häkchen bei einfarbigen Füllungen, die getrennt bleiben sollen. Mit Merge übernimmst du die Auswahl, mit Esc brichst du ab. Einmal Rückgängig stellt alle Farbtöne wieder her.",
+        beforeAlt:
+          "Die Vorschau gruppiert vier blaue, zwei grüne und drei rote Formen.",
+        alt: "SVG-Edit meldet neun zusammengeführte Formen. Das orangefarbene und das dunkelblaue Rechteck behalten ihre Farben.",
+      },
       "squoosh-limit-size": {
         task: "Ein JPEG auf 200 KB komprimieren",
         workflow:
-          "Wähle MozJPEG, gib 200 KB in Limit size ein und klicke auf Fit. Prüfe die resultierende Dateigröße und bewege die Trennlinie über feine Details wie Fell. Wirkt das Bild zu weich, verkleinere es zuerst und passe die Größe erneut an, bevor du herunterlädst.",
-        alt: "Squoosh vergleicht ein Foto von einem Roten Panda mit der komprimierten Fassung unter einem Ziel von 200 KB.",
-        link: "Photoshop-Nutzer zum Einhalten einer Upload-Grenze für JPEGs",
+          "Wähle MozJPEG, gib unter Limit size 200 KB ein und klicke auf Fit. Bei diesem Foto sank die Qualität von 75 auf 17 und die Dateigröße von 862.478 auf 198.558 Byte. Ziehe die Trennlinie über das Fell, um die Details zu prüfen. Ist die Datei selbst bei niedrigster Qualität zu groß, verkleinere die Bildmaße und versuche es erneut.",
+        beforeAlt: "Bei Qualität 75 überschreitet das JPEG 200 KB.",
+        alt: "Bei Qualität 17 bleibt dasselbe Foto unter 200 KB.",
       },
       "univer-compare-sheets": {
         task: "Zwei Fassungen einer Tabelle vergleichen",
@@ -496,7 +512,7 @@ const deDE = {
       "svgedit-select-matching-paint":
         "Wähle entsperrte sichtbare Formen mit derselben Volltonfüllung oder Kontur aus, ohne Verläufe oder geerbte Stile zu verändern.",
       "svgedit-merge-shades":
-        "Zeige nahezu identische Volltonfüllungen aus der Palette in der Vorschau und fasse sie in einem Rückgängig-Schritt zusammen.",
+        "Vergleiche ähnliche Füllfarben, wähle die Farbtöne zum Zusammenführen und mache alle Änderungen auf einmal rückgängig.",
       "graphviz-trace-branch":
         "Klicke mit der rechten Maustaste auf einen gerenderten Knoten, um unerreichbare Knoten abzudunkeln, ohne deine DOT-Quelle umzuschreiben. Drücke Escape zum Zurücksetzen.",
       "graphviz-shortest-route":
@@ -635,6 +651,7 @@ const deDE = {
       },
     },
     modDetail: {
+      selectMod: "Wähle im Eintrag für {{app}} unter Mods „{{name}}“.",
       narrationExample:
         "Die Nahaufnahme zeigt das separate Narration-Bedienfeld mit Beispieluntertiteln und simuliertem Ton.",
       before: "Vorher",

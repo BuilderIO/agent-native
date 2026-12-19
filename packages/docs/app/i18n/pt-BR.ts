@@ -289,12 +289,28 @@ const ptBR = {
           "O PhotoCraft mostra a foto de frutas cítricas com as camadas “Texture” e “Tone” do grupo “Frequency Separation” acima do fundo original.",
         link: "Retocadores discutindo separação de frequências no Photoshop",
       },
+      "excalidraw-tidy-diagram": {
+        task: "Organizar um fluxograma confuso",
+        workflow:
+          "Selecione as formas e as setas, clique com o botão direito em uma forma e escolha Tidy diagram. Os ramos ficam lado a lado e as setas continuam conectadas. As formas bloqueadas não se movem. Desfazer restaura a disposição original.",
+        beforeAlt:
+          "Os dois ramos estão em alturas diferentes e Worker está deslocado para a esquerda.",
+        alt: "Cache e Auth ficam lado a lado abaixo de Request. Ambos levam a Queue e depois a Worker. A caixa bloqueada continua à direita.",
+      },
+      "svgedit-merge-shades": {
+        task: "Unificar cores de preenchimento quase idênticas em um SVG",
+        workflow:
+          "Escolha Merge shades no menu do SVG-Edit. Confira a prévia e desmarque os preenchimentos sólidos que deseja manter separados. Clique em Merge para aplicar os grupos marcados ou pressione Esc para cancelar. Desfazer restaura todos os tons de uma vez.",
+        beforeAlt:
+          "A prévia agrupa quatro formas azuis, duas verdes e três vermelhas.",
+        alt: "O SVG-Edit informa que nove formas foram atualizadas. Os retângulos laranja e azul-marinho mantêm suas cores.",
+      },
       "squoosh-limit-size": {
         task: "Comprima um JPEG para caber em um limite de 200 KB",
         workflow:
-          "Escolha MozJPEG, insira 200 KB em Limit size e clique em Fit. Verifique o tamanho do arquivo resultante e mova o divisor sobre detalhes finos como a pelagem. Se a imagem parecer muito suave, redimensione-a primeiro e ajuste novamente antes de baixar.",
-        alt: "O Squoosh compara uma foto de panda vermelho com sua versão comprimida sob uma meta de 200 KB.",
-        link: "Usuários do Photoshop sobre cumprir um limite de envio JPEG",
+          "Escolha MozJPEG, digite 200 KB em Limit size e clique em Fit. Nesta foto, a qualidade caiu de 75 para 17 e o tamanho passou de 862.478 para 198.558 bytes. Arraste o divisor sobre os pelos para conferir os detalhes. Se o arquivo passar do limite mesmo na qualidade mínima, reduza as dimensões e tente de novo.",
+        beforeAlt: "O JPEG ultrapassa 200 KB na qualidade 75.",
+        alt: "A mesma foto fica abaixo de 200 KB na qualidade 17.",
       },
       "univer-compare-sheets": {
         task: "Compare duas versões de uma planilha",
@@ -494,7 +510,7 @@ const ptBR = {
       "svgedit-select-matching-paint":
         "Selecione formas visíveis desbloqueadas com o mesmo preenchimento sólido ou traço sem alterar gradientes nem estilos herdados.",
       "svgedit-merge-shades":
-        "Visualize preenchimentos sólidos quase idênticos na paleta e consolide-os em uma única etapa de desfazer.",
+        "Confira as cores de preenchimento parecidas, escolha quais tons combinar e desfaça tudo de uma só vez.",
       "graphviz-trace-branch":
         "Clique com o botão direito em qualquer nó renderizado para esmaecer nós inalcançáveis sem reescrever o código DOT. Pressione Escape para limpar.",
       "graphviz-shortest-route":
@@ -632,6 +648,7 @@ const ptBR = {
       },
     },
     modDetail: {
+      selectMod: "Na página de {{app}}, selecione “{{name}}” em Mods.",
       narrationExample:
         "O detalhe mostra o painel Narration isolado, com legendas de exemplo e áudio simulado.",
       before: "Antes",

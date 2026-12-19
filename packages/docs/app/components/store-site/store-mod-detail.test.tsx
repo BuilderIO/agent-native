@@ -356,3 +356,19 @@ it("copies tab-separated cells from the Paste table example", async () => {
     else Reflect.deleteProperty(navigator, "clipboard");
   }
 });
+
+it.each(["zed-open-workspace", "zed-compare-syntax"])(
+  "preserves the indentation of %s examples",
+  (id) => {
+    const mod = findMod(id);
+    const { container } = render(
+      <MemoryRouter>
+        <StoreModDetail mod={mod} />
+      </MemoryRouter>,
+    );
+    expect(container.querySelector("pre code")?.textContent).toBe(
+      modExample(mod.id, "en-US")?.sample,
+    );
+    expect(screen.queryByRole("table")).toBeNull();
+  },
+);
