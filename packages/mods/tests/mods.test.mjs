@@ -12,6 +12,7 @@ import {
   existsSync,
   realpathSync,
   statSync,
+  utimesSync,
 } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
@@ -150,12 +151,17 @@ test("clone, plan, apply, edit a real conflict, verify, remove and roll back wit
   assert.equal(run(["status"]).commit, one.commit);
   const resolveOp = ["resolve", clash.operation];
   const file = join(clash.candidate, "item.txt");
-  writeFileSync(file, "first and second\n");
+  // Coarse timestamps can leave the same cached stat for a same-size rewrite.
+  git(root, "config", "core.checkStat", "minimal");
+  git(root, "config", "core.trustctime", "false");
+  writeFileSync(file, "first and second initial\n");
+  utimesSync(file, 1700000000, 1700000000);
   writeFileSync(join(clash.candidate, "extra"), "unsafe");
   run([...resolveOp, "--verify"], 2);
   rmSync(join(clash.candidate, "extra"));
   run([...resolveOp, "--verify"]);
   writeFileSync(file, "first and second changed\n");
+  utimesSync(file, 1700000000, 1700000000);
   run([...resolveOp, "--commit"], 3);
   run([...resolveOp, "--verify"]);
   const two = run([...resolveOp, "--commit"]);
@@ -376,6 +382,66 @@ for (const phase of ["--verify", "--commit"]) {
     );
   });
 }
+// Leave Git's real index and working files in place, but interrupt the
+// writer before it can record either a clean apply or a new conflict.
+function interruptApply(home, env, resolve) {
+  const wrapper = join(home, "git");
+  writeFileSync(
+    wrapper,
+    `#!/bin/sh
+export PATH="$ORIGINAL_PATH"
+if [ "$1 $2" = "apply --index" ]; then
+  shift
+  git apply --3way "$@" 2>/dev/null
+  exit 1
+fi
+exec git "$@"
+`,
+    { mode: 0o755 },
+  );
+  env.ORIGINAL_PATH = env.PATH;
+  env.PATH = home + ":" + env.PATH;
+  resolve("--commit", 1);
+  env.PATH = env.ORIGINAL_PATH;
+}
+test("retry reports the next conflict after Git wrote it before the interruption", (t) => {
+  const { repo, call, mod, home, env } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const first = run(["add", mod("first")]);
+  const { candidate, operation } = run(["add", mod("second"), mod("third")], 4);
+  const file = join(candidate, "item.txt");
+  const resolve = (flag, code) => run(["resolve", operation, flag], code);
+  writeFileSync(file, "first and second\n");
+  resolve("--verify");
+  interruptApply(home, env, resolve);
+  assert.ok(git(candidate, "ls-files", "-u", "item.txt"));
+  const note = join(candidate, "README.md");
+  writeFileSync(note, "private draft\n");
+  git(candidate, "add", note);
+  writeFileSync(note, "baseline\n");
+  resolve("--commit", 3);
+  assert.equal(git(candidate, "show", ":README.md"), "private draft");
+  git(candidate, "add", note);
+  const edited = "first and second with third\n";
+  writeFileSync(file, edited);
+  const next = resolve("--commit", 4);
+  assert.equal(next.failed, "third");
+  assert.equal(next.operation, operation);
+  assert.equal(next.candidate, candidate);
+  assert.equal(readFileSync(file, "utf8"), edited);
+  assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+  assert.equal(resolve("--verify").state, "verified");
+  const result = resolve("--commit");
+  assert.deepEqual(
+    result.mods.map((m) => [m.id, m.adapted]),
+    [
+      ["first", false],
+      ["second", true],
+      ["third", true],
+    ],
+  );
+  assert.equal(git(repo, "show", result.commit + ":item.txt"), edited.trim());
+});
 test("retry keeps a clean trailing mod distinct from the resolved conflict", (t) => {
   const { repo, call, mod, home, env } = setup(t);
   const run = (args, code) => call(args, code, repo);
@@ -387,24 +453,7 @@ test("retry keeps a clean trailing mod distinct from the resolved conflict", (t)
   writeFileSync(join(candidate, "item.txt"), "first and second\n");
   const resolve = (flag, code) => run(["resolve", operation, flag], code);
   resolve("--verify");
-  // Stop immediately after Git applies the last patch, before the receipt.
-  const wrapper = join(home, "git");
-  writeFileSync(
-    wrapper,
-    `#!/bin/sh
-export PATH="$ORIGINAL_PATH"
-if [ "$1 $2" = "apply --index" ]; then
-  git "$@"
-  exit 1
-fi
-exec git "$@"
-`,
-    { mode: 0o755 },
-  );
-  env.ORIGINAL_PATH = env.PATH;
-  env.PATH = home + ":" + env.PATH;
-  resolve("--commit", 1);
-  env.PATH = env.ORIGINAL_PATH;
+  interruptApply(home, env, resolve);
   assert.equal(git(candidate, "show", ":README.md"), "third");
   assert.equal(git(repo, "rev-parse", first.branch), first.commit);
   const file = join(candidate, "README.md");
