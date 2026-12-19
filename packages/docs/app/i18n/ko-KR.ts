@@ -632,8 +632,7 @@ const koKR = {
       hyperframes:
         "Narration에서 자막을 선택하고 문구를 수정한 다음 녹음본을 선택하세요. 두 녹음본을 모두 들어 보고 새 녹음이 다음 큐 전에 끝나는지 확인하세요. 변경 사항을 적용하면 텍스트와 오디오가 함께 업데이트됩니다.",
       toolbarDiscussion: "Figma 사용자가 상단 도구 모음을 요청한 이유",
-      customize:
-        "Agent-Native에서 모드를 열고 Get을 선택하세요. 메시지가 표시되면 AI 제공업체에 연결하세요.",
+      host: "{{app}}용 모드",
     },
     storeName: "스토어",
     discover: "둘러보기",

@@ -630,8 +630,7 @@ const jaJP = {
       hyperframes:
         "「Narration」で字幕を選び、その行を編集してから録音を選びます。両方のテイクを聴き、新しいテイクが次のキューまでに収まるか確認します。変更を適用すると、テキストと音声が同時に更新されます。",
       toolbarDiscussion: "Figma ユーザーが上部ツールバーを望む理由",
-      customize:
-        "Agent-Native で Mod を開き、Get を選択します。求められたら AI プロバイダーに接続してください。",
+      host: "{{app}} 用の Mod",
     },
     storeName: "ストア",
     discover: "見つける",

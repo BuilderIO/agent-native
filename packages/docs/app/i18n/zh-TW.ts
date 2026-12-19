@@ -570,8 +570,7 @@ const messages = {
       hyperframes:
         "在「Narration」中選取一則字幕，編輯該行文字，再選擇一段錄音。試聽兩段錄音，確認新錄音能在下一個提示點前播完。套用變更即可同時更新文字和音訊。",
       toolbarDiscussion: "為什麼 Figma 使用者希望將工具列移到頂端",
-      customize:
-        "在 Agent-Native 中開啟模組，選取 Get。若出現提示，請連接 AI 供應商。",
+      host: "{{app}} 的模組",
     },
     storeName: "商店",
     discover: "探索",

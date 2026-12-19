@@ -14,6 +14,7 @@ import {
   modArtwork,
   modDetail,
 } from "./store-mod-details";
+import { modExample } from "./store-mod-examples";
 import { ModPromoGrid, ModsBrowser } from "./store-mods";
 import { mods } from "./store-mods-data";
 
@@ -301,5 +302,57 @@ it.each([
     expect(image.getAttribute("src")).toBe(frame.screenshot);
     expect(image.getAttribute("width")).toBe(String(frame.width));
     expect(image.getAttribute("height")).toBe(String(frame.height));
+  }
+});
+
+it.each([
+  "Paste table",
+  "PASTE-TABLE",
+  "excalidraw paste table",
+  "Tidy diagram",
+  "Merge shades",
+])("puts the named mod first for %s", (term) => {
+  render(
+    <MemoryRouter>
+      <ModsBrowser term={term} appId="all" selected={undefined} />
+    </MemoryRouter>,
+  );
+  const first = screen.getAllByRole("link")[0];
+  expect(first?.textContent).toMatch(
+    term === "Merge shades"
+      ? /^Merge shades/
+      : term === "Tidy diagram"
+        ? /^Tidy diagram/
+        : /^Paste table/,
+  );
+});
+
+it("copies tab-separated cells from the Paste table example", async () => {
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  const original = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+  Object.defineProperty(navigator, "clipboard", {
+    configurable: true,
+    value: { writeText },
+  });
+  try {
+    const mod = findMod("excalidraw-paste-table");
+    render(
+      <MemoryRouter>
+        <StoreModDetail mod={mod} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+      "Paste table",
+    );
+    expect(screen.getByRole("table").querySelectorAll("tr")).toHaveLength(5);
+    fireEvent.click(screen.getByRole("button", { name: "Copy sample data" }));
+    await screen.findByText("Copied");
+    expect(writeText).toHaveBeenCalledWith(modExample(mod.id, "en-US")?.sample);
+    expect(writeText.mock.calls[0]?.[0]).toContain(
+      "Mobile search\tLeon\tMay 09",
+    );
+  } finally {
+    if (original) Object.defineProperty(navigator, "clipboard", original);
+    else Reflect.deleteProperty(navigator, "clipboard");
   }
 });

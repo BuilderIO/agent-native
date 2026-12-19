@@ -647,8 +647,7 @@ const deDE = {
         "Wähle in „Narration“ einen Untertitel aus, bearbeite die Zeile und wähle eine Aufnahme. Hör dir beide Aufnahmen an und prüfe, ob die neue vor dem nächsten Einsatz endet. Übernimm die Änderung, um Text und Ton zusammen zu aktualisieren.",
       toolbarDiscussion:
         "Warum sich Figma-Nutzer eine Werkzeugleiste am oberen Rand wünschen",
-      customize:
-        "Öffne die Mod in Agent-Native und wähle „Get“. Verbinde bei Bedarf einen KI-Anbieter.",
+      host: "Eine Mod für {{app}}",
     },
     storeName: "Store",
     discover: "Entdecken",

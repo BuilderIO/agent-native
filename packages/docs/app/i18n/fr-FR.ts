@@ -650,8 +650,7 @@ const frFR = {
         "Dans « Narration », sélectionnez un sous-titre, modifiez la ligne et choisissez un enregistrement. Écoutez les deux prises et vérifiez que la nouvelle se termine avant le prochain repère. Appliquez la modification pour mettre à jour le texte et l’audio en même temps.",
       toolbarDiscussion:
         "Pourquoi des utilisateurs de Figma demandent une barre d’outils en haut",
-      customize:
-        "Ouvrez le mod dans Agent-Native et choisissez Get. Si nécessaire, connectez un fournisseur d’IA.",
+      host: "Un mod pour {{app}}",
     },
     storeName: "Boutique",
     discover: "Découvrir",

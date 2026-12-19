@@ -14,6 +14,16 @@ function normalize(text: string) {
     .trim();
 }
 
+export function isModNameMatch(term: string, mod: Mod, localizedName: string) {
+  const query = normalize(term);
+  return (
+    !!query &&
+    [localizedName, modName(mod.id), mod.id].some(
+      (name) => normalize(name) === query,
+    )
+  );
+}
+
 export function matchesSearch(term: string, fields: string[]) {
   const haystack = normalize(fields.join(" "));
   const query = normalize(term);

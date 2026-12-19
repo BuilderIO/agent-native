@@ -20,6 +20,7 @@ import {
   isModIndexable,
   modDetail,
 } from "./store-mod-details";
+import { modExample } from "./store-mod-examples";
 import { modName, modSummary } from "./store-mods-copy";
 import { mods, modsForApp, type Mod } from "./store-mods-data";
 import type { useStorePath } from "./store-site-flag";
@@ -52,7 +53,10 @@ export function storeModPage(mod: Mod, copy = enUS.store) {
   const names: Partial<Record<Mod["id"], string>> = copy.modNames;
   const name = names[mod.id] ?? modName(mod.id);
   const task = "id" in detail ? detail.task : name;
-  const title = task.includes(app.name) ? task : task + " · " + app.name;
+  const subject = task === name ? name : name + ": " + task;
+  const title = subject.includes(app.name)
+    ? subject
+    : subject + " · " + app.name;
   const summaries: Partial<Record<Mod["id"], string>> = copy.modSummaries;
   const description = summaries[mod.id] ?? modSummary(mod.id);
   return { path: storeModPath(mod), title, description, name, app, detail };
@@ -74,10 +78,11 @@ function comparisonLink(
 
 function modMarkdown(
   mod: Mod,
-  { title, app, detail, name }: ReturnType<typeof storeModPage>,
+  { app, detail, name }: ReturnType<typeof storeModPage>,
   messages: Pick<typeof enUS, "store" | "alternatives">,
   locale: DocsLocale,
 ) {
+  const example = modExample(mod.id, locale);
   const path = (href: string) => sitePathForLocale(href, locale);
   const sister = "id" in detail ? detail.sister : undefined;
   const sibling = sister && storeApps.find((entry) => entry.id === sister.app);
@@ -86,14 +91,31 @@ function modMarkdown(
   const alt =
     "id" in detail ? detail.alt : messages.store.modImages[detail.key].after;
   return [
-    "# " + title,
+    "# " + name,
     "",
-    "id" in detail ? name : (summaries[mod.id] ?? modSummary(mod.id)),
+    messages.store.modDetail.host.replace(
+      "{{app}}",
+      `[${app.name}](${path(storeAppPage(app).path)})`,
+    ),
+    "",
+    "## " +
+      ("id" in detail
+        ? detail.task
+        : (summaries[mod.id] ?? modSummary(mod.id))),
+    ...(example ? ["", example.intro] : []),
     "",
     detail.workflow,
     ...(mod.app === "univer" ? ["", messages.store.univerLimit] : []),
     "",
-    ...("openApp" in mod ? [] : [messages.store.modDetail.customize, ""]),
+    ...(example
+      ? [
+          "## " + example.heading,
+          "",
+          example.example,
+          "",
+          ...(example.sample ? ["~~~tsv", example.sample, "~~~", ""] : []),
+        ]
+      : []),
     `[${messages.store.download}](${path("/download/") + storeDownloadHash({ type: "mod", id: mod.id })})`,
     "",
     ...("id" in detail && detail.before

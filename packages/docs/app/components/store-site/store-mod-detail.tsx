@@ -1,7 +1,8 @@
-import { useT } from "@agent-native/core/client/i18n";
+import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { type ReactNode, useId, useState } from "react";
 import { Link } from "react-router";
 
+import { copyText } from "../website-redesign/ds/clipboard";
 import { TabItem } from "../website-redesign/ds/tab-item";
 import { apps } from "./store-content";
 import {
@@ -9,6 +10,7 @@ import {
   type ModArtwork,
   type ModComparisonDetail,
 } from "./store-mod-details";
+import { modExample, type ModExample } from "./store-mod-examples";
 import { useModCopy } from "./store-mods-copy";
 import { modIcon, type Mod } from "./store-mods-data";
 import { StoreActions } from "./store-open";
@@ -73,6 +75,8 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   const t = useT();
   const path = useStorePath();
   const copy = useModCopy();
+  const { locale } = useLocale();
+  const example = modExample(mod.id, locale);
   const detail = modDetail(mod);
   const app = apps.find((entry) => entry.id === mod.app);
   if (!detail || !app) return null;
@@ -114,33 +118,32 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
           />
           <div className="min-w-0">
             <h1 className="m-0 text-balance text-[length:var(--b-t-heading-3)] font-medium leading-tight tracking-[-0.035em]">
-              {"id" in detail
-                ? t(`store.modGuides.${detail.id}.task`, {
-                    defaultValue: detail.task,
-                  })
-                : name}
+              {name}
             </h1>
-            {"id" in detail && <span className="text-sm">{name} · </span>}
             <Link
               className="text-sm underline underline-offset-4"
               to={path(`/apps/store/${app.id}`)}
             >
-              {app.name}
+              {t("store.modDetail.host", {
+                app: app.name,
+                defaultValue: app.name,
+              })}
             </Link>
           </div>
         </div>
-        <div className="flex min-w-0 flex-col items-start gap-2 lg:items-end">
-          <StoreActions type="mod" id={mod.id} />
-          {!("openApp" in mod) && (
-            <p className="m-0 text-sm text-[var(--b-text-secondary)]">
-              {t("store.modDetail.customize")}
-            </p>
-          )}
-        </div>
+        <StoreActions type="mod" id={mod.id} />
       </header>
       {"id" in detail ? (
         <figure className="m-0 grid min-w-0 items-center gap-5 lg:grid-cols-[2fr_3fr] lg:gap-10">
           <figcaption className="flex min-w-0 max-w-prose flex-col items-start gap-4 lg:col-start-1 lg:row-start-1">
+            <h2 className="m-0 text-balance text-2xl font-medium leading-tight">
+              {t(`store.modGuides.${detail.id}.task`, {
+                defaultValue: detail.task,
+              })}
+            </h2>
+            {example && (
+              <p className="m-0 text-base leading-relaxed">{example.intro}</p>
+            )}
             <p className="m-0 text-base leading-relaxed">
               {t(`store.modGuides.${detail.id}.workflow`, {
                 defaultValue: detail.workflow,
@@ -224,7 +227,76 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
           <ModComparison key={mod.id} detail={detail} name={name} app={app} />
         </>
       )}
+      {example && <WorkedExample key={mod.id} value={example} />}
     </article>
+  );
+}
+
+function WorkedExample({ value }: { value: ModExample }) {
+  const [copied, setCopied] = useState<boolean>();
+  const { sample } = value;
+  const rows = sample?.split("\n").map((row) => row.split("\t"));
+  return (
+    <section className="mt-4 grid min-w-0 gap-5 border-t border-solid border-[var(--b-border-subtle)] pt-8 lg:grid-cols-[2fr_3fr] lg:gap-10">
+      <div className="flex min-w-0 flex-col items-start gap-3">
+        <h2 className="m-0 text-balance text-2xl font-medium leading-tight">
+          {value.heading}
+        </h2>
+        {sample && (
+          <button
+            type="button"
+            className="cursor-pointer rounded-lg border border-solid border-[var(--b-border-default)] px-4 py-2 text-sm font-medium hover:bg-[var(--b-bg-raised)]"
+            onClick={async () => setCopied(await copyText(sample))}
+          >
+            Copy sample data
+          </button>
+        )}
+        <span role="status" className="empty:hidden text-sm">
+          {copied === undefined
+            ? null
+            : copied
+              ? "Copied"
+              : "Select the cells and copy them manually."}
+        </span>
+      </div>
+      <div className="flex min-w-0 flex-col gap-4">
+        {rows && (
+          <div className="overflow-x-auto rounded-xl border border-solid border-[var(--b-border-subtle)]">
+            <table
+              className="w-full text-start text-sm"
+              aria-label={value.heading}
+            >
+              <thead className="bg-[var(--b-bg-raised)]">
+                <tr>
+                  {rows[0]?.map((cell) => (
+                    <th key={cell} className="px-3 py-2 text-start font-medium">
+                      {cell}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.slice(1).map((row) => (
+                  <tr
+                    key={row.join("\t")}
+                    className="border-t border-solid border-[var(--b-border-subtle)]"
+                  >
+                    {row.map((cell, i) => (
+                      <td key={rows[0]?.[i]} className="px-3 py-2">
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <p className="m-0 max-w-prose text-base leading-relaxed">
+          {value.example}
+        </p>
+      </div>
+    </section>
   );
 }
 

@@ -568,8 +568,7 @@ const zhCN = {
       hyperframes:
         "在“Narration”中选中一条字幕，编辑该行文字，然后选择一段录音。试听两段录音，确认新录音能在下一个提示点之前播完。应用更改即可同时更新文字和音频。",
       toolbarDiscussion: "为什么 Figma 用户希望把工具栏移到顶部",
-      customize:
-        "在 Agent-Native 中打开模组，选择 Get。如果出现提示，请连接 AI 提供商。",
+      host: "{{app}} 的模组",
     },
     storeName: "商店",
     discover: "发现",

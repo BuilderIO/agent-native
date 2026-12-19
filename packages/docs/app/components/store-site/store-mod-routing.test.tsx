@@ -43,11 +43,10 @@ it.each(published)(
     );
     try {
       render(<RouterProvider router={router} />);
-      // oracle-change: A guide leads with the task and identifies the command below.
-      const detail = storeModPage(mod).detail;
+      // oracle-change: The listing heading identifies the installed command.
       expect(
         (await screen.findByRole("heading", { level: 1 })).textContent,
-      ).toBe("id" in detail ? detail.task : modName(mod.id));
+      ).toBe(modName(mod.id));
       const head = meta({
         loaderData: { mod },
         matches: [],
@@ -181,7 +180,9 @@ it("indexes only complete records and uses each original screenshot for sharing"
 it.each(published)("keeps $id focused on its own workflow", (mod) => {
   const { title, description, detail, name, app } = storeModPage(mod);
   const task = "id" in detail ? detail.task : name;
-  expect(title).toBe(task.includes(app.name) ? task : task + " · " + app.name);
+  expect(title.startsWith(name)).toBe(true);
+  expect(title).toContain(task);
+  expect(title).toContain(app.name);
   expect(description.length).toBeGreaterThan(0);
   expect(description).toBe(modSummary(mod.id));
   expect(title + " " + description).not.toMatch(/alternative to/i);

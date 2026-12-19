@@ -646,8 +646,7 @@ const esES = {
         "En «Narration», selecciona un subtítulo, edita la línea y elige una grabación. Escucha ambas tomas y comprueba que la nueva termine antes de la siguiente entrada. Aplica el cambio para actualizar el texto y el audio a la vez.",
       toolbarDiscussion:
         "Por qué los usuarios de Figma piden una barra de herramientas en la parte superior",
-      customize:
-        "Abre el mod en Agent-Native y elige Get. Si se te solicita, conecta un proveedor de IA.",
+      host: "Un mod para {{app}}",
     },
     storeName: "Tienda",
     discover: "Descubrir",

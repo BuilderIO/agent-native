@@ -34,7 +34,7 @@ import {
 import { modHref, modsHub } from "./store-pages";
 import { themedTiles, tint, type TileTheme } from "./store-palettes";
 import { Rail } from "./store-rail";
-import { matchesSearch, useModSearch } from "./store-search";
+import { isModNameMatch, matchesSearch, useModSearch } from "./store-search";
 import { useModShelf } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, FeatureCard, promoGrid, rowGrid } from "./store-tiles";
@@ -308,7 +308,13 @@ export function ModsBrowser({
     isDefault || term || selected ? [] : featuredMods,
   );
   const tiles = themedTiles(isDefault ? showcase : picks, previous);
-  const sections = modAppIds.flatMap((id) => {
+  const exact = new Set(
+    term
+      ? rows.filter((mod) => isModNameMatch(term, mod, copy.name(mod.id)))
+      : [],
+  );
+  const hosts = new Set([...Array.from(exact, (mod) => mod.app), ...modAppIds]);
+  const sections = Array.from(hosts).flatMap((id) => {
     const items = rows.filter(
       (mod) => mod.app === id && !(isDefault && showcase.includes(mod)),
     );
@@ -316,7 +322,15 @@ export function ModsBrowser({
       ? [
           <section key={id} className="mt-3 flex flex-col gap-2">
             <h3 className="m-0 text-xl font-medium">{appName(id)}</h3>
-            <ModRows list={items} />
+            <ModRows
+              list={
+                exact.size
+                  ? items.sort(
+                      (a, b) => Number(exact.has(b)) - Number(exact.has(a)),
+                    )
+                  : items
+              }
+            />
           </section>,
         ]
       : [];

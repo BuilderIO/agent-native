@@ -167,9 +167,9 @@ const enUS = {
         link: "Why Excalidraw users wanted word-level highlighting",
       },
       "excalidraw-paste-table": {
-        task: "Paste spreadsheet cells as a table",
+        task: "Spreadsheet cells as an editable table",
         workflow:
-          "Copy a range with its column headings, paste it onto the canvas and choose Table. Double-click a cell and press Enter to edit its text. You can move the whole grid when the plan changes and still update a single milestone later.",
+          "Copy the cells you want, including the header row. Paste them onto the Excalidraw canvas and choose Table in the paste dialog. To change a value, double-click the cell and press Enter to edit its text.",
         detailAlt:
           "A pasted May release plan table on the Excalidraw canvas lists workstreams, owners, milestones and status.",
         alt: "A paste dialog previews a project schedule with separate Text and Table choices.",
@@ -638,8 +638,7 @@ const enUS = {
       hyperframes:
         "Select a caption in Narration, edit the line and choose a recording. Listen to both takes and check that the new one fits before the next cue. Apply the change to update the text and audio together.",
       toolbarDiscussion: "Why Figma users asked for a top toolbar",
-      customize:
-        "Choose Get in Agent-Native. Connect an AI provider if prompted.",
+      host: "A mod for {{app}}",
     },
     storeName: "Store",
     discover: "Discover",

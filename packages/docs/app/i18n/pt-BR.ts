@@ -644,8 +644,7 @@ const ptBR = {
         "Em “Narration”, selecione uma legenda, edite a linha e escolha uma gravação. Ouça as duas gravações e confira se a nova termina antes da próxima deixa. Aplique a alteração para atualizar o texto e o áudio ao mesmo tempo.",
       toolbarDiscussion:
         "Por que usuários do Figma pediram uma barra de ferramentas no topo",
-      customize:
-        "Abra o mod no Agent-Native e selecione Get. Se solicitado, conecte um provedor de IA.",
+      host: "Um mod para {{app}}",
     },
     storeName: "Loja",
     discover: "Descobrir",
