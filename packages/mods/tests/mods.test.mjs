@@ -1356,3 +1356,24 @@ test("catalog drift follows Store receipts and the current published commit", (t
   call(["add", folder], 0, root);
   assert.deepEqual(inspect().mods, []);
 });
+
+test("interactive skills setup leaves the outcome to the installer even on a zero-exit cancellation", (t) => {
+  if (process.platform === "win32") return t.skip("Uses a POSIX npx fixture");
+  const { home, env, call } = setup(t);
+  const npx = join(home, "npx");
+  env.PATH = home + ":" + env.PATH;
+  writeFileSync(npx, "#!/bin/sh\necho 'Installation cancelled'\n", {
+    mode: 0o755,
+  });
+  const args = ["skills", "install", "--agent", "codex"];
+  const result = spawnSync(process.execPath, [cli, ...args], {
+    cwd: home,
+    env,
+    encoding: "utf8",
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout, "Installation cancelled\n");
+  assert.equal(call(args, 2).state, "invalid");
+  writeFileSync(npx, "#!/bin/sh\nexit 1\n");
+  assert.equal(call([...args, "--yes"], 1).state, "error");
+});

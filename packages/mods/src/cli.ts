@@ -16,7 +16,8 @@ try {
         )
         .join("\n") || "No matching mods",
     );
-  else console.log(JSON.stringify(output, null, 2));
+  else if (Object.keys(result).length)
+    console.log(JSON.stringify(output, null, 2));
 } catch (e) {
   const failure =
     e instanceof Failure
