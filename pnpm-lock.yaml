@@ -2424,13 +2424,7 @@ importers:
 
   packages/an-mod:
     dependencies:
-      '@agent-native/mods':
-        specifier: workspace:*
-        version: link:../mods
-
-  packages/an-mods:
-    dependencies:
-      '@agent-native/mods':
+      '@agent-native/mod':
         specifier: workspace:*
         version: link:../mods
 

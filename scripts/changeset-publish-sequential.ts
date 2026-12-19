@@ -7,7 +7,8 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import {
-  MOD_CLI_ALIASES,
+  MOD_COMMAND,
+  MOD_PACKAGE,
   NPM_PUBLISH_PACKAGE_NAMES,
 } from "./public-package-names.ts";
 
@@ -59,7 +60,6 @@ const availabilityTimeoutMs = Number(
     DEFAULT_NPM_AVAILABILITY_TIMEOUT_MS,
 );
 const npmPublishAllowlist = new Set<string>(NPM_PUBLISH_PACKAGE_NAMES);
-const modsAliases = new Set<string>(MOD_CLI_ALIASES);
 
 async function readJson<T>(filePath: string): Promise<T> {
   return JSON.parse(await readFile(filePath, "utf8")) as T;
@@ -197,10 +197,10 @@ async function assertPackedManifestIsPublishable(
   const packedPackageJson = JSON.parse(result.stdout) as PackageJson;
   const failures = protocolDependencyFailures(packedPackageJson);
   if (
-    modsAliases.has(pkg.name) &&
-    packedPackageJson.dependencies?.["@agent-native/mods"] !== pkg.version
+    pkg.name === MOD_COMMAND &&
+    packedPackageJson.dependencies?.[MOD_PACKAGE] !== pkg.version
   ) {
-    failures.push(`${pkg.name} must pin @agent-native/mods to ${pkg.version}`);
+    failures.push(`${pkg.name} must pin ${MOD_PACKAGE} to ${pkg.version}`);
   }
   if (failures.length > 0) {
     throw new Error(
@@ -244,9 +244,9 @@ async function getPublishPackages(): Promise<PublishPackage[]> {
     });
   }
 
-  // Keep other uploads ahead of the registry wait for the Mods aliases.
+  // Keep other uploads ahead of the registry wait for an-mod.
   packages.sort(
-    (a, b) => Number(modsAliases.has(a.name)) - Number(modsAliases.has(b.name)),
+    (a, b) => Number(a.name === MOD_COMMAND) - Number(b.name === MOD_COMMAND),
   );
   return sortByLocalDependencies(packages);
 }
@@ -387,9 +387,9 @@ export function publishNotFoundHint(
       `then publishes it, and the packages skipped because they depend on it.`
     );
   }
-  if (modsAliases.has(packageName) || packageName === "@agent-native/mods") {
+  if (packageName === MOD_COMMAND || packageName === MOD_PACKAGE) {
     return (
-      `${packageName} does not exist on npm yet. Follow .changeset/README.md to bootstrap the Mods packages from pnpm-packed tarballs, scoped package first. ` +
+      `${packageName} does not exist on npm yet. Follow .changeset/README.md to bootstrap the Mod CLI packages from pnpm-packed tarballs, scoped package first. ` +
       `Then allow npm publish and npm dist-tag for each Trusted Publisher (${TRUSTED_PUBLISHER_SETTINGS}).`
     );
   }
@@ -884,7 +884,7 @@ async function writePublishedPackagesOutput(
 
 async function main() {
   const packages = await getPublishPackages();
-  const mods = packages.find((pkg) => pkg.name === "@agent-native/mods");
+  const mods = packages.find((pkg) => pkg.name === MOD_PACKAGE);
   let modsReady: Promise<void> | undefined;
   await assertNpmSupportsTrustedDistTag();
   const packagesNeedingTags: PublishPackage[] = [];
@@ -910,15 +910,15 @@ async function main() {
     );
     try {
       // Bootstrap publishes directly to the target tag. Waiting until tag
-      // promotion would expose an alias with an uninstallable dependency.
-      if (modsAliases.has(pkg.name)) {
+      // promotion would expose an-mod with an uninstallable dependency.
+      if (pkg.name === MOD_COMMAND) {
         if (
           !mods ||
           mods.version !== pkg.version ||
           failures.some((failure) => failure.pkg === mods)
         ) {
           throw new Error(
-            `Cannot publish ${tagName(pkg)} without @agent-native/mods@${pkg.version}`,
+            `Cannot publish ${tagName(pkg)} without ${MOD_PACKAGE}@${pkg.version}`,
           );
         }
         modsReady ??= waitForPackageAvailability(mods);

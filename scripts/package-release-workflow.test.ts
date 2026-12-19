@@ -1116,7 +1116,6 @@ esac
     for (const input of [
       "packages/mods/**",
       "packages/an-mod/**",
-      "packages/an-mods/**",
       "packages/docs/public/mods/index.json",
     ]) {
       assert.ok(push.paths.includes(input), input);
@@ -1366,10 +1365,10 @@ esac
   it("keeps the release changeset package list aligned with the publisher", () => {
     const source = readFileSync("scripts/create-release-changeset.ts", "utf8");
     assert.match(source, /NPM_PUBLISH_PACKAGE_NAMES/);
-    assert.equal(NPM_PUBLISH_PACKAGE_NAMES.length, 17);
+    assert.equal(NPM_PUBLISH_PACKAGE_NAMES.length, 16);
   });
 
-  it("only uploads aliases after their exact Mods dependency is fetchable", (t) => {
+  it("only uploads an-mod after its exact CLI dependency is fetchable", (t) => {
     const dir = mkdtempSync(path.join(tmpdir(), "an-mod-release-"));
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     for (const subdir of [
@@ -1378,7 +1377,6 @@ esac
       ".changeset",
       "packages/mods",
       "packages/an-mod",
-      "packages/an-mods",
     ]) {
       mkdirSync(path.join(dir, subdir), { recursive: true });
     }
@@ -1392,7 +1390,7 @@ esac
       );
     }
     const config = JSON.parse(readFileSync(".changeset/config.json", "utf8"));
-    const names = ["@agent-native/mods", "an-mod", "an-mods"];
+    const names = ["@agent-native/mod", "an-mod"];
     writeFileSync(
       path.join(dir, "package.json"),
       '{"name":"mods-fixture","type":"module","private":true}',
@@ -1412,7 +1410,7 @@ esac
         ignore: config.ignore.filter((name: string) => names.includes(name)),
       }),
     );
-    for (const folder of ["mods", "an-mod", "an-mods"]) {
+    for (const folder of ["mods", "an-mod"]) {
       const file = `packages/${folder}/package.json`;
       const { name, version, dependencies } = JSON.parse(
         readFileSync(file, "utf8"),
@@ -1422,20 +1420,13 @@ esac
         JSON.stringify({ name, version, dependencies }),
       );
     }
-    for (const alias of ["an-mod", "an-mods"]) {
-      const scope = path.join(
-        dir,
-        "packages",
-        alias,
-        "node_modules/@agent-native",
-      );
-      mkdirSync(scope, { recursive: true });
-      symlinkSync(
-        path.join(dir, "packages/mods"),
-        path.join(scope, "mods"),
-        "dir",
-      );
-    }
+    const scope = path.join(dir, "packages/an-mod/node_modules/@agent-native");
+    mkdirSync(scope, { recursive: true });
+    symlinkSync(
+      path.join(dir, "packages/mods"),
+      path.join(scope, "mod"),
+      "dir",
+    );
     writeFileSync(
       path.join(dir, ".changeset/alias.md"),
       '---\n"an-mod": patch\n---\n\nAlias fix.\n',
@@ -1466,8 +1457,8 @@ case "$1:$2:$3" in
   --version::) echo 11.21.0 ;;
   view:*@${version}:version) echo E404 >&2; exit 1 ;;
   view:*:version) echo '"0.1.0"' ;;
-  publish:*) tar -xOf "$2" package/package.json | node -p 'const p=JSON.parse(require("fs").readFileSync(0)); [p.name,p.version,p.dependencies?.["@agent-native/mods"]].join(" ")' >> calls ;;
-  pack:@agent-native/mods@${version}:*) echo fetch >> calls; exit "$FETCH_STATUS" ;;
+  publish:*) tar -xOf "$2" package/package.json | node -p 'const p=JSON.parse(require("fs").readFileSync(0)); [p.name,p.version,p.dependencies?.["@agent-native/mod"]].join(" ")' >> calls ;;
+  pack:@agent-native/mod@${version}:*) echo fetch >> calls; exit "$FETCH_STATUS" ;;
   *) exit 2 ;;
 esac
 `,
@@ -1495,16 +1486,13 @@ esac
         .trim()
         .split("\n")
         .map((line) => line.trim());
-      assert.equal(calls.shift(), `@agent-native/mods ${version}`);
+      assert.equal(calls.shift(), `@agent-native/mod ${version}`);
       assert.equal(calls.shift(), "fetch");
-      // A failed fetch can retry at the deadline. Neither alias may publish.
+      // A failed fetch can retry at the deadline. The command must stay unpublished.
       if (status !== 0) {
         assert.ok(calls.every((call) => call === "fetch"));
       } else {
-        assert.deepEqual(calls, [
-          `an-mod ${version} ${version}`,
-          `an-mods ${version} ${version}`,
-        ]);
+        assert.deepEqual(calls, [`an-mod ${version} ${version}`]);
       }
     }
   });
