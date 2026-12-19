@@ -2,7 +2,7 @@ import { dataDate } from "./store-data-date";
 import { groupReport } from "./store-group-report-data";
 // Support can be verified from first-party references. Hands-on checks are identified separately.
 export const evidenceUrl =
-  "https://github.com/BuilderIO/agent-native/blob/821445d4553cbdffb396713a6aef163c4464fc0f/packages/docs/scripts/store-evidence/README.md";
+  "https://github.com/BuilderIO/agent-native/blob/7cb17dbfda234faab62798d9be5fcf80b955a39f/packages/docs/scripts/store-evidence/README.md";
 const photoEditing = evidenceUrl.replace(
   "/README.md",
   "/photocraft/editing/README.md",
@@ -102,7 +102,7 @@ const reports: Partial<Record<string, Report>> = {
         "Editable filters",
         "verified",
         "verified",
-        "We could still adjust Gaussian Blur on a Smart Object after reopening the PSD in PhotoCraft. Photoshop recognized the Smart Object, but we couldn’t confirm the blur was still editable there.",
+        "We could still adjust Gaussian Blur on a Smart Object after reopening the PSD in PhotoCraft. Photoshop kept the blur enabled at the same radius. We didn’t adjust it there.",
         photo,
         adjustments,
       ],
@@ -132,7 +132,7 @@ const reports: Partial<Record<string, Report>> = {
         "Text and masks in saved PSDs",
         "partial",
         "verified",
-        "Photoshop let us edit the text after replacing a missing font. Both blank masks appeared in the Layers panel. We didn’t test painted edges.",
+        "Photoshop let us edit the text after replacing a missing font. Both blank masks stayed linked and enabled. We didn’t test painted edges.",
         photoEditing,
         photoEditing + "#photoshop-handoff",
       ],

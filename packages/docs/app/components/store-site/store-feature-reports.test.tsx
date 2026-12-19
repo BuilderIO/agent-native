@@ -249,4 +249,8 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
   expect(handoff.values).toEqual(["partial", "verified"]);
   expect(handoff.sources[1]).toContain("editing/README.md#photoshop-handoff");
   expect(handoff.note).toContain("missing font");
+  expect(handoff.note).toContain("linked and enabled");
+  expect(rows.find((row) => row.id === "smart-filters")!.note).toContain(
+    "same radius",
+  );
 });
