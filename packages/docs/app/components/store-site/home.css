@@ -323,8 +323,9 @@
 .home-pick {
   position: relative;
   display: flex;
-  /* Snap to whole divisions of the page grid, leaving room for long labels. */
-  flex: 0 0 calc(50cqw / 6);
+  /* WebKit omits a flex basis when sizing the tablist beside the Browse link. */
+  flex: none;
+  width: calc(50cqw / 6);
   min-width: max-content;
   scroll-snap-align: start;
   flex-direction: column;
@@ -412,8 +413,13 @@
 }
 
 @media (max-width: 767px) {
+  .home-picks-row {
+    scroll-snap-type: none;
+  }
   .home-pick {
-    flex-basis: calc(100cqw / 3);
+    width: min(100cqw / 4.5, 108px);
+    padding: var(--spacing-3) var(--spacing-1);
+    font-size: 13px;
   }
   .home-feature-controls {
     padding-inline: var(--spacing-6);
@@ -434,6 +440,12 @@
   /* Mobile: both rows drop the end labels to the bottom edge so they line up. */
   .home-route-path .home-route-end {
     top: calc(100% + 6px);
+  }
+}
+
+@media (max-width: 359px) {
+  .home-pick {
+    width: calc(100cqw / 3.5);
   }
 }
 
