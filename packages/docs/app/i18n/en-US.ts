@@ -7,17 +7,18 @@ const enUS = {
     title: "Open-source alternatives to {{product}}",
     workflow: "What you can do",
     compare: "Compare",
+    // i18n-copy-ignore: English editorial edition only. Localized guides retain their own introductions and diagram walkthroughs.
     diagram: {
       title: "tldraw vs. Excalidraw",
-      test: "The connectors survived, but three colors turned gray",
+      test: "What changes when you paste into tldraw?",
       steps:
-        "We copied a bug report flow from Excalidraw into tldraw and reopened both files. Each starts with three boxes in a row. Drag Triage up 130 pixels to match the pictures. Both arrows followed and all three labels survived.",
+        "In this bug report diagram, the arrows stayed attached when we moved the Triage box after pasting. The labels came through too, but every box turned gray.",
       colors: "When color carries meaning",
-      fix: "The original blue, violet and green fills all became gray in tldraw. We changed just the fills in Excalidraw and repeated the transfer. These three stayed distinct. Keep the labels if color marks a status.",
+      fix: "If a color tells your team which bugs need attention, include the status in the label too. In our second example, slightly darker fills in Excalidraw stayed distinct in tldraw.",
       original: "Excalidraw original",
       imported: "After pasting into tldraw",
       retry: "After changing the palette",
-      files: "Download the second pair",
+      files: "Download the revised diagram",
       method:
         "Tested in local editors with Excalidraw 0.18.1 and tldraw 5.7.0 using a simulated browser paste. Results can vary by version.",
       download: "Download {{file}}",
@@ -26,107 +27,110 @@ const enUS = {
       tldraw:
         "Use Excalidraw for an encrypted sketching session or tldraw to organize a workshop across several pages.",
       "google-docs":
-        "Review a copy in WordCraft with tracked changes. If your team edits together in real time, verify that workflow before switching.",
+        "Use WordCraft for tracked changes when reviewers take turns. Version 0.21.0 has no live coauthoring, so keep Google Docs if you write together in real time.",
       outlook:
-        "MailCraft opens an offline sample inbox. Use it to try sorting and reading mail before connecting a real account elsewhere.",
+        "MailCraft brings mail, appointments, contacts and tasks into one window. This edition opens an offline sample inbox, so you can explore the layout without connecting your account.",
       figma:
         "Open an existing Figma file in OpenPencil. Use FigCraft to link two screens into a clickable prototype before moving a shared library.",
       "google-photos":
         "Make an album on Linux x64 and check the timeline and favorites.",
-      finder: "Open a photo folder and switch between tiles and lists.",
-      sibelius: "Enter a short score and check part playback and notation.",
-      superhuman: "Use the keyboard to clear a thread and find it again later.",
+      finder:
+        "RustyFiles lets you scan a folder of photos as tiles or browse by filename in a list. It requires an Apple silicon Mac running macOS 26 or later. Nearby sharing and automatic organization are off.",
+      sibelius:
+        "MuseScore Studio lets you hear a part as you write it, whether you’re working on a guitar tab or arranging a score for an ensemble. This edition requires an Apple silicon Mac.",
+      superhuman:
+        "Agent-Native Mail puts conversations that need a reply at the front of the queue. You can work through them from the keyboard with the thread history beside your reply.",
       "apple-notes":
-        "Tag three short notes. Try finding one by a word from its body.",
+        "Memos keeps short notes and attachments in a private database on your Mac. Tags and search help you find a thought later, even if you only remember a few words.",
       chatgpt:
-        "Connect your own model first. Compare its answer to a prompt you use every week.",
+        "Open WebUI keeps chats on your Mac and lets you choose the model. You’ll need to connect a provider or run a model yourself before you can start chatting.",
       arc: "Open two projects in separate workspaces. Check which tabs return after a restart.",
       dropbox:
-        "Pair two devices and sync a test folder. Check what happens while one device is offline.",
+        "Syncthing copies folders directly between devices you pair. With no cloud copy in the middle, your devices need to be online at the same time to exchange changes.",
       pitch:
-        "Build one interactive slide in React and present it on the target display.",
+        "Open Slide lets you mix slides written in React with layouts you edit on the canvas. You can add speaker notes and present from the same app.",
       typora:
-        "Paste a Markdown table and a code block. Check the preview while editing.",
+        "StackEdit puts your Markdown beside the formatted page in a browser. You can see how a table or code block will look while keeping the source in view.",
       "google-chrome":
-        "Open a site you sign into daily. Check whether tracker blocking affects sign-in or checkout.",
+        "Brave uses Chromium and blocks ads and trackers by default. If a sign-in or checkout breaks, you can adjust Shields for that site alone.",
       onenote:
-        "Import a copy. NoteCraft edits last only while the tab stays open.",
+        "NoteCraft puts sketches and reference material beside your notes. Use a copy for short sessions because edits in this edition last only until you close the tab.",
       "google-sheets":
-        "Recreate a small sheet and check formulas and filters. This edition of Univer has no Excel import or export.",
+        "Univer Sheets saves edits on your Mac and supports formulas, filters and comments. This edition can’t import or export Excel files.",
       "vs-code":
-        "Open a sample project and check Open VSX for the extensions you rely on.",
-      warp: "Split a terminal and test your usual shell shortcuts in both panes.",
+        "VS Code (Open Source) keeps Git and the terminal in one window. Look for your extensions on Open VSX. On an Apple silicon Mac, Lapce offers Vim controls and CodeEdit has a native Swift interface.",
+      warp: "Ghostty gives you tabs and split panes in a native Mac terminal. This edition has separate settings, so you can customize it without affecting your existing Ghostty setup.",
       "claude-code":
-        "Connect a model provider. Request a small edit and review the diff before accepting it.",
+        "OpenCode lets you choose the AI provider for a coding project. Each session keeps the agent’s work together so you can review what changed.",
       manus:
-        "Inspect a local agent session before enabling channels or scheduled jobs.",
+        "OpenClaw runs agent sessions on your Mac and shows which tools each agent uses. This edition disables messaging channels and scheduled jobs.",
       conductor:
-        "Ask an agent to edit one file. Compare its explanation with the Git diff.",
+        "T3 Code puts the agent conversation beside your project files and Git changes. You can compare what the agent says it did with the code it actually changed.",
       "dbdiagram-io":
-        "Link two tables and inspect the foreign key in the generated SQL.",
+        "In drawDB, you can connect tables on a canvas and inspect the SQL for each relationship. Diagrams stay in your Desktop profile and you don’t need an account.",
       tableplus:
-        "Try a read-only query in DBeaver’s separate workspace. Check the column types.",
+        "DBeaver lets you browse tables, write SQL and move data between databases in one window. This edition opens a separate workspace and leaves existing DBeaver connections alone.",
       amplitude:
-        "Connect your PostHog Cloud project. Check that the same events and date range give the expected funnel counts.",
+        "PostHog lets you see where people drop out of a signup funnel. You’ll need a PostHog account and a PostHog Cloud project with your product’s events.",
       omnigraffle:
-        "Write a small DOT graph and check automatic layout after adding a branch.",
+        "Graphviz Online suits diagrams where the connections matter more than the exact position of each box. Describe the links in DOT and Graphviz lays out the chart.",
       midjourney:
-        "Run the starter workflow, then check the model files and memory your image workflow needs.",
+        "ComfyUI lets you build an image workflow from connected steps on a canvas. The starter runs without a model, but generating images from text requires your own model files.",
       "final-cut-pro":
-        "Cut an interview with a second camera angle and check dialogue sync across cuts.",
+        "FilmCraft lets you cut away from an interview to supporting footage while the speaker keeps talking. Its multitrack timeline also has room for music, titles and captions.",
       "ableton-live":
-        "Layer a beat and a melody. Listen for gaps when the loop repeats.",
+        "For a mix of recorded audio and MIDI, openDAW has a multitrack timeline, samplers and synthesizers. For composing MIDI parts on an Apple silicon Mac, Helio highlights the notes in your chosen scale.",
       photoshop:
         "Open a copy of a layered PSD. Edit a mask, reopen the file and compare edges and blending with the original.",
       illustrator:
         "Try a logo with nested paths. Check the curves at print size and the icon at 16 pixels.",
       notion:
-        "Recreate one project with a note and a database. Check linked records and team permissions before migrating.",
+        "AppFlowy keeps notes and databases on your Mac without an account or server. StackEdit is a simpler choice for writing in Markdown. If your team relies on shared databases and permissions, keep that work in Notion.",
       capcut:
         "Cut a vertical clip to music. Watch the last few seconds on a phone to check framing and audio sync.",
       gmail:
-        "Keep your Gmail account. Open an existing thread and check that a reply appears in Sent on both clients.",
+        "Agent-Native Mail lets you work through Gmail conversations in a keyboard-driven queue. Keep your Google account and see the full thread as you reply.",
       "google-calendar":
-        "Keep your Google account. Check a recurring meeting across time zones and compare the next occurrence on both calendars.",
+        "Agent-Native Calendar connects to Google Calendar so your schedule stays in sync. Set bookable hours and let guests pick a time that fits your week.",
       miro: "Sketch a decision tree with a teammate. Check whether you need freehand drawing or a diagram you can revise as text.",
       "premiere-pro":
-        "Cut a scene with dialogue and a music track. Check timing at each edit before committing to a full sequence.",
+        "FilmCraft brings footage, dialogue and music together on a multitrack timeline. You can cut between scenes and add titles and captions in the same project.",
       pixelmator:
         "Use one portrait with a detailed background. Compare a masked edit with a color adjustment on the raw photo.",
       lightroom:
         "Develop a backlit raw photo from your camera. Inspect shadow detail and skin tones before moving a whole shoot.",
       "after-effects":
-        "Recreate a short title sequence. Check motion timing and transparency against the footage it will cover.",
+        "EffectCraft lets you animate type and blend layers of footage. HyperFrames is a better fit for a chart or title that changes with the data and uses HTML, CSS and JavaScript.",
       indesign:
-        "Lay out a spread with a heading across columns. Check line breaks, bleed and margins on a proof.",
+        "DesignCraft flows text through columns and onto the next page. That makes it useful for reports and magazines where the copy keeps changing after layout begins.",
       acrobat:
         "Use a copy of a long PDF. Reorder two pages and check links, selectable text and protection settings.",
       powerpoint:
-        "Rebuild a slide with custom fonts and a chart. Present it on the target display and check text wrapping.",
+        "DeckCraft uses themes and reusable layouts to keep a presentation consistent. Open Slide lets you write slides as React components and edit them on a canvas.",
       excel:
-        "Copy a small worksheet with formulas. Change an input and compare totals, dates and rounding.",
+        "GridCraft links charts to the cells behind them, which is handy for tracking a budget. Univer Sheets lets you filter rows and discuss individual cells in comments.",
       word: "Format a document with headings and tables. Compare page breaks and fonts on another computer.",
       todoist:
-        "Plan three tasks with different deadlines. Track a work session and check what carries over to tomorrow.",
-      loom: "Record a short walkthrough. Check small text and microphone quality, then test who can open the link.",
+        "Super Productivity combines daily planning with a timer for each task. Your plans stay in local browser storage and you don’t need an account.",
+      loom: "Agent-Native Clips lets you share a screen recording by link. Teammates can search the transcript and jump to the part that answers their question.",
       cursor:
-        "Ask for a small change in a test project. Inspect the diff and run the tests before accepting it.",
+        "Zed lets you edit several files in one view with Git and a terminal close at hand. This edition runs on Apple silicon and keeps your personal Zed settings separate.",
       datagrip:
-        "Connect to a sample database with read-only access. Compare a query result and check column types.",
+        "DBeaver lets you query PostgreSQL, MySQL and SQLite from one workspace. You can also move data between systems without changing the connections in your existing DBeaver setup.",
       lucidchart:
         "Draw a schema with a one-to-many relationship. Decide whether you need an editable diagram, SQL or a text source.",
       tinypng:
-        "Compress a transparent logo and a photo. Compare the file sizes and inspect edges at actual size.",
+        "Squoosh shows the compressed image beside the original, so you can decide how much detail to trade for a smaller file. Drop in several images to compare sizes.",
       audition:
-        "Record speech over background audio. Listen for clipping and abrupt transitions on headphones.",
+        "Audacity works offline on an Apple silicon Mac with built-in effects. This edition disables external plug-ins and cloud sharing. SoundCraft lets you mix recorded performances with software instruments.",
       autocad:
-        "Draft a measured part and check units, dimensions and scale on a printed copy.",
+        "CADCraft focuses on 2D drafting. You can place walls by coordinate and specify exact dimensions for a floor plan or construction detail.",
       solidworks:
-        "Model a bracket with two holes. Change one dimension and check that the constraints hold.",
+        "SolidCraft remembers how you built a part. Change a dimension in the original drawing and the features that depend on it update with the model.",
       "substance-3d-painter":
-        "Paint across a UV seam. Inspect the result from several angles before texturing the entire model.",
+        "TextureCraft lets you paint directly on a 3D model, so you can place wear along the edges of a prop and see how the scuffs catch the light.",
       "substance-3d-designer":
-        "Build a repeating material and vary its scale. Check seams on a larger surface under different lighting.",
+        "MaterialCraft connects patterns and effects to build a material you can reuse. You can vary the wear on a tiled floor without painting every version from scratch.",
     },
   },
   guides: {

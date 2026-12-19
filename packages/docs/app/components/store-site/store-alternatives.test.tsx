@@ -7,6 +7,7 @@ import { docsI18nCatalog } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
+import { alternativeGuide } from "./store-alternative-guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives, alternativesForApp } from "./store-alternatives-data";
 import { appScreenshots, storeApps } from "./store-content";
@@ -312,19 +313,105 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   )?.markdown;
   assert.isDefined(markdown);
   for (const content of [html, markdown]) {
-    expect(content).toContain("https://whiteboard.puter.com/");
+    expect(content).toContain("Customize the source");
+    expect(content).toContain("How voting works in Miro");
+    expect(content.indexOf("Where they differ")).toBeLessThan(
+      content.indexOf("For a team retrospective"),
+    );
     expect(content).toContain("https://help.miro.com/");
     for (const app of ["excalidraw", "mermaid"]) {
       const get = content.indexOf("/download/#store=app/" + app);
-      expect(get).toBeGreaterThan(content.indexOf("Before you move a board"));
+      // oracle-change: Compare first, then show each editor before migration and workshop advice.
+      expect(get).toBeGreaterThan(content.indexOf("Customize the source"));
+      expect(get).toBeLessThan(content.indexOf("Moving an existing board"));
       expect(content).toContain("/apps/store/" + app + "/");
     }
   }
   const intro = html.split('id="option-excalidraw"')[0];
   expect(intro).toContain('href="#option-mermaid"');
+  expect(intro).toContain("/store-preview/brands/miro.png");
+  expect(intro).toContain("Excalidraw for live sketching");
   expect(intro).not.toContain("agentnative-app:");
   // oracle-change: Both editors now appear before any install action.
   for (const item of page.items) {
     expect(intro).toContain(item.image);
+  }
+});
+
+it.each(["capcut", "google-photos"])(
+  "offers Get in the introduction only for a single app on %s",
+  async (slug) => {
+    const path = "/apps/alternatives/" + slug + "/";
+    const page = await loader({
+      request: new Request(siteUrl + path),
+      params: { slug },
+    });
+    if (!("title" in page)) throw new Error("Expected a comparison");
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter initialEntries={[path]}>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const firstAction = html.indexOf("/download/#store=app/");
+    expect(firstAction).toBeGreaterThan(0);
+
+    const app = slug === "capcut" ? "FilmCraft" : "Immich";
+    expect(page.title).toContain(app);
+    expect(page.title).toContain(
+      slug === "capcut" ? "CapCut" : "Google Photos",
+    );
+    const table = html.indexOf('role="table"');
+    const walkthrough = html.indexOf('id="option-' + app.toLowerCase() + '"');
+    expect(table).toBeGreaterThan(firstAction);
+    expect(walkthrough).toBeGreaterThan(table);
+    const firstNote = page.reading?.notes[0];
+    const perspective = page.reading?.perspective;
+    assert.isDefined(firstNote);
+    assert.isDefined(perspective);
+    expect(html.indexOf(firstNote.title)).toBeGreaterThan(walkthrough);
+    expect(html.indexOf(perspective.heading)).toBeGreaterThan(firstAction);
+    expect(html.indexOf(perspective.heading)).toBeLessThan(table);
+    const markdown = buildAlternativesPages(undefined).find(
+      (entry) => entry.path === path,
+    )?.markdown;
+    assert.isDefined(markdown);
+    expect(markdown).toContain(perspective.text);
+    assert.isDefined(perspective.source);
+    expect(html).toContain(perspective.source.url);
+    expect(markdown).toContain(perspective.source.url);
+
+    expect(page.description).not.toContain("x64");
+    expect(html).not.toContain("**");
+    const opening = html.split("<h1")[0];
+    expect(opening).toContain("/store-preview/brands/" + slug + ".png");
+    expect(opening).toContain("/store-preview/icons/");
+    expect(firstAction).toBeLessThan(html.indexOf('src="' + page.shot.src));
+    expect(
+      html.split("/download/#store=app/" + app.toLowerCase()),
+    ).toHaveLength(2);
+  },
+);
+
+it("keeps English editorial perspectives out of localized comparison guides", () => {
+  const pages = buildAlternativesPages(undefined);
+  for (const slug of [
+    "miro",
+    "lucidchart",
+    "google-photos",
+    "capcut",
+    "vs-code",
+  ]) {
+    const perspective = alternativeGuide(slug)?.perspective;
+    assert.isDefined(perspective);
+    const path = "/apps/alternatives/" + slug + "/";
+    const variants = pages.filter((entry) => entry.path.endsWith(path));
+    expect(variants).toHaveLength(DOCS_LOCALES.length);
+    expect(
+      variants
+        .filter((entry) => entry.markdown?.includes(perspective.heading))
+        .map((entry) => entry.path),
+    ).toEqual([path]);
   }
 });

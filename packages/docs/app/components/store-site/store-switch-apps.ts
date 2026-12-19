@@ -1,0 +1,373 @@
+import type { Reading } from "./store-alternative-guides";
+
+export const appsGuides: Partial<Record<string, Reading>> = {
+  outlook: {
+    lead: "The Agent-Native edition of MailCraft opens an offline sample inbox. It’s a way to try the reading pane and calendar layout. Keep Outlook connected if you need to answer real mail today.",
+    options: {
+      mailcraft: {
+        fit: "Explore a sample mailbox offline.",
+        detail:
+          "Open a long sample thread, then switch to the calendar and back. Try the Split inbox mod if newsletters crowd out personal mail. A good result here tells you how the layout feels. It can’t tell you whether your company allows another app to sign in.",
+      },
+    },
+    notes: [
+      {
+        title: "Need a live Microsoft 365 inbox?", // i18n-ignore: English editorial edition only.
+        detail:
+          "The separate MailCraft public beta lists Microsoft 365, Outlook.com and IMAP support. Check the account instructions for that release before you try it. With a work account, confirm your organization allows the connection.",
+        label: "MailCraft beta and account support", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/UCSLabs/mailcraft",
+      },
+      {
+        title: "What about shared calendars?", // i18n-ignore: English editorial edition only.
+        detail:
+          "Thunderbird can connect to Microsoft mail, but its desktop guide lists Exchange and Graph calendar and address book support as future work. If you manage someone else’s meetings, keep Outlook available for those changes.",
+        label: "Thunderbird’s Microsoft account guide", // i18n-ignore: English editorial edition only.
+        url: "https://support.mozilla.org/en-US/kb/thunderbird-and-exchange",
+      },
+    ],
+  },
+  "premiere-pro": {
+    lead: "FilmCraft is easiest to try on a new cut. If a client expects an editable Premiere project back, keep working in Premiere until you’ve agreed on a different handoff.",
+    options: {
+      filmcraft: {
+        fit: "Cut an interview on a multitrack timeline.",
+        detail:
+          "Start with a sentence of dialogue. Cover the middle with a second shot while the voice continues, lower the music under the speech and add a caption. Play the export on the delivery device and listen for a jump in the voice at either cut.",
+      },
+    },
+    notes: [
+      {
+        title: "Keep an editable copy", // i18n-ignore: English editorial edition only.
+        detail:
+          "In Premiere, open File → Project Manager, select the sequences you need and choose Collect Files and Copy to New Location. Reopen the copy in Premiere and check for missing media. A rendered movie is useful as a reference but you’ll lose access to the individual cuts in that file.",
+        label: "Adobe’s project collection instructions", // i18n-ignore: English editorial edition only.
+        url: "https://helpx.adobe.com/premiere/desktop/organize-media/create-projects/move-project-to-another-computer.html",
+      },
+      {
+        title: "Check MP4 delivery first", // i18n-ignore: English editorial edition only.
+        detail:
+          "Our test of FilmCraft’s web editor produced a playable MOV, but the MP4 export failed. Your build may behave differently. Export ten seconds with sound and captions and try the actual upload destination before you cut the full interview.",
+        label: "FilmCraft’s export formats and MP4 notes", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/filmcraft/blob/main/crates/export/README.md",
+      },
+    ],
+  },
+  chatgpt: {
+    lead: "Open WebUI lets you choose which model answers. You’ll need to run one yourself or connect a provider. If you want to start chatting without setting up either, ChatGPT is simpler.",
+    options: {
+      "open-webui": {
+        fit: "Choose a model for each conversation.",
+        detail:
+          "For a first comparison, give two models the same public meeting agenda and ask each to list only decisions that still need a vote. The optional Compare answers mod highlights wording changes. Check the decisions against the agenda before trusting either reply.",
+      },
+    },
+    notes: [
+      {
+        title: "Where does a prompt go?", // i18n-ignore: English editorial edition only.
+        detail:
+          "This edition stores chat history on your Mac. A hosted model still receives the text you send it and its provider may charge for use. For local processing, connect a model running on your own computer and leave external tools such as web search off.",
+        label: "Open WebUI’s local and hosted model options", // i18n-ignore: English editorial edition only.
+        url: "https://docs.openwebui.com/alternatives/chatgpt/",
+      },
+      {
+        title: "Planning to offer it to a team?", // i18n-ignore: English editorial edition only.
+        detail:
+          "Open WebUI’s current license places conditions on changing or removing its branding. Check the license for the version you plan to distribute before promising your team a custom-branded chat app.",
+        label: "Open WebUI’s license terms", // i18n-ignore: English editorial edition only.
+        url: "https://docs.openwebui.com/license/",
+      },
+    ],
+  },
+  omnigraffle: {
+    lead: "Graphviz Online works well when you know which boxes connect and want the computer to place them. Keep OmniGraffle for a floor plan where moving a wall changes the meaning.",
+    options: {
+      graphviz: {
+        fit: "Turn a list of handoffs into a diagram.",
+        detail:
+          "Paste the example into Graphviz Online. Both the editor and the lawyer need to sign off before publication. Delete both lines that mention Legal and see how the other boxes move. Keep the text alongside the exported image so you can revise the process later.",
+        example:
+          "digraph {\n  Draft -> Editor;\n  Draft -> Legal;\n  Editor -> Publish;\n  Legal -> Publish;\n}",
+      },
+    },
+    notes: [
+      {
+        title: "Fit the same chart on a slide", // i18n-ignore: English editorial edition only.
+        detail:
+          "In the example below, add the line “rankdir=LR” just inside the opening brace to lay out the steps from left to right. If you find yourself nudging every box to match an existing page, a manual drawing canvas will save time.",
+        label: "How Graphviz lays out directed graphs", // i18n-ignore: English editorial edition only.
+        url: "https://graphviz.org/docs/layouts/dot/",
+      },
+    ],
+  },
+  "google-chrome": {
+    lead: "Brave uses Chromium and blocks ads and trackers by default. Try it alongside Chrome for a day with your usual extensions before making it your default browser.",
+    options: {
+      brave: {
+        fit: "Adjust privacy controls for one site at a time.",
+        detail:
+          "If a checkout stalls, open Shields from the lion icon and try a less restrictive setting for that site. Reload and check your cart before submitting anything again. Restore the protection afterward and see whether the problem returns.",
+      },
+    },
+    notes: [
+      {
+        title: "Bring one Chrome profile across", // i18n-ignore: English editorial edition only.
+        detail:
+          "In Brave’s settings, look for the option to import bookmarks and settings. Choose the Chrome profile you use most. Check a nested bookmark folder, then test your password manager on a familiar site. Chrome passwords may require a separate transfer, so keep your original profile available.",
+        label: "Brave’s import instructions", // i18n-ignore: English editorial edition only.
+        url: "https://support.brave.app/hc/en-us/articles/360019782291-How-do-I-import-or-export-browsing-data",
+      },
+      {
+        title: "Which extensions matter?", // i18n-ignore: English editorial edition only.
+        detail:
+          "Brave supports Chrome extensions. Start with the one you rely on most, such as a work sign-in tool. Check the entire sign-in process, including the return to your work app, before bringing over the rest.",
+        label: "Brave’s comparison with Chrome", // i18n-ignore: English editorial edition only.
+        url: "https://brave.com/compare/chrome-vs-brave/",
+      },
+    ],
+  },
+  finder: {
+    lead: "RustyFiles is for Apple silicon Macs running macOS 26 or later. Try it alongside Finder if you switch between browsing photos by sight and checking filenames in a list. Nearby sharing and automatic organization are off in this edition.",
+    options: {
+      rustyfiles: {
+        fit: "Check two folders before handing off photos.",
+        detail:
+          "Make two copies of a small folder. Leave one photo out of the second copy and crop another without changing its name. Use the Compare folders mod from the menu bar and see whether you can distinguish the missing photo from the edited one.",
+      },
+    },
+    notes: [
+      {
+        title: "Do you organize projects with tags?", // i18n-ignore: English editorial edition only.
+        detail:
+          "Finder lets one file appear under several tags without making copies. Pick a file with two tags and locate it from each tag in Finder. If browsing folders in RustyFiles takes longer for the same task, keep Finder’s sidebar for those projects.",
+        label: "Apple’s Finder organization guide", // i18n-ignore: English editorial edition only.
+        url: "https://support.apple.com/guide/mac-help/organize-your-files-in-the-finder-mchle9f0a1b2/mac",
+      },
+    ],
+  },
+  dropbox: {
+    lead: "Syncthing copies folders between devices you pair. Two laptops can exchange changes when both are online. If a client just needs a download link, a hosted folder is easier.",
+    options: {
+      syncthing: {
+        fit: "Keep a working folder on two computers.",
+        detail:
+          "Try a folder of sample photos. With one computer asleep, add a picture to the other. Wake the first computer, wait for both to show the folder is up to date and open the new picture. That delay matters if you usually close your laptop before leaving the office.",
+      },
+    },
+    notes: [
+      {
+        title: "Pair the computers first", // i18n-ignore: English editorial edition only.
+        detail:
+          "Add each computer as a remote device on the other. Share a small folder with the second device and accept it there, choosing an empty destination. Start outside your existing Dropbox folder to keep the two sync tools from acting on the same files.",
+        label: "Syncthing’s setup walkthrough", // i18n-ignore: English editorial edition only.
+        url: "https://docs.syncthing.net/intro/getting-started",
+      },
+      {
+        title: "Can you recover a deleted file?", // i18n-ignore: English editorial edition only.
+        detail:
+          "Deletions travel to the other computer too. Keep a separate backup and practice restoring one file. Syncthing also offers file versioning if you want to retain older copies of files changed by another device.",
+        label: "Syncthing on backups and versioning", // i18n-ignore: English editorial edition only.
+        url: "https://docs.syncthing.net/users/faq.html",
+      },
+    ],
+  },
+  superhuman: {
+    lead: "Agent-Native Mail puts conversations that need a reply near the front of a keyboard-driven queue. Try it if your main goal is getting through unanswered mail. If you depend on several custom inboxes, compare how they sort the same messages first.",
+    options: {
+      mail: {
+        fit: "Work down a reply queue with the thread in view.",
+        detail:
+          "Start with a conversation that contains two questions several messages apart. Draft a reply to the latest one. Try the Unanswered questions mod to see if it catches the earlier request, then check the thread yourself before sending.",
+      },
+    },
+    notes: [
+      {
+        title: "Which messages should come first?", // i18n-ignore: English editorial edition only.
+        detail:
+          "Superhuman’s Split Inbox gives different kinds of mail their own views. Pick a direct request, a newsletter and an automated receipt. Compare where each appears in your current splits with the order you get from the Priority Inbox mod. Can you still find the receipt when you need it?",
+        label: "How Superhuman’s default splits work", // i18n-ignore: English editorial edition only.
+        url: "https://help.superhuman.com/hc/en-us/articles/46005619081101-Default-Split-Inbox",
+      },
+    ],
+  },
+  gmail: {
+    lead: "Agent-Native Mail gives you another way to work through Gmail. You keep your Google account and address. If you’re looking to move your mailbox away from Google, changing the reading app alone won’t do that.",
+    options: {
+      mail: {
+        fit: "Keep the conversation beside your reply.",
+        detail:
+          "Try the Split Reading Pane mod on a long thread. Find the original request, then use Docked Compose to keep your draft visible while you look up a date in another conversation. Check that you can get back to the right thread without losing your place.",
+      },
+    },
+    notes: [
+      {
+        title: "If all you want is faster navigation", // i18n-ignore: English editorial edition only.
+        detail:
+          "In Gmail on a computer, open Settings → See all settings → General. Turn on keyboard shortcuts and save. Try j and k to move between conversations and r to reply. You may already have the speed you want.",
+        label: "Gmail’s keyboard shortcuts", // i18n-ignore: English editorial edition only.
+        url: "https://support.google.com/mail/answer/6594?hl=en",
+      },
+      {
+        title: "Where does archived mail go?", // i18n-ignore: English editorial edition only.
+        detail:
+          "Archive a low-priority thread and look for it in Gmail’s All Mail. It should leave the inbox and remain searchable. If clearing a queue is part of your routine, check that the action you use in the new app leaves that same trail.",
+        label: "How Gmail handles archived messages", // i18n-ignore: English editorial edition only.
+        url: "https://support.google.com/mail/answer/6576?hl=en",
+      },
+    ],
+  },
+  loom: {
+    lead: "Agent-Native Clips suits a walkthrough where viewers need to find one answer quickly. If you already share Loom videos with restricted audiences, check who can open a Clips link before moving a private recording.",
+    options: {
+      clips: {
+        fit: "Turn a screen recording into a searchable walkthrough.",
+        detail:
+          "Record a short demo with a distinctive phrase such as “quarterly travel allowance” halfway through. Search the transcript for that phrase and jump to the match. If the relevant screen only appears a few seconds later, show the screen before saying its name on the next take.",
+      },
+    },
+    notes: [
+      {
+        title: "Who can watch a forwarded link?", // i18n-ignore: English editorial edition only.
+        detail:
+          "Look at Link Settings on a Loom video you already share. Record a harmless sample in Clips and open its link in a signed-out window. If you need access limited to named teammates, verify an authorized viewer can watch and an outside viewer can’t before sharing real footage.",
+        label: "Loom’s video permissions", // i18n-ignore: English editorial edition only.
+        url: "https://support.atlassian.com/loom/docs/manage-the-permissions-and-privacy-of-your-videos",
+      },
+    ],
+  },
+  "google-calendar": {
+    lead: "Agent-Native Calendar connects to Google Calendar. You can try a different scheduling view while your team keeps using Google. If you only need a booking page, check the appointment schedules already available to your account.",
+    options: {
+      calendar: {
+        fit: "Plan around a busy week.",
+        detail:
+          "Use the Focus Blocks mod to set aside writing time. With Conflict Preview, try moving a meeting into that block and then to a free afternoon. Check the final time in Google Calendar before relying on the new view for your next invitation.",
+      },
+    },
+    notes: [
+      {
+        title: "When Google Calendar is enough", // i18n-ignore: English editorial edition only.
+        detail:
+          "With an appointment schedule in Google Calendar, you set availability and share a booking page. Open yours as a guest and check how long each appointment lasts and how far ahead people can book. If those controls cover your needs, there’s little reason to move.",
+        label: "Google’s appointment schedules", // i18n-ignore: English editorial edition only.
+        url: "https://support.google.com/calendar/answer/11608416?hl=en",
+      },
+      {
+        title: "Can guests book over a personal event?", // i18n-ignore: English editorial edition only.
+        detail:
+          "Google checks calendars selected for conflicts. Mark a sample event busy on a second calendar and check the same time on both booking pages. If it still appears open on either page, review which calendars it checks before sending the link.",
+        label: "Google’s conflict settings", // i18n-ignore: English editorial edition only.
+        url: "https://support.google.com/calendar/answer/16287054?hl=en",
+      },
+    ],
+  },
+  todoist: {
+    lead: "Super Productivity pairs a daily planner with a timer for each task. It’s a good place to find out why a morning of short tasks takes all day. Keep Todoist available while you check recurring dates and reminders.",
+    options: {
+      "super-productivity": {
+        fit: "Compare the time you planned with the time you spent.",
+        detail:
+          "Give a task a 20-minute estimate and run its timer while you work. If it takes 35 minutes, make room for that extra time in tomorrow’s plan. Try the Reschedule overdue tasks mod on a missed work session and check that the final deadline stays put.",
+      },
+    },
+    notes: [
+      {
+        title: "Keep a record of one project", // i18n-ignore: English editorial edition only.
+        detail:
+          "Export a project as a CSV file from Todoist. Use it as a checklist while you recreate a few tasks. Include a subtask and a recurring task, then complete one occurrence and check the next date. A CSV export alone doesn’t guarantee the new app can import those rules.",
+        label: "Todoist’s CSV instructions", // i18n-ignore: English editorial edition only.
+        url: "https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN",
+      },
+      {
+        title: "Where will tomorrow’s plan be?", // i18n-ignore: English editorial edition only.
+        detail:
+          "Super Productivity stores tasks locally by default. If you normally plan on a laptop and check tasks on a phone, confirm your sync setup shows the same completed task on both devices before relying on it away from home.",
+        label: "Super Productivity’s storage and sync policy", // i18n-ignore: English editorial edition only.
+        url: "https://super-productivity.com/privacy/",
+      },
+    ],
+  },
+  pixelmator: {
+    lead: "For a layered portrait, start with PhotoCraft. For a whole shoot of RAW files, start with LightCraft. If you mainly assemble finished images into a layout, try Compositor.",
+    options: {
+      compositor: {
+        fit: "Arrange finished images in layers.",
+        detail:
+          "Place a portrait and a background on separate layers. Zoom in to line up the subject, then use the Navigator to check the full composition. Save a second layout and use the Compare edits mod to judge the crop.",
+      },
+      photocraft: {
+        fit: "Retouch a portrait and refine a mask.",
+        detail:
+          "Put the cutout over white and then over black. Look around hair and glasses for a bright or dark outline. The Check fringes mod helps with this step. Save and reopen the project to make sure you can still paint on the mask.",
+      },
+      lightcraft: {
+        fit: "Develop a set of RAW photos.",
+        detail:
+          "Choose three frames from the same session. Apply a consistent look, then correct exposure on just the darkest frame. Use the Blink compare mod to check the eyes at the same magnification before choosing your final shot.",
+      },
+    },
+    notes: [
+      {
+        title: "Will your layers survive the move?", // i18n-ignore: English editorial edition only.
+        detail:
+          "Keep the original Pixelmator project. Export a PSD copy of a file with text, a mask and an adjustment. In the new editor, change a word and paint on the mask. A picture can look exactly right even when the layers you need have been flattened.",
+        label: "Krita’s explanation of PSD compatibility", // i18n-ignore: English editorial edition only.
+        url: "https://docs.krita.org/en/general_concepts/file_formats/file_psd.html",
+      },
+    ],
+  },
+  datagrip: {
+    lead: "DBeaver can query PostgreSQL, MySQL and SQLite in one workspace. To see how the editor handles revisions, try comparing two versions of the same query before moving your connections.",
+    options: {
+      dbeaver: {
+        fit: "Check changes across two query results.",
+        detail:
+          "Run each statement below separately in SQLite and keep the two result tabs open. With the Compare results mod, check that order 41 changed amount and order 42 stayed the same. Then try your usual query with a stable ID in every row.",
+        example:
+          "SELECT 41 AS id, 12 AS amount UNION ALL SELECT 42, 8;\nSELECT 41 AS id, 15 AS amount UNION ALL SELECT 42, 8;",
+      },
+    },
+    notes: [
+      {
+        title: "Moving data between databases", // i18n-ignore: English editorial edition only.
+        detail:
+          "DBeaver’s transfer wizard can copy rows between tables. Try a few records in an empty test table first. Compare the row count, a timestamp and a value with leading zeros before copying the rest. Check the destination column types if any values changed.",
+        label: "DBeaver’s data transfer guide", // i18n-ignore: English editorial edition only.
+        url: "https://dbeaver.com/docs/dbeaver/Data-transfer/",
+      },
+      {
+        title: "Which comparison tool are you getting?", // i18n-ignore: English editorial edition only.
+        detail:
+          "DBeaver documents its own Data Compare feature for Enterprise and Ultimate editions. The optional Agent-Native mod below compares two open query results. If you need to synchronize entire tables, check the edition and workflow before switching.",
+        label: "DBeaver’s Data Compare editions", // i18n-ignore: English editorial edition only.
+        url: "https://dbeaver.com/docs/dbeaver/Data-compare/",
+      },
+    ],
+  },
+  "google-docs": {
+    lead: "WordCraft 0.21.0 supports tracked changes for reviewers who take turns. Keep Google Docs if two people need to write in the same document at once. This version of WordCraft has no live coauthoring.",
+    options: {
+      wordcraft: {
+        fit: "Review one revision at a time.",
+        detail:
+          "Ask each reviewer to pass a single revised file to the next person. Include the reviewer’s name and date in the filename. If you receive two versions in parallel, compare the edits before anyone starts a third round.",
+      },
+    },
+    notes: [
+      {
+        title: "Make a small test document", // i18n-ignore: English editorial edition only.
+        detail:
+          "In Google Docs, add a comment and suggest a wording change in a short document. Use File → Download and choose Microsoft Word (.docx). Keep the original in Drive while you review the downloaded copy.",
+        label: "Google’s file download instructions", // i18n-ignore: English editorial edition only.
+        url: "https://support.google.com/docs/answer/49114?hl=en",
+      },
+      {
+        title: "Check the return trip", // i18n-ignore: English editorial edition only.
+        detail:
+          "In WordCraft, turn on tracked changes, replace one sentence and save a new Word file. Google Docs converts tracked changes into suggestions. Open the revised file in Docs and try accepting one change while rejecting another. Check that the comment still points to the right sentence and the reviewers’ names are intact before you send a longer draft.",
+        label: "How Google Docs handles suggested edits", // i18n-ignore: English editorial edition only.
+        url: "https://support.google.com/docs/answer/6033474?hl=en",
+      },
+    ],
+  },
+};

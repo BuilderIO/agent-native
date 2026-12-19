@@ -32,7 +32,11 @@ export function AppIcon({ app, size }: { app: App; size: number }) {
       width={size}
       height={size}
       alt=""
-      className="shrink-0 object-contain"
+      className={
+        app.id === "immich"
+          ? "shrink-0 rounded-[22%] object-contain"
+          : "shrink-0 object-contain"
+      }
       style={{ width: size, height: size }}
     />
   );
