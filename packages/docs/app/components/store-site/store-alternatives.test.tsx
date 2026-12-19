@@ -216,7 +216,7 @@ it.each([
         expect(content).toContain(url);
       for (const [heading] of choice.rows) expect(content).toContain(heading);
       expect(content.indexOf("Where they differ")).toBeLessThan(
-        content.indexOf(choice.voices[0]!.url),
+        content.indexOf(choice.voices[0].url),
       );
     }
   },

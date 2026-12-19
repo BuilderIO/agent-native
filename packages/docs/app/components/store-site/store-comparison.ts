@@ -98,7 +98,7 @@ export function comparisonPage(
     choice,
     decision,
     primaryId: primary.id,
-    shot: choice?.artwork ?? appScreenshots(primary)[0] ?? cover.shot,
+    shot: choice?.artwork ?? appScreenshots(primary).at(0) ?? cover.shot,
     imageAlt: decision?.alt ?? primary.name,
     hub: copy.hub,
     appsLabel: store.apps,
