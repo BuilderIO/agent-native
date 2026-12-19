@@ -135,6 +135,8 @@ pub struct FeatureConfig {
     pub whisper_model_enabled: bool,
     #[serde(default = "default_whisper_model_id")]
     pub whisper_model_id: String,
+    #[serde(default)]
+    pub keep_meeting_audio: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -241,6 +243,7 @@ impl Default for FeatureConfig {
             screen_memory: ScreenMemoryConfig::default(),
             whisper_model_enabled: default_whisper_model_enabled(),
             whisper_model_id: default_whisper_model_id(),
+            keep_meeting_audio: false,
         }
     }
 }
@@ -382,6 +385,9 @@ pub async fn set_feature_config(
     }
     let capture_changed = previous.show_in_screen_capture != config.show_in_screen_capture;
     save_config(&app, &config)?;
+    if previous.keep_meeting_audio && !config.keep_meeting_audio {
+        crate::meeting_audio::meeting_audio_discard(None);
+    }
     if capture_changed {
         crate::util::reapply_capture_exclusion_to_overlays(&app);
     }
@@ -420,6 +426,24 @@ fn rewind_capture_contract_changed(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn meeting_audio_requires_an_explicit_opt_in() {
+        assert!(!FeatureConfig::default().keep_meeting_audio);
+        let mut legacy = serde_json::to_value(FeatureConfig::default()).unwrap();
+        legacy.as_object_mut().unwrap().remove("keepMeetingAudio");
+        assert!(
+            !serde_json::from_value::<FeatureConfig>(legacy.clone())
+                .unwrap()
+                .keep_meeting_audio
+        );
+        legacy["keepMeetingAudio"] = serde_json::json!(true);
+        assert!(
+            serde_json::from_value::<FeatureConfig>(legacy)
+                .unwrap()
+                .keep_meeting_audio
+        );
+    }
 
     #[test]
     fn screen_memory_config_defaults_agent_handoff_fields_when_loading_legacy_json() {

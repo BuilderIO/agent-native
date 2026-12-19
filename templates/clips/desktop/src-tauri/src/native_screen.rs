@@ -10139,6 +10139,65 @@ fn probe_local_media_duration_ms(_path: &Path) -> Result<u128, String> {
     Err("local media duration probing is only available on macOS".into())
 }
 
+pub(crate) async fn upload_meeting_file(
+    client: &reqwest::Client,
+    server_url: &str,
+    recording_id: &str,
+    auth_token: &str,
+    cookie: &str,
+    path: &Path,
+    mime_type: &str,
+    duration_ms: u128,
+    revoked: &tokio::sync::watch::Receiver<()>,
+) -> Result<(), String> {
+    let total_bytes = std::fs::metadata(path)
+        .map_err(|e| format!("upload file is missing: {e}"))?
+        .len();
+    let total_bytes_usize =
+        usize::try_from(total_bytes).map_err(|_| "upload file is too large".to_string())?;
+    if total_bytes_usize == 0 {
+        return Err("upload file is empty".into());
+    }
+    let total_chunks = total_bytes_usize / UPLOAD_CHUNK_BYTES;
+    let total_posts = total_chunks + 1;
+    let mut file = File::open(path).map_err(|e| format!("upload file open failed: {e}"))?;
+    for index in 0..total_posts {
+        let is_final = index == total_chunks;
+        if revoked.has_changed().unwrap_or(true) {
+            return Err("meeting audio upload revoked".into());
+        }
+        let remaining = total_bytes_usize - index * UPLOAD_CHUNK_BYTES;
+        let mut buffer = vec![0_u8; remaining.min(UPLOAD_CHUNK_BYTES)];
+        file.read_exact(&mut buffer)
+            .map_err(|e| format!("upload file read failed: {e}"))?;
+        send_upload_post_with_attempt(
+            client,
+            server_url,
+            recording_id,
+            auth_token,
+            cookie,
+            index,
+            total_posts,
+            is_final,
+            is_final.then_some(duration_ms),
+            mime_type,
+            None,
+            None,
+            true,
+            false,
+            NativeUploadMode::Streaming,
+            false,
+            is_final.then_some(total_bytes),
+            None,
+            None,
+            None,
+            buffer,
+        )
+        .await?;
+    }
+    Ok(())
+}
+
 async fn upload_prepared_recording_file(
     app: &AppHandle,
     prepared: &PreparedRecordingFile,

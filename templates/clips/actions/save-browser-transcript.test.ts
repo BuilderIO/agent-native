@@ -360,6 +360,69 @@ describe("save-browser-transcript", () => {
     expect(mocks.insert).not.toHaveBeenCalled();
   });
 
+  describe("a desktop meeting whose audio was transcribed", () => {
+    const cloudTranscript = {
+      status: "ready",
+      fullText: "Nevil: hello\n\nSpeaker B: hi",
+      segmentsJson:
+        '[{"startMs":0,"endMs":1000,"text":"hello","speaker":"Nevil"}]',
+      source: "meeting-audio",
+    };
+    const flush = {
+      recordingId: "rec-1",
+      fullText: "Me: hello\n\nThem: hi",
+      source: "whisper" as const,
+      segments: [{ startMs: 0, endMs: 1000, text: "hello", source: "mic" }],
+      overwriteReady: true,
+    };
+
+    it("keeps the transcript with speakers over a late live flush", async () => {
+      mocks.rows = [
+        [recordingRow({ ownerEmail: "owner@example.com" })],
+        [cloudTranscript],
+      ];
+
+      const result = await saveBrowserTranscript.run(flush as never);
+
+      expect(result).toMatchObject({
+        status: "skipped",
+        reason: "Transcript from the meeting audio is kept",
+      });
+      expect(mocks.update).not.toHaveBeenCalled();
+      expect(mocks.insert).not.toHaveBeenCalled();
+    });
+
+    it("keeps audio that wins the race with the first live insert", async () => {
+      const values = insertValues([]);
+      mocks.insert.mockReturnValue({ values });
+      mocks.rows = [[recordingRow()], [], [], [cloudTranscript]];
+      expect(await saveBrowserTranscript.run(flush as never)).toMatchObject({
+        status: "skipped",
+        reason: "Transcript from the meeting audio is kept",
+      });
+      expect(mocks.track).not.toHaveBeenCalled();
+    });
+
+    it("still lets the live capture replace its own draft", async () => {
+      const set = vi.fn(() => ({
+        where: vi.fn(() => ({
+          returning: vi.fn(async () => [{ recordingId: "rec-1" }]),
+        })),
+      }));
+      mocks.update.mockReturnValue({ set });
+      mocks.rows = [
+        [recordingRow({ ownerEmail: "owner@example.com" })],
+        [{ ...cloudTranscript, source: null }],
+        [],
+      ];
+
+      const result = await saveBrowserTranscript.run(flush as never);
+
+      expect(result).toMatchObject({ status: "ready" });
+      expect(set).toHaveBeenCalled();
+    });
+  });
+
   it("does not report transcript save success before finalization is accepted", async () => {
     mocks.insert.mockReturnValue({ values: insertValues() });
     mocks.rows = [

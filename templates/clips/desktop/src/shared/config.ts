@@ -135,6 +135,7 @@ export interface FeatureConfig {
   screenMemory: ScreenMemoryConfig;
   whisperModelEnabled: boolean;
   whisperModelId: string;
+  keepMeetingAudio?: boolean;
 }
 
 export function useFeatureConfig() {

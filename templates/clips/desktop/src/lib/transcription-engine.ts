@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 
+import { discardMeetingAudio } from "./meeting-audio";
 import { allocateVoiceRunId } from "./voice-dictation-lifecycle";
 
 export type TranscriptSource = "mic" | "system";
@@ -292,11 +293,12 @@ export async function restartTranscriptionEngine(
   runId: number = allocateVoiceRunId(),
   localModel: LocalTranscriptionModel | null = null,
   yieldToActive: boolean = false,
+  meetingAudioKey: string | null = null,
 ): Promise<void> {
   const yieldArgs = yieldToActive ? { yieldToActive: true } : {};
   if (engine === "whisper") {
     await invoke("audio_transcription_start", {
-      meetingId: null,
+      ...(meetingAudioKey ? { meetingAudioKey } : {}),
       locale: recordingTranscriptionLanguage(),
       micDeviceId: mic?.deviceId || null,
       micDeviceLabel: mic?.label || null,
@@ -327,6 +329,7 @@ export async function startTranscriptionEngine(opts: {
   canContinue?: () => boolean;
   localModel?: LocalTranscriptionModel | null;
   yieldToActive?: boolean;
+  meetingAudioKey?: string | null;
 }): Promise<TranscriptionEngine> {
   const captureSystem = opts.captureSystem ?? true;
   const emitPartials = opts.emitPartials ?? true;
@@ -348,6 +351,7 @@ export async function startTranscriptionEngine(opts: {
       runId,
       localModel,
       yieldToActive,
+      opts.meetingAudioKey,
     );
     return "whisper";
   } catch (err) {
@@ -376,6 +380,7 @@ export async function startTranscriptionEngine(opts: {
           runId,
           localModel,
           yieldToActive,
+          opts.meetingAudioKey,
         );
         return "whisper";
       } catch (defaultMicErr) {
@@ -390,6 +395,7 @@ export async function startTranscriptionEngine(opts: {
         fallbackMic = undefined;
       }
     }
+    if (opts.meetingAudioKey) await discardMeetingAudio(opts.meetingAudioKey);
     try {
       assertCanContinue();
       await restartTranscriptionEngine(

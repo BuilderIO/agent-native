@@ -368,35 +368,38 @@ describe("post-finalize worker", () => {
     );
   });
 
-  it("hands a regenerate the import it was accepted against", async () => {
-    mockReadBody.mockResolvedValue({
-      recordingId: "rec-1",
-      kind: "transcript",
-      token: "valid-token",
-      regenerate: true,
-      replaceImportId: "import-1",
-    });
-    mockDb.select.mockImplementationOnce(() => {
-      const builder = {
-        from: vi.fn(() => builder),
-        where: vi.fn(() => builder),
-        limit: vi.fn(async () => [
-          { id: "rec-1", ownerEmail: "owner@example.test", status: "ready" },
-        ]),
-      };
-      return builder;
-    });
+  it.each(["import-1", null])(
+    "pins regeneration to the original import or live draft (%s)",
+    async (replaceImportId) => {
+      mockReadBody.mockResolvedValue({
+        recordingId: "rec-1",
+        kind: "transcript",
+        token: "valid-token",
+        regenerate: true,
+        replaceImportId,
+      });
+      mockDb.select.mockImplementationOnce(() => {
+        const builder = {
+          from: vi.fn(() => builder),
+          where: vi.fn(() => builder),
+          limit: vi.fn(async () => [
+            { id: "rec-1", ownerEmail: "owner@example.test", status: "ready" },
+          ]),
+        };
+        return builder;
+      });
 
-    await handler({} as any);
+      await handler({} as Parameters<typeof handler>[0]);
 
-    expect(requestTranscript.run).toHaveBeenCalledWith({
-      recordingId: "rec-1",
-      force: true,
-      retryAttempt: undefined,
-      regenerate: true,
-      replaceImportId: "import-1",
-    });
-  });
+      expect(requestTranscript.run).toHaveBeenCalledWith({
+        recordingId: "rec-1",
+        force: true,
+        retryAttempt: undefined,
+        regenerate: true,
+        replaceImportId,
+      });
+    },
+  );
 
   it("claims a Loom import before running its side effects", async () => {
     mockReadBody.mockResolvedValue({

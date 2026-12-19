@@ -105,6 +105,24 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
 }
 
+function coversProviderText(
+  text: string,
+  segments: JoinedTranscriptSegment[],
+): boolean {
+  let rest = text.trim();
+  for (const { speaker, text: line } of segments) {
+    if (speaker && !rest.startsWith(line)) {
+      const prefix = [`${speaker}:`, `Speaker ${speaker}:`].find((label) =>
+        rest.startsWith(label),
+      );
+      if (prefix) rest = rest.slice(prefix.length).trimStart();
+    }
+    if (!rest.startsWith(line)) return false;
+    rest = rest.slice(line.length).trimStart();
+  }
+  return !rest;
+}
+
 /**
  * Stitches per-chunk results into one transcript on the recording timeline.
  * Provider timestamps drift past the end of long audio, so each segment is
@@ -113,6 +131,9 @@ function clamp(value: number, min: number, max: number): number {
 export function joinChunkTranscripts(
   chunks: TimedChunk[],
   results: ProviderTranscriptResult[],
+  attributeSpeakers?: (
+    segments: JoinedTranscriptSegment[],
+  ) => JoinedTranscriptSegment[],
 ): JoinedTranscript {
   const texts: string[] = [];
   const segments: JoinedTranscriptSegment[] = [];
@@ -136,11 +157,53 @@ export function joinChunkTranscripts(
       .sort((a, b) => a.startMs - b.startMs);
 
     const normalized = normalizeProviderTranscript(result.text, chunkSegments);
+    const attributed = attributeSpeakers?.(normalized.segments);
+    const fullyTimed =
+      attributed?.length &&
+      coversProviderText(normalized.fullText, normalized.segments);
     if (normalized.fullText) {
-      texts.push(normalized.fullText);
+      texts.push(
+        attributed && fullyTimed
+          ? attributed
+              .map(({ speaker, text }) =>
+                speaker ? `${speaker}: ${text}` : text,
+              )
+              .join("\n\n")
+          : normalized.fullText,
+      );
       language ??= result.language?.trim() || null;
     }
-    segments.push(...normalized.segments);
+    if (attributed && normalized.fullText && !fullyTimed) {
+      let remaining = normalized.fullText;
+      let startMs = chunk.startMs;
+      const endMs = chunk.startMs + chunk.durationMs;
+      for (const [index, entry] of attributed.entries()) {
+        const at = remaining.indexOf(entry.text);
+        if (at < 0) continue;
+        const before = remaining.slice(0, at).trim();
+        const label = normalized.segments[index]?.speaker;
+        if (
+          before &&
+          !(label && (before === `${label}:` || before === `Speaker ${label}:`))
+        )
+          segments.push({
+            startMs,
+            endMs: Math.max(startMs + 1, entry.startMs),
+            text: before,
+          });
+        segments.push(entry);
+        startMs = entry.endMs;
+        remaining = remaining.slice(at + entry.text.length).trimStart();
+      }
+      if (remaining)
+        segments.push({
+          startMs: Math.min(startMs, endMs - 1),
+          endMs,
+          text: remaining,
+        });
+    } else {
+      segments.push(...(attributed ?? normalized.segments));
+    }
   });
 
   return {

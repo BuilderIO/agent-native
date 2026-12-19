@@ -56,6 +56,7 @@ export async function loadMeetingRecordingContent(
           title: schema.recordings.title,
           status: schema.recordings.status,
           durationMs: schema.recordings.durationMs,
+          hasMedia: sql<boolean>`${schema.recordings.videoUrl} is not null`,
           ownerEmail: schema.recordings.ownerEmail,
           visibility: schema.recordings.visibility,
           expiresAt: schema.recordings.expiresAt,
@@ -99,7 +100,12 @@ export async function loadMeetingRecordingContent(
     canReadRecording,
     canReadTranscript,
     recording:
-      canReadRecording && source ? meetingRecordingReference(source) : null,
+      canReadRecording && source
+        ? {
+            ...meetingRecordingReference(source),
+            hasMedia: source.status === "ready" && source.hasMedia,
+          }
+        : null,
     transcript: transcript ?? null,
   };
 }

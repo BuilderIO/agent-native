@@ -250,6 +250,10 @@ describe("meeting-linked recording visibility with real sharing", () => {
       await asUser(grant === "owner" ? ownerEmail : viewerEmail, async () => {
         expect(await getMeeting.run({ id: "fake-meeting" })).toMatchObject({
           meeting: { summaryMd: "Independent meeting notes" },
+          recording:
+            grant === "meeting-opt-in"
+              ? null
+              : { id: "fake-clip", hasMedia: true },
           transcript: { fullText: "Fake private transcript" },
         });
       });
@@ -518,6 +522,7 @@ describe("meeting-linked recording visibility with real sharing", () => {
           title: "Fake Clip title",
           status: "ready",
           durationMs: 4000,
+          hasMedia: true,
         });
         expect(result.transcript).toEqual({
           status: "ready",
@@ -529,6 +534,14 @@ describe("meeting-linked recording visibility with real sharing", () => {
       });
     },
   );
+  it("keeps the player hidden for a transcript-only recording", async () => {
+    await db.update(schema.recordings).set({ videoUrl: null });
+    await asUser(ownerEmail, async () => {
+      expect(await getMeeting.run({ id: "fake-meeting" })).toMatchObject({
+        recording: { id: "fake-clip", hasMedia: false },
+      });
+    });
+  });
   it.each(["private", "org"])(
     "keeps %s recording ACLs effective with a dormant password",
     async (visibility) => {

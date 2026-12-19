@@ -2,7 +2,7 @@ import { defineAction, fail } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { assertAccess } from "@agent-native/core/sharing";
 import { track } from "@agent-native/core/tracking";
-import { and, eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -21,7 +21,6 @@ import { IMPORTED_TRANSCRIPT_SOURCE } from "../shared/transcript-import.js";
 import { buildCaptionSegmentsFromText } from "../shared/transcript-segments.js";
 import { booleanParam } from "./lib/cli-params.js";
 import { listEndedMeetingsForRecording } from "./lib/finalize-ended-meetings.js";
-import { notImportedTranscript } from "./lib/imported-transcript.js";
 
 function nativeSegmentsJson(
   fullText: string,
@@ -113,7 +112,7 @@ export default defineAction({
         ? JSON.stringify(args.segments)
         : nativeSegmentsJson(fullText, args.source);
 
-    const [current] = await db
+    const currentRows = await db
       .select({
         recordingId: schema.recordingTranscripts.recordingId,
         status: schema.recordingTranscripts.status,
@@ -125,6 +124,7 @@ export default defineAction({
       .where(eq(schema.recordingTranscripts.recordingId, args.recordingId))
       .limit(1);
 
+    const current = currentRows.values().next().value;
     const hasReadySegments =
       current?.status === "ready" &&
       current?.segmentsJson &&
@@ -209,6 +209,15 @@ export default defineAction({
       await dispatchForExistingTranscript();
       return importKept;
     }
+    const audioKept = {
+      recordingId: args.recordingId,
+      status: "skipped" as const,
+      reason: "Transcript from the meeting audio is kept",
+    };
+    if (current?.source === "meeting-audio") {
+      await dispatchForExistingTranscript();
+      return audioKept;
+    }
     if (hasReadySegments && !args.overwriteReady) {
       await dispatchForExistingTranscript();
       return {
@@ -277,9 +286,7 @@ export default defineAction({
         ? tx
             .update(t)
             .set(saved)
-            .where(
-              and(eq(t.recordingId, args.recordingId), notImportedTranscript()),
-            )
+            .where(and(eq(t.recordingId, args.recordingId), isNull(t.source)))
             .returning({ recordingId: t.recordingId })
         : tx
             .insert(t)
@@ -292,16 +299,21 @@ export default defineAction({
             .onConflictDoUpdate({
               target: t.recordingId,
               set: saved,
-              setWhere: notImportedTranscript(),
+              setWhere: isNull(t.source),
             })
             .returning({ recordingId: t.recordingId });
     });
     if (written.length === 0) {
-      const [row] = await db
+      const rows = await db
         .select({ source: t.source, status: t.status, fullText: t.fullText })
         .from(t)
         .where(eq(t.recordingId, args.recordingId))
         .limit(1);
+      const row = rows.values().next().value;
+      if (row?.source === "meeting-audio") {
+        await dispatchPreservedTranscriptFinalization();
+        return audioKept;
+      }
       if (row?.source === IMPORTED_TRANSCRIPT_SOURCE) {
         if (row.status === "ready" && row.fullText?.trim()) {
           await dispatchPreservedTranscriptFinalization();

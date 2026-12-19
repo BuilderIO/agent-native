@@ -34,6 +34,7 @@ import {
   mediaVerificationMarkerMatchesUpload,
   parseMediaVerificationMarker,
 } from "../server/lib/media-verification-state.js";
+import { hasMeetingAudioLayout } from "../server/lib/meeting-audio-channels.js";
 import { dispatchPostFinalizeJob } from "../server/lib/post-finalize-dispatch.js";
 import {
   reconcileMeetingOnRecordingFailed,
@@ -934,7 +935,7 @@ async function completeReadyRecordingBookkeeping(params: {
   });
 
   const db = getDb();
-  const [existingTranscript] = await db
+  const transcriptRows = await db
     .select({
       recordingId: schema.recordingTranscripts.recordingId,
       status: schema.recordingTranscripts.status,
@@ -944,6 +945,7 @@ async function completeReadyRecordingBookkeeping(params: {
     })
     .from(schema.recordingTranscripts)
     .where(eq(schema.recordingTranscripts.recordingId, params.id));
+  const existingTranscript = transcriptRows.values().next().value;
   let shouldDispatchTranscript = false;
   // Without a Builder gateway credential no cloud job can run, so record the
   // setup-needed failure now rather than show "Transcribing…" or depend on a
@@ -951,6 +953,10 @@ async function completeReadyRecordingBookkeeping(params: {
   // job decides and retries. Existing rows keep their state so reconnecting
   // can retry them; a browser transcript still replaces a failed one.
   const cloudAccess = await resolveCloudTranscriptionAccess();
+  const meetingAudio =
+    cloudAccess !== "unavailable" &&
+    !existingTranscript?.source &&
+    (await hasMeetingAudioLayout(params.id, params.ownerEmail));
   if (!existingTranscript) {
     if (cloudAccess === "unavailable") {
       await db
@@ -981,7 +987,7 @@ async function completeReadyRecordingBookkeeping(params: {
           target: schema.recordingTranscripts.recordingId,
         })
         .returning({ recordingId: schema.recordingTranscripts.recordingId });
-      shouldDispatchTranscript = Boolean(insertedTranscript);
+      shouldDispatchTranscript = Boolean(insertedTranscript) || meetingAudio;
     }
   } else if (
     cloudAccess !== "unavailable" &&
@@ -1005,6 +1011,8 @@ async function completeReadyRecordingBookkeeping(params: {
       )
       .returning({ recordingId: schema.recordingTranscripts.recordingId });
     shouldDispatchTranscript = Boolean(claimedTranscript);
+  } else if (meetingAudio && existingTranscript.status === "ready") {
+    shouldDispatchTranscript = true;
   }
 
   await deleteAppState(mediaVerificationStateKey(params.id)).catch((err) => {
@@ -1053,6 +1061,7 @@ async function completeReadyRecordingBookkeeping(params: {
 
   if (shouldDispatchTranscript) {
     await dispatchPostFinalizeJob({
+      ...(meetingAudio ? { regenerate: true, replaceImportId: null } : {}),
       recordingId: params.id,
       kind: "transcript",
     }).catch((err: unknown) => {

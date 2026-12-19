@@ -17,6 +17,11 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { writeBrainExportState } from "../server/lib/brain-export-state.js";
+import {
+  attributeOwnerSpeech,
+  hasMeetingAudioLayout,
+  ownerSpeakerName,
+} from "../server/lib/meeting-audio-channels.js";
 import { dispatchPostFinalizeJob } from "../server/lib/post-finalize-dispatch.js";
 import {
   assertRecordingNotExpired,
@@ -32,6 +37,7 @@ import {
   saveTranscriptVersion,
 } from "../server/lib/transcript-versions.js";
 import { isBuilderCreditsExhaustedMessage } from "../shared/builder-credits.js";
+import { speakerLabeledText } from "../shared/earlier-audio.js";
 import { normalizeLoomShareUrl } from "../shared/loom.js";
 import { isAutoTitleReplaceable } from "../shared/title-source.js";
 import {
@@ -44,6 +50,7 @@ import {
   buildCaptionSegmentsFromText,
   normalizeTranscriptSegments,
   parseTranscriptSegments,
+  readSegmentEntries,
   type TranscriptSegment,
 } from "../shared/transcript-segments.js";
 import { PENDING_TRANSCRIPT_HEARTBEAT_MS } from "../shared/transcript-status.js";
@@ -52,6 +59,7 @@ import {
   assertAudioHasAudibleSignal,
   audioExtractionTimeoutMs,
   isNoExtractableAudioError,
+  extractAudioOnlyWithFfmpeg,
   isTransientExtractionError,
   type AudioOnlyTranscriptionMedia,
 } from "./lib/audio-only-transcription.js";
@@ -77,6 +85,7 @@ import {
 } from "./lib/native-media.js";
 import { isLikelyMismatchedTranscriptLanguage } from "./lib/provider-transcript.js";
 import { prepareRecordingTranscriptionAudio } from "./lib/recording-audio-source.js";
+import { withStereoChannelLevels } from "./lib/stereo-channel-levels.js";
 import regenerateSummary from "./regenerate-summary.js";
 import regenerateTitle from "./regenerate-title.js";
 
@@ -1157,7 +1166,12 @@ const requestTranscriptAction = defineAction({
       audioMediaPromise ??= prepareRecordingTranscriptionAudio({
         recordingId: args.recordingId,
         videoUrl,
-        storageMode: rec.storageMode,
+        storageMode: rec.storageMode ?? null,
+        ...(meetingAudio
+          ? {
+              extractor: withStereoChannelLevels(extractAudioOnlyWithFfmpeg),
+            }
+          : {}),
         timeouts: {
           downloadMs: recordingMediaFetchTimeoutMs(
             rec.videoSizeBytes,
@@ -1201,6 +1215,10 @@ const requestTranscriptAction = defineAction({
       ? recordingState
       : undefined;
 
+    const meetingAudio = await hasMeetingAudioLayout(
+      args.recordingId,
+      ownerEmail,
+    );
     const currentRetryCount = existingNativeTranscript?.retryCount ?? 0;
     const hasReadyTranscriptText = Boolean(
       existingNativeTranscript?.status === "ready" &&
@@ -1298,7 +1316,7 @@ const requestTranscriptAction = defineAction({
       builderError = "Builder credential lookup is temporarily unavailable.";
     }
     if (cloudAccess === "available") {
-      if (!regeneratingReadyTranscript) {
+      if (!regeneratingReadyTranscript && !(meetingAudio && args.regenerate)) {
         const kept = await writeTranscriptOrKeepImport(db, {
           recordingId: args.recordingId,
           ownerEmail,
@@ -1414,13 +1432,23 @@ const requestTranscriptAction = defineAction({
             }),
         );
 
+        const levels = audioMedia.channelLevels;
+        const owner = levels
+          ? await ownerSpeakerName(args.recordingId, ownerEmail)
+          : null;
         const normalizedTranscript = joinChunkTranscripts(
           audioMedia.chunks,
           chunkResults,
+          meetingAudio
+            ? (segments) =>
+                levels && owner
+                  ? attributeOwnerSpeech(segments, levels, owner)
+                  : segments
+            : undefined,
         );
         const fullText = normalizedTranscript.fullText;
 
-        if (!regeneratingReadyTranscript) {
+        if (!regeneratingReadyTranscript && !(meetingAudio && fullText)) {
           const preserved = await preserveReadyTranscriptIfAvailable({
             db,
             recordingId: args.recordingId,
@@ -1487,6 +1515,7 @@ const requestTranscriptAction = defineAction({
             status: "ready",
             failureReason: null,
             language: normalizedTranscript.language ?? "en",
+            meetingAudio,
             segmentsJson: JSON.stringify(normalizedTranscript.segments),
             fullText,
             now,
@@ -1720,6 +1749,7 @@ async function upsertTranscriptRow(
      * user just removed.
      */
     rewritesSegmentsJson?: string;
+    meetingAudio?: boolean;
   },
 ): Promise<boolean> {
   let expectedMediaUpdatedAt = row.mediaUpdatedAt;
@@ -1751,6 +1781,7 @@ async function upsertTranscriptRow(
     ...(row.fullText !== undefined ? { fullText: row.fullText } : {}),
     ...(retryCount !== undefined ? { retryCount } : {}),
     ...(row.replaceTranscript ? { source: null, importId: null } : {}),
+    ...(row.meetingAudio ? { source: "meeting-audio" as const } : {}),
     updatedAt,
   };
   const replaceImportId = row.replaceTranscript?.importId;
@@ -1807,6 +1838,7 @@ async function upsertTranscriptRow(
           failureCode:
             row.status === "failed" ? (row.failureCode ?? null) : null,
           retryCount: retryCount ?? 0,
+          ...(row.meetingAudio ? { source: "meeting-audio" as const } : {}),
           createdAt: row.now,
           updatedAt,
         })
@@ -1824,6 +1856,37 @@ async function upsertTranscriptRow(
     ) {
       return false;
     }
+    if (row.meetingAudio && row.segmentsJson && current.segmentsJson) {
+      const prior = readSegmentEntries(current.segmentsJson);
+      if (!prior) {
+        fail("Could not read the previous meeting transcript.", {
+          errorCode: "unreadable_transcript",
+          statusCode: 409,
+        });
+      }
+      const earlier = prior.filter((entry) => entry.recovered === true);
+      if (earlier.length) {
+        const offset = earlier.reduce(
+          (end, entry) => Math.max(end, entry.endMs),
+          0,
+        );
+        const speech = readSegmentEntries(row.segmentsJson);
+        if (!speech)
+          fail("Could not read the new meeting transcript.", {
+            errorCode: "unreadable_transcript",
+            statusCode: 409,
+          });
+        set.segmentsJson = JSON.stringify([
+          ...earlier,
+          ...speech.map((entry) => ({
+            ...entry,
+            startMs: entry.startMs + offset,
+            endMs: entry.endMs + offset,
+          })),
+        ]);
+        set.fullText = [speakerLabeledText(earlier), row.fullText].join("\n\n");
+      }
+    }
     const updated = await tx
       .update(t)
       .set(set)
@@ -1831,7 +1894,8 @@ async function upsertTranscriptRow(
         and(
           eq(t.recordingId, row.recordingId),
           replaceable,
-          row.replaceTranscript
+          row.replaceTranscript &&
+            !(row.meetingAudio && !current.source && !replaceImportId)
             ? row.replaceTranscript.updatedAt === null
               ? isNull(t.updatedAt)
               : eq(t.updatedAt, row.replaceTranscript.updatedAt)

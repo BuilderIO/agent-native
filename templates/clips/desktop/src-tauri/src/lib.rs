@@ -13,6 +13,7 @@ mod debug;
 mod echo_guard;
 mod eventkit;
 mod logfile;
+mod meeting_audio;
 mod meetings_watcher;
 mod mic_attribution;
 #[cfg(any(target_os = "macos", test))]
@@ -387,6 +388,9 @@ pub fn run() {
             system_audio::audio_transcription_start,
             system_audio::audio_transcription_stop,
             system_audio::audio_transcription_reset_timeline,
+            meeting_audio::meeting_audio_begin,
+            meeting_audio::meeting_audio_discard,
+            meeting_audio::meeting_audio_upload,
             silence_detector::silence_detector_start,
             silence_detector::silence_detector_stop,
             shortcuts::set_custom_shortcuts,
@@ -448,6 +452,7 @@ pub fn run() {
         .manage(silence_detector::DetectorState::default())
         .setup(|app| {
             logfile::init(app.handle());
+            meeting_audio::clear_abandoned_audio(app.handle());
             // Single-instance means nothing in this process can hold a preview yet, so anything
             // here is leftover from a quit or crash. Clear it before the editor can write more.
             if let Err(err) = rewind_clip::clear_preview_artifacts(app.handle()) {

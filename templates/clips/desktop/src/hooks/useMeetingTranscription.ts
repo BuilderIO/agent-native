@@ -5,6 +5,12 @@ import { useCallback, useEffect, useMemo, useRef } from "react";
 
 import { ClipsActionError } from "../lib/clips-action";
 import { withMeetingActionTimeout } from "../lib/meeting-action-timeout";
+import {
+  beginMeetingAudio,
+  discardMeetingAudio,
+  meetingAudioPlan,
+  uploadMeetingAudio,
+} from "../lib/meeting-audio";
 import { callAppBundleIdsForJoinUrl } from "../lib/meeting-call-app";
 import {
   canDiscardTerminalTranscriptForReplacement,
@@ -56,6 +62,8 @@ interface MeetingTranscriptionSession {
   resumingRunId: number | null;
   settlingRunDeadlines: Map<number, number>;
   recordingId: string | null;
+  audioKey: string | null;
+  audioSettled: boolean;
   captureStopState: {
     revision: number | null;
     actualEnd: string | null;
@@ -118,7 +126,7 @@ interface Props {
   localModel: LocalTranscriptionModel | null;
 }
 
-const MEETING_START_CANCELLED = Symbol("meeting-start-cancelled");
+const MEETING_START_CANCELLED = new Error("Meeting start cancelled");
 const MEETING_ENDED_POLL_MS = 5_000;
 const MEETING_RECOVERY_POLL_MS = 30_000;
 const TRANSCRIPTION_STOP_SETTLE_MS = 1_500;
@@ -278,6 +286,36 @@ export function useMeetingTranscription({
     }
   }, [callClipsAction]);
 
+  const settleMeetingAudio = useCallback(
+    async (session: MeetingTranscriptionSession, stopReason: string) => {
+      const plan = meetingAudioPlan({
+        audioKey: session.audioKey,
+        alreadySettled: session.audioSettled,
+        stopReason,
+        recordingId: session.recordingId,
+      });
+      const key = session.audioKey;
+      if (plan.action === "none" || !key) return;
+      session.audioSettled = true;
+      if (plan.action === "discard") {
+        await discardMeetingAudio(key);
+        return;
+      }
+      try {
+        const result = await uploadMeetingAudio({
+          key,
+          meetingId: session.meetingId,
+          recordingId: plan.recordingId,
+        });
+        if (result.cleanupFailed)
+          console.warn("[meeting-audio] cleanup failed");
+      } catch (err) {
+        console.warn("[meeting-audio] meeting audio upload failed:", err);
+      }
+    },
+    [],
+  );
+
   const stopInFlightRef = useRef<Promise<StopTranscriptionResult> | null>(null);
   const startInFlightRef = useRef<Promise<void> | null>(null);
 
@@ -369,6 +407,25 @@ export function useMeetingTranscription({
           unlistenAll(session.unlisten.splice(0));
           await invoke("silence_detector_stop").catch(() => {});
           await session.startRecordingInFlight;
+          if (
+            session.audioKey &&
+            session.liveTimelineOffsetMs &&
+            stopReason !== "app-quit"
+          ) {
+            await session.historyInFlight;
+            try {
+              await session.flushInFlight;
+              await flushTranscript();
+            } catch (error) {
+              console.warn(
+                "[meeting-audio] earlier transcript was not saved",
+                error,
+              );
+              await discardMeetingAudio(session.audioKey);
+              session.audioKey = null;
+            }
+          }
+          await settleMeetingAudio(session, stopReason);
           let stopConfirmed = false;
           const result = await stopMeetingBeforeTranscriptFlush({
             stopRecording: async () => {
@@ -544,6 +601,7 @@ export function useMeetingTranscription({
       flushTranscript,
       normalizedServerUrl,
       scheduleRecoveryRetry,
+      settleMeetingAudio,
     ],
   );
 
@@ -702,6 +760,8 @@ export function useMeetingTranscription({
           resumingRunId: null,
           settlingRunDeadlines: new Map(),
           recordingId: null,
+          audioKey: null,
+          audioSettled: false,
           lines: [],
           transcriptionFailure: null,
           unlisten: [],
@@ -806,9 +866,16 @@ export function useMeetingTranscription({
             Date.now() - Date.parse(payload.scheduledStart),
           );
         }
+        session.audioKey = await beginMeetingAudio();
+        if (!sessionIsActive()) {
+          await discardMeetingAudio(session.audioKey);
+          session.audioKey = null;
+          throw MEETING_START_CANCELLED;
+        }
         const enginePromise = startTranscriptionEngine({
           mic: { deviceId: selectedMicId, label: selectedMicLabel },
           runId: session.audioRunId,
+          meetingAudioKey: session.audioKey,
           canContinue: sessionIsActive,
           localModel: localModelRef.current,
         });
@@ -831,19 +898,22 @@ export function useMeetingTranscription({
           MEETING_ACTION_TIMEOUT_MS,
           "Starting the meeting timed out.",
         );
-        session.startRecordingInFlight = startRecordingRequest.then(
+        const startRecordingApplied = startRecordingRequest.then((result) => {
+          session.meetingId = result.meetingId ?? meetingId;
+          session.recordingId = result.recording?.id ?? null;
+          session.captureStopState = {
+            revision: result.captureStopRevision ?? null,
+            actualEnd: result.actualEnd ?? null,
+          };
+          return result;
+        });
+        session.startRecordingInFlight = startRecordingApplied.then(
           () => undefined,
           () => undefined,
         );
-        const result = await startRecordingRequest;
+        const result = await startRecordingApplied;
         const resolvedMeetingId = result.meetingId ?? meetingId;
         const recordingId = result.recording?.id;
-        session.meetingId = resolvedMeetingId;
-        session.recordingId = recordingId ?? null;
-        session.captureStopState = {
-          revision: result.captureStopRevision ?? null,
-          actualEnd: result.actualEnd ?? null,
-        };
         if (!sessionIsActive()) throw MEETING_START_CANCELLED;
         if (!recordingId) {
           throw new Error("Could not create a transcript session.");
@@ -889,6 +959,8 @@ export function useMeetingTranscription({
               true,
               runId,
               localModelRef.current,
+              false,
+              session.audioKey,
             );
           } catch (err) {
             if (session.resumingRunId === runId) {
@@ -1270,6 +1342,10 @@ export function useMeetingTranscription({
         if (startedSession) {
           startedSession.stopping = true;
           unlistenAll(startedSession.unlisten.splice(0));
+          if (!sessionWasStopping && !startedSession.audioSettled) {
+            startedSession.audioSettled = true;
+            void discardMeetingAudio(startedSession.audioKey);
+          }
         }
         const failedStartCleanup = (async () => {
           if (sessionWasStopping) {

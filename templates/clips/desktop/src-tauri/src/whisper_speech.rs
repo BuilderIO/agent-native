@@ -143,6 +143,7 @@ pub async fn whisper_transcription_start(
     run_id: Option<u64>,
     engine: Option<String>,
     yield_to_active: Option<bool>,
+    meeting_audio_key: Option<String>,
 ) -> Result<(), String> {
     let dictation = owner.as_deref() != Some("meeting");
     let engine = resolve_local_engine(engine.as_deref(), dictation, || {
@@ -166,6 +167,7 @@ pub async fn whisper_transcription_start(
             run_id,
             engine,
             yield_to_active.unwrap_or(false),
+            meeting_audio_key,
         )
         .await
     }
@@ -182,6 +184,7 @@ pub async fn whisper_transcription_start(
             run_id,
             engine,
             yield_to_active,
+            meeting_audio_key,
         );
         Err("Whisper transcription is only supported on macOS.".into())
     }
@@ -581,6 +584,9 @@ mod macos {
         emit_partials: bool,
         echo_guard: Option<Arc<EchoGuard>>,
         failure: OnceLock<String>,
+        /// Set for a meeting that keeps its audio: every buffer
+        /// this stream hears is also written to the meeting's file.
+        audio_track: OnceLock<Arc<crate::meeting_audio::TrackWriter>>,
     }
 
     /// What a stream's worker transcribes with: a Parakeet dictation's live
@@ -633,6 +639,7 @@ mod macos {
                 emit_partials,
                 echo_guard,
                 failure: OnceLock::new(),
+                audio_track: OnceLock::new(),
             });
             let worker_stream = stream.clone();
             std::thread::spawn(move || {
@@ -666,9 +673,16 @@ mod macos {
             }
         }
 
+        fn keep_audio_in(&self, track: Arc<crate::meeting_audio::TrackWriter>) {
+            let _ = self.audio_track.set(track);
+        }
+
         fn push(&self, frames: &[f32]) {
             if !self.running.load(Ordering::SeqCst) {
                 return;
+            }
+            if let Some(track) = self.audio_track.get() {
+                track.write(frames, f64::from(self.src_rate.load(Ordering::SeqCst)));
             }
             if self.source == "system" {
                 if let Some(guard) = &self.echo_guard {
@@ -1469,6 +1483,7 @@ mod macos {
         run_id: Option<u64>,
         engine: LocalEngine,
         yield_to_active: bool,
+        meeting_audio_key: Option<String>,
     ) -> Result<(), String> {
         let capture_owner = match owner {
             SessionOwner::Dictation => SpeechCaptureOwner::Dictation,
@@ -1613,6 +1628,16 @@ mod macos {
                 run_id,
             )
         });
+        if owner == SessionOwner::Meeting {
+            if let Some((mic_track, system_track)) =
+                crate::meeting_audio::active_tracks(meeting_audio_key.as_deref())
+            {
+                mic_stream.keep_audio_in(mic_track);
+                if let Some(sys_stream) = &sys_stream {
+                    sys_stream.keep_audio_in(system_track);
+                }
+            }
+        }
         let mic_for_cb = mic_stream.clone();
         let mic_callback: Arc<dyn Fn(&[f32]) + Send + Sync> =
             Arc::new(move |samples: &[f32]| mic_for_cb.push(samples));

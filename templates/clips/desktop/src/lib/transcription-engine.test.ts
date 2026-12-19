@@ -401,7 +401,6 @@ describe("meeting microphone capture", () => {
     });
 
     expect(invokeMock).toHaveBeenCalledWith("audio_transcription_start", {
-      meetingId: null,
       locale: null,
       micDeviceId: "mic-1",
       micDeviceLabel: "Built-in Microphone",
@@ -413,6 +412,37 @@ describe("meeting microphone capture", () => {
     });
   });
 
+  it("binds audio retention to the selected meeting on start and resume", async () => {
+    await startTranscriptionEngine({ meetingAudioKey: "retained-meeting" });
+    await restartTranscriptionEngine(
+      "whisper",
+      undefined,
+      true,
+      true,
+      42,
+      null,
+      false,
+      "retained-meeting",
+    );
+    for (const index of [1, 2]) {
+      expect(invokeMock).toHaveBeenNthCalledWith(
+        index,
+        "audio_transcription_start",
+        expect.objectContaining({ meetingAudioKey: "retained-meeting" }),
+      );
+    }
+  });
+
+  it("discards partial audio before switching to Apple Speech", async () => {
+    invokeMock.mockRejectedValueOnce(new Error("model unavailable"));
+    expect(await startTranscriptionEngine({ meetingAudioKey: "partial" })).toBe(
+      "macos-native",
+    );
+    expect(invokeMock).toHaveBeenNthCalledWith(2, "meeting_audio_discard", {
+      meetingKey: "partial",
+    });
+  });
+
   it("resumes Whisper on the same microphone", async () => {
     await restartTranscriptionEngine("whisper", {
       deviceId: "mic-1",
@@ -420,7 +450,6 @@ describe("meeting microphone capture", () => {
     });
 
     expect(invokeMock).toHaveBeenCalledWith("audio_transcription_start", {
-      meetingId: null,
       locale: null,
       micDeviceId: "mic-1",
       micDeviceLabel: "Built-in Microphone",
@@ -439,7 +468,6 @@ describe("meeting microphone capture", () => {
     });
 
     expect(invokeMock).toHaveBeenCalledWith("audio_transcription_start", {
-      meetingId: null,
       locale: null,
       micDeviceId: "mic-1",
       micDeviceLabel: "Built-in Microphone",
@@ -678,7 +706,6 @@ describe("meeting microphone capture", () => {
 
     expect(engine).toBe("whisper");
     expect(invokeMock).toHaveBeenNthCalledWith(2, "audio_transcription_start", {
-      meetingId: null,
       locale: null,
       micDeviceId: null,
       micDeviceLabel: null,

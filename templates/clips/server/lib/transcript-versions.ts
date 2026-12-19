@@ -25,7 +25,7 @@ export interface TranscriptVersionSummary {
   /** When this transcript was replaced. */
   replacedAt: string;
   reason: TranscriptVersionReason;
-  source: "imported" | null;
+  source: TranscriptRow["source"];
   language: string;
   preview: string;
 }

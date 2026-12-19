@@ -291,7 +291,7 @@ export const recordingTranscripts = table("recording_transcripts", {
   retryCount: integer("retry_count").notNull().default(0),
   // "imported" when the owner or an agent supplied the transcript file.
   // Automatic transcription never writes over an imported row.
-  source: text("source", { enum: ["imported"] }),
+  source: text("source", { enum: ["imported", "meeting-audio"] }),
   // New on every import, even of the same file in the same millisecond, so a
   // regenerate replaces only the import it started from.
   importId: text("import_id"),
@@ -318,7 +318,7 @@ export const recordingTranscriptVersions = table(
     status: text("status", {
       enum: ["pending", "streaming", "ready", "failed"],
     }).notNull(),
-    source: text("source", { enum: ["imported"] }),
+    source: text("source", { enum: ["imported", "meeting-audio"] }),
     importId: text("import_id"),
     reason: text("reason", {
       enum: ["import", "regenerate", "automatic", "restore"],

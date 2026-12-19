@@ -216,6 +216,42 @@ describe("joinChunkTranscripts", () => {
     ]);
   });
 
+  it("keeps untimed speech alongside named meeting segments", () => {
+    const joined = joinChunkTranscripts(
+      chunksOf(2),
+      [
+        result("First.", {
+          segments: [{ startMs: 0, endMs: 500, text: "First." }],
+        }),
+        result("Second."),
+      ],
+      (segments) =>
+        segments.map((segment) => ({ ...segment, speaker: "Alice" })),
+    );
+
+    expect(joined.fullText).toBe("Alice: First.\n\nSecond.");
+    expect(joined.segments.map((entry) => entry.text)).toEqual([
+      "First.",
+      "Second.",
+    ]);
+  });
+
+  it("keeps words missing from the timed part of a meeting chunk", () => {
+    const joined = joinChunkTranscripts(
+      chunksOf(1),
+      [
+        result("One. Two.", {
+          segments: [{ startMs: 0, endMs: 500, text: "One." }],
+        }),
+      ],
+      (segments) =>
+        segments.map((segment) => ({ ...segment, speaker: "Alice" })),
+    );
+    expect(joined.fullText).toBe("One. Two.");
+    expect(joined.segments[0]?.speaker).toBe("Alice");
+    expect(joined.segments[1]?.text).toBe("Two.");
+  });
+
   it("keeps speaker labels as the provider returned them", () => {
     const joined = joinChunkTranscripts(chunksOf(2), [
       result("x", {
