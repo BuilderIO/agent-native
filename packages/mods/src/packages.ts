@@ -513,13 +513,43 @@ export function summary(mod: Omit<Mod, "repo">) {
     url: mod.url,
   };
 }
-export function origin(root: string) {
-  const remote = git(root, ["remote"]).split("\n").includes("origin")
-    ? git(root, ["config", "--get", "remote.origin.url"])
-    : "";
-  return /^(?:git@github\.com:|https:\/\/github\.com\/|ssh:\/\/git@github\.com\/)([^/]+\/[^/]+?)(?:\.git)?\/?$/i.exec(
+function githubRemote(root: string, name: string) {
+  // Read the configured fetch URL, before Git applies local mirror rewrites.
+  const remote = git(root, [
+    "config",
+    "--local",
+    "--get-all",
+    "remote." + name + ".url",
+  ]);
+  return /^(?:git@github\.com:|https:\/\/github\.com\/|ssh:\/\/git@github\.com\/)([\w.-]+\/[\w.-]+?)(?:\.git)?\/?$/i.exec(
     remote,
   )?.[1];
+}
+export function origin(root: string) {
+  return git(root, ["remote"]).split("\n").includes("origin")
+    ? githubRemote(root, "origin")
+    : undefined;
+}
+
+// Installed apps are bound to their original clone. Only an independent
+// checkout can identify the source of a fork through its upstream remote.
+export function checkoutSources({
+  root,
+  common,
+}: {
+  root: string;
+  common: string;
+}) {
+  const names = git(root, ["remote"]);
+  const managed = existsSync(join(common, "agent-native", "base.json"));
+  const repos = names
+    .split("\n")
+    .filter((name) => name === "origin" || (!managed && name === "upstream"))
+    .map((name) => githubRemote(root, name)?.toLowerCase());
+  return {
+    matches: (repo: string) => repos.includes(repo.toLowerCase()),
+    localOnly: !managed && !names,
+  };
 }
 export function diff(root: string, base: string) {
   check(/^[\w][\w./~-]*$/.test(base), "Invalid base");

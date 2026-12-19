@@ -328,15 +328,20 @@ export async function openApp(app: Installed, foreground = false) {
   const exited = once(child, "exit").then(([code, signal]) => {
     if (code !== 0) throw new Error("App exited with " + (signal ?? code));
   });
-  // The package manager can spawn successfully and immediately reject the
-  // project. Give it a startup window before counting this as an open.
-  await Promise.race([exited, delay(2000, undefined, { ref: false })]);
-  if (!foreground) child.unref();
-  const lastOpenedAt = opened(app);
+  // A foreground launch has a definitive outcome, even after a slow startup.
   if (foreground) {
     await exited;
-    return { state: "closed", cwd, commit: state.commit, lastOpenedAt };
+    return {
+      state: "closed",
+      cwd,
+      commit: state.commit,
+      lastOpenedAt: opened(app),
+    };
   }
+  // Background apps stay open. Allow their package manager to reject startup.
+  await Promise.race([exited, delay(2000, undefined, { ref: false })]);
+  child.unref();
+  const lastOpenedAt = opened(app);
   return {
     pid: child.pid,
     cwd,

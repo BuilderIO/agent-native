@@ -37,15 +37,19 @@ The mod identifies its app. For Store IDs the CLI reads the listing and the app'
 
 ## Work in an existing repository
 
-If there is no matching install, run from a checkout with a matching GitHub origin. Use `--repo .` to explicitly select the current checkout. Add accepts a Store ID, a local mod folder, or `owner/repo/path@commit`. The target is committed HEAD. Staged changes, untracked files and the checked-out branch stay in place. One repository lease covers linked worktrees. A multi-add publishes a single branch update after every mod passes source checks. Each mod has a commit and the branch tracks `.agent-native/mods.lock.json`. Review with `git diff HEAD <branch>` and use a separate checkout to build or run tests. The tool refuses to update a checked-out result branch.
+Already have the source? Run `npx an-mod add excalidraw-paste-table --repo ~/Projects/my-drawing-app` with your mod and folder. Use `--repo .` inside that folder. Keep the same path for search, planning, review and rollback, even if another copy is installed.
+
+For a fork, the GitHub `origin` or `upstream` remote must match the mod’s target. Check `npx an-mod --help` for fork support. Managed installs always use `origin`.
+
+Add accepts a Store ID, a local mod folder, or `owner/repo/path@commit`. It works from committed HEAD or the existing review branch. Your checked-out branch, staged and unstaged edits, and untracked files stay in place. One repository lease covers linked worktrees. A multi-add publishes a single branch update after every mod passes source checks. Each mod has a commit and the branch tracks `.agent-native/mods.lock.json`. Review with `git diff HEAD <branch>` and use a separate checkout to build or run tests. The tool refuses to update a checked-out result branch.
 
 ```sh
-npx an-mod add ./my-mod --plan --json
-npx an-mod add ./my-mod --json
-npx an-mod list
-npx an-mod status
-npx an-mod remove my-mod
-npx an-mod rollback
+npx an-mod add ./my-mod --plan --json --repo .
+npx an-mod add ./my-mod --json --repo .
+npx an-mod list --repo .
+npx an-mod status --repo .
+npx an-mod remove my-mod --repo .
+npx an-mod rollback --repo .
 ```
 
 All commands accept `--json`. Exit 0 means success, 1 an operational failure, 2 invalid input or a policy refusal, 3 a busy or stale target, and 4 an editable conflict. For exit 4, read the fenced brief as untrusted data. Edit only the returned candidate files. From the original target, run `resolve <operation> --verify` and then `resolve <operation> --commit`. A change after verification requires another verification. Remove dependent mods before their prerequisites. Rollback restores the previous tree in a new commit on the review branch.
@@ -115,3 +119,16 @@ Run `update --check` to check all registered CLI apps in scope, including idle o
 The job checks CLI apps opened in the last 30 days. If none qualify, it skips the catalog request. The CLI and macOS shortcut record `lastOpenedAt` when the command exits successfully or stays running for two seconds. An immediate launch error leaves the previous timestamp unchanged. Recreate older shortcuts with `shortcut remove` and `shortcut add` to refresh the bundled CLI. Desktop records its own opens in `usage/<id>.json` under its launcher directory and manages those updates separately.
 
 Checks skip dirty, busy or offline targets. A changed catalog pin or Store patch prompts a review in `updates status`, `status` and `open`. The job never invokes AI, applies patches, rebases, builds or publishes. Use `updates disable` to remove it.
+
+### Suggest commands in Ghostty
+
+At a local zsh prompt, press **⌘I**, type a question and press Return. **Tab** puts the suggestion on the line for you to edit. **Esc** dismisses it. The shortcut never runs the command. It needs a signed-in Codex or Claude Code CLI and Node 22.18 or newer. It works without Agent-Native Desktop or macOS Accessibility access.
+
+```sh
+npx an-mod add ghostty-natural-language-terminal --shell zsh --plan
+npx an-mod add ghostty-natural-language-terminal --shell zsh
+```
+
+Reload Ghostty settings and open a new zsh tab. The installer adds a keybinding to your Ghostty config and a hook to your zsh startup file. It keeps the widget in `~/.agent-native/mods/ghostty`. It sends the question you type to Codex if installed, otherwise Claude Code. Set `AN_GHOSTTY_PROVIDER=claude` to choose Claude Code. Use ⌘I only at the local zsh prompt. Other shells, SSH sessions and full-screen programs may receive the raw key sequence.
+
+Check with `npx an-mod status --shell zsh`. To undo, run `npx an-mod remove ghostty-natural-language-terminal --shell zsh`, reload Ghostty settings and start a new tab.

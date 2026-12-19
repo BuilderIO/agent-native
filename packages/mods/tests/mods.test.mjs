@@ -396,8 +396,22 @@ test("authoring captures the selected diff and excludes private state", (t) => {
 });
 
 test("an explicit offline catalog finds aliases, rejects host-only listings and handles manual checks", (t) => {
-  const { call } = setup(t);
+  const { call, repo } = setup(t);
   const args = ["--catalog", resolve("../docs/public/mods/index.json")];
+  git(repo, "remote", "add", "origin", "https://github.com/mine/drawing.git");
+  const find = ["search", "code window", "--repo", repo, ...args];
+  assert.deepEqual(call(find).mods, []);
+  git(
+    repo,
+    "remote",
+    "add",
+    "upstream",
+    "ssh://git@github.com/excalidraw/excalidraw.git",
+  );
+  assert.deepEqual(
+    call(find).mods.map((m) => m.id),
+    ["excalidraw-code-window"],
+  );
   assert.equal(
     call(["info", "excalidraw-code", ...args]).mod.id,
     "excalidraw-code-window",
@@ -817,6 +831,86 @@ test("add refuses ambiguous installs, mixed metadata and changed origins before 
   assert.equal(call(["status"], 0, other.root).published, false);
 });
 
+test("an explicit fork uses its GitHub upstream and leaves local work and other installs alone", (t) => {
+  const { call, mod, repo, env } = setup(t);
+  const ref = mod("color");
+  const second = mod("other");
+  const manifest = join(second, "mod.json");
+  const other = JSON.parse(readFileSync(manifest));
+  other.target.repo = "mine/fork";
+  writeFileSync(manifest, JSON.stringify(other));
+  const { root } = call(["install", "example/fixture"]);
+  git(repo, "remote", "add", "origin", "https://github.com/mine/fork.git");
+  git(repo, "remote", "add", "upstream", "git@github.com:Example/Fixture.git");
+  writeFileSync(join(repo, "README.md"), "custom\n");
+  git(repo, "add", "README.md");
+  execFileSync("git", ["commit", "-qm", "My fork"], { cwd: repo, env });
+  const head = git(repo, "rev-parse", "HEAD");
+  const item = join(repo, "item.txt");
+  writeFileSync(item, "staged\n");
+  git(repo, "add", "item.txt");
+  writeFileSync(item, "working\n");
+  writeFileSync(join(repo, "personal"), "private");
+  const index = git(repo, "write-tree");
+  const local = (...args) => call([...args, "--repo", repo]);
+  assert.equal(call(["add", ref, "--plan"], 0, repo).target, root);
+  assert.equal(local("add", ref, "--plan").target, repo);
+  const applied = local("add", ref);
+  assert.equal(local("status").repo, "example/fixture");
+  assert.match(
+    call(["add", second, "--repo", repo], 2).error,
+    /Existing mods target/,
+  );
+  assert.equal(local("status").commit, applied.commit);
+  assert.equal(git(repo, "show", applied.branch + ":item.txt"), "color");
+  assert.equal(git(repo, "show", applied.branch + ":README.md"), "custom");
+  assert.equal(
+    local("rollback").commit,
+    git(repo, "rev-parse", applied.branch),
+  );
+  assert.equal(git(repo, "show", applied.branch + ":item.txt"), "original");
+  assert.equal(git(repo, "rev-parse", "HEAD"), head);
+  assert.equal(git(repo, "branch", "--show-current"), "main");
+  assert.equal(git(repo, "write-tree"), index);
+  assert.equal(readFileSync(item, "utf8"), "working\n");
+  assert.equal(readFileSync(join(repo, "personal"), "utf8"), "private");
+  assert.equal(call(["status"], 0, root).published, false);
+});
+
+test("a folder, lookalike or managed install cannot impersonate a matching fork", (t) => {
+  const { home, call, mod, repo } = setup(t);
+  const add = ["add", mod("color"), "--repo"];
+  assert.match(call([...add, home], 1).error, /not a git repository/);
+  git(
+    repo,
+    "remote",
+    "add",
+    "origin",
+    "https://example.invalid/example/fixture.git",
+  );
+  git(
+    repo,
+    "remote",
+    "add",
+    "backup",
+    "https://github.com/example/fixture.git",
+  );
+  git(
+    repo,
+    "remote",
+    "add",
+    "upstream",
+    "https://github.com/another/fixture.git",
+  );
+  call([...add, repo], 2);
+  assert.equal(existsSync(join(repo, ".git/agent-native")), false);
+  const { root } = call(["install", "example/fixture"]);
+  git(root, "remote", "rename", "origin", "upstream");
+  git(root, "remote", "add", "origin", "https://github.com/mine/fork.git");
+  call([...add, root], 2);
+  assert.equal(call(["status"], 0, root).published, false);
+});
+
 test("Desktop source and project discovery follows the saved edition without executing its commands", (t) => {
   const { home, call, base, env } = setup(t);
   env.T3CODE_HOME = join(home, "isolated");
@@ -1022,8 +1116,14 @@ test("only successful launches including a copied shortcut mark use, and schedul
   save(original);
   const entry = join(app.root, "start.js");
   const source = readFileSync(entry, "utf8");
-  writeFileSync(entry, "process.exit(1)");
   for (const flags of [["--foreground"], []]) {
+    // A slow foreground launcher can still fail after the background startup window.
+    writeFileSync(
+      entry,
+      flags.length
+        ? "setTimeout(() => process.exit(1), 2100)"
+        : "process.exit(1)",
+    );
     assert.match(call(["open", "fixture", ...flags], 1).error, /exited with 1/);
     assert.equal(registry().lastOpenedAt, undefined);
     assert.deepEqual(scheduled(), []);

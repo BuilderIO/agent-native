@@ -6,13 +6,22 @@ try {
   const result = await run(args);
   const output = { protocolVersion: 1, state: "ok", ...result };
   if (machine) console.log(JSON.stringify(output));
+  else if (typeof result.message === "string") console.log(result.message);
   else if (typeof result.patch === "string") process.stdout.write(result.patch);
   else if (typeof result.help === "string") console.log(result.help);
   else if (result.catalogOrigin && Array.isArray(result.mods))
     console.log(
       result.mods
         .map(
-          (m) => m.id + "  " + m.title + " (" + m.status + ")\n  " + m.summary,
+          (m) =>
+            m.id +
+            "  " +
+            m.title +
+            " (" +
+            m.status +
+            ")\n  " +
+            m.summary +
+            (m.standalone ? "\n  " + m.standalone : ""),
         )
         .join("\n") || "No matching mods",
     );

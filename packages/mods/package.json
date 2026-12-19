@@ -12,6 +12,7 @@
     "agent-native-mods": "./dist/cli.js"
   },
   "files": [
+    "assets",
     "dist",
     "skills"
   ],
@@ -28,7 +29,7 @@
     "build": "tsc6 && node scripts/snapshot.ts",
     "prepack": "pnpm run build",
     "typecheck": "tsc6 --noEmit",
-    "test": "node tests/mods.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "catalog": "tsx scripts/catalog.ts"
   },
   "devDependencies": {

@@ -8,7 +8,13 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 
-import { type Mod, origin, paths, validate } from "./packages.ts";
+import {
+  type Mod,
+  checkoutSources,
+  origin,
+  paths,
+  validate,
+} from "./packages.ts";
 import {
   check,
   command,
@@ -400,6 +406,7 @@ export function project(dir: string) {
   function change(mods: Mod[], remove: string[] = [], plan = false) {
     return withLease(common, (id) => {
       const { expected, stack, base } = state();
+      const sources = checkoutSources({ root, common });
       const steps: Change[] = [];
       for (const mod of mods) {
         const id = mod.manifest.id;
@@ -409,14 +416,14 @@ export function project(dir: string) {
           "Already installed: " + id,
         );
         check(
-          (repo || stack.repo || mod.repo).toLowerCase() ===
-            mod.repo.toLowerCase(),
+          sources.matches(mod.repo) ||
+            (sources.localOnly && mod.manifest.base === stack.upstream),
           "Mod targets " + mod.repo,
         );
-        if (!repo)
+        if (stack.mods.length || steps.length)
           check(
-            mod.manifest.base === stack.upstream || stack.repo === mod.repo,
-            "No matching GitHub origin or base",
+            stack.repo.toLowerCase() === mod.repo.toLowerCase(),
+            "Existing mods target " + stack.repo,
           );
         stack.repo = mod.repo;
         steps.push({
