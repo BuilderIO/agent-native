@@ -234,6 +234,59 @@ exec git "$@"
   git(candidate, "add", file);
   assert.equal(resolve("--commit").mods.length, 2);
 });
+test("retry after a crash during staging recovers only the mod writer's index lock", (t) => {
+  const { home, repo, call, mod, env } = setup(t);
+  const first = call(["add", mod("first")], 0, repo);
+  const { candidate, operation } = call(["add", mod("second")], 4, repo);
+  const file = join(candidate, "item.txt");
+  writeFileSync(file, "first and second\n");
+  const verify = ["resolve", operation, "--verify"];
+  const lock =
+    git(
+      candidate,
+      "rev-parse",
+      "--path-format=absolute",
+      "--git-path",
+      "index",
+    ) + ".lock";
+  const hook = join(home, "interrupt.mjs");
+  writeFileSync(
+    hook,
+    `import fs from "node:fs";
+import { syncBuiltinESMExports } from "node:module";
+const rename = fs.renameSync;
+fs.renameSync = (from, to) => {
+  if (from === ${JSON.stringify(lock)}) process.kill(process.pid, "SIGKILL");
+  return rename(from, to);
+};
+syncBuiltinESMExports();
+`,
+  );
+  const crash = () => {
+    const result = spawnSync(
+      process.execPath,
+      ["--import", hook, cli, ...verify],
+      { cwd: repo, env },
+    );
+    assert.equal(result.signal, "SIGKILL");
+    assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+    assert.equal(readFileSync(file, "utf8"), "first and second\n");
+    return readFileSync(lock);
+  };
+  crash();
+  assert.equal(call(verify, 0, repo).state, "verified");
+  const contents = crash();
+  rmSync(lock);
+  writeFileSync(lock, contents, { flag: "wx" });
+  call(verify, 3, repo);
+  assert.deepEqual(readFileSync(lock), contents);
+  rmSync(lock);
+  assert.equal(
+    call(["resolve", operation, "--commit"], 0, repo).mods.length,
+    2,
+  );
+});
+
 test("a failed ref update cannot turn verification into publication or replay an older edit", (t) => {
   const { repo, call, mod } = setup(t);
   const run = (args, code) => call(args, code, repo);
