@@ -1261,8 +1261,6 @@ const messages = {
     title: "拼接錄製",
     pickAtLeastTwo: "請選取至少 2 個錄製進行拼接",
     videoUrlMissing: "一個或多個錄製還沒有可用的影片 URL",
-    connectStorage:
-      "拼接錄影前，請使用 Builder.io 儲存空間（免費方案儲存空間和 AI）或 S3 相容儲存空間。",
     created: "拼接錄製已建立",
     timeout: "合併錄製逾時。請嘗試較短的錄製，或重試。",
     failed: "拼接錄製失敗",
@@ -1272,6 +1270,8 @@ const messages = {
     titleLabel: "標題",
     combining:
       "正在用 ffmpeg.wasm 合併 — {{progress}}%。大型拼接可能需要一分鐘。",
+    redactionsPending: "{{title}} 有待處理的遮蓋。請先套用或捨棄，再進行拼接。",
+    uploading: "正在上傳 — {{progress}}%。",
     combine: "合併",
   },
   inviteDialog: {
