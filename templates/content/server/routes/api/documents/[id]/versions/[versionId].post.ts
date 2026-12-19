@@ -5,7 +5,7 @@ import restoreDocumentVersion from "../../../../../../actions/restore-document-v
 
 export default defineEventHandler(async (event) => {
   const { id, versionId } = event.context.params!;
-  const session = await getSession(event).catch(() => null);
+  const session = await getSession(event);
   if (!session?.email) {
     throw createError({ statusCode: 401, statusMessage: "Unauthenticated" });
   }

@@ -1245,6 +1245,42 @@ describe("/api/video/:recordingId route", () => {
       expect(event.setCookies).toEqual([]);
     });
 
+    it("serves a download link without reading the browser's session", async () => {
+      mockGetSession.mockRejectedValue(new Error("Fake session outage"));
+      mockGetOrgContext.mockRejectedValue(new Error("Fake org outage"));
+      mockResolveRecordingDownloadAccess.mockResolvedValue({
+        ok: true,
+        recording: privateRecording,
+      });
+      mockGetDb.mockReturnValue(
+        createDbWithSelectResult([
+          { videoUrl, editsJson: null, storageMode: "hosted" },
+        ]),
+      );
+      mockFetchS3ObjectByUrl.mockResolvedValue(
+        new Response("owner media", {
+          status: 200,
+          headers: { "content-type": "video/webm" },
+        }),
+      );
+
+      const event = makeEvent();
+      event.query = { download_access: "download-token" };
+      const result = await handler(event as never);
+
+      expect((result as Response).status).toBe(200);
+      expect(mockGetSession).not.toHaveBeenCalled();
+      expect(mockGetOrgContext).not.toHaveBeenCalled();
+    });
+
+    it("fails a request without a download link when its session can't be read", async () => {
+      const outage = new Error("Fake session outage");
+      mockGetSession.mockRejectedValue(outage);
+
+      await expect(handler(makeEvent() as never)).rejects.toBe(outage);
+      expect(mockResolveAccess).not.toHaveBeenCalled();
+    });
+
     it.each([
       [410, "link_expired"],
       [403, "link_invalid"],

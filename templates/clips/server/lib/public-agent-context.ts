@@ -557,8 +557,7 @@ export async function loadPublicAgentAccess(
   recordingId: string,
   options: { password?: string; token?: string } = {},
 ): Promise<PublicAgentAccessResult> {
-  // coercion-ok: no session is no owner access; the share checks still apply
-  const session = await getSession(event).catch(() => null);
+  const session = await getSession(event);
   return resolvePublicAgentAccess(recordingId, {
     ...options,
     viewerEmail: session?.email ?? null,

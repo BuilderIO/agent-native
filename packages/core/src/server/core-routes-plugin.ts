@@ -197,6 +197,8 @@ import {
   readAnalyticsClientPlatformHeader,
   readBrowserSessionIdHeader,
   readBrowserTabIdHeader,
+  resolveAgentRunOrgScope,
+  resolveAgentRunOwnerContext,
 } from "./agent-run-context.js";
 import {
   AnStudioAccountError,
@@ -403,6 +405,10 @@ import {
   ScopedKeyStorageError,
   type ScopedKeySaveRequestScope,
 } from "./scoped-key-storage.js";
+import {
+  isSessionResolutionUnavailable,
+  sessionResolutionUnavailableError,
+} from "./session-resolution-unavailable.js";
 import { createSpeakHandler } from "./speak.js";
 import { withoutSharedCacheWhenCookiesStaged } from "./staged-cookie-cache-guard.js";
 import { shouldDisableInProcessSweeps } from "./sweep-runtime.js";
@@ -545,6 +551,22 @@ export async function resolveAgentEngineStatusIdentity(
     if (!isMissingOrganizationTableError(error)) throw error;
     return { userEmail, orgId: undefined };
   }
+}
+
+async function resolveAgentRouteRequestContext(
+  event: H3Event,
+  userEmail: string,
+): Promise<{ userEmail: string; orgId?: string; orgScope?: "personal" }> {
+  const ownerContext = await resolveAgentRunOwnerContext(event);
+  const { orgId, orgScope } = await resolveAgentRunOrgScope({
+    event,
+    ownerContext,
+  });
+  return {
+    userEmail,
+    ...(orgId ? { orgId } : {}),
+    ...(orgScope ? { orgScope } : {}),
+  };
 }
 
 /**
@@ -4127,12 +4149,14 @@ export function createCoreRoutesPlugin(
           }
           const session = await getSession(event);
           if (!session?.email) {
+            if (isSessionResolutionUnavailable(event))
+              throw sessionResolutionUnavailableError();
             setResponseStatus(event, 401);
             return { error: "Authentication required" };
           }
 
           return runWithRequestContext(
-            { userEmail: session.email, orgId: session.orgId ?? undefined },
+            await resolveAgentRouteRequestContext(event, session.email),
             async () => {
               const { probePeerAgent, probeAllPeerAgents } =
                 await import("./agent-peer-probe.js");
@@ -6291,16 +6315,19 @@ export function createCoreRoutesPlugin(
 
           const session = await getSession(event);
           if (!session?.email) {
+            if (isSessionResolutionUnavailable(event))
+              throw sessionResolutionUnavailableError();
             setResponseStatus(event, 401);
             return { error: "unauthorized" };
           }
 
           return runWithRequestContext(
-            { userEmail: session.email, orgId: session.orgId ?? undefined },
+            await resolveAgentRouteRequestContext(event, session.email),
             async () => {
-              const { resolveBuilderCredentials: resolveCreds } =
+              const { resolveBuilderCredentialsDetailed: resolveCreds } =
                 await import("./credential-provider.js");
               const creds = await resolveCreds();
+              assertCredentialStoreReadable(creds);
               if (!creds.privateKey || !creds.publicKey) {
                 setResponseStatus(event, 400);
                 return {

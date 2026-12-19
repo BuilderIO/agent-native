@@ -70,7 +70,7 @@ export default defineEventHandler(async (event) => {
       })
     : null;
 
-  const session = await getSession(event).catch(() => null);
+  const session = await getSession(event);
   const accessContext = {
     ...(session?.email ? { userEmail: session.email } : {}),
     ...(session?.orgId ? { orgId: session.orgId } : {}),
