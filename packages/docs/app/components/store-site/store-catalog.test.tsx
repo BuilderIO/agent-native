@@ -139,15 +139,16 @@ it.each([
         `#mods img[src*="/store-preview/mods/${mod}.webp"]`,
       ),
     ).not.toBeNull();
+    // oracle-change: Get names the chosen app and the existing Desktop link retains its destination.
     expect(
       screen
-        .getByRole("link", { name: "store.openInAgentNative" })
+        .getByRole("link", { name: "downloadPage.alreadyInstalled" })
         .getAttribute("href"),
     ).toBe("agentnative-app://store/app/" + slug);
     // oracle-change: The primary Store action names the app used to get the listing.
     expect(
       screen
-        .getByRole("link", { name: "store.modDetail.get" })
+        .getByRole("link", { name: "downloadPage.getApp" })
         .getAttribute("href"),
     ).toBe("/download/#store=app/" + slug);
     expect(screen.queryByRole("link", { name: "store.source" })).toBeNull();

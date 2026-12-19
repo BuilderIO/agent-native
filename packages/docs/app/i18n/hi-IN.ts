@@ -3043,6 +3043,20 @@ const hiIN = {
     },
   },
   downloadPage: {
+    getApp: "{{app}} पाएँ",
+    alreadyInstalled: "क्या आपके पास पहले से Agent-Native है?",
+    setupApp: "{{app}} सेट अप करें",
+    setupIntro:
+      "Agent-Native आपके लिए {{app}} इंस्टॉल करता है और आपको इसे अपनी पसंद के हिसाब से बदलने देता है।",
+    chooseInstaller: "इंस्टॉलर चुनें",
+    openInstaller: "Agent-Native इंस्टॉल करें",
+    continueApp: "{{app}} के साथ आगे बढ़ें",
+    returnHere:
+      "इंस्टॉल होने के बाद, स्टोर में {{app}} खोलने के लिए यहाँ वापस आएँ।",
+    otherDownloads: "अन्य डाउनलोड",
+    chooseMac:
+      "अपने Mac की चिप देखने के लिए Apple मेन्यू खोलें और “इस Mac के बारे में” चुनें।",
+    downloading: "Agent-Native डाउनलोड हो रहा है",
     mobileTitle: "अपने कंप्यूटर पर जारी रखें",
     shareDesktop: "डाउनलोड लिंक शेयर करें",
     emailTitle: "डेस्कटॉप के लिए Agent-Native पाएँ",

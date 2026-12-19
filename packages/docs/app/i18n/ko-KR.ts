@@ -3064,6 +3064,19 @@ const koKR = {
     },
   },
   downloadPage: {
+    getApp: "{{app}} 받기",
+    alreadyInstalled: "이미 Agent-Native를 설치하셨나요?",
+    setupApp: "{{app}} 설정",
+    setupIntro:
+      "Agent-Native에서 {{app}} 앱을 설치하고 원하는 대로 맞춤 설정할 수 있습니다.",
+    chooseInstaller: "설치 프로그램 선택",
+    openInstaller: "Agent-Native 설치",
+    continueApp: "{{app}} 앱으로 계속하기",
+    returnHere: "설치가 끝나면 여기로 돌아와 스토어에서 {{app}} 앱을 여세요.",
+    otherDownloads: "기타 다운로드",
+    chooseMac:
+      "Mac에서 Apple 메뉴를 열고 ‘이 Mac에 관하여’를 선택하면 칩을 확인할 수 있습니다.",
+    downloading: "Agent-Native 다운로드 중",
     mobileTitle: "컴퓨터에서 계속하기",
     shareDesktop: "다운로드 링크 공유",
     emailTitle: "데스크톱용 Agent-Native 다운로드",

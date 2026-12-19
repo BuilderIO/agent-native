@@ -2949,6 +2949,18 @@ const messages = {
     },
   },
   downloadPage: {
+    getApp: "取得 {{app}}",
+    alreadyInstalled: "已安裝 Agent-Native？",
+    setupApp: "設定 {{app}}",
+    setupIntro: "Agent-Native 會安裝 {{app}}，你還可以依需求自訂這個 App。",
+    chooseInstaller: "選擇安裝程式",
+    openInstaller: "安裝 Agent-Native",
+    continueApp: "繼續使用 {{app}}",
+    returnHere: "安裝完成後，回到這裡即可在商店中開啟 {{app}}。",
+    otherDownloads: "其他下載選項",
+    chooseMac:
+      "在 Mac 上打開「蘋果」選單，選擇「關於這台 Mac」即可查看晶片型號。",
+    downloading: "正在下載 Agent-Native",
     mobileTitle: "在電腦上繼續",
     shareDesktop: "分享下載連結",
     emailTitle: "取得 Agent-Native 桌面版",

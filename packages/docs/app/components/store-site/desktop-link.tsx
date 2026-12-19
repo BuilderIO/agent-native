@@ -208,7 +208,13 @@ export function DesktopLinkForm({
   );
 }
 
-export function DesktopLinkDialog({ hash }: { hash: string }) {
+export function DesktopLinkDialog({
+  hash,
+  label,
+}: {
+  hash: string;
+  label: string;
+}) {
   const t = useT();
   return (
     <Dialog>
@@ -218,7 +224,7 @@ export function DesktopLinkDialog({ hash }: { hash: string }) {
           className: "max-w-full whitespace-normal! text-center",
         })}
       >
-        {t("store.modDetail.get")}
+        {label}
       </DialogTrigger>
       <DialogContent className="builder-brand-tokens max-h-[90dvh] overflow-y-auto rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-6 pb-6 pt-10 text-[var(--b-text-primary)] shadow-xl">
         <DialogClose

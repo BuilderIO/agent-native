@@ -2,8 +2,8 @@ import { useT } from "@agent-native/core/client/i18n";
 
 import { Button } from "../website-redesign/ds/button";
 import { DesktopLinkDialog } from "./desktop-link";
-import { isLinuxOnly } from "./store-content";
 import { storeDestination, type StoreTarget } from "./store-destination";
+import { StoreSetup } from "./store-setup";
 import { useDesktopDownloadPath, useMobileDevice } from "./store-site-flag";
 
 export function StoreActions(target: StoreTarget) {
@@ -13,19 +13,18 @@ export function StoreActions(target: StoreTarget) {
   const download = useDesktopDownloadPath(destination);
   if (!destination) return null;
   const { app, mod, directMod, search } = destination;
-  const primary = (
-    <Button
-      variant="cta"
-      href={download}
-      className="max-w-full whitespace-normal! text-center"
-    >
-      {isLinuxOnly(app.id)
-        ? t("downloadPage.platforms.linux.primary")
-        : t("store.modDetail.get")}
-    </Button>
-  );
   if (mobile)
-    return <DesktopLinkDialog key={destination.hash} hash={destination.hash} />;
+    return (
+      <DesktopLinkDialog
+        key={destination.hash}
+        hash={destination.hash}
+        label={
+          mod
+            ? t("store.modDetail.get")
+            : t("downloadPage.getApp", { app: app.name })
+        }
+      />
+    );
   return (
     <div className="flex max-w-full flex-wrap items-center gap-x-5 gap-y-3 sm:justify-end">
       <a
@@ -34,11 +33,29 @@ export function StoreActions(target: StoreTarget) {
       >
         {search
           ? t("downloadPage.findApp", { app: app.name })
-          : mod && !directMod
-            ? t("store.open", { app: app.name })
-            : t("store.openInAgentNative")}
+          : !mod
+            ? t("downloadPage.alreadyInstalled")
+            : !directMod
+              ? t("store.open", { app: app.name })
+              : t("store.openInAgentNative")}
       </a>
-      {primary}
+      {mod ? (
+        <Button
+          variant="cta"
+          href={download}
+          className="max-w-full whitespace-normal! text-center"
+        >
+          {t("store.modDetail.get")}
+        </Button>
+      ) : (
+        <StoreSetup
+          key={destination.hash}
+          app={app}
+          search={search}
+          desktop={destination.desktop}
+          download={download}
+        />
+      )}
     </div>
   );
 }

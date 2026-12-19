@@ -3146,6 +3146,20 @@ const deDE = {
     },
   },
   downloadPage: {
+    getApp: "{{app}} holen",
+    alreadyInstalled: "Hast du Agent-Native schon?",
+    setupApp: "{{app}} einrichten",
+    setupIntro:
+      "Agent-Native installiert {{app}} und lässt dich die App anpassen.",
+    chooseInstaller: "Installationsprogramm wählen",
+    openInstaller: "Agent-Native installieren",
+    continueApp: "Mit {{app}} fortfahren",
+    returnHere:
+      "Komm nach der Installation hierher zurück, um {{app}} im Store zu öffnen.",
+    otherDownloads: "Weitere Downloads",
+    chooseMac:
+      "Öffne auf deinem Mac das Apple-Menü und wähle „Über diesen Mac“, um zu sehen, welchen Chip du hast.",
+    downloading: "Agent-Native wird heruntergeladen",
     mobileTitle: "Am Computer fortfahren",
     shareDesktop: "Downloadlink teilen",
     emailTitle: "Agent-Native für den Desktop herunterladen",

@@ -527,9 +527,12 @@ it.each(["excalidraw", "posthog", "figcraft", "openpencil", "design", "clips"])(
     expect(links.indexOf(source)).toBeGreaterThan(
       links.indexOf(screen.getByRole("link", { name: "store.all" })),
     );
-    const open = screen.getByRole("link", { name: "store.openInAgentNative" });
+    // oracle-change: Get names the chosen app and the existing Desktop link retains its destination.
+    const open = screen.getByRole("link", {
+      name: "downloadPage.alreadyInstalled",
+    });
     expect(open.getAttribute("href")).toBe("agentnative-app://store/app/" + id);
-    const download = screen.getByRole("link", { name: "store.modDetail.get" });
+    const download = screen.getByRole("link", { name: "downloadPage.getApp" });
     // oracle-change: Download now retains the selected public listing.
     expect(download.getAttribute("href")).toBe(
       "/fr-fr/download/#store=app/" + id,
@@ -586,7 +589,7 @@ it("keeps Get on phones and links to Remap fonts only in Mods", () => {
   // oracle-change: The phone CTA opens the email form in place.
   expect(
     screen
-      .getByRole("button", { name: "store.modDetail.get" })
+      .getByRole("button", { name: "downloadPage.getApp" })
       .getAttribute("aria-haspopup"),
   ).toBe("dialog");
   expect(container.querySelector('a[href^="agentnative-app:"]')).toBeNull();
@@ -619,7 +622,7 @@ it("offers the Linux x64 download on the Immich listing", () => {
   );
   expect(
     screen
-      .getByRole("link", { name: "downloadPage.platforms.linux.primary" })
+      .getByRole("link", { name: "downloadPage.getApp" })
       .getAttribute("href"),
   ).toBe("/fr-fr/download/#store=app/immich");
   expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
