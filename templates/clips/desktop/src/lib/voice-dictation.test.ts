@@ -247,7 +247,7 @@ async function startDictation(
 const RELEASE_TAIL_MS = 200;
 
 // Parakeet's stop call returns the finished text instead of a final event.
-function parakeetReturns(text: string) {
+function parakeetReturns(text: string, insertion = "inserted") {
   tauri.invoke.mockImplementation((command, args) => {
     if (
       command === "audio_transcription_stop" &&
@@ -260,7 +260,7 @@ function parakeetReturns(text: string) {
       });
     }
     return Promise.resolve(
-      command === "complete_voice_dictation" ? "inserted" : undefined,
+      command === "complete_voice_dictation" ? insertion : undefined,
     );
   });
 }
@@ -1138,6 +1138,24 @@ describe("desktop voice dictation runs", () => {
         }),
       );
       expect(JSON.stringify(info.mock.calls)).not.toContain("recognized");
+    });
+
+    it("finishes as pasted when the transcript also stayed on the clipboard", async () => {
+      parakeetReturns("recognized words", "inserted-and-copied");
+      const started = await startDictation("parakeet");
+      dispose = started.dispose;
+
+      await release();
+      await settle();
+
+      expect(stateChanges().at(-1)).toMatchObject({
+        state: "complete",
+        insertion: "inserted-and-copied",
+      });
+      expect(tauri.invoke).not.toHaveBeenCalledWith(
+        "copy_voice_dictation",
+        expect.anything(),
+      );
     });
 
     it("dictates with Apple Speech until Parakeet is ready, and says why", async () => {
