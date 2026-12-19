@@ -1516,6 +1516,10 @@ const messages = {
     restartShortcut: "Neu starten (⌥⇧R)",
     restartQuestion: "Diese Aufnahme löschen und neu beginnen?",
     restartConfirm: "Neu starten",
+    microphoneOff: "Mikrofon ist aus",
+    microphoneOffShort: "Mikro aus",
+    microphoneSilent: "Kein Mikrofon-Audio erkannt",
+    microphoneSilentShort: "Kein Ton vom Mikro",
   },
   countdownOverlay: {
     startsIn: "Aufnahme startet in {{count}}",

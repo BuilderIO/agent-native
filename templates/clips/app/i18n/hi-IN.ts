@@ -1445,6 +1445,10 @@ const messages = {
     restartShortcut: "फिर से शुरू करें (⌥⇧R)",
     restartQuestion: "यह रिकॉर्डिंग मिटाकर फिर से शुरू करें?",
     restartConfirm: "फिर से शुरू करें",
+    microphoneOff: "माइक्रोफ़ोन बंद है",
+    microphoneOffShort: "माइक बंद",
+    microphoneSilent: "माइक्रोफ़ोन से कोई आवाज़ नहीं मिली",
+    microphoneSilentShort: "माइक में आवाज़ नहीं",
   },
   countdownOverlay: {
     startsIn: "रिकॉर्डिंग {{count}} में शुरू होगी",
