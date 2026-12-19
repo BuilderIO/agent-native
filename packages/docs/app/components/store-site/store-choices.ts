@@ -66,6 +66,10 @@ const choices: Partial<Record<string, EditorChoice>> = {
         url: "https://github.com/storytold/photocraft/blob/main/docs/file-format-parity.md",
       },
       {
+        label: "PhotoCraft’s plug-in and format gaps", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/photocraft/blob/main/docs/gaps.md",
+      },
+      {
         label: "Photoshop reopen test with PhotoCraft 0.15.1", // i18n-ignore: English editorial edition only.
         url: "https://github.com/storytold/photocraft/issues/9091",
       },

@@ -212,6 +212,13 @@ it.each([
     const markdown = buildAlternativesPages(undefined).find(
       (entry) => entry.path === path,
     )?.markdown;
+    expect(html).toContain("<blockquote");
+    expect(markdown).toContain("> " + choice.prompt);
+    expect(html).toContain("/apps/mods/?app=" + page.items[0]?.id);
+    if (slug === "tldraw") {
+      expect(page.tasks.at(0)?.mod.id).toBe("excalidraw-tidy-diagram");
+      expect(html).toContain("return-trip.webp");
+    }
     for (const [, left, right] of choice.rows) {
       for (const cell of [left, right]) {
         const parts = cell.split("**");

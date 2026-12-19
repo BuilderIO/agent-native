@@ -170,7 +170,9 @@ export function ModRows({
         <span className="block text-[15px] font-semibold">
           {copy.name(mod.id)}
         </span>
-        <span className="line-clamp-2 text-sm text-[var(--b-text-secondary)]">
+        <span
+          className={`${summaries ? "block" : "line-clamp-2"} text-sm text-[var(--b-text-secondary)]`}
+        >
           {summaries?.[mod.id] ?? copy.summary(mod.id)}
         </span>
       </span>
