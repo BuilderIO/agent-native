@@ -35,7 +35,8 @@ export function installSkills(
     "--copy",
     "--no-lockfile",
     ...(agent ? ["--agent", agent] : []),
-    ...(global ? ["--global"] : []),
+    // Without an explicit scope, the installer can inherit a user-wide default.
+    ...(global ? ["--global"] : yes ? ["--project"] : []),
     ...(yes ? ["--yes", "--json"] : []),
   ];
   const npm = process.env.npm_execpath;
