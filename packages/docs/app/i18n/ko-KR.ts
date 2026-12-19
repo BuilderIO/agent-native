@@ -266,7 +266,7 @@ const koKR = {
         link: "Photoshop에서 주파수 분리를 논의하는 리터처",
       },
       "excalidraw-tidy-diagram": {
-        task: "Excalidraw에서 순서도 정렬하기",
+        task: "복잡하게 얽힌 순서도 정리하기",
         workflow:
           "도형과 화살표를 선택한 다음 도형을 마우스 오른쪽 버튼으로 클릭하고 Tidy diagram을 선택하세요. 화살표 연결을 유지하면서 두 갈래가 나란히 정렬됩니다. 잠긴 도형은 그대로 있습니다. 실행 취소로 원래 배치를 복원할 수 있습니다.",
         beforeAlt: "두 갈래의 높이가 다르고 Worker가 왼쪽으로 치우쳐 있습니다.",

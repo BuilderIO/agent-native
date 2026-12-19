@@ -232,7 +232,7 @@ const zhCN = {
         link: "讨论 Photoshop 频率分离的修图师",
       },
       "excalidraw-tidy-diagram": {
-        task: "在 Excalidraw 中对齐流程图",
+        task: "理顺杂乱的流程图",
         workflow:
           "选中图形和箭头，右键点击一个图形，选择 Tidy diagram。两个分支会并排对齐，箭头仍然连着原来的图形。锁定的图形不会移动。撤销即可恢复原来的布局。",
         beforeAlt: "两个分支高低不齐，Worker 偏向左侧。",

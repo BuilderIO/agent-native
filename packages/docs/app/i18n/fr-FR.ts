@@ -277,7 +277,7 @@ const frFR = {
         link: "Retoucheurs discutant de la séparation des fréquences dans Photoshop",
       },
       "excalidraw-tidy-diagram": {
-        task: "Aligner un organigramme dans Excalidraw",
+        task: "Réorganiser un organigramme trop chargé",
         workflow:
           "Sélectionnez les formes et les flèches, faites un clic droit sur une forme et choisissez Tidy diagram. Les branches s’alignent côte à côte et les flèches restent attachées. Les formes verrouillées restent en place. Annuler rétablit la disposition initiale.",
         beforeAlt:

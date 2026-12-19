@@ -272,7 +272,7 @@ const enUS = {
         link: "Retouchers discussing frequency separation in Photoshop",
       },
       "excalidraw-tidy-diagram": {
-        task: "Straighten a flowchart in Excalidraw",
+        task: "Straighten a tangled flowchart",
         workflow:
           "Select the shapes and arrows, right-click a shape and choose Tidy diagram. The branches line up side by side and the arrows stay connected. Locked shapes stay where you put them. Undo restores the original layout.",
         beforeAlt:

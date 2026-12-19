@@ -230,7 +230,7 @@ const messages = {
         link: "討論 Photoshop 頻率分離的修圖師",
       },
       "excalidraw-tidy-diagram": {
-        task: "在 Excalidraw 中對齊流程圖",
+        task: "整理雜亂的流程圖",
         workflow:
           "選取圖形與箭頭，在其中一個圖形上按右鍵，選擇 Tidy diagram。兩個分支會並排對齊，箭頭仍連著原來的圖形。鎖定的圖形不會移動。按復原即可還原原本的配置。",
         beforeAlt: "兩個分支的高度不一致，Worker 偏向左側。",

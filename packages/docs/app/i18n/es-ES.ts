@@ -275,7 +275,7 @@ const esES = {
         link: "Retocadores que debaten la separación de frecuencias en Photoshop",
       },
       "excalidraw-tidy-diagram": {
-        task: "Alinear un diagrama de flujo en Excalidraw",
+        task: "Ordenar un diagrama de flujo enredado",
         workflow:
           "Selecciona las formas y las flechas, haz clic derecho en una forma y elige Tidy diagram. Las ramas quedan alineadas una junto a la otra y las flechas siguen conectadas. Las formas bloqueadas no se mueven. Deshacer restaura la distribución original.",
         beforeAlt:

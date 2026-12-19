@@ -275,7 +275,7 @@ const deDE = {
         link: "Retuscheure im Gespräch über Frequenztrennung in Photoshop",
       },
       "excalidraw-tidy-diagram": {
-        task: "Ein Flussdiagramm in Excalidraw ausrichten",
+        task: "Ein unübersichtliches Flussdiagramm ordnen",
         workflow:
           "Wähle die Formen und Pfeile aus, klicke mit der rechten Maustaste auf eine Form und wähle Tidy diagram. Die Zweige stehen dann nebeneinander und die Pfeile bleiben verbunden. Gesperrte Formen bleiben an ihrem Platz. Mit Rückgängig stellst du die alte Anordnung wieder her.",
         beforeAlt:

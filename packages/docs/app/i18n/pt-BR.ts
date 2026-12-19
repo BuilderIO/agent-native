@@ -274,7 +274,7 @@ const ptBR = {
         link: "Retocadores discutindo separação de frequências no Photoshop",
       },
       "excalidraw-tidy-diagram": {
-        task: "Alinhar um fluxograma no Excalidraw",
+        task: "Organizar um fluxograma confuso",
         workflow:
           "Selecione as formas e as setas, clique com o botão direito em uma forma e escolha Tidy diagram. Os ramos ficam lado a lado e as setas continuam conectadas. As formas bloqueadas não se movem. Desfazer restaura a disposição original.",
         beforeAlt:

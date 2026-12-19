@@ -265,7 +265,7 @@ const jaJP = {
         link: "Photoshop での周波数分離を語るレタッチャー",
       },
       "excalidraw-tidy-diagram": {
-        task: "Excalidraw でフローチャートを整列する",
+        task: "入り組んだフローチャートを整える",
         workflow:
           "図形と矢印を選択し、図形を右クリックして「Tidy diagram」を選びます。矢印の接続を保ったまま分岐先が横に並びます。ロックした図形は移動しません。「元に戻す」で元の配置に戻せます。",
         beforeAlt: "分岐先の高さがそろわず、Worker が左にずれています。",
