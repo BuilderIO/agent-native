@@ -190,11 +190,15 @@ export function project(dir: string) {
       to,
     ]);
   }
-  function verify(o: Operation, step: Change) {
+  function verify(o: Operation, step: Change, resolving: boolean) {
     const dir = o.workspace;
-
-    git(dir, ["add", "-A", "--", "."]);
-    const tree = git(dir, ["write-tree"]);
+    const index = join(common, "agent-native", o.id + ".index");
+    // Check manual resolutions in a scratch index. A failed check must not
+    // stage the working copy over a separate edit in the candidate.
+    const staging = resolving ? index : undefined;
+    if (resolving) git(dir, ["read-tree", o.cursor], undefined, staging);
+    git(dir, ["add", "-A", "--", "."], undefined, staging);
+    const tree = git(dir, ["write-tree"], undefined, staging);
     const patch = delta(o.cursor, tree);
     check(
       patch && !/^\+(?:<{7}|={7}|>{7}|\|{7})/m.test(patch),
@@ -219,7 +223,6 @@ export function project(dir: string) {
       ),
       "File type change refused",
     );
-    const index = join(common, "agent-native", o.id + ".index");
     git(dir, ["read-tree", tree], undefined, index);
     git(dir, ["apply", "--cached", "-R", "-"], patch, index);
     check(
@@ -229,11 +232,11 @@ export function project(dir: string) {
     );
     return tree;
   }
-  function verifyChecks(dir: string, stack: Stack) {
+  function verifyChecks(dir: string, tree: string, stack: Stack) {
     for (const m of stack.mods)
       for (const c of m.checks) {
         check(
-          git(dir, ["show", ":" + c.file]).includes(c.includes),
+          git(dir, ["show", tree + ":" + c.file]).includes(c.includes),
           "Preserved check failed for " + m.id + " in " + c.file,
         );
       }
@@ -304,7 +307,7 @@ export function project(dir: string) {
           }
         }
       }
-      const after = verify(o, step);
+      const after = verify(o, step, adapted);
       if (
         !adapted &&
         mod?.proof &&
@@ -341,7 +344,36 @@ export function project(dir: string) {
             ? prior.adapted || tree(prior.commit) !== after
             : adapted,
         });
-      verifyChecks(dir, { ...o.stack, mods: next });
+      verifyChecks(dir, after, { ...o.stack, mods: next });
+      if (mode === "commit")
+        check(o.verified === after, "Candidate changed. Verify it again.", 3);
+      if (mode) {
+        checkCandidate(o);
+        const stagedAgainst = (base: string) =>
+          git(dir, [
+            "diff",
+            "--cached",
+            "--no-renames",
+            "--diff-filter=u",
+            "--name-only",
+            "-z",
+            base,
+          ])
+            .split("\0")
+            .filter(Boolean);
+        const changed = new Set(stagedAgainst(o.verified ?? o.cursor));
+        check(
+          !stagedAgainst(after).some((file) => changed.has(file)),
+          "Candidate has separate staged edits. Save them before retrying.",
+          3,
+        );
+        git(dir, ["add", "-A", "--", "."]);
+        check(
+          git(dir, ["write-tree"]) === after,
+          "Candidate changed. Verify it again.",
+          3,
+        );
+      }
       if (mode === "verify") {
         guard(o);
         o.verified = after;
@@ -353,8 +385,6 @@ export function project(dir: string) {
           next: "resolve " + o.id + " --commit",
         };
       }
-      if (mode === "commit")
-        check(o.verified === after, "Candidate changed. Verify it again.", 3);
       // The receipt reaches disk before Git moves the ref. Keep the last
       // checked step so a retry must pass through verification again.
       if (resolving && o.steps.length === 1)
