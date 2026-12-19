@@ -101,6 +101,9 @@ function readCachedManifest(channel: DesktopReleaseChannel): Manifest | null {
       ? parsed
       : null;
   } catch {
+    console.warn(
+      "Unable to read the cached desktop release. Checking the live release instead.",
+    );
     return null;
   }
 }
@@ -116,7 +119,7 @@ function writeCachedManifest(
       JSON.stringify(manifest),
     );
   } catch {
-    // Storage can be unavailable in private browsing or locked-down contexts.
+    console.warn("Unable to cache the desktop release for offline use.");
   }
 }
 

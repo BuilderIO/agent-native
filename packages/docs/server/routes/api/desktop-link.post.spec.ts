@@ -6,6 +6,7 @@ import {
   beforeEach,
   afterAll,
   afterEach,
+  assert,
   expect,
   it,
   vi,
@@ -80,7 +81,9 @@ it.each([
     expect(result.status).toBe(200);
     expect(await result.json()).toEqual({ ok: true });
     expect(send).toHaveBeenCalledOnce();
-    const [endpoint, init] = send.mock.calls[0];
+    const call = send.mock.calls.at(0);
+    assert.isDefined(call);
+    const [endpoint, init] = call;
     expect(endpoint).toBe("https://api.sendgrid.com/v3/mail/send");
     const message = JSON.parse(String(init?.body));
     expect(message.personalizations).toEqual([{ to: [{ email }] }]);

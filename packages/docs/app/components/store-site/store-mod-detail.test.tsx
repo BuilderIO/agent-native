@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, assert, expect, it, vi } from "vitest";
 
 import { StoreModDetail } from "./store-mod-detail";
 import {
@@ -317,7 +317,8 @@ it.each([
       <ModsBrowser term={term} appId="all" selected={undefined} />
     </MemoryRouter>,
   );
-  const first = screen.getAllByRole("link")[0];
+  const first = screen.getAllByRole("link").at(0);
+  assert.isDefined(first);
   expect(first.textContent).toMatch(
     term === "Merge shades"
       ? /^Merge shades/

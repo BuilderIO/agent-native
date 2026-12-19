@@ -47,7 +47,8 @@ async function takeSlot(identity: string, limit: number) {
 
 function recipientBucket(email: string) {
   const [local, domain] = email.toLowerCase().split("@");
-  const base = local.split("+")[0];
+  if (!local || !domain) throw new Error("Invalid recipient address");
+  const base = local.replace(/\+.*/, "");
   return domain === "gmail.com" || domain === "googlemail.com"
     ? base.replaceAll(".", "") + "@gmail.com"
     : base + "@" + domain;
@@ -78,8 +79,9 @@ export default defineEventHandler(async (event) => {
   if (
     event.req.headers
       .get("content-type")
-      ?.split(";")[0]
-      .trim()
+      ?.split(";")
+      .at(0)
+      ?.trim()
       .toLowerCase() !== "application/json"
   )
     return reply(415);
