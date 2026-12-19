@@ -317,6 +317,7 @@ export function project(dir: string) {
           "Source tree does not match the recorded recipe",
         );
       }
+      const prior = o.stack.mods.find((m) => m.id === step.id);
       const next = o.stack.mods.filter((m) => m.id !== step.id);
       if (mod)
         next.push({
@@ -329,7 +330,9 @@ export function project(dir: string) {
           commit: "",
           intent: mod.manifest.metadata.intent,
           checks: mod.manifest.metadata.checks ?? [],
-          adapted,
+          adapted: prior
+            ? prior.adapted || tree(prior.commit) !== after
+            : adapted,
         });
       verifyChecks(dir, { ...o.stack, mods: next });
       if (mode === "verify") {
@@ -385,8 +388,41 @@ export function project(dir: string) {
     );
     rmSync(payloadIndex, { force: true });
     const answer = publish(o, result);
-    git(root, ["worktree", "remove", "--force", dir]);
+    finishPublished(o);
     return answer;
+  }
+  function finishPublished(o: Operation) {
+    const dir = o.workspace;
+    if (!existsSync(dir)) return;
+    const base = o.expected || o.head;
+    const checkout = rootOf(dir);
+    const current = git(dir, ["rev-parse", "HEAD"]);
+    check(
+      realpathSync(dir) === dir &&
+        checkout.root === dir &&
+        checkout.common === common &&
+        git(dir, ["rev-parse", "--abbrev-ref", "HEAD"]) === "HEAD" &&
+        (current === base || current === o.cursor),
+      "Mods published, but the candidate checkout changed. Review " + dir,
+      3,
+    );
+    // The detached checkout still points at the original base. Move only
+    // its HEAD to the checked payload so Git can remove it without force.
+    if (current !== o.cursor)
+      git(dir, ["update-ref", "--no-deref", "HEAD", o.cursor, current]);
+    check(
+      !git(dir, [
+        "status",
+        "--porcelain",
+        "--ignored",
+        "--untracked-files=all",
+      ]),
+      "Mods already published. Save the remaining edits in " +
+        dir +
+        " before retrying.",
+      3,
+    );
+    git(root, ["worktree", "remove", dir]);
   }
   function discardInterrupted(id: string, base: string) {
     const workspace = join(common, "agent-native", "candidates", id);
@@ -504,7 +540,10 @@ export function project(dir: string) {
       try {
         return apply(op);
       } catch (e) {
-        if (!(e instanceof Failure && e.code === 4)) {
+        if (
+          !(e instanceof Failure && e.code === 4) &&
+          (!op.result || target() !== op.result)
+        ) {
           git(root, ["worktree", "remove", "--force", workspace]);
           rmSync(join(common, "agent-native", id + ".index"), { force: true });
         }
@@ -529,7 +568,10 @@ export function project(dir: string) {
       );
       if (o.result) {
         check(oid(o.result), "Invalid journal result", 3);
-        if (target() === o.result) return { operation: id, ...status() };
+        if (target() === o.result) {
+          finishPublished(o);
+          return { operation: id, ...status() };
+        }
         guard(o);
         check(o.retry, "Interrupted operation. Start the change again.", 3);
         o.cursor = o.retry.cursor;

@@ -86,7 +86,9 @@ function setup(t, runnable = false) {
     assert.equal(result.protocolVersion, 1);
     return result;
   }
-  function mod(id) {
+  function mod(id, target = "item.txt") {
+    const path = join(repo, target);
+    const original = readFileSync(path);
     const dir = join(home, id);
     mkdirSync(dir);
     const man = {
@@ -104,17 +106,17 @@ function setup(t, runnable = false) {
       target: { repo: "example/fixture", subdir: "." },
       metadata: {
         intent: "Include " + id,
-        checks: [{ file: "item.txt", includes: id }],
+        checks: [{ file: target, includes: id }],
       },
     };
     writeFileSync(join(dir, "mod.json"), JSON.stringify(man));
     writeFileSync(join(dir, "README.md"), id);
-    writeFileSync(file, id + "\n");
+    writeFileSync(path, id + "\n");
     writeFileSync(
       join(dir, "changes.patch"),
       execFileSync("git", ["diff", "--full-index"], { cwd: repo }),
     );
-    writeFileSync(file, "original\n");
+    writeFileSync(path, original);
     return dir;
   }
   return { home, call, base, repo, mod, env };
@@ -208,6 +210,67 @@ test("a failed ref update cannot turn verification into publication or replay an
   );
   assert.equal(existsSync(clash.candidate), false);
   assert.equal(run(["rollback"]).payload, one.payload);
+});
+test("retry keeps a clean trailing mod distinct from the resolved conflict", (t) => {
+  const { repo, call, mod } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const first = run(["add", mod("first")]);
+  const { candidate, operation } = run(
+    ["add", mod("second"), mod("third", "README.md")],
+    4,
+  );
+  writeFileSync(join(candidate, "item.txt"), "first and second\n");
+  const resolve = (flag, code) => run(["resolve", operation, flag], code);
+  resolve("--verify");
+  const lock = join(rootOf(repo).common, "refs/heads", first.branch + ".lock");
+  writeFileSync(lock, "", { flag: "wx" });
+  assert.match(resolve("--commit", 1).error, /cannot lock ref/);
+  rmSync(lock);
+  assert.equal(resolve("--verify").state, "verified");
+  assert.deepEqual(
+    resolve("--commit").mods.map((m) => [m.id, m.adapted]),
+    [
+      ["first", false],
+      ["second", true],
+      ["third", false],
+    ],
+  );
+});
+test("retry after publication preserves newer candidate edits and finishes cleanup once", (t) => {
+  const { repo, call, mod } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const first = run(["add", mod("first")]);
+  const { candidate, operation } = run(["add", mod("second")], 4);
+  const file = join(candidate, "item.txt");
+  const resolve = (flag, code) => run(["resolve", operation, flag], code);
+  writeFileSync(file, "first and second\n");
+  resolve("--verify");
+
+  // Block cleanup after Git has already advanced the review branch.
+  git(repo, "worktree", "lock", candidate);
+  resolve("--commit", 1);
+  const published = git(repo, "rev-parse", first.branch);
+  assert.equal(git(repo, "show", published + ":item.txt"), "first and second");
+  git(repo, "worktree", "unlock", candidate);
+
+  writeFileSync(file, "later edit\n");
+  resolve("--commit", 3);
+  assert.equal(readFileSync(file, "utf8"), "later edit\n");
+  assert.equal(git(repo, "rev-parse", first.branch), published);
+  git(candidate, "add", "item.txt");
+  writeFileSync(file, "first and second\n");
+  resolve("--verify", 3);
+  assert.equal(git(candidate, "show", ":item.txt"), "later edit");
+  git(candidate, "add", "item.txt");
+  const note = join(candidate, "note");
+  writeFileSync(note, "keep");
+  resolve("--commit", 3);
+  assert.equal(readFileSync(note, "utf8"), "keep");
+  rmSync(note);
+  assert.equal(resolve("--commit").commit, published);
+  assert.equal(existsSync(candidate), false);
+  assert.equal(resolve("--commit").commit, published);
+  assert.equal(run(["rollback"]).payload, first.payload);
 });
 test("retry after a stopped writer removes only its clean unpublished checkout", (t) => {
   if (process.platform !== "linux" && process.platform !== "darwin")
