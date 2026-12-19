@@ -63,7 +63,7 @@ const enUS = {
       "claude-code":
         "OpenCode lets you choose the AI provider for a coding project. Each session keeps the agent’s work together so you can review what changed.",
       manus:
-        "OpenClaw runs agent sessions on your Mac and shows which tools each agent uses. You decide when to turn on messaging channels or schedule recurring jobs.",
+        "OpenClaw runs agent sessions on your Mac and shows which tools each agent uses. This edition disables messaging channels and scheduled jobs.",
       conductor:
         "T3 Code puts the agent conversation beside your project files and Git changes. You can compare what the agent says it did with the code it actually changed.",
       "dbdiagram-io":

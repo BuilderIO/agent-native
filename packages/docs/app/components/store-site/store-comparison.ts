@@ -27,6 +27,15 @@ export function guideTitle(
   fallback: string,
 ) {
   if (locale === "en-US") {
+    if (guide.slug === "capcut") return "FilmCraft vs. CapCut";
+    if (guide.slug === "arc") return "Moving from Arc to Zen Browser";
+    if (guide.slug === "google-photos") return "Immich vs Google Photos";
+    if (guide.slug === "onenote")
+      return "NoteCraft for quick sketches alongside OneNote";
+    if (guide.slug === "google-calendar")
+      return "Using Agent-Native Calendar with Google Calendar";
+    if (guide.slug === "gmail") return "Using Agent-Native Mail with Gmail";
+    if (guide.slug === "superhuman") return "Agent-Native Mail vs Superhuman";
     if (guide.slug === "chatgpt") return "Open WebUI as a ChatGPT alternative";
     if (guide.slug === "outlook")
       return "Inside the MailCraft demo for Outlook users";
@@ -60,9 +69,11 @@ export function comparisonPage(
   const title = guide
     ? titleFor(
         guide,
-        guide.apps.length === 1 &&
-          !(locale === "en-US" && guide.slug === "google-photos")
-          ? store.freeAlternative
+        guide.apps.length === 1
+          ? locale === "en-US"
+            ? guide.apps[0].name +
+              ", a free, open-source alternative to {{product}}"
+            : guide.apps[0].name + " · " + store.freeAlternative
           : copy.title,
       )
     : copy.hub;

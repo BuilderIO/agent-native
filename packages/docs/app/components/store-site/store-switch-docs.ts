@@ -33,9 +33,16 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       {
         title: "What does the next editor need?", // i18n-ignore: English editorial edition only.
         detail:
-          "A finished movie is enough for someone reviewing the story. For someone revising the timeline, Final Cut Pro can exchange project information through FCPXML. Confirm that the receiving editor can open the XML and find the media before relying on that route.",
+          "A finished movie is enough for someone reviewing the story. For someone revising the timeline, Final Cut Pro can exchange project information through FCPXML. We haven’t verified an editable FCPXML handoff to FilmCraft.",
         label: "Apple’s guide to transferring projects", // i18n-ignore: English editorial edition only.
         url: "https://support.apple.com/guide/final-cut-pro/use-xml-to-transfer-projects-verdbd66ae/mac",
+      },
+      {
+        title: "Sending a cut for review", // i18n-ignore: English editorial edition only.
+        detail:
+          "If your reviewer needs an MP4, export a short scene before you switch. FilmCraft’s web release exported a playable MOV in our test, but the MP4 encoder failed.",
+        label: "Follow the MP4 fix", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/filmcraft/pull/4636",
       },
     ],
   },

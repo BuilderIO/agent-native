@@ -430,13 +430,12 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   openclaw: {
     alternative: "Manus",
     overview:
-      "OpenClaw is a free, open-source alternative to Manus for chatting with AI agents. It runs on your Mac in a private folder, with channels and cron jobs kept off until you opt in.",
+      "OpenClaw is a free, open-source alternative to Manus for chatting with AI agents. It runs on your Mac in a private folder, with messaging channels and scheduled jobs disabled.",
     features: [
       "Chat with agents in the Control UI",
       "Inspect tool runs as agents work",
       "Manage local sessions on your Mac",
       "Keep your data in a private folder",
-      "Turn on channels and cron jobs when ready",
     ],
   },
   t3: {

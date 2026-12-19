@@ -327,25 +327,18 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     lead: "Does your morning report need to run while your laptop is asleep? Manus offers a cloud computer for unattended jobs. OpenClaw in Agent-Native is a better fit for trying an agent on your Mac and inspecting each tool it uses.",
     options: {
       openclaw: {
-        fit: "Follow a local session and decide when to connect messaging apps.",
+        fit: "Run a report on demand and inspect which tools the agent uses.",
         detail:
           "Start with a sample folder and ask for a summary of yesterday’s notes. Check which files the agent read. A remote model may receive text from local files. Check your provider’s data settings before using private notes.",
       },
     },
     notes: [
       {
-        title: "For a report due at seven", // i18n-ignore: English editorial edition only.
+        title: "Will the report be ready when you wake up?", // i18n-ignore: English editorial edition only.
         detail:
-          "A Manus Cloud Computer can stay online independently of your laptop. If a team relies on a report at a fixed time, keep the existing schedule until you’ve checked that a replacement can finish on time with your Mac asleep.",
-        label: "How Manus Cloud Computer runs scheduled work", // i18n-ignore: English editorial edition only.
+          "Keep Manus for scheduled work. Its cloud computer can run while your laptop is asleep. In Agent-Native, you start each OpenClaw session yourself. This edition disables scheduled jobs and messaging channels.",
+        label: "How Manus runs scheduled work", // i18n-ignore: English editorial edition only.
         url: "https://manus.im/en/blog/manus-cloud-computer",
-      },
-      {
-        title: "For a first scheduled run", // i18n-ignore: English editorial edition only.
-        detail:
-          "This edition starts with messaging and scheduled jobs turned off. Leave messaging disconnected and schedule a sample task a few minutes ahead. Check the run history and the result before setting it to repeat.",
-        label: "OpenClaw’s scheduling guide", // i18n-ignore: English editorial edition only.
-        url: "https://docs.openclaw.ai/automation/cron-jobs",
       },
     ],
   },

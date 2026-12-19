@@ -354,6 +354,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     primary,
     ...guide.apps.filter((app) => app !== primary),
   ];
+  const single = apps.length === 1;
   const first = page.items[0];
   const highlight = page.tasks.find(
     (task) => task.mod.id === decision?.mod,
@@ -376,8 +377,14 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     <>
       <div className="grid items-center gap-8 md:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-5">
+          {single && <AppIcon app={primary} size={64} />}
           <h1 className={title}>{page.title}</h1>
           <p className={body}>{page.description}</p>
+          {single && (
+            <div className="flex flex-wrap items-center self-start">
+              <StoreActions type="app" id={primary.id} />
+            </div>
+          )}
         </div>
         <ComparisonHero key={guide.slug} apps={apps} page={page} />
       </div>
@@ -523,7 +530,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               )}
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <StoreActions type="app" id={app.id} />
+              {!single && <StoreActions type="app" id={app.id} />}
               {app.source && (
                 <a
                   className="inline-flex items-center gap-1 text-sm text-[var(--b-text-secondary)] hover:underline"

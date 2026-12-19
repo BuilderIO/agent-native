@@ -328,3 +328,33 @@ it("lets readers compare Miro alternatives before offering either app", async ()
     expect(intro).toContain(item.image);
   }
 });
+
+it.each(["capcut", "miro"])(
+  "offers Get in the introduction only for a single app on %s",
+  async (slug) => {
+    const path = "/apps/alternatives/" + slug + "/";
+    const page = await loader({
+      request: new Request(siteUrl + path),
+      params: { slug },
+    });
+    if (!("title" in page)) throw new Error("Expected a comparison");
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter initialEntries={[path]}>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const firstAction = html.indexOf("/download/#store=app/");
+    expect(firstAction).toBeGreaterThan(0);
+    if (slug === "capcut") {
+      expect(page.title).toContain("FilmCraft");
+      expect(page.title).toContain("CapCut");
+      expect(firstAction).toBeLessThan(html.indexOf('src="' + page.shot.src));
+      expect(html.match(/\/download\/#store=app\/filmcraft/g)).toHaveLength(1);
+    } else {
+      expect(page.title).toBe("Open-source alternatives to Miro");
+      expect(firstAction).toBeGreaterThan(html.indexOf("Mermaid Live Editor"));
+    }
+  },
+);
