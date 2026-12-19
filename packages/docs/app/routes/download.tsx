@@ -15,6 +15,7 @@ import { Link, useLocation } from "react-router";
 
 import {
   useDesktopRelease,
+  useMacInstaller,
   type DesktopReleaseChannel,
   type DownloadOption,
 } from "../components/desktop-download";
@@ -396,7 +397,10 @@ function DesktopDownload({
   // Browsers do not reliably report Mac CPU architecture (Safari on Apple
   // silicon sends an Intel user agent), so never pick an architecture from
   // the user agent. Offer every Mac installer the manifest actually carries.
-  const macOptions = downloadOptions.filter((o) => o.platform === "mac");
+  const macKind = useMacInstaller();
+  const macOptions = downloadOptions
+    .filter((o) => o.platform === "mac")
+    .sort((a, b) => Number(b.kind === macKind) - Number(a.kind === macKind));
   const linuxOptions = downloadOptions.filter((o) => o.platform === "linux");
   const appleOption = macOptions.find((o) => o.kind === "mac-arm64") ?? null;
   const intelOption = macOptions.find((o) => o.kind === "mac-x64") ?? null;

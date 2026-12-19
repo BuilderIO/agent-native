@@ -3060,6 +3060,18 @@ const arSA = {
     },
   },
   downloadPage: {
+    getApp: "احصل على {{app}}",
+    alreadyInstalled: "هل لديك Agent-Native بالفعل؟",
+    setupApp: "إعداد {{app}}",
+    setupIntro: "يثبّت Agent-Native تطبيق {{app}} ويتيح لك تخصيصه.",
+    chooseInstaller: "اختر برنامج التثبيت",
+    openInstaller: "تثبيت Agent-Native",
+    continueApp: "المتابعة مع {{app}}",
+    returnHere: "بعد اكتمال التثبيت، عُد إلى هنا لفتح {{app}} في المتجر.",
+    otherDownloads: "تنزيلات أخرى",
+    chooseMac:
+      "لمعرفة نوع الشريحة في جهاز Mac، افتح قائمة Apple واختر «حول هذا الـ Mac».",
+    downloading: "جارٍ تنزيل Agent-Native",
     mobileTitle: "تابع على جهاز الكمبيوتر",
     shareDesktop: "مشاركة رابط التنزيل",
     emailTitle: "احصل على Agent-Native للكمبيوتر",

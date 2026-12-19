@@ -3086,6 +3086,19 @@ const enUS = {
     },
   },
   downloadPage: {
+    getApp: "Get {{app}}",
+    alreadyInstalled: "Already have Agent-Native?",
+    setupApp: "Set up {{app}}",
+    setupIntro: "Agent-Native installs {{app}} and lets you customize it.",
+    chooseInstaller: "Choose an installer",
+    openInstaller: "Install Agent-Native",
+    continueApp: "Continue with {{app}}",
+    returnHere:
+      "Once it’s installed, come back here to open {{app}} in the Store.",
+    otherDownloads: "Other downloads",
+    chooseMac:
+      "On your Mac, open the Apple menu and choose About This Mac to check your chip.",
+    downloading: "Downloading Agent-Native",
     mobileTitle: "Continue on your computer",
     shareDesktop: "Share download link",
     emailTitle: "Get Agent-Native for desktop",

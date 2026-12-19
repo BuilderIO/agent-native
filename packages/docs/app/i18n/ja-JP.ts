@@ -3091,6 +3091,20 @@ const jaJP = {
     },
   },
   downloadPage: {
+    getApp: "{{app}} を入手",
+    alreadyInstalled: "Agent-Native はインストール済みですか？",
+    setupApp: "{{app}} を設定",
+    setupIntro:
+      "Agent-Native で {{app}} をインストールし、好みに合わせてカスタマイズできます。",
+    chooseInstaller: "インストーラを選択",
+    openInstaller: "Agent-Native をインストール",
+    continueApp: "{{app}} で続ける",
+    returnHere:
+      "インストールが完了したら、ここに戻ってストアで {{app}} を開いてください。",
+    otherDownloads: "その他のダウンロード",
+    chooseMac:
+      "Mac の Apple メニューから「この Mac について」を選ぶと、チップを確認できます。",
+    downloading: "Agent-Native をダウンロード中",
     mobileTitle: "パソコンで続ける",
     shareDesktop: "ダウンロードリンクを共有",
     emailTitle: "パソコン版 Agent-Native を入手",

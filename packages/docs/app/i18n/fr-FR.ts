@@ -3163,6 +3163,20 @@ const frFR = {
     },
   },
   downloadPage: {
+    getApp: "Obtenir {{app}}",
+    alreadyInstalled: "Vous avez déjà Agent-Native ?",
+    setupApp: "Configurer {{app}}",
+    setupIntro:
+      "Agent-Native installe {{app}} et vous permet de personnaliser l’application.",
+    chooseInstaller: "Choisissez un programme d’installation",
+    openInstaller: "Installer Agent-Native",
+    continueApp: "Continuer avec {{app}}",
+    returnHere:
+      "Une fois l’installation terminée, revenez ici pour ouvrir {{app}} dans la boutique.",
+    otherDownloads: "Autres téléchargements",
+    chooseMac:
+      "Pour identifier la puce de votre Mac, ouvrez le menu Pomme et choisissez « À propos de ce Mac ».",
+    downloading: "Téléchargement d’Agent-Native",
     mobileTitle: "Continuez sur votre ordinateur",
     shareDesktop: "Partager le lien de téléchargement",
     emailTitle: "Télécharger Agent-Native pour ordinateur",
