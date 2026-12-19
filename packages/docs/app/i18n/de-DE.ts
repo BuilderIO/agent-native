@@ -274,10 +274,24 @@ const deDE = {
         alt: "Eine Nahaufnahme von Orangenschale mit der Tone-Vorschau und einem Trennungsradius von drei Pixeln.",
         link: "Retuscheure im Gespräch über Frequenztrennung in Photoshop",
       },
+      "excalidraw-tidy-diagram": {
+        task: "Ein Flussdiagramm in Excalidraw automatisch anordnen",
+        workflow:
+          "Markiere die verbundenen Formen, klicke mit der rechten Maustaste auf eine davon und wähle Tidy diagram. Prüfe beide Pfeilpfade von Request bis Queue. Die gesperrte Notiz bleibt an ihrem Platz. Mit Rückgängig stellst du die ursprüngliche Anordnung wieder her.",
+        alt: "Cache und Auth stehen nebeneinander unter Request. Beide führen zu Queue und weiter zu Worker. Das gesperrte Feld bleibt rechts.",
+      },
+      "svgedit-merge-shades": {
+        task: "Ähnliche Füllfarben in einer SVG-Datei zusammenführen",
+        workflow:
+          "Du brauchst den Eintrag Merge shades im SVG-Edit-Menü. Prüfe die Vorschau und entferne die Häkchen bei einfarbigen Füllungen, die getrennt bleiben sollen. Mit Merge übernimmst du die Auswahl, mit Esc brichst du ab. Einmal Rückgängig stellt alle Farbtöne wieder her.",
+        beforeAlt:
+          "Die Vorschau gruppiert vier blaue, zwei grüne und drei rote Formen.",
+        alt: "SVG-Edit meldet neun zusammengeführte Formen. Das orangefarbene und das dunkelblaue Rechteck behalten ihre Farben.",
+      },
       "squoosh-limit-size": {
         task: "Ein JPEG auf 200 KB komprimieren",
         workflow:
-          "Wähle MozJPEG, gib 200 KB in Limit size ein und klicke auf Fit. Prüfe die resultierende Dateigröße und bewege die Trennlinie über feine Details wie Fell. Wirkt das Bild zu weich, verkleinere es zuerst und passe die Größe erneut an, bevor du herunterlädst.",
+          "Wähle in Squoosh MozJPEG, gib unter Limit size 200 KB ein und klicke auf Fit. In einem separaten Test mit dem Foto des Roten Pandas verringerte Fit die Qualität von 75 auf 17 und die Dateigröße von 862.478 auf 198.558 Byte. Ziehe die Trennlinie über das Fell, um Details zu prüfen. Ist das Ziel unerreichbar, bleibt die vorige Ausgabe erhalten. Verkleinere die Bildmaße und versuche es vor dem Download erneut.",
         alt: "Squoosh vergleicht ein Foto von einem Roten Panda mit der komprimierten Fassung unter einem Ziel von 200 KB.",
         link: "Photoshop-Nutzer zum Einhalten einer Upload-Grenze für JPEGs",
       },

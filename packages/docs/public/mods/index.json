@@ -1997,7 +1997,7 @@
       "app": "excalidraw",
       "title": "Tidy diagram",
       "summary": "Turn a tangled flowchart into readable rows while keeping its arrows attached.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=excalidraw-tidy-diagram",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-tidy-diagram/",
       "status": "source",
       "source": {
         "id": "excalidraw-tidy-diagram",
@@ -2341,7 +2341,7 @@
       "app": "svgedit",
       "title": "Merge shades",
       "summary": "Preview near-identical solid fills from the palette and consolidate them in one undo step.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=svgedit-merge-shades",
+      "url": "https://www.agent-native.com/apps/mods/svgedit-merge-shades/",
       "status": "desktop"
     },
     {

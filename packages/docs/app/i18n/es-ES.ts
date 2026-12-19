@@ -274,10 +274,24 @@ const esES = {
         alt: "Un primer plano de cáscara de naranja con la vista previa Tone y un radio de separación de tres píxeles.",
         link: "Retocadores que debaten la separación de frecuencias en Photoshop",
       },
+      "excalidraw-tidy-diagram": {
+        task: "Organizar automáticamente un diagrama de flujo en Excalidraw",
+        workflow:
+          "Selecciona las formas conectadas, haz clic derecho en una y elige Tidy diagram. Sigue las flechas de ambas rutas de Request a Queue para comprobar las conexiones. La nota bloqueada no se mueve. Deshacer recupera la distribución original.",
+        alt: "Cache y Auth aparecen en paralelo bajo Request. Ambas rutas llevan a Queue y luego a Worker. El recuadro bloqueado sigue a la derecha.",
+      },
+      "svgedit-merge-shades": {
+        task: "Unificar colores de relleno casi idénticos en un SVG",
+        workflow:
+          "Necesitas la opción Merge shades en el menú de SVG-Edit. Revisa la vista previa y desmarca los rellenos sólidos que quieras mantener separados. Pulsa Merge para aplicar los grupos marcados o Esc para cancelar. Con Deshacer recuperas todos los tonos en un paso.",
+        beforeAlt:
+          "La vista previa agrupa cuatro formas azules, dos verdes y tres rojas.",
+        alt: "SVG-Edit indica que se han combinado los colores de nueve formas. Los rectángulos naranja y azul marino conservan sus colores.",
+      },
       "squoosh-limit-size": {
         task: "Comprime un JPEG para ajustarlo a un límite de 200 KB",
         workflow:
-          "Elige MozJPEG, escribe 200 KB en Limit size y haz clic en Fit. Comprueba el tamaño del archivo resultante y mueve el divisor sobre el detalle fino como el pelaje. Si la imagen se ve demasiado suave, redimensiónala primero y ajústala otra vez antes de descargar.",
+          "Elige MozJPEG en Squoosh, introduce 200 KB en Limit size y pulsa Fit. En otra prueba con la foto del panda rojo, Fit redujo la calidad de 75 a 17 y el archivo de 862 478 a 198 558 bytes. Arrastra el divisor sobre el pelo para ver el detalle. Si no se alcanza el límite, se conserva el resultado anterior. Reduce las dimensiones e inténtalo de nuevo antes de descargar.",
         alt: "Squoosh compara una foto de panda rojo con su versión comprimida con un objetivo de 200 KB.",
         link: "Usuarios de Photoshop sobre cumplir un límite de subida JPEG",
       },

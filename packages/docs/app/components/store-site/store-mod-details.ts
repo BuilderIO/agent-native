@@ -207,10 +207,16 @@ const comparisons: Partial<
       step: "before" | "after";
       width: number;
       height: number;
-      verifiedInApp: true;
+      verifiedInApp?: true;
     }
   >
 > = {
+  // The menu and live preview still need verification in a released Desktop build.
+  "svgedit-merge-shades": {
+    step: "after",
+    width: 2560,
+    height: 1600,
+  },
   "figcraft-simulate-colorblindness": {
     step: "before",
     width: 1728,
@@ -243,6 +249,20 @@ const comparisons: Partial<
   },
 };
 
+// Keep full guest captures separate from the cropped catalog artwork.
+const guideFrames: Partial<Record<GuideId, ModFrame>> = {
+  "excalidraw-tidy-diagram": {
+    screenshot: "/store-preview/mods/excalidraw-tidy-diagram-result.webp",
+    width: 2880,
+    height: 1800,
+  },
+  "svgedit-merge-shades": {
+    screenshot: "/store-preview/mods/svgedit-merge-shades-dialog.webp",
+    width: 2560,
+    height: 1600,
+  },
+};
+
 function workflowGuide(mod: Mod, copy: typeof enUS.store) {
   const id = mod.id;
   if (!isGuide(id) || !("width" in mod)) return;
@@ -251,7 +271,11 @@ function workflowGuide(mod: Mod, copy: typeof enUS.store) {
   if (!screenshot || !alternative) return;
   const guide = copy.modGuides[id];
   const comparison = comparisons[id];
-  const original = { screenshot, width: mod.width, height: mod.height };
+  const original = guideFrames[id] ?? {
+    screenshot,
+    width: mod.width,
+    height: mod.height,
+  };
   const extra = comparison && {
     screenshot: `/store-preview/mods/${id}-${comparison.step}.webp`,
     width: comparison.width,

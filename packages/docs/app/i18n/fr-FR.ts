@@ -276,10 +276,24 @@ const frFR = {
         alt: "Un gros plan de peau d'orange avec l'aperçu Tone et un rayon de séparation de trois pixels.",
         link: "Retoucheurs discutant de la séparation des fréquences dans Photoshop",
       },
+      "excalidraw-tidy-diagram": {
+        task: "Réorganiser automatiquement un organigramme dans Excalidraw",
+        workflow:
+          "Sélectionnez les formes reliées, faites un clic droit sur l’une d’elles et choisissez Tidy diagram. Suivez les deux chemins de Request à Queue pour vérifier les flèches. La note verrouillée reste en place. Annuler rétablit la disposition initiale.",
+        alt: "Cache et Auth sont côte à côte sous Request. Les deux branches mènent à Queue puis à Worker. Le bloc verrouillé reste à droite.",
+      },
+      "svgedit-merge-shades": {
+        task: "Regrouper les couleurs de remplissage presque identiques d’un SVG",
+        workflow:
+          "La commande Merge shades doit figurer dans le menu SVG-Edit. Vérifiez l’aperçu et décochez les aplats à garder distincts. Cliquez sur Merge pour appliquer les groupes cochés ou appuyez sur Échap pour quitter sans modification. Annuler restaure toutes les nuances en une fois.",
+        beforeAlt:
+          "L’aperçu regroupe quatre formes bleues, deux vertes et trois rouges.",
+        alt: "SVG-Edit indique que neuf formes ont été traitées. Les rectangles orange et bleu marine gardent leurs couleurs.",
+      },
       "squoosh-limit-size": {
         task: "Compresse un JPEG pour tenir dans une limite de 200 KB",
         workflow:
-          "Choisis MozJPEG, saisis 200 KB dans Limit size et clique sur Fit. Vérifie la taille du fichier obtenu et déplace le séparateur sur des détails fins comme la fourrure. Si l'image semble trop douce, redimensionne-la d'abord et refais l'ajustement avant de télécharger.",
+          "Dans Squoosh, choisissez MozJPEG, saisissez 200 KB dans Limit size et cliquez sur Fit. Lors d’un autre essai sur la photo du panda roux, Fit a réduit la qualité de 75 à 17 et la taille du fichier de 862 478 à 198 558 octets. Faites glisser la séparation sur le pelage pour vérifier les détails. Si la limite est inaccessible, le résultat précédent reste intact. Réduisez les dimensions et réessayez avant de télécharger.",
         alt: "Squoosh compare une photo de panda roux avec sa version compressée sous un objectif de 200 KB.",
         link: "Utilisateurs de Photoshop sur le respect d'une limite d'envoi JPEG",
       },

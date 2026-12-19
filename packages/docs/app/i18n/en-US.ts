@@ -271,10 +271,24 @@ const enUS = {
         alt: "A close-up of orange peel with the Tone preview and a three-pixel separation radius.",
         link: "Retouchers discussing frequency separation in Photoshop",
       },
+      "excalidraw-tidy-diagram": {
+        task: "Auto-arrange a flowchart in Excalidraw",
+        workflow:
+          "Select the connected shapes, right-click one and choose Tidy diagram. Follow both paths from Request to Queue to check that the arrows still connect. The locked note stays put. Undo restores the original layout.",
+        alt: "Cache and Auth sit side by side below Request. Both lead to Queue, then Worker. The locked box remains on the right.",
+      },
+      "svgedit-merge-shades": {
+        task: "Merge near-identical fill colors in an SVG",
+        workflow:
+          "These steps require Merge shades in the SVG-Edit menu. Check the preview and uncheck any solid fills you want to keep separate. Choose Merge to apply the checked groups or press Escape to cancel. One Undo restores all the original shades.",
+        beforeAlt:
+          "The preview groups four blue shapes, two green shapes and three red shapes.",
+        alt: "SVG-Edit reports nine shapes merged. The orange and navy rectangles keep their colors.",
+      },
       "squoosh-limit-size": {
         task: "Compress a JPEG to fit a 200 KB limit",
         workflow:
-          "Choose MozJPEG, enter 200 KB in Limit size and click Fit. Check the resulting file size and move the divider across fine detail such as fur. If the image looks too soft, resize it first and fit it again before downloading.",
+          "Choose MozJPEG in Squoosh, enter 200 KB in Limit size and click Fit. In a separate test with the red panda photo, Fit cut the download from 862,478 to 198,558 bytes by lowering quality from 75 to 17. Drag the divider across the fur to check detail. If Fit can’t reach the limit, the previous output stays in place. Reduce the image dimensions and try again before downloading.",
         alt: "Squoosh comparing a red panda photo with its compressed version under a 200 KB target.",
         link: "Photoshop users on meeting a JPEG upload limit",
       },

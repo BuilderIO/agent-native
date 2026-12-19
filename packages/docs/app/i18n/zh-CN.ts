@@ -231,10 +231,23 @@ const zhCN = {
         alt: "橘子皮特写，带 Tone 预览和三像素分离半径。",
         link: "讨论 Photoshop 频率分离的修图师",
       },
+      "excalidraw-tidy-diagram": {
+        task: "在 Excalidraw 中自动排列流程图",
+        workflow:
+          "选中相连的图形，右键点击其中一个，选择 Tidy diagram。沿着从 Request 到 Queue 的两条路径检查箭头是否仍然相连。锁定的便签会留在原位。撤销即可恢复原来的布局。",
+        alt: "Cache 和 Auth 并排位于 Request 下方，两条路径都经过 Queue 到达 Worker。锁定的方框仍在右侧。",
+      },
+      "svgedit-merge-shades": {
+        task: "合并 SVG 中几乎相同的填充色",
+        workflow:
+          "此操作需要 SVG-Edit 菜单中的 Merge shades。查看预览，取消勾选想要分开保留的纯色填充。点击 Merge 应用选中的组，或按 Esc 取消。撤销一次即可恢复所有原色。",
+        beforeAlt: "预览将四个蓝色图形、两个绿色图形和三个红色图形分别归组。",
+        alt: "SVG-Edit 提示已处理九个图形。橙色和藏蓝色矩形保留了原色。",
+      },
       "squoosh-limit-size": {
         task: "把 JPEG 压缩到 200 KB 限制内",
         workflow:
-          "选择 MozJPEG，在 Limit size 输入 200 KB 并点击 Fit。查看结果文件大小，在毛发等细部上拖动分隔线。若图像太软，先调小尺寸再重新适配后下载。",
+          "在 Squoosh 中选择 MozJPEG，在 Limit size 中输入 200 KB，然后点击 Fit。在另一次测试中，Fit 将小熊猫照片的质量从 75 调至 17，文件从 862,478 字节减至 198,558 字节。拖动分隔线查看毛发细节。若无法达到目标，会保留上一次的输出。请缩小图片尺寸，重试后再下载。",
         alt: "Squoosh 在 200 KB 目标下对比小熊猫照片的压缩前后。",
         link: "谈论满足 JPEG 上传限制的 Photoshop 用户",
       },

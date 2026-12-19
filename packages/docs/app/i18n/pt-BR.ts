@@ -273,10 +273,24 @@ const ptBR = {
         alt: "Um close da casca de laranja com a pré-visualização Tone e um raio de separação de três pixels.",
         link: "Retocadores discutindo separação de frequências no Photoshop",
       },
+      "excalidraw-tidy-diagram": {
+        task: "Organizar um fluxograma automaticamente no Excalidraw",
+        workflow:
+          "Selecione as formas conectadas, clique com o botão direito em uma delas e escolha Tidy diagram. Siga os dois caminhos de Request até Queue para conferir as setas. A nota bloqueada fica no lugar. Desfazer restaura a disposição original.",
+        alt: "Cache e Auth ficam lado a lado abaixo de Request. Ambos levam a Queue e depois a Worker. A caixa bloqueada continua à direita.",
+      },
+      "svgedit-merge-shades": {
+        task: "Unificar cores de preenchimento quase idênticas em um SVG",
+        workflow:
+          "É preciso ter a opção Merge shades no menu do SVG-Edit. Confira a prévia e desmarque os preenchimentos sólidos que deseja manter separados. Clique em Merge para aplicar os grupos marcados ou pressione Esc para cancelar. Desfazer restaura todos os tons de uma vez.",
+        beforeAlt:
+          "A prévia agrupa quatro formas azuis, duas verdes e três vermelhas.",
+        alt: "O SVG-Edit informa que nove formas foram atualizadas. Os retângulos laranja e azul-marinho mantêm suas cores.",
+      },
       "squoosh-limit-size": {
         task: "Comprima um JPEG para caber em um limite de 200 KB",
         workflow:
-          "Escolha MozJPEG, insira 200 KB em Limit size e clique em Fit. Verifique o tamanho do arquivo resultante e mova o divisor sobre detalhes finos como a pelagem. Se a imagem parecer muito suave, redimensione-a primeiro e ajuste novamente antes de baixar.",
+          "No Squoosh, escolha MozJPEG, digite 200 KB em Limit size e clique em Fit. Em outro teste com a foto do panda-vermelho, o Fit reduziu a qualidade de 75 para 17 e o arquivo de 862.478 para 198.558 bytes. Arraste a divisória sobre os pelos para conferir os detalhes. Se o limite for inviável, o resultado anterior é mantido. Reduza as dimensões e tente de novo antes de baixar.",
         alt: "O Squoosh compara uma foto de panda vermelho com sua versão comprimida sob uma meta de 200 KB.",
         link: "Usuários do Photoshop sobre cumprir um limite de envio JPEG",
       },
