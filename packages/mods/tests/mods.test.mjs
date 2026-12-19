@@ -185,6 +185,31 @@ test("clone, plan, apply, edit a real conflict, verify, remove and roll back wit
     "first and second changed",
   );
 });
+test("conflict resolution preserves separately staged edits in the detached candidate", (t) => {
+  const { repo, call, mod } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const first = run(["add", mod("first")]);
+  const { candidate, operation } = run(["add", mod("second")], 4);
+  const resolve = (flag, code) => run(["resolve", operation, flag], code);
+  const file = join(candidate, "item.txt");
+  writeFileSync(file, "first and second\n");
+  resolve("--verify");
+  for (const path of [file, join(candidate, "README.md")]) {
+    const original = readFileSync(path);
+    writeFileSync(path, "staged draft\n");
+    git(candidate, "add", path);
+    const staged = git(candidate, "write-tree");
+    writeFileSync(path, original);
+    for (const flag of ["--verify", "--commit"]) {
+      resolve(flag, 3);
+      assert.equal(git(candidate, "write-tree"), staged);
+      assert.deepEqual(readFileSync(path), original);
+      assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+    }
+    git(candidate, "add", path);
+  }
+  assert.equal(resolve("--commit").mods.length, 2);
+});
 test("a failed ref update cannot turn verification into publication or replay an older edit", (t) => {
   const { repo, call, mod } = setup(t);
   const run = (args, code) => call(args, code, repo);
