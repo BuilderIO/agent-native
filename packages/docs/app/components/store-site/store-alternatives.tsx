@@ -278,7 +278,7 @@ function ComparisonHero({
   apps,
   page,
 }: {
-  apps: Comparison["apps"][number][];
+  apps: Comparison["apps"];
   page: Page;
 }) {
   const [active, setActive] = useState(0);
@@ -350,7 +350,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const { decision } = page;
   const primary =
     guide.apps.find((app) => app.id === page.primaryId) ?? guide.apps[0];
-  const apps = [primary, ...guide.apps.filter((app) => app !== primary)];
+  const apps: Comparison["apps"] = [
+    primary,
+    ...guide.apps.filter((app) => app !== primary),
+  ];
   const first = page.items[0];
   const highlight = page.tasks.find(
     (task) => task.mod.id === decision?.mod,

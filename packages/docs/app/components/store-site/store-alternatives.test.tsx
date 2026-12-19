@@ -324,7 +324,7 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   expect(intro).toContain('href="#option-mermaid"');
   expect(intro).not.toContain("agentnative-app:");
   // oracle-change: Both editors now appear before any install action.
-  for (const app of alternatives.find((g) => g.slug === "miro")!.apps) {
-    expect(intro).toContain(appScreenshots(app)[0].src);
+  for (const item of page.items) {
+    expect(intro).toContain(item.image);
   }
 });

@@ -49,7 +49,7 @@ it("shares the right large card without duplicating the root canonical or Open G
         key === "og:locale:alternate"
       )
         continue;
-      expect(values.has(key), pathname + " duplicate " + key).toBe(false);
+      expect(values.has(key)).toBe(false);
       values.set(key, tag.content);
     }
     expect(Object.fromEntries(values)).toMatchObject({
@@ -62,9 +62,9 @@ it("shares the right large card without duplicating the root canonical or Open G
       "og:image:type": "image/jpeg",
       "og:image:width": "1200",
       "og:image:height": "630",
-      "og:image:alt": slug
-        ? expect.stringMatching(/\S/)
-        : "PhotoCraft, FigCraft, Excalidraw",
+      "og:image:alt": expect.stringMatching(
+        slug ? /\S/ : /^PhotoCraft, FigCraft, Excalidraw$/,
+      ),
       "twitter:card": "summary_large_image",
       "twitter:image": image,
       "twitter:image:alt": values.get("og:image:alt"),
