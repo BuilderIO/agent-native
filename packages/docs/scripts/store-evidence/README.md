@@ -19,13 +19,19 @@ These are library operations. They exclude launching an app, disk I/O, typing, n
 
 ## One prompt, two diagrams
 
-We asked GPT Astra once:
+We gave GPT Astra this prompt once.
 
-> Draw a Mermaid flowchart for a support team. When a ticket arrives, route outages to the on-call engineer and everything else to the support queue. Both paths should end with a reply to the customer. Use short labels. Return only the Mermaid source.
+> Create a Mermaid flowchart for an online shop’s returns policy. Show a refund for damaged goods, a return label for eligible items within 30 days and a manual review for late requests. Route each outcome to a customer notification. Make the decision paths and labels easy to read. Return only the Mermaid source.
 
-[Exact response](../../public/store-preview/samples/ticket-flow.mmd) · [Mermaid](../../public/store-preview/samples/ticket-mermaid.webp) · [Excalidraw](../../public/store-preview/samples/ticket-excalidraw.webp)
+[Exact response](../../public/store-preview/samples/returns-flow.mmd) · [Mermaid](../../public/store-preview/samples/returns-mermaid.webp) · [Excalidraw](../../public/store-preview/samples/returns-excalidraw.webp)
 
-Use the same response with both libraries and follow both branches to the reply. The Excalidraw library used its bundled Excalifont. Both routes connected correctly. The decision label wrapped inside the diamond in Excalidraw. Wrapping varies with fonts. This compares renderers using one model response. It does not measure either product’s AI assistant.
+Render the same text with Mermaid 11.15.0 and convert it with mermaid-to-excalidraw 2.2.2 before exporting in Excalidraw 0.18.1. Follow the “No” branch at the eligibility check. The model added a rejection rule absent from the prompt. We compared two ways of presenting one response. No product assistant was tested.
+
+## Large text files
+
+[Standalone Monaco runner](monaco/run.cjs) · [All trials and medians](monaco/results.json)
+
+Run the commands at the top of the runner in a temporary project. We loaded generated plain text into a warm editor and searched for a match on the last line. Each size has a warm-up and seven measured trials. The load timer ends after synchronous layout, before screen paint. Search times average 100 repeated searches per trial. These measurements exclude app startup, disk access, extensions and typing. They cannot rank VS Code, Zed or any other complete editor.
 
 ## Feature checks
 
