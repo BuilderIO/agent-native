@@ -53,8 +53,73 @@ require("esbuild").buildSync({
       cpu: require("os").cpus()[0].model,
       trials: [],
     };
-    for(const id of ["figma","figcraft","openpencil"]) {
-      const source=fs.readFileSync(id+".svg","utf8"),size=1440;
+    if (process.argv.includes("--editable")) {
+      const source = fs.readFileSync("figma.svg", "utf8");
+      report.trials = await p.evaluate(async (source) => {
+        const cmd = (command, params = {}) =>
+          window.figcraft.request("engine.execute", { command, params });
+        await cmd("file.new");
+        const frame = await cmd("file.import", {
+          name: "shop.svg",
+          data: btoa(unescape(encodeURIComponent(source))),
+          x: 0,
+          y: 0,
+        });
+        const { SceneGraph, createSVGNodes, renderNodesToSVG } = window.pencil;
+        const graph = new SceneGraph(),
+          page = graph.getPages()[0].id;
+        const art = createSVGNodes(graph, page, source, {
+          transparentFrame: true,
+        });
+        const exports = {
+          FigCraft: async () => {
+            const result = await cmd("file.export", {
+              ids: [frame.id],
+              format: "svg",
+              svgOutlineText: false,
+            });
+            return new TextDecoder().decode(
+              Uint8Array.from(atob(result.data), (c) => c.charCodeAt(0)),
+            );
+          },
+          OpenPencil: () => renderNodesToSVG(graph, page, [art.id]),
+        };
+        const parser = new DOMParser();
+        const labels = (svg) =>
+          Array.from(
+            parser
+              .parseFromString(svg, "image/svg+xml")
+              .querySelectorAll("text"),
+            (t) => t.textContent.replace(/\s+/g, " ").trim(),
+          ).sort();
+        const expected = labels(source);
+        const trials = [];
+        for (let trial = 0; trial < 8; trial++) {
+          const names = Object.keys(exports);
+          for (const name of trial % 2 ? names.reverse() : names) {
+            const start = performance.now();
+            const output = await exports[name]();
+            const ms = performance.now() - start;
+            const actual = labels(output);
+            if (!actual.length)
+              throw Error(name + " exported no editable text");
+            trials.push({
+              trial,
+              name,
+              ms,
+              textElements: actual.length,
+              labelsMatch: JSON.stringify(actual) === JSON.stringify(expected),
+            });
+          }
+        }
+        return trials;
+      }, source);
+      console.log(JSON.stringify(report, null, 2));
+      return;
+    }
+    for (const id of ["figma", "figcraft", "openpencil"]) {
+      const source = fs.readFileSync(id + ".svg", "utf8"),
+        size = 1440;
       for (let trial = 0; trial < 2; trial++) {
         for (const name of trial % 2
           ? ["FigCraft", "OpenPencil"]
@@ -88,10 +153,13 @@ require("esbuild").buildSync({
 
               const raster = async (svg) => {
                 const img = new Image();
-                img.src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svg)));
+                img.src =
+                  "data:image/svg+xml;base64," +
+                  btoa(unescape(encodeURIComponent(svg)));
                 await img.decode();
                 const c = document.createElement("canvas");
-                c.width = size; c.height = 900;
+                c.width = size;
+                c.height = 900;
                 const ctx = c.getContext("2d");
                 ctx.drawImage(img, 0, 0, c.width, c.height);
                 return ctx.getImageData(0, 0, c.width, c.height).data;

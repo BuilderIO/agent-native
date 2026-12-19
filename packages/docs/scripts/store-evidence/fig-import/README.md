@@ -1,6 +1,6 @@
 # Opening Figma design files in two open-source readers
 
-19 December 2026. Apple M4 Max, offline Chromium 159.0.8154.6 with software graphics. This compares two import paths, not Figma itself. Figma Design redirected a fresh session to login, so there is no Figma speed result.
+19 December 2026. Apple M4 Max, offline Chromium 159.0.8154.6 with software graphics. This compares two import paths, not Figma itself. For Figma Design we separately measured [exporting a storefront to disk](../storefront/figma/README.md). We did not measure Figma’s .fig import time.
 
 ## What matters
 

@@ -4,6 +4,17 @@ December 19, 2026 · [Diagram benchmark](#diagram-benchmark) · [Prompt](#one-pr
 
 A check indicates support confirmed by an official reference or a hands-on result. Expand a feature on the site for the evidence. A mod gets its own link. A partial result names the limitation. Unknown means we could not confirm support. We do not treat missing evidence as a failure.
 
+## How we grade PhotoCraft
+
+December 2026. These are qualitative judgments from an AI-assisted review of the paired screenshots and the tests below. The question is whether someone editing layered photos can switch from Photoshop. There is no combined score. A means little friction on the task we inspected, B means useful with specific gaps, C means a substantial compromise, and D means the workflow was blocked. A minus marks a narrower check.
+
+- **Interface · A−.** We could locate layers, blend modes and Curves in both editors. The screenshots show how the controls differ. We did not measure how quickly new users could learn them.
+- **Features · B.** Layer masks, Curves and a Gaussian Blur worked in our examples. Unsupported action steps and missing Photoshop panels can rule out a switch for an automated workflow.
+- **PSD fidelity · B.** Twelve of 22 comparable PNG pairs matched exactly. Five had only small channel shifts. Some patterns and adjustments changed visibly. [Inspect the individual files](psd-import/README.md).
+- **Performance · C.** Both completed the [large edit](psd-import/workflow/README.md). We waited about four seconds longer on the browser path. The desktop script and browser automation include different overhead. This grade applies to that task only.
+
+[Forum sentiment](community/december/README.md#how-the-sentiment-index-works) is a separate sample index. Its denominator is the selected reports. It cannot measure the share of satisfied customers.
+
 ## File compatibility and performance
 
 - [PhotoCraft and Photoshop](psd-import/README.md) — 26 PSDs, matched exports, a return trip to Photoshop and a timed edit.
@@ -83,3 +94,13 @@ For each comment ask whether the writer personally used the product. Record the 
 [Community reports for twelve products](community/december/README.md)
 
 [FigCraft editing and file handoff](figcraft/editing/README.md) · [Diagram editing and export](diagram-checks/README.md)
+
+## Reviewing a comparison before publication
+
+Start with the reader’s decision. For a named pair, explain the practical trade-off and who should keep their current tool. For a list, give the options equal treatment and let the reader compare them before offering an install. Link each app name and icon to the same product. Keep a mod’s name, host and effect together.
+
+1. **Read the page without the search query.** Can someone tell what they are comparing and why the differences matter? Remove unrelated exercises, repeated summaries and setup instructions. Save narrow questions for the end. Keep an answer only when it changes a decision or helps someone finish a task.
+2. **Check what a result proves.** Distinguish opening, rendering, editing, saving and handing a file back. Use the same input and equivalent endpoints for a speed comparison. Explain any gap beside the result. Attach dates, source files, settings, code and trial data to the method. Separate a documented feature from a hands-on check and an optional mod from the base app.
+3. **Inspect the full scroll.** Use real projects with attribution. Compare the same artwork within a pair, vary the example between sections and keep controls in frame. On a phone, check every switcher, table and disclosure. Read just the headings and highlighted phrases, then just the captions. Each pass should tell a coherent story.
+4. **Challenge the recommendation.** Find a task the recommendation gets wrong. Look for a dominant thread, a missing competitor, an untested export or a default setting that changes the conclusion. Keep per-product praise and complaints together. Put sample arithmetic in the method. A grade needs a named subject, a reason and a link to the evidence. Leave incomparable or untested results unscored.
+5. **Iterate on a sample.** Compare a full desktop and mobile render with the previous version. Check the first screen, one expanded answer and the path from summary to evidence. Record what improved, what remains uncertain and what to test next before extending the format.
