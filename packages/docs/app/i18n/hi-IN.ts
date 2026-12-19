@@ -3051,11 +3051,9 @@ const hiIN = {
     chooseInstaller: "इंस्टॉलर चुनें",
     openInstaller: "Agent-Native इंस्टॉल करें",
     continueApp: "{{app}} के साथ आगे बढ़ें",
-    returnHere:
-      "इंस्टॉल होने के बाद, स्टोर में {{app}} खोलने के लिए यहाँ वापस आएँ।",
+    returnHere: "इंस्टॉल होने के बाद, स्टोर में {{app}} खोलने के लिए यहाँ वापस आएँ।",
     otherDownloads: "अन्य डाउनलोड",
-    chooseMac:
-      "अपने Mac की चिप देखने के लिए Apple मेन्यू खोलें और “इस Mac के बारे में” चुनें।",
+    chooseMac: "अपने Mac की चिप देखने के लिए Apple मेन्यू खोलें और “इस Mac के बारे में” चुनें।",
     downloading: "Agent-Native डाउनलोड हो रहा है",
     mobileTitle: "अपने कंप्यूटर पर जारी रखें",
     shareDesktop: "डाउनलोड लिंक शेयर करें",

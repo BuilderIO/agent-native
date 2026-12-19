@@ -256,6 +256,7 @@ export function useMacInstaller() {
         if (info?.architecture === "x86") setKind("mac-x64");
       } catch {
         // A browser may withhold this hint. Keep both installers accessible.
+        setKind(undefined);
       }
     }
     void detect();

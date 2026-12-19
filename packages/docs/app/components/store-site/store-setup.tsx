@@ -62,7 +62,7 @@ function SetupSteps({
   const name = { app: app.name };
   function started(option: DownloadOption) {
     setSelected(option);
-    trackEvent("desktop download", {
+    trackEvent("desktop_download", {
       channel,
       platform: option.platform,
       arch: option.kind,
