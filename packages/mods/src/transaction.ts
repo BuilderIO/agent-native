@@ -73,7 +73,8 @@ interface Operation {
 export function project(dir: string) {
   const { root, common } = rootOf(dir);
   const head = git(root, ["rev-parse", "HEAD"]);
-  const name = git(root, ["rev-parse", "--abbrev-ref", "HEAD"]);
+  const branch = () => git(root, ["rev-parse", "--abbrev-ref", "HEAD"]);
+  const name = branch();
   const ref =
     "refs/heads/agent-native/mods/" +
     hash(name === "HEAD" ? head : name).slice(0, 16);
@@ -147,6 +148,7 @@ export function project(dir: string) {
         o.head === head &&
         o.ref === ref &&
         git(root, ["rev-parse", "HEAD"]) === head &&
+        branch() === name &&
         target() === o.expected &&
         !active(),
       "Stale operation or checked-out result branch",
@@ -154,9 +156,10 @@ export function project(dir: string) {
     );
   }
   function publish(o: Operation, result: string) {
-    guard(o);
+    // Preserve the final retry step even if the checkout changed during apply.
     o.result = result;
     persist(o);
+    guard(o);
     git(root, ["update-ref", ref, result, o.expected || "0".repeat(40)]);
     return {
       operation: o.id,
@@ -332,6 +335,7 @@ export function project(dir: string) {
         });
       verifyChecks(dir, { ...o.stack, mods: next });
       if (mode === "verify") {
+        guard(o);
         o.verified = after;
         persist(o);
         return {
