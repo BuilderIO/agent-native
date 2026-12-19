@@ -442,6 +442,47 @@ test("retry reports the next conflict after Git wrote it before the interruption
   );
   assert.equal(git(repo, "show", result.commit + ":item.txt"), edited.trim());
 });
+test("retry accepts a staged resolution among interrupted conflicts without losing a separate draft", (t) => {
+  const { repo, call, mod, home, env } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const note = join(repo, "README.md");
+  writeFileSync(note, "first note\n");
+  const first = mod("first");
+  writeFileSync(note, "third note\n");
+  const third = mod("third");
+  writeFileSync(note, "baseline\n");
+  const installed = run(["add", first]);
+  const { candidate, operation } = run(["add", mod("second"), third], 4);
+  const resolve = (flag, code) => run(["resolve", operation, flag], code);
+  const file = join(candidate, "item.txt");
+  writeFileSync(file, "first and second\n");
+  resolve("--verify");
+  interruptApply(home, env, resolve);
+  const other = join(candidate, "README.md");
+  writeFileSync(other, "separate draft\n");
+  git(candidate, "add", other);
+  writeFileSync(other, "first and third notes\n");
+  resolve("--verify", 3);
+  assert.equal(git(candidate, "show", ":README.md"), "separate draft");
+  assert.equal(readFileSync(other, "utf8"), "first and third notes\n");
+  git(candidate, "add", other);
+  const index = git(candidate, "ls-files", "--stage");
+  assert.equal(resolve("--commit", 4).failed, "third");
+  assert.equal(git(candidate, "ls-files", "--stage"), index);
+  assert.equal(git(repo, "rev-parse", installed.branch), installed.commit);
+  resolve("--verify", 2);
+  writeFileSync(file, "first and second and third\n");
+  assert.equal(resolve("--verify").state, "verified");
+  const { commit } = resolve("--commit");
+  assert.equal(
+    git(repo, "show", commit + ":README.md"),
+    "first and third notes",
+  );
+  assert.equal(
+    git(repo, "show", commit + ":item.txt"),
+    "first and second and third",
+  );
+});
 test("a conflict can adapt clean files from the same patch without replacing staged drafts", (t) => {
   const { repo, call, mod } = setup(t);
   const run = (args, code) => call(args, code, repo);
