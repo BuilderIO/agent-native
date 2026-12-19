@@ -16,9 +16,9 @@ import { modsForApp } from "./store-mods-data";
 
 export function customizationLabel(app: string) {
   return (
-    "Choose a mod below or ask your AI in Agent-Native to change " +
+    "You can install a mod for " +
     app +
-    " in your own words."
+    " or ask your AI in Agent-Native to build something specific. Here’s one idea."
   );
 }
 export function guideTitle(
@@ -27,6 +27,7 @@ export function guideTitle(
   fallback: string,
 ) {
   if (locale === "en-US") {
+    if (guide.slug === "vs-code") return "Open-source alternatives to VS Code";
     if (guide.slug === "capcut") return "FilmCraft vs. CapCut";
     if (guide.slug === "arc") return "Moving from Arc to Zen Browser";
     if (guide.slug === "google-photos") return "Immich vs Google Photos";

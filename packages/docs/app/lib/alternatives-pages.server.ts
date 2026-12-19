@@ -10,10 +10,7 @@ import { storeDownloadHash } from "../components/store-site/store-destination";
 import { isModIndexable } from "../components/store-site/store-mod-details";
 import { modName } from "../components/store-site/store-mods-copy";
 import { storeModPath } from "../components/store-site/store-pages";
-import {
-  photoRows,
-  reportCopy,
-} from "../components/store-site/store-photo-report-data";
+import { featureReportMarkdown } from "../components/store-site/store-photo-report-data";
 import {
   comparisonTrial,
   palettes,
@@ -92,6 +89,9 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
+          ...(guide && locale === "en-US"
+            ? featureReportMarkdown(guide.slug)
+            : []),
           ...(guide?.slug === "tldraw"
             ? [
                 "## " + diagram.test,
@@ -140,46 +140,6 @@ export function buildAlternativesPages(
                       "",
                     ]
                   : []),
-              ]
-            : []),
-          ...(guide?.slug === "photoshop" && locale === "en-US"
-            ? [
-                "## " + reportCopy.heading,
-                "",
-                reportCopy.date,
-                "",
-                reportCopy.order,
-                "",
-                reportCopy.test,
-                "",
-                reportCopy.scope,
-                "",
-                ...photoRows.flatMap(
-                  ([, task, status, label, url, note, ps, src, detail]) => [
-                    "### " + task,
-                    "",
-                    "PhotoCraft · " +
-                      status +
-                      ". " +
-                      note +
-                      " [" +
-                      label +
-                      "](" +
-                      (url === "#riviera"
-                        ? "/store-preview/samples/riviera.psd"
-                        : url) +
-                      ")",
-                    "",
-                    "Photoshop · " +
-                      ps +
-                      ". " +
-                      detail +
-                      " [Adobe docs](" +
-                      src +
-                      ")",
-                    "",
-                  ],
-                ),
               ]
             : []),
           ...(reading?.comparison
@@ -247,13 +207,15 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...tasks.map(({ host, mod, summary }) => {
-            const name = modName(mod.id);
-            const label = isModIndexable(mod)
-              ? `[${name}](${url(storeModPath(mod))})`
-              : name;
-            return `- ${host} · ${label} · ${summary}`;
-          }),
+          ...tasks
+            .filter(({ host }) => !choice || host === choice.columns[0])
+            .map(({ host, mod, summary }) => {
+              const name = modName(mod.id);
+              const label = isModIndexable(mod)
+                ? `[${name}](${url(storeModPath(mod))})`
+                : name;
+              return `- ${host} · ${label} · ${summary}`;
+            }),
           "",
         ].join("\n"),
       };

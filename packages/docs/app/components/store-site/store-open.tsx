@@ -28,18 +28,16 @@ export function StoreActions({
         }
       />
     );
-  const secondary = (
+  const secondary = mod && (
     <a
       href={destination.desktop}
       className="text-sm font-medium underline-offset-4 hover:underline!"
     >
       {search
         ? t("downloadPage.findApp", { app: app.name })
-        : !mod
-          ? t("downloadPage.alreadyInstalled")
-          : !directMod
-            ? t("store.open", { app: app.name })
-            : t("store.openInAgentNative")}
+        : !directMod
+          ? t("store.open", { app: app.name })
+          : t("store.openInAgentNative")}
     </a>
   );
   const primary = mod ? (

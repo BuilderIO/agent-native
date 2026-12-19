@@ -210,47 +210,47 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "vs-code": {
-    lead: "Some of what feels like VS Code is really the set of extensions you’ve collected over the years. That’s the part we’d look at first.",
+    lead: "VS Code combines an editor, a terminal and a huge extension library. You can keep much of that familiar workspace with its open-source codebase, or choose an editor built around collaboration, keyboard shortcuts or the Mac.",
     takeaway:
-      "Choose **VS Code (Open Source)** for the familiar layout and Open VSX. On an Apple silicon Mac, try **Zed for multi-file edits**, Lapce for Vim controls or CodeEdit for a native interface.",
+      "**VS Code (Open Source)** feels most familiar. Choose **Zed** for pair programming, **Lapce** for Vim-style editing or **CodeEdit** for a native Mac experience.",
     perspective: {
-      heading: "What would you miss in an empty editor?", // i18n-ignore: English editorial edition only.
-      text: "Try opening a project in VS Code’s **Empty Profile**. If you miss a debugger before you’ve finished your first change, check whether the same publisher offers it on Open VSX. We’d keep VS Code for that project if the answer is no. If the first thing you miss is a workspace with several folders, Zed can open those folders together with a mod.", // i18n-ignore: English editorial edition only.
+      heading: "What carries over from VS Code", // i18n-ignore: English editorial edition only.
+      text: "The biggest difference is **extension support**. Microsoft’s VS Code distribution has access to its Marketplace. The open-source edition here uses Open VSX, and the other editors have their own extension ecosystems. A debugger or language extension you rely on can narrow the choice quickly.", // i18n-ignore: English editorial edition only.
     },
     options: {
       "code-server": {
-        fit: "Keep the file tree, terminal and Git tools in one window.",
+        fit: "The familiar VS Code interface with Open VSX extensions.",
         detail:
-          "This edition uses code-server to open a local project in a separate profile. Try your usual formatter on a single file, review the Git diff and run the project’s tests in the terminal. If your work depends on a debugger, set a breakpoint and make sure execution stops there.",
+          "This edition runs code-server, a browser-based editor built from **VS Code’s open-source core**. It keeps the file explorer, terminal and Git tools together. Agent-Native gives it a separate profile and lets you describe changes to the editor in a prompt.",
       },
       zed: {
-        fit: "Edit related pieces of code from several files in one view.",
+        fit: "Real-time collaboration and multi-file editing.",
         detail:
-          "When a rename touches a component, its tests and a shared type, Zed lets you edit the matching lines together. If you keep several projects in a **.code-workspace file**, the Open workspace mod opens the local folders in one window. You’ll still need to set up your editor preferences and extensions separately.",
+          "Zed is a fast code editor designed for **pair programming**. Teammates can follow each other’s cursors and edit a project together. Its multibuffers are useful even when you work alone. They let you edit search results from several files in a single view.",
       },
       lapce: {
-        fit: "Navigate and edit with Vim keys.",
+        fit: "Keyboard-first editing with optional Vim controls.",
         detail:
-          "Try a familiar change without reaching for the mouse. Jump between two files, select a block of text and move it. If you usually rely on custom Vim mappings, check the ones you use every day.",
+          "Lapce is a Rust-based code editor with **Vim-style modal editing** built in. You can switch between typing and navigating with the keyboard while keeping a graphical file tree, tabs and terminal. Its smaller plug-in catalog is the main tradeoff.",
       },
       codeedit: {
-        fit: "Work in a native Mac editor with split views.",
+        fit: "A native Mac editor with a familiar sidebar and split views.",
         detail:
-          "Put a component beside its test, then run the test in the integrated terminal. This is a useful starting point if most of your work happens in files and the shell and you use few extensions.",
+          "CodeEdit is a **native macOS editor** built in Swift. Its project navigator, inspectors and split views will feel familiar to Xcode users. It suits developers who spend most of their time in the editor and terminal and depend on relatively few extensions.",
       },
     },
     notes: [
       {
-        title: "Save your current setup", // i18n-ignore: English editorial edition only.
+        title: "Settings and shortcuts", // i18n-ignore: English editorial edition only.
         detail:
-          "Export your VS Code profile to a local file. Keep it as a record of the extensions, settings and shortcuts you use. You can also try an Empty Profile in VS Code to see which features disappear when extensions are off.",
+          "A VS Code profile bundles preferences, keyboard shortcuts and extensions. Exporting it gives you a useful inventory. Zed, CodeEdit and Lapce each handle settings differently, so the same file won’t recreate your whole setup.",
         label: "VS Code profiles and export", // i18n-ignore: English editorial edition only.
         url: "https://code.visualstudio.com/docs/configure/profiles",
       },
       {
-        title: "Look up the publisher too", // i18n-ignore: English editorial edition only.
+        title: "Microsoft Marketplace and Open VSX", // i18n-ignore: English editorial edition only.
         detail:
-          "The extension catalogs differ. Search Open VSX for the full extension ID, including the publisher. If your team requires a particular extension and you can’t find it, keep VS Code for that project until you’ve tried a substitute.",
+          "An extension can appear in one catalog and be absent from the other. The publisher and extension ID are better guides than the display name, particularly for language servers and debugging tools.",
         label: "Why code-server uses a different catalog", // i18n-ignore: English editorial edition only.
         url: "https://coder.com/docs/code-server/FAQ",
       },

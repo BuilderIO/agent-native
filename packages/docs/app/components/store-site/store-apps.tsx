@@ -12,7 +12,7 @@ import { useShellSettled } from "../../shell-ready";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { GuideLinks } from "./store-alternatives";
 import { alternativesForApp } from "./store-alternatives-data";
-import { appDescriptions } from "./store-app-descriptions";
+import { appDescriptions, appHighlights } from "./store-app-descriptions";
 import {
   type App,
   appGroups,
@@ -530,6 +530,8 @@ export function AppDetail({ app }: { app: App }) {
   const { locale } = useLocale();
   const customIntro = customizationIntro(app.id, t);
   const editorial = locale === "en-US" ? appDescriptions[app.id] : undefined;
+  const highlights =
+    (editorial && appHighlights[app.id]) ?? listing?.features.slice(0, 3);
   const alternative = (editorial || customIntro) && listing?.alternative;
   const intro = alternative || comparison ? summary : undefined;
   const description =
@@ -614,16 +616,13 @@ export function AppDetail({ app }: { app: App }) {
                     {paragraph}
                   </p>
                 ))}
-                {!editorial &&
-                  !customIntro &&
-                  listing &&
-                  listing.features.length > 0 && (
-                    <ul className="m-0 list-disc space-y-1 ps-5">
-                      {listing.features.slice(0, 3).map((feature) => (
-                        <li key={feature}>{feature}</li>
-                      ))}
-                    </ul>
-                  )}
+                {!!highlights?.length && (
+                  <ul className="m-0 list-disc space-y-1.5 ps-5 marker:text-[var(--b-text-secondary)]">
+                    {highlights.map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </Shelf>
           )}

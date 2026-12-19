@@ -144,8 +144,8 @@ const guides: Partial<Record<string, Reading>> = {
     takeaway:
       "Choose **Excalidraw for live sketching** or **Mermaid for diagrams in docs**. Keep **Miro for facilitated workshops**.",
     perspective: {
-      heading: "Who changes the diagram after the meeting?", // i18n-ignore: English editorial edition only.
-      text: "We’d start a planning session in Excalidraw. When someone asks “What if legal says no?”, they can sketch the return path while everyone is still talking. But if that approval process belongs in a handbook, we’d put the final version in Mermaid. **The next change can travel with the document** instead of leaving an outdated screenshot behind.", // i18n-ignore: English editorial edition only.
+      heading: "When to keep Miro", // i18n-ignore: English editorial edition only.
+      text: "The biggest difference is **how much structure you want on the board**. Excalidraw gives everyone a pen and an open canvas. Mermaid gives the team a diagram they can maintain in a document. Miro brings the board, comments and workshop tools together in one place.", // i18n-ignore: English editorial edition only.
     },
     comparison: {
       columns: ["Miro", "Excalidraw", "Mermaid Live Editor"],
@@ -186,14 +186,12 @@ const guides: Partial<Record<string, Reading>> = {
       excalidraw: {
         fit: "Sketch with teammates and move ideas around by hand.",
         detail:
-          "While the process is still taking shape, draw the steps together in Excalidraw. Anyone can move a box or sketch a second route. **Save the editable .excalidraw file** alongside the image you share. The image alone may leave the next person redrawing the board.",
+          "Excalidraw is a **collaborative whiteboard with a hand-drawn look**. Teams can sketch freely, move sticky notes and connect shapes with arrows that follow as the board changes. It’s a natural fit for brainstorming. Miro has the edge when a facilitator needs to run a timed vote.",
       },
       mermaid: {
         fit: "Keep a process diagram up to date alongside your docs.",
         detail:
-          "Once the process is agreed, save the steps as Mermaid text. Paste this example into the editor, then change Review to Legal review. **The layout adjusts for you.** That makes revisions easy to track in Git, but you give up control over exactly where each box sits.",
-        example:
-          "flowchart LR\n  Draft --> Review --> Publish\n  Review --> Draft",
+          "Mermaid Live Editor turns **plain text into diagrams**. It draws flowcharts, sequences and timelines as you type, so a team can keep the diagram in the same Git repository as its documentation. The trade-off is layout control. Mermaid decides where the boxes go.",
       },
     },
     notes: [

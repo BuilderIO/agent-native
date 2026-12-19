@@ -15,6 +15,10 @@ import {
 import { loadSiteContentFromDisk } from "../lib/site-content-node";
 import { inventoryPublicAssets } from "../nitro.config";
 import { DOCS_LOCALES, sitePathForLocale } from "./components/docs-locale";
+import {
+  appDescriptions,
+  appHighlights,
+} from "./components/store-site/store-app-descriptions";
 import { storeApps } from "./components/store-site/store-content";
 import { listingCopy } from "./components/store-site/store-listing-copy";
 import { modSummary } from "./components/store-site/store-mods-copy";
@@ -125,8 +129,11 @@ describe("docs agent web generation", () => {
         );
         const listing = listingCopy(app.id);
         if (!listing) throw new Error("Missing listing for " + app.id);
-        expect(detail?.markdown).toContain(listing.overview);
-        for (const feature of listing.features)
+        // oracle-change: Markdown mirrors each app’s full description and curated feature list.
+        for (const paragraph of appDescriptions[app.id] ?? [listing.overview])
+          expect(detail?.markdown).toContain(paragraph);
+        for (const feature of appHighlights[app.id] ??
+          listing.features.slice(0, 3))
           expect(detail?.markdown).toContain(feature);
       }
       expect(

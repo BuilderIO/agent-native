@@ -68,17 +68,18 @@ it("keeps app links and visible switching advice in the generated guides", async
     );
   expect(hero).toContain('loading="eager"');
   expect(html).toContain('href="/apps/store/photocraft/"');
-  expect(html).toContain('href="agentnative-app://store/app/photocraft"');
+  // oracle-change: Installed visitors can open the app inside the Get dialog.
+  expect(html).not.toContain('href="agentnative-app:');
   expect(html).toContain("layered PSD");
   // oracle-change: The feature report replaces the duplicate product bullet list.
-  expect(html).toContain('href="#matrix"');
+  expect(html).not.toContain('href="#matrix"');
   expect(html).toContain('id="matrix"');
   expect(html).toContain('id="matrix-psd-handoff"');
-  expect(html).toContain('href="#history-wipe"');
+  expect(html).toContain("mod=photocraft-history-wipe");
   expect(html).toContain("Unverified");
   expect(html).toContain("Toggle Last State");
   expect(html).toContain("modified build of PhotoCraft");
-  expect(html).toContain("We didn’t run Photoshop");
+  expect(html).toContain("what Adobe documents for Photoshop.");
   expect(html).toContain("Other alternatives to Adobe Photoshop");
   expect(html).not.toContain("Compositor · Mods");
   expect(html).not.toContain("Work in layers to change one part");
@@ -89,10 +90,8 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain(page.description);
   expect(html).not.toContain("How can I customize");
   expect(html).toContain('href="/download/#store=app/photocraft"');
-  // oracle-change: Left-aligned comparisons put Get first, including in keyboard order.
-  expect(html.indexOf('href="/download/#store=app/photocraft"')).toBeLessThan(
-    html.indexOf('href="agentnative-app:'),
-  );
+  // oracle-change: One Get action opens the app-specific setup dialog.
+  expect(html.split('href="/download/#store=app/photocraft"')).toHaveLength(2);
   const pages = buildAlternativesPages(undefined);
   expect(
     pages.filter(({ path }) => path.endsWith("/alternatives/photoshop/")),
@@ -156,7 +155,9 @@ it.each([
     const markdown = buildAlternativesPages(undefined).find(
       (entry) => entry.path === path,
     )?.markdown;
-    expect(html).toContain('href="agentnative-app://store/app/' + app + '"');
+    // oracle-change: Download and deep link are handled in one setup dialog.
+    expect(html).not.toContain('href="agentnative-app:');
+    expect(html).toContain('href="/download/#store=app/' + app + '"');
     // oracle-change: Use the editor showing the same file readers can download.
     expect(html).toContain('src="' + page.shot.src);
     for (const content of [html, markdown]) {

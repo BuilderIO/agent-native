@@ -511,7 +511,7 @@ it.each([
 );
 
 it.each(["excalidraw", "posthog", "figcraft", "openpencil", "design", "clips"])(
-  "prioritizes the localized download and offers a Desktop link for %s",
+  "offers one localized Get action before the source link for %s",
   (id) => {
     const app = storeApps.find((app) => app.id === id);
     if (!app) throw new Error("Missing Store listing");
@@ -527,18 +527,19 @@ it.each(["excalidraw", "posthog", "figcraft", "openpencil", "design", "clips"])(
     expect(links.indexOf(source)).toBeGreaterThan(
       links.indexOf(screen.getByRole("link", { name: "store.all" })),
     );
-    // oracle-change: Get names the chosen app and the existing Desktop link retains its destination.
-    const open = screen.getByRole("link", {
-      name: "downloadPage.alreadyInstalled",
-    });
-    expect(open.getAttribute("href")).toBe("agentnative-app://store/app/" + id);
+    // oracle-change: Opening an existing installation is now a choice inside the Get dialog.
+    expect(
+      links.filter((link) =>
+        link.getAttribute("href")?.startsWith("agentnative-app:"),
+      ),
+    ).toHaveLength(0);
     const download = screen.getByRole("link", { name: "downloadPage.getApp" });
     // oracle-change: Download now retains the selected public listing.
     expect(download.getAttribute("href")).toBe(
       "/fr-fr/download/#store=app/" + id,
     );
-    // oracle-change: The primary Get action now ends the app action row.
-    expect(open.nextElementSibling).toBe(download);
+    // oracle-change: The single Get action opens the installer dialog.
+    expect(download.getAttribute("aria-haspopup")).toBe("dialog");
     expect(links.indexOf(download)).toBeLessThan(links.indexOf(source));
     expect(screen.queryByText(/store\.(web|desktop|project)\b/)).toBeNull();
     expect(screen.queryByRole("link", { name: "store.open" })).toBeNull();

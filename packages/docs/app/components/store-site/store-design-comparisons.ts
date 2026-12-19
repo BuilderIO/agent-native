@@ -12,7 +12,7 @@ const guides = {
     mod: "photocraft-history-wipe",
     customize: "Compare a retouch with the original",
     example:
-      "Pin a history state before you change the contrast. With History wipe in PhotoCraft, drag the divider across the same edge to see where detail disappears. Installing the mod requires an AI connection and may use paid credits.",
+      "PhotoCraft can already switch between edits. The History wipe mod puts both versions on the canvas at once. Drag the divider over a shadow to see how much detail a contrast adjustment brings out.",
     modAlt: "History wipe divider through a color test image in PhotoCraft",
   },
   figma: {
@@ -27,7 +27,7 @@ const guides = {
     mod: "figcraft-classic-tools",
     customize: "Move the toolbar to the top",
     example:
-      "Classic UI docks tools above the FigCraft canvas and keeps Layers on the left and Design on the right. Connect an AI provider in Agent-Native to install the mod. Provider charges may apply.",
+      "If you prefer a fixed workspace, the Classic UI mod puts the toolbar above the canvas. Layers stay on the left and design controls on the right, leaving the artwork clear of floating tools.",
     modAlt: "FigCraft with the Classic UI toolbar above a Field notes cover",
   },
 };

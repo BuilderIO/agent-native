@@ -33,9 +33,9 @@ const trials = [
     height: 970,
     alt: "Riviera’s five layers with Spring / Sun between Coast and Sky",
     instructions:
-      "PhotoCraft 0.24.6 opened all five raster layers in this poster. The sun sits on its own layer, so you can move it without shifting the coastline.",
+      "The sun in this poster sits on its own layer. You can move it closer to the horizon without shifting the coastline or repainting the sky.",
     check:
-      "The lettering is painted into the artwork. This sample can’t tell you whether a client could edit a headline or adjust a mask in Photoshop after you save. We haven’t verified that handoff.",
+      "The title is on a separate layer too, but its letters are pixels. You can move the word “Riviera” as a whole. Changing the name means replacing the lettering.",
   },
   {
     slug: "illustrator",
@@ -59,10 +59,10 @@ const trials = [
     instructions:
       "Figma can export multiple frames as a single PDF. In this FigCraft brand guide, the brand story comes before the cover, and the sketches are still in progress.",
     check:
-      "With FigCraft’s PDF page order mod, we put the cover first and left the sketches out of the client PDF. The original FigCraft file keeps every frame in place.",
+      "FigCraft’s PDF page order mod lets you put the cover first and leave the sketches out of the client PDF. Every frame stays in place on the canvas.",
     alt: "FigCraft’s PDF page order dialog with Cover above Brand story and Exploration unchecked",
     caption: // i18n-ignore: English editorial exercise
-      "This test build of the mod lists visible top-level frames on a single page. Both PDFs are available without the mod.",
+      "PDF page order works with visible top-level frames on one page. The two PDFs below show the original and the client version.",
     samples: [
       ["Original PDF", "fieldwork-original.pdf"],
       ["Client PDF", "fieldwork-ordered.pdf"],

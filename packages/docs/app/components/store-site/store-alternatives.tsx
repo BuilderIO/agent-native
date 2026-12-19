@@ -33,15 +33,14 @@ import { StoreActions } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
 import { themedTiles, tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
-import { PhotoReport } from "./store-photo-report";
-import { reportCopy } from "./store-photo-report-data";
+import { FeatureReport } from "./store-photo-report";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, FeatureCard, Shelf, StoreScreenshot } from "./store-tiles";
 import { StoreTrial } from "./store-trials";
 
 type Page = ReturnType<typeof comparisonPage>;
 const panel =
-  "flex flex-col gap-8 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
+  "flex flex-col gap-10 md:gap-14 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
 const title =
   "m-0 text-balance text-[clamp(2rem,4vw,3.75rem)] leading-[1.06] font-medium tracking-[-0.04em] [overflow-wrap:anywhere]";
 const body =
@@ -77,6 +76,18 @@ function GuideIcon({
         ["google-photos", "capcut", "amplitude", "superhuman"].includes(
           guide.slug,
         )));
+  if (heroApp && guide.slug === "vs-code")
+    return (
+      <img
+        loading="lazy"
+        decoding="async"
+        src="/store-preview/brands/vs-code.png"
+        width={52}
+        height={52}
+        className="size-13 object-contain"
+        alt=""
+      />
+    );
   if (heroApp && !paired)
     return guide.apps.length === 1 ? <AppIcon app={heroApp} size={64} /> : null;
   const size = heroApp ? 56 : paired ? 29 : 40;
@@ -329,59 +340,58 @@ function Differences({
   );
 }
 
-function ComparisonDetails({
-  choice,
-}: {
-  choice: NonNullable<Page["choice"]>;
-}) {
-  const { columns, rows, voices, sources } = choice;
+function ReadingNotes({ choice }: { choice: NonNullable<Page["choice"]> }) {
+  const [expanded, setExpanded] = useState(false);
   return (
-    <>
-      <Differences columns={columns} rows={rows} />
-      <section
-        id="reports"
-        className="grid gap-8 border-y border-[var(--b-border-subtle)] py-8 md:grid-cols-[2fr_1fr] md:gap-14"
+    <section
+      id="reports"
+      className="border-t border-[var(--b-border-subtle)] pt-8"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h2 className="m-0 text-2xl font-medium tracking-tight">
+          {"Further reading"}
+        </h2>
+        <button
+          type="button"
+          aria-controls="guide-references"
+          aria-expanded={expanded}
+          className={link + " cursor-pointer"}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded ? "Hide sources" : "View sources"}
+          <span aria-hidden>{expanded ? "−" : "+"}</span>
+        </button>
+      </div>
+      <div className="mt-5 grid gap-6 md:grid-cols-2">
+        {choice.voices.map(({ label, url, body: note }) => (
+          <div key={url} className="max-w-prose">
+            <a href={url} className={link}>
+              {label}
+              <IconArrowUpRight size={16} aria-hidden />
+            </a>
+            <p className="mt-2 mb-0 leading-relaxed text-[var(--b-text-secondary)]">
+              {note}
+            </p>
+          </div>
+        ))}
+      </div>
+      <ul
+        id="guide-references"
+        hidden={!expanded}
+        className="mt-6 mb-0 columns-1 list-none p-0 md:columns-2"
       >
-        <div>
-          <h2 className="m-0 text-2xl font-medium tracking-tight">
-            {"From people using the tools"}
-          </h2>
-          {voices.map(({ label, url, body: report }) => (
-            <div key={url} className="mt-5">
-              <a className={link + " underline"} href={url}>
-                {label}
-                <IconArrowUpRight size={16} aria-hidden />
-              </a>
-              <p className="mt-2 mb-0 max-w-[68ch] leading-relaxed text-[var(--b-text-secondary)]">
-                {report}
-              </p>
-            </div>
-          ))}
-        </div>
-        <div>
-          <h2 className="mb-5 text-2xl font-medium tracking-tight">
-            {"Product documentation"}
-          </h2>
-          <ul className="m-0 grid list-none gap-4 p-0">
-            {sources.map(({ label, url }) => (
-              <li key={url}>
-                <a className={link + " underline"} href={url}>
-                  {label}
-                  <IconArrowUpRight
-                    size={16}
-                    className="shrink-0"
-                    aria-hidden
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    </>
+        {choice.sources.map(({ url, label }) => (
+          <li key={url} className="mb-2 break-inside-avoid">
+            <a href={url} className={link}>
+              {label}
+              <IconArrowUpRight size={14} aria-hidden />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
-
 const reading: Partial<Record<string, string[]>> = {
   photoshop: ["lightroom", "pixelmator"],
   lightroom: ["photoshop"],
@@ -545,11 +555,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               <StoreActions type="app" id={primary.id} />
             </div>
           )}
-          {report && (
-            <a className={link} href="#matrix">
-              {reportCopy.jump}
-            </a>
-          )}
         </div>
         <ComparisonHero
           key={guide.slug}
@@ -557,7 +562,26 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           page={page}
         />
       </div>
-      {page.choice && <ComparisonDetails choice={page.choice} />}
+      {page.choice && (
+        <Differences columns={page.choice.columns} rows={page.choice.rows} />
+      )}
+      {page.choice && page.locale === "en-US" && (
+        <FeatureReport slug={guide.slug} />
+      )}
+      {decision && (
+        <div className="max-w-prose">
+          <h2 className="m-0 text-3xl font-medium tracking-tight">
+            {report
+              ? "Working with layers in PhotoCraft"
+              : "Customizing " + primary.name}
+          </h2>
+          <p className={body + " mt-3"}>
+            {guide.slug === "figma"
+              ? "FigCraft lets you change the editor as well as the design. Mods can change how you present work to a client or where your tools sit while you design."
+              : "Editing a layered file and reviewing a finished retouch call for different tools. PhotoCraft opens the layers directly. An optional mod adds a slider for reviewing your changes."}
+          </p>
+        </div>
+      )}
       {guide.slug === "tldraw" ? (
         <DiagramTrial reverse={page.reverse} />
       ) : report ? (
@@ -567,7 +591,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       ) : (
         page.locale === "en-US" && <StoreTrial slug={guide.slug} />
       )}
-      {report && <PhotoReport />}
+
       {decision && highlight && image && (
         <Link
           id={report ? "history-wipe" : undefined}
@@ -618,31 +642,36 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         />
       )}
       {!page.choice && !page.reading?.comparison && apps.length > 1 && (
-        <div
-          className={
-            apps.length === 3
-              ? "grid gap-x-8 md:grid-cols-3"
-              : "grid gap-x-8 sm:grid-cols-2"
-          }
-        >
-          {apps.map((app, i) => (
-            <a
-              key={app.id}
-              href={"#option-" + app.id}
-              className="flex gap-4 border-t border-[var(--b-border-subtle)] py-5 no-underline hover:no-underline"
-            >
-              <AppIcon app={app} size={36} />
-              <span className="min-w-0">
-                <span className="block font-medium text-[var(--b-text-primary)]">
-                  {app.name}
+        <section>
+          <h2 className="mb-5 text-2xl font-medium tracking-tight">
+            {page.locale === "en-US" ? "Top alternatives" : page.hub}
+          </h2>
+          <div
+            className={
+              apps.length === 3
+                ? "grid gap-x-8 md:grid-cols-3"
+                : "grid gap-x-8 sm:grid-cols-2"
+            }
+          >
+            {apps.map((app, i) => (
+              <a
+                key={app.id}
+                href={"#option-" + app.id}
+                className="group flex gap-4 border-t border-[var(--b-border-subtle)] py-5 no-underline hover:no-underline"
+              >
+                <AppIcon app={app} size={36} />
+                <span className="min-w-0">
+                  <span className="block font-medium text-[var(--b-text-primary)] group-hover:underline underline-offset-4">
+                    {app.name} ↓
+                  </span>
+                  <span className="mt-1 block leading-relaxed text-[var(--b-text-secondary)]">
+                    {page.items[i]?.description}
+                  </span>
                 </span>
-                <span className="mt-1 block leading-relaxed text-[var(--b-text-secondary)]">
-                  {page.items[i]?.description}
-                </span>
-              </span>
-            </a>
-          ))}
-        </div>
+              </a>
+            ))}
+          </div>
+        </section>
       )}
       {!compared &&
         apps.map((app, i) => {
@@ -700,15 +729,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                   )}
                   <div className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-3">
                     {!single && <StoreActions type="app" id={app.id} />}
-                    {app.source && (
-                      <a
-                        className="inline-flex items-center gap-1 text-sm text-[var(--b-text-secondary)] hover:underline"
-                        href={app.source}
-                      >
-                        {t("store.source")}
-                        <IconArrowUpRight size={15} aria-hidden />
-                      </a>
-                    )}
+                    <Link className={link} to={path(item.path)}>
+                      {t("store.modDetail.about", { app: app.name })}
+                      <IconArrowRight size={15} aria-hidden />
+                    </Link>
                   </div>
                 </div>
                 {shot && (
@@ -729,23 +753,8 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           );
         })}
       {notes}
-      {compared && (
-        <div className="flex flex-wrap items-center gap-5 border-t border-[var(--b-border-subtle)] pt-6">
-          <Link to={path(first.path)} className={link}>
-            <AppIcon app={primary} size={32} />
-            {primary.name}
-            <IconArrowRight size={16} aria-hidden />
-          </Link>
-          {primary.source && (
-            <a
-              className="inline-flex items-center gap-1 text-sm text-[var(--b-text-secondary)] hover:underline"
-              href={primary.source}
-            >
-              {t("store.source")}
-              <IconArrowUpRight size={15} aria-hidden />
-            </a>
-          )}
-        </div>
+      {page.locale === "en-US" && !page.choice && (
+        <FeatureReport slug={guide.slug} />
       )}
       {apps.map((app) => {
         if (compared && app !== primary) return null;
@@ -755,7 +764,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         return tasks.length ? (
           <Shelf
             key={app.id}
-            title={app.name + " · " + t("guides.mods")}
+            title={
+              page.locale === "en-US"
+                ? "Mods for " + app.name
+                : app.name + " · " + t("guides.mods")
+            }
             action={
               page.choice && (
                 <Link
@@ -785,6 +798,16 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </Shelf>
         ) : null;
       })}
+      {page.choice && (
+        <>
+          <Link className={link + " self-start"} to={path(first.path)}>
+            <AppIcon app={primary} size={32} />
+            {t("store.modDetail.about", { app: primary.name })}
+            <IconArrowRight size={15} aria-hidden />
+          </Link>
+          <ReadingNotes choice={page.choice} />
+        </>
+      )}
       {compared && otherApps.length > 0 && (
         <Shelf title={t("store.otherAlternatives", { product: guide.name })}>
           <div className="grid gap-5 sm:grid-cols-2">
