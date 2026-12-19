@@ -13,6 +13,7 @@ import {
   claimRecordingBackupLock,
   claimRecordingBackupOwner,
   deleteRecordingBackup,
+  getRecordingBackupMeta,
   listRecordingBackupMetas,
   liveRecordingBackupIds,
   recordingBackupAvailable,
@@ -38,6 +39,7 @@ const PROCESSING_RECHECK_MS = [15_000, 30_000, 60_000, 120_000, 300_000];
 
 /** "Remind me tomorrow" hides a copy's prompt this long; the copy stays. */
 const REMIND_LATER_MS = 24 * 60 * 60_000;
+const RETAINED_COPY_REMINDER_AGE_MS = 7 * 24 * 60 * 60_000;
 
 export interface LocalRecordingScan {
   /** Copies to offer: unfinished, ownerless, or kept after an upload. */
@@ -84,6 +86,7 @@ async function deleteConfirmedCopy(
 export async function findLocalRecordingsToFinish(
   ownerEmail: string,
   nowMs = Date.now(),
+  includeOldRetainedCopies = false,
 ): Promise<LocalRecordingScan> {
   const [metas, liveIds] = await Promise.all([
     listRecordingBackupMetas(),
@@ -91,6 +94,7 @@ export async function findLocalRecordingsToFinish(
     liveRecordingBackupIds().catch(() => null),
   ]);
   const pending: RecordingBackupMeta[] = [];
+  const readyRetainedIds = new Set<string>();
   let waitingOnServer = 0;
   for (const meta of selectRecoverableRecordingBackups(metas, {
     liveIds,
@@ -127,7 +131,54 @@ export async function findLocalRecordingsToFinish(
           if (deleted === "busy") waitingOnServer += 1;
           continue;
         }
-        pending.push(meta);
+        const kept = !whole
+          ? "partial"
+          : proof === "mismatch"
+            ? "mismatch"
+            : "unverified";
+        const claim = await claimRecordingBackupLock(meta.recordingId);
+        if (claim.status !== "held") {
+          if (claim.status === "busy") waitingOnServer += 1;
+          else pending.push(meta);
+          continue;
+        }
+        try {
+          const current = await getRecordingBackupMeta(meta.recordingId);
+          if (!current) continue;
+          if (
+            current.state !== meta.state ||
+            current.serverRecordingId !== meta.serverRecordingId ||
+            current.keptAfterUpload !== meta.keptAfterUpload ||
+            current.keptAfterUploadAt !== meta.keptAfterUploadAt ||
+            current.uploadedAt !== meta.uploadedAt ||
+            current.bytes !== meta.bytes ||
+            current.chunkCount !== meta.chunkCount ||
+            current.durationMs !== meta.durationMs ||
+            current.completedAt !== meta.completedAt ||
+            current.incomplete !== meta.incomplete
+          ) {
+            pending.push(current);
+            waitingOnServer += 1;
+            continue;
+          }
+          readyRetainedIds.add(current.recordingId);
+          const keptAfterUploadAt =
+            current.keptAfterUpload === kept
+              ? (current.keptAfterUploadAt ??
+                current.uploadedAt ??
+                current.completedAt ??
+                current.savedAt)
+              : new Date(nowMs).toISOString();
+          pending.push(
+            await updateRecordingBackupMeta(meta.recordingId, {
+              state: "uploaded",
+              keptAfterUpload: kept,
+              keptAfterUploadAt,
+            }),
+          );
+        } finally {
+          claim.release();
+        }
         continue;
       }
       if (server?.found && !meta.ownerEmail) {
@@ -148,9 +199,27 @@ export async function findLocalRecordingsToFinish(
     }
   }
   return {
-    pending: pending.filter(
-      (meta) => !(Date.parse(meta.remindAfter ?? "") > nowMs),
-    ),
+    pending: pending.filter((meta) => {
+      if (Date.parse(meta.remindAfter ?? "") > nowMs) return false;
+      if (
+        includeOldRetainedCopies ||
+        !readyRetainedIds.has(meta.recordingId) ||
+        (meta.keptAfterUpload !== "unverified" &&
+          meta.keptAfterUpload !== "mismatch")
+      ) {
+        return true;
+      }
+      const retainedAt =
+        meta.keptAfterUploadAt ??
+        meta.uploadedAt ??
+        meta.completedAt ??
+        meta.savedAt;
+      const retainedAtMs = Date.parse(retainedAt);
+      return (
+        !Number.isFinite(retainedAtMs) ||
+        nowMs - retainedAtMs < RETAINED_COPY_REMINDER_AGE_MS
+      );
+    }),
     waitingOnServer,
   };
 }
@@ -179,6 +248,7 @@ export function watchLocalRecordings(
     onRetryAvailable?: (retry: () => void) => void;
   },
   delaysMs: readonly number[] = PROCESSING_RECHECK_MS,
+  includeOldRetainedCopies = false,
 ): () => void {
   let stopped = false;
   let attempt = 0;
@@ -186,7 +256,11 @@ export function watchLocalRecordings(
   const scan = () => {
     if (timer !== undefined) clearTimeout(timer);
     timer = undefined;
-    void findLocalRecordingsToFinish(ownerEmail).then(
+    void findLocalRecordingsToFinish(
+      ownerEmail,
+      Date.now(),
+      includeOldRetainedCopies,
+    ).then(
       (result) => {
         if (stopped) return;
         handlers.onResult(result);
@@ -301,6 +375,7 @@ export function useLocalRecordingRecovery(
   enabled = true,
   /** Finish in place; the recorder uses this so no route load is needed. */
   onFinish?: (recordingId: string) => void,
+  includeOldRetainedCopies = false,
 ) {
   const t = useT();
   const navigate = useNavigate();
@@ -311,41 +386,58 @@ export function useLocalRecordingRecovery(
   onFinishRef.current = onFinish;
 
   useEffect(() => {
-    if (!enabled || !ownerEmail || !recordingBackupAvailable()) return;
-    const stop = watchLocalRecordings(ownerEmail, {
-      onRetryAvailable: (retry) => {
-        retryRef.current = retry;
+    if (!enabled) {
+      toast.dismiss(RECOVERY_TOAST_ID);
+      return;
+    }
+    if (!ownerEmail || !recordingBackupAvailable()) return;
+    const stop = watchLocalRecordings(
+      ownerEmail,
+      {
+        onRetryAvailable: (retry) => {
+          retryRef.current = retry;
+        },
+        onResult: ({ pending }) => {
+          const newest = pending.length > 0 ? pending[0] : undefined;
+          if (newest === undefined) {
+            toast.dismiss(RECOVERY_TOAST_ID);
+            return;
+          }
+          offerLocalRecording({
+            meta: newest,
+            t,
+            navigate,
+            ...(onFinishRef.current
+              ? {
+                  onFinish: (recordingId: string) =>
+                    onFinishRef.current?.(recordingId),
+                }
+              : {}),
+          });
+        },
+        onError: (error) => {
+          console.warn("[clips] local recording recovery scan failed:", error);
+          toast.error(
+            recoveryMessage("recordRoute.savedRecordingsUnreadable"),
+            {
+              id: RECOVERY_TOAST_ID,
+              duration: Infinity,
+              closeButton: true,
+              cancel: undefined,
+              action: {
+                label: recoveryMessage("recordRoute.tryAgain"),
+                onClick: () => retryRef.current?.(),
+              },
+            },
+          );
+        },
       },
-      onResult: ({ pending }) => {
-        const newest = pending[0];
-        if (!newest) return;
-        // One prompt for the newest; finishing it rescans on the next load.
-        offerLocalRecording({
-          meta: newest,
-          t,
-          navigate,
-          onFinish: onFinishRef.current
-            ? (recordingId) => onFinishRef.current?.(recordingId)
-            : undefined,
-        });
-      },
-      onError: (error) => {
-        console.warn("[clips] local recording recovery scan failed:", error);
-        toast.error(recoveryMessage("recordRoute.savedRecordingsUnreadable"), {
-          id: RECOVERY_TOAST_ID,
-          duration: Infinity,
-          closeButton: true,
-          cancel: undefined,
-          action: {
-            label: recoveryMessage("recordRoute.tryAgain"),
-            onClick: () => retryRef.current?.(),
-          },
-        });
-      },
-    });
+      PROCESSING_RECHECK_MS,
+      includeOldRetainedCopies,
+    );
     return () => {
       retryRef.current = null;
       stop();
     };
-  }, [enabled, navigate, ownerEmail, t]);
+  }, [enabled, includeOldRetainedCopies, navigate, ownerEmail, t]);
 }

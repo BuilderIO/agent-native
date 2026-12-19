@@ -1649,6 +1649,7 @@ export class RecorderEngine {
           : proof === "mismatch"
             ? "mismatch"
             : "unverified",
+        keptAfterUploadAt: new Date().toISOString(),
       });
       return;
     }
