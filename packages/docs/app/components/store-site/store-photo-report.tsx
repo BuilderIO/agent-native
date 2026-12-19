@@ -1,3 +1,4 @@
+import { Highlights } from "./store-highlights";
 import {
   IconCheck,
   IconChevronDown,
@@ -81,7 +82,7 @@ export function FeatureReport({
   return (
     <section
       id="matrix"
-      className="min-w-0 max-w-full scroll-mt-24 border-t border-[var(--b-border-subtle)] pt-8"
+      className="min-w-0 max-w-full scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2
@@ -92,8 +93,8 @@ export function FeatureReport({
         </h2>
       </div>
       {featureIntros[slug] && (
-        <p className="mt-3 mb-5 max-w-[75ch] leading-relaxed text-[var(--b-text-secondary)]">
-          {featureIntros[slug]}
+        <p className="mt-3 mb-5 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
+          <Highlights text={featureIntros[slug]} />
         </p>
       )}
       <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pb-3">
@@ -145,13 +146,19 @@ export function FeatureReport({
                 </th>
                 {apps.map((name, i) => {
                   const app = guide?.apps.find((a) => a.name === name);
+                  const pair = slug === "figma" || slug === "photoshop";
                   return (
                     <th
                       key={name}
                       scope="col"
                       className="px-1 py-3 text-center font-medium md:text-base"
                     >
-                      {app ? (
+                      {app && pair ? (
+                        <span className="inline-flex items-center gap-2">
+                          <AppIcon app={app} size={22} />
+                          {name}
+                        </span>
+                      ) : app ? (
                         <a
                           className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
                           href={"#option-" + app.id}
@@ -161,7 +168,7 @@ export function FeatureReport({
                         </a>
                       ) : (
                         <span className="inline-flex items-center gap-2">
-                          {guide && i === 0 && (
+                          {guide && (pair || i === 0) && (
                             <img
                               className="size-5 rounded"
                               alt=""
@@ -188,7 +195,7 @@ export function FeatureReport({
                   <Fragment key={id}>
                     <tr
                       id={key}
-                      className="scroll-mt-24 hover:bg-white/[0.035] target:bg-white/5"
+                      className="scroll-mt-32 hover:bg-white/[0.035] target:bg-white/5"
                     >
                       <th
                         scope="row"

@@ -74,7 +74,7 @@ export function DiagramPerformance() {
   const names = results.map((r) => r.name);
   return (
     <TimingSection
-      summary="Mermaid was faster at turning text into a new diagram. When we reopened a saved 127-shape diagram, Excalidraw could reuse the layout and export it about ten times faster. We timed the drawing libraries, not app startup."
+      summary="For a new flowchart, **Mermaid turned text into an SVG faster**. On later edits, **Excalidraw reused the saved layout** and exported the diagram about ten times faster. These times cover diagram rendering in the browser."
       method={evidenceUrl + "#diagram-benchmark"}
       details="See how export time changes from 7 to 255 shapes"
       more={

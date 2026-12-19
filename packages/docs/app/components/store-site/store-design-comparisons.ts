@@ -12,7 +12,7 @@ const guides = {
     mod: "photocraft-history-wipe",
     customize: "The editing interface",
     overview:
-      "Both editors put the canvas in the center and panels on the right. You can see the difference between using a panel and working directly on the canvas when you compare two edits.",
+      "Both editors put the canvas in the center and panels on the right. You can see the difference between using a panel and **working directly on the canvas** when you compare two edits.",
     summary:
       "The biggest difference is **what you need to deliver**. For a finished JPEG, you can judge the result by eye. For a layered PSD, your client also needs to be able to change the headline, swap a photo and keep the effects intact.",
     example:

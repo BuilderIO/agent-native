@@ -44,9 +44,12 @@ export type Report = {
 };
 export const featureIntros: Partial<Record<string, string>> = {
   photoshop:
-    "Both editors have masks, curves and editable filters. For a layered PSD, getting the file open is only the first step. Will the next person still be able to edit it?",
+    "Both editors cover **layers, masks and curves**. Photoshop pulls ahead for **reusable Smart Objects and batch edits**. If you hand off layered files, check which parts stay editable after saving.",
   figma:
-    "Both editors support components and interactive prototypes. A checkmark for shared libraries can mean different things, though. FigCraft lets you manage the files yourself, while Figma can host them for the team.",
+    "Both editors support **components and interactive prototypes**. FigCraft lets you manage your own design files. Figma makes it easier to **share a library across a team**.",
+  miro: "For **live workshops**, Miro has the widest range of tools. Excalidraw is a good fit for **sketching together**, while Mermaid keeps **diagrams editable as text**.",
+  "vs-code":
+    "Every editor here has **Git tools and a terminal**. The bigger differences are in **extensions, debugging and remote work**. Check the tools you rely on before moving a project.",
 };
 export const reportCopy = {
   heading: "Feature comparison", // i18n-ignore: English editorial edition only.
@@ -276,7 +279,7 @@ export function featureReport(slug: string): FeatureGrid | undefined {
   };
 }
 export const evidenceUrl =
-  "https://github.com/BuilderIO/agent-native/blob/a04d49703682ef585aa377e7f7ff8a53b3a06614/packages/docs/scripts/store-evidence/README.md";
+  "https://github.com/BuilderIO/agent-native/blob/84d5e0ce50131f7d4367bc4e0531ef0f689d24c7/packages/docs/scripts/store-evidence/README.md";
 export const evidenceNote =
   "Checks indicate support confirmed in testing or from project and extension sources. Expand a row for evidence and limitations.";
 export function featureReportMarkdown(slug: string) {

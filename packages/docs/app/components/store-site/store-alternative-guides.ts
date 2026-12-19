@@ -140,7 +140,7 @@ const guides: Partial<Record<string, Reading>> = {
     ],
   },
   miro: {
-    lead: "A team can spend an hour sketching ideas on a Miro board and months revising the diagram that comes out of it. How well do Excalidraw and Mermaid Live Editor handle those two jobs?",
+    lead: "Miro combines a shared whiteboard with tools for running workshops. Excalidraw gives you a canvas to sketch on together. Mermaid Live Editor turns text into diagrams you can keep alongside your code.",
     takeaway:
       "Choose **Excalidraw for live sketching** or **Mermaid for diagrams in docs**. Keep **Miro for facilitated workshops**.",
     options: {

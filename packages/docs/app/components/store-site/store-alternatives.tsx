@@ -1,10 +1,11 @@
+import { Highlights } from "./store-highlights";
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import {
   IconArrowLeft,
   IconArrowRight,
   IconArrowUpRight,
 } from "@tabler/icons-react";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
@@ -38,6 +39,7 @@ import { CommunityReports } from "./store-community";
 import { EditorTiming } from "./store-editor-timing";
 import { DiagramTiming, DiagramPerformance } from "./store-diagram-timing";
 
+import { evidenceUrl } from "./store-photo-report-data";
 import { FeatureReport } from "./store-photo-report";
 import { useStorePath } from "./store-site-flag";
 import {
@@ -54,8 +56,9 @@ const panel =
   "flex flex-col gap-10 md:gap-14 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
 const title =
   "m-0 text-balance text-[clamp(2rem,4vw,3.75rem)] leading-[1.06] font-medium tracking-[-0.04em] [overflow-wrap:anywhere]";
-const body =
-  "m-0 max-w-[56ch] text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)]";
+const intro =
+  "m-0 text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)]";
+const body = intro + " lg:max-w-[75%]";
 const link =
   "inline-flex items-center gap-2 text-sm font-medium text-[var(--b-text-primary)] hover:underline underline-offset-4";
 
@@ -203,7 +206,7 @@ function Hub({ page }: { page: Page }) {
     <>
       <div className="flex flex-col gap-4">
         <h1 className={title}>{page.title}</h1>
-        <p className={body}>{page.description}</p>
+        <p className={intro}>{page.description}</p>
       </div>
       <GuideCards list={featured} eager />
       {appGroups.map((group) => {
@@ -236,18 +239,70 @@ function Hub({ page }: { page: Page }) {
   );
 }
 
-function Highlights({ text }: { text: string }) {
-  return text.split("**").map((part, index) =>
-    index % 2 ? (
-      <strong key={index} className="font-normal text-[var(--b-text-primary)]">
-        {part}
-      </strong>
-    ) : (
-      part
-    ),
+export function SectionNav({ pair }: { pair: boolean }) {
+  const nav = useRef<HTMLElement>(null);
+  const [active, setActive] = useState("");
+  const links = pair
+    ? [
+        ["differences", "Where they differ"],
+        ["interface", "Interface"],
+        ["matrix", "Features"],
+        ["reports", "User reports"],
+        ["editor-mods", "Mods"],
+      ]
+    : [
+        ["matrix", "Features"],
+        ["performance", "Performance"],
+        ["recommendation", "Recommendation"],
+        ["editor-mods", "Mods"],
+      ];
+  useEffect(() => {
+    const bar = nav.current;
+    if (!bar) return;
+    const anchors = Array.from(bar.querySelectorAll("a"));
+    function update() {
+      let current = "";
+      for (const anchor of anchors) {
+        const section = document.getElementById(anchor.hash.slice(1));
+        if (section && section.getBoundingClientRect().top <= 150)
+          current = section.id;
+      }
+      setActive(current);
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [pair]);
+  useEffect(() => {
+    const bar = nav.current,
+      link = bar?.querySelector<HTMLElement>("[aria-current]");
+    if (bar && link && bar.scrollWidth > bar.clientWidth)
+      bar.scrollLeft =
+        link.offsetLeft - (bar.clientWidth - link.offsetWidth) / 2;
+  }, [active]);
+  return (
+    <nav
+      ref={nav}
+      aria-label="On this page"
+      className="sticky top-16 z-30 flex gap-6 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-base,#0b0b0b)] py-3 text-sm whitespace-nowrap text-[var(--b-text-secondary)]"
+    >
+      {links.map(([id, label]) => (
+        <a
+          key={id}
+          className="hover:text-[var(--b-text-primary)] aria-[current=location]:text-[var(--b-text-primary)]"
+          aria-current={active === id ? "location" : undefined}
+          href={"#" + id}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
   );
 }
-
 function Differences({
   summary,
   guide,
@@ -274,7 +329,13 @@ function Differences({
             {name}
             <IconArrowRight size={15} aria-hidden />
           </a>
-        ) : guide?.name === name ? (
+        ) : guide?.apps[0]?.name === name ? (
+          <span className="inline-flex items-center gap-2">
+            <AppIcon app={guide.apps[0]} size={24} />
+            {name}
+          </span>
+        ) : guide &&
+          (guide.name === name || (summary && name === columns[1])) ? (
           <span className="inline-flex items-center gap-2">
             <img
               loading="lazy"
@@ -298,7 +359,7 @@ function Differences({
       ? "md:grid-cols-[1fr_1.4fr_1.4fr_1.4fr]"
       : "md:grid-cols-[1fr_2fr_2fr]";
   return (
-    <section id="differences" className="scroll-mt-24">
+    <section id="differences" className="scroll-mt-32">
       <h2
         id="differences-heading"
         className="mb-5 text-2xl font-medium tracking-tight"
@@ -310,7 +371,11 @@ function Differences({
           <Highlights text={summary} />
         </p>
       )}
-      <div role="table" aria-labelledby="differences-heading">
+      <div
+        className={summary ? "mt-7" : undefined}
+        role="table"
+        aria-labelledby="differences-heading"
+      >
         <div
           role="row"
           className={"hidden gap-8 pb-4 font-medium md:grid " + grid}
@@ -369,7 +434,7 @@ function ReadingNotes({
   return (
     <section
       id="reports"
-      className="border-t border-[var(--b-border-subtle)] pt-8"
+      className="scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h2 className="m-0 text-2xl font-medium tracking-tight">
@@ -387,7 +452,12 @@ function ReadingNotes({
         </button>
       </div>
       {app && <CommunityReports app={app} />}
-      <div className="mt-5 grid gap-6 md:grid-cols-2">
+      <div
+        hidden={Boolean(app) && !expanded}
+        className={
+          app && !expanded ? "hidden" : "mt-5 grid gap-6 md:grid-cols-2"
+        }
+      >
         {choice.voices.map(({ label, url, body: note }) => (
           <div key={url} className="max-w-prose">
             <a href={url} className={link}>
@@ -576,9 +646,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         <div className="flex min-w-0 flex-col gap-5">
           <GuideIcon guide={guide} heroApp={primary} />
           <h1 className={title}>{page.title}</h1>
-          <p className={body}>{page.description}</p>
+          <p className={intro}>{page.description}</p>
           {!group && page.reading?.takeaway && (
-            <p className={body}>
+            <p className={intro}>
               <Highlights text={page.reading.takeaway} />
             </p>
           )}
@@ -594,33 +664,23 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           page={page}
         />
       </div>
-      {(group || decision) && (
-        <nav
-          aria-label="On this page"
-          className="flex flex-wrap gap-x-6 gap-y-2 border-y border-[var(--b-border-subtle)] py-3 text-sm text-[var(--b-text-secondary)]"
-        >
-          {decision && <a href="#differences">Where they differ</a>}
-          {decision && <a href="#interface">Interface</a>}
-          <a href="#matrix">Features</a>
-          {group && <a href="#performance">Performance</a>}
-          {decision && <a href="#reports">User reports</a>}
-          {group && <a href="#recommendation">Recommendation</a>}
-          <a href="#editor-mods">Mods</a>
-        </nav>
-      )}
+      {(group || decision) && <SectionNav pair={Boolean(decision)} />}
       {page.choice && (
         <Differences
+          guide={decision ? guide : undefined}
           summary={decision?.summary}
           columns={page.choice.columns}
           rows={page.choice.rows}
         />
       )}
       {decision && highlight && image && (
-        <section id="interface" className="scroll-mt-24">
+        <section id="interface" className="scroll-mt-32">
           <h2 className="mb-5 text-2xl font-medium tracking-tight">
             {decision.customize}
           </h2>
-          <p className={body}>{decision.overview}</p>
+          <p className={body}>
+            <Highlights text={decision.overview} />
+          </p>
           <div className="mt-5 grid gap-7 md:grid-cols-2">
             <figure className="m-0">
               <h3 className="mb-3 text-lg font-medium">
@@ -673,9 +733,25 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         </section>
       )}
       {page.choice && page.locale === "en-US" && (
-        <FeatureReport slug={guide.slug} />
+        <FeatureReport slug={guide.slug} guide={decision ? guide : undefined} />
       )}
 
+      {decision && guide.slug === "figma" && (
+        <section className="border-t border-[var(--b-border-subtle)] pt-7">
+          <h2 className="m-0 text-2xl font-medium tracking-tight">
+            What happened to our Figma files
+          </h2>
+          <p className={body + " mt-4"}>
+            <Highlights text="**Four of five files opened in FigCraft**, but one logo’s curved lettering ran straight across its center. The **Nuxt UI design kit didn’t open**. If you rely on a shared design system, try importing the kit and editing a component before moving your team." />
+          </p>
+          <a
+            href={evidenceUrl.replace("/README.md", "/fig-import/README.md")}
+            className={link + " mt-4 underline underline-offset-4"}
+          >
+            See the files and import times in FigCraft and OpenPencil
+          </a>
+        </section>
+      )}
       {guide.slug === "tldraw" ? (
         <DiagramTrial reverse={page.reverse} />
       ) : guide.slug === "figma" && page.locale === "en-US" ? (
@@ -797,7 +873,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                       ))}
                     </ul>
                   ) : (
-                    <p className={body}>{item.description}</p>
+                    <p className={intro}>{item.description}</p>
                   )}
                   {option?.example && (
                     <pre
@@ -841,7 +917,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {group && page.reading?.takeaway && (
         <section
           id="recommendation"
-          className="scroll-mt-24 rounded-xl bg-[var(--b-bg-raised)] border-s-2 border-[var(--b-border-default)] p-6"
+          className="scroll-mt-32 rounded-xl bg-[var(--b-bg-raised)] border-s-2 border-[var(--b-border-default)] p-6"
         >
           <h2 className="mb-2 text-xl font-medium tracking-tight">
             Our recommendation
@@ -973,7 +1049,7 @@ export function StoreAlternatives({ page }: { page: Page }) {
   const guide = alternatives.find((item) => item.path === page.path);
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
-      <PageSection gridLines="edges">
+      <PageSection gridLines="edges" className="overflow-clip!">
         <GridInner className={panel}>
           <Link
             className={link + " self-start"}

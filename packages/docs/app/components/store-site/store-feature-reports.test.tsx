@@ -104,9 +104,11 @@ it("separates the forum screening from curated reports and links each counted ou
   const { CommunityReports } = await import("./store-community");
   const view = render(<CommunityReports app="photocraft" />);
   const groups = view.container.querySelectorAll("details");
-  expect(groups).toHaveLength(2);
+  // oracle-change: show each product’s HN sample separately from handpicked Reddit examples.
+  expect(groups).toHaveLength(3);
   expect(groups[0]?.querySelectorAll("article a")).toHaveLength(26);
-  expect(groups[1]?.querySelectorAll("article a")).toHaveLength(6);
+  expect(groups[1]?.querySelectorAll("article a")).toHaveLength(10);
+  expect(groups[2]?.querySelectorAll("article a")).toHaveLength(6);
   expect(view.getByText("15 positive")).toBeTruthy();
   expect(view.getByText("8 negative")).toBeTruthy();
 });
@@ -116,7 +118,34 @@ it("keeps the launch endpoint distinct from open file timings", async () => {
   expect(view.getByText("416.46 ms")).toBeTruthy();
   expect(view.getByText("868.06 ms")).toBeTruthy();
   expect(
-    view.getByText("Filename in window title").closest("details"),
-  ).toBeTruthy();
-  expect(view.getByText("224.57 ms")).toBeTruthy();
+    // oracle-change: the launch endpoint and large-file results are visible at first glance.
+    view.getByText("10 MiB · May still be loading").closest("details"),
+  ).toBeNull();
+  expect(view.getByText("169.59 ms")).toBeTruthy();
+});
+
+it("tracks the current section while reading a comparison", async () => {
+  const { SectionNav } = await import("./store-alternatives");
+  const view = render(
+    <>
+      <SectionNav pair />
+      <section id="differences" />
+      <section id="matrix" />
+    </>,
+  );
+  let y = 500;
+  view.container.querySelector("#matrix")!.getBoundingClientRect = () =>
+    ({ top: y }) as DOMRect;
+  fireEvent.scroll(window);
+  expect(view.getByText("Where they differ").getAttribute("aria-current")).toBe(
+    "location",
+  );
+  y = 128;
+  fireEvent.scroll(window);
+  expect(view.getByText("Features").getAttribute("aria-current")).toBe(
+    "location",
+  );
+  expect(view.getByText("Where they differ").hasAttribute("aria-current")).toBe(
+    false,
+  );
 });

@@ -1,4 +1,5 @@
-import launches from "../../../scripts/store-evidence/editors/launch/results.json";
+import { Highlights } from "./store-highlights";
+import launches from "../../../scripts/store-evidence/editors/access/results.json";
 import desktop from "../../../scripts/store-evidence/editors/edit/desktop.json";
 import oss from "../../../scripts/store-evidence/editors/edit/oss.json";
 import { evidenceUrl } from "./store-photo-report-data";
@@ -73,13 +74,13 @@ export function TimingSection({
   return (
     <section
       id="performance"
-      className="min-w-0 scroll-mt-24 border-t border-[var(--b-border-subtle)] pt-7"
+      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-7"
     >
       <h2 className="m-0 text-2xl font-medium tracking-tight">
         Performance comparison
       </h2>
-      <p className="my-4 max-w-[76ch] leading-relaxed text-[var(--b-text-secondary)]">
-        {summary}
+      <p className="my-4 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
+        <Highlights text={summary} />
       </p>
       {children}
       <details className="border-t border-[var(--b-border-subtle)]">
@@ -102,49 +103,107 @@ export function EditorTiming() {
         oss.medians.find((other) => other.MiB === row.MiB)![key],
       ],
     }));
+  const latest = (key: "openMs" | "insertMs") =>
+    rows(key).find((r) => r.task === "50 MiB text file")!.values;
   return (
     <TimingSection
-      summary="Microsoft’s desktop editor opened the same plain text files faster than VS Code (OSS) running through code-server in a local browser. Once the largest file was open, the browser edition applied a single edit faster."
+      summary="**VS Code opened a large file faster** than the browser edition. Once the file was open, **VS Code (OSS) applied a single edit faster**. Those times measure the editor command, so they can’t tell you how responsive typing feels."
       method={evidenceUrl.replace("/README.md", "/editors/README.md")}
-      details="See single-character edits, launch times and test conditions"
+      details="Smaller files and test conditions"
       more={
         <>
+          <h3 className="my-3 text-lg font-medium">Open a file</h3>
+          <TimingChart names={names} rows={rows("openMs").slice(0, 2)} />
           <h3 className="my-3 text-lg font-medium">
             Insert one character at the start
           </h3>
-          <TimingChart names={names} rows={rows("insertMs")} />
+          <TimingChart names={names} rows={rows("insertMs").slice(0, 2)} />
           <p className="text-sm text-[var(--b-text-secondary)]">
-            We measured five opens and 55 edits per size on an Apple M4 Max.
-            Both editors were already running. The timers stop when each command
-            finishes, before we can tell when pixels appear. These results don’t
-            measure typing lag or syntax highlighting.
-          </p>
-          <h3 className="mt-6 mb-3 text-lg font-medium">
-            Launching with a 10 MiB file
-          </h3>
-          <TimingChart
-            names={["Zed", "CodeEdit", "VS Code"]}
-            rows={[
-              {
-                task: "Filename in window title",
-                values: [
-                  launches.medians.Zed,
-                  launches.medians.CodeEdit,
-                  launches.medians.VS,
-                ],
-              },
-            ]}
-          />
-          <p className="text-sm text-[var(--b-text-secondary)]">
-            Five fresh profiles per editor on the same Mac. The filename can
-            appear before you can type. Lapce never showed the filename, and
-            code-server opens in a browser, so neither has a comparable result.
+            On an Apple M4 Max we timed five opens and 55 edits per size in
+            running editors. VS Code (OSS) ran through code-server in a local
+            browser. For launches we started with five fresh profiles per
+            desktop editor. A helper can read the file before you can type.
+            Code-server runs in a browser, so we excluded it from the desktop
+            launch test.
           </p>
         </>
       }
     >
-      <h3 className="my-3 text-lg font-medium">Open a file</h3>
-      <TimingChart names={names} rows={rows("openMs")} />
+      <p className="my-3 text-sm text-[var(--b-text-secondary)]">
+        Median time on an Apple M4 Max · Shorter is faster · Each task has its
+        own scale
+      </p>
+      <SpeedRow
+        label="Open a large file"
+        note="50 MiB plain text"
+        names={names}
+        values={latest("openMs")}
+      />
+      <SpeedRow
+        label="Insert one character"
+        note="Start of the same file"
+        names={names}
+        values={latest("insertMs")}
+      />
+      <SpeedRow
+        label="Launch to first file access"
+        note="10 MiB · May still be loading"
+        names={["Lapce", "CodeEdit", "Zed", "VS Code"]}
+        values={[
+          launches.medians.Lapce,
+          launches.medians.CodeEdit,
+          launches.medians.Zed,
+          launches.medians.VS,
+        ]}
+      />
     </TimingSection>
+  );
+}
+function SpeedRow({
+  label,
+  note,
+  names,
+  values,
+}: {
+  label: string;
+  note: string;
+  names: string[];
+  values: number[];
+}) {
+  const colors: Record<string, string> = {
+    "VS Code": "bg-sky-300",
+    "VS Code (OSS)": "bg-violet-300",
+    Zed: "bg-amber-200",
+    CodeEdit: "bg-emerald-300",
+    Lapce: "bg-rose-300",
+  };
+  return (
+    <div className="grid items-center gap-3 border-t border-[var(--b-border-subtle)] py-4 md:grid-cols-[15rem_1fr]">
+      <div>
+        {label}
+        <span className="block text-sm text-[var(--b-text-secondary)]">
+          {note}
+        </span>
+      </div>
+      <div className="space-y-2">
+        {names.map((name, i) => (
+          <div
+            key={name}
+            className="grid grid-cols-[7rem_1fr_5.5rem] items-center gap-2 text-sm tabular-nums"
+          >
+            <span>{name}</span>
+            <div className="h-3 rounded-sm bg-white/5">
+              <div
+                className={"h-full rounded-sm " + colors[name]}
+                style={{
+                  width: (100 * values[i]!) / Math.max(...values) + "%",
+                }}
+              />
+            </div>
+            <span className="text-end">{Number(values[i]!.toFixed(2))} ms</span>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
