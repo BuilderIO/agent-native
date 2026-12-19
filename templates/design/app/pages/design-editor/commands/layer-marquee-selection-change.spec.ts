@@ -25,8 +25,9 @@ function elementInfo(sourceId: string, tagName: string): ElementInfo {
 function runMarqueeSelection(
   selection: CanvasLayerMarqueeSelection[],
   metaKey: boolean,
+  html = '<main data-agent-native-node-id="card"><section data-agent-native-node-id="kid-a">Kid A</section><section data-agent-native-node-id="kid-b">Kid B</section></main>',
 ) {
-  const marquee = marqueeHarness();
+  const marquee = marqueeHarness([], html);
   runLayerMarqueeSelectionChange(marquee.args, selection, {
     source: "marquee",
     final: true,
@@ -36,23 +37,25 @@ function runMarqueeSelection(
     additive: false,
   });
 
+  const calls = vi.mocked(marquee.args.setSelectedElement).mock.calls;
   return {
     projection: marquee.projection,
     selectedLayerIds: marquee.selectedLayerIds(),
+    selectedElement: calls[calls.length - 1]?.[0],
   };
 }
 
-function marqueeHarness(initialIds: string[] = []) {
-  const projection = buildCodeLayerProjection(
-    '<main data-agent-native-node-id="card"><section data-agent-native-node-id="kid-a">Kid A</section><section data-agent-native-node-id="kid-b">Kid B</section></main><aside data-agent-native-node-id="aside">Aside</aside>',
-    {
-      source: {
-        kind: "design-file",
-        fileId: "screen-a",
-        filename: "screen-a.html",
-      },
+function marqueeHarness(
+  initialIds: string[] = [],
+  html = '<main data-agent-native-node-id="card"><section data-agent-native-node-id="kid-a">Kid A</section><section data-agent-native-node-id="kid-b">Kid B</section></main><aside data-agent-native-node-id="aside">Aside</aside>',
+) {
+  const projection = buildCodeLayerProjection(html, {
+    source: {
+      kind: "design-file",
+      fileId: "screen-a",
+      filename: "screen-a.html",
     },
-  );
+  });
   const idFor = (sourceId: string) => {
     const node = projection.nodes.find(
       (node) => node.dataAttributes["data-agent-native-node-id"] === sourceId,
@@ -89,6 +92,70 @@ function marqueeHarness(initialIds: string[] = []) {
 }
 
 describe("runLayerMarqueeSelectionChange", () => {
+  it("resolves geometry-only hits with source styles and requests live measurement", () => {
+    const info = {
+      tagName: "section",
+      sourceId: "kid-a",
+      boundingRect: { x: 12, y: 18, width: 90, height: 30 },
+    } as ElementInfo;
+    const result = runMarqueeSelection(
+      [{ screenId: "screen-a", info }],
+      false,
+      '<main><section data-agent-native-node-id="kid-a" style="width: 50%; color: red">Kid A</section></main>',
+    );
+
+    expect(result.selectedElement).toMatchObject({
+      sourceId: "kid-a",
+      boundingRect: { x: 12, y: 18, width: 90, height: 30 },
+      computedStyles: { width: "50%", color: "red" },
+      needsLiveMeasurement: true,
+    });
+  });
+
+  it("uses source styles for an explicitly lightweight marquee hit", () => {
+    const info = {
+      ...elementInfo("kid-a", "section"),
+      needsLiveMeasurement: true,
+    };
+    const result = runMarqueeSelection(
+      [{ screenId: "screen-a", info }],
+      false,
+      '<main><section data-agent-native-node-id="kid-a" style="width: 50%">Kid A</section></main>',
+    );
+    expect(result.selectedElement).toMatchObject({
+      computedStyles: { width: "50%" },
+      needsLiveMeasurement: true,
+    });
+  });
+
+  it("uses source styles instead of accepting malformed live styles on a hit", () => {
+    const info = {
+      ...elementInfo("kid-a", "section"),
+      computedStyles: { width: 42 },
+    } as unknown as ElementInfo;
+    const result = runMarqueeSelection(
+      [{ screenId: "screen-a", info }],
+      false,
+      '<main><section data-agent-native-node-id="kid-a" style="width: 50%">Kid A</section></main>',
+    );
+    expect(result.selectedElement).toMatchObject({
+      computedStyles: { width: "50%" },
+      needsLiveMeasurement: true,
+    });
+  });
+
+  it("preserves live computed styles for a full marquee hit", () => {
+    const info = elementInfo("kid-a", "section");
+    info.computedStyles = { width: "90px", color: "blue" };
+    const result = runMarqueeSelection(
+      [{ screenId: "screen-a", info }],
+      false,
+      '<main><section data-agent-native-node-id="kid-a" style="width: 50%; color: red">Kid A</section></main>',
+    );
+    expect(result.selectedElement).toMatchObject({
+      computedStyles: { width: "90px", color: "blue" },
+    });
+  });
   it("keeps only the starting selection and current hits as a Shift marquee shrinks", () => {
     const { args, idFor, selectedLayerIds } = marqueeHarness(["aside"]);
     const startingElement = elementInfo("aside", "aside");
