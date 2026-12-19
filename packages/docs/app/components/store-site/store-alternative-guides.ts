@@ -60,7 +60,7 @@ const guides: Partial<Record<string, Reading>> = {
     ],
   },
   "google-photos": {
-    lead: "If your family relies on shared albums, test how they’ll open new photos before moving the library. For a personal archive, start with where you want to keep the originals.",
+    lead: "Immich lets you keep your photos on hardware you control. Agent-Native offers a local library for Linux x64. If your family relies on automatic phone backups and shared albums, keep Google Photos until you’ve set up and tested both.",
     options: {
       immich: {
         fit: "Browse a private timeline on Linux x64.",
