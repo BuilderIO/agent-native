@@ -543,6 +543,31 @@ fi
   assert.deepEqual(call(["rollback"], 0, repo).mods, []);
 });
 
+test("rollback leaves a review branch alone during rebase and bisect", (t) => {
+  const { repo, home, mod, call, env } = setup(t);
+  const first = call(["add", mod("first")], 0, repo);
+  const review = join(home, "review");
+  git(repo, "worktree", "add", "-q", review, first.branch);
+  const refused = () => {
+    assert.equal(git(review, "branch", "--show-current"), "");
+    call(["rollback"], 3, repo);
+    assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+  };
+  git(review, "bisect", "start", "HEAD", "HEAD~2");
+  refused();
+  git(review, "bisect", "reset");
+  const paused = spawnSync("git", ["rebase", "-i", "HEAD~1"], {
+    cwd: review,
+    env: { ...env, GIT_SEQUENCE_EDITOR: "sed -i.bak 1s/^pick/edit/" },
+  });
+  assert.equal(paused.status, 0, String(paused.stderr));
+  refused();
+  git(review, "rebase", "--continue");
+  assert.equal(git(review, "branch", "--show-current"), first.branch);
+  git(review, "switch", "-q", "--detach");
+  assert.deepEqual(call(["rollback"], 0, repo).mods, []);
+});
+
 test("authoring captures the selected diff and excludes private state", (t) => {
   const { call } = setup(t);
   const { root } = call(["install", "example/fixture"]);
