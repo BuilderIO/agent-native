@@ -56,20 +56,49 @@
 
 ## Reddit
 
-5 positive · 2 mixed · 4 negative
+13 positive · 10 mixed · 17 negative
 
-11 reports from 3 discussions.
+40 reports from 11 discussions.
 
-The [largest discussion](https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/) supplied 5 reports. Without it, the other discussions contain 2 positive, 0 mixed and 4 negative reports.
+The [largest discussion](https://www.reddit.com/r/vscode/comments/1thib4i/i_still_dont_understand_the_hype_around_zed_over/omnjmaa/) supplied 8 reports. Without it, the other discussions contain 13 positive, 8 mixed and 11 negative reports.
 
-- [Discussion · positive](https://www.reddit.com/r/TechImpact/comments/1yhe5mi/do_you_still_use_vs_code_or_have_you_moved_on_to/) · Liked the combination of a simple interface and optional advanced capabilities.
-- [Discussion · negative](https://www.reddit.com/r/TechImpact/comments/1yhe5mi/do_you_still_use_vs_code_or_have_you_moved_on_to/) · Preferred Visual Studio after trying the debugger several times.
-- [Discussion · negative](https://www.reddit.com/r/TechImpact/comments/1yhe5mi/do_you_still_use_vs_code_or_have_you_moved_on_to/) · Moved to Kate because the editor felt slow.
-- [Discussion · negative](https://www.reddit.com/r/TechImpact/comments/1yhe5mi/do_you_still_use_vs_code_or_have_you_moved_on_to/) · Reported higher memory use than Zed.
-- [Discussion · positive](https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/) · Valued reopening unsaved notes after closing the editor.
-- [Discussion · mixed](https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/) · Liked the editor but removed features to reduce memory usage.
-- [Discussion · positive](https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/) · Had no trouble with speed or resource use.
-- [Discussion · positive](https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/) · Preferred keeping the extension catalog over a faster alternative.
-- [Discussion · mixed](https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/) · Liked the capabilities but found the application heavy.
-- [Discussion · negative](https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/) · Left over resource use and startup delays for quick tasks.
-- [Discussion · positive](https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/) · Found scrolling smoother than Zed on a Mac.
+- [2025-11-26 · negative](https://www.reddit.com/r/ZedEditor/comments/1p7aw3c/goodbye_vs_code_hello_zed/nqxdaq7/) · Found VS Code run buttons inconsistent and duplicative across language and runner extensions, and was waiting for Zed maturity before switching. (cross-editor comparison; VS Code extensions)
+- [2026-10-28 · positive](https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19rrw9fuhpazm/) · Found VS Code good enough on speed and stability after Electron improvements, with reliable session recovery.
+- [2026-10-28 · mixed](https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19rrmgxfotzhh/) · Used both editors; found VS Code memory-heavy and reduced a self-stripped fork from 1200MB to 400MB. (self-stripped fork, not stock VS Code)
+- [2026-10-28 · mixed](https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19rrg86hsy1np/) · Valued VS Code extensibility as near-IDE for some languages while acknowledging memory use and slower web foundation.
+- [2026-10-28 · positive](https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19rry4a9p70th/) · Preferred VS Code as a frontend with faster linting in Bun and Vite projects and snappy Go experience.
+- [2026-10-28 · positive](https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19rscv8gvmmzl/) · Chose VS Code always, judging another editor nowhere near it on tooling, extensions and customisation.
+- [2026-05-19 · negative](https://www.reddit.com/r/vscode/comments/1thib4i/i_still_dont_understand_the_hype_around_zed_over/omnjmaa/) · Found the VS Code Vim plugin slow and laggy under load, with search failing on large files.
+- [2026-05-19 · negative](https://www.reddit.com/r/vscode/comments/1thib4i/i_still_dont_understand_the_hype_around_zed_over/omnjfcj/) · Returned to VS Code from a smoother alternative yet reported 20-second saves with many extensions.
+- [2026-05-19 · mixed](https://www.reddit.com/r/vscode/comments/1thib4i/i_still_dont_understand_the_hype_around_zed_over/omo5uoe/) · Mostly .NET-focused, found VS Code impressive for its web basis but quickly reached limits on huge CSVs and .NET projects.
+- [2026-05-19 · mixed](https://www.reddit.com/r/vscode/comments/1thib4i/i_still_dont_understand_the_hype_around_zed_over/omq2158/) · Reported high RAM use as the only issue, judging VS Code fast enough to stay.
+- [2026-05-20 · negative](https://www.reddit.com/r/vscode/comments/1thib4i/i_still_dont_understand_the_hype_around_zed_over/omv27o9/) · Long-time VS Code user for Go and Python reported recent slowness even with basic extensions.
+- [2026-05-19 · negative](https://www.reddit.com/r/vscode/comments/1thib4i/i_still_dont_understand_the_hype_around_zed_over/omna50a/) · Criticized rushed AI feature additions driven by Copilot monetization, contrasting slower language-server pain shared by editors.
+- [2026-06-13 · negative](https://www.reddit.com/r/vscode/comments/1thib4i/i_still_dont_understand_the_hype_around_zed_over/ori77ql/) · Reported VS Code unusable on a company project despite high-end hardware, needing hourly reloads and reaching 18GB RAM.
+- [2026-05-19 · negative](https://www.reddit.com/r/vscode/comments/1thib4i/i_still_dont_understand_the_hype_around_zed_over/omodl7p/) · Found Vim motions painful in VS Code compared with a native modal alternative.
+- [2026-02-05 · mixed](https://www.reddit.com/r/vscode/comments/1qwiwep/vscode_is_unbearably_slow/) · Mobile developer who found VS Code a great editor overall but waited seconds for IntelliSense and problem diagnostics at analysis startup, suspecting Flutter and Dart extensions.
+- [2026-02-05 · mixed](https://www.reddit.com/r/vscode/comments/1qwiwep/vscode_is_unbearably_slow/o3pip00/) · Reported paste-hook friction and Copilot-related typing lag that eased but did not disappear after snoozing suggestions.
+- [2026-02-06 · positive](https://www.reddit.com/r/vscode/comments/1qwiwep/vscode_is_unbearably_slow/o3umney/) · Compared VS Code with Cursor, Antigravity and Trae on the same project and found stock VS Code fastest, never noticing slowness.
+- [2026-02-05 · positive](https://www.reddit.com/r/vscode/comments/1qwiwep/vscode_is_unbearably_slow/o3q41rz/) · Enjoyed VS Code because IntelliSense immediately showed a function declared in an unsaved header file.
+- [2026-02-06 · positive](https://www.reddit.com/r/vscode/comments/1qwiwep/vscode_is_unbearably_slow/o3vrh43/) · Reported performance restored after disabling all AI extensions.
+- [2026-12-04 · positive](https://www.reddit.com/r/kde/comments/1yckdhk/trying_to_switch_from_vs_code_to_kate_for_phd/) · Kept on VS Code for HPC work because Remote-SSH gave instantaneous file browsing, editing and live log tailing compared with sshfs mounts. (university HPC cluster remote host)
+- [2026-06-17 · mixed](https://www.reddit.com/r/commandline/comments/1u8fy60/after_a_decade_of_the_terminal_i_tried_an_ide_for/) · Used VS Code as a daily driver for a year after a decade of Vim; valued panel Git, debugger and clickable references, then returned to Vim when reading became the main job.
+- [2026-06-18 · negative](https://www.reddit.com/r/commandline/comments/1u8fy60/after_a_decade_of_the_terminal_i_tried_an_ide_for/osakttm/) · Reported feeling lost under company-mandated VS Code use and hitting freezes where keypresses stopped updating the file.
+- [2026-06-18 · mixed](https://www.reddit.com/r/commandline/comments/1u8fy60/after_a_decade_of_the_terminal_i_tried_an_ide_for/osb59eo/) · As a TypeScript developer who had moved through Sublime to VS Code, reported struggling with agent-era context switching despite Zen mode and switched away.
+- [2026-06-18 · negative](https://www.reddit.com/r/commandline/comments/1u8fy60/after_a_decade_of_the_terminal_i_tried_an_ide_for/osc3fth/) · Reported inconsistent keyboard shortcuts across VS Code editor tabs versus other text widgets such as commit, search and AI chat inputs.
+- [2026-11-27 · negative](https://www.reddit.com/r/commandline/comments/1u8fy60/after_a_decade_of_the_terminal_i_tried_an_ide_for/19ta289jbgg1s/) · Lifetime terminal user judged VS Code added nothing over a small Vim and tmux setup, citing screen widget clutter.
+- [2026-07-28 · mixed](https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/) · Long-time VS Code user who used Cursor for its tab completion and inline chat, returned to VS Code, yet judged it heavy and bloated for common actions at roughly 1GB memory use.
+- [2026-07-28 · negative](https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/p0cv0om/) · Left VS Code over resource use and startup time for quick markdown and script tasks, despite another editor freezing on large files.
+- [2026-07-28 · positive](https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/p0bm9dz/) · Tried an alternative for a week and crawled back to VS Code, preferring its vertical Activity Bar and multi-root workspace support for monorepos.
+- [2025-06-05 · negative](https://www.reddit.com/r/vscode/comments/1l41uk2/why_is_vscode_using_that_much_ram/) · Reported VS Code showing an extreme memory figure after waking a sleeping Mac, draining the battery. (Insiders build as reported)
+- [2025-06-05 · negative](https://www.reddit.com/r/vscode/comments/1l41uk2/why_is_vscode_using_that_much_ram/mw5fal7/) · Reported the same memory issue in Go development, attributing it to the language server.
+- [2025-06-06 · negative](https://www.reddit.com/r/vscode/comments/1l41uk2/why_is_vscode_using_that_much_ram/mw9qvq1/) · Hit the same memory problem on a 32GB machine where VS Code process explorer did not explain system-reported allocation.
+- [2025-06-06 · negative](https://www.reddit.com/r/vscode/comments/1l41uk2/why_is_vscode_using_that_much_ram/mwb6dao/) · After experiencing the same issue, started using Neovim and GoLand instead.
+- [2025-06-07 · negative](https://www.reddit.com/r/vscode/comments/1l41uk2/why_is_vscode_using_that_much_ram/mwgtl4p/) · Attributed sluggish behavior starting this year to AI features and hidden background processes.
+- [2026-03-28 · positive](https://www.reddit.com/r/learnprogramming/comments/1s5tibn/is_there_any_reason_to_still_use_vs_code_now_that/ocx17yt/) · Valued VS Code as an always-good general tool even when rarely the best specialist choice.
+- [2026-03-28 · positive](https://www.reddit.com/r/learnprogramming/comments/1s5tibn/is_there_any_reason_to_still_use_vs_code_now_that/ocx3v5b/) · Used VS Code for container development, Remote-SSH, multi-file SSH work and most frontend and backend work except C#.
+- [2026-11-16 · positive](https://www.reddit.com/r/CursorAI/comments/1xx0qpy/quitting_cursor_but_where_do_you_migrate_to/19sq3iskovb7o/) · Reported Claude Max with VS Code working much better than a previously used fork editor.
+- [2026-08-04 · mixed](https://www.reddit.com/r/GithubCopilot/comments/1vf3ceu/vs_code_vs_copilot_app_vs_cli/p1m02cm/) · Preferred the VS Code Copilot harness for curated, reviewed changes and debugging coworking, while finding it slightly worse for long tasks than the CLI.
+- [2026-08-05 · negative](https://www.reddit.com/r/GithubCopilot/comments/1vf3ceu/vs_code_vs_copilot_app_vs_cli/p1w13i4/) · Found the VS Code Copilot version much slower than CLI and app alternatives.
+- [2026-08-04 · positive](https://www.reddit.com/r/GithubCopilot/comments/1vf3ceu/vs_code_vs_copilot_app_vs_cli/p1lusde/) · Valued selecting a code section in VS Code and directing the AI to refactor exactly those lines.
+- [2026-08-06 · positive](https://www.reddit.com/r/GithubCopilot/comments/1vf3ceu/vs_code_vs_copilot_app_vs_cli/p21t81x/) · Reported using VS Code for all coding tasks and a separate app only for non-coding work.

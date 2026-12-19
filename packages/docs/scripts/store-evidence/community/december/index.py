@@ -26,8 +26,8 @@ for app,name in names.items():
     lines = ["# "+name+" · December 2026", "", "[How we selected these reports](README.md)", ""]
     for key,label,rows in [("hn","Hacker News",hn),("reddit","Reddit",rd)]:
         lines += ["## "+label,""]
-        if not rows or app=="codeedit":
-            lines += ["Too few firsthand reports for a breakdown.",""]
+        if not rows:
+            lines += ["Too few firsthand reports for a breakdown."]
         else:
             counts=Counter(r["sentiment"] for r in rows)
             assert set(counts)<={"positive","mixed","negative"}
@@ -53,7 +53,8 @@ for app,name in names.items():
             date=row.get("date","")[:10]
             source=(date or "Discussion")+" · "+row["sentiment"]
             assert row["url"].startswith(("https://news.ycombinator.com/","https://www.reddit.com/","https://reddit.com/"))
-            lines += [f"- [{source}]({row['url']}) · {row['summary']}"]
+            context = " (" + row["context"] + ")" if row.get("context") else ""
+            lines += [f"- [{source}]({row['url']}) · {row['summary']}{context}"]
         lines += [""]
     (root/(app+".md")).write_text("\n".join(lines))
 (root/"counts.json").write_text(json.dumps(result,indent=2)+"\n")

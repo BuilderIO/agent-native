@@ -1,28 +1,43 @@
 {
   "code-server": {
-    "reports": 10,
-    "threads": 4,
+    "reports": 38,
+    "threads": 11,
     "topics": {
       "positive": {
-        "Remote work": 6
+        "Remote work": 12,
+        "Clipboard": 1,
+        "Hosting and access": 1,
+        "Performance": 1,
+        "Session continuity": 1,
+        "Everyday editing": 1
       },
       "mixed": {
-        "Extensions": 1,
-        "Session continuity": 1
+        "Extensions": 4,
+        "Hosting and access": 3,
+        "Git": 1,
+        "Remote work": 1,
+        "Language tooling": 1,
+        "Switching": 1,
+        "Session continuity": 1,
+        "Debugging": 1,
+        "Reliability": 1,
+        "Performance": 1
       },
       "negative": {
-        "Extensions": 2
+        "Extensions": 2,
+        "Usability": 1,
+        "Remote development": 1,
+        "Remote work": 1,
+        "Hosting and access": 1
       }
     }
   },
   "codeedit": {
-    "reports": 1,
-    "threads": 1,
+    "reports": 0,
+    "threads": 0,
     "topics": {
       "positive": {},
-      "mixed": {
-        "Find and replace": 1
-      },
+      "mixed": {},
       "negative": {}
     }
   },
@@ -43,21 +58,27 @@
     }
   },
   "figcraft": {
-    "reports": 13,
-    "threads": 7,
+    "reports": 25,
+    "threads": 12,
     "topics": {
       "positive": {
-        "Agent-assisted design": 5,
-        "File import": 1,
-        "File export": 1,
-        "Performance": 1
+        "Agent-assisted design": 8,
+        "Fonts": 2,
+        "File import": 2,
+        "Performance": 1,
+        "Everyday design work": 1,
+        "File export": 1
       },
       "mixed": {
         "File import": 3,
+        "File export": 1,
         "Agent-assisted design": 1
       },
       "negative": {
-        "Auto layout": 1
+        "Sharing and collaboration": 2,
+        "Auto layout": 1,
+        "Fonts": 1,
+        "Prototyping": 1
       }
     }
   },
@@ -98,17 +119,22 @@
     }
   },
   "lapce": {
-    "reports": 5,
-    "threads": 2,
+    "reports": 14,
+    "threads": 4,
     "topics": {
-      "positive": {},
+      "positive": {
+        "Performance": 1
+      },
       "mixed": {
-        "Reliability": 2,
-        "Extensions": 1
+        "Reliability": 5,
+        "Language tooling": 2,
+        "Terminal": 1,
+        "Performance": 1
       },
       "negative": {
+        "Reliability": 2,
         "Usability": 1,
-        "Reliability": 1
+        "Extensions": 1
       }
     }
   },
@@ -214,42 +240,73 @@
     }
   },
   "vscode": {
-    "reports": 11,
-    "threads": 3,
+    "reports": 40,
+    "threads": 11,
     "topics": {
       "positive": {
-        "Performance": 2,
-        "Usability": 1,
+        "Performance": 3,
+        "Remote development": 2,
+        "Everyday editing": 2,
+        "Agent tools": 2,
         "Session continuity": 1,
-        "Extensions": 1
+        "Extensions": 1,
+        "Language tooling": 1,
+        "Usability": 1
       },
       "mixed": {
-        "Performance": 2
+        "Performance": 5,
+        "Agent tools": 2,
+        "Extensions": 1,
+        "Everyday editing": 1,
+        "Usability": 1
       },
       "negative": {
-        "Performance": 3,
-        "Debugging": 1
+        "Performance": 8,
+        "Agent tools": 3,
+        "Vim and navigation": 2,
+        "Usability": 2,
+        "Debugging": 1,
+        "Reliability": 1
       }
     }
   },
   "zed": {
-    "reports": 12,
-    "threads": 3,
+    "reports": 49,
+    "threads": 4,
     "topics": {
       "positive": {
+        "Switching": 4,
         "Performance": 3,
-        "Usability": 2,
-        "Project management": 1
+        "Diff and merge": 1,
+        "Language tooling": 1,
+        "Agent tools": 1,
+        "Everyday editing": 1,
+        "Usability": 1
       },
       "mixed": {
-        "Extensions": 1,
-        "Performance": 1,
-        "Agent tools": 1
+        "Extensions": 5,
+        "Performance": 5,
+        "Diff and merge": 2,
+        "Agent tools": 1,
+        "Remote development": 1,
+        "Language tooling": 1,
+        "Vim and navigation": 1,
+        "Usability": 1
       },
       "negative": {
-        "Accessibility": 1,
-        "Performance": 1,
-        "Usability": 1
+        "Extensions": 3,
+        "Switching": 2,
+        "Git": 2,
+        "Language tooling": 2,
+        "Debugging": 2,
+        "Usability": 2,
+        "Diff and merge": 1,
+        "Terminal": 1,
+        "Reliability": 1,
+        "Notebooks": 1,
+        "Remote development": 1,
+        "Everyday editing": 1,
+        "Agent tools": 1
       }
     }
   }

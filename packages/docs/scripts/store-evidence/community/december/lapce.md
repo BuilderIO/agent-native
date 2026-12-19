@@ -30,14 +30,23 @@
 
 ## Reddit
 
-0 positive · 3 mixed · 2 negative
+1 positive · 9 mixed · 4 negative
 
-5 reports from 2 discussions.
+14 reports from 4 discussions.
 
-The [largest discussion](https://www.reddit.com/r/rust/comments/1uin0gp/what_do_you_think_about_the_lapce_editor_how_does/) supplied 3 reports. Without it, the other discussions contain 0 positive, 2 mixed and 0 negative reports.
+The [largest discussion](https://www.reddit.com/r/programming/comments/10xttc2/lapce_a_modern_open_source_code_editor_in_rust/j7uq87x/) supplied 5 reports. Without it, the other discussions contain 1 positive, 6 mixed and 2 negative reports.
 
-- [Discussion · negative](https://www.reddit.com/r/rust/comments/1uin0gp/what_do_you_think_about_the_lapce_editor_how_does/) · Found the editor uncomfortable to use and missing familiar features.
-- [Discussion · mixed](https://www.reddit.com/r/rust/comments/1uin0gp/what_do_you_think_about_the_lapce_editor_how_does/) · Liked the editor but found the Windows version unstable.
-- [Discussion · negative](https://www.reddit.com/r/rust/comments/1uin0gp/what_do_you_think_about_the_lapce_editor_how_does/) · Bugs prevented adoption as a daily editor.
-- [Discussion · mixed](https://www.reddit.com/r/rust/comments/1bbyr9w/rust_bytes_meet_lapce_a_powerful_code_editor/) · Liked performance but wanted more language tooling.
-- [Discussion · mixed](https://www.reddit.com/r/rust/comments/1bbyr9w/rust_bytes_meet_lapce_a_powerful_code_editor/) · Liked the editor but encountered recurring crashes and interface issues.
+- [2026-06-29 · negative](https://www.reddit.com/r/rust/comments/1uin0gp/what_do_you_think_about_the_lapce_editor_how_does/ougwe0o/) · Tried Lapce a couple of months earlier and found it feature-lacking, uncomfortable and unpolished compared with established editors.
+- [2026-06-29 · mixed](https://www.reddit.com/r/rust/comments/1uin0gp/what_do_you_think_about_the_lapce_editor_how_does/ougzurl/) · Liked Lapce overall but found the Windows version quite unstable a few months earlier and used other editors meanwhile. (Windows)
+- [2026-06-29 · negative](https://www.reddit.com/r/rust/comments/1uin0gp/what_do_you_think_about_the_lapce_editor_how_does/ouhqr6j/) · Wanted Lapce as a daily driver but found too many bugs on the last try.
+- [2026-06-29 · mixed](https://www.reddit.com/r/rust/comments/1uin0gp/what_do_you_think_about_the_lapce_editor_how_does/ouhbuqa/) · Tried Lapce a few years earlier with a good Rust experience and had not used it since.
+- [2025-11-10 · mixed](https://www.reddit.com/r/lapce/comments/1ot8fut/is_lapce_already_dead/) · Liked Lapce a lot for Rust but reported rust-analyzer and plugins breaking over time, making it mostly unusable. (Rust / rust-analyzer toolchain)
+- [2025-11-13 · positive](https://www.reddit.com/r/lapce/comments/1ot8fut/is_lapce_already_dead/nopwknm/) · Valued Lapce as a snappy, lightweight graphical editor without imposed AI features.
+- [2025-11-14 · mixed](https://www.reddit.com/r/lapce/comments/1ot8fut/is_lapce_already_dead/noromro/) · Got Lapce configured to their liking with no same-mindset alternative, but flagged the built-in terminal and instability concerns.
+- [2024-03-11 · mixed](https://www.reddit.com/r/rust/comments/1bbyr9w/rust_bytes_meet_lapce_a_powerful_code_editor/kue7vd6/) · Found Lapce promising but crashed within minutes of developing and judged the UI unintuitive. (early 2024 build)
+- [2024-03-11 · mixed](https://www.reddit.com/r/rust/comments/1bbyr9w/rust_bytes_meet_lapce_a_powerful_code_editor/kue4ump/) · Loved Lapce in concept but reported nonstop crashes and broken newer GUIs. (early 2024 build)
+- [2023-02-09 · mixed](https://www.reddit.com/r/programming/comments/10xttc2/lapce_a_modern_open_source_code_editor_in_rust/j7uq87x/) · Tried Lapce earlier and found it fast while missing most features considered essential for an IDE-lite workflow. (early 2023 build)
+- [2023-02-09 · negative](https://www.reddit.com/r/programming/comments/10xttc2/lapce_a_modern_open_source_code_editor_in_rust/j7uv012/) · Reported a missing Elixir plugin, broken Vim shift-bracket motions and no open-recent-folder feature. (early 2023 build)
+- [2023-02-09 · mixed](https://www.reddit.com/r/programming/comments/10xttc2/lapce_a_modern_open_source_code_editor_in_rust/j7uwh0e/) · Tried Lapce days earlier and found it lightweight but features unreliable, hoping for stability. (early 2023 build)
+- [2024-04-20 · negative](https://www.reddit.com/r/programming/comments/10xttc2/lapce_a_modern_open_source_code_editor_in_rust/l0gyxar/) · Reported Lapce very buggy and not working on macOS at that time. (macOS, 2024)
+- [2024-12-27 · mixed](https://www.reddit.com/r/programming/comments/10xttc2/lapce_a_modern_open_source_code_editor_in_rust/m408wjz/) · Liked Lapce lightweight feel but found external changes to an open file did not refresh inside Lapce.

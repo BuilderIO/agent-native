@@ -8,7 +8,8 @@ We aimed for one report per account per product. Earlier samples retain only thr
 
 ## How the sample can skew
 
-- We revisited 19 PhotoCraft discussions in one session and counted each visible account once. This replaces the earlier sample. One thread did not load and another loaded only partly. Of 77 reports across 18 discussions, 66 came from r/ArtCraftAI. FigCraft had only thirteen usable accounts in the discussions we reviewed. That is too little to infer what most users think.
+- We revisited 19 PhotoCraft discussions in one session and counted each visible account once. This replaces the earlier sample. One thread did not load and another loaded only partly. Of 77 reports across 18 discussions, 66 came from r/ArtCraftAI.
+- A fresh reading of 12 FigCraft threads yielded 25 accounts. It replaces the earlier sample and follow-up examples. One person appeared in both rounds. Some replies and a removed opening post were unavailable, and Reddit stopped loading before we could finish a broader search.
 - Thirteen Photoshop reports came from a discussion of tasks where photographers choose Photoshop over Lightroom. A separate thread about performance attracted users who both agreed and disagreed with its author.
 - Fifteen Figma reports came from a thread asking what people find annoying. Read those examples as specific frustrations, not a measure of their prevalence.
 
@@ -18,7 +19,9 @@ Searches paired each product name with terms such as “tried”, “used”, �
 
 ## Editor and diagram examples
 
-The additional examples come from discussions about switching editors, running a browser editor on a remote server, team whiteboards and documenting diagrams. The samples are small and include both new and older releases. Mermaid refers to the diagram language across several hosts, including GitHub and other Markdown tools. Excalidraw includes use through its Obsidian integration. These examples do not establish how any specific packaged build behaves. For CodeEdit, the only clear firsthand outcome came from a developer who modified the editor. That is a development anecdote, not a review of the current release. Avoid scoring CodeEdit on this basis.
+The additional examples come from discussions about switching editors, running a browser editor on a remote server, team whiteboards and documenting diagrams. The samples are small and include both new and older releases. Mermaid refers to the diagram language across several hosts, including GitHub and other Markdown tools. Excalidraw includes use through its Obsidian integration. These examples do not establish how any specific packaged build behaves. For the editors we replaced the earlier sample because we could not check account overlap between rounds. Only publicly visible replies counted. One earlier VS Code thread was inaccessible. The same comment may describe more than one editor. All four Zed discussions were in r/ZedEditor. Some code-server reports date back to 2019 and some Lapce reports to 2023.
+
+We removed an earlier CodeEdit anecdote. The developer described modifying a different editor, Neon Vision Editor. Their [inspection of CodeEdit’s source](https://www.reddit.com/r/SwiftUI/comments/1qwe9uv/neon_vision_editor_a_lightweight_and_modern_text/o5188xu/) does not establish how the released app worked for an end user.
 
 ## How much does one thread matter?
 
