@@ -660,10 +660,15 @@ test("the public catalog distinguishes aliases, source mods and Desktop listings
   const data = catalogData(
     JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
   );
-  assert.equal(data.mods.length, 212);
-  const source = data.mods.filter((m) => m.source);
-  assert.equal(source.length, 108);
-  assert.equal(source.filter((m) => m.id !== m.source.id).length, 7);
+  const bases = new Map(data.apps.map((app) => [app.id, app.base]));
+  for (const mod of data.mods) {
+    assert.equal(mod.status, mod.source ? "source" : "desktop", mod.id);
+    assert.equal(listing(data, mod.id), mod);
+    if (mod.source) {
+      assert.equal(mod.source.base, bases.get(mod.app), mod.id);
+      assert.equal(listing(data, mod.source.id), mod);
+    }
+  }
   assert.equal(
     listing(data, "excalidraw-code"),
     listing(data, "excalidraw-code-window"),
