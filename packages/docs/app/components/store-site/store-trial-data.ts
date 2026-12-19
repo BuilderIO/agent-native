@@ -51,7 +51,7 @@ const trials = [
       "Compare the PDFs. In the client copy, the green cover comes first and Studies is gone. The printed frame numbers read 02, 01, 03, 04, 06. Open the FigCraft file to see all six frames in their original positions.",
     alt: "FigCraft’s PDF page order dialog with Cover above Brand story and Exploration unchecked",
     caption:
-      "We used a test build of the PDF page order mod for FigCraft. It lists visible top-level frames on one page. You can compare both exports without installing the mod.",
+      "We used a test build of the PDF page order mod for FigCraft. It lists visible top-level frames on one page. You can compare both exports without installing the mod.", // i18n-ignore: English editorial exercise
     samples: [
       ["Six-page PDF", "fieldwork-original.pdf"],
       ["Client PDF", "fieldwork-ordered.pdf"],
@@ -70,7 +70,7 @@ const trials = [
     check:
       "The two shots alternate in place. Watch the detail and read the Select or Candidate label when it looks sharpest. Press Esc to return to the pair and check the full composition before choosing.",
     caption:
-      "The example uses a simulated flower. Try your own burst to judge focus.",
+      "The example uses a simulated flower. Try your own burst to judge focus.", // i18n-ignore: English editorial exercise
     samples: [],
   },
   {
