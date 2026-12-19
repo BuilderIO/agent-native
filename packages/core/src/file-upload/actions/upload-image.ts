@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { z } from "zod";
 
-import { defineAction } from "../../action.js";
+import { defineAction, fail, isActionContractError } from "../../action.js";
 import {
   compareAndSetAppState,
   readAppState,
@@ -57,6 +57,7 @@ interface UploadReceipt extends Record<string, unknown> {
   expiresAt: number;
   reservationId?: string;
   leaseExpiresAt?: number;
+  deleteRequested?: boolean;
   ownerEmail?: string;
   orgId?: string;
 }
@@ -73,6 +74,8 @@ function parseUploadReceipt(value: Record<string, unknown>): UploadReceipt {
     (value.url !== undefined && typeof value.url !== "string") ||
     (value.provider !== undefined && typeof value.provider !== "string") ||
     (value.id !== undefined && typeof value.id !== "string") ||
+    (value.deleteRequested !== undefined &&
+      typeof value.deleteRequested !== "boolean") ||
     (value.expiresAt !== undefined &&
       (typeof value.expiresAt !== "number" ||
         !Number.isFinite(value.expiresAt)))
@@ -108,6 +111,7 @@ function parseUploadReceipt(value: Record<string, unknown>): UploadReceipt {
     ...(typeof value.leaseExpiresAt === "number"
       ? { leaseExpiresAt: value.leaseExpiresAt }
       : {}),
+    ...(value.deleteRequested === true ? { deleteRequested: true } : {}),
     ...(typeof value.ownerEmail === "string"
       ? { ownerEmail: value.ownerEmail }
       : {}),
@@ -175,11 +179,37 @@ async function reserveUploadReceipt(
         : receipt.expiresAt;
     if (leaseExpiresAt > now) {
       if (now >= deadline) {
-        throw new Error(
+        fail(
           "Image upload is still being reconciled. Please retry the import.",
+          {
+            statusCode: 409,
+          },
         );
       }
       await waitForUploadReceipt();
+      continue;
+    }
+
+    if (receipt.status === "deleting") {
+      let settled: Awaited<ReturnType<typeof settleUploadReceipt>>;
+      try {
+        settled = await settleUploadReceipt(idempotencyKey, "delete");
+      } catch (error) {
+        if (isActionContractError(error)) throw error;
+        const message = error instanceof Error ? error.message : String(error);
+        fail(
+          `Image upload cleanup is still pending (${message}). Please retry.`,
+          {
+            statusCode: 409,
+          },
+        );
+      }
+      if ("deleted" in settled && settled.deleted === false) {
+        fail(
+          "Image upload cleanup is still pending: the provider kept the previous object. Please retry.",
+          { statusCode: 409 },
+        );
+      }
       continue;
     }
 
@@ -189,8 +219,9 @@ async function reserveUploadReceipt(
 
 async function deleteReceiptProviderObject(
   receipt: UploadReceipt & { url: string; provider: string },
+  sessionId?: string,
 ): Promise<boolean> {
-  const ownerEmail = receipt.ownerEmail;
+  const ownerEmail = receipt.ownerEmail ?? sessionId;
   return await runWithRequestContext(
     {
       ...(ownerEmail ? { userEmail: ownerEmail } : {}),
@@ -214,6 +245,47 @@ async function cleanupUnrecordedUpload(
     throw new Error(`Image upload cleanup failed: ${message}`);
   }
   throw new Error("Image upload cleanup failed: the provider kept the object.");
+}
+
+async function failUploadDeletedInFlight(
+  key: string,
+  marked: Record<string, unknown>,
+  uploaded: UploadReceipt & { url: string; provider: string },
+): Promise<"lost"> {
+  const leaseExpiresAt = Date.now() + UPLOAD_RECEIPT_DELETE_LEASE_MS;
+  const deleting: UploadReceipt & { url: string; provider: string } = {
+    ...uploaded,
+    status: "deleting",
+    expiresAt: leaseExpiresAt,
+    leaseExpiresAt,
+  };
+  if (!(await compareAndSetAppState(key, marked, deleting))) return "lost";
+
+  let deleted = false;
+  try {
+    deleted = await deleteReceiptProviderObject(deleting);
+  } catch (error) {
+    console.error(
+      "[file-upload] Failed to delete an upload deleted in flight:",
+      error,
+    );
+  }
+  if (deleted) {
+    await compareAndSetAppState(key, deleting, null);
+    fail("Image upload was deleted before the upload result returned.", {
+      statusCode: 409,
+    });
+  }
+  const retryAt = Date.now() + UPLOAD_RECEIPT_RETRY_DELAY_MS;
+  await compareAndSetAppState(key, deleting, {
+    ...deleting,
+    expiresAt: retryAt,
+    leaseExpiresAt: retryAt,
+  });
+  fail(
+    "Image upload was deleted before the upload result returned, but the provider delete is still queued for retry.",
+    { statusCode: 409 },
+  );
 }
 
 async function settleUploadReceipt(
@@ -246,6 +318,15 @@ async function settleUploadReceipt(
 
     if (receipt.status === "pending") {
       if (receipt.expiresAt > Date.now()) {
+        if (receipt.deleteRequested) return { idempotencyKey, deleted: false };
+        if (
+          !(await compareAndSetAppState(key, stored, {
+            ...receipt,
+            deleteRequested: true,
+          }))
+        ) {
+          continue;
+        }
         return { idempotencyKey, deleted: false };
       }
       const released = await compareAndSetAppState(key, stored, null);
@@ -273,10 +354,12 @@ async function settleUploadReceipt(
 
     const deleted = await deleteReceiptProviderObject(receipt);
     if (!deleted) {
+      const retryAt = Date.now() + UPLOAD_RECEIPT_RETRY_DELAY_MS;
       await compareAndSetAppState(key, deleting, {
         ...receipt,
-        status: "staged",
-        expiresAt: Date.now() + UPLOAD_RECEIPT_RETRY_DELAY_MS,
+        status: "deleting",
+        expiresAt: retryAt,
+        leaseExpiresAt: retryAt,
       });
       return { idempotencyKey, deleted: false };
     }
@@ -353,7 +436,9 @@ export async function runUploadReceiptCleanupOnce(options?: {
   const rows = await appStateListByKeyPrefix(
     UPLOAD_RECEIPT_PREFIX,
     options?.limit ?? UPLOAD_RECEIPT_CLEANUP_BATCH_SIZE,
+    { excludeStatus: "committed" },
   );
+  let deleted = 0;
   let released = 0;
   let failed = 0;
 
@@ -365,8 +450,29 @@ export async function runUploadReceiptCleanupOnce(options?: {
       failed += 1;
       continue;
     }
+    if (receipt.status === "committed") continue;
     if (receipt.expiresAt > now) continue;
 
+    if (receipt.status === "pending") {
+      if (
+        await appStateCompareAndSet(row.sessionId, row.key, row.value, null)
+      ) {
+        released += 1;
+      }
+      continue;
+    }
+    if (receipt.status === "staged") {
+      if (
+        await appStateCompareAndSet(row.sessionId, row.key, row.value, null)
+      ) {
+        released += 1;
+      }
+      continue;
+    }
+    if (!receiptHasProviderData(receipt)) {
+      failed += 1;
+      continue;
+    }
     if (
       receipt.status === "deleting" &&
       (receipt.leaseExpiresAt ?? receipt.expiresAt) > now
@@ -374,14 +480,59 @@ export async function runUploadReceiptCleanupOnce(options?: {
       continue;
     }
 
-    if (await appStateCompareAndSet(row.sessionId, row.key, row.value, null)) {
-      released += 1;
+    const leaseExpiresAt = now + UPLOAD_RECEIPT_DELETE_LEASE_MS;
+    const deleting: UploadReceipt = {
+      ...receipt,
+      status: "deleting",
+      expiresAt: leaseExpiresAt,
+      leaseExpiresAt,
+    };
+    if (
+      !(await appStateCompareAndSet(
+        row.sessionId,
+        row.key,
+        row.value,
+        deleting,
+      ))
+    ) {
+      continue;
+    }
+
+    let objectDeleted = false;
+    try {
+      objectDeleted = await deleteReceiptProviderObject(receipt, row.sessionId);
+    } catch (error) {
+      console.error(
+        "[file-upload] Failed to delete an expired upload receipt:",
+        error,
+      );
+    }
+    if (objectDeleted) {
+      if (await appStateCompareAndSet(row.sessionId, row.key, deleting, null)) {
+        deleted += 1;
+      }
+      continue;
+    }
+
+    failed += 1;
+    try {
+      await appStateCompareAndSet(row.sessionId, row.key, deleting, {
+        ...receipt,
+        status: "deleting",
+        expiresAt: now + UPLOAD_RECEIPT_RETRY_DELAY_MS,
+        leaseExpiresAt: now + UPLOAD_RECEIPT_RETRY_DELAY_MS,
+      });
+    } catch (error) {
+      console.error(
+        "[file-upload] Failed to requeue an expired upload receipt:",
+        error,
+      );
     }
   }
 
   return {
     scanned: rows.length,
-    deleted: 0,
+    deleted,
     released,
     failed,
     skipped: false,
@@ -497,7 +648,9 @@ function uploadNotConfiguredError(): string {
 export default defineAction({
   description:
     "Upload an image to the configured file-upload provider (Builder.io by default) and return a hosted CDN URL. " +
-    "Use this to turn a base64 data URL, a chat-attached image, or a transient remote URL into a stable URL that " +
+    "With `idempotencyKey`, retries reuse the existing URL while its receipt exists. A staged receipt auto-commits after 24h without deleting the image; committed receipts, and so the retry key, stay available until explicit deletion, and no release is required to keep the image. " +
+    'Pass `cleanup: "delete"` with the key to request deletion of the uploaded image (a provider failure leaves the delete queued for retry), or `cleanup: "release"` to commit the receipt early. ' +
+    "Use this to turn a base64 data URL, a chat-attached image, or a transient remote URL into a hosted URL that " +
     'can be embedded in <img src="...">, slide HTML, documents, or shared with other apps. Returns storage setup guidance when no provider is configured.',
   schema: z
     .object({
@@ -519,8 +672,21 @@ export default defineAction({
         .describe(
           "Optional filename hint, used by the provider for display and to derive an extension when missing.",
         ),
-      idempotencyKey: z.string().trim().min(1).max(200).optional(),
-      cleanup: z.enum(["delete", "release"]).optional(),
+      idempotencyKey: z
+        .string()
+        .trim()
+        .min(1)
+        .max(200)
+        .optional()
+        .describe(
+          'Optional retry key. Reusing the same key returns the existing URL while its receipt exists instead of uploading again. A staged receipt auto-commits after 24h without deleting the image, and committed receipts keep the key replayable until explicit `cleanup: "delete"`. No release is required to keep the image.',
+        ),
+      cleanup: z
+        .enum(["delete", "release"])
+        .optional()
+        .describe(
+          'Requires `idempotencyKey`. "delete" explicitly deletes the uploaded image; "release" commits the receipt early. No release is required to keep the image.',
+        ),
     })
     .refine(
       (args) =>
@@ -624,6 +790,17 @@ export default defineAction({
           const current = await readAppState(uploadReceiptKey(idempotencyKey));
           if (current) {
             const existing = parseUploadReceipt(current);
+            if (
+              existing.status === "pending" &&
+              existing.deleteRequested &&
+              existing.reservationId === pendingReceipt.reservationId
+            ) {
+              await failUploadDeletedInFlight(
+                uploadReceiptKey(idempotencyKey),
+                current,
+                unrecordedReceipt,
+              );
+            }
             if (receiptHasProviderData(existing)) {
               await cleanupUnrecordedUpload(unrecordedReceipt);
               return {

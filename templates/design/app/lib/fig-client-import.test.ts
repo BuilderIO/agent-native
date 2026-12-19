@@ -27,6 +27,7 @@ vi.mock("../../shared/fig-to-frames.js", async (importOriginal) => ({
 }));
 
 import {
+  browserImageUploader,
   FigClientImportError,
   FigImportWorkerError,
   importFigInBrowser,
@@ -255,6 +256,102 @@ describe("importFigInBrowser", () => {
     expect(importCalls()[0]![1].frames[0].content).toBe(
       `<div style="background-image: url('https://assets.example.com/a.png?x=1&amp;y=2')"></div>`,
     );
+  });
+
+  describe("when both upload attempts fail", () => {
+    beforeEach(() => {
+      const placeholder = `${PLACEHOLDER_PREFIX}0.img`;
+      mocks.renderFigImport.mockReturnValue(
+        rendered(
+          [
+            {
+              html: `<div style="background-image: url('${placeholder}')"></div>`,
+            },
+          ],
+          [
+            {
+              hash: "abc",
+              ext: "png",
+              bytes: new Uint8Array([1, 2, 3]),
+              placeholder,
+            },
+          ],
+        ),
+      );
+    });
+
+    function uploadCalls() {
+      return mocks.callAction.mock.calls.filter(
+        ([name]) => name === "upload-image",
+      );
+    }
+
+    it("deletes the possibly-staged image by its idempotency key after the failed attempts", async () => {
+      mocks.callAction.mockImplementation(async (action: string, input) => {
+        if (action === "upload-image" && input.data) {
+          throw new Error("upload response lost");
+        }
+        if (action === "upload-image") return { deleted: false };
+        return acceptFrames(input);
+      });
+
+      const result = importFigInBrowser({ designId: "design-1", file });
+
+      await expect(result).rejects.toBeInstanceOf(FigClientImportError);
+      await expect(result).rejects.toMatchObject({
+        message: expect.stringContaining("1 embedded image was omitted"),
+        remoteMutationStarted: true,
+      });
+
+      const calls = uploadCalls();
+      expect(calls).toHaveLength(3);
+      const key = calls[0]?.[1].idempotencyKey;
+      expect(key).toEqual(expect.any(String));
+      expect(calls[1]?.[1].idempotencyKey).toBe(key);
+      expect(calls[2]?.[1]).toEqual({ idempotencyKey: key, cleanup: "delete" });
+    });
+
+    it("reports both failures when the cleanup also fails", async () => {
+      mocks.callAction.mockImplementation(async (action: string) => {
+        if (action !== "upload-image") return {};
+        throw new Error("upload response lost");
+      });
+
+      const error = await browserImageUploader("import-1")({
+        data: new Uint8Array([1]),
+        filename: "a.png",
+        mimeType: "image/png",
+      } as Parameters<ReturnType<typeof browserImageUploader>>[0]).catch(
+        (caught: unknown) => caught,
+      );
+
+      expect(error).toBeInstanceOf(Error);
+      const combinedError = error as Error & { errors: unknown[] };
+      expect(combinedError.message).toBe(
+        "upload response lost Storage cleanup for the failed upload also failed.",
+      );
+      expect(combinedError.errors).toHaveLength(2);
+      expect(uploadCalls()[2]?.[1]).toEqual({
+        idempotencyKey: "import-1:a.png",
+        cleanup: "delete",
+      });
+    });
+
+    it("rethrows the original error when cleanup only queues the delete", async () => {
+      const lost = new Error("upload response lost");
+      mocks.callAction.mockImplementation(async (_action: string, input) => {
+        if (input.data) throw lost;
+        return { deleted: false };
+      });
+
+      await expect(
+        browserImageUploader("import-1")({
+          data: new Uint8Array([1]),
+          filename: "a.png",
+          mimeType: "image/png",
+        } as Parameters<ReturnType<typeof browserImageUploader>>[0]),
+      ).rejects.toBe(lost);
+    });
   });
 
   it("saves frames in batches of at most 32 with their relative positions", async () => {
