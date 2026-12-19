@@ -113,7 +113,7 @@ function AppAccessRows({ browseHref }: { browseHref: string | null }) {
                 }
                 setAccess.mutate({ appId: app.id, mode: value });
               }}
-              disabled={setAccess.isPending}
+              disabled={setAccess.isPending || app.canManage === false}
             >
               <SelectTrigger
                 size="sm"

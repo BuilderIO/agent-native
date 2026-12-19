@@ -7257,6 +7257,7 @@ describe("mountActionRoutes", () => {
             description: "Account research workspace",
             path: "/account-expert",
             mode: "disabled",
+            canManage: true,
           },
         ],
       });
@@ -7279,7 +7280,7 @@ describe("mountActionRoutes", () => {
       await expect(
         handlerFor("list-workspace-app-access")(listEvent()),
       ).resolves.toMatchObject({
-        apps: [{ id: "account-expert", mode: "restricted" }],
+        apps: [{ id: "account-expert", mode: "restricted", canManage: true }],
       });
       expect(membershipLookups).toEqual([
         ["org-1", "owner@example.com"],
