@@ -94,7 +94,7 @@ vi.mock("./TemplateCard", () => ({ trackEvent }));
 import { MemoryRouter } from "react-router";
 
 import Page from "../routes/download";
-import { useWindowsAvailable } from "./desktop-download";
+import { useDesktopRelease } from "./desktop-download";
 
 function DownloadPage({ hash = "" }: { hash?: string }) {
   return (
@@ -834,7 +834,7 @@ describe("DownloadPage", () => {
         }),
       );
       const { result, rerender, unmount } = renderHook(
-        (open) => useWindowsAvailable(open),
+        (open) => useDesktopRelease(open).windowsAvailable,
         { initialProps: false },
       );
       expect(result.current).toBeNull();
@@ -845,7 +845,9 @@ describe("DownloadPage", () => {
       await waitFor(() => expect(result.current).toBe(false));
       unmount();
       fetchMock.mockResolvedValueOnce(Response.json(windows));
-      const reopened = renderHook(() => useWindowsAvailable(true));
+      const reopened = renderHook(
+        () => useDesktopRelease(true).windowsAvailable,
+      );
       await waitFor(() => expect(reopened.result.current).toBe(true));
     });
 

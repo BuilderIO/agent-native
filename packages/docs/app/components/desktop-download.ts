@@ -323,7 +323,3 @@ export function useDesktopRelease(ready: boolean) {
     retry,
   };
 }
-
-export function useWindowsAvailable(enabled: boolean): boolean | null {
-  return useDesktopRelease(enabled).windowsAvailable;
-}
