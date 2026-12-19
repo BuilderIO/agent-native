@@ -15,6 +15,7 @@ import { readAppSecret } from "@agent-native/core/secrets";
 import {
   getAppConfig,
   getRequestOrgId,
+  platformWaitUntil,
   prefetchSecrets,
   resolveClipsHostedStorageConfig,
   resolveSecretDetailed,
@@ -25,6 +26,17 @@ import {
   legacyOrganizationLogoObjectKey,
   ORGANIZATION_LOGO_PURPOSE,
 } from "../../shared/organization-logo.js";
+import {
+  clearStaged,
+  clearStagedBefore,
+  findStagedRange,
+  readStagedChunks,
+  stageChunk,
+  sweepExpiredStaging,
+  type MultipartUploadState,
+  type StagingObjectStore,
+  type StagingUpload,
+} from "./multipart-staging.js";
 import { checkpointMediaUpload } from "./recording-media-production-context.js";
 import {
   CLIPS_HOSTED_UPLOAD_PROVIDER_ID,
@@ -504,14 +516,19 @@ function isLegacyUnscopedObjectKey(key: string): boolean {
   return /^clips\/\d{13}-[a-z0-9]{8}\.[a-zA-Z0-9_-]+$/.test(key);
 }
 
-async function deleteObject(cfg: S3Config, key: string): Promise<void> {
+async function deleteObject(
+  cfg: S3Config,
+  key: string,
+  requireConfirmedAbsence = false,
+): Promise<void> {
   const res = await s3Request(cfg, key, {
     method: "DELETE",
     timeoutMs: S3_DELETE_TIMEOUT_MS,
   });
 
-  if (!res.ok && res.status !== 404) {
+  if (!res.ok && (res.status !== 404 || requireConfirmedAbsence)) {
     const text = await res.text().catch(() => "");
+    if (res.status === 404 && xmlElement(text, "Code") === "NoSuchKey") return;
     throw new Error(
       `S3 DeleteObject failed (${res.status}): ${text || res.statusText}`,
     );
@@ -765,6 +782,13 @@ function readBoundMultipartMeta(
   return meta;
 }
 
+function contentRangeStart(contentRange: string): number | null {
+  const dataRange = contentRange.match(/^bytes (\d+)-\d+\/(?:\*|\d+)$/);
+  if (!dataRange) return null;
+  const start = Number(dataRange[1]);
+  return Number.isSafeInteger(start) && start >= 0 ? start : null;
+}
+
 function contentRangeEndExclusive(contentRange: string): number | null {
   const dataRange = contentRange.match(/^bytes (\d+)-(\d+)\/(?:\*|\d+)$/);
   if (dataRange) {
@@ -819,6 +843,89 @@ async function uploadMultipartPart(
   await cancelS3ResponseBody(res);
   if (!etag) throw new Error("S3 UploadPart did not return an ETag");
   return { partNumber, etag, sizeBytes: bytes.byteLength };
+}
+
+function stagingObjectStore(
+  cfg: S3Config,
+  contentType: string,
+): StagingObjectStore {
+  return {
+    putObject: async (key, bytes) => {
+      await putObject(cfg, key, bytes, contentType);
+    },
+    getObject: (key) => getObject(cfg, key),
+    deleteObject: (key) => deleteObject(cfg, key, true),
+  };
+}
+
+function stagingUpload(
+  cfg: S3Config,
+  uploadId: string,
+  meta: S3MultipartMeta,
+): StagingUpload {
+  return {
+    stagingKey: meta.stagingKey,
+    uploadId,
+    targetKey: meta.objectKey,
+    storageFingerprint:
+      meta.storageFingerprint ?? cleanupStorageFingerprint(cfg),
+  };
+}
+
+async function probeMultipartUpload(
+  cfg: S3Config,
+  targetKey: string,
+  uploadId: string,
+): Promise<MultipartUploadState> {
+  const res = await s3Request(cfg, targetKey, {
+    method: "GET",
+    query: { "max-parts": "1", uploadId },
+    timeoutMs: S3_DELETE_TIMEOUT_MS,
+  });
+  const body = await res.text();
+  if (res.ok && !/<Error(?:\s|>)/.test(body)) return "active";
+  return xmlElement(body, "Code") === "NoSuchUpload" ? "gone" : "unknown";
+}
+
+const STAGING_SWEEP_INTERVAL_MS = 10 * 60 * 1000;
+const lastStagingSweepAt = new Map<string, number>();
+
+export async function sweepS3MultipartStaging(
+  storageMode: ClipsS3StorageMode,
+  now: number = Date.now(),
+): Promise<{ checked: number; cleared: number }> {
+  const cfg = await readS3ConfigForMode(storageMode);
+  if (!cfg) return { checked: 0, cleared: 0 };
+  return sweepExpiredStaging({
+    store: stagingObjectStore(cfg, "application/octet-stream"),
+    storageFingerprint: cleanupStorageFingerprint(cfg),
+    probe: (targetKey, uploadId) =>
+      probeMultipartUpload(cfg, targetKey, uploadId),
+    now,
+  });
+}
+
+function scheduleStagingSweep(
+  cfg: S3Config,
+  storageMode: ClipsS3StorageMode,
+): void {
+  const fingerprint = cleanupStorageFingerprint(cfg);
+  const now = Date.now();
+  if (
+    now - (lastStagingSweepAt.get(fingerprint) ?? 0) <
+    STAGING_SWEEP_INTERVAL_MS
+  )
+    return;
+  lastStagingSweepAt.set(fingerprint, now);
+  const sweep = sweepS3MultipartStaging(storageMode, now).catch(
+    (error: unknown) => {
+      console.warn(
+        "[s3-upload] multipart staging sweep failed:",
+        error instanceof Error ? error.message : String(error),
+      );
+    },
+  );
+  platformWaitUntil()?.(sweep);
 }
 
 function publicObjectUrl(cfg: S3Config, key: string): string {
@@ -1050,6 +1157,7 @@ function createS3FileUploadProvider(
         if (!Number.isSafeInteger(maxBytes) || maxBytes <= 0) {
           throw new Error("S3 resumable upload requires a positive byte limit");
         }
+        scheduleStagingSweep(cfg, storageMode);
         const objectKey = `clips/${safeFilename}`;
         const stagingKey = `clips/.multipart/${safeFilename}.pending`;
         const res = await s3Request(cfg, objectKey, {
@@ -1099,27 +1207,54 @@ function createS3FileUploadProvider(
           );
         }
 
-        let pending: Uint8Array = new Uint8Array(0);
-        if (meta.pendingBytes > 0) {
-          pending = await getObject(cfg, meta.stagingKey);
-          if (pending.byteLength !== meta.pendingBytes) {
-            throw new Error(
-              `S3 resumable staging object has ${pending.byteLength} bytes; expected ${meta.pendingBytes}`,
-            );
-          }
+        const store = stagingObjectStore(cfg, meta.mimeType);
+        const upload = stagingUpload(cfg, session.sessionId, meta);
+        const chunkStart = contentRangeStart(contentRange) ?? rangeEnd;
+        const pendingStart = chunkStart - meta.pendingBytes;
+        if (pendingStart < 0) {
+          throw new Error(
+            "S3 resumable upload has more pending bytes than its range",
+          );
         }
-        const combined = concatBytes(pending, bytes);
-
-        if (combined.byteLength === 0) {
+        const pendingAfter = meta.pendingBytes + bytes.byteLength;
+        if (pendingAfter === 0) {
           return { ok: true, status: 200 };
         }
+        const stagesOnly =
+          !isFinal && pendingAfter < S3_MULTIPART_MIN_PART_BYTES;
+        const stagedRefs =
+          meta.pendingBytes > 0
+            ? await findStagedRange(upload, pendingStart, chunkStart)
+            : [];
 
-        if (!isFinal && combined.byteLength < S3_MULTIPART_MIN_PART_BYTES) {
-          await putObject(cfg, meta.stagingKey, combined, meta.mimeType);
+        if (stagesOnly && stagedRefs) {
+          await stageChunk(store, upload, chunkStart, bytes);
+          if (meta.pendingBytes === 0) {
+            await clearStagedBefore(store, upload, chunkStart);
+          }
           return {
             ok: true,
             status: 200,
-            updatedMeta: { pendingBytes: combined.byteLength },
+            updatedMeta: { pendingBytes: pendingAfter },
+          };
+        }
+
+        const pending = stagedRefs
+          ? await readStagedChunks(store, stagedRefs, pendingStart, chunkStart)
+          : await getObject(cfg, meta.stagingKey);
+        if (pending.byteLength !== meta.pendingBytes) {
+          throw new Error(
+            `S3 resumable staging has ${pending.byteLength} bytes; expected ${meta.pendingBytes}`,
+          );
+        }
+        const combined = concatBytes(pending, bytes);
+
+        if (stagesOnly) {
+          await stageChunk(store, upload, pendingStart, combined);
+          return {
+            ok: true,
+            status: 200,
+            updatedMeta: { pendingBytes: pendingAfter },
           };
         }
 
@@ -1129,6 +1264,7 @@ function createS3FileUploadProvider(
           meta,
           combined,
         );
+        await clearStagedBefore(store, upload, pendingStart);
         return {
           ok: true,
           status: 200,
@@ -1143,6 +1279,11 @@ function createS3FileUploadProvider(
         const cfg = await readS3ConfigForMode(storageMode);
         if (!cfg) throw new Error("S3 credentials are not configured");
         const meta = readBoundMultipartMeta(cfg, session.meta);
+        const clearPendingChunks = () =>
+          clearStaged(
+            stagingObjectStore(cfg, meta.mimeType),
+            stagingUpload(cfg, session.sessionId, meta),
+          );
         const reference = {
           url: publicObjectUrl(cfg, meta.objectKey),
           provider: id,
@@ -1188,6 +1329,7 @@ function createS3FileUploadProvider(
         } catch (error) {
           try {
             if (await verifyCompletedMultipartObject(cfg, meta)) {
+              await clearPendingChunks();
               await deleteObject(cfg, meta.stagingKey).catch((cleanupError) => {
                 console.warn(
                   "[s3-upload] failed to delete multipart staging object:",
@@ -1213,6 +1355,7 @@ function createS3FileUploadProvider(
             xmlElement(body, "Code") === "NoSuchUpload" &&
             (await verifyCompletedMultipartObject(cfg, meta))
           ) {
+            await clearPendingChunks();
             await deleteObject(cfg, meta.stagingKey).catch((err) => {
               console.warn(
                 "[s3-upload] failed to delete multipart staging object:",
@@ -1225,6 +1368,7 @@ function createS3FileUploadProvider(
             `S3 CompleteMultipartUpload failed (${res.status}): ${body || res.statusText}`,
           );
         }
+        await clearPendingChunks();
         await deleteObject(cfg, meta.stagingKey).catch((err) => {
           console.warn(
             "[s3-upload] failed to delete multipart staging object:",
@@ -1238,19 +1382,30 @@ function createS3FileUploadProvider(
         const cfg = await readS3ConfigForMode(storageMode);
         if (!cfg) throw new Error("S3 credentials are not configured");
         const meta = readBoundMultipartMeta(cfg, session.meta);
+        const clearPendingChunks = () =>
+          clearStaged(
+            stagingObjectStore(cfg, meta.mimeType),
+            stagingUpload(cfg, session.sessionId, meta),
+          );
         const abortRes = await s3Request(cfg, meta.objectKey, {
           method: "DELETE",
           query: { uploadId: session.sessionId },
           timeoutMs: S3_DELETE_TIMEOUT_MS,
         });
-        if (!abortRes.ok && abortRes.status !== 404) {
+        if (!abortRes.ok) {
           const body = await abortRes.text();
-          throw new Error(
-            `S3 AbortMultipartUpload failed (${abortRes.status}): ${body || abortRes.statusText}`,
-          );
+          if (
+            abortRes.status !== 404 ||
+            xmlElement(body, "Code") !== "NoSuchUpload"
+          ) {
+            throw new Error(
+              `S3 AbortMultipartUpload failed (${abortRes.status}): ${body || abortRes.statusText}`,
+            );
+          }
+        } else {
+          await cancelS3ResponseBody(abortRes);
         }
-        await cancelS3ResponseBody(abortRes);
-        // A 404 also means CompleteMultipartUpload already consumed this
+        // NoSuchUpload can mean CompleteMultipartUpload already consumed this
         // session; its object then sits at the deterministic key, unlinked.
         if (
           abortRes.status === 404 &&
@@ -1258,6 +1413,7 @@ function createS3FileUploadProvider(
         ) {
           await deleteObject(cfg, meta.objectKey);
         }
+        await clearPendingChunks();
         await deleteObject(cfg, meta.stagingKey).catch((err) => {
           console.warn(
             "[s3-upload] failed to delete aborted multipart staging object:",
