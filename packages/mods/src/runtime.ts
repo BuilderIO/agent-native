@@ -5,6 +5,7 @@ import {
   lstatSync,
   mkdirSync,
   readFileSync,
+  readdirSync,
   realpathSync,
   renameSync,
   rmSync,
@@ -221,6 +222,27 @@ export async function withAsyncLease<T>(common: string, fn: () => Promise<T>) {
   }
 }
 
+// Git reports detached HEAD during a rebase or bisect, even though the
+// operation still owns a branch. Its state is local to each worktree.
+function branchInUse(common: string, ref: string) {
+  const linked = join(common, "worktrees");
+  const dirs = [common];
+  if (lstatSync(linked, { throwIfNoEntry: false }))
+    for (const id of readdirSync(linked)) dirs.push(join(linked, id));
+  return dirs.some((dir) => {
+    const state = (file: string) => {
+      const path = join(dir, file);
+      return lstatSync(path, { throwIfNoEntry: false }) && read(path).trimEnd();
+    };
+    return (
+      state("rebase-merge/head-name") === ref ||
+      state("rebase-apply/head-name") === ref ||
+      state("rebase-merge/update-refs")?.split("\n").includes(ref) ||
+      state("BISECT_START") === ref.slice("refs/heads/".length)
+    );
+  });
+}
+
 export function checkoutMatches(
   root: string,
   head: string,
@@ -232,6 +254,10 @@ export function checkoutMatches(
     git(root, ["rev-parse", "--abbrev-ref", "HEAD"]) === branch &&
     !git(root, ["worktree", "list", "--porcelain", "-z"])
       .split("\0")
-      .includes("branch " + ref)
+      .includes("branch " + ref) &&
+    !branchInUse(
+      git(root, ["rev-parse", "--path-format=absolute", "--git-common-dir"]),
+      ref,
+    )
   );
 }
