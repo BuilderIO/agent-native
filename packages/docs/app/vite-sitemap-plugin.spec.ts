@@ -63,7 +63,15 @@ describe("docs agent web generation", () => {
     for (const locale of DOCS_LOCALES) {
       const guides = storeMessages[locale].store.modGuides;
       expect(Object.keys(guides).sort()).toEqual([...ids].sort());
-      for (const [id, guide] of Object.entries(guides)) {
+      // oracle-change: The pending SVG-Edit comparison must stay out of every public mirror.
+      const { "svgedit-merge-shades": pending, ...published } = guides;
+      expect(pending.workflow).toBeTruthy();
+      expect(
+        byPath.has(
+          sitePathForLocale("/apps/mods/svgedit-merge-shades/", locale),
+        ),
+      ).toBe(false);
+      for (const [id, guide] of Object.entries(published)) {
         const path = sitePathForLocale("/apps/mods/" + id + "/", locale);
         const page = byPath.get(path);
         expect(page?.title).toContain(guide.task);
