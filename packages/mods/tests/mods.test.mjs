@@ -186,7 +186,7 @@ test("clone, plan, apply, edit a real conflict, verify, remove and roll back wit
   );
 });
 test("conflict resolution preserves separately staged edits in the detached candidate", (t) => {
-  const { repo, call, mod } = setup(t);
+  const { repo, call, mod, home, env } = setup(t);
   const run = (args, code) => call(args, code, repo);
   const first = run(["add", mod("first")]);
   const { candidate, operation } = run(["add", mod("second")], 4);
@@ -208,6 +208,30 @@ test("conflict resolution preserves separately staged edits in the detached cand
     }
     git(candidate, "add", path);
   }
+  // Let another Git client stage a draft after the first index comparison.
+  const wrapper = join(home, "git");
+  writeFileSync(
+    wrapper,
+    `#!/bin/sh
+export PATH="$ORIGINAL_PATH"
+if [ "$1 $2" = "diff --cached" ] && [ ! -e "$HOME/staged" ]; then
+  git "$@" || exit 1
+  unset GIT_INDEX_FILE
+  draft=$(echo concurrent | git hash-object -w --stdin) || exit 1
+  git update-index --cacheinfo "100644,$draft,item.txt" && touch "$HOME/staged"
+  exit $?
+fi
+exec git "$@"
+`,
+    { mode: 0o755 },
+  );
+  env.ORIGINAL_PATH = env.PATH;
+  env.PATH = home + ":" + env.PATH;
+  resolve("--commit", 3);
+  assert.equal(git(candidate, "show", ":item.txt"), "concurrent");
+  assert.equal(readFileSync(file, "utf8"), "first and second\n");
+  assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+  git(candidate, "add", file);
   assert.equal(resolve("--commit").mods.length, 2);
 });
 test("a failed ref update cannot turn verification into publication or replay an older edit", (t) => {
