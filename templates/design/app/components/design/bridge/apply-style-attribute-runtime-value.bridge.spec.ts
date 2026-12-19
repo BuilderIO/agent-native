@@ -1,5 +1,5 @@
-import { chromium, type Page } from "@playwright/test";
-import { describe, expect, it } from "vitest";
+import { chromium, type Browser, type Page } from "@playwright/test";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
 
@@ -211,5 +211,98 @@ describe("applyStyleAttribute preserves a runtime-set value across a structural 
     } finally {
       await browser.close();
     }
+  });
+});
+
+describe("first source patch matches a reload of the same document", () => {
+  let browser: Browser;
+  beforeAll(async () => {
+    browser = await chromium.launch({ headless: true });
+  });
+  afterAll(async () => {
+    await browser.close();
+  });
+
+  it("drops a removed head rule and a changed inline priority the way a reload would", async () => {
+    const gonePresent =
+      '<p data-agent-native-node-id="gone-probe" class="gone" style="color:rgb(255,0,0)">Gone</p>';
+    const keepPresent =
+      '<p data-agent-native-node-id="keep-probe" class="keep" style="color:rgb(0,0,255) !important">Keep</p>';
+    const keepNext =
+      '<p data-agent-native-node-id="keep-probe" class="keep" style="color:rgb(0,0,255)">Keep</p>';
+    const beforeHead =
+      "<style>.gone{color:rgb(0,128,0) !important}</style><style>.keep{color:rgb(0,128,0) !important}</style>";
+    const afterHead = "<style>.keep{color:rgb(0,128,0) !important}</style>";
+    const ownership = JSON.stringify({
+      body: BODY_META,
+      sourceNodeIds: ["an-body", "gone-probe", "keep-probe"],
+      nodes: [
+        {
+          nodeId: "gone-probe",
+          tagName: "p",
+          meta: {
+            attrs: ["data-agent-native-node-id", "class", "style"],
+            className: "gone",
+            style: "color:rgb(255,0,0)",
+          },
+        },
+        {
+          nodeId: "keep-probe",
+          tagName: "p",
+          meta: {
+            attrs: ["data-agent-native-node-id", "class", "style"],
+            className: "keep",
+            style: "color:rgb(0,0,255) !important",
+          },
+        },
+      ],
+    });
+    const documentFor = (head: string, probes: string) =>
+      `<!doctype html><html><head>${head}</head><body data-agent-native-node-id="an-body" style="background:rgb(255,255,255)">${probes}</body></html>`;
+    const finalHtml = documentFor(afterHead, gonePresent + keepNext);
+    const colorsOf = (page: Page) =>
+      page.evaluate(() =>
+        ["gone-probe", "keep-probe"].map((id) => {
+          const el = document.querySelector(
+            `[data-agent-native-node-id="${id}"]`,
+          );
+          return el ? getComputedStyle(el).color : "";
+        }),
+      );
+
+    const reloaded = await browser.newPage();
+    await reloaded.setContent(finalHtml);
+    const expected = await colorsOf(reloaded);
+
+    const page = await browser.newPage();
+    const pageErrors: string[] = [];
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+    await page.setContent(documentFor(beforeHead, gonePresent + keepPresent));
+    await page.addScriptTag({
+      content: hydratedEditorChromeBridgeScript(ownership),
+    });
+    await page.evaluate((content) => {
+      window.postMessage(
+        {
+          type: "replace-document-content",
+          content,
+          selectedSelector: "",
+          selectorCandidates: [],
+        },
+        "*",
+      );
+    }, finalHtml);
+    await page.waitForFunction(() => {
+      const el = document.querySelector(
+        '[data-agent-native-node-id="gone-probe"]',
+      );
+      return el !== null && getComputedStyle(el).color === "rgb(255, 0, 0)";
+    });
+
+    expect(expected).toEqual(["rgb(255, 0, 0)", "rgb(0, 128, 0)"]);
+    expect(await colorsOf(page)).toEqual(expected);
+    expect(pageErrors).toEqual([]);
+    await reloaded.close();
+    await page.close();
   });
 });

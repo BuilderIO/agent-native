@@ -1203,6 +1203,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return "";
   }
 
+  function isEditorOwnedHeadNode(node: Element): boolean {
+    var attrs = node.attributes;
+    for (var i = 0; i < attrs.length; i += 1) {
+      if (attrs[i].name.indexOf("data-agent-native-") === 0) return true;
+    }
+    return false;
+  }
+
   function findHeadNodeBySignature(signature: string): Element | null {
     var children = document.head ? document.head.children : null;
     if (!children) return null;
@@ -1219,7 +1227,19 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   ): void {
     if (!document.head) return;
     var stale = document.createElement("head");
-    stale.innerHTML = previousSourceHtml || "";
+    // With no previous source head, the live non-editor nodes are what the
+    // first source patch must replace; the srcdoc head is not a source baseline.
+    if (previousSourceHtml === null) {
+      Array.prototype.forEach.call(
+        document.head.children,
+        function (node: Element) {
+          if (!isEditorOwnedHeadNode(node))
+            stale.appendChild(node.cloneNode(true));
+        },
+      );
+    } else {
+      stale.innerHTML = previousSourceHtml;
+    }
     var staleCounts: Record<string, number> = {};
     Array.prototype.forEach.call(stale.children, function (node: Element) {
       var key = node.outerHTML;
@@ -8528,6 +8548,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return out;
   }
 
+  // Priority is part of the declaration: a source change from !important to
+  // normal must reach the live element even when the value is unchanged.
+  function declarationKey(entry: [string, string, string]): string {
+    return JSON.stringify([entry[1], entry[2]]);
+  }
+
   function applyStyleAttribute(
     live: Element,
     previousSource: string,
@@ -8538,7 +8564,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (previousSource === nextSource) return;
     var previousOwned: Record<string, string> = {};
     styleDeclarations(previousSource).forEach(function (entry) {
-      previousOwned[entry[0]] = entry[1];
+      previousOwned[entry[0]] = declarationKey(entry);
     });
     var nextDeclarations = styleDeclarations(nextSource);
     var nextOwned: Record<string, true> = {};
@@ -8552,7 +8578,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         previousOwned,
         entry[0],
       );
-      if (wasSource && previousOwned[entry[0]] === entry[1]) return;
+      if (wasSource && previousOwned[entry[0]] === declarationKey(entry))
+        return;
       target.style.setProperty(entry[0], entry[1], entry[2]);
     });
     styleDeclarations(live.getAttribute("style") ?? "").forEach(
@@ -8562,7 +8589,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           previousOwned,
           entry[0],
         );
-        if (wasSource && previousOwned[entry[0]] === entry[1]) {
+        if (wasSource && previousOwned[entry[0]] === declarationKey(entry)) {
           target.style.removeProperty(entry[0]);
         }
       },
@@ -9167,8 +9194,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       // or token write, neither of which reloads the frame any more),
       // adopting means that stylesheet never reaches the live document and
       // every later diff is measured against a head that was never applied.
-      // Insert only what is genuinely new; replaceSourceHeadNodes skips nodes
-      // already present.
+      // Replace the srcdoc head rather than merge into it: a rule the source
+      // dropped must not keep applying.
       replaceSourceHeadNodes(null, nextHeadHtml);
       lastSourceHeadHtml = nextHeadHtml;
     }
