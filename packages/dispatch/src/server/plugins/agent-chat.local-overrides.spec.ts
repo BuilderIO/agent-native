@@ -67,11 +67,20 @@ function makeTempApp(files: Record<string, string>): string {
   return dir;
 }
 
-async function resolvePluginActions(): Promise<Record<string, ActionEntry>> {
-  await import("./agent-chat.js");
-  const options = captured.options;
-  if (!options) throw new Error("Dispatch plugin was not registered");
-  return await options.actions();
+async function resolvePluginActions(
+  options?: Parameters<
+    typeof import("./agent-chat.js").createDispatchAgentChatPlugin
+  >[0],
+): Promise<Record<string, ActionEntry>> {
+  const mod = await import("./agent-chat.js");
+  if (options !== undefined) {
+    mod.createDispatchAgentChatPlugin(options);
+  } else {
+    mod.createDispatchAgentChatPlugin();
+  }
+  const capturedOptions = captured.options;
+  if (!capturedOptions) throw new Error("Dispatch plugin was not registered");
+  return await capturedOptions.actions();
 }
 
 describe("dispatchAgentChatPlugin local action overrides", () => {
@@ -231,5 +240,50 @@ describe("dispatchAgentChatPlugin local action overrides", () => {
 
     expect(actions["view-screen"].readOnly).toBe(true);
     expect(actions["view-screen"].mcpTool).toBe(true);
+  });
+
+  it("lets apps pass replacement actions directly without filesystem discovery", async () => {
+    const emptyDir = makeTempApp({});
+    process.chdir(emptyDir);
+    captured.autoDiscoverOverride = async () => {
+      throw new Error(
+        "filesystem discovery should not run when actions are passed",
+      );
+    };
+
+    const customViewScreen: ActionEntry = {
+      tool: {
+        description: "Directly supplied view-screen override",
+        parameters: { type: "object", properties: {} },
+      },
+      run: async () => "direct-override-result",
+    };
+    const unknownAction: ActionEntry = {
+      tool: {
+        description: "Unknown action that must be ignored",
+        parameters: { type: "object", properties: {} },
+      },
+      run: async () => "unknown",
+    };
+
+    const actions = await resolvePluginActions({
+      actions: {
+        "view-screen": customViewScreen,
+        "non-dispatch-action": unknownAction,
+      },
+    });
+
+    expect(actions["view-screen"]).toBe(customViewScreen);
+    expect(actions["non-dispatch-action"]).toBeUndefined();
+    expect(actions["navigate"]).toBe(dispatchActions["navigate"]);
+
+    const asyncActions = await resolvePluginActions({
+      actions: async () => ({
+        "view-screen": customViewScreen,
+        "non-dispatch-action": unknownAction,
+      }),
+    });
+    expect(asyncActions["view-screen"]).toBe(customViewScreen);
+    expect(asyncActions["non-dispatch-action"]).toBeUndefined();
   });
 });
