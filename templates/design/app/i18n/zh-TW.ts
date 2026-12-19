@@ -3302,6 +3302,8 @@ export default {
     banner: {
       starting: "正在啟動你的應用程式…",
       buildFailed: "無法建置你的應用程式",
+      buildTimedOut:
+        "應用程式沒有回應。變更可能仍會生效；再次建置前請檢查即時畫面",
       retry: "重試",
     },
     setup: {

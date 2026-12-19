@@ -24,6 +24,11 @@ export function isAlreadyBuilt(status: BuildRow["status"], running: boolean) {
   );
 }
 
+// Only read once a build has ended: while running, unconfirmed rows are still in flight.
+export function hasTimedOutBuild(rows: readonly BuildRow[]) {
+  return rows.some((row) => row.status === "unconfirmed");
+}
+
 export function buildStatusView(rows: readonly BuildRow[], running: boolean) {
   const stateByKey = new Map<string, LivePatchState>();
   for (const row of rows) {

@@ -233,8 +233,8 @@ describe("build-frame-changes", () => {
       sent: true,
       error: "boom",
     });
-    await expect(action.run({ designId: "d1" }, {})).rejects.toMatchObject({
-      errorCode: "build_dispatch_failed",
+    await expect(action.run({ designId: "d1" }, {})).resolves.toMatchObject({
+      outcome: "failed",
     });
     expect(mocks.updated).toContainEqual(
       expect.objectContaining({ status: "error", error: "boom" }),

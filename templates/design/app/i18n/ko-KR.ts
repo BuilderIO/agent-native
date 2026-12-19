@@ -3400,6 +3400,8 @@ export default {
     banner: {
       starting: "앱을 시작하는 중…",
       buildFailed: "앱을 빌드하지 못했습니다",
+      buildTimedOut:
+        "앱에서 응답이 없습니다. 변경 사항이 아직 반영될 수 있으니, 다시 빌드하기 전에 라이브 프레임을 확인하세요",
       retry: "다시 시도",
     },
     setup: {
