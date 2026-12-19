@@ -6,6 +6,7 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import { requireAnStudio } from "../server/lib/an-studio.js";
 import { APP_RUN_MAX_WAIT_MS } from "../server/lib/app-runs.js";
+import { newestStatusByKey } from "../shared/build-status.js";
 import { itemAt } from "../shared/item-at.js";
 import { changeKey, type PendingChange } from "../shared/pending-changes.js";
 
@@ -96,14 +97,19 @@ export default defineAction({
       )
       .orderBy(desc(schema.designFusionEdits.sentAt))
       .limit(MAX_ROWS * 5);
-    // Newest row per change wins, so an edit sent by an earlier Build keeps its status.
-    const statusByKey: Record<string, z.infer<typeof rowSchema>["status"]> = {};
-    for (const row of history.reverse()) {
-      const change = JSON.parse(row.change ?? "null") as PendingChange | null;
-      const status = rowSchema.shape.status.safeParse(row.status);
-      if (change && status.success)
-        statusByKey[changeKey(change)] = status.data;
-    }
+    const statusByKey = Object.fromEntries(
+      newestStatusByKey(
+        history.reverse().flatMap((row) => {
+          const change = JSON.parse(
+            row.change ?? "null",
+          ) as PendingChange | null;
+          const status = rowSchema.shape.status.safeParse(row.status);
+          return change && status.success
+            ? [{ change, status: status.data }]
+            : [];
+        }),
+      ),
+    );
     if (!latest?.batchId)
       return { batch: null, statusByKey, running: running !== undefined };
 
