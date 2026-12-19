@@ -280,7 +280,10 @@ jobs:
         with:
           ref: ${{ inputs.source_ref || github.sha }}
           fetch-depth: 1
-          sparse-checkout: scripts/netlify-production-sites.json
+          sparse-checkout: |
+            .nvmrc
+            scripts/netlify-production-sites.json
+            scripts/netlify-api-request.ts
           sparse-checkout-cone-mode: false
 
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -290,6 +293,10 @@ jobs:
           fetch-depth: 1
           sparse-checkout: .github/actions/docs-source-freshness/action.yml
           sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
 
       - name: Verify docs source is current after waiting for production site
         id: docs_post_queue_freshness
@@ -307,7 +314,7 @@ jobs:
         run: |
           set -euo pipefail
           : "${NETLIFY_AUTH_TOKEN:?NETLIFY_AUTH_TOKEN secret is required}"
-          node <<'NODE'
+          node --experimental-strip-types <<'NODE'
           const fs = require('node:fs');
 
           const sites = JSON.parse(
@@ -365,13 +372,11 @@ jobs:
 
           async function fetchSiteWithRetry(siteUrl, label) {
             for (let attempt = 1; attempt <= 3; attempt += 1) {
-              const response = await fetch(siteUrl, {
-                headers,
-                signal: AbortSignal.timeout(30_000),
-              });
-              if (![429, 500, 502, 503, 504].includes(response.status) || attempt === 3) {
+              const response = await requestNetlifyApi(siteUrl, { headers });
+              if (response.status < 500 || response.status >= 600 || attempt === 3) {
                 return response;
               }
+              await response.arrayBuffer();
               const retryAfterHeader = response.headers.get('retry-after');
               const retryAfter =
                 retryAfterHeader === null || !retryAfterHeader.trim()
@@ -389,6 +394,7 @@ jobs:
           }
 
           (async () => {
+            const { requestNetlifyApi } = await import('./scripts/netlify-api-request.ts');
             const siteUrl = `${api}/sites/${siteId}`;
             const current = await readJson(
               await fetchSiteWithRetry(siteUrl, 'Netlify docs site lookup'),
