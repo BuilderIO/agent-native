@@ -2,11 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { resetAppConfigForTests } from "../app-config/index.js";
 
-// On an invite-only workspace Better Auth refuses a stranger's magic link
-// inside verify and answers in JSON. These specs pin the page, the desktop
-// redirect, and the cases that keep JSON. They live outside auth.spec.ts,
-// which imports from templates/, so that they run in the mutation sandbox.
-
 vi.mock("../db/ddl-guard.js", () => ({
   ensureColumnExists: vi.fn().mockResolvedValue(undefined),
   ensureIndexExists: vi.fn().mockResolvedValue(undefined),
@@ -126,7 +121,7 @@ function verifyThrough(baHandler: (event: any) => Promise<any>) {
   };
 }
 
-describe("magic-link verify on an invite-only workspace", () => {
+describe("magic-link route behavior", () => {
   let originalEnv: NodeJS.ProcessEnv;
 
   beforeEach(() => {
@@ -331,5 +326,152 @@ describe("magic-link verify on an invite-only workspace", () => {
       error: INVITE_ONLY_MESSAGE,
       code: "INVITE_ONLY",
     });
+  });
+
+  it("answers an unrecognized magic-link send failure with a sanitized 500", async () => {
+    vi.stubEnv("NODE_ENV", "development");
+    vi.stubEnv("RESEND_API_KEY", "resend-example-key");
+    const getSession = vi.fn(async () => null);
+    const failures = new Map<string, unknown>([
+      ["null@example.com", null],
+      ["undefined@example.com", undefined],
+      [
+        "person@example.com",
+        new Error("mailer-vendor-7731 declined the request"),
+      ],
+      [
+        "limited@example.com",
+        Object.assign(new Error("TOO_MANY_REQUESTS"), { statusCode: 429 }),
+      ],
+      [
+        "below@example.com",
+        Object.assign(new Error("mailer refused"), { statusCode: 399 }),
+      ],
+      [
+        "above@example.com",
+        Object.assign(new Error("mailer refused"), { statusCode: 600 }),
+      ],
+      [
+        "minimum@example.com",
+        Object.assign(new Error("mailer refused"), { statusCode: 400 }),
+      ],
+      [
+        "maximum@example.com",
+        Object.assign(new Error("mailer refused"), { statusCode: 599 }),
+      ],
+      [
+        "fractional@example.com",
+        Object.assign(new Error("mailer refused"), { statusCode: 429.5 }),
+      ],
+      [
+        "string@example.com",
+        Object.assign(new Error("mailer refused"), { statusCode: "429" }),
+      ],
+      [
+        "mapped@example.com",
+        Object.assign(new Error("invalid email format"), { statusCode: 503 }),
+      ],
+    ]);
+    vi.doMock("./better-auth-instance.js", () => ({
+      getBetterAuth: vi.fn(async () => ({
+        handler: vi.fn(),
+        api: {
+          getSession,
+          signInEmail: vi.fn(),
+          signInMagicLink: vi.fn(async (input: { body: { email: string } }) => {
+            if (failures.has(input.body.email)) {
+              throw failures.get(input.body.email);
+            }
+            return { status: true };
+          }),
+          signUpEmail: vi.fn(),
+          signOut: vi.fn(),
+        },
+      })),
+      getBetterAuthSync: vi.fn(() => ({ api: { getSession } })),
+    }));
+    vi.doMock("../db/client.js", () => ({
+      getEnclosingTransactionDbExec: () => undefined,
+      getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
+      getRefusedLocalDatabaseSource: () => null,
+      isLocalDatabase: () => true,
+      retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
+    }));
+    vi.doMock("../org/context.js", () => ({
+      resolveOrgIdForEmailViaEvent: vi.fn(async () => null),
+    }));
+
+    const { autoMountAuth } = await import("./auth.js");
+    const app = createMockApp();
+    await autoMountAuth(app);
+    const magicLinkHandler = app.use.mock.calls.find(
+      ([path]) => path === "/_agent-native/auth/magic-link",
+    )?.[1];
+    const cases = [
+      {
+        email: "null@example.com",
+        status: 500,
+        error: "We couldn't send a sign-in link right now. Please try again.",
+      },
+      {
+        email: "undefined@example.com",
+        status: 500,
+        error: "We couldn't send a sign-in link right now. Please try again.",
+      },
+      {
+        email: "person@example.com",
+        status: 500,
+        error: "We couldn't send a sign-in link right now. Please try again.",
+      },
+      {
+        email: "limited@example.com",
+        status: 429,
+        error: "We couldn't send a sign-in link right now. Please try again.",
+      },
+      {
+        email: "below@example.com",
+        status: 500,
+        error: "We couldn't send a sign-in link right now. Please try again.",
+      },
+      {
+        email: "above@example.com",
+        status: 500,
+        error: "We couldn't send a sign-in link right now. Please try again.",
+      },
+      {
+        email: "minimum@example.com",
+        status: 400,
+        error: "We couldn't send a sign-in link right now. Please try again.",
+      },
+      {
+        email: "maximum@example.com",
+        status: 599,
+        error: "We couldn't send a sign-in link right now. Please try again.",
+      },
+      {
+        email: "fractional@example.com",
+        status: 500,
+        error: "We couldn't send a sign-in link right now. Please try again.",
+      },
+      {
+        email: "string@example.com",
+        status: 500,
+        error: "We couldn't send a sign-in link right now. Please try again.",
+      },
+      {
+        email: "mapped@example.com",
+        status: 400,
+        error: "Enter a valid email address, like you@example.com.",
+      },
+    ];
+
+    for (const expected of cases) {
+      const event = createJsonPostEvent("/_agent-native/auth/magic-link", {
+        email: expected.email,
+      });
+      const result = await magicLinkHandler(event);
+      expect(event.res.status).toBe(expected.status);
+      expect(result).toEqual({ error: expected.error });
+    }
   });
 });
