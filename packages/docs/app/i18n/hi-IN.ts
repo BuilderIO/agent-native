@@ -2,6 +2,7 @@ import enUS from "./en-US";
 
 const hiIN = {
   alternatives: {
+    linkTitle: "{{product}} के विकल्प",
     hub: "ओपन सोर्स विकल्प",
     title: "{{product}} के ओपन सोर्स विकल्प",
     workflow: "आप क्या कर सकते हैं",

@@ -2,6 +2,7 @@ import type { PluralLocaleMessages } from "./en-US";
 
 const jaJP = {
   alternatives: {
+    linkTitle: "{{product}} の代替アプリ",
     hub: "オープンソースの代替アプリ",
     title: "{{product}} に代わるオープンソースアプリ",
     workflow: "できること",

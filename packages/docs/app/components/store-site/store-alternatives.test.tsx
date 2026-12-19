@@ -260,4 +260,34 @@ it("shows the return trip and leads with Tidy diagram for Excalidraw", async () 
     </AgentNativeI18nProvider>,
   );
   expect(html).toContain("return-trip.webp");
+  expect(html).toContain("Miro alternatives");
+  expect(html).toContain("Lucidchart alternatives");
+});
+
+it("names guide destinations and keeps app badges off directory links", async () => {
+  const page = await loader({
+    params: {},
+    request: new Request(siteUrl + "/apps/alternatives/"),
+  });
+  if (!("items" in page)) throw new Error("Missing alternatives directory");
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  expect(page.items).toHaveLength(alternatives.length);
+  for (const guide of alternatives) {
+    const card = html.split('href="' + guide.path + '"')[1]?.split("</a>")[0];
+    const name: string | undefined = page.items.find(
+      ({ path }) => path === guide.path,
+    )?.name;
+    assert.isDefined(name);
+    expect(name).not.toBe(guide.name);
+    expect(card).toContain(name);
+    expect(card).not.toContain("/store-preview/icons/");
+  }
+  expect(html).toContain("FigCraft vs. Figma");
+  expect(html).toContain("PhotoCraft vs. Photoshop");
 });

@@ -1,5 +1,6 @@
 const enUS = {
   alternatives: {
+    linkTitle: "{{product}} alternatives",
     hub: "Open-source alternatives",
     title: "Open-source alternatives to {{product}}",
     workflow: "What you can do",

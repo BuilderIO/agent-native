@@ -2,6 +2,7 @@ import type { PluralLocaleMessages } from "./en-US";
 
 const esES = {
   alternatives: {
+    linkTitle: "Alternativas a {{product}}",
     hub: "Alternativas de código abierto",
     title: "Alternativas de código abierto a {{product}}",
     workflow: "Qué puedes hacer",

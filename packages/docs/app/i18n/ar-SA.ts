@@ -2,6 +2,7 @@ import type { PluralLocaleMessages } from "./en-US";
 
 const arSA = {
   alternatives: {
+    linkTitle: "بدائل {{product}}",
     hub: "بدائل مفتوحة المصدر",
     title: "بدائل مفتوحة المصدر لتطبيق {{product}}",
     workflow: "ما يمكنك فعله",

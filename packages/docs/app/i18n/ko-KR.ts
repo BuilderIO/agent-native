@@ -2,6 +2,7 @@ import type { PluralLocaleMessages } from "./en-US";
 
 const koKR = {
   alternatives: {
+    linkTitle: "{{product}} 대안",
     hub: "오픈 소스 대안",
     title: "{{product}} 대체 오픈 소스 앱",
     workflow: "주요 기능",

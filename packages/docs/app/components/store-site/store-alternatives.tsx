@@ -1,4 +1,4 @@
-import { useT } from "@agent-native/core/client/i18n";
+import { useLocale, useT } from "@agent-native/core/client/i18n";
 import {
   IconArrowLeft,
   IconArrowRight,
@@ -12,7 +12,11 @@ import {
   alternativesPath,
   type Comparison,
 } from "./store-alternatives-data";
-import { customizationLabel, type comparisonPage } from "./store-comparison";
+import {
+  customizationLabel,
+  guideTitle,
+  type comparisonPage,
+} from "./store-comparison";
 import { appGroups, canPromote, groupForApp } from "./store-content";
 import { DiagramTrial } from "./store-diagram-trial";
 import { listingText } from "./store-listing-copy";
@@ -37,7 +41,21 @@ const body =
 const link =
   "inline-flex items-center gap-2 text-sm font-medium text-[var(--b-text-primary)] hover:underline underline-offset-4";
 
+function useGuideTitle() {
+  const { locale } = useLocale();
+  const t = useT();
+  return (guide: Comparison) =>
+    guideTitle(
+      guide,
+      locale,
+      guide.slug === "tldraw"
+        ? t("alternatives.diagram.title")
+        : t("alternatives.linkTitle", { product: guide.name }),
+    );
+}
+
 function GuideLinks({ list }: { list: Comparison[] }) {
+  const titleFor = useGuideTitle();
   const path = useStorePath();
   return (
     <div className="grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -47,9 +65,8 @@ function GuideLinks({ list }: { list: Comparison[] }) {
           className="group flex min-w-0 items-center gap-3 rounded-xl p-3 text-[var(--b-text-primary)] no-underline hover:bg-[var(--b-bg-raised)] hover:no-underline"
           to={path(guide.path)}
         >
-          <AppIcon app={guide.apps[0]} size={44} />
           <span className="min-w-0 flex-1">
-            <span className="block font-semibold">{guide.name}</span>
+            <span className="block font-semibold">{titleFor(guide)}</span>
             <span className="block text-sm text-[var(--b-text-secondary)]">
               {guide.apps.map((app) => app.name).join(", ")}
             </span>
@@ -68,6 +85,7 @@ function GuideLinks({ list }: { list: Comparison[] }) {
 function Hub({ page }: { page: Page }) {
   const path = useStorePath();
   const t = useT();
+  const titleFor = useGuideTitle();
   const featured = alternatives
     .filter((guide) => canPromote(guide.apps[0].id))
     .slice(0, 2);
@@ -82,21 +100,19 @@ function Hub({ page }: { page: Page }) {
         <MacDownload />
       </div>
       <div className="grid gap-5 md:grid-cols-2">
-        {themedTiles(promos).map(
-          ({ item: { slug, name, apps, shot, path: href }, theme }) => (
-            <FeatureCard
-              key={slug}
-              name={name}
-              theme={theme}
-              action={t("alternatives.compare")}
-              image={shot.src}
-              dimensions={shot}
-              eager
-              summary={apps[0].name}
-              to={path(href)}
-            />
-          ),
-        )}
+        {themedTiles(promos).map(({ item, theme }) => (
+          <FeatureCard
+            key={item.slug}
+            name={titleFor(item)}
+            theme={theme}
+            action={t("alternatives.compare")}
+            image={item.shot.src}
+            dimensions={item.shot}
+            eager
+            summary={item.apps.map((app) => app.name).join(", ")}
+            to={path(item.path)}
+          />
+        ))}
       </div>
       {appGroups.map((group) => {
         const list = alternatives.filter(
@@ -252,7 +268,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         <div className="flex min-w-0 flex-col gap-5">
           <h1 className={title}>{page.title}</h1>
           <p className={body}>{page.description}</p>
-          {!page.choice && <StoreActions type="app" id={primary.id} />}
         </div>
         <Link
           to={path(first.path)}
@@ -275,19 +290,17 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       ) : (
         page.locale === "en-US" && <StoreTrial slug={guide.slug} />
       )}
-      {page.choice && (
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <Link
-            to={path(first.path)}
-            className="flex items-center gap-3 text-lg font-medium"
-          >
-            <AppIcon app={primary} size={40} />
-            {primary.name}
-            <IconArrowRight size={18} aria-hidden />
-          </Link>
-          <StoreActions type="app" id={primary.id} />
-        </div>
-      )}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <Link
+          to={path(first.path)}
+          className="flex items-center gap-3 text-lg font-medium"
+        >
+          <AppIcon app={primary} size={40} />
+          {primary.name}
+          <IconArrowRight size={18} aria-hidden />
+        </Link>
+        <StoreActions type="app" id={primary.id} />
+      </div>
       {decision && highlight && image && (
         <Link
           to={modHref(path, highlight)}

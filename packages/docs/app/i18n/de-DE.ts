@@ -2,6 +2,7 @@ import enUS from "./en-US";
 
 const deDE = {
   alternatives: {
+    linkTitle: "Alternativen zu {{product}}",
     hub: "Open-Source-Alternativen",
     title: "Open-Source-Alternativen zu {{product}}",
     workflow: "Funktionen",

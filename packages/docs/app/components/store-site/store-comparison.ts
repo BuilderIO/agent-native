@@ -20,6 +20,17 @@ export function customizationLabel(app: string) {
     " in your own words."
   );
 }
+export function guideTitle(
+  guide: Comparison,
+  locale: string,
+  fallback: string,
+) {
+  return (
+    (locale === "en-US" ? editorChoice(guide.slug)?.title : undefined) ??
+    fallback
+  );
+}
+
 export function comparisonPage(
   locale: DocsLocale,
   messages: Pick<typeof en, "store" | "alternatives">,
@@ -31,10 +42,15 @@ export function comparisonPage(
     locale === "en-US" && guide ? designComparison(guide.slug) : undefined;
   const choice =
     locale === "en-US" && guide ? editorChoice(guide.slug) : undefined;
-  const title =
-    choice?.title ??
-    (guide?.slug === "tldraw" ? copy.diagram.title : undefined) ??
-    (guide ? copy.title.replace("{{product}}", guide.name) : copy.hub);
+  const titleFor = (entry: Comparison, label: string) =>
+    guideTitle(
+      entry,
+      locale,
+      entry.slug === "tldraw"
+        ? copy.diagram.title
+        : label.replace("{{product}}", entry.name),
+    );
+  const title = guide ? titleFor(guide, copy.title) : copy.hub;
   const cover = guide ?? alternatives.at(0);
   if (!cover) throw new Error("The alternatives hub needs a featured guide");
   const primary =
@@ -95,7 +111,7 @@ export function comparisonPage(
         source: app.source,
       }))
     : alternatives.map((entry) => ({
-        name: entry.name,
+        name: titleFor(entry, copy.linkTitle),
         path: entry.path,
         description: entry.apps.map((app) => app.name).join(", "),
         features: undefined,
