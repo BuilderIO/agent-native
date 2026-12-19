@@ -71,18 +71,21 @@ const trials = [
   },
   {
     slug: "lightroom",
-    heading: "Which shot would you keep?", // i18n-ignore: English editorial exercise
-    image: "/store-preview/mods/lightcraft-blink-compare.webp",
-    width: 1280,
-    height: 800,
-    alt: "LightCraft comparing two versions of a purple flower at the same zoom",
+    heading: "Pick one frame and export just that photo", // i18n-ignore: English editorial exercise
+    image: "/store-preview/samples/lightcraft-compare.png",
+    width: 1440,
+    height: 960,
+    alt: "LightCraft shows the same lunar bootprint upright in frame 5877 and at an angle in 5878.",
     instructions:
-      "Pick two frames from one burst in LightCraft. In Compare, zoom to 100% on a detail that should be sharp, like the edge of a petal. With the Blink compare mod installed, choose View → Before/After → Blink Compare.",
+      "Import both photos in LightCraft. Select 5877 beside 5878 in the filmstrip and press Shift+C. Compare the angle of the heel. To alternate the frames in one pane, install the optional Blink Compare mod and choose View → Before/After → Blink Compare. Press Esc before rating so you can see which frame is active.",
     check:
-      "The two shots alternate in place. Watch the detail and read the Select or Candidate label when it looks sharpest. Press Esc to return to the pair and check the full composition before choosing.",
+      "With 5878 active, press 5 to give it five stars and P to pick it. File → Export still includes both photos. Cancel, press D and click just the 5878 thumbnail. Reopen Export and check that the button says “Export 1 Photo”.",
     caption: // i18n-ignore: English editorial exercise
-      "The example uses a simulated flower. Try your own burst to judge focus.",
-    samples: [],
+      "NASA / Buzz Aldrin, Apollo 11. In our LightCraft 0.22.0 test the exported JPEG kept the five-star rating. Its metadata didn’t include the Pick flag.",
+    samples: [
+      ["Frame 5877 (JPEG, 5.2 MB)", "AS11-40-5877.jpg"],
+      ["Frame 5878 (JPEG, 5.1 MB)", "AS11-40-5878.jpg"],
+    ] as const,
   },
   {
     slug: "word",

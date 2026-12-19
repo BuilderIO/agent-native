@@ -33,7 +33,16 @@ it.each(["lightroom"])(
   (slug) => {
     render(<StoreTrial slug={slug} />);
     const src = screen.getByRole("img").getAttribute("src");
-    expect(src).toContain("/store-preview/mods/");
+    // oracle-change: The exercise now uses a guest capture and both original photos.
+    expect(src).toBe("/store-preview/samples/lightcraft-compare.png");
+    for (const frame of ["5877", "5878"]) {
+      const link = screen.getByRole("link", { name: new RegExp(frame) });
+      expect(link.hasAttribute("download")).toBe(true);
+      const file = readFileSync(
+        resolve("public", "." + link.getAttribute("href")),
+      );
+      expect(file.readUInt16BE(0)).toBe(0xffd8);
+    }
     expect(readFileSync(resolve("public", "." + src)).length).toBeGreaterThan(
       0,
     );

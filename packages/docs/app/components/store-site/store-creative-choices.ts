@@ -139,6 +139,11 @@ export const creativeChoices = {
         "**Keep Classic for exact edit matching** when a job depends on Adobe profiles or AI masks. Export a reference image so you can compare skin tones and edges.",
       ],
       [
+        "Comparing two photos",
+        "**Shift+C opens Compare** with linked zoom and pan. C alone opens Crop. The optional Blink Compare mod alternates the two shots in place.",
+        "In Lightroom desktop, **choose Two up** in Compare and turn on Link Zoom. In Classic, press C in Library to see Select and Candidate side by side.",
+      ],
+      [
         "Sorting a shoot",
         "**Flag keepers and rejects** with P and X. Search for rating:>3 flag:pick to narrow hundreds of shots to four- and five-star picks.",
         "Classic keeps a desktop catalog. Sync a collection to **review picks on your phone** or on the web.",
@@ -172,6 +177,14 @@ export const creativeChoices = {
       },
     ],
     sources: [
+      {
+        label: "Compare photos in Lightroom desktop", // i18n-ignore: English editorial edition only.
+        url: "https://helpx.adobe.com/lightroom/desktop/organize-photos/compare-photos.html",
+      },
+      {
+        label: "Compare photos in Lightroom Classic", // i18n-ignore: English editorial edition only.
+        url: "https://helpx.adobe.com/lightroom-classic/desktop/viewing-photos/browse-compare-photos.html",
+      },
       {
         label: "What LightCraft imports from Lightroom Classic", // i18n-ignore: English editorial edition only.
         url: "https://github.com/storytold/lightcraft/blob/84fad67b66816941bd8b35adf86f60ec5155413c/docs/lightroom-catalog-import.md",
