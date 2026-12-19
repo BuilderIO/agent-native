@@ -183,13 +183,23 @@ const recent = (value?: string) => {
   return age >= 0 && age <= 30 * 86400000;
 };
 
+function originProblem(root: string, repo: string) {
+  try {
+    if (upstreamRepo(root)?.toLowerCase() !== repo) return "origin changed";
+  } catch (error) {
+    return String(error);
+  }
+}
+
 export function updateNotice(root: string, commit: string) {
   const last = status().last;
   if (!recent(last?.checked) || !Array.isArray(last.reports)) return;
-  return last.reports.find(
+  const report = last.reports.find(
     (row: { root?: string; commit?: string }) =>
       row.root === root && row.commit === commit,
-  )?.next;
+  );
+  if (report?.next && report.repo && !originProblem(root, report.repo))
+    return report.next;
 }
 
 class Interrupted extends Error {}
@@ -277,23 +287,22 @@ export async function checkUpdates(file?: string, scheduled = false) {
   const source = eligible.length ? await catalog(file) : undefined;
   return withAsyncLease(stateHome(), async () => {
     if (!due()) return { state: "skipped", reason: "not due" };
-    const reports = [];
+    const pending = [];
     for (const app of eligible) {
       if (!source) break;
       const { data, origin } = source;
       const target = { app: app.id, root: app.root };
       try {
         const { common } = rootOf(app.root);
-        reports.push(
+        pending.push(
           await withAsyncLease(common, async () => {
             const dirty = () => git(app.root, ["status", "--porcelain"]);
             if (dirty()) return { ...target, skipped: "dirty" };
             if (origin === "cache" || origin === "bundled")
               return { ...target, skipped: "offline" };
-            const repo = upstreamRepo(app.root);
+            const repo = upstreamRepo(app.root)?.toLowerCase();
             const listing = data.apps.find(
-              (a) =>
-                a.id === app.id && a.repo.toLowerCase() === repo?.toLowerCase(),
+              (a) => a.id === app.id && a.repo.toLowerCase() === repo,
             );
             if (listing) {
               if (!(await originReachable(app.root)))
@@ -307,6 +316,7 @@ export async function checkUpdates(file?: string, scheduled = false) {
             const mods = state.mods
               .filter(
                 (m) =>
+                  listing &&
                   m.alias &&
                   data.mods.some(
                     (row) =>
@@ -320,6 +330,7 @@ export async function checkUpdates(file?: string, scheduled = false) {
             const changes = [...(upstream === true ? ["app"] : []), ...mods];
             return {
               ...target,
+              repo: listing?.repo.toLowerCase(),
               commit: state.commit,
               upstream,
               ...(upstream === true && { current: app.base, latest }),
@@ -343,9 +354,16 @@ export async function checkUpdates(file?: string, scheduled = false) {
         );
       } catch (error) {
         if (error instanceof Interrupted) throw error;
-        reports.push({ ...target, skipped: String(error) });
+        pending.push({ ...target, skipped: String(error) });
       }
     }
+    // Another app's probe can still be pending when an earlier origin changes.
+    const reports = pending.map((row) => {
+      if (!("repo" in row) || !row.repo) return row;
+      const { app, root, repo } = row;
+      const skipped = originProblem(root, repo);
+      return skipped ? { app, root, skipped } : row;
+    });
     const last = { checked: new Date().toISOString(), reports, warnings };
     const info = status();
     if (info.enabled)
