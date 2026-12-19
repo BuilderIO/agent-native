@@ -1,3 +1,5 @@
+import { canPromote } from "./store-content";
+
 export const mods = [
   { id: "simple-sidebar", app: "t3", width: 960, height: 600 },
   { id: "mail-priority-inbox", app: "mail", width: 1440, height: 900 },
@@ -803,7 +805,7 @@ export function modImage(mod: Mod) {
     return "/store-preview/mods/squoosh-batch-compression-detail.webp";
   return "width" in mod ? "/store-preview/mods/" + mod.id + ".webp" : undefined;
 }
-export const featuredMods = [
+export const illustratedMods = [
   "photocraft-darkroom",
   "pdfcraft-find-blanks",
   "zed-open-workspace",
@@ -920,6 +922,10 @@ export const featuredMods = [
   "wordcraft-check-acronyms",
   "wordcraft-find-repeats",
 ].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
+
+export const featuredMods = illustratedMods.filter(
+  (mod) => canPromote(mod.app) && modImage(mod),
+);
 
 export const showcasePairs = [
   ["figcraft-classic-tools", "excalidraw-code-window"],

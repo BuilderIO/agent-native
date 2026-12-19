@@ -1,7 +1,7 @@
 import { useT } from "@agent-native/core/client/i18n";
 import {
   IconArrowRight,
-  IconBrandAppleFilled,
+  IconDownload,
   IconBrandMeta,
 } from "@tabler/icons-react";
 import type { ReactNode } from "react";
@@ -18,9 +18,8 @@ import { Fingerprint } from "./home-fingerprint";
 import { AppPlayer, FeatureRow, LiveFilm } from "./home-media";
 import { DirectRoute, ManualRoute } from "./home-routes";
 import { ModCliSection } from "./mod-cli-section";
-import { homeRows } from "./store-content";
 import { useDesktopDownloadPath, useStorePath } from "./store-site-flag";
-import { AppRows, FeaturedApps } from "./store-tiles";
+import { FeaturedApps } from "./store-tiles";
 
 import "./home.css";
 
@@ -100,8 +99,8 @@ function Hero() {
           </p>
           <div className="mt-[var(--spacing-3)] flex flex-wrap justify-center gap-[var(--spacing-3)]">
             <Button variant="cta" icon={null} href={download} className={btn}>
-              <IconBrandAppleFilled size={16} aria-hidden="true" />
-              {t("store.download")}
+              <IconDownload size={16} aria-hidden="true" />
+              {t("header.download")}
             </Button>
             <Button
               variant="secondary"
@@ -175,7 +174,6 @@ function Catalog() {
           </Link>
         </div>
         <FeaturedApps />
-        <AppRows list={homeRows} scroll />
       </GridInner>
     </PageSection>
   );
@@ -357,8 +355,8 @@ function Closing() {
           </p>
           <div className="mt-[var(--spacing-4)] flex flex-wrap gap-[var(--spacing-3)]">
             <Button variant="cta" icon={null} href={download} className={btn}>
-              <IconBrandAppleFilled size={16} aria-hidden="true" />
-              {t("store.download")}
+              <IconDownload size={16} aria-hidden="true" />
+              {t("header.download")}
             </Button>
             <Button
               variant="secondary"

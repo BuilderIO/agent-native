@@ -688,6 +688,7 @@ const esES = {
     pickerMod: "Señala al agente qué elemento de la página debe cambiar.",
     cornersMod: "Redondea menos las esquinas de botones y campos.",
     scrollMod: "Agarra las barras de desplazamiento con facilidad.",
+    craftTagline: "Alternativa de código abierto a {{product}}",
     summaries: {
       opendesign: "Fija comentarios en un prototipo.",
       pireel: "Edita vídeos y subtítulos en tu Mac.",
@@ -3069,13 +3070,19 @@ const esES = {
     },
   },
   downloadPage: {
+    mobileTitle: "Continúa en tu ordenador",
+    copyDesktop: "Copiar enlace de escritorio",
+    afterInstall: "Después de instalar",
+    findApp: "Buscar {{app}} en la tienda",
+    notAvailable: "No disponible",
+    cached: "Versión guardada {{version}}.",
     getNotified: "Recibir un aviso",
     title: "Descargar Agent-Native",
     body: "Disponible para Mac con chip de Apple. Apúntate a la lista de espera de Windows o Linux para recibir un correo cuando tu versión esté disponible.",
     bodyWithIntel:
       "Disponible para Mac con chip de Apple o Intel. Apúntate a la lista de espera de Windows o Linux para recibir un correo cuando tu versión esté disponible.",
     bodyWithLinux:
-      "Disponible para Mac y Linux. Apúntate a la lista de espera de Windows para recibir un correo cuando tu versión esté disponible.",
+      "Disponible para {{mac}} y Linux. Apúntate a la lista de espera de Windows para recibir un correo cuando tu versión esté disponible.",
     installLinux:
       "Haz ejecutable el archivo .AppImage descargado con chmod +x y ábrelo.",
     joined:

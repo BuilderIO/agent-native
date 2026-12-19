@@ -57,7 +57,9 @@ it.each(mods.filter(hasModDetail))(
     ).toBeTruthy();
     expect(
       screen
-        .getByRole("link", { name: "store.openInAgentNative" })
+        .getByRole("link", {
+          name: "openApp" in mod ? "store.open" : "store.openInAgentNative",
+        })
         .getAttribute("href"),
     ).toBe(
       "openApp" in mod

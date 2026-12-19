@@ -68,10 +68,12 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain('href="agentnative-app://store/app/photocraft"');
   expect(html).toContain("layered PSD");
   expect(html).toContain("Work in layers to change one part");
+  expect(html).toContain("Open source Adobe Photoshop alternative");
   // oracle-change: The actual migration test is now the lead, without generic FAQs.
   expect(html).toContain(page.description);
   expect(html).not.toContain("How can I customize");
-  expect(html.indexOf('href="/download/"')).toBeLessThan(
+  expect(html).toContain('href="/download/#store=app/photocraft"');
+  expect(html.indexOf('href="/download/#store=app/photocraft"')).toBeLessThan(
     html.indexOf('href="agentnative-app:'),
   );
   const pages = buildAlternativesPages(undefined);

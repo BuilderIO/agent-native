@@ -30,6 +30,7 @@ import { useAssistantReady } from "../shell-ready";
 import { buildSearchIndexAsync, type SearchEntry } from "./docs-content";
 import { docsPathForSlug } from "./docs-locale";
 import { storeApps } from "./store-site/store-content";
+import { listingText } from "./store-site/store-listing-copy";
 import { useModCopy } from "./store-site/store-mods-copy";
 import { mods } from "./store-site/store-mods-data";
 import { modHref } from "./store-site/store-pages";
@@ -181,7 +182,7 @@ export function SearchModal({
               path: storePath("/apps/store/" + app.id),
               section: app.name,
               sectionId: "",
-              text: t(`store.summaries.${app.id}`),
+              text: listingText(app.id, t).description,
               keywords: app.id + " " + app.category,
             }),
           ),

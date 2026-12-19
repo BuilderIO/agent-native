@@ -692,6 +692,7 @@ const frFR = {
     pickerMod: "Indiquez à votre agent quel élément modifier sur la page.",
     cornersMod: "Réduisez l’arrondi des boutons et des champs.",
     scrollMod: "Saisissez plus facilement les barres de défilement.",
+    craftTagline: "Alternative open source à {{product}}",
     summaries: {
       opendesign: "Annotez un prototype.",
       pireel: "Montez des vidéos et modifiez les sous-titres sur Mac.",
@@ -3089,13 +3090,19 @@ const frFR = {
     },
   },
   downloadPage: {
+    mobileTitle: "Continuez sur votre ordinateur",
+    copyDesktop: "Copier le lien pour ordinateur",
+    afterInstall: "Après l’installation",
+    findApp: "Trouver {{app}} dans le Store",
+    notAvailable: "Indisponible",
+    cached: "Version enregistrée {{version}}.",
     getNotified: "Me prévenir",
     title: "Télécharger Agent-Native",
     body: "Disponible sur Mac avec puce Apple. Inscrivez-vous ci-dessous pour recevoir un e-mail dès la sortie de la version Windows ou Linux.",
     bodyWithIntel:
       "Disponible sur Mac avec puce Apple ou Intel. Inscrivez-vous ci-dessous pour recevoir un e-mail dès la sortie de la version Windows ou Linux.",
     bodyWithLinux:
-      "Disponible sur Mac et Linux. Inscrivez-vous ci-dessous pour recevoir un e-mail dès la sortie de la version Windows.",
+      "Disponible sur {{mac}} et Linux. Inscrivez-vous ci-dessous pour recevoir un e-mail dès la sortie de la version Windows.",
     installLinux:
       "Rendez le fichier .AppImage téléchargé exécutable avec chmod +x, puis lancez-le.",
     joined:

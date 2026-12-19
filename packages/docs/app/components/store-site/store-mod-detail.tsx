@@ -4,6 +4,7 @@ import { Link } from "react-router";
 
 import { TabItem } from "../website-redesign/ds/tab-item";
 import { apps } from "./store-content";
+import { modHostText } from "./store-listing-copy";
 import {
   modDetail,
   type ModArtwork,
@@ -78,6 +79,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   if (!detail || !app) return null;
 
   const name = copy.name(mod.id);
+  const { host } = modHostText(app, detail.alternative, t);
   const sister = "id" in detail ? detail.sister : undefined;
   const sibling = sister && apps.find((entry) => entry.id === sister.app);
   return (
@@ -101,12 +103,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
               className="text-sm hover:underline"
               to={path(`/apps/store/${app.id}`)}
             >
-              {detail.alternative
-                ? t("store.modDetail.alternative", {
-                    app: app.name,
-                    product: detail.alternative,
-                  })
-                : app.name}
+              {host}
             </Link>
           </div>
         </div>

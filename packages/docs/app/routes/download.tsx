@@ -15,8 +15,17 @@ import {
   type TablerIcon,
 } from "@tabler/icons-react";
 import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
+import { Link, useLocation } from "react-router";
 
 import { isBetaDocsDeployment } from "../components/deployment-links";
+import { readStoreDestination } from "../components/store-site/store-destination";
+import { useModCopy } from "../components/store-site/store-mods-copy";
+import { CopyDesktopLink } from "../components/store-site/store-open";
+import { modHref } from "../components/store-site/store-pages";
+import {
+  useStorePath,
+  useMobileDevice,
+} from "../components/store-site/store-site-flag";
 import { trackEvent } from "../components/TemplateCard";
 import {
   Popover,
@@ -65,6 +74,7 @@ const GRID_META_CLASS =
   "font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] text-[var(--b-text-muted)]";
 
 interface Manifest {
+  stale?: boolean;
   version: string;
   tag: string;
   pub_date: string | null;
@@ -87,6 +97,7 @@ function isManifestAsset(value: unknown): value is Manifest["assets"][number] {
   return (
     typeof asset.name === "string" &&
     typeof asset.url === "string" &&
+    asset.url.startsWith("https://") &&
     typeof asset.size === "number" &&
     typeof asset.kind === "string"
   );
@@ -114,7 +125,33 @@ function readCachedManifest(channel: DesktopReleaseChannel): Manifest | null {
     const cached = window.localStorage.getItem(manifestStorageKey(channel));
     if (!cached) return null;
     const parsed: unknown = JSON.parse(cached);
-    return isManifest(parsed) ? parsed : null;
+    if (
+      !isManifest(parsed) ||
+      !parsed.assets.some((asset) =>
+        DOWNLOAD_OPTIONS.some((option) => option.kind === asset.kind),
+      )
+    )
+      return null;
+    // Offline fallback links must still point at the exact published release.
+    const base =
+      "https://github.com/BuilderIO/agent-native-desktop-releases/releases/download/" +
+      parsed.tag +
+      "/";
+    const tagPattern =
+      channel === "nightly"
+        ? /^v\d+\.\d+\.\d+-nightly[.+\w-]*$/
+        : /^v\d+\.\d+\.\d+$/;
+    return tagPattern.test(parsed.tag) &&
+      parsed.tag === "v" + parsed.version &&
+      parsed.assets.every(
+        (asset) =>
+          !DOWNLOAD_OPTIONS.some((option) => option.kind === asset.kind) ||
+          (asset.url.startsWith(base) &&
+            decodeURIComponent(asset.url.slice(base.length)) === asset.name &&
+            !/[\\/?#]/.test(asset.name)),
+      )
+      ? parsed
+      : null;
   } catch {
     return null;
   }
@@ -413,6 +450,88 @@ function CreateCommandBlock() {
 }
 
 export default function DownloadPage() {
+  const mobile = useMobileDevice();
+  const { hash } = useLocation();
+  const path = useStorePath();
+  const t = useT();
+  const copy = useModCopy();
+  // Fragments are client-only. Keep the first render identical to prerender.
+  const selection =
+    mobile === undefined ? undefined : readStoreDestination(hash);
+  const name = selection?.mod
+    ? copy.name(selection.mod.id)
+    : selection?.app.name;
+  const listing = selection && (
+    <Link
+      className="underline! underline-offset-4"
+      to={
+        selection.mod
+          ? modHref(path, selection.mod)
+          : path("/apps/store/" + selection.app.id)
+      }
+    >
+      {selection.mod && selection.app.name + " · "}
+      {name}
+    </Link>
+  );
+  if (mobile) {
+    const href = path("/download") + (selection?.hash ?? "");
+    return (
+      <div className="builder-brand-tokens">
+        <PageSection>
+          <GridInner className="flex flex-col items-center gap-6 px-[var(--spacing-6)] py-[var(--spacing-24)] text-center">
+            <h1 className="m-0 text-[length:var(--b-t-heading-3)] font-medium">
+              {t("downloadPage.mobileTitle")}
+            </h1>
+            {listing}
+            <CopyDesktopLink key={href} href={href} />
+            <Link
+              to={path("/apps")}
+              className="text-sm underline! underline-offset-4"
+            >
+              {t("store.browseAll")}
+            </Link>
+          </GridInner>
+        </PageSection>
+      </div>
+    );
+  }
+  return (
+    <DesktopDownload ready={mobile === false} selected={!!selection}>
+      {selection && (
+        <div className="flex flex-col items-center gap-3 text-sm">
+          {listing}
+          <div className="flex flex-wrap justify-center items-center gap-3 text-[var(--b-text-secondary)]">
+            {t("downloadPage.afterInstall")}
+            <Button
+              variant="secondary"
+              href={selection.desktop}
+              icon={null}
+              className="whitespace-normal!"
+            >
+              <IconAppWindow size={16} aria-hidden />
+              {selection.search
+                ? t("downloadPage.findApp", { app: selection.app.name })
+                : t("store.open", {
+                    app: selection.directMod ? name : selection.app.name,
+                  })}
+            </Button>
+          </div>
+        </div>
+      )}
+    </DesktopDownload>
+  );
+}
+
+function DesktopDownload({
+  ready,
+  selected,
+  children,
+}: {
+  ready: boolean;
+  selected: boolean;
+  children: React.ReactNode;
+}) {
   const t = useT();
   const [channel, setChannel] = useState<DesktopReleaseChannel>(() =>
     isBetaDocsDeployment() ? "nightly" : "production",
@@ -438,9 +557,9 @@ export default function DownloadPage() {
   }, []);
 
   useEffect(() => {
+    if (!ready) return;
     let cancelled = false;
-    const cachedManifest = readCachedManifest(channel);
-    setManifest(cachedManifest);
+    if (!manifestRequest) setManifest(readCachedManifest(channel));
     setManifestError(false);
     setMountResolutionError(false);
     let manifestUrl: string;
@@ -452,16 +571,17 @@ export default function DownloadPage() {
           : latestJsonUrl;
     } catch (error) {
       if (!(error instanceof WorkspaceAppMountResolutionError)) throw error;
-      if (!cachedManifest) {
-        setManifestError(true);
-        setMountResolutionError(true);
-      }
+      setManifestError(true);
+      setMountResolutionError(true);
       return () => {
         cancelled = true;
       };
     }
 
-    fetch(manifestUrl)
+    const request = manifestRequest
+      ? fetch(manifestUrl, { cache: "reload" })
+      : fetch(manifestUrl);
+    request
       .then((response) =>
         response.ok ? response.json() : Promise.reject(new Error("failed")),
       )
@@ -469,17 +589,17 @@ export default function DownloadPage() {
         if (!isManifest(json)) throw new Error("invalid manifest");
         if (!cancelled) {
           setManifest(json);
-          setManifestError(false);
+          setManifestError(json.stale === true);
           writeCachedManifest(channel, json);
         }
       })
       .catch(() => {
-        if (!cancelled && !cachedManifest) setManifestError(true);
+        if (!cancelled) setManifestError(true);
       });
     return () => {
       cancelled = true;
     };
-  }, [channel, manifestRequest]);
+  }, [channel, manifestRequest, ready]);
 
   const isNightly = channel === "nightly";
   // Browsers do not reliably report Mac CPU architecture (Safari on Apple
@@ -506,13 +626,16 @@ export default function DownloadPage() {
     !isDesktopApp &&
     (visitorOS === "Windows" ||
       (visitorOS === "Linux" && !linuxLive && !!manifest));
-  const releaseStatus = mountResolutionError
-    ? null
-    : manifestError
-      ? t("downloadPage.loadError")
-      : !manifest
-        ? t("downloadPage.checkingRelease")
-        : null;
+  const releaseStatus =
+    manifestError && manifest
+      ? t("downloadPage.cached", { version: manifest.version })
+      : mountResolutionError
+        ? null
+        : manifestError
+          ? t("downloadPage.loadError")
+          : !manifest
+            ? t("downloadPage.checkingRelease")
+            : null;
   const fallbackOption = visitorOptions.at(0) ?? null;
   const primaryLabel = fallbackOption
     ? t(fallbackOption.primaryLabelKey)
@@ -530,11 +653,11 @@ export default function DownloadPage() {
     setManifest(null);
     setManifestError(false);
     setConfirmedDownload(null);
+    setManifestRequest(0);
     setChannel(nextChannel);
   }
 
   function handleRetry() {
-    setManifest(null);
     setManifestError(false);
     setConfirmedDownload(null);
     setManifestRequest((request) => request + 1);
@@ -601,7 +724,7 @@ export default function DownloadPage() {
   function primaryButtonContentFor(option: DownloadOption) {
     const label = optionStarted(option)
       ? t("downloadPage.downloadStarted")
-      : isDesktopApp && visitorOptions.length === 1
+      : isDesktopApp && !selected && visitorOptions.length === 1
         ? t("downloadPage.downloadInstaller")
         : t(option.primaryLabelKey);
     return optionStarted(option) ? (
@@ -640,19 +763,23 @@ export default function DownloadPage() {
             </h1>
             <AppStatusBadge appId="desktop" />
           </div>
-          <p className="m-0 max-w-[560px] font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-paragraph-1)] leading-[1.4] text-[var(--b-text-secondary)]">
-            {t(
-              linuxLive
-                ? "downloadPage.bodyWithLinux"
-                : intelOption
-                  ? "downloadPage.bodyWithIntel"
-                  : "downloadPage.body",
-            )}
-          </p>
+          {appleOption && (
+            <p className="m-0 max-w-[560px] font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-paragraph-1)] leading-[1.4] text-[var(--b-text-secondary)]">
+              {linuxLive
+                ? t("downloadPage.bodyWithLinux", {
+                    mac: intelOption ? "Mac" : "Mac (Apple Silicon)",
+                  })
+                : t(
+                    intelOption
+                      ? "downloadPage.bodyWithIntel"
+                      : "downloadPage.body",
+                  )}
+            </p>
+          )}
 
           <div className="mt-[var(--spacing-4)] flex flex-col items-center gap-[var(--spacing-3)]">
             <div className="flex flex-wrap items-center justify-center gap-[var(--spacing-3)]">
-              {isDesktopApp && (
+              {isDesktopApp && !selected && (
                 <Button
                   variant="cta"
                   icon={null}
@@ -670,7 +797,11 @@ export default function DownloadPage() {
                 visitorOptions.map((option, index) => (
                   <Button
                     key={option.kind}
-                    variant={isDesktopApp || index > 0 ? "secondary" : "cta"}
+                    variant={
+                      (isDesktopApp && !selected) || index > 0
+                        ? "secondary"
+                        : "cta"
+                    }
                     icon={null}
                     href={option.asset.url}
                     target="_blank"
@@ -707,10 +838,22 @@ export default function DownloadPage() {
               <span key={option.kind}>{installHelpFor(option, "primary")}</span>
             ))}
 
-            <div className="flex min-h-4 items-center font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] text-[var(--b-text-secondary)]">
-              {releaseStatus && <span>{releaseStatus}</span>}
+            <div className="flex items-center font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] text-[var(--b-text-secondary)]">
+              {releaseStatus && <span role="status">{releaseStatus}</span>}
+              {manifestError &&
+                !mountResolutionError &&
+                (manifest || showHeroWaitlist) && (
+                  <Button
+                    variant="tertiary"
+                    className="text-[var(--b-text-primary)]! underline! underline-offset-4"
+                    onClick={handleRetry}
+                  >
+                    {t("downloadPage.retry")}
+                  </Button>
+                )}
             </div>
           </div>
+          {children}
         </GridInner>
       </PageSection>
 
@@ -793,7 +936,9 @@ export default function DownloadPage() {
                             {t("downloadPage.platforms.mac.gridAlternative")}
                           </span>
                           <span className={GRID_META_CLASS}>
-                            {t("downloadPage.comingSoon")}
+                            {manifest || manifestError
+                              ? t("downloadPage.notAvailable")
+                              : null}
                           </span>
                         </div>
                       )}

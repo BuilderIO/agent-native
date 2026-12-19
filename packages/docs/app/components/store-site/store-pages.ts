@@ -13,7 +13,8 @@ import {
   isLinuxOnly,
   storeApps,
 } from "./store-content";
-import { listingCopy } from "./store-listing-copy";
+import { storeDownloadHash } from "./store-destination";
+import { listingCopy, listingText, modHostText } from "./store-listing-copy";
 import {
   hasPublicModPage,
   isModIndexable,
@@ -49,19 +50,16 @@ export function storeModPage(mod: Mod, copy = enUS.store) {
   if (!app || !detail)
     throw new Error("Missing Store mod detail for " + mod.id);
   const name = modName(mod.id);
-  const host = detail.alternative
-    ? copy.modDetail.alternative
-        .replace("{{app}}", app.name)
-        .replace("{{product}}", detail.alternative)
-    : app.name;
+  const { host, comparison } = modHostText(app, detail.alternative, copy);
   const title =
     "id" in detail
       ? detail.task +
         " · " +
-        copy.modDetail.alternativeTitle.replace(
-          "{{product}}",
-          detail.alternative,
-        )
+        (comparison ??
+          copy.modDetail.alternativeTitle.replace(
+            "{{product}}",
+            detail.alternative,
+          ))
       : name + " · " + host + " · Agent-Native";
   const summaries: Partial<Record<Mod["id"], string>> = copy.modSummaries;
   const summary = summaries[mod.id] ?? modSummary(mod.id);
@@ -117,7 +115,7 @@ function modMarkdown(
     "",
     messages.store.modDetail.customize,
     "",
-    `[${messages.store.download}](${path("/download/")})`,
+    `[${messages.store.download}](${path("/download/") + storeDownloadHash({ type: "mod", id: mod.id })})`,
     "",
     ...("id" in detail && detail.before
       ? [`![${detail.before.alt}](${detail.before.screenshot})`, ""]
@@ -179,12 +177,12 @@ export function storeSharePath(url: URL) {
 }
 
 export function storeAppPage(app: App, copy = enUS.store) {
-  const description = copy.summaries[app.id as keyof typeof copy.summaries];
+  const { comparison, description } = listingText(app.id, copy);
   return {
     path: sitePathForLocale("/apps/store/" + app.id),
     title: app.name.startsWith("Agent-Native ")
       ? app.name
-      : app.name + " · Agent-Native",
+      : [app.name, comparison, "Agent-Native"].filter(Boolean).join(" · "),
     description,
     listed: storeApps.some((entry) => entry.id === app.id),
   };
@@ -268,7 +266,7 @@ export function buildStorePages(storeFlag: string | undefined) {
           (guide) => "- " + comparisonLink(guide),
         ),
         ...(app.source ? [`- [${enUS.store.source}](${app.source})`] : []),
-        `- [${isLinuxOnly(app.id) ? enUS.downloadPage.platforms.linux.primary : enUS.store.download}](/download/)`,
+        `- [${isLinuxOnly(app.id) ? enUS.downloadPage.platforms.linux.primary : enUS.store.download}](/download/${storeDownloadHash({ type: "app", id: app.id })})`,
         `- [${enUS.store.all}](/apps/)`,
         "",
       ].join("\n"),

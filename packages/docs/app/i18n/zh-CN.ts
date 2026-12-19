@@ -610,6 +610,7 @@ const zhCN = {
     pickerMod: "指出要让智能体修改的页面元素。",
     cornersMod: "减少按钮和输入框的圆角。",
     scrollMod: "让滚动条更容易拖动。",
+    craftTagline: "{{product}} 的开源替代品",
     summaries: {
       opendesign: "直接在原型上标注反馈。",
       pireel: "在 Mac 上编辑视频和字幕。",
@@ -2875,13 +2876,19 @@ const zhCN = {
     },
   },
   downloadPage: {
+    mobileTitle: "在电脑上继续",
+    copyDesktop: "复制桌面版链接",
+    afterInstall: "安装后",
+    findApp: "在商店中查找 {{app}}",
+    notAvailable: "暂不可用",
+    cached: "正在显示已保存的版本 {{version}}。",
     getNotified: "接收通知",
     title: "下载 Agent-Native",
     body: "目前支持搭载 Apple 芯片的 Mac。加入下方的 Windows 或 Linux 候补名单，版本发布时我们会通过邮件通知你。",
     bodyWithIntel:
       "目前支持搭载 Apple 芯片或 Intel 芯片的 Mac。加入下方的 Windows 或 Linux 候补名单，版本发布时我们会通过邮件通知你。",
     bodyWithLinux:
-      "目前支持 Mac 和 Linux。加入下方的 Windows 候补名单，版本发布时我们会通过邮件通知你。",
+      "目前支持 {{mac}} 和 Linux。加入下方的 Windows 候补名单，版本发布时我们会通过邮件通知你。",
     installLinux: "使用 chmod +x 让下载的 .AppImage 文件可执行，然后运行它。",
     joined: "已加入候补名单。版本发布时我们会发送邮件通知你。",
     openDesktop: "打开 Agent-Native",

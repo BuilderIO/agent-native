@@ -661,6 +661,7 @@ const arSA = {
     pickerMod: "أشر إلى عنصر الصفحة الذي تريد من الوكيل تغييره.",
     cornersMod: "اجعل زوايا الأزرار والحقول أكثر حدة.",
     scrollMod: "اسحب أشرطة التمرير بسهولة أكبر.",
+    craftTagline: "بديل مفتوح المصدر لـ {{product}}",
     summaries: {
       opendesign: "ثبّت الملاحظات على النموذج الأولي.",
       pireel: "حرّر الفيديو والترجمة على جهاز Mac.",
@@ -2988,13 +2989,19 @@ const arSA = {
     },
   },
   downloadPage: {
+    mobileTitle: "تابع على جهاز الكمبيوتر",
+    copyDesktop: "نسخ رابط سطح المكتب",
+    afterInstall: "بعد التثبيت",
+    findApp: "ابحث عن {{app}} في المتجر",
+    notAvailable: "غير متاح",
+    cached: "يتم عرض الإصدار المحفوظ {{version}}.",
     getNotified: "أعلمني",
     title: "تنزيل Agent-Native",
     body: "متاح لأجهزة Mac المزودة بشرائح Apple. انضم أدناه إلى قائمة انتظار Windows أو Linux لتلقي رسالة بريد إلكتروني عند توفر إصدارك.",
     bodyWithIntel:
       "متاح لأجهزة Mac المزودة بشرائح Apple أو Intel. انضم أدناه إلى قائمة انتظار Windows أو Linux لتلقي رسالة بريد إلكتروني عند توفر إصدارك.",
     bodyWithLinux:
-      "متاح لأجهزة Mac وLinux. انضم أدناه إلى قائمة انتظار Windows لتلقي رسالة بريد إلكتروني عند توفر إصدارك.",
+      "متاح لأجهزة {{mac}} وLinux. انضم أدناه إلى قائمة انتظار Windows لتلقي رسالة بريد إلكتروني عند توفر إصدارك.",
     installLinux:
       "اجعل ملف ‎.AppImage الذي نزّلته قابلاً للتنفيذ باستخدام chmod +x، ثم شغّله.",
     joined:

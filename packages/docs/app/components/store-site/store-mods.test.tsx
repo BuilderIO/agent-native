@@ -99,6 +99,15 @@ it("renders the complete unique default listing on the server", () => {
   }
 });
 
+it.each(["mail", "calendar", "clips", "design"] as const)(
+  "lists every %s mod without promoting it in the Store",
+  (appId) => {
+    const { container } = browser({ appId });
+    expectEachModOnce(container, modsForApp(appId));
+    expect(promoPairs(container)).toEqual([]);
+  },
+);
+
 it("keeps a single app filter to its own mods without interspersed pairs", () => {
   const list = modsForApp("figcraft");
   const { container } = browser({ appId: "figcraft" });

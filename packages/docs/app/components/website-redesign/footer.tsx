@@ -5,7 +5,10 @@ import { Link } from "react-router";
 
 import { ARTICLES_BASE, USE_CASES_BASE } from "../../../lib/site-content";
 import { firstPartyAppUrl } from "../deployment-links";
-import { useStorePath } from "../store-site/store-site-flag";
+import {
+  useStorePath,
+  useDesktopDownloadPath,
+} from "../store-site/store-site-flag";
 import { controlSurfaceClassName, ThemeIconButton } from "./ds/icon-button";
 import { LanguagePicker } from "./ds/language-picker";
 import { Logo } from "./ds/logo";
@@ -25,6 +28,7 @@ interface FooterColumn {
 function footerColumns(
   t: (key: string) => string,
   path: (path: string) => string,
+  download: string,
 ): FooterColumn[] {
   return [
     {
@@ -33,7 +37,7 @@ function footerColumns(
         { label: t("store.browseAll"), href: path("/apps") },
         { label: t("guides.mods"), href: path("/apps/mods") },
         { label: t("alternatives.hub"), href: path("/apps/alternatives") },
-        { label: t("homepage.footer.download"), href: path("/download") },
+        { label: t("homepage.footer.download"), href: download },
         { label: t("homepage.footer.docs"), href: path("/docs/desktop") },
       ],
     },
@@ -108,7 +112,7 @@ function FooterNavLink({ label, href, external }: FooterLink) {
 export function Footer() {
   const t = useT();
   const storePath = useStorePath();
-  const columns = footerColumns(t, storePath);
+  const columns = footerColumns(t, storePath, useDesktopDownloadPath());
   const companyTitle = t("homepage.footer.company");
   const cookieSettingsLabel = t("consentBanner.cookieSettings"); // i18n-key-ignore: a core catalog key, translated with the banner
 

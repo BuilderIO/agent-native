@@ -1,6 +1,13 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
-import { Children, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  Children,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 
 const control =
   "absolute top-1/2 z-10 grid size-9 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] text-[var(--b-text-primary)] shadow-sm hover:bg-[var(--b-bg-raised)] aria-disabled:pointer-events-none aria-disabled:opacity-0 aria-disabled:focus-visible:opacity-60";
@@ -14,14 +21,18 @@ function compactRows(count: number) {
   return "grid-rows-3";
 }
 
+// Keep only the last Featured position in this document. A fresh navigation
+// has a new router key, so it still opens at the first pair.
+let lastPosition: { key: string; left: number } | undefined;
+
 export function Rail({
   children,
   compact = false,
-  featured = false,
+  restoreKey,
 }: {
   children: ReactNode;
   compact?: boolean;
-  featured?: boolean;
+  restoreKey?: string;
 }) {
   const t = useT();
   const rail = useRef<HTMLUListElement>(null);
@@ -29,6 +40,16 @@ export function Rail({
   const count = items.length;
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(true);
+  useLayoutEffect(() => {
+    const node = rail.current;
+    if (!node || !restoreKey) return;
+    if (lastPosition?.key === restoreKey && lastPosition.left) {
+      node.scrollTo({ left: lastPosition.left, behavior: "instant" });
+    }
+    return () => {
+      lastPosition = { key: restoreKey, left: node.scrollLeft };
+    };
+  }, [restoreKey]);
   useEffect(() => {
     const node = rail.current;
     if (!node || typeof ResizeObserver === "undefined") return;
@@ -64,7 +85,7 @@ export function Rail({
     <div className="relative min-w-0">
       <ul
         ref={rail}
-        className={`m-0 grid grid-flow-col auto-cols-[100%] ${featured ? "" : "sm:auto-cols-[calc((100%-1rem)/2)]"} list-none snap-x snap-mandatory gap-x-4 overflow-x-auto overscroll-x-contain p-0 py-1 motion-safe:scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${layout}`}
+        className={`m-0 grid grid-flow-col auto-cols-[100%] sm:auto-cols-[calc((100%-1rem)/2)] list-none snap-x snap-mandatory gap-x-4 overflow-x-auto overscroll-x-contain p-0 py-1 motion-safe:scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${layout}`}
       >
         {/* Snap targets belong to slots. Otherwise the browser follows the
             first server-rendered item when the visit order takes over. */}

@@ -679,6 +679,7 @@ const enUS = {
     pickerMod: "Point to a page element to show your agent what to change.",
     cornersMod: "Give buttons and fields sharper corners.",
     scrollMod: "Make scrollbars easier to grab.",
+    craftTagline: "Open source {{product}} alternative",
     summaries: {
       opendesign: "Pin feedback to a prototype.",
       pireel: "Edit video and captions on your Mac.",
@@ -3013,13 +3014,19 @@ const enUS = {
     },
   },
   downloadPage: {
+    mobileTitle: "Continue on your computer",
+    copyDesktop: "Copy desktop link",
+    afterInstall: "After installation",
+    findApp: "Find {{app}} in the Store",
+    notAvailable: "Unavailable",
+    cached: "Showing saved version {{version}}.",
     getNotified: "Get notified",
     title: "Download Agent-Native",
     body: "Available for Mac with Apple silicon. Join the Windows or Linux waitlist below to get an email when your version is ready.",
     bodyWithIntel:
       "Available for Mac with Apple silicon or Intel. Join the Windows or Linux waitlist below to get an email when your version is ready.",
     bodyWithLinux:
-      "Available for Mac and Linux. Join the Windows waitlist below to get an email when your version is ready.",
+      "Available for {{mac}} and Linux. Join the Windows waitlist below to get an email when your version is ready.",
     installLinux:
       "Make the downloaded .AppImage file executable with chmod +x, then run it.",
     joined: "You're on the waitlist. We'll email you when it's ready.",

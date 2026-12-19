@@ -4,6 +4,9 @@ import {
   appsInGroup,
   eligibleApp,
   featuredApps,
+  groupForApp,
+  homeCatalog,
+  homeRows,
   storeApps,
   type App,
 } from "./store-content";
@@ -18,6 +21,39 @@ const rank = new Map<App | Mod, number>(
     : [...storeApps, ...mods].map((item) => [item, Math.random()]),
 );
 
+function categoryLead(app: App) {
+  return app.id === "zen" || app.id === "zed";
+}
+
+function visitRank(item: App | Mod) {
+  return rank.get(item) ?? 0;
+}
+
+// Weighted sampling without replacement, using the existing per-visit draw.
+// Only Featured gets the boost. Category rows and mod rankings keep their order.
+function featuredRank(app: App) {
+  const group = groupForApp(app);
+  const weight = group === "creative" || group === "develop" ? 1.4 : 1;
+  return visitRank(app) ** (1 / weight);
+}
+
+// Keep the category leads in place. All other illustrated homepage apps can
+// rotate into Featured, with the remaining apps filling the same compact rows.
+const picks = homeCatalog
+  .filter((app) => !categoryLead(app))
+  .sort((a, b) => featuredRank(b) - featuredRank(a))
+  .slice(0, featuredApps.length);
+const visit = {
+  picks,
+  tiles: themedTiles(picks, [], picks.length),
+  rows: homeCatalog.filter((app) => !picks.includes(app)),
+};
+const curated = { picks: featuredApps, tiles: featuredTiles, rows: homeRows };
+
+export function useFeaturedShelf() {
+  return useShellSettled() ? visit : curated;
+}
+
 function shelfItems<T extends App | Mod>(
   mounted: boolean,
   items: readonly T[],
@@ -27,7 +63,7 @@ function shelfItems<T extends App | Mod>(
 ) {
   function score(item: T) {
     if (item === preferred) return -1;
-    return mounted ? (rank.get(item) ?? 0) : 0;
+    return mounted ? visitRank(item) : 0;
   }
   function order(list: readonly T[]) {
     return mounted || preferred
@@ -54,15 +90,16 @@ export function useModShelf(
 
 export function useAppShelves(discover: boolean) {
   const mounted = useShellSettled();
-  let previous = featuredTiles.map((tile) => tile.theme);
+  const featured = useFeaturedShelf();
+  let previous = featured.tiles.map((tile) => tile.theme);
   const shelves = appGroups.map(({ id }) => {
     const group = appsInGroup(id);
     const { picks, rows } = shelfItems(
       mounted,
       group,
-      group.filter((app) => eligibleApp(app) && !featuredApps.includes(app)),
+      group.filter((app) => eligibleApp(app) && !featured.picks.includes(app)),
       discover,
-      group.find((app) => app.id === "zen" || app.id === "zed"),
+      group.find(categoryLead),
     );
     const tiles = themedTiles(picks, previous);
     if (tiles.length) previous = tiles.map((tile) => tile.theme);
