@@ -48,8 +48,9 @@ export function findWhitespaceFlexibleMatches(
   const re = new RegExp(`${boundary}(?=(?<m>${pattern}))`, "g");
   const matches: { start: number; end: number }[] = [];
   for (const match of content.matchAll(re)) {
-    const text = match.groups?.m ?? "";
-    matches.push({ start: match.index, end: match.index + text.length });
+    const matched = match.groups?.m;
+    if (matched === undefined) continue;
+    matches.push({ start: match.index, end: match.index + matched.length });
   }
   return matches;
 }
