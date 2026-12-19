@@ -56,7 +56,7 @@ All commands accept `--json`. Exit 0 means success, 1 an operational failure, 2 
 
 ## Install a mod from a GitHub URL
 
-Any mod that follows the package format can be installed without a Store listing. `add` and `info` accept these forms.
+Any mod that follows the package format can be installed without a Store listing. For a working example, see the [in-window Ghostty command panel](../../mods/ghostty-natural-language-terminal/README.md) for macOS. `add` and `info` accept these forms.
 
 ```sh
 npx an-mod info https://github.com/owner/repo/tree/main/mods/my-mod
