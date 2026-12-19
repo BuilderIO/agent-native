@@ -197,6 +197,7 @@ function acquireLease(common: string) {
   }
   return {
     id,
+    directory: lock,
     release() {
       if (current().id === id) {
         renameSync(lock, staging);
@@ -205,10 +206,13 @@ function acquireLease(common: string) {
     },
   };
 }
-export function withLease<T>(common: string, fn: (id: string) => T) {
+export function withLease<T>(
+  common: string,
+  fn: (id: string, directory: string) => T,
+) {
   const lease = acquireLease(common);
   try {
-    return fn(lease.id);
+    return fn(lease.id, lease.directory);
   } finally {
     lease.release();
   }
