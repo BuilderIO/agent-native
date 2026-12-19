@@ -8,7 +8,7 @@ The charts show how many people in each selected discussion sample described a b
 
 We kept sources separate. Report dates can predate current releases. The same person may appear on both forums. We did not treat one developer's CodeEdit experience as a user rating. The Mermaid discussions cover the language across hosts. Excalidraw includes integrations, and code-server is separate from Microsoft VS Code.
 
-[Additional Reddit discussions](reddit/follow-up.md) illustrate specific workflows. We excluded these from the counts because we couldn’t rule out repeat commenters across samples.
+[Additional FigCraft discussions](reddit/follow-up.md) illustrate specific workflows. We excluded these from the counts because we couldn’t rule out repeat commenters across samples.
 
 The short highlights describe recurring experiences. They are editorial summaries, not exact quotes or measured rankings. Follow the original links below to check context.
 

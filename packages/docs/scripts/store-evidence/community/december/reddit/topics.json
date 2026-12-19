@@ -151,34 +151,40 @@
     }
   },
   "photocraft": {
-    "reports": 44,
-    "threads": 15,
+    "reports": 77,
+    "threads": 18,
     "topics": {
       "positive": {
-        "Everyday editing": 11,
+        "Everyday editing": 14,
+        "Performance": 7,
         "Familiar controls": 3,
-        "Automation": 2,
-        "Performance": 2,
+        "Brushes": 2,
+        "Reliability": 2,
         "File compatibility": 1,
-        "Brushes": 1
+        "Printing": 1
       },
       "mixed": {
-        "Everyday editing": 3,
-        "Retouching": 2,
-        "File compatibility": 2,
+        "Everyday editing": 5,
+        "Retouching": 4,
+        "File compatibility": 3,
+        "Reliability": 3,
         "Printing": 1,
-        "Brushes": 1
+        "Automation": 1,
+        "Brushes": 1,
+        "Transform tools": 1
       },
       "negative": {
-        "Brushes": 3,
-        "File compatibility": 2,
+        "Reliability": 5,
+        "Brushes": 5,
+        "Retouching": 4,
+        "Everyday editing": 4,
+        "Transform tools": 2,
+        "Performance": 2,
         "Printing": 2,
-        "Reliability": 2,
-        "Retouching": 2,
         "Window management": 1,
-        "Transform tools": 1,
-        "Performance": 1,
-        "Channel editing": 1
+        "File compatibility": 1,
+        "Channel editing": 1,
+        "Usability": 1
       }
     }
   },

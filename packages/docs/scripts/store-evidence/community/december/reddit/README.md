@@ -4,13 +4,15 @@ An AI reviewer searched public Reddit discussions on December 19, 2026. For each
 
 We included reports of personal or team use, observed successes, specific friction and reasons people switched tools. We skipped questions without an outcome, product pitches, secondhand advice and reactions without evidence of use. The reviewer assigned one main topic per report. Positive means the writer reported a benefit or successful outcome, negative means a problem or reason for leaving, and mixed means both. This involved judgment without a second reviewer. The same task can draw conflicting reports.
 
-We retained one report per account for each product, deduplicating by visible username within each product. People may have more than one account or discuss several products. Links lead to discussions, often with multiple people in one thread. We did not republish handles or comment text. The sample date refers to collection. Some posts or replies may be edited, removed or hidden.
+We aimed for one report per account per product. Earlier samples retain only thread links, so we cannot independently rule out repeats, including two Figma reports about tables. People may have more than one account or discuss several products. Links lead to discussions, often with multiple people in one thread. We did not republish handles or comment text. The sample date refers to collection. Some posts or replies may be edited, removed or hidden.
 
 ## How the sample can skew
 
-- PhotoCraft discussions often came from r/ArtCraftAI. FigCraft had only thirteen usable accounts in the discussions we reviewed. That is too little to infer what most users think.
+- We revisited 19 PhotoCraft discussions in one session and counted each visible account once. This replaces the earlier sample. One thread did not load and another loaded only partly. Of 77 reports across 18 discussions, 66 came from r/ArtCraftAI. FigCraft had only thirteen usable accounts in the discussions we reviewed. That is too little to infer what most users think.
 - Thirteen Photoshop reports came from a discussion of tasks where photographers choose Photoshop over Lightroom. A separate thread about performance attracted users who both agreed and disagreed with its author.
 - Fifteen Figma reports came from a thread asking what people find annoying. Read those examples as specific frustrations, not a measure of their prevalence.
+
+A separate review loaded 271 of 649 listed comments across nine Figma threads. Its coding varied by thread. A complaint could count against Figma even when the writer continued using it, and a workflow tip could count in favor. Removing one discussion about annoyances changed which side had more reports. We excluded this second reading from the chart.
 
 Searches paired each product name with terms such as “tried”, “used”, “switching”, “performance”, “bugs”, “workflow”, “price”, “import” and “components”. Exact discussion URLs appear in the linked records. Reports from Hacker News use a separate method and should stay separate.
 

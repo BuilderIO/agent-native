@@ -50,7 +50,7 @@ The instructions below describe how to repeat our checks. They are not transcrip
 
 [Microsoft VS Code large files](vscode/README.md) · [FigCraft open and PDF export](figcraft/README.md)
 
-[PhotoCraft layered PSD](photocraft/README.md) · [Photoshop with the same file](photocraft/photoshop/README.md)
+[PhotoCraft editing and reopening](photocraft/editing/README.md) · [PhotoCraft layered PSD](photocraft/README.md) · [Photoshop with the same file](photocraft/photoshop/README.md)
 
 ## Paired tests and community reports
 

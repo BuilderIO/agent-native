@@ -1,0 +1,252 @@
+{
+  "file": "out-curves.psd",
+  "bytes": 3099338,
+  "sha256": "5cafe5bcf56050d7ba1daccc78bb6bf751afbf64c6001fcd88c78f7a26b6a946",
+  "signature": "8BPS",
+  "version": 1,
+  "channels": 3,
+  "rows": 1260,
+  "cols": 1100,
+  "depth": 8,
+  "colorMode": "RGB",
+  "layerMaskInfoBytes": 2016890,
+  "layerCountSigned": 6,
+  "layers": [
+    {
+      "index": 0,
+      "start": 5840,
+      "name": "Spring / Paper",
+      "bounds": {
+        "top": 0,
+        "left": 0,
+        "bottom": 1260,
+        "right": 1100,
+        "w": 1100,
+        "h": 1260
+      },
+      "channelIds": [
+        0,
+        1,
+        2
+      ],
+      "blendKey": "norm",
+      "hasMask": false,
+      "mask": null,
+      "extraKeys": [
+        {
+          "key": "luni",
+          "len": 32
+        },
+        {
+          "key": "lyid",
+          "len": 4
+        },
+        {
+          "key": "lspf",
+          "len": 4
+        },
+        {
+          "key": "iOpa",
+          "len": 4
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "start": 6040,
+      "name": "Spring / Sky",
+      "bounds": {
+        "top": 42,
+        "left": 42,
+        "bottom": 1218,
+        "right": 1058,
+        "w": 1016,
+        "h": 1176
+      },
+      "channelIds": [
+        -1,
+        0,
+        1,
+        2
+      ],
+      "blendKey": "norm",
+      "hasMask": false,
+      "mask": null,
+      "extraKeys": [
+        {
+          "key": "luni",
+          "len": 28
+        },
+        {
+          "key": "lyid",
+          "len": 4
+        },
+        {
+          "key": "iOpa",
+          "len": 4
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 6226,
+      "name": "Spring / Sun",
+      "bounds": {
+        "top": 421,
+        "left": 498,
+        "bottom": 849,
+        "right": 926,
+        "w": 428,
+        "h": 428
+      },
+      "channelIds": [
+        -1,
+        0,
+        1,
+        2
+      ],
+      "blendKey": "norm",
+      "hasMask": false,
+      "mask": null,
+      "extraKeys": [
+        {
+          "key": "luni",
+          "len": 28
+        },
+        {
+          "key": "lyid",
+          "len": 4
+        },
+        {
+          "key": "iOpa",
+          "len": 4
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 6412,
+      "name": "Spring / Coast",
+      "bounds": {
+        "top": 606,
+        "left": 42,
+        "bottom": 1218,
+        "right": 1058,
+        "w": 1016,
+        "h": 612
+      },
+      "channelIds": [
+        -1,
+        0,
+        1,
+        2
+      ],
+      "blendKey": "norm",
+      "hasMask": false,
+      "mask": null,
+      "extraKeys": [
+        {
+          "key": "luni",
+          "len": 32
+        },
+        {
+          "key": "lyid",
+          "len": 4
+        },
+        {
+          "key": "iOpa",
+          "len": 4
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 6602,
+      "name": "Spring / Title",
+      "bounds": {
+        "top": 164,
+        "left": 147,
+        "bottom": 1156,
+        "right": 958,
+        "w": 811,
+        "h": 992
+      },
+      "channelIds": [
+        -1,
+        0,
+        1,
+        2
+      ],
+      "blendKey": "norm",
+      "hasMask": false,
+      "mask": null,
+      "extraKeys": [
+        {
+          "key": "luni",
+          "len": 32
+        },
+        {
+          "key": "lyid",
+          "len": 4
+        },
+        {
+          "key": "iOpa",
+          "len": 4
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 6792,
+      "name": "Curves 1",
+      "bounds": {
+        "top": 0,
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "w": 0,
+        "h": 0
+      },
+      "channelIds": [
+        -1,
+        0,
+        1,
+        2,
+        -2
+      ],
+      "blendKey": "norm",
+      "hasMask": true,
+      "mask": {
+        "top": 0,
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "defaultColor": 255,
+        "flags": 0,
+        "enabled": true,
+        "fromUserMask": false,
+        "len": 20
+      },
+      "extraKeys": [
+        {
+          "key": "luni",
+          "len": 20
+        },
+        {
+          "key": "lyid",
+          "len": 4
+        },
+        {
+          "key": "iOpa",
+          "len": 4
+        },
+        {
+          "key": "curv",
+          "len": 48
+        }
+      ]
+    }
+  ],
+  "layerInfoEnd": 2022706,
+  "parsedAt": 7052
+}
