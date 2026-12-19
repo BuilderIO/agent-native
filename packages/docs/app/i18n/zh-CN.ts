@@ -232,24 +232,25 @@ const zhCN = {
         link: "讨论 Photoshop 频率分离的修图师",
       },
       "excalidraw-tidy-diagram": {
-        task: "在 Excalidraw 中自动排列流程图",
+        task: "在 Excalidraw 中对齐流程图",
         workflow:
-          "选中相连的图形，右键点击其中一个，选择 Tidy diagram。沿着从 Request 到 Queue 的两条路径检查箭头是否仍然相连。锁定的便签会留在原位。撤销即可恢复原来的布局。",
+          "选中图形和箭头，右键点击一个图形，选择 Tidy diagram。两个分支会并排对齐，箭头仍然连着原来的图形。锁定的图形不会移动。撤销即可恢复原来的布局。",
+        beforeAlt: "两个分支高低不齐，Worker 偏向左侧。",
         alt: "Cache 和 Auth 并排位于 Request 下方，两条路径都经过 Queue 到达 Worker。锁定的方框仍在右侧。",
       },
       "svgedit-merge-shades": {
         task: "合并 SVG 中几乎相同的填充色",
         workflow:
-          "此操作需要 SVG-Edit 菜单中的 Merge shades。查看预览，取消勾选想要分开保留的纯色填充。点击 Merge 应用选中的组，或按 Esc 取消。撤销一次即可恢复所有原色。",
+          "在 SVG-Edit 菜单中选择 Merge shades。查看预览，取消勾选想要分开保留的纯色填充。点击 Merge 应用选中的组，或按 Esc 取消。撤销一次即可恢复所有原色。",
         beforeAlt: "预览将四个蓝色图形、两个绿色图形和三个红色图形分别归组。",
         alt: "SVG-Edit 提示已处理九个图形。橙色和藏蓝色矩形保留了原色。",
       },
       "squoosh-limit-size": {
         task: "把 JPEG 压缩到 200 KB 限制内",
         workflow:
-          "在 Squoosh 中选择 MozJPEG，在 Limit size 中输入 200 KB，然后点击 Fit。在另一次测试中，Fit 将小熊猫照片的质量从 75 调至 17，文件从 862,478 字节减至 198,558 字节。拖动分隔线查看毛发细节。若无法达到目标，会保留上一次的输出。请缩小图片尺寸，重试后再下载。",
-        alt: "Squoosh 在 200 KB 目标下对比小熊猫照片的压缩前后。",
-        link: "谈论满足 JPEG 上传限制的 Photoshop 用户",
+          "选择 MozJPEG，在 Limit size 中输入 200 KB，点击 Fit。这张照片的质量从 75 降至 17，文件大小从 862,478 字节降至 198,558 字节。拖动分隔线，检查毛发细节。如果最低质量仍超出限制，请缩小图片尺寸再试。",
+        beforeAlt: "质量为 75 的 JPEG 超出 200 KB 限制。",
+        alt: "同一张照片在质量为 17 时小于 200 KB。",
       },
       "univer-compare-sheets": {
         task: "比较电子表格的两个版本",
@@ -433,7 +434,7 @@ const zhCN = {
       "svgedit-select-matching-paint":
         "选中具有相同纯色填充或描边的未锁定可见图形，不触及渐变或继承样式。",
       "svgedit-merge-shades":
-        "从调色板预览近似纯色填充，并在一次撤销步骤中合并。",
+        "预览相近的填充色，选择要合并的色调，所有更改都可以一次撤销。",
       "graphviz-trace-branch":
         "右键点击任意已渲染节点即可调暗不可达节点，无需改写 DOT 源码。按 Escape 键清除。",
       "graphviz-shortest-route":

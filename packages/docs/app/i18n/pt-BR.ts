@@ -274,15 +274,17 @@ const ptBR = {
         link: "Retocadores discutindo separação de frequências no Photoshop",
       },
       "excalidraw-tidy-diagram": {
-        task: "Organizar um fluxograma automaticamente no Excalidraw",
+        task: "Alinhar um fluxograma no Excalidraw",
         workflow:
-          "Selecione as formas conectadas, clique com o botão direito em uma delas e escolha Tidy diagram. Siga os dois caminhos de Request até Queue para conferir as setas. A nota bloqueada fica no lugar. Desfazer restaura a disposição original.",
+          "Selecione as formas e as setas, clique com o botão direito em uma forma e escolha Tidy diagram. Os ramos ficam lado a lado e as setas continuam conectadas. As formas bloqueadas não se movem. Desfazer restaura a disposição original.",
+        beforeAlt:
+          "Os dois ramos estão em alturas diferentes e Worker está deslocado para a esquerda.",
         alt: "Cache e Auth ficam lado a lado abaixo de Request. Ambos levam a Queue e depois a Worker. A caixa bloqueada continua à direita.",
       },
       "svgedit-merge-shades": {
         task: "Unificar cores de preenchimento quase idênticas em um SVG",
         workflow:
-          "É preciso ter a opção Merge shades no menu do SVG-Edit. Confira a prévia e desmarque os preenchimentos sólidos que deseja manter separados. Clique em Merge para aplicar os grupos marcados ou pressione Esc para cancelar. Desfazer restaura todos os tons de uma vez.",
+          "Escolha Merge shades no menu do SVG-Edit. Confira a prévia e desmarque os preenchimentos sólidos que deseja manter separados. Clique em Merge para aplicar os grupos marcados ou pressione Esc para cancelar. Desfazer restaura todos os tons de uma vez.",
         beforeAlt:
           "A prévia agrupa quatro formas azuis, duas verdes e três vermelhas.",
         alt: "O SVG-Edit informa que nove formas foram atualizadas. Os retângulos laranja e azul-marinho mantêm suas cores.",
@@ -290,9 +292,9 @@ const ptBR = {
       "squoosh-limit-size": {
         task: "Comprima um JPEG para caber em um limite de 200 KB",
         workflow:
-          "No Squoosh, escolha MozJPEG, digite 200 KB em Limit size e clique em Fit. Em outro teste com a foto do panda-vermelho, o Fit reduziu a qualidade de 75 para 17 e o arquivo de 862.478 para 198.558 bytes. Arraste a divisória sobre os pelos para conferir os detalhes. Se o limite for inviável, o resultado anterior é mantido. Reduza as dimensões e tente de novo antes de baixar.",
-        alt: "O Squoosh compara uma foto de panda vermelho com sua versão comprimida sob uma meta de 200 KB.",
-        link: "Usuários do Photoshop sobre cumprir um limite de envio JPEG",
+          "Escolha MozJPEG, digite 200 KB em Limit size e clique em Fit. Nesta foto, a qualidade caiu de 75 para 17 e o tamanho passou de 862.478 para 198.558 bytes. Arraste o divisor sobre os pelos para conferir os detalhes. Se o arquivo passar do limite mesmo na qualidade mínima, reduza as dimensões e tente de novo.",
+        beforeAlt: "O JPEG ultrapassa 200 KB na qualidade 75.",
+        alt: "A mesma foto fica abaixo de 200 KB na qualidade 17.",
       },
       "univer-compare-sheets": {
         task: "Compare duas versões de uma planilha",
@@ -486,7 +488,7 @@ const ptBR = {
       "svgedit-select-matching-paint":
         "Selecione formas visíveis desbloqueadas com o mesmo preenchimento sólido ou traço sem alterar gradientes nem estilos herdados.",
       "svgedit-merge-shades":
-        "Visualize preenchimentos sólidos quase idênticos na paleta e consolide-os em uma única etapa de desfazer.",
+        "Confira as cores de preenchimento parecidas, escolha quais tons combinar e desfaça tudo de uma só vez.",
       "graphviz-trace-branch":
         "Clique com o botão direito em qualquer nó renderizado para esmaecer nós inalcançáveis sem reescrever o código DOT. Pressione Escape para limpar.",
       "graphviz-shortest-route":

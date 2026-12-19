@@ -84,8 +84,7 @@ describe("buildPrerenderPaths", () => {
       for (const id of Object.keys(enUS.store.modGuides)) {
         const path = sitePathForLocale("/apps/mods/" + id + "/", locale);
         // oracle-change: Every locale must exclude the pending SVG-Edit comparison until Desktop verification.
-        if (id === "svgedit-merge-shades") expect(rendered).not.toContain(path);
-        else expect(rendered).toContain(path);
+        expect(rendered.has(path)).toBe(id !== "svgedit-merge-shades");
       }
     }
   });

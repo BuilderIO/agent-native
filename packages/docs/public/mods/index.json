@@ -2340,7 +2340,7 @@
       "id": "svgedit-merge-shades",
       "app": "svgedit",
       "title": "Merge shades",
-      "summary": "Preview near-identical solid fills from the palette and consolidate them in one undo step.",
+      "summary": "Preview similar fill colors, choose which shades to merge and undo all the changes at once.",
       "url": "https://www.agent-native.com/apps/mods/svgedit-merge-shades/",
       "status": "desktop"
     },

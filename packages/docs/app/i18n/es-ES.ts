@@ -275,15 +275,17 @@ const esES = {
         link: "Retocadores que debaten la separación de frecuencias en Photoshop",
       },
       "excalidraw-tidy-diagram": {
-        task: "Organizar automáticamente un diagrama de flujo en Excalidraw",
+        task: "Alinear un diagrama de flujo en Excalidraw",
         workflow:
-          "Selecciona las formas conectadas, haz clic derecho en una y elige Tidy diagram. Sigue las flechas de ambas rutas de Request a Queue para comprobar las conexiones. La nota bloqueada no se mueve. Deshacer recupera la distribución original.",
+          "Selecciona las formas y las flechas, haz clic derecho en una forma y elige Tidy diagram. Las ramas quedan alineadas una junto a la otra y las flechas siguen conectadas. Las formas bloqueadas no se mueven. Deshacer restaura la distribución original.",
+        beforeAlt:
+          "Las dos ramas están a distintas alturas y Worker queda desplazado a la izquierda.",
         alt: "Cache y Auth aparecen en paralelo bajo Request. Ambas rutas llevan a Queue y luego a Worker. El recuadro bloqueado sigue a la derecha.",
       },
       "svgedit-merge-shades": {
         task: "Unificar colores de relleno casi idénticos en un SVG",
         workflow:
-          "Necesitas la opción Merge shades en el menú de SVG-Edit. Revisa la vista previa y desmarca los rellenos sólidos que quieras mantener separados. Pulsa Merge para aplicar los grupos marcados o Esc para cancelar. Con Deshacer recuperas todos los tonos en un paso.",
+          "Elige Merge shades en el menú de SVG-Edit. Revisa la vista previa y desmarca los rellenos sólidos que quieras mantener separados. Pulsa Merge para aplicar los grupos marcados o Esc para cancelar. Con Deshacer recuperas todos los tonos en un paso.",
         beforeAlt:
           "La vista previa agrupa cuatro formas azules, dos verdes y tres rojas.",
         alt: "SVG-Edit indica que se han combinado los colores de nueve formas. Los rectángulos naranja y azul marino conservan sus colores.",
@@ -291,9 +293,9 @@ const esES = {
       "squoosh-limit-size": {
         task: "Comprime un JPEG para ajustarlo a un límite de 200 KB",
         workflow:
-          "Elige MozJPEG en Squoosh, introduce 200 KB en Limit size y pulsa Fit. En otra prueba con la foto del panda rojo, Fit redujo la calidad de 75 a 17 y el archivo de 862 478 a 198 558 bytes. Arrastra el divisor sobre el pelo para ver el detalle. Si no se alcanza el límite, se conserva el resultado anterior. Reduce las dimensiones e inténtalo de nuevo antes de descargar.",
-        alt: "Squoosh compara una foto de panda rojo con su versión comprimida con un objetivo de 200 KB.",
-        link: "Usuarios de Photoshop sobre cumplir un límite de subida JPEG",
+          "Elige MozJPEG, escribe 200 KB en Limit size y pulsa Fit. En esta foto, la calidad bajó de 75 a 17 y el tamaño pasó de 862 478 a 198 558 bytes. Arrastra el separador sobre el pelaje para comprobar los detalles. Si el archivo supera el límite incluso con la calidad mínima, reduce las dimensiones y vuelve a intentarlo.",
+        beforeAlt: "El JPEG supera los 200 KB con la calidad en 75.",
+        alt: "La misma foto ocupa menos de 200 KB con la calidad en 17.",
       },
       "univer-compare-sheets": {
         task: "Compara dos versiones de una hoja de cálculo",
@@ -487,7 +489,7 @@ const esES = {
       "svgedit-select-matching-paint":
         "Selecciona formas visibles desbloqueadas con el mismo relleno sólido o trazo sin tocar degradados ni estilos heredados.",
       "svgedit-merge-shades":
-        "Previsualiza rellenos sólidos casi idénticos desde la paleta y consolídalos en un solo paso de deshacer.",
+        "Revisa los colores de relleno similares, elige qué tonos combinar y deshaz todos los cambios de una vez.",
       "graphviz-trace-branch":
         "Haz clic derecho en cualquier nodo renderizado para atenuar los nodos inalcanzables sin reescribir tu fuente DOT. Pulsa Escape para limpiar.",
       "graphviz-shortest-route":
