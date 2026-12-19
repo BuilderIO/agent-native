@@ -38,6 +38,11 @@ const tauri = vi.hoisted(() => {
 });
 
 const clipboard = vi.hoisted(() => ({ writeText: vi.fn() }));
+const vocabulary = vi.hoisted(() => ({
+  dismiss: vi.fn(),
+  hasPending: vi.fn(() => false),
+  settled: new Set<() => void>(),
+}));
 
 vi.mock("@tauri-apps/api/core", () => ({ invoke: tauri.invoke }));
 vi.mock("@tauri-apps/api/event", () => ({
@@ -51,6 +56,14 @@ vi.mock("./personal-vocabulary", () => ({
   currentVocabulary: vi.fn(() => ({ status: "unloaded" })),
   loadVocabulary: vi.fn(async () => ({ status: "unloaded" })),
   recordPasteForLearn: vi.fn(),
+  hasPendingVocabularySuggestion: vocabulary.hasPending,
+  dismissVocabularySuggestion: vocabulary.dismiss,
+  onVocabularySuggestionSettled: (listener: () => void) => {
+    vocabulary.settled.add(listener);
+    return () => {
+      vocabulary.settled.delete(listener);
+    };
+  },
 }));
 vi.mock("./transcription-engine", async (importOriginal) => ({
   isUnavailableSelectedMicrophoneError: (
@@ -295,6 +308,9 @@ describe("desktop voice dictation runs", () => {
     tauri.transcripts.partial.clear();
     tauri.transcripts.error.clear();
     tauri.transcripts.level.clear();
+    vocabulary.dismiss.mockClear();
+    vocabulary.hasPending.mockReset().mockReturnValue(false);
+    vocabulary.settled.clear();
     clipboard.writeText.mockReset().mockResolvedValue(undefined);
     FakeRecorder.instances = [];
     FakeRecognition.instances = [];
@@ -507,6 +523,40 @@ describe("desktop voice dictation runs", () => {
 
     resolveInsertion("inserted");
     await settle();
+  });
+
+  it("drops a waiting learned-word suggestion once a dictation shows recording", async () => {
+    const started = await startDictation("server");
+    dispose = started.dispose;
+
+    expect(stateChanges().map((change) => change.state)).toContain("recording");
+    expect(vocabulary.dismiss).toHaveBeenCalled();
+  });
+
+  it("hides an idle flow bar once a learned-word suggestion settles", async () => {
+    const { installDesktopVoiceDictation } = await import("./voice-dictation");
+    dispose = installDesktopVoiceDictation({
+      enabled: true,
+      serverUrl: "https://clips.test",
+      shortcut: "both",
+      mode: "push-to-talk",
+      engine: "native",
+      polish: "off",
+    });
+    await settle();
+    tauri.invoke.mockClear();
+
+    for (const listener of vocabulary.settled) listener();
+    expect(tauri.invoke).toHaveBeenCalledWith("hide_flow_bar");
+  });
+
+  it("keeps the flow bar up when a suggestion settles mid-dictation", async () => {
+    const started = await startDictation("server");
+    dispose = started.dispose;
+    tauri.invoke.mockClear();
+
+    for (const listener of vocabulary.settled) listener();
+    expect(tauri.invoke).not.toHaveBeenCalledWith("hide_flow_bar");
   });
 
   it("terminalizes an empty browser result as no speech", async () => {
@@ -1596,6 +1646,18 @@ describe("desktop voice dictation runs", () => {
         );
       },
     );
+
+    it("leaves a learned-word prompt up through a stray tap", async () => {
+      vocabulary.hasPending.mockReturnValue(true);
+      const runId = await startRun("native", { held: false });
+      await vi.advanceTimersByTimeAsync(299);
+      await dispatch("voice:shortcut-stop", { source: "fn", heldMs: 299 });
+      await vi.advanceTimersByTimeAsync(10_000);
+      await settle();
+
+      expect(runStates(runId)).toContain("idle");
+      expect(tauri.invoke).not.toHaveBeenCalledWith("hide_flow_bar");
+    });
 
     it.each(onDeviceKinds)(
       "leaves no trace of a %s tap shorter than 300 ms",
