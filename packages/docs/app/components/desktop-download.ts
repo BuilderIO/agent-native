@@ -16,6 +16,7 @@ function defaultReleaseChannel(): DesktopReleaseChannel {
 }
 
 interface Manifest {
+  desktopLinkEmail?: boolean;
   stale?: boolean;
   version: string;
   tag: string;
@@ -310,6 +311,11 @@ export function useDesktopRelease(ready: boolean) {
     manifestError,
     mountResolutionError,
     downloadOptions,
+    emailAvailable: confirmed
+      ? manifest?.desktopLinkEmail === true
+      : manifestError
+        ? false
+        : null,
     windowsAvailable:
       !ready || !confirmed || !manifest
         ? null

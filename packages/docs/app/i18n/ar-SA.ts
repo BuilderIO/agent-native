@@ -3041,6 +3041,7 @@ const arSA = {
   },
   downloadPage: {
     mobileTitle: "تابع على جهاز الكمبيوتر",
+    shareDesktop: "مشاركة رابط التنزيل",
     emailTitle: "احصل على Agent-Native للكمبيوتر",
     emailHint: "أدخل عنوان بريدك الإلكتروني لتلقّي رابط التنزيل لجهاز الكمبيوتر.",
     emailSend: "أرسل لي الرابط بالبريد الإلكتروني",

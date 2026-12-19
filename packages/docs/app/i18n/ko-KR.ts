@@ -3045,6 +3045,7 @@ const koKR = {
   },
   downloadPage: {
     mobileTitle: "컴퓨터에서 계속하기",
+    shareDesktop: "다운로드 링크 공유",
     emailTitle: "데스크톱용 Agent-Native 다운로드",
     emailHint: "이메일 주소를 입력하면 컴퓨터용 다운로드 링크를 보내드립니다.",
     emailSend: "이메일로 링크 받기",

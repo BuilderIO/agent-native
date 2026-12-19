@@ -7,7 +7,9 @@ import {
 } from "@tabler/icons-react";
 import { useId, useRef, useState, type FormEvent } from "react";
 
-import { useWindowsAvailable } from "../desktop-download";
+import { SITE_URL } from "../../seo";
+import { useDesktopRelease } from "../desktop-download";
+import { sitePathForLocale } from "../docs-locale";
 import {
   Dialog,
   DialogClose,
@@ -19,9 +21,9 @@ import {
 import { Button, buttonClassName } from "../website-redesign/ds/button";
 import { Input } from "../website-redesign/ds/input";
 
-function Platforms() {
+function Platforms({ windows }: { windows: boolean | null }) {
   const t = useT();
-  const windows = useWindowsAvailable(true);
+
   return (
     <div className="flex items-start justify-center gap-6 text-sm">
       {(
@@ -71,6 +73,17 @@ export function DesktopLinkForm({
   const t = useT();
   const { locale } = useLocale();
   const id = useId();
+  const { windowsAvailable, emailAvailable } = useDesktopRelease(true);
+  const [manual, setManual] = useState(false);
+  const url = SITE_URL + sitePathForLocale("/download", locale) + hash;
+  async function share() {
+    try {
+      await navigator.share({ title: "Agent-Native", url });
+    } catch (error) {
+      if (!(error instanceof Error && error.name === "AbortError"))
+        setManual(true);
+    }
+  }
   const [status, setStatus] = useState<
     "idle" | "busy" | "sent" | "error" | "limit"
   >("idle");
@@ -112,7 +125,7 @@ export function DesktopLinkForm({
       <Title className="m-0 text-balance hyphens-none text-2xl font-medium leading-tight tracking-tight">
         {t("downloadPage.emailTitle").replace("Agent-Native", "Agent‑Native")}
       </Title>
-      <Platforms />
+      <Platforms windows={windowsAvailable} />
       <Description
         role={status === "sent" ? "status" : undefined}
         className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)]"
@@ -123,10 +136,32 @@ export function DesktopLinkForm({
         {t(
           status === "sent"
             ? "downloadPage.emailSent"
-            : "downloadPage.emailHint",
+            : emailAvailable === null
+              ? "downloadPage.checkingRelease"
+              : emailAvailable
+                ? "downloadPage.emailHint"
+                : "downloadPage.mobileTitle",
         )}
       </Description>
-      {status !== "sent" && (
+      {emailAvailable === false &&
+        (typeof navigator.share === "function" && !manual ? (
+          <Button
+            type="button"
+            variant="cta"
+            icon={null}
+            onClick={() => void share()}
+          >
+            {t("downloadPage.shareDesktop")}
+          </Button>
+        ) : (
+          <Input
+            aria-label={t("siteContent.copyLink")}
+            value={url}
+            readOnly
+            onFocus={(event) => event.currentTarget.select()}
+          />
+        ))}
+      {emailAvailable && status !== "sent" && (
         <form
           className="flex flex-col gap-3"
           onSubmit={(event) => void submit(event)}

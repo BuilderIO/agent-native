@@ -2930,6 +2930,7 @@ const messages = {
   },
   downloadPage: {
     mobileTitle: "在電腦上繼續",
+    shareDesktop: "分享下載連結",
     emailTitle: "取得 Agent-Native 桌面版",
     emailHint: "輸入電子郵件地址，即可收到電腦版下載連結。",
     emailSend: "以電子郵件接收連結",

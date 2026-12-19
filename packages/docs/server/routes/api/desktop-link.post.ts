@@ -1,10 +1,7 @@
 import { createHash } from "node:crypto";
 
 import { getDbExec } from "@agent-native/core/db";
-import {
-  isTestIdentity,
-  readDeployCredentialEnv,
-} from "@agent-native/core/server";
+import { isTestIdentity } from "@agent-native/core/server";
 import { assertBodySize, defineEventHandler, getRequestIP } from "h3";
 import { z } from "zod";
 
@@ -14,6 +11,7 @@ import {
 } from "../../../app/components/docs-locale";
 import { readStoreDestination } from "../../../app/components/store-site/store-destination";
 import { SITE_URL } from "../../../app/seo";
+import { desktopMailer } from "../../lib/desktop-mail";
 
 const requestSchema = z.strictObject({
   email: z.string().trim().max(254).pipe(z.email()),
@@ -109,10 +107,9 @@ export default defineEventHandler(async (event) => {
 
   // Core sendEmail records the recipient and provider payload in email_log.
   // This anonymous, one-off handoff must never add the address to a list or log.
-  const sender = readDeployCredentialEnv("EMAIL_FROM")?.trim();
-  const from = sender?.match(/<([^<>]+)>$/)?.[1] ?? sender;
-  const credential = readDeployCredentialEnv("SENDGRID_API_KEY");
-  if (!credential || !z.email().safeParse(from).success) return reply(503);
+  const mailer = desktopMailer();
+  if (!mailer) return reply(503);
+  const { credential, from } = mailer;
   try {
     const ip =
       event.req.headers.get("x-nf-client-connection-ip") ||

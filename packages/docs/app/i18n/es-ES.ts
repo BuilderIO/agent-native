@@ -3122,6 +3122,7 @@ const esES = {
   },
   downloadPage: {
     mobileTitle: "Continúa en tu ordenador",
+    shareDesktop: "Compartir enlace de descarga",
     emailTitle: "Descarga Agent-Native para ordenador",
     emailHint:
       "Introduce tu correo electrónico para recibir un enlace de descarga para tu ordenador.",

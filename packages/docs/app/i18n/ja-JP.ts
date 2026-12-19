@@ -3072,6 +3072,7 @@ const jaJP = {
   },
   downloadPage: {
     mobileTitle: "パソコンで続ける",
+    shareDesktop: "ダウンロードリンクを共有",
     emailTitle: "パソコン版 Agent-Native を入手",
     emailHint:
       "メールアドレスを入力すると、パソコン用のダウンロードリンクが届きます。",

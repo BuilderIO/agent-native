@@ -3144,6 +3144,7 @@ const frFR = {
   },
   downloadPage: {
     mobileTitle: "Continuez sur votre ordinateur",
+    shareDesktop: "Partager le lien de téléchargement",
     emailTitle: "Télécharger Agent-Native pour ordinateur",
     emailHint:
       "Saisissez votre adresse e-mail pour recevoir un lien de téléchargement pour votre ordinateur.",

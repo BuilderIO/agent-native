@@ -3067,6 +3067,7 @@ const enUS = {
   },
   downloadPage: {
     mobileTitle: "Continue on your computer",
+    shareDesktop: "Share download link",
     emailTitle: "Get Agent-Native for desktop",
     emailHint: "Enter your email to get a download link for your computer.",
     emailSend: "Email me the link",

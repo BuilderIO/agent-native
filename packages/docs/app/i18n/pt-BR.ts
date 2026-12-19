@@ -3109,6 +3109,7 @@ const ptBR = {
   },
   downloadPage: {
     mobileTitle: "Continue no computador",
+    shareDesktop: "Compartilhar link de download",
     emailTitle: "Baixe o Agent-Native para computador",
     emailHint:
       "Digite seu e-mail para receber um link de download para o seu computador.",

@@ -3024,6 +3024,7 @@ const hiIN = {
   },
   downloadPage: {
     mobileTitle: "अपने कंप्यूटर पर जारी रखें",
+    shareDesktop: "डाउनलोड लिंक शेयर करें",
     emailTitle: "डेस्कटॉप के लिए Agent-Native पाएँ",
     emailHint: "अपने कंप्यूटर के लिए डाउनलोड लिंक पाने के लिए अपना ईमेल पता दर्ज करें।",
     emailSend: "मुझे ईमेल पर लिंक भेजें",

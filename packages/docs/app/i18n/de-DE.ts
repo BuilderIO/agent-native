@@ -3127,6 +3127,7 @@ const deDE = {
   },
   downloadPage: {
     mobileTitle: "Am Computer fortfahren",
+    shareDesktop: "Downloadlink teilen",
     emailTitle: "Agent-Native für den Desktop herunterladen",
     emailHint:
       "Gib deine E-Mail-Adresse ein, um einen Download-Link für deinen Computer zu erhalten.",

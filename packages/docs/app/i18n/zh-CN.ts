@@ -2926,6 +2926,7 @@ const zhCN = {
   },
   downloadPage: {
     mobileTitle: "在电脑上继续",
+    shareDesktop: "分享下载链接",
     emailTitle: "获取 Agent-Native 桌面版",
     emailHint: "输入邮箱地址，即可收到电脑版下载链接。",
     emailSend: "通过邮件接收链接",

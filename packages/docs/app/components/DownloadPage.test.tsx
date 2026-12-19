@@ -252,6 +252,9 @@ describe("DownloadPage", () => {
         configurable: true,
         value: ua,
       });
+      fetchMock.mockResolvedValueOnce(
+        Response.json({ ...productionManifest, desktopLinkEmail: true }),
+      );
       const { container } = render(
         <DownloadPage hash="#store=mod/ghostty-toggle-tabs" />,
       );
@@ -259,7 +262,7 @@ describe("DownloadPage", () => {
       expect(
         fetchMock.mock.calls.some(([url]) => url === "/api/desktop-link"),
       ).toBe(false);
-      const field = screen.getByRole("textbox", {
+      const field = await screen.findByRole("textbox", {
         name: "downloadPage.emailAddress",
       });
       fetchMock.mockResolvedValueOnce(Response.json({ ok: true }));
@@ -288,6 +291,33 @@ describe("DownloadPage", () => {
       ).toBeNull();
     },
   );
+
+  it("preserves the selected app in native sharing when no mailer is available", async () => {
+    Object.defineProperty(navigator, "userAgent", {
+      configurable: true,
+      value: "iPhone",
+    });
+    const share = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "share", {
+      configurable: true,
+      value: share,
+    });
+    try {
+      render(<DownloadPage hash="#store=app/openpencil" />);
+      fireEvent.click(
+        await screen.findByRole("button", {
+          name: "downloadPage.shareDesktop",
+        }),
+      );
+      expect(share).toHaveBeenCalledWith({
+        title: "Agent-Native",
+        url: "https://www.agent-native.com/download/#store=app/openpencil",
+      });
+      expect(screen.queryByRole("textbox")).toBeNull();
+    } finally {
+      Reflect.deleteProperty(navigator, "share");
+    }
+  });
 
   it("keeps both stable Mac links on the cached release tagged URLs when the refresh fails", async () => {
     const releases =
