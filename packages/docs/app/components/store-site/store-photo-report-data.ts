@@ -1,6 +1,12 @@
 import { dataDate } from "./store-data-date";
 import { groupReport } from "./store-group-report-data";
 // Support can be verified from first-party references. Hands-on checks are identified separately.
+export const evidenceUrl =
+  "https://github.com/BuilderIO/agent-native/blob/821445d4553cbdffb396713a6aef163c4464fc0f/packages/docs/scripts/store-evidence/README.md";
+const photoEditing = evidenceUrl.replace(
+  "/README.md",
+  "/photocraft/editing/README.md",
+);
 const adobe = "https://helpx.adobe.com/photoshop/desktop/";
 const pinned =
   "https://github.com/storytold/photocraft/blob/3d66f4ef4448acd3ff969884df052d4b8cacf2f7";
@@ -86,7 +92,7 @@ const reports: Partial<Record<string, Report>> = {
         "Curves adjustment layers",
         "verified",
         "verified",
-        "PhotoCraft reopened the Curves controls. We left the curve at its default, so we can’t say whether custom points survive.",
+        "PhotoCraft reopened the Curves controls. Photoshop recognized the adjustment layer. We didn’t test custom points.",
         photo + "#L103-L105",
         adobe +
           "adjust-color/color-corrections/apply-color-adjustments-with-adjustments-panel.html",
@@ -96,7 +102,7 @@ const reports: Partial<Record<string, Report>> = {
         "Editable filters",
         "verified",
         "verified",
-        "We could still adjust Gaussian Blur on a Smart Object after reopening the PSD in PhotoCraft. Support varies by filter.",
+        "We could still adjust Gaussian Blur on a Smart Object after reopening the PSD in PhotoCraft. Photoshop recognized the Smart Object, but we couldn’t confirm the blur was still editable there.",
         photo,
         adjustments,
       ],
@@ -124,11 +130,11 @@ const reports: Partial<Record<string, Report>> = {
       [
         "psd-handoff",
         "Text and masks in saved PSDs",
-        "unknown",
+        "partial",
         "verified",
-        "New text stayed editable in PhotoCraft and a blank mask reopened. We haven’t confirmed that Photoshop can edit both.",
-        pinned + "/docs/file-format-parity.md",
-        psd,
+        "Photoshop let us edit the text after replacing a missing font. Both blank masks appeared in the Layers panel. We didn’t test painted edges.",
+        photoEditing,
+        photoEditing + "#photoshop-handoff",
       ],
       [
         "actions",
@@ -278,23 +284,26 @@ export function featureReport(slug: string): FeatureGrid | undefined {
       sources:
         id === "open-psd"
           ? [
-              "photocraft/editing/README.md",
-              "photocraft/photoshop/README.md",
-            ].map((path) => evidenceUrl.replace("/README.md", "/" + path))
+              photoEditing,
+              evidenceUrl.replace(
+                "/README.md",
+                "/photocraft/photoshop/README.md",
+              ),
+            ]
           : editing.includes(id)
             ? [
-                evidenceUrl.replace(
-                  "/README.md",
-                  slug === "photoshop"
-                    ? "/photocraft/editing/README.md"
-                    : "/figcraft/editing/README.md",
-                ),
+                slug === "photoshop"
+                  ? photoEditing
+                  : evidenceUrl.replace(
+                      "/README.md",
+                      "/figcraft/editing/README.md",
+                    ),
                 b,
               ]
             : [a, b],
       mod,
       tested:
-        id === "open-psd"
+        id === "open-psd" || id === "psd-handoff"
           ? [0, 1]
           : editing.includes(id) ||
               (slug === "figma" && ["shapes", "pdf"].includes(id))
@@ -303,8 +312,6 @@ export function featureReport(slug: string): FeatureGrid | undefined {
     })),
   };
 }
-export const evidenceUrl =
-  "https://github.com/BuilderIO/agent-native/blob/08df8431e69314ce34a6a354199823367a69065d/packages/docs/scripts/store-evidence/README.md";
 export const evidenceNote =
   "Checks indicate support confirmed in testing or from project and extension sources. Expand a row for evidence and limitations.";
 export function featureReportMarkdown(slug: string) {

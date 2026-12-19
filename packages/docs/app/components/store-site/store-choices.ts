@@ -29,8 +29,8 @@ const choices: Partial<Record<string, EditorChoice>> = {
     rows: [
       [
         "PSD compatibility",
-        "PhotoCraft is in early alpha. Its compatibility notes describe files that render differently, and **Photoshop may reject some exports**.",
-        "For **editable text and layer effects**, keep the master in Photoshop. Include linked assets and check that they have the fonts.",
+        "We saved four versions of a poster in PhotoCraft. **Photoshop opened all four**, but some exports can still fail.",
+        "We could **edit the headline** after replacing a missing font. If a client needs to adjust layer effects, keep the master in Photoshop.",
       ],
       [
         "Reusable designs",

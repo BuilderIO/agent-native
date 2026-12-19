@@ -243,5 +243,10 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
     expect(row.tested).toEqual([0]);
     expect(row.sources[0]).toContain("/photocraft/editing/README.md");
   }
-  expect(rows.find((item) => item.id === "psd-handoff")!.tested).toEqual([]);
+  // oracle-change: Photoshop reopened the exports. Only blank masks were exercised.
+  const handoff = rows.find((item) => item.id === "psd-handoff")!;
+  expect(handoff.tested).toEqual([0, 1]);
+  expect(handoff.values).toEqual(["partial", "verified"]);
+  expect(handoff.sources[1]).toContain("editing/README.md#photoshop-handoff");
+  expect(handoff.note).toContain("missing font");
 });
