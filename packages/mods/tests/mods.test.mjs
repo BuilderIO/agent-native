@@ -1227,7 +1227,9 @@ test("update checks close stalled Git transports and recheck edits before report
   t.after(() => server.close());
   server.listen(0, "127.0.0.1");
   await once(server, "listening");
-  const modes = ["timeout", "edit"];
+  const modes = ["timeout", "edit", "switch origin"];
+  const origin = git(root, "config", "remote.origin.url");
+  const decoy = "https://github.com/other/fixture.git";
   // On Windows child.kill forcibly terminates Node without delivering SIGINT.
   if (process.platform !== "win32") modes.unshift("interrupt");
   for (const mode of modes) {
@@ -1251,8 +1253,9 @@ test("update checks close stalled Git transports and recheck edits before report
       t.after(() => request.socket.destroy());
       const closed = once(request.socket, "close");
       const draft = join(root, "draft");
-      if (mode === "edit") {
-        writeFileSync(draft, "keep");
+      if (mode === "edit" || mode === "switch origin") {
+        if (mode === "edit") writeFileSync(draft, "keep");
+        else git(root, "remote", "set-url", "origin", decoy);
         server.once("request", (_, res) => res.end("ref: refs/heads/main\n"));
         response.end(base + "\trefs/heads/main\n");
       }
@@ -1262,7 +1265,12 @@ test("update checks close stalled Git transports and recheck edits before report
       else {
         assert.equal(code, 0);
         const report = JSON.parse(output).reports[0];
-        assert.equal(report.skipped, mode === "edit" ? "dirty" : "offline");
+        if (mode === "switch origin") {
+          assert.equal(report.skipped, "origin changed");
+          assert.equal(git(root, "config", "remote.origin.url"), decoy);
+          git(root, "remote", "set-url", "origin", origin);
+        } else
+          assert.equal(report.skipped, mode === "edit" ? "dirty" : "offline");
         assert.equal(report.next, undefined);
         if (mode === "edit") {
           assert.equal(readFileSync(draft, "utf8"), "keep");
@@ -1427,6 +1435,24 @@ test("catalog drift follows Store receipts and the current published commit", (t
     join(home, ".agent-native/mods/updates.json"),
     JSON.stringify({ enabled: true }),
   );
+  assert.match(inspect().next, /npx an-mod info color/);
+  const origin = git(root, "config", "remote.origin.url");
+  const notice = () => call(["status"], 0, root).next;
+  assert.match(notice(), /npx an-mod info color/);
+  git(root, "config", "--unset-all", "remote.origin.url");
+  assert.equal(notice(), undefined);
+  git(
+    root,
+    "config",
+    "remote.origin.url",
+    "https://github.com/other/fixture.git",
+  );
+  assert.equal(notice(), undefined);
+  const mismatch = inspect();
+  assert.equal(mismatch.upstream, "unverified");
+  assert.deepEqual(mismatch.mods, []);
+  assert.equal(mismatch.next, undefined);
+  git(root, "remote", "set-url", "origin", origin);
   assert.match(inspect().next, /npx an-mod info color/);
   call(["remove", "color"], 0, root);
   assert.equal(call(["status"], 0, root).next, undefined);

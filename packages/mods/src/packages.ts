@@ -526,7 +526,15 @@ function githubRemote(root: string, name: string) {
   )?.[1];
 }
 export function origin(root: string) {
-  return git(root, ["remote"]).split("\n").includes("origin")
+  // A fetch refspec alone keeps origin in the remote list after its URL is unset.
+  return git(root, [
+    "config",
+    "--local",
+    "--get",
+    "--default",
+    "",
+    "remote.origin.url",
+  ])
     ? githubRemote(root, "origin")
     : undefined;
 }
