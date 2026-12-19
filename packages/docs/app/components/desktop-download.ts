@@ -235,6 +235,34 @@ const DOWNLOAD_OPTIONS = [
   },
 ] as const;
 
+// Mac user agents can say Intel on either chip. Only use explicit client hints.
+export function useMacInstaller() {
+  const [kind, setKind] = useState<"mac-arm64" | "mac-x64">();
+  useEffect(() => {
+    if (!/Macintosh/.test(navigator.userAgent)) return;
+    const hints = (
+      navigator as Navigator & {
+        userAgentData?: {
+          getHighEntropyValues?: (
+            keys: string[],
+          ) => Promise<{ architecture?: string }>;
+        };
+      }
+    ).userAgentData;
+    async function detect() {
+      try {
+        const info = await hints?.getHighEntropyValues?.(["architecture"]);
+        if (info?.architecture === "arm") setKind("mac-arm64");
+        if (info?.architecture === "x86") setKind("mac-x64");
+      } catch {
+        // A browser may withhold this hint. Keep both installers accessible.
+      }
+    }
+    void detect();
+  }, []);
+  return kind;
+}
+
 export function useDesktopRelease(ready: boolean) {
   const [channel, setChannel] = useState<DesktopReleaseChannel>(
     defaultReleaseChannel,

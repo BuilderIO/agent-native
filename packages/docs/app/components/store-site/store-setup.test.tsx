@@ -54,11 +54,15 @@ it("keeps FilmCraft selected from the installer chooser through the Desktop link
   expect(get.getAttribute("href")).toMatch(/download\/#store=app\/filmcraft$/);
   fireEvent.click(get);
   const dialog = within(screen.getByRole("dialog"));
-  const arm = await dialog.findByRole("link", { name: "Apple Silicon" });
+  const arm = await dialog.findByRole("link", {
+    name: "Download for Apple Silicon",
+  });
   expect(arm.getAttribute("href")).toBe(release.assets.at(0)?.url);
-  expect(dialog.getByRole("link", { name: "Intel" }).getAttribute("href")).toBe(
-    release.assets.at(1)?.url,
-  );
+  expect(
+    dialog
+      .getByRole("link", { name: "Download for Intel" })
+      .getAttribute("href"),
+  ).toBe(release.assets.at(1)?.url);
   fireEvent.click(arm);
   expect(
     dialog
@@ -68,7 +72,9 @@ it("keeps FilmCraft selected from the installer chooser through the Desktop link
   fireEvent.keyDown(document, { key: "Escape" });
   expect(screen.queryByRole("dialog")).toBeNull();
   fireEvent.click(get);
-  expect(await screen.findByRole("link", { name: "Intel" })).toBeDefined();
+  expect(
+    await screen.findByRole("link", { name: "Download for Intel" }),
+  ).toBeDefined();
   expect(screen.queryByText("Continue with FilmCraft")).toBeNull();
 });
 it("recovers from an unavailable release without losing PhotoCraft", async () => {
@@ -102,8 +108,43 @@ it("does not offer Mac binaries to Windows visitors", async () => {
   expect(
     await screen.findByText("Installer unavailable for this platform"),
   ).toBeDefined();
-  expect(screen.queryByRole("link", { name: "Intel" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Download for Intel" })).toBeNull();
   expect(
     screen.getByRole("link", { name: "Other downloads" }).getAttribute("href"),
   ).toContain("#store=app/filmcraft");
 });
+
+it.each([
+  ["arm", "Apple Silicon"],
+  ["x86", "Intel"],
+])(
+  "prefers the %s Mac installer and preloads on focus",
+  async (architecture, label) => {
+    const fetch = vi.fn(async () => Response.json(release));
+    vi.stubGlobal("fetch", (url: string) =>
+      !url.includes("desktop-latest")
+        ? Promise.resolve(Response.json({}))
+        : fetch(),
+    );
+    Object.defineProperty(navigator, "userAgentData", {
+      configurable: true,
+      value: { getHighEntropyValues: async () => ({ architecture }) },
+    });
+    try {
+      show("Macintosh; Intel Mac OS X");
+      const get = screen.getByRole("link", { name: "Get FilmCraft" });
+      fireEvent.focus(get);
+      expect(fetch).toHaveBeenCalledTimes(1);
+      fireEvent.click(get);
+      const options = await within(screen.getByRole("dialog")).findAllByRole(
+        "link",
+        { name: /Download for/ },
+      );
+      expect(options).toHaveLength(1);
+      expect(options[0]?.textContent).toContain(label);
+      expect(fetch).toHaveBeenCalledTimes(1);
+    } finally {
+      Reflect.deleteProperty(navigator, "userAgentData");
+    }
+  },
+);

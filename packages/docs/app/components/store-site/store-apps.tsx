@@ -580,27 +580,20 @@ export function AppDetail({ app }: { app: App }) {
                 {intro}
               </p>
             )}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium">
-              {legacyUrl && (
-                <a className="hover:underline" href={legacyUrl}>
-                  {t("store.open", { app: app.name })}
-                </a>
-              )}
-              {template && (
-                <Link className="hover:underline" to={template}>
-                  {t("store.view")}
-                </Link>
-              )}
-              {app.source && (
-                <a
-                  className="inline-flex items-center gap-1 text-sm font-normal text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)] hover:underline"
-                  href={app.source}
-                >
-                  {t("store.source")}
-                  <IconArrowUpRight size={14} aria-hidden="true" />
-                </a>
-              )}
-            </div>
+            {(legacyUrl || template) && (
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium">
+                {legacyUrl && (
+                  <a className="hover:underline" href={legacyUrl}>
+                    {t("store.open", { app: app.name })}
+                  </a>
+                )}
+                {template && (
+                  <Link className="hover:underline" to={template}>
+                    {t("store.view")}
+                  </Link>
+                )}
+              </div>
+            )}
           </div>
           {appMods.length > 0 && (
             <StoreSectionNav
@@ -650,6 +643,15 @@ export function AppDetail({ app }: { app: App }) {
               <AppRows list={relatedApps(app)} />
             </Shelf>
           ) : null}
+          {app.source && (
+            <a
+              className="inline-flex items-center gap-1 text-sm font-normal text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)] hover:underline"
+              href={app.source}
+            >
+              {t("store.source")}
+              <IconArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          )}
         </GridInner>
       </PageSection>
       <StoreDisclaimer />

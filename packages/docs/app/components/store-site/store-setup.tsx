@@ -3,7 +3,11 @@ import { useT } from "@agent-native/core/client/i18n";
 import { IconArrowUpRight, IconDownload, IconX } from "@tabler/icons-react";
 import { useRef, useState } from "react";
 
-import { useDesktopRelease, type DownloadOption } from "../desktop-download";
+import {
+  useDesktopRelease,
+  useMacInstaller,
+  type DownloadOption,
+} from "../desktop-download";
 import {
   Dialog,
   DialogClose,
@@ -24,10 +28,19 @@ type SetupProps = {
 const secondary =
   "text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline";
 
-function SetupSteps({ app, desktop, download, search }: SetupProps) {
+function SetupSteps({
+  app,
+  desktop,
+  download,
+  search,
+  release,
+  macKind,
+}: SetupProps & {
+  release: ReturnType<typeof useDesktopRelease>;
+  macKind: ReturnType<typeof useMacInstaller>;
+}) {
   const t = useT();
-  const { channel, downloadOptions, manifest, manifestError, retry } =
-    useDesktopRelease(true);
+  const { channel, downloadOptions, manifest, manifestError, retry } = release;
   const [selected, setSelected] = useState<DownloadOption>();
   const ua = navigator.userAgent;
   const platform = /Windows NT/i.test(ua)
@@ -42,6 +55,10 @@ function SetupSteps({ app, desktop, download, search }: SetupProps) {
       o.platform === platform &&
       (!isLinuxOnly(app.id) || o.kind === "linux-appimage-x64"),
   );
+  const primary = macKind
+    ? choices.find((o) => o.kind === macKind)
+    : choices[0];
+  const alternatives = macKind ? [] : choices.filter((o) => o !== primary);
   const name = { app: app.name };
   function started(option: DownloadOption) {
     setSelected(option);
@@ -113,34 +130,34 @@ function SetupSteps({ app, desktop, download, search }: SetupProps) {
               ) : (
                 t("downloadPage.checkingRelease")
               )
-            ) : choices.length === 0 ? (
+            ) : !primary ? (
               <p>{t("downloadPage.unavailable")}</p>
             ) : (
               <>
-                <h3 className="mb-3 text-base font-medium">
-                  {t("downloadPage.chooseInstaller")}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {choices.map((option) => (
-                    <Button
-                      key={option.kind}
-                      variant="cta"
-                      icon={IconDownload}
-                      className="flex-1 whitespace-normal! text-center"
-                      href={option.asset.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={() => started(option)}
-                    >
-                      {t(
-                        platform === "mac" && choices.length > 1
-                          ? option.gridLabelKey
-                          : option.primaryLabelKey,
-                      )}
-                    </Button>
-                  ))}
-                </div>
-                {platform === "mac" && choices.length > 1 && (
+                <Button
+                  variant="cta"
+                  icon={IconDownload}
+                  className="w-full whitespace-normal! text-center"
+                  href={primary.asset.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => started(primary)}
+                >
+                  {t(primary.primaryLabelKey)}
+                </Button>
+                {alternatives.map((option) => (
+                  <a
+                    key={option.kind}
+                    className={secondary + " mt-3 block text-center underline"}
+                    href={option.asset.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => started(option)}
+                  >
+                    {t(option.primaryLabelKey)}
+                  </a>
+                ))}
+                {platform === "mac" && !macKind && choices.length > 1 && (
                   <p className="mt-3 text-sm text-[var(--b-text-secondary)]">
                     {t("downloadPage.chooseMac")}
                   </p>
@@ -181,11 +198,16 @@ function SetupSteps({ app, desktop, download, search }: SetupProps) {
 export function StoreSetup(props: SetupProps) {
   const t = useT();
   const [open, setOpen] = useState(false);
+  const macKind = useMacInstaller();
+  const [warm, setWarm] = useState(false);
+  const release = useDesktopRelease(warm || open);
   const trigger = useRef<HTMLAnchorElement>(null);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <a
         ref={trigger}
+        onPointerEnter={() => setWarm(true)}
+        onFocus={() => setWarm(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
         className={buttonClassName({
@@ -222,7 +244,7 @@ export function StoreSetup(props: SetupProps) {
         >
           <IconX size={20} aria-hidden />
         </DialogClose>
-        <SetupSteps {...props} />
+        <SetupSteps {...props} release={release} macKind={macKind} />
       </DialogContent>
     </Dialog>
   );
