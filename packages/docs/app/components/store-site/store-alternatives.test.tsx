@@ -72,7 +72,8 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).not.toContain('href="agentnative-app:');
   expect(html).toContain("layered PSD");
   // oracle-change: The feature report replaces the duplicate product bullet list.
-  expect(html).not.toContain('href="#matrix"');
+  // oracle-change: Compact section navigation links directly to the feature table.
+  expect(html).toContain('href="#matrix"');
   expect(html).toContain('id="matrix"');
   expect(html).toContain('id="matrix-psd-handoff"');
   expect(html).toContain("mod=photocraft-history-wipe");
@@ -160,9 +161,9 @@ it.each([
     const markdown = buildAlternativesPages(undefined).find(
       (entry) => entry.path === path,
     )?.markdown;
-    // Show the actual controls before discussing the workflow and feature grid.
+    // oracle-change: Explain workflow differences before illustrating one tool.
     expect(html.indexOf("Screenshot and guide from")).toBeGreaterThan(0);
-    expect(html.indexOf("Screenshot and guide from")).toBeLessThan(
+    expect(html.indexOf("Screenshot and guide from")).toBeGreaterThan(
       html.indexOf('id="differences"'),
     );
     expect(html.indexOf('id="differences"')).toBeLessThan(
@@ -243,7 +244,9 @@ it.each([
     const markdown = buildAlternativesPages(undefined).find(
       (entry) => entry.path === path,
     )?.markdown;
-    expect(html).toContain("<blockquote");
+    // oracle-change: Design guides now introduce the request inline beside the mod examples.
+    if (page.decision) expect(html).toContain(choice.prompt);
+    else expect(html).toContain("<blockquote");
     expect(markdown).toContain("> " + choice.prompt);
     expect(html).toContain(
       "/apps/mods/?app=" + page.items[0]?.path.split("/").at(-2),

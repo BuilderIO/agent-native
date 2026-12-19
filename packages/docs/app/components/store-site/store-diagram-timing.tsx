@@ -1,15 +1,6 @@
-import { evidenceUrl, reportCopy } from "./store-photo-report-data";
-const results = [
-  { name: "Mermaid", times: [7.3, 25.1, 96.35, 202.75, 99.55] },
-  { name: "Excalidraw", times: [9.25, 32.1, 122.65, 265.65, 9.9] },
-];
-const tasks = [
-  "7 shapes",
-  "31 shapes",
-  "127 shapes",
-  "255 shapes",
-  "Recolor 127 shapes",
-];
+import { evidenceUrl } from "./store-photo-report-data";
+import { TimingChart, TimingSection } from "./store-editor-timing";
+const results = [{ name: "Mermaid" }, { name: "Excalidraw" }];
 export function DiagramTiming() {
   return (
     <>
@@ -76,94 +67,48 @@ export function DiagramTiming() {
           How we compared the outputs
         </a>
       </section>
-      <section
-        id="performance"
-        className="min-w-0 scroll-mt-24 border-t border-[var(--b-border-subtle)] pt-8"
-      >
-        <div className="flex flex-wrap items-baseline justify-between gap-y-2">
-          <h2 className="m-0 text-2xl font-medium tracking-tight">
-            Performance comparison
-          </h2>
-          <time
-            className="text-sm text-[var(--b-text-secondary)]"
-            dateTime="2026-12-19"
-          >
-            Tested {reportCopy.date}
-          </time>
-        </div>
-        <p className="my-4 max-w-[76ch] leading-relaxed text-[var(--b-text-secondary)]">
-          Mermaid produced an SVG faster at every size. Excalidraw took longer
-          to import the text, but once the shapes were on the canvas, changing
-          all their outlines and exporting again was much faster.
-        </p>
-        <figure className="m-0">
-          <figcaption className="mb-5 flex flex-wrap items-center justify-between gap-3 text-sm">
-            <span>Median time to SVG · Lower is faster</span>
-            <span className="inline-flex gap-5">
-              {results.map(({ name }, i) => (
-                <span className="inline-flex items-center gap-2" key={name}>
-                  <span
-                    className={
-                      "size-3 rounded-sm " +
-                      (i ? "bg-violet-300" : "bg-sky-300")
-                    }
-                  />
-                  {name}
-                </span>
-              ))}
-            </span>
-          </figcaption>
-          {tasks.map((task, index) => (
-            <div
-              key={task}
-              className="grid items-center gap-2 border-t border-[var(--b-border-subtle)] py-4 md:grid-cols-[12rem_1fr]"
-            >
-              <span>{task}</span>
-              <div className="space-y-2">
-                {results.map(({ name, times }, i) => (
-                  <div
-                    key={name}
-                    className="grid grid-cols-[1fr_5rem] items-center gap-3 text-sm tabular-nums"
-                  >
-                    <span className="sr-only">{name}</span>
-                    <div className="h-3 rounded-sm bg-white/5">
-                      <div
-                        className={
-                          "h-full rounded-sm " +
-                          (i ? "bg-violet-300" : "bg-sky-300")
-                        }
-                        style={{ width: (100 * times[index]!) / 300 + "%" }}
-                      />
-                    </div>
-                    <span className="text-end">
-                      {times[index]!.toFixed(1)} ms
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </figure>
-        <p className="mt-4 text-sm leading-relaxed text-[var(--b-text-secondary)]">
-          12 runs per task on an Apple M4 Max in Chromium 159. We timed the
-          rendering libraries, excluding app startup and file writes.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-5 text-sm underline-offset-4">
-          <a className="underline" href={evidenceUrl + "#diagram-benchmark"}>
-            Method and code
-          </a>
-          <a
-            className="underline"
-            href="/store-preview/samples/diagram-export.json"
-            download
-          >
-            Diagrams and raw results
-          </a>
-          <a className="underline" href="#performance">
-            Link to performance
-          </a>
-        </div>
-      </section>
     </>
   );
 }
+export function DiagramPerformance() {
+  const names = results.map((r) => r.name);
+  return (
+    <TimingSection
+      summary="Mermaid was faster at turning text into a new diagram. When we reopened a saved 127-shape diagram, Excalidraw could reuse the layout and export it about ten times faster. We timed the drawing libraries, not app startup."
+      method={evidenceUrl + "#diagram-benchmark"}
+      details="See how export time changes from 7 to 255 shapes"
+      more={
+        <>
+          <TimingChart names={names} rows={scaling} />
+          <p className="text-sm text-[var(--b-text-secondary)]">
+            12 measured runs per task in Chromium on an Apple M4 Max. The first
+            export uses a fresh page with the libraries loaded. The size tests
+            use warmed libraries. All timers stop at SVG output, before writing
+            to disk.
+          </p>
+          <a
+            className="text-sm underline"
+            href="/store-preview/samples/diagram-export.json"
+            download
+          >
+            Download diagrams and raw results
+          </a>
+        </>
+      }
+    >
+      <h3 className="my-3 text-lg font-medium">127 shapes · Time to SVG</h3>
+      <TimingChart names={names} rows={actions} />
+    </TimingSection>
+  );
+}
+const actions = [
+  { task: "First export from text", values: [124.65, 189.1] },
+  { task: "Reopen saved diagram", values: [107.0, 10.8] },
+  { task: "Recolor and export", values: [98.7, 10.5] },
+];
+const scaling = [
+  { task: "7 shapes", values: [7.75, 10.3] },
+  { task: "31 shapes", values: [25.8, 35.45] },
+  { task: "127 shapes", values: [101.3, 138.05] },
+  { task: "255 shapes", values: [206.2, 290.55] },
+];

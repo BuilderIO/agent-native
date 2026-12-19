@@ -34,12 +34,19 @@ import { modHref, modsHub } from "./store-pages";
 import { themedTiles, tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { groupReport } from "./store-group-report-data";
+import { CommunityReports } from "./store-community";
 import { EditorTiming } from "./store-editor-timing";
-import { DiagramTiming } from "./store-diagram-timing";
+import { DiagramTiming, DiagramPerformance } from "./store-diagram-timing";
 
 import { FeatureReport } from "./store-photo-report";
 import { useStorePath } from "./store-site-flag";
-import { AppIcon, FeatureCard, Shelf, StoreScreenshot } from "./store-tiles";
+import {
+  AppIcon,
+  FeatureCard,
+  Shelf,
+  StoreScreenshot,
+  rowGrid,
+} from "./store-tiles";
 import { StoreTrial } from "./store-trials";
 
 type Page = ReturnType<typeof comparisonPage>;
@@ -126,20 +133,20 @@ function GuideIcon({
   );
 }
 
+const resourceRow =
+  "flex min-w-0 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline hover:bg-[var(--b-bg-raised)] hover:no-underline";
 export function GuideLinks({ list }: { list: Comparison[] }) {
   const titleFor = useGuideTitle();
   const path = useStorePath();
   return (
-    <div className="grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+    <div className={rowGrid}>
       {list.map((guide) => (
-        <Link
-          key={guide.slug}
-          className="group flex min-w-0 items-center gap-3 rounded-xl p-3 text-[var(--b-text-primary)] no-underline hover:bg-[var(--b-bg-raised)] hover:no-underline"
-          to={path(guide.path)}
-        >
+        <Link key={guide.slug} className={resourceRow} to={path(guide.path)}>
           <GuideIcon guide={guide} />
           <span className="min-w-0 flex-1">
-            <span className="block font-semibold">{titleFor(guide)}</span>
+            <span className="block text-[15px] font-semibold">
+              {titleFor(guide)}
+            </span>
             <span className="block text-sm text-[var(--b-text-secondary)]">
               {guide.apps.map((app) => app.name).join(", ")}
             </span>
@@ -291,7 +298,7 @@ function Differences({
       ? "md:grid-cols-[1fr_1.4fr_1.4fr_1.4fr]"
       : "md:grid-cols-[1fr_2fr_2fr]";
   return (
-    <section id="differences">
+    <section id="differences" className="scroll-mt-24">
       <h2
         id="differences-heading"
         className="mb-5 text-2xl font-medium tracking-tight"
@@ -351,7 +358,13 @@ function Differences({
   );
 }
 
-function ReadingNotes({ choice }: { choice: NonNullable<Page["choice"]> }) {
+function ReadingNotes({
+  choice,
+  app,
+}: {
+  app?: string;
+  choice: NonNullable<Page["choice"]>;
+}) {
   const [expanded, setExpanded] = useState(false);
   return (
     <section
@@ -360,9 +373,7 @@ function ReadingNotes({ choice }: { choice: NonNullable<Page["choice"]> }) {
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h2 className="m-0 text-2xl font-medium tracking-tight">
-          {choice.columns[0] === "PhotoCraft"
-            ? "What designers found in practice"
-            : "Further reading"}
+          {app ? "What people reported" : "Further reading"}
         </h2>
         <button
           type="button"
@@ -375,6 +386,7 @@ function ReadingNotes({ choice }: { choice: NonNullable<Page["choice"]> }) {
           <span aria-hidden>{expanded ? "−" : "+"}</span>
         </button>
       </div>
+      {app && <CommunityReports app={app} />}
       <div className="mt-5 grid gap-6 md:grid-cols-2">
         {choice.voices.map(({ label, url, body: note }) => (
           <div key={url} className="max-w-prose">
@@ -582,8 +594,29 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           page={page}
         />
       </div>
+      {(group || decision) && (
+        <nav
+          aria-label="On this page"
+          className="flex flex-wrap gap-x-6 gap-y-2 border-y border-[var(--b-border-subtle)] py-3 text-sm text-[var(--b-text-secondary)]"
+        >
+          {decision && <a href="#differences">Where they differ</a>}
+          {decision && <a href="#interface">Interface</a>}
+          <a href="#matrix">Features</a>
+          {group && <a href="#performance">Performance</a>}
+          {decision && <a href="#reports">User reports</a>}
+          {group && <a href="#recommendation">Recommendation</a>}
+          <a href="#editor-mods">Mods</a>
+        </nav>
+      )}
+      {page.choice && (
+        <Differences
+          summary={decision?.summary}
+          columns={page.choice.columns}
+          rows={page.choice.rows}
+        />
+      )}
       {decision && highlight && image && (
-        <section id={report ? "history-wipe" : undefined}>
+        <section id="interface" className="scroll-mt-24">
           <h2 className="mb-5 text-2xl font-medium tracking-tight">
             {decision.customize}
           </h2>
@@ -639,17 +672,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </div>
         </section>
       )}
-      {page.choice && (
-        <Differences
-          summary={decision?.summary}
-          columns={page.choice.columns}
-          rows={page.choice.rows}
-        />
-      )}
       {page.choice && page.locale === "en-US" && (
         <FeatureReport slug={guide.slug} />
       )}
-      {decision && guide.slug === "figma" && <EditorTiming slug={guide.slug} />}
+
       {guide.slug === "tldraw" ? (
         <DiagramTrial reverse={page.reverse} />
       ) : guide.slug === "figma" && page.locale === "en-US" ? (
@@ -683,6 +709,8 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         </section>
       )}
       {group && <FeatureReport slug={guide.slug} guide={guide} />}
+      {group && guide.slug === "miro" && <DiagramPerformance />}
+      {group && guide.slug === "vs-code" && <EditorTiming />}
       {page.reading?.comparison && (
         <Differences
           guide={guide}
@@ -805,37 +833,23 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           );
         })}
       {notes}
-      {group && guide.slug === "vs-code" && <EditorTiming slug={guide.slug} />}
+
       {group && guide.slug === "miro" && <DiagramTiming />}
+      {decision && page.choice && (
+        <ReadingNotes choice={page.choice} app={decision.app} />
+      )}
       {group && page.reading?.takeaway && (
-        <section className="border-t border-[var(--b-border-subtle)] pt-7">
-          <h2 className="mb-3 text-2xl font-medium tracking-tight">
+        <section
+          id="recommendation"
+          className="scroll-mt-24 rounded-xl bg-[var(--b-bg-raised)] border-s-2 border-[var(--b-border-default)] p-6"
+        >
+          <h2 className="mb-2 text-xl font-medium tracking-tight">
             Our recommendation
           </h2>
           <p className={body}>
             <Highlights text={page.reading.takeaway} />
           </p>
         </section>
-      )}
-      {tabbed && (
-        <div
-          role="group"
-          aria-label="Show mods by editor"
-          className="flex flex-wrap gap-2"
-        >
-          {modApps.map((app) => (
-            <button
-              key={app.id}
-              type="button"
-              aria-pressed={app === activeHost}
-              onClick={() => setModHost(app.id)}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--b-border-default)] px-3 py-2 text-sm text-[var(--b-text-secondary)] aria-pressed:border-[var(--b-text-primary)] aria-pressed:text-[var(--b-text-primary)]"
-            >
-              <AppIcon app={app} size={22} />
-              {app.name}
-            </button>
-          ))}
-        </div>
       )}
       {apps.map((app) => {
         if ((tabbed && app !== activeHost) || (compared && app !== primary))
@@ -845,7 +859,8 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         );
         return tasks.length ? (
           <Shelf
-            key={app.id}
+            key={tabbed ? "editor-shelf" : app.id}
+            headingId={tabbed || app === primary ? "editor-mods" : undefined}
             title={
               page.locale === "en-US"
                 ? "Mods for " + app.name
@@ -863,13 +878,41 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               )
             }
           >
+            {tabbed && (
+              <div
+                role="group"
+                aria-label="Show mods by editor"
+                className="flex flex-wrap gap-2 border-b border-[var(--b-border-subtle)] pb-4"
+              >
+                {modApps.map((app) => (
+                  <button
+                    key={app.id}
+                    type="button"
+                    aria-pressed={app === activeHost}
+                    onClick={() => setModHost(app.id)}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--b-border-default)] px-3 py-2 text-sm text-[var(--b-text-secondary)] aria-pressed:border-[var(--b-text-primary)] aria-pressed:text-[var(--b-text-primary)]"
+                  >
+                    <AppIcon app={app} size={22} />
+                    {app.name}
+                  </button>
+                ))}
+              </div>
+            )}
+            {decision && page.choice && (
+              <p className="m-0 max-w-[88ch] leading-relaxed text-[var(--b-text-secondary)]">
+                {customizationLabel(app.name)}{" "}
+                <span className="select-all text-[var(--b-text-primary)]">
+                  “{page.choice.prompt}”
+                </span>
+              </p>
+            )}
             <ModRows
               list={tasks.map((task) => task.mod)}
               summaries={Object.fromEntries(
                 tasks.map((task) => [task.mod.id, task.summary]),
               )}
             />
-            {page.choice && app === primary && (
+            {!decision && page.choice && app === primary && (
               <div className="max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
                 <p className="m-0">{customizationLabel(app.name)}</p>
                 <blockquote className="mt-2 mb-0 select-all border-s-2 border-[var(--b-border-default)] ps-4 text-[var(--b-text-primary)]">
@@ -880,39 +923,37 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </Shelf>
         ) : null;
       })}
-      {page.choice && (
+      {!decision && page.choice && (
         <>
-          {!decision && (
-            <Link className={link + " self-start"} to={path(first.path)}>
-              <AppIcon app={primary} size={32} />
-              {t("store.modDetail.about", { app: primary.name })}
-              <IconArrowRight size={15} aria-hidden />
-            </Link>
-          )}
+          <Link className={link + " self-start"} to={path(first.path)}>
+            <AppIcon app={primary} size={32} />
+            {t("store.modDetail.about", { app: primary.name })}
+            <IconArrowRight size={15} aria-hidden />
+          </Link>
           <ReadingNotes choice={page.choice} />
         </>
       )}
       {compared && otherApps.length > 0 && (
         <Shelf title={t("store.otherAlternatives", { product: guide.name })}>
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className={rowGrid}>
             {otherApps.map((app) => (
               <Link
                 key={app.id}
                 to={path("/apps/store/" + app.id + "/")}
-                className="flex items-start gap-4 rounded-xl border border-[var(--b-border-subtle)] p-5 no-underline hover:bg-[var(--b-bg-raised)] hover:no-underline"
+                className={resourceRow}
               >
                 <AppIcon app={app} size={44} />
-                <div className="flex-1">
-                  <span className="inline-flex items-center gap-2 font-medium">
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[15px] font-semibold">
                     {app.name}
-                    <IconArrowRight size={16} aria-hidden />
                   </span>
-                  <p className="mt-1 mb-0 text-base leading-relaxed text-[var(--b-text-secondary)]">
+                  <span className="block text-sm text-[var(--b-text-secondary)]">
                     {report && app.id === "compositor"
-                      ? "On a Mac, compare two saved edits with a draggable divider using the Compare edits mod."
+                      ? "Compare two saved edits with a draggable divider on a Mac."
                       : t(`store.summaries.${app.id}`)}
-                  </p>
-                </div>
+                  </span>
+                </span>
+                <IconArrowRight size={16} className="shrink-0" aria-hidden />
               </Link>
             ))}
           </div>

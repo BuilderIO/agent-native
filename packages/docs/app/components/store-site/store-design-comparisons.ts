@@ -10,9 +10,9 @@ const guides = {
     ],
     alt: "Riviera open in PhotoCraft with its title, coast, sun, sky and paper layers visible",
     mod: "photocraft-history-wipe",
-    customize: "Comparing edits on the canvas",
+    customize: "The editing interface",
     overview:
-      "Both editors keep a history of your work. When you’re judging a subtle color change, it helps to see the same area before and after the edit.",
+      "Both editors put the canvas in the center and panels on the right. You can see the difference between using a panel and working directly on the canvas when you compare two edits.",
     summary:
       "The biggest difference is **what you need to deliver**. For a finished JPEG, you can judge the result by eye. For a layered PSD, your client also needs to be able to change the headline, swap a photo and keep the effects intact.",
     example:
@@ -37,7 +37,7 @@ const guides = {
     ],
     alt: "Three mobile travel screens side by side on the FigCraft canvas",
     mod: "figcraft-compare-gaps",
-    customize: "Spacing on the canvas",
+    customize: "The design interface",
     overview:
       "Both editors let you set a consistent gap with auto layout. The trickier case is a row of cards someone positioned by hand. Here’s how to spot an uneven gap and how to keep it from coming back.",
     summary:

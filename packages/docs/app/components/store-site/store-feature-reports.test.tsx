@@ -6,7 +6,7 @@ import { groupReport } from "./store-group-report-data";
 
 import { alternatives } from "./store-alternatives-data";
 import { FeatureReport } from "./store-photo-report";
-import { DiagramTiming } from "./store-diagram-timing";
+import { DiagramPerformance } from "./store-diagram-timing";
 
 afterEach(cleanup);
 it.each(["vs-code", "miro"])(
@@ -77,8 +77,9 @@ it("shows the median of successful SVG exports after the warmup", () => {
       }[];
     }[];
   };
-  const view = render(<DiagramTiming />);
-  expect(tests).toHaveLength(5);
+  const view = render(<DiagramPerformance />);
+  // oracle-change: First render and reopening a saved file are now separate measurements.
+  expect(tests).toHaveLength(7);
   for (const test of tests)
     for (const app of ["Mermaid", "Excalidraw"]) {
       const times = test.runs
@@ -92,7 +93,30 @@ it("shows the median of successful SVG exports after the warmup", () => {
         .sort((a, b) => a - b);
       expect(times).toHaveLength(12);
       expect(
-        view.getByText(((times[5]! + times[6]!) / 2).toFixed(1) + " ms"),
+        view.getByText(
+          Number(((times[5]! + times[6]!) / 2).toFixed(2)) + " ms",
+        ),
       ).toBeTruthy();
     }
+});
+
+it("separates the forum screening from curated reports and links each counted outcome", async () => {
+  const { CommunityReports } = await import("./store-community");
+  const view = render(<CommunityReports app="photocraft" />);
+  const groups = view.container.querySelectorAll("details");
+  expect(groups).toHaveLength(2);
+  expect(groups[0]?.querySelectorAll("article a")).toHaveLength(26);
+  expect(groups[1]?.querySelectorAll("article a")).toHaveLength(6);
+  expect(view.getByText("15 positive")).toBeTruthy();
+  expect(view.getByText("8 negative")).toBeTruthy();
+});
+it("keeps the launch endpoint distinct from open file timings", async () => {
+  const { EditorTiming } = await import("./store-editor-timing");
+  const view = render(<EditorTiming />);
+  expect(view.getByText("416.46 ms")).toBeTruthy();
+  expect(view.getByText("868.06 ms")).toBeTruthy();
+  expect(
+    view.getByText("Filename in window title").closest("details"),
+  ).toBeTruthy();
+  expect(view.getByText("224.57 ms")).toBeTruthy();
 });

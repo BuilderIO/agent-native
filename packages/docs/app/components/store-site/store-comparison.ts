@@ -15,6 +15,8 @@ import { modSummary } from "./store-mods-copy";
 import { modsForApp } from "./store-mods-data";
 
 export function customizationLabel(app: string) {
+  if (app === "PhotoCraft" || app === "FigCraft")
+    return `Mods add tools to ${app} through Agent-Native. Pick one below or ask your AI to build a change for your workflow. For example, try`;
   return (
     "You can install a mod for " +
     app +

@@ -65,21 +65,6 @@ export function buildAlternativesPages(
           !["miro", "vs-code"].includes(guide?.slug ?? "")
             ? [reading.takeaway, ""]
             : []),
-          ...(decision
-            ? [
-                "## " + decision.customize,
-                decision.overview,
-                decision.example,
-                "",
-                "[" +
-                  decision.reference.name +
-                  "](" +
-                  decision.reference.url +
-                  ") · " +
-                  decision.reference.caption,
-                "",
-              ]
-            : []),
           ...(choice
             ? [
                 "## Where they differ",
@@ -105,6 +90,21 @@ export function buildAlternativesPages(
                 ...choice.sources.map(
                   ({ label, url }) => "- [" + label + "](" + url + ")",
                 ),
+                "",
+              ]
+            : []),
+          ...(decision
+            ? [
+                "## " + decision.customize,
+                decision.overview,
+                decision.example,
+                "",
+                "[" +
+                  decision.reference.name +
+                  "](" +
+                  decision.reference.url +
+                  ") · " +
+                  decision.reference.caption,
                 "",
               ]
             : []),

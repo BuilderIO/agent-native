@@ -20,8 +20,6 @@ import {
   evidenceUrl,
   featureReport,
   featureIntros,
-  photoTiming,
-  photoMethod,
   labels,
   reportCopy,
   type Status,
@@ -96,14 +94,6 @@ export function FeatureReport({
       {featureIntros[slug] && (
         <p className="mt-3 mb-5 max-w-[75ch] leading-relaxed text-[var(--b-text-secondary)]">
           {featureIntros[slug]}
-        </p>
-      )}
-      {slug === "photoshop" && (
-        <p className="max-w-[75ch] border-s-2 border-[var(--b-border-default)] ps-4 text-sm leading-relaxed text-[var(--b-text-secondary)]">
-          {photoTiming}{" "}
-          <a className={sourceLink} href={photoMethod}>
-            Timing method
-          </a>
         </p>
       )}
       <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pb-3">

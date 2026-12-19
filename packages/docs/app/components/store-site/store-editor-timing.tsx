@@ -1,93 +1,150 @@
-import measurements from "../../../scripts/store-evidence/vscode/results.json";
-import figcraft from "../../../scripts/store-evidence/figcraft/results.json";
+import launches from "../../../scripts/store-evidence/editors/launch/results.json";
+import desktop from "../../../scripts/store-evidence/editors/edit/desktop.json";
+import oss from "../../../scripts/store-evidence/editors/edit/oss.json";
 import { evidenceUrl } from "./store-photo-report-data";
+import type { ReactNode } from "react";
 
-export function EditorTiming({ slug }: { slug: string }) {
-  const code = slug === "vs-code";
-  const cases = code
-    ? measurements.medians.map(
-        (row) => [row.MiB + " MiB", row.openMs, row.insertMs] as const,
-      )
-    : [
-        [
-          "Six frames",
-          Number(figcraft.median_openMs.toFixed(1)),
-          Number(figcraft.median_exportMs.toFixed(1)),
-        ] as const,
-      ];
-  const labels = code
-    ? ["Plain text", "Open file", "Insert one character"]
-    : ["Design", "Open file", "Export PDF"];
+type Row = { task: string; values: number[] };
+export function TimingChart({ names, rows }: { names: string[]; rows: Row[] }) {
+  const max = Math.max(...rows.flatMap((row) => row.values));
   return (
-    <section className="border-t border-[var(--b-border-subtle)] pt-8">
-      <h2 className="mb-3 text-2xl font-medium tracking-tight">
-        {code ? "Large files in Microsoft VS Code" : "PDF export in FigCraft"}
-      </h2>
-      <p className="max-w-[72ch] leading-relaxed text-[var(--b-text-secondary)]">
-        {code
-          ? "How much does file size matter when you edit a log? With Microsoft VS Code already running, we opened three plain text files and inserted a character at the start of each. These are baseline timings for Microsoft’s editor only."
-          : "We opened the six-frame Fieldwork design in FigCraft and exported every frame to a single PDF. The timer started with the editor ready and the file in memory."}
-      </p>
-      <table className="my-5 w-full table-fixed text-start tabular-nums">
-        <thead>
-          <tr>
-            {labels.map((label, i) => (
-              <th
-                key={label}
-                scope="col"
+    <figure className="m-0">
+      <figcaption className="mb-3 flex flex-wrap items-center justify-between gap-3 text-sm">
+        <span>Median time · Lower is faster</span>
+        <span className="flex flex-wrap gap-4">
+          {names.map((name, i) => (
+            <span key={name} className="inline-flex items-center gap-2">
+              <span
+                aria-hidden
                 className={
-                  "pb-3 font-normal text-[var(--b-text-secondary)] " +
-                  (i ? "text-end" : "text-start")
+                  "size-3 rounded-sm " +
+                  ["bg-sky-300", "bg-violet-300", "bg-amber-200"][i]
                 }
-              >
-                {label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {cases.map(([name, open, edit]) => (
-            <tr key={name} className="border-t border-[var(--b-border-subtle)]">
-              <th className="py-3 text-start font-normal" scope="row">
-                {name}
-              </th>
-              {[open, edit].map((value, i) => (
-                <td className="relative py-3 text-end" key={i}>
-                  {code && (
-                    <span
-                      aria-hidden
-                      className="absolute inset-y-2 start-3 rounded-sm bg-sky-300/15"
-                      style={{
-                        width:
-                          (90 * value) /
-                            Math.max(
-                              ...cases.map((row) => row[i === 0 ? 1 : 2]),
-                            ) +
-                          "%",
-                      }}
-                    />
-                  )}
-                  <span className="relative">{value} ms</span>
-                </td>
-              ))}
-            </tr>
+              />
+              {name}
+            </span>
           ))}
-        </tbody>
-      </table>
-      <p className="max-w-[85ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
-        {code
-          ? "Apple M4 Max · VS Code 1.148.0 · Each column has its own scale. Medians of five opens and 55 edits per size. We timed editor commands, so these figures exclude keyboard and display latency."
-          : "Apple M4 Max · FigCraft in Chromium · Median of seven runs, excluding startup, disk access and screen paint. We haven’t timed Figma on an equivalent file."}{" "}
-        <a
-          className="underline underline-offset-4"
-          href={evidenceUrl.replace(
-            "/README.md",
-            "/" + (code ? "vscode" : "figcraft") + "/README.md",
-          )}
+        </span>
+      </figcaption>
+      {rows.map(({ task, values }) => (
+        <div
+          key={task}
+          className="grid items-center gap-2 border-t border-[var(--b-border-subtle)] py-3 md:grid-cols-[14rem_1fr]"
         >
-          Method and raw results
-        </a>
+          <span>{task}</span>
+          <div className="space-y-1">
+            {values.map((value, i) => (
+              <div
+                key={names[i]}
+                className="grid grid-cols-[1fr_5.5rem] items-center gap-3 text-sm tabular-nums"
+              >
+                <span className="sr-only">{names[i]}</span>
+                <div className="h-3 rounded-sm bg-white/5">
+                  <div
+                    className={
+                      "h-full rounded-sm " +
+                      ["bg-sky-300", "bg-violet-300", "bg-amber-200"][i]
+                    }
+                    style={{ width: (100 * value) / max + "%" }}
+                  />
+                </div>
+                <span className="text-end">{Number(value.toFixed(2))} ms</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </figure>
+  );
+}
+export function TimingSection({
+  summary,
+  children,
+  more,
+  method,
+  details,
+}: {
+  summary: string;
+  children: ReactNode;
+  more: ReactNode;
+  method: string;
+  details: string;
+}) {
+  return (
+    <section
+      id="performance"
+      className="min-w-0 scroll-mt-24 border-t border-[var(--b-border-subtle)] pt-7"
+    >
+      <h2 className="m-0 text-2xl font-medium tracking-tight">
+        Performance comparison
+      </h2>
+      <p className="my-4 max-w-[76ch] leading-relaxed text-[var(--b-text-secondary)]">
+        {summary}
       </p>
+      {children}
+      <details className="border-t border-[var(--b-border-subtle)]">
+        <summary className="cursor-pointer py-4 text-sm">{details}</summary>
+        {more}
+      </details>
+      <a className="text-sm underline underline-offset-4" href={method}>
+        Test setup, code and results
+      </a>
     </section>
+  );
+}
+export function EditorTiming() {
+  const names = ["VS Code", "VS Code (OSS)"];
+  const rows = (key: "openMs" | "insertMs") =>
+    desktop.medians.map((row) => ({
+      task: row.MiB + " MiB text file",
+      values: [
+        row[key],
+        oss.medians.find((other) => other.MiB === row.MiB)![key],
+      ],
+    }));
+  return (
+    <TimingSection
+      summary="Microsoft’s desktop editor opened the same plain text files faster than VS Code (OSS) running through code-server in a local browser. Once the largest file was open, the browser edition applied a single edit faster."
+      method={evidenceUrl.replace("/README.md", "/editors/README.md")}
+      details="See single-character edits, launch times and test conditions"
+      more={
+        <>
+          <h3 className="my-3 text-lg font-medium">
+            Insert one character at the start
+          </h3>
+          <TimingChart names={names} rows={rows("insertMs")} />
+          <p className="text-sm text-[var(--b-text-secondary)]">
+            We measured five opens and 55 edits per size on an Apple M4 Max.
+            Both editors were already running. The timers stop when each command
+            finishes, before we can tell when pixels appear. These results don’t
+            measure typing lag or syntax highlighting.
+          </p>
+          <h3 className="mt-6 mb-3 text-lg font-medium">
+            Launching with a 10 MiB file
+          </h3>
+          <TimingChart
+            names={["Zed", "CodeEdit", "VS Code"]}
+            rows={[
+              {
+                task: "Filename in window title",
+                values: [
+                  launches.medians.Zed,
+                  launches.medians.CodeEdit,
+                  launches.medians.VS,
+                ],
+              },
+            ]}
+          />
+          <p className="text-sm text-[var(--b-text-secondary)]">
+            Five fresh profiles per editor on the same Mac. The filename can
+            appear before you can type. Lapce never showed the filename, and
+            code-server opens in a browser, so neither has a comparable result.
+          </p>
+        </>
+      }
+    >
+      <h3 className="my-3 text-lg font-medium">Open a file</h3>
+      <TimingChart names={names} rows={rows("openMs")} />
+    </TimingSection>
   );
 }
