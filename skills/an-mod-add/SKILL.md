@@ -20,5 +20,3 @@ A `<ref>` is a Store ID, a local mod folder, `owner/repo/path@ref`, `github:owne
 5. Inspect `git diff HEAD <branch>` and the tracked lock. Test the feature from a separate checkout, or use `open` for a managed app. Report the branch, checks and any unverified behavior. Do not merge or push without authorization.
 
 Use `remove <id>...` to reverse specific changes or `rollback` to restore the previous stack. Confirm the resulting payload and the original checkout's status.
-
-For Ghostty command suggestions without Desktop, check that help lists `--shell zsh`. Plan with `npx an-mod add ghostty-natural-language-terminal --shell zsh --plan --json`. This opt-in path changes the local Ghostty and zsh config instead of a repository. Verify the requested target and files, then apply without `--plan`. Never replace an existing binding or edit through a symlink. Verify with `npx an-mod status --shell zsh --json` and a new local Ghostty zsh tab after settings reload. ⌘I asks a signed-in local Codex or Claude Code CLI for a suggestion. Tab only inserts it. To undo use `npx an-mod remove ghostty-natural-language-terminal --shell zsh`.

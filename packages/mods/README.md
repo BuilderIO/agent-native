@@ -119,16 +119,3 @@ Run `update --check` to check all registered CLI apps in scope, including idle o
 The job checks CLI apps opened in the last 30 days. If none qualify, it skips the catalog request. The CLI and macOS shortcut record `lastOpenedAt` when the command exits successfully or stays running for two seconds. An immediate launch error leaves the previous timestamp unchanged. Recreate older shortcuts with `shortcut remove` and `shortcut add` to refresh the bundled CLI. Desktop records its own opens in `usage/<id>.json` under its launcher directory and manages those updates separately.
 
 Checks skip dirty, busy or offline targets. A changed catalog pin or Store patch prompts a review in `updates status`, `status` and `open`. The job never invokes AI, applies patches, rebases, builds or publishes. Use `updates disable` to remove it.
-
-### Suggest commands in Ghostty
-
-At a local zsh prompt, press **⌘I**, type a question and press Return. **Tab** puts the suggestion on the line for you to edit. **Esc** dismisses it. The shortcut never runs the command. It needs a signed-in Codex or Claude Code CLI and Node 22.18 or newer. It works without Agent-Native Desktop or macOS Accessibility access.
-
-```sh
-npx an-mod add ghostty-natural-language-terminal --shell zsh --plan
-npx an-mod add ghostty-natural-language-terminal --shell zsh
-```
-
-Reload Ghostty settings and open a new zsh tab. The installer adds a keybinding to your Ghostty config and a hook to your zsh startup file. It keeps the widget in `~/.agent-native/mods/ghostty`. It sends the question you type to Codex if installed, otherwise Claude Code. Set `AN_GHOSTTY_PROVIDER=claude` to choose Claude Code. Use ⌘I only at the local zsh prompt. Other shells, SSH sessions and full-screen programs may receive the raw key sequence.
-
-Check with `npx an-mod status --shell zsh`. To undo, run `npx an-mod remove ghostty-natural-language-terminal --shell zsh`, reload Ghostty settings and start a new tab.

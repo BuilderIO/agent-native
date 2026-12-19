@@ -12,7 +12,6 @@ import {
   search,
 } from "./catalog.ts";
 import { openDesktop } from "./desktop.ts";
-import { ghostty, suggestionCommand, suggestionId } from "./ghostty.ts";
 import {
   type Mod,
   init,
@@ -46,7 +45,6 @@ Also available as npx @agent-native/mods.
   install <slug|owner/repo[@ref]> [--dir <apps-home>] [--dock] [--desktop-base] [--no-setup]
   open <app> | shortcut add|remove <app>
   skills install [--agent <name>] [--global] [--yes]
-  add|remove ghostty-natural-language-terminal --shell zsh
   search [query] (alias: find) [--repo <target>] | info <ref|github-url> [--catalog <file>]
   add <ref|github-url>... [--repo <target>] [--plan] | list | status | remove <id>... | rollback
   resolve <operation> --verify|--commit
@@ -75,7 +73,6 @@ const flags = {
   weekly: "",
   daily: "",
   check: "",
-  shell: "s",
   repo: "s",
   dir: "s",
   base: "s",
@@ -89,10 +86,10 @@ const allowed: Record<string, string[]> = {
   skills: ["agent", "global", "yes"],
   search: ["catalog", "repo", "dir"],
   info: ["catalog"],
-  add: ["shell", "plan", "catalog", "repo", "dir"],
+  add: ["plan", "catalog", "repo", "dir"],
   list: ["repo", "dir", "apps"],
-  status: ["shell", "repo", "dir"],
-  remove: ["shell", "repo", "dir"],
+  status: ["repo", "dir"],
+  remove: ["repo", "dir"],
   rollback: ["repo", "dir"],
   resolve: ["repo", "dir", "commit", "verify"],
   init: ["base", "repo", "dir"],
@@ -104,11 +101,6 @@ const allowed: Record<string, string[]> = {
 };
 const isRemote = (ref: string) =>
   ref.includes("/") || /^(?:https?|github):/i.test(ref);
-function describe(mod: Listing) {
-  if (mod.id !== suggestionId || mod.app !== "ghostty") return mod;
-  return { ...mod, standalone: suggestionCommand };
-}
-
 function announce(mod: Mod) {
   const { title, id, version, author, files, url } = summary(mod);
   const added = files.reduce((n, f) => n + f.added, 0),
@@ -157,18 +149,6 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
       "Invalid arguments for " + action,
     );
   const first = p[0] ?? "";
-  if (v.shell !== undefined) {
-    count(action === "status" ? 0 : 1);
-    check(
-      v.shell === "zsh" &&
-        !repo &&
-        !dir &&
-        !v.catalog &&
-        (action === "status" || first === suggestionId),
-      "Standalone Ghostty setup: " + suggestionCommand,
-    );
-    return ghostty(action, !!v.plan);
-  }
   if (action === "skills") {
     count(1);
     check(first === "install", "Use skills install");
@@ -208,7 +188,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
       };
     const { data, origin: catalogOrigin, reason } = await catalog(file);
     if (action === "info")
-      return { mod: describe(listing(data, first)), catalogOrigin, reason };
+      return { mod: listing(data, first), catalogOrigin, reason };
     const sources =
       repo && existsSync(repo) ? checkoutSources(rootOf(repo)) : undefined;
     const coordinate = repo?.replace(/^desktop:/, "");
@@ -222,10 +202,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
           ),
     )?.id;
     return {
-      mods:
-        sources && !app
-          ? []
-          : search(data, p.join(" "), app ?? repo).map(describe),
+      mods: sources && !app ? [] : search(data, p.join(" "), app ?? repo),
       catalogOrigin,
       reason,
     };
