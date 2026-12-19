@@ -377,7 +377,7 @@ for (const phase of ["--verify", "--commit"]) {
   });
 }
 test("retry keeps a clean trailing mod distinct from the resolved conflict", (t) => {
-  const { repo, call, mod } = setup(t);
+  const { repo, call, mod, home, env } = setup(t);
   const run = (args, code) => call(args, code, repo);
   const first = run(["add", mod("first")]);
   const { candidate, operation } = run(
@@ -387,6 +387,38 @@ test("retry keeps a clean trailing mod distinct from the resolved conflict", (t)
   writeFileSync(join(candidate, "item.txt"), "first and second\n");
   const resolve = (flag, code) => run(["resolve", operation, flag], code);
   resolve("--verify");
+  // Stop immediately after Git applies the last patch, before the receipt.
+  const wrapper = join(home, "git");
+  writeFileSync(
+    wrapper,
+    `#!/bin/sh
+export PATH="$ORIGINAL_PATH"
+if [ "$1 $2" = "apply --index" ]; then
+  git "$@"
+  exit 1
+fi
+exec git "$@"
+`,
+    { mode: 0o755 },
+  );
+  env.ORIGINAL_PATH = env.PATH;
+  env.PATH = home + ":" + env.PATH;
+  resolve("--commit", 1);
+  env.PATH = env.ORIGINAL_PATH;
+  assert.equal(git(candidate, "show", ":README.md"), "third");
+  assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+  const file = join(candidate, "README.md");
+  writeFileSync(file, "third with a private draft\n");
+  git(candidate, "add", file);
+  writeFileSync(file, "third\n");
+  resolve("--commit", 3);
+  assert.equal(
+    git(candidate, "show", ":README.md"),
+    "third with a private draft",
+  );
+  git(candidate, "add", file);
+  assert.equal(resolve("--verify").state, "verified");
+  assert.equal(git(repo, "rev-parse", first.branch), first.commit);
   const lock = join(rootOf(repo).common, "refs/heads", first.branch + ".lock");
   writeFileSync(lock, "", { flag: "wx" });
   assert.match(resolve("--commit", 1).error, /cannot lock ref/);
