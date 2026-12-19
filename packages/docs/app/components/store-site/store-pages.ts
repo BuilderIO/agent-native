@@ -5,6 +5,7 @@ import {
   type DocsLocale,
 } from "../docs-locale";
 import { alternativesForApp } from "./store-alternatives-data";
+import { appDescriptions } from "./store-app-descriptions";
 import {
   type App,
   apps,
@@ -262,14 +263,9 @@ export function buildStorePages(storeFlag: string | undefined) {
         "",
         description,
         "",
-        ...(listing
-          ? [
-              listing.overview,
-              "",
-              ...listing.features.map((feature) => "- " + feature),
-              "",
-            ]
-          : []),
+        ...(
+          appDescriptions[app.id] ?? (listing ? [listing.overview] : [])
+        ).flatMap((paragraph) => [paragraph, ""]),
         ...(related.length
           ? ["## " + enUS.guides.mods, "", ...related.map(modBullet), ""]
           : []),
