@@ -18,12 +18,9 @@ export function buildAlternativesPages(
     const url = (path: string) =>
       "https://www.agent-native.com" + sitePathForLocale(path, locale);
     return [undefined, ...alternatives].map((guide) => {
-      const { title, description, path, items, tasks } = comparisonPage(
-        locale,
-        messages[locale],
-        guide,
-      );
-      const download = isLinuxOnly(guide?.apps[0].id)
+      const { title, description, path, items, tasks, decision, primaryId } =
+        comparisonPage(locale, messages[locale], guide);
+      const download = isLinuxOnly(primaryId)
         ? messages[locale].downloadPage.platforms.linux.primary
         : store.download;
       return {
@@ -35,6 +32,19 @@ export function buildAlternativesPages(
           "",
           description,
           "",
+          ...(decision
+            ? [
+                "## " + decision.test,
+                decision.trial,
+                "",
+                decision.cost,
+                "[" + decision.source + "](" + decision.url + ")",
+                "",
+                "## " + decision.customize,
+                decision.example,
+                "",
+              ]
+            : []),
           ...items.map(
             (item) =>
               "- [" +
@@ -61,9 +71,7 @@ export function buildAlternativesPages(
             download +
             "](" +
             url("/download") +
-            (guide
-              ? storeDownloadHash({ type: "app", id: guide.apps[0].id })
-              : "") +
+            (guide ? storeDownloadHash({ type: "app", id: primaryId }) : "") +
             ")",
           "",
         ].join("\n"),

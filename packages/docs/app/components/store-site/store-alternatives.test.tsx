@@ -102,3 +102,40 @@ it.each(["polypane", "chromatic", "fresco", "postman"])(
     }
   },
 );
+
+it.each([
+  ["figma", "figcraft", "Classic UI", "https://www.figma.com/pricing/"],
+  [
+    "photoshop",
+    "photocraft",
+    "History wipe",
+    "https://www.adobe.com/products/photoshop/plans.html",
+  ],
+])(
+  "pairs the %s trial with the featured editor and plan source",
+  async (slug, app, mod, source) => {
+    const path = "/apps/alternatives/" + slug + "/";
+    const page = await loader({
+      params: { slug },
+      request: new Request(siteUrl + path),
+    });
+    if (!("title" in page)) throw new Error("Expected a comparison");
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter initialEntries={[path]}>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const markdown = buildAlternativesPages(undefined).find(
+      (entry) => entry.path === path,
+    )?.markdown;
+    expect(html).toContain('href="agentnative-app://store/app/' + app + '"');
+    expect(html).toContain('src="/store-preview/apps/' + app + ".webp");
+    for (const content of [html, markdown]) {
+      expect(content).toContain(source);
+      expect(content).toContain(mod);
+      expect(content).toContain("/download/#store=app/" + app);
+    }
+  },
+);

@@ -15,6 +15,9 @@ import {
 import type { comparisonPage } from "./store-comparison";
 import { appGroups, canPromote, groupForApp } from "./store-content";
 import { listingText } from "./store-listing-copy";
+import { modDetail } from "./store-mod-details";
+import { modImage } from "./store-mods-data";
+import { modHref } from "./store-pages";
 import { ModRows } from "./store-mods";
 import { StoreActions } from "./store-open";
 import { themedTiles, tint } from "./store-palettes";
@@ -112,8 +115,15 @@ function Hub({ page }: { page: Page }) {
 function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const path = useStorePath();
   const t = useT();
-  const primary = guide.apps[0];
-  const first = page.items.at(0);
+  const { decision } = page;
+  const primary =
+    guide.apps.find((app) => app.id === page.primaryId) ?? guide.apps[0];
+  const first = page.items.at(guide.apps.indexOf(primary));
+  const highlight = page.tasks.find(
+    (task) => task.mod.id === decision?.mod,
+  )?.mod;
+  const image =
+    highlight && (modDetail(highlight)?.screenshot ?? modImage(highlight));
   if (!first) throw new Error("Missing comparison items for " + guide.slug);
   const related = alternatives
     .filter(
@@ -142,10 +152,53 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             {...page.shot}
             hero
             className="block h-auto w-full rounded-lg shadow-xl"
-            alt={primary.name}
+            alt={page.imageAlt}
           />
         </Link>
       </div>
+      {decision && (
+        <div className="grid gap-7 border-y border-[var(--b-border-subtle)] py-8 md:grid-cols-2 md:gap-12">
+          <section>
+            <h2 className="mb-3 text-2xl font-medium tracking-tight">
+              {decision.test}
+            </h2>
+            <p className={body}>{decision.trial}</p>
+          </section>
+          <section>
+            <h2 className="mb-3 text-2xl font-medium tracking-tight">
+              {decision.costTitle}
+            </h2>
+            <p className={body}>{decision.cost}</p>
+            <a className={link + " mt-3"} href={decision.url}>
+              {decision.source}
+              <IconArrowUpRight size={16} aria-hidden />
+            </a>
+          </section>
+        </div>
+      )}
+      {decision && highlight && image && (
+        <Link
+          to={modHref(path, highlight)}
+          className="grid items-center gap-6 no-underline md:grid-cols-2 md:gap-12"
+        >
+          <StoreScreenshot
+            src={image}
+            hero={false}
+            alt={decision.modAlt}
+            className="w-full rounded-xl border border-[var(--b-border-subtle)]"
+          />
+          <div>
+            <h2 className="mb-3 text-2xl font-medium tracking-tight text-[var(--b-text-primary)]">
+              {decision.customize}
+            </h2>
+            <p className={body}>{decision.example}</p>
+            <span className={link + " mt-4"}>
+              {t("store.viewMod")}
+              <IconArrowRight size={16} aria-hidden />
+            </span>
+          </div>
+        </Link>
+      )}
       <table className="w-full table-fixed border-collapse text-start text-sm leading-relaxed sm:text-base">
         <thead>
           <tr className="text-[var(--b-text-secondary)]">
