@@ -323,10 +323,10 @@
 .home-pick {
   position: relative;
   display: flex;
-  /* WebKit omits a flex basis when sizing the tablist beside the Browse link. */
+  /* Include wider labels in WebKit’s tablist width beside the Browse link. */
   flex: none;
-  width: calc(50cqw / 6);
-  min-width: max-content;
+  width: max-content;
+  min-width: calc(50cqw / 6);
   scroll-snap-align: start;
   flex-direction: column;
   align-items: center;
@@ -417,7 +417,7 @@
     scroll-snap-type: none;
   }
   .home-pick {
-    width: min(100cqw / 4.5, 108px);
+    min-width: min(100cqw / 4.5, 108px);
     padding: var(--spacing-3) var(--spacing-1);
     font-size: 13px;
   }
@@ -445,7 +445,7 @@
 
 @media (max-width: 359px) {
   .home-pick {
-    width: calc(100cqw / 3.5);
+    min-width: calc(100cqw / 3.5);
   }
 }
 
