@@ -68,7 +68,9 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain('href="agentnative-app://store/app/photocraft"');
   expect(html).toContain("layered PSD");
   expect(html).toContain("Work in layers to change one part");
-  expect(html).toContain("Open source Adobe Photoshop alternative");
+  // oracle-change: The lead explains the alternative once instead of repeating it under the app name.
+  expect(html).toContain("a free, open-source Photoshop alternative");
+  expect(html).not.toContain("Open source Adobe Photoshop alternative");
   // oracle-change: The actual migration test is now the lead, without generic FAQs.
   expect(html).toContain(page.description);
   expect(html).not.toContain("How can I customize");
@@ -120,6 +122,15 @@ it.each([
       request: new Request(siteUrl + path),
     });
     if (!("title" in page)) throw new Error("Expected a comparison");
+    expect(page.items[0]?.path).toBe("/apps/store/" + app + "/");
+    expect(
+      page.tasks.filter((t) => t.mod.app === app).length,
+    ).toBeLessThanOrEqual(3);
+    expect(
+      page.tasks.some(({ mod }) =>
+        ["compositor-follow-system", "compositor-navigator"].includes(mod.id),
+      ),
+    ).toBe(false);
     const html = renderToStaticMarkup(
       <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
         <MemoryRouter initialEntries={[path]}>

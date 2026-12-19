@@ -3,7 +3,13 @@
 const guides = {
   photoshop: {
     app: "photocraft",
-    title: "PhotoCraft vs. Photoshop",
+    relatedGuides: ["lightroom", "pixelmator", "illustrator"],
+    relatedMods: [
+      "photocraft-separate-texture",
+      "photocraft-check-fringes",
+      "compositor-compare-edits",
+    ],
+    title: "PhotoCraft vs. Photoshop", // i18n-ignore: English edition only. Other locales use their own alternatives.title.
     lead: "PhotoCraft is a free, open-source Photoshop alternative for layered edits. Add History wipe to drag a divider across your work and compare it with the original.",
     alt: "PhotoCraft with a title layered over The Great Wave and the Curves panel open",
     test: "Can you send the file back?",
@@ -21,7 +27,14 @@ const guides = {
   },
   figma: {
     app: "figcraft",
-    title: "FigCraft vs. Figma",
+    relatedGuides: ["illustrator", "miro", "photoshop"],
+    relatedMods: [
+      "figcraft-check-tap-zones",
+      "figcraft-stress-test-text",
+      "openpencil-remap-fonts",
+      "openpencil-spacing-guides",
+    ],
+    title: "FigCraft vs. Figma", // i18n-ignore: English edition only. Other locales use their own alternatives.title.
     lead: "FigCraft is a free, open-source Figma alternative for clickable prototypes. Prefer tools at the top? Add Classic UI to move the toolbar above your canvas.",
     alt: "Three mobile travel screens side by side on the FigCraft canvas",
     test: "Can a teammate finish the flow?",

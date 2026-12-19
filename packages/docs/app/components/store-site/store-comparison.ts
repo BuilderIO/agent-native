@@ -42,8 +42,17 @@ export function comparisonPage(
       : (decision?.lead ?? trial);
   const guideCopy: Partial<Record<string, { task: string }>> = store.modGuides;
   const summaries: Partial<Record<string, string>> = store.modSummaries;
-  const tasks = (guide?.apps ?? []).flatMap((app) =>
+  const apps = guide
+    ? [primary, ...guide.apps.filter((app) => app !== primary)]
+    : [];
+  const tasks = apps.flatMap((app) =>
     modsForApp(app.id).flatMap((mod) => {
+      if (
+        decision &&
+        mod.id !== decision.mod &&
+        !decision.relatedMods.includes(mod.id)
+      )
+        return [];
       const summary =
         locale === "en-US"
           ? modSummary(mod.id)
@@ -54,10 +63,12 @@ export function comparisonPage(
     }),
   );
   const items = guide
-    ? guide.apps.map((app) => ({
+    ? apps.map((app) => ({
         name: app.name,
         path: "/apps/store/" + app.id + "/",
-        description: listingText(app.id, store).description,
+        description: decision
+          ? listingText(app.id, store).summary
+          : listingText(app.id, store).description,
         features:
           locale === "en-US" ? listingCopy(app.id)?.features : undefined,
         image:

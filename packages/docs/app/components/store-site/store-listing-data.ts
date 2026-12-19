@@ -50,7 +50,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     features: [
       "Compose images in layers",
       "Zoom in for detail work",
-      "Use the Navigator mod to keep the whole canvas in view",
+      "Keep the whole canvas in view with the built-in Navigator",
     ],
   },
   helio: {

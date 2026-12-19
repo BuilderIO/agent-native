@@ -16,10 +16,10 @@ import type { comparisonPage } from "./store-comparison";
 import { appGroups, canPromote, groupForApp } from "./store-content";
 import { listingText } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
-import { modImage } from "./store-mods-data";
-import { modHref } from "./store-pages";
 import { ModRows } from "./store-mods";
+import { modImage } from "./store-mods-data";
 import { StoreActions } from "./store-open";
+import { modHref } from "./store-pages";
 import { themedTiles, tint } from "./store-palettes";
 import { MacDownload, StoreDisclaimer } from "./store-parts";
 import { useStorePath } from "./store-site-flag";
@@ -118,7 +118,8 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const { decision } = page;
   const primary =
     guide.apps.find((app) => app.id === page.primaryId) ?? guide.apps[0];
-  const first = page.items.at(guide.apps.indexOf(primary));
+  const apps = [primary, ...guide.apps.filter((app) => app !== primary)];
+  const first = page.items[0];
   const highlight = page.tasks.find(
     (task) => task.mod.id === decision?.mod,
   )?.mod;
@@ -129,7 +130,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     .filter(
       (entry) =>
         entry !== guide &&
-        groupForApp(entry.apps[0]) === groupForApp(primary) &&
+        (decision
+          ? decision.relatedGuides.includes(entry.slug)
+          : groupForApp(entry.apps[0]) === groupForApp(primary)) &&
         entry.apps.every((app) => canPromote(app.id)),
     )
     .slice(0, 3);
@@ -214,7 +217,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </tr>
         </thead>
         <tbody>
-          {guide.apps.map((app, i) => {
+          {apps.map((app, i) => {
             const item = page.items.at(i);
             if (!item) throw new Error("Missing comparison item for " + app.id);
             const { comparison, summary } = listingText(app.id, t);
@@ -231,7 +234,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                     <AppIcon app={app} size={36} />
                     <span className="[overflow-wrap:anywhere]">{app.name}</span>
                   </Link>
-                  {comparison && (
+                  {!decision && comparison && (
                     <span className="mt-2 block text-sm font-normal text-[var(--b-text-secondary)]">
                       {comparison}
                     </span>
@@ -263,8 +266,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           })}
         </tbody>
       </table>
-      {guide.apps.map((app) => {
-        const tasks = page.tasks.filter(({ mod }) => mod.app === app.id);
+      {apps.map((app) => {
+        const tasks = page.tasks.filter(
+          ({ mod }) => mod.app === app.id && mod.id !== highlight?.id,
+        );
         return tasks.length ? (
           <Shelf key={app.id} title={app.name + " · " + t("guides.mods")}>
             <ModRows
