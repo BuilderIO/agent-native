@@ -1551,6 +1551,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "Delete space",
     renameSpace: "Rename space",
+    nameTaken: "A space with this name already exists in this organization.",
     deleteTitle: 'Delete "{{name}}"?',
     deleteDescription:
       "This will delete the space and remove it from all recordings. This action cannot be undone.",

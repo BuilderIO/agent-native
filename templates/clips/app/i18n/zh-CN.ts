@@ -1541,6 +1541,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "删除空间",
     renameSpace: "重命名空间",
+    nameTaken: "此组织中已存在同名空间。",
     deleteTitle: "删除“{{name}}”？",
     deleteDescription: "这将删除空间，并将其从所有录音中移除。此操作无法撤销。",
     renamed: "空间已重命名",
