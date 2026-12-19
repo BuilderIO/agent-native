@@ -418,11 +418,32 @@ export function project(dir: string) {
             .split("\0")
             .filter(Boolean);
         const changed = new Set(stagedAgainst(o.verified ?? o.cursor));
-        check(
-          !stagedAgainst(after).some((file) => changed.has(file)),
-          "Candidate has separate staged edits. Save them before retrying.",
-          3,
+        const separate = stagedAgainst(after).filter((file) =>
+          changed.has(file),
         );
+        if (separate.length) {
+          // A three-way conflict also stages the clean files in the patch.
+          // Only accept their exact index entries from an independent replay.
+          const entries = () =>
+            staged(["ls-files", "--stage", "-z", "--", ...separate]);
+          const message =
+            "Candidate has separate staged edits. Save them before retrying.";
+          check(
+            !o.verified && separate.every((file) => step.files.includes(file)),
+            message,
+            3,
+          );
+          const actual = entries();
+          rmSync(scratch);
+          staged(["read-tree", o.cursor]);
+          check(
+            !applyPatch(dir, step.patch, scratch) &&
+              staged(["ls-files", "--unmerged", "-z"]) &&
+              actual === entries(),
+            message,
+            3,
+          );
+        }
         // Copying the index advances its timestamp. Discard cached file
         // stats so same-size edits within one clock tick are read again.
         rmSync(scratch);
