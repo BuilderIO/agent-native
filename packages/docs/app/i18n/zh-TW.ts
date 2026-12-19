@@ -2879,13 +2879,19 @@ const messages = {
     },
   },
   downloadPage: {
+    mobileTitle: "在電腦上繼續",
+    copyDesktop: "複製桌面版連結",
+    afterInstall: "安裝後",
+    findApp: "在商店中尋找 {{app}}",
+    notAvailable: "無法使用",
+    cached: "正在顯示已儲存的版本 {{version}}。",
     getNotified: "接收通知",
     title: "下載 Agent-Native",
     body: "目前支援搭載 Apple 晶片的 Mac。加入下方的 Windows 或 Linux 候補名單，版本推出時我們會以電子郵件通知你。",
     bodyWithIntel:
       "目前支援搭載 Apple 晶片或 Intel 晶片的 Mac。加入下方的 Windows 或 Linux 候補名單，版本推出時我們會以電子郵件通知你。",
     bodyWithLinux:
-      "目前支援 Mac 和 Linux。加入下方的 Windows 候補名單，版本推出時我們會以電子郵件通知你。",
+      "目前支援 {{mac}} 和 Linux。加入下方的 Windows 候補名單，版本推出時我們會以電子郵件通知你。",
     installLinux: "使用 chmod +x 讓下載的 .AppImage 檔案可執行，然後執行它。",
     joined: "已加入候補名單。版本推出時我們會以電子郵件通知你。",
     openDesktop: "開啟 Agent-Native",

@@ -13,6 +13,7 @@ import {
   isLinuxOnly,
   storeApps,
 } from "./store-content";
+import { storeDestination } from "./store-destination";
 import { listingCopy } from "./store-listing-copy";
 import {
   hasPublicModPage,
@@ -117,7 +118,7 @@ function modMarkdown(
     "",
     messages.store.modDetail.customize,
     "",
-    `[${messages.store.download}](${path("/download/")})`,
+    `[${messages.store.download}](${path("/download/") + storeDestination({ type: "mod", id: mod.id })!.hash})`,
     "",
     ...("id" in detail && detail.before
       ? [`![${detail.before.alt}](${detail.before.screenshot})`, ""]
@@ -268,7 +269,7 @@ export function buildStorePages(storeFlag: string | undefined) {
           (guide) => "- " + comparisonLink(guide),
         ),
         ...(app.source ? [`- [${enUS.store.source}](${app.source})`] : []),
-        `- [${isLinuxOnly(app.id) ? enUS.downloadPage.platforms.linux.primary : enUS.store.download}](/download/)`,
+        `- [${isLinuxOnly(app.id) ? enUS.downloadPage.platforms.linux.primary : enUS.store.download}](/download/${storeDestination({ type: "app", id: app.id })!.hash})`,
         `- [${enUS.store.all}](/apps/)`,
         "",
       ].join("\n"),

@@ -8,7 +8,7 @@ import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 import frFR from "../../i18n/fr-FR";
 import { ShellSettledProvider } from "../../shell-ready";
 import { AppDetail, StoreApps } from "./store-apps";
-import { apps, storeApps } from "./store-content";
+import { apps, firstPartyNames, storeApps } from "./store-content";
 import { STORE_META, storeAppsMeta } from "./store-meta";
 import { Rail } from "./store-rail";
 
@@ -73,7 +73,7 @@ it("shows each app once and accepts a localized category in search", () => {
   }
 });
 
-it("keeps Zen and Zed in large tiles and Storybook in compact rows after hydration", () => {
+it("keeps Zen and Zed in large tiles and branded apps in rows after hydration", () => {
   const { container } = render(
     <ShellSettledProvider value>
       <MemoryRouter initialEntries={["/apps/"]}>
@@ -87,9 +87,11 @@ it("keeps Zen and Zed in large tiles and Storybook in compact rows after hydrati
         container.querySelector(`a[href$="/store/${id}/"] h3`),
       ).toBeTruthy();
     }
-    const storybook = container.querySelector('a[href$="/store/storybook/"]');
-    expect(storybook).toBeTruthy();
-    expect(storybook?.querySelector("h3")).toBeNull();
+    for (const id of ["storybook", ...Object.keys(firstPartyNames)]) {
+      const row = container.querySelector(`a[href$="/store/${id}/"]`);
+      expect(row).toBeTruthy();
+      expect(row?.querySelector("h3")).toBeNull();
+    }
   };
   checkTiles();
   fireEvent.click(screen.getByRole("tab", { name: "store.apps" }));
@@ -136,7 +138,7 @@ it("opens the localized installer chooser from the selected mod", () => {
 
   expect(
     screen.getByRole("link", { name: "header.download" }).getAttribute("href"),
-  ).toBe("/fr-fr/download/");
+  ).toBe("/fr-fr/download/#store=mod/simple-sidebar");
 });
 
 it.each(["design", "clips"])(
@@ -192,7 +194,8 @@ it.each([true, false])(
         a.getAttribute("href"),
       );
       expect(hrefs).toContain(
-        enabled ? "/fr-fr/download/" : "/fr-fr/download/?preview=store",
+        (enabled ? "/fr-fr/download/" : "/fr-fr/download/?preview=store") +
+          "#store=app/figcraft",
       );
       expect(hrefs).toContain(
         "/fr-fr/apps/mods/?app=figcraft" + (enabled ? "" : "&preview=store"),
@@ -268,10 +271,15 @@ it("leads Discover with apps and links directly into a category", () => {
   );
   for (const section of categories) {
     const images = section.querySelectorAll('img[src^="/store-preview/apps/"]');
-    expect(images).toHaveLength(2);
+    // oracle-change: Communication and Productivity each have one eligible app.
+    const heading = section.getAttribute("aria-labelledby");
+    const single =
+      heading === "category-communication" ||
+      heading === "category-productivity";
+    expect(images).toHaveLength(single ? 1 : 2);
     for (const image of images)
       expect(image.getAttribute("src")).not.toMatch(
-        /\/(musescore|helio|syncthing|clips|storybook)\.webp/,
+        /\/(musescore|helio|syncthing|clips|design|mail|calendar|storybook)\.webp/,
       );
   }
   const picks = (section: Element) =>
@@ -391,7 +399,10 @@ it.each(["excalidraw", "posthog", "figcraft", "design", "clips"])(
     const open = screen.getByRole("link", { name: "store.openInAgentNative" });
     expect(open.getAttribute("href")).toBe("agentnative-app://store/app/" + id);
     const download = screen.getByRole("link", { name: "header.download" });
-    expect(download.getAttribute("href")).toBe("/fr-fr/download/");
+    // oracle-change: Download now retains the selected public listing.
+    expect(download.getAttribute("href")).toBe(
+      "/fr-fr/download/#store=app/" + id,
+    );
     // oracle-change: The web installer precedes the custom protocol for cold visits.
     expect(download.nextElementSibling).toBe(open);
     expect(screen.queryByText(/store\.(web|desktop|project)\b/)).toBeNull();
@@ -411,7 +422,7 @@ it("offers the Linux x64 download on the Immich listing", () => {
     screen
       .getByRole("link", { name: "downloadPage.platforms.linux.primary" })
       .getAttribute("href"),
-  ).toBe("/fr-fr/download/");
+  ).toBe("/fr-fr/download/#store=app/immich");
   expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
 });
 
@@ -430,7 +441,9 @@ it.each([
     );
     expect(
       screen
-        .getByRole("link", { name: "store.openInAgentNative" })
+        .getByRole("link", {
+          name: path.startsWith("?") ? "downloadPage.findApp" : "store.open",
+        })
         .getAttribute("href"),
     ).toBe("agentnative-app://store/" + path);
   },

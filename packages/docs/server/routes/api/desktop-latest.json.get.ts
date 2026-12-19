@@ -41,7 +41,10 @@ export default defineEventHandler(async (event) => {
 
   setResponseHeaders(event, {
     "content-type": "application/json; charset=utf-8",
-    ...DESKTOP_RELEASE_CACHE_HEADERS,
+    // The next request should see the result of background revalidation.
+    ...(manifest.stale
+      ? { "cache-control": "public, max-age=0, must-revalidate" }
+      : DESKTOP_RELEASE_CACHE_HEADERS),
   });
   return manifest;
 });

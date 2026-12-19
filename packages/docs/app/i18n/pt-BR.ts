@@ -3056,13 +3056,19 @@ const ptBR = {
     },
   },
   downloadPage: {
+    mobileTitle: "Continue no computador",
+    copyDesktop: "Copiar link para computador",
+    afterInstall: "Após a instalação",
+    findApp: "Buscar {{app}} na loja",
+    notAvailable: "Indisponível",
+    cached: "Versão salva {{version}}.",
     getNotified: "Receber aviso",
     title: "Baixar Agent-Native",
     body: "Disponível para Mac com chip da Apple. Entre na lista de espera do Windows ou Linux abaixo para receber um e-mail quando sua versão estiver pronta.",
     bodyWithIntel:
       "Disponível para Mac com chip da Apple ou Intel. Entre na lista de espera do Windows ou Linux abaixo para receber um e-mail quando sua versão estiver pronta.",
     bodyWithLinux:
-      "Disponível para Mac e Linux. Entre na lista de espera do Windows abaixo para receber um e-mail quando sua versão estiver pronta.",
+      "Disponível para {{mac}} e Linux. Entre na lista de espera do Windows abaixo para receber um e-mail quando sua versão estiver pronta.",
     installLinux:
       "Torne o arquivo .AppImage baixado executável com chmod +x e depois execute-o.",
     joined:

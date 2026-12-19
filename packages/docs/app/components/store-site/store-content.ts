@@ -1071,8 +1071,13 @@ const compactOnly = new Set([
   "clips",
   "storybook",
 ]);
-export function canPromote(appId: string) {
+export function supportsLargeCards(appId: string) {
   return !compactOnly.has(appId);
+}
+
+// A branded app can show artwork on its own page, but stays a row in discovery.
+export function canPromote(appId: string) {
+  return !Object.hasOwn(firstPartyNames, appId) && supportsLargeCards(appId);
 }
 export const featuredApps = appsById([
   "excalidraw",
@@ -1100,7 +1105,7 @@ export const homeRows = appsById([
   "dbeaver",
   "drawdb",
   "brave",
-]);
+]).filter(eligibleApp);
 
 const craft = (app: App) => app.id.endsWith("craft");
 export function mixApps(list: App[]) {

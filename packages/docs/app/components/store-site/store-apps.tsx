@@ -16,7 +16,6 @@ import {
   appGroups,
   type AppGroupId,
   mixApps,
-  firstPartyNames,
   groupForApp,
   relatedApps,
   appScreenshots,
@@ -445,12 +444,7 @@ export function StoreApps() {
       <PageSection gridLines="edges">
         <GridInner className={panel}>
           <h2 className={title}>{t("store.make")}</h2>
-          <p className={muted}>
-            {t("store.templates")} ·{" "}
-            <Link to={storePath("/apps/clips")}>{firstPartyNames.clips}</Link>,{" "}
-            <Link to={storePath("/apps/design")}>{firstPartyNames.design}</Link>
-            .
-          </p>
+          <p className={muted}>{t("store.templates")}</p>
           <Link
             data-an-prefetch="viewport"
             to={storePath("/framework")}

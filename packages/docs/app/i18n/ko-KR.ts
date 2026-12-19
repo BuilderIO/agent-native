@@ -2991,13 +2991,19 @@ const koKR = {
     },
   },
   downloadPage: {
+    mobileTitle: "컴퓨터에서 계속하기",
+    copyDesktop: "데스크톱 링크 복사",
+    afterInstall: "설치 후",
+    findApp: "스토어에서 {{app}} 찾기",
+    notAvailable: "사용 불가",
+    cached: "저장된 버전 {{version}}을 표시합니다.",
     getNotified: "알림 받기",
     title: "Agent-Native 다운로드",
     body: "Apple Silicon이 탑재된 Mac에서 사용할 수 있습니다. 아래에서 Windows 또는 Linux 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
     bodyWithIntel:
       "Apple Silicon 또는 Intel이 탑재된 Mac에서 사용할 수 있습니다. 아래에서 Windows 또는 Linux 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
     bodyWithLinux:
-      "Mac과 Linux에서 사용할 수 있습니다. 아래에서 Windows 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
+      "{{mac}}과 Linux에서 사용할 수 있습니다. 아래에서 Windows 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
     installLinux:
       "다운로드한 .AppImage 파일에 chmod +x로 실행 권한을 준 다음 실행하세요.",
     joined: "대기자 명단에 등록되었습니다. 출시 시 이메일로 알려드립니다.",

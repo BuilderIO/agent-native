@@ -17,7 +17,13 @@ import {
   mixApps,
   relatedApps,
 } from "./store-content";
-import { featuredMods, mods, modIcon, modImage } from "./store-mods-data";
+import {
+  featuredMods,
+  illustratedMods,
+  mods,
+  modIcon,
+  modImage,
+} from "./store-mods-data";
 
 describe("Store categories", () => {
   // oracle-change: Only the four curated Desktop picks rotate in Featured.
@@ -81,12 +87,16 @@ describe("Store categories", () => {
     for (const app of shown)
       expect(appScreenshots(app).length).toBeGreaterThan(0);
   });
-  it("recommends a sibling and two other categories without repeating the current app", () => {
+  // oracle-change: MailCraft and Super Productivity have only branded siblings.
+  it("recommends three categories, starting with a sibling when eligible", () => {
     for (const app of apps) {
       const picks = relatedApps(app);
       expect(picks.map((pick) => pick.id)).not.toContain(app.id);
       expect(new Set(picks.map(groupForApp)).size).toBe(3);
-      expect(picks.slice(0, 1).map(groupForApp)).toEqual([groupForApp(app)]);
+      if (app.id === "mailcraft" || app.id === "super-productivity")
+        expect(picks.map(groupForApp)).not.toContain(groupForApp(app));
+      else
+        expect(picks.slice(0, 1).map(groupForApp)).toEqual([groupForApp(app)]);
     }
   });
 
@@ -100,10 +110,13 @@ describe("Store categories", () => {
       "helio",
       "syncthing",
       "musescore",
-      "clips",
+      ...Object.keys(firstPartyNames),
       "storybook",
     ]) {
       expect(storeApps.some((app) => app.id === id)).toBe(true);
+      expect(storeApps.filter(eligibleApp).some((app) => app.id === id)).toBe(
+        false,
+      );
       expect(storeApps.flatMap(relatedApps).some((app) => app.id === id)).toBe(
         false,
       );
@@ -162,7 +175,9 @@ it("ships every advertised screenshot and unique mod destination", () => {
   // oracle-change: Desktop still promotes mods for existing Mailspring installations.
   const targets = new Set([...storeApps.map((app) => app.id), "mailspring"]);
   for (const mod of mods) expect(targets).toContain(mod.app);
-  for (const mod of featuredMods) expect(modImage(mod)).toBeTruthy();
+  for (const mod of illustratedMods) expect(modImage(mod)).toBeTruthy();
+  for (const mod of featuredMods)
+    expect(mod.app in firstPartyNames).toBe(false);
   expect(new Set(mods.map((m) => m.id)).size).toBe(mods.length);
   for (const path of [
     ...images,

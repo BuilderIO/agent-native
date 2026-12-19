@@ -25,7 +25,7 @@ import {
   selectHomeFilmOpeners,
   useHomeFilmSelection,
 } from "./home-film-selection";
-import { apps, type App } from "./store-content";
+import { apps, canPromote, type App } from "./store-content";
 import { AppIcon } from "./store-tiles";
 
 const POSTERS = "/videos/home/";
@@ -71,7 +71,7 @@ const PLAYER_APP_IDS: Record<PlayerKind, readonly string[]> = {
 };
 
 function resolvePlayerApps(ids: readonly string[]): App[] {
-  return ids.map((id) => {
+  return ids.filter(canPromote).map((id) => {
     const app = apps.find((entry) => entry.id === id);
     if (!app)
       throw new Error(`Homepage player app ${id} is missing from the Store`);

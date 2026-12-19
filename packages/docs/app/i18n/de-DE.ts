@@ -3073,13 +3073,19 @@ const deDE = {
     },
   },
   downloadPage: {
+    mobileTitle: "Am Computer fortfahren",
+    copyDesktop: "Desktop-Link kopieren",
+    afterInstall: "Nach der Installation",
+    findApp: "{{app}} im Store finden",
+    notAvailable: "Nicht verfügbar",
+    cached: "Gespeicherte Version {{version}}.",
     getNotified: "Benachrichtigen lassen",
     title: "Agent-Native herunterladen",
     body: "Verfügbar für Macs mit Apple Chip. Trag dich unten für Windows oder Linux ein, um zum Start eine E-Mail zu erhalten.",
     bodyWithIntel:
       "Verfügbar für Macs mit Apple Chip oder Intel. Trag dich unten für Windows oder Linux ein, um zum Start eine E-Mail zu erhalten.",
     bodyWithLinux:
-      "Verfügbar für Mac und Linux. Trag dich unten für Windows ein, um zum Start eine E-Mail zu erhalten.",
+      "Verfügbar für {{mac}} und Linux. Trag dich unten für Windows ein, um zum Start eine E-Mail zu erhalten.",
     installLinux:
       "Mach die heruntergeladene .AppImage-Datei mit chmod +x ausführbar und starte sie dann.",
     joined:

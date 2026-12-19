@@ -13,7 +13,7 @@ import {
   type Comparison,
 } from "./store-alternatives-data";
 import type { comparisonPage } from "./store-comparison";
-import { appGroups, groupForApp } from "./store-content";
+import { appGroups, canPromote, groupForApp } from "./store-content";
 import { ModRows } from "./store-mods";
 import { StoreActions } from "./store-open";
 import { themedTiles, tint } from "./store-palettes";
@@ -62,9 +62,10 @@ function GuideLinks({ list }: { list: Comparison[] }) {
 function Hub({ page }: { page: Page }) {
   const path = useStorePath();
   const t = useT();
-  const promos = alternatives
-    .slice(0, 2)
-    .map((guide) => ({ id: guide.apps[0].id, ...guide }));
+  const featured = alternatives
+    .filter((guide) => canPromote(guide.apps[0].id))
+    .slice(0, 2);
+  const promos = featured.map((guide) => ({ id: guide.apps[0].id, ...guide }));
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-6">
@@ -92,9 +93,11 @@ function Hub({ page }: { page: Page }) {
         )}
       </div>
       {appGroups.map((group) => {
-        const list = alternatives
-          .slice(2)
-          .filter((guide) => groupForApp(guide.apps[0]) === group.id);
+        const list = alternatives.filter(
+          (guide) =>
+            !featured.includes(guide) &&
+            groupForApp(guide.apps[0]) === group.id,
+        );
         return list.length ? (
           <Shelf key={group.id} title={t(`store.${group.id}`)}>
             <GuideLinks list={list} />
@@ -114,7 +117,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const related = alternatives
     .filter(
       (entry) =>
-        entry !== guide && groupForApp(entry.apps[0]) === groupForApp(primary),
+        entry !== guide &&
+        groupForApp(entry.apps[0]) === groupForApp(primary) &&
+        entry.apps.every((app) => canPromote(app.id)),
     )
     .slice(0, 3);
   return (

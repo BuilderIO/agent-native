@@ -74,7 +74,7 @@ it.each(published)(
       });
       expect(JSON.stringify(head)).not.toContain("unrelated");
       const link = screen.getByRole("link", {
-        name: "store.openInAgentNative",
+        name: "openApp" in mod ? "store.open" : "store.openInAgentNative",
       });
       expect(link.getAttribute("href")).toBe(
         "openApp" in mod

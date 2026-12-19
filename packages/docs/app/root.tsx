@@ -468,7 +468,11 @@ function ScrollManager() {
     const isInitialEffect = isInitialEffectRef.current;
     isInitialEffectRef.current = false;
 
-    if (hash) {
+    // A Store handoff is navigation state, not an anchor. Reset the shell
+    // scroll when Download was reached from the bottom of a listing.
+    const handoff =
+      /\/download\/?$/.test(pathname) && hash.startsWith("#store=");
+    if (hash && !handoff) {
       const id = decodeURIComponent(hash.slice(1));
       let raf = 0;
       const timers: number[] = [];

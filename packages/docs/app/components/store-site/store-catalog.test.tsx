@@ -92,7 +92,7 @@ it("finds the four public Agent-Native apps in Store search", () => {
       (link) => link.pathname,
     ).sort((a, b) => a.localeCompare(b));
   }
-  // oracle-change: Search now includes mod results alongside the template links.
+  // oracle-change: Keep all matching mods without the fixed Clips and Design promotions.
   const selections = Array.from(
     container.querySelectorAll<HTMLAnchorElement>("a[href]"),
   ).filter((link) => new URL(link.href).searchParams.has("mod"));
@@ -105,12 +105,7 @@ it("finds the four public Agent-Native apps in Store search", () => {
   }
   expect(
     paths('a[href^="/apps/"]:not([href^="/apps/store/"]):not([role="tab"])'),
-  ).toEqual([
-    ...selections.map((link) => link.pathname),
-    // oracle-change(packages/docs/app/components/store-site/store-catalog.test.tsx): the alternatives hub now lives in the shared footer.
-    "/apps/clips/",
-    "/apps/design/",
-  ]);
+  ).toEqual(selections.map((link) => link.pathname));
   expect(paths("[data-app-rows] a")).toEqual([
     "/apps/store/calendar/",
     "/apps/store/clips/",
@@ -119,16 +114,24 @@ it("finds the four public Agent-Native apps in Store search", () => {
   ]);
 });
 
-it.each(["mail", "calendar"])(
+it.each([
+  ["mail", "mail-priority-inbox"],
+  ["calendar", "calendar-conflict-preview"],
+])(
   "opens %s in Desktop without sending visitors to a different template",
-  (slug) => {
+  (slug, mod) => {
     const result = loadApp(slug);
     if (!("app" in result)) throw new Error("Missing public app");
-    render(
+    const { container } = render(
       <MemoryRouter>
         <AppDetail app={result.app} />
       </MemoryRouter>,
     );
+    expect(
+      container.querySelector(
+        `#mods img[src*="/store-preview/mods/${mod}.webp"]`,
+      ),
+    ).not.toBeNull();
     expect(
       screen
         .getByRole("link", { name: "store.openInAgentNative" })
@@ -138,7 +141,7 @@ it.each(["mail", "calendar"])(
       screen
         .getByRole("link", { name: "header.download" })
         .getAttribute("href"),
-    ).toBe("/download/");
+    ).toBe("/download/#store=app/" + slug);
     expect(screen.queryByRole("link", { name: "store.source" })).toBeNull();
     expect(screen.queryByRole("link", { name: "store.view" })).toBeNull();
   },

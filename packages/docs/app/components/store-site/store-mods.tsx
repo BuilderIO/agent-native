@@ -15,7 +15,7 @@ import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
-import { apps, canPromote } from "./store-content";
+import { apps, canPromote, supportsLargeCards } from "./store-content";
 import { ModCloseUp } from "./store-mod-detail";
 import { modArtwork, modDetail } from "./store-mod-details";
 import { useModCopy } from "./store-mods-copy";
@@ -24,6 +24,7 @@ import {
   type ModAppId,
   modAppIds,
   featuredMods,
+  illustratedMods,
   showcasePairs,
   modImage,
   modIcon,
@@ -85,12 +86,8 @@ function ModTile({ mod, theme }: { mod: Mod; theme: TileTheme }) {
   ) : null;
 }
 
-const candidates = featuredMods.filter(
-  (mod) => canPromote(mod.app) && modImage(mod),
-);
-
 export function DiscoverMods({ previous }: { previous: readonly TileTheme[] }) {
-  const { picks, rows } = useModShelf(mods, candidates, true);
+  const { picks, rows } = useModShelf(mods, featuredMods, true);
   return (
     <>
       {picks.length > 0 && <ModPromoGrid list={picks} previous={previous} />}
@@ -103,9 +100,9 @@ export function DiscoverMods({ previous }: { previous: readonly TileTheme[] }) {
 // and packaged mods with a real capture. Everything else stays a compact row.
 const extraPromos: ReadonlySet<string> = new Set(["dbeaver-copy-mermaid"]);
 export function isPromoMod(mod: Mod) {
-  if (!canPromote(mod.app) || !modImage(mod)) return false;
+  if (!supportsLargeCards(mod.app) || !modImage(mod)) return false;
   return (
-    featuredMods.includes(mod) ||
+    illustratedMods.includes(mod) ||
     extraPromos.has(mod.id) ||
     "openApp" in mod ||
     !!modArtwork(mod) ||
@@ -308,7 +305,7 @@ export function ModsBrowser({
   const isDefault = appId === "all" && !term && !selected;
   const { picks, rows } = useModShelf(
     list,
-    isDefault || term || selected ? [] : candidates,
+    isDefault || term || selected ? [] : featuredMods,
   );
   const tiles = themedTiles(isDefault ? showcase : picks, previous);
   const sections = modAppIds.flatMap((id) => {

@@ -114,11 +114,11 @@ describe("SiteHeader search", () => {
     expect(header?.querySelector(".absolute.top-full")).toBeTruthy();
   });
 
-  it("tracks macOS downloads and preserves the cutover query", () => {
+  it("tracks platform-neutral downloads and preserves the cutover query", () => {
     const sendEvent = vi.fn();
     vi.stubGlobal("AhrefsAnalytics", { sendEvent });
     renderHeader(4647, "/?appsCutover=1");
-    const download = screen.getByRole("link", { name: "Download for macOS" });
+    const download = screen.getByRole("link", { name: "Download" });
     expect(download.getAttribute("href")).toBe("/download/?appsCutover=1");
     fireEvent.click(download);
     expect(screen.getByTestId("location").textContent).toBe("/download/");
@@ -182,7 +182,7 @@ describe("SiteHeader search", () => {
       ["Apps", "/apps/"],
       // oracle-change: the Mods tab now has a dedicated URL.
       ["Mods", "/apps/mods/"],
-      ["Download for macOS", "/download/"],
+      ["Download", "/download/"],
       ["Framework", "/framework/"],
       ["Docs", "/docs/desktop/"],
     ] as const) {

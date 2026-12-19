@@ -3018,13 +3018,19 @@ const jaJP = {
     },
   },
   downloadPage: {
+    mobileTitle: "パソコンで続ける",
+    copyDesktop: "パソコン用リンクをコピー",
+    afterInstall: "インストール後",
+    findApp: "ストアで {{app}} を探す",
+    notAvailable: "提供なし",
+    cached: "保存済みのバージョン {{version}} を表示しています。",
     getNotified: "通知を受け取る",
     title: "Agent-Native をダウンロード",
     body: "Appleシリコン搭載のMacで利用できます。Windows版またはLinux版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
     bodyWithIntel:
       "AppleシリコンまたはIntel搭載のMacで利用できます。Windows版またはLinux版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
     bodyWithLinux:
-      "MacとLinuxで利用できます。Windows版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
+      "{{mac}}とLinuxで利用できます。Windows版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
     installLinux:
       "ダウンロードした .AppImage ファイルを chmod +x で実行可能にしてから起動してください。",
     joined: "登録が完了しました。リリース時にメールでお知らせします。",
