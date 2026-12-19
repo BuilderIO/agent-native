@@ -4,7 +4,7 @@
 
 ## Hacker News
 
-15 positive · 3 mixed · 8 negative
+17 positive · 3 mixed · 8 negative
 
 - [2026-12-14 · positive](https://news.ycombinator.com/item?id=50888349) · The commenter found the features they use and reported faster startup.
 - [2026-12-09 · mixed](https://news.ycombinator.com/item?id=50816562) · The editor felt familiar and met most needs, although recent changes caused problems.
@@ -22,6 +22,7 @@
 - [2026-11-06 · mixed](https://news.ycombinator.com/item?id=50390798) · Found a lightweight alternative to Paint.NET but struggled with the shortcuts and layout.
 - [2026-11-03 · positive](https://news.ycombinator.com/item?id=50352238) · Preferred PhotoCraft’s speed to Photopea on the same computer.
 - [2026-11-02 · positive](https://news.ycombinator.com/item?id=50334063) · Familiar Photoshop habits transferred to everyday edits.
+- [2026-10-25 · positive](https://news.ycombinator.com/item?id=50234179) · Switched from Photoshop for daily work and found PhotoCraft faster for their tasks.
 - [2026-10-19 · negative](https://news.ycombinator.com/item?id=50150651) · Tried PhotoCraft and preferred Krita.
 - [2026-10-13 · positive](https://news.ycombinator.com/item?id=50065582) · Switched for layers, masks and image conversion.
 - [2026-10-12 · positive](https://news.ycombinator.com/item?id=50052754) · Reported a quick launch.
@@ -31,6 +32,7 @@
 - [2026-10-08 · positive](https://news.ycombinator.com/item?id=50003362) · Used Claude with PhotoCraft to combine people from two photographs.
 - [2026-10-08 · positive](https://news.ycombinator.com/item?id=50001039) · Found the interface responsive and intuitive.
 - [2026-10-06 · negative](https://news.ycombinator.com/item?id=49982228) · Couldn’t paste an image and missed live feedback from the clone stamp.
+- [2026-10-05 · positive](https://news.ycombinator.com/item?id=49960226) · Installed and launched PhotoCraft without needing to register.
 - [2026-10-05 · negative](https://news.ycombinator.com/item?id=49960138) · Reported difficulty selecting and resizing type in existing layouts.
 
 ## Reddit

@@ -12,6 +12,14 @@ names = {"photocraft":"PhotoCraft","photoshop":"Photoshop","figcraft":"FigCraft"
 for app,name in names.items():
     file = f"hn-{app}.json"
     records = read("../"+file) if app in ("photocraft","figcraft") else read("hn/"+file) if (root/"hn"/file).exists() else []
+    # The original screening is preserved. A second reading found two
+    # previously excluded comments with explicit personal outcomes.
+    if app == "photocraft":
+        for row in records:
+            if row["url"].endswith("id=49960226"):
+                row.update(sentiment="positive", summary="Installed and launched PhotoCraft without needing to register.")
+            elif row["url"].endswith("id=50234179"):
+                row.update(sentiment="positive", summary="Switched from Photoshop for daily work and found PhotoCraft faster for their tasks.")
     hn = [r for r in records if "sentiment" in r]
     rd = [r for r in reddit if r["app"]==app]
     result[app] = {}
