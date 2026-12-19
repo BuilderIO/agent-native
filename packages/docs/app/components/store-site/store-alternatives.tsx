@@ -12,7 +12,7 @@ import {
   alternativesPath,
   type Comparison,
 } from "./store-alternatives-data";
-import type { comparisonPage } from "./store-comparison";
+import { customizationLabel, type comparisonPage } from "./store-comparison";
 import { appGroups, canPromote, groupForApp } from "./store-content";
 import { DiagramTrial } from "./store-diagram-trial";
 import { listingText } from "./store-listing-copy";
@@ -20,7 +20,7 @@ import { modDetail } from "./store-mod-details";
 import { ModRows } from "./store-mods";
 import { modImage } from "./store-mods-data";
 import { StoreActions } from "./store-open";
-import { modHref } from "./store-pages";
+import { modHref, modsHub } from "./store-pages";
 import { themedTiles, tint } from "./store-palettes";
 import { MacDownload, StoreDisclaimer } from "./store-parts";
 import { useStorePath } from "./store-site-flag";
@@ -211,6 +211,16 @@ function ComparisonDetails({
   );
 }
 
+const reading: Partial<Record<string, string[]>> = {
+  photoshop: ["lightroom", "pixelmator"],
+  lightroom: ["photoshop"],
+  figma: ["illustrator", "tldraw"],
+  illustrator: ["figma", "photoshop"],
+  tldraw: ["miro", "lucidchart"],
+  word: ["google-docs", "acrobat"],
+  acrobat: ["word"],
+};
+
 function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const path = useStorePath();
   const t = useT();
@@ -225,12 +235,13 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const image =
     highlight && (modDetail(highlight)?.screenshot ?? modImage(highlight));
   if (!first) throw new Error("Missing comparison items for " + guide.slug);
+  const neighbors = reading[guide.slug];
   const related = alternatives
     .filter(
       (entry) =>
         entry !== guide &&
-        (decision
-          ? decision.relatedGuides.includes(entry.slug)
+        (neighbors
+          ? neighbors.includes(entry.slug)
           : groupForApp(entry.apps[0]) === groupForApp(primary)) &&
         entry.apps.every((app) => canPromote(app.id)),
     )
@@ -260,7 +271,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       </div>
       {page.choice && <ComparisonDetails choice={page.choice} />}
       {guide.slug === "tldraw" ? (
-        <DiagramTrial />
+        <DiagramTrial reverse={page.reverse} />
       ) : (
         page.locale === "en-US" && <StoreTrial slug={guide.slug} />
       )}
@@ -369,7 +380,29 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           ({ mod }) => mod.app === app.id && mod.id !== highlight?.id,
         );
         return tasks.length ? (
-          <Shelf key={app.id} title={app.name + " · " + t("guides.mods")}>
+          <Shelf
+            key={app.id}
+            title={app.name + " · " + t("guides.mods")}
+            action={
+              page.choice && (
+                <Link
+                  className={link}
+                  to={path(modsHub.path, "?app=" + app.id)}
+                >
+                  {t("store.seeAllMods")}
+                  <IconArrowRight size={16} aria-hidden />
+                </Link>
+              )
+            }
+          >
+            {page.choice && app === primary && (
+              <div className="max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
+                <p className="m-0">{customizationLabel(app.name)}</p>
+                <blockquote className="mt-2 mb-0 select-all border-s-2 border-[var(--b-border-default)] ps-4 text-[var(--b-text-primary)]">
+                  “{page.choice.prompt}”
+                </blockquote>
+              </div>
+            )}
             <ModRows
               list={tasks.map((task) => task.mod)}
               summaries={Object.fromEntries(

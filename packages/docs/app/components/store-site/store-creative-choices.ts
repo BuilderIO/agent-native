@@ -3,7 +3,9 @@
 export const creativeChoices = {
   figma: {
     title: "FigCraft vs. Figma", // i18n-ignore: English editorial comparison.
-    lead: "FigCraft is a good fit for a prototype you can hand someone as a single file, even if they’ll be offline. Keep the work in Figma when a change to one button needs to reach dozens of design files or your engineers already use Dev Mode.",
+    lead: "FigCraft is a good fit for a prototype you can hand someone as a single file, even if they’ll be offline. Both editors can share components. Figma is the easier choice if your team wants managed libraries and developers already use Dev Mode.",
+    prompt:
+      "Flag any button whose label wraps when I switch languages. Show me the frame and the text.",
     columns: ["FigCraft", "Figma"],
     rows: [
       [
@@ -13,8 +15,8 @@ export const creativeChoices = {
       ],
       [
         "A shared button",
-        "Your **components stay in the .figcraft file** along with their overrides. You can create variants and bind colors to local variables.",
-        "Publish components, styles and variables to a library so **other files can receive updates**. Publishing requires an eligible plan.",
+        "**Link a local library file** or publish it on a FigCraft server you manage. Linked designs can check for updates and keep their overrides.",
+        "Publish to **a team library hosted by Figma**. Other files can receive your button updates without a separate server. Publishing requires an eligible plan.",
       ],
       [
         "A design review",
@@ -35,6 +37,10 @@ export const creativeChoices = {
       },
     ],
     sources: [
+      {
+        label: "FigCraft library files and server sharing", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/figcraft/blob/7caa0f2a188a0ce83e7d50562dfff50d81705d20/docs/components-parity.md#libraries",
+      },
       {
         label: "Figma plans and seat prices", // i18n-ignore: English editorial edition only.
         url: "https://www.figma.com/pricing/",
@@ -64,6 +70,8 @@ export const creativeChoices = {
   illustrator: {
     title: "VectorCraft vs. Illustrator", // i18n-ignore: English editorial comparison.
     lead: "If a client needs a logo as an SVG and a press PDF, VectorCraft is worth trying. If their next designer needs to open the master in Illustrator and adjust a live effect, keep that master in Illustrator. A PDF can look exactly right while the underlying artwork has changed.",
+    prompt:
+      "Before I export an SVG, list text layers that still depend on a font the client might not have.",
     columns: ["VectorCraft", "Illustrator"],
     rows: [
       [
@@ -121,8 +129,15 @@ export const creativeChoices = {
   lightroom: {
     title: "LightCraft vs. Lightroom", // i18n-ignore: English editorial comparison.
     lead: "For photographers who sort and edit an entire shoot on one computer, LightCraft is closest to Lightroom Classic. Choose Lightroom if you want to start an edit on your phone and finish it on a laptop. Classic still has an edge for portrait retouching and printing directly from a catalog.",
+    prompt:
+      "Add the star rating and filename below each photo on my contact sheet.",
     columns: ["LightCraft", "Lightroom and Lightroom Classic"],
     rows: [
+      [
+        "Moving a Classic catalog",
+        "The desktop editor **reads .lrcat without changing it**. Originals stay in place. Ratings and regular collections transfer, but check a familiar edit before moving a whole library.",
+        "**Keep Classic for exact edit matching** when a job depends on Adobe profiles or AI masks. Export a reference image so you can compare skin tones and edges.",
+      ],
       [
         "Sorting a shoot",
         "**Flag keepers and rejects** with P and X. Search for rating:>3 flag:pick to narrow hundreds of shots to four- and five-star picks.",
@@ -146,12 +161,21 @@ export const creativeChoices = {
     ],
     voices: [
       {
+        label: "Why an import can show zero new photos", // i18n-ignore: English editorial edition only.
+        body: "An ArtCraft Discord user tried a catalog with 28,000 items and couldn’t tell what happened. A maintainer explained that importing the same catalog twice can add zero photos. Check the import report for skipped files and warnings before trying again. The original case wasn’t confirmed.",
+        url: "https://github.com/storytold/lightcraft/issues/1584#issuecomment-6432549266",
+      },
+      {
         label: "One Norwegian landscape, two edits", // i18n-ignore: English editorial edition only.
         body: "A photographer tried to match a Lightroom edit in LightCraft and shared both images and slider settings. The images looked similar overall, but the foreground had more contrast and a distant mountain had less. Compare the shadows and the horizon separately when rebuilding a favorite preset.",
         url: "https://www.reddit.com/r/ArtCraftAI/comments/1xb17gt/lightroom_classic_vs_lightcraft_showdown/",
       },
     ],
     sources: [
+      {
+        label: "What LightCraft imports from Lightroom Classic", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/lightcraft/blob/84fad67b66816941bd8b35adf86f60ec5155413c/docs/lightroom-catalog-import.md",
+      },
       {
         label: "LightCraft’s library, masks and print tools", // i18n-ignore: English editorial edition only.
         url: "https://github.com/storytold/lightcraft#readme",

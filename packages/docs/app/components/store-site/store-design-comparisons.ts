@@ -3,7 +3,6 @@
 const guides = {
   photoshop: {
     app: "photocraft",
-    relatedGuides: ["lightroom", "pixelmator", "illustrator"],
     relatedMods: [
       "photocraft-separate-texture",
       "photocraft-check-fringes",
@@ -18,9 +17,8 @@ const guides = {
   },
   figma: {
     app: "figcraft",
-    relatedGuides: ["illustrator", "miro", "photoshop"],
     relatedMods: [
-      "figcraft-check-tap-zones",
+      "figcraft-compare-gaps",
       "figcraft-stress-test-text",
       "openpencil-remap-fonts",
       "openpencil-spacing-guides",

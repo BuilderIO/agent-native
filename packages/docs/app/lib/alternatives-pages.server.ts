@@ -1,7 +1,10 @@
 import type { AgentWebPage } from "../../../core/src/agent-web/index";
 import { sitePathForLocale, type DocsLocale } from "../components/docs-locale";
 import { alternatives } from "../components/store-site/store-alternatives-data";
-import { comparisonPage } from "../components/store-site/store-comparison";
+import {
+  customizationLabel,
+  comparisonPage,
+} from "../components/store-site/store-comparison";
 import { isLinuxOnly } from "../components/store-site/store-content";
 import { storeDownloadHash } from "../components/store-site/store-destination";
 import { isModIndexable } from "../components/store-site/store-mod-details";
@@ -32,6 +35,7 @@ export function buildAlternativesPages(
         choice,
         decision,
         primaryId,
+        reverse,
       } = comparisonPage(locale, messages[locale], guide);
       const trial =
         guide && locale === "en-US" ? comparisonTrial(guide.slug) : undefined;
@@ -91,6 +95,7 @@ export function buildAlternativesPages(
                   .join(" · "),
                 sample(drawings[2], drawings[2]),
                 sample(drawings[3], drawings[3]),
+                ...(reverse ? [reverse, ""] : []),
                 diagram.method,
                 "",
               ]
@@ -122,6 +127,14 @@ export function buildAlternativesPages(
               (item.features?.map((feature) => "\n  - " + feature).join("") ??
                 ""),
           ),
+          ...(choice && tasks.length
+            ? [
+                customizationLabel(choice.columns[0]),
+                "",
+                "> " + choice.prompt,
+                "",
+              ]
+            : []),
           ...tasks.map(({ host, mod, summary }) => {
             const name = modName(mod.id);
             const label = isModIndexable(mod)

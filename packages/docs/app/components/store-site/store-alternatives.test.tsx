@@ -27,8 +27,9 @@ it("groups public listings by product and keeps their canonical paths", () => {
   expect(
     alternatives.find((g) => g.slug === "google-docs")?.apps.map((a) => a.id),
   ).toEqual(["wordcraft"]);
+  // oracle-change: Match the hub card to the editor featured by the guide.
   expect(alternatives.find((g) => g.slug === "figma")?.apps[0].id).toBe(
-    "openpencil",
+    "figcraft",
   );
   expect(
     alternatives

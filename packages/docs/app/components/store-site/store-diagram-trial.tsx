@@ -22,7 +22,7 @@ function Drawing({ file }: { file: string }) {
   );
 }
 
-export function DiagramTrial() {
+export function DiagramTrial({ reverse }: { reverse?: string | undefined }) {
   const t = useT();
   return (
     <>
@@ -106,6 +106,25 @@ export function DiagramTrial() {
           </figcaption>
         </figure>
       </section>
+      {reverse && (
+        <section
+          id="return-trip"
+          className="grid items-center gap-6 md:grid-cols-2"
+        >
+          <div>
+            <h2 className={heading}>{"Copying back to Excalidraw"}</h2>
+            <p className={copy + " mt-3"}>{reverse}</p>
+          </div>
+          <StoreScreenshot
+            hero={false}
+            src={folder + "return-trip.webp"}
+            alt={reverse}
+            width={2400}
+            height={1380}
+            className="block h-auto w-full rounded-xl"
+          />
+        </section>
+      )}
       <p className="m-0 text-sm text-[var(--b-text-secondary)]">
         {t("alternatives.diagram.method")}
       </p>

@@ -13,6 +13,13 @@ import { isModIndexable } from "./store-mod-details";
 import { modSummary } from "./store-mods-copy";
 import { modsForApp } from "./store-mods-data";
 
+export function customizationLabel(app: string) {
+  return (
+    "Choose a mod below or ask your AI in Agent-Native to change " +
+    app +
+    " in your own words."
+  );
+}
 export function comparisonPage(
   locale: DocsLocale,
   messages: Pick<typeof en, "store" | "alternatives">,
@@ -49,7 +56,7 @@ export function comparisonPage(
   const apps = guide
     ? [primary, ...guide.apps.filter((app) => app !== primary)]
     : [];
-  const tasks = apps.flatMap((app) =>
+  const availableTasks = apps.flatMap((app) =>
     modsForApp(app.id).flatMap((mod) => {
       if (
         decision &&
@@ -66,6 +73,14 @@ export function comparisonPage(
         : [];
     }),
   );
+  const tasks =
+    guide?.slug === "tldraw" && choice
+      ? [
+          "excalidraw-tidy-diagram",
+          "excalidraw-select-branch",
+          "excalidraw-slides",
+        ].flatMap((id) => availableTasks.filter(({ mod }) => mod.id === id))
+      : availableTasks;
   const items = guide
     ? apps.map((app) => ({
         name: app.name,
@@ -97,6 +112,10 @@ export function comparisonPage(
     locale,
     choice,
     decision,
+    reverse:
+      guide?.slug === "tldraw" && choice
+        ? "We selected all five shapes in each tldraw file and pasted them into a blank Excalidraw scene. Both times, the three labels came back as one editable text object. The same clipboard data restored all five shapes in a new tldraw document. Keep the original if you need to edit the diagram again."
+        : undefined,
     primaryId: primary.id,
     shot: choice?.artwork ?? appScreenshots(primary).at(0) ?? cover.shot,
     imageAlt: decision?.alt ?? primary.name,

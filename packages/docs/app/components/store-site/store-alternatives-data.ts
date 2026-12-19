@@ -73,7 +73,7 @@ function buildComparisons() {
     for (const name of names) add(name, app);
   }
   const recommended: Record<string, string> = {
-    figma: "openpencil",
+    figma: "figcraft",
     outlook: "mailcraft",
   };
   const guides = Array.from(byProduct, ([slug, { name, apps }]): Comparison => {

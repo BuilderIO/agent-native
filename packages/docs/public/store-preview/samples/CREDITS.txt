@@ -6,3 +6,4 @@ regatta.svg — Original paths and a live text label. The editor supplies the di
 fieldwork.figcraft, fieldwork-original.pdf, fieldwork-ordered.pdf and fieldwork.webp — Original six-frame identity study and two exports from FigCraft. Geometric artwork with Inter.
 bug-triage and bug-triage-palette — Original flowcharts saved in Excalidraw and tldraw. The three PNGs show the local editors after reopening and moving Triage.
 review.docx — Original fictional print order with an editable table. The WebP shows a detail of the document in macOS Quick Look.
+return-trip.webp — Excalidraw 0.18.1 editing the single text object received from the same tldraw drawing.

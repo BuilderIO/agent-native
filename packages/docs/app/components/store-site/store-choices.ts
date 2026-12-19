@@ -5,6 +5,7 @@ export type EditorChoice = {
   title: string;
   artwork?: { src: string; width: number; height: number };
   lead: string;
+  prompt: string;
   columns: readonly [string, string];
   rows: readonly (readonly [string, string, string])[];
   voices: readonly { label: string; body: string; url: string }[];
@@ -22,6 +23,8 @@ const choices: Partial<Record<string, EditorChoice>> = {
     },
     title: "PhotoCraft vs. Photoshop", // i18n-ignore: English editorial edition only.
     lead: "If you deliver a finished poster or a JPEG, PhotoCraft gives you layers, masks and curves for free. If a client will change the headline or swap the photo in Photoshop, keep the master in Photoshop. A PSD can look right and still be hard to edit.",
+    prompt:
+      "When I export a JPEG, warn me if I’ve left a layer named Proof visible.",
     columns: ["PhotoCraft", "Photoshop"],
     rows: [
       [
@@ -63,8 +66,8 @@ const choices: Partial<Record<string, EditorChoice>> = {
         url: "https://github.com/storytold/photocraft/blob/main/docs/file-format-parity.md",
       },
       {
-        label: "Open issues in PhotoCraft’s release plan", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/storytold/photocraft/blob/main/docs/gaps.md",
+        label: "Photoshop reopen test with PhotoCraft 0.15.1", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/photocraft/issues/9091",
       },
       {
         label: "Adobe’s guide to Smart Objects", // i18n-ignore: English editorial edition only.
@@ -83,6 +86,8 @@ const choices: Partial<Record<string, EditorChoice>> = {
   tldraw: {
     title: "Excalidraw vs. tldraw", // i18n-ignore: English editorial edition only.
     lead: "For a quick architecture sketch you can share in an encrypted room, start with Excalidraw. For a workshop where each group needs its own page and everyone gets one link, use tldraw.",
+    prompt:
+      "Add a command that labels each selected box with its status before I copy the flowchart.",
     columns: ["Excalidraw", "tldraw"],
     rows: [
       [
@@ -97,7 +102,7 @@ const choices: Partial<Record<string, EditorChoice>> = {
       ],
       [
         "Moving an existing drawing",
-        "**Keep the .excalidraw original**. If colors mean pending, approved or rejected, add those words before copying the shapes.",
+        "**Keep the .excalidraw original**. A copy in tldraw won’t preserve every detail you need to edit the drawing back in Excalidraw.",
         "Our pasted diagram kept its labels and connectors, but **three fills became the same gray**. You can download both versions below.",
       ],
       [
