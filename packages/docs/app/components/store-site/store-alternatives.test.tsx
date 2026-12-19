@@ -214,7 +214,9 @@ it.each([
     )?.markdown;
     expect(html).toContain("<blockquote");
     expect(markdown).toContain("> " + choice.prompt);
-    expect(html).toContain("/apps/mods/?app=" + page.items[0]?.id);
+    expect(html).toContain(
+      "/apps/mods/?app=" + page.items[0]?.path.split("/").at(-2),
+    );
     if (slug === "tldraw") {
       expect(page.tasks.at(0)?.mod.id).toBe("excalidraw-tidy-diagram");
       expect(html).toContain("return-trip.webp");
