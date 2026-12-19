@@ -286,8 +286,42 @@ it("names guide destinations and keeps app badges off directory links", async ()
     assert.isDefined(name);
     expect(name).not.toBe(guide.name);
     expect(card).toContain(name);
-    expect(card).not.toContain("/store-preview/icons/");
+    // oracle-change: A guide shows the named product’s mark, paired with the app only for direct comparisons.
+    expect(card).toContain("/store-preview/brands/" + guide.slug + ".png");
   }
   expect(html).toContain("FigCraft vs. Figma");
   expect(html).toContain("PhotoCraft vs. Photoshop");
+});
+
+it("lets readers compare Miro alternatives before offering either app", async () => {
+  const path = "/apps/alternatives/miro/";
+  const page = await loader({
+    params: { slug: "miro" },
+    request: new Request(siteUrl + path),
+  });
+  if (!("items" in page)) throw new Error("Missing Miro guide");
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const markdown = buildAlternativesPages(undefined).find(
+    (entry) => entry.path === path,
+  )?.markdown;
+  assert.isDefined(markdown);
+  for (const content of [html, markdown]) {
+    expect(content).toContain("https://whiteboard.puter.com/");
+    expect(content).toContain("https://help.miro.com/");
+    for (const app of ["excalidraw", "mermaid"]) {
+      const get = content.indexOf("/download/#store=app/" + app);
+      expect(get).toBeGreaterThan(content.indexOf("Before you move a board"));
+      expect(content).toContain("/apps/store/" + app + "/");
+    }
+  }
+  const intro = html.split('id="option-excalidraw"')[0];
+  expect(intro).toContain('href="#option-mermaid"');
+  expect(intro).not.toContain("agentnative-app:");
+  expect(intro).not.toContain("/store-preview/apps/");
 });

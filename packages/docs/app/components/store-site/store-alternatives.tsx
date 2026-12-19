@@ -12,21 +12,26 @@ import {
   alternativesPath,
   type Comparison,
 } from "./store-alternatives-data";
+import { editorChoice } from "./store-choices";
 import {
   customizationLabel,
   guideTitle,
   type comparisonPage,
 } from "./store-comparison";
-import { appGroups, canPromote, groupForApp } from "./store-content";
+import {
+  appScreenshots,
+  appGroups,
+  canPromote,
+  groupForApp,
+} from "./store-content";
 import { DiagramTrial } from "./store-diagram-trial";
-import { listingText } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { ModRows } from "./store-mods";
 import { modImage } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
 import { themedTiles, tint } from "./store-palettes";
-import { MacDownload, StoreDisclaimer } from "./store-parts";
+import { StoreDisclaimer } from "./store-parts";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, FeatureCard, Shelf, StoreScreenshot } from "./store-tiles";
 import { StoreTrial } from "./store-trials";
@@ -54,6 +59,38 @@ function useGuideTitle() {
     );
 }
 
+function GuideIcon({ guide }: { guide: Comparison }) {
+  const { locale } = useLocale();
+  const paired =
+    guide.slug === "tldraw" || (locale === "en-US" && editorChoice(guide.slug));
+  return (
+    <span
+      className="relative flex size-11 shrink-0 items-center justify-center"
+      aria-hidden
+    >
+      {paired && (
+        <span className="absolute start-0 top-0">
+          <AppIcon app={guide.apps[0]} size={31} />
+        </span>
+      )}
+      <img
+        alt=""
+        loading="lazy"
+        decoding="async"
+        src={`/store-preview/brands/${guide.slug}.png`}
+        width={paired ? 29 : 40}
+        height={paired ? 29 : 40}
+        className={
+          "rounded-[22%] object-contain " +
+          (paired
+            ? "absolute end-0 bottom-0 size-[29px] shadow-sm ring-2 ring-[var(--b-bg-page)]"
+            : "size-10")
+        }
+      />
+    </span>
+  );
+}
+
 function GuideLinks({ list }: { list: Comparison[] }) {
   const titleFor = useGuideTitle();
   const path = useStorePath();
@@ -65,6 +102,7 @@ function GuideLinks({ list }: { list: Comparison[] }) {
           className="group flex min-w-0 items-center gap-3 rounded-xl p-3 text-[var(--b-text-primary)] no-underline hover:bg-[var(--b-bg-raised)] hover:no-underline"
           to={path(guide.path)}
         >
+          <GuideIcon guide={guide} />
           <span className="min-w-0 flex-1">
             <span className="block font-semibold">{titleFor(guide)}</span>
             <span className="block text-sm text-[var(--b-text-secondary)]">
@@ -92,18 +130,16 @@ function Hub({ page }: { page: Page }) {
   const promos = featured.map((guide) => ({ id: guide.apps[0].id, ...guide }));
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-6">
-        <div className="flex flex-col gap-4">
-          <h1 className={title}>{page.title}</h1>
-          <p className={body}>{page.description}</p>
-        </div>
-        <MacDownload />
+      <div className="flex flex-col gap-4">
+        <h1 className={title}>{page.title}</h1>
+        <p className={body}>{page.description}</p>
       </div>
       <div className="grid gap-5 md:grid-cols-2">
         {themedTiles(promos).map(({ item, theme }) => (
           <FeatureCard
             key={item.slug}
             name={titleFor(item)}
+            badge={<GuideIcon guide={item} />}
             theme={theme}
             action={t("alternatives.compare")}
             image={item.shot.src}
@@ -264,25 +300,29 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     .slice(0, 3);
   return (
     <>
-      <div className="grid items-center gap-8 md:grid-cols-2">
+      <div
+        className={page.choice ? "grid items-center gap-8 md:grid-cols-2" : ""}
+      >
         <div className="flex min-w-0 flex-col gap-5">
           <h1 className={title}>{page.title}</h1>
           <p className={body}>{page.description}</p>
         </div>
-        <Link
-          to={path(first.path)}
-          className={
-            "block rounded-2xl bg-linear-to-br p-[6%] " +
-            tint(appGroups.findIndex((g) => g.id === groupForApp(primary)))
-          }
-        >
-          <StoreScreenshot
-            {...page.shot}
-            hero
-            className="block h-auto w-full rounded-lg shadow-xl"
-            alt={page.imageAlt}
-          />
-        </Link>
+        {page.choice && (
+          <Link
+            to={path(first.path)}
+            className={
+              "block rounded-2xl bg-linear-to-br p-[6%] " +
+              tint(appGroups.findIndex((g) => g.id === groupForApp(primary)))
+            }
+          >
+            <StoreScreenshot
+              {...page.shot}
+              hero
+              className="block h-auto w-full rounded-lg shadow-xl"
+              alt={page.imageAlt}
+            />
+          </Link>
+        )}
       </div>
       {page.choice && <ComparisonDetails choice={page.choice} />}
       {guide.slug === "tldraw" ? (
@@ -290,17 +330,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       ) : (
         page.locale === "en-US" && <StoreTrial slug={guide.slug} />
       )}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <Link
-          to={path(first.path)}
-          className="flex items-center gap-3 text-lg font-medium"
-        >
-          <AppIcon app={primary} size={40} />
-          {primary.name}
-          <IconArrowRight size={18} aria-hidden />
-        </Link>
-        <StoreActions type="app" id={primary.id} />
-      </div>
       {decision && highlight && image && (
         <Link
           to={modHref(path, highlight)}
@@ -324,70 +353,133 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </div>
         </Link>
       )}
-      <table className="w-full table-fixed border-collapse text-start text-sm leading-relaxed sm:text-base">
-        <thead>
-          <tr className="text-[var(--b-text-secondary)]">
-            <th
-              scope="col"
-              className="w-[38%] py-3 pe-3 text-start font-medium sm:w-1/3"
+      {!page.choice && apps.length > 1 && (
+        <div
+          className={
+            apps.length === 3
+              ? "grid gap-x-8 md:grid-cols-3"
+              : "grid gap-x-8 sm:grid-cols-2"
+          }
+        >
+          {apps.map((app, i) => (
+            <a
+              key={app.id}
+              href={"#option-" + app.id}
+              className="flex gap-4 border-t border-[var(--b-border-subtle)] py-5 no-underline hover:no-underline"
             >
-              {t("store.apps")}
-            </th>
-            <th scope="col" className="py-3 text-start font-medium">
-              {t("alternatives.workflow")}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {apps.map((app, i) => {
-            const item = page.items.at(i);
-            if (!item) throw new Error("Missing comparison item for " + app.id);
-            const { comparison, summary } = listingText(app.id, t);
-            return (
-              <tr
-                key={app.id}
-                className="border-t border-[var(--b-border-subtle)]"
-              >
-                <th scope="row" className="py-5 pe-3 text-start font-medium">
+              <AppIcon app={app} size={36} />
+              <span className="min-w-0">
+                <span className="block font-medium text-[var(--b-text-primary)]">
+                  {app.name}
+                </span>
+                <span className="mt-1 block leading-relaxed text-[var(--b-text-secondary)]">
+                  {page.items[i]?.description}
+                </span>
+              </span>
+            </a>
+          ))}
+        </div>
+      )}
+      {page.reading && (
+        <div
+          className={
+            "grid gap-7 border-t border-[var(--b-border-subtle)] pt-7 " +
+            (page.reading.notes.length > 1 ? "md:grid-cols-2" : "")
+          }
+        >
+          {page.reading.notes.map((note) => (
+            <section key={note.title} className="max-w-prose">
+              <h2 className="m-0 text-xl font-medium tracking-tight">
+                {note.title}
+              </h2>
+              <p className="mt-2 mb-3 leading-relaxed text-[var(--b-text-secondary)]">
+                {note.detail}
+              </p>
+              <a href={note.url} className={link}>
+                {note.label}
+                <IconArrowUpRight size={16} aria-hidden />
+              </a>
+            </section>
+          ))}
+        </div>
+      )}
+      {apps.map((app, i) => {
+        const item = page.items.at(i);
+        if (!item) throw new Error("Missing comparison item for " + app.id);
+        const option = page.reading?.options[app.id];
+        const shot = !page.choice && appScreenshots(app).at(0);
+        return (
+          <section
+            id={"option-" + app.id}
+            key={app.id}
+            className="scroll-mt-28 border-t border-[var(--b-border-subtle)] pt-8"
+          >
+            <div
+              className={
+                shot
+                  ? "grid items-center gap-6 md:grid-cols-2 md:gap-12"
+                  : "flex flex-wrap items-center justify-between gap-5"
+              }
+            >
+              <div className="flex min-w-0 max-w-prose flex-col items-start gap-4">
+                <h2 className="m-0 text-xl font-medium tracking-tight">
                   <Link
                     to={path(item.path)}
-                    className="flex flex-wrap items-center gap-3 text-[var(--b-text-primary)] underline-offset-4 hover:underline"
+                    className="inline-flex items-center gap-3 underline-offset-4 hover:underline"
                   >
                     <AppIcon app={app} size={36} />
-                    <span className="[overflow-wrap:anywhere]">{app.name}</span>
+                    {app.name}
+                    <IconArrowRight size={17} aria-hidden />
                   </Link>
-                  {!decision && comparison && (
-                    <span className="mt-2 block text-sm font-normal text-[var(--b-text-secondary)]">
-                      {comparison}
-                    </span>
-                  )}
-                </th>
-                <td className="py-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    {item.features ? (
-                      <ul className="m-0 grid gap-x-6 gap-y-1 ps-4 md:grid-cols-2">
-                        {item.features.map((feature) => (
-                          <li key={feature} className="list-disc">
-                            {feature}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      summary
-                    )}
-                    {app.source && (
-                      <a className={link} href={app.source}>
-                        {t("store.source")}{" "}
-                        <IconArrowUpRight size={16} aria-hidden />
-                      </a>
-                    )}
-                  </div>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+                </h2>
+                {option ? (
+                  <p className="m-0 leading-relaxed text-[var(--b-text-secondary)]">
+                    {option.detail}
+                  </p>
+                ) : item.features ? (
+                  <ul className="m-0 grid gap-x-6 gap-y-1 ps-4 text-[var(--b-text-secondary)] sm:grid-cols-2">
+                    {item.features.map((feature) => (
+                      <li key={feature} className="list-disc">
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className={body}>{item.description}</p>
+                )}
+                {option?.example && (
+                  <pre
+                    dir="ltr"
+                    className="m-0 w-full overflow-auto rounded-lg bg-[var(--b-bg-raised)] p-4 text-sm leading-relaxed select-all"
+                  >
+                    <code>{option.example}</code>
+                  </pre>
+                )}
+              </div>
+              {shot && (
+                <StoreScreenshot
+                  {...shot}
+                  hero={false}
+                  className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"
+                  alt={app.name}
+                />
+              )}
+            </div>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <StoreActions type="app" id={app.id} />
+              {app.source && (
+                <a
+                  className="inline-flex items-center gap-1 text-sm text-[var(--b-text-secondary)] hover:underline"
+                  href={app.source}
+                >
+                  {t("store.source")}
+                  <IconArrowUpRight size={15} aria-hidden />
+                </a>
+              )}
+            </div>
+          </section>
+        );
+      })}
       {apps.map((app) => {
         const tasks = page.tasks.filter(
           ({ mod }) => mod.app === app.id && mod.id !== highlight?.id,

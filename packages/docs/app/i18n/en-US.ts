@@ -1,5 +1,7 @@
 const enUS = {
   alternatives: {
+    intro:
+      "Find the tools that fit your work, see what changes when you switch and explore the features you can add with mods.",
     linkTitle: "{{product}} alternatives",
     hub: "Open-source alternatives",
     title: "Open-source alternatives to {{product}}",

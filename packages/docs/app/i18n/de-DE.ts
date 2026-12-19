@@ -2,6 +2,8 @@ import enUS from "./en-US";
 
 const deDE = {
   alternatives: {
+    intro:
+      "Finde passende Werkzeuge, erfahre, was sich beim Wechsel ändert, und entdecke, welche Funktionen du mit Mods ergänzen kannst.",
     linkTitle: "Alternativen zu {{product}}",
     hub: "Open-Source-Alternativen",
     title: "Open-Source-Alternativen zu {{product}}",

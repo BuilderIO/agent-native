@@ -2,6 +2,8 @@ import type { PluralLocaleMessages } from "./en-US";
 
 const zhCN = {
   alternatives: {
+    intro:
+      "找到适合你的工具，了解切换工具后有哪些变化，以及可以通过模组添加哪些功能。",
     linkTitle: "{{product}} 的替代方案",
     hub: "开源替代方案",
     title: "{{product}} 的开源替代方案",
