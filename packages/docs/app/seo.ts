@@ -1,5 +1,6 @@
 import {
   AGENT_NATIVE_SOCIAL_IMAGE_PATH,
+  defaultSocialImageMeta,
   withAgentNativeSocialImageCacheBuster,
   withDefaultSocialImage as coreWithDefaultSocialImage,
 } from "@agent-native/core/shared";
@@ -15,7 +16,7 @@ export const HERO_LINE = enUS.desktopHome.title.replace(
   enUS.desktopHome.word,
 );
 
-export const DEFAULT_SOCIAL_IMAGE = agentNativeSocialImageUrl(HERO_LINE);
+export const DEFAULT_SOCIAL_IMAGE = SITE_URL + "/agent-native-apps.png";
 
 export function agentNativeSocialImageUrl(
   title: string,
@@ -68,6 +69,18 @@ export function withDefaultSocialImage(
 
   if (!hasMetaProperty(meta, "og:type")) {
     withOgText.push({ property: "og:type", content: "website" });
+  }
+
+  if (
+    image === DEFAULT_SOCIAL_IMAGE &&
+    !hasMetaProperty(meta, "og:image") &&
+    !meta.some(
+      (item) =>
+        "name" in item &&
+        (item.name === "twitter:image" || item.name === "twitter:card"),
+    )
+  ) {
+    return [...withOgText, ...defaultSocialImageMeta(image, HERO_LINE)];
   }
 
   return coreWithDefaultSocialImage(
