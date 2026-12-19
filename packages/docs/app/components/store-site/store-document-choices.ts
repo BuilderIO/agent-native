@@ -7,23 +7,23 @@ export const documentChoices = {
     rows: [
       [
         "Drafting a report",
-        "Open a DOCX, use styles and references, then export a PDF. You can also open and save Markdown.",
-        "Use desktop Word for the final layout if the recipient will open and print the DOCX in Word. Check page breaks with the same fonts installed.",
+        "Open a DOCX, use styles and references, then **export a PDF**. You can also open and save Markdown.",
+        "**Use desktop Word for the final layout** if the recipient will open and print the DOCX in Word. Check page breaks with the same fonts installed.",
       ],
       [
         "Reviewing separate copies",
-        "Track edits, respond to comments and compare two versions. Check changes inside tables before passing the file on.",
-        "Review → Compare → Combine brings a reviewer’s revisions into a new document. Repeat with the next copy to consolidate feedback.",
+        "Track edits, respond to comments and compare two versions. **Check changes inside tables** before passing the file on.",
+        "**Review → Compare → Combine** brings a reviewer’s revisions into a new document. Repeat with the next copy to consolidate feedback.",
       ],
       [
         "Writing together",
-        "Share a file and take turns editing. WordCraft 0.21.0 has no live coauthoring.",
-        "Save to OneDrive or SharePoint and invite everyone to the same document. Authors can edit together in the browser or desktop app.",
+        "Share a file and take turns editing. WordCraft 0.21.0 has **no live coauthoring**.",
+        "Save to OneDrive or SharePoint and invite everyone to the same document. **Authors can edit together** in the browser or desktop app.",
       ],
       [
         "Automated templates",
-        "WordCraft can keep VBA macros in a DOCM file but can’t run them. Its own macro recorder automates WordCraft commands.",
-        "Use desktop Word if a template runs VBA to populate fields or generate a report. Word for the web can open the file but can’t run the macro.",
+        "WordCraft **preserves VBA macros without running them** when you save a DOCM file. Its own macro recorder automates WordCraft commands.",
+        "**Desktop Word runs VBA** to populate fields or generate a report. Word for the web can open the file but can’t run the macro.",
       ],
     ],
     voices: [
@@ -59,23 +59,23 @@ export const documentChoices = {
     rows: [
       [
         "Assembling a packet",
-        "In Organize pages, insert pages from another PDF, move them into order and rotate sideways scans. Undo a misplaced page before saving.",
-        "Combine files can add bookmarks for each source file. Choose a PDF Portfolio if you want the files to stay separate inside one package.",
+        "In Organize pages, **insert pages from another PDF**, move them into order and rotate sideways scans. Undo a misplaced page before saving.",
+        "Combine files can **add bookmarks for each source file**. Choose a PDF Portfolio if you want the files to stay separate inside one package.",
       ],
       [
         "Working with scans",
-        "Recognize text adds a searchable layer over the image. OCR Verify flags uncertain words for correction. The bundled models in 0.23.2 are limited to unaccented Latin letters.",
-        "Open a scan in Edit and Acrobat recognizes the text so you can change it on the page. Check the result against the original, especially names and numbers.",
+        "Recognize text **adds a searchable layer** over the image. OCR Verify flags uncertain words for correction. The bundled models in 0.23.2 are limited to unaccented Latin letters.",
+        "Open a scan in Edit. Acrobat recognizes the words so you can **edit the text on the page**. Check names and numbers against the original.",
       ],
       [
         "Removing private details",
-        "PdfCraft includes redaction and sanitizing tools. On a scan, check that the visible image and the searchable text underneath are both clear of the detail.",
-        "Mark text or images for redaction, then apply and save a separate copy. Use sanitization to remove hidden information such as metadata.",
+        "PdfCraft includes redaction and sanitizing tools. On a scan, **check both the image and searchable text** to make sure the detail is gone.",
+        "Mark text or images for redaction, then **apply and save a separate copy**. Use sanitization to remove hidden information such as metadata.",
       ],
       [
         "Signing with a certificate",
-        "Basic digital signatures are supported. PdfCraft 0.23.2 can’t use a timestamp server or check online whether a certificate was revoked.",
-        "Configure a trusted timestamp server if the recipient needs independent evidence of when you signed. Without one, Acrobat can use the computer’s clock.",
+        "Basic digital signatures are supported. PdfCraft 0.23.2 **can’t use a timestamp server** or check online whether a certificate was revoked.",
+        "**Configure a trusted timestamp server** if the recipient needs independent evidence of when you signed. Without one, Acrobat can use the computer’s clock.",
       ],
     ],
     voices: [

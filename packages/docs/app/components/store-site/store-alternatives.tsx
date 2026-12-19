@@ -150,7 +150,18 @@ function ComparisonDetails({
                   {columns[i]}
                   {" · "}
                 </strong>
-                {description}
+                {description.split("**").map((part, index) =>
+                  index === 1 ? (
+                    <strong
+                      key={part}
+                      className="font-semibold text-[var(--b-text-primary)]"
+                    >
+                      {part}
+                    </strong>
+                  ) : (
+                    part
+                  ),
+                )}
               </p>
             ))}
           </div>

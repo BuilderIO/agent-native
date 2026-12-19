@@ -8,23 +8,23 @@ export const creativeChoices = {
     rows: [
       [
         "A client walkthrough",
-        "Export a clickable prototype as one HTML file. The client can open it in a browser on the plane.",
-        "Share a prototype link. When you revise the design, the client can return to the same link.",
+        "Export a **clickable prototype in one HTML file**. The client can open it in a browser on the plane.",
+        "**Share a prototype link**. When you revise the design, the client can return to the same link.",
       ],
       [
         "A shared button",
-        "Create variants and bind colors to local variables. The components and their overrides travel with the .figcraft file.",
-        "Publish components, styles and variables to a library so other files can receive updates. Publishing requires an eligible plan.",
+        "Your **components stay in the .figcraft file** along with their overrides. You can create variants and bind colors to local variables.",
+        "Publish components, styles and variables to a library so **other files can receive updates**. Publishing requires an eligible plan.",
       ],
       [
         "A design review",
-        "Start a live session over a local network or a server. FigCraft describes live editing as a preview feature.",
-        "Grant view or edit access to the file. Reviewers can comment on the design without editing it.",
+        "Start a live session over a local network or a server. In FigCraft, **live editing is still in preview**.",
+        "Reviewers can **comment without editing** the design. Grant view or edit access to the same file.",
       ],
       [
         "Developer handoff",
-        "Inspect padding and compare property changes since a frame was marked ready. Export code for a selected design.",
-        "Dev Mode shows which variables, styles and component properties a layer uses. That’s useful when developers already know your library.",
+        "Inspect padding and **compare property changes** since a frame was marked ready. Export code for a selected design.",
+        "**Inspect a layer’s design tokens** in Dev Mode. Developers can see the variables, styles and component properties behind the design.",
       ],
     ],
     voices: [
@@ -68,23 +68,23 @@ export const creativeChoices = {
     rows: [
       [
         "A logo for the web",
-        "Build shapes with Pathfinder and Shape Builder. Keep the editable .vectorcraft file and export SVG for the site.",
-        "Keep the .ai original for revisions and supply an SVG alongside it. You can also save a PDF-compatible copy inside the .ai file.",
+        "Build shapes with Pathfinder and Shape Builder. Keep the editable .vectorcraft file and **export SVG for the site**.",
+        "**Keep the .ai original** for revisions and send an SVG for the site. You can also save a PDF-compatible copy inside the .ai file.",
       ],
       [
         "A client’s .ai file",
-        "Opens PDF-compatible .ai files. The project flags layer structure and live effects as possible losses when saving back.",
-        "Native .ai preserves Illustrator’s editing data. Choose it when a collaborator needs to change an effect’s settings later.",
+        "**Opens PDF-compatible .ai files**. The project flags layer structure and live effects as possible losses when saving back.",
+        "**Native .ai preserves Illustrator’s editing data**. Choose it when a collaborator needs to change an effect’s settings later.",
       ],
       [
         "A print handoff",
-        "Export PDF/X for a printer that accepts it. Ask which standard the shop needs before preparing the artwork.",
-        "PDF/X-4 preserves live transparency. For a PDF that must reopen in Illustrator, embedding Illustrator editing data increases file size.",
+        "**Export PDF/X** for a printer that accepts it. Ask which standard the shop needs before preparing the artwork.",
+        "**PDF/X-4 preserves live transparency**. For a PDF that must reopen in Illustrator, embedding Illustrator editing data increases file size.",
       ],
       [
         "A 3D mockup",
-        "Adjust roughness and metallic finish for simple artwork. The project lists ray tracing and Adobe Substance materials as gaps.",
-        "Use ray tracing to render lighting, shadows and surfaces for a product illustration.",
+        "**Adjust roughness and metallic finish** for simple artwork. The project lists ray tracing and Adobe Substance materials as gaps.",
+        "**Use ray tracing** to render lighting, shadows and surfaces for a product illustration.",
       ],
     ],
     voices: [
@@ -125,23 +125,23 @@ export const creativeChoices = {
     rows: [
       [
         "Sorting a shoot",
-        "Flag keepers with P and rejects with X. Search for rating:>3 flag:pick to narrow hundreds of shots to four- and five-star picks.",
-        "Classic keeps a desktop catalog. Sync a collection to review your picks on the web or on a phone.",
+        "**Flag keepers and rejects** with P and X. Search for rating:>3 flag:pick to narrow hundreds of shots to four- and five-star picks.",
+        "Classic keeps a desktop catalog. Sync a collection to **review picks on your phone** or on the web.",
       ],
       [
         "Working away from the desk",
-        "Keep the library on your computer and export finished images or a contact sheet for review.",
-        "Lightroom can store full originals in the cloud. Classic uploads smaller Smart Previews of photos synced from its catalog.",
+        "**Keep the library on your computer** and export finished images or a contact sheet for review.",
+        "Lightroom can **store full originals in the cloud**. Classic uploads smaller Smart Previews of photos synced from its catalog.",
       ],
       [
         "Retouching a portrait",
-        "Brush a mask by hand or install a separate model to select objects. Sky and Subject use built-in selection rules.",
-        "Classic’s People masks isolate individual features such as hair. You can adjust one person in a group portrait.",
+        "**Brush a mask by hand** or install a separate model to select objects. Sky and Subject use built-in selection rules.",
+        "Classic’s **People masks isolate individual features** such as hair. You can adjust one person in a group portrait.",
       ],
       [
         "Printing proofs",
-        "Export a contact sheet with filenames as a PDF. Open the PDF in a viewer to print it.",
-        "Classic’s Print module sends contact sheets and picture packages directly to your printer.",
+        "**Export a contact sheet** with filenames as a PDF. Open the PDF in a viewer to print it.",
+        "You can **print directly from Classic**. Its Print module lays out contact sheets and picture packages.",
       ],
     ],
     voices: [

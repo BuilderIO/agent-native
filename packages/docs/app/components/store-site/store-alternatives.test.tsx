@@ -211,6 +211,18 @@ it.each([
     const markdown = buildAlternativesPages(undefined).find(
       (entry) => entry.path === path,
     )?.markdown;
+    for (const [, left, right] of choice.rows) {
+      for (const cell of [left, right]) {
+        const parts = cell.split("**");
+        expect(parts).toHaveLength(3);
+        const phrase = parts.at(1);
+        assert.isDefined(phrase);
+        expect(phrase.trim()).toBeTruthy();
+        expect(html).toContain(">" + phrase + "</strong>");
+        expect(markdown).toContain("**" + phrase + "**");
+      }
+    }
+    expect(html).not.toContain("**");
     for (const content of [html, markdown]) {
       if (!content) throw new Error("No comparison content");
       expect(content).toContain("Where they differ");

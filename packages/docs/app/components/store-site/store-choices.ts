@@ -26,23 +26,23 @@ const choices: Partial<Record<string, EditorChoice>> = {
     rows: [
       [
         "Sending a PSD back",
-        "The project still labels the editor early alpha. Its compatibility notes describe files that render differently and exports Photoshop may reject.",
-        "Stay here for a shared master with editable type, linked assets or complex layer effects. Send linked files and check that your recipient has the fonts.",
+        "PhotoCraft is in early alpha. Its compatibility notes describe files that render differently, and **Photoshop may reject some exports**.",
+        "**Keep the editable master in Photoshop** when a client needs live type or complex layer effects. Include linked assets and check that they have the fonts.",
       ],
       [
         "Replacing artwork",
-        "Open a layered PSD and check which elements you can edit. PhotoCraft can preserve data it doesn’t understand when it saves the file.",
-        "Put the artwork in a Smart Object. Replace its contents and the existing perspective and effects carry over to the new image.",
+        "**Check which layers you can edit** after opening a PSD. PhotoCraft can preserve some data it doesn’t understand when you save the file.",
+        "**Replace artwork in a Smart Object** to reuse the same perspective and effects for the next image.",
       ],
       [
         "Running a studio preset",
-        "Check what the preset calls. PhotoCraft lists support for Photoshop .8BF filters and UXP panels as a gap. Try a typical job before moving a whole shoot.",
-        "If a recorded Action calls an installed filter, use Batch to run it across a folder. Check a single output before processing the rest.",
+        "**Photoshop plug-ins may be missing**. PhotoCraft lists .8BF filters and UXP panels as gaps. Check the filters your preset calls before moving a whole shoot.",
+        "**Run an Action across a folder** with Batch. If the Action uses a plug-in, check that it’s installed and inspect a single output first.",
       ],
       [
         "Cost for one person",
-        "The open-source editor is free. If you keep Adobe’s Photography plan for Lightroom, switching editors alone won’t lower your bill.",
-        "Adobe US lists Photoshop at $22.99 a month. Photography includes desktop Photoshop and Lightroom for $19.99. Both are annual plans billed monthly, checked December 19, 2026.",
+        "**The open-source editor is free**. If you keep Adobe’s Photography plan for Lightroom, switching editors alone won’t lower your bill.",
+        "Adobe’s Photography plan includes **Photoshop and Lightroom for $19.99** a month. Photoshop alone costs $22.99. Both US plans are annual, billed monthly, checked December 19, 2026.",
       ],
     ],
     voices: [
@@ -87,23 +87,23 @@ const choices: Partial<Record<string, EditorChoice>> = {
     rows: [
       [
         "Organizing a workshop",
-        "Lay out the whole process on one canvas. Put a frame around each stage so people can see how the stages connect.",
-        "Give each group a page in the same document. Switch pages for the recap without panning past everyone else’s notes.",
+        "Lay out **the whole process on one canvas**. Put a frame around each stage so people can see how the stages connect.",
+        "**Give each group a page** in the same document. Switch pages for the recap without panning past everyone else’s notes.",
       ],
       [
         "Sharing the result",
-        "Start an end-to-end encrypted session on excalidraw.com. For a project README, export an SVG with the drawing embedded so you can edit it again.",
-        "Share a read-only link when you want people to explore a large board without moving objects. Keep a .tldr copy for a separate version.",
+        "Start an **end-to-end encrypted session** on excalidraw.com. For a project README, export an SVG with the drawing embedded so you can edit it again.",
+        "**Share a read-only link** when you want people to explore a large board without moving objects. Keep a .tldr copy for a separate version.",
       ],
       [
         "Moving an existing drawing",
-        "Keep the .excalidraw original. If colors mean pending, approved or rejected, add those words before copying the shapes.",
-        "Our pasted diagram kept its labels and connectors, but three different fills became the same gray. You can download both versions below.",
+        "**Keep the .excalidraw original**. If colors mean pending, approved or rejected, add those words before copying the shapes.",
+        "Our pasted diagram kept its labels and connectors, but **three fills became the same gray**. You can download both versions below.",
       ],
       [
         "Building a whiteboard into an app",
-        "The React component uses the MIT license. You supply the collaboration service if you want the live rooms people know from the website.",
-        "The SDK lets you define custom shapes and synchronize a shared document. Production use requires a license key. This applies to developers embedding the editor.",
+        "**The React component uses the MIT license**. You supply the collaboration service if you want the live rooms people know from the website.",
+        "The SDK lets you define custom shapes and synchronize a shared document. **Production use requires a license key**. This applies to developers embedding the editor.",
       ],
     ],
     voices: [
