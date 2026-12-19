@@ -67,7 +67,7 @@ It works for a new app or a feature, with no design or coding skills. The exampl
 
 - Your idea in one sentence
 - Five people who'd use it
-- Paper or a [whiteboard such as Excalidraw](https://www.agent-native.com/apps/store/excalidraw/)
+- Paper or a whiteboard
 - A prototyping tool
 
 ## How to create a software prototype
@@ -112,7 +112,7 @@ The yoga question is about usability, so plain styling would do. Booking means c
 
 The clickable version is the sketch turned into screens a person can tap through on a phone or laptop. Build only the screens on your list, and **link each tap to the screen it opens**. Three kinds of tool do this:
 
-- Design tools such as Figma and [its open-source alternatives](https://www.agent-native.com/apps/alternatives/figma/) let you draw each screen and link them by hand.
+- Design tools (such as Figma): you draw each screen and link them by hand.
 - No-code builders: you drag in parts and connect them.
 - AI tools (such as Agent-Native Design): you describe the screens and the agent builds them.
 
@@ -122,7 +122,7 @@ With an AI tool, paste your screen list from the sketch. A specific list gets yo
 
 ### 6. Fill the screens with real content
 
-Filler text and made-up labels make testers react to the layout instead of the product. Use **the content a real user would see**. For the yoga app, that means real class names, teachers, times, prices and spots left. If you’re using FigCraft, [try longer button labels](https://www.agent-native.com/apps/mods/figcraft-stress-test-text/) to see whether “Book your spot” still fits in translation.
+Filler text and made-up labels make testers react to the layout instead of the product. Use **the content a real user would see**. For the yoga app, that means real class names, teachers, times, prices and spots left.
 
 Add the awkward cases too:
 
