@@ -47,3 +47,5 @@ The instructions below describe how to repeat our checks. They are not transcrip
 ## Application timings
 
 [Microsoft VS Code large files](vscode/README.md) · [FigCraft open and PDF export](figcraft/README.md)
+
+[PhotoCraft layered PSD](photocraft/README.md)
