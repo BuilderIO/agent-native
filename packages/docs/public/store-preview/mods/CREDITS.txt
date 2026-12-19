@@ -98,3 +98,18 @@ demo footage with custom markers and clicks. SoundCraft uses Midnight Groove.
 SolidCraft and TextureCraft use the sample part and Material Ball projects.
 JS Paint shows original butterfly and seamless tile art. Plannotator uses
 a synthetic Markdown document. DBeaver uses a sample SQLite database.
+
+CodeEdit · Review changes
+https://github.com/CodeEditApp/CodeEdit
+
+Compositor · Compare edits
+https://github.com/robbietilton/Compositor
+
+Helio · Arpeggio patterns
+https://github.com/helio-fm/helio-sequencer
+
+Lapce · Review changes
+https://github.com/lapce/lapce
+
+RustyFiles · Compare folders
+https://github.com/gelenmedya/rustyfiles

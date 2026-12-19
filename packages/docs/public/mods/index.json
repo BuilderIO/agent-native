@@ -916,30 +916,6 @@
       "status": "desktop"
     },
     {
-      "id": "brave-clean-toolbar",
-      "app": "brave",
-      "title": "Quiet toolbar and new tab",
-      "summary": "Hide promotional cards and the Rewards, Wallet, VPN and Leo shortcuts. Keep Shields visible.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=brave-clean-toolbar",
-      "status": "desktop"
-    },
-    {
-      "id": "brave-compact-chrome",
-      "app": "brave",
-      "title": "Compact tabs and bookmarks",
-      "summary": "Use smaller horizontal tabs and keep bookmarks in view.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=brave-compact-chrome",
-      "status": "desktop"
-    },
-    {
-      "id": "brave-vertical-tabs",
-      "app": "brave",
-      "title": "Vertical tabs",
-      "summary": "Move tabs to the left and show a button to switch layouts.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=brave-vertical-tabs",
-      "status": "desktop"
-    },
-    {
       "id": "chrome-devtools-quick-ports",
       "app": "chrome-devtools",
       "title": "Quick Dev Server Presets",
@@ -951,48 +927,24 @@
       "id": "chrome-devtools-responsive-bar",
       "app": "chrome-devtools",
       "title": "Responsive Viewport Bar",
-      "summary": "Switch the inspected page between 390px mobile, 768px tablet and full width in one click.",
+      "summary": "Find elements that push a local page past the edge of the viewport.",
       "url": "https://www.agent-native.com/apps/?tab=mods&mod=chrome-devtools-responsive-bar",
       "status": "desktop"
     },
     {
-      "id": "codeedit-focused-defaults",
-      "app": "codeedit",
-      "title": "Focused editor defaults",
-      "summary": "Hide the minimap, dim inactive splits and show an 80-column guide.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=codeedit-focused-defaults",
-      "status": "desktop"
-    },
-    {
-      "id": "codeedit-minimal-chrome",
-      "app": "codeedit",
-      "title": "Quiet workspace",
-      "summary": "Hide the jump bar and use compact navigation with monochrome icons.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=codeedit-minimal-chrome",
-      "status": "desktop"
-    },
-    {
-      "id": "codeedit-terminal-comfort",
-      "app": "codeedit",
-      "title": "Option as Meta",
-      "summary": "Use Option as Meta in the terminal and keep autosave on.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=codeedit-terminal-comfort",
-      "status": "desktop"
-    },
-    {
-      "id": "compositor-follow-system",
+      "id": "compositor-compare-edits",
       "app": "compositor",
-      "title": "Match Mac appearance",
-      "summary": "Switch the editor between light and dark with macOS.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=compositor-follow-system",
+      "title": "Compare edits",
+      "summary": "Drag a divider across two saved projects or images from the menu bar.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=compositor-compare-edits",
       "status": "desktop"
     },
     {
-      "id": "compositor-navigator",
-      "app": "compositor",
-      "title": "Show Navigator",
-      "summary": "Show a map of the whole canvas when you zoom in past 300%.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=compositor-navigator",
+      "id": "codeedit-review-changes",
+      "app": "codeedit",
+      "title": "Review changes",
+      "summary": "Step through code changes from the menu bar and mark what you’ve checked.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=codeedit-review-changes",
       "status": "desktop"
     },
     {
@@ -1201,14 +1153,6 @@
       "status": "desktop"
     },
     {
-      "id": "ghostty-macos-comfort",
-      "app": "ghostty",
-      "title": "macOS comfort & quick terminal",
-      "summary": "Use Option as Alt, copy-on-select, balanced padding and the Ctrl+` quick terminal.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=ghostty-macos-comfort",
-      "status": "desktop"
-    },
-    {
       "id": "ghostty-natural-language-terminal",
       "app": "ghostty",
       "title": "Suggest commands",
@@ -1225,6 +1169,14 @@
       "status": "desktop"
     },
     {
+      "id": "helio-arpeggio-patterns",
+      "app": "helio",
+      "title": "Arpeggio patterns",
+      "summary": "Try five arpeggio patterns on selected chords.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=helio-arpeggio-patterns",
+      "status": "desktop"
+    },
+    {
       "id": "helio-custom-scale",
       "app": "helio",
       "title": "Custom scale",
@@ -1233,27 +1185,11 @@
       "status": "desktop"
     },
     {
-      "id": "lapce-focused-defaults",
+      "id": "lapce-review-changes",
       "app": "lapce",
-      "title": "Focused editor defaults",
-      "summary": "Enable autosave, format on save, colored bracket pairs and whitespace guides.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=lapce-focused-defaults",
-      "status": "desktop"
-    },
-    {
-      "id": "lapce-minimal-chrome",
-      "app": "lapce",
-      "title": "Quiet workspace",
-      "summary": "Hide breadcrumbs, sticky headers and the open editors list.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=lapce-minimal-chrome",
-      "status": "desktop"
-    },
-    {
-      "id": "lapce-modal-editing",
-      "app": "lapce",
-      "title": "Vim controls",
-      "summary": "Edit with Vim keybindings and a visible mode indicator.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=lapce-modal-editing",
+      "title": "Review changes",
+      "summary": "Step through code changes from the menu bar and mark what you’ve checked.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=lapce-review-changes",
       "status": "desktop"
     },
     {
@@ -1569,22 +1505,6 @@
       }
     },
     {
-      "id": "rustyfiles-adaptive-layout",
-      "app": "rustyfiles",
-      "title": "Media folders as tiles",
-      "summary": "Open photo and video folders as tiles and keep lists elsewhere.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=rustyfiles-adaptive-layout",
-      "status": "desktop"
-    },
-    {
-      "id": "rustyfiles-solid-surface",
-      "app": "rustyfiles",
-      "title": "Solid windows",
-      "summary": "Use an opaque window background for better contrast.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=rustyfiles-solid-surface",
-      "status": "desktop"
-    },
-    {
       "id": "squoosh-choose-background",
       "app": "squoosh",
       "title": "Choose background",
@@ -1657,10 +1577,18 @@
       "status": "desktop"
     },
     {
+      "id": "rustyfiles-compare-folders",
+      "app": "rustyfiles",
+      "title": "Compare folders",
+      "summary": "Find missing and changed files in two folders from the menu bar.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=rustyfiles-compare-folders",
+      "status": "desktop"
+    },
+    {
       "id": "storybook-viewport-bar",
       "app": "storybook",
       "title": "Responsive Viewport Bar",
-      "summary": "Preview stories at 390px mobile, 768px tablet or full width right from the Storybook toolbar.",
+      "summary": "Check whether a story spills past the selected width.",
       "url": "https://www.agent-native.com/apps/?tab=mods&mod=storybook-viewport-bar",
       "status": "desktop"
     },
@@ -1777,27 +1705,11 @@
       "status": "desktop"
     },
     {
-      "id": "zed-minimal-focus",
-      "app": "zed",
-      "title": "Minimal focus workspace",
-      "summary": "Hide tabs, breadcrumbs, scrollbars and gutter icons.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=zed-minimal-focus",
-      "status": "desktop"
-    },
-    {
       "id": "zed-open-workspace",
       "app": "zed",
       "title": "Open workspace",
       "summary": "Open a VS Code workspace file and watch every local project folder appear together in Zed.",
       "url": "https://www.agent-native.com/apps/mods/zed-open-workspace/",
-      "status": "desktop"
-    },
-    {
-      "id": "zed-quiet-defaults",
-      "app": "zed",
-      "title": "Focused editor defaults",
-      "summary": "Hide the minimap, disable telemetry and enable autosave, format on save and Git tabs.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=zed-quiet-defaults",
       "status": "desktop"
     },
     {
@@ -1809,14 +1721,6 @@
       "status": "desktop"
     },
     {
-      "id": "zen-arc-command-chrome",
-      "app": "zen",
-      "title": "Arc-style command bar",
-      "summary": "Float the address bar over a full-bleed page, Arc style.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=zen-arc-command-chrome",
-      "status": "desktop"
-    },
-    {
       "id": "zen-ask-my-tabs",
       "app": "zen",
       "title": "Ask across tabs",
@@ -1825,35 +1729,11 @@
       "status": "desktop"
     },
     {
-      "id": "zen-compact-sidebar",
-      "app": "zen",
-      "title": "Compact sidebar",
-      "summary": "Hide the sidebar until you hover over it. Keep the address bar visible.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=zen-compact-sidebar",
-      "status": "desktop"
-    },
-    {
-      "id": "zen-dual-toolbar",
-      "app": "zen",
-      "title": "Separate address bar",
-      "summary": "Give the full address its own toolbar above the page.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=zen-dual-toolbar",
-      "status": "desktop"
-    },
-    {
       "id": "zen-link-scrolling",
       "app": "zen",
       "title": "Link scrolling",
       "summary": "Scroll two versions of a document together in split view.",
       "url": "https://www.agent-native.com/apps/?tab=mods&mod=zen-link-scrolling",
-      "status": "desktop"
-    },
-    {
-      "id": "zen-right-sidebar",
-      "app": "zen",
-      "title": "Right-hand tabs",
-      "summary": "Move the tab sidebar to the right edge of the window.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=zen-right-sidebar",
       "status": "desktop"
     },
     {
@@ -2060,7 +1940,7 @@
       "id": "mailspring-split-inbox",
       "app": "mailspring",
       "title": "Split inbox",
-      "summary": "Switch from a crowded inbox to conversations with people while newsletters wait in their own view.",
+      "summary": "For existing Mailspring installs. Switch from a crowded inbox to conversations with people while newsletters wait in their own view.",
       "url": "https://www.agent-native.com/apps/?tab=mods&mod=mailspring-split-inbox",
       "status": "desktop"
     },
