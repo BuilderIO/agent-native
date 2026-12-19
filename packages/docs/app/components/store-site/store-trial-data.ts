@@ -72,17 +72,20 @@ const trials = [
   {
     slug: "lightroom",
     heading: "Which shot would you keep?", // i18n-ignore: English editorial exercise
-    image: "/store-preview/mods/lightcraft-blink-compare.webp",
-    width: 1280,
-    height: 800,
-    alt: "LightCraft comparing two versions of a purple flower at the same zoom",
+    image: "/store-preview/samples/lightcraft-compare.png",
+    width: 1440,
+    height: 960,
+    alt: "LightCraft shows the upright bootprint on the left and the angled shot on the right. The angled shot has five stars and a pick flag.",
     instructions:
-      "Pick two frames from one burst in LightCraft. In Compare, zoom to 100% on a detail that should be sharp, like the edge of a petal. With the Blink compare mod installed, choose View → Before/After → Blink Compare.",
+      "Download both JPEGs and import them into LightCraft. Select the pair, open Compare and zoom in on the tread. Both views move together. Which angle makes the ridges easier to see?",
     check:
-      "The two shots alternate in place. Watch the detail and read the Select or Candidate label when it looks sharpest. Press Esc to return to the pair and check the full composition before choosing.",
+      "Flagging your favorite leaves both photos selected. To export just your pick, click its thumbnail first.",
     caption: // i18n-ignore: English editorial exercise
-      "The example uses a simulated flower. Try your own burst to judge focus.",
-    samples: [],
+      "Buzz Aldrin photographed the same bootprint from two angles during Apollo 11. Photos courtesy of NASA.",
+    samples: [
+      ["Upright shot (JPEG)", "AS11-40-5877.jpg"],
+      ["Angled shot (JPEG)", "AS11-40-5878.jpg"],
+    ] as const,
   },
   {
     slug: "word",

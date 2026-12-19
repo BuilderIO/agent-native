@@ -128,19 +128,24 @@ export const creativeChoices = {
   },
   lightroom: {
     title: "LightCraft vs. Lightroom", // i18n-ignore: English editorial comparison.
-    lead: "For photographers who sort and edit an entire shoot on one computer, LightCraft is closest to Lightroom Classic. Choose Lightroom if you want to start an edit on your phone and finish it on a laptop. Classic still has an edge for portrait retouching and printing directly from a catalog.",
+    lead: "LightCraft is a free, open-source photo editor for sorting shoots and editing RAW files on your computer. Choose Lightroom if you want to start an edit on your phone and finish it on a laptop. If clients expect the look of your Lightroom Classic presets, compare a few finished photos before switching.",
     prompt:
       "Add the star rating and filename below each photo on my contact sheet.",
     columns: ["LightCraft", "Lightroom and Lightroom Classic"],
     rows: [
       [
         "Moving a Classic catalog",
-        "The desktop editor **reads .lrcat without changing it**. Originals stay in place. Ratings and regular collections transfer, but check a familiar edit before moving a whole library.",
-        "**Keep Classic for exact edit matching** when a job depends on Adobe profiles or AI masks. Export a reference image so you can compare skin tones and edges.",
+        "In LightCraft, choose **File → Import Lightroom Catalog** and open your .lrcat file. Choose “Create a new library” to keep the import separate. Ratings, flags and collections come over. Originals stay in place.",
+        "**Keep your Classic catalog** if you rely on Smart Collections. They become regular albums in LightCraft and stop updating automatically. LightCraft also can’t reproduce Adobe’s camera profiles or all of its mask settings.",
+      ],
+      [
+        "Comparing two photos",
+        "Zoom in on a detail and **both photos move together**. The optional Blink Compare mod flips between the shots in the same spot, so small changes stand out.",
+        "Lightroom and Classic both let you **compare shots side by side**. Classic also lets you zoom in on one photo while keeping the other in full view.",
       ],
       [
         "Sorting a shoot",
-        "**Flag keepers and rejects** with P and X. Search for rating:>3 flag:pick to narrow hundreds of shots to four- and five-star picks.",
+        "**Filter by flag and star rating** to see just the favorites you’ve marked for a client.",
         "Classic keeps a desktop catalog. Sync a collection to **review picks on your phone** or on the web.",
       ],
       [
@@ -161,17 +166,25 @@ export const creativeChoices = {
     ],
     voices: [
       {
-        label: "Why an import can show zero new photos", // i18n-ignore: English editorial edition only.
-        body: "An ArtCraft Discord user tried a catalog with 28,000 items and couldn’t tell what happened. A maintainer explained that importing the same catalog twice can add zero photos. Check the import report for skipped files and warnings before trying again. The original case wasn’t confirmed.",
-        url: "https://github.com/storytold/lightcraft/issues/1584#issuecomment-6432549266",
+        label: "A sunset portrait in both editors", // i18n-ignore: English editorial edition only.
+        body: "PHLEARN’s Aaron Nace opened the same RAW portrait in both apps. Even after he copied Lightroom’s slider settings, the LightCraft version looked cooler and flatter. Try a backlit portrait of your own and compare the warmth of the skin and the detail in the sky.",
+        url: "https://phlearn.com/magazine/lightcraft-vs-lightroom/",
       },
       {
-        label: "One Norwegian landscape, two edits", // i18n-ignore: English editorial edition only.
-        body: "A photographer tried to match a Lightroom edit in LightCraft and shared both images and slider settings. The images looked similar overall, but the foreground had more contrast and a distant mountain had less. Compare the shadows and the horizon separately when rebuilding a favorite preset.",
-        url: "https://www.reddit.com/r/ArtCraftAI/comments/1xb17gt/lightroom_classic_vs_lightcraft_showdown/",
+        label: "What changed in the export", // i18n-ignore: English editorial edition only.
+        body: "Wedding photographer Manuel Rossi thought his Barcelona photos looked softer in LightCraft. The sharpness difference disappeared in the exports, but the brightest parts of the sky still lost detail. Before you sharpen the photo, export the same shot from both apps and compare the files at full size.",
+        url: "https://www.manuelrossi.com/en/blog/lightcraft-free-lightroom-clone/",
       },
     ],
     sources: [
+      {
+        label: "Compare photos in Lightroom desktop", // i18n-ignore: English editorial edition only.
+        url: "https://helpx.adobe.com/lightroom/desktop/organize-photos/compare-photos.html",
+      },
+      {
+        label: "Compare photos in Lightroom Classic", // i18n-ignore: English editorial edition only.
+        url: "https://helpx.adobe.com/lightroom-classic/desktop/viewing-photos/browse-compare-photos.html",
+      },
       {
         label: "What LightCraft imports from Lightroom Classic", // i18n-ignore: English editorial edition only.
         url: "https://github.com/storytold/lightcraft/blob/84fad67b66816941bd8b35adf86f60ec5155413c/docs/lightroom-catalog-import.md",

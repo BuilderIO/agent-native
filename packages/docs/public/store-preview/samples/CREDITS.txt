@@ -7,3 +7,9 @@ fieldwork.figcraft, fieldwork-original.pdf, fieldwork-ordered.pdf and fieldwork.
 bug-triage and bug-triage-palette — Original flowcharts saved in Excalidraw and tldraw. The three PNGs show the local editors after reopening and moving Triage.
 review.docx — Original fictional print order with an editable table. The WebP shows a detail of the document in macOS Quick Look.
 return-trip.webp — Excalidraw 0.18.1 editing the single text object received from the same tldraw drawing.
+
+AS11-40-5877.jpg and AS11-40-5878.jpg — NASA / Edwin “Buzz” Aldrin, Apollo 11. Original scans via the Lunar and Planetary Institute, Apollo Image Atlas.
+https://www.lpi.usra.edu/resources/apollo/images/print/AS11/40/5877.jpg
+https://www.lpi.usra.edu/resources/apollo/images/print/AS11/40/5878.jpg
+https://science.nasa.gov/resource/apollo-11-bootprint/
+lightcraft-compare.png — LightCraft 0.22.0 showing those two frames in Compare, with 5878 rated and picked.
