@@ -4,8 +4,6 @@ Find source mods, inspect their patches and apply them on a review branch. Requi
 
 ## Try it
 
-From this workspace run `pnpm --filter @agent-native/mods build`. Use `node packages/mods/dist/cli.js` in place of `npx @agent-native/mods` The short command `npx an-mod` runs the same CLI.
-
 ```sh
 npx an-mod install excalidraw
 npx an-mod search "paste table"
@@ -119,3 +117,7 @@ Run `update --check` to check all registered CLI apps in scope, including idle o
 The job checks CLI apps opened in the last 30 days. If none qualify, it skips the catalog request. The CLI and macOS shortcut record `lastOpenedAt` when the command exits successfully or stays running for two seconds. An immediate launch error leaves the previous timestamp unchanged. Recreate older shortcuts with `shortcut remove` and `shortcut add` to refresh the bundled CLI. Desktop records its own opens in `usage/<id>.json` under its launcher directory and manages those updates separately.
 
 Checks skip dirty, busy or offline targets. A changed catalog pin or Store patch prompts a review in `updates status`, `status` and `open`. The job never invokes AI, applies patches, rebases, builds or publishes. Use `updates disable` to remove it.
+
+## Local development
+
+From the repository root, run `pnpm --dir packages/mods build`. To test your build, replace `npx an-mod` in the examples with `node packages/mods/dist/cli.js`.
