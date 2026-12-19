@@ -310,10 +310,14 @@ describe("/api/public-recording route", () => {
       mockGetDb.mockReturnValue(
         createDbWithSelectResults([[recording], [], [], []]),
       );
+      const attachments = [
+        { url: "https://cdn.builder.io/api/v1/image/clip", name: "Frame" },
+      ];
       mockListComments.mockResolvedValueOnce([
         {
           id: "comment-test",
           content: "Fake saved comment",
+          attachments,
           authorEmail: "author@example.com",
           authorName: "Fake author",
           mentions: [],
@@ -323,7 +327,10 @@ describe("/api/public-recording route", () => {
         typeof handler
       >[0]);
       expect(result).toMatchObject({
-        comments: role === "owner" ? [{ content: "Fake saved comment" }] : [],
+        comments:
+          role === "owner"
+            ? [{ content: "Fake saved comment", attachments }]
+            : [],
       });
       expect(mockListComments).toHaveBeenCalledTimes(role === "owner" ? 1 : 0);
     },
