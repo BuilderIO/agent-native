@@ -1290,6 +1290,7 @@ export default {
     outsideSelection_other: "代理變更了所選範圍之外的 {{count}} 個檔案",
   },
   designEditor: {
+    outOfDate: "已過時",
     standaloneHtmlDescription: "一個 HTML 檔案；外部資源可能需要網路連線。",
     livePreview: {
       share: "分享即時預覽",

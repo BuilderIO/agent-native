@@ -178,6 +178,7 @@ export function useEditorLiveEditsAndPresence({
   } = editorCanvasAndScreens;
 
   const [contentRenderRevision, setContentRenderRevision] = useState(0);
+  const [outOfDateFileId, setOutOfDateFileId] = useState<string | null>(null);
   const [selectedStateId, setSelectedStateId] = useState<string | null>(null);
   const [saveTemplateOpen, setSaveTemplateOpen] = useState(false);
   const activePendingSource = activeFile
@@ -300,6 +301,7 @@ export function useEditorLiveEditsAndPresence({
         replacePreviewContent,
         setCollabContent,
         setCollabContentFileId,
+        setOutOfDateFileId,
         setContentRenderRevision,
         setHoveredElement,
         setSelectedElement,
@@ -1162,6 +1164,7 @@ export function useEditorLiveEditsAndPresence({
   return {
     contentRenderRevision,
     setContentRenderRevision,
+    outOfDateFileId,
     selectedStateId,
     saveTemplateOpen,
     setSaveTemplateOpen,

@@ -1111,6 +1111,7 @@ export default {
     outsideSelection_other: "智能体更改了所选范围之外的 {{count}} 个文件",
   },
   designEditor: {
+    outOfDate: "已过时",
     standaloneHtmlDescription: "一个 HTML 文件；外部资源可能需要网络连接。",
     livePreview: {
       share: "分享实时预览",

@@ -1143,6 +1143,7 @@ export default {
       "Der Agent hat {{count}} Dateien außerhalb deiner Auswahl geändert",
   },
   designEditor: {
+    outOfDate: "Veraltet",
     standaloneHtmlDescription:
       "Eine HTML-Datei; externe Ressourcen benötigen möglicherweise eine Verbindung.",
     livePreview: {

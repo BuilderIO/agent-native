@@ -1132,6 +1132,7 @@ export default {
       "エージェントが選択範囲外の {{count}} 個のファイルを変更しました",
   },
   designEditor: {
+    outOfDate: "古い版",
     standaloneHtmlDescription:
       "HTML ファイル1つ。外部リソースには接続が必要な場合があります。",
     livePreview: {

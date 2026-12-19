@@ -1123,6 +1123,7 @@ export default {
       "에이전트가 선택 영역 밖의 파일 {{count}}개를 변경했습니다",
   },
   designEditor: {
+    outOfDate: "오래됨",
     standaloneHtmlDescription:
       "HTML 파일 하나입니다. 외부 리소스에는 연결이 필요할 수 있습니다.",
     livePreview: {

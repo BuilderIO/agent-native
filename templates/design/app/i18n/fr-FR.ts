@@ -1143,6 +1143,7 @@ export default {
       "L'agent a modifié {{count}} fichiers en dehors de votre sélection",
   },
   designEditor: {
+    outOfDate: "Périmé",
     standaloneHtmlDescription:
       "Un fichier HTML ; les ressources externes peuvent nécessiter une connexion.",
     livePreview: {

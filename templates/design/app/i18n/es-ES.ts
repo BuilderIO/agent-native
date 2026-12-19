@@ -1140,6 +1140,7 @@ export default {
       "El agente cambió {{count}} archivos fuera de tu selección",
   },
   designEditor: {
+    outOfDate: "Desactualizado",
     standaloneHtmlDescription:
       "Un archivo HTML; los recursos externos pueden requerir conexión.",
     livePreview: {
