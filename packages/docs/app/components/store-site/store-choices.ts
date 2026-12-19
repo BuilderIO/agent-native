@@ -17,19 +17,19 @@ const choices: Partial<Record<string, EditorChoice>> = {
   ...documentChoices,
   photoshop: {
     artwork: {
-      src: "/store-preview/samples/riviera-editor.webp",
-      width: 2000,
-      height: 1660,
+      src: "/store-preview/samples/lake-photocraft.webp",
+      width: 1560,
+      height: 1020,
     },
     title: "PhotoCraft vs. Photoshop", // i18n-ignore: English editorial edition only.
-    lead: "Photoshop has been a staple of photo editing for decades. PhotoCraft is a newer, free, open-source editor with familiar tools for working with layers, masks and curves. How far can you take a project before you need Photoshop?",
+    lead: "Photoshop has been a staple of photo editing for decades. PhotoCraft is a newer, **free, open-source editor** with familiar tools for working with layers, masks and curves. How far can you take a project before you need Photoshop?",
     prompt:
       "When I export a JPEG, warn me if I’ve left a layer named Proof visible.",
     columns: ["PhotoCraft", "Photoshop"],
     rows: [
       [
         "PSD compatibility",
-        "We saved four versions of a poster in PhotoCraft. **Photoshop opened all four**, but some exports can still fail.",
+        "**All 26 PSDs reopened in Photoshop** after we added a blank layer in PhotoCraft. Some patterns looked different while we worked in PhotoCraft.",
         "We could **edit the headline** after replacing a missing font. If a client needs to adjust layer effects, keep the master in Photoshop.",
       ],
       [

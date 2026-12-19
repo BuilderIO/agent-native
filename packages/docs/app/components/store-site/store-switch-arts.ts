@@ -210,7 +210,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "vs-code": {
-    lead: "Switching editors is easy until you need your usual debugger, keyboard shortcuts or a teammate’s help. How much of your VS Code setup can you keep in each of these four editors?",
+    lead: "Switching editors is easy until you need your usual **debugger, keyboard shortcuts** or a teammate’s help. How much of your VS Code setup can you keep in each of these four editors?",
     takeaway:
       "**VS Code (OSS)** feels most familiar. Choose **Zed** for pair programming, **Lapce** for Vim-style editing or **CodeEdit** for a native Mac experience.",
     options: {

@@ -140,7 +140,7 @@ const guides: Partial<Record<string, Reading>> = {
     ],
   },
   miro: {
-    lead: "Miro combines a shared whiteboard with tools for running workshops. Excalidraw gives you a canvas to sketch on together. Mermaid Live Editor turns text into diagrams you can keep alongside your code.",
+    lead: "Miro combines a shared whiteboard with tools for running workshops. Excalidraw gives you a canvas to **sketch on together**. Mermaid Live Editor turns **text into diagrams** you can keep alongside your code.",
     takeaway:
       "Choose **Excalidraw for live sketching** or **Mermaid for diagrams in docs**. Keep **Miro for facilitated workshops**.",
     options: {

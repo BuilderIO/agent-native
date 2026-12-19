@@ -1,0 +1,428 @@
+import { IconChevronDown } from "@tabler/icons-react";
+import { useState } from "react";
+import psds from "../../../scripts/store-evidence/psd-import/metrics.json";
+import { evidenceUrl } from "./store-photo-report-data";
+import { Highlights } from "./store-highlights";
+import { DataDate } from "./store-data-date";
+
+export type FileView = {
+  name: string;
+  result: string;
+  source: string;
+  sourceLabel?: string;
+  images: { label: string; src: string }[];
+};
+export function FileGallery({ files }: { files: FileView[] }) {
+  const [selected, select] = useState(0);
+  const file = files[selected]!;
+  return (
+    <div className="min-w-0">
+      <div
+        className="my-5 flex flex-wrap gap-2"
+        role="group"
+        aria-label="Choose a sample file"
+      >
+        {files.map(({ name }, i) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={selected === i}
+            className="cursor-pointer rounded-full border border-[var(--b-border-default)] px-4 py-2 text-sm text-[var(--b-text-secondary)] aria-pressed:bg-[var(--b-text-primary)] aria-pressed:text-black"
+            onClick={() => select(i)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
+        {file.images.map(({ label, src }, i) => (
+          <figure
+            key={label}
+            className={i === 2 ? "m-0 col-span-2 md:col-span-1" : "m-0"}
+          >
+            <a href={src} className="block">
+              <img
+                loading="lazy"
+                src={src}
+                alt={file.name + " · " + label}
+                className="w-full rounded-xl bg-white/5 object-contain aspect-[4/3] max-h-72"
+              />
+            </a>
+            <figcaption className="mt-2 text-sm">{label}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="mt-4 flex flex-wrap justify-between gap-3 text-sm">
+        <span aria-live="polite">{file.result}</span>
+        <a className="underline underline-offset-4" href={file.source}>
+          {file.sourceLabel ?? "View source file"}
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function MatchBar({
+  name,
+  labels,
+  counts,
+}: {
+  name: string;
+  labels: string[];
+  counts: number[];
+}) {
+  const total = counts.reduce((sum, count) => sum + count, 0);
+  const colors = ["bg-emerald-400", "bg-amber-300", "bg-rose-400"];
+  return (
+    <figure className="m-0 min-w-0">
+      <figcaption className="mb-2 text-sm">{name}</figcaption>
+      <div
+        aria-hidden
+        className="flex h-2.5 gap-0.5 overflow-hidden rounded-sm"
+      >
+        {counts.map((count, i) => (
+          <span
+            key={labels[i]}
+            className={colors[i]}
+            style={{ width: (100 * count) / total + "%" }}
+          />
+        ))}
+      </div>
+      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[var(--b-text-secondary)]">
+        {labels.map((label, i) => (
+          <span key={label} className="inline-flex items-center gap-1.5">
+            <span aria-hidden className={"size-2 rounded-sm " + colors[i]} />
+            <span className="text-[var(--b-text-primary)]">{counts[i]}</span>
+            {label}
+          </span>
+        ))}
+      </div>
+    </figure>
+  );
+}
+function FileDetails({
+  count,
+  children,
+}: {
+  count: number;
+  children: React.ReactNode;
+}) {
+  return (
+    <details className="group mt-6 border-y border-[var(--b-border-subtle)] text-sm leading-relaxed text-[var(--b-text-secondary)]">
+      <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 py-4 [&::-webkit-details-marker]:hidden">
+        <span className="inline-flex items-center gap-2 text-[var(--b-text-primary)]">
+          See all {count} files and results
+          <IconChevronDown
+            size={17}
+            aria-hidden
+            className="group-open:rotate-180"
+          />
+        </span>
+        <DataDate section="features" />
+      </summary>
+      <div className="pb-5">{children}</div>
+    </details>
+  );
+}
+const summit: FileView = {
+  name: "Mountain landscape",
+  source: evidenceUrl.replace(
+    "/README.md",
+    "/psd-import/README.md#a-larger-file",
+  ),
+  sourceLabel: "Recreate this PSD",
+  result:
+    "On this 11-layer photo, no color channel shifted by more than 2 levels out of 255.",
+  images: [
+    {
+      label: "Photoshop",
+      src: "/store-preview/samples/psd/summit-photoshop.webp",
+    },
+    {
+      label: "PhotoCraft",
+      src: "/store-preview/samples/psd/summit-photocraft.webp",
+    },
+    {
+      label: "Differences amplified 100×",
+      src: "/store-preview/samples/psd/summit-diff.webp",
+    },
+  ],
+};
+const examples = [
+  ["huesaturation_rgb", "Hue and saturation"],
+  ["patterns", "Patterns"],
+  ["blend-and-clipping", "Blend modes"],
+  ["clipping-mask", "Clipping mask"],
+  ["2layers", "Two layers"],
+] as const;
+const files = examples.map(([id, name]) => {
+  const sample = psds.find((row) => row.id === id)!;
+  return {
+    name,
+    source: sample.source,
+    result:
+      sample.changedPixels === 0
+        ? "Every pixel matched."
+        : sample.over8Percent!.toLocaleString("en-US", {
+            maximumFractionDigits: 2,
+          }) + "% of pixels differed by more than 8 levels out of 255.",
+    images: ["Photoshop", "PhotoCraft", "Differences in coral"].map(
+      (label, i) => ({
+        label,
+        src:
+          "/store-preview/samples/psd/" +
+          id +
+          "-" +
+          ["adobe", "web", "diff"][i] +
+          ".png",
+      }),
+    ),
+  };
+});
+export function PsdFidelity() {
+  return (
+    <section
+      id="file-compatibility"
+      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+    >
+      <h2 className="m-0 text-2xl font-medium tracking-tight">
+        How closely did the PSDs match?
+      </h2>
+      <p className="mt-3 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
+        <Highlights text="**Both editors opened all 26 test files.** We could compare 22 pairs of PNGs. Patterns and color adjustments showed the biggest differences. We also tried a layered mountain photo to see how small color shifts look in a real image." />
+      </p>
+      <div className="mt-5 lg:max-w-[75%]">
+        <MatchBar
+          name="22 exports compared with Photoshop"
+          labels={["exact matches", "small shifts", "larger differences"]}
+          counts={[
+            psds.filter((row) => row.changedPixels === 0).length,
+            psds.filter((row) => row.changedPixels && row.over8 === 0).length,
+            psds.filter((row) => row.over8).length,
+          ]}
+        />
+      </div>
+      <FileGallery files={[summit, ...files]} />
+      <p className="mt-5 lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]">
+        <Highlights text="**Do those differences travel with the file?** We added a blank layer in PhotoCraft and reopened each PSD in Photoshop. All 23 eight-bit images looked identical in Photoshop before and after. This checks what happens when you leave the original layers untouched." />{" "}
+        <a
+          className="underline underline-offset-4"
+          href={evidenceUrl.replace(
+            "/README.md",
+            "/psd-import/handoff/README.md",
+          )}
+        >
+          Round-trip results
+        </a>
+      </p>
+      <p className="mt-4 lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]">
+        We also ran the files through{" "}
+        <a
+          href={evidenceUrl.replace(
+            "/README.md",
+            "/psd-import/compositor/README.md",
+          )}
+          className="underline underline-offset-4"
+        >
+          Compositor’s PSD reader
+        </a>
+        . It decoded 23 of 26 and rejected all three 32-bit files. This checks
+        file decoding only.
+      </p>
+      <FileDetails count={26}>
+        <p className="my-4 lg:max-w-[75%]">
+          These small files isolate individual features. We compared PNGs over
+          white and black backgrounds. In the sample comparisons, coral marks
+          pixels where any red, green or blue value differed by more than 8 on
+          either background. Five pairs had smaller differences only. We
+          excluded three higher-depth files and one artboard that exported at
+          different sizes. A match says nothing about whether layers stay
+          editable.
+        </p>
+        <table className="w-full table-fixed text-left text-sm">
+          <thead>
+            <tr>
+              <th className="w-[45%] font-medium">Source PSD</th>
+              <th className="font-medium">Pixels</th>
+              <th className="text-right font-medium">Above threshold</th>
+            </tr>
+          </thead>
+          <tbody>
+            {psds.map((row) => (
+              <tr
+                key={row.id}
+                className="border-t border-[var(--b-border-subtle)]"
+              >
+                <td className="py-2 break-words">
+                  <a href={row.source} className="underline underline-offset-4">
+                    {row.id}
+                  </a>
+                </td>
+                <td>
+                  {row.width} × {row.height}
+                </td>
+                <td className="text-right tabular-nums">
+                  {row.changedPixels === 0
+                    ? "Exact"
+                    : row.over8Percent === undefined
+                      ? row.depth === 8
+                        ? "Size differs"
+                        : row.depth + "-bit"
+                      : row.over8Percent.toFixed(2) + "%"}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <a
+          className="mt-4 inline-block underline underline-offset-4"
+          href={evidenceUrl.replace("/README.md", "/psd-import/README.md")}
+        >
+          Test files, code and results
+        </a>
+      </FileDetails>
+    </section>
+  );
+}
+
+import designs from "../../../scripts/store-evidence/fig-files/summary.json";
+const designExamples = [
+  ["open-pencil-circle-text", "Curved logo"],
+  ["openfig-cli-medium-complex", "Shield"],
+  ["open-pencil-checkout", "Checkout"],
+  ["open-pencil-slots", "Components"],
+  ["open-pencil-demo", "Product tour"],
+  ["open-pencil-gold-preview", "Gold preview"],
+] as const;
+export function DesignFidelity() {
+  const [editor, setEditor] = useState("FigCraft");
+  const files = designExamples.map(([id, name]) => {
+    const sample = designs.find((x) => x.id === id)!;
+    const prefix = "/store-preview/samples/fig-files/" + id;
+    const delta = editor === "FigCraft" ? sample.figcraft : sample.pencil;
+    return {
+      name,
+      source: sample.url,
+      result:
+        delta == null
+          ? "No comparable preview"
+          : delta.toFixed(2) +
+            "% of pixels differed by more than 16 levels out of 255.",
+      images: [
+        { label: "Preview inside the .fig file", src: prefix + ".png" },
+        { label: editor, src: prefix + "-" + editor + "-matched.png" },
+        {
+          label: "Differences amplified 4×",
+          src: prefix + "-" + editor + "-diffs.png",
+        },
+      ],
+    };
+  });
+  return (
+    <section
+      id="file-compatibility"
+      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+    >
+      <h2 className="m-0 text-2xl font-medium tracking-tight">
+        How closely did the Figma files match?
+      </h2>
+      <p className="my-4 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
+        <Highlights text="**Both importers opened all 25 files** in our command-line test. We compared 21 designs with their saved previews. Even a close match can hide a problem. Look at the lettering on the logo in FigCraft or the shield in OpenPencil." />
+      </p>
+      <div className="my-6 grid gap-5 lg:grid-cols-2 lg:gap-10">
+        {(["figcraft", "pencil"] as const).map((key, i) => {
+          const values = designs
+            .map((row) => row[key])
+            .filter((v) => v !== null)
+            .sort((a, b) => a - b);
+          const median = values[Math.floor(values.length / 2)]!;
+          return (
+            <MatchBar
+              key={key}
+              name={
+                (i === 0 ? "FigCraft" : "OpenPencil") +
+                " · " +
+                median.toFixed(2) +
+                "% median pixel difference"
+              }
+              labels={["files under 1%", "files at 1–5%", "files over 5%"]}
+              counts={[
+                values.filter((x) => x < 1).length,
+                values.filter((x) => x >= 1 && x <= 5).length,
+                values.filter((x) => x > 5).length,
+              ]}
+            />
+          );
+        })}
+      </div>
+      <div role="group" aria-label="Compare import in" className="flex gap-5">
+        {["FigCraft", "OpenPencil"].map((app) => (
+          <button
+            key={app}
+            type="button"
+            className="cursor-pointer border-b-2 border-transparent py-1 text-[var(--b-text-secondary)] aria-pressed:border-white aria-pressed:text-white"
+            aria-pressed={app === editor}
+            onClick={() => setEditor(app)}
+          >
+            {app}
+          </button>
+        ))}
+      </div>
+      <FileGallery files={files} />
+      <p className="mt-5 lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]">
+        Each bar groups designs by the share of pixels that changed. Embedded
+        previews can be out of date, and fonts and smoothing affect the result.
+        In a separate browser test, the{" "}
+        <a
+          className="underline underline-offset-4"
+          href={evidenceUrl.replace("/README.md", "/fig-import/README.md")}
+        >
+          Nuxt UI design kit
+        </a>{" "}
+        failed in FigCraft and timed out in OpenPencil.
+      </p>
+      <FileDetails count={25}>
+        <p className="my-4 lg:max-w-[75%]">
+          We counted pixels where any RGB channel differed by more than 16 out
+          of 255. Smaller percentages mean a closer match to the saved preview.
+          Three files lacked previews and one was blank. Both tools also opened
+          a second empty file.
+        </p>
+        <table className="w-full table-fixed text-left text-sm">
+          <thead>
+            <tr>
+              <th className="w-[48%] font-medium">Source .fig</th>
+              <th className="text-right font-medium">FigCraft</th>
+              <th className="text-right font-medium">OpenPencil</th>
+            </tr>
+          </thead>
+          <tbody>
+            {designs.map((row) => (
+              <tr
+                key={row.id}
+                className="border-t border-[var(--b-border-subtle)]"
+              >
+                <td className="py-2 break-words">
+                  <a className="underline underline-offset-4" href={row.url}>
+                    {row.id}
+                  </a>
+                </td>
+                {[row.figcraft, row.pencil].map((v, i) => (
+                  <td key={i} className="text-right tabular-nums">
+                    {v == null ? "Unscored" : v.toFixed(2) + "%"}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <a
+          className="mt-4 inline-block underline underline-offset-4"
+          href={evidenceUrl.replace("/README.md", "/fig-files/README.md")}
+        >
+          Download instructions, code and results
+        </a>
+      </FileDetails>
+    </section>
+  );
+}

@@ -94,7 +94,7 @@ export function comparisonPage(
   const trial = guide
     ? copy.trials[guide.slug as keyof typeof copy.trials]
     : copy.intro;
-  const description =
+  const introduction =
     guide?.slug === "excel" && !reading
       ? trial + " " + store.univerLimit
       : (choice?.lead ?? reading?.lead ?? trial);
@@ -150,7 +150,7 @@ export function comparisonPage(
       }));
   return {
     title,
-    description,
+    description: introduction.replaceAll("**", ""),
     path,
 
     items,

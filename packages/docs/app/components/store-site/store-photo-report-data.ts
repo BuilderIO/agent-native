@@ -1,8 +1,9 @@
+import { relatedFeatures } from "./store-related-features";
 import { dataDate } from "./store-data-date";
 import { groupReport } from "./store-group-report-data";
 // Support can be verified from first-party references. Hands-on checks are identified separately.
 export const evidenceUrl =
-  "https://github.com/BuilderIO/agent-native/blob/7cb17dbfda234faab62798d9be5fcf80b955a39f/packages/docs/scripts/store-evidence/README.md";
+  "https://github.com/BuilderIO/agent-native/blob/04f2e996052d398a553b3db5d42f5010f08fdc5d/packages/docs/scripts/store-evidence/README.md";
 const photoEditing = evidenceUrl.replace(
   "/README.md",
   "/photocraft/editing/README.md",
@@ -51,9 +52,9 @@ export type Report = {
 };
 export const featureIntros: Partial<Record<string, string>> = {
   photoshop:
-    "Both editors cover **layers, masks and curves**. Photoshop pulls ahead for **reusable Smart Objects and batch edits**. If you hand off layered files, check which parts stay editable after saving.",
+    "All three editors cover **layers, masks and curves**. Photoshop pulls ahead for **reusable Smart Objects and batch edits**. If you hand off layered files, check which parts stay editable after saving.",
   figma:
-    "Both editors support **components and interactive prototypes**. FigCraft lets you manage your own design files. Figma makes it easier to **share a library across a team**.",
+    "FigCraft and Figma support **components and interactive prototypes**. OpenPencil is another option for editing .fig files. FigCraft lets you manage your own design files. Figma makes it easier to **share a library across a team**.",
   miro: "For **live workshops**, Miro has the widest range of tools. Excalidraw is a good fit for **sketching together**, while Mermaid keeps **diagrams editable as text**.",
   "vs-code":
     "Every editor here has **Git tools and a terminal**. The bigger differences are in **extensions, debugging and remote work**. Check the tools you rely on before moving a project.",
@@ -74,7 +75,7 @@ const reports: Partial<Record<string, Report>> = {
         "Open a layered PSD",
         "verified",
         "verified",
-        "Photoshop and the standard web version of PhotoCraft both opened the Riviera poster with five separate layers. Its lettering is made of pixels, so you can’t retype it.",
+        "Photoshop and the standard web version of PhotoCraft opened all 26 PSDs. Twelve of the 22 comparable exports matched pixel for pixel.",
         samples + "riviera.psd",
         psd,
       ],
@@ -238,7 +239,7 @@ const reports: Partial<Record<string, Report>> = {
         "Edit and save .fig files",
         "partial",
         "verified",
-        "FigCraft reopened its own .fig export with editable text and component overrides. We haven’t checked that export in Figma. Keep the original.",
+        "Figma opened a button set saved by FigCraft. Moving the label in the main component moved it in both instances, and the red Cancel button kept its override. We haven’t tried a whole design system.",
         formats,
         figma + "360040028114-Export-static-designs-from-Figma",
       ],
@@ -271,45 +272,57 @@ export function featureReport(slug: string): FeatureGrid | undefined {
   const editing =
     slug === "photoshop"
       ? ["masks", "curves", "smart-filters", "history"]
-      : ["layout", "components", "libraries", "inspection", "fig"];
+      : ["layout", "components", "libraries", "inspection"];
   const pair = reports[slug];
   if (!pair) return groupReport(slug);
   return {
-    apps: [pair.app, pair.original],
-    rows: pair.rows.map(([id, name, left, right, note, a, b, mod]) => ({
-      id,
-      name,
-      values: [left, right],
-      note,
-      sources:
-        id === "open-psd"
-          ? [
-              photoEditing,
-              evidenceUrl.replace(
-                "/README.md",
-                "/photocraft/photoshop/README.md",
-              ),
-            ]
-          : editing.includes(id)
-            ? [
-                slug === "photoshop"
-                  ? photoEditing
-                  : evidenceUrl.replace(
-                      "/README.md",
-                      "/figcraft/editing/README.md",
-                    ),
-                b,
-              ]
-            : [a, b],
-      mod,
-      tested:
-        id === "open-psd" || id === "psd-handoff"
-          ? [0, 1]
-          : editing.includes(id) ||
-              (slug === "figma" && ["shapes", "pdf"].includes(id))
-            ? [0]
-            : [],
-    })),
+    apps: [
+      pair.app,
+      pair.original,
+      slug === "figma" ? "OpenPencil" : "Compositor",
+    ],
+    rows: pair.rows.map(([id, name, left, right, note, a, b, mod]) => {
+      const [support, extra, source] = relatedFeatures[slug]![id]!;
+      return {
+        id,
+        name,
+        values: [left, right, support],
+        note: note + " " + extra,
+        sources:
+          id === "open-psd"
+            ? ["psd-import", "psd-import", "psd-import/compositor"].map((dir) =>
+                evidenceUrl.replace("/README.md", "/" + dir + "/README.md"),
+              )
+            : id === "fig"
+              ? ["fig-files", "storefront/figma", "fig-files"].map((dir) =>
+                  evidenceUrl.replace("/README.md", "/" + dir + "/README.md"),
+                )
+              : [
+                  ...(editing.includes(id)
+                    ? [
+                        slug === "photoshop"
+                          ? photoEditing
+                          : evidenceUrl.replace(
+                              "/README.md",
+                              "/figcraft/editing/README.md",
+                            ),
+                        b,
+                      ]
+                    : [a, b]),
+                  source,
+                ],
+        mod,
+        tested:
+          id === "open-psd" || id === "fig"
+            ? [0, 1, 2]
+            : id === "psd-handoff"
+              ? [0, 1]
+              : editing.includes(id) ||
+                  (slug === "figma" && ["shapes", "pdf"].includes(id))
+                ? [0]
+                : [],
+      };
+    }),
   };
 }
 export const evidenceNote =
@@ -333,7 +346,11 @@ export function featureReportMarkdown(slug: string) {
         const text =
           app +
           " · " +
-          (status === "mod" ? mod : labels[status]) +
+          (status === "mod"
+            ? app === "Compositor"
+              ? "Compare edits"
+              : mod
+            : labels[status]) +
           (tested?.includes(i) ? " (hands-on)" : "");
         return (
           "- " + (sources[i] ? "[" + text + "](" + sources[i] + ")" : text)

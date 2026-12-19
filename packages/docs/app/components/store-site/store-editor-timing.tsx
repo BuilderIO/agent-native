@@ -1,3 +1,6 @@
+import { IconChevronDown } from "@tabler/icons-react";
+import workflow from "../../../scripts/store-evidence/psd-import/workflow/summary.json";
+import large from "../../../scripts/store-evidence/psd-import/large.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import { DataDate } from "./store-data-date";
 import { Highlights } from "./store-highlights";
@@ -10,7 +13,7 @@ import photo from "../../../scripts/store-evidence/photocraft/results.json";
 import photoshop from "../../../scripts/store-evidence/photocraft/photoshop/results.json";
 import imports from "../../../scripts/store-evidence/fig-import/results.json";
 
-type Row = { task: string; values: number[] };
+type Row = { task: string; values: number[]; image?: string };
 export function TimingChart({ names, rows }: { names: string[]; rows: Row[] }) {
   const max = Math.max(...rows.flatMap((row) => row.values));
   return (
@@ -32,12 +35,29 @@ export function TimingChart({ names, rows }: { names: string[]; rows: Row[] }) {
           ))}
         </span>
       </figcaption>
-      {rows.map(({ task, values }) => (
+      {rows.map(({ task, values, image }) => (
         <div
           key={task}
           className="grid items-center gap-2 border-t border-[var(--b-border-subtle)] py-3 md:grid-cols-[14rem_1fr]"
         >
-          <span>{task}</span>
+          <span className="flex items-center gap-3">
+            {image && (
+              <a href={image} className="group relative shrink-0">
+                <img
+                  className="size-12 rounded-md bg-white/5 object-contain"
+                  src={image}
+                  alt={"View " + task + " file preview"}
+                />
+                <img
+                  aria-hidden
+                  alt=""
+                  src={image}
+                  className="pointer-events-none absolute bottom-full start-0 z-20 mb-1 hidden w-56 max-w-none rounded-lg bg-black shadow-xl group-hover:block group-focus-visible:block"
+                />
+              </a>
+            )}
+            {task}
+          </span>
           <div className="space-y-1">
             {values.map((value, i) => (
               <div
@@ -54,7 +74,11 @@ export function TimingChart({ names, rows }: { names: string[]; rows: Row[] }) {
                     style={{ width: (100 * value) / max + "%" }}
                   />
                 </div>
-                <span className="text-end">{Number(value.toFixed(2))} ms</span>
+                <span className="text-end">
+                  {value >= 1000
+                    ? (value / 1000).toFixed(2) + " s"
+                    : Number(value.toFixed(2)) + " ms"}
+                </span>
               </div>
             ))}
           </div>
@@ -88,8 +112,15 @@ export function TimingSection({
         <Highlights text={summary} />
       </p>
       {children}
-      <details className="border-t border-[var(--b-border-subtle)]">
-        <summary className="cursor-pointer py-4 text-sm">{details}</summary>
+      <details className="group border-t border-[var(--b-border-subtle)]">
+        <summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden py-4 text-sm">
+          {details}
+          <IconChevronDown
+            size={17}
+            aria-hidden
+            className="shrink-0 group-open:rotate-180"
+          />
+        </summary>
         {more}
       </details>
       <div className="flex flex-wrap justify-between gap-3">
@@ -252,11 +283,47 @@ function SpeedRow({
 export function PhotoTiming() {
   return (
     <TimingSection
-      summary="Both editors found the title layer quickly on this **five-layer poster**. PhotoCraft received the file in memory. Photoshop read it from disk. This test doesn’t predict how fast a large project will feel."
-      details="See the poster in both editors and how we timed it"
-      method={evidenceUrl.replace("/README.md", "/photocraft/README.md")}
+      summary="On the same Mac, **Photoshop finished the edit sooner**. We opened a 145 MiB mountain photo, inverted the top layer and saved a PNG. PhotoCraft’s browser test includes waiting for the screen to update. Photoshop ran a desktop script."
+      details="How we timed the mountain photo and a smaller poster"
+      method={evidenceUrl.replace("/README.md", "/psd-import/README.md")}
       more={
         <div className="mb-5">
+          <p className="lg:max-w-[75%]">
+            For the{" "}
+            <a
+              className="underline"
+              href={evidenceUrl.replace(
+                "/README.md",
+                "/psd-import/workflow/README.md",
+              )}
+            >
+              complete edit
+            </a>
+            , we kept the inversion. The two PNGs differed by at most two levels
+            per color channel. We timed the individual steps separately. We used
+            the same M4 Max and took the median of five runs after a warm-up.
+            The 3,600 × 2,400 image came from{" "}
+            <a
+              className="underline"
+              href="https://www.pexels.com/photo/417173/"
+            >
+              Pexels
+            </a>
+            . We undid the edit before saving. Both exports ended on disk, with
+            different quality settings. Desktop redraw time can add to the wait.
+          </p>
+          <h3 className="text-base">
+            For comparison, a small five-layer poster
+          </h3>
+          <TimingChart
+            names={["PhotoCraft", "Photoshop"]}
+            rows={[
+              {
+                task: "Open a five-layer PSD",
+                values: [photo.medianMs, photoshop.medianMs],
+              },
+            ]}
+          />
           <div className="grid gap-4 md:grid-cols-2">
             {[
               ["PhotoCraft", "editor"],
@@ -275,7 +342,7 @@ export function PhotoTiming() {
               </figure>
             ))}
           </div>
-          <p className="max-w-prose">
+          <p className="lg:max-w-[75%]">
             We opened the{" "}
             <a className="underline" href="/store-preview/samples/riviera.psd">
               same PSD
@@ -295,8 +362,24 @@ export function PhotoTiming() {
         names={["PhotoCraft", "Photoshop"]}
         rows={[
           {
-            task: "Open a five-layer PSD",
-            values: [photo.medianMs, photoshop.medianMs],
+            task: "Open, invert and save PNG",
+            values: [workflow.photocraft.medianMs, workflow.photoshop.medianMs],
+          },
+          {
+            task: "Open the PSD",
+            values: [large.photocraft.openMs, large.photoshop.openMs],
+          },
+          {
+            task: "Invert one layer",
+            values: [large.photocraft.invertMs, large.photoshop.invertMs],
+          },
+          {
+            task: "Export PNG",
+            values: [large.photocraft.pngMs, large.photoshop.pngMs],
+          },
+          {
+            task: "Export JPEG",
+            values: [large.photocraft.jpegMs, large.photoshop.jpegMs],
           },
         ]}
       />
@@ -314,6 +397,9 @@ export function ImportTiming() {
   const names = ["FigCraft", "OpenPencil core"];
   const rows = imports.files.map((file) => ({
     task: tasks[file.name]!,
+    image:
+      "/store-preview/samples/fig-files/open-pencil-" +
+      file.name.replace(".fig", ".png"),
     values: (["FigCraft", "OpenPencil"] as const).map((key) => {
       const sorted = file.trials
         .slice(1)
@@ -324,11 +410,11 @@ export function ImportTiming() {
   }));
   return (
     <TimingSection
-      summary="How long does it take to bring a Figma file into another editor? The four successful imports took **under half a second** each at the median. A fifth file, a large design kit, failed in FigCraft and timed out in OpenPencil. Figma itself isn’t in this test."
+      summary="We measured two different jobs. First, **importing a local .fig file** into FigCraft and OpenPencil. Then, **exporting a finished design** from Figma. The import times below stop before the editor draws the canvas."
       details="What the import times include"
       method={evidenceUrl.replace("/README.md", "/fig-import/README.md")}
       more={
-        <p className="max-w-prose">
+        <p className="lg:max-w-[75%]">
           We loaded each file into memory eight times after a warm-up on an M4
           Max. FigCraft received an editor command while OpenPencil’s importer
           ran directly. Neither time includes drawing the design on screen. We
@@ -337,6 +423,27 @@ export function ImportTiming() {
       }
     >
       <TimingChart names={names} rows={rows} />
+      <h3 className="mt-7 text-lg">Export the storefront from Figma</h3>
+      <p className="my-3 lg:max-w-[75%] text-[var(--b-text-secondary)]">
+        In the Figma web editor we timed seven downloads per format, from
+        pressing Export to the file appearing on disk. These numbers include the
+        browser and file transfer.
+      </p>
+      <TimingChart
+        names={["Figma web"]}
+        rows={[
+          { task: "PNG", values: [394.5] },
+          { task: "SVG with editable text", values: [459.3] },
+          { task: "PDF", values: [346.5] },
+          { task: "JPEG", values: [387] },
+        ]}
+      />
+      <a
+        href={evidenceUrl.replace("/README.md", "/storefront/figma/README.md")}
+        className="mb-5 inline-block text-sm underline underline-offset-4"
+      >
+        Figma export measurements
+      </a>
     </TimingSection>
   );
 }

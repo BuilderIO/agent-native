@@ -61,10 +61,11 @@ it("keeps app links and visible switching advice in the generated guides", async
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
+  // oracle-change: Both editors now show the same alpine lake photo.
   const hero = html
     .split(">")
     .find((image) =>
-      image.includes('src="/store-preview/samples/riviera-editor.webp"'),
+      image.includes('src="/store-preview/samples/lake-photocraft.webp"'),
     );
   expect(hero).toContain('loading="eager"');
   expect(html).toContain('href="/apps/store/photocraft/"');
@@ -94,7 +95,9 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain("keep the master in Photoshop");
   expect(html).not.toContain("Open source Adobe Photoshop alternative");
   // oracle-change: The actual migration test is now the lead, without generic FAQs.
-  expect(html).toContain(page.description);
+  // oracle-change: The visible lead highlights key phrases while metadata stays plain.
+  expect(page.description).not.toContain("**");
+  expect(html.replace(/<\/?strong[^>]*>/g, "")).toContain(page.description);
   expect(html).not.toContain("How can I customize");
   expect(html).toContain('href="/download/#store=app/photocraft"');
   // oracle-change: One Get action opens the app-specific setup dialog.
@@ -164,8 +167,10 @@ it.each([
       (entry) => entry.path === path,
     )?.markdown;
     // oracle-change: Explain workflow differences before illustrating one tool.
-    expect(html.indexOf("Screenshot and guide from")).toBeGreaterThan(0);
-    expect(html.indexOf("Screenshot and guide from")).toBeGreaterThan(
+    // oracle-change: Credit the official panel guide independently of our own captures.
+    assert(page.decision);
+    expect(html).toContain(page.decision.reference.url);
+    expect(html.indexOf(page.decision.reference.label)).toBeGreaterThan(
       html.indexOf('id="differences"'),
     );
     expect(html.indexOf('id="differences"')).toBeLessThan(

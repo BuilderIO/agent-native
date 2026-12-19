@@ -6,12 +6,19 @@ import { evidenceUrl } from "./store-photo-report-data";
 
 type Id = keyof typeof counts;
 const pairs: Record<string, Id[]> = {
-  photocraft: ["photocraft", "photoshop"],
-  figcraft: ["figcraft", "figma"],
+  photocraft: ["photocraft", "photoshop", "compositor"],
+  figcraft: ["figcraft", "figma", "openpencil"],
   miro: ["miro", "excalidraw", "mermaid"],
   "vs-code": ["vscode", "code-server", "lapce", "codeedit", "zed"],
 };
 const apps: Record<Id, [string, string, string, string]> = {
+  compositor: ["Compositor", "icons/compositor.svg", "", ""],
+  openpencil: [
+    "OpenPencil",
+    "icons/openpencil.svg",
+    "Two people described **switching from Figma**.",
+    "That’s too little feedback to draw a broader conclusion.",
+  ],
   photocraft: [
     "PhotoCraft",
     "icons/photocraft.png",
@@ -154,11 +161,88 @@ function Breakdown({ id, source }: { id: Id; source: "hn" | "reddit" }) {
     </a>
   );
 }
+export function sentimentIndex(id: Id) {
+  const rows = Object.values(counts[id]) as number[][];
+  const total = rows.flat().reduce((a, b) => a + b, 0);
+  const points = rows.reduce((a, row) => a + row[0]! + row[1]! / 2, 0);
+  return {
+    id,
+    total,
+    score: total >= 20 ? Math.round((100 * points) / total) : null,
+  };
+}
+function SentimentIndex({ ids }: { ids: Id[] }) {
+  const ranking = ids
+    .map(sentimentIndex)
+    .sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+  return (
+    <div className="mb-7">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="m-0 text-lg font-medium">
+          Sentiment in these discussions
+        </h3>
+        <a
+          href={directory + "README.md#how-the-sentiment-index-works"}
+          className="text-sm underline underline-offset-4"
+        >
+          How we scored it
+        </a>
+      </div>
+      <ol className="my-4 grid list-none grid-cols-2 gap-x-5 gap-y-4 p-0 md:flex md:flex-wrap">
+        {ranking.map(({ id, total, score }) => (
+          <li
+            key={id}
+            className="min-w-0 flex-1 border-s border-[var(--b-border-default)] ps-3"
+          >
+            <div className="flex items-center gap-2 text-sm">
+              <img
+                className="size-5"
+                alt=""
+                src={"/store-preview/" + apps[id][1]}
+              />
+              {id === "code-server" ? "code-server" : apps[id][0]}
+            </div>
+            <div className="my-1 flex items-baseline gap-1 tabular-nums">
+              <span
+                className={
+                  "text-3xl " +
+                  (score == null
+                    ? "text-[var(--b-text-secondary)]"
+                    : score >= 60
+                      ? "text-emerald-300"
+                      : score >= 40
+                        ? "text-amber-200"
+                        : "text-rose-300")
+                }
+              >
+                {score ?? "—"}
+              </span>
+              {score != null && (
+                <span className="text-xs text-[var(--b-text-secondary)]">
+                  / 100
+                </span>
+              )}
+            </div>
+            <div className="text-xs text-[var(--b-text-secondary)]">
+              {total} reports
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p className="m-0 lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]">
+        Positive reports count in full, mixed reports count half and negative
+        reports count zero. We leave scores blank below 20 reports. The forums
+        attract different audiences, so a lead here can reflect who showed up.
+      </p>
+    </div>
+  );
+}
 export function CommunityReports({ app }: { app: string }) {
   const ids = pairs[app];
   if (!ids) return null;
   return (
     <>
+      <SentimentIndex ids={ids} />
       <div className="my-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[var(--b-text-secondary)]">
         {labels.map((label, i) => (
           <span key={label} className="flex items-center gap-2">

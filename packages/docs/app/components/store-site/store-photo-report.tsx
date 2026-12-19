@@ -154,7 +154,23 @@ export function FeatureReport({
                       scope="col"
                       className="px-1 py-3 text-center font-medium md:text-base"
                     >
-                      {app && pair ? (
+                      {pair && i === 2 ? (
+                        <a
+                          className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
+                          href={"/apps/store/" + name.toLowerCase() + "/"}
+                        >
+                          <img
+                            className="size-5"
+                            src={
+                              "/store-preview/icons/" +
+                              name.toLowerCase() +
+                              ".svg"
+                            }
+                            alt=""
+                          />
+                          {name}
+                        </a>
+                      ) : app && pair ? (
                         <span className="inline-flex items-center gap-2">
                           <AppIcon app={app} size={22} />
                           {name}
@@ -234,7 +250,7 @@ export function FeatureReport({
                               className="inline-flex min-h-11 items-center justify-center gap-1 text-lime-300! hover:underline"
                             >
                               <Mark status={status} />
-                              {mod}
+                              {apps[i] === "Compositor" ? "Compare edits" : mod}
                             </a>
                           ) : (
                             <Tooltip>
@@ -282,7 +298,12 @@ export function FeatureReport({
                                     key={apps[i]}
                                     href={url}
                                   >
-                                    {values[i] === "mod" ? mod : apps[i]} ·{" "}
+                                    {values[i] === "mod"
+                                      ? apps[i] === "Compositor"
+                                        ? "Compare edits"
+                                        : mod
+                                      : apps[i]}{" "}
+                                    ·{" "}
                                     {tested?.includes(i)
                                       ? "Hands-on"
                                       : values[i] === "mod"

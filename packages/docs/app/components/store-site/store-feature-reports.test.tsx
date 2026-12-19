@@ -207,17 +207,25 @@ it("shows what the PSD and Figma import timings measure", async () => {
   expect(
     design.getByText("OpenPencil core", { selector: "figcaption span" }),
   ).toBeTruthy();
-  expect(design.getByText(/Figma itself isn’t in this test/)).toBeTruthy();
+  expect(
+    design.getByText("Figma web", { selector: "figcaption span" }),
+  ).toBeTruthy();
+  expect(design.getByText("394.5 ms")).toBeTruthy();
   expect(design.getByText("Last updated December 2026")).toBeTruthy();
 });
 
-it("keeps verified file operations separate from untested cross-app handoff", async () => {
+it("distinguishes the tested button handoff from full design system support", async () => {
   const { featureReport } = await import("./store-photo-report-data");
   const rows = featureReport("figma")!.rows;
   for (const id of ["layout", "components", "inspection", "libraries", "fig"]) {
     const row = rows.find((item) => item.id === id)!;
-    expect(row.tested).toEqual([0]);
-    expect(row.sources[0]).toContain("/figcraft/editing/README.md");
+    // oracle-change: Both importers ran the corpus and Figma opened the exported button set.
+    expect(row.tested).toEqual(id === "fig" ? [0, 1, 2] : [0]);
+    expect(row.sources[0]).toContain(
+      id === "fig" ? "/fig-files/README.md" : "/figcraft/editing/README.md",
+    );
+    if (id === "fig")
+      expect(row.sources[1]).toContain("/storefront/figma/README.md");
     if (id === "fig" || id === "libraries")
       expect(row.values[0]).toBe("partial");
   }
@@ -246,11 +254,50 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
   // oracle-change: Photoshop reopened the exports. Only blank masks were exercised.
   const handoff = rows.find((item) => item.id === "psd-handoff")!;
   expect(handoff.tested).toEqual([0, 1]);
-  expect(handoff.values).toEqual(["partial", "verified"]);
+  expect(handoff.values).toEqual(["partial", "verified", "partial"]);
   expect(handoff.sources[1]).toContain("editing/README.md#photoshop-handoff");
   expect(handoff.note).toContain("missing font");
   expect(handoff.note).toContain("linked and enabled");
   expect(rows.find((row) => row.id === "smart-filters")!.note).toContain(
     "same radius",
   );
+});
+
+it.each(["photoshop", "figma", "miro", "vs-code"])(
+  "keeps %s answers collapsed, readable and linked to evidence",
+  async (slug) => {
+    const { ComparisonQuestions } =
+      await import("./store-comparison-questions");
+    const view = render(<ComparisonQuestions slug={slug} />);
+    const answers = view.container.querySelectorAll("details");
+    expect(answers.length).toBe(3);
+    for (const item of answers) {
+      expect(item.open).toBe(false);
+      const summary = item.querySelector("summary")!;
+      expect(summary.textContent).toMatch(/\?$/);
+      fireEvent.click(summary);
+      expect(item.open).toBe(true);
+      expect(item.querySelector("a")?.getAttribute("href")).toMatch(
+        /^(#|https:\/\/)/,
+      );
+    }
+  },
+);
+it("changes the selected design without losing the selected importer", async () => {
+  const { DesignFidelity } = await import("./store-file-fidelity");
+  const view = render(<DesignFidelity />);
+  fireEvent.click(view.getByRole("button", { name: "OpenPencil" }));
+  fireEvent.click(view.getByRole("button", { name: "Shield" }));
+  expect(
+    view.getByAltText("Shield · OpenPencil").getAttribute("src"),
+  ).toContain("openfig-cli-medium-complex");
+  expect(
+    view.getByRole("button", { name: "Shield" }).getAttribute("aria-pressed"),
+  ).toBe("true");
+});
+it("leaves small samples unscored and gives mixed reports half weight", async () => {
+  const { sentimentIndex } = await import("./store-community");
+  expect(sentimentIndex("openpencil").score).toBeNull();
+  expect(sentimentIndex("compositor").score).toBeNull();
+  expect(sentimentIndex("figcraft")).toMatchObject({ total: 25, score: 70 });
 });

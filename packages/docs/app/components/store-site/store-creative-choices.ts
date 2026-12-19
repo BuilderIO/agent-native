@@ -2,8 +2,13 @@
 // documentation. Each field report describes the contributor’s own experience.
 export const creativeChoices = {
   figma: {
+    artwork: {
+      src: "/store-preview/samples/storefront-figcraft.webp",
+      width: 1800,
+      height: 1060,
+    },
     title: "FigCraft vs. Figma", // i18n-ignore: English editorial comparison.
-    lead: "FigCraft is a free, open-source design tool that can keep an entire project on your computer. Figma brings designers and developers into a shared file. What changes when you take a design from the first frame to developer handoff?",
+    lead: "FigCraft is a free, open-source design tool that can keep an entire project **on your computer**. Figma brings designers and developers into a **shared file**. What changes when you take a design from the first frame to developer handoff?",
     prompt:
       "Flag any button whose label wraps when I switch languages. Show me the frame and the text.",
     columns: ["FigCraft", "Figma"],
