@@ -10,3 +10,5 @@ The two clocks start and stop at different events. Neither measures the time fro
 [Launch to first file access](access/README.md) covers Lapce, CodeEdit, Zed and VS Code. A file read can happen before the editor is ready for input.
 
 [Insert and save](save/README.md) covers five editors using two different input methods.
+
+For single-character edits, separate the first insert after opening each file from the ten subsequent inserts. Discard trial zero for each size. Use the median of five first inserts and the median of 50 subsequent inserts. The timer ends when the editor API resolves, before checking screen paint.

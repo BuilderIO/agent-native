@@ -1,0 +1,1147 @@
+{
+  "prov": {
+    "date": "2026-12-19T21:32:20.755Z",
+    "dist": "stock",
+    "wasmFile": "figcraft-web-1583714cf1d77e9e_bg.wasm",
+    "wasmSha256": "66896b73fdce67a1b9f9080322019ac49cb2c14925e7b81f42c0ed2a71e8767e",
+    "indexSha256": "61ce2ea6e4f5d9d5fd8cdc3a7dec3eb98556aa7c19293799207e1b62ab5d91c8",
+    "fieldworkSha256": "88c3579c9fb1574b7011bdf2bd1c037ecf5f9b1dea18a68540a1cb809e8cc9dc",
+    "slotsSha256": "5d3c0855b44db5552c8ac801225062b5f4d88bed08fc7e1a72b829cbb00b29a6",
+    "browser": "159.0.8154.6"
+  },
+  "checks": [
+    {
+      "trial": "A-autolayout",
+      "check": "hug frame width = padding16*2 + 60 + gap12 + 60 = 164 before resize (observed 164)",
+      "pass": true,
+      "detail": "{\"columnTracks\":[],\"contentAlign\":\"auto\",\"crossAlign\":\"min\",\"crossGap\":10,\"gap\":12,\"gridColumns\":2,\"gridRows\":2,\"mainAlign\":\"min\",\"mode\":\"horizontal\",\"padding\":[16,16,16,16],\"reverseZ\":false,\"rowTrack"
+    },
+    {
+      "trial": "A-autolayout",
+      "check": "B starts at x=16+60+12=88 before resize (observed 88)",
+      "pass": true,
+      "detail": "{\"id\":4,\"name\":\"B\",\"x\":88,\"y\":16,\"width\":60,\"height\":40}"
+    },
+    {
+      "trial": "A-autolayout",
+      "check": "after A width 60->100, B x shifts +40 to 128 (observed 128)",
+      "pass": true,
+      "detail": "{\"id\":4,\"name\":\"B\",\"x\":128,\"y\":16,\"width\":60,\"height\":40}"
+    },
+    {
+      "trial": "A-autolayout",
+      "check": "hug frame width grows to 204 after resize (observed 204)",
+      "pass": true,
+      "detail": "frame width 204"
+    },
+    {
+      "trial": "A-autolayout",
+      "check": "file.saveAs {data:true} returned bytes",
+      "pass": true,
+      "detail": "TrialA.figcraft 1851 bytes"
+    },
+    {
+      "trial": "A-autolayout-handoff",
+      "check": "reopened .figcraft keeps frame name/size (observed Row 204x72)",
+      "pass": true,
+      "detail": "{\"columnTracks\":[],\"contentAlign\":\"auto\",\"crossAlign\":\"min\",\"crossGap\":10,\"gap\":12,\"gridColumns\":2,\"gridRows\":2,\"mainAlign\":\"min\",\"mode\":\"horizontal\",\"padding\":[16,16,16,16],\"reverseZ\":false,\"rowTrack"
+    },
+    {
+      "trial": "A-autolayout-handoff",
+      "check": "reopened layout still live: A 100->130 moves B to x=158 (observed 158)",
+      "pass": true,
+      "detail": "{\"id\":4,\"name\":\"B\",\"x\":158,\"y\":16,\"width\":60}"
+    },
+    {
+      "trial": "B-components",
+      "check": "component.create succeeded",
+      "pass": true,
+      "detail": "{\"ok\":true,\"result\":{\"id\":2}}"
+    },
+    {
+      "trial": "B-components",
+      "check": "instance1 text override Cancel (observed Cancel)",
+      "pass": true,
+      "detail": "{\"chars\":\"Cancel\",\"bg\":\"#ff0000\",\"overrides\":null}"
+    },
+    {
+      "trial": "B-components",
+      "check": "instance1 fill override red kept after main edit (observed #ff0000)",
+      "pass": true,
+      "detail": "{\"chars\":\"Cancel\",\"bg\":\"#ff0000\",\"overrides\":null}"
+    },
+    {
+      "trial": "B-components",
+      "check": "instance2 follows main edit to green (observed #00aa00, text Save)",
+      "pass": true,
+      "detail": "{\"chars\":\"Save\",\"bg\":\"#00aa00\",\"overrides\":null}"
+    },
+    {
+      "trial": "B-inspection",
+      "check": "inspect.properties on instance returns sections",
+      "pass": true,
+      "detail": "[\"Layout\",\"Fills\"]"
+    },
+    {
+      "trial": "B-components-handoff",
+      "check": "saved trialB.figcraft",
+      "pass": true,
+      "detail": "TrialB.figcraft 4147 bytes"
+    },
+    {
+      "trial": "B-components-handoff",
+      "check": "reopened instance1 still Cancel/red (observed Cancel/#ff0000)",
+      "pass": true,
+      "detail": "{\"chars\":\"Cancel\",\"bg\":\"#ff0000\",\"labelId\":7,\"bgId\":6,\"type\":\"INSTANCE\",\"main\":\"Button\"}"
+    },
+    {
+      "trial": "B-components-handoff",
+      "check": "reopened instance2 still Save/green (observed Save/#00aa00)",
+      "pass": true,
+      "detail": "{\"chars\":\"Save\",\"bg\":\"#00aa00\",\"labelId\":10,\"bgId\":9,\"type\":\"INSTANCE\",\"main\":\"Button\"}"
+    },
+    {
+      "trial": "B-components",
+      "check": "resetOverride characters restores Save (observed Save, ok=true)",
+      "pass": true,
+      "detail": "{\"ok\":true,\"result\":{\"changed\":true}}"
+    },
+    {
+      "trial": "B-components",
+      "check": "resetInstance restores fill to green (observed #00aa00, ok=true)",
+      "pass": true,
+      "detail": "{\"ok\":true,\"result\":{\"ids\":[5]}}"
+    },
+    {
+      "trial": "B-svg",
+      "check": "default SVG export of instance (observed textTags=0 pathTags=4)",
+      "pass": true,
+      "detail": "{\"ok\":true,\"error\":null,\"bytes\":3792,\"textTags\":0,\"pathTags\":4,\"hasCancel\":false}"
+    },
+    {
+      "trial": "B-svg",
+      "check": "SVG with svgOutlineText:false keeps <text> (observed textTags=1)",
+      "pass": true,
+      "detail": "{\"ok\":true,\"error\":null,\"bytes\":590,\"textTags\":1,\"pathTags\":3,\"hasCancel\":true}"
+    },
+    {
+      "trial": "B-fig-handoff",
+      "check": ".fig export returned data (9315 bytes, warnings=[])",
+      "pass": true,
+      "detail": "keys=[\"data\",\"format\",\"warnings\"]"
+    },
+    {
+      "trial": "B-fig-handoff",
+      "check": ".fig reimport: instance1 text still editable Cancel (observed Cancel, type=INSTANCE)",
+      "pass": true,
+      "detail": "{\"id\":6,\"name\":\"Button\",\"type\":\"INSTANCE\",\"chars\":\"Cancel\",\"bg\":\"#ff0000\",\"labelId\":8}"
+    },
+    {
+      "trial": "B-fig-handoff",
+      "check": ".fig reimport: instance1 fill override red survives (observed #ff0000)",
+      "pass": true,
+      "detail": "{\"id\":6,\"name\":\"Button\",\"type\":\"INSTANCE\",\"chars\":\"Cancel\",\"bg\":\"#ff0000\",\"labelId\":8}"
+    },
+    {
+      "trial": "B-fig-handoff",
+      "check": ".fig reimport: instance2 Save/green (observed Save/#00aa00)",
+      "pass": true,
+      "detail": "{\"id\":9,\"name\":\"Button\",\"type\":\"INSTANCE\",\"chars\":\"Save\",\"bg\":\"#00aa00\",\"labelId\":11}"
+    },
+    {
+      "trial": "B-fig-handoff",
+      "check": ".fig reimport: text remains editable after import (observed EditedInFig, ok=true)",
+      "pass": true,
+      "detail": "{\"ok\":true,\"result\":{\"ok\":true}}"
+    },
+    {
+      "trial": "C-libraries",
+      "check": "library.list in browser build (observed ok=true)",
+      "pass": true,
+      "detail": "{\"ok\":true,\"result\":{\"libraries\":[],\"published\":null}}"
+    },
+    {
+      "trial": "C-libraries",
+      "check": "library.add local file refused in browser build (observed ok=false)",
+      "pass": true,
+      "detail": "{\"ok\":false,\"error\":\"Error: libraries need the desktop app: the browser has no file system\"}"
+    },
+    {
+      "trial": "C-libraries",
+      "check": "library.publish refused in browser build (observed ok=false)",
+      "pass": true,
+      "detail": "{\"ok\":false,\"error\":\"Error: command `library.publish` is not available right now: nothing to publish: the file has no components, styles or variables to offer\"}"
+    },
+    {
+      "trial": "E-fieldwork-sample",
+      "check": "sample text node 8 opens as editable text Origins (observed Origins/TEXT)",
+      "pass": true,
+      "detail": "{\"id\":8,\"type\":\"TEXT\",\"name\":\"Origins\",\"characters\":\"Origins\"}"
+    },
+    {
+      "trial": "E-fieldwork-sample",
+      "check": "sample text edits in place (observed Origins Probe)",
+      "pass": true,
+      "detail": "{\"ok\":true,\"result\":{\"ok\":true}}"
+    },
+    {
+      "trial": "D-slots-import",
+      "check": "slots.fig opens (observed ok=true warnings=[\"non-default slot settings are not represented and were skipped\",\"preferred slot component keys cannot be resolved to file nodes and were skipped\"])",
+      "pass": true,
+      "detail": "{\"images\":0,\"layers\":96,\"name\":\"Untitled\",\"pages\":2}"
+    },
+    {
+      "trial": "D-slots-import",
+      "check": "slots.fig instances/components visible after import (components=8 instances=23)",
+      "pass": true,
+      "detail": "[{\"id\":6,\"name\":\"C\"},{\"id\":8,\"name\":\"direct\"},{\"id\":10,\"name\":\"placed\"},{\"id\":11,\"name\":\"C\"},{\"id\":34,\"name\":\"A untouched\"}]"
+    }
+  ],
+  "raw": {
+    "A1": {
+      "ids": {
+        "frame": 2,
+        "a": 3,
+        "b": 4
+      },
+      "layoutSet": {
+        "ok": true,
+        "result": {
+          "ok": true
+        }
+      },
+      "before": {
+        "raw": {
+          "absoluteBounds": {
+            "height": 72,
+            "width": 164,
+            "x": 0,
+            "y": 0
+          },
+          "children": [
+            {
+              "absoluteBounds": {
+                "height": 40,
+                "width": 60,
+                "x": 16,
+                "y": 16
+              },
+              "fills": [
+                {
+                  "color": "#3366FF",
+                  "type": "solid"
+                }
+              ],
+              "height": 40,
+              "id": 3,
+              "name": "A",
+              "sizing": {
+                "horizontal": "fixed",
+                "vertical": "fixed"
+              },
+              "type": "RECTANGLE",
+              "width": 60,
+              "x": 16,
+              "y": 16
+            },
+            {
+              "absoluteBounds": {
+                "height": 40,
+                "width": 60,
+                "x": 88,
+                "y": 16
+              },
+              "fills": [
+                {
+                  "color": "#FFAA00",
+                  "type": "solid"
+                }
+              ],
+              "height": 40,
+              "id": 4,
+              "name": "B",
+              "sizing": {
+                "horizontal": "fixed",
+                "vertical": "fixed"
+              },
+              "type": "RECTANGLE",
+              "width": 60,
+              "x": 88,
+              "y": 16
+            }
+          ],
+          "clip": true,
+          "fills": [
+            {
+              "color": "#FFFFFF",
+              "type": "solid"
+            }
+          ],
+          "height": 72,
+          "id": 2,
+          "layout": {
+            "columnTracks": [],
+            "contentAlign": "auto",
+            "crossAlign": "min",
+            "crossGap": 10,
+            "gap": 12,
+            "gridColumns": 2,
+            "gridRows": 2,
+            "mainAlign": "min",
+            "mode": "horizontal",
+            "padding": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "reverseZ": false,
+            "rowTracks": [],
+            "strokesIncluded": true,
+            "wrap": false
+          },
+          "name": "Row",
+          "sizing": {
+            "horizontal": "hug",
+            "vertical": "hug"
+          },
+          "type": "FRAME",
+          "width": 164,
+          "x": 0,
+          "y": 0
+        },
+        "children": [
+          {
+            "id": 3,
+            "name": "A",
+            "x": 16,
+            "y": 16,
+            "width": 60,
+            "height": 40
+          },
+          {
+            "id": 4,
+            "name": "B",
+            "x": 88,
+            "y": 16,
+            "width": 60,
+            "height": 40
+          }
+        ]
+      },
+      "resizeA": {
+        "ok": true,
+        "result": {
+          "ok": true
+        }
+      },
+      "afterResize": {
+        "raw": {
+          "absoluteBounds": {
+            "height": 72,
+            "width": 204,
+            "x": 0,
+            "y": 0
+          },
+          "children": [
+            {
+              "absoluteBounds": {
+                "height": 40,
+                "width": 100,
+                "x": 16,
+                "y": 16
+              },
+              "fills": [
+                {
+                  "color": "#3366FF",
+                  "type": "solid"
+                }
+              ],
+              "height": 40,
+              "id": 3,
+              "name": "A",
+              "sizing": {
+                "horizontal": "fixed",
+                "vertical": "fixed"
+              },
+              "type": "RECTANGLE",
+              "width": 100,
+              "x": 16,
+              "y": 16
+            },
+            {
+              "absoluteBounds": {
+                "height": 40,
+                "width": 60,
+                "x": 128,
+                "y": 16
+              },
+              "fills": [
+                {
+                  "color": "#FFAA00",
+                  "type": "solid"
+                }
+              ],
+              "height": 40,
+              "id": 4,
+              "name": "B",
+              "sizing": {
+                "horizontal": "fixed",
+                "vertical": "fixed"
+              },
+              "type": "RECTANGLE",
+              "width": 60,
+              "x": 128,
+              "y": 16
+            }
+          ],
+          "clip": true,
+          "fills": [
+            {
+              "color": "#FFFFFF",
+              "type": "solid"
+            }
+          ],
+          "height": 72,
+          "id": 2,
+          "layout": {
+            "columnTracks": [],
+            "contentAlign": "auto",
+            "crossAlign": "min",
+            "crossGap": 10,
+            "gap": 12,
+            "gridColumns": 2,
+            "gridRows": 2,
+            "mainAlign": "min",
+            "mode": "horizontal",
+            "padding": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "reverseZ": false,
+            "rowTracks": [],
+            "strokesIncluded": true,
+            "wrap": false
+          },
+          "name": "Row",
+          "sizing": {
+            "horizontal": "hug",
+            "vertical": "hug"
+          },
+          "type": "FRAME",
+          "width": 204,
+          "x": 0,
+          "y": 0
+        },
+        "children": [
+          {
+            "id": 3,
+            "name": "A",
+            "x": 16,
+            "y": 16,
+            "width": 100,
+            "height": 40
+          },
+          {
+            "id": 4,
+            "name": "B",
+            "x": 128,
+            "y": 16,
+            "width": 60,
+            "height": 40
+          }
+        ]
+      },
+      "savedOk": true,
+      "savedError": null,
+      "savedName": "TrialA.figcraft"
+    },
+    "A2": {
+      "open": {
+        "ok": true,
+        "result": {
+          "index": 1,
+          "repairs": [],
+          "summary": {
+            "images": 0,
+            "layers": 3,
+            "name": "TrialA",
+            "pages": 1
+          }
+        }
+      },
+      "before": {
+        "name": "Row",
+        "width": 204,
+        "height": 72,
+        "layout": {
+          "columnTracks": [],
+          "contentAlign": "auto",
+          "crossAlign": "min",
+          "crossGap": 10,
+          "gap": 12,
+          "gridColumns": 2,
+          "gridRows": 2,
+          "mainAlign": "min",
+          "mode": "horizontal",
+          "padding": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "reverseZ": false,
+          "rowTracks": [],
+          "strokesIncluded": true,
+          "wrap": false
+        },
+        "children": [
+          {
+            "id": 3,
+            "name": "A",
+            "x": 16,
+            "y": 16,
+            "width": 100
+          },
+          {
+            "id": 4,
+            "name": "B",
+            "x": 128,
+            "y": 16,
+            "width": 60
+          }
+        ]
+      },
+      "resizeA": {
+        "ok": true,
+        "result": {
+          "ok": true
+        }
+      },
+      "afterResize": {
+        "name": "Row",
+        "width": 234,
+        "height": 72,
+        "layout": {
+          "columnTracks": [],
+          "contentAlign": "auto",
+          "crossAlign": "min",
+          "crossGap": 10,
+          "gap": 12,
+          "gridColumns": 2,
+          "gridRows": 2,
+          "mainAlign": "min",
+          "mode": "horizontal",
+          "padding": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "reverseZ": false,
+          "rowTracks": [],
+          "strokesIncluded": true,
+          "wrap": false
+        },
+        "children": [
+          {
+            "id": 3,
+            "name": "A",
+            "x": 16,
+            "y": 16,
+            "width": 130
+          },
+          {
+            "id": 4,
+            "name": "B",
+            "x": 158,
+            "y": 16,
+            "width": 60
+          }
+        ]
+      }
+    },
+    "B1": {
+      "mainIds": {
+        "card": 2,
+        "bg": 3,
+        "label": 4
+      },
+      "compCreate": {
+        "ok": true,
+        "result": {
+          "id": 2
+        }
+      },
+      "compId": 2,
+      "instIds": {
+        "i1": 5,
+        "i2": 8
+      },
+      "parts1": {
+        "bgId": 6,
+        "labelId": 7,
+        "labelChars": "Save",
+        "bgHex": "#3366ff"
+      },
+      "ovText": {
+        "ok": true,
+        "result": {
+          "ok": true
+        }
+      },
+      "ovFill": {
+        "ok": true,
+        "result": {
+          "ok": true
+        }
+      },
+      "mainEdit": {
+        "ok": true,
+        "result": {
+          "ok": true
+        }
+      },
+      "mainNow": {
+        "chars": "Save",
+        "bg": "#00aa00",
+        "overrides": null
+      },
+      "i1Now": {
+        "chars": "Cancel",
+        "bg": "#ff0000",
+        "overrides": null
+      },
+      "i2Now": {
+        "chars": "Save",
+        "bg": "#00aa00",
+        "overrides": null
+      },
+      "mainNode": {
+        "absoluteBounds": {
+          "height": 80,
+          "width": 200,
+          "x": 0,
+          "y": 0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 80,
+              "width": 200,
+              "x": 0,
+              "y": 0
+            },
+            "constraints": {
+              "horizontal": "left",
+              "vertical": "top"
+            },
+            "fills": [
+              {
+                "color": "#00AA00",
+                "type": "solid"
+              }
+            ],
+            "height": 80,
+            "id": 3,
+            "name": "BG",
+            "type": "RECTANGLE",
+            "width": 200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19,
+              "width": 168,
+              "x": 16,
+              "y": 28
+            },
+            "characters": "Save",
+            "constraints": {
+              "horizontal": "left",
+              "vertical": "top"
+            },
+            "fills": [
+              {
+                "color": "#FFFFFF",
+                "type": "solid"
+              }
+            ],
+            "fontFamily": "Inter",
+            "fontSize": 16,
+            "fontStyle": "Regular",
+            "fontWeight": 400,
+            "height": 19,
+            "id": 4,
+            "letterSpacing": "0%",
+            "lineHeight": "Auto",
+            "name": "Label",
+            "sizing": {
+              "horizontal": "fixed",
+              "vertical": "hug"
+            },
+            "textAlign": "left",
+            "textAutoResize": "height",
+            "type": "TEXT",
+            "width": 168,
+            "wordBreak": "normal",
+            "x": 16,
+            "y": 28
+          }
+        ],
+        "clip": true,
+        "fills": [
+          {
+            "color": "#3366FF",
+            "type": "solid"
+          }
+        ],
+        "height": 80,
+        "id": 2,
+        "name": "Button",
+        "type": "COMPONENT",
+        "width": 200,
+        "x": 0,
+        "y": 0
+      },
+      "compList": {
+        "ok": true,
+        "result": [
+          {
+            "folder": [
+              "Page 1"
+            ],
+            "id": 2,
+            "instances": 2,
+            "label": "Button",
+            "name": "Button",
+            "page": 1,
+            "type": "COMPONENT"
+          }
+        ]
+      },
+      "inspectI1": {
+        "ok": true,
+        "result": {
+          "sections": [
+            {
+              "rows": [
+                {
+                  "label": "Width",
+                  "value": "200"
+                },
+                {
+                  "label": "Height",
+                  "value": "80"
+                },
+                {
+                  "label": "Top",
+                  "value": "0"
+                },
+                {
+                  "label": "Left",
+                  "value": "260"
+                }
+              ],
+              "title": "Layout"
+            },
+            {
+              "rows": [
+                {
+                  "color": "#3366FF",
+                  "label": "Solid",
+                  "value": "#3366FF"
+                }
+              ],
+              "title": "Fills"
+            }
+          ]
+        }
+      },
+      "savedOk": true,
+      "savedError": null,
+      "savedName": "TrialB.figcraft"
+    },
+    "B2": {
+      "open": {
+        "ok": true,
+        "result": {
+          "index": 1,
+          "repairs": [],
+          "summary": {
+            "images": 0,
+            "layers": 9,
+            "name": "TrialB",
+            "pages": 1
+          }
+        }
+      },
+      "i1": {
+        "chars": "Cancel",
+        "bg": "#ff0000",
+        "labelId": 7,
+        "bgId": 6,
+        "type": "INSTANCE",
+        "main": "Button"
+      },
+      "i2": {
+        "chars": "Save",
+        "bg": "#00aa00",
+        "labelId": 10,
+        "bgId": 9,
+        "type": "INSTANCE",
+        "main": "Button"
+      },
+      "resetText": {
+        "ok": true,
+        "result": {
+          "changed": true
+        }
+      },
+      "i1AfterReset": {
+        "chars": "Save",
+        "bg": "#ff0000",
+        "labelId": 7,
+        "bgId": 6,
+        "type": "INSTANCE",
+        "main": "Button"
+      },
+      "resetAll": {
+        "ok": true,
+        "result": {
+          "ids": [
+            5
+          ]
+        }
+      },
+      "i1AfterResetAll": {
+        "chars": "Save",
+        "bg": "#00aa00",
+        "labelId": 7,
+        "bgId": 6,
+        "type": "INSTANCE",
+        "main": "Button"
+      }
+    },
+    "B3": {
+      "open": {
+        "ok": true,
+        "result": {
+          "index": 1,
+          "repairs": [],
+          "summary": {
+            "images": 0,
+            "layers": 9,
+            "name": "TrialB",
+            "pages": 1
+          }
+        }
+      },
+      "figOk": true,
+      "figError": null,
+      "figKeys": [
+        "data",
+        "format",
+        "warnings"
+      ],
+      "figWarnings": [],
+      "svgDefault": {
+        "ok": true,
+        "error": null,
+        "bytes": 3792,
+        "textTags": 0,
+        "pathTags": 4,
+        "hasCancel": false
+      },
+      "svgText": {
+        "ok": true,
+        "error": null,
+        "bytes": 590,
+        "textTags": 1,
+        "pathTags": 3,
+        "hasCancel": true
+      }
+    },
+    "B4": {
+      "open": {
+        "ok": true,
+        "result": {
+          "index": 1,
+          "summary": {
+            "images": 0,
+            "layers": 9,
+            "name": "TrialB",
+            "pages": 1
+          },
+          "warnings": []
+        }
+      },
+      "compList": {
+        "ok": true,
+        "result": [
+          {
+            "folder": [
+              "Page 1"
+            ],
+            "id": 3,
+            "instances": 2,
+            "label": "Button",
+            "name": "Button",
+            "page": 2,
+            "type": "COMPONENT"
+          }
+        ]
+      },
+      "instanceCount": 2,
+      "i1": {
+        "id": 6,
+        "name": "Button",
+        "type": "INSTANCE",
+        "chars": "Cancel",
+        "bg": "#ff0000",
+        "labelId": 8
+      },
+      "i2": {
+        "id": 9,
+        "name": "Button",
+        "type": "INSTANCE",
+        "chars": "Save",
+        "bg": "#00aa00",
+        "labelId": 11
+      },
+      "allReads": [
+        {
+          "id": 6,
+          "name": "Button",
+          "type": "INSTANCE",
+          "chars": "Cancel",
+          "bg": "#ff0000",
+          "labelId": 8
+        },
+        {
+          "id": 9,
+          "name": "Button",
+          "type": "INSTANCE",
+          "chars": "Save",
+          "bg": "#00aa00",
+          "labelId": 11
+        }
+      ],
+      "editText": {
+        "ok": true,
+        "result": {
+          "ok": true
+        }
+      },
+      "i1Edited": {
+        "chars": "EditedInFig"
+      }
+    },
+    "C": {
+      "libList": {
+        "ok": true,
+        "result": {
+          "libraries": [],
+          "published": null
+        }
+      },
+      "libAdd": {
+        "ok": false,
+        "error": "Error: libraries need the desktop app: the browser has no file system"
+      },
+      "libPublish": {
+        "ok": false,
+        "error": "Error: command `library.publish` is not available right now: nothing to publish: the file has no components, styles or variables to offer"
+      }
+    },
+    "E": {
+      "open": {
+        "ok": true,
+        "result": {
+          "index": 1,
+          "repairs": [],
+          "summary": {
+            "images": 0,
+            "layers": 48,
+            "name": "Fieldwork",
+            "pages": 1
+          }
+        }
+      },
+      "text8": {
+        "id": 8,
+        "type": "TEXT",
+        "name": "Origins",
+        "characters": "Origins"
+      },
+      "edit": {
+        "ok": true,
+        "result": {
+          "ok": true
+        }
+      },
+      "text8After": "Origins Probe",
+      "frame2": {
+        "name": "Brand story",
+        "type": "FRAME",
+        "width": 336,
+        "layout": null,
+        "childCount": 7
+      }
+    },
+    "D": {
+      "open": {
+        "ok": true,
+        "result": {
+          "index": 1,
+          "summary": {
+            "images": 0,
+            "layers": 96,
+            "name": "Untitled",
+            "pages": 2
+          },
+          "warnings": [
+            "non-default slot settings are not represented and were skipped",
+            "preferred slot component keys cannot be resolved to file nodes and were skipped"
+          ]
+        }
+      },
+      "compList": {
+        "ok": true,
+        "result": [
+          {
+            "folder": [
+              "Page 1"
+            ],
+            "id": 3,
+            "instances": 3,
+            "label": "C",
+            "name": "C",
+            "page": 2,
+            "type": "COMPONENT"
+          },
+          {
+            "folder": [
+              "Page 1"
+            ],
+            "id": 5,
+            "instances": 1,
+            "label": "W",
+            "name": "W",
+            "page": 2,
+            "type": "COMPONENT"
+          },
+          {
+            "folder": [
+              "Slots fixture"
+            ],
+            "id": 14,
+            "instances": 3,
+            "label": "Card empty slot",
+            "name": "Card empty slot",
+            "page": 13,
+            "type": "COMPONENT"
+          },
+          {
+            "folder": [
+              "Slots fixture"
+            ],
+            "id": 17,
+            "instances": 5,
+            "label": "Card default content",
+            "name": "Card default content",
+            "page": 13,
+            "type": "COMPONENT"
+          },
+          {
+            "folder": [
+              "Slots fixture"
+            ],
+            "id": 22,
+            "instances": 6,
+            "label": "Item",
+            "name": "Item",
+            "page": 13,
+            "type": "COMPONENT"
+          },
+          {
+            "folder": [
+              "Slots fixture"
+            ],
+            "id": 24,
+            "instances": 3,
+            "label": "List",
+            "name": "List",
+            "page": 13,
+            "type": "COMPONENT"
+          },
+          {
+            "folder": [
+              "Slots fixture"
+            ],
+            "id": 27,
+            "instances": 0,
+            "label": "Panel",
+            "name": "Panel",
+            "page": 13,
+            "type": "COMPONENT_SET"
+          },
+          {
+            "folder": [
+              "Slots fixture",
+              "Panel"
+            ],
+            "id": 28,
+            "instances": 1,
+            "label": "Size=Small",
+            "name": "Size=Small",
+            "page": 13,
+            "type": "COMPONENT"
+          },
+          {
+            "folder": [
+              "Slots fixture",
+              "Panel"
+            ],
+            "id": 31,
+            "instances": 1,
+            "label": "Size=Large",
+            "name": "Size=Large",
+            "page": 13,
+            "type": "COMPONENT"
+          }
+        ]
+      },
+      "instanceCount": 23,
+      "componentCount": 8,
+      "instancesHead": [
+        {
+          "id": 6,
+          "name": "C"
+        },
+        {
+          "id": 8,
+          "name": "direct"
+        },
+        {
+          "id": 10,
+          "name": "placed"
+        },
+        {
+          "id": 11,
+          "name": "C"
+        },
+        {
+          "id": 34,
+          "name": "A untouched"
+        }
+      ]
+    }
+  },
+  "followup": {
+    "probeLib": "library.publish on trialB.figcraft (1 component) ok=true version=1 components=1; library.add still refused: libraries need the desktop app: the browser has no file system"
+  }
+}

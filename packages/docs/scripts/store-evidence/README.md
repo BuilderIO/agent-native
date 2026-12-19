@@ -75,3 +75,5 @@ For each comment ask whether the writer personally used the product. Record the 
 [AI-generated ticket exported by FigCraft and OpenPencil](rail-ticket/README.md)
 
 [Community reports for twelve products](community/december/README.md)
+
+[FigCraft editing and file handoff](figcraft/editing/README.md) · [Diagram editing and export](diagram-checks/README.md)

@@ -17,4 +17,4 @@ Compare text counts in the files with `grep -o '<text ' FILE.svg | wc -l`. The i
 
 [Default SVG settings](Figma-settings-default.png) · [Outline text disabled](Figma-settings-text.png) · [Recorded labels and fonts](labels.json)
 
-Run `python3 verify.py` to check that all eleven strings match the original in the second Figma export. We did not verify whether FigCraft offers an equivalent export option.
+Run `python3 verify.py` to check that all eleven strings match the original in the second Figma export. In a [separate FigCraft test](../figcraft/editing/README.md), disabling outlines kept a native label editable. We did not repeat that setting with this imported ticket.

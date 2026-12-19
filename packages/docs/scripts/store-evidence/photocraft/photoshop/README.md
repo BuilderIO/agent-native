@@ -11,3 +11,5 @@ Photoshop 28.1.0 took a median of **43 ms** to open this small PSD and return th
 The timer starts immediately before opening the local file and stops after reading the active layer’s name. Disk access can benefit from caching. The timer excludes app startup, counting layers and closing the file. The script does not check when the screen finishes drawing.
 
 The [PhotoCraft run](../README.md) used the same Mac and poster. Its browser received the file from memory in a fresh context each time. Those different starting conditions limit what the timings tell us about relative speed. This poster has five raster layers, so neither run tells us how a large document with live type or smart objects will perform.
+
+[All eight readings](trials.tsv) include the warm-up. ExtendScript’s [high-resolution timer](https://extendscript.docsforadobe.dev/extendscript-tools-features/dollar-object/#hirestimer) reports microseconds since its last read. The first read resets the interval. The next read divided by 1,000 gives elapsed milliseconds. In the JSON, row zero becomes warmupMs and rows one to seven supply the measured times.

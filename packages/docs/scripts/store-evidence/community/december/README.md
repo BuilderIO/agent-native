@@ -11,3 +11,5 @@ We kept sources separate. Report dates can predate current releases. The same pe
 [Additional Reddit discussions](reddit/follow-up.md) illustrate specific workflows. We excluded these from the counts because we couldn’t rule out repeat commenters across samples.
 
 The short highlights describe recurring experiences. They are editorial summaries, not exact quotes or measured rankings. Follow the original links below to check context.
+
+[Independent second reading of all Hacker News reports](audit/README.md)
