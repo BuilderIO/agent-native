@@ -13,6 +13,58 @@ type Reading = {
 };
 
 const guides: Partial<Record<string, Reading>> = {
+  arc: {
+    lead: "Arc announced a December 22, 2026 shutdown. If you have an export, check which Spaces and folders it contains before deciding how to rebuild your sidebar.",
+    options: {
+      zen: {
+        fit: "Organize open tabs by project in a Firefox-based browser.",
+        detail:
+          "Start with one Space from your export. Create a Zen workspace, open its most important links and pin the ones you use every day. Switch workspaces and restart the browser to check what stays visible. Test a site that depends on a Chrome extension before moving your other projects.",
+      },
+    },
+    notes: [
+      {
+        title: "What the export contains", // i18n-ignore: English editorial edition only.
+        detail:
+          "While Arc is accessible, use Settings → Advanced → Export Spaces and tabs. Arc Data Export.md lists links by Space. Keep that file somewhere private. Save Easels separately. Arc says Boosts can’t be exported.",
+        label: "Arc’s export instructions", // i18n-ignore: English editorial edition only.
+        url: "https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc",
+      },
+      {
+        title: "If keeping your sidebar matters most", // i18n-ignore: English editorial edition only.
+        detail:
+          "Dia offers a direct import of Spaces, Favorites, pinned tabs and folders from Arc. If you still have the original browser data, check that route before rebuilding your setup from a Markdown file.",
+        label: "Moving from Arc to Dia", // i18n-ignore: English editorial edition only.
+        url: "https://resources.arc.net/hc/en-us/articles/44413129117591-Move-from-Arc-to-Dia",
+      },
+    ],
+  },
+  "google-photos": {
+    lead: "If your family relies on shared albums, test how they’ll open new photos before moving the library. For a personal archive, start with where you want to keep the originals.",
+    options: {
+      immich: {
+        fit: "Browse a private timeline on Linux x64.",
+        detail:
+          "The Agent-Native version of Immich keeps a local library on Linux x64. Try an album with a video, an edited photo and a picture from another time zone. Check that the timeline puts them in the right order, then open the originals. A local timeline alone doesn’t replace automatic phone backup.",
+      },
+    },
+    notes: [
+      {
+        title: "Already organized in folders?", // i18n-ignore: English editorial edition only.
+        detail:
+          "Try digiKam if you want to manage files on a Mac, Windows or Linux computer. You can browse and tag photos on disk without setting up a photo server.",
+        label: "Explore digiKam", // i18n-ignore: English editorial edition only.
+        url: "https://www.digikam.org/about/",
+      },
+      {
+        title: "What would you need to restore?", // i18n-ignore: English editorial edition only.
+        detail:
+          "For a self-hosted Immich server, back up the original media and the database that records albums and other metadata. Test a restore before deleting anything from Google Photos.",
+        label: "Immich’s backup guide", // i18n-ignore: English editorial edition only.
+        url: "https://docs.immich.app/administration/backup-and-restore/",
+      },
+    ],
+  },
   miro: {
     lead: "Do you need a shared canvas, a diagram you can revise in Git or a place to run a vote? Each calls for a different tool.",
     options: {
@@ -31,17 +83,17 @@ const guides: Partial<Record<string, Reading>> = {
     },
     notes: [
       {
-        title: "Running a timed vote?",
+        title: "Running a timed vote?", // i18n-ignore: English editorial edition only.
         detail:
           "For a retrospective, try Puter Whiteboard. People can write notes privately, reveal them together and vote on what to discuss. It runs in the browser outside Agent-Native.",
-        label: "Puter Whiteboard",
+        label: "Puter Whiteboard", // i18n-ignore: English editorial edition only.
         url: "https://whiteboard.puter.com/",
       },
       {
-        title: "Before you move a board",
+        title: "Before you move a board", // i18n-ignore: English editorial edition only.
         detail:
           "Keep Miro if your team needs to revisit comments on the original board. Export a PDF for the layout and a CSV for the sticky-note text. Try rebuilding one frame and ask a teammate to edit it before moving the rest.",
-        label: "Miro’s export options",
+        label: "Miro’s export options", // i18n-ignore: English editorial edition only.
         url: "https://help.miro.com/hc/en-us/articles/360017572754-How-to-export-your-board",
       },
     ],
@@ -70,10 +122,10 @@ const guides: Partial<Record<string, Reading>> = {
     },
     notes: [
       {
-        title: "When to keep Lucidchart",
+        title: "When to keep Lucidchart", // i18n-ignore: English editorial edition only.
         detail:
           "If reviewers still edit the original document, keep it available. A PNG preserves the appearance but loses the relationships between shapes. If you need those connections, try a Visio export and check the result in a compatible editor. Recreate one branch and check that a teammate can change it before committing to a switch.",
-        label: "Lucid’s export formats",
+        label: "Lucid’s export formats", // i18n-ignore: English editorial edition only.
         url: "https://help.lucid.co/hc/en-us/articles/16324571257492-Export-or-print-a-Lucid-document",
       },
     ],

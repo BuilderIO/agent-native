@@ -54,7 +54,10 @@ export function comparisonPage(
   const title = guide
     ? titleFor(
         guide,
-        guide.apps.length === 1 ? store.freeAlternative : copy.title,
+        guide.apps.length === 1 &&
+          !(locale === "en-US" && guide.slug === "google-photos")
+          ? store.freeAlternative
+          : copy.title,
       )
     : copy.hub;
   const cover = guide ?? alternatives.at(0);
