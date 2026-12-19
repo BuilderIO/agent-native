@@ -270,7 +270,7 @@ export function featureReport(slug: string): FeatureGrid | undefined {
   };
 }
 export const evidenceUrl =
-  "https://github.com/BuilderIO/agent-native/blob/SteveSewell/store-eight-page-pilot/packages/docs/scripts/store-evidence/README.md";
+  "https://github.com/BuilderIO/agent-native/blob/8d2ababeb3ccc12faacbbdcccf6f614eb702bdf7/packages/docs/scripts/store-evidence/README.md";
 export const evidenceNote =
   "Checks indicate support confirmed in testing or from project and extension sources. Expand a row for evidence and limitations.";
 export function featureReportMarkdown(slug: string) {
