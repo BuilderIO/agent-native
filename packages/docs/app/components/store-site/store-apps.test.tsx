@@ -8,7 +8,13 @@ import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 import frFR from "../../i18n/fr-FR";
 import { ShellSettledProvider } from "../../shell-ready";
 import { AppDetail, StoreApps } from "./store-apps";
-import { apps, firstPartyNames, storeApps } from "./store-content";
+import {
+  apps,
+  featuredApps,
+  firstPartyNames,
+  homeRows,
+  storeApps,
+} from "./store-content";
 import { STORE_META, storeAppsMeta } from "./store-meta";
 import { Rail } from "./store-rail";
 
@@ -71,6 +77,74 @@ it("shows each app once and accepts a localized category in search", () => {
     });
     expect(links()).toContain(`/fr-fr/apps/store/${id}/`);
   }
+});
+
+it("hydrates curated Featured links, then keeps one selection across the homepage and Store tabs", async () => {
+  vi.resetModules();
+  // Force the visit order to favor apps outside the prerendered four.
+  let draw = 1;
+  const random = vi
+    .spyOn(Math, "random")
+    .mockImplementation(() => (draw -= 0.0001));
+  onTestFinished(() => random.mockRestore());
+  const { StoreApps: VisitStore } = await import("./store-apps");
+  const { FeaturedApps } = await import("./store-tiles");
+  const { ShellSettledProvider: Settled } = await import("../../shell-ready");
+  random.mockRestore();
+
+  const page = (mounted: boolean) => (
+    <Settled value={mounted}>
+      <MemoryRouter initialEntries={["/apps/"]}>
+        <VisitStore />
+      </MemoryRouter>
+    </Settled>
+  );
+  const container = document.createElement("div");
+  container.innerHTML = renderToString(page(false));
+  document.body.append(container);
+  const links = (root: Element) =>
+    Array.from(
+      root.querySelectorAll<HTMLAnchorElement>('a[href*="/apps/store/"]'),
+      (link) => link.pathname,
+    );
+  const featured = () =>
+    links(screen.getByRole("region", { name: "store.featured" }));
+  const initial = featuredApps.map(
+    (app) => "/fr-fr/apps/store/" + app.id + "/",
+  );
+  expect(featured()).toEqual(initial);
+  const view = render(page(false), { container, hydrate: true });
+  expect(featured()).toEqual(initial);
+  view.rerender(page(true));
+  const picks = featured();
+  expect(picks).toHaveLength(4);
+  expect(picks.some((href) => !initial.includes(href))).toBe(true);
+  const promos = Array.from(
+    container.querySelectorAll<HTMLAnchorElement>(
+      '#store-tabpanel a[href*="/apps/store/"]:has(h3)',
+    ),
+    (link) => link.pathname,
+  );
+  expect(new Set(promos).size).toBe(promos.length);
+  fireEvent.click(screen.getByRole("tab", { name: "store.apps" }));
+  fireEvent.click(screen.getByRole("tab", { name: "store.discover" }));
+  expect(featured()).toEqual(picks);
+
+  const home = document.createElement("div");
+  home.innerHTML = renderToString(
+    <Settled value>
+      <MemoryRouter>
+        <FeaturedApps />
+      </MemoryRouter>
+    </Settled>,
+  );
+  const catalog = links(home);
+  expect(catalog.slice(0, 4)).toEqual(picks);
+  expect(catalog.sort()).toEqual(
+    [...featuredApps, ...homeRows]
+      .map((app) => "/fr-fr/apps/store/" + app.id + "/")
+      .sort(),
+  );
 });
 
 it("keeps Zen and Zed in large tiles and branded apps in rows after hydration", () => {

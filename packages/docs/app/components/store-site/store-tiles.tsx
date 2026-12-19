@@ -4,8 +4,9 @@ import { Link } from "react-router";
 
 import { type App, appScreenshots } from "./store-content";
 import { listingText } from "./store-listing-copy";
-import { featuredTiles, type TileTheme } from "./store-palettes";
+import type { TileTheme } from "./store-palettes";
 import { Rail } from "./store-rail";
+import { useFeaturedShelf } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
 
 const asset = "/store-preview/icons/";
@@ -45,7 +46,7 @@ export function FeatureCard({
   image,
   dimensions,
   eager = false,
-  featured,
+  placement,
   closeUp,
   badge,
   action,
@@ -57,11 +58,12 @@ export function FeatureCard({
   image: string;
   dimensions?: { width: number; height: number };
   eager?: boolean;
-  featured?: boolean;
+  placement?: "home" | "discover";
   closeUp?: ReactNode;
   badge?: ReactNode;
   action: string;
 }) {
+  const featured = placement === "discover";
   return (
     <Link
       data-an-prefetch="viewport"
@@ -69,7 +71,7 @@ export function FeatureCard({
       className={`group @container block h-full overflow-hidden rounded-2xl bg-linear-to-br no-underline hover:no-underline ${theme.surface}`}
     >
       <div
-        className={`flex h-full ${featured ? "relative flex-col gap-4 px-4 pt-4 @min-[390px]:min-h-[clamp(180px,30cqw,300px)] @min-[390px]:justify-center @min-[390px]:py-6 @min-[390px]:ps-[5%] @min-[390px]:pe-[calc(60%+clamp(16px,3cqw,32px))]" : "min-h-[215px] items-center justify-between gap-[3cqw] p-[5cqw] @min-[470px]:min-h-[255px]"} ${closeUp ? "@max-[500px]:flex-col-reverse @max-[500px]:gap-5" : ""}`}
+        className={`flex h-full ${featured ? "relative flex-col gap-4 px-4 pt-4 @min-[390px]:min-h-[clamp(255px,30cqw,300px)] @min-[390px]:justify-center @min-[390px]:py-6 @min-[390px]:ps-[5%] @min-[390px]:pe-[calc(60%+clamp(16px,3cqw,32px))]" : "min-h-[215px] items-center justify-between gap-[3cqw] p-[5cqw] @min-[470px]:min-h-[255px]"} ${closeUp ? "@max-[500px]:flex-col-reverse @max-[500px]:gap-5" : ""}`}
       >
         <div
           className={`flex ${featured ? "" : "w-[44%]"} min-w-0 flex-col items-start gap-3 ${closeUp ? "@max-[500px]:w-full" : ""}`}
@@ -78,7 +80,9 @@ export function FeatureCard({
             {closeUp && badge}
             {name}
           </h3>
-          <p className="m-0 text-[clamp(13px,3cqw,16px)] leading-snug">
+          <p
+            className={`m-0 text-[clamp(13px,3cqw,16px)] leading-snug ${featured ? "@max-[390px]:min-h-[2lh]" : ""}`}
+          >
             {summary}
           </p>
           <span
@@ -100,7 +104,7 @@ export function FeatureCard({
               className={
                 featured
                   ? "absolute inset-0 block size-full rounded-t-lg object-cover object-top shadow-xl"
-                  : "mx-auto block max-h-[40cqw] max-w-full rounded-lg shadow-xl"
+                  : `mx-auto block max-w-full rounded-lg shadow-xl ${placement === "home" ? "max-h-[30cqw]" : "max-h-[40cqw]"}`
               }
             />
           )}
@@ -116,12 +120,12 @@ export function PromoTile({
   app,
   theme,
   eager,
-  featured,
+  placement,
 }: {
   app: App;
   theme: TileTheme;
   eager?: boolean;
-  featured?: boolean;
+  placement?: "home" | "discover";
 }) {
   const t = useT();
   const path = useStorePath();
@@ -134,7 +138,7 @@ export function PromoTile({
       image={appScreenshots(app)[0]?.src ?? asset + app.icon}
       dimensions={appScreenshots(app)[0]}
       eager={eager}
-      featured={featured}
+      placement={placement}
       action={t("store.view")}
     />
   );
@@ -199,18 +203,22 @@ export function Shelf({
 export const rowGrid = "grid gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3";
 
 export function FeaturedApps({ discover = false }: { discover?: boolean }) {
+  const { tiles, rows } = useFeaturedShelf();
   return (
-    <Rail featured={discover}>
-      {featuredTiles.map(({ item: app, theme }, index) => (
-        <PromoTile
-          key={app.id}
-          app={app}
-          theme={theme}
-          featured={discover}
-          eager={discover && index === 0}
-        />
-      ))}
-    </Rail>
+    <>
+      <Rail featured={discover}>
+        {tiles.map(({ item: app, theme }, index) => (
+          <PromoTile
+            key={app.id}
+            app={app}
+            theme={theme}
+            placement={discover ? "discover" : "home"}
+            eager={discover && index === 0}
+          />
+        ))}
+      </Rail>
+      {!discover && <AppRows list={rows} scroll />}
+    </>
   );
 }
 

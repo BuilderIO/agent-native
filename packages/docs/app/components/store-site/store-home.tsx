@@ -18,9 +18,8 @@ import { Fingerprint } from "./home-fingerprint";
 import { AppPlayer, FeatureRow, LiveFilm } from "./home-media";
 import { DirectRoute, ManualRoute } from "./home-routes";
 import { ModCliSection } from "./mod-cli-section";
-import { homeRows } from "./store-content";
 import { useDesktopDownloadPath, useStorePath } from "./store-site-flag";
-import { AppRows, FeaturedApps } from "./store-tiles";
+import { FeaturedApps } from "./store-tiles";
 
 import "./home.css";
 
@@ -175,7 +174,6 @@ function Catalog() {
           </Link>
         </div>
         <FeaturedApps />
-        <AppRows list={homeRows} scroll />
       </GridInner>
     </PageSection>
   );
