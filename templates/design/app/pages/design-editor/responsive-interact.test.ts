@@ -1,14 +1,19 @@
+// @vitest-environment happy-dom
+
 // oracle-change(templates/design/app/components/design/editor/InteractZoomControl.test.tsx): the Interact zoom menu is removed because the preview always fits
 // oracle-change(templates/design/app/pages/design-editor/interact-zoom.test.ts): the zoom choices went with the Interact zoom menu; the fit zoom is covered by computeInteractZoomToFit here
 import { describe, expect, it } from "vitest";
 
 import {
   canRotateInteractDevice,
+  computeInteractBottomInset,
   computeInteractZoomToFit,
   DEFAULT_INTERACT_DEVICE_PRESET,
   DEFAULT_INTERACT_FORMAT,
+  findInteractToolbar,
   findSelectableInteractDevicePreset,
   INTERACT_CUSTOM_DEVICE_NAME,
+  mutationsTouchInteractToolbar,
   resolveInteractDeviceForScreen,
   resolveInteractFixedSize,
   resolveInteractPreviewSize,
@@ -17,6 +22,64 @@ import {
 } from "./responsive-interact";
 
 // oracle-change: removed DesignCanvas and DesignEditor source greps; the Interact device-choice cases remain
+
+describe("computeInteractBottomInset", () => {
+  it("is the part of the container the dock overlaps", () => {
+    expect(computeInteractBottomInset(913, 843)).toBe(70);
+  });
+
+  it("is 0 without a dock or when the dock is below the container", () => {
+    expect(computeInteractBottomInset(913, null)).toBe(0);
+    expect(computeInteractBottomInset(600, 843)).toBe(0);
+  });
+
+  it("never exceeds the container height", () => {
+    expect(computeInteractBottomInset(913, 0, 500)).toBe(500);
+  });
+});
+
+describe("Interact toolbar lookup", () => {
+  it("finds the toolbar inside the dock, not the Ask Agent bar", () => {
+    const root = document.createElement("div");
+    document.body.appendChild(root);
+    const dock = document.createElement("div");
+    dock.setAttribute("data-design-bottom-toolbar-dock", "");
+    const askAgentBar = document.createElement("div");
+    dock.appendChild(askAgentBar);
+    root.appendChild(dock);
+    expect(findInteractToolbar(root)).toBeNull();
+    const toolbar = document.createElement("div");
+    toolbar.setAttribute("data-design-bottom-toolbar", "");
+    dock.appendChild(toolbar);
+    expect(findInteractToolbar(root)).toBe(toolbar);
+    root.remove();
+    expect(findInteractToolbar(root)).toBeNull();
+  });
+
+  it("reacts only to mutations that add or remove the toolbar", () => {
+    const toolbar = document.createElement("div");
+    toolbar.setAttribute("data-design-bottom-toolbar", "");
+    const wrapper = document.createElement("div");
+    wrapper.appendChild(toolbar);
+    const askAgentBar = document.createElement("span");
+    const none: Node[] = [];
+    expect(
+      mutationsTouchInteractToolbar([
+        { addedNodes: [askAgentBar], removedNodes: none },
+      ]),
+    ).toBe(false);
+    expect(
+      mutationsTouchInteractToolbar([
+        { addedNodes: [toolbar], removedNodes: none },
+      ]),
+    ).toBe(true);
+    expect(
+      mutationsTouchInteractToolbar([
+        { addedNodes: none, removedNodes: [wrapper] },
+      ]),
+    ).toBe(true);
+  });
+});
 
 describe("computeInteractZoomToFit", () => {
   it("keeps 100% when the device already fits the available space", () => {
