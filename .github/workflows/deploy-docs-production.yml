@@ -377,6 +377,7 @@ jobs:
               ) {
                 return response;
               }
+              await response.arrayBuffer();
               const retryAfterHeader = response.headers.get('retry-after');
               const retryAfter =
                 retryAfterHeader === null || !retryAfterHeader.trim()

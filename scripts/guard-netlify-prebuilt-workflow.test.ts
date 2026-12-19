@@ -3505,6 +3505,7 @@ describe("production Netlify site concurrency guard", () => {
       const warnings: string[] = [];
       const fetched: Array<{ url: string; authorization: string }> = [];
       const delays: number[] = [];
+      let drained = 0;
       const compared: unknown[] = [];
       const readCommits: unknown[] = [];
       const fetch = async (
@@ -3520,6 +3521,10 @@ describe("production Netlify site concurrency guard", () => {
           headers: {
             get: (name: string) =>
               name === "retry-after" ? (next.retryAfter ?? null) : null,
+          },
+          arrayBuffer: async () => {
+            drained += 1;
+            return new ArrayBuffer(0);
           },
           json: async () => next.body,
         };
@@ -3592,6 +3597,7 @@ describe("production Netlify site concurrency guard", () => {
         warnings,
         fetched,
         delays,
+        drained: () => drained,
         compared,
         readCommits,
       };
@@ -3723,6 +3729,7 @@ describe("production Netlify site concurrency guard", () => {
       "Netlify site site-fw lookup failed with HTTP 503.",
     ]);
     assert.equal(failedLookup.fetched.length, 3);
+    assert.equal(failedLookup.drained(), 2);
     // A 429 is retried on Retry-After (seconds or HTTP date, capped) and
     // recovers once Netlify stops limiting the lookup.
     const rateLimitedThenRecovered = await runLiveCheck({
@@ -3738,22 +3745,21 @@ describe("production Netlify site concurrency guard", () => {
     assert.equal(rateLimitedThenRecovered.outputs.current, "true");
     assert.deepEqual(rateLimitedThenRecovered.failures, []);
     assert.equal(rateLimitedThenRecovered.fetched.length, 6);
+    assert.equal(rateLimitedThenRecovered.drained(), 5);
     assert.deepEqual(
       rateLimitedThenRecovered.delays,
       [7_000, 120_000, 8_000, 16_000, 32_000],
     );
-    const dateDelay = (
-      await runLiveCheck({
-        responses: [
-          {
-            status: 429,
-            retryAfter: new Date(Date.now() + 30_000).toUTCString(),
-          },
-          liveDeploy(liveTitle),
-        ],
-      })
-    ).delays[0]!;
-    assert.ok(dateDelay > 20_000 && dateDelay <= 30_000);
+    // A past HTTP date means no wait; a header that is neither seconds nor a
+    // date falls back to the nonzero backoff.
+    const delayFor = async (retryAfter: string) =>
+      (
+        await runLiveCheck({
+          responses: [{ status: 429, retryAfter }, liveDeploy(liveTitle)],
+        })
+      ).delays[0]!;
+    assert.equal(await delayFor("Wed, 21 Oct 2015 07:28:00 GMT"), 0);
+    assert.equal(await delayFor("soon"), 2_000);
     // Exhausting the 429 budget fails closed instead of reporting current.
     const rateLimitedForever = await runLiveCheck({
       responses: [{ status: 429, retryAfter: "1" }],
@@ -3763,6 +3769,7 @@ describe("production Netlify site concurrency guard", () => {
       "Netlify site site-fw lookup failed with HTTP 429.",
     ]);
     assert.equal(rateLimitedForever.fetched.length, 6);
+    assert.equal(rateLimitedForever.drained(), 5);
     assert.deepEqual(rateLimitedForever.compared, []);
     const deniedLookup = await runLiveCheck({ responses: [{ status: 401 }] });
     assert.deepEqual(deniedLookup.failures, [
@@ -3827,6 +3834,7 @@ describe("production Netlify site concurrency guard", () => {
       const delays: number[] = [];
       const outputs: string[] = [];
       let fetchCount = 0;
+      let drained = 0;
       const fakeProcess = {
         env: { NETLIFY_AUTH_TOKEN: "netlify-token", GITHUB_OUTPUT: "out" },
         exitCode: undefined as number | undefined,
@@ -3856,6 +3864,10 @@ describe("production Netlify site concurrency guard", () => {
               get: (name: string) =>
                 name === "retry-after" ? (next.retryAfter ?? null) : null,
             },
+            arrayBuffer: async () => {
+              drained += 1;
+              return new ArrayBuffer(0);
+            },
             text: async () => text,
           };
         },
@@ -3881,6 +3893,7 @@ describe("production Netlify site concurrency guard", () => {
         outputs,
         errors,
         fetchCount,
+        drained,
         exitCode: fakeProcess.exitCode,
       };
     };
@@ -3895,6 +3908,7 @@ describe("production Netlify site concurrency guard", () => {
     ]);
     assert.equal(recovered.exitCode, undefined);
     assert.equal(recovered.fetchCount, 6);
+    assert.equal(recovered.drained, 5);
     assert.deepEqual(recovered.delays, [3_000, 2_000, 120_000, 4_000, 5_000]);
     assert.match(recovered.outputs.join(""), /was_stopped=false/);
     assert.match(recovered.outputs.join(""), /cutover_acquired=false/);
@@ -3902,6 +3916,7 @@ describe("production Netlify site concurrency guard", () => {
     const exhausted = await runPause([{ status: 429, retryAfter: "1" }]);
     assert.equal(exhausted.exitCode, 1);
     assert.equal(exhausted.fetchCount, 6);
+    assert.equal(exhausted.drained, 5);
     assert.match(exhausted.errors.join("\n"), /failed with HTTP 429/);
     assert.deepEqual(exhausted.outputs, []);
   });

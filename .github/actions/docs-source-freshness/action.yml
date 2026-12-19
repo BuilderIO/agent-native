@@ -79,6 +79,7 @@ runs:
                   ? attempt < maxRateLimitAttempts
                   : response.status >= 500 && attempt < maxOtherAttempts;
               if (!retryable) break;
+              await response.arrayBuffer();
               await new Promise((resolve) => setTimeout(resolve, retryDelayMs(response, attempt)));
             }
             if (!response.ok) {
