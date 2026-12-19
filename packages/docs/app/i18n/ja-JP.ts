@@ -2,6 +2,8 @@ import type { PluralLocaleMessages } from "./en-US";
 
 const jaJP = {
   alternatives: {
+    intro:
+      "作業に合うツールを探して、乗り換えで変わる点や Mod で追加できる機能を確認できます。",
     linkTitle: "{{product}} の代替アプリ",
     hub: "オープンソースの代替アプリ",
     title: "{{product}} に代わるオープンソースアプリ",

@@ -1,5 +1,6 @@
 import type en from "../../i18n/en-US";
 import type { DocsLocale } from "../docs-locale";
+import { alternativeGuide } from "./store-alternative-guides";
 import {
   alternatives,
   alternativesPath,
@@ -50,7 +51,12 @@ export function comparisonPage(
         ? copy.diagram.title
         : label.replace("{{product}}", entry.name),
     );
-  const title = guide ? titleFor(guide, copy.title) : copy.hub;
+  const title = guide
+    ? titleFor(
+        guide,
+        guide.apps.length === 1 ? store.freeAlternative : copy.title,
+      )
+    : copy.hub;
   const cover = guide ?? alternatives.at(0);
   if (!cover) throw new Error("The alternatives hub needs a featured guide");
   const primary =
@@ -60,13 +66,15 @@ export function comparisonPage(
       "Missing switching advice for " + guide.slug + " in " + locale,
     );
   }
+  const reading =
+    locale === "en-US" && guide ? alternativeGuide(guide.slug) : undefined;
   const trial = guide
     ? copy.trials[guide.slug as keyof typeof copy.trials]
-    : store.tagline;
+    : copy.intro;
   const description =
     guide?.slug === "excel"
       ? trial + " " + store.univerLimit
-      : (choice?.lead ?? trial);
+      : (choice?.lead ?? reading?.lead ?? trial);
   const guideCopy: Partial<Record<string, { task: string }>> = store.modGuides;
   const summaries: Partial<Record<string, string>> = store.modSummaries;
   const apps = guide
@@ -101,9 +109,8 @@ export function comparisonPage(
     ? apps.map((app) => ({
         name: app.name,
         path: "/apps/store/" + app.id + "/",
-        description: decision
-          ? listingText(app.id, store).summary
-          : listingText(app.id, store).description,
+        description:
+          reading?.options[app.id]?.fit ?? listingText(app.id, store).summary,
         features:
           locale === "en-US" ? listingCopy(app.id)?.features : undefined,
         image:
@@ -127,6 +134,7 @@ export function comparisonPage(
     tasks,
     locale,
     choice,
+    reading,
     decision,
     reverse:
       guide?.slug === "tldraw" && choice

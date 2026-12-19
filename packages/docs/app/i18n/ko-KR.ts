@@ -2,6 +2,8 @@ import type { PluralLocaleMessages } from "./en-US";
 
 const koKR = {
   alternatives: {
+    intro:
+      "작업에 맞는 도구를 찾고, 전환할 때 달라지는 점과 모드로 추가할 수 있는 기능을 살펴보세요.",
     linkTitle: "{{product}} 대안",
     hub: "오픈 소스 대안",
     title: "{{product}} 대체 오픈 소스 앱",

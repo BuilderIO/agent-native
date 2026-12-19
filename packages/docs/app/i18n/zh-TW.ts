@@ -1,5 +1,7 @@
 const messages = {
   alternatives: {
+    intro:
+      "尋找適合工作的工具，了解轉換工具後有哪些變化，以及能透過模組新增哪些功能。",
     linkTitle: "{{product}} 的替代方案",
     hub: "開放原始碼替代方案",
     title: "{{product}} 的開放原始碼替代方案",

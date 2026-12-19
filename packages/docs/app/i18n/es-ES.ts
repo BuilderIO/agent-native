@@ -2,6 +2,8 @@ import type { PluralLocaleMessages } from "./en-US";
 
 const esES = {
   alternatives: {
+    intro:
+      "Encuentra herramientas para tu trabajo, descubre qué cambia al migrar y explora las funciones que puedes añadir con mods.",
     linkTitle: "Alternativas a {{product}}",
     hub: "Alternativas de código abierto",
     title: "Alternativas de código abierto a {{product}}",

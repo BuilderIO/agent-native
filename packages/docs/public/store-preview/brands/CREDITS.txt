@@ -1,0 +1,56 @@
+figma.png — https://static.figma.com/app/icon/2/icon-256.png
+photoshop.png — https://www.adobe.com/federal/assets/svgs/photoshop-64.svg
+google-photos.png — Apple App Store https://apps.apple.com/us/app/id962194608 (artworkUrl512) — https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d4/fa/53/d4fa533a-82cd-f6c2-4479-d6ee13ab333b/Photos-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/512x512bb.jpg
+miro.png — Miro homepage icon https://miro.com/ — https://framerusercontent.com/images/6FBG66PBxjV2QFaDfIdUi5mi9A.png
+illustrator.png — https://www.adobe.com/federal/assets/svgs/illustrator-64.svg
+lightroom.png — https://www.adobe.com/federal/assets/svgs/lightroom-64.svg
+indesign.png — https://www.adobe.com/federal/assets/svgs/indesign-64.svg
+midjourney.png — Site icon via Google favicon service. https://www.google.com/s2/favicons?domain=midjourney.com&sz=256
+tinypng.png — https://tinypng.com/images/apple-touch-icon.png
+autocad.png — Apple App Store https://apps.apple.com/us/app/id393149734 (artworkUrl512) — https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/76/87/7f/76877f05-07d8-de8b-274c-6681f3ace41f/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg
+solidworks.png — Site icon via Google favicon service. https://www.google.com/s2/favicons?domain=solidworks.com&sz=256
+substance-3d-painter.png — https://www.adobe.com/cc-shared/assets/img/product-icons/svg/substance-3d-painter-64.svg
+substance-3d-designer.png — https://www.adobe.com/cc-shared/assets/img/product-icons/svg/substance-3d-designer-64.svg
+tldraw.png — https://www.tldraw.com/apple-touch-icon.png
+pixelmator.png — Apple App Store https://apps.apple.com/us/app/id6746662575 (artworkUrl512) — https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0f/70/80/0f7080d6-595f-99a0-cac6-33e026ccab0f/PixelmatorPro-0-1x_U007epad-0-0-0-1-0-0-P3-85-220-0.png/512x512bb.jpg
+conductor.png · https://www.conductor.build/icon.png
+vs-code.png · Visual Studio Code for macOS, bundled Contents/Resources/Code.icns · https://code.visualstudio.com/
+cursor.png · Cursor for macOS, bundled Contents/Resources/Cursor.icns · https://cursor.com/
+warp.png · https://www.warp.dev/favicon-96x96.png
+claude-code.png · https://anthropic.gallerycdn.vsassets.io/extensions/anthropic/claude-code/2.1.353/1797626542249/Microsoft.VisualStudio.Services.Icons.Default
+manus.png · https://apps.apple.com/us/app/manus-ai-agent-automation/id6740909540 · https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1f/24/f0/1f24f02c-6f19-f0e8-c3f3-4ce81e4e736b/IconManus-0-0-1x_U007epad-0-1-0-sRGB-0-85-220.png/512x512bb.jpg
+ableton-live.png · https://cdn-resources.ableton.com/80bA26cPQ1hEJDFjpUKntxfqdmG3ZykO/static/images/apple-touch-icon.fb3597184cb0.png
+sibelius.png · https://apps.apple.com/us/app/sibelius/id1503221259 · https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/02/ff/1d/02ff1d49-780f-f34d-0524-0d8be5f1ff7e/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg
+audition.png · https://www.adobe.com/cc-shared/assets/img/product-icons/svg/audition-64.svg
+after-effects.png · https://www.adobe.com/cc-shared/assets/img/product-icons/svg/after-effects-40.svg
+final-cut-pro.png · https://apps.apple.com/us/app/final-cut-pro/id424389933 · https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/af/31/ab/af31ab65-ed6c-24b6-21ee-912cb6586f55/AppIcon-0-85-220-0-6-0-0-2x-sRGB-0-0-0-0-0.png/512x512bb.png
+premiere-pro.png · https://www.adobe.com/cc-shared/assets/img/product-icons/svg/premiere-pro-64.svg
+capcut.png · https://sf16-web-tos-buz.capcutcdn-us.com/obj/capcut-web-buz-tx2/common/images/lv_web-2.ico
+notion.png · https://apps.apple.com/us/app/notion-notes-tasks-ai/id1232780281 · https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/07/76/b9/0776b948-de2f-a297-6382-c6f48362e57d/AppIconProd-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/512x512bb.jpg
+apple-notes.png · https://apps.apple.com/us/app/notes/id1110145109 · https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e8/53/65/e853659a-0888-7264-743e-0e3875d1505f/notesCalistoga-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg
+word.png · https://apps.apple.com/us/app/microsoft-word/id462054704 · https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5a/ab/7a/5aab7a3c-27db-3a86-de7e-e0c81f2e4a93/Word_macOS-0-0-85-220-0-0-0-6-0-2x.png/512x512bb.png
+excel.png · https://apps.apple.com/us/app/microsoft-excel/id462058435 · https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/34/0f/f9/340ff9cd-8135-2a38-795f-ab645509e6b9/Excel_macOS-0-0-85-220-0-0-0-6-0-2x.png/512x512bb.png
+google-sheets.png · https://apps.apple.com/us/app/google-sheets/id842849113 · https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7c/fc/ec/7cfcecca-79c9-58f7-d307-84d151801a89/sheets_2026q3_ios-0-0-1x_U007epad-0-0-0-1-0-0-0-0-85-220.png/512x512bb.jpg
+powerpoint.png · https://apps.apple.com/us/app/microsoft-powerpoint/id462062816 · https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/59/97/0d/59970d79-a40f-fce2-e9aa-9abf3dc4b251/Powerpoint_macOS-0-0-85-220-0-0-0-6-0-2x.png/512x512bb.png
+pitch.png · https://apps.apple.com/us/app/pitch-collaborate-on-decks/id1551335606 · https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/80/0c/9d/800c9dfe-0054-d8c0-1dea-b1021dcfbc1d/AppIcon-release-0-0-1x_U007ephone-0-1-sRGB-85-220.png/512x512bb.jpg
+acrobat.png · https://www.adobe.com/cc-shared/assets/img/product-icons/svg/acrobat-pro-64.svg
+onenote.png · https://apps.apple.com/us/app/microsoft-onenote/id784801555 · https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/db/c5/dadbc53a-95aa-06de-5014-bf918574550f/OneNote_macOS-0-0-85-220-0-0-0-6-0-2x.png/512x512bb.png
+typora.png · https://typora.io/img/icon_256x256.png
+google-docs.png · https://apps.apple.com/us/app/google-docs/id842842640 · https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/87/55/87/87558771-2947-362c-b5c8-d6724c2f4b42/docs_2026_ios-0-0-1x_U007epad-0-0-0-1-0-0-0-0-85-220.png/512x512bb.jpg
+tableplus.png — https://tableplus.com/resources/favicons/apple-icon-152x152.png
+amplitude.png — https://amplitude.com/nextjs-public/favicon/apple-touch-icon.png
+dbdiagram-io.png — https://dbdiagram.io/landing/assets/logo-UzR4BxSc.svg
+lucidchart.png — https://apps.apple.com/us/app/lucidchart/id611543423?uo=4 — https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e3/45/68/e34568e8-bd92-5a3a-9a8d-6eca4f0e09a0/Lucidchart-AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg
+omnigraffle.png — https://www.omnigroup.com/assets/img/icons/omnigraffle.svg
+datagrip.png — https://resources.jetbrains.com/storage/products/company/brand/logos/DataGrip_icon.svg
+arc.png — https://arc.net/arc-logo.png
+google-chrome.png — /Applications/Google Chrome.app/Contents/Resources/app.icns
+finder.png — /System/Library/CoreServices/Finder.app/Contents/Resources/Finder.icns
+dropbox.png — https://apps.apple.com/us/app/dropbox-cloud-storage-backup/id327630330?uo=4 — https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e1/9d/6d/e19d6d33-1136-9099-83b5-671a270a9bf2/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg
+chatgpt.png — https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4 — https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/79/d5/73/79d57389-3bdc-2667-60a5-bdbfe128f6a5/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/512x512bb.jpg
+superhuman.png — /Applications/Superhuman.app/Contents/Resources/icon.icns
+outlook.png — https://apps.apple.com/us/app/microsoft-outlook/id985367838?mt=12&uo=4 — https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/58/e7/f9/58e7f901-1547-8843-2e99-6e622bd29dd9/Outlook_macOS-0-0-85-220-0-0-0-6-0-2x.png/512x512bb.png
+loom.png — https://cdn.loom.com/assets/favicons-loom/android-chrome-192x192.png
+gmail.png — https://apps.apple.com/us/app/gmail-email-by-google/id422689480?uo=4 — https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1c/e8/97/1ce897e9-f41e-1997-be2c-7e59182a76ea/gmail_2026_ios-0-0-1x_U007epad-0-0-0-1-0-0-0-0-85-220.png/512x512bb.jpg
+google-calendar.png — https://apps.apple.com/us/app/google-calendar-get-organized/id909319292?uo=4 — https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/90/21/15/9021150d-fd09-9f00-6824-bb2f356c95fc/calendar_2026_ios-0-0-1x_U007epad-0-0-0-1-0-0-0-0-85-220.png/512x512bb.jpg
+todoist.png — https://apps.apple.com/us/app/todoist-to-do-list-calendar/id585829637?mt=12&uo=4 — https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a2/db/3c/a2db3cf8-6c3c-6aa8-1eff-7100c412db6d/AppIcon-0-0-85-220-0-0-6-0-2x.png/512x512bb.png

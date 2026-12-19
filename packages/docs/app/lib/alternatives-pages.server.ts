@@ -34,7 +34,7 @@ export function buildAlternativesPages(
         tasks,
         choice,
         decision,
-        primaryId,
+        reading,
         reverse,
       } = comparisonPage(locale, messages[locale], guide);
       const trial =
@@ -42,9 +42,6 @@ export function buildAlternativesPages(
       const diagram = messages[locale].alternatives.diagram;
       const sample = (label: string, file: string) =>
         `[${label}](https://www.agent-native.com/store-preview/samples/${file})`;
-      const download = isLinuxOnly(primaryId)
-        ? messages[locale].downloadPage.platforms.linux.primary
-        : store.download;
       return {
         title,
         path: sitePathForLocale(path, locale),
@@ -113,20 +110,53 @@ export function buildAlternativesPages(
           ...(decision
             ? ["## " + decision.customize, decision.example, ""]
             : []),
-          ...items.map(
-            (item) =>
-              "- [" +
-              item.name +
-              "](" +
-              url(item.path) +
-              ") · " +
-              item.description +
-              (item.source
-                ? " [" + store.source + "](" + item.source + ")"
-                : "") +
-              (item.features?.map((feature) => "\n  - " + feature).join("") ??
-                ""),
-          ),
+          ...(reading?.notes.flatMap((note) => [
+            "## " + note.title,
+            "",
+            note.detail,
+            "",
+            "[" + note.label + "](" + note.url + ")",
+            "",
+          ]) ?? []),
+          ...items.flatMap((item) => {
+            const app = guide?.apps.find((entry) => entry.name === item.name);
+            const option = app && reading?.options[app.id];
+            return [
+              (app ? "## " : "- ") +
+                "[" +
+                item.name +
+                "](" +
+                url(item.path) +
+                ")",
+              item.description,
+              ...(option
+                ? [
+                    option.detail,
+                    ...(option.example
+                      ? ["", "```", option.example, "```"]
+                      : []),
+                  ]
+                : (item.features?.map((feature) => "- " + feature) ?? [])),
+              ...(app
+                ? [
+                    "[" +
+                      (isLinuxOnly(app.id)
+                        ? messages[locale].downloadPage.platforms.linux.primary
+                        : store.modDetail.get) +
+                      " · " +
+                      item.name +
+                      "](" +
+                      url("/download") +
+                      storeDownloadHash({ type: "app", id: app.id }) +
+                      ")",
+                  ]
+                : []),
+              ...(item.source
+                ? ["[" + store.source + "](" + item.source + ")"]
+                : []),
+              "",
+            ];
+          }),
           ...(choice && tasks.length
             ? [
                 customizationLabel(choice.columns[0]),
@@ -142,13 +172,6 @@ export function buildAlternativesPages(
               : name;
             return `- ${host} · ${label} · ${summary}`;
           }),
-          "",
-          "[" +
-            download +
-            "](" +
-            url("/download") +
-            (guide ? storeDownloadHash({ type: "app", id: primaryId }) : "") +
-            ")",
           "",
         ].join("\n"),
       };
