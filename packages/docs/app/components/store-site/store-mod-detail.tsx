@@ -255,7 +255,9 @@ function WorkedExample({ value }: { value: ModExample }) {
           <button
             type="button"
             className="cursor-pointer rounded-lg border border-solid border-[var(--b-border-default)] px-4 py-2 text-sm font-medium hover:bg-[var(--b-bg-raised)]"
-            onClick={async () => setCopied(await copyText(sample))}
+            onClick={() => {
+              void copyText(sample).then(setCopied);
+            }}
           >
             {value.language ? "Copy code" : "Copy sample data"}
           </button>

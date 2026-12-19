@@ -318,7 +318,7 @@ it.each([
     </MemoryRouter>,
   );
   const first = screen.getAllByRole("link")[0];
-  expect(first?.textContent).toMatch(
+  expect(first.textContent).toMatch(
     term === "Merge shades"
       ? /^Merge shades/
       : term === "Tidy diagram"
