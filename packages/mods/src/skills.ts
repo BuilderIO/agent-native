@@ -53,5 +53,6 @@ export function installSkills(
   );
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Failure(1, "Skill installer failed");
-  return { skills: skillNames };
+  // The interactive installer prints its own outcome and exits zero even on cancellation.
+  return yes ? { skills: skillNames } : {};
 }
