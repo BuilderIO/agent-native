@@ -201,6 +201,21 @@ test("a failed ref update cannot turn verification into publication or replay an
   rmSync(lock);
   assert.equal(run(["status"]).commit, one.commit);
 
+  git(clash.candidate, "switch", "-qc", "personal");
+  writeFileSync(file, "staged personal edit\n");
+  git(clash.candidate, "add", "item.txt");
+  writeFileSync(file, "first and second\n");
+  for (const flag of ["--verify", "--commit"]) {
+    resolve(flag, 3);
+    assert.equal(
+      git(clash.candidate, "show", ":item.txt"),
+      "staged personal edit",
+    );
+    assert.equal(git(repo, "rev-parse", one.branch), one.commit);
+  }
+  git(clash.candidate, "switch", "-q", "--detach");
+  git(clash.candidate, "add", "item.txt");
+
   writeFileSync(file, "first and second revised\n");
   resolve("--commit", 3);
   assert.equal(resolve("--verify").state, "verified");

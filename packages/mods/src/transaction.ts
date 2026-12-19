@@ -231,11 +231,7 @@ export function project(dir: string) {
     const resolving = mode === "commit";
     const dir = o.workspace;
     guard(o);
-    check(
-      realpathSync(dir) === dir && rootOf(dir).common === common,
-      "Invalid operation checkout",
-      3,
-    );
+    checkCandidate(o);
     while (o.steps.length) {
       const step = o.steps[0];
       check(step, "Missing operation step", 3);
@@ -387,14 +383,13 @@ export function project(dir: string) {
       "Record source mod stack",
     );
     rmSync(payloadIndex, { force: true });
+    checkCandidate(o);
     const answer = publish(o, result);
     finishPublished(o);
     return answer;
   }
-  function finishPublished(o: Operation) {
+  function checkCandidate(o: Operation, published = false) {
     const dir = o.workspace;
-    if (!existsSync(dir)) return;
-    const base = o.expected || o.head;
     const checkout = rootOf(dir);
     const current = git(dir, ["rev-parse", "HEAD"]);
     check(
@@ -402,10 +397,19 @@ export function project(dir: string) {
         checkout.root === dir &&
         checkout.common === common &&
         git(dir, ["rev-parse", "--abbrev-ref", "HEAD"]) === "HEAD" &&
-        (current === base || current === o.cursor),
-      "Mods published, but the candidate checkout changed. Review " + dir,
+        (current === (o.expected || o.head) ||
+          (published && current === o.cursor)),
+      published
+        ? "Mods published, but the candidate checkout changed. Review " + dir
+        : "Candidate checkout changed. Review " + dir,
       3,
     );
+    return current;
+  }
+  function finishPublished(o: Operation) {
+    const dir = o.workspace;
+    if (!existsSync(dir)) return;
+    const current = checkCandidate(o, true);
     // The detached checkout still points at the original base. Move only
     // its HEAD to the checked payload so Git can remove it without force.
     if (current !== o.cursor)
@@ -544,6 +548,7 @@ export function project(dir: string) {
           !(e instanceof Failure && e.code === 4) &&
           (!op.result || target() !== op.result)
         ) {
+          checkCandidate(op);
           git(root, ["worktree", "remove", "--force", workspace]);
           rmSync(join(common, "agent-native", id + ".index"), { force: true });
         }
