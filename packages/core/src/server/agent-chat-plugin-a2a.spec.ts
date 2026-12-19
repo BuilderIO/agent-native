@@ -195,10 +195,18 @@ vi.mock("./social-og-image.js", () => ({
 }));
 
 import { extractA2APersistedMutationReceipts } from "../a2a/artifact-response.js";
+import { AGENT_TEAM_PROCESS_RUN_PATH } from "../agent/durable-background.js";
+import * as agentEngineModule from "../agent/engine/index.js";
 import { EngineError } from "../agent/engine/types.js";
+import * as productionAgentModule from "../agent/production-agent.js";
 import * as runManagerModule from "../agent/run-manager.js";
 import { replayCompletedTurn } from "../agent/run-manager.js";
 import { markRunAborted } from "../agent/run-store.js";
+import { signInternalToken } from "../integrations/internal-token.js";
+import {
+  CredentialStoreLookupError,
+  CredentialStoreUnavailableError,
+} from "../server/credential-provider.js";
 import { loadActionsFromStaticRegistry } from "./action-discovery.js";
 import {
   assembleA2AFinalResponse,
@@ -218,6 +226,7 @@ import {
   runA2AWithUsageLedger,
 } from "./agent-chat-plugin.js";
 import { unverifiedA2AUserError } from "./agent-chat/action-filters-a2a.js";
+import * as agentTeamsModule from "./agent-teams.js";
 
 describe("A2A receiver usage ledger", () => {
   const usage = () => ({
@@ -1603,6 +1612,77 @@ describe("typed A2A receiver failures", () => {
       expect(error.message).toContain("without a verified user");
       expect(error.message).toContain("code: permanent_precondition");
       expect(error.message).not.toContain("verified as an organization");
+    },
+  );
+});
+
+describe("agent-team processor credential-store failures", () => {
+  const closers: Array<() => void | Promise<void>> = [];
+
+  afterEach(async () => {
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+    await Promise.all(closers.splice(0).map((close) => close()));
+  });
+
+  it.each([
+    new CredentialStoreUnavailableError(
+      new Error("credential store unavailable"),
+    ),
+    new CredentialStoreLookupError(new Error("credential lookup failed")),
+  ])(
+    "does not resolve deployment credentials after an owner lookup failure",
+    async (failure) => {
+      vi.stubEnv("A2A_SECRET", "test-agent-team-secret");
+      const resolveOwnerKey = vi
+        .spyOn(productionAgentModule, "resolveOwnerEngineApiKey")
+        .mockRejectedValue(failure);
+      const resolveEngine = vi
+        .spyOn(agentEngineModule, "resolveEngine")
+        .mockRejectedValue(new Error("resolveEngine must not run"));
+      vi.spyOn(agentTeamsModule, "processAgentTeamRun").mockImplementation(
+        async (options) => {
+          await options.resolveConfig({
+            payload: { model: "test-model" } as never,
+            ownerEmail: "owner@example.test",
+            orgId: null,
+          });
+          return { ok: true };
+        },
+      );
+      const nitroApp = {
+        h3App: createApp(),
+        hooks: {
+          hook(name: string, callback: () => void | Promise<void>) {
+            if (name === "close") closers.push(callback);
+          },
+        },
+      };
+      createAgentChatPlugin({
+        actions: () => ({}),
+        a2aAgentDelegation: false,
+        frameworkTools: "minimal",
+        leanPrompt: true,
+        mcp: { enabled: false },
+      })(nitroApp);
+      await a2aReceiver.initPromises.at(-1);
+
+      const taskId = "task-owner-credential-store-error";
+      const response = await nitroApp.h3App.request(
+        new Request(`http://localhost${AGENT_TEAM_PROCESS_RUN_PATH}`, {
+          method: "POST",
+          headers: {
+            authorization: `Bearer ${signInternalToken(taskId)}`,
+            "content-type": "application/json",
+          },
+          body: JSON.stringify({ taskId }),
+        }),
+      );
+
+      expect(response.status).toBe(500);
+      expect(await response.json()).toEqual({ error: "process-run failed" });
+      expect(resolveOwnerKey).toHaveBeenCalledOnce();
+      expect(resolveEngine).not.toHaveBeenCalled();
     },
   );
 });
