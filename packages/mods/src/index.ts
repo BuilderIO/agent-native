@@ -20,7 +20,7 @@ import {
   remoteMod,
   summary,
   diff,
-  origin,
+  checkoutSources,
 } from "./packages.ts";
 import { installed, inventory, modInstall, repoId } from "./registry.ts";
 import { check, Failure, git, rootOf, slug } from "./runtime.ts";
@@ -51,7 +51,7 @@ Also available as npx @agent-native/mods.
   init <id> | diff [--base <ref>] | validate [dir] | publish [dir] --to <owner/repo/path> [--dry-run]
   updates enable [--daily|--weekly] | updates status | updates disable | update --check
 All commands accept --json. For skills install --json, also pass --yes.
-Add finds the mod’s installed app. Use --repo for a local checkout or installed app.
+Add finds the mod’s installed app. Use --repo <path> for a checkout or fork with a matching GitHub origin or upstream.
 A mod ref is a Store ID, a folder, owner/repo/path@ref, github:owner/repo/path or a github.com URL
 (repo, /tree/<ref>/<path> or /blob/<ref>/<path>/mod.json).`;
 const flags = {
@@ -189,20 +189,23 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     const { data, origin: catalogOrigin, reason } = await catalog(file);
     if (action === "info")
       return { mod: listing(data, first), catalogOrigin, reason };
-    const coordinate =
-      repo && existsSync(repo)
-        ? origin(rootOf(repo).root)
-        : repo?.replace(/^desktop:/, "");
-    const app =
-      data.apps.find(
-        (a) =>
-          a.id === coordinate ||
+    const sources =
+      repo && existsSync(repo) ? checkoutSources(rootOf(repo)) : undefined;
+    const coordinate = repo?.replace(/^desktop:/, "");
+    const app = data.apps.find((a) =>
+      sources
+        ? sources.matches(a.repo)
+        : a.id === coordinate ||
           a.repo.toLowerCase() === coordinate?.toLowerCase() ||
           a.aliases?.some(
             (alias) => alias.toLowerCase() === coordinate?.toLowerCase(),
           ),
-      )?.id ?? repo;
-    return { mods: search(data, p.join(" "), app), catalogOrigin, reason };
+    )?.id;
+    return {
+      mods: sources && !app ? [] : search(data, p.join(" "), app ?? repo),
+      catalogOrigin,
+      reason,
+    };
   }
   if (action === "updates") {
     count(1);
@@ -284,7 +287,8 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
         add.app +
         " or pass --repo <path>.",
     );
-  const root = rootOf(app?.root ?? repo ?? ".").root;
+  const checkout = rootOf(app?.root ?? repo ?? ".");
+  const { root } = checkout;
   if (add) {
     check(
       add.repo,
@@ -294,18 +298,16 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
       !app || app.id === add.app || app.id === repoId(add.repo),
       "Mod targets " + add.app,
     );
-    const remote = origin(root);
+    const sources = checkoutSources(checkout);
     check(
-      remote
-        ? remote.toLowerCase() === add.repo.toLowerCase()
-        : !app &&
-            (repo ||
-              (add.localBase &&
-                !git(root, ["remote"]) &&
-                git(root, ["rev-parse", "HEAD"]) === add.localBase)),
+      sources.matches(add.repo) ||
+        (!app &&
+          sources.localOnly &&
+          add.localBase &&
+          git(root, ["rev-parse", "HEAD"]) === add.localBase),
       "Mod targets " +
         add.repo +
-        ". Choose a matching install or pass --repo <path>.",
+        ". Choose a matching install or pass --repo <path> with a matching GitHub origin or upstream.",
     );
     const mods = await add.load();
     if (!v.plan && !v.json) for (const mod of mods) if (mod.url) announce(mod);

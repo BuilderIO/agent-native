@@ -5,6 +5,8 @@ description: Set up a customizable source checkout and launcher. Use when someon
 
 Example: `/an-install excalidraw`
 
+If the user already has a Git checkout and wants to mod it, skip installation. Use an-mod-add with `--repo <path>` for that folder, including custom forks.
+
 Use Node 22.18 or newer and Git. Confirm the intended upstream and apps directory. Check `npx an-mod --help`. If it lists `list --apps`, run `npx an-mod list --apps --json` and reuse the existing install. For duplicate IDs, select the CLI parent with `--dir` or use `desktop:<id>`. On macOS, `open desktop:<id>` requests a launch in the default Desktop profile. Verify the app opened. Complete Desktop changes in Desktop.
 
 For Excalidraw, check for `automatic Node 22 selection` in help. If present, let the CLI select Node 22 and Yarn Classic 1.22.22 for install and open. If unavailable or selection fails, find a local Node 22.18+ in the 22.x line and Yarn Classic 1.22.22. Use a version manager's per-command execution or prefix PATH for just those commands. Verify `node -v` and `yarn -v` there. Never change global defaults, edit shell profiles or disable engine checks. CLI 0.1.0 may warn about Node 24. If setup failed after registration, reuse the checkout and finish setup there before retrying open.
