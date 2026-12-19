@@ -1,12 +1,20 @@
 import type { AgentWebPage } from "../../../core/src/agent-web/index";
 import { sitePathForLocale, type DocsLocale } from "../components/docs-locale";
 import { alternatives } from "../components/store-site/store-alternatives-data";
-import { comparisonPage } from "../components/store-site/store-comparison";
+import {
+  customizationLabel,
+  comparisonPage,
+} from "../components/store-site/store-comparison";
 import { isLinuxOnly } from "../components/store-site/store-content";
 import { storeDownloadHash } from "../components/store-site/store-destination";
 import { isModIndexable } from "../components/store-site/store-mod-details";
 import { modName } from "../components/store-site/store-mods-copy";
 import { storeModPath } from "../components/store-site/store-pages";
+import {
+  comparisonTrial,
+  palettes,
+  drawings,
+} from "../components/store-site/store-trial-data";
 import { storeMessages as messages } from "./store-messages.server";
 
 export function buildAlternativesPages(
@@ -18,8 +26,22 @@ export function buildAlternativesPages(
     const url = (path: string) =>
       "https://www.agent-native.com" + sitePathForLocale(path, locale);
     return [undefined, ...alternatives].map((guide) => {
-      const { title, description, path, items, tasks, decision, primaryId } =
-        comparisonPage(locale, messages[locale], guide);
+      const {
+        title,
+        description,
+        path,
+        items,
+        tasks,
+        choice,
+        decision,
+        primaryId,
+        reverse,
+      } = comparisonPage(locale, messages[locale], guide);
+      const trial =
+        guide && locale === "en-US" ? comparisonTrial(guide.slug) : undefined;
+      const diagram = messages[locale].alternatives.diagram;
+      const sample = (label: string, file: string) =>
+        `[${label}](https://www.agent-native.com/store-preview/samples/${file})`;
       const download = isLinuxOnly(primaryId)
         ? messages[locale].downloadPage.platforms.linux.primary
         : store.download;
@@ -32,18 +54,64 @@ export function buildAlternativesPages(
           "",
           description,
           "",
-          ...(decision
+          ...(choice
             ? [
-                "## " + decision.test,
-                decision.trial,
+                "## Where they differ",
                 "",
-                decision.cost,
-                "[" + decision.source + "](" + decision.url + ")",
+                ...choice.rows.flatMap(([key, a, b]) => [
+                  "### " + key,
+                  "",
+                  choice.columns[0] + " · " + a,
+                  "",
+                  choice.columns[1] + " · " + b,
+                  "",
+                ]),
+                "## From people using the tools",
                 "",
-                "## " + decision.customize,
-                decision.example,
+                ...choice.voices.flatMap(({ label, url, body }) => [
+                  "[" + label + "](" + url + ")",
+                  body,
+                  "",
+                ]),
+                "## Product documentation",
+                "",
+                ...choice.sources.map(
+                  ({ label, url }) => "- [" + label + "](" + url + ")",
+                ),
                 "",
               ]
+            : []),
+          ...(guide?.slug === "tldraw"
+            ? [
+                "## " + diagram.test,
+                diagram.steps,
+                sample(diagram.original, drawings[0]),
+                sample(diagram.imported, drawings[1]),
+                "",
+                "## " + diagram.colors,
+                diagram.fix,
+                palettes[0]
+                  .map((color, i) => color + " → " + palettes[1][i])
+                  .join(" · "),
+                sample(drawings[2], drawings[2]),
+                sample(drawings[3], drawings[3]),
+                ...(reverse ? [reverse, ""] : []),
+                diagram.method,
+                "",
+              ]
+            : []),
+          ...(trial
+            ? [
+                "## " + trial.heading,
+                trial.instructions,
+                trial.check,
+                ...trial.samples.map(([label, file]) => sample(label, file)),
+                trial.caption ?? "",
+                "",
+              ]
+            : []),
+          ...(decision
+            ? ["## " + decision.customize, decision.example, ""]
             : []),
           ...items.map(
             (item) =>
@@ -59,6 +127,14 @@ export function buildAlternativesPages(
               (item.features?.map((feature) => "\n  - " + feature).join("") ??
                 ""),
           ),
+          ...(choice && tasks.length
+            ? [
+                customizationLabel(choice.columns[0]),
+                "",
+                "> " + choice.prompt,
+                "",
+              ]
+            : []),
           ...tasks.map(({ host, mod, summary }) => {
             const name = modName(mod.id);
             const label = isModIndexable(mod)

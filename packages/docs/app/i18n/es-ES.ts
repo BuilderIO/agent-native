@@ -6,7 +6,24 @@ const esES = {
     title: "Alternativas de código abierto a {{product}}",
     workflow: "Qué puedes hacer",
     compare: "Comparar",
+    diagram: {
+      title: "Comparativa de tldraw y Excalidraw",
+      test: "Las flechas siguieron unidas y los tres rellenos se volvieron grises",
+      steps:
+        "Abre uno de los archivos en su editor y arrastra el cuadro «Triage». Ambas flechas deberían acompañarlo. Copiamos los tres cuadros de Excalidraw a tldraw, guardamos los dos dibujos y volvimos a abrirlos. Se conservaron las tres etiquetas y ambas flechas siguieron al cuadro al moverlo 130 px.",
+      colors: "Cuando el color tiene un significado",
+      fix: "Los rellenos azul, violeta y verde pasaron a gris en tldraw. Cambiamos solo los rellenos en Excalidraw y repetimos la prueba. Esta vez se distinguían los tres colores. Si el color indica un estado, conserva las etiquetas.",
+      original: "Original en Excalidraw",
+      imported: "Tras pegar en tldraw",
+      retry: "Tras cambiar la paleta",
+      files: "Descargar el segundo par de archivos",
+      method:
+        "Prueba local con Excalidraw 0.18.1 y tldraw 5.7.0. Simulamos el pegado en el navegador. Los resultados pueden variar según la versión.",
+      download: "Descargar {{file}}",
+    },
     trials: {
+      tldraw:
+        "Usa Excalidraw para esbozar una idea en equipo en tiempo real con cifrado de extremo a extremo. Si prefieres organizar varios diagramas en páginas separadas dentro de un mismo archivo, elige tldraw.",
       "google-docs":
         "Revisa una copia en WordCraft con el control de cambios. Si tu equipo edita en tiempo real, comprueba esa función antes de cambiar.",
       outlook:

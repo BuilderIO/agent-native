@@ -12,18 +12,20 @@ import {
   alternativesPath,
   type Comparison,
 } from "./store-alternatives-data";
-import type { comparisonPage } from "./store-comparison";
+import { customizationLabel, type comparisonPage } from "./store-comparison";
 import { appGroups, canPromote, groupForApp } from "./store-content";
+import { DiagramTrial } from "./store-diagram-trial";
 import { listingText } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { ModRows } from "./store-mods";
 import { modImage } from "./store-mods-data";
 import { StoreActions } from "./store-open";
-import { modHref } from "./store-pages";
+import { modHref, modsHub } from "./store-pages";
 import { themedTiles, tint } from "./store-palettes";
 import { MacDownload, StoreDisclaimer } from "./store-parts";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, FeatureCard, Shelf, StoreScreenshot } from "./store-tiles";
+import { StoreTrial } from "./store-trials";
 
 type Page = ReturnType<typeof comparisonPage>;
 const panel =
@@ -112,6 +114,113 @@ function Hub({ page }: { page: Page }) {
   );
 }
 
+function ComparisonDetails({
+  choice,
+}: {
+  choice: NonNullable<Page["choice"]>;
+}) {
+  const { columns, rows, voices, sources } = choice;
+  return (
+    <>
+      <section id="differences">
+        <h2 className="mb-5 text-2xl font-medium tracking-tight">
+          {"Where they differ"}
+        </h2>
+        <div
+          className="hidden gap-8 pb-4 font-semibold md:grid md:grid-cols-[1fr_2fr_2fr]"
+          aria-hidden
+        >
+          <span />
+          {columns.map((name) => (
+            <span key={name}>{name}</span>
+          ))}
+        </div>
+        {rows.map(([key, left, right]) => (
+          <div
+            key={key}
+            className="grid gap-3 border-t border-[var(--b-border-subtle)] py-5 md:grid-cols-[1fr_2fr_2fr] md:gap-8"
+          >
+            <h3 className="m-0 text-base font-semibold">{key}</h3>
+            {[left, right].map((description, i) => (
+              <p
+                key={columns[i]}
+                className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)]"
+              >
+                <strong className="font-medium text-[var(--b-text-primary)] md:sr-only">
+                  {columns[i]}
+                  {" · "}
+                </strong>
+                {description.split("**").map((part, index) =>
+                  index === 1 ? (
+                    <strong
+                      key={part}
+                      className="font-normal text-[var(--b-text-primary)]"
+                    >
+                      {part}
+                    </strong>
+                  ) : (
+                    part
+                  ),
+                )}
+              </p>
+            ))}
+          </div>
+        ))}
+      </section>
+      <section
+        id="reports"
+        className="grid gap-8 border-y border-[var(--b-border-subtle)] py-8 md:grid-cols-[2fr_1fr] md:gap-14"
+      >
+        <div>
+          <h2 className="m-0 text-2xl font-medium tracking-tight">
+            {"From people using the tools"}
+          </h2>
+          {voices.map(({ label, url, body: report }) => (
+            <div key={url} className="mt-5">
+              <a className={link + " underline"} href={url}>
+                {label}
+                <IconArrowUpRight size={16} aria-hidden />
+              </a>
+              <p className="mt-2 mb-0 max-w-[68ch] leading-relaxed text-[var(--b-text-secondary)]">
+                {report}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div>
+          <h2 className="mb-5 text-2xl font-medium tracking-tight">
+            {"Product documentation"}
+          </h2>
+          <ul className="m-0 grid list-none gap-4 p-0">
+            {sources.map(({ label, url }) => (
+              <li key={url}>
+                <a className={link + " underline"} href={url}>
+                  {label}
+                  <IconArrowUpRight
+                    size={16}
+                    className="shrink-0"
+                    aria-hidden
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
+  );
+}
+
+const reading: Partial<Record<string, string[]>> = {
+  photoshop: ["lightroom", "pixelmator"],
+  lightroom: ["photoshop"],
+  figma: ["illustrator", "tldraw"],
+  illustrator: ["figma", "photoshop"],
+  tldraw: ["miro", "lucidchart"],
+  word: ["google-docs", "acrobat"],
+  acrobat: ["word"],
+};
+
 function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const path = useStorePath();
   const t = useT();
@@ -126,12 +235,13 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const image =
     highlight && (modDetail(highlight)?.screenshot ?? modImage(highlight));
   if (!first) throw new Error("Missing comparison items for " + guide.slug);
+  const neighbors = reading[guide.slug];
   const related = alternatives
     .filter(
       (entry) =>
         entry !== guide &&
-        (decision
-          ? decision.relatedGuides.includes(entry.slug)
+        (neighbors
+          ? neighbors.includes(entry.slug)
           : groupForApp(entry.apps[0]) === groupForApp(primary)) &&
         entry.apps.every((app) => canPromote(app.id)),
     )
@@ -142,7 +252,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         <div className="flex min-w-0 flex-col gap-5">
           <h1 className={title}>{page.title}</h1>
           <p className={body}>{page.description}</p>
-          <StoreActions type="app" id={primary.id} />
+          {!page.choice && <StoreActions type="app" id={primary.id} />}
         </div>
         <Link
           to={path(first.path)}
@@ -159,24 +269,23 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           />
         </Link>
       </div>
-      {decision && (
-        <div className="grid gap-7 border-y border-[var(--b-border-subtle)] py-8 md:grid-cols-2 md:gap-12">
-          <section>
-            <h2 className="mb-3 text-2xl font-medium tracking-tight">
-              {decision.test}
-            </h2>
-            <p className={body}>{decision.trial}</p>
-          </section>
-          <section>
-            <h2 className="mb-3 text-2xl font-medium tracking-tight">
-              {decision.costTitle}
-            </h2>
-            <p className={body}>{decision.cost}</p>
-            <a className={link + " mt-3"} href={decision.url}>
-              {decision.source}
-              <IconArrowUpRight size={16} aria-hidden />
-            </a>
-          </section>
+      {page.choice && <ComparisonDetails choice={page.choice} />}
+      {guide.slug === "tldraw" ? (
+        <DiagramTrial reverse={page.reverse} />
+      ) : (
+        page.locale === "en-US" && <StoreTrial slug={guide.slug} />
+      )}
+      {page.choice && (
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <Link
+            to={path(first.path)}
+            className="flex items-center gap-3 text-lg font-medium"
+          >
+            <AppIcon app={primary} size={40} />
+            {primary.name}
+            <IconArrowRight size={18} aria-hidden />
+          </Link>
+          <StoreActions type="app" id={primary.id} />
         </div>
       )}
       {decision && highlight && image && (
@@ -271,7 +380,29 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           ({ mod }) => mod.app === app.id && mod.id !== highlight?.id,
         );
         return tasks.length ? (
-          <Shelf key={app.id} title={app.name + " · " + t("guides.mods")}>
+          <Shelf
+            key={app.id}
+            title={app.name + " · " + t("guides.mods")}
+            action={
+              page.choice && (
+                <Link
+                  className={link}
+                  to={path(modsHub.path, "?app=" + app.id)}
+                >
+                  {t("store.seeAllMods")}
+                  <IconArrowRight size={16} aria-hidden />
+                </Link>
+              )
+            }
+          >
+            {page.choice && app === primary && (
+              <div className="max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
+                <p className="m-0">{customizationLabel(app.name)}</p>
+                <blockquote className="mt-2 mb-0 select-all border-s-2 border-[var(--b-border-default)] ps-4 text-[var(--b-text-primary)]">
+                  “{page.choice.prompt}”
+                </blockquote>
+              </div>
+            )}
             <ModRows
               list={tasks.map((task) => task.mod)}
               summaries={Object.fromEntries(

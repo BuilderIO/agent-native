@@ -4,7 +4,24 @@ const messages = {
     title: "{{product}} 的開放原始碼替代方案",
     workflow: "主要功能",
     compare: "比較",
+    diagram: {
+      title: "tldraw 與 Excalidraw 比較",
+      test: "箭頭仍連著方框，三種填滿色彩都變成了灰色",
+      steps:
+        "用對應的編輯器開啟任一檔案，拖曳「Triage」方框，兩支箭頭應該會跟著移動。我們將三個方框從 Excalidraw 複製到 tldraw，分別儲存兩張圖後重新開啟。三個標籤都保留下來，方框移動 130 像素時，兩支箭頭也跟著移動。",
+      colors: "當顏色代表不同意義時",
+      fix: "原本的藍色、紫色和綠色填滿色彩在 tldraw 中都變成了灰色。我們只在 Excalidraw 中更改填滿色彩，然後重新複製。這次仍能分辨三種顏色。如果用顏色表示狀態，建議同時保留文字標籤。",
+      original: "Excalidraw 原圖",
+      imported: "貼到 tldraw 後",
+      retry: "更換調色盤後",
+      files: "下載第二組檔案",
+      method:
+        "在本機使用 Excalidraw 0.18.1 和 tldraw 5.7.0 測試，模擬瀏覽器的貼上操作。結果可能因版本而異。",
+      download: "下載 {{file}}",
+    },
     trials: {
+      tldraw:
+        "想和同事一起快速畫出構想，可以用 Excalidraw，它支援端對端加密的即時協作。若要在同一個檔案裡分頁整理多張圖，tldraw 更方便。",
       "google-docs":
         "在 WordCraft 中開啟副本，使用追蹤修訂功能審閱文件。如果團隊需要即時共同編輯，請先確認這項功能再轉移。",
       outlook:

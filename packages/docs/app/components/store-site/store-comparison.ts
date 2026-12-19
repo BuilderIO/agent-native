@@ -5,6 +5,7 @@ import {
   alternativesPath,
   type Comparison,
 } from "./store-alternatives-data";
+import { editorChoice } from "./store-choices";
 import { appScreenshots } from "./store-content";
 import { designComparison } from "./store-design-comparisons";
 import { listingCopy, listingText } from "./store-listing-copy";
@@ -12,6 +13,13 @@ import { isModIndexable } from "./store-mod-details";
 import { modSummary } from "./store-mods-copy";
 import { modsForApp } from "./store-mods-data";
 
+export function customizationLabel(app: string) {
+  return (
+    "Choose a mod below or ask your AI in Agent-Native to change " +
+    app +
+    " in your own words."
+  );
+}
 export function comparisonPage(
   locale: DocsLocale,
   messages: Pick<typeof en, "store" | "alternatives">,
@@ -21,8 +29,11 @@ export function comparisonPage(
   const path = guide?.path ?? alternativesPath;
   const decision =
     locale === "en-US" && guide ? designComparison(guide.slug) : undefined;
+  const choice =
+    locale === "en-US" && guide ? editorChoice(guide.slug) : undefined;
   const title =
-    decision?.title ??
+    choice?.title ??
+    (guide?.slug === "tldraw" ? copy.diagram.title : undefined) ??
     (guide ? copy.title.replace("{{product}}", guide.name) : copy.hub);
   const cover = guide ?? alternatives.at(0);
   if (!cover) throw new Error("The alternatives hub needs a featured guide");
@@ -39,13 +50,13 @@ export function comparisonPage(
   const description =
     guide?.slug === "excel"
       ? trial + " " + store.univerLimit
-      : (decision?.lead ?? trial);
+      : (choice?.lead ?? trial);
   const guideCopy: Partial<Record<string, { task: string }>> = store.modGuides;
   const summaries: Partial<Record<string, string>> = store.modSummaries;
   const apps = guide
     ? [primary, ...guide.apps.filter((app) => app !== primary)]
     : [];
-  const tasks = apps.flatMap((app) =>
+  const availableTasks = apps.flatMap((app) =>
     modsForApp(app.id).flatMap((mod) => {
       if (
         decision &&
@@ -62,6 +73,14 @@ export function comparisonPage(
         : [];
     }),
   );
+  const tasks =
+    guide?.slug === "tldraw" && choice
+      ? [
+          "excalidraw-tidy-diagram",
+          "excalidraw-select-branch",
+          "excalidraw-slides",
+        ].flatMap((id) => availableTasks.filter(({ mod }) => mod.id === id))
+      : availableTasks;
   const items = guide
     ? apps.map((app) => ({
         name: app.name,
@@ -91,9 +110,14 @@ export function comparisonPage(
     items,
     tasks,
     locale,
+    choice,
     decision,
+    reverse:
+      guide?.slug === "tldraw" && choice
+        ? "We selected all five shapes in each tldraw file and pasted them into a blank Excalidraw scene. Both times, the three labels came back as one editable text object. The same clipboard data restored all five shapes in a new tldraw document. Keep the original if you need to edit the diagram again."
+        : undefined,
     primaryId: primary.id,
-    shot: appScreenshots(primary)[0] ?? cover.shot,
+    shot: choice?.artwork ?? appScreenshots(primary).at(0) ?? cover.shot,
     imageAlt: decision?.alt ?? primary.name,
     hub: copy.hub,
     appsLabel: store.apps,

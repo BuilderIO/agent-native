@@ -6,7 +6,24 @@ const koKR = {
     title: "{{product}} 대체 오픈 소스 앱",
     workflow: "주요 기능",
     compare: "비교하기",
+    diagram: {
+      title: "tldraw와 Excalidraw 비교",
+      test: "화살표는 연결된 채로 남았고 상자 세 개는 모두 회색으로 바뀌었습니다",
+      steps:
+        "파일 하나를 해당 편집기에서 열고 ‘Triage’ 상자를 드래그해 보세요. 화살표 두 개가 함께 움직여야 합니다. Excalidraw에서 tldraw로 상자 세 개를 복사한 뒤 두 그림을 각각 저장하고 다시 열었습니다. 레이블 세 개가 모두 남아 있었고 상자를 130px 옮기자 두 화살표도 따라 움직였습니다.",
+      colors: "색에 의미가 있을 때",
+      fix: "파란색, 보라색, 초록색으로 채운 상자가 tldraw에서는 모두 회색으로 바뀌었습니다. Excalidraw에서 채우기 색상만 바꾸고 다시 복사하자 이번에는 세 가지 색을 구분할 수 있었습니다. 색으로 상태를 나타낼 때는 레이블도 남겨 두세요.",
+      original: "Excalidraw 원본",
+      imported: "tldraw에 붙여넣은 후",
+      retry: "팔레트를 바꾼 후",
+      files: "두 번째 파일 쌍 다운로드",
+      method:
+        "로컬 환경에서 Excalidraw 0.18.1과 tldraw 5.7.0을 사용해 브라우저 붙여넣기를 시뮬레이션했습니다. 버전에 따라 결과가 다를 수 있습니다.",
+      download: "{{file}} 다운로드",
+    },
     trials: {
+      tldraw:
+        "팀원과 함께 아이디어를 빠르게 스케치하려면 종단 간 암호화를 지원하는 Excalidraw의 실시간 공동 편집을 사용해 보세요. 한 파일에서 여러 다이어그램을 페이지별로 정리하려면 tldraw가 편리합니다.",
       "google-docs":
         "WordCraft에서 변경 내용 추적을 켜고 사본을 검토하세요. 팀에서 실시간 공동 편집을 사용한다면 전환 전에 해당 기능을 확인하세요.",
       outlook:

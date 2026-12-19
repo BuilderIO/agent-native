@@ -4,7 +4,24 @@ const enUS = {
     title: "Open-source alternatives to {{product}}",
     workflow: "What you can do",
     compare: "Compare",
+    diagram: {
+      title: "tldraw vs. Excalidraw",
+      test: "The connectors survived, but three colors turned gray",
+      steps:
+        "We copied a bug report flow from Excalidraw into tldraw and reopened both files. Each starts with three boxes in a row. Drag Triage up 130 pixels to match the pictures. Both arrows followed and all three labels survived.",
+      colors: "When color carries meaning",
+      fix: "The original blue, violet and green fills all became gray in tldraw. We changed just the fills in Excalidraw and repeated the transfer. These three stayed distinct. Keep the labels if color marks a status.",
+      original: "Excalidraw original",
+      imported: "After pasting into tldraw",
+      retry: "After changing the palette",
+      files: "Download the second pair",
+      method:
+        "Tested in local editors with Excalidraw 0.18.1 and tldraw 5.7.0 using a simulated browser paste. Results can vary by version.",
+      download: "Download {{file}}",
+    },
     trials: {
+      tldraw:
+        "Use Excalidraw for an encrypted sketching session or tldraw to organize a workshop across several pages.",
       "google-docs":
         "Review a copy in WordCraft with tracked changes. If your team edits together in real time, verify that workflow before switching.",
       outlook:

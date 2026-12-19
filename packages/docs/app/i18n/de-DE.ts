@@ -6,7 +6,24 @@ const deDE = {
     title: "Open-Source-Alternativen zu {{product}}",
     workflow: "Funktionen",
     compare: "Vergleichen",
+    diagram: {
+      title: "tldraw und Excalidraw im Vergleich",
+      test: "Die Pfeile blieben verbunden, alle drei Flächen wurden grau",
+      steps:
+        "Öffne eine der Dateien im passenden Editor und verschiebe das Feld „Triage“. Beide Pfeile sollten sich mitbewegen. Wir haben die drei Kästen aus Excalidraw in tldraw kopiert, beide Zeichnungen gespeichert und erneut geöffnet. Alle drei Beschriftungen blieben erhalten. Auch beim Verschieben um 130 px folgten beide Pfeile.",
+      colors: "Wenn Farben eine Bedeutung haben",
+      fix: "Die blauen, violetten und grünen Flächen wurden in tldraw alle grau. Wir haben in Excalidraw nur die Füllfarben geändert und erneut kopiert. Diesmal blieben alle drei Farben unterscheidbar. Wenn Farben einen Status anzeigen, behalte auch die Beschriftungen bei.",
+      original: "Original in Excalidraw",
+      imported: "Nach dem Einfügen in tldraw",
+      retry: "Nach dem Wechsel der Farbpalette",
+      files: "Zweites Dateipaar herunterladen",
+      method:
+        "Lokal mit Excalidraw 0.18.1 und tldraw 5.7.0 getestet. Wir haben das Einfügen im Browser simuliert. Das Ergebnis kann je nach Version variieren.",
+      download: "{{file}} herunterladen",
+    },
     trials: {
+      tldraw:
+        "Mit Excalidraw könnt ihr schnell gemeinsam eine Idee skizzieren. Die Sitzung ist Ende-zu-Ende-verschlüsselt. Wenn du mehrere Diagramme auf einzelne Seiten in einer Datei verteilen möchtest, eignet sich tldraw besser.",
       "google-docs":
         "Prüfe eine Kopie in WordCraft mit aktivierter Änderungsverfolgung. Wenn ihr gleichzeitig am Dokument arbeitet, teste diese Funktion vor dem Wechsel.",
       outlook:
