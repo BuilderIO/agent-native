@@ -7,6 +7,7 @@ import { docsI18nCatalog } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
+import { alternativeGuide } from "./store-alternative-guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives, alternativesForApp } from "./store-alternatives-data";
 import { appScreenshots, storeApps } from "./store-content";
@@ -392,3 +393,25 @@ it.each(["capcut", "google-photos"])(
     ).toHaveLength(2);
   },
 );
+
+it("keeps English editorial perspectives out of localized comparison guides", () => {
+  const pages = buildAlternativesPages(undefined);
+  for (const slug of [
+    "miro",
+    "lucidchart",
+    "google-photos",
+    "capcut",
+    "vs-code",
+  ]) {
+    const perspective = alternativeGuide(slug)?.perspective;
+    assert.isDefined(perspective);
+    const path = "/apps/alternatives/" + slug + "/";
+    const variants = pages.filter((entry) => entry.path.endsWith(path));
+    expect(variants).toHaveLength(DOCS_LOCALES.length);
+    expect(
+      variants
+        .filter((entry) => entry.markdown?.includes(perspective.heading))
+        .map((entry) => entry.path),
+    ).toEqual([path]);
+  }
+});

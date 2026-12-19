@@ -83,10 +83,10 @@ const guides: Partial<Record<string, Reading>> = {
     takeaway:
       "We’d pick **Immich for a private archive**. Phone uploads require your own server. For **hands-off backup**, we’d keep Google Photos.",
     perspective: {
-      heading: "Would you still use both?",
-      text: "We would, at least through the first family trip. A private archive is useful even if everyone still shares pictures in Google Photos. When Robert Triggs wrote about his move to Immich, he still used Google Photos for quick edits and sharing. **Try one shared album first** and see whether everyone can contribute without asking you for help.",
+      heading: "Would you still use both?", // i18n-ignore: English editorial edition only.
+      text: "We would, at least through the first family trip. A private archive is useful even if everyone still shares pictures in Google Photos. When Robert Triggs wrote about his move to Immich, he still used Google Photos for quick edits and sharing. **Try one shared album first** and see whether everyone can contribute without asking you for help.", // i18n-ignore: English editorial edition only.
       source: {
-        label: "Robert Triggs on moving his library to Immich",
+        label: "Robert Triggs on moving his library to Immich", // i18n-ignore: English editorial edition only.
         url: "https://www.androidauthority.com/google-photos-vs-immich-3628122/",
       },
     },
@@ -144,8 +144,8 @@ const guides: Partial<Record<string, Reading>> = {
     takeaway:
       "Choose **Excalidraw for live sketching** or **Mermaid for diagrams in docs**. Keep **Miro for facilitated workshops**.",
     perspective: {
-      heading: "Who changes the diagram after the meeting?",
-      text: "We’d start a planning session in Excalidraw. When someone asks “What if legal says no?”, they can sketch the return path while everyone is still talking. But if that approval process belongs in a handbook, we’d put the final version in Mermaid. **The next change can travel with the document** instead of leaving an outdated screenshot behind.",
+      heading: "Who changes the diagram after the meeting?", // i18n-ignore: English editorial edition only.
+      text: "We’d start a planning session in Excalidraw. When someone asks “What if legal says no?”, they can sketch the return path while everyone is still talking. But if that approval process belongs in a handbook, we’d put the final version in Mermaid. **The next change can travel with the document** instead of leaving an outdated screenshot behind.", // i18n-ignore: English editorial edition only.
     },
     comparison: {
       columns: ["Miro", "Excalidraw", "Mermaid Live Editor"],
@@ -218,8 +218,8 @@ const guides: Partial<Record<string, Reading>> = {
     takeaway:
       "Use **Mermaid for diagrams in docs**, **drawDB for databases** or **Graphviz for networks**.",
     perspective: {
-      heading: "One checkout, three different diagrams",
-      text: "Imagine a customer places an order for the last item in stock. Mermaid can show **which step happens first**. drawDB can show **where the order is stored**. Graphviz can show **which services depend on inventory**. If the team wants to move all three views around on a single canvas, we’d stay in Lucidchart.",
+      heading: "One checkout, three different diagrams", // i18n-ignore: English editorial edition only.
+      text: "Imagine a customer places an order for the last item in stock. Mermaid can show **which step happens first**. drawDB can show **where the order is stored**. Graphviz can show **which services depend on inventory**. If the team wants to move all three views around on a single canvas, we’d stay in Lucidchart.", // i18n-ignore: English editorial edition only.
     },
     options: {
       mermaid: {
@@ -256,10 +256,10 @@ const guides: Partial<Record<string, Reading>> = {
     takeaway:
       "Pick **FilmCraft for control over the timeline**. If you trim clips, add automatic captions and post from your phone, **CapCut is quicker**.",
     perspective: {
-      heading: "Where the editing time goes",
-      text: "For a talking-head clip, we’d start in CapCut. Correcting a rough transcript is usually quicker than timing every line yourself. A software tutorial changes the calculation. In our FilmCraft edit, **each zoom stayed editable**. We could linger on a menu long enough to read it without recording the demo again.",
+      heading: "Where the editing time goes", // i18n-ignore: English editorial edition only.
+      text: "For a talking-head clip, we’d start in CapCut. Correcting a rough transcript is usually quicker than timing every line yourself. A software tutorial changes the calculation. In our FilmCraft edit, **each zoom stayed editable**. We could linger on a menu long enough to read it without recording the demo again.", // i18n-ignore: English editorial edition only.
       source: {
-        label: "How keyframes work in CapCut",
+        label: "How keyframes work in CapCut", // i18n-ignore: English editorial edition only.
         url: "https://www.capcut.com/resource/how-to-add-keyframes-in-capcut",
       },
     },
