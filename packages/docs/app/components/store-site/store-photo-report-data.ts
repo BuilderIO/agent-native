@@ -1,3 +1,4 @@
+import photoRun from "../../../scripts/store-evidence/photocraft/results.json";
 import { groupReport } from "./store-group-report-data";
 // Support can be verified from first-party references. Hands-on checks are identified separately.
 const adobe = "https://helpx.adobe.com/photoshop/desktop/";
@@ -41,6 +42,12 @@ export type Report = {
   original: string;
 
   rows: readonly Feature[];
+};
+export const featureIntros: Partial<Record<string, string>> = {
+  photoshop:
+    "Both editors have masks, curves and editable filters. For a layered PSD, getting the file open is only the first step. Will the next person still be able to edit it?",
+  figma:
+    "Both editors support components and interactive prototypes. A checkmark for shared libraries can mean different things, though. FigCraft lets you manage the files yourself, while Figma can host them for the team.",
 };
 export const reportCopy = {
   heading: "Feature comparison", // i18n-ignore: English editorial edition only.
@@ -270,7 +277,12 @@ export function featureReport(slug: string): FeatureGrid | undefined {
   };
 }
 export const evidenceUrl =
-  "https://github.com/BuilderIO/agent-native/blob/fde23d2b127b64e418570f9a50fb9cc6cb365daf/packages/docs/scripts/store-evidence/README.md";
+  "https://github.com/BuilderIO/agent-native/blob/49550efbe3459018a2ef32a9d33c5701c7f92f17/packages/docs/scripts/store-evidence/README.md";
+export const photoTiming = `PhotoCraft took ${photoRun.medianMs.toFixed(1)} ms to select the first layer after we chose the five-layer Riviera PSD. That’s the median of seven runs in Chromium on an Apple M4 Max, with the file in memory. We haven’t timed Photoshop.`;
+export const photoMethod = evidenceUrl.replace(
+  "/README.md",
+  "/photocraft/README.md",
+);
 export const evidenceNote =
   "Checks indicate support confirmed in testing or from project and extension sources. Expand a row for evidence and limitations.";
 export function featureReportMarkdown(slug: string) {
@@ -279,8 +291,10 @@ export function featureReportMarkdown(slug: string) {
   return [
     "## " + reportCopy.heading,
     "",
-    reportCopy.date,
-    "",
+    ...(featureIntros[slug] ? [featureIntros[slug], ""] : []),
+    ...(slug === "photoshop"
+      ? [photoTiming, "[Timing method](" + photoMethod + ")", ""]
+      : []),
     evidenceNote,
     "",
     "[How we verify features](" + evidenceUrl + "#feature-checks)",
@@ -303,5 +317,7 @@ export function featureReportMarkdown(slug: string) {
       note,
       "",
     ]),
+    reportCopy.date,
+    "",
   ];
 }

@@ -3,7 +3,7 @@
 export const creativeChoices = {
   figma: {
     title: "FigCraft vs. Figma", // i18n-ignore: English editorial comparison.
-    lead: "FigCraft and Figma both let you build prototypes and reuse components. How different is the work once you need to share a design, update a library or hand it off to a developer?",
+    lead: "FigCraft is a free, open-source design tool that can keep an entire project on your computer. Figma brings designers and developers into a shared file. What changes when you take a design from the first frame to developer handoff?",
     prompt:
       "Flag any button whose label wraps when I switch languages. Show me the frame and the text.",
     columns: ["FigCraft", "Figma"],
@@ -30,6 +30,11 @@ export const creativeChoices = {
       ],
     ],
     voices: [
+      {
+        label: "A first look at FigCraft on video", // i18n-ignore: English editorial edition only.
+        body: "Jump to 1:16 for the Figma file import or 4:02 for components and auto layout.",
+        url: "https://youtu.be/GViXkqTHVS8?t=76",
+      },
       {
         label: "Why text can wrap differently after import", // i18n-ignore: English editorial edition only.
         body: "A design can look different even when both editors use the same font. If a character is missing, each editor can choose a different substitute. For a multilingual project, use a typeface that covers all the languages in the design.",

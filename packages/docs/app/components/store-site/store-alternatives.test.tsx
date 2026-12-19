@@ -160,6 +160,18 @@ it.each([
     const markdown = buildAlternativesPages(undefined).find(
       (entry) => entry.path === path,
     )?.markdown;
+    // Show the actual controls before discussing the workflow and feature grid.
+    expect(html.indexOf("Screenshot and guide from")).toBeGreaterThan(0);
+    expect(html.indexOf("Screenshot and guide from")).toBeLessThan(
+      html.indexOf('id="differences"'),
+    );
+    expect(html.indexOf('id="differences"')).toBeLessThan(
+      html.indexOf('id="matrix"'),
+    );
+    expect(html.indexOf("Updated December 19, 2026")).toBeGreaterThan(
+      html.indexOf("</table>"),
+    );
+    expect(html).not.toContain("Try the sample PSD");
     // oracle-change: Download and deep link are handled in one setup dialog.
     expect(html).not.toContain('href="agentnative-app:');
     expect(html).toContain('href="/download/#store=app/' + app + '"');

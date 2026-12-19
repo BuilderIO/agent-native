@@ -35,9 +35,13 @@ export function DiagramTiming() {
             return (
               <figure className="m-0" key={name}>
                 <figcaption className="mb-3">{name}</figcaption>
-                <a href={src}>
+                <a
+                  href={src}
+                  className="block rounded-xl bg-[#e9eaed] p-4"
+                  aria-label={"View full-size " + name + " diagram"}
+                >
                   <img
-                    className="w-full rounded-xl bg-white"
+                    className="h-[clamp(250px,28vw,370px)] w-full object-contain mix-blend-multiply"
                     width={1520}
                     height={1880}
                     src={src}

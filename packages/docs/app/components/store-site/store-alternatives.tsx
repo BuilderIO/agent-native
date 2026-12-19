@@ -34,6 +34,7 @@ import { modHref, modsHub } from "./store-pages";
 import { themedTiles, tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { groupReport } from "./store-group-report-data";
+import { EditorTiming } from "./store-editor-timing";
 import { DiagramTiming } from "./store-diagram-timing";
 
 import { FeatureReport } from "./store-photo-report";
@@ -241,11 +242,13 @@ function Highlights({ text }: { text: string }) {
 }
 
 function Differences({
+  summary,
   guide,
   options,
   columns,
   rows,
 }: {
+  summary?: string;
   guide?: Comparison;
   options?: Comparison["apps"];
   columns: readonly string[];
@@ -295,6 +298,11 @@ function Differences({
       >
         {"Where they differ"}
       </h2>
+      {summary && (
+        <p className={body}>
+          <Highlights text={summary} />
+        </p>
+      )}
       <div role="table" aria-labelledby="differences-heading">
         <div
           role="row"
@@ -352,7 +360,9 @@ function ReadingNotes({ choice }: { choice: NonNullable<Page["choice"]> }) {
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h2 className="m-0 text-2xl font-medium tracking-tight">
-          {"Further reading"}
+          {choice.columns[0] === "PhotoCraft"
+            ? "What designers found in practice"
+            : "Further reading"}
         </h2>
         <button
           type="button"
@@ -572,20 +582,23 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           page={page}
         />
       </div>
-      {page.choice && (
-        <Differences columns={page.choice.columns} rows={page.choice.rows} />
-      )}
-      {page.choice && page.locale === "en-US" && (
-        <FeatureReport slug={guide.slug} />
-      )}
       {decision && highlight && image && (
         <section id={report ? "history-wipe" : undefined}>
           <h2 className="mb-5 text-2xl font-medium tracking-tight">
             {decision.customize}
           </h2>
-          <div className="grid gap-7 md:grid-cols-2">
+          <p className={body}>{decision.overview}</p>
+          <div className="mt-5 grid gap-7 md:grid-cols-2">
             <figure className="m-0">
-              <h3 className="mb-3 text-lg font-medium">{primary.name}</h3>
+              <h3 className="mb-3 text-lg font-medium">
+                <Link
+                  className="inline-flex items-center gap-2 hover:underline"
+                  to={path(first.path)}
+                >
+                  {primary.name}
+                  <IconArrowRight size={16} aria-hidden />
+                </Link>
+              </h3>
               <Link to={modHref(path, highlight)}>
                 <StoreScreenshot
                   src={image}
@@ -626,6 +639,17 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </div>
         </section>
       )}
+      {page.choice && (
+        <Differences
+          summary={decision?.summary}
+          columns={page.choice.columns}
+          rows={page.choice.rows}
+        />
+      )}
+      {page.choice && page.locale === "en-US" && (
+        <FeatureReport slug={guide.slug} />
+      )}
+      {decision && guide.slug === "figma" && <EditorTiming slug={guide.slug} />}
       {guide.slug === "tldraw" ? (
         <DiagramTrial reverse={page.reverse} />
       ) : guide.slug === "figma" && page.locale === "en-US" ? (
@@ -637,20 +661,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             <StoreTrial slug="figma" />
           </div>
         </details>
-      ) : report ? (
-        <details
-          id="riviera"
-          className="scroll-mt-24 border-t border-[var(--b-border-subtle)] pt-5"
-        >
-          <summary className="cursor-pointer">
-            Try the sample PSD in PhotoCraft
-          </summary>
-          <StoreTrial slug={guide.slug} />
-        </details>
       ) : (
-        page.locale === "en-US" && <StoreTrial slug={guide.slug} />
+        !report && page.locale === "en-US" && <StoreTrial slug={guide.slug} />
       )}
-
       {perspective && (
         <section className="grid gap-3 border-t border-[var(--b-border-subtle)] pt-8 md:grid-cols-[1fr_2fr] md:gap-10">
           <h2 className="m-0 text-balance text-2xl font-medium tracking-tight">
@@ -792,6 +805,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           );
         })}
       {notes}
+      {group && guide.slug === "vs-code" && <EditorTiming slug={guide.slug} />}
       {group && guide.slug === "miro" && <DiagramTiming />}
       {group && page.reading?.takeaway && (
         <section className="border-t border-[var(--b-border-subtle)] pt-7">
@@ -868,11 +882,13 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       })}
       {page.choice && (
         <>
-          <Link className={link + " self-start"} to={path(first.path)}>
-            <AppIcon app={primary} size={32} />
-            {t("store.modDetail.about", { app: primary.name })}
-            <IconArrowRight size={15} aria-hidden />
-          </Link>
+          {!decision && (
+            <Link className={link + " self-start"} to={path(first.path)}>
+              <AppIcon app={primary} size={32} />
+              {t("store.modDetail.about", { app: primary.name })}
+              <IconArrowRight size={15} aria-hidden />
+            </Link>
+          )}
           <ReadingNotes choice={page.choice} />
         </>
       )}

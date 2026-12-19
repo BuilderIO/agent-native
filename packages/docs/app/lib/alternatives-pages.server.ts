@@ -65,10 +65,26 @@ export function buildAlternativesPages(
           !["miro", "vs-code"].includes(guide?.slug ?? "")
             ? [reading.takeaway, ""]
             : []),
+          ...(decision
+            ? [
+                "## " + decision.customize,
+                decision.overview,
+                decision.example,
+                "",
+                "[" +
+                  decision.reference.name +
+                  "](" +
+                  decision.reference.url +
+                  ") · " +
+                  decision.reference.caption,
+                "",
+              ]
+            : []),
           ...(choice
             ? [
                 "## Where they differ",
                 "",
+                ...(decision ? [decision.summary, ""] : []),
                 ...choice.rows.flatMap(([key, a, b]) => [
                   "### " + key,
                   "",
@@ -114,27 +130,13 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...(trial
+          ...(trial && guide?.slug !== "photoshop"
             ? [
                 "## " + trial.heading,
                 trial.instructions,
                 trial.check,
                 ...trial.samples.map(([label, file]) => sample(label, file)),
                 trial.caption ?? "",
-                "",
-              ]
-            : []),
-          ...(decision
-            ? [
-                "## " + decision.customize,
-                decision.example,
-                "",
-                "[" +
-                  decision.reference.name +
-                  "](" +
-                  decision.reference.url +
-                  ") · " +
-                  decision.reference.caption,
                 "",
               ]
             : []),

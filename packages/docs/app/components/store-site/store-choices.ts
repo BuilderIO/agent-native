@@ -22,7 +22,7 @@ const choices: Partial<Record<string, EditorChoice>> = {
       height: 1660,
     },
     title: "PhotoCraft vs. Photoshop", // i18n-ignore: English editorial edition only.
-    lead: "PhotoCraft offers layers, masks and curves for free. But what happens when a client sends you a layered Photoshop file and expects to keep editing it after you’re done?",
+    lead: "Photoshop has been a staple of photo editing for decades. PhotoCraft is a newer, free, open-source editor with familiar tools for working with layers, masks and curves. How far can you take a project before you need Photoshop?",
     prompt:
       "When I export a JPEG, warn me if I’ve left a layer named Proof visible.",
     columns: ["PhotoCraft", "Photoshop"],

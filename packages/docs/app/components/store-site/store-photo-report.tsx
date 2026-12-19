@@ -19,6 +19,9 @@ import {
   evidenceNote,
   evidenceUrl,
   featureReport,
+  featureIntros,
+  photoTiming,
+  photoMethod,
   labels,
   reportCopy,
   type Status,
@@ -89,19 +92,20 @@ export function FeatureReport({
         >
           {reportCopy.heading}
         </h2>
-        <time
-          dateTime="2026-12-19"
-          className="text-sm text-[var(--b-text-secondary)]"
-        >
-          Updated {reportCopy.date}
-        </time>
       </div>
-      <p className="mt-2 mb-4 text-base text-[var(--b-text-secondary)]">
-        {evidenceNote}{" "}
-        <a className={sourceLink} href={evidenceUrl + "#feature-checks"}>
-          How we verify features
-        </a>
-      </p>
+      {featureIntros[slug] && (
+        <p className="mt-3 mb-5 max-w-[75ch] leading-relaxed text-[var(--b-text-secondary)]">
+          {featureIntros[slug]}
+        </p>
+      )}
+      {slug === "photoshop" && (
+        <p className="max-w-[75ch] border-s-2 border-[var(--b-border-default)] ps-4 text-sm leading-relaxed text-[var(--b-text-secondary)]">
+          {photoTiming}{" "}
+          <a className={sourceLink} href={photoMethod}>
+            Timing method
+          </a>
+        </p>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pb-3">
         <ul className="m-0 flex flex-wrap gap-x-5 gap-y-2 p-0 text-sm text-[var(--b-text-secondary)]">
           {legend
@@ -304,6 +308,20 @@ export function FeatureReport({
           </table>
         </div>
       </TooltipProvider>
+      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 text-sm text-[var(--b-text-secondary)]">
+        <p className="m-0">
+          {evidenceNote}{" "}
+          <a className={sourceLink} href={evidenceUrl + "#feature-checks"}>
+            How we verify features
+          </a>
+        </p>
+        <time
+          dateTime="2026-12-19"
+          className="text-sm text-[var(--b-text-secondary)]"
+        >
+          Updated {reportCopy.date}
+        </time>
+      </div>
     </section>
   );
 }

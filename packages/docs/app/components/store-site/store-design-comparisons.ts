@@ -10,7 +10,11 @@ const guides = {
     ],
     alt: "Riviera open in PhotoCraft with its title, coast, sun, sky and paper layers visible",
     mod: "photocraft-history-wipe",
-    customize: "Compare a retouch with the original",
+    customize: "Comparing edits on the canvas",
+    overview:
+      "Both editors keep a history of your work. When you’re judging a subtle color change, it helps to see the same area before and after the edit.",
+    summary:
+      "The biggest difference is **what you need to deliver**. For a finished JPEG, you can judge the result by eye. For a layered PSD, your client also needs to be able to change the headline, swap a photo and keep the effects intact.",
     example:
       "The History wipe mod lets you drag a divider across the image. See how the colors changed without switching back and forth.",
     reference: {
@@ -33,7 +37,11 @@ const guides = {
     ],
     alt: "Three mobile travel screens side by side on the FigCraft canvas",
     mod: "figcraft-compare-gaps",
-    customize: "Spot uneven spacing",
+    customize: "Spacing on the canvas",
+    overview:
+      "Both editors let you set a consistent gap with auto layout. The trickier case is a row of cards someone positioned by hand. Here’s how to spot an uneven gap and how to keep it from coming back.",
+    summary:
+      "The choice often comes down to **how your team shares work**. A standalone prototype is handy when the client needs to present offline. A shared link is easier when the design changes between reviews.",
     example:
       "The Compare gaps mod flags the wider space between these cards. It’s useful when the row looks slightly off and you can’t tell why.",
     reference: {
