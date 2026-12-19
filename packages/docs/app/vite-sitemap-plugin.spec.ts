@@ -124,6 +124,18 @@ describe("docs agent web generation", () => {
       expect(
         paths.filter((path) => path.startsWith("/apps/store/")).sort(),
       ).toEqual(storeApps.map((app) => "/apps/store/" + app.id + "/").sort());
+      for (const app of storeApps.filter((entry) =>
+        entry.name.endsWith("Craft"),
+      )) {
+        const detail = pages.find(
+          (page) => page.path === "/apps/store/" + app.id + "/",
+        );
+        const product = listingCopy(app.id)?.alternative;
+        expect(product).toBeTruthy();
+        const tagline = "Open source " + product + " alternative";
+        expect(detail?.title).toContain(tagline);
+        expect(detail?.markdown).toContain(tagline);
+      }
       const figcraft = pages.find(
         (page) => page.path === "/apps/store/figcraft/",
       );

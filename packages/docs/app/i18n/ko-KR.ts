@@ -673,6 +673,7 @@ const koKR = {
     pickerMod: "에이전트에게 바꿀 페이지 요소를 알려 주세요.",
     cornersMod: "버튼과 입력란의 모서리를 각지게 만드세요.",
     scrollMod: "스크롤 막대를 더 쉽게 잡으세요.",
+    craftTagline: "{{product}}의 오픈 소스 대안",
     summaries: {
       opendesign: "프로토타입에 직접 의견을 남기세요.",
       pireel: "Mac에서 동영상과 자막을 편집하세요.",

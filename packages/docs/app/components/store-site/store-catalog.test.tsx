@@ -58,6 +58,12 @@ it("publishes a matching app identity and Markdown link only for listed apps", (
   }
   const listed = tags(app.id);
   const url = "https://www.agent-native.com/apps/store/figcraft/";
+  const description =
+    "Open source Figma alternative · Design interfaces and interactive prototypes.";
+  expect(listed).toContainEqual({
+    title: "FigCraft · Open source Figma alternative · Agent-Native",
+  });
+  expect(listed).toContainEqual({ name: "description", content: description });
   expect(listed).toContainEqual(
     expect.objectContaining({
       rel: "alternate",
@@ -71,6 +77,7 @@ it("publishes a matching app identity and Markdown link only for listed apps", (
         expect.objectContaining({
           "@type": "SoftwareApplication",
           name: "FigCraft",
+          description,
           url,
         }),
         expect.objectContaining({ "@type": "BreadcrumbList" }),

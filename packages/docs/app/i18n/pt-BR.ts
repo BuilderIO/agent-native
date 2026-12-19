@@ -686,6 +686,7 @@ const ptBR = {
     pickerMod: "Mostre ao agente qual elemento da página alterar.",
     cornersMod: "Deixe os cantos de botões e campos mais retos.",
     scrollMod: "Agarre as barras de rolagem com mais facilidade.",
+    craftTagline: "Alternativa de código aberto ao {{product}}",
     summaries: {
       opendesign: "Fixe comentários em um protótipo.",
       pireel: "Edite vídeos e legendas no Mac.",

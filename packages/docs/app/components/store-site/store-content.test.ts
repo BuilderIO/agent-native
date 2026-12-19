@@ -93,10 +93,11 @@ describe("Store categories", () => {
       const picks = relatedApps(app);
       expect(picks.map((pick) => pick.id)).not.toContain(app.id);
       expect(new Set(picks.map(groupForApp)).size).toBe(3);
-      if (app.id === "mailcraft" || app.id === "super-productivity")
-        expect(picks.map(groupForApp)).not.toContain(groupForApp(app));
-      else
-        expect(picks.slice(0, 1).map(groupForApp)).toEqual([groupForApp(app)]);
+      const siblingIndex =
+        app.id === "mailcraft" || app.id === "super-productivity" ? -1 : 0;
+      expect(picks.map(groupForApp).indexOf(groupForApp(app))).toBe(
+        siblingIndex,
+      );
     }
   });
 

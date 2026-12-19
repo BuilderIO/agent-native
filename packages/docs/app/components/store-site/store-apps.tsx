@@ -22,7 +22,7 @@ import {
   storeApps,
   appsInGroup,
 } from "./store-content";
-import { useListingCopy } from "./store-listing-copy";
+import { listingText, useListingCopy } from "./store-listing-copy";
 import { DiscoverMods, ModRows, ModsBrowser, StoreMods } from "./store-mods";
 import { mods, modAppIds, modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
@@ -268,7 +268,7 @@ export function StoreApps() {
           app.name,
           app.id,
           ...(app.aliases ?? []),
-          t(`store.summaries.${app.id}`),
+          listingText(app.id, t).description,
           app.category,
           t(`store.${groupForApp(app)}`),
           ...alternativesForApp(app.id).map(({ name }) => name),
@@ -464,6 +464,7 @@ export function AppDetail({ app }: { app: App }) {
   const t = useT();
   const shots = appScreenshots(app);
   const listing = useListingCopy(app.id);
+  const { tagline, comparison, summary } = listingText(app.id, t);
   const canOpenInDesktop = storeApps.some((entry) => entry.id === app.id);
   const template = app.url.startsWith("/") ? storePath(app.url) : undefined;
   const legacyUrl = !canOpenInDesktop && !template && app.url;
@@ -499,10 +500,10 @@ export function AppDetail({ app }: { app: App }) {
                 {app.name}
               </h1>
             </div>
-            <p className="m-0 text-xl">{t(`store.summaries.${app.id}`)}</p>
+            <p className="m-0 text-xl">{tagline}</p>
             {listing && (
               <p className={`${muted} max-w-[68ch] text-base`}>
-                {listing.overview}
+                {comparison ? summary : listing.overview}
               </p>
             )}
             {(canOpenInDesktop || template || legacyUrl) && (

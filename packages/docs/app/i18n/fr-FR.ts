@@ -692,6 +692,7 @@ const frFR = {
     pickerMod: "Indiquez à votre agent quel élément modifier sur la page.",
     cornersMod: "Réduisez l’arrondi des boutons et des champs.",
     scrollMod: "Saisissez plus facilement les barres de défilement.",
+    craftTagline: "Alternative open source à {{product}}",
     summaries: {
       opendesign: "Annotez un prototype.",
       pireel: "Montez des vidéos et modifiez les sous-titres sur Mac.",

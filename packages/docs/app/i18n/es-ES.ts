@@ -688,6 +688,7 @@ const esES = {
     pickerMod: "Señala al agente qué elemento de la página debe cambiar.",
     cornersMod: "Redondea menos las esquinas de botones y campos.",
     scrollMod: "Agarra las barras de desplazamiento con facilidad.",
+    craftTagline: "Alternativa de código abierto a {{product}}",
     summaries: {
       opendesign: "Fija comentarios en un prototipo.",
       pireel: "Edita vídeos y subtítulos en tu Mac.",

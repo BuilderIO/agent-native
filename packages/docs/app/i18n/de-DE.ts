@@ -689,6 +689,7 @@ const deDE = {
     pickerMod: "Zeige deinem Agenten das Seitenelement, das er ändern soll.",
     cornersMod: "Weniger abgerundete Schaltflächen und Felder.",
     scrollMod: "Scrollleisten leichter greifen.",
+    craftTagline: "Open-Source-Alternative zu {{product}}",
     summaries: {
       opendesign: "Hefte Feedback direkt an einen Prototyp.",
       pireel: "Bearbeite Videos und Untertitel auf deinem Mac.",

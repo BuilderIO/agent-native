@@ -612,6 +612,7 @@ const messages = {
     pickerMod: "指出要讓代理程式修改的頁面元素。",
     cornersMod: "減少按鈕和輸入欄的圓角。",
     scrollMod: "讓捲軸更容易拖曳。",
+    craftTagline: "{{product}} 的開放原始碼替代方案",
     summaries: {
       opendesign: "直接在原型上標註意見。",
       pireel: "在 Mac 上編輯影片和字幕。",

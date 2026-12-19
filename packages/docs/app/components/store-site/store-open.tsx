@@ -37,7 +37,7 @@ export function CopyDesktopLink({ href }: { href: string }) {
       variant="cta"
       className="max-w-full whitespace-normal!"
       icon={null}
-      onClick={copy}
+      onClick={() => void copy()}
       aria-live="polite"
     >
       {state === "copied" ? (

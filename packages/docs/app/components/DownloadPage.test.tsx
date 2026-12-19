@@ -32,7 +32,7 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
       key: string,
       options?: { defaultValue?: string; app?: string; version?: string },
     ) => {
-      const messages: Record<string, string> = {
+      const messages: Partial<Record<string, string>> = {
         "downloadPage.title": "Download Agent-Native",
         "downloadPage.body": "All your apps in one desktop shell.",
         "downloadPage.downloadInstaller": "Download installer",

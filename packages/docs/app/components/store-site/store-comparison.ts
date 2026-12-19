@@ -6,7 +6,7 @@ import {
   type Comparison,
 } from "./store-alternatives-data";
 import { appScreenshots } from "./store-content";
-import { listingCopy } from "./store-listing-copy";
+import { listingCopy, listingText } from "./store-listing-copy";
 import { isModIndexable } from "./store-mod-details";
 import { modSummary } from "./store-mods-copy";
 import { modsForApp } from "./store-mods-data";
@@ -24,8 +24,6 @@ export function comparisonPage(
   const cover = guide ?? alternatives.at(0);
   if (!cover) throw new Error("The alternatives hub needs a featured guide");
   const primary = cover.apps[0];
-  const summary = (id: string) =>
-    store.summaries[id as keyof typeof store.summaries];
   if (guide && !Object.hasOwn(copy.trials, guide.slug)) {
     throw new Error(
       "Missing switching advice for " + guide.slug + " in " + locale,
@@ -53,7 +51,7 @@ export function comparisonPage(
     ? guide.apps.map((app) => ({
         name: app.name,
         path: "/apps/store/" + app.id + "/",
-        description: summary(app.id),
+        description: listingText(app.id, store).description,
         features:
           locale === "en-US" ? listingCopy(app.id)?.features : undefined,
         image:

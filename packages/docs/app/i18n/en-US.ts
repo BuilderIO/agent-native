@@ -679,6 +679,7 @@ const enUS = {
     pickerMod: "Point to a page element to show your agent what to change.",
     cornersMod: "Give buttons and fields sharper corners.",
     scrollMod: "Make scrollbars easier to grab.",
+    craftTagline: "Open source {{product}} alternative",
     summaries: {
       opendesign: "Pin feedback to a prototype.",
       pireel: "Edit video and captions on your Mac.",

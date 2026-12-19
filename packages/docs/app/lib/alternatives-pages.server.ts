@@ -3,7 +3,7 @@ import { sitePathForLocale, type DocsLocale } from "../components/docs-locale";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import { comparisonPage } from "../components/store-site/store-comparison";
 import { isLinuxOnly } from "../components/store-site/store-content";
-import { storeDestination } from "../components/store-site/store-destination";
+import { storeDownloadHash } from "../components/store-site/store-destination";
 import { isModIndexable } from "../components/store-site/store-mod-details";
 import { modName } from "../components/store-site/store-mods-copy";
 import { storeModPath } from "../components/store-site/store-pages";
@@ -62,7 +62,7 @@ export function buildAlternativesPages(
             "](" +
             url("/download") +
             (guide
-              ? storeDestination({ type: "app", id: guide.apps[0].id })!.hash
+              ? storeDownloadHash({ type: "app", id: guide.apps[0].id })
               : "") +
             ")",
           "",

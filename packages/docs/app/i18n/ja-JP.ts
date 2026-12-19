@@ -671,6 +671,7 @@ const jaJP = {
     pickerMod: "ページ上で変更したい要素をエージェントに指定。",
     cornersMod: "ボタンや入力欄の角を四角くします。",
     scrollMod: "スクロールバーをつかみやすくします。",
+    craftTagline: "{{product}} に代わるオープンソースアプリ",
     summaries: {
       opendesign: "プロトタイプに直接コメントを付けられます。",
       pireel: "Mac で動画と字幕を編集できます。",

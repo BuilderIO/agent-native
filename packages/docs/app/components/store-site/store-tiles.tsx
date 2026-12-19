@@ -3,6 +3,7 @@ import { useId, type ComponentProps, type ReactNode } from "react";
 import { Link } from "react-router";
 
 import { type App, appScreenshots } from "./store-content";
+import { listingText } from "./store-listing-copy";
 import { featuredTiles, type TileTheme } from "./store-palettes";
 import { Rail } from "./store-rail";
 import { useStorePath } from "./store-site-flag";
@@ -129,7 +130,7 @@ export function PromoTile({
       to={path("/apps/store/" + app.id)}
       theme={theme}
       name={app.name}
-      summary={t(`store.summaries.${app.id}`)}
+      summary={listingText(app.id, t).tagline}
       image={appScreenshots(app)[0]?.src ?? asset + app.icon}
       dimensions={appScreenshots(app)[0]}
       eager={eager}
@@ -153,7 +154,7 @@ export function AppRow({ app }: { app: App }) {
           {app.name}
         </span>
         <span className="line-clamp-2 text-sm leading-snug text-[var(--b-text-secondary)]">
-          {t(`store.summaries.${app.id}`)}
+          {listingText(app.id, t).tagline}
         </span>
       </span>
       <span

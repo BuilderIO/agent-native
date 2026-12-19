@@ -14,6 +14,7 @@ import {
 } from "./store-alternatives-data";
 import type { comparisonPage } from "./store-comparison";
 import { appGroups, canPromote, groupForApp } from "./store-content";
+import { listingText } from "./store-listing-copy";
 import { ModRows } from "./store-mods";
 import { StoreActions } from "./store-open";
 import { themedTiles, tint } from "./store-palettes";
@@ -163,6 +164,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           {guide.apps.map((app, i) => {
             const item = page.items.at(i);
             if (!item) throw new Error("Missing comparison item for " + app.id);
+            const { comparison, summary } = listingText(app.id, t);
             return (
               <tr
                 key={app.id}
@@ -176,6 +178,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                     <AppIcon app={app} size={36} />
                     <span className="[overflow-wrap:anywhere]">{app.name}</span>
                   </Link>
+                  {comparison && (
+                    <span className="mt-2 block text-sm font-normal text-[var(--b-text-secondary)]">
+                      {comparison}
+                    </span>
+                  )}
                 </th>
                 <td className="py-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -188,7 +195,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                         ))}
                       </ul>
                     ) : (
-                      item.description
+                      summary
                     )}
                     {app.source && (
                       <a className={link} href={app.source}>

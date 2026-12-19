@@ -610,6 +610,7 @@ const zhCN = {
     pickerMod: "指出要让智能体修改的页面元素。",
     cornersMod: "减少按钮和输入框的圆角。",
     scrollMod: "让滚动条更容易拖动。",
+    craftTagline: "{{product}} 的开源替代品",
     summaries: {
       opendesign: "直接在原型上标注反馈。",
       pireel: "在 Mac 上编辑视频和字幕。",

@@ -767,6 +767,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   fontcraft: {
+    alternative: "Typeface",
     overview:
       "FontCraft helps you manage the fonts you choose for brands, publications and digital products. Bring your font folders into one visual library and compare how families set the same words.",
     features: [

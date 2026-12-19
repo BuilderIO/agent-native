@@ -32,23 +32,29 @@ export function storeDestination({ type, id }: StoreTarget) {
   };
 }
 
+export function storeDownloadHash(target: StoreTarget) {
+  const destination = storeDestination(target);
+  if (!destination)
+    throw new Error(`Unknown Store ${target.type}: ${target.id}`);
+  return destination.hash;
+}
+
 export function readStoreDestination(hash: string) {
   const match = /^#store=(app|mod)\/([a-z0-9-]+)$/.exec(hash);
-  if (match)
-    return storeDestination({
-      type: match[1] === "mod" ? "mod" : "app",
-      id: match[2],
-    });
+  const id = match?.at(2);
+  if (id)
+    return storeDestination({ type: match?.[1] === "mod" ? "mod" : "app", id });
 }
 
 // Global Download links follow the same selection as the visible listing.
 export function listingDestination(pathname: string, params: URLSearchParams) {
   const path = pathname.replace(/^\/[a-z]{2}-[a-z]{2}\//i, "/");
   const detail = /^\/apps\/(store|mods)\/([a-z0-9-]+)\/?$/.exec(path);
-  if (detail) {
+  const id = detail?.at(2);
+  if (id) {
     const result = storeDestination({
-      type: detail[1] === "mods" ? "mod" : "app",
-      id: detail[2],
+      type: detail?.[1] === "mods" ? "mod" : "app",
+      id,
     });
     if (!result?.mod || hasPublicModPage(result.mod)) return result;
   }
