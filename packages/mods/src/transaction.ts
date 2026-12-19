@@ -1,10 +1,15 @@
 import { randomUUID } from "node:crypto";
 import {
+  constants,
+  copyFileSync,
   existsSync,
   mkdirSync,
+  readFileSync,
   realpathSync,
   readdirSync,
+  renameSync,
   rmSync,
+  writeFileSync,
 } from "node:fs";
 import { extname, join } from "node:path";
 
@@ -349,8 +354,20 @@ export function project(dir: string) {
         check(o.verified === after, "Candidate changed. Verify it again.", 3);
       if (mode) {
         checkCandidate(o);
+        // A Git client can stage work independently of the mod writer lease.
+        // Prepare the replacement off-lock, then compare under Git's index lock.
+        const index = git(dir, [
+          "rev-parse",
+          "--path-format=absolute",
+          "--git-path",
+          "index",
+        ]);
+        const original = readFileSync(index);
+        const scratch = join(common, "agent-native", o.id + ".index");
+        writeFileSync(scratch, original);
+        const staged = (args: string[]) => git(dir, args, undefined, scratch);
         const stagedAgainst = (base: string) =>
-          git(dir, [
+          staged([
             "diff",
             "--cached",
             "--no-renames",
@@ -367,12 +384,34 @@ export function project(dir: string) {
           "Candidate has separate staged edits. Save them before retrying.",
           3,
         );
-        git(dir, ["add", "-A", "--", "."]);
+        staged(["add", "-A", "--", "."]);
         check(
-          git(dir, ["write-tree"]) === after,
+          staged(["write-tree"]) === after,
           "Candidate changed. Verify it again.",
           3,
         );
+        const pending = index + ".lock";
+        try {
+          copyFileSync(scratch, pending, constants.COPYFILE_EXCL);
+        } catch (error) {
+          if ((error as NodeJS.ErrnoException).code === "EEXIST")
+            throw new Failure(
+              3,
+              "Candidate index is busy. Retry when Git finishes.",
+            );
+          throw error;
+        }
+        try {
+          check(
+            readFileSync(index).equals(original),
+            "Candidate changed. Verify it again.",
+            3,
+          );
+          renameSync(pending, index);
+        } catch (error) {
+          rmSync(pending, { force: true });
+          throw error;
+        }
       }
       if (mode === "verify") {
         guard(o);
