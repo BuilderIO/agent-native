@@ -55,6 +55,10 @@
 
 16 positive · 6 mixed · 19 negative
 
+41 reports from 9 discussions.
+
+The [largest discussion](https://www.reddit.com/r/UXDesign/comments/1s9ir14/what_do_you_find_annoying_about_figma/) supplied 15 reports. Without it, the other discussions contain 15 positive, 6 mixed and 5 negative reports.
+
 - [Discussion · negative](https://www.reddit.com/r/UXDesign/comments/1whp0rr/those_with_a_figma_design_system_who_dont_touch/) · Struggled to keep Figma components in sync with newer code.
 - [Discussion · mixed](https://www.reddit.com/r/UXDesign/comments/1whp0rr/those_with_a_figma_design_system_who_dont_touch/) · Used Figma for basic flows but moved complex prototypes to another tool.
 - [Discussion · positive](https://www.reddit.com/r/UXDesign/comments/1whp0rr/those_with_a_figma_design_system_who_dont_touch/) · Started designs visually and used shared screens to align the team.

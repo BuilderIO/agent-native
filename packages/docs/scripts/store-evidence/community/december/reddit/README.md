@@ -17,3 +17,9 @@ Searches paired each product name with terms such as “tried”, “used”, �
 ## Editor and diagram examples
 
 The additional examples come from discussions about switching editors, running a browser editor on a remote server, team whiteboards and documenting diagrams. The samples are small and include both new and older releases. Mermaid refers to the diagram language across several hosts, including GitHub and other Markdown tools. Excalidraw includes use through its Obsidian integration. These examples do not establish how any specific packaged build behaves. For CodeEdit, the only clear firsthand outcome came from a developer who modified the editor. That is a development anecdote, not a review of the current release. Avoid scoring CodeEdit on this basis.
+
+## How much does one thread matter?
+
+We grouped the saved links by Reddit post ID. When one discussion supplied more reports than any other, we counted the remaining reports again without that discussion. Both counts appear in each product’s source list. The chart retains all qualifying reports.
+
+For [Photoshop](../photoshop.md#reddit), one question about using Photoshop alongside Lightroom attracted 13 positive reports. Without it, 12 of the remaining 28 reports were positive. Four reports focused on subscription costs, all outside that discussion. This check uses the original labels. Reddit blocked access during the second review, so we could not independently verify the individual comments.

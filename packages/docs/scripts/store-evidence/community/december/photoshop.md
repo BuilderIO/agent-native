@@ -59,6 +59,10 @@
 
 25 positive · 3 mixed · 13 negative
 
+41 reports from 12 discussions.
+
+The [largest discussion](https://www.reddit.com/r/AskPhotography/comments/1p8g45j/people_who_own_both_lightroom_and_photoshop_why/) supplied 13 reports. Without it, the other discussions contain 12 positive, 3 mixed and 13 negative reports.
+
 - [Discussion · positive](https://www.reddit.com/r/AskPhotography/comments/1p8g45j/people_who_own_both_lightroom_and_photoshop_why/) · Made complex masks faster and found the Remove tool useful.
 - [Discussion · positive](https://www.reddit.com/r/AskPhotography/comments/1p8g45j/people_who_own_both_lightroom_and_photoshop_why/) · Preferred Photoshop for removing unwanted items from wedding photos.
 - [Discussion · positive](https://www.reddit.com/r/AskPhotography/comments/1p8g45j/people_who_own_both_lightroom_and_photoshop_why/) · Preferred the selection tools and ability to combine images in layers.

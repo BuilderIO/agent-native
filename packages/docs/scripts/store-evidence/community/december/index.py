@@ -34,6 +34,21 @@ for app,name in names.items():
             values=[counts[x] for x in ("positive","mixed","negative")]
             result[app][key]=values
             lines += [f"{values[0]} positive · {values[1]} mixed · {values[2]} negative",""]
+            if key == "reddit":
+                def thread(row):
+                    return row["url"].split("/comments/")[1].split("/")[0]
+                threads = Counter(map(thread, rows))
+                largest, size = threads.most_common(1)[0]
+                lines += [f"{len(rows)} reports from {len(threads)} discussions.", ""]
+                if size > 1 and list(threads.values()).count(size) == 1:
+                    link = next(r["url"] for r in rows if thread(r) == largest)
+                    rest = Counter(r["sentiment"] for r in rows if thread(r) != largest)
+                    assert sum(rest.values()) + size == sum(values)
+                    lines += [
+                        f"The [largest discussion]({link}) supplied {size} reports. "
+                        f"Without it, the other discussions contain {rest['positive']} positive, "
+                        f"{rest['mixed']} mixed and {rest['negative']} negative reports.", ""
+                    ]
         for row in rows:
             date=row.get("date","")[:10]
             source=(date or "Discussion")+" · "+row["sentiment"]

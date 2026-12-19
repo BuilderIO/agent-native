@@ -53,6 +53,10 @@
 
 5 positive · 2 mixed · 1 negative
 
+8 reports from 5 discussions.
+
+The [largest discussion](https://www.reddit.com/r/ExperiencedDevs/comments/1bei9xv/what_tool_do_you_use_to_make_diagramsschemas/) supplied 4 reports. Without it, the other discussions contain 2 positive, 1 mixed and 1 negative reports.
+
 - [Discussion · mixed](https://www.reddit.com/r/ObsidianMD/comments/1yn1q3p/alternative_to_excalidraw_for_use_in_obsidian_not/) · Found suitable diagram types but struggled with styling.
 - [Discussion · positive](https://www.reddit.com/r/ExperiencedDevs/comments/1bei9xv/what_tool_do_you_use_to_make_diagramsschemas/) · Preferred scripting diagrams over manual drawing for many tasks.
 - [Discussion · positive](https://www.reddit.com/r/ExperiencedDevs/comments/1bei9xv/what_tool_do_you_use_to_make_diagramsschemas/) · Stored database diagrams in Markdown alongside schema changes.

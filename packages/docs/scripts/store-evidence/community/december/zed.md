@@ -55,6 +55,10 @@
 
 6 positive · 3 mixed · 3 negative
 
+12 reports from 3 discussions.
+
+The [largest discussion](https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/) supplied 9 reports. Without it, the other discussions contain 2 positive, 0 mixed and 1 negative reports.
+
 - [Discussion · positive](https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/) · Enjoyed the editor after adjusting to the workflow.
 - [Discussion · positive](https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/) · Liked being able to switch projects without an extension.
 - [Discussion · mixed](https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/) · Liked agent support but found gaps in the extension catalog.

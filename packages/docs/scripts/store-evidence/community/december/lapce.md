@@ -32,6 +32,10 @@
 
 0 positive · 3 mixed · 2 negative
 
+5 reports from 2 discussions.
+
+The [largest discussion](https://www.reddit.com/r/rust/comments/1uin0gp/what_do_you_think_about_the_lapce_editor_how_does/) supplied 3 reports. Without it, the other discussions contain 0 positive, 2 mixed and 0 negative reports.
+
 - [Discussion · negative](https://www.reddit.com/r/rust/comments/1uin0gp/what_do_you_think_about_the_lapce_editor_how_does/) · Found the editor uncomfortable to use and missing familiar features.
 - [Discussion · mixed](https://www.reddit.com/r/rust/comments/1uin0gp/what_do_you_think_about_the_lapce_editor_how_does/) · Liked the editor but found the Windows version unstable.
 - [Discussion · negative](https://www.reddit.com/r/rust/comments/1uin0gp/what_do_you_think_about_the_lapce_editor_how_does/) · Bugs prevented adoption as a daily editor.

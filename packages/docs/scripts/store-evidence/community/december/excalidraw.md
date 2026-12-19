@@ -55,6 +55,8 @@
 
 2 positive · 1 mixed · 1 negative
 
+4 reports from 4 discussions.
+
 - [Discussion · mixed](https://www.reddit.com/r/ObsidianMD/comments/1yn1q3p/alternative_to_excalidraw_for_use_in_obsidian_not/) · Found the Obsidian integration useful for sketches but disliked the interface and AI features.
 - [Discussion · negative](https://www.reddit.com/r/TechNook/comments/1xhiimg/excalidraw_vs_eraser_vs_miro_what_do_you_use_to/) · Reported saving and high-resolution export problems on large tutoring boards.
 - [Discussion · positive](https://www.reddit.com/r/ExperiencedDevs/comments/1bei9xv/what_tool_do_you_use_to_make_diagramsschemas/) · Used sketches in slide decks and Confluence and shared a whiteboard on Zoom.

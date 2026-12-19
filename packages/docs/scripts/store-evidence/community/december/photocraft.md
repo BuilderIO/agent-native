@@ -39,6 +39,10 @@
 
 20 positive · 9 mixed · 15 negative
 
+44 reports from 15 discussions.
+
+The [largest discussion](https://www.reddit.com/r/ArtCraftAI/comments/1yerbex/how_usable_are_the_artcraft_programs/) supplied 9 reports. Without it, the other discussions contain 13 positive, 8 mixed and 14 negative reports.
+
 - [Discussion · negative](https://www.reddit.com/r/ArtCraftAI/comments/1yafl09/if_youre_a_photographer_using_photocraft_is_it/) · Open images disappeared behind the workspace when switching windows.
 - [Discussion · negative](https://www.reddit.com/r/ArtCraftAI/comments/1yafl09/if_youre_a_photographer_using_photocraft_is_it/) · Missed the modifier keys for constraining layer angles and perspective.
 - [Discussion · negative](https://www.reddit.com/r/ArtCraftAI/comments/1yafl09/if_youre_a_photographer_using_photocraft_is_it/) · Circular text broke when opening a CD label design.

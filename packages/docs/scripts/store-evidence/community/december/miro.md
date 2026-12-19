@@ -56,6 +56,10 @@
 
 5 positive · 3 mixed · 1 negative
 
+9 reports from 4 discussions.
+
+The [largest discussion](https://www.reddit.com/r/ProductManagement/comments/11ykq01/tool_talk_do_you_use_figmafigjam_or_miro/) supplied 4 reports. Without it, the other discussions contain 3 positive, 1 mixed and 1 negative reports.
+
 - [Discussion · negative](https://www.reddit.com/r/selfhosted/comments/1jtjtj3/b2b_replacing_miro_with_excalidraw_feasible/) · Wanted to switch away from cloud hosting and subscription terms.
 - [Discussion · positive](https://www.reddit.com/r/ExperiencedDevs/comments/1bei9xv/what_tool_do_you_use_to_make_diagramsschemas/) · Found the editor adequate for the diagrams they made.
 - [Discussion · mixed](https://www.reddit.com/r/ExperiencedDevs/comments/1bei9xv/what_tool_do_you_use_to_make_diagramsschemas/) · Valued collaboration but found the editor slow.

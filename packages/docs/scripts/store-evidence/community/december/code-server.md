@@ -41,6 +41,10 @@
 
 6 positive · 2 mixed · 2 negative
 
+10 reports from 4 discussions.
+
+The [largest discussion](https://www.reddit.com/r/selfhosted/comments/15lqvyz/anyone_else_hosting_codeserver/) supplied 4 reports. Without it, the other discussions contain 4 positive, 1 mixed and 1 negative reports.
+
 - [Discussion · positive](https://www.reddit.com/r/selfhosted/comments/15lqvyz/anyone_else_hosting_codeserver/) · Edited a personal wiki while a script committed changes.
 - [Discussion · mixed](https://www.reddit.com/r/selfhosted/comments/15lqvyz/anyone_else_hosting_codeserver/) · Python completion worked but import and type errors were not highlighted.
 - [Discussion · positive](https://www.reddit.com/r/selfhosted/comments/15lqvyz/anyone_else_hosting_codeserver/) · Used an iPad to work on a much more powerful host.

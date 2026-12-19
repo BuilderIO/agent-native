@@ -11,6 +11,10 @@ Too few firsthand reports for a breakdown.
 
 8 positive · 4 mixed · 1 negative
 
+13 reports from 7 discussions.
+
+The [largest discussion](https://www.reddit.com/r/ArtCraftAI/comments/1xw3ttf/figcraft_is_insane/) supplied 4 reports. Without it, the other discussions contain 6 positive, 2 mixed and 1 negative reports.
+
 - [Discussion · mixed](https://www.reddit.com/r/ArtCraftAI/comments/1xw3ttf/figcraft_is_insane/) · Combining manual UI edits with AI worked, but zoom jumped and changing pages reset the view.
 - [Discussion · mixed](https://www.reddit.com/r/ArtCraftAI/comments/1xw3ttf/figcraft_is_insane/) · Large Figma projects looked accurate but often froze or crashed.
 - [Discussion · positive](https://www.reddit.com/r/ArtCraftAI/comments/1xw3ttf/figcraft_is_insane/) · Used the MCP connection to build a portfolio.

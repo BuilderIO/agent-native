@@ -58,6 +58,10 @@
 
 5 positive · 2 mixed · 4 negative
 
+11 reports from 3 discussions.
+
+The [largest discussion](https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/) supplied 5 reports. Without it, the other discussions contain 2 positive, 0 mixed and 4 negative reports.
+
 - [Discussion · positive](https://www.reddit.com/r/TechImpact/comments/1yhe5mi/do_you_still_use_vs_code_or_have_you_moved_on_to/) · Liked the combination of a simple interface and optional advanced capabilities.
 - [Discussion · negative](https://www.reddit.com/r/TechImpact/comments/1yhe5mi/do_you_still_use_vs_code_or_have_you_moved_on_to/) · Preferred Visual Studio after trying the debugger several times.
 - [Discussion · negative](https://www.reddit.com/r/TechImpact/comments/1yhe5mi/do_you_still_use_vs_code_or_have_you_moved_on_to/) · Moved to Kate because the editor felt slow.
