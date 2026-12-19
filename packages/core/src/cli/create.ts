@@ -2517,6 +2517,10 @@ function postProcessStandalone(
       "ffmpeg-static": "true",
       "node-pty": "true",
       "tesseract.js": "true",
+      // Toolkit uses WebGPU in the browser. pnpm 11 needs an explicit
+      // decision even for the Node adapter's optional install scripts.
+      '"@vgpu/adapter-node"': "false",
+      webgpu: "false",
     },
   };
   if (templateName !== "headless") {
