@@ -68,6 +68,12 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 - Breaking down a rolling dbt metric like weekly active builders for a period such as the 7 days ending a date no longer gets replaced with a date-range error.
 - The Analytics agent now sees every owner-defined dbt metric and the best matches from each data source, so questions like "how many weekly active builders do we have" answer from the dbt metric instead of similar dashboard charts.
 
+## 2026-12-09
+
+### Fixed
+
+- The Google sign-in button now shows a loading spinner while sign-in is starting.
+
 ## 2026-12-08
 
 ### Fixed
@@ -1293,5 +1299,25 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 ### Fixed
 
 - Chat no longer claims a data source is disconnected when it simply hadn't checked, which could make the agent refuse its own follow-up as a prompt injection.
+
+## 2026-07-26
+
+### Added
+
+- Line, area, and bar dashboard panels can plot series on a second right-hand y-axis, so counts and rates read correctly on one chart.
+
+### Fixed
+
+- Error issues now group by message as well as stack frame, and 'users affected' counts only real identities instead of every anonymous event
+- Scheduled dashboard email reports now arrive complete and reliably every time
+- Session replays now detect rage clicks, so the rage-click filter and badge finally surface frustrated sessions
+
+## 2026-07-25
+
+### Improved
+
+- Analytics dashboards and scheduled reports are faster and more reliable with large event histories.
+- App branding now uses the product name without the Agent-Native prefix.
+- Settings navigation now keeps Manage agent as a dedicated linked destination at the bottom.
 
 For the full list of updates, see the [changelog folder](./changelog/).

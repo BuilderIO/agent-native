@@ -9,6 +9,12 @@ time from the command menu (Cmd+K → "What's new").
 
 - Inside Agent-Native Desktop, Slides leaves chat to the Desktop sidebar: the full-page chat, the Open chat pill and the open-agent-only toolbar button no longer appear.
 
+## 2026-12-09
+
+### Fixed
+
+- The Google sign-in button now shows a loading spinner while sign-in is starting.
+
 ## 2026-11-29
 
 ### Fixed
