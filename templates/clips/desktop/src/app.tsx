@@ -42,6 +42,7 @@ import {
   useState,
 } from "react";
 
+import { MuteWhileDictatingRow } from "@/components/settings/MuteWhileDictatingRow";
 import {
   SettingsActionButton,
   SettingsChoicePopover,
@@ -7602,6 +7603,7 @@ function Setup({
   const updateStatus = useUpdateStatus();
   const voiceEnabled = featureConfig?.voiceEnabled !== false;
   const voiceCleanupEnabled = featureConfig?.voiceCleanupEnabled !== false;
+  const voiceDimAudioEnabled = featureConfig?.voiceDimAudioEnabled !== false;
   const [cameraCutout, setCameraCutout] = useCameraCutoutPreference();
   const [countdownEnabled, setCountdownEnabled] = useState(
     loadCountdownPreference,
@@ -7773,6 +7775,15 @@ function Setup({
     if (!featureConfig) return;
     invoke("set_feature_config", {
       config: { ...featureConfig, voiceEnabled: enabled },
+    }).catch((err) =>
+      console.error("[settings] set_feature_config failed", err),
+    );
+  }
+
+  function setVoiceDimAudioEnabled(enabled: boolean) {
+    if (!featureConfig) return;
+    invoke("set_feature_config", {
+      config: { ...featureConfig, voiceDimAudioEnabled: enabled },
     }).catch((err) =>
       console.error("[settings] set_feature_config failed", err),
     );
@@ -9856,6 +9867,10 @@ function Setup({
                     ]}
                   />
                 }
+              />
+              <MuteWhileDictatingRow
+                checked={voiceDimAudioEnabled}
+                onCheckedChange={setVoiceDimAudioEnabled}
               />
             </>
           ) : null}

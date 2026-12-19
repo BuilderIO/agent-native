@@ -181,6 +181,12 @@ function installAudioContext() {
   };
 }
 
+function listening() {
+  return tauri.invoke.mock.calls
+    .filter(([command]) => command === "set_dictation_listening")
+    .map(([, args]) => (args as { listening: boolean }).listening);
+}
+
 function stateChanges() {
   return tauri.events
     .filter((event) => event.name === "voice:state-change")
@@ -704,7 +710,10 @@ describe("desktop voice dictation runs", () => {
     recognition.onresult?.({ results: [result] });
     await release();
 
-    await vi.advanceTimersByTimeAsync(1_500);
+    await vi.advanceTimersByTimeAsync(1_500 - RELEASE_TAIL_MS - 1);
+    expect(listening()).toEqual([true]);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(listening()).toEqual([true, false]);
     await settle();
 
     expect(tauri.invoke).toHaveBeenCalledWith("complete_voice_dictation", {
@@ -1541,8 +1550,10 @@ describe("desktop voice dictation runs", () => {
 
         await vi.advanceTimersByTimeAsync(RELEASE_TAIL_MS - 1);
         expect(stopCalls(kind)).toHaveLength(0);
+        expect(listening()).toEqual([true]);
 
         await vi.advanceTimersByTimeAsync(1);
+        expect(listening()).toEqual([true, false]);
         expect(stopCalls(kind)).toEqual([
           [stopCommand(kind), { owner: "dictation", runId: runId }],
         ]);
@@ -1657,6 +1668,19 @@ describe("desktop voice dictation runs", () => {
       expect(flowBarShown()).toBe(true);
       expect(runStates(runId)).toEqual(["processing", "recording"]);
       expect(startSound).toHaveBeenCalledTimes(1);
+    });
+
+    it("keeps a toggle dictation listening after the key comes up", async () => {
+      await startRun("native", { held: false, mode: "toggle" });
+      await dispatch("voice:shortcut-stop", { source: "fn", heldMs: 120 });
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(listening()).toEqual([true]);
+
+      await dispatch("voice:shortcut-start", { source: "fn" });
+      await vi.advanceTimersByTimeAsync(RELEASE_TAIL_MS - 1);
+      expect(listening()).toEqual([true]);
+      await vi.advanceTimersByTimeAsync(1);
+      expect(listening()).toEqual([true, false]);
     });
 
     it("shows a start failure even within a stray tap's time", async () => {

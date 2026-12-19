@@ -607,7 +607,14 @@ export function installDesktopVoiceDictation(
   let session: VoiceSession | null = null;
   let lingeringSession: VoiceSession | null = null;
   let recoveryContext: DictationHistoryContext | null = null;
-  const lifecycle = createVoiceDictationLifecycle();
+  const reportListening = (listening: boolean) => {
+    invoke("set_dictation_listening", { listening }).catch((err) => {
+      console.warn("[voice-dictation] set_dictation_listening failed:", err);
+    });
+  };
+  const lifecycle = createVoiceDictationLifecycle({
+    onListeningChange: reportListening,
+  });
   let serverUrl = options.serverUrl;
   let enabled = options.enabled;
   let shortcut = options.shortcut;
@@ -2361,6 +2368,7 @@ export function installDesktopVoiceDictation(
     } else {
       stopAndFinalize(target);
     }
+    lifecycle.transition(target.runId, "finalizing");
   };
 
   const stop = (heldMs?: number) => {
@@ -2433,7 +2441,12 @@ export function installDesktopVoiceDictation(
         current.kind === "whisper" ||
         current.kind === "parakeet"
       ) {
-        transitionRun(current.runId, "finalizing", "processing", "finalizing");
+        transitionRun(
+          current.runId,
+          "release-tail",
+          "processing",
+          "finalizing",
+        );
         stopMeter(current);
         const target = current;
         // Released now, though still recording: a press during the tail
@@ -2458,7 +2471,12 @@ export function installDesktopVoiceDictation(
         if (session === current) session = null;
         lingeringSession = lingering;
         releaseStart(current.runId);
-        transitionRun(current.runId, "finalizing", "processing", "finalizing");
+        transitionRun(
+          current.runId,
+          "release-tail",
+          "processing",
+          "finalizing",
+        );
         stopMeter(lingering);
         if (lingering.stream) {
           lingering.stream.getTracks().forEach((track) => {
@@ -2485,6 +2503,7 @@ export function installDesktopVoiceDictation(
             return;
           }
           stopTracks(lingering);
+          lifecycle.transition(lingering.runId, "finalizing");
           const finalText = lingering.browserTranscript.trim();
           lingering.browserTranscript = "";
           logDictationTiming(
@@ -2902,6 +2921,7 @@ export function installDesktopVoiceDictation(
     shortcut = "both";
     mode = "push-to-talk";
     setHandsFreeActive(false);
+    reportListening(false);
     pendingHandsFreeTapAt = null;
     unlistens.forEach((u) => {
       try {
