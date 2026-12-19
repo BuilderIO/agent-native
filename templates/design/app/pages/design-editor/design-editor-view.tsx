@@ -1480,6 +1480,7 @@ export function useDesignEditorView(editor: {
             {!(activeFileId && activeFileId in pendingChanges.captureByFrame) &&
             shouldShowVisualEditApplyHint({
               editorCore,
+              editorHistory,
               editorFilesAndSaving,
               editorExportAndHandoff,
             }) ? (

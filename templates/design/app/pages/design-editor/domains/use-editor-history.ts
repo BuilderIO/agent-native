@@ -188,6 +188,12 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   const stagedHandoffStartTimerRef = useRef<number | undefined>(undefined);
   const stagedHandoffStartedRef = useRef<(() => void) | undefined>(undefined);
   const [applyingViaHost, setApplyingViaHost] = useState(false);
+  const applyHintDismissedRef = useRef(false);
+  const [applyHintDismissed, setApplyHintDismissedState] = useState(false);
+  const setApplyHintDismissed = useCallback((dismissed: boolean) => {
+    applyHintDismissedRef.current = dismissed;
+    setApplyHintDismissedState(dismissed);
+  }, []);
   const [designLeftPanel, setDesignLeftPanel] =
     useState<DesignLeftPanel | null>(DEFAULT_DESIGN_LEFT_PANEL);
   const activeLeftPanel = visibleLeftPanel(
@@ -812,6 +818,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
           },
           setApplyingViaHost,
           reloadRunningAppPreviewFrames,
+          onStagedTurnComplete: () => setApplyHintDismissed(true),
         });
       }
     }
@@ -1292,6 +1299,9 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     stagedHandoffStartTimerRef,
     applyingViaHost,
     setApplyingViaHost,
+    applyHintDismissed,
+    applyHintDismissedRef,
+    setApplyHintDismissed,
     clearPendingLiveEditState,
     clearPendingLiveEditStateRef,
     clearReloadedPendingLiveEdits,
