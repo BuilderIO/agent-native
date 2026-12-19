@@ -30,6 +30,7 @@ import { StoreActions } from "./store-open";
 import { storeModPath } from "./store-pages";
 import { tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
+import { Rail } from "./store-rail";
 import { matchesSearch, useModSearch } from "./store-search";
 import { scrollerOf, StoreSectionNav } from "./store-section-nav";
 import { useAppShelves } from "./store-shelf";
@@ -498,6 +499,26 @@ export function AppDetail({ app }: { app: App }) {
   const storePath = useStorePath();
   const t = useT();
   const shots = appScreenshots(app);
+  const screenshots = shots.map((shot, index) => (
+    <div
+      key={shot.src}
+      className={`flex h-full items-center justify-center rounded-2xl bg-linear-to-br p-4 sm:p-8 ${tint(storeApps.findIndex((entry) => entry.id === app.id) + index)}`}
+    >
+      <StoreScreenshot
+        hero={index === 0}
+        src={shot.src}
+        width={shot.width}
+        height={shot.height}
+        style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
+        alt={
+          shots.length > 1
+            ? `${app.name} ${index + 1}/${shots.length}`
+            : app.name
+        }
+        className="block h-auto max-h-[560px] w-auto max-w-full rounded-lg object-contain shadow-xl"
+      />
+    </div>
+  ));
   const listing = useListingCopy(app.id);
   const { tagline, comparison, summary } = listingText(app.id, t);
   const canOpenInDesktop = storeApps.some((entry) => entry.id === app.id);
@@ -616,39 +637,11 @@ export function AppDetail({ app }: { app: App }) {
               ]}
             />
           )}
-          {shots.length > 0 && (
-            <div
-              className={
-                "grid gap-5 " +
-                (shots.length === 3
-                  ? "lg:grid-cols-3"
-                  : shots.length > 1
-                    ? "md:grid-cols-2"
-                    : "max-w-[960px]")
-              }
-            >
-              {shots.map((shot, index) => (
-                <div
-                  key={shot.src}
-                  className={`flex items-center justify-center rounded-2xl bg-linear-to-br p-4 sm:p-8 ${tint(storeApps.findIndex((entry) => entry.id === app.id) + index)}`}
-                >
-                  <StoreScreenshot
-                    hero={index === 0}
-                    src={shot.src}
-                    width={shot.width}
-                    height={shot.height}
-                    style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
-                    alt={
-                      shots.length > 1
-                        ? `${app.name} ${index + 1}/${shots.length}`
-                        : app.name
-                    }
-                    className="block h-auto max-h-[560px] w-auto max-w-full rounded-lg object-contain shadow-xl"
-                  />
-                </div>
-              ))}
-            </div>
-          )}
+          {shots.length === 1 ? (
+            <div className="max-w-[960px]">{screenshots}</div>
+          ) : shots.length > 1 ? (
+            <Rail key={app.id}>{screenshots}</Rail>
+          ) : null}
           {listing && listing.features.length > 0 && (
             <ul className="m-0 grid list-none gap-x-8 gap-y-3 p-0 text-[15px] leading-snug sm:grid-cols-2">
               {listing.features.map((feature) => (

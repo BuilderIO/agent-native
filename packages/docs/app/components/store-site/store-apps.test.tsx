@@ -573,6 +573,20 @@ it.each([
   );
 });
 
+it("keeps all three OpenPencil screenshots in one horizontal Store rail", () => {
+  const app = storeApps.find((entry) => entry.id === "openpencil");
+  if (!app) throw new Error("Missing OpenPencil");
+  render(
+    <MemoryRouter>
+      <AppDetail app={app} />
+    </MemoryRouter>,
+  );
+  const gallery = screen.getByAltText("OpenPencil 1/3").closest("ul");
+  expect(gallery?.classList.contains("snap-x")).toBe(true);
+  expect(gallery?.querySelectorAll("li img")).toHaveLength(3);
+  expect(gallery?.classList.contains("grid-rows-1")).toBe(true);
+});
+
 it("offers the Linux x64 download on the Immich listing", () => {
   const app = storeApps.find((app) => app.id === "immich");
   if (!app) throw new Error("Missing Immich listing");
