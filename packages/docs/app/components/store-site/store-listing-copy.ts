@@ -47,16 +47,12 @@ export function modHostText(
   product: string | undefined,
   copy: StoreCopy,
 ) {
-  const comparison = craftTagline(app.id, copy);
-  if (comparison) return { host: app.name + " · " + comparison, comparison };
-  if (!product) return { host: app.name };
-  const host =
-    typeof copy === "function"
-      ? copy("store.modDetail.alternative", { app: app.name, product })
-      : copy.modDetail.alternative
-          .replace("{{app}}", app.name)
-          .replace("{{product}}", product);
-  return { host };
+  if (!product) return app.name;
+  return typeof copy === "function"
+    ? copy("store.modDetail.alternative", { app: app.name, product })
+    : copy.modDetail.alternative
+        .replace("{{app}}", app.name)
+        .replace("{{product}}", product);
 }
 
 export function useListingCopy(id: string): Listing | undefined {

@@ -49,18 +49,19 @@ export function storeModPage(mod: Mod, copy = enUS.store) {
   const detail = modDetail(mod, copy);
   if (!app || !detail)
     throw new Error("Missing Store mod detail for " + mod.id);
-  const name = modName(mod.id);
-  const { host, comparison } = modHostText(app, detail.alternative, copy);
-  const title =
-    "id" in detail
-      ? detail.task +
-        " · " +
-        (comparison ??
-          copy.modDetail.alternativeTitle.replace(
-            "{{product}}",
-            detail.alternative,
-          ))
-      : name + " · " + host + " · Agent-Native";
+  const names: Partial<Record<Mod["id"], string>> = copy.modNames;
+  const name = names[mod.id] ?? modName(mod.id);
+  const host = modHostText(app, detail.alternative, copy);
+  const title = [
+    "id" in detail ? detail.task : name,
+    app.name,
+    detail.alternative
+      ? copy.modDetail.alternativeTitle.replace(
+          "{{product}}",
+          detail.alternative,
+        )
+      : "Agent-Native",
+  ].join(" · ");
   const summaries: Partial<Record<Mod["id"], string>> = copy.modSummaries;
   const summary = summaries[mod.id] ?? modSummary(mod.id);
   const description =
@@ -110,11 +111,12 @@ function modMarkdown(
     "",
     "id" in detail ? name : (summaries[mod.id] ?? modSummary(mod.id)),
     "",
+    modHostText(app, detail.alternative, messages.store),
+    "",
     detail.workflow,
     ...(mod.app === "univer" ? ["", messages.store.univerLimit] : []),
     "",
-    messages.store.modDetail.customize,
-    "",
+    ...("openApp" in mod ? [] : [messages.store.modDetail.customize, ""]),
     `[${messages.store.download}](${path("/download/") + storeDownloadHash({ type: "mod", id: mod.id })})`,
     "",
     ...("id" in detail && detail.before

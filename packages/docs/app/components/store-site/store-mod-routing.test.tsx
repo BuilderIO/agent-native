@@ -8,6 +8,7 @@ import index from "../../../public/mods/index.json" with { type: "json" };
 import deDE from "../../i18n/de-DE";
 import Detail, { loader, meta } from "../../routes/apps.mods.$slug";
 import { canonicalPathForPath } from "../docs-seo";
+import { storeApps } from "./store-content";
 import { storeModMeta } from "./store-meta";
 import * as eligibility from "./store-mod-details";
 import { modName, modSummary } from "./store-mods-copy";
@@ -121,6 +122,10 @@ it("indexes only complete records and uses each original screenshot for sharing"
     (p) => p.path.startsWith("/apps/mods/") && p.path !== "/apps/mods/",
   );
   expect(published.length).toBeGreaterThan(0);
+  expect(new Set(pages.map((page) => page.title)).size).toBe(pages.length);
+  expect(new Set(pages.map((page) => page.description)).size).toBe(
+    pages.length,
+  );
   expect(pages.map((p) => p.path).sort()).toEqual(
     published
       .filter(isModIndexable)
@@ -160,15 +165,25 @@ it("indexes only complete records and uses each original screenshot for sharing"
     );
     expect(tags.some((tag) => "script:ld+json" in tag)).toBe(indexable);
     if (!indexable) continue;
-    expect(pages.find((page) => page.path === path)?.markdown).toContain(
-      detail.workflow,
-    );
+    const page = pages.find((entry) => entry.path === path);
+    const app = storeApps.find((entry) => entry.id === mod.app);
+    if (!app) throw new Error(mod.app);
+    expect(page?.title).toContain(app.name);
+    expect(page?.markdown).toContain(detail.workflow);
+    expect(tags).toContainEqual({ title: page?.title });
+    expect(tags).toContainEqual({
+      name: "description",
+      content: page?.description,
+    });
     expect(tags).toContainEqual({
       "script:ld+json": expect.objectContaining({
         "@graph": expect.arrayContaining([
           expect.objectContaining({
             "@type": "SoftwareApplication",
             url: site + path,
+            description: page?.description,
+            featureList: "id" in detail ? detail.task : detail.workflow,
+            softwareRequirements: app.name,
             image,
           }),
           expect.objectContaining({ "@type": "BreadcrumbList" }),

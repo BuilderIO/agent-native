@@ -542,15 +542,15 @@ const zhCN = {
       before: "修改前",
       after: "修改后",
       figcraft:
-        "在“View → Panels”中选择“Classic UI”。在左侧选中图层，然后在右侧调整填充设置。从同一菜单切回原来的界面时，画布上的所有元素都会保持原位。",
+        "在“View → Panels”中选择“Classic UI”。在左侧选中图层，然后在右侧调整填充设置。从同一菜单切回原来的界面时，画布上的所有元素都会保持原位。 如果工具栏显示为紧凑模式，请加宽编辑器。",
       pdfcraft:
         "在 OCR Verify 中比较嵌入文本与新扫描结果。保留发票号码，选择更正后的总额，然后应用更改。",
       hyperframes:
         "在“Narration”中选中一条字幕，编辑该行文字，然后选择一段录音。试听两段录音，确认新录音能在下一个提示点之前播完。应用更改即可同时更新文字和音频。",
-      alternative: "{{app}}，一款可替代 {{product}} 的免费开源应用",
+      alternative: "此模组在 {{app}} 中运行，不会更改 {{product}}。",
       toolbarDiscussion: "为什么 Figma 用户希望把工具栏移到顶部",
       customize:
-        "在 Agent-Native 中单击“Get”即可开始安装，然后告诉智能体你想如何调整这个模组。",
+        "在 Agent-Native 中打开模组，选择 Get。如果出现提示，请连接 AI 提供商。",
     },
     storeName: "商店",
     discover: "发现",

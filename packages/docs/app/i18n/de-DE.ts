@@ -619,17 +619,17 @@ const deDE = {
       before: "Vorher",
       after: "Nachher",
       figcraft:
-        "Wähle unter „View → Panels“ die Option „Classic UI“. Wähle links eine Ebene aus und passe rechts ihre Füllung an. Über dasselbe Menü wechselst du zurück, ohne dass sich auf der Arbeitsfläche etwas verschiebt.",
+        "Wähle unter „View → Panels“ die Option „Classic UI“. Wähle links eine Ebene aus und passe rechts ihre Füllung an. Über dasselbe Menü wechselst du zurück, ohne dass sich auf der Arbeitsfläche etwas verschiebt. Verbreitere bei kompakter Werkzeugleiste den Editor.",
       pdfcraft:
         "Vergleiche in OCR Verify den eingebetteten Text mit einem neuen Scan. Behalte die Rechnungsnummer, wähle den korrigierten Gesamtbetrag und übernimm die Änderungen.",
       hyperframes:
         "Wähle in „Narration“ einen Untertitel aus, bearbeite die Zeile und wähle eine Aufnahme. Hör dir beide Aufnahmen an und prüfe, ob die neue vor dem nächsten Einsatz endet. Übernimm die Änderung, um Text und Ton zusammen zu aktualisieren.",
       alternative:
-        "{{app}}, eine kostenlose Open-Source-Alternative zu {{product}}",
+        "Diese Mod läuft in {{app}}. {{product}} bleibt unverändert.",
       toolbarDiscussion:
         "Warum sich Figma-Nutzer eine Werkzeugleiste am oberen Rand wünschen",
       customize:
-        "Klicke in Agent-Native einmal auf „Get“, um die Installation zu starten. Sag deinem Agenten anschließend, was du ändern möchtest.",
+        "Öffne die Mod in Agent-Native und wähle „Get“. Verbinde bei Bedarf einen KI-Anbieter.",
     },
     storeName: "Store",
     discover: "Entdecken",

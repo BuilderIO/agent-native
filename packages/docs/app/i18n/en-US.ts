@@ -238,9 +238,9 @@ const enUS = {
         link: "A discussion of color vision previews in design work",
       },
       "openpencil-spacing-guides": {
-        task: "Check spacing across pricing plans",
+        task: "Measure the gaps between pricing cards",
         workflow:
-          "Select the pricing cards together and choose View → Compare gaps, or press Alt+Shift+R. Read the pixel distances between adjacent cards. If most match, the exception stands out. Compare the spaces on both sides of the featured plan before moving it.",
+          "Select the pricing cards together and choose View → Compare gaps, or press Alt+Shift+R. Read the pixel distances between adjacent cards. Compare the gaps on either side of the Pro plan. If they differ, check which card is out of place before moving it.",
         alt: "A row of four pricing cards selected together with the Pro plan emphasized.",
       },
       "openpencil-stress-test-text": {
@@ -265,9 +265,9 @@ const enUS = {
         link: "How Acrobat users handle blank pages in scans",
       },
       "photocraft-separate-texture": {
-        task: "Separate texture from tone with frequency separation",
+        task: "Retouch a photo with frequency separation",
         workflow:
-          "Select a visible pixel layer in an 8-bit RGB photo and choose Image → Separate texture. In the Tone preview, increase Radius until fine detail disappears but larger edges stay sharp. Switch to Texture to check the detail, then apply and retouch the two layers independently.",
+          "Select a visible pixel layer in an 8-bit RGB photo and choose Image → Separate texture. In the Tone preview, raise Radius until the pores in the orange peel disappear but the outline stays sharp. Switch to Texture to check the detail, then apply and retouch the two layers independently.",
         alt: "A close-up of orange peel with the Tone preview and a three-pixel separation radius.",
         link: "Retouchers discussing frequency separation in Photoshop",
       },
@@ -611,15 +611,15 @@ const enUS = {
       before: "Before",
       after: "After",
       figcraft:
-        "Choose Classic UI under View → Panels. Select a layer on the left, then adjust its fill on the right. Switch back from the same menu without moving anything on the canvas.",
+        "In FigCraft, choose View → Panels → Classic UI. Select a layer on the left, then adjust its fill on the right. Switch back from the same menu without moving anything on the canvas. If you still see the compact toolbar, widen the editor.",
       pdfcraft:
         "In OCR Verify, compare the embedded text with a fresh scan. Keep the original invoice number, select the corrected total and apply the changes together.",
       hyperframes:
         "Select a caption in Narration, edit the line and choose a recording. Listen to both takes and check that the new one fits before the next cue. Apply the change to update the text and audio together.",
-      alternative: "{{app}}, a free, open-source alternative to {{product}}",
+      alternative: "For {{app}}, an alternative to {{product}}",
       toolbarDiscussion: "Why Figma users asked for a top toolbar",
       customize:
-        "In Agent-Native, click Get once to start installing the mod. Then tell your agent what you’d like to change.",
+        "Choose Get in Agent-Native. Connect an AI provider if prompted.",
     },
     storeName: "Store",
     discover: "Discover",

@@ -544,15 +544,15 @@ const messages = {
       before: "修改前",
       after: "修改後",
       figcraft:
-        "在「View → Panels」中選擇「Classic UI」。在左側選取圖層，再到右側調整填色。從同一個選單切回原本的介面時，畫布上的所有元素都會留在原位。",
+        "在「View → Panels」中選擇「Classic UI」。在左側選取圖層，再到右側調整填色。從同一個選單切回原本的介面時，畫布上的所有元素都會留在原位。 如果工具列顯示為精簡模式，請加寬編輯器。",
       pdfcraft:
         "在 OCR Verify 中比較內嵌文字和新掃描結果。保留發票號碼，選取修正後的總額，然後套用變更。",
       hyperframes:
         "在「Narration」中選取一則字幕，編輯該行文字，再選擇一段錄音。試聽兩段錄音，確認新錄音能在下一個提示點前播完。套用變更即可同時更新文字和音訊。",
-      alternative: "{{app}}，可替代 {{product}} 的免費開放原始碼應用程式",
+      alternative: "此模組在 {{app}} 中執行，不會變更 {{product}}。",
       toolbarDiscussion: "為什麼 Figma 使用者希望將工具列移到頂端",
       customize:
-        "在 Agent-Native 中按一下「Get」即可開始安裝，再告訴代理程式你想如何調整這個模組。",
+        "在 Agent-Native 中開啟模組，選取 Get。若出現提示，請連接 AI 供應商。",
     },
     storeName: "商店",
     discover: "探索",
