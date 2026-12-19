@@ -60,31 +60,48 @@ function useGuideTitle() {
     );
 }
 
-function GuideIcon({ guide }: { guide: Comparison }) {
+function GuideIcon({
+  guide,
+  heroApp,
+}: {
+  guide: Comparison;
+  heroApp?: Comparison["apps"][number];
+}) {
   const { locale } = useLocale();
   const paired =
-    guide.slug === "tldraw" || (locale === "en-US" && editorChoice(guide.slug));
+    guide.slug === "tldraw" ||
+    (locale === "en-US" &&
+      (editorChoice(guide.slug) ||
+        ["google-photos", "capcut", "amplitude", "superhuman"].includes(
+          guide.slug,
+        )));
+  if (heroApp && !paired)
+    return guide.apps.length === 1 ? <AppIcon app={heroApp} size={64} /> : null;
+  const size = heroApp ? 56 : paired ? 29 : 40;
   return (
     <span
-      className="relative flex size-11 shrink-0 items-center justify-center"
+      className={
+        "relative flex shrink-0 items-center justify-center " +
+        (heroApp ? "h-16 w-[102px]" : "size-11")
+      }
       aria-hidden
     >
       {paired && (
         <span className="absolute start-0 top-0">
-          <AppIcon app={guide.apps[0]} size={31} />
+          <AppIcon app={heroApp ?? guide.apps[0]} size={heroApp ? 56 : 31} />
         </span>
       )}
       <img
         alt=""
-        loading="lazy"
+        loading={heroApp ? "eager" : "lazy"}
         decoding="async"
         src={`/store-preview/brands/${guide.slug}.png`}
-        width={paired ? 29 : 40}
-        height={paired ? 29 : 40}
+        width={size}
+        height={size}
         className={
           "rounded-[22%] object-contain " +
           (paired
-            ? "absolute end-0 bottom-0 size-[29px] shadow-sm ring-2 ring-[var(--b-bg-page)]"
+            ? "absolute end-0 bottom-0 shadow-sm ring-2 ring-[var(--b-bg-page)]"
             : "size-10")
         }
       />
@@ -377,7 +394,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     <>
       <div className="grid items-center gap-8 md:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-5">
-          {single && <AppIcon app={primary} size={64} />}
+          <GuideIcon guide={guide} heroApp={primary} />
           <h1 className={title}>{page.title}</h1>
           <p className={body}>{page.description}</p>
           {single && (

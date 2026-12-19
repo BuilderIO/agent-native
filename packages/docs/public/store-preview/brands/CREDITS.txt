@@ -54,3 +54,5 @@ loom.png — https://cdn.loom.com/assets/favicons-loom/android-chrome-192x192.pn
 gmail.png — https://apps.apple.com/us/app/gmail-email-by-google/id422689480?uo=4 — https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1c/e8/97/1ce897e9-f41e-1997-be2c-7e59182a76ea/gmail_2026_ios-0-0-1x_U007epad-0-0-0-1-0-0-0-0-85-220.png/512x512bb.jpg
 google-calendar.png — https://apps.apple.com/us/app/google-calendar-get-organized/id909319292?uo=4 — https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/90/21/15/9021150d-fd09-9f00-6824-bb2f356c95fc/calendar_2026_ios-0-0-1x_U007epad-0-0-0-1-0-0-0-0-85-220.png/512x512bb.jpg
 todoist.png — https://apps.apple.com/us/app/todoist-to-do-list-calendar/id585829637?mt=12&uo=4 — https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a2/db/3c/a2db3cf8-6c3c-6aa8-1eff-7100c412db6d/AppIcon-0-0-85-220-0-0-6-0-2x.png/512x512bb.png
+
+../icons/immich.jpg — Immich, Apple App Store https://apps.apple.com/us/app/id1613945652 (artworkUrl512) — https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c6/b9/23/c6b923aa-667c-ba2b-37a0-17709e8e9a7a/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg

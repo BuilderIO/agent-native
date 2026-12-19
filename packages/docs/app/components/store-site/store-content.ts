@@ -97,7 +97,7 @@ export const apps: App[] = [
     category: "Photography",
     source: "https://github.com/immich-app/immich",
     url: "",
-    icon: "immich.svg",
+    icon: "immich.jpg",
   },
   {
     id: "lapce",

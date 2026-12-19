@@ -329,7 +329,7 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   }
 });
 
-it.each(["capcut", "miro"])(
+it.each(["capcut", "google-photos"])(
   "offers Get in the introduction only for a single app on %s",
   async (slug) => {
     const path = "/apps/alternatives/" + slug + "/";
@@ -347,14 +347,18 @@ it.each(["capcut", "miro"])(
     );
     const firstAction = html.indexOf("/download/#store=app/");
     expect(firstAction).toBeGreaterThan(0);
-    if (slug === "capcut") {
-      expect(page.title).toContain("FilmCraft");
-      expect(page.title).toContain("CapCut");
-      expect(firstAction).toBeLessThan(html.indexOf('src="' + page.shot.src));
-      expect(html.match(/\/download\/#store=app\/filmcraft/g)).toHaveLength(1);
-    } else {
-      expect(page.title).toBe("Open-source alternatives to Miro");
-      expect(firstAction).toBeGreaterThan(html.indexOf("Mermaid Live Editor"));
-    }
+
+    const app = slug === "capcut" ? "FilmCraft" : "Immich";
+    expect(page.title).toContain(app);
+    expect(page.title).toContain(
+      slug === "capcut" ? "CapCut" : "Google Photos",
+    );
+    const opening = html.split("<h1")[0];
+    expect(opening).toContain("/store-preview/brands/" + slug + ".png");
+    expect(opening).toContain("/store-preview/icons/");
+    expect(firstAction).toBeLessThan(html.indexOf('src="' + page.shot.src));
+    expect(
+      html.split("/download/#store=app/" + app.toLowerCase()),
+    ).toHaveLength(2);
   },
 );
