@@ -67,3 +67,7 @@ Define the product names, period, forums and exclusions before collecting. Keep 
 For each comment ask whether the writer personally used the product. Record the task and outcome in one sentence, then classify it as positive, mixed, negative or unclear. Leave ambiguous items unscored. Have a second reviewer label a random sample without seeing the first decision. Review disagreements and publish the counts alongside the method. This is a protocol for the next collection. The pilot’s individual source notes describe what was actually done.
 
 [Expanded 90-day Hacker News screening with one report per account](community/hn90.md)
+
+[Latest mentions for PhotoCraft, Photoshop, FigCraft and Figma](community/hn-sample.md)
+
+[Opening Figma files in FigCraft and OpenPencil](fig-import/README.md)

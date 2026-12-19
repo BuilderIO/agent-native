@@ -6,3 +6,5 @@ Two separate tests ran on an Apple M4 Max on December 19, 2026. Each compares a 
 - [Opening and editing text in an already running editor](edit/README.md) compares Microsoft VS Code with VS Code (OSS) via a local code-server instance.
 
 The two clocks start and stop at different events. Neither measures the time from a physical keypress to a visible character. The results describe these particular builds and machine. They should not be combined into an overall ranking.
+
+[Launch to first file access](access/README.md) covers Lapce, CodeEdit, Zed and VS Code. A file read can happen before the editor is ready for input.
