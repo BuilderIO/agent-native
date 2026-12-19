@@ -642,7 +642,22 @@ const enUS = {
         after: "The updated caption and recording with Undo available",
       },
     },
+    freeAlternative: "Free, open-source alternative to {{product}}",
+    excalidrawIntro:
+      "Sketch a flowchart on a shared whiteboard. Add Tidy diagram to line up connected shapes, or paste cells from a spreadsheet as an editable table.",
+    otherAlternatives: "Other alternatives to {{product}}",
+    openpencilIntro:
+      "Open a .fig file and edit its layers locally. Customize OpenPencil in Agent-Native with mods that remap fonts or show the spacing between layers.",
+    figcraftIntro:
+      "Build a clickable prototype from your screens. Customize FigCraft in Agent-Native with mods that flag small tap targets or test how longer labels fit.",
+    photocraftIntro:
+      "Edit photos with layers and masks. Customize PhotoCraft in Agent-Native with a draggable divider that compares your edits with an earlier version.",
     modDetail: {
+      about: "More about {{app}}",
+      more: "More mods for {{app}}",
+      alternativeInfo:
+        "{{app}} is an open-source alternative to {{product}}. Download it for free and customize it with Agent-Native.",
+      appInfo: "Download {{app}} for free and customize it with Agent-Native.",
       get: "Get it in Agent-Native",
       selectMod: "In the {{app}} listing, choose {{name}} under Mods.",
       narrationExample:

@@ -144,9 +144,10 @@ it.each([
         .getByRole("link", { name: "store.openInAgentNative" })
         .getAttribute("href"),
     ).toBe("agentnative-app://store/app/" + slug);
+    // oracle-change: The primary Store action names the app used to get the listing.
     expect(
       screen
-        .getByRole("link", { name: "header.download" })
+        .getByRole("link", { name: "store.modDetail.get" })
         .getAttribute("href"),
     ).toBe("/download/#store=app/" + slug);
     expect(screen.queryByRole("link", { name: "store.source" })).toBeNull();
@@ -177,7 +178,9 @@ it.each([
   expect(
     screen.queryByRole("link", { name: "store.openInAgentNative" }),
   ).toBeNull();
-  expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
+  expect(
+    screen.queryByRole("link", { name: "store.modDetail.get" }),
+  ).toBeNull();
   expect(container.querySelector('[href*="mod=' + mod + '"]')).toBeNull();
   expect(
     container.querySelector('[href*="mod=figcraft-agent-mentions"]'),
@@ -201,7 +204,9 @@ it("links to the Mods catalog and renders every mod on the hub", () => {
   expect(
     screen.queryByRole("link", { name: "store.openInAgentNative" }),
   ).toBeNull();
-  expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
+  expect(
+    screen.queryByRole("link", { name: "store.modDetail.get" }),
+  ).toBeNull();
   // Compare the DOM attributes directly. The selector engine missed links containing &.
   const links = screen.getAllByRole("link");
   for (const mod of mods) {

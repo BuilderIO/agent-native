@@ -66,16 +66,11 @@ export function StoreActions(target: StoreTarget) {
     >
       {isLinuxOnly(app.id)
         ? t("downloadPage.platforms.linux.primary")
-        : mod
-          ? t("store.modDetail.get")
-          : t("header.download")}
+        : t("store.modDetail.get")}
     </Button>
   );
   return (
-    <div
-      className={`flex max-w-full flex-wrap items-center gap-x-5 gap-y-3 ${mod ? "justify-end" : ""}`}
-    >
-      {!mod && primary}
+    <div className="flex max-w-full flex-wrap items-center justify-end gap-x-5 gap-y-3">
       <a
         href={destination.desktop}
         className="text-sm font-medium underline-offset-4 hover:underline!"
@@ -86,7 +81,7 @@ export function StoreActions(target: StoreTarget) {
             ? t("store.open", { app: app.name })
             : t("store.openInAgentNative")}
       </a>
-      {mod && primary}
+      {primary}
     </div>
   );
 }

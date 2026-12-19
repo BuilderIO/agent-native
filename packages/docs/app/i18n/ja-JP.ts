@@ -633,7 +633,23 @@ const jaJP = {
         after: "更新された字幕と録音、取り消しボタン",
       },
     },
+    freeAlternative: "{{product}} に代わる無料のオープンソースアプリ",
+    excalidrawIntro:
+      "共有ホワイトボードにフローチャートを描けます。「Tidy diagram」を追加してつながった図形を整列させたり、スプレッドシートのセルを編集可能な表として貼り付けたりできます。",
+    otherAlternatives: "{{product}} に代わるその他のアプリ",
+    openpencilIntro:
+      ".fig ファイルを開き、手元の端末でレイヤーを編集できます。Agent-Native で OpenPencil に Mod を追加すると、フォントを割り当て直したり、レイヤー間の距離を表示したりできます。",
+    figcraftIntro:
+      "作成した画面をつないで、クリックできるプロトタイプを作成できます。Agent-Native で FigCraft に Mod を追加すると、タップ領域が小さすぎる箇所を見つけたり、長いラベルが収まるか試したりできます。",
+    photocraftIntro:
+      "レイヤーとマスクを使って写真を編集できます。Agent-Native で PhotoCraft に仕切り線を追加すると、線をドラッグして編集中の写真を以前のバージョンと見比べられます。",
     modDetail: {
+      about: "{{app}} について",
+      more: "{{app}} のその他の Mod",
+      alternativeInfo:
+        "{{app}} は {{product}} に代わるオープンソースのアプリです。無料でダウンロードし、Agent-Native でカスタマイズできます。",
+      appInfo:
+        "{{app}} を無料でダウンロードし、Agent-Native でカスタマイズできます。",
       get: "Agent-Native で入手",
       selectMod: "{{app}} のページで Mod から「{{name}}」を選びます。",
       narrationExample:

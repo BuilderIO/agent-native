@@ -572,7 +572,22 @@ const messages = {
         after: "更新後的字幕和錄音，以及復原按鈕",
       },
     },
+    freeAlternative: "{{product}} 的免費開放原始碼替代方案",
+    excalidrawIntro:
+      "在共用白板上繪製流程圖。加入 Tidy diagram 來對齊相連的圖形，或將試算表中的儲存格貼上為可編輯的表格。",
+    otherAlternatives: "{{product}} 的其他替代方案",
+    openpencilIntro:
+      "開啟 .fig 檔案，在本機編輯圖層。在 Agent-Native 中為 OpenPencil 加入模組，即可重新對應字型或查看圖層間距。",
+    figcraftIntro:
+      "將設計好的畫面串連成可點選的原型。在 Agent-Native 中為 FigCraft 加入模組，即可標示過小的觸控區域，或測試較長的標籤能否完整顯示。",
+    photocraftIntro:
+      "使用圖層和遮色片編輯相片。透過 Agent-Native 為 PhotoCraft 加入可拖曳的分隔線，拖曳分隔線就能比對編輯後的相片和先前的版本。",
     modDetail: {
+      about: "關於 {{app}}",
+      more: "更多 {{app}} 模組",
+      alternativeInfo:
+        "{{app}} 是 {{product}} 的開放原始碼替代方案。你可以免費下載，並透過 Agent-Native 自訂功能。",
+      appInfo: "免費下載 {{app}}，並透過 Agent-Native 自訂功能。",
       get: "在 Agent-Native 中取得",
       selectMod: "在 {{app}} 頁面的模組清單中選取「{{name}}」。",
       narrationExample:

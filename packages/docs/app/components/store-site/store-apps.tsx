@@ -22,7 +22,7 @@ import {
   storeApps,
   appsInGroup,
 } from "./store-content";
-import { listingText, useListingCopy } from "./store-listing-copy";
+import { listingCopy, listingText, useListingCopy } from "./store-listing-copy";
 import { isModIndexable, modDetail } from "./store-mod-details";
 import { DiscoverMods, ModRows, ModsBrowser, StoreMods } from "./store-mods";
 import { mods, modAppIds, modsForApp, type Mod } from "./store-mods-data";
@@ -469,6 +469,31 @@ const featuredWorkflows = new Set<Mod["id"]>([
   "pdfcraft-find-blanks",
 ]);
 
+function customizationIntro(id: string, t: ReturnType<typeof useT>) {
+  switch (id) {
+    case "excalidraw":
+      return t("store.excalidrawIntro", {
+        defaultValue:
+          "Sketch a flowchart on a shared whiteboard. Add Tidy diagram to line up connected shapes, or paste cells from a spreadsheet as an editable table.",
+      });
+    case "openpencil":
+      return t("store.openpencilIntro", {
+        defaultValue:
+          "Open a .fig file and edit its layers locally. Customize OpenPencil in Agent-Native with mods that remap fonts or show the spacing between layers.",
+      });
+    case "figcraft":
+      return t("store.figcraftIntro", {
+        defaultValue:
+          "Build a clickable prototype from your screens. Customize FigCraft in Agent-Native with mods that flag small tap targets or test how longer labels fit.",
+      });
+    case "photocraft":
+      return t("store.photocraftIntro", {
+        defaultValue:
+          "Edit photos with layers and masks. Customize PhotoCraft in Agent-Native with a draggable divider that compares your edits with an earlier version.",
+      });
+  }
+}
+
 export function AppDetail({ app }: { app: App }) {
   const storePath = useStorePath();
   const t = useT();
@@ -484,10 +509,19 @@ export function AppDetail({ app }: { app: App }) {
   );
   const detail = workflow && modDetail(workflow);
   const guides = alternativesForApp(app.id);
+  const comparisonGuide = guides.find(
+    (guide) => guide.name === listing?.alternative,
+  );
+  // A guide can also cover tools suited to only one part of the workflow.
+  const peers = comparisonGuide?.apps.filter(
+    (peer) =>
+      peer.id !== app.id &&
+      listingCopy(peer.id)?.alternative === comparisonGuide.name,
+  );
   const primary =
-    detail && "id" in detail
-      ? guides.find((guide) => guide.name === listing?.alternative)
-      : undefined;
+    peers?.length || (detail && "id" in detail) ? comparisonGuide : undefined;
+  const customIntro = customizationIntro(app.id, t);
+  const intro = customIntro ?? (comparison ? summary : listing?.overview);
   const guideLink = (guide: (typeof guides)[number]) => (
     <Link
       className="text-sm font-medium underline underline-offset-4"
@@ -503,55 +537,56 @@ export function AppDetail({ app }: { app: App }) {
       <PageSection gridLines="edges" className="overflow-clip!">
         <GridInner className={panel}>
           <div id="overview" className="flex scroll-mt-36 flex-col gap-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <Link
-                data-an-prefetch="viewport"
-                className="inline-flex items-center gap-2 text-sm"
-                to={storePath("/apps")}
-              >
-                <IconArrowLeft size={16} />
-                {t("store.all")}
-              </Link>
-              {app.source && (
-                <a
-                  className="ms-auto inline-flex items-center gap-1.5 text-sm text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)]"
-                  href={app.source}
-                >
-                  {t("store.source")}{" "}
-                  <IconArrowUpRight size={16} aria-hidden="true" />
-                </a>
+            <Link
+              data-an-prefetch="viewport"
+              className="inline-flex w-fit items-center gap-2 text-sm"
+              to={storePath("/apps")}
+            >
+              <IconArrowLeft size={16} />
+              {t("store.all")}
+            </Link>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+              <div className="@container flex min-w-0 flex-[1_1_26rem] items-center gap-4">
+                <AppIcon app={app} size={64} />
+                <div className="min-w-0">
+                  <h1 className="m-0 break-normal hyphens-none text-[length:min(3rem,calc((100cqw-80px)/7.5))] font-medium leading-tight tracking-[-0.035em]">
+                    {app.name}
+                  </h1>
+                  <p className="m-0 mt-1 text-lg leading-snug text-[var(--b-text-secondary)]">
+                    {customIntro && listing?.alternative
+                      ? t("store.freeAlternative", {
+                          defaultValue:
+                            "Free, open-source alternative to {{product}}",
+                          product: listing.alternative,
+                        })
+                      : tagline}
+                  </p>
+                </div>
+              </div>
+              {canOpenInDesktop && (
+                <div className="ms-auto max-w-full">
+                  <StoreActions type="app" id={app.id} />
+                </div>
               )}
             </div>
-            <div className="@container flex items-center gap-4">
-              <AppIcon app={app} size={56} />
-              <h1 className="min-w-0 break-normal hyphens-none m-0 text-[length:min(var(--b-hero-title-size),calc((100cqw-72px)/7.5))] font-medium leading-tight tracking-[-0.035em]">
-                {app.name}
-              </h1>
-            </div>
-            <p className="m-0 text-xl">{tagline}</p>
-            {listing && (
-              <p className={`${muted} max-w-[68ch] text-base`}>
-                {comparison ? summary : listing.overview}
+            {intro && (
+              <p className="m-0 max-w-[72ch] text-lg leading-relaxed">
+                {intro}
               </p>
             )}
-            {(canOpenInDesktop || template || legacyUrl) && (
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-                {canOpenInDesktop && <StoreActions type="app" id={app.id} />}
-                {legacyUrl && (
-                  <a className="text-sm hover:underline" href={legacyUrl}>
-                    {t("store.open", { app: app.name })}
-                  </a>
-                )}
-                {template && (
-                  <Link className="text-sm hover:underline" to={template}>
-                    {t("store.view")}
-                  </Link>
-                )}
-              </div>
-            )}
-            {workflow && detail && "id" in detail && (
-              <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
-                {primary && guideLink(primary)}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium">
+              {legacyUrl && (
+                <a className="hover:underline" href={legacyUrl}>
+                  {t("store.open", { app: app.name })}
+                </a>
+              )}
+              {template && (
+                <Link className="hover:underline" to={template}>
+                  {t("store.view")}
+                </Link>
+              )}
+              {primary && !peers?.length && guideLink(primary)}
+              {workflow && detail && "id" in detail && (
                 <Link
                   className="underline underline-offset-4"
                   to={storePath(storeModPath(workflow))}
@@ -560,8 +595,17 @@ export function AppDetail({ app }: { app: App }) {
                     defaultValue: detail.task,
                   })}
                 </Link>
-              </div>
-            )}
+              )}
+              {app.source && (
+                <a
+                  className="inline-flex items-center gap-1 text-sm font-normal text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)] hover:underline"
+                  href={app.source}
+                >
+                  {t("store.source")}
+                  <IconArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              )}
+            </div>
           </div>
           {appMods.length > 0 && (
             <StoreSectionNav
@@ -576,7 +620,11 @@ export function AppDetail({ app }: { app: App }) {
             <div
               className={
                 "grid gap-5 " +
-                (shots.length > 1 ? "md:grid-cols-2" : "max-w-[960px]")
+                (shots.length === 3
+                  ? "lg:grid-cols-3"
+                  : shots.length > 1
+                    ? "md:grid-cols-2"
+                    : "max-w-[960px]")
               }
             >
               {shots.map((shot, index) => (
@@ -612,8 +660,29 @@ export function AppDetail({ app }: { app: App }) {
           )}
           {guides.filter((guide) => guide !== primary).map(guideLink)}
           <StoreMods appId={app.id} />
-          <h2 className={title}>{t("store.explore")}</h2>
-          <AppRows list={relatedApps(app)} />
+          {comparisonGuide && peers?.length ? (
+            <Shelf
+              action={
+                <Link
+                  className="inline-flex shrink-0 items-center gap-1 text-sm font-medium hover:underline"
+                  to={storePath(comparisonGuide.path)}
+                >
+                  {t("alternatives.compare")}
+                  <IconChevronRight size={16} aria-hidden="true" />
+                </Link>
+              }
+              title={t("store.otherAlternatives", {
+                product: comparisonGuide.name,
+                defaultValue: "Other alternatives to {{product}}",
+              })}
+            >
+              <AppRows list={peers} />
+            </Shelf>
+          ) : !comparisonGuide ? (
+            <Shelf title={t("store.explore")}>
+              <AppRows list={relatedApps(app)} />
+            </Shelf>
+          ) : null}
         </GridInner>
       </PageSection>
       <StoreDisclaimer />

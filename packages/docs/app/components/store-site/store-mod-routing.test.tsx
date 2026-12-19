@@ -12,7 +12,7 @@ import { storeApps } from "./store-content";
 import { storeModMeta } from "./store-meta";
 import * as eligibility from "./store-mod-details";
 import { modName, modSummary } from "./store-mods-copy";
-import { mods } from "./store-mods-data";
+import { mods, modsForApp } from "./store-mods-data";
 import {
   buildStorePages,
   publicMod,
@@ -47,6 +47,17 @@ it.each(published)(
       expect(
         (await screen.findByRole("heading", { level: 1 })).textContent,
       ).toBe(modName(mod.id));
+      const host = screen.getByRole("link", { name: "store.modDetail.about" });
+      expect(host.getAttribute("href")).toBe("/apps/store/" + mod.app + "/");
+      const siblings = modsForApp(mod.app).filter((item) => item.id !== mod.id);
+      const cards = [...document.querySelectorAll('#mods [id^="mod-"]')];
+      expect(cards.length > 0).toBe(siblings.length > 0);
+      expect(cards.length).toBeLessThanOrEqual(3);
+      expect(
+        cards.every((card) =>
+          siblings.some((item) => card.id === "mod-" + item.id),
+        ),
+      ).toBe(true);
       const head = meta({
         loaderData: { mod },
         matches: [],

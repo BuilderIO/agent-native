@@ -649,7 +649,22 @@ const esES = {
         after: "Subtítulo y grabación actualizados con la opción de deshacer",
       },
     },
+    freeAlternative: "Alternativa gratuita y de código abierto a {{product}}",
+    excalidrawIntro:
+      "Dibuja un diagrama de flujo en una pizarra compartida. Añade Tidy diagram para alinear las formas conectadas o pega celdas de una hoja de cálculo como tabla editable.",
+    otherAlternatives: "Otras alternativas a {{product}}",
+    openpencilIntro:
+      "Abre un archivo .fig y edita sus capas en tu equipo. Personaliza OpenPencil en Agent-Native con mods para reasignar fuentes o ver la distancia entre capas.",
+    figcraftIntro:
+      "Crea un prototipo interactivo a partir de tus pantallas. Personaliza FigCraft en Agent-Native con mods que señalan las zonas táctiles demasiado pequeñas o comprueban si caben etiquetas más largas.",
+    photocraftIntro:
+      "Edita fotos con capas y máscaras. Añade a PhotoCraft en Agent-Native un separador que puedes arrastrar para comparar tus cambios con una versión anterior.",
     modDetail: {
+      about: "Más sobre {{app}}",
+      more: "Más mods para {{app}}",
+      alternativeInfo:
+        "{{app}} es una alternativa de código abierto a {{product}}. Descárgala gratis y personalízala con Agent-Native.",
+      appInfo: "Descarga {{app}} gratis y personalízala con Agent-Native.",
       get: "Obtener en Agent-Native",
       selectMod: "En la ficha de {{app}}, elige «{{name}}» en Mods.",
       narrationExample:

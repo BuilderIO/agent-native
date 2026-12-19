@@ -570,7 +570,22 @@ const zhCN = {
         after: "更新后的字幕和录音，以及撤销按钮",
       },
     },
+    freeAlternative: "{{product}} 的免费开源替代方案",
+    excalidrawIntro:
+      "在共享白板上绘制流程图。添加 Tidy diagram 来对齐相连的图形，或将电子表格中的单元格粘贴为可编辑的表格。",
+    otherAlternatives: "{{product}} 的其他替代方案",
+    openpencilIntro:
+      "打开 .fig 文件，在本地编辑图层。在 Agent-Native 中为 OpenPencil 添加模组，即可重新映射字体或查看图层间距。",
+    figcraftIntro:
+      "将设计好的界面串联成可点击的原型。在 Agent-Native 中为 FigCraft 添加模组，即可标出过小的点按区域，或测试较长的标签能否完整显示。",
+    photocraftIntro:
+      "使用图层和蒙版编辑照片。通过 Agent-Native 为 PhotoCraft 添加一条可拖动的分隔线，滑动分隔线即可对比编辑后的照片与早期版本。",
     modDetail: {
+      about: "关于 {{app}}",
+      more: "更多 {{app}} 模组",
+      alternativeInfo:
+        "{{app}} 是 {{product}} 的开源替代方案。你可以免费下载，并通过 Agent-Native 进行自定义。",
+      appInfo: "免费下载 {{app}}，并通过 Agent-Native 进行自定义。",
       get: "在 Agent-Native 中获取",
       selectMod: "在 {{app}} 页面上的模组列表中选择“{{name}}”。",
       narrationExample:

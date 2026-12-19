@@ -650,7 +650,23 @@ const deDE = {
           "Geänderter Untertitel und neue Aufnahme mit der Option „Rückgängig“",
       },
     },
+    freeAlternative: "Kostenlose Open-Source-Alternative zu {{product}}",
+    excalidrawIntro:
+      "Skizziere ein Flussdiagramm auf einem gemeinsamen Whiteboard. Füge Tidy diagram hinzu, um verbundene Formen auszurichten, oder füge Zellen aus einer Tabellenkalkulation als bearbeitbare Tabelle ein.",
+    otherAlternatives: "Weitere Alternativen zu {{product}}",
+    openpencilIntro:
+      "Öffne eine .fig-Datei und bearbeite ihre Ebenen lokal. Passe OpenPencil in Agent-Native mit Mods an, die Schriftarten neu zuordnen oder Abstände zwischen Ebenen anzeigen.",
+    figcraftIntro:
+      "Erstelle aus deinen Bildschirmansichten einen klickbaren Prototyp. Passe FigCraft in Agent-Native mit Mods an, die zu kleine Touchflächen markieren oder prüfen, ob längere Beschriftungen Platz haben.",
+    photocraftIntro:
+      "Bearbeite Fotos mit Ebenen und Masken. Ergänze PhotoCraft in Agent-Native um eine verschiebbare Trennlinie, um deine Änderungen mit einer früheren Version zu vergleichen.",
     modDetail: {
+      about: "Mehr über {{app}}",
+      more: "Weitere Mods für {{app}}",
+      alternativeInfo:
+        "{{app}} ist eine Open-Source-Alternative zu {{product}}. Lade die App kostenlos herunter und passe sie mit Agent-Native an.",
+      appInfo:
+        "Lade {{app}} kostenlos herunter und passe die App mit Agent-Native an.",
       get: "In Agent-Native holen",
       selectMod: "Wähle im Eintrag für {{app}} unter Mods „{{name}}“.",
       narrationExample:

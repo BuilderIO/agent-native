@@ -118,7 +118,7 @@ it("keeps a single app filter to its own mods without interspersed pairs", () =>
   for (const mod of foreign) expect(counts.get(modHref(mod)) ?? 0).toBe(0);
 });
 
-it("shows no promo pairs while searching or viewing a selected mod", () => {
+it("keeps search compact and suggests only siblings below the selected mod", () => {
   const search = browser({ term: "sidebar" });
   expect(promoPairs(search.container)).toEqual([]);
   const squoosh = modsForApp("squoosh");
@@ -129,6 +129,11 @@ it("shows no promo pairs while searching or viewing a selected mod", () => {
   search.unmount();
   const { container } = browser({ selected, appId: "squoosh" });
   expect(container.querySelector("article")).toBeTruthy();
-  expect(promoPairs(container)).toEqual([]);
-  expectEachModOnce(container, squoosh);
+  // oracle-change: Show a short shelf of other Squoosh mods after the selection.
+  const related = container.querySelector("#mods");
+  expect(related?.querySelectorAll('[id^="mod-"]').length).toBeGreaterThan(0);
+  expect(related?.querySelector("#mod-" + selected.id)).toBeNull();
+  for (const card of related?.querySelectorAll('[id^="mod-"]') ?? []) {
+    expect(squoosh.some((mod) => card.id === "mod-" + mod.id)).toBe(true);
+  }
 });

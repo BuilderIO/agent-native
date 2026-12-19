@@ -16,6 +16,7 @@ import { Link, useSearchParams } from "react-router";
 
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { apps, canPromote, supportsLargeCards } from "./store-content";
+import { listingCopy, listingText } from "./store-listing-copy";
 import { ModCloseUp } from "./store-mod-detail";
 import { modArtwork, modDetail } from "./store-mod-details";
 import { useModCopy } from "./store-mods-copy";
@@ -437,19 +438,83 @@ export function ModsBrowser({
       {!selected && !list.length && (
         <p role="status">{t("store.results")} · 0</p>
       )}
-      {sections}
+      {selected ? <ModHost mod={selected} /> : sections}
     </section>
   );
 }
 
+export function ModHost({ mod }: { mod: Mod }) {
+  const t = useT();
+  const path = useStorePath();
+  const host = apps.find((item) => item.id === mod.app);
+  if (!host) return null;
+  const product = listingCopy(host.id)?.alternative;
+  const summary = listingText(host.id, t).summary;
+  return (
+    <div className="mt-4 flex min-w-0 flex-col gap-10 border-t border-solid border-[var(--b-border-subtle)] pt-8">
+      <section className="flex min-w-0 items-start gap-4">
+        <Link
+          to={path("/apps/store/" + host.id)}
+          aria-label={host.name}
+          className="shrink-0"
+        >
+          <AppBadge app={mod.app} size={56} />
+        </Link>
+        <div className="flex min-w-0 flex-col gap-2">
+          <h2 className="m-0 text-2xl font-medium leading-tight tracking-[-0.025em]">
+            <Link
+              to={path("/apps/store/" + host.id)}
+              className="inline-flex items-center gap-2 text-[var(--b-text-primary)] no-underline hover:underline"
+            >
+              {t("store.modDetail.about", { app: host.name })}
+              <IconArrowRight
+                size={18}
+                aria-hidden
+                className="shrink-0 rtl:rotate-180"
+              />
+            </Link>
+          </h2>
+          <p className="m-0 max-w-prose text-base leading-relaxed">
+            {summary}{" "}
+            {product
+              ? t("store.modDetail.alternativeInfo", {
+                  app: host.name,
+                  product,
+                })
+              : t("store.modDetail.appInfo", { app: host.name })}
+          </p>
+        </div>
+      </section>
+      <StoreMods appId={host.id} current={mod} />
+    </div>
+  );
+}
+
 // Detail page: only the mods that belong to this app, promo tiles first.
-export function StoreMods({ appId }: { appId: string }) {
+export function StoreMods({
+  appId,
+  current,
+}: {
+  appId: string;
+  current?: Mod;
+}) {
   const t = useT();
   const storePath = useStorePath();
-  const list = modsForApp(appId);
+  const list = modsForApp(appId)
+    .filter((mod) => mod.id !== current?.id)
+    .sort((a, b) => Number(!!modDetail(b)) - Number(!!modDetail(a)));
   if (!list.length) return null;
-  const promos = list.filter(isPromoMod);
-  const compact = list.filter((mod) => !isPromoMod(mod));
+  const candidates = list.filter(isPromoMod);
+  const promos = current
+    ? candidates.length >= 2
+      ? candidates.slice(0, 2)
+      : []
+    : candidates;
+  const compact = current
+    ? promos.length
+      ? []
+      : list.slice(0, 3)
+    : list.filter((mod) => !isPromoMod(mod));
   return (
     <section id="mods" className="flex scroll-mt-36 flex-col gap-5">
       <h2 className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]">
@@ -458,7 +523,12 @@ export function StoreMods({ appId }: { appId: string }) {
           to={storePath(modsHub.path, "?app=" + appId)}
           className="inline-flex items-center gap-2.5 text-[var(--b-text-primary)] no-underline hover:no-underline"
         >
-          {t("guides.mods")} <IconArrowRight size={18} aria-hidden />
+          {current
+            ? t("store.modDetail.more", {
+                app: apps.find((app) => app.id === appId)?.name ?? appId,
+              })
+            : t("guides.mods")}{" "}
+          <IconArrowRight size={18} aria-hidden className="rtl:rotate-180" />
         </Link>
       </h2>
       {promos.length > 0 && <ModPromoGrid list={promos} />}

@@ -623,7 +623,22 @@ const arSA = {
         after: "النص والتسجيل بعد التحديث مع إمكانية التراجع",
       },
     },
+    freeAlternative: "بديل مجاني ومفتوح المصدر لـ {{product}}",
+    excalidrawIntro:
+      "ارسم مخططًا انسيابيًا على سبورة مشتركة. أضف Tidy diagram لمحاذاة الأشكال المتصلة أو الصق خلايا من جدول بيانات على هيئة جدول قابل للتعديل.",
+    otherAlternatives: "بدائل أخرى لـ {{product}}",
+    openpencilIntro:
+      "افتح ملف .fig وحرّر طبقاته على جهازك. خصّص OpenPencil في Agent-Native بإضافة تعديلات تتيح لك إعادة تعيين الخطوط أو عرض المسافات بين الطبقات.",
+    figcraftIntro:
+      "أنشئ نموذجًا أوليًا قابلًا للنقر من شاشاتك. خصّص FigCraft في Agent-Native بتعديلات تُبرز مناطق اللمس الصغيرة جدًا أو تتحقق من اتساع المساحة للتسميات الأطول.",
+    photocraftIntro:
+      "حرّر الصور باستخدام الطبقات والأقنعة. أضف إلى PhotoCraft عبر Agent-Native فاصلًا يمكنك سحبه لمقارنة تعديلاتك بإصدار سابق.",
     modDetail: {
+      about: "المزيد عن {{app}}",
+      more: "تعديلات أخرى لتطبيق {{app}}",
+      alternativeInfo:
+        "{{app}} بديل مفتوح المصدر لتطبيق {{product}}. نزّله مجانًا وخصّصه باستخدام Agent-Native.",
+      appInfo: "نزّل {{app}} مجانًا وخصّصه باستخدام Agent-Native.",
       get: "احصل عليه في Agent-Native",
       selectMod: "في صفحة {{app}}، اختر {{name}} ضمن التعديلات.",
       narrationExample:

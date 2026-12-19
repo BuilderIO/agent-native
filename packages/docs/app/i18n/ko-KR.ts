@@ -635,7 +635,23 @@ const koKR = {
         after: "업데이트된 자막과 녹음 및 실행 취소 버튼",
       },
     },
+    freeAlternative: "{{product}}의 무료 오픈 소스 대안",
+    excalidrawIntro:
+      "공유 화이트보드에 순서도를 그려 보세요. Tidy diagram을 추가해 연결된 도형을 정렬하거나 스프레드시트의 셀을 편집 가능한 표로 붙여넣을 수 있습니다.",
+    otherAlternatives: "{{product}}의 다른 대안",
+    openpencilIntro:
+      ".fig 파일을 열고 내 기기에서 레이어를 편집하세요. Agent-Native에서 OpenPencil에 모드를 추가해 글꼴을 다시 지정하거나 레이어 사이의 간격을 확인할 수 있습니다.",
+    figcraftIntro:
+      "여러 화면을 연결해 클릭할 수 있는 프로토타입을 만드세요. Agent-Native에서 FigCraft에 모드를 추가해 터치 영역이 너무 작은 곳을 찾거나 긴 레이블이 잘리지 않는지 확인할 수 있습니다.",
+    photocraftIntro:
+      "레이어와 마스크로 사진을 편집하세요. Agent-Native에서 PhotoCraft에 구분선을 추가하면 선을 드래그해 편집한 사진과 이전 버전을 비교할 수 있습니다.",
     modDetail: {
+      about: "{{app}} 소개",
+      more: "{{app}}의 다른 모드",
+      alternativeInfo:
+        "{{app}}은(는) {{product}}을(를) 대체할 수 있는 오픈 소스 앱입니다. 무료로 다운로드하고 Agent-Native로 맞춤 설정하세요.",
+      appInfo:
+        "{{app}}을(를) 무료로 다운로드하고 Agent-Native로 맞춤 설정하세요.",
       get: "Agent-Native에서 받기",
       selectMod: "{{app}} 페이지의 모드에서 {{name}}을 선택하세요.",
       narrationExample:

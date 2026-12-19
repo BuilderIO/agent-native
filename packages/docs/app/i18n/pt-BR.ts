@@ -647,7 +647,22 @@ const ptBR = {
         after: "Legenda e gravação atualizadas com a opção de desfazer",
       },
     },
+    freeAlternative: "Alternativa gratuita e de código aberto ao {{product}}",
+    excalidrawIntro:
+      "Esboce um fluxograma em um quadro branco compartilhado. Adicione o Tidy diagram para alinhar as formas conectadas ou cole células de uma planilha como uma tabela editável.",
+    otherAlternatives: "Outras alternativas ao {{product}}",
+    openpencilIntro:
+      "Abra um arquivo .fig e edite as camadas no seu computador. Personalize o OpenPencil no Agent-Native com mods para remapear fontes ou mostrar o espaçamento entre as camadas.",
+    figcraftIntro:
+      "Crie um protótipo clicável a partir das suas telas. Personalize o FigCraft no Agent-Native com mods que destacam áreas de toque pequenas demais ou verificam se rótulos mais longos cabem no espaço disponível.",
+    photocraftIntro:
+      "Edite fotos com camadas e máscaras. No Agent-Native, adicione ao PhotoCraft uma divisória que você pode arrastar para comparar suas edições com uma versão anterior.",
     modDetail: {
+      about: "Mais sobre {{app}}",
+      more: "Mais mods para {{app}}",
+      alternativeInfo:
+        "{{app}} é uma alternativa de código aberto ao {{product}}. Baixe de graça e personalize com o Agent-Native.",
+      appInfo: "Baixe o {{app}} de graça e personalize com o Agent-Native.",
       get: "Obter no Agent-Native",
       selectMod: "Na página de {{app}}, selecione “{{name}}” em Mods.",
       narrationExample:

@@ -653,7 +653,23 @@ const frFR = {
           "Sous-titre et enregistrement mis à jour avec la possibilité d’annuler",
       },
     },
+    freeAlternative: "Alternative gratuite et open source à {{product}}",
+    excalidrawIntro:
+      "Esquissez un organigramme sur un tableau blanc partagé. Ajoutez Tidy diagram pour aligner les formes reliées ou collez des cellules d’une feuille de calcul sous forme de tableau modifiable.",
+    otherAlternatives: "Autres alternatives à {{product}}",
+    openpencilIntro:
+      "Ouvrez un fichier .fig et modifiez ses calques en local. Personnalisez OpenPencil dans Agent-Native avec des mods pour réattribuer les polices ou afficher l’espacement entre les calques.",
+    figcraftIntro:
+      "Créez un prototype cliquable à partir de vos écrans. Personnalisez FigCraft dans Agent-Native avec des mods qui signalent les zones tactiles trop petites ou vérifient si les libellés plus longs tiennent dans l’espace prévu.",
+    photocraftIntro:
+      "Retouchez vos photos à l’aide de calques et de masques. Dans Agent-Native, ajoutez à PhotoCraft un séparateur à faire glisser pour comparer vos retouches à une version antérieure.",
     modDetail: {
+      about: "En savoir plus sur {{app}}",
+      more: "Autres mods pour {{app}}",
+      alternativeInfo:
+        "{{app}} est une alternative open source à {{product}}. Téléchargez-la gratuitement et personnalisez-la avec Agent-Native.",
+      appInfo:
+        "Téléchargez {{app}} gratuitement et personnalisez-la avec Agent-Native.",
       get: "Obtenir dans Agent-Native",
       selectMod:
         "Sur la fiche de {{app}}, choisissez « {{name}} » dans les mods.",
