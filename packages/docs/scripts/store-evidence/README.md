@@ -43,3 +43,7 @@ The instructions below describe how to repeat our checks. They are not transcrip
 - **FigCraft, Classic UI enabled.** Draw a rectangle and an ellipse. Undo twice. Each undo removed one shape. This is a basic editing check, not evidence of .fig compatibility.
 - **FigCraft PDF export.** Open [Fieldwork](../../public/store-preview/samples/fieldwork.figcraft) and export all six frames. Check the [original PDF](../../public/store-preview/samples/fieldwork-original.pdf). With the optional page-order mod, move the cover first and omit Studies. Compare the [five-page result](../../public/store-preview/samples/fieldwork-ordered.pdf). The retained pages matched visually, including the old numbers printed in the artwork.
 - **Miro alternatives and VS Code alternatives.** Use the linked project references for feature availability. Check extension catalogs separately from built-in support. The diagram measurements above cover export libraries only. No complete end-to-end run of every editor or hosted service is claimed.
+
+## Application timings
+
+[Microsoft VS Code large files](vscode/README.md) · [FigCraft open and PDF export](figcraft/README.md)
