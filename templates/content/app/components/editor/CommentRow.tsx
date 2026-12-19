@@ -1,5 +1,9 @@
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
-import { CommentBody } from "@agent-native/toolkit/app/review";
+import {
+  CommentBody,
+  ReviewCommentRow,
+  type ReviewCommentRowProps,
+} from "@agent-native/toolkit/app/review";
 import {
   findCommentMentions,
   type CommentMention,
@@ -236,118 +240,24 @@ export function CommentQuietActions({
  * re-wraps on hover changes the card height the margin rail stacks by.
  */
 export function CommentRow({
-  avatar,
-  name,
   identity,
-  badge,
-  timestamp,
-  status,
-  actions,
-  revealActions = "always",
-  children,
-  footer,
-  className,
-  headerClassName,
-  ...rest
-}: {
-  avatar: ReactNode;
-  name: ReactNode;
-  /** Who the avatar and name stand for; hovering either opens their card. */
+  ...props
+}: Omit<ReviewCommentRowProps, "layout" | "wrapAuthor"> & {
   identity?: CommentIdentity;
-  badge?: ReactNode;
-  timestamp?: { label: string; title: string; dateTime?: string };
-  status?: ReactNode;
-  actions?: ReactNode;
-  revealActions?: "always" | "hover";
-  children?: ReactNode;
-  footer?: ReactNode;
-  className?: string;
-  headerClassName?: string;
-} & Omit<React.HTMLAttributes<HTMLDivElement>, "children">) {
-  const fullName = typeof name === "string" ? name : undefined;
+}) {
   return (
-    <div className={cn("group/comment flex gap-2.5", className)} {...rest}>
-      <div className="flex h-7 w-7 shrink-0 items-center">
-        {identity ? (
-          <CommentIdentityHoverCard identity={identity}>
-            <span
-              tabIndex={-1}
-              className="inline-flex rounded-full"
-              data-comment-author-avatar
-            >
-              {avatar}
-            </span>
-          </CommentIdentityHoverCard>
-        ) : (
-          avatar
-        )}
-      </div>
-      <div className="min-w-0 flex-1">
-        <div
-          className={cn(
-            "flex min-h-7 min-w-0 items-start gap-1.5",
-            headerClassName,
-          )}
-        >
-          <div
-            className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 py-1"
-            data-comment-row-identity
-          >
-            {identity ? (
+    <ReviewCommentRow
+      {...props}
+      layout="margin"
+      wrapAuthor={
+        identity
+          ? (trigger) => (
               <CommentIdentityHoverCard identity={identity}>
-                <span
-                  tabIndex={0}
-                  title={fullName}
-                  className="min-w-0 max-w-max grow basis-15 truncate rounded-sm text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  data-comment-author-name
-                >
-                  {name}
-                </span>
+                {trigger}
               </CommentIdentityHoverCard>
-            ) : (
-              <span
-                title={fullName}
-                className="min-w-0 max-w-max grow basis-15 truncate text-sm font-semibold text-foreground"
-              >
-                {name}
-              </span>
-            )}
-            {badge}
-            {timestamp?.label ? (
-              <time
-                className="min-w-0 truncate whitespace-nowrap text-sm text-muted-foreground"
-                title={timestamp.title}
-                dateTime={timestamp.dateTime}
-              >
-                {timestamp.label}
-              </time>
-            ) : null}
-            {status ? (
-              <span className="flex min-w-0 gap-1 truncate text-xs text-muted-foreground">
-                {status}
-              </span>
-            ) : null}
-          </div>
-          {actions ? (
-            <div
-              className={cn(
-                "relative -me-1 flex shrink-0 items-center gap-0.5",
-                revealActions === "hover" &&
-                  "invisible focus-within:visible group-hover/comment:visible group-focus-within/comment:visible has-[[data-state=open]]:visible pointer-coarse:visible",
-              )}
-              data-comment-row-actions
-            >
-              {actions}
-            </div>
-          ) : null}
-        </div>
-        {children !== undefined && children !== null ? (
-          <div className="min-w-0 break-words text-sm leading-normal text-foreground">
-            {children}
-          </div>
-        ) : null}
-        {footer ? <div className="mt-1.5 min-w-0">{footer}</div> : null}
-      </div>
-    </div>
+            )
+          : undefined
+      }
+    />
   );
 }

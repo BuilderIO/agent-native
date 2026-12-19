@@ -8,6 +8,7 @@ import type {
   ResourceSuggestion,
   SuggestionDecision,
 } from "@agent-native/core/review";
+import type { ReviewMention } from "@agent-native/core/review/types";
 import { isEmailDerivedName } from "@agent-native/core/user-profile/shared";
 import type { TiptapComposerHandle } from "@agent-native/toolkit/composer";
 import {
@@ -39,9 +40,13 @@ import type { CommentAiRequest } from "@shared/comment-ai";
 import type { CommentAnchorBlockType } from "@shared/comment-block-anchor";
 import type { CommentImage } from "@shared/comment-images";
 import {
+  commentMentionKey,
   commentMentionsForText,
   findCommentMentions,
   isT3AgentMention,
+  T3_CODE_MENTION_ENGINE,
+  t3AgentName,
+  type CommentMention,
 } from "@shared/comment-mentions";
 import type { CommentPropertyTarget } from "@shared/comment-property-target";
 import { findReplaceSuggestionSummary } from "@shared/suggestion-diff";
@@ -5083,6 +5088,24 @@ function DraftSuggestionThreadView({
   );
 }
 
+function suggestionReplyMention({
+  label,
+  email,
+  id,
+}: ReviewMention): CommentMention[] {
+  if (email) return [{ kind: "person", email, name: label }];
+  const model = id?.split(":")[1];
+  if (!model || !t3AgentName(model)) return [];
+  const agent = {
+    kind: "agent" as const,
+    model,
+    engine: T3_CODE_MENTION_ENGINE,
+    provider: "T3 Code",
+    name: label,
+  };
+  return id === commentMentionKey(agent) ? [agent] : [];
+}
+
 function SuggestionThreadView({
   compact,
   replyDrafts,
@@ -5214,17 +5237,7 @@ function SuggestionThreadView({
         ),
         created_at: comment.createdAt,
         content: comment.body,
-        mentions: comment.mentions.flatMap((mention) =>
-          typeof mention.email === "string"
-            ? [
-                {
-                  kind: "person" as const,
-                  email: mention.email,
-                  name: mention.label,
-                },
-              ]
-            : [],
-        ),
+        mentions: comment.mentions.flatMap(suggestionReplyMention),
       })),
     ],
   };
@@ -5253,6 +5266,7 @@ function SuggestionThreadView({
         isExpanded={expanded}
         isSubmitting={comments.isLoading}
         isReplySubmitting={reply.isPending}
+        t3TagOnly
         replyText={draft}
         replyMentions={mentions}
         onHoverChange={() => {}}
@@ -5279,21 +5293,20 @@ function SuggestionThreadView({
             replyDrafts.isSubmitting(suggestion.threadId)
           )
             return false;
-          const replyMentions = [
-            ...new Map(
-              findCommentMentions(draft, mentions.map(draftMention)).flatMap(
-                ({ mention }) =>
-                  mention.kind === "person"
-                    ? [
-                        [
-                          mention.email,
-                          { email: mention.email, label: mention.name },
-                        ] as const,
-                      ]
-                    : [],
-              ),
-            ).values(),
-          ];
+          const recipients = new Map<string, ReviewMention>();
+          for (const { mention } of findCommentMentions(
+            draft,
+            mentions.map(draftMention),
+          )) {
+            const key = commentMentionKey(mention);
+            recipients.set(
+              key,
+              mention.kind === "person"
+                ? { email: mention.email, label: mention.name }
+                : { id: key, label: mention.name },
+            );
+          }
+          const replyMentions = [...recipients.values()];
           const payload = JSON.stringify({
             commentId: root.id,
             body: draft.trim(),
@@ -5708,6 +5721,7 @@ function ThreadView({
   canComment,
   canResolve,
   onAiSubmit,
+  t3TagOnly = false,
   aiModelStorageKey,
   aiSuggestOnly,
   expandLabel,
@@ -5779,6 +5793,7 @@ function ThreadView({
   canComment: boolean;
   canResolve: boolean;
   onAiSubmit?: (payload: CommentAiSubmitPayload) => void;
+  t3TagOnly?: boolean;
   aiModelStorageKey?: string;
   /** The AI can reply or suggest but not apply, as in a Blocks field tab. */
   aiSuggestOnly?: boolean;
@@ -6240,6 +6255,7 @@ function ThreadView({
             className="flex-1"
             collapsible
             t3Discussion={thread.threadId}
+            t3TagOnly={t3TagOnly}
             value={replyText}
             onChange={onReplyChange}
             mentions={replyMentions}

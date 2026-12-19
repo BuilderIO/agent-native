@@ -3666,78 +3666,11 @@ button.discussion-subject-quote:hover {
   text-decoration-color: hsl(var(--destructive));
 }
 
-/* Comment composer. Rests as a filled single-line field; expands into a
-   bordered box with a toolbar once focused or filled. */
-[data-comment-composer] .comment-composer-area {
-  padding: 0;
-}
-[data-comment-composer] .comment-composer-root {
-  border-radius: 14px;
-  border: 1px solid hsl(var(--border));
-  background: hsl(var(--background));
-  transition:
-    border-color 160ms ease,
-    background-color 160ms ease,
-    box-shadow 160ms ease;
-}
 [data-comment-composer] {
-  --comment-composer-focus: 213 90% 58%;
+  --review-composer-focus: hsl(213 90% 58%);
 }
-[data-comment-composer] .comment-composer-root:focus-within {
-  border-color: hsl(var(--comment-composer-focus));
-  box-shadow: 0 0 0 1px hsl(var(--comment-composer-focus) / 0.35);
-}
-[data-comment-composer] [data-agent-composer-slot="editor-wrap"] {
-  padding: 10px 12px 6px;
-}
-[data-comment-composer] [data-agent-composer-slot="editor"] {
-  font-size: 14px;
-  line-height: 1.55;
-  max-height: 12rem;
-  overflow-y: auto;
-}
-[data-comment-composer] [data-agent-composer-slot="toolbar"] {
-  gap: 2px;
-  border-top: 1px solid hsl(var(--border) / 0.8);
-  padding: 6px 8px 6px 6px;
-}
-/* A send button whose label doesn't fit beside the tools, such as Suggest in
-   a margin card, moves to its own line instead of spilling past the border. */
-[data-comment-composer][data-state="expanded"]
-  [data-agent-composer-slot="toolbar"] {
-  flex-wrap: wrap;
-  row-gap: 4px;
-}
-[data-comment-composer][data-state="resting"] .comment-composer-root {
-  flex-direction: row;
-  align-items: center;
-  border-color: transparent;
-  background: hsl(var(--muted));
-}
-[data-comment-composer][data-state="resting"]
-  [data-agent-composer-slot="editor-wrap"] {
-  flex: 1;
-  min-width: 0;
-  padding: 9px 4px 9px 14px;
-}
-[data-comment-composer][data-state="resting"]
-  [data-agent-composer-slot="toolbar"] {
-  border-top: 0;
-  padding: 0 8px 0 0;
-}
-[data-comment-composer][data-state="resting"]
-  [data-agent-composer-slot="toolbar-spacer"] {
-  display: none;
-}
-[data-comment-composer] [data-mention-reference] {
-  border-radius: 999px;
-  border-color: hsl(var(--border));
-  background: hsl(var(--muted) / 0.7);
-  padding: 1px 8px 1px 3px;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.35;
-  gap: 5px;
+[data-comment-composer] [data-review-composer-field]:focus-within {
+  box-shadow: 0 0 0 1px hsl(213 90% 58% / 0.35);
 }
 [data-comment-composer] [data-mention-ref-type="content-comment-ai-recipient"] {
   cursor: pointer;
@@ -3763,16 +3696,6 @@ button.discussion-subject-quote:hover {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
     center / contain no-repeat;
 }
-[data-comment-composer] [data-mention-reference] > [aria-hidden="true"] {
-  width: 18px;
-  height: 18px;
-  background: hsl(var(--background));
-}
-[data-comment-composer] [data-mention-reference] > [aria-hidden="true"] img {
-  width: 12px;
-  height: 12px;
-}
-
 /* A folded stack's new front comes up out of the sheets, over the card it
    replaces; that card is drawn first, so it stays underneath as it sinks back. */
 @keyframes comment-stack-front-in {

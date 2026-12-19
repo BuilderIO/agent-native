@@ -55,10 +55,8 @@ describe("CommentComposer", () => {
     const editor = render(false);
 
     expect(editor.getAttribute("contenteditable")).toBe("true");
-    expect(editor.className).toContain("agent-composer-prosemirror");
-    expect(editor.className).toContain(
-      "max-h-[var(--agentkit-composer-editor-max-height,10rem)]",
-    );
+    expect(editor.className).toContain("overflow-y-auto");
+    expect(editor.className).toContain("max-h-48");
   });
 
   describe("when collapsible", () => {
