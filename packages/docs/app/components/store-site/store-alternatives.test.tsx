@@ -328,6 +328,8 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   }
   const intro = html.split('id="option-excalidraw"')[0];
   expect(intro).toContain('href="#option-mermaid"');
+  expect(intro).toContain("/store-preview/brands/miro.png");
+  expect(intro).toContain("Excalidraw for live sketching");
   expect(intro).not.toContain("agentnative-app:");
   // oracle-change: Both editors now appear before any install action.
   for (const item of page.items) {
@@ -359,6 +361,15 @@ it.each(["capcut", "google-photos"])(
     expect(page.title).toContain(
       slug === "capcut" ? "CapCut" : "Google Photos",
     );
+    const table = html.indexOf('role="table"');
+    const walkthrough = html.indexOf('id="option-' + app.toLowerCase() + '"');
+    expect(table).toBeGreaterThan(firstAction);
+    expect(walkthrough).toBeGreaterThan(table);
+    expect(html.indexOf(page.reading!.notes[0]!.title)).toBeGreaterThan(
+      walkthrough,
+    );
+    expect(page.description).not.toContain("x64");
+    expect(html).not.toContain("**");
     const opening = html.split("<h1")[0];
     expect(opening).toContain("/store-preview/brands/" + slug + ".png");
     expect(opening).toContain("/store-preview/icons/");

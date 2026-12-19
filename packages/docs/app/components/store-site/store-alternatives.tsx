@@ -93,7 +93,7 @@ function GuideIcon({
       )}
       <img
         alt=""
-        loading={heroApp ? "eager" : "lazy"}
+        loading="lazy"
         decoding="async"
         src={`/store-preview/brands/${guide.slug}.png`}
         width={size}
@@ -184,15 +184,61 @@ function Hub({ page }: { page: Page }) {
   );
 }
 
+function Highlights({ text }: { text: string }) {
+  return text.split("**").map((part, index) =>
+    index % 2 ? (
+      <strong key={index} className="font-normal text-[var(--b-text-primary)]">
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
+  );
+}
+
 function Differences({
+  guide,
   options,
   columns,
   rows,
 }: {
+  guide?: Comparison;
   options?: Comparison["apps"];
   columns: readonly string[];
   rows: readonly (readonly [string, ...string[]])[];
 }) {
+  function columnLabel(name: string) {
+    const app = options?.find((item) => item.name === name);
+    return (
+      <>
+        {app ? (
+          <a
+            className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
+            href={"#option-" + app.id}
+          >
+            <AppIcon app={app} size={24} />
+            {name}
+            <IconArrowRight size={15} aria-hidden />
+          </a>
+        ) : guide?.name === name ? (
+          <span className="inline-flex items-center gap-2">
+            <img
+              loading="lazy"
+              decoding="async"
+              src={`/store-preview/brands/${guide.slug}.png`}
+              alt=""
+              width={24}
+              height={24}
+              className="rounded-[22%]"
+            />
+            {name}
+          </span>
+        ) : (
+          name
+        )}
+      </>
+    );
+  }
   const grid =
     columns.length === 3
       ? "md:grid-cols-[1fr_1.4fr_1.4fr_1.4fr]"
@@ -213,27 +259,13 @@ function Differences({
           <span role="columnheader">
             <span className="sr-only">Feature</span>
           </span>
-          {columns.map((name) => {
-            const app = options?.find((item) => item.name === name);
-            return (
-              <span role="columnheader" key={name}>
-                {app ? (
-                  <a
-                    className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
-                    href={"#option-" + app.id}
-                  >
-                    <AppIcon app={app} size={24} />
-                    {name}
-                    <IconArrowRight size={15} aria-hidden />
-                  </a>
-                ) : (
-                  name
-                )}
-              </span>
-            );
-          })}
+          {columns.map((name) => (
+            <span role="columnheader" key={name}>
+              {columnLabel(name)}
+            </span>
+          ))}
         </div>
-        {rows.map(([key, ...cells]) => (
+        {rows.map(([key, ...cells], rowIndex) => (
           <div
             key={key}
             role="row"
@@ -252,21 +284,12 @@ function Differences({
                 className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)]"
               >
                 <strong className="font-medium text-[var(--b-text-primary)] md:hidden">
-                  {columns[i]}
+                  {rowIndex === 0 && guide
+                    ? columnLabel(columns[i]!)
+                    : columns[i]}
                   {" · "}
                 </strong>
-                {description.split("**").map((part, index) =>
-                  index === 1 ? (
-                    <strong
-                      key={part}
-                      className="font-normal text-[var(--b-text-primary)]"
-                    >
-                      {part}
-                    </strong>
-                  ) : (
-                    part
-                  ),
-                )}
+                <Highlights text={description} />
               </div>
             ))}
           </div>
@@ -335,6 +358,10 @@ const reading: Partial<Record<string, string[]>> = {
   figma: ["illustrator", "tldraw"],
   illustrator: ["figma", "photoshop"],
   tldraw: ["miro", "lucidchart"],
+  miro: ["tldraw", "lucidchart"],
+  lucidchart: ["miro", "tldraw"],
+  "google-photos": ["lightroom", "photoshop"],
+  capcut: ["premiere-pro", "final-cut-pro"],
   word: ["google-docs", "acrobat"],
   acrobat: ["word"],
 };
@@ -468,6 +495,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           <GuideIcon guide={guide} heroApp={primary} />
           <h1 className={title}>{page.title}</h1>
           <p className={body}>{page.description}</p>
+          {page.reading?.takeaway && (
+            <p className={body}>
+              <Highlights text={page.reading.takeaway} />
+            </p>
+          )}
           {single && (
             <div className="flex flex-wrap items-center self-start">
               <StoreActions type="app" id={primary.id} />
@@ -506,7 +538,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         </Link>
       )}
       {page.reading?.comparison && (
-        <Differences options={apps} {...page.reading.comparison} />
+        <Differences
+          guide={guide}
+          options={apps}
+          {...page.reading.comparison}
+        />
       )}
       {!page.choice && !page.reading?.comparison && apps.length > 1 && (
         <div
@@ -535,7 +571,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           ))}
         </div>
       )}
-      {single && notes}
       {apps.map((app, i) => {
         const item = page.items.at(i);
         if (!item) throw new Error("Missing comparison item for " + app.id);
@@ -615,7 +650,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </section>
         );
       })}
-      {!single && notes}
+      {notes}
       {apps.map((app) => {
         const tasks = page.tasks.filter(
           ({ mod }) => mod.app === app.id && mod.id !== highlight?.id,

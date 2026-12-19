@@ -6,3 +6,9 @@ Use the latest Desktop Store as the reference when changing listings, artwork or
 - In this directory, update the browse groups in `store-content.ts` and mod entries in `store-mods-data.ts`. Keep old app detail URLs working. Refresh the star snapshot with the catalog. Check the homepage shelves too.
 - Use the same public screenshots and mod icons as Desktop. Inspect them for private data, keep credits with the files and update dimensions. Never import private code, account data or machine-specific paths into this site.
 - Run the Store tests from `packages/docs` with `pnpm exec vitest run app/components/store-site`. Check category, app, mod and search links from Desktop in a clean session. Inspect narrow and wide layouts.
+
+## Reviewing comparisons
+
+Read the whole rendered article at desktop and phone widths. From the opening alone, can a newcomer explain the choice and why each tool might suit them? Introduce the problem before recommending anything. Compare the same everyday tasks side by side, then show an example that makes the difference visible. Put setup details, exceptions and FAQs where the reader needs them. Keep consequential limits near the decision they affect.
+
+Check claims against primary sources and real use. Translate test findings into consequences for readers. Keep test procedures in the evidence. Read just the headings and highlighted phrases in order, then read the transitions aloud. Compare against a strong independent article and identify what this one helps a reader decide more easily. Revise the weakest part and inspect the full page again, including other guides that share the layout.

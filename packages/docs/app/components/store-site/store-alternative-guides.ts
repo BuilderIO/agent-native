@@ -2,8 +2,13 @@ import { appsGuides } from "./store-switch-apps";
 import { artsGuides } from "./store-switch-arts";
 import { docsGuides } from "./store-switch-docs";
 // English editorial guides. The Store supplies names, images and actions separately.
+type Matrix<T extends string[]> = {
+  columns: readonly [...T];
+  rows: readonly (readonly [string, ...T])[];
+};
 export type Reading = {
   lead: string;
+  takeaway?: string;
   options: Partial<
     Record<
       string,
@@ -15,10 +20,7 @@ export type Reading = {
       }
     >
   >;
-  comparison?: {
-    columns: readonly [string, string, string];
-    rows: readonly (readonly [string, string, string, string])[];
-  };
+  comparison?: Matrix<[string, string]> | Matrix<[string, string, string]>;
   notes: readonly {
     title: string;
     detail: string;
@@ -72,12 +74,39 @@ const guides: Partial<Record<string, Reading>> = {
     ],
   },
   "google-photos": {
-    lead: "Immich lets you keep your photos on hardware you control. Agent-Native offers a local library for Linux x64. If your family relies on automatic phone backups and shared albums, keep Google Photos until you’ve set up and tested both.",
+    lead: "Google Photos takes care of storing your pictures. Immich gives you a similar timeline, but you decide where the originals live.",
+    takeaway:
+      "Choose **Immich for control over storage** or **Google Photos for hands-off backup**.",
+    comparison: {
+      columns: ["Immich", "Google Photos"],
+      rows: [
+        [
+          "Photo storage",
+          "Your own computer or server",
+          "Cloud storage tied to your Google account",
+        ],
+        [
+          "Phone backup",
+          "Connect the Immich mobile app to your own server",
+          "Turn on backup in the Google Photos app",
+        ],
+        [
+          "Maintenance",
+          "You manage updates and backup copies",
+          "Google runs the service",
+        ],
+        [
+          "Customization",
+          "Edit the open-source app or add mods",
+          "Choose from built-in settings",
+        ],
+      ],
+    },
     options: {
       immich: {
-        fit: "Browse a private timeline on Linux x64.",
+        fit: "Browse photos and videos stored on your computer.",
         detail:
-          "The Agent-Native version of Immich keeps a local library on Linux x64. Try an album with a video, an edited photo and a picture from another time zone. Check that the timeline puts them in the right order, then open the originals. A local timeline alone doesn’t replace automatic phone backup.",
+          "Agent-Native offers a local Immich library for Linux computers (x64). You can browse your photos here, but automatic phone uploads need an Immich server. If your family shares albums, make sure everyone can add and find photos before you move the whole collection.",
       },
     },
     notes: [
@@ -98,7 +127,9 @@ const guides: Partial<Record<string, Reading>> = {
     ],
   },
   miro: {
-    lead: "What do you use Miro for? Choose Excalidraw to sketch on a shared canvas or Mermaid Live Editor to keep diagrams in your docs. If you run workshops with voting and timers, Miro still has the edge.",
+    lead: "Miro brings brainstorming, diagramming and group decisions onto one board. If you mostly draw diagrams, two free, open-source tools cover different parts of that work.",
+    takeaway:
+      "Choose **Excalidraw for live sketching** or **Mermaid for diagrams in docs**. Keep **Miro for facilitated workshops**.",
     comparison: {
       columns: ["Miro", "Excalidraw", "Mermaid Live Editor"],
       rows: [
@@ -198,7 +229,34 @@ const guides: Partial<Record<string, Reading>> = {
     ],
   },
   capcut: {
-    lead: "FilmCraft is a free, open-source video editor for desktop. It’s a good fit for cutting an interview or zooming in on a screen recording. If you mostly trim clips on your phone, add automatic captions and post them, CapCut is the easier choice.",
+    lead: "FilmCraft is a free, open-source desktop video editor. Whether it can replace CapCut depends on where you edit and how much of the work you want to automate.",
+    takeaway:
+      "Choose **FilmCraft for hands-on timeline editing** or **CapCut for quick edits on your phone**.",
+    comparison: {
+      columns: ["FilmCraft", "CapCut"],
+      rows: [
+        [
+          "Best for",
+          "Cutting interviews and screen recordings on a desktop",
+          "Making short videos on a phone or computer",
+        ],
+        [
+          "Zoom effects",
+          "Turn recorded clicks into editable zooms with a mod",
+          "Set the start and end of a zoom with keyframes",
+        ],
+        [
+          "Captions",
+          "Embed timed captions or export a separate subtitle file",
+          "Generate captions from speech and edit the wording",
+        ],
+        [
+          "Customization",
+          "Change the source or add your own editing tools",
+          "Work with the built-in controls and templates",
+        ],
+      ],
+    },
     options: {
       filmcraft: {
         fit: "Edit a screen recording on your desktop.",
@@ -221,8 +279,8 @@ const guides: Partial<Record<string, Reading>> = {
       {
         title: "Can you export for free?", // i18n-ignore: English editorial edition only.
         detail:
-          "We exported a captioned tutorial from a local build of FilmCraft with the MP4 fix applied without signing in or paying. There was no visible watermark. If you need an MP4, try a short clip first. The web release we tried could export MOV, but its MP4 encoder failed.",
-        label: "Follow the MP4 fix", // i18n-ignore: English editorial edition only.
+          "Yes. FilmCraft is free, and our export had no watermark. If you need MP4, try a short clip before editing the whole video. In the web version we tried, MOV worked but MP4 didn’t.",
+        label: "FilmCraft’s MP4 export issue", // i18n-ignore: English editorial edition only.
         url: "https://github.com/storytold/filmcraft/pull/4636",
       },
     ],

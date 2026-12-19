@@ -60,6 +60,7 @@ export function buildAlternativesPages(
           "",
           description,
           "",
+          ...(reading?.takeaway ? [reading.takeaway, ""] : []),
           ...(choice
             ? [
                 "## Where they differ",
@@ -134,7 +135,6 @@ export function buildAlternativesPages(
                 ]),
               ]
             : []),
-          ...(items.length === 1 ? notes : []),
           ...items.flatMap((item) => {
             const app = guide?.apps.find((entry) => entry.name === item.name);
             const option = app && reading?.options[app.id];
@@ -174,7 +174,7 @@ export function buildAlternativesPages(
               "",
             ];
           }),
-          ...(items.length > 1 ? notes : []),
+          ...notes,
           ...(choice && tasks.length
             ? [
                 customizationLabel(choice.columns[0]),
