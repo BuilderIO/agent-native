@@ -220,3 +220,18 @@ export async function withAsyncLease<T>(common: string, fn: () => Promise<T>) {
     lease.release();
   }
 }
+
+export function checkoutMatches(
+  root: string,
+  head: string,
+  branch: string,
+  ref: string,
+) {
+  return (
+    git(root, ["rev-parse", "HEAD"]) === head &&
+    git(root, ["rev-parse", "--abbrev-ref", "HEAD"]) === branch &&
+    !git(root, ["worktree", "list", "--porcelain", "-z"])
+      .split("\0")
+      .includes("branch " + ref)
+  );
+}

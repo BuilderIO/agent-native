@@ -518,6 +518,31 @@ test("a multi-add publishes nothing on conflict and refuses stale or checked-out
   assert.equal(call(["status"], 0, root).commit, published.commit);
 });
 
+test("rollback refuses a linked checkout opened while Git prepares the update", (t) => {
+  const { repo, home, mod, call } = setup(t);
+  const first = call(["add", mod("first")], 0, repo);
+  const review = join(home, "review");
+  git(repo, "worktree", "add", "-q", "--detach", review, first.branch);
+  const hook = join(rootOf(repo).common, "hooks", "reference-transaction");
+  writeFileSync(
+    hook,
+    `#!/bin/sh
+if [ "$1" = prepared ] && grep -q ' refs/heads/${first.branch}$'; then
+  unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
+  git -C "$HOME/review" switch -q ${first.branch}
+fi
+`,
+    { mode: 0o755 },
+  );
+  call(["rollback"], 3, repo);
+  rmSync(hook);
+  assert.equal(git(review, "branch", "--show-current"), first.branch);
+  assert.equal(git(review, "rev-parse", "HEAD"), first.commit);
+  assert.equal(git(review, "status", "--porcelain"), "");
+  git(review, "switch", "-q", "--detach");
+  assert.deepEqual(call(["rollback"], 0, repo).mods, []);
+});
+
 test("authoring captures the selected diff and excludes private state", (t) => {
   const { call } = setup(t);
   const { root } = call(["install", "example/fixture"]);
