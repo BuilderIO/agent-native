@@ -4,6 +4,8 @@ import {
   appsInGroup,
   eligibleApp,
   featuredApps,
+  groupForApp,
+  homeCatalog,
   homeRows,
   storeApps,
   type App,
@@ -27,17 +29,24 @@ function visitRank(item: App | Mod) {
   return rank.get(item) ?? 0;
 }
 
+// Weighted sampling without replacement, using the existing per-visit draw.
+// Only Featured gets the boost. Category rows and mod rankings keep their order.
+function featuredRank(app: App) {
+  const group = groupForApp(app);
+  const weight = group === "creative" || group === "develop" ? 1.4 : 1;
+  return visitRank(app) ** (1 / weight);
+}
+
 // Keep the category leads in place. All other illustrated homepage apps can
 // rotate into Featured, with the remaining apps filling the same compact rows.
-const catalog = [...featuredApps, ...homeRows];
-const picks = catalog
+const picks = homeCatalog
   .filter((app) => !categoryLead(app))
-  .sort((a, b) => visitRank(a) - visitRank(b))
+  .sort((a, b) => featuredRank(b) - featuredRank(a))
   .slice(0, featuredApps.length);
 const visit = {
   picks,
   tiles: themedTiles(picks, [], picks.length),
-  rows: catalog.filter((app) => !picks.includes(app)),
+  rows: homeCatalog.filter((app) => !picks.includes(app)),
 };
 const curated = { picks: featuredApps, tiles: featuredTiles, rows: homeRows };
 

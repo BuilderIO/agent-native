@@ -1,6 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { useId, type ComponentProps, type ReactNode } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 
 import { type App, appScreenshots } from "./store-content";
 import { listingText } from "./store-listing-copy";
@@ -46,7 +46,7 @@ export function FeatureCard({
   image,
   dimensions,
   eager = false,
-  placement,
+  carousel,
   closeUp,
   badge,
   action,
@@ -58,12 +58,11 @@ export function FeatureCard({
   image: string;
   dimensions?: { width: number; height: number };
   eager?: boolean;
-  placement?: "home" | "discover";
+  carousel?: boolean;
   closeUp?: ReactNode;
   badge?: ReactNode;
   action: string;
 }) {
-  const featured = placement === "discover";
   return (
     <Link
       data-an-prefetch="viewport"
@@ -71,18 +70,16 @@ export function FeatureCard({
       className={`group @container block h-full overflow-hidden rounded-2xl bg-linear-to-br no-underline hover:no-underline ${theme.surface}`}
     >
       <div
-        className={`flex h-full ${featured ? "relative flex-col gap-4 px-4 pt-4 @min-[390px]:min-h-[clamp(255px,30cqw,300px)] @min-[390px]:justify-center @min-[390px]:py-6 @min-[390px]:ps-[5%] @min-[390px]:pe-[calc(60%+clamp(16px,3cqw,32px))]" : "min-h-[215px] items-center justify-between gap-[3cqw] p-[5cqw] @min-[470px]:min-h-[255px]"} ${closeUp ? "@max-[500px]:flex-col-reverse @max-[500px]:gap-5" : ""}`}
+        className={`flex h-full min-h-[215px] items-center justify-between gap-[3cqw] p-[5cqw] @min-[470px]:min-h-[255px] ${closeUp ? "@max-[500px]:flex-col-reverse @max-[500px]:gap-5" : ""}`}
       >
         <div
-          className={`flex ${featured ? "" : "w-[44%]"} min-w-0 flex-col items-start gap-3 ${closeUp ? "@max-[500px]:w-full" : ""}`}
+          className={`flex w-[44%] min-w-0 flex-col items-start gap-3 ${closeUp ? "@max-[500px]:w-full" : ""}`}
         >
           <h3 className="m-0 flex items-center gap-3 text-[clamp(14px,5.5cqw,32px)] font-bold leading-[1.08] tracking-[-0.035em] [overflow-wrap:anywhere]">
             {closeUp && badge}
             {name}
           </h3>
-          <p
-            className={`m-0 text-[clamp(13px,3cqw,16px)] leading-snug ${featured ? "@max-[390px]:min-h-[2lh]" : ""}`}
-          >
+          <p className="m-0 text-[clamp(13px,3cqw,16px)] leading-snug">
             {summary}
           </p>
           <span
@@ -92,7 +89,7 @@ export function FeatureCard({
           </span>
         </div>
         <div
-          className={`${featured ? "relative mt-auto aspect-[2/1] @min-[390px]:absolute @min-[390px]:end-[4%] @min-[390px]:top-[11%] @min-[390px]:h-[89%] @min-[390px]:w-[56%] @min-[390px]:aspect-auto" : "relative w-[53%]"} min-w-0 motion-safe:transition-transform motion-safe:group-hover:scale-[1.025] ${closeUp ? "@max-[500px]:w-full" : ""}`}
+          className={`relative w-[53%] min-w-0 motion-safe:transition-transform motion-safe:group-hover:scale-[1.025] ${closeUp ? "@max-[500px]:w-full" : ""}`}
         >
           {closeUp ?? (
             <StoreScreenshot
@@ -101,11 +98,7 @@ export function FeatureCard({
               width={dimensions?.width}
               height={dimensions?.height}
               alt=""
-              className={
-                featured
-                  ? "absolute inset-0 block size-full rounded-t-lg object-cover object-top shadow-xl"
-                  : `mx-auto block max-w-full rounded-lg shadow-xl ${placement === "home" ? "max-h-[30cqw]" : "max-h-[40cqw]"}`
-              }
+              className={`mx-auto block max-w-full rounded-lg shadow-xl ${carousel ? "max-h-[30cqw]" : "max-h-[40cqw]"}`}
             />
           )}
           {!closeUp && badge && (
@@ -120,12 +113,12 @@ export function PromoTile({
   app,
   theme,
   eager,
-  placement,
+  carousel,
 }: {
   app: App;
   theme: TileTheme;
   eager?: boolean;
-  placement?: "home" | "discover";
+  carousel?: boolean;
 }) {
   const t = useT();
   const path = useStorePath();
@@ -138,7 +131,7 @@ export function PromoTile({
       image={appScreenshots(app)[0]?.src ?? asset + app.icon}
       dimensions={appScreenshots(app)[0]}
       eager={eager}
-      placement={placement}
+      carousel={carousel}
       action={t("store.view")}
     />
   );
@@ -203,17 +196,18 @@ export function Shelf({
 export const rowGrid = "grid gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3";
 
 export function FeaturedApps({ discover = false }: { discover?: boolean }) {
+  const { key } = useLocation();
   const { tiles, rows } = useFeaturedShelf();
   return (
     <>
-      <Rail featured={discover}>
+      <Rail restoreKey={key}>
         {tiles.map(({ item: app, theme }, index) => (
           <PromoTile
             key={app.id}
             app={app}
             theme={theme}
-            placement={discover ? "discover" : "home"}
-            eager={discover && index === 0}
+            carousel
+            eager={discover && index < 2}
           />
         ))}
       </Rail>

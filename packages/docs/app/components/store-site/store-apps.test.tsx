@@ -2,7 +2,7 @@
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
-import { MemoryRouter } from "react-router";
+import { Link, MemoryRouter, Route, Routes, useNavigate } from "react-router";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 
 import frFR from "../../i18n/fr-FR";
@@ -12,11 +12,13 @@ import {
   apps,
   featuredApps,
   firstPartyNames,
+  groupForApp,
   homeRows,
   storeApps,
 } from "./store-content";
 import { STORE_META, storeAppsMeta } from "./store-meta";
 import { Rail } from "./store-rail";
+import { FeaturedApps } from "./store-tiles";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
   ...(await original<typeof import("@agent-native/core/client/i18n")>()),
@@ -33,6 +35,19 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
 }));
 
 afterEach(cleanup);
+
+function mockRailScrolling() {
+  onTestFinished(() => {
+    Reflect.deleteProperty(HTMLUListElement.prototype, "scrollTo");
+  });
+  HTMLUListElement.prototype.scrollTo = function (
+    this: HTMLUListElement,
+    options: ScrollToOptions | number = {},
+  ) {
+    if (typeof options !== "number" && options.left !== undefined)
+      this.scrollLeft = options.left;
+  };
+}
 
 it("shows each app once and accepts a localized category in search", () => {
   const { container } = render(
@@ -81,14 +96,12 @@ it("shows each app once and accepts a localized category in search", () => {
 
 it("hydrates curated Featured links, then keeps one selection across the homepage and Store tabs", async () => {
   vi.resetModules();
-  // Force the visit order to favor apps outside the prerendered four.
-  let draw = 1;
-  const random = vi
-    .spyOn(Math, "random")
-    .mockImplementation(() => (draw -= 0.0001));
+  // Equal draws make the modest category preference observable without
+  // a statistical test. Normal visit draws can select any eligible app.
+  const random = vi.spyOn(Math, "random").mockReturnValue(0.5);
   onTestFinished(() => random.mockRestore());
   const { StoreApps: VisitStore } = await import("./store-apps");
-  const { FeaturedApps } = await import("./store-tiles");
+  const { FeaturedApps: VisitFeatured } = await import("./store-tiles");
   const { ShellSettledProvider: Settled } = await import("../../shell-ready");
   random.mockRestore();
 
@@ -117,7 +130,15 @@ it("hydrates curated Featured links, then keeps one selection across the homepag
   expect(featured()).toEqual(initial);
   view.rerender(page(true));
   const picks = featured();
-  expect(picks).toHaveLength(4);
+  // oracle-change: the Featured carousel now spans four desktop pages.
+  expect(picks).toHaveLength(8);
+  expect(new Set(picks).size).toBe(8);
+  const favored = storeApps.filter((app) =>
+    ["creative", "develop"].includes(groupForApp(app)),
+  );
+  expect(favored.map((app) => "/fr-fr/apps/store/" + app.id + "/")).toEqual(
+    expect.arrayContaining(picks),
+  );
   expect(picks.some((href) => !initial.includes(href))).toBe(true);
   const promos = Array.from(
     container.querySelectorAll<HTMLAnchorElement>(
@@ -134,17 +155,55 @@ it("hydrates curated Featured links, then keeps one selection across the homepag
   home.innerHTML = renderToString(
     <Settled value>
       <MemoryRouter>
-        <FeaturedApps />
+        <VisitFeatured />
       </MemoryRouter>
     </Settled>,
   );
   const catalog = links(home);
-  expect(catalog.slice(0, 4)).toEqual(picks);
+  expect(catalog.slice(0, picks.length)).toEqual(picks);
   expect(catalog.sort()).toEqual(
     [...featuredApps, ...homeRows]
       .map((app) => "/fr-fr/apps/store/" + app.id + "/")
       .sort(),
   );
+});
+
+it("returns to the same Featured page on Back, but starts a new visit at the first app", () => {
+  mockRailScrolling();
+  function Detail() {
+    const navigate = useNavigate();
+    return (
+      <>
+        <button onClick={() => void navigate(-1)}>Back</button>
+        <Link to="/">Home</Link>
+      </>
+    );
+  }
+  const { container } = render(
+    <MemoryRouter>
+      <Routes>
+        <Route path="/" element={<FeaturedApps />} />
+        <Route path="/fr-fr/apps/store/:app/" element={<Detail />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+  const carousel = () => {
+    const list = container.querySelector("ul");
+    if (!list) throw new Error("Missing Featured carousel");
+    return list;
+  };
+  const openApp = () => {
+    const link = carousel().querySelector("li:nth-child(3) a");
+    if (!link) throw new Error("Missing second page");
+    fireEvent.click(link);
+  };
+  carousel().scrollLeft = 840;
+  openApp();
+  fireEvent.click(screen.getByText("Back"));
+  expect(carousel().scrollLeft).toBe(840);
+  openApp();
+  fireEvent.click(screen.getByText("Home"));
+  expect(carousel().scrollLeft).toBe(0);
 });
 
 it("keeps Zen and Zed in large tiles and branded apps in rows after hydration", () => {
@@ -369,16 +428,9 @@ it("leads Discover with apps and links directly into a category", () => {
   Object.defineProperty(container, "scrollHeight", { value: 1800 });
   onTestFinished(() => {
     Reflect.deleteProperty(HTMLElement.prototype, "scrollIntoView");
-    Reflect.deleteProperty(HTMLUListElement.prototype, "scrollTo");
   });
   HTMLElement.prototype.scrollIntoView = vi.fn();
-  HTMLUListElement.prototype.scrollTo = function (
-    this: HTMLUListElement,
-    options: ScrollToOptions | number = {},
-  ) {
-    if (typeof options !== "number" && options.left !== undefined)
-      this.scrollLeft = options.left;
-  };
+  mockRailScrolling();
   const rail = categories[0]?.querySelector("ul");
   if (!rail) throw new Error("Missing Discover rail");
   rail.scrollLeft = 420;
@@ -608,16 +660,17 @@ it("keeps Discover highlight colors when opening Apps and Mods", () => {
       }),
     );
   const discover = cards();
-  const firstRows = discover.slice(0, 6);
-  expect(firstRows).toHaveLength(6);
-  expect(new Set(firstRows.map((card) => card.gradient)).size).toBe(6);
+  // oracle-change: eight Featured tiles now precede the first category pair.
+  const firstRows = discover.slice(0, featuredApps.length + 2);
+  expect(firstRows).toHaveLength(10);
+  expect(new Set(firstRows.map((card) => card.gradient)).size).toBe(10);
   const modCards = discover.filter((card) =>
     card.href?.includes("/apps/mods/"),
   );
   expect(modCards).toHaveLength(2);
   expect(modCards[0]?.gradient).not.toBe(modCards[1]?.gradient);
   fireEvent.click(screen.getByRole("tab", { name: "store.apps" }));
-  expect(cards()).toEqual(discover.slice(4, -2));
+  expect(cards()).toEqual(discover.slice(featuredApps.length, -2));
   fireEvent.click(screen.getByRole("tab", { name: "guides.mods" }));
   // oracle-change: the default Mods page intersperses seven showcase pairs,
   // each pair keeping distinct highlight colors, including the Discover pair.

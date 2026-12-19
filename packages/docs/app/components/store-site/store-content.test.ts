@@ -39,11 +39,16 @@ describe("Store categories", () => {
       "communication",
       "productivity",
     ]);
+    // oracle-change: the homepage and Discover prerender four pairs.
     expect(featuredApps.map((app) => app.id)).toEqual([
       "excalidraw",
       "photocraft",
       "hyperframes",
       "figcraft",
+      "t3",
+      "appflowy",
+      "opencode",
+      "drawdb",
     ]);
     expect(
       appsInGroup("develop")

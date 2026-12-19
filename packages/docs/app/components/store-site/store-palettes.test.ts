@@ -6,7 +6,7 @@ import { featuredTiles, themedTiles } from "./store-palettes";
 describe("Store highlight palettes", () => {
   const featured = featuredTiles.map(({ theme }) => theme);
 
-  it("keeps both pages of Featured distinct from every Creative pair", () => {
+  it("keeps all pages of Featured distinct from every Creative pair", () => {
     const candidates = appsInGroup("creative").filter(
       (app) => eligibleApp(app) && !featuredApps.includes(app),
     );
