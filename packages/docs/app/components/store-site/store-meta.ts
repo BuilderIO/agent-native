@@ -139,6 +139,8 @@ export function storeModMeta(
             image,
             screenshot: image,
             softwareRequirements: app.name,
+            featureList: "id" in detail ? detail.task : detail.workflow,
+            mainEntityOfPage: url,
           },
           storeBreadcrumbs([
             [

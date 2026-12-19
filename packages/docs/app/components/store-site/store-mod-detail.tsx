@@ -79,7 +79,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   if (!detail || !app) return null;
 
   const name = copy.name(mod.id);
-  const { host } = modHostText(app, detail.alternative, t);
+  const host = modHostText(app, detail.alternative, t);
   const sister = "id" in detail ? detail.sister : undefined;
   const sibling = sister && apps.find((entry) => entry.id === sister.app);
   return (
@@ -100,42 +100,24 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
               {name}
             </h1>
             <Link
-              className="text-sm hover:underline"
+              className="text-sm underline underline-offset-4"
               to={path(`/apps/store/${app.id}`)}
             >
               {host}
             </Link>
           </div>
         </div>
-        <StoreActions type="mod" id={mod.id} />
+        <div className="flex min-w-0 flex-col items-start gap-2 lg:items-end">
+          <StoreActions type="mod" id={mod.id} />
+          {!("openApp" in mod) && (
+            <p className="m-0 text-sm text-[var(--b-text-secondary)]">
+              {t("store.modDetail.customize")}
+            </p>
+          )}
+        </div>
       </header>
       {"id" in detail ? (
         <figure className="m-0 grid min-w-0 items-center gap-5 lg:grid-cols-[2fr_3fr] lg:gap-10">
-          <div className="min-w-0 lg:col-start-2 lg:row-start-1">
-            <ComparisonTabs key={mod.id} name={name} enabled={!!detail.before}>
-              {(before) => {
-                const frame = before && detail.before ? detail.before : detail;
-                return (
-                  <a
-                    href={frame.screenshot}
-                    className="block min-w-0 cursor-zoom-in rounded-xl"
-                  >
-                    <StoreScreenshot
-                      hero
-                      src={frame.screenshot}
-                      width={frame.width}
-                      height={frame.height}
-                      alt={t(
-                        `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
-                        { defaultValue: frame.alt },
-                      )}
-                      className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
-                    />
-                  </a>
-                );
-              }}
-            </ComparisonTabs>
-          </div>
           <figcaption className="flex min-w-0 max-w-prose flex-col items-start gap-4 lg:col-start-1 lg:row-start-1">
             <h2 className="m-0 text-balance text-2xl font-medium leading-tight">
               {t(`store.modGuides.${detail.id}.task`, {
@@ -180,10 +162,37 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
               </Link>
             )}
           </figcaption>
+          <div className="min-w-0 lg:col-start-2 lg:row-start-1">
+            <ComparisonTabs key={mod.id} name={name} enabled={!!detail.before}>
+              {(before) => {
+                const frame = before && detail.before ? detail.before : detail;
+                return (
+                  <a
+                    href={frame.screenshot}
+                    className="block min-w-0 cursor-zoom-in rounded-xl"
+                  >
+                    <StoreScreenshot
+                      hero
+                      src={frame.screenshot}
+                      width={frame.width}
+                      height={frame.height}
+                      alt={t(
+                        `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
+                        { defaultValue: frame.alt },
+                      )}
+                      className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
+                    />
+                  </a>
+                );
+              }}
+            </ComparisonTabs>
+          </div>
         </figure>
       ) : (
         <>
-          <p className="m-0 max-w-prose text-xl">{copy.summary(mod.id)}</p>
+          <h2 className="m-0 max-w-prose text-balance text-2xl font-medium leading-tight">
+            {copy.summary(mod.id)}
+          </h2>
           <ModComparison
             key={mod.id}
             detail={detail}
@@ -192,9 +201,6 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
           />
         </>
       )}
-      <p className="m-0 max-w-prose text-sm text-[var(--b-text-secondary)]">
-        {t("store.modDetail.customize")}
-      </p>
     </article>
   );
 }
@@ -256,6 +262,24 @@ function ModComparison({
   const t = useT();
   return (
     <figure className="m-0 flex flex-col gap-3">
+      <figcaption className="max-w-prose text-base leading-relaxed">
+        {t(`store.modDetail.${detail.key}`, {
+          defaultValue: detail.workflow,
+        })}
+        {detail.key === "hyperframes" && (
+          <span className="mt-2 block text-sm text-[var(--b-text-secondary)]">
+            {t("store.modDetail.narrationExample")}
+          </span>
+        )}
+        {detail.discussion && (
+          <a
+            href={detail.discussion.url}
+            className="mt-2 block text-sm underline underline-offset-4"
+          >
+            {t(`store.modDetail.${detail.discussion.key}`)}
+          </a>
+        )}
+      </figcaption>
       <ComparisonTabs name={name}>
         {(before) => {
           const description = t(
@@ -291,24 +315,6 @@ function ModComparison({
           ));
         }}
       </ComparisonTabs>
-      <figcaption className="max-w-prose text-base leading-relaxed">
-        {t(`store.modDetail.${detail.key}`, {
-          defaultValue: detail.workflow,
-        })}
-        {detail.key === "hyperframes" && (
-          <span className="mt-2 block text-sm text-[var(--b-text-secondary)]">
-            {t("store.modDetail.narrationExample")}
-          </span>
-        )}
-        {detail.discussion && (
-          <a
-            href={detail.discussion.url}
-            className="mt-2 block text-sm underline underline-offset-4"
-          >
-            {t(`store.modDetail.${detail.discussion.key}`)}
-          </a>
-        )}
-      </figcaption>
     </figure>
   );
 }

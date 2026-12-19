@@ -618,17 +618,16 @@ const esES = {
       before: "Antes",
       after: "Después",
       figcraft:
-        "Elige «Classic UI» en «View → Panels». Selecciona una capa a la izquierda y ajusta su relleno a la derecha. Vuelve a la interfaz anterior desde el mismo menú sin mover nada en el lienzo.",
+        "Elige «Classic UI» en «View → Panels». Selecciona una capa a la izquierda y ajusta su relleno a la derecha. Vuelve a la interfaz anterior desde el mismo menú sin mover nada en el lienzo. Si la barra aparece compacta, ensancha el editor.",
       pdfcraft:
         "En OCR Verify, compara el texto incrustado con un nuevo escaneo. Conserva el número de factura, selecciona el total corregido y aplica los cambios.",
       hyperframes:
         "En «Narration», selecciona un subtítulo, edita la línea y elige una grabación. Escucha ambas tomas y comprueba que la nueva termine antes de la siguiente entrada. Aplica el cambio para actualizar el texto y el audio a la vez.",
-      alternative:
-        "{{app}}, una alternativa gratuita y de código abierto a {{product}}",
+      alternative: "El mod funciona en {{app}} y deja {{product}} sin cambios.",
       toolbarDiscussion:
         "Por qué los usuarios de Figma piden una barra de herramientas en la parte superior",
       customize:
-        "En Agent-Native, haz clic en «Get» para iniciar la instalación. Después, dile a tu agente qué quieres cambiar.",
+        "Abre el mod en Agent-Native y elige Get. Si se te solicita, conecta un proveedor de IA.",
     },
     storeName: "Tienda",
     discover: "Descubrir",
