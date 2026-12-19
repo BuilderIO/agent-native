@@ -7,11 +7,13 @@ import {
   OPENAI_BASE_URL_ENV_VAR,
   PROVIDER_ENV_VARS,
 } from "../agent/engine/provider-env-vars.js";
-import { getAgentEngineEntry } from "../agent/engine/registry.js";
-import type { AgentEngineEntry } from "../agent/engine/registry.js";
+import {
+  getAgentEngineEntry,
+  getChatGPTSubscriptionFallback,
+  type AgentEngineEntry,
+} from "../agent/engine/registry.js";
 import { isAnStudioChatActive } from "./an-studio-service-account.js";
 import { hasUsableBuilderOAuthSessionForReadiness } from "./builder-oauth.js";
-import { hasChatGPTSubscriptionCredential } from "./chatgpt-subscription-oauth.js";
 import {
   assertCredentialStoreReadable,
   getProviderCredentialAuthFailure,
@@ -20,11 +22,7 @@ import {
   resolveBuilderPrivateKey,
   resolveSecretDetailed,
 } from "./credential-provider.js";
-import {
-  getRequestContext,
-  getRequestOrgId,
-  getRequestUserEmail,
-} from "./request-context.js";
+import { getRequestOrgId, getRequestUserEmail } from "./request-context.js";
 
 export const AGENT_CHAT_AI_SETUP_REQUIRED_CODE =
   "AGENT_CHAT_AI_SETUP_REQUIRED" as const;
@@ -73,8 +71,7 @@ export async function isAgentChatAiSetupReady(input?: {
       if (readiness.usable) return true;
       unreadable ||= readiness.unreadable;
     }
-    const ownerEmail = getRequestUserEmail();
-    if (ownerEmail && (await hasEligibleChatGPTSubscription(ownerEmail))) {
+    if (await getChatGPTSubscriptionFallback()) {
       return true;
     }
     if (unreadable) throwAgentChatSetupReadUnavailable();
@@ -164,20 +161,7 @@ export async function isAgentChatAiSetupReady(input?: {
     throwAgentChatSetupReadUnavailable();
   }
 
-  if (ownerEmail && (await hasEligibleChatGPTSubscription(ownerEmail))) {
-    return true;
-  }
-  return false;
-}
-
-async function hasEligibleChatGPTSubscription(
-  ownerEmail: string,
-): Promise<boolean> {
-  const requestContext = getRequestContext();
-  if (getRequestOrgId() || requestContext?.orgScope !== "personal") {
-    return false;
-  }
-  return hasChatGPTSubscriptionCredential(ownerEmail);
+  return Boolean(await getChatGPTSubscriptionFallback());
 }
 
 async function checkProviderEntryReadiness(
