@@ -228,6 +228,44 @@ test("a failed ref update cannot turn verification into publication or replay an
   assert.equal(existsSync(clash.candidate), false);
   assert.equal(run(["rollback"]).payload, one.payload);
 });
+for (const phase of ["--verify", "--commit"]) {
+  test(`switching the original branch during ${phase} keeps a multi-mod conflict retryable`, (t) => {
+    const { repo, call, mod } = setup(t);
+    const run = (args, code) => call(args, code, repo);
+    const first = run(["add", mod("first")]);
+    const { candidate, operation } = run(
+      ["add", mod("second"), mod("third", "README.md")],
+      4,
+    );
+    writeFileSync(join(candidate, "item.txt"), "first and second\n");
+    const resolve = (flag, code) => run(["resolve", operation, flag], code);
+    if (phase === "--commit") resolve("--verify");
+
+    // Switch to another branch at the same commit while Git stages the candidate.
+    git(repo, "branch", "other");
+    const hook = join(rootOf(repo).common, "hooks", "post-index-change");
+    writeFileSync(
+      hook,
+      '#!/bin/sh\ngit --git-dir="$HOME/fixture/.git" symbolic-ref HEAD refs/heads/other\n',
+      { mode: 0o755 },
+    );
+    resolve(phase, 3);
+    rmSync(hook);
+    assert.equal(git(repo, "branch", "--show-current"), "other");
+    assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+    git(repo, "switch", "-q", "main");
+    assert.equal(resolve("--verify").state, "verified");
+    assert.equal(run(["status"]).commit, first.commit);
+    assert.deepEqual(
+      resolve("--commit").mods.map((m) => [m.id, m.adapted]),
+      [
+        ["first", false],
+        ["second", true],
+        ["third", false],
+      ],
+    );
+  });
+}
 test("retry keeps a clean trailing mod distinct from the resolved conflict", (t) => {
   const { repo, call, mod } = setup(t);
   const run = (args, code) => call(args, code, repo);
