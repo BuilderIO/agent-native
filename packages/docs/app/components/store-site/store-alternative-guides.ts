@@ -139,7 +139,7 @@ const guides: Partial<Record<string, Reading>> = {
     ],
   },
   capcut: {
-    lead: "FilmCraft is a good fit if you edit on a computer and want to cut the footage, mix the sound and time the captions yourself. If you usually trim a clip on your phone, add automatic captions and post it, CapCut is the easier choice.",
+    lead: "FilmCraft is a free, open-source video editor for desktop. It’s a good fit for cutting an interview or zooming in on a screen recording. If you mostly trim clips on your phone, add automatic captions and post them, CapCut is the easier choice.",
     options: {
       filmcraft: {
         fit: "Edit a screen recording on your desktop.",
@@ -162,7 +162,7 @@ const guides: Partial<Record<string, Reading>> = {
       {
         title: "Can you export for free?", // i18n-ignore: English editorial edition only.
         detail:
-          "We exported a captioned tutorial from a local build of FilmCraft without signing in or paying. There was no visible watermark. If you need an MP4, try a short clip first. The web release we tried could export MOV, but its MP4 encoder failed.",
+          "We exported a captioned tutorial from a local build of FilmCraft with the MP4 fix applied without signing in or paying. There was no visible watermark. If you need an MP4, try a short clip first. The web release we tried could export MOV, but its MP4 encoder failed.",
         label: "Follow the MP4 fix", // i18n-ignore: English editorial edition only.
         url: "https://github.com/storytold/filmcraft/pull/4636",
       },
