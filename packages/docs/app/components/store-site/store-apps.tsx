@@ -23,9 +23,11 @@ import {
   appsInGroup,
 } from "./store-content";
 import { listingText, useListingCopy } from "./store-listing-copy";
+import { isModIndexable, modDetail } from "./store-mod-details";
 import { DiscoverMods, ModRows, ModsBrowser, StoreMods } from "./store-mods";
-import { mods, modAppIds, modsForApp } from "./store-mods-data";
+import { mods, modAppIds, modsForApp, type Mod } from "./store-mods-data";
 import { StoreActions } from "./store-open";
+import { storeModPath } from "./store-pages";
 import { tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { matchesSearch, useModSearch } from "./store-search";
@@ -459,6 +461,14 @@ export function StoreApps() {
   );
 }
 
+const featuredWorkflows = new Set<Mod["id"]>([
+  "photocraft-separate-texture",
+  "figcraft-stress-test-text",
+  "openpencil-remap-fonts",
+  "excalidraw-paste-table",
+  "pdfcraft-find-blanks",
+]);
+
 export function AppDetail({ app }: { app: App }) {
   const storePath = useStorePath();
   const t = useT();
@@ -468,7 +478,25 @@ export function AppDetail({ app }: { app: App }) {
   const canOpenInDesktop = storeApps.some((entry) => entry.id === app.id);
   const template = app.url.startsWith("/") ? storePath(app.url) : undefined;
   const legacyUrl = !canOpenInDesktop && !template && app.url;
-  const hasMods = modsForApp(app.id).length > 0;
+  const appMods = modsForApp(app.id);
+  const workflow = appMods.find(
+    (mod) => featuredWorkflows.has(mod.id) && isModIndexable(mod),
+  );
+  const detail = workflow && modDetail(workflow);
+  const guides = alternativesForApp(app.id);
+  const primary =
+    detail && "id" in detail
+      ? guides.find((guide) => guide.name === listing?.alternative)
+      : undefined;
+  const guideLink = (guide: (typeof guides)[number]) => (
+    <Link
+      className="text-sm font-medium underline underline-offset-4"
+      key={guide.slug}
+      to={storePath(guide.path)}
+    >
+      {t("alternatives.title", { product: guide.name })}
+    </Link>
+  );
 
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
@@ -521,8 +549,21 @@ export function AppDetail({ app }: { app: App }) {
                 )}
               </div>
             )}
+            {workflow && detail && "id" in detail && (
+              <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
+                {primary && guideLink(primary)}
+                <Link
+                  className="underline underline-offset-4"
+                  to={storePath(storeModPath(workflow))}
+                >
+                  {t(`store.modGuides.${detail.id}.task`, {
+                    defaultValue: detail.task,
+                  })}
+                </Link>
+              </div>
+            )}
           </div>
-          {hasMods && (
+          {appMods.length > 0 && (
             <StoreSectionNav
               label={t("store.storeName")}
               sections={[
@@ -569,15 +610,7 @@ export function AppDetail({ app }: { app: App }) {
               ))}
             </ul>
           )}
-          {alternativesForApp(app.id).map((guide) => (
-            <Link
-              className="text-sm font-medium underline underline-offset-4"
-              key={guide.slug}
-              to={storePath(guide.path)}
-            >
-              {t("alternatives.title", { product: guide.name })}
-            </Link>
-          ))}
+          {guides.filter((guide) => guide !== primary).map(guideLink)}
           <StoreMods appId={app.id} />
           <h2 className={title}>{t("store.explore")}</h2>
           <AppRows list={relatedApps(app)} />
