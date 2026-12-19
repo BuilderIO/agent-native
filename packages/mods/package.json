@@ -33,7 +33,7 @@
   },
   "devDependencies": {
     "@types/node": "^25.9.2",
-    "tsx": "^4.21.0",
+    "tsx": "^4.23.16",
     "typescript": "catalog:"
   },
   "engines": {
