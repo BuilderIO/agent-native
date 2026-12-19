@@ -1,5 +1,5 @@
 // Use a new folder with Node 26. Run these commands beside this file.
-// npm install --legacy-peer-deps playwright@1.63.0 esbuild@0.28.2 mermaid@11.15.0 @excalidraw/mermaid-to-excalidraw@2.2.2 @excalidraw/excalidraw@0.18.1 react@19.3.1 react-dom@19.3.1
+// npm install --legacy-peer-deps playwright@1.63.0 esbuild@0.28.2 mermaid@11.15.0 @excalidraw/mermaid-to-excalidraw@2.2.2 @excalidraw/excalidraw@0.18.1 react@19.3.0 react-dom@19.3.0
 // npx playwright install chromium
 // node diagram-export.mjs > my-results.json
 
@@ -38,7 +38,9 @@ try {
   const p = await b.newPage({ offline: true });
   await p.route("**/*", (r) => r.abort());
   await p.addScriptTag({ content: outputFiles[0].text });
-  for (const [count, edit] of [
+  for (const [count, edit, mode = "render"] of [
+    [127, false, "first"],
+    [127, false, "reopen"],
     [7, false],
     [31, false],
     [127, false],
@@ -60,13 +62,18 @@ try {
           String(i + 1).padStart(3, "0") +
           "]",
       ).join("\n");
-    const test = { count, edit, source, runs: [] };
+    const test = { count, edit, mode, source, runs: [] };
     for (let i = 0; i < 13; i++)
       for (const tool of i % 2
         ? ["Excalidraw", "Mermaid"]
         : ["Mermaid", "Excalidraw"]) {
-        const row = await p.evaluate(
-          async ({ tool, source, count, edit, i }) => {
+        const page = mode === "first" ? await b.newPage({ offline: true }) : p;
+        if (page !== p) {
+          await page.route("**/*", (r) => r.abort());
+          await page.addScriptTag({ content: outputFiles[0].text });
+        }
+        const row = await page.evaluate(
+          async ({ tool, source, count, edit, i, mode }) => {
             const convert = async () => {
               const { elements, files } =
                 await parseMermaidToExcalidraw(source);
@@ -77,17 +84,30 @@ try {
             };
             const config =
               edit && tool === "Excalidraw" ? await convert() : null;
+            // Reopen an existing drawing from in-memory bytes, including decoding.
+            const saved =
+              mode === "reopen"
+                ? new TextEncoder().encode(
+                    tool === "Mermaid"
+                      ? source
+                      : JSON.stringify(await convert()),
+                  )
+                : null;
             const start = performance.now();
+            const decoded = saved ? new TextDecoder().decode(saved) : null;
             let svg;
             if (tool === "Mermaid")
               svg = (
                 await mermaid.render(
                   "d" + i,
-                  source + (edit ? "\nclassDef default stroke:#d62728" : ""),
+                  (decoded ?? source) +
+                    (edit ? "\nclassDef default stroke:#d62728" : ""),
                 )
               ).svg;
             else {
-              const data = config || (await convert());
+              const data = decoded
+                ? JSON.parse(decoded)
+                : config || (await convert());
               if (edit)
                 data.elements = data.elements.map((e) =>
                   e.type === "rectangle" ? { ...e, strokeColor: "#d62728" } : e,
@@ -128,8 +148,9 @@ try {
               ...(edit ? { colored } : {}),
             };
           },
-          { tool, source, count, edit, i },
+          { tool, source, count, edit, i, mode },
         );
+        if (page !== p) await page.close();
         test.runs.push(row);
         if (
           !row.valid ||

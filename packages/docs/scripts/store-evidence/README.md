@@ -12,6 +12,8 @@ Copy the runner into a fresh folder and run the commands at the top of the file.
 
 We used balanced trees so each size adds branches without changing the kind of graph. Each test includes one warmup and 12 measured runs per tool in alternating order. Sort the 12 values in milliseconds and average the middle two. We report medians, with the inputs and individual runs available for inspection. The runner rejects invalid SVG, missing labels or a wrong count of recolored shapes. A successful parse alone cannot confirm good layout.
 
+- **First export.** A new offline Chromium page for each trial, with both libraries loaded. The timer starts with the first call. This measures initialization inside the renderers without browser startup or downloads.
+- **Reopen and export.** Start with a saved diagram in memory. Mermaid decodes the source text and computes layout. Excalidraw decodes a serialized scene that already contains coordinates. Include decoding, parsing and SVG output for both. This tests the benefit of reusing the existing layout. It excludes reading from disk.
 - **Text to SVG.** Both libraries start with the same Mermaid string. Mermaid renders it directly. Excalidraw first converts it to editable elements. We timed through SVG serialization, with no font embedding.
 - **Recolor and export.** Start with existing Mermaid text or an existing Excalidraw scene. The former adds a class rule and renders again. The latter changes the rectangles’ stroke and exports without redoing layout. The initial import is outside this timer.
 
@@ -49,3 +51,17 @@ The instructions below describe how to repeat our checks. They are not transcrip
 [Microsoft VS Code large files](vscode/README.md) · [FigCraft open and PDF export](figcraft/README.md)
 
 [PhotoCraft layered PSD](photocraft/README.md)
+
+## Paired tests and community reports
+
+- [Editor launches and large files](editors/README.md)
+- [FigCraft and OpenPencil SVG round trips](svg/README.md)
+- [Hacker News sample and exclusions](community/hn.md)
+- [Selected Reddit accounts](community/README.md)
+- [Reviews with test files and version details](community/reviews.md)
+
+### How to update the samples
+
+Define the product names, period, forums and exclusions before collecting. Keep the source pools separate. Use a full time window and retain the denominator. Collapse duplicate reports and identify repeated commenters. Exclude quotes of someone else’s experience. Keep reports of unsuccessful tasks even when the overall tone is favorable.
+
+For each comment ask whether the writer personally used the product. Record the task and outcome in one sentence, then classify it as positive, mixed, negative or unclear. Leave ambiguous items unscored. Have a second reviewer label a random sample without seeing the first decision. Review disagreements and publish the counts alongside the method. This is a protocol for the next collection. The pilot’s individual source notes describe what was actually done.
