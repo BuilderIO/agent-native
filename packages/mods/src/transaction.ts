@@ -209,9 +209,13 @@ export function project(dir: string) {
       to,
     ]);
   }
-  function verify(o: Operation, step: Change, resolving: boolean) {
+  function verify(
+    o: Operation,
+    step: Change,
+    resolving: boolean,
+    index: string,
+  ) {
     const dir = o.workspace;
-    const index = join(common, "agent-native", o.id + ".index");
     // Check manual resolutions in a scratch index. A failed check must not
     // stage the working copy over a separate edit in the candidate.
     const staging = resolving ? index : undefined;
@@ -268,20 +272,20 @@ export function project(dir: string) {
       "index",
     ]);
     const pending = index + ".lock";
-    const scratch = join(common, "agent-native", o.id + ".index");
+    const prepared = join(common, "agent-native", o.id + ".index");
     // We hold the writer lease. Only a hard link to this operation's own
-    // scratch file proves a previous writer died before the rename.
+    // prepared index proves a previous writer died before the rename.
     const options = { bigint: true, throwIfNoEntry: false } as const;
     const lock = lstatSync(pending, options);
     if (lock?.isFile() && lock.ino !== 0n) {
-      const saved = lstatSync(scratch, options);
+      const saved = lstatSync(prepared, options);
       if (saved?.dev === lock.dev && saved.ino === lock.ino) rmSync(pending);
     }
-    // A crash just after the rename can leave scratch linked to the live index.
-    rmSync(scratch, { force: true });
-    return { index, scratch, pending };
+    // A crash just after the rename can leave the prepared file linked to the live index.
+    rmSync(prepared, { force: true });
+    return { index, prepared, pending };
   }
-  function apply(o: Operation, mode?: "verify" | "commit") {
+  function apply(o: Operation, scratch: string, mode?: "verify" | "commit") {
     const resolving = mode === "commit";
     const dir = o.workspace;
     guard(o);
@@ -348,23 +352,17 @@ export function project(dir: string) {
         }
       }
       const resolution = mode ? resolutionIndex(o) : undefined;
-      const after = verify(o, step, adapted);
+      const after = verify(o, step, adapted, scratch);
       if (
         !adapted &&
         mod?.proof &&
         o.stack.mods.length === 0 &&
         o.stack.stock === mod.proof.stock
       ) {
-        const proofIndex = join(common, "agent-native", o.id + ".index");
-        git(dir, ["read-tree", after], undefined, proofIndex);
-        git(
-          dir,
-          ["update-index", "--force-remove", lock],
-          undefined,
-          proofIndex,
-        );
+        git(dir, ["read-tree", after], undefined, scratch);
+        git(dir, ["update-index", "--force-remove", lock], undefined, scratch);
         check(
-          git(dir, ["write-tree"], undefined, proofIndex) === mod.proof.payload,
+          git(dir, ["write-tree"], undefined, scratch) === mod.proof.payload,
           "Source tree does not match the recorded recipe",
         );
       }
@@ -392,7 +390,7 @@ export function project(dir: string) {
         checkCandidate(o);
         // A Git client can stage work independently of the mod writer lease.
         // Prepare the replacement off-lock, then compare under Git's index lock.
-        const { index, scratch, pending } = resolution;
+        const { index, prepared, pending } = resolution;
         const original = readFileSync(index);
         writeFileSync(scratch, original);
         const staged = (args: string[]) => git(dir, args, undefined, scratch);
@@ -420,8 +418,10 @@ export function project(dir: string) {
           "Candidate changed. Verify it again.",
           3,
         );
+        // Only the finished index needs a stable path for crash recovery.
+        renameSync(scratch, prepared);
         try {
-          lockIndex(scratch, pending);
+          lockIndex(prepared, pending);
         } catch (error) {
           if ((error as NodeJS.ErrnoException).code === "EEXIST")
             throw new Failure(
@@ -441,7 +441,7 @@ export function project(dir: string) {
           rmSync(pending, { force: true });
           throw error;
         } finally {
-          rmSync(scratch, { force: true });
+          rmSync(prepared, { force: true });
         }
       }
       if (mode === "verify") {
@@ -474,10 +474,9 @@ export function project(dir: string) {
       delete o.verified;
       mode = undefined;
     }
-    const payloadIndex = join(common, "agent-native", o.id + ".index");
-    git(dir, ["read-tree", o.cursor], undefined, payloadIndex);
-    git(dir, ["update-index", "--force-remove", lock], undefined, payloadIndex);
-    o.stack.payload = git(dir, ["write-tree"], undefined, payloadIndex);
+    git(dir, ["read-tree", o.cursor], undefined, scratch);
+    git(dir, ["update-index", "--force-remove", lock], undefined, scratch);
+    o.stack.payload = git(dir, ["write-tree"], undefined, scratch);
     const blob = git(
       dir,
       ["hash-object", "-w", "--stdin"],
@@ -487,14 +486,13 @@ export function project(dir: string) {
       dir,
       ["update-index", "--add", "--cacheinfo", "100644," + blob + "," + lock],
       undefined,
-      payloadIndex,
+      scratch,
     );
     const result = commit(
-      git(dir, ["write-tree"], undefined, payloadIndex),
+      git(dir, ["write-tree"], undefined, scratch),
       o.cursor,
       "Record source mod stack",
     );
-    rmSync(payloadIndex, { force: true });
     checkCandidate(o);
     const answer = publish(o, result);
     finishPublished(o);
@@ -562,7 +560,7 @@ export function project(dir: string) {
     }
   }
   function change(mods: Mod[], remove: string[] = [], plan = false) {
-    return withLease(common, (id) => {
+    return withLease(common, (id, directory) => {
       const { expected, stack, base } = state();
       const sources = checkoutSources({ root, common });
       const steps: Change[] = [];
@@ -654,7 +652,7 @@ export function project(dir: string) {
           discardInterrupted(abandoned, base);
       git(root, ["worktree", "add", "--quiet", "--detach", workspace, base]);
       try {
-        return apply(op);
+        return apply(op, join(directory, id + ".index"));
       } catch (e) {
         if (
           !(e instanceof Failure && e.code === 4) &&
@@ -673,7 +671,7 @@ export function project(dir: string) {
       /^[0-9a-f-]{36}$/.test(id) && existsSync(journal(id)),
       "Unknown operation",
     );
-    return withLease(common, () => {
+    return withLease(common, (attempt, directory) => {
       const o: Operation = json(journal(id));
       check(
         o.id === id &&
@@ -697,7 +695,9 @@ export function project(dir: string) {
         delete o.retry;
         delete o.result;
       }
-      return apply(o, mode);
+      // A killed Git child can leave a lock. Scope staging to this writer
+      // attempt so a retry never reuses or breaks another writer's lock.
+      return apply(o, join(directory, attempt + ".index"), mode);
     });
   }
   function rollback() {

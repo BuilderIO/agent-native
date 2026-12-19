@@ -274,7 +274,15 @@ syncBuiltinESMExports();
     return readFileSync(lock);
   };
   crash();
+  // A previous Git child may still own the old per-operation staging path.
+  const interrupted = join(
+    rootOf(repo).common,
+    "agent-native",
+    operation + ".index.lock",
+  );
+  writeFileSync(interrupted, "partial index", { flag: "wx" });
   assert.equal(call(verify, 0, repo).state, "verified");
+  assert.equal(readFileSync(interrupted, "utf8"), "partial index");
   const contents = crash();
   rmSync(lock);
   writeFileSync(lock, contents, { flag: "wx" });
