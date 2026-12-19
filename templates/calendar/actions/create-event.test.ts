@@ -96,13 +96,26 @@ describe("create-event approval gate", () => {
     },
   );
 
-  it("still gates out-of-office auto-declines without attendees", async () => {
+  it("does not gate out-of-office with an omitted or declineNone mode", async () => {
     expect(await gate({ eventType: "outOfOffice", sendUpdates: "none" })).toBe(
-      true,
+      false,
     );
     expect(
       await gate({ eventType: "outOfOffice", autoDeclineMode: "declineNone" }),
     ).toBe(false);
+  });
+
+  it.each([
+    "declineAllConflictingInvitations",
+    "declineOnlyNewConflictingInvitations",
+  ])("gates explicit out-of-office auto-decline mode %s", async (mode) => {
+    expect(
+      await gate({
+        eventType: "outOfOffice",
+        sendUpdates: "none",
+        autoDeclineMode: mode,
+      }),
+    ).toBe(true);
   });
 });
 

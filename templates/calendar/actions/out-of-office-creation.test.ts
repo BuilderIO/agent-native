@@ -76,8 +76,8 @@ describe("out-of-office action parity", () => {
         accountEmail: "owner@example.com",
         eventType: "outOfOffice",
         outOfOfficeProperties: {
-          autoDeclineMode: "declineAllConflictingInvitations",
-          declineMessage: "Declined because I am out of office",
+          autoDeclineMode: "declineNone",
+          declineMessage: undefined,
         },
       }),
       expect.objectContaining({
@@ -127,8 +127,8 @@ describe("out-of-office action parity", () => {
         allDay: false,
         eventType: "outOfOffice",
         outOfOfficeProperties: {
-          autoDeclineMode: "declineAllConflictingInvitations",
-          declineMessage: "Declined because I am out of office",
+          autoDeclineMode: "declineNone",
+          declineMessage: undefined,
         },
       }),
     );
