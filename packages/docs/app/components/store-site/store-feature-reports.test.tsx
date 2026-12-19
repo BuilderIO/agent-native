@@ -136,6 +136,8 @@ it.each(["photocraft", "figcraft", "miro", "vs-code"])(
 it("keeps the launch endpoint distinct from open file timings", async () => {
   const { EditorTiming } = await import("./store-editor-timing");
   const view = render(<EditorTiming />);
+  for (const ms of ["80.85", "127.22", "8.45", "2.07"])
+    expect(view.getByText(ms + " ms")).toBeTruthy();
   expect(view.getByText("416.46 ms")).toBeTruthy();
   expect(view.getByText("868.06 ms")).toBeTruthy();
   expect(
@@ -186,4 +188,28 @@ it("shows what the PSD and Figma import timings measure", async () => {
   ).toBeTruthy();
   expect(design.getByText(/Figma itself isn’t in this test/)).toBeTruthy();
   expect(design.getByText("Last updated December 2026")).toBeTruthy();
+});
+
+it("keeps verified file operations separate from untested cross-app handoff", async () => {
+  const { featureReport } = await import("./store-photo-report-data");
+  const rows = featureReport("figma")!.rows;
+  for (const id of ["layout", "components", "inspection", "libraries", "fig"]) {
+    const row = rows.find((item) => item.id === id)!;
+    expect(row.tested).toEqual([0]);
+    expect(row.sources[0]).toContain("/figcraft/editing/README.md");
+    if (id === "fig" || id === "libraries")
+      expect(row.values[0]).toBe("partial");
+  }
+  const editors = groupReport("vs-code")!;
+  const lapce = editors.apps.indexOf("Lapce");
+  expect(
+    editors.rows.find((row) => row.id === "debugging")!.values[lapce],
+  ).toBe("partial");
+  expect(
+    editors.rows.find((row) => row.name === "AI assistance")!.values[lapce],
+  ).toBe("unknown");
+  expect(
+    groupReport("miro")!.rows.find((row) => row.id === "sticky-notes")!
+      .values[1],
+  ).toBe("partial");
 });

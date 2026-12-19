@@ -169,7 +169,7 @@ const reports: Partial<Record<string, Report>> = {
         "Auto layout",
         "verified",
         "verified",
-        "Set spacing and padding once so a frame can adapt when its contents change.",
+        "In FigCraft, widening a button moved its neighbor and grew the frame, even after we reopened the file.",
         fig,
         figma + "360040451373-Guide-to-auto-layout-in-Figma",
       ],
@@ -178,16 +178,16 @@ const reports: Partial<Record<string, Report>> = {
         "Reusable components",
         "verified",
         "verified",
-        "Build a button once and reuse instances throughout your design.",
+        "When we changed a button in FigCraft, copies followed the new style. A copy with custom text and color kept both changes after reopening.",
         fig,
         figma + "39723547036055-Components-collection-Library-fundamentals",
       ],
       [
         "libraries",
         "Shared libraries",
+        "partial",
         "verified",
-        "verified",
-        "FigCraft can link a local library file or use your own server. Figma hosts shared libraries on eligible plans.",
+        "FigCraft’s browser editor published a component but required the desktop app to link a local library. Figma hosts shared libraries on eligible plans.",
         fc + "/docs/components-parity.md#libraries",
         libraries,
       ],
@@ -214,7 +214,7 @@ const reports: Partial<Record<string, Report>> = {
         "Developer inspection",
         "verified",
         "verified",
-        "Both expose spacing and component properties. Figma’s Dev Mode access depends on the seat and plan.",
+        "FigCraft showed layout and fill properties for a button instance. Figma’s Dev Mode access depends on the seat and plan.",
         fig,
         figma + "15023124644247-Guide-to-Dev-Mode-in-Figma",
       ],
@@ -232,7 +232,7 @@ const reports: Partial<Record<string, Report>> = {
         "Edit and save .fig files",
         "partial",
         "verified",
-        "FigCraft can open a local Figma file, but exporting back to .fig is experimental. Keep the original.",
+        "FigCraft reopened its own .fig export with editable text and component overrides. We haven’t checked that export in Figma. Keep the original.",
         formats,
         figma + "360040028114-Export-static-designs-from-Figma",
       ],
@@ -262,6 +262,7 @@ export type FeatureGrid = {
   }[];
 };
 export function featureReport(slug: string): FeatureGrid | undefined {
+  const editing = ["layout", "components", "libraries", "inspection", "fig"];
   const pair = reports[slug];
   if (!pair) return groupReport(slug);
   return {
@@ -276,19 +277,27 @@ export function featureReport(slug: string): FeatureGrid | undefined {
           ? ["photocraft/README.md", "photocraft/photoshop/README.md"].map(
               (path) => evidenceUrl.replace("/README.md", "/" + path),
             )
-          : [a, b],
+          : slug === "figma" && editing.includes(id)
+            ? [
+                evidenceUrl.replace(
+                  "/README.md",
+                  "/figcraft/editing/README.md",
+                ),
+                b,
+              ]
+            : [a, b],
       mod,
       tested:
         id === "open-psd"
           ? [0, 1]
-          : slug === "figma" && ["shapes", "pdf"].includes(id)
+          : slug === "figma" && ["shapes", "pdf", ...editing].includes(id)
             ? [0]
             : [],
     })),
   };
 }
 export const evidenceUrl =
-  "https://github.com/BuilderIO/agent-native/blob/9271eaaff6098790ddb840c1019b54ebcb55188c/packages/docs/scripts/store-evidence/README.md";
+  "https://github.com/BuilderIO/agent-native/blob/34acff3059c2320064a4ad654c71c749a6fdf1de/packages/docs/scripts/store-evidence/README.md";
 export const evidenceNote =
   "Checks indicate support confirmed in testing or from project and extension sources. Expand a row for evidence and limitations.";
 export function featureReportMarkdown(slug: string) {

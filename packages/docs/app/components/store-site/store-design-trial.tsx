@@ -34,7 +34,7 @@ export function DesignTrial() {
         Can you edit an AI-generated design?
       </h2>
       <p className="my-4 text-[var(--b-text-secondary)] leading-relaxed lg:max-w-[75%]">
-        <Highlights text="Imagine changing the departure time after a designer sends you this ticket. We exported **the same AI-generated SVG** from three editors. OpenPencil kept the text editable. In Figma, **turn off Outline text** before exporting. Our FigCraft export preserved the words as shapes." />
+        <Highlights text="Imagine changing the departure time after a designer sends you this ticket. We exported **the same AI-generated SVG** from three editors. OpenPencil kept the text editable. In Figma, **turn off Outline text** before exporting. FigCraft outlined the imported lettering. In a separate test, its export command kept a native label editable with outlines off." />
       </p>
       <blockquote className="mx-0 my-5 border-s-2 border-[var(--b-border-default)] ps-4 leading-relaxed lg:max-w-[75%]">
         Design a mobile rail ticket from Portland to Seattle with departure and

@@ -74,9 +74,9 @@ export function DiagramPerformance() {
   const names = results.map((r) => r.name);
   return (
     <TimingSection
-      summary="For a new flowchart, **Mermaid turned text into an SVG faster**. On later edits, **Excalidraw reused the saved layout** and exported the diagram about ten times faster. These times cover diagram rendering in the browser."
+      summary="**Mermaid was quicker from text**. When reopening the diagram from memory, **Excalidraw reused its layout** and exported in about a tenth of the time Mermaid took to lay it out again. We timed the libraries in a browser."
       method={evidenceUrl + "#diagram-benchmark"}
-      details="See how export time changes from 7 to 255 shapes"
+      details="Text to SVG after warm-up · 7 to 255 shapes"
       more={
         <>
           <TimingChart names={names} rows={scaling} />
@@ -102,9 +102,9 @@ export function DiagramPerformance() {
   );
 }
 const actions = [
-  { task: "First export from text", values: [124.65, 189.1] },
-  { task: "Reopen saved diagram", values: [107.0, 10.8] },
-  { task: "Recolor and export", values: [98.7, 10.5] },
+  { task: "First text export on a fresh page", values: [124.65, 189.1] },
+  { task: "Reopen from memory and export", values: [107.0, 10.8] },
+  { task: "Recolor borders and export", values: [98.7, 10.5] },
 ];
 const scaling = [
   { task: "7 shapes", values: [7.75, 10.3] },

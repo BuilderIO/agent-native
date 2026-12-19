@@ -5,8 +5,8 @@ const groups: Partial<Record<string, FeatureGrid>> = {
     rows: [
       {
         name: "Sticky notes",
-        values: ["verified", "verified", "missing"],
-        note: "Miro can sort notes by author or color. Excalidraw lets you arrange them by hand. Mermaid is for diagrams written as text.",
+        values: ["verified", "partial", "missing"],
+        note: "Miro can sort notes by author or color. In Excalidraw, you can make a note with a rectangle and text, then arrange it by hand. Mermaid is for diagrams written as text.",
         sources: [
           "https://miro.com/whiteboard/",
           "https://github.com/excalidraw/excalidraw",
@@ -17,7 +17,7 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       {
         name: "Live collaboration",
         values: ["verified", "verified", "missing"],
-        note: "Miro and Excalidraw support simultaneous edits. A Mermaid Live Editor link opens a separate copy.",
+        note: "Miro and hosted Excalidraw support simultaneous edits. Self-hosted Excalidraw needs a separate collaboration server. A Mermaid Live Editor link opens a separate copy.",
         sources: [
           "https://miro.com/whiteboard/",
           "https://github.com/excalidraw/excalidraw",
@@ -28,7 +28,7 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       {
         name: "Timed voting",
         values: ["verified", "missing", "missing"],
-        note: "Miro includes voting on paid and Education plans. Drawing dots in Excalidraw won’t give you a timed poll.",
+        note: "Miro includes voting on Starter, Business, Enterprise and Education plans. Drawing dots in Excalidraw won’t give you a timed poll.",
         sources: [
           "https://help.miro.com/hc/en-us/articles/360017572274-Voting",
           "https://github.com/excalidraw/excalidraw",
@@ -51,7 +51,7 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       {
         name: "Mermaid editing",
         values: ["verified", "partial", "verified"],
-        note: "Excalidraw converts the text to shapes and loses the link to the source. In Miro, switching to free-form editing breaks that link.",
+        note: "Miro keeps supported edits in sync with the Mermaid code until you switch to free-form editing. Excalidraw converts the code to independent shapes.",
         sources: [
           "https://help.miro.com/hc/en-us/articles/7004628130962-Create-Mermaid-diagrams",
           "https://github.com/excalidraw/mermaid-to-excalidraw",
@@ -62,7 +62,7 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       {
         name: "SVG export",
         values: ["verified", "verified", "verified"],
-        note: "Miro’s export options depend on your plan. Both open-source editors can save SVG files.",
+        note: "Miro offers SVG on Starter, Business, Enterprise and Education plans. Both open-source libraries exported SVG in our test.",
         sources: [
           "https://help.miro.com/hc/en-us/articles/360017572754-How-to-export-your-board",
           "https://github.com/excalidraw/excalidraw",
@@ -73,7 +73,7 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       {
         name: "Editable backups",
         values: ["verified", "verified", "verified"],
-        note: "Miro offers board backups on paid and Education plans. Save an .excalidraw file or keep the Mermaid text in version control.",
+        note: "Miro limits board backups to eligible roles such as owners and co-owners on paid and Education plans. Save an .excalidraw file or keep the Mermaid text in version control.",
         sources: [
           "https://help.miro.com/hc/en-us/articles/360017572774-How-to-save-board-backup",
           "https://github.com/excalidraw/excalidraw",
@@ -111,7 +111,7 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       {
         name: "Extensions",
         values: ["verified", "verified", "verified", "unknown", "verified"],
-        note: "VS Code uses Microsoft’s Marketplace. VS Code (OSS) here uses Open VSX. Lapce and Zed have their own catalogs. CodeEdit’s proposed API doesn’t establish that extensions ship today.",
+        note: "VS Code uses Microsoft’s Marketplace. The VS Code (OSS) build here runs through code-server and uses Open VSX. Lapce and Zed have their own catalogs. CodeEdit has extension code, but we couldn’t confirm a released catalog.",
         sources: [
           "https://code.visualstudio.com/docs/configure/extensions/extension-marketplace",
           "https://coder.com/docs/code-server/FAQ",
@@ -123,8 +123,8 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       },
       {
         name: "Debugging",
-        values: ["verified", "verified", "verified", "unknown", "verified"],
-        note: "VS Code includes JavaScript debugging. VS Code (OSS) has a Python debugger extension, Lapce offers LLDB and Zed ships debug adapters. We couldn’t confirm which debuggers ship in CodeEdit.",
+        values: ["verified", "verified", "partial", "unknown", "verified"],
+        note: "VS Code includes JavaScript debugging. Open VSX lists a Python debugger. Lapce’s LLDB plugin requires a separate debugger executable. Zed ships debug adapters. We couldn’t confirm which debuggers ship in CodeEdit.",
         sources: [
           "https://code.visualstudio.com/docs/debugtest/debugging",
           "https://open-vsx.org/extension/ms-python/debugpy",
@@ -149,8 +149,8 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       },
       {
         name: "AI assistance",
-        values: ["verified", "verified", "partial", "unknown", "verified"],
-        note: "Lapce’s Copilot support is experimental. VS Code has Copilot, VS Code (OSS) offers Continue, and Zed has an agent panel. A provider account may be required.",
+        values: ["verified", "verified", "unknown", "unknown", "verified"],
+        note: "We couldn’t confirm a built-in AI provider in Lapce. VS Code has Copilot, VS Code (OSS) offers Continue, and Zed has an agent panel. A provider account may be required.",
         sources: [
           "https://code.visualstudio.com/docs/setup/copilot/",
           "https://open-vsx.org/extension/Continue/continue",

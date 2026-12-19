@@ -312,6 +312,21 @@ export function FeatureReport({
           <a className={sourceLink} href={evidenceUrl + "#feature-checks"}>
             How we verify features
           </a>
+          {slug === "miro" && (
+            <>
+              {" "}
+              ·{" "}
+              <a
+                className={sourceLink}
+                href={evidenceUrl.replace(
+                  "/README.md",
+                  "/diagram-checks/README.md",
+                )}
+              >
+                Diagram library tests
+              </a>
+            </>
+          )}
         </p>
         <DataDate section="features" />
       </div>

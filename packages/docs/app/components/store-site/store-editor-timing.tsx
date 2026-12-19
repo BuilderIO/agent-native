@@ -103,39 +103,59 @@ export function TimingSection({
 }
 export function EditorTiming() {
   const names = ["VS Code", "VS Code (OSS)"];
-  const rows = (key: "openMs" | "insertMs") =>
-    desktop.medians.map((row) => ({
-      task: row.MiB + " MiB text file",
-      values: [
-        row[key],
-        oss.medians.find((other) => other.MiB === row.MiB)![key],
-      ],
+  const opens = desktop.medians.map((row) => ({
+    task: row.MiB + " MiB text file",
+    values: [
+      row.openMs,
+      oss.medians.find((other) => other.MiB === row.MiB)!.openMs,
+    ],
+  }));
+  const inserts = (first: boolean) =>
+    desktop.medians.map(({ MiB }) => ({
+      task: MiB + " MiB text file",
+      values: [desktop, oss].map(({ runs }) => {
+        const times = runs
+          .filter((r) => r.trial > 0 && r.MiB === MiB)
+          .flatMap((r) =>
+            first ? r.insertMs.slice(0, 1) : r.insertMs.slice(1),
+          )
+          .sort((a, b) => a - b);
+        const mid = Math.floor(times.length / 2);
+        return times.length % 2
+          ? times[mid]!
+          : (times[mid - 1]! + times[mid]!) / 2;
+      }),
     }));
-  const latest = (key: "openMs" | "insertMs") =>
-    rows(key).find((r) => r.task === "50 MiB text file")!.values;
   return (
     <TimingSection
-      summary="**Zed saved the edit fastest** among the three desktop editors we drove by keyboard. In a separate test using the same extension, **VS Code saved faster than its browser counterpart**. Compare times within each row."
+      summary="The file changed on disk first in **Zed** among the three editors we drove by keyboard. In a separate test using the same extension, **VS Code saved faster than its browser counterpart**. Compare times within each row."
       method={evidenceUrl.replace("/README.md", "/editors/README.md")}
       details="More file sizes, single edits and test conditions"
       more={
         <>
           <h3 className="my-3 text-lg font-medium">Open a file</h3>
-          <TimingChart names={names} rows={rows("openMs").slice(0, 2)} />
+          <TimingChart names={names} rows={opens.slice(0, 2)} />
           <h3 className="my-3 text-lg font-medium">
-            Insert one character at the start
+            First insert after opening · Editor API
           </h3>
-          <TimingChart names={names} rows={rows("insertMs")} />
+          <TimingChart names={names} rows={inserts(true)} />
+          <h3 className="my-3 text-lg font-medium">
+            Later inserts · Editor API
+          </h3>
+          <TimingChart names={names} rows={inserts(false)} />
           <p className="text-sm text-[var(--b-text-secondary)]">
-            On an Apple M4 Max we timed five opens and 55 edits per size in
-            running editors. VS Code (OSS) ran through code-server in a local
+            We timed five first inserts and 50 later inserts per size. Each
+            insert ends when the editor accepts the change. It excludes typing
+            and screen updates. VS Code (OSS) ran through code-server in a local
             browser. For launches we started with five fresh profiles per
             desktop editor. A helper can read the file before you can type.
             Code-server runs in a browser, so we excluded it from the desktop
             launch test. For saves, we timed eleven edits per app after a
-            warmup, stopping when the file grew by one byte. We checked the full
-            contents after every save. The keyboard and extension tests use
-            different input methods, so their times aren’t directly comparable.
+            warmup, including a 5 ms pause before requesting a save. We stopped
+            when the file grew by one byte. A background save could also trigger
+            that check. We checked the full contents after every save. The
+            keyboard and extension tests use different input methods, so their
+            times aren’t directly comparable.
           </p>
         </>
       }
@@ -148,7 +168,7 @@ export function EditorTiming() {
         label="Open a large file"
         note="50 MiB plain text"
         names={names}
-        values={latest("openMs")}
+        values={opens.find((row) => row.task === "50 MiB text file")!.values}
       />
       <SpeedRow
         label="Edit and save by keyboard"
@@ -232,7 +252,7 @@ function SpeedRow({
 export function PhotoTiming() {
   return (
     <TimingSection
-      summary="Both editors found the title layer in **under a tenth of a second** on a small poster. The file has five flat image layers. A large project with live effects could feel very different."
+      summary="Both editors found the title layer quickly on this **five-layer poster**. PhotoCraft received the file in memory. Photoshop read it from disk. This test doesn’t predict how fast a large project will feel."
       details="See the poster in both editors and how we timed it"
       method={evidenceUrl.replace("/README.md", "/photocraft/README.md")}
       more={
@@ -263,8 +283,10 @@ export function PhotoTiming() {
             seven times after a warm-up on one M4 Max. Photoshop opened a local
             file. PhotoCraft ran in Chromium with the file already in memory. We
             stopped when each editor reported the selected layer, before
-            checking the screen. These different starting points limit what you
-            can infer about speed.
+            checking the screen. A separate simulated drop in PhotoCraft took
+            348 ms and opened two tabs for one file. We excluded that run
+            because it followed a different path. We haven’t confirmed the
+            duplicate tab with a manual drag.
           </p>
         </div>
       }
@@ -302,7 +324,7 @@ export function ImportTiming() {
   }));
   return (
     <TimingSection
-      summary="How long does it take to bring a Figma file into another editor? **Both readers imported these four files in under half a second.** This measures conversion only. Figma itself isn’t in this test."
+      summary="How long does it take to bring a Figma file into another editor? The four successful imports took **under half a second** each at the median. A fifth file, a large design kit, failed in FigCraft and timed out in OpenPencil. Figma itself isn’t in this test."
       details="What the import times include"
       method={evidenceUrl.replace("/README.md", "/fig-import/README.md")}
       more={
@@ -310,7 +332,7 @@ export function ImportTiming() {
           We loaded each file into memory eight times after a warm-up on an M4
           Max. FigCraft received an editor command while OpenPencil’s importer
           ran directly. Neither time includes drawing the design on screen. We
-          excluded the design kit that never finished loading.
+          stopped the OpenPencil run after 90 seconds.
         </p>
       }
     >

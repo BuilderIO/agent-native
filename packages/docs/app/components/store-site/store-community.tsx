@@ -16,7 +16,7 @@ const apps: Record<Id, [string, string, string, string]> = {
     "PhotoCraft",
     "icons/photocraft.png",
     "**Familiar controls** made everyday edits easy.",
-    "Some saw **brush lag or PSD import errors**.",
+    "Artists reported **brush lag and jagged strokes**.",
   ],
   photoshop: [
     "Photoshop",
@@ -34,13 +34,13 @@ const apps: Record<Id, [string, string, string, string]> = {
     "Figma",
     "brands/figma.png",
     "Teams liked **editing together** and refining designs on one canvas.",
-    "**Branching and prototyping** frustrated some teams.",
+    "Complaints about **branching and prototyping** came from a thread asking about frustrations.",
   ],
   miro: [
     "Miro",
     "brands/miro.png",
     "**Live collaboration** helped more people join workshops.",
-    "Some found **large boards hard to navigate**.",
+    "Two Hacker News reports described **getting lost on large boards**.",
   ],
   mermaid: [
     "Mermaid",
@@ -58,7 +58,7 @@ const apps: Record<Id, [string, string, string, string]> = {
     "VS Code",
     "brands/vs-code.png",
     "**Extensions and remote work** were reasons to stay.",
-    "Some found **updates and AI features** slowed them down.",
+    "Some reported **slowdowns with AI features**.",
   ],
   "code-server": [
     "code-server (browser editor)",
@@ -77,7 +77,7 @@ const apps: Record<Id, [string, string, string, string]> = {
     "Zed",
     "icons/zed.png",
     "Users praised **responsiveness** and working alongside coding agents.",
-    "Some preferred **other editors for AI review** or specific language tools.",
+    "One developer preferred **reviewing AI edits in VS Code**.",
   ],
 };
 const colors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
@@ -200,6 +200,17 @@ export function CommunityReports({ app }: { app: string }) {
                   }
                 />
               </p>
+              {id === "figma" && (
+                <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
+                  <a
+                    className="underline underline-offset-4"
+                    href={directory + "figma.md#reddit"}
+                  >
+                    That discussion
+                  </a>{" "}
+                  supplied 14 of the 19 negative Reddit reports.
+                </p>
+              )}
               {id === "photoshop" && (
                 <p className="mt-2 mb-0 text-sm leading-relaxed text-[var(--b-text-secondary)]">
                   <a
