@@ -56,43 +56,39 @@ const [dir, file] = process.argv.slice(2);
         { timeout: 15000 },
       );
       await p.waitForTimeout(500);
-      const result = await p.evaluate(async (data) => {
-        const dt = new DataTransfer();
-        dt.items.add(
-          new File([Uint8Array.fromBase64(data)], "Riviera.psd", {
-            type: "image/vnd.adobe.photoshop",
-          }),
+      const picker = p.waitForEvent("filechooser", { timeout: 4000 });
+      await p.keyboard.press("Control+o");
+      const chooser = await picker;
+      await p.evaluate(() => {
+        let start;
+        document.addEventListener(
+          "change",
+          () => {
+            start = performance.now();
+          },
+          true,
         );
-        const canvas = document.getElementById("photocraft_canvas");
-        const opts = {
-          dataTransfer: dt,
-          bubbles: true,
-          cancelable: true,
-          clientX: 660,
-          clientY: 12,
-        };
         const orig = window.agentNative.selected;
-        return new Promise((resolve, reject) => {
-          const timer = setTimeout(() => reject(Error("no layer")), 5000);
-          window.agentNative.selected = function (raw) {
-            const now = performance.now();
-            const title = JSON.parse(raw).item?.title;
-            if (title === "Spring / Title") {
-              clearTimeout(timer);
-              resolve({ openMs: now - start, title });
-            }
-            return orig.call(this, raw);
-          };
-          const start = performance.now();
-          for (const ev of ["dragenter", "dragover", "drop"])
-            canvas.dispatchEvent(new DragEvent(ev, opts));
-        });
-      }, data);
+        window.agentNative.selected = function (raw) {
+          const now = performance.now(),
+            title = JSON.parse(raw).item?.title;
+          if (title === "Spring / Title" && start && !window.firstLayer)
+            window.firstLayer = { openMs: now - start, title };
+          return orig.call(this, raw);
+        };
+      });
+      await chooser.setFiles({
+        name: "Riviera.psd",
+        mimeType: "image/vnd.adobe.photoshop",
+        buffer: Buffer.from(data, "base64"),
+      });
+      await p.waitForFunction(() => window.firstLayer, null, { timeout: 5000 });
+      const result = await p.evaluate(() => window.firstLayer);
       results.trials.push(result);
       console.error(i, result);
-      if (i === 7) {
+      {
         await p.waitForTimeout(800);
-        await p.screenshot({ path: "shot.png" });
+        await p.screenshot({ path: "shot" + i + ".png" });
       }
       await p.close();
     }
