@@ -225,7 +225,7 @@ async function originReachable(root: string) {
     },
   );
   // ls-remote delegates to a transport helper that can outlive Git itself.
-  let interrupted = false;
+  const interruption = new AbortController();
   const stop = () => {
     if (!probe.pid || probe.exitCode !== null || probe.signalCode !== null)
       return;
@@ -249,7 +249,7 @@ async function originReachable(root: string) {
     }
   };
   const interrupt = () => {
-    interrupted = true;
+    interruption.abort(new Interrupted("Update check interrupted"));
     stop();
   };
   const signals = ["SIGINT", "SIGTERM", "SIGHUP"] as const;
@@ -257,7 +257,7 @@ async function originReachable(root: string) {
   const timer = setTimeout(stop, 5000);
   try {
     const [code] = await once(probe, "exit");
-    if (interrupted) throw new Interrupted("Update check interrupted");
+    interruption.signal.throwIfAborted();
     return code === 0;
   } finally {
     clearTimeout(timer);
