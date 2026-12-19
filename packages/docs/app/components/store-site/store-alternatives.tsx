@@ -408,6 +408,21 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         if (!item) throw new Error("Missing comparison item for " + app.id);
         const option = page.reading?.options[app.id];
         const shot = !page.choice && appScreenshots(app).at(0);
+        const illustration = option?.illustration;
+        const exampleMod =
+          illustration &&
+          page.tasks.find(
+            ({ mod }) => mod.app === app.id && mod.id === illustration.mod,
+          )?.mod;
+        const picture =
+          exampleMod && illustration && "width" in exampleMod
+            ? {
+                src: modImage(exampleMod),
+                width: exampleMod.width,
+                height: exampleMod.height,
+                alt: illustration.alt,
+              }
+            : shot && { ...shot, alt: app.name };
         return (
           <section
             id={"option-" + app.id}
@@ -416,7 +431,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           >
             <div
               className={
-                shot
+                picture
                   ? "grid items-center gap-6 md:grid-cols-2 md:gap-12"
                   : "flex flex-wrap items-center justify-between gap-5"
               }
@@ -456,12 +471,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                   </pre>
                 )}
               </div>
-              {shot && (
+              {picture && (
                 <StoreScreenshot
-                  {...shot}
+                  {...picture}
                   hero={false}
                   className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"
-                  alt={app.name}
                 />
               )}
             </div>

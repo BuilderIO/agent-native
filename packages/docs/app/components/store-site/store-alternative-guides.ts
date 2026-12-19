@@ -2,7 +2,15 @@
 type Reading = {
   lead: string;
   options: Partial<
-    Record<string, { fit: string; detail: string; example?: string }>
+    Record<
+      string,
+      {
+        fit: string;
+        detail: string;
+        example?: string;
+        illustration?: { mod: string; alt: string };
+      }
+    >
   >;
   notes: readonly {
     title: string;
@@ -127,6 +135,37 @@ const guides: Partial<Record<string, Reading>> = {
           "If reviewers still edit the original document, keep it available. A PNG preserves the appearance but loses the relationships between shapes. If you need those connections, try a Visio export and check the result in a compatible editor. Recreate one branch and check that a teammate can change it before committing to a switch.",
         label: "Lucid’s export formats", // i18n-ignore: English editorial edition only.
         url: "https://help.lucid.co/hc/en-us/articles/16324571257492-Export-or-print-a-Lucid-document",
+      },
+    ],
+  },
+  capcut: {
+    lead: "FilmCraft can zoom in on each click in a screen tutorial and export captions separately. Its Zoom clicks mod takes a list of click times and positions, so it works best if your recorder saves those alongside the video. If you deliver H.264 MP4 files, check the export before you switch.",
+    options: {
+      filmcraft: {
+        fit: "Zoom in on each step of a screen recording.",
+        detail:
+          "Select an unlocked four-second clip without Scale or Position keyframes. With the Zoom clicks mod installed, open Timeline → Zoom clicks. The screenshot shows three clicks. For a two-click test, paste the rows below, set 150% and choose Add keyframes. The first zoom lands a quarter of the way across the frame at one second. The second lands on the right at three seconds. For your own clicks, count seconds from the start of the trimmed clip and measure each coordinate from 0 to 1, starting at the top left.",
+        illustration: {
+          mod: "filmcraft-zoom-clicks",
+          alt: "FilmCraft’s Zoom clicks dialog with three sample positions and the zoom set to 150%.",
+        },
+        example: "seconds,x,y\n1,0.25,0.5\n3,0.75,0.5",
+      },
+    },
+    notes: [
+      {
+        title: "What happened on export", // i18n-ignore: English editorial edition only.
+        detail:
+          "In FilmCraft 0.21.1, two clicks produced 16 editable keyframes. We verified all 96 frames of the Motion JPEG MOV. Reopening the project and exporting again produced an identical file. The H.264 MP4 encoder failed to start in our test. If your client requires MP4, try a short export on your machine before editing the full video.",
+        label: "FilmCraft source and issues", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/filmcraft",
+      },
+      {
+        title: "Do you need automatic captions?", // i18n-ignore: English editorial edition only.
+        detail:
+          "CapCut can generate captions from speech. In FilmCraft we verified two ways to deliver existing captions. Burn them into the picture so they’re always visible, or export an SRT file for a player that lets viewers switch them off. We didn’t test speech recognition.",
+        label: "How CapCut generates captions", // i18n-ignore: English editorial edition only.
+        url: "https://www.capcut.com/help/how-to-recognise-subtitles",
       },
     ],
   },
