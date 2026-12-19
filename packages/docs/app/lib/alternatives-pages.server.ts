@@ -120,6 +120,24 @@ export function buildAlternativesPages(
           ...(decision
             ? ["## " + decision.customize, decision.example, ""]
             : []),
+          ...(reading?.perspective
+            ? [
+                "## " + reading.perspective.heading,
+                "",
+                reading.perspective.text,
+                "",
+                ...(reading.perspective.source
+                  ? [
+                      "[" +
+                        reading.perspective.source.label +
+                        "](" +
+                        reading.perspective.source.url +
+                        ")",
+                      "",
+                    ]
+                  : []),
+              ]
+            : []),
           ...(reading?.comparison
             ? [
                 "## Where they differ",

@@ -365,9 +365,22 @@ it.each(["capcut", "google-photos"])(
     const walkthrough = html.indexOf('id="option-' + app.toLowerCase() + '"');
     expect(table).toBeGreaterThan(firstAction);
     expect(walkthrough).toBeGreaterThan(table);
-    expect(html.indexOf(page.reading!.notes[0]!.title)).toBeGreaterThan(
-      walkthrough,
-    );
+    const firstNote = page.reading?.notes[0];
+    const perspective = page.reading?.perspective;
+    assert.isDefined(firstNote);
+    assert.isDefined(perspective);
+    expect(html.indexOf(firstNote.title)).toBeGreaterThan(walkthrough);
+    expect(html.indexOf(perspective.heading)).toBeGreaterThan(firstAction);
+    expect(html.indexOf(perspective.heading)).toBeLessThan(table);
+    const markdown = buildAlternativesPages(undefined).find(
+      (entry) => entry.path === path,
+    )?.markdown;
+    assert.isDefined(markdown);
+    expect(markdown).toContain(perspective.text);
+    assert.isDefined(perspective.source);
+    expect(html).toContain(perspective.source.url);
+    expect(markdown).toContain(perspective.source.url);
+
     expect(page.description).not.toContain("x64");
     expect(html).not.toContain("**");
     const opening = html.split("<h1")[0];

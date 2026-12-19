@@ -9,6 +9,11 @@ type Matrix<T extends string[]> = {
 export type Reading = {
   lead: string;
   takeaway?: string;
+  perspective?: {
+    heading: string;
+    text: string;
+    source?: { label: string; url: string };
+  };
   options: Partial<
     Record<
       string,
@@ -76,7 +81,15 @@ const guides: Partial<Record<string, Reading>> = {
   "google-photos": {
     lead: "Google Photos takes care of storing your pictures. Immich gives you a similar timeline, but you decide where the originals live.",
     takeaway:
-      "Choose **Immich for control over storage** or **Google Photos for hands-off backup**.",
+      "We’d pick **Immich for a private archive**. Phone uploads require your own server. For **hands-off backup**, we’d keep Google Photos.",
+    perspective: {
+      heading: "Would you still use both?",
+      text: "We would, at least through the first family trip. A private archive is useful even if everyone still shares pictures in Google Photos. When Robert Triggs wrote about his move to Immich, he still used Google Photos for quick edits and sharing. **Try one shared album first** and see whether everyone can contribute without asking you for help.",
+      source: {
+        label: "Robert Triggs on moving his library to Immich",
+        url: "https://www.androidauthority.com/google-photos-vs-immich-3628122/",
+      },
+    },
     comparison: {
       columns: ["Immich", "Google Photos"],
       rows: [
@@ -106,7 +119,7 @@ const guides: Partial<Record<string, Reading>> = {
       immich: {
         fit: "Browse photos and videos stored on your computer.",
         detail:
-          "Agent-Native offers a local Immich library for Linux computers (x64). You can browse your photos here, but **automatic phone uploads need an Immich server**. If your family shares albums, make sure everyone can add and find photos before you move the whole collection.",
+          "The local library in Agent-Native runs on Linux computers (x64). It’s a good place to browse a collection you already have. For new pictures to arrive automatically, connect the Immich phone app to your own server.",
       },
     },
     notes: [
@@ -130,6 +143,10 @@ const guides: Partial<Record<string, Reading>> = {
     lead: "Miro brings brainstorming, diagramming and group decisions onto one board. If you mostly draw diagrams, two free, open-source tools cover different parts of that work.",
     takeaway:
       "Choose **Excalidraw for live sketching** or **Mermaid for diagrams in docs**. Keep **Miro for facilitated workshops**.",
+    perspective: {
+      heading: "Who changes the diagram after the meeting?",
+      text: "We’d start a planning session in Excalidraw. When someone asks “What if legal says no?”, they can sketch the return path while everyone is still talking. But if that approval process belongs in a handbook, we’d put the final version in Mermaid. **The next change can travel with the document** instead of leaving an outdated screenshot behind.",
+    },
     comparison: {
       columns: ["Miro", "Excalidraw", "Mermaid Live Editor"],
       rows: [
@@ -200,6 +217,10 @@ const guides: Partial<Record<string, Reading>> = {
     lead: "Lucidchart handles many kinds of diagrams. These three free editors each specialize in one kind of work.",
     takeaway:
       "Use **Mermaid for diagrams in docs**, **drawDB for databases** or **Graphviz for networks**.",
+    perspective: {
+      heading: "One checkout, three different diagrams",
+      text: "Imagine a customer places an order for the last item in stock. Mermaid can show **which step happens first**. drawDB can show **where the order is stored**. Graphviz can show **which services depend on inventory**. If the team wants to move all three views around on a single canvas, we’d stay in Lucidchart.",
+    },
     options: {
       mermaid: {
         fit: "Write a flowchart or sequence diagram in a document.",
@@ -234,6 +255,14 @@ const guides: Partial<Record<string, Reading>> = {
     lead: "FilmCraft is a free, open-source desktop video editor. It’s a good fit for cutting an interview or zooming in on a screen recording.",
     takeaway:
       "Pick **FilmCraft for control over the timeline**. If you trim clips, add automatic captions and post from your phone, **CapCut is quicker**.",
+    perspective: {
+      heading: "Where the editing time goes",
+      text: "For a talking-head clip, we’d start in CapCut. Correcting a rough transcript is usually quicker than timing every line yourself. A software tutorial changes the calculation. In our FilmCraft edit, **each zoom stayed editable**. We could linger on a menu long enough to read it without recording the demo again.",
+      source: {
+        label: "How keyframes work in CapCut",
+        url: "https://www.capcut.com/resource/how-to-add-keyframes-in-capcut",
+      },
+    },
     comparison: {
       columns: ["FilmCraft", "CapCut"],
       rows: [
@@ -263,7 +292,7 @@ const guides: Partial<Record<string, Reading>> = {
       filmcraft: {
         fit: "Edit a screen recording on your desktop.",
         detail:
-          "In a software tutorial, the button you click can be tiny on a phone. FilmCraft’s Zoom clicks mod lets you draw attention to it without cutting away from the recording. It turns **click data from your recorder** into zooms you can adjust on the timeline. If you only have the video, you can still set the zooms by hand.",
+          "In a software tutorial, the button you click can be tiny on a phone. FilmCraft’s Zoom clicks mod lets you draw attention to it without cutting away from the recording. It turns **click data from your recorder** into zooms you can adjust on the timeline. Without that click history, you’ll need to place the zooms yourself.",
         illustration: {
           mod: "filmcraft-zoom-clicks",
           alt: "FilmCraft’s Zoom clicks panel shows the path between clicks in a screen recording.",
@@ -281,7 +310,7 @@ const guides: Partial<Record<string, Reading>> = {
       {
         title: "Can you export for free?", // i18n-ignore: English editorial edition only.
         detail:
-          "Yes. FilmCraft is free, and our export had no watermark. If you need MP4, try a short clip before editing the whole video. In the web version we tried, MOV worked but MP4 didn’t.",
+          "Yes. FilmCraft is free, and our exported tutorial had no watermark. The web version we tried exported MOV but failed on MP4. If you need an MP4, check a short export in your version before cutting the full video.",
         label: "FilmCraft’s MP4 export issue", // i18n-ignore: English editorial edition only.
         url: "https://github.com/storytold/filmcraft/pull/4636",
       },

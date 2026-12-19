@@ -210,7 +210,13 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "vs-code": {
-    lead: "Start with the extension you’d miss most. VS Code (Open Source) keeps the familiar editor layout and uses Open VSX for extensions. On an Apple silicon Mac, Lapce offers Vim controls and CodeEdit gives you a native Mac interface.",
+    lead: "Some of what feels like VS Code is really the set of extensions you’ve collected over the years. That’s the part we’d look at first.",
+    takeaway:
+      "Choose **VS Code (Open Source)** for the familiar layout and Open VSX. On an Apple silicon Mac, consider **Lapce for Vim controls** or **CodeEdit for a native interface**.",
+    perspective: {
+      heading: "What would you miss in an empty editor?",
+      text: "Try opening a project in VS Code’s **Empty Profile**. If you miss a debugger before you’ve finished your first change, check whether the same publisher offers it on Open VSX. We’d keep VS Code for that project if the answer is no. If your usual terminal commands and shortcuts are enough, Lapce and CodeEdit are both worth a look.",
+    },
     options: {
       "code-server": {
         fit: "Keep the file tree, terminal and Git tools in one window.",

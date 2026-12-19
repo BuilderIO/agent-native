@@ -284,8 +284,8 @@ function Differences({
                 className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)]"
               >
                 <strong className="font-medium text-[var(--b-text-primary)] md:hidden">
-                  {rowIndex === 0 && guide
-                    ? columnLabel(columns[i]!)
+                  {rowIndex === 0 && guide && columns[i]
+                    ? columnLabel(columns[i])
                     : columns[i]}
                   {" · "}
                 </strong>
@@ -446,6 +446,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const path = useStorePath();
   const t = useT();
   const { decision } = page;
+  const perspective = page.reading?.perspective;
   const primary =
     guide.apps.find((app) => app.id === page.primaryId) ?? guide.apps[0];
   const apps: Comparison["apps"] = [
@@ -542,6 +543,24 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             </span>
           </div>
         </Link>
+      )}
+      {perspective && (
+        <section className="grid gap-3 border-t border-[var(--b-border-subtle)] pt-8 md:grid-cols-[1fr_2fr] md:gap-10">
+          <h2 className="m-0 text-balance text-2xl font-medium tracking-tight">
+            {perspective.heading}
+          </h2>
+          <div className="max-w-[68ch]">
+            <p className="m-0 text-lg leading-relaxed text-[var(--b-text-secondary)]">
+              <Highlights text={perspective.text} />
+            </p>
+            {perspective.source && (
+              <a className={link + " mt-3"} href={perspective.source.url}>
+                {perspective.source.label}
+                <IconArrowUpRight size={15} aria-hidden />
+              </a>
+            )}
+          </div>
+        </section>
       )}
       {page.reading?.comparison && (
         <Differences
