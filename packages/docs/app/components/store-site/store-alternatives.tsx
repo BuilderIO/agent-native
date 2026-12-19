@@ -425,7 +425,13 @@ function ComparisonHero({
               className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-sm text-[var(--b-text-secondary)] hover:bg-white/5 aria-pressed:bg-white/10 aria-pressed:text-[var(--b-text-primary)]"
             >
               <AppIcon app={app} size={22} />
-              <span className={i === active ? "" : "sr-only lg:not-sr-only"}>
+              <span
+                className={
+                  windows.length === 2 || i === active
+                    ? ""
+                    : "sr-only lg:not-sr-only"
+                }
+              >
                 {app.name}
               </span>
             </button>
@@ -602,7 +608,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 </h2>
                 {option ? (
                   <p className="m-0 leading-relaxed text-[var(--b-text-secondary)]">
-                    {option.detail}
+                    <Highlights text={option.detail} />
                   </p>
                 ) : item.features ? (
                   <ul className="m-0 grid gap-x-6 gap-y-1 ps-4 text-[var(--b-text-secondary)] sm:grid-cols-2">

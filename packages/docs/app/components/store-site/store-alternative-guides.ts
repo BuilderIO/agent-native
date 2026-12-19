@@ -106,7 +106,7 @@ const guides: Partial<Record<string, Reading>> = {
       immich: {
         fit: "Browse photos and videos stored on your computer.",
         detail:
-          "Agent-Native offers a local Immich library for Linux computers (x64). You can browse your photos here, but automatic phone uploads need an Immich server. If your family shares albums, make sure everyone can add and find photos before you move the whole collection.",
+          "Agent-Native offers a local Immich library for Linux computers (x64). You can browse your photos here, but **automatic phone uploads need an Immich server**. If your family shares albums, make sure everyone can add and find photos before you move the whole collection.",
       },
     },
     notes: [
@@ -169,12 +169,12 @@ const guides: Partial<Record<string, Reading>> = {
       excalidraw: {
         fit: "Sketch with teammates and move ideas around by hand.",
         detail:
-          "While the process is still taking shape, draw the steps together in Excalidraw. Anyone can move a box or sketch a second route. Save the editable .excalidraw file alongside the image you share. The image alone may leave the next person redrawing the board.",
+          "While the process is still taking shape, draw the steps together in Excalidraw. Anyone can move a box or sketch a second route. **Save the editable .excalidraw file** alongside the image you share. The image alone may leave the next person redrawing the board.",
       },
       mermaid: {
         fit: "Keep a process diagram up to date alongside your docs.",
         detail:
-          "Once the process is agreed, save the steps as Mermaid text. Paste this example into the editor, then change Review to Legal review. The layout adjusts for you. That makes revisions easy to track in Git, but you give up control over exactly where each box sits.",
+          "Once the process is agreed, save the steps as Mermaid text. Paste this example into the editor, then change Review to Legal review. **The layout adjusts for you.** That makes revisions easy to track in Git, but you give up control over exactly where each box sits.",
         example:
           "flowchart LR\n  Draft --> Review --> Publish\n  Review --> Draft",
       },
@@ -197,7 +197,9 @@ const guides: Partial<Record<string, Reading>> = {
     ],
   },
   lucidchart: {
-    lead: "Start with the file your teammate needs to edit. A flowchart in a README, a database schema and a dependency graph each call for a different tool.",
+    lead: "Lucidchart handles many kinds of diagrams. These three free editors each specialize in one kind of work.",
+    takeaway:
+      "Use **Mermaid for diagrams in docs**, **drawDB for databases** or **Graphviz for networks**.",
     options: {
       mermaid: {
         fit: "Write a flowchart or sequence diagram in a document.",
@@ -229,9 +231,9 @@ const guides: Partial<Record<string, Reading>> = {
     ],
   },
   capcut: {
-    lead: "FilmCraft is a free, open-source desktop video editor. Whether it can replace CapCut depends on where you edit and how much of the work you want to automate.",
+    lead: "FilmCraft is a free, open-source desktop video editor. It’s a good fit for cutting an interview or zooming in on a screen recording.",
     takeaway:
-      "Choose **FilmCraft for hands-on timeline editing** or **CapCut for quick edits on your phone**.",
+      "Pick **FilmCraft for control over the timeline**. If you trim clips, add automatic captions and post from your phone, **CapCut is quicker**.",
     comparison: {
       columns: ["FilmCraft", "CapCut"],
       rows: [
@@ -261,7 +263,7 @@ const guides: Partial<Record<string, Reading>> = {
       filmcraft: {
         fit: "Edit a screen recording on your desktop.",
         detail:
-          "In a software tutorial, the button you click can be tiny on a phone. FilmCraft’s Zoom clicks mod lets you draw attention to it without cutting away from the recording. If your recorder saved where and when you clicked, you can use that list to create zooms and adjust them on the timeline. A video alone won’t tell the mod where you clicked.",
+          "In a software tutorial, the button you click can be tiny on a phone. FilmCraft’s Zoom clicks mod lets you draw attention to it without cutting away from the recording. It turns **click data from your recorder** into zooms you can adjust on the timeline. If you only have the video, you can still set the zooms by hand.",
         illustration: {
           mod: "filmcraft-zoom-clicks",
           alt: "FilmCraft’s Zoom clicks panel shows the path between clicks in a screen recording.",
