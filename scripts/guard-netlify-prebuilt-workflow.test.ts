@@ -1289,7 +1289,7 @@ describe("Netlify API rate-limit guard", () => {
     );
     assert.match(
       docsProductionSource,
-      /Number\.isFinite\(retryAfter\) && retryAfter >= 0[\s\S]*?: attempt \* 1_000/,
+      /Number\.isFinite\(retryAfter\) && retryAfter >= 0[\s\S]*?: Math\.min\(2_000 \* 2 \*\* \(attempt - 1\), 120_000\)/,
     );
     assert.doesNotMatch(
       docsProductionSource,
@@ -3902,14 +3902,14 @@ describe("production Netlify site concurrency guard", () => {
       { status: 429, retryAfter: "3" },
       { status: 429 },
       { status: 429, retryAfter: "100000" },
-      { status: 429 },
+      { status: 429, retryAfter: "soon" },
       { status: 429 },
       { status: 200, body: { build_settings: {} } },
     ]);
     assert.equal(recovered.exitCode, undefined);
     assert.equal(recovered.fetchCount, 6);
     assert.equal(recovered.drained, 5);
-    assert.deepEqual(recovered.delays, [3_000, 2_000, 120_000, 4_000, 5_000]);
+    assert.deepEqual(recovered.delays, [3_000, 4_000, 120_000, 16_000, 32_000]);
     assert.match(recovered.outputs.join(""), /was_stopped=false/);
     assert.match(recovered.outputs.join(""), /cutover_acquired=false/);
 

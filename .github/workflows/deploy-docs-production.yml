@@ -388,7 +388,7 @@ jobs:
                 ? Math.min(retryAfter * 1_000, 120_000)
                 : Number.isFinite(retryAt)
                   ? Math.min(Math.max(0, retryAt - Date.now()), 120_000)
-                  : attempt * 1_000;
+                  : Math.min(2_000 * 2 ** (attempt - 1), 120_000);
               console.warn(
                 `${label} returned HTTP ${response.status}; retrying ${attempt + 1}/${maxAttempts(response.status)} in ${delayMs}ms.`,
               );
