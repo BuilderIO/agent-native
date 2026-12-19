@@ -217,10 +217,6 @@ it.each([
     expect(html).toContain(
       "/apps/mods/?app=" + page.items[0]?.path.split("/").at(-2),
     );
-    if (slug === "tldraw") {
-      expect(page.tasks.at(0)?.mod.id).toBe("excalidraw-tidy-diagram");
-      expect(html).toContain("return-trip.webp");
-    }
     for (const [, left, right] of choice.rows) {
       for (const cell of [left, right]) {
         const parts = cell.split("**");
@@ -245,3 +241,22 @@ it.each([
     }
   },
 );
+
+it("shows the return trip and leads with Tidy diagram for Excalidraw", async () => {
+  const slug = "tldraw";
+  const page = await loader({
+    params: { slug },
+    request: new Request(siteUrl + "/apps/alternatives/tldraw/"),
+  });
+  if (!("choice" in page) || !page.choice)
+    throw new Error("Missing comparison");
+  expect(page.tasks.at(0)?.mod.id).toBe("excalidraw-tidy-diagram");
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  expect(html).toContain("return-trip.webp");
+});
