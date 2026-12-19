@@ -3,6 +3,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import {
   mkdtempSync,
   readdirSync,
+  renameSync,
   rmSync,
   mkdirSync,
   writeFileSync,
@@ -1167,6 +1168,14 @@ test("only successful launches including a copied shortcut mark use, and schedul
       join(home, ".agent-native/apps"),
     ]);
   assert.match(status().next, /Updates available/);
+  const origin = join(home, "fixture.git");
+  renameSync(origin, origin + ".away");
+  assert.equal(scheduled()[0].skipped, "offline");
+  assert.equal(status().next, undefined);
+  renameSync(origin + ".away", origin);
+  assert.match(call(manual).reports[0].next, /Updates available/);
+  assert.match(status().next, /Updates available/);
+  assert.equal(registry().lastOpenedAt, result.lastOpenedAt);
   const dirty = join(app.root, "dirty");
   writeFileSync(dirty, "keep");
   assert.equal(scheduled()[0].skipped, "dirty");
