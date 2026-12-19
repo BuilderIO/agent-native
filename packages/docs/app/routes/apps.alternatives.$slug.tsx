@@ -43,6 +43,18 @@ export const meta: MetaFunction<typeof loader> = ({
 }) => {
   if (!page) return [{ name: "robots", content: "noindex" }];
   const { title, description, path, locale, items } = page;
+  // Only describe evidence shown in this edition. Keep the H1 and share cards short.
+  const evidenceTitles: Record<string, string> = {
+    photoshop: "Features, speed and user feedback",
+    figma: "Features, file imports and user feedback",
+    miro: "Features, export speed and user feedback",
+    "vs-code": "Features, speed and user feedback",
+  };
+  const evidence =
+    locale === "en-US" && params.slug && evidenceTitles[params.slug];
+  const documentTitle = evidence
+    ? title + ": " + evidence
+    : title + " | Agent-Native";
   const image =
     SITE_URL + "/store-preview/social/" + (params.slug ?? "index") + ".jpg";
   const imageAlt = params.slug
@@ -87,7 +99,7 @@ export const meta: MetaFunction<typeof loader> = ({
   ];
   return withDefaultSocialImage(
     [
-      { title: title + " | Agent-Native" },
+      { title: documentTitle },
       { name: "description", content: description },
       { name: "robots", content: "max-image-preview:large" },
       { property: "og:title", content: title },

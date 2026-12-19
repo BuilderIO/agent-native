@@ -1,9 +1,14 @@
+import saves from "../../../scripts/store-evidence/editors/save/results.json";
+import { DataDate } from "./store-data-date";
 import { Highlights } from "./store-highlights";
 import launches from "../../../scripts/store-evidence/editors/access/results.json";
 import desktop from "../../../scripts/store-evidence/editors/edit/desktop.json";
 import oss from "../../../scripts/store-evidence/editors/edit/oss.json";
 import { evidenceUrl } from "./store-photo-report-data";
 import type { ReactNode } from "react";
+import photo from "../../../scripts/store-evidence/photocraft/results.json";
+import photoshop from "../../../scripts/store-evidence/photocraft/photoshop/results.json";
+import imports from "../../../scripts/store-evidence/fig-import/results.json";
 
 type Row = { task: string; values: number[] };
 export function TimingChart({ names, rows }: { names: string[]; rows: Row[] }) {
@@ -87,9 +92,12 @@ export function TimingSection({
         <summary className="cursor-pointer py-4 text-sm">{details}</summary>
         {more}
       </details>
-      <a className="text-sm underline underline-offset-4" href={method}>
-        Test setup, code and results
-      </a>
+      <div className="flex flex-wrap justify-between gap-3">
+        <a className="text-sm underline underline-offset-4" href={method}>
+          Test setup, code and results
+        </a>
+        <DataDate section="performance" />
+      </div>
     </section>
   );
 }
@@ -107,9 +115,9 @@ export function EditorTiming() {
     rows(key).find((r) => r.task === "50 MiB text file")!.values;
   return (
     <TimingSection
-      summary="**VS Code opened a large file faster** than the browser edition. Once the file was open, **VS Code (OSS) applied a single edit faster**. Those times measure the editor command, so they can’t tell you how responsive typing feels."
+      summary="**Zed saved the edit fastest** among the three desktop editors we drove by keyboard. In a separate test using the same extension, **VS Code saved faster than its browser counterpart**. Compare times within each row."
       method={evidenceUrl.replace("/README.md", "/editors/README.md")}
-      details="Smaller files and test conditions"
+      details="More file sizes, single edits and test conditions"
       more={
         <>
           <h3 className="my-3 text-lg font-medium">Open a file</h3>
@@ -117,14 +125,17 @@ export function EditorTiming() {
           <h3 className="my-3 text-lg font-medium">
             Insert one character at the start
           </h3>
-          <TimingChart names={names} rows={rows("insertMs").slice(0, 2)} />
+          <TimingChart names={names} rows={rows("insertMs")} />
           <p className="text-sm text-[var(--b-text-secondary)]">
             On an Apple M4 Max we timed five opens and 55 edits per size in
             running editors. VS Code (OSS) ran through code-server in a local
             browser. For launches we started with five fresh profiles per
             desktop editor. A helper can read the file before you can type.
             Code-server runs in a browser, so we excluded it from the desktop
-            launch test.
+            launch test. For saves, we timed eleven edits per app after a
+            warmup, stopping when the file grew by one byte. We checked the full
+            contents after every save. The keyboard and extension tests use
+            different input methods, so their times aren’t directly comparable.
           </p>
         </>
       }
@@ -140,10 +151,20 @@ export function EditorTiming() {
         values={latest("openMs")}
       />
       <SpeedRow
-        label="Insert one character"
-        note="Start of the same file"
+        label="Edit and save by keyboard"
+        note="10 MiB · One character"
+        names={["Zed", "Lapce", "CodeEdit"]}
+        values={[
+          saves.medians.Zed,
+          saves.medians.Lapce,
+          saves.medians.CodeEdit,
+        ]}
+      />
+      <SpeedRow
+        label="Edit and save by extension"
+        note="10 MiB · One character"
         names={names}
-        values={latest("insertMs")}
+        values={[saves.medians.VS, saves.medians.OSS]}
       />
       <SpeedRow
         label="Launch to first file access"
@@ -205,5 +226,95 @@ function SpeedRow({
         ))}
       </div>
     </div>
+  );
+}
+
+export function PhotoTiming() {
+  return (
+    <TimingSection
+      summary="Both editors found the title layer in **under a tenth of a second** on a small poster. The file has five flat image layers. A large project with live effects could feel very different."
+      details="See the poster in both editors and how we timed it"
+      method={evidenceUrl.replace("/README.md", "/photocraft/README.md")}
+      more={
+        <div className="mb-5">
+          <div className="grid gap-4 md:grid-cols-2">
+            {[
+              ["PhotoCraft", "editor"],
+              ["Photoshop", "photoshop"],
+            ].map(([app, file]) => (
+              <figure key={file} className="m-0">
+                <a href={"/store-preview/samples/riviera-" + file + ".webp"}>
+                  <img
+                    loading="lazy"
+                    className="aspect-video w-full object-contain"
+                    src={"/store-preview/samples/riviera-" + file + ".webp"}
+                    alt={"Riviera poster and its layers in " + app}
+                  />
+                </a>
+                <figcaption>{app}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="max-w-prose">
+            We opened the{" "}
+            <a className="underline" href="/store-preview/samples/riviera.psd">
+              same PSD
+            </a>{" "}
+            seven times after a warm-up on one M4 Max. Photoshop opened a local
+            file. PhotoCraft ran in Chromium with the file already in memory. We
+            stopped when each editor reported the selected layer, before
+            checking the screen. These different starting points limit what you
+            can infer about speed.
+          </p>
+        </div>
+      }
+    >
+      <TimingChart
+        names={["PhotoCraft", "Photoshop"]}
+        rows={[
+          {
+            task: "Open a five-layer PSD",
+            values: [photo.medianMs, photoshop.medianMs],
+          },
+        ]}
+      />
+    </TimingSection>
+  );
+}
+
+export function ImportTiming() {
+  const tasks: Record<string, string> = {
+    "slots.fig": "Slot components",
+    "circle-text.fig": "Curved logo",
+    "demo.fig": "Product tour",
+    "gold-preview.fig": "Gold preview",
+  };
+  const names = ["FigCraft", "OpenPencil core"];
+  const rows = imports.files.map((file) => ({
+    task: tasks[file.name]!,
+    values: (["FigCraft", "OpenPencil"] as const).map((key) => {
+      const sorted = file.trials
+        .slice(1)
+        .map((run) => run[key].ms)
+        .sort((a, b) => a - b);
+      return (sorted[3]! + sorted[4]!) / 2;
+    }),
+  }));
+  return (
+    <TimingSection
+      summary="How long does it take to bring a Figma file into another editor? **Both readers imported these four files in under half a second.** This measures conversion only. Figma itself isn’t in this test."
+      details="What the import times include"
+      method={evidenceUrl.replace("/README.md", "/fig-import/README.md")}
+      more={
+        <p className="max-w-prose">
+          We loaded each file into memory eight times after a warm-up on an M4
+          Max. FigCraft received an editor command while OpenPencil’s importer
+          ran directly. Neither time includes drawing the design on screen. We
+          excluded the design kit that never finished loading.
+        </p>
+      }
+    >
+      <TimingChart names={names} rows={rows} />
+    </TimingSection>
   );
 }

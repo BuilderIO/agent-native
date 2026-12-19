@@ -169,7 +169,8 @@ it.each([
     expect(html.indexOf('id="differences"')).toBeLessThan(
       html.indexOf('id="matrix"'),
     );
-    expect(html.indexOf("Updated December 19, 2026")).toBeGreaterThan(
+    // oracle-change: show the month of the evidence refresh, keeping exact dates in the report.
+    expect(html.indexOf("Last updated December 2026")).toBeGreaterThan(
       html.indexOf("</table>"),
     );
     expect(html).not.toContain("Try the sample PSD");

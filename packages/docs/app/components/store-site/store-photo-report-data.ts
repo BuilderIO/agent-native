@@ -1,3 +1,4 @@
+import { dataDate } from "./store-data-date";
 import { groupReport } from "./store-group-report-data";
 // Support can be verified from first-party references. Hands-on checks are identified separately.
 const adobe = "https://helpx.adobe.com/photoshop/desktop/";
@@ -19,7 +20,7 @@ const libraries = figma + "360025508373-Publish-a-library";
 const formats = fc + "/docs/file-format-parity.md";
 const samples = "/store-preview/samples/";
 export const labels = {
-  verified: "Verified",
+  verified: "Supported",
   partial: "Partial",
   missing: "Unavailable",
   unknown: "Unverified",
@@ -53,7 +54,7 @@ export const featureIntros: Partial<Record<string, string>> = {
 };
 export const reportCopy = {
   heading: "Feature comparison", // i18n-ignore: English editorial edition only.
-  date: "December 19, 2026",
+  date: dataDate("features"),
   permalink: "Link to this feature",
   guidance: "Select a feature for details and sources.",
 };
@@ -67,7 +68,7 @@ const reports: Partial<Record<string, Report>> = {
         "Open a layered PSD",
         "verified",
         "verified",
-        "The Riviera poster opened with separate layers in a modified build of PhotoCraft 0.24.6. Its lettering is made of pixels, so you can’t retype it.",
+        "Photoshop and a modified build of PhotoCraft 0.24.6 both opened the Riviera poster with five separate layers. Its lettering is made of pixels, so you can’t retype it.",
         samples + "riviera.psd",
         psd,
       ],
@@ -270,16 +271,24 @@ export function featureReport(slug: string): FeatureGrid | undefined {
       name,
       values: [left, right],
       note,
-      sources: [a, b],
+      sources:
+        id === "open-psd"
+          ? ["photocraft/README.md", "photocraft/photoshop/README.md"].map(
+              (path) => evidenceUrl.replace("/README.md", "/" + path),
+            )
+          : [a, b],
       mod,
-      tested: (slug === "figma" ? ["shapes", "pdf"] : ["open-psd"]).includes(id)
-        ? [0]
-        : [],
+      tested:
+        id === "open-psd"
+          ? [0, 1]
+          : slug === "figma" && ["shapes", "pdf"].includes(id)
+            ? [0]
+            : [],
     })),
   };
 }
 export const evidenceUrl =
-  "https://github.com/BuilderIO/agent-native/blob/84d5e0ce50131f7d4367bc4e0531ef0f689d24c7/packages/docs/scripts/store-evidence/README.md";
+  "https://github.com/BuilderIO/agent-native/blob/6a158e69c974a3252ea2378f43dcbdc45dfbf0b3/packages/docs/scripts/store-evidence/README.md";
 export const evidenceNote =
   "Checks indicate support confirmed in testing or from project and extension sources. Expand a row for evidence and limitations.";
 export function featureReportMarkdown(slug: string) {

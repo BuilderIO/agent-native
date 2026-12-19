@@ -1,3 +1,4 @@
+import { DesignTrial } from "./store-design-trial";
 import { Highlights } from "./store-highlights";
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import {
@@ -36,7 +37,7 @@ import { themedTiles, tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { groupReport } from "./store-group-report-data";
 import { CommunityReports } from "./store-community";
-import { EditorTiming } from "./store-editor-timing";
+import { PhotoTiming, EditorTiming, ImportTiming } from "./store-editor-timing";
 import { DiagramTiming, DiagramPerformance } from "./store-diagram-timing";
 
 import { evidenceUrl } from "./store-photo-report-data";
@@ -247,12 +248,14 @@ export function SectionNav({ pair }: { pair: boolean }) {
         ["differences", "Where they differ"],
         ["interface", "Interface"],
         ["matrix", "Features"],
+        ["performance", "Performance"],
         ["reports", "User reports"],
         ["editor-mods", "Mods"],
       ]
     : [
         ["matrix", "Features"],
         ["performance", "Performance"],
+        ["reports", "User reports"],
         ["recommendation", "Recommendation"],
         ["editor-mods", "Mods"],
       ];
@@ -736,6 +739,8 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         <FeatureReport slug={guide.slug} guide={decision ? guide : undefined} />
       )}
 
+      {decision && guide.slug === "photoshop" && <PhotoTiming />}
+      {decision && guide.slug === "figma" && <ImportTiming />}
       {decision && guide.slug === "figma" && (
         <section className="border-t border-[var(--b-border-subtle)] pt-7">
           <h2 className="m-0 text-2xl font-medium tracking-tight">
@@ -911,6 +916,18 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {notes}
 
       {group && guide.slug === "miro" && <DiagramTiming />}
+      {decision && guide.slug === "figma" && <DesignTrial />}
+      {group && (
+        <section
+          id="reports"
+          className="scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+        >
+          <h2 className="m-0 text-2xl font-medium tracking-tight">
+            What people reported
+          </h2>
+          <CommunityReports app={guide.slug} />
+        </section>
+      )}
       {decision && page.choice && (
         <ReadingNotes choice={page.choice} app={decision.app} />
       )}

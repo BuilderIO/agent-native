@@ -1,3 +1,4 @@
+import { DataDate } from "./store-data-date";
 import { Highlights } from "./store-highlights";
 import {
   IconCheck,
@@ -312,12 +313,7 @@ export function FeatureReport({
             How we verify features
           </a>
         </p>
-        <time
-          dateTime="2026-12-19"
-          className="text-sm text-[var(--b-text-secondary)]"
-        >
-          Updated {reportCopy.date}
-        </time>
+        <DataDate section="features" />
       </div>
     </section>
   );

@@ -100,18 +100,33 @@ it("shows the median of successful SVG exports after the warmup", () => {
     }
 });
 
-it("separates the forum screening from curated reports and links each counted outcome", async () => {
-  const { CommunityReports } = await import("./store-community");
-  const view = render(<CommunityReports app="photocraft" />);
-  const groups = view.container.querySelectorAll("details");
-  // oracle-change: show each product’s HN sample separately from handpicked Reddit examples.
-  expect(groups).toHaveLength(3);
-  expect(groups[0]?.querySelectorAll("article a")).toHaveLength(26);
-  expect(groups[1]?.querySelectorAll("article a")).toHaveLength(10);
-  expect(groups[2]?.querySelectorAll("article a")).toHaveLength(6);
-  expect(view.getByText("15 positive")).toBeTruthy();
-  expect(view.getByText("8 negative")).toBeTruthy();
-});
+// oracle-change: forum samples are side by side. Individual reports live in the linked evidence.
+it.each(["photocraft", "figcraft", "miro", "vs-code"])(
+  "keeps both forums visible with separate source links for %s",
+  async (app) => {
+    const { CommunityReports } = await import("./store-community");
+    const view = render(<CommunityReports app={app} />);
+    expect(view.getByText("Last updated December 2026")).toBeTruthy();
+    for (const card of view.getAllByRole("article")) {
+      const links = card.querySelectorAll("a");
+      expect(links[0]?.href).toMatch(/#hacker-news$/);
+      expect(links[1]?.href).toMatch(/#reddit$/);
+      expect(card.closest("details")).toBeNull();
+    }
+    if (app === "photocraft") {
+      expect(
+        view.getByRole("link", {
+          name: /PhotoCraft · Hacker News · 15 Positive, 3 Mixed, 8 Negative/,
+        }),
+      ).toBeTruthy();
+      expect(
+        view.getByRole("link", {
+          name: /Photoshop · Reddit · 25 Positive, 3 Mixed, 13 Negative/,
+        }),
+      ).toBeTruthy();
+    }
+  },
+);
 it("keeps the launch endpoint distinct from open file timings", async () => {
   const { EditorTiming } = await import("./store-editor-timing");
   const view = render(<EditorTiming />);
@@ -122,6 +137,8 @@ it("keeps the launch endpoint distinct from open file timings", async () => {
     view.getByText("10 MiB · May still be loading").closest("details"),
   ).toBeNull();
   expect(view.getByText("169.59 ms")).toBeTruthy();
+  for (const value of ["27.21", "121.45", "257.14", "66.68", "214.73"])
+    expect(view.getByText(value + " ms").closest("details")).toBeNull();
 });
 
 it("tracks the current section while reading a comparison", async () => {
@@ -148,4 +165,19 @@ it("tracks the current section while reading a comparison", async () => {
   expect(view.getByText("Where they differ").hasAttribute("aria-current")).toBe(
     false,
   );
+});
+
+it("shows what the PSD and Figma import timings measure", async () => {
+  const { PhotoTiming, ImportTiming } = await import("./store-editor-timing");
+  const photo = render(<PhotoTiming />);
+  expect(photo.getByText("59.7 ms")).toBeTruthy();
+  expect(photo.getByText(/42.9[67] ms/)).toBeTruthy();
+  expect(photo.getByText(/Photoshop opened a local file/)).toBeTruthy();
+  photo.unmount();
+  const design = render(<ImportTiming />);
+  expect(
+    design.getByText("OpenPencil core", { selector: "figcaption span" }),
+  ).toBeTruthy();
+  expect(design.getByText(/Figma itself isn’t in this test/)).toBeTruthy();
+  expect(design.getByText("Last updated December 2026")).toBeTruthy();
 });

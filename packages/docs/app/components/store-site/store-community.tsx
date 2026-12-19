@@ -1,152 +1,220 @@
 import { IconBrandReddit } from "@tabler/icons-react";
-import photo from "../../../scripts/store-evidence/community/hn-photocraft.json";
-import ps from "../../../scripts/store-evidence/community/hn-photoshop.json";
-import fig from "../../../scripts/store-evidence/community/hn-figma.json";
-import fc from "../../../scripts/store-evidence/community/hn-figcraft.json";
-import reports from "../../../scripts/store-evidence/community/reports.json";
+import counts from "../../../scripts/store-evidence/community/december/counts.json";
+import { DataDate } from "./store-data-date";
+import { Highlights } from "./store-highlights";
 import { evidenceUrl } from "./store-photo-report-data";
 
-const categories = [
-  ["positive", "bg-emerald-300"],
-  ["mixed", "bg-amber-200"],
-  ["negative", "bg-rose-300"],
-] as const;
-type Entry = {
-  date: string;
-  url: string;
-  sentiment?: string;
-  summary?: string;
-  topic?: string;
+type Id = keyof typeof counts;
+const pairs: Record<string, Id[]> = {
+  photocraft: ["photocraft", "photoshop"],
+  figcraft: ["figcraft", "figma"],
+  miro: ["miro", "excalidraw", "mermaid"],
+  "vs-code": ["vscode", "code-server", "lapce", "codeedit", "zed"],
 };
-function Accounts({ rows, title }: { rows: Entry[]; title: string }) {
+const apps: Record<Id, [string, string, string, string]> = {
+  photocraft: [
+    "PhotoCraft",
+    "icons/photocraft.png",
+    "**Familiar controls** made everyday edits easy.",
+    "Some saw **brush lag or PSD import errors**.",
+  ],
+  photoshop: [
+    "Photoshop",
+    "brands/photoshop.png",
+    "Precise **retouching and layer controls** kept people using it.",
+    "**Subscription costs and cancellation fees** prompted some to leave.",
+  ],
+  figcraft: [
+    "FigCraft",
+    "icons/figcraft.png",
+    "Designers used **AI to build reusable layouts** from brand guidelines.",
+    "**Imported components lost links** and some large files froze.",
+  ],
+  figma: [
+    "Figma",
+    "brands/figma.png",
+    "Teams liked **editing together** and refining designs on one canvas.",
+    "**Branching and prototyping** frustrated some teams.",
+  ],
+  miro: [
+    "Miro",
+    "brands/miro.png",
+    "**Live collaboration** helped more people join workshops.",
+    "Some found **large boards hard to navigate**.",
+  ],
+  mermaid: [
+    "Mermaid",
+    "icons/mermaid.svg",
+    "**Diagrams in Markdown** were easy to keep with the code.",
+    "People struggled to **position and style** complex diagrams.",
+  ],
+  excalidraw: [
+    "Excalidraw",
+    "icons/excalidraw.svg",
+    "People liked **sketching quickly** and the hand-drawn look.",
+    "**Organizing many drawings** got awkward as projects grew.",
+  ],
+  vscode: [
+    "VS Code",
+    "brands/vs-code.png",
+    "**Extensions and remote work** were reasons to stay.",
+    "Some found **updates and AI features** slowed them down.",
+  ],
+  "code-server": [
+    "code-server (browser editor)",
+    "icons/code-server.svg",
+    "People valued **using one server** from different devices.",
+    "Some ran into **extension issues** in the browser.",
+  ],
+  lapce: [
+    "Lapce",
+    "icons/lapce.svg",
+    "Some users liked its **quick startup** and Rust workflow.",
+    "Earlier releases drew reports of **crashes and missing language tools**.",
+  ],
+  codeedit: ["CodeEdit", "icons/codeedit.svg", "", ""],
+  zed: [
+    "Zed",
+    "icons/zed.png",
+    "Users praised **responsiveness** and working alongside coding agents.",
+    "Some preferred **other editors for AI review** or specific language tools.",
+  ],
+};
+const colors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
+const labels = ["Positive", "Mixed", "Negative"];
+const directory = evidenceUrl.replace("/README.md", "/community/december/");
+function Breakdown({ id, source }: { id: Id; source: "hn" | "reddit" }) {
+  const row: Partial<Record<"hn" | "reddit", number[]>> = counts[id];
+  const values = row[source];
+  const total = values?.reduce((a, b) => a + b, 0) ?? 0;
+  const name = source === "hn" ? "Hacker News" : "Reddit";
   return (
-    <details className="mt-3 text-sm">
-      <summary className="cursor-pointer">{title}</summary>
-      {rows.map((r) => (
-        <article
-          key={r.url}
-          className="mt-3 border-t border-[var(--b-border-subtle)] pt-3"
-        >
-          <a className="underline underline-offset-4" href={r.url}>
-            {r.topic ?? r.date.slice(0, 10)}
-          </a>{" "}
-          · {r.sentiment}
-          <p className="my-2 text-[var(--b-text-secondary)]">{r.summary}</p>
-        </article>
-      ))}
-    </details>
-  );
-}
-function Sample({
-  name,
-  rows,
-  icon,
-}: {
-  name: string;
-  rows: Entry[];
-  icon: string;
-}) {
-  const sample = rows.filter((r) => r.sentiment);
-  const counts = categories.map(([value, color]) => ({
-    value,
-    color,
-    count: sample.filter((r) => r.sentiment === value).length,
-  }));
-  return (
-    <div className="min-w-0 border-t border-[var(--b-border-subtle)] pt-4">
-      <h4 className="m-0 flex items-center gap-2 text-base font-medium">
-        <img
-          src={"/store-preview/" + icon + ".png"}
-          className="size-6 rounded-md"
-          alt=""
-        />
-        {name}
-      </h4>
-      <p className="mt-2 mb-3 text-sm text-[var(--b-text-secondary)]">
-        {sample.length} firsthand reports from {rows.length} mentions
-      </p>
-      {sample.length ? (
-        <>
-          <div
+    <a
+      href={
+        directory + id + ".md#" + (source === "hn" ? "hacker-news" : "reddit")
+      }
+      className="group grid grid-cols-[7.75rem_1fr] items-center gap-3 py-1.5 text-sm"
+      aria-label={
+        apps[id][0] +
+        " · " +
+        name +
+        " · " +
+        (values
+          ? values.map((n, i) => n + " " + labels[i]).join(", ")
+          : "Too few reports")
+      }
+    >
+      <span className="flex gap-2 items-center group-hover:underline">
+        {source === "hn" ? (
+          <span
             aria-hidden
-            className="flex h-2.5 gap-1 overflow-hidden rounded-sm"
+            className="inline-grid size-4 place-items-center rounded-sm bg-orange-600 text-xs text-white"
           >
-            {counts
-              .filter((c) => c.count)
-              .map((c) => (
-                <span
-                  key={c.value}
-                  className={c.color}
-                  style={{ flex: c.count }}
-                />
-              ))}
-          </div>
-          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-            {counts.map((c) => (
-              <span key={c.value} className="flex items-center gap-2">
-                <span className={"size-2.5 rounded-sm " + c.color} />
-                {c.count} {c.value}
+            Y
+          </span>
+        ) : (
+          <IconBrandReddit size={17} aria-hidden className="text-orange-400" />
+        )}
+        {name}
+      </span>
+      {values ? (
+        <span className="flex items-center gap-2">
+          <span className="text-xs tabular-nums text-[var(--b-text-secondary)]">
+            {total} reports
+          </span>
+          <span
+            className="flex flex-1 h-2.5 rounded-sm gap-px overflow-hidden"
+            aria-hidden
+          >
+            {values.map((n, i) =>
+              n ? (
+                <span key={i} className={colors[i]} style={{ flex: n }} />
+              ) : null,
+            )}
+          </span>
+          <span
+            className="grid grid-cols-3 gap-1 text-end tabular-nums text-xs"
+            title={total + " reports"}
+          >
+            {values.map((n, i) => (
+              <span
+                className={
+                  ["text-emerald-300", "text-amber-200", "text-rose-300"][i]
+                }
+                key={i}
+              >
+                {n}
               </span>
             ))}
-          </div>
-          <Accounts title={"Read " + name + " reports"} rows={sample} />
-        </>
+          </span>
+        </span>
       ) : (
-        <p className="text-sm">Too few comments to draw a conclusion.</p>
+        <span className="text-[var(--b-text-secondary)]">Too few reports</span>
       )}
-    </div>
+    </a>
   );
 }
 export function CommunityReports({ app }: { app: string }) {
-  const photoshop = app === "photocraft";
-  const name = photoshop ? "PhotoCraft" : "FigCraft";
+  const ids = pairs[app];
+  if (!ids) return null;
   return (
     <>
-      <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
-        <span
-          aria-hidden
-          className="inline-grid size-5 place-items-center rounded-sm bg-orange-600 text-white"
-        >
-          Y
-        </span>
-        Hacker News · Through Dec 18, 2026
+      <div className="my-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[var(--b-text-secondary)]">
+        {labels.map((label, i) => (
+          <span key={label} className="flex items-center gap-2">
+            <span aria-hidden className={"size-2 rounded-sm " + colors[i]} />
+            {label}
+          </span>
+        ))}
         <a
-          className="ms-2 underline underline-offset-4"
-          href={evidenceUrl.replace("/README.md", "/community/hn-sample.md")}
+          className="underline underline-offset-4"
+          href={directory + "README.md"}
         >
           How we counted
         </a>
       </div>
-      <div className="mt-4 grid gap-6 md:grid-cols-2">
-        <Sample
-          name={name}
-          icon={"icons/" + app}
-          rows={photoshop ? photo : fc}
-        />
-        <Sample
-          name={photoshop ? "Photoshop" : "Figma"}
-          icon={photoshop ? "brands/photoshop" : "brands/figma"}
-          rows={photoshop ? ps : fig}
-        />
+      <div className="grid gap-x-8 gap-y-5 md:grid-cols-2">
+        {ids.map((id) => {
+          const [name, icon, praise, criticism] = apps[id];
+          return (
+            <article
+              key={id}
+              className="min-w-0 border-t border-[var(--b-border-subtle)] pt-4"
+            >
+              <h3 className="mt-0 mb-3 flex items-center gap-2 text-base font-medium">
+                <img
+                  alt=""
+                  className="size-6 rounded-md"
+                  src={"/store-preview/" + icon}
+                />
+                {name}
+              </h3>
+              <Breakdown id={id} source="hn" />
+              <Breakdown id={id} source="reddit" />
+              <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)]">
+                <Highlights
+                  text={
+                    praise
+                      ? praise + " " + criticism
+                      : "The only account we found described changing the source code. That tells us little about using the released editor."
+                  }
+                />
+              </p>
+            </article>
+          );
+        })}
       </div>
-      <p className="my-4 text-sm text-[var(--b-text-secondary)]">
-        {photoshop
-          ? "Six of the ten Photoshop reports came from one discussion. Some cover older versions."
-          : "Seven of the 19 Figma reports came from one discussion."}{" "}
-        These counts reflect individual experiences, not an approval rating.
-      </p>
-      <div className="flex items-baseline gap-2 border-t border-[var(--b-border-subtle)]">
-        <IconBrandReddit
-          aria-hidden
-          size={20}
-          className="relative top-1 text-orange-400"
-        />
-        <Accounts
-          rows={reports.filter((r) => r.app === app)}
-          title={
-            "Reddit · Six selected " + name + " examples from r/ArtCraftAI"
-          }
-        />
+      <div className="mt-5 flex flex-wrap justify-between gap-3 text-sm text-[var(--b-text-secondary)]">
+        <p className="m-0 lg:max-w-[75%]">
+          Selected firsthand reports include older versions. The counts don’t
+          measure overall satisfaction.{" "}
+          {app === "miro"
+            ? "Mermaid covers several editors."
+            : app === "vs-code"
+              ? "Lapce reports on Hacker News span 2022–25. Many code-server reports cover tablets."
+              : "Each row links to its sources."}
+        </p>
+        <DataDate section="sentiment" />
       </div>
     </>
   );

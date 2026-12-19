@@ -45,7 +45,7 @@ const choices: Partial<Record<string, EditorChoice>> = {
       [
         "Cost for one person",
         "**The open-source editor is free**. If you keep Adobe’s Photography plan for Lightroom, switching editors alone won’t lower your bill.",
-        "Adobe’s Photography plan includes **Photoshop and Lightroom for $19.99** a month. Photoshop alone costs $22.99. Both US plans are annual, billed monthly, checked December 19, 2026.",
+        "Adobe’s Photography plan includes **Photoshop and Lightroom for $19.99** a month. Photoshop alone costs $22.99. Both US plans are annual, billed monthly, checked December 2026.",
       ],
     ],
     voices: [
