@@ -116,7 +116,7 @@ it.each(["photocraft", "figcraft", "miro", "vs-code"])(
     if (app === "photocraft") {
       expect(
         view.getByRole("link", {
-          name: /PhotoCraft · Hacker News · 15 Positive, 3 Mixed, 8 Negative/,
+          name: /PhotoCraft · Hacker News · 17 Positive, 3 Mixed, 8 Negative/,
         }),
       ).toBeTruthy();
       expect(
