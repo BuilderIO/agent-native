@@ -3,6 +3,8 @@ import {
   constants,
   copyFileSync,
   existsSync,
+  linkSync,
+  lstatSync,
   mkdirSync,
   readFileSync,
   realpathSync,
@@ -33,6 +35,18 @@ import {
   save,
   withLease,
 } from "./runtime.ts";
+
+function lockIndex(scratch: string, pending: string) {
+  try {
+    linkSync(scratch, pending);
+  } catch (error) {
+    const { code } = error as NodeJS.ErrnoException;
+    // Volumes without hard links still support exclusive staging.
+    if (code !== "ENOTSUP" && code !== "EPERM" && code !== "ENOSYS")
+      throw error;
+    copyFileSync(scratch, pending, constants.COPYFILE_EXCL);
+  }
+}
 
 const lock = ".agent-native/mods.lock.json";
 interface Receipt {
@@ -246,6 +260,27 @@ export function project(dir: string) {
         );
       }
   }
+  function resolutionIndex(o: Operation) {
+    const index = git(o.workspace, [
+      "rev-parse",
+      "--path-format=absolute",
+      "--git-path",
+      "index",
+    ]);
+    const pending = index + ".lock";
+    const scratch = join(common, "agent-native", o.id + ".index");
+    // We hold the writer lease. Only a hard link to this operation's own
+    // scratch file proves a previous writer died before the rename.
+    const options = { bigint: true, throwIfNoEntry: false } as const;
+    const lock = lstatSync(pending, options);
+    if (lock?.isFile() && lock.ino !== 0n) {
+      const saved = lstatSync(scratch, options);
+      if (saved?.dev === lock.dev && saved.ino === lock.ino) rmSync(pending);
+    }
+    // A crash just after the rename can leave scratch linked to the live index.
+    rmSync(scratch, { force: true });
+    return { index, scratch, pending };
+  }
   function apply(o: Operation, mode?: "verify" | "commit") {
     const resolving = mode === "commit";
     const dir = o.workspace;
@@ -312,6 +347,7 @@ export function project(dir: string) {
           }
         }
       }
+      const resolution = mode ? resolutionIndex(o) : undefined;
       const after = verify(o, step, adapted);
       if (
         !adapted &&
@@ -352,18 +388,12 @@ export function project(dir: string) {
       verifyChecks(dir, after, { ...o.stack, mods: next });
       if (mode === "commit")
         check(o.verified === after, "Candidate changed. Verify it again.", 3);
-      if (mode) {
+      if (resolution) {
         checkCandidate(o);
         // A Git client can stage work independently of the mod writer lease.
         // Prepare the replacement off-lock, then compare under Git's index lock.
-        const index = git(dir, [
-          "rev-parse",
-          "--path-format=absolute",
-          "--git-path",
-          "index",
-        ]);
+        const { index, scratch, pending } = resolution;
         const original = readFileSync(index);
-        const scratch = join(common, "agent-native", o.id + ".index");
         writeFileSync(scratch, original);
         const staged = (args: string[]) => git(dir, args, undefined, scratch);
         const stagedAgainst = (base: string) =>
@@ -390,9 +420,8 @@ export function project(dir: string) {
           "Candidate changed. Verify it again.",
           3,
         );
-        const pending = index + ".lock";
         try {
-          copyFileSync(scratch, pending, constants.COPYFILE_EXCL);
+          lockIndex(scratch, pending);
         } catch (error) {
           if ((error as NodeJS.ErrnoException).code === "EEXIST")
             throw new Failure(
@@ -411,6 +440,8 @@ export function project(dir: string) {
         } catch (error) {
           rmSync(pending, { force: true });
           throw error;
+        } finally {
+          rmSync(scratch, { force: true });
         }
       }
       if (mode === "verify") {
