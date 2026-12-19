@@ -573,6 +573,7 @@ const messages = {
       },
     },
     modDetail: {
+      get: "在 Agent-Native 中取得",
       selectMod: "在 {{app}} 頁面的模組清單中選取「{{name}}」。",
       narrationExample:
         "特寫圖單獨呈現 Narration 面板，使用範例字幕和模擬音訊。",

@@ -636,6 +636,7 @@ const koKR = {
       },
     },
     modDetail: {
+      get: "Agent-Native에서 받기",
       selectMod: "{{app}} 페이지의 모드에서 {{name}}을 선택하세요.",
       narrationExample:
         "확대 이미지는 예시 자막과 모의 오디오로 Narration 패널만 따로 보여 줍니다.",

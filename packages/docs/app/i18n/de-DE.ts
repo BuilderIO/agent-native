@@ -651,6 +651,7 @@ const deDE = {
       },
     },
     modDetail: {
+      get: "In Agent-Native holen",
       selectMod: "Wähle im Eintrag für {{app}} unter Mods „{{name}}“.",
       narrationExample:
         "Die Nahaufnahme zeigt das separate Narration-Bedienfeld mit Beispieluntertiteln und simuliertem Ton.",

@@ -131,7 +131,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
             </Link>
           </div>
         </div>
-        <div className="flex min-w-0 flex-col items-start gap-2 lg:items-end">
+        <div className="ms-auto flex min-w-0 flex-col items-end gap-2">
           <StoreActions type="mod" id={mod.id} />
           {"openApp" in mod && (
             <p className="m-0 text-sm text-[var(--b-text-secondary)]">

@@ -58,19 +58,24 @@ export function StoreActions(target: StoreTarget) {
   if (!destination) return null;
   const { app, mod, directMod, search } = destination;
   if (mobile) return <CopyDesktopLink key={download} href={download} />;
+  const primary = (
+    <Button
+      variant="cta"
+      href={download}
+      className="max-w-full whitespace-normal! text-center"
+    >
+      {isLinuxOnly(app.id)
+        ? t("downloadPage.platforms.linux.primary")
+        : mod
+          ? t("store.modDetail.get")
+          : t("header.download")}
+    </Button>
+  );
   return (
-    <div className="flex max-w-full flex-wrap items-center gap-x-5 gap-y-3">
-      <Button
-        variant="cta"
-        href={download}
-        className="max-w-full whitespace-normal! text-center"
-      >
-        {isLinuxOnly(app.id)
-          ? t("downloadPage.platforms.linux.primary")
-          : mod
-            ? t("store.get")
-            : t("header.download")}
-      </Button>
+    <div
+      className={`flex max-w-full flex-wrap items-center gap-x-5 gap-y-3 ${mod ? "justify-end" : ""}`}
+    >
+      {!mod && primary}
       <a
         href={destination.desktop}
         className="text-sm font-medium underline-offset-4 hover:underline!"
@@ -81,6 +86,7 @@ export function StoreActions(target: StoreTarget) {
             ? t("store.open", { app: app.name })
             : t("store.openInAgentNative")}
       </a>
+      {mod && primary}
     </div>
   );
 }

@@ -126,7 +126,7 @@ function modMarkdown(
           "",
         ]
       : []),
-    `[${messages.store.get}](${path("/download/") + storeDownloadHash({ type: "mod", id: mod.id })})`,
+    `[${messages.store.modDetail.get}](${path("/download/") + storeDownloadHash({ type: "mod", id: mod.id })})`,
     "",
     ...("id" in detail && detail.before
       ? [`![${detail.before.alt}](${detail.before.screenshot})`, ""]

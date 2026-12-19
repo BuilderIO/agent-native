@@ -650,6 +650,7 @@ const esES = {
       },
     },
     modDetail: {
+      get: "Obtener en Agent-Native",
       selectMod: "En la ficha de {{app}}, elige «{{name}}» en Mods.",
       narrationExample:
         "El detalle muestra el panel Narration por separado, con subtítulos de ejemplo y audio simulado.",

@@ -654,6 +654,7 @@ const frFR = {
       },
     },
     modDetail: {
+      get: "Obtenir dans Agent-Native",
       selectMod:
         "Sur la fiche de {{app}}, choisissez « {{name}} » dans les mods.",
       narrationExample:

@@ -634,6 +634,7 @@ const jaJP = {
       },
     },
     modDetail: {
+      get: "Agent-Native で入手",
       selectMod: "{{app}} のページで Mod から「{{name}}」を選びます。",
       narrationExample:
         "拡大画像は、サンプル字幕と模擬音声を使って Narration パネルだけを表示したものです。",

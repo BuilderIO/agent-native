@@ -624,6 +624,7 @@ const arSA = {
       },
     },
     modDetail: {
+      get: "احصل عليه في Agent-Native",
       selectMod: "في صفحة {{app}}، اختر {{name}} ضمن التعديلات.",
       narrationExample:
         "تعرض اللقطة المقرّبة لوحة Narration وحدها مع نصوص توضيحية وصوت مُحاكى.",

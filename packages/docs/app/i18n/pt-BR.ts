@@ -648,6 +648,7 @@ const ptBR = {
       },
     },
     modDetail: {
+      get: "Obter no Agent-Native",
       selectMod: "Na página de {{app}}, selecione “{{name}}” em Mods.",
       narrationExample:
         "O detalhe mostra o painel Narration isolado, com legendas de exemplo e áudio simulado.",

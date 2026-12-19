@@ -61,6 +61,11 @@ it.each(published)(
       const link = screen.getByRole("link", {
         name: "openApp" in mod ? "store.open" : "store.openInAgentNative",
       });
+      const primary = screen.getByRole("link", { name: "store.modDetail.get" });
+      expect(link.nextElementSibling).toBe(primary);
+      expect(primary.getAttribute("href")).toBe(
+        "/download/#store=mod/" + mod.id,
+      );
       expect(link.getAttribute("href")).toBe(
         "openApp" in mod
           ? "agentnative-app://store/app/" + mod.app

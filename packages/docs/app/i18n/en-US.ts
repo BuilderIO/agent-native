@@ -643,6 +643,7 @@ const enUS = {
       },
     },
     modDetail: {
+      get: "Get it in Agent-Native",
       selectMod: "In the {{app}} listing, choose {{name}} under Mods.",
       narrationExample:
         "The close-up shows the Narration panel on its own with sample captions and simulated audio.",

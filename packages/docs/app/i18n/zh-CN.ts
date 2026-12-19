@@ -571,6 +571,7 @@ const zhCN = {
       },
     },
     modDetail: {
+      get: "在 Agent-Native 中获取",
       selectMod: "在 {{app}} 页面上的模组列表中选择“{{name}}”。",
       narrationExample:
         "特写图单独展示了 Narration 面板，使用的是示例字幕和模拟音频。",
