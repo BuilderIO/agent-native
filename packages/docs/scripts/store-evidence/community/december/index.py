@@ -56,5 +56,7 @@ for app,name in names.items():
             context = " (" + row["context"] + ")" if row.get("context") else ""
             lines += [f"- [{source}]({row['url']}) · {row['summary']}{context}"]
         lines += [""]
+    if app == "miro":
+        lines += ["[More workshop experiences from r/agile](reddit/miro-workshops.md) · Separate sample, excluded from the chart.",""]
     (root/(app+".md")).write_text("\n".join(lines))
 (root/"counts.json").write_text(json.dumps(result,indent=2)+"\n")

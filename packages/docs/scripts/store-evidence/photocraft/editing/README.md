@@ -19,9 +19,9 @@ December 19, 2026 · Photoshop 2027 (28.1.0) on an M4 Mac
 
 Photoshop opened the original poster and all four PhotoCraft exports. **The new headline stayed editable.** Photoshop asked for a replacement for Inter Regular on this Mac. We accepted the substitution on a disposable copy, changed the wording and read it back. That confirms the type layer survived. The replacement font could still change the layout.
 
-- **Masks.** The Layers panel showed linked white masks on Spring / Title and Exposure 1. The test used blank masks. It tells us nothing about painted edges or feathering.
+- **Masks.** The Layers panel showed linked white masks on Spring / Title and Exposure 1. Photoshop also reported that both masks were enabled and linked. The test used blank masks. It tells us nothing about painted edges or feathering.
 - **Curves.** Photoshop identified the default adjustment as a Curves layer. We did not test a custom curve.
-- **Smart Object.** Photoshop recognized the object. We could not confirm that the blur was still adjustable in Photoshop. Our script failed to read the filter properties.
+- **Smart Object.** Photoshop recognized the Smart Object and its enabled Gaussian Blur. Its filter ID and 1 px radius matched a blur created directly in Photoshop. We did not change the radius in Photoshop or compare rendered pixels.
 
 [Selected Photoshop readbacks](photoshop.tsv) · [Layers panel showing both masks](masks.png)
 
@@ -35,3 +35,7 @@ var before = layer.textItem.contents;
 layer.textItem.contents = "HELLO-EDITED-EMBER25";
 var after = layer.textItem.contents;
 ```
+
+### Recheck the filter and masks
+
+Use copies of the Smart Object and mask examples named `probe-smart.psd` and `probe-mask.psd`. Place both beside [check-layers.jsx](check-layers.jsx) in a new folder. Close the copies before running the script from Photoshop’s File → Scripts → Browse menu. It reads the two files and creates a temporary Photoshop Smart Object with a 1 px Gaussian Blur as a control. It closes all three without saving and writes [layer-results.tsv](layer-results.tsv). The script leaves an existing results file untouched.

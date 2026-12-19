@@ -69,3 +69,5 @@ The [largest discussion](https://www.reddit.com/r/ProductManagement/comments/11y
 - [Discussion · mixed](https://www.reddit.com/r/ProductManagement/comments/11ykq01/tool_talk_do_you_use_figmafigjam_or_miro/) · Enjoyed the board but found FigJam more practical alongside Figma.
 - [Discussion · mixed](https://www.reddit.com/r/ProductManagement/comments/11ykq01/tool_talk_do_you_use_figmafigjam_or_miro/) · Liked the tools and shapes but ran into free plan board limits.
 - [Discussion · positive](https://www.reddit.com/r/ProductManagement/comments/11ykq01/tool_talk_do_you_use_figmafigjam_or_miro/) · Reported faster work than with Mural during a team exercise.
+
+[More workshop experiences from r/agile](reddit/miro-workshops.md) · Separate sample, excluded from the chart.
