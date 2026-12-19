@@ -51,7 +51,12 @@ export async function resolveGoogleRealtimeCredentials(opts: {
   }
 
   const ordered = opts.userEmail
-    ? await orderCredentialScopes(secretRefs, opts.orgId, opts.userEmail)
+    ? await orderCredentialScopes(
+        secretRefs,
+        "GOOGLE_APPLICATION_CREDENTIALS",
+        opts.orgId,
+        opts.userEmail,
+      )
     : secretRefs;
   for (const ref of ordered) {
     const secret = await readAppSecret({

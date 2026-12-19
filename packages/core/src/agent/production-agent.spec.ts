@@ -271,6 +271,13 @@ vi.mock("../db/ddl-guard.js", () => ({
   ensureTableExists: vi.fn().mockResolvedValue(undefined),
 }));
 
+vi.mock("../server/credential-read-order.js", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("../server/credential-read-order.js")
+  >()),
+  orderCredentialScopes: async <T>(refs: readonly T[]) => [...refs],
+}));
+
 const setupResumeClaims = vi.hoisted(() => new Map<string, string>());
 vi.mock("../settings/store.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../settings/store.js")>()),
