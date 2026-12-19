@@ -589,7 +589,7 @@ export const apps: App[] = [
   },
   {
     id: "code-server",
-    name: "VS Code OSS", // i18n-ignore: upstream product name
+    name: "VS Code (OSS)", // i18n-ignore: upstream product name
     category: "Development",
     source: "https://github.com/coder/code-server",
     url: "",

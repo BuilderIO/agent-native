@@ -61,7 +61,10 @@ export function buildAlternativesPages(
           "",
           description,
           "",
-          ...(reading?.takeaway ? [reading.takeaway, ""] : []),
+          ...(reading?.takeaway &&
+          !["miro", "vs-code"].includes(guide?.slug ?? "")
+            ? [reading.takeaway, ""]
+            : []),
           ...(choice
             ? [
                 "## Where they differ",
@@ -122,7 +125,18 @@ export function buildAlternativesPages(
               ]
             : []),
           ...(decision
-            ? ["## " + decision.customize, decision.example, ""]
+            ? [
+                "## " + decision.customize,
+                decision.example,
+                "",
+                "[" +
+                  decision.reference.name +
+                  "](" +
+                  decision.reference.url +
+                  ") · " +
+                  decision.reference.caption,
+                "",
+              ]
             : []),
           ...(reading?.perspective
             ? [
@@ -199,13 +213,9 @@ export function buildAlternativesPages(
             ];
           }),
           ...notes,
-          ...(choice && tasks.length
-            ? [
-                customizationLabel(choice.columns[0]),
-                "",
-                "> " + choice.prompt,
-                "",
-              ]
+          ...(reading?.takeaway &&
+          ["miro", "vs-code"].includes(guide?.slug ?? "")
+            ? ["## Our recommendation", "", reading.takeaway, ""]
             : []),
           ...tasks
             .filter(({ host }) => !choice || host === choice.columns[0])
@@ -216,6 +226,15 @@ export function buildAlternativesPages(
                 : name;
               return `- ${host} · ${label} · ${summary}`;
             }),
+          "",
+          ...(choice && tasks.length
+            ? [
+                customizationLabel(choice.columns[0]),
+                "",
+                "> " + choice.prompt,
+                "",
+              ]
+            : []),
           "",
         ].join("\n"),
       };

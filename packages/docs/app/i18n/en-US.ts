@@ -58,7 +58,7 @@ const enUS = {
       "google-sheets":
         "Univer Sheets saves edits on your Mac and supports formulas, filters and comments. This edition can’t import or export Excel files.",
       "vs-code":
-        "VS Code OSS keeps Git and the terminal in one window. Look for your extensions on Open VSX. On an Apple silicon Mac, Lapce offers Vim controls and CodeEdit has a native Swift interface.",
+        "VS Code (OSS) keeps Git and the terminal in one window. Look for your extensions on Open VSX. On an Apple silicon Mac, Lapce offers Vim controls and CodeEdit has a native Swift interface.",
       warp: "Ghostty gives you tabs and split panes in a native Mac terminal. This edition has separate settings, so you can customize it without affecting your existing Ghostty setup.",
       "claude-code":
         "OpenCode lets you choose the AI provider for a coding project. Each session keeps the agent’s work together so you can review what changed.",

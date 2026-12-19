@@ -382,7 +382,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   "code-server": {
     alternative: "Visual Studio Code",
     overview:
-      "VS Code OSS uses code-server to open a local project in a private profile. Edit files, run terminal commands and review Git changes in the same window.",
+      "VS Code (OSS) uses code-server to open a local project in a private profile. Edit files, run terminal commands and review Git changes in the same window.",
     features: [
       "Browse project files in a familiar file tree",
       "Run commands in the built-in terminal",

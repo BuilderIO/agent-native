@@ -124,7 +124,8 @@ it.each(["polypane", "chromatic", "fresco", "postman"])(
 );
 
 it.each([
-  ["figma", "figcraft", "Classic UI", "https://www.figma.com/pricing/"],
+  // oracle-change: Prioritize translation readiness over toolbar placement.
+  ["figma", "figcraft", "Stress test text", "https://www.figma.com/pricing/"],
   [
     "photoshop",
     "photocraft",
@@ -330,25 +331,28 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   assert.isDefined(markdown);
   for (const content of [html, markdown]) {
     expect(content).toContain("Customize the source");
-    expect(content).toContain("How voting works in Miro");
+    // oracle-change: The comparison now leads directly into the products.
+    expect(content).not.toContain("For a team retrospective");
+    expect(content).not.toContain("Moving an existing board");
     // oracle-change: A single feature matrix replaces the duplicated prose table.
     expect(content).toContain("Feature comparison");
     expect(content.indexOf("Feature comparison")).toBeLessThan(
-      content.indexOf("For a team retrospective"),
+      content.indexOf("Our recommendation"),
     );
     expect(content).toContain("https://help.miro.com/");
     for (const app of ["excalidraw", "mermaid"]) {
       const get = content.indexOf("/download/#store=app/" + app);
       // oracle-change: Compare first, then show each editor before migration and workshop advice.
       expect(get).toBeGreaterThan(content.indexOf("Customize the source"));
-      expect(get).toBeLessThan(content.indexOf("Moving an existing board"));
+      expect(get).toBeLessThan(content.indexOf("Our recommendation"));
       expect(content).toContain("/apps/store/" + app + "/");
     }
   }
   const intro = html.split('id="option-excalidraw"')[0];
   expect(intro).toContain('href="#option-mermaid"');
   expect(intro).toContain("/store-preview/brands/miro.png");
-  expect(intro).toContain("Excalidraw for live sketching");
+  expect(intro).not.toContain("Excalidraw for live sketching");
+  expect(html).toContain("Excalidraw for live sketching");
   expect(intro).not.toContain("agentnative-app:");
   // oracle-change: Both editors now appear before any install action.
   for (const item of page.items) {
@@ -421,14 +425,15 @@ it("keeps English editorial perspectives out of localized comparison guides", ()
     "capcut",
     "vs-code",
   ]) {
-    const perspective = alternativeGuide(slug)?.perspective;
+    const guide = alternativeGuide(slug);
+    const perspective = guide?.perspective?.heading ?? guide?.takeaway;
     assert.isDefined(perspective);
     const path = "/apps/alternatives/" + slug + "/";
     const variants = pages.filter((entry) => entry.path.endsWith(path));
     expect(variants).toHaveLength(DOCS_LOCALES.length);
     expect(
       variants
-        .filter((entry) => entry.markdown?.includes(perspective.heading))
+        .filter((entry) => entry.markdown?.includes(perspective))
         .map((entry) => entry.path),
     ).toEqual([path]);
   }

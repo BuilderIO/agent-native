@@ -507,7 +507,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const image =
     highlight && (modDetail(highlight)?.screenshot ?? modImage(highlight));
   if (!first) throw new Error("Missing comparison items for " + guide.slug);
-  const notes = page.reading && (
+  const notes = !!page.reading?.notes.length && (
     <div
       className={
         "grid gap-7 border-t border-[var(--b-border-subtle)] pt-7 " +
@@ -531,6 +531,12 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     </div>
   );
   const group = page.locale === "en-US" && groupReport(guide.slug);
+  const [modHost, setModHost] = useState("");
+  const modApps = apps.filter((app) =>
+    page.tasks.some(({ mod }) => mod.app === app.id),
+  );
+  const tabbed = group && guide.slug === "vs-code" && modApps.length > 1;
+  const activeHost = modApps.find((app) => app.id === modHost) ?? modApps[0];
   const neighbors = reading[guide.slug];
   const related = alternatives
     .filter(
@@ -549,7 +555,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           <GuideIcon guide={guide} heroApp={primary} />
           <h1 className={title}>{page.title}</h1>
           <p className={body}>{page.description}</p>
-          {page.reading?.takeaway && (
+          {!group && page.reading?.takeaway && (
             <p className={body}>
               <Highlights text={page.reading.takeaway} />
             </p>
@@ -572,6 +578,54 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {page.choice && page.locale === "en-US" && (
         <FeatureReport slug={guide.slug} />
       )}
+      {decision && highlight && image && (
+        <section id={report ? "history-wipe" : undefined}>
+          <h2 className="mb-5 text-2xl font-medium tracking-tight">
+            {decision.customize}
+          </h2>
+          <div className="grid gap-7 md:grid-cols-2">
+            <figure className="m-0">
+              <h3 className="mb-3 text-lg font-medium">{primary.name}</h3>
+              <Link to={modHref(path, highlight)}>
+                <StoreScreenshot
+                  src={image}
+                  hero={false}
+                  alt={decision.modAlt}
+                  className="aspect-[8/5] w-full rounded-xl object-contain"
+                />
+              </Link>
+              <figcaption className="mt-3 leading-relaxed text-[var(--b-text-secondary)]">
+                {decision.example}
+              </figcaption>
+              <Link className={link + " mt-3"} to={modHref(path, highlight)}>
+                {t("store.viewMod")}
+                <IconArrowRight size={16} aria-hidden />
+              </Link>
+            </figure>
+            <figure className="m-0">
+              <h3 className="mb-3 text-lg font-medium">
+                {decision.reference.name}
+              </h3>
+              <a href={decision.reference.url}>
+                <img
+                  src={decision.reference.src}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  alt={decision.reference.alt}
+                  className="aspect-[8/5] w-full rounded-xl bg-[var(--b-bg-raised)] object-contain"
+                />
+              </a>
+              <figcaption className="mt-3 leading-relaxed text-[var(--b-text-secondary)]">
+                {decision.reference.caption}
+              </figcaption>
+              <a href={decision.reference.url} className={link + " mt-3"}>
+                Screenshot and guide from {report ? "Adobe" : "Figma"}
+                <IconArrowUpRight size={16} aria-hidden />
+              </a>
+            </figure>
+          </div>
+        </section>
+      )}
       {guide.slug === "tldraw" ? (
         <DiagramTrial reverse={page.reverse} />
       ) : guide.slug === "figma" && page.locale === "en-US" ? (
@@ -584,37 +638,19 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </div>
         </details>
       ) : report ? (
-        <div id="riviera" className="scroll-mt-24">
+        <details
+          id="riviera"
+          className="scroll-mt-24 border-t border-[var(--b-border-subtle)] pt-5"
+        >
+          <summary className="cursor-pointer">
+            Try the sample PSD in PhotoCraft
+          </summary>
           <StoreTrial slug={guide.slug} />
-        </div>
+        </details>
       ) : (
         page.locale === "en-US" && <StoreTrial slug={guide.slug} />
       )}
 
-      {decision && highlight && image && (
-        <Link
-          id={report ? "history-wipe" : undefined}
-          to={modHref(path, highlight)}
-          className="grid items-center gap-6 no-underline md:grid-cols-2 md:gap-12"
-        >
-          <StoreScreenshot
-            src={image}
-            hero={false}
-            alt={decision.modAlt}
-            className="w-full rounded-xl border border-[var(--b-border-subtle)]"
-          />
-          <div>
-            <h2 className="mb-3 text-2xl font-medium tracking-tight text-[var(--b-text-primary)]">
-              {decision.customize}
-            </h2>
-            <p className={body}>{decision.example}</p>
-            <span className={link + " mt-4"}>
-              {t("store.viewMod")}
-              <IconArrowRight size={16} aria-hidden />
-            </span>
-          </div>
-        </Link>
-      )}
       {perspective && (
         <section className="grid gap-3 border-t border-[var(--b-border-subtle)] pt-8 md:grid-cols-[1fr_2fr] md:gap-10">
           <h2 className="m-0 text-balance text-2xl font-medium tracking-tight">
@@ -757,8 +793,39 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         })}
       {notes}
       {group && guide.slug === "miro" && <DiagramTiming />}
+      {group && page.reading?.takeaway && (
+        <section className="border-t border-[var(--b-border-subtle)] pt-7">
+          <h2 className="mb-3 text-2xl font-medium tracking-tight">
+            Our recommendation
+          </h2>
+          <p className={body}>
+            <Highlights text={page.reading.takeaway} />
+          </p>
+        </section>
+      )}
+      {tabbed && (
+        <div
+          role="group"
+          aria-label="Show mods by editor"
+          className="flex flex-wrap gap-2"
+        >
+          {modApps.map((app) => (
+            <button
+              key={app.id}
+              type="button"
+              aria-pressed={app === activeHost}
+              onClick={() => setModHost(app.id)}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--b-border-default)] px-3 py-2 text-sm text-[var(--b-text-secondary)] aria-pressed:border-[var(--b-text-primary)] aria-pressed:text-[var(--b-text-primary)]"
+            >
+              <AppIcon app={app} size={22} />
+              {app.name}
+            </button>
+          ))}
+        </div>
+      )}
       {apps.map((app) => {
-        if (compared && app !== primary) return null;
+        if ((tabbed && app !== activeHost) || (compared && app !== primary))
+          return null;
         const tasks = page.tasks.filter(
           ({ mod }) => mod.app === app.id && mod.id !== highlight?.id,
         );
@@ -782,6 +849,12 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               )
             }
           >
+            <ModRows
+              list={tasks.map((task) => task.mod)}
+              summaries={Object.fromEntries(
+                tasks.map((task) => [task.mod.id, task.summary]),
+              )}
+            />
             {page.choice && app === primary && (
               <div className="max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
                 <p className="m-0">{customizationLabel(app.name)}</p>
@@ -790,12 +863,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 </blockquote>
               </div>
             )}
-            <ModRows
-              list={tasks.map((task) => task.mod)}
-              summaries={Object.fromEntries(
-                tasks.map((task) => [task.mod.id, task.summary]),
-              )}
-            />
           </Shelf>
         ) : null;
       })}

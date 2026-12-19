@@ -3,7 +3,7 @@
 export const creativeChoices = {
   figma: {
     title: "FigCraft vs. Figma", // i18n-ignore: English editorial comparison.
-    lead: "FigCraft is a good fit for a prototype you can hand someone as a single file, even if they’ll be offline. Both editors can share components. Figma is the easier choice if your team wants managed libraries and developers already use Dev Mode.",
+    lead: "FigCraft and Figma both let you build prototypes and reuse components. How different is the work once you need to share a design, update a library or hand it off to a developer?",
     prompt:
       "Flag any button whose label wraps when I switch languages. Show me the frame and the text.",
     columns: ["FigCraft", "Figma"],

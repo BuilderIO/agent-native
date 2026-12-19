@@ -106,12 +106,12 @@ const groups: Partial<Record<string, FeatureGrid>> = {
     ],
   },
   "vs-code": {
-    apps: ["VS Code", "VS Code OSS", "Lapce", "CodeEdit", "Zed"],
+    apps: ["VS Code", "VS Code (OSS)", "Lapce", "CodeEdit", "Zed"],
     rows: [
       {
         name: "Extensions",
         values: ["verified", "verified", "verified", "unknown", "verified"],
-        note: "VS Code uses Microsoft’s Marketplace. VS Code OSS here uses Open VSX. Lapce and Zed have their own catalogs. CodeEdit’s proposed API doesn’t establish that extensions ship today.",
+        note: "VS Code uses Microsoft’s Marketplace. VS Code (OSS) here uses Open VSX. Lapce and Zed have their own catalogs. CodeEdit’s proposed API doesn’t establish that extensions ship today.",
         sources: [
           "https://code.visualstudio.com/docs/configure/extensions/extension-marketplace",
           "https://coder.com/docs/code-server/FAQ",
@@ -124,7 +124,7 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       {
         name: "Debugging",
         values: ["verified", "verified", "verified", "unknown", "verified"],
-        note: "VS Code includes JavaScript debugging. VS Code OSS has a Python debugger extension, Lapce offers LLDB and Zed ships debug adapters. We couldn’t confirm which debuggers ship in CodeEdit.",
+        note: "VS Code includes JavaScript debugging. VS Code (OSS) has a Python debugger extension, Lapce offers LLDB and Zed ships debug adapters. We couldn’t confirm which debuggers ship in CodeEdit.",
         sources: [
           "https://code.visualstudio.com/docs/debugtest/debugging",
           "https://open-vsx.org/extension/ms-python/debugpy",
@@ -137,7 +137,7 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       {
         name: "Live collaboration",
         values: ["verified", "verified", "unknown", "unknown", "verified"],
-        note: "Use Live Share in VS Code or CodeTogether in VS Code OSS. Zed includes project sharing. We couldn’t confirm live co-editing in Lapce or CodeEdit.",
+        note: "Use Live Share in VS Code or CodeTogether in VS Code (OSS). Zed includes project sharing. We couldn’t confirm live co-editing in Lapce or CodeEdit.",
         sources: [
           "https://learn.microsoft.com/en-us/visualstudio/liveshare/faq",
           "https://coder.com/docs/code-server/collaboration",
@@ -150,7 +150,7 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       {
         name: "AI assistance",
         values: ["verified", "verified", "partial", "unknown", "verified"],
-        note: "Lapce’s Copilot support is experimental. VS Code has Copilot, VS Code OSS offers Continue, and Zed has an agent panel. A provider account may be required.",
+        note: "Lapce’s Copilot support is experimental. VS Code has Copilot, VS Code (OSS) offers Continue, and Zed has an agent panel. A provider account may be required.",
         sources: [
           "https://code.visualstudio.com/docs/setup/copilot/",
           "https://open-vsx.org/extension/Continue/continue",
@@ -176,7 +176,7 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       {
         name: "Integrated terminal",
         values: ["verified", "verified", "verified", "verified", "verified"],
-        note: "All five can run shell commands. The terminal in VS Code OSS runs where code-server is hosted.",
+        note: "All five can run shell commands. The terminal in VS Code (OSS) runs where code-server is hosted.",
         sources: [
           "https://code.visualstudio.com/docs/terminal/basics",
           "https://coder.com/docs/workspaces/workspace-access/code-server",
@@ -202,7 +202,7 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       {
         name: "Remote development",
         values: ["verified", "verified", "verified", "unknown", "verified"],
-        note: "Use Remote SSH in VS Code. VS Code OSS can run on a remote host. Lapce and Zed support remote projects directly.",
+        note: "Use Remote SSH in VS Code. VS Code (OSS) can run on a remote host. Lapce and Zed support remote projects directly.",
         sources: [
           "https://code.visualstudio.com/docs/remote/ssh",
           "https://github.com/coder/code-server",

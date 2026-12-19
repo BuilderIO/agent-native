@@ -1,0 +1,42 @@
+// @vitest-environment jsdom
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { fireEvent, render } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import { expect, it } from "vitest";
+import { docsI18nCatalog } from "../../i18n";
+import { loader } from "../../routes/apps.alternatives.$slug";
+import { StoreAlternatives } from "./store-alternatives";
+
+it("switches one mod shelf between the four editors", async () => {
+  const page = await loader({
+    params: { slug: "vs-code" },
+    request: new Request(
+      "https://www.agent-native.com/apps/alternatives/vs-code/",
+    ),
+  });
+  if (!("items" in page)) throw Error("Missing VS Code guide");
+  const view = render(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  try {
+    const controls = view
+      .getByRole("group", { name: "Show mods by editor" })
+      .querySelectorAll("button");
+    expect(controls.length).toBe(4);
+    for (const control of controls) {
+      fireEvent.click(control);
+      expect(control.getAttribute("aria-pressed")).toBe("true");
+      expect(
+        view
+          .getAllByRole("heading", { name: /^Mods for / })
+          .map((el) => el.textContent),
+      ).toEqual(["Mods for " + control.textContent]);
+    }
+  } finally {
+    view.unmount();
+  }
+});

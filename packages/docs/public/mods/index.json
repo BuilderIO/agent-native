@@ -487,7 +487,7 @@
     },
     {
       "id": "code-server",
-      "name": "VS Code OSS",
+      "name": "VS Code (OSS)",
       "aliases": ["VS Code", "vscode", "Visual Studio Code", "Code OSS"],
       "repo": "coder/code-server"
     },

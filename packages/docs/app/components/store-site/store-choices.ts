@@ -22,24 +22,24 @@ const choices: Partial<Record<string, EditorChoice>> = {
       height: 1660,
     },
     title: "PhotoCraft vs. Photoshop", // i18n-ignore: English editorial edition only.
-    lead: "If you deliver a finished poster or a JPEG, PhotoCraft gives you layers, masks and curves for free. If a client will change the headline or swap the photo in Photoshop, keep the master in Photoshop. A PSD can look right and still be hard to edit.",
+    lead: "PhotoCraft offers layers, masks and curves for free. But what happens when a client sends you a layered Photoshop file and expects to keep editing it after you’re done?",
     prompt:
       "When I export a JPEG, warn me if I’ve left a layer named Proof visible.",
     columns: ["PhotoCraft", "Photoshop"],
     rows: [
       [
-        "Sending a PSD back",
+        "PSD compatibility",
         "PhotoCraft is in early alpha. Its compatibility notes describe files that render differently, and **Photoshop may reject some exports**.",
-        "**Keep the editable master in Photoshop** when a client needs live type or complex layer effects. Include linked assets and check that they have the fonts.",
+        "For **editable text and layer effects**, keep the master in Photoshop. Include linked assets and check that they have the fonts.",
       ],
       [
-        "Replacing artwork",
+        "Reusable designs",
         "**Check which layers you can edit** after opening a PSD. PhotoCraft can preserve some data it doesn’t understand when you save the file.",
         "**Replace artwork in a Smart Object** to reuse the same perspective and effects for the next image.",
       ],
       [
-        "Running a studio preset",
-        "**Photoshop plug-ins may be missing**. PhotoCraft lists .8BF filters and UXP panels as gaps. Check the filters your preset calls before moving a whole shoot.",
+        "Batch editing and plug-ins",
+        "**Photoshop plug-ins may be missing**. PhotoCraft lists .8BF filters and UXP panels as gaps. Check whether your usual filters are available.",
         "**Run an Action across a folder** with Batch. If the Action uses a plug-in, check that it’s installed and inspect a single output first.",
       ],
       [

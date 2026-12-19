@@ -26,7 +26,7 @@ const trials = [
   },
   {
     slug: "photoshop",
-    heading: "Which parts of a layered PSD can you still edit?", // i18n-ignore: English editorial exercise
+    heading: "Download the layered poster", // i18n-ignore: English editorial exercise
     samples: [["Download Riviera (PSD, 3.1 MB)", "riviera.psd"]],
     image: "/store-preview/samples/riviera-layers.webp",
     width: 1140,

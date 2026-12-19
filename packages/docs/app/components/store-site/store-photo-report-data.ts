@@ -227,14 +227,14 @@ const reports: Partial<Record<string, Report>> = {
         figma + "360040028114-Export-static-designs-from-Figma",
       ],
       [
-        "toolbar",
-        "Top toolbar",
+        "text-expansion",
+        "Preview longer translations",
         "mod",
         "unknown",
-        "Classic UI moves the FigCraft toolbar above the canvas on wide screens. Figma’s current toolbar sits at the bottom.",
-        "/apps/mods/figcraft-classic-tools/",
-        figma + "360041064174-Access-design-tools-from-the-toolbar",
-        "Classic UI",
+        "Stress test text makes a temporary copy with longer labels so you can spot clipping before translation. We haven’t verified an equivalent Figma workflow.",
+        "/apps/mods/figcraft-stress-test-text/",
+        "",
+        "Stress test text",
       ],
     ],
   },
@@ -270,7 +270,7 @@ export function featureReport(slug: string): FeatureGrid | undefined {
   };
 }
 export const evidenceUrl =
-  "https://github.com/BuilderIO/agent-native/blob/8d2ababeb3ccc12faacbbdcccf6f614eb702bdf7/packages/docs/scripts/store-evidence/README.md";
+  "https://github.com/BuilderIO/agent-native/blob/fde23d2b127b64e418570f9a50fb9cc6cb365daf/packages/docs/scripts/store-evidence/README.md";
 export const evidenceNote =
   "Checks indicate support confirmed in testing or from project and extension sources. Expand a row for evidence and limitations.";
 export function featureReportMarkdown(slug: string) {

@@ -140,13 +140,9 @@ const guides: Partial<Record<string, Reading>> = {
     ],
   },
   miro: {
-    lead: "Miro brings brainstorming, diagramming and group decisions onto one board. If you mostly draw diagrams, two free, open-source tools cover different parts of that work.",
+    lead: "A team can spend an hour sketching ideas on a Miro board and months revising the diagram that comes out of it. How well do Excalidraw and Mermaid Live Editor handle those two jobs?",
     takeaway:
       "Choose **Excalidraw for live sketching** or **Mermaid for diagrams in docs**. Keep **Miro for facilitated workshops**.",
-    perspective: {
-      heading: "Who edits the diagram next?",
-      text: "If a teammate needs to move a box during a call, **start with a shared canvas**. If the diagram has to stay in sync with a code change, **review the diagram alongside the code**. That distinction matters more than how the finished image looks.",
-    },
     options: {
       excalidraw: {
         fit: "Sketch with teammates and move ideas around by hand.",
@@ -159,22 +155,7 @@ const guides: Partial<Record<string, Reading>> = {
           "Mermaid Live Editor turns **plain text into diagrams**. It draws flowcharts, sequences and timelines as you type, so a team can keep the diagram in the same Git repository as its documentation. The trade-off is layout control. Mermaid decides where the boxes go.",
       },
     },
-    notes: [
-      {
-        title: "Moving an existing board", // i18n-ignore: English editorial edition only.
-        detail:
-          "Keep the original board if you need its comment history. A PDF preserves the layout and a CSV gives you the sticky-note text. Neither gives you an editable copy of the board in the new tool.",
-        label: "Miro’s export options", // i18n-ignore: English editorial edition only.
-        url: "https://help.miro.com/hc/en-us/articles/360017572754-How-to-export-your-board",
-      },
-      {
-        title: "For a team retrospective", // i18n-ignore: English editorial edition only.
-        detail:
-          "Drawing dots beside ideas in Excalidraw works for an informal show of hands. If votes need to stay private until everyone finishes, Miro can collect them on the board and reveal the results together.",
-        label: "How voting works in Miro", // i18n-ignore: English editorial edition only.
-        url: "https://help.miro.com/hc/en-us/articles/360017572274-Voting",
-      },
-    ],
+    notes: [],
   },
   lucidchart: {
     lead: "Lucidchart handles many kinds of diagrams. These three free editors each specialize in one kind of work.",

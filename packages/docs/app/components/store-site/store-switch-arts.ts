@@ -210,13 +210,9 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "vs-code": {
-    lead: "VS Code combines an editor, a terminal and a huge extension library. You can keep much of that familiar workspace with its open-source codebase, or choose an editor built around collaboration, keyboard shortcuts or the Mac.",
+    lead: "Switching editors is easy until you need your usual debugger, keyboard shortcuts or a teammate’s help. How much of your VS Code setup can you keep in each of these four editors?",
     takeaway:
-      "**VS Code OSS** feels most familiar. Choose **Zed** for pair programming, **Lapce** for Vim-style editing or **CodeEdit** for a native Mac experience.",
-    perspective: {
-      heading: "What carries over from VS Code", // i18n-ignore: English editorial edition only.
-      text: "The biggest difference is **extension support**. Microsoft’s VS Code distribution has access to its Marketplace. The open-source edition here uses Open VSX, and the other editors have their own extension ecosystems. A debugger or language extension you rely on can narrow the choice quickly.", // i18n-ignore: English editorial edition only.
-    },
+      "**VS Code (OSS)** feels most familiar. Choose **Zed** for pair programming, **Lapce** for Vim-style editing or **CodeEdit** for a native Mac experience.",
     options: {
       "code-server": {
         fit: "The familiar VS Code interface with Open VSX extensions.",
