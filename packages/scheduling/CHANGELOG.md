@@ -1,5 +1,13 @@
 # @agent-native/scheduling
 
+## 0.4.21
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/toolkit@0.245.2
+
 ## 0.4.20
 
 ### Patch Changes
@@ -1576,18 +1584,5 @@
 - Updated dependencies [4676e71]
 - Updated dependencies
   - @agent-native/toolkit@0.19.7
-
-## 0.1.60
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 8f0c972: Keep the event-type authorization test fixture in step with the shared shares
-  table, which now records when a share notification was sent.
-- Updated dependencies [e8b291e]
-- Updated dependencies [4915b82]
-- Updated dependencies
-- Updated dependencies [3bde94f]
-  - @agent-native/toolkit@0.19.6
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

@@ -1,5 +1,14 @@
 # @agent-native/toolkit
 
+## 0.245.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.245.2
+  - @agent-native/design-system@0.245.2
+
 ## 0.245.1
 
 ### Patch Changes
@@ -2170,14 +2179,5 @@
 - 35eb1e6: Align dropdown submenu trigger icon spacing with menu items (`gap-2`).
 - 4676e71: Show popular OpenRouter models in the chat picker and preserve custom selections.
 - Release all public npm packages with a patch version bump.
-
-## 0.19.6
-
-### Patch Changes
-
-- e8b291e: Use the shared mouse-reactive wave animation as the branded auth background across all templates.
-- 4915b82: Style Tiptap collaboration carets and labels so remote presence indicators stay compact and non-disruptive.
-- Release all public npm packages with a patch version bump.
-- 3bde94f: Reduce avatar border and presence-ring weight across shared app surfaces.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).
