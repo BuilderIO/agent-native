@@ -14,6 +14,7 @@ import {
 } from "./store-alternatives-data";
 import type { comparisonPage } from "./store-comparison";
 import { appGroups, canPromote, groupForApp } from "./store-content";
+import { DiagramTrial } from "./store-diagram-trial";
 import { listingText } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { ModRows } from "./store-mods";
@@ -24,6 +25,7 @@ import { themedTiles, tint } from "./store-palettes";
 import { MacDownload, StoreDisclaimer } from "./store-parts";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, FeatureCard, Shelf, StoreScreenshot } from "./store-tiles";
+import { StoreTrial } from "./store-trials";
 
 type Page = ReturnType<typeof comparisonPage>;
 const panel =
@@ -138,27 +140,38 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     .slice(0, 3);
   return (
     <>
-      <div className="grid items-center gap-8 md:grid-cols-2">
-        <div className="flex min-w-0 flex-col gap-5">
-          <h1 className={title}>{page.title}</h1>
-          <p className={body}>{page.description}</p>
-          <StoreActions type="app" id={primary.id} />
+      {guide.slug === "tldraw" ? (
+        <>
+          <header className="flex flex-col gap-5">
+            <h1 className={title}>{page.title}</h1>
+            <p className={body}>{page.description}</p>
+          </header>
+          <DiagramTrial />
+        </>
+      ) : (
+        <div className="grid items-center gap-8 md:grid-cols-2">
+          <div className="flex min-w-0 flex-col gap-5">
+            <h1 className={title}>{page.title}</h1>
+            <p className={body}>{page.description}</p>
+            <StoreActions type="app" id={primary.id} />
+          </div>
+          <Link
+            to={path(first.path)}
+            className={
+              "block rounded-2xl bg-linear-to-br p-[6%] " +
+              tint(appGroups.findIndex((g) => g.id === groupForApp(primary)))
+            }
+          >
+            <StoreScreenshot
+              {...page.shot}
+              hero
+              className="block h-auto w-full rounded-lg shadow-xl"
+              alt={page.imageAlt}
+            />
+          </Link>
         </div>
-        <Link
-          to={path(first.path)}
-          className={
-            "block rounded-2xl bg-linear-to-br p-[6%] " +
-            tint(appGroups.findIndex((g) => g.id === groupForApp(primary)))
-          }
-        >
-          <StoreScreenshot
-            {...page.shot}
-            hero
-            className="block h-auto w-full rounded-lg shadow-xl"
-            alt={page.imageAlt}
-          />
-        </Link>
-      </div>
+      )}
+      {page.locale === "en-US" && <StoreTrial slug={guide.slug} />}
       {decision && (
         <div className="grid gap-7 border-y border-[var(--b-border-subtle)] py-8 md:grid-cols-2 md:gap-12">
           <section>

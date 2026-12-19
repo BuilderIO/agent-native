@@ -4,7 +4,24 @@ const enUS = {
     title: "Open-source alternatives to {{product}}",
     workflow: "What you can do",
     compare: "Compare",
+    diagram: {
+      title: "tldraw vs. Excalidraw",
+      test: "Do the arrows stay attached?",
+      steps:
+        "Open either file in its own editor and drag Triage. Both arrows should follow. We copied the three boxes from Excalidraw into tldraw, saved each drawing and reopened it. All three labels survived and both arrows followed a 130 px move.",
+      colors: "When color carries meaning",
+      fix: "The original blue, violet and green fills all became gray in tldraw. We changed just the fills in Excalidraw and repeated the transfer. These three stayed distinct. Keep the labels if color marks a status.",
+      original: "Excalidraw original",
+      imported: "After pasting into tldraw",
+      retry: "After changing the palette",
+      files: "Download the second pair",
+      method:
+        "Tested in local editors with Excalidraw 0.18.1 and tldraw 5.7.0 using a simulated browser paste. Results can vary by version.",
+      download: "Download {{file}}",
+    },
     trials: {
+      tldraw:
+        "Moving a flowchart from Excalidraw to tldraw kept our labels and arrow connections, but changed all three fills to gray. Try the editable files to see which colors survived a second test.",
       "google-docs":
         "Review a copy in WordCraft with tracked changes. If your team edits together in real time, verify that workflow before switching.",
       outlook:

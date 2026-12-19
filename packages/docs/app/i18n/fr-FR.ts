@@ -6,7 +6,24 @@ const frFR = {
     title: "Alternatives open source à {{product}}",
     workflow: "Fonctionnalités",
     compare: "Comparer",
+    diagram: {
+      title: "Comparatif de tldraw et d’Excalidraw",
+      test: "Les flèches restent-elles attachées ?",
+      steps:
+        "Ouvrez l’un des fichiers dans son éditeur et déplacez le bloc « Triage ». Les deux flèches devraient le suivre. Nous avons copié les trois blocs d’Excalidraw dans tldraw, enregistré les deux dessins et rouvert chacun d’eux. Les trois libellés étaient intacts et les deux flèches ont suivi le bloc déplacé de 130 px.",
+      colors: "Quand la couleur a un sens",
+      fix: "Les fonds bleu, violet et vert sont tous devenus gris dans tldraw. Nous avons changé uniquement les couleurs de fond dans Excalidraw et répété le transfert. Cette fois, les trois couleurs restaient distinctes. Si la couleur indique un état, conservez les libellés.",
+      original: "Original dans Excalidraw",
+      imported: "Après collage dans tldraw",
+      retry: "Après changement de palette",
+      files: "Télécharger la deuxième paire de fichiers",
+      method:
+        "Essai en local avec Excalidraw 0.18.1 et tldraw 5.7.0 en simulant le collage dans le navigateur. Les résultats peuvent varier selon la version.",
+      download: "Télécharger {{file}}",
+    },
     trials: {
+      tldraw:
+        "En passant d’Excalidraw à tldraw, notre diagramme a conservé ses libellés et les attaches des flèches, mais ses trois fonds sont devenus gris. Ouvrez les fichiers modifiables pour voir quelles couleurs restent distinctes au deuxième essai.",
       "google-docs":
         "Révise une copie dans WordCraft avec le suivi des modifications. Si ton équipe travaille en temps réel, vérifie cette fonction avant de migrer.",
       outlook:

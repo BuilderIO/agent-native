@@ -22,7 +22,7 @@ export function comparisonPage(
   const decision =
     locale === "en-US" && guide ? designComparison(guide.slug) : undefined;
   const title =
-    decision?.title ??
+    (guide?.slug === "tldraw" ? copy.diagram.title : decision?.title) ??
     (guide ? copy.title.replace("{{product}}", guide.name) : copy.hub);
   const cover = guide ?? alternatives.at(0);
   if (!cover) throw new Error("The alternatives hub needs a featured guide");

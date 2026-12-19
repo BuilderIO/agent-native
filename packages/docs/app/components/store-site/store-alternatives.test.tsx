@@ -22,7 +22,8 @@ it("groups public listings by product and keeps their canonical paths", () => {
     expect(products).toEqual(expect.arrayContaining(product ? [product] : []));
     expect(products.length > 0).toBe(!!product);
   }
-  expect(alternatives).toHaveLength(55);
+  // oracle-change: One guide covers both directions of the diagram comparison.
+  expect(alternatives).toHaveLength(56);
   expect(
     alternatives.find((g) => g.slug === "google-docs")?.apps.map((a) => a.id),
   ).toEqual(["wordcraft"]);
@@ -150,3 +151,29 @@ it.each([
     }
   },
 );
+
+it("includes the editable drawing pairs in every language and keeps the PDF test in its English edition", () => {
+  const pages = buildAlternativesPages(undefined);
+  const diagrams = pages.filter((p) =>
+    p.path.endsWith("/alternatives/tldraw/"),
+  );
+  expect(diagrams).toHaveLength(DOCS_LOCALES.length);
+  for (const page of diagrams) {
+    for (const suffix of [
+      ".tldr",
+      ".excalidraw",
+      "-palette.tldr",
+      "-palette.excalidraw",
+    ]) {
+      expect(page.markdown).toContain(
+        "/store-preview/samples/bug-triage" + suffix,
+      );
+    }
+    expect(page.markdown).toContain("Triage");
+  }
+  expect(
+    pages
+      .filter((p) => p.markdown?.includes("fieldwork-ordered.pdf"))
+      .map((p) => p.path),
+  ).toEqual(["/apps/alternatives/figma/"]);
+});
