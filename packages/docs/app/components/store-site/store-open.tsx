@@ -1,53 +1,10 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconCopy, IconCheck } from "@tabler/icons-react";
-import { useState } from "react";
 
-import { SITE_URL } from "../../seo";
 import { Button } from "../website-redesign/ds/button";
-import { Input } from "../website-redesign/ds/input";
+import { DesktopLinkDialog } from "./desktop-link";
 import { isLinuxOnly } from "./store-content";
 import { storeDestination, type StoreTarget } from "./store-destination";
 import { useDesktopDownloadPath, useMobileDevice } from "./store-site-flag";
-
-export function CopyDesktopLink({ href }: { href: string }) {
-  const t = useT();
-  const [state, setState] = useState<"idle" | "copied" | "manual">("idle");
-  const url = SITE_URL + href;
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(url);
-      setState("copied");
-    } catch {
-      setState("manual");
-    }
-  }
-  if (state === "manual") {
-    return (
-      <Input
-        readOnly
-        value={url}
-        aria-label={t("downloadPage.copyDesktop")}
-        autoFocus
-        onFocus={(event) => event.currentTarget.select()}
-      />
-    );
-  }
-  return (
-    <button
-      type="button"
-      className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium hover:underline"
-      onClick={() => void copy()}
-      aria-live="polite"
-    >
-      {state === "copied" ? (
-        <IconCheck size={16} aria-hidden />
-      ) : (
-        <IconCopy size={16} aria-hidden />
-      )}
-      {t(state === "copied" ? "common.copied" : "siteContent.copyLink")}
-    </button>
-  );
-}
 
 export function StoreActions(target: StoreTarget) {
   const t = useT();
@@ -67,7 +24,8 @@ export function StoreActions(target: StoreTarget) {
         : t("store.modDetail.get")}
     </Button>
   );
-  if (mobile) return primary;
+  if (mobile)
+    return <DesktopLinkDialog key={destination.hash} hash={destination.hash} />;
   return (
     <div className="flex max-w-full flex-wrap items-center gap-x-5 gap-y-3 sm:justify-end">
       <a

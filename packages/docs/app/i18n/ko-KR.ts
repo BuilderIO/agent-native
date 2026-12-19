@@ -3045,10 +3045,14 @@ const koKR = {
   },
   downloadPage: {
     mobileTitle: "컴퓨터에서 계속하기",
-    emailDraft: "이메일 초안 열기",
-    emailHint:
-      "자신에게 다운로드 링크를 보내고 컴퓨터에서 링크를 열어 Agent-Native를 받으세요.",
-    copyDesktop: "데스크톱 링크 복사",
+    emailTitle: "데스크톱용 Agent-Native 다운로드",
+    emailHint: "이메일 주소를 입력하면 컴퓨터용 다운로드 링크를 보내드립니다.",
+    emailSend: "이메일로 링크 받기",
+    emailSent: "받은편지함에서 다운로드 링크를 확인하세요.",
+    emailError: "링크를 보내지 못했습니다. 나중에 다시 시도해 주세요.",
+    emailBusy: "전송 중…",
+    emailLimit: "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+    emailAddress: "이메일 주소",
     afterInstall: "설치 후",
     findApp: "스토어에서 {{app}} 찾기",
     notAvailable: "사용 불가",
@@ -3060,6 +3064,9 @@ const koKR = {
       "Apple Silicon 또는 Intel이 탑재된 Mac에서 사용할 수 있습니다. 아래에서 Windows 또는 Linux 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
     bodyWithLinux:
       "{{mac}}과 Linux에서 사용할 수 있습니다. 아래에서 Windows 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
+    bodyAvailable: "{{platforms}}에서 사용할 수 있습니다.",
+    installWindows:
+      "다운로드한 .exe 파일을 열고 설치 프로그램의 안내를 따르세요.",
     installLinux:
       "다운로드한 .AppImage 파일에 chmod +x로 실행 권한을 준 다음 실행하세요.",
     joined: "대기자 명단에 등록되었습니다. 출시 시 이메일로 알려드립니다.",
@@ -3088,6 +3095,10 @@ const koKR = {
         primaryIntel: "Intel용 다운로드",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      windows: {
+        primary: "Windows (x64)용 다운로드",
+        primaryArm64: "Windows (arm64)용 다운로드",
       },
       linux: {
         primary: "Linux (x64)용 다운로드",

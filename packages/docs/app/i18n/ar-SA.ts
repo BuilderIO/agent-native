@@ -3041,10 +3041,14 @@ const arSA = {
   },
   downloadPage: {
     mobileTitle: "تابع على جهاز الكمبيوتر",
-    emailDraft: "فتح مسودة بريد إلكتروني",
-    emailHint:
-      "أرسل رابط التنزيل إلى بريدك الإلكتروني ثم افتحه على جهاز الكمبيوتر للحصول على Agent-Native.",
-    copyDesktop: "نسخ رابط سطح المكتب",
+    emailTitle: "احصل على Agent-Native للكمبيوتر",
+    emailHint: "أدخل عنوان بريدك الإلكتروني لتلقّي رابط التنزيل لجهاز الكمبيوتر.",
+    emailSend: "أرسل لي الرابط بالبريد الإلكتروني",
+    emailSent: "تحقّق من صندوق الوارد للعثور على رابط التنزيل.",
+    emailError: "تعذّر إرسال الرابط. حاول مجددًا لاحقًا.",
+    emailBusy: "جارٍ الإرسال…",
+    emailLimit: "عدد الطلبات كبير جدًا. يُرجى المحاولة لاحقًا.",
+    emailAddress: "عنوان البريد الإلكتروني",
     afterInstall: "بعد التثبيت",
     findApp: "ابحث عن {{app}} في المتجر",
     notAvailable: "غير متاح",
@@ -3056,6 +3060,8 @@ const arSA = {
       "متاح لأجهزة Mac المزودة بشرائح Apple أو Intel. انضم أدناه إلى قائمة انتظار Windows أو Linux لتلقي رسالة بريد إلكتروني عند توفر إصدارك.",
     bodyWithLinux:
       "متاح لأجهزة {{mac}} وLinux. انضم أدناه إلى قائمة انتظار Windows لتلقي رسالة بريد إلكتروني عند توفر إصدارك.",
+    bodyAvailable: "متاح لأنظمة {{platforms}}.",
+    installWindows: "افتح ملف ‎.exe الذي نزّلته واتّبع تعليمات برنامج التثبيت.",
     installLinux:
       "اجعل ملف ‎.AppImage الذي نزّلته قابلاً للتنفيذ باستخدام chmod +x، ثم شغّله.",
     joined:
@@ -3085,6 +3091,10 @@ const arSA = {
         primaryIntel: "تنزيل لإصدار Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      windows: {
+        primary: "تنزيل لنظام Windows ‏(x64)",
+        primaryArm64: "تنزيل لنظام Windows ‏(arm64)",
       },
       linux: {
         primary: "تنزيل لنظام Linux ‏(x64)",

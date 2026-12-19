@@ -583,15 +583,13 @@ it("keeps Get on phones and links to Remap fonts only in Mods", () => {
       <AppDetail app={app} />
     </MemoryRouter>,
   );
+  // oracle-change: The phone CTA opens the email form in place.
   expect(
     screen
-      .getByRole("link", { name: "store.modDetail.get" })
-      .getAttribute("href"),
-  ).toBe("/fr-fr/download/#store=app/openpencil");
+      .getByRole("button", { name: "store.modDetail.get" })
+      .getAttribute("aria-haspopup"),
+  ).toBe("dialog");
   expect(container.querySelector('a[href^="agentnative-app:"]')).toBeNull();
-  expect(
-    screen.queryByRole("button", { name: "downloadPage.copyDesktop" }),
-  ).toBeNull();
   const links = container.querySelectorAll('a[href*="openpencil-remap-fonts"]');
   expect(links).toHaveLength(1);
   expect(links[0]?.closest("#mods")).toBeTruthy();

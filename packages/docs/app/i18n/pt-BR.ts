@@ -3109,10 +3109,15 @@ const ptBR = {
   },
   downloadPage: {
     mobileTitle: "Continue no computador",
-    emailDraft: "Abrir rascunho de e-mail",
+    emailTitle: "Baixe o Agent-Native para computador",
     emailHint:
-      "Envie o link de download para seu e-mail e abra-o no computador para baixar o Agent-Native.",
-    copyDesktop: "Copiar link para computador",
+      "Digite seu e-mail para receber um link de download para o seu computador.",
+    emailSend: "Receber o link por e-mail",
+    emailSent: "Confira o link de download na sua caixa de entrada.",
+    emailError: "Não foi possível enviar o link. Tente novamente mais tarde.",
+    emailBusy: "Enviando…",
+    emailLimit: "Muitas solicitações. Tente novamente mais tarde.",
+    emailAddress: "Endereço de e-mail",
     afterInstall: "Após a instalação",
     findApp: "Buscar {{app}} na loja",
     notAvailable: "Indisponível",
@@ -3124,6 +3129,9 @@ const ptBR = {
       "Disponível para Mac com chip da Apple ou Intel. Entre na lista de espera do Windows ou Linux abaixo para receber um e-mail quando sua versão estiver pronta.",
     bodyWithLinux:
       "Disponível para {{mac}} e Linux. Entre na lista de espera do Windows abaixo para receber um e-mail quando sua versão estiver pronta.",
+    bodyAvailable: "Disponível para {{platforms}}.",
+    installWindows:
+      "Abra o arquivo .exe baixado e siga as instruções do instalador.",
     installLinux:
       "Torne o arquivo .AppImage baixado executável com chmod +x e depois execute-o.",
     joined:
@@ -3153,6 +3161,10 @@ const ptBR = {
         primaryIntel: "Baixar para Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      windows: {
+        primary: "Baixar para Windows (x64)",
+        primaryArm64: "Baixar para Windows (arm64)",
       },
       linux: {
         primary: "Baixar para Linux (x64)",

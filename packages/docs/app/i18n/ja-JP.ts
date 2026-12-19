@@ -3072,10 +3072,17 @@ const jaJP = {
   },
   downloadPage: {
     mobileTitle: "パソコンで続ける",
-    emailDraft: "メールの下書きを開く",
+    emailTitle: "パソコン版 Agent-Native を入手",
     emailHint:
-      "ダウンロードリンクを自分宛てに送り、パソコンで開いて Agent-Native を入手してください。",
-    copyDesktop: "パソコン用リンクをコピー",
+      "メールアドレスを入力すると、パソコン用のダウンロードリンクが届きます。",
+    emailSend: "リンクをメールで受け取る",
+    emailSent: "受信トレイでダウンロードリンクをご確認ください。",
+    emailError:
+      "リンクを送信できませんでした。しばらくしてからもう一度お試しください。",
+    emailBusy: "送信中…",
+    emailLimit:
+      "リクエストが多すぎます。しばらくしてからもう一度お試しください。",
+    emailAddress: "メールアドレス",
     afterInstall: "インストール後",
     findApp: "ストアで {{app}} を探す",
     notAvailable: "提供なし",
@@ -3087,6 +3094,9 @@ const jaJP = {
       "AppleシリコンまたはIntel搭載のMacで利用できます。Windows版またはLinux版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
     bodyWithLinux:
       "{{mac}}とLinuxで利用できます。Windows版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
+    bodyAvailable: "{{platforms}} でご利用いただけます。",
+    installWindows:
+      "ダウンロードした .exe ファイルを開き、インストーラーの指示に従ってください。",
     installLinux:
       "ダウンロードした .AppImage ファイルを chmod +x で実行可能にしてから起動してください。",
     joined: "登録が完了しました。リリース時にメールでお知らせします。",
@@ -3115,6 +3125,10 @@ const jaJP = {
         primaryIntel: "Intel 向けをダウンロード",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      windows: {
+        primary: "Windows (x64) 向けをダウンロード",
+        primaryArm64: "Windows (arm64) 向けをダウンロード",
       },
       linux: {
         primary: "Linux (x64) 向けをダウンロード",

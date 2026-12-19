@@ -2930,9 +2930,14 @@ const messages = {
   },
   downloadPage: {
     mobileTitle: "在電腦上繼續",
-    emailDraft: "開啟郵件草稿",
-    emailHint: "將下載連結寄給自己，再到電腦上開啟連結，取得 Agent-Native。",
-    copyDesktop: "複製桌面版連結",
+    emailTitle: "取得 Agent-Native 桌面版",
+    emailHint: "輸入電子郵件地址，即可收到電腦版下載連結。",
+    emailSend: "以電子郵件接收連結",
+    emailSent: "請到收件匣查看下載連結。",
+    emailError: "無法傳送連結。請稍後再試。",
+    emailBusy: "傳送中…",
+    emailLimit: "要求過於頻繁。請稍後再試。",
+    emailAddress: "電子郵件地址",
     afterInstall: "安裝後",
     findApp: "在商店中尋找 {{app}}",
     notAvailable: "無法使用",
@@ -2944,6 +2949,8 @@ const messages = {
       "目前支援搭載 Apple 晶片或 Intel 晶片的 Mac。加入下方的 Windows 或 Linux 候補名單，版本推出時我們會以電子郵件通知你。",
     bodyWithLinux:
       "目前支援 {{mac}} 和 Linux。加入下方的 Windows 候補名單，版本推出時我們會以電子郵件通知你。",
+    bodyAvailable: "適用於 {{platforms}}。",
+    installWindows: "開啟下載的 .exe 檔案，依照安裝程式的指示操作。",
     installLinux: "使用 chmod +x 讓下載的 .AppImage 檔案可執行，然後執行它。",
     joined: "已加入候補名單。版本推出時我們會以電子郵件通知你。",
     openDesktop: "開啟 Agent-Native",
@@ -2971,6 +2978,10 @@ const messages = {
         primaryIntel: "下載 Intel 版本",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      windows: {
+        primary: "下載 Windows (x64) 版本",
+        primaryArm64: "下載 Windows (arm64) 版本",
       },
       linux: {
         primary: "下載 Linux (x64) 版本",

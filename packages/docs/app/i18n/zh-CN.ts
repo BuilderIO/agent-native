@@ -2926,10 +2926,14 @@ const zhCN = {
   },
   downloadPage: {
     mobileTitle: "在电脑上继续",
-    emailDraft: "打开邮件草稿",
-    emailHint:
-      "将下载链接发送到自己的邮箱，然后在电脑上打开链接，获取 Agent-Native。",
-    copyDesktop: "复制桌面版链接",
+    emailTitle: "获取 Agent-Native 桌面版",
+    emailHint: "输入邮箱地址，即可收到电脑版下载链接。",
+    emailSend: "通过邮件接收链接",
+    emailSent: "请在收件箱中查看下载链接。",
+    emailError: "无法发送链接。请稍后重试。",
+    emailBusy: "正在发送…",
+    emailLimit: "请求过于频繁。请稍后重试。",
+    emailAddress: "邮箱地址",
     afterInstall: "安装后",
     findApp: "在商店中查找 {{app}}",
     notAvailable: "暂不可用",
@@ -2941,6 +2945,8 @@ const zhCN = {
       "目前支持搭载 Apple 芯片或 Intel 芯片的 Mac。加入下方的 Windows 或 Linux 候补名单，版本发布时我们会通过邮件通知你。",
     bodyWithLinux:
       "目前支持 {{mac}} 和 Linux。加入下方的 Windows 候补名单，版本发布时我们会通过邮件通知你。",
+    bodyAvailable: "适用于 {{platforms}}。",
+    installWindows: "打开下载的 .exe 文件，按安装程序的提示操作。",
     installLinux: "使用 chmod +x 让下载的 .AppImage 文件可执行，然后运行它。",
     joined: "已加入候补名单。版本发布时我们会发送邮件通知你。",
     openDesktop: "打开 Agent-Native",
@@ -2968,6 +2974,10 @@ const zhCN = {
         primaryIntel: "下载 Intel 版本",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      windows: {
+        primary: "下载 Windows (x64) 版本",
+        primaryArm64: "下载 Windows (arm64) 版本",
       },
       linux: {
         primary: "下载 Linux (x64) 版本",

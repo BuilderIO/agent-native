@@ -3024,10 +3024,14 @@ const hiIN = {
   },
   downloadPage: {
     mobileTitle: "अपने कंप्यूटर पर जारी रखें",
-    emailDraft: "ईमेल ड्राफ़्ट खोलें",
-    emailHint:
-      "डाउनलोड लिंक खुद को भेजें और Agent-Native पाने के लिए इसे अपने कंप्यूटर पर खोलें।",
-    copyDesktop: "डेस्कटॉप लिंक कॉपी करें",
+    emailTitle: "डेस्कटॉप के लिए Agent-Native पाएँ",
+    emailHint: "अपने कंप्यूटर के लिए डाउनलोड लिंक पाने के लिए अपना ईमेल पता दर्ज करें।",
+    emailSend: "मुझे ईमेल पर लिंक भेजें",
+    emailSent: "डाउनलोड लिंक के लिए अपना इनबॉक्स देखें।",
+    emailError: "हम लिंक नहीं भेज सके। थोड़ी देर बाद फिर से कोशिश करें।",
+    emailBusy: "भेजा जा रहा है…",
+    emailLimit: "बहुत ज़्यादा अनुरोध मिले हैं। कृपया थोड़ी देर बाद फिर से कोशिश करें।",
+    emailAddress: "ईमेल पता",
     afterInstall: "इंस्टॉल करने के बाद",
     findApp: "स्टोर में {{app}} खोजें",
     notAvailable: "उपलब्ध नहीं",
@@ -3039,6 +3043,9 @@ const hiIN = {
       "Apple सिलिकॉन या Intel वाले Mac के लिए उपलब्ध है। Windows या Linux का वर्शन तैयार होने पर ईमेल पाने के लिए नीचे वेटलिस्ट में शामिल हों।",
     bodyWithLinux:
       "{{mac}} और Linux के लिए उपलब्ध है। Windows का वर्शन तैयार होने पर ईमेल पाने के लिए नीचे वेटलिस्ट में शामिल हों।",
+    bodyAvailable: "{{platforms}} के लिए उपलब्ध है।",
+    installWindows:
+      "डाउनलोड की गई .exe फ़ाइल खोलें और इंस्टॉलर के निर्देशों का पालन करें।",
     installLinux:
       "डाउनलोड की गई .AppImage फ़ाइल को chmod +x से एक्ज़ीक्यूटेबल बनाएँ, फिर उसे चलाएँ।",
     joined: "आप वेटलिस्ट में हैं। वर्शन तैयार होने पर हम आपको ईमेल करेंगे।",
@@ -3067,6 +3074,10 @@ const hiIN = {
         primaryIntel: "Intel के लिए डाउनलोड करें",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      windows: {
+        primary: "Windows (x64) के लिए डाउनलोड करें",
+        primaryArm64: "Windows (arm64) के लिए डाउनलोड करें",
       },
       linux: {
         primary: "Linux (x64) के लिए डाउनलोड करें",

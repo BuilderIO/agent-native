@@ -3067,10 +3067,14 @@ const enUS = {
   },
   downloadPage: {
     mobileTitle: "Continue on your computer",
-    emailDraft: "Open email draft",
-    emailHint:
-      "Send yourself the download link, then open it on your computer to get Agent-Native.",
-    copyDesktop: "Copy desktop link",
+    emailTitle: "Get Agent-Native for desktop",
+    emailHint: "Enter your email to get a download link for your computer.",
+    emailSend: "Email me the link",
+    emailSent: "Check your inbox for the download link.",
+    emailError: "We couldn’t send the link. Try again later.",
+    emailBusy: "Sending…",
+    emailLimit: "Too many requests. Please try again later.",
+    emailAddress: "Email address",
     afterInstall: "After installation",
     findApp: "Find {{app}} in the Store",
     notAvailable: "Unavailable",
@@ -3082,6 +3086,9 @@ const enUS = {
       "Available for Mac with Apple silicon or Intel. Join the Windows or Linux waitlist below to get an email when your version is ready.",
     bodyWithLinux:
       "Available for {{mac}} and Linux. Join the Windows waitlist below to get an email when your version is ready.",
+    bodyAvailable: "Available for {{platforms}}.",
+    installWindows:
+      "Open the downloaded .exe file and follow the installer steps.",
     installLinux:
       "Make the downloaded .AppImage file executable with chmod +x, then run it.",
     joined: "You're on the waitlist. We'll email you when it's ready.",
@@ -3110,6 +3117,10 @@ const enUS = {
         primaryIntel: "Download for Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      windows: {
+        primary: "Download for Windows (x64)",
+        primaryArm64: "Download for Windows (arm64)",
       },
       linux: {
         primary: "Download for Linux (x64)",
