@@ -3072,6 +3072,9 @@ const jaJP = {
   },
   downloadPage: {
     mobileTitle: "パソコンで続ける",
+    emailDraft: "メールの下書きを開く",
+    emailHint:
+      "ダウンロードリンクを自分宛てに送り、パソコンで開いて Agent-Native を入手してください。",
     copyDesktop: "パソコン用リンクをコピー",
     afterInstall: "インストール後",
     findApp: "ストアで {{app}} を探す",

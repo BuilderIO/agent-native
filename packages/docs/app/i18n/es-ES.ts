@@ -3122,6 +3122,9 @@ const esES = {
   },
   downloadPage: {
     mobileTitle: "Continúa en tu ordenador",
+    emailDraft: "Abrir borrador de correo",
+    emailHint:
+      "Envíate el enlace de descarga y ábrelo en tu ordenador para obtener Agent-Native.",
     copyDesktop: "Copiar enlace de escritorio",
     afterInstall: "Después de instalar",
     findApp: "Buscar {{app}} en la tienda",

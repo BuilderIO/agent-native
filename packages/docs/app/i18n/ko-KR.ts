@@ -3045,6 +3045,9 @@ const koKR = {
   },
   downloadPage: {
     mobileTitle: "컴퓨터에서 계속하기",
+    emailDraft: "이메일 초안 열기",
+    emailHint:
+      "자신에게 다운로드 링크를 보내고 컴퓨터에서 링크를 열어 Agent-Native를 받으세요.",
     copyDesktop: "데스크톱 링크 복사",
     afterInstall: "설치 후",
     findApp: "스토어에서 {{app}} 찾기",

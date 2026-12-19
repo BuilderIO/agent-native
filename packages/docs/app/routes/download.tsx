@@ -11,6 +11,7 @@ import {
   IconCheck,
   IconCopy,
   IconDownload,
+  IconMail,
   IconTerminal2,
   type TablerIcon,
 } from "@tabler/icons-react";
@@ -39,7 +40,7 @@ import {
   GridInner,
   PageSection,
 } from "../components/website-redesign/page-grid";
-import { withDefaultSocialImage } from "../seo";
+import { SITE_URL, withDefaultSocialImage } from "../seo";
 
 export const meta = () =>
   withDefaultSocialImage([
@@ -476,6 +477,12 @@ export default function DownloadPage() {
   );
   if (mobile) {
     const href = path("/download") + (selection?.hash ?? "");
+    const subject = name ? "Agent-Native · " + name : "Agent-Native";
+    const draft =
+      "mailto:?subject=" +
+      encodeURIComponent(subject) +
+      "&body=" +
+      encodeURIComponent(SITE_URL + href);
     return (
       <div className="builder-brand-tokens">
         <PageSection>
@@ -484,6 +491,13 @@ export default function DownloadPage() {
               {t("downloadPage.mobileTitle")}
             </h1>
             {listing}
+            <p className="m-0 max-w-sm text-base leading-relaxed text-[var(--b-text-secondary)]">
+              {t("downloadPage.emailHint")}
+            </p>
+            <Button variant="cta" href={draft} icon={null}>
+              <IconMail size={18} aria-hidden />
+              {t("downloadPage.emailDraft")}
+            </Button>
             <CopyDesktopLink key={href} href={href} />
             <Link
               to={path("/apps")}

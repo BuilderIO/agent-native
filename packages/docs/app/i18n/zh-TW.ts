@@ -2930,6 +2930,8 @@ const messages = {
   },
   downloadPage: {
     mobileTitle: "在電腦上繼續",
+    emailDraft: "開啟郵件草稿",
+    emailHint: "將下載連結寄給自己，再到電腦上開啟連結，取得 Agent-Native。",
     copyDesktop: "複製桌面版連結",
     afterInstall: "安裝後",
     findApp: "在商店中尋找 {{app}}",

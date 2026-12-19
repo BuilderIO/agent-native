@@ -3041,6 +3041,9 @@ const arSA = {
   },
   downloadPage: {
     mobileTitle: "تابع على جهاز الكمبيوتر",
+    emailDraft: "فتح مسودة بريد إلكتروني",
+    emailHint:
+      "أرسل رابط التنزيل إلى بريدك الإلكتروني ثم افتحه على جهاز الكمبيوتر للحصول على Agent-Native.",
     copyDesktop: "نسخ رابط سطح المكتب",
     afterInstall: "بعد التثبيت",
     findApp: "ابحث عن {{app}} في المتجر",

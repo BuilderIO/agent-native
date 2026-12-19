@@ -570,7 +570,7 @@ export function AppDetail({ app }: { app: App }) {
                 </div>
               </div>
               {canOpenInDesktop && (
-                <div className="ms-auto max-w-full">
+                <div className="max-w-full sm:ms-auto">
                   <StoreActions type="app" id={app.id} />
                 </div>
               )}

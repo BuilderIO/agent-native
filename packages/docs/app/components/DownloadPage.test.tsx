@@ -240,7 +240,7 @@ describe("DownloadPage", () => {
   });
 
   it.each(["iPhone", "Linux Android"])(
-    "offers only a public desktop link and browsing on %s",
+    "opens a draft with the selected desktop link and supports copying on %s",
     async (ua) => {
       Object.defineProperty(navigator, "userAgent", {
         configurable: true,
@@ -254,8 +254,17 @@ describe("DownloadPage", () => {
       const { container } = render(
         <DownloadPage hash="#store=mod/ghostty-toggle-tabs" />,
       );
+      const draft = new URL(
+        screen
+          .getByRole("link", { name: "downloadPage.emailDraft" })
+          .getAttribute("href")!,
+      );
+      expect(draft.protocol).toBe("mailto:");
+      expect(draft.searchParams.get("body")).toBe(
+        "https://www.agent-native.com/download/#store=mod/ghostty-toggle-tabs",
+      );
       fireEvent.click(
-        screen.getByRole("button", { name: "downloadPage.copyDesktop" }),
+        screen.getByRole("button", { name: "siteContent.copyLink" }),
       );
       await screen.findByRole("button", { name: "Copied" });
       expect(writeText).toHaveBeenCalledWith(

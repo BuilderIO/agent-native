@@ -3024,6 +3024,9 @@ const hiIN = {
   },
   downloadPage: {
     mobileTitle: "अपने कंप्यूटर पर जारी रखें",
+    emailDraft: "ईमेल ड्राफ़्ट खोलें",
+    emailHint:
+      "डाउनलोड लिंक खुद को भेजें और Agent-Native पाने के लिए इसे अपने कंप्यूटर पर खोलें।",
     copyDesktop: "डेस्कटॉप लिंक कॉपी करें",
     afterInstall: "इंस्टॉल करने के बाद",
     findApp: "स्टोर में {{app}} खोजें",

@@ -3109,6 +3109,9 @@ const ptBR = {
   },
   downloadPage: {
     mobileTitle: "Continue no computador",
+    emailDraft: "Abrir rascunho de e-mail",
+    emailHint:
+      "Envie o link de download para seu e-mail e abra-o no computador para baixar o Agent-Native.",
     copyDesktop: "Copiar link para computador",
     afterInstall: "Após a instalação",
     findApp: "Buscar {{app}} na loja",

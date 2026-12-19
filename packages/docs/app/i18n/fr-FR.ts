@@ -3144,6 +3144,9 @@ const frFR = {
   },
   downloadPage: {
     mobileTitle: "Continuez sur votre ordinateur",
+    emailDraft: "Ouvrir un brouillon",
+    emailHint:
+      "Envoyez-vous le lien de téléchargement et ouvrez-le sur votre ordinateur pour obtenir Agent-Native.",
     copyDesktop: "Copier le lien pour ordinateur",
     afterInstall: "Après l’installation",
     findApp: "Trouver {{app}} dans le Store",

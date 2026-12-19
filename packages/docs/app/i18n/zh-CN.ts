@@ -2926,6 +2926,9 @@ const zhCN = {
   },
   downloadPage: {
     mobileTitle: "在电脑上继续",
+    emailDraft: "打开邮件草稿",
+    emailHint:
+      "将下载链接发送到自己的邮箱，然后在电脑上打开链接，获取 Agent-Native。",
     copyDesktop: "复制桌面版链接",
     afterInstall: "安装后",
     findApp: "在商店中查找 {{app}}",

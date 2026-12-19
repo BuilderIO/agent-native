@@ -3127,6 +3127,9 @@ const deDE = {
   },
   downloadPage: {
     mobileTitle: "Am Computer fortfahren",
+    emailDraft: "E-Mail-Entwurf öffnen",
+    emailHint:
+      "Sende dir den Downloadlink und öffne ihn auf deinem Computer, um Agent-Native herunterzuladen.",
     copyDesktop: "Desktop-Link kopieren",
     afterInstall: "Nach der Installation",
     findApp: "{{app}} im Store finden",

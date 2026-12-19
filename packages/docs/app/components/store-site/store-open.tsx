@@ -33,10 +33,9 @@ export function CopyDesktopLink({ href }: { href: string }) {
     );
   }
   return (
-    <Button
-      variant="cta"
-      className="max-w-full whitespace-normal!"
-      icon={null}
+    <button
+      type="button"
+      className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium hover:underline"
       onClick={() => void copy()}
       aria-live="polite"
     >
@@ -45,8 +44,8 @@ export function CopyDesktopLink({ href }: { href: string }) {
       ) : (
         <IconCopy size={16} aria-hidden />
       )}
-      {t(state === "copied" ? "common.copied" : "downloadPage.copyDesktop")}
-    </Button>
+      {t(state === "copied" ? "common.copied" : "siteContent.copyLink")}
+    </button>
   );
 }
 
@@ -70,7 +69,7 @@ export function StoreActions(target: StoreTarget) {
   );
   if (mobile) return primary;
   return (
-    <div className="flex max-w-full flex-wrap items-center justify-end gap-x-5 gap-y-3">
+    <div className="flex max-w-full flex-wrap items-center gap-x-5 gap-y-3 sm:justify-end">
       <a
         href={destination.desktop}
         className="text-sm font-medium underline-offset-4 hover:underline!"
