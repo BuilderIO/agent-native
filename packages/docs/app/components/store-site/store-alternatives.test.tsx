@@ -1,7 +1,7 @@
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { expect, it } from "vitest";
+import { assert, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
@@ -198,6 +198,8 @@ it.each([
     if (!("choice" in page) || !page.choice)
       throw new Error("Missing comparison " + slug);
     const { choice } = page;
+    const report = choice.voices.at(0);
+    assert.isDefined(report);
     expect(page.items[0]?.name).toBe(choice.columns[0]);
     const html = renderToStaticMarkup(
       <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
@@ -216,7 +218,7 @@ it.each([
         expect(content).toContain(url);
       for (const [heading] of choice.rows) expect(content).toContain(heading);
       expect(content.indexOf("Where they differ")).toBeLessThan(
-        content.indexOf(choice.voices[0].url),
+        content.indexOf(report.url),
       );
     }
   },

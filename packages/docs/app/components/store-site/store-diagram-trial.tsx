@@ -31,14 +31,14 @@ export function DiagramTrial() {
         <p className={copy}>{t("alternatives.diagram.steps")}</p>
       </section>
       <section className="grid gap-5 md:grid-cols-2">
-        {(["excalidraw", "tldr"] as const).map((format, index) => {
+        {[drawings[0], drawings[1]].map((file, index) => {
           const caption = t(
             index === 0
               ? "alternatives.diagram.original"
               : "alternatives.diagram.imported",
           );
           return (
-            <figure key={format} className="m-0 min-w-0">
+            <figure key={file} className="m-0 min-w-0">
               <StoreScreenshot
                 hero
                 src={
@@ -52,7 +52,7 @@ export function DiagramTrial() {
               />
               <figcaption className="mt-3 flex flex-col items-start gap-2">
                 <span className="font-medium">{caption}</span>
-                <Drawing file={drawings[index]} />
+                <Drawing file={file} />
               </figcaption>
             </figure>
           );

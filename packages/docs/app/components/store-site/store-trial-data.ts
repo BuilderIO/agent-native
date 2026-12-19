@@ -7,7 +7,7 @@ export const drawings = [
 export const palettes = [
   ["#D0EBFF", "#E5DBFF", "#C3FAE8"],
   ["#A5D8FF", "#EEBEFA", "#B2F2BB"],
-];
+] as const;
 
 // Original exercises for the English edition of each comparison.
 const trials = [
