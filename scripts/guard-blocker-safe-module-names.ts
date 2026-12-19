@@ -167,7 +167,6 @@ const BROWSER_ROOTS: BrowserRoot[] = [
 // while the others keep that root busy.
 const NO_BROWSER_MODULES = new Set([
   "packages/an-mod", // Node CLI forwarding bin
-  "packages/an-mods", // Node CLI forwarding bin
   "packages/core-corpus", // no source files
   "packages/mobile-app", // React Native, which no browser loads
 ]);

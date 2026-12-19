@@ -1,2 +1,2 @@
 #!/usr/bin/env node
-import "@agent-native/mods/cli";
+import "@agent-native/mod/cli";

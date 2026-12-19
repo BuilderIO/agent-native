@@ -11,7 +11,7 @@
       "@agent-native/agentkit",
       "@agent-native/core-corpus"
     ],
-    ["@agent-native/mods", "an-mod", "an-mods"]
+    ["@agent-native/mod", "an-mod"]
   ],
   "linked": [],
   "access": "public",
