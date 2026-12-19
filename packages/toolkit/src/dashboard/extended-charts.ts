@@ -118,7 +118,7 @@ function label(value: unknown): string {
 }
 
 function columns(rows: Record<string, unknown>[]): string[] {
-  const first = rows.at(0);
+  const first = rows[0];
   return first ? Object.keys(first) : [];
 }
 
@@ -171,7 +171,7 @@ function configuredValueKey(
     present(rows, config?.yKey) ??
     present(
       rows,
-      Array.isArray(config?.yKeys) ? config.yKeys.at(0) : undefined,
+      Array.isArray(config?.yKeys) ? config.yKeys[0] : undefined,
     ) ??
     numericColumns(rows).find((key) => !exclude.includes(key)) ??
     ""
@@ -194,7 +194,7 @@ export function buildScatterData(
     present(rows, config?.yKey) ??
     present(
       rows,
-      Array.isArray(config?.yKeys) ? config.yKeys.at(0) : undefined,
+      Array.isArray(config?.yKeys) ? config.yKeys[0] : undefined,
     );
   // x is never the y column. Two measures plot against each other; one plots
   // over time.
@@ -203,8 +203,8 @@ export function buildScatterData(
   const xKey =
     present(rows, config?.xKey) ??
     (pairsMeasures
-      ? xCandidates.at(0)
-      : (dateColumns.at(0) ?? xCandidates.at(0))) ??
+      ? xCandidates[0]
+      : (dateColumns[0] ?? xCandidates[0])) ??
     "";
   const yKey =
     configuredY ?? configuredValueKey(rows, config, [xKey, ...dateColumns]);
@@ -258,7 +258,7 @@ export function buildHierarchyData(
     ? configured
     : [
         present(rows, config?.xKey) ??
-          (fallbackXKey || textColumns(rows).at(0)),
+          (fallbackXKey || textColumns(rows)[0]),
       ].filter((key): key is string => Boolean(key));
   const valueKey = configuredValueKey(rows, config, pathKeys);
 
@@ -308,7 +308,7 @@ export function buildSankeyData(
   config: SqlPanelConfig | undefined,
 ): ExtendedChartData {
   const text = textColumns(rows);
-  const sourceKey = present(rows, config?.sourceKey) ?? text.at(0) ?? "";
+  const sourceKey = present(rows, config?.sourceKey) ?? text[0] ?? "";
   const targetKey =
     present(rows, config?.targetKey) ??
     text.find((key) => key !== sourceKey) ??
@@ -391,7 +391,7 @@ export function buildSankeyData(
     }
     return false;
   };
-  const byName = (index: number) => nodes.at(index)?.name ?? "";
+  const byName = (index: number) => nodes[index]?.name ?? "";
   const ranked = Array.from(flows.values()).sort(
     (a, b) =>
       b.value - a.value ||
@@ -418,7 +418,7 @@ export function buildSankeyData(
   const kept = nodes.map((_, index) => linked.has(index));
   const remap = new Map<number, number>();
   const keptNodes = nodes.filter((_node, index) => {
-    if (!kept.at(index)) return false;
+    if (!kept[index]) return false;
     remap.set(index, remap.size);
     return true;
   });

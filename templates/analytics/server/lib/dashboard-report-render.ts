@@ -17,6 +17,7 @@ import {
   metricComparison,
   type MetricComparison,
 } from "@agent-native/toolkit/dashboard/metric-comparison";
+import { readPanelColumns } from "@agent-native/toolkit/dashboard/panel-columns";
 import { resolvePanelEvents } from "@agent-native/toolkit/dashboard/panel-events";
 import {
   chartPointLimit,
@@ -847,7 +848,7 @@ function renderTableHtml(
   // rows are labeled, bold, and left out of number-column detection.
   const subtotalKey = panel.config?.subtotalKey || undefined;
   const rowKeys = new Set(Object.keys(rows[0]));
-  const configured = (panel.config?.columns ?? []).filter(
+  const configured = (readPanelColumns(panel.config?.columns) ?? []).filter(
     (column) =>
       !column.hidden && column.key !== subtotalKey && rowKeys.has(column.key),
   );
