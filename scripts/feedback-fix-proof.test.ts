@@ -419,6 +419,10 @@ describe("feedback-fix-proof", () => {
     assert.match(lintJob, /pg_isready -h 127\.0\.0\.1 -U postgres/);
     assert.match(
       lintJob,
+      /name: Restore Playwright browser cache for feedback proofs[\s\S]*?contains\(github\.event\.pull_request\.body, '\.browser\.spec\.ts'\)[\s\S]*?name: Install Playwright Chromium for feedback proofs[\s\S]*?pnpm exec playwright install --only-shell chromium[\s\S]*?name: Allow the downloaded Chromium sandbox for feedback proofs[\s\S]*?uses: \.\/\.github\/actions\/allow-playwright-sandbox[\s\S]*?name: Re-run feedback fix proofs/,
+    );
+    assert.match(
+      lintJob,
       /if: \$\{\{ !cancelled\(\) && \(needs\.change-scope\.result != 'success' \|\| needs\.change-scope\.outputs\.lint == 'true' \|\| needs\.change-scope\.outputs\.has_reports == 'true'\) \}\}/,
     );
     assert.match(

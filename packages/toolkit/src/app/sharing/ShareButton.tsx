@@ -679,7 +679,7 @@ export function ShareButton(props: ShareButtonProps) {
         {...(props.popoverProps ?? {})}
         data-agent-native-share-overlay=""
         className={cn(
-          "z-[2000] max-h-[var(--radix-popover-content-available-height)] w-[384px] max-w-[calc(100vw-1rem)] overflow-y-auto rounded-lg p-4 shadow-lg",
+          "z-[2000] max-h-[var(--radix-popover-content-available-height)] w-[384px] max-w-[calc(100vw-1rem)] overflow-y-auto rounded-lg p-3 shadow-lg sm:p-4",
           SHARE_POPOVER_SURFACE,
           props.popoverClassName,
         )}
@@ -1415,7 +1415,7 @@ export function SharePeopleInvite({
     <>
       {canManage ? (
         <div className="space-y-2">
-          <div className="flex items-start gap-1.5">
+          <div className="flex flex-wrap items-start gap-1.5">
             <MemberAutocomplete
               value={inviteEmail}
               open={suggestionsOpen && !basicSharingOnly}
@@ -1446,9 +1446,9 @@ export function SharePeopleInvite({
                   ? staged.map((email) => (
                       <span
                         key={email}
-                        className="inline-flex shrink-0 items-center gap-1 rounded bg-muted px-1.5 py-0.5 text-xs text-foreground"
+                        className="inline-flex min-w-0 max-w-full items-center gap-1 rounded bg-muted px-1.5 py-0.5 text-xs text-foreground"
                       >
-                        {email}
+                        <span className="min-w-0 break-all">{email}</span>
                         <button
                           type="button"
                           aria-label={t("agentChat.share.removeInvitee", {
@@ -1460,7 +1460,7 @@ export function SharePeopleInvite({
                               previous.filter((value) => value !== email),
                             )
                           }
-                          className="text-muted-foreground hover:text-foreground"
+                          className="shrink-0 text-muted-foreground hover:text-foreground"
                         >
                           <IconX size={12} aria-hidden />
                         </button>
@@ -1518,7 +1518,7 @@ export function SharePeopleInvite({
               type="button"
               onClick={() => (stagedInvites ? shareStaged() : handleAdd())}
               disabled={!hasInvitees}
-              className="shrink-0"
+              className="ms-auto shrink-0"
             >
               {stagedInvites
                 ? t("agentChat.share.share", { defaultValue: "Share" })
@@ -2122,11 +2122,13 @@ function MemberAutocomplete({
   };
 
   return (
-    <div className="min-w-0 flex-1">
+    <div className="min-w-0 flex-[1_1_20rem]">
       <div
         className={cn(
           "flex min-w-0 flex-1 items-center overflow-hidden rounded-md border border-input bg-card focus-within:ring-1 focus-within:ring-ring",
-          leading ? "min-h-9 flex-wrap gap-1 ps-1.5" : "h-9",
+          leading
+            ? "min-h-9 flex-wrap gap-1 ps-1.5"
+            : "h-9 max-[359px]:h-auto max-[359px]:min-h-9 max-[359px]:flex-wrap",
         )}
       >
         {leading}
@@ -2158,7 +2160,10 @@ function MemberAutocomplete({
           }}
           onKeyDown={handleKeyDown}
           autoComplete="off"
-          className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+          className={cn(
+            "h-full min-w-0 flex-1 bg-transparent px-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none max-[359px]:h-9 max-[359px]:basis-full",
+            leading && "h-8 min-w-32 basis-32 max-w-full",
+          )}
         />
         {search.isLoading ? (
           <IconLoader2
