@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, dirname } from "node:path";
@@ -189,6 +190,38 @@ export function updateNotice(root: string, commit: string) {
   )?.next;
 }
 
+// A current catalog can outlive a reachable origin. Probe without fetching
+// refs or letting an unattended check wait for credentials.
+function originReachable(root: string) {
+  const result = spawnSync(
+    "git",
+    [
+      "-c",
+      "credential.interactive=false",
+      "ls-remote",
+      "--exit-code",
+      "origin",
+      "HEAD",
+    ],
+    {
+      cwd: root,
+      env: {
+        ...process.env,
+        GIT_DIR: undefined,
+        GIT_WORK_TREE: undefined,
+        GIT_COMMON_DIR: undefined,
+        GIT_TERMINAL_PROMPT: "0",
+        GIT_ASKPASS: "",
+        GIT_SSH_COMMAND: "ssh -o BatchMode=yes",
+      },
+      stdio: "ignore",
+      timeout: 5000,
+      windowsHide: true,
+    },
+  );
+  return result.status === 0;
+}
+
 export async function checkUpdates(file?: string, scheduled = false) {
   const due = () => {
     const info = status();
@@ -216,10 +249,13 @@ export async function checkUpdates(file?: string, scheduled = false) {
               return { ...target, skipped: "offline" };
             const state = project(app.root).status();
             const repo = upstreamRepo(app.root);
-            const latest = data.apps.find(
+            const listing = data.apps.find(
               (a) =>
                 a.id === app.id && a.repo.toLowerCase() === repo?.toLowerCase(),
-            )?.base;
+            );
+            if (listing && !originReachable(app.root))
+              return { ...target, skipped: "offline" };
+            const latest = listing?.base;
             const upstream = latest ? latest !== app.base : "unverified";
             const mods = state.mods
               .filter(
