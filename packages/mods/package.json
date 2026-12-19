@@ -1,5 +1,5 @@
 {
-  "name": "@agent-native/mods",
+  "name": "@agent-native/mod",
   "version": "0.1.2",
   "description": "Find and apply source mods on a separate Git branch",
   "license": "MIT",
@@ -9,7 +9,7 @@
     "directory": "packages/mods"
   },
   "bin": {
-    "agent-native-mods": "./dist/cli.js"
+    "agent-native-mod": "./dist/cli.js"
   },
   "files": [
     "dist",
