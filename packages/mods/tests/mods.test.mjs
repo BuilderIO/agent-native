@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
+import { once } from "node:events";
 import {
   mkdtempSync,
   readdirSync,
@@ -12,6 +13,7 @@ import {
   realpathSync,
   statSync,
 } from "node:fs";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
@@ -1181,6 +1183,83 @@ test("Excalidraw verifies a scoped runtime before setup and reuses the checkout 
   );
 });
 
+function writeFixtureCatalog(catalog, base, commit) {
+  writeFileSync(
+    catalog,
+    JSON.stringify({
+      schemaVersion: 1,
+      desktop: base,
+      apps: [
+        {
+          id: "fixture",
+          name: "Fixture",
+          repo: "example/fixture",
+          base: commit,
+        },
+      ],
+      mods: [],
+    }),
+  );
+}
+
+test("update checks close stalled Git transports and recheck edits before reporting", async (t) => {
+  const { home, call, env, base } = setup(t);
+  const { root } = call(["install", "example/fixture"]);
+  const catalog = join(home, "index.json");
+  writeFixtureCatalog(catalog, base, "b".repeat(40));
+  const args = ["update", "--check", "--catalog", catalog];
+  const server = createServer();
+  t.after(() => server.close());
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const modes = ["timeout", "edit"];
+  // On Windows child.kill forcibly terminates Node without delivering SIGINT.
+  if (process.platform !== "win32") modes.unshift("interrupt");
+  for (const mode of modes) {
+    await t.test(mode, { timeout: 15000 }, async (t) => {
+      const probe = spawn(process.execPath, [cli, ...args, "--json"], {
+        cwd: home,
+        env: {
+          ...env,
+          GIT_CONFIG_KEY_0:
+            "url.http://127.0.0.1:" + server.address().port + "/.insteadOf",
+          no_proxy: "127.0.0.1",
+        },
+      });
+      t.after(() => probe.kill());
+      let output = "";
+      probe.stdout.on("data", (chunk) => (output += chunk));
+      const exited = once(probe, "close");
+      const [request, response] = await once(server, "request", {
+        signal: t.signal,
+      });
+      t.after(() => request.socket.destroy());
+      const closed = once(request.socket, "close");
+      const draft = join(root, "draft");
+      if (mode === "edit") {
+        writeFileSync(draft, "keep");
+        server.once("request", (_, res) => res.end("ref: refs/heads/main\n"));
+        response.end(base + "\trefs/heads/main\n");
+      }
+      if (mode === "interrupt") probe.kill("SIGINT");
+      const [code] = await exited;
+      if (mode === "interrupt") assert.notEqual(code, 0);
+      else {
+        assert.equal(code, 0);
+        const report = JSON.parse(output).reports[0];
+        assert.equal(report.skipped, mode === "edit" ? "dirty" : "offline");
+        assert.equal(report.next, undefined);
+        if (mode === "edit") {
+          assert.equal(readFileSync(draft, "utf8"), "keep");
+          rmSync(draft);
+        }
+      }
+      await closed;
+      assert.equal(call(args).reports[0].upstream, true);
+    });
+  }
+});
+
 test("only successful launches including a copied shortcut mark use, and schedules ignore idle apps before loading the catalog", (t) => {
   const { home, call, base, env } = setup(t, true);
   const app = call(["install", "example/fixture"]);
@@ -1207,24 +1286,7 @@ test("only successful launches including a copied shortcut mark use, and schedul
     save({ ...original, lastOpenedAt });
     assert.deepEqual(scheduled(), []);
   }
-  function pin(commit) {
-    writeFileSync(
-      catalog,
-      JSON.stringify({
-        schemaVersion: 1,
-        desktop: base,
-        apps: [
-          {
-            id: "fixture",
-            name: "Fixture",
-            repo: "example/fixture",
-            base: commit,
-          },
-        ],
-        mods: [],
-      }),
-    );
-  }
+  const pin = (commit) => writeFixtureCatalog(catalog, base, commit);
   pin("b".repeat(40));
   assert.equal(call(manual).reports[0].upstream, true);
   save({ ...original, launch: ["npm", "run", "start", "--unsafe"] });

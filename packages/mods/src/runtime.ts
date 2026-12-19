@@ -145,7 +145,7 @@ function boot() {
   return null;
 }
 // Publish a populated directory. A contender cannot rename over a nonempty lease.
-export function withLease<T>(common: string, fn: (id: string) => T) {
+function acquireLease(common: string) {
   const parent = join(common, "agent-native"),
     lock = join(parent, "writer"),
     id = randomUUID(),
@@ -191,14 +191,32 @@ export function withLease<T>(common: string, fn: (id: string) => T) {
           "Repository is busy or its lease cannot be verified",
         );
     }
-    try {
-      return fn(id);
-    } finally {
-      if (current().id === id) {
-        renameSync(lock, staging);
-      }
-    }
   } finally {
     rmSync(staging, { recursive: true, force: true });
+  }
+  return {
+    id,
+    release() {
+      if (current().id === id) {
+        renameSync(lock, staging);
+        rmSync(staging, { recursive: true, force: true });
+      }
+    },
+  };
+}
+export function withLease<T>(common: string, fn: (id: string) => T) {
+  const lease = acquireLease(common);
+  try {
+    return fn(lease.id);
+  } finally {
+    lease.release();
+  }
+}
+export async function withAsyncLease<T>(common: string, fn: () => Promise<T>) {
+  const lease = acquireLease(common);
+  try {
+    return await fn();
+  } finally {
+    lease.release();
   }
 }
