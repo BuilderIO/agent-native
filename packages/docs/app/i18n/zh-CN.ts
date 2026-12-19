@@ -2,6 +2,7 @@ import type { PluralLocaleMessages } from "./en-US";
 
 const zhCN = {
   alternatives: {
+    linkTitle: "{{product}} 的替代方案",
     hub: "开源替代方案",
     title: "{{product}} 的开源替代方案",
     workflow: "主要功能",

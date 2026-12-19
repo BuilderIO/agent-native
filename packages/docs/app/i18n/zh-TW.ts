@@ -1,5 +1,6 @@
 const messages = {
   alternatives: {
+    linkTitle: "{{product}} 的替代方案",
     hub: "開放原始碼替代方案",
     title: "{{product}} 的開放原始碼替代方案",
     workflow: "主要功能",
