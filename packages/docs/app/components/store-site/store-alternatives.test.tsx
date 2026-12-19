@@ -77,10 +77,10 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain(page.description);
   expect(html).not.toContain("How can I customize");
   expect(html).toContain('href="/download/#store=app/photocraft"');
-  // oracle-change: The primary download action sits to the right of the protocol link.
-  expect(
-    html.indexOf('href="/download/#store=app/photocraft"'),
-  ).toBeGreaterThan(html.indexOf('href="agentnative-app:'));
+  // oracle-change: Left-aligned comparisons put Get first, including in keyboard order.
+  expect(html.indexOf('href="/download/#store=app/photocraft"')).toBeLessThan(
+    html.indexOf('href="agentnative-app:'),
+  );
   const pages = buildAlternativesPages(undefined);
   expect(
     pages.filter(({ path }) => path.endsWith("/alternatives/photoshop/")),
