@@ -1,0 +1,464 @@
+import { createHash, createPublicKey, verify } from "node:crypto";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+
+import { AN_VAULT_ENV, runVault } from "./vault.js";
+
+const ADMIN = "https://admin.vault.example.test";
+const DATA = "https://vault.example.test";
+const NOW = new Date("2027-01-04T10:00:00.000Z");
+const later = (ms: number) => new Date(NOW.getTime() + ms).toISOString();
+
+const sha256Hex = (data: string) =>
+  createHash("sha256").update(data).digest("hex");
+
+function verifySignature(request: Request, body: string, publicKeyB64: string) {
+  const url = new URL(request.url);
+  const h = (name: string) => request.headers.get(name) ?? "";
+  const bearer = /^Bearer (\S+)$/.exec(h("authorization"))?.[1] ?? "";
+  const canonical = [
+    "AN-VAULT-SIG-V1",
+    request.method,
+    url.pathname + url.search,
+    h("AN-Vault-Workspace"),
+    h("AN-Vault-App"),
+    h("AN-Vault-Timestamp"),
+    h("AN-Vault-Nonce"),
+    sha256Hex(body),
+    h("AN-Vault-Claims"),
+    bearer ? sha256Hex(bearer) : "",
+  ].join("\n");
+  const key = createPublicKey({
+    key: {
+      kty: "OKP",
+      crv: "Ed25519",
+      x: Buffer.from(publicKeyB64, "base64").toString("base64url"),
+    },
+    format: "jwk",
+  });
+  return verify(
+    null,
+    Buffer.from(canonical),
+    key,
+    Buffer.from(h("AN-Vault-Signature"), "base64url"),
+  );
+}
+
+interface FakeVault {
+  requests: Array<{ path: string; body: Record<string, unknown> }>;
+  dataCalls: Array<{ method: string; path: string; claims: unknown }>;
+  publicKey?: string;
+  items: Map<string, string>;
+  pollAnswers: Array<Record<string, unknown>>;
+  refreshes: number;
+  enrollments: number;
+  fetch: typeof fetch;
+}
+
+function fakeVault(): FakeVault {
+  let accessCounter = 0;
+  const vault: FakeVault = {
+    requests: [],
+    dataCalls: [],
+    items: new Map(),
+    pollAnswers: [],
+    refreshes: 0,
+    enrollments: 0,
+    fetch: async (input, init) => {
+      const request = new Request(input, init);
+      const url = new URL(request.url);
+      const body = await request.text();
+      const json = body ? (JSON.parse(body) as Record<string, unknown>) : {};
+      const reply = (status: number, data: unknown) =>
+        new Response(JSON.stringify(data), { status });
+      const tokens = () => {
+        accessCounter++;
+        return {
+          accessToken: `access-${accessCounter}`,
+          accessTokenExpiresAt: later(15 * 60_000),
+          refreshToken: `refresh-${accessCounter}`,
+          refreshTokenExpiresAt: later(30 * 86_400_000),
+        };
+      };
+
+      if (url.origin === ADMIN) {
+        vault.requests.push({ path: url.pathname, body: json });
+        if (url.pathname === "/v1/app-requests") {
+          vault.publicKey = json.publicKey as string;
+          const digest = createHash("sha256")
+            .update(Buffer.from(vault.publicKey, "base64"))
+            .digest("base64")
+            .replace(/=+$/, "");
+          return reply(201, {
+            requestId: "dreq_1",
+            userCode: "BCDF-GHJK",
+            pollSecret: "poll-secret-placeholder",
+            fingerprint: `SHA256:${digest}`,
+            expiresAt: later(15 * 60_000),
+            verificationUri: `${ADMIN}/#/approve?code=BCDF-GHJK`,
+          });
+        }
+        if (url.pathname === "/v1/app-requests/poll") {
+          return reply(200, vault.pollAnswers.shift() ?? { status: "pending" });
+        }
+      }
+
+      if (url.origin === DATA) {
+        if (
+          !vault.publicKey ||
+          !verifySignature(request, body, vault.publicKey)
+        ) {
+          return reply(401, {
+            error: { code: "invalid_signature", message: "bad signature" },
+          });
+        }
+        const claimsHeader = request.headers.get("AN-Vault-Claims");
+        vault.dataCalls.push({
+          method: request.method,
+          path: url.pathname,
+          claims: claimsHeader
+            ? JSON.parse(Buffer.from(claimsHeader, "base64url").toString())
+            : null,
+        });
+        if (url.pathname === "/v1/auth/enroll") {
+          vault.enrollments++;
+          if (json.code !== "anv_ec_placeholder") {
+            return reply(401, {
+              error: { code: "invalid_code", message: "bad code" },
+            });
+          }
+          return reply(200, tokens());
+        }
+        if (url.pathname === "/v1/auth/refresh") {
+          vault.refreshes++;
+          return reply(200, tokens());
+        }
+        if (
+          request.headers.get("authorization") !==
+          `Bearer access-${accessCounter}`
+        ) {
+          return reply(401, {
+            error: { code: "invalid_token", message: "stale token" },
+          });
+        }
+        if (url.pathname === "/v1/api/principals") {
+          return reply(200, { status: "exists" });
+        }
+        const key = url.pathname.replace("/v1/api/items/app/", "");
+        if (request.method === "PUT") {
+          vault.items.set(key, json.value as string);
+          return reply(200, {
+            scope: "app",
+            key,
+            version: 1,
+            updatedAt: NOW.toISOString(),
+          });
+        }
+        if (request.method === "GET" && url.pathname === "/v1/api/items/app") {
+          return reply(200, {
+            items: [...vault.items.keys()].map((k) => ({
+              key: k,
+              version: 1,
+              updatedAt: NOW.toISOString(),
+            })),
+          });
+        }
+        if (request.method === "GET") {
+          const value = vault.items.get(key);
+          return value === undefined
+            ? reply(404, {
+                error: { code: "not_found", message: "Item not found" },
+              })
+            : reply(200, { scope: "app", key, version: 1, value });
+        }
+        if (request.method === "DELETE") {
+          vault.items.delete(key);
+          return reply(200, { key, deleted: true });
+        }
+      }
+      return reply(404, {
+        error: { code: "not_found", message: url.pathname },
+      });
+    },
+  };
+  return vault;
+}
+
+const APPROVED = {
+  status: "approved",
+  workspaceId: "ws_1",
+  appId: "mail",
+  activatesAt: NOW.toISOString(),
+  enrollmentCode: "anv_ec_placeholder",
+  enrollmentCodeExpiresAt: later(3_600_000),
+};
+
+let dir: string;
+let out: string[];
+let err: string[];
+let opened: string[];
+let now: Date;
+let vault: FakeVault;
+
+beforeEach(() => {
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), "an-vault-cli-"));
+  fs.writeFileSync(
+    path.join(dir, "package.json"),
+    JSON.stringify({ name: "@acme/mail" }),
+  );
+  fs.writeFileSync(path.join(dir, ".env"), "OTHER=kept\n");
+  out = [];
+  err = [];
+  opened = [];
+  now = NOW;
+  vault = fakeVault();
+  process.exitCode = undefined;
+});
+
+afterEach(() => {
+  fs.rmSync(dir, { recursive: true, force: true });
+  process.exitCode = undefined;
+});
+
+function run(...argv: string[]) {
+  return runIn(dir, ...argv);
+}
+
+function runIn(cwd: string, ...argv: string[]) {
+  return runVault(argv, {
+    cwd,
+    fetchImpl: vault.fetch,
+    sleep: async () => {},
+    now: () => now,
+    openBrowser: (url) => opened.push(url),
+    readStdin: async () => "from-stdin",
+    logOut: (m) => out.push(m),
+    logErr: (m) => err.push(m),
+  });
+}
+
+const env = () => fs.readFileSync(path.join(dir, ".env"), "utf8");
+const state = () =>
+  JSON.parse(
+    fs.readFileSync(path.join(dir, ".agent-native", "an-vault.json"), "utf8"),
+  );
+const connectArgs = [
+  "--admin-url",
+  ADMIN,
+  "--url",
+  DATA,
+  "--workspace",
+  "acme",
+];
+
+describe("vault connect", () => {
+  it("sends only the public key, opens the approval page and enrolls once approved", async () => {
+    vault.pollAnswers.push(
+      { status: "pending", expiresAt: later(60_000) },
+      APPROVED,
+    );
+    await run("connect", ...connectArgs);
+
+    expect(err).toEqual([]);
+    expect(vault.requests[0]).toEqual({
+      path: "/v1/app-requests",
+      body: { appId: "mail", workspace: "acme", publicKey: vault.publicKey },
+    });
+    expect(opened).toEqual([`${ADMIN}/#/approve?code=BCDF-GHJK`]);
+    expect(out.join("\n")).toContain("BCDF-GHJK");
+    expect(out.join("\n")).toMatch(/Fingerprint: +SHA256:/);
+    expect(out.join("\n")).toContain(
+      "If acme already has mail, approving replaces its key",
+    );
+
+    const written = env();
+    expect(written).toMatch(/^OTHER=kept$/m);
+    expect(written).toMatch(
+      new RegExp(`^${AN_VAULT_ENV.workspaceId}=ws_1$`, "m"),
+    );
+    expect(written).toMatch(new RegExp(`^${AN_VAULT_ENV.appId}=mail$`, "m"));
+    expect(written).toContain(`${AN_VAULT_ENV.url}=${DATA}`);
+    expect(written).toMatch(new RegExp(`^${AN_VAULT_ENV.appKey}=\\S+$`, "m"));
+    expect(written).not.toContain(AN_VAULT_ENV.enrollmentCode);
+    expect(written).not.toContain(String(vault.publicKey));
+
+    expect(vault.enrollments).toBe(1);
+    expect(state()).toMatchObject({
+      workspaceId: "ws_1",
+      appId: "mail",
+      accessToken: "access-1",
+    });
+    expect(
+      fs.statSync(path.join(dir, ".agent-native", "an-vault.json")).mode &
+        0o777,
+    ).toBe(0o600);
+  });
+
+  it("leaves the code in the env when the app waits out the delay, and enrolls later", async () => {
+    vault.pollAnswers.push({ ...APPROVED, activatesAt: later(86_400_000) });
+    await run("connect", ...connectArgs);
+    expect(vault.enrollments).toBe(0);
+    expect(env()).toContain(
+      `${AN_VAULT_ENV.enrollmentCode}=anv_ec_placeholder`,
+    );
+    expect(out.join("\n")).toContain("agent-native vault status");
+
+    now = new Date(NOW.getTime() + 86_400_000);
+    out = [];
+    await run("status");
+    expect(err).toEqual([]);
+    expect(vault.enrollments).toBe(1);
+    expect(env()).not.toContain(AN_VAULT_ENV.enrollmentCode);
+    expect(out.join("\n")).toMatch(/App: +mail$/m);
+    expect(out.join("\n")).toMatch(/Workspace: +ws_1$/m);
+  });
+
+  it("writes nothing when the request is denied", async () => {
+    vault.pollAnswers.push({ status: "denied" });
+    await run("connect", ...connectArgs);
+    expect(process.exitCode).toBe(1);
+    expect(err.join("\n")).toContain("denied");
+    expect(env()).toBe("OTHER=kept\n");
+  });
+
+  it("refuses to connect twice, and re-enrolls the connected app with a new key", async () => {
+    vault.pollAnswers.push(APPROVED);
+    await run("connect", ...connectArgs);
+    const firstKey = /APP_KEY=(\S+)/.exec(env())?.[1];
+    expect(firstKey).toMatch(/\S/);
+
+    await run("connect", ...connectArgs);
+    expect(process.exitCode).toBe(1);
+    expect(err.join("\n")).toContain("already connected as mail in ws_1");
+
+    process.exitCode = undefined;
+    err = [];
+    vault.pollAnswers.push(APPROVED);
+    await run("connect", "--reenroll", ...connectArgs);
+    expect(err).toEqual([]);
+    expect(vault.requests.at(-2)?.body).toMatchObject({
+      appId: "mail",
+      workspaceId: "ws_1",
+    });
+    expect(out.join("\n")).toContain("Re-enrolling mail in workspace acme");
+    const secondKey = /APP_KEY=(\S+)/.exec(env())?.[1];
+    expect(secondKey).not.toBe(firstKey);
+    expect(vault.enrollments).toBe(2);
+    expect(state().accessToken).toBe("access-2");
+  });
+});
+
+describe("vault connect in a workspace", () => {
+  let root: string;
+  let appDir: string;
+
+  beforeEach(() => {
+    root = path.join(dir, "acme-workspace");
+    appDir = path.join(root, "apps", "mail");
+    fs.mkdirSync(appDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(root, "package.json"),
+      JSON.stringify({
+        name: "acme-workspace",
+        "agent-native": { workspaceCore: "@acme/core" },
+      }),
+    );
+    fs.writeFileSync(path.join(root, ".env"), "OTHER=kept\n");
+    fs.writeFileSync(
+      path.join(appDir, "package.json"),
+      JSON.stringify({ name: "mail" }),
+    );
+  });
+
+  it("refuses to run at the workspace root and sends nothing", async () => {
+    await runIn(root, "connect", "--admin-url", ADMIN, "--url", DATA);
+    expect(process.exitCode).toBe(1);
+    expect(err).toEqual([
+      "This folder is the agent-native workspace root. Run `agent-native vault connect` from the app's folder, apps/<app-id>.",
+    ]);
+    expect(vault.requests).toEqual([]);
+    expect(fs.readFileSync(path.join(root, ".env"), "utf8")).toBe(
+      "OTHER=kept\n",
+    );
+  });
+
+  it("connects from apps/<app-id>, naming the workspace after its root folder", async () => {
+    vault.pollAnswers.push(APPROVED);
+    await runIn(appDir, "connect", "--admin-url", ADMIN, "--url", DATA);
+    expect(err).toEqual([]);
+    expect(vault.requests[0]?.body).toMatchObject({
+      appId: "mail",
+      workspace: "acme-workspace",
+    });
+    expect(fs.readFileSync(path.join(appDir, ".env"), "utf8")).toMatch(
+      new RegExp(`^${AN_VAULT_ENV.appId}=mail$`, "m"),
+    );
+  });
+});
+
+describe("vault items", () => {
+  beforeEach(async () => {
+    vault.pollAnswers.push(APPROVED);
+    await run("connect", ...connectArgs);
+    out = [];
+  });
+
+  it("writes, reads, lists and deletes app items as the org's owner", async () => {
+    await run("set", "HELLO", "world");
+    await run("get", "HELLO");
+    await run("set", "PIPED");
+    await run("list");
+    await run("delete", "HELLO", "--org", "acme-org");
+
+    expect(err).toEqual([]);
+    expect(out).toContain("world");
+    expect(vault.items.get("PIPED")).toBe("from-stdin");
+    expect(vault.items.has("HELLO")).toBe(false);
+    expect(out.join("\n")).toMatch(/PIPED +\(version 1/);
+    const itemCalls = vault.dataCalls.filter((c) =>
+      c.path.startsWith("/v1/api/"),
+    );
+    expect(itemCalls.slice(0, 3)).toEqual([
+      {
+        method: "POST",
+        path: "/v1/api/principals",
+        claims: { org: "dev", role: "owner" },
+      },
+      {
+        method: "POST",
+        path: "/v1/api/principals",
+        claims: { org: "dev", role: "owner" },
+      },
+      {
+        method: "PUT",
+        path: "/v1/api/items/app/HELLO",
+        claims: { org: "dev", role: "owner" },
+      },
+    ]);
+    expect(itemCalls.at(-1)?.claims).toEqual({
+      org: "acme-org",
+      role: "owner",
+    });
+  });
+
+  it("refreshes an expiring access token and saves the rotated refresh token first", async () => {
+    now = new Date(NOW.getTime() + 15 * 60_000);
+    await run("set", "HELLO", "world");
+    expect(err).toEqual([]);
+    expect(vault.refreshes).toBe(1);
+    expect(state()).toMatchObject({
+      accessToken: "access-2",
+      refreshToken: "refresh-2",
+    });
+  });
+
+  it("reports a missing item as a failure, not an empty value", async () => {
+    await run("get", "MISSING");
+    expect(process.exitCode).toBe(1);
+    expect(out).toEqual([]);
+    expect(err.join("\n")).toContain("not_found");
+  });
+});
