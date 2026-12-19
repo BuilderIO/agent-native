@@ -48,6 +48,10 @@ it.each(mods.filter(hasModDetail))(
     );
     const heroes = container.querySelectorAll('figure img[loading="eager"]');
     expect(heroes).toHaveLength(1);
+    const badge = heroes[0]
+      ?.closest("a")
+      ?.querySelector('img[src^="/store-preview/icons/"]');
+    expect(badge?.getAttribute("alt")).toBe("");
     expect(heroes[0]?.getAttribute("decoding")).toBe("async");
     expect(heroes[0]?.closest("a")?.getAttribute("href")).toBe(
       heroes[0]?.getAttribute("src"),
@@ -72,6 +76,36 @@ it.each(mods.filter(hasModDetail))(
   },
 );
 
+const galleries = mods.flatMap((mod) => {
+  const detail = modDetail(mod);
+  return detail && "id" in detail && detail.secondary
+    ? [{ mod, detail, second: detail.secondary }]
+    : [];
+});
+it.each(galleries)(
+  "switches $mod.id screenshots and opens the selected original",
+  ({ mod, detail, second }) => {
+    render(
+      <MemoryRouter>
+        <StoreModDetail mod={mod} />
+      </MemoryRouter>,
+    );
+
+    expect(missingFiles([second.screenshot])).toEqual([]);
+    const primary = screen.getByRole("button", { name: detail.alt });
+    const next = screen.getByRole("button", { name: second.alt });
+    fireEvent.click(next);
+    expect(next.getAttribute("aria-pressed")).toBe("true");
+    expect(
+      screen.getByRole("link", { name: second.alt }).getAttribute("href"),
+    ).toBe(second.screenshot);
+    fireEvent.click(primary);
+    expect(primary.getAttribute("aria-pressed")).toBe("true");
+    expect(
+      screen.getByRole("link", { name: detail.alt }).getAttribute("href"),
+    ).toBe(detail.screenshot);
+  },
+);
 it.each([
   ["figcraft-compare-gaps", "openpencil-spacing-guides"],
   ["figcraft-merge-shades", "openpencil-merge-shades"],

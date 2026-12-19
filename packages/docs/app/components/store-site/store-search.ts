@@ -35,7 +35,6 @@ export function useModSearch(term: string) {
       modName(mod.id),
       modSummary(mod.id),
       ...alternativesForApp(mod.app).map(({ name }) => name),
-      detail?.alternative ?? "",
       detail && "id" in detail
         ? t(`store.modGuides.${detail.id}.task`, { defaultValue: detail.task })
         : "",

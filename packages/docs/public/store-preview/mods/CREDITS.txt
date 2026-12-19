@@ -37,6 +37,7 @@ univer-agent-mentions.webp
   Local Univer Sheets forecast with and without Agent mentions, with a sample reply.
 
 univer-formula-auditor.webp
+univer-formula-auditor-detail.webp
   Local Univer Sheets build with Audit formulas enabled on a sample sales forecast and project budget.
 
 univer-unpivot-columns.webp
@@ -46,6 +47,7 @@ openpencil-remap-fonts.webp
   Local OpenPencil build with Remap fonts enabled on a synthetic design festival poster series.
 
 pdfcraft-find-blanks.webp
+pdfcraft-find-blanks-detail.webp
   Local PDFCraft build with Find blanks enabled on a synthetic duplex scan of purchasing records.
 
 univer-match-names.webp
@@ -55,6 +57,7 @@ openslide-speaker-notes.webp
   Captured from the local Open Slide build with Rehearse slide timing enabled using a synthetic board deck.
 
 openslide-print-handouts.webp
+openslide-print-handouts-detail.webp
   Product Launch Brief in a local Open Slide build with Print handouts enabled.
 
 openslide-loop-slides.webp
@@ -68,6 +71,32 @@ mailspring-smart-followups.webp
 
 mailspring-check-recipients.webp
   Captured in Mailspring with Check recipients and fictional mail.
+
+Additional workflow images from the Agent-Native Desktop Store
+
+appflowy-export-markdown-detail.webp
+  Sample release plan exported as Markdown.
+
+dbeaver-copy-mermaid-detail.webp
+  Local sample database with customers, orders and receipts.
+
+excalidraw-paste-table-detail.webp
+  Sample May release plan on the Excalidraw canvas.
+
+opendaw-strip-silence-detail.webp
+  Multitrack example with six separate lead vocal clips.
+
+openpencil-merge-shades-detail.webp
+  Sample icon grid with a shared gray fill.
+
+photocraft-separate-texture-detail.webp
+  The PhotoCraft mod uses a procedurally generated citrus surface with water droplets.
+
+zed-compare-syntax-detail.webp
+  Synthetic syntax comparison captured in Zed 1.33.0 in an isolated profile.
+
+code-server-vertical-tabs-detail.webp
+  Code OSS with the sample orbits project split across two editor groups.
 
 The Agent-Native Desktop Store supplied the mod icons and sample workspaces.
 The five Agent mentions examples show sample comments and simulated replies.

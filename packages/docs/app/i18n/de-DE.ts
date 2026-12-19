@@ -149,6 +149,8 @@ const deDE = {
         workflow:
           "Öffne das Menü neben einer Seite oder einem Bereich und wähle Export Markdown. Lege einen Zielordner für den neuen Ordner fest und prüfe in einem Texteditor Überschriften, Listen und Codeblöcke. Für den gesamten Arbeitsbereich beginnst du unter Settings in Manage data. Datenbanken und Anhänge bleiben in AppFlowy.",
         alt: "Der Befehl Export Markdown neben einem Veröffentlichungsplan mit Checkliste und Tabelle.",
+        detailAlt:
+          "Neben dem Markdown-Dateibaum zeigt Release plan.md die exportierte Checkliste, die Tabelle zur Einführung und einen Codeblock.",
         link: "AppFlowy-Nutzer zum Exportieren einer Notizsammlung",
       },
       "dbeaver-copy-mermaid": {
@@ -156,6 +158,8 @@ const deDE = {
         workflow:
           "Wähle verwandte Tabellen im Datenbanknavigator von DBeaver, klicke mit der rechten Maustaste und wähle Copy Mermaid. Vergleiche das Diagramm mit dem erzeugten Markdown vor dem Einfügen in deine README. Wenn sich eine Spalte ändert, kannst du das Diagramm als Text direkt neben dem Code bearbeiten.",
         alt: "Teams, Projekte und Meilensteine, verbunden über Fremdschlüssel, neben dem Mermaid-Quelltext.",
+        detailAlt:
+          "DBeaver zeigt das Diagramm für Kunden, Bestellungen und Belege neben dem Mermaid-Code und bestätigt das Kopieren in die Zwischenablage.",
         link: "Eine Bitte um Mermaid-Diagramme in DBeaver",
       },
       "excalidraw-highlight-words": {
@@ -170,6 +174,8 @@ const deDE = {
         workflow:
           "Kopiere einen Bereich mit Spaltenüberschriften, füge ihn auf die Leinwand ein und wähle Table. Doppelklicke eine Zelle und drücke Enter, um ihren Text zu bearbeiten. Du kannst das ganze Raster verschieben, wenn sich der Plan ändert, und später trotzdem einen einzelnen Meilenstein aktualisieren.",
         alt: "Ein Einfügedialog zeigt eine Projektübersicht mit getrennten Optionen für Text und Table.",
+        detailAlt:
+          "Auf der Excalidraw-Zeichenfläche zeigt die eingefügte Tabelle zum Mai-Release die Arbeitsbereiche, Verantwortlichen, Meilensteine und den jeweiligen Status.",
         link: "Die Bitte der Excalidraw-Community um bearbeitbare Tabellen",
       },
       "figcraft-compare-gaps": {
@@ -215,6 +221,8 @@ const deDE = {
         workflow:
           "Klicke mit der rechten Maustaste auf einen Audiobereich und wähle Strip silence. Prüfe die schraffierten Lücken vor dem Anwenden der Bearbeitung. Senke Threshold, um eine leise Silbe zu behalten, erhöhe Min gap für einen kurzen Atemzug und passe Fade an, um die Schnitte weicher zu gestalten. Die übrigen Phrasen bleiben mit den anderen Spuren im Takt.",
         alt: "Eine Gesangswellenform, geteilt in sechs Phrasen, mit Reglern für Threshold, Min gap und Fade.",
+        detailAlt:
+          "In openDAW liegen sechs einzelne Gesangsclips über durchgehenden Spuren für Begleitgesang, E-Piano, Bass und Schlagzeug.",
         link: "Wie Ableton-Nutzer Pausen aus aufgenommenen Clips schneiden",
       },
       "openpencil-merge-shades": {
@@ -222,6 +230,8 @@ const deDE = {
         workflow:
           "Wähle die Icon-Rahmen und wähle Edit → Merge shades. OpenPencil vergleicht sichtbare Vollflächen und Konturen und nutzt dann den häufigsten Farbton jeder Gruppe. Prüfe die Konturen vor den Hintergründen. War ein feiner Unterschied gewollt, mache das Zusammenführen in einem Schritt rückgängig.",
         alt: "Sechs ausgewählte Navigationsicons mit passenden kohlegrauen Hintergründen und weißen Konturen.",
+        detailAlt:
+          "Die sechs ausgewählten Symbolhintergründe in OpenPencil haben jetzt denselben Grauton (#404040).",
         link: "Eine Figma-Diskussion zum Bereinigen ähnlicher Farben",
       },
       "openpencil-remap-fonts": {
@@ -258,6 +268,8 @@ const deDE = {
         workflow:
           "Öffne Download und wähle Print handouts. Jede A4-Seite verbindet drei Folienminiaturen mit acht linierten Zeilen pro Folie. Speichere zuerst ein PDF, um kleine Diagrammbeschriftungen zu prüfen, und drucke dann Exemplare für den Raum. Eine kurze letzte Seite behält denselben Platz zum Schreiben.",
         alt: "Zwei Handout-Seiten mit Folienminiaturen links und liniertem Platz für Notizen rechts.",
+        detailAlt:
+          "Im Exportmenü von Open Slide ist über der Präsentation „Product Launch Brief“ der Befehl „Print handouts“ hervorgehoben.",
         link: "PowerPoint-Nutzer zum Freihalten von Platz für handschriftliche Notizen",
       },
       "pdfcraft-find-blanks": {
@@ -265,6 +277,8 @@ const deDE = {
         workflow:
           "Wähle Edit → Pages → Find blank pages. PDFCraft prüft den Scan lokal und markiert vermutete Leerseiten. Sieh dir die markierten Miniaturen nach blassen Unterschriften, Bleistiftspuren oder einem kurzen letzten Absatz an. Wähle Seiten ab, die du behalten musst, bevor du den Rest gemeinsam löschst.",
         alt: "Der Befehl Find blank pages im Menü mit den PDF-Seitenminiaturen.",
+        detailAlt:
+          "PDFCraft zeigt eine Musterbestellung neben einer leeren gescannten Seite. In der Miniaturansicht sind die Seiten 2, 4 und 6 ausgewählt.",
         link: "Wie Acrobat-Nutzer leere Seiten in Scans behandeln",
       },
       "photocraft-separate-texture": {
@@ -272,6 +286,8 @@ const deDE = {
         workflow:
           "Wähle eine sichtbare Pixelebene in einem 8-bit RGB-Foto und wähle Image → Separate texture. Erhöhe in der Tone-Vorschau Radius, bis feine Details verschwinden, größere Kanten aber scharf bleiben. Wechsle zu Texture, um die Details zu prüfen, wende dann die Trennung an und retuschiere beide Ebenen unabhängig.",
         alt: "Eine Nahaufnahme von Orangenschale mit der Tone-Vorschau und einem Trennungsradius von drei Pixeln.",
+        detailAlt:
+          "PhotoCraft zeigt das Zitrusfoto. Über dem ursprünglichen Hintergrund liegen die Ebenen „Texture“ und „Tone“ in der Gruppe „Frequency Separation“.",
         link: "Retuscheure im Gespräch über Frequenztrennung in Photoshop",
       },
       "squoosh-limit-size": {
@@ -293,6 +309,8 @@ const deDE = {
         workflow:
           "Wähle die Summe und wähle Formulas → Audit formulas. Lies die Zwischenwerte in der Seitenleiste, um zum ersten unerwarteten Ergebnis zu gelangen. Folge Precedents, um zu sehen, welche Zellen die Formel speisen, und prüfe dann Dependents, welche anderen Summen eine Korrektur betreffen würde.",
         alt: "Eine Umsatzprognose mit hervorgehobenen Zellen einer Berechnung neben Formel und Ergebnis.",
+        detailAlt:
+          "Univer führt die Formel für die Reserve in F9 auf die Projektzwischensummen und einen Satz von 7,5 % zurück. Das davon abhängige Gesamtbudget ist hervorgehoben.",
       },
       "univer-match-names": {
         task: "Firmennamen über zwei Listen abgleichen",
@@ -324,6 +342,8 @@ const deDE = {
         workflow:
           "Öffne eine Datei mit lokalen Änderungen und führe Compare syntax aus dem Task Runner von Zed aus oder drücke ⌥⇧⌘D. Prüfe die Änderungen gegen Git HEAD. Eine geänderte Berechnung fällt auf, selbst nachdem ein Formatter die ganze Datei umbrochen hat. Der Task nutzt Difftastic, wenn installiert.",
         alt: "Eine TypeScript-Datei über einem Syntaxvergleich, der den geänderten Ausdruck isoliert.",
+        detailAlt:
+          "Zed meldet für pricing.ts keine Syntaxänderungen, nachdem es 57 Zeilen mit reinen Formatierungsänderungen ausgeblendet hat.",
         link: "Zed-Nutzer bitten um Unterstützung für Difftastic",
       },
       "zed-open-workspace": {
@@ -345,6 +365,8 @@ const deDE = {
         workflow:
           "Öffne die Tabs-Ansicht in der Seitenleiste und tippe einen Teil eines Dateinamens in Filter open tabs. Die Ergebnisse bleiben nach Editor gruppiert, sodass du zwei Dateien namens index.ts anhand ihrer Gruppe unterscheiden kannst. Wähle den Eintrag, um zur Datei zurückzukehren.",
         alt: "Eine vertikale Liste offener TypeScript-Dateien, geteilt in zwei Editorgruppen neben der aktiven Datei.",
+        detailAlt:
+          "Die Seitenleiste „Tabs“ gruppiert sechs Dateien nach Editorbereich. orbit.ts und planets.ts sind nebeneinander geöffnet.",
       },
       "excalidraw-export-grid": {
         task: "Zeichnung mit Raster exportieren",
@@ -613,7 +635,6 @@ const deDE = {
       },
     },
     modDetail: {
-      alternativeTitle: "Alternative zu {{product}}",
       narrationExample:
         "Die Nahaufnahme zeigt das separate Narration-Bedienfeld mit Beispieluntertiteln und simuliertem Ton.",
       before: "Vorher",
@@ -624,8 +645,6 @@ const deDE = {
         "Vergleiche in OCR Verify den eingebetteten Text mit einem neuen Scan. Behalte die Rechnungsnummer, wähle den korrigierten Gesamtbetrag und übernimm die Änderungen.",
       hyperframes:
         "Wähle in „Narration“ einen Untertitel aus, bearbeite die Zeile und wähle eine Aufnahme. Hör dir beide Aufnahmen an und prüfe, ob die neue vor dem nächsten Einsatz endet. Übernimm die Änderung, um Text und Ton zusammen zu aktualisieren.",
-      alternative:
-        "Diese Mod läuft in {{app}}. {{product}} bleibt unverändert.",
       toolbarDiscussion:
         "Warum sich Figma-Nutzer eine Werkzeugleiste am oberen Rand wünschen",
       customize:

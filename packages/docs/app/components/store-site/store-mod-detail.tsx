@@ -4,7 +4,6 @@ import { Link } from "react-router";
 
 import { TabItem } from "../website-redesign/ds/tab-item";
 import { apps } from "./store-content";
-import { modHostText } from "./store-listing-copy";
 import {
   modDetail,
   type ModArtwork,
@@ -15,7 +14,7 @@ import { modIcon, type Mod } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { storeModPath } from "./store-pages";
 import { useStorePath } from "./store-site-flag";
-import { StoreScreenshot } from "./store-tiles";
+import { AppIcon, StoreScreenshot } from "./store-tiles";
 
 export function ModCloseUp({
   detail,
@@ -79,7 +78,25 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   if (!detail || !app) return null;
 
   const name = copy.name(mod.id);
-  const host = modHostText(app, detail.alternative, t);
+
+  const secondary = "id" in detail ? detail.secondary : undefined;
+  const frames =
+    "id" in detail && secondary
+      ? ([
+          {
+            src: detail.screenshot,
+            alt: t(`store.modGuides.${detail.id}.alt`, {
+              defaultValue: detail.alt,
+            }),
+          },
+          {
+            src: secondary.screenshot,
+            alt: t(`store.modGuides.${detail.id}.detailAlt`, {
+              defaultValue: secondary.alt,
+            }),
+          },
+        ] as const)
+      : undefined;
   const sister = "id" in detail ? detail.sister : undefined;
   const sibling = sister && apps.find((entry) => entry.id === sister.app);
   return (
@@ -97,13 +114,18 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
           />
           <div className="min-w-0">
             <h1 className="m-0 text-balance text-[length:var(--b-t-heading-3)] font-medium leading-tight tracking-[-0.035em]">
-              {name}
+              {"id" in detail
+                ? t(`store.modGuides.${detail.id}.task`, {
+                    defaultValue: detail.task,
+                  })
+                : name}
             </h1>
+            {"id" in detail && <span className="text-sm">{name} · </span>}
             <Link
               className="text-sm underline underline-offset-4"
               to={path(`/apps/store/${app.id}`)}
             >
-              {host}
+              {app.name}
             </Link>
           </div>
         </div>
@@ -119,11 +141,6 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
       {"id" in detail ? (
         <figure className="m-0 grid min-w-0 items-center gap-5 lg:grid-cols-[2fr_3fr] lg:gap-10">
           <figcaption className="flex min-w-0 max-w-prose flex-col items-start gap-4 lg:col-start-1 lg:row-start-1">
-            <h2 className="m-0 text-balance text-2xl font-medium leading-tight">
-              {t(`store.modGuides.${detail.id}.task`, {
-                defaultValue: detail.task,
-              })}
-            </h2>
             <p className="m-0 text-base leading-relaxed">
               {t(`store.modGuides.${detail.id}.workflow`, {
                 defaultValue: detail.workflow,
@@ -163,25 +180,36 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
             )}
           </figcaption>
           <div className="min-w-0 lg:col-start-2 lg:row-start-1">
-            <ComparisonTabs key={mod.id} name={name} enabled={!!detail.before}>
+            <ComparisonTabs
+              key={mod.id}
+              name={name}
+              enabled={!!detail.before}
+              thumbnails={frames}
+            >
               {(before) => {
-                const frame = before && detail.before ? detail.before : detail;
+                const frame = before
+                  ? (detail.before ?? secondary ?? detail)
+                  : detail;
                 return (
                   <a
                     href={frame.screenshot}
-                    className="block min-w-0 cursor-zoom-in rounded-xl"
+                    className="relative block min-w-0 cursor-zoom-in rounded-xl"
                   >
                     <StoreScreenshot
                       hero
                       src={frame.screenshot}
                       width={frame.width}
                       height={frame.height}
-                      alt={t(
-                        `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
-                        { defaultValue: frame.alt },
-                      )}
+                      alt={
+                        frames?.[before ? 1 : 0].alt ??
+                        t(
+                          `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
+                          { defaultValue: frame.alt },
+                        )
+                      }
                       className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
                     />
+                    <HostBadge app={app} />
                   </a>
                 );
               }}
@@ -193,30 +221,67 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
           <h2 className="m-0 max-w-prose text-balance text-2xl font-medium leading-tight">
             {copy.summary(mod.id)}
           </h2>
-          <ModComparison
-            key={mod.id}
-            detail={detail}
-            name={name}
-            appName={app.name}
-          />
+          <ModComparison key={mod.id} detail={detail} name={name} app={app} />
         </>
       )}
     </article>
   );
 }
 
+function HostBadge({ app }: { app: (typeof apps)[number] }) {
+  return (
+    <span className="pointer-events-none absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 rounded-xl bg-[var(--b-bg-raised)] p-1 shadow-md">
+      <AppIcon app={app} size={32} />
+    </span>
+  );
+}
+
 function ComparisonTabs({
   name,
   enabled = true,
+  thumbnails,
   children,
 }: {
   name: string;
   enabled?: boolean;
+  thumbnails?:
+    | readonly [{ src: string; alt: string }, { src: string; alt: string }]
+    | undefined;
   children: (before: boolean) => ReactNode;
 }) {
   const t = useT();
   const panel = useId();
   const [before, showBefore] = useState(false);
+  if (thumbnails)
+    return (
+      <div className="flex min-w-0 flex-col gap-5">
+        {children(before)}
+        <div
+          className="flex justify-center gap-3"
+          role="group"
+          aria-label={name}
+        >
+          {thumbnails.map(({ src, alt }, index) => (
+            <button
+              key={src}
+              type="button"
+              aria-pressed={before === (index === 1)}
+              onClick={() => showBefore(index === 1)}
+              className="cursor-pointer rounded-lg border border-solid border-[var(--b-border-subtle)] p-0.5 opacity-70 hover:opacity-100 aria-pressed:opacity-100 aria-pressed:outline aria-pressed:outline-offset-2"
+            >
+              <img
+                src={src}
+                alt={alt}
+                width={80}
+                height={50}
+                className="block rounded-md"
+                loading="lazy"
+              />
+            </button>
+          ))}
+        </div>
+      </div>
+    );
   if (!enabled) return children(false);
   return (
     <div className="flex min-w-0 flex-col gap-3">
@@ -253,11 +318,11 @@ function ComparisonTabs({
 function ModComparison({
   detail,
   name,
-  appName,
+  app,
 }: {
   detail: ModComparisonDetail;
   name: string;
-  appName: string;
+  app: (typeof apps)[number];
 }) {
   const t = useT();
   return (
@@ -303,14 +368,17 @@ function ModComparison({
               className={`col-start-1 row-start-1 grid min-w-0 cursor-zoom-in items-center gap-4 rounded-xl md:grid-cols-[2fr_3fr] ${theme ? "theme-img-" + theme : ""}`}
             >
               <ModCloseUp detail={detail} src={src} before={before} />
-              <StoreScreenshot
-                hero={theme !== "dark"}
-                src={src}
-                width={detail.width}
-                height={detail.height}
-                alt={`${appName} · ${description}`}
-                className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)]"
-              />
+              <span className="relative block min-w-0">
+                <StoreScreenshot
+                  hero={theme !== "dark"}
+                  src={src}
+                  width={detail.width}
+                  height={detail.height}
+                  alt={`${app.name} · ${description}`}
+                  className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)]"
+                />
+                <HostBadge app={app} />
+              </span>
             </a>
           ));
         }}

@@ -16,6 +16,7 @@ import { mods } from "./store-mods-data";
 import {
   buildStorePages,
   publicMod,
+  storeModPage,
   storeModPath,
   storeSharePath,
 } from "./store-pages";
@@ -31,24 +32,6 @@ afterEach(cleanup);
 const site = "https://www.agent-native.com";
 const { hasModDetail, isModIndexable, modDetail } = eligibility;
 const published = mods.filter(hasModDetail);
-const comparisonPaths = new Map([
-  ["univer", "/apps/alternatives/excel/"],
-  ["openslide", "/apps/alternatives/powerpoint/"],
-  ["figcraft", "/apps/alternatives/figma/"],
-  ["openpencil", "/apps/alternatives/figma/"],
-  ["photocraft", "/apps/alternatives/photoshop/"],
-  ["pdfcraft", "/apps/alternatives/acrobat/"],
-  ["excalidraw", "/apps/alternatives/miro/"],
-  ["ghostty", "/apps/alternatives/warp/"],
-  ["opendaw", "/apps/alternatives/ableton-live/"],
-  ["appflowy", "/apps/alternatives/notion/"],
-  ["squoosh", "/apps/alternatives/tinypng/"],
-  ["zen", "/apps/alternatives/arc/"],
-  ["dbeaver", "/apps/alternatives/datagrip/"],
-  ["zed", "/apps/alternatives/cursor/"],
-  ["code-server", "/apps/alternatives/vs-code/"],
-]);
-
 it.each(published)(
   "opens the exact mod from $id with unrelated query parameters",
   async (mod) => {
@@ -60,9 +43,11 @@ it.each(published)(
     );
     try {
       render(<RouterProvider router={router} />);
+      // oracle-change: A guide leads with the task and identifies the command below.
+      const detail = storeModPage(mod).detail;
       expect(
         (await screen.findByRole("heading", { level: 1 })).textContent,
-      ).toBe(modName(mod.id));
+      ).toBe("id" in detail ? detail.task : modName(mod.id));
       const head = meta({
         loaderData: { mod },
         matches: [],
@@ -95,11 +80,10 @@ it.each(published)(
               anchor.getAttribute("href") === "/apps/store/" + mod.app + "/",
           ),
       ).toBe(true);
+      // oracle-change: App pages own comparisons. Feature pages link to the host.
       expect(
-        screen
-          .queryByRole("link", { name: "alternatives.title" })
-          ?.getAttribute("href"),
-      ).toBe(comparisonPaths.get(mod.app));
+        screen.queryByRole("link", { name: "alternatives.title" }),
+      ).toBeNull();
       const encoded = mod.id.replaceAll("-", "%2D");
       const old = new URL(
         site +
@@ -193,24 +177,25 @@ it("indexes only complete records and uses each original screenshot for sharing"
   }
 });
 
-it.each(published.filter((mod) => modDetail(mod)?.alternative))(
-  "names the commercial alternative in titles and descriptions for $id",
-  (mod) => {
-    const product = modDetail(mod)?.alternative;
-    if (!product) throw new Error(mod.id);
-    const content = expect.stringContaining(product);
-    expect(storeModMeta(mod, undefined, true)).toEqual(
-      expect.arrayContaining([
-        { title: content },
-        { property: "og:title", content },
-        { name: "twitter:title", content },
-        { name: "description", content },
-        { property: "og:description", content },
-        { name: "twitter:description", content },
-      ]),
-    );
-  },
-);
+// oracle-change: Comparison intent belongs to app pages. Mod snippets describe the task.
+it.each(published)("keeps $id focused on its own workflow", (mod) => {
+  const { title, description, detail, name, app } = storeModPage(mod);
+  const task = "id" in detail ? detail.task : name;
+  expect(title).toBe(task.includes(app.name) ? task : task + " · " + app.name);
+  expect(description.length).toBeGreaterThan(0);
+  expect(description).toBe(modSummary(mod.id));
+  expect(title + " " + description).not.toMatch(/alternative to/i);
+  expect(storeModMeta(mod, undefined, true)).toEqual(
+    expect.arrayContaining([
+      { title },
+      { property: "og:title", content: title },
+      { name: "twitter:title", content: title },
+      { name: "description", content: description },
+      { property: "og:description", content: description },
+      { name: "twitter:description", content: description },
+    ]),
+  );
+});
 
 it("returns a 404 for missing and unillustrated slugs", () => {
   const request = new Request(site + "/apps/mods/unknown/");
@@ -238,11 +223,16 @@ it("publishes an eligible record in the sitemap input, both related mirrors and 
       "](" + path + ")",
     );
   }
-  for (const source of [path, "/apps/store/figcraft/"]) {
-    expect(pages.find((page) => page.path === source)?.markdown).toContain(
-      "](/apps/alternatives/figma/)",
-    );
-  }
+  // oracle-change: Markdown follows the same mod → app → comparison path.
+  expect(pages.find((page) => page.path === path)?.markdown).not.toContain(
+    "/apps/alternatives/",
+  );
+  expect(pages.find((page) => page.path === path)?.markdown).toContain(
+    "](/apps/store/figcraft/)",
+  );
+  expect(
+    pages.find((page) => page.path === "/apps/store/figcraft/")?.markdown,
+  ).toContain("](/apps/alternatives/figma/)");
   expect(buildStorePages("false")).toEqual([]);
   const tags = storeModMeta(mod, "de-de", true, deDE.store);
   expect(tags).toContainEqual(

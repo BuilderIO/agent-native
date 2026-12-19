@@ -14,7 +14,7 @@ import {
   storeApps,
 } from "./store-content";
 import { storeDownloadHash } from "./store-destination";
-import { listingCopy, listingText, modHostText } from "./store-listing-copy";
+import { listingCopy, listingText } from "./store-listing-copy";
 import {
   hasPublicModPage,
   isModIndexable,
@@ -51,31 +51,11 @@ export function storeModPage(mod: Mod, copy = enUS.store) {
     throw new Error("Missing Store mod detail for " + mod.id);
   const names: Partial<Record<Mod["id"], string>> = copy.modNames;
   const name = names[mod.id] ?? modName(mod.id);
-  const host = modHostText(app, detail.alternative, copy);
-  const title = [
-    "id" in detail ? detail.task : name,
-    app.name,
-    detail.alternative
-      ? copy.modDetail.alternativeTitle.replace(
-          "{{product}}",
-          detail.alternative,
-        )
-      : "Agent-Native",
-  ].join(" · ");
+  const task = "id" in detail ? detail.task : name;
+  const title = task.includes(app.name) ? task : task + " · " + app.name;
   const summaries: Partial<Record<Mod["id"], string>> = copy.modSummaries;
-  const summary = summaries[mod.id] ?? modSummary(mod.id);
-  const description =
-    "id" in detail
-      ? detail.workflow.split(/(?<=[.!?])\s+|(?<=[。।])\s*/u)[0] + " " + host
-      : summary + " " + host;
+  const description = summaries[mod.id] ?? modSummary(mod.id);
   return { path: storeModPath(mod), title, description, name, app, detail };
-}
-
-export function modComparison(mod: Mod) {
-  const product = modDetail(mod)?.alternative;
-  return product
-    ? alternativesForApp(mod.app).find((guide) => guide.name === product)
-    : undefined;
 }
 
 function comparisonLink(
@@ -98,7 +78,6 @@ function modMarkdown(
   messages: Pick<typeof enUS, "store" | "alternatives">,
   locale: DocsLocale,
 ) {
-  const guide = modComparison(mod);
   const path = (href: string) => sitePathForLocale(href, locale);
   const sister = "id" in detail ? detail.sister : undefined;
   const sibling = sister && storeApps.find((entry) => entry.id === sister.app);
@@ -110,8 +89,6 @@ function modMarkdown(
     "# " + title,
     "",
     "id" in detail ? name : (summaries[mod.id] ?? modSummary(mod.id)),
-    "",
-    modHostText(app, detail.alternative, messages.store),
     "",
     detail.workflow,
     ...(mod.app === "univer" ? ["", messages.store.univerLimit] : []),
@@ -129,6 +106,9 @@ function modMarkdown(
         ]
       : []),
     `![${alt}](${detail.screenshot})`,
+    ...("id" in detail && detail.secondary
+      ? ["", `![${detail.secondary.alt}](${detail.secondary.screenshot})`]
+      : []),
     ...("id" in detail && detail.discussion
       ? ["", `[${detail.discussion.label}](${detail.discussion.url})`]
       : []),
@@ -140,9 +120,6 @@ function modMarkdown(
       : []),
     "",
     `[${app.name}](${path(storeAppPage(app).path)}) · [${messages.store.seeAllMods}](${path(modsHub.path)})`,
-    ...(guide
-      ? ["", comparisonLink(guide, messages.alternatives.title, locale)]
-      : []),
     "",
   ].join("\n");
 }

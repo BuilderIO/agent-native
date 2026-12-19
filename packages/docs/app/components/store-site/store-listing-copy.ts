@@ -1,7 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 
 import type enUS from "../../i18n/en-US";
-import type { App } from "./store-content";
 import { listings } from "./store-listing-data";
 
 export type Listing = {
@@ -40,19 +39,6 @@ export function listingText(id: string, copy: StoreCopy) {
     tagline: comparison ?? summary,
     description: comparison ? comparison + " · " + summary : summary,
   };
-}
-
-export function modHostText(
-  app: App,
-  product: string | undefined,
-  copy: StoreCopy,
-) {
-  if (!product) return app.name;
-  return typeof copy === "function"
-    ? copy("store.modDetail.alternative", { app: app.name, product })
-    : copy.modDetail.alternative
-        .replace("{{app}}", app.name)
-        .replace("{{product}}", product);
 }
 
 export function useListingCopy(id: string): Listing | undefined {

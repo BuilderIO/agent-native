@@ -107,6 +107,8 @@ const zhCN = {
         task: "把笔记文件夹导出为 Markdown",
         workflow:
           "打开页面或空间旁的菜单，选择 Export Markdown。选好新文件夹的位置，然后在文本编辑器中打开一个文件，检查标题和列表和代码块。整个工作区请在 Settings 的 Manage data 中开始。数据库和附件会保留在 AppFlowy 中。",
+        detailAlt:
+          "Markdown 文件树旁打开了 Release plan.md，显示导出的清单、发布计划表和代码块。",
         alt: "发布计划旁带清单和表格的 Export Markdown 命令。",
         link: "谈论导出笔记集合的 AppFlowy 用户",
       },
@@ -114,6 +116,8 @@ const zhCN = {
         task: "把数据库图复制到 README",
         workflow:
           "在 DBeaver 的数据库导航器中选择相关表，右键选择 Copy Mermaid。粘贴到 README 前，把图和生成的 Markdown 对照看。列变更时可以在代码旁把图当文本编辑。",
+        detailAlt:
+          "DBeaver 并排显示客户、订单和收据的关系图与 Mermaid 代码，并提示已复制到剪贴板。",
         alt: "Teams 和 projects 和 milestones 由外键连接，旁边是 Mermaid 源码。",
         link: "请求在 DBeaver 中支持 Mermaid 图",
       },
@@ -128,6 +132,8 @@ const zhCN = {
         task: "把表格单元格粘贴为表格",
         workflow:
           "复制带列标题的区域，粘贴到画布上并选择 Table。双击单元格按 Enter 编辑文字。计划变化时可以移动整个网格，之后仍可更新单个里程碑。",
+        detailAlt:
+          "粘贴到 Excalidraw 画布上的五月发布计划表列出了各项工作、负责人、里程碑和进度。",
         alt: "粘贴对话框预览项目进度表，并分开提供 Text 和 Table 选项。",
         link: "请求可编辑表格的 Excalidraw 社区",
       },
@@ -172,6 +178,8 @@ const zhCN = {
         task: "去掉演唱短语之间的静音",
         workflow:
           "右键音频区域，选择 Strip silence。应用编辑前先看阴影间隙。调低 Threshold 保留轻声，调高 Min gap 保留短呼吸，调整 Fade 柔化切口。保留的短语仍与其他轨道对齐。",
+        detailAlt:
+          "openDAW 中，六段独立的主唱音频下方是连续的和声、电钢琴、贝斯和鼓轨道。",
         alt: "六个短语的演唱波形旁有阈值和间隙和淡化控制。",
         link: "谈论从录音片段剪掉停顿的 Ableton 用户",
       },
@@ -179,6 +187,8 @@ const zhCN = {
         task: "在整套图标中统一颜色",
         workflow:
           "选择图标框架，选择 Edit → Merge shades。OpenPencil 会比较可见的纯色填充和描边，用每组最常见的颜色。检查描边与背景的对比。若细微差别是有意保留的，一步就能撤销合并。",
+        detailAlt:
+          "OpenPencil 中选中的六个图标背景都已填充为同一种灰色（#404040）。",
         alt: "六个选中的导航图标，炭灰色背景配白色描边一致。",
         link: "关于整理相似颜色的 Figma 讨论",
       },
@@ -214,6 +224,8 @@ const zhCN = {
         task: "每页三张幻灯片带笔记打印",
         workflow:
           "打开 Download 并选择 Print handouts。每张 A4 页面把三张幻灯片缩略图和每张幻灯片八条横线配在一起。先存 PDF 检查小号图表标签，再打印给会场用的份数。较短的最后一页也留出同样笔记空间。",
+        detailAlt:
+          "Open Slide 在 Product Launch Brief 幻灯片上方展开导出菜单，并突出显示 Print handouts 选项。",
         alt: "两页讲义，左边是幻灯片缩略图，右边是手写笔记留白。",
         link: "谈论留手写笔记空间的 PowerPoint 用户",
       },
@@ -221,6 +233,8 @@ const zhCN = {
         task: "在双面 PDF 扫描中找出空白背面",
         workflow:
           "选择 Edit → Pages → Find blank pages。PDFCraft 会在本地检查扫描并选中疑似空白页。查看选中的缩略图里有无淡签名或铅笔痕或一小段结尾文字。取消选中要保留的页，再一起删除其余页面。",
+        detailAlt:
+          "PDFCraft 并排显示采购订单示例和空白扫描页，缩略图面板中选中了第 2、4、6 页。",
         alt: "PDF 页面缩略图菜单中的 Find blank pages 命令。",
         link: "谈论如何处理扫描空白页的 Acrobat 用户",
       },
@@ -228,6 +242,8 @@ const zhCN = {
         task: "用频率分离分开质感与色调",
         workflow:
           "在 8-bit RGB 照片中选择一个可见像素图层，选择 Image → Separate texture。在 Tone 预览中提高 Radius，直到细部消失但大边缘仍清晰。切到 Texture 检查细节，然后应用并分别修饰两个图层。",
+        detailAlt:
+          "PhotoCraft 显示一张柑橘照片，原始背景上方的 Frequency Separation 组中包含 Texture 和 Tone 两个图层。",
         alt: "橘子皮特写，带 Tone 预览和三像素分离半径。",
         link: "讨论 Photoshop 频率分离的修图师",
       },
@@ -249,6 +265,8 @@ const zhCN = {
         task: "沿公式追溯到输入",
         workflow:
           "选择总计，选择 Formulas → Audit formulas。在侧栏读中间值，找出第一个意外结果。跟随 Precedents 看哪些单元格喂入公式，再看 Dependents 看修正会影响哪些其他总计。",
+        detailAlt:
+          "Univer 显示 F9 中的预备金公式引用了各项目小计和 7.5% 的费率，并突出显示引用 F9 的总预算单元格。",
         alt: "销售预测中，计算用到的单元格在公式和结果旁高亮。",
       },
       "univer-match-names": {
@@ -279,6 +297,7 @@ const zhCN = {
         task: "避开格式噪音看代码差异",
         workflow:
           "打开有本地改动的文件，在 Zed 的任务运行器中运行 Compare syntax，或按 ⌥⇧⌘D。对照 Git HEAD 查看变更。格式化重排了整个文件，改动的计算仍然显眼。安装了 Difftastic 时该任务会使用它。",
+        detailAlt: "忽略 57 行格式变更后，Zed 提示 pricing.ts 的语法没有变化。",
         alt: "TypeScript 文件上方是语法对比，隔离了改动的表达式。",
         link: "请求支持 Difftastic 的 Zed 用户",
       },
@@ -300,6 +319,8 @@ const zhCN = {
         task: "在垂直标签列表中找已打开的编辑器",
         workflow:
           "打开侧栏的 Tabs 视图，在 Filter open tabs 中输入文件名的一部分。结果仍按编辑器分组，所以两个 index.ts 文件可按所属分组区分。选择条目回到文件。",
+        detailAlt:
+          "左侧的竖向 Tabs 栏按编辑器窗格将六个文件分组，orbit.ts 和 planets.ts 并排打开。",
         alt: "垂直列表中打开的 TypeScript 文件分成两个编辑器组，位于活动文件旁。",
       },
       "excalidraw-export-grid": {
@@ -536,7 +557,6 @@ const zhCN = {
       },
     },
     modDetail: {
-      alternativeTitle: "{{product}} 替代方案",
       narrationExample:
         "特写图单独展示了 Narration 面板，使用的是示例字幕和模拟音频。",
       before: "修改前",
@@ -547,7 +567,6 @@ const zhCN = {
         "在 OCR Verify 中比较嵌入文本与新扫描结果。保留发票号码，选择更正后的总额，然后应用更改。",
       hyperframes:
         "在“Narration”中选中一条字幕，编辑该行文字，然后选择一段录音。试听两段录音，确认新录音能在下一个提示点之前播完。应用更改即可同时更新文字和音频。",
-      alternative: "此模组在 {{app}} 中运行，不会更改 {{product}}。",
       toolbarDiscussion: "为什么 Figma 用户希望把工具栏移到顶部",
       customize:
         "在 Agent-Native 中打开模组，选择 Get。如果出现提示，请连接 AI 提供商。",
