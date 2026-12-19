@@ -87,6 +87,21 @@ describe("design planning", () => {
     expect(editorial.style?.params.palette).toBe("sand");
   });
 
+  it("tells the agent when the tone had no preset for the layout", async () => {
+    const fallback = await start.run({
+      ...board,
+      visualIntent: { layout: "hero", tone: "technical" },
+    });
+    expect(fallback.next).toContain(
+      "No hero preset is technical, so this is the nearest minimal one.",
+    );
+    const exact = await start.run({
+      ...board,
+      visualIntent: { layout: "hero", tone: "minimal" },
+    });
+    expect(exact.next).not.toContain("No hero preset");
+  });
+
   it("gives tactile product demos a physical control layout", async () => {
     const plan = await start.run({
       ...board,

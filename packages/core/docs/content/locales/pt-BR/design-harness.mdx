@@ -26,6 +26,8 @@ style.imagery; // image direction for the selected imagery role
 
 `chooseDesignStyle(visualIntent, guides)` mapeia um `visualIntent` (`layout`, `tone` e `colors` opcional) para um estilo resolvido. Quando `visualIntent` está ausente, os guias escolhem um layout. Peça `visualIntent` ao modelo e deixe esta função escolher o preset.
 
+Cada layout só tem presets para alguns tons. Para um tom que o layout não tem, a função usa o tom mais próximo em `nearestTones` que o layout tenha, para que o estilo mantenha o caráter do briefing. `resolveDesignStyle(visualIntent, guides)` retorna esse estilo com seu `layout`, o `tone` do preset escolhido e, quando o tom pedido não tinha preset, `fallback` com `requestedTone` e `tone`. Repasse o fallback ao modelo para que ele siga o tom pedido onde o preset for diferente.
+
 ## Esquemas
 
 Os esquemas de planejamento e de estilo são exportados para uso como esquemas de entrada ou saída de ferramentas: `visualIntentSchema`, `guideIdSchema`, `styleIdSchema`, `styleParamsSchema`, `styleSummarySchema`, `styleOptionsSchema`, `resolvedStyleSchema`, `captureTarget`, `captureWidth` e `captureHeight`.

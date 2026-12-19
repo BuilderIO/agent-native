@@ -26,6 +26,8 @@ style.imagery; // image direction for the selected imagery role
 
 `chooseDesignStyle(visualIntent, guides)` 将 `visualIntent`（`layout`、`tone` 和可选的 `colors`）映射为一个已解析的样式。缺少 `visualIntent` 时，由指南选择布局。让模型输出 `visualIntent`，由这个函数选择预设。
 
+每种布局只为部分语气提供预设。遇到布局没有的语气时，该函数会使用 `nearestTones` 中该布局拥有的最接近的语气，让样式保留需求的风格。`resolveDesignStyle(visualIntent, guides)` 返回该样式及其 `layout`、所选预设的 `tone`；当请求的语气没有预设时，还会返回包含 `requestedTone` 和 `tone` 的 `fallback`。请把 fallback 告诉模型，让它在预设不同之处遵循请求的语气。
+
 ## Schema
 
 规划和样式 schema 已导出，可用作工具的输入或输出 schema：`visualIntentSchema`、`guideIdSchema`、`styleIdSchema`、`styleParamsSchema`、`styleSummarySchema`、`styleOptionsSchema`、`resolvedStyleSchema`、`captureTarget`、`captureWidth`、`captureHeight`。
