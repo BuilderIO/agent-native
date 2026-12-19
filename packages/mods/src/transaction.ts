@@ -6,7 +6,7 @@ import {
   readdirSync,
   rmSync,
 } from "node:fs";
-import { join } from "node:path";
+import { extname, join } from "node:path";
 
 import {
   type Mod,
@@ -17,6 +17,7 @@ import {
 } from "./packages.ts";
 import {
   check,
+  checkoutMatches,
   command,
   Failure,
   git,
@@ -138,19 +139,13 @@ export function project(dir: string) {
   const journal = (id: string) =>
     join(common, "agent-native", "operations", id + ".json");
   const persist = (o: Operation) => save(journal(o.id), o);
-  const active = () =>
-    git(root, ["worktree", "list", "--porcelain"])
-      .split("\n")
-      .includes("branch " + ref);
   function guard(o: Operation) {
     check(
       o.root === root &&
         o.head === head &&
         o.ref === ref &&
-        git(root, ["rev-parse", "HEAD"]) === head &&
-        branch() === name &&
         target() === o.expected &&
-        !active(),
+        checkoutMatches(root, head, name, ref),
       "Stale operation or checked-out result branch",
       3,
     );
@@ -160,7 +155,20 @@ export function project(dir: string) {
     o.result = result;
     persist(o);
     guard(o);
-    git(root, ["update-ref", ref, result, o.expected || "0".repeat(40)]);
+    const decision = command(root, process.execPath, [
+      join(import.meta.dirname, "update-ref" + extname(import.meta.filename)),
+      String(process.pid),
+      ref,
+      result,
+      o.expected || "0".repeat(40),
+      head,
+      name,
+    ]);
+    check(
+      decision.trim() === "commit",
+      "Stale operation or checked-out result branch",
+      3,
+    );
     return {
       operation: o.id,
       ...status(),
