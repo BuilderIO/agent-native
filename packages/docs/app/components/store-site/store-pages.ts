@@ -14,12 +14,13 @@ import {
   storeApps,
 } from "./store-content";
 import { storeDownloadHash } from "./store-destination";
-import { listingCopy, listingText, modHostText } from "./store-listing-copy";
+import { listingCopy, listingText } from "./store-listing-copy";
 import {
   hasPublicModPage,
   isModIndexable,
   modDetail,
 } from "./store-mod-details";
+import { modExample } from "./store-mod-examples";
 import { modName, modSummary } from "./store-mods-copy";
 import { mods, modsForApp, type Mod } from "./store-mods-data";
 import type { useStorePath } from "./store-site-flag";
@@ -51,31 +52,14 @@ export function storeModPage(mod: Mod, copy = enUS.store) {
     throw new Error("Missing Store mod detail for " + mod.id);
   const names: Partial<Record<Mod["id"], string>> = copy.modNames;
   const name = names[mod.id] ?? modName(mod.id);
-  const host = modHostText(app, detail.alternative, copy);
-  const title = [
-    "id" in detail ? detail.task : name,
-    app.name,
-    detail.alternative
-      ? copy.modDetail.alternativeTitle.replace(
-          "{{product}}",
-          detail.alternative,
-        )
-      : "Agent-Native",
-  ].join(" · ");
+  const task = "id" in detail ? detail.task : name;
+  const subject = task === name ? name : name + ": " + task;
+  const title = subject.includes(app.name)
+    ? subject
+    : subject + " · " + app.name;
   const summaries: Partial<Record<Mod["id"], string>> = copy.modSummaries;
-  const summary = summaries[mod.id] ?? modSummary(mod.id);
-  const description =
-    "id" in detail
-      ? detail.workflow.split(/(?<=[.!?])\s+|(?<=[。।])\s*/u)[0] + " " + host
-      : summary + " " + host;
+  const description = summaries[mod.id] ?? modSummary(mod.id);
   return { path: storeModPath(mod), title, description, name, app, detail };
-}
-
-export function modComparison(mod: Mod) {
-  const product = modDetail(mod)?.alternative;
-  return product
-    ? alternativesForApp(mod.app).find((guide) => guide.name === product)
-    : undefined;
 }
 
 function comparisonLink(
@@ -94,11 +78,11 @@ function comparisonLink(
 
 function modMarkdown(
   mod: Mod,
-  { title, app, detail, name }: ReturnType<typeof storeModPage>,
+  { app, detail, name }: ReturnType<typeof storeModPage>,
   messages: Pick<typeof enUS, "store" | "alternatives">,
   locale: DocsLocale,
 ) {
-  const guide = modComparison(mod);
+  const example = modExample(mod.id, locale);
   const path = (href: string) => sitePathForLocale(href, locale);
   const sister = "id" in detail ? detail.sister : undefined;
   const sibling = sister && storeApps.find((entry) => entry.id === sister.app);
@@ -107,17 +91,42 @@ function modMarkdown(
   const alt =
     "id" in detail ? detail.alt : messages.store.modImages[detail.key].after;
   return [
-    "# " + title,
+    "# " + name,
     "",
-    "id" in detail ? name : (summaries[mod.id] ?? modSummary(mod.id)),
+    messages.store.modDetail.host.replace(
+      "{{app}}",
+      `[${app.name}](${path(storeAppPage(app).path)})`,
+    ),
     "",
-    modHostText(app, detail.alternative, messages.store),
+    "## " +
+      ("id" in detail
+        ? detail.task
+        : (summaries[mod.id] ?? modSummary(mod.id))),
+    ...(example ? ["", example.intro] : []),
     "",
     detail.workflow,
     ...(mod.app === "univer" ? ["", messages.store.univerLimit] : []),
     "",
-    ...("openApp" in mod ? [] : [messages.store.modDetail.customize, ""]),
-    `[${messages.store.download}](${path("/download/") + storeDownloadHash({ type: "mod", id: mod.id })})`,
+    ...(example
+      ? [
+          "## " + example.heading,
+          "",
+          example.example,
+          "",
+          ...(example.sample
+            ? ["~~~" + (example.language ?? "tsv"), example.sample, "~~~", ""]
+            : []),
+        ]
+      : []),
+    ...("openApp" in mod
+      ? [
+          messages.store.modDetail.selectMod
+            .replace("{{app}}", app.name)
+            .replace("{{name}}", name),
+          "",
+        ]
+      : []),
+    `[${messages.store.modDetail.get}](${path("/download/") + storeDownloadHash({ type: "mod", id: mod.id })})`,
     "",
     ...("id" in detail && detail.before
       ? [`![${detail.before.alt}](${detail.before.screenshot})`, ""]
@@ -129,6 +138,9 @@ function modMarkdown(
         ]
       : []),
     `![${alt}](${detail.screenshot})`,
+    ...("id" in detail && detail.secondary
+      ? ["", `![${detail.secondary.alt}](${detail.secondary.screenshot})`]
+      : []),
     ...("id" in detail && detail.discussion
       ? ["", `[${detail.discussion.label}](${detail.discussion.url})`]
       : []),
@@ -140,9 +152,6 @@ function modMarkdown(
       : []),
     "",
     `[${app.name}](${path(storeAppPage(app).path)}) · [${messages.store.seeAllMods}](${path(modsHub.path)})`,
-    ...(guide
-      ? ["", comparisonLink(guide, messages.alternatives.title, locale)]
-      : []),
     "",
   ].join("\n");
 }

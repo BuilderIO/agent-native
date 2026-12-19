@@ -903,7 +903,7 @@
       "id": "appflowy-export-markdown",
       "app": "appflowy",
       "title": "Export Markdown",
-      "summary": "Keep headings, checklists, tables and code.",
+      "summary": "Export an AppFlowy page or space to Markdown with headings, checklists, tables and code intact.",
       "url": "https://www.agent-native.com/apps/mods/appflowy-export-markdown/",
       "status": "desktop"
     },
@@ -1300,7 +1300,7 @@
       "id": "openpencil-merge-shades",
       "app": "openpencil",
       "title": "Merge shades",
-      "summary": "Turn six nearly identical grays into one consistent fill across the selection.",
+      "summary": "Match similar fills and strokes across a set of icons using the most common shade in each group.",
       "url": "https://www.agent-native.com/apps/mods/openpencil-merge-shades/",
       "status": "source",
       "source": {
@@ -1348,7 +1348,7 @@
       "id": "openpencil-spacing-guides",
       "app": "openpencil",
       "title": "Compare gaps",
-      "summary": "Spot the one uneven gap in a row of cards.",
+      "summary": "Measure the space between pricing cards in pixels before moving anything.",
       "url": "https://www.agent-native.com/apps/mods/openpencil-spacing-guides/",
       "status": "source",
       "source": {
@@ -1364,7 +1364,7 @@
       "id": "openpencil-stress-test-text",
       "app": "openpencil",
       "title": "Stress test text",
-      "summary": "Stretch labels by 35% to see which buttons break when the design gets translated.",
+      "summary": "Preview longer, accented labels on a copy of your frame to catch clipped text before translation.",
       "url": "https://www.agent-native.com/apps/mods/openpencil-stress-test-text/",
       "status": "source",
       "source": {

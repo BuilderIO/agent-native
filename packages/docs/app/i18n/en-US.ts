@@ -138,13 +138,15 @@ const enUS = {
       "photocraft-darkroom": {
         task: "Focus on the colors in a photo",
         workflow:
-          "In Darkroom Layout, use the photograph itself to judge a color adjustment. Pick a range in Color & Tone, then move the saturation slider a little at a time. Watch the mountain shadows as well as the sky so a deeper blue doesn’t wash out the detail in the rocks.",
+          "PhotoCraft opens in Darkroom the first time you use the mod. To return later, choose Darkroom in the workspace switcher. Pick a range in Color & Tone, then move the saturation slider a little at a time. Watch the mountain shadows as well as the sky so a deeper blue doesn’t wash out the detail in the rocks.",
         alt: "A mountain lake fills the PhotoCraft canvas between the Layers and Color Adjustments panels.",
       },
       "appflowy-export-markdown": {
         task: "Export a folder of notes as Markdown",
         workflow:
           "Open the menu beside a page or space and choose Export Markdown. Pick a destination for the new folder, then open a file to check headings, lists and code blocks. To export all the notes in your workspace, use Settings → Manage data. Databases and attachments stay in AppFlowy.",
+        detailAlt:
+          "Release plan.md shows the exported checklist, rollout table and code block beside the Markdown file tree.",
         alt: "The Export Markdown command beside a release plan with a checklist and a table.",
         link: "AppFlowy users on exporting a collection of notes",
       },
@@ -152,6 +154,8 @@ const enUS = {
         task: "Copy a database diagram into a README",
         workflow:
           "Select related tables in DBeaver’s database navigator, right-click and choose Copy Mermaid. Compare the diagram with the generated Markdown before pasting it into your README. When a column changes, you can edit the diagram as text alongside the code.",
+        detailAlt:
+          "DBeaver shows the customers, orders and receipts diagram beside its Mermaid code and confirms the copy to the clipboard.",
         alt: "Teams, projects and milestones connected by foreign keys beside the Mermaid source.",
         link: "A request for Mermaid diagrams in DBeaver",
       },
@@ -163,9 +167,11 @@ const enUS = {
         link: "Why Excalidraw users wanted word-level highlighting",
       },
       "excalidraw-paste-table": {
-        task: "Paste spreadsheet cells as a table",
+        task: "Spreadsheet cells as an editable table",
         workflow:
-          "Copy a range with its column headings, paste it onto the canvas and choose Table. Double-click a cell and press Enter to edit its text. You can move the whole grid when the plan changes and still update a single milestone later.",
+          "Copy a range from a spreadsheet, including the header row. Paste them onto the Excalidraw canvas and choose Table in the paste dialog. To change a value, double-click the cell and press Enter to edit its text.",
+        detailAlt:
+          "A pasted May release plan table on the Excalidraw canvas lists workstreams, owners, milestones and status.",
         alt: "A paste dialog previews a project schedule with separate Text and Table choices.",
         link: "The Excalidraw community’s request for editable tables",
       },
@@ -211,6 +217,8 @@ const enUS = {
         task: "Remove silence between vocal phrases",
         workflow:
           "Right-click an audio region and choose Strip silence. Check the shaded gaps before applying the edit. Lower Threshold to keep a quiet syllable, raise Min gap to preserve a short breath and adjust Fade to soften the cuts. The remaining phrases stay in time with the other tracks.",
+        detailAlt:
+          "Six separate lead vocal clips sit above continuous harmony, electric piano, bass and drum tracks in openDAW.",
         alt: "A vocal waveform divided into six phrases with threshold, gap and fade controls.",
         link: "How Ableton users cut pauses from recorded clips",
       },
@@ -218,6 +226,8 @@ const enUS = {
         task: "Unify colors across a set of icons",
         workflow:
           "Select the icon frames and choose Edit → Merge shades. OpenPencil compares visible solid fills and strokes, then uses the most frequent shade in each group. Check the outlines against the backgrounds. If a subtle difference was intentional, undo the merge in one step.",
+        detailAlt:
+          "Six selected icon backgrounds in OpenPencil now share a single gray fill, #404040.",
         alt: "Six selected navigation icons with matching charcoal backgrounds and white strokes.",
         link: "A Figma discussion about cleaning up similar colors",
       },
@@ -254,6 +264,8 @@ const enUS = {
         task: "Print three slides per page with notes",
         workflow:
           "Open Download and choose Print handouts. Each A4 page pairs three slide thumbnails with eight ruled lines per slide. Save a PDF first to check small chart labels, then print copies for the room. A short final page keeps the same space for writing.",
+        detailAlt:
+          "Print handouts is highlighted in the Open Slide export menu above the Product Launch Brief deck.",
         alt: "Two handout pages with slide thumbnails on the left and ruled space for notes on the right.",
         link: "PowerPoint users on leaving room for handwritten notes",
       },
@@ -261,6 +273,8 @@ const enUS = {
         task: "Find blank backs in a double-sided PDF scan",
         workflow:
           "Choose Edit → Pages → Find blank pages. PDFCraft checks the scan locally and selects likely blanks. Look through the selected thumbnails for faint signatures, pencil marks or a short final paragraph. Deselect pages you need to keep before deleting the rest together.",
+        detailAlt:
+          "PDFCraft shows a sample purchase order beside a blank scan, with pages 2, 4 and 6 selected in the thumbnail panel.",
         alt: "The Find blank pages command in the PDF page thumbnails menu.",
         link: "How Acrobat users handle blank pages in scans",
       },
@@ -268,6 +282,8 @@ const enUS = {
         task: "Retouch a photo with frequency separation",
         workflow:
           "Select a visible pixel layer in an 8-bit RGB photo and choose Image → Separate texture. In the Tone preview, raise Radius until the pores in the orange peel disappear but the outline stays sharp. Switch to Texture to check the detail, then apply and retouch the two layers independently.",
+        detailAlt:
+          "PhotoCraft shows the citrus image with Texture and Tone layers in the Frequency Separation group above the original background.",
         alt: "A close-up of orange peel with the Tone preview and a three-pixel separation radius.",
         link: "Retouchers discussing frequency separation in Photoshop",
       },
@@ -305,6 +321,8 @@ const enUS = {
         task: "Trace a formula back to its inputs",
         workflow:
           "Select the total and choose Formulas → Audit formulas. Read the intermediate values in the sidebar to find the first unexpected result. Follow Precedents to see which cells feed the formula, then check Dependents to see which other totals a correction would affect.",
+        detailAlt:
+          "Univer traces the contingency formula in F9 to the project subtotals and a 7.5% rate, with the total budget highlighted as a dependent.",
         alt: "A sales forecast with the cells used in a calculation highlighted beside the formula and its result.",
       },
       "univer-match-names": {
@@ -335,7 +353,9 @@ const enUS = {
       "zed-compare-syntax": {
         task: "Read a code diff without formatting noise",
         workflow:
-          "Open a file with local edits and run Compare syntax from Zed’s task runner, or press ⌥⇧⌘D. Review the changes against Git HEAD. A changed calculation stands out even after a formatter has rewrapped the whole file. The task uses Difftastic when installed.",
+          "Open a file with local edits and run Compare syntax from Zed’s task runner, or press ⌥⇧⌘D. Review the changes against Git HEAD. A changed calculation stands out even after a formatter has rewrapped the whole file. Zed uses Difftastic if available. Otherwise the mod compares the code with its built-in parser.",
+        detailAlt:
+          "Zed reports no syntax changes in pricing.ts after ignoring 57 lines of formatting changes.",
         alt: "A TypeScript file above a syntax comparison that isolates the changed expression.",
         link: "Zed users asking for Difftastic support",
       },
@@ -357,6 +377,8 @@ const enUS = {
         task: "Find an open editor in a vertical tab list",
         workflow:
           "Open the Tabs view in the sidebar and type part of a filename into Filter open tabs. Results stay grouped by editor, so two files named index.ts can be distinguished by the group they belong to. Select the entry to return to the file.",
+        detailAlt:
+          "The vertical Tabs sidebar groups six files by editor pane, with orbit.ts and planets.ts open side by side.",
         alt: "A vertical list of open TypeScript files split into two editor groups beside the active file.",
       },
       "excalidraw-export-grid": {
@@ -620,8 +642,24 @@ const enUS = {
         after: "The updated caption and recording with Undo available",
       },
     },
+    freeAlternative: "Free, open-source alternative to {{product}}",
+    excalidrawIntro:
+      "Sketch a flowchart on a shared whiteboard. Add Tidy diagram to line up connected shapes, or paste cells from a spreadsheet as an editable table.",
+    otherAlternatives: "Other alternatives to {{product}}",
+    openpencilIntro:
+      "Open a .fig file and edit its layers locally. Customize OpenPencil in Agent-Native with mods that remap fonts or show the spacing between layers.",
+    figcraftIntro:
+      "Build a clickable prototype from your screens. Customize FigCraft in Agent-Native with mods that flag small tap targets or test how longer labels fit.",
+    photocraftIntro:
+      "Edit photos with layers and masks. Customize PhotoCraft in Agent-Native with a draggable divider that compares your edits with an earlier version.",
     modDetail: {
-      alternativeTitle: "Alternative to {{product}}",
+      about: "More about {{app}}",
+      more: "More mods for {{app}}",
+      alternativeInfo:
+        "{{app}} is an open-source alternative to {{product}}. Download it for free and customize it with Agent-Native.",
+      appInfo: "Download {{app}} for free and customize it with Agent-Native.",
+      get: "Get it in Agent-Native",
+      selectMod: "In the {{app}} listing, choose {{name}} under Mods.",
       narrationExample:
         "The close-up shows the Narration panel on its own with sample captions and simulated audio.",
       before: "Before",
@@ -632,10 +670,8 @@ const enUS = {
         "In OCR Verify, compare the embedded text with a fresh scan. Keep the original invoice number, select the corrected total and apply the changes together.",
       hyperframes:
         "Select a caption in Narration, edit the line and choose a recording. Listen to both takes and check that the new one fits before the next cue. Apply the change to update the text and audio together.",
-      alternative: "For {{app}}, an alternative to {{product}}",
       toolbarDiscussion: "Why Figma users asked for a top toolbar",
-      customize:
-        "Choose Get in Agent-Native. Connect an AI provider if prompted.",
+      host: "A mod for {{app}}",
     },
     storeName: "Store",
     discover: "Discover",
@@ -3031,7 +3067,15 @@ const enUS = {
   },
   downloadPage: {
     mobileTitle: "Continue on your computer",
-    copyDesktop: "Copy desktop link",
+    shareDesktop: "Share download link",
+    emailTitle: "Get Agent-Native for desktop",
+    emailHint: "Enter your email to get a download link for your computer.",
+    emailSend: "Email me the link",
+    emailSent: "Check your inbox for the download link.",
+    emailError: "We couldn’t send the link. Try again later.",
+    emailBusy: "Sending…",
+    emailLimit: "Too many requests. Please try again later.",
+    emailAddress: "Email address",
     afterInstall: "After installation",
     findApp: "Find {{app}} in the Store",
     notAvailable: "Unavailable",
@@ -3043,6 +3087,9 @@ const enUS = {
       "Available for Mac with Apple silicon or Intel. Join the Windows or Linux waitlist below to get an email when your version is ready.",
     bodyWithLinux:
       "Available for {{mac}} and Linux. Join the Windows waitlist below to get an email when your version is ready.",
+    bodyAvailable: "Available for {{platforms}}.",
+    installWindows:
+      "Open the downloaded .exe file and follow the installer steps.",
     installLinux:
       "Make the downloaded .AppImage file executable with chmod +x, then run it.",
     joined: "You're on the waitlist. We'll email you when it's ready.",
@@ -3071,6 +3118,10 @@ const enUS = {
         primaryIntel: "Download for Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      windows: {
+        primary: "Download for Windows (x64)",
+        primaryArm64: "Download for Windows (arm64)",
       },
       linux: {
         primary: "Download for Linux (x64)",

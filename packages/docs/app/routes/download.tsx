@@ -1,9 +1,5 @@
-import {
-  appBasePath,
-  agentNativePath,
-  WorkspaceAppMountResolutionError,
-} from "@agent-native/core/client/api-path";
-import { useT } from "@agent-native/core/client/i18n";
+import { agentNativePath } from "@agent-native/core/client/api-path";
+import { useLocale, useT } from "@agent-native/core/client/i18n";
 import {
   IconAppWindow,
   IconBrandApple,
@@ -17,10 +13,14 @@ import {
 import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation } from "react-router";
 
-import { isBetaDocsDeployment } from "../components/deployment-links";
+import {
+  useDesktopRelease,
+  type DesktopReleaseChannel,
+  type DownloadOption,
+} from "../components/desktop-download";
+import { DesktopLinkForm } from "../components/store-site/desktop-link";
 import { readStoreDestination } from "../components/store-site/store-destination";
 import { useModCopy } from "../components/store-site/store-mods-copy";
-import { CopyDesktopLink } from "../components/store-site/store-open";
 import { modHref } from "../components/store-site/store-pages";
 import {
   useStorePath,
@@ -51,14 +51,10 @@ export const meta = () =>
     },
   ]);
 
-const LATEST_JSON_PATH = "/api/desktop-latest.json";
 const OPEN_DESKTOP_URL = "agentnative://open";
-const MANIFEST_STORAGE_KEY = "agent-native-desktop-download-manifest-v2";
 const CREATE_COMMAND = `npx @agent-native/core@latest create my-platform
 cd my-platform
 pnpm install && pnpm dev`;
-
-type DesktopReleaseChannel = "production" | "nightly";
 
 const PLATFORMS: { name: "macOS" | "Windows" | "Linux"; icon: TablerIcon }[] = [
   { name: "macOS", icon: IconBrandApple },
@@ -73,172 +69,10 @@ const GRID_LABEL_CLASS =
 const GRID_META_CLASS =
   "font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] text-[var(--b-text-muted)]";
 
-interface Manifest {
-  stale?: boolean;
-  version: string;
-  tag: string;
-  pub_date: string | null;
-  assets: {
-    name: string;
-    url: string;
-    size: number;
-    kind: string;
-  }[];
-}
-
 interface ConfirmedDownload {
   placement: "primary" | "grid";
   url: string;
 }
-
-function isManifestAsset(value: unknown): value is Manifest["assets"][number] {
-  if (!value || typeof value !== "object") return false;
-  const asset = value as Partial<Manifest["assets"][number]>;
-  return (
-    typeof asset.name === "string" &&
-    typeof asset.url === "string" &&
-    asset.url.startsWith("https://") &&
-    typeof asset.size === "number" &&
-    typeof asset.kind === "string"
-  );
-}
-
-function isManifest(value: unknown): value is Manifest {
-  if (!value || typeof value !== "object") return false;
-  const manifest = value as Partial<Manifest>;
-  return (
-    typeof manifest.version === "string" &&
-    typeof manifest.tag === "string" &&
-    (typeof manifest.pub_date === "string" || manifest.pub_date === null) &&
-    Array.isArray(manifest.assets) &&
-    manifest.assets.every(isManifestAsset)
-  );
-}
-
-function manifestStorageKey(channel: DesktopReleaseChannel): string {
-  return `${MANIFEST_STORAGE_KEY}-${channel}`;
-}
-
-function readCachedManifest(channel: DesktopReleaseChannel): Manifest | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const cached = window.localStorage.getItem(manifestStorageKey(channel));
-    if (!cached) return null;
-    const parsed: unknown = JSON.parse(cached);
-    if (
-      !isManifest(parsed) ||
-      !parsed.assets.some((asset) =>
-        DOWNLOAD_OPTIONS.some((option) => option.kind === asset.kind),
-      )
-    )
-      return null;
-    // Offline fallback links must still point at the exact published release.
-    const base =
-      "https://github.com/BuilderIO/agent-native-desktop-releases/releases/download/" +
-      parsed.tag +
-      "/";
-    const tagPattern =
-      channel === "nightly"
-        ? /^v\d+\.\d+\.\d+-nightly[.+\w-]*$/
-        : /^v\d+\.\d+\.\d+$/;
-    return tagPattern.test(parsed.tag) &&
-      parsed.tag === "v" + parsed.version &&
-      parsed.assets.every(
-        (asset) =>
-          !DOWNLOAD_OPTIONS.some((option) => option.kind === asset.kind) ||
-          (asset.url.startsWith(base) &&
-            decodeURIComponent(asset.url.slice(base.length)) === asset.name &&
-            !/[\\/?#]/.test(asset.name)),
-      )
-      ? parsed
-      : null;
-  } catch {
-    return null;
-  }
-}
-
-function writeCachedManifest(
-  channel: DesktopReleaseChannel,
-  manifest: Manifest,
-): void {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(
-      manifestStorageKey(channel),
-      JSON.stringify(manifest),
-    );
-  } catch {
-    // Storage can be unavailable in private browsing or locked-down contexts.
-  }
-}
-
-type DownloadAssetKind =
-  | "mac-arm64"
-  | "mac-x64"
-  | "linux-appimage-x64"
-  | "linux-appimage-arm64";
-
-const ASSET_ALIASES: Record<DownloadAssetKind, string> = {
-  "mac-arm64": "Agent-Native-arm64.dmg",
-  "mac-x64": "Agent-Native-x64.dmg",
-  "linux-appimage-x64": "Agent-Native-x64.AppImage",
-  "linux-appimage-arm64": "Agent-Native-arm64.AppImage",
-};
-
-function pickAsset(manifest: Manifest | null, kind: DownloadAssetKind) {
-  if (!manifest) return null;
-  // Always use a URL listed for this release tag, never the mutable
-  // latest/download alias: a later release may drop an architecture (an
-  // ARM-only release after a dual release), which would leave a cached
-  // dual manifest offering an Intel alias that no longer exists.
-  const aliasName = ASSET_ALIASES[kind];
-  const assets = manifest.assets.filter((a) => a.kind === kind);
-  return (
-    assets.find((a) => a.name !== aliasName) ??
-    assets.find((a) => a.name === aliasName) ??
-    null
-  );
-}
-
-interface DownloadOption {
-  kind: DownloadAssetKind;
-  platform: "mac" | "linux";
-  asset: NonNullable<ReturnType<typeof pickAsset>>;
-  primaryLabelKey: string;
-  gridLabelKey: string;
-  installHelpKey: string;
-}
-
-const DOWNLOAD_OPTIONS = [
-  {
-    kind: "mac-arm64",
-    platform: "mac",
-    primaryLabelKey: "downloadPage.platforms.mac.primary",
-    gridLabelKey: "downloadPage.platforms.mac.gridPrimary",
-    installHelpKey: "downloadPage.installMac",
-  },
-  {
-    kind: "mac-x64",
-    platform: "mac",
-    primaryLabelKey: "downloadPage.platforms.mac.primaryIntel",
-    gridLabelKey: "downloadPage.platforms.mac.gridAlternative",
-    installHelpKey: "downloadPage.installMac",
-  },
-  {
-    kind: "linux-appimage-x64",
-    platform: "linux",
-    primaryLabelKey: "downloadPage.platforms.linux.primary",
-    gridLabelKey: "downloadPage.platforms.linux.gridPrimary",
-    installHelpKey: "downloadPage.installLinux",
-  },
-  {
-    kind: "linux-appimage-arm64",
-    platform: "linux",
-    primaryLabelKey: "downloadPage.platforms.linux.primaryArm64",
-    gridLabelKey: "downloadPage.platforms.linux.gridAlternative",
-    installHelpKey: "downloadPage.installLinux",
-  },
-] as const;
 
 function useDesktopWaitlist(platform: "Windows" | "Linux") {
   const [email, setEmail] = useState("");
@@ -475,16 +309,14 @@ export default function DownloadPage() {
     </Link>
   );
   if (mobile) {
-    const href = path("/download") + (selection?.hash ?? "");
     return (
       <div className="builder-brand-tokens">
         <PageSection>
           <GridInner className="flex flex-col items-center gap-6 px-[var(--spacing-6)] py-[var(--spacing-24)] text-center">
-            <h1 className="m-0 text-[length:var(--b-t-heading-3)] font-medium">
-              {t("downloadPage.mobileTitle")}
-            </h1>
-            {listing}
-            <CopyDesktopLink key={href} href={href} />
+            <DesktopLinkForm
+              key={selection?.hash}
+              hash={selection?.hash ?? ""}
+            />
             <Link
               to={path("/apps")}
               className="text-sm underline! underline-offset-4"
@@ -533,13 +365,17 @@ function DesktopDownload({
   children: React.ReactNode;
 }) {
   const t = useT();
-  const [channel, setChannel] = useState<DesktopReleaseChannel>(() =>
-    isBetaDocsDeployment() ? "nightly" : "production",
-  );
-  const [manifest, setManifest] = useState<Manifest | null>(null);
-  const [manifestError, setManifestError] = useState(false);
-  const [mountResolutionError, setMountResolutionError] = useState(false);
-  const [manifestRequest, setManifestRequest] = useState(0);
+  const {
+    channel,
+    changeChannel,
+    manifest,
+    manifestError,
+    mountResolutionError,
+    downloadOptions,
+    windowsAvailable,
+    retry,
+  } = useDesktopRelease(ready);
+  const { locale } = useLocale();
   const [confirmedDownload, setConfirmedDownload] =
     useState<ConfirmedDownload | null>(null);
   const waitlists = {
@@ -556,76 +392,27 @@ function DesktopDownload({
     else if (/Linux/i.test(ua) && !/Android/i.test(ua)) setVisitorOS("Linux");
   }, []);
 
-  useEffect(() => {
-    if (!ready) return;
-    let cancelled = false;
-    if (!manifestRequest) setManifest(readCachedManifest(channel));
-    setManifestError(false);
-    setMountResolutionError(false);
-    let manifestUrl: string;
-    try {
-      const latestJsonUrl = `${appBasePath()}${LATEST_JSON_PATH}`;
-      manifestUrl =
-        channel === "nightly"
-          ? `${latestJsonUrl}?channel=nightly`
-          : latestJsonUrl;
-    } catch (error) {
-      if (!(error instanceof WorkspaceAppMountResolutionError)) throw error;
-      setManifestError(true);
-      setMountResolutionError(true);
-      return () => {
-        cancelled = true;
-      };
-    }
-
-    const request = manifestRequest
-      ? fetch(manifestUrl, { cache: "reload" })
-      : fetch(manifestUrl);
-    request
-      .then((response) =>
-        response.ok ? response.json() : Promise.reject(new Error("failed")),
-      )
-      .then((json) => {
-        if (!isManifest(json)) throw new Error("invalid manifest");
-        if (!cancelled) {
-          setManifest(json);
-          setManifestError(json.stale === true);
-          writeCachedManifest(channel, json);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setManifestError(true);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [channel, manifestRequest, ready]);
-
   const isNightly = channel === "nightly";
   // Browsers do not reliably report Mac CPU architecture (Safari on Apple
   // silicon sends an Intel user agent), so never pick an architecture from
   // the user agent. Offer every Mac installer the manifest actually carries.
-  const downloadOptions: DownloadOption[] = DOWNLOAD_OPTIONS.flatMap(
-    (option) => {
-      const asset = pickAsset(manifest, option.kind);
-      return asset ? [{ ...option, asset }] : [];
-    },
-  );
   const macOptions = downloadOptions.filter((o) => o.platform === "mac");
   const linuxOptions = downloadOptions.filter((o) => o.platform === "linux");
   const appleOption = macOptions.find((o) => o.kind === "mac-arm64") ?? null;
   const intelOption = macOptions.find((o) => o.kind === "mac-x64") ?? null;
-  // Linux is live only when the release carries an AppImage; otherwise it
-  // stays on the waitlist. A Linux visitor sees the waitlist only after the
-  // manifest settles, so the hero never flashes a waitlist button the
-  // release is about to replace.
+  const platformOptions = {
+    Linux: linuxOptions,
+    Windows: downloadOptions.filter((option) => option.platform === "windows"),
+  };
   const linuxLive = linuxOptions.length > 0;
-  const visitorOptions =
-    visitorOS === "Linux" && linuxLive ? linuxOptions : macOptions;
+  const windowsLive = platformOptions.Windows.length > 0;
+  const visitorOptions = visitorOS ? platformOptions[visitorOS] : macOptions;
   const showHeroWaitlist =
     !isDesktopApp &&
-    (visitorOS === "Windows" ||
-      (visitorOS === "Linux" && !linuxLive && !!manifest));
+    !!visitorOS &&
+    (visitorOS === "Windows"
+      ? windowsAvailable === false
+      : !!manifest && !linuxLive);
   const releaseStatus =
     manifestError && manifest
       ? t("downloadPage.cached", { version: manifest.version })
@@ -650,17 +437,13 @@ function DesktopDownload({
 
   function handleChannelChange(nextChannel: DesktopReleaseChannel) {
     if (nextChannel === channel) return;
-    setManifest(null);
-    setManifestError(false);
     setConfirmedDownload(null);
-    setManifestRequest(0);
-    setChannel(nextChannel);
+    changeChannel(nextChannel);
   }
 
   function handleRetry() {
-    setManifestError(false);
     setConfirmedDownload(null);
-    setManifestRequest((request) => request + 1);
+    retry();
   }
 
   function handleDownload(
@@ -710,7 +493,7 @@ function DesktopDownload({
 
   function handleOpenDesktop() {
     trackEvent("desktop open", {
-      platform: visitorOS === "Linux" ? "linux" : "mac",
+      platform: visitorOS?.toLowerCase() ?? "mac",
     });
   }
 
@@ -763,17 +546,27 @@ function DesktopDownload({
             </h1>
             <AppStatusBadge appId="desktop" />
           </div>
-          {appleOption && (
+          {(appleOption || windowsLive) && (
             <p className="m-0 max-w-[560px] font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-paragraph-1)] leading-[1.4] text-[var(--b-text-secondary)]">
-              {linuxLive
-                ? t("downloadPage.bodyWithLinux", {
-                    mac: intelOption ? "Mac" : "Mac (Apple Silicon)",
+              {windowsLive
+                ? t("downloadPage.bodyAvailable", {
+                    platforms: new Intl.ListFormat(locale).format([
+                      ...(macOptions.length
+                        ? [intelOption ? "Mac" : "Mac (Apple Silicon)"]
+                        : []),
+                      "Windows",
+                      ...(linuxLive ? ["Linux"] : []),
+                    ]),
                   })
-                : t(
-                    intelOption
-                      ? "downloadPage.bodyWithIntel"
-                      : "downloadPage.body",
-                  )}
+                : linuxLive
+                  ? t("downloadPage.bodyWithLinux", {
+                      mac: intelOption ? "Mac" : "Mac (Apple Silicon)",
+                    })
+                  : t(
+                      intelOption
+                        ? "downloadPage.bodyWithIntel"
+                        : "downloadPage.body",
+                    )}
             </p>
           )}
 
@@ -943,8 +736,8 @@ function DesktopDownload({
                         </div>
                       )}
                     </>
-                  ) : name === "Linux" && linuxLive ? (
-                    linuxOptions.map((option) => (
+                  ) : platformOptions[name].length ? (
+                    platformOptions[name].map((option) => (
                       <Fragment key={option.kind}>
                         <a
                           href={option.asset.url}
@@ -955,17 +748,21 @@ function DesktopDownload({
                         >
                           <span className={GRID_LABEL_CLASS}>
                             {t(option.gridLabelKey)}
+                          </span>{" "}
+                          <span className={GRID_META_CLASS}>
+                            {name === "Windows" ? "exe" : "AppImage"}
                           </span>
-                          <span className={GRID_META_CLASS}>AppImage</span>
                         </a>
                         {installHelpFor(option, "grid")}
                       </Fragment>
                     ))
                   ) : (
+                      name === "Windows" ? windowsAvailable === false : manifest
+                    ) ? (
                     <div className="px-[var(--spacing-3)]">
                       <DesktopWaitlist waitlist={waitlists[name]} />
                     </div>
-                  )}
+                  ) : null}
                 </div>
               </div>
             ))}

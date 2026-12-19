@@ -148,6 +148,8 @@ const ptBR = {
         workflow:
           "Abra o menu ao lado de uma página ou espaço e escolha Export Markdown. Escolha um destino para a nova pasta e abra um dos arquivos em um editor de texto para verificar títulos, listas e blocos de código. Para todo o espaço de trabalho, comece em Settings em Manage data. Os bancos de dados e anexos ficam no AppFlowy.",
         alt: "O comando Export Markdown ao lado de um plano de lançamento com uma lista de verificação e uma tabela.",
+        detailAlt:
+          "Ao lado da árvore de arquivos Markdown, Release plan.md mostra a lista de verificação, a tabela de implantação e o bloco de código exportados.",
         link: "Usuários do AppFlowy sobre exportar uma coleção de notas",
       },
       "dbeaver-copy-mermaid": {
@@ -155,6 +157,8 @@ const ptBR = {
         workflow:
           "Selecione as tabelas relacionadas no navegador de banco de dados do DBeaver, clique com o botão direito e escolha Copy Mermaid. Compare o diagrama com o Markdown gerado antes de colar no seu README. Quando uma coluna mudar, você pode editar o diagrama como texto ao lado do código.",
         alt: "Equipes, projetos e marcos conectados por chaves estrangeiras ao lado do código-fonte Mermaid.",
+        detailAlt:
+          "O DBeaver mostra o diagrama de clientes, pedidos e recibos ao lado do código Mermaid e confirma a cópia para a área de transferência.",
         link: "Um pedido de diagramas Mermaid no DBeaver",
       },
       "excalidraw-highlight-words": {
@@ -169,6 +173,8 @@ const ptBR = {
         workflow:
           "Copie um intervalo com seus cabeçalhos de coluna, cole-o na tela e escolha Table. Clique duas vezes em uma célula e pressione Enter para editar o texto. Você pode mover toda a grade quando o plano mudar e continuar atualizando um único marco depois.",
         alt: "Uma caixa de diálogo de colagem mostra uma pré-visualização de um cronograma com opções separadas de Text e Table.",
+        detailAlt:
+          "A tabela do lançamento de maio colada na tela do Excalidraw mostra as frentes de trabalho, os responsáveis, os marcos e o andamento de cada frente.",
         link: "O pedido da comunidade do Excalidraw por tabelas editáveis",
       },
       "figcraft-compare-gaps": {
@@ -214,6 +220,8 @@ const ptBR = {
         workflow:
           "Clique com o botão direito em uma região de áudio e escolha Strip silence. Verifique os espaços sombreados antes de aplicar a edição. Diminua Threshold para manter uma sílaba suave, aumente Min gap para preservar uma respiração curta e ajuste Fade para suavizar os cortes. As frases restantes ficam no tempo com as outras faixas.",
         alt: "Uma forma de onda vocal dividida em seis frases com controles de threshold, gap e fade.",
+        detailAlt:
+          "No openDAW, seis clipes separados de voz principal aparecem acima das faixas contínuas de vocais de apoio, piano elétrico, baixo e bateria.",
         link: "Como usuários do Ableton cortam pausas de clipes gravados",
       },
       "openpencil-merge-shades": {
@@ -221,6 +229,8 @@ const ptBR = {
         workflow:
           "Selecione as molduras dos ícones e escolha Edit → Merge shades. O OpenPencil compara preenchimentos e traços sólidos visíveis e usa o tom mais frequente em cada grupo. Verifique os contornos sobre os fundos. Se uma diferença sutil era intencional, desfaça a mesclagem em uma etapa.",
         alt: "Seis ícones de navegação selecionados com fundos carvão combinando e traços brancos.",
+        detailAlt:
+          "Os seis fundos de ícones selecionados no OpenPencil agora têm o mesmo preenchimento cinza (#404040).",
         link: "Uma discussão no Figma sobre limpar cores semelhantes",
       },
       "openpencil-remap-fonts": {
@@ -257,6 +267,8 @@ const ptBR = {
         workflow:
           "Abra Download e escolha Print handouts. Cada página A4 combina três miniaturas de slide com oito linhas pautadas por slide. Salve primeiro um PDF para verificar os rótulos pequenos do gráfico e depois imprima cópias para a sala. Uma última página curta mantém o mesmo espaço para escrever.",
         alt: "Duas páginas de material impresso com miniaturas de slides à esquerda e espaço pautado para notas à direita.",
+        detailAlt:
+          "A opção “Print handouts” está destacada no menu de exportação do Open Slide, sobre a apresentação “Product Launch Brief”.",
         link: "Usuários do PowerPoint sobre deixar espaço para notas manuscritas",
       },
       "pdfcraft-find-blanks": {
@@ -264,6 +276,8 @@ const ptBR = {
         workflow:
           "Escolha Edit → Pages → Find blank pages. O PDFCraft verifica a digitalização localmente e seleciona as prováveis páginas em branco. Examine as miniaturas selecionadas em busca de assinaturas fracas, marcas de lápis ou um parágrafo final curto. Desmarque as páginas que você precisa manter antes de excluir o restante junto.",
         alt: "O comando Find blank pages no menu de miniaturas das páginas PDF.",
+        detailAlt:
+          "O PDFCraft mostra um exemplo de pedido de compra ao lado de uma página digitalizada em branco. As páginas 2, 4 e 6 estão selecionadas no painel de miniaturas.",
         link: "Como usuários do Acrobat lidam com páginas em branco em digitalizações",
       },
       "photocraft-separate-texture": {
@@ -271,6 +285,8 @@ const ptBR = {
         workflow:
           "Selecione uma camada de pixels visível em uma foto RGB de 8-bit e escolha Image → Separate texture. Na pré-visualização Tone, aumente Radius até que o detalhe fino desapareça mas as bordas maiores permaneçam nítidas. Mude para Texture para verificar o detalhe, aplique e retoque as duas camadas separadamente.",
         alt: "Um close da casca de laranja com a pré-visualização Tone e um raio de separação de três pixels.",
+        detailAlt:
+          "O PhotoCraft mostra a foto de frutas cítricas com as camadas “Texture” e “Tone” do grupo “Frequency Separation” acima do fundo original.",
         link: "Retocadores discutindo separação de frequências no Photoshop",
       },
       "excalidraw-tidy-diagram": {
@@ -308,6 +324,8 @@ const ptBR = {
         workflow:
           "Selecione o total e escolha Formulas → Audit formulas. Leia os valores intermediários na barra lateral para encontrar o primeiro resultado inesperado. Siga Precedents para ver quais células alimentam a fórmula e verifique Dependents para ver quais outros totais uma correção afetaria.",
         alt: "Uma previsão de vendas com as células usadas em um cálculo destacadas ao lado da fórmula e do seu resultado.",
+        detailAlt:
+          "O Univer liga a fórmula da reserva para imprevistos em F9 aos subtotais do projeto e à taxa de 7,5%. O orçamento total aparece destacado porque depende de F9.",
       },
       "univer-match-names": {
         task: "Combine nomes de empresas em duas listas",
@@ -339,6 +357,8 @@ const ptBR = {
         workflow:
           "Abra um arquivo com edições locais e execute Compare syntax do executor de tarefas do Zed ou pressione ⌥⇧⌘D. Revise as alterações em relação ao Git HEAD. Um cálculo alterado se destaca mesmo depois que um formatador reorganizar todo o arquivo. A tarefa usa Difftastic quando instalado.",
         alt: "Um arquivo TypeScript acima de uma comparação de sintaxe que isola a expressão alterada.",
+        detailAlt:
+          "Depois de ignorar 57 linhas com mudanças de formatação, o Zed informa que a sintaxe de pricing.ts não mudou.",
         link: "Usuários do Zed pedindo suporte ao Difftastic",
       },
       "zed-open-workspace": {
@@ -360,6 +380,8 @@ const ptBR = {
         workflow:
           "Abra a visualização Tabs na barra lateral e digite parte de um nome de arquivo em Filter open tabs. Os resultados ficam agrupados por editor, então dois arquivos chamados index.ts podem ser distinguidos pelo grupo ao qual pertencem. Selecione a entrada para voltar ao arquivo.",
         alt: "Uma lista vertical de arquivos TypeScript abertos dividida em dois grupos de editores ao lado do arquivo ativo.",
+        detailAlt:
+          "A barra lateral “Tabs” agrupa seis arquivos por painel do editor. Os arquivos orbit.ts e planets.ts estão abertos lado a lado.",
       },
       "excalidraw-export-grid": {
         task: "Exportar um desenho com a grade",
@@ -625,8 +647,24 @@ const ptBR = {
         after: "Legenda e gravação atualizadas com a opção de desfazer",
       },
     },
+    freeAlternative: "Alternativa gratuita e de código aberto ao {{product}}",
+    excalidrawIntro:
+      "Esboce um fluxograma em um quadro branco compartilhado. Adicione o Tidy diagram para alinhar as formas conectadas ou cole células de uma planilha como uma tabela editável.",
+    otherAlternatives: "Outras alternativas ao {{product}}",
+    openpencilIntro:
+      "Abra um arquivo .fig e edite as camadas no seu computador. Personalize o OpenPencil no Agent-Native com mods para remapear fontes ou mostrar o espaçamento entre as camadas.",
+    figcraftIntro:
+      "Crie um protótipo clicável a partir das suas telas. Personalize o FigCraft no Agent-Native com mods que destacam áreas de toque pequenas demais ou verificam se rótulos mais longos cabem no espaço disponível.",
+    photocraftIntro:
+      "Edite fotos com camadas e máscaras. No Agent-Native, adicione ao PhotoCraft uma divisória que você pode arrastar para comparar suas edições com uma versão anterior.",
     modDetail: {
-      alternativeTitle: "Alternativa ao {{product}}",
+      about: "Mais sobre {{app}}",
+      more: "Mais mods para {{app}}",
+      alternativeInfo:
+        "{{app}} é uma alternativa de código aberto ao {{product}}. Baixe de graça e personalize com o Agent-Native.",
+      appInfo: "Baixe o {{app}} de graça e personalize com o Agent-Native.",
+      get: "Obter no Agent-Native",
+      selectMod: "Na página de {{app}}, selecione “{{name}}” em Mods.",
       narrationExample:
         "O detalhe mostra o painel Narration isolado, com legendas de exemplo e áudio simulado.",
       before: "Antes",
@@ -637,11 +675,9 @@ const ptBR = {
         "No OCR Verify, compare o texto incorporado com a nova digitalização. Mantenha o número da fatura, selecione o total corrigido e aplique as alterações.",
       hyperframes:
         "Em “Narration”, selecione uma legenda, edite a linha e escolha uma gravação. Ouça as duas gravações e confira se a nova termina antes da próxima deixa. Aplique a alteração para atualizar o texto e o áudio ao mesmo tempo.",
-      alternative: "O mod funciona no {{app}} e mantém o {{product}} intacto.",
       toolbarDiscussion:
         "Por que usuários do Figma pediram uma barra de ferramentas no topo",
-      customize:
-        "Abra o mod no Agent-Native e selecione Get. Se solicitado, conecte um provedor de IA.",
+      host: "Um mod para {{app}}",
     },
     storeName: "Loja",
     discover: "Descobrir",
@@ -3073,7 +3109,16 @@ const ptBR = {
   },
   downloadPage: {
     mobileTitle: "Continue no computador",
-    copyDesktop: "Copiar link para computador",
+    shareDesktop: "Compartilhar link de download",
+    emailTitle: "Baixe o Agent-Native para computador",
+    emailHint:
+      "Digite seu e-mail para receber um link de download para o seu computador.",
+    emailSend: "Receber o link por e-mail",
+    emailSent: "Confira o link de download na sua caixa de entrada.",
+    emailError: "Não foi possível enviar o link. Tente novamente mais tarde.",
+    emailBusy: "Enviando…",
+    emailLimit: "Muitas solicitações. Tente novamente mais tarde.",
+    emailAddress: "Endereço de e-mail",
     afterInstall: "Após a instalação",
     findApp: "Buscar {{app}} na loja",
     notAvailable: "Indisponível",
@@ -3085,6 +3130,9 @@ const ptBR = {
       "Disponível para Mac com chip da Apple ou Intel. Entre na lista de espera do Windows ou Linux abaixo para receber um e-mail quando sua versão estiver pronta.",
     bodyWithLinux:
       "Disponível para {{mac}} e Linux. Entre na lista de espera do Windows abaixo para receber um e-mail quando sua versão estiver pronta.",
+    bodyAvailable: "Disponível para {{platforms}}.",
+    installWindows:
+      "Abra o arquivo .exe baixado e siga as instruções do instalador.",
     installLinux:
       "Torne o arquivo .AppImage baixado executável com chmod +x e depois execute-o.",
     joined:
@@ -3114,6 +3162,10 @@ const ptBR = {
         primaryIntel: "Baixar para Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      windows: {
+        primary: "Baixar para Windows (x64)",
+        primaryArm64: "Baixar para Windows (arm64)",
       },
       linux: {
         primary: "Baixar para Linux (x64)",

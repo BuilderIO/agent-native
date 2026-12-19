@@ -269,8 +269,11 @@ it("opens the localized installer chooser from the selected mod", () => {
     </MemoryRouter>,
   );
 
+  // oracle-change: The mod download names the desktop app it installs.
   expect(
-    screen.getByRole("link", { name: "header.download" }).getAttribute("href"),
+    screen
+      .getByRole("link", { name: "store.modDetail.get" })
+      .getAttribute("href"),
   ).toBe("/fr-fr/download/#store=mod/simple-sidebar");
 });
 
@@ -507,7 +510,7 @@ it.each([
   },
 );
 
-it.each(["excalidraw", "posthog", "figcraft", "design", "clips"])(
+it.each(["excalidraw", "posthog", "figcraft", "openpencil", "design", "clips"])(
   "prioritizes the localized download and offers a Desktop link for %s",
   (id) => {
     const app = storeApps.find((app) => app.id === id);
@@ -519,22 +522,92 @@ it.each(["excalidraw", "posthog", "figcraft", "design", "clips"])(
     );
     const source = screen.getByRole("link", { name: "store.source" });
     expect(source.getAttribute("href")).toBe(app.source);
-    expect(source.parentElement).toBe(
-      screen.getByRole("link", { name: "store.all" }).parentElement,
+    // oracle-change: Source is a secondary reference below the app actions.
+    const links = screen.getAllByRole("link");
+    expect(links.indexOf(source)).toBeGreaterThan(
+      links.indexOf(screen.getByRole("link", { name: "store.all" })),
     );
     const open = screen.getByRole("link", { name: "store.openInAgentNative" });
     expect(open.getAttribute("href")).toBe("agentnative-app://store/app/" + id);
-    const download = screen.getByRole("link", { name: "header.download" });
+    const download = screen.getByRole("link", { name: "store.modDetail.get" });
     // oracle-change: Download now retains the selected public listing.
     expect(download.getAttribute("href")).toBe(
       "/fr-fr/download/#store=app/" + id,
     );
-    // oracle-change: The web installer precedes the custom protocol for cold visits.
-    expect(download.nextElementSibling).toBe(open);
+    // oracle-change: The primary Get action now ends the app action row.
+    expect(open.nextElementSibling).toBe(download);
+    expect(links.indexOf(download)).toBeLessThan(links.indexOf(source));
     expect(screen.queryByText(/store\.(web|desktop|project)\b/)).toBeNull();
     expect(screen.queryByRole("link", { name: "store.open" })).toBeNull();
   },
 );
+
+it.each([
+  ["openpencil", ["design", "figcraft"]],
+  ["figcraft", ["design", "openpencil"]],
+  ["photocraft", ["compositor"]],
+  ["compositor", ["photocraft"]],
+] as const)("lists only direct alternatives below %s", (id, peers) => {
+  const app = storeApps.find((entry) => entry.id === id);
+  if (!app) throw new Error("Missing Store listing");
+  render(
+    <MemoryRouter>
+      <AppDetail app={app} />
+    </MemoryRouter>,
+  );
+  const section = screen.getByRole("region", {
+    name: "store.otherAlternatives",
+  });
+  const product =
+    id === "openpencil" || id === "figcraft" ? "figma" : "photoshop";
+  const comparison = "/fr-fr/apps/alternatives/" + product + "/";
+  expect(
+    Array.from(section.querySelectorAll("a"), (link) =>
+      link.getAttribute("href"),
+    ).sort(),
+  ).toEqual(
+    [
+      comparison,
+      ...peers.map((peer) => "/fr-fr/apps/store/" + peer + "/"),
+    ].sort(),
+  );
+});
+
+it("keeps Get on phones and links to Remap fonts only in Mods", () => {
+  const ua = vi.spyOn(navigator, "userAgent", "get").mockReturnValue("iPhone");
+  onTestFinished(() => ua.mockRestore());
+  const app = storeApps.find((entry) => entry.id === "openpencil");
+  if (!app) throw new Error("Missing OpenPencil");
+  const { container } = render(
+    <MemoryRouter>
+      <AppDetail app={app} />
+    </MemoryRouter>,
+  );
+  // oracle-change: The phone CTA opens the email form in place.
+  expect(
+    screen
+      .getByRole("button", { name: "store.modDetail.get" })
+      .getAttribute("aria-haspopup"),
+  ).toBe("dialog");
+  expect(container.querySelector('a[href^="agentnative-app:"]')).toBeNull();
+  const links = container.querySelectorAll('a[href*="openpencil-remap-fonts"]');
+  expect(links).toHaveLength(1);
+  expect(links[0]?.closest("#mods")).toBeTruthy();
+});
+
+it("keeps all three OpenPencil screenshots in one horizontal Store rail", () => {
+  const app = storeApps.find((entry) => entry.id === "openpencil");
+  if (!app) throw new Error("Missing OpenPencil");
+  render(
+    <MemoryRouter>
+      <AppDetail app={app} />
+    </MemoryRouter>,
+  );
+  const gallery = screen.getByAltText("OpenPencil 1/3").closest("ul");
+  expect(gallery?.classList.contains("snap-x")).toBe(true);
+  expect(gallery?.querySelectorAll("li img")).toHaveLength(3);
+  expect(gallery?.classList.contains("grid-rows-1")).toBe(true);
+});
 
 it("offers the Linux x64 download on the Immich listing", () => {
   const app = storeApps.find((app) => app.id === "immich");

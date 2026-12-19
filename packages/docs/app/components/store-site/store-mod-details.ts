@@ -1,6 +1,5 @@
 import enUS from "../../i18n/en-US";
 import { storeApps } from "./store-content";
-import { listings } from "./store-listing-data";
 import { modImage, mods, type Mod } from "./store-mods-data";
 
 type ModFrame = {
@@ -30,7 +29,6 @@ export type ModComparisonDetail = ModArtwork & {
   key: keyof typeof enUS.store.modImages;
   workflow: string;
   before: string;
-  alternative?: string;
   discussion?: { url: string; key: keyof typeof workflows };
   theme: "light" | "dark";
   otherTheme?: { before: string; screenshot: string };
@@ -49,7 +47,6 @@ const details: Partial<
     height: 800,
     focus: { before: [380, 653], after: [0, 38], width: 355, height: 147 },
     theme: "light",
-    alternative: "Figma",
     discussion: {
       url: "https://forum.figma.com/ask-the-community-7/restore-the-old-top-tool-bar-18803",
       key: "toolbarDiscussion",
@@ -67,7 +64,6 @@ const details: Partial<
     height: 800,
     focus: { after: [884, 93], width: 394, height: 520 },
     theme: "light",
-    alternative: "Adobe Acrobat",
     before: "/store-preview/mods/pdfcraft-compare-ocr-before.webp",
     screenshot: "/store-preview/mods/pdfcraft-compare-ocr.webp",
   },
@@ -188,12 +184,6 @@ const sisterMods: [GuideId, GuideId][] = [
   ["figcraft-stress-test-text", "openpencil-stress-test-text"],
 ];
 
-const alternatives: Partial<Record<Mod["app"], string>> = {
-  univer: "Microsoft Excel",
-  openslide: "Microsoft PowerPoint",
-  dbeaver: "DataGrip",
-};
-
 function isGuide(id: Mod["id"]): id is GuideId {
   return Object.hasOwn(enUS.store.modGuides, id);
 }
@@ -259,6 +249,20 @@ const comparisons: Partial<
   },
 };
 
+const detailSizes: Partial<Record<GuideId, [number, number]>> = {
+  "appflowy-export-markdown": [1920, 1200],
+  "dbeaver-copy-mermaid": [1440, 900],
+  "excalidraw-paste-table": [2048, 1280],
+  "opendaw-strip-silence": [2880, 1800],
+  "openpencil-merge-shades": [1280, 800],
+  "openslide-print-handouts": [2240, 1400],
+  "pdfcraft-find-blanks": [2560, 1600],
+  "photocraft-separate-texture": [2560, 1600],
+  "univer-formula-auditor": [2400, 1500],
+  "zed-compare-syntax": [1280, 800],
+  "code-server-vertical-tabs": [2880, 1800],
+};
+
 // Keep full guest captures separate from the cropped catalog artwork.
 const guideFrames: Partial<Record<GuideId, ModFrame>> = {
   "squoosh-limit-size": {
@@ -282,9 +286,9 @@ function workflowGuide(mod: Mod, copy: typeof enUS.store) {
   const id = mod.id;
   if (!isGuide(id) || !("width" in mod)) return;
   const screenshot = modImage(mod);
-  const alternative = alternatives[mod.app] ?? listings[mod.app]?.alternative;
-  if (!screenshot || !alternative) return;
+  if (!screenshot) return;
   const guide = copy.modGuides[id];
+  const size = detailSizes[id];
   const comparison = comparisons[id];
   const original = guideFrames[id] ?? {
     screenshot,
@@ -303,13 +307,21 @@ function workflowGuide(mod: Mod, copy: typeof enUS.store) {
   const sister = pair?.find((other) => other !== id);
   return {
     id,
-    alternative,
     ...(extra && comparison.step === "after" ? extra : original),
     before:
       before && "beforeAlt" in guide
         ? { ...before, alt: guide.beforeAlt }
         : undefined,
     verifiedInApp: comparison?.verifiedInApp,
+    secondary:
+      size && "detailAlt" in guide
+        ? {
+            screenshot: `/store-preview/mods/${id}-detail.webp`,
+            width: size[0],
+            height: size[1],
+            alt: guide.detailAlt,
+          }
+        : undefined,
     task: guide.task,
     alt: guide.alt,
     workflow: guide.workflow,

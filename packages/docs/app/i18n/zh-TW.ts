@@ -105,6 +105,8 @@ const messages = {
         task: "把筆記資料夾匯出為 Markdown",
         workflow:
           "打開頁面或空間旁的選單，選擇 Export Markdown。選好新資料夾的位置，然後在文字編輯器中打開一個檔案，檢查標題和清單和程式碼區塊。整個工作區請在 Settings 的 Manage data 中開始。資料庫與附件會保留在 AppFlowy 中。",
+        detailAlt:
+          "Markdown 檔案樹旁開啟了 Release plan.md，顯示匯出的檢查清單、發布計畫表和程式碼區塊。",
         alt: "發佈計畫旁帶清單和表格的 Export Markdown 指令。",
         link: "談論匯出筆記集合的 AppFlowy 使用者",
       },
@@ -112,6 +114,8 @@ const messages = {
         task: "把資料庫圖複製到 README",
         workflow:
           "在 DBeaver 的資料庫導覽器中選擇相關表格，右鍵選擇 Copy Mermaid。貼到 README 前，把圖和產生的 Markdown 對照看。欄位變更時可以在程式碼旁把圖當文字編輯。",
+        detailAlt:
+          "DBeaver 並排顯示客戶、訂單和收據的關聯圖與 Mermaid 程式碼，並提示已複製到剪貼簿。",
         alt: "Teams 和 projects 和 milestones 由外鍵連接，旁邊是 Mermaid 原始碼。",
         link: "請求在 DBeaver 中支援 Mermaid 圖",
       },
@@ -126,6 +130,8 @@ const messages = {
         task: "把試算表儲存格貼為表格",
         workflow:
           "複製帶欄位標題的範圍，貼到畫布上並選擇 Table。雙擊儲存格按 Enter 編輯文字。計畫變化時可以移動整個網格，之後仍可更新單一里程碑。",
+        detailAlt:
+          "貼到 Excalidraw 畫布上的五月發布計畫表列出了各項工作、負責人、里程碑和進度。",
         alt: "貼上對話框預覽專案進度表，並分開提供 Text 和 Table 選項。",
         link: "請求可編輯表格的 Excalidraw 社群",
       },
@@ -170,6 +176,8 @@ const messages = {
         task: "去掉演唱短語之間的靜默",
         workflow:
           "右鍵音訊區域，選擇 Strip silence。套用編輯前先看陰影間隙。調低 Threshold 保留輕聲，調高 Min gap 保留短呼吸，調整 Fade 柔化切口。保留的短語仍與其他軌道對齊。",
+        detailAlt:
+          "openDAW 中，六段獨立的主唱音訊下方是連續的和聲、電鋼琴、貝斯和鼓聲音軌。",
         alt: "六個短語的演唱波形旁有閾值和間隙和淡化控制。",
         link: "談論從錄音片段剪掉停頓的 Ableton 使用者",
       },
@@ -177,6 +185,8 @@ const messages = {
         task: "在整套圖示中統一顏色",
         workflow:
           "選擇圖示框架，選擇 Edit → Merge shades。OpenPencil 會比較可見的純色填充和描邊，用每組最常見的顏色。檢查描邊與背景的對比。若細微差別是有意保留的，一步就能復原合併。",
+        detailAlt:
+          "OpenPencil 中選取的六個圖示背景都已填滿相同的灰色（#404040）。",
         alt: "六個選中的導覽圖示，炭灰色背景配白色描邊一致。",
         link: "關於整理相似顏色的 Figma 討論",
       },
@@ -212,6 +222,8 @@ const messages = {
         task: "每頁三張投影片帶筆記列印",
         workflow:
           "打開 Download 並選擇 Print handouts。每張 A4 頁面把三張投影片縮圖和每張投影片八條橫線配在一起。先存 PDF 檢查小號圖表標籤，再印給會場用的份數。較短的最後一頁也留出同樣筆記空間。",
+        detailAlt:
+          "Open Slide 在 Product Launch Brief 投影片上方展開匯出選單，並醒目標示 Print handouts 選項。",
         alt: "兩頁講義，左邊是投影片縮圖，右邊是手寫筆記留白。",
         link: "談論留手寫筆記空間的 PowerPoint 使用者",
       },
@@ -219,6 +231,8 @@ const messages = {
         task: "在雙面 PDF 掃描中找出空白背面",
         workflow:
           "選擇 Edit → Pages → Find blank pages。PDFCraft 會在本地檢查掃描並選中疑似空白頁。查看選中的縮圖裡有無淡簽名或鉛筆痕或一小段結尾文字。取消選中要保留的頁，再一起刪除其餘頁面。",
+        detailAlt:
+          "PDFCraft 並排顯示採購單範例和空白掃描頁，縮圖面板中選取了第 2、4、6 頁。",
         alt: "PDF 頁面縮圖選單中的 Find blank pages 指令。",
         link: "談論如何處理掃描空白頁的 Acrobat 使用者",
       },
@@ -226,6 +240,8 @@ const messages = {
         task: "用頻率分離分開質感與色調",
         workflow:
           "在 8-bit RGB 照片中選擇一個可見像素圖層，選擇 Image → Separate texture。在 Tone 預覽中提高 Radius，直到細部消失但大邊緣仍清晰。切到 Texture 檢查細節，然後套用並分別修飾兩個圖層。",
+        detailAlt:
+          "PhotoCraft 顯示一張柑橘照片，原始背景上方的 Frequency Separation 群組中包含 Texture 和 Tone 兩個圖層。",
         alt: "橘子皮特寫，帶 Tone 預覽和三像素分離半徑。",
         link: "討論 Photoshop 頻率分離的修圖師",
       },
@@ -261,6 +277,8 @@ const messages = {
         task: "沿公式追溯到輸入",
         workflow:
           "選擇總計，選擇 Formulas → Audit formulas。在側欄讀中間值，找出第一個意外結果。跟隨 Precedents 看哪些儲存格餵入公式，再看 Dependents 看修正會影響哪些其他總計。",
+        detailAlt:
+          "Univer 顯示 F9 中的預備金公式參照了各專案小計和 7.5% 的費率，並醒目標示參照 F9 的總預算儲存格。",
         alt: "銷售預測中，計算用到的儲存格在公式和結果旁高亮。",
       },
       "univer-match-names": {
@@ -291,6 +309,7 @@ const messages = {
         task: "避開格式噪音看程式碼差異",
         workflow:
           "打開有本地改動的檔案，在 Zed 的工作執行器中執行 Compare syntax，或按 ⌥⇧⌘D。對照 Git HEAD 查看變更。格式化重排了整個檔案，改動的計算仍然顯眼。安裝了 Difftastic 時該工作會使用它。",
+        detailAlt: "排除 57 行格式變更後，Zed 顯示 pricing.ts 的語法沒有變動。",
         alt: "TypeScript 檔案上方是語法對比，隔離了改動的運算式。",
         link: "請求支援 Difftastic 的 Zed 使用者",
       },
@@ -312,6 +331,8 @@ const messages = {
         task: "在垂直分頁清單中找已開啟的編輯器",
         workflow:
           "打開側欄的 Tabs 視圖，在 Filter open tabs 中輸入檔案名稱的一部分。結果仍按編輯器分組，所以兩個 index.ts 檔案可按所屬分組區分。選擇條目回到檔案。",
+        detailAlt:
+          "直向的 Tabs 側邊欄依編輯器窗格將六個檔案分組，orbit.ts 和 planets.ts 並排開啟。",
         alt: "垂直清單中開啟的 TypeScript 檔案分成兩個編輯器組，位於活動檔案旁。",
       },
       "excalidraw-export-grid": {
@@ -551,8 +572,24 @@ const messages = {
         after: "更新後的字幕和錄音，以及復原按鈕",
       },
     },
+    freeAlternative: "{{product}} 的免費開放原始碼替代方案",
+    excalidrawIntro:
+      "在共用白板上繪製流程圖。加入 Tidy diagram 來對齊相連的圖形，或將試算表中的儲存格貼上為可編輯的表格。",
+    otherAlternatives: "{{product}} 的其他替代方案",
+    openpencilIntro:
+      "開啟 .fig 檔案，在本機編輯圖層。在 Agent-Native 中為 OpenPencil 加入模組，即可重新對應字型或查看圖層間距。",
+    figcraftIntro:
+      "將設計好的畫面串連成可點選的原型。在 Agent-Native 中為 FigCraft 加入模組，即可標示過小的觸控區域，或測試較長的標籤能否完整顯示。",
+    photocraftIntro:
+      "使用圖層和遮色片編輯相片。透過 Agent-Native 為 PhotoCraft 加入可拖曳的分隔線，拖曳分隔線就能比對編輯後的相片和先前的版本。",
     modDetail: {
-      alternativeTitle: "{{product}} 替代方案",
+      about: "關於 {{app}}",
+      more: "更多 {{app}} 模組",
+      alternativeInfo:
+        "{{app}} 是 {{product}} 的開放原始碼替代方案。你可以免費下載，並透過 Agent-Native 自訂功能。",
+      appInfo: "免費下載 {{app}}，並透過 Agent-Native 自訂功能。",
+      get: "在 Agent-Native 中取得",
+      selectMod: "在 {{app}} 頁面的模組清單中選取「{{name}}」。",
       narrationExample:
         "特寫圖單獨呈現 Narration 面板，使用範例字幕和模擬音訊。",
       before: "修改前",
@@ -563,10 +600,8 @@ const messages = {
         "在 OCR Verify 中比較內嵌文字和新掃描結果。保留發票號碼，選取修正後的總額，然後套用變更。",
       hyperframes:
         "在「Narration」中選取一則字幕，編輯該行文字，再選擇一段錄音。試聽兩段錄音，確認新錄音能在下一個提示點前播完。套用變更即可同時更新文字和音訊。",
-      alternative: "此模組在 {{app}} 中執行，不會變更 {{product}}。",
       toolbarDiscussion: "為什麼 Figma 使用者希望將工具列移到頂端",
-      customize:
-        "在 Agent-Native 中開啟模組，選取 Get。若出現提示，請連接 AI 供應商。",
+      host: "{{app}} 的模組",
     },
     storeName: "商店",
     discover: "探索",
@@ -2895,7 +2930,15 @@ const messages = {
   },
   downloadPage: {
     mobileTitle: "在電腦上繼續",
-    copyDesktop: "複製桌面版連結",
+    shareDesktop: "分享下載連結",
+    emailTitle: "取得 Agent-Native 桌面版",
+    emailHint: "輸入電子郵件地址，即可收到電腦版下載連結。",
+    emailSend: "以電子郵件接收連結",
+    emailSent: "請到收件匣查看下載連結。",
+    emailError: "無法傳送連結。請稍後再試。",
+    emailBusy: "傳送中…",
+    emailLimit: "要求過於頻繁。請稍後再試。",
+    emailAddress: "電子郵件地址",
     afterInstall: "安裝後",
     findApp: "在商店中尋找 {{app}}",
     notAvailable: "無法使用",
@@ -2907,6 +2950,8 @@ const messages = {
       "目前支援搭載 Apple 晶片或 Intel 晶片的 Mac。加入下方的 Windows 或 Linux 候補名單，版本推出時我們會以電子郵件通知你。",
     bodyWithLinux:
       "目前支援 {{mac}} 和 Linux。加入下方的 Windows 候補名單，版本推出時我們會以電子郵件通知你。",
+    bodyAvailable: "適用於 {{platforms}}。",
+    installWindows: "開啟下載的 .exe 檔案，依照安裝程式的指示操作。",
     installLinux: "使用 chmod +x 讓下載的 .AppImage 檔案可執行，然後執行它。",
     joined: "已加入候補名單。版本推出時我們會以電子郵件通知你。",
     openDesktop: "開啟 Agent-Native",
@@ -2934,6 +2979,10 @@ const messages = {
         primaryIntel: "下載 Intel 版本",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      windows: {
+        primary: "下載 Windows (x64) 版本",
+        primaryArm64: "下載 Windows (arm64) 版本",
       },
       linux: {
         primary: "下載 Linux (x64) 版本",

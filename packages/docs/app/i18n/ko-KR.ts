@@ -139,6 +139,8 @@ const koKR = {
         task: "메모 폴더를 Markdown으로 내보내기",
         workflow:
           "페이지나 공간 옆 메뉴를 열고 Export Markdown을 선택합니다. 새 폴더의 대상을 선택한 뒤 텍스트 편집기에서 제목과 목록과 코드 블록을 확인합니다. 전체 워크스페이스라면 Settings 아래 Manage data에서 시작합니다. 데이터베이스와 첨부 파일은 AppFlowy에 남습니다.",
+        detailAlt:
+          "Markdown 파일 트리 옆에 열린 Release plan.md에 내보낸 체크리스트, 배포 일정표, 코드 블록이 표시됩니다.",
         alt: "체크리스트와 표가 있는 릴리스 계획 옆 Export Markdown 명령.",
         link: "메모 모음을 내보내는 방법에 대해 이야기하는 AppFlowy 사용자",
       },
@@ -146,6 +148,8 @@ const koKR = {
         task: "데이터베이스 다이어그램을 README에 복사하기",
         workflow:
           "DBeaver의 데이터베이스 탐색기에서 관련 테이블을 선택하고 마우스 오른쪽 버튼으로 Copy Mermaid를 선택합니다. 붙여넣기 전에 생성된 Markdown과 다이어그램을 비교합니다. 열이 변경되면 코드 옆에서 다이어그램을 텍스트로 편집할 수 있습니다.",
+        detailAlt:
+          "DBeaver에 고객, 주문, 영수증의 관계도와 Mermaid 코드가 나란히 표시되고 클립보드에 복사했다는 메시지가 보입니다.",
         alt: "외래 키로 연결된 Teams와 projects와 milestones와 Mermaid 소스가 나란히 있는 화면.",
         link: "DBeaver에 Mermaid 다이어그램을 요청하는 글",
       },
@@ -160,6 +164,8 @@ const koKR = {
         task: "스프레드시트 셀을 표로 붙여넣기",
         workflow:
           "열 제목을 포함해 범위를 복사하고 캔버스에 붙여넣은 뒤 Table을 선택합니다. 셀을 두 번 클릭하고 Enter를 눌러 텍스트를 편집합니다. 계획이 변경되어도 전체 그리드를 이동할 수 있고 나중에 마일스톤 하나를 계속 업데이트할 수 있습니다.",
+        detailAlt:
+          "Excalidraw 캔버스에 붙여넣은 5월 릴리스 계획표에 업무 분야, 담당자, 주요 일정, 진행 상태가 나열되어 있습니다.",
         alt: "Text와 Table 선택지가 분리되어 프로젝트 일정이 미리 보이는 붙여넣기 대화상자.",
         link: "편집 가능한 표를 요청한 Excalidraw 커뮤니티의 요청",
       },
@@ -205,6 +211,8 @@ const koKR = {
         task: "보컬 구절 사이 무음 제거하기",
         workflow:
           "오디오 영역을 마우스 오른쪽 버튼으로 클릭하고 Strip silence를 선택합니다. 편집을 적용하기 전에 음영 처리된 간격을 확인합니다. Threshold를 낮추면 작은 발음을 유지하고 Min gap을 높이면 짧은 숨을 보존하고 Fade를 조정하면 절단을 부드럽게 할 수 있습니다. 남은 구절은 다른 트랙과 시간 관계가 맞습니다.",
+        detailAlt:
+          "openDAW에서 화음, 전자 피아노, 베이스, 드럼 트랙은 끊김 없이 이어지고 그 위에 메인 보컬 클립 6개가 따로 놓여 있습니다.",
         alt: "임계값과 간격과 페이드 제어와 나란히 여섯 구절로 나뉜 보컬 파형.",
         link: "녹음 클립에서 휴지를 잘라내는 방법을 이야기하는 Ableton 사용자",
       },
@@ -212,6 +220,8 @@ const koKR = {
         task: "아이콘 집합 전체에서 색상 통일하기",
         workflow:
           "아이콘 프레임을 선택하고 Edit → Merge shades를 선택합니다. OpenPencil이 표시되는 단색 채우기와 윤곽선을 비교한 뒤 각 그룹에서 가장 자주 등장하는 색상을 사용합니다. 배경 대비 윤곽선을 확인합니다. 미세한 차이가 의도적이었다면 한 단계로 병합을 되돌릴 수 있습니다.",
+        detailAlt:
+          "OpenPencil에서 선택한 아이콘 6개의 배경이 모두 같은 회색(#404040)으로 채워졌습니다.",
         alt: "차콜 배경과 흰색 윤곽선이 맞는 선택된 탐색 아이콘 여섯 개.",
         link: "비슷한 색상 정리에 대한 Figma 논의",
       },
@@ -248,6 +258,8 @@ const koKR = {
         task: "페이지당 슬라이드 세 장과 메모를 인쇄하기",
         workflow:
           "Download를 열고 Print handouts를 선택합니다. 각 A4 페이지에 슬라이드 썸네일 세 장과 슬라이드당 줄 여덟 개가 짝을 이룹니다. 먼저 PDF로 저장해 작은 차트 라벨을 확인한 뒤 방에 배포할 인쇄본을 만듭니다. 짧은 마지막 페이지도 같은 필기 공간을 유지합니다.",
+        detailAlt:
+          "Open Slide에서 Product Launch Brief 슬라이드 위로 내보내기 메뉴가 열리고 Print handouts 항목이 강조되어 있습니다.",
         alt: "왼쪽에 슬라이드 썸네일과 오른쪽에 필기 공간이 있는 배포 자료 페이지 두 장.",
         link: "필기 공간을 남기는 방법에 대해 이야기하는 PowerPoint 사용자",
       },
@@ -255,6 +267,8 @@ const koKR = {
         task: "양면 PDF 스캔에서 빈 뒷면 찾기",
         workflow:
           "Edit → Pages → Find blank pages를 선택합니다. PDFCraft가 스캔을 로컬에서 확인하고 빈 페이지로 보이는 것을 선택합니다. 선택된 썸네일에서 희미한 서명이나 연필 자국이나 짧은 마지막 단락이 있는지 살펴봅니다. 유지할 페이지는 선택 해제한 뒤 나머지를 함께 삭제합니다.",
+        detailAlt:
+          "PDFCraft에 구매 주문서 예시와 빈 스캔 페이지가 나란히 보이고, 썸네일 패널에서 2, 4, 6페이지가 선택되어 있습니다.",
         alt: "PDF 페이지 썸네일 메뉴의 Find blank pages 명령.",
         link: "스캔의 빈 페이지를 다루는 방법을 이야기하는 Acrobat 사용자",
       },
@@ -262,6 +276,8 @@ const koKR = {
         task: "주파수 분리로 질감과 톤 분리하기",
         workflow:
           "8-bit RGB 사진에서 보이는 픽셀 레이어를 선택하고 Image → Separate texture를 선택합니다. Tone 미리보기에서 미세한 디테일이 사라지고 큰 경계는 선명하게 남을 때까지 Radius를 높입니다. Texture로 전환해 디테일을 확인한 뒤 적용하고 두 레이어를 독립적으로 수정합니다.",
+        detailAlt:
+          "PhotoCraft에 감귤류 사진이 보이고 원본 배경 위의 Frequency Separation 그룹에 Texture와 Tone 레이어가 있습니다.",
         alt: "Tone 미리보기와 세 픽셀 분리 반경이 있는 오렌지 껍질 근접 촬영.",
         link: "Photoshop에서 주파수 분리를 논의하는 리터처",
       },
@@ -298,6 +314,8 @@ const koKR = {
         task: "수식을 입력값까지 거슬러 추적하기",
         workflow:
           "합계를 선택하고 Formulas → Audit formulas를 선택합니다. 사이드바의 중간값을 읽어 처음 예상과 다른 결과를 찾습니다. Precedents를 따라 수식에 연결되는 셀을 보고 Dependents에서 수정이 영향을 줄 다른 합계도 확인합니다.",
+        detailAlt:
+          "Univer에서 F9의 예비비 수식이 프로젝트별 소계와 7.5% 비율을 참조하는 모습이 보이고, F9을 참조하는 총예산 셀이 강조되어 있습니다.",
         alt: "수식과 결과 옆에서 계산에 쓰인 셀이 강조된 판매 예측.",
       },
       "univer-match-names": {
@@ -329,6 +347,8 @@ const koKR = {
         task: "서식 노이즈 없이 코드 차이 읽기",
         workflow:
           "로컬 편집이 있는 파일을 열고 Zed의 작업 실행기에서 Compare syntax를 실행하거나 ⌥⇧⌘D를 누릅니다. Git HEAD와 비교해 변경 사항을 검토합니다. 포매터가 파일 전체를 재배치해도 변경된 계산이 눈에 띕니다. 설치되어 있으면 이 작업은 Difftastic을 사용합니다.",
+        detailAlt:
+          "Zed에서 서식이 바뀐 57줄을 제외하니 pricing.ts의 구문에는 변경 사항이 없다고 표시됩니다.",
         alt: "변경된 식을 분리하는 구문 비교 위에 있는 TypeScript 파일.",
         link: "Difftastic 지원을 요청하는 Zed 사용자",
       },
@@ -350,6 +370,8 @@ const koKR = {
         task: "수직 탭 목록에서 열린 편집기 찾기",
         workflow:
           "사이드바의 Tabs 보기를 열고 Filter open tabs에 파일 이름 일부를 입력합니다. 결과는 편집기별로 그룹화되므로 index.ts라는 두 파일을 소속 그룹으로 구분할 수 있습니다. 항목을 선택하면 파일로 돌아갑니다.",
+        detailAlt:
+          "세로형 Tabs 사이드바에 파일 6개가 편집기 창별로 묶여 있고, orbit.ts와 planets.ts가 나란히 열려 있습니다.",
         alt: "활성 파일 옆에 편집기 그룹 두 개로 나뉜 열린 TypeScript 파일의 수직 목록.",
       },
       "excalidraw-export-grid": {
@@ -613,8 +635,25 @@ const koKR = {
         after: "업데이트된 자막과 녹음 및 실행 취소 버튼",
       },
     },
+    freeAlternative: "{{product}}의 무료 오픈 소스 대안",
+    excalidrawIntro:
+      "공유 화이트보드에 순서도를 그려 보세요. Tidy diagram을 추가해 연결된 도형을 정렬하거나 스프레드시트의 셀을 편집 가능한 표로 붙여넣을 수 있습니다.",
+    otherAlternatives: "{{product}}의 다른 대안",
+    openpencilIntro:
+      ".fig 파일을 열고 내 기기에서 레이어를 편집하세요. Agent-Native에서 OpenPencil에 모드를 추가해 글꼴을 다시 지정하거나 레이어 사이의 간격을 확인할 수 있습니다.",
+    figcraftIntro:
+      "여러 화면을 연결해 클릭할 수 있는 프로토타입을 만드세요. Agent-Native에서 FigCraft에 모드를 추가해 터치 영역이 너무 작은 곳을 찾거나 긴 레이블이 잘리지 않는지 확인할 수 있습니다.",
+    photocraftIntro:
+      "레이어와 마스크로 사진을 편집하세요. Agent-Native에서 PhotoCraft에 구분선을 추가하면 선을 드래그해 편집한 사진과 이전 버전을 비교할 수 있습니다.",
     modDetail: {
-      alternativeTitle: "{{product}} 대안",
+      about: "{{app}} 소개",
+      more: "{{app}}의 다른 모드",
+      alternativeInfo:
+        "{{app}}은(는) {{product}}을(를) 대체할 수 있는 오픈 소스 앱입니다. 무료로 다운로드하고 Agent-Native로 맞춤 설정하세요.",
+      appInfo:
+        "{{app}}을(를) 무료로 다운로드하고 Agent-Native로 맞춤 설정하세요.",
+      get: "Agent-Native에서 받기",
+      selectMod: "{{app}} 페이지의 모드에서 {{name}}을 선택하세요.",
       narrationExample:
         "확대 이미지는 예시 자막과 모의 오디오로 Narration 패널만 따로 보여 줍니다.",
       before: "변경 전",
@@ -625,11 +664,8 @@ const koKR = {
         "OCR Verify에서 포함된 텍스트를 새 스캔 결과와 비교하세요. 청구서 번호는 유지하고 올바른 합계를 선택한 후 변경 사항을 적용하세요.",
       hyperframes:
         "Narration에서 자막을 선택하고 문구를 수정한 다음 녹음본을 선택하세요. 두 녹음본을 모두 들어 보고 새 녹음이 다음 큐 전에 끝나는지 확인하세요. 변경 사항을 적용하면 텍스트와 오디오가 함께 업데이트됩니다.",
-      alternative:
-        "이 모드는 {{app}}에서 실행되며 {{product}}에는 영향을 주지 않습니다.",
       toolbarDiscussion: "Figma 사용자가 상단 도구 모음을 요청한 이유",
-      customize:
-        "Agent-Native에서 모드를 열고 Get을 선택하세요. 메시지가 표시되면 AI 제공업체에 연결하세요.",
+      host: "{{app}}용 모드",
     },
     storeName: "스토어",
     discover: "둘러보기",
@@ -3009,7 +3045,15 @@ const koKR = {
   },
   downloadPage: {
     mobileTitle: "컴퓨터에서 계속하기",
-    copyDesktop: "데스크톱 링크 복사",
+    shareDesktop: "다운로드 링크 공유",
+    emailTitle: "데스크톱용 Agent-Native 다운로드",
+    emailHint: "이메일 주소를 입력하면 컴퓨터용 다운로드 링크를 보내드립니다.",
+    emailSend: "이메일로 링크 받기",
+    emailSent: "받은편지함에서 다운로드 링크를 확인하세요.",
+    emailError: "링크를 보내지 못했습니다. 나중에 다시 시도해 주세요.",
+    emailBusy: "전송 중…",
+    emailLimit: "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+    emailAddress: "이메일 주소",
     afterInstall: "설치 후",
     findApp: "스토어에서 {{app}} 찾기",
     notAvailable: "사용 불가",
@@ -3021,6 +3065,9 @@ const koKR = {
       "Apple Silicon 또는 Intel이 탑재된 Mac에서 사용할 수 있습니다. 아래에서 Windows 또는 Linux 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
     bodyWithLinux:
       "{{mac}}과 Linux에서 사용할 수 있습니다. 아래에서 Windows 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
+    bodyAvailable: "{{platforms}}에서 사용할 수 있습니다.",
+    installWindows:
+      "다운로드한 .exe 파일을 열고 설치 프로그램의 안내를 따르세요.",
     installLinux:
       "다운로드한 .AppImage 파일에 chmod +x로 실행 권한을 준 다음 실행하세요.",
     joined: "대기자 명단에 등록되었습니다. 출시 시 이메일로 알려드립니다.",
@@ -3049,6 +3096,10 @@ const koKR = {
         primaryIntel: "Intel용 다운로드",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      windows: {
+        primary: "Windows (x64)용 다운로드",
+        primaryArm64: "Windows (arm64)용 다운로드",
       },
       linux: {
         primary: "Linux (x64)용 다운로드",

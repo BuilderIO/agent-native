@@ -4,6 +4,7 @@ import {
   cleanup,
   fireEvent,
   render,
+  renderHook,
   screen,
   waitFor,
 } from "@testing-library/react";
@@ -56,6 +57,10 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
         "downloadPage.bodyWithIntel":
           "Available for Mac with Apple silicon or Intel.",
         "downloadPage.bodyWithLinux": "Available for Mac and Linux.",
+        "downloadPage.installWindows": "Open the downloaded .exe file.",
+        "downloadPage.platforms.windows.primary": "Download for Windows (x64)",
+        "downloadPage.platforms.windows.primaryArm64":
+          "Download for Windows (arm64)",
         "downloadPage.installLinux":
           "Make the downloaded .AppImage file executable with chmod +x, then run it.",
         "downloadPage.platforms.linux.primary": "Download for Linux (x64)",
@@ -89,6 +94,7 @@ vi.mock("./TemplateCard", () => ({ trackEvent }));
 import { MemoryRouter } from "react-router";
 
 import Page from "../routes/download";
+import { useDesktopRelease } from "./desktop-download";
 
 function DownloadPage({ hash = "" }: { hash?: string }) {
   return (
@@ -240,39 +246,78 @@ describe("DownloadPage", () => {
   });
 
   it.each(["iPhone", "Linux Android"])(
-    "offers only a public desktop link and browsing on %s",
+    "requests a desktop email only after submission on %s",
     async (ua) => {
       Object.defineProperty(navigator, "userAgent", {
         configurable: true,
         value: ua,
       });
-      const writeText = vi.fn().mockResolvedValue(undefined);
-      Object.defineProperty(navigator, "clipboard", {
-        configurable: true,
-        value: { writeText },
-      });
+      fetchMock.mockResolvedValueOnce(
+        Response.json({ ...productionManifest, desktopLinkEmail: true }),
+      );
       const { container } = render(
         <DownloadPage hash="#store=mod/ghostty-toggle-tabs" />,
       );
+      // oracle-change: Mobile now posts a selected destination to the transactional email route.
+      expect(
+        fetchMock.mock.calls.some(([url]) => url === "/api/desktop-link"),
+      ).toBe(false);
+      const field = await screen.findByRole("textbox", {
+        name: "downloadPage.emailAddress",
+      });
+      fetchMock.mockResolvedValueOnce(Response.json({ ok: true }));
+      fireEvent.change(field, { target: { value: "tester@example.org" } });
       fireEvent.click(
-        screen.getByRole("button", { name: "downloadPage.copyDesktop" }),
+        screen.getByRole("button", { name: "downloadPage.emailSend" }),
       );
-      await screen.findByRole("button", { name: "Copied" });
-      expect(writeText).toHaveBeenCalledWith(
-        "https://www.agent-native.com/download/#store=mod/ghostty-toggle-tabs",
+      expect((await screen.findByRole("status")).textContent).toContain(
+        "downloadPage.emailSent",
+      );
+      expect(fetchMock).toHaveBeenCalledWith(
+        "/api/desktop-link",
+        expect.objectContaining({
+          method: "POST",
+          body: JSON.stringify({
+            email: "tester@example.org",
+            hash: "#store=mod/ghostty-toggle-tabs",
+            locale: "en-US",
+          }),
+        }),
       );
       expect(
-        screen
-          .getByRole("link", { name: "store.browseAll" })
-          .getAttribute("href"),
-      ).toBe("/apps/");
-      expect(
-        container.querySelector('a[href^="agentnative"],a[href$=".dmg"]'),
+        container.querySelector(
+          'a[href^="agentnative"],a[href^="mailto:"],a[href$=".dmg"]',
+        ),
       ).toBeNull();
-      expect(fetchMock).not.toHaveBeenCalled();
-      Reflect.deleteProperty(navigator, "clipboard");
     },
   );
+
+  it("preserves the selected app in native sharing when no mailer is available", async () => {
+    Object.defineProperty(navigator, "userAgent", {
+      configurable: true,
+      value: "iPhone",
+    });
+    const share = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "share", {
+      configurable: true,
+      value: share,
+    });
+    try {
+      render(<DownloadPage hash="#store=app/openpencil" />);
+      fireEvent.click(
+        await screen.findByRole("button", {
+          name: "downloadPage.shareDesktop",
+        }),
+      );
+      expect(share).toHaveBeenCalledWith({
+        title: "Agent-Native",
+        url: "https://www.agent-native.com/download/#store=app/openpencil",
+      });
+      expect(screen.queryByRole("textbox")).toBeNull();
+    } finally {
+      Reflect.deleteProperty(navigator, "share");
+    }
+  });
 
   it("keeps both stable Mac links on the cached release tagged URLs when the refresh fails", async () => {
     const releases =
@@ -757,6 +802,125 @@ describe("DownloadPage", () => {
     expect(screen.getByText("Intel")).toBeTruthy();
   });
 
+  describe("Windows installer availability", () => {
+    function installer(
+      arch: string,
+      name = "Agent-Native-1.2.3-" + arch + ".exe",
+    ) {
+      return {
+        name,
+        kind: "windows-" + arch,
+        size: 123,
+        url: releases + "/download/v1.2.3/" + name,
+      };
+    }
+    beforeEach(() => {
+      Object.defineProperty(navigator, "userAgent", {
+        configurable: true,
+        value: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+      });
+    });
+
+    it("waits for a current manifest before showing the Windows status on mobile", async () => {
+      const windows = { ...productionManifest, assets: [installer("arm64")] };
+      window.localStorage.setItem(
+        "agent-native-desktop-download-manifest-v2-production",
+        JSON.stringify(windows),
+      );
+      let respond!: (value: Response) => void;
+      fetchMock.mockReturnValueOnce(
+        new Promise<Response>((resolve) => {
+          respond = resolve;
+        }),
+      );
+      const { result, rerender, unmount } = renderHook(
+        (open) => useDesktopRelease(open).windowsAvailable,
+        { initialProps: false },
+      );
+      expect(result.current).toBeNull();
+      expect(fetchMock).not.toHaveBeenCalled();
+      rerender(true);
+      expect(result.current).toBeNull();
+      respond(Response.json(productionManifest));
+      await waitFor(() => expect(result.current).toBe(false));
+      unmount();
+      fetchMock.mockResolvedValueOnce(Response.json(windows));
+      const reopened = renderHook(
+        () => useDesktopRelease(true).windowsAvailable,
+      );
+      await waitFor(() => expect(reopened.result.current).toBe(true));
+    });
+
+    it("offers the exact published Windows architectures, then switches to a nightly waitlist without losing the listing", async () => {
+      const x64 = installer("x64");
+      const arm = installer("arm64");
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          ...linuxManifest,
+          assets: [
+            ...linuxManifest.assets,
+            installer("x64", "Agent-Native-x64.exe"),
+            x64,
+            arm,
+          ],
+        }),
+      });
+      render(<DownloadPage hash="#store=app/excalidraw" />);
+      expect(
+        screen.queryByRole("button", { name: /Windows.*notified/ }),
+      ).toBeNull();
+      const primary = await screen.findByRole("link", {
+        name: "Download for Windows (x64)",
+      });
+      expect(primary.getAttribute("href")).toBe(x64.url);
+      expect(
+        screen
+          .getByRole("link", { name: "Download for Windows (arm64)" })
+          .getAttribute("href"),
+      ).toBe(arm.url);
+      expect(
+        screen.getByRole("link", { name: /^arm64 exe/ }).getAttribute("href"),
+      ).toBe(arm.url);
+      expect(screen.queryByRole("button", { name: /notified/ })).toBeNull();
+      fireEvent.click(primary);
+      expect(screen.getByText("Open the downloaded .exe file.")).toBeTruthy();
+      expect(trackEvent).toHaveBeenCalledWith(
+        "desktop download",
+        expect.objectContaining({ platform: "windows", arch: "windows-x64" }),
+      );
+      fireEvent.click(screen.getByRole("radio", { name: "Nightly" }));
+      expect(
+        await screen.findByRole("button", { name: "Windows · Get notified" }),
+      ).toBeTruthy();
+      expect(screen.queryByRole("link", { name: /Windows|exe/ })).toBeNull();
+      expect(
+        screen
+          .getByRole("link", { name: "Open Excalidraw" })
+          .getAttribute("href"),
+      ).toBe("agentnative-app://store/app/excalidraw");
+    });
+
+    it("refuses untrusted paths, wrong architectures, empty files and links for a different release", async () => {
+      const file = installer("x64");
+      const assets = [
+        { ...file, url: "https://example.org/" + file.name },
+        { ...file, url: file.url.replace("v1.2.3", "v1.2.2") },
+        { ...file, size: 0 },
+        installer("arm64", file.name),
+        installer("x64", "Agent-Native-1.2.3-x64.exe.blockmap"),
+      ];
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ ...productionManifest, assets }),
+      });
+      render(<DownloadPage />);
+      expect(
+        await screen.findByRole("button", { name: "Windows · Get notified" }),
+      ).toBeTruthy();
+      expect(screen.queryByRole("link", { name: /Windows|exe/ })).toBeNull();
+    });
+  });
   describe("Linux AppImage", () => {
     const linuxUserAgent = "Mozilla/5.0 (X11; Linux x86_64)";
 

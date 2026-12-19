@@ -209,7 +209,8 @@ const summaries: Partial<Record<Mod["id"], string>> = {
   "appflowy-assistant": "Ask about selected text on a page.",
   "figcraft-agent-mentions": "Tag Claude or Codex in a design comment.",
   "photocraft-agent-mentions": "Tag Claude or Codex in a photo comment.",
-  "appflowy-export-markdown": "Keep headings, checklists, tables and code.",
+  "appflowy-export-markdown":
+    "Export an AppFlowy page or space to Markdown with headings, checklists, tables and code intact.",
   "brave-ask-my-tabs":
     "Check the sources and wording before sharing a question.",
   "chrome-devtools-quick-ports":
@@ -265,14 +266,15 @@ const summaries: Partial<Record<Mod["id"], string>> = {
   "openpencil-agent-mentions":
     "Tag @Claude or @ChatGPT to edit text or layout in a design comment.",
   "openpencil-merge-shades":
-    "Turn six nearly identical grays into one consistent fill across the selection.",
+    "Match similar fills and strokes across a set of icons using the most common shade in each group.",
   "openpencil-remap-fonts":
     "Switch a page to a new typeface and map missing Semibold to Medium in one pass.",
   "openpencil-simulate-colorblindness":
     "See which red and green chart lines become indistinguishable without changing a single fill.",
-  "openpencil-spacing-guides": "Spot the one uneven gap in a row of cards.",
+  "openpencil-spacing-guides":
+    "Measure the space between pricing cards in pixels before moving anything.",
   "openpencil-stress-test-text":
-    "Stretch labels by 35% to see which buttons break when the design gets translated.",
+    "Preview longer, accented labels on a copy of your frame to catch clipped text before translation.",
   "openslide-agent-mentions":
     "Tag @Claude or @ChatGPT in a slide comment for suggestions about the selected text or region.",
   "openslide-loop-slides":

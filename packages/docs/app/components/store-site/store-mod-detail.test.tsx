@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, assert, expect, it, vi } from "vitest";
 
 import { StoreModDetail } from "./store-mod-detail";
 import {
@@ -14,6 +14,7 @@ import {
   modArtwork,
   modDetail,
 } from "./store-mod-details";
+import { modExample } from "./store-mod-examples";
 import { ModPromoGrid, ModsBrowser } from "./store-mods";
 import { mods } from "./store-mods-data";
 
@@ -48,6 +49,10 @@ it.each(mods.filter(hasModDetail))(
     );
     const heroes = container.querySelectorAll('figure img[loading="eager"]');
     expect(heroes).toHaveLength(1);
+    const badge = heroes[0]
+      ?.closest("a")
+      ?.querySelector('img[src^="/store-preview/icons/"]');
+    expect(badge?.getAttribute("alt")).toBe("");
     expect(heroes[0]?.getAttribute("decoding")).toBe("async");
     expect(heroes[0]?.closest("a")?.getAttribute("href")).toBe(
       heroes[0]?.getAttribute("src"),
@@ -72,6 +77,36 @@ it.each(mods.filter(hasModDetail))(
   },
 );
 
+const galleries = mods.flatMap((mod) => {
+  const detail = modDetail(mod);
+  return detail && "id" in detail && detail.secondary
+    ? [{ mod, detail, second: detail.secondary }]
+    : [];
+});
+it.each(galleries)(
+  "switches $mod.id screenshots and opens the selected original",
+  ({ mod, detail, second }) => {
+    render(
+      <MemoryRouter>
+        <StoreModDetail mod={mod} />
+      </MemoryRouter>,
+    );
+
+    expect(missingFiles([second.screenshot])).toEqual([]);
+    const primary = screen.getByRole("button", { name: detail.alt });
+    const next = screen.getByRole("button", { name: second.alt });
+    fireEvent.click(next);
+    expect(next.getAttribute("aria-pressed")).toBe("true");
+    expect(
+      screen.getByRole("link", { name: second.alt }).getAttribute("href"),
+    ).toBe(second.screenshot);
+    fireEvent.click(primary);
+    expect(primary.getAttribute("aria-pressed")).toBe("true");
+    expect(
+      screen.getByRole("link", { name: detail.alt }).getAttribute("href"),
+    ).toBe(detail.screenshot);
+  },
+);
 it.each([
   ["figcraft-compare-gaps", "openpencil-spacing-guides"],
   ["figcraft-merge-shades", "openpencil-merge-shades"],
@@ -269,3 +304,72 @@ it.each([
     expect(image.getAttribute("height")).toBe(String(frame.height));
   }
 });
+
+it.each([
+  "Paste table",
+  "PASTE-TABLE",
+  "excalidraw paste table",
+  "Tidy diagram",
+  "Merge shades",
+])("puts the named mod first for %s", (term) => {
+  render(
+    <MemoryRouter>
+      <ModsBrowser term={term} appId="all" selected={undefined} />
+    </MemoryRouter>,
+  );
+  const first = screen.getAllByRole("link").at(0);
+  assert.isDefined(first);
+  expect(first.textContent).toMatch(
+    term === "Merge shades"
+      ? /^Merge shades/
+      : term === "Tidy diagram"
+        ? /^Tidy diagram/
+        : /^Paste table/,
+  );
+});
+
+it("copies tab-separated cells from the Paste table example", async () => {
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  const original = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+  Object.defineProperty(navigator, "clipboard", {
+    configurable: true,
+    value: { writeText },
+  });
+  try {
+    const mod = findMod("excalidraw-paste-table");
+    render(
+      <MemoryRouter>
+        <StoreModDetail mod={mod} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+      "Paste table",
+    );
+    expect(screen.getByRole("table").querySelectorAll("tr")).toHaveLength(5);
+    fireEvent.click(screen.getByRole("button", { name: "Copy sample data" }));
+    await screen.findByText("Copied");
+    expect(writeText).toHaveBeenCalledWith(modExample(mod.id, "en-US")?.sample);
+    expect(writeText.mock.calls[0]?.[0]).toContain(
+      "Mobile search\tLeon\tMay 09",
+    );
+  } finally {
+    if (original) Object.defineProperty(navigator, "clipboard", original);
+    else Reflect.deleteProperty(navigator, "clipboard");
+  }
+});
+
+it.each(["zed-open-workspace", "zed-compare-syntax"])(
+  "preserves the indentation of %s examples",
+  (id) => {
+    const mod = findMod(id);
+    const { container } = render(
+      <MemoryRouter>
+        <StoreModDetail mod={mod} />
+      </MemoryRouter>,
+    );
+    expect(container.querySelector("pre code")?.textContent).toBe(
+      modExample(mod.id, "en-US")?.sample,
+    );
+    expect(screen.queryByRole("table")).toBeNull();
+  },
+);
