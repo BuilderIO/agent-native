@@ -568,7 +568,7 @@ it.each([
   const links = (root: Element) =>
     Array.from(root.querySelectorAll("a"), (link) =>
       link.getAttribute("href"),
-    ).sort();
+    ).sort((a, b) => String(a).localeCompare(String(b)));
   expect(links(reading)).toEqual(
     (product === "photoshop" ? ["photoshop", "pixelmator"] : ["figma"]).map(
       (slug) => "/fr-fr/apps/alternatives/" + slug + "/",

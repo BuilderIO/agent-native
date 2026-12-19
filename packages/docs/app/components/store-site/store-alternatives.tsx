@@ -1,5 +1,3 @@
-import { reportCopy } from "./store-photo-report-data";
-import { PhotoReport } from "./store-photo-report";
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import {
   IconArrowLeft,
@@ -35,6 +33,8 @@ import { StoreActions } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
 import { themedTiles, tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
+import { PhotoReport } from "./store-photo-report";
+import { reportCopy } from "./store-photo-report-data";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, FeatureCard, Shelf, StoreScreenshot } from "./store-tiles";
 import { StoreTrial } from "./store-trials";

@@ -1,7 +1,3 @@
-import {
-  photoRows,
-  reportCopy,
-} from "../components/store-site/store-photo-report-data";
 import type { AgentWebPage } from "../../../core/src/agent-web/index";
 import { sitePathForLocale, type DocsLocale } from "../components/docs-locale";
 import { alternatives } from "../components/store-site/store-alternatives-data";
@@ -14,6 +10,10 @@ import { storeDownloadHash } from "../components/store-site/store-destination";
 import { isModIndexable } from "../components/store-site/store-mod-details";
 import { modName } from "../components/store-site/store-mods-copy";
 import { storeModPath } from "../components/store-site/store-pages";
+import {
+  photoRows,
+  reportCopy,
+} from "../components/store-site/store-photo-report-data";
 import {
   comparisonTrial,
   palettes,

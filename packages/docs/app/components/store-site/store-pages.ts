@@ -1,4 +1,3 @@
-import { appDescriptions } from "./store-app-descriptions";
 import enUS from "../../i18n/en-US";
 import {
   routeLocaleFromPathname,
@@ -6,6 +5,7 @@ import {
   type DocsLocale,
 } from "../docs-locale";
 import { alternativesForApp } from "./store-alternatives-data";
+import { appDescriptions } from "./store-app-descriptions";
 import {
   type App,
   apps,

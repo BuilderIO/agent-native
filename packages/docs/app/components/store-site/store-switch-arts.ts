@@ -225,7 +225,8 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       },
       zed: {
         fit: "Edit related pieces of code from several files in one view.",
-        detail: "When a rename touches a component, its tests and a shared type, Zed lets you edit the matching lines together. If you keep several projects in a **.code-workspace file**, the Open workspace mod opens the local folders in one window. You’ll still need to set up your editor preferences and extensions separately.",
+        detail:
+          "When a rename touches a component, its tests and a shared type, Zed lets you edit the matching lines together. If you keep several projects in a **.code-workspace file**, the Open workspace mod opens the local folders in one window. You’ll still need to set up your editor preferences and extensions separately.",
       },
       lapce: {
         fit: "Navigate and edit with Vim keys.",
