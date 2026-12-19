@@ -1,7 +1,7 @@
 import enUS from "../../i18n/en-US";
 import { localeAlternates } from "../../lib/site-content-seo";
 import {
-  HERO_LINE,
+  DEFAULT_SOCIAL_IMAGE,
   SITE_URL,
   agentNativeSocialImageUrl,
   withDefaultSocialImage,
@@ -15,7 +15,7 @@ import { modsHub, modsHubPage, storeModPage } from "./store-pages";
 const { title, tagline, apps } = enUS.store;
 export function pageMeta(
   title: string,
-  imageTitle = title,
+  imageTitle: string | null = title,
   description: string = tagline,
   screenshot?: { url: string; alt: string; width: number; height: number },
 ) {
@@ -37,11 +37,13 @@ export function pageMeta(
           ]
         : []),
     ],
-    agentNativeSocialImageUrl(imageTitle),
+    imageTitle === null
+      ? DEFAULT_SOCIAL_IMAGE
+      : agentNativeSocialImageUrl(imageTitle),
   );
 }
 export const STORE_META = {
-  home: pageMeta("Agent-Native · " + title.replace(/\.$/, ""), HERO_LINE),
+  home: pageMeta("Agent-Native · " + title.replace(/\.$/, ""), null),
   apps: pageMeta(apps + " · Agent-Native"),
 };
 
