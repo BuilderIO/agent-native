@@ -36,6 +36,10 @@ import {
 } from "../server/credential-provider.js";
 import { readOrgMemberRole } from "../server/personal-provider-key-policy.js";
 import {
+  getRequestContext,
+  runWithRequestContext,
+} from "../server/request-context.js";
+import {
   signShortLivedToken,
   verifyShortLivedToken,
 } from "../server/short-lived-token.js";
@@ -436,6 +440,28 @@ async function readCredentialStatuses(
 }
 
 async function readChannelStatus(
+  mounted: MountedChannels,
+  adapter: PlatformAdapter,
+  access: ChannelAccess,
+  baseUrl: string | null,
+): Promise<MessagingChannelStatus> {
+  const context = getRequestContext();
+  const read = () =>
+    readChannelStatusForCaller(mounted, adapter, access, baseUrl);
+  if (
+    access.canManage &&
+    context?.userEmail === access.email &&
+    canManageDeploymentWithoutOrg(access.email)
+  ) {
+    return runWithRequestContext(
+      { ...context, integrationSetupPlatform: adapter.platform },
+      read,
+    );
+  }
+  return read();
+}
+
+async function readChannelStatusForCaller(
   mounted: MountedChannels,
   adapter: PlatformAdapter,
   access: ChannelAccess,

@@ -35,7 +35,10 @@ import {
 } from "../server/auth.js";
 import { registerBackgroundJobStop } from "../server/background-jobs.js";
 import { FRAMEWORK_ROUTE_PREFIX } from "../server/core-routes-plugin.js";
-import { resolveSecret } from "../server/credential-provider.js";
+import {
+  hasDeploymentMessagingBotCredentials,
+  resolveSecret,
+} from "../server/credential-provider.js";
 import {
   getH3App,
   markDefaultPluginProvided,
@@ -84,6 +87,7 @@ import { microsoftTeamsAdapter } from "./adapters/microsoft-teams.js";
 import { slackAdapter } from "./adapters/slack.js";
 import { telegramAdapter } from "./adapters/telegram.js";
 import { whatsappAdapter } from "./adapters/whatsapp.js";
+import { withBotReplyCredentials } from "./bot-reply-credentials.js";
 import {
   createComputerApprovalRequest,
   decideComputerApproval,
@@ -978,8 +982,19 @@ export function createIntegrationsPlugin(
     ): Promise<string | null | undefined> {
       const existing = await getIntegrationConfig(platform);
       const existingOwner = existing?.owner?.trim();
-      if (!existingOwner) return undefined;
       const actor = actorEmail?.trim().toLowerCase() ?? "";
+      if (!existingOwner) {
+        if (
+          !hasDeploymentMessagingBotCredentials(platform) ||
+          canManageDeploymentWithoutOrg(actor)
+        ) {
+          return undefined;
+        }
+        throw createError({
+          statusCode: 403,
+          message: `${platform} uses this deployment's bot, so a deployment admin has to turn it on or off first.`,
+        });
+      }
       const storedOrgId = storedIntegrationOwnerOrgId(existing);
       if (actor) {
         if (typeof storedOrgId === "string") {
@@ -2422,12 +2437,16 @@ export function createIntegrationsPlugin(
             setResponseStatus(event, 200);
             return { ok: true, taskId };
           }
-          const adapter = adapterMap.get(task.platform);
-          if (!adapter) {
+          const registeredAdapter = adapterMap.get(task.platform);
+          if (!registeredAdapter) {
             await markTaskFailed(taskId, `Unknown platform: ${task.platform}`);
             setResponseStatus(event, 404);
             return { error: "Unknown platform" };
           }
+          const adapter = withBotReplyCredentials(
+            registeredAdapter,
+            task.platform,
+          );
           const principalType =
             taskPayload.kind === "system-notice"
               ? "service"
@@ -2644,7 +2663,7 @@ export function createIntegrationsPlugin(
               const result = await processIntegrationTask(
                 task,
                 {
-                  adapter,
+                  adapter: registeredAdapter,
                   systemPrompt: baseSystemPrompt + resources,
                   actions,
                   initialToolNames,

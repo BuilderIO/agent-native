@@ -294,6 +294,16 @@ export interface RequestContext {
   isDirectLoopbackRequest?: boolean;
   isIntegrationCaller?: boolean;
   /**
+   * Platform whose bot the integration adapter is answering through. Set only
+   * while the adapter delivers a queued task's reply (see
+   * `withBotReplyCredentials`), from the stored task, never from message,
+   * job, automation or tool input, so the deployment's own bot credentials
+   * reach the reply and not the agent's tools.
+   */
+  integrationReplyPlatform?: string;
+  /** Only while a deployment admin checks an unclaimed bot in Channels. */
+  integrationSetupPlatform?: string;
+  /**
    * Inbound webhook verification runs as the channel config owner, but a
    * signing secret must come from the deployment or the owner's workspace,
    * never from a row the owner can write for themselves alone.
