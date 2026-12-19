@@ -1356,6 +1356,8 @@ const messages = {
     titleLabel: "タイトル",
     combining:
       "ffmpeg.wasm で結合中 — {{progress}}%。大きな結合は 1 分ほどかかる場合があります。",
+    combiningWithoutProgress:
+      "ffmpeg.wasm で結合中。大きな結合は 1 分ほどかかる場合があります。",
     combine: "結合",
   },
   inviteDialog: {

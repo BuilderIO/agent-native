@@ -1347,6 +1347,8 @@ const messages = {
     titleLabel: "العنوان",
     combining:
       "جارٍ الدمج باستخدام ffmpeg.wasm — {{progress}}%. قد تستغرق عمليات الدمج الكبيرة دقيقة.",
+    combiningWithoutProgress:
+      "جارٍ الدمج باستخدام ffmpeg.wasm. قد تستغرق عمليات الدمج الكبيرة دقيقة.",
     combine: "دمج",
   },
   inviteDialog: {
