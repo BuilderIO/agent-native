@@ -114,6 +114,92 @@ function Hub({ page }: { page: Page }) {
   );
 }
 
+function ComparisonDetails({
+  choice,
+}: {
+  choice: NonNullable<Page["choice"]>;
+}) {
+  const { columns, rows, voices, sources } = choice;
+  return (
+    <>
+      <section id="differences">
+        <h2 className="mb-5 text-2xl font-medium tracking-tight">
+          {"Where they differ"}
+        </h2>
+        <div
+          className="hidden gap-8 pb-4 font-semibold md:grid md:grid-cols-[1fr_2fr_2fr]"
+          aria-hidden
+        >
+          <span />
+          {columns.map((name) => (
+            <span key={name}>{name}</span>
+          ))}
+        </div>
+        {rows.map(([key, left, right]) => (
+          <div
+            key={key}
+            className="grid gap-3 border-t border-[var(--b-border-subtle)] py-5 md:grid-cols-[1fr_2fr_2fr] md:gap-8"
+          >
+            <h3 className="m-0 text-base font-semibold">{key}</h3>
+            {[left, right].map((description, i) => (
+              <p
+                key={columns[i]}
+                className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)]"
+              >
+                <strong className="font-medium text-[var(--b-text-primary)] md:sr-only">
+                  {columns[i]}
+                  {" · "}
+                </strong>
+                {description}
+              </p>
+            ))}
+          </div>
+        ))}
+      </section>
+      <section
+        id="reports"
+        className="grid gap-8 border-y border-[var(--b-border-subtle)] py-8 md:grid-cols-[2fr_1fr] md:gap-14"
+      >
+        <div>
+          <h2 className="m-0 text-2xl font-medium tracking-tight">
+            {"From people using the tools"}
+          </h2>
+          {voices.map(({ label, url, body: report }) => (
+            <div key={url} className="mt-5">
+              <a className={link + " underline"} href={url}>
+                {label}
+                <IconArrowUpRight size={16} aria-hidden />
+              </a>
+              <p className="mt-2 mb-0 max-w-[68ch] leading-relaxed text-[var(--b-text-secondary)]">
+                {report}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div>
+          <h2 className="mb-5 text-2xl font-medium tracking-tight">
+            {"Product documentation"}
+          </h2>
+          <ul className="m-0 grid list-none gap-4 p-0">
+            {sources.map(({ label, url }) => (
+              <li key={url}>
+                <a className={link + " underline"} href={url}>
+                  {label}
+                  <IconArrowUpRight
+                    size={16}
+                    className="shrink-0"
+                    aria-hidden
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
+  );
+}
+
 function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const path = useStorePath();
   const t = useT();
@@ -140,56 +226,44 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     .slice(0, 3);
   return (
     <>
+      <div className="grid items-center gap-8 md:grid-cols-2">
+        <div className="flex min-w-0 flex-col gap-5">
+          <h1 className={title}>{page.title}</h1>
+          <p className={body}>{page.description}</p>
+          {!page.choice && <StoreActions type="app" id={primary.id} />}
+        </div>
+        <Link
+          to={path(first.path)}
+          className={
+            "block rounded-2xl bg-linear-to-br p-[6%] " +
+            tint(appGroups.findIndex((g) => g.id === groupForApp(primary)))
+          }
+        >
+          <StoreScreenshot
+            {...page.shot}
+            hero
+            className="block h-auto w-full rounded-lg shadow-xl"
+            alt={page.imageAlt}
+          />
+        </Link>
+      </div>
+      {page.choice && <ComparisonDetails choice={page.choice} />}
       {guide.slug === "tldraw" ? (
-        <>
-          <header className="flex flex-col gap-5">
-            <h1 className={title}>{page.title}</h1>
-            <p className={body}>{page.description}</p>
-          </header>
-          <DiagramTrial />
-        </>
+        <DiagramTrial />
       ) : (
-        <div className="grid items-center gap-8 md:grid-cols-2">
-          <div className="flex min-w-0 flex-col gap-5">
-            <h1 className={title}>{page.title}</h1>
-            <p className={body}>{page.description}</p>
-            <StoreActions type="app" id={primary.id} />
-          </div>
+        page.locale === "en-US" && <StoreTrial slug={guide.slug} />
+      )}
+      {page.choice && (
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             to={path(first.path)}
-            className={
-              "block rounded-2xl bg-linear-to-br p-[6%] " +
-              tint(appGroups.findIndex((g) => g.id === groupForApp(primary)))
-            }
+            className="flex items-center gap-3 text-lg font-medium"
           >
-            <StoreScreenshot
-              {...page.shot}
-              hero
-              className="block h-auto w-full rounded-lg shadow-xl"
-              alt={page.imageAlt}
-            />
+            <AppIcon app={primary} size={40} />
+            {primary.name}
+            <IconArrowRight size={18} aria-hidden />
           </Link>
-        </div>
-      )}
-      {page.locale === "en-US" && <StoreTrial slug={guide.slug} />}
-      {decision && (
-        <div className="grid gap-7 border-y border-[var(--b-border-subtle)] py-8 md:grid-cols-2 md:gap-12">
-          <section>
-            <h2 className="mb-3 text-2xl font-medium tracking-tight">
-              {decision.test}
-            </h2>
-            <p className={body}>{decision.trial}</p>
-          </section>
-          <section>
-            <h2 className="mb-3 text-2xl font-medium tracking-tight">
-              {decision.costTitle}
-            </h2>
-            <p className={body}>{decision.cost}</p>
-            <a className={link + " mt-3"} href={decision.url}>
-              {decision.source}
-              <IconArrowUpRight size={16} aria-hidden />
-            </a>
-          </section>
+          <StoreActions type="app" id={primary.id} />
         </div>
       )}
       {decision && highlight && image && (

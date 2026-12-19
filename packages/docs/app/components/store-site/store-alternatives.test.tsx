@@ -62,15 +62,15 @@ it("keeps app links and visible switching advice in the generated guides", async
   const hero = html
     .split(">")
     .find((image) =>
-      image.includes('src="/store-preview/apps/photocraft.webp"'),
+      image.includes('src="/store-preview/samples/riviera-editor.webp"'),
     );
   expect(hero).toContain('loading="eager"');
   expect(html).toContain('href="/apps/store/photocraft/"');
   expect(html).toContain('href="agentnative-app://store/app/photocraft"');
   expect(html).toContain("layered PSD");
   expect(html).toContain("Work in layers to change one part");
-  // oracle-change: The lead explains the alternative once instead of repeating it under the app name.
-  expect(html).toContain("a free, open-source Photoshop alternative");
+  // oracle-change: Lead with the deliverable and a specific reason to keep Photoshop.
+  expect(html).toContain("keep the master in Photoshop");
   expect(html).not.toContain("Open source Adobe Photoshop alternative");
   // oracle-change: The actual migration test is now the lead, without generic FAQs.
   expect(html).toContain(page.description);
@@ -143,7 +143,8 @@ it.each([
       (entry) => entry.path === path,
     )?.markdown;
     expect(html).toContain('href="agentnative-app://store/app/' + app + '"');
-    expect(html).toContain('src="/store-preview/apps/' + app + ".webp");
+    // oracle-change: Use the editor showing the same file readers can download.
+    expect(html).toContain('src="' + page.shot.src);
     for (const content of [html, markdown]) {
       expect(content).toContain(source);
       expect(content).toContain(mod);
@@ -177,3 +178,46 @@ it("includes the editable drawing pairs in every language and keeps the PDF test
       .map((p) => p.path),
   ).toEqual(["/apps/alternatives/figma/"]);
 });
+
+it.each([
+  "photoshop",
+  "figma",
+  "acrobat",
+  "illustrator",
+  "word",
+  "lightroom",
+  "tldraw",
+])(
+  "puts the decision and sources before the %s exercise on both surfaces",
+  async (slug) => {
+    const path = "/apps/alternatives/" + slug + "/";
+    const page = await loader({
+      params: { slug },
+      request: new Request(siteUrl + path),
+    });
+    if (!("choice" in page) || !page.choice)
+      throw new Error("Missing comparison " + slug);
+    const { choice } = page;
+    expect(page.items[0]?.name).toBe(choice.columns[0]);
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const markdown = buildAlternativesPages(undefined).find(
+      (entry) => entry.path === path,
+    )?.markdown;
+    for (const content of [html, markdown]) {
+      if (!content) throw new Error("No comparison content");
+      expect(content).toContain("Where they differ");
+      for (const { url } of [...choice.voices, ...choice.sources])
+        expect(content).toContain(url);
+      for (const [heading] of choice.rows) expect(content).toContain(heading);
+      expect(content.indexOf("Where they differ")).toBeLessThan(
+        content.indexOf(choice.voices[0]!.url),
+      );
+    }
+  },
+);

@@ -7,7 +7,11 @@ import { storeDownloadHash } from "../components/store-site/store-destination";
 import { isModIndexable } from "../components/store-site/store-mod-details";
 import { modName } from "../components/store-site/store-mods-copy";
 import { storeModPath } from "../components/store-site/store-pages";
-import { comparisonTrial } from "../components/store-site/store-trial-data";
+import {
+  comparisonTrial,
+  palettes,
+  drawings,
+} from "../components/store-site/store-trial-data";
 import { storeMessages as messages } from "./store-messages.server";
 
 export function buildAlternativesPages(
@@ -19,8 +23,16 @@ export function buildAlternativesPages(
     const url = (path: string) =>
       "https://www.agent-native.com" + sitePathForLocale(path, locale);
     return [undefined, ...alternatives].map((guide) => {
-      const { title, description, path, items, tasks, decision, primaryId } =
-        comparisonPage(locale, messages[locale], guide);
+      const {
+        title,
+        description,
+        path,
+        items,
+        tasks,
+        choice,
+        decision,
+        primaryId,
+      } = comparisonPage(locale, messages[locale], guide);
       const trial =
         guide && locale === "en-US" ? comparisonTrial(guide.slug) : undefined;
       const diagram = messages[locale].alternatives.diagram;
@@ -38,21 +50,47 @@ export function buildAlternativesPages(
           "",
           description,
           "",
+          ...(choice
+            ? [
+                "## Where they differ",
+                "",
+                ...choice.rows.flatMap(([key, a, b]) => [
+                  "### " + key,
+                  "",
+                  choice.columns[0] + " · " + a,
+                  "",
+                  choice.columns[1] + " · " + b,
+                  "",
+                ]),
+                "## From people using the tools",
+                "",
+                ...choice.voices.flatMap(({ label, url, body }) => [
+                  "[" + label + "](" + url + ")",
+                  body,
+                  "",
+                ]),
+                "## Product documentation",
+                "",
+                ...choice.sources.map(
+                  ({ label, url }) => "- [" + label + "](" + url + ")",
+                ),
+                "",
+              ]
+            : []),
           ...(guide?.slug === "tldraw"
             ? [
                 "## " + diagram.test,
                 diagram.steps,
-                sample(diagram.original, "bug-triage.excalidraw"),
-                sample(diagram.imported, "bug-triage.tldr"),
+                sample(diagram.original, drawings[0]),
+                sample(diagram.imported, drawings[1]),
                 "",
                 "## " + diagram.colors,
                 diagram.fix,
-                "#D0EBFF → #A5D8FF · #E5DBFF → #EEBEFA · #C3FAE8 → #B2F2BB",
-                sample(
-                  "bug-triage-palette.excalidraw",
-                  "bug-triage-palette.excalidraw",
-                ),
-                sample("bug-triage-palette.tldr", "bug-triage-palette.tldr"),
+                palettes[0]
+                  .map((color, i) => color + " → " + palettes[1][i])
+                  .join(" · "),
+                sample(drawings[2], drawings[2]),
+                sample(drawings[3], drawings[3]),
                 diagram.method,
                 "",
               ]
@@ -61,7 +99,6 @@ export function buildAlternativesPages(
             ? [
                 "## " + trial.heading,
                 trial.instructions,
-                trial.text ?? "",
                 trial.check,
                 ...trial.samples.map(([label, file]) => sample(label, file)),
                 trial.caption ?? "",
@@ -69,17 +106,7 @@ export function buildAlternativesPages(
               ]
             : []),
           ...(decision
-            ? [
-                "## " + decision.test,
-                decision.trial,
-                "",
-                decision.cost,
-                "[" + decision.source + "](" + decision.url + ")",
-                "",
-                "## " + decision.customize,
-                decision.example,
-                "",
-              ]
+            ? ["## " + decision.customize, decision.example, ""]
             : []),
           ...items.map(
             (item) =>

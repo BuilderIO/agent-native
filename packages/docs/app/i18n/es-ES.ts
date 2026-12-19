@@ -8,7 +8,7 @@ const esES = {
     compare: "Comparar",
     diagram: {
       title: "Comparativa de tldraw y Excalidraw",
-      test: "¿Siguen conectadas las flechas?",
+      test: "Las flechas siguieron unidas y los tres rellenos se volvieron grises",
       steps:
         "Abre uno de los archivos en su editor y arrastra el cuadro «Triage». Ambas flechas deberían acompañarlo. Copiamos los tres cuadros de Excalidraw a tldraw, guardamos los dos dibujos y volvimos a abrirlos. Se conservaron las tres etiquetas y ambas flechas siguieron al cuadro al moverlo 130 px.",
       colors: "Cuando el color tiene un significado",
@@ -23,7 +23,7 @@ const esES = {
     },
     trials: {
       tldraw:
-        "Al pasar un diagrama de flujo de Excalidraw a tldraw se conservaron las etiquetas y las conexiones de las flechas, pero los tres rellenos se volvieron grises. Prueba los archivos editables para ver qué colores se mantuvieron en la segunda prueba.",
+        "Usa Excalidraw para esbozar una idea en equipo en tiempo real con cifrado de extremo a extremo. Si prefieres organizar varios diagramas en páginas separadas dentro de un mismo archivo, elige tldraw.",
       "google-docs":
         "Revisa una copia en WordCraft con el control de cambios. Si tu equipo edita en tiempo real, comprueba esa función antes de cambiar.",
       outlook:

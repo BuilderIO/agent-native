@@ -20,11 +20,6 @@ export function StoreTrial({ slug }: { slug: string }) {
         <p className="m-0 max-w-prose text-base leading-relaxed text-[var(--b-text-secondary)]">
           {trial.instructions}
         </p>
-        {trial.text && (
-          <blockquote className="m-0 select-all border-s-2 border-[var(--b-border-default)] ps-4 leading-relaxed">
-            {trial.text}
-          </blockquote>
-        )}
         <p className="m-0 max-w-prose text-base leading-relaxed text-[var(--b-text-secondary)]">
           {trial.check}
         </p>

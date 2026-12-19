@@ -8,7 +8,7 @@ const deDE = {
     compare: "Vergleichen",
     diagram: {
       title: "tldraw und Excalidraw im Vergleich",
-      test: "Bleiben die Pfeile verbunden?",
+      test: "Die Pfeile blieben verbunden, alle drei Flächen wurden grau",
       steps:
         "Öffne eine der Dateien im passenden Editor und verschiebe das Feld „Triage“. Beide Pfeile sollten sich mitbewegen. Wir haben die drei Kästen aus Excalidraw in tldraw kopiert, beide Zeichnungen gespeichert und erneut geöffnet. Alle drei Beschriftungen blieben erhalten. Auch beim Verschieben um 130 px folgten beide Pfeile.",
       colors: "Wenn Farben eine Bedeutung haben",
@@ -23,7 +23,7 @@ const deDE = {
     },
     trials: {
       tldraw:
-        "Als wir ein Flussdiagramm von Excalidraw nach tldraw kopierten, blieben Beschriftungen und Pfeilverbindungen erhalten. Alle drei Flächen wurden jedoch grau. Probiere die bearbeitbaren Dateien aus, um zu sehen, welche Farben beim zweiten Versuch unterscheidbar blieben.",
+        "Mit Excalidraw könnt ihr schnell gemeinsam eine Idee skizzieren. Die Sitzung ist Ende-zu-Ende-verschlüsselt. Wenn du mehrere Diagramme auf einzelne Seiten in einer Datei verteilen möchtest, eignet sich tldraw besser.",
       "google-docs":
         "Prüfe eine Kopie in WordCraft mit aktivierter Änderungsverfolgung. Wenn ihr gleichzeitig am Dokument arbeitet, teste diese Funktion vor dem Wechsel.",
       outlook:

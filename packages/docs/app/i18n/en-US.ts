@@ -6,9 +6,9 @@ const enUS = {
     compare: "Compare",
     diagram: {
       title: "tldraw vs. Excalidraw",
-      test: "Do the arrows stay attached?",
+      test: "The connectors survived, but three colors turned gray",
       steps:
-        "Open either file in its own editor and drag Triage. Both arrows should follow. We copied the three boxes from Excalidraw into tldraw, saved each drawing and reopened it. All three labels survived and both arrows followed a 130 px move.",
+        "We copied a bug report flow from Excalidraw into tldraw and reopened both files. Each starts with three boxes in a row. Drag Triage up 130 pixels to match the pictures. Both arrows followed and all three labels survived.",
       colors: "When color carries meaning",
       fix: "The original blue, violet and green fills all became gray in tldraw. We changed just the fills in Excalidraw and repeated the transfer. These three stayed distinct. Keep the labels if color marks a status.",
       original: "Excalidraw original",
@@ -21,7 +21,7 @@ const enUS = {
     },
     trials: {
       tldraw:
-        "Moving a flowchart from Excalidraw to tldraw kept our labels and arrow connections, but changed all three fills to gray. Try the editable files to see which colors survived a second test.",
+        "Use Excalidraw for an encrypted sketching session or tldraw to organize a workshop across several pages.",
       "google-docs":
         "Review a copy in WordCraft with tracked changes. If your team edits together in real time, verify that workflow before switching.",
       outlook:

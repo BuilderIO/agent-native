@@ -12,6 +12,8 @@ afterEach(cleanup);
 // Serve the real sample file, not the thumbnail or a missing public asset.
 it.each([
   ["acrobat", "PDF", "%PDF-"],
+  // oracle-change: Readers now use a real DOCX to test tracked table edits.
+  ["word", "DOCX", "PK\x03\x04"],
   ["photoshop", "PSD", "8BPS"],
   ["illustrator", "SVG", "<svg "],
 ])("offers a usable %s practice file", (slug, format, signature) => {
@@ -26,7 +28,7 @@ it.each([
   ).toBeGreaterThan(0);
 });
 
-it.each(["word", "lightroom"])(
+it.each(["lightroom"])(
   "shows a concrete %s exercise with its own product capture",
   (slug) => {
     render(<StoreTrial slug={slug} />);

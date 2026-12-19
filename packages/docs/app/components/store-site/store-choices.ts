@@ -1,0 +1,132 @@
+import { creativeChoices } from "./store-creative-choices";
+import { documentChoices } from "./store-document-choices";
+
+export type EditorChoice = {
+  title: string;
+  artwork?: { src: string; width: number; height: number };
+  lead: string;
+  columns: readonly [string, string];
+  rows: readonly (readonly [string, string, string])[];
+  voices: readonly { label: string; body: string; url: string }[];
+  sources: readonly { label: string; url: string }[];
+};
+
+const choices: Partial<Record<string, EditorChoice>> = {
+  ...creativeChoices,
+  ...documentChoices,
+  photoshop: {
+    artwork: {
+      src: "/store-preview/samples/riviera-editor.webp",
+      width: 2000,
+      height: 1660,
+    },
+    title: "PhotoCraft vs. Photoshop", // i18n-ignore: English editorial edition only.
+    lead: "If you deliver a finished poster or a JPEG, PhotoCraft gives you layers, masks and curves for free. If a client will change the headline or swap the photo in Photoshop, keep the master in Photoshop. A PSD can look right and still be hard to edit.",
+    columns: ["PhotoCraft", "Photoshop"],
+    rows: [
+      [
+        "Sending a PSD back",
+        "The project still labels the editor early alpha. Its compatibility notes describe files that render differently and exports Photoshop may reject.",
+        "Stay here for a shared master with editable type, linked assets or complex layer effects. Send linked files and check that your recipient has the fonts.",
+      ],
+      [
+        "Replacing artwork",
+        "Open a layered PSD and check which elements you can edit. PhotoCraft can preserve data it doesn’t understand when it saves the file.",
+        "Put the artwork in a Smart Object. Replace its contents and the existing perspective and effects carry over to the new image.",
+      ],
+      [
+        "Running a studio preset",
+        "Check what the preset calls. PhotoCraft lists support for Photoshop .8BF filters and UXP panels as a gap. Try a typical job before moving a whole shoot.",
+        "If a recorded Action calls an installed filter, use Batch to run it across a folder. Check a single output before processing the rest.",
+      ],
+      [
+        "Cost for one person",
+        "The open-source editor is free. If you keep Adobe’s Photography plan for Lightroom, switching editors alone won’t lower your bill.",
+        "Adobe US lists Photoshop at $22.99 a month. Photography includes desktop Photoshop and Lightroom for $19.99. Both are annual plans billed monthly, checked December 19, 2026.",
+      ],
+    ],
+    voices: [
+      {
+        label: "A designer making a video title card", // i18n-ignore: English editorial edition only.
+        body: "A designer on deadline built a textured background in PhotoCraft. The familiar tools helped, but selecting the artwork took several clicks with the Magic Wand. The designer also missed separate color controls for the bevel.",
+        url: "https://www.reddit.com/r/graphic_design/comments/1xaeofd/real_world_experience_an_deep_dive_on_artcrafts/",
+      },
+      {
+        label: "Jürgen Wolf’s PSD test for Photografix (in German)", // i18n-ignore: English editorial edition only.
+        body: "Wolf liked working with curves and masks on a Mac. In a layered Photoshop document, a shadow grew and editing type disturbed the layout. He tested version 0.9. Treat those details as things to check in your files today.",
+        url: "https://www.photografix-magazin.de/photocraft-und-lightcraft-im-test/",
+      },
+    ],
+    sources: [
+      {
+        label: "PhotoCraft’s PSD compatibility tests", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/photocraft/blob/main/docs/file-format-parity.md",
+      },
+      {
+        label: "Open issues in PhotoCraft’s release plan", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/photocraft/blob/main/docs/gaps.md",
+      },
+      {
+        label: "Adobe’s guide to Smart Objects", // i18n-ignore: English editorial edition only.
+        url: "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/smart-objects/smart-objects-overview-and-benefits.html",
+      },
+      {
+        label: "Photoshop batch processing", // i18n-ignore: English editorial edition only.
+        url: "https://helpx.adobe.com/photoshop/desktop/automate-tasks/process-a-batch-of-files/batch-process-files.html",
+      },
+      {
+        label: "Adobe plans and pricing", // i18n-ignore: English editorial edition only.
+        url: "https://www.adobe.com/products/photoshop/plans.html",
+      },
+    ],
+  },
+  tldraw: {
+    title: "Excalidraw vs. tldraw", // i18n-ignore: English editorial edition only.
+    lead: "For a quick architecture sketch you can share in an encrypted room, start with Excalidraw. For a workshop where each group needs its own page and everyone gets one link, use tldraw.",
+    columns: ["Excalidraw", "tldraw"],
+    rows: [
+      [
+        "Organizing a workshop",
+        "Lay out the whole process on one canvas. Put a frame around each stage so people can see how the stages connect.",
+        "Give each group a page in the same document. Switch pages for the recap without panning past everyone else’s notes.",
+      ],
+      [
+        "Sharing the result",
+        "Start an end-to-end encrypted session on excalidraw.com. For a project README, export an SVG with the drawing embedded so you can edit it again.",
+        "Share a read-only link when you want people to explore a large board without moving objects. Keep a .tldr copy for a separate version.",
+      ],
+      [
+        "Moving an existing drawing",
+        "Keep the .excalidraw original. If colors mean pending, approved or rejected, add those words before copying the shapes.",
+        "Our pasted diagram kept its labels and connectors, but three different fills became the same gray. You can download both versions below.",
+      ],
+      [
+        "Building a whiteboard into an app",
+        "The React component uses the MIT license. You supply the collaboration service if you want the live rooms people know from the website.",
+        "The SDK lets you define custom shapes and synchronize a shared document. Production use requires a license key. This applies to developers embedding the editor.",
+      ],
+    ],
+    voices: [
+      {
+        label: "How one Obsidian user shares complex diagrams", // i18n-ignore: English editorial edition only.
+        body: "One contributor switched to tldraw to share snapshots of multipage diagrams. A screenshot worked well for a small sketch, but teammates needed to navigate larger drawings themselves. Try opening your shared board as a viewer before sending it.",
+        url: "https://www.reddit.com/r/ObsidianMD/comments/1b4k5l7/tldraw_vs_excalidraw_are_they_both_similar/",
+      },
+    ],
+    sources: [
+      {
+        label: "Excalidraw app and component features", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/excalidraw/excalidraw",
+      },
+      { label: "tldraw shapes", url: "https://tldraw.dev/docs/shapes" },
+      { label: "tldraw multiplayer sync", url: "https://tldraw.dev/docs/sync" },
+      {
+        label: "tldraw SDK licensing", // i18n-ignore: English editorial edition only.
+        url: "https://tldraw.dev/community/license",
+      },
+    ],
+  },
+};
+export function editorChoice(slug: string) {
+  return choices[slug];
+}

@@ -8,7 +8,7 @@ const ptBR = {
     compare: "Comparar",
     diagram: {
       title: "Comparação entre tldraw e Excalidraw",
-      test: "As setas continuam conectadas?",
+      test: "As setas continuaram conectadas e os três preenchimentos ficaram cinza",
       steps:
         "Abra um dos arquivos no editor correspondente e arraste a caixa “Triage”. As duas setas devem acompanhá-la. Copiamos as três caixas do Excalidraw para o tldraw, salvamos os dois desenhos e os reabrimos. Os três rótulos foram preservados e as duas setas acompanharam a caixa ao movê-la 130 px.",
       colors: "Quando a cor tem significado",
@@ -23,7 +23,7 @@ const ptBR = {
     },
     trials: {
       tldraw:
-        "Ao transferir um fluxograma do Excalidraw para o tldraw, os rótulos e as conexões das setas foram preservados, mas os três preenchimentos ficaram cinza. Experimente os arquivos editáveis para ver quais cores continuaram distintas no segundo teste.",
+        "Para esboçar uma ideia em equipe, o Excalidraw oferece colaboração em tempo real com criptografia de ponta a ponta. Se quiser organizar vários diagramas em páginas separadas no mesmo arquivo, escolha o tldraw.",
       "google-docs":
         "Revise uma cópia no WordCraft com o controle de alterações. Se a equipe edita em tempo real, teste essa função antes de migrar.",
       outlook:

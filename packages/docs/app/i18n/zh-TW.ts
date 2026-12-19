@@ -6,7 +6,7 @@ const messages = {
     compare: "比較",
     diagram: {
       title: "tldraw 與 Excalidraw 比較",
-      test: "箭頭還連著方框嗎？",
+      test: "箭頭仍連著方框，三種填滿色彩都變成了灰色",
       steps:
         "用對應的編輯器開啟任一檔案，拖曳「Triage」方框，兩支箭頭應該會跟著移動。我們將三個方框從 Excalidraw 複製到 tldraw，分別儲存兩張圖後重新開啟。三個標籤都保留下來，方框移動 130 像素時，兩支箭頭也跟著移動。",
       colors: "當顏色代表不同意義時",
@@ -21,7 +21,7 @@ const messages = {
     },
     trials: {
       tldraw:
-        "將流程圖從 Excalidraw 移到 tldraw 後，標籤和箭頭的連接都保留下來，但三種填滿色彩全變成了灰色。開啟可編輯的檔案，看看第二次測試中哪些顏色仍能分辨。",
+        "想和同事一起快速畫出構想，可以用 Excalidraw，它支援端對端加密的即時協作。若要在同一個檔案裡分頁整理多張圖，tldraw 更方便。",
       "google-docs":
         "在 WordCraft 中開啟副本，使用追蹤修訂功能審閱文件。如果團隊需要即時共同編輯，請先確認這項功能再轉移。",
       outlook:

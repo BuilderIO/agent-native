@@ -1,30 +1,41 @@
+export const drawings = [
+  "bug-triage.excalidraw",
+  "bug-triage.tldr",
+  "bug-triage-palette.excalidraw",
+  "bug-triage-palette.tldr",
+] as const;
+export const palettes = [
+  ["#D0EBFF", "#E5DBFF", "#C3FAE8"],
+  ["#A5D8FF", "#EEBEFA", "#B2F2BB"],
+];
+
 // Original exercises for the English edition of each comparison.
 const trials = [
   {
     slug: "acrobat",
-    heading: "Find two repeated invoices", // i18n-ignore: English editorial exercise
-    samples: [["Download six invoices (PDF, 10 KB)", "duplicate-invoices.pdf"]],
+    heading: "Try a scan with no searchable text", // i18n-ignore: English editorial exercise
+    samples: [["Download the scanned invoice (PDF)", "invoice-scan.pdf"]],
     image: "/store-preview/samples/duplicate-invoices.webp",
     width: 476,
     height: 624,
     alt: "Harbor Press invoice HP-0462 for $1,405",
     instructions:
-      "Open this fictional print order in PdfCraft. Compare the invoice numbers and totals across all six pages. Remove the later copy of each repeated invoice, then save a copy.",
+      "Search for 0462 before running text recognition. The invoice is a single image. Run Recognize text in PdfCraft and search again. Check the match against HP-0462 on the page.",
     check:
-      "You should have four invoices, HP-0462 through HP-0465, in order. If you kept the first occurrence of each, you removed pages 3 and 5 from the original packet.",
+      "Now try changing the visible number to 0463 on a copy. Compare correcting the search layer in OCR Verify with editing the printed number in Acrobat Pro. Zoom in on the saved page to see which number a customer would read.",
   },
   {
     slug: "photoshop",
-    heading: "Can you edit one layer in a PSD?", // i18n-ignore: English editorial exercise
+    heading: "Try a layered PSD before handing off a design", // i18n-ignore: English editorial exercise
     samples: [["Download Riviera (PSD, 3.1 MB)", "riviera.psd"]],
-    image: "/store-preview/samples/riviera.webp",
-    width: 440,
-    height: 504,
-    alt: "Riviera poster with a golden sun behind a red coastline",
+    image: "/store-preview/samples/riviera-layers.webp",
+    width: 1140,
+    height: 970,
+    alt: "Riviera’s five layers with Spring / Sun between Coast and Sky",
     instructions:
-      "Open Riviera in PhotoCraft. Look for five layers. Hide “Spring / Sun” and check that the coastline and sky stay put. Turn the sun back on and move it to the left.",
+      "Our Riviera poster opened in PhotoCraft 0.24.6 with all five raster layers. Hide “Spring / Sun” and check that the coastline stays put. Move the sun, save a copy and reopen it in your next editor.",
     check:
-      "Save a PSD copy and reopen it in the editor you’ll use next. Can you still move the sun independently? The lettering is painted into a raster layer, so use your own file to test editable type and masks.",
+      "The lettering here is painted on. For a client handoff, take a copy of your own Photoshop file, edit a headline and a mask in PhotoCraft, then reopen it in Photoshop. Check line breaks, edit the type and disable the mask. We haven’t verified that return trip.",
   },
   {
     slug: "illustrator",
@@ -35,7 +46,7 @@ const trials = [
     height: 420,
     alt: "Regatta badge with a teal sail and an orange sail above a navy hull",
     instructions:
-      "Open the same badge in SVG-Edit and VectorCraft. Move the two sails together, change just the orange sail to blue, then replace “Regatta” with “Marina”. Save each version as an SVG.",
+      "Open the same badge in Illustrator and VectorCraft. Move the two sails together, change just the orange sail to blue, then replace “Regatta” with “Marina”. Save each version as an SVG.",
     check:
       "Reopen both files. Which one still lets you type in the label and move the sails as a pair without moving the hull? Check the lettering too, since fonts can vary by device.",
   },
@@ -75,20 +86,19 @@ const trials = [
   },
   {
     slug: "word",
-    heading: "Which acronym needs a definition?", // i18n-ignore: English editorial exercise
-    image: "/store-preview/mods/wordcraft-check-acronyms.webp",
-    width: 2360,
-    height: 1475,
-    alt: "WordCraft highlights API at its first use and lists SDK and SSO for review",
+    heading: "Check that a reviewer can reject both edits", // i18n-ignore: English editorial exercise
+    image: "/store-preview/samples/review.webp",
+    width: 780,
+    height: 568,
+    alt: "Print order with two rows for Postcards and Flyers",
     instructions:
-      "Paste these two sentences into a blank WordCraft document. With the Check acronyms mod installed, choose Review → Check acronyms.",
-    text: "Our service level agreement (SLA) covers the API. The SLA applies on weekdays.",
+      "Open the print order in WordCraft and turn on Track Changes. Delete the entire Flyers row and insert a new row for Posters. Save a separate DOCX and open it in Word.",
     check:
-      "Look for API. The first sentence already defines SLA. Replace “the API” with “the application programming interface (API)” and check again. Press Esc to return to your selection.",
-    samples: [],
+      "In Word, show All Markup and look for both row changes. Reject them one at a time. You should get back 250 Postcards and 500 Flyers. A missing revision matters even if the final table looks correct.",
+    samples: [["Download the print order (DOCX)", "review.docx"]],
   },
 ] as const;
 export function comparisonTrial(slug: string) {
   const trial = trials.find((trial) => trial.slug === slug);
-  return trial ? { text: undefined, caption: undefined, ...trial } : undefined;
+  return trial ? { caption: undefined, ...trial } : undefined;
 }

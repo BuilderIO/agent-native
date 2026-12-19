@@ -1,0 +1,115 @@
+// i18n-ignore: English editorial comparison.
+export const documentChoices = {
+  word: {
+    title: "WordCraft vs Microsoft Word", // i18n-ignore: English editorial edition only.
+    lead: "If you write a report on your own and send a PDF, WordCraft can take you from draft to delivery. If three people need to edit one live document, or a client needs every tracked change back in Word, keep that file in Word.",
+    columns: ["WordCraft", "Microsoft Word"],
+    rows: [
+      [
+        "Drafting a report",
+        "Open a DOCX, use styles and references, then export a PDF. You can also open and save Markdown.",
+        "Use desktop Word for the final layout if the recipient will open and print the DOCX in Word. Check page breaks with the same fonts installed.",
+      ],
+      [
+        "Reviewing separate copies",
+        "Track edits, respond to comments and compare two versions. Check changes inside tables before passing the file on.",
+        "Review → Compare → Combine brings a reviewer’s revisions into a new document. Repeat with the next copy to consolidate feedback.",
+      ],
+      [
+        "Writing together",
+        "Share a file and take turns editing. WordCraft 0.21.0 has no live coauthoring.",
+        "Save to OneDrive or SharePoint and invite everyone to the same document. Authors can edit together in the browser or desktop app.",
+      ],
+      [
+        "Automated templates",
+        "WordCraft can keep VBA macros in a DOCM file but can’t run them. Its own macro recorder automates WordCraft commands.",
+        "Use desktop Word if a template runs VBA to populate fields or generate a report. Word for the web can open the file but can’t run the macro.",
+      ],
+    ],
+    voices: [
+      {
+        label: "A DOCX test you can repeat", // i18n-ignore: English editorial edition only.
+        body: "In a November 2026 test, arthrod saved one complex document through WordCraft. The embedded workbook survived, but some tracked table edits disappeared. That result covers one test file. Try inserting and deleting a row with tracking on, then reopen a copy in Word and check that you can reject both edits.",
+        url: "https://github.com/storytold/wordcraft/issues/5163",
+      },
+    ],
+    sources: [
+      {
+        label: "WordCraft 0.21.0 formats and review tools", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/wordcraft/blob/261c6192c03d90fe6de6ca2ccd4beae37f865159/README.md",
+      },
+      {
+        label: "WordCraft’s list of compatibility gaps", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/wordcraft/blob/261c6192c03d90fe6de6ca2ccd4beae37f865159/docs/gaps.md",
+      },
+      {
+        label: "Microsoft’s guide to combining revisions", // i18n-ignore: English editorial edition only.
+        url: "https://support.microsoft.com/en-us/word/combine-document-revisions",
+      },
+      {
+        label: "Microsoft’s comparison of web and desktop Word", // i18n-ignore: English editorial edition only.
+        url: "https://support.microsoft.com/en-us/word/differences-between-using-a-document-in-the-browser-and-in-word",
+      },
+    ],
+  },
+  acrobat: {
+    title: "PdfCraft vs Adobe Acrobat Pro", // i18n-ignore: English editorial edition only.
+    lead: "If you need to find an invoice number in a stack of scans, try PdfCraft. If you need to change the address printed on a scanned letter, Acrobat Pro can turn the scan into editable text. The difference is what happens to the page image.",
+    columns: ["PdfCraft", "Adobe Acrobat Pro"],
+    rows: [
+      [
+        "Assembling a packet",
+        "In Organize pages, insert pages from another PDF, move them into order and rotate sideways scans. Undo a misplaced page before saving.",
+        "Combine files can add bookmarks for each source file. Choose a PDF Portfolio if you want the files to stay separate inside one package.",
+      ],
+      [
+        "Working with scans",
+        "Recognize text adds a searchable layer over the image. OCR Verify flags uncertain words for correction. The bundled models in 0.23.2 are limited to unaccented Latin letters.",
+        "Open a scan in Edit and Acrobat recognizes the text so you can change it on the page. Check the result against the original, especially names and numbers.",
+      ],
+      [
+        "Removing private details",
+        "PdfCraft includes redaction and sanitizing tools. On a scan, check that the visible image and the searchable text underneath are both clear of the detail.",
+        "Mark text or images for redaction, then apply and save a separate copy. Use sanitization to remove hidden information such as metadata.",
+      ],
+      [
+        "Signing with a certificate",
+        "Basic digital signatures are supported. PdfCraft 0.23.2 can’t use a timestamp server or check online whether a certificate was revoked.",
+        "Configure a trusted timestamp server if the recipient needs independent evidence of when you signed. Without one, Acrobat can use the computer’s clock.",
+      ],
+    ],
+    voices: [
+      {
+        label: "Why correcting a scan can mean two different things", // i18n-ignore: English editorial edition only.
+        body: "A PdfCraft community member asked for an editable copy of the printed page. The project’s response explains the distinction. Fixing a misread digit in OCR Verify helps a search find the invoice, but the digit you see on the original scan stays the same.",
+        url: "https://github.com/storytold/pdfcraft/issues/3954",
+      },
+    ],
+    sources: [
+      {
+        label: "PdfCraft 0.23.2 tools and limitations", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/README.md",
+      },
+      {
+        label: "PdfCraft’s OCR and signature limitations", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/docs/gaps.md",
+      },
+      {
+        label: "Adobe’s guide to editing scans", // i18n-ignore: English editorial edition only.
+        url: "https://helpx.adobe.com/acrobat/desktop/create-documents/scan-documents-to-pdfs/edit-scans.html",
+      },
+      {
+        label: "Combining files in Acrobat", // i18n-ignore: English editorial edition only.
+        url: "https://helpx.adobe.com/acrobat/desktop/edit-documents/combine-files/combine-files.html",
+      },
+      {
+        label: "Redacting and sanitizing in Acrobat Pro", // i18n-ignore: English editorial edition only.
+        url: "https://helpx.adobe.com/acrobat/desktop/protect-documents/redact-pdfs/redacting-sanitizing.html",
+      },
+      {
+        label: "Configuring trusted timestamps in Acrobat", // i18n-ignore: English editorial edition only.
+        url: "https://helpx.adobe.com/acrobat/desktop/e-sign-documents/fill-sign-documents/add-time-stamps.html",
+      },
+    ],
+  },
+} as const;

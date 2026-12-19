@@ -8,7 +8,7 @@ const zhCN = {
     compare: "比较",
     diagram: {
       title: "tldraw 与 Excalidraw 对比",
-      test: "箭头还连着方框吗？",
+      test: "箭头仍连着方框，三种填充色都变成了灰色",
       steps:
         "用对应的编辑器打开任一文件，拖动“Triage”方框。两支箭头应该会跟着移动。我们将三个方框从 Excalidraw 复制到 tldraw，分别保存两张图后重新打开。三个标签都保留了下来，方框移动 130 像素时，两支箭头也随之移动。",
       colors: "当颜色代表不同含义时",
@@ -23,7 +23,7 @@ const zhCN = {
     },
     trials: {
       tldraw:
-        "将流程图从 Excalidraw 移到 tldraw 后，标签和箭头连接都保留了下来，但三种填充色全变成了灰色。打开可编辑文件，看看第二次测试中哪些颜色仍能区分。",
+        "想和同事一起快速画出想法，可以用 Excalidraw，它支持端到端加密的实时协作。如果想在同一个文件里分页整理多张图，选 tldraw 更方便。",
       "google-docs":
         "在 WordCraft 中打开副本，使用修订功能审阅文档。如果团队需要实时协作编辑，请先验证这项功能再迁移。",
       outlook:

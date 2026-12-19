@@ -8,7 +8,7 @@ const frFR = {
     compare: "Comparer",
     diagram: {
       title: "Comparatif de tldraw et d’Excalidraw",
-      test: "Les flèches restent-elles attachées ?",
+      test: "Les flèches sont restées attachées, les trois fonds sont devenus gris",
       steps:
         "Ouvrez l’un des fichiers dans son éditeur et déplacez le bloc « Triage ». Les deux flèches devraient le suivre. Nous avons copié les trois blocs d’Excalidraw dans tldraw, enregistré les deux dessins et rouvert chacun d’eux. Les trois libellés étaient intacts et les deux flèches ont suivi le bloc déplacé de 130 px.",
       colors: "Quand la couleur a un sens",
@@ -23,7 +23,7 @@ const frFR = {
     },
     trials: {
       tldraw:
-        "En passant d’Excalidraw à tldraw, notre diagramme a conservé ses libellés et les attaches des flèches, mais ses trois fonds sont devenus gris. Ouvrez les fichiers modifiables pour voir quelles couleurs restent distinctes au deuxième essai.",
+        "Pour esquisser une idée à plusieurs, Excalidraw propose une session en temps réel chiffrée de bout en bout. Si vous préférez répartir vos schémas sur plusieurs pages d’un même fichier, choisissez tldraw.",
       "google-docs":
         "Révise une copie dans WordCraft avec le suivi des modifications. Si ton équipe travaille en temps réel, vérifie cette fonction avant de migrer.",
       outlook:

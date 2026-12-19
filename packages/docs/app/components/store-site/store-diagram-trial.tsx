@@ -2,16 +2,12 @@ import { useT } from "@agent-native/core/client/i18n";
 import { IconDownload } from "@tabler/icons-react";
 
 import { StoreScreenshot } from "./store-tiles";
+import { drawings, palettes } from "./store-trial-data";
 
 const folder = "/store-preview/samples/";
 const heading = "m-0 text-2xl font-medium tracking-tight";
 const copy =
   "m-0 max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]";
-const palettes = [
-  ["#D0EBFF", "#E5DBFF", "#C3FAE8"],
-  ["#A5D8FF", "#EEBEFA", "#B2F2BB"],
-];
-
 function Drawing({ file }: { file: string }) {
   const t = useT();
   return (
@@ -30,6 +26,10 @@ export function DiagramTrial() {
   const t = useT();
   return (
     <>
+      <section className="flex flex-col gap-3">
+        <h2 className={heading}>{t("alternatives.diagram.test")}</h2>
+        <p className={copy}>{t("alternatives.diagram.steps")}</p>
+      </section>
       <section className="grid gap-5 md:grid-cols-2">
         {(["excalidraw", "tldr"] as const).map((format, index) => {
           const caption = t(
@@ -52,15 +52,11 @@ export function DiagramTrial() {
               />
               <figcaption className="mt-3 flex flex-col items-start gap-2">
                 <span className="font-medium">{caption}</span>
-                <Drawing file={"bug-triage." + format} />
+                <Drawing file={drawings[index]} />
               </figcaption>
             </figure>
           );
         })}
-      </section>
-      <section className="flex flex-col gap-3">
-        <h2 className={heading}>{t("alternatives.diagram.test")}</h2>
-        <p className={copy}>{t("alternatives.diagram.steps")}</p>
       </section>
       <section className="grid items-center gap-6 border-t border-[var(--b-border-subtle)] pt-8 md:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-4">
@@ -105,8 +101,8 @@ export function DiagramTrial() {
             <span className="font-medium">
               {t("alternatives.diagram.files")}
             </span>
-            <Drawing file="bug-triage-palette.excalidraw" />
-            <Drawing file="bug-triage-palette.tldr" />
+            <Drawing file={drawings[2]} />
+            <Drawing file={drawings[3]} />
           </figcaption>
         </figure>
       </section>

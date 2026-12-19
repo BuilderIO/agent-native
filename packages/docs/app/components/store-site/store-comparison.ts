@@ -5,6 +5,7 @@ import {
   alternativesPath,
   type Comparison,
 } from "./store-alternatives-data";
+import { editorChoice } from "./store-choices";
 import { appScreenshots } from "./store-content";
 import { designComparison } from "./store-design-comparisons";
 import { listingCopy, listingText } from "./store-listing-copy";
@@ -21,8 +22,11 @@ export function comparisonPage(
   const path = guide?.path ?? alternativesPath;
   const decision =
     locale === "en-US" && guide ? designComparison(guide.slug) : undefined;
+  const choice =
+    locale === "en-US" && guide ? editorChoice(guide.slug) : undefined;
   const title =
-    (guide?.slug === "tldraw" ? copy.diagram.title : decision?.title) ??
+    choice?.title ??
+    (guide?.slug === "tldraw" ? copy.diagram.title : undefined) ??
     (guide ? copy.title.replace("{{product}}", guide.name) : copy.hub);
   const cover = guide ?? alternatives.at(0);
   if (!cover) throw new Error("The alternatives hub needs a featured guide");
@@ -39,7 +43,7 @@ export function comparisonPage(
   const description =
     guide?.slug === "excel"
       ? trial + " " + store.univerLimit
-      : (decision?.lead ?? trial);
+      : (choice?.lead ?? trial);
   const guideCopy: Partial<Record<string, { task: string }>> = store.modGuides;
   const summaries: Partial<Record<string, string>> = store.modSummaries;
   const apps = guide
@@ -91,9 +95,10 @@ export function comparisonPage(
     items,
     tasks,
     locale,
+    choice,
     decision,
     primaryId: primary.id,
-    shot: appScreenshots(primary)[0] ?? cover.shot,
+    shot: choice?.artwork ?? appScreenshots(primary)[0] ?? cover.shot,
     imageAlt: decision?.alt ?? primary.name,
     hub: copy.hub,
     appsLabel: store.apps,
