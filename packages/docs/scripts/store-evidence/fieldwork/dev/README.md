@@ -81,3 +81,26 @@ Download [the three-order sample](ledger.ts.txt) as `ledger.ts`. Run `node ledge
 
 - **Open WebUI 0.14.3.** Use a local scripted chat provider with a fixed reply listing the two paid orders and the void order. In one chat send the ledger three times, numbering each turn. Reload the page and verify that the third copy of the reply and all earlier turns remain. We checked the restored conversation visually and located the third reply in the page. ChatGPT was not tested.
 - **ComfyUI 0.49.0.** Run [the four-node graph](graph.json) on CPU, changing the input color from red to green to blue. Leave caching enabled. The first color had a warm-up. Decode each saved PNG and check all pixels. [The results](pixels.json) list width, height, expected RGB as a decimal integer and whether all pixels matched. Every 960 × 540 result matched its expected cyan, magenta or yellow. We limited this check to primary colors after a preliminary non-primary sample changed by one channel level. We did not test image generation or Midjourney.
+
+## Prompt editing on December 20
+
+We compared the signed-out Manus composer (web manifest `7069ece56019`) and OpenClaw Control UI Compose 2026.12.13 (`f3484c09`) with its gateway disconnected. No prompt went to a model. Both pages ran in Chromium 156.0.8078.4 on one shared M5 Pro with macOS 27.2. We excluded warmup, earlier separate sessions and interrupted runs. Six alternating pairs remained, with each editor going first three times.
+
+Paste the text “Compare 281 bike orders with 240 last week. Batch A1.” Increment the first number and batch number together through 286 and A6. Select the entire prompt, then press Backspace. Start at the keydown for Command-V or Backspace. Require two consecutive frames with the correct text or restored placeholder in a visible, focused, unobscured editor. Verify again 250 ms later. Clipboard setup, selection and the final verification fall outside the timers.
+
+| Task in milliseconds |    1 |    2 |    3 |    4 |    5 |    6 |
+| -------------------- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Manus paste          | 29.5 | 27.3 | 29.8 | 30.1 | 29.4 | 30.1 |
+| OpenClaw paste       | 30.2 | 28.8 | 30.4 | 30.2 | 30.4 |   30 |
+| Manus clear          | 23.1 | 26.8 | 25.5 |   19 |   21 | 31.5 |
+| OpenClaw clear       | 17.7 | 25.2 | 23.8 | 22.5 | 30.9 | 27.4 |
+
+All 24 results passed. Differences this small can come from frame timing alone. This test says nothing about sending, task execution or response quality.
+
+## Individual local timings on December 19
+
+These three M4 Max checks have no corresponding measurement in the other app. Times include polling and automation on a shared machine.
+
+- Ghostty took 2,354, 709 and 1,016 ms from launching the process to seeing PASS in the result file. The script checked about every 100 ms. We retained all three launches.
+- T3 Code took 128, 128 and 128 ms from Enter in its open terminal to detecting PASS in the output file. The check ran every 20 ms in one session.
+- Open WebUI took 223, 105 and 85 ms from Enter to the expected scripted reply becoming visible in three successive turns. A reload retained the replies.

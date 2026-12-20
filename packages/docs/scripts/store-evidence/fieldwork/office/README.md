@@ -169,3 +169,46 @@ PdfCraft Web 0.23.2 ran on a shared M4 Max in headless Chromium 159.0.8154.6. We
 | ----- | ---------------------------- | ------------------------------ |
 | 3     | 439, 359, 370, 340, 448, 357 | 609, 455, 400, 474, 421, 404   |
 | 60    | 353, 355, 359, 350, 352, 304 | 760, 716, 583, 706, 582, 589   |
+
+## Reading and selecting on December 20
+
+These tests used Chromium 153.0.8010.12 on a shared M5 Pro running macOS 27.2. We excluded warmups and incomplete sessions and alternated which app went first over six pairs. The tables give milliseconds in pair order. The earlier export and formula tests stay separate.
+
+### Reading a five-page document
+
+Open the same [Chromium help document](https://docs.google.com/document/d/1qUjtKgA7nMv9YGMhi0xWKEojkSITKzGLdIcZgoz6ZkI/edit) in signed-out Google Docs and its DOCX export in WordCraft web 0.21.0. Start at the title with the search box already open. Insert “Invalid JSON” and wait for the first readable matching sentence. Google Docs highlights the text in the body. WordCraft first shows a sidebar snippet. Opening the result in the body would require another click. For the second test, reset to the title and send a 15,000-pixel downward wheel event. Wait for Change history and the last entry to appear.
+
+| Task             |      1 |      2 |      3 |      4 |      5 |      6 |
+| ---------------- | -----: | -----: | -----: | -----: | -----: | -----: |
+| Docs search      | 231.48 | 241.23 | 225.12 | 223.62 | 238.75 | 228.01 |
+| WordCraft search | 205.46 | 168.32 | 174.10 | 221.45 | 159.77 | 173.46 |
+| Docs scroll      |  36.50 |  42.32 |  39.82 |  44.47 |  34.90 |  39.41 |
+| WordCraft scroll | 327.35 | 303.43 | 318.58 | 339.03 | 304.96 | 331.96 |
+
+All 24 endpoints matched the reference text pixels at the 94% threshold. The times include screenshot polling. Fonts differ. Loading, resets and synchronization were outside the test.
+
+### Selecting cells
+
+Use the [Google Sheets quickstart](https://developers.google.com/workspace/sheets/api/quickstart/nodejs) Class Data sheet and the same 186 fields in the [official Univer Sheets preset demo](https://office.univer.ai/playground/sheets/basic-via-preset). Start in A1, click the name box, type E28 and press Enter. Separately, start at A2 and press Command-Shift-Down to select all 30 entries. Start timing at mouse down or keydown. Require the expected address and focus for two consecutive frames. Check the formula bar for Physics or Alexandra and the range count for 30.
+
+| Task                |    1 |    2 |    3 |    4 |    5 |    6 |
+| ------------------- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Google Sheets jump  | 25.7 | 37.7 | 33.4 | 27.1 | 32.6 | 27.7 |
+| Univer Sheets jump  | 32.7 |   37 | 26.6 | 35.2 | 29.4 |   28 |
+| Google Sheets range | 30.4 | 28.2 | 22.2 | 29.3 | 34.5 | 34.3 |
+| Univer Sheets range | 17.7 | 30.1 | 31.5 | 32.3 | 25.7 | 27.4 |
+
+All 24 endpoints passed. The two web builds had different styling, and synchronization was disabled. This compares the selection controls only. Differences of about a millisecond cannot establish a consistent lead.
+
+### Adobe PDF Embed API and PdfCraft
+
+We opened the same [seven-page brochure](https://acrobatservices.adobe.com/view-sdk-demo/PDFs/Bodea%20Brochure.pdf) in Adobe’s [Full Window demo](https://acrobatservices.adobe.com/view-sdk-demo/index.html#/view/FULL_WINDOW/Bodea%20Brochure.pdf) and PdfCraft 0.23.2. Adobe’s demo uses PDF Embed API 4.43.1_3.2.16-c8fdbf77. We did not use these measurements to grade the Acrobat app.
+
+After warmup, we alternated six pairs on the shared M5 Pro. Both windows measured 1440 × 920. From page one, we timed the click until the panel title and four thumbnails appeared. For the page jump, we entered 4 before starting the timer, pressed Enter and checked the new heading, table, photo and page number. We used the first persistent matching frame. Document area and frame sampling varied by viewer.
+
+| Viewer task in milliseconds |      1 |      2 |      3 |      4 |      5 |      6 |
+| --------------------------- | -----: | -----: | -----: | -----: | -----: | -----: |
+| Adobe embed thumbnails      | 25.942 | 36.622 | 31.516 | 44.407 | 37.176 | 27.185 |
+| PdfCraft thumbnails         | 67.991 | 64.555 | 56.653 | 66.005 | 63.299 | 59.420 |
+| Adobe embed page jump       | 44.224 | 44.217 | 45.676 | 35.515 | 40.995 | 36.664 |
+| PdfCraft page jump          | 71.842 | 93.454 | 88.975 | 86.319 | 72.086 | 84.880 |

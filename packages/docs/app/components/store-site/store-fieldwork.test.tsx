@@ -255,13 +255,19 @@ it.each([
     );
     // oracle-change: Only matched tasks get a comparison chart. Separate timings have one median per task.
     expect(view.getByRole("heading").textContent).toBe(
-      "Performance comparison",
+      slug === "google-docs"
+        ? "Document navigation speed"
+        : slug === "google-sheets"
+          ? "Spreadsheet navigation speed"
+          : "Performance comparison",
     );
-    // oracle-change: Only the new five-run local pairs share a scale. The web runs stay separate.
+    // oracle-change: Both navigation tasks share a scale. File exports and formula tests keep their own timing boundaries.
     const paired = ["excel", "word", "powerpoint"].includes(slug);
-    expect(view.queryAllByRole("figure")).toHaveLength(paired ? 1 : 0);
+    const matched = matchedTasks(data.grid.apps, data.trial);
+    const navigation = ["google-docs", "google-sheets"].includes(slug);
+    expect(view.queryAllByRole("figure")).toHaveLength(1);
     expect(view.container.querySelectorAll("[style*=width]")).toHaveLength(
-      paired ? 2 : 0,
+      navigation ? 4 : 2,
     );
     for (const value of view.getAllByRole("definition")) {
       expect(value.closest("details")).toBeNull();
@@ -272,13 +278,15 @@ it.each([
     expect(view.container.textContent).toMatch(
       paired
         ? /Additional web tests/
-        : /No task has three valid runs in every app|Times can’t be compared across apps/,
+        : /These additional tasks lack matching runs across all apps/,
     );
     expect(
       view.getAllByRole("term", { hidden: true }).map((el) => el.textContent),
     ).toEqual(
       data.trial.runs.flatMap(({ app, tasks }) =>
-        tasks.map(() => expect.stringContaining(app)),
+        tasks
+          .filter(({ task }) => !matched.some((row) => row.task === task))
+          .map(() => expect.stringContaining(app)),
       ),
     );
     expect(
@@ -429,3 +437,45 @@ it("matches the recreated Team Bulletin navigation without counting the local re
     },
   ]);
 });
+
+it.each([
+  [
+    "manus",
+    [
+      [29.65, 30.2],
+      [24.3, 24.5],
+    ],
+  ],
+  [
+    "google-sheets",
+    [
+      [30.15, 31.05],
+      [29.85, 28.75],
+    ],
+  ],
+  [
+    "google-docs",
+    [
+      [229.745, 173.78],
+      [39.615, 322.965],
+    ],
+  ],
+] as const)(
+  "compares only the two repeated interface tasks for %s",
+  (slug, expected) => {
+    const data = storeFieldwork("en-US", slug);
+    assert.isDefined(data?.grid);
+    assert.isDefined(data.trial);
+    const rows = matchedTasks(data.grid.apps, data.trial);
+    expect(rows.map((row) => row.values)).toEqual(
+      expected.map((values) => values.map((value) => expect.closeTo(value, 4))),
+    );
+    for (const app of data.grid.apps) {
+      const tasks = data.trial.runs.find((run) => run.app === app)?.tasks;
+      for (const row of rows)
+        expect(tasks?.find((item) => item.task === row.task)?.ms).toHaveLength(
+          6,
+        );
+    }
+  },
+);

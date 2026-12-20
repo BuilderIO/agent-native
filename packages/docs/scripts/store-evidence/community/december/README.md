@@ -47,3 +47,7 @@ The December index counts stored sentiment labels correctly. The Hacker News fil
 ### Lapce follow-up on December 20
 
 [Fourteen further Hacker News reports](lapce-followup.json) supplement the original 21. A second reader checked 21 additional candidates against the original comments and their context. Fourteen described firsthand desktop use with a clear assessment. We held the other seven out and checked accounts against the earlier Lapce sample. Eight further Store63 Hacker News reports (0 positive, 2 mixed, 6 negative), checked against the original comments and parent context with four candidates held out, bring the follow-up file to 22 reports and the Hacker News sample to 43. The earlier query statistics cover the original search. These reports include older builds, especially from 2022, so a reported problem may have changed since then.
+
+### Browser editor follow-up on December 20
+
+The [12 additional code-server reports](code-server-followup.json) describe Coder’s browser editor. A second reader checked 13 comments against their parent discussions and verified the dates and account overlap with the earlier sample. One comment lacked a firsthand outcome. The 42 Hacker News reports include 28 positive, seven mixed and seven negative experiences. We kept these separate from Microsoft’s desktop VS Code sample.

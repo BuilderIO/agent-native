@@ -1,5 +1,5 @@
-import sharedOffice from "../../scripts/store-evidence/fieldwork/office/shared.json";
 import localOffice from "../../scripts/store-evidence/fieldwork/office/local.json";
+import sharedOffice from "../../scripts/store-evidence/fieldwork/office/shared.json";
 import {
   communitySample,
   pilotIds,
@@ -632,7 +632,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [19, 8, 8],
+            counts: [22, 12, 9],
           },
         ],
         takeaway:
@@ -1392,9 +1392,14 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "Open WebUI **restored all three exchanges** in the same chat after a browser refresh. The replies came from a script, so model speed remains unmeasured.",
       method:
-        "December 19, 2026 · M4 Max, macOS 27.2 · Open WebUI 0.14.3 ran locally with a scripted endpoint. We checked the saved turns after refreshing the browser. We didn’t run ChatGPT. Background load was uncontrolled.",
+        "December 19, 2026 · M4 Max, macOS 27.2 · Open WebUI 0.14.3 ran locally with a scripted endpoint. We checked the saved turns after refreshing the browser. We didn’t run ChatGPT. Background load was uncontrolled. We timed Enter to the full reply appearing, including browser automation, in three consecutive turns.",
       source: "dev/README.md",
-      runs: [],
+      runs: [
+        {
+          app: "Open WebUI",
+          tasks: [{ task: "Show a scripted reply", ms: [223, 105, 85] }],
+        },
+      ],
       images: [
         {
           app: "Open WebUI",
@@ -1656,9 +1661,14 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "T3 Code’s terminal **runs scripts before you connect an agent**. Conductor couldn’t open its database in a profile without a default keychain.",
       method:
-        "December 19, 2026 · M4 Max, macOS 27.2 · T3 Code Beta 0.1.15 and Conductor 0.107.0. We checked the terminal output in three runs without a project or model. The isolated setup can affect startup. Background load was uncontrolled.",
+        "December 19, 2026 · M4 Max, macOS 27.2 · T3 Code Beta 0.1.15 and Conductor 0.107.0. We checked the terminal output in three runs without a project or model. The isolated setup can affect startup. Background load was uncontrolled. The timer ran from Enter to detecting the correct result on disk, with checks every 20 ms. This includes starting Node.",
       source: "dev/README.md",
-      runs: [],
+      runs: [
+        {
+          app: "T3 Code",
+          tasks: [{ task: "Run a local terminal script", ms: [128, 128, 128] }],
+        },
+      ],
       images: [
         {
           app: "T3 Code",
@@ -2432,7 +2442,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         period: "2026",
         sources: [
           { label: "GitHub", counts: [0, 0, 47] },
-          { label: "Reddit", counts: [4, 5, 13] },
+          { label: "Reddit", counts: [5, 5, 17] },
           { label: "Hacker News", counts: [2, 2, 0] },
         ],
         takeaway:
@@ -3229,15 +3239,26 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
     },
     trial: {
+      metric: "Document navigation speed",
+      scope:
+        "Google Docs reached the last page sooner. WordCraft showed the first search result sooner **in a sidebar**. Google Docs highlighted it in the document. These times include screenshot checks.",
       summary:
         "Google Docs and WordCraft both **saved the revised heading in DOCX**. Docs started from pasted text. WordCraft opened the original file and flagged a missing font.",
       method:
-        "December 19, 2026 · Google Docs in Chrome on an M4 exported the expected text twice through the File menu and twice through menu search. Eight other attempts failed validation or automation. WordCraft 0.21.0 on an M5 Pro completed four edits and downloads. The machines, controls and pauses differed, and background load varied. These times cannot establish which editor saves faster. On December 20, WordCraft and GridCraft ran together on an M5 Pro. We kept seven of 13 completed pairs after excluding memory paging. Opening and editing ended at the first verified screenshot. Saving ended at local download completion.",
+        "December 20, 2026 · Shared M5 Pro · Chromium 153.0.8010.12 · We alternated six pairs using a five-page public document in Google Docs and its DOCX export in WordCraft 0.21.0. We timed typing a query into an open search box until the matching sentence appeared, and a wheel scroll from the title until the final entry appeared. The export trials below used a different document. December 19, 2026 · Google Docs in Chrome on an M4 exported the expected text twice through the File menu and twice through menu search. Eight other attempts failed validation or automation. WordCraft 0.21.0 on an M5 Pro completed four edits and downloads. The machines, controls and pauses differed, and background load varied. These times cannot establish which editor saves faster. On December 20, WordCraft and GridCraft ran together on an M5 Pro. We kept seven of 13 completed pairs after excluding memory paging. Opening and editing ended at the first verified screenshot. Saving ended at local download completion.",
       source: "office/README.md",
       runs: [
         {
           app: "Google Docs",
           tasks: [
+            {
+              task: "Show the first readable match",
+              ms: [231.48, 241.23, 225.12, 223.62, 238.75, 228.01],
+            },
+            {
+              task: "Scroll to the last entry",
+              ms: [36.5, 42.32, 39.82, 44.47, 34.9, 39.41],
+            },
             {
               task: "Edit the heading and export via File menu",
               attempts: 7,
@@ -3253,6 +3274,14 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           app: "WordCraft",
           tasks: [
+            {
+              task: "Show the first readable match",
+              ms: [205.46, 168.32, 174.1, 221.45, 159.77, 173.46],
+            },
+            {
+              task: "Scroll to the last entry",
+              ms: [327.35, 303.43, 318.58, 339.03, 304.96, 331.96],
+            },
             {
               task: "Edit the heading and save a DOCX",
               attempts: 4,
@@ -3291,7 +3320,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         period: "2026",
         sources: [
           { label: "GitHub", counts: [0, 1, 41] },
-          { label: "Reddit", counts: [15, 12, 12] },
+          { label: "Reddit", counts: [18, 13, 14] },
           { label: "Hacker News", counts: [5, 3, 1] },
         ],
         takeaway:
@@ -3494,19 +3523,40 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
     },
     trial: {
+      metric: "Spreadsheet navigation speed",
+      scope:
+        "Both took **about 30 ms** to jump to a cell or select 30 rows. We used Google Sheets and the official Univer Sheets demo with the same class list. These tasks exclude calculation and saving.",
       summary:
         "Google Sheets and Univer Sheets Core **produced the same eight totals** after filling one SUM formula down the column.",
       method:
-        "December 19, 2026 · Google Sheets in Chrome on an M4 and Univer Sheets Core 1.6.3 on an M5 Pro. Both tests started with a paste. Sheets copied 54 cells for verification, while Univer read the totals directly. Different machines, scripted delays and background load rule out a speed ranking. We didn’t test workbook import or export. On December 20, six additional pairs in Univer Sheets 1.6.3 on an M2 Pro timed a scripted paste and a formula update until the canvas received the expected values. Totals rose by 80 on all 12 sheets. In a separate test on the shared M5 Pro, Univer ran alongside an audio editor. We verified pasted cells, formula results and undo at both table sizes.",
+        "December 20, 2026 · Shared M5 Pro · Chromium 153.0.8010.12. We alternated six pairs after warmup. From the first click in the name box or the range selection shortcut, we checked the new selection for two frames and verified its contents. Separate formula tests follow. December 19, 2026 · Google Sheets in Chrome on an M4 and Univer Sheets Core 1.6.3 on an M5 Pro. Both tests started with a paste. Sheets copied 54 cells for verification, while Univer read the totals directly. Different machines, scripted delays and background load rule out comparing these formula times. We didn’t test workbook import or export. On December 20, six additional pairs in Univer Sheets 1.6.3 on an M2 Pro timed a scripted paste and a formula update until the canvas received the expected values. Totals rose by 80 on all 12 sheets. In a separate test on the shared M5 Pro, Univer ran alongside an audio editor. We verified pasted cells, formula results and undo at both table sizes.",
       source: "office/README.md",
       runs: [
         {
           app: "Google Sheets",
           tasks: [
             {
+              task: "Go to cell E28",
+              ms: [25.7, 37.7, 33.4, 27.1, 32.6, 27.7],
+            },
+            {
+              task: "Select A2 through A31",
+              ms: [30.4, 28.2, 22.2, 29.3, 34.5, 34.3],
+            },
+            {
               task: "Paste, fill eight totals and verify 54 copied cells",
               attempts: 4,
               ms: [2662, 2682, 2664, 2662],
+            },
+          ],
+        },
+        {
+          app: "Univer Sheets",
+          tasks: [
+            { task: "Go to cell E28", ms: [32.7, 37, 26.6, 35.2, 29.4, 28] },
+            {
+              task: "Select A2 through A31",
+              ms: [17.7, 30.1, 31.5, 32.3, 25.7, 27.4],
             },
           ],
         },
@@ -4099,9 +4149,35 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "Agent-Native Clips **preserved all five captions and their exact times** in the SRT download, even where the transcript grouped lines on screen.",
       method:
-        "December 19, 2026 · Apple M4 Max · Chromium 159.0.8154.6. We timed the click on Download through reading the saved file. The chart uses the second batch of five runs in the isolated transcript panel with five supplied cues. Background load varied.",
+        "December 20, 2026 · Shared M4 Max · Chromium 159.0.8154.6. We alternated six pairs after warmup. Loom streamed a public clip over the internet. The Clips player used a local test video. The different delivery paths prevent a speed ranking. Both videos ran at 1.2×. We timed Play to two advancing frames and a click on the timeline to a frame near 30 seconds. Separately, on December 19 we timed the caption download through reading the saved file in the second batch of five transcript tests.",
       source: "comms/README.md",
       runs: [
+        {
+          app: "Loom",
+          tasks: [
+            {
+              task: "Start streamed playback",
+              ms: [233.61, 238.5, 315.62, 365.78, 469.65, 231.1],
+            },
+            {
+              task: "Seek to 30 seconds over the network",
+              ms: [185.74, 222.01, 157.11, 237.87, 222.8, 222.21],
+            },
+          ],
+        },
+        {
+          app: "Agent-Native Clips",
+          tasks: [
+            {
+              task: "Start local playback",
+              ms: [251.43, 237.23, 219.13, 255.27, 214.12, 213.61],
+            },
+            {
+              task: "Seek to 30 seconds locally",
+              ms: [58.72, 61.43, 52.94, 59.69, 145.85, 60.6],
+            },
+          ],
+        },
         {
           app: "Agent-Native Clips · transcript component",
           tasks: [
@@ -4387,12 +4463,39 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
     },
     trial: {
+      metric: "Prompt editing speed",
+      scope:
+        "Both editors responded in about 25–30 ms. **The medians differed by less than a millisecond** on both tasks. We didn’t send a prompt or time an AI response.",
       summary:
-        "OpenClaw **read a local release tag** when a script chose the file tool. Whether an agent could choose the right tool on its own remains open.",
+        "We tested the signed-out Manus prompt box and OpenClaw’s local editor with its gateway disconnected.",
       method:
-        "December 19, 2026 · M4 Max, macOS 27.2 · OpenClaw 2026.12.16 used a local scripted provider with only the read tool enabled. We checked each tag against the file. We didn’t run Manus. Background load was uncontrolled.",
+        "December 20, 2026 · Shared M5 Pro · Chromium 156.0.8078.4 · Manus web and OpenClaw Control UI 2026.12.13. Six alternating pairs after warmup. From paste or Backspace we waited for two frames with the expected text or placeholder. Clipboard preparation and selecting the prompt were outside the timer. We checked the result again after 250 ms.",
       source: "dev/README.md",
-      runs: [],
+      runs: [
+        {
+          app: "Manus",
+          tasks: [
+            {
+              task: "Paste a prompt",
+              ms: [29.5, 27.3, 29.8, 30.1, 29.4, 30.1],
+            },
+            {
+              task: "Clear the selected prompt",
+              ms: [23.1, 26.8, 25.5, 19, 21, 31.5],
+            },
+          ],
+        },
+        {
+          app: "OpenClaw",
+          tasks: [
+            { task: "Paste a prompt", ms: [30.2, 28.8, 30.4, 30.2, 30.4, 30] },
+            {
+              task: "Clear the selected prompt",
+              ms: [17.7, 25.2, 23.8, 22.5, 30.9, 27.4],
+            },
+          ],
+        },
+      ],
       images: [],
     },
     feedback: [
@@ -5015,11 +5118,25 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "MailCraft’s offline demo **opens sample messages beside the inbox**. The two batches varied too much to predict how quickly a message will appear.",
+        "MailCraft **opened the message and found it by subject** in all six runs. We couldn’t run the same tasks in Outlook.",
       method:
-        "December 19, 2026 · Apple M4 Max · Chromium 159.0.8154.6. We tested the MailCraft 0.17.1 web release in two batches of five. After selecting the roadmap email, we compared the reading pane with a reference image. This involved no Outlook account or live delivery. Background load varied.",
+        "December 20, 2026 · Shared M5 Pro · Chromium 159.0.8154.6 · MailCraft 0.17.1 with 13 offline sample messages. We timed a click until the full message appeared and typing from the first key until one matching subject remained. Both include reading the rendered pixels. The screenshots below come from a separate M4 Max test of the roadmap message. Its two batches disagreed, so we excluded their timings.",
       source: "comms/README.md",
-      runs: [],
+      runs: [
+        {
+          app: "MailCraft",
+          tasks: [
+            {
+              task: "Open a sample message",
+              ms: [14.8, 19.2, 17.6, 12.1, 12.5, 13],
+            },
+            {
+              task: "Search by subject",
+              ms: [155, 148, 143.7, 148.9, 150.9, 148.9],
+            },
+          ],
+        },
+      ],
       images: [
         {
           app: "MailCraft",
@@ -6327,7 +6444,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [10, 9, 12],
+            counts: [13, 12, 13],
           },
         ],
         takeaway:
@@ -7123,9 +7240,16 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "Ghostty **ran the local script on all three attempts**. The Warp trial ended at the welcome screen, leaving no comparable script time.",
       method:
-        "December 19, 2026 · M4 Max, macOS 27.2 · Ghostty 1.4.0 ran with a clean configuration. We verified its output against the expected total. Warp 0.2026.12.16.08.18.00 was launched in an isolated profile. No AI tools were used. Background load was uncontrolled.",
+        "December 19, 2026 · M4 Max, macOS 27.2 · Ghostty 1.4.0 ran with a clean configuration. We verified its output against the expected total. Warp 0.2026.12.16.08.18.00 was launched in an isolated profile. No AI tools were used. Background load was uncontrolled. From process launch we checked for the expected result on disk at roughly 100 ms intervals.",
       source: "dev/README.md",
-      runs: [],
+      runs: [
+        {
+          app: "Ghostty",
+          tasks: [
+            { task: "Launch and run a local script", ms: [2354, 709, 1016] },
+          ],
+        },
+      ],
       images: [
         {
           app: "Ghostty",
@@ -7324,7 +7448,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         period: "2026",
         sources: [
           { label: "GitHub", counts: [0, 1, 41] },
-          { label: "Reddit", counts: [15, 12, 12] },
+          { label: "Reddit", counts: [18, 13, 14] },
           { label: "Hacker News", counts: [5, 3, 1] },
         ],
         takeaway:

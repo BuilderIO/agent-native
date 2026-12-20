@@ -127,7 +127,16 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   // oracle-change: add Brave and OpenCode with repeated matched workloads.
   expect(rows).toHaveLength(16);
   // oracle-change: Lapce now has 43 eligible Hacker News reports in addition to its Reddit sample.
-  expect(rows.filter((r) => r.feedback !== null)).toHaveLength(8);
+  // oracle-change: WordCraft passes 40 on Reddit and code-server passes 40 on Hacker News.
+  expect(rows.filter((r) => r.feedback !== null)).toHaveLength(10);
+  expect(rows.find((r) => r.app === "VS Code (OSS)")).toMatchObject({
+    reports: 42,
+    feedback: 75,
+  });
+  expect(rows.find((r) => r.app === "WordCraft")).toMatchObject({
+    reports: 45,
+    feedback: 54,
+  });
   expect(rows.find((r) => r.app === "Lapce")).toMatchObject({
     reports: 43,
     feedback: 40,

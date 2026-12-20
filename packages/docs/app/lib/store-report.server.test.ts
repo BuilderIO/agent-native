@@ -58,17 +58,17 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     categories.find((row) => row.name === "Audio and video"),
   ).toMatchObject({ products: 15, reports: 582 });
   expect(categories.find((row) => row.name === "Communication")).toMatchObject({
-    // oracle-change: Gmail, Superhuman and Outlook add 53 verified reports.
-    reports: 173,
+    // oracle-change: Seven additional Superhuman reports clear the desktop review.
+    reports: 180,
     alternativeFeedback: { products: 0, positive: 0, mixed: 0, negative: 0 },
   });
   expect(overall).toMatchObject({
     products: 113,
-    // oracle-change: Add 99 verified reports and remove three ambiguous or purchase-only Pixelmator rows.
-    reports: 4691,
-    positive: 1719,
-    mixed: 925,
-    negative: 2047,
+    // oracle-change: Include 38 more editor, office, mail and analytics experiences, excluding a modified GridCraft build.
+    reports: 4729,
+    positive: 1739,
+    mixed: 935,
+    negative: 2055,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -180,13 +180,13 @@ it("splits the eligible feedback by forum without counting recurring products tw
     {
       label: "Hacker News",
       // oracle-change: Add the eligible note, editor, OpenClaw and Pixelmator reports once per product.
-      original: { positive: 903, total: 1987 },
-      alternative: { positive: 495, total: 973 },
+      original: { positive: 906, total: 1994 },
+      alternative: { positive: 508, total: 993 },
     },
     {
       label: "Reddit",
       original: { positive: 71, total: 175 },
-      alternative: { positive: 106, total: 294 },
+      alternative: { positive: 109, total: 300 },
     },
   ]);
 });

@@ -1,5 +1,5 @@
-import { medianMs, diagramTrials } from "./store-performance-reading";
 import { TimingChart, TimingSection } from "./store-editor-timing";
+import { medianMs, diagramTrials } from "./store-performance-reading";
 import { evidenceUrl } from "./store-photo-report-data";
 const results = [{ name: "Mermaid" }, { name: "Excalidraw" }];
 export function DiagramTiming() {

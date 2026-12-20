@@ -1,9 +1,9 @@
-import cli from "../../../scripts/store-evidence/fig-import/cli.json";
 import { IconChevronDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
 import visible from "../../../scripts/store-evidence/editors/m2/medians.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
+import cli from "../../../scripts/store-evidence/fig-import/cli.json";
 import designImports from "../../../scripts/store-evidence/fig-import/results.json";
 import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
 import photoshop from "../../../scripts/store-evidence/photocraft/photoshop/results.json";
