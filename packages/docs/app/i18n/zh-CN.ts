@@ -2948,6 +2948,11 @@ const zhCN = {
   downloadPage: {
     getApp: "获取 {{app}}",
     alreadyInstalled: "已安装 Agent-Native？",
+    makeMod: "制作自己的模组",
+    pickModApp: "打开“模组”，为 {{app}} 选择“制作模组”。",
+    pickMod: "打开“模组”，点击“制作模组”，然后选择支持的应用。",
+    describeMod: "向智能体描述你想做的更改，试用后再决定是否保留。",
+    openMods: "打开模组",
     setupApp: "设置 {{app}}",
     setupIntro: "Agent-Native 会安装 {{app}}，你还可以按需自定义这款应用。",
     chooseInstaller: "选择安装包",

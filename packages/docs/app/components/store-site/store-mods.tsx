@@ -32,6 +32,7 @@ import {
   mods,
   modsForApp,
 } from "./store-mods-data";
+import { MakeModAction } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
 import { themedTiles, tint, type TileTheme } from "./store-palettes";
 import { Rail } from "./store-rail";
@@ -452,6 +453,7 @@ export function ModsBrowser({
         <p role="status">{t("store.results")} · 0</p>
       )}
       {selected ? <ModHost mod={selected} /> : sections}
+      {!selected && list.length > 0 && <MakeModAction appId={appId} />}
     </section>
   );
 }
@@ -561,6 +563,7 @@ export function StoreMods({
       </h2>
       {promos.length > 0 && <ModPromoGrid list={promos} />}
       {compact.length > 0 && <ModRows list={compact} anchors />}
+      <MakeModAction appId={appId} />
     </section>
   );
 }

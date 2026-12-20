@@ -45,7 +45,7 @@ import { ModRows } from "./store-mods";
 import { modImage } from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { OfficeFiles } from "./store-office-files";
-import { StoreActions } from "./store-open";
+import { MakeModAction, StoreActions } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
 import { themedTiles } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
@@ -1498,6 +1498,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 </blockquote>
               </div>
             )}
+            <MakeModAction appId={app.id} />
           </Shelf>
         ) : null;
       })}

@@ -3066,6 +3066,12 @@ const koKR = {
   downloadPage: {
     getApp: "{{app}} 받기",
     alreadyInstalled: "이미 Agent-Native를 설치하셨나요?",
+    makeMod: "나만의 모드 만들기",
+    pickModApp: "모드를 열고 {{app}}에서 ‘모드 만들기’를 선택하세요.",
+    pickMod: "모드를 열고 ‘모드 만들기’를 선택한 다음 지원되는 앱을 고르세요.",
+    describeMod:
+      "에이전트에게 원하는 변경 사항을 설명하고 저장하기 전에 테스트하세요.",
+    openMods: "모드 열기",
     setupApp: "{{app}} 설정",
     setupIntro:
       "Agent-Native에서 {{app}} 앱을 설치하고 원하는 대로 맞춤 설정할 수 있습니다.",

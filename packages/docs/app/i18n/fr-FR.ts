@@ -3165,6 +3165,13 @@ const frFR = {
   downloadPage: {
     getApp: "Obtenir {{app}}",
     alreadyInstalled: "Vous avez déjà Agent-Native ?",
+    makeMod: "Créer votre propre mod",
+    pickModApp: "Ouvrez Mods et choisissez « Créer un mod » pour {{app}}.",
+    pickMod:
+      "Ouvrez Mods, choisissez « Créer un mod » et sélectionnez une application compatible.",
+    describeMod:
+      "Décrivez le changement à votre agent et essayez-le avant de le conserver.",
+    openMods: "Ouvrir Mods",
     setupApp: "Configurer {{app}}",
     setupIntro:
       "Agent-Native installe {{app}} et vous permet de personnaliser l’application.",

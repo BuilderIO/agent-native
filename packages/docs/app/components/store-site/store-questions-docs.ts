@@ -4,7 +4,7 @@ export const docsQuestions: Record<string, Question[]> = {
   sibelius: [
     [
       "Why does my part take an extra page in MuseScore?",
-      "**Notes and page layout travel separately.** MusicXML can include breaks and spacing, but missing settings fall back to MuseScore’s defaults. Before shrinking the whole part, compare the first line that wraps differently with your Sibelius PDF.",
+      "**MuseScore uses its own defaults for any spacing settings missing from the MusicXML file.** MusicXML can include system and page breaks. Compare the first line that wraps differently with your Sibelius PDF before shrinking the whole part.",
       "MuseScore’s MusicXML import settings",
       "https://handbook.musescore.org/en_gb/file-management/working-with-musicxml-files",
     ],
@@ -36,7 +36,7 @@ export const docsQuestions: Record<string, Question[]> = {
   "final-cut-pro": [
     [
       "Can I finish a Final Cut project in FilmCraft?",
-      "**Check the FCPXML version first.** FilmCraft lists versions 1.9 through 1.11. After importing, move the interview clip and see whether its cutaway moves with it. A playable movie alone won’t tell you whether that connection survived.",
+      "**FilmCraft lists FCPXML versions 1.9 through 1.11.** It imports connected clips into lanes. Try moving an interview clip and watch whether its cutaway follows. Keep the original Final Cut library if you’ll need to send the timeline back.",
       "What Final Cut transfers in XML",
       "https://support.apple.com/guide/final-cut-pro/use-xml-to-transfer-projects-verdbd66ae/mac",
     ],
@@ -53,22 +53,22 @@ export const docsQuestions: Record<string, Question[]> = {
       "https://support.apple.com/guide/final-cut-pro/use-xml-to-transfer-projects-verdbd66ae/mac",
     ],
     [
-      "Can I promise a reviewer an MP4 from FilmCraft?",
-      "**Try a short export in your version first.** FilmCraft’s 0.21.1 web release produced a playable MOV in our test, but MP4 failed. A contributor proposed a fix for browser exports.",
+      "Can I export an MP4 from FilmCraft’s web editor?",
+      "**MP4 export failed in our test of FilmCraft 0.21.1 on the web.** The MOV played successfully. A contributor proposed a fix for browser exports, so try a short MP4 in your version before agreeing to deliver one.",
       "Proposed fix for FilmCraft’s browser exports",
       "https://github.com/storytold/filmcraft/pull/4636",
     ],
     [
       "Can the next editor reopen my FilmCraft cut in Final Cut?",
-      "**Keep the original library and media.** A movie lets the editor watch the cut. To adjust individual clips they need a timeline, and we haven’t verified an FCPXML export back from FilmCraft.",
+      "**We haven’t verified an editable FCPXML export from FilmCraft back to Final Cut.** Keep the original library and media. A movie lets the next editor watch the cut, but they can’t adjust individual clips in it.",
       "How Final Cut imports a timeline",
       "https://support.apple.com/guide/final-cut-pro/use-xml-to-transfer-projects-verdbd66ae/mac",
     ],
   ],
   "apple-notes": [
     [
-      "Is Markdown or PDF better for moving my notes?",
-      "**Use Markdown for text you plan to edit and PDF for a visual reference.** Check the exported recipe for its photo. If the photo is missing, save it separately from Apple Notes and attach it to the memo yourself.",
+      "Which Apple Notes export should I use for notes I want to edit in Memos?",
+      "**Choose Markdown for editable text.** Save a PDF too if you want to preserve the layout for reference. Check for missing photos and attach them to the memo separately.",
       "Export notes on a Mac",
       "https://support.apple.com/guide/notes/import-export-and-print-notes-not201900c07/mac",
     ],
@@ -91,7 +91,7 @@ export const docsQuestions: Record<string, Question[]> = {
       "https://www.agent-native.com/apps/store/memos/",
     ],
     [
-      "Can I share a recipe without letting anyone change it?",
+      "Can I let someone read a shared Apple note without giving them editing access?",
       "**Choose Collaborate in Apple Notes and set permissions to view only.** Pick invited people if you want to limit who can open the note.",
       "Apple’s sharing permissions",
       "https://support.apple.com/en-ge/guide/notes/apda5307056b/4.13/mac/26",
@@ -169,14 +169,14 @@ export const docsQuestions: Record<string, Question[]> = {
       "https://support.microsoft.com/en-us/office/export-and-import-onenote-notebooks-a4b60da5-8f33-464e-b1ba-b95ce540f309",
     ],
     [
-      "My latest notes are missing online. Which copy should I keep?",
-      "**Keep the device with the newest page open.** Compare it with OneNote on the web and copy any missing text before troubleshooting sync. If your sketch is still in NoteCraft, take a screenshot now. Our demo page disappeared on refresh.",
+      "Why can I see my latest OneNote edits on only one device?",
+      "**The latest changes may still be waiting to sync.** Keep the page open on the device that shows them. Compare it with OneNote on the web and copy any missing text somewhere safe before troubleshooting.",
       "Troubleshoot OneNote sync",
       "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/fix-issues-when-you-can-t-sync-onenote",
     ],
     [
       "Can I reopen a NoteCraft sketch tomorrow to keep drawing?",
-      "**Use OneNote for a drawing you’ll revise.** NoteCraft keeps edits only while the tab stays open. A screenshot saves the appearance but loses the editable pen strokes.",
+      "**Save a screenshot before you refresh or close NoteCraft.** Our new page disappeared on refresh. A screenshot preserves the image but loses the editable pen strokes, so use OneNote for a sketch you want to keep drawing.",
       "NoteCraft’s limits on saving edits",
       "https://www.agent-native.com/apps/store/notecraft/",
     ],
@@ -207,8 +207,8 @@ export const docsQuestions: Record<string, Question[]> = {
       "https://posthog.com/pricing",
     ],
     [
-      "Does a signup count if the workspace opens 26 hours later?",
-      "**A 24-hour conversion window excludes it.** PostHog starts the clock at the first step. Verifying an email halfway through won’t restart it.",
+      "If someone creates a workspace 26 hours after signing up, does PostHog count the conversion?",
+      "**It falls outside a 24-hour window.** PostHog starts the clock at signup when it’s the first step. Verifying an email halfway through won’t restart it.",
       "PostHog’s conversion window",
       "https://posthog.com/docs/product-analytics/funnels",
     ],
@@ -220,7 +220,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Will my Amplitude events appear when I open PostHog?",
-      "**The Store app connects to your own PostHog Cloud project.** Check that signup and workspace creation events are arriving there before comparing the two funnels.",
+      "**Opening PostHog won’t bring over your Amplitude history.** The Store app reads your PostHog Cloud project. Make sure it receives both signup and workspace creation events before comparing conversion rates.",
       "PostHog account and project requirements",
       "https://www.agent-native.com/apps/store/posthog/",
     ],
@@ -252,7 +252,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I draw the tables before I have a database server?",
-      "**Yes. Create the tables in drawDB and connect their keys on the canvas.** Inspect the generated SQL before using it to create the database.",
+      "**Create the tables in drawDB and connect their keys on the canvas.** Check the SQL before creating the tables on a server. Our SQLite export kept the foreign key but dropped both VARCHAR lengths.",
       "Designing a schema in drawDB",
       "https://www.agent-native.com/apps/store/drawdb/",
     ],
@@ -265,8 +265,8 @@ export const docsQuestions: Record<string, Question[]> = {
       "https://www.ableton.com/en/manual/managing-files-and-sets/",
     ],
     [
-      "Should I move my live set if the recorded mix sounds right?",
-      "**Rehearse an unplanned transition first.** Launching a group of clips together in openDAW is different from bringing in just the bass while the drums loop. Keep the set in Live until you can make that entrance on cue.",
+      "Can I bring in the bass while the drums keep looping in openDAW?",
+      "**openDAW can launch a group of clips together.** We haven’t verified whether you can bring in the bass independently. Rehearse that transition before moving your live set.",
       "How Session View launches clips",
       "https://www.ableton.com/en/manual/session-view/",
     ],
@@ -330,7 +330,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can EffectCraft make a title follow a moving subject?",
-      "**Yes, both EffectCraft and After Effects can apply tracked motion to a title layer.** A still image can’t tell you which tracker drifts less. If you need to update a title inside an existing .aep file, keep the project in After Effects.",
+      "**Both EffectCraft and After Effects can apply tracked motion to a title layer.** Play the whole shot to check whether the title drifts. For an existing .aep project, stay in After Effects. EffectCraft uses its own .ecproj format.",
       "Adobe’s motion tracking guide",
       "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/track-motion/tracking-stabilizing-motion-cs5.html",
     ],
@@ -393,8 +393,8 @@ export const docsQuestions: Record<string, Question[]> = {
       "https://support.microsoft.com/en-us/excel/file-formats-that-are-supported-in-excel",
     ],
     [
-      "Can Univer Sheets give my manager an Excel file back?",
-      "**This edition can’t open or save Excel files.** If you only need to sort the figures, paste them into Univer Sheets. If you need to send back an edited XLSX file, use GridCraft or Excel.",
+      "Can I edit an XLSX workbook in Univer Sheets and send it back?",
+      "**The Store edition of Univer Sheets can’t open or save XLSX files.** You can paste in figures to sort them. Use GridCraft or Excel to edit the workbook itself.",
       "What the Store edition of Univer Sheets includes",
       "https://www.agent-native.com/apps/store/univer/",
     ],
@@ -406,7 +406,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can GridCraft send an old XLS file back in the same format?",
-      "**Save the edited copy as XLSX.** GridCraft reads older XLS workbooks with some limitations. Keep the original if another system still requires XLS.",
+      "**GridCraft reads older XLS files with some limitations and saves the edited copy as XLSX.** If another system requires XLS, keep the original and use an editor that can write that format.",
       "GridCraft’s Excel 97–2003 file support",
       "https://github.com/storytold/gridcraft/blob/894b418bf24f4366c83e35a964567c876cfe6df1/docs/file-format-parity.md?plain=1#L89",
     ],
@@ -425,8 +425,8 @@ export const docsQuestions: Record<string, Question[]> = {
       "https://support.microsoft.com/en-us/office/fonts/benefits-of-embedding-custom-fonts",
     ],
     [
-      "Can a client safely revise a DeckCraft deck in PowerPoint?",
-      "**Test one sample slide first.** Ask the client to update the title of your longest slide on their own computer before rebuilding the rest. If the new line covers a chart, check the fonts on both machines before changing the layout.",
+      "Will a client be able to edit my DeckCraft chart in PowerPoint?",
+      "**Use PowerPoint if the client needs to update chart data.** We could edit DeckCraft’s exported chart data and titles in another tool. Before relying on that in PowerPoint, change a value there and check that the chart updates and the title still fits.",
       "PowerPoint’s font embedding options",
       "https://support.microsoft.com/en-us/office/fonts/benefits-of-embedding-custom-fonts",
     ],
@@ -502,7 +502,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I export just the sales totals from my query in DBeaver?",
-      "**Right-click the results grid and choose Export data.** Select CSV there to export the rows returned by your query instead of the entire sales table.",
+      "**Run a query that returns just the totals.** Right-click the results grid, choose Export data and select CSV. The file will contain the query results, so you can share the totals without including individual orders.",
       "DBeaver’s query result exports",
       "https://dbeaver.com/docs/dbeaver/Data-export/",
     ],

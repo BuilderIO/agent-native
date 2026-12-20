@@ -11,7 +11,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
-import { StoreActions } from "./store-open";
+import { StoreActions, MakeModAction } from "./store-open";
 
 vi.mock("@agent-native/core/client/analytics", () => ({ trackEvent: vi.fn() }));
 const release = {
@@ -146,5 +146,44 @@ it.each([
     } finally {
       Reflect.deleteProperty(navigator, "userAgentData");
     }
+  },
+);
+
+it.each([
+  ["gridcraft", "agentnative-app://store/?tab=mods&app=gridcraft"],
+  ["univer", "agentnative-app://store/?tab=mods&app=univer"],
+  ["all", "agentnative-app://store/?tab=mods"],
+  ["codeedit", "agentnative-app://store/?tab=mods"],
+])(
+  "opens mod creation from %s without starting an install",
+  async (appId, href) => {
+    vi.spyOn(navigator, "userAgent", "get").mockReturnValue(
+      "Macintosh; Intel Mac OS X",
+    );
+    vi.stubGlobal("fetch", async () => Response.json(release));
+    render(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>
+          <MakeModAction appId={appId} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const trigger = screen.getByRole("link", { name: "Make your own mod" });
+    expect(trigger.getAttribute("href")).toBe("/docs/mods/#make-your-own-mod");
+    fireEvent.click(trigger);
+    const modal = within(
+      screen.getByRole("dialog", { name: "Make your own mod" }),
+    );
+    expect(modal.getAllByRole("listitem")).toHaveLength(3);
+    const open = () =>
+      modal.getByRole("link", { name: "Open Mods" }).getAttribute("href");
+    expect(open()).toBe(href);
+    const install = await modal.findByRole("link", {
+      name: "Download for Apple Silicon",
+    });
+    fireEvent.click(install);
+    expect(open()).toBe(href);
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
   },
 );

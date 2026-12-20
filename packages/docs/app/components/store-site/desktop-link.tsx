@@ -69,9 +69,11 @@ function Platforms({ windows }: { windows: boolean | null }) {
 export function DesktopLinkForm({
   hash,
   dialog = false,
+  makeMod = false,
 }: {
   hash: string;
   dialog?: boolean;
+  makeMod?: boolean;
 }) {
   const t = useT();
   const { locale } = useLocale();
@@ -145,6 +147,14 @@ export function DesktopLinkForm({
           {t("downloadPage.emailTitle").replace("Agent-Native", "Agent‑Native")}
         </span>
       </Title>
+      {makeMod && (
+        <p className="m-0 text-sm leading-relaxed text-[var(--b-text-secondary)]">
+          {destination
+            ? t("downloadPage.pickModApp", { app: destination.app.name })
+            : t("downloadPage.pickMod")}{" "}
+          {t("downloadPage.describeMod")}
+        </p>
+      )}
       <Platforms windows={windowsAvailable} />
       <Description
         role={status === "sent" ? "status" : undefined}
@@ -251,7 +261,9 @@ export function DesktopLinkForm({
 export function DesktopLinkDialog({
   hash,
   label,
+  makeMod = false,
 }: {
+  makeMod?: boolean;
   hash: string;
   label: string;
 }) {
@@ -273,7 +285,7 @@ export function DesktopLinkDialog({
         >
           <IconX size={20} aria-hidden />
         </DialogClose>
-        <DesktopLinkForm hash={hash} dialog />
+        <DesktopLinkForm hash={hash} dialog makeMod={makeMod} />
       </DialogContent>
     </Dialog>
   );

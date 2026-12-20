@@ -3148,6 +3148,13 @@ const deDE = {
   downloadPage: {
     getApp: "{{app}} holen",
     alreadyInstalled: "Hast du Agent-Native schon?",
+    makeMod: "Eigenen Mod erstellen",
+    pickModApp: "Öffne Mods und wähle „Mod erstellen“ für {{app}}.",
+    pickMod:
+      "Öffne Mods, wähle „Mod erstellen“ und dann eine unterstützte App.",
+    describeMod:
+      "Beschreibe deinem Agenten die Änderung und teste sie vor dem Speichern.",
+    openMods: "Mods öffnen",
     setupApp: "{{app}} einrichten",
     setupIntro:
       "Agent-Native installiert {{app}} und lässt dich die App anpassen.",

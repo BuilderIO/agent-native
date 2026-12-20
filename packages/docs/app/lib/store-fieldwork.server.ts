@@ -909,7 +909,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "SoundCraft’s stereo mix kept the full mono recording but came back **3 dB quieter**. Check the level before mixing it with dialogue.",
+        "SoundCraft kept the full recording. Each channel in the stereo WAV was **3 dB below the mono source**.",
       method:
         "December 19, 2026 · M2 Pro · SoundCraft 0.21.0. We matched the entire source waveform against the exported WAV at 48 kHz. Audacity 4.0.2 stalled while checking plug-ins in this setup. We didn’t run Audition. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
       source: "media/README.md",

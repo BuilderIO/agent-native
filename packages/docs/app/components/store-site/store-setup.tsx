@@ -1,6 +1,11 @@
 import { trackEvent } from "@agent-native/core/client/analytics";
 import { useT } from "@agent-native/core/client/i18n";
-import { IconArrowUpRight, IconDownload, IconX } from "@tabler/icons-react";
+import {
+  IconArrowUpRight,
+  IconDownload,
+  IconPlus,
+  IconX,
+} from "@tabler/icons-react";
 import { useRef, useState } from "react";
 
 import {
@@ -17,18 +22,21 @@ import {
 } from "../ui/dialog";
 import { Button, buttonClassName } from "../website-redesign/ds/button";
 import { type App, isLinuxOnly } from "./store-content";
+import { useStorePath } from "./store-site-flag";
 import { AppIcon } from "./store-tiles";
 
-type SetupProps = {
-  app: App;
+type SetupProps = (
+  | { makeMod: true; app: App | undefined; search?: never }
+  | { makeMod?: false; app: App; search: boolean }
+) & {
   desktop: string;
   download: string;
-  search: boolean;
 };
 const secondary =
   "text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline";
 
 function SetupSteps({
+  makeMod,
   app,
   desktop,
   download,
@@ -53,13 +61,22 @@ function SetupSteps({
   const choices = downloadOptions.filter(
     (o) =>
       o.platform === platform &&
-      (!isLinuxOnly(app.id) || o.kind === "linux-appimage-x64"),
+      (!isLinuxOnly(app?.id) || o.kind === "linux-appimage-x64"),
   );
   const primary = macKind
     ? choices.find((o) => o.kind === macKind)
     : choices[0];
   const alternatives = macKind ? [] : choices.filter((o) => o !== primary);
-  const name = { app: app.name };
+  const name = { app: app?.name ?? "" };
+  const steps = makeMod
+    ? [
+        selected ? t(selected.installHelpKey) : t("downloadPage.openInstaller"),
+        app ? t("downloadPage.pickModApp", name) : t("downloadPage.pickMod"),
+        t("downloadPage.describeMod"),
+      ]
+    : selected
+      ? [t(selected.installHelpKey), t("downloadPage.returnHere", name)]
+      : [];
   function started(option: DownloadOption) {
     setSelected(option);
     trackEvent("desktop_download", {
@@ -72,51 +89,60 @@ function SetupSteps({
   return (
     <>
       <div className="flex items-center gap-3 pe-7">
-        <AppIcon app={app} size={48} />
+        {app && <AppIcon app={app} size={48} />}
         <DialogTitle className="m-0 text-2xl font-medium tracking-tight">
-          {t("downloadPage.setupApp", name)}
+          {makeMod
+            ? t("downloadPage.makeMod")
+            : t("downloadPage.setupApp", name)}
         </DialogTitle>
       </div>
-      <DialogDescription className="mt-3 text-base leading-relaxed text-[var(--b-text-secondary)]">
+      <DialogDescription
+        className={
+          makeMod && !selected
+            ? "sr-only"
+            : "mt-3 text-base leading-relaxed text-[var(--b-text-secondary)]"
+        }
+      >
         {selected
           ? t("downloadPage.downloading")
-          : t("downloadPage.setupIntro", name)}
+          : makeMod
+            ? t("downloadPage.describeMod")
+            : t("downloadPage.setupIntro", name)}
       </DialogDescription>
       <div
         aria-live="polite"
         className="mt-5 border-t border-[var(--b-border-subtle)] pt-5"
       >
-        {selected ? (
-          <>
-            <ol className="m-0 grid list-none gap-4 p-0">
-              {[
-                t(selected.installHelpKey),
-                t("downloadPage.returnHere", name),
-              ].map((step, index) => (
-                <li
-                  key={step}
-                  className="flex items-start gap-3 text-sm leading-relaxed"
+        {steps.length > 0 && (
+          <ol className="m-0 grid list-none gap-4 mb-6 p-0">
+            {steps.map((step, index) => (
+              <li
+                key={step}
+                className="flex items-start gap-3 text-sm leading-relaxed"
+              >
+                <span
+                  aria-hidden
+                  className="grid size-6 shrink-0 place-items-center rounded-full border border-[var(--b-border-default)] font-medium"
                 >
-                  <span
-                    aria-hidden
-                    className="grid size-6 shrink-0 place-items-center rounded-full border border-[var(--b-border-default)] font-medium"
-                  >
-                    {index + 1}
-                  </span>
-                  {step}
-                </li>
-              ))}
-            </ol>
-            <Button
-              className="mt-6 w-full whitespace-normal! text-center"
-              href={desktop}
-              variant="cta"
-            >
-              {search
+                  {index + 1}
+                </span>
+                {step}
+              </li>
+            ))}
+          </ol>
+        )}
+        {selected ? (
+          <Button
+            className="w-full whitespace-normal! text-center"
+            href={desktop}
+            variant="cta"
+          >
+            {makeMod
+              ? t("downloadPage.openMods")
+              : search
                 ? t("downloadPage.findApp", name)
                 : t("downloadPage.continueApp", name)}
-            </Button>
-          </>
+          </Button>
         ) : (
           <>
             {!manifest ? (
@@ -180,7 +206,9 @@ function SetupSteps({
           </a>
         ) : (
           <a className={secondary} href={desktop}>
-            {t("downloadPage.alreadyInstalled")}
+            {makeMod
+              ? t("downloadPage.openMods")
+              : t("downloadPage.alreadyInstalled")}
           </a>
         )}
         <a
@@ -196,6 +224,7 @@ function SetupSteps({
 }
 
 export function StoreSetup(props: SetupProps) {
+  const path = useStorePath();
   const t = useT();
   const [open, setOpen] = useState(false);
   const macKind = useMacInstaller();
@@ -214,7 +243,11 @@ export function StoreSetup(props: SetupProps) {
           variant: "cta",
           className: "max-w-full whitespace-normal! text-center",
         })}
-        href={props.download}
+        href={
+          props.makeMod
+            ? path("/docs/mods") + "#make-your-own-mod"
+            : props.download
+        }
         onClick={(event) => {
           if (
             event.defaultPrevented ||
@@ -229,7 +262,14 @@ export function StoreSetup(props: SetupProps) {
           setOpen(true);
         }}
       >
-        {t("downloadPage.getApp", { app: props.app.name })}
+        {props.makeMod ? (
+          <>
+            <IconPlus size={16} aria-hidden />
+            {t("downloadPage.makeMod")}
+          </>
+        ) : (
+          t("downloadPage.getApp", { app: props.app.name })
+        )}
       </a>
       <DialogContent
         onCloseAutoFocus={(event) => {

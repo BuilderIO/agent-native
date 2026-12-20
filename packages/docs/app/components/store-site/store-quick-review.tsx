@@ -15,6 +15,7 @@ import {
 import { options, prices } from "./store-comparison-sources";
 import { matchedTasks, medianMs, type Fieldwork } from "./store-fieldwork";
 import { type FeatureGrid, type Status } from "./store-photo-report-data";
+import { reportPath } from "./store-report-shared";
 
 const green = "text-emerald-300 light:text-emerald-800";
 const yellow = "text-amber-200 light:text-amber-800";
@@ -294,6 +295,12 @@ export function GroupQuickReview({
             <p>{article.speed}</p>
             <p>{article.sentimentRule}</p>
             <p>{article.customRule}</p>
+            <a
+              href={reportPath + "#method"}
+              className="inline-block underline! underline-offset-4"
+            >
+              {article.study}
+            </a>
           </div>
         </details>
       </div>
@@ -425,6 +432,7 @@ export function GroupQuickReview({
 // Editorial content for the English comparison edition.
 const article = {
   grading: "Grading & pricing",
+  study: "How we tested the apps and analyzed feedback",
   overview: "Feature grades",
   grade: "Feature coverage grade",
   scale: "Scoring · A ≥90% · B ≥75% · C ≥50% · D below 50%",

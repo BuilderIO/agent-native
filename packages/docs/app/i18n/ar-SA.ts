@@ -3063,6 +3063,11 @@ const arSA = {
   downloadPage: {
     getApp: "احصل على {{app}}",
     alreadyInstalled: "هل لديك Agent-Native بالفعل؟",
+    makeMod: "أنشئ تعديلك الخاص",
+    pickModApp: "افتح التعديلات واختر «إنشاء تعديل» لتطبيق {{app}}.",
+    pickMod: "افتح التعديلات واختر «إنشاء تعديل» ثم اختر تطبيقًا مدعومًا.",
+    describeMod: "صِف التغيير لوكيلك وجرّبه قبل حفظه.",
+    openMods: "فتح التعديلات",
     setupApp: "إعداد {{app}}",
     setupIntro: "يثبّت Agent-Native تطبيق {{app}} ويتيح لك تخصيصه.",
     chooseInstaller: "اختر برنامج التثبيت",

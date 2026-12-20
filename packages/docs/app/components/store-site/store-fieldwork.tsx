@@ -221,7 +221,7 @@ export function WorkflowTrial({
 const copy = {
   heading: "What users are saying", // i18n-ignore: English editorial edition only.
   context:
-    "These are firsthand accounts from public discussions. Scores exclude GitHub issues and Super User troubleshooting. The counts include both. It doesn’t measure satisfaction across all users.",
+    "The counts include GitHub issues and Super User questions. We exclude both from scores because people go there for help. The scores reflect the comments we found.",
   timing: "Performance comparison",
   local:
     "Five saves or exports per app on the same M4 Max. We timed the final action through file validation. **Office ran natively on Mac** and the Craft app ran locally in headless Chrome. Different automation and download steps affect the times.",

@@ -20,7 +20,12 @@ import {
 } from "./store-report-chapters";
 import { ReportInterfaces } from "./store-report-interfaces";
 import { ReportPerformance } from "./store-report-performance";
-import { checks, reportTitle, type Coverage } from "./store-report-shared";
+import {
+  checks,
+  reportMethod,
+  reportTitle,
+  type Coverage,
+} from "./store-report-shared";
 import { useStorePath } from "./store-site-flag";
 
 type Report = ReturnType<typeof storeReport>;
@@ -599,6 +604,7 @@ export function StoreReport({ report }: { report: Report }) {
             <Chapter id="method" />
             <h2 className={heading}>{article.howWeCounted}</h2>
             <p className={prose}>{article.disclosure} </p>
+            <p className={prose}>{reportMethod}</p>
             <p className={prose}>{article.criteria} </p>
             <p className={prose}>
               {article.weCounted} {fmt(o.reports)} {article.selection}{" "}
@@ -629,7 +635,7 @@ const exportChecks = [
   [
     "audition",
     "SoundCraft",
-    "The same recording came back 3 dB quieter in our stereo mix. We couldn’t isolate which mixer setting caused the change.",
+    "Both channels preserved the entire mono recording. Each measured 3 dB below the source, so check levels before mixing in dialogue.",
   ],
 ] as const;
 const office = [

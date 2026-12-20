@@ -2952,6 +2952,11 @@ const messages = {
   downloadPage: {
     getApp: "取得 {{app}}",
     alreadyInstalled: "已安裝 Agent-Native？",
+    makeMod: "製作自己的模組",
+    pickModApp: "開啟「模組」，為 {{app}} 選擇「製作模組」。",
+    pickMod: "開啟「模組」，點選「製作模組」，再選擇支援的應用程式。",
+    describeMod: "向代理程式描述想做的變更，試用後再決定是否保留。",
+    openMods: "開啟模組",
     setupApp: "設定 {{app}}",
     setupIntro: "Agent-Native 會安裝 {{app}}，你還可以依需求自訂這個 App。",
     chooseInstaller: "選擇安裝程式",

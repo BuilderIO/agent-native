@@ -31,13 +31,15 @@ Use these headings in reading order. Start each section with the finding a reade
 4. **File compatibility** applies when switching involves existing files. Show an overall fidelity result, counts out of the tested sample, paired originals and imports, and what remains editable after saving and reopening. Separate visual accuracy from data loss.
 5. **AI generation comparison** applies when generation is central to the choice. Show one meaningful shared prompt, the model and settings, and each independently generated result in equal, bounded frames. Disclose model differences. Keep the full output visible.
 6. **What users are saying** shows one compact sentiment summary per product, source icons, sample sizes, positive/mixed/negative distribution and recurring praise and criticism. Link sources and collection dates. Target **at least 40 distinct relevant firsthand reports per source per product**, including Reddit and Hacker News where available. Deduplicate across pages, flag issue-tracker bias and leave sparse samples unscored.
-7. **Customization** explains how to change each app with examples and source links. Explicitly explain source access and mods where available. **Mods for [app]** appears when relevant. Link from each app to its own mod list, with the correct tab selected. Explain what mods do in one sentence, link to the instructions for making one and show specific examples below.
+7. **Customization** explains how to change each app with examples and source links. Explicitly explain source access and mods where available. **Mods for [app]** appears when relevant. Link from each app to its own mod list, with the correct tab selected. Explain what mods do in one sentence, link to the instructions for making one and show specific examples below. End the list with **Make your own mod**. Keep the active app selected where Desktop supports creation.
 8. **Our recommendation** makes a visible, evidence-backed choice for each audience and explains which trade-off would change it.
 9. **Frequently asked questions** closes with about five concrete questions on cost, switching, compatibility and limitations.
 
 Retire **At a glance**, opening verdicts, **What we tried**, **What people reported**, standalone test anecdotes, isolated timings, per-run dot plots and unlabeled mod or alternative cards. Use the Store's disclosure controls for methods and FAQs.
 
 ## Evidence and readiness
+
+Lead with the decision or observed result for the specific app. Keep the common rubric consistent, cut interchangeable filler and link to the evidence. Explain automation in the report methodology.
 
 Weight daily essentials above niche features. A failure to save reliably outweighs several cosmetic extras. Give partial and mod-dependent support less credit than complete built-in support. Publish weights, thresholds and critical limitations. The prominent letter grades features only. Grade speed after at least two comparable tasks with three or more measurements each. Keep detailed timing and compatibility data in the body. Check light and dark layouts with JavaScript enabled. Withhold unsupported grades. Unknown evidence cannot establish failure or parity.
 

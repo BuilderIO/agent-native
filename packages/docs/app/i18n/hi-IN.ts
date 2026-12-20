@@ -3046,6 +3046,11 @@ const hiIN = {
   downloadPage: {
     getApp: "{{app}} पाएँ",
     alreadyInstalled: "क्या आपके पास पहले से Agent-Native है?",
+    makeMod: "अपना मॉड बनाएँ",
+    pickModApp: "मॉड खोलें और {{app}} के लिए “मॉड बनाएँ” चुनें।",
+    pickMod: "मॉड खोलें, “मॉड बनाएँ” चुनें और कोई समर्थित ऐप चुनें।",
+    describeMod: "अपने एजेंट को बदलाव बताएँ। सेव करने से पहले उसे आज़माएँ।",
+    openMods: "मॉड खोलें",
     setupApp: "{{app}} सेट अप करें",
     setupIntro:
       "Agent-Native आपके लिए {{app}} इंस्टॉल करता है और आपको इसे अपनी पसंद के हिसाब से बदलने देता है।",

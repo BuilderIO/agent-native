@@ -52,6 +52,7 @@ import {
   reportTitle,
   reportPath,
   reportDescription,
+  reportMethod,
   checks,
 } from "./components/store-site/store-report-shared";
 import enUS from "./i18n/en-US";
@@ -794,6 +795,8 @@ function reportPage() {
         " of " +
         checks(overall) +
         " checks were fully supported. Each alternative is counted separately for each feature supported by the original product. Unverified features remain in the denominator.",
+      "",
+      reportMethod,
       "",
       ...categories.flatMap((c) => [
         "## " + c.name,

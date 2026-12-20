@@ -15,8 +15,8 @@ export const artsQuestions: Record<string, Question[]> = {
       "https://github.com/storytold/designcraft#readme",
     ],
     [
-      "Can I send an editable layout back to InDesign?",
-      "**Export IDML.** DesignCraft can import INDD, but IDML is the format it reads and writes. Reopen it in InDesign and compare page breaks with the original PDF.",
+      "Can I send an edited INDD file back to an InDesign user?",
+      "**DesignCraft imports INDD but exports editable layouts as IDML.** Reopen the IDML in InDesign and check the page breaks against a PDF of the original. If the client requires INDD, keep InDesign for the handoff.",
       "DesignCraft file formats",
       "https://github.com/storytold/designcraft#readme",
     ],
@@ -36,13 +36,13 @@ export const artsQuestions: Record<string, Question[]> = {
   midjourney: [
     [
       "Can I rebuild a ComfyUI workflow from a finished image?",
-      "**Sometimes.** Drag the original output file onto the canvas; if the workflow is embedded, the nodes reappear. When you send a recipe to a teammate, include the workflow JSON too, in case an image service stripped it.",
+      "**Drag the original image onto the ComfyUI canvas.** If the file still contains the workflow, the nodes reappear. Some image services strip that information, so send the workflow JSON along with the image when sharing it.",
       "How ComfyUI stores workflows",
       "https://docs.comfy.org/basic-concepts/workflow",
     ],
     [
       "My Mac has no NVIDIA card. Can ComfyUI still run?",
-      "**Yes. ComfyUI also supports Apple silicon.** The model still has to fit your hardware, so start with the model and image size from a beginner workflow before downloading a collection of checkpoints.",
+      "**ComfyUI runs on Apple silicon.** Check the model’s memory requirements before downloading it. Start with the image size in the example workflow.",
       "ComfyUI hardware requirements",
       "https://docs.comfy.org/installation/system_requirements",
     ],
@@ -68,7 +68,7 @@ export const artsQuestions: Record<string, Question[]> = {
   tinypng: [
     [
       "Does Squoosh upload the photo I’m compressing?",
-      "**Compression happens in your browser; the image stays on your device**, according to the Squoosh project. It separately describes the site’s usage analytics, which is worth checking before you compress client material.",
+      "**Squoosh compresses the image in your browser.** The photo stays on your device. The project describes the usage data it collects separately in its privacy notes.",
       "Squoosh’s privacy notes",
       "https://github.com/GoogleChromeLabs/squoosh#privacy",
     ],
@@ -170,7 +170,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "How do I send a painted model to someone without TextureCraft?",
-      "**Export a textured GLB** if the reviewer’s viewer supports it, then open the file in that viewer yourself first. A missing texture or a change in lighting can be easier to spot on the model than in a folder of maps.",
+      "**Export a textured GLB** if the recipient can open it. Check the model in the same viewer they’ll use, especially if a surface looks different under its lighting.",
       "TextureCraft mesh and texture exports",
       "https://github.com/storytold/texturecraft#readme",
     ],
@@ -196,7 +196,7 @@ export const artsQuestions: Record<string, Question[]> = {
   "substance-3d-designer": [
     [
       "Can I edit the nodes inside a published SBSAR?",
-      "**You need the source graph for that.** A published SBSAR only lets you adjust the controls its author exposed. If a client wants a different pattern build, ask for the original SBS project and its resources.",
+      "**Ask for the original SBS project and its resources** to change how the pattern is built. A published SBSAR lets you adjust only the controls the author exposed.",
       "What Adobe includes in a published material",
       "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",
     ],
@@ -219,8 +219,8 @@ export const artsQuestions: Record<string, Question[]> = {
       "https://github.com/storytold/materialcraft#readme",
     ],
     [
-      "Can I deliver a full set of texture maps from the browser?",
-      "**Check the files before promising a full set.** MaterialCraft’s browser export produced no download in our test. The command-line tool exported a 16-bit PNG height map from a different template.",
+      "Can I export a full set of texture maps from MaterialCraft in a browser?",
+      "**None of our three browser attempts produced a download.** The command-line tool exported a 16-bit PNG height map from a different template. Try exporting all the maps your project needs before committing to delivery.",
       "MaterialCraft bitmap export results",
       "#matrix",
     ],
@@ -228,7 +228,7 @@ export const artsQuestions: Record<string, Question[]> = {
   conductor: [
     [
       "Why can’t the second agent see the first agent’s changes?",
-      "**Each worktree has its own files.** If it needs to test an unfinished change, point it at the same working copy. For independent work, commit first and start the second branch from that commit.",
+      "**Each Git worktree has its own files.** To review unfinished edits, open the second agent in the same worktree. To build on those changes separately, commit them and start the second branch from that commit.",
       "How Git worktrees separate changes",
       "https://git-scm.com/docs/git-worktree",
     ],
@@ -265,8 +265,8 @@ export const artsQuestions: Record<string, Question[]> = {
       "https://zed.dev/docs/ai/edit-prediction",
     ],
     [
-      "Will my coding agent follow me from Cursor to Zed?",
-      "**Check whether the agent supports ACP**, the protocol Zed uses for external agents. Look for it in Zed’s ACP Registry before switching.",
+      "Can I use the same coding agent in Cursor and Zed?",
+      "**Look for your agent in Zed’s ACP Registry.** Zed uses the Agent Client Protocol (ACP) to connect to external agents.",
       "External agents in Zed",
       "https://zed.dev/docs/ai/external-agents",
     ],
@@ -298,7 +298,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Why do new Ghostty tabs open in my home folder?",
-      "**Shell integration may not be active for that shell.** Integration lets Ghostty inherit the working directory from the focused terminal. Check it is enabled for the shell the new tab uses.",
+      "**Check that shell integration is enabled for the shell in the new tab.** Ghostty uses it to track the current folder so new tabs can open where you left off.",
       "How Ghostty tracks working directories",
       "https://ghostty.org/docs/features/shell-integration",
     ],
@@ -341,7 +341,7 @@ export const artsQuestions: Record<string, Question[]> = {
       "https://opencode.ai/docs/permissions/",
     ],
     [
-      "Can I take back an undo in OpenCode?",
+      "I undid the wrong change in OpenCode. Can I restore it?",
       "**Run /redo before submitting another prompt.** It restores the conversation and files. Submitting the revised prompt makes the rollback final.",
       "OpenCode snapshots",
       "https://opencode.ai/docs/snapshots/",
@@ -361,7 +361,7 @@ export const artsQuestions: Record<string, Question[]> = {
       "https://docs.openclaw.ai/tools/browser",
     ],
     [
-      "For a one-off summary, what should I save before closing the session?",
+      "Which files should I save before closing a one-off Manus session?",
       "**Download the report and keep the source notes with it.** Manus uses a temporary sandbox for one-off tasks. Save any working files you need before the session ends.",
       "Manus on temporary and persistent sessions",
       "https://manus.im/en/blog/manus-cloud-computer",
@@ -388,7 +388,7 @@ export const artsQuestions: Record<string, Question[]> = {
   arc: [
     [
       "Does an Arc Markdown export include my Easels?",
-      "**No, Easels need a separate export.** On a Mac, save the Easels you created as a ZIP, unzip it, and open index.html. For a shared Easel, ask its owner for a copy you need to keep.",
+      "**Export your Easels separately.** On a Mac, download the Easels you created as a ZIP, unzip it and open index.html. If someone else owns a shared Easel, ask them for a copy.",
       "Arc’s instructions for saving Easels",
       "https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc",
     ],
@@ -420,7 +420,7 @@ export const artsQuestions: Record<string, Question[]> = {
   lucidchart: [
     [
       "Will links in my Lucidchart diagram still work after a Visio export?",
-      "**Web links survive; links to pages and layers do not.** Lucid also lists document and email actions as unsupported in Visio exports. Keep a copy in Lucidchart if people navigate a process by clicking through several pages.",
+      "**Web links survive the export.** Visio won’t keep links to pages or layers, and Lucid lists document and email actions as unsupported too. Keep the Lucidchart original if readers click through several pages to follow a process.",
       "Lucidchart’s Visio export limits",
       "https://help.lucid.co/hc/en-us/articles/16324571257492-Export-or-print-a-Lucid-document",
     ],

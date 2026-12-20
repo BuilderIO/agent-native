@@ -4,13 +4,13 @@ export const appsQuestions: Record<string, Question[]> = {
   outlook: [
     [
       "Can this edition of MailCraft read my live Outlook inbox?",
-      "**No. This edition opens an offline sample inbox** for trying the reading pane and calendar layout. It cannot send or receive mail. The separate MailCraft beta lists Microsoft 365, Outlook.com and IMAP support, so check that release’s account instructions, and your organization’s policy, before relying on it for real mail.",
+      "**The Store edition of MailCraft only shows sample mail and appointments.** It works offline and can’t send or receive messages. The separate public beta lists Microsoft 365, Outlook.com and IMAP support. For a work inbox, check whether your organization allows the connection.",
       "MailCraft beta and account support",
       "https://github.com/UCSLabs/mailcraft",
     ],
     [
       "Can I read an old Outlook archive without reconnecting the account?",
-      "**MailCraft 0.17.1 can import a .pst archive.** In the standalone app, choose File → Open & Export → Import a .pst File. An archive is a snapshot of the mailbox; new messages still need a live account connection.",
+      "**Standalone MailCraft 0.17.1 can import a .pst archive.** Choose File → Open & Export → Import a .pst File. You’ll see messages saved in the archive. New mail still requires an account connection.",
       "MailCraft’s supported files",
       "https://github.com/UCSLabs/mailcraft/tree/v0.17.1#readme",
     ],
@@ -21,8 +21,8 @@ export const appsQuestions: Record<string, Question[]> = {
       "https://support.microsoft.com/en-us/outlook/mail/edit-or-fix-a-broken-rule-in-outlook",
     ],
     [
-      "Can I reschedule a colleague’s meeting in this edition?",
-      "**Keep using Outlook for calendar changes.** MailCraft shows sample appointments here. Moving one won’t update your colleague’s calendar or notify guests.",
+      "Can I reschedule a colleague’s Outlook meeting in MailCraft?",
+      "**Use Outlook to move the meeting and notify guests.** The Store edition of MailCraft shows sample appointments only.",
       "MailCraft’s sample mailbox",
       "https://github.com/UCSLabs/mailcraft/tree/v0.17.1#readme",
     ],
@@ -36,7 +36,7 @@ export const appsQuestions: Record<string, Question[]> = {
   "premiere-pro": [
     [
       "Can FilmCraft open my .prproj file?",
-      "**FilmCraft 0.21.1 can’t open or save .prproj files.** Our export test covered a finished movie. To check an editable sequence, export a short scene from Premiere as Final Cut Pro 7 XML, relink the media in FilmCraft and compare the cuts, an audio fade and the last subtitle with a reference movie.",
+      "**FilmCraft 0.21.1 can’t open or save .prproj files.** Keep Premiere if a client needs that format back. To try moving a sequence, export a short scene as Final Cut Pro 7 XML, relink the media in FilmCraft and compare the cuts, an audio fade and the last subtitle with a reference movie. We tested movie export only.",
       "FilmCraft 0.21.1 format support",
       "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/file-format-parity.md",
     ],
@@ -80,13 +80,13 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Where does a prompt go if I use a hosted model?",
-      "**The hosted model receives the text you send it**, and its provider may charge for use, even though this edition stores chat history on your Mac. For local processing, connect a model on your own computer and leave external tools such as web search off.",
+      "**Your prompt goes to the hosted provider**, even though this edition of Open WebUI saves chat history on your Mac. To process prompts locally, choose a model running on your computer and turn off external tools such as web search.",
       "Open WebUI’s local and hosted model options",
       "https://docs.openwebui.com/alternatives/chatgpt/",
     ],
     [
-      "How can I check a ChatGPT import before trying again?",
-      "**Import conversations.json only once** under Settings → Data Controls → Import Chats. Before repeating an import, look for a familiar conversation and check whether you can still switch between regenerated replies. Our reload test used a chat created in Open WebUI and didn’t test imports.",
+      "How can I tell if Open WebUI imported my ChatGPT conversations?",
+      "**Look for a chat where you regenerated a reply.** Check whether you can still switch between the answers before importing conversations.json again under Settings → Data Controls → Import Chats. We checked that a new Open WebUI chat survived a reload. We haven’t verified ChatGPT imports.",
       "Open WebUI’s import instructions",
       "https://docs.openwebui.com/features/chat/files-import-export#import-chats",
     ],
@@ -100,7 +100,7 @@ export const appsQuestions: Record<string, Question[]> = {
   omnigraffle: [
     [
       "Can I keep two boxes on the same row in Graphviz?",
-      "**Give them the same rank.** Add { rank=same Editor Legal } inside the graph; with the default top-to-bottom layout the reviewers sit side by side. A left-to-right layout puts them in the same column instead.",
+      "**Give both nodes the same rank.** With the default top-to-bottom layout, adding { rank=same Editor Legal } puts Editor and Legal side by side. In a left-to-right chart, they’ll share a column.",
       "Graphviz’s rank examples",
       "https://graphviz.org/docs/attrs/rank/",
     ],
@@ -169,8 +169,8 @@ export const appsQuestions: Record<string, Question[]> = {
       "https://github.com/gelenmedya/rustyfiles/tree/v1.3.0#readme",
     ],
     [
-      "Why can’t I find a Smart Folder’s files in one place?",
-      "**A Smart Folder is a saved search, not a folder.** Its results come from many folders and change as you work. To open a result in another file manager, use the location of the original file.",
+      "Where are the files in a Finder Smart Folder stored?",
+      "**A Smart Folder saves a search.** The files stay in their original folders, and the results change as files start or stop matching. Use each file’s original location to find it in RustyFiles.",
       "How Smart Folders work on Mac",
       "https://support.apple.com/guide/mac-help/mchlp2804/mac",
     ],
@@ -227,8 +227,8 @@ export const appsQuestions: Record<string, Question[]> = {
   ],
   superhuman: [
     [
-      "I forgot which address a sender wrote to. Can one search find it?",
-      "**Agent-Native Mail searches across connected Gmail accounts.** If you remember the sender but not the address they wrote to, one search can find the thread. Check the sending address before you reply.",
+      "Can I search both Gmail inboxes at once in Agent-Native Mail?",
+      "**Search by sender across your connected Gmail accounts.** When you find the thread, check which address you’re replying from.",
       "Mail’s account and search features",
       "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
     ],
@@ -246,7 +246,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I have a teammate check a reply before I send it?",
-      "**Queue the draft for review in Mail.** You can ask a teammate to review it through Slack while the message is still a draft.",
+      "**Queue the draft for review in Mail.** A teammate can check the wording through Slack before you send the message.",
       "Mail’s draft review options",
       "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
     ],
@@ -292,7 +292,7 @@ export const appsQuestions: Record<string, Question[]> = {
   loom: [
     [
       "What will I lose if I download a Loom video as an MP4?",
-      "**The MP4 keeps your trims but drops chapters, captions and calls to action**, and leaves out Loom’s automatic filler-word and silence removal. Save captions separately and watch the downloaded version before replacing an embedded video.",
+      "**The MP4 keeps your trims but loses chapters, captions and calls to action.** Loom’s automatic cuts for filler words and silence also disappear. Save the captions separately and watch the download before replacing an embedded video.",
       "What a Loom download includes",
       "https://support.atlassian.com/loom/docs/download-your-loom-video",
     ],
@@ -323,14 +323,14 @@ export const appsQuestions: Record<string, Question[]> = {
   ],
   "google-calendar": [
     [
-      "Should I import an ICS file or connect my Google account?",
+      "Should I subscribe to an ICS calendar or connect my Google account?",
       "**Connect the account for a calendar you edit.** Agent-Native Calendar syncs with Google and also accepts read-only ICS subscriptions. Use the subscription for a schedule you only follow, such as a school calendar.",
       "Calendar connections and subscriptions",
       "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
     ],
     [
       "Can I collect a project brief when someone books a call?",
-      "**Add a custom field to your booking link.** Ask for the one detail you need before the meeting, such as a link to the document you will review. For a recurring interview panel, you can also add required co-hosts.",
+      "**Add a custom field to your Agent-Native Calendar booking link.** Ask the person booking the call to paste a link to the brief so you can read it before the meeting.",
       "Agent-Native Calendar booking links",
       "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
     ],
@@ -362,7 +362,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I move a work session without changing the deadline?",
-      "**Super Productivity tracks those dates separately.** Give a proposal a Friday deadline and schedule writing time on Tuesday; if Tuesday fills up, move the session to Wednesday and keep Friday as the due date.",
+      "**Super Productivity schedules work separately from the deadline.** If your proposal is due Friday, you can move Tuesday’s writing session to Wednesday without changing the due date.",
       "How scheduled tasks work",
       "https://super-productivity.com/docs/explanation/scheduled-tasks/",
     ],
@@ -458,7 +458,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Does a reviewer need WordCraft to suggest a change?",
-      "**No. Give them Commenter access in Google Docs.** They can propose wording without directly overwriting the text. Download a Word copy when you need an offline review, and use the original link for people still working together online.",
+      "**Give the reviewer Commenter access in Google Docs.** They can suggest wording in the shared document and you can accept or reject each edit. They won’t need to install WordCraft.",
       "How to suggest edits in Google Docs",
       "https://support.google.com/docs/answer/6033474?hl=en",
     ],
