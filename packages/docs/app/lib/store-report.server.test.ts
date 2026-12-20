@@ -62,10 +62,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   });
   expect(overall).toMatchObject({
     products: 113,
-    reports: 3314,
-    positive: 1165,
-    mixed: 518,
-    negative: 1631,
+    // oracle-change: 68 more desktop reports across three database clients, counting DBeaver once.
+    reports: 3382,
+    positive: 1199,
+    mixed: 540,
+    negative: 1643,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -171,8 +172,9 @@ it("splits the eligible feedback by forum without counting recurring products tw
   expect(overall.forums).toEqual([
     {
       label: "Hacker News",
-      original: { positive: 535, total: 1068 },
-      alternative: { positive: 291, total: 517 },
+      // oracle-change: 41 original-client and 27 DBeaver reports on Hacker News.
+      original: { positive: 554, total: 1109 },
+      alternative: { positive: 306, total: 544 },
     },
     {
       label: "Reddit",

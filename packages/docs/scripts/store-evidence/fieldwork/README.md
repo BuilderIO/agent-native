@@ -39,6 +39,12 @@ In December 2026 we collected firsthand experiences by searching product names, 
 
 **Who’s missing.** The sample reflects what we could find and read. Hacker News favors technical users and GitHub issues concentrate on problems that may already be fixed. Some Reddit threads were inaccessible. Reports span 2007 to 2026. An older version or a mobile app can behave differently from the current desktop release. Apple review links include review IDs but may open the ratings list instead of a specific review. Use the recurring themes to decide what to check in your own workflow.
 
+### Desktop database clients
+
+On December 20, 2026, a second review of 142 additional Hacker News observations found 68 with a firsthand outcome and a clear assessment of the desktop app. We added 27 for [DBeaver](dbeaver.md), 22 for [DataGrip](datagrip.md) and 19 for [TablePlus](tableplus.md). We checked the original comments and their parent discussions where necessary, and screened for repeated accounts within each product. One comment qualified for two products. Both guides use the same DBeaver sample.
+
+We excluded 60 App Store reviews from the desktop comparison because the listing was for the TablePlus mobile app. All three desktop samples come from Hacker News and span several releases. Comments about speed describe individual experiences. The CSV export timings come from a separate test.
+
 ### CapCut and FilmCraft
 
 On December 20, 2026, we collected [106 CapCut reports](capcut.md) and [44 FilmCraft reports](filmcraft.md). We checked the original links and counted one visible account per product on each site. We classified the experience described in the text, including both benefits and drawbacks even when they concerned different versions. We replaced the earlier 22 CapCut reviews because we could no longer check all their authors for overlap. We excluded all 41 [FilmCraft issue reports](https://github.com/storytold/filmcraft/issues), including the previous 20. A bug tracker attracts problems and we had no comparable source for CapCut.

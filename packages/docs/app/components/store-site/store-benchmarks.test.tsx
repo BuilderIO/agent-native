@@ -54,7 +54,12 @@ it("opens the study on the layered photo and keeps the diagnostic and source dat
 it("updates the ranking without inventing scores for apps with no weighted evidence", () => {
   const rows = benchmarkRows();
   expect(rows).toHaveLength(14);
-  expect(rows.filter((r) => r.feedback !== null)).toHaveLength(4);
+  // oracle-change: DBeaver now has 48 eligible Hacker News reports.
+  expect(rows.filter((r) => r.feedback !== null)).toHaveLength(5);
+  expect(rows.find((r) => r.app === "DBeaver")).toMatchObject({
+    reports: 48,
+    feedback: 64,
+  });
   const view = show(<StoreBenchmarks rows={rows} />);
   const slider = view.getByRole("slider", { name: "User sentiment" });
   fireEvent.change(slider, { target: { value: "100" } });

@@ -1845,11 +1845,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [9, 2, 10],
+            counts: [17, 11, 15],
           },
         ],
         takeaway:
-          "Developers praised **SQL completion and reviewing changes** in a familiar JetBrains interface. Some reported heavy resource use or crashes with complex databases. The reports span several versions.",
+          "Developers valued **SQL completion** for writing queries and quoting column names. Some reported slow startup or had to restart after sleep or an SSH connection failure.",
         href: "datagrip.md",
       },
       {
@@ -1858,11 +1858,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [11, 3, 7],
+            counts: [26, 9, 13],
           },
         ],
         takeaway:
-          "People valued **one free client for many databases**, especially for exploring relationships visually. Some found the interface crowded or had trouble reconnecting after recreating a database.",
+          "People used **one free client across databases** to inspect tables, map relationships and query local files. Some SQLite users had to refresh connections to see changes.",
         href: "dbeaver.md",
       },
     ],
@@ -6215,15 +6215,15 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "TablePlus",
-        period: "2019–2025",
+        period: "2019–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [15, 4, 3],
+            counts: [26, 11, 4],
           },
         ],
         takeaway:
-          "Developers liked **switching between databases in one fast Mac app**. The trade-offs came up when they needed more tabs or a database-specific tool they couldn’t find.",
+          "People liked **quick filters and edits in the grid**. Some switched tools to manage permissions or missed shortcuts for selecting columns.",
         href: "tableplus.md",
       },
       {
@@ -6232,11 +6232,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [11, 3, 7],
+            counts: [26, 9, 13],
           },
         ],
         takeaway:
-          "People valued **one free client for many databases**, especially for exploring relationships visually. Some found the interface crowded or had trouble reconnecting after recreating a database.",
+          "People used **one free client across databases** to inspect tables, map relationships and query local files. Some SQLite users had to refresh connections to see changes.",
         href: "dbeaver.md",
       },
     ],
