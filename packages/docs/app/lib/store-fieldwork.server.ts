@@ -1766,11 +1766,20 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "DBeaver exported **all 20 regional totals correctly** from a SQLite database of 100,000 orders. We checked each row against SQLite’s own output. We didn’t run DataGrip or test synchronization between databases.",
+        "**Both apps exported all 20 regional totals correctly** from 100,000 orders. DBeaver put quotes around the column names and DataGrip left them off. A spreadsheet reads the same values either way, but a byte-for-byte comparison flags a difference.",
       method:
-        "December 19, 2026 · M5 · macOS 27.2 · DBeaver Community 26.3.0. Three warm exports in DBeaver, timed from the final click dispatch to the file’s modification timestamp. Setup time is excluded. Background load was uncontrolled.",
+        "December 19, 2026 · M5 · macOS 27.2 · DataGrip 2026.3.2 and DBeaver Community 26.3.0. Three saves per app after a warm-up, from the final click to the file’s modification time. This excludes query and setup time. Background load varied.",
       source: "sql/README.md",
       runs: [
+        {
+          app: "DataGrip",
+          tasks: [
+            {
+              task: "Save a 20-row CSV after confirmation",
+              ms: [148.578, 133.23, 140.593],
+            },
+          ],
+        },
         {
           app: "DBeaver",
           tasks: [
@@ -1782,6 +1791,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         },
       ],
       images: [
+        {
+          src: "/store-preview/workflows/sql-dg-after.webp",
+          caption:
+            "DataGrip shows the 20 regions after export. Each has 5,000 orders.",
+        },
         {
           src: "/store-preview/workflows/sql-db-after.webp",
           caption:
