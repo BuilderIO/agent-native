@@ -4166,7 +4166,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
         ],
         takeaway:
-          "A few users valued **parallel research, PDF creation and less debugging**. Trustpilot dominates this sample, where reviewers repeatedly described **credits running out** before tasks finished and difficulty resolving charges, cancellations or refunds.",
+          "Two mixed reports praised **research and PDF creation**. All 17 Trustpilot reports were negative, often about **credits running out** or refunds. OpenClaw’s sample came entirely from Hacker News, so the scores reflect different audiences.",
         href: "manus.md",
       },
       {
@@ -4179,7 +4179,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
         ],
         takeaway:
-          "Some users kept costs low with **DeepSeek** or used scheduled prompts for journals and updates. Others saw **heavy token consumption** even on short or stalled tasks, and inconsistent results made supervision time-consuming.",
+          "Two people reported **low costs with DeepSeek**. Others described **heavy token use** on stalled tasks. One person liked scheduled prompts, a feature disabled in the Agent-Native edition.",
         href: "openclaw.md",
       },
     ],

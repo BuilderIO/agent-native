@@ -202,7 +202,7 @@ const guides: Partial<Record<string, Reading>> = {
     ],
   },
   capcut: {
-    lead: "FilmCraft is a free, open-source desktop video editor. It’s a good fit for cutting an interview or zooming in on a screen recording.",
+    lead: "FilmCraft is a free, open-source video editor with precise control over zooms. **Check your delivery format first.** Our screen recording exported as MOV, but all three H.264 MP4 attempts failed in the stock web build.",
     takeaway:
       "Pick **FilmCraft for control over the timeline**. If you trim clips, add automatic captions and post from your phone, **CapCut keeps that workflow on your phone**.",
     perspective: {
@@ -260,7 +260,7 @@ const guides: Partial<Record<string, Reading>> = {
       {
         title: "Can you export for free?", // i18n-ignore: English editorial edition only.
         detail:
-          "Yes. We exported the tutorial without paying or signing in. There was no visible watermark on the finished video.",
+          "Yes. We exported a MOV without paying or signing in. We saw no watermark on the MP4 we made with a modified build. If you need MP4, try a short export in your version before editing the full video.",
         label: "FilmCraft source and license", // i18n-ignore: English editorial edition only.
         url: "https://github.com/storytold/filmcraft",
       },

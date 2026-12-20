@@ -37,10 +37,10 @@ export const appsQuestions: Record<string, Question[]> = {
   ],
   chatgpt: [
     [
-      "First answer aside, what do I set up before Open WebUI can reply?",
-      "**Connect a provider or pull a local model first; ChatGPT opens with a hosted chat ready to type.** That setup is the real first cost of switching. Once a model is connected, you can switch models inside the same chat.",
-      "Open WebUI’s local and hosted model options",
-      "https://docs.openwebui.com/alternatives/chatgpt/",
+      "What do I need before I can start a chat in Open WebUI?",
+      "**Connect a model first.** For a local chat, download a model in Ollama and connect Open WebUI to it. For a hosted chat, enter your provider’s connection details.",
+      "Connect Open WebUI to Ollama",
+      "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-ollama/",
     ],
     [
       "Does my ChatGPT Plus subscription cover the OpenAI API in Open WebUI?",

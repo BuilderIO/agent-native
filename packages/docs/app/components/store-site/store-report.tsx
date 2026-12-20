@@ -35,26 +35,30 @@ const prose = "my-4 max-w-[75ch] text-lg leading-relaxed " + subdued;
 const section = "scroll-mt-24 border-t border-[var(--b-border-default)] pt-9";
 const ink = "text-[var(--b-text-primary)]";
 const fmt = (n: number) => n.toLocaleString("en-US");
-function coverageCsv(rows: Report["comparisons"]) {
+function coverageCsv(rows: Report["comparisons"], byApp = false) {
   const csv = [
     [
       "Category",
       "Original",
-      "Alternatives",
+      byApp ? "Alternative" : "Alternatives",
       "Supported",
       "Partial or via mod",
       "Missing",
       "Unverified",
     ],
-    ...rows.map((row) => [
-      row.category,
-      row.name,
-      row.alternatives.join(" / "),
-      row.supported,
-      row.partial,
-      row.missing,
-      row.unknown,
-    ]),
+    ...rows.flatMap((row) =>
+      (byApp ? row.byApp : [{ app: row.alternatives.join(" / "), ...row }]).map(
+        (item) => [
+          row.category,
+          row.name,
+          item.app,
+          item.supported,
+          item.partial,
+          item.missing,
+          item.unknown,
+        ],
+      ),
+    ),
   ]
     .map((row) =>
       row
@@ -257,8 +261,15 @@ export function StoreReport({ report }: { report: Report }) {
           <section id="features" className={section}>
             <Chapter id="features" />
             <h2 className={heading}>{article.categoryTitle}</h2>
-            <p className={prose}>{article.creative} </p>
-            <p className={prose}>{article.smallSamples}</p>
+            <p className={prose}>
+              <strong className={ink}>
+                {report.outcomes.covered} {article.outOf} {o.guides}{" "}
+                {article.covered}
+              </strong>{" "}
+              {article.in} {report.outcomes.compromise} {article.compromise}{" "}
+              {article.uncertain}
+            </p>
+            <p className={prose}>{article.denominator}</p>
             <div
               className={
                 "flex flex-wrap gap-x-5 gap-y-2 py-3 text-sm " + subdued
@@ -294,6 +305,9 @@ export function StoreReport({ report }: { report: Report }) {
                       className="group-open:rotate-180"
                     />
                   </summary>
+                  <p className="mt-0 mb-3 max-w-[72ch] leading-relaxed">
+                    {categoryAdvice[c.id]}
+                  </p>
                   <div className={"pb-4 text-sm " + subdued}>
                     {c.partial} {article.partial} {c.missing} {article.missing}{" "}
                     {c.unknown} {article.unverified}
@@ -329,11 +343,16 @@ export function StoreReport({ report }: { report: Report }) {
                         <span className="min-w-0">
                           {x.name}
                           <span className={"block text-sm " + subdued}>
-                            {x.alternatives.join(", ")}
+                            {x.byApp.map((r) => (
+                              <span className="block" key={r.app}>
+                                {r.app} · {r.supported}/{checks(r)}
+                                {r.unknown > 0 &&
+                                  " · " + r.unknown + " " + article.unverified}
+                              </span>
+                            ))}
                           </span>
                         </span>
                         <span className="inline-flex shrink-0 items-center gap-4 tabular-nums">
-                          {x.supported} / {checks(x)}
                           <IconArrowRight size={18} />
                         </span>
                       </Link>
@@ -347,6 +366,14 @@ export function StoreReport({ report }: { report: Report }) {
             >
               <IconDownload size={16} />
               {article.download}
+            </a>
+            <a
+              className="mt-3 flex w-fit items-center gap-2 text-sm hover:underline"
+              href={coverageCsv(comparisons, true)}
+              download="feature-coverage-by-app-2026-12.csv"
+            >
+              <IconDownload size={16} />
+              {article.downloadApps}
             </a>
           </section>
           <ReportInterfaces />
@@ -459,8 +486,8 @@ export function StoreReport({ report }: { report: Report }) {
             <h2 className={heading}>{article.feedbackTitle}</h2>
             <p className={prose}>
               {fmt(included)} {article.outOf} {fmt(o.reports)}{" "}
-              {article.sentiment} <span className={ink}>{article.thread}</span>
-              {article.sensitivity}{" "}
+              {article.sentiment} {report.pairedGuides} {article.outOf}{" "}
+              {o.guides} {article.paired}
             </p>
             <div className="grid gap-8 md:grid-cols-2">
               <Feedback name="Original apps" sample={o.originalFeedback} />
@@ -469,6 +496,63 @@ export function StoreReport({ report }: { report: Report }) {
                 sample={o.alternativeFeedback}
               />
             </div>
+            <h3 className="mt-9 mb-2 text-xl font-medium">{article.forums}</h3>
+            <p className={"mt-0 max-w-[75ch] leading-relaxed " + subdued}>
+              {article.forumScope}
+            </p>
+            <table className="w-full max-w-3xl table-fixed text-sm tabular-nums sm:text-base">
+              <thead>
+                <tr>
+                  {[
+                    article.source,
+                    article.originals,
+                    article.alternatives,
+                  ].map((label) => (
+                    <th
+                      key={label}
+                      scope="col"
+                      className="py-3 text-start font-medium"
+                    >
+                      {label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {o.forums.map((f) => (
+                  <tr
+                    key={f.label}
+                    className="border-t border-[var(--b-border-default)]"
+                  >
+                    <th className="text-start font-normal" scope="row">
+                      {f.label}
+                    </th>
+                    {[f.original, f.alternative].map((side, i) => (
+                      <td key={i} className="py-3">
+                        {side.total ? (
+                          <>
+                            {Math.round((100 * side.positive) / side.total)}%{" "}
+                            <span
+                              className={
+                                "block text-xs sm:inline sm:text-sm " + subdued
+                              }
+                            >
+                              ({fmt(side.positive)}/{fmt(side.total)})
+                            </span>
+                          </>
+                        ) : (
+                          article.noData
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className={"mt-4 max-w-[75ch] leading-relaxed " + subdued}>
+              {article.photoshop} <span className={ink}>{article.thread}</span>
+              {article.sensitivity}
+            </p>
             <p
               className={"mt-6 max-w-[78ch] text-sm leading-relaxed " + subdued}
             >
@@ -551,7 +635,42 @@ const office = [
     "Both exported three slides in order with all six lines of text. DeckCraft substituted a font.",
   ],
 ] as const;
+const categoryAdvice = {
+  creative:
+    "Need to hand a design back to a client? Both Figma alternatives opened all 25 files. Check curved text and small details before you send a copy.",
+  develop:
+    "Zed and Lapce showed the first lines of our large file sooner than VS Code. If you depend on a specific extension, check its availability before switching.",
+  media:
+    "Choose your delivery format first. FilmCraft exported our tutorial as MOV, but the stock web build failed all three H.264 MP4 attempts.",
+  documents:
+    "For shared drafts, keep your current editor. Across the Word, Google Docs, Excel and Google Sheets guides, none of the editions we reviewed could replace live coediting.",
+  data: "For a CSV handoff, the numbers held up. DBeaver, DataGrip and TablePlus returned the same 20 rows. Check header quoting if another script reads the file.",
+  utilities:
+    "For a folder you share between computers, distinguish syncing from backup. We watched Syncthing carry deletions to the other device too.",
+  communication:
+    "Need to send mail today? The MailCraft edition we tried opens a sample inbox. It can’t send a reply from your Outlook account.",
+  productivity:
+    "Switching calendar apps won’t move your data. Agent-Native Calendar still writes events to Google Calendar. We couldn’t confirm team assignments in Super Productivity.",
+};
 const article = {
+  downloadApps: "Download feature coverage by alternative (CSV)",
+  in: "In",
+  covered:
+    "guides had at least one alternative that covered every task on our list.",
+  compromise: "guides, every option had a known gap or needed a workaround.",
+  uncertain: "For Notion and Todoist, we couldn’t verify the deciding feature.",
+  denominator:
+    "The counts below include only tasks the original app fully supports. Individual guides also show features the alternatives add. Expand a category to see the trade-offs.",
+  paired: "guides had enough feedback on both sides.",
+  forums: "The result flips between forums",
+  forumScope:
+    "Hacker News had a higher share of positive reports for alternatives. On Reddit, the originals led. These forums cover different mixes of products and people. The table shows positive reports out of all qualifying reports on each forum.",
+  source: "Forum",
+  originals: "Original apps",
+  alternatives: "Alternatives",
+  noData: "No reports",
+  photoshop:
+    "Even one thread can change the picture. In the Photoshop Reddit sample,",
   exportTitle: "What changed on export?",
   exportIntro:
     "A diagram can look right and a recording can play all the way through. We checked what the next tool actually received.",
@@ -574,17 +693,13 @@ const article = {
   lead: "An open-source alternative can handle the work and still",
   leadEmphasis: "change what you deliver.",
   example:
-    "In our tests, GridCraft kept all eight Excel formulas. A slide deck changed fonts and a logo lost its curved lettering.",
+    "GridCraft kept all 160 formulas across 20 workbooks. A slide deck changed fonts and a logo lost its curved lettering.",
   coverageLabel: "of feature checks fully supported",
   guides: "comparisons",
   features: "feature checks",
   reports: "community reports",
   howWeCounted: "How we counted",
   categoryTitle: "Which features carry over?",
-  creative:
-    "Creative tools fully supported 100 of 144 checks. Another 23 needed a mod or covered only part of the task. A drawing app can handle the sketch you made in Miro and still leave you without a way to run a team vote.",
-  smallSamples:
-    "The smaller samples deserve a closer look. Productivity tools covered 11 of 12 checks, but that tells us much less about the whole category. Each comparison counts only tasks the original app fully supports. Expand a row to see the apps and results.",
   partial: "partial ·",
   missing: "missing ·",
   unverified: "unverified",
@@ -596,7 +711,7 @@ const article = {
   feedbackTitle: "What people liked and what went wrong",
   outOf: "of",
   sentiment:
-    "reports met our criteria for this chart. Half the reports about alternatives were positive, compared with 44% for the original apps. The mix of discussions matters. In the Photoshop Reddit sample,",
+    "reports met our criteria for this chart. The two groups cover different products. Only",
   thread: "one discussion supplied 13 positive reports",
   sensitivity: ". Leave it out and positive reports fall from 61% to 43%.",
   selectionBias:
