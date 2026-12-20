@@ -1,8 +1,6 @@
 # DeckCraft · Community feedback
 
-Users report success editing PowerPoint files and printing simple decks to PDF. GitHub issues dominate this sample and skew toward failures. Presenters describe video playback problems and slides that stop advancing with the space bar.
-
-On December 20, 2026, we added 23 reports. GitHub reports include earlier versions and may concern developer integrations. They cannot establish how often problems occur in the Store app or support a product rating.
+One presenter switched from Google Slides after creating and presenting a deck full screen. Others edited PowerPoint files and printed simple slides to PDF. Reported problems include videos that would not play and slides that stopped advancing with the space bar.
 
 [How we selected reports](README.md#community-feedback)
 
@@ -50,4 +48,5 @@ On December 20, 2026, we added 23 reports. GitHub reports include earlier versio
 | 2026-12-02 | [GitHub](https://github.com/storytold/deckcraft/issues/2586) | Negative   | Starting a presentation crashed the app on a Touch Bar Mac.                                          |
 | 2026-12-02 | [GitHub](https://github.com/storytold/deckcraft/issues/2564) | Negative   | A hidden chart axis appeared after import.                                                           |
 | 2026-12-02 | [GitHub](https://github.com/storytold/deckcraft/issues/2553) | Negative   | Hiding several selected slides affected only the one clicked.                                        |
+| 2026-10-20 | [Reddit](https://www.reddit.com/r/linux/comments/1xavt7t/)   | Positive   | Created a presentation, delivered it full screen and switched from Google Slides.                    |
 | 2026-10-12 | [Hacker News](https://news.ycombinator.com/item?id=50052553) | Positive   | Found the print-to-PDF workflow easy for simple presentations.                                       |

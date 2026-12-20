@@ -12,6 +12,7 @@ import { StoreAlternatives } from "./store-alternatives";
 import { alternatives, alternativesForApp } from "./store-alternatives-data";
 import { appScreenshots, storeApps } from "./store-content";
 import { listingCopy } from "./store-listing-copy";
+import { modsForApp } from "./store-mods-data";
 
 const siteUrl = "https://www.agent-native.com";
 
@@ -148,14 +149,10 @@ it.each([
     });
     if (!("title" in page)) throw new Error("Expected a comparison");
     expect(page.items[0]?.path).toBe("/apps/store/" + app + "/");
+    // oracle-change: Design guides now surface the same published mods as the Store catalog.
     expect(
-      page.tasks.filter((t) => t.mod.app === app).length,
-    ).toBeLessThanOrEqual(3);
-    expect(
-      page.tasks.some(({ mod }) =>
-        ["compositor-follow-system", "compositor-navigator"].includes(mod.id),
-      ),
-    ).toBe(false);
+      page.tasks.filter((t) => t.mod.app === app).map((t) => t.mod.id),
+    ).toEqual(modsForApp(app).map((m) => m.id));
     const html = renderToStaticMarkup(
       <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
         <MemoryRouter initialEntries={[path]}>
@@ -292,6 +289,11 @@ it("shows the return trip and leads with Tidy diagram for Excalidraw", async () 
   if (!("choice" in page) || !page.choice)
     throw new Error("Missing comparison");
   expect(page.tasks.at(0)?.mod.id).toBe("excalidraw-tidy-diagram");
+  expect(page.tasks.map(({ mod }) => mod.id).sort()).toEqual(
+    modsForApp("excalidraw")
+      .map((mod) => mod.id)
+      .sort(),
+  );
   const html = renderToStaticMarkup(
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
       <MemoryRouter>
@@ -491,15 +493,13 @@ it("gives every English comparison a table and sourced questions that start clos
     const grades = html.match(/aria-label="Feature coverage grade"/g) ?? [];
     expect(grades.length).toBeGreaterThanOrEqual(2);
     expect(html.match(/href="#pricing"/g)).toHaveLength(grades.length);
-    // oracle-change: One disclosure serves every product. Detailed measurements belong below the cards.
+    // oracle-change: One disclosure serves every product. Named task times can appear on cards.
     const cards =
       html.split('aria-label="Feature grades"')[1]?.split("</section>")[0] ??
       "";
     expect(cards.match(/<details/g)).toHaveLength(1);
     expect(cards.match(/href="#customization"/g)).toHaveLength(grades.length);
-    expect(cards).not.toMatch(
-      /href="#interface"|Median time|\d+ screenshots?|\d+ ms\b/,
-    );
+    expect(cards).not.toMatch(/href="#interface"|Median time|\d+ screenshots?/);
     for (const match of html.matchAll(/href="#([^"]+)"/g)) {
       expect(html).toContain('id="' + match[1] + '"');
     }

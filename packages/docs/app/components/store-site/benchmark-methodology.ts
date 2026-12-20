@@ -26,10 +26,10 @@ export const methodologyIntro =
 export const methodSections: MethodSection[] = [
   {
     id: "scoring",
-    heading: "What counts toward the ranking", // i18n-ignore: English research pages only.
+    heading: "Ranking criteria", // i18n-ignore: English research pages only.
     rows: [
       {
-        topic: "Core features · 80%",
+        topic: "Core features · 40%",
         explanation:
           "We give the most weight to tasks we can verify in the original app. Full support earns one point, partial support or a required mod earns half, and missing or unverified support earns zero. We divide by the number of tasks and express the result as a percentage.",
         sources: [
@@ -38,7 +38,30 @@ export const methodSections: MethodSection[] = [
         ],
       },
       {
-        topic: "Active development · 20%",
+        topic: "Compatibility · 20%",
+        explanation:
+          "We score the share of comparable files or extension IDs that pass each check. For VS Code (OSS), we look up the recommended extensions of three projects in Open VSX by publisher and ID. This measures catalog availability only. For PSD and Figma files we check visual differences. For Office files we check content after export, editing and reopening. A decoder check alone earns no compatibility score.",
+        sources: [
+          ["File test criteria", benchmarkMethodology.path + "#evidence"],
+          [
+            "Recorded file comparisons",
+            components + "store-benchmark-compatibility.ts",
+          ],
+          ["Extension catalog checks", evidence + "editors/catalog/README.md"],
+        ],
+      },
+      {
+        topic: "Performance · 20%",
+        explanation:
+          "We need at least two matching tasks with three or more trials per app. For each task we divide the app’s median time by the fastest median in its group. The score is 100 divided by the median of those ratios. Taking twice as long earns 50. Scripted CLI tasks measure the clients with identical local responses and no AI inference.",
+        sources: [
+          ["Timing rules", components + "store-fieldwork.tsx"],
+          ["Client trials", evidence + "fieldwork/dev/README.md"],
+          ["Browser trials", evidence + "fieldwork/files/README.md"],
+        ],
+      },
+      {
+        topic: "Active development · 10%",
         explanation:
           "We reward regular updates. One commit counts as much as a hundred in a week. Nine active weeks out of 12 earn 75 points. Archived projects score zero. We count the whole default branch, including automated work. Our Mail, Calendar and Clips guides show the same activity because those apps share a repository.",
         sources: [
@@ -48,9 +71,9 @@ export const methodSections: MethodSection[] = [
         ],
       },
       {
-        topic: "User sentiment · 0% by default",
+        topic: "User sentiment · 10%",
         explanation:
-          "Few products have enough reports, so sentiment is optional. We require 40 firsthand reports per source for each product and exclude GitHub issues and Super User. Positive reports earn one point, mixed reports half and negative reports zero. We pool qualifying reports and round the average to a score out of 100. People with strong opinions may be overrepresented.",
+          "We require 40 firsthand reports per source for each product and exclude GitHub issues and Super User. Positive reports earn one point, mixed reports half and negative reports zero. We pool qualifying reports and round the average to a score out of 100. People with strong opinions may be overrepresented.",
         sources: [
           ["How we found reports", evidence + "fieldwork/README.md"],
           ["Source counts", evidence + "community/december/counts.json"],
@@ -59,7 +82,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Changing the weights",
         explanation:
-          "Multiply each score by its weight and divide the sum by the total weight of the available scores. With the defaults, 90 for features and 75 for development gives (90 × 80 + 75 × 20) ÷ 100 = 87. We drop the weight of any missing score. A dash appears if no available score has weight.",
+          "Multiply each score by its weight and divide the sum by the total weight of the available scores. If only core features and activity have scores, 90 for features and 75 for activity gives (90 × 40 + 75 × 10) ÷ 50 = 87. We drop the weight of any missing score. Overall grades start at 90 for A, 75 for B and 50 for C. Lower scores earn D. A dash appears if no available score has weight.",
         sources: [
           ["Ranking code", components + "store-benchmark-ranking.tsx"],
           ["Adjust the weights", benchmarkIndex.path],
@@ -69,7 +92,7 @@ export const methodSections: MethodSection[] = [
   },
   {
     id: "evidence",
-    heading: "How we run the tests", // i18n-ignore: English research pages only.
+    heading: "Test methods", // i18n-ignore: English research pages only.
     rows: [
       {
         topic: "Choose a task",
@@ -126,7 +149,7 @@ export const methodSections: MethodSection[] = [
   },
   {
     id: "limits",
-    heading: "Why a guide can give a different grade", // i18n-ignore: English research pages only.
+    heading: "Guide grades and rankings", // i18n-ignore: English research pages only.
     rows: [
       {
         topic: "Coverage depends on the job",
@@ -140,10 +163,9 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Different evidence thresholds",
         explanation:
-          "A guide can show sentiment with 20 reports outside support forums if those reports make up at least half the sample. The ranking requires the larger sample per source. Task times and file tests stay separate because opening a design, saving a workbook and loading an editor have different endpoints.",
+          "A guide can show sentiment with 20 reports outside support forums if those reports make up at least half the sample. The ranking requires the larger sample per source. We compare task times only within a matched group. Each file format has its own pass criteria.",
         sources: [
           ["Guide sentiment rules", components + "store-community-data.ts"],
-          ["Comparison report", "/apps/alternatives/report/"],
         ],
       },
     ],

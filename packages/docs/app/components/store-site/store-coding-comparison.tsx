@@ -1,6 +1,7 @@
 import comments from "../../../scripts/store-evidence/coding-tools/comparison/comments.json";
 import terminal from "../../../scripts/store-evidence/coding-tools/comparison/opencode.png";
 import threads from "../../../scripts/store-evidence/coding-tools/comparison/t3.webp";
+import codingTools from "../../../scripts/store-evidence/coding-tools/summary.json";
 import { evidenceUrl } from "./store-photo-report-data";
 
 const source = evidenceUrl.replace(
@@ -50,10 +51,18 @@ const features = [
   ],
 ];
 const copy = {
+  codingEvidence: "See both repairs",
+  codingMedian: "Median time",
+  codingFresh: "Fresh profile",
+  codingRestart: "Restart",
+  codingReload: "Pairing page reload",
+  codingNote: `These separate startup tests measure the first JavaScript download and the first paint on reload. Across six rounds on an M4 Max, median reload times differed by ${Math.abs(codingTools.tc.reload.firstContentfulPaintMs.median - codingTools.oc.reload.firstContentfulPaintMs.median)} ms. Neither test measures typing latency or coding ability.`,
+  recovery:
+    "Both command-line clients recovered from a failed CSV edit without losing the existing filename or an untracked note. We supplied the repair steps and used the same OpenCode backend.",
   choice:
     "Use OpenCode directly if you want to script a task from the terminal. Choose T3 Code if you need to track several projects and handle approvals from your phone. You can run OpenCode inside T3 Code.",
   heading: "Workflow",
-  comments: "What users are saying",
+  comments: "User feedback",
   note: "We screened 40 Hacker News comments per client for firsthand use. These small, selected samples don’t support a rating.",
   method: "Sources and method",
   screenshots:
@@ -65,6 +74,16 @@ export function CodingComparison() {
   return (
     <div className="min-w-0 space-y-4 text-sm leading-relaxed lg:col-span-2">
       <p className="m-0">{copy.choice}</p>
+      <p>
+        {copy.recovery}{" "}
+        <a
+          className={link}
+          href={evidenceUrl.replace("/README.md", "/coding-tools/README.md")}
+        >
+          {copy.method}
+        </a>
+      </p>
+      <CodingToolsTable />
       <div className="grid gap-4 sm:grid-cols-2">
         {clients.map(({ name, image, alt, caption }) => (
           <figure key={name} className="m-0 min-w-0">
@@ -152,6 +171,71 @@ export function CodingComparison() {
         {copy.note}{" "}
         <a href={source} className={link}>
           {copy.method}
+        </a>
+      </p>
+    </div>
+  );
+}
+
+function CodingToolsTable() {
+  const { oc, tc } = codingTools;
+  const rows = [
+    { label: copy.codingFresh, oc: oc.fresh.entryMs, tc: tc.fresh.entryMs },
+    {
+      label: copy.codingRestart,
+      oc: oc.restart.entryMs,
+      tc: tc.restart.entryMs,
+    },
+    {
+      label: copy.codingReload,
+      oc: oc.reload.firstContentfulPaintMs,
+      tc: tc.reload.firstContentfulPaintMs,
+    },
+  ];
+  return (
+    <div>
+      <table className="w-full text-end text-xs sm:text-sm tabular-nums">
+        <thead>
+          <tr>
+            <th scope="col" className="text-start font-medium">
+              {copy.codingMedian}
+            </th>
+            <th scope="col" className="font-medium">
+              {clients[0].name}
+            </th>
+            <th scope="col" className="font-medium">
+              {clients[1].name}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ label, oc, tc }) => (
+            <tr
+              key={label}
+              className="border-b border-[var(--b-border-subtle)]"
+            >
+              <th
+                scope="row"
+                className="py-2 text-start font-normal text-[var(--b-text-secondary)]"
+              >
+                {label}
+              </th>
+              <td className="ps-2 whitespace-nowrap">{oc.median} ms</td>
+              <td className="ps-2 whitespace-nowrap">{tc.median} ms</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-2.5 mb-0 text-xs leading-relaxed text-[var(--b-text-secondary)]">
+        {copy.codingNote}{" "}
+        <a
+          className="underline! underline-offset-4"
+          href={evidenceUrl.replace(
+            "/README.md",
+            "/coding-tools/controls/README.md",
+          )}
+        >
+          {copy.codingEvidence}
         </a>
       </p>
     </div>

@@ -1,10 +1,19 @@
-import { IconChevronDown } from "@tabler/icons-react";
-import { useEffect, useState } from "react";
+import { IconChevronDown, IconPhoto } from "@tabler/icons-react";
+import { Fragment, useEffect, useState } from "react";
 
+import designs from "../../../scripts/store-evidence/fig-files/summary.json";
+import psdEdits from "../../../scripts/store-evidence/psd-import/edits/results.json";
 import psds from "../../../scripts/store-evidence/psd-import/metrics.json";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "../ui/tooltip";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
 import { Highlights } from "./store-highlights";
+import { performanceReading } from "./store-performance-reading";
 import { evidenceUrl } from "./store-photo-report-data";
 
 export type FileView = {
@@ -15,7 +24,18 @@ export type FileView = {
   anchor?: string;
   images: { label: string; src: string; editor?: string }[];
 };
-export function FileGallery({ files }: { files: FileView[] }) {
+
+function SampleTabs<T extends Pick<FileView, "name" | "anchor">>({
+  files,
+  thumbnail,
+  compact = false,
+  children,
+}: {
+  files: T[];
+  thumbnail: (file: T) => string | undefined;
+  compact?: boolean;
+  children: (file: T) => React.ReactNode;
+}) {
   const [selected, select] = useState(0);
   useEffect(() => {
     if (!files.some((item) => item.anchor)) return;
@@ -34,59 +54,100 @@ export function FileGallery({ files }: { files: FileView[] }) {
   return (
     <div className="min-w-0">
       <div
-        className="my-5 flex flex-wrap gap-2"
+        className={
+          compact
+            ? "my-5 flex flex-wrap gap-2"
+            : "my-5 grid max-w-3xl grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-3"
+        }
         role="group"
         aria-label={article.sample}
       >
-        {files.map(({ name, anchor }, i) => (
-          <button
-            key={name}
-            id={anchor}
-            type="button"
-            aria-pressed={selected === i}
-            className="scroll-mt-36 cursor-pointer rounded-full border border-[var(--b-border-default)] px-4 py-2 text-sm text-[var(--b-text-secondary)] aria-pressed:bg-[var(--b-text-primary)] aria-pressed:text-[var(--b-bg-page)]"
-            onClick={() => {
-              select(i);
-              if (anchor && location.hash !== "#" + anchor) {
-                history.replaceState(history.state, "", "#" + anchor);
+        {files.map((sample, i) => {
+          const { name, anchor } = sample;
+          const src = thumbnail(sample);
+          return (
+            <button
+              key={name}
+              id={anchor}
+              type="button"
+              aria-pressed={selected === i}
+              className={
+                "flex min-w-0 scroll-mt-36 cursor-pointer gap-1.5 rounded-lg border-2 border-transparent p-1 text-xs text-[var(--b-text-secondary)] hover:bg-[var(--b-border-subtle)] focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:border-current aria-pressed:text-[var(--b-text-primary)] " +
+                (compact ? "items-center pe-2" : "flex-col")
               }
-            }}
-          >
-            {name}
-          </button>
-        ))}
-      </div>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
-        {file.images.map(({ label, src, editor }, i) => (
-          <figure
-            key={label}
-            className={i === 2 ? "m-0 col-span-2 md:col-span-1" : "m-0"}
-          >
-            <a
-              href={src}
-              className="flex aspect-[4/3] max-h-72 items-center justify-center"
+              onClick={() => {
+                select(i);
+                if (anchor && location.hash !== "#" + anchor) {
+                  history.replaceState(history.state, "", "#" + anchor);
+                }
+              }}
             >
-              <img
-                decoding="async"
-                loading="lazy"
-                src={src}
-                alt={file.name + " · " + label}
-                className="h-auto max-h-full w-auto max-w-full rounded-xl bg-white/5"
-              />
-            </a>
-            <figcaption className="mt-2 text-center text-sm">
-              {editor ? <EditorLabel name={editor} label={label} /> : label}
-            </figcaption>
-          </figure>
-        ))}
+              {src && (
+                <img
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  src={src}
+                  className={
+                    "rounded bg-[var(--b-border-subtle)] object-contain " +
+                    (compact ? "size-7 shrink-0" : "aspect-[5/3] w-full")
+                  }
+                />
+              )}
+              <span className="w-full pb-0.5 text-center leading-tight">
+                {name}
+              </span>
+            </button>
+          );
+        })}
       </div>
-      <div className="mt-4 flex flex-wrap justify-between gap-3 text-sm">
-        <span aria-live="polite">{file.result}</span>
-        <a className="underline! underline-offset-4" href={file.source}>
-          {file.sourceLabel ?? "View source file"}
-        </a>
-      </div>
+      {children(file)}
     </div>
+  );
+}
+
+export function FileGallery({ files }: { files: FileView[] }) {
+  return (
+    <SampleTabs
+      compact
+      files={files}
+      thumbnail={(file) => file.images.at(0)?.src}
+    >
+      {(file) => (
+        <>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
+            {file.images.map(({ label, src, editor }, i) => (
+              <figure
+                key={label}
+                className={i === 2 ? "m-0 col-span-2 md:col-span-1" : "m-0"}
+              >
+                <a
+                  href={src}
+                  className="flex aspect-[4/3] max-h-72 items-center justify-center"
+                >
+                  <img
+                    decoding="async"
+                    loading="lazy"
+                    src={src}
+                    alt={file.name + " · " + label}
+                    className="h-auto max-h-full w-auto max-w-full rounded-xl bg-white/5"
+                  />
+                </a>
+                <figcaption className="mt-2 text-center text-sm">
+                  {editor ? <EditorLabel name={editor} label={label} /> : label}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="mt-4 flex flex-wrap justify-between gap-3 text-sm">
+            <span aria-live="polite">{file.result}</span>
+            <a className="underline! underline-offset-4" href={file.source}>
+              {file.sourceLabel ?? "View source file"}
+            </a>
+          </div>
+        </>
+      )}
+    </SampleTabs>
   );
 }
 
@@ -183,6 +244,35 @@ const summit: FileView = {
     },
   ],
 };
+function psdImages(id: string, difference = "Differences in coral") {
+  return ["Photoshop", "PhotoCraft", difference].map((label, i) => ({
+    ...(i < 2 ? { editor: label } : {}),
+    label,
+    src:
+      "/store-preview/samples/psd/" +
+      id +
+      "-" +
+      ["adobe", "web", "diff"][i] +
+      ".png",
+  }));
+}
+const editedFiles = psdEdits.map(({ id, source, edited }) => ({
+  name: id === "reeds" ? "Illuminated reeds" : "Retro interface",
+  anchor: "psd-" + id,
+  source,
+  sourceLabel: "Download original PSD",
+  result:
+    id === "reeds"
+      ? "We raised the lights layer from 32% to 60% opacity. No color channel differed by more than " +
+        edited.maxDelta +
+        "/255."
+      : "We hid the Screen Effects group. PhotoCraft reported a missing Fixedsys font.",
+  images: psdImages(
+    id,
+    edited.over8Percent.toLocaleString("en-US", { maximumFractionDigits: 2 }) +
+      "% of pixels over 8/255",
+  ),
+}));
 const examples = [
   ["blend-and-clipping", "Blend modes"],
   ["huesaturation_rgb", "Hue and saturation"],
@@ -208,21 +298,10 @@ const files = examples.map(([id, name]) => {
           (id === "blend-and-clipping"
             ? " Look at the lower-left square. Photoshop rendered it purple and PhotoCraft rendered it red."
             : ""),
-    images: ["Photoshop", "PhotoCraft", "Differences in coral"].map(
-      (label, i) => ({
-        ...(i < 2 ? { editor: label } : {}),
-        label,
-        src:
-          "/store-preview/samples/psd/" +
-          id +
-          "-" +
-          ["adobe", "web", "diff"][i] +
-          ".png",
-      }),
-    ),
+    images: psdImages(id),
   };
 });
-export const psdExamples = [summit, ...files];
+export const psdExamples = [summit, ...editedFiles, ...files];
 export const comparedPsds = psds
   .flatMap((file) => {
     if (file.depth === 32 || file.id === "artboard") return [];
@@ -243,12 +322,9 @@ function PixelBenchmark() {
   const [limit, setLimit] = useState(8);
   const pass = comparedPsds.filter((row) => row.maxDelta <= limit).length;
   return (
-    <figure
-      id="psd-benchmark"
-      className="mx-0 my-6 min-w-0 scroll-mt-36 rounded-xl border border-[var(--b-border-subtle)] p-4 sm:p-6"
-    >
+    <figure id="psd-benchmark" className="mx-0 my-6 min-w-0 scroll-mt-36">
       <figcaption className="flex flex-wrap items-center justify-between gap-3">
-        <span className="text-lg font-medium">{article.tolerance}</span>
+        <span className="text-sm font-medium">{article.limit}</span>
         <div
           role="group"
           aria-label={article.limit}
@@ -307,24 +383,45 @@ function PixelBenchmark() {
         ))}
       </div>
       <p className="mt-4 mb-0 text-sm leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
-        {article.tiles}{" "}
-        <a
-          className="underline! underline-offset-4"
-          href="#psd-blend-and-clipping"
-        >
-          {article.blend}
-        </a>
+        {article.tiles}
       </p>
     </figure>
   );
 }
 const exactCount = comparedPsds.filter((row) => row.maxDelta === 0).length;
+const psdsByDifference = [...psds].sort(
+  (a, b) => (b.over8Percent ?? -1) - (a.over8Percent ?? -1),
+);
+
+export function DecoderTiming() {
+  const reading = performanceReading("Compositor");
+  if (!reading) return null;
+  return (
+    <p
+      id="psd-reader"
+      className="mt-4 scroll-mt-36 lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]"
+    >
+      <a
+        href={evidenceUrl.replace(
+          "/README.md",
+          "/psd-import/compositor/README.md",
+        )}
+        className="underline! underline-offset-4"
+      >
+        {article.decoder}
+      </a>{" "}
+      <strong className="text-[var(--b-text-primary)] tabular-nums">
+        {reading.time}
+      </strong>{" "}
+      {article.decoderResults}
+    </p>
+  );
+}
 
 export function PsdFidelity({
   studyHref,
   study = false,
-  children,
-}: { studyHref?: string; study?: boolean; children?: React.ReactNode } = {}) {
+}: { studyHref?: string; study?: boolean } = {}) {
   return (
     <section
       id="file-compatibility"
@@ -334,29 +431,18 @@ export function PsdFidelity({
           : "min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
       }
     >
-      <h2
-        className={
-          study ? "sr-only" : "m-0 text-2xl font-medium tracking-tight"
-        }
-      >
-        {article.psdHeading}
+      <h2 className="m-0 text-2xl font-medium tracking-tight">
+        {study ? article.diagnostics : article.psdHeading}
       </h2>
-      {study && (
-        <>
-          <FileGallery files={psdExamples} />
-          {children}
-          <h2 className="mt-10 mb-0 border-t border-[var(--b-border-subtle)] pt-8 text-2xl font-medium tracking-tight">
-            {article.diagnostics}
-          </h2>
-        </>
-      )}
-      <p className="mt-3 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
-        <Highlights text="**Photoshop and PhotoCraft opened all 26 small test files.** We compared 22 pairs of PNGs. Three 32-bit files needed tone mapping. Check the dimensions if you deliver artboards. Photoshop cropped ours to 916 × 984 pixels while PhotoCraft exported the full 1154 × 1061 canvas. We tested the mountain photo separately." />
+      <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
+        {article.comparison}
       </p>
       <PixelBenchmark />
-      {!study && <FileGallery files={psdExamples} />}
-      <p className="mt-5 lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]">
-        <Highlights text="**What survived a save?** PhotoCraft added a blank layer to each of the 26 PSDs. Photoshop reopened every copy with the new layer, original dimensions and bit depth. Its own before and after PNGs matched exactly on all 23 eight-bit files, including the artboard. We left the artwork untouched, so this check tells us little about editing existing layers." />{" "}
+      <FileGallery files={psdExamples} />
+      <p
+        id="psd-handoff"
+        className="mt-5 max-w-[78ch] scroll-mt-36 text-sm leading-relaxed text-[var(--b-text-secondary)]"
+      >
         <a
           className="underline! underline-offset-4"
           href={evidenceUrl.replace(
@@ -365,21 +451,28 @@ export function PsdFidelity({
           )}
         >
           {article.roundTrip}
-        </a>
-      </p>
-      <p className="mt-4 lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]">
-        {article.decoderIntro}{" "}
+        </a>{" "}
+        {article.reopen}{" "}
         <a
+          className="underline! underline-offset-4"
           href={evidenceUrl.replace(
             "/README.md",
-            "/psd-import/compositor/README.md",
+            "/psd-import/edits/README.md",
           )}
-          className="underline! underline-offset-4"
         >
-          {article.decoder}
+          {article.layerEdits}
+        </a>{" "}
+        <a
+          className="underline! underline-offset-4"
+          href={evidenceUrl.replace(
+            "/README.md",
+            "/photocraft/editing/README.md#photoshop-handoff",
+          )}
+        >
+          {article.edits}
         </a>
-        {article.decoderResults}
       </p>
+      {!study && <DecoderTiming />}
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm underline underline-offset-4">
         {studyHref && <a href={studyHref}>{article.fullStudy}</a>}
         <a download href="/store-preview/samples/psd/results.csv">
@@ -394,13 +487,13 @@ export function PsdFidelity({
         <table className="w-full table-fixed text-left text-sm">
           <thead>
             <tr>
-              <th className="w-[45%] font-medium">{article.psdFile}</th>
-              <th className="font-medium">Pixels</th>
+              <th className="w-[37%] font-medium">{article.psdFile}</th>
+              <th className="w-[24%] font-medium">Pixels</th>
               <th className="text-right font-medium">{article.threshold}</th>
             </tr>
           </thead>
           <tbody>
-            {psds.map((row) => (
+            {psdsByDifference.map((row) => (
               <tr
                 key={row.id}
                 className="border-t border-[var(--b-border-subtle)]"
@@ -417,6 +510,17 @@ export function PsdFidelity({
                   {row.width} × {row.height}
                 </td>
                 <td className="text-right tabular-nums">
+                  {row.over8Percent !== undefined && (
+                    <span
+                      aria-hidden
+                      className="me-3 hidden h-2 w-1/2 overflow-hidden rounded-sm bg-[var(--b-border-subtle)] align-middle sm:inline-block"
+                    >
+                      <span
+                        className="block h-full bg-rose-400"
+                        style={{ width: row.over8Percent + "%" }}
+                      />
+                    </span>
+                  )}
                   {row.changedPixels === 0
                     ? "Exact"
                     : row.over8Percent === undefined
@@ -434,8 +538,7 @@ export function PsdFidelity({
   );
 }
 
-import designs from "../../../scripts/store-evidence/fig-files/summary.json";
-export function designMatch(key: "figcraft" | "pencil") {
+function designMatch(key: "figcraft" | "pencil") {
   const values = designs
     .map((row) => row[key])
     .filter((v) => v !== null)
@@ -445,39 +548,247 @@ export function designMatch(key: "figcraft" | "pencil") {
     throw new Error(`Missing design comparisons: ${key}`);
   return { values, match: (100 - median).toFixed(2) + "%" };
 }
+const editors = [
+  ["FigCraft", "figcraft"],
+  ["OpenPencil", "pencil"],
+] as const;
+
+const passLimit = 5;
+export const designGrades = editors.map(([app, key]) => {
+  const { values, match } = designMatch(key);
+  const passed = values.filter((delta) => delta <= passLimit).length;
+  const total = values.length;
+  return {
+    app,
+    values,
+    match,
+    passed,
+    total,
+    grade: Math.round((100 * passed) / total),
+  };
+});
+
 const designExamples = [
   ["open-pencil-circle-text", "Curved logo"],
   ["openfig-cli-medium-complex", "Shield"],
   ["open-pencil-checkout", "Checkout"],
   ["open-pencil-slots", "Components"],
   ["open-pencil-demo", "Product tour"],
-  ["open-pencil-gold-preview", "Gold preview"],
+  ["open-pencil-gold-preview", "Design system"],
 ] as const;
+
+const designSamples = designExamples.map(([id, name]) => {
+  const sample = designs.find((row) => row.id === id);
+  if (!sample) throw new Error("Missing .fig example " + id);
+  const base = "/store-preview/samples/fig-files/" + id;
+  return {
+    name,
+    anchor: "fig-" + id,
+    source: sample.url,
+    preview: base + ".png",
+    renders: editors.map(([app, key]) => {
+      const delta = sample[key];
+      if (delta === null)
+        throw new Error("Missing preview measurement for " + id);
+      const prefix = base + "-" + app;
+      return {
+        app,
+        delta,
+        src: prefix + "-matched.png",
+        diff: prefix + "-diffs.png",
+      };
+    }),
+  };
+});
+
+function PixelDiff({
+  app,
+  delta,
+  diff,
+}: {
+  app: string;
+  delta: number;
+  diff?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const tone =
+    delta <= passLimit
+      ? "text-emerald-300 light:text-emerald-800"
+      : delta <= 10
+        ? "text-amber-200 light:text-amber-800"
+        : "text-rose-300 light:text-rose-800";
+  const label = delta.toFixed(2) + "% diff";
+  const view = app + " · " + article.amplified;
+  return (
+    <span className="ms-auto inline-flex items-center gap-1 text-xs">
+      {diff && (
+        <a
+          className="inline-flex min-h-9 min-w-9 items-center gap-0.5 whitespace-nowrap hover:underline! focus-visible:underline!"
+          href={diff}
+          title={view}
+          aria-label={view}
+        >
+          <IconPhoto size={15} aria-hidden />
+          {article.amplification}
+        </a>
+      )}
+      <Tooltip open={open} onOpenChange={setOpen}>
+        <TooltipTrigger
+          type="button"
+          className={
+            "min-h-9 cursor-help whitespace-nowrap rounded-sm font-medium tabular-nums underline decoration-dotted underline-offset-4 " +
+            tone
+          }
+          aria-label={app + " · " + label}
+          onClick={(event) => {
+            // Radix dismisses on click by default. Keep the explanation available on touch.
+            event.preventDefault();
+            setOpen(true);
+          }}
+        >
+          {label}
+        </TooltipTrigger>
+        <TooltipContent
+          collisionPadding={12}
+          className="max-w-[min(18rem,calc(100vw-24px))] p-3 leading-relaxed"
+        >
+          {delta + "% " + article.criterion}{" "}
+          {delta <= passLimit ? article.passed : article.failed}
+        </TooltipContent>
+      </Tooltip>
+    </span>
+  );
+}
+
+function DesignImage({
+  src,
+  alt,
+  children,
+}: {
+  src: string;
+  alt: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <figure className="m-0 col-span-2 min-w-0 md:col-span-1">
+      <a
+        href={src}
+        className="flex aspect-square max-h-72 items-center justify-center rounded-xl"
+      >
+        <img
+          decoding="async"
+          loading="lazy"
+          src={src}
+          alt={alt}
+          className="max-h-full max-w-full rounded-xl object-contain"
+        />
+      </a>
+      <figcaption className="mt-2 flex min-h-9 flex-wrap items-center justify-between gap-x-1 text-sm">
+        {children}
+      </figcaption>
+    </figure>
+  );
+}
+
+export function DesignGallery({ editor }: { editor?: string } = {}) {
+  const samples = editor
+    ? designSamples.map((file) => ({
+        ...file,
+        renders: file.renders.filter((r) => r.app === editor),
+      }))
+    : designSamples;
+  return (
+    <SampleTabs files={samples} thumbnail={(file) => file.preview}>
+      {(file) => (
+        <TooltipProvider delayDuration={150}>
+          <span className="sr-only" aria-live="polite" aria-atomic="true">
+            {file.name +
+              " · " +
+              file.renders
+                .map(
+                  ({ app, delta }) => app + " " + delta.toFixed(2) + "% diff",
+                )
+                .join(", ")}
+          </span>
+          <div
+            key={file.anchor}
+            className={
+              "grid grid-cols-4 gap-3 md:grid-cols-3 md:gap-6 " +
+              (editor
+                ? "max-md:[&>figure:last-child]:col-start-2"
+                : "max-md:[&>figure:first-child]:col-start-2")
+            }
+          >
+            <DesignImage
+              src={file.preview}
+              alt={file.name + " · " + article.reference}
+            >
+              <EditorLabel name="Figma" compact="inline" />
+              <a
+                className="ms-auto inline-flex min-h-9 items-center text-xs underline! underline-offset-4"
+                href={file.source}
+              >
+                {article.source}
+              </a>
+            </DesignImage>
+            {file.renders.map((render) => (
+              <Fragment key={render.app}>
+                <DesignImage
+                  src={render.src}
+                  alt={file.name + " · " + render.app}
+                >
+                  <EditorLabel name={render.app} compact="inline" />
+                  {!editor && <PixelDiff {...render} />}
+                </DesignImage>
+                {editor && (
+                  <DesignImage
+                    src={render.diff}
+                    alt={
+                      file.name + " · " + render.app + " · " + article.amplified
+                    }
+                  >
+                    <span>{article.diffCaption}</span>
+                    <PixelDiff app={render.app} delta={render.delta} />
+                  </DesignImage>
+                )}
+              </Fragment>
+            ))}
+          </div>
+        </TooltipProvider>
+      )}
+    </SampleTabs>
+  );
+}
+
+export function DesignMatchBars() {
+  return designGrades.map(({ app, values, match, passed }) => (
+    <MatchBar
+      key={app}
+      editor={app}
+      name={app + " · " + match + " median pixel match"}
+      labels={["≤5% diff", ">5–10% diff", ">10% diff"]}
+      counts={[
+        passed,
+        values.filter((x) => x > passLimit && x <= 10).length,
+        values.filter((x) => x > 10).length,
+      ]}
+    />
+  ));
+}
+export function DesignHandoff() {
+  return (
+    <p className="mt-5 max-w-[78ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
+      {article.figSave}{" "}
+      <a
+        className="underline! underline-offset-4"
+        href={evidenceUrl.replace("/README.md", "/fig-handoff/README.md")}
+      >
+        {article.figSaveLink}
+      </a>
+    </p>
+  );
+}
 export function DesignFidelity() {
-  const [editor, setEditor] = useState("FigCraft");
-  const files = designExamples.map(([id, name]) => {
-    const sample = designs.find((x) => x.id === id);
-    if (!sample) throw new Error(`Missing design sample: ${id}`);
-    const prefix = "/store-preview/samples/fig-files/" + id;
-    const delta = editor === "FigCraft" ? sample.figcraft : sample.pencil;
-    return {
-      name,
-      source: sample.url,
-      result:
-        delta == null
-          ? "No comparable preview"
-          : delta.toFixed(2) +
-            "% of pixels differed by more than 16 levels out of 255.",
-      images: [
-        { label: "Preview inside the .fig file", src: prefix + ".png" }, // i18n-ignore: English editorial edition only.
-        { editor, label: editor, src: prefix + "-" + editor + "-matched.png" },
-        {
-          label: "Differences amplified 4×", // i18n-ignore: English editorial edition only.
-          src: prefix + "-" + editor + "-diffs.png",
-        },
-      ],
-    };
-  });
   return (
     <section
       id="file-compatibility"
@@ -490,47 +801,12 @@ export function DesignFidelity() {
         <Highlights text="**Both importers opened all 25 files** in our command-line test. We compared 21 designs with their saved previews. Even a close match can hide a problem. Look at the lettering on the logo in FigCraft or the shield in OpenPencil." />
       </p>
       <div className="my-6 grid gap-5 lg:grid-cols-2 lg:gap-10">
-        {(["figcraft", "pencil"] as const).map((key, i) => {
-          const { values, match } = designMatch(key);
-          const app = i === 0 ? "FigCraft" : "OpenPencil";
-          return (
-            <MatchBar
-              key={key}
-              editor={app}
-              name={app + " · " + match + " median pixel match"}
-              labels={["files under 1%", "files at 1–5%", "files over 5%"]}
-              counts={[
-                values.filter((x) => x < 1).length,
-                values.filter((x) => x >= 1 && x <= 5).length,
-                values.filter((x) => x > 5).length,
-              ]}
-            />
-          );
-        })}
+        <DesignMatchBars />
       </div>
-      <div role="group" aria-label={article.compare} className="flex gap-5">
-        {["FigCraft", "OpenPencil"].map((app) => (
-          <button
-            key={app}
-            type="button"
-            className="cursor-pointer border-b-2 border-transparent py-1 text-[var(--b-text-secondary)] aria-pressed:border-current aria-pressed:text-[var(--b-text-primary)]"
-            aria-pressed={app === editor}
-            onClick={() => setEditor(app)}
-          >
-            <EditorLabel name={app} />
-          </button>
-        ))}
-      </div>
-      <FileGallery files={files} />
+      <DesignGallery />
+      <DesignHandoff />
       <p className="mt-5 lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]">
-        {article.figMedian}{" "}
-        <a
-          className="underline underline-offset-4"
-          href={evidenceUrl.replace("/README.md", "/fig-import/README.md")}
-        >
-          {article.nuxtKit}
-        </a>{" "}
-        {article.nuxtResult}
+        {article.figMedian}
       </p>
       <FileDetails count={25}>
         <p className="my-4 lg:max-w-[75%]">{article.figMethod}</p>
@@ -582,38 +858,50 @@ const article = {
   seeAll: "See all",
   resultFiles: "files and results",
   psdHeading: "File compatibility · PSD",
-  diagnostics: "Where the exports diverged",
-  tolerance: "How closely did PhotoCraft match Photoshop?",
-  limit: "Maximum difference per color channel out of 255",
+  diagnostics: "PSD compatibility",
+  limit: "Allowed difference per color channel (0–255)",
   exact: "Exact",
   accepted: "Within tolerance",
   outside: "Over tolerance",
   pixelPerfect: "files matched pixel for pixel.",
-  within: "files differed by at most {n}/255 in any color channel.",
+  within: "files stayed within {n}/255 for every red, green and blue value.",
   tiles:
-    "Each block is one PSD, sorted by its largest color shift. Across all 22 files, 0.86% of pixels differed by more than 8 levels. A small area can still change visibly.",
-  blend: "Inspect the blend mode test.",
+    "Each block is one file. Across the 22 exports, 0.86% of pixels differed by more than 8 levels. We tested the mountain, reeds and retro interface separately.",
   fullStudy: "Read the full Photoshop benchmark",
   csv: "Download all 26 results (CSV)",
-  roundTrip: "Round-trip results",
-  decoderIntro: "We also ran the files through",
+  roundTrip: "26/26 files reopened in Photoshop.",
+  reopen:
+    "We added a blank layer to each file in PhotoCraft. On the reeds and retro interface, Photoshop also reopened and reversed",
+  layerEdits: "both edits to existing layers.",
+  edits: "Text, masks and Smart Object results",
+  comparison:
+    "Both apps opened 26 PSDs. We compared 22 exports. Three 32-bit files needed tone mapping and one artboard exported at different sizes. Exact requires identical pixels. The other settings allow color differences up to the selected limit in every pixel.",
   decoder: "Compositor’s PSD reader",
   decoderResults:
-    ". Its standalone reader decoded 23 of 26 files and rejected all three 32-bit files. We didn’t test rendering or editing in the Compositor app.",
+    "per file. We timed five reads per file in memory and took the median time for each. We report the median across the 23 files that decoded. The reader rejected three 32-bit files. We didn’t time display or editing.",
   psdMethod:
-    "These small files isolate individual features. We compared PNGs over white and black backgrounds. In the sample comparisons, coral marks pixels where any red, green or blue value differed by more than 8 on either background. The table and coral overlays always use the 8-level cutoff. The control above changes only the file counts. A match says nothing about whether layers stay editable.",
+    "These small files isolate individual features. Photoshop cropped the artboard to 916 × 984 pixels. PhotoCraft exported the full 1154 × 1061 canvas. We compared PNGs over white and black backgrounds. In the sample comparisons, coral marks pixels where any red, green or blue value differed by more than 8 on either background. The table and coral overlays always use the 8-level cutoff. The control above changes only the file counts. A match says nothing about whether layers stay editable.",
   psdFile: "Source PSD",
   threshold: "Pixels over 8/255",
   evidence: "Test files, code and results",
-  figHeading: "File compatibility · FIG",
+  figSave: // i18n-ignore: English research edition.
+    "On one design system, FigCraft 0.20 reopened 57 of 2,334 layers after exporting to .fig. Calendar dates and upload controls disappeared. Its native save kept all 2,334 layers. OpenPencil 0.18’s .fig export preserved the text and layer counts in both editors. We didn’t reopen these copies in Figma.",
+  figSaveLink: "Save and reopen results", // i18n-ignore: English research edition.
+  figHeading: "Compatibility",
   figMedian:
-    "The match is the median share of pixels within 16 levels out of 255 in each color channel. The bars group files by how many pixels fell outside that tolerance. Embedded previews can be out of date, and fonts and smoothing affect the result. In a separate browser test, the",
-  nuxtKit: "Nuxt UI design kit",
-  nuxtResult: "failed in FigCraft and timed out in OpenPencil.",
+    "The match is the median share of pixels within 16 levels out of 255 in each color channel. The bars group files by how many pixels fell outside that tolerance. Embedded previews can be out of date, and fonts and smoothing affect the result.",
   figMethod:
     "We counted pixels where any RGB channel differed by more than 16 out of 255. Smaller percentages mean a closer match to the saved preview. Three files lacked previews and one was blank. Both tools also opened a second empty file.",
   figFile: "Source .fig",
   instructions: "Download instructions, code and results",
   sample: "Choose a sample file",
-  compare: "Compare import in",
+  reference: "Figma preview embedded in the .fig file",
+  source: "Source .fig",
+  amplified: "View pixel differences amplified 4×",
+  diffCaption: "Differences ×4",
+  amplification: "4×",
+  criterion:
+    "of pixels differ from the preview embedded in the .fig file by more than 16 out of 255 in at least one RGB channel.",
+  passed: "Passed (5% or less).",
+  failed: "Failed (over 5%).",
 };

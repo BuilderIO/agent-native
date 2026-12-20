@@ -8,6 +8,7 @@ import { it, expect, afterEach } from "vitest";
 import counts from "../../../scripts/store-evidence/community/december/counts.json";
 import readable from "../../../scripts/store-evidence/editors/readable/trials.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
+import designImports from "../../../scripts/store-evidence/fig-import/results.json";
 import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
 import { alternatives } from "./store-alternatives-data";
 import { DiagramPerformance } from "./store-diagram-timing";
@@ -319,13 +320,33 @@ it("explains how the two PSD opening times were measured", async () => {
   expect(photo.getByText(/Photoshop opened a local file/)).toBeTruthy();
 });
 
-// oracle-change: All three editors now time Export through file appearance. Recompute each median from the retained runs.
-it("pairs all twelve export medians with the right format and editor", async () => {
+// oracle-change: Show the four import fixtures plus SVG and PDF exports. Keep all twelve raw export series.
+it("pairs import and export medians with the right file and editor", async () => {
   const { ImportTiming } = await import("./store-editor-timing");
   const design = render(<ImportTiming />);
   expect(designExports.series).toHaveLength(12);
-  for (const format of ["PNG", "JPEG", "SVG", "PDF"]) {
-    const row = design.getByText(format).parentElement;
+  expect(designImports.files).toHaveLength(4);
+  for (const { name, trials } of designImports.files) {
+    const row = design.getByText(name, { exact: false }).parentElement;
+    ok(row);
+    for (const app of ["FigCraft", "OpenPencil"] as const) {
+      const times = trials
+        .slice(1)
+        .map((t) => t[app].ms)
+        .sort((a, b) => a - b);
+      expect(times).toHaveLength(8);
+      const left = times.at(3),
+        right = times.at(4);
+      ok(left !== undefined && right !== undefined);
+      const time = within(row).getByText(
+        Number(((left + right) / 2).toFixed(2)) + " ms",
+      );
+      expect(time.parentElement).toBe(within(row).getByText(app).parentElement);
+    }
+  }
+  for (const format of ["SVG", "PDF"]) {
+    // oracle-change: The compact chart labels each export with the action and file format.
+    const row = design.getByText("Export " + format).parentElement;
     ok(row);
     for (const app of ["FigCraft", "Figma", "OpenPencil"]) {
       const sample = designExports.series.find(
@@ -430,11 +451,30 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
     }
   },
 );
-it("changes the selected design without losing the selected importer", async () => {
+it("keeps both importers and their pixel differences visible for each design", async () => {
   const { DesignFidelity } = await import("./store-file-fidelity");
   const view = render(<DesignFidelity />);
-  fireEvent.click(view.getByRole("button", { name: "OpenPencil" }));
-  fireEvent.click(view.getByRole("button", { name: "Shield" }));
+  // oracle-change: both imports are visible at once beside the embedded reference.
+  expect(view.getByText("12.84% diff")).toBeTruthy();
+  expect(view.getByText("3.88% diff")).toBeTruthy();
+  const shield = view.getByRole("button", { name: "Shield" });
+  expect(shield.querySelector("img")?.getAttribute("src")).toContain(
+    "openfig-cli-medium-complex.png",
+  );
+  fireEvent.click(shield);
+  expect(window.location.hash).toBe("#fig-openfig-cli-medium-complex");
+  const diff = view.getByRole("button", { name: "FigCraft · 7.44% diff" });
+  fireEvent.click(diff);
+  const tooltip = await view.findByRole("tooltip");
+  expect(tooltip.textContent).toContain("16 out of 255");
+  expect(tooltip.textContent).toContain("Failed (over 5%)");
+  fireEvent.keyDown(document, { key: "Escape" });
+  expect(view.getByText("15.78% diff")).toBeTruthy();
+  expect(
+    view
+      .getByRole("link", { name: /FigCraft · View pixel differences/ })
+      .getAttribute("href"),
+  ).toContain("openfig-cli-medium-complex-FigCraft-diffs.png");
   expect(
     view.getByAltText("Shield · OpenPencil").getAttribute("src"),
   ).toContain("openfig-cli-medium-complex");
@@ -470,8 +510,9 @@ it("links each PhotoCraft assessment to its evidence and keeps forum sentiment s
       "#pricing",
       "#additional-features",
       "#matrix",
-
       "#performance",
+      // oracle-change: The standalone reader has its own timing destination.
+      "#psd-reader",
       "#reports",
     ]),
   );
@@ -487,12 +528,16 @@ it("links FigCraft’s scorecard to the matching measurements", async () => {
   const grid = scoreGrid("figma");
   ok(grid);
   const view = render(<GroupQuickReview group={grid} slug="figma" />);
-  // oracle-change: Online and local exports are not interchangeable speed tests.
+  // oracle-change: Display the SVG medians without grading different export methods.
   expect(
     view
       .getAllByRole("link", { name: /Performance/ })
       .map((el) => el.textContent),
-  ).toEqual(["Performance—", "Performance—", "Performance—"]);
+  ).toEqual([
+    "PerformanceSVG export63.32 ms",
+    "PerformanceSVG export459.32 ms",
+    "PerformanceSVG export30.13 ms",
+  ]);
   expect(view.queryByText(/median exports/)).toBeNull();
 });
 it.each(["lightroom", "illustrator", "tldraw"])(

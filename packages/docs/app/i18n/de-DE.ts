@@ -11,10 +11,10 @@ const deDE = {
     compare: "Vergleichen",
     diagram: {
       title: "tldraw und Excalidraw im Vergleich",
-      test: "Die Pfeile blieben verbunden, alle drei Flächen wurden grau",
+      test: "Kompatibilität der Zwischenablage",
       steps:
         "Öffne eine der Dateien im passenden Editor und verschiebe das Feld „Triage“. Beide Pfeile sollten sich mitbewegen. Wir haben die drei Kästen aus Excalidraw in tldraw kopiert, beide Zeichnungen gespeichert und erneut geöffnet. Alle drei Beschriftungen blieben erhalten. Auch beim Verschieben um 130 px folgten beide Pfeile.",
-      colors: "Wenn Farben eine Bedeutung haben",
+      colors: "Füllfarben",
       fix: "Die blauen, violetten und grünen Flächen wurden in tldraw alle grau. Wir haben in Excalidraw nur die Füllfarben geändert und erneut kopiert. Diesmal blieben alle drei Farben unterscheidbar. Wenn Farben einen Status anzeigen, behalte auch die Beschriftungen bei.",
       original: "Original in Excalidraw",
       imported: "Nach dem Einfügen in tldraw",

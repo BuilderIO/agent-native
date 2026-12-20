@@ -59,15 +59,17 @@ function Mark({ status }: { status: Status }) {
 const sourceLink =
   "inline-flex items-center gap-1 text-sm text-[var(--b-text-primary)] underline underline-offset-4";
 import type { Comparison } from "./store-alternatives-data";
-import { AppIcon } from "./store-tiles";
+import { EditorLabel } from "./store-editor-label";
 export function FeatureReport({
   slug,
   guide,
   grid,
+  showIntro = true,
 }: {
   slug: string;
   guide?: Comparison | undefined;
   grid?: FeatureGrid | undefined;
+  showIntro?: boolean;
 }) {
   const report = grid ?? featureReport(slug);
   const [expanded, setExpanded] = useState<string[]>([]);
@@ -103,7 +105,7 @@ export function FeatureReport({
           {reportCopy.heading}
         </h2>
       </div>
-      {featureIntros[slug] && (
+      {showIntro && featureIntros[slug] && (
         <p className="mt-3 mb-5 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
           <Highlights text={featureIntros[slug]} />
         </p>
@@ -170,58 +172,32 @@ export function FeatureReport({
                   Feature
                 </th>
                 {apps.map((name, i) => {
-                  const app = guide?.apps.find((a) => a.name === name);
+                  const app = guide?.apps.find(
+                    (a) => a.name === name || a.name === name + " Browser",
+                  );
                   const pair = slug === "figma" || slug === "photoshop";
+                  const href =
+                    pair && i === 2
+                      ? "/apps/store/" + name.toLowerCase() + "/"
+                      : app && !pair && !grid
+                        ? "#option-" + app.id
+                        : undefined;
+                  const label = <EditorLabel name={name} />;
                   return (
                     <th
                       key={name}
                       scope="col"
-                      className="px-0.5 py-3 text-center align-top text-xs font-medium [overflow-wrap:anywhere] sm:align-middle sm:text-sm md:text-base [&>a]:max-sm:flex-col [&>span]:max-sm:flex-col [&>*]:max-w-full"
+                      className="px-0.5 py-3 text-center align-top text-xs font-medium [overflow-wrap:anywhere] sm:align-middle sm:text-sm md:text-base [&>a>span]:max-sm:flex-col [&>span]:max-sm:flex-col [&>*]:max-w-full"
                     >
-                      {pair && i === 2 ? (
+                      {href ? (
                         <a
-                          className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
-                          href={"/apps/store/" + name.toLowerCase() + "/"}
+                          className="inline-flex underline-offset-4 hover:underline"
+                          href={href}
                         >
-                          <img
-                            decoding="async"
-                            loading="lazy"
-                            className="size-5"
-                            src={
-                              "/store-preview/icons/" +
-                              name.toLowerCase() +
-                              ".svg"
-                            }
-                            alt=""
-                          />
-                          {name}
-                        </a>
-                      ) : app && (pair || grid) ? (
-                        <span className="inline-flex items-center gap-2">
-                          <AppIcon app={app} size={22} />
-                          {name}
-                        </span>
-                      ) : app ? (
-                        <a
-                          className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
-                          href={"#option-" + app.id}
-                        >
-                          <AppIcon app={app} size={22} />
-                          {name}
+                          {label}
                         </a>
                       ) : (
-                        <span className="inline-flex items-center gap-2">
-                          {guide && (pair || i === 0) && (
-                            <img
-                              decoding="async"
-                              loading="lazy"
-                              className="size-5 rounded"
-                              alt=""
-                              src={"/store-preview/brands/" + slug + ".png"}
-                            />
-                          )}
-                          {name}
-                        </span>
+                        label
                       )}
                     </th>
                   );

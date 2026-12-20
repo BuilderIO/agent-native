@@ -7,6 +7,7 @@ import {
   months,
   through,
 } from "./store-development";
+import { EditorLabel } from "./store-editor-label";
 
 const text = {
   active: "active weeks",
@@ -71,7 +72,7 @@ function Chart({
       <div>
         <div className="flex items-baseline justify-between gap-2">
           <a href={item.url} className={"font-medium " + link}>
-            {item.name}
+            <EditorLabel name={item.name} />
           </a>
           <span className={"text-xl font-semibold " + colors[item.grade]}>
             {item.grade}

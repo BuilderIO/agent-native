@@ -813,7 +813,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [13, 3, 9],
+            counts: [26, 18, 18],
           },
         ],
         takeaway:
@@ -826,7 +826,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [14, 4, 7],
+            counts: [26, 13, 16],
           },
         ],
         takeaway:
@@ -1343,27 +1343,17 @@ const reports: Partial<Record<string, Fieldwork>> = {
       {
         name: "ChatGPT",
         period: "2023–2026",
-        sources: [
-          {
-            label: "Hacker News",
-            counts: [8, 6, 6],
-          },
-        ],
+        sources: [{ label: "Hacker News", counts: [20, 11, 23] }],
         takeaway:
-          "Users found **outlining and planning** useful for everything from fiction to travel itineraries. Technical answers were less consistent, with reports of **invented functions**, invalid syntax and repeated mistakes on specific programming questions.",
+          "Several people used ChatGPT to plan trips, outline fiction or study papers. Some built working software in Canvas, while others had to correct invented functions or syntax errors. Long conversations could slow down, and people had trouble finding old chats in a crowded sidebar.",
         href: "chatgpt.md",
       },
       {
         name: "Open WebUI",
         period: "2024–2026",
-        sources: [
-          {
-            label: "Hacker News",
-            counts: [9, 3, 8],
-          },
-        ],
+        sources: [{ label: "Hacker News", counts: [23, 15, 17] }],
         takeaway:
-          "Users liked reaching **local models** remotely and switching to hosted providers mid-conversation. One team found deployment straightforward, while others struggled with **large downloads**, model configuration and connecting external services.",
+          "People used Open WebUI to share a home server with family, give teams access to several models and switch providers mid-conversation. Some connected to Ollama with a single command. Others struggled with large downloads, model settings or unreliable integrations.",
         href: "open-webui.md",
       },
     ],
@@ -1446,7 +1436,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       scope:
-        "A local script supplied the exact tool calls and the fix. These times include startup and shutdown. No AI model ran.",
+        "We measured command-line tasks from launch to exit. Both clients received the same scripted instructions. No AI model ran. We haven’t measured typing latency in either desktop app.",
       metric: "Scripted CLI speed",
       summary:
         "Both clients **returned the right release tag and applied the same one-line fix** in every measured round. OpenCode also requested a title on each run.",
@@ -1458,11 +1448,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
           app: "Claude Code",
           tasks: [
             {
-              task: "Read a release tag",
+              task: "Find a version number in a file",
               ms: [89.036, 86.977, 85.683, 89.384, 86.766, 96.058],
             },
             {
-              task: "Apply a one-line shipping fix",
+              task: "Fix a free shipping rule",
               ms: [118.283, 92.205, 108.227, 96.517, 93.505, 94.42],
             },
           ],
@@ -1471,11 +1461,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
           app: "OpenCode",
           tasks: [
             {
-              task: "Read a release tag",
+              task: "Find a version number in a file",
               ms: [1167.507, 1023.047, 1098.671, 1034.083, 1098.987, 1064.013],
             },
             {
-              task: "Apply a one-line shipping fix",
+              task: "Fix a free shipping rule",
               ms: [1076.889, 1158.188, 1201.99, 1251.588, 1185.717, 1221.777],
             },
           ],
@@ -1617,27 +1607,17 @@ const reports: Partial<Record<string, Fieldwork>> = {
       {
         name: "Conductor",
         period: "2025–2026",
-        sources: [
-          {
-            label: "Hacker News",
-            counts: [13, 2, 5],
-          },
-        ],
+        sources: [{ label: "Hacker News", counts: [19, 5, 10] }],
         takeaway:
-          "Developers liked creating and cleaning up **parallel worktrees** and seeing which agents needed review without juggling terminal tabs. **Docker port collisions**, virtual machine integration and limited fit with WSL complicated some development setups.",
+          "Developers used Conductor to give each agent its own worktree and copy local settings into each workspace. Some had trouble with Docker ports or with changes that spanned several repositories.",
         href: "conductor.md",
       },
       {
         name: "T3 Code",
         period: "2026",
-        sources: [
-          {
-            label: "Hacker News",
-            counts: [15, 2, 3],
-          },
-        ],
+        sources: [{ label: "Hacker News", counts: [20, 2, 3] }],
         takeaway:
-          "Users valued **switching models and providers** within conversations and checking agents across machines from a phone. Some found the interface rigid or missed **desktop features**, including easier worktree cleanup.",
+          "Developers liked switching providers mid-conversation and snoozing threads to keep track of parallel work. Some missed desktop features or found the layout too rigid.",
         href: "t3-code.md",
       },
     ],
@@ -2145,11 +2125,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "Dropbox",
-        period: "2019–2026",
+        period: "2009–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [16, 1, 9],
+            counts: [26, 9, 24],
           },
         ],
         takeaway:
@@ -2158,11 +2138,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
       },
       {
         name: "Syncthing",
-        period: "2022–2026",
+        period: "2014–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [20, 5, 3],
+            counts: [41, 11, 5],
           },
         ],
         takeaway:
@@ -2346,17 +2326,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
         name: "GridCraft",
         period: "2026",
         sources: [
-          {
-            label: "GitHub",
-            counts: [0, 0, 47],
-          },
-          {
-            label: "Hacker News",
-            counts: [2, 2, 0],
-          },
+          { label: "GitHub", counts: [0, 0, 47] },
+          { label: "Reddit", counts: [4, 5, 13] },
+          { label: "Hacker News", counts: [2, 2, 0] },
         ],
         takeaway:
-          "Users like the **quick startup** and familiar controls for everyday spreadsheets. GitHub issues dominate this sample and skew toward failures. Reports describe pasted tables losing their structure and **formulas turning into values** between windows.",
+          "Users like the quick startup and familiar controls for everyday spreadsheets. People working with bank statements and tax forms ran into problems with dates and decimal commas. Others saw column widths change when opening Excel files.",
         href: "gridcraft.md",
       },
       {
@@ -2493,11 +2468,15 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "Final Cut Pro",
-        period: "2026",
+        period: "2011–2026",
         sources: [
           {
             label: "Mac App Store",
             counts: [11, 6, 5],
+          },
+          {
+            label: "Hacker News",
+            counts: [21, 10, 12],
           },
         ],
         takeaway:
@@ -3179,35 +3158,21 @@ const reports: Partial<Record<string, Fieldwork>> = {
       {
         name: "Google Docs",
         period: "2009–2026",
-        sources: [
-          {
-            label: "Hacker News",
-            counts: [6, 6, 9],
-          },
-        ],
+        sources: [{ label: "Hacker News", counts: [22, 13, 22] }],
         takeaway:
-          "Teams value **live collaboration** and easy sharing for proposals and everyday drafts. Writers report slow loading, inconsistent search and extra work formatting **code, figures and references**, sometimes finishing formal documents in Word.",
+          "Writers liked reviewing a draft together, especially when an editor could suggest changes without creating another copy. Some finished in Word for citations or page layout. One team ran into broken paragraph numbering while negotiating a contract in DOCX format.",
         href: "google-docs.md",
       },
       {
         name: "WordCraft",
         period: "2026",
         sources: [
-          {
-            label: "GitHub",
-            counts: [0, 1, 41],
-          },
-          {
-            label: "Reddit",
-            counts: [1, 0, 0],
-          },
-          {
-            label: "Hacker News",
-            counts: [5, 2, 1],
-          },
+          { label: "GitHub", counts: [0, 1, 41] },
+          { label: "Reddit", counts: [15, 12, 12] },
+          { label: "Hacker News", counts: [5, 3, 1] },
         ],
         takeaway:
-          "Users praise **quick startup** and easy PDF creation. Most reports come from GitHub issues, which skew toward failures. Writers opening Word files describe **clipped tables**, changed column widths and page counts that differ from Word.",
+          "Writers like the quick startup and familiar controls. Some moved documents between Word and WordCraft with tables intact. Others found that comments disappeared, drawings shifted or a thesis gained a page.",
         href: "wordcraft.md",
       },
     ],
@@ -3304,7 +3269,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [14, 2, 6],
+            counts: [16, 12, 19],
           },
         ],
         takeaway:
@@ -3317,7 +3282,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [17, 2, 3],
+            counts: [34, 13, 5],
           },
         ],
         takeaway:
@@ -3439,14 +3404,9 @@ const reports: Partial<Record<string, Fieldwork>> = {
       {
         name: "Google Sheets",
         period: "2013–2026",
-        sources: [
-          {
-            label: "Hacker News",
-            counts: [8, 3, 9],
-          },
-        ],
+        sources: [{ label: "Hacker News", counts: [26, 6, 27] }],
         takeaway:
-          "Shared budgets and trackers stay current through **simultaneous editing**, while pivot tables and QUERY help people explore data themselves. **Large files** draw repeated complaints about crashes, failed CSV imports and embedded datasets disrupting pages.",
+          "Teams used shared sheets to keep budgets current and let colleagues explore data with pivot tables. A household budget with eight tabs opened in under two seconds for one person. Others waited on formulas that pulled data from dozens of sheets or saw large CSV imports stall.",
         href: "google-sheets.md",
       },
       {
@@ -4495,11 +4455,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "Notion",
-        period: "2016–2025",
+        period: "2016–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [9, 8, 7],
+            counts: [15, 21, 13],
           },
         ],
         takeaway:
@@ -4516,7 +4476,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
           {
             label: "Hacker News",
-            counts: [0, 0, 1],
+            counts: [0, 1, 1],
           },
         ],
         takeaway:
@@ -4533,7 +4493,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
           {
             label: "Hacker News",
-            counts: [10, 2, 0],
+            counts: [16, 5, 2],
           },
         ],
         takeaway:
@@ -5364,17 +5324,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
         name: "DeckCraft",
         period: "2026",
         sources: [
-          {
-            label: "GitHub",
-            counts: [0, 1, 40],
-          },
-          {
-            label: "Hacker News",
-            counts: [2, 0, 0],
-          },
+          { label: "GitHub", counts: [0, 1, 40] },
+          { label: "Reddit", counts: [1, 0, 0] },
+          { label: "Hacker News", counts: [2, 0, 0] },
         ],
         takeaway:
-          "Users report success editing PowerPoint files and **printing simple decks to PDF**. GitHub issues dominate this sample and skew toward failures. Presenters describe **video playback** problems and slides that stop advancing with the space bar.",
+          "One presenter switched from Google Slides after creating and presenting a deck full screen. Others edited PowerPoint files and printed simple slides to PDF. Reported problems include videos that would not play and slides that stopped advancing with the space bar.",
         href: "deckcraft.md",
       },
       {
@@ -5495,7 +5450,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
           {
             label: "Hacker News",
-            counts: [1, 0, 3],
+            counts: [14, 9, 20],
           },
         ],
         takeaway:
@@ -6474,10 +6429,16 @@ const reports: Partial<Record<string, Fieldwork>> = {
           name: "Connected arrows",
           id: "connected-arrows",
           values: ["verified", "verified"],
-          note: "Both attach arrows to shapes. Excalidraw also lets you label a connector and give it right-angle bends.",
+          note: "After we reloaded our Plan → Review → Ship board offline, both editors kept each end of both arrows attached to the correct box.",
           sources: [
-            "https://tldraw.dev/blog/whats-new-2025",
-            "https://github.com/excalidraw/excalidraw",
+            evidenceUrl.replace(
+              "/README.md",
+              "/fieldwork/boards/flow.md#board-reload",
+            ),
+            evidenceUrl.replace(
+              "/README.md",
+              "/fieldwork/boards/flow.md#board-reload",
+            ),
           ],
         },
         {
@@ -6494,27 +6455,40 @@ const reports: Partial<Record<string, Fieldwork>> = {
           name: "Image export",
           id: "image-export",
           values: ["verified", "verified"],
-          note: "Both export PNG and SVG. Save an editable file too if the next person needs to move individual shapes.",
+          note: "Both PNGs looked unchanged offline. The tldraw SVG included its handwriting font. The Excalidraw SVG showed plain text until we supplied the font separately.",
           sources: [
-            "https://tldraw.dev/sdk-features/image-export",
-            "https://github.com/excalidraw/excalidraw",
+            evidenceUrl.replace(
+              "/README.md",
+              "/fieldwork/boards/flow.md#standalone-images",
+            ),
+            evidenceUrl.replace(
+              "/README.md",
+              "/fieldwork/boards/flow.md#standalone-images",
+            ),
           ],
         },
       ],
     },
     trial: {
+      scope:
+        "On a board with 96 rectangles, **tldraw exported the PNG faster** and **Excalidraw reloaded faster** in all six pairs. Both restored every rectangle offline with its original ID and position.",
+      metric: "Export and reload speed",
       summary:
-        "tldraw and Excalidraw **restored the sketch after a refresh** in the same browser without sign-in. Neither result establishes cross-device access.",
+        "We timed the full export from opening the menu through decoding the saved PNG. Excalidraw already showed a preview when its download button appeared. From that point on, it finished faster in every pair.",
       method:
-        "December 19, 2026 · Apple M4 Max · Chromium 159 · Three runs per web editor under heavy, uncontrolled background load. The timer covered placing three labels and drawing two arrows in tldraw (build kjZdSszi) and Excalidraw (build 9_ZP4zcW). Automation paused for 100 ms per label. We reloaded after timing and checked that all five objects were still visible. The small timing gap is inconclusive.",
-      source: "db/README.md",
+        "December 20, 2026 · Apple M2 Pro · Chromium Headless 156 · tldraw 5.7.0 and Excalidraw 6917251. We alternated which editor went first in signed-out sessions with a warm cache and network access blocked. We excluded drawing from the grade because replaying the same inputs on a static image took about 99% as long. The screenshots show a separate five-object check from December 19 on an M4 Max in Chromium 159.",
+      source: "boards/README.md",
       runs: [
         {
           app: "tldraw",
           tasks: [
             {
-              task: "Draw three labels and two arrows",
-              ms: [826, 843, 866],
+              task: "Export 96 rectangles as PNG",
+              ms: [330.172, 350.735, 340.087, 354.022, 363.86, 356.265],
+            },
+            {
+              task: "Reload 96 rectangles from a warm cache",
+              ms: [255.452, 248.265, 265.985, 266.524, 268.152, 254.718],
             },
           ],
         },
@@ -6522,8 +6496,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
           app: "Excalidraw",
           tasks: [
             {
-              task: "Draw three labels and two arrows",
-              ms: [788, 803, 861],
+              task: "Export 96 rectangles as PNG",
+              ms: [544.486, 540.361, 546.122, 549.116, 541.739, 546.366],
+            },
+            {
+              task: "Reload 96 rectangles from a warm cache",
+              ms: [146.722, 149.289, 148.717, 147.385, 149.186, 146.736],
             },
           ],
         },
@@ -6782,7 +6760,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [15, 4, 1],
+            counts: [34, 21, 2],
           },
         ],
         takeaway:
@@ -6799,7 +6777,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
           {
             label: "Hacker News",
-            counts: [10, 2, 0],
+            counts: [16, 5, 2],
           },
         ],
         takeaway:
@@ -6893,28 +6871,28 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "Warp",
-        period: "2022–2026",
+        period: "April 2022–October 2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [9, 4, 7],
+            counts: [23, 12, 19],
           },
         ],
         takeaway:
-          "Users liked **editing commands** with familiar shortcuts, fast completions and grouped output. Several balked at **sign-in prompts**, while others found agent features distracting enough to disable them or switch terminals.",
+          "Users liked **editing long commands** with familiar shortcuts, fast completions and output grouped by command. Some used AI to recall syntax. Others objected to new tabs opening in agent mode or switched terminals over sign-in prompts, high memory use or conflicts with their shell settings.",
         href: "warp.md",
       },
       {
         name: "Ghostty",
-        period: "2024–2026",
+        period: "August 2024–November 2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [10, 6, 4],
+            counts: [23, 19, 17],
           },
         ],
         takeaway:
-          "Users praised **fast rendering** and a native feel across macOS and Linux. **Searching terminal output** was a recurring frustration in the versions people tried, even as some noticed improvements.",
+          "Users praised **fast rendering** on macOS and Linux and liked opening a terminal with one shortcut. Some Linux users reported slow starts or crashes. Others saw rendering glitches or high memory use. Several missed output search in earlier versions, though some saw it improve.",
         href: "ghostty.md",
       },
     ],
@@ -7077,21 +7055,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
         name: "WordCraft",
         period: "2026",
         sources: [
-          {
-            label: "GitHub",
-            counts: [0, 1, 41],
-          },
-          {
-            label: "Reddit",
-            counts: [1, 0, 0],
-          },
-          {
-            label: "Hacker News",
-            counts: [5, 2, 1],
-          },
+          { label: "GitHub", counts: [0, 1, 41] },
+          { label: "Reddit", counts: [15, 12, 12] },
+          { label: "Hacker News", counts: [5, 3, 1] },
         ],
         takeaway:
-          "Users praise **quick startup** and easy PDF creation. Most reports come from GitHub issues, which skew toward failures. Writers opening Word files describe **clipped tables**, changed column widths and page counts that differ from Word.",
+          "Writers like the quick startup and familiar controls. Some moved documents between Word and WordCraft with tables intact. Others found that comments disappeared, drawings shifted or a thesis gained a page.",
         href: "wordcraft.md",
       },
     ],

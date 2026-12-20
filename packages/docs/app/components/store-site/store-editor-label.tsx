@@ -1,9 +1,12 @@
+import { alternatives } from "./store-alternatives-data";
 import { pilotIds, productIcon } from "./store-community-data";
+import { storeApps } from "./store-content";
 
-const officeIcons: Partial<Record<string, string>> = {
-  GridCraft: "icons/gridcraft.png",
-  WordCraft: "icons/wordcraft.png",
-  DeckCraft: "icons/deckcraft.png",
+const aliases: Partial<Record<string, string>> = {
+  "PhotoCraft web": "PhotoCraft",
+  "Photoshop desktop": "Photoshop",
+  Mermaid: "Mermaid Live Editor",
+  "code-server (browser editor)": "VS Code (OSS)",
 };
 
 export function EditorLabel({
@@ -13,17 +16,28 @@ export function EditorLabel({
 }: {
   name: string;
   label?: string;
-  compact?: boolean;
+  compact?: boolean | "inline";
 }) {
-  const id = pilotIds[name];
-  const icon = id ? productIcon(id) : officeIcons[name];
-  if (!icon) throw new Error("Missing editor icon for " + name);
+  const product = aliases[name] ?? name;
+  const id = pilotIds[product];
+  const app = storeApps.find(
+    (a) => a.name === product || a.name === product + " Browser",
+  );
+  const guide = alternatives.find((g) => g.name === product);
+  const icon = id
+    ? productIcon(id)
+    : app
+      ? "icons/" + app.icon
+      : guide
+        ? "brands/" + guide.slug + ".png"
+        : undefined;
+  if (!icon) return <span>{label}</span>;
   const size = compact ? 16 : 20;
   return (
     <span
       className={
-        "inline-flex max-w-full items-center justify-center gap-1.5 align-middle " +
-        (compact ? "flex-col sm:flex-row" : "")
+        "inline-flex max-w-full items-center gap-1.5 align-middle " +
+        (compact === true ? "flex-col sm:flex-row" : "")
       }
     >
       <img
@@ -33,10 +47,12 @@ export function EditorLabel({
         decoding="async"
         width={size}
         height={size}
-        className="shrink-0 rounded-[20%] object-contain"
-        style={{ width: size, height: size }}
+        className={
+          (compact ? "size-4 " : "size-5 ") +
+          "shrink-0 rounded-[20%] object-contain"
+        }
       />
-      <span>{label}</span>
+      {label}
     </span>
   );
 }

@@ -1,4 +1,3 @@
-import { IconArrowLeft } from "@tabler/icons-react";
 import { Link } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
@@ -13,19 +12,18 @@ export function StoreBenchmarkMethodology() {
       <PageSection gridLines="edges" className="overflow-clip!">
         <GridInner className="flex flex-col gap-10 px-[var(--b-hero-px)] py-10">
           <header>
-            <Link
-              to={path(benchmarkIndex.path)}
-              className="inline-flex items-center gap-2 text-sm"
-            >
-              <IconArrowLeft size={16} aria-hidden />
-              {benchmarkIndex.title}
-            </Link>
-            <h1 className="mt-8 mb-0 max-w-[19ch] text-balance text-[clamp(2.5rem,4.6vw,4.25rem)] font-medium leading-[1.05] tracking-[-0.045em]">
+            <h1 className="m-0 max-w-[19ch] text-balance text-[clamp(2.5rem,4.6vw,4.25rem)] font-medium leading-[1.05] tracking-[-0.045em]">
               {benchmarkMethodology.title}
             </h1>
             <p className="mt-4 mb-0 max-w-[68ch] text-lg leading-relaxed text-[var(--b-text-secondary)]">
               {methodologyIntro}
             </p>
+            <Link
+              to={path(benchmarkIndex.path)}
+              className="mt-5 inline-block text-sm font-medium underline! underline-offset-4"
+            >
+              {benchmarkIndex.title}
+            </Link>
           </header>
           {methodSections.map(({ id, heading, rows }) => (
             <section key={id} id={id} className="min-w-0 scroll-mt-24">

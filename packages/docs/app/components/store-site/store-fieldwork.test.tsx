@@ -28,7 +28,8 @@ it("withholds scores for issue-only samples", () => {
   assert.isDefined(reports);
   expect(v.getByText(/28 reports/)).toBeTruthy();
   expect(reports.getAttribute("href")).toBe("#reports");
-  expect(v.getByRole("heading", { name: "What users are saying" }).id).toBe(
+  // oracle-change: use the section name in navigation and headings.
+  expect(v.getByRole("heading", { name: "User feedback" }).id).toBe(
     "sentiment",
   );
   expect(reports.textContent).not.toContain("/100");
@@ -111,25 +112,37 @@ it("separates support, elapsed time and sample size on the scorecard", () => {
       (card) => card.getByLabelText("Feature coverage grade").textContent,
     ),
   ).toEqual(["B", "C", "A"]);
-  for (const card of [a, b, c]) {
-    expect(card.getByRole("link", { name: /Performance/ }).textContent).toBe(
-      "Performance—",
-    );
-  }
+  // oracle-change: A single task still has a measurable median even when no grade is assigned.
+  expect(
+    [a, b, c].map(
+      (card) => card.getByRole("link", { name: /Performance/ }).textContent,
+    ),
+  ).toEqual([
+    "PerformanceOpen a drawing300 ms",
+    "PerformanceOpen a drawing600 ms",
+    "PerformanceOpen a drawing900 ms",
+  ]);
   expect(
     [a, b, c].map(
       (card) => card.getByRole("link", { name: /Sentiment/ }).textContent,
     ),
   ).toEqual(["Sentiment85/100", "Sentiment—", "Sentiment—"]);
-  expect(view.queryByText(/300 ms/)).toBeNull();
 });
 
 it("requires the same repeated task for every product in a speed comparison", () => {
   const trial = storeFieldwork("en-US", "tldraw")?.trial;
   assert.isDefined(trial);
-  expect(
-    matchedTasks(["Excalidraw", "tldraw"], trial).map((row) => row.values),
-  ).toEqual([[803, 843]]);
+  // oracle-change: Only full PNG export and warm reload have six comparable pairs. Drawing was driver-bound.
+  expect(matchedTasks(["Excalidraw", "tldraw"], trial)).toEqual([
+    {
+      task: "Export 96 rectangles as PNG",
+      values: [expect.closeTo(545.304, 4), expect.closeTo(352.3785, 4)],
+    },
+    {
+      task: "Reload 96 rectangles from a warm cache",
+      values: [expect.closeTo(148.051, 4), expect.closeTo(260.7185, 4)],
+    },
+  ]);
   expect(matchedTasks(["Excalidraw", "tldraw", "Miro"], trial)).toEqual([]);
   expect(matchedTasks(["tldraw"], trial)).toEqual([]);
   expect(
@@ -188,6 +201,9 @@ it.each([
     expect(view.container.querySelectorAll("[style*=width]")).toHaveLength(
       paired ? 2 : 0,
     );
+    for (const value of view.getAllByRole("definition")) {
+      expect(value.closest("details")).toBeNull();
+    }
     expect(data.trial.local?.runs.map((run) => run.ms.length)).toEqual(
       paired ? [5, 5] : undefined,
     );
@@ -214,6 +230,21 @@ it.each([
     );
   },
 );
+
+it("labels a scoped run once without listing it as missing", () => {
+  const trial = storeFieldwork("en-US", "tinypng")?.trial;
+  assert.isDefined(trial);
+  const view = render(
+    <WorkflowTrial names={["TinyPNG", "Squoosh"]} trial={trial} />,
+  );
+  expect(view.getByText(/No comparable timing for TinyPNG\./)).toBeTruthy();
+  expect(
+    view
+      .getAllByRole("term")
+      .some((el) => el.textContent.includes("Squoosh with Limit size")),
+  ).toBe(true);
+  expect(view.queryByRole("figure")).toBeNull();
+});
 
 it("shows only FilmCraft’s export results on the CapCut page", () => {
   const trial = storeFieldwork("en-US", "capcut")?.trial;
@@ -252,7 +283,7 @@ it("keeps additional tasks outside a matched comparison and withholds invalid me
           ...run,
           tasks: [
             ...run.tasks,
-            { task: "Export", ms: i ? [0, 2, 3] : [1, 2, 3] },
+            { task: "Print", ms: i ? [0, 2, 3] : [1, 2, 3] },
           ],
         })),
       }}
@@ -260,16 +291,25 @@ it("keeps additional tasks outside a matched comparison and withholds invalid me
   );
   const matched = view.getByRole("figure");
   const separate = view.getByRole("term");
-  expect(matched.querySelectorAll("[style*=width]")).toHaveLength(2);
+  // oracle-change: Both matched tasks show two bars, with six submillisecond-precision samples per series.
+  expect(matched.querySelectorAll("[style*=width]")).toHaveLength(4);
   const details = view.getByText("Methodology").closest("details");
+  const milliseconds = new Intl.NumberFormat("en-US", {
+    maximumFractionDigits: 2,
+  });
   for (const { tasks } of trial.runs)
-    for (const { ms } of tasks)
+    for (const { ms } of tasks) {
+      expect(ms).toHaveLength(6);
       expect(details?.textContent).toContain(
-        ms.map((t) => t + " ms").join(" · "),
+        ms.map((t) => milliseconds.format(t) + " ms").join(" · "),
       );
-  expect(matched.textContent).toContain("Draw three labels and two arrows");
-  expect(matched.textContent).not.toContain("Export");
-  expect(separate.textContent).toContain("tldrawExport");
+    }
+  expect(matched.textContent).toContain("Export 96 rectangles as PNG");
+  expect(matched.textContent).toContain(
+    "Reload 96 rectangles from a warm cache",
+  );
+  expect(matched.textContent).not.toContain("Print");
+  expect(separate.textContent).toContain("tldrawPrint");
   expect(separate.textContent).not.toContain("Excalidraw");
 });
 

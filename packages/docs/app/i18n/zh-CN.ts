@@ -11,10 +11,10 @@ const zhCN = {
     compare: "比较",
     diagram: {
       title: "tldraw 与 Excalidraw 对比",
-      test: "箭头仍连着方框，三种填充色都变成了灰色",
+      test: "剪贴板兼容性",
       steps:
         "用对应的编辑器打开任一文件，拖动“Triage”方框。两支箭头应该会跟着移动。我们将三个方框从 Excalidraw 复制到 tldraw，分别保存两张图后重新打开。三个标签都保留了下来，方框移动 130 像素时，两支箭头也随之移动。",
-      colors: "当颜色代表不同含义时",
+      colors: "填充颜色",
       fix: "原来的蓝色、紫色和绿色填充在 tldraw 中都变成了灰色。我们只在 Excalidraw 中更改了填充色，然后重新复制。这次三种颜色依然可以区分。如果用颜色表示状态，建议同时保留文字标签。",
       original: "Excalidraw 原图",
       imported: "粘贴到 tldraw 后",

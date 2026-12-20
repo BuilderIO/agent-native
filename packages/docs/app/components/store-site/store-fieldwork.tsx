@@ -1,7 +1,14 @@
 import { PooledBreakdown } from "./store-community";
+import { isSupportSource } from "./store-community-data";
 import { DataDate } from "./store-data-date";
+import { EditorLabel } from "./store-editor-label";
 import { TimingChart, TimingSection } from "./store-editor-timing";
 import { Highlights } from "./store-highlights";
+import {
+  validSeries,
+  medianMs,
+  missingTimings,
+} from "./store-performance-reading";
 import type { FeatureGrid } from "./store-photo-report-data";
 
 export type Trial = {
@@ -36,26 +43,6 @@ export type Fieldwork = {
 
 type Measurement = Trial["runs"][number]["tasks"][number];
 
-function validSeries({ ms, attempts }: Pick<Measurement, "ms" | "attempts">) {
-  return (
-    ms.length > 0 &&
-    ms.every((t) => Number.isFinite(t) && t > 0) &&
-    (attempts === undefined ||
-      (Number.isInteger(attempts) && attempts >= ms.length))
-  );
-}
-
-export function medianMs(ms: number[]) {
-  if (!validSeries({ ms })) throw new Error("Invalid task measurement");
-  const times = [...ms].sort((a, b) => a - b);
-  const mid = Math.floor(times.length / 2);
-  const low = times.at(Math.floor((times.length - 1) / 2)),
-    high = times.at(mid);
-  if (low === undefined || high === undefined)
-    throw new Error("Missing median");
-  return (low + high) / 2;
-}
-
 export function matchedTasks(names: readonly string[], trial: Trial) {
   if (names.length < 2) return [];
   const tasks = names.map(
@@ -69,6 +56,19 @@ export function matchedTasks(names: readonly string[], trial: Trial) {
       return samples && samples.length >= 3 ? [medianMs(samples)] : [];
     });
     return values.length === names.length ? [{ task, values }] : [];
+  });
+}
+
+export function speedRatios(names: readonly string[], trial?: Trial) {
+  const rows = trial ? matchedTasks(names, trial) : [];
+  return names.map((_, i) => {
+    if (rows.length < 2) return null;
+    const ratios = rows.map(({ values }) => {
+      const time = values.at(i);
+      if (time === undefined) throw new Error("Missing matched time");
+      return time / Math.min(...values);
+    });
+    return medianMs(ratios);
   });
 }
 
@@ -124,9 +124,7 @@ export function WorkflowTrial({
       !names.includes(app) ||
       !rows.some((row) => row.task === measurement.task),
   );
-  const missing = names.filter(
-    (name) => !samples.some(({ app }) => app === name),
-  );
+  const missing = missingTimings(names, trial);
   const scope = missing.length
     ? copy.missing +
       new Intl.ListFormat("en").format(missing) +
@@ -160,7 +158,7 @@ export function WorkflowTrial({
   );
   return (
     <TimingSection
-      heading={copy.timing}
+      heading={trial.metric ?? copy.timing}
       summary={
         local
           ? copy.local + " " + local.scope
@@ -181,12 +179,6 @@ export function WorkflowTrial({
               {run.app} · {local.task} · {run.ms.join(" · ")} ms
             </p>
           ))}
-          {local && (
-            <>
-              <p>{copy.web}</p>
-              {observations}
-            </>
-          )}
           <p>{trial.method}</p>
           {samples.map(({ app, measurement }) => (
             <p key={app + measurement.task}>
@@ -212,18 +204,20 @@ export function WorkflowTrial({
         />
       )}
       {rows.length > 0 && <TimingChart names={[...names]} rows={rows} />}
-      {rows.length > 0 && separate.length > 0 && (
-        <p className="text-sm text-[var(--b-text-secondary)]">{copy.extra}</p>
+      {(local || rows.length > 0) && separate.length > 0 && (
+        <p className="text-sm text-[var(--b-text-secondary)]">
+          {local ? copy.web : copy.extra}
+        </p>
       )}
-      {!local && observations}
+      {observations}
     </TimingSection>
   );
 }
 
 const copy = {
-  heading: "What users are saying", // i18n-ignore: English editorial edition only.
+  heading: "User feedback", // i18n-ignore: English editorial edition only.
   context:
-    "The counts include GitHub issues and Super User questions. We exclude both from scores because people go there for help. The scores reflect the comments we found.",
+    "The totals include support requests. We exclude them from scores because support forums attract more complaints.",
   timing: "Performance comparison",
   local:
     "Five saves or exports per app on the same M4 Max. We timed the final action through file validation. **Office ran natively on Mac** and the Craft app ran locally in headless Chrome. Different automation and download steps affect the times.",
@@ -246,6 +240,9 @@ const copy = {
 };
 
 export function FieldFeedback({ feedback }: { feedback: Feedback[] }) {
+  const hasSupport = feedback.some((item) =>
+    item.sources.some((source) => isSupportSource(source.label)),
+  );
   return (
     <section
       id="reports"
@@ -257,18 +254,21 @@ export function FieldFeedback({ feedback }: { feedback: Feedback[] }) {
       >
         {copy.heading}
       </h2>
-      <p className="my-4 lg:max-w-[75%] text-[var(--b-text-secondary)]">
-        {copy.context}
-      </p>
+      {hasSupport && (
+        <p className="my-4 lg:max-w-[75%] text-[var(--b-text-secondary)]">
+          {copy.context}
+        </p>
+      )}
       <div className="mt-5 grid gap-7 md:grid-cols-2">
-        {feedback.map(({ name, href, sources, takeaway, period }) => (
+        {feedback.map(({ name, href, sources, takeaway }) => (
           <article
             key={name}
             className="min-w-0 border-t border-[var(--b-border-subtle)] pt-4"
           >
-            <h3 className="mt-0 text-lg font-medium">{name}</h3>
-            <p className="text-sm text-[var(--b-text-secondary)]">{period}</p>
-            <PooledBreakdown name={name} href={href} sources={sources} />
+            <h3 className="mt-0 mb-3 text-lg font-medium">
+              <EditorLabel name={name} />
+            </h3>
+            <PooledBreakdown sources={sources} />
             <p className="leading-relaxed text-[var(--b-text-secondary)]">
               <Highlights text={takeaway} />
             </p>

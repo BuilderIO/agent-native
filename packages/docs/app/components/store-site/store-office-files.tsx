@@ -34,7 +34,7 @@ const tests = [
   },
 ];
 const copy = {
-  heading: "What changed after we reopened 60 Office files?", // i18n-ignore: English research article.
+  heading: "Office file compatibility", // i18n-ignore: English research article.
   summary: // i18n-ignore: English research article.
     "We could still edit all 60 exports with separate tools. Two files showed boxes instead of the Japanese characters for Tokyo on our Mac, even though the text was still there.",
   scope:

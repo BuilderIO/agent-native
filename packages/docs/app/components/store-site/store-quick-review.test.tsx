@@ -62,13 +62,11 @@ it("links all three design editors to their timings without ranking incompatible
         "#reports",
       ]),
     );
-    expect(card.textContent).not.toMatch(
-      /screenshots?| ms|median|pixel match/i,
-    );
+    // oracle-change: Incompatible export methods allow a raw time, never a speed grade.
+    expect(card.textContent).not.toMatch(/screenshots?|median|pixel match/i);
     expect(
-      // oracle-change: The original used keyboard activation and polling instead of clicks and a file watcher.
       within(card).getByRole("link", { name: /Performance/ }).textContent,
-    ).toBe("Performance—");
+    ).toMatch(/^PerformanceSVG export[0-9.]+ ms$/);
   }
 });
 
@@ -86,6 +84,9 @@ it("keeps a pair’s additional checks outside the grades in a three-app compari
     original = cards.at(1),
     third = cards.at(2);
   if (!photo || !original || !third) throw new Error("Incomplete comparison");
+  expect(third.getByText("0.25 ms").closest("a")?.getAttribute("href")).toBe(
+    "#psd-reader",
+  );
   // oracle-change: Compositor has no additional checklist here. All three use the core matrix.
   expect(photo.getByLabelText("Feature coverage grade").textContent).toBe("C");
   expect(

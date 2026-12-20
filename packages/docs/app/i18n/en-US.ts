@@ -10,10 +10,10 @@ const enUS = {
     // i18n-copy-ignore: English editorial edition only. Localized guides retain their own introductions and diagram walkthroughs.
     diagram: {
       title: "tldraw vs. Excalidraw",
-      test: "What changes when you paste into tldraw?",
+      test: "Clipboard compatibility",
       steps:
         "In this bug report diagram, the arrows stayed attached when we moved the Triage box after pasting. The labels came through too, but every box turned gray.",
-      colors: "When color carries meaning",
+      colors: "Fill colors",
       fix: "If a color tells your team which bugs need attention, include the status in the label too. In our second example, slightly darker fills in Excalidraw stayed distinct in tldraw.",
       original: "Excalidraw original",
       imported: "After pasting into tldraw",

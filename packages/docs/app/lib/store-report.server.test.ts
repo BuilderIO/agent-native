@@ -41,21 +41,21 @@ it("covers every guide once, including unverified cells and the four pilot matri
     );
   }
   expect(overall).toMatchObject({
-    // oracle-change: Review of 17 previously unknown cells found 14 missing and 3 partial.
+    // oracle-change: Quick Compare adds two mod comparisons. CodeEdit extensions are partial and Compositor lacks ATN playback and UXP panels.
     supported: 345,
-    partial: 59,
-    missing: 63,
-    unknown: 11,
+    partial: 62,
+    missing: 65,
+    unknown: 8,
   });
 });
 
 it("counts each product sample once, while keeping issue-only feedback out of the two-sided summary", () => {
-  // oracle-change: Expanded Microsoft Office, CapCut and FilmCraft samples, counted once per product.
+  // oracle-change: Added 39 Premiere Pro and 43 Final Cut Pro reports, counted once per product.
   // FilmCraft appears in three guides. MailCraft has only issue reports,
   // and the other communications alternatives have no qualifying sample.
   expect(
     categories.find((row) => row.name === "Audio and video"),
-  ).toMatchObject({ products: 15, reports: 427 });
+  ).toMatchObject({ products: 15, reports: 509 });
   expect(categories.find((row) => row.name === "Communication")).toMatchObject({
     // oracle-change: 18 additional desktop Outlook experiences.
     reports: 120,
@@ -63,11 +63,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   });
   expect(overall).toMatchObject({
     products: 113,
-    // oracle-change: 414 new reports across 16 products, counting DBeaver once.
-    reports: 3728,
-    positive: 1340,
-    mixed: 636,
-    negative: 1752,
+    // oracle-change: 225 new reports across nine products, counting WordCraft once across two guides.
+    reports: 4366,
+    positive: 1597,
+    mixed: 817,
+    negative: 1952,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -133,7 +133,8 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
 
 it("identifies eligible audio and video products and separates chart reports from the broader collection", () => {
   const audio = categories.find((c) => c.name === "Audio and video");
-  expect(audio?.reports).toBe(427);
+  // oracle-change: The 82 additional video reports cover the original editors.
+  expect(audio?.reports).toBe(509);
   expect(audio?.alternativeFeedback).toMatchObject({
     products: 1,
     soleProduct: "FilmCraft",
@@ -169,19 +170,19 @@ it("requires one alternative to cover the whole checklist and separates uncertai
 });
 
 it("splits the eligible feedback by forum without counting recurring products twice", () => {
-  // oracle-change: The larger tldraw sample qualifies alongside Excalidraw.
-  expect(storeReport().pairedGuides).toBe(24);
+  // oracle-change: WordCraft now qualifies in both the Word and Google Docs comparisons.
+  expect(storeReport().pairedGuides).toBe(28);
   expect(overall.forums).toEqual([
     {
       label: "Hacker News",
-      // oracle-change: 311 original and 119 alternative reports newly eligible on Hacker News, including 16 earlier tldraw reports.
-      original: { positive: 663, total: 1379 },
-      alternative: { positive: 345, total: 636 },
+      // oracle-change: Include new forum samples and the earlier WordCraft reports that now qualify.
+      original: { positive: 813, total: 1775 },
+      alternative: { positive: 448, total: 836 },
     },
     {
       label: "Reddit",
       original: { positive: 71, total: 175 },
-      alternative: { positive: 91, total: 255 },
+      alternative: { positive: 106, total: 294 },
     },
   ]);
 });

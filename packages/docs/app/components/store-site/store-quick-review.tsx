@@ -1,6 +1,7 @@
 import { IconArrowDown, IconChevronDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
+import { benchmarkMethodology } from "./benchmark-pages";
 import { pairedFeatures } from "./store-additional-features";
 import { additionalFeatures } from "./store-additional-features-data";
 import type { Comparison } from "./store-alternatives-data";
@@ -15,9 +16,10 @@ import {
   developmentTitle,
   developmentRule,
 } from "./store-development";
-import { matchedTasks, medianMs, type Fieldwork } from "./store-fieldwork";
+import { EditorLabel } from "./store-editor-label";
+import { speedRatios, type Fieldwork } from "./store-fieldwork";
+import { performanceReading } from "./store-performance-reading";
 import { type FeatureGrid, type Status } from "./store-photo-report-data";
-import { reportPath } from "./store-report-shared";
 
 const green = "text-emerald-300 light:text-emerald-800";
 const yellow = "text-amber-200 light:text-amber-800";
@@ -64,7 +66,7 @@ export function Customization({
             <div key={name} className="flex flex-col items-start">
               <h3 className="m-0 flex w-full items-baseline justify-between text-base font-medium">
                 <a href={item.url} className="underline underline-offset-4">
-                  {name}
+                  <EditorLabel name={name} />
                 </a>
                 <span className={colors[grade]}>{grade}</span>
               </h3>
@@ -106,37 +108,29 @@ function featureGrade(core: number | null, extra: number | null) {
   return ratio >= 0.9 ? "A" : ratio >= 0.75 ? "B" : ratio >= 0.5 ? "C" : "D";
 }
 
-function speedGrades(names: readonly string[], trial?: Fieldwork["trial"]) {
-  const rows = trial ? matchedTasks(names, trial) : [];
-  return names.map((_, i) => {
-    if (rows.length < 2) return "—";
-    const ratios = rows.map(({ values }) => {
-      const time = values.at(i);
-      if (time === undefined) throw new Error("Missing matched time");
-      return time / Math.min(...values);
-    });
-    const ratio = medianMs(ratios);
-    return ratio <= 1.25 ? "A" : ratio <= 2 ? "B" : ratio <= 4 ? "C" : "D";
-  });
-}
-
 function Metric({
   label,
+  detail,
   href,
   tone = muted,
   children,
 }: {
   label: string;
+  detail?: string;
   href?: string | undefined;
   tone?: string;
   children: ReactNode;
 }) {
   const content = (
     <>
-      <span className="text-[var(--b-text-secondary)]">{label}</span>
+      <span className="text-[var(--b-text-secondary)]">
+        {label}
+        {detail && <span className="block text-xs leading-4">{detail}</span>}
+      </span>
       <span
         className={
-          "min-w-0 text-right font-semibold tabular-nums " +
+          (detail ? "shrink-0 " : "min-w-0 ") +
+          "text-right font-semibold tabular-nums " +
           (href
             ? "decoration-current/40 underline underline-offset-4 group-hover:decoration-current "
             : "") +
@@ -184,7 +178,17 @@ export function GroupQuickReview({
     ).length;
     return count ? [name + " " + count] : [];
   });
-  const speed = speedGrades(group.apps, fieldwork?.trial);
+  const speed = speedRatios(group.apps, fieldwork?.trial).map((ratio) =>
+    ratio === null
+      ? undefined
+      : ratio <= 1.25
+        ? "A"
+        : ratio <= 2
+          ? "B"
+          : ratio <= 4
+            ? "C"
+            : "D",
+  );
   const performance =
     fieldwork?.trial ||
     slug === "photoshop" ||
@@ -269,7 +273,7 @@ export function GroupQuickReview({
               {developmentTitle} · {developmentRule}
             </p>
             <a
-              href={reportPath + "#method"}
+              href={benchmarkMethodology.path + "#limits"}
               className="inline-block underline! underline-offset-4"
             >
               {article.study}
@@ -319,7 +323,11 @@ export function GroupQuickReview({
           const grade = featureGrade(core, extra);
           const activity = development(name);
           const custom = customGrade(name),
-            timing = speed[i] ?? "—";
+            timing = speed[i];
+          const reading =
+            !timing && performance
+              ? performanceReading(name, fieldwork?.trial)
+              : undefined;
           return (
             <article
               key={name}
@@ -369,10 +377,17 @@ export function GroupQuickReview({
               )}
               <Metric
                 label={fieldwork?.trial?.metric ?? article.performance}
-                tone={colors[timing]}
-                href={performance ? "#performance" : undefined}
+                detail={reading?.task}
+                tone={colors[timing ?? "—"]}
+                href={
+                  slug === "photoshop" && name === "Compositor"
+                    ? "#psd-reader"
+                    : performance
+                      ? "#performance"
+                      : undefined
+                }
               >
-                {timing}
+                {timing ?? reading?.time ?? article.untimed}
               </Metric>
               <Metric
                 label={article.sentiment}
@@ -438,9 +453,10 @@ const article = {
   psdSpeed:
     "Performance · Only PhotoCraft waited for a visible redraw. We show the recorded times without assigning speed grades. Compositor’s decoder test did not measure editor speed.",
   speed:
-    "Performance · We compare at least two shared tasks with three or more runs each. Divide each median time by the fastest median for that task, then take the median ratio. A up to 1.25×, B up to 2×, C up to 4×, D above 4×. These grades cover the tested setups only.",
+    "Performance · Times are medians for the named tasks. We grade speed only when all apps share at least two tasks with three or more runs each. Divide each median time by the fastest median for that task, then take the median ratio. A up to 1.25×, B up to 2×, C up to 4×, D above 4×. These grades cover the tested setups only.",
   terms: "US prices · December 2026",
   performance: "Performance",
+  untimed: "No timing",
   sentiment: "Sentiment",
   price: "Price",
 };

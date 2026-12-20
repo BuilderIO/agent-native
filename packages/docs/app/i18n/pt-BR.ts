@@ -11,10 +11,10 @@ const ptBR = {
     compare: "Comparar",
     diagram: {
       title: "Comparação entre tldraw e Excalidraw",
-      test: "As setas continuaram conectadas e os três preenchimentos ficaram cinza",
+      test: "Compatibilidade da área de transferência",
       steps:
         "Abra um dos arquivos no editor correspondente e arraste a caixa “Triage”. As duas setas devem acompanhá-la. Copiamos as três caixas do Excalidraw para o tldraw, salvamos os dois desenhos e os reabrimos. Os três rótulos foram preservados e as duas setas acompanharam a caixa ao movê-la 130 px.",
-      colors: "Quando a cor tem significado",
+      colors: "Cores de preenchimento",
       fix: "Os preenchimentos azul, violeta e verde ficaram cinza no tldraw. Mudamos apenas os preenchimentos no Excalidraw e repetimos a transferência. Desta vez, as três cores ficaram distintas. Se a cor indicar um status, mantenha os rótulos.",
       original: "Original no Excalidraw",
       imported: "Depois de colar no tldraw",

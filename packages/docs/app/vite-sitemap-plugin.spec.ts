@@ -26,6 +26,7 @@ import { mods } from "./components/store-site/store-mods-data";
 import { buildStorePages } from "./components/store-site/store-pages";
 import enUS from "./i18n/en-US";
 import { storeMessages } from "./lib/store-messages.server";
+import { benchmarkRows } from "./lib/store-report.server";
 import {
   SITE_URL,
   buildAgentWebPages,
@@ -45,6 +46,43 @@ describe("docs agent web generation", () => {
   beforeAll(() => {
     pages = buildAgentWebPages(rootDir);
   }, AGENT_WEB_GENERATION_TIMEOUT_MS);
+
+  it("links every ranked app to one benchmark and its comparison guide", () => {
+    const byPath = new Map(pages.map((page) => [page.path, page]));
+    const index = byPath.get("/oss-benchmarks/")?.markdown;
+    const rows = benchmarkRows();
+    const pilot = "/oss-benchmarks/opencode-vs-t3-code/";
+    const benchmarks = pages.filter((p) =>
+      p.path.startsWith("/oss-benchmarks/"),
+    );
+    expect(benchmarks).toHaveLength(rows.length + 3);
+    for (const { id, slug, app } of rows) {
+      const segment =
+        id === "code-server"
+          ? "vs-code-oss"
+          : id === "photocraft"
+            ? "photoshop"
+            : id;
+      const path = `/oss-benchmarks/${segment}/`;
+      const page = byPath.get(path);
+      expect(index).toContain(`](${path})`);
+      expect(page?.title).toContain(app);
+      expect(page?.markdown).toContain(`](/apps/alternatives/${slug}/)`);
+      expect(byPath.get(`/apps/alternatives/${slug}/`)?.markdown).toContain(
+        `](${path})`,
+      );
+      expect(page?.markdown).toContain("](/oss-benchmarks/)");
+      expect(page?.markdown).toContain("](/oss-benchmarks/methodology/)");
+    }
+    expect(index).toContain(`](${pilot})`);
+    expect(byPath.get(pilot)?.title).toBe("OpenCode vs. T3 Code benchmarks");
+    expect(byPath.get(pilot)?.markdown).toContain(
+      "](/oss-benchmarks/opencode/)",
+    );
+    expect(byPath.get("/oss-benchmarks/opencode/")?.markdown).toContain(
+      `](${pilot})`,
+    );
+  });
 
   it("connects the benchmark index to the Photoshop study and its data", () => {
     const byPath = new Map(pages.map((page) => [page.path, page]));
@@ -382,6 +420,10 @@ describe("docs agent web generation", () => {
     "prerenders every published canonical site content sitemap page",
     () => {
       const prerenderPaths = new Set(buildPrerenderPaths());
+      for (const page of pages.filter((p) =>
+        p.path.startsWith("/oss-benchmarks/"),
+      ))
+        expect(prerenderPaths.has(page.path)).toBe(true);
       const siteContentPages = buildSiteContentPages(
         loadSiteContentFromDisk(rootDir),
       );
