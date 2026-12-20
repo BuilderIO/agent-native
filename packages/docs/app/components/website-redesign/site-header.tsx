@@ -23,6 +23,7 @@ import {
   sitePathForLocale,
 } from "../docs-locale";
 import MobileDocsNav from "../MobileDocsNav";
+import { benchmarkIndex } from "../store-site/benchmark-pages";
 import {
   useStorePath,
   useDesktopDownloadPath,
@@ -192,6 +193,15 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
             href: storePath("/framework"),
             analyticsEvent: "nav_framework_click",
           },
+          ...(locale === "en-US"
+            ? [
+                {
+                  label: "Benchmarks", // i18n-ignore: English research pages only.
+                  href: storePath(benchmarkIndex.path),
+                  analyticsEvent: "nav_benchmarks_click",
+                },
+              ]
+            : []),
           docs,
         ]
       : [docs, apps, ...(appsCutover ? [download] : [])]),

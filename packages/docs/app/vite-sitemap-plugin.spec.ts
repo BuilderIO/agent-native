@@ -52,6 +52,12 @@ describe("docs agent web generation", () => {
       "/oss-benchmarks/photoshop/",
     );
     const study = byPath.get("/oss-benchmarks/photoshop/")?.markdown;
+    const methods = "/oss-benchmarks/methodology/";
+    expect(byPath.get("/oss-benchmarks/")?.markdown).toContain(methods);
+    expect(study).toContain(methods);
+    expect(byPath.get(methods)?.markdown).toContain(
+      "scripts/store-evidence/psd-import/README.md",
+    );
     expect(study).toContain("/apps/alternatives/photoshop/");
     expect(study).toContain("/store-preview/samples/psd/results.csv");
   });

@@ -4,9 +4,12 @@ import { Link } from "react-router";
 import large from "../../../scripts/store-evidence/psd-import/large.json";
 import workflow from "../../../scripts/store-evidence/psd-import/workflow/summary.json";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
+import { benchmarkMethodology } from "./benchmark-pages";
 import { alternativesPath } from "./store-alternatives-data";
 import { DataDate } from "./store-data-date";
+import { Development } from "./store-development-chart";
 import { comparedPsds, PsdFidelity } from "./store-file-fidelity";
+import { PhotoBenchmarkDetails } from "./store-photo-benchmark-details";
 import { evidenceUrl } from "./store-photo-report-data";
 import { useStorePath } from "./store-site-flag";
 
@@ -53,14 +56,118 @@ export function StorePhotoshopBenchmark() {
             </Link>
           </header>
 
-          <PsdFidelity study />
+          <PsdFidelity study>
+            <section
+              id="psd-handoff"
+              className={"mt-10 scroll-mt-36 " + section}
+            >
+              <h2 className={heading}>{article.handoffHeading}</h2>
+              <p className={prose}>{article.handoffLead}</p>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                {article.poster.map(([app, file]) => (
+                  <figure key={file} className="m-0">
+                    <a href={file} className="block">
+                      <img
+                        src={file}
+                        loading="lazy"
+                        decoding="async"
+                        alt={article.posterAlt + app}
+                        className="aspect-[5/4] w-full object-contain"
+                      />
+                    </a>
+                    <figcaption className="mt-2 text-center text-sm">
+                      {app}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+              <p className={"text-sm " + prose}>
+                <a
+                  className={link}
+                  href="/store-preview/samples/riviera.psd"
+                  download
+                >
+                  {article.download}
+                </a>{" "}
+                {article.posterNote}
+              </p>
+              <dl className="mt-5 mb-0">
+                {article.edits.map(([edit, result]) => (
+                  <div
+                    key={edit}
+                    className={
+                      "grid gap-x-5 gap-y-1 py-3 sm:grid-cols-[11rem_1fr] " +
+                      row
+                    }
+                  >
+                    <dt className="font-medium">{edit}</dt>
+                    <dd
+                      className={"m-0 max-w-[70ch] leading-relaxed " + subdued}
+                    >
+                      {result}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <DataDate section="features" />
+            </section>
+
+            <section
+              id="psd-workflow"
+              className={"mt-10 scroll-mt-36 " + section}
+            >
+              <h2 className={heading}>{article.speedHeading}</h2>
+              <p className={prose}>
+                {
+                  // i18n-ignore: English editorial edition only.
+                  `We built the ${large.width} × ${large.height} mountain PSD (${(large.bytes / 2 ** 20).toFixed(0)} MiB) by duplicating one photo and applying blur, sharpening and blend modes. For each timed run, we opened it, inverted the Details layer and exported the result as a PNG. We timed five runs per editor after a warm-up.`
+                }
+              </p>
+              <dl className="mt-6 mb-0">
+                {(
+                  [
+                    ["Photoshop for Mac", workflow.photoshop, article.desktop],
+                    ["PhotoCraft web", workflow.photocraft, article.web],
+                  ] as const
+                ).map(([app, times, steps]) => (
+                  <div
+                    key={app}
+                    className="grid gap-x-5 gap-y-2 border-t border-[var(--b-border-subtle)] py-4 sm:grid-cols-[9rem_1fr]"
+                  >
+                    <dt className="font-medium">{app}</dt>
+                    <dd className="m-0">
+                      <span className="tabular-nums">
+                        {seconds(times.medianMs)} {article.median} (
+                        {seconds(times.minMs)} – {seconds(times.maxMs)})
+                      </span>
+                      <p
+                        className={
+                          "mt-1 mb-0 text-sm leading-relaxed " + subdued
+                        }
+                      >
+                        {steps}
+                      </p>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className={prose}>
+                {
+                  // i18n-ignore: English editorial edition only.
+                  `With the edit still applied, ${fmt(workflow.export.different)} of ${fmt(workflow.export.pixels)} pixels differed. The largest change in any color channel was ${workflow.export.maxDelta} levels out of 255.`
+                }
+              </p>
+              <p className={"text-sm " + prose}>{article.speedNote}</p>
+              <DataDate section="performance" />
+            </section>
+          </PsdFidelity>
 
           <section className={section}>
             <h2 className={heading}>{article.rankedHeading}</h2>
             <p className={prose}>
               {
                 // i18n-ignore: English editorial edition only.
-                `${ranked.length} of ${comparedPsds.length} exports changed at least one pixel. Only ${visible} had a color shift larger than 8 levels. The patterns file changed over the largest area, while the largest shift in a single channel appeared in the blend modes test.`
+                `${ranked.length} of ${comparedPsds.length} PNG pairs differed at one or more pixels. In ${visible} pairs the gap exceeded 8 levels in at least one color channel. Patterns and hue adjustments affected the largest areas. The blend mode test had the largest shift at a single pixel.`
               }
             </p>
             <div className="mt-5 overflow-x-auto">
@@ -133,85 +240,8 @@ export function StorePhotoshopBenchmark() {
             <p className={"text-sm " + prose}>{article.rankedNote}</p>
           </section>
 
-          <section className={section}>
-            <h2 className={heading}>{article.speedHeading}</h2>
-            <p className={prose}>
-              {
-                // i18n-ignore: English editorial edition only.
-                `We opened the same ${large.width} × ${large.height} mountain PSD (${(large.bytes / 2 ** 20).toFixed(0)} MiB), inverted its top layer and exported a PNG. Each time covers one continuous workflow. We ran each five times after a warm-up. The automation and PNG encoders differ, so these times can’t isolate editor speed.`
-              }
-            </p>
-            <dl className="mt-6 mb-0">
-              {(
-                [
-                  ["Photoshop", workflow.photoshop, article.desktop],
-                  ["PhotoCraft web", workflow.photocraft, article.web],
-                ] as const
-              ).map(([app, times, steps]) => (
-                <div
-                  key={app}
-                  className="grid gap-x-5 gap-y-2 border-t border-[var(--b-border-subtle)] py-4 sm:grid-cols-[9rem_1fr]"
-                >
-                  <dt className="font-medium">{app}</dt>
-                  <dd className="m-0">
-                    <span className="tabular-nums">
-                      {seconds(times.medianMs)} {article.median} (
-                      {seconds(times.minMs)} – {seconds(times.maxMs)})
-                    </span>
-                    <p
-                      className={"mt-1 mb-0 text-sm leading-relaxed " + subdued}
-                    >
-                      {steps}
-                    </p>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <p className={prose}>
-              {
-                // i18n-ignore: English editorial edition only.
-                `The two PNGs differed at ${fmt(workflow.export.different)} of ${fmt(workflow.export.pixels)} pixels. Even so, no color channel moved more than ${workflow.export.maxDelta} levels out of 255.`
-              }
-            </p>
-            <p className={"text-sm " + prose}>{article.speedNote}</p>
-            <DataDate section="performance" />
-          </section>
-
-          <section className={section}>
-            <h2 className={heading}>{article.handoffHeading}</h2>
-            <p className={prose}>{article.handoffLead}</p>
-            <div className="mt-5 overflow-x-auto">
-              <table className="w-full min-w-[40rem] text-left text-sm">
-                <thead className={subdued}>
-                  <tr>
-                    <th className="w-[20%] pb-2 font-medium">Edit</th>
-                    <th className="pb-2 font-medium">{article.reopened}</th>
-                    <th className="pb-2 font-medium">{article.read}</th>
-                    <th className="w-[22%] pb-2 font-medium">
-                      {article.untested}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {article.edits.map(([edit, ...cells]) => (
-                    <tr key={edit} className={row}>
-                      <th scope="row" className="py-3 pr-3 font-medium">
-                        {edit}
-                      </th>
-                      {cells.map((cell) => (
-                        <td key={cell} className={"py-3 pr-4 " + subdued}>
-                          {cell}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <DataDate section="features" />
-          </section>
-
+          <PhotoBenchmarkDetails />
+          <Development names={["PhotoCraft", "Compositor"]} />
           <section className={section}>
             <h2 className={heading}>{article.methodHeading}</h2>
             <ul className={"mt-4 mb-0 max-w-[75ch] leading-relaxed " + subdued}>
@@ -220,6 +250,11 @@ export function StorePhotoshopBenchmark() {
               ))}
             </ul>
             <ul className="mt-5 mb-0 flex flex-wrap gap-x-6 gap-y-2 pl-0 text-sm">
+              <li className="list-none">
+                <Link to={path(benchmarkMethodology.path)} className={link}>
+                  {benchmarkMethodology.title}
+                </Link>
+              </li>
               {article.sources.map(([label, file]) => (
                 <li key={file} className="list-none">
                   <a href={`${evidence}/${file}`} className={link}>
@@ -238,58 +273,55 @@ export function StorePhotoshopBenchmark() {
 // Editorial content for the English comparison edition.
 const article = {
   methodHeading: "Methodology and limits",
-  untested: "Not tested",
-  read: "Read in Photoshop",
-  reopened: "Reopened in PhotoCraft",
   peak: "Peak gap",
   anyChange: "Any change",
   index: "Open source benchmarks",
   guide: "Read the Photoshop alternatives guide",
-  title: "Photoshop vs. PhotoCraft on 26 PSDs", // i18n-ignore: English editorial edition only.
-  lead: "PhotoCraft turned a purple square red in a PNG. After a blank-layer edit, Photoshop still drew it purple. If you deliver flattened artwork, compare an export before switching.",
+  title: "Can you edit a PhotoCraft PSD in Photoshop?", // i18n-ignore: English editorial edition only.
+  lead: "On our 11-layer mountain photo, PhotoCraft’s PNG came within two color levels of Photoshop’s. For an editable PSD, keep the original until the recipient can revise a copy. On our poster, Photoshop needed a substitute font before we could edit the new text layer.",
   rankedHeading: "The biggest export differences",
   shareColumn: "Pixels over 8 levels",
   passColumn: "Passes at limit",
   rankedNote:
     "Each color channel runs from 0 to 255. The last column shows the smallest threshold that covers every pixel in the file. A tiny area can still change visibly.",
-  speedHeading: "Open, invert a layer and export a PNG",
+  speedHeading: "Opening, editing and exporting a 145 MiB photo",
   median: "median",
   desktop:
-    "The native timer started when the script opened the file and stopped when Photoshop’s PNG save command returned.",
-  web: "The browser timer included checking for a changed pixel, running Quick Export from the command palette and saving the download.",
+    "The script timed opening the PSD through completion of Photoshop’s PNG save command.",
+  web: "The browser waited for a pixel to change, ran Quick Export from the command palette and saved the download.",
   speedNote:
-    "In a separate test, Photoshop’s invert command took a median of 8.8 ms. Waiting for the screen to refresh brought the median to 1,062 ms.",
-  handoffHeading: "Which edits did Photoshop recognize?",
+    "The two paths use different automation and PNG encoders. Even in Photoshop alone, the median for inverting a layer went from 8.8 ms to 1,062 ms when the script forced a screen refresh.",
+  handoffHeading: "Could a designer revise the poster in Photoshop?",
   handoffLead:
-    "We made four edits on separate copies of a five-layer poster in PhotoCraft web. Photoshop recognized all five original layers. We changed the text again in Photoshop after accepting a substitute font.",
+    "The Riviera poster opens with five separate layers. The original lettering is pixels, so we added a new text layer in PhotoCraft web. We also tested which adjustments Photoshop could recognize.",
+  poster: [
+    ["Photoshop for Mac", "/store-preview/samples/riviera-photoshop.webp"],
+    ["PhotoCraft web", "/store-preview/samples/riviera-editor.webp"],
+  ],
+  posterAlt: "Original Riviera poster with its Layers panel open in ",
+  download: "Download the original Riviera PSD",
+  posterNote:
+    "The screenshots show the original. We saved a separate copy for each edit below.",
   edits: [
     [
+      "Headline",
+      "HELLO reopened as editable text in both apps. We changed it in Photoshop after replacing the missing Inter Regular font. Check line breaks and spacing after a substitution.",
+    ],
+    [
       "Mask and Exposure",
-      "The mask stayed in place when we toggled the adjustment",
-      "Linked, enabled white masks on both layers",
-      "Painted mask edges",
+      "Photoshop showed linked, enabled masks on the title and Exposure layers. Both were blank, so painted edges and feathering remain untested.",
     ],
     [
       "Curves",
-      "The editor reopened with a straight line",
-      "Curves layer identified",
-      "A custom curve",
-    ],
-    [
-      "Typed text",
-      "HELLO reopened as editable text",
-      "New wording read back with a substitute for Inter Regular",
-      "Layout with the original font",
+      "PhotoCraft reopened the straight line and Photoshop recognized the adjustment layer. We didn’t move a point to test a custom curve.",
     ],
     [
       "Smart Object blur",
-      "Saved 1 px Gaussian Blur radius came back",
-      "Smart Object, enabled filter and 1 px radius recognized",
-      "Changing the radius or matching pixels",
+      "Both apps read the 1 px Gaussian Blur on the Smart Object. We didn’t change the radius in Photoshop or compare the blurred pixels.",
     ],
   ],
   method: [
-    "We ran Photoshop 28.1.0 on an M4 Max and PhotoCraft 0.24.6 in Chromium. We used 26 small psd-tools documents at a pinned commit, plus one large generated mountain PSD. They cannot predict a success rate for client work.",
+    "We used Photoshop 28.1.0 for Mac and PhotoCraft 0.24.6 in Chromium on an M4 Max. The layered photo and poster are separate from the 26 small psd-tools files. Those files isolate specific features and cannot predict how often client projects will survive a handoff.",
     "Embedded color profiles were left unchanged. Fonts and color handling can change results.",
   ],
   sources: [

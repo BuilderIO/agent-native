@@ -6,6 +6,7 @@ import {
   pilotIds,
   communitySample,
   communityScore,
+  benchmarkFeedback,
   isSupportSource,
 } from "../components/store-site/store-community-data";
 import { appGroups, groupForApp } from "../components/store-site/store-content";
@@ -188,4 +189,40 @@ export function storeReport() {
     })),
     comparisons: guides.map(({ comparison }) => comparison),
   };
+}
+
+// The benchmark hub uses the same original-supported rows as the report CSV.
+// Send counts to the browser, leaving field notes and raw sources on the server.
+export function benchmarkRows() {
+  const groups = {
+    creative: ["photoshop", "figma"],
+    office: ["excel", "word", "powerpoint"],
+    editors: ["vs-code"],
+    data: ["miro", "datagrip"],
+  };
+  return alternatives.flatMap((guide) => {
+    const category = Object.entries(groups).find(([, slugs]) =>
+      slugs.includes(guide.slug),
+    )?.[0];
+    if (!category) return [];
+    const { comparison, products } = readGuide(guide);
+    return comparison.byApp.flatMap((row) => {
+      const app = guide.apps.find((a) => a.name === row.app);
+      if (!app || app.id === "univer" || app.id === "openslide") return [];
+      const sources =
+        products.find((p) => p.product === row.app)?.sources ?? [];
+      const feedback = benchmarkFeedback(sources);
+      return [
+        {
+          ...row,
+          category,
+          id: app.id,
+          slug: guide.slug,
+          original: guide.name,
+          feedback: feedback.score,
+          reports: feedback.total,
+        },
+      ];
+    });
+  });
 }

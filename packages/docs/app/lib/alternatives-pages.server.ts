@@ -26,6 +26,13 @@ import { isLinuxOnly } from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { storeDownloadHash } from "../components/store-site/store-destination";
 import {
+  activitySummary,
+  development,
+  developmentRule,
+  developmentTitle,
+  through,
+} from "../components/store-site/store-development";
+import {
   matchedTasks,
   medianMs,
   type Feedback,
@@ -351,6 +358,18 @@ export function buildAlternativesPages(
                       ]
                     : [];
                 }),
+                "",
+                "### " + developmentTitle + " · " + through,
+                "",
+                ...names.flatMap((name) => {
+                  const project = development(name),
+                    line = activitySummary(name);
+                  return project && line
+                    ? ["- " + link(line, project.url)]
+                    : [];
+                }),
+                "",
+                developmentRule,
                 "",
                 ...(desktop
                   ? [

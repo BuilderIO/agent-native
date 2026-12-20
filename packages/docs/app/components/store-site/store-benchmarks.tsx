@@ -19,21 +19,29 @@ import compositorPsd from "../../../scripts/store-evidence/psd-import/compositor
 import psds from "../../../scripts/store-evidence/psd-import/metrics.json";
 import photoWorkflow from "../../../scripts/store-evidence/psd-import/workflow/summary.json";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { benchmarkIndex, photoshopStudy } from "./benchmark-pages";
+import {
+  benchmarkIndex,
+  benchmarkMethodology,
+  photoshopStudy,
+} from "./benchmark-pages";
 import { alternativesPath } from "./store-alternatives-data";
+import { Ranking, type RankingRows } from "./store-benchmark-ranking";
+import { CodingComparison } from "./store-coding-comparison";
 import { storeApps, type App } from "./store-content";
 import { DataDate } from "./store-data-date";
+import { DesignBenchmark } from "./store-design-benchmark";
+import { Development } from "./store-development-chart";
 import { diagramActions } from "./store-diagram-timing";
 import { medianMs } from "./store-fieldwork";
-import { designMatch } from "./store-file-fidelity";
+import { designMatch, FileGallery, psdExamples } from "./store-file-fidelity";
 import { StoreDisclaimer } from "./store-parts";
+import { PhotoBenchmarkDetails } from "./store-photo-benchmark-details";
 import { evidenceUrl } from "./store-photo-report-data";
 import { reportPath, reportTitle } from "./store-report-shared";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon } from "./store-tiles";
 
 type CategoryId = "all" | "creative" | "editors" | "office" | "data";
-type ScopeFilter = "all" | "study" | "fidelity" | "timing";
 
 type ProductRef =
   | { kind: "store"; id: string; display: string }
@@ -63,8 +71,6 @@ type LinkTarget = {
 type BenchmarkEntry = {
   id: string;
   category: Exclude<CategoryId, "all">;
-  kind: "study" | "guide";
-  measurement: "fidelity" | "timing";
   entryHeading: string;
   scopeLine: string;
   products: ProductRef[];
@@ -149,7 +155,7 @@ const products = {
   datagrip: brandProduct("datagrip", "DataGrip"),
   tableplus: brandProduct("tableplus", "TablePlus"),
   dbeaver: storeProduct("dbeaver", "DBeaver"),
-  mermaid: storeProduct("mermaid", "Mermaid"),
+  mermaid: storeProduct("mermaid", "Mermaid Live Editor"),
   excalidraw: storeProduct("excalidraw", "Excalidraw"),
 };
 
@@ -395,21 +401,19 @@ const directoryEntries: BenchmarkEntry[] = [
   {
     id: "photoshop-psd",
     category: "creative",
-    kind: "study",
-    measurement: "fidelity",
-    entryHeading: "PSD import and visual match",
+    entryHeading: "Can you send a PhotoCraft file back to Photoshop?",
     scopeLine:
-      "Photoshop and PhotoCraft rendered the same PSDs. Compositor’s standalone reader rejected three 32-bit files.",
+      "Photoshop could edit the new text layer we added in PhotoCraft after substituting a font. Compositor’s standalone reader rejected three 32-bit files.",
     products: [products.photoshop, products.photocraft, products.compositor],
     links: [
       {
         routePath: photoshopStudyPath,
-        anchorText: "Dedicated study",
+        anchorText: "Open Photoshop benchmark",
       },
       {
         routePath: alternativesPath + "photoshop/",
         hash: "#file-compatibility",
-        anchorText: "Photoshop guide",
+        anchorText: "Full comparison",
       },
     ],
     sourceHref: evidenceHref("/psd-import/README.md"),
@@ -418,8 +422,6 @@ const directoryEntries: BenchmarkEntry[] = [
   {
     id: "photoshop-workflow",
     category: "creative",
-    kind: "guide",
-    measurement: "timing",
     entryHeading: "145 MiB layered PSD edit & PNG export",
     scopeLine:
       "11-layer photo · Open, invert the top layer and save a PNG · 5 runs on M4 Max",
@@ -441,8 +443,6 @@ const directoryEntries: BenchmarkEntry[] = [
   {
     id: "figma-fidelity",
     category: "creative",
-    kind: "guide",
-    measurement: "fidelity",
     entryHeading: "How closely do imports match the .fig preview?",
     scopeLine: `${figTotalCount} .fig files opened · ${figScoredCount} compared against embedded previews (16/255 cutoff)`,
     products: [products.figcraft, products.openpencil],
@@ -450,7 +450,7 @@ const directoryEntries: BenchmarkEntry[] = [
       {
         routePath: alternativesPath + "figma/",
         hash: "#file-compatibility",
-        anchorText: "Figma file checks",
+        anchorText: "Full comparison",
       },
     ],
     sourceHref: evidenceHref("/fig-files/README.md"),
@@ -459,8 +459,6 @@ const directoryEntries: BenchmarkEntry[] = [
   {
     id: "figma-exports",
     category: "creative",
-    kind: "guide",
-    measurement: "timing",
     entryHeading: "Figma storefront export latency",
     scopeLine: "1440 x 900 frame · 7 runs per format in Chrome on M4 Max",
     products: [products.figma, products.figcraft, products.openpencil],
@@ -477,11 +475,9 @@ const directoryEntries: BenchmarkEntry[] = [
   {
     id: "coding-tools",
     category: "editors",
-    kind: "guide",
-    measurement: "timing",
-    entryHeading: "OpenCode and T3 Code startup pilot",
+    entryHeading: "Can OpenCode and T3 Code recover from a failed edit?",
     scopeLine:
-      "Six rounds on one M4 Max. We timed each local server through the first JavaScript download. A separate test timed the first visible content on reload. Neither test measures coding quality.",
+      "Both command-line clients recovered from a failed CSV edit without losing the existing filename or an untracked note. We supplied the repair steps and used the same OpenCode backend.",
     products: [products.opencode, products.t3],
     links: [
       {
@@ -496,8 +492,6 @@ const directoryEntries: BenchmarkEntry[] = [
   {
     id: "editors-open",
     category: "editors",
-    kind: "guide",
-    measurement: "timing",
     entryHeading: "Code editor launch to readable text",
     scopeLine:
       "1.8 MiB YAML · 8 launches per app on M2 Pro after warm-up. The ranges for Lapce and Zed overlap.",
@@ -520,8 +514,6 @@ const directoryEntries: BenchmarkEntry[] = [
   {
     id: "editors-save",
     category: "editors",
-    kind: "guide",
-    measurement: "timing",
     entryHeading: "Code editor 10 MiB edit & save",
     scopeLine:
       "10 MiB text file · Insert 1 byte, wait 5 ms, save · 11 runs on M4 Max",
@@ -545,8 +537,6 @@ const directoryEntries: BenchmarkEntry[] = [
   {
     id: "office-fidelity",
     category: "office",
-    kind: "guide",
-    measurement: "fidelity",
     entryHeading: "Office files after editing and reopening",
     scopeLine:
       "Synthetic files in local web apps. Python libraries checked the saved content independently. Microsoft Office did not open these files.",
@@ -574,8 +564,6 @@ const directoryEntries: BenchmarkEntry[] = [
   {
     id: "office-local-timing",
     category: "office",
-    kind: "guide",
-    measurement: "timing",
     entryHeading: "Office local save & PDF export",
     scopeLine:
       "5 runs on M4 Max · Office for Mac saved directly. Craft ran locally in Chrome and downloaded each file.",
@@ -612,8 +600,6 @@ const directoryEntries: BenchmarkEntry[] = [
   {
     id: "sql-csv-export",
     category: "data",
-    kind: "guide",
-    measurement: "timing",
     entryHeading: "SQL client 20-row CSV export",
     scopeLine: "100,000 SQLite orders grouped to 20 rows · 3 timed saves on M5",
     products: [products.tableplus, products.datagrip, products.dbeaver],
@@ -635,8 +621,6 @@ const directoryEntries: BenchmarkEntry[] = [
   {
     id: "diagrams-svg",
     category: "data",
-    kind: "guide",
-    measurement: "timing",
     entryHeading: "Diagram library SVG export",
     scopeLine:
       "127 shapes or 255 for the larger diagram · 12 runs in Chromium on M4 Max. Excalidraw reused the saved layout on repeat exports.",
@@ -655,29 +639,18 @@ const directoryEntries: BenchmarkEntry[] = [
 
 const copy = {
   pageTitle: benchmarkIndex.title,
-  leadHeading: "Can PhotoCraft handle Photoshop files?",
-  leadSummary: `PhotoCraft opened all ${psdTotal} PSDs. Of ${psdComparable} comparable exports, ${psdExact} matched Photoshop pixel for pixel. In one file, a purple square turned red.`,
-  leadCta: "Open Photoshop benchmark",
-  clippingDetail: "Lower-left detail from the same PSD",
+  intro:
+    "We benchmark and rate open-source alternatives to popular apps. Adjust the weights, then see what happened when we opened, edited and exported real files.",
+  methodology: "How we score apps",
   psdLegendExact: "exact",
   compositorLegendOk: "decoded",
-  directoryHeading: "Benchmark directory",
+  directoryHeading: "Benchmark results",
   filterCategoryGroup: "Filter benchmarks by category",
-  filterScopeGroup: "Filter benchmarks by type",
   catAll: "All",
   catCreative: "Creative",
   catEditors: "Coding tools",
   catOffice: "Office",
   catData: "Data & diagrams",
-  scopeAll: "All metrics",
-  scopeStudy: "Dedicated study",
-  scopeFidelity: "File fidelity",
-  scopeTiming: "Task timing",
-  showingPrefix: "Showing",
-  showingOf: "of",
-  showingUnit: "benchmarks",
-  emptyResult: "No benchmarks match that filter combination.",
-  resetFilters: "Show all",
   axisLowerFaster: "Median time · Lower is faster",
   axisLaunchWindow: "Median capture window to readable text · Lower is faster",
   axisFigMatch: "Median pixel match within 16/255 · Higher is closer",
@@ -690,11 +663,12 @@ const copy = {
     "Figma used the space bar online. The local apps used a click. File detection also differed.",
   photoshopWorkflowNote:
     "Photoshop timed a desktop script through Save As. PhotoCraft included browser automation and the download. The PNG encoders also differed.",
+  codingEvidence: "See both repairs",
   codingMedian: "Median time",
   codingFresh: "Fresh profile",
   codingRestart: "Restart",
   codingReload: "Pairing page reload",
-  codingNote: `With both servers already running, median reload times differed by ${Math.abs(codingTools.tc.reload.firstContentfulPaintMs.median - codingTools.oc.reload.firstContentfulPaintMs.median)} ms.`,
+  codingNote: `These separate startup tests measure the first JavaScript download and the first paint on reload. Across six rounds on an M4 Max, median reload times differed by ${Math.abs(codingTools.tc.reload.firstContentfulPaintMs.median - codingTools.oc.reload.firstContentfulPaintMs.median)} ms. Neither test measures typing latency or coding ability.`,
   workflowMedian: "Median time for each workflow",
   saveKeypress: "Keyboard input · Median edit to file change",
   saveExtension: "Editor extension · Median edit to file change",
@@ -726,13 +700,6 @@ const categoryOptions: { id: CategoryId; textKey: keyof typeof copy }[] = [
   { id: "data", textKey: "catData" },
 ];
 
-const scopeOptions: { id: ScopeFilter; textKey: keyof typeof copy }[] = [
-  { id: "all", textKey: "scopeAll" },
-  { id: "study", textKey: "scopeStudy" },
-  { id: "fidelity", textKey: "scopeFidelity" },
-  { id: "timing", textKey: "scopeTiming" },
-];
-
 const tileTone: Record<PsdBucket, string> = {
   exact: "bg-emerald-500 light:bg-emerald-600",
   within8: "bg-amber-400 light:bg-amber-500",
@@ -742,7 +709,7 @@ const tileTone: Record<PsdBucket, string> = {
 
 const barTrack = "bg-[color-mix(in_srgb,var(--b-text-primary)_9%,transparent)]";
 const pillBase =
-  "cursor-pointer rounded-full border border-[var(--b-border-default)] px-3.5 py-1.5 text-xs sm:text-sm font-medium text-[var(--b-text-secondary)] transition-colors hover:text-[var(--b-text-primary)] aria-pressed:border-[var(--b-text-primary)] aria-pressed:bg-[var(--b-text-primary)] aria-pressed:text-[var(--b-bg-page)]";
+  "cursor-pointer border-b-2 border-transparent py-2 text-sm font-medium text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)] aria-pressed:border-current aria-pressed:text-[var(--b-text-primary)]";
 const miniTab =
   "cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium text-[var(--b-text-secondary)] transition-colors hover:text-[var(--b-text-primary)] aria-pressed:bg-[var(--b-text-primary)] aria-pressed:text-[var(--b-bg-page)]";
 
@@ -1118,7 +1085,13 @@ function CodingToolsTable() {
         </tbody>
       </table>
       <p className="mt-2.5 mb-0 text-xs leading-relaxed text-[var(--b-text-secondary)]">
-        {copy.codingNote}
+        {copy.codingNote}{" "}
+        <a
+          className="underline! underline-offset-4"
+          href={evidenceHref("/coding-tools/controls/README.md")}
+        >
+          {copy.codingEvidence}
+        </a>
       </p>
     </div>
   );
@@ -1296,22 +1269,19 @@ function BenchmarkVisual({
   return null;
 }
 
-export function StoreBenchmarks() {
+export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
   const path = useStorePath();
   const [category, setCategory] = useState<CategoryId>("all");
-  const [scope, setScope] = useState<ScopeFilter>("all");
   const [figmaFormat, setFigmaFormat] = useState<FigmaFormat>("SVG");
   const [officeTask, setOfficeTask] = useState<OfficeTaskKey>("excel");
   const [diagramTask, setDiagramTask] = useState(0);
 
-  const filtered = directoryEntries.filter((entry) => {
-    if (category !== "all" && entry.category !== category) return false;
-    if (scope === "study" && entry.kind !== "study") return false;
-    if (scope === "fidelity" && entry.measurement !== "fidelity") return false;
-    if (scope === "timing" && entry.measurement !== "timing") return false;
-    return true;
-  });
-
+  const filtered = directoryEntries.filter(
+    (e) => category === "all" || category === e.category,
+  );
+  const ranked = rows.filter(
+    (r) => category === "all" || category === r.category,
+  );
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
@@ -1320,200 +1290,123 @@ export function StoreBenchmarks() {
             <h1 className="m-0 text-balance text-[clamp(2.25rem,4.6vw,4.25rem)] font-medium leading-[1.03] tracking-[-0.045em]">
               {copy.pageTitle}
             </h1>
-            <DataDate section="performance" />
+            <Link
+              to={path(benchmarkMethodology.path)}
+              className="inline-flex items-center gap-2 text-sm font-medium underline! underline-offset-4"
+            >
+              {copy.methodology}
+              <IconArrowRight size={14} />
+            </Link>
+            <p className="m-0 w-full max-w-[74ch] text-base leading-relaxed text-[var(--b-text-secondary)] sm:text-lg">
+              {copy.intro}
+            </p>
           </header>
-
-          <section
-            aria-labelledby="featured-photoshop-study"
-            className="grid items-center gap-6 border-t border-[var(--b-border-default)] pt-8 lg:grid-cols-2 lg:gap-12"
-          >
-            <div>
-              <h2
-                id="featured-photoshop-study"
-                className="m-0 max-w-[22ch] text-balance text-2xl font-medium tracking-tight sm:text-4xl"
-              >
-                {copy.leadHeading}
-              </h2>
-              <p className="mt-3 mb-5 max-w-[48ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
-                {copy.leadSummary}
-              </p>
-              <Link
-                to={path(photoshopStudyPath)}
-                className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[var(--b-text-primary)] px-4 py-2 text-sm font-medium !text-[var(--b-bg-page)] !no-underline transition-opacity hover:opacity-85"
-              >
-                {copy.leadCta}
-                <IconArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
-            <figure className="m-0">
-              <div className="grid grid-cols-2 gap-3 sm:gap-5">
-                {[
-                  {
-                    product: products.photoshop,
-                    image: "adobe",
-                    color: "purple",
-                  },
-                  { product: products.photocraft, image: "web", color: "red" },
-                ].map(({ product, image, color }) => (
-                  <div key={image}>
-                    <div className="mb-2 flex items-center gap-2 text-sm font-medium">
-                      <ProductIcon product={product} size={20} />
-                      {product.display}
-                    </div>
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[var(--b-border-subtle)]">
-                      <img
-                        loading="lazy"
-                        decoding="async"
-                        width={512}
-                        height={512}
-                        src={`/store-preview/samples/psd/blend-and-clipping-${image}.png`}
-                        alt={`The overlap is ${color} in ${product.display}`}
-                        className="absolute bottom-0 left-0 h-auto w-[200%] max-w-none"
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <figcaption className="mt-2 text-xs text-[var(--b-text-secondary)]">
-                {copy.clippingDetail}
-              </figcaption>
-            </figure>
-          </section>
-
-          <section aria-labelledby="benchmark-directory-heading">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <h2
-                  id="benchmark-directory-heading"
-                  className="m-0 text-2xl font-medium tracking-tight sm:text-3xl"
-                >
-                  {copy.directoryHeading}
-                </h2>
-              </div>
-              <span
-                aria-live="polite"
-                className="font-mono text-xs text-[var(--b-text-secondary)] tabular-nums"
-              >
-                {copy.showingPrefix} {filtered.length} {copy.showingOf}{" "}
-                {directoryEntries.length} {copy.showingUnit}
-              </span>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pb-6">
-              <div
-                role="group"
-                aria-label={copy.filterCategoryGroup}
-                className="flex flex-wrap gap-1.5"
-              >
-                {categoryOptions.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    aria-pressed={category === opt.id}
-                    onClick={() => setCategory(opt.id)}
-                    className={pillBase}
-                  >
-                    {copy[opt.textKey]}
-                  </button>
-                ))}
-              </div>
-              <div
-                role="group"
-                aria-label={copy.filterScopeGroup}
-                className="flex flex-wrap gap-1.5"
-              >
-                {scopeOptions.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    aria-pressed={scope === opt.id}
-                    onClick={() => setScope(opt.id)}
-                    className={pillBase}
-                  >
-                    {copy[opt.textKey]}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {filtered.length === 0 ? (
-              <div className="border-t border-[var(--b-border-default)] py-10 text-sm text-[var(--b-text-secondary)]">
-                <span>{copy.emptyResult}</span>{" "}
+          <Ranking rows={ranked}>
+            <div
+              role="group"
+              aria-label={copy.filterCategoryGroup}
+              className="flex flex-wrap gap-x-4"
+            >
+              {categoryOptions.map((opt) => (
                 <button
                   type="button"
-                  onClick={() => {
-                    setCategory("all");
-                    setScope("all");
-                  }}
-                  className="cursor-pointer text-[var(--b-text-primary)] underline underline-offset-4"
+                  key={opt.id}
+                  aria-pressed={category === opt.id}
+                  onClick={() => setCategory(opt.id)}
+                  className={pillBase}
                 >
-                  {copy.resetFilters}
+                  {copy[opt.textKey]}
                 </button>
-              </div>
-            ) : (
-              <div>
-                {filtered.map((entry) => (
-                  <article
-                    key={entry.id}
-                    className="grid min-w-0 gap-5 border-t border-[var(--b-border-default)] py-6 lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:gap-10"
-                  >
-                    <div className="flex min-w-0 flex-col gap-3">
-                      <h3 className="m-0 text-lg font-medium tracking-tight sm:text-xl">
-                        {entry.entryHeading}
-                      </h3>
+              ))}
+            </div>
+          </Ranking>
+          <section aria-labelledby="benchmark-directory-heading">
+            <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
+              <h2
+                id="benchmark-directory-heading"
+                className="m-0 text-3xl font-medium tracking-tight"
+              >
+                {copy.directoryHeading}
+              </h2>
+              <DataDate section="performance" />
+            </div>
+            {filtered.map((entry) => (
+              <article
+                key={entry.id}
+                id={entry.id}
+                className="scroll-mt-28 grid min-w-0 gap-5 border-t border-[var(--b-border-default)] py-6 lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:gap-10"
+              >
+                <div className="flex min-w-0 flex-col gap-3">
+                  <h3 className="m-0 text-lg font-medium tracking-tight sm:text-xl">
+                    {entry.entryHeading}
+                  </h3>
 
-                      <div className="flex flex-wrap items-center gap-2">
-                        {entry.products.map((product) => (
-                          <span
-                            key={product.display}
-                            className="inline-flex items-center gap-1.5 text-xs text-[var(--b-text-secondary)]"
-                          >
-                            <ProductIcon product={product} size={16} />
-                            <span>{product.display}</span>
-                          </span>
-                        ))}
-                      </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {entry.products.map((product) => (
+                      <span
+                        key={product.display}
+                        className="inline-flex items-center gap-1.5 text-xs text-[var(--b-text-secondary)]"
+                      >
+                        <ProductIcon product={product} size={16} />
+                        <span>{product.display}</span>
+                      </span>
+                    ))}
+                  </div>
 
-                      <p className="m-0 text-xs leading-relaxed text-[var(--b-text-secondary)] sm:text-sm">
-                        {entry.scopeLine}
-                      </p>
+                  <p className="m-0 text-xs leading-relaxed text-[var(--b-text-secondary)] sm:text-sm">
+                    {entry.scopeLine}
+                  </p>
 
-                      <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs sm:text-sm">
-                        {entry.links.map((item) => (
-                          <a
-                            key={item.routePath + (item.hash ?? "")}
-                            href={path(item.routePath) + (item.hash ?? "")}
-                            className="inline-flex items-center gap-1 font-medium underline underline-offset-4"
-                          >
-                            {item.anchorText}
-                            <IconArrowRight size={14} aria-hidden="true" />
-                          </a>
-                        ))}
-                        <a
-                          href={entry.sourceHref}
-                          className="inline-flex items-center gap-1 text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)]"
-                        >
-                          {entry.sourceAnchor}
-                          <IconArrowUpRight size={14} aria-hidden="true" />
-                        </a>
-                      </div>
-                    </div>
+                  <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs sm:text-sm">
+                    {entry.links.map((item) => (
+                      <a
+                        key={item.routePath + (item.hash ?? "")}
+                        href={path(item.routePath) + (item.hash ?? "")}
+                        className="inline-flex items-center gap-1 font-medium underline! underline-offset-4"
+                      >
+                        {item.anchorText}
+                        <IconArrowRight size={14} aria-hidden="true" />
+                      </a>
+                    ))}
+                    <a
+                      href={entry.sourceHref}
+                      className="inline-flex items-center gap-1 text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)]"
+                    >
+                      {entry.sourceAnchor}
+                      <IconArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
 
-                    <div className="min-w-0 lg:pt-1">
-                      <BenchmarkVisual
-                        entryId={entry.id}
-                        figmaFormat={figmaFormat}
-                        setFigmaFormat={setFigmaFormat}
-                        officeTask={officeTask}
-                        setOfficeTask={setOfficeTask}
-                        diagramTask={diagramTask}
-                        setDiagramTask={setDiagramTask}
-                      />
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
+                <div className="min-w-0 lg:pt-1">
+                  <BenchmarkVisual
+                    entryId={entry.id}
+                    figmaFormat={figmaFormat}
+                    setFigmaFormat={setFigmaFormat}
+                    officeTask={officeTask}
+                    setOfficeTask={setOfficeTask}
+                    diagramTask={diagramTask}
+                    setDiagramTask={setDiagramTask}
+                  />
+                </div>
+                {entry.id === "figma-fidelity" && <DesignBenchmark />}
+                {entry.id === "coding-tools" && <CodingComparison />}
+                {entry.id === "photoshop-psd" && (
+                  <div className="min-w-0 space-y-8 lg:col-span-2">
+                    <FileGallery
+                      files={psdExamples.filter(
+                        (sample) => sample.anchor !== "psd-blend-and-clipping",
+                      )}
+                    />
+                    <PhotoBenchmarkDetails />
+                  </div>
+                )}
+                <Development
+                  compact
+                  names={entry.products.map((product) => product.display)}
+                />
+              </article>
+            ))}
           </section>
 
           <section

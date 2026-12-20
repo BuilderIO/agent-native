@@ -466,6 +466,7 @@ it("links each PhotoCraft assessment to its evidence and keeps forum sentiment s
   expect(targets).toEqual(
     new Set([
       "#customization",
+      "#development",
       "#pricing",
       "#additional-features",
       "#matrix",
