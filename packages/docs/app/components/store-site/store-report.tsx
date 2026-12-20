@@ -9,6 +9,7 @@ import { Link } from "react-router";
 import type { storeReport } from "../../lib/store-report.server";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { alternativesPath } from "./store-alternatives-data";
+import { OfficeFiles } from "./store-office-files";
 import { StoreDisclaimer } from "./store-parts";
 import { evidenceUrl } from "./store-photo-report-data";
 import {
@@ -405,6 +406,7 @@ export function StoreReport({ report }: { report: Report }) {
               </div>
             </div>
           </section>
+          <OfficeFiles />
           <ReportPerformance csvExports={report.csvExports} />
           <section id="feedback" className={section}>
             <Chapter id="feedback" />

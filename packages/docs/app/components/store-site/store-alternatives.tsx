@@ -43,6 +43,7 @@ import { modDetail } from "./store-mod-details";
 import { ModRows } from "./store-mods";
 import { modImage } from "./store-mods-data";
 import { modName } from "./store-mods-text";
+import { OfficeFiles } from "./store-office-files";
 import { StoreActions } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
 import { themedTiles, tint } from "./store-palettes";
@@ -1224,6 +1225,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           grid={page.fieldwork.grid}
         />
       )}
+      {page.locale === "en-US" && <OfficeFiles slug={guide.slug} />}
       {page.fieldwork?.trial && (
         <WorkflowTrial
           trial={page.fieldwork.trial}
