@@ -45,6 +45,10 @@ On December 20, 2026, we added 270 Hacker News experiences across 11 products. T
 
 A second reader checked the original comments and surrounding discussion. We checked for repeat accounts within each product and left out 18 more candidates at the final review because the edition or the assessment was unclear. The dates are publication dates. Some reports refer to earlier releases. We kept mobile store reviews out of this expansion.
 
+### Terminal clients and whiteboards
+
+The December 20 update also added 19 Hacker News reports about [Claude Code](claude-code.md), 32 about [OpenCode](opencode.md) and 25 about [tldraw](tldraw.md). We checked the original comments and surrounding discussions and screened for repeat accounts within each product. We excluded assessments of the model alone from the client update. The whiteboard sample is skewed toward the launch. Of its 41 Hacker News reports, 23 date to November 2021.
+
 ### Desktop database clients
 
 On December 20, 2026, a second review of 142 additional Hacker News observations found 68 with a firsthand outcome and a clear assessment of the desktop app. We added 27 for [DBeaver](dbeaver.md), 22 for [DataGrip](datagrip.md) and 19 for [TablePlus](tableplus.md). We checked the original comments and their parent discussions where necessary, and screened for repeated accounts within each product. One comment qualified for two products. Both guides use the same DBeaver sample.

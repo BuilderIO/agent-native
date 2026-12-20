@@ -44,12 +44,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Live clip launching",
           id: "live-clip-launching",
-          values: ["verified", "verified", "unknown"],
-          note: "Live launches scenes across tracks. openDAW can trigger matching clips in a track group together. Helio’s live launch controls are unclear.",
+          values: ["verified", "verified", "missing"],
+          note: "Live and openDAW can launch groups of clips during playback. Helio loops a selected stretch of the timeline.",
           sources: [
             "https://www.ableton.com/en/manual/session-view/",
             "https://github.com/andremichelle/openDAW/blob/main/packages/app/studio/src/ui/timeline/tracks/audio-unit/clips/GroupClipLauncher.ts",
-            "https://github.com/helio-fm/helio-sequencer",
+            "https://github.com/helio-fm/helio-sequencer/blob/3fd7a39bd60282003ffaed900eb648ac3fcdb710/Source/UI/Sequencer/PatternRoll/PatternRoll.cpp#L1175-L1195",
           ],
         },
         {
@@ -318,22 +318,22 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Open AEP projects",
           id: "open-aep-projects",
-          values: ["verified", "unknown", "missing"],
-          note: "EffectCraft saves .ecproj files and explicitly excludes proprietary project formats. HyperFrames documents HTML compositions, leaving AEP import unconfirmed.",
+          values: ["verified", "missing", "missing"],
+          note: "HyperFrames opens a project folder containing index.html. EffectCraft opens its own .ecproj files. Render the AEP composition in After Effects before reusing it in either editor.",
           sources: [
             "https://helpx.adobe.com/after-effects/desktop/work-with-projects/after-effects-projects/projects.html",
-            "https://github.com/heygen-com/hyperframes",
+            "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/cli/src/utils/project.ts#L46-L72",
             "https://github.com/storytold/effectcraft",
           ],
         },
         {
           name: "Motion tracking",
           id: "motion-tracking",
-          values: ["verified", "unknown", "verified"],
-          note: "EffectCraft can apply tracked motion to a target layer. I couldn’t verify an automatic point tracker in HyperFrames.",
+          values: ["verified", "partial", "verified"],
+          note: "EffectCraft can apply tracked motion to a layer. HyperFrames returns coordinates for a palm, fingertip or pinch in clips up to 15 seconds long.",
           sources: [
             "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/track-motion/tracking-stabilizing-motion-cs5.html",
-            "https://github.com/heygen-com/hyperframes",
+            "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/cli/src/commands/measure/hands.ts#L35-L78",
             "https://github.com/storytold/effectcraft/blob/main/crates/engine/src/cmd/track.rs",
           ],
         },
@@ -384,11 +384,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Color keying",
           id: "color-keying",
-          values: ["verified", "unknown", "verified"],
-          note: "After Effects and EffectCraft include keying effects. I couldn’t verify a built-in color keyer in HyperFrames.",
+          values: ["verified", "missing", "verified"],
+          note: "After Effects and EffectCraft have keying controls. HyperFrames can isolate people. Its guide uses FFmpeg to remove a chosen color.",
           sources: [
             "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/keying/keying.html",
-            "https://github.com/heygen-com/hyperframes",
+            "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/docs/prompting/color-grading.mdx?plain=1#L339-L346",
             "https://github.com/storytold/effectcraft",
           ],
         },
@@ -853,12 +853,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Spectral selection",
           id: "spectral-selection",
-          values: ["verified", "verified", "unknown"],
-          note: "Audition and Audacity let you isolate a sound by time and frequency. SoundCraft documents waveform editing, but spectral selection is unclear.",
+          values: ["verified", "verified", "missing"],
+          note: "Audition and Audacity let you isolate a sound by time and frequency. SoundCraft selects a time range across tracks.",
           sources: [
             "https://helpx.adobe.com/audition/desktop/editing-audio-files/selecting-audio.html",
             "https://manual.audacityteam.org/man/spectral_selection.html",
-            "https://github.com/storytold/soundcraft",
+            "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/crates/engine/src/cmd/edit.rs#L499-L535",
           ],
         },
         {
@@ -1166,11 +1166,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Motion tracking",
           id: "motion-tracking",
-          values: ["verified", "unknown"],
-          note: "CapCut can attach a sticker to a moving subject. FilmCraft documents manual position keyframes, but automatic tracking remains unclear.",
+          values: ["verified", "partial"],
+          note: "FilmCraft can track an effect mask as the subject moves. CapCut can also attach a sticker to that subject.",
           sources: [
             "https://www.capcut.com/resource/pc-professional-video-editor",
-            "https://github.com/storytold/filmcraft",
+            "https://github.com/storytold/filmcraft/blob/b2853f13f27f3bafdaf96666f9c5f121bf98f7df/crates/ui-egui/src/panels/masks.rs#L936-L970",
           ],
         },
         {
@@ -1445,18 +1445,25 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
     },
     trial: {
+      scope:
+        "A local script supplied the exact tool calls and the fix. These times include startup and shutdown. No AI model ran.",
+      metric: "Scripted CLI speed",
       summary:
-        "Claude Code and OpenCode both **read the correct release tag** from a local file. The timings include startup and a scripted file request, with no AI model involved.",
+        "Both clients **returned the right release tag and applied the same one-line fix** in every measured round. OpenCode also requested a title on each run.",
       method:
-        "December 19, 2026 · M4 Max, macOS 27.2 · Three fresh folders per client, timed from process launch to exit. Claude Code 2.1.353 ran in bare mode. OpenCode 1.19.6 made an extra request each time. No model was involved. Background load was uncontrolled.",
+        "December 20, 2026 · M4 Max · Claude Code 2.1.353 in bare mode and OpenCode 1.19.6. Six pairs per task after warmup, alternating which client ran first. We timed each fresh process from launch to exit. File checks ran afterward. The clients used different local protocols and startup paths. This test cannot predict the speed or quality of a model’s answers.",
       source: "dev/README.md",
       runs: [
         {
           app: "Claude Code",
           tasks: [
             {
-              task: "Read a tag with a scripted provider",
-              ms: [134, 129, 275],
+              task: "Read a release tag",
+              ms: [89.036, 86.977, 85.683, 89.384, 86.766, 96.058],
+            },
+            {
+              task: "Apply a one-line shipping fix",
+              ms: [118.283, 92.205, 108.227, 96.517, 93.505, 94.42],
             },
           ],
         },
@@ -1464,13 +1471,29 @@ const reports: Partial<Record<string, Fieldwork>> = {
           app: "OpenCode",
           tasks: [
             {
-              task: "Read a tag with a scripted provider",
-              ms: [3657, 2780, 2293],
+              task: "Read a release tag",
+              ms: [1167.507, 1023.047, 1098.671, 1034.083, 1098.987, 1064.013],
+            },
+            {
+              task: "Apply a one-line shipping fix",
+              ms: [1076.889, 1158.188, 1201.99, 1251.588, 1185.717, 1221.777],
             },
           ],
         },
       ],
       images: [
+        {
+          app: "Claude Code",
+          src: "/store-preview/workflows/claude-code-shipping.webp",
+          caption:
+            "Claude Code printed DONE in bare mode. A separate diff shows the one-line fix to the free shipping calculation.",
+        },
+        {
+          app: "OpenCode",
+          src: "/store-preview/workflows/opencode-shipping.webp",
+          caption:
+            "OpenCode showed the same fix inline. Both clients applied a change supplied by a script.",
+        },
         {
           app: "Claude Code",
           src: "/store-preview/workflows/claude-plugin.webp",
@@ -1486,24 +1509,24 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [17, 4, 17],
+            counts: [26, 8, 23],
           },
         ],
         takeaway:
-          "Developers credited Claude Code with **catching review issues** and finishing fixes in the terminal. Others ran into unexpected charges, usage limits or missed instructions in long sessions.",
+          "Developers used **memory and hooks** to resume long projects. Others reported missed instructions, usage limits or unexpected charges.",
         href: "claude-code.md",
       },
       {
         name: "OpenCode",
-        period: "2026",
+        period: "2025–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [8, 3, 9],
+            counts: [20, 10, 22],
           },
         ],
         takeaway:
-          "Users liked combining **local models and hosted subscriptions** in a sparse interface. Results varied by model, with reports of failed tool calls and stalled tasks. **High memory use** also disrupted some setups.",
+          "Users liked **switching providers** in the terminal. Others reported stalled tool calls, high memory use or trouble adapting to version 2.",
         href: "opencode.md",
       },
     ],
@@ -2501,11 +2524,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Smart Folders",
           id: "smart-folders",
-          values: ["verified", "unknown"],
-          note: "Finder saves searches that update automatically. RustyFiles leaves that workflow unconfirmed on Mac.",
+          values: ["verified", "partial"],
+          note: "Create the Smart Folder in Finder. RustyFiles can open the saved search and rerun it locally.",
           sources: [
             "https://support.apple.com/guide/mac-help/mchlp2804/mac",
-            "https://github.com/gelenmedya/rustyfiles/tree/v1.3.0#readme",
+            "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/Finderlike.swift#L39-L72",
           ],
         },
         {
@@ -3507,12 +3530,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "3D rendering",
           id: "3d-rendering",
-          values: ["verified", "partial", "unknown"],
-          note: "VectorCraft can shade 3D artwork but lacks ray tracing and Adobe Substance materials.",
+          values: ["verified", "partial", "missing"],
+          note: "VectorCraft shades 3D artwork without ray tracing or Adobe Substance materials. For SVG-Edit, render the object elsewhere and import the image.",
           sources: [
             "https://helpx.adobe.com/in/illustrator/desktop/special-effects-styles/create-3d-graphics/render-3d-vector-artwork.html",
             "https://github.com/storytold/vectorcraft#readme",
-            "https://github.com/SVG-Edit/svgedit#readme",
+            "https://github.com/SVG-Edit/svgedit/blob/e6088422840858c1d6d2c4f2e894a38facd2f570/src/editor/panels/LeftPanel.js#L204-L221",
           ],
         },
       ],
@@ -3978,12 +4001,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Flowcharts",
           id: "flowcharts",
-          values: ["verified", "verified", "unknown", "verified"],
-          note: "Lucidchart lets you place shapes by hand. Mermaid and Graphviz lay out the connections you write. drawDB focuses on database schemas.",
+          values: ["verified", "verified", "missing", "verified"],
+          note: "Place shapes by hand in Lucidchart or describe the branches in Mermaid or Graphviz. drawDB connects fields in database tables.",
           sources: [
             "https://lucid.co/diagram/flowchart",
             "https://github.com/mermaid-js/mermaid-live-editor",
-            "https://www.drawdb.app/",
+            "https://github.com/drawdb-io/drawdb/blob/a249c7fb730c2de9b5c2ce6e863f2ea7344ac372/src/components/EditorCanvas/Canvas.jsx#L839-L887",
             "https://graphviz.org/doc/info/lang.html",
           ],
         },
@@ -4014,25 +4037,25 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Sequence diagrams",
           id: "sequence-diagrams",
-          values: ["verified", "verified", "unknown", "partial"],
-          note: "Lucidchart and Mermaid support sequence diagrams. In Graphviz, draw the lifelines and messages yourself. We couldn’t confirm this workflow in drawDB.",
+          values: ["verified", "verified", "missing", "partial"],
+          note: "Lucidchart and Mermaid show messages between participants. In Graphviz, draw the lifelines yourself. drawDB links tables.",
           sources: [
             "https://help.lucid.co/hc/en-us/articles/16262874090900-Create-a-sequence-diagram-with-UML-markup-in-Lucidchart",
             "https://github.com/mermaid-js/mermaid-live-editor",
-            "https://www.drawdb.app/",
+            "https://github.com/drawdb-io/drawdb/blob/a249c7fb730c2de9b5c2ce6e863f2ea7344ac372/src/data/constants.js#L57-L67",
             "https://graphviz.org/doc/info/lang.html",
           ],
         },
         {
           name: "SQL generation",
           id: "sql-generation",
-          values: ["verified", "unknown", "verified", "unknown"],
-          note: "Lucidchart and drawDB generate SQL. SQLite enforced the foreign key in our drawDB export, but both VARCHAR lengths disappeared.",
+          values: ["verified", "missing", "verified", "missing"],
+          note: "Lucidchart and drawDB generate SQL. Our drawDB export kept the foreign key but lost two VARCHAR lengths. Mermaid and Graphviz export diagrams or their source.",
           sources: [
             "https://help.lucid.co/hc/en-us/articles/16471565238292-Create-an-Entity-Relationship-Diagram-in-Lucidchart",
-            "https://github.com/mermaid-js/mermaid-live-editor",
+            "https://github.com/mermaid-js/mermaid-live-editor/blob/06eddc2f2b595a3cb524a3a957c1b478a8e440c8/src/lib/components/Actions.svelte#L124-L145",
             "https://www.drawdb.app/",
-            "https://github.com/dreampuf/GraphvizOnline",
+            "https://github.com/dreampuf/GraphvizOnline/blob/ecaf161aade6111e60f49abf03a5442a6f6beec5/index.html#L63-L73",
           ],
         },
         {
@@ -4377,12 +4400,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Project databases",
           id: "project-databases",
-          values: ["verified", "verified", "unknown"],
-          note: "AppFlowy keeps decisions and deadlines in a database. StackEdit documents Markdown files, so check how you’ll track records before moving.",
+          values: ["verified", "verified", "missing"],
+          note: "Notion and AppFlowy keep project records in a database. StackEdit keeps tables as Markdown inside a file.",
           sources: [
             "https://www.notion.com/help/intro-to-databases",
             "https://www.agent-native.com/apps/store/appflowy/",
-            "https://stackedit.io/",
+            "https://github.com/benweet/stackedit/blob/6dce2a5e36b755a0c244522b48a06c91a2df0f59/src/data/empties/emptyContent.js#L1-L9",
           ],
         },
         {
@@ -4556,11 +4579,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Multiple canvases",
           id: "multiple-canvases",
-          values: ["verified", "unknown"],
-          note: "OmniGraffle keeps several pages in one file. Graphviz Online documents sharing individual graph definitions.",
+          values: ["verified", "missing"],
+          note: "OmniGraffle keeps several canvases in one file. Graphviz Online shows one drawing at a time. Save separate DOT files for separate pages.",
           sources: [
             "https://www.omnigroup.com/omnigraffle/features/",
-            "https://github.com/dreampuf/GraphvizOnline",
+            "https://github.com/dreampuf/GraphvizOnline/blob/ecaf161aade6111e60f49abf03a5442a6f6beec5/main.js#L283-L310",
           ],
         },
         {
@@ -4885,11 +4908,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Viewer analytics",
           id: "viewer-analytics",
-          values: ["verified", "unknown"],
-          note: "Pitch tracks engagement through analytics links. Open Slide documents static hosting but leaves viewer tracking unclear.",
+          values: ["verified", "missing"],
+          note: "Pitch tracks engagement through analytics links. Open Slide’s exported HTML plays the deck without reporting who watched or for how long.",
           sources: [
             "https://help.pitch.com/en/articles/5592127-view-presentation-analytics",
-            "https://github.com/open-slide/open-slide#readme",
+            "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/lib/export-html.ts#L273-L351",
           ],
         },
         {
@@ -5751,11 +5774,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Publish SBSAR",
           id: "publish-sbsar",
-          values: ["verified", "unknown"],
-          note: "Designer publishes SBSAR packages. MaterialCraft documents MCMAT for TextureCraft, leaving SBSAR delivery unconfirmed.",
+          values: ["verified", "missing"],
+          note: "Designer publishes SBSAR packages. MaterialCraft offers MCMAT for TextureCraft. Our browser trial produced no download.",
           sources: [
             "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",
-            "https://github.com/storytold/materialcraft#readme",
+            "https://github.com/storytold/materialcraft/blob/c913d46dd0d04061be13b885212dc366e6a89123/crates/ui-egui/src/export/mod.rs#L260-L273",
           ],
         },
         {
@@ -6531,11 +6554,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
           {
             label: "Hacker News",
-            counts: [7, 5, 4],
+            counts: [16, 11, 14],
           },
         ],
         takeaway:
-          "People praised **sketching with a pressure-sensitive pen** and embedding the canvas in other tools. Others struggled to recover drawings or select the objects they wanted. The sample includes both users and developers.",
+          "People liked **sketching with a pen** and sharing a board without setup. Some struggled to recover work. Of 41 Hacker News reports, 23 date to the November 2021 launch.",
         href: "tldraw.md",
       },
       dedicatedFeedback("Excalidraw"),
@@ -6599,10 +6622,10 @@ const reports: Partial<Record<string, Fieldwork>> = {
           name: "Team assignments",
           id: "team-assignments",
           values: ["verified", "unknown"],
-          note: "Todoist lets you assign tasks to teammates. Check how you’ll hand off work before moving a shared project to Super Productivity.",
+          note: "Todoist lets you assign tasks to teammates. Super Productivity relies on a Plainspace connection for shared projects. We haven’t confirmed it in the Store edition.",
           sources: [
             "https://www.todoist.com/features",
-            "https://github.com/super-productivity/super-productivity",
+            "https://github.com/super-productivity/super-productivity/blob/6b023e11b87c2e5087950ac203eea941e4d79ade/docs/wiki/2.07-Manage-Task-Integrations.md#L80-L101",
           ],
         },
       ],
@@ -6802,11 +6825,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Shareable output links",
           id: "shareable-output-links",
-          values: ["verified", "unknown"],
-          note: "Warp creates a link to a block. Ghostty documents saving scrollback to a file, with no confirmed equivalent for hosted links.",
+          values: ["verified", "missing"],
+          note: "Warp creates a link to a block. Ghostty can save output to a local file, which you can share separately.",
           sources: [
             "https://docs.warp.dev/terminal/blocks/block-sharing/",
-            "https://ghostty.org/docs/config/keybind/reference",
+            "https://github.com/ghostty-org/ghostty/blob/83fb95624b0439ee660c2679b43b38c8b63769cd/src/Surface.zig#L5944-L5975",
           ],
         },
         {

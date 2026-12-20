@@ -1,12 +1,37 @@
 # Local tools and scripted AI providers
 
-December 19, 2026 · Apple M4 Max, macOS 27.2 · Node 26.13.0
+December 19–20, 2026 · Apple M4 Max, macOS 27.2 · Node 26.13.0
 
-The tests used local files and isolated profiles. No language or image model generated these results. We measured elapsed time on both sides only for the file-reading task. We did not measure the Store installation flow, inference speed, coding ability or cost.
+The tests used local files and isolated profiles. No language or image model generated these results. We timed a file read and a scripted edit in both clients. We did not measure the Store installation flow, inference speed, coding ability or cost.
 
 ## Can the client read a file and return its contents?
 
 The prompt was “Read ticket.txt using the read tool and return only the release tag.” In a fresh directory for each attempt, we wrote a different release tag to the file. A scripted provider requested the client's read tool. It echoed the tag only after seeing it returned in the messages. We checked that the client offered the tool, sent the tag back, printed the correct tag and exited successfully.
+
+[December 20 read trials](tag.csv) used the same serial protocol as the shipping test below. We ran a warmup and six alternating pairs, with a fresh process and profile each time. Each ticket contained one line, starting with Release tag followed by a colon, a space and ORCHID-7111 in round one. The suffix increased by one each round. Both clients returned the exact tag and left the file unchanged in all 12 measured runs. OpenCode made three local requests per run, including a title request. Claude Code made two. The chart uses these serial runs only.
+
+## Apply the same one-line fix
+
+A $54 order with a 10% discount used to qualify for free shipping even though the discounted subtotal was only $48.60. A local script gave each client the exact correction. All 12 measured runs changed only the intended line and passed the shipping checks.
+
+[All timings and checks](shipping.csv) · [Claude Code terminal](../../../../public/store-preview/workflows/claude-code-shipping.webp) · [OpenCode terminal](../../../../public/store-preview/workflows/opencode-shipping.webp)
+
+On December 20, 2026, we ran Claude Code 2.1.353 and OpenCode 1.19.6 on an M4 Max running macOS 27.2 with Node 26.13.0. We excluded one warmup per client (round zero), then ran six pairs in sequence, alternating which client went first. Every invocation got a fresh profile and a new copy of the same five files. Only orders.js could be edited.
+
+1. Send both clients the instruction “Use the discounted subtotal for free shipping in orders.js. Change only that file and reply DONE.”
+2. Use a local provider to request a read of orders.js. Check that the read returned the old line once, then request this exact edit. Reply DONE after the client confirms the edit.
+
+```diff
+-  const shipping = cents >= 5000 ? 0 : 600;
++  const shipping = cents - discount >= 5000 ? 0 : 600;
+```
+
+3. Time each sandboxed process from launch to close. Claude Code ran in bare print mode with the Messages protocol. OpenCode ran with an OpenAI-compatible provider and made one additional local request for a title. The timer includes startup, tool calls, local requests and shutdown. We cannot isolate the cost of the extra request. The host was shared.
+4. After timing, check for exit code zero, DONE on standard output, both tool receipts, exactly the expected change and no other file or permission changes. Check that the discounted $54 order costs $54.60 with $6 shipping and a $62.50 order discounted by 20% still qualifies for free shipping at exactly $50.
+
+The screenshots show separate untimed runs. We ran a shell diff after Claude Code printed DONE. OpenCode displayed the change itself. Neither client had to find the bug or choose the fix. These results measure scripted command execution and say nothing about model quality, typing latency or subscription cost.
+
+## Earlier read trials on December 19
 
 | Client                             |    Run 1 |    Run 2 |    Run 3 | Provider requests per run |
 | ---------------------------------- | -------: | -------: | -------: | ------------------------: |

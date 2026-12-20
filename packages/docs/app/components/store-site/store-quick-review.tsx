@@ -368,7 +368,7 @@ export function GroupQuickReview({
                 </Metric>
               )}
               <Metric
-                label={article.performance}
+                label={fieldwork?.trial?.metric ?? article.performance}
                 tone={colors[timing]}
                 href={performance ? "#performance" : undefined}
               >
