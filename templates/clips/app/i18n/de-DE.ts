@@ -1340,6 +1340,14 @@ const messages = {
     archived: "Archiviert",
     clipsArchived: "{{count}} Clips archiviert",
     clipsArchiveFailed: "{{count}} Clips konnten nicht archiviert werden",
+    setVisibilitySelected: "Sichtbarkeit von {{count}} Clips festlegen",
+    clipsVisibilityChanged: "{{count}} Clips auf {{visibility}} gesetzt",
+    clipsVisibilityFailed: "{{count}} Clips konnten nicht geändert werden",
+    clipsVisibilityHeldForRedactions:
+      "{{count}} Clips haben Schwärzungen, die noch nicht angewendet wurden, und blieben unverändert. Wende sie zuerst im Editor an.",
+    makePublicTitle: "{{count}} Clips öffentlich machen?",
+    makePublicDescription: "Jeder mit dem Link kann sie ansehen.",
+    makePublicAction: "Öffentlich machen",
     clipsMovedToTrash: "{{count}} Clips in den Papierkorb verschoben",
     clipsTrashFailed:
       "{{count}} Clips konnten nicht in den Papierkorb verschoben werden",

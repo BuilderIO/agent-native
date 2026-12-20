@@ -105,6 +105,7 @@ vi.mock("@/hooks/use-library", () => ({
   useTrashRecording: () => ({ mutate: vi.fn(), mutateAsync: vi.fn() }),
   useArchiveRecording: () => ({ mutate: vi.fn(), mutateAsync: vi.fn() }),
   useRestoreRecording: () => ({ mutate: vi.fn(), mutateAsync: vi.fn() }),
+  useSetRecordingsVisibility: () => ({ mutateAsync: vi.fn() }),
   useMoveRecording: () => ({
     mutateAsync: mocks.moveRecording,
     isPending: false,

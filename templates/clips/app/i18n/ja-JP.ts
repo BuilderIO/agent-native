@@ -1311,6 +1311,16 @@ const messages = {
     archived: "アーカイブしました",
     clipsArchived: "{{count}} 件のクリップをアーカイブしました",
     clipsArchiveFailed: "{{count}} 件のクリップをアーカイブできませんでした",
+    setVisibilitySelected: "{{count}} 件のクリップの公開範囲を設定",
+    clipsVisibilityChanged:
+      "{{count}} 件のクリップを{{visibility}}に設定しました",
+    clipsVisibilityFailed: "{{count}} 件のクリップを変更できませんでした",
+    clipsVisibilityHeldForRedactions:
+      "{{count}} 件のクリップには未適用の墨消しがあるため、変更しませんでした。先にエディターで適用してください。",
+    makePublicTitle: "{{count}} 件のクリップを公開しますか？",
+    makePublicDescription:
+      "リンクを知っている人は誰でも視聴できるようになります。",
+    makePublicAction: "公開する",
     clipsMovedToTrash: "{{count}} 件のクリップをゴミ箱に移動しました",
     clipsTrashFailed: "{{count}} 件のクリップをゴミ箱に移動できませんでした",
     loadFailedTitle: "録画を読み込めませんでした",
