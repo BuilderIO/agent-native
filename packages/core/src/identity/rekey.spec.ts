@@ -1,7 +1,10 @@
+import { readFileSync } from "node:fs";
+
 import { SignJWT } from "jose";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
+import { auditStore, getAuditEventById } from "../audit/store.js";
 import type { DbExec } from "../db/client.js";
 import { withMcpCredentialIssuance } from "../mcp/credential-issuance.js";
 import {
@@ -9,15 +12,18 @@ import {
   encryptSecretValue,
   isEncryptedSecretValue,
 } from "../secrets/crypto.js";
+import { IDENTITY_REKEYS_CREATE_SQL } from "./rekey-ledger.js";
 import {
   __resetIdleIdentityRekeyProbeCacheForTests,
   beginIdentityRekey,
+  executeIdentityRekey,
   failIdentityRekey,
   IDENTITY_REKEY_COLUMNS,
   rekeyIdentity,
   rekeyIdentityAfterEmailVerification,
   resumePendingIdentityRekeys,
 } from "./rekey.js";
+import { IDENTITY_RETIRED_EMAILS_CREATE_SQL } from "./retired-emails.js";
 
 const issuanceDb = vi.hoisted(() => ({
   exec: undefined as DbExec | undefined,
@@ -857,6 +863,26 @@ describe("rekeyIdentity", () => {
         owner_email: "new@example.test",
         actor_email: "old@example.test",
       });
+      const ready = vi.spyOn(auditStore, "ready").mockResolvedValue(undefined);
+      try {
+        issuanceDb.exec = issuanceExecutor(pg);
+        expect(
+          await getAuditEventById("original", {
+            userEmail: "old@example.test",
+          }),
+        ).toBeNull();
+        expect(
+          await getAuditEventById("original", {
+            userEmail: "new@example.test",
+          }),
+        ).toMatchObject({
+          ownerEmail: "new@example.test",
+          actorEmail: "old@example.test",
+        });
+      } finally {
+        issuanceDb.exec = undefined;
+        ready.mockRestore();
+      }
       const audit = await pg
         .prepare(
           "SELECT action, input FROM agent_audit_log WHERE action = 'identity.rekeyed'",
@@ -935,6 +961,138 @@ describe("rekeyIdentity", () => {
         (await pg.prepare(`SELECT email FROM "user" WHERE id = 'u1'`).get())
           .email,
       ).toBe("new@example.test");
+    } finally {
+      await pg.close();
+    }
+  });
+
+  it("refuses a retired destination without proof of ownership in preflight and execution", async () => {
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
+    try {
+      await seed(pg);
+      await pg.exec(IDENTITY_RETIRED_EMAILS_CREATE_SQL);
+      await pg.exec(
+        "INSERT INTO identity_retired_emails (email, retired_at) VALUES ('new@example.test', 1)",
+      );
+      for (const dryRun of [true, false]) {
+        await expect(
+          rekeyIdentity(
+            dbAdapter(pg.db),
+            "old@example.test",
+            " NEW@example.test ",
+            { dryRun },
+          ),
+        ).rejects.toThrow(/unavailable/);
+      }
+      await pg.exec(IDENTITY_REKEYS_CREATE_SQL);
+      await expect(
+        executeIdentityRekey(
+          dbAdapter(pg.db),
+          "old@example.test",
+          "new@example.test",
+        ),
+      ).rejects.toThrow(/unavailable/);
+      expect(
+        (await pg.db.query("SELECT id FROM identity_rekeys")).rows,
+      ).toEqual([]);
+      expect(await pg.prepare('SELECT email FROM "user"').get()).toEqual({
+        email: "old@example.test",
+      });
+    } finally {
+      await pg.close();
+    }
+  });
+
+  it("stops retrying a change when the destination retires after preflight", async () => {
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
+    try {
+      await seed(pg);
+      await pg.exec(IDENTITY_RETIRED_EMAILS_CREATE_SQL);
+      const db = {
+        ...dbAdapter(pg.db),
+        async transaction<T>(
+          run: (tx: ReturnType<typeof dbAdapter>) => Promise<T>,
+        ) {
+          await pg.exec(
+            "INSERT INTO identity_retired_emails (email, retired_at) VALUES ('new@example.test', 1)",
+          );
+          return pg.db.transaction((tx) => run(dbAdapter(tx)));
+        },
+      };
+      await expect(
+        executeIdentityRekey(db, "old@example.test", "new@example.test"),
+      ).rejects.toThrow(/unavailable/);
+      expect(
+        (await pg.db.query("SELECT status FROM identity_rekeys")).rows,
+      ).toEqual([{ status: "refused" }]);
+      await resumePendingIdentityRekeys(db, "old@example.test");
+      expect(await pg.prepare('SELECT email FROM "user"').get()).toEqual({
+        email: "old@example.test",
+      });
+    } finally {
+      await pg.close();
+    }
+  });
+
+  it("only lets the account that retired an address return to it", async () => {
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
+    try {
+      await seed(pg);
+      const db = dbAdapter(pg.db);
+      await rekeyIdentity(db, "old@example.test", "new@example.test");
+      await pg.exec(`INSERT INTO "user" VALUES ('u2','other@example.test')`);
+      for (const dryRun of [true, false]) {
+        await expect(
+          rekeyIdentity(db, "other@example.test", "OLD@example.test", {
+            dryRun,
+          }),
+        ).rejects.toThrow(/unavailable/);
+        await rekeyIdentity(db, "new@example.test", "old@example.test", {
+          dryRun,
+        });
+      }
+      expect(
+        await pg.prepare(`SELECT email FROM "user" WHERE id = 'u1'`).get(),
+      ).toEqual({ email: "old@example.test" });
+    } finally {
+      await pg.close();
+    }
+  });
+
+  it("repairs only verified legacy audit owners and preserves the actor", async () => {
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
+    try {
+      await seed(pg);
+      await pg.exec(IDENTITY_REKEYS_CREATE_SQL);
+      await pg.exec(IDENTITY_RETIRED_EMAILS_CREATE_SQL);
+      await pg.exec(`
+        ALTER TABLE identity_retired_emails ADD COLUMN IF NOT EXISTS retiring_account_id TEXT;
+        UPDATE "user" SET email='new@example.test' WHERE id='u1';
+        UPDATE agent_audit_log SET created_at=10 WHERE id='original';
+        INSERT INTO agent_audit_log(id,created_at,owner_email) VALUES ('later',40,'old@example.test'), ('unverified',5,'old@example.test');
+        INSERT INTO identity_retired_emails(email,retired_at) VALUES ('old@example.test',20);
+        INSERT INTO identity_rekeys(id,old_email,new_email,status,created_at,updated_at,completed_at)
+          VALUES ('move','old@example.test','new@example.test','done',15,30,30);
+      `);
+      const sql = readFileSync(
+        new URL("../../scripts/repair-retired-audit.sql", import.meta.url),
+        "utf8",
+      );
+      const repair = async (id: string) =>
+        (await pg.db.query(sql, ["move", id, ["original", "later"]])).rows;
+      expect(await repair("u2")).toEqual([]);
+      expect(await repair("u1")).toEqual([{ id: "original" }]);
+      expect(await repair("u1")).toEqual([]);
+      expect(
+        await pg
+          .prepare(
+            "SELECT owner_email,actor_email FROM agent_audit_log WHERE id='original'",
+          )
+          .get(),
+      ).toEqual({
+        owner_email: "new@example.test",
+        actor_email: "old@example.test",
+      });
     } finally {
       await pg.close();
     }

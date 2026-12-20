@@ -16,6 +16,7 @@ import {
 } from "./rekey-ledger.js";
 import {
   IDENTITY_RETIRED_EMAILS_CREATE_SQL,
+  RETIRING_ACCOUNT_COLUMN_SQL,
   identityCredentialLockKey,
 } from "./retired-emails.js";
 
@@ -727,7 +728,7 @@ export function __resetIdleIdentityRekeyProbeCacheForTests(): void {
   void idleRekeyEmails.clear();
 }
 
-export type IdentityRekeyLedgerStatus = "pending" | "done";
+export type IdentityRekeyLedgerStatus = "pending" | "done" | "refused";
 
 export interface IdentityRekeyLedgerRow {
   id: string;
@@ -841,6 +842,8 @@ export async function finishIdentityRekey(
   );
 }
 
+class RetiredDestinationError extends Error {}
+
 export async function failIdentityRekey(
   db: IdentityRekeyDb,
   ledgerId: string,
@@ -849,17 +852,54 @@ export async function failIdentityRekey(
   try {
     await db.unsafe(
       `UPDATE identity_rekeys
-       SET status = 'pending', error = $1, updated_at = $2
-       WHERE id = $3`,
+       SET status = $4, error = $1, updated_at = $2
+       WHERE id = $3 AND status = 'pending'`,
       [
         error instanceof Error ? error.message : String(error),
         Date.now(),
         ledgerId,
+        error instanceof RetiredDestinationError ? "refused" : "pending",
       ],
     );
   } finally {
     markRekeyLedgerPending();
   }
+}
+
+// An email pair in the legacy ledger alone cannot identify an account.
+async function checkRetiredDestination(
+  db: IdentityRekeyDb,
+  destination: string,
+  account: { id: string } | { email: string },
+) {
+  const retiredColumns = await columns(db, "identity_retired_emails");
+  const recordsAccount = retiredColumns.has("retiring_account_id");
+  if (!retiredColumns.size) return false;
+  const retired = (
+    await db.unsafe(
+      recordsAccount
+        ? "SELECT retiring_account_id FROM identity_retired_emails WHERE email = $1"
+        : "SELECT NULL AS retiring_account_id FROM identity_retired_emails WHERE email = $1",
+      [destination],
+    )
+  ).at(0);
+  if (retired) {
+    const users =
+      "id" in account
+        ? [account]
+        : await db.unsafe('SELECT "id" FROM "user" WHERE LOWER("email") = $1', [
+            account.email.trim().toLowerCase(),
+          ]);
+    const user = users.at(0);
+    if (
+      !retired.retiring_account_id ||
+      users.length !== 1 ||
+      !user ||
+      retired.retiring_account_id !== String(user.id)
+    )
+      throw new RetiredDestinationError("The new email is unavailable.");
+  }
+  return recordsAccount;
 }
 
 export async function executeIdentityRekey(
@@ -868,6 +908,12 @@ export async function executeIdentityRekey(
   newEmail: string,
   options: Parameters<typeof rekeyIdentity>[3] = {},
 ): Promise<IdentityRekeyResult> {
+  // A definitive refusal must not create a pending retry for either address.
+  if (!options.dryRun) {
+    await checkRetiredDestination(db, newEmail.trim().toLowerCase(), {
+      email: options.accountAlreadyUpdated ? newEmail : oldEmail,
+    });
+  }
   const ledger = options.dryRun
     ? null
     : await beginIdentityRekey(db, oldEmail, newEmail, options.actorEmail);
@@ -1205,16 +1251,25 @@ export async function rekeyIdentity(
       `The new email ${newEmail} already belongs to another account.`,
     );
 
+  // Repeat the check under both credential locks, including during preflight.
+  const recordsAccount = await checkRetiredDestination(db, newEmail, {
+    id: userId,
+  });
   const counts: Record<string, number> = {};
   let oauthRevokedCount = 0;
   counts["user.email"] = 1;
   if (!options.dryRun) {
-    await db.unsafe(IDENTITY_RETIRED_EMAILS_CREATE_SQL);
+    // The standalone rekey CLI can run before the application has migrated.
+    if (!recordsAccount) {
+      await db.unsafe(IDENTITY_RETIRED_EMAILS_CREATE_SQL);
+      await db.unsafe(RETIRING_ACCOUNT_COLUMN_SQL);
+    }
     await db.unsafe(
-      `INSERT INTO identity_retired_emails (email, retired_at) VALUES ($1, $2)
+      `INSERT INTO identity_retired_emails (email, retired_at, retiring_account_id) VALUES ($1, $2, $3)
        ON CONFLICT (email) DO UPDATE
-         SET retired_at = GREATEST(identity_retired_emails.retired_at, EXCLUDED.retired_at)`,
-      [oldEmail, Date.now()],
+         SET retired_at = GREATEST(identity_retired_emails.retired_at, EXCLUDED.retired_at),
+             retiring_account_id = EXCLUDED.retiring_account_id`,
+      [oldEmail, Date.now(), userId],
     );
   }
   const handledGrantOwners = await rekeyOAuthGrantOwners(

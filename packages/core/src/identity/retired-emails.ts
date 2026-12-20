@@ -6,7 +6,7 @@
  * issuance refuses the address until an account holds it again.
  */
 import type { DbExec } from "../db/client.js";
-import { ensureTableExists } from "../db/ddl-guard.js";
+import { ensureColumnExists, ensureTableExists } from "../db/ddl-guard.js";
 import { defineStore } from "../db/store-registry.js";
 
 export const IDENTITY_RETIRED_EMAILS_CREATE_SQL = `CREATE TABLE IF NOT EXISTS identity_retired_emails (
@@ -14,6 +14,9 @@ export const IDENTITY_RETIRED_EMAILS_CREATE_SQL = `CREATE TABLE IF NOT EXISTS id
   email TEXT PRIMARY KEY,
   retired_at BIGINT NOT NULL
 )`;
+
+export const RETIRING_ACCOUNT_COLUMN_SQL =
+  "ALTER TABLE identity_retired_emails ADD COLUMN IF NOT EXISTS retiring_account_id TEXT";
 
 export const identityRetiredEmailsStore = defineStore({
   id: "identity_retired_emails",
@@ -24,6 +27,16 @@ export const identityRetiredEmailsStore = defineStore({
         await ensureTableExists(
           "identity_retired_emails",
           IDENTITY_RETIRED_EMAILS_CREATE_SQL,
+        );
+      },
+    },
+    {
+      name: "retiring-account",
+      run: async () => {
+        await ensureColumnExists(
+          "identity_retired_emails",
+          "retiring_account_id",
+          RETIRING_ACCOUNT_COLUMN_SQL,
         );
       },
     },
