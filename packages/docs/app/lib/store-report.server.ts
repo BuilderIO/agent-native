@@ -23,7 +23,7 @@ function featureCounts() {
 function feedbackCounts() {
   return { positive: 0, mixed: 0, negative: 0 };
 }
-function readGuide(guide: Comparison) {
+export function readGuide(guide: Comparison) {
   const { slug, name } = guide;
   const fieldwork = storeFieldwork("en-US", slug);
   const grid = fieldwork?.grid ?? featureReport(slug);

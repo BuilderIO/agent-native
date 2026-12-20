@@ -80,11 +80,23 @@ export function DiagramTiming() {
     </>
   );
 }
-export function DiagramPerformance() {
-  const names = results.map((r) => r.name);
+export function DiagramPerformance({ app }: { app?: string } = {}) {
+  const names = app ? [app] : results.map((r) => r.name);
+  const rows = app
+    ? diagramActions.map((r) => ({
+        ...r,
+        values: r.values.filter(
+          (_, index) => index === (app === "Excalidraw" ? 1 : 0),
+        ),
+      }))
+    : diagramActions;
   return (
     <TimingSection
-      summary="**Mermaid was faster at turning text into a diagram.** For repeat exports, **Excalidraw reused the layout** and took about a tenth of the time. We timed the two libraries in a browser. Miro’s hosted board wasn’t part of this test."
+      summary={
+        app
+          ? article.single
+          : "**Mermaid was faster at turning text into a diagram.** For repeat exports, **Excalidraw reused the layout** and took about a tenth of the time. We timed the two libraries in a browser. Miro’s hosted board wasn’t part of this test."
+      }
       method={evidenceUrl + "#diagram-benchmark"}
       more={
         <>
@@ -102,7 +114,7 @@ export function DiagramPerformance() {
       }
     >
       <h3 className="my-3 text-lg font-medium">{article.svgTiming}</h3>
-      <TimingChart names={names} rows={diagramActions} />
+      <TimingChart names={names} rows={rows} />
     </TimingSection>
   );
 }
@@ -118,6 +130,8 @@ export const diagramActions = [
 
 // Editorial content for the English comparison edition.
 const article = {
+  single:
+    "We timed SVG exports with the drawing library in a browser. We have no matched Miro measurement, so these times don’t contribute to the score.", // i18n-ignore: English benchmark edition.
   promptHeading: "AI generation comparison",
   diagramIntro:
     "We asked GPT Astra to draw a shop’s returns policy, then opened the same diagram in Mermaid and Excalidraw. Both show a decision the shop never asked for.",

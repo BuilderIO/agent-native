@@ -8,6 +8,7 @@ import { it, expect, afterEach } from "vitest";
 import counts from "../../../scripts/store-evidence/community/december/counts.json";
 import readable from "../../../scripts/store-evidence/editors/readable/trials.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
+import designImports from "../../../scripts/store-evidence/fig-import/results.json";
 import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
 import { alternatives } from "./store-alternatives-data";
 import { DiagramPerformance } from "./store-diagram-timing";
@@ -319,12 +320,31 @@ it("explains how the two PSD opening times were measured", async () => {
   expect(photo.getByText(/Photoshop opened a local file/)).toBeTruthy();
 });
 
-// oracle-change: All three editors now time Export through file appearance. Recompute each median from the retained runs.
-it("pairs all twelve export medians with the right format and editor", async () => {
+// oracle-change: Show the four import fixtures plus SVG and PDF exports. Keep all twelve raw export series.
+it("pairs import and export medians with the right file and editor", async () => {
   const { ImportTiming } = await import("./store-editor-timing");
   const design = render(<ImportTiming />);
   expect(designExports.series).toHaveLength(12);
-  for (const format of ["PNG", "JPEG", "SVG", "PDF"]) {
+  expect(designImports.files).toHaveLength(4);
+  for (const { name, trials } of designImports.files) {
+    const row = design.getByText(name, { exact: false }).parentElement;
+    ok(row);
+    for (const app of ["FigCraft", "OpenPencil"] as const) {
+      const times = trials
+        .slice(1)
+        .map((t) => t[app].ms)
+        .sort((a, b) => a - b);
+      expect(times).toHaveLength(8);
+      const left = times.at(3),
+        right = times.at(4);
+      ok(left !== undefined && right !== undefined);
+      const time = within(row).getByText(
+        Number(((left + right) / 2).toFixed(2)) + " ms",
+      );
+      expect(time.parentElement).toBe(within(row).getByText(app).parentElement);
+    }
+  }
+  for (const format of ["SVG", "PDF"]) {
     const row = design.getByText(format).parentElement;
     ok(row);
     for (const app of ["FigCraft", "Figma", "OpenPencil"]) {
@@ -436,7 +456,11 @@ it("keeps both importers and their pixel differences visible for each design", a
   // oracle-change: both imports are visible at once beside the embedded reference.
   expect(view.getByText("12.84% diff")).toBeTruthy();
   expect(view.getByText("3.88% diff")).toBeTruthy();
-  fireEvent.click(view.getByRole("button", { name: "Shield" }));
+  const shield = view.getByRole("button", { name: "Shield" });
+  expect(shield.querySelector("img")?.getAttribute("src")).toContain(
+    "openfig-cli-medium-complex.png",
+  );
+  fireEvent.click(shield);
   expect(window.location.hash).toBe("#fig-openfig-cli-medium-complex");
   const diff = view.getByRole("button", { name: "FigCraft · 7.44% diff" });
   fireEvent.click(diff);

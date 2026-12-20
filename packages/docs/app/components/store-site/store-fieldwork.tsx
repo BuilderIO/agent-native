@@ -1,5 +1,7 @@
 import { PooledBreakdown } from "./store-community";
+import { isSupportSource } from "./store-community-data";
 import { DataDate } from "./store-data-date";
+import { EditorLabel } from "./store-editor-label";
 import { TimingChart, TimingSection } from "./store-editor-timing";
 import { Highlights } from "./store-highlights";
 import type { FeatureGrid } from "./store-photo-report-data";
@@ -173,7 +175,7 @@ export function WorkflowTrial({
   );
   return (
     <TimingSection
-      heading={copy.timing}
+      heading={trial.metric ?? copy.timing}
       summary={
         local
           ? copy.local + " " + local.scope
@@ -236,7 +238,7 @@ export function WorkflowTrial({
 const copy = {
   heading: "User feedback", // i18n-ignore: English editorial edition only.
   context:
-    "The counts include GitHub issues and Super User questions. We exclude both from scores because people go there for help. The scores reflect the comments we found.",
+    "The totals include support requests. We exclude them from scores because support forums attract more complaints.",
   timing: "Performance comparison",
   local:
     "Five saves or exports per app on the same M4 Max. We timed the final action through file validation. **Office ran natively on Mac** and the Craft app ran locally in headless Chrome. Different automation and download steps affect the times.",
@@ -259,6 +261,9 @@ const copy = {
 };
 
 export function FieldFeedback({ feedback }: { feedback: Feedback[] }) {
+  const hasSupport = feedback.some((item) =>
+    item.sources.some((source) => isSupportSource(source.label)),
+  );
   return (
     <section
       id="reports"
@@ -270,18 +275,21 @@ export function FieldFeedback({ feedback }: { feedback: Feedback[] }) {
       >
         {copy.heading}
       </h2>
-      <p className="my-4 lg:max-w-[75%] text-[var(--b-text-secondary)]">
-        {copy.context}
-      </p>
+      {hasSupport && (
+        <p className="my-4 lg:max-w-[75%] text-[var(--b-text-secondary)]">
+          {copy.context}
+        </p>
+      )}
       <div className="mt-5 grid gap-7 md:grid-cols-2">
-        {feedback.map(({ name, href, sources, takeaway, period }) => (
+        {feedback.map(({ name, href, sources, takeaway }) => (
           <article
             key={name}
             className="min-w-0 border-t border-[var(--b-border-subtle)] pt-4"
           >
-            <h3 className="mt-0 text-lg font-medium">{name}</h3>
-            <p className="text-sm text-[var(--b-text-secondary)]">{period}</p>
-            <PooledBreakdown name={name} href={href} sources={sources} />
+            <h3 className="mt-0 mb-3 text-lg font-medium">
+              <EditorLabel name={name} />
+            </h3>
+            <PooledBreakdown sources={sources} />
             <p className="leading-relaxed text-[var(--b-text-secondary)]">
               <Highlights text={takeaway} />
             </p>

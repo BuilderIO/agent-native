@@ -70,7 +70,10 @@ describe("Footer", () => {
     expect(hrefOf("Mods")).toBe("/apps/mods/");
     expect(hrefOf("Open-source alternatives")).toBe("/apps/alternatives/");
     expect(hrefOf("Open Source App Benchmarks")).toBe("/oss-benchmarks/");
-    expect(hrefOf("Comparison report")).toBe("/apps/alternatives/report/");
+    // oracle-change: The benchmark index replaces the former comparison report.
+    expect(
+      screen.queryByRole("link", { name: "Comparison report" }),
+    ).toBeNull();
     for (const product of ["Figma", "Photoshop", "Excel"]) {
       expect(hrefOf(product + " alternatives")).toBe(
         "/apps/alternatives/" + product.toLowerCase() + "/",

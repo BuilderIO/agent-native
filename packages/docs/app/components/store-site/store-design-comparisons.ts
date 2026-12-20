@@ -3,11 +3,6 @@
 const guides = {
   photoshop: {
     app: "photocraft",
-    relatedMods: [
-      "photocraft-separate-texture",
-      "photocraft-check-fringes",
-      "compositor-compare-edits",
-    ],
     alt: "PhotoCraft with a photo of an alpine lake open",
     galleryPair: {
       app: {
@@ -63,23 +58,17 @@ const guides = {
   figma: {
     galleryPair: undefined,
     app: "figcraft",
-    relatedMods: [
-      "figcraft-simulate-colorblindness",
-      "figcraft-stress-test-text",
-      "openpencil-remap-fonts",
-      "openpencil-spacing-guides",
-    ],
-    alt: "FigCraft showing the Night Drive music player with its Hero frame in the Layers panel",
+    alt: "FigCraft with the Aural headphone storefront open and the Storefront frame in Layers",
     editor: {
-      src: "/store-preview/samples/night-drive-figma.webp",
+      src: "/store-preview/samples/storefront-figma.webp",
       width: 2304,
-      height: 1376,
-      alt: "The same Night Drive player on the Figma canvas with the Layers panel open",
+      height: 1320,
+      alt: "Aural storefront selected in Figma with product prices in the Layers panel",
     },
     canvas:
-      "FigCraft fits the player to the canvas. Expand Hero in the Layers panel to find the artwork, song title and playback controls.",
+      "Expand Storefront in the Layers panel to find the product cards. The Design panel on the right shows the page color and export options.",
     originalCanvas:
-      "Figma keeps the instructions above the player in the same section. Select Hero in the Layers panel to work on the player on its own.",
+      "Figma lists the prices as text layers on the left. The selected frame’s dimensions and fill appear on the right.",
     detail: {
       src: "/store-preview/apps/figcraft.webp",
       alt: "Three mobile travel screens side by side on the FigCraft canvas",
@@ -95,7 +84,7 @@ const guides = {
     mod: "figcraft-compare-gaps",
     customize: "The design interface",
     overview:
-      "We opened **the same music player design** from OpenPencil’s public demo in both editors. Look for the Hero frame in the Layers panel on the left.",
+      "We opened the same **1440 × 900 storefront** in Figma and FigCraft. Compare the spacing between the sale price and the original price on the first card.",
     summary: // i18n-ignore: English editorial edition only.
       "The choice often comes down to **how your team shares work**. A standalone prototype is handy when the client needs to present offline. A shared link is easier when the design changes between reviews.",
     example:

@@ -1,6 +1,16 @@
 // Credited publisher examples are separate from the timed workflow captures.
 export const publisherScreens: Partial<
-  Record<string, { app: string; src: string; caption: string; source: string }>
+  Record<
+    string,
+    {
+      app: string;
+      src: string;
+      caption: string;
+      source: string;
+      width?: number;
+      height?: number;
+    }
+  >
 > = {
   "vs-code": {
     app: "VS Code",
@@ -10,12 +20,23 @@ export const publisherScreens: Partial<
     source:
       "https://code.visualstudio.com/assets/docs/editing/codebasics/search-editor-overview.png",
   },
+  "claude-code": {
+    app: "Claude Code",
+    src: "/store-preview/interfaces/claude-code-review.png",
+    width: 2400,
+    height: 1600,
+    caption: "Claude Code on desktop groups proposed edits by file for review.", // i18n-ignore: Credited English-edition interface caption.
+    source:
+      "https://claude.com/resources/articles/preview-review-and-merge-with-claude-code",
+  },
   "google-chrome": {
     app: "Google Chrome",
     src: "/store-preview/interfaces/devui-google-chrome.webp",
     caption: // i18n-ignore: Credited English-edition interface caption.
-      "Chrome highlights the selected page element beside its HTML and CSS in DevTools.",
-    source: "https://developer.chrome.com/docs/devtools/css",
+      "Google shows Gemini alongside a recipe in Chrome, with the phone view on the left.",
+    width: 2020,
+    height: 1137,
+    source: "https://www.google.com/chrome/",
   },
   warp: {
     app: "Warp",

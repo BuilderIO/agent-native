@@ -1,12 +1,3 @@
-import {
-  IconBrandReddit,
-  IconBrandGithub,
-  IconBrandYoutube,
-  IconBrandSteam,
-  IconStar,
-  IconMessages,
-} from "@tabler/icons-react";
-
 import counts from "../../../scripts/store-evidence/community/december/counts.json";
 import {
   communitySample,
@@ -14,6 +5,7 @@ import {
   directory,
 } from "./store-community-data";
 import { DataDate } from "./store-data-date";
+import { EditorLabel } from "./store-editor-label";
 import { Highlights } from "./store-highlights";
 
 type Id = keyof typeof counts;
@@ -28,44 +20,11 @@ const labels = ["Positive", "Mixed", "Negative"];
 type FeedbackSource = {
   label: string;
   counts: readonly number[];
-  href?: string;
 };
-function SourceIcon({ source }: { source: string }) {
-  if (source === "Hacker News")
-    return (
-      <span
-        aria-hidden
-        className="inline-grid size-4 place-items-center rounded-sm bg-orange-600 text-xs text-white"
-      >
-        Y
-      </span>
-    );
-  if (source === "Reddit")
-    return (
-      <IconBrandReddit size={17} aria-hidden className="text-orange-400" />
-    );
-  if (source === "YouTube")
-    return <IconBrandYoutube size={17} aria-hidden className="text-red-400" />;
-  if (source === "GitHub") return <IconBrandGithub size={17} aria-hidden />;
-  if (source === "Steam") return <IconBrandSteam size={17} aria-hidden />;
-  if (source === "Trustpilot")
-    return (
-      <IconStar
-        size={17}
-        aria-hidden
-        className="text-emerald-300 light:text-emerald-800"
-      />
-    );
-  return <IconMessages size={17} aria-hidden />;
-}
 export function PooledBreakdown({
   sources,
-  href,
-  name,
 }: {
   sources: readonly FeedbackSource[];
-  href: string;
-  name?: string;
 }) {
   const pooled = labels.map((_, i) =>
     sources.reduce((sum, s) => sum + (s.counts[i] ?? 0), 0),
@@ -106,28 +65,6 @@ export function PooledBreakdown({
           )}
         </div>
       )}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--b-text-secondary)]">
-        {sources.map((s) => (
-          <a
-            key={s.label}
-            href={s.href ?? href}
-            className="inline-flex items-center gap-1.5 py-1 hover:underline hover:text-[var(--b-text-primary)]"
-            aria-label={[
-              name,
-              s.label,
-              s.counts.map((n, i) => n + " " + labels[i]).join(", "),
-            ]
-              .filter(Boolean)
-              .join(" · ")}
-          >
-            <SourceIcon source={s.label} />
-            {s.label}
-            <span className="tabular-nums">
-              {"(" + s.counts.reduce((a, b) => a + b, 0) + ")"}
-            </span>
-          </a>
-        ))}
-      </div>
     </div>
   );
 }
@@ -144,28 +81,41 @@ export function CommunityReports({ app }: { app: string }) {
       </p>
       <div className="grid gap-x-8 gap-y-5 md:grid-cols-2">
         {ids.map((id) => {
-          const { href, sources, icon, name, praise, criticism } =
-            communitySample(id);
+          const { sources, name, praise, criticism } = communitySample(id);
           return (
             <article
               key={id}
               className="min-w-0 border-t border-[var(--b-border-subtle)] pt-4"
             >
               <h3 className="mt-0 mb-3 flex items-center gap-2 text-base font-medium">
-                <img
-                  decoding="async"
-                  loading="lazy"
-                  alt=""
-                  className="size-6 rounded-md"
-                  src={"/store-preview/" + icon}
-                />
-                {name}
+                <EditorLabel name={name} />
               </h3>
-              <PooledBreakdown sources={sources} href={href} name={name} />
+              <PooledBreakdown sources={sources} />
               {sources.length > 0 && (
                 <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)]">
                   <Highlights text={praise + " " + criticism} />
                 </p>
+              )}
+              {sources.length > 0 && (
+                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--b-text-secondary)]">
+                  {sources.map((s) => (
+                    <a
+                      key={s.label}
+                      href={s.href}
+                      className="inline-flex items-center gap-1.5 py-1 underline underline-offset-4 hover:text-[var(--b-text-primary)]"
+                      aria-label={[
+                        name,
+                        s.label,
+                        s.counts.map((n, i) => n + " " + labels[i]).join(", "),
+                      ].join(" · ")}
+                    >
+                      {s.label}
+                      <span className="tabular-nums">
+                        {"(" + s.counts.reduce((a, b) => a + b, 0) + ")"}
+                      </span>
+                    </a>
+                  ))}
+                </div>
               )}
             </article>
           );

@@ -1,7 +1,6 @@
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import {
   IconChevronDown,
-  IconArrowLeft,
   IconArrowRight,
   IconArrowUpRight,
 } from "@tabler/icons-react";
@@ -9,7 +8,12 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { photoshopStudy } from "./benchmark-pages";
+import {
+  benchmarkIndex,
+  benchmarkPath,
+  benchmarkPairs,
+  photoshopStudy,
+} from "./benchmark-pages";
 import {
   alternatives,
   alternativesPath,
@@ -29,6 +33,7 @@ import {
 import { Development } from "./store-development-chart";
 import { DiagramTiming, DiagramPerformance } from "./store-diagram-timing";
 import { DiagramTrial } from "./store-diagram-trial";
+import { EditorLabel } from "./store-editor-label";
 import { PhotoTiming, EditorTiming, ImportTiming } from "./store-editor-timing";
 import {
   type Fieldwork,
@@ -43,7 +48,7 @@ import {
   interfaceReferences,
 } from "./store-interface-sources";
 import { modDetail } from "./store-mod-details";
-import { ModRows } from "./store-mods";
+import { ModRows, ModPromoGrid } from "./store-mods";
 import { modImage } from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { OfficeFiles } from "./store-office-files";
@@ -77,6 +82,8 @@ const intro =
 const body = intro + " lg:max-w-[75%]";
 const link =
   "inline-flex items-center gap-2 text-sm font-medium text-[var(--b-text-primary)] hover:underline underline-offset-4";
+const researchLinks =
+  "flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium [&_a]:underline! [&_a]:underline-offset-4";
 
 function useGuideTitle() {
   const { locale } = useLocale();
@@ -103,9 +110,14 @@ function GuideIcon({
     guide.slug === "tldraw" ||
     (locale === "en-US" &&
       (editorChoice(guide.slug) ||
-        ["google-photos", "capcut", "amplitude", "superhuman"].includes(
-          guide.slug,
-        )));
+        [
+          "claude-code",
+          "google-chrome",
+          "google-photos",
+          "capcut",
+          "amplitude",
+          "superhuman",
+        ].includes(guide.slug)));
   if (heroApp && !paired && guide.apps.length > 1)
     return (
       <img
@@ -224,13 +236,9 @@ function Hub({ page }: { page: Page }) {
         <h1 className={title}>{page.title}</h1>
         <p className={intro}>{page.description}</p>
         {page.locale === "en-US" && (
-          <Link
-            className={link + " self-start"}
-            to={path(alternativesPath + "report/")}
-          >
-            {article.report}
-            <IconArrowRight size={16} />
-          </Link>
+          <div className={researchLinks}>
+            <Link to={path(benchmarkIndex.path)}>{benchmarkIndex.title}</Link>
+          </div>
         )}
       </div>
       <GuideCards list={featured} eager />
@@ -762,6 +770,19 @@ function ComparisonHero({
       alt: decision.editor.alt,
     });
   }
+  const reference = page.locale === "en-US" && publisherScreens[slug];
+  if (!decision && reference && reference.width && reference.height) {
+    windows.push({
+      name: reference.app,
+      icon: "/store-preview/brands/" + slug + ".png",
+      shot: {
+        src: reference.src,
+        width: reference.width,
+        height: reference.height,
+      },
+      alt: reference.caption,
+    });
+  }
   const step = 13 / Math.max(1, windows.length - 1);
   const offset = (windows.length - 1) * step;
   return (
@@ -891,7 +912,11 @@ function InterfaceGallery({
   );
 }
 
-function guideScreens(guide: Comparison, apps: Comparison["apps"], page: Page) {
+export function guideScreens(
+  guide: Comparison,
+  apps: Comparison["apps"],
+  page: Page,
+) {
   const captures = new Map<
     string,
     { src: string; alt: string; caption: string }[]
@@ -946,6 +971,7 @@ function guideScreens(guide: Comparison, apps: Comparison["apps"], page: Page) {
       },
     ]);
   for (const shot of page.fieldwork?.trial?.images ?? []) {
+    if (guide.slug === "claude-code") continue;
     if (!shot.app || shot.app === "PDF output") continue;
     const name = displayName(shot.app);
     const slides = captures.get(name) ?? [];
@@ -1106,6 +1132,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const single = apps.length === 1;
   const compared = !!page.choice;
   const report = guide.slug === "photoshop" && page.locale === "en-US";
+  const benchmarks =
+    page.locale === "en-US"
+      ? benchmarkPairs.filter((pair) => pair.slug === guide.slug)
+      : [];
   const otherApps = apps.slice(1);
   const first = page.items[0];
   const highlight = page.tasks.find(
@@ -1150,6 +1180,15 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               text={page.choice?.lead ?? page.reading?.lead ?? page.description}
             />
           </p>
+          {benchmarks.length > 0 && (
+            <div className={researchLinks}>
+              {benchmarks.map((pair) => (
+                <Link key={pair.path} to={path(pair.path)}>
+                  {pair.app} {article.benchmarks}
+                </Link>
+              ))}
+            </div>
+          )}
           {(single || compared) && (
             <div className="flex flex-wrap items-center self-start">
               <StoreActions type="app" id={primary.id} />
@@ -1241,7 +1280,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         />
       )}
       {decision && guide.slug === "photoshop" && (
-        <PsdFidelity studyHref={photoshopStudy.path} />
+        <PsdFidelity studyHref={path(photoshopStudy.path)} />
       )}
       {decision && guide.slug === "figma" && <DesignFidelity />}
       {page.locale === "en-US" && <OfficeFiles slug={guide.slug} />}
@@ -1427,6 +1466,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {modApps.map((app) => {
         if (tabbed && app !== activeHost) return null;
         const tasks = modTasks.filter(({ mod }) => mod.app === app.id);
+        const promos =
+          page.locale === "en-US"
+            ? tasks.filter((t) => modImage(t.mod)).slice(0, 2)
+            : [];
+        const compact = tasks.filter((t) => !promos.includes(t));
         const prompt = app === primary && page.choice?.prompt;
         return tasks.length ? (
           <Shelf
@@ -1490,12 +1534,17 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 )}
               </p>
             )}
-            <ModRows
-              list={tasks.map((task) => task.mod)}
-              summaries={Object.fromEntries(
-                tasks.map((task) => [task.mod.id, task.summary]),
-              )}
-            />
+            {promos.length > 0 && (
+              <ModPromoGrid list={promos.map((t) => t.mod)} />
+            )}
+            {compact.length > 0 && (
+              <ModRows
+                list={compact.map((task) => task.mod)}
+                summaries={Object.fromEntries(
+                  tasks.map((task) => [task.mod.id, task.summary]),
+                )}
+              />
+            )}
             {!decision && prompt && (
               <div className="max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
                 <p className="m-0">{modGuide.example}</p>
@@ -1569,27 +1618,33 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       )}
       {related.length > 0 && (
         <Shelf title={t("store.explore")}>
+          {page.locale === "en-US" && guide.slug === "claude-code" && (
+            <Link className={link} to={path(benchmarkPath("t3-code"))}>
+              <EditorLabel name="T3 Code" />
+              {" vs. "}
+              <EditorLabel name="OpenCode" />
+              <IconArrowRight size={16} aria-hidden />
+            </Link>
+          )}
           <GuideLinks list={related} />
         </Shelf>
       )}
+      <Link
+        className={link + " self-start underline!"}
+        to={path(alternativesPath)}
+      >
+        {page.hub}
+      </Link>
     </>
   );
 }
 
 export function StoreAlternatives({ page }: { page: Page }) {
-  const path = useStorePath();
   const guide = alternatives.find((item) => item.path === page.path);
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
         <GridInner className={panel}>
-          <Link
-            className={link + " self-start"}
-            to={path(guide ? alternativesPath : "/apps")}
-          >
-            <IconArrowLeft size={16} aria-hidden className="rtl:rotate-180" />
-            {guide ? page.hub : page.appsLabel}
-          </Link>
           {guide ? <Guide guide={guide} page={page} /> : <Hub page={page} />}
         </GridInner>
       </PageSection>
@@ -1632,7 +1687,7 @@ const article = {
   view: "See the ",
   workspace: " interface",
   reports: "User feedback",
-  report: "Read the open-source alternatives report",
+  benchmarks: "benchmarks",
   verdict: "Our recommendation",
   nav: "On this page",
   editorMods: "Show mods by editor",

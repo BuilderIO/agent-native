@@ -108,12 +108,6 @@ export function comparisonPage(
     : [];
   const availableTasks = apps.flatMap((app) =>
     modsForApp(app.id).flatMap((mod) => {
-      if (
-        decision &&
-        mod.id !== decision.mod &&
-        !decision.relatedMods.includes(mod.id)
-      )
-        return [];
       const summary =
         locale === "en-US"
           ? modSummary(mod.id)

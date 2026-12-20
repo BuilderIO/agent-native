@@ -1446,7 +1446,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       scope:
-        "A local script supplied the exact tool calls and the fix. These times include startup and shutdown. No AI model ran.",
+        "We measured command-line tasks from launch to exit. Both clients received the same scripted instructions. No AI model ran. We haven’t measured typing latency in either desktop app.",
       metric: "Scripted CLI speed",
       summary:
         "Both clients **returned the right release tag and applied the same one-line fix** in every measured round. OpenCode also requested a title on each run.",
@@ -1458,11 +1458,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
           app: "Claude Code",
           tasks: [
             {
-              task: "Read a release tag",
+              task: "Find a version number in a file",
               ms: [89.036, 86.977, 85.683, 89.384, 86.766, 96.058],
             },
             {
-              task: "Apply a one-line shipping fix",
+              task: "Fix a free shipping rule",
               ms: [118.283, 92.205, 108.227, 96.517, 93.505, 94.42],
             },
           ],
@@ -1471,11 +1471,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
           app: "OpenCode",
           tasks: [
             {
-              task: "Read a release tag",
+              task: "Find a version number in a file",
               ms: [1167.507, 1023.047, 1098.671, 1034.083, 1098.987, 1064.013],
             },
             {
-              task: "Apply a one-line shipping fix",
+              task: "Fix a free shipping rule",
               ms: [1076.889, 1158.188, 1201.99, 1251.588, 1185.717, 1221.777],
             },
           ],

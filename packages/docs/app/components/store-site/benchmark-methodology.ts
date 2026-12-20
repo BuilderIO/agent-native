@@ -162,7 +162,6 @@ export const methodSections: MethodSection[] = [
           "A guide can show sentiment with 20 reports outside support forums if those reports make up at least half the sample. The ranking requires the larger sample per source. We compare task times only within a matched group. Each file format has its own pass criteria.",
         sources: [
           ["Guide sentiment rules", components + "store-community-data.ts"],
-          ["Comparison report", "/apps/alternatives/report/"],
         ],
       },
     ],

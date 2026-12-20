@@ -1,6 +1,7 @@
 import { IconArrowDown, IconChevronDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
+import { benchmarkMethodology } from "./benchmark-pages";
 import { pairedFeatures } from "./store-additional-features";
 import { additionalFeatures } from "./store-additional-features-data";
 import type { Comparison } from "./store-alternatives-data";
@@ -15,9 +16,9 @@ import {
   developmentTitle,
   developmentRule,
 } from "./store-development";
+import { EditorLabel } from "./store-editor-label";
 import { speedRatios, type Fieldwork } from "./store-fieldwork";
 import { type FeatureGrid, type Status } from "./store-photo-report-data";
-import { reportPath } from "./store-report-shared";
 
 const green = "text-emerald-300 light:text-emerald-800";
 const yellow = "text-amber-200 light:text-amber-800";
@@ -64,7 +65,7 @@ export function Customization({
             <div key={name} className="flex flex-col items-start">
               <h3 className="m-0 flex w-full items-baseline justify-between text-base font-medium">
                 <a href={item.url} className="underline underline-offset-4">
-                  {name}
+                  <EditorLabel name={name} />
                 </a>
                 <span className={colors[grade]}>{grade}</span>
               </h3>
@@ -265,7 +266,7 @@ export function GroupQuickReview({
               {developmentTitle} · {developmentRule}
             </p>
             <a
-              href={reportPath + "#method"}
+              href={benchmarkMethodology.path + "#limits"}
               className="inline-block underline! underline-offset-4"
             >
               {article.study}

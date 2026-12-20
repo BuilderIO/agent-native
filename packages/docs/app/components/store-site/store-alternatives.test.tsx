@@ -12,6 +12,7 @@ import { StoreAlternatives } from "./store-alternatives";
 import { alternatives, alternativesForApp } from "./store-alternatives-data";
 import { appScreenshots, storeApps } from "./store-content";
 import { listingCopy } from "./store-listing-copy";
+import { modsForApp } from "./store-mods-data";
 
 const siteUrl = "https://www.agent-native.com";
 
@@ -148,14 +149,10 @@ it.each([
     });
     if (!("title" in page)) throw new Error("Expected a comparison");
     expect(page.items[0]?.path).toBe("/apps/store/" + app + "/");
+    // oracle-change: Design guides now surface the same published mods as the Store catalog.
     expect(
-      page.tasks.filter((t) => t.mod.app === app).length,
-    ).toBeLessThanOrEqual(3);
-    expect(
-      page.tasks.some(({ mod }) =>
-        ["compositor-follow-system", "compositor-navigator"].includes(mod.id),
-      ),
-    ).toBe(false);
+      page.tasks.filter((t) => t.mod.app === app).map((t) => t.mod.id),
+    ).toEqual(modsForApp(app).map((m) => m.id));
     const html = renderToStaticMarkup(
       <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
         <MemoryRouter initialEntries={[path]}>
