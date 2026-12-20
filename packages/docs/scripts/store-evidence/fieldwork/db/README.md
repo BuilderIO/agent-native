@@ -43,3 +43,19 @@ In four fresh Chromium sessions on December 19 we selected SQLite in drawDB (ind
 The diagram displayed VARCHAR(100) and VARCHAR(200), but both became VARCHAR in the download. The declared lengths disappeared. Neither SQLite database enforced those lengths. This test says nothing about how a PostgreSQL export handles them.
 
 Run `cd fixtures && python3 verify.py.txt` to replay the [four rejected writes and the valid join](fixtures/verify.py.txt) in memory. The timed PostgreSQL import above was a different test.
+
+## Matched schema workflows
+
+On December 20, 2026 we ran [dbdiagram.io](https://dbdiagram.io/d) (index-BWfvpMi-.js) and [drawDB](https://www.drawdb.app/editor) (index-Ywcbst1n.js) in Chromium 159.0.8154.6 on a shared M4 Max. We excluded one warmup pair and alternated first app, starting with dbdiagram.io. All 24 measured operations passed. The earlier measurements above used other workflows and do not contribute to the score.
+
+1. Prepare the PostgreSQL import dialog. Start the timer when supplying the [same two-table file](fixtures/library-base.sql). Include validation and clicking Submit or Import. Check for the author and book tables, columns and drawn connection.
+2. Select the current source in the editor. Time a simulated paste of the [expanded DBML](fixtures/library-expanded.dbml) through the appearance of five tables and their new columns. Verify five references after the edit.
+
+We polled at 10 ms intervals and waited two animation frames after detecting the expected diagram. Detection used canvas text and strokes in dbdiagram.io and SVG nodes and paths in drawDB. Separate checks after 350 ms confirmed the final state. The results include UI waits and automation, so they cannot isolate parser speed. The edit medians differed by less than one polling interval.
+
+| Task and app         | Times in milliseconds, in round order                |
+| -------------------- | ---------------------------------------------------- |
+| Import, dbdiagram.io | 1319.47, 1653.30, 1393.42, 1300.93, 1354.28, 1301.71 |
+| Import, drawDB       | 139.95, 137.79, 139.46, 137.67, 136.71, 131.21       |
+| Expand, dbdiagram.io | 557.56, 554.80, 555.47, 554.55, 555.70, 550.24       |
+| Expand, drawDB       | 551.91, 568.91, 549.94, 566.44, 558.76, 552.42       |

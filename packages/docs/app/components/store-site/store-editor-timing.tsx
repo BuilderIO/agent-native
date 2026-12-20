@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import visible from "../../../scripts/store-evidence/editors/m2/medians.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
+import cli from "../../../scripts/store-evidence/fig-import/cli.json";
 import designImports from "../../../scripts/store-evidence/fig-import/results.json";
 import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
 import photoshop from "../../../scripts/store-evidence/photocraft/photoshop/results.json";
@@ -14,7 +15,7 @@ import { EditorLabel } from "./store-editor-label";
 import { EditorOpen } from "./store-editor-open";
 import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
-import { largeEditorTasks } from "./store-performance-reading";
+import { largeEditorTasks, medianMs } from "./store-performance-reading";
 import { evidenceUrl } from "./store-photo-report-data";
 
 type Row = { task: string; values: number[]; image?: string; names?: string[] };
@@ -489,6 +490,29 @@ export function ImportTiming({
           {app !== "OpenPencil" && article.largeFigCraft}{" "}
           {app !== "FigCraft" && article.largePencil}
         </p>
+        {app !== "OpenPencil" && (
+          <>
+            <h3 className="my-3 text-lg font-medium">{article.cli}</h3>
+            <p className="text-sm text-[var(--b-text-secondary)]">
+              {article.cliMethod}
+            </p>
+            <dl className="m-0">
+              {cli.map((item) => (
+                <div
+                  key={item.name}
+                  className="grid gap-1 border-t border-[var(--b-border-subtle)] py-3 sm:grid-cols-[1fr_auto]"
+                >
+                  <dt>{item.name}</dt>
+                  <dd className="m-0 text-sm tabular-nums">
+                    {Number(medianMs(item.render).toFixed(2))}{" "}
+                    {article.cliRender} ·{" "}
+                    {Number(medianMs(item.save).toFixed(2))} {article.cliSave}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </>
+        )}
       </details>
     </TimingSection>
   );
@@ -496,6 +520,11 @@ export function ImportTiming({
 
 // Editorial content for the English comparison edition.
 const article = {
+  cli: "FigCraft command line",
+  cliMethod:
+    "Medians of six runs on a shared M5 Pro, including startup. Rendering reads a Figma file and writes a PNG. Editing adds a rectangle to a converted document and saves it in FigCraft’s native format. All 24 edits reopened successfully.",
+  cliRender: "ms to render",
+  cliSave: "ms to edit and save",
   median: "Median time · Lower is faster",
   performance: "Performance comparison",
   setup: "Test setup, code and results",

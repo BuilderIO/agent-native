@@ -459,6 +459,42 @@
     "summary": "In 0.20.0, exported a smart home prototype that ran offline, but the screens lacked scrolling and animation."
   },
   {
+    "product": "FigCraft",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=EC-MZesm6tQ",
+    "date": "2026-10-15",
+    "topic": "Editing",
+    "sentiment": "mixed",
+    "summary": "Built a website hero section and navigation bar in FigCraft side by side with Figma, but found SVG logos difficult to edit and zooming problematic even after restarting."
+  },
+  {
+    "product": "FigCraft",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=han4gvkuvx0",
+    "date": "2026-11-14",
+    "topic": "Reliability",
+    "sentiment": "mixed",
+    "summary": "On Windows, needed a graphics-backend setting to open FigCraft 0.17.0, then built a two-screen coffee shop app and tested Dev Mode and PNG export; Figma import was best-effort."
+  },
+  {
+    "product": "FigCraft",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=cEsj7hXWKEU",
+    "date": "2026-11-18",
+    "topic": "Editing",
+    "sentiment": "positive",
+    "summary": "Created a mobile login screen from scratch in FigCraft and found the familiar interface and tools easy to use."
+  },
+  {
+    "product": "FigCraft",
+    "source": "Bluesky",
+    "url": "https://bsky.app/profile/did:plc:4hbc4ku4tjzej3xfffgika5r/post/3n4fzoozbyu2v",
+    "date": "2026-12-11",
+    "topic": "Workflow",
+    "sentiment": "positive",
+    "summary": "Uses FigCraft for diagrams built by an agent because shapes are stored as code on disk that the CLI can work with, instead of sending diagram images."
+  },
+  {
     "product": "Compositor",
     "source": "GitHub",
     "url": "https://github.com/robbietilton/Compositor/issues/273",

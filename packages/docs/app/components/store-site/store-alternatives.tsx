@@ -105,19 +105,12 @@ function useGuideTitle() {
     );
 }
 
-function GuideIcon({
-  guide,
-  heroApp,
-}: {
-  guide: Comparison;
-  heroApp?: Comparison["apps"][number];
-}) {
+function GuideIcon({ guide }: { guide: Comparison }) {
   const { locale } = useLocale();
   const paired =
     guide.slug === "tldraw" ||
     (locale === "en-US" &&
-      ((heroApp && guide.apps.length === 1) ||
-        editorChoice(guide.slug) ||
+      (editorChoice(guide.slug) ||
         [
           "claude-code",
           "google-chrome",
@@ -126,31 +119,15 @@ function GuideIcon({
           "amplitude",
           "superhuman",
         ].includes(guide.slug)));
-  if (heroApp && !paired && guide.apps.length > 1)
-    return (
-      <img
-        loading="lazy"
-        decoding="async"
-        src={`/store-preview/brands/${guide.slug}.png`}
-        width={52}
-        height={52}
-        className="size-13 object-contain"
-        alt=""
-      />
-    );
-  if (heroApp && !paired) return <AppIcon app={heroApp} size={64} />;
-  const size = heroApp ? 56 : paired ? 29 : 40;
+  const size = paired ? 29 : 40;
   return (
     <span
-      className={
-        "relative flex shrink-0 items-center justify-center " +
-        (heroApp ? "h-16 w-[102px]" : "size-11")
-      }
+      className="relative flex size-11 shrink-0 items-center justify-center"
       aria-hidden
     >
       {paired && (
         <span className="absolute start-0 top-0">
-          <AppIcon app={heroApp ?? guide.apps[0]} size={heroApp ? 56 : 31} />
+          <AppIcon app={guide.apps[0]} size={31} />
         </span>
       )}
       <img
@@ -1135,7 +1112,19 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     <>
       <div className="grid items-center gap-8 md:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-5">
-          <GuideIcon guide={guide} heroApp={primary} />
+          {subtitle || single ? (
+            <AppIcon app={primary} size={64} />
+          ) : (
+            <img
+              loading="lazy"
+              decoding="async"
+              src={`/store-preview/brands/${guide.slug}.png`}
+              width={52}
+              height={52}
+              className="size-13 object-contain"
+              alt=""
+            />
+          )}
           <h1 className={title}>
             {subtitle ? (
               <>

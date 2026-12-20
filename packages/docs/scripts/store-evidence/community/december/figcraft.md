@@ -42,7 +42,16 @@ The [largest discussion](https://www.reddit.com/r/ArtCraftAI/comments/1xw3ttf/co
 
 ## YouTube
 
-0 positive · 2 mixed · 0 negative
+1 positive · 4 mixed · 0 negative
 
 - [2026-10-13 · mixed](https://www.youtube.com/watch?v=GViXkqTHVS8) · Built a clickable prototype in 0.5.1 but could not import the Figma file used for the trial.
 - [2026-12-11 · mixed](https://www.youtube.com/watch?v=5L8L3uVs0es) · In 0.20.0, exported a smart home prototype that ran offline, but the screens lacked scrolling and animation.
+- [2026-10-15 · mixed](https://www.youtube.com/watch?v=EC-MZesm6tQ) · Built a website hero section and navigation bar in FigCraft side by side with Figma, but found SVG logos difficult to edit and zooming problematic even after restarting.
+- [2026-11-14 · mixed](https://www.youtube.com/watch?v=han4gvkuvx0) · On Windows, needed a graphics-backend setting to open FigCraft 0.17.0, then built a two-screen coffee shop app and tested Dev Mode and PNG export; Figma import was best-effort.
+- [2026-11-18 · positive](https://www.youtube.com/watch?v=cEsj7hXWKEU) · Created a mobile login screen from scratch in FigCraft and found the familiar interface and tools easy to use.
+
+## Bluesky
+
+1 positive · 0 mixed · 0 negative
+
+- [2026-12-11 · positive](https://bsky.app/profile/did:plc:4hbc4ku4tjzej3xfffgika5r/post/3n4fzoozbyu2v) · Uses FigCraft for diagrams built by an agent because shapes are stored as code on disk that the CLI can work with, instead of sending diagram images.

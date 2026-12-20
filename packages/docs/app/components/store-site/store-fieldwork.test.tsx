@@ -167,26 +167,66 @@ it("keeps sources and feature cells aligned with the products in each English gu
 });
 
 it.each([
-  // oracle-change: Both spreadsheet guides include the same four six-run Univer measurements.
-  ["word", ["3,235 / 4 of 6", "696.5 / 4 of 4"]],
+  // oracle-change: Separate shared-load series keep their own verified samples and do not extend the local chart.
+  [
+    "word",
+    [
+      "3,235 / 4 of 6",
+      "696.5 / 4 of 4",
+      "708.81 / 7 of 13",
+      "277.73 / 7 of 13",
+      "102.49 / 7 of 13",
+    ],
+  ],
   [
     "excel",
     [
       "1,928 / 4 of 7",
       "4,145 / 4 of 6",
       "795 / 4 of 4",
+      "316.3 / 7 of 13",
+      "554.07 / 7 of 13",
+      "68.31 / 7 of 13",
       "780 / 4 of 4",
       "65.05 / 6 of 6",
       "64.55 / 6 of 6",
       "120.35 / 6 of 6",
       "69.55 / 6 of 6",
+      "53.9 / 6 of 6",
+      "92.9 / 6 of 6",
+      "17.26 / 6 of 6",
+      "78.93 / 6 of 6",
+      "139.5 / 6 of 6",
+      "17.07 / 6 of 6",
     ],
   ],
   [
     "powerpoint",
-    ["3,488 / 4 of 5", "20,538.5 / 4 of 9", "847 / 4 of 4", "811 / 4 of 4"],
+    [
+      "3,488 / 4 of 5",
+      "20,538.5 / 4 of 9",
+      "847 / 4 of 4",
+      "167.13 / 6 of 6",
+      "176.53 / 6 of 6",
+      "274.55 / 6 of 6",
+      "249.65 / 6 of 6",
+      "216.28 / 6 of 6",
+      "811 / 4 of 4",
+      "70.94 / 6 of 6",
+      "137.07 / 6 of 6",
+    ],
   ],
-  ["google-docs", ["2,043.5 / 2 of 7", "2,419.5 / 2 of 5", "696.5 / 4 of 4"]],
+  [
+    "google-docs",
+    [
+      "2,043.5 / 2 of 7",
+      "2,419.5 / 2 of 5",
+      "696.5 / 4 of 4",
+      "708.81 / 7 of 13",
+      "277.73 / 7 of 13",
+      "102.49 / 7 of 13",
+    ],
+  ],
   [
     "google-sheets",
     [
@@ -196,6 +236,12 @@ it.each([
       "64.55 / 6 of 6",
       "120.35 / 6 of 6",
       "69.55 / 6 of 6",
+      "53.9 / 6 of 6",
+      "92.9 / 6 of 6",
+      "17.26 / 6 of 6",
+      "78.93 / 6 of 6",
+      "139.5 / 6 of 6",
+      "17.07 / 6 of 6",
     ],
   ],
 ] as const)(
@@ -209,13 +255,26 @@ it.each([
     );
     // oracle-change: Only matched tasks get a comparison chart. Separate timings have one median per task.
     expect(view.getByRole("heading").textContent).toBe(
-      "Performance comparison",
+      slug === "google-docs"
+        ? "Document navigation speed"
+        : slug === "google-sheets"
+          ? "Spreadsheet navigation speed"
+          : "Performance comparison",
     );
-    // oracle-change: Only the new five-run local pairs share a scale. The older web runs stay separate.
+    // oracle-change: Both navigation tasks share a scale. File exports and formula tests keep their own timing boundaries.
     const paired = ["excel", "word", "powerpoint"].includes(slug);
-    expect(view.queryAllByRole("figure")).toHaveLength(paired ? 1 : 0);
+    const matched = matchedTasks(data.grid.apps, data.trial);
+    // oracle-change: Word and PowerPoint add a second chart for matched web navigation.
+    const both = slug === "word" || slug === "powerpoint";
+    expect(view.queryAllByRole("figure")).toHaveLength(both ? 2 : 1);
     expect(view.container.querySelectorAll("[style*=width]")).toHaveLength(
-      paired ? 2 : 0,
+      slug === "powerpoint"
+        ? 8
+        : slug === "word"
+          ? 6
+          : slug === "excel"
+            ? 2
+            : 4,
     );
     for (const value of view.getAllByRole("definition")) {
       expect(value.closest("details")).toBeNull();
@@ -225,14 +284,16 @@ it.each([
     );
     expect(view.container.textContent).toMatch(
       paired
-        ? /Earlier web tests/
-        : /No task has three valid runs in every app|Times can’t be compared across apps/,
+        ? /Additional web tests/
+        : /These additional tasks lack matching runs across all apps/,
     );
     expect(
       view.getAllByRole("term", { hidden: true }).map((el) => el.textContent),
     ).toEqual(
       data.trial.runs.flatMap(({ app, tasks }) =>
-        tasks.map(() => expect.stringContaining(app)),
+        tasks
+          .filter(({ task }) => !matched.some((row) => row.task === task))
+          .map(() => expect.stringContaining(app)),
       ),
     );
     expect(
@@ -351,3 +412,105 @@ it("keeps troubleshooting in sample totals without scoring it as user satisfacti
     ]),
   ).toEqual({ score: 85, total: 30, issues: 10 });
 });
+
+it("grades only the two shared database diagram tasks", () => {
+  const data = storeFieldwork("en-US", "dbdiagram-io");
+  assert.isDefined(data?.trial);
+  assert.isDefined(data.grid);
+  expect(matchedTasks(data.grid.apps, data.trial)).toEqual([
+    {
+      task: "Import a two-table PostgreSQL file",
+      values: [expect.closeTo(1336.875, 4), expect.closeTo(137.73, 4)],
+    },
+    {
+      task: "Expand the diagram to five tables",
+      values: [expect.closeTo(555.135, 4), expect.closeTo(555.59, 4)],
+    },
+  ]);
+});
+
+it("matches the recreated Team Bulletin navigation without counting the local reload", () => {
+  const data = storeFieldwork("en-US", "pitch");
+  assert.isDefined(data?.trial);
+  assert.isDefined(data.grid);
+  expect(matchedTasks(data.grid.apps, data.trial)).toEqual([
+    {
+      task: "Advance to slide 2 in Team Bulletin",
+      values: [11, expect.closeTo(48.52, 4)],
+    },
+    {
+      task: "Return to slide 1 in Team Bulletin",
+      values: [11.75, expect.closeTo(43.68, 4)],
+    },
+  ]);
+});
+
+it.each([
+  [
+    "loom",
+    [
+      [230.08, 221.425],
+      [183.055, 210.765],
+    ],
+  ],
+  [
+    "amplitude",
+    [
+      [106.9, 45.9],
+      [66, 49.45],
+    ],
+  ],
+  [
+    "word",
+    [
+      [274.062, 99.254],
+      [274.855, 100.498],
+    ],
+  ],
+  [
+    "powerpoint",
+    [
+      [41.364, 76.8365, 38.6475],
+      [52.082, 88.057, 40.8745],
+    ],
+  ],
+  [
+    "manus",
+    [
+      [29.65, 30.2],
+      [24.3, 24.5],
+    ],
+  ],
+  [
+    "google-sheets",
+    [
+      [30.15, 31.05],
+      [29.85, 28.75],
+    ],
+  ],
+  [
+    "google-docs",
+    [
+      [229.745, 173.78],
+      [39.615, 322.965],
+    ],
+  ],
+] as const)(
+  "compares only the two repeated interface tasks for %s",
+  (slug, expected) => {
+    const data = storeFieldwork("en-US", slug);
+    assert.isDefined(data?.grid);
+    assert.isDefined(data.trial);
+    const rows = matchedTasks(data.grid.apps, data.trial);
+    expect(rows.map((row) => row.values)).toEqual(
+      expected.map((values) => values.map((value) => expect.closeTo(value, 4))),
+    );
+    for (const app of data.grid.apps) {
+      const tasks = data.trial.runs.find((run) => run.app === app)?.tasks;
+      for (const row of rows)
+        expect(tasks?.find((item) => item.task === row.task)?.ms).toHaveLength(
+          6,
+        );
+    }
+  },
+);

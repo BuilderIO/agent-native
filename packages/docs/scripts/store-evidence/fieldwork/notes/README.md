@@ -26,3 +26,16 @@ node reproduce.ts
 ```
 
 The runner verifies the archive before extracting it, starts Memos on loopback, seeds a temporary database, runs the four series concurrently and removes that database. Inspect the five note PNGs for the exact title. To recreate the separate task screenshot, run `PUBLISH=1 node run.ts super`. Use `cwebp -q 84` on the selected PNGs. System load and exact timings will vary.
+
+## December 20 paste and undo checks
+
+StackEdit web 5.15.4 and NoteCraft demo 0.0.39 ran in fresh offline contexts in Chromium 159.0.8154.6 at 1440 × 900 on a shared M4 Max. We excluded a warmup pair and alternated first editor, starting with StackEdit. Background disk scans overlapped the first four pairs, part of the fifth and the end of the sixth. NoteCraft used software WebGL.
+
+We dispatched a paste of 100 numbered paragraphs into an empty editor. The separate undo test started with five items already added to a baseline paragraph and timed five undo commands. Both timers included two animation frames, selecting and copying the result, and verifying every paragraph or the surviving baseline. StackEdit also verified its rendered preview. NoteCraft required repeated clipboard reads in eight of 12 observations. Median readback alone ranged from 99 to 154 ms across series. We kept this cost in the elapsed time.
+
+| Editor and task | Recorded times in milliseconds                 |
+| --------------- | ---------------------------------------------- |
+| StackEdit paste | 125.05, 128.59, 128.24, 128.30, 128.46, 127.94 |
+| StackEdit undo  | 187.62, 183.46, 171.90, 176.33, 180.84, 179.84 |
+| NoteCraft paste | 897.73, 530.85, 354.66, 596.39, 275.03, 383.99 |
+| NoteCraft undo  | 588.25, 642.66, 637.43, 423.58, 968.27, 917.64 |

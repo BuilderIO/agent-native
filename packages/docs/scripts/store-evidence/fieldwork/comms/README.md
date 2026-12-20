@@ -2,7 +2,7 @@
 
 December 19, 2026 Pacific time · Apple M4 Max · macOS 27.2 · Chromium 159.0.8154.6 · Playwright 1.65.1 · Node 26.13.0
 
-Mail, Calendar and Clips ran as individual interface components with synthetic inputs. The full MailCraft web release ran with its offline sample inbox. These tests do not measure live accounts, network delivery, startup, transcription or the desktop app. The competitor products were not timed.
+Mail, Calendar and Clips ran as individual interface components with synthetic inputs. The full MailCraft web release ran with its offline sample inbox. These tests do not measure live accounts, network delivery, startup, transcription or the desktop app. The December 19 tests covered the alternatives only. The separate December 20 playback test below also includes Loom.
 
 [Results](results.json) include UTC timestamps, entry build digests, task outcomes and durations where usable. We replaced the two synthetic addresses with their match result. Each task ran five times in fresh browser contexts, then five times in a second batch. The charts use only the second batch, which ran the products sequentially. Background load on the shared Mac varied throughout. The initial batch included concurrent work. Clips had a different entry digest after a dependency change, so the two batches stay separate.
 
@@ -27,3 +27,50 @@ To check the recorded samples locally with Python 3, run the following command i
 ```sh
 python3 verify.py.txt
 ```
+
+## December 20 component checks
+
+On a shared M4 Max, headless Chromium 159.0.8154.6 ran the isolated reader, search and event views offline. Each task had one excluded warmup and six fresh contexts. We timed the click through visibility of the expected UI and two animation frames. Search included entering “design”, verifying the query, showing the design review and checking that the planning call disappeared. Event details used a week view with a sample calendar. A background disk scan overlapped these tests. Timings include automation and exclude full-app launch, network access and live calendar updates.
+
+| Component task              | Recorded times in milliseconds                       |
+| --------------------------- | ---------------------------------------------------- |
+| Expand invitation addresses | 61.921, 62.438, 51.468, 66.116, 62.201, 61.281       |
+| Search calendar             | 351.610, 341.890, 348.021, 350.191, 350.744, 344.293 |
+| Open event details          | 108.107, 88.642, 87.028, 87.860, 106.658, 73.122     |
+
+## MailCraft sample inbox on December 20
+
+The M5 Pro test used a warm 13-message sample inbox in MailCraft web 0.17.1, Chromium 159.0.8154.6, under shared load. We captured the rendered pixels and checked the subject and full body of “Welcome to the Atlas project” or the complete search query and one matching result. Pixel readback is part of each time.
+
+- Pointer down to the complete message took 14.8, 19.2, 17.6, 12.1, 12.5 and 13 ms.
+- First keystroke to the matching search result took 155, 148, 143.7, 148.9, 150.9 and 148.9 ms.
+
+The earlier M4 batches used a different message and screenshot polling. They remain excluded. The Outlook demonstration was a video, so we could not time those actions in Outlook.
+
+## Local and streamed playback on December 20
+
+On a shared M4 Max, Chromium 159.0.8154.6 played a [public Loom embed](https://www.loom.com/embed/09b1aa507cb846138847bf8e98b56a71) and a synthetic file through the Agent-Native Clips video player at revision `68571b13742`. Both H.264 clips ran at 1.2×, lasted about a minute and measured 1280 × 720 at 2.16 Mbps. Loom streamed from the internet. Clips read from a local server. These observations cannot separate player speed from network effects.
+
+We excluded a warmup pair, then alternated six pairs. From clicking Play, we waited for two advancing video frames past 50 ms of media time. During the first ten seconds, we clicked the timeline at 30 seconds and checked that seeking ended and a frame within 1.5 seconds of the target appeared. Screenshots confirmed frame changes outside the timer.
+
+| Playback task in milliseconds |      1 |      2 |      3 |      4 |      5 |      6 |
+| ----------------------------- | -----: | -----: | -----: | -----: | -----: | -----: |
+| Loom start                    | 233.61 | 238.50 | 315.62 | 365.78 | 469.65 | 231.10 |
+| Local Clips start             | 251.43 | 237.23 | 219.13 | 255.27 | 214.12 | 213.61 |
+| Loom seek                     | 185.74 | 222.01 | 157.11 | 237.87 | 222.80 | 222.21 |
+| Local Clips seek              |  58.72 |  61.43 |  52.94 |  59.69 | 145.85 |  60.60 |
+
+## Streaming the same video
+
+On December 20, 2026, we played the [public Loom demo](https://www.loom.com/embed/09b1aa507cb846138847bf8e98b56a71) in its original embed and the [Clips player](https://github.com/BuilderIO/agent-native/blob/68571b1374217b27371af7ba97ee717025f4e636/templates/clips/app/components/player/video-player.tsx). Both streamed the same 60.117-second, 1280 × 720 MP4 at 1.2× in Chromium 159.0.8154.6 on a shared M4 Max. The earlier local playback test above is excluded from the comparison.
+
+We clicked Play with the first second buffered and waited for two advancing frames. During playback we clicked at 30 seconds and waited for seeking to finish and a frame within 1.5 seconds of the target. All measured frames landed within 0.06 seconds. Both players needed one network request starting at byte 8,388,608. Screenshots outside the timers confirmed the picture changed.
+
+After warmup, we alternated the starting player and excluded attempts five and seven for swap-ins during playback. Their replacements kept the same order. The six remaining pairs had no swap activity during either timed action. Network response times can still vary.
+
+| Player and action in milliseconds       |      1 |      2 |      3 |      4 |      5 |      6 |
+| --------------------------------------- | -----: | -----: | -----: | -----: | -----: | -----: |
+| Loom · Start playback                   | 257.18 |  218.3 | 212.29 | 229.34 | 230.82 | 257.75 |
+| Loom · Seek to 30 seconds               | 236.24 |  173.9 | 192.21 | 192.24 | 159.31 | 158.87 |
+| Agent-Native Clips · Start playback     | 213.51 | 229.34 | 229.62 | 211.83 | 230.68 | 212.42 |
+| Agent-Native Clips · Seek to 30 seconds | 309.07 | 223.13 | 224.61 |  198.4 | 191.28 | 190.16 |

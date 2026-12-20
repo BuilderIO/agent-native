@@ -1,35 +1,60 @@
 # Microsoft OneNote · Community feedback
 
-Longtime users praised cross-device sync and combining handwriting, scans and images in notebooks. Some found moving years of notes to another app difficult, and one found the freeform canvas awkward for ordinary paragraphs.
+Across these reports, long-running desktop use keeps recurring for the freeform page, handwriting and ink, tables, and notebook organization with search across growing notebooks. The same reports fault edition churn that drops local notebooks or valued features, blocked or cloud-only sync, hard-to-relocate notes and one-way export, and paragraph placement that fights ordinary writing.
 
 [How we selected reports](README.md#community-feedback)
 
-| Date       | Source                                                       | Assessment | Experience                                                                     |
-| ---------- | ------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------ |
-| 2026-07-23 | [Hacker News](https://news.ycombinator.com/item?id=49028536) | Negative   | Tried digital canvases but found writing on paper more intuitive.              |
-| 2025-12-12 | [Hacker News](https://news.ycombinator.com/item?id=46240582) | Negative   | Found extracting cloud notes for Obsidian time-consuming.                      |
-| 2025-10-13 | [Hacker News](https://news.ycombinator.com/item?id=45567320) | Positive   | Stayed for handwriting, links, tables and images.                              |
-| 2025-08-11 | [Hacker News](https://news.ycombinator.com/item?id=44870576) | Positive   | Valued fast search and synced access after two decades of collecting notes.    |
-| 2025-06-05 | [Hacker News](https://news.ycombinator.com/item?id=44196541) | Negative   | Experienced progressive slowdown as notebooks grew.                            |
-| 2025-02-10 | [Hacker News](https://news.ycombinator.com/item?id=42999380) | Mixed      | Found sync more reliable than Obsidian but preferred the latter overall.       |
-| 2025-02-09 | [Hacker News](https://news.ycombinator.com/item?id=42990260) | Negative   | Struggled to start paragraphs consistently because clicks created text blocks. |
-| 2015-07-06 | [Hacker News](https://news.ycombinator.com/item?id=9838368)  | Positive   | Liked seeing notes on every device.                                            |
-| 2015-06-11 | [Hacker News](https://news.ycombinator.com/item?id=9698186)  | Positive   | Liked clipping entire web pages.                                               |
-| 2015-05-08 | [Hacker News](https://news.ycombinator.com/item?id=9513607)  | Mixed      | Returned to paper partly because the Surface needed charging.                  |
-| 2015-03-05 | [Hacker News](https://news.ycombinator.com/item?id=9152424)  | Positive   | Preferred its organization to Evernote.                                        |
-| 2015-02-22 | [Hacker News](https://news.ycombinator.com/item?id=9090669)  | Positive   | Valued online sync and local backups over a decade of use.                     |
-| 2014-05-24 | [Hacker News](https://news.ycombinator.com/item?id=7794330)  | Positive   | Recommended cross-device sync and protected pages after using three platforms. |
-| 2014-05-05 | [Hacker News](https://news.ycombinator.com/item?id=7697454)  | Positive   | Favored OneNote after the free desktop release.                                |
-| 2014-03-18 | [Hacker News](https://news.ycombinator.com/item?id=7425720)  | Positive   | Found it particularly hard to leave when switching to Mac in 2008.             |
-| 2014-03-17 | [Hacker News](https://news.ycombinator.com/item?id=7415726)  | Positive   | Found tablet notes effective in advanced math courses.                         |
-| 2014-03-17 | [Hacker News](https://news.ycombinator.com/item?id=7415995)  | Positive   | Relied on it while studying and welcomed Mac availability.                     |
-| 2014-03-17 | [Hacker News](https://news.ycombinator.com/item?id=7415567)  | Positive   | Struggled to replace a favorite Office app after moving to Mac.                |
-| 2014-03-17 | [Hacker News](https://news.ycombinator.com/item?id=7415630)  | Positive   | Recording and sync made meeting notes easier.                                  |
-| 2014-02-26 | [Hacker News](https://news.ycombinator.com/item?id=7302388)  | Positive   | Considered it a favorite after years of use.                                   |
-| 2014-02-26 | [Hacker News](https://news.ycombinator.com/item?id=7302617)  | Positive   | Found sync reliable between Apple computers and phones.                        |
-| 2014-01-04 | [Hacker News](https://news.ycombinator.com/item?id=7011370)  | Positive   | Grew to like OneNote on Windows Phone.                                         |
-| 2014-01-04 | [Hacker News](https://news.ycombinator.com/item?id=7010060)  | Positive   | Liked the web client and Windows text recognition.                             |
-| 2014-01-04 | [Hacker News](https://news.ycombinator.com/item?id=7010938)  | Mixed      | Liked the app but found its API worse than other Office APIs.                  |
-| 2013-12-04 | [Hacker News](https://news.ycombinator.com/item?id=6849530)  | Positive   | Found OneNote 2013 text recognition better than alternatives tried.            |
-| 2013-03-20 | [Hacker News](https://news.ycombinator.com/item?id=5411322)  | Positive   | Valued adding files and images to notes.                                       |
-| 2009-08-09 | [Hacker News](https://news.ycombinator.com/item?id=750696)   | Positive   | Liked filing scanned paper in notebooks.                                       |
+| Date       | Source                                                       | Assessment | Experience                                                                                                                  |
+| ---------- | ------------------------------------------------------------ | ---------- | --------------------------------------------------------------------------------------------------------------------------- |
+| 2026-07-23 | [Hacker News](https://news.ycombinator.com/item?id=49028536) | Negative   | Tried digital canvases but found writing on paper more intuitive.                                                           |
+| 2025-12-12 | [Hacker News](https://news.ycombinator.com/item?id=46240582) | Negative   | Found extracting cloud notes for Obsidian time-consuming.                                                                   |
+| 2025-10-13 | [Hacker News](https://news.ycombinator.com/item?id=45567320) | Positive   | Stayed for handwriting, links, tables and images.                                                                           |
+| 2025-08-11 | [Hacker News](https://news.ycombinator.com/item?id=44870576) | Positive   | Valued fast search and synced access after two decades of collecting notes.                                                 |
+| 2025-06-05 | [Hacker News](https://news.ycombinator.com/item?id=44196541) | Negative   | Experienced progressive slowdown as notebooks grew.                                                                         |
+| 2025-02-10 | [Hacker News](https://news.ycombinator.com/item?id=42999380) | Mixed      | Found sync more reliable than Obsidian but preferred the latter overall.                                                    |
+| 2025-02-09 | [Hacker News](https://news.ycombinator.com/item?id=42990260) | Negative   | Struggled to start paragraphs consistently because clicks created text blocks.                                              |
+| 2024-06-04 | [Hacker News](https://news.ycombinator.com/item?id=40572994) | Negative   | Stopped OneNote and OneDrive on the computer over password trust; notes no longer synced to it.                             |
+| 2024-01-17 | [Hacker News](https://news.ycombinator.com/item?id=39030476) | Mixed      | Loves easy paste, typing and drawing, but faults lost notes, inconsistent hierarchies and a launch upgrade dialog.          |
+| 2023-08-01 | [Hacker News](https://news.ycombinator.com/item?id=36962795) | Positive   | Uses OneNote on laptops and desktops; recursive nesting keeps jotted, layered notes manageable.                             |
+| 2023-07-07 | [Hacker News](https://news.ycombinator.com/item?id=36625803) | Positive   | One tab per project with pasted email, call notes and screenshots, deleted when done; less friction than list tools.        |
+| 2023-03-19 | [Hacker News](https://news.ycombinator.com/item?id=35220169) | Mixed      | Used OneNote 2016 for years happily, then left when the next version broke features and blocked local notes.                |
+| 2023-01-30 | [Hacker News](https://news.ycombinator.com/item?id=34580322) | Positive   | Tablet PC OneNote from 2005 proved valuable for years; PDF printing and email sharing stayed simple.                        |
+| 2023-01-19 | [Hacker News](https://news.ycombinator.com/item?id=34437698) | Mixed      | Liked only cross-platform sync in long use; hated the rest and switched away from the gutted Windows edition.               |
+| 2021-10-26 | [Hacker News](https://news.ycombinator.com/item?id=29002367) | Mixed      | Committed everywhere after trying rivals: web clipping, settings lookup, imperfect but remarkable OCR, and sync everywhere. |
+| 2021-09-14 | [Hacker News](https://news.ycombinator.com/item?id=28527445) | Positive   | Since 2006: dated meetings, searchable ink, clips and file links; prefers the old 2016 desktop edition.                     |
+| 2020-07-20 | [Hacker News](https://news.ycombinator.com/item?id=23898176) | Mixed      | Only OneNote fits notebook organization, but renaming 60 notebooks, sync confusion and OCR delays frustrated.               |
+| 2020-01-26 | [Hacker News](https://news.ycombinator.com/item?id=22149516) | Negative   | Bought Surface Pro for OneNote; pen often unrecognized and the machine froze on rotation or keyboard use.                   |
+| 2020-01-10 | [Hacker News](https://news.ycombinator.com/item?id=22009382) | Negative   | Moving notes between accounts failed on large notebooks; a local install and manual copy-paste were required.               |
+| 2020-01-10 | [Hacker News](https://news.ycombinator.com/item?id=22011495) | Negative   | New versions lost local notebooks, so stayed on 2016; blocked OneDrive at work made current OneNote useless.                |
+| 2019-04-02 | [Hacker News](https://news.ycombinator.com/item?id=19557943) | Mixed      | Switched at Mac and Android launch for a sleeker app, annoyed that Mac lacks full desktop feature parity.                   |
+| 2019-02-17 | [Hacker News](https://news.ycombinator.com/item?id=19182831) | Positive   | Prefers notebook pages over text files: Cornell notes, search, sketches and voice memos in one place.                       |
+| 2017-06-07 | [Hacker News](https://news.ycombinator.com/item?id=14508356) | Positive   | Almost exclusively unshared OneNote; a desktop note photographed from a whiteboard synced to the laptop.                    |
+| 2016-07-12 | [Hacker News](https://news.ycombinator.com/item?id=12082728) | Mixed      | Evernote import needed a borrowed Windows PC; export then felt one-way and the product disadvantageous.                     |
+| 2016-07-04 | [Hacker News](https://news.ycombinator.com/item?id=12032997) | Mixed      | Imported 1,800 Evernote notes: more responsive than Apple Notes, but weak tagging and cloud-only Mac notebooks.             |
+| 2015-09-26 | [Hacker News](https://news.ycombinator.com/item?id=10283708) | Mixed      | Feature-rich on Windows desktop, but fiddly text boxes, partial screen capture and no easy annotated drag-and-drop.         |
+| 2015-07-30 | [Hacker News](https://news.ycombinator.com/item?id=9978129)  | Positive   | Indexes everything: quick notes, clips and printed pages in full-text searchable notebooks built over years.                |
+| 2015-07-06 | [Hacker News](https://news.ycombinator.com/item?id=9838368)  | Positive   | Liked seeing notes on every device.                                                                                         |
+| 2015-06-11 | [Hacker News](https://news.ycombinator.com/item?id=9698186)  | Positive   | Liked clipping entire web pages.                                                                                            |
+| 2015-05-08 | [Hacker News](https://news.ycombinator.com/item?id=9513607)  | Mixed      | Returned to paper partly because the Surface needed charging.                                                               |
+| 2015-03-05 | [Hacker News](https://news.ycombinator.com/item?id=9152424)  | Positive   | Preferred its organization to Evernote.                                                                                     |
+| 2015-02-22 | [Hacker News](https://news.ycombinator.com/item?id=9090669)  | Positive   | Valued online sync and local backups over a decade of use.                                                                  |
+| 2014-09-19 | [Hacker News](https://news.ycombinator.com/item?id=8342658)  | Mixed      | Heavy Windows user who found Wine and web versions on Debian no substitute for the desktop experience.                      |
+| 2014-05-24 | [Hacker News](https://news.ycombinator.com/item?id=7794330)  | Positive   | Recommended cross-device sync and protected pages after using three platforms.                                              |
+| 2014-05-05 | [Hacker News](https://news.ycombinator.com/item?id=7697454)  | Positive   | Favored OneNote after the free desktop release.                                                                             |
+| 2014-03-18 | [Hacker News](https://news.ycombinator.com/item?id=7425720)  | Positive   | Found it particularly hard to leave when switching to Mac in 2008.                                                          |
+| 2014-03-17 | [Hacker News](https://news.ycombinator.com/item?id=7415726)  | Positive   | Found tablet notes effective in advanced math courses.                                                                      |
+| 2014-03-17 | [Hacker News](https://news.ycombinator.com/item?id=7415995)  | Positive   | Relied on it while studying and welcomed Mac availability.                                                                  |
+| 2014-03-17 | [Hacker News](https://news.ycombinator.com/item?id=7415567)  | Positive   | Struggled to replace a favorite Office app after moving to Mac.                                                             |
+| 2014-03-17 | [Hacker News](https://news.ycombinator.com/item?id=7415630)  | Positive   | Recording and sync made meeting notes easier.                                                                               |
+| 2014-03-17 | [Hacker News](https://news.ycombinator.com/item?id=7416088)  | Positive   | Thirteen years in, Windows versions still support offline notebooks on shares with concurrent edits.                        |
+| 2014-02-26 | [Hacker News](https://news.ycombinator.com/item?id=7302388)  | Positive   | Considered it a favorite after years of use.                                                                                |
+| 2014-02-26 | [Hacker News](https://news.ycombinator.com/item?id=7302617)  | Positive   | Found sync reliable between Apple computers and phones.                                                                     |
+| 2014-01-04 | [Hacker News](https://news.ycombinator.com/item?id=7011370)  | Positive   | Grew to like OneNote on Windows Phone.                                                                                      |
+| 2014-01-04 | [Hacker News](https://news.ycombinator.com/item?id=7010060)  | Positive   | Liked the web client and Windows text recognition.                                                                          |
+| 2014-01-04 | [Hacker News](https://news.ycombinator.com/item?id=7010938)  | Mixed      | Liked the app but found its API worse than other Office APIs.                                                               |
+| 2013-12-04 | [Hacker News](https://news.ycombinator.com/item?id=6849530)  | Positive   | Found OneNote 2013 text recognition better than alternatives tried.                                                         |
+| 2013-09-23 | [Hacker News](https://news.ycombinator.com/item?id=6434775)  | Mixed      | Surface Pro pen input beat paper, but OneNote crashed, the machine lagged, and PDF dragging failed.                         |
+| 2013-06-14 | [Hacker News](https://news.ycombinator.com/item?id=5877656)  | Negative   | Found OneNote 2013 poor with touch and cloud-only saving despite paying for Office.                                         |
+| 2013-03-20 | [Hacker News](https://news.ycombinator.com/item?id=5411322)  | Positive   | Valued adding files and images to notes.                                                                                    |
+| 2011-09-11 | [Hacker News](https://news.ycombinator.com/item?id=2984749)  | Positive   | Breaks daily tasks into bite-sized subtasks to strike through, expand, resume and delete as completed.                      |
+| 2009-08-09 | [Hacker News](https://news.ycombinator.com/item?id=750696)   | Positive   | Liked filing scanned paper in notebooks.                                                                                    |

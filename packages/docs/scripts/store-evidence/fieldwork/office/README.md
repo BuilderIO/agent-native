@@ -126,3 +126,121 @@ received the expected values. Each sheet passed checks for cell content, depende
 an unrelated edit and undo. All 12 totals rose by 80, from 601 to 681 for 24 rows and
 from 23,979 to 24,059 for 960 rows. These trials measure one app and include automation.
 They do not establish a relative speed grade or physical display latency.
+
+## December 20 shared-load measurements
+
+The [individual measurements in milliseconds](shared.json) are in trial order within each task. We used Playwright 1.63.0 with headless Chromium 153.0.8010.12 on a 48 GiB M5 Pro running macOS 27.2. The viewport was 1440 × 920 at 1× for the document, workbook and presentation runs. Other jobs used the same machine throughout. These timings include automation. The separate local save comparison above uses different boundaries.
+
+### Large files
+
+WordCraft 0.21.0 and GridCraft 0.20.0 ran offline in separate browser processes, in fresh contexts. Import, edit and save overlapped in all seven retained pairs. The corresponding entries in the two series refer to the same pair. Six of 13 completed pairs had swap-ins during the timed window and were excluded. We also excluded warmups, setup failures and an interrupted pair. Swap-ins during validation after the final timed window did not affect admission.
+
+- Import ran from Command-O through file selection to the first screenshot matching the document title or worksheet marker. Edit ran from the first input to the updated marker. Matching required 94% agreement in the changing pixels. Save ran from Command-S to completion of the local download. Full-file checks followed.
+- WordCraft added “Final ” before “Project handoff” in a 22,360-word document. All seven saved files kept 753 paragraphs, 750 bold runs and 600 italic runs. The title was the only text change.
+- GridCraft changed C6 from 55 to 158 in a workbook with 30,006 cells. We waited two frames after clicking the cell and pressed Enter after typing. Recomputing all 5,000 formulas confirmed 4,993 totals rose by 103. The screenshot established that the cell changed. Recalculation was checked in the saved file.
+
+In a separate series, the official Univer Sheets preset demo ran alongside an audio editor in two isolated offline browsers. We alternated which table size came first, excluded warmups and timed paste, relative formula fill and undo through result verification. Every phase overlapped the audio workload. For each of six runs per size we checked all inputs, formulas and results plus adjacent control cells. This includes verification work beyond the earlier canvas test.
+
+### Presentation editing
+
+DeckCraft 0.20.0 opened 3-slide and 90-slide synthetic presentations in alternating order. Both had two text boxes per slide. The longer file added six vector bars and speaker notes per slide. Import ended at the first verified title screenshot after Command-O and file selection. We selected the second thumbnail, waited two animation frames, pressed Delete and verified the following title. We timed the File menu through Export, Change File Type, PowerPoint Save As and saving the local download. Each output kept the other slides in order. DeckCraft reported a Calibri substitution. The three-slide control runs in milliseconds were as follows.
+
+| Action |      1 |      2 |      3 |      4 |      5 |      6 |
+| ------ | -----: | -----: | -----: | -----: | -----: | -----: |
+| Open   | 218.98 | 208.82 | 206.14 | 197.16 | 263.61 | 387.35 |
+| Delete | 177.59 | 170.48 | 170.82 | 170.76 | 181.20 | 194.66 |
+| Export | 239.83 | 215.24 | 174.13 | 239.23 | 365.45 | 362.70 |
+
+Open Slide 2.6.0 did not open the files through the tested shortcut and drop paths. We also created a one-slide presentation in each app using its own template. Open Slide ran first in odd pairs. From a double-click on “Attendance overview” we waited two frames, selected the title, inserted “Coastal bird survey”, clicked away and verified the new title on screen. Export ended at the completed local PPTX download. DeckCraft used the menu path above. Open Slide required Save and confirmation before downloading. An unsaved pilot retained the old title. All 12 exports kept an editable new title. Open Slide also kept instructional copy and a static slide counter. Microsoft PowerPoint was not part of this test.
+
+### Presentation viewing
+
+We alternated the [Pitch Team Bulletin](https://pitch.com/embed/ac0e268f-890a-45eb-a3ef-045ba8ea26f7) public embed and the built-in Product Launch Brief in [Open Slide 2.6.0](https://github.com/open-slide/open-slide/tree/94bd950352398dff9066ef6962dc7b26428fdf9b) with Store patches. From a preloaded deck, each arrow key started a timer that ended on the second frame showing the destination marker. After 450 ms we confirmed the counter and checked that the prior marker disappeared. We excluded one warmup per deck. The 24-slide and four-slide samples have different content and transitions. These measurements show when a marker appeared, without timing complete animations.
+
+The initial viewer runs used different content. Pitch took 27, 9.8, 6.1, 6.9, 6.5 and 16.1 ms forward, and 17.5, 8.1, 6.6, 9.1, 6.5 and 10.2 ms back. Open Slide took 55.99, 51.6, 68.34, 54.29, 66.50 and 57.43 ms forward, and 53.38, 67.13, 62.06, 56.92, 64.08 and 66.78 ms back. These initial results are ungraded.
+
+For the [scored navigation runs](shared.json) we recreated Team Bulletin locally in Open Slide and verified the text of all 24 slides after reloading. We used native shapes to approximate the first two slides’ layout and artwork. The same marker checks covered the same slide numbers in both viewers. Six alternating pairs passed after warmup. We excluded one interrupted attempt. Fonts, artwork and delivery still differed, so this comparison applies only to the two navigation actions.
+
+### PDF page rotation
+
+PdfCraft Web 0.23.2 ran on a shared M4 Max in headless Chromium 159.0.8154.6. We alternated the two file sizes after two warmups per size. Command-O through a verified blue page marker included automated file selection. The second timer ran from Organize pages through rotating page one and saving the download. The longer document required two screenshot polls for rotation versus one on the shorter file. Every file kept its page count and text. Only page one rotated 90 degrees. Acrobat required a login or declined access.
+
+| Pages | Open (ms)                    | Organize, rotate and save (ms) |
+| ----- | ---------------------------- | ------------------------------ |
+| 3     | 439, 359, 370, 340, 448, 357 | 609, 455, 400, 474, 421, 404   |
+| 60    | 353, 355, 359, 350, 352, 304 | 760, 716, 583, 706, 582, 589   |
+
+## Reading and selecting on December 20
+
+These tests used Chromium 153.0.8010.12 on a shared M5 Pro running macOS 27.2. We excluded warmups and incomplete sessions and alternated which app went first over six pairs. The tables give milliseconds in pair order. The earlier export and formula tests stay separate.
+
+### Reading a five-page document
+
+Open the same [Chromium help document](https://docs.google.com/document/d/1qUjtKgA7nMv9YGMhi0xWKEojkSITKzGLdIcZgoz6ZkI/edit) in signed-out Google Docs and its DOCX export in WordCraft web 0.21.0. Start at the title with the search box already open. Insert “Invalid JSON” and wait for the first readable matching sentence. Google Docs highlights the text in the body. WordCraft first shows a sidebar snippet. Opening the result in the body would require another click. For the second test, reset to the title and send a 15,000-pixel downward wheel event. Wait for Change history and the last entry to appear.
+
+| Task             |      1 |      2 |      3 |      4 |      5 |      6 |
+| ---------------- | -----: | -----: | -----: | -----: | -----: | -----: |
+| Docs search      | 231.48 | 241.23 | 225.12 | 223.62 | 238.75 | 228.01 |
+| WordCraft search | 205.46 | 168.32 | 174.10 | 221.45 | 159.77 | 173.46 |
+| Docs scroll      |  36.50 |  42.32 |  39.82 |  44.47 |  34.90 |  39.41 |
+| WordCraft scroll | 327.35 | 303.43 | 318.58 | 339.03 | 304.96 | 331.96 |
+
+All 24 endpoints matched the reference text pixels at the 94% threshold. The times include screenshot polling. Fonts differ. Loading, resets and synchronization were outside the test.
+
+### Selecting cells
+
+Use the [Google Sheets quickstart](https://developers.google.com/workspace/sheets/api/quickstart/nodejs) Class Data sheet and the same 186 fields in the [official Univer Sheets preset demo](https://office.univer.ai/playground/sheets/basic-via-preset). Start in A1, click the name box, type E28 and press Enter. Separately, start at A2 and press Command-Shift-Down to select all 30 entries. Start timing at mouse down or keydown. Require the expected address and focus for two consecutive frames. Check the formula bar for Physics or Alexandra and the range count for 30.
+
+| Task                |    1 |    2 |    3 |    4 |    5 |    6 |
+| ------------------- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Google Sheets jump  | 25.7 | 37.7 | 33.4 | 27.1 | 32.6 | 27.7 |
+| Univer Sheets jump  | 32.7 |   37 | 26.6 | 35.2 | 29.4 |   28 |
+| Google Sheets range | 30.4 | 28.2 | 22.2 | 29.3 | 34.5 | 34.3 |
+| Univer Sheets range | 17.7 | 30.1 | 31.5 | 32.3 | 25.7 | 27.4 |
+
+All 24 endpoints passed. The two web builds had different styling, and synchronization was disabled. This compares the selection controls only. Differences of about a millisecond cannot establish a consistent lead.
+
+### Adobe PDF Embed API and PdfCraft
+
+We opened the same [seven-page brochure](https://acrobatservices.adobe.com/view-sdk-demo/PDFs/Bodea%20Brochure.pdf) in Adobe’s [Full Window demo](https://acrobatservices.adobe.com/view-sdk-demo/index.html#/view/FULL_WINDOW/Bodea%20Brochure.pdf) and PdfCraft 0.23.2. Adobe’s demo uses PDF Embed API 4.43.1_3.2.16-c8fdbf77. We did not use these measurements to grade the Acrobat app.
+
+After warmup, we alternated six pairs on the shared M5 Pro. Both windows measured 1440 × 920. From page one, we timed the click until the panel title and four thumbnails appeared. For the page jump, we entered 4 before starting the timer, pressed Enter and checked the new heading, table, photo and page number. We used the first persistent matching frame. Document area and frame sampling varied by viewer.
+
+| Viewer task in milliseconds |      1 |      2 |      3 |      4 |      5 |      6 |
+| --------------------------- | -----: | -----: | -----: | -----: | -----: | -----: |
+| Adobe embed thumbnails      | 25.942 | 36.622 | 31.516 | 44.407 | 37.176 | 27.185 |
+| PdfCraft thumbnails         | 67.991 | 64.555 | 56.653 | 66.005 | 63.299 | 59.420 |
+| Adobe embed page jump       | 44.224 | 44.217 | 45.676 | 35.515 | 40.995 | 36.664 |
+| PdfCraft page jump          | 71.842 | 93.454 | 88.975 | 86.319 | 72.086 | 84.880 |
+
+## Reading a document and moving between slides
+
+On December 20, 2026, we tested these web viewers in Chromium 153.0.8010.12 on a shared M5 Pro running macOS 27.2. We started each task with the file open. Times include screenshot capture and end at the first matching frame. They exclude startup, loading and the later stability check. The two studies overlapped. We used the same public file URLs for Microsoft’s viewers and local downloads. We could not verify the bytes Microsoft cached.
+
+### First and last pages
+
+Open the [eight-page sample](https://calibre-ebook.com/downloads/demos/demo.docx) in [Word’s web viewer](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fcalibre-ebook.com%2Fdownloads%2Fdemos%2Fdemo.docx) (16.0.20815.41001) and WordCraft 0.21.0. Press Ctrl+End from the title. Check the final sentence and the fourth list item on page eight. Press Ctrl+Home from that page and check the document title. WordCraft reported one missing font.
+
+After warmup, we kept six alternating pairs per task. Uneven disk activity excluded five of eleven jumps to the end and one of seven returns. We checked the destination, the absence of the previous marker and a confirmation frame. All 120 retained image checks passed.
+
+| Viewer and shortcut, ms |       1 |       2 |       3 |       4 |       5 |       6 |
+| ----------------------- | ------: | ------: | ------: | ------: | ------: | ------: |
+| Word End                | 271.770 | 270.596 | 290.809 | 289.578 | 272.190 | 275.934 |
+| WordCraft End           |  96.122 | 227.735 | 215.028 |  94.691 | 102.386 |  92.330 |
+| Word Home               | 304.029 | 274.777 | 274.933 | 273.672 | 263.905 | 308.459 |
+| WordCraft Home          | 101.664 |  95.525 |  99.332 | 102.762 | 108.276 |  91.325 |
+
+### Slide navigation
+
+We opened [Microsoft’s sample presentation](https://raw.githubusercontent.com/microsoft/markitdown/main/packages/markitdown-ocr/tests/ocr_test_data/pptx_image_middle.pptx) in PowerPoint web (script build 162081445608_PptScripts) and DeckCraft 0.20.0. We recreated the two slides in Open Slide 2.6.0 and verified the titles and embedded PNG after reopening. Fonts and margins differed.
+
+We clicked from Introduction to Architecture and back. Each destination had to match the expected title and diagram area. We excluded warmup and seven of thirteen rounds with swap-ins. Two of those rounds also had uneven disk activity. The six retained rounds cover all six possible viewer orders. Capture overhead makes small differences hard to interpret.
+
+| Viewer and direction, ms |      1 |      2 |      3 |       4 |      5 |      6 |
+| ------------------------ | -----: | -----: | -----: | ------: | -----: | -----: |
+| PowerPoint forward       | 78.149 | 43.597 | 37.052 |  36.453 | 41.730 | 40.998 |
+| DeckCraft forward        | 86.886 | 54.993 | 92.752 |  66.787 | 49.284 | 94.847 |
+| Open Slide forward       | 35.802 | 38.420 | 35.041 |  43.298 | 39.578 | 38.875 |
+| PowerPoint back          | 58.227 | 82.413 | 41.872 |  62.115 | 45.937 | 41.961 |
+| DeckCraft back           | 99.240 | 49.181 | 83.401 | 100.231 | 49.120 | 92.713 |
+| Open Slide back          | 39.727 | 43.597 | 32.739 |  42.022 | 43.820 | 38.525 |

@@ -4,7 +4,7 @@
 
 ## Hacker News
 
-18 positive · 5 mixed · 7 negative
+28 positive · 7 mixed · 7 negative
 
 - [2026-11-05 · positive](https://news.ycombinator.com/item?id=50380647) · Preferred running the editor locally in a browser alongside other web apps.
 - [2026-11-05 · positive](https://news.ycombinator.com/item?id=50378530) · Switched between server projects and an AI coding tool by changing browser tabs.
@@ -13,6 +13,7 @@
 - [2026-01-05 · positive](https://news.ycombinator.com/item?id=46502971) · Used a self-hosted editor on an iPad and returned to it for a visual Git history.
 - [2025-12-02 · negative](https://news.ycombinator.com/item?id=46116096) · Missed terminal access in their embedded browser setup.
 - [2025-10-15 · negative](https://news.ycombinator.com/item?id=45596437) · Found the experience in Blink too close to Safari and missed local Git.
+- [2025-08-12 · positive](https://news.ycombinator.com/item?id=44871556) · Runs code-server on a VPS to edit a markdown todo file through a browser with a vim plugin, keeping todo and done sections by project with checkboxes and occasional git copies.
 - [2025-05-14 · positive](https://news.ycombinator.com/item?id=43982765) · Kept source code on a powerful remote computer while editing from smaller devices.
 - [2025-02-26 · positive](https://news.ycombinator.com/item?id=43183357) · Found keyboard shortcuts worked well in an isolated browser session.
 - [2025-01-13 · mixed](https://news.ycombinator.com/item?id=42690643) · Liked the remote editor but gave up because of the small screen and keyboard.
@@ -30,12 +31,23 @@
 - [2023-08-27 · positive](https://news.ycombinator.com/item?id=37278264) · Used a Linux host and Bluetooth keyboard to code comfortably on a Boox tablet.
 - [2023-08-25 · mixed](https://news.ycombinator.com/item?id=37268145) · Found the editor worked well on a fast connection but returned to Emacs.
 - [2023-08-02 · positive](https://news.ycombinator.com/item?id=36966082) · Kept editing on a tablet after a laptop display failed, including use of the terminal.
+- [2023-07-25 · mixed](https://news.ycombinator.com/item?id=36860558) · Uses code-server day to day but is bothered that only official builds can access the marketplace, with no real workaround beyond provisioning through the related Coder product.
 - [2023-07-01 · positive](https://news.ycombinator.com/item?id=36549985) · Used the editor and terminal together for quick configuration changes on individual servers.
 - [2023-07-01 · negative](https://news.ycombinator.com/item?id=36548783) · Inconsistent scrolling and text selection interrupted work in the self-hosted editor.
 - [2023-06-30 · negative](https://news.ycombinator.com/item?id=36533442) · Lost debugging sessions when iPad Safari suspended background tabs.
 - [2023-06-30 · positive](https://news.ycombinator.com/item?id=36533379) · Used the web app on an iPad to travel light with access to a remote computer.
 - [2023-06-30 · mixed](https://news.ycombinator.com/item?id=36530990) · Coded on an iPad for years but had to adapt Vim shortcuts to a keyboard without Escape.
 - [2023-02-06 · positive](https://news.ycombinator.com/item?id=34678340) · Used a phone with a monitor for most coding instead of buying a laptop.
+- [2022-12-13 · positive](https://news.ycombinator.com/item?id=33967917) · Moved editing from Sublime over a network share to code-server hosted on the same development server as his code and found everything a lot faster.
+- [2022-06-08 · positive](https://news.ycombinator.com/item?id=31671974) · Runs code-server on a small proxy machine reached by laptop browser over a private network, doing all scripting and terminal work there to reach HPC clusters without large file transfers or repeated SSH commands, after remote VS Code latency interrupted connections.
+- [2022-03-17 · mixed](https://news.ycombinator.com/item?id=30714065) · Uses code-server heavily through a private network connection that feels close to local development, while wishing to escape browser jank and handling of dropped connections or a closed laptop lid.
+- [2022-01-24 · positive](https://news.ycombinator.com/item?id=30065345) · Runs a full code-server IDE on a small single-board computer and on a powerful tower reached by VPN for Scala services, finding it light on memory and CPU and better than remote desktop or SSH on a poor connection.
+- [2021-10-14 · positive](https://news.ycombinator.com/item?id=28860451) · Has used a Docker-spun code-server for a couple of years to edit through a browser from a home server wherever he is, calling the experience amazing.
+- [2021-09-03 · positive](https://news.ycombinator.com/item?id=28402374) · Used the browser code-server on a development VPS for a couple of weeks and loved it enough to consider moving his whole dev environment to server-side work opened in a browser.
+- [2021-03-25 · positive](https://news.ycombinator.com/item?id=26577084) · Uses code-server fine with great results in day-to-day work, while noting a white-screen problem affecting others and pointing to a known discussion of it.
+- [2020-05-29 · positive](https://news.ycombinator.com/item?id=23351332) · Set up code-server on a powerful virtual machine holding source, workspace settings and build tasks so compilation runs host-side while any client reaches the same workspace, with app mode making it nearly indistinguishable from a local install.
+- [2020-05-07 · positive](https://news.ycombinator.com/item?id=23098532) · Runs code-server on a VPS reached through an installed browser app over SSH tunnels so control keys work and the session feels almost native from any computer, after a hosted rival proved too slow in Australia and desktop VS Code lacked an ARM build for his machine.
+- [2020-01-29 · positive](https://news.ycombinator.com/item?id=22175901) · Installed code-server on an old laptop so coding with VS Code is available from any computer with a browser, finding one browser worked best for the purpose.
 
 ## Reddit
 

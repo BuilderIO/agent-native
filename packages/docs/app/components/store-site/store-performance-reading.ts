@@ -1,14 +1,16 @@
-import diagrams from "../../../public/store-preview/samples/diagram-export.json";
 import desktop from "../../../scripts/store-evidence/editors/edit/desktop.json";
 import oss from "../../../scripts/store-evidence/editors/edit/oss.json";
 import visible from "../../../scripts/store-evidence/editors/m2/medians.json";
 import launches from "../../../scripts/store-evidence/editors/readable/trials.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
+import diagramTrials from "../../../scripts/store-evidence/fieldwork/boards/navigation.json";
 import exportsData from "../../../scripts/store-evidence/figexports/chart-input.json";
 import decoder from "../../../scripts/store-evidence/psd-import/compositor/results.json";
 import large from "../../../scripts/store-evidence/psd-import/large.json";
 import workflow from "../../../scripts/store-evidence/psd-import/workflow/summary.json";
 import type { Trial } from "./store-fieldwork";
+
+export { diagramTrials };
 
 // Keep the measured component or mod in the label when it differs from the app.
 const scopedRuns: Record<string, string> = {
@@ -117,17 +119,6 @@ export function performanceReading(
   };
   const elapsed = editors[name];
   if (typeof elapsed === "number") return reading("Edit and save", elapsed);
-  if (name === "Excalidraw" || name === "Mermaid Live Editor") {
-    const tool = name === "Excalidraw" ? name : "Mermaid";
-    const first = diagrams.tests.find((test) => test.mode === "first");
-    if (first)
-      return median(
-        "First SVG export from text",
-        first.runs
-          .filter((r) => r.tool === tool && r.valid && !r.warmup)
-          .map((r) => r.ms),
-      );
-  }
   return undefined;
 }
 
@@ -145,6 +136,19 @@ export const largeEditorTasks = [
 // These studies predate the fieldwork format. Use only workloads with the same
 // endpoint for every member of the cohort. Each task has at least three runs.
 export function studyRatio(name: string) {
+  const diagram = diagramTrials.find((row) => row.app === name);
+  if (diagram) {
+    const tasks = ["pan", "center"] as const;
+    if (diagramTrials.some((row) => tasks.some((task) => row[task].length < 3)))
+      return null;
+    return medianMs(
+      tasks.map(
+        (task) =>
+          medianMs(diagram[task]) /
+          Math.min(...diagramTrials.map((row) => medianMs(row[task]))),
+      ),
+    );
+  }
   const exports = exportsData.series.filter((s) => s.app === name);
   if (exports.length) {
     const formats = ["SVG", "PDF", "PNG", "JPEG"];

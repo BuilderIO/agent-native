@@ -125,7 +125,9 @@ function PairResults({
         </p>
       </section>
       {row.id === "photocraft" && <PhotoTiming score={row.performance} />}
-      {row.slug === "miro" && <DiagramPerformance app={row.app} />}
+      {row.slug === "miro" && (
+        <DiagramPerformance app={row.app} score={row.performance} />
+      )}
       {row.slug === "vs-code" && (
         <EditorTiming score={row.performance} app={row.app} />
       )}

@@ -43,3 +43,12 @@ The 85.7 MB Nuxt UI v4 design kit repeatedly failed to open in this FigCraft bui
 curl -fL "https://media.githubusercontent.com/media/open-pencil/open-pencil/$ref/tests/fixtures/nuxtui.fig" -o nuxtui.fig
 node nuxt.cjs /path/to/stock nuxtui.fig
 ```
+
+## FigCraft command-line workflow
+
+[Six recorded trials per task in milliseconds](cli.json) on a shared M5 Pro, 48 GiB, macOS 27.2, December 20, 2026. We rotated file order and alternated tasks with warm caches. Each timer included starting a new offline FigCraft 0.21.0 process and ended when it exited.
+
+- Render reads the full Figma file and exports a selected target to a PNG 1,280 pixels wide. MengGe had 1,228 nodes, FlickClean 471, USWDS 33,828 and IT-Wallet 19,180.
+- Edit and save starts from a previously converted native document. The command inserts a pink rectangle over roughly the top 5% of the target and saves the native file. We reopened each save and exported a PNG outside the timer. All 24 revisions added exactly one node. No pixels changed below the top 6% of the target. Renders were repeatable even when native file bytes differed.
+
+These are separate workloads from the interactive import and export studies. The CLI used built-in fonts. Substituted fonts, unsupported vector styles, variable bindings and prototype interactions limit what this test can say about visual fidelity.

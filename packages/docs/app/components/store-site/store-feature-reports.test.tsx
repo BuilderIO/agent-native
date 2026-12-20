@@ -135,6 +135,7 @@ const anchors: Record<string, string> = {
   github: "github",
   trustpilot: "trustpilot",
   youtube: "youtube",
+  bluesky: "bluesky",
   osd: "open-source-design",
 };
 it.each(Object.entries(samples))(
@@ -179,6 +180,20 @@ it("checks figcraft community evidence", async () => {
       name: /FigCraft · Reddit · 15 Positive, 5 Mixed, 5 Negative/,
     }),
   ).toBeTruthy();
+  expect(
+    view
+      .getByRole("link", {
+        name: /FigCraft · YouTube · 1 Positive, 4 Mixed, 0 Negative/,
+      })
+      .getAttribute("href"),
+  ).toContain("figcraft.md#youtube");
+  expect(
+    view
+      .getByRole("link", {
+        name: /FigCraft · Bluesky · 1 Positive, 0 Mixed, 0 Negative/,
+      })
+      .getAttribute("href"),
+  ).toContain("figcraft.md#bluesky");
 });
 
 it("checks vs-code community evidence", async () => {
@@ -494,8 +509,8 @@ it("leaves small samples unscored and gives mixed reports half weight", async ()
   const { sentimentIndex } = await import("./store-community");
   expect(sentimentIndex("openpencil").score).toBeNull();
   expect(sentimentIndex("compositor").score).toBeNull();
-  // oracle-change: Two mixed YouTube reports join 25 Reddit accounts. A switch without a verdict is excluded.
-  expect(sentimentIndex("figcraft")).toMatchObject({ total: 27, score: 69 });
+  // oracle-change: FigCraft has 25 Reddit, five YouTube and one Bluesky report. The editorial review stays separate.
+  expect(sentimentIndex("figcraft")).toMatchObject({ total: 31, score: 69 });
   expect(sentimentIndex("openpencil").total).toBe(2);
   expect(sentimentIndex("figma")).toMatchObject({ total: 133, score: 36 });
 });
