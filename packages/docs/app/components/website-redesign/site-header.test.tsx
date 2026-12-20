@@ -183,8 +183,8 @@ describe("SiteHeader search", () => {
       // oracle-change: the Mods tab now has a dedicated URL.
       ["Mods", "/apps/mods/"],
       ["Download", "/download/"],
-      ["Framework", "/framework/"],
       ["Benchmarks", "/oss-benchmarks/"],
+      ["Framework", "/framework/"],
       ["Docs", "/docs/desktop/"],
     ] as const) {
       expect(
@@ -193,6 +193,11 @@ describe("SiteHeader search", () => {
           .map((link) => link.getAttribute("href")),
       ).toEqual([path, path]);
     }
+    expect(
+      screen
+        .getAllByRole("link", { name: /^(Benchmarks|Framework)$/ })
+        .map((link) => link.textContent),
+    ).toEqual(["Benchmarks", "Framework", "Benchmarks", "Framework"]);
     const docsLinks = screen.getAllByRole("link", { name: "Docs" });
     fireEvent.click(docsLinks[docsLinks.length - 1]);
 

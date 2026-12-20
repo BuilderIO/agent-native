@@ -188,11 +188,6 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
             href: storePath("/apps/mods"),
             analyticsEvent: "nav_mods_click",
           },
-          {
-            label: t("homepage.footer.framework"),
-            href: storePath("/framework"),
-            analyticsEvent: "nav_framework_click",
-          },
           ...(locale === "en-US"
             ? [
                 {
@@ -202,6 +197,11 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
                 },
               ]
             : []),
+          {
+            label: t("homepage.footer.framework"),
+            href: storePath("/framework"),
+            analyticsEvent: "nav_framework_click",
+          },
           docs,
         ]
       : [docs, apps, ...(appsCutover ? [download] : [])]),
