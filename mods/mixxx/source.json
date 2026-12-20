@@ -24,7 +24,11 @@
     }
   },
   "storeMods": [
-    { "id": "classic-meters", "defaultEnabled": false, "arguments": ["--enable-legacy-vumeter"] },
+    {
+      "id": "classic-meters",
+      "defaultEnabled": false,
+      "arguments": ["--enable-legacy-vumeter"]
+    },
     {
       "id": "large-controls",
       "defaultEnabled": false,

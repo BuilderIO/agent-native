@@ -13,7 +13,8 @@
     } catch {
       return null;
     }
-    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:")
+      return null;
     if (!parsed.hostname) return null;
     // WebExtension optional host match patterns must omit port numbers.
     const originPattern = `${parsed.protocol}//${parsed.hostname}/*`;
@@ -95,7 +96,13 @@
     ]);
     const BOILERPLATE_TAGS = new Set(["NAV", "FOOTER", "HEADER", "ASIDE"]);
     const PRIVATE_ROLES = new Set(["textbox", "searchbox", "combobox"]);
-    const CONTAINER_TAGS = new Set(["HTML", "BODY", "MAIN", "ARTICLE", "SECTION"]);
+    const CONTAINER_TAGS = new Set([
+      "HTML",
+      "BODY",
+      "MAIN",
+      "ARTICLE",
+      "SECTION",
+    ]);
     const PRIVATE_ATTRS = [
       "data-private",
       "data-sensitive",
@@ -167,7 +174,10 @@
         /-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z0-9 ]*PRIVATE KEY-----/g,
         "[redacted-private-key]",
       );
-      output = output.replace(/\bBearer\s+[A-Za-z0-9._~+/=-]{16,}\b/g, "Bearer [redacted]");
+      output = output.replace(
+        /\bBearer\s+[A-Za-z0-9._~+/=-]{16,}\b/g,
+        "Bearer [redacted]",
+      );
       output = output.replace(
         /\b(?:sk-(?:proj-|ant-|live-|test-)?[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35})\b/g,
         "[redacted-token]",
@@ -180,7 +190,9 @@
         const digits = match.replace(/[ -]/g, "");
         if (digits.length < 13 || digits.length > 19) return match;
         const hasKnownPrefix =
-          /^(?:3[47]|4|5[1-5]|222[1-9]|22[3-9]\d|2[3-6]\d\d|27[01]\d|2720|6011|65)/.test(digits);
+          /^(?:3[47]|4|5[1-5]|222[1-9]|22[3-9]\d|2[3-6]\d\d|27[01]\d|2720|6011|65)/.test(
+            digits,
+          );
         if (!hasKnownPrefix) return match;
         return passesLuhn(digits) ? "[redacted-card]" : match;
       });
@@ -209,12 +221,17 @@
           return true;
         }
         if (current.hasAttribute) {
-          if (current.hasAttribute("hidden") || current.hasAttribute("inert")) return true;
-          if (String(current.getAttribute("aria-hidden") || "").toLowerCase() === "true") {
+          if (current.hasAttribute("hidden") || current.hasAttribute("inert"))
+            return true;
+          if (
+            String(current.getAttribute("aria-hidden") || "").toLowerCase() ===
+            "true"
+          ) {
             return true;
           }
           const editable = current.getAttribute("contenteditable");
-          if (editable !== null && String(editable).toLowerCase() !== "false") return true;
+          if (editable !== null && String(editable).toLowerCase() !== "false")
+            return true;
           const role = String(current.getAttribute("role") || "").toLowerCase();
           if (PRIVATE_ROLES.has(role)) return true;
           const ac = String(current.getAttribute("autocomplete") || "");
@@ -250,7 +267,8 @@
             ) {
               return true;
             }
-            if (style.opacity !== "" && Number(style.opacity) === 0) return true;
+            if (style.opacity !== "" && Number(style.opacity) === 0)
+              return true;
           }
         }
         current = current.parentElement;
@@ -273,7 +291,8 @@
       const win = globalThis.window;
       if (!win || typeof win.getSelection !== "function") return "";
       const selection = win.getSelection();
-      if (!selection || selection.isCollapsed || selection.rangeCount === 0) return "";
+      if (!selection || selection.isCollapsed || selection.rangeCount === 0)
+        return "";
       const anchorEl =
         selection.anchorNode && selection.anchorNode.nodeType === 1
           ? selection.anchorNode
@@ -292,11 +311,16 @@
       for (let i = 0; i < selection.rangeCount; i += 1) {
         const range = selection.getRangeAt(i);
         const container =
-          range.commonAncestorContainer && range.commonAncestorContainer.nodeType === 1
+          range.commonAncestorContainer &&
+          range.commonAncestorContainer.nodeType === 1
             ? range.commonAncestorContainer
-            : range.commonAncestorContainer && range.commonAncestorContainer.parentElement;
+            : range.commonAncestorContainer &&
+              range.commonAncestorContainer.parentElement;
         if (!container || isPrivateOrHiddenElement(container, false)) continue;
-        if (range.startContainer === range.endContainer && range.startContainer.nodeType === 3) {
+        if (
+          range.startContainer === range.endContainer &&
+          range.startContainer.nodeType === 3
+        ) {
           const slice = String(range.startContainer.nodeValue || "").slice(
             range.startOffset,
             range.endOffset,
@@ -310,7 +334,9 @@
           let node = walker.nextNode();
           while (node) {
             const intersects =
-              typeof range.intersectsNode === "function" ? range.intersectsNode(node) : true;
+              typeof range.intersectsNode === "function"
+                ? range.intersectsNode(node)
+                : true;
             if (
               intersects &&
               node.parentElement &&
@@ -399,7 +425,8 @@
 
     const doc = globalThis.document;
     const loc = globalThis.location;
-    const limit = typeof maxChars === "number" && maxChars > 0 ? maxChars : 6000;
+    const limit =
+      typeof maxChars === "number" && maxChars > 0 ? maxChars : 6000;
     const selectedText = extractSelectionText(limit);
     if (selectedText) {
       return {
@@ -446,18 +473,25 @@
     }
     if (skippedNotes.length > 0) {
       lines.push("");
-      lines.push(`Skipped tabs (${skippedNotes.length}): ${skippedNotes.join("; ")}`);
+      lines.push(
+        `Skipped tabs (${skippedNotes.length}): ${skippedNotes.join("; ")}`,
+      );
     }
     return lines.join("\n").trim();
   }
 
   function sortEligibleTabs(tabs, activeTab) {
-    const activeId = activeTab && typeof activeTab.id === "number" ? activeTab.id : null;
+    const activeId =
+      activeTab && typeof activeTab.id === "number" ? activeTab.id : null;
     const activeWindowId =
-      activeTab && typeof activeTab.windowId === "number" ? activeTab.windowId : null;
+      activeTab && typeof activeTab.windowId === "number"
+        ? activeTab.windowId
+        : null;
     return tabs.slice().sort((a, b) => {
-      const aActive = a.id === activeId || (activeId === null && Boolean(a.active));
-      const bActive = b.id === activeId || (activeId === null && Boolean(b.active));
+      const aActive =
+        a.id === activeId || (activeId === null && Boolean(a.active));
+      const bActive =
+        b.id === activeId || (activeId === null && Boolean(b.active));
       if (aActive !== bActive) return aActive ? -1 : 1;
       if (activeWindowId !== null) {
         const aSameWin = a.windowId === activeWindowId;
@@ -502,8 +536,14 @@
       className: "muted",
       text: "Loading tabs...",
     });
-    const activeOnlyBtn = createEl(doc, "button", { type: "button", text: "Current" });
-    const selectAllBtn = createEl(doc, "button", { type: "button", text: "All" });
+    const activeOnlyBtn = createEl(doc, "button", {
+      type: "button",
+      text: "Current",
+    });
+    const selectAllBtn = createEl(doc, "button", {
+      type: "button",
+      text: "All",
+    });
     const clearBtn = createEl(doc, "button", { type: "button", text: "Clear" });
     controlsRow.appendChild(countLabel);
     controlsRow.appendChild(activeOnlyBtn);
@@ -604,7 +644,8 @@
       try {
         // Call permissions.request before any other await so Firefox keeps the user gesture.
         const granted =
-          browser.permissions && typeof browser.permissions.request === "function"
+          browser.permissions &&
+          typeof browser.permissions.request === "function"
             ? await browser.permissions.request({ origins: uniqueOrigins })
             : true;
         if (!isMounted()) return;
@@ -615,14 +656,20 @@
           return;
         }
 
-        if (!browser.scripting || typeof browser.scripting.executeScript !== "function") {
+        if (
+          !browser.scripting ||
+          typeof browser.scripting.executeScript !== "function"
+        ) {
           throw new Error("Scripting API is unavailable in this browser.");
         }
 
         statusEl.textContent = `Reading ${chosen.length} selected tab${chosen.length === 1 ? "" : "s"}...`;
         const perTabBudget = Math.max(
           MIN_TAB_CHAR_BUDGET,
-          Math.min(MAX_TAB_CHAR_BUDGET, Math.floor(TOTAL_CHAR_BUDGET / chosen.length)),
+          Math.min(
+            MAX_TAB_CHAR_BUDGET,
+            Math.floor(TOTAL_CHAR_BUDGET / chosen.length),
+          ),
         );
 
         const settled = await Promise.allSettled(
@@ -632,7 +679,8 @@
               func: extractTabContent,
               args: [perTabBudget, entry.parsed.href],
             });
-            const payload = Array.isArray(results) && results[0] ? results[0].result : null;
+            const payload =
+              Array.isArray(results) && results[0] ? results[0].result : null;
             return { entry, payload };
           }),
         );
@@ -645,7 +693,9 @@
           const outcome = settled[i];
           if (outcome.status === "rejected") {
             const reason = toError(outcome.reason, "unavailable").message;
-            skippedNotes.push(`${entry.title || entry.parsed.hostname} (${reason})`);
+            skippedNotes.push(
+              `${entry.title || entry.parsed.hostname} (${reason})`,
+            );
             continue;
           }
           const payload = outcome.value.payload;
@@ -655,7 +705,10 @@
             );
             continue;
           }
-          const text = payload && typeof payload.text === "string" ? payload.text.trim() : "";
+          const text =
+            payload && typeof payload.text === "string"
+              ? payload.text.trim()
+              : "";
           if (!text) {
             skippedNotes.push(
               `${entry.title || entry.parsed.hostname} (no readable non-private text)`,
@@ -664,10 +717,14 @@
           }
           captures.push({
             id: entry.id,
-            title: (payload && payload.title) || entry.title || entry.parsed.hostname,
+            title:
+              (payload && payload.title) ||
+              entry.title ||
+              entry.parsed.hostname,
             url: (payload && payload.url) || entry.parsed.href,
             hostname: entry.parsed.hostname,
-            mode: payload && payload.mode === "selection" ? "selection" : "page",
+            mode:
+              payload && payload.mode === "selection" ? "selection" : "page",
             text,
           });
         }
@@ -679,7 +736,11 @@
           return;
         }
 
-        const draftText = formatAskDraft(questionInput.value, captures, skippedNotes);
+        const draftText = formatAskDraft(
+          questionInput.value,
+          captures,
+          skippedNotes,
+        );
         statusEl.textContent = "";
         await review(draftText);
         busy = false;

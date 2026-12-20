@@ -39,5 +39,8 @@
     sidebar.append(details);
   }
   offer();
-  new MutationObserver(offer).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(offer).observe(document.body, {
+    childList: true,
+    subtree: true,
+  });
 })();

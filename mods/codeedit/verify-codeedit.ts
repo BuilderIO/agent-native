@@ -14,6 +14,7 @@ import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import * as NodeStreamPromises from "node:stream/promises";
 import * as NodeUtil from "node:util";
+
 import {
   CODEEDIT_NATIVE_MANIFEST,
   CODEEDIT_RELEASE,
@@ -36,7 +37,9 @@ const MINIMAL_PATH = [
   "/sbin",
 ].join(":");
 
-function parseArgs(argv: readonly string[]): { readonly dmgPath: string | null } {
+function parseArgs(argv: readonly string[]): {
+  readonly dmgPath: string | null;
+} {
   let dmgPath: string | null = null;
   for (let i = 0; i < argv.length; i++) {
     const flag = required(argv[i]);
@@ -84,7 +87,9 @@ async function sha256File(filePath: string): Promise<string> {
 }
 
 function parsePlistValue(plist: string, key: string): string | null {
-  const match = new RegExp(`<key>${key}<\\/key>\\s*<string>([^<]+)<\\/string>`).exec(plist);
+  const match = new RegExp(
+    `<key>${key}<\\/key>\\s*<string>([^<]+)<\\/string>`,
+  ).exec(plist);
   return match?.[1]?.trim() ?? null;
 }
 
@@ -123,7 +128,9 @@ async function assertSyntheticHomeClean(syntheticHome: string): Promise<void> {
       () => false,
     );
     if (exists) {
-      throw new Error(`Unexpected global CodeEdit path created inside synthetic HOME: ${target}`);
+      throw new Error(
+        `Unexpected global CodeEdit path created inside synthetic HOME: ${target}`,
+      );
     }
   }
 }
@@ -131,7 +138,9 @@ async function assertSyntheticHomeClean(syntheticHome: string): Promise<void> {
 async function main() {
   const { dmgPath } = parseArgs(process.argv.slice(2));
   const freeBytes = await assertDiskHeadroom(NodeOS.tmpdir());
-  const workRoot = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "an-codeedit-verify-"));
+  const workRoot = await NodeFSP.mkdtemp(
+    NodePath.join(NodeOS.tmpdir(), "an-codeedit-verify-"),
+  );
   const syntheticHome = NodePath.join(workRoot, "synthetic-home");
   const syntheticTmp = NodePath.join(workRoot, "synthetic-tmp");
   const mountPoint = NodePath.join(workRoot, "mount");
@@ -171,7 +180,14 @@ async function main() {
     // 2. Mount and extract preserving quarantine metadata, then verify Info.plist, codesign, and Gatekeeper.
     await execFileAsync(
       "/usr/bin/hdiutil",
-      ["attach", "-nobrowse", "-readonly", "-mountpoint", mountPoint, verifiedDmgPath],
+      [
+        "attach",
+        "-nobrowse",
+        "-readonly",
+        "-mountpoint",
+        mountPoint,
+        verifiedDmgPath,
+      ],
       { env: minimalEnv, timeout: 120_000 },
     );
     mounted = true;
@@ -209,33 +225,61 @@ async function main() {
       );
     }
 
-    const detail = await execFileAsync("/usr/bin/codesign", ["-dv", "--verbose=2", stagedApp], {
-      env: minimalEnv,
-      timeout: 60_000,
-    });
+    const detail = await execFileAsync(
+      "/usr/bin/codesign",
+      ["-dv", "--verbose=2", stagedApp],
+      {
+        env: minimalEnv,
+        timeout: 60_000,
+      },
+    );
     const combined = `${detail.stdout}\n${detail.stderr}`;
     const signedId = /^Identifier=(.+)$/m.exec(combined)?.[1]?.trim() ?? null;
     const teamId = /^TeamIdentifier=(.+)$/m.exec(combined)?.[1]?.trim() ?? null;
-    if (signedId !== CODEEDIT_RELEASE.bundleId || teamId !== CODEEDIT_RELEASE.teamId) {
-      throw new Error(`CodeEdit signing identity mismatch: id=${signedId}, teamId=${teamId}.`);
+    if (
+      signedId !== CODEEDIT_RELEASE.bundleId ||
+      teamId !== CODEEDIT_RELEASE.teamId
+    ) {
+      throw new Error(
+        `CodeEdit signing identity mismatch: id=${signedId}, teamId=${teamId}.`,
+      );
     }
-    await execFileAsync("/usr/bin/codesign", ["--verify", "--deep", "--strict", stagedApp], {
-      env: minimalEnv,
-      timeout: 60_000,
-    });
-    await execFileAsync("/usr/sbin/spctl", ["--assess", "--type", "execute", stagedApp], {
-      env: minimalEnv,
-      timeout: 60_000,
-    });
+    await execFileAsync(
+      "/usr/bin/codesign",
+      ["--verify", "--deep", "--strict", stagedApp],
+      {
+        env: minimalEnv,
+        timeout: 60_000,
+      },
+    );
+    await execFileAsync(
+      "/usr/sbin/spctl",
+      ["--assess", "--type", "execute", stagedApp],
+      {
+        env: minimalEnv,
+        timeout: 60_000,
+      },
+    );
 
     // 3. Verify arm64 architecture presence in the extracted Mach-O executable.
-    const execPath = NodePath.join(stagedApp, "Contents", "MacOS", CODEEDIT_RELEASE.executableName);
-    const { stdout: lipoOut } = await execFileAsync("/usr/bin/lipo", ["-info", execPath], {
-      env: minimalEnv,
-      timeout: 30_000,
-    });
+    const execPath = NodePath.join(
+      stagedApp,
+      "Contents",
+      "MacOS",
+      CODEEDIT_RELEASE.executableName,
+    );
+    const { stdout: lipoOut } = await execFileAsync(
+      "/usr/bin/lipo",
+      ["-info", execPath],
+      {
+        env: minimalEnv,
+        timeout: 30_000,
+      },
+    );
     if (!lipoOut.includes("arm64")) {
-      throw new Error(`CodeEdit executable missing arm64 slice: ${lipoOut.trim()}`);
+      throw new Error(
+        `CodeEdit executable missing arm64 slice: ${lipoOut.trim()}`,
+      );
     }
 
     // 4. Isolated profile lifecycle: enable mods, apply sibling layout override, then cleanly revert.
@@ -243,9 +287,15 @@ async function main() {
     let state: NativeExternalStoredState = {
       enabledMods: CODEEDIT_NATIVE_MANIFEST.mods.map((mod) => mod.id),
     };
-    state = await syncCodeEditProfile(profileDir, new Set(state.enabledMods), state);
+    state = await syncCodeEditProfile(
+      profileDir,
+      new Set(state.enabledMods),
+      state,
+    );
     const settingsPath = codeEditSettingsPath(profileDir);
-    const jsonAfterMods = JSON.parse(await NodeFSP.readFile(settingsPath, "utf8")) as {
+    const jsonAfterMods = JSON.parse(
+      await NodeFSP.readFile(settingsPath, "utf8"),
+    ) as {
       general?: Record<string, unknown>;
       textEditing?: Record<string, unknown>;
       terminal?: Record<string, unknown>;
@@ -264,8 +314,14 @@ async function main() {
       NodePath.join(layoutDir, "layout.json"),
       `${JSON.stringify({ defaultTabWidth: 2, appAppearance: "dark" }, null, 2)}\n`,
     );
-    state = await syncCodeEditProfile(profileDir, new Set(state.enabledMods), state);
-    const jsonAfterLayout = JSON.parse(await NodeFSP.readFile(settingsPath, "utf8")) as {
+    state = await syncCodeEditProfile(
+      profileDir,
+      new Set(state.enabledMods),
+      state,
+    );
+    const jsonAfterLayout = JSON.parse(
+      await NodeFSP.readFile(settingsPath, "utf8"),
+    ) as {
       general?: Record<string, unknown>;
       textEditing?: Record<string, unknown>;
     };
@@ -288,7 +344,9 @@ async function main() {
       () => false,
     );
     if (settingsRemain) {
-      throw new Error("Expected CodeEdit settings.json created by sync to be deleted on cleanup.");
+      throw new Error(
+        "Expected CodeEdit settings.json created by sync to be deleted on cleanup.",
+      );
     }
 
     await assertSyntheticHomeClean(syntheticHome);
@@ -315,11 +373,17 @@ async function main() {
     );
   } finally {
     if (mounted) {
-      await execFileAsync("/usr/bin/hdiutil", ["detach", mountPoint, "-force"], {
-        env: minimalEnv,
-      }).catch(() => {});
+      await execFileAsync(
+        "/usr/bin/hdiutil",
+        ["detach", mountPoint, "-force"],
+        {
+          env: minimalEnv,
+        },
+      ).catch(() => {});
     }
-    await NodeFSP.rm(workRoot, { recursive: true, force: true }).catch(() => {});
+    await NodeFSP.rm(workRoot, { recursive: true, force: true }).catch(
+      () => {},
+    );
   }
 }
 

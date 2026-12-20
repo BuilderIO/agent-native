@@ -1,10 +1,11 @@
-import { required } from "./scripts/required.ts";
 import * as NodeAssert from "node:assert/strict";
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 import * as NodeTest from "node:test";
 import * as NodeURL from "node:url";
 import * as NodeVM from "node:vm";
+
+import { required } from "./scripts/required.ts";
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
@@ -149,7 +150,11 @@ class FakeElement {
       return;
     }
     const clickEvent = this.dispatchEvent("click");
-    if (!clickEvent.defaultPrevented && this.tagName === "BUTTON" && this.type === "submit") {
+    if (
+      !clickEvent.defaultPrevented &&
+      this.tagName === "BUTTON" &&
+      this.type === "submit"
+    ) {
       let current: FakeElement | null = this.parentNode;
       while (current) {
         if (current.tagName === "FORM") {
@@ -173,7 +178,10 @@ class FakeDocument {
   }
 }
 
-function findAll(root: FakeElement, predicate: (el: FakeElement) => boolean): FakeElement[] {
+function findAll(
+  root: FakeElement,
+  predicate: (el: FakeElement) => boolean,
+): FakeElement[] {
   const matches: FakeElement[] = [];
   const visit = (node: FakeElement): void => {
     if (predicate(node)) matches.push(node);
@@ -185,17 +193,32 @@ function findAll(root: FakeElement, predicate: (el: FakeElement) => boolean): Fa
   return matches;
 }
 
-function findOne(root: FakeElement, predicate: (el: FakeElement) => boolean): FakeElement {
+function findOne(
+  root: FakeElement,
+  predicate: (el: FakeElement) => boolean,
+): FakeElement {
   const matches = findAll(root, predicate);
-  NodeAssert.equal(matches.length, 1, `Expected 1 matching element, found ${matches.length}`);
+  NodeAssert.equal(
+    matches.length,
+    1,
+    `Expected 1 matching element, found ${matches.length}`,
+  );
   return required(matches[0]);
 }
 
-function findByAttr(root: FakeElement, attr: string, value: string): FakeElement {
+function findByAttr(
+  root: FakeElement,
+  attr: string,
+  value: string,
+): FakeElement {
   return findOne(root, (el) => el.getAttribute(attr) === value);
 }
 
-function findAllByAttr(root: FakeElement, attr: string, value?: string): FakeElement[] {
+function findAllByAttr(
+  root: FakeElement,
+  attr: string,
+  value?: string,
+): FakeElement[] {
   return findAll(root, (el) => {
     const actual = el.getAttribute(attr);
     return value === undefined ? actual !== null : actual === value;
@@ -218,7 +241,17 @@ function createFixedDateClass(fixedNow: number): DateConstructor {
       } else if (args.length === 1) {
         super(args[0] as string | number | Date);
       } else {
-        super(...(args as [number, number, number?, number?, number?, number?, number?]));
+        super(
+          ...(args as [
+            number,
+            number,
+            number?,
+            number?,
+            number?,
+            number?,
+            number?,
+          ]),
+        );
       }
     }
 
@@ -571,7 +604,9 @@ NodeTest.describe("browser-tools organize.js", () => {
       findByAttr(root, "data-action", "toggle-protected").click();
       const protectedList = findByAttr(root, "data-role", "protected-list");
       NodeAssert.deepEqual(
-        protectedList.children.map((row) => row.children.map((cell) => cell.textContent)),
+        protectedList.children.map((row) =>
+          row.children.map((cell) => cell.textContent),
+        ),
         [
           ["Guide Active", "active"],
           ["Pinned App", "pinned"],
@@ -596,14 +631,23 @@ NodeTest.describe("browser-tools organize.js", () => {
       const { doc, browserTools } = loadOrganizeModule();
       const storageMap = new Map<string, unknown>();
       const ops: string[] = [];
-      const createdTabs: Array<{ url: string; active?: boolean; cookieStoreId?: string }> = [];
+      const createdTabs: Array<{
+        url: string;
+        active?: boolean;
+        cookieStoreId?: string;
+      }> = [];
       const doneMessages: string[] = [];
       const failMessages: string[] = [];
 
       let failStorageWrite = true;
       let failCreateUrl: string | null = null;
       let liveTabs: MockTab[] = [
-        { id: 1, url: "https://active.example.com", title: "Active", active: true },
+        {
+          id: 1,
+          url: "https://active.example.com",
+          title: "Active",
+          active: true,
+        },
         {
           id: 2,
           url: "https://stale-a.example.com/page",
@@ -632,7 +676,11 @@ NodeTest.describe("browser-tools organize.js", () => {
             const toClose = new Set(ids);
             liveTabs = liveTabs.filter((t) => !toClose.has(t.id));
           },
-          create: async (props: { url: string; active?: boolean; cookieStoreId?: string }) => {
+          create: async (props: {
+            url: string;
+            active?: boolean;
+            cookieStoreId?: string;
+          }) => {
             if (failCreateUrl && props.url === failCreateUrl) {
               throw new Error("Simulated restore failure");
             }
@@ -651,7 +699,9 @@ NodeTest.describe("browser-tools organize.js", () => {
         storage: {
           local: {
             get: async (key: string) =>
-              storageMap.has(key) ? { [key]: structuredClone(storageMap.get(key)) } : {},
+              storageMap.has(key)
+                ? { [key]: structuredClone(storageMap.get(key)) }
+                : {},
             set: async (items: Record<string, unknown>) => {
               ops.push("storage.set");
               if (failStorageWrite) {
@@ -714,14 +764,19 @@ NodeTest.describe("browser-tools organize.js", () => {
         liveTabs.some((t) => t.id === 4),
         true,
       );
-      NodeAssert.ok(doneMessages.at(-1)?.includes("1 skipped after safety check"));
+      NodeAssert.ok(
+        doneMessages.at(-1)?.includes("1 skipped after safety check"),
+      );
 
       findByAttr(root, "data-action", "undo").click();
       await flushMicrotasks();
       NodeAssert.deepEqual(createdTabs, [
         { url: "https://stale-a.example.com/page", active: false },
       ]);
-      NodeAssert.equal(findAllByAttr(root, "data-role", "archive-section").length, 0);
+      NodeAssert.equal(
+        findAllByAttr(root, "data-role", "archive-section").length,
+        0,
+      );
 
       liveTabs.push({
         id: 5,
@@ -737,7 +792,9 @@ NodeTest.describe("browser-tools organize.js", () => {
       const root3 = doc.createElement("div");
       await browserTools.cleanup({ ...api, root: root3 });
       NodeAssert.ok(
-        findByAttr(root3, "data-role", "archive-section").textContent.includes("Local Archive (2)"),
+        findByAttr(root3, "data-role", "archive-section").textContent.includes(
+          "Local Archive (2)",
+        ),
       );
 
       createdTabs.length = 0;
@@ -747,16 +804,26 @@ NodeTest.describe("browser-tools organize.js", () => {
 
       NodeAssert.equal(createdTabs.length, 1);
       NodeAssert.equal(createdTabs[0]?.url, "https://stale-c.example.com/page");
-      NodeAssert.ok(failMessages.at(-1)?.includes("1 failed and stayed in archive"));
       NodeAssert.ok(
-        findByAttr(root3, "data-role", "archive-section").textContent.includes("Local Archive (1)"),
+        failMessages.at(-1)?.includes("1 failed and stayed in archive"),
+      );
+      NodeAssert.ok(
+        findByAttr(root3, "data-role", "archive-section").textContent.includes(
+          "Local Archive (1)",
+        ),
       );
 
       failCreateUrl = null;
       findByAttr(root3, "data-action", "restore-tab").click();
       await flushMicrotasks();
-      NodeAssert.equal(createdTabs.at(-1)?.url, "https://stale-d.example.com/page");
-      NodeAssert.equal(findAllByAttr(root3, "data-role", "archive-section").length, 0);
+      NodeAssert.equal(
+        createdTabs.at(-1)?.url,
+        "https://stale-d.example.com/page",
+      );
+      NodeAssert.equal(
+        findAllByAttr(root3, "data-role", "archive-section").length,
+        0,
+      );
     },
   );
 
@@ -826,12 +893,18 @@ NodeTest.describe("browser-tools organize.js", () => {
 
       NodeAssert.equal(requestCalls, 0);
       NodeAssert.equal(searchCalls, 0);
-      NodeAssert.equal(findAllByAttr(root, "data-role", "permission-gate").length, 1);
+      NodeAssert.equal(
+        findAllByAttr(root, "data-role", "permission-gate").length,
+        1,
+      );
 
       findByAttr(root, "data-action", "enable-history").click();
       NodeAssert.equal(requestCalls, 1);
       await flushMicrotasks();
-      NodeAssert.equal(findAllByAttr(root, "data-role", "permission-gate").length, 1);
+      NodeAssert.equal(
+        findAllByAttr(root, "data-role", "permission-gate").length,
+        1,
+      );
       NodeAssert.equal(searchCalls, 0);
       NodeAssert.ok(failMessages.at(-1)?.includes("declined"));
 
@@ -839,14 +912,20 @@ NodeTest.describe("browser-tools organize.js", () => {
       findByAttr(root, "data-action", "enable-history").click();
       NodeAssert.equal(requestCalls, 2);
       await flushMicrotasks();
-      NodeAssert.equal(findAllByAttr(root, "data-role", "history-form").length, 1);
+      NodeAssert.equal(
+        findAllByAttr(root, "data-role", "history-form").length,
+        1,
+      );
       NodeAssert.equal(searchCalls, 0);
       NodeAssert.equal(doneMessages.at(-1), "History search enabled");
 
       findByAttr(root, "data-action", "revoke-history").click();
       await flushMicrotasks();
       NodeAssert.equal(removeCalls, 1);
-      NodeAssert.equal(findAllByAttr(root, "data-role", "permission-gate").length, 1);
+      NodeAssert.equal(
+        findAllByAttr(root, "data-role", "permission-gate").length,
+        1,
+      );
     },
   );
 
@@ -945,7 +1024,9 @@ NodeTest.describe("browser-tools organize.js", () => {
       NodeAssert.equal(searchQueries[0]?.startTime, 0);
 
       const matchedUrls = (): string[] =>
-        findAllByAttr(root, "data-history-url").map((el) => required(el.getAttribute("data-history-url")));
+        findAllByAttr(root, "data-history-url").map((el) =>
+          required(el.getAttribute("data-history-url")),
+        );
 
       NodeAssert.deepEqual(matchedUrls(), [
         "https://github.com/org/zen-tools/issues/42",
@@ -960,7 +1041,9 @@ NodeTest.describe("browser-tools organize.js", () => {
 
       NodeAssert.equal(searchQueries.at(-1)?.startTime, dec14Start);
       NodeAssert.equal(searchQueries.at(-1)?.endTime, dec14End);
-      NodeAssert.deepEqual(matchedUrls(), ["https://docs.github.com/zen/tab-cleanup-guide"]);
+      NodeAssert.deepEqual(matchedUrls(), [
+        "https://docs.github.com/zen/tab-cleanup-guide",
+      ]);
 
       const queryInput3 = findByAttr(root, "data-field", "query");
       queryInput3.value = "last:7d";
@@ -969,7 +1052,10 @@ NodeTest.describe("browser-tools organize.js", () => {
       await flushMicrotasks();
 
       NodeAssert.equal(searchQueries.at(-1)?.startTime, FIXED_NOW - 7 * DAY_MS);
-      NodeAssert.equal(matchedUrls().includes("https://example.org/zen-tab-cleanup"), false);
+      NodeAssert.equal(
+        matchedUrls().includes("https://example.org/zen-tab-cleanup"),
+        false,
+      );
       NodeAssert.equal(matchedUrls().includes("javascript:alert(1)"), false);
 
       const countBeforeInvalid = searchQueries.length;
@@ -983,7 +1069,11 @@ NodeTest.describe("browser-tools organize.js", () => {
       await flushMicrotasks();
 
       NodeAssert.equal(searchQueries.length, countBeforeInvalid);
-      NodeAssert.ok(failMessages.at(-1)?.includes("Start date must be on or before end date"));
+      NodeAssert.ok(
+        failMessages
+          .at(-1)
+          ?.includes("Start date must be on or before end date"),
+      );
 
       const query = findByAttr(root, "data-field", "query");
       query.value = "site:github.com -reddit";
@@ -1000,7 +1090,9 @@ NodeTest.describe("browser-tools organize.js", () => {
       required(rows[1]).click();
       await flushMicrotasks();
 
-      NodeAssert.deepEqual(openedUrls, [required(rows[1]).getAttribute("data-history-url")]);
+      NodeAssert.deepEqual(openedUrls, [
+        required(rows[1]).getAttribute("data-history-url"),
+      ]);
       NodeAssert.ok(doneMessages.at(-1)?.startsWith("Opened "));
     },
   );

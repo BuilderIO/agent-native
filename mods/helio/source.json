@@ -24,7 +24,11 @@
     }
   },
   "storeMods": [
-    { "id": "custom-scale", "defaultEnabled": false, "resource": "Documents/Helio/scales.json" },
+    {
+      "id": "custom-scale",
+      "defaultEnabled": false,
+      "resource": "Documents/Helio/scales.json"
+    },
     {
       "id": "arpeggio-patterns",
       "defaultEnabled": false,

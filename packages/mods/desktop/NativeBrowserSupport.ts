@@ -1,5 +1,4 @@
 // @effect-diagnostics nodeBuiltinImport:off -- Browser profile sync and WebExtension validation run inside Electron main.
-import { required } from "./required.ts";
 import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
 import * as NodeFSP from "node:fs/promises";
@@ -17,6 +16,7 @@ import type {
   NativeExternalProfileCleanupResult,
   NativeExternalStoredState,
 } from "./nativeTypes.ts";
+import { required } from "./required.ts";
 
 export type NativeBrowserAppId = "zen" | "brave";
 
@@ -880,7 +880,7 @@ function parseGeckoPrefStatement(
   try {
     key = JSON.parse(required(match[1])) as unknown;
     value = JSON.parse(required(match[2])) as unknown;
-  // coercion-ok: Malformed preferences are unrecognized and remain untouched.
+    // coercion-ok: Malformed preferences are unrecognized and remain untouched.
   } catch {
     return null;
   }
@@ -1114,21 +1114,15 @@ async function applyZenLayoutPrefs(
 }
 
 function resolveBrowserToolsSourceDir(): string | null {
-  const resources = "resourcesPath" in process ? process.resourcesPath : undefined;
+  const resources =
+    "resourcesPath" in process ? process.resourcesPath : undefined;
   const candidates = [
     NodePath.resolve(
       NodePath.dirname(NodeURL.fileURLToPath(import.meta.url)),
       "../../../mods/browser-tools",
     ),
     ...(typeof resources === "string" && resources
-      ? [
-          NodePath.join(
-            resources,
-            "agent-native",
-            "mods",
-            "browser-tools",
-          ),
-        ]
+      ? [NodePath.join(resources, "agent-native", "mods", "browser-tools")]
       : []),
   ];
   for (const candidate of candidates) {
@@ -1309,7 +1303,12 @@ async function syncZenUserContentCss(
     "site-styles.css",
   );
   const customRules = (
-    await NodeFSP.readFile(siteStylesPath, "utf8").catch((error:NodeJS.ErrnoException) => {if(error.code!=="ENOENT") throw error;return ""})
+    await NodeFSP.readFile(siteStylesPath, "utf8").catch(
+      (error: NodeJS.ErrnoException) => {
+        if (error.code !== "ENOENT") throw error;
+        return "";
+      },
+    )
   ).trim();
   const managedBlock = [
     ZEN_SITE_STYLES_BEGIN,

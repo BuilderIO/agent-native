@@ -28,7 +28,8 @@
       image.alt = "";
       image.draggable = false;
       image.className = "absolute";
-      image.style.cssText = "top:0;left:0;transform-origin:0 0;max-width:none;pointer-events:none";
+      image.style.cssText =
+        "top:0;left:0;transform-origin:0 0;max-width:none;pointer-events:none";
       image.onload = draw;
       image.onerror = () => pane.append("Could not load photo");
       const asset = "/api/assets/" + encodeURIComponent(id);
@@ -55,7 +56,10 @@
         event.stopPropagation();
         if (!image.naturalWidth) return;
         const [width, height] = dimensions();
-        const zoom = Math.max(1, Math.min(12, state.zoom * Math.exp(-event.deltaY * 0.003)));
+        const zoom = Math.max(
+          1,
+          Math.min(12, state.zoom * Math.exp(-event.deltaY * 0.003)),
+        );
         const factor = 1 / state.zoom - 1 / zoom;
         state.x += ((event.offsetX - pane.clientWidth / 2) * factor) / width;
         state.y += ((event.offsetY - pane.clientHeight / 2) * factor) / height;
@@ -83,7 +87,11 @@
         pane.style.cursor = state.zoom > 1 ? "grab" : "zoom-in";
         if (!image.naturalWidth) return;
         const [width, height] = dimensions();
-        if (!requestedOriginal && state.zoom > 1 && width * state.zoom > image.naturalWidth) {
+        if (
+          !requestedOriginal &&
+          state.zoom > 1 &&
+          width * state.zoom > image.naturalWidth
+        ) {
           requestedOriginal = true;
           const original = new Image();
           original.src = asset + "/original?edited=true";
@@ -116,7 +124,10 @@
     // Immich animates the adaptive image when the toolbar zoom button is used.
     const nativeZoom = new MutationObserver((records) => {
       for (const { target } of records) {
-        if (!target.matches('[role="presentation"] > .size-full') || !target.style.transform)
+        if (
+          !target.matches('[role="presentation"] > .size-full') ||
+          !target.style.transform
+        )
           continue;
         const scale = new DOMMatrix(target.style.transform).a;
         if (scale >= 1 && scale !== state.nativeScale) {
@@ -128,7 +139,11 @@
     });
     const content = viewer.querySelector('[data-testid="viewer-content"]');
     if (content)
-      nativeZoom.observe(content, { subtree: true, attributes: true, attributeFilter: ["style"] });
+      nativeZoom.observe(content, {
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["style"],
+      });
     const resize = new ResizeObserver(draw);
     resize.observe(split);
     draw();
@@ -164,7 +179,9 @@
     if (!count || count > 2) photos.clear();
     else {
       // The virtual timeline unmounts selected tiles as the user scrolls.
-      const tiles = document.querySelectorAll("#asset-grid [data-asset][data-selected]");
+      const tiles = document.querySelectorAll(
+        "#asset-grid [data-asset][data-selected]",
+      );
       if (tiles.length === count) photos.clear();
       for (const tile of tiles) {
         photos.set(tile.dataset.asset, !tile.querySelector(".tabular-nums"));
@@ -173,15 +190,24 @@
     const trigger = bar?.querySelector('button[id^="context-menu-button-"]');
     if (!trigger) return;
     const menu = document.getElementById(trigger.getAttribute("aria-controls"));
-    const sample = menu?.querySelector('[role="menuitem"]:not(#compare-details)');
+    const sample = menu?.querySelector(
+      '[role="menuitem"]:not(#compare-details)',
+    );
     if (!sample) return;
     const item = menu.querySelector("#compare-details");
-    if (count !== 2 || photos.size !== 2 || [...photos.values()].includes(false)) {
+    if (
+      count !== 2 ||
+      photos.size !== 2 ||
+      [...photos.values()].includes(false)
+    ) {
       item?.remove();
       return;
     }
     if (item) {
-      item.classList.toggle("bg-slate-300", menu.getAttribute("aria-activedescendant") === item.id);
+      item.classList.toggle(
+        "bg-slate-300",
+        menu.getAttribute("aria-activedescendant") === item.id,
+      );
       return;
     }
     const option = document.createElement("li");
@@ -206,7 +232,11 @@
     childList: true,
     subtree: true,
     attributes: true,
-    attributeFilter: ["aria-expanded", "aria-activedescendant", "data-selected"],
+    attributeFilter: [
+      "aria-expanded",
+      "aria-activedescendant",
+      "data-selected",
+    ],
   });
   update();
 })();

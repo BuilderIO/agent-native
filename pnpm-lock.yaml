@@ -68,6 +68,9 @@ importers:
       '@shadcn/lint':
         specifier: 0.1.0
         version: 0.1.0(@typescript/typescript6@6.0.2)(eslint@10.10.0(jiti@2.7.0))
+      '@types/node':
+        specifier: 25.9.3
+        version: 25.9.3
       '@typescript/native-preview':
         specifier: 7.0.0-dev.20260707.2
         version: 7.0.0-dev.20260707.2

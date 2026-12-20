@@ -7,7 +7,12 @@ export interface ButtonProps {
   onClick?: () => void;
 }
 
-function Button({ label, variant = "primary", disabled = false, onClick }: ButtonProps) {
+function Button({
+  label,
+  variant = "primary",
+  disabled = false,
+  onClick,
+}: ButtonProps) {
   const isPrimary = variant === "primary";
   return (
     <button

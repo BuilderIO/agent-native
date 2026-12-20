@@ -1,9 +1,10 @@
-import * as NodeTest from "node:test";
 import * as NodeAssert from "node:assert/strict";
+import * as NodeTest from "node:test";
+
 import { applyConfirmedTabGroups } from "../src/shared/browserApi.ts";
 import type { TabCandidate, ProposedTabGroup } from "../src/shared/types.ts";
 
-NodeTest.test(
+void NodeTest.test(
   "asks for permission before accessing tab groups and rejects changed tabs before moving any",
   async (t) => {
     const calls: number[][] = [];
@@ -23,7 +24,10 @@ NodeTest.test(
         group: async ({ tabIds }: { tabIds: number[] }) => calls.push(tabIds),
       },
     };
-    Object.defineProperty(globalThis, "browser", { value: api, configurable: true });
+    Object.defineProperty(globalThis, "browser", {
+      value: api,
+      configurable: true,
+    });
     t.after(() => {
       Reflect.deleteProperty(globalThis, "browser");
     });
@@ -43,10 +47,16 @@ NodeTest.test(
       color: "blue",
       enabled: true,
     }));
-    NodeAssert.equal((await applyConfirmedTabGroups(groups, candidates)).ok, false);
+    NodeAssert.equal(
+      (await applyConfirmedTabGroups(groups, candidates)).ok,
+      false,
+    );
     NodeAssert.equal(calls.length, 0);
     title = "Second";
-    NodeAssert.equal((await applyConfirmedTabGroups(groups, candidates)).ok, true);
+    NodeAssert.equal(
+      (await applyConfirmedTabGroups(groups, candidates)).ok,
+      true,
+    );
     NodeAssert.deepEqual(calls, [[1], [2]]);
   },
 );

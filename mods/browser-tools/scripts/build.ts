@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-// Deterministic zero-dependency builder for the shared Zen (Firefox MV3) and Brave (Chromium MV3) browser-tools extension.
-import { required } from "./required.ts";
 import * as NodeCrypto from "node:crypto";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
 import * as NodeZlib from "node:zlib";
+
+// Deterministic zero-dependency builder for the shared Zen (Firefox MV3) and Brave (Chromium MV3) browser-tools extension.
+import { required } from "./required.ts";
 
 const __dirname = NodePath.dirname(NodeURL.fileURLToPath(import.meta.url));
 export const BROWSER_TOOLS_ROOT = NodePath.resolve(__dirname, "..");
@@ -76,7 +77,9 @@ export function renderExtensionIconPng(size: number): Buffer {
       const dx = Math.abs(x - cx) - (radius - corner);
       const dy = Math.abs(y - cy) - (radius - corner);
       const dist =
-        Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) + Math.min(Math.max(dx, dy), 0) - corner;
+        Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) +
+        Math.min(Math.max(dx, dy), 0) -
+        corner;
       const alpha = Math.max(0, Math.min(1, 0.5 - dist));
       if (alpha <= 0) continue;
 
@@ -164,15 +167,15 @@ function withoutSnoozePermissions(permissions: string[]) {
 export async function buildChromiumManifest(
   sourceManifestPath = NodePath.join(BROWSER_TOOLS_ROOT, "manifest.json"),
 ): Promise<Record<string, unknown>> {
-  const base = JSON.parse(await NodeFSP.readFile(sourceManifestPath, "utf8")) as Record<
-    string,
-    unknown
-  >;
+  const base = JSON.parse(
+    await NodeFSP.readFile(sourceManifestPath, "utf8"),
+  ) as Record<string, unknown>;
   const next: Record<string, unknown> = {
     manifest_version: 3,
     name: "Agent-Native for Brave",
     version: base.version ?? "1.0.0",
-    description: "Search tabs, compare selected pages, and send chosen context to Agent-Native.",
+    description:
+      "Search tabs, compare selected pages, and send chosen context to Agent-Native.",
     key: CHROMIUM_BROWSER_TOOLS_PUBLIC_KEY,
     icons: base.icons,
     action: base.action,
@@ -193,7 +196,10 @@ export async function stageBrowserToolsExtension(options: {
 }): Promise<{ readonly outDir: string; readonly manifestPath: string }> {
   const { target, outDir, enabledConfig = null } = options;
   await NodeFSP.rm(outDir, { recursive: true, force: true });
-  await NodeFSP.mkdir(NodePath.join(outDir, "icons"), { recursive: true, mode: 0o700 });
+  await NodeFSP.mkdir(NodePath.join(outDir, "icons"), {
+    recursive: true,
+    mode: 0o700,
+  });
 
   for (const size of [32, 48, 128] as const) {
     await NodeFSP.writeFile(
@@ -202,7 +208,10 @@ export async function stageBrowserToolsExtension(options: {
     );
   }
 
-  const files = target === "firefox" ? [...SHARED_FILES, ...ZEN_ONLY_FILES] : [...SHARED_FILES];
+  const files =
+    target === "firefox"
+      ? [...SHARED_FILES, ...ZEN_ONLY_FILES]
+      : [...SHARED_FILES];
   for (const file of files) {
     const src = NodePath.join(BROWSER_TOOLS_ROOT, file);
     if (target === "chromium" && file === "popup.html") {
@@ -229,7 +238,11 @@ export async function stageBrowserToolsExtension(options: {
   }
 
   const enabledJs = `globalThis.browserToolsEnabled = ${JSON.stringify(enabledConfig)};\n`;
-  await NodeFSP.writeFile(NodePath.join(outDir, "enabled-mods.js"), enabledJs, "utf8");
+  await NodeFSP.writeFile(
+    NodePath.join(outDir, "enabled-mods.js"),
+    enabledJs,
+    "utf8",
+  );
 
   const manifestPath = NodePath.join(outDir, "manifest.json");
   if (target === "firefox") {
@@ -237,13 +250,20 @@ export async function stageBrowserToolsExtension(options: {
     if (enabledConfig?.snooze === false) {
       const manifest = JSON.parse(await NodeFSP.readFile(source, "utf8"));
       manifest.permissions = withoutSnoozePermissions(manifest.permissions);
-      await NodeFSP.writeFile(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
+      await NodeFSP.writeFile(
+        manifestPath,
+        JSON.stringify(manifest, null, 2) + "\n",
+      );
     } else {
       await NodeFSP.copyFile(source, manifestPath);
     }
   } else {
     const chromiumManifest = await buildChromiumManifest();
-    await NodeFSP.writeFile(manifestPath, `${JSON.stringify(chromiumManifest, null, 2)}\n`, "utf8");
+    await NodeFSP.writeFile(
+      manifestPath,
+      `${JSON.stringify(chromiumManifest, null, 2)}\n`,
+      "utf8",
+    );
   }
 
   return { outDir, manifestPath };

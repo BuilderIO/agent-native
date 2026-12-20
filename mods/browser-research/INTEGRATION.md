@@ -43,7 +43,9 @@ Constraints enforced before `sendNativeMessage`:
 ### Response Shape
 
 ```ts
-type NativeHostResponse = { ok: true; text: string } | { ok: false; error: string };
+type NativeHostResponse =
+  | { ok: true; text: string }
+  | { ok: false; error: string };
 ```
 
 For `kind: "organize"`, when `ok: true`, `text` must be strict JSON matching:

@@ -1,3 +1,4 @@
+import { normalizeHttpUrl, sanitizeSingleLine } from "./privacy.ts";
 import { required } from "./required.ts";
 import type {
   AnnotationReply,
@@ -9,7 +10,6 @@ import type {
   WorkspaceItemKind,
   WorkspaceSummary,
 } from "./types.ts";
-import { normalizeHttpUrl, sanitizeSingleLine } from "./privacy.ts";
 
 export const STORAGE_KEY = "browserResearchStateV1" as const;
 
@@ -20,7 +20,9 @@ export interface KeyValueStorageArea {
 
 const DEFAULT_WORKSPACE_ID = "ws-default";
 
-export function createInitialStoreState(now = new Date().toISOString()): ResearchStoreState {
+export function createInitialStoreState(
+  now = new Date().toISOString(),
+): ResearchStoreState {
   return {
     schemaVersion: 1,
     activeWorkspaceId: DEFAULT_WORKSPACE_ID,
@@ -68,7 +70,9 @@ export function coerceStoreState(raw: unknown): ResearchStoreState {
     schemaVersion: 1,
     activeWorkspaceId: activeId,
     workspaces,
-    annotations: Array.isArray(obj.annotations) ? (obj.annotations as PageAnnotation[]) : [],
+    annotations: Array.isArray(obj.annotations)
+      ? (obj.annotations as PageAnnotation[])
+      : [],
     workspaceItems: Array.isArray(obj.workspaceItems)
       ? (obj.workspaceItems as WorkspaceItem[])
       : [],
@@ -137,7 +141,10 @@ export class ResearchRepository {
     return this.save({ ...state, activeWorkspaceId: workspaceId });
   }
 
-  async renameWorkspace(workspaceId: string, newName: string): Promise<ResearchStoreState> {
+  async renameWorkspace(
+    workspaceId: string,
+    newName: string,
+  ): Promise<ResearchStoreState> {
     const cleanName = sanitizeSingleLine(newName, 64);
     if (!cleanName) {
       throw new Error("Workspace name cannot be empty.");
@@ -159,13 +166,19 @@ export class ResearchRepository {
     }
     const remaining = state.workspaces.filter((w) => w.id !== workspaceId);
     const activeWorkspaceId =
-      state.activeWorkspaceId === workspaceId ? required(remaining[0]).id : state.activeWorkspaceId;
+      state.activeWorkspaceId === workspaceId
+        ? required(remaining[0]).id
+        : state.activeWorkspaceId;
     return this.save({
       ...state,
       activeWorkspaceId,
       workspaces: remaining,
-      workspaceItems: state.workspaceItems.filter((item) => item.workspaceId !== workspaceId),
-      workspaceSummaries: state.workspaceSummaries.filter((sum) => sum.workspaceId !== workspaceId),
+      workspaceItems: state.workspaceItems.filter(
+        (item) => item.workspaceId !== workspaceId,
+      ),
+      workspaceSummaries: state.workspaceSummaries.filter(
+        (sum) => sum.workspaceId !== workspaceId,
+      ),
       annotations: state.annotations.map((ann) =>
         ann.workspaceId === workspaceId ? { ...ann, workspaceId: null } : ann,
       ),
@@ -181,13 +194,19 @@ export class ResearchRepository {
     readonly heading?: string;
     readonly note: string;
     readonly workspaceId: string | null;
-  }): Promise<{ readonly state: ResearchStoreState; readonly annotation: PageAnnotation }> {
+  }): Promise<{
+    readonly state: ResearchStoreState;
+    readonly annotation: PageAnnotation;
+  }> {
     const quote = input.quote.trim();
     const note = input.note.trim();
     if (!quote && !note) {
-      throw new Error("Add selected text or a note before saving an annotation.");
+      throw new Error(
+        "Add selected text or a note before saving an annotation.",
+      );
     }
-    const normalizedUrl = normalizeHttpUrl(input.pageUrl) ?? input.pageUrl.trim();
+    const normalizedUrl =
+      normalizeHttpUrl(input.pageUrl) ?? input.pageUrl.trim();
     if (!normalizedUrl) {
       throw new Error("A page URL is required for page annotations.");
     }
@@ -218,8 +237,15 @@ export class ResearchRepository {
 
   async addAnnotationReply(
     annotationId: string,
-    input: { readonly role: ReplyAuthorRole; readonly text: string; readonly sourceLabel?: string },
-  ): Promise<{ readonly state: ResearchStoreState; readonly reply: AnnotationReply }> {
+    input: {
+      readonly role: ReplyAuthorRole;
+      readonly text: string;
+      readonly sourceLabel?: string;
+    },
+  ): Promise<{
+    readonly state: ResearchStoreState;
+    readonly reply: AnnotationReply;
+  }> {
     const text = input.text.trim();
     if (!text) {
       throw new Error("Reply text cannot be empty.");
@@ -248,13 +274,17 @@ export class ResearchRepository {
     return { state: next, reply };
   }
 
-  async toggleAnnotationResolved(annotationId: string): Promise<ResearchStoreState> {
+  async toggleAnnotationResolved(
+    annotationId: string,
+  ): Promise<ResearchStoreState> {
     const state = await this.load();
     const now = new Date().toISOString();
     return this.save({
       ...state,
       annotations: state.annotations.map((ann) =>
-        ann.id === annotationId ? { ...ann, resolved: !ann.resolved, updatedAt: now } : ann,
+        ann.id === annotationId
+          ? { ...ann, resolved: !ann.resolved, updatedAt: now }
+          : ann,
       ),
     });
   }
@@ -267,7 +297,10 @@ export class ResearchRepository {
     });
   }
 
-  async deleteAnnotationReply(annotationId: string, replyId: string): Promise<ResearchStoreState> {
+  async deleteAnnotationReply(
+    annotationId: string,
+    replyId: string,
+  ): Promise<ResearchStoreState> {
     const state = await this.load();
     const now = new Date().toISOString();
     return this.save({
@@ -292,7 +325,10 @@ export class ResearchRepository {
     readonly url?: string;
     readonly text: string;
     readonly answer?: string;
-  }): Promise<{ readonly state: ResearchStoreState; readonly item: WorkspaceItem }> {
+  }): Promise<{
+    readonly state: ResearchStoreState;
+    readonly item: WorkspaceItem;
+  }> {
     const state = await this.load();
     if (!state.workspaces.some((w) => w.id === input.workspaceId)) {
       throw new Error(`Unknown workspace "${input.workspaceId}".`);
@@ -300,9 +336,13 @@ export class ResearchRepository {
     const title = sanitizeSingleLine(input.title, 160);
     const text = input.text.trim();
     if (!title && !text) {
-      throw new Error("Provide a title or note before saving to the workspace.");
+      throw new Error(
+        "Provide a title or note before saving to the workspace.",
+      );
     }
-    const safeUrl = input.url ? (normalizeHttpUrl(input.url) ?? undefined) : undefined;
+    const safeUrl = input.url
+      ? (normalizeHttpUrl(input.url) ?? undefined)
+      : undefined;
     const item: WorkspaceItem = {
       id: makeId("item"),
       workspaceId: input.workspaceId,
@@ -335,7 +375,10 @@ export class ResearchRepository {
     readonly text: string;
     readonly includedItemIds: readonly string[];
     readonly sourceLabel: string;
-  }): Promise<{ readonly state: ResearchStoreState; readonly summary: WorkspaceSummary }> {
+  }): Promise<{
+    readonly state: ResearchStoreState;
+    readonly summary: WorkspaceSummary;
+  }> {
     const text = input.text.trim();
     if (!text) {
       throw new Error("Summary text cannot be empty.");
@@ -361,7 +404,9 @@ export class ResearchRepository {
     const state = await this.load();
     return this.save({
       ...state,
-      workspaceSummaries: state.workspaceSummaries.filter((sum) => sum.id !== summaryId),
+      workspaceSummaries: state.workspaceSummaries.filter(
+        (sum) => sum.id !== summaryId,
+      ),
     });
   }
 }
@@ -380,7 +425,11 @@ export function exportWorkspaceMarkdown(
   if (summaries.length > 0) {
     lines.push("", "## Summaries");
     for (const summary of summaries) {
-      lines.push("", `### ${summary.sourceLabel} (${summary.createdAt})`, summary.text);
+      lines.push(
+        "",
+        `### ${summary.sourceLabel} (${summary.createdAt})`,
+        summary.text,
+      );
     }
   }
 

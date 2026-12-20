@@ -30,13 +30,28 @@
           aria-label="Viewport preset"
           hidden
         >
-          <button type="button" class="vp-btn" data-viewport="mobile" aria-pressed="false">
+          <button
+            type="button"
+            class="vp-btn"
+            data-viewport="mobile"
+            aria-pressed="false"
+          >
             390px
           </button>
-          <button type="button" class="vp-btn" data-viewport="tablet" aria-pressed="false">
+          <button
+            type="button"
+            class="vp-btn"
+            data-viewport="tablet"
+            aria-pressed="false"
+          >
             768px
           </button>
-          <button type="button" class="vp-btn" data-viewport="desktop" aria-pressed="true">
+          <button
+            type="button"
+            class="vp-btn"
+            data-viewport="desktop"
+            aria-pressed="true"
+          >
             Full
           </button>
           <button
@@ -48,8 +63,12 @@
             Check fit
           </button>
         </div>
-        <button type="button" class="btn btn-subtle" id="bar-reload-btn">Reload</button>
-        <button type="button" class="btn btn-danger" id="bar-disconnect-btn">Disconnect</button>
+        <button type="button" class="btn btn-subtle" id="bar-reload-btn">
+          Reload
+        </button>
+        <button type="button" class="btn btn-danger" id="bar-disconnect-btn">
+          Disconnect
+        </button>
       </div>
     </header>
 
@@ -57,7 +76,9 @@
       <section class="card">
         <div class="card-head">
           <h1>Storybook</h1>
-          <p class="subtitle">Connect to a running local Storybook server for your project.</p>
+          <p class="subtitle">
+            Connect to a running local Storybook server for your project.
+          </p>
         </div>
 
         <form class="form" id="connect-form" novalidate>
@@ -78,16 +99,19 @@
           <p class="error-message" id="error-message" role="alert" hidden></p>
 
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary" id="connect-btn">Connect</button>
+            <button type="submit" class="btn btn-primary" id="connect-btn">
+              Connect
+            </button>
           </div>
         </form>
 
         <div class="help-box">
           <div class="help-title">Start Storybook in your project</div>
           <p class="help-copy">
-            Run <code>npm run storybook</code> or <code>pnpm storybook</code> in your project
-            terminal, then paste the local URL above. This app never runs project scripts or
-            launches background servers automatically.
+            Run <code>npm run storybook</code> or <code>pnpm storybook</code> in
+            your project terminal, then paste the local URL above. This app
+            never runs project scripts or launches background servers
+            automatically.
           </p>
         </div>
 
@@ -96,7 +120,9 @@
           <div class="starter-body">
             <div class="starter-bar">
               <div class="starter-tabs" id="starter-tabs" role="tablist"></div>
-              <button type="button" class="btn btn-subtle" id="copy-story-btn">Copy</button>
+              <button type="button" class="btn btn-subtle" id="copy-story-btn">
+                Copy
+              </button>
             </div>
             <pre class="code-block"><code id="starter-code"></code></pre>
           </div>

@@ -45,9 +45,15 @@ interface ExtensionApi {
     };
   };
   readonly permissions?: {
-    contains(details: { readonly permissions: readonly string[] }): Promise<boolean>;
-    request(details: { readonly permissions: readonly string[] }): Promise<boolean>;
-    remove(details: { readonly permissions: readonly string[] }): Promise<boolean>;
+    contains(details: {
+      readonly permissions: readonly string[];
+    }): Promise<boolean>;
+    request(details: {
+      readonly permissions: readonly string[];
+    }): Promise<boolean>;
+    remove(details: {
+      readonly permissions: readonly string[];
+    }): Promise<boolean>;
   };
   readonly tabs?: {
     query(queryInfo: {
@@ -70,8 +76,13 @@ interface ExtensionApi {
     }): Promise<Array<{ readonly result?: TResult }>>;
   };
   readonly sidePanel?: {
-    setPanelBehavior?(options: { readonly openPanelOnActionClick: boolean }): Promise<void>;
-    open?(options: { readonly windowId?: number; readonly tabId?: number }): Promise<void>;
+    setPanelBehavior?(options: {
+      readonly openPanelOnActionClick: boolean;
+    }): Promise<void>;
+    open?(options: {
+      readonly windowId?: number;
+      readonly tabId?: number;
+    }): Promise<void>;
   };
   readonly sidebarAction?: {
     open?(): Promise<void>;
@@ -86,7 +97,10 @@ interface ExtensionApi {
     onClicked?: {
       addListener(
         listener: (
-          info: { readonly menuItemId: string | number; readonly selectionText?: string },
+          info: {
+            readonly menuItemId: string | number;
+            readonly selectionText?: string;
+          },
           tab?: BrowserTab,
         ) => void,
       ): void;
@@ -125,40 +139,46 @@ export function createExtensionStorage(): KeyValueStorageArea {
   };
 }
 
-export async function hasOptionalPermission(permission: string): Promise<boolean> {
+export async function hasOptionalPermission(
+  permission: string,
+): Promise<boolean> {
   const api = getExtensionApi();
   if (!api?.permissions?.contains) {
     return false;
   }
   try {
     return await api.permissions.contains({ permissions: [permission] });
-  // coercion-ok: Treat unavailable optional permissions as denied.
+    // coercion-ok: Treat unavailable optional permissions as denied.
   } catch {
     return false;
   }
 }
 
-export async function requestOptionalPermissions(permissions: readonly string[]): Promise<boolean> {
+export async function requestOptionalPermissions(
+  permissions: readonly string[],
+): Promise<boolean> {
   const api = getExtensionApi();
   if (!api?.permissions?.request) {
     return false;
   }
   try {
     return await api.permissions.request({ permissions });
-  // coercion-ok: Treat unavailable optional permissions as denied.
+    // coercion-ok: Treat unavailable optional permissions as denied.
   } catch {
     return false;
   }
 }
 
-export async function removeOptionalPermissions(permissions: readonly string[]): Promise<boolean> {
+export async function removeOptionalPermissions(
+  permissions: readonly string[],
+): Promise<boolean> {
   const api = getExtensionApi();
   if (!api?.permissions?.remove) {
     return false;
   }
   try {
     return await api.permissions.remove({ permissions });
-  // coercion-ok: Treat unavailable optional permissions as denied.
+    // coercion-ok: Treat unavailable optional permissions as denied.
   } catch {
     return false;
   }
@@ -166,13 +186,21 @@ export async function removeOptionalPermissions(permissions: readonly string[]):
 
 export function createBrowserNativeTransport(): NativeMessagingTransport {
   return {
-    hasNativeMessagingPermission: () => hasOptionalPermission("nativeMessaging"),
-    requestNativeMessagingPermission: () => requestOptionalPermissions(["nativeMessaging"]),
-    removeNativeMessagingPermission: () => removeOptionalPermissions(["nativeMessaging"]),
-    async sendNativeMessage(hostName: string, payload: NativeHostRequest): Promise<unknown> {
+    hasNativeMessagingPermission: () =>
+      hasOptionalPermission("nativeMessaging"),
+    requestNativeMessagingPermission: () =>
+      requestOptionalPermissions(["nativeMessaging"]),
+    removeNativeMessagingPermission: () =>
+      removeOptionalPermissions(["nativeMessaging"]),
+    async sendNativeMessage(
+      hostName: string,
+      payload: NativeHostRequest,
+    ): Promise<unknown> {
       const api = getExtensionApi();
       if (!api?.runtime?.sendNativeMessage) {
-        throw new Error("Native messaging API is unavailable in this browser context.");
+        throw new Error(
+          "Native messaging API is unavailable in this browser context.",
+        );
       }
       return api.runtime.sendNativeMessage(hostName, payload);
     },
@@ -185,7 +213,9 @@ export async function consumePendingDraft(): Promise<PendingSelectionDraft | nul
     return null;
   }
   try {
-    const tab = (await api.tabs?.query({ active: true, currentWindow: true })) ?.[0];
+    const tab = (
+      await api.tabs?.query({ active: true, currentWindow: true })
+    )?.[0];
     if (typeof tab?.windowId !== "number") return null;
     const res = (await api.runtime.sendMessage({
       type: "consumePendingDraft",
@@ -194,7 +224,7 @@ export async function consumePendingDraft(): Promise<PendingSelectionDraft | nul
       readonly draft?: PendingSelectionDraft | null;
     } | null;
     return res?.draft ?? null;
-  // coercion-ok: A closed tab has no pending selection to consume.
+    // coercion-ok: A closed tab has no pending selection to consume.
   } catch {
     return null;
   }
@@ -209,13 +239,16 @@ export async function openResearchSidebar(): Promise<boolean> {
       return true;
     }
     if (api.sidePanel?.open && api.tabs?.query) {
-      const [active] = await api.tabs.query({ active: true, currentWindow: true });
+      const [active] = await api.tabs.query({
+        active: true,
+        currentWindow: true,
+      });
       if (active?.windowId !== undefined) {
         await api.sidePanel.open({ windowId: active.windowId });
         return true;
       }
     }
-  // coercion-ok: False reports a failed browser operation to the caller.
+    // coercion-ok: False reports a failed browser operation to the caller.
   } catch {
     return false;
   }
@@ -265,7 +298,8 @@ export async function captureActiveTabPageRef(): Promise<
   } catch (error) {
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Could not read active tab.",
+      error:
+        error instanceof Error ? error.message : "Could not read active tab.",
     };
   }
 }
@@ -301,7 +335,9 @@ export async function captureActiveTabSelection(): Promise<
           const idx = containerText.indexOf(quote);
           if (idx >= 0) {
             prefix = containerText.slice(Math.max(0, idx - 60), idx).trim();
-            suffix = containerText.slice(idx + quote.length, idx + quote.length + 60).trim();
+            suffix = containerText
+              .slice(idx + quote.length, idx + quote.length + 60)
+              .trim();
           }
           const startEl =
             range.startContainer.nodeType === Node.ELEMENT_NODE
@@ -310,7 +346,7 @@ export async function captureActiveTabSelection(): Promise<
           const nearestHeading = startEl
             ?.closest("section, article, main, div")
             ?.querySelector("h1, h2, h3");
-          heading = nearestHeading?.textContent?.trim().slice(0, 120) ?? "";
+          heading = nearestHeading?.textContent.trim().slice(0, 120) ?? "";
         }
         return { quote, prefix, suffix, heading };
       },
@@ -346,7 +382,8 @@ export async function highlightQuoteOnActiveTab(
   quote: string,
   annotationId: string,
 ): Promise<
-  { readonly ok: true; readonly matched: boolean } | { readonly ok: false; readonly error: string }
+  | { readonly ok: true; readonly matched: boolean }
+  | { readonly ok: false; readonly error: string }
 > {
   const api = getExtensionApi();
   if (!api?.scripting?.executeScript) {
@@ -365,12 +402,17 @@ export async function highlightQuoteOnActiveTab(
       target: { tabId: active.tabId },
       args: [needle, annotationId],
       func: (targetText: string, id: string) => {
-        const existing = document.querySelector(`mark[data-an-research-id="${CSS.escape(id)}"]`);
+        const existing = document.querySelector(
+          `mark[data-an-research-id="${CSS.escape(id)}"]`,
+        );
         if (existing instanceof HTMLElement) {
           existing.scrollIntoView({ behavior: "smooth", block: "center" });
           return true;
         }
-        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const walker = document.createTreeWalker(
+          document.body,
+          NodeFilter.SHOW_TEXT,
+        );
         let node = walker.nextNode();
         while (node) {
           const text = node.textContent ?? "";
@@ -402,7 +444,10 @@ export async function highlightQuoteOnActiveTab(
   } catch (error) {
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Could not highlight quote on page.",
+      error:
+        error instanceof Error
+          ? error.message
+          : "Could not highlight quote on page.",
     };
   }
 }
@@ -445,7 +490,10 @@ export async function captureActiveTabTitleOnly(): Promise<
   } catch (error) {
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Could not read active tab title.",
+      error:
+        error instanceof Error
+          ? error.message
+          : "Could not read active tab title.",
     };
   }
 }
@@ -479,8 +527,11 @@ export async function loadCurrentWindowTabTitlesOptIn(): Promise<
   }
   try {
     const rawTabs = await api.tabs.query({ currentWindow: true });
-    const titles: { readonly tabId: number; readonly windowId?: number; readonly title: string }[] =
-      [];
+    const titles: {
+      readonly tabId: number;
+      readonly windowId?: number;
+      readonly title: string;
+    }[] = [];
     for (const tab of rawTabs) {
       if (typeof tab.id !== "number") continue;
       const title = sanitizeSingleLine(tab.title ?? "", 240);
@@ -495,7 +546,8 @@ export async function loadCurrentWindowTabTitlesOptIn(): Promise<
   } catch (error) {
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Could not list window tabs.",
+      error:
+        error instanceof Error ? error.message : "Could not list window tabs.",
     };
   }
 }
@@ -508,24 +560,32 @@ export async function applyConfirmedTabGroups(
   confirmedGroups: readonly ProposedTabGroup[],
   candidatesByKey: ReadonlyMap<string, TabCandidate>,
 ): Promise<
-  | { readonly ok: true; readonly appliedCount: number; readonly skippedManualCount: number }
+  | {
+      readonly ok: true;
+      readonly appliedCount: number;
+      readonly skippedManualCount: number;
+    }
   | { readonly ok: false; readonly error: string }
 > {
   const activeGroups = confirmedGroups.filter((g) => g.enabled);
   if (activeGroups.length === 0) {
-    return { ok: false, error: "Enable at least one proposed group before applying." };
+    return {
+      ok: false,
+      error: "Enable at least one proposed group before applying.",
+    };
   }
 
   const granted = await requestOptionalPermissions(["tabs", "tabGroups"]);
   if (!granted) {
     return {
       ok: false,
-      error: "Optional tabGroups/tabs permission was declined. No tabs were modified.",
+      error:
+        "Optional tabGroups/tabs permission was declined. No tabs were modified.",
     };
   }
 
   const api = getExtensionApi();
-  if (!api?.tabs?.group || !api?.tabGroups?.update) {
+  if (!api?.tabs?.group || !api.tabGroups?.update) {
     return {
       ok: false,
       error:
@@ -540,12 +600,18 @@ export async function applyConfirmedTabGroups(
     // Some browsers expose tabGroups only after the optional permission is granted.
     // Recheck the reviewed selection before moving any tabs, including after navigation.
     const live = new Map(
-      (await api.tabs.query({ currentWindow: true })).map((tab) => [tab.id, tab]),
+      (await api.tabs.query({ currentWindow: true })).map((tab) => [
+        tab.id,
+        tab,
+      ]),
     );
     for (const key of activeGroups.flatMap((group) => group.keys)) {
       const candidate = candidatesByKey.get(key);
       if (!candidate?.selected)
-        return { ok: false, error: "The selection changed. Review the tabs again." };
+        return {
+          ok: false,
+          error: "The selection changed. Review the tabs again.",
+        };
       if (candidate.tabId === undefined) continue;
       const tab = live.get(candidate.tabId);
       if (
@@ -555,7 +621,8 @@ export async function applyConfirmedTabGroups(
       ) {
         return {
           ok: false,
-          error: "A tab changed or closed. Refresh the list and review the groups again.",
+          error:
+            "A tab changed or closed. Refresh the list and review the groups again.",
         };
       }
     }
@@ -598,11 +665,15 @@ export async function applyConfirmedTabGroups(
 
 export async function copyTextToClipboard(text: string): Promise<boolean> {
   try {
-    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+    if (
+      typeof navigator !== "undefined" &&
+      "clipboard" in navigator &&
+      typeof navigator.clipboard.writeText === "function"
+    ) {
       await navigator.clipboard.writeText(text);
       return true;
     }
-  // coercion-ok: Try the selection API when clipboard access is denied.
+    // coercion-ok: Try the selection API when clipboard access is denied.
   } catch {
     // Fall through to legacy selection copy inside extension page.
   }
@@ -619,7 +690,7 @@ export async function copyTextToClipboard(text: string): Promise<boolean> {
       area.remove();
       return copied;
     }
-  // coercion-ok: False reports a failed browser operation to the caller.
+    // coercion-ok: False reports a failed browser operation to the caller.
   } catch {
     return false;
   }

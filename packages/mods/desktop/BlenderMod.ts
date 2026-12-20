@@ -1895,7 +1895,12 @@ export async function syncBlenderModFiles(
   }
   const startupDir = NodePath.join(scriptsRoot, "startup");
   const target = NodePath.join(startupDir, BLENDER_BRIDGE_SCRIPT_NAME);
-  const existing = await NodeFSP.readFile(target, "utf8").catch((error:NodeJS.ErrnoException) => {if(error.code!=="ENOENT") throw error;return null});
+  const existing = await NodeFSP.readFile(target, "utf8").catch(
+    (error: NodeJS.ErrnoException) => {
+      if (error.code !== "ENOENT") throw error;
+      return null;
+    },
+  );
   if (existing !== null) {
     const digest = NodeCrypto.createHash("sha256")
       .update(existing)

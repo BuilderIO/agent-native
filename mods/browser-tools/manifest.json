@@ -33,11 +33,23 @@
       "description": "Open Browser Command Center"
     }
   },
-  "permissions": ["activeTab", "scripting", "storage", "tabs", "alarms", "sessions"],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "alarms",
+    "sessions"
+  ],
   "optional_permissions": ["history"],
   "optional_host_permissions": ["https://*/*", "http://*/*"],
   "background": {
-    "scripts": ["enabled-mods.js", "background.js", "snooze.js", "link-scrolling.js"]
+    "scripts": [
+      "enabled-mods.js",
+      "background.js",
+      "snooze.js",
+      "link-scrolling.js"
+    ]
   },
   "sidebar_action": {
     "default_title": "Agent-Native",

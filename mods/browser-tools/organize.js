@@ -33,7 +33,10 @@
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
   };
-  const SPLIT_ROW_STYLE = { alignItems: "center", justifyContent: "space-between" };
+  const SPLIT_ROW_STYLE = {
+    alignItems: "center",
+    justifyContent: "space-between",
+  };
 
   function notifyDone(api, message) {
     if (api && typeof api.done === "function") {
@@ -49,7 +52,8 @@
 
   function formatError(err, fallback) {
     if (typeof err === "string" && err.trim()) return err.trim();
-    if (err && typeof err.message === "string" && err.message.trim()) return err.message.trim();
+    if (err && typeof err.message === "string" && err.message.trim())
+      return err.message.trim();
     return fallback;
   }
 
@@ -99,7 +103,8 @@
     if (typeof rawUrl !== "string" || !rawUrl.trim()) return null;
     try {
       const parsed = new URL(rawUrl);
-      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:")
+        return null;
       return parsed;
     } catch {
       return null;
@@ -116,19 +121,24 @@
     const parsed = parseSafeHttpUrl(rawUrl);
     if (!parsed) return null;
     const pathname = parsed.pathname || "/";
-    const hash = parsed.hash.startsWith("#/") || parsed.hash.startsWith("#!") ? parsed.hash : "";
+    const hash =
+      parsed.hash.startsWith("#/") || parsed.hash.startsWith("#!")
+        ? parsed.hash
+        : "";
     return `${parsed.origin}${pathname}${parsed.search}${hash}`;
   }
 
   function duplicateKey(tab) {
     const canonical = canonicalizeUrl(tab.url);
     if (!canonical) return null;
-    const container = typeof tab.cookieStoreId === "string" ? tab.cookieStoreId : "";
+    const container =
+      typeof tab.cookieStoreId === "string" ? tab.cookieStoreId : "";
     return `${container}\0${canonical}`;
   }
 
   function formatRelativeAge(ageMs) {
-    if (typeof ageMs !== "number" || !Number.isFinite(ageMs) || ageMs < 0) return "";
+    if (typeof ageMs !== "number" || !Number.isFinite(ageMs) || ageMs < 0)
+      return "";
     const minutes = Math.floor(ageMs / 60000);
     if (minutes < 1) return "just now";
     if (minutes < 60) return `${minutes}m`;
@@ -157,12 +167,17 @@
     if (tab.attention === true) return "needs attention";
     if (
       tab.sharingState &&
-      (tab.sharingState.camera || tab.sharingState.microphone || tab.sharingState.screen)
+      (tab.sharingState.camera ||
+        tab.sharingState.microphone ||
+        tab.sharingState.screen)
     ) {
       return "sharing media";
     }
     if (tab.status === "loading") return "page loading";
-    if (typeof tab.title === "string" && UNSAVED_TITLE_RE.test(tab.title.trim())) {
+    if (
+      typeof tab.title === "string" &&
+      UNSAVED_TITLE_RE.test(tab.title.trim())
+    ) {
       return "possible unsaved changes";
     }
     if (parsedUrl) {
@@ -187,7 +202,10 @@
   function getProtectionReason(tab, activeTabId) {
     if (!tab || typeof tab.id !== "number") return "unavailable";
     if (tab.incognito === true) return "private";
-    if (tab.active === true || (typeof activeTabId === "number" && tab.id === activeTabId)) {
+    if (
+      tab.active === true ||
+      (typeof activeTabId === "number" && tab.id === activeTabId)
+    ) {
       return "active";
     }
     if (tab.pinned === true) return "pinned";
@@ -209,11 +227,15 @@
 
   function compareKeepers(a, b) {
     if (a.rank !== b.rank) return b.rank - a.rank;
-    const aTime = typeof a.tab.lastAccessed === "number" ? a.tab.lastAccessed : -1;
-    const bTime = typeof b.tab.lastAccessed === "number" ? b.tab.lastAccessed : -1;
+    const aTime =
+      typeof a.tab.lastAccessed === "number" ? a.tab.lastAccessed : -1;
+    const bTime =
+      typeof b.tab.lastAccessed === "number" ? b.tab.lastAccessed : -1;
     if (aTime !== bTime) return bTime - aTime;
-    const aIndex = typeof a.tab.index === "number" ? a.tab.index : Number.MAX_SAFE_INTEGER;
-    const bIndex = typeof b.tab.index === "number" ? b.tab.index : Number.MAX_SAFE_INTEGER;
+    const aIndex =
+      typeof a.tab.index === "number" ? a.tab.index : Number.MAX_SAFE_INTEGER;
+    const bIndex =
+      typeof b.tab.index === "number" ? b.tab.index : Number.MAX_SAFE_INTEGER;
     if (aIndex !== bIndex) return aIndex - bIndex;
     return a.tab.id - b.tab.id;
   }
@@ -242,7 +264,8 @@
           reason,
         });
       }
-      if (!tab || typeof tab.id !== "number" || tab.incognito === true) continue;
+      if (!tab || typeof tab.id !== "number" || tab.incognito === true)
+        continue;
       const key = duplicateKey(tab);
       if (!key) continue;
       let group = duplicateGroups.get(key);
@@ -274,8 +297,11 @@
 
       const isDuplicate = duplicateIds.has(tab.id);
       const hasLastAccessed =
-        typeof tab.lastAccessed === "number" && Number.isFinite(tab.lastAccessed);
-      const ageMs = hasLastAccessed ? Math.max(0, now - tab.lastAccessed) : null;
+        typeof tab.lastAccessed === "number" &&
+        Number.isFinite(tab.lastAccessed);
+      const ageMs = hasLastAccessed
+        ? Math.max(0, now - tab.lastAccessed)
+        : null;
       const isInactive = ageMs !== null && ageMs >= inactiveMs;
 
       if (!isDuplicate && !isInactive) continue;
@@ -286,13 +312,16 @@
 
       candidates.push({
         id: tab.id,
-        title: (typeof tab.title === "string" && tab.title.trim()) || formatHost(tab.url),
+        title:
+          (typeof tab.title === "string" && tab.title.trim()) ||
+          formatHost(tab.url),
         url: tab.url,
         canonicalUrl: canonical,
         host: formatHost(tab.url),
         lastAccessed: hasLastAccessed ? tab.lastAccessed : null,
         ageMs,
-        cookieStoreId: typeof tab.cookieStoreId === "string" ? tab.cookieStoreId : null,
+        cookieStoreId:
+          typeof tab.cookieStoreId === "string" ? tab.cookieStoreId : null,
         isDuplicate,
         isInactive,
         reasons,
@@ -304,8 +333,10 @@
       if (a.isDuplicate && b.isDuplicate && a.canonicalUrl !== b.canonicalUrl) {
         return a.canonicalUrl.localeCompare(b.canonicalUrl);
       }
-      const aTime = a.lastAccessed === null ? Number.MAX_SAFE_INTEGER : a.lastAccessed;
-      const bTime = b.lastAccessed === null ? Number.MAX_SAFE_INTEGER : b.lastAccessed;
+      const aTime =
+        a.lastAccessed === null ? Number.MAX_SAFE_INTEGER : a.lastAccessed;
+      const bTime =
+        b.lastAccessed === null ? Number.MAX_SAFE_INTEGER : b.lastAccessed;
       if (aTime !== bTime) return aTime - bTime;
       return a.id - b.id;
     });
@@ -317,24 +348,31 @@
     if (!Array.isArray(raw)) return [];
     const batches = [];
     for (const item of raw) {
-      if (!item || typeof item !== "object" || typeof item.id !== "string") continue;
+      if (!item || typeof item !== "object" || typeof item.id !== "string")
+        continue;
       if (!Array.isArray(item.tabs)) continue;
       const cleanTabs = [];
       for (const entry of item.tabs) {
         if (!entry || typeof entry !== "object") continue;
         if (!parseSafeHttpUrl(entry.url)) continue;
         cleanTabs.push({
-          title: (typeof entry.title === "string" && entry.title.trim()) || formatHost(entry.url),
+          title:
+            (typeof entry.title === "string" && entry.title.trim()) ||
+            formatHost(entry.url),
           url: entry.url,
           host: formatHost(entry.url),
           reasons: Array.isArray(entry.reasons)
             ? entry.reasons.filter((r) => typeof r === "string")
             : [],
           lastAccessed:
-            typeof entry.lastAccessed === "number" && Number.isFinite(entry.lastAccessed)
+            typeof entry.lastAccessed === "number" &&
+            Number.isFinite(entry.lastAccessed)
               ? entry.lastAccessed
               : null,
-          cookieStoreId: typeof entry.cookieStoreId === "string" ? entry.cookieStoreId : null,
+          cookieStoreId:
+            typeof entry.cookieStoreId === "string"
+              ? entry.cookieStoreId
+              : null,
         });
       }
       if (cleanTabs.length === 0) continue;
@@ -403,7 +441,8 @@
     const browser = api && api.browser;
     const root = api && api.root;
     const doc = (root && root.ownerDocument) || document;
-    const activeTabId = api && api.tab && typeof api.tab.id === "number" ? api.tab.id : null;
+    const activeTabId =
+      api && api.tab && typeof api.tab.id === "number" ? api.tab.id : null;
 
     let disposed = false;
     let archiveOpen = false;
@@ -438,7 +477,11 @@
     }
 
     async function refresh(preserveSelection) {
-      if (!browser || !browser.tabs || typeof browser.tabs.query !== "function") {
+      if (
+        !browser ||
+        !browser.tabs ||
+        typeof browser.tabs.query !== "function"
+      ) {
         statusMessage = "Tabs API is unavailable.";
         render();
         notifyFail(api, statusMessage);
@@ -452,7 +495,9 @@
         ]);
         if (disposed || seq !== loadSeq) return;
         const tabs = Array.isArray(rawTabs) ? rawTabs : [];
-        const liveActive = tabs.find((t) => t && t.active && typeof t.id === "number");
+        const liveActive = tabs.find(
+          (t) => t && t.active && typeof t.id === "number",
+        );
         const nextActiveId = liveActive ? liveActive.id : activeTabId;
         analysis = analyzeTabs(tabs, {
           now: Date.now(),
@@ -494,7 +539,8 @@
         typeof browser.storage.local.get !== "function" ||
         typeof browser.storage.local.set !== "function"
       ) {
-        statusMessage = "Local archive storage is unavailable. No tabs were closed.";
+        statusMessage =
+          "Local archive storage is unavailable. No tabs were closed.";
         render();
         notifyFail(api, statusMessage);
         return;
@@ -547,15 +593,20 @@
             host: formatHost(live.url),
             reasons: candidate.reasons,
             lastAccessed:
-              typeof live.lastAccessed === "number" ? live.lastAccessed : candidate.lastAccessed,
+              typeof live.lastAccessed === "number"
+                ? live.lastAccessed
+                : candidate.lastAccessed,
             cookieStoreId:
-              typeof live.cookieStoreId === "string" ? live.cookieStoreId : candidate.cookieStoreId,
+              typeof live.cookieStoreId === "string"
+                ? live.cookieStoreId
+                : candidate.cookieStoreId,
           });
         }
 
         if (verified.length === 0) {
           busy = false;
-          statusMessage = "Selected tabs changed or became protected. Review the updated list.";
+          statusMessage =
+            "Selected tabs changed or became protected. Review the updated list.";
           await refresh(false);
           notifyFail(api, statusMessage);
           return;
@@ -585,7 +636,8 @@
         lastBatchId = batch.id;
         archiveOpen = false;
         busy = false;
-        const countLabel = verified.length === 1 ? "1 tab" : `${verified.length} tabs`;
+        const countLabel =
+          verified.length === 1 ? "1 tab" : `${verified.length} tabs`;
         statusMessage =
           skippedCount > 0
             ? `Archived and closed ${countLabel} (${skippedCount} skipped after safety check).`
@@ -603,7 +655,11 @@
 
     async function restoreFromArchive(batchId, singleIndex) {
       if (busy) return;
-      if (!browser || !browser.tabs || typeof browser.tabs.create !== "function") {
+      if (
+        !browser ||
+        !browser.tabs ||
+        typeof browser.tabs.create !== "function"
+      ) {
         statusMessage = "Tabs API cannot restore tabs in this context.";
         render();
         notifyFail(api, statusMessage);
@@ -642,7 +698,9 @@
           }
         }
 
-        const remainingTabs = batch.tabs.filter((_, idx) => !restoredIndices.has(idx));
+        const remainingTabs = batch.tabs.filter(
+          (_, idx) => !restoredIndices.has(idx),
+        );
         const nextArchive = [];
         for (let i = 0; i < currentArchive.length; i += 1) {
           if (i !== batchIndex) {
@@ -670,7 +728,10 @@
           await refresh(true);
           notifyFail(api, statusMessage);
         } else {
-          const label = restoredCount === 1 ? "1 archived tab" : `${restoredCount} archived tabs`;
+          const label =
+            restoredCount === 1
+              ? "1 archived tab"
+              : `${restoredCount} archived tabs`;
           statusMessage = `Restored ${label}.`;
           await refresh(true);
           notifyDone(api, statusMessage);
@@ -735,19 +796,24 @@
       if (lastBatch) {
         const count = lastBatch.tabs.length;
         container.appendChild(
-          createEl(doc, "div", { className: "row actions", attrs: { "data-banner": "undo" } }, [
-            createEl(doc, "strong", {
-              text: count === 1 ? "1 tab archived" : `${count} tabs archived`,
-              attrs: { role: "status" },
-            }),
-            createEl(doc, "button", {
-              className: "primary",
-              text: "Restore",
-              disabled: busy,
-              attrs: { "data-action": "undo", "data-batch-id": lastBatch.id },
-              on: { click: () => restoreFromArchive(lastBatch.id, null) },
-            }),
-          ]),
+          createEl(
+            doc,
+            "div",
+            { className: "row actions", attrs: { "data-banner": "undo" } },
+            [
+              createEl(doc, "strong", {
+                text: count === 1 ? "1 tab archived" : `${count} tabs archived`,
+                attrs: { role: "status" },
+              }),
+              createEl(doc, "button", {
+                className: "primary",
+                text: "Restore",
+                disabled: busy,
+                attrs: { "data-action": "undo", "data-batch-id": lastBatch.id },
+                on: { click: () => restoreFromArchive(lastBatch.id, null) },
+              }),
+            ],
+          ),
         );
       }
       const filters = [
@@ -760,7 +826,10 @@
           createEl(doc, "button", {
             text: item.label,
             disabled: busy,
-            attrs: { "data-filter": item.id, "aria-pressed": filter === item.id },
+            attrs: {
+              "data-filter": item.id,
+              "aria-pressed": filter === item.id,
+            },
             on: {
               click: () => {
                 filter = item.id;
@@ -782,7 +851,10 @@
           createEl(doc, "button", {
             text: item.label,
             disabled: busy,
-            attrs: { "data-threshold": item.id, "aria-pressed": inactiveMs === item.ms },
+            attrs: {
+              "data-threshold": item.id,
+              "aria-pressed": inactiveMs === item.ms,
+            },
             on: {
               click: () => {
                 if (inactiveMs === item.ms) return;
@@ -821,7 +893,8 @@
         const count = getVisibleSelected().length;
         archive.textContent = `Archive & Close (${count})`;
         archive.disabled = busy || !count;
-        toggle.textContent = count === visible.length ? "Clear selection" : "Select all";
+        toggle.textContent =
+          count === visible.length ? "Clear selection" : "Select all";
       }
       syncSelection();
 
@@ -893,7 +966,10 @@
             type: "button",
             className: "quiet disclosure",
             text: `Kept open (${analysis.protectedTabs.length})`,
-            attrs: { "data-action": "toggle-protected", "aria-expanded": showProtected },
+            attrs: {
+              "data-action": "toggle-protected",
+              "aria-expanded": showProtected,
+            },
             on: {
               click: () => {
                 showProtected = !showProtected;
@@ -921,7 +997,10 @@
                     text: item.title,
                     style: { flex: "1", minWidth: "0", ...TRUNCATE_STYLE },
                   }),
-                  createEl(doc, "span", { className: "muted", text: item.reason }),
+                  createEl(doc, "span", {
+                    className: "muted",
+                    text: item.reason,
+                  }),
                 ],
               ),
             );
@@ -937,7 +1016,10 @@
         );
       }
       if (archiveBatches.length > 0) {
-        const totalArchived = archiveBatches.reduce((sum, batch) => sum + batch.tabs.length, 0);
+        const totalArchived = archiveBatches.reduce(
+          (sum, batch) => sum + batch.tabs.length,
+          0,
+        );
         const archiveSection = createEl(
           doc,
           "details",
@@ -945,11 +1027,16 @@
             attrs: { "data-role": "archive-section" },
             on: {
               toggle: () => {
-                if (archiveSection.isConnected) archiveOpen = archiveSection.open;
+                if (archiveSection.isConnected)
+                  archiveOpen = archiveSection.open;
               },
             },
           },
-          [createEl(doc, "summary", { text: `Local Archive (${totalArchived})` })],
+          [
+            createEl(doc, "summary", {
+              text: `Local Archive (${totalArchived})`,
+            }),
+          ],
         );
         archiveSection.open = archiveOpen;
         const archiveList = createEl(doc, "div", { className: "list" });
@@ -958,7 +1045,8 @@
             className: "stack",
             attrs: { "data-archive-batch": batch.id },
           });
-          const batchCountText = batch.tabs.length === 1 ? "1 tab" : `${batch.tabs.length} tabs`;
+          const batchCountText =
+            batch.tabs.length === 1 ? "1 tab" : `${batch.tabs.length} tabs`;
           const batchWhen = formatTimestamp(batch.createdAt, now);
           batchCard.appendChild(
             createEl(
@@ -971,14 +1059,19 @@
               [
                 createEl(doc, "span", {
                   className: "muted",
-                  text: batchWhen ? `${batchCountText} - ${batchWhen}` : batchCountText,
+                  text: batchWhen
+                    ? `${batchCountText} - ${batchWhen}`
+                    : batchCountText,
                 }),
                 createEl(doc, "div", { className: "row" }, [
                   createEl(doc, "button", {
                     type: "button",
                     text: "Restore all",
                     disabled: busy,
-                    attrs: { "data-action": "restore-batch", "data-batch-id": batch.id },
+                    attrs: {
+                      "data-action": "restore-batch",
+                      "data-batch-id": batch.id,
+                    },
                     on: {
                       click: () => {
                         void restoreFromArchive(batch.id, null);
@@ -989,7 +1082,10 @@
                     type: "button",
                     text: "Remove",
                     disabled: busy,
-                    attrs: { "data-action": "remove-batch", "data-batch-id": batch.id },
+                    attrs: {
+                      "data-action": "remove-batch",
+                      "data-batch-id": batch.id,
+                    },
                     on: {
                       click: () => {
                         void removeArchiveBatch(batch.id);
@@ -1103,7 +1199,11 @@
     const month = Number(isoMatch[2]);
     const day = Number(isoMatch[3]);
     const check = new Date(year, month - 1, day, 0, 0, 0, 0);
-    if (check.getFullYear() !== year || check.getMonth() !== month - 1 || check.getDate() !== day) {
+    if (
+      check.getFullYear() !== year ||
+      check.getMonth() !== month - 1 ||
+      check.getDate() !== day
+    ) {
       return null;
     }
     return dayBounds(check, bound);
@@ -1204,18 +1304,29 @@
               continue;
             }
           }
-          if (!token.negated && (prefix === "after" || prefix === "from" || prefix === "since")) {
+          if (
+            !token.negated &&
+            (prefix === "after" || prefix === "from" || prefix === "since")
+          ) {
             const parsed = parseDateValue(arg, "start", now, true);
             if (parsed === null) {
-              return { error: `Invalid date "${arg}". Use YYYY-MM-DD, today, yesterday, or 7d.` };
+              return {
+                error: `Invalid date "${arg}". Use YYYY-MM-DD, today, yesterday, or 7d.`,
+              };
             }
-            startTime = startTime === null ? parsed : Math.max(startTime, parsed);
+            startTime =
+              startTime === null ? parsed : Math.max(startTime, parsed);
             continue;
           }
-          if (!token.negated && (prefix === "before" || prefix === "to" || prefix === "until")) {
+          if (
+            !token.negated &&
+            (prefix === "before" || prefix === "to" || prefix === "until")
+          ) {
             const parsed = parseDateValue(arg, "end", now, true);
             if (parsed === null) {
-              return { error: `Invalid date "${arg}". Use YYYY-MM-DD, today, yesterday, or 7d.` };
+              return {
+                error: `Invalid date "${arg}". Use YYYY-MM-DD, today, yesterday, or 7d.`,
+              };
             }
             endTime = endTime === null ? parsed : Math.min(endTime, parsed);
             continue;
@@ -1224,10 +1335,16 @@
             const parsedStart = parseDateValue(arg, "start", now, false);
             const parsedEnd = parseDateValue(arg, "end", now, false);
             if (parsedStart === null || parsedEnd === null) {
-              return { error: `Invalid date "${arg}". Use YYYY-MM-DD, today, or yesterday.` };
+              return {
+                error: `Invalid date "${arg}". Use YYYY-MM-DD, today, or yesterday.`,
+              };
             }
-            startTime = startTime === null ? parsedStart : Math.max(startTime, parsedStart);
-            endTime = endTime === null ? parsedEnd : Math.min(endTime, parsedEnd);
+            startTime =
+              startTime === null
+                ? parsedStart
+                : Math.max(startTime, parsedStart);
+            endTime =
+              endTime === null ? parsedEnd : Math.min(endTime, parsedEnd);
             continue;
           }
           if (!token.negated && prefix === "last") {
@@ -1235,7 +1352,8 @@
             if (parsed === null) {
               return { error: `Invalid range "${arg}". Use 24h, 7d, or 2w.` };
             }
-            startTime = startTime === null ? parsed : Math.max(startTime, parsed);
+            startTime =
+              startTime === null ? parsed : Math.max(startTime, parsed);
             continue;
           }
         }
@@ -1289,23 +1407,34 @@
       if (!parsedUrl) continue;
 
       const lastVisitTime =
-        typeof item.lastVisitTime === "number" && Number.isFinite(item.lastVisitTime)
+        typeof item.lastVisitTime === "number" &&
+        Number.isFinite(item.lastVisitTime)
           ? item.lastVisitTime
           : 0;
-      if (parsedQuery.startTime !== null && lastVisitTime < parsedQuery.startTime) continue;
-      if (parsedQuery.endTime !== null && lastVisitTime > parsedQuery.endTime) continue;
+      if (
+        parsedQuery.startTime !== null &&
+        lastVisitTime < parsedQuery.startTime
+      )
+        continue;
+      if (parsedQuery.endTime !== null && lastVisitTime > parsedQuery.endTime)
+        continue;
 
       const host = parsedUrl.hostname.toLowerCase();
       if (parsedQuery.sites.some((site) => !hostMatches(host, site))) continue;
-      if (parsedQuery.excludedSites.some((site) => hostMatches(host, site))) continue;
+      if (parsedQuery.excludedSites.some((site) => hostMatches(host, site)))
+        continue;
 
-      const title = (typeof item.title === "string" && item.title.trim()) || formatHost(item.url);
+      const title =
+        (typeof item.title === "string" && item.title.trim()) ||
+        formatHost(item.url);
       const titleLower = title.toLowerCase();
       const urlLower = item.url.toLowerCase();
       const haystack = `${titleLower} ${urlLower}`;
 
-      if (parsedQuery.includeTerms.some((term) => !haystack.includes(term))) continue;
-      if (parsedQuery.excludeTerms.some((term) => haystack.includes(term))) continue;
+      if (parsedQuery.includeTerms.some((term) => !haystack.includes(term)))
+        continue;
+      if (parsedQuery.excludeTerms.some((term) => haystack.includes(term)))
+        continue;
 
       let score = 0;
       for (const term of parsedQuery.includeTerms) {
@@ -1333,7 +1462,8 @@
       if (
         !existing ||
         candidate.score > existing.score ||
-        (candidate.score === existing.score && candidate.lastVisitTime > existing.lastVisitTime)
+        (candidate.score === existing.score &&
+          candidate.lastVisitTime > existing.lastVisitTime)
       ) {
         bestByUrl.set(canonical, candidate);
       }
@@ -1363,11 +1493,19 @@
 
     async function checkPermission() {
       try {
-        if (browser && browser.permissions && typeof browser.permissions.contains === "function") {
-          hasPermission = Boolean(await browser.permissions.contains({ permissions: ["history"] }));
+        if (
+          browser &&
+          browser.permissions &&
+          typeof browser.permissions.contains === "function"
+        ) {
+          hasPermission = Boolean(
+            await browser.permissions.contains({ permissions: ["history"] }),
+          );
         } else {
           hasPermission = Boolean(
-            browser && browser.history && typeof browser.history.search === "function",
+            browser &&
+            browser.history &&
+            typeof browser.history.search === "function",
           );
         }
       } catch {
@@ -1387,7 +1525,9 @@
       busy = true;
       try {
         // Firefox requires the request to start inside the click gesture.
-        const request = browser.permissions.request({ permissions: ["history"] });
+        const request = browser.permissions.request({
+          permissions: ["history"],
+        });
         render();
         hasPermission = Boolean(await request);
         if (root.isConnected === false) return;
@@ -1403,13 +1543,19 @@
 
     async function revokeHistoryPermission() {
       if (busy) return;
-      if (!browser || !browser.permissions || typeof browser.permissions.remove !== "function") {
+      if (
+        !browser ||
+        !browser.permissions ||
+        typeof browser.permissions.remove !== "function"
+      ) {
         return;
       }
       busy = true;
       render();
       try {
-        const removed = await browser.permissions.remove({ permissions: ["history"] });
+        const removed = await browser.permissions.remove({
+          permissions: ["history"],
+        });
         if (!removed) throw new Error("Could not revoke history access.");
         if (root.isConnected === false) return;
         hasPermission = false;
@@ -1425,13 +1571,20 @@
         if (root.isConnected === false) return;
         busy = false;
         render();
-        notifyFail(api, formatError(err, "Could not revoke history permission."));
+        notifyFail(
+          api,
+          formatError(err, "Could not revoke history permission."),
+        );
       }
     }
 
     async function runSearch() {
       if (!hasPermission || busy) return;
-      if (!browser || !browser.history || typeof browser.history.search !== "function") {
+      if (
+        !browser ||
+        !browser.history ||
+        typeof browser.history.search !== "function"
+      ) {
         notifyFail(api, "History search is unavailable.");
         return;
       }
@@ -1465,7 +1618,10 @@
         const rawItems = await browser.history.search(searchParams);
         if (root.isConnected === false) return;
 
-        const ranked = filterAndRankHistory(Array.isArray(rawItems) ? rawItems : [], parsed);
+        const ranked = filterAndRankHistory(
+          Array.isArray(rawItems) ? rawItems : [],
+          parsed,
+        );
         const totalMatches = ranked.length;
         results = ranked.slice(0, MAX_HISTORY_RENDER);
         busy = false;
@@ -1487,7 +1643,11 @@
     }
 
     async function openHistoryItem(item) {
-      if (!browser || !browser.tabs || typeof browser.tabs.create !== "function") {
+      if (
+        !browser ||
+        !browser.tabs ||
+        typeof browser.tabs.create !== "function"
+      ) {
         notifyFail(api, "Tabs API cannot open tabs in this context.");
         return;
       }
@@ -1524,7 +1684,10 @@
 
       if (!permissionChecked) {
         container.appendChild(
-          createEl(doc, "div", { className: "muted", text: "Checking history permission..." }),
+          createEl(doc, "div", {
+            className: "muted",
+            text: "Checking history permission...",
+          }),
         );
         root.appendChild(container);
         return;
@@ -1573,7 +1736,8 @@
             on: {
               click: () => openHistoryItem(item),
               keydown: (event) => {
-                if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+                if (event.key !== "ArrowUp" && event.key !== "ArrowDown")
+                  return;
                 event.preventDefault();
                 const next = event.key === "ArrowUp" ? index - 1 : index + 1;
                 (next < 0 ? queryInput : rows[next])?.focus();
@@ -1599,7 +1763,8 @@
         attrs: { "data-field": "query", "aria-label": "Search history" },
         on: {
           keydown: (event) => {
-            if (event.key !== "ArrowDown" || event.isComposing || !rows.length) return;
+            if (event.key !== "ArrowDown" || event.isComposing || !rows.length)
+              return;
             event.preventDefault();
             rows[0].focus();
           },
@@ -1644,8 +1809,12 @@
               }),
             ]),
             createEl(doc, "div", { className: "row history-dates" }, [
-              createEl(doc, "label", { className: "row muted", text: "From" }, [fromInput]),
-              createEl(doc, "label", { className: "row muted", text: "To" }, [toInput]),
+              createEl(doc, "label", { className: "row muted", text: "From" }, [
+                fromInput,
+              ]),
+              createEl(doc, "label", { className: "row muted", text: "To" }, [
+                toInput,
+              ]),
             ]),
           ],
         ),
@@ -1670,7 +1839,9 @@
         ]),
       );
       if (rows.length) {
-        container.appendChild(createEl(doc, "div", { className: "list history-results" }, rows));
+        container.appendChild(
+          createEl(doc, "div", { className: "list history-results" }, rows),
+        );
       }
       root.appendChild(container);
       if (!busy) (rows[0] ?? queryInput).focus();

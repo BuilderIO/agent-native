@@ -1,9 +1,10 @@
 // @effect-diagnostics nodeBuiltinImport:off -- Isolated Zed workspace opener runs in Electron main and helper scripts.
-import { required } from "./required.ts";
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
+
+import { required } from "./required.ts";
 
 export const ZED_OPEN_WORKSPACE_MOD_ID = "open-workspace";
 export const ZED_OPEN_WORKSPACE_TASK_LABEL = "Open workspace";

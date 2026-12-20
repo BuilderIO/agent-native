@@ -19,8 +19,12 @@ function Card({ title, description, footer }: CardProps) {
         fontFamily: "system-ui, sans-serif",
       }}
     >
-      <h3 style={{ margin: "0 0 6px", fontSize: 16, fontWeight: 600 }}>{title}</h3>
-      <p style={{ margin: 0, fontSize: 14, color: "#52525b", lineHeight: 1.5 }}>{description}</p>
+      <h3 style={{ margin: "0 0 6px", fontSize: 16, fontWeight: 600 }}>
+        {title}
+      </h3>
+      <p style={{ margin: 0, fontSize: 14, color: "#52525b", lineHeight: 1.5 }}>
+        {description}
+      </p>
       {footer ? (
         <div
           style={{
@@ -44,7 +48,8 @@ const meta = {
   tags: ["autodocs"],
   args: {
     title: "Design system token",
-    description: "Build and verify isolated component states in your local Storybook.",
+    description:
+      "Build and verify isolated component states in your local Storybook.",
   },
 } satisfies Meta<typeof Card>;
 

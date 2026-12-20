@@ -99,7 +99,8 @@
   const FONTS = {
     default: "",
     sans: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    serif: '"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif',
+    serif:
+      '"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif',
     georgia: 'Georgia, Cambria, "Times New Roman", serif',
     humanist: 'Optima, Candara, "Noto Sans", sans-serif',
     mono: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
@@ -163,7 +164,9 @@
     { id: "large", label: "Larger text" },
     { id: "compact", label: "Compact" },
   ];
-  const RESTYLE_PRESETS = new Set(RESTYLE_PRESET_OPTIONS.map((item) => item.id));
+  const RESTYLE_PRESETS = new Set(
+    RESTYLE_PRESET_OPTIONS.map((item) => item.id),
+  );
 
   const TOGGLE_OPTIONS = [
     { key: "hideSidebars", label: "Hide sidebars" },
@@ -179,7 +182,8 @@
   const IDENT_RE = /^[A-Za-z_][A-Za-z0-9_-]{0,63}$/;
   const SEGMENT_RE =
     /^(?:[a-z][a-z0-9-]{0,31})?(?:#[A-Za-z_][A-Za-z0-9_-]{0,63}|\.[A-Za-z_][A-Za-z0-9_-]{0,63}|:nth-of-type\([1-9][0-9]{0,3}\))*$/;
-  const UNSAFE_CODE_RE = /[{};]|<\/?script|javascript:|@import|url\s*\(|expression\s*\(/i;
+  const UNSAFE_CODE_RE =
+    /[{};]|<\/?script|javascript:|@import|url\s*\(|expression\s*\(/i;
 
   function fnv1aHex(input) {
     let hash = 0x811c9dc5;
@@ -197,7 +201,12 @@
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "")
       .slice(0, 32);
-    return SCRIPT_ID_PREFIX + (slug || "site") + "-" + fnv1aHex(String(matchPattern || ""));
+    return (
+      SCRIPT_ID_PREFIX +
+      (slug || "site") +
+      "-" +
+      fnv1aHex(String(matchPattern || ""))
+    );
   }
 
   function normalizeSite(rawUrl) {
@@ -208,7 +217,8 @@
     } catch {
       return null;
     }
-    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:")
+      return null;
     if (!parsed.hostname) return null;
     // MV3 match patterns forbid ports; origin keeps port isolation in storage.
     const matchPattern = parsed.protocol + "//" + parsed.hostname + "/*";
@@ -255,12 +265,14 @@
     if (!trimmed || trimmed.length > MAX_SELECTOR_LENGTH) return null;
     if (/[{};@\\"'`<>/]/.test(trimmed)) return null;
     const rawSegments = trimmed.split(">");
-    if (rawSegments.length === 0 || rawSegments.length > MAX_SELECTOR_SEGMENTS) return null;
+    if (rawSegments.length === 0 || rawSegments.length > MAX_SELECTOR_SEGMENTS)
+      return null;
     const normalized = [];
     for (let i = 0; i < rawSegments.length; i += 1) {
       const seg = rawSegments[i].trim();
       if (!seg || !SEGMENT_RE.test(seg)) return null;
-      const hasAnchor = /^[a-z]/.test(seg) || seg.includes("#") || seg.includes(".");
+      const hasAnchor =
+        /^[a-z]/.test(seg) || seg.includes("#") || seg.includes(".");
       if (!hasAnchor) return null;
       normalized.push(seg);
     }
@@ -288,11 +300,17 @@
     const base = defaultConfig();
     if (!raw || typeof raw !== "object") return base;
     base.enabled = raw.enabled !== false;
-    if (typeof raw.theme === "string" && Object.prototype.hasOwnProperty.call(THEMES, raw.theme)) {
+    if (
+      typeof raw.theme === "string" &&
+      Object.prototype.hasOwnProperty.call(THEMES, raw.theme)
+    ) {
       base.theme = raw.theme;
     }
     base.accent = normalizeAccent(raw.accent);
-    if (typeof raw.font === "string" && Object.prototype.hasOwnProperty.call(FONTS, raw.font)) {
+    if (
+      typeof raw.font === "string" &&
+      Object.prototype.hasOwnProperty.call(FONTS, raw.font)
+    ) {
       base.font = raw.font;
     }
     base.fontScale = normalizeFontScale(raw.fontScale);
@@ -373,7 +391,9 @@
   }
 
   function configsEqual(a, b) {
-    return JSON.stringify(normalizeConfig(a)) === JSON.stringify(normalizeConfig(b));
+    return (
+      JSON.stringify(normalizeConfig(a)) === JSON.stringify(normalizeConfig(b))
+    );
   }
 
   function resolveAccentColor(accent, scheme) {
@@ -496,21 +516,37 @@
           theme.border +
           " !important; }",
       );
-      rules.push("hr" + uiGuard + " { border-color: " + theme.border + " !important; }");
+      rules.push(
+        "hr" + uiGuard + " { border-color: " + theme.border + " !important; }",
+      );
     }
 
     if (linkColor) {
       rules.push(
-        "a" + uiGuard + ", a" + uiGuard + ":visited { color: " + linkColor + " !important; }",
+        "a" +
+          uiGuard +
+          ", a" +
+          uiGuard +
+          ":visited { color: " +
+          linkColor +
+          " !important; }",
       );
     }
 
     if (accentColor) {
       rules.push(
-        ":focus-visible" + uiGuard + " { outline-color: " + accentColor + " !important; }",
+        ":focus-visible" +
+          uiGuard +
+          " { outline-color: " +
+          accentColor +
+          " !important; }",
       );
       rules.push(
-        "blockquote" + uiGuard + " { border-left-color: " + accentColor + " !important; }",
+        "blockquote" +
+          uiGuard +
+          " { border-left-color: " +
+          accentColor +
+          " !important; }",
       );
       rules.push(
         "::selection { background-color: " +
@@ -781,7 +817,10 @@
             ":hover { opacity: 0.95 !important; filter: none !important; }",
         );
       } else if (rule.preset === "large") {
-        rules.push(sel + " { font-size: 1.2em !important; line-height: 1.6 !important; }");
+        rules.push(
+          sel +
+            " { font-size: 1.2em !important; line-height: 1.6 !important; }",
+        );
       } else if (rule.preset === "compact") {
         rules.push(
           sel +
@@ -802,10 +841,20 @@
     const base = normalizeConfig(currentConfig);
     const text = typeof rawInput === "string" ? rawInput.trim() : "";
     if (!text) {
-      return { changed: false, config: base, applied: [], rejectedReason: "empty" };
+      return {
+        changed: false,
+        config: base,
+        applied: [],
+        rejectedReason: "empty",
+      };
     }
     if (UNSAFE_CODE_RE.test(text)) {
-      return { changed: false, config: base, applied: [], rejectedReason: "css-or-code" };
+      return {
+        changed: false,
+        config: base,
+        applied: [],
+        rejectedReason: "css-or-code",
+      };
     }
 
     const lower = text.toLowerCase();
@@ -813,7 +862,11 @@
     next.enabled = true;
     const applied = [];
 
-    if (/\b(reset|restore original|undo all|clear all|original page|default look)\b/.test(lower)) {
+    if (
+      /\b(reset|restore original|undo all|clear all|original page|default look)\b/.test(
+        lower,
+      )
+    ) {
       const fresh = defaultConfig();
       return {
         changed: !configsEqual(base, fresh),
@@ -832,21 +885,29 @@
       next.theme = "forest";
       applied.push("Forest theme");
       explicitTheme = true;
-    } else if (/\b(midnight|dark mode|dark theme|night mode|night|dark)\b/.test(lower)) {
+    } else if (
+      /\b(midnight|dark mode|dark theme|night mode|night|dark)\b/.test(lower)
+    ) {
       next.theme = "midnight";
       applied.push("Midnight theme");
       explicitTheme = true;
-    } else if (/\b(warm paper|paper|sepia|parchment|cozy|warm|kindle)\b/.test(lower)) {
+    } else if (
+      /\b(warm paper|paper|sepia|parchment|cozy|warm|kindle)\b/.test(lower)
+    ) {
       next.theme = "paper";
       applied.push("Paper theme");
       explicitTheme = true;
     } else if (
-      /\b(nordic|light mode|light theme|daylight|clean light|crisp light|bright)\b/.test(lower)
+      /\b(nordic|light mode|light theme|daylight|clean light|crisp light|bright)\b/.test(
+        lower,
+      )
     ) {
       next.theme = "nordic";
       applied.push("Nordic light theme");
       explicitTheme = true;
-    } else if (/\b(original colors|default theme|original theme)\b/.test(lower)) {
+    } else if (
+      /\b(original colors|default theme|original theme)\b/.test(lower)
+    ) {
       next.theme = "original";
       applied.push("Original theme");
       explicitTheme = true;
@@ -862,7 +923,9 @@
       next.hideBanners = true;
       next.hideSticky = true;
       applied.push("Reading mode");
-    } else if (/\b(focus mode|zen mode|distraction free|minimal)\b/.test(lower)) {
+    } else if (
+      /\b(focus mode|zen mode|distraction free|minimal)\b/.test(lower)
+    ) {
       next.readingWidth = "focus";
       next.hideSidebars = true;
       next.hideBanners = true;
@@ -899,7 +962,9 @@
     if (/\b(default font|original font|site font)\b/.test(lower)) {
       next.font = "default";
       applied.push("Site font");
-    } else if (/\b(sans[- ]?serif|clean sans|modern font|system font|sans)\b/.test(lower)) {
+    } else if (
+      /\b(sans[- ]?serif|clean sans|modern font|system font|sans)\b/.test(lower)
+    ) {
       next.font = "sans";
       applied.push("Clean Sans font");
     } else if (/\b(georgia)\b/.test(lower)) {
@@ -924,11 +989,17 @@
       next.fontScale = normalizeFontScale(Math.max(next.fontScale + 20, 125));
       applied.push("Text size " + next.fontScale + "%");
     } else if (
-      /\b(bigger|larger|increase text|increase font|bigger text|larger font)\b/.test(lower)
+      /\b(bigger|larger|increase text|increase font|bigger text|larger font)\b/.test(
+        lower,
+      )
     ) {
-      next.fontScale = normalizeFontScale(next.fontScale === 100 ? 115 : next.fontScale + 10);
+      next.fontScale = normalizeFontScale(
+        next.fontScale === 100 ? 115 : next.fontScale + 10,
+      );
       applied.push("Text size " + next.fontScale + "%");
-    } else if (/\b(smaller|decrease text|smaller text|smaller font)\b/.test(lower)) {
+    } else if (
+      /\b(smaller|decrease text|smaller text|smaller font)\b/.test(lower)
+    ) {
       next.fontScale = normalizeFontScale(next.fontScale - 10);
       applied.push("Text size " + next.fontScale + "%");
     } else if (/\b(normal size|default size|normal text)\b/.test(lower)) {
@@ -958,7 +1029,9 @@
     if (/\b(narrow|narrower|single column)\b/.test(lower)) {
       next.readingWidth = "narrow";
       applied.push("Narrow column");
-    } else if (/\b(reading width|centered|focus width|medium width)\b/.test(lower)) {
+    } else if (
+      /\b(reading width|centered|focus width|medium width)\b/.test(lower)
+    ) {
       next.readingWidth = "focus";
       applied.push("Focus width");
     } else if (/\b(full width|wider)\b/.test(lower)) {
@@ -972,7 +1045,9 @@
     if (/\b(rounded|soft corners|softer corners)\b/.test(lower)) {
       next.corners = "soft";
       applied.push("Soft corners");
-    } else if (/\b(sharp corners|square corners|flat corners|sharp)\b/.test(lower)) {
+    } else if (
+      /\b(sharp corners|square corners|flat corners|sharp)\b/.test(lower)
+    ) {
       next.corners = "sharp";
       applied.push("Sharp corners");
     }
@@ -988,16 +1063,24 @@
     if (/\b(show|keep|restore)\b[^,.;]*\bsticky\b/.test(lower)) {
       next.hideSticky = false;
       applied.push("Keep sticky bars");
-    } else if (/\bunstick\b|\b(hide|remove|no|stop)\b[^,.;]*\bsticky\b/.test(lower)) {
+    } else if (
+      /\bunstick\b|\b(hide|remove|no|stop)\b[^,.;]*\bsticky\b/.test(lower)
+    ) {
       next.hideSticky = true;
       applied.push("Unstick bars");
     }
 
-    if (/\b(show|keep|restore)\b[^,.;]*\b(banners?|promos?|popups?|ads)\b/.test(lower)) {
+    if (
+      /\b(show|keep|restore)\b[^,.;]*\b(banners?|promos?|popups?|ads)\b/.test(
+        lower,
+      )
+    ) {
       next.hideBanners = false;
       applied.push("Show banners");
     } else if (
-      /\b(hide|remove|no)\b[^,.;]*\b(banners?|promos?|popups?|ads|cookies?)\b/.test(lower)
+      /\b(hide|remove|no)\b[^,.;]*\b(banners?|promos?|popups?|ads|cookies?)\b/.test(
+        lower,
+      )
     ) {
       next.hideBanners = true;
       applied.push("Hide banners");
@@ -1015,7 +1098,9 @@
       next.calmMotion = false;
       applied.push("Allow motion");
     } else if (
-      /\b(calm motion|reduce motion|no animations|stop animations|less motion)\b/.test(lower)
+      /\b(calm motion|reduce motion|no animations|stop animations|less motion)\b/.test(
+        lower,
+      )
     ) {
       next.calmMotion = true;
       applied.push("Calm motion");
@@ -1024,7 +1109,9 @@
     if (/\b(bright images|normal images|bright media)\b/.test(lower)) {
       next.dimMedia = false;
       applied.push("Normal media brightness");
-    } else if (/\b(dim images|dim media|softer images|tone down images)\b/.test(lower)) {
+    } else if (
+      /\b(dim images|dim media|softer images|tone down images)\b/.test(lower)
+    ) {
       next.dimMedia = true;
       applied.push("Dim media");
     }
@@ -1032,13 +1119,20 @@
     if (/\b(restore color|full color|disable grayscale)\b/.test(lower)) {
       next.grayscale = false;
       applied.push("Restore color");
-    } else if (/\b(grayscale|greyscale|black and white|monochrome)\b/.test(lower)) {
+    } else if (
+      /\b(grayscale|greyscale|black and white|monochrome)\b/.test(lower)
+    ) {
       next.grayscale = true;
       applied.push("Grayscale");
     }
 
     if (applied.length === 0) {
-      return { changed: false, config: base, applied: [], rejectedReason: "unrecognized" };
+      return {
+        changed: false,
+        config: base,
+        applied: [],
+        rejectedReason: "unrecognized",
+      };
     }
     return {
       changed: !configsEqual(base, next),
@@ -1055,7 +1149,9 @@
     const items = await browserApi.storage.local.get(STORAGE_KEY);
     const raw = items && items[STORAGE_KEY];
     const sites =
-      raw && raw.sites && typeof raw.sites === "object" ? Object.assign({}, raw.sites) : {};
+      raw && raw.sites && typeof raw.sites === "object"
+        ? Object.assign({}, raw.sites)
+        : {};
     const previews =
       raw && raw.previews && typeof raw.previews === "object"
         ? Object.assign({}, raw.previews)
@@ -1074,7 +1170,12 @@
     });
   }
 
-  function hasOtherSiteForPattern(store, matchPattern, excludeOrigin, requireEnabled) {
+  function hasOtherSiteForPattern(
+    store,
+    matchPattern,
+    excludeOrigin,
+    requireEnabled,
+  ) {
     const sites = (store && store.sites) || {};
     for (const origin of Object.keys(sites)) {
       if (origin === excludeOrigin) continue;
@@ -1089,7 +1190,10 @@
 
   async function sendToTab(browserApi, tabId, payload) {
     const send = async () => {
-      if (!browserApi.tabs || typeof browserApi.tabs.sendMessage !== "function") {
+      if (
+        !browserApi.tabs ||
+        typeof browserApi.tabs.sendMessage !== "function"
+      ) {
         throw new Error("Messaging is unavailable for this tab.");
       }
       return browserApi.tabs.sendMessage(tabId, payload);
@@ -1102,14 +1206,21 @@
     }
     if (browserApi.tabs && typeof browserApi.tabs.get === "function") {
       const liveTab = await browserApi.tabs.get(tabId);
-      const liveSite = liveTab && !liveTab.incognito ? normalizeSite(liveTab.url) : null;
-      if (!liveSite || (payload && payload.origin && liveSite.origin !== payload.origin)) {
+      const liveSite =
+        liveTab && !liveTab.incognito ? normalizeSite(liveTab.url) : null;
+      if (
+        !liveSite ||
+        (payload && payload.origin && liveSite.origin !== payload.origin)
+      ) {
         throw new Error(
           "The tab navigated to a different page. Reopen Site reading styles on the new page.",
         );
       }
     }
-    if (!browserApi.scripting || typeof browserApi.scripting.executeScript !== "function") {
+    if (
+      !browserApi.scripting ||
+      typeof browserApi.scripting.executeScript !== "function"
+    ) {
       throw new Error("Scripting is unavailable in this browser.");
     }
     await browserApi.scripting.executeScript({
@@ -1122,18 +1233,24 @@
   async function syncRegisteredScript(browserApi, site, shouldRegister) {
     const scripting = browserApi && browserApi.scripting;
     if (!scripting) {
-      if (shouldRegister) throw new Error("Content script registration is unavailable.");
+      if (shouldRegister)
+        throw new Error("Content script registration is unavailable.");
       return;
     }
     let existing = [];
     if (typeof scripting.getRegisteredContentScripts === "function") {
       try {
-        existing = (await scripting.getRegisteredContentScripts({ ids: [site.scriptId] })) || [];
+        existing =
+          (await scripting.getRegisteredContentScripts({
+            ids: [site.scriptId],
+          })) || [];
       } catch {
         existing = [];
       }
     }
-    const isRegistered = existing.some((item) => item && item.id === site.scriptId);
+    const isRegistered = existing.some(
+      (item) => item && item.id === site.scriptId,
+    );
     if (shouldRegister) {
       const spec = {
         id: site.scriptId,
@@ -1155,7 +1272,10 @@
       }
       return;
     }
-    if (isRegistered && typeof scripting.unregisterContentScripts === "function") {
+    if (
+      isRegistered &&
+      typeof scripting.unregisterContentScripts === "function"
+    ) {
       await scripting.unregisterContentScripts({ ids: [site.scriptId] });
     }
   }
@@ -1180,7 +1300,11 @@
     const site = tab && !tab.incognito ? normalizeSite(tab.url) : null;
     if (!tab || typeof tab.id !== "number" || !site) {
       root.replaceChildren(
-        el("p", "Open a regular web page to change its reading style.", "muted"),
+        el(
+          "p",
+          "Open a regular web page to change its reading style.",
+          "muted",
+        ),
       );
       return;
     }
@@ -1190,7 +1314,11 @@
 
     let store = await readStore(browser);
     let hasSitePermission = false;
-    if (browser && browser.permissions && typeof browser.permissions.contains === "function") {
+    if (
+      browser &&
+      browser.permissions &&
+      typeof browser.permissions.contains === "function"
+    ) {
       try {
         hasSitePermission = Boolean(
           await browser.permissions.contains({ origins: [site.matchPattern] }),
@@ -1201,7 +1329,9 @@
     }
     if (!panel.isConnected) return;
 
-    let savedConfig = store.sites[site.origin] ? normalizeConfig(store.sites[site.origin]) : null;
+    let savedConfig = store.sites[site.origin]
+      ? normalizeConfig(store.sites[site.origin])
+      : null;
     const previewEntry = store.previews[site.origin];
     const hasMatchingPreview = Boolean(
       previewEntry && previewEntry.tabId === tab.id && previewEntry.config,
@@ -1239,7 +1369,10 @@
       syncUi();
       await persistPreviewState(next);
       if (!next.enabled || isDefaultConfig(next)) {
-        await sendToTab(browser, tab.id, { origin: site.origin, type: "an-redesign:clear" });
+        await sendToTab(browser, tab.id, {
+          origin: site.origin,
+          type: "an-redesign:clear",
+        });
       } else {
         await sendToTab(browser, tab.id, {
           origin: site.origin,
@@ -1272,11 +1405,15 @@
     scaleInput.addEventListener("input", () => {
       scaleLabel.textContent = scaleInput.value + "%";
     });
-    scaleInput.addEventListener("change", () => change("fontScale", scaleInput.value));
+    scaleInput.addEventListener("change", () =>
+      change("fontScale", scaleInput.value),
+    );
     scaleRow.append(scaleInput, scaleLabel);
 
     function change(key, value) {
-      return runAction(() => applyLiveConfig({ ...workingConfig, enabled: true, [key]: value }));
+      return runAction(() =>
+        applyLiveConfig({ ...workingConfig, enabled: true, [key]: value }),
+      );
     }
 
     const fields = new Map();
@@ -1393,18 +1530,31 @@
     cancelPickBtn.addEventListener("click", () =>
       runAction(async () => {
         pickingMode = null;
-        await sendToTab(browser, tab.id, { origin: site.origin, type: "an-redesign:cancel-pick" });
+        await sendToTab(browser, tab.id, {
+          origin: site.origin,
+          type: "an-redesign:cancel-pick",
+        });
         syncUi();
         reportDone("Element picker cancelled.");
       }),
     );
 
-    pickerRow.append(pickHideBtn, pickRestyleBtn, restylePresetSelect, cancelPickBtn);
+    pickerRow.append(
+      pickHideBtn,
+      pickRestyleBtn,
+      restylePresetSelect,
+      cancelPickBtn,
+    );
     const elementsList = el("div", "", "list");
     elementsList.hidden = true;
     elementsSection.append(elementsHeading, pickerRow, elementsList);
 
-    more.append(el("summary", "More options"), layout, toggles, elementsSection);
+    more.append(
+      el("summary", "More options"),
+      layout,
+      toggles,
+      elementsSection,
+    );
 
     const actions = el("div", "", "row actions");
     const saveBtn = el("button", "Save for site", "primary");
@@ -1416,19 +1566,30 @@
         }
         // Request single-site permission before any await to preserve Firefox user-gesture context.
         if (!hasSitePermission) {
-          if (!browser.permissions || typeof browser.permissions.request !== "function") {
-            throw new Error("Site permissions API is unavailable in this browser.");
+          if (
+            !browser.permissions ||
+            typeof browser.permissions.request !== "function"
+          ) {
+            throw new Error(
+              "Site permissions API is unavailable in this browser.",
+            );
           }
-          const granted = await browser.permissions.request({ origins: [site.matchPattern] });
+          const granted = await browser.permissions.request({
+            origins: [site.matchPattern],
+          });
           if (!granted) {
             reportDone("Allow access to this site to save changes.");
             return;
           }
           hasSitePermission = true;
         }
-        const saved = normalizeConfig(Object.assign({}, workingConfig, { enabled: true }));
+        const saved = normalizeConfig(
+          Object.assign({}, workingConfig, { enabled: true }),
+        );
         store = await readStore(browser);
-        store.sites[site.origin] = Object.assign({}, saved, { updatedAt: Date.now() });
+        store.sites[site.origin] = Object.assign({}, saved, {
+          updatedAt: Date.now(),
+        });
         delete store.previews[site.origin];
         await writeStore(browser, store);
         await syncRegisteredScript(browser, site, true);
@@ -1452,7 +1613,9 @@
         if (!savedConfig) return;
         const nextEnabled = !savedConfig.enabled;
         if (nextEnabled && !hasSitePermission) {
-          const granted = await browser.permissions.request({ origins: [site.matchPattern] });
+          const granted = await browser.permissions.request({
+            origins: [site.matchPattern],
+          });
           if (!granted) {
             reportDone("Allow access to this site to resume.");
             return;
@@ -1463,13 +1626,16 @@
           Object.assign({}, savedConfig, { enabled: nextEnabled }),
         );
         store = await readStore(browser);
-        store.sites[site.origin] = Object.assign({}, updatedSaved, { updatedAt: Date.now() });
+        store.sites[site.origin] = Object.assign({}, updatedSaved, {
+          updatedAt: Date.now(),
+        });
         delete store.previews[site.origin];
         await writeStore(browser, store);
         savedConfig = updatedSaved;
         workingConfig = normalizeConfig(updatedSaved);
         const keepScript =
-          nextEnabled || hasOtherSiteForPattern(store, site.matchPattern, site.origin, true);
+          nextEnabled ||
+          hasOtherSiteForPattern(store, site.matchPattern, site.origin, true);
         await syncRegisteredScript(browser, site, keepScript);
         if (nextEnabled) {
           await sendToTab(browser, tab.id, {
@@ -1478,7 +1644,10 @@
             config: workingConfig,
           });
         } else {
-          await sendToTab(browser, tab.id, { origin: site.origin, type: "an-redesign:clear" });
+          await sendToTab(browser, tab.id, {
+            origin: site.origin,
+            type: "an-redesign:clear",
+          });
         }
         syncUi();
         reportDone("");
@@ -1499,11 +1668,21 @@
         workingConfig = defaultConfig();
         pickingMode = null;
 
-        const otherEnabled = hasOtherSiteForPattern(store, site.matchPattern, site.origin, true);
+        const otherEnabled = hasOtherSiteForPattern(
+          store,
+          site.matchPattern,
+          site.origin,
+          true,
+        );
         if (!otherEnabled) {
           await syncRegisteredScript(browser, site, false);
         }
-        const otherSaved = hasOtherSiteForPattern(store, site.matchPattern, site.origin, false);
+        const otherSaved = hasOtherSiteForPattern(
+          store,
+          site.matchPattern,
+          site.origin,
+          false,
+        );
         if (
           hadSavedStyle &&
           !otherSaved &&
@@ -1518,7 +1697,10 @@
             // Keep state consistent even if browser rejects optional permission removal.
           }
         }
-        await sendToTab(browser, tab.id, { origin: site.origin, type: "an-redesign:clear" });
+        await sendToTab(browser, tab.id, {
+          origin: site.origin,
+          type: "an-redesign:clear",
+        });
         syncUi();
         reportDone("");
       }),
@@ -1530,7 +1712,9 @@
     function renderElementsList() {
       const items = workingConfig.elements;
       elementsHeading.textContent =
-        items.length > 0 ? "Page elements (" + items.length + ")" : "Page elements";
+        items.length > 0
+          ? "Page elements (" + items.length + ")"
+          : "Page elements";
       elementsList.hidden = items.length === 0;
       elementsList.replaceChildren();
       for (const item of items) {
@@ -1543,10 +1727,17 @@
         meta.style.flex = "1";
         meta.append(
           el("span", item.label),
-          el("small", item.action === "hide" ? "Hidden" : presetLabel(item.preset), "muted"),
+          el(
+            "small",
+            item.action === "hide" ? "Hidden" : presetLabel(item.preset),
+            "muted",
+          ),
         );
 
-        const modeBtn = el("button", item.action === "hide" ? "Restyle" : "Hide");
+        const modeBtn = el(
+          "button",
+          item.action === "hide" ? "Restyle" : "Hide",
+        );
         modeBtn.type = "button";
         modeBtn.style.padding = "4px 8px";
         modeBtn.addEventListener("click", () =>
@@ -1556,7 +1747,10 @@
               entry.selector === item.selector
                 ? Object.assign({}, entry, {
                     action: nextAction,
-                    preset: nextAction === "restyle" ? selectedRestylePreset : entry.preset,
+                    preset:
+                      nextAction === "restyle"
+                        ? selectedRestylePreset
+                        : entry.preset,
                   })
                 : entry,
             );
@@ -1566,7 +1760,9 @@
             });
             await applyLiveConfig(
               next,
-              (nextAction === "hide" ? "Hidden " : "Restyled ") + item.label + ".",
+              (nextAction === "hide" ? "Hidden " : "Restyled ") +
+                item.label +
+                ".",
             );
           }),
         );
@@ -1579,7 +1775,9 @@
             const nextElements = workingConfig.elements.filter(
               (entry) => entry.selector !== item.selector,
             );
-            const next = Object.assign({}, workingConfig, { elements: nextElements });
+            const next = Object.assign({}, workingConfig, {
+              elements: nextElements,
+            });
             await applyLiveConfig(next, "Restored " + item.label + ".");
           }),
         );
@@ -1613,8 +1811,14 @@
         if (field.type === "checkbox") field.checked = workingConfig[key];
         else field.value = workingConfig[key];
       }
-      pickHideBtn.setAttribute("aria-selected", pickingMode === "hide" ? "true" : "false");
-      pickRestyleBtn.setAttribute("aria-selected", pickingMode === "restyle" ? "true" : "false");
+      pickHideBtn.setAttribute(
+        "aria-selected",
+        pickingMode === "hide" ? "true" : "false",
+      );
+      pickRestyleBtn.setAttribute(
+        "aria-selected",
+        pickingMode === "restyle" ? "true" : "false",
+      );
       cancelPickBtn.hidden = !pickingMode;
 
       renderElementsList();
@@ -1622,7 +1826,9 @@
       resetBtn.hidden = !savedConfig && isDefault;
       saveBtn.hidden = !!savedConfig && !dirty && !needsPermission;
       saveBtn.disabled = isDefault;
-      saveBtn.textContent = needsPermission ? "Allow access and save" : "Save for site";
+      saveBtn.textContent = needsPermission
+        ? "Allow access and save"
+        : "Save for site";
       pauseBtn.hidden = !saveBtn.hidden;
       pauseBtn.textContent = savedConfig?.enabled ? "Pause" : "Resume";
     }
@@ -1650,11 +1856,15 @@
           nextStore.sites && nextStore.sites[site.origin]
             ? normalizeConfig(nextStore.sites[site.origin])
             : null;
-        const nextPreview = nextStore.previews && nextStore.previews[site.origin];
+        const nextPreview =
+          nextStore.previews && nextStore.previews[site.origin];
         savedConfig = nextSaved;
         if (nextPreview && nextPreview.tabId === tab.id && nextPreview.config) {
           const nextWorking = normalizeConfig(nextPreview.config);
-          if (JSON.stringify(nextWorking.elements) !== JSON.stringify(workingConfig.elements)) {
+          if (
+            JSON.stringify(nextWorking.elements) !==
+            JSON.stringify(workingConfig.elements)
+          ) {
             pickingMode = null;
           }
           workingConfig = nextWorking;

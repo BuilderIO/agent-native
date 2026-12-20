@@ -179,7 +179,7 @@ async function isExecutableFile(filePath: string): Promise<boolean> {
     await NodeFSP.access(filePath, NodeFSP.constants.X_OK);
     const stat = await NodeFSP.stat(filePath);
     return stat.isFile();
-  // coercion-ok: An unavailable CLI or unreadable configuration cannot establish provider availability.
+    // coercion-ok: An unavailable CLI or unreadable configuration cannot establish provider availability.
   } catch {
     return false;
   }
@@ -224,7 +224,7 @@ async function hasJsonKey(
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed))
       return false;
     return predicate(parsed as Record<string, unknown>);
-  // coercion-ok: An unavailable CLI or unreadable configuration cannot establish provider availability.
+    // coercion-ok: An unavailable CLI or unreadable configuration cannot establish provider availability.
   } catch {
     return false;
   }
@@ -373,7 +373,7 @@ function extractClaudeLineText(
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed))
       return null;
     msg = parsed as Record<string, unknown>;
-  // coercion-ok: An invalid streaming line is not a provider event.
+    // coercion-ok: An invalid streaming line is not a provider event.
   } catch {
     return null;
   }
@@ -452,7 +452,7 @@ function extractCodexLineText(
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed))
       return null;
     event = parsed as Record<string, unknown>;
-  // coercion-ok: An invalid streaming line is not a provider event.
+    // coercion-ok: An invalid streaming line is not a provider event.
   } catch {
     return null;
   }

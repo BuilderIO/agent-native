@@ -11,7 +11,11 @@ import * as NodePath from "node:path";
 
 interface SourceSpec {
   readonly id: string;
-  readonly license: { readonly spdx: string; readonly file: string; readonly sha256: string };
+  readonly license: {
+    readonly spdx: string;
+    readonly file: string;
+    readonly sha256: string;
+  };
   readonly upstream: {
     readonly repository: string;
     readonly tag: string;
@@ -20,7 +24,10 @@ interface SourceSpec {
     readonly tarballSha256: string;
     readonly engine: { readonly product: string; readonly version: string };
   };
-  readonly patches: readonly { readonly name: string; readonly sha256: string }[];
+  readonly patches: readonly {
+    readonly name: string;
+    readonly sha256: string;
+  }[];
 }
 
 const MOD_DIR = import.meta.dirname;
@@ -28,7 +35,9 @@ const SPEC_PATH = NodePath.join(MOD_DIR, "source.json");
 const SPEC = JSON.parse(NodeFS.readFileSync(SPEC_PATH, "utf8")) as SourceSpec;
 
 function sha256File(filePath: string): string {
-  return NodeCrypto.createHash("sha256").update(NodeFS.readFileSync(filePath)).digest("hex");
+  return NodeCrypto.createHash("sha256")
+    .update(NodeFS.readFileSync(filePath))
+    .digest("hex");
 }
 
 function run(
@@ -45,8 +54,12 @@ function run(
 }
 
 function compileFfprefs(zenRoot: string, cargoTargetDir: string) {
-  NodeFS.mkdirSync(NodePath.join(zenRoot, "engine/modules/libpref/init"), { recursive: true });
-  NodeFS.mkdirSync(NodePath.join(zenRoot, "engine/browser/app/profile"), { recursive: true });
+  NodeFS.mkdirSync(NodePath.join(zenRoot, "engine/modules/libpref/init"), {
+    recursive: true,
+  });
+  NodeFS.mkdirSync(NodePath.join(zenRoot, "engine/browser/app/profile"), {
+    recursive: true,
+  });
   run("cargo", ["run", "--quiet", "--bin", "ffprefs", "--", "../../"], {
     cwd: NodePath.join(zenRoot, "tools/ffprefs"),
     env: { ...process.env, CARGO_TARGET_DIR: cargoTargetDir },
@@ -85,16 +98,29 @@ async function main() {
   );
   const patchEntry = required(SPEC.patches[0]);
   const patchPath = NodePath.join(MOD_DIR, patchEntry.name);
-  NodeAssert.equal(sha256File(patchPath), patchEntry.sha256, `${patchEntry.name} SHA-256 mismatch`);
+  NodeAssert.equal(
+    sha256File(patchPath),
+    patchEntry.sha256,
+    `${patchEntry.name} SHA-256 mismatch`,
+  );
 
-  const work = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "zen-1.26b-verify-"));
+  const work = NodeFS.mkdtempSync(
+    NodePath.join(NodeOS.tmpdir(), "zen-1.26b-verify-"),
+  );
   const cargoTargetDir = NodePath.join(work, "ffprefs-target");
   const zenRoot = NodePath.join(work, "src");
   const tarballPath = tarballArg ?? NodePath.join(work, "zen-1.26b.tar.gz");
 
   try {
     if (!tarballArg) {
-      run("curl", ["-fsSL", "--retry", "3", SPEC.upstream.tarballUrl, "-o", tarballPath]);
+      run("curl", [
+        "-fsSL",
+        "--retry",
+        "3",
+        SPEC.upstream.tarballUrl,
+        "-o",
+        tarballPath,
+      ]);
     }
     const actualTarballSha = sha256File(tarballPath);
     NodeAssert.equal(
@@ -114,7 +140,10 @@ async function main() {
       brands: { release: { release: { displayVersion: string } } };
       license: { licenseType: string };
     };
-    NodeAssert.equal(surfer.brands.release.release.displayVersion, SPEC.upstream.tag);
+    NodeAssert.equal(
+      surfer.brands.release.release.displayVersion,
+      SPEC.upstream.tag,
+    );
     NodeAssert.equal(surfer.version.product, SPEC.upstream.engine.product);
     NodeAssert.equal(surfer.version.version, SPEC.upstream.engine.version);
     NodeAssert.equal(surfer.license.licenseType, SPEC.license.spdx);
@@ -136,8 +165,12 @@ async function main() {
       }
       const prefs = compileFfprefs(zenRoot, cargoTargetDir);
       return {
-        tokens: sha256File(NodePath.join(cwd, "src/zen/common/styles/zen-tokens.css")),
-        studio: sha256File(NodePath.join(cwd, "src/zen/tokens/tokens-studio.json")),
+        tokens: sha256File(
+          NodePath.join(cwd, "src/zen/common/styles/zen-tokens.css"),
+        ),
+        studio: sha256File(
+          NodePath.join(cwd, "src/zen/tokens/tokens-studio.json"),
+        ),
         prefs: sha256File(prefs.zenJsPath),
         staticPrefs: sha256File(prefs.staticPrefsPath),
         compact: NodeFS.readFileSync(prefs.zenJsPath, "utf8").includes(

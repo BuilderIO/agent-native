@@ -81,7 +81,8 @@
   const FONTS = {
     default: "",
     sans: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    serif: '"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif',
+    serif:
+      '"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif',
     georgia: 'Georgia, Cambria, "Times New Roman", serif',
     humanist: 'Optima, Candara, "Noto Sans", sans-serif',
     mono: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
@@ -103,7 +104,13 @@
 
   const DENSITIES = new Set(["default", "compact", "roomy"]);
   const CORNERS = new Set(["default", "soft", "sharp"]);
-  const RESTYLE_PRESETS = new Set(["card", "highlight", "muted", "large", "compact"]);
+  const RESTYLE_PRESETS = new Set([
+    "card",
+    "highlight",
+    "muted",
+    "large",
+    "compact",
+  ]);
   const HEX_COLOR_RE = /^#[0-9a-f]{6}$/i;
   const TAG_RE = /^[a-z][a-z0-9-]{0,31}$/;
   const IDENT_RE = /^[A-Za-z_][A-Za-z0-9_-]{0,63}$/;
@@ -144,12 +151,14 @@
     if (!trimmed || trimmed.length > MAX_SELECTOR_LENGTH) return null;
     if (/[{};@\\"'`<>/]/.test(trimmed)) return null;
     const rawSegments = trimmed.split(">");
-    if (rawSegments.length === 0 || rawSegments.length > MAX_SELECTOR_SEGMENTS) return null;
+    if (rawSegments.length === 0 || rawSegments.length > MAX_SELECTOR_SEGMENTS)
+      return null;
     const normalized = [];
     for (let i = 0; i < rawSegments.length; i += 1) {
       const seg = rawSegments[i].trim();
       if (!seg || !SEGMENT_RE.test(seg)) return null;
-      const hasAnchor = /^[a-z]/.test(seg) || seg.includes("#") || seg.includes(".");
+      const hasAnchor =
+        /^[a-z]/.test(seg) || seg.includes("#") || seg.includes(".");
       if (!hasAnchor) return null;
       normalized.push(seg);
     }
@@ -177,11 +186,17 @@
     const base = defaultConfig();
     if (!raw || typeof raw !== "object") return base;
     base.enabled = raw.enabled !== false;
-    if (typeof raw.theme === "string" && Object.prototype.hasOwnProperty.call(THEMES, raw.theme)) {
+    if (
+      typeof raw.theme === "string" &&
+      Object.prototype.hasOwnProperty.call(THEMES, raw.theme)
+    ) {
       base.theme = raw.theme;
     }
     base.accent = normalizeAccent(raw.accent);
-    if (typeof raw.font === "string" && Object.prototype.hasOwnProperty.call(FONTS, raw.font)) {
+    if (
+      typeof raw.font === "string" &&
+      Object.prototype.hasOwnProperty.call(FONTS, raw.font)
+    ) {
       base.font = raw.font;
     }
     base.fontScale = normalizeFontScale(raw.fontScale);
@@ -381,21 +396,37 @@
           theme.border +
           " !important; }",
       );
-      rules.push("hr" + uiGuard + " { border-color: " + theme.border + " !important; }");
+      rules.push(
+        "hr" + uiGuard + " { border-color: " + theme.border + " !important; }",
+      );
     }
 
     if (linkColor) {
       rules.push(
-        "a" + uiGuard + ", a" + uiGuard + ":visited { color: " + linkColor + " !important; }",
+        "a" +
+          uiGuard +
+          ", a" +
+          uiGuard +
+          ":visited { color: " +
+          linkColor +
+          " !important; }",
       );
     }
 
     if (accentColor) {
       rules.push(
-        ":focus-visible" + uiGuard + " { outline-color: " + accentColor + " !important; }",
+        ":focus-visible" +
+          uiGuard +
+          " { outline-color: " +
+          accentColor +
+          " !important; }",
       );
       rules.push(
-        "blockquote" + uiGuard + " { border-left-color: " + accentColor + " !important; }",
+        "blockquote" +
+          uiGuard +
+          " { border-left-color: " +
+          accentColor +
+          " !important; }",
       );
       rules.push(
         "::selection { background-color: " +
@@ -666,7 +697,10 @@
             ":hover { opacity: 0.95 !important; filter: none !important; }",
         );
       } else if (rule.preset === "large") {
-        rules.push(sel + " { font-size: 1.2em !important; line-height: 1.6 !important; }");
+        rules.push(
+          sel +
+            " { font-size: 1.2em !important; line-height: 1.6 !important; }",
+        );
       } else if (rule.preset === "compact") {
         rules.push(
           sel +
@@ -732,14 +766,18 @@
     }
     let cur = node;
     while (cur) {
-      if (typeof cur.getAttribute === "function" && cur.getAttribute(UI_ATTR)) return true;
+      if (typeof cur.getAttribute === "function" && cur.getAttribute(UI_ATTR))
+        return true;
       cur = cur.parentElement || cur.parentNode || null;
     }
     return false;
   }
 
   function queryMatchCount(selector) {
-    if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") {
+    if (
+      typeof document === "undefined" ||
+      typeof document.querySelectorAll !== "function"
+    ) {
       return 1;
     }
     try {
@@ -770,7 +808,8 @@
     const tag = String(el.tagName || "").toLowerCase();
     let count = 0;
     for (let i = 0; i < parent.children.length; i += 1) {
-      if (String(parent.children[i].tagName || "").toLowerCase() === tag) count += 1;
+      if (String(parent.children[i].tagName || "").toLowerCase() === tag)
+        count += 1;
     }
     return count;
   }
@@ -837,24 +876,32 @@
 
   function describeElement(el) {
     if (!el || typeof el !== "object") return "Element";
-    const aria = typeof el.getAttribute === "function" ? el.getAttribute("aria-label") : null;
+    const aria =
+      typeof el.getAttribute === "function"
+        ? el.getAttribute("aria-label")
+        : null;
     if (aria && aria.trim()) return sanitizeLabel(aria);
     const tag = String(el.tagName || "element").toLowerCase();
-    const id = typeof el.id === "string" && el.id.trim() ? "#" + el.id.trim() : "";
+    const id =
+      typeof el.id === "string" && el.id.trim() ? "#" + el.id.trim() : "";
     const text =
-      typeof el.textContent === "string" ? el.textContent.replace(/\s+/g, " ").trim() : "";
+      typeof el.textContent === "string"
+        ? el.textContent.replace(/\s+/g, " ").trim()
+        : "";
     if (text && text.length <= 32) {
       return sanitizeLabel(tag + ": " + text);
     }
     if (id) return sanitizeLabel(tag + id);
-    const role = typeof el.getAttribute === "function" ? el.getAttribute("role") : null;
+    const role =
+      typeof el.getAttribute === "function" ? el.getAttribute("role") : null;
     if (role && role.trim()) return sanitizeLabel(role + " (" + tag + ")");
     return sanitizeLabel(tag);
   }
 
   function currentOrigin() {
     if (typeof location === "undefined" || !location) return "";
-    if (location.protocol !== "http:" && location.protocol !== "https:") return "";
+    if (location.protocol !== "http:" && location.protocol !== "https:")
+      return "";
     return location.origin || "";
   }
 
@@ -870,7 +917,9 @@
   function ensureStyleNode() {
     if (typeof document === "undefined") return null;
     let style =
-      typeof document.getElementById === "function" ? document.getElementById(STYLE_ID) : null;
+      typeof document.getElementById === "function"
+        ? document.getElementById(STYLE_ID)
+        : null;
     if (!style) {
       style = document.createElement("style");
       style.id = STYLE_ID;
@@ -891,7 +940,9 @@
     }
     if (!css) {
       const existing =
-        typeof document.getElementById === "function" ? document.getElementById(STYLE_ID) : null;
+        typeof document.getElementById === "function"
+          ? document.getElementById(STYLE_ID)
+          : null;
       if (existing && typeof existing.remove === "function") {
         existing.remove();
       }
@@ -921,8 +972,12 @@
         items && items[STORAGE_KEY] && typeof items[STORAGE_KEY] === "object"
           ? items[STORAGE_KEY]
           : { version: 1, sites: {}, previews: {} };
-      const sites = store.sites && typeof store.sites === "object" ? store.sites : {};
-      const previews = store.previews && typeof store.previews === "object" ? store.previews : {};
+      const sites =
+        store.sites && typeof store.sites === "object" ? store.sites : {};
+      const previews =
+        store.previews && typeof store.previews === "object"
+          ? store.previews
+          : {};
       previews[origin] = {
         tabId: typeof tabId === "number" ? tabId : null,
         config: normalizeConfig(config),
@@ -976,7 +1031,8 @@
         font: "inherit",
       });
       undoBtn.addEventListener("click", (event) => {
-        if (event && typeof event.stopPropagation === "function") event.stopPropagation();
+        if (event && typeof event.stopPropagation === "function")
+          event.stopPropagation();
         dismissToast();
         onUndo();
       });
@@ -998,14 +1054,17 @@
       font: "inherit",
     });
     closeBtn.addEventListener("click", (event) => {
-      if (event && typeof event.stopPropagation === "function") event.stopPropagation();
+      if (event && typeof event.stopPropagation === "function")
+        event.stopPropagation();
       dismissToast();
     });
     bar.appendChild(closeBtn);
 
     document.documentElement.appendChild(bar);
     const timerId =
-      typeof setTimeout === "function" ? setTimeout(() => dismissToast(), 6000) : null;
+      typeof setTimeout === "function"
+        ? setTimeout(() => dismissToast(), 6000)
+        : null;
     toastState = { node: bar, timerId };
   }
 
@@ -1013,7 +1072,10 @@
     if (!pickerState) return { ok: true, picking: false };
     const state = pickerState;
     pickerState = null;
-    if (typeof document !== "undefined" && typeof document.removeEventListener === "function") {
+    if (
+      typeof document !== "undefined" &&
+      typeof document.removeEventListener === "function"
+    ) {
       document.removeEventListener("mousemove", state.onMove, true);
       document.removeEventListener("click", state.onClick, true);
       document.removeEventListener("keydown", state.onKeyDown, true);
@@ -1030,11 +1092,14 @@
     }
     const mode = options && options.mode === "restyle" ? "restyle" : "hide";
     const preset =
-      options && typeof options.preset === "string" && RESTYLE_PRESETS.has(options.preset)
+      options &&
+      typeof options.preset === "string" &&
+      RESTYLE_PRESETS.has(options.preset)
         ? options.preset
         : "card";
     const origin = (options && options.origin) || currentOrigin();
-    const tabId = options && typeof options.tabId === "number" ? options.tabId : null;
+    const tabId =
+      options && typeof options.tabId === "number" ? options.tabId : null;
     const baseConfig = normalizeConfig(
       options && options.baseConfig ? options.baseConfig : activeConfig,
     );
@@ -1079,7 +1144,9 @@
     const hudText = document.createElement("span");
     hudText.setAttribute(UI_ATTR, "hud-label");
     hudText.textContent =
-      mode === "hide" ? "Click any element to hide it" : "Click any element to restyle it";
+      mode === "hide"
+        ? "Click any element to hide it"
+        : "Click any element to restyle it";
 
     const cancelBtn = document.createElement("button");
     cancelBtn.type = "button";
@@ -1095,8 +1162,10 @@
       font: "inherit",
     });
     cancelBtn.addEventListener("click", (event) => {
-      if (event && typeof event.preventDefault === "function") event.preventDefault();
-      if (event && typeof event.stopPropagation === "function") event.stopPropagation();
+      if (event && typeof event.preventDefault === "function")
+        event.preventDefault();
+      if (event && typeof event.stopPropagation === "function")
+        event.stopPropagation();
       cancelPicker();
     });
 
@@ -1124,7 +1193,8 @@
         box.style.height = rect.height + "px";
         box.style.display = "block";
       }
-      hudText.textContent = (mode === "hide" ? "Hide: " : "Restyle: ") + describeElement(target);
+      hudText.textContent =
+        (mode === "hide" ? "Hide: " : "Restyle: ") + describeElement(target);
     }
 
     function onClick(event) {
@@ -1132,18 +1202,23 @@
       if (!target || isOwnUi(target)) return;
       if (typeof event.preventDefault === "function") event.preventDefault();
       if (typeof event.stopPropagation === "function") event.stopPropagation();
-      if (typeof event.stopImmediatePropagation === "function") event.stopImmediatePropagation();
+      if (typeof event.stopImmediatePropagation === "function")
+        event.stopImmediatePropagation();
 
       const selector = buildSafeSelector(target);
       cancelPicker();
       if (!selector) {
-        showToast("That area cannot be selected directly. Try a specific block.");
+        showToast(
+          "That area cannot be selected directly. Try a specific block.",
+        );
         return;
       }
 
       const label = describeElement(target);
       const prevConfig = normalizeConfig(baseConfig);
-      const nextElements = prevConfig.elements.filter((item) => item.selector !== selector);
+      const nextElements = prevConfig.elements.filter(
+        (item) => item.selector !== selector,
+      );
       const ruleId = "el-" + (nextElements.length + 1);
       nextElements.push({
         id: ruleId,
@@ -1214,7 +1289,11 @@
     ) {
       return undefined;
     }
-    if (!message || typeof message !== "object" || typeof message.type !== "string") {
+    if (
+      !message ||
+      typeof message !== "object" ||
+      typeof message.type !== "string"
+    ) {
       return undefined;
     }
     if (!message.type.startsWith("an-redesign:")) return undefined;
@@ -1258,10 +1337,15 @@
     ext.runtime.onMessage.addListener(handleMessage);
   }
 
-  if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+  if (
+    typeof document !== "undefined" &&
+    typeof document.addEventListener === "function"
+  ) {
     document.addEventListener("DOMContentLoaded", () => {
       const style =
-        typeof document.getElementById === "function" ? document.getElementById(STYLE_ID) : null;
+        typeof document.getElementById === "function"
+          ? document.getElementById(STYLE_ID)
+          : null;
       if (style && document.head && style.parentNode !== document.head) {
         document.head.appendChild(style);
       }

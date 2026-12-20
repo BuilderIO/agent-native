@@ -3,6 +3,7 @@ import {
   agentInbox as inbox,
   browserElementPicker as picker,
 } from "./PackagedT3.ts";
+import { T3_GUEST_PREVIEW_CAPABILITY } from "./previewCapability.ts";
 import pickerV1 from "./reviewed-t3/browser-element-picker-v1.json" with { type: "json" };
 import previousInbox from "./reviewed-t3/inbox-v1.json" with { type: "json" };
 import inboxV2 from "./reviewed-t3/inbox-v2.json" with { type: "json" };
@@ -15,7 +16,6 @@ import sidebarV5 from "./reviewed-t3/simple-sidebar-v5.json" with { type: "json"
 import sidebarV6 from "./reviewed-t3/simple-sidebar-v6.json" with { type: "json" };
 import sidebarV7 from "./reviewed-t3/simple-sidebar-v7.json" with { type: "json" };
 import { sourcePackages } from "./sourcePackages.ts";
-import { T3_GUEST_PREVIEW_CAPABILITY } from "./previewCapability.ts";
 
 const previousSidebarId =
   "4a3008eb62bf76e4f0ca95a1c4abf3e26062bbca679b81e6251fa34243dca5e6";

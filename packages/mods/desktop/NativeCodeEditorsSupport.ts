@@ -1,5 +1,4 @@
 // @effect-diagnostics nodeBuiltinImport:off -- Code editor profile sync runs inside Electron main.
-import { required } from "./required.ts";
 import * as NodeCrypto from "node:crypto";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
@@ -14,6 +13,7 @@ import type {
   NativeExternalProfileCleanupResult,
   NativeExternalStoredState,
 } from "./nativeTypes.ts";
+import { required } from "./required.ts";
 
 export type NativeCodeEditorAppId = "lapce" | "codeedit";
 
@@ -716,7 +716,7 @@ function parseTomlScalar(rawValue: string): ScalarPrefValue | undefined {
     try {
       const parsed = JSON.parse(trimmed) as unknown;
       if (typeof parsed === "string") return parsed;
-    // coercion-ok: Invalid quoted keys are rejected by the layout parser.
+      // coercion-ok: Invalid quoted keys are rejected by the layout parser.
     } catch {
       return undefined;
     }
@@ -932,21 +932,23 @@ function serializeTomlLines(lines: readonly string[]): string {
   for (const line of lines) {
     if (
       line.trim() === "" &&
-      (cleaned.length === 0 || required(cleaned[cleaned.length - 1]).trim() === "")
+      (cleaned.length === 0 ||
+        required(cleaned[cleaned.length - 1]).trim() === "")
     ) {
       continue;
     }
     cleaned.push(line);
   }
-  while (cleaned.length > 0 && required(cleaned[cleaned.length - 1]).trim() === "") {
+  while (
+    cleaned.length > 0 &&
+    required(cleaned[cleaned.length - 1]).trim() === ""
+  ) {
     cleaned.pop();
   }
   return cleaned.length > 0 ? `${cleaned.join("\n")}\n` : "";
 }
 
-function expandLapceLayoutToToml(
-  layout: LapceLayoutSettings,
-): Map<
+function expandLapceLayoutToToml(layout: LapceLayoutSettings): Map<
   string,
   {
     readonly section: string;

@@ -23,13 +23,28 @@
           aria-label="Viewport preset"
           hidden
         >
-          <button type="button" class="vp-btn" data-viewport="mobile" aria-pressed="false">
+          <button
+            type="button"
+            class="vp-btn"
+            data-viewport="mobile"
+            aria-pressed="false"
+          >
             390px
           </button>
-          <button type="button" class="vp-btn" data-viewport="tablet" aria-pressed="false">
+          <button
+            type="button"
+            class="vp-btn"
+            data-viewport="tablet"
+            aria-pressed="false"
+          >
             768px
           </button>
-          <button type="button" class="vp-btn" data-viewport="desktop" aria-pressed="true">
+          <button
+            type="button"
+            class="vp-btn"
+            data-viewport="desktop"
+            aria-pressed="true"
+          >
             Full
           </button>
           <button
@@ -41,9 +56,15 @@
             Check fit
           </button>
         </div>
-        <button type="button" class="btn btn-subtle" id="bar-dock-btn">Dock bottom</button>
-        <button type="button" class="btn btn-subtle" id="bar-reload-btn">Reload</button>
-        <button type="button" class="btn btn-danger" id="bar-disconnect-btn">Disconnect</button>
+        <button type="button" class="btn btn-subtle" id="bar-dock-btn">
+          Dock bottom
+        </button>
+        <button type="button" class="btn btn-subtle" id="bar-reload-btn">
+          Reload
+        </button>
+        <button type="button" class="btn btn-danger" id="bar-disconnect-btn">
+          Disconnect
+        </button>
       </div>
     </header>
 
@@ -52,7 +73,8 @@
         <div class="card-head">
           <h1>Chrome DevTools</h1>
           <p class="subtitle">
-            Inspect a local development page in an isolated session using Chromium DevTools.
+            Inspect a local development page in an isolated session using
+            Chromium DevTools.
           </p>
         </div>
 
@@ -65,8 +87,14 @@
             </div>
           </div>
           <div class="active-banner-actions">
-            <button type="button" class="btn btn-subtle" id="window-reload-btn">Reload</button>
-            <button type="button" class="btn btn-danger" id="window-disconnect-btn">
+            <button type="button" class="btn btn-subtle" id="window-reload-btn">
+              Reload
+            </button>
+            <button
+              type="button"
+              class="btn btn-danger"
+              id="window-disconnect-btn"
+            >
               Close window
             </button>
           </div>
@@ -88,16 +116,32 @@
           </label>
 
           <div class="preset-row" id="quick-ports-row" hidden>
-            <button type="button" class="preset-chip" data-preset-url="http://localhost:5173">
+            <button
+              type="button"
+              class="preset-chip"
+              data-preset-url="http://localhost:5173"
+            >
               Vite :5173
             </button>
-            <button type="button" class="preset-chip" data-preset-url="http://localhost:3000">
+            <button
+              type="button"
+              class="preset-chip"
+              data-preset-url="http://localhost:3000"
+            >
               Next :3000
             </button>
-            <button type="button" class="preset-chip" data-preset-url="http://localhost:4321">
+            <button
+              type="button"
+              class="preset-chip"
+              data-preset-url="http://localhost:4321"
+            >
               Astro :4321
             </button>
-            <button type="button" class="preset-chip" data-preset-url="http://localhost:6006">
+            <button
+              type="button"
+              class="preset-chip"
+              data-preset-url="http://localhost:6006"
+            >
               Storybook :6006
             </button>
           </div>
@@ -105,7 +149,11 @@
           <div class="option-grid">
             <fieldset class="option-group">
               <legend>DevTools dock</legend>
-              <div class="segmented" role="radiogroup" aria-label="DevTools dock position">
+              <div
+                class="segmented"
+                role="radiogroup"
+                aria-label="DevTools dock position"
+              >
                 <label class="seg-item">
                   <input type="radio" name="dockMode" value="right" checked />
                   <span>Right</span>
@@ -119,7 +167,11 @@
 
             <fieldset class="option-group">
               <legend>Display</legend>
-              <div class="segmented" role="radiogroup" aria-label="Display mode">
+              <div
+                class="segmented"
+                role="radiogroup"
+                aria-label="Display mode"
+              >
                 <label class="seg-item">
                   <input type="radio" name="presentation" value="tab" checked />
                   <span>In tab</span>
@@ -135,13 +187,16 @@
           <p class="error-message" id="error-message" role="alert" hidden></p>
 
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary" id="connect-btn">Open DevTools</button>
+            <button type="submit" class="btn btn-primary" id="connect-btn">
+              Open DevTools
+            </button>
           </div>
         </form>
 
         <p class="footnote">
-          Connects only to the localhost URL you enter. Uses a fresh isolated browser session with
-          no remote debugging port and no access to personal profiles or other apps.
+          Connects only to the localhost URL you enter. Uses a fresh isolated
+          browser session with no remote debugging port and no access to
+          personal profiles or other apps.
         </p>
       </section>
     </main>

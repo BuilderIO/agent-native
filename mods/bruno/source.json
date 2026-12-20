@@ -2,7 +2,10 @@
   "schemaVersion": 1,
   "id": "bruno",
   "name": "Bruno",
-  "license": { "spdx": "MIT", "url": "https://github.com/usebruno/bruno/blob/v4.4.0/license.md" },
+  "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/usebruno/bruno/blob/v4.4.0/license.md"
+  },
   "upstream": {
     "repository": "https://github.com/usebruno/bruno",
     "tag": "v4.4.0",

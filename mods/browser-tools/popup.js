@@ -74,12 +74,20 @@
       },
       "primary",
     );
-    const openChat = button("Open chat", () => browser.tabs.create({ url: chat }), "quiet");
+    const openChat = button(
+      "Open chat",
+      () => browser.tabs.create({ url: chat }),
+      "quiet",
+    );
     const beside = button("Side panel", openPanel, "quiet");
     openChat.hidden = beside.hidden = true;
     actions.append(beside, openChat, copy);
     root.append(
-      element("p", "Link parameters removed. Paste into chat to share.", "muted"),
+      element(
+        "p",
+        "Link parameters removed. Paste into chat to share.",
+        "muted",
+      ),
       field,
       actions,
     );
@@ -93,17 +101,22 @@
     screen(showPalette ? "Browser Command Center" : "Browser tools", true);
     const search = element("input");
     search.type = "search";
-    search.placeholder = showPalette ? "Find a command or switch tabs" : "Find a command";
+    search.placeholder = showPalette
+      ? "Find a command or switch tabs"
+      : "Find a command";
     search.setAttribute("aria-label", search.placeholder);
     const list = element("div", null, "list");
     root.append(search, list);
     search.focus();
     const tabs = await browser.tabs.query(
-      showPalette ? { currentWindow: true } : { currentWindow: true, active: true },
+      showPalette
+        ? { currentWindow: true }
+        : { currentWindow: true, active: true },
     );
     if (!search.isConnected) return;
     const tab = tabs.find((item) => item.active);
-    if (!tab || tab.incognito) return done("Open a regular browser window to use these tools.");
+    if (!tab || tab.incognito)
+      return done("Open a regular browser window to use these tools.");
     const commands = [];
     function register(key, name, hint, aliases = "") {
       if (!isEnabled(key) || typeof tools[key] !== "function") return;
@@ -134,7 +147,8 @@
               if (view.isConnected) fail(error);
             },
             review: (text) => {
-              if (view.isConnected) review(text, key === "ask" ? returnToTabs : null);
+              if (view.isConnected)
+                review(text, key === "ask" ? returnToTabs : null);
             },
           });
         },
@@ -158,17 +172,33 @@
     }
     if (zen) {
       if (browser.sidebarAction && isEnabled("splitView"))
-        commands.push(["Agent Split View", "Open Agent-Native beside this page", openPanel]);
+        commands.push([
+          "Agent Split View",
+          "Open Agent-Native beside this page",
+          openPanel,
+        ]);
       register("lasso", "AI Lasso", "Draw around text to ask about it");
-      register("handle", "Handle with Agent", "Write a reply to a message or selection");
+      register(
+        "handle",
+        "Handle with Agent",
+        "Write a reply to a message or selection",
+      );
       register("little", "Little Browser", "Open a compact window");
       register(
         "cleanup",
         "Archive idle tabs",
         "Close duplicate and idle tabs in one pass and restore them later.",
       );
-      register("snooze", "Snooze tabs", "Reopen this tab later or wake a snoozed tab.");
-      register("linkScrolling", "Link scrolling", "Scroll two pages together in split view.");
+      register(
+        "snooze",
+        "Snooze tabs",
+        "Reopen this tab later or wake a snoozed tab.",
+      );
+      register(
+        "linkScrolling",
+        "Link scrolling",
+        "Scroll two pages together in split view.",
+      );
       register(
         "history",
         "Find a past visit",
@@ -178,7 +208,11 @@
     }
     if (showPalette) {
       for (const item of tabs) {
-        if (!item.active && !item.incognito && /^https?:/.test(item.url ?? "")) {
+        if (
+          !item.active &&
+          !item.incognito &&
+          /^https?:/.test(item.url ?? "")
+        ) {
           commands.push([
             item.title || item.url,
             new URL(item.url).hostname,
@@ -192,14 +226,17 @@
       const words = search.value.toLowerCase().trim().split(/\s+/);
       for (const [name, hint, run, aliases = ""] of commands) {
         if (
-          !words.every((word) => (name + " " + hint + " " + aliases).toLowerCase().includes(word))
+          !words.every((word) =>
+            (name + " " + hint + " " + aliases).toLowerCase().includes(word),
+          )
         )
           continue;
         const row = button("", run, "command");
         row.append(element("span", name), element("small", hint));
         list.append(row);
       }
-      if (!list.childElementCount) list.append(element("p", "No matches", "muted"));
+      if (!list.childElementCount)
+        list.append(element("p", "No matches", "muted"));
     }
     search.oninput = render;
     search.onkeydown = (e) => {
@@ -228,7 +265,8 @@
       .sendMessage({ type: "take-selection" })
       .then((text) => {
         if (text) review(text);
-        else done("This selection expired. Select it again on the original page.");
+        else
+          done("This selection expired. Select it again on the original page.");
       })
       .catch(fail);
   } else showCommands().catch(fail);

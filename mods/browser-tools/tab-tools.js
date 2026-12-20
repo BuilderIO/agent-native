@@ -1,24 +1,43 @@
 (() => {
   const webPage = (tab) => !tab.incognito && /^https?:\/\//.test(tab.url);
   const site = (tab) => new URL(tab.url).hostname;
-  const time = (date) => date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  const time = (date) =>
+    date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
   function pageLabel(element, tab, detail = site(tab)) {
     const label = element("div", null, "stack");
-    label.append(element("span", tab.title || site(tab)), element("span", detail, "muted"));
+    label.append(
+      element("span", tab.title || site(tab)),
+      element("span", detail, "muted"),
+    );
     label.title = tab.title || site(tab);
     return label;
   }
 
   function pageHeader(element, tab) {
     const header = element("div", null, "stack site page-header");
-    header.append(element("h2", tab.title || site(tab)), element("small", site(tab)));
+    header.append(
+      element("h2", tab.title || site(tab)),
+      element("small", site(tab)),
+    );
     return header;
   }
 
-  globalThis.browserTools.snooze = async ({ browser, tab, root, element, button, done }) => {
+  globalThis.browserTools.snooze = async ({
+    browser,
+    tab,
+    root,
+    element,
+    button,
+    done,
+  }) => {
     const send = (message) => browser.runtime.sendMessage(message);
     async function schedule(when) {
-      await send({ type: "snooze", tabId: tab.id, url: tab.url, when: when.getTime() });
+      await send({
+        type: "snooze",
+        tabId: tab.id,
+        url: tab.url,
+        when: when.getTime(),
+      });
       window.close();
     }
 
@@ -46,7 +65,11 @@
       );
       choice(
         "Next week",
-        monday.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) +
+        monday.toLocaleDateString(undefined, {
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+        }) +
           " · " +
           time(monday),
         () => schedule(monday),
@@ -57,7 +80,9 @@
       input.type = "datetime-local";
       input.setAttribute("aria-label", "Wake at");
       const localTime = (date) =>
-        new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+        new Date(date.getTime() - date.getTimezoneOffset() * 60000)
+          .toISOString()
+          .slice(0, 16);
       input.value = localTime(tomorrow);
       input.min = localTime(new Date(now.getTime() + 60000));
       input.required = true;
@@ -80,7 +105,9 @@
       root.append(custom);
       (today.disabled ? next : today).focus();
     } else {
-      root.append(element("p", "Choose an unpinned web page to snooze.", "muted"));
+      root.append(
+        element("p", "Choose an unpinned web page to snooze.", "muted"),
+      );
     }
 
     const entries = await send({ type: "snoozed" });
@@ -90,7 +117,10 @@
     for (const entry of entries.sort((a, b) => a.when - b.when)) {
       const row = element("div", null, "row tab");
       const wake = new Date(entry.when);
-      const date = wake.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+      const date = wake.toLocaleDateString(undefined, {
+        month: "short",
+        day: "numeric",
+      });
       const action = button(
         "Wake now",
         async () => {
@@ -111,11 +141,17 @@
     const { browser, root, tab, element, fail, done } = api;
     const send = (message) => browser.runtime.sendMessage(message);
     const linked = await send({ type: "linked" });
-    const pages = linked ? [] : (await browser.tabs.query({ currentWindow: true })).filter(webPage);
+    const pages = linked
+      ? []
+      : (await browser.tabs.query({ currentWindow: true })).filter(webPage);
     const first = linked ? await browser.tabs.get(linked[0]) : tab;
     if (!webPage(first) || (!linked && pages.length < 2)) {
       root.append(
-        element("p", "Open two web pages in this window to link their scrolling.", "muted"),
+        element(
+          "p",
+          "Open two web pages in this window to link their scrolling.",
+          "muted",
+        ),
       );
       return;
     }
@@ -125,7 +161,11 @@
       : pages.filter((page) => page.id !== first.id);
     let second = options.find((page) => page.highlighted) ?? options[0];
     for (const page of options) {
-      const row = element(!linked && options.length > 1 ? "label" : "div", null, "row tab");
+      const row = element(
+        !linked && options.length > 1 ? "label" : "div",
+        null,
+        "row tab",
+      );
       if (!linked && options.length > 1) {
         const radio = element("input");
         radio.type = "radio";

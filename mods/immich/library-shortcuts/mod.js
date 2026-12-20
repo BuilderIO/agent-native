@@ -16,13 +16,20 @@
       event.repeat ||
       event.defaultPrevented ||
       event.isComposing ||
-      !["/photos", "/albums", "/favorites", "/archive", "/explore"].includes(location.pathname) ||
-      document.querySelector('dialog[open], [role="dialog"], [data-asset][data-selected]') ||
-      event.target?.closest?.('input, textarea, select, [contenteditable], [role="textbox"]')
+      !["/photos", "/albums", "/favorites", "/archive", "/explore"].includes(
+        location.pathname,
+      ) ||
+      document.querySelector(
+        'dialog[open], [role="dialog"], [data-asset][data-selected]',
+      ) ||
+      event.target?.closest?.(
+        'input, textarea, select, [contenteditable], [role="textbox"]',
+      )
     )
       return;
     const link = document.querySelector('#sidebar a[href="' + route + '"]');
-    if (!link || link.closest("[inert]") || link.origin !== location.origin) return;
+    if (!link || link.closest("[inert]") || link.origin !== location.origin)
+      return;
     event.preventDefault();
     link.click();
   });

@@ -1,10 +1,10 @@
-import { required } from "../scripts/required.ts";
 import * as NodeAssert from "node:assert/strict";
 import * as NodeFSP from "node:fs/promises";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import * as NodeTest from "node:test";
 import * as NodeVM from "node:vm";
+
 import {
   BROWSER_TOOLS_ROOT,
   CHROMIUM_BROWSER_TOOLS_ID,
@@ -12,122 +12,154 @@ import {
   buildChromiumManifest,
   stageBrowserToolsExtension,
 } from "../scripts/build.ts";
+import { required } from "../scripts/required.ts";
 
-NodeTest.test("stages deterministic Firefox and Chromium MV3 bundles cleanly", async () => {
-  const tmp = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "browser-tools-test-"));
-  try {
-    const ffDir = NodePath.join(tmp, "firefox");
-    const crDir = NodePath.join(tmp, "chromium");
-    await stageBrowserToolsExtension({ target: "firefox", outDir: ffDir });
-    await stageBrowserToolsExtension({
-      target: "chromium",
-      outDir: crDir,
-      enabledConfig: { commandCenter: true, ask: true, redesign: false },
-    });
-
-    const ffManifest = JSON.parse(
-      await NodeFSP.readFile(NodePath.join(ffDir, "manifest.json"), "utf8"),
+NodeTest.test(
+  "stages deterministic Firefox and Chromium MV3 bundles cleanly",
+  async () => {
+    const tmp = await NodeFSP.mkdtemp(
+      NodePath.join(NodeOS.tmpdir(), "browser-tools-test-"),
     );
-    NodeAssert.equal(ffManifest.manifest_version, 3);
-    NodeAssert.equal(ffManifest.browser_specific_settings.gecko.id, ZEN_EXTENSION_ID);
-    NodeAssert.equal(ffManifest.sidebar_action.default_panel, "panel.html");
-    NodeAssert.deepEqual(ffManifest.optional_permissions, ["history"]);
-    NodeAssert.ok(await NodeFSP.stat(NodePath.join(ffDir, "panel.html")));
-    NodeAssert.ok(await NodeFSP.stat(NodePath.join(ffDir, "lasso.js")));
-    NodeAssert.ok(await NodeFSP.stat(NodePath.join(ffDir, "redesign-content.js")));
-    NodeAssert.ok(await NodeFSP.stat(NodePath.join(ffDir, "icons", "icon-128.png")));
+    try {
+      const ffDir = NodePath.join(tmp, "firefox");
+      const crDir = NodePath.join(tmp, "chromium");
+      await stageBrowserToolsExtension({ target: "firefox", outDir: ffDir });
+      await stageBrowserToolsExtension({
+        target: "chromium",
+        outDir: crDir,
+        enabledConfig: { commandCenter: true, ask: true, redesign: false },
+      });
 
-    const crManifest = await buildChromiumManifest();
-    NodeAssert.equal(crManifest.manifest_version, 3);
-    NodeAssert.equal("sidebar_action" in crManifest, false);
-    NodeAssert.equal("browser_specific_settings" in crManifest, false);
-    NodeAssert.deepEqual(crManifest.background, { service_worker: "background.js" });
-    NodeAssert.match(CHROMIUM_BROWSER_TOOLS_ID, /^[a-p]{32}$/);
+      const ffManifest = JSON.parse(
+        await NodeFSP.readFile(NodePath.join(ffDir, "manifest.json"), "utf8"),
+      );
+      NodeAssert.equal(ffManifest.manifest_version, 3);
+      NodeAssert.equal(
+        ffManifest.browser_specific_settings.gecko.id,
+        ZEN_EXTENSION_ID,
+      );
+      NodeAssert.equal(ffManifest.sidebar_action.default_panel, "panel.html");
+      NodeAssert.deepEqual(ffManifest.optional_permissions, ["history"]);
+      NodeAssert.ok(await NodeFSP.stat(NodePath.join(ffDir, "panel.html")));
+      NodeAssert.ok(await NodeFSP.stat(NodePath.join(ffDir, "lasso.js")));
+      NodeAssert.ok(
+        await NodeFSP.stat(NodePath.join(ffDir, "redesign-content.js")),
+      );
+      NodeAssert.ok(
+        await NodeFSP.stat(NodePath.join(ffDir, "icons", "icon-128.png")),
+      );
 
-    const crPopup = await NodeFSP.readFile(NodePath.join(crDir, "popup.html"), "utf8");
-    NodeAssert.equal(crPopup.includes("tab-tools.js"), false);
-    for (const permission of ["alarms", "sessions"]) {
-      NodeAssert.ok(ffManifest.permissions.includes(permission));
-      NodeAssert.ok(!(crManifest.permissions as string[]).includes(permission));
+      const crManifest = await buildChromiumManifest();
+      NodeAssert.equal(crManifest.manifest_version, 3);
+      NodeAssert.equal("sidebar_action" in crManifest, false);
+      NodeAssert.equal("browser_specific_settings" in crManifest, false);
+      NodeAssert.deepEqual(crManifest.background, {
+        service_worker: "background.js",
+      });
+      NodeAssert.match(CHROMIUM_BROWSER_TOOLS_ID, /^[a-p]{32}$/);
+
+      const crPopup = await NodeFSP.readFile(
+        NodePath.join(crDir, "popup.html"),
+        "utf8",
+      );
+      NodeAssert.equal(crPopup.includes("tab-tools.js"), false);
+      for (const permission of ["alarms", "sessions"]) {
+        NodeAssert.ok(ffManifest.permissions.includes(permission));
+        NodeAssert.ok(
+          !(crManifest.permissions as string[]).includes(permission),
+        );
+      }
+      for (const script of ffManifest.background.scripts) {
+        NodeAssert.ok(await NodeFSP.stat(NodePath.join(ffDir, script)));
+      }
+      NodeAssert.equal(crPopup.includes("little.js"), false);
+      NodeAssert.equal(crPopup.includes("organize.js"), false);
+      NodeAssert.equal(crPopup.includes("lasso.js"), false);
+      NodeAssert.equal(crPopup.includes("ask.js"), true);
+      NodeAssert.equal(crPopup.includes("enabled-mods.js"), true);
+      NodeAssert.ok(
+        await NodeFSP.stat(NodePath.join(crDir, "redesign-content.js")),
+      );
+    } finally {
+      await NodeFSP.rm(tmp, { recursive: true, force: true });
     }
-    for (const script of ffManifest.background.scripts) {
-      NodeAssert.ok(await NodeFSP.stat(NodePath.join(ffDir, script)));
-    }
-    NodeAssert.equal(crPopup.includes("little.js"), false);
-    NodeAssert.equal(crPopup.includes("organize.js"), false);
-    NodeAssert.equal(crPopup.includes("lasso.js"), false);
-    NodeAssert.equal(crPopup.includes("ask.js"), true);
-    NodeAssert.equal(crPopup.includes("enabled-mods.js"), true);
-    NodeAssert.ok(await NodeFSP.stat(NodePath.join(crDir, "redesign-content.js")));
-  } finally {
-    await NodeFSP.rm(tmp, { recursive: true, force: true });
-  }
-});
+  },
+);
 
-NodeTest.test("registers all browserTools modules without colliding globals", async () => {
-  const ctx: Record<string, unknown> = {
-    URL,
-    Date,
-    Set,
-    Map,
-    Array,
-    Object,
-    String,
-    Number,
-    Boolean,
-    Promise,
-    Math,
-    JSON,
-    RegExp,
-    Error,
-    console,
-    document: { createElement: () => ({}) },
-  };
-  ctx.globalThis = ctx;
-  ctx.window = ctx;
-  NodeVM.createContext(ctx);
-  for (const file of [
-    "init.js",
-    "ask.js",
-    "lasso.js",
-    "redesign.js",
-    "little.js",
-    "organize.js",
-    "tab-tools.js",
-  ]) {
-    // source-read-ok: The test executes this extension script in an isolated browser VM.
-    const src = await NodeFSP.readFile(NodePath.join(BROWSER_TOOLS_ROOT, file), "utf8");
-    NodeVM.runInContext(src, ctx, { filename: file });
-  }
-  const tools = ctx.browserTools as Record<string, unknown>;
-  for (const key of [
-    "ask",
-    "lasso",
-    "handle",
-    "redesign",
-    "little",
-    "cleanup",
-    "history",
-    "snooze",
-    "linkScrolling",
-  ]) {
-    NodeAssert.equal(
-      typeof tools[key],
-      "function",
-      `Expected globalThis.browserTools.${key} function`,
-    );
-  }
-});
+NodeTest.test(
+  "registers all browserTools modules without colliding globals",
+  async () => {
+    const ctx: Record<string, unknown> = {
+      URL,
+      Date,
+      Set,
+      Map,
+      Array,
+      Object,
+      String,
+      Number,
+      Boolean,
+      Promise,
+      Math,
+      JSON,
+      RegExp,
+      Error,
+      console,
+      document: { createElement: () => ({}) },
+    };
+    ctx.globalThis = ctx;
+    ctx.window = ctx;
+    NodeVM.createContext(ctx);
+    for (const file of [
+      "init.js",
+      "ask.js",
+      "lasso.js",
+      "redesign.js",
+      "little.js",
+      "organize.js",
+      "tab-tools.js",
+    ]) {
+      // source-read-ok: The test executes this extension script in an isolated browser VM.
+      const src = await NodeFSP.readFile(
+        NodePath.join(BROWSER_TOOLS_ROOT, file),
+        "utf8",
+      );
+      NodeVM.runInContext(src, ctx, { filename: file });
+    }
+    const tools = ctx.browserTools as Record<string, unknown>;
+    for (const key of [
+      "ask",
+      "lasso",
+      "handle",
+      "redesign",
+      "little",
+      "cleanup",
+      "history",
+      "snooze",
+      "linkScrolling",
+    ]) {
+      NodeAssert.equal(
+        typeof tools[key],
+        "function",
+        `Expected globalThis.browserTools.${key} function`,
+      );
+    }
+  },
+);
 
 NodeTest.test(
   "background.js enforces in-memory review handoff and handles Firefox stripped fragment",
   async () => {
     // source-read-ok: The test executes this extension script in an isolated browser VM.
-    const src = await NodeFSP.readFile(NodePath.join(BROWSER_TOOLS_ROOT, "background.js"), "utf8");
+    const src = await NodeFSP.readFile(
+      NodePath.join(BROWSER_TOOLS_ROOT, "background.js"),
+      "utf8",
+    );
     let onMessage: ((msg: unknown, sender: unknown) => unknown) | undefined;
     let sidebarPanel: string | null = null;
     let nextTabId = 100;
-    const updatedTabs: Array<{ id: number; props: Record<string, unknown> }> = [];
+    const updatedTabs: Array<{ id: number; props: Record<string, unknown> }> =
+      [];
 
     const ext = {
       runtime: {
@@ -226,9 +258,15 @@ NodeTest.test(
   "ask.js excludes incognito tabs in mixed windows and guards against navigation during permission prompt",
   async () => {
     // source-read-ok: The test executes this extension script in an isolated browser VM.
-    const askSrc = await NodeFSP.readFile(NodePath.join(BROWSER_TOOLS_ROOT, "ask.js"), "utf8");
+    const askSrc = await NodeFSP.readFile(
+      NodePath.join(BROWSER_TOOLS_ROOT, "ask.js"),
+      "utf8",
+    );
     // source-read-ok: The test executes this extension script in an isolated browser VM.
-    const initSrc = await NodeFSP.readFile(NodePath.join(BROWSER_TOOLS_ROOT, "init.js"), "utf8");
+    const initSrc = await NodeFSP.readFile(
+      NodePath.join(BROWSER_TOOLS_ROOT, "init.js"),
+      "utf8",
+    );
     class Node {
       tagName: string;
       textContent = "";
@@ -284,7 +322,10 @@ NodeTest.test(
         }
       }
     }
-    const doc = { active: null as Node | null, createElement: (tag: string) => new Node(tag) };
+    const doc = {
+      active: null as Node | null,
+      createElement: (tag: string) => new Node(tag),
+    };
     const ctx: Record<string, unknown> = {
       URL,
       Date,
@@ -340,7 +381,9 @@ NodeTest.test(
         url: "https://mail.example.com/",
       },
     ];
-    const ask = required((ctx.browserTools as Record<string, (api: unknown) => Promise<void>>).ask);
+    const ask = required(
+      (ctx.browserTools as Record<string, (api: unknown) => Promise<void>>).ask,
+    );
     await ask({
       browser: {
         tabs: { query: async () => tabs },
@@ -356,7 +399,9 @@ NodeTest.test(
             executedArgs.push(args);
             // Simulate tab navigating to another URL before executeScript ran
             const prevWindow = (ctx as { location?: unknown }).location;
-            (ctx as { location?: unknown }).location = { href: "https://other.example.com/moved" };
+            (ctx as { location?: unknown }).location = {
+              href: "https://other.example.com/moved",
+            };
             try {
               return [{ result: func(...args) }];
             } finally {
@@ -374,7 +419,8 @@ NodeTest.test(
     });
 
     NodeAssert.equal(doc.active?.type, "text");
-    for (const listener of required(doc.active).listeners.get("keydown") ?? []) {
+    for (const listener of required(doc.active).listeners.get("keydown") ??
+      []) {
       listener({ key: "Enter", isComposing: true });
     }
     NodeAssert.equal(executedArgs.length, 0);
@@ -392,46 +438,54 @@ NodeTest.test(
     );
 
     // Clicking review passes expected original URL and aborts read when location.href changed
-    const submit = required(root.findAll(
-      (n) => n.tagName === "BUTTON" && n.className.includes("primary"),
-    )[0]);
+    const submit = required(
+      root.findAll(
+        (n) => n.tagName === "BUTTON" && n.className.includes("primary"),
+      )[0],
+    );
     await submit.click();
     NodeAssert.equal(executedArgs.length, 1);
-    NodeAssert.equal(required(executedArgs[0])[1], "https://example.com/public");
+    NodeAssert.equal(
+      required(executedArgs[0])[1],
+      "https://example.com/public",
+    );
   },
 );
 
-NodeTest.test("reading styles only apply and reset on the requested origin", async () => {
-  // source-read-ok: The test executes this extension script in an isolated browser VM.
-  const source = await NodeFSP.readFile(
-    NodePath.join(BROWSER_TOOLS_ROOT, "redesign-content.js"),
-    "utf8",
-  );
-  const origin = "https://fieldnotes.example.org";
-  const context = NodeVM.createContext({ location: new URL(origin) });
-  NodeVM.runInContext(source, context, { filename: "redesign-content.js" });
-  const controller = context.__anRedesignController as {
-    handleMessage(message: {
-      type: string;
-      origin: string;
-      config?: { theme: string; fontScale: number };
-    }): Promise<unknown> | undefined;
-    getState(): { config: { theme: string; fontScale: number } };
-  };
-  const config = { theme: "high-contrast", fontScale: 115 };
-  const apply = { type: "an-redesign:apply", origin, config };
-  const clear = { type: "an-redesign:clear", origin };
-  const other = origin + ":8443";
-  await controller.handleMessage({ ...apply, origin: other });
-  NodeAssert.equal(controller.getState().config.fontScale, 100);
-  await controller.handleMessage(apply);
-  await controller.handleMessage({ ...clear, origin: other });
-  NodeAssert.equal(controller.getState().config.fontScale, 115);
-  NodeAssert.equal(controller.getState().config.theme, "high-contrast");
-  await controller.handleMessage(clear);
-  NodeAssert.equal(controller.getState().config.fontScale, 100);
-  NodeAssert.equal(controller.getState().config.theme, "original");
-});
+NodeTest.test(
+  "reading styles only apply and reset on the requested origin",
+  async () => {
+    // source-read-ok: The test executes this extension script in an isolated browser VM.
+    const source = await NodeFSP.readFile(
+      NodePath.join(BROWSER_TOOLS_ROOT, "redesign-content.js"),
+      "utf8",
+    );
+    const origin = "https://fieldnotes.example.org";
+    const context = NodeVM.createContext({ location: new URL(origin) });
+    NodeVM.runInContext(source, context, { filename: "redesign-content.js" });
+    const controller = context.__anRedesignController as {
+      handleMessage(message: {
+        type: string;
+        origin: string;
+        config?: { theme: string; fontScale: number };
+      }): Promise<unknown> | undefined;
+      getState(): { config: { theme: string; fontScale: number } };
+    };
+    const config = { theme: "high-contrast", fontScale: 115 };
+    const apply = { type: "an-redesign:apply", origin, config };
+    const clear = { type: "an-redesign:clear", origin };
+    const other = origin + ":8443";
+    await controller.handleMessage({ ...apply, origin: other });
+    NodeAssert.equal(controller.getState().config.fontScale, 100);
+    await controller.handleMessage(apply);
+    await controller.handleMessage({ ...clear, origin: other });
+    NodeAssert.equal(controller.getState().config.fontScale, 115);
+    NodeAssert.equal(controller.getState().config.theme, "high-contrast");
+    await controller.handleMessage(clear);
+    NodeAssert.equal(controller.getState().config.fontScale, 100);
+    NodeAssert.equal(controller.getState().config.theme, "original");
+  },
+);
 
 function listener<T extends unknown[]>() {
   let run: (...args: T) => unknown;
@@ -462,7 +516,10 @@ function tabRuntime() {
   };
   const storage = { local: store, session: store };
   const popup = (message: object) =>
-    onMessage.fire(message, { id: runtime.id, url: runtime.getURL("popup.html") });
+    onMessage.fire(message, {
+      id: runtime.id,
+      url: runtime.getURL("popup.html"),
+    });
   return { runtime, storage, popup };
 }
 
@@ -473,7 +530,12 @@ NodeTest.test(
     const onAlarm = listener<[{ name: string }]>();
     const scheduled = new Set<string>();
     const restored: string[] = [];
-    const tab = { id: 9, active: true, windowId: 8, url: "https://example.org/notes" };
+    const tab = {
+      id: 9,
+      active: true,
+      windowId: 8,
+      url: "https://example.org/notes",
+    };
     const closed: object[] = [];
     const reopened: { url: string; windowId: number }[] = [];
     let reject = true;
@@ -504,10 +566,18 @@ NodeTest.test(
     };
     NodeVM.runInNewContext(
       // source-read-ok: The test executes this extension script in an isolated browser VM.
-      await NodeFSP.readFile(NodePath.join(BROWSER_TOOLS_ROOT, "snooze.js"), "utf8"),
+      await NodeFSP.readFile(
+        NodePath.join(BROWSER_TOOLS_ROOT, "snooze.js"),
+        "utf8",
+      ),
       { browser, crypto, URL },
     );
-    const request = { type: "snooze", tabId: 9, url: tab.url, when: Date.UTC(2099, 0, 1) };
+    const request = {
+      type: "snooze",
+      tabId: 9,
+      url: tab.url,
+      when: Date.UTC(2099, 0, 1),
+    };
     await NodeAssert.rejects(popup(request), /Close failed/);
     NodeAssert.equal(scheduled.size, 0);
     reject = false;
@@ -517,7 +587,10 @@ NodeTest.test(
     await runtime.onStartup.fire();
     const [name] = scheduled;
     NodeAssert.ok(name);
-    await Promise.all([onAlarm.fire({ name }), popup({ type: "wake", id: required(entry).id })]);
+    await Promise.all([
+      onAlarm.fire({ name }),
+      popup({ type: "wake", id: required(entry).id }),
+    ]);
     NodeAssert.deepEqual(restored, ["workspace-tab"]);
     NodeAssert.equal(scheduled.size, 0);
 
@@ -581,7 +654,15 @@ NodeTest.test(
         },
         cancelAnimationFrame() {},
       };
-      return { url, id, root, context, receive, messages, scroll: () => scrolled?.() };
+      return {
+        url,
+        id,
+        root,
+        context,
+        receive,
+        messages,
+        scroll: () => scrolled?.(),
+      };
     });
     const browser = {
       storage,
@@ -613,7 +694,10 @@ NodeTest.test(
     };
     NodeVM.runInNewContext(
       // source-read-ok: The test executes this extension script in an isolated browser VM.
-      await NodeFSP.readFile(NodePath.join(BROWSER_TOOLS_ROOT, "link-scrolling.js"), "utf8"),
+      await NodeFSP.readFile(
+        NodePath.join(BROWSER_TOOLS_ROOT, "link-scrolling.js"),
+        "utf8",
+      ),
       { browser, crypto, URL },
     );
     await popup({ type: "link", ids: [0, 1], urls });
@@ -638,7 +722,10 @@ NodeTest.test(
     NodeAssert.equal(a.receive.size, 0);
 
     b.context.document.scrollingElement = null;
-    await NodeAssert.rejects(popup({ type: "link", ids: [0, 1], urls }), /Can’t link/);
+    await NodeAssert.rejects(
+      popup({ type: "link", ids: [0, 1], urls }),
+      /Can’t link/,
+    );
     NodeAssert.equal(a.receive.size, 0);
     NodeAssert.equal(await popup({ type: "linked" }), undefined);
   },

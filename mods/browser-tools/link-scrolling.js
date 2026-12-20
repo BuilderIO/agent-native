@@ -4,7 +4,8 @@
   const key = "browserTools.scrollPair";
   // Recover after MV3 suspension without reading storage on every scroll frame.
   let active;
-  const current = () => (active ??= storage.session.get(key).then((data) => data[key]));
+  const current = () =>
+    (active ??= storage.session.get(key).then((data) => data[key]));
   const send = (id, message) => tabs.sendMessage(id, message, { frameId: 0 });
 
   function follow(token) {
@@ -20,7 +21,9 @@
         frame = null;
         if (root.scrollTop === applied || range() <= 0) return;
         applied = null;
-        browser.runtime.sendMessage({ type: "scroll", token, position: position() }).catch(stop);
+        browser.runtime
+          .sendMessage({ type: "scroll", token, position: position() })
+          .catch(stop);
       });
     }
     function receive(message) {
@@ -51,7 +54,9 @@
     if (!pair || (await current())?.token !== pair.token) return;
     active = Promise.resolve(undefined);
     await storage.session.remove(key);
-    await Promise.allSettled(pair.ids.map((id) => send(id, { type: "stop", token: pair.token })));
+    await Promise.allSettled(
+      pair.ids.map((id) => send(id, { type: "stop", token: pair.token })),
+    );
   }
 
   async function link({ ids, urls }) {
@@ -61,7 +66,8 @@
       ids[0] === ids[1] ||
       first.windowId !== second.windowId ||
       [first, second].some(
-        (tab, i) => tab.incognito || !/^https?:\/\//.test(tab.url) || tab.url !== urls[i],
+        (tab, i) =>
+          tab.incognito || !/^https?:\/\//.test(tab.url) || tab.url !== urls[i],
       )
     )
       throw new Error("Choose two open web pages in this window.");
@@ -78,7 +84,8 @@
           func: follow,
           args: [token],
         });
-        if (!Number.isFinite(frame?.result)) throw new Error("Page unavailable");
+        if (!Number.isFinite(frame?.result))
+          throw new Error("Page unavailable");
         positions.push(frame.result);
       }
       await send(second.id, { type: "align", token, position: positions[0] });
@@ -95,7 +102,9 @@
     const position = message.position;
     if (!Number.isFinite(position) || position < 0 || position > 1) return;
     const other = pair.ids.find((item) => item !== id);
-    await send(other, { type: "align", token: pair.token, position }).catch(() => stop(pair));
+    await send(other, { type: "align", token: pair.token, position }).catch(
+      () => stop(pair),
+    );
   }
   runtime.onMessage.addListener((message, sender) => {
     if (sender.id !== runtime.id) return;

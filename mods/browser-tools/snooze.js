@@ -15,13 +15,22 @@
   }
 
   const closedTabs = async () =>
-    (await sessions.getRecentlyClosed()).flatMap(({ tab }) => (tab ? [tab] : []));
+    (await sessions.getRecentlyClosed()).flatMap(({ tab }) =>
+      tab ? [tab] : [],
+    );
 
   async function snooze({ tabId, url, when }) {
     const tab = await tabs.get(tabId);
-    if (!tab.active || tab.incognito || tab.pinned || tab.url !== url || !/^https?:\/\//.test(url))
+    if (
+      !tab.active ||
+      tab.incognito ||
+      tab.pinned ||
+      tab.url !== url ||
+      !/^https?:\/\//.test(url)
+    )
       throw new Error("Choose an unpinned web page to snooze.");
-    if (!Number.isFinite(when) || when <= Date.now()) throw new Error("Choose a future time.");
+    if (!Number.isFinite(when) || when <= Date.now())
+      throw new Error("Choose a future time.");
 
     const entries = await read();
     const entry = {
@@ -37,7 +46,8 @@
     await save([...entries, entry]);
     try {
       await alarms.create(alarmName(entry), { when });
-      if (siblings.length === 1) await tabs.create({ windowId: tab.windowId, active: false });
+      if (siblings.length === 1)
+        await tabs.create({ windowId: tab.windowId, active: false });
       await tabs.remove(tabId);
     } catch (error) {
       await save(entries);
@@ -51,7 +61,8 @@
         item.windowId === tab.windowId &&
         !previous.some((old) => old.sessionId === item.sessionId),
     );
-    if (closed?.sessionId) await save([...entries, { ...entry, sessionId: closed.sessionId }]);
+    if (closed?.sessionId)
+      await save([...entries, { ...entry, sessionId: closed.sessionId }]);
   }
 
   async function wake(id) {
@@ -62,17 +73,25 @@
       const session =
         entry.sessionId &&
         (await closedTabs()).find(
-          (tab) => tab.sessionId === entry.sessionId && tab.url === entry.url && !tab.incognito,
+          (tab) =>
+            tab.sessionId === entry.sessionId &&
+            tab.url === entry.url &&
+            !tab.incognito,
         );
       if (session) {
         await sessions.restore(session.sessionId);
       } else {
-        const regular = (await windows.getAll({ windowTypes: ["normal"] })).filter(
-          (win) => !win.incognito,
-        );
-        const target = regular.find((win) => win.id === entry.windowId) ?? regular[0];
+        const regular = (
+          await windows.getAll({ windowTypes: ["normal"] })
+        ).filter((win) => !win.incognito);
+        const target =
+          regular.find((win) => win.id === entry.windowId) ?? regular[0];
         if (!target) throw new Error("Open a regular window to wake this tab.");
-        await tabs.create({ windowId: target.id, index: entry.index, url: entry.url });
+        await tabs.create({
+          windowId: target.id,
+          index: entry.index,
+          url: entry.url,
+        });
       }
     } catch (error) {
       await alarms.create(alarmName(entry), { delayInMinutes: 5 });
@@ -85,17 +104,21 @@
   function reschedule() {
     return serialize(async () => {
       for (const entry of await read()) {
-        await alarms.create(alarmName(entry), { when: Math.max(Date.now(), entry.when) });
+        await alarms.create(alarmName(entry), {
+          when: Math.max(Date.now(), entry.when),
+        });
       }
     });
   }
   runtime.onStartup.addListener(reschedule);
   runtime.onInstalled.addListener(reschedule);
   alarms.onAlarm.addListener(({ name }) => {
-    if (name.startsWith(key + ".")) return serialize(() => wake(name.slice(key.length + 1)));
+    if (name.startsWith(key + "."))
+      return serialize(() => wake(name.slice(key.length + 1)));
   });
   runtime.onMessage.addListener((message, sender) => {
-    if (sender.id !== runtime.id || sender.url !== runtime.getURL("popup.html")) return;
+    if (sender.id !== runtime.id || sender.url !== runtime.getURL("popup.html"))
+      return;
     if (message.type === "snoozed") return serialize(read);
     if (message.type === "snooze") return serialize(() => snooze(message));
     if (message.type === "wake") return serialize(() => wake(message.id));

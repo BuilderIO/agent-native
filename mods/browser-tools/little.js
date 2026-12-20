@@ -36,7 +36,9 @@
     let candidate = trimmed;
     if (!hasScheme) {
       if (
-        !/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(?:[/:?#]|$)|^localhost(?::\d+)?(?:[/?#]|$)/.test(trimmed)
+        !/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(?:[/:?#]|$)|^localhost(?::\d+)?(?:[/?#]|$)/.test(
+          trimmed,
+        )
       ) {
         return null;
       }
@@ -44,7 +46,8 @@
     }
     try {
       const parsed = new URL(candidate);
-      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:")
+        return null;
       if (!parsed.hostname) return null;
       return parsed.href;
     } catch {
@@ -61,7 +64,9 @@
   }
 
   function getSizePreset(key) {
-    return Object.hasOwn(SIZE_PRESETS, key) ? SIZE_PRESETS[key] : SIZE_PRESETS[DEFAULT_SIZE];
+    return Object.hasOwn(SIZE_PRESETS, key)
+      ? SIZE_PRESETS[key]
+      : SIZE_PRESETS[DEFAULT_SIZE];
   }
 
   async function readStorage(browser, key, fallback) {
@@ -85,13 +90,15 @@
 
   async function loadTrackedMap(browser) {
     const raw = await readStorage(browser, STORAGE_WINDOWS_KEY, null);
-    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return Object.create(null);
+    if (!raw || typeof raw !== "object" || Array.isArray(raw))
+      return Object.create(null);
     const cleaned = Object.create(null);
     for (const [id, entry] of Object.entries(raw)) {
       if (!/^\d+$/.test(id) || !entry || typeof entry !== "object") continue;
       cleaned[id] = {
         sourceWindowId:
-          typeof entry.sourceWindowId === "number" && Number.isInteger(entry.sourceWindowId)
+          typeof entry.sourceWindowId === "number" &&
+          Number.isInteger(entry.sourceWindowId)
             ? entry.sourceWindowId
             : null,
         createdAt: typeof entry.createdAt === "number" ? entry.createdAt : 0,
@@ -124,10 +131,19 @@
     const tracked = await loadTrackedMap(browser);
     const trackedIds = Object.keys(tracked);
     if (trackedIds.length === 0) return { windows: [], tracked };
-    const allPopups = await browser.windows.getAll({ windowTypes: ["popup"], populate: true });
+    const allPopups = await browser.windows.getAll({
+      windowTypes: ["popup"],
+      populate: true,
+    });
     const liveById = new Map();
     for (const win of allPopups) {
-      if (!win || win.incognito || win.type !== "popup" || typeof win.id !== "number") continue;
+      if (
+        !win ||
+        win.incognito ||
+        win.type !== "popup" ||
+        typeof win.id !== "number"
+      )
+        continue;
       liveById.set(String(win.id), win);
     }
     const liveTracked = [];
@@ -144,7 +160,9 @@
     if (pruned) {
       await writeStorage(browser, STORAGE_WINDOWS_KEY, tracked);
     }
-    liveTracked.sort((a, b) => (b.meta.createdAt || 0) - (a.meta.createdAt || 0));
+    liveTracked.sort(
+      (a, b) => (b.meta.createdAt || 0) - (a.meta.createdAt || 0),
+    );
     return { windows: liveTracked, tracked };
   }
 
@@ -158,8 +176,14 @@
     ) {
       return {};
     }
-    const left = Math.max(0, Math.round(anchorWin.left + (anchorWin.width - width) / 2));
-    const top = Math.max(0, Math.round(anchorWin.top + (anchorWin.height - height) / 2));
+    const left = Math.max(
+      0,
+      Math.round(anchorWin.left + (anchorWin.width - width) / 2),
+    );
+    const top = Math.max(
+      0,
+      Math.round(anchorWin.top + (anchorWin.height - height) / 2),
+    );
     return { left, top };
   }
 
@@ -177,10 +201,20 @@
     return null;
   }
 
-  async function findTargetFullWindow(browser, preferredWindowId, excludeWindowId) {
-    const normalWindows = await browser.windows.getAll({ windowTypes: ["normal"] });
+  async function findTargetFullWindow(
+    browser,
+    preferredWindowId,
+    excludeWindowId,
+  ) {
+    const normalWindows = await browser.windows.getAll({
+      windowTypes: ["normal"],
+    });
     const eligible = normalWindows.filter(
-      (win) => win && !win.incognito && win.type === "normal" && win.id !== excludeWindowId,
+      (win) =>
+        win &&
+        !win.incognito &&
+        win.type === "normal" &&
+        win.id !== excludeWindowId,
     );
     if (typeof preferredWindowId === "number") {
       const exact = eligible.find((win) => win.id === preferredWindowId);
@@ -201,20 +235,34 @@
     return created;
   }
 
-  async function promoteTrackedWindow(browser, popupWindow, sourceWindowId, done) {
+  async function promoteTrackedWindow(
+    browser,
+    popupWindow,
+    sourceWindowId,
+    done,
+  ) {
     const activeTab =
       (Array.isArray(popupWindow.tabs)
         ? (popupWindow.tabs.find((item) => item.active) ?? popupWindow.tabs[0])
         : null) ?? null;
     if (!activeTab || activeTab.incognito || typeof activeTab.id !== "number") {
-      throw new Error("Could not find an active page in this Little Browser window.");
+      throw new Error(
+        "Could not find an active page in this Little Browser window.",
+      );
     }
-    const targetNormal = await findTargetFullWindow(browser, sourceWindowId, popupWindow.id);
+    const targetNormal = await findTargetFullWindow(
+      browser,
+      sourceWindowId,
+      popupWindow.id,
+    );
 
     // 1. Prefer live tab move into an existing full window (preserves DOM/form/session state).
     if (targetNormal && typeof browser.tabs?.move === "function") {
       try {
-        await browser.tabs.move(activeTab.id, { windowId: targetNormal.id, index: -1 });
+        await browser.tabs.move(activeTab.id, {
+          windowId: targetNormal.id,
+          index: -1,
+        });
         await browser.tabs.update(activeTab.id, { active: true });
         await browser.windows.update(targetNormal.id, { focused: true });
         await untrackWindow(browser, popupWindow.id);
@@ -245,33 +293,62 @@
       throw new Error("This page can’t be promoted automatically.");
     }
     if (targetNormal) {
-      await browser.tabs.create({ windowId: targetNormal.id, url: safeUrl, active: true });
+      await browser.tabs.create({
+        windowId: targetNormal.id,
+        url: safeUrl,
+        active: true,
+      });
       await browser.windows.update(targetNormal.id, { focused: true });
     } else {
-      await browser.windows.create({ url: safeUrl, type: "normal", focused: true });
+      await browser.windows.create({
+        url: safeUrl,
+        type: "normal",
+        focused: true,
+      });
     }
     done(
       "Opened a copy in a full window. The Little Browser window was left open so unsaved work isn’t lost.",
     );
   }
 
-  async function openCopyInFullWindow(browser, popupWindow, sourceWindowId, done) {
+  async function openCopyInFullWindow(
+    browser,
+    popupWindow,
+    sourceWindowId,
+    done,
+  ) {
     const activeTab =
       (Array.isArray(popupWindow.tabs)
         ? (popupWindow.tabs.find((item) => item.active) ?? popupWindow.tabs[0])
         : null) ?? null;
     const safeUrl = normalizeHttpUrl(activeTab?.url);
     if (!safeUrl) {
-      throw new Error("Only http and https pages can be opened as a copy in a full window.");
+      throw new Error(
+        "Only http and https pages can be opened as a copy in a full window.",
+      );
     }
-    const targetNormal = await findTargetFullWindow(browser, sourceWindowId, popupWindow.id);
+    const targetNormal = await findTargetFullWindow(
+      browser,
+      sourceWindowId,
+      popupWindow.id,
+    );
     if (targetNormal) {
-      await browser.tabs.create({ windowId: targetNormal.id, url: safeUrl, active: true });
+      await browser.tabs.create({
+        windowId: targetNormal.id,
+        url: safeUrl,
+        active: true,
+      });
       await browser.windows.update(targetNormal.id, { focused: true });
     } else {
-      await browser.windows.create({ url: safeUrl, type: "normal", focused: true });
+      await browser.windows.create({
+        url: safeUrl,
+        type: "normal",
+        focused: true,
+      });
     }
-    done("Opened a copy in a full window. This Little Browser window stays open.");
+    done(
+      "Opened a copy in a full window. This Little Browser window stays open.",
+    );
   }
 
   async function little(api) {
@@ -282,11 +359,17 @@
     const tab = api?.tab;
 
     if (!root || typeof root.append !== "function") {
-      fail(new Error("Little Browser could not attach to the popup container."));
+      fail(
+        new Error("Little Browser could not attach to the popup container."),
+      );
       return;
     }
     if (!browser?.windows?.create || !browser?.tabs?.create) {
-      fail(new Error("This browser does not expose window controls for Little Browser."));
+      fail(
+        new Error(
+          "This browser does not expose window controls for Little Browser.",
+        ),
+      );
       return;
     }
     if (!tab || tab.incognito) {
@@ -294,8 +377,13 @@
       return;
     }
 
-    let selectedSizeKey = await readStorage(browser, STORAGE_SIZE_KEY, DEFAULT_SIZE);
-    if (!Object.hasOwn(SIZE_PRESETS, selectedSizeKey)) selectedSizeKey = DEFAULT_SIZE;
+    let selectedSizeKey = await readStorage(
+      browser,
+      STORAGE_SIZE_KEY,
+      DEFAULT_SIZE,
+    );
+    if (!Object.hasOwn(SIZE_PRESETS, selectedSizeKey))
+      selectedSizeKey = DEFAULT_SIZE;
 
     async function render() {
       const [currentWin, trackedState] = await Promise.all([
@@ -310,7 +398,9 @@
         currentWin.type === "popup" &&
         !currentWin.incognito &&
         typeof currentWin.id === "number"
-          ? (trackedState.windows.find((item) => item.win.id === currentWin.id) ?? null)
+          ? (trackedState.windows.find(
+              (item) => item.win.id === currentWin.id,
+            ) ?? null)
           : null;
 
       if (currentTrackedEntry) {
@@ -351,7 +441,9 @@
       } else {
         const currentUrl = normalizeHttpUrl(tab.url);
         const canPopOutCurrent = Boolean(
-          currentUrl && typeof tab.id === "number" && (!currentWin || currentWin.type === "normal"),
+          currentUrl &&
+          typeof tab.id === "number" &&
+          (!currentWin || currentWin.type === "normal"),
         );
 
         const sizeRow = el("label", null, "row");
@@ -368,7 +460,9 @@
           selectedSizeKey = Object.hasOwn(SIZE_PRESETS, sizeSelect.value)
             ? sizeSelect.value
             : DEFAULT_SIZE;
-          writeStorage(browser, STORAGE_SIZE_KEY, selectedSizeKey).catch(() => {});
+          writeStorage(browser, STORAGE_SIZE_KEY, selectedSizeKey).catch(
+            () => {},
+          );
         });
         sizeRow.append(sizeLabel, sizeSelect);
 
@@ -381,11 +475,20 @@
               return;
             }
             const preset = getSizePreset(selectedSizeKey);
-            const pos = computeWindowPosition(currentWin, preset.width, preset.height);
+            const pos = computeWindowPosition(
+              currentWin,
+              preset.width,
+              preset.height,
+            );
             try {
               await openPopupWindow(
                 browser,
-                { tabId: tab.id, width: preset.width, height: preset.height, ...pos },
+                {
+                  tabId: tab.id,
+                  width: preset.width,
+                  height: preset.height,
+                  ...pos,
+                },
                 currentWin?.id ?? tab.windowId ?? null,
               );
               done("Moved current tab into Little Browser.");
@@ -407,17 +510,30 @@
           "Open a copy",
           async () => {
             if (!currentUrl) {
-              done("Only http and https pages can be opened in Little Browser.");
+              done(
+                "Only http and https pages can be opened in Little Browser.",
+              );
               return;
             }
             const preset = getSizePreset(selectedSizeKey);
-            const pos = computeWindowPosition(currentWin, preset.width, preset.height);
+            const pos = computeWindowPosition(
+              currentWin,
+              preset.width,
+              preset.height,
+            );
             await openPopupWindow(
               browser,
-              { url: currentUrl, width: preset.width, height: preset.height, ...pos },
+              {
+                url: currentUrl,
+                width: preset.width,
+                height: preset.height,
+                ...pos,
+              },
               currentWin?.id ?? tab.windowId ?? null,
             );
-            done("Opened a copy in Little Browser. Your original tab stayed open.");
+            done(
+              "Opened a copy in Little Browser. Your original tab stayed open.",
+            );
             if (root.isConnected) await render();
           },
           fail,
@@ -447,10 +563,19 @@
             return;
           }
           const preset = getSizePreset(selectedSizeKey);
-          const pos = computeWindowPosition(currentWin, preset.width, preset.height);
+          const pos = computeWindowPosition(
+            currentWin,
+            preset.width,
+            preset.height,
+          );
           openPopupWindow(
             browser,
-            { url: normalized, width: preset.width, height: preset.height, ...pos },
+            {
+              url: normalized,
+              width: preset.width,
+              height: preset.height,
+              ...pos,
+            },
             currentWin?.id ?? tab.windowId ?? null,
           )
             .then(async () => {
@@ -481,16 +606,20 @@
       }
 
       const otherLittleWindows = trackedState.windows.filter(
-        (item) => !currentTrackedEntry || item.win.id !== currentTrackedEntry.win.id,
+        (item) =>
+          !currentTrackedEntry || item.win.id !== currentTrackedEntry.win.id,
       );
       if (otherLittleWindows.length > 0) {
         root.append(el("h2", "Open Little Browser windows"));
         const list = el("div", null, "list");
         for (const { win, meta } of otherLittleWindows) {
           const active =
-            (Array.isArray(win.tabs) ? (win.tabs.find((t) => t.active) ?? win.tabs[0]) : null) ??
-            null;
-          const label = active?.title || (active?.url ? safeHost(active.url) : "Little Browser");
+            (Array.isArray(win.tabs)
+              ? (win.tabs.find((t) => t.active) ?? win.tabs[0])
+              : null) ?? null;
+          const label =
+            active?.title ||
+            (active?.url ? safeHost(active.url) : "Little Browser");
           const host = active?.url ? safeHost(active.url) : "";
           const row = el("div", null, "row");
           const focusBtn = actionButton(

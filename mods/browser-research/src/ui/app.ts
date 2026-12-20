@@ -1,4 +1,3 @@
-import { required } from "../shared/required.ts";
 import {
   createNativeMessagingProvider,
   resolveResearchReplyProvider,
@@ -31,6 +30,7 @@ import {
   sanitizeSingleLine,
   type WorkspaceSummaryItemInput,
 } from "../shared/privacy.ts";
+import { required } from "../shared/required.ts";
 import {
   ResearchRepository,
   createInitialStoreState,
@@ -84,7 +84,9 @@ function el<K extends keyof HTMLElementTagNameMap>(
   }
   for (const child of children) {
     if (child === null || child === undefined) continue;
-    node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+    node.appendChild(
+      typeof child === "string" ? document.createTextNode(child) : child,
+    );
   }
   return node;
 }
@@ -119,7 +121,8 @@ class BrowserResearchApp {
     available: false,
     connected: false,
     label: "Offline (Clipboard)",
-    detail: "Copy reviewed prompts for Agent-Native Desktop or connect local Claude Code.",
+    detail:
+      "Copy reviewed prompts for Agent-Native Desktop or connect local Claude Code.",
     capabilities: { selection: false, summary: false, organize: false },
   };
 
@@ -218,7 +221,10 @@ class BrowserResearchApp {
           pageTitle: pending.pageTitle,
           pageUrl: pending.pageUrl,
         });
-        this.#setBanner("ok", "Selection loaded for review. Nothing was sent automatically.");
+        this.#setBanner(
+          "ok",
+          "Selection loaded for review. Nothing was sent automatically.",
+        );
       } else {
         this.#activeTab = "notes";
         this.#annQuote = pending.quote;
@@ -237,8 +243,9 @@ class BrowserResearchApp {
 
   #activeWorkspace() {
     return (
-      this.#state.workspaces.find((w) => w.id === this.#state.activeWorkspaceId) ??
-      required(this.#state.workspaces[0])
+      this.#state.workspaces.find(
+        (w) => w.id === this.#state.activeWorkspaceId,
+      ) ?? required(this.#state.workspaces[0])
     );
   }
 
@@ -247,7 +254,10 @@ class BrowserResearchApp {
     readonly question?: string;
     readonly pageTitle?: string;
     readonly pageUrl?: string;
-    readonly threadContext?: readonly { readonly role: string; readonly text: string }[];
+    readonly threadContext?: readonly {
+      readonly role: string;
+      readonly text: string;
+    }[];
     readonly sourceAnnotationId?: string | null;
   }): void {
     this.#askQuote = next?.quote ?? "";
@@ -256,7 +266,10 @@ class BrowserResearchApp {
     this.#askPageUrl = next?.pageUrl ?? "";
     this.#askIncludePageContext = false;
     this.#askThreadContext = next?.threadContext
-      ? next.threadContext.map((entry) => ({ role: entry.role, text: entry.text }))
+      ? next.threadContext.map((entry) => ({
+          role: entry.role,
+          text: entry.text,
+        }))
       : [];
     this.#askIncludeThreadContext = false;
     this.#askEditedPayload = null;
@@ -271,7 +284,9 @@ class BrowserResearchApp {
     if (this.#askEditedPayload !== null) {
       return this.#askEditedPayload.trim().length > 0;
     }
-    return this.#askQuote.trim().length > 0 || this.#askQuestion.trim().length > 0;
+    return (
+      this.#askQuote.trim().length > 0 || this.#askQuestion.trim().length > 0
+    );
   }
 
   #computedAskPayload(): string {
@@ -296,7 +311,9 @@ class BrowserResearchApp {
 
     for (const ann of this.#state.annotations) {
       if (ann.workspaceId !== wsId) continue;
-      const replyLines = ann.replies.map((r) => `[${r.role}] ${r.text}`).join(" | ");
+      const replyLines = ann.replies
+        .map((r) => `[${r.role}] ${r.text}`)
+        .join(" | ");
       const combined = [ann.note, replyLines].filter(Boolean).join("\n");
       items.push({
         id: ann.id,
@@ -310,7 +327,9 @@ class BrowserResearchApp {
 
     for (const item of this.#state.workspaceItems) {
       if (item.workspaceId !== wsId) continue;
-      const combined = item.answer ? `${item.text}\nReply: ${item.answer}` : item.text;
+      const combined = item.answer
+        ? `${item.text}\nReply: ${item.answer}`
+        : item.text;
       items.push({
         id: item.id,
         kind: item.kind,
@@ -412,7 +431,9 @@ class BrowserResearchApp {
     const copied = await copyTextToClipboard(text);
     this.#setBanner(
       copied ? "ok" : "error",
-      copied ? successMessage : "Clipboard copy failed in this browser context.",
+      copied
+        ? successMessage
+        : "Clipboard copy failed in this browser context.",
     );
     this.render();
   }
@@ -421,7 +442,10 @@ class BrowserResearchApp {
     if (this.#busy) return;
     const payload = this.#computedAskPayload();
     if (!payload.trim()) {
-      this.#setBanner("warn", "Add a question or selected text before sending.");
+      this.#setBanner(
+        "warn",
+        "Add a question or selected text before sending.",
+      );
       this.render();
       return;
     }
@@ -447,14 +471,20 @@ class BrowserResearchApp {
         this.#askReplyText = result.value.text;
         this.#askReplySource = result.value.sourceLabel;
         if (this.#askSourceAnnotationId) {
-          const saved = await this.#repo.addAnnotationReply(this.#askSourceAnnotationId, {
-            role: "assistant",
-            text: result.value.text,
-            sourceLabel: result.value.sourceLabel,
-          });
+          const saved = await this.#repo.addAnnotationReply(
+            this.#askSourceAnnotationId,
+            {
+              role: "assistant",
+              text: result.value.text,
+              sourceLabel: result.value.sourceLabel,
+            },
+          );
           this.#state = saved.state;
         }
-        this.#setBanner("ok", `Reply received from ${result.value.sourceLabel}.`);
+        this.#setBanner(
+          "ok",
+          `Reply received from ${result.value.sourceLabel}.`,
+        );
       } else if (result.status === "unavailable") {
         this.#setBanner("warn", `${result.reason}`);
       } else if (result.status === "declined") {
@@ -474,7 +504,10 @@ class BrowserResearchApp {
   ): Promise<void> {
     if (this.#busy) return;
     if (selectedItems.length === 0) {
-      this.#setBanner("warn", "Check at least one workspace item to include in the summary.");
+      this.#setBanner(
+        "warn",
+        "Check at least one workspace item to include in the summary.",
+      );
       this.render();
       return;
     }
@@ -504,7 +537,10 @@ class BrowserResearchApp {
           sourceLabel: result.value.sourceLabel,
         });
         this.#state = saved.state;
-        this.#setBanner("ok", `Summary saved from ${result.value.sourceLabel}.`);
+        this.#setBanner(
+          "ok",
+          `Summary saved from ${result.value.sourceLabel}.`,
+        );
       } else if (result.status === "unavailable") {
         this.#setBanner("warn", result.reason);
       } else if (result.status === "declined") {
@@ -629,13 +665,20 @@ class BrowserResearchApp {
     rightControls.appendChild(wsSelect);
 
     if (this.#isPopup && canOpenSidebarFromPopup()) {
-      const openBtn = el("button", { class: "btn btn-xs", type: "button" }, "Sidebar");
+      const openBtn = el(
+        "button",
+        { class: "btn btn-xs", type: "button" },
+        "Sidebar",
+      );
       openBtn.addEventListener("click", () => {
         void openResearchSidebar().then((opened) => {
           if (opened) {
             window.close();
           } else {
-            this.#setBanner("warn", "Open the browser sidebar manually (Alt+Shift+R).");
+            this.#setBanner(
+              "warn",
+              "Open the browser sidebar manually (Alt+Shift+R).",
+            );
             this.render();
           }
         });
@@ -651,7 +694,11 @@ class BrowserResearchApp {
     const statusPill = el(
       "div",
       { class: "status-pill", title: this.#providerStatus.detail },
-      el("span", { class: this.#providerStatus.connected ? "status-dot connected" : "status-dot" }),
+      el("span", {
+        class: this.#providerStatus.connected
+          ? "status-dot connected"
+          : "status-dot",
+      }),
       el("span", {}, this.#providerStatus.label),
     );
     conn.appendChild(statusPill);
@@ -712,7 +759,10 @@ class BrowserResearchApp {
       this.#providerStatus = await this.#provider.getStatus();
       if (result.status === "ok") {
         this.#setBanner("ok", result.value.detail);
-      } else if (result.status === "unavailable" || result.status === "declined") {
+      } else if (
+        result.status === "unavailable" ||
+        result.status === "declined"
+      ) {
         this.#setBanner("warn", result.reason);
       } else {
         this.#setBanner("error", result.message);
@@ -728,8 +778,16 @@ class BrowserResearchApp {
     const items: { id: ActiveTab; label: string; count?: number }[] = [
       { id: "ask", label: "Ask" },
       { id: "notes", label: "Notes", count: this.#state.annotations.length },
-      { id: "workspaces", label: "Workspaces", count: this.#state.workspaces.length },
-      { id: "tabs", label: "Tabs", count: this.#tabCandidates.filter((t) => t.selected).length },
+      {
+        id: "workspaces",
+        label: "Workspaces",
+        count: this.#state.workspaces.length,
+      },
+      {
+        id: "tabs",
+        label: "Tabs",
+        count: this.#tabCandidates.filter((t) => t.selected).length,
+      },
     ];
     for (const item of items) {
       const btn = el(
@@ -790,11 +848,19 @@ class BrowserResearchApp {
       el("h2", { class: "card-title" }, "Ask @Claude about selection"),
     );
     const headerActions = el("div", { class: "row" });
-    const captureBtn = el("button", { class: "btn btn-xs", type: "button" }, "Capture selection");
+    const captureBtn = el(
+      "button",
+      { class: "btn btn-xs", type: "button" },
+      "Capture selection",
+    );
     captureBtn.addEventListener("click", () => {
       void this.#handleCaptureSelectionFor("ask");
     });
-    const clearBtn = el("button", { class: "btn btn-xs", type: "button" }, "Clear");
+    const clearBtn = el(
+      "button",
+      { class: "btn btn-xs", type: "button" },
+      "Clear",
+    );
     clearBtn.addEventListener("click", () => {
       this.#resetAskDraft();
       this.render();
@@ -804,7 +870,9 @@ class BrowserResearchApp {
     card.appendChild(header);
 
     // Selected quote input
-    card.appendChild(el("label", { class: "field-label", for: "ask-quote" }, "Selected text"));
+    card.appendChild(
+      el("label", { class: "field-label", for: "ask-quote" }, "Selected text"),
+    );
     const quoteArea = el("textarea", {
       id: "ask-quote",
       placeholder:
@@ -819,7 +887,9 @@ class BrowserResearchApp {
     card.appendChild(quoteArea);
 
     // Question input
-    card.appendChild(el("label", { class: "field-label", for: "ask-question" }, "Question"));
+    card.appendChild(
+      el("label", { class: "field-label", for: "ask-question" }, "Question"),
+    );
     const questionInput = el("input", {
       id: "ask-question",
       type: "text",
@@ -901,11 +971,15 @@ class BrowserResearchApp {
         countEl.textContent = `${payloadArea.value.length} / ${MAX_NATIVE_TEXT_CHARS}`;
         countEl.className = charCountClass(payloadArea.value.length);
       }
-      const copyBtnEl = document.getElementById("ask-copy-btn") as HTMLButtonElement | null;
+      const copyBtnEl = document.getElementById(
+        "ask-copy-btn",
+      ) as HTMLButtonElement | null;
       if (copyBtnEl) {
         copyBtnEl.disabled = !hasTyped;
       }
-      const sendBtnEl = document.getElementById("ask-send-btn") as HTMLButtonElement | null;
+      const sendBtnEl = document.getElementById(
+        "ask-send-btn",
+      ) as HTMLButtonElement | null;
       if (sendBtnEl) {
         sendBtnEl.disabled = !(
           this.#providerStatus.connected &&
@@ -929,7 +1003,12 @@ class BrowserResearchApp {
     const actions = el("div", { class: "row" });
     const copyBtn = el(
       "button",
-      { id: "ask-copy-btn", class: "btn", type: "button", disabled: !hasContent },
+      {
+        id: "ask-copy-btn",
+        class: "btn",
+        type: "button",
+        disabled: !hasContent,
+      },
       "Copy for Desktop",
     );
     copyBtn.addEventListener("click", () => {
@@ -972,13 +1051,18 @@ class BrowserResearchApp {
     if (this.#askPasteReplyOpen) {
       const pasteBox = el("div", { class: "stack" });
       const pasteArea = el("textarea", {
-        placeholder: "Paste Claude's reply from Agent-Native Desktop to save it locally...",
+        placeholder:
+          "Paste Claude's reply from Agent-Native Desktop to save it locally...",
       });
       pasteArea.value = this.#askPasteReplyDraft;
       pasteArea.addEventListener("input", () => {
         this.#askPasteReplyDraft = pasteArea.value;
       });
-      const savePastedBtn = el("button", { class: "btn btn-xs", type: "button" }, "Attach reply");
+      const savePastedBtn = el(
+        "button",
+        { class: "btn btn-xs", type: "button" },
+        "Attach reply",
+      );
       savePastedBtn.addEventListener("click", () => {
         const text = this.#askPasteReplyDraft.trim();
         if (!text) return;
@@ -995,7 +1079,10 @@ class BrowserResearchApp {
             })
             .then(({ state }) => {
               this.#state = state;
-              this.#setBanner("ok", "Attached pasted Desktop reply to annotation thread.");
+              this.#setBanner(
+                "ok",
+                "Attached pasted Desktop reply to annotation thread.",
+              );
               this.render();
             });
         } else {
@@ -1015,7 +1102,11 @@ class BrowserResearchApp {
         el(
           "div",
           { class: "card-header" },
-          el("h3", { class: "card-title" }, `Reply (${this.#askReplySource || "Local"})`),
+          el(
+            "h3",
+            { class: "card-title" },
+            `Reply (${this.#askReplySource || "Local"})`,
+          ),
           el(
             "div",
             { class: "row" },
@@ -1035,7 +1126,9 @@ class BrowserResearchApp {
                       120,
                     ),
                     quote: this.#askQuote,
-                    url: this.#askIncludePageContext ? this.#askPageUrl : undefined,
+                    url: this.#askIncludePageContext
+                      ? this.#askPageUrl
+                      : undefined,
                     text: this.#askQuestion || this.#computedAskPayload(),
                     answer: this.#askReplyText,
                   })
@@ -1051,16 +1144,25 @@ class BrowserResearchApp {
               return btn;
             })(),
             (() => {
-              const btn = el("button", { class: "btn btn-xs", type: "button" }, "Copy");
+              const btn = el(
+                "button",
+                { class: "btn btn-xs", type: "button" },
+                "Copy",
+              );
               btn.addEventListener("click", () => {
-                void this.#handleCopyText(this.#askReplyText, "Copied reply to clipboard.");
+                void this.#handleCopyText(
+                  this.#askReplyText,
+                  "Copied reply to clipboard.",
+                );
               });
               return btn;
             })(),
           ),
         ),
       );
-      replyCard.appendChild(el("div", { class: "reply-output" }, this.#askReplyText));
+      replyCard.appendChild(
+        el("div", { class: "reply-output" }, this.#askReplyText),
+      );
       container.appendChild(replyCard);
     }
 
@@ -1070,18 +1172,24 @@ class BrowserResearchApp {
   #refreshAskReviewInPlace(): void {
     const payload = this.#computedAskPayload();
     const hasContent = this.#hasAskContent() && payload.trim().length > 0;
-    const area = document.getElementById("ask-payload-preview") as HTMLTextAreaElement | null;
+    const area = document.getElementById(
+      "ask-payload-preview",
+    ) as HTMLTextAreaElement | null;
     if (area) area.value = payload;
     const countEl = document.getElementById("ask-char-count");
     if (countEl) {
       countEl.textContent = `${payload.length} / ${MAX_NATIVE_TEXT_CHARS}`;
       countEl.className = charCountClass(payload.length);
     }
-    const copyBtnEl = document.getElementById("ask-copy-btn") as HTMLButtonElement | null;
+    const copyBtnEl = document.getElementById(
+      "ask-copy-btn",
+    ) as HTMLButtonElement | null;
     if (copyBtnEl) {
       copyBtnEl.disabled = !hasContent;
     }
-    const sendBtnEl = document.getElementById("ask-send-btn") as HTMLButtonElement | null;
+    const sendBtnEl = document.getElementById(
+      "ask-send-btn",
+    ) as HTMLButtonElement | null;
     if (sendBtnEl) {
       sendBtnEl.disabled = !(
         this.#providerStatus.connected &&
@@ -1104,11 +1212,19 @@ class BrowserResearchApp {
       el("h2", { class: "card-title" }, "New page annotation"),
     );
     const capActions = el("div", { class: "row" });
-    const capSel = el("button", { class: "btn btn-xs", type: "button" }, "Capture selection");
+    const capSel = el(
+      "button",
+      { class: "btn btn-xs", type: "button" },
+      "Capture selection",
+    );
     capSel.addEventListener("click", () => {
       void this.#handleCaptureSelectionFor("notes");
     });
-    const capPage = el("button", { class: "btn btn-xs", type: "button" }, "Active page");
+    const capPage = el(
+      "button",
+      { class: "btn btn-xs", type: "button" },
+      "Active page",
+    );
     capPage.addEventListener("click", () => {
       void captureActiveTabPageRef().then((res) => {
         if (!res.ok) {
@@ -1197,7 +1313,11 @@ class BrowserResearchApp {
       el(
         "div",
         { class: "row-between" },
-        el("span", { class: "muted" }, `Workspace: ${this.#activeWorkspace().name}`),
+        el(
+          "span",
+          { class: "muted" },
+          `Workspace: ${this.#activeWorkspace().name}`,
+        ),
         saveBtn,
       ),
     );
@@ -1215,7 +1335,8 @@ class BrowserResearchApp {
       const btn = el(
         "button",
         {
-          class: this.#annFilter === f.id ? "btn btn-xs btn-primary" : "btn btn-xs",
+          class:
+            this.#annFilter === f.id ? "btn btn-xs btn-primary" : "btn btn-xs",
           type: "button",
         },
         f.label,
@@ -1244,13 +1365,19 @@ class BrowserResearchApp {
       this.#annShowResolved = resolvedBox.checked;
       this.render();
     });
-    resolvedToggle.append(resolvedBox, el("span", { class: "muted" }, "Show resolved"));
+    resolvedToggle.append(
+      resolvedBox,
+      el("span", { class: "muted" }, "Show resolved"),
+    );
     filterBar.append(filterBtns, resolvedToggle);
     container.appendChild(filterBar);
 
     const visible = this.#state.annotations.filter((ann) => {
       if (!this.#annShowResolved && ann.resolved) return false;
-      if (this.#annFilter === "workspace" && ann.workspaceId !== this.#state.activeWorkspaceId) {
+      if (
+        this.#annFilter === "workspace" &&
+        ann.workspaceId !== this.#state.activeWorkspaceId
+      ) {
         return false;
       }
       if (
@@ -1282,12 +1409,19 @@ class BrowserResearchApp {
   }
 
   #renderAnnotationCard(ann: PageAnnotation): HTMLElement {
-    const card = el("article", { class: ann.resolved ? "card resolved-card" : "card" });
+    const card = el("article", {
+      class: ann.resolved ? "card resolved-card" : "card",
+    });
     const safeHref = normalizeHttpUrl(ann.pageUrl);
     const titleNode = safeHref
       ? el(
           "a",
-          { class: "link-btn", href: safeHref, target: "_blank", rel: "noopener noreferrer" },
+          {
+            class: "link-btn",
+            href: safeHref,
+            target: "_blank",
+            rel: "noopener noreferrer",
+          },
           ann.pageTitle,
         )
       : el("span", { class: "card-title" }, ann.pageTitle);
@@ -1302,7 +1436,9 @@ class BrowserResearchApp {
     );
 
     if (ann.heading) {
-      card.appendChild(el("div", { class: "muted" }, `Section: ${ann.heading}`));
+      card.appendChild(
+        el("div", { class: "muted" }, `Section: ${ann.heading}`),
+      );
     }
     if (ann.quote) {
       card.appendChild(el("blockquote", { class: "quote-box" }, ann.quote));
@@ -1313,7 +1449,11 @@ class BrowserResearchApp {
 
     const actions = el("div", { class: "row" });
     if (ann.quote) {
-      const hlBtn = el("button", { class: "btn btn-xs", type: "button" }, "Highlight");
+      const hlBtn = el(
+        "button",
+        { class: "btn btn-xs", type: "button" },
+        "Highlight",
+      );
       hlBtn.addEventListener("click", () => {
         void highlightQuoteOnActiveTab(ann.quote, ann.id).then((res) => {
           if (!res.ok) {
@@ -1332,7 +1472,11 @@ class BrowserResearchApp {
       actions.appendChild(hlBtn);
     }
 
-    const askBtn = el("button", { class: "btn btn-xs", type: "button" }, "Ask @Claude");
+    const askBtn = el(
+      "button",
+      { class: "btn btn-xs", type: "button" },
+      "Ask @Claude",
+    );
     askBtn.addEventListener("click", () => {
       this.#resetAskDraft({
         quote: ann.quote,
@@ -1362,7 +1506,11 @@ class BrowserResearchApp {
       });
     });
 
-    const deleteBtn = el("button", { class: "btn btn-xs btn-danger", type: "button" }, "Delete");
+    const deleteBtn = el(
+      "button",
+      { class: "btn btn-xs btn-danger", type: "button" },
+      "Delete",
+    );
     deleteBtn.addEventListener("click", () => {
       void this.#repo.deleteAnnotation(ann.id).then((state) => {
         this.#state = state;
@@ -1384,10 +1532,12 @@ class BrowserResearchApp {
           "×",
         );
         delRep.addEventListener("click", () => {
-          void this.#repo.deleteAnnotationReply(ann.id, reply.id).then((state) => {
-            this.#state = state;
-            this.render();
-          });
+          void this.#repo
+            .deleteAnnotationReply(ann.id, reply.id)
+            .then((state) => {
+              this.#state = state;
+              this.render();
+            });
         });
         const label =
           reply.role === "assistant"
@@ -1404,7 +1554,12 @@ class BrowserResearchApp {
               { class: "row-between" },
               el(
                 "span",
-                { class: reply.role === "assistant" ? "role-pill assistant" : "role-pill" },
+                {
+                  class:
+                    reply.role === "assistant"
+                      ? "role-pill assistant"
+                      : "role-pill",
+                },
                 label,
               ),
               el(
@@ -1414,14 +1569,21 @@ class BrowserResearchApp {
                 delRep,
               ),
             ),
-            el("div", { style: "white-space:pre-wrap;word-break:break-word;" }, reply.text),
+            el(
+              "div",
+              { style: "white-space:pre-wrap;word-break:break-word;" },
+              reply.text,
+            ),
           ),
         );
       }
       card.appendChild(list);
     }
 
-    const draft = this.#replyDrafts.get(ann.id) ?? { role: "note" as ReplyAuthorRole, text: "" };
+    const draft = this.#replyDrafts.get(ann.id) ?? {
+      role: "note" as ReplyAuthorRole,
+      text: "",
+    };
     const replyRow = el("div", { class: "stack" });
     const replyInput = el("input", {
       type: "text",
@@ -1429,13 +1591,26 @@ class BrowserResearchApp {
     });
     replyInput.value = draft.text;
     replyInput.addEventListener("input", () => {
-      this.#replyDrafts.set(ann.id, { role: draft.role, text: replyInput.value });
+      this.#replyDrafts.set(ann.id, {
+        role: draft.role,
+        text: replyInput.value,
+      });
     });
 
-    const roleSelect = el("select", { style: "width:auto;font-size:11px;padding:3px 6px;" });
+    const roleSelect = el("select", {
+      style: "width:auto;font-size:11px;padding:3px 6px;",
+    });
     roleSelect.append(
-      el("option", { value: "note", selected: draft.role === "note" }, "Local note"),
-      el("option", { value: "user", selected: draft.role === "user" }, "Question"),
+      el(
+        "option",
+        { value: "note", selected: draft.role === "note" },
+        "Local note",
+      ),
+      el(
+        "option",
+        { value: "user", selected: draft.role === "user" },
+        "Question",
+      ),
       el(
         "option",
         { value: "assistant", selected: draft.role === "assistant" },
@@ -1449,7 +1624,11 @@ class BrowserResearchApp {
       });
     });
 
-    const addRepBtn = el("button", { class: "btn btn-xs", type: "button" }, "Add reply");
+    const addRepBtn = el(
+      "button",
+      { class: "btn btn-xs", type: "button" },
+      "Add reply",
+    );
     addRepBtn.addEventListener("click", () => {
       const current = this.#replyDrafts.get(ann.id) ?? draft;
       if (!current.text.trim()) return;
@@ -1457,7 +1636,9 @@ class BrowserResearchApp {
         .addAnnotationReply(ann.id, {
           role: current.role,
           text: current.text,
-          ...(current.role === "assistant" ? { sourceLabel: "Pasted from Desktop" } : {}),
+          ...(current.role === "assistant"
+            ? { sourceLabel: "Pasted from Desktop" }
+            : {}),
         })
         .then(({ state }) => {
           this.#state = state;
@@ -1466,7 +1647,10 @@ class BrowserResearchApp {
         });
     });
 
-    replyRow.append(replyInput, el("div", { class: "row-between" }, roleSelect, addRepBtn));
+    replyRow.append(
+      replyInput,
+      el("div", { class: "row-between" }, roleSelect, addRepBtn),
+    );
     card.appendChild(replyRow);
 
     return card;
@@ -1486,15 +1670,31 @@ class BrowserResearchApp {
         "div",
         { class: "row" },
         (() => {
-          const btn = el("button", { class: "btn btn-xs", type: "button" }, "Copy Markdown");
+          const btn = el(
+            "button",
+            { class: "btn btn-xs", type: "button" },
+            "Copy Markdown",
+          );
           btn.addEventListener("click", () => {
-            const wsItems = this.#state.workspaceItems.filter((i) => i.workspaceId === activeWs.id);
-            const wsAnns = this.#state.annotations.filter((a) => a.workspaceId === activeWs.id);
+            const wsItems = this.#state.workspaceItems.filter(
+              (i) => i.workspaceId === activeWs.id,
+            );
+            const wsAnns = this.#state.annotations.filter(
+              (a) => a.workspaceId === activeWs.id,
+            );
             const wsSums = this.#state.workspaceSummaries.filter(
               (s) => s.workspaceId === activeWs.id,
             );
-            const md = exportWorkspaceMarkdown(activeWs, wsItems, wsAnns, wsSums);
-            void this.#handleCopyText(md, `Copied workspace "${activeWs.name}" as Markdown.`);
+            const md = exportWorkspaceMarkdown(
+              activeWs,
+              wsItems,
+              wsAnns,
+              wsSums,
+            );
+            void this.#handleCopyText(
+              md,
+              `Copied workspace "${activeWs.name}" as Markdown.`,
+            );
           });
           return btn;
         })(),
@@ -1509,7 +1709,10 @@ class BrowserResearchApp {
                 void this.#repo.deleteWorkspace(activeWs.id).then((state) => {
                   this.#state = state;
                   this.#wsSelectedIds.clear();
-                  this.#setBanner("ok", `Deleted workspace "${activeWs.name}".`);
+                  this.#setBanner(
+                    "ok",
+                    `Deleted workspace "${activeWs.name}".`,
+                  );
                   this.render();
                 });
               });
@@ -1521,12 +1724,19 @@ class BrowserResearchApp {
     manageCard.appendChild(wsHeader);
 
     // Quick create workspace
-    const newWsName = el("input", { type: "text", placeholder: "New workspace name..." });
+    const newWsName = el("input", {
+      type: "text",
+      placeholder: "New workspace name...",
+    });
     newWsName.value = this.#wsNewName;
     newWsName.addEventListener("input", () => {
       this.#wsNewName = newWsName.value;
     });
-    const newWsBtn = el("button", { class: "btn btn-xs", type: "button" }, "Create");
+    const newWsBtn = el(
+      "button",
+      { class: "btn btn-xs", type: "button" },
+      "Create",
+    );
     newWsBtn.addEventListener("click", () => {
       if (!this.#wsNewName.trim()) return;
       void this.#repo
@@ -1541,11 +1751,19 @@ class BrowserResearchApp {
         });
     });
     manageCard.appendChild(
-      el("div", { class: "row" }, el("div", { style: "flex:1;" }, newWsName), newWsBtn),
+      el(
+        "div",
+        { class: "row" },
+        el("div", { style: "flex:1;" }, newWsName),
+        newWsBtn,
+      ),
     );
 
     // Explicit save page / note controls
-    const noteTitle = el("input", { type: "text", placeholder: "Note title..." });
+    const noteTitle = el("input", {
+      type: "text",
+      placeholder: "Note title...",
+    });
     noteTitle.value = this.#wsNoteTitle;
     noteTitle.addEventListener("input", () => {
       this.#wsNoteTitle = noteTitle.value;
@@ -1559,7 +1777,11 @@ class BrowserResearchApp {
       this.#wsNoteText = noteText.value;
     });
 
-    const savePageBtn = el("button", { class: "btn btn-xs", type: "button" }, "Save active page");
+    const savePageBtn = el(
+      "button",
+      { class: "btn btn-xs", type: "button" },
+      "Save active page",
+    );
     savePageBtn.addEventListener("click", () => {
       void captureActiveTabPageRef().then((res) => {
         if (!res.ok) {
@@ -1577,7 +1799,10 @@ class BrowserResearchApp {
           })
           .then(({ state }) => {
             this.#state = state;
-            this.#setBanner("ok", `Saved page "${res.page.title}" to workspace.`);
+            this.#setBanner(
+              "ok",
+              `Saved page "${res.page.title}" to workspace.`,
+            );
             this.render();
           });
       });
@@ -1606,12 +1831,18 @@ class BrowserResearchApp {
         });
     });
 
-    manageCard.append(noteTitle, noteText, el("div", { class: "row" }, savePageBtn, saveNoteBtn));
+    manageCard.append(
+      noteTitle,
+      noteText,
+      el("div", { class: "row" }, savePageBtn, saveNoteBtn),
+    );
     container.appendChild(manageCard);
 
     // Explicit opt-in items list + summary request
     const allItems = this.#workspaceSelectableItems();
-    const selectedItems = allItems.filter((item) => this.#wsSelectedIds.has(item.id));
+    const selectedItems = allItems.filter((item) =>
+      this.#wsSelectedIds.has(item.id),
+    );
     const summaryPayload =
       selectedItems.length > 0
         ? buildWorkspaceSummaryPayload({
@@ -1637,7 +1868,11 @@ class BrowserResearchApp {
           (() => {
             const allBtn = el(
               "button",
-              { class: "btn btn-xs", type: "button", disabled: allItems.length === 0 },
+              {
+                class: "btn btn-xs",
+                type: "button",
+                disabled: allItems.length === 0,
+              },
               "Check all",
             );
             allBtn.addEventListener("click", () => {
@@ -1649,7 +1884,11 @@ class BrowserResearchApp {
           (() => {
             const noneBtn = el(
               "button",
-              { class: "btn btn-xs", type: "button", disabled: selectedItems.length === 0 },
+              {
+                class: "btn btn-xs",
+                type: "button",
+                disabled: selectedItems.length === 0,
+              },
               "Clear",
             );
             noneBtn.addEventListener("click", () => {
@@ -1673,7 +1912,10 @@ class BrowserResearchApp {
     } else {
       for (const item of allItems) {
         const row = el("div", { class: "tab-item-row" });
-        const label = el("label", { class: "check-row", style: "flex:1;min-width:0;" });
+        const label = el("label", {
+          class: "check-row",
+          style: "flex:1;min-width:0;",
+        });
         const box = el("input", { type: "checkbox" });
         box.checked = this.#wsSelectedIds.has(item.id);
         box.addEventListener("change", () => {
@@ -1686,8 +1928,16 @@ class BrowserResearchApp {
           el(
             "div",
             { style: "min-width:0;" },
-            el("div", { style: "font-weight:500;" }, `[${item.kind}] ${item.title}`),
-            el("div", { class: "muted" }, sanitizeSingleLine(item.quote || item.text, 100)),
+            el(
+              "div",
+              { style: "font-weight:500;" },
+              `[${item.kind}] ${item.title}`,
+            ),
+            el(
+              "div",
+              { class: "muted" },
+              sanitizeSingleLine(item.quote || item.text, 100),
+            ),
           ),
         );
         row.appendChild(label);
@@ -1695,7 +1945,11 @@ class BrowserResearchApp {
         if (item.kind !== "annotation") {
           const del = el(
             "button",
-            { class: "btn btn-xs", type: "button", "aria-label": "Remove item" },
+            {
+              class: "btn btn-xs",
+              type: "button",
+              "aria-label": "Remove item",
+            },
             "×",
           );
           del.addEventListener("click", () => {
@@ -1737,7 +1991,9 @@ class BrowserResearchApp {
         countEl.textContent = `${updatedPayload.length} / ${MAX_NATIVE_TEXT_CHARS}`;
         countEl.className = charCountClass(updatedPayload.length);
       }
-      const sendEl = document.getElementById("ws-summary-send-btn") as HTMLButtonElement | null;
+      const sendEl = document.getElementById(
+        "ws-summary-send-btn",
+      ) as HTMLButtonElement | null;
       if (sendEl) {
         sendEl.disabled = !(
           this.#providerStatus.connected &&
@@ -1757,7 +2013,10 @@ class BrowserResearchApp {
         el("span", {}, "Reviewed summary payload"),
         el(
           "span",
-          { id: "ws-summary-chars", class: charCountClass(summaryPayload.length) },
+          {
+            id: "ws-summary-chars",
+            class: charCountClass(summaryPayload.length),
+          },
           `${summaryPayload.length} / ${MAX_NATIVE_TEXT_CHARS}`,
         ),
       ),
@@ -1837,7 +2096,9 @@ class BrowserResearchApp {
       this.render();
     });
 
-    summaryCard.appendChild(el("div", { class: "row" }, copySumBtn, sendSumBtn, pasteSumToggle));
+    summaryCard.appendChild(
+      el("div", { class: "row" }, copySumBtn, sendSumBtn, pasteSumToggle),
+    );
 
     if (this.#wsPasteSummaryOpen) {
       const area = el("textarea", {
@@ -1876,26 +2137,43 @@ class BrowserResearchApp {
     container.appendChild(summaryCard);
 
     // Saved summaries list
-    const summaries = this.#state.workspaceSummaries.filter((s) => s.workspaceId === activeWs.id);
+    const summaries = this.#state.workspaceSummaries.filter(
+      (s) => s.workspaceId === activeWs.id,
+    );
     if (summaries.length > 0) {
       for (const summary of summaries) {
         const card = el("section", { class: "card" });
-        const del = el("button", { class: "btn btn-xs btn-danger", type: "button" }, "Delete");
+        const del = el(
+          "button",
+          { class: "btn btn-xs btn-danger", type: "button" },
+          "Delete",
+        );
         del.addEventListener("click", () => {
           void this.#repo.deleteWorkspaceSummary(summary.id).then((state) => {
             this.#state = state;
             this.render();
           });
         });
-        const copy = el("button", { class: "btn btn-xs", type: "button" }, "Copy");
+        const copy = el(
+          "button",
+          { class: "btn btn-xs", type: "button" },
+          "Copy",
+        );
         copy.addEventListener("click", () => {
-          void this.#handleCopyText(summary.text, "Copied summary to clipboard.");
+          void this.#handleCopyText(
+            summary.text,
+            "Copied summary to clipboard.",
+          );
         });
         card.append(
           el(
             "div",
             { class: "card-header" },
-            el("h3", { class: "card-title" }, `Summary (${summary.sourceLabel})`),
+            el(
+              "h3",
+              { class: "card-title" },
+              `Summary (${summary.sourceLabel})`,
+            ),
             el("div", { class: "row" }, copy, del),
           ),
           el(
@@ -1926,7 +2204,11 @@ class BrowserResearchApp {
     );
 
     const pickerActions = el("div", { class: "row" });
-    const addActiveBtn = el("button", { class: "btn btn-xs", type: "button" }, "Add active tab");
+    const addActiveBtn = el(
+      "button",
+      { class: "btn btn-xs", type: "button" },
+      "Add active tab",
+    );
     addActiveBtn.addEventListener("click", () => {
       void captureActiveTabTitleOnly().then((res) => {
         if (!res.ok) {
@@ -1941,7 +2223,9 @@ class BrowserResearchApp {
           });
           this.#setBanner(
             added ? "ok" : "warn",
-            added ? `Added active tab title "${res.title}".` : "Active tab is already in the list.",
+            added
+              ? `Added active tab title "${res.title}".`
+              : "Active tab is already in the list.",
           );
         }
         this.render();
@@ -1983,7 +2267,11 @@ class BrowserResearchApp {
 
     const clearTabsBtn = el(
       "button",
-      { class: "btn btn-xs", type: "button", disabled: this.#tabCandidates.length === 0 },
+      {
+        class: "btn btn-xs",
+        type: "button",
+        disabled: this.#tabCandidates.length === 0,
+      },
       "Clear",
     );
     clearTabsBtn.addEventListener("click", () => {
@@ -2006,7 +2294,11 @@ class BrowserResearchApp {
     manualInput.addEventListener("input", () => {
       this.#tabManualTitle = manualInput.value;
     });
-    const addManualBtn = el("button", { class: "btn btn-xs", type: "button" }, "Add");
+    const addManualBtn = el(
+      "button",
+      { class: "btn btn-xs", type: "button" },
+      "Add",
+    );
     addManualBtn.addEventListener("click", () => {
       const title = sanitizeSingleLine(this.#tabManualTitle, 240);
       if (!title) return;
@@ -2015,7 +2307,12 @@ class BrowserResearchApp {
       this.render();
     });
     pickerCard.appendChild(
-      el("div", { class: "row" }, el("div", { style: "flex:1;" }, manualInput), addManualBtn),
+      el(
+        "div",
+        { class: "row" },
+        el("div", { style: "flex:1;" }, manualInput),
+        addManualBtn,
+      ),
     );
 
     if (this.#tabCandidates.length === 0) {
@@ -2029,7 +2326,10 @@ class BrowserResearchApp {
     } else {
       for (const candidate of this.#tabCandidates) {
         const row = el("div", { class: "tab-item-row" });
-        const label = el("label", { class: "check-row", style: "flex:1;min-width:0;" });
+        const label = el("label", {
+          class: "check-row",
+          style: "flex:1;min-width:0;",
+        });
         const box = el("input", { type: "checkbox" });
         box.checked = candidate.selected;
         box.addEventListener("change", () => {
@@ -2042,7 +2342,11 @@ class BrowserResearchApp {
         label.append(
           box,
           el("span", { class: "key-chip" }, candidate.key),
-          el("span", { style: "overflow:hidden;text-overflow:ellipsis;" }, candidate.title),
+          el(
+            "span",
+            { style: "overflow:hidden;text-overflow:ellipsis;" },
+            candidate.title,
+          ),
         );
         const rm = el(
           "button",
@@ -2050,7 +2354,9 @@ class BrowserResearchApp {
           "×",
         );
         rm.addEventListener("click", () => {
-          this.#tabCandidates = this.#tabCandidates.filter((t) => t.key !== candidate.key);
+          this.#tabCandidates = this.#tabCandidates.filter(
+            (t) => t.key !== candidate.key,
+          );
           this.#tabPlan = null;
           this.render();
         });
@@ -2064,7 +2370,8 @@ class BrowserResearchApp {
     const chosen = this.#tabCandidates
       .filter((t) => t.selected)
       .map((t) => ({ key: t.key, title: t.title }));
-    const builtNative = chosen.length >= 2 ? buildOrganizeTabsNativePayload(chosen) : null;
+    const builtNative =
+      chosen.length >= 2 ? buildOrganizeTabsNativePayload(chosen) : null;
     const jsonPreview = builtNative?.ok ? builtNative.text : "";
 
     const reqCard = el("section", { class: "card" });
@@ -2186,7 +2493,11 @@ class BrowserResearchApp {
         el(
           "div",
           { class: "card-header" },
-          el("h3", { class: "card-title" }, `Review & confirm groups (${this.#tabPlanSource})`),
+          el(
+            "h3",
+            { class: "card-title" },
+            `Review & confirm groups (${this.#tabPlanSource})`,
+          ),
           el("span", { class: "muted" }, "Not applied yet"),
         ),
       );
@@ -2209,15 +2520,23 @@ class BrowserResearchApp {
             g.id === group.id ? { ...g, name: nameInput.value } : g,
           );
         });
-        const colorSelect = el("select", { style: "width:auto;font-size:11px;padding:3px 6px;" });
+        const colorSelect = el("select", {
+          style: "width:auto;font-size:11px;padding:3px 6px;",
+        });
         for (const color of GROUP_COLORS) {
           colorSelect.appendChild(
-            el("option", { value: color, selected: color === group.color }, color),
+            el(
+              "option",
+              { value: color, selected: color === group.color },
+              color,
+            ),
           );
         }
         colorSelect.addEventListener("change", () => {
           this.#tabPlan = required(this.#tabPlan).map((g) =>
-            g.id === group.id ? { ...g, color: colorSelect.value as TabGroupColor } : g,
+            g.id === group.id
+              ? { ...g, color: colorSelect.value as TabGroupColor }
+              : g,
           );
         });
         top.append(enabledCheck, nameInput, colorSelect);
@@ -2252,36 +2571,58 @@ class BrowserResearchApp {
         "Confirm & Apply Groups",
       );
       applyBtn.addEventListener("click", () => {
-        void applyConfirmedTabGroups(required(this.#tabPlan), byKey).then((res) => {
-          if (!res.ok) {
-            this.#setBanner("warn", res.error);
-          } else {
-            const extra =
-              res.skippedManualCount > 0
-                ? ` (${res.skippedManualCount} manual-only entry skipped)`
-                : "";
-            this.#setBanner("ok", `Applied ${res.appliedCount} tab group(s)${extra}.`);
-          }
-          this.render();
-        });
-      });
-
-      const copyPlanBtn = el("button", { class: "btn btn-xs", type: "button" }, "Copy checklist");
-      copyPlanBtn.addEventListener("click", () => {
-        const lines = required(this.#tabPlan).filter((g) => g.enabled).map(
-          (g) => `## ${g.name}\n` + g.keys.map((k) => `- ${byKey.get(k)?.title ?? k}`).join("\n"),
+        void applyConfirmedTabGroups(required(this.#tabPlan), byKey).then(
+          (res) => {
+            if (!res.ok) {
+              this.#setBanner("warn", res.error);
+            } else {
+              const extra =
+                res.skippedManualCount > 0
+                  ? ` (${res.skippedManualCount} manual-only entry skipped)`
+                  : "";
+              this.#setBanner(
+                "ok",
+                `Applied ${res.appliedCount} tab group(s)${extra}.`,
+              );
+            }
+            this.render();
+          },
         );
-        void this.#handleCopyText(lines.join("\n\n"), "Copied grouping checklist to clipboard.");
       });
 
-      const discardBtn = el("button", { class: "btn btn-xs", type: "button" }, "Discard");
+      const copyPlanBtn = el(
+        "button",
+        { class: "btn btn-xs", type: "button" },
+        "Copy checklist",
+      );
+      copyPlanBtn.addEventListener("click", () => {
+        const lines = required(this.#tabPlan)
+          .filter((g) => g.enabled)
+          .map(
+            (g) =>
+              `## ${g.name}\n` +
+              g.keys.map((k) => `- ${byKey.get(k)?.title ?? k}`).join("\n"),
+          );
+        void this.#handleCopyText(
+          lines.join("\n\n"),
+          "Copied grouping checklist to clipboard.",
+        );
+      });
+
+      const discardBtn = el(
+        "button",
+        { class: "btn btn-xs", type: "button" },
+        "Discard",
+      );
       discardBtn.addEventListener("click", () => {
         this.#tabPlan = null;
         this.#tabPlanUngrouped = [];
         this.render();
       });
 
-      confirmCard.appendChild(el("div", { class: "row" }, applyBtn, copyPlanBtn, discardBtn));
+      confirmCard.appendChild(
+        el("div", { class: "row" }, applyBtn, copyPlanBtn, discardBtn),
+      );
       container.appendChild(confirmCard);
     }
 

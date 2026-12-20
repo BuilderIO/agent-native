@@ -3,7 +3,10 @@ import {
   parseAndValidateTabOrganizationReply,
   validateNativeTextPayload,
 } from "../shared/privacy.ts";
-import type { OrganizeTabInput, ValidatedTabOrganizationPlan } from "../shared/types.ts";
+import type {
+  OrganizeTabInput,
+  ValidatedTabOrganizationPlan,
+} from "../shared/types.ts";
 
 export interface ProviderCapabilities {
   readonly selection: boolean;
@@ -96,28 +99,36 @@ export const OFFLINE_REPLY_PROVIDER: ResearchReplyProvider = {
   async requestSelectionReply(): Promise<ProviderResult<ReplyPayload>> {
     return {
       status: "unavailable",
-      reason: "Offline mode: use Copy for Desktop or connect local Claude Code.",
+      reason:
+        "Offline mode: use Copy for Desktop or connect local Claude Code.",
     };
   },
   async requestWorkspaceSummary(): Promise<ProviderResult<ReplyPayload>> {
     return {
       status: "unavailable",
-      reason: "Offline mode: use Copy summary request or connect local Claude Code.",
+      reason:
+        "Offline mode: use Copy summary request or connect local Claude Code.",
     };
   },
-  async requestTabOrganization(): Promise<ProviderResult<OrganizeReplyPayload>> {
+  async requestTabOrganization(): Promise<
+    ProviderResult<OrganizeReplyPayload>
+  > {
     return {
       status: "unavailable",
-      reason: "Offline mode: copy the tab titles prompt for Desktop and paste the JSON plan back.",
+      reason:
+        "Offline mode: copy the tab titles prompt for Desktop and paste the JSON plan back.",
     };
   },
 };
 
-export const GLOBAL_PROVIDER_KEY = "__AGENT_NATIVE_BROWSER_RESEARCH_PROVIDER__" as const;
+export const GLOBAL_PROVIDER_KEY =
+  "__AGENT_NATIVE_BROWSER_RESEARCH_PROVIDER__" as const;
 
 let registeredProvider: ResearchReplyProvider | null = null;
 
-export function registerResearchReplyProvider(provider: ResearchReplyProvider | null): void {
+export function registerResearchReplyProvider(
+  provider: ResearchReplyProvider | null,
+): void {
   registeredProvider = provider;
 }
 
@@ -135,7 +146,9 @@ export function resolveResearchReplyProvider(
   return fallback;
 }
 
-export function isResearchReplyProvider(value: unknown): value is ResearchReplyProvider {
+export function isResearchReplyProvider(
+  value: unknown,
+): value is ResearchReplyProvider {
   if (!value || typeof value !== "object") {
     return false;
   }
@@ -155,7 +168,9 @@ export function isResearchReplyProvider(value: unknown): value is ResearchReplyP
  * the 8,000-character ceiling, strict `{ key, title }` tab payloads,
  * and subset-allowlist validation on tab organization responses.
  */
-export function createGuardedReplyProvider(inner: ResearchReplyProvider): ResearchReplyProvider {
+export function createGuardedReplyProvider(
+  inner: ResearchReplyProvider,
+): ResearchReplyProvider {
   return {
     id: inner.id,
     label: inner.label,
@@ -164,10 +179,14 @@ export function createGuardedReplyProvider(inner: ResearchReplyProvider): Resear
     ...(inner.disconnect ? { disconnect: inner.disconnect.bind(inner) } : {}),
 
     async requestSelectionReply(request, options) {
-      if (!request.userConfirmedAt?.trim()) {
+      if (
+        typeof request.userConfirmedAt !== "string" ||
+        !request.userConfirmedAt.trim()
+      ) {
         return {
           status: "declined",
-          reason: "Explicit user review confirmation is required before sending.",
+          reason:
+            "Explicit user review confirmation is required before sending.",
         };
       }
       const check = validateNativeTextPayload(request.text, "selection");
@@ -185,10 +204,14 @@ export function createGuardedReplyProvider(inner: ResearchReplyProvider): Resear
     },
 
     async requestWorkspaceSummary(request, options) {
-      if (!request.userConfirmedAt?.trim()) {
+      if (
+        typeof request.userConfirmedAt !== "string" ||
+        !request.userConfirmedAt.trim()
+      ) {
         return {
           status: "declined",
-          reason: "Explicit user opt-in confirmation is required before requesting a summary.",
+          reason:
+            "Explicit user opt-in confirmation is required before requesting a summary.",
         };
       }
       const check = validateNativeTextPayload(request.text, "summary");
@@ -206,13 +229,20 @@ export function createGuardedReplyProvider(inner: ResearchReplyProvider): Resear
     },
 
     async requestTabOrganization(request, options) {
-      if (!request.userConfirmedAt?.trim()) {
+      if (
+        typeof request.userConfirmedAt !== "string" ||
+        !request.userConfirmedAt.trim()
+      ) {
         return {
           status: "declined",
-          reason: "Explicit user confirmation is required before sending chosen tab titles.",
+          reason:
+            "Explicit user confirmation is required before sending chosen tab titles.",
         };
       }
-      const minimal = request.tabs.map((tab) => ({ key: tab.key, title: tab.title }));
+      const minimal = request.tabs.map((tab) => ({
+        key: tab.key,
+        title: tab.title,
+      }));
       const built = buildOrganizeTabsNativePayload(minimal);
       if (!built.ok) {
         return { status: "error", message: built.error };
@@ -230,7 +260,10 @@ export function createGuardedReplyProvider(inner: ResearchReplyProvider): Resear
       }
       // Re-verify subset allowlist defensively even if an injected provider built its own plan.
       const allowedKeys = minimal.map((tab) => tab.key);
-      const validated = parseAndValidateTabOrganizationReply(result.value.rawText, allowedKeys);
+      const validated = parseAndValidateTabOrganizationReply(
+        result.value.rawText,
+        allowedKeys,
+      );
       if (!validated.ok) {
         return { status: "error", message: validated.error };
       }

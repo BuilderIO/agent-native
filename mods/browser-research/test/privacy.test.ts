@@ -1,5 +1,6 @@
 import * as NodeAssert from "node:assert/strict";
 import * as NodeTest from "node:test";
+
 import { MAX_NATIVE_TEXT_CHARS } from "../src/shared/identity.ts";
 import {
   buildOrganizeTabsClipboardPrompt,
@@ -11,91 +12,130 @@ import {
   validateNativeTextPayload,
 } from "../src/shared/privacy.ts";
 
-NodeTest.describe("privacy and payload validation", () => {
-  NodeTest.it("normalizes http/https URLs and rejects unsafe schemes", () => {
-    NodeAssert.equal(
-      normalizeHttpUrl("https://example.com/docs#section"),
-      "https://example.com/docs",
-    );
-    NodeAssert.equal(
-      normalizeHttpUrl("http://localhost:3000/a?x=1#top"),
-      "http://localhost:3000/a?x=1",
-    );
-    NodeAssert.equal(normalizeHttpUrl("javascript:alert(1)"), null);
-    NodeAssert.equal(normalizeHttpUrl("chrome://extensions"), null);
-    NodeAssert.equal(normalizeHttpUrl("about:debugging"), null);
-    NodeAssert.equal(normalizeHttpUrl("file:///etc/passwd"), null);
-  });
+void NodeTest.describe("privacy and payload validation", () => {
+  void NodeTest.it(
+    "normalizes http/https URLs and rejects unsafe schemes",
+    () => {
+      NodeAssert.equal(
+        normalizeHttpUrl("https://example.com/docs#section"),
+        "https://example.com/docs",
+      );
+      NodeAssert.equal(
+        normalizeHttpUrl("http://localhost:3000/a?x=1#top"),
+        "http://localhost:3000/a?x=1",
+      );
+      NodeAssert.equal(normalizeHttpUrl("javascript:alert(1)"), null);
+      NodeAssert.equal(normalizeHttpUrl("chrome://extensions"), null);
+      NodeAssert.equal(normalizeHttpUrl("about:debugging"), null);
+      NodeAssert.equal(normalizeHttpUrl("file:///etc/passwd"), null);
+    },
+  );
 
-  NodeTest.it("omits page title, URL, and prior replies unless explicitly opted in", () => {
-    const payload = buildSelectionQuestionPayload({
-      question: "Summarize this argument",
-      quote: "Minimal permissions reduce blast radius.",
-      includePageContext: false,
-      pageTitle: "Secret Internal Doc",
-      pageUrl: "https://internal.example.com/secret",
-      threadContext: [{ role: "note", text: "Private prior thread note" }],
-    });
-    NodeAssert.match(payload, /^@Claude Summarize this argument/m);
-    NodeAssert.ok(payload.includes("Minimal permissions reduce blast radius."));
-    NodeAssert.ok(!payload.includes("Secret Internal Doc"));
-    NodeAssert.ok(!payload.includes("internal.example.com"));
-    NodeAssert.ok(!payload.includes("Private prior thread note"));
+  void NodeTest.it(
+    "omits page title, URL, and prior replies unless explicitly opted in",
+    () => {
+      const payload = buildSelectionQuestionPayload({
+        question: "Summarize this argument",
+        quote: "Minimal permissions reduce blast radius.",
+        includePageContext: false,
+        pageTitle: "Secret Internal Doc",
+        pageUrl: "https://internal.example.com/secret",
+        threadContext: [{ role: "note", text: "Private prior thread note" }],
+      });
+      NodeAssert.match(payload, /^@Claude Summarize this argument/m);
+      NodeAssert.ok(
+        payload.includes("Minimal permissions reduce blast radius."),
+      );
+      NodeAssert.ok(!payload.includes("Secret Internal Doc"));
+      NodeAssert.ok(!payload.includes("internal.example.com"));
+      NodeAssert.ok(!payload.includes("Private prior thread note"));
 
-    const withThread = buildSelectionQuestionPayload({
-      question: "Summarize this argument",
-      quote: "Minimal permissions reduce blast radius.",
-      includePageContext: false,
-      includeThreadContext: true,
-      threadContext: [{ role: "note", text: "Explicitly included thread note" }],
-    });
-    NodeAssert.ok(withThread.includes("Explicitly included thread note"));
-  });
+      const withThread = buildSelectionQuestionPayload({
+        question: "Summarize this argument",
+        quote: "Minimal permissions reduce blast radius.",
+        includePageContext: false,
+        includeThreadContext: true,
+        threadContext: [
+          { role: "note", text: "Explicitly included thread note" },
+        ],
+      });
+      NodeAssert.ok(withThread.includes("Explicitly included thread note"));
+    },
+  );
 
-  NodeTest.it("returns empty payload when both quote and question are empty", () => {
-    const empty = buildSelectionQuestionPayload({
-      question: "   ",
-      quote: "\n\t",
-      includePageContext: true,
-      includeThreadContext: true,
-      pageTitle: "Ignored Title",
-      pageUrl: "https://example.com/ignored",
-      workspaceName: "General Research",
-      threadContext: [{ role: "note", text: "Ignored note" }],
-    });
-    NodeAssert.equal(empty, "");
-  });
+  void NodeTest.it(
+    "returns empty payload when both quote and question are empty",
+    () => {
+      const empty = buildSelectionQuestionPayload({
+        question: "   ",
+        quote: "\n\t",
+        includePageContext: true,
+        includeThreadContext: true,
+        pageTitle: "Ignored Title",
+        pageUrl: "https://example.com/ignored",
+        workspaceName: "General Research",
+        threadContext: [{ role: "note", text: "Ignored note" }],
+      });
+      NodeAssert.equal(empty, "");
+    },
+  );
 
-  NodeTest.it("enforces exact 8,000-character limit and empty status text", () => {
-    NodeAssert.deepEqual(validateNativeTextPayload("", "status"), { ok: true });
-    NodeAssert.equal(validateNativeTextPayload("leaked page", "status").ok, false);
+  void NodeTest.it(
+    "enforces exact 8,000-character limit and empty status text",
+    () => {
+      NodeAssert.deepEqual(validateNativeTextPayload("", "status"), {
+        ok: true,
+      });
+      NodeAssert.equal(
+        validateNativeTextPayload("leaked page", "status").ok,
+        false,
+      );
 
-    NodeAssert.equal(validateNativeTextPayload("", "selection").ok, false);
-    NodeAssert.equal(
-      validateNativeTextPayload("a".repeat(MAX_NATIVE_TEXT_CHARS), "selection").ok,
-      true,
-    );
-    NodeAssert.equal(
-      validateNativeTextPayload("a".repeat(MAX_NATIVE_TEXT_CHARS + 1), "selection").ok,
-      false,
-    );
-    NodeAssert.equal(
-      validateNativeTextPayload("a".repeat(MAX_NATIVE_TEXT_CHARS + 1), "summary").ok,
-      false,
-    );
-  });
+      NodeAssert.equal(validateNativeTextPayload("", "selection").ok, false);
+      NodeAssert.equal(
+        validateNativeTextPayload(
+          "a".repeat(MAX_NATIVE_TEXT_CHARS),
+          "selection",
+        ).ok,
+        true,
+      );
+      NodeAssert.equal(
+        validateNativeTextPayload(
+          "a".repeat(MAX_NATIVE_TEXT_CHARS + 1),
+          "selection",
+        ).ok,
+        false,
+      );
+      NodeAssert.equal(
+        validateNativeTextPayload(
+          "a".repeat(MAX_NATIVE_TEXT_CHARS + 1),
+          "summary",
+        ).ok,
+        false,
+      );
+    },
+  );
 
-  NodeTest.it(
+  void NodeTest.it(
     "serializes ONLY [{key, title}] for organize requests without leaking URLs or tabIds",
     () => {
       const noisyInput = [
-        { key: "t1", title: "MDN WebExtensions", url: "https://developer.mozilla.org", tabId: 42 },
-        { key: "t2", title: "Brave Side Panel Docs", url: "https://brave.com/secret", tabId: 99 },
+        {
+          key: "t1",
+          title: "MDN WebExtensions",
+          url: "https://developer.mozilla.org",
+          tabId: 42,
+        },
+        {
+          key: "t2",
+          title: "Brave Side Panel Docs",
+          url: "https://brave.com/secret",
+          tabId: 99,
+        },
       ] as unknown as { key: string; title: string }[];
 
       const built = buildOrganizeTabsNativePayload(noisyInput);
       NodeAssert.equal(built.ok, true);
-      if (!built.ok) return;
 
       const parsed = JSON.parse(built.text) as Record<string, unknown>[];
       NodeAssert.deepEqual(parsed, [
@@ -108,19 +148,23 @@ NodeTest.describe("privacy and payload validation", () => {
     },
   );
 
-  NodeTest.it("builds clipboard prompt embedding the exact [{key, title}] JSON", () => {
-    const res = buildOrganizeTabsClipboardPrompt([
-      { key: "t1", title: "Alpha" },
-      { key: "t2", title: "Beta" },
-    ]);
-    NodeAssert.equal(res.ok, true);
-    if (!res.ok) return;
-    NodeAssert.ok(
-      res.prompt.includes('[{"key":"t1","title":"Alpha"},{"key":"t2","title":"Beta"}]'),
-    );
-  });
+  void NodeTest.it(
+    "builds clipboard prompt embedding the exact [{key, title}] JSON",
+    () => {
+      const res = buildOrganizeTabsClipboardPrompt([
+        { key: "t1", title: "Alpha" },
+        { key: "t2", title: "Beta" },
+      ]);
+      NodeAssert.equal(res.ok, true);
+      NodeAssert.ok(
+        res.prompt.includes(
+          '[{"key":"t1","title":"Alpha"},{"key":"t2","title":"Beta"}]',
+        ),
+      );
+    },
+  );
 
-  NodeTest.it(
+  void NodeTest.it(
     "validates subset allowlist and rejects unknown or duplicate keys in organize replies",
     () => {
       const allowed = ["t1", "t2", "t3"];
@@ -130,11 +174,9 @@ NodeTest.describe("privacy and payload validation", () => {
         allowed,
       );
       NodeAssert.equal(okRes.ok, true);
-      if (okRes.ok) {
-        NodeAssert.equal(okRes.plan.groups.length, 1);
-        NodeAssert.deepEqual(okRes.plan.groups[0]?.keys, ["t1", "t3"]);
-        NodeAssert.deepEqual(okRes.plan.ungroupedKeys, ["t2"]);
-      }
+      NodeAssert.equal(okRes.plan.groups.length, 1);
+      NodeAssert.deepEqual(okRes.plan.groups[0]?.keys, ["t1", "t3"]);
+      NodeAssert.deepEqual(okRes.plan.ungroupedKeys, ["t2"]);
 
       const unknownRes = parseAndValidateTabOrganizationReply(
         JSON.stringify([{ name: "Specs", keys: ["t1", "t999"] }]),
@@ -159,7 +201,7 @@ NodeTest.describe("privacy and payload validation", () => {
     },
   );
 
-  NodeTest.it("assembles opt-in workspace summary payload cleanly", () => {
+  void NodeTest.it("assembles opt-in workspace summary payload cleanly", () => {
     const payload = buildWorkspaceSummaryPayload({
       workspaceName: "Browser Architecture",
       focusPrompt: "Compare MV3 sidebar support",

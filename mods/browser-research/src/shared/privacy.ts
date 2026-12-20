@@ -30,7 +30,7 @@ export function normalizeHttpUrl(rawUrl: string): string | null {
     }
     parsed.hash = "";
     return parsed.toString();
-  // coercion-ok: Drop unparseable URLs before sending context.
+    // coercion-ok: Drop unparseable URLs before sending context.
   } catch {
     return null;
   }
@@ -38,7 +38,9 @@ export function normalizeHttpUrl(rawUrl: string): string | null {
 
 export function sanitizeSingleLine(value: string, maxChars: number): string {
   const collapsed = value.replace(/\s+/g, " ").trim();
-  return collapsed.length > maxChars ? collapsed.slice(0, maxChars).trimEnd() : collapsed;
+  return collapsed.length > maxChars
+    ? collapsed.slice(0, maxChars).trimEnd()
+    : collapsed;
 }
 
 export interface SelectionPromptInput {
@@ -49,10 +51,15 @@ export interface SelectionPromptInput {
   readonly pageTitle?: string;
   readonly pageUrl?: string;
   readonly workspaceName?: string;
-  readonly threadContext?: readonly { readonly role: string; readonly text: string }[];
+  readonly threadContext?: readonly {
+    readonly role: string;
+    readonly text: string;
+  }[];
 }
 
-export function buildSelectionQuestionPayload(input: SelectionPromptInput): string {
+export function buildSelectionQuestionPayload(
+  input: SelectionPromptInput,
+): string {
   const question = input.question.trim();
   const quote = input.quote.trim();
   if (!question && !quote) {
@@ -62,7 +69,9 @@ export function buildSelectionQuestionPayload(input: SelectionPromptInput): stri
   const lines: string[] = [];
 
   if (question) {
-    lines.push(question.startsWith("@Claude") ? question : `@Claude ${question}`);
+    lines.push(
+      question.startsWith("@Claude") ? question : `@Claude ${question}`,
+    );
   } else {
     lines.push("@Claude Please help analyze this selected excerpt:");
   }
@@ -72,7 +81,9 @@ export function buildSelectionQuestionPayload(input: SelectionPromptInput): stri
   }
 
   if (input.includePageContext) {
-    const title = input.pageTitle ? sanitizeSingleLine(input.pageTitle, 180) : "";
+    const title = input.pageTitle
+      ? sanitizeSingleLine(input.pageTitle, 180)
+      : "";
     const safeUrl = input.pageUrl ? normalizeHttpUrl(input.pageUrl) : null;
     if (title) {
       lines.push(`Page: ${title}`);
@@ -86,7 +97,11 @@ export function buildSelectionQuestionPayload(input: SelectionPromptInput): stri
     lines.push("", "Selected text:", `"""`, quote, `"""`);
   }
 
-  if (input.includeThreadContext && input.threadContext && input.threadContext.length > 0) {
+  if (
+    input.includeThreadContext &&
+    input.threadContext &&
+    input.threadContext.length > 0
+  ) {
     lines.push("", "Selected local notes:");
     for (const entry of input.threadContext) {
       const cleaned = entry.text.trim();
@@ -113,7 +128,9 @@ export interface WorkspaceSummaryPromptInput {
   readonly items: readonly WorkspaceSummaryItemInput[];
 }
 
-export function buildWorkspaceSummaryPayload(input: WorkspaceSummaryPromptInput): string {
+export function buildWorkspaceSummaryPayload(
+  input: WorkspaceSummaryPromptInput,
+): string {
   const lines: string[] = [
     `@Claude Summarize these explicitly selected research items for workspace "${sanitizeSingleLine(input.workspaceName, 80)}".`,
   ];
@@ -149,7 +166,9 @@ export function buildWorkspaceSummaryPayload(input: WorkspaceSummaryPromptInput)
  */
 export function buildOrganizeTabsNativePayload(
   tabs: readonly OrganizeTabInput[],
-): { readonly ok: true; readonly text: string } | { readonly ok: false; readonly error: string } {
+):
+  | { readonly ok: true; readonly text: string }
+  | { readonly ok: false; readonly error: string } {
   const seenKeys = new Set<string>();
   const minimal: { key: string; title: string }[] = [];
 
@@ -209,7 +228,10 @@ export function validateNativeTextPayload(
   }
   if (kind === "status") {
     if (text !== "") {
-      return { ok: false, error: "Status checks must send an empty string with no page data." };
+      return {
+        ok: false,
+        error: "Status checks must send an empty string with no page data.",
+      };
     }
     return { ok: true };
   }
@@ -238,12 +260,18 @@ export function parseAndValidateTabOrganizationReply(
   | { readonly ok: true; readonly plan: ValidatedTabOrganizationPlan }
   | { readonly ok: false; readonly error: string } {
   if (typeof rawText !== "string" || !rawText.trim()) {
-    return { ok: false, error: "Reply is empty. Expected a JSON array of tab groups." };
+    return {
+      ok: false,
+      error: "Reply is empty. Expected a JSON array of tab groups.",
+    };
   }
 
   const allowlist = new Set(allowedKeys);
   if (allowlist.size === 0) {
-    return { ok: false, error: "No allowed tab keys were provided for validation." };
+    return {
+      ok: false,
+      error: "No allowed tab keys were provided for validation.",
+    };
   }
 
   let parsed: unknown;
@@ -252,7 +280,8 @@ export function parseAndValidateTabOrganizationReply(
   } catch {
     return {
       ok: false,
-      error: 'Reply is not strict JSON. Expected [{"name": "...", "keys": ["t1"]}].',
+      error:
+        'Reply is not strict JSON. Expected [{"name": "...", "keys": ["t1"]}].',
     };
   }
 
@@ -263,7 +292,10 @@ export function parseAndValidateTabOrganizationReply(
     return { ok: false, error: "Reply returned zero tab groups." };
   }
   if (parsed.length > MAX_GROUPS) {
-    return { ok: false, error: `Reply returned too many groups (max ${MAX_GROUPS}).` };
+    return {
+      ok: false,
+      error: `Reply returned too many groups (max ${MAX_GROUPS}).`,
+    };
   }
 
   const assignedKeys = new Set<string>();
@@ -272,27 +304,39 @@ export function parseAndValidateTabOrganizationReply(
   for (let i = 0; i < parsed.length; i += 1) {
     const entry = parsed[i];
     if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
-      return { ok: false, error: `Group #${i + 1} must be an object with "name" and "keys".` };
+      return {
+        ok: false,
+        error: `Group #${i + 1} must be an object with "name" and "keys".`,
+      };
     }
     const record = entry as Record<string, unknown>;
     const rawName = record.name;
     const rawKeys = record.keys;
 
     if (typeof rawName !== "string") {
-      return { ok: false, error: `Group #${i + 1} is missing a string "name".` };
+      return {
+        ok: false,
+        error: `Group #${i + 1} is missing a string "name".`,
+      };
     }
     const name = sanitizeSingleLine(rawName, MAX_GROUP_NAME_CHARS);
     if (!name) {
       return { ok: false, error: `Group #${i + 1} has an empty name.` };
     }
     if (!Array.isArray(rawKeys) || rawKeys.length === 0) {
-      return { ok: false, error: `Group "${name}" must include a non-empty "keys" array.` };
+      return {
+        ok: false,
+        error: `Group "${name}" must include a non-empty "keys" array.`,
+      };
     }
 
     const validGroupKeys: string[] = [];
     for (const candidate of rawKeys) {
       if (typeof candidate !== "string") {
-        return { ok: false, error: `Group "${name}" contains a non-string key.` };
+        return {
+          ok: false,
+          error: `Group "${name}" contains a non-string key.`,
+        };
       }
       if (!allowlist.has(candidate)) {
         return {

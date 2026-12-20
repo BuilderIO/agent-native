@@ -14,6 +14,7 @@ import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import * as NodeStreamPromises from "node:stream/promises";
 import * as NodeUtil from "node:util";
+
 import {
   LAPCE_NATIVE_MANIFEST,
   LAPCE_RELEASE,
@@ -36,7 +37,9 @@ const MINIMAL_PATH = [
   "/sbin",
 ].join(":");
 
-function parseArgs(argv: readonly string[]): { readonly dmgPath: string | null } {
+function parseArgs(argv: readonly string[]): {
+  readonly dmgPath: string | null;
+} {
   let dmgPath: string | null = null;
   for (let i = 0; i < argv.length; i++) {
     const flag = required(argv[i]);
@@ -84,7 +87,9 @@ async function sha256File(filePath: string): Promise<string> {
 }
 
 function parsePlistValue(plist: string, key: string): string | null {
-  const match = new RegExp(`<key>${key}<\\/key>\\s*<string>([^<]+)<\\/string>`).exec(plist);
+  const match = new RegExp(
+    `<key>${key}<\\/key>\\s*<string>([^<]+)<\\/string>`,
+  ).exec(plist);
   return match?.[1]?.trim() ?? null;
 }
 
@@ -114,7 +119,12 @@ async function downloadPinnedDmg(destPath: string): Promise<void> {
 
 async function assertSyntheticHomeClean(syntheticHome: string): Promise<void> {
   const forbidden = [
-    NodePath.join(syntheticHome, "Library", "Application Support", "dev.lapce.Lapce-Stable"),
+    NodePath.join(
+      syntheticHome,
+      "Library",
+      "Application Support",
+      "dev.lapce.Lapce-Stable",
+    ),
     NodePath.join(syntheticHome, ".config", "lapce"),
   ];
   for (const target of forbidden) {
@@ -123,7 +133,9 @@ async function assertSyntheticHomeClean(syntheticHome: string): Promise<void> {
       () => false,
     );
     if (exists) {
-      throw new Error(`Unexpected global Lapce path created inside synthetic HOME: ${target}`);
+      throw new Error(
+        `Unexpected global Lapce path created inside synthetic HOME: ${target}`,
+      );
     }
   }
 }
@@ -131,7 +143,9 @@ async function assertSyntheticHomeClean(syntheticHome: string): Promise<void> {
 async function main() {
   const { dmgPath } = parseArgs(process.argv.slice(2));
   const freeBytes = await assertDiskHeadroom(NodeOS.tmpdir());
-  const workRoot = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "an-lapce-verify-"));
+  const workRoot = await NodeFSP.mkdtemp(
+    NodePath.join(NodeOS.tmpdir(), "an-lapce-verify-"),
+  );
   const syntheticHome = NodePath.join(workRoot, "synthetic-home");
   const syntheticTmp = NodePath.join(workRoot, "synthetic-tmp");
   const mountPoint = NodePath.join(workRoot, "mount");
@@ -151,7 +165,8 @@ async function main() {
 
   try {
     // 1. Acquire and hash-verify the pinned official DMG.
-    const verifiedDmgPath = dmgPath ?? NodePath.join(workRoot, "Lapce-macos.dmg");
+    const verifiedDmgPath =
+      dmgPath ?? NodePath.join(workRoot, "Lapce-macos.dmg");
     if (!dmgPath) {
       await downloadPinnedDmg(verifiedDmgPath);
     }
@@ -171,7 +186,14 @@ async function main() {
     // 2. Mount and extract preserving quarantine metadata, then verify Info.plist, codesign, and Gatekeeper.
     await execFileAsync(
       "/usr/bin/hdiutil",
-      ["attach", "-nobrowse", "-readonly", "-mountpoint", mountPoint, verifiedDmgPath],
+      [
+        "attach",
+        "-nobrowse",
+        "-readonly",
+        "-mountpoint",
+        mountPoint,
+        verifiedDmgPath,
+      ],
       { env: minimalEnv, timeout: 120_000 },
     );
     mounted = true;
@@ -209,32 +231,58 @@ async function main() {
       );
     }
 
-    const detail = await execFileAsync("/usr/bin/codesign", ["-dv", "--verbose=2", stagedApp], {
-      env: minimalEnv,
-      timeout: 60_000,
-    });
+    const detail = await execFileAsync(
+      "/usr/bin/codesign",
+      ["-dv", "--verbose=2", stagedApp],
+      {
+        env: minimalEnv,
+        timeout: 60_000,
+      },
+    );
     const combined = `${detail.stdout}\n${detail.stderr}`;
     const signedId = /^Identifier=(.+)$/m.exec(combined)?.[1]?.trim() ?? null;
     const teamId = /^TeamIdentifier=(.+)$/m.exec(combined)?.[1]?.trim() ?? null;
-    if (signedId !== LAPCE_RELEASE.bundleId || teamId !== LAPCE_RELEASE.teamId) {
-      throw new Error(`Lapce signing identity mismatch: id=${signedId}, teamId=${teamId}.`);
+    if (
+      signedId !== LAPCE_RELEASE.bundleId ||
+      teamId !== LAPCE_RELEASE.teamId
+    ) {
+      throw new Error(
+        `Lapce signing identity mismatch: id=${signedId}, teamId=${teamId}.`,
+      );
     }
-    await execFileAsync("/usr/bin/codesign", ["--verify", "--deep", "--strict", stagedApp], {
-      env: minimalEnv,
-      timeout: 60_000,
-    });
-    await execFileAsync("/usr/sbin/spctl", ["--assess", "--type", "execute", stagedApp], {
-      env: minimalEnv,
-      timeout: 60_000,
-    });
+    await execFileAsync(
+      "/usr/bin/codesign",
+      ["--verify", "--deep", "--strict", stagedApp],
+      {
+        env: minimalEnv,
+        timeout: 60_000,
+      },
+    );
+    await execFileAsync(
+      "/usr/sbin/spctl",
+      ["--assess", "--type", "execute", stagedApp],
+      {
+        env: minimalEnv,
+        timeout: 60_000,
+      },
+    );
 
     // 3. Non-GUI binary CLI probe (--version and --help) with isolated buildLaunch env.
-    const execPath = NodePath.join(stagedApp, "Contents", "MacOS", LAPCE_RELEASE.executableName);
+    const execPath = NodePath.join(
+      stagedApp,
+      "Contents",
+      "MacOS",
+      LAPCE_RELEASE.executableName,
+    );
     const launch = LAPCE_NATIVE_MANIFEST.buildLaunch(profileDir, minimalEnv);
-    const { stdout: versionOut } = await execFileAsync(execPath, ["--version"], {
-      env: launch.env,
-      timeout: 30_000,
-    });
+    const { stdout: versionOut } = await execFileAsync(
+      execPath,
+      ["--version"],
+      {
+        env: launch.env,
+        timeout: 30_000,
+      },
+    );
     const { stdout: helpOut } = await execFileAsync(execPath, ["--help"], {
       env: launch.env,
       timeout: 30_000,
@@ -245,14 +293,20 @@ async function main() {
       !helpOut.includes("--new") ||
       !helpOut.includes("--plugin-path")
     ) {
-      throw new Error(`Unexpected Lapce CLI output: version=${versionOut.trim()}`);
+      throw new Error(
+        `Unexpected Lapce CLI output: version=${versionOut.trim()}`,
+      );
     }
 
     // 4. Isolated profile lifecycle: enable mods, apply sibling layout override, then cleanly revert.
     let state: NativeExternalStoredState = {
       enabledMods: LAPCE_NATIVE_MANIFEST.mods.map((mod) => mod.id),
     };
-    state = await syncLapceProfile(profileDir, new Set(state.enabledMods), state);
+    state = await syncLapceProfile(
+      profileDir,
+      new Set(state.enabledMods),
+      state,
+    );
     const settingsPath = lapceSettingsPath(profileDir);
     const tomlAfterMods = await NodeFSP.readFile(settingsPath, "utf8");
     if (
@@ -260,17 +314,28 @@ async function main() {
       !tomlAfterMods.includes("modal = true") ||
       !tomlAfterMods.includes("open-editors-visible = false")
     ) {
-      throw new Error(`Unexpected Lapce settings.toml after mods:\n${tomlAfterMods}`);
+      throw new Error(
+        `Unexpected Lapce settings.toml after mods:\n${tomlAfterMods}`,
+      );
     }
 
     await NodeFSP.writeFile(
       NodePath.join(layoutDir, "layout.json"),
       `${JSON.stringify({ fontSize: 16, tabWidth: 2 }, null, 2)}\n`,
     );
-    state = await syncLapceProfile(profileDir, new Set(state.enabledMods), state);
+    state = await syncLapceProfile(
+      profileDir,
+      new Set(state.enabledMods),
+      state,
+    );
     const tomlAfterLayout = await NodeFSP.readFile(settingsPath, "utf8");
-    if (!tomlAfterLayout.includes("font-size = 16") || !tomlAfterLayout.includes("tab-width = 2")) {
-      throw new Error(`Lapce layout override was not synced:\n${tomlAfterLayout}`);
+    if (
+      !tomlAfterLayout.includes("font-size = 16") ||
+      !tomlAfterLayout.includes("tab-width = 2")
+    ) {
+      throw new Error(
+        `Lapce layout override was not synced:\n${tomlAfterLayout}`,
+      );
     }
 
     await NodeFSP.rm(NodePath.join(layoutDir, "layout.json"));
@@ -283,7 +348,9 @@ async function main() {
       () => false,
     );
     if (settingsRemain) {
-      throw new Error("Expected Lapce settings.toml created by sync to be deleted on cleanup.");
+      throw new Error(
+        "Expected Lapce settings.toml created by sync to be deleted on cleanup.",
+      );
     }
 
     await assertSyntheticHomeClean(syntheticHome);
@@ -310,11 +377,17 @@ async function main() {
     );
   } finally {
     if (mounted) {
-      await execFileAsync("/usr/bin/hdiutil", ["detach", mountPoint, "-force"], {
-        env: minimalEnv,
-      }).catch(() => {});
+      await execFileAsync(
+        "/usr/bin/hdiutil",
+        ["detach", mountPoint, "-force"],
+        {
+          env: minimalEnv,
+        },
+      ).catch(() => {});
     }
-    await NodeFSP.rm(workRoot, { recursive: true, force: true }).catch(() => {});
+    await NodeFSP.rm(workRoot, { recursive: true, force: true }).catch(
+      () => {},
+    );
   }
 }
 

@@ -18,7 +18,10 @@ export interface NativeMessagingTransport {
   hasNativeMessagingPermission(): Promise<boolean>;
   requestNativeMessagingPermission(): Promise<boolean>;
   removeNativeMessagingPermission(): Promise<boolean>;
-  sendNativeMessage(hostName: string, payload: NativeHostRequest): Promise<unknown>;
+  sendNativeMessage(
+    hostName: string,
+    payload: NativeHostRequest,
+  ): Promise<unknown>;
 }
 
 export interface NativeMessagingProviderOptions {
@@ -48,7 +51,11 @@ function formatTransportError(error: unknown): string {
       : typeof error === "string"
         ? error
         : "Native host unavailable.";
-  if (/specified native messaging host not found|native host has exited|not found/i.test(raw)) {
+  if (
+    /specified native messaging host not found|native host has exited|not found/i.test(
+      raw,
+    )
+  ) {
     return "Local Claude Code host (com.agent_native.research) is not installed. Use Copy for Desktop instead.";
   }
   if (/permission|denied|not allowed/i.test(raw)) {
@@ -155,7 +162,8 @@ export function createNativeMessagingProvider(
 
     // Explicit user click flow: requests optional nativeMessaging permission, then sends ONE status probe with text: "".
     async connect(): Promise<ProviderResult<ProviderStatus>> {
-      const granted = await options.transport.requestNativeMessagingPermission();
+      const granted =
+        await options.transport.requestNativeMessagingPermission();
       if (!granted) {
         await options.writeOptIn(false);
         verifiedStatusText = null;
@@ -168,11 +176,14 @@ export function createNativeMessagingProvider(
       }
 
       try {
-        const raw = await options.transport.sendNativeMessage(NATIVE_HOST_NAME, {
-          version: 1,
-          kind: "status",
-          text: "",
-        });
+        const raw = await options.transport.sendNativeMessage(
+          NATIVE_HOST_NAME,
+          {
+            version: 1,
+            kind: "status",
+            text: "",
+          },
+        );
         const parsed = parseNativeHostResponse(raw);
         if (!parsed.ok) {
           await options.writeOptIn(false);
@@ -184,7 +195,8 @@ export function createNativeMessagingProvider(
           };
         }
         await options.writeOptIn(true);
-        verifiedStatusText = parsed.text.trim() || "Connected to local Claude Code.";
+        verifiedStatusText =
+          parsed.text.trim() || "Connected to local Claude Code.";
         lastError = null;
         return { status: "ok", value: await buildLocalStatus() };
       } catch (error) {
@@ -202,14 +214,16 @@ export function createNativeMessagingProvider(
       lastError = null;
       try {
         await options.transport.removeNativeMessagingPermission();
-      // coercion-ok: The local opt-in has already been revoked.
+        // coercion-ok: The local opt-in has already been revoked.
       } catch {
         // Some browser profiles keep optional permission until user toggles it; local opt-in is cleared.
       }
       return buildLocalStatus();
     },
 
-    async requestSelectionReply(request): Promise<ProviderResult<ReplyPayload>> {
+    async requestSelectionReply(
+      request,
+    ): Promise<ProviderResult<ReplyPayload>> {
       const result = await sendReviewed("selection", request.text);
       if (result.status !== "ok") {
         return result;
@@ -220,7 +234,9 @@ export function createNativeMessagingProvider(
       };
     },
 
-    async requestWorkspaceSummary(request): Promise<ProviderResult<ReplyPayload>> {
+    async requestWorkspaceSummary(
+      request,
+    ): Promise<ProviderResult<ReplyPayload>> {
       const result = await sendReviewed("summary", request.text);
       if (result.status !== "ok") {
         return result;
@@ -231,7 +247,9 @@ export function createNativeMessagingProvider(
       };
     },
 
-    async requestTabOrganization(request): Promise<ProviderResult<OrganizeReplyPayload>> {
+    async requestTabOrganization(
+      request,
+    ): Promise<ProviderResult<OrganizeReplyPayload>> {
       const built = buildOrganizeTabsNativePayload(request.tabs);
       if (!built.ok) {
         return { status: "error", message: built.error };
@@ -241,7 +259,10 @@ export function createNativeMessagingProvider(
         return result;
       }
       const allowedKeys = request.tabs.map((tab) => tab.key);
-      const validated = parseAndValidateTabOrganizationReply(result.value, allowedKeys);
+      const validated = parseAndValidateTabOrganizationReply(
+        result.value,
+        allowedKeys,
+      );
       if (!validated.ok) {
         return { status: "error", message: validated.error };
       }

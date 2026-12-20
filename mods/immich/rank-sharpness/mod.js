@@ -7,14 +7,22 @@
     const pixels = context.getImageData(0, 0, size, size).data;
     const gray = new Float32Array(size * size);
     for (let i = 0; i < gray.length; i++) {
-      gray[i] = 0.299 * pixels[i * 4] + 0.587 * pixels[i * 4 + 1] + 0.114 * pixels[i * 4 + 2];
+      gray[i] =
+        0.299 * pixels[i * 4] +
+        0.587 * pixels[i * 4 + 1] +
+        0.114 * pixels[i * 4 + 2];
     }
     let sum = 0;
     let squares = 0;
     for (let y = 1; y < size - 1; y++) {
       for (let x = 1; x < size - 1; x++) {
         const i = y * size + x;
-        const edge = gray[i - 1] + gray[i + 1] + gray[i - size] + gray[i + size] - 4 * gray[i];
+        const edge =
+          gray[i - 1] +
+          gray[i + 1] +
+          gray[i - size] +
+          gray[i + size] -
+          4 * gray[i];
         sum += edge;
         squares += edge * edge;
       }
@@ -68,7 +76,9 @@
         return;
       }
       const cards = [...row.children];
-      const images = cards.map((card) => card.querySelector("button[aria-pressed] > img"));
+      const images = cards.map((card) =>
+        card.querySelector("button[aria-pressed] > img"),
+      );
       trigger.disabled = true;
       trigger.textContent = "Ranking…";
       try {
@@ -85,7 +95,8 @@
             .catch(() => -Infinity);
           scores.push({ index, score });
         }
-        if (!row.isConnected || images.some((image) => !row.contains(image))) return;
+        if (!row.isConnected || images.some((image) => !row.contains(image)))
+          return;
         scores
           .sort((a, b) => b.score - a.score)
           .forEach(({ index, score }, rank) => {
@@ -94,7 +105,9 @@
             badge.className =
               "absolute inset-s-2 top-1/2 rounded-xl bg-black/40 px-3 py-1 text-sm font-medium text-white";
             badge.textContent =
-              rank === 0 && Number.isFinite(score) ? "1 · Sharpest" : String(rank + 1);
+              rank === 0 && Number.isFinite(score)
+                ? "1 · Sharpest"
+                : String(rank + 1);
             images[index].parentElement.append(badge);
             cards[index].style.order = rank;
           });
@@ -118,5 +131,8 @@
     if (row?.children.length >= 2) attach(row);
   }
   update();
-  new MutationObserver(update).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(update).observe(document.body, {
+    childList: true,
+    subtree: true,
+  });
 })();

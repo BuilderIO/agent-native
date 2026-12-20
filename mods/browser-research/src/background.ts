@@ -26,7 +26,9 @@ function registerMenus(): void {
   };
   if (api.contextMenus.removeAll) {
     try {
-      const maybePromise = api.contextMenus.removeAll() as Promise<void> | undefined;
+      const maybePromise = api.contextMenus.removeAll() as
+        | Promise<void>
+        | undefined;
       if (maybePromise && typeof maybePromise.then === "function") {
         void maybePromise.then(setup, setup);
       } else {
@@ -43,9 +45,11 @@ function registerMenus(): void {
 function configureSidePanel(): void {
   const api = getExtensionApi();
   if (api?.sidePanel?.setPanelBehavior) {
-    void api.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {
-      // Fallback popup.html handles browsers where sidePanel behavior is unavailable.
-    });
+    void api.sidePanel
+      .setPanelBehavior({ openPanelOnActionClick: true })
+      .catch(() => {
+        // Fallback popup.html handles browsers where sidePanel behavior is unavailable.
+      });
   }
 }
 
@@ -62,19 +66,22 @@ export function initBackground(): void {
   configureSidePanel();
 
   api.contextMenus?.onClicked?.addListener((info, tab) => {
-    if (info.menuItemId !== MENU_ASK_ID && info.menuItemId !== MENU_ANNOTATE_ID) {
+    if (
+      info.menuItemId !== MENU_ASK_ID &&
+      info.menuItemId !== MENU_ANNOTATE_ID
+    ) {
       return;
     }
     const quote = (info.selectionText ?? "").trim();
     if (!quote || typeof tab?.windowId !== "number") return;
 
-    const rawUrl = tab?.url ?? "";
+    const rawUrl = tab.url ?? "";
     const normalized = normalizeHttpUrl(rawUrl) ?? "";
     pendingDraft = {
       windowId: tab.windowId,
       mode: info.menuItemId === MENU_ASK_ID ? "ask" : "annotate",
       quote,
-      pageTitle: sanitizeSingleLine(tab?.title ?? normalized, 180),
+      pageTitle: sanitizeSingleLine(tab.title ?? normalized, 180),
       pageUrl: normalized,
       createdAt: new Date().toISOString(),
     };
@@ -84,7 +91,7 @@ export function initBackground(): void {
       ?.sendMessage?.({ type: "selectionReady", windowId: tab.windowId })
       .catch(() => {});
     // Open UI for explicit user review. NEVER auto-send from context menu clicks.
-    if (api.sidePanel?.open && tab?.windowId !== undefined) {
+    if (api.sidePanel?.open) {
       void api.sidePanel.open({ windowId: tab.windowId }).catch(() => {});
     } else if (api.sidebarAction?.open) {
       void api.sidebarAction.open().catch(() => {});
@@ -101,11 +108,17 @@ export function initBackground(): void {
       typeof message === "object" &&
       (message as { readonly type?: unknown }).type === "consumePendingDraft"
     ) {
-      if (!pendingDraft || pendingDraft.windowId !== (message as { windowId?: number }).windowId) {
+      if (
+        !pendingDraft ||
+        pendingDraft.windowId !== (message as { windowId?: number }).windowId
+      ) {
         sendResponse({ draft: null });
         return false;
       }
-      const draft = Date.now() - Date.parse(pendingDraft.createdAt) < 60_000 ? pendingDraft : null;
+      const draft =
+        Date.now() - Date.parse(pendingDraft.createdAt) < 60_000
+          ? pendingDraft
+          : null;
       pendingDraft = null;
       sendResponse({ draft });
       return false;

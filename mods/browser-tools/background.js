@@ -12,9 +12,11 @@ function replyAsync(promise, sendResponse) {
 }
 
 if (ext.sidebarAction) {
-  ext.sidebarAction.setPanel({ panel: "https://labs.agent-native.com/" }).catch(() => {
-    // The bundled panel still provides a link if the browser disallows remote sidebars.
-  });
+  ext.sidebarAction
+    .setPanel({ panel: "https://labs.agent-native.com/" })
+    .catch(() => {
+      // The bundled panel still provides a link if the browser disallows remote sidebars.
+    });
 }
 
 ext.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -44,7 +46,10 @@ ext.runtime.onMessage.addListener((message, sender, sendResponse) => {
   return replyAsync(
     (async () => {
       // Keep the selection out of URLs, local storage, and unrelated extension pages.
-      const review = await ext.tabs.create({ active: false, windowId: sender.tab.windowId });
+      const review = await ext.tabs.create({
+        active: false,
+        windowId: sender.tab.windowId,
+      });
       pending.set(review.id, message.text);
       setTimeout(() => pending.delete(review.id), 30000);
       try {

@@ -2,6 +2,7 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
 import * as NodeModule from "node:module";
 import * as NodePath from "node:path";
+
 import {
   CHROMIUM_EXTENSION_ID,
   CHROMIUM_EXTENSION_PUBLIC_KEY,
@@ -26,15 +27,17 @@ const SRC_DIR = NodePath.join(ROOT_DIR, "src");
 const DEFAULT_DIST_DIR = NodePath.join(ROOT_DIR, "dist");
 const ICON_SIZES = [16, 32, 48, 128] as const;
 
-export function deriveChromiumExtensionIdFromBase64Key(publicKeyBase64: string): string {
+export function deriveChromiumExtensionIdFromBase64Key(
+  publicKeyBase64: string,
+): string {
   const der = Buffer.from(publicKeyBase64.trim(), "base64");
   const digest = NodeCrypto.createHash("sha256").update(der).digest();
   return chromiumIdFromSha256Bytes(digest);
 }
 
 function collectFiles(dir: string, baseDir = dir): string[] {
-  const entries = NodeFS.readdirSync(dir, { withFileTypes: true }).sort((a, b) =>
-    a.name.localeCompare(b.name),
+  const entries = NodeFS.readdirSync(dir, { withFileTypes: true }).sort(
+    (a, b) => a.name.localeCompare(b.name),
   );
   const results: string[] = [];
   for (const entry of entries) {
@@ -42,7 +45,9 @@ function collectFiles(dir: string, baseDir = dir): string[] {
     if (entry.isDirectory()) {
       results.push(...collectFiles(full, baseDir));
     } else if (entry.isFile()) {
-      results.push(NodePath.relative(baseDir, full).split(NodePath.sep).join("/"));
+      results.push(
+        NodePath.relative(baseDir, full).split(NodePath.sep).join("/"),
+      );
     }
   }
   return results;
@@ -51,7 +56,10 @@ function collectFiles(dir: string, baseDir = dir): string[] {
 function transpileTsToJs(source: string): string {
   const stripped = NodeModule.stripTypeScriptTypes(source, { mode: "strip" });
   // Rewrite relative `.ts` ESM specifiers to `.js` for browser execution.
-  return stripped.replace(/(\b(?:from|import)\s*["'])(\.\.?\/[^"']+?)\.ts(["'])/g, "$1$2.js$3");
+  return stripped.replace(
+    /(\b(?:from|import)\s*["'])(\.\.?\/[^"']+?)\.ts(["'])/g,
+    "$1$2.js$3",
+  );
 }
 
 export function createManifest(
@@ -93,7 +101,13 @@ export function createManifest(
       ...base,
       key: chromiumPublicKey,
       minimum_chrome_version: "116",
-      permissions: ["activeTab", "scripting", "storage", "contextMenus", "sidePanel"],
+      permissions: [
+        "activeTab",
+        "scripting",
+        "storage",
+        "contextMenus",
+        "sidePanel",
+      ],
       side_panel: {
         default_path: "ui/panel.html",
       },
@@ -150,7 +164,10 @@ export function buildExtensions(options?: {
   ).trim();
 
   const chromiumId = deriveChromiumExtensionIdFromBase64Key(chromiumPublicKey);
-  if (chromiumPublicKey === CHROMIUM_EXTENSION_PUBLIC_KEY && chromiumId !== CHROMIUM_EXTENSION_ID) {
+  if (
+    chromiumPublicKey === CHROMIUM_EXTENSION_PUBLIC_KEY &&
+    chromiumId !== CHROMIUM_EXTENSION_ID
+  ) {
     throw new Error(
       `Chromium ID mismatch: derived ${chromiumId}, expected ${CHROMIUM_EXTENSION_ID}`,
     );
@@ -160,7 +177,8 @@ export function buildExtensions(options?: {
   NodeFS.mkdirSync(outDir, { recursive: true });
 
   const srcFiles = collectFiles(SRC_DIR);
-  const compiledEntries: { readonly relOut: string; readonly bytes: Buffer }[] = [];
+  const compiledEntries: { readonly relOut: string; readonly bytes: Buffer }[] =
+    [];
 
   for (const rel of srcFiles) {
     const abs = NodePath.join(SRC_DIR, rel);
@@ -192,7 +210,8 @@ export function buildExtensions(options?: {
     const targetDir = NodePath.join(outDir, target);
     NodeFS.mkdirSync(targetDir, { recursive: true });
 
-    const manifestJson = JSON.stringify(createManifest(target, chromiumPublicKey), null, 2) + "\n";
+    const manifestJson =
+      JSON.stringify(createManifest(target, chromiumPublicKey), null, 2) + "\n";
     const manifestBytes = Buffer.from(manifestJson, "utf8");
 
     const allTargetEntries = [
@@ -206,7 +225,9 @@ export function buildExtensions(options?: {
       NodeFS.mkdirSync(NodePath.dirname(dest), { recursive: true });
       NodeFS.writeFileSync(dest, entry.bytes);
       const manifestKey = `${target}/${entry.relOut}`;
-      fileHashes[manifestKey] = NodeCrypto.createHash("sha256").update(entry.bytes).digest("hex");
+      fileHashes[manifestKey] = NodeCrypto.createHash("sha256")
+        .update(entry.bytes)
+        .digest("hex");
       totalBytes += entry.bytes.length;
     }
   }
@@ -221,7 +242,10 @@ export function buildExtensions(options?: {
     files: fileHashes,
   };
   const buildManifestPath = NodePath.join(outDir, "build-manifest.json");
-  const buildManifestBytes = Buffer.from(JSON.stringify(buildManifest, null, 2) + "\n", "utf8");
+  const buildManifestBytes = Buffer.from(
+    JSON.stringify(buildManifest, null, 2) + "\n",
+    "utf8",
+  );
   NodeFS.writeFileSync(buildManifestPath, buildManifestBytes);
   totalBytes += buildManifestBytes.length;
 
@@ -235,7 +259,8 @@ export function buildExtensions(options?: {
 }
 
 const isMain =
-  process.argv[1] && NodePath.resolve(process.argv[1]) === NodePath.resolve(import.meta.filename);
+  process.argv[1] &&
+  NodePath.resolve(process.argv[1]) === NodePath.resolve(import.meta.filename);
 
 if (isMain) {
   const result = buildExtensions();

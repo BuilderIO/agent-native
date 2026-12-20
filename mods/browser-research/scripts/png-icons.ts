@@ -1,5 +1,6 @@
-import { required } from "../src/shared/required.ts";
 import * as NodeZlib from "node:zlib";
+
+import { required } from "../src/shared/required.ts";
 
 const CRC_TABLE = (() => {
   const table = new Uint32Array(256);
@@ -45,8 +46,10 @@ function insideRoundedRect(
   const min = margin;
   const max = size - margin;
   if (x < min || x > max || y < min || y > max) return false;
-  const cx = x < min + radius ? min + radius : x > max - radius ? max - radius : x;
-  const cy = y < min + radius ? min + radius : y > max - radius ? max - radius : y;
+  const cx =
+    x < min + radius ? min + radius : x > max - radius ? max - radius : x;
+  const cy =
+    y < min + radius ? min + radius : y > max - radius ? max - radius : y;
   const dx = x - cx;
   const dy = y - cy;
   return dx * dx + dy * dy <= radius * radius;

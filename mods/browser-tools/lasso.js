@@ -10,7 +10,11 @@
       label: "Gmail",
       itemLabel: "email message",
       hosts: ["mail.google.com"],
-      messageSelectors: [".adn.ads", "[data-message-id]", "div[role='listitem']"],
+      messageSelectors: [
+        ".adn.ads",
+        "[data-message-id]",
+        "div[role='listitem']",
+      ],
       bodySelectors: [".a3s.aiL", ".a3s", ".ii.gt"],
       authorSelectors: [".gD", "span[email]"],
       timeSelectors: [".g3"],
@@ -20,7 +24,11 @@
       id: "outlook",
       label: "Outlook",
       itemLabel: "email message",
-      hosts: ["outlook.live.com", "outlook.office.com", "outlook.office365.com"],
+      hosts: [
+        "outlook.live.com",
+        "outlook.office.com",
+        "outlook.office365.com",
+      ],
       messageSelectors: [
         "[data-app-section='ConversationContainer'] [role='listitem']",
         "[aria-label='Email message']",
@@ -29,7 +37,10 @@
       bodySelectors: ["[aria-label='Message body']", "[role='document']"],
       authorSelectors: ["[data-testid='SenderName']"],
       timeSelectors: ["[data-testid='SentReceivedSavedTime']"],
-      subjectSelectors: ["[data-testid='SubjectLine']", "[role='heading'][aria-level='2']"],
+      subjectSelectors: [
+        "[data-testid='SubjectLine']",
+        "[role='heading'][aria-level='2']",
+      ],
     },
     {
       id: "fastmail",
@@ -52,10 +63,20 @@
         "[data-qa='virtual-list-item']",
         ".c-virtual_list__item",
       ],
-      bodySelectors: ["[data-qa='message-text']", ".c-message_kit__blocks", ".p-rich_text_section"],
-      authorSelectors: ["[data-qa='message_sender_name']", ".c-message__sender_button"],
+      bodySelectors: [
+        "[data-qa='message-text']",
+        ".c-message_kit__blocks",
+        ".p-rich_text_section",
+      ],
+      authorSelectors: [
+        "[data-qa='message_sender_name']",
+        ".c-message__sender_button",
+      ],
       timeSelectors: ["[data-qa='timestamp_label']", "a.c-timestamp"],
-      subjectSelectors: ["[data-qa='channel_name']", ".p-view_header__channel_title"],
+      subjectSelectors: [
+        "[data-qa='channel_name']",
+        ".p-view_header__channel_title",
+      ],
     },
     {
       id: "discord",
@@ -76,7 +97,11 @@
       label: "GitHub",
       itemLabel: "issue or PR comment",
       hosts: ["github.com"],
-      messageSelectors: [".timeline-comment", ".review-comment", ".js-comment-container"],
+      messageSelectors: [
+        ".timeline-comment",
+        ".review-comment",
+        ".js-comment-container",
+      ],
       bodySelectors: [".comment-body", ".markdown-body"],
       authorSelectors: [".author"],
       timeSelectors: ["relative-time", "time"],
@@ -87,7 +112,11 @@
       label: "Linear",
       itemLabel: "issue or comment",
       hosts: ["linear.app"],
-      messageSelectors: ["[data-testid='comment']", "[data-testid='issue-detail']", "article"],
+      messageSelectors: [
+        "[data-testid='comment']",
+        "[data-testid='issue-detail']",
+        "article",
+      ],
       bodySelectors: ["[data-testid='comment-body']", ".ProseMirror"],
       authorSelectors: ["[data-testid='comment-author']"],
       timeSelectors: ["time"],
@@ -105,7 +134,10 @@
       bodySelectors: ["[data-testid='comment-body']", ".ak-renderer-document"],
       authorSelectors: ["[data-testid='comment-author']"],
       timeSelectors: ["time"],
-      subjectSelectors: ["[data-testid='issue.views.issue-base.foundation.summary.heading']", "h1"],
+      subjectSelectors: [
+        "[data-testid='issue.views.issue-base.foundation.summary.heading']",
+        "h1",
+      ],
     },
     {
       id: "x",
@@ -124,7 +156,11 @@
       itemLabel: "post or comment",
       hosts: ["reddit.com", "www.reddit.com", "old.reddit.com"],
       messageSelectors: ["shreddit-comment", "shreddit-post", ".thing.comment"],
-      bodySelectors: ["[slot='comment']", "[slot='text-body']", ".usertext-body"],
+      bodySelectors: [
+        "[slot='comment']",
+        "[slot='text-body']",
+        ".usertext-body",
+      ],
       authorSelectors: ["[slot='authorName']", ".author"],
       timeSelectors: ["faceplate-timeago", "time"],
       subjectSelectors: ["h1"],
@@ -136,7 +172,10 @@
       hosts: ["www.linkedin.com", "linkedin.com"],
       messageSelectors: [".msg-s-event-listitem", ".feed-shared-update-v2"],
       bodySelectors: [".msg-s-event-listitem__body", ".update-components-text"],
-      authorSelectors: [".msg-s-message-group__name", ".update-components-actor__name"],
+      authorSelectors: [
+        ".msg-s-message-group__name",
+        ".update-components-actor__name",
+      ],
       timeSelectors: ["time"],
       subjectSelectors: [".msg-entity-lockup__entity-title"],
     },
@@ -145,7 +184,10 @@
       label: "Zendesk",
       itemLabel: "ticket message",
       hosts: ["*.zendesk.com"],
-      messageSelectors: ["[data-test-id='omni-log-comment-item']", ".event.comment"],
+      messageSelectors: [
+        "[data-test-id='omni-log-comment-item']",
+        ".event.comment",
+      ],
       bodySelectors: [".zd-comment"],
       authorSelectors: [".author"],
       timeSelectors: ["time"],
@@ -156,7 +198,10 @@
       label: "Intercom",
       itemLabel: "conversation message",
       hosts: ["app.intercom.com"],
-      messageSelectors: ["[data-testid='conversation-part']", ".conversation__part"],
+      messageSelectors: [
+        "[data-testid='conversation-part']",
+        ".conversation__part",
+      ],
       bodySelectors: [".conversation__part__body", ".intercom-block-paragraph"],
       authorSelectors: [".conversation__part__author"],
       timeSelectors: ["time"],
@@ -172,7 +217,8 @@
     } catch {
       return null;
     }
-    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:")
+      return null;
     if (!parsed.hostname) return null;
     // WebExtension optional host match patterns must omit port numbers.
     const originPattern = `${parsed.protocol}//${parsed.hostname}/*`;
@@ -190,7 +236,9 @@
     const normalizedPattern = String(pattern || "").toLowerCase();
     if (normalizedPattern.startsWith("*.")) {
       const suffix = normalizedPattern.slice(1);
-      return normalizedHost.length > suffix.length && normalizedHost.endsWith(suffix);
+      return (
+        normalizedHost.length > suffix.length && normalizedHost.endsWith(suffix)
+      );
     }
     return normalizedHost === normalizedPattern;
   }
@@ -259,7 +307,8 @@
     const HOST_ID = "__agent_native_lasso_host__";
     const HANDLE_HOST_ID = "__agent_native_handle_host__";
     const MIN_DRAG_PX = 8;
-    const limit = typeof maxChars === "number" && maxChars > 0 ? maxChars : 16000;
+    const limit =
+      typeof maxChars === "number" && maxChars > 0 ? maxChars : 16000;
 
     const SKIP_TAGS = new Set([
       "SCRIPT",
@@ -283,7 +332,13 @@
       "BUTTON",
     ]);
     const PRIVATE_ROLES = new Set(["textbox", "searchbox", "combobox"]);
-    const CONTAINER_TAGS = new Set(["HTML", "BODY", "MAIN", "ARTICLE", "SECTION"]);
+    const CONTAINER_TAGS = new Set([
+      "HTML",
+      "BODY",
+      "MAIN",
+      "ARTICLE",
+      "SECTION",
+    ]);
     const PRIVATE_ATTRS = [
       "data-private",
       "data-sensitive",
@@ -355,7 +410,10 @@
         /-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z0-9 ]*PRIVATE KEY-----/g,
         "[redacted-private-key]",
       );
-      output = output.replace(/\bBearer\s+[A-Za-z0-9._~+/=-]{16,}\b/g, "Bearer [redacted]");
+      output = output.replace(
+        /\bBearer\s+[A-Za-z0-9._~+/=-]{16,}\b/g,
+        "Bearer [redacted]",
+      );
       output = output.replace(
         /\b(?:sk-(?:proj-|ant-|live-|test-)?[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35})\b/g,
         "[redacted-token]",
@@ -368,7 +426,9 @@
         const digits = match.replace(/[ -]/g, "");
         if (digits.length < 13 || digits.length > 19) return match;
         const hasKnownPrefix =
-          /^(?:3[47]|4|5[1-5]|222[1-9]|22[3-9]\d|2[3-6]\d\d|27[01]\d|2720|6011|65)/.test(digits);
+          /^(?:3[47]|4|5[1-5]|222[1-9]|22[3-9]\d|2[3-6]\d\d|27[01]\d|2720|6011|65)/.test(
+            digits,
+          );
         if (!hasKnownPrefix) return match;
         return passesLuhn(digits) ? "[redacted-card]" : match;
       });
@@ -378,16 +438,22 @@
     function isPrivateOrHiddenElement(el) {
       let current = el;
       while (current && current.nodeType === 1) {
-        if (current.id === HOST_ID || current.id === HANDLE_HOST_ID) return true;
+        if (current.id === HOST_ID || current.id === HANDLE_HOST_ID)
+          return true;
         const tag = String(current.tagName || "").toUpperCase();
         if (SKIP_TAGS.has(tag)) return true;
         if (current.hasAttribute) {
-          if (current.hasAttribute("hidden") || current.hasAttribute("inert")) return true;
-          if (String(current.getAttribute("aria-hidden") || "").toLowerCase() === "true") {
+          if (current.hasAttribute("hidden") || current.hasAttribute("inert"))
+            return true;
+          if (
+            String(current.getAttribute("aria-hidden") || "").toLowerCase() ===
+            "true"
+          ) {
             return true;
           }
           const editable = current.getAttribute("contenteditable");
-          if (editable !== null && String(editable).toLowerCase() !== "false") return true;
+          if (editable !== null && String(editable).toLowerCase() !== "false")
+            return true;
           const role = String(current.getAttribute("role") || "").toLowerCase();
           if (PRIVATE_ROLES.has(role)) return true;
           const ac = String(current.getAttribute("autocomplete") || "");
@@ -426,7 +492,8 @@
             ) {
               return true;
             }
-            if (style.opacity !== "" && Number(style.opacity) === 0) return true;
+            if (style.opacity !== "" && Number(style.opacity) === 0)
+              return true;
           }
         }
         current = current.parentElement;
@@ -435,17 +502,24 @@
     }
 
     function rectsIntersect(a, b) {
-      return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+      return (
+        a.left < b.right &&
+        a.right > b.left &&
+        a.top < b.bottom &&
+        a.bottom > b.top
+      );
     }
 
     function overlapRatio(itemRect, regionRect) {
       const ix = Math.max(
         0,
-        Math.min(itemRect.right, regionRect.right) - Math.max(itemRect.left, regionRect.left),
+        Math.min(itemRect.right, regionRect.right) -
+          Math.max(itemRect.left, regionRect.left),
       );
       const iy = Math.max(
         0,
-        Math.min(itemRect.bottom, regionRect.bottom) - Math.max(itemRect.top, regionRect.top),
+        Math.min(itemRect.bottom, regionRect.bottom) -
+          Math.max(itemRect.top, regionRect.top),
       );
       const area = itemRect.width * itemRect.height;
       if (area <= 0) return 0;
@@ -455,7 +529,11 @@
     function isClippedByAncestor(el, targetRect) {
       if (typeof globalThis.getComputedStyle !== "function") return false;
       let current = el.parentElement;
-      while (current && current.nodeType === 1 && current !== doc.documentElement) {
+      while (
+        current &&
+        current.nodeType === 1 &&
+        current !== doc.documentElement
+      ) {
         const style = globalThis.getComputedStyle(current);
         if (style) {
           const overflow = `${style.overflow || ""} ${style.overflowX || ""} ${style.overflowY || ""}`;
@@ -500,7 +578,11 @@
       let node = walker.nextNode();
       while (node) {
         const raw = String(node.nodeValue || "");
-        if (raw.trim() && node.parentElement && !isPrivateOrHiddenElement(node.parentElement)) {
+        if (
+          raw.trim() &&
+          node.parentElement &&
+          !isPrivateOrHiddenElement(node.parentElement)
+        ) {
           const range = doc.createRange();
           range.selectNodeContents(node);
           const nodeRect = range.getBoundingClientRect();
@@ -566,7 +648,9 @@
 
       if (fragments.length === 0) return "";
 
-      fragments.sort((a, b) => a.top - b.top || a.left - b.left || a.order - b.order);
+      fragments.sort(
+        (a, b) => a.top - b.top || a.left - b.left || a.order - b.order,
+      );
       const lines = [];
       let currentLine = null;
       for (const frag of fragments) {
@@ -580,7 +664,8 @@
           lines.push(currentLine);
         } else {
           currentLine.items.push(frag);
-          if (frag.bottom > currentLine.bottom) currentLine.bottom = frag.bottom;
+          if (frag.bottom > currentLine.bottom)
+            currentLine.bottom = frag.bottom;
         }
       }
 
@@ -622,7 +707,9 @@
     host.style.pointerEvents = "auto";
 
     const mountRoot =
-      typeof host.attachShadow === "function" ? host.attachShadow({ mode: "open" }) : host;
+      typeof host.attachShadow === "function"
+        ? host.attachShadow({ mode: "open" })
+        : host;
 
     const styleEl = doc.createElement("style");
     styleEl.textContent = [
@@ -664,7 +751,14 @@
       const top = Math.min(y1, y2);
       const right = Math.max(x1, x2);
       const bottom = Math.max(y1, y2);
-      return { left, top, right, bottom, width: right - left, height: bottom - top };
+      return {
+        left,
+        top,
+        right,
+        bottom,
+        width: right - left,
+        height: bottom - top,
+      };
     }
 
     function updateBox(rect) {
@@ -681,13 +775,16 @@
         (globalThis.chrome && globalThis.chrome.runtime) ||
         null;
       if (runtime && typeof runtime.sendMessage === "function") {
-        Promise.resolve(runtime.sendMessage({ type: "review-selection", text })).catch(() => {});
+        Promise.resolve(
+          runtime.sendMessage({ type: "review-selection", text }),
+        ).catch(() => {});
       }
     }
 
     function onPointerDown(event) {
       if (event.button !== undefined && event.button !== 0) return;
-      const path = typeof event.composedPath === "function" ? event.composedPath() : [];
+      const path =
+        typeof event.composedPath === "function" ? event.composedPath() : [];
       if (event.target === cancelBtn || path.includes(hud)) return;
       event.preventDefault();
       event.stopPropagation();
@@ -713,7 +810,8 @@
       const rect = normalizeRect(startX, startY, event.clientX, event.clientY);
       if (rect.width < MIN_DRAG_PX || rect.height < MIN_DRAG_PX) {
         box.style.display = "none";
-        hudText.textContent = "Drag a larger region across visible text (Esc to cancel)";
+        hudText.textContent =
+          "Drag a larger region across visible text (Esc to cancel)";
         return;
       }
 
@@ -780,7 +878,8 @@
     const win = globalThis.window || globalThis;
     const doc = globalThis.document;
     const loc = globalThis.location;
-    const limit = typeof maxChars === "number" && maxChars > 0 ? maxChars : 12000;
+    const limit =
+      typeof maxChars === "number" && maxChars > 0 ? maxChars : 12000;
     const SKIP_TAGS = new Set([
       "SCRIPT",
       "STYLE",
@@ -800,7 +899,13 @@
       "BUTTON",
     ]);
     const PRIVATE_ROLES = new Set(["textbox", "searchbox", "combobox"]);
-    const CONTAINER_TAGS = new Set(["HTML", "BODY", "MAIN", "ARTICLE", "SECTION"]);
+    const CONTAINER_TAGS = new Set([
+      "HTML",
+      "BODY",
+      "MAIN",
+      "ARTICLE",
+      "SECTION",
+    ]);
     const PRIVATE_ATTRS = [
       "data-private",
       "data-sensitive",
@@ -853,7 +958,10 @@
         /-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z0-9 ]*PRIVATE KEY-----/g,
         "[redacted-private-key]",
       );
-      output = output.replace(/\bBearer\s+[A-Za-z0-9._~+/=-]{16,}\b/g, "Bearer [redacted]");
+      output = output.replace(
+        /\bBearer\s+[A-Za-z0-9._~+/=-]{16,}\b/g,
+        "Bearer [redacted]",
+      );
       output = output.replace(
         /\b(?:sk-(?:proj-|ant-|live-|test-)?[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35})\b/g,
         "[redacted-token]",
@@ -866,7 +974,9 @@
         const digits = match.replace(/[ -]/g, "");
         if (digits.length < 13 || digits.length > 19) return match;
         const hasKnownPrefix =
-          /^(?:3[47]|4|5[1-5]|222[1-9]|22[3-9]\d|2[3-6]\d\d|27[01]\d|2720|6011|65)/.test(digits);
+          /^(?:3[47]|4|5[1-5]|222[1-9]|22[3-9]\d|2[3-6]\d\d|27[01]\d|2720|6011|65)/.test(
+            digits,
+          );
         if (!hasKnownPrefix) return match;
         return passesLuhn(digits) ? "[redacted-card]" : match;
       });
@@ -879,12 +989,17 @@
         const tag = String(current.tagName || "").toUpperCase();
         if (SKIP_TAGS.has(tag)) return true;
         if (current.hasAttribute) {
-          if (current.hasAttribute("hidden") || current.hasAttribute("inert")) return true;
-          if (String(current.getAttribute("aria-hidden") || "").toLowerCase() === "true") {
+          if (current.hasAttribute("hidden") || current.hasAttribute("inert"))
+            return true;
+          if (
+            String(current.getAttribute("aria-hidden") || "").toLowerCase() ===
+            "true"
+          ) {
             return true;
           }
           const editable = current.getAttribute("contenteditable");
-          if (editable !== null && String(editable).toLowerCase() !== "false") return true;
+          if (editable !== null && String(editable).toLowerCase() !== "false")
+            return true;
           const role = String(current.getAttribute("role") || "").toLowerCase();
           if (PRIVATE_ROLES.has(role)) return true;
           const ac = String(current.getAttribute("autocomplete") || "");
@@ -923,7 +1038,8 @@
             ) {
               return true;
             }
-            if (style.opacity !== "" && Number(style.opacity) === 0) return true;
+            if (style.opacity !== "" && Number(style.opacity) === 0)
+              return true;
           }
         }
         current = current.parentElement;
@@ -931,7 +1047,8 @@
       return false;
     }
 
-    const selection = typeof win.getSelection === "function" ? win.getSelection() : null;
+    const selection =
+      typeof win.getSelection === "function" ? win.getSelection() : null;
     if (!selection || selection.isCollapsed || selection.rangeCount === 0) {
       return { text: "", reason: "empty" };
     }
@@ -955,11 +1072,16 @@
     for (let i = 0; i < selection.rangeCount; i += 1) {
       const range = selection.getRangeAt(i);
       const container =
-        range.commonAncestorContainer && range.commonAncestorContainer.nodeType === 1
+        range.commonAncestorContainer &&
+        range.commonAncestorContainer.nodeType === 1
           ? range.commonAncestorContainer
-          : range.commonAncestorContainer && range.commonAncestorContainer.parentElement;
+          : range.commonAncestorContainer &&
+            range.commonAncestorContainer.parentElement;
       if (!container || isPrivateOrHiddenElement(container)) continue;
-      if (range.startContainer === range.endContainer && range.startContainer.nodeType === 3) {
+      if (
+        range.startContainer === range.endContainer &&
+        range.startContainer.nodeType === 3
+      ) {
         const slice = String(range.startContainer.nodeValue || "").slice(
           range.startOffset,
           range.endOffset,
@@ -972,10 +1094,17 @@
         let node = walker.nextNode();
         while (node) {
           const intersects =
-            typeof range.intersectsNode === "function" ? range.intersectsNode(node) : true;
-          if (intersects && node.parentElement && !isPrivateOrHiddenElement(node.parentElement)) {
+            typeof range.intersectsNode === "function"
+              ? range.intersectsNode(node)
+              : true;
+          if (
+            intersects &&
+            node.parentElement &&
+            !isPrivateOrHiddenElement(node.parentElement)
+          ) {
             let value = String(node.nodeValue || "");
-            if (node === range.startContainer) value = value.slice(range.startOffset);
+            if (node === range.startContainer)
+              value = value.slice(range.startOffset);
             if (node === range.endContainer) {
               const offset =
                 node === range.startContainer
@@ -1015,7 +1144,8 @@
     const win = globalThis.window || globalThis;
     const doc = globalThis.document;
     const loc = globalThis.location;
-    const limit = typeof maxChars === "number" && maxChars > 0 ? maxChars : 12000;
+    const limit =
+      typeof maxChars === "number" && maxChars > 0 ? maxChars : 12000;
     const SKIP_TAGS = new Set([
       "SCRIPT",
       "STYLE",
@@ -1035,7 +1165,13 @@
       "BUTTON",
     ]);
     const PRIVATE_ROLES = new Set(["textbox", "searchbox", "combobox"]);
-    const CONTAINER_TAGS = new Set(["HTML", "BODY", "MAIN", "ARTICLE", "SECTION"]);
+    const CONTAINER_TAGS = new Set([
+      "HTML",
+      "BODY",
+      "MAIN",
+      "ARTICLE",
+      "SECTION",
+    ]);
     const PRIVATE_ATTRS = [
       "data-private",
       "data-sensitive",
@@ -1088,7 +1224,10 @@
         /-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z0-9 ]*PRIVATE KEY-----/g,
         "[redacted-private-key]",
       );
-      output = output.replace(/\bBearer\s+[A-Za-z0-9._~+/=-]{16,}\b/g, "Bearer [redacted]");
+      output = output.replace(
+        /\bBearer\s+[A-Za-z0-9._~+/=-]{16,}\b/g,
+        "Bearer [redacted]",
+      );
       output = output.replace(
         /\b(?:sk-(?:proj-|ant-|live-|test-)?[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35})\b/g,
         "[redacted-token]",
@@ -1101,7 +1240,9 @@
         const digits = match.replace(/[ -]/g, "");
         if (digits.length < 13 || digits.length > 19) return match;
         const hasKnownPrefix =
-          /^(?:3[47]|4|5[1-5]|222[1-9]|22[3-9]\d|2[3-6]\d\d|27[01]\d|2720|6011|65)/.test(digits);
+          /^(?:3[47]|4|5[1-5]|222[1-9]|22[3-9]\d|2[3-6]\d\d|27[01]\d|2720|6011|65)/.test(
+            digits,
+          );
         if (!hasKnownPrefix) return match;
         return passesLuhn(digits) ? "[redacted-card]" : match;
       });
@@ -1114,12 +1255,17 @@
         const tag = String(current.tagName || "").toUpperCase();
         if (SKIP_TAGS.has(tag)) return true;
         if (current.hasAttribute) {
-          if (current.hasAttribute("hidden") || current.hasAttribute("inert")) return true;
-          if (String(current.getAttribute("aria-hidden") || "").toLowerCase() === "true") {
+          if (current.hasAttribute("hidden") || current.hasAttribute("inert"))
+            return true;
+          if (
+            String(current.getAttribute("aria-hidden") || "").toLowerCase() ===
+            "true"
+          ) {
             return true;
           }
           const editable = current.getAttribute("contenteditable");
-          if (editable !== null && String(editable).toLowerCase() !== "false") return true;
+          if (editable !== null && String(editable).toLowerCase() !== "false")
+            return true;
           const role = String(current.getAttribute("role") || "").toLowerCase();
           if (PRIVATE_ROLES.has(role)) return true;
           const ac = String(current.getAttribute("autocomplete") || "");
@@ -1158,7 +1304,8 @@
             ) {
               return true;
             }
-            if (style.opacity !== "" && Number(style.opacity) === 0) return true;
+            if (style.opacity !== "" && Number(style.opacity) === 0)
+              return true;
           }
         }
         current = current.parentElement;
@@ -1179,7 +1326,11 @@
         const text = String(node.nodeValue || "")
           .replace(/\s+/g, " ")
           .trim();
-        if (text && node.parentElement && !isPrivateOrHiddenElement(node.parentElement)) {
+        if (
+          text &&
+          node.parentElement &&
+          !isPrivateOrHiddenElement(node.parentElement)
+        ) {
           parts.push(text);
         }
         node = walker.nextNode();
@@ -1194,7 +1345,11 @@
     }
 
     function queryFirstClean(rootNode, selectors, maxLength) {
-      if (!rootNode || !Array.isArray(selectors) || typeof rootNode.querySelector !== "function") {
+      if (
+        !rootNode ||
+        !Array.isArray(selectors) ||
+        typeof rootNode.querySelector !== "function"
+      ) {
         return "";
       }
       for (const selector of selectors) {
@@ -1213,11 +1368,16 @@
 
     function closestMessageContainer(startNode, selectors) {
       let current =
-        startNode && startNode.nodeType === 1 ? startNode : startNode && startNode.parentElement;
+        startNode && startNode.nodeType === 1
+          ? startNode
+          : startNode && startNode.parentElement;
       while (current && current.nodeType === 1) {
         for (const selector of selectors) {
           try {
-            if (typeof current.matches === "function" && current.matches(selector)) {
+            if (
+              typeof current.matches === "function" &&
+              current.matches(selector)
+            ) {
               return current;
             }
           } catch {
@@ -1242,9 +1402,13 @@
       : [];
     let targetEl = null;
 
-    const selection = typeof win.getSelection === "function" ? win.getSelection() : null;
+    const selection =
+      typeof win.getSelection === "function" ? win.getSelection() : null;
     if (selection && selection.anchorNode) {
-      targetEl = closestMessageContainer(selection.anchorNode, messageSelectors);
+      targetEl = closestMessageContainer(
+        selection.anchorNode,
+        messageSelectors,
+      );
     }
     if (!targetEl && doc && doc.activeElement) {
       targetEl = closestMessageContainer(doc.activeElement, messageSelectors);
@@ -1282,7 +1446,8 @@
     }
 
     const bodyText =
-      queryFirstClean(targetEl, site.bodySelectors, limit) || extractCleanText(targetEl, limit);
+      queryFirstClean(targetEl, site.bodySelectors, limit) ||
+      extractCleanText(targetEl, limit);
     if (!bodyText) {
       return { found: false };
     }
@@ -1314,7 +1479,8 @@
     }
 
     const HOST_ID = "__agent_native_handle_host__";
-    const limit = typeof maxChars === "number" && maxChars > 0 ? maxChars : 12000;
+    const limit =
+      typeof maxChars === "number" && maxChars > 0 ? maxChars : 12000;
     const messageSelectors = Array.isArray(site && site.messageSelectors)
       ? site.messageSelectors
       : [];
@@ -1338,7 +1504,13 @@
       "BUTTON",
     ]);
     const PRIVATE_ROLES = new Set(["textbox", "searchbox", "combobox"]);
-    const CONTAINER_TAGS = new Set(["HTML", "BODY", "MAIN", "ARTICLE", "SECTION"]);
+    const CONTAINER_TAGS = new Set([
+      "HTML",
+      "BODY",
+      "MAIN",
+      "ARTICLE",
+      "SECTION",
+    ]);
     const PRIVATE_ATTRS = [
       "data-private",
       "data-sensitive",
@@ -1391,7 +1563,10 @@
         /-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z0-9 ]*PRIVATE KEY-----/g,
         "[redacted-private-key]",
       );
-      output = output.replace(/\bBearer\s+[A-Za-z0-9._~+/=-]{16,}\b/g, "Bearer [redacted]");
+      output = output.replace(
+        /\bBearer\s+[A-Za-z0-9._~+/=-]{16,}\b/g,
+        "Bearer [redacted]",
+      );
       output = output.replace(
         /\b(?:sk-(?:proj-|ant-|live-|test-)?[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35})\b/g,
         "[redacted-token]",
@@ -1404,7 +1579,9 @@
         const digits = match.replace(/[ -]/g, "");
         if (digits.length < 13 || digits.length > 19) return match;
         const hasKnownPrefix =
-          /^(?:3[47]|4|5[1-5]|222[1-9]|22[3-9]\d|2[3-6]\d\d|27[01]\d|2720|6011|65)/.test(digits);
+          /^(?:3[47]|4|5[1-5]|222[1-9]|22[3-9]\d|2[3-6]\d\d|27[01]\d|2720|6011|65)/.test(
+            digits,
+          );
         if (!hasKnownPrefix) return match;
         return passesLuhn(digits) ? "[redacted-card]" : match;
       });
@@ -1418,12 +1595,17 @@
         const tag = String(current.tagName || "").toUpperCase();
         if (SKIP_TAGS.has(tag)) return true;
         if (current.hasAttribute) {
-          if (current.hasAttribute("hidden") || current.hasAttribute("inert")) return true;
-          if (String(current.getAttribute("aria-hidden") || "").toLowerCase() === "true") {
+          if (current.hasAttribute("hidden") || current.hasAttribute("inert"))
+            return true;
+          if (
+            String(current.getAttribute("aria-hidden") || "").toLowerCase() ===
+            "true"
+          ) {
             return true;
           }
           const editable = current.getAttribute("contenteditable");
-          if (editable !== null && String(editable).toLowerCase() !== "false") return true;
+          if (editable !== null && String(editable).toLowerCase() !== "false")
+            return true;
           const role = String(current.getAttribute("role") || "").toLowerCase();
           if (PRIVATE_ROLES.has(role)) return true;
           const ac = String(current.getAttribute("autocomplete") || "");
@@ -1462,7 +1644,8 @@
             ) {
               return true;
             }
-            if (style.opacity !== "" && Number(style.opacity) === 0) return true;
+            if (style.opacity !== "" && Number(style.opacity) === 0)
+              return true;
           }
         }
         current = current.parentElement;
@@ -1484,7 +1667,11 @@
         const text = String(node.nodeValue || "")
           .replace(/\s+/g, " ")
           .trim();
-        if (text && node.parentElement && !isPrivateOrHiddenElement(node.parentElement)) {
+        if (
+          text &&
+          node.parentElement &&
+          !isPrivateOrHiddenElement(node.parentElement)
+        ) {
           parts.push(text);
         }
         node = walker.nextNode();
@@ -1499,7 +1686,11 @@
     }
 
     function queryFirstClean(rootNode, selectors, maxLength) {
-      if (!rootNode || !Array.isArray(selectors) || typeof rootNode.querySelector !== "function") {
+      if (
+        !rootNode ||
+        !Array.isArray(selectors) ||
+        typeof rootNode.querySelector !== "function"
+      ) {
         return "";
       }
       for (const selector of selectors) {
@@ -1555,7 +1746,9 @@
     host.style.pointerEvents = "none";
 
     const mountRoot =
-      typeof host.attachShadow === "function" ? host.attachShadow({ mode: "open" }) : host;
+      typeof host.attachShadow === "function"
+        ? host.attachShadow({ mode: "open" })
+        : host;
     const styleEl = doc.createElement("style");
     styleEl.textContent = [
       ".ring{position:fixed;display:none;border:2px solid #2563eb;background:rgba(37,99,235,0.10);border-radius:6px;pointer-events:none;box-sizing:border-box;}",
@@ -1602,7 +1795,9 @@
         (globalThis.chrome && globalThis.chrome.runtime) ||
         null;
       if (runtime && typeof runtime.sendMessage === "function") {
-        Promise.resolve(runtime.sendMessage({ type: "review-selection", text })).catch(() => {});
+        Promise.resolve(
+          runtime.sendMessage({ type: "review-selection", text }),
+        ).catch(() => {});
       }
     }
 
@@ -1612,7 +1807,8 @@
     }
 
     function onClick(event) {
-      const path = typeof event.composedPath === "function" ? event.composedPath() : [];
+      const path =
+        typeof event.composedPath === "function" ? event.composedPath() : [];
       if (
         event.target === cancelBtn ||
         event.target === host ||
@@ -1621,7 +1817,9 @@
       ) {
         return;
       }
-      const target = findMessageAtPoint(event.clientX, event.clientY, event.target) || hovered;
+      const target =
+        findMessageAtPoint(event.clientX, event.clientY, event.target) ||
+        hovered;
       if (!target) {
         hudText.textContent = `Click directly on a ${site.itemLabel} (Esc to cancel)`;
         return;
@@ -1630,7 +1828,8 @@
       event.stopPropagation();
 
       const bodyText =
-        queryFirstClean(target, site.bodySelectors, limit) || extractCleanText(target, limit);
+        queryFirstClean(target, site.bodySelectors, limit) ||
+        extractCleanText(target, limit);
       if (!bodyText) {
         hudText.textContent = `That ${site.itemLabel} has no readable non-private text.`;
         return;
@@ -1741,7 +1940,8 @@
     headerRow.appendChild(backBtn);
     headerRow.appendChild(heading);
 
-    const parsedTab = tab && typeof tab.id === "number" ? parseHttpUrl(tab.url) : null;
+    const parsedTab =
+      tab && typeof tab.id === "number" ? parseHttpUrl(tab.url) : null;
 
     const targetInfo = createEl(doc, "div", {
       className: "muted",
@@ -1802,8 +2002,11 @@
       try {
         // Request optional host permission as the first await to keep the user gesture.
         const granted =
-          browser.permissions && typeof browser.permissions.request === "function"
-            ? await browser.permissions.request({ origins: [parsedTab.originPattern] })
+          browser.permissions &&
+          typeof browser.permissions.request === "function"
+            ? await browser.permissions.request({
+                origins: [parsedTab.originPattern],
+              })
             : true;
         if (!isMounted()) return;
         if (!granted) {
@@ -1824,7 +2027,10 @@
             );
           }
         }
-        if (!browser.scripting || typeof browser.scripting.executeScript !== "function") {
+        if (
+          !browser.scripting ||
+          typeof browser.scripting.executeScript !== "function"
+        ) {
           throw new Error("Scripting API is unavailable in this browser.");
         }
 
@@ -1838,7 +2044,8 @@
 
         busy = false;
         startBtn.disabled = false;
-        const message = "Lasso active on page. Drag to select visible text for review.";
+        const message =
+          "Lasso active on page. Drag to select visible text for review.";
         statusEl.textContent = message;
         if (typeof done === "function") {
           await done(message);
@@ -1854,7 +2061,9 @@
 
   function handle(api) {
     if (!api || !api.root || !api.browser) {
-      throw new Error("browserTools.handle requires api with browser and root.");
+      throw new Error(
+        "browserTools.handle requires api with browser and root.",
+      );
     }
     const { browser, root, done, fail, tab, back, review } = api;
     const doc = root.ownerDocument || globalScope.document;
@@ -1878,7 +2087,8 @@
     headerRow.appendChild(backBtn);
     headerRow.appendChild(heading);
 
-    const parsedTab = tab && typeof tab.id === "number" ? parseHttpUrl(tab.url) : null;
+    const parsedTab =
+      tab && typeof tab.id === "number" ? parseHttpUrl(tab.url) : null;
     const supportedSite = matchSupportedSite(parsedTab);
 
     const siteInfo = createEl(doc, "div", {
@@ -1921,7 +2131,9 @@
 
       const textStack = createEl(doc, "div", { className: "stack" });
       textStack.appendChild(createEl(doc, "span", { text: titleText }));
-      textStack.appendChild(createEl(doc, "span", { className: "muted", text: detailText }));
+      textStack.appendChild(
+        createEl(doc, "span", { className: "muted", text: detailText }),
+      );
 
       row.appendChild(radio);
       row.appendChild(textStack);
@@ -2011,8 +2223,11 @@
       try {
         // Request optional host permission as the first await to preserve the user gesture.
         const granted =
-          browser.permissions && typeof browser.permissions.request === "function"
-            ? await browser.permissions.request({ origins: [parsedTab.originPattern] })
+          browser.permissions &&
+          typeof browser.permissions.request === "function"
+            ? await browser.permissions.request({
+                origins: [parsedTab.originPattern],
+              })
             : true;
         if (!isMounted()) return;
         if (!granted) {
@@ -2032,7 +2247,10 @@
             );
           }
         }
-        if (!browser.scripting || typeof browser.scripting.executeScript !== "function") {
+        if (
+          !browser.scripting ||
+          typeof browser.scripting.executeScript !== "function"
+        ) {
           throw new Error("Scripting API is unavailable in this browser.");
         }
 
@@ -2060,7 +2278,8 @@
             args: [supportedSite, HANDLE_MAX_CHARS],
           });
           if (!isMounted()) return;
-          const payload = Array.isArray(results) && results[0] ? results[0].result : null;
+          const payload =
+            Array.isArray(results) && results[0] ? results[0].result : null;
           if (!payload || !payload.found || !payload.text) {
             setBusy(false);
             reportFail(
@@ -2102,7 +2321,8 @@
           args: [HANDLE_MAX_CHARS],
         });
         if (!isMounted()) return;
-        const payload = Array.isArray(results) && results[0] ? results[0].result : null;
+        const payload =
+          Array.isArray(results) && results[0] ? results[0].result : null;
         if (!payload || !payload.text) {
           setBusy(false);
           const reasonMessage =
