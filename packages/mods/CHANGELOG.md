@@ -1,5 +1,15 @@
 # @agent-native/mods
 
+## 0.2.0
+
+### Minor Changes
+
+- b9c412b: Install the an-mod skill or run `npx an-mod t3-code simple-sidebar` to download an app, apply a bundled mod and launch the result.
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.1.3
 
 ### Patch Changes
