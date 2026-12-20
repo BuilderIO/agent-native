@@ -3,7 +3,13 @@ import {
   classifyAgentFailure,
   type AgentFailureRegime,
 } from "@agent-native/core/agent/engine";
-import { createDbExec, getDbExec, type DbExec } from "@agent-native/core/db";
+import {
+  createDbExec,
+  getDbExec,
+  sql,
+  type DbExec,
+  type SqlFragment,
+} from "@agent-native/core/db";
 import { getAppConfig, readOrgMemberRole } from "@agent-native/core/server";
 import { ForbiddenError } from "@agent-native/core/sharing";
 
@@ -56,9 +62,7 @@ export interface DebugAccess {
   memberEmails: string[];
 }
 
-interface OwnerScope {
-  sql: string;
-  args: unknown[];
+interface OwnerScope extends SqlFragment {
   label: string;
 }
 
@@ -489,17 +493,23 @@ function assertSourceAccess(
 function ownerScope(
   access: DebugAccess,
   ownerEmail?: string,
-  column = "owner_email",
+  tableAlias?: "t",
 ): OwnerScope {
-  const requested = ownerEmail?.trim();
-  if (!access.canInspectAll) {
-    return {
-      sql: `${column} = ?`,
-      args: [access.viewerEmail],
-      label: access.viewerEmail,
-    };
+  const owner = tableAlias ? sql`t.owner_email` : sql`owner_email`;
+  const org = tableAlias ? sql`t.org_id` : sql`org_id`;
+  function scope(predicate: SqlFragment, label: string): OwnerScope {
+    const filter =
+      access.orgId && !access.superOrg
+        ? sql`(${predicate}) AND ${org} = ${sql.value(access.orgId)}`
+        : predicate;
+    return { ...filter, label };
   }
+  function singleOwner(email: string) {
+    return scope(sql`${owner} = ${sql.value(email)}`, email);
+  }
+  if (!access.canInspectAll) return singleOwner(access.viewerEmail);
 
+  const requested = ownerEmail?.trim();
   if (requested && requested !== "*") {
     if (
       access.orgId &&
@@ -513,34 +523,18 @@ function ownerScope(
         statusCode: 403,
       });
     }
-    return {
-      sql: `${column} = ?`,
-      args: [requested],
-      label: requested,
-    };
+    return singleOwner(requested);
   }
 
-  if (access.superOrg) {
-    return { sql: "1 = 1", args: [], label: "all organizations" };
-  }
-  if (access.envAdmin && !access.orgId) {
-    return { sql: "1 = 1", args: [], label: "all users" };
-  }
+  if (access.superOrg) return scope(sql`1 = 1`, "all organizations");
+  if (access.envAdmin && !access.orgId) return scope(sql`1 = 1`, "all users");
 
   const emails = access.memberEmails;
-  if (emails.length === 0) {
-    return {
-      sql: `${column} = ?`,
-      args: [access.viewerEmail],
-      label: access.viewerEmail,
-    };
-  }
-  const placeholders = emails.map(() => "?").join(", ");
-  return {
-    sql: `${column} IN (${placeholders})`,
-    args: emails,
-    label: access.orgId ? "current organization" : "all users",
-  };
+  if (emails.length === 0) return singleOwner(access.viewerEmail);
+  return scope(
+    sql`${owner} IN ${sql.in(emails)}`,
+    access.orgId ? "current organization" : "all users",
+  );
 }
 
 function serializeThreadSummary(row: ChatThreadRow, query = "") {
@@ -773,7 +767,7 @@ export async function listAgentRunFailures(input: {
   const regime = input.regime ?? "all";
   const lookbackHours = Math.max(1, Math.min(720, input.lookbackHours ?? 168));
   const limit = Math.max(1, Math.min(100, input.limit ?? DEFAULT_SEARCH_LIMIT));
-  const scope = ownerScope(access, input.ownerEmail, "t.owner_email");
+  const scope = ownerScope(access, input.ownerEmail, "t");
   const cutoff = Date.now() - lookbackHours * 60 * 60 * 1000;
 
   let sources: ThreadDebugSourceConfig[];

@@ -15,7 +15,8 @@ const mocks = vi.hoisted(() => ({
   superOrgId: undefined as string | undefined,
 }));
 
-vi.mock("@agent-native/core/db", () => ({
+vi.mock("@agent-native/core/db", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/db")>()),
   createDbExec: mocks.createDbExec,
   getDbExec: () => ({ execute: mocks.currentExecute }),
 }));
@@ -451,6 +452,32 @@ describe("thread-debug-store", () => {
       "run-current",
     ]);
     expect(mocks.createDbExec).not.toHaveBeenCalled();
+  });
+
+  it("limits admin searches and direct reads to the active organization", async () => {
+    mocks.orgId = "org-1";
+    mocks.currentExecute.mockImplementation(async ({ sql }) => {
+      if (sql.includes("SELECT role FROM org_members"))
+        return { rows: [{ role: "admin" }] };
+      if (sql.includes("SELECT email FROM org_members"))
+        return { rows: [{ email: "owner@example.com" }] };
+      return { rows: [] };
+    });
+    await searchAgentThreads({});
+    await expect(
+      getAgentThreadDebug({
+        threadId: "other",
+        ownerEmail: "owner@example.com",
+      }),
+    ).rejects.toMatchObject({ statusCode: 404 });
+    const requests = mocks.currentExecute.mock.calls.filter(([request]) =>
+      request.sql.includes("FROM chat_threads"),
+    );
+    expect(requests.length).toBeGreaterThanOrEqual(2);
+    for (const [request] of requests) {
+      expect(request.sql).toContain("org_id = ?");
+      expect(request.args).toContain("org-1");
+    }
   });
 
   it("lets super-org admins inspect owners outside the Dispatch roster", async () => {
