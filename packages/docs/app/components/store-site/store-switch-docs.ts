@@ -332,7 +332,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   tableplus: {
-    lead: "DBeaver puts the database schema, SQL editor and query results in one workspace. The main cost of moving from TablePlus is setting up your connections again. Start with the database you use most.",
+    lead: "DBeaver and TablePlus exported the same regional sales figures from 100,000 orders. If you’re switching for DBeaver’s schema tools, budget time to set up your connections again.",
     options: {
       dbeaver: {
         fit: "Browse a schema and check query results in one window.",

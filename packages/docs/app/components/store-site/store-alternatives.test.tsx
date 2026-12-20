@@ -432,7 +432,17 @@ it.each(["capcut", "google-photos"])(
     const opening = html.split("<h1")[0];
     expect(opening).toContain("/store-preview/brands/" + slug + ".png");
     expect(opening).toContain("/store-preview/icons/");
-    expect(firstAction).toBeLessThan(html.indexOf('src="' + page.shot.src));
+    // oracle-change: CapCut readers see the optional Zoom clicks tool in the opening screenshot.
+    const heroSrc =
+      slug === "capcut"
+        ? "/store-preview/mods/filmcraft-zoom-clicks.webp"
+        : page.shot.src;
+    const hero = html.indexOf('src="' + heroSrc);
+    expect(firstAction).toBeLessThan(hero);
+    expect(hero).toBeLessThan(table);
+    expect(html.slice(hero, table).includes("optional Zoom clicks mod")).toBe(
+      slug === "capcut",
+    );
     expect(
       html.split("/download/#store=app/" + app.toLowerCase()),
     ).toHaveLength(2);
@@ -489,3 +499,38 @@ it("gives every English comparison a table and sourced questions that start clos
     }
   }
 });
+
+it.each(["tinypng", "lucidchart", "outlook"])(
+  "offers a full-size screenshot with a descriptive label on %s",
+  async (slug) => {
+    const path = "/apps/alternatives/" + slug + "/";
+    const page = await loader({
+      params: { slug },
+      request: new Request(siteUrl + path),
+    });
+    if (!("title" in page)) throw new Error("Expected a comparison");
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter initialEntries={[path]}>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const screenshots = Array.from(
+      html.matchAll(/<[i]mg\s[^>]*loading="eager"[^>]*>/g),
+      (match) => match[0],
+    );
+    expect(screenshots).toHaveLength(slug === "lucidchart" ? 3 : 1);
+    for (const screenshot of screenshots) {
+      const alt = screenshot.match(/alt="([^"]+)"/)?.[1];
+      expect(alt).toBeTruthy();
+      expect(page.items.map((item) => item.name)).not.toContain(alt);
+    }
+    const src = screenshots.at(0)?.match(/src="([^"]+)"/)?.[1];
+    expect(html).toContain('href="' + src + '"');
+    expect(html.includes("199 kB")).toBe(slug === "tinypng");
+    expect(html.includes("sample inbox can’t send or receive mail")).toBe(
+      slug === "outlook",
+    );
+  },
+);

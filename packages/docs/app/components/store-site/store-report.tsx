@@ -379,6 +379,9 @@ export function StoreReport({ report }: { report: Report }) {
                 >
                   {article.officeData}
                 </a>
+                <p className={"mt-3 text-sm leading-relaxed " + subdued}>
+                  {article.attempts}
+                </p>
               </div>
               <div>
                 {office.map(([slug, format, apps, outcome]) => (
@@ -487,8 +490,10 @@ const article = {
   download: "Download feature coverage by comparison (CSV)",
   office: "Would you send the file to a client?",
   officeIntro:
-    "We repeated each task four times in Microsoft 365 for the web and four times in the alternative. The text and numbers held up. For a presentation, we’d still check the typography before sending it.",
-  officeData: "Office files and all 33 Microsoft attempts",
+    "We checked four exports per editor for each file type. The text and numbers held up. Typography was less predictable.",
+  attempts:
+    "Across five Microsoft tasks, we verified 20 of 33 attempts. We excluded interrupted runs and results we couldn’t confirm. Those exclusions don’t measure app reliability.",
+  officeData: "Office files and trial results",
   fileTitle: "The file opened. The lettering moved.",
   fileStory:
     "FigCraft and OpenPencil both opened all 25 Figma files. We could compare 21 against the preview stored inside the file. In this logo, FigCraft straightened the curved lettering. An import check alone would have missed it.",
@@ -509,7 +514,7 @@ const article = {
   howWeCounted: "How we counted",
   categoryTitle: "Which features carry over?",
   creative:
-    "Creative tools covered 99 of 144 checks. Another 22 worked only in part. A drawing app can handle the sketch you made in Miro and still leave you without a way to run a team vote.",
+    "Creative tools fully supported 100 of 144 checks. Another 23 needed a mod or covered only part of the task. A drawing app can handle the sketch you made in Miro and still leave you without a way to run a team vote.",
   smallSamples:
     "The smaller samples deserve a closer look. Productivity tools covered 11 of 12 checks, but that tells us much less about the whole category. Expand a row to see exactly which apps we included.",
   partial: "partial ·",
@@ -519,11 +524,11 @@ const article = {
   feedbackTitle: "What people liked and what went wrong",
   outOf: "of",
   sentiment:
-    "reports came from products with feedback beyond GitHub. The share of positive reports was similar for both groups, but a single conversation could change the picture. In the Photoshop Reddit sample,",
+    "reports met our criteria for this chart. Half the reports about alternatives were positive, compared with 44% for the original apps. The mix of discussions matters. In the Photoshop Reddit sample,",
   thread: "one discussion supplied 13 positive reports",
   sensitivity: ". Leave it out and positive reports fall from 61% to 43%.",
   selectionBias:
-    "We excluded products where every report came from an issue tracker. Products with more reports carry more weight. These are self-selected accounts, so the counts cannot tell us how satisfied the average user is.",
+    "We included products with at least 20 reports and at least half from outside GitHub issues. Products with more reports carry more weight. These are self-selected accounts, so the counts cannot tell us how satisfied the average user is.",
   sampleLink: "Explore the Photoshop sample",
   conclusionTitle: "Try a round trip before switching",
   test: "Take a copy of a project you finished last week. Make the change a client would actually ask for, then have a teammate reopen it in the original app.",
@@ -537,6 +542,6 @@ const article = {
     "Each square on the cover represents one feature check. We included a task when the original product supported it. A guide with three alternatives contributes three checks per eligible task. A feature available only through a mod counts as partial. Sources include product documentation and hands-on tests, labeled in each guide. The percentage describes the tasks we chose. It cannot predict how much of your work will transfer.",
   weCounted: "We counted",
   selection:
-    "reports across the collection, including issue trackers. We used one sample per product and kept the dedicated study when samples overlapped. Products can appear in multiple categories, so category totals can overlap. We timed specific tasks and kept different workflows separate.",
+    "reports across the collection, including issue trackers. We used one sample per product and kept the dedicated study when samples overlapped. The same 62 Mermaid reports appear in both Creative tools and Data and diagrams. We counted them once overall. We timed specific tasks and kept different workflows separate.",
   sources: "Test files, methods and source data",
 };

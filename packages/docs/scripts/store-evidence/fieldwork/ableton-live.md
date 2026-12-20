@@ -24,5 +24,4 @@ Musicians like Session View for layering samples and trying arrangements before 
 | 2015-05-05 | [Hacker News](https://news.ycombinator.com/item?id=9495151)  | Positive   | Found it easy to compose without relying on loops.                                           |
 | 2015-03-11 | [Hacker News](https://news.ycombinator.com/item?id=9182655)  | Mixed      | Loved Live overall but strongly preferred FL Studio’s piano roll.                            |
 | 2015-03-08 | [Hacker News](https://news.ycombinator.com/item?id=9164737)  | Positive   | Enjoyed learning with a MIDI keyboard, headphones and online videos.                         |
-| 2014-09-22 | [Hacker News](https://news.ycombinator.com/item?id=8352085)  | Positive   | Highly recommended Push while learning Live 9 on Mac.                                        |
 | 2013-09-25 | [Hacker News](https://news.ycombinator.com/item?id=6444587)  | Positive   | Reported smooth Live 9 operation on both Surface Pro and iMac with external hardware.        |

@@ -20,7 +20,6 @@ Shared budgets and trackers stay current through simultaneous editing, while piv
 | 2015-03-10 | [Hacker News](https://news.ycombinator.com/item?id=9180087)  | Negative   | Found Sheets lacking as a small-business database.                              |
 | 2015-02-18 | [Hacker News](https://news.ycombinator.com/item?id=9066223)  | Positive   | Switched to Sheets as the first choice after discovering pivot tables.          |
 | 2014-09-30 | [Hacker News](https://news.ycombinator.com/item?id=8391600)  | Mixed      | Liked the add-on documentation but disliked the required script editor.         |
-| 2014-09-01 | [Hacker News](https://news.ycombinator.com/item?id=8252479)  | Negative   | Found plotting a single time series cumbersome.                                 |
 | 2014-08-16 | [Hacker News](https://news.ycombinator.com/item?id=8186985)  | Negative   | Found an embedded large dataset disrupted the hosting page.                     |
 | 2014-06-29 | [Hacker News](https://news.ycombinator.com/item?id=7962042)  | Negative   | Found work beyond simple tables frustrating.                                    |
 | 2014-03-13 | [Hacker News](https://news.ycombinator.com/item?id=7392924)  | Positive   | Preferred Sheets for SQL-like data analysis with QUERY.                         |

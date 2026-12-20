@@ -9,6 +9,7 @@ import photo from "../../../scripts/store-evidence/photocraft/results.json";
 import large from "../../../scripts/store-evidence/psd-import/large.json";
 import workflow from "../../../scripts/store-evidence/psd-import/workflow/summary.json";
 import { DataDate } from "./store-data-date";
+import { EditorOpen } from "./store-editor-open";
 import { Highlights } from "./store-highlights";
 import { evidenceUrl } from "./store-photo-report-data";
 
@@ -171,6 +172,7 @@ export function EditorTiming() {
         </>
       }
     >
+      <EditorOpen />
       <SpeedRow
         label={article.visibleEdit}
         note={article.visibleScale}

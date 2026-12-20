@@ -6,6 +6,7 @@ import photo from "../../../scripts/store-evidence/psd-import/workflow/summary.j
 import type { storeReport } from "../../lib/store-report.server";
 import { alternativesPath } from "./store-alternatives-data";
 import { DataDate } from "./store-data-date";
+import { EditorOpen } from "./store-editor-open";
 import { medianMs } from "./store-fieldwork";
 import { Highlights } from "./store-highlights";
 import { evidenceUrl } from "./store-photo-report-data";
@@ -34,7 +35,7 @@ const exportsByFormat = ["PNG", "SVG", "PDF", "JPEG"].map((task) => ({
 const copy = {
   heading: "How long do everyday edits take?", // i18n-ignore: English research article.
   guide:
-    "The dot marks the **median time**. The line spans the fastest and slowest runs. Shorter waits sit farther left. We ran the two design tests on an M4 Max and the database test on an M5. We excluded one warm-up per test.",
+    "In the design and database charts, the dot marks the **median time**. The line spans the fastest and slowest runs. Shorter waits sit farther left. We ran the two design tests on an M4 Max and the database test on an M5. We excluded one warm-up per test.",
   exportHeading: "Export a storefront design",
   exportFinding:
     "For this 1440 × 900 design, **SVG showed the biggest gap**. A typical export took 30 ms in OpenPencil, 63 ms in FigCraft and 459 ms in Figma. For PNG, the two local editors’ medians were just 6 ms apart.",
@@ -332,6 +333,7 @@ export function ReportPerformance({
           </div>
         </div>
       </article>
+      <EditorOpen />
     </section>
   );
 }

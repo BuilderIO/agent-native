@@ -1,8 +1,12 @@
-import pilotCounts from "../../scripts/store-evidence/community/december/counts.json";
 import {
   alternatives,
   type Comparison,
 } from "../components/store-site/store-alternatives-data";
+import {
+  pilotIds,
+  communitySample,
+  communityScore,
+} from "../components/store-site/store-community-data";
 import { appGroups, groupForApp } from "../components/store-site/store-content";
 import { featureReport } from "../components/store-site/store-photo-report-data";
 import en from "../i18n/en-US";
@@ -10,23 +14,6 @@ import { storeFieldwork } from "./store-fieldwork.server";
 
 // Products in the original four guides have a dedicated collection. The same
 // products can also appear in fieldwork samples, with overlapping accounts.
-const pilotIds: Partial<Record<string, keyof typeof pilotCounts>> = {
-  FigCraft: "figcraft",
-  Figma: "figma",
-  OpenPencil: "openpencil",
-  PhotoCraft: "photocraft",
-  Photoshop: "photoshop",
-  Compositor: "compositor",
-  Miro: "miro",
-  Excalidraw: "excalidraw",
-  "Mermaid Live Editor": "mermaid",
-  "VS Code": "vscode",
-  "VS Code (OSS)": "code-server",
-  Lapce: "lapce",
-  CodeEdit: "codeedit",
-  Zed: "zed",
-};
-
 function featureCounts() {
   return { supported: 0, partial: 0, missing: 0, unknown: 0 };
 }
@@ -58,16 +45,11 @@ function readGuide(guide: Comparison) {
   }
   const products = grid.apps.map((product, index) => {
     const id = pilotIds[product];
-    const sources = fieldwork
-      ? (fieldwork.feedback?.find(
+    const sources = id
+      ? communitySample(id).sources
+      : (fieldwork?.feedback?.find(
           (item) => item.name === product || item.name === product + " Browser",
-        )?.sources ?? [])
-      : id
-        ? Object.entries(pilotCounts[id]).map(([label, counts]) => ({
-            label,
-            counts,
-          }))
-        : [];
+        )?.sources ?? []);
     const feedback = feedbackCounts();
     for (const { counts } of sources) {
       feedback.positive += counts[0] ?? 0;
@@ -77,11 +59,8 @@ function readGuide(guide: Comparison) {
     return {
       product,
       original: index === original,
-      pilot: !fieldwork,
       feedback,
-      includeInSplit: sources.some(
-        (source) => source.label.toLowerCase() !== "github",
-      ),
+      includeInSplit: communityScore(sources).score !== null,
     };
   });
   const counts = feedbackCounts();
@@ -116,8 +95,7 @@ function summarize(name: string, guides: Guide[]) {
     features.missing += comparison.missing;
     features.unknown += comparison.unknown;
     for (const item of products) {
-      if (item.pilot || !unique.has(item.product))
-        unique.set(item.product, item);
+      unique.set(item.product, item);
     }
   }
   const totals = feedbackCounts();
