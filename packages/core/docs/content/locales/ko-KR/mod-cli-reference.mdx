@@ -10,8 +10,6 @@ npx an-mod --help
 npx an-mod find "paste table" --json
 ```
 
-`npx an-mod --help`에서 `search`, `skills install`, `list --apps` 및 자동 앱 선택 지원 여부를 확인하세요. 0.1.0 버전은 이 기능들과 Desktop 연동을 지원하지 않습니다. `find`로 검색하고 [스킬을 직접 설치](/docs/mod-cli/#skills)한 뒤 대상 작업 폴더에서 `add`를 실행하세요.
-
 CLI가 자동 앱 선택을 지원하고 일치하는 설치본이 하나라면 어느 폴더에서든 다음 명령을 실행할 수 있습니다.
 
 ```bash
@@ -20,6 +18,15 @@ npx an-mod add excalidraw-paste-table --plan
 ```
 
 [빠른 시작 가이드](/docs/mod-cli/)
+
+## `an-mod <app> <mod>`
+
+```bash
+npx an-mod@latest t3-code simple-sidebar --plan
+npx an-mod@latest opencode opencode-diff-bookmarks
+```
+
+`--plan`으로 변경 사항을 확인하고 `--dir <parent>`로 상위 폴더를 선택하세요. `--foreground`를 사용하면 앱이 종료될 때까지 기다립니다.
 
 ## 공통 플래그 {#flags}
 
@@ -42,7 +49,7 @@ npx an-mod add excalidraw-paste-table --plan
 | `shortcut add <app>`    | `~/Applications`에 macOS 실행기를 만듭니다.                                                                                                                                                           |
 | `shortcut remove <app>` | 실행기를 제거하고 소스 체크아웃은 유지합니다.                                                                                                                                                         |
 | `search`, `find`        | ID, 제목, 요약, 앱을 검색합니다. 여러 단어 쿼리는 따옴표로 감싸세요.                                                                                                                                  |
-| `skills install`        | [에이전트 스킬](/docs/mod-cli/#skills) 네 개를 설치합니다. `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                      |
+| `skills install`        | [에이전트 스킬](/docs/mod-cli/#skills) 다섯 개를 설치합니다. `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                    |
 | `info <ref>`            | ID나 소스 ID로 스토어 항목을 확인합니다.                                                                                                                                                              |
 
 검색은 실시간 인덱스를 시도한 뒤 검증된 캐시, 그다음 번들 카탈로그를 시도합니다. 캐시되지 않은 소스 파일을 가져오려면 여전히 연결이 필요합니다.

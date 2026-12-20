@@ -2,7 +2,35 @@
 
 Find source mods, inspect their patches and apply them on a review branch. Requires Node 22.18+, Git and a Git author identity. No Desktop installation or account is needed. Apps can have their own setup requirements.
 
-## Try it
+## Install the skill
+
+Run this once in your project and choose your coding agent.
+
+```bash
+npx skills add BuilderIO/agent-native@an-mod
+```
+
+In your agent, ask for a personal copy of T3 Code with pinned chats that stay in place.
+
+```text
+/an-mod t3-code simple-sidebar
+```
+
+For OpenCode, try `/an-mod opencode opencode-diff-bookmarks` to pin files and hunks in the review panel. If your agent uses natural language, ask it to use the `an-mod` skill with the same two IDs.
+
+Your agent checks the source and tools, downloads a pinned checkout, applies the mod on a separate Git branch and launches the result. It can help resolve conflicts and check the feature. The first run installs dependencies and runs upstream code. Choose apps you trust.
+
+## Run the CLI directly
+
+Use Node.js 22.18 or later and Git with your author name and email configured. Each app has its own requirements. This T3 Code revision uses Node.js 26.14.0 and pnpm 12.26.0. OpenCode uses Bun 1.4.4.
+
+```bash
+npx an-mod@latest t3-code simple-sidebar
+```
+
+Add `--plan` to inspect the repository, base revision and files before installing. The default parent is `~/.agent-native/apps`. Use `--dir <parent>` for a separate copy. Repeating the command opens the same modded branch. Use `npx an-mod rollback --repo t3` to undo the last change.
+
+## Apply a mod step by step
 
 ```sh
 npx an-mod install excalidraw
@@ -77,11 +105,11 @@ Check the file list and patch digest with `info` and plan with `add <url> --plan
 
 ## Catalog and compatibility
 
-`search` and its alias `find` match words in any order across app names, aliases, repositories, mod IDs, titles and summaries. Omit the query to browse or add `--repo excalidraw` to filter. Matching runs locally without AI calls. Discovery uses [the Store index](https://www.agent-native.com/mods/index.json?utm_source=npm&utm_medium=referral&utm_content=mods-readme), a validated cache and a packaged fallback. Pass `--catalog <file>` or set `AGENT_NATIVE_MODS_CATALOG` for local discovery. Pinned source files need a network connection on first use. Listings marked desktop require their host.
+`search` and its alias `find` match words in any order across app names, aliases, repositories, mod IDs, titles and summaries. Omit the query to browse or add `--repo excalidraw` to filter. Matching runs locally without AI calls. Discovery uses [the Store index](https://www.agent-native.com/mods/index.json?utm_source=npm&utm_medium=referral&utm_content=mods-readme), a validated cache and a packaged fallback. Pass `--catalog <file>` or set `AGENT_NATIVE_MODS_CATALOG` for local discovery. The package includes pinned source patches. Newer listings can fetch digest-checked updates from GitHub. Listings marked desktop require their host.
 
 Plain upstream is the default. Only an explicit `install --desktop-base` applies the ordered base patches. The catalog records source tree comparisons for Excalidraw Code window on the Desktop recipe and Paste table on upstream. These are source checks. Build and test the app separately. No command writes to Desktop profiles.
 
-To regenerate the index, export `agent-native/mods` with `git archive` from the intended Desktop commit. Run `pnpm catalog <export-root> <full-commit>` here. Review the generated public snapshot and rerun the package tests. Refresh recipe comparisons when the source changes.
+Run `pnpm catalog` here to regenerate the index from [the public mod sources](../../mods/README.md). Rebuild and test before publishing.
 
 ## Author a package
 
@@ -91,12 +119,12 @@ Run `init my-mod` after editing tracked files. Review `diff --base HEAD`, finish
 
 ## Companion skills
 
-Run `npx an-mod skills install` to copy the four bundled skills with [Vercel's installer](https://skills.sh/docs/cli). Pass `--agent claude-code` to choose an agent, `--global` for a user-wide install, or `--yes` to skip confirmation. Run the command again to refresh the bundled copies.
+Run `npx an-mod skills install` to copy the bundled skills with [Vercel's installer](https://skills.sh/docs/cli). Pass `--agent claude-code` to choose an agent, `--global` for a user-wide install, or `--yes` to skip confirmation. Run the command again to refresh the bundled copies.
 
 To install directly from GitHub, select the skills you want.
 
 ```sh
-npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
+npx skills add BuilderIO/agent-native --skill an-mod an-install an-mod-add an-mod-search an-mod-publish
 ```
 
 In an agent that supports slash commands, such as [Claude Code](https://code.claude.com/docs/en/skills), try one of these requests.

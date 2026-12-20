@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import {
+  cpSync,
   mkdtempSync,
   readdirSync,
   renameSync,
@@ -1837,7 +1838,13 @@ test("skills setup distinguishes cancellation, exclusions and completed installs
   const install = [...args, "--yes"];
   assert.equal(call(install, 1).state, "error");
 
-  const names = ["an-install", "an-mod-add", "an-mod-search", "an-mod-publish"];
+  const names = [
+    "an-mod",
+    "an-install",
+    "an-mod-add",
+    "an-mod-search",
+    "an-mod-publish",
+  ];
   const report = names.map((name) => ({
     name,
     status: "installed",
@@ -1847,13 +1854,82 @@ test("skills setup distinguishes cancellation, exclusions and completed installs
     writeFileSync(npx, `#!/bin/sh\necho '${JSON.stringify(report)}'\n`);
   reply();
   assert.deepEqual(call(install).skills, names);
-  report[3] = { name: "an-mod-publish", status: "skipped" };
+  report[4] = { name: "an-mod-publish", status: "skipped" };
   reply();
   const partial = call(install, 1);
   assert.equal(partial.state, "error");
   assert.deepEqual(partial.missing, ["an-mod-publish"]);
-  assert.deepEqual(partial.skills, names.slice(0, 3));
-  report[3] = { name: "an-mod-publish", status: "installed", agents: [] };
+  assert.deepEqual(partial.skills, names.slice(0, 4));
+  report[4] = { name: "an-mod-publish", status: "installed", agents: [] };
   reply();
   assert.deepEqual(call(install, 1).missing, ["an-mod-publish"]);
+});
+
+test("app and mod command checks its bundled target, installs, runs and reopens the same branch", (t) => {
+  const { home, env, mod, base } = setup(t, true);
+  const dir = mod("custom");
+  const patch = readFileSync(join(dir, "changes.patch"), "utf8");
+  const manifest = readFileSync(join(dir, "mod.json"), "utf8");
+  const app = { id: "fixture", name: "Fixture", repo: "example/fixture", base };
+  const item = {
+    app: "fixture",
+    id: "custom",
+    title: "Custom",
+    summary: "Change item",
+    status: "source",
+    source: {
+      id: "custom",
+      base,
+      version: 1,
+      patch: hash(patch),
+      identity: hash(patch),
+      manifest: hash(manifest),
+    },
+  };
+  const src = join(home, "packages/mods/src");
+  cpSync("src", src, { recursive: true });
+  const catalog = join(home, "packages/docs/public/mods");
+  mkdirSync(catalog, { recursive: true });
+  writeFileSync(
+    join(catalog, "index.json"),
+    JSON.stringify({
+      schemaVersion: 1,
+      repository: "BuilderIO/agent-native",
+      apps: [app, { ...app, id: "other" }],
+      mods: [item],
+    }),
+  );
+  const objects = join(home, ".agent-native/mods/objects");
+  mkdirSync(objects, { recursive: true });
+  for (const text of [manifest, patch])
+    writeFileSync(join(objects, hash(text)), text);
+  const run = (id, flags = [], status = 0) => {
+    const result = spawnSync(
+      process.execPath,
+      [join(src, "cli.ts"), id, "custom", "--json", "--foreground", ...flags],
+      {
+        env: {
+          ...env,
+          AGENT_NATIVE_MODS_CATALOG: "missing.json",
+          npm_config_offline: "true",
+        },
+        cwd: home,
+        encoding: "utf8",
+      },
+    );
+    assert.equal(result.status, status, result.stderr + result.stdout);
+    return JSON.parse(result.stdout);
+  };
+  assert.match(run("other", [], 2).error, /Mod targets/);
+  assert.equal(run("fixture", ["--plan"]).installed, false);
+  assert.equal(existsSync(join(home, ".agent-native/apps/fixture")), false);
+  const first = run("fixture");
+  assert.equal(first.state, "closed");
+  assert.equal(readFileSync(join(home, "ran"), "utf8"), first.cwd);
+  assert.equal(readFileSync(join(first.cwd, "item.txt"), "utf8"), "custom\n");
+  assert.equal(
+    readFileSync(join(first.root, "item.txt"), "utf8"),
+    "original\n",
+  );
+  assert.equal(run("fixture").commit, first.commit);
 });

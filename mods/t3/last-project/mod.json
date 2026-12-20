@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "last-project",
+  "app": "t3",
+  "title": "New Chat in Last Project",
+  "description": "Press ⌘N to start a chat in your current or last project. If no project is available, choose one.",
+  "summary": "Press ⌘N to start a chat in your current or last project. If no project is available, choose one.",
+  "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/promo.svg",
+  "screenshots": ["assets/preview-1.svg"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Press ⌘N to start a chat in your current or last project. If no project is available, choose one.",
+    "illustration": true,
+    "checks": [
+      {
+        "file": "apps/web/src/shortcuts/chatRouteCommands.ts",
+        "includes": "return startNewLocal(event);"
+      }
+    ]
+  }
+}

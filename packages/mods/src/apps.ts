@@ -254,14 +254,22 @@ export async function install(
   const pkg = existsSync(join(root, "package.json"))
     ? json(join(root, "package.json"))
     : {};
-  const runner = existsSync(join(root, "yarn.lock"))
-    ? "yarn"
-    : existsSync(join(root, "pnpm-lock.yaml"))
-      ? "pnpm"
-      : "npm";
-  const script = ["start", "dev", "serve"].find(
-    (s) => typeof pkg.scripts?.[s] === "string",
-  );
+  const runner =
+    existsSync(join(root, "bun.lock")) || existsSync(join(root, "bun.lockb"))
+      ? "bun"
+      : existsSync(join(root, "yarn.lock"))
+        ? "yarn"
+        : existsSync(join(root, "pnpm-lock.yaml"))
+          ? "pnpm"
+          : "npm";
+  // T3's start serves a prebuilt app. OpenCode's default dev script starts its terminal UI.
+  const scripts =
+    remote.repo.toLowerCase() === "pingdotgg/t3code"
+      ? ["dev"]
+      : remote.repo.toLowerCase() === "anomalyco/opencode"
+        ? ["dev:desktop"]
+        : ["start", "dev", "serve"];
+  const script = scripts.find((s) => typeof pkg.scripts?.[s] === "string");
   const app: Installed = {
     id,
     name: known?.name ?? id,
@@ -292,10 +300,19 @@ export async function install(
         : "Inspect the project's README for launch instructions.",
   };
 }
-export async function openApp(app: Installed, foreground = false) {
+export async function openApp(
+  app: Installed,
+  foreground = false,
+  expectedCommit?: string,
+) {
   const executable = app.launch[0];
   check(executable, "No known launch command");
   const state = project(app.root).status();
+  check(
+    !expectedCommit || expectedCommit === state.commit,
+    "Mod stack changed before launch",
+    3,
+  );
   let cwd = app.root;
   if (state.published) {
     const { common } = rootOf(cwd);
@@ -312,18 +329,25 @@ export async function openApp(app: Installed, foreground = false) {
     );
   }
   const runtime = appEnvironment(app, cwd);
-  const env = runtime ?? process.env;
+  const env: NodeJS.ProcessEnv = runtime ?? { ...process.env };
+  delete env.ELECTRON_RUN_AS_NODE;
+  if (app.id === "t3")
+    env.T3CODE_HOME = join(rootOf(app.root).common, "agent-native", "t3-home");
   if (
     (state.published || runtime) &&
     app.setup[0] &&
     !existsSync(join(cwd, "node_modules"))
   )
     command(cwd, app.setup[0], app.setup.slice(1), { env });
-  const child = spawn(executable, app.launch.slice(1), {
+  const launch =
+    app.id === "t3" && app.launch[2] === "dev"
+      ? [...app.launch, "--browser"]
+      : app.launch;
+  const child = spawn(executable, launch.slice(1), {
     cwd,
     env,
     detached: !foreground,
-    stdio: "ignore",
+    stdio: foreground ? ["ignore", 2, 2] : "ignore",
   });
   const exited = once(child, "exit").then(([code, signal]) => {
     if (code !== 0) throw new Error("App exited with " + (signal ?? code));
@@ -345,7 +369,7 @@ export async function openApp(app: Installed, foreground = false) {
   return {
     pid: child.pid,
     cwd,
-    launch: app.launch,
+    launch,
     state: "started",
     commit: state.commit,
     lastOpenedAt,

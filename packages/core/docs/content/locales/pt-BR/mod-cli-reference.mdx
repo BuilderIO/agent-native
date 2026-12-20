@@ -10,8 +10,6 @@ npx an-mod --help
 npx an-mod find "paste table" --json
 ```
 
-Consulte `npx an-mod --help` para verificar o suporte a `search`, `skills install`, `list --apps` e à seleção automática do aplicativo. A versão 0.1.0 não oferece esses recursos nem integração com o Desktop. Use `find`, [instale as habilidades diretamente](/docs/mod-cli/#skills) e execute `add` na cópia de destino.
-
 Se a CLI indicar que seleciona o aplicativo automaticamente e houver apenas uma instalação correspondente, execute estes comandos de qualquer pasta.
 
 ```bash
@@ -20,6 +18,15 @@ npx an-mod add excalidraw-paste-table --plan
 ```
 
 [início rápido](/docs/mod-cli/)
+
+## `an-mod <app> <mod>`
+
+```bash
+npx an-mod@latest t3-code simple-sidebar --plan
+npx an-mod@latest opencode opencode-diff-bookmarks
+```
+
+Use `--plan` para revisar as alterações, `--dir <parent>` para escolher a pasta principal e `--foreground` para aguardar o fechamento do app.
 
 ## Flags compartilhadas {#flags}
 
@@ -42,7 +49,7 @@ Use `list --apps` para localizar instalações da CLI e do Desktop. Para IDs rep
 | `shortcut add <app>`    | Cria um lançador do macOS em `~/Applications`.                                                                                                                                                                         |
 | `shortcut remove <app>` | Remove o lançador e mantém o checkout de fonte.                                                                                                                                                                        |
 | `search`, `find`        | Busca IDs, títulos, resumos e aplicativos. Coloque entre aspas uma consulta com várias palavras.                                                                                                                       |
-| `skills install`        | Instala as quatro [habilidades do agente](/docs/mod-cli/#skills). `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                                |
+| `skills install`        | Instala as cinco [habilidades do agente](/docs/mod-cli/#skills). `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                                 |
 | `info <ref>`            | Inspeciona uma entrada da loja com seu ID ou ID de fonte.                                                                                                                                                              |
 
 A descoberta tenta o índice ativo, depois um cache validado e depois o catálogo incluído. Buscar arquivos de fonte não cacheados ainda exige conexão.

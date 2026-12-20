@@ -10,8 +10,6 @@ npx an-mod --help
 npx an-mod find "paste table" --json
 ```
 
-运行 `npx an-mod --help`，查看是否支持 `search`、`skills install`、`list --apps` 和自动选择应用。0.1.0 版不支持这些功能和 Desktop 集成。请使用 `find` 搜索、[直接安装技能](/docs/mod-cli/#skills)，并在目标工作副本中运行 `add`。
-
 如果 CLI 支持自动选择应用，并且只有一个匹配的安装副本，可以在任意目录中运行以下命令。
 
 ```bash
@@ -20,6 +18,15 @@ npx an-mod add excalidraw-paste-table --plan
 ```
 
 [快速入门](/docs/mod-cli/)
+
+## `an-mod <app> <mod>`
+
+```bash
+npx an-mod@latest t3-code simple-sidebar --plan
+npx an-mod@latest opencode opencode-diff-bookmarks
+```
+
+使用 `--plan` 预览更改，用 `--dir <parent>` 指定父目录，用 `--foreground` 等待应用退出。
 
 ## 通用标志 {#flags}
 
@@ -42,7 +49,7 @@ npx an-mod add excalidraw-paste-table --plan
 | `shortcut add <app>`    | 在 `~/Applications` 中创建一个 macOS 启动器。                                                                                                      |
 | `shortcut remove <app>` | 移除启动器并保留源码工作副本。                                                                                                                     |
 | `search`, `find`        | 搜索 ID、标题、摘要和应用。多词查询请加引号。                                                                                                      |
-| `skills install`        | 安装四项[智能体技能](/docs/mod-cli/#skills)。 `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                |
+| `skills install`        | 安装五项[智能体技能](/docs/mod-cli/#skills)。 `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                |
 | `info <ref>`            | 用 ID 或 source ID 查看商店条目。                                                                                                                  |
 
 发现过程先试实时索引，再试已验证的缓存，再试内置目录。获取未缓存的源码文件仍需要连接。

@@ -10,8 +10,6 @@ npx an-mod --help
 npx an-mod find "paste table" --json
 ```
 
-Prüfen Sie mit `npx an-mod --help`, ob `search`, `skills install`, `list --apps` und die automatische App-Auswahl verfügbar sind. Version 0.1.0 bietet diese Funktionen und die Desktop-Integration noch nicht. Verwenden Sie `find`, [installieren Sie die Skills direkt](/docs/mod-cli/#skills) und führen Sie `add` in der Zielkopie aus.
-
 Wenn die CLI die automatische App-Auswahl unterstützt und genau eine Installation passt, funktionieren diese Befehle in jedem Ordner.
 
 ```bash
@@ -20,6 +18,15 @@ npx an-mod add excalidraw-paste-table --plan
 ```
 
 [Schnellstart](/docs/mod-cli/)
+
+## `an-mod <app> <mod>`
+
+```bash
+npx an-mod@latest t3-code simple-sidebar --plan
+npx an-mod@latest opencode opencode-diff-bookmarks
+```
+
+Mit `--plan` prüfen Sie die Änderungen vorab. `--dir <parent>` legt den übergeordneten Ordner fest. Mit `--foreground` wartet die CLI, bis die App geschlossen wird.
 
 ## Gemeinsame Flags {#flags}
 
@@ -42,7 +49,7 @@ Mit `list --apps` finden Sie vorhandene CLI- und Desktop-Installationen. Wählen
 | `shortcut add <app>`    | Erstellt einen macOS-Launcher in `~/Applications`.                                                                                                                                                                                             |
 | `shortcut remove <app>` | Entfernt den Launcher und behält das Quell-Checkout.                                                                                                                                                                                           |
 | `search`, `find`        | Durchsucht IDs, Titel, Zusammenfassungen und Apps. Setzen Sie eine mehrwortige Abfrage in Anführungszeichen.                                                                                                                                   |
-| `skills install`        | Installiert die vier [Agenten-Skills](/docs/mod-cli/#skills). `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                                                            |
+| `skills install`        | Installiert die fünf [Agenten-Skills](/docs/mod-cli/#skills). `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                                                            |
 | `info <ref>`            | Prüft einen Store-Eintrag anhand seiner ID oder Quell-ID.                                                                                                                                                                                      |
 
 Die Discovery versucht den Live-Index, dann einen validierten Cache und danach den mitgelieferten Katalog. Das Abrufen nicht zwischengespeicherter Quelldateien erfordert weiterhin eine Verbindung.

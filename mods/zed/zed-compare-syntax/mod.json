@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "zed-compare-syntax",
+  "app": "zed",
+  "title": "Compare syntax",
+  "summary": "See the one expression that changed inside a file full of formatting edits.",
+  "description": "Diff the active file by syntax instead of raw lines so reformatting, line wraps, quote style, semicolons and trailing commas disappear and only real expression changes stand out. Press Opt+Shift+Cmd+D or run Compare syntax from Zed's task runner to compare the current file against git HEAD using Difftastic when installed or a built-in structural AST diff for TypeScript, JavaScript, JSON, CSS and HTML with zero extra setup. Turn it off to remove the shortcut, task and helper cleanly.",
+  "base": "5d80497d046a802b9b9f418a35a3ff6ff31ccb691bcbba4328a8f0168e626938",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "preset",
+  "metadata": {
+    "zedVersion": "1.33.0",
+    "nativeExternalAppId": "zed",
+    "nativeExternalModId": "compare-syntax",
+    "shortcut": "alt-shift-cmd-d",
+    "taskLabel": "Compare syntax"
+  }
+}

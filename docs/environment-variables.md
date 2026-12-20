@@ -802,3 +802,8 @@ only in code.
 <!-- END GENERATED: declared-app-config -->
 
 `BETA_DATABASE_URL_<APP>` is the required GitHub Actions credential mirror for each beta site, including `BETA_DATABASE_URL_CHAT` and `BETA_DATABASE_URL_CRM`. Beta migrations never fall back to production or PR-preview mirrors. `NETLIFY_PREVIEW_DATABASE_URL_<APP>` remains the production database mirror used by PR previews.
+
+## Mod development
+
+- `BROWSER_RESEARCH_CHROMIUM_KEY` optionally supplies the public Chromium extension key when building Browser Research. The default keeps the packaged extension ID stable.
+- `ZED_WORKTREE_ROOT` selects the starting directory for Zed workspace file selection when no current file is available.

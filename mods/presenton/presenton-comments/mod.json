@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "presenton-comments",
+  "app": "presenton",
+  "title": "Deck feedback",
+  "description": "Ask @Claude to tighten a slide or clarify its main point in a comment thread.",
+  "summary": "Ask @Claude to refine a slide.",
+  "base": "604acf2e385e436367ee8179f1a7d47de44394ad",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/icon.svg",
+  "screenshots": ["assets/icon.svg"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Let me tag @Claude in a comment on a slide. Only share the selected slide and the posted comment, and put the reply on the same thread.",
+    "illustration": true
+  }
+}

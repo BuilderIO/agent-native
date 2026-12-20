@@ -10,8 +10,6 @@ npx an-mod --help
 npx an-mod find "paste table" --json
 ```
 
-`npx an-mod --help` で `search`、`skills install`、`list --apps`、アプリの自動選択に対応しているか確認してください。バージョン 0.1.0 ではこれらの機能と Desktop 連携は利用できません。`find` で検索し、[スキルを直接インストール](/docs/mod-cli/#skills)して、対象の作業コピーで `add` を実行します。
-
 CLI がアプリの自動選択に対応し、該当するインストール先が 1 つだけの場合は、どのフォルダーからでも次のコマンドを実行できます。
 
 ```bash
@@ -20,6 +18,15 @@ npx an-mod add excalidraw-paste-table --plan
 ```
 
 [クイックスタート](/docs/mod-cli/)
+
+## `an-mod <app> <mod>`
+
+```bash
+npx an-mod@latest t3-code simple-sidebar --plan
+npx an-mod@latest opencode opencode-diff-bookmarks
+```
+
+`--plan` で変更を確認し、`--dir <parent>` で親フォルダーを指定できます。`--foreground` を使うとアプリの終了を待ちます。
 
 ## 共通フラグ {#flags}
 
@@ -42,7 +49,7 @@ npx an-mod add excalidraw-paste-table --plan
 | `shortcut add <app>`    | `~/Applications` に macOS ランチャーを作成します。                                                                                                                                                                           |
 | `shortcut remove <app>` | ランチャーを削除し、ソース チェックアウトは保持します。                                                                                                                                                                      |
 | `search`, `find`        | ID、タイトル、概要、アプリを検索します。複数単語のクエリは引用符で囲んでください。                                                                                                                                           |
-| `skills install`        | 4 つの[エージェントスキル](/docs/mod-cli/#skills)をインストールします。 `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                                |
+| `skills install`        | 5 つの[エージェントスキル](/docs/mod-cli/#skills)をインストールします。 `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                                |
 | `info <ref>`            | ID または source ID を使って Store リスティングを確認します。                                                                                                                                                                |
 
 検索ではライブ インデックスを試し、次に検証済みキャッシュ、次に同梱カタログの順に試みます。キャッシュされていないソース ファイルの取得には接続が必要です。

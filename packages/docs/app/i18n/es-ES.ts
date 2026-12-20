@@ -147,10 +147,10 @@ const esES = {
       "Pulsa ⌘S, elige una carpeta y confirma con Guardar. Si cancelas, vuelve a pulsar ⌘S. Cierra el archivo y comprueba el dibujo con File → Open.",
   },
   store: {
-    cliTitle: "Usa la CLI o las habilidades del agente",
+    cliTitle: "Personaliza una aplicación con tu agente",
     cliBody:
-      "Busca, instala y actualiza mods desde la terminal o pídele a tu agente de programación que lo haga por ti.",
-    cliSetup: "Configurar la CLI y las habilidades del agente",
+      "Instala la habilidad una vez. Luego pide a tu agente que descargue la aplicación, aplique el mod y abra tu copia.",
+    cliSetup: "Ver la guía de la habilidad y la CLI",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades del agente",
     modsDescription:

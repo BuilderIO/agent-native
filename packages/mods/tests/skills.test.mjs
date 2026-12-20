@@ -67,11 +67,12 @@ printf '%s\\n' "$@" >&2
   report[0].agents = ["Claude Code"];
   report[2].agents = ["Claude Code", "Codex"];
   report[3].agents = ["Codex", "Claude Code"];
+  report[4].agents.push("Claude Code");
   const partial = install("--yes", "--json");
   assert.equal(partial.status, 1, partial.stdout);
   const receipt = JSON.parse(partial.stdout);
-  assert.deepEqual(receipt.missing, ["an-install", "an-mod-add"]);
-  assert.deepEqual(receipt.skills, ["an-mod-search", "an-mod-publish"]);
+  assert.deepEqual(receipt.missing, skillNames.slice(0, 2));
+  assert.deepEqual(receipt.skills, skillNames.slice(2));
 
   report[0].agents.push("Codex");
   report[1].agents.push("Claude Code");

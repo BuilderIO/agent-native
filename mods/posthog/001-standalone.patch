@@ -1,0 +1,766 @@
+diff --git a/frontend/src/index.html b/frontend/src/index.html
+index 71149138c..9e1284683 100644
+--- a/frontend/src/index.html
++++ b/frontend/src/index.html
+@@ -1,87 +1,19 @@
+ <!doctype html>
+-{# boot_theme mirrors themeLogic.isDarkModeOn (posthog/utils.py): "dark", "system", or "light" #}
+-<html lang="en" data-boot-theme="{{ boot_theme|default:'light' }}">
++<html lang="en" data-boot-theme="system">
+     <head>
+-        {# head.html first: it carries <meta charset>, which must stay within the first 1024 bytes #}
+-        {# so the browser's encoding prescan finds it #}
+-        {% include "head.html" %}
+-        {# Critical CSS for the pre-React shell (background, spinner, boot-failure message), so the #}
+-        {# page doesn't flash white. Everything visual is scoped to #root:empty and .Preloader — the #}
+-        {# app never styles <body> background itself, so an unscoped rule here would persist after #}
+-        {# boot and bleed through the themed app. These selectors stop matching once React renders #}
+-        {# real content. #}
++        <meta charset="utf-8" />
++        <meta name="viewport" content="width=device-width, initial-scale=1" />
++        <meta name="robots" content="noindex" />
++        <title>PostHog</title>
+         <style>
+             html,body,#root{height:100%;margin:0;padding:0}
+             *,:after,:before{box-sizing:border-box}
+-            #root:empty,.Preloader{background:#f3f4ef;color:#111;font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;font-size:14px;line-height:1.4}
+-            [data-boot-theme=dark] #root:empty,[data-boot-theme=dark] .Preloader{background:#1d1f27;color:#fff}
+-            @media (prefers-color-scheme:dark){[data-boot-theme=system] #root:empty,[data-boot-theme=system] .Preloader{background:#1d1f27;color:#fff}}
+-            .Preloader{display:flex;align-items:center;justify-content:center;height:100%;min-height:200px;width:100%}
+-            .Preloader__inner{width:25px;height:25px;border:5px solid rgba(245,78,0,.333);border-top-color:#f54e00;border-radius:50%;animation:preloader-spin 1s linear infinite}
+-            .Preloader button{border:0;padding:0;background:none;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+-            @keyframes preloader-spin{to{transform:rotate(360deg)}}
++            #root:empty{background:#f3f4ef;color:#111;font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;font-size:14px}
++            @media (prefers-color-scheme:dark){#root:empty{background:#1d1f27;color:#fff}}
+         </style>
+-        {# Resource hints so the boot chain (font, CSS, entry -> App chunks) is fetched in parallel #}
+-        {# instead of discovered as a waterfall. Empty in dev mode and when no build manifest exists. #}
+-        {% if js_url %}
+-            <link rel="preconnect" href="{{ js_url }}" crossorigin>
+-        {% endif %}
+-        {% if preload_font_url %}
+-            <link rel="preload" href="{{ js_url }}/{{ preload_font_url }}" as="font" type="font/woff2" crossorigin>
+-        {% endif %}
+-        {% if preload_css_url %}
+-            {# Preload only — the loader script injected at the end of <head> appends the actual #}
+-            {# stylesheet link (with its hashless fallback). Applying the stylesheet there keeps a #}
+-            {# slow CSS fetch from blocking the parser-inserted boot scripts, and keeps the CSSOM #}
+-            {# to a single copy. crossorigin matches the loader's fetch mode so one response is reused. #}
+-            <link rel="preload" href="{{ js_url }}/{{ preload_css_url }}" as="style" crossorigin="anonymous">
+-        {% endif %}
+-        {% for url in stable_preload_css_urls %}
+-            <link rel="preload" href="{{ js_url }}/{{ url }}" as="style" crossorigin="anonymous">
+-        {% endfor %}
+-        {# Stable chunk names (see posthog/stable_chunks.py): the import map must come before #}
+-        {# the modulepreload hints below, because browsers ignore an import map added after module #}
+-        {# loading has started. #}
+-        {% if stable_chunks_importmap %}
+-            {# nosemgrep: python.flask.security.xss.audit.template-unescaped-with-safe.template-unescaped-with-safe, generic.html-templates.security.var-in-script-tag.var-in-script-tag (import_map_json escapes every "<" to \u003c, so the JSON cannot end the script element) #}
+-            <script type="importmap" nonce="{{ request.csp_nonce }}">{{ stable_chunks_importmap|safe }}</script>
+-        {% endif %}
+-        {% for url in preload_js_urls %}
+-            <link rel="modulepreload" href="{{ js_url }}/{{ url }}">
+-        {% endfor %}
++        <script src="/agent-native-config.js"></script>
+     </head>
+     <body>
+-        {% include "overlays.html" %}
+-        <script nonce="{{ request.csp_nonce }}">
+-            const tags = [
+-                '{% if debug %}DEBUG mode{% elif region %}Region: {{ region }}{% else %}Hobby deployment{% endif %}',
+-                '{% if debug %}Branch: {{ git_branch|default:"unknown" }}{% else %}Commit: {{ git_rev|default:"unknown" }}{% endif %}',
+-                'Join us! https://posthog.com/careers',
+-            ]
+-            console.info(
+-                `%c %cPostHog %c— %cIn data we trust\n%c${tags.join('%c %c')}`,
+-                `padding-left: 2.5em; line-height: 4em; background-size: 2.5em; background-repeat: no-repeat; background-position: left center; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2052%2028'%20width%3D'52'%3E%3Cg%20data-logo-part%3D'blue'%3E%3Cpath%20fill%3D'%230054ff'%20d%3D'M.87%2019.13a.5.5%200%200%200-.87.34v5.94a2.6%202.6%200%200%200%202.59%202.58H7.8a.5.5%200%200%200%20.37-.84zM.86%208.4c-.3-.32-.86-.1-.86.36v6.73q0%20.2.13.34l8.81%209.68%201.8%202.06v-8.82zM4.59.82A2.67%202.67%200%200%200%200%202.68v1.93q0%20.4.27.69l10.47%2010.95v-9.1z'%2F%3E%3C%2Fg%3E%3Cg%20data-logo-part%3D'red'%3E%3Cpath%20fill%3D'%23ff5506'%20d%3D'M11.36%2028h7.08a.5.5%200%200%200%20.36-.85l-8.05-8.4v8.8l.23.28q.16.17.38.17m-.61-11.76%208.84%209.25%202.1%202.33q.1.11.27.14V18.7L10.75%207.15zm0-13.7v1.41a2%202%200%200%200%20.55%201.28L21.96%2016.2V7.65L15.32.8a2.67%202.67%200%200%200-4.57%201.71z'%2F%3E%3C%2Fg%3E%3Cg%20data-logo-part%3D'yellow'%3E%3Cpath%20fill%3D'%23ffb70f'%20d%3D'M22.06%2028h7.76a.5.5%200%200%200%20.36-.86l-8.22-8.45v9.27l.09.02zM31%2025.49l1.13%201.14c.32.31.85.09.85-.35v-7.3l-.49-.51L21.96%207.64v8.55zM22.52%205.73l9.62%209.89c.3.32.86.1.86-.35V7.46L26.56.82a2.67%202.67%200%200%200-4.59%201.84v1.7c0%20.51.2%201%20.57%201.37z'%2F%3E%3C%2Fg%3E%3Cg%20data-logo-part%3D'head'%3E%3Cpath%20fill%3D'%23111'%20d%3D'm50%2023.34-.35-.05A4.5%204.5%200%200%201%2047%2021.97L35.56%2010.1c-.3-.33-.86-.1-.86.35V27.5c0%20.27.22.5.5.5h13.78c1.48%200%202.67-1.2%202.67-2.67v-.1a1.9%201.9%200%200%200-1.67-1.89zm-10.81.2a1.8%201.8%200%201%201%200-3.58%201.8%201.8%200%200%201%200%203.58'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");`,
+-                'font-weight: bold;',
+-                '',
+-                'font-style: italic;',
+-                'padding: 0.2em 0.4em; border-radius: 0.5em; background: #1d4aff; color: white;',
+-                'padding-bottom: 0.4em;',
+-                'padding: 0.2em 0.4em; border-radius: 0.5em; background: #f54e00; color: white;',
+-                '',
+-                'padding: 0.2em 0.4em; border-radius: 0.5em; background: #f9bd2b; color: black;'
+-            )
+-            if (!('entries' in Object) || !('fromEntries' in Object) || !('flatMap' in Array.prototype)) {
+-                var div = document.createElement('div')
+-                div.style.color = '#fef6f6'
+-                div.style.background = '#920c0c'
+-                div.style.padding = '5px 10px'
+-                div.innerHTML = 'You are using a really old browser. Please upgrade to fully enjoy PostHog!'
+-                document.body.prepend(div)
+-            }
+-        </script>
+-        {# translate="no" stops Chrome/Edge page translation swapping React's text nodes for <font> #}
+-        {# elements, which makes React lose nodes it owns and throw NotFoundError on removeChild / #}
+-        {# insertBefore, blanking the scene. See https://github.com/facebook/react/issues/11538 #}
+         <div id="root" translate="no"></div>
+     </body>
+ </html>
+diff --git a/frontend/src/lib/api.ts b/frontend/src/lib/api.ts
+index eccd47ccc..5a87a5f93 100644
+--- a/frontend/src/lib/api.ts
++++ b/frontend/src/lib/api.ts
+@@ -23,7 +23,7 @@ import { SURVEY_PAGE_SIZE } from 'lib/constants'
+ import { apiStatusLogic, awaitReauthentication, isUserActionInProgress } from 'lib/logic/apiStatusLogic'
+ import { retryWithBackoff } from 'lib/utils/async'
+ import { HogQLQueryString } from 'lib/utils/hogql'
+-import { getBackendHost, getStoredSession, isOAuthMode, refreshAccessToken } from 'lib/utils/oauthClient'
++import { isOAuthMode, refreshAccessToken } from 'lib/utils/oauthClient'
+ import { objectClean } from 'lib/utils/objects'
+ import { toParams } from 'lib/utils/url'
+ import { EventSchema } from 'scenes/data-management/events/eventDefinitionSchemaLogic'
+@@ -1976,14 +1976,6 @@ const normalizeUrl = (url: string): string => {
+ const prepareUrl = (url: string): string => {
+     let output = normalizeUrl(url)
+ 
+-    // OAuth mode: route the data API to the selected region's host. Only `/api/*` is rewritten —
+-    // it's what the cloud CORS allowlist covers. Other endpoints (e.g. `/_preflight/`) aren't
+-    // cross-origin accessible, so they stay same-origin on the local instance.
+-    const backendHost = getBackendHost()
+-    if (backendHost && output.startsWith('/api/')) {
+-        output = backendHost + output
+-    }
+-
+     const exporterContext = getCurrentExporterData()
+ 
+     if (exporterContext && exporterContext.accessToken) {
+@@ -2005,9 +1997,10 @@ const prepareUrl = (url: string): string => {
+  * Synchronous so requests still dispatch synchronously — an expired token is handled by the
+  * 401 → refresh → retry path in handleFetch. Pass the already-`prepareUrl`'d request URL.
+  */
+-function oauthAuthHeaders(url: string): Record<string, string> {
+-    const session = getStoredSession()
+-    return session && url.startsWith(session.backendHost) ? { Authorization: `Bearer ${session.accessToken}` } : {}
++function oauthAuthHeaders(_url: string): Record<string, string> {
++    // The Agent-Native Desktop shell proxies `/api/*` to the signed-in region and attaches the
++    // bearer itself, so this page never holds one.
++    return {}
+ }
+ 
+ /**
+diff --git a/frontend/src/lib/oauth/oauthLogic.ts b/frontend/src/lib/oauth/oauthLogic.ts
+index 5a5c7edea..d8e1f0bfd 100644
+--- a/frontend/src/lib/oauth/oauthLogic.ts
++++ b/frontend/src/lib/oauth/oauthLogic.ts
+@@ -1,15 +1,8 @@
+ import { MakeLogicType, actions, kea, listeners, path, reducers } from 'kea'
+-import { urlToAction } from 'kea-router'
+ 
+ import { lemonToast } from 'lib/lemon-ui/LemonToast/LemonToast'
+-import {
+-    buildAuthorizeUrl,
+-    clearSession,
+-    exchangeCodeForToken,
+-    OAUTH_REGIONS,
+-    PendingAuth,
+-} from 'lib/utils/oauthClient'
+-import { generateCodeVerifier, generateState } from 'lib/utils/pkce'
++import { clearSession } from 'lib/utils/oauthClient'
++import { standaloneAuth } from 'lib/utils/standalone'
+ import { getRelativeNextPath } from 'lib/utils/url'
+ 
+ import { Region } from '~/types'
+@@ -20,7 +13,6 @@ import { clearSQLEditorDrafts } from 'products/data_warehouse/frontend/sqlEditor
+ export interface oauthLogicValues {
+     loginError: string | null
+     loginInProgress: boolean
+-    pendingAuth: PendingAuth | null
+ }
+ 
+ // Generated by kea-typegen. Update if you're an agent, ignore if you're human.
+@@ -28,117 +20,89 @@ export interface oauthLogicActions {
+     beginLogin: (region: Region.US | Region.EU) => {
+         region: Region.US | Region.EU
+     }
+-    clearPendingAuth: () => {
++    cancelLogin: () => {
+         value: true
+     }
+-    handleCallback: (
+-        code: string,
+-        state: string
+-    ) => {
+-        code: string
+-        state: string
+-    }
+     logout: () => {
+         value: true
+     }
+     setLoginError: (error: string | null) => {
+         error: string | null
+     }
+-    setPendingAuth: (pending: PendingAuth) => {
+-        pending: PendingAuth
+-    }
+ }
+ 
+ export type oauthLogicType = MakeLogicType<oauthLogicValues, oauthLogicActions>
+ 
++const POLL_MS = 1500
++
+ export const oauthLogic = kea<oauthLogicType>([
+     path(['lib', 'oauth', 'oauthLogic']),
+     actions({
+         beginLogin: (region: Region.US | Region.EU) => ({ region }),
+-        handleCallback: (code: string, state: string) => ({ code, state }),
++        cancelLogin: true,
+         logout: true,
+         setLoginError: (error: string | null) => ({ error }),
+-        setPendingAuth: (pending: PendingAuth) => ({ pending }),
+-        clearPendingAuth: true,
+     }),
+     reducers({
+-        // Persisted to survive the redirect out to the provider and back.
+-        pendingAuth: [
+-            null as PendingAuth | null,
+-            { persist: true },
+-            {
+-                setPendingAuth: (_, { pending }) => pending,
+-                clearPendingAuth: () => null,
+-            },
+-        ],
+         loginError: [
+             null as string | null,
+             {
+                 setLoginError: (_, { error }) => error,
+                 beginLogin: () => null,
+-                handleCallback: () => null,
+             },
+         ],
+         loginInProgress: [
+             false,
+             {
+                 beginLogin: () => true,
+-                handleCallback: () => true,
++                cancelLogin: () => false,
+                 setLoginError: () => false,
+             },
+         ],
+     }),
+-    listeners(({ actions, values }) => ({
++    listeners(({ actions, cache }) => ({
++        // The shell opens the system browser and finishes the flow. This page waits for the result.
+         beginLogin: async ({ region }) => {
+-            const config = OAUTH_REGIONS[region]
+-            const pending: PendingAuth = {
+-                backendHost: config.host,
+-                clientId: config.clientId,
+-                codeVerifier: generateCodeVerifier(),
+-                state: generateState(),
+-                returnTo: getRelativeNextPath(new URLSearchParams(window.location.search).get('next'), location) || '/',
+-            }
+-            actions.setPendingAuth(pending)
+-            // the authorize URL targets the hardcoded OAUTH_REGIONS host, not user input
+-            // nosemgrep: javascript.browser.security.open-redirect.js-open-redirect
+-            window.location.href = await buildAuthorizeUrl(pending)
+-        },
+-        handleCallback: async ({ code, state }) => {
+-            const { pendingAuth } = values
+-            if (!pendingAuth) {
+-                actions.setLoginError('No pending OAuth flow found. Please start the login again.')
+-                return
+-            }
++            cache.polling = (cache.polling ?? 0) + 1
++            const attempt = cache.polling
+             try {
+-                await exchangeCodeForToken(pendingAuth, code, state)
+-                actions.clearPendingAuth()
+-                // Full navigation so the app re-bootstraps against the remote region with the new token.
+-                // nosemgrep: javascript.browser.security.open-redirect.js-open-redirect
+-                window.location.href = pendingAuth.returnTo || '/'
++                await standaloneAuth('start', { region: region === Region.US ? 'us' : 'eu' })
++                for (;;) {
++                    await new Promise((resolve) => setTimeout(resolve, POLL_MS))
++                    if (cache.polling !== attempt) {
++                        return
++                    }
++                    const status = await standaloneAuth('status')
++                    if (status.signedIn) {
++                        const returnTo =
++                            getRelativeNextPath(new URLSearchParams(window.location.search).get('next'), location) ||
++                            '/'
++                        // Full navigation so the app re-bootstraps against the region with the shell's session.
++                        // nosemgrep: javascript.browser.security.open-redirect.js-open-redirect
++                        window.location.href = returnTo
++                        return
++                    }
++                    if (!status.pending) {
++                        actions.setLoginError(status.error ?? 'Sign-in did not finish. Please try again.')
++                        return
++                    }
++                }
+             } catch (error) {
+                 const message = error instanceof Error ? error.message : 'OAuth login failed.'
+                 actions.setLoginError(message)
+                 lemonToast.error(message)
+             }
+         },
+-        logout: () => {
++        cancelLogin: async () => {
++            cache.polling = (cache.polling ?? 0) + 1
++            await standaloneAuth('cancel').catch(() => undefined)
++        },
++        logout: async () => {
+             clearSQLEditorDrafts()
+             clearSession()
+-            // Back to the local instance's login.
++            await standaloneAuth('logout').catch(() => undefined)
++            // Back to the sign-in screen.
+             window.location.href = '/login'
+         },
+     })),
+-    urlToAction(({ actions }) => ({
+-        '/oauth/callback': (_, searchParams) => {
+-            if (searchParams.error) {
+-                actions.setLoginError(`OAuth error: ${searchParams.error_description || searchParams.error}`)
+-                return
+-            }
+-            if (searchParams.code) {
+-                actions.handleCallback(searchParams.code, searchParams.state)
+-            } else if (!searchParams.error) {
+-                actions.setLoginError('No authorization code received. Please start the login again.')
+-            }
+-        },
+-    })),
+ ])
+diff --git a/frontend/src/lib/utils/apiHost.ts b/frontend/src/lib/utils/apiHost.ts
+index c02cbb9c9..37cc97ef2 100644
+--- a/frontend/src/lib/utils/apiHost.ts
++++ b/frontend/src/lib/utils/apiHost.ts
+@@ -1,20 +1,10 @@
+-import { getBackendHost } from 'lib/utils/oauthClient'
+-
+ import { inStorybook } from './dom'
+ import { getAppContext } from './getAppContext'
+ 
+-/**
+- * Resolve a backend-served asset path (e.g. `/uploaded_media/<id>`) to a full URL. These resources
+- * live on the backend, not the SPA bundle's origin — so in OAuth mode, where the app runs against a
+- * remote region, prefix that region's host. Same-origin (session) mode returns the path unchanged.
+- * Already-absolute URLs and `data:` URIs pass through untouched.
+- */
++/** Resolve a backend-served asset path (e.g. `/uploaded_media/<id>`). */
+ export function backendAssetUrl(path: string): string {
+-    if (/^(https?:|data:)/.test(path)) {
+-        return path
+-    }
+-    const backendHost = getBackendHost()
+-    return backendHost ? `${backendHost}${path}` : path
++    // The Agent-Native Desktop shell proxies backend paths to the signed-in region, so they stay relative.
++    return path
+ }
+ 
+ export function apiHostOrigin(appOrigin: string = window.location.origin): string {
+diff --git a/frontend/src/lib/utils/oauthClient.ts b/frontend/src/lib/utils/oauthClient.ts
+index c4c8896e2..7b7051c93 100644
+--- a/frontend/src/lib/utils/oauthClient.ts
++++ b/frontend/src/lib/utils/oauthClient.ts
+@@ -1,34 +1,30 @@
+-// Token store + refresh for the standalone OAuth frontend. Plain TS (no kea) so that
+-// `api.ts` and other non-React callers can read a valid bearer token directly.
+-// `oauthLogic` wraps this for the login UI.
++// Sign-in state for the standalone frontend. The Agent-Native Desktop shell runs the OAuth flow in
++// the system browser, keeps every token, and proxies `/api/*` to the signed-in region with the
++// bearer attached. This module only reports which region is signed in. It never holds a token.
+ 
+ import { OrganizationType, Region, TeamType, UserType } from '~/types'
+ 
+-import { generateCodeChallenge } from './pkce'
++import { standaloneAuth, standaloneConfig } from './standalone'
+ 
+ export interface OAuthRegionConfig {
+     key: Region.US | Region.EU
+     label: string
+     flag: string
+     host: string
+-    clientId: string
+ }
+ 
+-// Registered public PKCE client IDs per cloud region (no OAuth for local/self-hosted).
+ export const OAUTH_REGIONS: Record<Region.US | Region.EU, OAuthRegionConfig> = {
+     [Region.US]: {
+         key: Region.US,
+         label: 'US Cloud',
+         flag: '🇺🇸',
+         host: 'https://us.posthog.com',
+-        clientId: '47rGkjTTMRvkbfU1sdSXsqOGLyJBlbMneRkFKhmO',
+     },
+     [Region.EU]: {
+         key: Region.EU,
+         label: 'EU Cloud',
+         flag: '🇪🇺',
+         host: 'https://eu.posthog.com',
+-        clientId: 'VCRpJggenuNKqALWy2Um35S4mHbUcIPPg5hiA03K',
+     },
+ }
+ 
+@@ -37,73 +33,27 @@ export function getRegionForHost(host: string): Region.US | Region.EU | null {
+     return Object.values(OAUTH_REGIONS).find((region) => region.host === host)?.key ?? null
+ }
+ 
+-/** Where the OAuth provider redirects back to — this frontend's own origin (e.g. http://localhost:8010). */
+-function getRedirectUri(): string {
+-    return `${window.location.origin}/oauth/callback`
+-}
+-
+-const SESSION_KEY = 'ph_oauth_session'
+-// Tokenless dev marker so the DEBUG-gated backend serves the SPA in OAuth mode (value = region).
+-// NOT a secure cookie (client-set, forgeable, no httpOnly/Secure) — never gate production auth on
+-// it. The backend only honors it under DEBUG (see login_required in posthog/views.py).
+-const OAUTH_MODE_COOKIE = 'ph_oauth_mode'
+-
+ export interface OAuthSession {
+     backendHost: string
+-    clientId: string
+-    accessToken: string
+-    refreshToken: string
+-    /** Epoch ms when the access token expires. */
+-    expiresAt: number
+ }
+ 
+-export interface PendingAuth {
+-    backendHost: string
+-    clientId: string
+-    codeVerifier: string
+-    state: string
+-    /** In-app path to return to once the flow completes. */
+-    returnTo: string
+-}
+-
+-interface TokenResponse {
+-    access_token: string
+-    refresh_token: string
+-    expires_in: number
+-}
+-
+-/**
+- * OAuth mode is active when a cloud OAuth session is stored: the frontend then talks to the
+- * remote region with a bearer token instead of the local backend's session cookie.
+- */
++/** Signed in means the shell holds a session for one region. */
+ export function isOAuthMode(): boolean {
+-    return !!getStoredSession()
++    return getStoredSession() !== null
+ }
+ 
+ export function getStoredSession(): OAuthSession | null {
+-    try {
+-        const raw = window.localStorage.getItem(SESSION_KEY)
+-        return raw ? (JSON.parse(raw) as OAuthSession) : null
+-    } catch {
+-        return null
+-    }
++    const region = standaloneConfig()?.signedIn
++    return region ? { backendHost: OAUTH_REGIONS[region === 'us' ? Region.US : Region.EU].host } : null
+ }
+ 
++/** The signed-in region's public host. Used to show it, never to send requests: the shell proxies them. */
+ export function getBackendHost(): string | null {
+     return getStoredSession()?.backendHost ?? null
+ }
+ 
+-function storeSession(session: OAuthSession): void {
+-    window.localStorage.setItem(SESSION_KEY, JSON.stringify(session))
+-    // Persistent (400d cap) to track the localStorage session across browser restarts.
+-    document.cookie = `${OAUTH_MODE_COOKIE}=${getRegionForHost(session.backendHost) ?? '1'}; path=/; Max-Age=34560000; SameSite=Lax`
+-}
+-
+ export function clearSession(): void {
+-    window.localStorage.removeItem(SESSION_KEY)
+-    document.cookie = `${OAUTH_MODE_COOKIE}=; path=/; Max-Age=0; SameSite=Lax`
+-    // Drop the bootstrap ids with the session so a later login in the same tab can't read the
+-    // previous account's ids before its own /api/users/@me/ resolves.
++    // Drop the bootstrap ids with the session so a later login can't read the previous account's ids.
+     oauthContextIds = null
+ }
+ 
+@@ -127,103 +77,17 @@ export function getOAuthContextIds(): OAuthContextIds | null {
+     return oauthContextIds
+ }
+ 
+-function sessionFromTokenResponse(backendHost: string, clientId: string, data: TokenResponse): OAuthSession {
+-    return {
+-        backendHost,
+-        clientId,
+-        accessToken: data.access_token,
+-        refreshToken: data.refresh_token,
+-        expiresAt: Date.now() + data.expires_in * 1000,
+-    }
+-}
+-
+-/** Full authorize URL for a flow; also computes the S256 challenge from the stored verifier. */
+-export async function buildAuthorizeUrl(pending: PendingAuth): Promise<string> {
+-    const codeChallenge = await generateCodeChallenge(pending.codeVerifier)
+-    const url = new URL(`${pending.backendHost}/oauth/authorize`)
+-    url.searchParams.set('client_id', pending.clientId)
+-    url.searchParams.set('redirect_uri', getRedirectUri())
+-    url.searchParams.set('response_type', 'code')
+-    url.searchParams.set('code_challenge', codeChallenge)
+-    url.searchParams.set('code_challenge_method', 'S256')
+-    url.searchParams.set('scope', '*') // All scopes, just like the desktop app
+-    url.searchParams.set('state', pending.state)
+-    return url.toString()
+-}
+-
+-/** Exchange the authorization code for tokens and persist the session. */
+-export async function exchangeCodeForToken(pending: PendingAuth, code: string, state: string): Promise<OAuthSession> {
+-    if (pending.state !== state) {
+-        throw new Error('OAuth state mismatch. Please start the login again.')
+-    }
+-    // Trailing slash is required: CORS_URLS_REGEX only grants CORS headers to `/oauth/token/`.
+-    const response = await fetch(`${pending.backendHost}/oauth/token/`, {
+-        method: 'POST',
+-        headers: { 'Content-Type': 'application/json' },
+-        body: JSON.stringify({
+-            grant_type: 'authorization_code',
+-            code,
+-            redirect_uri: getRedirectUri(),
+-            client_id: pending.clientId,
+-            code_verifier: pending.codeVerifier,
+-        }),
+-    })
+-    if (!response.ok) {
+-        throw new Error(`Token exchange failed: ${response.status} ${await response.text()}`)
+-    }
+-    const session = sessionFromTokenResponse(
+-        pending.backendHost,
+-        pending.clientId,
+-        (await response.json()) as TokenResponse
+-    )
+-    storeSession(session)
+-    return session
+-}
+-
+-// Dedupe concurrent refreshes so a burst of 401s triggers a single token request.
+-let refreshPromise: Promise<string | null> | null = null
+-
+-export function refreshAccessToken(): Promise<string | null> {
+-    if (!refreshPromise) {
+-        refreshPromise = doRefresh().finally(() => {
+-            refreshPromise = null
+-        })
+-    }
+-    return refreshPromise
+-}
+-
+-async function doRefresh(): Promise<string | null> {
+-    const session = getStoredSession()
+-    if (!session) {
+-        return null
+-    }
+-    let response: Response
++/**
++ * The shell refreshes tokens itself. A request that still returned 401 means it ended the session,
++ * so confirm that and return to sign-in. There is never a token to hand back.
++ */
++export async function refreshAccessToken(): Promise<string | null> {
+     try {
+-        response = await fetch(`${session.backendHost}/oauth/token/`, {
+-            method: 'POST',
+-            headers: { 'Content-Type': 'application/json' },
+-            body: JSON.stringify({
+-                grant_type: 'refresh_token',
+-                refresh_token: session.refreshToken,
+-                client_id: session.clientId,
+-            }),
+-        })
+-    } catch {
+-        // Network error — keep the session so a later request can retry.
+-        return null
+-    }
+-    if (!response.ok) {
+-        // A rejected refresh token is terminal: clear the session and force re-login.
+-        if (response.status === 400 || response.status === 401) {
+-            clearSession()
++        if (!(await standaloneAuth('status')).signedIn) {
++            window.location.href = '/login'
+         }
+-        return null
++    } catch {
++        // The shell is not reachable. Keep the page as it is.
+     }
+-    const updated = sessionFromTokenResponse(
+-        session.backendHost,
+-        session.clientId,
+-        (await response.json()) as TokenResponse
+-    )
+-    storeSession(updated)
+-    return updated.accessToken
++    return null
+ }
+diff --git a/frontend/src/lib/utils/standalone.ts b/frontend/src/lib/utils/standalone.ts
+new file mode 100644
+index 000000000..8a5f942c0
+--- /dev/null
++++ b/frontend/src/lib/utils/standalone.ts
+@@ -0,0 +1,43 @@
++// The Agent-Native Desktop shell serves this build without a PostHog backend. It owns the OAuth
++// sign-in and every access token, and injects only the signed-in region through
++// `window.AGENT_NATIVE_POSTHOG`. No token or client id ever reaches this page.
++
++export interface StandaloneConfig {
++    signedIn: 'us' | 'eu' | null
++}
++
++declare global {
++    interface Window {
++        AGENT_NATIVE_POSTHOG?: StandaloneConfig
++    }
++}
++
++export function standaloneConfig(): StandaloneConfig | null {
++    return window.AGENT_NATIVE_POSTHOG ?? null
++}
++
++export interface StandaloneAuthStatus {
++    signedIn: 'us' | 'eu' | null
++    pending: 'us' | 'eu' | null
++    error: string | null
++}
++
++const AUTH_PATH = '/agent-native/posthog/auth/'
++
++// The shell rejects state-changing requests that do not carry this header, so another origin cannot
++// start or end a sign-in.
++export async function standaloneAuth(
++    action: 'status' | 'start' | 'cancel' | 'logout',
++    body?: { region: 'us' | 'eu' }
++): Promise<StandaloneAuthStatus> {
++    const response = await fetch(AUTH_PATH + action, {
++        method: action === 'status' ? 'GET' : 'POST',
++        headers: { 'Content-Type': 'application/json', 'X-Agent-Native-PostHog': '1' },
++        ...(body ? { body: JSON.stringify(body) } : {}),
++    })
++    const data = await response.json().catch(() => null)
++    if (!response.ok) {
++        throw new Error(typeof data?.error === 'string' ? data.error : 'PostHog sign-in is not available.')
++    }
++    return data as StandaloneAuthStatus
++}
+diff --git a/frontend/src/scenes/authentication/auth/Auth.tsx b/frontend/src/scenes/authentication/auth/Auth.tsx
+index 3ec72fdf8..600df8dd2 100644
+--- a/frontend/src/scenes/authentication/auth/Auth.tsx
++++ b/frontend/src/scenes/authentication/auth/Auth.tsx
+@@ -13,15 +13,18 @@ import { RedirectIfLoggedInOtherInstance } from 'scenes/authentication/shared/Re
+ import { SceneExport } from 'scenes/sceneTypes'
+ import { userLogic } from 'scenes/userLogic'
+ 
++import { standaloneConfig } from 'lib/utils/standalone'
++
+ import { AuthPageStep, authLogic } from './authLogic'
+ import { authTelemetryLogic } from './authTelemetryLogic'
+ import { EmailStep } from './steps/EmailStep'
+ import { LoginCodeStep } from './steps/LoginCodeStep'
+ import { PendingInviteStep } from './steps/PendingInviteStep'
+ import { SignupProfileStep } from './steps/SignupProfileStep'
++import { StandaloneSignIn } from './StandaloneSignIn'
+ 
+ export const scene: SceneExport = {
+-    component: Auth,
++    component: standaloneConfig() ? StandaloneSignIn : Auth,
+     logic: authLogic,
+ }
+ 
+diff --git a/frontend/src/scenes/authentication/auth/StandaloneSignIn.tsx b/frontend/src/scenes/authentication/auth/StandaloneSignIn.tsx
+new file mode 100644
+index 000000000..cfeab679b
+--- /dev/null
++++ b/frontend/src/scenes/authentication/auth/StandaloneSignIn.tsx
+@@ -0,0 +1,53 @@
++import { useActions, useValues } from 'kea'
++
++import { LemonButton } from '@posthog/lemon-ui'
++
++import { oauthLogic } from 'lib/oauth/oauthLogic'
++import { OAUTH_REGIONS } from 'lib/utils/oauthClient'
++import { AUTH_NOTES } from 'scenes/authentication/shared/authScene/authNotes'
++import { AuthScene } from 'scenes/authentication/shared/authScene/AuthScene'
++import { RegionCard } from 'scenes/authentication/shared/RegionSelect'
++
++import { Region } from '~/types'
++
++export function StandaloneSignIn(): JSX.Element {
++    const { loginInProgress, loginError } = useValues(oauthLogic)
++    const { beginLogin, cancelLogin } = useActions(oauthLogic)
++
++    return (
++        <AuthScene notes={AUTH_NOTES.auth.firstVisit}>
++            <div className="flex flex-col gap-2" data-attr="standalone-sign-in">
++                <h2 className="m-0 text-lg font-bold">Sign in to PostHog</h2>
++                <p className="m-0 mb-1 text-sm text-secondary">
++                    This app shows your PostHog Cloud project. Sign-in finishes in your browser and lets this app
++                    view and edit it. Your sign-in stays on this device.
++                </p>
++                <div className="grid grid-cols-2 gap-2">
++                    {([Region.US, Region.EU] as const).map((key) => (
++                        <RegionCard
++                            key={key}
++                            flag={OAUTH_REGIONS[key].flag}
++                            label={OAUTH_REGIONS[key].label}
++                            hint={OAUTH_REGIONS[key].host.replace('https://', '')}
++                            disabled={loginInProgress}
++                            onClick={() => beginLogin(key)}
++                        />
++                    ))}
++                </div>
++                {loginInProgress && (
++                    <div className="flex items-center justify-between gap-2" role="status">
++                        <p className="m-0 text-xs text-secondary">Finish signing in in your browser.</p>
++                        <LemonButton size="xsmall" type="secondary" onClick={() => cancelLogin()}>
++                            Cancel
++                        </LemonButton>
++                    </div>
++                )}
++                {loginError && (
++                    <p className="m-0 text-xs text-danger" role="alert">
++                        {loginError}
++                    </p>
++                )}
++            </div>
++        </AuthScene>
++    )
++}
+diff --git a/frontend/src/scenes/authentication/shared/RegionSelect.tsx b/frontend/src/scenes/authentication/shared/RegionSelect.tsx
+index ec7d27423..37f6f7256 100644
+--- a/frontend/src/scenes/authentication/shared/RegionSelect.tsx
++++ b/frontend/src/scenes/authentication/shared/RegionSelect.tsx
+@@ -140,7 +140,7 @@ export default function RegionSelect(): JSX.Element | null {
+     )
+ }
+ 
+-function RegionCard({
++export function RegionCard({
+     flag,
+     label,
+     hint,
+diff --git a/frontend/src/scenes/userLogic.ts b/frontend/src/scenes/userLogic.ts
+index 061a6f987..32c82305e 100644
+--- a/frontend/src/scenes/userLogic.ts
++++ b/frontend/src/scenes/userLogic.ts
+@@ -12,6 +12,7 @@ import { lemonToast } from 'lib/lemon-ui/LemonToast/LemonToast'
+ import { getAppContext } from 'lib/utils/getAppContext'
+ import { claimLogoutScopedStorage, clearLogoutScopedStorage } from 'lib/utils/logoutScopedStorage'
+ import { clearSession, isOAuthMode, setOAuthContextIds } from 'lib/utils/oauthClient'
++import { standaloneAuth } from 'lib/utils/standalone'
+ import { identifyUserInPostHog } from 'lib/utils/posthogIdentity'
+ import { clearPendingVerificationEmail } from 'scenes/authentication/shared/verificationCode'
+ 
+@@ -708,7 +709,7 @@ export const userLogic = kea<userLogicType>([
+         ],
+     }),
+     listeners(({ actions, values, cache }) => ({
+-        logout: ({ preserveLocation, nextUrl, reason }) => {
++        logout: async ({ preserveLocation, nextUrl, reason }) => {
+             if (cache.loggingOut) {
+                 return
+             }
+@@ -723,6 +724,7 @@ export const userLogic = kea<userLogicType>([
+             // OAuth mode: there's no local Django session to end — just drop the stored cloud
+             // token and return to the local login. (A cross-origin /logout POST would do nothing.)
+             if (isOAuthMode()) {
++                await standaloneAuth('logout').catch(() => undefined)
+                 clearSession()
+                 window.location.href = '/login'
+                 return

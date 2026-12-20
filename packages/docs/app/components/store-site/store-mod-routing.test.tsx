@@ -4,6 +4,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
+import sourceLock from "../../../../../mods/source-lock.json" with { type: "json" };
 import index from "../../../public/mods/index.json" with { type: "json" };
 import deDE from "../../i18n/de-DE";
 import Detail, { loader, meta } from "../../routes/apps.mods.$slug";
@@ -320,16 +321,34 @@ it("canonicalizes encoded Store slugs without decoding path separators", () => {
 });
 
 it("keeps the CLI index aligned with Store labels and reachable listing URLs", () => {
-  expect(index.mods.map(({ id }) => id)).toEqual(mods.map(({ id }) => id));
+  // The ordered Store catalog comes first. Packages without a Store listing
+  // follow it and link directly to their public source directories.
+  const listings = index.mods.slice(0, mods.length);
+  expect(listings.map(({ id }) => id)).toEqual(mods.map(({ id }) => id));
   for (const mod of mods) {
     const path = publicMod(mod.id)
       ? storeModPath(mod)
       : "/apps/?tab=mods&mod=" + mod.id;
-    expect(index.mods.find((entry) => entry.id === mod.id)).toMatchObject({
+    expect(listings.find((entry) => entry.id === mod.id)).toMatchObject({
       app: mod.app,
       title: modName(mod.id),
       summary: modSummary(mod.id),
       url: site + path,
+    });
+  }
+});
+
+it("indexes each pinned source mod once and routes unlisted packages to GitHub", () => {
+  const packages = index.mods.flatMap(({ app, source }) =>
+    source ? [app + "/" + source.id] : [],
+  );
+  expect(packages.sort()).toEqual(Object.keys(sourceLock).sort());
+  expect(new Set(index.mods.map(({ id }) => id)).size).toBe(index.mods.length);
+  for (const entry of index.mods.slice(mods.length)) {
+    expect(entry).toMatchObject({
+      status: "source",
+      source: { id: entry.id },
+      url: `https://github.com/BuilderIO/agent-native/tree/main/mods/${entry.app}/${entry.id}`,
     });
   }
 });

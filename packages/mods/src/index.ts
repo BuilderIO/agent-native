@@ -4,6 +4,7 @@ import { parseArgs } from "node:util";
 
 import { install, openApp, shortcut } from "./apps.ts";
 import {
+  bundledCatalog,
   catalog,
   type Catalog,
   type Listing,
@@ -21,9 +22,10 @@ import {
   summary,
   diff,
   checkoutSources,
+  validate,
 } from "./packages.ts";
 import { installed, inventory, modInstall, repoId } from "./registry.ts";
-import { check, Failure, git, rootOf, slug } from "./runtime.ts";
+import { appHome, check, Failure, git, rootOf, slug } from "./runtime.ts";
 import { installSkills } from "./skills.ts";
 import { project } from "./transaction.ts";
 import { checkUpdates, updates, updateNotice } from "./updates.ts";
@@ -40,6 +42,7 @@ function inCheckout() {
 }
 const help = `npx an-mod <command> (Node 22.18+ and Git)
 Excalidraw uses automatic Node 22 selection on macOS and Linux (arm64/x64).
+  <app> <mod> [--dir <apps-home>] [--plan] [--foreground] (e.g. t3-code simple-sidebar)
   list --apps | status --repo <app> (use --dir <parent> or desktop:<app> for duplicates)
   install <slug|owner/repo[@ref]> [--dir <apps-home>] [--dock] [--desktop-base] [--no-setup]
   open <app> | shortcut add|remove <app>
@@ -79,6 +82,7 @@ const flags = {
   catalog: "s",
 };
 const allowed: Record<string, string[]> = {
+  launch: ["dir", "plan", "foreground"],
   install: ["dir", "dock", "no-setup", "desktop-base", "catalog"],
   open: ["dir", "foreground"],
   shortcut: ["dir"],
@@ -124,7 +128,15 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   })();
   const v = parsed.values,
     [command, ...p] = parsed.positionals,
-    action = command === "find" ? "search" : command;
+    action =
+      command === "find"
+        ? "search"
+        : command &&
+            !Object.hasOwn(allowed, command) &&
+            p.length === 1 &&
+            command !== "help"
+          ? "launch"
+          : command;
   if (!action || v.help || action === "help") return { help };
   check(
     Object.hasOwn(allowed, action) &&
@@ -148,6 +160,18 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
       "Invalid arguments for " + action,
     );
   const first = p[0] ?? "";
+  if (action === "launch") {
+    count(1);
+    check(command && command !== "launch", "Supply an app and a mod ID.");
+    return launchMod(
+      bundledCatalog(),
+      command,
+      first,
+      dir,
+      !!v.plan,
+      !!v.foreground,
+    );
+  }
   if (action === "skills") {
     count(1);
     check(first === "install", "Use skills install");
@@ -402,5 +426,80 @@ async function prepareAdd(refs: string[], file?: string) {
       for (const mod of pending) mods.push(await mod.load());
       return mods;
     },
+  };
+}
+
+// Launch runs upstream code. Only use targets and pins shipped with this CLI,
+// never the discovery endpoint, an ambient catalog, or a folder named like a mod.
+async function launchMod(
+  data: Catalog,
+  name: string,
+  ref: string,
+  dir?: string,
+  plan = false,
+  foreground = false,
+) {
+  const id = name === "t3-code" ? "t3" : name;
+  const target = data.apps.find((a) => a.id === id);
+  check(target, "Unknown app: " + name);
+  const row = listing(data, ref);
+  check(row.app === id, "Mod targets " + row.app + ", not " + name);
+  check(
+    row.source && target.base === row.source.base,
+    "This mod needs Desktop or a matching app release. See " + row.url,
+  );
+  const mod = await fromStore(data, ref);
+  validate(mod.manifest, mod.patch, true);
+  dir = appHome(dir);
+  const current = installed(id, dir, false);
+  check(
+    current?.owner !== "desktop",
+    "Desktop manages this copy. Use --dir <new parent> for a separate copy.",
+  );
+  if (current) {
+    check(
+      current.base === target.base &&
+        checkoutSources(rootOf(current.root)).matches(target.repo),
+      "Installed app differs from the pinned source. Use --dir <new parent>.",
+    );
+  }
+  const receipt =
+    current &&
+    project(current.root)
+      .status()
+      .mods.find((m) => m.id === mod.manifest.id);
+  check(
+    !receipt || receipt.identity === mod.identity,
+    "A different version is installed. Review the existing stack first.",
+  );
+  if (plan)
+    return {
+      state: "planned",
+      app: id,
+      repo: target.repo,
+      mod: summary(mod),
+      installed: !!receipt,
+      root: current?.root,
+    };
+  const app = current ?? (await install(id, data, dir, false, false, false));
+  check(
+    app.launch.length,
+    "No known launch command. Inspect the app instructions in " + app.root,
+  );
+  const stack = project(app.root);
+  if (!receipt) stack.change([mod]);
+  const status = stack.status();
+  check(
+    status.mods.some(
+      (m) => m.id === mod.manifest.id && m.identity === mod.identity,
+    ),
+    "Mod is no longer installed",
+    3,
+  );
+  return {
+    ...(await openApp(app, foreground, status.commit)),
+    root: app.root,
+    branch: status.branch,
+    mod: mod.manifest.id,
   };
 }

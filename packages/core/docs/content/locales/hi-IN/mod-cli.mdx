@@ -5,22 +5,40 @@ description: "मॉड CLI आपको किसी ओपन-सोर्स 
 
 # मॉड CLI और एजेंट स्किल
 
-मॉड CLI आपको किसी ओपन-सोर्स ऐप की व्यक्तिगत प्रति देता है। इस त्वरित शुरुआत में आप Excalidraw में [Paste table](/apps/mods/excalidraw-paste-table/) जोड़ेंगे ताकि स्प्रेडशीट सेल को कैनवास पर चिपकाया जा सके। परिवर्तन एक अलग Git ब्रांच पर रहता है।
+## एजेंट स्किल सेट अप करें {#skills}
+
+प्रोजेक्ट में यह कमांड एक बार चलाएँ और अपना कोडिंग एजेंट चुनें।
+
+```bash
+npx skills add BuilderIO/agent-native@an-mod
+```
+
+चैट में इनमें से एक कमांड लिखें। एजेंट तय संस्करण डाउनलोड करता है, अलग Git ब्रांच पर मॉड लागू करता है और ऐप चलाता है। केवल भरोसेमंद कोड चलाएँ।
+
+```text
+/an-mod t3-code simple-sidebar
+/an-mod opencode opencode-diff-bookmarks
+```
 
 ## CLI सेट अप करें {#setup}
 
-Excalidraw के इस संस्करण को इंस्टॉल करने और चलाने के लिए Node.js 22.x का नवीनतम संस्करण (22.18 या उसके बाद का 22.x संस्करण) और Yarn Classic 1.22.22 इस्तेमाल करें। Git में अपना नाम और ईमेल सेट करें। CLI 0.1.0 में Node 24 की चेतावनी आ सकती है, लेकिन इस ऐप के लिए Node 22 या उससे पुराना संस्करण चाहिए।
+Node.js ≥ 22.18 · Git · T3 Code (Node.js 26.14.0, pnpm 12.26.0) · OpenCode (Bun 1.4.4)
+
+```bash
+npx an-mod@latest t3-code simple-sidebar
+```
+
+बदलाव देखने के लिए `--plan`, पैरेंट फ़ोल्डर चुनने के लिए `--dir <parent>` और ऐप बंद होने तक इंतज़ार करने के लिए `--foreground` का इस्तेमाल करें।
 
 ## Paste table आज़माएँ {#paste-table}
 
-इसके स्क्रिप्ट चलाने से पहले [Excalidraw स्रोत](https://github.com/excalidraw/excalidraw) की समीक्षा करें।
+Excalidraw · Node.js 22.18+ (22.x) · Yarn Classic 1.22.22
 
-`an-mod` 0.1.0 में `find` से खोजें और लक्षित चेकआउट में `add` चलाएँ। इस उदाहरण में डिफ़ॉल्ट इंस्टॉलेशन फ़ोल्डर का इस्तेमाल किया गया है।
+इसके स्क्रिप्ट चलाने से पहले [Excalidraw स्रोत](https://github.com/excalidraw/excalidraw) की समीक्षा करें।
 
 ```bash
 npx an-mod install excalidraw
 npx an-mod find "paste table"
-cd ~/.agent-native/apps/excalidraw
 npx an-mod add excalidraw-paste-table --plan
 ```
 
@@ -31,23 +49,13 @@ npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
-सेल की दो पंक्तियाँ कॉपी करें और उन्हें कैनवास पर चिपकाएँ और **Table** चुनें। तालिका के काम करने की जाँच के लिए किसी सेल को संपादित करें। अंतिम परिवर्तन को वापस करने के लिए `npx an-mod rollback` चलाएँ।
+सेल की दो पंक्तियाँ कॉपी करें और उन्हें कैनवास पर चिपकाएँ और **Table** चुनें। तालिका के काम करने की जाँच के लिए किसी सेल को संपादित करें। अंतिम परिवर्तन को वापस करने के लिए `npx an-mod rollback --repo excalidraw` चलाएँ।
 
-## एजेंट स्किल सेट अप करें {#skills}
-
-चारों स्किल इंस्टॉल करने के लिए प्रोजेक्ट फ़ोल्डर में यह कमांड चलाएँ।
-
-```bash
-npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
-```
-
-अगर `npx an-mod --help` में `skills install` दिखता है, तो आप इस शॉर्टकट का भी इस्तेमाल कर सकते हैं।
+## अन्य स्किल
 
 ```bash
 npx an-mod skills install
 ```
-
-इंस्टॉल करने पर स्किल उपलब्ध हो जाती हैं। अगर आपका एजेंट स्लैश कमांड का समर्थन करता है, तो एक बार में एक उदाहरण आज़माएँ। वरना एजेंट को स्किल का नाम बताकर उसका इस्तेमाल करने को कहें। टर्मिनल में पूरे कर चुके चरण छोड़ दें।
 
 | चैट में आज़माएँ                                                    | एजेंट क्या करता है                                                                                            |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
@@ -55,5 +63,3 @@ npx an-mod skills install
 | [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Paste table खोजता है और जाँचता है कि उसमें सोर्स पैच है या नहीं।                                              |
 | [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | अलग ब्रांच पर पैच लागू करके बदलाव दिखाता है।                                                                  |
 | [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | बदलावों को `my-mod` के रूप में पैक करता है और गंतव्य दिखाता है। पुश करने के लिए आपकी स्पष्ट अनुमति ज़रूरी है। |
-
-[CLI संदर्भ](/docs/mod-cli-reference/) स्क्रिप्टों के लिए कमांड, फ़्लैग और निकास कोड सूचीबद्ध करता है।

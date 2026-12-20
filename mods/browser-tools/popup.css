@@ -1,0 +1,336 @@
+:root {
+  color-scheme: light dark;
+  font:
+    13px/1.45 system-ui,
+    sans-serif;
+  --line: color-mix(in srgb, CanvasText 14%, transparent);
+  --hover: color-mix(in srgb, CanvasText 7%, transparent);
+  --accent: light-dark(#3653ba, #b7c6ff);
+  accent-color: var(--accent);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  width: min(394px, 100vw);
+  min-width: 320px;
+  background: Canvas;
+  color: CanvasText;
+}
+main {
+  padding: 16px;
+}
+header,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header {
+  margin-bottom: 12px;
+}
+h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+h2,
+h3,
+p {
+  margin: 0;
+}
+h2,
+h3 {
+  font-size: 13px;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+input:not([type="checkbox"], [type="radio"], [type="range"]),
+textarea,
+select {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: Canvas;
+  padding: 8px 10px;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:enabled:hover,
+button[aria-selected="true"] {
+  background: var(--hover);
+}
+button.primary {
+  background: var(--accent);
+  color: Canvas;
+  font-weight: 600;
+}
+button.primary:enabled:hover {
+  background: color-mix(in srgb, var(--accent) 88%, CanvasText);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+input[type="search"],
+textarea {
+  width: 100%;
+}
+textarea {
+  min-height: 252px;
+  resize: vertical;
+}
+.stack,
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.list {
+  max-height: 382px;
+  overflow: auto;
+  gap: 3px;
+  padding: 3px;
+}
+.row > * {
+  min-width: 0;
+}
+.muted,
+#status,
+small {
+  color: color-mix(in srgb, CanvasText 68%, transparent);
+  font-size: 12px;
+}
+#status:not(:empty) {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.command {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border: 0;
+  text-align: start;
+  gap: 2px;
+}
+.command span,
+.command small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.command small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.command span {
+  font-weight: 550;
+}
+[hidden] {
+  display: none !important;
+}
+@media (min-width: 600px) {
+  body {
+    width: min(620px, 90vw);
+    margin-top: 8vh;
+  }
+  textarea {
+    min-height: 40vh;
+  }
+}
+#back,
+.quiet,
+.toolbar button {
+  background: transparent;
+  border: 0;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+#back {
+  font-size: 18px;
+  line-height: 20px;
+  margin-inline-start: -6px;
+}
+#back:enabled:hover,
+.quiet:enabled:hover,
+.toolbar button:enabled:hover,
+.tab:hover {
+  background: var(--hover);
+}
+.toolbar {
+  gap: 2px;
+  color: color-mix(in srgb, CanvasText 72%, transparent);
+}
+.toolbar > span,
+.toolbar [data-filter="inactive"] {
+  margin-inline-end: auto;
+}
+.toolbar button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px var(--accent);
+  border-radius: 0;
+  color: CanvasText;
+  font-weight: 600;
+}
+.toolbar + .toolbar {
+  margin-top: -5px;
+}
+.tab {
+  border-radius: 7px;
+  gap: 11px;
+  padding: 7px;
+  cursor: pointer;
+}
+.tab > .stack {
+  gap: 1px;
+}
+.tab span,
+.site h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tab span:first-child {
+  font-weight: 500;
+}
+input[type="checkbox"] {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  cursor: pointer;
+}
+[role="status"]:empty {
+  display: none;
+}
+.actions {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+}
+.actions > :last-child {
+  margin-inline-start: auto;
+}
+.actions .quiet {
+  padding-inline: 3px;
+}
+.site {
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.site small {
+  flex: none;
+}
+.setting {
+  justify-content: space-between;
+  min-height: 36px;
+}
+.setting select {
+  width: 56%;
+  padding: 6px;
+}
+.setting input[type="range"] {
+  width: 43%;
+  margin-inline-start: auto;
+}
+.setting output {
+  width: 40px;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.setting input[type="color"] {
+  padding: 2px;
+}
+summary,
+.disclosure {
+  color: color-mix(in srgb, CanvasText 72%, transparent);
+  cursor: pointer;
+  font-size: 12px;
+  padding-block: 6px;
+}
+.disclosure {
+  align-self: start;
+  padding-inline: 0;
+}
+.disclosure::before {
+  content: "▸";
+  margin-inline-end: 6px;
+}
+.disclosure[aria-expanded="true"]::before {
+  content: "▾";
+}
+.toggles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-block: 12px;
+}
+.snooze-choice {
+  border: 0;
+  padding: 7px;
+  margin-block: -3px;
+}
+.snoozed {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  max-height: 178px;
+}
+.snoozed .tab {
+  justify-content: space-between;
+  cursor: default;
+}
+.snoozed button {
+  flex: none;
+  color: var(--accent);
+}
+.page-header {
+  gap: 1px;
+}
+.page-header small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.scroll-pages div.tab {
+  padding: 0;
+  background: transparent;
+  cursor: default;
+}
+[data-action="search-history"] {
+  flex: none;
+}
+.history-dates label,
+.history-dates input {
+  flex: 1;
+}
+.history-dates input {
+  color: CanvasText;
+  padding: 6px;
+}
+.history-results .command:focus {
+  background: var(--hover);
+  outline-offset: -2px;
+}
+.history-results small {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .history-dates label {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+  }
+}

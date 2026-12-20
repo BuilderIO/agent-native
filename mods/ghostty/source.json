@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "ghostty",
+  "name": "Ghostty",
+  "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/ghostty-org/ghostty/blob/v1.4.0/LICENSE"
+  },
+  "upstream": {
+    "repository": "https://github.com/ghostty-org/ghostty",
+    "tag": "v1.4.0",
+    "macosUniversalDmg": {
+      "url": "https://release.files.ghostty.org/1.4.0/Ghostty.dmg",
+      "sha256": "3a02075dbd24318d778426af41dee5507d53ecc4578ede96912ec9ce6d18d3e8",
+      "bytes": 34084491,
+      "bundleName": "Ghostty.app",
+      "bundleId": "com.mitchellh.ghostty",
+      "shortVersion": "1.4.0",
+      "teamId": "24VZTF6M5V",
+      "executableName": "ghostty",
+      "architectures": ["x86_64", "arm64"]
+    },
+    "verifiedMacosKeybinds": {
+      "clearScreenPreserved": "super+k",
+      "inspectorTogglePreserved": "super+opt+i",
+      "naturalLanguageTerminal": "super+i",
+      "fixThisError": "super+shift+i"
+    }
+  }
+}
