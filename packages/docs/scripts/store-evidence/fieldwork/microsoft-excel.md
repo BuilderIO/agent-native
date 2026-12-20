@@ -22,7 +22,6 @@ Users rely on VBA and custom functions for automation and value seeing models up
 | 2015-05-11 | [Hacker News](https://news.ycombinator.com/item?id=9523923)  | Positive   | Liked changing a parameter and seeing calculations and charts update immediately.            |
 | 2015-03-01 | [Hacker News](https://news.ycombinator.com/item?id=9127193)  | Positive   | Found Excel useful for tracking technologies before needing public sharing.                  |
 | 2015-02-18 | [Hacker News](https://news.ycombinator.com/item?id=9066223)  | Positive   | Found pivot tables valuable for exploring data.                                              |
-| 2014-09-01 | [Hacker News](https://news.ycombinator.com/item?id=8252479)  | Negative   | Found plotting one variable over time unnecessarily cumbersome.                              |
 | 2014-06-29 | [Hacker News](https://news.ycombinator.com/item?id=7962042)  | Mixed      | Preferred Windows Excel for complex models because the Mac version ran slower.               |
 | 2014-06-17 | [Hacker News](https://news.ycombinator.com/item?id=7902650)  | Negative   | Found UTF-8 export difficult enough to buy another spreadsheet app.                          |
 | 2014-04-14 | [Hacker News](https://news.ycombinator.com/item?id=7589027)  | Negative   | Rapid arrow navigation left the active cell behind and typing landed in an unintended cell.  |

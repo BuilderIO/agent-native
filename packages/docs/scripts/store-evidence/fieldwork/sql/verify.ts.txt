@@ -12,7 +12,11 @@ assert.equal(read(r.file).replace(/^"region","orders","total_cents"/,'region,ord
 assert.equal(fs.statSync(r.file).size,r.bytes)
 if(r.run)r.ms=Number(BigInt(r.mtimeNs)-BigInt(r.startMs)*1000000n)/1e6
 }
-const median=(a:number[])=>a.toSorted((x,y)=>x-y)[Math.floor(a.length/2)]
+function median(a:number[]) {
+  assert(a.length > 0)
+  const sorted = a.toSorted((x,y)=>x-y)
+  return (sorted[Math.floor((a.length - 1)/2)] + sorted[Math.floor(a.length/2)])/2
+}
 for(const [app,name] of [['db','DBeaver'],['tp','TablePlus']]){
 const query=read('raw/query.csv').split('\n').filter(s=>s.startsWith(name+',')).map(s=>+s.split(',')[3])
 const save=rows.filter(r=>r.app===app&&r.run).map(r=>r.ms)

@@ -26,4 +26,3 @@ Artists liked painting directly on detailed models and moving work between Paint
 | 2023-04-10 | [Hacker News](https://news.ycombinator.com/item?id=35510278)                        | Mixed      | Valued Steam pricing but remained stuck with a bug.                          |
 | 2022-09-21 | [Hacker News](https://news.ycombinator.com/item?id=32924959)                        | Negative   | Experienced slowdowns with multiple 4K texture sets on a 16 GB card.         |
 | 2020-08-03 | [Hacker News](https://news.ycombinator.com/item?id=24037332)                        | Mixed      | Praised animation texturing but disliked subscription changes.               |
-| 2016-11-02 | [Hacker News](https://news.ycombinator.com/item?id=12854737)                        | Positive   | Reported a reliable Linux art workflow with Blender and Designer.            |

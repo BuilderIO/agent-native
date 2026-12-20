@@ -16,7 +16,6 @@ Fans of column view liked seeing their path through nested folders and being abl
 | 2024-10-31 | [Hacker News](https://news.ycombinator.com/item?id=42006617) | Negative   | Repeatedly struggled to open Applications.                                  |
 | 2024-07-12 | [Hacker News](https://news.ycombinator.com/item?id=40946832) | Negative   | Overlooked files until making scrollbars permanently visible.               |
 | 2024-05-30 | [Hacker News](https://news.ycombinator.com/item?id=40525445) | Positive   | Found columns helpful for retracing a folder exploration.                   |
-| 2024-03-20 | [Hacker News](https://news.ycombinator.com/item?id=39770638) | Positive   | Missed Finder-style columns on Linux because navigation felt natural.       |
 | 2024-02-29 | [Hacker News](https://news.ycombinator.com/item?id=39554365) | Positive   | Missed the ability to drill down through several columns.                   |
 | 2024-01-21 | [Hacker News](https://news.ycombinator.com/item?id=39084092) | Negative   | Preferred paid Path Finder despite its cost.                                |
 | 2022-12-13 | [Hacker News](https://news.ycombinator.com/item?id=33969850) | Negative   | Missed Explorer enough to consider returning to Windows.                    |

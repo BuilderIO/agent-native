@@ -1,6 +1,6 @@
 # Loom · Community feedback
 
-Teams liked sharing instant links to narrated demos and code walkthroughs across time zones. Recipients found frequent videos hard to skim or search, and some teams switched when Slack added recording.
+Teams liked sharing instant links to narrated demos and code walkthroughs across time zones. Some found video updates harder to skim and search than documents. Others switched when Slack added recording.
 
 [How we selected reports](README.md#community-feedback)
 
@@ -15,7 +15,6 @@ Teams liked sharing instant links to narrated demos and code walkthroughs across
 | 2024-03-27 | [Hacker News](https://news.ycombinator.com/item?id=39845879) | Negative   | Found comments and downvotes distracting while viewing a demo.                     |
 | 2023-10-26 | [Hacker News](https://news.ycombinator.com/item?id=38020596) | Negative   | Had trouble understanding a first video until changing double-speed playback.      |
 | 2023-10-12 | [Hacker News](https://news.ycombinator.com/item?id=37859367) | Mixed      | Liked Loom but stopped needing it when Slack added clips.                          |
-| 2023-10-12 | [Hacker News](https://news.ycombinator.com/item?id=37861407) | Negative   | Disliked receiving frequent recordings and preferred text with screenshots.        |
 | 2023-10-12 | [Hacker News](https://news.ycombinator.com/item?id=37858939) | Positive   | Found recorded code walkthroughs easier than live calls for remote work.           |
 | 2023-10-12 | [Hacker News](https://news.ycombinator.com/item?id=37860778) | Mixed      | Enjoyed the app but considered leaving after the acquisition.                      |
 | 2023-10-12 | [Hacker News](https://news.ycombinator.com/item?id=37859215) | Positive   | Valued asynchronous product discussions alongside training and external videos.    |

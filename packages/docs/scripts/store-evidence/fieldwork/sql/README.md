@@ -20,7 +20,7 @@ The verifier rebuilds the reference in memory, checks every file and recomputes 
 ## Repeat on a disposable Mac
 
 1. Run `sqlite3 -init /dev/null store.sqlite < fixture.sql` in an empty directory containing a copy of fixture.sql. Connect all three desktop clients to that file.
-2. In each SQL editor, paste query.sql, run once to warm up, then run five times. Use Command-Return in DBeaver and DataGrip and Run Current in TablePlus. Wait for 20 rows and a fresh elapsed status each time.
+2. In each SQL editor, paste query.sql, run once to warm up, then run five times. Use Command-Return in DBeaver and DataGrip and Run Current in TablePlus. Wait for 20 rows and a fresh elapsed status each time. The DBeaver and TablePlus query log contains only the five timed readings. The DataGrip log also includes the warm-up.
 3. Export those results four times with default CSV settings, including headers. Use Export data → CSV in DBeaver and Export → CSV → Export in TablePlus. In DataGrip, use Export Data on the final result with CSV and Add column header selected. Use distinct local filenames. Skip timing run zero.
 4. For each remaining run, capture the wall clock with Node’s Date.now() immediately before dispatching the final Proceed or Save click through macOS accessibility automation. Read the original file’s mtimeNs with fs.statSync(path, { bigint: true }). Subtract the start time converted to nanoseconds and divide by one million for milliseconds. Compare all 20 rows and the header with expected.csv.
 
