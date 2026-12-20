@@ -13,6 +13,7 @@ const mockResourceList = vi.fn();
 const mockResourceListAccessible = vi.fn();
 const mockResourceListOrganization = vi.fn();
 const mockResourceMove = vi.fn();
+const mockResourceMoveIfCurrent = vi.fn();
 const mockResourceMoveSkillIfCurrent = vi.fn();
 const mockResourceDeleteSkillIfCurrent = vi.fn();
 const mockResourceStoredPathsTaken = vi.fn();
@@ -68,6 +69,8 @@ vi.mock("./store.js", () => ({
     mockResourceListAccessible(...args),
   resourceListOrganization: (...args: any[]) =>
     mockResourceListOrganization(...args),
+  resourceMoveIfCurrent: (...args: unknown[]) =>
+    mockResourceMoveIfCurrent(...args),
   resourceMove: (...args: any[]) => mockResourceMove(...args),
   resourceMoveSkillIfCurrent: (...args: unknown[]) =>
     mockResourceMoveSkillIfCurrent(...args),
@@ -211,6 +214,7 @@ describe("resource handlers", () => {
     mockResourcePutIfCurrent.mockReset().mockResolvedValue(null);
     mockResourcePutIfSnapshot.mockReset().mockResolvedValue(null);
     mockResourceDeleteIfCurrent.mockResolvedValue(true);
+    mockResourceMoveIfCurrent.mockReset();
     mockResourceMoveSkillIfCurrent.mockReset();
     mockResourceDeleteSkillIfCurrent.mockReset();
     mockCanWriteLocalWorkspaceResourcePath.mockResolvedValue(false);
@@ -1427,6 +1431,67 @@ Legacy webhook.`,
       expect(lastStatus).toBe(403);
       expect(mockResourcePut).not.toHaveBeenCalled();
       expect(mockResourcePutIfSnapshot).not.toHaveBeenCalled();
+    });
+
+    describe("renaming shared jobs", () => {
+      const existing = {
+        id: "job1",
+        owner: "__shared__",
+        path: "jobs/original.md",
+        content: "---\ncreatedBy: test@test.com\n---\nReview.",
+        mimeType: "text/markdown",
+        metadata: null,
+        updatedAt: 1,
+      };
+      const path = "jobs/renamed.md";
+      beforeEach(() => {
+        mockResourceGet.mockResolvedValue(existing);
+      });
+      it("rejects a concurrent change without retrying against a newer snapshot", async () => {
+        mockResourceMoveIfCurrent.mockResolvedValue(null);
+        await handleUpdateResource({
+          _params: { id: existing.id },
+          _body: { path },
+          context: {},
+        });
+        expect(lastStatus).toBe(409);
+        expect(mockResourceMoveIfCurrent).toHaveBeenCalledWith(existing, path);
+        expect(mockResourceGet).toHaveBeenCalledTimes(1);
+        expect(mockResourceMove).not.toHaveBeenCalled();
+        expect(mockResourcePutIfSnapshot).not.toHaveBeenCalled();
+      });
+      it("returns the conditional move without writing again", async () => {
+        mockResourceMoveIfCurrent.mockResolvedValue({
+          ...existing,
+          path,
+          updatedAt: 2,
+        });
+        expect(
+          await handleUpdateResource({
+            _params: { id: existing.id },
+            _body: { path },
+            context: {},
+          }),
+        ).toMatchObject({ path, updatedAt: 2 });
+        expect(mockResourceMoveIfCurrent).toHaveBeenCalledTimes(1);
+        expect(mockResourcePutIfSnapshot).not.toHaveBeenCalled();
+        expect(mockResourcePut).not.toHaveBeenCalled();
+      });
+      it.each([
+        { content: existing.content + " More." },
+        { metadata: null },
+        { mimeType: "text/plain" },
+      ])("refuses combined edits before moving", async (changes) => {
+        await handleUpdateResource({
+          _params: { id: existing.id },
+          _body: { path, ...changes },
+          context: {},
+        });
+        expect(lastStatus).toBe(400);
+        expect(mockResourceMoveIfCurrent).not.toHaveBeenCalled();
+        expect(mockResourceMove).not.toHaveBeenCalled();
+        expect(mockResourcePutIfSnapshot).not.toHaveBeenCalled();
+      });
     });
 
     it("refuses to overwrite a shared job changed during a save", async () => {

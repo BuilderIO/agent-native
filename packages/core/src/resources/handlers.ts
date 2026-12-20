@@ -68,6 +68,7 @@ import {
   resourceListAccessible,
   resourceListOrganization,
   resourceMove,
+  resourceMoveIfCurrent,
   resourceMoveSkillIfCurrent,
   resourceStoredPathsTaken,
   resourceStoredSpellings,
@@ -1010,6 +1011,22 @@ export async function handleUpdateResource(event: any) {
   const sharedJob =
     (existing.owner === SHARED_OWNER || !!existingOrganizationId) &&
     isJobPath(nextPath);
+  const renamingSharedJob =
+    (existing.owner === SHARED_OWNER || !!existingOrganizationId) &&
+    isJobPath(existing.path) &&
+    nextPath !== existing.path;
+  if (
+    renamingSharedJob &&
+    (body.content !== undefined ||
+      body.mimeType !== undefined ||
+      body.metadata !== undefined)
+  ) {
+    setResponseStatus(event, 400);
+    return {
+      error:
+        "Rename the shared job first, then save changes in a separate request.",
+    };
+  }
   if (sharedJob && !isJobPath(existing.path)) {
     setResponseStatus(event, 400);
     return {
@@ -1187,6 +1204,17 @@ export async function handleUpdateResource(event: any) {
 
   if (!isLocalWorkspaceResource && nextPath !== existing.path) {
     try {
+      if (renamingSharedJob) {
+        const moved = await resourceMoveIfCurrent(existing, nextPath);
+        if (!moved) {
+          setResponseStatus(event, 409);
+          return {
+            error:
+              "The job or destination changed. Read it again before renaming.",
+          };
+        }
+        return withContentRevision(moved);
+      }
       await resourceMove(id, nextPath);
     } catch (error) {
       // Another write took the path between the check and the move.
@@ -1289,21 +1317,7 @@ export async function handleUpdateResource(event: any) {
     }
   }
   if (sharedJob) {
-    const previous =
-      existing.path === nextPath
-        ? existing
-        : await resourceGet(id, { userEmail: email, orgId });
-    if (
-      !previous ||
-      previous.path !== nextPath ||
-      previous.owner !== existing.owner ||
-      !canWriteSharedJob(nextPath, previous.content, email)
-    ) {
-      setResponseStatus(event, 409);
-      return {
-        error: "The job changed while saving. Read it again before retrying.",
-      };
-    }
+    const previous = existing;
     const saved = await resourcePutIfSnapshot({
       previous,
       owner: existing.owner,
