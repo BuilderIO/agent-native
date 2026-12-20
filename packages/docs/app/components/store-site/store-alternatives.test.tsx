@@ -373,6 +373,7 @@ it("lets readers compare Miro alternatives before offering either app", async ()
     }
   }
   const intro = html.split('id="option-excalidraw"')[0];
+  assert.isDefined(intro);
   expect(intro).toContain('href="#option-mermaid"');
   expect(intro.split("<h1")[0]).toContain("/store-preview/brands/miro.png");
   expect(intro).not.toContain("Excalidraw for live sketching");
@@ -400,9 +401,10 @@ it("shows only WordCraft above the Google Docs alternative heading", async () =>
     </AgentNativeI18nProvider>,
   );
   const [opening, heading] = html.split("<h1");
+  assert.isDefined(heading);
   expect(opening).toContain("/store-preview/icons/wordcraft.png");
   expect(opening).not.toContain("/store-preview/brands/google-docs.png");
-  expect(heading?.split("</h1>")[0]).toContain(
+  expect(heading.split("</h1>")[0]).toContain(
     "A free, open-source alternative to Google Docs",
   );
 });

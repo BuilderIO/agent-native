@@ -59,3 +59,18 @@ We excluded a warmup pair, then alternated six pairs. From clicking Play, we wai
 | Local Clips start             | 251.43 | 237.23 | 219.13 | 255.27 | 214.12 | 213.61 |
 | Loom seek                     | 185.74 | 222.01 | 157.11 | 237.87 | 222.80 | 222.21 |
 | Local Clips seek              |  58.72 |  61.43 |  52.94 |  59.69 | 145.85 |  60.60 |
+
+## Streaming the same video
+
+On December 20, 2026, we played the [public Loom demo](https://www.loom.com/embed/09b1aa507cb846138847bf8e98b56a71) in its original embed and the [Clips player](https://github.com/BuilderIO/agent-native/blob/68571b1374217b27371af7ba97ee717025f4e636/templates/clips/app/components/player/video-player.tsx). Both streamed the same 60.117-second, 1280 × 720 MP4 at 1.2× in Chromium 159.0.8154.6 on a shared M4 Max. The earlier local playback test above is excluded from the comparison.
+
+We clicked Play with the first second buffered and waited for two advancing frames. During playback we clicked at 30 seconds and waited for seeking to finish and a frame within 1.5 seconds of the target. All measured frames landed within 0.06 seconds. Both players needed one network request starting at byte 8,388,608. Screenshots outside the timers confirmed the picture changed.
+
+After warmup, we alternated the starting player and excluded attempts five and seven for swap-ins during playback. Their replacements kept the same order. The six remaining pairs had no swap activity during either timed action. Network response times can still vary.
+
+| Player and action in milliseconds       |      1 |      2 |      3 |      4 |      5 |      6 |
+| --------------------------------------- | -----: | -----: | -----: | -----: | -----: | -----: |
+| Loom · Start playback                   | 257.18 |  218.3 | 212.29 | 229.34 | 230.82 | 257.75 |
+| Loom · Seek to 30 seconds               | 236.24 |  173.9 | 192.21 | 192.24 | 159.31 | 158.87 |
+| Agent-Native Clips · Start playback     | 213.51 | 229.34 | 229.62 | 211.83 | 230.68 | 212.42 |
+| Agent-Native Clips · Seek to 30 seconds | 309.07 | 223.13 | 224.61 |  198.4 | 191.28 | 190.16 |

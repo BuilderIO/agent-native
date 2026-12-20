@@ -4174,22 +4174,27 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
     },
     trial: {
+      metric: "Video playback speed",
+      scope:
+        "Both players streamed the same one-minute video. **Loom reached the 30-second mark sooner in all six pairs.** The playback start times overlapped.",
       summary:
-        "Agent-Native Clips **preserved all five captions and their exact times** in the SRT download, even where the transcript grouped lines on screen.",
+        "We tested the public Loom embed and the Agent-Native Clips player. Recording, sharing and page load were outside the timers. In a separate caption test, Clips preserved five cues and their exact times in the SRT download.",
       method:
-        "December 20, 2026 · Shared M4 Max · Chromium 159.0.8154.6. We alternated six pairs after warmup. Loom streamed a public clip over the internet. The Clips player used a local test video. The different delivery paths prevent a speed ranking. Both videos ran at 1.2×. We timed Play to two advancing frames and a click on the timeline to a frame near 30 seconds. Separately, on December 19 we timed the caption download through reading the saved file in the second batch of five transcript tests.",
-      source: "comms/README.md",
+        "December 20, 2026 · Shared M4 Max · Chromium 159. Six alternating pairs at 1.2× speed after warmup. Two pairs were excluded for memory paging. We timed Play until two frames advanced and a click on the timeline until the target frame appeared. Neither player had buffered the target. Network latency affects these results.",
+      source: "comms/README.md#streaming-the-same-video",
       runs: [
         {
           app: "Loom",
           tasks: [
             {
-              task: "Start streamed playback",
-              ms: [233.61, 238.5, 315.62, 365.78, 469.65, 231.1],
+              task: "Start playback",
+              ms: [257.18, 218.3, 212.29, 229.34, 230.82, 257.75],
+              attempts: 8,
             },
             {
-              task: "Seek to 30 seconds over the network",
-              ms: [185.74, 222.01, 157.11, 237.87, 222.8, 222.21],
+              task: "Seek to 30 seconds",
+              ms: [236.24, 173.9, 192.21, 192.24, 159.31, 158.87],
+              attempts: 8,
             },
           ],
         },
@@ -4197,12 +4202,14 @@ const reports: Partial<Record<string, Fieldwork>> = {
           app: "Agent-Native Clips",
           tasks: [
             {
-              task: "Start local playback",
-              ms: [251.43, 237.23, 219.13, 255.27, 214.12, 213.61],
+              task: "Start playback",
+              ms: [213.51, 229.34, 229.62, 211.83, 230.68, 212.42],
+              attempts: 8,
             },
             {
-              task: "Seek to 30 seconds locally",
-              ms: [58.72, 61.43, 52.94, 59.69, 145.85, 60.6],
+              task: "Seek to 30 seconds",
+              ms: [309.07, 223.13, 224.61, 198.4, 191.28, 190.16],
+              attempts: 8,
             },
           ],
         },

@@ -447,6 +447,13 @@ it("matches the recreated Team Bulletin navigation without counting the local re
 
 it.each([
   [
+    "loom",
+    [
+      [230.08, 221.425],
+      [183.055, 210.765],
+    ],
+  ],
+  [
     "amplitude",
     [
       [106.9, 45.9],
