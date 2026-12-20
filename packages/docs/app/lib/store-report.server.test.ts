@@ -41,11 +41,11 @@ it("covers every guide once, including unverified cells and the four pilot matri
     );
   }
   expect(overall).toMatchObject({
-    // oracle-change: FilmCraft imports cutaways into lanes, but linked movement is unverified.
+    // oracle-change: Review of 17 previously unknown cells found 14 missing and 3 partial.
     supported: 345,
-    partial: 56,
-    missing: 49,
-    unknown: 28,
+    partial: 59,
+    missing: 63,
+    unknown: 11,
   });
 });
 
@@ -57,15 +57,17 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     categories.find((row) => row.name === "Audio and video"),
   ).toMatchObject({ products: 15, reports: 427 });
   expect(categories.find((row) => row.name === "Communication")).toMatchObject({
-    reports: 102,
+    // oracle-change: 18 additional desktop Outlook experiences.
+    reports: 120,
     alternativeFeedback: { products: 0, positive: 0, mixed: 0, negative: 0 },
   });
   expect(overall).toMatchObject({
     products: 113,
-    reports: 3314,
-    positive: 1165,
-    mixed: 518,
-    negative: 1631,
+    // oracle-change: 414 new reports across 16 products, counting DBeaver once.
+    reports: 3728,
+    positive: 1340,
+    mixed: 636,
+    negative: 1752,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -148,13 +150,14 @@ it("identifies eligible audio and video products and separates chart reports fro
 
 it("requires one alternative to cover the whole checklist and separates uncertain results", () => {
   const { outcomes } = storeReport();
-  expect(outcomes).toEqual({ covered: 17, compromise: 37, unclear: 2 });
+  // oracle-change: StackEdit stores Markdown tables, resolving the Notion database gap.
+  expect(outcomes).toEqual({ covered: 17, compromise: 38, unclear: 1 });
   expect(
     comparisons
       .filter((c) => c.outcome === "unclear")
       .map((c) => c.slug)
       .sort(),
-  ).toEqual(["notion", "todoist"]);
+  ).toEqual(["todoist"]);
   expect(comparisons.flatMap((c) => c.byApp)).toHaveLength(73);
   for (const row of comparisons) {
     expect(row.byApp.map((item) => item.app)).toEqual(row.alternatives);
@@ -166,13 +169,14 @@ it("requires one alternative to cover the whole checklist and separates uncertai
 });
 
 it("splits the eligible feedback by forum without counting recurring products twice", () => {
-  // oracle-change: At least 20 non-support reports on both sides.
-  expect(storeReport().pairedGuides).toBe(23);
+  // oracle-change: The larger tldraw sample qualifies alongside Excalidraw.
+  expect(storeReport().pairedGuides).toBe(24);
   expect(overall.forums).toEqual([
     {
       label: "Hacker News",
-      original: { positive: 535, total: 1068 },
-      alternative: { positive: 291, total: 517 },
+      // oracle-change: 311 original and 119 alternative reports newly eligible on Hacker News, including 16 earlier tldraw reports.
+      original: { positive: 663, total: 1379 },
+      alternative: { positive: 345, total: 636 },
     },
     {
       label: "Reddit",

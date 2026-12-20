@@ -688,7 +688,8 @@ const article = {
   covered:
     "guides had at least one alternative that covered every task on our list.",
   compromise: "guides, every option had a known gap or needed a workaround.",
-  uncertain: "For Notion and Todoist, we couldn’t verify the deciding feature.",
+  uncertain:
+    "For Todoist, we couldn’t confirm team assignments in the Store edition of Super Productivity.",
   denominator:
     "The counts below include only tasks the original app fully supports. Individual guides also show features the alternatives add. Expand a category to see the trade-offs.",
   paired: "guides had enough feedback on both sides.",

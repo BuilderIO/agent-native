@@ -92,6 +92,7 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
       for (const run of trial.local.runs)
         lines.push(row(trial.local.task, run.app, medianMs(run.ms)));
     }
+    if (trial.scope) lines.push(trial.scope, "");
     const matched = matchedTasks(names, trial);
     for (const { task, values } of matched) {
       names.forEach((name, i) => {

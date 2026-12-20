@@ -5,6 +5,8 @@ import { Highlights } from "./store-highlights";
 import type { FeatureGrid } from "./store-photo-report-data";
 
 export type Trial = {
+  scope?: string;
+  metric?: string;
   local?: {
     task: string;
     scope: string;
@@ -163,7 +165,7 @@ export function WorkflowTrial({
         local
           ? copy.local + " " + local.scope
           : rows.length
-            ? copy.matched
+            ? (trial.scope ?? copy.matched)
             : separate.length
               ? scope
               : copy.untimed

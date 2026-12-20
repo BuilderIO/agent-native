@@ -1,28 +1,60 @@
 # OpenCode · Community feedback
 
-Users liked combining local models and hosted subscriptions in a sparse interface. Results varied by model, with reports of failed tool calls and stalled tasks. High memory use also disrupted some setups.
+Users liked combining local models and hosted subscriptions in a sparse terminal interface, with praise for provider switching, plugins and sustained local runs. Results varied by model, with reports of failed tool calls, stalled tasks, heavy CPU and memory use, and difficult v2 migration experiences.
 
 [How we selected reports](README.md#community-feedback)
 
-| Date       | Source                                                       | Assessment | Experience                                                                    |
-| ---------- | ------------------------------------------------------------ | ---------- | ----------------------------------------------------------------------------- |
-| 2026-12-18 | [Hacker News](https://news.ycombinator.com/item?id=50947977) | Negative   | Found context use and retention across compaction disappointing.              |
-| 2026-12-17 | [Hacker News](https://news.ycombinator.com/item?id=50938384) | Mixed      | Finds daily browser automation useful despite disliking the desktop redesign. |
-| 2026-12-01 | [Hacker News](https://news.ycombinator.com/item?id=50720644) | Mixed      | Model selection worked but tool calls produced errors.                        |
-| 2026-11-28 | [Hacker News](https://news.ycombinator.com/item?id=50672961) | Positive   | Reports trouble-free heavy use.                                               |
-| 2026-10-15 | [Hacker News](https://news.ycombinator.com/item?id=50098853) | Negative   | Small server became unresponsive during a memory-heavy launch.                |
-| 2026-10-09 | [Hacker News](https://news.ycombinator.com/item?id=50016853) | Positive   | Built working products mostly with free models.                               |
-| 2026-10-02 | [Hacker News](https://news.ycombinator.com/item?id=49930948) | Positive   | Uses both a ChatGPT subscription and local Qwen successfully at work.         |
-| 2026-09-22 | [Hacker News](https://news.ycombinator.com/item?id=49802121) | Positive   | Local and hosted models worked once configured.                               |
-| 2026-08-26 | [Hacker News](https://news.ycombinator.com/item?id=49449550) | Negative   | Model loops stalled even simple tasks in two coding tools.                    |
-| 2026-08-18 | [Hacker News](https://news.ycombinator.com/item?id=49345973) | Negative   | Encountered more bugs than with Codex or Claude Code.                         |
-| 2026-08-14 | [Hacker News](https://news.ycombinator.com/item?id=49293672) | Negative   | Found newer OpenAI models slower and less effective than in Codex on Linux.   |
-| 2026-07-28 | [Hacker News](https://news.ycombinator.com/item?id=49078920) | Positive   | Likes the sparse interface and manual control.                                |
-| 2026-07-20 | [Hacker News](https://news.ycombinator.com/item?id=48978778) | Negative   | Was surprised by edits apparently proceeding without confirmation.            |
-| 2026-06-23 | [Hacker News](https://news.ycombinator.com/item?id=48647680) | Positive   | Found it dependable during a Claude outage.                                   |
-| 2026-05-29 | [Hacker News](https://news.ycombinator.com/item?id=48322062) | Mixed      | Got good GLM results but better Kimi performance in its own client.           |
-| 2026-05-22 | [Hacker News](https://news.ycombinator.com/item?id=48240630) | Negative   | Trial made the details in Claude Code stand out favorably.                    |
-| 2026-05-21 | [Hacker News](https://news.ycombinator.com/item?id=48223128) | Positive   | Happy coding and analyzing code with locally hosted models.                   |
-| 2026-05-16 | [Hacker News](https://news.ycombinator.com/item?id=48156865) | Negative   | Preferred Claude Code for plugin and skill compatibility.                     |
-| 2026-05-04 | [Hacker News](https://news.ycombinator.com/item?id=48011714) | Positive   | Preferred the ready-to-use experience over Pi customization.                  |
-| 2026-05-04 | [Hacker News](https://news.ycombinator.com/item?id=48005480) | Negative   | Repeated memory consumption prompted a preference for Emacs.                  |
+| Date       | Source                                                       | Assessment | Experience                                                                                                                      |
+| ---------- | ------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-18 | [Hacker News](https://news.ycombinator.com/item?id=50947977) | Negative   | Found context use and retention across compaction disappointing.                                                                |
+| 2026-12-17 | [Hacker News](https://news.ycombinator.com/item?id=50939106) | Negative   | Abandoned a year of daily work use after the v2 terminal migration and built a personal harness instead.                        |
+| 2026-12-17 | [Hacker News](https://news.ycombinator.com/item?id=50938384) | Mixed      | Finds daily browser automation useful despite disliking the desktop redesign.                                                   |
+| 2026-12-14 | [Hacker News](https://news.ycombinator.com/item?id=50897102) | Mixed      | Used a context-pruning plugin that kept sessions leaner and more focused, while smaller models resisted trimming.               |
+| 2026-12-11 | [Hacker News](https://news.ycombinator.com/item?id=50859264) | Positive   | Configured automatic switching between local models for analysis and memory-heavy work.                                         |
+| 2026-12-11 | [Hacker News](https://news.ycombinator.com/item?id=50858817) | Positive   | Found mouse scrolling worked in the terminal interface where another terminal tool ignored it.                                  |
+| 2026-12-11 | [Hacker News](https://news.ycombinator.com/item?id=50857131) | Negative   | Found a trial stalled because the default system prompt could not be edited and basic documentation was confusing.              |
+| 2026-12-09 | [Hacker News](https://news.ycombinator.com/item?id=50820850) | Mixed      | Reported a team deployment met developer resistance, slow routing responses and weaker tool-protocol compatibility than rivals. |
+| 2026-12-08 | [Hacker News](https://news.ycombinator.com/item?id=50815154) | Positive   | Used a containerized instance for implementation and testing on a large codebase, escalating model only on failure.             |
+| 2026-12-06 | [Hacker News](https://news.ycombinator.com/item?id=50786377) | Negative   | Found local-model sessions often errored and halted midway.                                                                     |
+| 2026-12-06 | [Hacker News](https://news.ycombinator.com/item?id=50785864) | Positive   | Reported sustained local-model use maintaining a homelab and running parallel agents at strong speed on owned hardware.         |
+| 2026-12-05 | [Hacker News](https://news.ycombinator.com/item?id=50776729) | Positive   | Ran OpenCode over SSH on a VM for client work without setup issues and shipped software.                                        |
+| 2026-12-02 | [Hacker News](https://news.ycombinator.com/item?id=50728401) | Negative   | Found missing plan mode annoying when models began implementing instead of following the proposed overview.                     |
+| 2026-12-01 | [Hacker News](https://news.ycombinator.com/item?id=50720644) | Mixed      | Model selection worked but tool calls produced errors.                                                                          |
+| 2026-11-28 | [Hacker News](https://news.ycombinator.com/item?id=50672961) | Positive   | Reports trouble-free heavy use.                                                                                                 |
+| 2026-11-21 | [Hacker News](https://news.ycombinator.com/item?id=50589031) | Mixed      | Found sessions sometimes began with malformed tool calls yet recovered.                                                         |
+| 2026-11-17 | [Hacker News](https://news.ycombinator.com/item?id=50528171) | Negative   | Reported v2 overriding the requested subagent provider during a live session.                                                   |
+| 2026-11-17 | [Hacker News](https://news.ycombinator.com/item?id=50527656) | Negative   | Dropped heavy prior use after finding session-to-session communication missing.                                                 |
+| 2026-11-10 | [Hacker News](https://news.ycombinator.com/item?id=50434322) | Positive   | Found local Ollama models ran well at generous context on modest hardware, while larger models became constrained.              |
+| 2026-11-08 | [Hacker News](https://news.ycombinator.com/item?id=50410485) | Positive   | Found it consistently outperformed a rival in repeated local-model harness tests.                                               |
+| 2026-11-05 | [Hacker News](https://news.ycombinator.com/item?id=50381117) | Positive   | Reported a month of heavy terminal use usually completing prompts in seconds.                                                   |
+| 2026-11-05 | [Hacker News](https://news.ycombinator.com/item?id=50379612) | Negative   | Found a local Qwen model acceptable in quality but too slow to keep using.                                                      |
+| 2026-11-05 | [Hacker News](https://news.ycombinator.com/item?id=50377557) | Mixed      | Praised wide provider support and easy switching and skills over a year, annoyed by recent GUI-style tab behavior in the CLI.   |
+| 2026-11-05 | [Hacker News](https://news.ycombinator.com/item?id=50375312) | Negative   | Switched away after numerous unfixed problems required constant workarounds.                                                    |
+| 2026-11-03 | [Hacker News](https://news.ycombinator.com/item?id=50359833) | Mixed      | Found out-of-the-box local use replaced a rival for personal projects despite occasional sticking and mistakes.                 |
+| 2026-10-26 | [Hacker News](https://news.ycombinator.com/item?id=50241034) | Negative   | Found heavy earlier-version use gave way to daily struggles with v2 and left it.                                                |
+| 2026-10-25 | [Hacker News](https://news.ycombinator.com/item?id=50236945) | Positive   | Sustained one local agent across many repository tasks with a compaction and eviction plugin keeping context lean and fast.     |
+| 2026-10-15 | [Hacker News](https://news.ycombinator.com/item?id=50099588) | Positive   | Praised v2 usability, the client and server model, and editing config and writing plugins.                                      |
+| 2026-10-15 | [Hacker News](https://news.ycombinator.com/item?id=50098853) | Negative   | Small server became unresponsive during a memory-heavy launch.                                                                  |
+| 2026-10-14 | [Hacker News](https://news.ycombinator.com/item?id=50081443) | Negative   | Stopped using it over a v2 configuration loading order described as a security regression.                                      |
+| 2026-10-09 | [Hacker News](https://news.ycombinator.com/item?id=50016853) | Positive   | Built working products mostly with free models.                                                                                 |
+| 2026-10-02 | [Hacker News](https://news.ycombinator.com/item?id=49930948) | Positive   | Uses both a ChatGPT subscription and local Qwen successfully at work.                                                           |
+| 2026-09-23 | [Hacker News](https://news.ycombinator.com/item?id=49816185) | Mixed      | Found it worked pretty well across models tested, while proprietary harnesses felt slightly better tuned.                       |
+| 2026-09-22 | [Hacker News](https://news.ycombinator.com/item?id=49808112) | Negative   | Switched away after OpenCode drove CPU use very high where a rival harness did not.                                             |
+| 2026-09-22 | [Hacker News](https://news.ycombinator.com/item?id=49802121) | Positive   | Local and hosted models worked once configured.                                                                                 |
+| 2026-08-26 | [Hacker News](https://news.ycombinator.com/item?id=49449550) | Negative   | Model loops stalled even simple tasks in two coding tools.                                                                      |
+| 2026-08-18 | [Hacker News](https://news.ycombinator.com/item?id=49345973) | Negative   | Encountered more bugs than with Codex or Claude Code.                                                                           |
+| 2026-08-14 | [Hacker News](https://news.ycombinator.com/item?id=49293672) | Negative   | Found newer OpenAI models slower and less effective than in Codex on Linux.                                                     |
+| 2026-07-28 | [Hacker News](https://news.ycombinator.com/item?id=49078920) | Positive   | Likes the sparse interface and manual control.                                                                                  |
+| 2026-07-20 | [Hacker News](https://news.ycombinator.com/item?id=48978778) | Negative   | Was surprised by edits apparently proceeding without confirmation.                                                              |
+| 2026-07-20 | [Hacker News](https://news.ycombinator.com/item?id=48978573) | Negative   | Switched to Pi for better tool calling and a less buggy experience.                                                             |
+| 2026-07-03 | [Hacker News](https://news.ycombinator.com/item?id=48772253) | Mixed      | Found debugging painful until browser-driven testing enabled the agent to fix the bug largely on its own.                       |
+| 2026-06-23 | [Hacker News](https://news.ycombinator.com/item?id=48647680) | Positive   | Found it dependable during a Claude outage.                                                                                     |
+| 2026-06-16 | [Hacker News](https://news.ycombinator.com/item?id=48563443) | Positive   | Found sign-in across several providers handled seamlessly, with model switching by task and usage limits.                       |
+| 2026-05-29 | [Hacker News](https://news.ycombinator.com/item?id=48322062) | Mixed      | Got good GLM results but better Kimi performance in its own client.                                                             |
+| 2026-05-22 | [Hacker News](https://news.ycombinator.com/item?id=48240630) | Negative   | Trial made the details in Claude Code stand out favorably.                                                                      |
+| 2026-05-21 | [Hacker News](https://news.ycombinator.com/item?id=48223128) | Positive   | Happy coding and analyzing code with locally hosted models.                                                                     |
+| 2026-05-16 | [Hacker News](https://news.ycombinator.com/item?id=48156865) | Negative   | Preferred Claude Code for plugin and skill compatibility.                                                                       |
+| 2026-05-04 | [Hacker News](https://news.ycombinator.com/item?id=48011714) | Positive   | Preferred the ready-to-use experience over Pi customization.                                                                    |
+| 2026-05-04 | [Hacker News](https://news.ycombinator.com/item?id=48005480) | Negative   | Repeated memory consumption prompted a preference for Emacs.                                                                    |
+| 2026-04-13 | [Hacker News](https://news.ycombinator.com/item?id=47754880) | Positive   | Found connecting it to locally managed Ollama models very nice once working.                                                    |
+| 2025-12-23 | [Hacker News](https://news.ycombinator.com/item?id=46361349) | Negative   | Ended months of exclusive use over accidental approvals, full CPU use while approval was pending, and tool-call failures.       |

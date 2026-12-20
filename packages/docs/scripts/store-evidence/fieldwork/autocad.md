@@ -1,30 +1,46 @@
 # AutoCAD · Community feedback
 
-Longtime users liked speeding up repetitive drawing with commands and scripts. Licensing costs and changes to familiar shortcuts frustrated some users. The accounts cover several generations of AutoCAD.
+Longtime users sped up repetitive drawings with commands and scripts. Others struggled to learn 3D modeling or keep older licenses working. These reports span several releases, including AutoCAD LT.
 
 [How we selected reports](README.md#community-feedback)
 
-| Date       | Source                                                                                  | Assessment | Experience                                                            |
-| ---------- | --------------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------- |
-| 2026-12-07 | [Hacker News](https://news.ycombinator.com/item?id=50792339)                            | Positive   | Missed typed drawing commands when learning FreeCAD.                  |
-| 2026-12-07 | [Hacker News](https://news.ycombinator.com/item?id=50800941)                            | Negative   | Experienced growing delays and bugs on basic professional projects.   |
-| 2026-07-17 | [Hacker News](https://news.ycombinator.com/item?id=48948309)                            | Positive   | Learned macro automation easily without prior Lisp experience.        |
-| 2026-05-31 | [Reddit](https://www.reddit.com/r/opensource/comments/1tt9dub/alternatives_to_autocad/) | Negative   | Struggled to renew a student license after expiry.                    |
-| 2026-03-30 | [Hacker News](https://news.ycombinator.com/item?id=47577764)                            | Positive   | Enjoyed creating and adjusting models dynamically with AutoLISP.      |
-| 2025-12-23 | [Hacker News](https://news.ycombinator.com/item?id=46368770)                            | Positive   | Remembered unusually information-rich manuals from R13.               |
-| 2024-09-12 | [Hacker News](https://news.ycombinator.com/item?id=41517464)                            | Negative   | Struggled to get licensing working for architecture clients.          |
-| 2024-02-08 | [Hacker News](https://news.ycombinator.com/item?id=39300256)                            | Positive   | Found the DOS edition fast on contemporary hardware.                  |
-| 2024-02-08 | [Hacker News](https://news.ycombinator.com/item?id=39301955)                            | Positive   | Drafted parking lots quickly after mastering shortcuts.               |
-| 2024-02-08 | [Hacker News](https://news.ycombinator.com/item?id=39304430)                            | Positive   | Enjoyed using it through school and college.                          |
-| 2024-01-05 | [Hacker News](https://news.ycombinator.com/item?id=38884667)                            | Positive   | Found keyboard and command line integration efficient.                |
-| 2023-12-21 | [Hacker News](https://news.ycombinator.com/item?id=38716765)                            | Negative   | Found part drawings much slower than in SolidWorks.                   |
-| 2023-07-12 | [Hacker News](https://news.ycombinator.com/item?id=36689324)                            | Positive   | Missed the combination of graphical and command controls elsewhere.   |
-| 2020-09-17 | [Hacker News](https://news.ycombinator.com/item?id=24505392)                            | Negative   | Abandoned it for quicker 2D work in Illustrator.                      |
-| 2020-03-17 | [Hacker News](https://news.ycombinator.com/item?id=22604679)                            | Mixed      | Considered licenses costly but recoverable through small projects.    |
-| 2020-03-06 | [Hacker News](https://news.ycombinator.com/item?id=22501634)                            | Mixed      | Custom shortcuts made drawing fast but felt harder in later versions. |
-| 2017-07-19 | [Hacker News](https://news.ycombinator.com/item?id=14801075)                            | Negative   | Paid more after moving away from periodic upgrades.                   |
-| 2015-05-03 | [Hacker News](https://news.ycombinator.com/item?id=9479561)                             | Negative   | Could not use AutoLISP in the LT versions at work.                    |
-| 2012-12-23 | [Hacker News](https://news.ycombinator.com/item?id=4960500)                             | Positive   | Valued extending the program with Lisp.                               |
-| 2012-12-15 | [Hacker News](https://news.ycombinator.com/item?id=4925324)                             | Positive   | Successfully automated tasks with Lisp in the 2011 release.           |
-| 2012-04-15 | [Hacker News](https://news.ycombinator.com/item?id=3844167)                             | Positive   | Recalled relatively stable operation on DOS.                          |
-| 2009-11-07 | [Hacker News](https://news.ycombinator.com/item?id=927386)                              | Positive   | Liked assigning object snaps to different mouse buttons.              |
+| Date       | Source                                                                                  | Assessment | Experience                                                                                                 |
+| ---------- | --------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------- |
+| 2026-12-07 | [Hacker News](https://news.ycombinator.com/item?id=50792339)                            | Positive   | Missed typed drawing commands when learning FreeCAD.                                                       |
+| 2026-12-07 | [Hacker News](https://news.ycombinator.com/item?id=50800941)                            | Negative   | Experienced growing delays and bugs on basic professional projects.                                        |
+| 2026-07-17 | [Hacker News](https://news.ycombinator.com/item?id=48948309)                            | Positive   | Learned macro automation easily without prior Lisp experience.                                             |
+| 2026-06-30 | [Hacker News](https://news.ycombinator.com/item?id=48736089)                            | Positive   | Found computer drafting less menial than hand drafting, with higher same-day output.                       |
+| 2026-05-31 | [Reddit](https://www.reddit.com/r/opensource/comments/1tt9dub/alternatives_to_autocad/) | Negative   | Struggled to renew a student license after expiry.                                                         |
+| 2026-03-30 | [Hacker News](https://news.ycombinator.com/item?id=47577764)                            | Positive   | Enjoyed creating and adjusting models dynamically with AutoLISP.                                           |
+| 2026-03-26 | [Hacker News](https://news.ycombinator.com/item?id=47527538)                            | Positive   | Found drawing with words through AutoLISP amazing.                                                         |
+| 2025-12-23 | [Hacker News](https://news.ycombinator.com/item?id=46368770)                            | Positive   | Remembered unusually information-rich manuals from R13.                                                    |
+| 2025-12-20 | [Hacker News](https://news.ycombinator.com/item?id=46338806)                            | Negative   | Stayed overwhelmed by AutoCAD 3D modeling tutorials while OpenSCAD feedback clicked quickly.               |
+| 2025-01-04 | [Hacker News](https://news.ycombinator.com/item?id=42597614)                            | Negative   | Could no longer install a perpetual 2010 AutoCAD after its activation server shut down.                    |
+| 2024-09-12 | [Hacker News](https://news.ycombinator.com/item?id=41517464)                            | Negative   | Struggled to get licensing working for architecture clients.                                               |
+| 2024-02-09 | [Hacker News](https://news.ycombinator.com/item?id=39318551)                            | Positive   | Spent most of a 40-year career drawing and programming in AutoCAD after teaching himself Lisp.             |
+| 2024-02-08 | [Hacker News](https://news.ycombinator.com/item?id=39300256)                            | Positive   | Found the DOS edition fast on contemporary hardware.                                                       |
+| 2024-02-08 | [Hacker News](https://news.ycombinator.com/item?id=39301955)                            | Positive   | Drafted parking lots quickly after mastering shortcuts.                                                    |
+| 2024-02-08 | [Hacker News](https://news.ycombinator.com/item?id=39304430)                            | Positive   | Enjoyed using it through school and college.                                                               |
+| 2024-02-08 | [Hacker News](https://news.ycombinator.com/item?id=39301497)                            | Positive   | Traced a career from AutoCAD 1.17b and AutoLISP into Lisp add-on development.                              |
+| 2024-02-08 | [Hacker News](https://news.ycombinator.com/item?id=39301644)                            | Positive   | Loved early AutoCAD on school machines and built lasting enthusiasm through AutoLISP.                      |
+| 2024-01-05 | [Hacker News](https://news.ycombinator.com/item?id=38884667)                            | Positive   | Found keyboard and command line integration efficient.                                                     |
+| 2023-12-21 | [Hacker News](https://news.ycombinator.com/item?id=38716765)                            | Negative   | Found part drawings much slower than in SolidWorks.                                                        |
+| 2023-07-12 | [Hacker News](https://news.ycombinator.com/item?id=36689324)                            | Positive   | Missed the combination of graphical and command controls elsewhere.                                        |
+| 2023-07-01 | [Hacker News](https://news.ycombinator.com/item?id=36554272)                            | Positive   | Learned AutoCAD LT alongside full AutoCAD and kept the command habits over a clone.                        |
+| 2022-03-09 | [Hacker News](https://news.ycombinator.com/item?id=30619460)                            | Mixed      | Found AutoCAD snapping superb for precision modeling but prohibitively expensive outside professional use. |
+| 2020-10-25 | [Hacker News](https://news.ycombinator.com/item?id=24890518)                            | Negative   | Felt laptop performance painfully behind a desktop on processor-heavy AutoCAD work.                        |
+| 2020-09-17 | [Hacker News](https://news.ycombinator.com/item?id=24505392)                            | Negative   | Abandoned it for quicker 2D work in Illustrator.                                                           |
+| 2020-03-17 | [Hacker News](https://news.ycombinator.com/item?id=22604679)                            | Mixed      | Considered licenses costly but recoverable through small projects.                                         |
+| 2020-03-06 | [Hacker News](https://news.ycombinator.com/item?id=22501634)                            | Mixed      | Custom shortcuts made drawing fast but felt harder in later versions.                                      |
+| 2018-03-03 | [Hacker News](https://news.ycombinator.com/item?id=16506996)                            | Positive   | Set up large-format pen plotters effortlessly with AutoCAD's bundled drivers.                              |
+| 2017-07-19 | [Hacker News](https://news.ycombinator.com/item?id=14801075)                            | Negative   | Paid more after moving away from periodic upgrades.                                                        |
+| 2015-05-29 | [Hacker News](https://news.ycombinator.com/item?id=9624050)                             | Positive   | Cited AutoCAD boolean operations and parametric Lisp and VBA history as strengths.                         |
+| 2015-05-03 | [Hacker News](https://news.ycombinator.com/item?id=9479561)                             | Negative   | Could not use AutoLISP in the LT versions at work.                                                         |
+| 2015-01-16 | [Hacker News](https://news.ycombinator.com/item?id=8901896)                             | Positive   | Criticized a replacement package whose API and keyboard entry lagged AutoCAD.                              |
+| 2014-09-26 | [Hacker News](https://news.ycombinator.com/item?id=8372183)                             | Positive   | Automated civil design work faster with Lisp and C# in AutoCAD.                                            |
+| 2013-08-23 | [Hacker News](https://news.ycombinator.com/item?id=6264324)                             | Positive   | Preferred keyboard commands over the mouse while learning AutoCAD for speed.                               |
+| 2013-03-04 | [Hacker News](https://news.ycombinator.com/item?id=5321840)                             | Positive   | Praised AutoCAD file and shortcut compatibility, sane defaults, and deep customization.                    |
+| 2012-12-23 | [Hacker News](https://news.ycombinator.com/item?id=4960500)                             | Positive   | Valued extending the program with Lisp.                                                                    |
+| 2012-12-15 | [Hacker News](https://news.ycombinator.com/item?id=4925324)                             | Positive   | Successfully automated tasks with Lisp in the 2011 release.                                                |
+| 2012-04-15 | [Hacker News](https://news.ycombinator.com/item?id=3844167)                             | Positive   | Recalled relatively stable operation on DOS.                                                               |
+| 2009-11-07 | [Hacker News](https://news.ycombinator.com/item?id=927386)                              | Positive   | Liked assigning object snaps to different mouse buttons.                                                   |
