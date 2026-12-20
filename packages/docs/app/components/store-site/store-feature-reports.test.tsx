@@ -520,3 +520,37 @@ it("keeps launch uncertainty visible and excludes the four warm-ups", async () =
     "/editors/readable/README.md",
   );
 });
+
+it("links the tested Office files and distinguishes saved content from visible text", async () => {
+  const { OfficeFiles } = await import("./store-office-files");
+  const view = render(<OfficeFiles />);
+  const rows = readFileSync(
+    "scripts/store-evidence/fieldwork/office/fidelity/cases.csv",
+    "utf8",
+  )
+    .trim()
+    .split(/\r?\n/)
+    .slice(1);
+  expect(rows).toHaveLength(60);
+  for (const ext of ["xlsx", "docx", "pptx"]) {
+    const cases = rows.filter((r) => r.includes("." + ext + ","));
+    expect(cases).toHaveLength(20);
+    expect(cases.every((r) => r.includes(",pass,pass,pass,"))).toBe(true);
+    const href = view
+      .getByRole("link", {
+        name: "Download 20 " + ext.toUpperCase() + " files",
+      })
+      .getAttribute("href");
+    expect(href).toBe("/store-preview/samples/office/" + ext + ".zip");
+    expect(
+      readFileSync("public" + href)
+        .subarray(0, 2)
+        .toString(),
+    ).toBe("PK");
+  }
+  expect(view.getAllByAltText(/boxes instead of 東京/)).toHaveLength(2);
+  expect(view.getByText("586")).toBeTruthy();
+  view.rerender(<OfficeFiles slug="word" />);
+  expect(view.getByRole("img").getAttribute("alt")).toContain("W10");
+  expect(view.queryByText("586")).toBeNull();
+});
