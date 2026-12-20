@@ -1362,6 +1362,8 @@ export function StoreBenchmarks() {
                     </div>
                     <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[var(--b-border-subtle)]">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         width={512}
                         height={512}
                         src={`/store-preview/samples/psd/blend-and-clipping-${image}.png`}
