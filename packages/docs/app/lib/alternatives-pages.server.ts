@@ -65,7 +65,7 @@ const compatibility: Partial<Record<string, string>> = {
   powerpoint:
     "All 40 remaining slide titles across 20 sample decks stayed editable. One link lost its color and one deck displayed boxes for 東京 while preserving the text.",
   photoshop:
-    "Photoshop reopened all 26 PSDs with the new layer added in PhotoCraft. All 23 eight-bit files rendered identically in Photoshop before and after. Existing artwork was left untouched.",
+    "PhotoCraft and Photoshop produced 12 pixel-perfect matches among 22 comparable PNG pairs. In 17 pairs, no channel differed by more than 8/255. Compositor’s reader decoded 23 of 26 files. Photoshop reopened all 26 PSDs with the new layer added in PhotoCraft. All 23 eight-bit files rendered identically in Photoshop before and after. Existing artwork was left untouched.",
   figma:
     "FigCraft and OpenPencil both opened all 25 files in the command-line test. Only 21 had usable previews for visual comparison. Text on a curve appeared straight in FigCraft.",
 };

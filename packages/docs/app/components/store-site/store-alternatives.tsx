@@ -9,6 +9,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
+import { photoshopStudy } from "./benchmark-pages";
 import {
   alternatives,
   alternativesPath,
@@ -1237,7 +1238,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           names={page.fieldwork.grid?.apps ?? []}
         />
       )}
-      {decision && guide.slug === "photoshop" && <PsdFidelity />}
+      {decision && guide.slug === "photoshop" && (
+        <PsdFidelity studyHref={photoshopStudy.path} />
+      )}
       {decision && guide.slug === "figma" && <DesignFidelity />}
       {page.locale === "en-US" && <OfficeFiles slug={guide.slug} />}
       {page.locale === "en-US" && !decision && comparisonTrial(guide.slug) && (

@@ -1,10 +1,7 @@
 import { IconArrowDown, IconChevronDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
-import typing from "../../../scripts/store-evidence/editors/m2/medians.json";
-import saves from "../../../scripts/store-evidence/editors/save/results.json";
-import exportsData from "../../../scripts/store-evidence/figexports/chart-input.json";
-import large from "../../../scripts/store-evidence/psd-import/large.json";
+import { pairedFeatures } from "./store-additional-features";
 import { additionalFeatures } from "./store-additional-features-data";
 import type { Comparison } from "./store-alternatives-data";
 import {
@@ -104,59 +101,15 @@ function featureGrade(core: number | null, extra: number | null) {
   return ratio >= 0.9 ? "A" : ratio >= 0.75 ? "B" : ratio >= 0.5 ? "C" : "D";
 }
 
-// Keep formats and workloads equally weighted, regardless of how long each takes.
-function speedGrades(
-  slug: string | undefined,
-  names: readonly string[],
-  trial?: Fieldwork["trial"],
-) {
-  let rows: (number | undefined)[][] = trial
-    ? matchedTasks(names, trial).map((row) => row.values)
-    : [];
-  if (slug === "figma") {
-    rows = ["PNG", "SVG", "PDF", "JPEG"].map((format) =>
-      names.map(
-        (name) =>
-          exportsData.series.find((r) => r.app === name && r.format === format)
-            ?.medianMs,
-      ),
-    );
-  }
-  if (slug === "vs-code") {
-    const keys: Partial<Record<string, keyof typeof typing>> = {
-      "VS Code": "VS",
-      "VS Code (OSS)": "OSS",
-      Lapce: "Lapce",
-      CodeEdit: "CodeEdit",
-      Zed: "Zed",
-    };
-    rows = [typing, saves.medians].map((data) =>
-      names.map((name) => {
-        const key = keys[name];
-        return key && data[key];
-      }),
-    );
-  }
-  if (slug === "photoshop") {
-    rows = (["openMs", "invertMs", "pngMs", "jpegMs"] as const).map((key) =>
-      names.map((name) =>
-        name === "PhotoCraft"
-          ? large.photocraft[key]
-          : name === "Photoshop"
-            ? large.photoshop[key]
-            : undefined,
-      ),
-    );
-  }
+function speedGrades(names: readonly string[], trial?: Fieldwork["trial"]) {
+  const rows = trial ? matchedTasks(names, trial) : [];
   return names.map((_, i) => {
-    const ratios = rows.flatMap((row) => {
-      const time = row[i];
-      const valid = row.filter(
-        (ms): ms is number => ms !== undefined && ms > 0,
-      );
-      return time && valid.length >= 2 ? [time / Math.min(...valid)] : [];
+    if (rows.length < 2) return "—";
+    const ratios = rows.map(({ values }) => {
+      const time = values.at(i);
+      if (time === undefined) throw new Error("Missing matched time");
+      return time / Math.min(...values);
     });
-    if (ratios.length < 2) return "—";
     const ratio = medianMs(ratios);
     return ratio <= 1.25 ? "A" : ratio <= 2 ? "B" : ratio <= 4 ? "C" : "D";
   });
@@ -219,11 +172,14 @@ export function GroupQuickReview({
   slug?: string | undefined;
 }) {
   const tracker = slug ? additionalFeatures[slug] : undefined;
-  const weighted =
-    tracker &&
-    group.apps.includes(tracker.app) &&
-    tracker.rows.some((row) => row.status !== "unknown");
-  const speed = speedGrades(slug, group.apps, fieldwork?.trial);
+  const paired = slug ? pairedFeatures(slug, group.apps) : [];
+  const unverified = group.apps.flatMap((name, i) => {
+    const count = group.rows.filter(
+      (row) => (row.values.at(i) ?? "unknown") === "unknown",
+    ).length;
+    return count ? [name + " " + count] : [];
+  });
+  const speed = speedGrades(group.apps, fieldwork?.trial);
   const performance =
     fieldwork?.trial ||
     slug === "photoshop" ||
@@ -271,28 +227,37 @@ export function GroupQuickReview({
 
             <p>
               {article.scale} {article.method}{" "}
-              {weighted ? (
-                <>
-                  {tracker.app + article.weight}{" "}
-                  <a
-                    className="underline"
-                    href="#additional-features"
-                    onClick={() => {
-                      const target = document.getElementById(
-                        "additional-features",
-                      );
-                      if (target instanceof HTMLDetailsElement)
-                        target.open = true;
-                    }}
-                  >
-                    {article.additional}
-                  </a>
-                </>
-              ) : (
-                article.coreOnly
+              {paired.length ? article.weight : article.coreOnly}{" "}
+              {tracker && group.apps.includes(tracker.app) && (
+                <a
+                  className="underline"
+                  href="#additional-features"
+                  onClick={() => {
+                    const target = document.getElementById(
+                      "additional-features",
+                    );
+                    if (target instanceof HTMLDetailsElement)
+                      target.open = true;
+                  }}
+                >
+                  {article.additional}
+                </a>
               )}
             </p>
-            <p>{article.speed}</p>
+            {unverified.length > 0 && (
+              <p>
+                {article.unverified} {unverified.join(" · ")}
+              </p>
+            )}
+            <p>
+              {slug === "photoshop"
+                ? article.psdSpeed
+                : slug === "figma"
+                  ? article.figmaSpeed
+                  : slug === "vs-code"
+                    ? article.editorSpeed
+                    : article.speed}
+            </p>
             <p>{article.sentimentRule}</p>
             <p>{article.customRule}</p>
             <a
@@ -338,11 +303,12 @@ export function GroupQuickReview({
           const core = coverage(
             group.rows.map((row) => row.values.at(i) ?? "unknown"),
           );
-          const extra =
-            tracker?.app === name
-              ? coverage(tracker.rows.map((row) => row.status))
-              : undefined;
-          const grade = featureGrade(core, extra ?? null);
+          const extra = coverage(
+            paired.map((row) =>
+              tracker?.reference === name ? "verified" : row.status,
+            ),
+          );
+          const grade = featureGrade(core, extra);
           const custom = customGrade(name),
             timing = speed[i] ?? "—";
           return (
@@ -439,8 +405,9 @@ const article = {
   method:
     "Each supported feature earns one point. Partial support or a required mod earns half a point. Unavailable features earn zero. Unverified features are excluded from both points and possible totals.",
   weight:
-    "’s grade combines 75% core and 25% additional coverage. Other grades use core features alone.",
-  coreOnly: "Grades cover the core features in this comparison.",
+    "Both grades use 75% core and 25% additional features. The original gets full credit for the documented features used as the baseline. We skip unverified extras for both apps.",
+  coreOnly: "Grades cover core features only.",
+  unverified: "Unverified core features ·",
   custom: "Customization",
   mods: "Customize with mods",
   additional: "Additional features",
@@ -448,6 +415,12 @@ const article = {
     "Customization · A for editable app source, B for extensions, scripting or APIs, C for documented settings or templates. Mods let you change a workflow without rebuilding the app.",
   sentimentRule:
     "Sentiment · Positive reports earn one point and mixed reports earn half. We exclude support forums and require at least 20 other reports and at least half the sample from outside support forums. A dash means there’s too little evidence to grade.",
+  figmaSpeed:
+    "Performance · We pressed Space to export in Figma and clicked Export in the local editors. We also detected downloads differently. We show times without speed grades.",
+  editorSpeed:
+    "Performance · Edit timings are upper bounds. Save tests used different input methods across editors. We show times without speed grades.",
+  psdSpeed:
+    "Performance · Only PhotoCraft waited for a visible redraw. We show the recorded times without assigning speed grades. Compositor’s decoder test did not measure editor speed.",
   speed:
     "Performance · We compare at least two shared tasks with three or more runs each. Divide each median time by the fastest median for that task, then take the median ratio. A up to 1.25×, B up to 2×, C up to 4×, D above 4×. These grades cover the tested setups only.",
   terms: "US prices · December 2026",

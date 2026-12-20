@@ -1,5 +1,5 @@
 import { IconChevronDown } from "@tabler/icons-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import psds from "../../../scripts/store-evidence/psd-import/metrics.json";
 import { DataDate } from "./store-data-date";
@@ -11,10 +11,23 @@ export type FileView = {
   result: string;
   source: string;
   sourceLabel?: string;
+  anchor?: string;
   images: { label: string; src: string }[];
 };
 export function FileGallery({ files }: { files: FileView[] }) {
   const [selected, select] = useState(0);
+  useEffect(() => {
+    if (!files.some((item) => item.anchor)) return;
+    function showSample() {
+      const index = files.findIndex(
+        (item) => item.anchor && "#" + item.anchor === window.location.hash,
+      );
+      if (index >= 0) select(index);
+    }
+    showSample();
+    window.addEventListener("hashchange", showSample);
+    return () => window.removeEventListener("hashchange", showSample);
+  }, [files]);
   const file = files.at(selected) ?? files.at(0);
   if (!file) return null;
   return (
@@ -24,13 +37,19 @@ export function FileGallery({ files }: { files: FileView[] }) {
         role="group"
         aria-label={article.sample}
       >
-        {files.map(({ name }, i) => (
+        {files.map(({ name, anchor }, i) => (
           <button
             key={name}
+            id={anchor}
             type="button"
             aria-pressed={selected === i}
-            className="cursor-pointer rounded-full border border-[var(--b-border-default)] px-4 py-2 text-sm text-[var(--b-text-secondary)] aria-pressed:bg-[var(--b-text-primary)] aria-pressed:text-[var(--b-bg-page)]"
-            onClick={() => select(i)}
+            className="scroll-mt-36 cursor-pointer rounded-full border border-[var(--b-border-default)] px-4 py-2 text-sm text-[var(--b-text-secondary)] aria-pressed:bg-[var(--b-text-primary)] aria-pressed:text-[var(--b-bg-page)]"
+            onClick={() => {
+              select(i);
+              if (anchor && location.hash !== "#" + anchor) {
+                history.replaceState(history.state, "", "#" + anchor);
+              }
+            }}
           >
             {name}
           </button>
@@ -42,16 +61,21 @@ export function FileGallery({ files }: { files: FileView[] }) {
             key={label}
             className={i === 2 ? "m-0 col-span-2 md:col-span-1" : "m-0"}
           >
-            <a href={src} className="block">
+            <a
+              href={src}
+              className="flex aspect-[4/3] max-h-72 items-center justify-center"
+            >
               <img
                 decoding="async"
                 loading="lazy"
                 src={src}
                 alt={file.name + " · " + label}
-                className="w-full rounded-xl bg-white/5 object-contain aspect-[4/3] max-h-72"
+                className="h-auto max-h-full w-auto max-w-full rounded-xl bg-white/5"
               />
             </a>
-            <figcaption className="mt-2 text-sm">{label}</figcaption>
+            <figcaption className="mt-2 text-center text-sm">
+              {label}
+            </figcaption>
           </figure>
         ))}
       </div>
@@ -128,6 +152,7 @@ function FileDetails({
   );
 }
 const summit: FileView = {
+  anchor: "psd-summit",
   name: "Mountain landscape", // i18n-ignore: English editorial edition only.
   source: evidenceUrl.replace(
     "/README.md",
@@ -152,9 +177,9 @@ const summit: FileView = {
   ],
 };
 const examples = [
+  ["blend-and-clipping", "Blend modes"],
   ["huesaturation_rgb", "Hue and saturation"],
   ["patterns", "Patterns"],
-  ["blend-and-clipping", "Blend modes"],
   ["clipping-mask", "Clipping mask"],
   ["2layers", "Two layers"],
 ] as const;
@@ -164,13 +189,18 @@ const files = examples.map(([id, name]) => {
     throw new Error(`Missing PSD comparison: ${id}`);
   return {
     name,
+    anchor: "psd-" + id,
     source: sample.source,
     result:
       sample.changedPixels === 0
         ? "Every pixel matched."
         : sample.over8Percent.toLocaleString("en-US", {
             maximumFractionDigits: 2,
-          }) + "% of pixels differed by more than 8 levels out of 255.",
+          }) +
+          "% of pixels differed by more than 8 levels out of 255." +
+          (id === "blend-and-clipping"
+            ? " Look at the lower-left square. Photoshop rendered it purple and PhotoCraft rendered it red."
+            : ""),
     images: ["Photoshop", "PhotoCraft", "Differences in coral"].map(
       (label, i) => ({
         label,
@@ -184,32 +214,133 @@ const files = examples.map(([id, name]) => {
     ),
   };
 });
-export function PsdFidelity() {
+const psdExamples = [summit, ...files];
+const studyExamples = [...files, summit];
+export const comparedPsds = psds
+  .flatMap((file) => {
+    if (file.depth === 32 || file.id === "artboard") return [];
+    const { pixelCount, changedPixels, over8, over8Percent, maxDelta } = file;
+    if (
+      !pixelCount ||
+      ![changedPixels, over8, over8Percent, maxDelta].every(Number.isFinite)
+    ) {
+      throw new Error(`Incomplete PSD comparison: ${file.id}`);
+    }
+    return [
+      { ...file, pixelCount, changedPixels, over8, over8Percent, maxDelta },
+    ];
+  })
+  .sort((a, b) => a.maxDelta - b.maxDelta);
+
+function PixelBenchmark() {
+  const [limit, setLimit] = useState(8);
+  const pass = comparedPsds.filter((row) => row.maxDelta <= limit).length;
+  return (
+    <figure
+      id="psd-benchmark"
+      className="mx-0 my-6 min-w-0 scroll-mt-36 rounded-xl border border-[var(--b-border-subtle)] p-4 sm:p-6"
+    >
+      <figcaption className="flex flex-wrap items-center justify-between gap-3">
+        <span className="text-lg font-medium">{article.tolerance}</span>
+        <div
+          role="group"
+          aria-label={article.limit}
+          className="inline-flex gap-1 rounded-lg border border-[var(--b-border-default)] p-1 text-sm tabular-nums"
+        >
+          {[0, 1, 8, 16, 64].map((n) => (
+            <button
+              type="button"
+              key={n}
+              aria-pressed={n === limit}
+              onClick={() => setLimit(n)}
+              className="cursor-pointer rounded-md px-3 py-1.5 aria-pressed:bg-[var(--b-text-primary)] aria-pressed:text-[var(--b-bg-page)]"
+            >
+              {n === 0 ? article.exact : n}
+            </button>
+          ))}
+        </div>
+      </figcaption>
+      <p
+        aria-live="polite"
+        className="mt-4 mb-3 text-sm text-[var(--b-text-secondary)]"
+      >
+        <strong className="inline-block whitespace-nowrap text-2xl font-medium tabular-nums text-[var(--b-text-primary)]">
+          {pass}/{comparedPsds.length}
+        </strong>{" "}
+        {limit === 0
+          ? article.pixelPerfect
+          : article.within.replace("{n}", String(limit))}
+      </p>
+      <div aria-hidden className="flex h-8 gap-0.5 sm:gap-1">
+        {comparedPsds.map(({ id, maxDelta }) => (
+          <span
+            key={id}
+            title={id + ".psd · " + maxDelta + "/255"}
+            className={
+              "flex-1 rounded-sm " +
+              (maxDelta === 0
+                ? "bg-emerald-500"
+                : maxDelta <= limit
+                  ? "bg-amber-400"
+                  : "bg-rose-500")
+            }
+          />
+        ))}
+      </div>
+      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        {[
+          [article.exact, exactCount, "bg-emerald-500"],
+          [article.accepted, pass - exactCount, "bg-amber-400"],
+          [article.outside, comparedPsds.length - pass, "bg-rose-500"],
+        ].map(([label, count, color]) => (
+          <span key={label} className="inline-flex items-center gap-1.5">
+            <span aria-hidden className={"size-2 rounded-sm " + color} />
+            {count} {label}
+          </span>
+        ))}
+      </div>
+      <p className="mt-4 mb-0 text-sm leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
+        {article.tiles}{" "}
+        <a
+          className="underline underline-offset-4"
+          href="#psd-blend-and-clipping"
+        >
+          {article.blend}
+        </a>
+      </p>
+    </figure>
+  );
+}
+const exactCount = comparedPsds.filter((row) => row.maxDelta === 0).length;
+
+export function PsdFidelity({
+  studyHref,
+  study = false,
+}: { studyHref?: string; study?: boolean } = {}) {
   return (
     <section
       id="file-compatibility"
-      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+      className={
+        study
+          ? "min-w-0 scroll-mt-32"
+          : "min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+      }
     >
-      <h2 className="m-0 text-2xl font-medium tracking-tight">
+      <h2
+        className={
+          study ? "sr-only" : "m-0 text-2xl font-medium tracking-tight"
+        }
+      >
         {article.psdHeading}
       </h2>
+      {study && <FileGallery files={studyExamples} />}
       <p className="mt-3 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
-        <Highlights text="**Both editors opened all 26 test files.** We could compare 22 pairs of PNGs. Patterns and color adjustments showed the biggest differences. We also tried a layered mountain photo to see how small color shifts look in a real image." />
+        <Highlights text="**Photoshop and PhotoCraft opened all 26 PSDs.** We compared 22 matching-size PNG exports. Three 32-bit files needed tone mapping. Photoshop cropped one artboard to 916 × 984 pixels while PhotoCraft exported the full 1154 × 1061 canvas. The mountain photo is a separate, larger test." />
       </p>
-      <div className="mt-5 lg:max-w-[75%]">
-        <MatchBar
-          name="22 exports compared with Photoshop"
-          labels={["exact matches", "small shifts", "larger differences"]}
-          counts={[
-            psds.filter((row) => row.changedPixels === 0).length,
-            psds.filter((row) => row.changedPixels && row.over8 === 0).length,
-            psds.filter((row) => row.over8).length,
-          ]}
-        />
-      </div>
-      <FileGallery files={[summit, ...files]} />
+      <PixelBenchmark />
+      {!study && <FileGallery files={psdExamples} />}
       <p className="mt-5 lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]">
-        <Highlights text="**Do those differences travel with the file?** We added a blank layer in PhotoCraft and reopened each PSD in Photoshop. All 23 eight-bit images looked identical in Photoshop before and after. This checks what happens when you leave the original layers untouched." />{" "}
+        <Highlights text="**Do the changes survive a round trip?** We added one blank layer in PhotoCraft and left the artwork untouched. Photoshop reopened all 26 saved PSDs. Its before and after exports matched pixel for pixel on all 23 eight-bit files, including the purple square. We didn’t test layer order or position." />{" "}
         <a
           className="underline underline-offset-4"
           href={evidenceUrl.replace(
@@ -233,7 +364,16 @@ export function PsdFidelity() {
         </a>
         {article.decoderResults}
       </p>
-      <FileDetails count={26}>
+      <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm underline underline-offset-4">
+        {studyHref && <a href={studyHref}>{article.fullStudy}</a>}
+        <a download href="/store-preview/samples/psd/results.csv">
+          {article.csv}
+        </a>
+        <a href={evidenceUrl.replace("/README.md", "/psd-import/README.md")}>
+          {article.evidence}
+        </a>
+      </div>
+      <FileDetails count={psds.length}>
         <p className="my-4 lg:max-w-[75%]">{article.psdMethod}</p>
         <table className="w-full table-fixed text-left text-sm">
           <thead>
@@ -249,7 +389,7 @@ export function PsdFidelity() {
                 key={row.id}
                 className="border-t border-[var(--b-border-subtle)]"
               >
-                <td className="py-2 break-words">
+                <td className="py-2 [overflow-wrap:anywhere]">
                   <a href={row.source} className="underline underline-offset-4">
                     {row.id}
                   </a>
@@ -270,12 +410,6 @@ export function PsdFidelity() {
             ))}
           </tbody>
         </table>
-        <a
-          className="mt-4 inline-block underline underline-offset-4"
-          href={evidenceUrl.replace("/README.md", "/psd-import/README.md")}
-        >
-          {article.evidence}
-        </a>
       </FileDetails>
     </section>
   );
@@ -398,7 +532,7 @@ export function DesignFidelity() {
                 key={row.id}
                 className="border-t border-[var(--b-border-subtle)]"
               >
-                <td className="py-2 break-words">
+                <td className="py-2 [overflow-wrap:anywhere]">
                   <a className="underline underline-offset-4" href={row.url}>
                     {row.id}
                   </a>
@@ -428,15 +562,27 @@ const article = {
   seeAll: "See all",
   resultFiles: "files and results",
   psdHeading: "File compatibility · PSD",
+  tolerance: "How closely did PhotoCraft match Photoshop?",
+  limit: "Maximum difference per color channel out of 255",
+  exact: "Exact",
+  accepted: "Within tolerance",
+  outside: "Over tolerance",
+  pixelPerfect: "files matched pixel for pixel.",
+  within: "files differed by at most {n}/255 in any color channel.",
+  tiles:
+    "Each block is one PSD, sorted by its largest color shift. Just 0.86% of the 2,133,510 pixels differed by more than 8 levels. A small area can still change visibly.",
+  blend: "See the purple square that turned red.",
+  fullStudy: "Read the full Photoshop benchmark",
+  csv: "Download all 26 results (CSV)",
   roundTrip: "Round-trip results",
   decoderIntro: "We also ran the files through",
   decoder: "Compositor’s PSD reader",
   decoderResults:
     ". It decoded 23 of 26 and rejected all three 32-bit files. This checks file decoding only.",
   psdMethod:
-    "These small files isolate individual features. We compared PNGs over white and black backgrounds. In the sample comparisons, coral marks pixels where any red, green or blue value differed by more than 8 on either background. Five pairs had smaller differences only. We excluded three higher-depth files and one artboard that exported at different sizes. A match says nothing about whether layers stay editable.",
+    "These small files isolate individual features. We compared PNGs over white and black backgrounds. In the sample comparisons, coral marks pixels where any red, green or blue value differed by more than 8 on either background. The table and coral overlays always use the 8-level cutoff. The control above changes only the file counts. A match says nothing about whether layers stay editable.",
   psdFile: "Source PSD",
-  threshold: "Above threshold",
+  threshold: "Pixels over 8/255",
   evidence: "Test files, code and results",
   figHeading: "File compatibility · FIG",
   figMedian:

@@ -102,11 +102,11 @@ export function DiagramPerformance() {
       }
     >
       <h3 className="my-3 text-lg font-medium">{article.svgTiming}</h3>
-      <TimingChart names={names} rows={actions} />
+      <TimingChart names={names} rows={diagramActions} />
     </TimingSection>
   );
 }
-const actions = [
+export const diagramActions = [
   { task: "First export from text", values: [124.65, 189.1] },
   { task: "Reopen and export", values: [107.0, 10.8] },
   { task: "Recolor borders and export", values: [98.7, 10.5] },

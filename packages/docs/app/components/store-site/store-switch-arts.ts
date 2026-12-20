@@ -80,7 +80,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   autocad: {
-    lead: "CADCraft handles **2D plans and dimensions**. For an AutoCAD team, the bigger test is a shared DWG with linked drawings. A floor plan can look convincing even when an entire electrical layout is missing.",
+    lead: "CADCraft handles **2D plans and dimensions** and lists DWG support through the 2018 file format. Before an AutoCAD team switches, open a copy of a shared DWG with linked drawings. A floor plan can look convincing even when an entire electrical layout is missing.",
     options: {
       cadcraft: {
         fit: "Draw and dimension a 2D plan.",

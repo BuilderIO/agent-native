@@ -42,7 +42,7 @@ it("grades verified feature coverage independently of the other evidence", () =>
   expect(view.queryByRole("link", { name: /Performance/ })).toBeNull();
 });
 
-it("keeps pilot measurements and editorial grades with their own product", () => {
+it("links all three design editors to their timings without ranking incompatible exports", () => {
   const grid = scoreGrid("figma");
   assert.isDefined(grid);
   const view = render(<GroupQuickReview group={grid} slug="figma" />);
@@ -66,12 +66,13 @@ it("keeps pilot measurements and editorial grades with their own product", () =>
       /screenshots?| ms|median|pixel match/i,
     );
     expect(
-      within(card).getByRole("link", { name: /Performance\s*[ABCD]/ }),
-    ).toBeTruthy();
+      // oracle-change: The original used keyboard activation and polling instead of clicks and a file watcher.
+      within(card).getByRole("link", { name: /Performance/ }).textContent,
+    ).toBe("Performance—");
   }
 });
 
-it("weights additional checks only for the documented app and keeps them outside the matrix", () => {
+it("keeps a pair’s additional checks outside the grades in a three-app comparison", () => {
   const grid = scoreGrid("photoshop");
   assert.isDefined(grid);
   const view = render(
@@ -85,7 +86,11 @@ it("weights additional checks only for the documented app and keeps them outside
     original = cards.at(1),
     third = cards.at(2);
   if (!photo || !original || !third) throw new Error("Incomplete comparison");
-  expect(photo.getByLabelText("Feature coverage grade").textContent).toBe("B");
+  // oracle-change: Compositor has no additional checklist here. All three use the core matrix.
+  expect(photo.getByLabelText("Feature coverage grade").textContent).toBe("C");
+  expect(
+    view.getByText("Grading & pricing").closest("details")?.textContent,
+  ).toContain("core features only");
   expect(original.getByLabelText("Feature coverage grade").textContent).toBe(
     "A",
   );
@@ -138,4 +143,35 @@ it("opens pricing and additional checks from the scorecard", () => {
     fireEvent.click(link);
     expect(target.open).toBe(true);
   }
+});
+
+it("uses both sets of documented features for both products in a pair", () => {
+  const view = render(
+    <GroupQuickReview
+      slug="lightroom"
+      group={{
+        apps: ["LightCraft", "Adobe Lightroom"],
+        rows: Array.from({ length: 4 }, (_, i) => ({
+          id: String(i),
+          name: String(i),
+          note: "",
+          sources: [],
+          values: [
+            i === 3 ? "missing" : "verified",
+            i === 3 ? "partial" : "verified",
+          ],
+        })),
+      }}
+    />,
+  );
+  // Core scores of 75% and 87.5% both start at B. The five documented extras
+  // contribute 40% and 100%, respectively, at one quarter weight.
+  expect(
+    view
+      .getAllByRole("article")
+      .map(
+        (card) =>
+          within(card).getByLabelText("Feature coverage grade").textContent,
+      ),
+  ).toEqual(["C", "A"]);
 });

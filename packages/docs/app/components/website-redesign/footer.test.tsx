@@ -69,6 +69,7 @@ describe("Footer", () => {
     expect(hrefOf("Browse all apps")).toBe("/apps/");
     expect(hrefOf("Mods")).toBe("/apps/mods/");
     expect(hrefOf("Open-source alternatives")).toBe("/apps/alternatives/");
+    expect(hrefOf("Open Source Benchmarks")).toBe("/oss-benchmarks/");
     expect(hrefOf("Comparison report")).toBe("/apps/alternatives/report/");
     for (const product of ["Figma", "Photoshop", "Excel"]) {
       expect(hrefOf(product + " alternatives")).toBe(

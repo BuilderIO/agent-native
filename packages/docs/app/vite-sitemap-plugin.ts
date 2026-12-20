@@ -44,6 +44,10 @@ import {
 } from "./components/docs-locale";
 import { isRedirectedDocsPath } from "./components/docs-slug-redirects";
 import {
+  benchmarkIndex,
+  photoshopStudy,
+} from "./components/store-site/benchmark-pages";
+import {
   appsMarkdown,
   buildStorePages,
   buildModPages,
@@ -104,7 +108,12 @@ function siteGeneratorOptions(rootDir: string): AgentWebVitePluginOptions {
     pages: () => buildAgentWebPages(rootDir),
     sitemapGroup: sitemapGroupForPage,
     llmsTxtPages(pages) {
-      const directories = ["/apps/", "/apps/alternatives/", "/apps/mods/"];
+      const directories = [
+        "/apps/",
+        "/apps/alternatives/",
+        benchmarkIndex.path,
+        "/apps/mods/",
+      ];
       return pages
         .filter((page) => !docsLocaleFromSegment(page.path.split("/")[1]))
         .map(({ path, title, description }) => ({
@@ -674,7 +683,7 @@ ${enUS.store.title} ${enUS.store.tagline}
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/skills.tsx")),
     },
     ...buildAlternativesPages(VITE_STORE_SITE),
-    ...(VITE_STORE_SITE === "false" ? [] : [reportPage()]),
+    ...(VITE_STORE_SITE === "false" ? [] : [reportPage(), ...benchmarkPages()]),
     ...buildSiteContentPages(loadSiteContentFromDisk(rootDir)),
     ...docsPages,
     ...localizedDocsPages,
@@ -830,4 +839,45 @@ function reportPage() {
       "",
     ].join("\n"),
   };
+}
+
+function benchmarkPages() {
+  const studyLink =
+    "[Photoshop, PhotoCraft and the Compositor decoder](" +
+    photoshopStudy.path +
+    ")";
+  return [
+    {
+      ...benchmarkIndex,
+      markdown: [
+        "# " + benchmarkIndex.title,
+        "",
+        benchmarkIndex.description,
+        "",
+        "- " + studyLink,
+        "- [All comparison guides](/apps/alternatives/)",
+        "- [Software comparison report](" + reportPath + ")",
+        "",
+      ].join("\n"),
+    },
+    {
+      ...photoshopStudy,
+      markdown: [
+        "# " + photoshopStudy.title,
+        "",
+        photoshopStudy.description,
+        "",
+        "PhotoCraft exported all 26 PSDs. Three 32-bit files needed tone mapping and an artboard produced different image sizes. Of the remaining 22 images, 12 matched Photoshop exactly and 17 were within eight levels per channel. The standalone Compositor decoder read 23 of 26 files.",
+        "",
+        "Photoshop reopened all 26 PhotoCraft saves after a blank layer was added. The 23 eight-bit files rendered identically in Photoshop before and after. This check does not establish that existing layers can still be edited.",
+        "",
+        "On the 145 MiB photo, the Photoshop script recorded a median of 1.42 seconds and PhotoCraft in Chromium recorded 5.59 seconds. Only the browser test waited for a redraw. The timings cannot establish which app responds faster.",
+        "",
+        "[Per-file data (CSV)](/store-preview/samples/psd/results.csv) · [Reproduction instructions](https://github.com/BuilderIO/agent-native/tree/main/packages/docs/scripts/store-evidence/psd-import) · [Photoshop alternatives](/apps/alternatives/photoshop/) · [All benchmarks](" +
+          benchmarkIndex.path +
+          ")",
+        "",
+      ].join("\n"),
+    },
+  ];
 }

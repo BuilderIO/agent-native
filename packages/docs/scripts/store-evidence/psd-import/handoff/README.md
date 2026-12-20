@@ -14,7 +14,7 @@ Why can the [two editors’ exports](../README.md#how-close-were-the-exports) di
 
 First complete the import and export checks in the parent directory. Use a new copy of these scripts and keep the test documents closed between steps.
 
-1. From the parent folder, create `handoff/out`, `handoff/adobe` and `handoff/shots`. Run `node handoff/save.mjs --photocraft /path/to/web-release $(node -p "require('./sources.json').map(row=>row.id).join(' ')")`. The browser enters a layer name, confirms creation and saves a new PSD to the output directory.
-2. Run [reopen.jsx](reopen.jsx) in Photoshop to read each original and its returned copy. The script records layer types recursively and sorts them, so it cannot detect a change in layer order, name or position.
-3. Run [after.jsx](after.jsx) in Photoshop to export the edited copies. As in the original export, we use PNG for the eight-bit inputs.
-4. From this folder run `python3 count.py` and `python3 compare-return.py` to repeat the [structure check](count.py) and [render check](compare-return.py).
+1. From the parent folder, run `node open.mjs --handoff --photocraft /path/to/web-release`. This creates empty `handoff/out`, `handoff/adobe` and `handoff/shots` folders or refuses to reuse their contents. Stop if a download fails. Each saved PSD should contain a new blank layer named Handoff.
+2. Run [reopen.jsx](reopen.jsx) in Photoshop. It writes a fresh log to `out/reopen.tsv` and refuses to overwrite it. The script reads each layer’s name and kind. It sorts layer types, so it cannot detect a change in layer order, name or position.
+3. From this folder, run `node count.ts` with Node.js 24 or newer. The [structure check](count.ts) reads only the new log, checks that each copy predates the log, and writes `out/results.json`. The tracked log and results in this folder describe the published run.
+4. Run [after.jsx](after.jsx) in Photoshop to export the edited copies. As in the original export, we use PNG for the eight-bit inputs. From this folder run `python3 compare-return.py` to repeat the [render check](compare-return.py).

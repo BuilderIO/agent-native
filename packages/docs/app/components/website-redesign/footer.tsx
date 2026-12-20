@@ -5,6 +5,7 @@ import { Link } from "react-router";
 
 import { ARTICLES_BASE, USE_CASES_BASE } from "../../../lib/site-content";
 import { firstPartyAppUrl } from "../deployment-links";
+import { benchmarkIndex } from "../store-site/benchmark-pages";
 import { reportPath } from "../store-site/store-report-shared";
 import {
   useStoreSite,
@@ -63,7 +64,10 @@ function footerColumns(
         { label: t("siteContent.articles"), href: path(ARTICLES_BASE) },
         { label: t("siteContent.useCases"), href: path(USE_CASES_BASE) },
         ...(store && english
-          ? [{ label: "Comparison report", href: path(reportPath) }] // i18n-ignore: the report is published in English only
+          ? [
+              { label: benchmarkIndex.title, href: path(benchmarkIndex.path) },
+              { label: "Comparison report", href: path(reportPath) }, // i18n-ignore: English research pages only.
+            ]
           : []),
         ...(store
           ? ["Figma", "Photoshop", "Excel"].map((product) => ({

@@ -243,9 +243,9 @@ export const questions: Partial<Record<string, Question[]>> = {
   photoshop: [
     [
       "Can I send a PhotoCraft PSD back to someone using Photoshop?",
-      "Yes. **Photoshop reopened all 26 files** after we added a blank layer in PhotoCraft. In a separate test, we replaced a missing font and edited a text layer we’d added in PhotoCraft. The poster’s original lettering was already rasterized. If a client needs to adjust a Smart Filter, check that filter with them before handing over the project.",
-      "See what survived the handoff",
-      "#matrix-psd-handoff",
+      "**Test a copy with the edits your client needs.** Photoshop reopened all 26 PSDs after we added a blank layer in PhotoCraft. We left the artwork untouched. PhotoCraft exported a purple square as red in one PNG, but Photoshop rendered the returned PSD exactly as before.",
+      "See the blend mode example",
+      "#psd-blend-and-clipping",
     ],
     [
       "Is there a free editor that does everything Photoshop does?",
@@ -254,8 +254,8 @@ export const questions: Partial<Record<string, Question[]>> = {
       "#matrix",
     ],
     [
-      "How much longer does a large edit take in PhotoCraft?",
-      "For one 11-layer photo, **about four seconds longer**. Opening the file, inverting a layer and saving a PNG took 5.59 seconds in PhotoCraft and 1.42 seconds in Photoshop on the same Mac. The browser test includes waiting for a visible change. The desktop script doesn’t measure that wait.",
+      "How long did a large edit take in PhotoCraft?",
+      "PhotoCraft took **5.59 seconds** to open an 11-layer photo, invert a layer and save a PNG. The Photoshop script took 1.42 seconds on the same Mac. The browser test includes waiting for a visible change. The desktop script doesn’t measure that wait.",
       "See timings and test conditions",
       "#performance",
     ],

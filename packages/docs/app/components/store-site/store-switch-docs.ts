@@ -264,7 +264,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   excel: {
-    lead: "GridCraft can edit an Excel budget and update its charts. Keep Excel if the workbook runs VBA. Univer Sheets is an embeddable spreadsheet editor. This edition can’t open or save XLSX files.",
+    lead: "GridCraft is a free, open-source Excel alternative for updating budgets and charts. Keep Excel if the workbook runs VBA. Univer Sheets is an embeddable spreadsheet editor. This edition can’t open or save XLSX files.",
     options: {
       gridcraft: {
         fit: "Track a budget with a chart that changes as you edit.",
@@ -288,7 +288,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   powerpoint: {
-    lead: "DeckCraft gives you reusable slide layouts. Open Slide lets you present an interactive React demo. If a client needs to revise the deck in PowerPoint, make sure they can edit a sample slide before rebuilding the rest.",
+    lead: "Both editors are open source. Choose DeckCraft for reusable slide layouts or Open Slide for a live React demo. If a client needs to revise the deck in PowerPoint, make sure they can edit a sample slide before rebuilding the rest.",
     options: {
       deckcraft: {
         fit: "Keep a series of slides consistent with a theme.",
