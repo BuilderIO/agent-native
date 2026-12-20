@@ -747,7 +747,7 @@ const article = {
   seeAll: "See all",
   resultFiles: "files and results",
   psdHeading: "File compatibility · PSD",
-  diagnostics: "Where the exports diverged",
+  diagnostics: "PSD compatibility",
   tolerance: "PSD pixel differences",
   limit: "Maximum difference per color channel out of 255",
   exact: "Exact",

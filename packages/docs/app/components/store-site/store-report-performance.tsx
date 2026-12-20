@@ -35,14 +35,14 @@ const exportsByFormat = ["PNG", "SVG", "PDF", "JPEG"].map((task) => ({
 const copy = {
   guide:
     "In the design and database charts, the dot marks the **median time**. The line spans the fastest and slowest runs. Shorter waits sit farther left. We ran the two design tests on an M4 Max and the database test on an M5. We excluded one warm-up per test.",
-  exportHeading: "Export a storefront design",
+  exportHeading: "Design export",
   exportFinding:
     "For this 1440 × 900 design, **SVG showed the biggest gap**. A typical export took 30 ms in OpenPencil, 63 ms in FigCraft and 459 ms in Figma. For PNG, the two local editors’ medians were just 6 ms apart.",
   exportSetup:
     "We timed seven runs per format from pressing Export until the file appeared on disk. All three ran in Chrome windows. Figma ran online, FigCraft and OpenPencil locally. We used the Space key and repeated folder checks for Figma, clicks and file notifications for the other two. Small gaps may reflect those differences.",
   exportImage: "The Aural headphones storefront used in all three editors",
   exportLink: "Compare the design tools",
-  editHeading: "Turn a layered PSD into a PNG",
+  editHeading: "Layered PSD export",
   editFinding:
     "On a 145 MiB photo, **the two exports looked nearly identical**. Both editors opened the same 11 layers, inverted the top layer and saved the full image. The resulting PNGs differed by at most two levels per color channel out of 255.",
   editSetup:
@@ -51,7 +51,7 @@ const copy = {
   editLink: "Compare the photo editors",
   editTask: "Open, invert and save",
   evidence: "View the trials",
-  sql: "Save the same 20 rows",
+  sql: "CSV export",
   finding:
     "All three tools returned the same regional totals from 100,000 orders. **The numbers matched in all 12 files**, including warm-ups. DBeaver added quotes around column names, which changed the file without changing the data.",
   setup:

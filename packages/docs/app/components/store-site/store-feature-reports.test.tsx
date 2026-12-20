@@ -437,7 +437,13 @@ it("keeps both importers and their pixel differences visible for each design", a
   expect(view.getByText("12.84% diff")).toBeTruthy();
   expect(view.getByText("3.88% diff")).toBeTruthy();
   fireEvent.click(view.getByRole("button", { name: "Shield" }));
-  expect(view.getByText("7.44% diff")).toBeTruthy();
+  expect(window.location.hash).toBe("#fig-openfig-cli-medium-complex");
+  const diff = view.getByRole("button", { name: "FigCraft · 7.44% diff" });
+  fireEvent.click(diff);
+  const tooltip = await view.findByRole("tooltip");
+  expect(tooltip.textContent).toContain("16 out of 255");
+  expect(tooltip.textContent).toContain("Failed (over 5%)");
+  fireEvent.keyDown(document, { key: "Escape" });
   expect(view.getByText("15.78% diff")).toBeTruthy();
   expect(
     view

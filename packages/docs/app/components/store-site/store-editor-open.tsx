@@ -2,7 +2,7 @@ import launches from "../../../scripts/store-evidence/editors/readable/trials.js
 import { evidenceUrl } from "./store-photo-report-data";
 
 const copy = {
-  title: "How soon can you read a large file?", // i18n-ignore: English-only benchmark article.
+  title: "Time to readable text", // i18n-ignore: English-only benchmark article.
   result:
     "In all eight rounds, Lapce, Zed and CodeEdit each showed the first lines before VS Code did. Even the closest gap was over half a second. Lapce and Zed were too close to call.",
   scale: "Median time to readable text · Lower is faster",
