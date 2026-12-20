@@ -1,0 +1,546 @@
+diff --git a/packages/core/src/design-jsx/index.ts b/packages/core/src/design-jsx/index.ts
+index 15af66b..0f86332 100644
+--- a/packages/core/src/design-jsx/index.ts
++++ b/packages/core/src/design-jsx/index.ts
+@@ -5,6 +5,7 @@ export {
+   type RenderPlacement,
+   type RenderPlacementInput
+ } from './placement'
++export { stageStressText } from './preview/stress-text'
+ export { recordJSXPreview } from './preview/picture'
+ export { stageSpecPreview, type NewSpecPreview, type SpecMarkdownPreview } from './preview/spec'
+ export { stageJSXPreview, type StagedJSXPreview } from './preview/stage'
+diff --git a/packages/core/src/design-jsx/preview/stress-text.test.ts b/packages/core/src/design-jsx/preview/stress-text.test.ts
+new file mode 100644
+index 0000000..59c409a
+--- /dev/null
++++ b/packages/core/src/design-jsx/preview/stress-text.test.ts
+@@ -0,0 +1,57 @@
++import { expect, test } from 'bun:test'
++
++import { SceneGraph } from '@open-pencil/scene-graph'
++
++import { installTextMeasurer } from '#core/layout'
++
++import { expandLabel, stageStressText } from './stress-text'
++
++test('expands whole graphemes, preserving prices, line breaks and rich text offsets', () => {
++  const label = expandLabel({
++    text: 'Go 👩‍🎨\nhello',
++    styleRuns: [{ start: 9, length: 5, style: { fontWeight: 700 } }]
++  })!
++  expect([...new Intl.Segmenter().segment(label.text)]).toHaveLength(14)
++  expect(label.text).toContain(' 👩‍🎨\n')
++  const run = label.styleRuns[0]
++  expect(label.text.slice(run.start, run.start + run.length)).toBe(label.text.split('\n')[1])
++  expect(expandLabel({ text: '$24', styleRuns: [] })).toBeNull()
++})
++
++test('lays out a nested frame beside its world bounds without editing its parent or original', () => {
++  const source = new SceneGraph()
++  const page = source.getPages()[0]
++  const parent = source.createNode('FRAME', page.id, { x: 200, y: 100 })
++  const button = source.createNode('FRAME', parent.id, {
++    x: 60,
++    y: 15,
++    width: 110,
++    height: 44,
++    clipsContent: true,
++    layoutMode: 'HORIZONTAL',
++    primaryAxisAlign: 'CENTER',
++    primaryAxisSizing: 'FIXED'
++  })
++  const label = source.createNode('TEXT', button.id, {
++    text: 'Start here',
++    textAutoResize: 'WIDTH_AND_HEIGHT',
++    width: 100,
++    height: 20
++  })
++  const before = structuredClone(source.nodes)
++  const undo = installTextMeasurer((node) => ({ width: node.text.length * 10, height: 20 }))
++  try {
++    const { graph } = stageStressText(source, button)!
++    expect(graph.getNode(button.id)).toMatchObject({
++      parentId: page.id,
++      x: 418,
++      y: 115,
++      width: 110,
++      clipsContent: true
++    })
++    expect(graph.getNode(label.id)).toMatchObject({ width: 140, x: -15 })
++    expect(source.nodes).toEqual(before)
++  } finally {
++    undo()
++  }
++})
+diff --git a/packages/core/src/design-jsx/preview/stress-text.ts b/packages/core/src/design-jsx/preview/stress-text.ts
+new file mode 100644
+index 0000000..ad074a9
+--- /dev/null
++++ b/packages/core/src/design-jsx/preview/stress-text.ts
+@@ -0,0 +1,83 @@
++import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
++import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
++
++import { extractExportGraph } from '#core/io/subgraph'
++import { computeSubtreeLayouts, sizeAutoResizingText } from '#core/layout'
++
++const accents: Record<string, string> = {
++  a: 'á',
++  e: 'é',
++  i: 'í',
++  o: 'ó',
++  u: 'ú',
++  A: 'Á',
++  E: 'É',
++  I: 'Í',
++  O: 'Ó',
++  U: 'Ú'
++}
++const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
++
++export function expandLabel(node: Pick<SceneNode, 'text' | 'styleRuns'>) {
++  const parts = [...graphemes.segment(node.text)]
++  const letters = parts.filter(({ segment }) => /\p{L}/u.test(segment))
++  if (!letters.length) return null
++
++  const extra = Math.max(1, Math.round(parts.length * 0.35))
++  const offsets: number[] = []
++  let text = ''
++  let added = 0
++  let seen = 0
++  for (const { segment, index } of parts) {
++    for (let i = 0; i < segment.length; i++) offsets[index + i] = text.length + i
++    const letter = accents[segment] ?? segment
++    text += letter
++    if (letters[seen]?.index !== index) continue
++    const target = Math.round((++seen * extra) / letters.length)
++    text += letter.repeat(target - added)
++    added = target
++  }
++  offsets[node.text.length] = text.length
++  const styleRuns = node.styleRuns.map((run) => {
++    const start = offsets[run.start] ?? run.start
++    const end = offsets[run.start + run.length] ?? text.length
++    return { ...run, start, length: end - start }
++  })
++  return { text, styleRuns }
++}
++
++export function stageStressText(source: SceneGraph, frame: SceneNode) {
++  const { graph, nodeIds, pageId } = extractExportGraph(source, { scope: 'node', nodeId: frame.id })
++  const copy = graph.getNode(frame.id)
++  if (!copy || !pageId) return null
++  graph.reparentNode(copy.id, pageId)
++  const instances = new Set<string>()
++  for (const { node } of graph.flattenTree(copy.id)) {
++    if (node.type === 'INSTANCE') instances.add(node.id)
++    if (node.type !== 'TEXT') continue
++    const expanded = expandLabel(node)
++    if (expanded)
++      graph.updateNode(node.id, { ...expanded, derivedTextGlyphs: null, derivedTextHeight: null })
++  }
++  sizeAutoResizingText(graph, copy.id)
++  computeSubtreeLayouts(graph, copy.id, instances)
++  if (sizeAutoResizingText(graph, copy.id, true)) computeSubtreeLayouts(graph, copy.id, instances)
++
++  const original = getAxisAlignedWorldBounds(frame, source)
++  const bounds = getAxisAlignedWorldBounds(copy, graph)
++  const rightEdge = original.x + original.width + 48
++  graph.updateNode(copy.id, {
++    x: copy.x + rightEdge - bounds.x,
++    y: copy.y + original.y - bounds.y
++  })
++  return {
++    graph,
++    pageId,
++    nodeIds,
++    renderedIds: nodeIds,
++    left: original.x,
++    top: original.y,
++    right: rightEdge + bounds.width,
++    bottom: original.y + Math.max(original.height, bounds.height)
++  }
++}
+diff --git a/packages/vue/src/i18n/locales/ar/menu.json b/packages/vue/src/i18n/locales/ar/menu.json
+index 579fe7a..c5532ed 100644
+--- a/packages/vue/src/i18n/locales/ar/menu.json
++++ b/packages/vue/src/i18n/locales/ar/menu.json
+@@ -83,6 +83,7 @@
+   "italic": "مائل",
+   "underline": "تسطير",
+   "addLink": "إضافة رابط",
++  "stressText": "اختبار تمدد النص",
+   "strikethrough": "يتوسطه خط",
+   "pasteHere": "لصق هنا",
+   "pasteToReplace": "لصق للاستبدال",
+diff --git a/packages/vue/src/i18n/locales/de/menu.json b/packages/vue/src/i18n/locales/de/menu.json
+index e251f24..fd38d8b 100644
+--- a/packages/vue/src/i18n/locales/de/menu.json
++++ b/packages/vue/src/i18n/locales/de/menu.json
+@@ -48,6 +48,7 @@
+   "italic": "Kursiv",
+   "underline": "Unterstrichen",
+   "addLink": "Link hinzufügen",
++  "stressText": "Textlänge testen",
+   "pasteHere": "Hier einfügen",
+   "pasteToReplace": "Zum Ersetzen einfügen",
+   "copyProperties": "Eigenschaften kopieren",
+diff --git a/packages/vue/src/i18n/locales/es/menu.json b/packages/vue/src/i18n/locales/es/menu.json
+index c170f6e..c96a534 100644
+--- a/packages/vue/src/i18n/locales/es/menu.json
++++ b/packages/vue/src/i18n/locales/es/menu.json
+@@ -46,6 +46,7 @@
+   "italic": "Cursiva",
+   "underline": "Subrayado",
+   "addLink": "Añadir enlace",
++  "stressText": "Probar texto ampliado",
+   "strikethrough": "Tachado",
+   "pasteHere": "Pegar aquí",
+   "pasteToReplace": "Pegar y reemplazar",
+diff --git a/packages/vue/src/i18n/locales/fr/menu.json b/packages/vue/src/i18n/locales/fr/menu.json
+index 33f5b2f..91c027d 100644
+--- a/packages/vue/src/i18n/locales/fr/menu.json
++++ b/packages/vue/src/i18n/locales/fr/menu.json
+@@ -48,6 +48,7 @@
+   "italic": "Italique",
+   "underline": "Souligné",
+   "addLink": "Ajouter un lien",
++  "stressText": "Tester l’allongement du texte",
+   "pasteHere": "Coller ici",
+   "pasteToReplace": "Coller pour remplacer",
+   "copyProperties": "Copier les propriétés",
+diff --git a/packages/vue/src/i18n/locales/it/menu.json b/packages/vue/src/i18n/locales/it/menu.json
+index dfb9751..522449d 100644
+--- a/packages/vue/src/i18n/locales/it/menu.json
++++ b/packages/vue/src/i18n/locales/it/menu.json
+@@ -48,6 +48,7 @@
+   "italic": "Corsivo",
+   "underline": "Sottolineato",
+   "addLink": "Aggiungi collegamento",
++  "stressText": "Prova testo esteso",
+   "pasteHere": "Incolla qui",
+   "pasteToReplace": "Incolla per sostituire",
+   "copyProperties": "Copia proprietà",
+diff --git a/packages/vue/src/i18n/locales/ja/menu.json b/packages/vue/src/i18n/locales/ja/menu.json
+index 6fdb4ee..48883a4 100644
+--- a/packages/vue/src/i18n/locales/ja/menu.json
++++ b/packages/vue/src/i18n/locales/ja/menu.json
+@@ -46,6 +46,7 @@
+   "italic": "斜体",
+   "underline": "下線",
+   "addLink": "リンクを追加",
++  "stressText": "テキストの伸長をテスト",
+   "strikethrough": "打ち消し線",
+   "pasteHere": "ここに貼り付け",
+   "pasteToReplace": "貼り付けて置換",
+diff --git a/packages/vue/src/i18n/locales/ko/menu.json b/packages/vue/src/i18n/locales/ko/menu.json
+index 8d20e91..e98c9a5 100644
+--- a/packages/vue/src/i18n/locales/ko/menu.json
++++ b/packages/vue/src/i18n/locales/ko/menu.json
+@@ -83,6 +83,7 @@
+   "italic": "기울임꼴",
+   "underline": "밑줄",
+   "addLink": "링크 추가",
++  "stressText": "텍스트 길이 테스트",
+   "strikethrough": "취소선",
+   "pasteHere": "여기에 붙여넣기",
+   "pasteToReplace": "붙여넣어 바꾸기",
+diff --git a/packages/vue/src/i18n/locales/pl/menu.json b/packages/vue/src/i18n/locales/pl/menu.json
+index 149b883..671574d 100644
+--- a/packages/vue/src/i18n/locales/pl/menu.json
++++ b/packages/vue/src/i18n/locales/pl/menu.json
+@@ -48,6 +48,7 @@
+   "italic": "Kursywa",
+   "underline": "Podkreślenie",
+   "addLink": "Dodaj odnośnik",
++  "stressText": "Testuj wydłużenie tekstu",
+   "pasteHere": "Wklej tutaj",
+   "pasteToReplace": "Wklej, aby zastąpić",
+   "copyProperties": "Kopiuj właściwości",
+diff --git a/packages/vue/src/i18n/locales/pt-br/menu.json b/packages/vue/src/i18n/locales/pt-br/menu.json
+index 8849296..4626a69 100644
+--- a/packages/vue/src/i18n/locales/pt-br/menu.json
++++ b/packages/vue/src/i18n/locales/pt-br/menu.json
+@@ -81,6 +81,7 @@
+   "italic": "Itálico",
+   "underline": "Sublinhado",
+   "addLink": "Adicionar link",
++  "stressText": "Testar texto expandido",
+   "strikethrough": "Tachado",
+   "pasteHere": "Colar aqui",
+   "pasteToReplace": "Colar para substituir",
+diff --git a/packages/vue/src/i18n/locales/ru/menu.json b/packages/vue/src/i18n/locales/ru/menu.json
+index 938898e..2c071a3 100644
+--- a/packages/vue/src/i18n/locales/ru/menu.json
++++ b/packages/vue/src/i18n/locales/ru/menu.json
+@@ -48,6 +48,7 @@
+   "italic": "Курсив",
+   "underline": "Подчёркнутый",
+   "addLink": "Добавить ссылку",
++  "stressText": "Проверить удлинение текста",
+   "pasteHere": "Вставить сюда",
+   "pasteToReplace": "Вставить для замены",
+   "copyProperties": "Копировать свойства",
+diff --git a/packages/vue/src/i18n/locales/zh-cn/menu.json b/packages/vue/src/i18n/locales/zh-cn/menu.json
+index 77b934f..d1078ae 100644
+--- a/packages/vue/src/i18n/locales/zh-cn/menu.json
++++ b/packages/vue/src/i18n/locales/zh-cn/menu.json
+@@ -48,6 +48,7 @@
+   "italic": "斜体",
+   "underline": "下划线",
+   "addLink": "添加链接",
++  "stressText": "测试文本扩展",
+   "pasteHere": "粘贴到这里",
+   "pasteToReplace": "粘贴并替换",
+   "copyProperties": "复制属性",
+diff --git a/packages/vue/src/i18n/messages/menu.ts b/packages/vue/src/i18n/messages/menu.ts
+index bd24340..40f614f 100644
+--- a/packages/vue/src/i18n/messages/menu.ts
++++ b/packages/vue/src/i18n/messages/menu.ts
+@@ -88,6 +88,7 @@ export const menuMessageDefaults = {
+   italic: 'Italic',
+   underline: 'Underline',
+   addLink: 'Add link',
++  stressText: 'Stress test text',
+   strikethrough: 'Strikethrough',
+ 
+   pasteHere: 'Paste here',
+diff --git a/src/app/editor/session/types.ts b/src/app/editor/session/types.ts
+index 084872d..7b3a56a 100644
+--- a/src/app/editor/session/types.ts
++++ b/src/app/editor/session/types.ts
+@@ -38,6 +38,7 @@ export function createInitialAppEditorState(pageId: string): AppEditorState {
+ }
+ 
+ export type AppEditorState = EditorState & {
++  stopStressText?: () => void
+   showUI: boolean
+   showRulers: boolean
+   showRemoteCursors: boolean
+diff --git a/src/app/editor/stress-text.ts b/src/app/editor/stress-text.ts
+new file mode 100644
+index 0000000..761248c
+--- /dev/null
++++ b/src/app/editor/stress-text.ts
+@@ -0,0 +1,94 @@
++import { effectScope, onScopeDispose, watch } from 'vue'
++
++import type { CanvasKit, SkPicture } from '@open-pencil/canvaskit'
++import { recordJSXPreview, stageStressText } from '@open-pencil/core/design-jsx'
++import type { SceneNode } from '@open-pencil/scene-graph'
++
++import { ownEditorStore, useActiveEditorStoreRef, type EditorStore } from './active-store'
++
++function revealComparison(
++  store: EditorStore,
++  bounds: NonNullable<ReturnType<typeof stageStressText>>
++) {
++  const { left, top, right, bottom, pageId } = bounds
++  const { width, height } = store.getViewportSize()
++  const { panX, panY, zoom } = store.state
++  if (
++    left * zoom + panX >= 0 &&
++    top * zoom + panY >= 0 &&
++    right * zoom + panX <= width &&
++    bottom * zoom + panY <= height
++  )
++    return
++
++  store.zoomToBounds(left, top, right, bottom, { maxZoom: zoom })
++  const { panX: x, panY: y, zoom: z } = store.state
++  const pane = store.activePaneId.value
++  return () => {
++    if (store.state.currentPageId !== pageId || store.activePaneId.value !== pane) return
++    if (store.state.panX !== x || store.state.panY !== y || store.state.zoom !== z) return
++    store.centerOn((width / 2 - panX) / zoom, (height / 2 - panY) / zoom, zoom)
++  }
++}
++
++async function showComparison(store: EditorStore, frame: SceneNode, signal: AbortSignal) {
++  const staged = stageStressText(store.graph, frame)
++  if (!staged) return false
++  const id = crypto.randomUUID()
++  const pictures = new Map<CanvasKit, SkPicture>()
++  const renderers = [...store.canvasRenderers]
++  let restore: (() => void) | undefined
++  signal.addEventListener(
++    'abort',
++    () => {
++      for (const renderer of renderers) renderer.transientPreviews.delete(id)
++      for (const picture of pictures.values()) picture.delete()
++      restore?.()
++      store.requestRepaint()
++    },
++    { once: true }
++  )
++  for (const renderer of renderers) {
++    if (pictures.has(renderer.ck)) continue
++    const picture = await recordJSXPreview(renderer.ck, staged, signal)
++    if (!picture) return false
++    if (signal.aborted) {
++      picture.delete()
++      return false
++    }
++    pictures.set(renderer.ck, picture)
++  }
++  for (const renderer of renderers) {
++    const picture = pictures.get(renderer.ck)
++    if (picture)
++      renderer.transientPreviews.set(id, { graph: store.graph, pageId: staged.pageId, picture })
++  }
++  restore = revealComparison(store, staged)
++  store.requestRepaint()
++  return true
++}
++
++export function toggleStressText(editor: EditorStore) {
++  const store = ownEditorStore(editor)
++  if (store.state.stopStressText) return store.state.stopStressText()
++  const frame = store.selectedNode.value
++  if (frame?.type !== 'FRAME' || !store.renderer) return
++
++  const scope = store.runInScope(() => effectScope())
++  scope?.run(() => {
++    const abort = new AbortController()
++    const stop = () => scope.stop()
++    store.state.stopStressText = stop
++    onScopeDispose(() => {
++      store.state.stopStressText = undefined
++      abort.abort()
++    })
++    watch(
++      [useActiveEditorStoreRef(), () => store.state.currentPageId, () => store.state.sceneVersion],
++      stop
++    )
++    void showComparison(store, frame, abort.signal).then((shown) => {
++      if (!shown) stop()
++    }, stop)
++  })
++}
+diff --git a/src/app/shell/keyboard/registry.ts b/src/app/shell/keyboard/registry.ts
+index 2b11396..e4abbd6 100644
+--- a/src/app/shell/keyboard/registry.ts
++++ b/src/app/shell/keyboard/registry.ts
+@@ -7,6 +7,7 @@ import {
+   copySelectionProperties,
+   pasteClipboardProperties
+ } from '@/app/editor/clipboard/properties'
++import { toggleStressText } from '@/app/editor/stress-text'
+ import { openFindFromKey } from '@/app/editor/find/open'
+ import { requestRenameSelection } from '@/app/editor/selection/rename-dialog'
+ import { stopFollowingOnEscape } from '@/app/presence/registry'
+@@ -31,6 +32,20 @@ export function appShortcuts(options: KeyboardShortcutOptions): EditorShortcut[]
+     return shortcut
+   }
+   return [
++    {
++      id: 'stress-text',
++      keys: menuKeys('stress-text'),
++      run: () => toggleStressText(store)
++    },
++    {
++      id: 'stop-stress-text',
++      keys: 'Escape',
++      run: () => {
++        if (!store.state.stopStressText) return false
++        store.state.stopStressText()
++        return true
++      }
++    },
+     {
+       id: 'copy-properties',
+       keys: menuKeys('copy-properties'),
+diff --git a/src/app/shell/menu/app-menu.ts b/src/app/shell/menu/app-menu.ts
+index a5f121c..0acb422 100644
+--- a/src/app/shell/menu/app-menu.ts
++++ b/src/app/shell/menu/app-menu.ts
+@@ -28,6 +28,7 @@ import type {
+ 
+ import { createPlaceMenuActions } from '@/app/document/io/place'
+ import { useEditorStore } from '@/app/editor/active-store'
++import { toggleStressText } from '@/app/editor/stress-text'
+ import { openSettingsDialog } from '@/app/settings/dialog'
+ import {
+   setCommentsOnCanvas,
+@@ -173,6 +174,7 @@ export function useAppMenu() {
+     'text.italic': 'italic',
+     'text.underline': 'underline',
+     'text.link': 'addLink',
++    'stress-text': 'stressText',
+     'arrange.align-left': 'arrangeAlignLeft',
+     'arrange.align-center': 'arrangeAlignCenter',
+     'arrange.align-right': 'arrangeAlignRight',
+@@ -197,6 +199,7 @@ export function useAppMenu() {
+ 
+   const actions: Partial<Record<string, () => void>> = {
+     ...createTabMenuActions(),
++    'stress-text': () => toggleStressText(store),
+     ...createSaveMenuActions(),
+     ...createPlaceMenuActions(),
+     'export-selection': () => exportSelection('png'),
+@@ -217,6 +220,8 @@ export function useAppMenu() {
+ 
+   function checked(item: AppMenuActionItem): boolean | undefined {
+     switch (item.id) {
++      case 'stress-text':
++        return !!store.state.stopStressText
+       case 'autosave':
+         return store.state.autosaveEnabled
+       case 'profiler':
+@@ -272,6 +277,10 @@ export function useAppMenu() {
+         }
+       case 'view-design-issues':
+         return (value: boolean) => setDesignIssuesOnCanvas(value)
++      case 'stress-text':
++        return (value: boolean) => {
++          if (value !== !!store.state.stopStressText) toggleStressText(store)
++        }
+       case 'view-minimap':
+         return (value: boolean) => setMinimapShown(value)
+       case 'view-comments':
+@@ -295,6 +304,8 @@ export function useAppMenu() {
+ 
+   function disabled(item: AppMenuActionItem): boolean | undefined {
+     switch (item.id) {
++      case 'stress-text':
++        return !store.state.stopStressText && store.selectedNode.value?.type !== 'FRAME'
+       case 'view-split-right':
+       case 'view-split-down':
+         return store.visiblePaneCount.value >= store.panes.maxVisiblePanes
+diff --git a/src/app/shell/menu/schema/text.ts b/src/app/shell/menu/schema/text.ts
+index 7bda4c3..1e1ef82 100644
+--- a/src/app/shell/menu/schema/text.ts
++++ b/src/app/shell/menu/schema/text.ts
+@@ -9,6 +9,8 @@ export const TEXT_MENU: AppMenuGroupSchema = {
+     { id: 'text.bold', label: 'Bold', shortcut: 'Mod+B' },
+     { id: 'text.italic', label: 'Italic', shortcut: 'Mod+I' },
+     { id: 'text.underline', label: 'Underline', shortcut: 'Mod+U' },
+-    { id: 'text.link', label: 'Add link' }
++    { id: 'text.link', label: 'Add link' },
++    { type: 'separator' },
++    { id: 'stress-text', label: 'Stress test text', checkbox: true, shortcut: 'Alt+Shift+T' }
+   ]
+ }
+diff --git a/src/components/shell/AppMenuItems.vue b/src/components/shell/AppMenuItems.vue
+index 09df8d9..4e4ba81 100644
+--- a/src/components/shell/AppMenuItems.vue
++++ b/src/components/shell/AppMenuItems.vue
+@@ -58,6 +58,7 @@ const subMenuCls = useMenuUI({ content: 'min-w-44' })
+     </MenubarSub>
+     <MenubarCheckboxItem
+       v-else-if="isMenuCheckbox(item)"
++      :disabled="menuDisabled(item)"
+       :model-value="menuChecked(item)"
+       :class="menuCls.item"
+       @update:model-value="updateMenuChecked(item, $event as boolean)"
+@@ -66,6 +67,9 @@ const subMenuCls = useMenuUI({ content: 'min-w-44' })
+       <MenubarItemIndicator class="text-surface">
+         <icon-lucide-check class="size-3.5" />
+       </MenubarItemIndicator>
++      <AppShortcutText v-if="!item.separator && item.menuId === 'stress-text'">
++        {{ menuShortcut(item) }}
++      </AppShortcutText>
+     </MenubarCheckboxItem>
+     <MenubarItem
+       v-else

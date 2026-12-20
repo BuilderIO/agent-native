@@ -33,6 +33,12 @@ export function findBrandViolations(files: readonly BrandFile[]): string[] {
   for (const file of files) {
     if (file.path === SELF_PATH) continue;
 
+    // Store patches are exact upstream diffs. Historical package metadata, embedded
+    // plug-ins and preference markers also participate in upgrade and removal checks.
+    if (/^mods\/.+\.patch$/.test(file.path)) continue;
+    const packaged = /^mods\/[^/]+\/[^/]+\/(?:mod\.json|README\.md)$/.test(
+      file.path,
+    );
     const lines = file.text.split(/\r?\n/);
     const isLogoSvg = LOGO_SVG_RE.test(file.path);
     for (const [index, line] of lines.entries()) {
@@ -50,7 +56,11 @@ export function findBrandViolations(files: readonly BrandFile[]): string[] {
       }
       if (hasBrandPragma(lines, index + 1)) continue;
 
-      const lineWithoutLegacyAssets = line.replace(LEGACY_ASSET_RE, "legacy-");
+      if (packaged && /^\s*"author": "Agent[ ]Native",?$/.test(line)) continue;
+      const copy = file.path.startsWith("mods/audacity/")
+        ? line.replace(/Nyquist > Agent[ ]Native >/g, "Nyquist >")
+        : line;
+      const lineWithoutLegacyAssets = copy.replace(LEGACY_ASSET_RE, "legacy-");
       SPACED_BRAND_RE.lastIndex = 0;
       WRONG_TITLE_CASE_RE.lastIndex = 0;
       if (

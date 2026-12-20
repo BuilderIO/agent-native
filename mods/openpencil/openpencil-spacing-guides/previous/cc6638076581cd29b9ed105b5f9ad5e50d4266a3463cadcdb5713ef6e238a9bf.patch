@@ -1,0 +1,762 @@
+diff --git a/src/components/EditorCanvas.vue b/src/components/EditorCanvas.vue
+index d1e8cbd..303ccb6 100644
+--- a/src/components/EditorCanvas.vue
++++ b/src/components/EditorCanvas.vue
+@@ -43,6 +43,7 @@ import { appPreferences } from '@/app/settings/preferences/store'
+ import CanvasEyedropperLoupe from '@/components/canvas/CanvasEyedropperLoupe.vue'
+ import CanvasMinimap from '@/components/canvas/minimap/CanvasMinimap.vue'
+ import CommentsLayer from '@/components/comments/CommentsLayer.vue'
++import SpacingGuidesOverlay from '@/mods/spacing-guides/SpacingGuidesOverlay.vue'
+ import IssueMarkerTooltip from '@/components/design-check/IssueMarkerTooltip.vue'
+ import SelectionToolbar from '@/components/figjam/SelectionToolbar.vue'
+ import PreparationOverlay from '@/components/preparation/canvas/PreparationOverlay.vue'
+@@ -422,6 +423,7 @@ const cursor = computed(() =>
+           @stop="followView.stop"
+         />
+         <CommentsLayer v-if="isActivePane" :canvas-el="canvasRef" :drawn="drawnView" />
++        <SpacingGuidesOverlay v-if="isActivePane" :view="overlayView" />
+         <CanvasMinimap v-if="minimapShown" :view="paneView" :area="area" />
+         <PreparationOverlay
+           v-if="store.state.preparation && store.state.preparation.kind !== 'font-retry'"
+diff --git a/src/mods/spacing-guides/SpacingGuidesOverlay.vue b/src/mods/spacing-guides/SpacingGuidesOverlay.vue
+new file mode 100644
+index 0000000..c46fa39
+--- /dev/null
++++ b/src/mods/spacing-guides/SpacingGuidesOverlay.vue
+@@ -0,0 +1,388 @@
++<script setup lang="ts">
++import { useEventListener } from '@vueuse/core'
++import { computed, ref } from 'vue'
++
++import type { ViewportTransform } from '@open-pencil/core/geometry'
++import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
++import { computeBounds } from '@open-pencil/scene-graph/geometry'
++import type { Rect } from '@open-pencil/scene-graph/primitives'
++
++import { useEditorStore } from '@/app/editor/active-store'
++
++import {
++  computeRedlineGuides,
++  findNearestSibling,
++  formatPx,
++  tailwindSpacingToken,
++  type GuideExtension,
++  type RedlineSegment,
++  type SpacingCandidate
++} from './geometry'
++
++const { view } = defineProps<{
++  view: ViewportTransform
++}>()
++
++const store = useEditorStore()
++const altHeld = ref(false)
++const pinned = ref(false)
++
++const active = computed(() => altHeld.value || pinned.value)
++
++function isTypingTarget(target: EventTarget | null): boolean {
++  if (!(target instanceof HTMLElement)) return false
++  const tag = target.tagName
++  return tag === 'INPUT' || tag === 'TEXTAREA' || target.isContentEditable
++}
++
++useEventListener(window, 'keydown', (event: KeyboardEvent) => {
++  if (event.key === 'Alt') {
++    altHeld.value = true
++  }
++  if (
++    event.altKey &&
++    event.shiftKey &&
++    event.code === 'KeyR' &&
++    !isTypingTarget(event.target)
++  ) {
++    event.preventDefault()
++    pinned.value = !pinned.value
++  }
++})
++
++useEventListener(window, 'keyup', (event: KeyboardEvent) => {
++  if (event.key === 'Alt') {
++    altHeld.value = false
++  }
++})
++
++useEventListener(window, 'blur', () => {
++  altHeld.value = false
++})
++
++function toScreenX(wx: number): number {
++  return wx * view.zoom + view.panX
++}
++
++function toScreenY(wy: number): number {
++  return wy * view.zoom + view.panY
++}
++
++function rectToScreen(rect: Rect) {
++  const x = toScreenX(rect.x)
++  const y = toScreenY(rect.y)
++  return {
++    x,
++    y,
++    width: rect.width * view.zoom,
++    height: rect.height * view.zoom
++  }
++}
++
++interface ScreenSegment {
++  id: string
++  x1: number
++  y1: number
++  x2: number
++  y2: number
++  labelX: number
++  labelY: number
++  axis: 'x' | 'y'
++  label: string
++  role: 'gap' | 'padding'
++  value: number
++}
++
++interface ScreenExtension {
++  id: string
++  x1: number
++  y1: number
++  x2: number
++  y2: number
++}
++
++function projectSegments(segments: readonly RedlineSegment[]): ScreenSegment[] {
++  return segments.map((seg) => {
++    if (seg.axis === 'x') {
++      const x1 = toScreenX(seg.from)
++      const x2 = toScreenX(seg.to)
++      const y = toScreenY(seg.cross)
++      return {
++        id: seg.id,
++        x1,
++        y1: y,
++        x2,
++        y2: y,
++        labelX: (x1 + x2) / 2,
++        labelY: y,
++        axis: 'x',
++        label: seg.label,
++        role: seg.role,
++        value: seg.value
++      }
++    }
++    const x = toScreenX(seg.cross)
++    const y1 = toScreenY(seg.from)
++    const y2 = toScreenY(seg.to)
++    // Shift bottom-padding pill slightly toward the parent edge so it clears the native W x H badge.
++    const ratio = seg.id === 'pad-bottom' && y2 - y1 >= 28 ? 0.68 : 0.5
++    return {
++      id: seg.id,
++      x1: x,
++      y1,
++      x2: x,
++      y2,
++      labelX: x,
++      labelY: y1 + (y2 - y1) * ratio,
++      axis: 'y',
++      label: seg.label,
++      role: seg.role,
++      value: seg.value
++    }
++  })
++}
++
++function projectExtensions(extensions: readonly GuideExtension[]): ScreenExtension[] {
++  return extensions.map((ext) => ({
++    id: ext.id,
++    x1: toScreenX(ext.x1),
++    y1: toScreenY(ext.y1),
++    x2: toScreenX(ext.x2),
++    y2: toScreenY(ext.y2)
++  }))
++}
++
++const inspection = computed(() => {
++  void store.state.sceneVersion
++  if (!active.value) return null
++
++  const selectedIds = store.state.selectedIds
++  if (selectedIds.size === 0) return null
++
++  const graph = store.graph
++  const selectedNodes = [...selectedIds]
++    .map((id) => graph.getNode(id))
++    .filter((node): node is NonNullable<typeof node> => Boolean(node))
++  if (selectedNodes.length === 0) return null
++
++  const sourceRect = computeBounds(
++    selectedNodes.map((node) => getAxisAlignedWorldBounds(node, graph))
++  )
++  const sourceLabel =
++    selectedNodes.length === 1 ? selectedNodes[0].name || selectedNodes[0].type : `${selectedNodes.length} layers`
++
++  const hoveredId = store.state.hoveredNodeId
++  const hoveredNode = hoveredId && !selectedIds.has(hoveredId) ? graph.getNode(hoveredId) : null
++
++  const allSegments: RedlineSegment[] = []
++  const allExtensions: GuideExtension[] = []
++  const targetBoxes: Rect[] = []
++  let targetLabel = ''
++
++  if (hoveredNode) {
++    const targetRect = getAxisAlignedWorldBounds(hoveredNode, graph)
++    const result = computeRedlineGuides(sourceRect, targetRect)
++    allSegments.push(...result.segments)
++    allExtensions.push(...result.extensions)
++    targetBoxes.push(targetRect)
++    targetLabel = hoveredNode.name || hoveredNode.type
++  } else {
++    const first = selectedNodes[0]
++    const parent = first.parentId ? graph.getNode(first.parentId) : null
++    const parentIsContainer = parent && parent.type !== 'CANVAS' && parent.type !== 'DOCUMENT'
++
++    if (parentIsContainer) {
++      const parentRect = getAxisAlignedWorldBounds(parent, graph)
++      const parentGuides = computeRedlineGuides(sourceRect, parentRect)
++      allSegments.push(...parentGuides.segments)
++      allExtensions.push(...parentGuides.extensions)
++      targetBoxes.push(parentRect)
++      targetLabel = parent.name || parent.type
++    }
++
++    const siblingParentId = first.parentId ?? store.state.currentPageId
++    const siblingParent = graph.getNode(siblingParentId)
++    const siblings: SpacingCandidate[] = (siblingParent?.childIds ?? [])
++      .filter((id) => !selectedIds.has(id))
++      .map((id) => graph.getNode(id))
++      .filter((node): node is NonNullable<typeof node> => Boolean(node && node.visible))
++      .map((node) => ({
++        id: node.id,
++        name: node.name || node.type,
++        rect: getAxisAlignedWorldBounds(node, graph)
++      }))
++
++    const nearest = findNearestSibling(sourceRect, siblings)
++    if (nearest) {
++      const sibGuides = computeRedlineGuides(sourceRect, nearest.rect)
++      for (const seg of sibGuides.segments) {
++        allSegments.push({ ...seg, id: `sib-${seg.id}` })
++      }
++      for (const ext of sibGuides.extensions) {
++        allExtensions.push({ ...ext, id: `sib-${ext.id}` })
++      }
++      targetBoxes.push(nearest.rect)
++      targetLabel = targetLabel ? `${targetLabel} & ${nearest.name}` : nearest.name
++    }
++  }
++
++  const hudGaps = allSegments.slice(0, 4).map((seg) => ({
++    id: seg.id,
++    prefix:
++      seg.id.includes('top')
++        ? 'T'
++        : seg.id.includes('right')
++          ? 'R'
++          : seg.id.includes('bottom')
++            ? 'B'
++            : seg.id.includes('left')
++              ? 'L'
++              : seg.axis.toUpperCase(),
++    px: `${seg.label}px`,
++    tw: tailwindSpacingToken(seg.value)
++  }))
++
++  return {
++    sourceLabel,
++    targetLabel,
++    width: formatPx(sourceRect.width),
++    height: formatPx(sourceRect.height),
++    sourceScreen: rectToScreen(sourceRect),
++    targetScreens: targetBoxes.map(rectToScreen),
++    segments: projectSegments(allSegments),
++    extensions: projectExtensions(allExtensions),
++    hudGaps
++  }
++})
++</script>
++
++<template>
++  <div class="pointer-events-none absolute inset-0 z-30 overflow-hidden select-none">
++    <svg
++      v-if="inspection"
++      data-test-id="spacing-guides-svg"
++      class="absolute inset-0 size-full overflow-visible"
++    >
++      <rect
++        v-for="(box, index) in inspection.targetScreens"
++        :key="`target-${index}`"
++        :x="box.x"
++        :y="box.y"
++        :width="box.width"
++        :height="box.height"
++        fill="none"
++        stroke="#F24E1E"
++        stroke-width="1"
++        stroke-dasharray="3 3"
++        stroke-opacity="0.8"
++      />
++      <rect
++        :x="inspection.sourceScreen.x"
++        :y="inspection.sourceScreen.y"
++        :width="inspection.sourceScreen.width"
++        :height="inspection.sourceScreen.height"
++        fill="none"
++        stroke="#F24E1E"
++        stroke-width="1.25"
++      />
++      <line
++        v-for="ext in inspection.extensions"
++        :key="ext.id"
++        :x1="ext.x1"
++        :y1="ext.y1"
++        :x2="ext.x2"
++        :y2="ext.y2"
++        stroke="#F24E1E"
++        stroke-width="1"
++        stroke-dasharray="3 3"
++        stroke-opacity="0.7"
++      />
++      <g v-for="seg in inspection.segments" :key="seg.id">
++        <line
++          :x1="seg.x1"
++          :y1="seg.y1"
++          :x2="seg.x2"
++          :y2="seg.y2"
++          stroke="#F24E1E"
++          stroke-width="1.25"
++        />
++        <template v-if="seg.axis === 'x'">
++          <line :x1="seg.x1" :y1="seg.y1 - 4" :x2="seg.x1" :y2="seg.y1 + 4" stroke="#F24E1E" stroke-width="1.25" />
++          <line :x1="seg.x2" :y1="seg.y2 - 4" :x2="seg.x2" :y2="seg.y2 + 4" stroke="#F24E1E" stroke-width="1.25" />
++        </template>
++        <template v-else>
++          <line :x1="seg.x1 - 4" :y1="seg.y1" :x2="seg.x1 + 4" :y2="seg.y1" stroke="#F24E1E" stroke-width="1.25" />
++          <line :x1="seg.x2 - 4" :y1="seg.y2" :x2="seg.x2 + 4" :y2="seg.y2" stroke="#F24E1E" stroke-width="1.25" />
++        </template>
++        <g :transform="`translate(${seg.labelX}, ${seg.labelY})`">
++          <rect
++            :x="-(Math.max(seg.label.length * 6.5 + 10, 22)) / 2"
++            y="-9"
++            :width="Math.max(seg.label.length * 6.5 + 10, 22)"
++            height="18"
++            rx="4"
++            fill="#F24E1E"
++          />
++          <text
++            x="0"
++            y="4"
++            text-anchor="middle"
++            fill="#FFFFFF"
++            font-size="11"
++            font-weight="600"
++            font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
++          >
++            {{ seg.label }}
++          </text>
++        </g>
++      </g>
++    </svg>
++
++    <div
++      v-if="inspection"
++      data-test-id="spacing-guides-hud"
++      style="background: rgba(24, 24, 27, 0.94); color: #fafafa; border: 1px solid rgba(242, 78, 30, 0.45);"
++      class="pointer-events-none absolute bottom-16 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-lg px-3 py-1.5 text-xs whitespace-nowrap shadow-lg"
++    >
++      <span style="background: #f24e1e;" class="inline-block size-2 shrink-0 rounded-full" />
++      <span style="color: #ffffff;" class="max-w-36 truncate font-medium">{{ inspection.sourceLabel }}</span>
++      <span style="color: #a1a1aa;" class="font-mono text-[11px]">
++        {{ inspection.width }} x {{ inspection.height }}
++      </span>
++      <template v-if="inspection.targetLabel">
++        <span style="color: #52525b;">|</span>
++        <span style="color: #d4d4d8;" class="max-w-44 truncate">{{ inspection.targetLabel }}</span>
++      </template>
++      <div v-if="inspection.hudGaps.length > 0" class="flex items-center gap-1.5">
++        <span
++          v-for="gap in inspection.hudGaps"
++          :key="gap.id"
++          style="background: rgba(242, 78, 30, 0.22); color: #ff8c69;"
++          class="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold"
++        >
++          <span>{{ gap.prefix }} {{ gap.px }}</span>
++          <span v-if="gap.tw" style="color: #e4e4e7;" class="text-[10px] font-normal">({{ gap.tw }})</span>
++        </span>
++      </div>
++    </div>
++
++    <button
++      type="button"
++      data-test-id="spacing-guides-toggle"
++      :aria-pressed="pinned"
++      title="Smart Spacing & Redlines (hold Alt/Option or press Alt+Shift+R to lock)"
++      :style="
++        active
++          ? 'background: #f24e1e; color: #ffffff; border: 1px solid #f24e1e;'
++          : 'background: rgba(24, 24, 27, 0.9); color: #f4f4f5; border: 1px solid rgba(82, 82, 91, 0.8);'
++      "
++      class="pointer-events-auto absolute top-7 right-3 flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium shadow-sm transition-opacity hover:opacity-95"
++      @click="pinned = !pinned"
++    >
++      <svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
++        <path d="M2 4v8M14 4v8M2 8h12" stroke-linecap="round" />
++      </svg>
++      <span>{{ pinned ? 'Redlines On' : 'Redlines' }}</span>
++    </button>
++  </div>
++</template>
+diff --git a/src/mods/spacing-guides/__tests__/geometry.test.ts b/src/mods/spacing-guides/__tests__/geometry.test.ts
+new file mode 100644
+index 0000000..75316f1
+--- /dev/null
++++ b/src/mods/spacing-guides/__tests__/geometry.test.ts
+@@ -0,0 +1,60 @@
++import { describe, expect, it } from 'bun:test'
++
++import {
++  computeRedlineGuides,
++  findNearestSibling,
++  formatPx,
++  tailwindSpacingToken
++} from '../geometry'
++
++describe('computeRedlineGuides', () => {
++  it('measures all four padding edges when source is inside its parent frame', () => {
++    const parent = { x: 0, y: 0, width: 400, height: 300 }
++    const child = { x: 24, y: 16, width: 200, height: 80 }
++    const { segments, extensions } = computeRedlineGuides(child, parent)
++    expect(extensions).toEqual([])
++    expect(segments.map((s) => [s.id, s.value])).toEqual([
++      ['pad-left', 24],
++      ['pad-right', 176],
++      ['pad-top', 16],
++      ['pad-bottom', 204]
++    ])
++  })
++
++  it('measures direct horizontal gap between aligned sibling cards without extensions', () => {
++    const a = { x: 40, y: 80, width: 120, height: 64 }
++    const b = { x: 184, y: 80, width: 120, height: 64 }
++    const { segments, extensions } = computeRedlineGuides(a, b)
++    expect(extensions).toEqual([])
++    expect(segments).toHaveLength(1)
++    expect(segments[0]).toMatchObject({ axis: 'x', value: 24, label: '24' })
++  })
++
++  it('adds dashed alignment extensions for diagonally offset layers', () => {
++    const a = { x: 0, y: 0, width: 100, height: 50 }
++    const b = { x: 140, y: 90, width: 100, height: 50 }
++    const { segments, extensions } = computeRedlineGuides(a, b)
++    expect(segments.map((s) => [s.axis, s.value])).toEqual([
++      ['x', 40],
++      ['y', 40]
++    ])
++    expect(extensions).toHaveLength(2)
++  })
++
++  it('picks the nearest aligned sibling ahead of farther layers', () => {
++    const source = { x: 0, y: 0, width: 100, height: 40 }
++    const nearest = findNearestSibling(source, [
++      { id: 'far', name: 'Far', rect: { x: 300, y: 0, width: 100, height: 40 } },
++      { id: 'near', name: 'Near', rect: { x: 120, y: 0, width: 100, height: 40 } }
++    ])
++    expect(nearest?.id).toBe('near')
++  })
++
++  it('formats pixels and 4px grid Tailwind spacing tokens cleanly', () => {
++    expect(formatPx(24)).toBe('24')
++    expect(formatPx(12.5)).toBe('12.5')
++    expect(tailwindSpacingToken(24)).toBe('6')
++    expect(tailwindSpacingToken(16)).toBe('4')
++    expect(tailwindSpacingToken(13)).toBeNull()
++  })
++})
+diff --git a/src/mods/spacing-guides/geometry.ts b/src/mods/spacing-guides/geometry.ts
+new file mode 100644
+index 0000000..ed0e834
+--- /dev/null
++++ b/src/mods/spacing-guides/geometry.ts
+@@ -0,0 +1,276 @@
++import type { Rect } from '@open-pencil/scene-graph/primitives'
++
++export interface RedlineSegment {
++  readonly id: string
++  readonly axis: 'x' | 'y'
++  readonly from: number
++  readonly to: number
++  readonly cross: number
++  readonly value: number
++  readonly label: string
++  readonly role: 'gap' | 'padding'
++}
++
++export interface GuideExtension {
++  readonly id: string
++  readonly x1: number
++  readonly y1: number
++  readonly x2: number
++  readonly y2: number
++}
++
++export interface RedlineResult {
++  readonly segments: RedlineSegment[]
++  readonly extensions: GuideExtension[]
++}
++
++export interface SpacingCandidate {
++  readonly id: string
++  readonly name: string
++  readonly rect: Rect
++}
++
++const EPSILON = 0.25
++
++function center(start: number, size: number): number {
++  return start + size / 2
++}
++
++function overlapRange(aStart: number, aEnd: number, bStart: number, bEnd: number): [number, number] | null {
++  const lo = Math.max(aStart, bStart)
++  const hi = Math.min(aEnd, bEnd)
++  return hi >= lo ? [lo, hi] : null
++}
++
++export function formatPx(value: number): string {
++  const rounded = Math.round(value * 10) / 10
++  if (Math.abs(rounded - Math.round(rounded)) < 0.05) {
++    return String(Math.round(rounded))
++  }
++  return rounded.toFixed(1)
++}
++
++export function tailwindSpacingToken(px: number): string | null {
++  const rounded = Math.round(px)
++  if (rounded <= 0 || Math.abs(px - rounded) > 0.25) return null
++  if (rounded % 4 === 0) return String(rounded / 4)
++  if (rounded % 2 === 0 && rounded <= 14) return String(rounded / 4)
++  return null
++}
++
++export function isContainedInside(inner: Rect, outer: Rect): boolean {
++  return (
++    inner.x >= outer.x - EPSILON &&
++    inner.y >= outer.y - EPSILON &&
++    inner.x + inner.width <= outer.x + outer.width + EPSILON &&
++    inner.y + inner.height <= outer.y + outer.height + EPSILON
++  )
++}
++
++export function computeRedlineGuides(source: Rect, target: Rect): RedlineResult {
++  const segments: RedlineSegment[] = []
++  const extensions: GuideExtension[] = []
++
++  const sRight = source.x + source.width
++  const sBottom = source.y + source.height
++  const tRight = target.x + target.width
++  const tBottom = target.y + target.height
++
++  if (isContainedInside(source, target)) {
++    const midY = center(source.y, source.height)
++    const midX = center(source.x, source.width)
++    const left = source.x - target.x
++    const right = tRight - sRight
++    const top = source.y - target.y
++    const bottom = tBottom - sBottom
++
++    if (left > EPSILON) {
++      segments.push({
++        id: 'pad-left',
++        axis: 'x',
++        from: target.x,
++        to: source.x,
++        cross: midY,
++        value: left,
++        label: formatPx(left),
++        role: 'padding'
++      })
++    }
++    if (right > EPSILON) {
++      segments.push({
++        id: 'pad-right',
++        axis: 'x',
++        from: sRight,
++        to: tRight,
++        cross: midY,
++        value: right,
++        label: formatPx(right),
++        role: 'padding'
++      })
++    }
++    if (top > EPSILON) {
++      segments.push({
++        id: 'pad-top',
++        axis: 'y',
++        from: target.y,
++        to: source.y,
++        cross: midX,
++        value: top,
++        label: formatPx(top),
++        role: 'padding'
++      })
++    }
++    if (bottom > EPSILON) {
++      segments.push({
++        id: 'pad-bottom',
++        axis: 'y',
++        from: sBottom,
++        to: tBottom,
++        cross: midX,
++        value: bottom,
++        label: formatPx(bottom),
++        role: 'padding'
++      })
++    }
++    return { segments, extensions }
++  }
++
++  if (isContainedInside(target, source)) {
++    return computeRedlineGuides(target, source)
++  }
++
++  const yOverlap = overlapRange(source.y, sBottom, target.y, tBottom)
++  const xOverlap = overlapRange(source.x, sRight, target.x, tRight)
++
++  // Horizontal distance between separated edges
++  if (sRight <= target.x + EPSILON) {
++    const gap = target.x - sRight
++    if (gap > EPSILON) {
++      const crossY = yOverlap ? (yOverlap[0] + yOverlap[1]) / 2 : center(source.y, source.height)
++      segments.push({
++        id: 'gap-right',
++        axis: 'x',
++        from: sRight,
++        to: target.x,
++        cross: crossY,
++        value: gap,
++        label: formatPx(gap),
++        role: 'gap'
++      })
++      if (!yOverlap) {
++        const targetEdgeY = crossY < target.y ? target.y : tBottom
++        extensions.push({
++          id: 'ext-right',
++          x1: target.x,
++          y1: crossY,
++          x2: target.x,
++          y2: targetEdgeY
++        })
++      }
++    }
++  } else if (tRight <= source.x + EPSILON) {
++    const gap = source.x - tRight
++    if (gap > EPSILON) {
++      const crossY = yOverlap ? (yOverlap[0] + yOverlap[1]) / 2 : center(source.y, source.height)
++      segments.push({
++        id: 'gap-left',
++        axis: 'x',
++        from: tRight,
++        to: source.x,
++        cross: crossY,
++        value: gap,
++        label: formatPx(gap),
++        role: 'gap'
++      })
++      if (!yOverlap) {
++        const targetEdgeY = crossY < target.y ? target.y : tBottom
++        extensions.push({
++          id: 'ext-left',
++          x1: tRight,
++          y1: crossY,
++          x2: tRight,
++          y2: targetEdgeY
++        })
++      }
++    }
++  }
++
++  // Vertical distance between separated edges
++  if (sBottom <= target.y + EPSILON) {
++    const gap = target.y - sBottom
++    if (gap > EPSILON) {
++      const crossX = xOverlap ? (xOverlap[0] + xOverlap[1]) / 2 : center(source.x, source.width)
++      segments.push({
++        id: 'gap-bottom',
++        axis: 'y',
++        from: sBottom,
++        to: target.y,
++        cross: crossX,
++        value: gap,
++        label: formatPx(gap),
++        role: 'gap'
++      })
++      if (!xOverlap) {
++        const targetEdgeX = crossX < target.x ? target.x : tRight
++        extensions.push({
++          id: 'ext-bottom',
++          x1: crossX,
++          y1: target.y,
++          x2: targetEdgeX,
++          y2: target.y
++        })
++      }
++    }
++  } else if (tBottom <= source.y + EPSILON) {
++    const gap = source.y - tBottom
++    if (gap > EPSILON) {
++      const crossX = xOverlap ? (xOverlap[0] + xOverlap[1]) / 2 : center(source.x, source.width)
++      segments.push({
++        id: 'gap-top',
++        axis: 'y',
++        from: tBottom,
++        to: source.y,
++        cross: crossX,
++        value: gap,
++        label: formatPx(gap),
++        role: 'gap'
++      })
++      if (!xOverlap) {
++        const targetEdgeX = crossX < target.x ? target.x : tRight
++        extensions.push({
++          id: 'ext-top',
++          x1: crossX,
++          y1: tBottom,
++          x2: targetEdgeX,
++          y2: tBottom
++        })
++      }
++    }
++  }
++
++  return { segments, extensions }
++}
++
++/** Find the closest non-overlapping sibling along either axis so redlines show neighbor spacing automatically. */
++export function findNearestSibling(
++  source: Rect,
++  siblings: readonly SpacingCandidate[]
++): SpacingCandidate | null {
++  let best: SpacingCandidate | null = null
++  let bestDist = Infinity
++
++  for (const candidate of siblings) {
++    const dx = Math.max(0, candidate.rect.x - (source.x + source.width), source.x - (candidate.rect.x + candidate.rect.width))
++    const dy = Math.max(0, candidate.rect.y - (source.y + source.height), source.y - (candidate.rect.y + candidate.rect.height))
++    if (dx <= EPSILON && dy <= EPSILON) continue
++    // Prefer aligned siblings (overlapping on the cross axis) over diagonal ones
++    const aligned = dx <= EPSILON || dy <= EPSILON
++    const dist = Math.hypot(dx, dy) + (aligned ? 0 : 120)
++    if (dist < bestDist) {
++      bestDist = dist
++      best = candidate
++    }
++  }
++
++  return best
++}

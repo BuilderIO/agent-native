@@ -5,6 +5,7 @@ import { stripVTControlCharacters } from "node:util";
 import { check, Failure } from "./runtime.ts";
 
 export const skillNames = [
+  "an-mod",
   "an-install",
   "an-mod-add",
   "an-mod-search",

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "mixxx",
+  "name": "Mixxx",
+  "license": {
+    "spdx": "GPL-2.0-or-later",
+    "url": "https://github.com/mixxxdj/mixxx/blob/3ebac449e7e5fe2a0186596657696e87ce8b0e56/LICENSE"
+  },
+  "upstream": {
+    "repository": "https://github.com/mixxxdj/mixxx",
+    "tag": "2.5.6",
+    "commit": "3ebac449e7e5fe2a0186596657696e87ce8b0e56",
+    "macosDmg": {
+      "url": "https://downloads.mixxx.org/releases/2.5.6/mixxx-2.5.6-macosarm.dmg",
+      "sha256": "f724cd8b0048a60963f11694acbffb2438a89c1cf732117559ac3031f8486e27",
+      "bytes": 65741985,
+      "bundleName": "Mixxx.app",
+      "bundleId": "org.mixxx.mixxx",
+      "shortVersion": "2.5.6",
+      "executableName": "Mixxx",
+      "teamId": "JBLRSP95FC",
+      "checksumSource": "https://downloads.mixxx.org/releases/2.5.6/mixxx-2.5.6-macosarm.dmg.sha256sum",
+      "teamSource": "https://github.com/Installomator/Installomator/blob/ccfadd2c5e4161318d99276252d6dc14917dfb03/fragments/labels/mixxx.sh"
+    }
+  },
+  "storeMods": [
+    { "id": "classic-meters", "defaultEnabled": false, "arguments": ["--enable-legacy-vumeter"] },
+    {
+      "id": "large-controls",
+      "defaultEnabled": false,
+      "environment": { "QT_SCALE_FACTOR": "1.25" }
+    }
+  ]
+}

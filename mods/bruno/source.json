@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "bruno",
+  "name": "Bruno",
+  "license": { "spdx": "MIT", "url": "https://github.com/usebruno/bruno/blob/v4.4.0/license.md" },
+  "upstream": {
+    "repository": "https://github.com/usebruno/bruno",
+    "tag": "v4.4.0",
+    "commit": "8a7a9148167d7e8214eaaa2a52f493bc8aa79a36",
+    "macosArm64Dmg": {
+      "url": "https://github.com/usebruno/bruno/releases/download/v4.4.0/bruno_4.4.0_arm64_mac.dmg",
+      "sha256": "b9e7a4d8a371578116c67c20ae2892e840324d58be5a0407b2623701dd40f2a3",
+      "bytes": 183254552,
+      "bundleName": "Bruno.app",
+      "executableName": "Bruno",
+      "bundleId": "com.usebruno.app",
+      "teamId": "W7LPPWA48L",
+      "shortVersion": "4.4.0",
+      "minimumSystemVersion": "12.0"
+    }
+  },
+  "storeMods": ["check-import", "compare-environments"]
+}
