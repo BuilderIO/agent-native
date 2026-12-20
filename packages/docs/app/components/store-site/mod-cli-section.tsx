@@ -14,18 +14,16 @@ import { IconButton } from "../website-redesign/ds/icon-button";
 import { useSnackbar } from "../website-redesign/ds/snackbar";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { useDemoSteps } from "./store-demo-kit";
-import { modName } from "./store-mods-copy";
 import type { Mod } from "./store-mods-data";
 import { useStorePath } from "./store-site-flag";
 
 import "./mod-cli-section.css";
 
+const install = "npx skills add BuilderIO/agent-native@an-mod";
 const examples = [
-  { repo: "excalidraw", id: "excalidraw-paste-table" },
-  { repo: "code-server", id: "code-server-vertical-tabs" },
-  { repo: "zed", id: "zed-compare-syntax" },
-  { repo: "ghostty", id: "ghostty-natural-language-terminal" },
+  { repo: "t3", id: "simple-sidebar" },
   { repo: "opencode", id: "opencode-diff-bookmarks" },
+  { repo: "excalidraw", id: "excalidraw-paste-table" },
 ] satisfies { repo: Mod["app"]; id: Mod["id"] }[];
 
 const durations = examples.map(() => 9000);
@@ -70,14 +68,10 @@ export function ModCliSection() {
     reducedStep: 0,
     restartKey: copies,
   });
-  const slides = examples.map(({ repo, id }) => {
-    const query = modName(id).toLowerCase();
-    return {
-      repo,
-      command: `npx an-mod find "${query}"`,
-      skill: `/an-mod-search ${query}`,
-    };
-  });
+  const slides = examples.map(({ repo, id }) => ({
+    repo,
+    skill: `/an-mod ${repo === "t3" ? "t3-code" : repo} ${id}`,
+  }));
   const pause = () => setCopies((count) => count + 1);
   const commandStyle =
     "text-start font-[family-name:var(--b-font-mono)] text-[12px] leading-relaxed [overflow-wrap:anywhere] sm:text-sm";
@@ -121,7 +115,7 @@ export function ModCliSection() {
           </Link>
         </div>
         <div className="mod-cli-layers mod-cli-deck">
-          {slides.map(({ repo, command, skill }, index) => (
+          {slides.map(({ repo, skill }, index) => (
             <div
               key={repo}
               aria-hidden={index !== step}
@@ -136,7 +130,7 @@ export function ModCliSection() {
                   </h3>
                   <CopySnippet
                     label={t("common.copyCode")}
-                    value={command}
+                    value={install}
                     pause={pause}
                   />
                 </div>
@@ -147,7 +141,7 @@ export function ModCliSection() {
                   >
                     ${" "}
                   </span>
-                  {command}
+                  {install}
                 </code>
               </div>
               <div className="mod-cli-example flex flex-col gap-3 border-t border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-4 pt-4 pb-6 sm:px-7">

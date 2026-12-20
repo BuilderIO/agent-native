@@ -146,10 +146,10 @@ const ptBR = {
       "Pressione ⌘S, escolha uma pasta e confirme em Salvar. Se cancelar, pressione ⌘S de novo. Feche o arquivo e confira o desenho em File → Open.",
   },
   store: {
-    cliTitle: "Use a CLI ou as habilidades do agente",
+    cliTitle: "Personalize um app com seu agente",
     cliBody:
-      "Encontre, instale e atualize mods pelo terminal ou peça ao seu agente de programação para fazer isso.",
-    cliSetup: "Configurar a CLI e as habilidades do agente",
+      "Instale a habilidade uma vez. Depois, peça ao agente para baixar o app, aplicar o mod e abrir sua cópia.",
+    cliSetup: "Ver o guia da habilidade e da CLI",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades do agente",
     modsDescription:

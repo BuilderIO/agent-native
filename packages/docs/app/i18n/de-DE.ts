@@ -147,10 +147,10 @@ const deDE = {
       "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
   },
   store: {
-    cliTitle: "Nutze die CLI oder Agenten-Skills",
+    cliTitle: "Apps mit Ihrem Agenten anpassen",
     cliBody:
-      "Suche, installiere und aktualisiere Mods im Terminal oder lass deinen Coding-Agenten das für dich erledigen.",
-    cliSetup: "CLI und Agenten-Skills einrichten",
+      "Installieren Sie den Skill einmal. Bitten Sie dann Ihren Agenten, die App herunterzuladen, den Mod anzuwenden und Ihre Kopie zu starten.",
+    cliSetup: "Anleitung zu Skill und CLI lesen",
     cliTerminal: "Terminal",
     cliSkills: "Agenten-Skills",
     modsDescription:

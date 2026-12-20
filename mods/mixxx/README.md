@@ -13,4 +13,4 @@ The macOS sandbox limits user file access to the private home, limits executable
 
 ## Verification
 
-In the Desktop repository, After runtime work is authorized, run `node scripts/verify-audio.ts mixxx` on Apple silicon. The [shared verifier](https://github.com/BuilderIO/agent-native-desktop/blob/main/scripts/verify-audio.ts) probes the sandbox with synthetic files and verifies a temporary Store install, executable metadata, architecture, launch options and library retention without opening Mixxx. Graphical startup, library isolation and device behavior require separate checks before enabling the Store entry.
+In the Desktop repository, run `node apps/desktop/scripts/verify-audio.ts mixxx` on Apple silicon. The [shared verifier](https://github.com/BuilderIO/agent-native-desktop/blob/main/apps/desktop/scripts/verify-audio.ts) probes the sandbox with synthetic files and verifies a temporary Store install, executable metadata, architecture, launch options and library retention without opening Mixxx. Graphical startup, library isolation and device behavior require separate checks before enabling the Store entry.

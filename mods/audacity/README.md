@@ -17,4 +17,4 @@ Turning a mod off removes its file only if it still matches what the Store insta
 
 ## Verification
 
-In the Desktop repository, Run `node scripts/verify-audio.ts audacity` on Apple silicon. The verifier checks the sandbox with a local shell in a disposable fixture, then installs the pinned release into a temporary directory, checks its identity and architecture, checks the launch settings and confirms removal retains work. It never starts Audacity. Graphical startup, plug-in discovery, preference persistence and audio behavior require separate checks before enabling the Store entry.
+In the Desktop repository, run `node apps/desktop/scripts/verify-audio.ts audacity` on Apple silicon. The verifier checks the sandbox with a local shell in a disposable fixture, then installs the pinned release into a temporary directory, checks its identity and architecture, checks the launch settings and confirms removal retains work. It never starts Audacity. Graphical startup, plug-in discovery, preference persistence and audio behavior require separate checks before enabling the Store entry.

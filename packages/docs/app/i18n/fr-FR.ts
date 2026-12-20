@@ -149,10 +149,10 @@ const frFR = {
       "Appuyez sur ⌘S, choisissez un dossier puis confirmez avec Enregistrer. Si vous annulez, répétez ⌘S. Fermez le fichier et vérifiez votre dessin avec File → Open.",
   },
   store: {
-    cliTitle: "Utilisez la CLI ou les compétences de l’agent",
+    cliTitle: "Personnalisez une application avec votre agent",
     cliBody:
-      "Recherchez, installez et mettez à jour des mods dans le terminal ou demandez à votre agent de programmation de le faire.",
-    cliSetup: "Configurer la CLI et les compétences de l’agent",
+      "Installez la compétence une fois. Demandez ensuite à votre agent de télécharger l’application, d’appliquer le mod et de lancer votre copie.",
+    cliSetup: "Consulter le guide de la compétence et de la CLI",
     cliTerminal: "Terminal",
     cliSkills: "Compétences de l’agent",
     modsDescription:

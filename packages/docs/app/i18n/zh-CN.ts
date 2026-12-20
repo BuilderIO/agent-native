@@ -109,9 +109,9 @@ const zhCN = {
       "按 ⌘S，选择文件夹并确认保存。若取消，请再按 ⌘S。关闭文件，通过 File → Open 查看刚才的图形。",
   },
   store: {
-    cliTitle: "使用 CLI 或智能体技能",
-    cliBody: "在终端中查找、安装和更新模组，也可以让编程智能体帮你完成。",
-    cliSetup: "设置 CLI 和智能体技能",
+    cliTitle: "让智能体帮你改造应用",
+    cliBody: "安装一次技能，然后让编程智能体下载应用、应用模组并启动你的副本。",
+    cliSetup: "阅读技能和 CLI 指南",
     cliTerminal: "终端",
     cliSkills: "智能体技能",
     modsDescription:
