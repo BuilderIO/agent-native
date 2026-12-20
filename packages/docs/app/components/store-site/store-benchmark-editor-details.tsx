@@ -6,6 +6,7 @@ import {
   benchmarkFeedback,
   pilotIds,
 } from "./store-community-data";
+import { EditorLabel } from "./store-editor-label";
 import { featureReport, labels } from "./store-photo-report-data";
 import { useStorePath } from "./store-site-flag";
 import { StoreScreenshot } from "./store-tiles";
@@ -95,7 +96,7 @@ export function BenchmarkEditorDetails({
                 </th>
                 {grid.apps.map((app) => (
                   <th className="pb-2" scope="col" key={app}>
-                    {app}
+                    <EditorLabel compact name={app} />
                   </th>
                 ))}
               </tr>
@@ -210,7 +211,9 @@ export function BenchmarkEditorDetails({
                   />
                 </a>
               )}
-              <figcaption className="mt-2 text-sm">{app}</figcaption>
+              <figcaption className="mt-2 text-sm">
+                <EditorLabel name={app} />
+              </figcaption>
             </figure>
           ))}
         </div>

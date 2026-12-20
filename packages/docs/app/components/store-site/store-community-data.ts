@@ -114,6 +114,10 @@ const sourceNames: Record<string, string> = {
   osd: "Open Source Design",
 };
 
+export function productIcon(id: Id) {
+  return apps[id][1];
+}
+
 export function communitySample(id: Id) {
   const href = directory + id + ".md";
   const sources = Object.entries(counts[id]).map(([key, values]) => {
