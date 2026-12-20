@@ -3092,6 +3092,12 @@ const enUS = {
   downloadPage: {
     getApp: "Get {{app}}",
     alreadyInstalled: "Already have Agent-Native?",
+    makeMod: "Make your own mod",
+    pickModApp: "Open Mods and choose “Make a mod” for {{app}}.",
+    pickMod: "Open Mods, choose “Make a mod” and select a supported app.",
+    describeMod:
+      "Describe the change to your agent. Try it before you keep it.",
+    openMods: "Open Mods",
     setupApp: "Set up {{app}}",
     setupIntro: "Agent-Native installs {{app}} and lets you customize it.",
     chooseInstaller: "Choose an installer",

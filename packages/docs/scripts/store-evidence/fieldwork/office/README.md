@@ -95,3 +95,23 @@ To repeat, use disposable copies of the linked files. Start each attempt from th
 - **New presentation** (`new`). Create a blank presentation with “Coastal bird survey” as the title and “Eight stations along the western shore” as the subtitle. Save, then reload the page. Check that the presentation has one slide, the title is present and the slide area matches the [reference image](slide-reference.png). We verified both fields before reloading, then compared the rendered pixels. The clock includes launch, a five-second wait, ownership checks, naming, typing, saving and reload validation. Keep these times separate from Open Slide’s local reload test. The early attempts needed a manual correction, timed out or exposed placeholder labels after reload. One setup check could not confirm ownership.
 
 Only synthetic inputs and anonymized observations are included. Exported Microsoft files, account details, private links and scripts tied to the original browser session are omitted.
+
+## Local saves and exports
+
+December 20, 2026 · M4 Max · [All 30 timings in milliseconds](local.json) · [Validator](verify-local.mjs)
+
+Five fresh local copies per app. Microsoft Office for Mac 16.118.26121439 ran first, then WordCraft 0.21.0, GridCraft 0.20.0 and DeckCraft 0.20.0 in fresh headless Chrome 159.0.8154.108 contexts. Each round rotated through the three files. The Craft builds used local downloads with the file picker API hidden. The machine was shared.
+
+Start the timer on the final Save shortcut or PDF export click. Stop after the first successful validation. Office automation checked the front window and polled at roughly 10 ms intervals. Craft used Playwright download transfer. These observations include automation, transfer and validation time. They exclude opening, editing, menu navigation and setting export options. Different drivers and file paths limit comparisons of intrinsic speed.
+
+1. Prefix the title in [brief.docx](fixtures/brief.docx) with “Annual ” and save. Check the concatenated text.
+2. Replace C6 in [counts.xlsx](fixtures/counts.xlsx) with 158 and save. Check eight formulas and their cached totals including 488 in F6.
+3. Export [coast.pptx](fixtures/coast.pptx) to PDF, using Best for printing in PowerPoint. Compare the three pages’ text in order against [coast.pdf](fixtures/coast.pdf). This does not check layout.
+
+Run from this folder with Node, unzip and Poppler installed. Pass 0 for DOCX, 1 for XLSX or 2 for PDF, followed by the output path.
+
+```sh
+node --input-type=module -e 'import {verify} from "./verify-local.mjs"; console.log(verify(Number(process.argv[1]), process.argv[2]))' 1 /path/to/edited.xlsx
+```
+
+All 30 outputs passed a second check. WordCraft and DeckCraft showed font warnings. GridCraft retained a modified indicator after downloading. The [earlier web trials](#microsoft-365-for-the-web) use different timing boundaries and stay separate.

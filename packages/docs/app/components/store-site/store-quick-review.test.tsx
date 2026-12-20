@@ -1,0 +1,141 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, within } from "@testing-library/react";
+import { afterEach, expect, it, assert } from "vitest";
+
+import { FeatureReport } from "./store-photo-report";
+import { featureReport as scoreGrid } from "./store-photo-report-data";
+import { GroupQuickReview } from "./store-quick-review";
+
+afterEach(cleanup);
+
+it("grades verified feature coverage independently of the other evidence", () => {
+  const view = render(
+    <GroupQuickReview
+      group={{
+        apps: ["Original", "Alternative", "Unreviewed", "Limited"],
+        rows: (["verified", "verified", "verified", "mod"] as const).map(
+          (status, i) => ({
+            id: String(i),
+            name: String(i),
+            values: [
+              "verified",
+              status,
+              "unknown",
+              i === 0 ? "verified" : i === 1 ? "partial" : "unknown",
+            ],
+            note: "",
+            sources: [],
+          }),
+        ),
+      }}
+    />,
+  );
+  expect(
+    view
+      .getAllByRole("article")
+      .map(
+        (card) =>
+          within(card).getByLabelText("Feature coverage grade").textContent,
+      ),
+  ).toEqual(["A", "B", "—", "B"]);
+  expect(view.queryByText("1.5/2")).toBeNull();
+  expect(view.queryByRole("link", { name: /Performance/ })).toBeNull();
+});
+
+it("keeps pilot measurements and editorial grades with their own product", () => {
+  const grid = scoreGrid("figma");
+  assert.isDefined(grid);
+  const view = render(<GroupQuickReview group={grid} slug="figma" />);
+  const cards = view.getAllByRole("article");
+  expect(
+    cards.map((card) => within(card).getByRole("heading").textContent),
+  ).toEqual(["FigCraft", "Figma", "OpenPencil"]);
+  for (const card of cards) {
+    const links = within(card)
+      .getAllByRole("link")
+      .map((link) => link.getAttribute("href"));
+    expect(links).toEqual(
+      expect.arrayContaining([
+        "#customization",
+        "#matrix",
+        "#performance",
+        "#reports",
+      ]),
+    );
+    expect(card.textContent).not.toMatch(
+      /screenshots?| ms|median|pixel match/i,
+    );
+    expect(
+      within(card).getByRole("link", { name: /Performance\s*[ABCD]/ }),
+    ).toBeTruthy();
+  }
+});
+
+it("weights additional checks only for the documented app and keeps them outside the matrix", () => {
+  const grid = scoreGrid("photoshop");
+  assert.isDefined(grid);
+  const view = render(
+    <>
+      <GroupQuickReview group={grid} slug="photoshop" />
+      <FeatureReport slug="photoshop" />
+    </>,
+  );
+  const cards = view.getAllByRole("article").map((card) => within(card));
+  const photo = cards.at(0),
+    original = cards.at(1),
+    third = cards.at(2);
+  if (!photo || !original || !third) throw new Error("Incomplete comparison");
+  expect(photo.getByLabelText("Feature coverage grade").textContent).toBe("B");
+  expect(original.getByLabelText("Feature coverage grade").textContent).toBe(
+    "A",
+  );
+  expect(
+    view
+      .getByText("Additional features", { selector: "a" })
+      .getAttribute("href"),
+  ).toBe("#additional-features");
+  const trigger = view.getByText("Additional features", {
+    selector: "summary",
+  });
+  const disclosure = trigger.closest("details");
+  if (!disclosure) throw new Error("Missing feature disclosure");
+  expect(disclosure.open).toBe(false);
+  fireEvent.click(trigger);
+  expect(disclosure.open).toBe(true);
+  expect(disclosure.querySelectorAll("li")).toHaveLength(19);
+  expect(disclosure.textContent).not.toContain("Open a layered PSD");
+  expect(
+    within(disclosure)
+      .getByRole("link", { name: "Embedded Smart Objects · Photoshop" })
+      .getAttribute("href"),
+  ).toContain("helpx.adobe.com");
+  expect(
+    within(disclosure)
+      .getByRole("link", {
+        name: "PhotoCraft · Embedded Smart Objects · Supported",
+      })
+      .getAttribute("href"),
+  ).toContain("github.com/storytold/photocraft/blob/");
+  expect(view.getByRole("table").textContent).not.toContain(
+    "Embedded Smart Objects",
+  );
+});
+
+it("opens pricing and additional checks from the scorecard", () => {
+  const grid = scoreGrid("photoshop");
+  assert.isDefined(grid);
+  const view = render(
+    <>
+      <GroupQuickReview group={grid} slug="photoshop" />
+      <FeatureReport slug="photoshop" />
+    </>,
+  );
+  for (const id of ["pricing", "additional-features"]) {
+    const target = view.container.querySelector("details#" + id);
+    const link = view.container.querySelector('a[href="#' + id + '"]');
+    if (!link || !(target instanceof HTMLDetailsElement)) throw new Error(id);
+    expect(target.open).toBe(false);
+    fireEvent.click(link);
+    expect(target.open).toBe(true);
+  }
+});

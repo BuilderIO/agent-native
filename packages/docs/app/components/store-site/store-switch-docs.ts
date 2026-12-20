@@ -7,7 +7,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       musescore: {
         fit: "Write and play back individual parts on an Apple silicon Mac.",
         detail:
-          "Open the MusicXML file in MuseScore Studio. Compare the last two bars of each page with the printed part. A line break that moves just one bar can leave a player turning the page in the middle of a phrase.",
+          "Try a two-page part with a rest just before the page turn. Open the MusicXML copy in MuseScore Studio and compare the last bar on page one with the Sibelius PDF. If the rest moves to page two, the player may have to turn while playing.",
       },
     },
     notes: [
@@ -21,7 +21,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "final-cut-pro": {
-    lead: "FilmCraft can cut an interview, layer in other footage and add captions. The harder question is whether someone else needs to reopen your edits in Final Cut Pro. For an ongoing production, keep the original library and media.",
+    lead: "FilmCraft lists support for FCPXML 1.9 through 1.11 and reads connected clips into lanes. If the next editor needs to revise the cut in Final Cut Pro, keep the original library and media. We haven’t verified the return trip.",
     options: {
       filmcraft: {
         fit: "Cut between an interview and supporting footage.",
@@ -33,7 +33,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       {
         title: "What does the next editor need?", // i18n-ignore: English editorial edition only.
         detail:
-          "A finished movie is enough for someone reviewing the story. For someone revising the timeline, Final Cut Pro can exchange project information through FCPXML. We haven’t verified an editable FCPXML handoff to FilmCraft.",
+          "A movie lets a reviewer watch the cut. To test an editable handoff, export a short scene from Final Cut as FCPXML and note the version. In FilmCraft, move a cutaway and change one caption. Check both edits back in Final Cut before handing off the project.",
         label: "Apple’s guide to transferring projects", // i18n-ignore: English editorial edition only.
         url: "https://support.apple.com/guide/final-cut-pro/use-xml-to-transfer-projects-verdbd66ae/mac",
       },
@@ -47,12 +47,12 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "apple-notes": {
-    lead: "For a private collection of recipes, photos or quick ideas on your Mac, Memos makes notes easy to find by tag. Apple Notes is a better fit for a list you update on your Mac and check off on your phone.",
+    lead: "Try Memos for a private recipe collection you search by tag on your Mac. Keep a shared shopping list in Apple Notes if you check off items on your phone. We opened a public memo while signed out of a separate Memos server. We didn’t test moving private photos into the Store app.",
     options: {
       memos: {
         fit: "Find personal notes by tag or search.",
         detail:
-          "Copy the text of a recipe into Memos, attach the original photo and add #dinner. Search for an ingredient and open the photo from the result. If the recipe refers to another note, check where the link takes you.",
+          "Try a manual transfer with one recipe. Copy the text into Memos, attach the photo separately and add #dinner. Search for an ingredient in the text, then reopen the photo from the result before moving the rest.",
       },
     },
     notes: [
@@ -90,7 +90,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       openslide: {
         fit: "Present a live demo with speaker notes.",
         detail:
-          "Try a short version of the talk. Put the demo first, move pricing just after it and add the question you want to ask in your speaker notes. Rehearse the transition in presentation mode before the call.",
+          "Our test covered reloading a cover slide. Before a call, rehearse the live part too. Run the React demo in presentation mode, advance to pricing and check that you can see your speaker notes while the audience sees only the slide.",
       },
     },
     notes: [
@@ -104,12 +104,12 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   onenote: {
-    lead: "NoteCraft can open OneNote files for a quick sketch or review. Edits in this edition disappear when you close the tab. Keep the original notebook in OneNote if you need a lasting record.",
+    lead: "Use NoteCraft for a temporary sketch. In our demo, refreshing the tab erased a newly titled page. Keep your meeting notes in OneNote and capture any sketch you need before refreshing or closing NoteCraft.",
     options: {
       notecraft: {
         fit: "Sketch on a copy during a single session.",
         detail:
-          "Open a copy of a OneNote page in NoteCraft and sketch two possible layouts beside the meeting brief. Before closing the tab, record the decision in OneNote and attach a screenshot if you need the drawing. A screenshot preserves the picture but you can’t revise individual pen strokes in it.",
+          "Open a copy of an unprotected OneNote section in NoteCraft. Sketch beside the meeting brief, then attach a screenshot to the original page in OneNote. Reopen that page to check the image. You can’t edit individual strokes in a screenshot.",
       },
     },
     notes: [
@@ -123,19 +123,19 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   amplitude: {
-    lead: "PostHog can show where people abandon signup and let you watch a replay of the session. Moving from Amplitude means sending events to a PostHog Cloud project. Check your event and recording volumes before you compare costs.",
+    lead: "PostHog can pair a signup funnel with session replays if you send events and recordings to PostHog Cloud. Keep your Amplitude report as a reference until you’ve checked who counts as a signup. We haven’t compared the same events in both projects.",
     options: {
       posthog: {
         fit: "Compare signup steps in a PostHog Cloud project.",
         detail:
-          "A signup funnel might show that most people leave between verifying their email and creating a workspace. In PostHog, open a replay from that step to see whether someone got stuck on the setup form or simply left the tab.",
+          "Try three test signups in both projects. Have all three people verify their email within an hour. Two create a workspace that hour, including one who started anonymously and signed in. The third creates it after 26 hours.",
       },
     },
     notes: [
       {
         title: "How long can signup take?", // i18n-ignore: English editorial edition only.
         detail:
-          "Amplitude measures the conversion window from the first step to the last. With a 24-hour window, someone who verifies an email after 20 hours and creates a workspace 6 hours later misses the cutoff. Match that window in both reports.",
+          "With a 24-hour window from signup, the 26-hour finish should fall outside the funnel. If each person’s events stay together, expect three signups, three verifications and two workspaces. If only one counts, check whether the anonymous signup and signed-in finish belong to the same person in both reports.",
         label: "Amplitude’s funnel calculations", // i18n-ignore: English editorial edition only.
         url: "https://amplitude.com/docs/analytics/charts/funnel-analysis/faq",
       },
@@ -168,7 +168,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "ableton-live": {
-    lead: "Mix recorded audio with MIDI in openDAW, or use Helio to write melodies and chord progressions. Ableton Live still has an edge onstage if you build the arrangement as you play.",
+    lead: "Use openDAW to mix audio and MIDI or Helio to write melodies. For live sets, openDAW can launch grouped clips together. We tested WAV export and haven’t checked whether you can delay one part while the others play.",
     options: {
       opendaw: {
         fit: "Arrange recorded takes alongside software instruments.",
@@ -185,14 +185,14 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Can you change direction mid-song?", // i18n-ignore: English editorial edition only.
         detail:
-          "In Live’s Session View you can launch clips independently. Try keeping the drums going for an extra four bars before bringing in the bass. If you have to rearrange the timeline beforehand, keep Live for that performance.",
+          "In Live’s Session View you can launch clips independently. At the same tempo in both apps, let the drums loop for four extra bars, then bring in the bass. Listen for a gap or a restart in the drum pattern.",
         label: "Ableton’s Session View manual", // i18n-ignore: English editorial edition only.
         url: "https://www.ableton.com/en/manual/session-view/",
       },
     ],
   },
   audition: {
-    lead: "Audacity is a good fit for cleaning up speech offline. This edition leaves out external plug-ins and cloud sharing. SoundCraft is the better starting point if you’re writing the music under an interview as well as editing the voice.",
+    lead: "Audacity offers offline speech cleanup with built-in effects, but version 4.0.2 stalled while checking plug-ins in our test. Try SoundCraft if you also write music under the voice. We measured volume and timing with an eight-second WAV. We didn’t compare speech cleanup.",
     options: {
       audacity: {
         fit: "Edit speech with built-in effects on an Apple silicon Mac.",
@@ -216,7 +216,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "after-effects": {
-    lead: "HyperFrames suits charts that change with your data. EffectCraft lets you animate titles over video. After Effects is worth keeping when you regularly need a label to follow a moving subject.",
+    lead: "Keep After Effects if you need to revise an existing .aep project. EffectCraft uses .ecproj files and excludes proprietary project formats. For new work, try EffectCraft for a title that follows a speaker or HyperFrames for charts that change with your data.",
     options: {
       hyperframes: {
         fit: "Build a reusable animation with HTML, CSS and JavaScript.",
@@ -226,14 +226,14 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       effectcraft: {
         fit: "Animate and blend layers of text and footage.",
         detail:
-          "Add a name over a speaker’s shoulder. Set its position at the start and end of the shot, then check the frame where the speaker leans forward. That’s where you’ll see if the title needs another adjustment.",
+          "Track a point on the speaker’s jacket and apply the motion to a text layer. Play the shot through a turn and watch the gap between the name and the speaker’s shoulder.",
       },
     },
     notes: [
       {
         title: "Does the title follow the subject?", // i18n-ignore: English editorial edition only.
         detail:
-          "After Effects can apply motion tracked from footage to another layer. For a long shot, compare the time spent correcting a tracked title with the time spent placing it by hand.",
+          "EffectCraft and After Effects can both apply tracked motion to a layer. We checked a single frame in EffectCraft. To compare tracking, use the same shot in both apps and count how often you have to reposition the title after the speaker turns.",
         label: "Adobe’s motion tracking guide", // i18n-ignore: English editorial edition only.
         url: "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/track-motion/tracking-stabilizing-motion-cs5.html",
       },
@@ -264,7 +264,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   excel: {
-    lead: "GridCraft suits a budget with charts that update as you edit. Univer Sheets is handy for sorting a list on your Mac, but this edition can’t open or save Excel files. Keep Excel for workbooks that run VBA macros.",
+    lead: "GridCraft can edit an Excel budget and update its charts. Keep Excel if the workbook runs VBA. Univer Sheets is an embeddable spreadsheet editor. This edition can’t open or save XLSX files.",
     options: {
       gridcraft: {
         fit: "Track a budget with a chart that changes as you edit.",

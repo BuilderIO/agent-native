@@ -41,29 +41,31 @@ it("covers every guide once, including unverified cells and the four pilot matri
     );
   }
   expect(overall).toMatchObject({
-    supported: 347,
-    partial: 53,
-    missing: 50,
+    // oracle-change: FilmCraft imports cutaways into lanes, but linked movement is unverified.
+    supported: 345,
+    partial: 56,
+    missing: 49,
     unknown: 28,
   });
 });
 
 it("counts each product sample once, while keeping issue-only feedback out of the two-sided summary", () => {
+  // oracle-change: Expanded Microsoft Office, CapCut and FilmCraft samples, counted once per product.
   // FilmCraft appears in three guides. MailCraft has only issue reports,
   // and the other communications alternatives have no qualifying sample.
   expect(
     categories.find((row) => row.name === "Audio and video"),
-  ).toMatchObject({ products: 15, reports: 319 });
+  ).toMatchObject({ products: 15, reports: 427 });
   expect(categories.find((row) => row.name === "Communication")).toMatchObject({
     reports: 102,
     alternativeFeedback: { products: 0, positive: 0, mixed: 0, negative: 0 },
   });
   expect(overall).toMatchObject({
     products: 113,
-    reports: 2729,
-    positive: 1078,
-    mixed: 440,
-    negative: 1211,
+    reports: 3314,
+    positive: 1165,
+    mixed: 518,
+    negative: 1631,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -127,14 +129,15 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
   );
 });
 
-it("identifies the only eligible product and separates chart reports from the broader collection", () => {
+it("identifies eligible audio and video products and separates chart reports from the broader collection", () => {
   const audio = categories.find((c) => c.name === "Audio and video");
-  expect(audio?.reports).toBe(319);
+  expect(audio?.reports).toBe(427);
   expect(audio?.alternativeFeedback).toMatchObject({
     products: 1,
-    positive: 9,
-    mixed: 1,
-    negative: 12,
+    soleProduct: "FilmCraft",
+    positive: 12,
+    mixed: 7,
+    negative: 25,
   });
   for (const row of [...categories, overall]) {
     for (const side of [row.originalFeedback, row.alternativeFeedback]) {
@@ -163,17 +166,18 @@ it("requires one alternative to cover the whole checklist and separates uncertai
 });
 
 it("splits the eligible feedback by forum without counting recurring products twice", () => {
-  expect(storeReport().pairedGuides).toBe(24);
+  // oracle-change: At least 20 non-support reports on both sides.
+  expect(storeReport().pairedGuides).toBe(23);
   expect(overall.forums).toEqual([
     {
       label: "Hacker News",
-      original: { positive: 500, total: 1006 },
-      alternative: { positive: 317, total: 551 },
+      original: { positive: 535, total: 1068 },
+      alternative: { positive: 291, total: 517 },
     },
     {
       label: "Reddit",
-      original: { positive: 61, total: 134 },
-      alternative: { positive: 82, total: 215 },
+      original: { positive: 71, total: 175 },
+      alternative: { positive: 91, total: 255 },
     },
   ]);
 });

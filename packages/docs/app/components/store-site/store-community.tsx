@@ -49,7 +49,13 @@ function SourceIcon({ source }: { source: string }) {
   if (source === "GitHub") return <IconBrandGithub size={17} aria-hidden />;
   if (source === "Steam") return <IconBrandSteam size={17} aria-hidden />;
   if (source === "Trustpilot")
-    return <IconStar size={17} aria-hidden className="text-emerald-300" />;
+    return (
+      <IconStar
+        size={17}
+        aria-hidden
+        className="text-emerald-300 light:text-emerald-800"
+      />
+    );
   return <IconMessages size={17} aria-hidden />;
 }
 export function PooledBreakdown({
@@ -105,7 +111,7 @@ export function PooledBreakdown({
           <a
             key={s.label}
             href={s.href ?? href}
-            className="inline-flex items-center gap-1.5 py-1 hover:underline hover:text-white"
+            className="inline-flex items-center gap-1.5 py-1 hover:underline hover:text-[var(--b-text-primary)]"
             aria-label={[
               name,
               s.label,

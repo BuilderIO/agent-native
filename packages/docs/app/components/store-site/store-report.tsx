@@ -20,7 +20,12 @@ import {
 } from "./store-report-chapters";
 import { ReportInterfaces } from "./store-report-interfaces";
 import { ReportPerformance } from "./store-report-performance";
-import { checks, reportTitle, type Coverage } from "./store-report-shared";
+import {
+  checks,
+  reportMethod,
+  reportTitle,
+  type Coverage,
+} from "./store-report-shared";
 import { useStorePath } from "./store-site-flag";
 
 type Report = ReturnType<typeof storeReport>;
@@ -189,7 +194,7 @@ export function StoreReport({ report }: { report: Report }) {
               </div>
               <figure className="m-0 min-w-0">
                 <div className="mb-5 flex items-baseline gap-3">
-                  <span className="text-5xl tracking-tighter text-emerald-300 md:text-6xl">
+                  <span className="text-5xl tracking-tighter text-emerald-300 light:text-emerald-800 md:text-6xl">
                     {Math.round((o.supported * 100) / total)}%
                   </span>
                   <span className="max-w-[18ch] leading-tight">
@@ -423,7 +428,7 @@ export function StoreReport({ report }: { report: Report }) {
                   className="text-sm underline underline-offset-4"
                   href={evidenceUrl.replace(
                     "/README.md",
-                    "/fieldwork/office/README.md#microsoft-365-for-the-web",
+                    "/fieldwork/office/README.md#local-saves-and-exports",
                   )}
                 >
                   {article.officeData}
@@ -455,6 +460,23 @@ export function StoreReport({ report }: { report: Report }) {
             </div>
           </section>
           <OfficeFiles />
+          <section className={section} id="desktop-suites">
+            <h2 className={heading}>{article.suites}</h2>
+            <p className={subdued}>{article.suiteFindings}</p>
+            <div className="flex flex-wrap gap-5 underline underline-offset-4">
+              <a
+                href={evidenceUrl.replace(
+                  "/README.md",
+                  "/libreoffice/README.md",
+                )}
+              >
+                {article.libre}
+              </a>
+              <a href={evidenceUrl.replace("/README.md", "/genoffice.md")}>
+                {article.gen}
+              </a>
+            </div>
+          </section>
           <section className={section} id="export-checks">
             <h2 className={heading}>{article.exportTitle}</h2>
             <p className={prose}>{article.exportIntro}</p>
@@ -582,6 +604,7 @@ export function StoreReport({ report }: { report: Report }) {
             <Chapter id="method" />
             <h2 className={heading}>{article.howWeCounted}</h2>
             <p className={prose}>{article.disclosure} </p>
+            <p className={prose}>{reportMethod}</p>
             <p className={prose}>{article.criteria} </p>
             <p className={prose}>
               {article.weCounted} {fmt(o.reports)} {article.selection}{" "}
@@ -612,7 +635,7 @@ const exportChecks = [
   [
     "audition",
     "SoundCraft",
-    "The same recording came back 3 dB quieter in our stereo mix. We couldn’t isolate which mixer setting caused the change.",
+    "Both channels preserved the entire mono recording. Each measured 3 dB below the source, so check levels before mixing in dialogue.",
   ],
 ] as const;
 const office = [
@@ -675,11 +698,16 @@ const article = {
   exportIntro:
     "A diagram can look right and a recording can play all the way through. We checked what the next tool actually received.",
   download: "Download feature coverage by comparison (CSV)",
+  suites: "What did two more desktop suites preserve?",
+  suiteFindings:
+    "LibreOffice kept all 160 formulas and their stored results when we saved 20 workbooks without editing them. The 20 documents and 20 decks also kept the content we checked. In a separate command-line test, GenOffice saved one edit in each format. It recalculated the spreadsheet correctly but added an empty paragraph after a Word table. Neither test checked the visual layout in Microsoft Office. These suites are outside the graded totals.",
+  libre: "60 LibreOffice results",
+  gen: "Three GenOffice edits",
   office: "Would you send the file to a client?",
   officeIntro:
-    "We checked four exports per editor for each file type. The text and numbers held up. Typography was less predictable.",
+    "All 30 local files passed their content checks. We ran five trials per app with Office for Mac and local Craft web builds on the same M4 Max. The text and numbers held up. Typography was less predictable.",
   attempts:
-    "Across five Microsoft tasks, we verified 20 of 33 attempts. We excluded interrupted runs and results we couldn’t confirm. Those exclusions don’t measure app reliability.",
+    "In separate Microsoft 365 web tests, we verified 20 of 33 attempts. We excluded interrupted runs and results we couldn’t confirm. Those exclusions don’t measure app reliability.",
   officeData: "Office files and trial results",
   fileTitle: "The file opened. The lettering moved.",
   fileStory:
@@ -707,7 +735,7 @@ const article = {
   criteriaLink: "How we selected reports",
   about: "reports about ",
   noSample:
-    "No product met both criteria. We require at least 20 reports per product, with at least half from outside GitHub issues.",
+    "No product met both criteria. We require at least 20 reports outside support forums and no more than half from support forums.",
   feedbackTitle: "What people liked and what went wrong",
   outOf: "of",
   sentiment:
@@ -715,7 +743,7 @@ const article = {
   thread: "one discussion supplied 13 positive reports",
   sensitivity: ". Leave it out and positive reports fall from 61% to 43%.",
   selectionBias:
-    "We included products with at least 20 reports and at least half from outside GitHub issues. Products with more reports carry more weight. These are self-selected accounts, so the counts cannot tell us how satisfied the average user is.",
+    "We included products with at least 20 reports outside support forums and no more than half from support forums. We excluded GitHub issues and Super User troubleshooting from the split. Products with more reports carry more weight. These are self-selected accounts, so the counts cannot tell us how satisfied the average user is.",
   sampleLink: "Explore the Photoshop sample",
   conclusionTitle: "Try a round trip before switching",
   test: "Take a copy of a project you finished last week. Make the change a client would actually ask for, then have a teammate reopen it in the original app.",

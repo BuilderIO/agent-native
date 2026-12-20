@@ -29,7 +29,7 @@ export function FileGallery({ files }: { files: FileView[] }) {
             key={name}
             type="button"
             aria-pressed={selected === i}
-            className="cursor-pointer rounded-full border border-[var(--b-border-default)] px-4 py-2 text-sm text-[var(--b-text-secondary)] aria-pressed:bg-[var(--b-text-primary)] aria-pressed:text-black"
+            className="cursor-pointer rounded-full border border-[var(--b-border-default)] px-4 py-2 text-sm text-[var(--b-text-secondary)] aria-pressed:bg-[var(--b-text-primary)] aria-pressed:text-[var(--b-bg-page)]"
             onClick={() => select(i)}
           >
             {name}
@@ -363,7 +363,7 @@ export function DesignFidelity() {
           <button
             key={app}
             type="button"
-            className="cursor-pointer border-b-2 border-transparent py-1 text-[var(--b-text-secondary)] aria-pressed:border-white aria-pressed:text-white"
+            className="cursor-pointer border-b-2 border-transparent py-1 text-[var(--b-text-secondary)] aria-pressed:border-current aria-pressed:text-[var(--b-text-primary)]"
             aria-pressed={app === editor}
             onClick={() => setEditor(app)}
           >
@@ -427,7 +427,7 @@ export function DesignFidelity() {
 const article = {
   seeAll: "See all",
   resultFiles: "files and results",
-  psdHeading: "How closely did the PSDs match?",
+  psdHeading: "File compatibility · PSD",
   roundTrip: "Round-trip results",
   decoderIntro: "We also ran the files through",
   decoder: "Compositor’s PSD reader",
@@ -438,7 +438,7 @@ const article = {
   psdFile: "Source PSD",
   threshold: "Above threshold",
   evidence: "Test files, code and results",
-  figHeading: "How closely did the Figma files match?",
+  figHeading: "File compatibility · FIG",
   figMedian:
     "The match is the median share of pixels within 16 levels out of 255 in each color channel. The bars group files by how many pixels fell outside that tolerance. Embedded previews can be out of date, and fonts and smoothing affect the result. In a separate browser test, the",
   nuxtKit: "Nuxt UI design kit",

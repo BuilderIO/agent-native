@@ -16,7 +16,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Send to print",
-        "Export a PDF/X-4 file if the printer accepts it",
+        "Check a sample PDF/X-4 with the printer for bleed and color",
         "Run Preflight before exporting the printer’s requested PDF",
       ],
     ],
@@ -35,7 +35,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
         "Use Remix to change the prompt for a variation",
       ],
       [
-        "Repeat a look",
+        "Reuse settings or references",
         "Save the workflow and record which model it needs",
         "Reuse the prompt and a favorite image as a style reference",
       ],
@@ -53,6 +53,11 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
         "Check fine detail",
         "Drag the divider across hair or lettering",
         "Compare the downloaded image with the original",
+      ],
+      [
+        "Compress several photos",
+        "Add the Compress multiple images mod in Agent-Native for individual JPEGs or a ZIP",
+        "Upload several files together",
       ],
       [
         "Keep a logo transparent",
@@ -131,7 +136,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Deliver a fixed finish",
-        "Export color and roughness maps as images",
+        "Bitmap export is documented. We saw no browser download in three tries",
         "Export the graph outputs as texture images",
       ],
       [

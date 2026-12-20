@@ -1,28 +1,59 @@
 # FilmCraft · Community feedback
 
-Editors report smooth 4K editing on Linux and good performance on a long timeline in an earlier build. GitHub issues skew toward breakage, particularly overlapping track controls, unresponsive playback shortcuts and faulty video exports.
+Editors liked the familiar Premiere controls for simple cuts. Others saw frozen previews or slow renders. Try a short export with your own footage before committing to a long edit.
 
-[How we selected reports](README.md#community-feedback)
+Collected December 20, 2026 · 44 reports · [How we selected reports](README.md#capcut-and-filmcraft)
 
-| Date       | Source                                                       | Assessment | Experience                                                                                  |
-| ---------- | ------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------- |
-| 2026-12-19 | [GitHub](https://github.com/storytold/filmcraft/issues/6844) | Negative   | Could not drag video tracks to change their order.                                          |
-| 2026-12-19 | [GitHub](https://github.com/storytold/filmcraft/issues/6847) | Negative   | Scrolling tracks enlarged icons beyond the audio divider.                                   |
-| 2026-12-18 | [GitHub](https://github.com/storytold/filmcraft/issues/6837) | Negative   | Intel H.265 exports repeatedly failed despite the available format option.                  |
-| 2026-12-17 | [GitHub](https://github.com/storytold/filmcraft/issues/6796) | Negative   | Applying Echo silenced playback while the unprocessed clip played normally.                 |
-| 2026-12-17 | [GitHub](https://github.com/storytold/filmcraft/issues/6771) | Negative   | Could not select title text and its background together in the layer list.                  |
-| 2026-12-16 | [GitHub](https://github.com/storytold/filmcraft/issues/6677) | Negative   | A Lumetri slider stopped moving just after dragging began on Mac.                           |
-| 2026-12-16 | [GitHub](https://github.com/storytold/filmcraft/issues/6670) | Negative   | Saw only part of the audio waveform.                                                        |
-| 2026-12-16 | [GitHub](https://github.com/storytold/filmcraft/issues/6666) | Mixed      | Praised Linux 4K editing speed but missed familiar adjustment-layer transitions.            |
-| 2026-12-15 | [GitHub](https://github.com/storytold/filmcraft/issues/6558) | Negative   | Could switch editing workspaces only after leaving full screen.                             |
-| 2026-12-14 | [GitHub](https://github.com/storytold/filmcraft/issues/6392) | Negative   | Dragging files into bins worked in list view but failed in icon view.                       |
-| 2026-12-13 | [GitHub](https://github.com/storytold/filmcraft/issues/6189) | Negative   | Clips at both edges vanished as timeline zoom began on Apple Silicon.                       |
-| 2026-12-13 | [GitHub](https://github.com/storytold/filmcraft/issues/6153) | Negative   | Undocking and resizing the timeline disabled JKL and Space playback controls.               |
-| 2026-12-13 | [GitHub](https://github.com/storytold/filmcraft/issues/6190) | Negative   | The save prompt appeared inside the video monitor when closing an edited project.           |
-| 2026-12-12 | [GitHub](https://github.com/storytold/filmcraft/issues/6076) | Negative   | Track controls stopped responding at default height on an Arch Linux nightly.               |
-| 2026-12-11 | [GitHub](https://github.com/storytold/filmcraft/issues/5979) | Negative   | Delete removed a sequence instead of selected keyframes on Windows.                         |
-| 2026-12-08 | [GitHub](https://github.com/storytold/filmcraft/issues/5668) | Negative   | Saw a green band at the bottom of a 4K H.264 render on Windows.                             |
-| 2026-12-08 | [GitHub](https://github.com/storytold/filmcraft/issues/5686) | Mixed      | A 300-clip timeline ran smoothly on 0.21.1 but slowed dramatically in a newer source build. |
-| 2026-12-05 | [GitHub](https://github.com/storytold/filmcraft/issues/5528) | Negative   | Scrolling enlarged audio tracks caused controls to overlap on Arch Linux.                   |
-| 2026-12-03 | [GitHub](https://github.com/storytold/filmcraft/issues/5475) | Negative   | Disliked thick panel borders after updating on CachyOS.                                     |
-| 2026-12-02 | [GitHub](https://github.com/storytold/filmcraft/issues/5457) | Negative   | Changing time remapping percentages had no effect in version 0.21.0.                        |
+## Reddit · 40 reports
+
+| Collected  | Source                                                                                                            | Assessment | Experience                                                                                                  |
+| ---------- | ----------------------------------------------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------- |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1xcehny/problems_with_reproducing_videos_in_filmcraft/)     | Negative   | Audio continued while imported footage froze on the timeline.                                               |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1ydjzwg/filmcraft_0210_crashes_when_loading_4k_hevc_10bit/) | Negative   | Loading 4K HDR footage from XML crashed 0.21 even with hardware decoding off.                               |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1ydjzwg/comment/19to4kntqcjq9/)                             | Negative   | Lowering the resolution and changing settings did not stop crashes.                                         |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1quzb2x/comment/19rwmwm7x2io4/)                             | Negative   | Could not open a dropdown from the Edit tab.                                                                |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1xodxz0/comment/19s669ro4bnqc/)                             | Negative   | Found FilmCraft too difficult to use after trying several ArtCraft apps.                                    |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1xodxz0/comment/19s6vmn93g7hf/)                             | Mixed      | Finished professional work with FilmCraft and EffectCraft despite bugs.                                     |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1xodxz0/comment/19s65q9q4197m/)                             | Negative   | Found rendering too slow for practical use on AMD Linux.                                                    |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1xodxz0/comment/19shhvsdrmx9h/)                             | Negative   | Could not bring in MXF files from a Sony FX6.                                                               |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1xodxz0/comment/19s6fyywnu95v/)                             | Mixed      | After an initial freeze, found light editing much more reliable within two weeks.                           |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1xhoa9z/comment/19rsnzrt2fgbm/)                             | Negative   | The editor crashed on a two-hour clip.                                                                      |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1xhoa9z/comment/19rspwq3mw5ls/)                             | Positive   | Found it easy to switch back to FilmCraft after losing access to Adobe at work.                             |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/kdenlive/comments/1yafb3f/comment/19thhp83wisww/)                               | Negative   | Found FilmCraft less capable after years of working in Kdenlive.                                            |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/kdenlive/comments/1yafb3f/comment/19thga59wojxe/)                               | Mixed      | Got smoother playback on an NVIDIA GPU but missed Kdenlive’s library and ability to save multiple effects.  |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/kdenlive/comments/1yafb3f/comment/19thjcnx3f202/)                               | Negative   | Placing material on the timeline repeatedly crashed the Mac app.                                            |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/kdenlive/comments/1yafb3f/comment/19thtc52w3gmd/)                               | Positive   | Reported a smooth switch to FilmCraft on a Windows 10 PC.                                                   |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/kdenlive/comments/1yafb3f/comment/19tlygndurgm9/)                               | Mixed      | Saw fewer crashes and lower memory use than in Kdenlive but needed full-screen preview on a second monitor. |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/DistroTube/comments/1x18nj0/adobe_on_linux/)                                    | Negative   | Could not get sound working when trying FilmCraft on Linux.                                                 |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1yerbex/comment/19trmzl0k1xwg/)                             | Mixed      | Found FilmCraft usable alongside two other Craft apps despite missing features.                             |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/videography/comments/1x0miw4/comment/peuo2pj/)                                  | Negative   | Could not start FilmCraft on Windows.                                                                       |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/videography/comments/1x0miw4/comment/pexrg2e/)                                  | Negative   | Opened the editor on Windows 11 but found many buttons and menu items unresponsive.                         |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/videography/comments/1x0miw4/comment/19sjsxktvc145/)                            | Positive   | Finished a group video with responsive controls that felt familiar from Premiere.                           |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/videography/comments/1x0miw4/comment/19s2g34j29fad/)                            | Negative   | A short edit had no working preview and unstable audio.                                                     |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/videography/comments/1x0miw4/comment/19slpxykorw69/)                            | Positive   | Found the tools they needed after a decade of editing experience.                                           |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/videography/comments/1x0miw4/comment/pepbbl1/)                                  | Negative   | Had trouble resizing a sequence for portrait footage.                                                       |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/videography/comments/1x0miw4/comment/pfhp7s0/)                                  | Positive   | Adjusted audio and color on Windows before taking the video to a separate upscaler.                         |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1x72822/first_film_craft_project_completed/)                | Positive   | Replaced and synced audio, tested compression options and finished a simple Windows export.                 |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1x9v0b8/does_filmcraft_have_auto_captionstranscriptions/)   | Negative   | Tried transcription and could not get it working.                                                           |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1xlm56x/filmcraft_is_using_cpu_to_render_even_though_gpu/)  | Negative   | Saw rendering use the CPU despite selecting GPU acceleration.                                               |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1xnceyf/it_takes_forever_to_export_in_film_craft_what_is/)  | Negative   | A minute of footage with blur and other effects took unusually long to render.                              |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1yg679d/i_used_filmcraft_for_the_first_time_yesterday_and/) | Positive   | Completed basic edits on the first attempt after trouble with two other editors.                            |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/Fedora/comments/1xvi501/comment/19slqtokrus84/)                                 | Positive   | Found FilmCraft effective for simple cuts in limited use.                                                   |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/nairobitechies/comments/1x4g1fz/comment/pgw2kha/)                               | Negative   | Encountered enough bugs to keep a paid subscription elsewhere.                                              |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1xlm56x/comment/19toek3u476de/)                             | Mixed      | Editing initially worked on older hardware before the program monitor went black.                           |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1ydhswy/comment/19toszetv3q82/)                             | Positive   | Was impressed by a short reel assembled from unedited footage through Claude and FilmCraft.                 |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1xfw7od/comment/19rqd5ir0bq3m/)                             | Negative   | Found the editor too slow to use despite capable hardware.                                                  |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1xlm56x/comment/19s9sbys2z284/)                             | Negative   | Could not select AV1 on their graphics card.                                                                |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1xlm56x/comment/19s0p05m06hvp/)                             | Negative   | Reported rendering on the CPU despite having an RTX 4060 Ti on Windows.                                     |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1xlm56x/comment/19siin1tfijus/)                             | Negative   | Reported CPU rendering with an RX 9060 XT in the Linux AppImage.                                            |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1xlm56x/comment/19s3xx4w4yfpc/)                             | Mixed      | Got help with export speed but still struggled to preview effects and color work.                           |
+| 2026-12-20 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1xukrcp/filmcreaft_render_is_so_freaking_slow/)             | Negative   | Found both renders and previews too slow to continue editing.                                               |
+
+## Hacker News · 4 reports
+
+| Published  | Source                                                       | Assessment | Experience                                                                               |
+| ---------- | ------------------------------------------------------------ | ---------- | ---------------------------------------------------------------------------------------- |
+| 2026-11-09 | [Hacker News](https://news.ycombinator.com/item?id=50421733) | Positive   | Reported trouble-free video editing with FilmCraft.                                      |
+| 2026-11-02 | [Hacker News](https://news.ycombinator.com/item?id=50343918) | Positive   | Used Claude Code with the FilmCraft CLI to produce product videos from phone recordings. |
+| 2026-10-25 | [Hacker News](https://news.ycombinator.com/item?id=50234179) | Negative   | Tried FilmCraft but stayed with Resolve Studio because the editor felt unfinished.       |
+| 2026-10-08 | [Hacker News](https://news.ycombinator.com/item?id=50010292) | Positive   | Tried FilmCraft alongside PdfCraft and found the alternative worked well.                |

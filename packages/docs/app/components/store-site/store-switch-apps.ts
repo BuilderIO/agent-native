@@ -19,9 +19,16 @@ export const appsGuides: Partial<Record<string, Reading>> = {
         url: "https://github.com/UCSLabs/mailcraft",
       },
       {
-        title: "What about shared calendars?", // i18n-ignore: English editorial edition only.
+        title: "Can I reschedule a meeting for someone else?", // i18n-ignore: English editorial edition only.
         detail:
-          "Thunderbird can connect to Microsoft mail, but its desktop guide lists Exchange and Graph calendar and address book support as future work. If you manage someone else’s meetings, keep Outlook available for those changes.",
+          "This edition of MailCraft shows sample appointments only. If you manage a colleague’s calendar, keep Outlook to reschedule meetings and notify guests.",
+        label: "MailCraft’s offline demo", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/UCSLabs/mailcraft/tree/v0.17.1#readme",
+      },
+      {
+        title: "Would Thunderbird cover both mail and meetings?", // i18n-ignore: English editorial edition only.
+        detail:
+          "Thunderbird can connect to Microsoft mail, but its desktop guide lists Exchange and Graph calendar and address book support as future work.",
         label: "Thunderbird’s Microsoft account guide", // i18n-ignore: English editorial edition only.
         url: "https://support.mozilla.org/en-US/kb/thunderbird-and-exchange",
       },
@@ -139,7 +146,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Using RustyFiles alongside Finder", // i18n-ignore: English editorial edition only.
         detail:
-          "The Agent-Native edition requires an Apple silicon Mac running macOS 26 or later. Nearby sharing and automatic organization are off in this edition. You can still use Finder’s tags to group related files across different folders.",
+          "The Agent-Native edition requires an Apple silicon Mac running macOS 26 or later. This edition turns off automatic organization and Ferry, RustyFiles’ nearby sharing feature. Use Finder for AirDrop. You can still use Finder’s tags to group related files across different folders.",
         label: "Apple’s Finder organization guide", // i18n-ignore: English editorial edition only.
         url: "https://support.apple.com/guide/mac-help/organize-your-files-in-the-finder-mchle9f0a1b2/mac",
       },
@@ -172,10 +179,10 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   superhuman: {
-    lead: "Agent-Native Mail puts conversations that need a reply near the front of a keyboard-driven queue. Try it if your main goal is getting through unanswered mail. If you depend on several custom inboxes, compare how they sort the same messages first.",
+    lead: "If you use Superhuman’s Split Inbox for Gmail, **try Mail’s built-in tabs first**. You can turn labels and saved filters into tabs and archive with the keyboard. Keep Superhuman if you also need Microsoft 365 mail in the same app.",
     options: {
       mail: {
-        fit: "Work down a reply queue with the thread in view.",
+        fit: "Organize Gmail with tabs and keyboard shortcuts.",
         detail:
           "Start with a conversation that contains two questions several messages apart. Draft a reply to the latest one. Try the Unanswered questions mod to see if it catches the earlier request, then check the thread yourself before sending.",
       },
@@ -184,7 +191,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Which messages should come first?", // i18n-ignore: English editorial edition only.
         detail:
-          "Superhuman’s Split Inbox gives different kinds of mail their own views. Pick a direct request, a newsletter and an automated receipt. Compare where each appears in your current splits with the order you get from the Priority Inbox mod. Can you still find the receipt when you need it?",
+          "Turn on “Split inbox into tabs” in Mail. Find the same request, newsletter and receipt in both apps. Which tabs or splits contain each one? Archive the newsletter by keyboard in each app and check which message comes next. Try the Priority Inbox mod afterward if you want a different order. Our reader test checked the addresses on a sample invitation only.",
         label: "How Superhuman’s default splits work", // i18n-ignore: English editorial edition only.
         url: "https://help.superhuman.com/hc/en-us/articles/46005619081101-Default-Split-Inbox",
       },
@@ -210,7 +217,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Where does archived mail go?", // i18n-ignore: English editorial edition only.
         detail:
-          "Archive a low-priority thread and look for it in Gmail’s All Mail. It should leave the inbox and remain searchable. If clearing a queue is part of your routine, check that the action you use in the new app leaves that same trail.",
+          "Our sample invitation showed sender and recipient details. To check archiving with your account, archive a labeled thread in Mail. In Gmail, look for it in All Mail with the label intact and confirm it’s gone from Inbox.",
         label: "How Gmail handles archived messages", // i18n-ignore: English editorial edition only.
         url: "https://support.google.com/mail/answer/6576?hl=en",
       },
@@ -255,14 +262,14 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Can guests book over a personal event?", // i18n-ignore: English editorial edition only.
         detail:
-          "Google checks calendars selected for conflicts. Mark a sample event busy on a second calendar and check the same time on both booking pages. If it still appears open on either page, review which calendars it checks before sending the link.",
+          "Google checks the calendars you select for conflicts. Agent-Native’s booking links check primary Google calendars by default. Before sharing either link, mark a slot busy on a secondary calendar, then open both links as a guest. If the slot still appears, guests could book over it. We tested search with sample events only.",
         label: "Google’s conflict settings", // i18n-ignore: English editorial edition only.
         url: "https://support.google.com/calendar/answer/16287054?hl=en",
       },
     ],
   },
   todoist: {
-    lead: "Super Productivity pairs a daily planner with a timer for each task. It’s a good place to find out why a morning of short tasks takes all day. Keep Todoist available while you check recurring dates and reminders.",
+    lead: "Super Productivity pairs a daily planner with a timer for each task. It’s a good place to find out why a morning of short tasks takes all day. Keep Todoist for recurring deadlines until you’ve checked the next date and reminder. Our trial covered adding tasks only.",
     options: {
       "super-productivity": {
         fit: "Compare the time you planned with the time you spent.",
@@ -288,7 +295,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   pixelmator: {
-    lead: "For a layered portrait, start with PhotoCraft. For a whole shoot of RAW files, start with LightCraft. If you mainly assemble finished images into a layout, try Compositor.",
+    lead: "For a layered portrait, try reopening a copy in PhotoCraft and checking that the text and masks stay editable. Our JPEG resize test in LightCraft didn’t check layers. For a whole shoot of RAW files, start with LightCraft. If you mainly assemble finished images into a layout, try Compositor.",
     options: {
       compositor: {
         fit: "Arrange finished images in layers.",
@@ -345,7 +352,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "google-docs": {
-    lead: "WordCraft works well when a reviewer sends back a file with **tracked changes**. Keep Google Docs if two people need to write in the same document at once. WordCraft 0.21.0 has no live coauthoring.",
+    lead: "WordCraft lets you review **tracked changes** in a returned file. Our export test checked a heading, so try a commented draft before moving a review out of Docs. Keep Google Docs if two people need to write in the same document at once. WordCraft 0.21.0 has no live coauthoring.",
     options: {
       wordcraft: {
         fit: "Review one revision at a time.",

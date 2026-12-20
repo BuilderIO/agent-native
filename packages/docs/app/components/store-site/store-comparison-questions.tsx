@@ -35,6 +35,18 @@ export const questions: Partial<Record<string, Question[]>> = {
       "WordCraft compatibility notes",
       "https://github.com/storytold/wordcraft/blob/261c6192c03d90fe6de6ca2ccd4beae37f865159/docs/gaps.md",
     ],
+    [
+      "Can two people edit the same paragraph at once?",
+      "Use **a shared Word document** if both writers need to see changes as they type. WordCraft suits a draft that passes from one writer to the next.",
+      "Live coauthoring",
+      "#matrix-live-coauthoring",
+    ],
+    [
+      "How can I find edits when a reviewer forgot to track changes?",
+      "**Compare the two drafts.** Keep the copy you sent and compare it with the returned document before accepting any revisions.",
+      "Compare drafts",
+      "#matrix-compare-drafts",
+    ],
   ],
   acrobat: [
     [
@@ -48,6 +60,24 @@ export const questions: Partial<Record<string, Question[]>> = {
       "The bundled models in PdfCraft 0.23.2 cover **unaccented Latin letters**. Search for a name you know contains an accent before relying on the index for a whole archive.",
       "PdfCraft’s OCR limits",
       "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/docs/gaps.md",
+    ],
+    [
+      "Will I lose bookmarks when I merge several PDFs?",
+      "**PdfCraft keeps the existing bookmarks** under a new bookmark for each file. That gives readers a shortcut to each original document.",
+      "Combining PDFs",
+      "#matrix-combine-pdfs",
+    ],
+    [
+      "Do I need Acrobat for a timestamped signature?",
+      "If the recipient requires a **trusted server timestamp**, keep Acrobat for that step. PdfCraft can sign a document but cannot request that timestamp.",
+      "Signature support",
+      "#matrix-trusted-timestamps",
+    ],
+    [
+      "Can I make a whole folder of scans searchable?",
+      "**PdfCraft handles folders in batches.** Try a few representative pages first, then check that searching for a known invoice number finds the right page.",
+      "Batch recognition",
+      "#matrix-searchable-scans",
     ],
   ],
   "google-photos": [
@@ -63,6 +93,24 @@ export const questions: Partial<Record<string, Question[]>> = {
       "Set up mobile backup",
       "https://docs.immich.app/features/mobile-backup/",
     ],
+    [
+      "Can I share a trip album without leaving the link open forever?",
+      "**Set an expiry date** on the Immich link. You can also add a password if only invited guests should see the photos.",
+      "Sharing controls",
+      "#matrix-share-by-link",
+    ],
+    [
+      "Why can’t I find photos by describing them yet?",
+      "**Immich needs a search model and an index.** Let the server finish processing the library before judging the results of a search like “dog on a beach”.",
+      "Descriptive search",
+      "#matrix-search-by-description",
+    ],
+    [
+      "Can I automatically share just the photos of my child?",
+      "Google Photos offers **partner sharing by person**. Immich’s partner sharing is library-wide, so use a separate album when you want to limit what someone sees.",
+      "Partner sharing",
+      "#matrix-partner-sharing",
+    ],
   ],
   capcut: [
     [
@@ -76,6 +124,24 @@ export const questions: Partial<Record<string, Question[]>> = {
       "**Burn them in for a muted social feed** where the words need to be visible immediately. Send an SRT alongside the video when the player lets viewers choose whether to show captions.",
       "Compare caption options",
       "#differences",
+    ],
+    [
+      "Can I deliver an MP4 from FilmCraft?",
+      "**Keep CapCut for an H.264 deadline.** FilmCraft 0.21.1 failed all three stock web exports in our published test. MOV worked. The successful MP4 came from a modified build.",
+      "Export results",
+      "#matrix-h264-mp4-export",
+    ],
+    [
+      "Will FilmCraft generate captions automatically?",
+      "**Check your desktop build first.** Speech recognition requires a compatible build and a downloaded model. Editing existing captions doesn’t test transcription.",
+      "Automatic captions",
+      "#matrix-automatic-captions",
+    ],
+    [
+      "How do I remove a green background in FilmCraft?",
+      "Look for **Ultra Key** in video effects. It fills the role of Chroma Key in CapCut. Check the edges around hair against the replacement background.",
+      "Green screen controls",
+      "#matrix-green-screen",
     ],
   ],
   lightroom: [
@@ -97,6 +163,18 @@ export const questions: Partial<Record<string, Question[]>> = {
       "See a photographer’s comparison",
       "https://www.manuelrossi.com/en/blog/lightcraft-free-lightroom-clone/",
     ],
+    [
+      "Will edits on my Mac appear on my phone?",
+      "**LightCraft keeps the catalog local.** Keep Lightroom if you regularly start on your phone and finish the same edit on your Mac.",
+      "Cloud sync",
+      "#matrix-built-in-cloud-sync",
+    ],
+    [
+      "How do I pick the sharpest frame from a burst?",
+      "**Synchronize zoom** in LightCraft and compare the same detail in each frame. Check the eyes in a portrait before assigning stars.",
+      "Side-by-side inspection",
+      "#matrix-compare-similar-shots",
+    ],
   ],
   illustrator: [
     [
@@ -117,6 +195,18 @@ export const questions: Partial<Record<string, Question[]>> = {
       "Adobe’s PDF options",
       "https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/pdf-x-standards-compatibility-general-options.html",
     ],
+    [
+      "Which editor can handle a gradient mesh?",
+      "**VectorCraft documents mesh gradients.** SVG-Edit offers linear and radial fills, which work well for simpler shading.",
+      "Gradient support",
+      "#matrix-gradient-fills",
+    ],
+    [
+      "Can I use my Substance materials on a 3D logo?",
+      "**Keep Illustrator for that render.** VectorCraft can shade 3D artwork but lacks Adobe Substance materials and ray tracing.",
+      "3D rendering",
+      "#matrix-3d-rendering",
+    ],
   ],
   tldraw: [
     [
@@ -136,6 +226,18 @@ export const questions: Partial<Record<string, Question[]>> = {
       "**Sharing a drawing and embedding the editor are different uses.** The production license key is for developers building with the SDK. If you plan to put a whiteboard inside your product, check the SDK terms before choosing.",
       "Read the tldraw SDK license",
       "https://tldraw.dev/community/license",
+    ],
+    [
+      "Can I update a diagram without sending a new link?",
+      "**Publish a revised snapshot in tldraw.** Readers can use the same address for the new version while you keep the working board separate.",
+      "Read-only links",
+      "#matrix-read-only-sharing",
+    ],
+    [
+      "Will arrows stay attached when I rearrange the diagram?",
+      "**Both editors support attached arrows.** Connect an arrow to the shape itself, then move the shape to check the endpoint follows it.",
+      "Connectors",
+      "#matrix-connected-arrows",
     ],
   ],
   photoshop: [

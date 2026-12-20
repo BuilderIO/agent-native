@@ -35,9 +35,14 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
         "Choose MPEG-4 if the reviewer needs an MP4.",
       ],
       [
-        "Hand off an editable cut",
-        "Check a short scene first. FCPXML exchange is unverified.",
-        "Share the library and media or export project details as FCPXML.",
+        "Import the cut into FilmCraft",
+        "FilmCraft reads connected clips into lanes and lists FCPXML 1.9 through 1.11.",
+        "Export FCPXML and keep the source media available.",
+      ],
+      [
+        "Return edits to Final Cut",
+        "We haven’t verified an editable FCPXML export back to Final Cut.",
+        "Reopen the returned timeline and check the cutaway connection and caption timing.",
       ],
     ],
   },
@@ -46,7 +51,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     rows: [
       [
         "Save a recipe",
-        "Attach the photo to a memo and tag it #dinner.",
+        "Copy the recipe text, attach the photo manually and tag it #dinner.",
         "Keep the photo and shopping checklist in one note.",
       ],
       [
@@ -111,12 +116,12 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Share a decision",
-        "Capture the sketch as an image before closing the tab.",
+        "Capture the sketch before refreshing or closing the tab.",
         "Share the notebook and check that the page has synced.",
       ],
       [
         "Revise the drawing tomorrow",
-        "Closing the tab discards the strokes. A screenshot keeps only the image.",
+        "Our new page disappeared on refresh. A screenshot preserves only the image.",
         "Reopen the page and edit the ink.",
       ],
     ],
@@ -136,7 +141,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Count late signups",
-        "Set the conversion window from the first event.",
+        "Use the same 24-hour window and check that the 26-hour finish drops out.",
         "A 24-hour window excludes a signup finished 26 hours after it began.",
       ],
     ],
@@ -178,7 +183,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Extend a verse onstage",
-        "Plan the extra bars in the arrangement.",
+        "Launch matching clips as a group. Test a separate bass entrance before the show.",
         "Write the longer phrase into the sequence.",
         "Keep the drum clip running and launch the bass when ready.",
       ],
@@ -219,7 +224,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       [
         "Follow a speaker",
         "Script the title’s path over the shot.",
-        "Add a keyframe where the speaker changes direction.",
+        "Apply tracked motion to the title layer.",
         "Track the motion in the footage and apply it to the title.",
       ],
       [
@@ -270,7 +275,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Keep a VBA report",
-        "GridCraft drops VBA on import. Keep the original XLSM file.",
+        "GridCraft preserves VBA in XLSM files but can’t run it. Keep the original XLSM file.",
         "Copy the figures only. Univer can’t run the macro.",
         "Save as XLSM. Saving as XLSX removes the VBA code.",
       ],

@@ -3093,6 +3093,11 @@ const jaJP = {
   downloadPage: {
     getApp: "{{app}} を入手",
     alreadyInstalled: "Agent-Native はインストール済みですか？",
+    makeMod: "自分だけの Mod を作る",
+    pickModApp: "「Mod」を開き、{{app}} で「Mod を作成」を選びます。",
+    pickMod: "「Mod」を開き、「Mod を作成」から対応アプリを選びます。",
+    describeMod: "変更内容をエージェントに伝え、保存する前に試してみましょう。",
+    openMods: "Mod を開く",
     setupApp: "{{app}} を設定",
     setupIntro:
       "Agent-Native で {{app}} をインストールし、好みに合わせてカスタマイズできます。",

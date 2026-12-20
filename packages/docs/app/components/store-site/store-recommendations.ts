@@ -1,0 +1,110 @@
+// English edition. Keep the verdict below the supporting evidence.
+export const recommendations: Record<string, string> = {
+  tableplus:
+    "DBeaver lets you **diagram just the tables behind one query**. For a weekly CSV report, stick with your saved TablePlus connection. Both exports gave us the same 20 totals, but DBeaver quoted the column names.",
+  amplitude:
+    "Keep reporting signups in Amplitude until PostHog counts **the same people at each step** with matching rules and time limits. For a new funnel, start recording visits in PostHog at launch so you can replay early drop-offs.",
+  "dbdiagram-io":
+    "For a schema you draw by hand, use drawDB and **check the generated SQL**. Our SQLite export kept the foreign key but dropped both VARCHAR lengths. For a diagram that updates as you type DBML, use dbdiagram.io.",
+  lucidchart:
+    "Choose Mermaid for flowcharts you review in pull requests, Graphviz for generated dependency maps or drawDB for SQL schemas. Keep Lucidchart when several people need to **move shapes together in real time**.",
+  omnigraffle:
+    "Graphviz Online can arrange the same network **in a circle or a hierarchy** without making you reconnect the nodes. OmniGraffle is the better fit for a multipage drawing built from reusable stencils.",
+  datagrip:
+    "Keep DataGrip for **copying differences between tables**. DBeaver reserves Data Compare for Enterprise and Ultimate. The free Community edition matched all 20 totals in our CSV report.",
+  conductor:
+    "Choose T3 Code if you want to use **agents already set up on your machine** and review each thread’s diff. Keep Conductor Cloud if you want overnight runs without maintaining an always-on host.",
+  "vs-code":
+    "Choose VS Code (OSS) if **Open VSX has your essential extensions**, or Zed if you want built-in project sharing. Stay with VS Code if your debugger is only available through Microsoft’s Marketplace.",
+  cursor:
+    "Choose Zed if you want to **pick your prediction provider** and accept individual changes from an agent’s diff. Keep Cursor if your project relies on different rules for different file patterns.",
+  warp: "For debugging on your own, Ghostty lets you jump between prompts and search the output. Warp is worth keeping when a teammate needs **a link to the failed command and its output**.",
+  "claude-code":
+    "Choose OpenCode if you want a **read-only reviewer on a different model** from the one writing code. Stay with Claude Code if your team relies on existing shell rules you haven’t recreated in OpenCode.",
+  manus:
+    "Schedule **recurring reports** in Manus if they need to run while your Mac is off. For research you start yourself, OpenClaw lets you inspect local file access and use a separate browser profile.",
+  chatgpt:
+    "Choose Open WebUI if you want to **keep prompts on your Mac** and can run a local model with external tools off. Stay with ChatGPT if you want web citations without configuring a search provider.",
+  "ableton-live":
+    "For live sets, Ableton Live lets you **keep the drums playing across scene changes**. For studio work, openDAW kept our clip exactly where we placed it, but the exported WAV needed a quarter-second trim before looping.",
+  sibelius:
+    "MuseScore Studio kept **every transposed note** when we reopened our short score as MusicXML. Use it to share a transposed part. Keep the Sibelius parts for rehearsal until you’ve checked the page turns.",
+  audition:
+    "For steady fan noise, use Audacity’s noise profile or keep Audition for your usual plug-ins. For music under narration, try SoundCraft and **check the exported level**. In our test, each channel was 3 dB below the original mono track.",
+  "after-effects":
+    "HyperFrames rendered our **animated HTML title** as an MP4. Choose it for finished clips. If the client needs to revise keyframes in an AEP file, work in After Effects.",
+  "final-cut-pro":
+    "FilmCraft kept our zooms after a caption edit, making it a good choice for **MOV exports**. Keep the original Final Cut Pro library if another editor needs to move the interview and its connected cutaways together.",
+  "premiere-pro":
+    "Keep Premiere Pro for an ongoing series. FilmCraft **can’t open a .prproj file**. It worked for a new captioned MOV, but the standard web editor couldn’t start our H.264 MP4 export.",
+  capcut:
+    "Pick FilmCraft for desktop tutorials where you fine-tune zooms and deliver a MOV. Stick with CapCut for **automatic captions on your phone** or a required H.264 MP4.",
+  autocad:
+    "Use CADCraft for **standalone DXF drawings** you can send directly to a shop. Keep AutoCAD if you need to edit a linked electrical plan in place while viewing the floor plan.",
+  solidworks:
+    "SolidCraft saved **all nine features** of our plate and offers a separate STL export for printing. Keep supplier assemblies in SolidWorks so you can edit their mates. SolidCraft can’t open SLDASM files.",
+  "substance-3d-painter":
+    "Keep Painter for **editable SPP layers**. For a new prop in TextureCraft, check the exported maps in your renderer. Our brushstroke showed up in base color while metallic and height stayed uniform.",
+  "substance-3d-designer":
+    "Use Designer for **SBSAR delivery** or a bitmap you need today. MaterialCraft works for previewing finishes, but we saw no download in three browser export attempts.",
+  tldraw:
+    "Choose Excalidraw for new flowcharts with **labeled arrows** that follow boxes as you move them. Keep existing diagrams in tldraw if you need editable shapes, since our paste into Excalidraw left only text.",
+  pixelmator:
+    "For a portrait you’ll retouch again, keep the **original PXD** in Pixelmator Pro. Try mask edits on a PSD copy in PhotoCraft. For sharing picks, LightCraft kept our star rating in a resized JPEG.",
+  figma:
+    "Choose FigCraft for a self-contained design where **button styles** should update without overwriting custom labels. Keep Figma if one library update needs to reach designers across many files.",
+  photoshop:
+    "Keep reusable mockups in Photoshop if one Smart Object update needs to reach several designs. For simpler edits, try PhotoCraft on a copy. Photoshop **reopened all 26 PSDs** after we added a blank layer in PhotoCraft.",
+  "google-photos":
+    "Try Immich to browse an archive on **Linux x64** and run your own server for phone uploads. Keep Google Photos if you want automatic backup without maintaining a server.",
+  miro: "Use Excalidraw to sketch a flow together or Mermaid to keep its source alongside your code. Keep Miro if your workshop ends with a **timed vote and automatic tally**.",
+  illustrator:
+    "Use VectorCraft for web logos when the SVG is the finished product. Keep Illustrator for **editable corner radii**, since VectorCraft turned rounded rectangles into paths on export.",
+  lightroom:
+    "For a local collection in LightCraft, **mark your picks with stars**. Our resized JPEGs kept the five-star rating, but we couldn’t recover the Pick flag. Choose Lightroom to sync edits between phone and computer.",
+  indesign:
+    "DesignCraft exported our four-page magazine as a **PDF with selectable text**. Use it for a new digital issue. Keep InDesign if the next designer needs an editable INDD file with the same page breaks.",
+  midjourney:
+    "Choose ComfyUI if you want to swap models and **reuse the same editing steps** across images. Stick with Midjourney if you’d rather explore variations by changing a prompt than configuring a workflow.",
+  tinypng:
+    "Choose Squoosh for a photo that **must stay on your device**. Its Limit size mod got ours under 200 KB, but JPEG quality dropped from 75 to 17. TinyPNG accepts a batch in one upload.",
+  word: "Keep a contract in Word if a reviewer may need to **reject a deleted table row**. One reviewer reported losing revisions inside tables. WordCraft works for comparing separate DOCX drafts offline.",
+  excel:
+    "Move a budget to GridCraft if you mainly update figures and recalculate totals in an XLSX file. Keep **macro-driven reports** in Excel because GridCraft preserves VBA in XLSM files but can’t run it.",
+  "google-sheets":
+    "Univer Sheets matched Google Sheets on **all eight order totals**. Use it for a private copy of a budget. Stay in Google Sheets for a live price list, a record of who changed a figure or an Excel file you need to return.",
+  powerpoint:
+    "For **PDF handouts**, use DeckCraft and check the line breaks. Our PDF kept all six lines of text but used a substitute font. For a deck the client will update with new chart data, use PowerPoint.",
+  pitch:
+    "Choose Open Slide if you want to reuse **React components** from your product in a demo. Stay with Pitch if your sales team uses link analytics to decide whom to follow up with.",
+  acrobat:
+    "For a sideways scan, PdfCraft can **rotate just that page** in a packet. Its OCR corrections change what search finds. Use Acrobat Pro to correct a number the customer sees or add a trusted timestamp.",
+  "google-docs":
+    "Keep the Google Doc for **a record of who changed each passage**. A DOCX download captures one version. WordCraft suits offline reviews where each editor returns a separate copy.",
+  arc: "**Export your Easels separately** before moving to Zen. Arc’s Markdown export leaves them out. In Zen, give each workspace its own default container to keep work and personal sign-ins separate.",
+  "google-chrome":
+    "Brave blocks **third-party ads by default**. Choose it if your extensions work there and you can pair your devices with Brave Sync. Keep Chrome to open your computer’s tabs on a phone through your Google Account.",
+  finder:
+    "Use RustyFiles to compare a ZIP with the original folder **before extracting it**. Keep Finder for Smart Folders and AirDrop deliveries.",
+  dropbox:
+    "Choose Syncthing if you control both computers and they’re regularly **online together**. Keep Dropbox if clients need a download link that works while your laptop sleeps.",
+  superhuman:
+    "Try Agent-Native Mail if you want to search **several Gmail inboxes at once** and sort replies by keyboard. Keep Superhuman if you rely on automatic drafts or handle Microsoft 365 mail alongside Gmail.",
+  outlook:
+    "Stay in Outlook for **live mail and delegated calendars**. This edition of MailCraft lets you explore the reading pane with sample messages, but it can’t send or receive mail.",
+  loom: "Clips lets you search walkthroughs alongside meetings. Our SRT download kept **all five captions and their timing**. Keep private videos in Loom until you’ve tested the new links from an outside account.",
+  gmail:
+    "Agent-Native Mail lets you **search several Gmail accounts together** on desktop. Your Gmail filters still run. For one inbox, stay in Gmail and use a filter to label future replies automatically.",
+  notion:
+    "Try AppFlowy for a personal task list you can sort by due date, or StackEdit for Markdown briefs. Keep projects in Notion when teammates need **access to linked records** as well as the brief.",
+  "apple-notes":
+    "Choose Memos if you write in Markdown on your Mac and want to export notes and attachments together. Stay in Apple Notes if you **search inside scans** or share an iCloud checklist.",
+  onenote:
+    "Keep **drawings you’ll edit again** in OneNote. Refreshing the NoteCraft demo erased our new page. Use the demo for disposable sketches or capture an image before closing it.",
+  typora:
+    "Choose StackEdit if you like to check image paths beside the pictures they load. Stay with Typora if you want to **resize tables by dragging** and insert rows directly in the finished table.",
+  "google-calendar":
+    "Try Agent-Native Calendar if you want to reserve writing time with the **Focus Blocks mod**. Keep booking pages in Google Calendar if you need to choose which calendars count toward availability.",
+  todoist:
+    "Try Super Productivity if you want to compare **estimated and actual time** on individual tasks. Keep shared projects in Todoist when you need to assign each task to a teammate.",
+};

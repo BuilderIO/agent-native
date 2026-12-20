@@ -15,6 +15,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "../ui/tooltip";
+import { AdditionalFeatures } from "./store-additional-features";
 import { DataDate } from "./store-data-date";
 import { Highlights } from "./store-highlights";
 import {
@@ -29,9 +30,15 @@ import {
 } from "./store-photo-report-data";
 
 const marks = {
-  verified: [IconCheck, "bg-emerald-400/15 text-emerald-400"],
-  mod: [IconPlus, "bg-lime-300/15 text-lime-300"],
-  partial: [IconCircleHalf2, "bg-amber-400/15 text-amber-300"],
+  verified: [
+    IconCheck,
+    "bg-emerald-400/15 text-emerald-400 light:text-emerald-800",
+  ],
+  mod: [IconPlus, "bg-lime-300/15 text-lime-300 light:text-lime-800"],
+  partial: [
+    IconCircleHalf2,
+    "bg-amber-400/15 text-amber-300 light:text-amber-800",
+  ],
   missing: [IconX, "bg-white/5 text-[var(--b-text-secondary)]"],
   unknown: [IconQuestionMark, "bg-white/5 text-[var(--b-text-secondary)]"],
 } as const;
@@ -82,7 +89,7 @@ export function FeatureReport({
   const all = expanded.length === rows.length;
   const legend: Status[] = ["verified", "mod", "partial", "missing", "unknown"];
   const sticky =
-    "sticky start-0 z-10 bg-[var(--b-bg-base,#0b0b0b)] text-left font-normal";
+    "sticky start-0 z-10 bg-[var(--b-bg-page)] text-left font-normal";
   return (
     <section
       id="matrix"
@@ -268,7 +275,7 @@ export function FeatureReport({
                           {status === "mod" ? (
                             <a
                               href={sources[i]}
-                              className="inline-flex min-h-11 max-w-full flex-col items-center justify-center gap-1 py-1 text-xs [overflow-wrap:anywhere] text-lime-300! sm:flex-row sm:text-sm hover:underline"
+                              className="inline-flex min-h-11 max-w-full flex-col items-center justify-center gap-1 py-1 text-xs [overflow-wrap:anywhere] text-lime-300 light:text-lime-800! sm:flex-row sm:text-sm hover:underline"
                             >
                               <Mark status={status} />
                               {apps[i] === "Compositor" ? "Compare edits" : mod}
@@ -372,6 +379,7 @@ export function FeatureReport({
         </p>
         <DataDate section="features" />
       </div>
+      <AdditionalFeatures slug={slug} apps={apps} />
     </section>
   );
 }

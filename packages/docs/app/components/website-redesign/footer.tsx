@@ -1,11 +1,13 @@
 import { openConsentSettings } from "@agent-native/core/client/consent";
-import { useT } from "@agent-native/core/client/i18n";
+import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { FeedbackButton } from "@agent-native/toolkit/app/feedback";
 import { Link } from "react-router";
 
 import { ARTICLES_BASE, USE_CASES_BASE } from "../../../lib/site-content";
 import { firstPartyAppUrl } from "../deployment-links";
+import { reportPath } from "../store-site/store-report-shared";
 import {
+  useStoreSite,
   useStorePath,
   useDesktopDownloadPath,
 } from "../store-site/store-site-flag";
@@ -26,9 +28,11 @@ interface FooterColumn {
 }
 
 function footerColumns(
-  t: (key: string) => string,
+  t: (key: string, params?: Record<string, string>) => string,
   path: (path: string) => string,
   download: string,
+  store: boolean,
+  english: boolean,
 ): FooterColumn[] {
   return [
     {
@@ -58,6 +62,15 @@ function footerColumns(
       links: [
         { label: t("siteContent.articles"), href: path(ARTICLES_BASE) },
         { label: t("siteContent.useCases"), href: path(USE_CASES_BASE) },
+        ...(store && english
+          ? [{ label: "Comparison report", href: path(reportPath) }] // i18n-ignore: the report is published in English only
+          : []),
+        ...(store
+          ? ["Figma", "Photoshop", "Excel"].map((product) => ({
+              label: t("alternatives.linkTitle", { product }),
+              href: path("/apps/alternatives/" + product.toLowerCase()),
+            }))
+          : []),
       ],
     },
     {
@@ -112,7 +125,14 @@ function FooterNavLink({ label, href, external }: FooterLink) {
 export function Footer() {
   const t = useT();
   const storePath = useStorePath();
-  const columns = footerColumns(t, storePath, useDesktopDownloadPath());
+  const { locale } = useLocale();
+  const columns = footerColumns(
+    t,
+    storePath,
+    useDesktopDownloadPath(),
+    useStoreSite(),
+    locale === "en-US",
+  );
   const companyTitle = t("homepage.footer.company");
   const cookieSettingsLabel = t("consentBanner.cookieSettings"); // i18n-key-ignore: a core catalog key, translated with the banner
 

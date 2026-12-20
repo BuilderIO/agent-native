@@ -6,6 +6,7 @@ import {
   pilotIds,
   communitySample,
   communityScore,
+  isSupportSource,
 } from "../components/store-site/store-community-data";
 import { appGroups, groupForApp } from "../components/store-site/store-content";
 import { featureReport } from "../components/store-site/store-photo-report-data";
@@ -131,6 +132,7 @@ function summarize(name: string, guides: Guide[]) {
     addFeedback(totals, feedback);
     if (!includeInSplit) continue;
     for (const source of sources) {
+      if (isSupportSource(source.label)) continue;
       const forum = forums.find((f) => f.label === source.label);
       if (!forum) continue;
       const group = original ? forum.original : forum.alternative;
@@ -140,7 +142,12 @@ function summarize(name: string, guides: Guide[]) {
     const side = original ? originalFeedback : alternativeFeedback;
     side.soleProduct = side.products === 0 ? product : "";
     side.products++;
-    addFeedback(side, feedback);
+    for (const { label, counts } of sources) {
+      if (isSupportSource(label)) continue;
+      side.positive += counts[0];
+      side.mixed += counts[1];
+      side.negative += counts[2];
+    }
   }
   return {
     name,

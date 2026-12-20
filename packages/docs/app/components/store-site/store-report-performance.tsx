@@ -16,9 +16,9 @@ import { useStorePath } from "./store-site-flag";
 type Timing = { medianMs: number; minMs: number; maxMs: number };
 type Series = Timing & { app: string; color: string };
 const editors = [
-  ["Figma", "text-sky-300"],
-  ["FigCraft", "text-violet-300"],
-  ["OpenPencil", "text-amber-200"],
+  ["Figma", "text-sky-300 light:text-sky-800"],
+  ["FigCraft", "text-violet-300 light:text-violet-800"],
+  ["OpenPencil", "text-amber-200 light:text-amber-800"],
 ] as const;
 const exportsByFormat = ["PNG", "SVG", "PDF", "JPEG"].map((task) => ({
   task,
@@ -47,7 +47,7 @@ const copy = {
   editFinding:
     "On a 145 MiB photo, **Photoshop finished about four seconds sooner**. Both editors opened the same 11 layers, inverted the top layer and saved the full image. The resulting PNGs differed by at most two levels per color channel out of 255.",
   editSetup:
-    "Five runs per editor, timed continuously from opening the file through saving the PNG. Photoshop used a desktop script. PhotoCraft’s browser test also waited for the image to redraw and drove the export menu.",
+    "Five runs per editor, timed continuously from opening the file through saving the PNG. Photoshop used a desktop script. PhotoCraft’s browser test also waited for the image to redraw and ran Quick Export as PNG through the command palette.",
   editImage: "Mountain photograph from the 11-layer Photoshop document",
   editLink: "Compare the photo editors",
   editTask: "Open, invert and save",
@@ -63,8 +63,16 @@ const editRows = [
   {
     task: copy.editTask,
     results: [
-      { ...photo.photoshop, app: "Photoshop", color: "text-sky-300" },
-      { ...photo.photocraft, app: "PhotoCraft", color: "text-violet-300" },
+      {
+        ...photo.photoshop,
+        app: "Photoshop",
+        color: "text-sky-300 light:text-sky-800",
+      },
+      {
+        ...photo.photocraft,
+        app: "PhotoCraft",
+        color: "text-violet-300 light:text-violet-800",
+      },
     ],
   },
 ];
@@ -268,7 +276,7 @@ export function ReportPerformance({
                   {comparison}
                 </Link>
                 <a
-                  className="inline-flex items-center gap-1 text-[var(--b-text-secondary)] hover:text-white"
+                  className="inline-flex items-center gap-1 text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)]"
                   href={evidenceUrl.replace(
                     "/README.md",
                     "/" + path + "/README.md",
@@ -309,10 +317,10 @@ export function ReportPerformance({
                   maxMs: Math.max(...ms),
                   color:
                     app === "DBeaver"
-                      ? "text-violet-300"
+                      ? "text-violet-300 light:text-violet-800"
                       : app === "TablePlus"
-                        ? "text-amber-200"
-                        : "text-sky-300",
+                        ? "text-amber-200 light:text-amber-800"
+                        : "text-sky-300 light:text-sky-800",
                 })),
               },
             ]}

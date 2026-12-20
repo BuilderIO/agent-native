@@ -13,6 +13,7 @@ import { alternatives } from "./store-alternatives-data";
 import { DiagramPerformance } from "./store-diagram-timing";
 import { groupReport } from "./store-group-report-data";
 import { FeatureReport } from "./store-photo-report";
+import { featureReport as scoreGrid } from "./store-photo-report-data";
 
 afterEach(cleanup);
 it.each(["vs-code", "miro"])(
@@ -289,7 +290,7 @@ it("tracks the current section while reading a comparison", async () => {
   const view = render(
     <>
       <SectionNav pair />
-      <section id="differences" />
+      <section id="interface" />
       <section id="matrix" />
     </>,
   );
@@ -299,7 +300,7 @@ it("tracks the current section while reading a comparison", async () => {
   matrix.getBoundingClientRect = () => new DOMRect(0, y, 0, 0);
 
   fireEvent.scroll(window);
-  expect(view.getByText("Where they differ").getAttribute("aria-current")).toBe(
+  expect(view.getByText("Interface").getAttribute("aria-current")).toBe(
     "location",
   );
   y = 128;
@@ -307,9 +308,7 @@ it("tracks the current section while reading a comparison", async () => {
   expect(view.getByText("Features").getAttribute("aria-current")).toBe(
     "location",
   );
-  expect(view.getByText("Where they differ").hasAttribute("aria-current")).toBe(
-    false,
-  );
+  expect(view.getByText("Interface").hasAttribute("aria-current")).toBe(false);
 });
 
 it("explains how the two PSD opening times were measured", async () => {
@@ -454,44 +453,46 @@ it("leaves small samples unscored and gives mixed reports half weight", async ()
 });
 
 it("links each PhotoCraft assessment to its evidence and keeps forum sentiment separate", async () => {
-  const { PhotoQuickReview } = await import("./store-quick-review");
-  const view = render(<PhotoQuickReview />);
-  expect(
+  const { GroupQuickReview } = await import("./store-quick-review");
+  const grid = scoreGrid("photoshop");
+  ok(grid);
+  const view = render(<GroupQuickReview group={grid} slug="photoshop" />);
+  // oracle-change: Every product links directly to the relevant evidence from its scorecard.
+  const targets = new Set(
     Array.from(view.container.querySelectorAll("a[href^='#']"), (link) =>
       link.getAttribute("href"),
     ),
-  ).toEqual([
-    "#differences",
-    "#interface",
-    "#matrix",
-    "#file-compatibility",
-    "#performance",
-    "#reports",
-  ]);
-  expect(view.getByText("55/100")).toBeTruthy();
-  expect(view.getByText("How we graded it").getAttribute("href")).toContain(
-    "#how-we-grade-photocraft",
   );
+  expect(targets).toEqual(
+    new Set([
+      "#customization",
+      "#pricing",
+      "#additional-features",
+      "#matrix",
+
+      "#performance",
+      "#reports",
+    ]),
+  );
+  expect(view.getByText("55/100")).toBeTruthy();
+  // oracle-change: Show the current weighted rubric directly in the guide.
+  expect(
+    view.getByText("Grading & pricing").closest("details")?.textContent,
+  ).toContain("75% core");
 });
 // oracle-change: The synthetic design trial was removed. Link to measured fidelity and the shared export measurements.
 it("links FigCraft’s scorecard to the matching measurements", async () => {
-  const { PhotoQuickReview } = await import("./store-quick-review");
-  const view = render(<PhotoQuickReview figma />);
-  expect(view.getByText("98.38% median pixel match").closest("a")?.hash).toBe(
-    "#file-compatibility",
-  );
-  const times = designExports.series
-    .filter((row) => row.app === "FigCraft")
-    .flatMap((row) => row.samplesMs);
-  expect(times).toHaveLength(28);
-  // oracle-change: All three editors now use windowed Chrome. Check the full median range displayed on the card.
-  const medians = designExports.series
-    .filter((row) => row.app === "FigCraft")
-    .map((row) => Math.round(row.medianMs));
-  expect(medians.sort((a, b) => a - b)).toEqual([56, 61, 63, 116]);
-  expect(view.getByText("56–116 ms median exports").closest("a")?.hash).toBe(
-    "#performance",
-  );
+  const { GroupQuickReview } = await import("./store-quick-review");
+  const grid = scoreGrid("figma");
+  ok(grid);
+  const view = render(<GroupQuickReview group={grid} slug="figma" />);
+  // oracle-change: The headline now summarizes four formats, with raw timings in the comparison below.
+  expect(
+    view
+      .getAllByRole("link", { name: /Performance/ })
+      .map((el) => el.textContent),
+  ).toEqual(["PerformanceB", "PerformanceD", "PerformanceA"]);
+  expect(view.queryByText(/median exports/)).toBeNull();
 });
 it.each(["lightroom", "illustrator", "tldraw"])(
   "starts %s switching questions closed",
@@ -499,7 +500,8 @@ it.each(["lightroom", "illustrator", "tldraw"])(
     const { ComparisonQuestions } =
       await import("./store-comparison-questions");
     const view = render(<ComparisonQuestions slug={slug} />);
-    expect(view.container.querySelectorAll("details")).toHaveLength(3);
+    // oracle-change: Each of these guides has five sourced questions.
+    expect(view.container.querySelectorAll("details")).toHaveLength(5);
     expect(view.container.querySelector("details[open]")).toBeNull();
   },
 );
