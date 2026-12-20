@@ -10,6 +10,7 @@ import {
   isSupportSource,
 } from "../components/store-site/store-community-data";
 import { appGroups, groupForApp } from "../components/store-site/store-content";
+import { speedRatios } from "../components/store-site/store-fieldwork";
 import { featureReport } from "../components/store-site/store-photo-report-data";
 import en from "../i18n/en-US";
 import { storeFieldwork } from "./store-fieldwork.server";
@@ -197,8 +198,8 @@ export function benchmarkRows() {
   const groups = {
     creative: ["photoshop", "figma"],
     office: ["excel", "word", "powerpoint"],
-    editors: ["vs-code"],
-    data: ["miro", "datagrip"],
+    editors: ["vs-code", "claude-code"],
+    data: ["miro", "datagrip", "google-chrome"],
   };
   return alternatives.flatMap((guide) => {
     const category = Object.entries(groups).find(([, slugs]) =>
@@ -206,11 +207,18 @@ export function benchmarkRows() {
     )?.[0];
     if (!category) return [];
     const { comparison, products } = readGuide(guide);
+    const ratios = speedRatios(
+      products.map((p) => p.product),
+      storeFieldwork("en-US", guide.slug)?.trial,
+    );
     return comparison.byApp.flatMap((row) => {
-      const app = guide.apps.find((a) => a.name === row.app);
+      const index = products.findIndex((p) => p.product === row.app);
+      const ratio = ratios[index];
+      const app = guide.apps.find(
+        (a) => a.name === row.app || a.name === row.app + " Browser",
+      );
       if (!app || app.id === "univer" || app.id === "openslide") return [];
-      const sources =
-        products.find((p) => p.product === row.app)?.sources ?? [];
+      const sources = products[index]?.sources ?? [];
       const feedback = benchmarkFeedback(sources);
       return [
         {
@@ -219,6 +227,7 @@ export function benchmarkRows() {
           id: app.id,
           slug: guide.slug,
           original: guide.name,
+          performance: ratio ? 100 / ratio : null,
           feedback: feedback.score,
           reports: feedback.total,
         },

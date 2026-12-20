@@ -27,12 +27,12 @@ it("keeps the coding pilot and the file handoffs discoverable separately", () =>
       .getAttribute("href"),
   ).toBe("/oss-benchmarks/photoshop/");
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
-  expect(view.getByText(/Can OpenCode and T3 Code recover/)).toBeTruthy();
+  expect(view.getByText(/OpenCode and T3 Code recovery/)).toBeTruthy();
   expect(view.getByText(/median reload times differed by 42 ms/)).toBeTruthy();
   expect(view.queryByText(/Office files after editing/)).toBeNull();
   fireEvent.click(view.getByRole("button", { name: "Office" }));
   expect(view.getByText(/Office files after editing/)).toBeTruthy();
-  expect(view.queryByText(/Can OpenCode and T3 Code recover/)).toBeNull();
+  expect(view.queryByText(/OpenCode and T3 Code recovery/)).toBeNull();
 });
 
 it("opens the study on the layered photo and keeps the diagnostic and source data accessible", () => {
@@ -53,9 +53,10 @@ it("opens the study on the layered photo and keeps the diagnostic and source dat
 
 it("updates the ranking without inventing scores for apps with no weighted evidence", () => {
   const rows = benchmarkRows();
-  expect(rows).toHaveLength(14);
+  // oracle-change: add Brave and OpenCode with repeated matched workloads.
+  expect(rows).toHaveLength(16);
   // oracle-change: DBeaver now has 48 eligible Hacker News reports.
-  expect(rows.filter((r) => r.feedback !== null)).toHaveLength(5);
+  expect(rows.filter((r) => r.feedback !== null)).toHaveLength(7);
   expect(rows.find((r) => r.app === "DBeaver")).toMatchObject({
     reports: 48,
     feedback: 64,
@@ -71,6 +72,24 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(
     view.container.querySelector("#fit-gridcraft strong")?.textContent,
   ).toBe("—");
+  fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
+    target: { value: "100" },
+  });
+  expect(
+    view.container.querySelector("#fit-figcraft strong")?.textContent,
+  ).toBe("81");
+  expect(
+    view.container.querySelector("#fit-compositor strong")?.textContent,
+  ).toBe("—");
+  fireEvent.change(view.getByRole("slider", { name: "Performance" }), {
+    target: { value: "100" },
+  });
+  expect(
+    view.container.querySelector("#fit-figcraft strong")?.textContent,
+  ).toBe("—");
+  expect(view.container.querySelector("#fit-brave strong")?.textContent).toBe(
+    "96",
+  );
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(
     view.container.querySelector("#fit-gridcraft strong")?.textContent,
@@ -112,17 +131,22 @@ it("keeps each editor icon with its results when changing import samples", () =>
       image.getAttribute("alt"),
     ]);
   }
+  // oracle-change: include the Figma reference alongside both editors.
+  expect(
+    view.container.querySelector("#figma-fidelity details figure"),
+  ).toBeNull();
   const designIcons = [
+    ["/store-preview/brands/figma.png", ""],
     ["/store-preview/icons/figcraft.png", ""],
     ["/store-preview/icons/openpencil.svg", ""],
   ];
-  expect(icons("#figma-fidelity [role=group] + div figcaption img")).toEqual(
-    designIcons,
-  );
+  expect(
+    icons("#figma-fidelity figure:has(img[src*=fig-files]) figcaption img"),
+  ).toEqual(designIcons);
   fireEvent.click(view.getByRole("button", { name: "Shield" }));
-  expect(icons("#figma-fidelity [role=group] + div figcaption img")).toEqual(
-    designIcons,
-  );
+  expect(
+    icons("#figma-fidelity figure:has(img[src*=fig-files]) figcaption img"),
+  ).toEqual(designIcons);
   expect(icons("#photoshop-psd [role=group] + div figcaption img")).toEqual([
     ["/store-preview/brands/photoshop.png", ""],
     ["/store-preview/icons/photocraft.png", ""],

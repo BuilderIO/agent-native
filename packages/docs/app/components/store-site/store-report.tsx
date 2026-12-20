@@ -9,12 +9,11 @@ import { Link } from "react-router";
 import type { storeReport } from "../../lib/store-report.server";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { alternativesPath } from "./store-alternatives-data";
-import { EditorLabel } from "./store-editor-label";
+import { DesignGallery } from "./store-file-fidelity";
 import { OfficeFiles } from "./store-office-files";
 import { StoreDisclaimer } from "./store-parts";
 import { evidenceUrl } from "./store-photo-report-data";
 import {
-  Chapter,
   chapters,
   chapterLabel,
   reportHeading as heading,
@@ -167,30 +166,23 @@ export function StoreReport({ report }: { report: Report }) {
               <IconArrowLeft size={16} />
               {article.openSourceAlternatives}{" "}
             </Link>
-            <div
-              className={
-                "mt-9 flex justify-between border-y border-[var(--b-border-default)] py-4 " +
-                chapterLabel
-              }
-            >
-              <span>{article.softwareReport}</span>
-              <span>{article.december}</span>
-            </div>
             <div className="grid items-center gap-9 py-10 md:grid-cols-2 md:gap-14 md:py-10">
               <div>
                 <h1 className="m-0 max-w-[14ch] text-balance text-[clamp(2.75rem,5.4vw,5.25rem)] font-medium leading-[1.02] tracking-[-0.055em]">
                   {reportTitle}
                 </h1>
+                <time
+                  dateTime="2026-12"
+                  className={"mt-4 block text-sm " + subdued}
+                >
+                  {article.december}
+                </time>
                 <p
                   className={
                     "mt-6 mb-0 max-w-[46ch] text-lg leading-relaxed " + subdued
                   }
                 >
-                  {article.lead}{" "}
-                  <strong className={"font-medium " + ink}>
-                    {article.leadEmphasis}
-                  </strong>{" "}
-                  {article.example}
+                  {article.lead}
                 </p>
               </div>
               <figure className="m-0 min-w-0">
@@ -265,8 +257,7 @@ export function StoreReport({ report }: { report: Report }) {
             </nav>
           </header>
           <section id="features" className={section}>
-            <Chapter id="features" />
-            <h2 className={heading}>{article.categoryTitle}</h2>
+            <h2 className={heading}>{chapters.features}</h2>
             <p className={prose}>
               <strong className={ink}>
                 {report.outcomes.covered} {article.outOf} {o.guides}{" "}
@@ -288,7 +279,7 @@ export function StoreReport({ report }: { report: Report }) {
                 </span>
               ))}
               <a href="#method" className="underline underline-offset-4">
-                {article.howWeCounted}
+                {chapters.method}
               </a>
             </div>
             {categories
@@ -384,41 +375,11 @@ export function StoreReport({ report }: { report: Report }) {
           </section>
           <ReportInterfaces />
           <section id="file-compatibility" className={section}>
-            <Chapter id="file-compatibility" />
             <h2 className={heading}>{article.fileTitle}</h2>
-            <p className={prose}>{article.fileStory}</p>
-            <div className="grid grid-cols-3 gap-3 md:gap-6 my-6">
-              {[
-                ["Embedded preview", ""],
-                ["FigCraft", "-FigCraft-matched"],
-                ["OpenPencil", "-OpenPencil-matched"],
-              ].map(([label, suffix]) => (
-                <figure className="m-0 min-w-0" key={label}>
-                  <img
-                    className="w-full rounded-lg"
-                    width={400}
-                    height={400}
-                    loading="lazy"
-                    decoding="async"
-                    src={
-                      "/store-preview/samples/fig-files/open-pencil-circle-text" +
-                      suffix +
-                      ".png"
-                    }
-                    alt={label}
-                  />
-                  <figcaption className="mt-2 text-sm">
-                    {suffix && label ? (
-                      <EditorLabel name={label} compact />
-                    ) : (
-                      label
-                    )}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+            <p className={prose}>{article.fileMethod}</p>
+            <DesignGallery />
             <Link
-              className="underline underline-offset-4"
+              className="mt-5 inline-block underline underline-offset-4"
               to={path(alternativesPath + "figma/") + "#file-compatibility"}
             >
               {article.fileSource}
@@ -511,8 +472,7 @@ export function StoreReport({ report }: { report: Report }) {
           </section>
           <ReportPerformance csvExports={report.csvExports} />
           <section id="feedback" className={section}>
-            <Chapter id="feedback" />
-            <h2 className={heading}>{article.feedbackTitle}</h2>
+            <h2 className={heading}>{chapters.feedback}</h2>
             <p className={prose}>
               {fmt(included)} {article.outOf} {fmt(o.reports)}{" "}
               {article.sentiment} {report.pairedGuides} {article.outOf}{" "}
@@ -608,8 +568,7 @@ export function StoreReport({ report }: { report: Report }) {
             </Link>
           </aside>
           <section id="method" className={section}>
-            <Chapter id="method" />
-            <h2 className={heading}>{article.howWeCounted}</h2>
+            <h2 className={heading}>{chapters.method}</h2>
             <p className={prose}>{article.disclosure} </p>
             <p className={prose}>{reportMethod}</p>
             <p className={prose}>{article.criteria} </p>
@@ -667,7 +626,7 @@ const office = [
 ] as const;
 const categoryAdvice = {
   creative:
-    "Need to hand a design back to a client? Both Figma alternatives opened all 25 files. Check curved text and small details before you send a copy.",
+    "Both Figma alternatives opened all 25 files. Check curved text and small details before you send a copy.",
   develop:
     "Zed and Lapce showed the first lines of our large file sooner than VS Code. If you depend on a specific extension, check its availability before switching.",
   media:
@@ -678,7 +637,7 @@ const categoryAdvice = {
   utilities:
     "For a folder you share between computers, distinguish syncing from backup. We watched Syncthing carry deletions to the other device too.",
   communication:
-    "Need to send mail today? The MailCraft edition we tried opens a sample inbox. It can’t send a reply from your Outlook account.",
+    "The MailCraft edition we tried opens a sample inbox. It can’t send a reply from your Outlook account.",
   productivity:
     "Switching calendar apps won’t move your data. Agent-Native Calendar still writes events to Google Calendar. We couldn’t confirm team assignments in Super Productivity.",
 };
@@ -693,7 +652,7 @@ const article = {
   denominator:
     "The counts below include only tasks the original app fully supports. Individual guides also show features the alternatives add. Expand a category to see the trade-offs.",
   paired: "guides had enough feedback on both sides.",
-  forums: "The result flips between forums",
+  forums: "Positive reports by forum",
   forumScope:
     "Hacker News had a higher share of positive reports for alternatives. On Reddit, the originals led. These forums cover different mixes of products and people. The table shows positive reports out of all qualifying reports on each forum.",
   source: "Forum",
@@ -702,40 +661,34 @@ const article = {
   noData: "No reports",
   photoshop:
     "Even one thread can change the picture. In the Photoshop Reddit sample,",
-  exportTitle: "What changed on export?",
+  exportTitle: "Database and audio exports",
   exportIntro:
-    "A diagram can look right and a recording can play all the way through. We checked what the next tool actually received.",
+    "We checked the exported database schema in SQLite and compared the exported audio with the source recordings.",
   download: "Download feature coverage by comparison (CSV)",
-  suites: "What did two more desktop suites preserve?",
+  suites: "LibreOffice and GenOffice",
   suiteFindings:
     "LibreOffice kept all 160 formulas and their stored results when we saved 20 workbooks without editing them. The 20 documents and 20 decks also kept the content we checked. In a separate command-line test, GenOffice saved one edit in each format. It recalculated the spreadsheet correctly but added an empty paragraph after a Word table. Neither test checked the visual layout in Microsoft Office. These suites are outside the graded totals.",
   libre: "60 LibreOffice results",
   gen: "Three GenOffice edits",
-  office: "Would you send the file to a client?",
+  office: "Microsoft Office files",
   officeIntro:
     "All 30 local files passed their content checks. We ran five trials per app with Office for Mac and local Craft web builds on the same M4 Max. The text and numbers held up. Typography was less predictable.",
   attempts:
     "In separate Microsoft 365 web tests, we verified 20 of 33 attempts. We excluded interrupted runs and results we couldn’t confirm. Those exclusions don’t measure app reliability.",
   officeData: "Office files and trial results",
-  fileTitle: "The file opened. The lettering moved.",
-  fileStory:
-    "FigCraft and OpenPencil both opened all 25 Figma files. We could compare 21 against the preview stored inside the file. In this logo, FigCraft straightened the curved lettering. An import check alone would have missed it.",
-  fileSource: "See the pixel differences and download the original files",
+  fileTitle: "Compatibility",
+  fileMethod:
+    "FigCraft and OpenPencil each opened all 25 Figma files from the command line. For the 21 files with usable previews, we counted pixels that differed from the preview by more than 16 out of 255 in any RGB channel.",
+  fileSource: "Full Figma comparison and source files",
   reportsAcross: "reports across",
   products: "products",
   openSourceAlternatives: "Open-source alternatives",
-  softwareReport: "Software report",
   december: "December 2026",
-  lead: "An open-source alternative can handle the work and still",
-  leadEmphasis: "change what you deliver.",
-  example:
-    "GridCraft kept all 160 formulas across 20 workbooks. A slide deck changed fonts and a logo lost its curved lettering.",
+  lead: "GridCraft kept all 160 formulas across 20 workbooks. DeckCraft substituted a font in a slide deck. FigCraft straightened the curved text in a logo.",
   coverageLabel: "of feature checks fully supported",
   guides: "comparisons",
   features: "feature checks",
   reports: "community reports",
-  howWeCounted: "How we counted",
-  categoryTitle: "Which features carry over?",
   partial: "partial ·",
   missing: "missing ·",
   unverified: "unverified",
@@ -744,7 +697,6 @@ const article = {
   about: "reports about ",
   noSample:
     "No product met both criteria. We require at least 20 reports outside support forums and no more than half from support forums.",
-  feedbackTitle: "What people liked and what went wrong",
   outOf: "of",
   sentiment:
     "reports met our criteria for this chart. The two groups cover different products. Only",
@@ -753,9 +705,10 @@ const article = {
   selectionBias:
     "We included products with at least 20 reports outside support forums and no more than half from support forums. We excluded GitHub issues and Super User troubleshooting from the split. Products with more reports carry more weight. These are self-selected accounts, so the counts cannot tell us how satisfied the average user is.",
   sampleLink: "Explore the Photoshop sample",
-  conclusionTitle: "Try a round trip before switching",
+  conclusionTitle: "File handoff checklist",
   test: "Take a copy of a project you finished last week. Make the change a client would actually ask for, then have a teammate reopen it in the original app.",
-  handoff: "Can they edit the headline, move the mask or change the formula?",
+  handoff:
+    "Check that they can edit the headline, move the mask or change the formula.",
   finalExport:
     "If all you deliver is a finished image or PDF, you can skip that last step and compare the exports instead.",
   findYourApp: "Find your app",

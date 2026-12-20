@@ -1,11 +1,10 @@
-import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
+import { IconArrowLeft } from "@tabler/icons-react";
 import { Link } from "react-router";
 
 import large from "../../../scripts/store-evidence/psd-import/large.json";
 import workflow from "../../../scripts/store-evidence/psd-import/workflow/summary.json";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { benchmarkMethodology } from "./benchmark-pages";
-import { alternativesPath } from "./store-alternatives-data";
+import { benchmarkMethodology, photoshopStudy } from "./benchmark-pages";
 import { DataDate } from "./store-data-date";
 import { Development } from "./store-development-chart";
 import { EditorLabel } from "./store-editor-label";
@@ -45,16 +44,9 @@ export function StorePhotoshopBenchmark() {
               {article.index}
             </Link>
             <h1 className="mt-8 mb-0 max-w-[18ch] text-balance text-[clamp(2.5rem,4.6vw,4.25rem)] font-medium leading-[1.05] tracking-[-0.045em]">
-              {article.title}
+              {photoshopStudy.title}
             </h1>
             <p className={"text-lg " + prose}>{article.lead}</p>
-            <Link
-              to={path(alternativesPath + "photoshop/")}
-              className="mt-5 inline-flex items-center gap-2 text-sm"
-            >
-              {article.guide}
-              <IconArrowRight size={16} />
-            </Link>
           </header>
 
           <PsdFidelity study>
@@ -67,7 +59,7 @@ export function StorePhotoshopBenchmark() {
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {article.poster.map(([app, file]) => (
                   <figure key={file} className="m-0">
-                    <a href={file} className="block">
+                    <a href={file} className="block cursor-zoom-in">
                       <img
                         src={file}
                         loading="lazy"
@@ -243,7 +235,7 @@ export function StorePhotoshopBenchmark() {
             <p className={"text-sm " + prose}>{article.rankedNote}</p>
           </section>
 
-          <PhotoBenchmarkDetails />
+          <PhotoBenchmarkDetails study />
           <Development names={["PhotoCraft", "Compositor"]} />
           <section className={section}>
             <h2 className={heading}>{article.methodHeading}</h2>
@@ -279,22 +271,20 @@ const article = {
   peak: "Peak gap",
   anyChange: "Any change",
   index: "Open source benchmarks",
-  guide: "Read the Photoshop alternatives guide",
-  title: "Can you edit a PhotoCraft PSD in Photoshop?", // i18n-ignore: English editorial edition only.
   lead: "On our 11-layer mountain photo, PhotoCraft’s PNG came within two color levels of Photoshop’s. For an editable PSD, keep the original until the recipient can revise a copy. On our poster, Photoshop needed a substitute font before we could edit the new text layer.",
-  rankedHeading: "The biggest export differences",
+  rankedHeading: "PNG differences by file",
   shareColumn: "Pixels over 8 levels",
   passColumn: "Passes at limit",
   rankedNote:
     "Each color channel runs from 0 to 255. The last column shows the smallest threshold that covers every pixel in the file. A tiny area can still change visibly.",
-  speedHeading: "Opening, editing and exporting a 145 MiB photo",
+  speedHeading: "Performance",
   median: "median",
   desktop:
     "The script timed opening the PSD through completion of Photoshop’s PNG save command.",
   web: "The browser waited for a pixel to change, ran Quick Export from the command palette and saved the download.",
   speedNote:
     "The two paths use different automation and PNG encoders. Even in Photoshop alone, the median for inverting a layer went from 8.8 ms to 1,062 ms when the script forced a screen refresh.",
-  handoffHeading: "Could a designer revise the poster in Photoshop?",
+  handoffHeading: "Editing in Photoshop",
   handoffLead:
     "The Riviera poster opens with five separate layers. The original lettering is pixels, so we added a new text layer in PhotoCraft web. We also tested which adjustments Photoshop could recognize.",
   editions: { Photoshop: "Photoshop for Mac", PhotoCraft: "PhotoCraft web" },

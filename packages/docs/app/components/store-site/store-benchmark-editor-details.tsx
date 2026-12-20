@@ -31,7 +31,7 @@ const copy = {
     "Each source needs 40 firsthand reports to count toward the ranking. Mixed reports earn half credit. We exclude support forums and issue trackers.",
   breakdown: "All reports by source",
   columns: ["Source", "Positive", "Mixed", "Negative"],
-  interfaces: "Compare the editor interfaces",
+  interfaces: "Interfaces",
 };
 const tones = {
   verified: "text-emerald-300 light:text-emerald-800",
@@ -41,8 +41,6 @@ const tones = {
   mod: "text-amber-200 light:text-amber-800",
 };
 
-const note =
-  "m-0 max-w-[78ch] text-sm leading-relaxed text-[var(--b-text-secondary)]";
 const link = "underline! underline-offset-4";
 const rule = "border-t border-[var(--b-border-subtle)]";
 
@@ -58,19 +56,22 @@ type Screenshot = {
   alt: string;
   width?: number;
   height?: number;
-  hideHeader?: boolean;
 };
 export function BenchmarkEditorDetails({
   slug,
   images,
   caption,
   guideLabel,
+  title,
+  study = false,
   children,
 }: {
   slug: keyof typeof features;
   images: Screenshot[];
   caption: string;
   guideLabel: string;
+  title?: string;
+  study?: boolean;
   children: ReactNode;
 }) {
   const path = useStorePath();
@@ -78,6 +79,9 @@ export function BenchmarkEditorDetails({
   const grid = featureReport(slug);
   if (!grid) throw new Error("Missing feature grid for " + slug);
   const samples = grid.apps.map(sampleFor);
+  const Heading = study ? "h2" : "h4";
+  const heading =
+    "m-0 font-medium tracking-tight " + (study ? "text-2xl" : "text-base");
   return (
     <>
       <div
@@ -86,7 +90,10 @@ export function BenchmarkEditorDetails({
           rule
         }
       >
-        <div className="space-y-2">{children}</div>
+        <div className="space-y-2">
+          {title && <Heading className={heading}>{title}</Heading>}
+          {children}
+        </div>
         <div className="min-w-0">
           <table className="w-full table-fixed text-center text-xs sm:text-sm [&_th]:font-medium [&_th]:[overflow-wrap:anywhere] [&_td]:[overflow-wrap:anywhere]">
             <thead>
@@ -185,39 +192,33 @@ export function BenchmarkEditorDetails({
           </details>
         </div>
       </div>
-      <details className={rule + " pt-4"} open={slug === "photoshop"}>
-        <summary className="cursor-pointer text-sm font-medium">
-          {copy.interfaces}
-        </summary>
-        <p className={"mt-2 " + note}>{caption}</p>
+      <section className={rule + " pt-5"}>
+        <Heading className={heading}>{copy.interfaces}</Heading>
+        <p className="mt-2 mb-0 max-w-[78ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
+          {caption}
+        </p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {images.map(({ app, hideHeader, ...image }) => (
+          {images.map(({ app, ...image }) => (
             <figure className="m-0 min-w-0" key={app}>
-              {hideHeader ? (
-                <div className="overflow-hidden rounded-xl">
-                  <StoreScreenshot
-                    hero={false}
-                    {...image}
-                    className="block h-auto w-full"
-                    style={{ marginTop: "-4.2%" }}
-                  />
-                </div>
-              ) : (
-                <a className="block cursor-zoom-in" href={image.src}>
-                  <StoreScreenshot
-                    hero={false}
-                    {...image}
-                    className="h-auto w-full rounded-xl"
-                  />
-                </a>
-              )}
-              <figcaption className="mt-2 text-sm">
+              <figcaption className="mb-2 text-sm font-medium">
                 <EditorLabel name={app} />
               </figcaption>
+              <a
+                className="block cursor-zoom-in rounded-xl"
+                href={image.src}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <StoreScreenshot
+                  hero={false}
+                  {...image}
+                  className="block aspect-[8/5] w-full rounded-xl bg-[var(--b-bg-raised)] object-contain"
+                />
+              </a>
             </figure>
           ))}
         </div>
-      </details>
+      </section>
       <a href={guide} className={"inline-block text-sm font-medium " + link}>
         {guideLabel}
       </a>

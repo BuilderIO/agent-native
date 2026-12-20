@@ -53,7 +53,7 @@ const copy = {
   choice:
     "Use OpenCode directly if you want to script a task from the terminal. Choose T3 Code if you need to track several projects and handle approvals from your phone. You can run OpenCode inside T3 Code.",
   heading: "Workflow",
-  comments: "What users are saying",
+  comments: "User feedback",
   note: "We screened 40 Hacker News comments per client for firsthand use. These small, selected samples don’t support a rating.",
   method: "Sources and method",
   screenshots:

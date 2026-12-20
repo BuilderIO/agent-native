@@ -11,10 +11,10 @@ const frFR = {
     compare: "Comparer",
     diagram: {
       title: "Comparatif de tldraw et d’Excalidraw",
-      test: "Les flèches sont restées attachées, les trois fonds sont devenus gris",
+      test: "Compatibilité du presse-papiers",
       steps:
         "Ouvrez l’un des fichiers dans son éditeur et déplacez le bloc « Triage ». Les deux flèches devraient le suivre. Nous avons copié les trois blocs d’Excalidraw dans tldraw, enregistré les deux dessins et rouvert chacun d’eux. Les trois libellés étaient intacts et les deux flèches ont suivi le bloc déplacé de 130 px.",
-      colors: "Quand la couleur a un sens",
+      colors: "Couleurs de remplissage",
       fix: "Les fonds bleu, violet et vert sont tous devenus gris dans tldraw. Nous avons changé uniquement les couleurs de fond dans Excalidraw et répété le transfert. Cette fois, les trois couleurs restaient distinctes. Si la couleur indique un état, conservez les libellés.",
       original: "Original dans Excalidraw",
       imported: "Après collage dans tldraw",

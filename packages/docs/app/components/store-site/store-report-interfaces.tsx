@@ -3,7 +3,7 @@ import { Link } from "react-router";
 
 import { alternativesPath } from "./store-alternatives-data";
 import { Highlights } from "./store-highlights";
-import { Chapter, reportHeading } from "./store-report-chapters";
+import { chapters, reportHeading } from "./store-report-chapters";
 import { useStorePath } from "./store-site-flag";
 import { StoreScreenshot } from "./store-tiles";
 
@@ -66,9 +66,8 @@ export function ReportInterfaces() {
       aria-labelledby="interfaces-title"
       className="mx-auto w-full scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
-      <Chapter id="interfaces" />
       <h2 id="interfaces-title" className={reportHeading}>
-        {interfaceHeading}
+        {chapters.interfaces}
       </h2>
       {pairs.map(({ slug, title, insight, screens }) => (
         <div key={slug} className="mt-10 first-of-type:mt-6">
@@ -140,4 +139,3 @@ export function ReportInterfaces() {
     </section>
   );
 }
-const interfaceHeading = "What changes on screen";

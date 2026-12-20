@@ -15,7 +15,7 @@ import {
   developmentTitle,
   developmentRule,
 } from "./store-development";
-import { matchedTasks, medianMs, type Fieldwork } from "./store-fieldwork";
+import { speedRatios, type Fieldwork } from "./store-fieldwork";
 import { type FeatureGrid, type Status } from "./store-photo-report-data";
 import { reportPath } from "./store-report-shared";
 
@@ -106,20 +106,6 @@ function featureGrade(core: number | null, extra: number | null) {
   return ratio >= 0.9 ? "A" : ratio >= 0.75 ? "B" : ratio >= 0.5 ? "C" : "D";
 }
 
-function speedGrades(names: readonly string[], trial?: Fieldwork["trial"]) {
-  const rows = trial ? matchedTasks(names, trial) : [];
-  return names.map((_, i) => {
-    if (rows.length < 2) return "—";
-    const ratios = rows.map(({ values }) => {
-      const time = values.at(i);
-      if (time === undefined) throw new Error("Missing matched time");
-      return time / Math.min(...values);
-    });
-    const ratio = medianMs(ratios);
-    return ratio <= 1.25 ? "A" : ratio <= 2 ? "B" : ratio <= 4 ? "C" : "D";
-  });
-}
-
 function Metric({
   label,
   href,
@@ -184,7 +170,17 @@ export function GroupQuickReview({
     ).length;
     return count ? [name + " " + count] : [];
   });
-  const speed = speedGrades(group.apps, fieldwork?.trial);
+  const speed = speedRatios(group.apps, fieldwork?.trial).map((ratio) =>
+    ratio === null
+      ? "—"
+      : ratio <= 1.25
+        ? "A"
+        : ratio <= 2
+          ? "B"
+          : ratio <= 4
+            ? "C"
+            : "D",
+  );
   const performance =
     fieldwork?.trial ||
     slug === "photoshop" ||

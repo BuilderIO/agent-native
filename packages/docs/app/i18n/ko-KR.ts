@@ -11,10 +11,10 @@ const koKR = {
     compare: "비교하기",
     diagram: {
       title: "tldraw와 Excalidraw 비교",
-      test: "화살표는 연결된 채로 남았고 상자 세 개는 모두 회색으로 바뀌었습니다",
+      test: "클립보드 호환성",
       steps:
         "파일 하나를 해당 편집기에서 열고 ‘Triage’ 상자를 드래그해 보세요. 화살표 두 개가 함께 움직여야 합니다. Excalidraw에서 tldraw로 상자 세 개를 복사한 뒤 두 그림을 각각 저장하고 다시 열었습니다. 레이블 세 개가 모두 남아 있었고 상자를 130px 옮기자 두 화살표도 따라 움직였습니다.",
-      colors: "색에 의미가 있을 때",
+      colors: "채우기 색상",
       fix: "파란색, 보라색, 초록색으로 채운 상자가 tldraw에서는 모두 회색으로 바뀌었습니다. Excalidraw에서 채우기 색상만 바꾸고 다시 복사하자 이번에는 세 가지 색을 구분할 수 있었습니다. 색으로 상태를 나타낼 때는 레이블도 남겨 두세요.",
       original: "Excalidraw 원본",
       imported: "tldraw에 붙여넣은 후",

@@ -1,23 +1,20 @@
-import designs from "../../../scripts/store-evidence/fig-files/summary.json";
 import { benchmarkMethodology } from "./benchmark-pages";
 import { BenchmarkEditorDetails } from "./store-benchmark-editor-details";
 import { creativeChoices } from "./store-creative-choices";
 import { designComparison } from "./store-design-comparisons";
 import { EditorLabel } from "./store-editor-label";
-import { designMatch, FileGallery, type FileView } from "./store-file-fidelity";
+import { DesignGallery, designGrades } from "./store-file-fidelity";
 import { evidenceUrl } from "./store-photo-report-data";
 import { useStorePath } from "./store-site-flag";
 
-// English benchmark edition. The cutoff is the middle band in the directory chart.
+// English benchmark edition.
 const copy = {
-  grade: "Figma import grade", // i18n-ignore: English benchmark edition.
-  rule: "The grade is the percentage of files that passed. We allowed up to 5% of pixels to differ from the saved preview, counting shifts above 16 out of 255 in any RGB channel.",
+  grade: "Compatibility", // i18n-ignore: English benchmark edition.
+  rule: "The grade is the percentage of files that passed. A file passes if at most 5% of pixels differ from the embedded .fig preview by more than 16 out of 255 in any RGB channel.",
   files: "files passed",
   caveat:
     "We compared command-line renders to embedded previews, which can be out of date. Three files lacked previews and one other was blank. Fonts and smoothing can change the result.",
-  preview: "Saved preview",
-  limit: "of pixels differed",
-  handoff: "What the preview can miss",
+  handoff: "Component edits",
   buttons:
     "In Figma, moving a label in a FigCraft component moved it in both copies. The red Cancel button kept its color and wording. We tested one button set.",
   handoffLink: "See the edit in Figma",
@@ -29,80 +26,6 @@ const copy = {
   code: "Pixel comparison code",
   guide: "Full Figma comparison",
 };
-
-const examples = [
-  [
-    "open-pencil-circle-text",
-    "Curved logo",
-    "FigCraft drew the lettering across the face. OpenPencil followed the curve.",
-  ],
-  [
-    "openfig-cli-medium-complex",
-    "Shield",
-    "The crossed utensils inside the shield disappeared in OpenPencil.",
-  ],
-  [
-    "open-pencil-checkout",
-    "Checkout",
-    "Both readers passed this file. Compare the two small buttons at the upper right.",
-  ],
-  [
-    "open-pencil-slots",
-    "Components",
-    "Both readers passed. The pixel check leaves the behavior of component overrides untested.",
-  ],
-  [
-    "open-pencil-demo",
-    "Product tour",
-    "No pixel in the OpenPencil version exceeded the cutoff. Open the image to inspect all eight frames.",
-  ],
-  [
-    "open-pencil-gold-preview",
-    "Design system",
-    "More than 8% of pixels differed in each render, enough for both to miss the cutoff.",
-  ],
-] as const;
-
-const editors = [
-  ["FigCraft", "figcraft"],
-  ["OpenPencil", "pencil"],
-] as const;
-
-const samples: FileView[] = examples.map(([id, name, observation]) => {
-  const file = designs.find((entry) => entry.id === id);
-  if (!file) throw new Error("Missing .fig example " + id);
-  const base = "/store-preview/samples/fig-files/" + id;
-  return {
-    name,
-    anchor: "fig-" + id,
-    source: file.url,
-    result: observation,
-    images: [
-      { src: base + ".png", label: copy.preview },
-      ...editors.map(([app, key]) => {
-        const delta = file[key];
-        if (delta === null)
-          throw new Error("Missing preview measurement for " + id);
-        return {
-          src: base + "-" + app + "-matched.png",
-          editor: app,
-          label: app + " · " + delta.toFixed(2) + "% " + copy.limit,
-        };
-      }),
-    ],
-  };
-});
-
-const grades = editors.map(([app, key]) => {
-  const { values } = designMatch(key);
-  const passed = values.filter((delta) => delta <= 5).length;
-  return {
-    app,
-    passed,
-    total: values.length,
-    grade: Math.round((100 * passed) / values.length),
-  };
-});
 
 const heading = "m-0 text-base font-medium tracking-tight";
 const note =
@@ -130,24 +53,27 @@ export function DesignBenchmark() {
           <h4 className={heading}>{copy.grade}</h4>
           <p className={note}>{copy.rule}</p>
         </div>
-        {grades.map(({ app, passed, total, grade }) => (
+        {designGrades.map(({ app, passed, total, grade }) => (
           <div key={app} className="text-sm tabular-nums">
             <div className="font-medium">
               <EditorLabel name={app} />
             </div>
-            <strong className="block text-2xl font-medium tracking-tight">
-              {grade}
-              <span className="text-sm text-[var(--b-text-secondary)]">
-                /100
+            <div className="text-emerald-300 light:text-emerald-800">
+              <strong className="block text-2xl font-medium tracking-tight">
+                {grade}
+                <span className="text-sm">/100</span>
+              </strong>
+              <span className="font-medium">
+                {passed}/{total}
+              </span>{" "}
+              <span className="text-[var(--b-text-secondary)]">
+                {copy.files}
               </span>
-            </strong>
-            <span className="text-[var(--b-text-secondary)]">
-              {passed}/{total} {copy.files}
-            </span>
+            </div>
           </div>
         ))}
       </div>
-      <FileGallery files={samples} />
+      <DesignGallery />
       <p className={note}>
         {copy.caveat}{" "}
         <a

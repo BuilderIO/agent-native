@@ -13,7 +13,7 @@ export function EditorLabel({
 }: {
   name: string;
   label?: string;
-  compact?: boolean;
+  compact?: boolean | "inline";
 }) {
   const id = pilotIds[name];
   const icon = id ? productIcon(id) : officeIcons[name];
@@ -23,7 +23,7 @@ export function EditorLabel({
     <span
       className={
         "inline-flex max-w-full items-center justify-center gap-1.5 align-middle " +
-        (compact ? "flex-col sm:flex-row" : "")
+        (compact === true ? "flex-col sm:flex-row" : "")
       }
     >
       <img

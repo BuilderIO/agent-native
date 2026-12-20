@@ -110,13 +110,13 @@ const groups: Partial<Record<string, FeatureGrid>> = {
     rows: [
       {
         name: "Extensions",
-        values: ["verified", "verified", "verified", "unknown", "verified"],
-        note: "VS Code uses Microsoft’s Marketplace. The VS Code (OSS) build here runs through code-server and uses Open VSX. Lapce and Zed have their own catalogs. CodeEdit has extension code, but we couldn’t confirm a released catalog.",
+        values: ["verified", "verified", "verified", "partial", "verified"],
+        note: "VS Code uses Microsoft’s Marketplace. The VS Code (OSS) build here runs through code-server and uses Open VSX. Lapce and Zed have their own catalogs. CodeEdit 0.3.6 can activate compatible macOS extensions. We couldn’t verify a catalog for browsing them.",
         sources: [
           "https://code.visualstudio.com/docs/configure/extensions/extension-marketplace",
           "https://coder.com/docs/code-server/FAQ",
           "https://lapce.dev",
-          "https://github.com/CodeEditApp/CodeEdit/issues/76",
+          "https://github.com/CodeEditApp/CodeEdit/blob/05704cb7d2b19892ffcb9742b0ab3cc6116af165/CodeEdit/Features/Extensions/ExtensionsListView.swift#L15-L45",
           "https://zed.dev/docs/extensions",
         ],
         id: "extensions",

@@ -40,14 +40,14 @@ export const relatedFeatures: Record<
       "https://github.com/robbietilton/Compositor/blob/cabf6f4beb7b8f447ad19791139629da1f31a6fd/Compositor/IO/PSD/PSDWriter.swift#L4-L8",
     ],
     actions: [
-      "unknown",
-      "We couldn’t confirm action playback in Compositor.",
-      "",
+      "missing",
+      "Compositor 1.9.5 can’t play Photoshop action sets (.atn).",
+      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/Document/EditorSession.swift#L1187-L1273",
     ],
     plugins: [
-      "unknown",
-      "We couldn’t confirm support for Photoshop panels in Compositor.",
-      "",
+      "missing",
+      "Compositor 1.9.5 can’t run Photoshop UXP panels.",
+      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/UI/FloatingPanel.swift#L51-L69",
     ],
   },
   figma: {

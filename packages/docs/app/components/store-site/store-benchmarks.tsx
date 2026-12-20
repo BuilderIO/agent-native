@@ -34,7 +34,12 @@ import { Development } from "./store-development-chart";
 import { diagramActions } from "./store-diagram-timing";
 import { EditorLabel } from "./store-editor-label";
 import { medianMs } from "./store-fieldwork";
-import { designMatch, FileGallery, psdExamples } from "./store-file-fidelity";
+import {
+  designGrades,
+  DesignMatchBars,
+  FileGallery,
+  psdExamples,
+} from "./store-file-fidelity";
 import { StoreDisclaimer } from "./store-parts";
 import { PhotoBenchmarkDetails } from "./store-photo-benchmark-details";
 import { evidenceUrl } from "./store-photo-report-data";
@@ -207,21 +212,8 @@ const compositorTiles = [...compositorPsd.results]
         : `${row.file} · rejected (32-bit)`,
   }));
 
-const figcraftMatch = designMatch("figcraft");
-const openpencilMatch = designMatch("pencil");
-const figScoredCount = figcraftMatch.values.length;
+const figScoredCount = designGrades[0]?.total;
 const figTotalCount = designFiles.length;
-
-function figBuckets(values: number[]) {
-  return [
-    values.filter((v) => v < 1).length,
-    values.filter((v) => v >= 1 && v <= 5).length,
-    values.filter((v) => v > 5).length,
-  ] as const;
-}
-
-const figcraftBuckets = figBuckets(figcraftMatch.values);
-const openpencilBuckets = figBuckets(openpencilMatch.values);
 
 const figmaExportFormats = ["SVG", "PNG", "PDF", "JPEG"] as const;
 type FigmaFormat = (typeof figmaExportFormats)[number];
@@ -402,7 +394,7 @@ const directoryEntries: BenchmarkEntry[] = [
   {
     id: "photoshop-psd",
     category: "creative",
-    entryHeading: "Can you send a PhotoCraft file back to Photoshop?",
+    entryHeading: "Photoshop compatibility",
     scopeLine:
       "Photoshop could edit the new text layer we added in PhotoCraft after substituting a font. Compositor’s standalone reader rejected three 32-bit files.",
     products: [products.photoshop, products.photocraft, products.compositor],
@@ -444,7 +436,7 @@ const directoryEntries: BenchmarkEntry[] = [
   {
     id: "figma-fidelity",
     category: "creative",
-    entryHeading: "How closely do imports match the .fig preview?",
+    entryHeading: "Figma file imports",
     scopeLine: `${figTotalCount} .fig files opened · ${figScoredCount} compared against embedded previews (16/255 cutoff)`,
     products: [products.figcraft, products.openpencil],
     links: [
@@ -476,7 +468,7 @@ const directoryEntries: BenchmarkEntry[] = [
   {
     id: "coding-tools",
     category: "editors",
-    entryHeading: "Can OpenCode and T3 Code recover from a failed edit?",
+    entryHeading: "OpenCode and T3 Code recovery",
     scopeLine:
       "Both command-line clients recovered from a failed CSV edit without losing the existing filename or an untracked note. We supplied the repair steps and used the same OpenCode backend.",
     products: [products.opencode, products.t3],
@@ -644,17 +636,20 @@ const copy = {
     "We benchmark and rate open-source alternatives to popular apps. Adjust the weights, then see what happened when we opened, edited and exported real files.",
   methodology: "How we score apps",
   psdLegendExact: "exact",
+  psdCriterion: "PSDs within 8/255",
+  figCriterion: ".fig previews within 5% diff",
   compositorLegendOk: "decoded",
+  decoderLimits:
+    "Three 32-bit files failed. We didn’t test rendering or editing in Compositor.",
   directoryHeading: "Benchmark results",
   filterCategoryGroup: "Filter benchmarks by category",
   catAll: "All",
   catCreative: "Creative",
   catEditors: "Coding tools",
   catOffice: "Office",
-  catData: "Data & diagrams",
+  catData: "Data, diagrams & web",
   axisLowerFaster: "Median time · Lower is faster",
   axisLaunchWindow: "Median capture window to readable text · Lower is faster",
-  axisFigMatch: "Median pixel match within 16/255 · Higher is closer",
   axisOfficePass:
     "Files that kept the checked content on export, edit and reopen",
   figmaFormatGroup: "Choose export format",
@@ -673,15 +668,12 @@ const copy = {
   workflowMedian: "Median time for each workflow",
   saveKeypress: "Keyboard input · Median edit to file change",
   saveExtension: "Editor extension · Median edit to file change",
-  figBucketsUnder1: "<1% diff",
-  figBucketsMid: "1–5% diff",
-  figBucketsOver5: ">5% diff",
   sqlNote:
     "All 12 exports matched SQLite reference values. DBeaver quoted headers.",
   officeNote:
     "A content pass does not guarantee the same layout. In two spot checks, the saved text still contained 東京, but the apps showed boxes.",
   psdDirectoryVisual: `PhotoCraft · Visual match (${psdComparable} comparable PNGs)`,
-  psdDirectoryDecoder: "Compositor decoder only · no rendering",
+  psdDirectoryDecoder: "Compositor · PSD decoding",
   psdBuckets: `${psdWithin8} more within 8/255 · ${psdOver8} over 8/255 · ${psdExcluded} excluded (three 32-bit files and one size mismatch)`,
   methodHeading: "Methodology & open data",
   methodBody:
@@ -689,7 +681,7 @@ const copy = {
   methodLink: "Browse all evidence, fixtures, and scripts",
   reportBlockHeading: reportTitle,
   reportBlockBody:
-    "Looking for feature-by-feature coverage across all guides, UI screenshots, and community feedback?",
+    "Compare feature support, screenshots and user feedback across all guides.",
   reportBlockCta: "Read the full software report",
 };
 
@@ -835,78 +827,6 @@ function RangeBars({
   );
 }
 
-function FigFidelityChart() {
-  const items = [
-    {
-      product: products.figcraft,
-      match: figcraftMatch.match,
-      buckets: figcraftBuckets,
-    },
-    {
-      product: products.openpencil,
-      match: openpencilMatch.match,
-      buckets: openpencilBuckets,
-    },
-  ];
-  const segmentTones = [
-    "bg-emerald-500 light:bg-emerald-600",
-    "bg-amber-400 light:bg-amber-500",
-    "bg-rose-400 light:bg-rose-600",
-  ];
-  const bucketTexts = [
-    copy.figBucketsUnder1,
-    copy.figBucketsMid,
-    copy.figBucketsOver5,
-  ];
-  return (
-    <div className="min-w-0">
-      <div className="mb-2.5 text-xs text-[var(--b-text-secondary)]">
-        {copy.axisFigMatch}
-      </div>
-      <div className="space-y-3">
-        {items.map(({ product, match, buckets }) => (
-          <div key={product.display} className="space-y-1.5">
-            <div className="flex items-center justify-between gap-2 text-sm tabular-nums">
-              <span className="flex min-w-0 items-center gap-2">
-                <ProductIcon product={product} size={18} />
-                <span className="font-medium">{product.display}</span>
-              </span>
-              <span className="text-xs font-medium sm:text-sm">{match}</span>
-            </div>
-            <div
-              aria-hidden="true"
-              className="flex h-2.5 gap-0.5 overflow-hidden rounded-sm"
-            >
-              {buckets.map((count, idx) => (
-                <span
-                  key={bucketTexts[idx]}
-                  className={segmentTones[idx]}
-                  style={{ flex: count }}
-                />
-              ))}
-            </div>
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--b-text-secondary)] tabular-nums">
-              {buckets.map((count, idx) => (
-                <span
-                  key={bucketTexts[idx]}
-                  className="inline-flex items-center gap-1.5"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`size-2 rounded-xs ${segmentTones[idx]}`}
-                  />
-                  <span className="text-[var(--b-text-primary)]">{count}</span>
-                  <span>{bucketTexts[idx]}</span>
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 const officeRows = officeCases
   .trim()
   .split(/\r?\n/)
@@ -928,23 +848,56 @@ const officeRows = officeCases
     };
   });
 
+const formats = [
+  { format: "xlsx", product: products.gridcraft },
+  { format: "docx", product: products.wordcraft },
+  { format: "pptx", product: products.deckcraft },
+].map(({ format, product }) => {
+  const rows = officeRows.filter(({ file }) => file.endsWith("." + format));
+  return {
+    format,
+    product,
+    rows,
+    passed: rows.filter((row) => row.passed).length,
+  };
+});
+const compatibility = new Map<
+  string,
+  { passed: number; total: number; label: string }
+>([
+  [
+    "PhotoCraft",
+    {
+      passed: psdExact + psdWithin8,
+      total: psdComparable,
+      label: copy.psdCriterion,
+    },
+  ],
+  ...designGrades.map(
+    ({ app, passed, total }) =>
+      [app, { passed, total, label: copy.figCriterion }] as const,
+  ),
+  ...formats.map(
+    ({ product, format, passed, rows }) =>
+      [
+        product.display,
+        {
+          passed,
+          total: rows.length,
+          label: format.toUpperCase() + " content checks",
+        },
+      ] as const,
+  ),
+]);
+
 function OfficeFidelityChart() {
-  const formats = [
-    { format: "xlsx", product: products.gridcraft },
-    { format: "docx", product: products.wordcraft },
-    { format: "pptx", product: products.deckcraft },
-  ];
   return (
     <div className="min-w-0">
       <div className="mb-2.5 text-xs text-[var(--b-text-secondary)]">
         {copy.axisOfficePass}
       </div>
       <div className="space-y-3">
-        {formats.map(({ format, product }) => {
-          const rows = officeRows.filter(({ file }) =>
-            file.endsWith("." + format),
-          );
-          const passed = rows.filter((row) => row.passed).length;
+        {formats.map(({ format, product, rows, passed }) => {
           return (
             <div key={format} className="text-sm tabular-nums">
               <div className="flex items-center gap-2">
@@ -1011,7 +964,7 @@ function PsdCompactSummary() {
           <span className="text-[var(--b-text-secondary)]">
             <EditorLabel name="Compositor" label={copy.psdDirectoryDecoder} />
           </span>
-          <span className="font-medium tabular-nums text-sky-400 light:text-sky-800">
+          <span className="font-medium tabular-nums text-emerald-400 light:text-emerald-800">
             {compositorPsd.ok}/{compositorPsd.files} {copy.compositorLegendOk}
           </span>
         </div>
@@ -1025,12 +978,15 @@ function PsdCompactSummary() {
               title={tile.detail}
               className={`flex-1 rounded-[1px] ${
                 tile.ok
-                  ? "bg-sky-400 light:bg-sky-600"
+                  ? "bg-emerald-400 light:bg-emerald-600"
                   : "bg-rose-400/75 light:bg-rose-600/75"
               }`}
             />
           ))}
         </div>
+        <p className="mt-1.5 mb-0 text-xs text-[var(--b-text-secondary)]">
+          {copy.decoderLimits}
+        </p>
       </div>
     </div>
   );
@@ -1128,7 +1084,12 @@ function BenchmarkVisual({
     );
   }
 
-  if (entryId === "figma-fidelity") return <FigFidelityChart />;
+  if (entryId === "figma-fidelity")
+    return (
+      <div className="grid gap-5">
+        <DesignMatchBars />
+      </div>
+    );
 
   if (entryId === "figma-exports") {
     return (
@@ -1280,9 +1241,9 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
   const filtered = directoryEntries.filter(
     (e) => category === "all" || category === e.category,
   );
-  const ranked = rows.filter(
-    (r) => category === "all" || category === r.category,
-  );
+  const ranked = rows
+    .filter((r) => category === "all" || category === r.category)
+    .map((row) => ({ ...row, compatibility: compatibility.get(row.app) }));
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">

@@ -8,14 +8,28 @@ import { useStorePath } from "./store-site-flag";
 import { AppIcon } from "./store-tiles";
 
 export type RankingRows = ReturnType<typeof benchmarkRows>;
-const defaults = [80, 20, 0];
+type RankedApp = RankingRows[number] & {
+  compatibility?: { passed: number; total: number; label: string } | undefined;
+};
+const defaults = [40, 20, 20, 10, 10];
 const text = {
-  heading: "How close is the alternative?", // i18n-ignore: English research edition.
+  heading: "Benchmark scores", // i18n-ignore: English research edition.
   adjust: "Score weights",
   reset: "Reset",
-  fields: ["Core features", "Active development", "User sentiment"],
-  hint: "A score of 100 covers every core feature we checked and all 12 weeks of activity at the default weights. Select an app for the breakdown.",
-  gap: "User sentiment is optional. We only include sources with 40 or more qualifying reports.",
+  fields: [
+    "Core features",
+    "Compatibility",
+    "Performance",
+    "Active development",
+    "User sentiment",
+  ],
+  hint: "Select an app to see the tests behind its score.",
+  gap: "A dash means we lack comparable data. We redistribute that weight across the available scores.",
+  noFeedback: "No eligible source reached 40 reports.",
+  noFiles: "No comparable file test.",
+  noTiming: "Fewer than two matched tasks.",
+  cli: "Scripted client tasks, without AI inference.",
+  browser: "Local record, download, search and history tasks.",
   overall: "Score",
   leaderboard: "Rankings",
   original: "Compared with",
@@ -29,16 +43,20 @@ const text = {
   guide: "Read full comparison",
   checks: "View benchmarks",
 };
-const colors = ["#098475", "#699bd4", "#e7a438"];
+const colors = ["#168477", "#75bfa4", "#daaa49", "#7197c6", "#aa8acc"];
 const muted = "text-[var(--b-text-secondary)]";
 const fine = "text-xs " + muted;
 const rule = "border-t border-[var(--b-border-subtle)]";
 const button = "cursor-pointer underline! underline-offset-4";
-export function fitScore(row: RankingRows[number], weights: number[]) {
+export function fitScore(row: RankedApp, weights: number[]) {
   const project = development(row.app);
   const total = row.supported + row.partial + row.missing + row.unknown;
   const values = [
     total ? ((row.supported + row.partial / 2) * 100) / total : null,
+    row.compatibility?.total
+      ? (row.compatibility.passed * 100) / row.compatibility.total
+      : null,
+    row.performance,
     project ? (project.archived ? 0 : (project.active * 100) / 12) : null,
     row.feedback,
   ];
@@ -89,7 +107,7 @@ export function Ranking({
   rows,
   children,
 }: {
-  rows: RankingRows;
+  rows: RankedApp[];
   children: React.ReactNode;
 }) {
   const [weights, setWeights] = useState(defaults);
@@ -139,7 +157,7 @@ export function Ranking({
           <div className="mt-6 overflow-x-auto pb-1">
             <div
               className="relative flex gap-1 pl-7 text-xs tabular-nums"
-              style={{ minWidth: items.length * 58 + 28 }}
+              style={{ minWidth: items.length * 54 + 28 }}
             >
               {[0, 25, 50, 75, 100].map((n) => (
                 <div
@@ -174,7 +192,7 @@ export function Ranking({
                         style={{
                           height: p * 1.9,
                           backgroundColor: colors[i],
-                          order: 3 - i,
+                          order: colors.length - i,
                         }}
                       />
                     ))}
@@ -182,7 +200,10 @@ export function Ranking({
                   <div className="mt-3">
                     <AppIcon app={r.icon} size={22} />
                   </div>
-                  <span className="mt-1 text-[11px] leading-tight">
+                  <span
+                    className="mt-1 max-w-full truncate text-[11px] leading-tight"
+                    title={r.app}
+                  >
                     {r.app}
                   </span>
                 </a>
@@ -202,7 +223,7 @@ export function Ranking({
             </button>
           </div>
           {text.fields.map((label, i) => (
-            <label key={label} className="mb-4 block text-sm">
+            <label key={label} className="mb-3 block text-sm">
               <span className="flex items-center gap-2">
                 <span
                   aria-hidden
@@ -237,14 +258,14 @@ export function Ranking({
           {text.leaderboard}
         </h2>
         <p className={muted + " mt-2 mb-5 text-sm"}>{text.hint}</p>
-        <div className="grid grid-cols-[1fr_1fr_4rem] items-center gap-2 text-sm md:grid-cols-[1.2fr_1.1fr_0.6fr_repeat(3,1fr)]">
+        <div className="grid grid-cols-[1fr_1fr_4rem] items-center gap-2 text-sm lg:grid-cols-[1.45fr_1.3fr_0.6fr_repeat(5,1fr)]">
           {[text.app, text.original, text.overall, ...text.fields].map(
             (field, i) => (
               <span
                 className={
                   fine +
                   (i > 1 ? " text-end" : "") +
-                  (i > 2 ? " hidden md:block" : "")
+                  (i > 2 ? " hidden lg:block" : "")
                 }
                 key={field}
               >
@@ -281,13 +302,13 @@ export function Ranking({
                   {display(r.score)}
                 </strong>
                 {r.values.map((value, i) => (
-                  <span key={i} className="hidden text-end md:block">
+                  <span key={i} className="hidden text-end lg:block">
                     {display(value)}
                   </span>
                 ))}
               </button>
               {selected === r.id && (
-                <div className="col-span-full grid gap-4 pb-6 pt-2 sm:grid-cols-3">
+                <div className="col-span-full grid gap-4 pb-6 pt-2 sm:grid-cols-2 lg:grid-cols-5">
                   {[
                     r.supported +
                       "/" +
@@ -306,8 +327,22 @@ export function Ranking({
                       r.unknown +
                       " " +
                       text.unknown,
+                    r.compatibility
+                      ? r.compatibility.passed +
+                        "/" +
+                        r.compatibility.total +
+                        " " +
+                        r.compatibility.label
+                      : text.noFiles,
+                    r.performance === null
+                      ? text.noTiming
+                      : r.slug === "claude-code"
+                        ? text.cli
+                        : text.browser,
                     r.project ? r.project.active + "/12 " + text.weeks : "—",
-                    r.reports ? r.reports + " " + text.reports : text.gap,
+                    r.reports
+                      ? r.reports + " " + text.reports
+                      : text.noFeedback,
                   ].map((note, i) => (
                     <div key={i}>
                       <div className="font-medium">
@@ -319,7 +354,12 @@ export function Ranking({
                   <div className="flex flex-wrap gap-5 sm:col-span-full">
                     <a
                       className={button}
-                      href={"#" + (sectionFor[r.slug] ?? "office-fidelity")}
+                      href={
+                        r.performance !== null
+                          ? path(alternativesPath + r.slug + "/") +
+                            "#performance"
+                          : "#" + (sectionFor[r.slug] ?? "office-fidelity")
+                      }
                     >
                       {text.checks}
                     </a>

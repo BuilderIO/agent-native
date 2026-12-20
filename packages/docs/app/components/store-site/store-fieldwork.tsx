@@ -72,6 +72,19 @@ export function matchedTasks(names: readonly string[], trial: Trial) {
   });
 }
 
+export function speedRatios(names: readonly string[], trial?: Trial) {
+  const rows = trial ? matchedTasks(names, trial) : [];
+  return names.map((_, i) => {
+    if (rows.length < 2) return null;
+    const ratios = rows.map(({ values }) => {
+      const time = values.at(i);
+      if (time === undefined) throw new Error("Missing matched time");
+      return time / Math.min(...values);
+    });
+    return medianMs(ratios);
+  });
+}
+
 const milliseconds = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 2,
 });
@@ -221,7 +234,7 @@ export function WorkflowTrial({
 }
 
 const copy = {
-  heading: "What users are saying", // i18n-ignore: English editorial edition only.
+  heading: "User feedback", // i18n-ignore: English editorial edition only.
   context:
     "The counts include GitHub issues and Super User questions. We exclude both from scores because people go there for help. The scores reflect the comments we found.",
   timing: "Performance comparison",

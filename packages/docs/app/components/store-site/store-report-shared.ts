@@ -1,7 +1,7 @@
 import type { storeReport } from "../../lib/store-report.server";
 
 export const reportPath = "/apps/alternatives/report/";
-export const reportTitle = "Can open source replace your apps?";
+export const reportTitle = "Open-source alternatives report";
 export const reportMethod =
   "AI agents helped run tests, group public comments by sentiment and draft these guides. We link to the files, measurements and original discussions so you can check the findings. Interpreting a comment involves judgment, especially when someone praises one feature and criticizes another.";
 export const reportDescription =

@@ -41,11 +41,11 @@ it("covers every guide once, including unverified cells and the four pilot matri
     );
   }
   expect(overall).toMatchObject({
-    // oracle-change: Review of 17 previously unknown cells found 14 missing and 3 partial.
+    // oracle-change: Quick Compare adds two mod comparisons. CodeEdit extensions are partial and Compositor lacks ATN playback and UXP panels.
     supported: 345,
-    partial: 59,
-    missing: 63,
-    unknown: 11,
+    partial: 62,
+    missing: 65,
+    unknown: 8,
   });
 });
 
@@ -63,11 +63,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   });
   expect(overall).toMatchObject({
     products: 113,
-    // oracle-change: 414 new reports across 16 products, counting DBeaver once.
-    reports: 3728,
-    positive: 1340,
-    mixed: 636,
-    negative: 1752,
+    // oracle-change: 73 more terminal reports from 34 Warp and 39 Ghostty users.
+    reports: 3801,
+    positive: 1367,
+    mixed: 657,
+    negative: 1777,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -174,9 +174,9 @@ it("splits the eligible feedback by forum without counting recurring products tw
   expect(overall.forums).toEqual([
     {
       label: "Hacker News",
-      // oracle-change: 311 original and 119 alternative reports newly eligible on Hacker News, including 16 earlier tldraw reports.
-      original: { positive: 663, total: 1379 },
-      alternative: { positive: 345, total: 636 },
+      // oracle-change: Additional Hacker News reports include 14 positive for Warp and 13 for Ghostty.
+      original: { positive: 677, total: 1413 },
+      alternative: { positive: 358, total: 675 },
     },
     {
       label: "Reddit",

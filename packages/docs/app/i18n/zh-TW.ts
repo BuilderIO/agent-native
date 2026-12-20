@@ -9,10 +9,10 @@ const messages = {
     compare: "比較",
     diagram: {
       title: "tldraw 與 Excalidraw 比較",
-      test: "箭頭仍連著方框，三種填滿色彩都變成了灰色",
+      test: "剪貼簿相容性",
       steps:
         "用對應的編輯器開啟任一檔案，拖曳「Triage」方框，兩支箭頭應該會跟著移動。我們將三個方框從 Excalidraw 複製到 tldraw，分別儲存兩張圖後重新開啟。三個標籤都保留下來，方框移動 130 像素時，兩支箭頭也跟著移動。",
-      colors: "當顏色代表不同意義時",
+      colors: "填滿色彩",
       fix: "原本的藍色、紫色和綠色填滿色彩在 tldraw 中都變成了灰色。我們只在 Excalidraw 中更改填滿色彩，然後重新複製。這次仍能分辨三種顏色。如果用顏色表示狀態，建議同時保留文字標籤。",
       original: "Excalidraw 原圖",
       imported: "貼到 tldraw 後",

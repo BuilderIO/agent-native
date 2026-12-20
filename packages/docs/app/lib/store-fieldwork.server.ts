@@ -6503,18 +6503,25 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
     },
     trial: {
+      scope:
+        "On a board with 96 rectangles, **tldraw exported the PNG faster** and **Excalidraw reloaded faster** in all six pairs. Both restored every rectangle offline with its original ID and position.",
+      metric: "Export and reload speed",
       summary:
-        "tldraw and Excalidraw **restored the sketch after a refresh** in the same browser without sign-in. Neither result establishes cross-device access.",
+        "We timed the full export from opening the menu through decoding the saved PNG. Excalidraw already showed a preview when its download button appeared. From that point on, it finished faster in every pair.",
       method:
-        "December 19, 2026 · Apple M4 Max · Chromium 159 · Three runs per web editor under heavy, uncontrolled background load. The timer covered placing three labels and drawing two arrows in tldraw (build kjZdSszi) and Excalidraw (build 9_ZP4zcW). Automation paused for 100 ms per label. We reloaded after timing and checked that all five objects were still visible. The small timing gap is inconclusive.",
-      source: "db/README.md",
+        "December 20, 2026 · Apple M2 Pro · Chromium Headless 156 · tldraw 5.7.0 and Excalidraw 6917251. We alternated which editor went first in signed-out sessions with a warm cache and network access blocked. We excluded drawing from the grade because replaying the same inputs on a static image took about 99% as long. The screenshots show a separate five-object check from December 19 on an M4 Max in Chromium 159.",
+      source: "boards/README.md",
       runs: [
         {
           app: "tldraw",
           tasks: [
             {
-              task: "Draw three labels and two arrows",
-              ms: [826, 843, 866],
+              task: "Export 96 rectangles as PNG",
+              ms: [330.172, 350.735, 340.087, 354.022, 363.86, 356.265],
+            },
+            {
+              task: "Reload 96 rectangles from a warm cache",
+              ms: [255.452, 248.265, 265.985, 266.524, 268.152, 254.718],
             },
           ],
         },
@@ -6522,8 +6529,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
           app: "Excalidraw",
           tasks: [
             {
-              task: "Draw three labels and two arrows",
-              ms: [788, 803, 861],
+              task: "Export 96 rectangles as PNG",
+              ms: [544.486, 540.361, 546.122, 549.116, 541.739, 546.366],
+            },
+            {
+              task: "Reload 96 rectangles from a warm cache",
+              ms: [146.722, 149.289, 148.717, 147.385, 149.186, 146.736],
             },
           ],
         },
@@ -6893,28 +6904,28 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "Warp",
-        period: "2022–2026",
+        period: "April 2022–October 2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [9, 4, 7],
+            counts: [23, 12, 19],
           },
         ],
         takeaway:
-          "Users liked **editing commands** with familiar shortcuts, fast completions and grouped output. Several balked at **sign-in prompts**, while others found agent features distracting enough to disable them or switch terminals.",
+          "Users liked **editing long commands** with familiar shortcuts, fast completions and output grouped by command. Some used AI to recall syntax. Others objected to new tabs opening in agent mode or switched terminals over sign-in prompts, high memory use or conflicts with their shell settings.",
         href: "warp.md",
       },
       {
         name: "Ghostty",
-        period: "2024–2026",
+        period: "August 2024–November 2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [10, 6, 4],
+            counts: [23, 19, 17],
           },
         ],
         takeaway:
-          "Users praised **fast rendering** and a native feel across macOS and Linux. **Searching terminal output** was a recurring frustration in the versions people tried, even as some noticed improvements.",
+          "Users praised **fast rendering** on macOS and Linux and liked opening a terminal with one shortcut. Some Linux users reported slow starts or crashes. Others saw rendering glitches or high memory use. Several missed output search in earlier versions, though some saw it improve.",
         href: "ghostty.md",
       },
     ],

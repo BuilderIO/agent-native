@@ -11,10 +11,10 @@ const esES = {
     compare: "Comparar",
     diagram: {
       title: "Comparativa de tldraw y Excalidraw",
-      test: "Las flechas siguieron unidas y los tres rellenos se volvieron grises",
+      test: "Compatibilidad del portapapeles",
       steps:
         "Abre uno de los archivos en su editor y arrastra el cuadro «Triage». Ambas flechas deberían acompañarlo. Copiamos los tres cuadros de Excalidraw a tldraw, guardamos los dos dibujos y volvimos a abrirlos. Se conservaron las tres etiquetas y ambas flechas siguieron al cuadro al moverlo 130 px.",
-      colors: "Cuando el color tiene un significado",
+      colors: "Colores de relleno",
       fix: "Los rellenos azul, violeta y verde pasaron a gris en tldraw. Cambiamos solo los rellenos en Excalidraw y repetimos la prueba. Esta vez se distinguían los tres colores. Si el color indica un estado, conserva las etiquetas.",
       original: "Original en Excalidraw",
       imported: "Tras pegar en tldraw",

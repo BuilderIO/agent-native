@@ -430,11 +430,20 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
     }
   },
 );
-it("changes the selected design without losing the selected importer", async () => {
+it("keeps both importers and their pixel differences visible for each design", async () => {
   const { DesignFidelity } = await import("./store-file-fidelity");
   const view = render(<DesignFidelity />);
-  fireEvent.click(view.getByRole("button", { name: "OpenPencil" }));
+  // oracle-change: both imports are visible at once beside the embedded reference.
+  expect(view.getByText("12.84% diff")).toBeTruthy();
+  expect(view.getByText("3.88% diff")).toBeTruthy();
   fireEvent.click(view.getByRole("button", { name: "Shield" }));
+  expect(view.getByText("7.44% diff")).toBeTruthy();
+  expect(view.getByText("15.78% diff")).toBeTruthy();
+  expect(
+    view
+      .getByRole("link", { name: /FigCraft · View pixel differences/ })
+      .getAttribute("href"),
+  ).toContain("openfig-cli-medium-complex-FigCraft-diffs.png");
   expect(
     view.getByAltText("Shield · OpenPencil").getAttribute("src"),
   ).toContain("openfig-cli-medium-complex");

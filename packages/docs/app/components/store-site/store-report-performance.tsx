@@ -10,7 +10,7 @@ import { EditorOpen } from "./store-editor-open";
 import { medianMs } from "./store-fieldwork";
 import { Highlights } from "./store-highlights";
 import { evidenceUrl } from "./store-photo-report-data";
-import { Chapter, reportHeading } from "./store-report-chapters";
+import { chapters, reportHeading } from "./store-report-chapters";
 import { useStorePath } from "./store-site-flag";
 
 type Timing = { medianMs: number; minMs: number; maxMs: number };
@@ -33,7 +33,6 @@ const exportsByFormat = ["PNG", "SVG", "PDF", "JPEG"].map((task) => ({
 
 // Editorial copy for the English report.
 const copy = {
-  heading: "How long do everyday edits take?", // i18n-ignore: English research article.
   guide:
     "In the design and database charts, the dot marks the **median time**. The line spans the fastest and slowest runs. Shorter waits sit farther left. We ran the two design tests on an M4 Max and the database test on an M5. We excluded one warm-up per test.",
   exportHeading: "Export a storefront design",
@@ -183,10 +182,9 @@ export function ReportPerformance({
       aria-labelledby="performance-title"
       className="mx-auto w-full min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
-      <Chapter id="performance" />
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="performance-title" className={reportHeading}>
-          {copy.heading}
+          {chapters.performance}
         </h2>
         <DataDate section="performance" />
       </div>
