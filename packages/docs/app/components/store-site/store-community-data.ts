@@ -164,3 +164,15 @@ export function communityScore(
       : null;
   return { total, issues, score };
 }
+
+// The cross-guide ranking needs enough observations in each individual source.
+export function benchmarkFeedback(
+  sources: Parameters<typeof communityScore>[0],
+) {
+  return communityScore(
+    sources.filter(
+      ({ label, counts }) =>
+        !isSupportSource(label) && counts.reduce((sum, n) => sum + n, 0) >= 40,
+    ),
+  );
+}

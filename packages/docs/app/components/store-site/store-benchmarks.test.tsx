@@ -5,6 +5,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
+import { benchmarkRows } from "../../lib/store-report.server";
 import { StoreBenchmarks } from "./store-benchmarks";
 import { StorePhotoshopBenchmark } from "./store-photoshop-benchmark";
 
@@ -19,30 +20,81 @@ function show(page: React.ReactElement) {
 }
 
 it("keeps the coding pilot and the file handoffs discoverable separately", () => {
-  const view = show(<StoreBenchmarks />);
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
   expect(
     view
       .getByRole("link", { name: /Open Photoshop benchmark/ })
       .getAttribute("href"),
   ).toBe("/oss-benchmarks/photoshop/");
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
-  expect(view.getByText(/OpenCode and T3 Code startup/)).toBeTruthy();
+  expect(view.getByText(/Can OpenCode and T3 Code recover/)).toBeTruthy();
   expect(view.getByText(/median reload times differed by 42 ms/)).toBeTruthy();
   expect(view.queryByText(/Office files after editing/)).toBeNull();
   fireEvent.click(view.getByRole("button", { name: "Office" }));
   expect(view.getByText(/Office files after editing/)).toBeTruthy();
-  expect(view.queryByText(/OpenCode and T3 Code startup/)).toBeNull();
+  expect(view.queryByText(/Can OpenCode and T3 Code recover/)).toBeNull();
 });
 
-it("opens the study on the visible discrepancy and exposes the source data", () => {
+it("opens the study on the layered photo and keeps the diagnostic and source data accessible", () => {
   const view = show(<StorePhotoshopBenchmark />);
+  expect(
+    view.container.querySelector("#psd-summit")?.getAttribute("aria-pressed"),
+  ).toBe("true");
   expect(
     view.container
       .querySelector("#psd-blend-and-clipping")
       ?.getAttribute("aria-pressed"),
-  ).toBe("true");
+  ).toBe("false");
   expect(
     view.container.querySelector('a[href$="/psd/results.csv"]'),
   ).toBeTruthy();
   expect(view.container.textContent).toContain("blank layer");
+});
+
+it("updates the ranking without inventing scores for apps with no weighted evidence", () => {
+  const rows = benchmarkRows();
+  expect(rows).toHaveLength(14);
+  expect(rows.filter((r) => r.feedback !== null)).toHaveLength(4);
+  const view = show(<StoreBenchmarks rows={rows} />);
+  const slider = view.getByRole("slider", { name: "User sentiment" });
+  fireEvent.change(slider, { target: { value: "100" } });
+  const photo = rows.find((r) => r.app === "PhotoCraft");
+  if (!photo) throw Error("PhotoCraft missing");
+  expect(
+    view.container.querySelector("#fit-photocraft")?.textContent,
+  ).toContain(String(photo.feedback));
+  expect(
+    view.container.querySelector("#fit-gridcraft strong")?.textContent,
+  ).toBe("—");
+  fireEvent.click(view.getByRole("button", { name: "Reset" }));
+  expect(
+    view.container.querySelector("#fit-gridcraft strong")?.textContent,
+  ).not.toBe("—");
+  fireEvent.click(
+    view.getByRole("button", { name: /PhotoCraft, Adobe Photoshop, Score/ }),
+  );
+  expect(
+    view.getByRole("link", { name: "View benchmarks" }).getAttribute("href"),
+  ).toBe("#photoshop-psd");
+  expect(
+    view.getByRole("link", { name: "How we score apps" }).getAttribute("href"),
+  ).toBe("/oss-benchmarks/methodology/");
+});
+
+it("opens the linked app’s score breakdown on a direct visit", () => {
+  const url = window.location.href;
+  try {
+    window.history.replaceState(null, "", "#fit-figcraft");
+    const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+    expect(
+      view.container
+        .querySelector("#fit-figcraft")
+        ?.getAttribute("aria-expanded"),
+    ).toBe("true");
+    expect(
+      view.getByRole("link", { name: "View benchmarks" }).getAttribute("href"),
+    ).toBe("#figma-fidelity");
+  } finally {
+    window.history.replaceState(null, "", url);
+  }
 });

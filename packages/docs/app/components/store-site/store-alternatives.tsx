@@ -26,6 +26,7 @@ import {
   canPromote,
   groupForApp,
 } from "./store-content";
+import { Development } from "./store-development-chart";
 import { DiagramTiming, DiagramPerformance } from "./store-diagram-timing";
 import { DiagramTrial } from "./store-diagram-trial";
 import { PhotoTiming, EditorTiming, ImportTiming } from "./store-editor-timing";
@@ -280,6 +281,7 @@ export function SectionNav({
     ...(performance ? [["performance", "Performance"]] : []),
     ...(pair ? [["file-compatibility", "File imports"]] : []),
     ["reports", "User feedback"],
+    ["development", "Development"],
     ["customization", "Customization"],
     ...(mods ? [["editor-mods", "Mods"]] : []),
     ["recommendation", "Recommendation"],
@@ -1410,6 +1412,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {decision && page.choice && (
         <ReadingNotes choice={page.choice} app={decision.app} />
       )}
+      {scoreGrid && <Development names={scoreGrid.apps} />}
       {scoreGrid && (
         <Customization
           names={scoreGrid.apps}

@@ -184,6 +184,7 @@ describe("SiteHeader search", () => {
       ["Mods", "/apps/mods/"],
       ["Download", "/download/"],
       ["Framework", "/framework/"],
+      ["Benchmarks", "/oss-benchmarks/"],
       ["Docs", "/docs/desktop/"],
     ] as const) {
       expect(

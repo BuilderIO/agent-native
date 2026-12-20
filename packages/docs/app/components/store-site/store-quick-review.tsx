@@ -10,6 +10,11 @@ import {
   pilotIds,
 } from "./store-community-data";
 import { options, prices } from "./store-comparison-sources";
+import {
+  development,
+  developmentTitle,
+  developmentRule,
+} from "./store-development";
 import { matchedTasks, medianMs, type Fieldwork } from "./store-fieldwork";
 import { type FeatureGrid, type Status } from "./store-photo-report-data";
 import { reportPath } from "./store-report-shared";
@@ -260,6 +265,9 @@ export function GroupQuickReview({
             </p>
             <p>{article.sentimentRule}</p>
             <p>{article.customRule}</p>
+            <p>
+              {developmentTitle} · {developmentRule}
+            </p>
             <a
               href={reportPath + "#method"}
               className="inline-block underline! underline-offset-4"
@@ -309,6 +317,7 @@ export function GroupQuickReview({
             ),
           );
           const grade = featureGrade(core, extra);
+          const activity = development(name);
           const custom = customGrade(name),
             timing = speed[i] ?? "—";
           return (
@@ -386,6 +395,13 @@ export function GroupQuickReview({
                 tone={colors[custom]}
               >
                 {custom}
+              </Metric>
+              <Metric
+                label={developmentTitle}
+                href="#development"
+                tone={colors[activity?.grade ?? "—"]}
+              >
+                {activity?.grade ?? "—"}
               </Metric>
             </article>
           );

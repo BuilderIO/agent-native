@@ -6,9 +6,15 @@ import type { storePageLoader } from "./store-site-flag";
 // English research pages share their metadata with the sitemap and Markdown exports.
 export const benchmarkIndex = {
   path: "/oss-benchmarks/",
-  title: "Open Source Benchmarks", // i18n-ignore: English research pages only.
+  title: "Open Source App Benchmarks", // i18n-ignore: English research pages only.
   description: // i18n-ignore: English research pages only.
-    "Compare open-source apps on real files and tasks. Explore measured results, the test conditions and the data behind each result.",
+    "Rank open-source alternatives by feature coverage and recent development. Add user feedback to the score or inspect the results on real files and tasks.",
+};
+export const benchmarkMethodology = {
+  path: "/oss-benchmarks/methodology/",
+  title: "How we benchmark open-source apps", // i18n-ignore: English research pages only.
+  description: // i18n-ignore: English research pages only.
+    "See how we choose tasks, check exported files, measure performance and grade open-source alternatives. Follow the results back to the test files and code.",
 };
 export const photoshopStudy = {
   path: "/oss-benchmarks/photoshop/",

@@ -81,7 +81,7 @@ export function FileGallery({ files }: { files: FileView[] }) {
       </div>
       <div className="mt-4 flex flex-wrap justify-between gap-3 text-sm">
         <span aria-live="polite">{file.result}</span>
-        <a className="underline underline-offset-4" href={file.source}>
+        <a className="underline! underline-offset-4" href={file.source}>
           {file.sourceLabel ?? "View source file"}
         </a>
       </div>
@@ -160,7 +160,7 @@ const summit: FileView = {
   ),
   sourceLabel: "Recreate this PSD",
   result:
-    "On this 11-layer photo, no color channel shifted by more than 2 levels out of 255.",
+    "Before the edit, the two PNGs differed by at most 2 levels out of 255 per color channel. The third image magnifies those differences.",
   images: [
     {
       label: "Photoshop",
@@ -214,8 +214,7 @@ const files = examples.map(([id, name]) => {
     ),
   };
 });
-const psdExamples = [summit, ...files];
-const studyExamples = [...files, summit];
+export const psdExamples = [summit, ...files];
 export const comparedPsds = psds
   .flatMap((file) => {
     if (file.depth === 32 || file.id === "artboard") return [];
@@ -302,7 +301,7 @@ function PixelBenchmark() {
       <p className="mt-4 mb-0 text-sm leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
         {article.tiles}{" "}
         <a
-          className="underline underline-offset-4"
+          className="underline! underline-offset-4"
           href="#psd-blend-and-clipping"
         >
           {article.blend}
@@ -316,7 +315,8 @@ const exactCount = comparedPsds.filter((row) => row.maxDelta === 0).length;
 export function PsdFidelity({
   studyHref,
   study = false,
-}: { studyHref?: string; study?: boolean } = {}) {
+  children,
+}: { studyHref?: string; study?: boolean; children?: React.ReactNode } = {}) {
   return (
     <section
       id="file-compatibility"
@@ -333,16 +333,24 @@ export function PsdFidelity({
       >
         {article.psdHeading}
       </h2>
-      {study && <FileGallery files={studyExamples} />}
+      {study && (
+        <>
+          <FileGallery files={psdExamples} />
+          {children}
+          <h2 className="mt-10 mb-0 border-t border-[var(--b-border-subtle)] pt-8 text-2xl font-medium tracking-tight">
+            {article.diagnostics}
+          </h2>
+        </>
+      )}
       <p className="mt-3 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
-        <Highlights text="**Photoshop and PhotoCraft opened all 26 PSDs.** We compared 22 matching-size PNG exports. Three 32-bit files needed tone mapping. Photoshop cropped one artboard to 916 × 984 pixels while PhotoCraft exported the full 1154 × 1061 canvas. The mountain photo is a separate, larger test." />
+        <Highlights text="**Photoshop and PhotoCraft opened all 26 small test files.** We compared 22 pairs of PNGs. Three 32-bit files needed tone mapping. Check the dimensions if you deliver artboards. Photoshop cropped ours to 916 × 984 pixels while PhotoCraft exported the full 1154 × 1061 canvas. We tested the mountain photo separately." />
       </p>
       <PixelBenchmark />
       {!study && <FileGallery files={psdExamples} />}
       <p className="mt-5 lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]">
-        <Highlights text="**Do the changes survive a round trip?** We added one blank layer in PhotoCraft and left the artwork untouched. Photoshop reopened all 26 saved PSDs. Its before and after exports matched pixel for pixel on all 23 eight-bit files, including the purple square. We didn’t test layer order or position." />{" "}
+        <Highlights text="**What survived a save?** PhotoCraft added a blank layer to each of the 26 PSDs. Photoshop reopened every copy with the new layer, original dimensions and bit depth. Its own before and after PNGs matched exactly on all 23 eight-bit files, including the artboard. We left the artwork untouched, so this check tells us little about editing existing layers." />{" "}
         <a
-          className="underline underline-offset-4"
+          className="underline! underline-offset-4"
           href={evidenceUrl.replace(
             "/README.md",
             "/psd-import/handoff/README.md",
@@ -358,7 +366,7 @@ export function PsdFidelity({
             "/README.md",
             "/psd-import/compositor/README.md",
           )}
-          className="underline underline-offset-4"
+          className="underline! underline-offset-4"
         >
           {article.decoder}
         </a>
@@ -390,7 +398,10 @@ export function PsdFidelity({
                 className="border-t border-[var(--b-border-subtle)]"
               >
                 <td className="py-2 [overflow-wrap:anywhere]">
-                  <a href={row.source} className="underline underline-offset-4">
+                  <a
+                    href={row.source}
+                    className="underline! underline-offset-4"
+                  >
                     {row.id}
                   </a>
                 </td>
@@ -562,6 +573,7 @@ const article = {
   seeAll: "See all",
   resultFiles: "files and results",
   psdHeading: "File compatibility · PSD",
+  diagnostics: "Where the exports diverged",
   tolerance: "How closely did PhotoCraft match Photoshop?",
   limit: "Maximum difference per color channel out of 255",
   exact: "Exact",
@@ -570,15 +582,15 @@ const article = {
   pixelPerfect: "files matched pixel for pixel.",
   within: "files differed by at most {n}/255 in any color channel.",
   tiles:
-    "Each block is one PSD, sorted by its largest color shift. Just 0.86% of the 2,133,510 pixels differed by more than 8 levels. A small area can still change visibly.",
-  blend: "See the purple square that turned red.",
+    "Each block is one PSD, sorted by its largest color shift. Across all 22 files, 0.86% of pixels differed by more than 8 levels. A small area can still change visibly.",
+  blend: "Inspect the blend mode test.",
   fullStudy: "Read the full Photoshop benchmark",
   csv: "Download all 26 results (CSV)",
   roundTrip: "Round-trip results",
   decoderIntro: "We also ran the files through",
   decoder: "Compositor’s PSD reader",
   decoderResults:
-    ". It decoded 23 of 26 and rejected all three 32-bit files. This checks file decoding only.",
+    ". Its standalone reader decoded 23 of 26 files and rejected all three 32-bit files. We didn’t test rendering or editing in the Compositor app.",
   psdMethod:
     "These small files isolate individual features. We compared PNGs over white and black backgrounds. In the sample comparisons, coral marks pixels where any red, green or blue value differed by more than 8 on either background. The table and coral overlays always use the 8-level cutoff. The control above changes only the file counts. A match says nothing about whether layers stay editable.",
   psdFile: "Source PSD",

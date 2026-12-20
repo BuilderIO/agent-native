@@ -43,8 +43,10 @@ import {
   type DocsLocale,
 } from "./components/docs-locale";
 import { isRedirectedDocsPath } from "./components/docs-slug-redirects";
+import { methodologyMarkdown } from "./components/store-site/benchmark-methodology";
 import {
   benchmarkIndex,
+  benchmarkMethodology,
   photoshopStudy,
 } from "./components/store-site/benchmark-pages";
 import {
@@ -842,6 +844,8 @@ function reportPage() {
 }
 
 function benchmarkPages() {
+  const methodLink =
+    "[" + benchmarkMethodology.title + "](" + benchmarkMethodology.path + ")";
   const studyLink =
     "[Photoshop, PhotoCraft and the Compositor decoder](" +
     photoshopStudy.path +
@@ -855,10 +859,15 @@ function benchmarkPages() {
         benchmarkIndex.description,
         "",
         "- " + studyLink,
+        "- " + methodLink,
         "- [All comparison guides](/apps/alternatives/)",
         "- [Software comparison report](" + reportPath + ")",
         "",
       ].join("\n"),
+    },
+    {
+      ...benchmarkMethodology,
+      markdown: methodologyMarkdown(),
     },
     {
       ...photoshopStudy,
@@ -872,6 +881,8 @@ function benchmarkPages() {
         "Photoshop reopened all 26 PhotoCraft saves after a blank layer was added. The 23 eight-bit files rendered identically in Photoshop before and after. This check does not establish that existing layers can still be edited.",
         "",
         "On the 145 MiB photo, the Photoshop script recorded a median of 1.42 seconds and PhotoCraft in Chromium recorded 5.59 seconds. Only the browser test waited for a redraw. The timings cannot establish which app responds faster.",
+        "",
+        methodLink,
         "",
         "[Per-file data (CSV)](/store-preview/samples/psd/results.csv) · [Reproduction instructions](https://github.com/BuilderIO/agent-native/tree/main/packages/docs/scripts/store-evidence/psd-import) · [Photoshop alternatives](/apps/alternatives/photoshop/) · [All benchmarks](" +
           benchmarkIndex.path +
