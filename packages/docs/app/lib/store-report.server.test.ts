@@ -41,12 +41,11 @@ it("covers every guide once, including unverified cells and the four pilot matri
     );
   }
   expect(overall).toMatchObject({
-    // oracle-change: Quick Compare adds two mod comparisons. CodeEdit extensions are partial and Compositor lacks ATN playback and UXP panels.
+    // oracle-change: Of seven unresolved editor cells, one has plugin support and six features are missing.
     supported: 345,
-    partial: 62,
-    // oracle-change: The local Store edition cannot connect to Plainspace for team assignments.
-    missing: 66,
-    unknown: 7,
+    partial: 63,
+    missing: 72,
+    unknown: 0,
   });
 });
 
@@ -64,11 +63,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   });
   expect(overall).toMatchObject({
     products: 113,
-    // oracle-change: Count new Midjourney, ComfyUI, Amplitude and StackEdit reports once per product.
-    reports: 4820,
-    positive: 1779,
+    // oracle-change: Seven Squoosh and three TinyPNG reports add five positive and five negative outcomes.
+    reports: 4830,
+    positive: 1784,
     mixed: 960,
-    negative: 2081,
+    negative: 2086,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -182,7 +181,8 @@ it("splits the eligible feedback by forum without counting recurring products tw
       label: "Hacker News",
       // oracle-change: Add 27 original and 26 alternative reports. Count StackEdit once across guides.
       original: { positive: 934, total: 2073 },
-      alternative: { positive: 522, total: 1019 },
+      // oracle-change: Squoosh now qualifies with 21 Hacker News reports, including 14 positive outcomes.
+      alternative: { positive: 536, total: 1040 },
     },
     {
       label: "Reddit",

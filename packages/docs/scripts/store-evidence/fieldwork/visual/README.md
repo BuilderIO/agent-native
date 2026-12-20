@@ -140,3 +140,18 @@ Two setup sessions stopped before measurement. After two warmups we kept rounds 
 | ------------- | ------------------------------ | ---------------------------------- |
 | Google Photos | 51.2, 51.2, 51.4, 50, 50, 50.1 | 48.9, 50, 50, 48.9, 50, 50         |
 | Immich        | 32.8, 27.1, 29.6, 21, 20.6, 30 | 26.4, 20.3, 38.7, 34.5, 23.3, 35.6 |
+
+## Exposure adjustments
+
+On December 20, 2026, we opened **Make colors pop** in [Lightroom web](https://lightroom.adobe.com/home/edit) while signed out (bootstrap.e1b264e50c792d8f.js). We passed the same JPEG bytes in memory to the local file chooser in [LightCraft 0.22.0](https://github.com/storytold/lightcraft/releases/tag/v0.22.0). The 2,560 × 1,707 sample was 1,978,766 bytes with SHA-256 `cc8ab6185c5da767575f0fbb08155a05d6a6a3e809574f628cc646317ecffcbb`. LightCraft had no external network access. Neither editor made requests during the timed actions.
+
+Both editors ran in headless Chrome for Testing 159.0.8154.6 with WebGL 2 over Metal on a shared M4 Max running macOS 27.2. At 1,440 × 960 and device scale 1, the fitted previews measured 1,044 × 696 in Lightroom and 1,072 × 716 in LightCraft with its filmstrip hidden. We clicked the Exposure slider track under Light to raise exposure about one stop, then double-clicked the thumb to reset. The nearest slider positions gave +1.00 EV in Lightroom and +0.99 EV in LightCraft.
+
+We started the timer immediately before dispatching each input and stopped it on receipt of the first 360 × 240 browser screencast frame matching that editor’s reference. At 20%, 50% and 80% across the photo’s horizontal midline, each region had to match within 2.5 RGB levels per channel and differ from the opposite state by at least 15 levels in one channel. After timing, we checked the exposure value in Lightroom’s input and read the LightCraft control with optical character recognition. All 24 retained previews matched their own full-size reference exactly. Frame cadence and capture overhead affect the measurements. These results cover preview updates for this JPEG. They tell us nothing about RAW processing or export speed.
+
+One setup session stopped before timing. After one warmup per editor, we excluded rounds 1–4 for competing CPU activity, with uneven disk reads and page-ins in round 1. We kept rounds 5–10 in order, alternating the first editor each round starting with Lightroom. No measurements were removed for being slow. The separate LightCraft export above used a different file.
+
+| Editor        | Raise exposure (ms)                            | Reset exposure (ms)                            |
+| ------------- | ---------------------------------------------- | ---------------------------------------------- |
+| Lightroom web | 34.01, 41.50, 36.73, 28.58, 34.46, 27.93       | 33.35, 37.53, 35.05, 35.80, 35.76, 34.23       |
+| LightCraft    | 271.63, 292.38, 299.41, 288.69, 279.33, 271.63 | 249.73, 284.66, 268.62, 266.96, 277.70, 252.44 |

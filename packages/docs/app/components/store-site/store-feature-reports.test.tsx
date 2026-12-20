@@ -421,9 +421,24 @@ it("distinguishes the tested button handoff from full design system support", as
   expect(
     editors.rows.find((row) => row.id === "debugging")?.values[lapce],
   ).toBe("partial");
+  // oracle-change: Lapce supports inline completions via a catalog plugin. CodeEdit’s debug console only shows task output.
   expect(
-    editors.rows.find((row) => row.name === "AI assistance")?.values[lapce],
-  ).toBe("unknown");
+    editors.rows.find((row) => row.id === "ai-assistance")?.values[lapce],
+  ).toBe("partial");
+  const codeEdit = editors.apps.indexOf("CodeEdit");
+  for (const id of [
+    "debugging",
+    "live-collaboration",
+    "ai-assistance",
+    "vim-controls",
+    "remote-development",
+  ])
+    expect(editors.rows.find((row) => row.id === id)?.values[codeEdit]).toBe(
+      "missing",
+    );
+  expect(
+    editors.rows.find((row) => row.id === "live-collaboration")?.values[lapce],
+  ).toBe("missing");
   expect(
     groupReport("miro")?.rows.find((row) => row.id === "sticky-notes")
       ?.values[1],

@@ -4205,15 +4205,43 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
     },
     trial: {
+      scope:
+        "We adjusted the same open JPEG in Lightroom web and LightCraft. A single click raised exposure by 1.00 EV in Lightroom and 0.99 EV in LightCraft. A double-click reset both to zero.",
+      metric: "Exposure adjustment speed",
       summary:
-        "LightCraft’s resized JPEGs **kept the five-star rating**. The Pick flag couldn’t be recovered, so use stars to pass selections to another editor.",
+        "**Lightroom web updated the preview sooner** for both adjustments. In a separate export test, LightCraft kept the five-star rating in resized JPEGs. We couldn’t recover the Pick flag, so use stars to pass selections to another editor.",
       method:
-        "19 December 2026 · M4 Max · Chrome 159. LightCraft 0.22.0 web build, from confirming export to saving the JPEG. We used a 3,900 × 3,900 photo, sRGB and quality 90. We didn’t time Lightroom. Five runs per task on a shared Mac with uncontrolled background load. Timings include automation overhead and exclude startup.",
-      source: "visual/README.md",
+        "December 20, 2026 · Shared M4 Max · Chrome 159. We timed each slider action through the first captured frame that matched the expected change in three areas of the photo. We then checked the entire preview and the exposure value. LightCraft 0.22.0 showed a 5.6% larger preview with its filmstrip hidden. After warming up both editors, we kept six of ten paired rounds and excluded four for competing background work. These timings cover one JPEG, with loading and export excluded. On December 19, we separately timed five LightCraft exports from confirmation to saved file on the same Mac and browser. We used a 3,900 × 3,900 photo, sRGB and quality 90. We didn’t time Lightroom exports.",
+      source: "visual/README.md#exposure-adjustments",
       runs: [
+        {
+          app: "Adobe Lightroom",
+          tasks: [
+            {
+              task: "Raise exposure one stop",
+              ms: [34.01, 41.5, 36.73, 28.58, 34.46, 27.93],
+              attempts: 10,
+            },
+            {
+              task: "Reset exposure",
+              ms: [33.35, 37.53, 35.05, 35.8, 35.76, 34.23],
+              attempts: 10,
+            },
+          ],
+        },
         {
           app: "LightCraft",
           tasks: [
+            {
+              task: "Raise exposure one stop",
+              ms: [271.63, 292.38, 299.41, 288.69, 279.33, 271.63],
+              attempts: 10,
+            },
+            {
+              task: "Reset exposure",
+              ms: [249.73, 284.66, 268.62, 266.96, 277.7, 252.44],
+              attempts: 10,
+            },
             {
               task: "Export a 2,048 px JPEG",
               ms: [716.1, 645.5, 666.7, 653.1, 738.1],
@@ -7082,7 +7110,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [9, 4, 1],
+            counts: [10, 4, 3],
           },
         ],
         takeaway:
@@ -7091,7 +7119,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       },
       {
         name: "Squoosh",
-        period: "2021–2026",
+        period: "2018–2026",
         sources: [
           {
             label: "GitHub",
@@ -7099,7 +7127,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
           {
             label: "Hacker News",
-            counts: [10, 3, 1],
+            counts: [14, 3, 4],
           },
         ],
         takeaway:
