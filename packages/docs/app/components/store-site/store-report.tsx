@@ -428,6 +428,31 @@ export function StoreReport({ report }: { report: Report }) {
             </div>
           </section>
           <OfficeFiles />
+          <section className={section} id="export-checks">
+            <h2 className={heading}>{article.exportTitle}</h2>
+            <p className={prose}>{article.exportIntro}</p>
+            {exportChecks.map(([slug, app, finding]) => (
+              <Link
+                key={slug}
+                className="group grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-1 border-t border-[var(--b-border-default)] py-4 sm:grid-cols-[9rem_1fr_auto]"
+                to={path(alternativesPath + slug + "/") + "#performance"}
+              >
+                <span className="font-medium group-hover:underline">{app}</span>
+                <span
+                  className={
+                    "col-span-2 leading-relaxed sm:col-span-1 " + subdued
+                  }
+                >
+                  {finding}
+                </span>
+                <IconArrowRight
+                  aria-hidden
+                  size={16}
+                  className="col-start-2 row-start-1 sm:col-start-3"
+                />
+              </Link>
+            ))}
+          </section>
           <ReportPerformance csvExports={report.csvExports} />
           <section id="feedback" className={section}>
             <Chapter id="feedback" />
@@ -489,6 +514,23 @@ export function StoreReport({ report }: { report: Report }) {
 }
 
 // English editorial edition, served only on the English report route.
+const exportChecks = [
+  [
+    "dbdiagram-io",
+    "drawDB",
+    "SQLite rejected a book without a matching author. The relationship worked, but the export dropped both text field lengths.",
+  ],
+  [
+    "ableton-live",
+    "openDAW",
+    "The entire eight-second recording survived. A loop made from the exported WAV would include an extra 245 ms of silence at the end.",
+  ],
+  [
+    "audition",
+    "SoundCraft",
+    "The same recording came back 3 dB quieter in our stereo mix. We couldn’t isolate which mixer setting caused the change.",
+  ],
+] as const;
 const office = [
   [
     "word",
@@ -510,6 +552,9 @@ const office = [
   ],
 ] as const;
 const article = {
+  exportTitle: "What changed on export?",
+  exportIntro:
+    "A diagram can look right and a recording can play all the way through. We checked what the next tool actually received.",
   download: "Download feature coverage by comparison (CSV)",
   office: "Would you send the file to a client?",
   officeIntro:

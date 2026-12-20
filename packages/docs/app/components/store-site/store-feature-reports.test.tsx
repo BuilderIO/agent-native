@@ -538,10 +538,23 @@ it("links the tested Office files and distinguishes saved content from visible t
     expect(cases.every((r) => r.includes(",pass,pass,pass,"))).toBe(true);
     const href = view
       .getByRole("link", {
-        name: "Download 20 " + ext.toUpperCase() + " files",
+        name: "Originals · 20 " + ext.toUpperCase() + " files",
       })
       .getAttribute("href");
     expect(href).toBe("/store-preview/samples/office/" + ext + ".zip");
+    const exportsPath = "/store-preview/samples/office/" + ext + "-exports.zip";
+    expect(
+      view
+        .getByRole("link", {
+          name: "Edited exports · 20 " + ext.toUpperCase() + " files",
+        })
+        .getAttribute("href"),
+    ).toBe(exportsPath);
+    expect(
+      readFileSync("public" + exportsPath)
+        .subarray(0, 2)
+        .toString(),
+    ).toBe("PK");
     expect(
       readFileSync("public" + href)
         .subarray(0, 2)
@@ -550,6 +563,8 @@ it("links the tested Office files and distinguishes saved content from visible t
   }
   expect(view.getAllByAltText(/boxes instead of 東京/)).toHaveLength(2);
   expect(view.getByText("586")).toBeTruthy();
+  view.rerender(<OfficeFiles slug="excel" />);
+  expect(view.getByRole("img").getAttribute("alt")).toContain("X13");
   view.rerender(<OfficeFiles slug="word" />);
   expect(view.getByRole("img").getAttribute("alt")).toContain("W10");
   expect(view.queryByText("586")).toBeNull();
