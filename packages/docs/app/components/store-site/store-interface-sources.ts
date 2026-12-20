@@ -121,6 +121,12 @@ export const publisherScreens: Partial<
 export const webScreens: Partial<
   Record<string, { src: string; alt: string; caption: string }>
 > = {
+  "google-calendar": {
+    src: "/store-preview/interfaces/web-google-calendar.png",
+    alt: "Thanksgiving Day details over the November 2026 grid in Google Calendar’s public holiday calendar", // i18n-ignore: English guide screenshot.
+    caption: // i18n-ignore: English guide screenshot.
+      "Google’s public calendar opens holiday details over the month. The popover includes a link to copy the event to your own calendar.",
+  },
   amplitude: {
     src: "/store-preview/interfaces/web-amplitude.png",
     alt: "Amplitude dashboard with five product categories and a table of average cart values", // i18n-ignore: English guide screenshot.
@@ -148,6 +154,8 @@ export const webScreens: Partial<
 };
 
 export const interfaceReferences: Partial<Record<string, string>> = {
+  "google-calendar":
+    "https://calendar.google.com/calendar/embed?src=en.usa%23holiday%40group.v.calendar.google.com&ctz=America%2FLos_Angeles&hl=en&mode=MONTH&dates=20261101%2F20261201",
   capcut: "https://www.capcut.com/editor",
   tinypng: "https://tinypng.com/",
   manus: "https://manus.im/",

@@ -74,3 +74,20 @@ After warmup, we alternated the starting player and excluded attempts five and s
 | Loom · Seek to 30 seconds               | 236.24 |  173.9 | 192.21 | 192.24 | 159.31 | 158.87 |
 | Agent-Native Clips · Start playback     | 213.51 | 229.34 | 229.62 | 211.83 | 230.68 | 212.42 |
 | Agent-Native Clips · Seek to 30 seconds | 309.07 | 223.13 | 224.61 |  198.4 | 191.28 | 190.16 |
+
+## Holiday calendar navigation
+
+On December 20, 2026 we compared the [public Google Calendar holiday embed](https://calendar.google.com/calendar/embed?src=en.usa%23holiday%40group.v.calendar.google.com&ctz=America%2FLos_Angeles&hl=en&mode=MONTH&dates=20261101%2F20261201) (build `boq_calendar-web-embed_20261215.07_p0`) with Agent-Native Calendar’s interactive month view. We supplied the latter with the same nine U.S. holidays locally. Google’s read-only embed could sync over the network. Both used Pacific time on a shared M4 Max running macOS 27.2 and headless Chromium 159.0.8154.6.
+
+Start in November 2026. Go to December, check four holidays, return and check five. For the second task, click Thanksgiving Day on November 26, verify its name, date and public holiday label, then close it and confirm that the dialog disappeared and November remained visible. Add the two steps of each task, timing each click through the visible result and two animation frames. The close step includes waiting for the control to become clickable and for the dialog to disappear.
+
+| Task                            | App                   | Retained times in milliseconds, in pair order              |
+| ------------------------------- | --------------------- | ---------------------------------------------------------- |
+| Go to December and back         | Google Calendar       | 588.974, 107.188, 118.823, 108.004, 108.477, 103.742       |
+| Go to December and back         | Agent-Native Calendar | 183.859, 171.4, 182.11, 179.091, 173.395, 186.094          |
+| Open and close Thanksgiving Day | Google Calendar       | 1133.402, 1125.371, 1129.749, 1123.406, 1131.375, 1129.685 |
+| Open and close Thanksgiving Day | Agent-Native Calendar | 193.521, 190.199, 180.424, 192.17, 198.725, 184.265        |
+
+We excluded one warmup pair per task. A holiday was missing on the first return during warmup. We kept six of 11 month pairs and six of nine event pairs, alternating which app went first. Swap-ins or uneven disk activity disqualified five month pairs, including one with a missing holiday. Swap-ins disqualified three event pairs. We retained the 588.974 ms month trip during a Google sync.
+
+Google opened the holiday details sooner (median 64 vs. 96 ms). Closing and confirming dismissal took about 1,066 ms in the embed and 98 ms in Agent-Native Calendar, so the combined task favored Agent-Native Calendar. The test covers these views and excludes live account features such as booking and checking for conflicts.

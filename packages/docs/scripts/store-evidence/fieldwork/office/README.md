@@ -261,3 +261,20 @@ After six warmups we kept four of 19 navigation starts and four of ten range sta
 | GridCraft       | Extend the selection to E11 | 255.41, 262.08, 256.91958, 256.78621   |
 | Univer Sheets   | Move from D10 to E10        | 41.45, 41.64337, 30.65313, 37.35446    |
 | Univer Sheets   | Extend the selection to E11 | 34.17, 26.78, 36.49675, 33.38508       |
+
+## Acrobat web and PdfCraft
+
+On December 20, 2026 we opened the [Dyness STACK100 Quick Installation Guide](https://acrobat.adobe.com/id/urn:aaid:sc:EU:0236660b-a452-4885-8527-df22cfe1a4b3) in the signed-out Acrobat web reader (app 4.47.0_2.544.0, viewer 4.13.0_1.2356.0) and PdfCraft Web 0.23.2. We passed the same 15-page PDF from the response to the file chooser in memory. Both checks returned 3,034,984 bytes and SHA-256 `da0237222b6fbd8c9c62277c03056d980395a8736543dc236145169cd9b5e00c`. This measures the shared document reader separately from the PDF Embed API demo above.
+
+We warmed both readers, then worked offline on a shared Apple M5 Pro running macOS 27.2, Playwright 1.63 and headless Chromium 153.0.8010.12. Pages were about 763 pixels wide in a 1280 × 850 window. With the pointer over the page arrow, we measured from mouse-down until the first captured frame showing the correct page number and three matching document regions. Next went from page 1 to 2 and Previous reversed it. The target had to persist through a separate check after 570 ms. Frame spacing was about 17 ms. The decimal places preserve the recorded values.
+
+| Task          | App           | Retained times in milliseconds, in pair order  |
+| ------------- | ------------- | ---------------------------------------------- |
+| Next page     | Adobe Acrobat | 32.236, 32.645, 31.989, 33.564, 32.882, 31.516 |
+| Next page     | PdfCraft      | 61.817, 58.792, 72.965, 73.964, 59.148, 58.869 |
+| Previous page | Adobe Acrobat | 32.708, 34.275, 35.442, 33.333, 32.64          |
+| Previous page | PdfCraft      | 69.787, 76.563, 64.195, 65.114, 63.687         |
+
+After four warmups we kept six of 47 Next pairs and five of 28 Previous pairs. Of 75 starts, 63 failed checks for disk differences (58), load (14), swap-ins (12), repeated input records (10) or interruption (1). Reasons overlap. One Next pair came from a fresh session with both readers warmed again. Each reader went first three times for Next. Previous split three to two.
+
+We also removed both sides of one Previous pair because cleanup lost three key PdfCraft frames. Keeping its recorded 33.749 and 60.599 ms would give medians of 33.541 and 64.6545 ms, with Acrobat still ahead in all 12 pairs. The 11 retained pairs have the key images for both readers. Some intermediate frames survive only as scores and hashes. These results cover warm navigation in one document and say nothing about opening or editing other files.

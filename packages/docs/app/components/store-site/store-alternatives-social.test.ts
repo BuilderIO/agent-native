@@ -1,10 +1,26 @@
+import { readFileSync } from "node:fs";
+
 import { expect, it } from "vitest";
 
 import { loader, meta } from "../../routes/apps.alternatives.$slug";
 import { canonicalPathForPath } from "../docs-seo";
+import {
+  benchmarkIndex,
+  benchmarkMethodology,
+  benchmarkMeta,
+  benchmarkPairs,
+} from "./benchmark-pages";
 import { alternatives } from "./store-alternatives-data";
 
 const site = "https://www.agent-native.com";
+
+function expectSocialCard(image: string) {
+  const path = new URL(image).pathname;
+  const bytes = readFileSync(
+    new URL("../../../public" + path, import.meta.url),
+  );
+  expect(bytes.readUInt16BE(0)).toBe(0xffd8);
+}
 
 it("shares the right large card without duplicating the root canonical or Open Graph tags", async () => {
   const titles = new Map<string, string>();
@@ -39,7 +55,9 @@ it("shares the right large card without duplicating the root canonical or Open G
     titles.set(pathname, String(documentTitle.title));
     expect(documentTitle.title).not.toContain("Features and user feedback");
     expect(page.title).not.toContain("and user feedback");
-    const image = site + "/store-preview/social/" + (slug ?? "index") + ".jpg";
+    const image =
+      site + "/store-preview/social/" + (slug ?? "index") + ".jpg?v=2";
+    expectSocialCard(image);
     const canonical = site + canonicalPathForPath(pathname);
     expect(canonical).toBe(site + pathname);
     expect(head.some((tag) => "rel" in tag && tag.rel === "canonical")).toBe(
@@ -71,9 +89,8 @@ it("shares the right large card without duplicating the root canonical or Open G
       "og:image:type": "image/jpeg",
       "og:image:width": "1200",
       "og:image:height": "630",
-      "og:image:alt": expect.stringMatching(
-        slug ? /\S/ : /^PhotoCraft, FigCraft, Excalidraw$/,
-      ),
+      // oracle-change: The new cards lead with the guide title, including the alternatives index.
+      "og:image:alt": page.title,
       "twitter:card": "summary_large_image",
       "twitter:image": image,
       "twitter:image:alt": values.get("og:image:alt"),
@@ -110,4 +127,47 @@ it("shares the right large card without duplicating the root canonical or Open G
   expect(titles.get("/fr-fr/apps/alternatives/miro/")).toMatch(
     / \| Agent-Native$/,
   );
+});
+
+it("shares a unique large card for every benchmark article, the index and the methodology", () => {
+  const images = new Set<string>();
+  for (const page of [
+    benchmarkIndex,
+    benchmarkMethodology,
+    ...benchmarkPairs,
+  ]) {
+    const app = page.path.split("/")[2];
+    const meta = benchmarkMeta("id" in page ? undefined : page);
+    const tags = meta({
+      loaderData: true,
+      params: { app },
+      matches: [],
+      location: {
+        pathname: page.path,
+        search: "",
+        hash: "",
+        state: null,
+        key: "share",
+      },
+    });
+    const image =
+      site +
+      "/store-preview/social/benchmarks/" +
+      (app || "index") +
+      ".jpg?v=2";
+    expect(
+      tags?.filter((tag) => "property" in tag && tag.property === "og:image"),
+    ).toEqual([{ property: "og:image", content: image }]);
+    expect(tags).toEqual(
+      expect.arrayContaining([
+        { property: "og:image:type", content: "image/jpeg" },
+        { property: "og:image:alt", content: page.title },
+        { name: "twitter:image", content: image },
+        { name: "twitter:card", content: "summary_large_image" },
+      ]),
+    );
+    expectSocialCard(image);
+    images.add(image);
+  }
+  expect(images.size).toBe(benchmarkPairs.length + 2);
 });

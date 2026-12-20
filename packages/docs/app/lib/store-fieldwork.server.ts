@@ -267,15 +267,43 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
     },
     trial: {
+      scope:
+        "Both readers showed the same 15-page PDF. We kept six of 47 forward pairs and five of 28 return pairs. These warm, offline measurements include frame capture.",
+      metric: "PDF page navigation speed",
       summary:
-        "PdfCraft can **rotate a single page** without turning the others. The saved PDF kept all six lines of text in order.",
+        "**Acrobat web reached the requested page sooner** in all 11 retained pairs. In a separate test, PdfCraft rotated one page and kept all six lines of text in order.",
       method:
-        "December 19, 2026 · Apple M5 Pro · Chrome 159. In PdfCraft 0.23.2 we timed opening Organize pages through finishing the PDF download. We checked rotation and extracted text separately. Four runs included scripted pauses. On December 20, six runs per size on a shared M4 Max timed opening until a page marker appeared, then Organize pages through saving. The 60-page file required an extra screenshot check during rotation. All 12 PDFs kept every page and its text. Acrobat required sign-in.",
-      source: "office/README.md",
+        "December 20, 2026 · Shared M5 Pro · Chromium 153. We clicked the page arrows in Acrobat web and PdfCraft 0.23.2. The timer stopped at the first frame matching the page number and three regions of the document. We omitted four warmups, 63 pairs that failed checks and one pair missing key images. These results cover two pages of one file. The editing and file-opening tests below covered PdfCraft alone. December 19, 2026 · Apple M5 Pro · Chrome 159. In PdfCraft 0.23.2 we timed opening Organize pages through finishing the PDF download. We checked rotation and extracted text separately. Four runs included scripted pauses. On December 20, six runs per size on a shared M4 Max timed opening until a page marker appeared, then Organize pages through saving. The 60-page file required an extra screenshot check during rotation. All 12 PDFs kept every page and its text. Acrobat editing required sign-in.",
+      source: "office/README.md#acrobat-web-and-pdfcraft",
       runs: [
+        {
+          app: "Adobe Acrobat",
+          tasks: [
+            {
+              task: "Next page",
+              ms: [32.236, 32.645, 31.989, 33.564, 32.882, 31.516],
+              attempts: 47,
+            },
+            {
+              task: "Previous page",
+              ms: [32.708, 34.275, 35.442, 33.333, 32.64],
+              attempts: 28,
+            },
+          ],
+        },
         {
           app: "PdfCraft",
           tasks: [
+            {
+              task: "Next page",
+              ms: [61.817, 58.792, 72.965, 73.964, 59.148, 58.869],
+              attempts: 47,
+            },
+            {
+              task: "Previous page",
+              ms: [69.787, 76.563, 64.195, 65.114, 63.687],
+              attempts: 28,
+            },
             {
               task: "Open a three-page PDF",
               ms: [439, 359, 370, 340, 448, 357],
@@ -3037,12 +3065,45 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
     },
     trial: {
+      scope:
+        "We compared Google’s public calendar embed with an Agent-Native Calendar month view seeded with the same nine U.S. holidays. Six pairs passed for each task.",
+      metric: "Calendar navigation speed",
       summary:
-        "Agent-Native Calendar **found the design review** among sample events. Search results alone can’t tell you whether a booking link respects a busy slot on another calendar.",
+        "**Google’s embed switched months sooner.** It also opened the holiday details sooner, but closing the popover took about a second. Agent-Native Calendar finished the full open-and-close task sooner.",
       method:
-        "December 19, 2026 · Apple M4 Max · Chromium 159.0.8154.6. Five searches ran in an isolated Calendar view with sample events. Timing began on clicking Search and ended two animation frames after the matching result appeared. We verified the query and filtered results. A separate attempt to open event details timed out in this setup, which lacked a live event stream. On December 20 we repeated search and opened event details in a separate sample week view, six times each during a disk scan. Booking links and calendar conflicts remain untested.",
-      source: "comms/README.md",
+        "December 20, 2026 · Shared M4 Max · Chromium 159. We timed the trip from November to December and back, then opening and closing Thanksgiving Day. Each step included checking the visible result and waiting two frames. Closing included waiting for the button to respond and the dialog to disappear. Google could sync online. Agent-Native Calendar used local data. We kept six of 11 month pairs and six of nine event pairs. The search and week tests below used separate views. December 19, 2026 · Apple M4 Max · Chromium 159.0.8154.6. Five searches ran in an isolated Calendar view with sample events. Timing began on clicking Search and ended two animation frames after the matching result appeared. We verified the query and filtered results. A separate attempt to open event details timed out in this setup, which lacked a live event stream. On December 20 we repeated search and opened event details in a separate sample week view, six times each during a disk scan. Booking links and calendar conflicts remain untested.",
+      source: "comms/README.md#holiday-calendar-navigation",
       runs: [
+        {
+          app: "Google Calendar",
+          tasks: [
+            {
+              task: "Go to December and back",
+              ms: [588.974, 107.188, 118.823, 108.004, 108.477, 103.742],
+              attempts: 11,
+            },
+            {
+              task: "Open and close Thanksgiving Day",
+              ms: [1133.402, 1125.371, 1129.749, 1123.406, 1131.375, 1129.685],
+              attempts: 9,
+            },
+          ],
+        },
+        {
+          app: "Agent-Native Calendar",
+          tasks: [
+            {
+              task: "Go to December and back",
+              ms: [183.859, 171.4, 182.11, 179.091, 173.395, 186.094],
+              attempts: 11,
+            },
+            {
+              task: "Open and close Thanksgiving Day",
+              ms: [193.521, 190.199, 180.424, 192.17, 198.725, 184.265],
+              attempts: 9,
+            },
+          ],
+        },
         {
           app: "Agent-Native Calendar · search component",
           tasks: [
