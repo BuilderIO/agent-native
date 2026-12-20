@@ -35,29 +35,51 @@ describe("search-automation-accounts", () => {
     expect(execute).not.toHaveBeenCalled();
   });
 
-  it("returns minimal existing-account fields and outside-organization labels", async () => {
-    execute
-      .mockResolvedValueOnce({
-        rows: [
-          {
-            email: "Member@Example.com",
-            name: "Member",
-            image: "https://example.com/member.png",
-          },
-          { email: "outside@example.com", name: "", image: null },
-        ],
-      })
-      .mockResolvedValueOnce({ rows: [{ email: "member@example.com" }] });
-
+  it("restricts partial matches to active members and escapes wildcards", async () => {
+    execute.mockResolvedValueOnce({
+      rows: [
+        {
+          email: "Member@Example.com",
+          member_email: "member@example.com",
+          name: "Member",
+        },
+      ],
+    });
     await expect(
-      searchAutomationAccounts.run({ query: "example", limit: 10 }, ctx),
+      searchAutomationAccounts.run({ query: "a%_!", limit: 10 }, ctx),
     ).resolves.toEqual([
       {
         email: "member@example.com",
         name: "Member",
-        avatar: "https://example.com/member.png",
+        avatar: null,
         outsideOrganization: false,
       },
+    ]);
+    const statement = execute.mock.calls[0][0];
+    expect(statement.sql).toContain("m.federation_removal_pending_at IS NULL");
+    expect(statement.args).toEqual([
+      "org-1",
+      "%a!%!_!!%",
+      "%a!%!_!!%",
+      null,
+      "a%_!",
+      10,
+    ]);
+  });
+
+  it("requires an exact email without an organization", async () => {
+    const personal = { caller: "frontend" as const, userEmail: ctx.userEmail };
+    await expect(
+      searchAutomationAccounts.run({ query: "outside", limit: 10 }, personal),
+    ).resolves.toEqual([]);
+    expect(execute).not.toHaveBeenCalled();
+    execute.mockResolvedValueOnce({ rows: [{ email: "outside@example.com" }] });
+    await expect(
+      searchAutomationAccounts.run(
+        { query: "outside@example.com", limit: 10 },
+        personal,
+      ),
+    ).resolves.toEqual([
       {
         email: "outside@example.com",
         name: null,
@@ -65,12 +87,7 @@ describe("search-automation-accounts", () => {
         outsideOrganization: true,
       },
     ]);
-    expect(execute.mock.calls[0]?.[0]).toMatchObject({
-      args: ["%example%", "%example%", 10],
-    });
-    expect(execute.mock.calls[1]?.[0]).toMatchObject({
-      args: ["org-1", "member@example.com", "outside@example.com"],
-    });
+    expect(execute.mock.calls[0][0].args[3]).toBe("outside@example.com");
   });
 
   it("does not accept an organization id from the client", () => {
