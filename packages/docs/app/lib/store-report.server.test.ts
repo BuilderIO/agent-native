@@ -51,12 +51,12 @@ it("covers every guide once, including unverified cells and the four pilot matri
 });
 
 it("counts each product sample once, while keeping issue-only feedback out of the two-sided summary", () => {
-  // oracle-change: New desktop audio reports replace iPad coverage in the Sibelius counts.
+  // oracle-change: Eight new Sibelius desktop reports count here. The iPad sample stays separate.
   // FilmCraft appears in three guides. MailCraft has only issue reports,
   // and the other communications alternatives have no qualifying sample.
   expect(
     categories.find((row) => row.name === "Audio and video"),
-  ).toMatchObject({ products: 15, reports: 586 });
+  ).toMatchObject({ products: 15, reports: 594 });
   expect(categories.find((row) => row.name === "Communication")).toMatchObject({
     // oracle-change: Seven additional Superhuman reports clear the desktop review.
     reports: 180,
@@ -64,12 +64,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   });
   expect(overall).toMatchObject({
     products: 113,
-    // oracle-change: Include 38 more editor, office, mail and analytics experiences, excluding a modified GridCraft build.
-    // oracle-change: Add 12 InDesign and four Audition reports from distinct accounts.
-    reports: 4745,
-    positive: 1747,
-    mixed: 939,
-    negative: 2059,
+    // oracle-change: Add ten SolidWorks, eight Sibelius and four Conductor desktop reports.
+    reports: 4767,
+    positive: 1751,
+    mixed: 948,
+    negative: 2068,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -136,8 +135,8 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
 it("identifies eligible audio and video products and separates chart reports from the broader collection", () => {
   const audio = categories.find((c) => c.name === "Audio and video");
   // oracle-change: Audacity and MuseScore join FilmCraft with sufficient firsthand feedback.
-  // oracle-change: Four more Audition reports passed the desktop review.
-  expect(audio?.reports).toBe(586);
+  // oracle-change: The eight new Sibelius reports count on the original side.
+  expect(audio?.reports).toBe(594);
   expect(audio?.alternativeFeedback).toMatchObject({
     products: 3,
     soleProduct: "",
@@ -176,13 +175,13 @@ it("requires one alternative to cover the whole checklist and separates uncertai
 });
 
 it("splits the eligible feedback by forum without counting recurring products twice", () => {
-  // oracle-change: Both sides now qualify in the Audition and Amplitude comparisons.
-  expect(storeReport().pairedGuides).toBe(30);
+  // oracle-change: The Sibelius desktop sample now qualifies alongside MuseScore.
+  expect(storeReport().pairedGuides).toBe(31);
   expect(overall.forums).toEqual([
     {
       label: "Hacker News",
-      // oracle-change: Add the eligible note, editor, OpenClaw and Pixelmator reports once per product.
-      original: { positive: 914, total: 2010 },
+      // oracle-change: Include all 22 Sibelius reports plus ten new SolidWorks and four Conductor reports.
+      original: { positive: 920, total: 2046 },
       alternative: { positive: 508, total: 993 },
     },
     {

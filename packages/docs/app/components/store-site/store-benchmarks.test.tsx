@@ -182,7 +182,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   });
   // oracle-change: All four frame export formats now contribute to the aggregate.
   expect(score("FigCraft")).toBe("B78.8");
-  expect(score("GridCraft")).toBe("—");
+  // oracle-change: GridCraft now has two shared keyboard tasks. Compositor still has no matched timing.
+  expect(score("GridCraft")).toBe("D6.4");
+  expect(score("Compositor")).toBe("—");
   expect(score("Brave")).toBe("A96");
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);

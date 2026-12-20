@@ -264,17 +264,10 @@ it.each([
     // oracle-change: Both navigation tasks share a scale. File exports and formula tests keep their own timing boundaries.
     const paired = ["excel", "word", "powerpoint"].includes(slug);
     const matched = matchedTasks(data.grid.apps, data.trial);
-    // oracle-change: Word and PowerPoint add a second chart for matched web navigation.
-    const both = slug === "word" || slug === "powerpoint";
-    expect(view.queryAllByRole("figure")).toHaveLength(both ? 2 : 1);
+    // oracle-change: All three Office pages now have a second chart for web navigation.
+    expect(view.queryAllByRole("figure")).toHaveLength(paired ? 2 : 1);
     expect(view.container.querySelectorAll("[style*=width]")).toHaveLength(
-      slug === "powerpoint"
-        ? 8
-        : slug === "word"
-          ? 6
-          : slug === "excel"
-            ? 2
-            : 4,
+      slug === "powerpoint" || slug === "excel" ? 8 : slug === "word" ? 6 : 4,
     );
     for (const value of view.getAllByRole("definition")) {
       expect(value.closest("details")).toBeNull();
@@ -514,3 +507,68 @@ it.each([
     }
   },
 );
+
+it.each([
+  [
+    "google-photos",
+    [8, 8],
+    6,
+    [
+      [50.65, 28.35],
+      [50, 30.45],
+    ],
+  ],
+  [
+    "excel",
+    [19, 10],
+    4,
+    [
+      [11.846041, 198.50925, 39.402229],
+      [17.46, 256.852897, 33.777542],
+    ],
+  ],
+  [
+    "lucidchart",
+    [12, 12],
+    5,
+    [
+      [334.96, 221.33, 239.74, 223.75],
+      [589.69, 65.36, 317.33, 48.17],
+    ],
+  ],
+] as const)(
+  "keeps only complete rounds for %s navigation",
+  (slug, attempts, kept, expected) => {
+    const data = storeFieldwork("en-US", slug);
+    assert.isDefined(data?.grid);
+    assert.isDefined(data.trial);
+    const rows = matchedTasks(data.grid.apps, data.trial);
+    expect(rows.map((row) => row.values)).toEqual(
+      expected.map((values) => values.map((value) => expect.closeTo(value, 4))),
+    );
+    const { runs } = data.trial;
+    for (const app of data.grid.apps) {
+      const run = runs.find((item) => item.app === app);
+      assert.isDefined(run);
+      rows.forEach((row, index) => {
+        const measurement = run.tasks.find((item) => item.task === row.task);
+        assert.isDefined(measurement);
+        expect(measurement.ms).toHaveLength(kept);
+        expect(measurement.attempts).toBe(attempts[index]);
+      });
+    }
+  },
+);
+
+it("shows the two reading trials without scoring the missing Notion viewer", () => {
+  const data = storeFieldwork("en-US", "notion");
+  assert.isDefined(data?.grid);
+  assert.isDefined(data.trial);
+  expect(matchedTasks(data.grid.apps, data.trial)).toEqual([]);
+  const view = render(
+    <WorkflowTrial trial={data.trial} names={data.grid.apps} />,
+  );
+  expect(view.getByText(/No comparable timing for Notion\./)).toBeTruthy();
+  expect(view.queryByRole("figure")).toBeNull();
+  expect(view.getAllByText("6 of 9 attempts verified")).toHaveLength(4);
+});

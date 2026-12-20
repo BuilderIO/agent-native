@@ -127,3 +127,16 @@ We timed file selection until drawing appeared, and a click on the blue rectangl
 | ----------- | -------------------------------------- | ---------------------------------------- | ----------------------------------- |
 | SVG-Edit    | 59.5, 55, 58, 54.8, 58.4, 57.3         | 32.1, 33.3, 33.4, 33.3, 33.3, 33.3       | 41.6, 32.1, 29.3, 29.3, 33.9, 28.4  |
 | VectorCraft | 241.9, 274.4, 280.9, 283, 276.2, 388.9 | 422.2, 466.6, 459.9, 449.3, 415.1, 615.7 | 34.3, 69.6, 44.9, 67.8, 101.8, 40.4 |
+
+## Panning a photo
+
+We used picture 19 of 30 in [Google Photos](https://photos.app.goo.gl/e1rzbAdqvf6c4ogT7) and picture 1 of 10 in [Immich](https://immich.futo.org/s/sxsw26-slides) on December 20, 2026. The artwork and rendering loads differed. Google Photos used eight tiles at 1.33 times the fitted size. Immich used a 7680 × 4320 JPEG at twice the fitted size. Google reported build `boq_photosuiserver_20261216.06_p1`. Immich scripts had SHA-256 prefixes `7bec9bbeff12`, `0751e3d99347`, `c62a259caf98` and `0c88c6aaef07`.
+
+Playwright 1.64.0 drove headless Chromium 156.0.8078.4 at 1440 × 920 on a shared M5 Pro running macOS 27.2. At y = 460 we moved the held pointer from x = 780 to 660 and back. Each timer began at the destination pointer move and ended after three consecutive visible frames within 0.25 pixels of the expected position. We held the pointer for 300 ms before release and checked the result again 350 ms later. Those waits, zooming and screenshot checks were outside timing. We verified the 120-pixel displacement in the overlapping image regions.
+
+Two setup sessions stopped before measurement. After two warmups we kept rounds 1, 3, 4, 6, 7 and 8. Google Photos went first in rounds 1, 4 and 7. Rounds 2 and 5 had network activity during validation. The return always followed the leftward move. Frame cadence affects the result.
+
+| Viewer        | Left in milliseconds           | Return in milliseconds             |
+| ------------- | ------------------------------ | ---------------------------------- |
+| Google Photos | 51.2, 51.2, 51.4, 50, 50, 50.1 | 48.9, 50, 50, 48.9, 50, 50         |
+| Immich        | 32.8, 27.1, 29.6, 21, 20.6, 30 | 26.4, 20.3, 38.7, 34.5, 23.3, 35.6 |
