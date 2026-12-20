@@ -3,6 +3,21 @@ import { IconChevronDown } from "@tabler/icons-react";
 import { additionalFeatures } from "./store-additional-features-data";
 import { labels } from "./store-photo-report-data";
 
+export function pairedFeatures(slug: string, apps: readonly string[]) {
+  const tracker = additionalFeatures[slug];
+  if (
+    !tracker ||
+    apps.length !== 2 ||
+    !apps.includes(tracker.app) ||
+    !apps.includes(tracker.reference)
+  )
+    return [];
+  return tracker.rows.filter(
+    ({ status, url, originalUrl }) =>
+      status !== "unknown" && url && originalUrl,
+  );
+}
+
 export function AdditionalFeatures({
   slug,
   apps,
@@ -31,9 +46,7 @@ export function AdditionalFeatures({
       </summary>
       <p className="mb-4 max-w-prose leading-relaxed text-[var(--b-text-secondary)]">
         {app} {copy.scope} {reference}.{" "}
-        {rows.some((row) => row.status !== "unknown")
-          ? copy.method
-          : copy.unscored}
+        {pairedFeatures(slug, apps).length > 0 ? copy.method : copy.unscored}
       </p>
       <ul className="m-0 list-none p-0">
         {rows.map(({ feature, status, note, url, originalUrl }) => (
@@ -72,7 +85,7 @@ const copy = {
   scope:
     "support comes from its published documentation and code. Feature names link to",
   unscored:
-    "We couldn’t verify these features in this edition. The grade uses core features only.",
+    "The checklist doesn’t cover every app with verified evidence. Grades use core features only.",
   method:
-    "Select a status to see the evidence. These checks count for 25% of this app’s feature grade. Core features count for 75%. Other apps use core features alone.",
+    "Both grades use 75% core and 25% additional features. The linked original features set the baseline. Select a status to check the alternative’s support. We skip unverified rows for both apps.",
 };

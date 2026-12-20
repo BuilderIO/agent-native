@@ -44,6 +44,8 @@ export function guideTitle(
     if (guide.slug === "outlook")
       return "Inside the MailCraft demo for Outlook users";
     if (guide.slug === "amplitude") return "PostHog vs Amplitude";
+    if (guide.slug === "powerpoint")
+      return "DeckCraft and Open Slide, free PowerPoint alternatives";
   }
   return (
     (locale === "en-US" ? editorChoice(guide.slug)?.title : undefined) ??

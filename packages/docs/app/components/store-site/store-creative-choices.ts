@@ -137,8 +137,8 @@ export const creativeChoices = {
     ],
   },
   lightroom: {
-    title: "LightCraft vs. Lightroom", // i18n-ignore: English editorial comparison.
-    lead: "LightCraft is a free, open-source photo editor for sorting shoots and editing RAW files on your computer. Choose Lightroom if you want to start an edit on your phone and finish it on a laptop. If clients expect the look of your Lightroom Classic presets, compare a few finished photos before switching.",
+    title: "LightCraft, a free Lightroom alternative", // i18n-ignore: English editorial comparison.
+    lead: "LightCraft is open source and lets you sort shoots and edit RAW files on your computer. Choose Lightroom if you want to start an edit on your phone and finish it on a laptop. If clients expect the look of your Lightroom Classic presets, compare a few finished photos before switching.",
     prompt:
       "Add the star rating and filename below each photo on my contact sheet.",
     columns: ["LightCraft", "Lightroom and Lightroom Classic"],

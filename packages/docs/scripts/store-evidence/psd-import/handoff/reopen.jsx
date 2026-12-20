@@ -1,7 +1,8 @@
 (function () {
   var dir = File($.fileName).parent;
-  var log = File(dir.fsName + "/reopen.tsv");
-  if (log.exists || !log.open("w")) return;
+  var log = File(dir.fsName + "/out/reopen.tsv");
+  if (log.exists || !log.open("w"))
+    throw Error("Expected a new handoff/out/reopen.tsv");
   function record(row) {
     log.writeln(row.join("\t"));
     log.close();

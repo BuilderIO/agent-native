@@ -475,10 +475,10 @@ it("links each PhotoCraft assessment to its evidence and keeps forum sentiment s
     ]),
   );
   expect(view.getByText("55/100")).toBeTruthy();
-  // oracle-change: Show the current weighted rubric directly in the guide.
+  // oracle-change: Use the common rubric when only one alternative has an extended checklist.
   expect(
     view.getByText("Grading & pricing").closest("details")?.textContent,
-  ).toContain("75% core");
+  ).toContain("core features only");
 });
 // oracle-change: The synthetic design trial was removed. Link to measured fidelity and the shared export measurements.
 it("links FigCraft’s scorecard to the matching measurements", async () => {
@@ -486,12 +486,12 @@ it("links FigCraft’s scorecard to the matching measurements", async () => {
   const grid = scoreGrid("figma");
   ok(grid);
   const view = render(<GroupQuickReview group={grid} slug="figma" />);
-  // oracle-change: The headline now summarizes four formats, with raw timings in the comparison below.
+  // oracle-change: Online and local exports are not interchangeable speed tests.
   expect(
     view
       .getAllByRole("link", { name: /Performance/ })
       .map((el) => el.textContent),
-  ).toEqual(["PerformanceB", "PerformanceD", "PerformanceA"]);
+  ).toEqual(["Performance—", "Performance—", "Performance—"]);
   expect(view.queryByText(/median exports/)).toBeNull();
 });
 it.each(["lightroom", "illustrator", "tldraw"])(
@@ -595,16 +595,52 @@ it("changes the PSD tolerance while keeping the comparison mask and exclusions f
   for (const [button, count] of [
     ["Exact", 12],
     ["1", 16],
+    ["16", 17],
     ["64", 20],
     ["8", 17],
   ] as const) {
     fireEvent.click(view.getByRole("button", { name: button }));
     expect(figure.textContent).toContain(count + "/22");
+    expect(figure.textContent).toContain(
+      button === "Exact" ? "pixel for pixel" : button + "/255",
+    );
     expect(view.getByText("Pixels over 8/255")).toBeTruthy();
   }
-  fireEvent.click(view.getByRole("button", { name: "Blend modes" }));
-  expect(view.getByText(/rendered it purple/)).toBeTruthy();
+  const previous = location.href;
+  try {
+    fireEvent.click(view.getByRole("button", { name: "Blend modes" }));
+    expect(view.getByText(/rendered it purple/)).toBeTruthy();
+    expect(location.hash).toBe("#psd-blend-and-clipping");
+  } finally {
+    history.replaceState(null, "", previous);
+  }
   expect(view.getByText(/Download all 26 results/).getAttribute("href")).toBe(
     "/store-preview/samples/psd/results.csv",
   );
+});
+
+it("reopens the PSD sample shared from a clean page and tracks later links", async () => {
+  const { PsdFidelity } = await import("./store-file-fidelity");
+  const previous = location.href;
+  try {
+    history.replaceState(null, "", "/oss-benchmarks/photoshop/");
+    const gallery = render(<PsdFidelity study />);
+    fireEvent.click(gallery.getByRole("button", { name: "Patterns" }));
+    expect(location.hash).toBe("#psd-patterns");
+    gallery.unmount();
+
+    const reopened = render(<PsdFidelity study />);
+    expect(
+      reopened.getByRole("button", { name: "Patterns", pressed: true }),
+    ).toBeTruthy();
+    history.replaceState(null, "", "#psd-blend-and-clipping");
+    fireEvent(window, new HashChangeEvent("hashchange"));
+    expect(reopened.getByText(/rendered it purple/)).toBeTruthy();
+    fireEvent.click(
+      reopened.getByRole("button", { name: "Mountain landscape" }),
+    );
+    expect(location.hash).toBe("#psd-summit");
+  } finally {
+    history.replaceState(null, "", previous);
+  }
 });

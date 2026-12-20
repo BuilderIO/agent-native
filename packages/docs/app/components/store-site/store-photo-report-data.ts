@@ -75,7 +75,7 @@ const reports: Partial<Record<string, Report>> = {
         "Open a layered PSD",
         "verified",
         "verified",
-        "Photoshop and the standard web version of PhotoCraft opened all 26 PSDs. Twelve of the 22 comparable exports matched pixel for pixel.",
+        "Photoshop and the standard web version of PhotoCraft opened all 26 PSDs. Of 22 comparable exports, 12 matched exactly and 17 stayed within 8 levels per channel. We excluded three 32-bit files and one artboard with different dimensions.",
         samples + "riviera.psd",
         psd,
       ],

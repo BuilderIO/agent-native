@@ -288,7 +288,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   powerpoint: {
-    lead: "DeckCraft is a free PowerPoint alternative with reusable slide layouts. Open Slide lets you present an interactive React demo. If a client needs to revise the deck in PowerPoint, make sure they can edit a sample slide before rebuilding the rest.",
+    lead: "Both editors are open source. Choose DeckCraft for reusable slide layouts or Open Slide for a live React demo. If a client needs to revise the deck in PowerPoint, make sure they can edit a sample slide before rebuilding the rest.",
     options: {
       deckcraft: {
         fit: "Keep a series of slides consistent with a theme.",

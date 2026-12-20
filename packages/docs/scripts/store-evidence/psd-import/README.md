@@ -21,17 +21,24 @@ The [results](metrics.json) show each file separately. To avoid counting invisib
 
 [Download the 26 results](../../../public/store-preview/samples/psd/results.csv). For each pair, take the largest absolute channel change over either background. Count the files whose maximum is at most the selected tolerance. A limit of 0, 1, 8, 16 or 64 gives 12, 16, 17, 17 or 20 passes respectively out of 22. The difference images always use 8. We did not define a perceptual pass score.
 
-Pooling all 2,133,510 pixels, 18,399 (0.86%) exceeded 8. Patterns and hue/saturation account for 11,964 of those pixels. At a threshold of 64, only the blend-and-clipping and hue/saturation files exceed the threshold anywhere. Their original PNG pairs are in the [sample folder](../../../public/store-preview/samples/psd/). To reproduce the “Over 64” column, count `(peak > 64).sum()` alongside `(peak > 8).sum()` in `compare.py`. Blank counts indicate an excluded pair.
+Pooling all 2,133,510 pixels, 18,399 (0.86%) exceeded 8. Patterns and hue/saturation account for 11,964 of those pixels. At a threshold of 64, only the blend-and-clipping and hue/saturation files exceed the threshold anywhere. The [CSV generator](results.ts) counts pixels over 64 directly from those two opaque RGB [PNG pairs](../../../public/store-preview/samples/psd/) and checks the peak difference and count over 8 against the saved measurements. A peak of 64 or less guarantees a count of zero. Blank counts indicate an excluded pair.
+
+To reproduce the published CSV offline, run these commands from this directory in a checkout with Node.js 24 or newer and FFmpeg on your path. A successful `cmp` prints nothing.
+
+```sh
+node results.ts > results.csv
+cmp results.csv ../../../public/store-preview/samples/psd/results.csv
+```
 
 The [Compositor outcomes](compositor/results.json) cover its standalone Swift reader. The [return trip](handoff/README.md) compares Photoshop renders before and after saving through PhotoCraft. The same file can fail a cross-editor visual comparison and still return intact.
 
 ## Repeat the import checks
 
-Use a fresh copy of this directory. Close any documents with the same filenames. Install Python 3 with Pillow and NumPy, and Node.js with playwright-core. Pass the directory containing the extracted official web release’s index.html with `--photocraft`. Install Chromium with `npx playwright-core install chromium` or pass `--chromium /path/to/chromium` to use a specific executable. The web harness uses a new browser profile and only serves the editor on loopback.
+Use a disposable copy of this directory with empty `adobe`, `web` and `shots` folders. Stop if any command fails. The scripts replace the copy’s saved measurements. Close any documents with the same filenames. Install Python 3 with Pillow and NumPy, and Node.js with playwright-core. Pass the directory containing the extracted official web release’s index.html with `--photocraft`. Install Chromium with `npx playwright-core install chromium` or pass `--chromium /path/to/chromium` to use a specific executable. The web harness uses a new browser profile and only serves the editor on loopback.
 
 1. Run `python3 get-samples.py` to download the 26 pinned PSDs and check their SHA-256 values.
 2. Run `reference.jsx` from File → Scripts → Browse in Photoshop. It opens and closes each file without saving changes to the original and writes PNGs for the 8-bit inputs.
-3. Run `node open.mjs --photocraft /path/to/web-release $(node -p "require('./sources.json').map(row=>row.id).join(' ')")` to open each file in a new PhotoCraft page, capture the editor and use Quick Export as PNG.
+3. Run `node open.mjs --photocraft /path/to/web-release` to open each file in a new PhotoCraft page, capture the editor and use Quick Export as PNG.
 4. Run `python3 compare.py` to generate per-file counts and difference images. Inspect the saved screenshots if the browser misses a shortcut.
 
 ## A larger file

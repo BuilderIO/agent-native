@@ -46,16 +46,8 @@ export function FileGallery({ files }: { files: FileView[] }) {
             className="scroll-mt-36 cursor-pointer rounded-full border border-[var(--b-border-default)] px-4 py-2 text-sm text-[var(--b-text-secondary)] aria-pressed:bg-[var(--b-text-primary)] aria-pressed:text-[var(--b-bg-page)]"
             onClick={() => {
               select(i);
-              if (
-                file.anchor &&
-                location.hash === "#" + file.anchor &&
-                i !== selected
-              ) {
-                history.replaceState(
-                  history.state,
-                  "",
-                  "#" + (anchor ?? "file-compatibility"),
-                );
+              if (anchor && location.hash !== "#" + anchor) {
+                history.replaceState(history.state, "", "#" + anchor);
               }
             }}
           >
@@ -69,16 +61,21 @@ export function FileGallery({ files }: { files: FileView[] }) {
             key={label}
             className={i === 2 ? "m-0 col-span-2 md:col-span-1" : "m-0"}
           >
-            <a href={src} className="block">
+            <a
+              href={src}
+              className="flex aspect-[4/3] max-h-72 items-center justify-center"
+            >
               <img
                 decoding="async"
                 loading="lazy"
                 src={src}
                 alt={file.name + " · " + label}
-                className="w-full rounded-xl bg-white/5 object-contain aspect-[4/3] max-h-72"
+                className="h-auto max-h-full w-auto max-w-full rounded-xl bg-white/5"
               />
             </a>
-            <figcaption className="mt-2 text-sm">{label}</figcaption>
+            <figcaption className="mt-2 text-center text-sm">
+              {label}
+            </figcaption>
           </figure>
         ))}
       </div>
@@ -155,6 +152,7 @@ function FileDetails({
   );
 }
 const summit: FileView = {
+  anchor: "psd-summit",
   name: "Mountain landscape", // i18n-ignore: English editorial edition only.
   source: evidenceUrl.replace(
     "/README.md",
@@ -179,9 +177,9 @@ const summit: FileView = {
   ],
 };
 const examples = [
+  ["blend-and-clipping", "Blend modes"],
   ["huesaturation_rgb", "Hue and saturation"],
   ["patterns", "Patterns"],
-  ["blend-and-clipping", "Blend modes"],
   ["clipping-mask", "Clipping mask"],
   ["2layers", "Two layers"],
 ] as const;
@@ -217,13 +215,26 @@ const files = examples.map(([id, name]) => {
   };
 });
 const psdExamples = [summit, ...files];
-const pairs = psds
-  .flatMap(({ id, maxDelta }) => (maxDelta == null ? [] : [{ id, maxDelta }]))
+const studyExamples = [...files, summit];
+export const comparedPsds = psds
+  .flatMap((file) => {
+    if (file.depth === 32 || file.id === "artboard") return [];
+    const { pixelCount, changedPixels, over8, over8Percent, maxDelta } = file;
+    if (
+      !pixelCount ||
+      ![changedPixels, over8, over8Percent, maxDelta].every(Number.isFinite)
+    ) {
+      throw new Error(`Incomplete PSD comparison: ${file.id}`);
+    }
+    return [
+      { ...file, pixelCount, changedPixels, over8, over8Percent, maxDelta },
+    ];
+  })
   .sort((a, b) => a.maxDelta - b.maxDelta);
 
 function PixelBenchmark() {
   const [limit, setLimit] = useState(8);
-  const pass = pairs.filter((row) => row.maxDelta <= limit).length;
+  const pass = comparedPsds.filter((row) => row.maxDelta <= limit).length;
   return (
     <figure
       id="psd-benchmark"
@@ -253,15 +264,15 @@ function PixelBenchmark() {
         aria-live="polite"
         className="mt-4 mb-3 text-sm text-[var(--b-text-secondary)]"
       >
-        <strong className="text-2xl font-medium tabular-nums text-[var(--b-text-primary)]">
-          {pass}/{pairs.length}
+        <strong className="inline-block whitespace-nowrap text-2xl font-medium tabular-nums text-[var(--b-text-primary)]">
+          {pass}/{comparedPsds.length}
         </strong>{" "}
         {limit === 0
           ? article.pixelPerfect
           : article.within.replace("{n}", String(limit))}
       </p>
       <div aria-hidden className="flex h-8 gap-0.5 sm:gap-1">
-        {pairs.map(({ id, maxDelta }) => (
+        {comparedPsds.map(({ id, maxDelta }) => (
           <span
             key={id}
             title={id + ".psd · " + maxDelta + "/255"}
@@ -280,7 +291,7 @@ function PixelBenchmark() {
         {[
           [article.exact, exactCount, "bg-emerald-500"],
           [article.accepted, pass - exactCount, "bg-amber-400"],
-          [article.outside, pairs.length - pass, "bg-rose-500"],
+          [article.outside, comparedPsds.length - pass, "bg-rose-500"],
         ].map(([label, count, color]) => (
           <span key={label} className="inline-flex items-center gap-1.5">
             <span aria-hidden className={"size-2 rounded-sm " + color} />
@@ -300,24 +311,36 @@ function PixelBenchmark() {
     </figure>
   );
 }
-const exactCount = pairs.filter((row) => row.maxDelta === 0).length;
+const exactCount = comparedPsds.filter((row) => row.maxDelta === 0).length;
 
-export function PsdFidelity() {
+export function PsdFidelity({
+  studyHref,
+  study = false,
+}: { studyHref?: string; study?: boolean } = {}) {
   return (
     <section
       id="file-compatibility"
-      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+      className={
+        study
+          ? "min-w-0 scroll-mt-32"
+          : "min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+      }
     >
-      <h2 className="m-0 text-2xl font-medium tracking-tight">
+      <h2
+        className={
+          study ? "sr-only" : "m-0 text-2xl font-medium tracking-tight"
+        }
+      >
         {article.psdHeading}
       </h2>
+      {study && <FileGallery files={studyExamples} />}
       <p className="mt-3 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
-        <Highlights text="**Photoshop and PhotoCraft opened all 26 PSDs.** We compared 22 matching-size PNG exports. Three 32-bit files needed tone mapping and one artboard exported at different sizes. The mountain photo below is a separate, larger test." />
+        <Highlights text="**Photoshop and PhotoCraft opened all 26 PSDs.** We compared 22 matching-size PNG exports. Three 32-bit files needed tone mapping. Photoshop cropped one artboard to 916 × 984 pixels while PhotoCraft exported the full 1154 × 1061 canvas. The mountain photo is a separate, larger test." />
       </p>
       <PixelBenchmark />
-      <FileGallery files={psdExamples} />
+      {!study && <FileGallery files={psdExamples} />}
       <p className="mt-5 lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]">
-        <Highlights text="**Do those differences travel with the file?** We added a blank layer in PhotoCraft and reopened each PSD in Photoshop. All 23 eight-bit images looked identical in Photoshop before and after. This checks what happens when you leave the original layers untouched." />{" "}
+        <Highlights text="**Do the changes survive a round trip?** We added one blank layer in PhotoCraft and left the artwork untouched. Photoshop reopened all 26 saved PSDs. Its before and after exports matched pixel for pixel on all 23 eight-bit files, including the purple square. We didn’t test layer order or position." />{" "}
         <a
           className="underline underline-offset-4"
           href={evidenceUrl.replace(
@@ -342,6 +365,7 @@ export function PsdFidelity() {
         {article.decoderResults}
       </p>
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm underline underline-offset-4">
+        {studyHref && <a href={studyHref}>{article.fullStudy}</a>}
         <a download href="/store-preview/samples/psd/results.csv">
           {article.csv}
         </a>
@@ -544,11 +568,11 @@ const article = {
   accepted: "Within tolerance",
   outside: "Over tolerance",
   pixelPerfect: "files matched pixel for pixel.",
-  within:
-    "files differed by at most {n} levels out of 255 in every color channel.",
+  within: "files differed by at most {n}/255 in any color channel.",
   tiles:
     "Each block is one PSD, sorted by its largest color shift. Just 0.86% of the 2,133,510 pixels differed by more than 8 levels. A small area can still change visibly.",
   blend: "See the purple square that turned red.",
+  fullStudy: "Read the full Photoshop benchmark",
   csv: "Download all 26 results (CSV)",
   roundTrip: "Round-trip results",
   decoderIntro: "We also ran the files through",

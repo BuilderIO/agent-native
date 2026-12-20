@@ -46,6 +46,15 @@ describe("docs agent web generation", () => {
     pages = buildAgentWebPages(rootDir);
   }, AGENT_WEB_GENERATION_TIMEOUT_MS);
 
+  it("connects the benchmark index to the Photoshop study and its data", () => {
+    const byPath = new Map(pages.map((page) => [page.path, page]));
+    expect(byPath.get("/oss-benchmarks/")?.markdown).toContain(
+      "/oss-benchmarks/photoshop/",
+    );
+    const study = byPath.get("/oss-benchmarks/photoshop/")?.markdown;
+    expect(study).toContain("/apps/alternatives/photoshop/");
+    expect(study).toContain("/store-preview/samples/psd/results.csv");
+  });
   it(
     "includes docs markdown mirrors with getting-started at /docs",
     () => {

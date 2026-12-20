@@ -1,7 +1,10 @@
 (function () {
   var dir = File($.fileName).parent;
   var out = File(dir.fsName + "/adobe-open.tsv");
-  if (!out.open("w")) return;
+  var target = Folder(dir.fsName + "/adobe");
+  if (!target.exists || target.getFiles().length)
+    throw Error("Expected an empty Adobe output folder");
+  if (!out.open("w")) throw Error("Cannot write export log");
   var files = Folder(dir.fsName + "/input").getFiles("*.psd");
   function line(s) {
     out.writeln(s);

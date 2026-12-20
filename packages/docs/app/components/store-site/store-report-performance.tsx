@@ -45,9 +45,9 @@ const copy = {
   exportLink: "Compare the design tools",
   editHeading: "Turn a layered PSD into a PNG",
   editFinding:
-    "On a 145 MiB photo, **Photoshop finished about four seconds sooner**. Both editors opened the same 11 layers, inverted the top layer and saved the full image. The resulting PNGs differed by at most two levels per color channel out of 255.",
+    "On a 145 MiB photo, **the two exports looked nearly identical**. Both editors opened the same 11 layers, inverted the top layer and saved the full image. The resulting PNGs differed by at most two levels per color channel out of 255.",
   editSetup:
-    "Five runs per editor, timed continuously from opening the file through saving the PNG. Photoshop used a desktop script. PhotoCraft’s browser test also waited for the image to redraw and ran Quick Export as PNG through the command palette.",
+    "Five runs per editor, timed continuously from opening the file through saving the PNG. The timers stopped at different points. Photoshop used a desktop script. PhotoCraft’s browser test also waited for the image to redraw and ran Quick Export as PNG through the command palette.",
   editImage: "Mountain photograph from the 11-layer Photoshop document",
   editLink: "Compare the photo editors",
   editTask: "Open, invert and save",
