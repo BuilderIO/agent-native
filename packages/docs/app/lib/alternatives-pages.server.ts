@@ -34,7 +34,6 @@ import {
 } from "../components/store-site/store-development";
 import {
   matchedTasks,
-  medianMs,
   type Feedback,
   type Trial,
 } from "../components/store-site/store-fieldwork";
@@ -46,6 +45,12 @@ import {
 import { isModIndexable } from "../components/store-site/store-mod-details";
 import { modName } from "../components/store-site/store-mods-copy";
 import { storeModPath } from "../components/store-site/store-pages";
+import {
+  medianMs,
+  validSeries,
+  performanceReading,
+  missingTimings,
+} from "../components/store-site/store-performance-reading";
 import {
   featureReportMarkdown,
   featureReport,
@@ -102,16 +107,11 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
       });
     }
     const separate = trial.runs.flatMap(({ app, tasks }) =>
-      tasks.flatMap(({ task, ms, attempts }) => {
+      tasks.flatMap((measurement) => {
+        const { task, ms, attempts } = measurement;
         if (names.includes(app) && matched.some((r) => r.task === task))
           return [];
-        if (
-          !ms.length ||
-          ms.some((t) => !Number.isFinite(t) || t <= 0) ||
-          (attempts !== undefined &&
-            (!Number.isInteger(attempts) || attempts < ms.length))
-        )
-          return [];
+        if (!validSeries(measurement)) return [];
         const count =
           attempts === undefined
             ? ms.length + " runs"
@@ -126,9 +126,7 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
         "",
         ...separate,
       );
-    const missing = names.filter(
-      (name) => !trial.runs.some((run) => run.app === name && run.tasks.length),
-    );
+    const missing = missingTimings(names, trial);
     if (missing.length)
       lines.push("", "No timing available for " + missing.join(", ") + ".");
     methods.push(link("Methodology", trial.source));
@@ -143,7 +141,7 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
     methods.push(link("Methodology", evidence("figexports")));
   } else if (slug === "photoshop") {
     lines.push(
-      "The comparison covers PhotoCraft web and Photoshop desktop. Compositor wasn’t timed.",
+      "The complete edit compares PhotoCraft web with Photoshop desktop.",
       "",
     );
     for (const [task, a, b] of [
@@ -158,6 +156,18 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
       ["Export JPEG", large.photocraft.jpegMs, large.photoshop.jpegMs],
     ] as const)
       lines.push(row(task, "PhotoCraft", a), row(task, "Photoshop", b));
+    const reader = performanceReading("Compositor");
+    if (reader) {
+      lines.push(
+        "",
+        "Compositor · " +
+          reader.task +
+          " · " +
+          reader.time +
+          " per file. Five in-memory reads per file, with 23 of 26 files decoded. Display and editing were outside this test.",
+      );
+      methods.push(link("Decoder results", evidence("psd-import/compositor")));
+    }
     methods.push(link("Methodology", evidence("psd-import")));
   } else if (slug === "vs-code") {
     const editors = {

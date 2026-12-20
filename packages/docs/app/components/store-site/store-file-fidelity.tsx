@@ -13,6 +13,7 @@ import {
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
 import { Highlights } from "./store-highlights";
+import { performanceReading } from "./store-performance-reading";
 import { evidenceUrl } from "./store-photo-report-data";
 
 export type FileView = {
@@ -392,6 +393,31 @@ const psdsByDifference = [...psds].sort(
   (a, b) => (b.over8Percent ?? -1) - (a.over8Percent ?? -1),
 );
 
+export function DecoderTiming() {
+  const reading = performanceReading("Compositor");
+  if (!reading) return null;
+  return (
+    <p
+      id="psd-reader"
+      className="mt-4 scroll-mt-36 lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]"
+    >
+      <a
+        href={evidenceUrl.replace(
+          "/README.md",
+          "/psd-import/compositor/README.md",
+        )}
+        className="underline! underline-offset-4"
+      >
+        {article.decoder}
+      </a>{" "}
+      <strong className="text-[var(--b-text-primary)] tabular-nums">
+        {reading.time}
+      </strong>{" "}
+      {article.decoderResults}
+    </p>
+  );
+}
+
 export function PsdFidelity({
   studyHref,
   study = false,
@@ -446,21 +472,7 @@ export function PsdFidelity({
           {article.edits}
         </a>
       </p>
-      {!study && (
-        <p className="mt-4 lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]">
-          {article.decoderIntro}{" "}
-          <a
-            href={evidenceUrl.replace(
-              "/README.md",
-              "/psd-import/compositor/README.md",
-            )}
-            className="underline! underline-offset-4"
-          >
-            {article.decoder}
-          </a>
-          {article.decoderResults}
-        </p>
-      )}
+      {!study && <DecoderTiming />}
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm underline underline-offset-4">
         {studyHref && <a href={studyHref}>{article.fullStudy}</a>}
         <a download href="/store-preview/samples/psd/results.csv">
@@ -864,10 +876,9 @@ const article = {
   edits: "Text, masks and Smart Object results",
   comparison:
     "Both apps opened 26 PSDs. We compared 22 exports. Three 32-bit files needed tone mapping and one artboard exported at different sizes. Exact requires identical pixels. The other settings allow color differences up to the selected limit in every pixel.",
-  decoderIntro: "We also ran the files through",
   decoder: "Compositor’s PSD reader",
   decoderResults:
-    ". Its standalone reader decoded 23 of 26 files and rejected all three 32-bit files. We didn’t test rendering or editing in the Compositor app.",
+    "per file. We timed five reads per file in memory and took the median time for each. We report the median across the 23 files that decoded. The reader rejected three 32-bit files. We didn’t time display or editing.",
   psdMethod:
     "These small files isolate individual features. Photoshop cropped the artboard to 916 × 984 pixels. PhotoCraft exported the full 1154 × 1061 canvas. We compared PNGs over white and black backgrounds. In the sample comparisons, coral marks pixels where any red, green or blue value differed by more than 8 on either background. The table and coral overlays always use the 8-level cutoff. The control above changes only the file counts. A match says nothing about whether layers stay editable.",
   psdFile: "Source PSD",

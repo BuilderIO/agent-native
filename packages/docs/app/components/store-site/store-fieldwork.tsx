@@ -4,6 +4,11 @@ import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
 import { TimingChart, TimingSection } from "./store-editor-timing";
 import { Highlights } from "./store-highlights";
+import {
+  validSeries,
+  medianMs,
+  missingTimings,
+} from "./store-performance-reading";
 import type { FeatureGrid } from "./store-photo-report-data";
 
 export type Trial = {
@@ -37,26 +42,6 @@ export type Fieldwork = {
 };
 
 type Measurement = Trial["runs"][number]["tasks"][number];
-
-function validSeries({ ms, attempts }: Pick<Measurement, "ms" | "attempts">) {
-  return (
-    ms.length > 0 &&
-    ms.every((t) => Number.isFinite(t) && t > 0) &&
-    (attempts === undefined ||
-      (Number.isInteger(attempts) && attempts >= ms.length))
-  );
-}
-
-export function medianMs(ms: number[]) {
-  if (!validSeries({ ms })) throw new Error("Invalid task measurement");
-  const times = [...ms].sort((a, b) => a - b);
-  const mid = Math.floor(times.length / 2);
-  const low = times.at(Math.floor((times.length - 1) / 2)),
-    high = times.at(mid);
-  if (low === undefined || high === undefined)
-    throw new Error("Missing median");
-  return (low + high) / 2;
-}
 
 export function matchedTasks(names: readonly string[], trial: Trial) {
   if (names.length < 2) return [];
@@ -139,9 +124,7 @@ export function WorkflowTrial({
       !names.includes(app) ||
       !rows.some((row) => row.task === measurement.task),
   );
-  const missing = names.filter(
-    (name) => !samples.some(({ app }) => app === name),
-  );
+  const missing = missingTimings(names, trial);
   const scope = missing.length
     ? copy.missing +
       new Intl.ListFormat("en").format(missing) +
@@ -196,12 +179,6 @@ export function WorkflowTrial({
               {run.app} · {local.task} · {run.ms.join(" · ")} ms
             </p>
           ))}
-          {local && (
-            <>
-              <p>{copy.web}</p>
-              {observations}
-            </>
-          )}
           <p>{trial.method}</p>
           {samples.map(({ app, measurement }) => (
             <p key={app + measurement.task}>
@@ -227,10 +204,12 @@ export function WorkflowTrial({
         />
       )}
       {rows.length > 0 && <TimingChart names={[...names]} rows={rows} />}
-      {rows.length > 0 && separate.length > 0 && (
-        <p className="text-sm text-[var(--b-text-secondary)]">{copy.extra}</p>
+      {(local || rows.length > 0) && separate.length > 0 && (
+        <p className="text-sm text-[var(--b-text-secondary)]">
+          {local ? copy.web : copy.extra}
+        </p>
       )}
-      {!local && observations}
+      {observations}
     </TimingSection>
   );
 }

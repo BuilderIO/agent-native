@@ -84,6 +84,9 @@ it("keeps a pair’s additional checks outside the grades in a three-app compari
     original = cards.at(1),
     third = cards.at(2);
   if (!photo || !original || !third) throw new Error("Incomplete comparison");
+  expect(third.getByText("0.25 ms").closest("a")?.getAttribute("href")).toBe(
+    "#psd-reader",
+  );
   // oracle-change: Compositor has no additional checklist here. All three use the core matrix.
   expect(photo.getByLabelText("Feature coverage grade").textContent).toBe("C");
   expect(

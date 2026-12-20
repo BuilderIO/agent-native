@@ -87,7 +87,7 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
             <h2 className="m-0 text-xl font-medium">{copy.resources}</h2>
             <nav className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm [&_a]:underline! [&_a]:underline-offset-4">
               <Link to={path("/apps/alternatives/")}>{copy.guides}</Link>
-              <Link to={path(benchmarkMethodology.path + "#evidence")}>
+              <Link to={path(benchmarkMethodology.path) + "#evidence"}>
                 {copy.methods}
               </Link>
               {(category === "all" || category === "editors") && (

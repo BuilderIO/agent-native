@@ -510,8 +510,9 @@ it("links each PhotoCraft assessment to its evidence and keeps forum sentiment s
       "#pricing",
       "#additional-features",
       "#matrix",
-
       "#performance",
+      // oracle-change: The standalone reader has its own timing destination.
+      "#psd-reader",
       "#reports",
     ]),
   );

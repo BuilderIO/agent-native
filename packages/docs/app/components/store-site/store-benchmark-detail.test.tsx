@@ -56,6 +56,9 @@ it("renders every ranked pair and links back to the rankings, guide and sibling 
     expect(page).toContain(row.reading?.time);
     expect(page).toContain('id="performance"');
   }
+  expect(
+    pages.get(benchmarkPath("compositor"))?.split('id="psd-reader"')[1],
+  ).toContain("0.25 ms");
   const cli = pages.get(benchmarkPath("opencode"));
   expect(cli).toContain("Scripted CLI speed");
   expect(cli).toContain("https://claude.com/");

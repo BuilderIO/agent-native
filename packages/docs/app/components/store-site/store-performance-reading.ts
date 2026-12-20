@@ -27,7 +27,13 @@ function reading(task: string, ms: number) {
   };
 }
 
-function valid({ ms, attempts }: { ms: number[]; attempts?: number }) {
+export function validSeries({
+  ms,
+  attempts,
+}: {
+  ms: number[];
+  attempts?: number;
+}) {
   return (
     ms.length > 0 &&
     ms.every((t) => Number.isFinite(t) && t > 0) &&
@@ -36,12 +42,23 @@ function valid({ ms, attempts }: { ms: number[]; attempts?: number }) {
   );
 }
 
+export function medianMs(ms: number[]) {
+  if (!validSeries({ ms })) throw new Error("Invalid task measurement");
+  const times = [...ms].sort((a, b) => a - b);
+  const mid = Math.floor(times.length / 2);
+  const low = times.at(Math.floor((times.length - 1) / 2)),
+    high = times.at(mid);
+  if (low === undefined || high === undefined)
+    throw new Error("Missing median");
+  return (low + high) / 2;
+}
+
 function median(task: string, ms: number[]) {
-  const sorted = [...ms].sort((a, b) => a - b);
-  const low = sorted.at(Math.floor((sorted.length - 1) / 2));
-  const high = sorted.at(Math.floor(sorted.length / 2));
-  if (low === undefined || high === undefined) return undefined;
-  return reading(task, (low + high) / 2);
+  return validSeries({ ms }) ? reading(task, medianMs(ms)) : undefined;
+}
+
+export function missingTimings(names: readonly string[], trial: Trial) {
+  return names.filter((name) => !performanceReading(name, trial));
 }
 
 export function performanceReading(
@@ -51,17 +68,17 @@ export function performanceReading(
   // An editor can appear in several guides with different tests.
   if (trial) {
     const local = trial.local?.runs.find((run) => run.app === name);
-    if (trial.local && local && valid(local))
+    if (trial.local && local && validSeries(local))
       return median(trial.local.task, local.ms);
     const run =
       trial.runs.find((r) => r.app === name) ??
       trial.runs.find((r) => r.app === scopedRuns[name]);
     if (!run) return undefined;
-    const tasks = run.tasks.filter(valid);
+    const tasks = run.tasks.filter(validSeries);
     const sample =
       tasks.find(({ task }) =>
         trial.runs.every((other) =>
-          other.tasks.some((t) => t.task === task && valid(t)),
+          other.tasks.some((t) => t.task === task && validSeries(t)),
         ),
       ) ?? tasks.at(0);
     if (!sample) return undefined;

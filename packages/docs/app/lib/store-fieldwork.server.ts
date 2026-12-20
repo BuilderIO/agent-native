@@ -1343,27 +1343,17 @@ const reports: Partial<Record<string, Fieldwork>> = {
       {
         name: "ChatGPT",
         period: "2023–2026",
-        sources: [
-          {
-            label: "Hacker News",
-            counts: [8, 6, 6],
-          },
-        ],
+        sources: [{ label: "Hacker News", counts: [20, 11, 23] }],
         takeaway:
-          "Users found **outlining and planning** useful for everything from fiction to travel itineraries. Technical answers were less consistent, with reports of **invented functions**, invalid syntax and repeated mistakes on specific programming questions.",
+          "Several people used ChatGPT to plan trips, outline fiction or study papers. Some built working software in Canvas, while others had to correct invented functions or syntax errors. Long conversations could slow down, and people had trouble finding old chats in a crowded sidebar.",
         href: "chatgpt.md",
       },
       {
         name: "Open WebUI",
         period: "2024–2026",
-        sources: [
-          {
-            label: "Hacker News",
-            counts: [9, 3, 8],
-          },
-        ],
+        sources: [{ label: "Hacker News", counts: [23, 15, 17] }],
         takeaway:
-          "Users liked reaching **local models** remotely and switching to hosted providers mid-conversation. One team found deployment straightforward, while others struggled with **large downloads**, model configuration and connecting external services.",
+          "People used Open WebUI to share a home server with family, give teams access to several models and switch providers mid-conversation. Some connected to Ollama with a single command. Others struggled with large downloads, model settings or unreliable integrations.",
         href: "open-webui.md",
       },
     ],
@@ -1617,27 +1607,17 @@ const reports: Partial<Record<string, Fieldwork>> = {
       {
         name: "Conductor",
         period: "2025–2026",
-        sources: [
-          {
-            label: "Hacker News",
-            counts: [13, 2, 5],
-          },
-        ],
+        sources: [{ label: "Hacker News", counts: [19, 5, 10] }],
         takeaway:
-          "Developers liked creating and cleaning up **parallel worktrees** and seeing which agents needed review without juggling terminal tabs. **Docker port collisions**, virtual machine integration and limited fit with WSL complicated some development setups.",
+          "Developers used Conductor to give each agent its own worktree and copy local settings into each workspace. Some had trouble with Docker ports or with changes that spanned several repositories.",
         href: "conductor.md",
       },
       {
         name: "T3 Code",
         period: "2026",
-        sources: [
-          {
-            label: "Hacker News",
-            counts: [15, 2, 3],
-          },
-        ],
+        sources: [{ label: "Hacker News", counts: [20, 2, 3] }],
         takeaway:
-          "Users valued **switching models and providers** within conversations and checking agents across machines from a phone. Some found the interface rigid or missed **desktop features**, including easier worktree cleanup.",
+          "Developers liked switching providers mid-conversation and snoozing threads to keep track of parallel work. Some missed desktop features or found the layout too rigid.",
         href: "t3-code.md",
       },
     ],
@@ -2346,17 +2326,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
         name: "GridCraft",
         period: "2026",
         sources: [
-          {
-            label: "GitHub",
-            counts: [0, 0, 47],
-          },
-          {
-            label: "Hacker News",
-            counts: [2, 2, 0],
-          },
+          { label: "GitHub", counts: [0, 0, 47] },
+          { label: "Reddit", counts: [4, 5, 13] },
+          { label: "Hacker News", counts: [2, 2, 0] },
         ],
         takeaway:
-          "Users like the **quick startup** and familiar controls for everyday spreadsheets. GitHub issues dominate this sample and skew toward failures. Reports describe pasted tables losing their structure and **formulas turning into values** between windows.",
+          "Users like the quick startup and familiar controls for everyday spreadsheets. People working with bank statements and tax forms ran into problems with dates and decimal commas. Others saw column widths change when opening Excel files.",
         href: "gridcraft.md",
       },
       {
@@ -3183,35 +3158,21 @@ const reports: Partial<Record<string, Fieldwork>> = {
       {
         name: "Google Docs",
         period: "2009–2026",
-        sources: [
-          {
-            label: "Hacker News",
-            counts: [6, 6, 9],
-          },
-        ],
+        sources: [{ label: "Hacker News", counts: [22, 13, 22] }],
         takeaway:
-          "Teams value **live collaboration** and easy sharing for proposals and everyday drafts. Writers report slow loading, inconsistent search and extra work formatting **code, figures and references**, sometimes finishing formal documents in Word.",
+          "Writers liked reviewing a draft together, especially when an editor could suggest changes without creating another copy. Some finished in Word for citations or page layout. One team ran into broken paragraph numbering while negotiating a contract in DOCX format.",
         href: "google-docs.md",
       },
       {
         name: "WordCraft",
         period: "2026",
         sources: [
-          {
-            label: "GitHub",
-            counts: [0, 1, 41],
-          },
-          {
-            label: "Reddit",
-            counts: [1, 0, 0],
-          },
-          {
-            label: "Hacker News",
-            counts: [5, 2, 1],
-          },
+          { label: "GitHub", counts: [0, 1, 41] },
+          { label: "Reddit", counts: [15, 12, 12] },
+          { label: "Hacker News", counts: [5, 3, 1] },
         ],
         takeaway:
-          "Users praise **quick startup** and easy PDF creation. Most reports come from GitHub issues, which skew toward failures. Writers opening Word files describe **clipped tables**, changed column widths and page counts that differ from Word.",
+          "Writers like the quick startup and familiar controls. Some moved documents between Word and WordCraft with tables intact. Others found that comments disappeared, drawings shifted or a thesis gained a page.",
         href: "wordcraft.md",
       },
     ],
@@ -3443,14 +3404,9 @@ const reports: Partial<Record<string, Fieldwork>> = {
       {
         name: "Google Sheets",
         period: "2013–2026",
-        sources: [
-          {
-            label: "Hacker News",
-            counts: [8, 3, 9],
-          },
-        ],
+        sources: [{ label: "Hacker News", counts: [26, 6, 27] }],
         takeaway:
-          "Shared budgets and trackers stay current through **simultaneous editing**, while pivot tables and QUERY help people explore data themselves. **Large files** draw repeated complaints about crashes, failed CSV imports and embedded datasets disrupting pages.",
+          "Teams used shared sheets to keep budgets current and let colleagues explore data with pivot tables. A household budget with eight tabs opened in under two seconds for one person. Others waited on formulas that pulled data from dozens of sheets or saw large CSV imports stall.",
         href: "google-sheets.md",
       },
       {
@@ -5368,17 +5324,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
         name: "DeckCraft",
         period: "2026",
         sources: [
-          {
-            label: "GitHub",
-            counts: [0, 1, 40],
-          },
-          {
-            label: "Hacker News",
-            counts: [2, 0, 0],
-          },
+          { label: "GitHub", counts: [0, 1, 40] },
+          { label: "Reddit", counts: [1, 0, 0] },
+          { label: "Hacker News", counts: [2, 0, 0] },
         ],
         takeaway:
-          "Users report success editing PowerPoint files and **printing simple decks to PDF**. GitHub issues dominate this sample and skew toward failures. Presenters describe **video playback** problems and slides that stop advancing with the space bar.",
+          "One presenter switched from Google Slides after creating and presenting a deck full screen. Others edited PowerPoint files and printed simple slides to PDF. Reported problems include videos that would not play and slides that stopped advancing with the space bar.",
         href: "deckcraft.md",
       },
       {
@@ -6478,10 +6429,16 @@ const reports: Partial<Record<string, Fieldwork>> = {
           name: "Connected arrows",
           id: "connected-arrows",
           values: ["verified", "verified"],
-          note: "Both attach arrows to shapes. Excalidraw also lets you label a connector and give it right-angle bends.",
+          note: "After we reloaded our Plan → Review → Ship board offline, both editors kept each end of both arrows attached to the correct box.",
           sources: [
-            "https://tldraw.dev/blog/whats-new-2025",
-            "https://github.com/excalidraw/excalidraw",
+            evidenceUrl.replace(
+              "/README.md",
+              "/fieldwork/boards/flow.md#board-reload",
+            ),
+            evidenceUrl.replace(
+              "/README.md",
+              "/fieldwork/boards/flow.md#board-reload",
+            ),
           ],
         },
         {
@@ -6498,10 +6455,16 @@ const reports: Partial<Record<string, Fieldwork>> = {
           name: "Image export",
           id: "image-export",
           values: ["verified", "verified"],
-          note: "Both export PNG and SVG. Save an editable file too if the next person needs to move individual shapes.",
+          note: "Both PNGs looked unchanged offline. The tldraw SVG included its handwriting font. The Excalidraw SVG showed plain text until we supplied the font separately.",
           sources: [
-            "https://tldraw.dev/sdk-features/image-export",
-            "https://github.com/excalidraw/excalidraw",
+            evidenceUrl.replace(
+              "/README.md",
+              "/fieldwork/boards/flow.md#standalone-images",
+            ),
+            evidenceUrl.replace(
+              "/README.md",
+              "/fieldwork/boards/flow.md#standalone-images",
+            ),
           ],
         },
       ],
@@ -7092,21 +7055,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
         name: "WordCraft",
         period: "2026",
         sources: [
-          {
-            label: "GitHub",
-            counts: [0, 1, 41],
-          },
-          {
-            label: "Reddit",
-            counts: [1, 0, 0],
-          },
-          {
-            label: "Hacker News",
-            counts: [5, 2, 1],
-          },
+          { label: "GitHub", counts: [0, 1, 41] },
+          { label: "Reddit", counts: [15, 12, 12] },
+          { label: "Hacker News", counts: [5, 3, 1] },
         ],
         takeaway:
-          "Users praise **quick startup** and easy PDF creation. Most reports come from GitHub issues, which skew toward failures. Writers opening Word files describe **clipped tables**, changed column widths and page counts that differ from Word.",
+          "Writers like the quick startup and familiar controls. Some moved documents between Word and WordCraft with tables intact. Others found that comments disappeared, drawings shifted or a thesis gained a page.",
         href: "wordcraft.md",
       },
     ],

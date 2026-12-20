@@ -201,6 +201,9 @@ it.each([
     expect(view.container.querySelectorAll("[style*=width]")).toHaveLength(
       paired ? 2 : 0,
     );
+    for (const value of view.getAllByRole("definition")) {
+      expect(value.closest("details")).toBeNull();
+    }
     expect(data.trial.local?.runs.map((run) => run.ms.length)).toEqual(
       paired ? [5, 5] : undefined,
     );
@@ -227,6 +230,21 @@ it.each([
     );
   },
 );
+
+it("labels a scoped run once without listing it as missing", () => {
+  const trial = storeFieldwork("en-US", "tinypng")?.trial;
+  assert.isDefined(trial);
+  const view = render(
+    <WorkflowTrial names={["TinyPNG", "Squoosh"]} trial={trial} />,
+  );
+  expect(view.getByText(/No comparable timing for TinyPNG\./)).toBeTruthy();
+  expect(
+    view
+      .getAllByRole("term")
+      .some((el) => el.textContent.includes("Squoosh with Limit size")),
+  ).toBe(true);
+  expect(view.queryByRole("figure")).toBeNull();
+});
 
 it("shows only FilmCraft’s export results on the CapCut page", () => {
   const trial = storeFieldwork("en-US", "capcut")?.trial;

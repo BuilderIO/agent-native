@@ -24,11 +24,10 @@ import { DiagramPerformance } from "./store-diagram-timing";
 import { EditorTiming, ImportTiming, PhotoTiming } from "./store-editor-timing";
 import { ExtensionCatalog } from "./store-extension-catalog";
 import { FieldFeedback, WorkflowTrial } from "./store-fieldwork";
-import { PsdFidelity } from "./store-file-fidelity";
+import { DecoderTiming, PsdFidelity } from "./store-file-fidelity";
 import { OfficeFiles } from "./store-office-files";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
-import { evidenceUrl } from "./store-photo-report-data";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon } from "./store-tiles";
 
@@ -49,9 +48,6 @@ const copy = {
   credit: "Publisher screenshot",
   decoder: "PSD compatibility",
   decoded: "files decoded",
-  limit:
-    "We timed the Swift decoder alone, with each file already in memory. The summary shows the median of five-run medians for the 23 files it read. It rejected three 32-bit files. We didn’t test how the app displayed or edited the other files, so decoding doesn’t count toward the compatibility score.",
-  source: "Decoder results",
   related: "Related benchmarks",
 };
 
@@ -74,18 +70,7 @@ function Decoder() {
           />
         ))}
       </div>
-      <p className={muted}>
-        {copy.limit}{" "}
-        <a
-          className={link}
-          href={evidenceUrl.replace(
-            "/README.md",
-            "/psd-import/compositor/README.md",
-          )}
-        >
-          {copy.source}
-        </a>
-      </p>
+      <DecoderTiming />
     </section>
   );
 }

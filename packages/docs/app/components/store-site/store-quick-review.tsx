@@ -379,7 +379,13 @@ export function GroupQuickReview({
                 label={fieldwork?.trial?.metric ?? article.performance}
                 detail={reading?.task}
                 tone={colors[timing ?? "—"]}
-                href={performance ? "#performance" : undefined}
+                href={
+                  slug === "photoshop" && name === "Compositor"
+                    ? "#psd-reader"
+                    : performance
+                      ? "#performance"
+                      : undefined
+                }
               >
                 {timing ?? reading?.time ?? article.untimed}
               </Metric>

@@ -63,11 +63,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   });
   expect(overall).toMatchObject({
     products: 113,
-    // oracle-change: 340 new reports across 12 products, including StackEdit once across two guides.
-    reports: 4141,
-    positive: 1507,
-    mixed: 769,
-    negative: 1865,
+    // oracle-change: 225 new reports across nine products, counting WordCraft once across two guides.
+    reports: 4366,
+    positive: 1597,
+    mixed: 817,
+    negative: 1952,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -170,19 +170,19 @@ it("requires one alternative to cover the whole checklist and separates uncertai
 });
 
 it("splits the eligible feedback by forum without counting recurring products twice", () => {
-  // oracle-change: StackEdit now qualifies alongside both Notion and Typora.
-  expect(storeReport().pairedGuides).toBe(26);
+  // oracle-change: WordCraft now qualifies in both the Word and Google Docs comparisons.
+  expect(storeReport().pairedGuides).toBe(28);
   expect(overall.forums).toEqual([
     {
       label: "Hacker News",
-      // oracle-change: 239 new original reports and 112 eligible alternative reports including StackEdit’s prior 12.
-      original: { positive: 761, total: 1652 },
-      alternative: { positive: 424, total: 787 },
+      // oracle-change: Include new forum samples and the earlier WordCraft reports that now qualify.
+      original: { positive: 813, total: 1775 },
+      alternative: { positive: 448, total: 836 },
     },
     {
       label: "Reddit",
       original: { positive: 71, total: 175 },
-      alternative: { positive: 91, total: 255 },
+      alternative: { positive: 106, total: 294 },
     },
   ]);
 });

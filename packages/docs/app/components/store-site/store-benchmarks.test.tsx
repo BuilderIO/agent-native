@@ -29,6 +29,11 @@ it.each([390, 1440])(
   (width) => {
     vi.stubGlobal("innerWidth", width);
     const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+    expect(
+      view
+        .getByRole("link", { name: "Test files and scoring criteria" })
+        .getAttribute("href"),
+    ).toBe("/oss-benchmarks/methodology/#evidence");
     const clicks: boolean[] = [];
     // Observe native navigation after React handlers, then keep jsdom on this page.
     view.container.addEventListener("click", (event) => {
