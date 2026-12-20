@@ -29,6 +29,8 @@ export function EditorLabel({
       <img
         src={"/store-preview/" + icon}
         alt=""
+        loading="lazy"
+        decoding="async"
         width={size}
         height={size}
         className="shrink-0 rounded-[20%] object-contain"
