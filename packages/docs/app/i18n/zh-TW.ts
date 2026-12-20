@@ -45,7 +45,8 @@ const messages = {
       onenote: "請匯入副本。關閉分頁後，NoteCraft 的編輯內容會遺失。",
       "google-sheets":
         "測試公式與篩選器。此版 Univer 無法匯入或匯出 Excel 檔案。",
-      "vs-code": "開啟範例專案，在 Open VSX 尋找常用擴充功能。",
+      "vs-code":
+        "VS Code (OSS) 讓你在同一個視窗中使用 Git 和終端機。你可以在 Open VSX 上尋找需要的擴充功能。在搭載 Apple 晶片的 Mac 上，還可以選擇支援 Vim 操作的 Lapce，或採用 Swift 原生介面的 CodeEdit。",
       warp: "分割終端機，在兩個窗格測試常用快捷鍵。",
       "claude-code": "連接模型供應商，要求做一項小修改並檢查差異。",
       manus: "啟用頻道或排程工作前，先檢查本機工作階段。",

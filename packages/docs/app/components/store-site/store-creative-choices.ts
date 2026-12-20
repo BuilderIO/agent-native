@@ -2,24 +2,29 @@
 // documentation. Each field report describes the contributor’s own experience.
 export const creativeChoices = {
   figma: {
+    artwork: {
+      src: "/store-preview/samples/night-drive-figcraft.webp",
+      width: 1800,
+      height: 1060,
+    },
     title: "FigCraft vs. Figma", // i18n-ignore: English editorial comparison.
-    lead: "FigCraft is a good fit for a prototype you can hand someone as a single file, even if they’ll be offline. Both editors can share components. Figma is the easier choice if your team wants managed libraries and developers already use Dev Mode.",
+    lead: "FigCraft is a free, open-source design tool that can keep an entire project **on your computer**. Figma brings designers and developers into a **shared file**. What changes when you take a design from the first frame to developer handoff?",
     prompt:
       "Flag any button whose label wraps when I switch languages. Show me the frame and the text.",
     columns: ["FigCraft", "Figma"],
     rows: [
       [
-        "A client walkthrough",
+        "Sharing prototypes",
         "Export a **clickable prototype in one HTML file**. The client can open it in a browser on the plane.",
         "**Share a prototype link**. When you revise the design, the client can return to the same link.",
       ],
       [
-        "A shared button",
+        "Component libraries",
         "**Link a local library file** or publish it on a FigCraft server you manage. Linked designs can check for updates and keep their overrides.",
         "Publish to **a team library hosted by Figma**. Other files can receive your button updates without a separate server. Publishing requires an eligible plan.",
       ],
       [
-        "A design review",
+        "Live collaboration",
         "Start a live session over a local network or a server. In FigCraft, **live editing is still in preview**.",
         "Reviewers can **comment without editing** the design. Grant view or edit access to the same file.",
       ],
@@ -31,8 +36,13 @@ export const creativeChoices = {
     ],
     voices: [
       {
-        label: "A bilingual design file in both editors", // i18n-ignore: English editorial edition only.
-        body: "In a Windows trial with FigCraft 0.18.1, a line mixing Persian and Latin text fit in FigCraft but wrapped in Figma. The editors picked different fallback fonts for characters missing from Inter. For multilingual layouts, specify a font that covers every script before judging the import.",
+        label: "A first look at FigCraft on video", // i18n-ignore: English editorial edition only.
+        body: "Jump to 1:16 for the Figma file import or 4:02 for components and auto layout.",
+        url: "https://youtu.be/GViXkqTHVS8?t=76",
+      },
+      {
+        label: "Why text can wrap differently after import", // i18n-ignore: English editorial edition only.
+        body: "A design can look different even when both editors use the same font. If a character is missing, each editor can choose a different substitute. For a multilingual project, use a typeface that covers all the languages in the design.",
         url: "https://github.com/storytold/figcraft/issues/2524",
       },
     ],

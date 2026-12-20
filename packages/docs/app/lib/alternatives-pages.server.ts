@@ -5,15 +5,13 @@ import {
   customizationLabel,
   comparisonPage,
 } from "../components/store-site/store-comparison";
+import { questions } from "../components/store-site/store-comparison-questions";
 import { isLinuxOnly } from "../components/store-site/store-content";
 import { storeDownloadHash } from "../components/store-site/store-destination";
 import { isModIndexable } from "../components/store-site/store-mod-details";
 import { modName } from "../components/store-site/store-mods-copy";
 import { storeModPath } from "../components/store-site/store-pages";
-import {
-  photoRows,
-  reportCopy,
-} from "../components/store-site/store-photo-report-data";
+import { featureReportMarkdown } from "../components/store-site/store-photo-report-data";
 import {
   comparisonTrial,
   palettes,
@@ -46,6 +44,8 @@ export function buildAlternativesPages(
       const diagram = messages[locale].alternatives.diagram;
       const sample = (label: string, file: string) =>
         `[${label}](https://www.agent-native.com/store-preview/samples/${file})`;
+      const faq =
+        guide && locale === "en-US" ? questions[guide.slug] : undefined;
       const notes =
         reading?.notes.flatMap((note) => [
           "## " + note.title,
@@ -64,11 +64,15 @@ export function buildAlternativesPages(
           "",
           description,
           "",
-          ...(reading?.takeaway ? [reading.takeaway, ""] : []),
+          ...(reading?.takeaway &&
+          !["miro", "vs-code"].includes(guide?.slug ?? "")
+            ? [reading.takeaway, ""]
+            : []),
           ...(choice
             ? [
                 "## Where they differ",
                 "",
+                ...(decision ? [decision.summary, ""] : []),
                 ...choice.rows.flatMap(([key, a, b]) => [
                   "### " + key,
                   "",
@@ -92,6 +96,24 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
+          ...(decision
+            ? [
+                "## " + decision.customize,
+                decision.overview,
+                decision.example,
+                "",
+                "[" +
+                  decision.reference.name +
+                  "](" +
+                  decision.reference.url +
+                  ") · " +
+                  decision.reference.caption,
+                "",
+              ]
+            : []),
+          ...(guide && locale === "en-US"
+            ? featureReportMarkdown(guide.slug)
+            : []),
           ...(guide?.slug === "tldraw"
             ? [
                 "## " + diagram.test,
@@ -111,7 +133,7 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...(trial
+          ...(trial && guide?.slug !== "photoshop"
             ? [
                 "## " + trial.heading,
                 trial.instructions,
@@ -120,9 +142,6 @@ export function buildAlternativesPages(
                 trial.caption ?? "",
                 "",
               ]
-            : []),
-          ...(decision
-            ? ["## " + decision.customize, decision.example, ""]
             : []),
           ...(reading?.perspective
             ? [
@@ -140,46 +159,6 @@ export function buildAlternativesPages(
                       "",
                     ]
                   : []),
-              ]
-            : []),
-          ...(guide?.slug === "photoshop" && locale === "en-US"
-            ? [
-                "## " + reportCopy.heading,
-                "",
-                reportCopy.date,
-                "",
-                reportCopy.order,
-                "",
-                reportCopy.test,
-                "",
-                reportCopy.scope,
-                "",
-                ...photoRows.flatMap(
-                  ([, task, status, label, url, note, ps, src, detail]) => [
-                    "### " + task,
-                    "",
-                    "PhotoCraft · " +
-                      status +
-                      ". " +
-                      note +
-                      " [" +
-                      label +
-                      "](" +
-                      (url === "#riviera"
-                        ? "/store-preview/samples/riviera.psd"
-                        : url) +
-                      ")",
-                    "",
-                    "Photoshop · " +
-                      ps +
-                      ". " +
-                      detail +
-                      " [Adobe docs](" +
-                      src +
-                      ")",
-                    "",
-                  ],
-                ),
               ]
             : []),
           ...(reading?.comparison
@@ -239,6 +218,20 @@ export function buildAlternativesPages(
             ];
           }),
           ...notes,
+          ...(reading?.takeaway &&
+          ["miro", "vs-code"].includes(guide?.slug ?? "")
+            ? ["## Our recommendation", "", reading.takeaway, ""]
+            : []),
+          ...tasks
+            .filter(({ host }) => !choice || host === choice.columns[0])
+            .map(({ host, mod, summary }) => {
+              const name = modName(mod.id);
+              const label = isModIndexable(mod)
+                ? `[${name}](${url(storeModPath(mod))})`
+                : name;
+              return `- ${host} · ${label} · ${summary}`;
+            }),
+          "",
           ...(choice && tasks.length
             ? [
                 customizationLabel(choice.columns[0]),
@@ -247,13 +240,20 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...tasks.map(({ host, mod, summary }) => {
-            const name = modName(mod.id);
-            const label = isModIndexable(mod)
-              ? `[${name}](${url(storeModPath(mod))})`
-              : name;
-            return `- ${host} · ${label} · ${summary}`;
-          }),
+          ...(faq?.length
+            ? [
+                "## Frequently asked questions",
+                "",
+                ...faq.flatMap(([question, answer, label, href]) => [
+                  "### " + question,
+                  "",
+                  answer,
+                  "",
+                  "[" + label + "](" + new URL(href, url(path)).href + ")",
+                  "",
+                ]),
+              ]
+            : []),
           "",
         ].join("\n"),
       };

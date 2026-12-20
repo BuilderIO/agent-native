@@ -503,7 +503,26 @@ export function ModHost({ mod }: { mod: Mod }) {
   );
 }
 
-// Detail page: only the mods that belong to this app, promo tiles first.
+// Lead with visually distinct tools on hosts that have many illustrated mods.
+const detailPicks = new Set([
+  "excalidraw-tidy-diagram",
+  "excalidraw-paste-table",
+  "excalidraw-export-grid",
+  "excalidraw-code-window",
+  "openpencil-remap-fonts",
+  "openpencil-spacing-guides",
+  "openpencil-preview-breakpoints",
+  "openpencil-simulate-colorblindness",
+  "figcraft-merge-shades",
+  "figcraft-classic-tools",
+  "figcraft-check-tap-zones",
+  "figcraft-stress-test-text",
+  "photocraft-history-wipe",
+  "photocraft-darkroom",
+  "photocraft-separate-texture",
+  "photocraft-check-fringes",
+]);
+
 export function StoreMods({
   appId,
   current,
@@ -517,17 +536,13 @@ export function StoreMods({
     .filter((mod) => mod.id !== current?.id)
     .sort((a, b) => Number(!!modDetail(b)) - Number(!!modDetail(a)));
   if (!list.length) return null;
-  const candidates = list.filter(isPromoMod);
-  const promos = current
-    ? candidates.length >= 2
-      ? candidates.slice(0, 2)
-      : []
-    : candidates;
-  const compact = current
-    ? promos.length
-      ? []
-      : list.slice(0, 3)
-    : list.filter((mod) => !isPromoMod(mod));
+  const candidates = list
+    .filter(isPromoMod)
+    .sort(
+      (a, b) => Number(detailPicks.has(b.id)) - Number(detailPicks.has(a.id)),
+    );
+  const promos = candidates.slice(0, 4);
+  const compact = list.filter((mod) => !promos.includes(mod));
   return (
     <section id="mods" className="flex scroll-mt-36 flex-col gap-5">
       <h2 className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]">

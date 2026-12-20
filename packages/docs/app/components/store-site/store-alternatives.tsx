@@ -1,10 +1,11 @@
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import {
+  IconChevronDown,
   IconArrowLeft,
   IconArrowRight,
   IconArrowUpRight,
 } from "@tabler/icons-react";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
@@ -14,38 +15,54 @@ import {
   type Comparison,
 } from "./store-alternatives-data";
 import { editorChoice } from "./store-choices";
+import { CommunityReports } from "./store-community";
 import {
   customizationLabel,
   guideTitle,
   type comparisonPage,
 } from "./store-comparison";
+import { ComparisonQuestions } from "./store-comparison-questions";
 import {
   appScreenshots,
   appGroups,
   canPromote,
   groupForApp,
 } from "./store-content";
+import { DesignTrial } from "./store-design-trial";
+import { DiagramTiming, DiagramPerformance } from "./store-diagram-timing";
 import { DiagramTrial } from "./store-diagram-trial";
+import { PhotoTiming, EditorTiming, ImportTiming } from "./store-editor-timing";
+import { DesignFidelity, PsdFidelity } from "./store-file-fidelity";
+import { groupReport } from "./store-group-report-data";
+import { Highlights } from "./store-highlights";
 import { modDetail } from "./store-mod-details";
 import { ModRows } from "./store-mods";
 import { modImage } from "./store-mods-data";
+import { modName } from "./store-mods-text";
 import { StoreActions } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
 import { themedTiles, tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
-import { PhotoReport } from "./store-photo-report";
-import { reportCopy } from "./store-photo-report-data";
+import { FeatureReport } from "./store-photo-report";
+import { PhotoQuickReview, GroupQuickReview } from "./store-quick-review";
 import { useStorePath } from "./store-site-flag";
-import { AppIcon, FeatureCard, Shelf, StoreScreenshot } from "./store-tiles";
+import {
+  AppIcon,
+  FeatureCard,
+  Shelf,
+  StoreScreenshot,
+  rowGrid,
+} from "./store-tiles";
 import { StoreTrial } from "./store-trials";
 
 type Page = ReturnType<typeof comparisonPage>;
 const panel =
-  "flex flex-col gap-8 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
+  "flex flex-col gap-10 md:gap-14 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
 const title =
   "m-0 text-balance text-[clamp(2rem,4vw,3.75rem)] leading-[1.06] font-medium tracking-[-0.04em] [overflow-wrap:anywhere]";
-const body =
-  "m-0 max-w-[56ch] text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)]";
+const intro =
+  "m-0 text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)]";
+const body = intro + " lg:max-w-[75%]";
 const link =
   "inline-flex items-center gap-2 text-sm font-medium text-[var(--b-text-primary)] hover:underline underline-offset-4";
 
@@ -77,8 +94,19 @@ function GuideIcon({
         ["google-photos", "capcut", "amplitude", "superhuman"].includes(
           guide.slug,
         )));
-  if (heroApp && !paired)
-    return guide.apps.length === 1 ? <AppIcon app={heroApp} size={64} /> : null;
+  if (heroApp && !paired && guide.apps.length > 1)
+    return (
+      <img
+        loading="lazy"
+        decoding="async"
+        src={`/store-preview/brands/${guide.slug}.png`}
+        width={52}
+        height={52}
+        className="size-13 object-contain"
+        alt=""
+      />
+    );
+  if (heroApp && !paired) return <AppIcon app={heroApp} size={64} />;
   const size = heroApp ? 56 : paired ? 29 : 40;
   return (
     <span
@@ -111,20 +139,20 @@ function GuideIcon({
   );
 }
 
+const resourceRow =
+  "flex min-w-0 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline hover:bg-[var(--b-bg-raised)] hover:no-underline";
 export function GuideLinks({ list }: { list: Comparison[] }) {
   const titleFor = useGuideTitle();
   const path = useStorePath();
   return (
-    <div className="grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+    <div className={rowGrid}>
       {list.map((guide) => (
-        <Link
-          key={guide.slug}
-          className="group flex min-w-0 items-center gap-3 rounded-xl p-3 text-[var(--b-text-primary)] no-underline hover:bg-[var(--b-bg-raised)] hover:no-underline"
-          to={path(guide.path)}
-        >
+        <Link key={guide.slug} className={resourceRow} to={path(guide.path)}>
           <GuideIcon guide={guide} />
           <span className="min-w-0 flex-1">
-            <span className="block font-semibold">{titleFor(guide)}</span>
+            <span className="block text-[15px] font-semibold">
+              {titleFor(guide)}
+            </span>
             <span className="block text-sm text-[var(--b-text-secondary)]">
               {guide.apps.map((app) => app.name).join(", ")}
             </span>
@@ -181,7 +209,7 @@ function Hub({ page }: { page: Page }) {
     <>
       <div className="flex flex-col gap-4">
         <h1 className={title}>{page.title}</h1>
-        <p className={body}>{page.description}</p>
+        <p className={intro}>{page.description}</p>
       </div>
       <GuideCards list={featured} eager />
       {appGroups.map((group) => {
@@ -214,25 +242,84 @@ function Hub({ page }: { page: Page }) {
   );
 }
 
-function Highlights({ text }: { text: string }) {
-  return text.split("**").map((part, index) =>
-    index % 2 ? (
-      <strong key={index} className="font-normal text-[var(--b-text-primary)]">
-        {part}
-      </strong>
-    ) : (
-      part
-    ),
+export function SectionNav({ pair }: { pair: boolean }) {
+  const nav = useRef<HTMLElement>(null);
+  const [active, setActive] = useState("");
+  const links = pair
+    ? [
+        ["differences", "Where they differ"],
+        ["interface", "Interface"],
+        ["matrix", "Features"],
+        ["file-compatibility", "File imports"],
+        ["performance", "Performance"],
+        ["reports", "User reports"],
+        ["editor-mods", "Mods"],
+        ["questions", "FAQs"],
+      ]
+    : [
+        ["matrix", "Features"],
+        ["performance", "Performance"],
+        ["reports", "User reports"],
+        ["recommendation", "Recommendation"],
+        ["editor-mods", "Mods"],
+        ["questions", "FAQs"],
+      ];
+  useEffect(() => {
+    const bar = nav.current;
+    if (!bar) return;
+    const anchors = Array.from(bar.querySelectorAll("a"));
+    function update() {
+      let current = "";
+      for (const anchor of anchors) {
+        const section = document.getElementById(anchor.hash.slice(1));
+        if (section && section.getBoundingClientRect().top <= 150)
+          current = section.id;
+      }
+      setActive(current);
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [pair]);
+  useEffect(() => {
+    const bar = nav.current,
+      link = bar?.querySelector<HTMLElement>("[aria-current]");
+    if (bar && link && bar.scrollWidth > bar.clientWidth)
+      bar.scrollLeft =
+        link.offsetLeft - (bar.clientWidth - link.offsetWidth) / 2;
+  }, [active]);
+  return (
+    <nav
+      ref={nav}
+      aria-label={article.nav}
+      className="sticky top-16 z-30 flex gap-6 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-base,#0b0b0b)] py-3 text-sm whitespace-nowrap text-[var(--b-text-secondary)]"
+    >
+      {links.map(([id, label]) => (
+        <a
+          key={id}
+          className="hover:text-[var(--b-text-primary)] aria-[current=location]:text-[var(--b-text-primary)]"
+          aria-current={active === id ? "location" : undefined}
+          href={"#" + id}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
   );
 }
-
 function Differences({
+  summary,
   guide,
   options,
   columns,
   rows,
 }: {
-  guide?: Comparison;
+  summary?: string | undefined;
+  guide?: Comparison | undefined;
   options?: Comparison["apps"];
   columns: readonly string[];
   rows: readonly (readonly [string, ...string[]])[];
@@ -250,7 +337,13 @@ function Differences({
             {name}
             <IconArrowRight size={15} aria-hidden />
           </a>
-        ) : guide?.name === name ? (
+        ) : guide?.apps[0]?.name === name ? (
+          <span className="inline-flex items-center gap-2">
+            <AppIcon app={guide.apps[0]} size={24} />
+            {name}
+          </span>
+        ) : guide &&
+          (guide.name === name || (summary && name === columns[1])) ? (
           <span className="inline-flex items-center gap-2">
             <img
               loading="lazy"
@@ -274,14 +367,23 @@ function Differences({
       ? "md:grid-cols-[1fr_1.4fr_1.4fr_1.4fr]"
       : "md:grid-cols-[1fr_2fr_2fr]";
   return (
-    <section id="differences">
+    <section id="differences" className="scroll-mt-32">
       <h2
         id="differences-heading"
         className="mb-5 text-2xl font-medium tracking-tight"
       >
         {"Where they differ"}
       </h2>
-      <div role="table" aria-labelledby="differences-heading">
+      {summary && (
+        <p className={body}>
+          <Highlights text={summary} />
+        </p>
+      )}
+      <div
+        className={summary ? "mt-7" : undefined}
+        role="table"
+        aria-labelledby="differences-heading"
+      >
         <div
           role="row"
           className={"hidden gap-8 pb-4 font-medium md:grid " + grid}
@@ -329,59 +431,74 @@ function Differences({
   );
 }
 
-function ComparisonDetails({
+function ReadingNotes({
   choice,
+  app,
 }: {
+  app?: string;
   choice: NonNullable<Page["choice"]>;
 }) {
-  const { columns, rows, voices, sources } = choice;
+  const [expanded, setExpanded] = useState(false);
   return (
-    <>
-      <Differences columns={columns} rows={rows} />
-      <section
-        id="reports"
-        className="grid gap-8 border-y border-[var(--b-border-subtle)] py-8 md:grid-cols-[2fr_1fr] md:gap-14"
+    <section
+      id="reports"
+      className="scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h2 className="m-0 text-2xl font-medium tracking-tight">
+          {app ? article.reports : "Further reading"}
+        </h2>
+        <button
+          type="button"
+          aria-controls="guide-references"
+          aria-expanded={expanded}
+          className={link + " cursor-pointer"}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded ? "Hide sources" : "View sources"}
+          <IconChevronDown
+            size={16}
+            aria-hidden
+            className={expanded ? "rotate-180" : ""}
+          />
+        </button>
+      </div>
+      {app && <CommunityReports app={app} />}
+      <div
+        hidden={Boolean(app) && !expanded}
+        className={
+          app && !expanded ? "hidden" : "mt-5 grid gap-6 md:grid-cols-2"
+        }
       >
-        <div>
-          <h2 className="m-0 text-2xl font-medium tracking-tight">
-            {"From people using the tools"}
-          </h2>
-          {voices.map(({ label, url, body: report }) => (
-            <div key={url} className="mt-5">
-              <a className={link + " underline"} href={url}>
-                {label}
-                <IconArrowUpRight size={16} aria-hidden />
-              </a>
-              <p className="mt-2 mb-0 max-w-[68ch] leading-relaxed text-[var(--b-text-secondary)]">
-                {report}
-              </p>
-            </div>
-          ))}
-        </div>
-        <div>
-          <h2 className="mb-5 text-2xl font-medium tracking-tight">
-            {"Product documentation"}
-          </h2>
-          <ul className="m-0 grid list-none gap-4 p-0">
-            {sources.map(({ label, url }) => (
-              <li key={url}>
-                <a className={link + " underline"} href={url}>
-                  {label}
-                  <IconArrowUpRight
-                    size={16}
-                    className="shrink-0"
-                    aria-hidden
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    </>
+        {choice.voices.map(({ label, url, body: note }) => (
+          <div key={url} className="max-w-prose">
+            <a href={url} className={link}>
+              {label}
+              <IconArrowUpRight size={16} aria-hidden />
+            </a>
+            <p className="mt-2 mb-0 leading-relaxed text-[var(--b-text-secondary)]">
+              {note}
+            </p>
+          </div>
+        ))}
+      </div>
+      <ul
+        id="guide-references"
+        hidden={!expanded}
+        className="mt-6 mb-0 columns-1 list-none p-0 md:columns-2"
+      >
+        {choice.sources.map(({ url, label }) => (
+          <li key={url} className="mb-2 break-inside-avoid">
+            <a href={url} className={link}>
+              {label}
+              <IconArrowUpRight size={14} aria-hidden />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
-
 const reading: Partial<Record<string, string[]>> = {
   photoshop: ["lightroom", "pixelmator"],
   lightroom: ["photoshop"],
@@ -399,43 +516,86 @@ const reading: Partial<Record<string, string[]>> = {
 function ComparisonHero({
   apps,
   page,
+  slug,
 }: {
   apps: Comparison["apps"];
   page: Page;
+  slug: string;
 }) {
   const [active, setActive] = useState(0);
+  const { decision } = page;
+  const bare =
+    !!decision ||
+    (page.locale === "en-US" && (slug === "miro" || slug === "vs-code"));
   const windows = apps
     .flatMap((app, i) => {
       const shot = i === 0 ? page.shot : appScreenshots(app).at(0);
       return shot
-        ? [{ app, shot, alt: i === 0 ? page.imageAlt : app.name }]
+        ? [
+            {
+              name: app.name,
+              icon: "/store-preview/icons/" + app.icon,
+              shot,
+              alt: i === 0 ? page.imageAlt : app.name,
+            },
+          ]
         : [];
     })
-    .slice(0, 3);
-  const step = windows.length === 3 ? 9 : 14;
+    .slice(0, bare ? 4 : 3);
+  if (decision) {
+    windows.push({
+      name: decision.reference.name,
+      icon: "/store-preview/brands/" + slug + ".png",
+      shot: decision.editor,
+      alt: decision.editor.alt,
+    });
+  }
+  const step = bare
+    ? 13 / Math.max(1, windows.length - 1)
+    : windows.length === 3
+      ? 9
+      : 14;
   const offset = (windows.length - 1) * step;
   return (
     <div className="min-w-0">
       <div
         className={
-          "relative aspect-[8/5] overflow-hidden rounded-2xl bg-linear-to-br " +
-          tint(appGroups.findIndex((g) => g.id === groupForApp(apps[0])))
+          bare
+            ? "relative aspect-[8/5]"
+            : "relative aspect-[8/5] overflow-hidden rounded-2xl bg-linear-to-br " +
+              tint(appGroups.findIndex((g) => g.id === groupForApp(apps[0])))
         }
       >
-        {windows.map(({ app, shot, alt }, i) => {
+        {windows.map(({ name, shot, alt }, i) => {
           const depth = (i - active + windows.length) % windows.length;
+          const ratio = shot.width / shot.height / (8 / 5);
+          const width = bare
+            ? (100 - offset) * Math.min(1, ratio)
+            : 90 - offset;
+          const height = bare
+            ? (100 - offset) * Math.min(1, 1 / ratio)
+            : 86 - offset;
           return (
             <StoreScreenshot
-              key={app.id}
+              key={name}
               {...shot}
               hero
               alt={alt}
-              className="absolute rounded-lg shadow-xl ring-1 ring-black/10 motion-safe:transition-[left,top]"
+              aria-hidden={depth !== 0}
+              className={
+                "absolute rounded-lg shadow-xl motion-safe:transition-[left,top] " +
+                (bare ? "ring-1 ring-white/15" : "ring-1 ring-black/10")
+              }
               style={{
-                width: 90 - offset + "%",
-                left: 5 + depth * step + "%",
-                top: 7 + offset - depth * step + "%",
-                height: 86 - offset + "%",
+                width: width + "%",
+                left:
+                  (bare ? (100 - offset - width) / 2 : 5) + depth * step + "%",
+                top:
+                  (bare ? (100 - offset - height) / 2 : 7) +
+                  offset -
+                  depth * step +
+                  "%",
+                height: height + "%",
                 objectFit: "cover",
                 objectPosition: "top left",
                 zIndex: windows.length - depth,
@@ -446,29 +606,89 @@ function ComparisonHero({
       </div>
       {windows.length > 1 && (
         <div className="mt-3 flex flex-wrap justify-center gap-1">
-          {windows.map(({ app }, i) => (
+          {windows.map(({ name, icon }, i) => (
             <button
               type="button"
-              key={app.id}
+              key={name}
               aria-pressed={active === i}
               onClick={() => setActive(i)}
               className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-sm text-[var(--b-text-secondary)] hover:bg-white/5 aria-pressed:bg-white/10 aria-pressed:text-[var(--b-text-primary)]"
             >
-              <AppIcon app={app} size={22} />
+              <img
+                src={icon}
+                alt=""
+                className="size-[22px] object-contain"
+                width={22}
+                height={22}
+              />
               <span
                 className={
                   windows.length === 2 || i === active
                     ? ""
-                    : "sr-only lg:not-sr-only"
+                    : "sr-only xl:not-sr-only"
                 }
               >
-                {app.name}
+                {name}
               </span>
             </button>
           ))}
         </div>
       )}
     </div>
+  );
+}
+
+function InterfaceGallery({
+  slides,
+}: {
+  slides: { src: string; alt: string; caption: string }[];
+}) {
+  const [selected, setSelected] = useState(0);
+  const slide = slides.at(selected) ?? slides.at(0);
+  if (!slide) return null;
+  return (
+    <figure className="m-0">
+      <a
+        href={slide.src}
+        target="_blank"
+        rel="noreferrer"
+        className="block cursor-zoom-in"
+      >
+        <StoreScreenshot
+          src={slide.src}
+          hero={false}
+          referrerPolicy="no-referrer"
+          alt={slide.alt}
+          className="aspect-[8/5] w-full rounded-xl bg-[var(--b-bg-raised)] object-contain"
+        />
+      </a>
+      <div className="mt-3 flex gap-3">
+        {slides.map((item, i) => (
+          <button
+            key={item.src}
+            type="button"
+            aria-label={item.alt}
+            aria-pressed={selected === i}
+            onClick={() => setSelected(i)}
+            className="cursor-pointer rounded-md opacity-65 transition-opacity hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-2 aria-pressed:ring-[var(--b-text-primary)] aria-pressed:ring-offset-2 aria-pressed:ring-offset-[var(--b-bg-page)]"
+          >
+            <StoreScreenshot
+              src={item.src}
+              alt=""
+              hero={false}
+              referrerPolicy="no-referrer"
+              className="h-12 w-20 rounded-md object-cover"
+            />
+          </button>
+        ))}
+      </div>
+      <figcaption
+        aria-live="polite"
+        className="mt-3 leading-relaxed text-[var(--b-text-secondary)]"
+      >
+        {slide.caption}
+      </figcaption>
+    </figure>
   );
 }
 
@@ -494,7 +714,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const image =
     highlight && (modDetail(highlight)?.screenshot ?? modImage(highlight));
   if (!first) throw new Error("Missing comparison items for " + guide.slug);
-  const notes = page.reading && (
+  const notes = !!page.reading?.notes.length && (
     <div
       className={
         "grid gap-7 border-t border-[var(--b-border-subtle)] pt-7 " +
@@ -517,6 +737,13 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       ))}
     </div>
   );
+  const group = page.locale === "en-US" && groupReport(guide.slug);
+  const [modHost, setModHost] = useState("");
+  const modApps = apps.filter((app) =>
+    page.tasks.some(({ mod }) => mod.app === app.id),
+  );
+  const tabbed = group && guide.slug === "vs-code" && modApps.length > 1;
+  const activeHost = modApps.find((app) => app.id === modHost) ?? modApps[0];
   const neighbors = reading[guide.slug];
   const related = alternatives
     .filter(
@@ -534,9 +761,13 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         <div className="flex min-w-0 flex-col gap-5">
           <GuideIcon guide={guide} heroApp={primary} />
           <h1 className={title}>{page.title}</h1>
-          <p className={body}>{page.description}</p>
-          {page.reading?.takeaway && (
-            <p className={body}>
+          <p className={intro}>
+            <Highlights
+              text={page.choice?.lead ?? page.reading?.lead ?? page.description}
+            />
+          </p>
+          {!group && page.reading?.takeaway && (
+            <p className={intro}>
               <Highlights text={page.reading.takeaway} />
             </p>
           )}
@@ -545,52 +776,124 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               <StoreActions type="app" id={primary.id} />
             </div>
           )}
-          {report && (
-            <a className={link} href="#matrix">
-              {reportCopy.jump}
-            </a>
-          )}
         </div>
         <ComparisonHero
           key={guide.slug}
+          slug={guide.slug}
           apps={compared ? [primary] : apps}
           page={page}
         />
       </div>
-      {page.choice && <ComparisonDetails choice={page.choice} />}
+      {decision && <PhotoQuickReview figma={guide.slug === "figma"} />}
+      {group && <GroupQuickReview group={group} />}
+      {(group || decision) && <SectionNav pair={Boolean(decision)} />}
+      {page.choice && (
+        <Differences
+          guide={decision ? guide : undefined}
+          summary={decision?.summary}
+          columns={page.choice.columns}
+          rows={page.choice.rows}
+        />
+      )}
+      {decision && highlight && image && (
+        <section id="interface" className="scroll-mt-32">
+          <h2 className="mb-5 text-2xl font-medium tracking-tight">
+            {decision.customize}
+          </h2>
+          <p className={body}>
+            <Highlights text={decision.overview} />
+          </p>
+          <div className="mt-5 grid gap-7 md:grid-cols-2">
+            <div>
+              <h3 className="mb-3 text-lg font-medium">
+                <Link
+                  className="inline-flex items-center gap-2 hover:underline"
+                  to={path(first.path)}
+                >
+                  {primary.name}
+                  <IconArrowRight size={16} aria-hidden />
+                </Link>
+              </h3>
+              <InterfaceGallery
+                key={primary.id}
+                slides={[
+                  {
+                    ...(decision.galleryPair?.app ?? {
+                      src: page.shot.src,
+                      alt: decision.alt,
+                    }),
+                    caption: decision.canvas,
+                  },
+                  decision.detail,
+                  {
+                    src: image,
+                    alt: decision.modAlt,
+                    caption: decision.example,
+                  },
+                ]}
+              />
+              <Link className={link + " mt-3"} to={modHref(path, highlight)}>
+                {modName(highlight.id)} mod
+                <IconArrowRight size={16} aria-hidden />
+              </Link>
+            </div>
+            <div>
+              <h3 className="mb-3 text-lg font-medium">
+                {decision.reference.name}
+              </h3>
+              <InterfaceGallery
+                key={guide.slug}
+                slides={[
+                  {
+                    ...(decision.galleryPair?.original ?? decision.editor),
+                    caption: decision.originalCanvas,
+                  },
+                  decision.originalDetail,
+                  decision.reference,
+                ]}
+              />
+              <a href={decision.reference.url} className={link + " mt-3"}>
+                {decision.reference.label}
+                <IconArrowUpRight size={16} aria-hidden />
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
+      {page.choice && page.locale === "en-US" && (
+        <FeatureReport slug={guide.slug} guide={decision ? guide : undefined} />
+      )}
+
+      {decision && guide.slug === "photoshop" && (
+        <>
+          <PsdFidelity />
+          <PhotoTiming />
+        </>
+      )}
+      {decision && guide.slug === "figma" && (
+        <>
+          <DesignFidelity />
+          <ImportTiming />
+        </>
+      )}
       {guide.slug === "tldraw" ? (
         <DiagramTrial reverse={page.reverse} />
-      ) : report ? (
-        <div id="riviera" className="scroll-mt-24">
-          <StoreTrial slug={guide.slug} />
-        </div>
-      ) : (
-        page.locale === "en-US" && <StoreTrial slug={guide.slug} />
-      )}
-      {report && <PhotoReport />}
-      {decision && highlight && image && (
-        <Link
-          id={report ? "history-wipe" : undefined}
-          to={modHref(path, highlight)}
-          className="grid items-center gap-6 no-underline md:grid-cols-2 md:gap-12"
-        >
-          <StoreScreenshot
-            src={image}
-            hero={false}
-            alt={decision.modAlt}
-            className="w-full rounded-xl border border-[var(--b-border-subtle)]"
-          />
-          <div>
-            <h2 className="mb-3 text-2xl font-medium tracking-tight text-[var(--b-text-primary)]">
-              {decision.customize}
-            </h2>
-            <p className={body}>{decision.example}</p>
-            <span className={link + " mt-4"}>
-              {t("store.viewMod")}
-              <IconArrowRight size={16} aria-hidden />
-            </span>
+      ) : guide.slug === "figma" && page.locale === "en-US" ? (
+        <details className="group border-t border-[var(--b-border-subtle)] pt-5">
+          <summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden text-base">
+            {article.pdfExample}
+            <IconChevronDown
+              size={17}
+              aria-hidden
+              className="shrink-0 group-open:rotate-180"
+            />
+          </summary>
+          <div className="mt-5">
+            <StoreTrial slug="figma" />
           </div>
-        </Link>
+        </details>
+      ) : (
+        !report && page.locale === "en-US" && <StoreTrial slug={guide.slug} />
       )}
       {perspective && (
         <section className="grid gap-3 border-t border-[var(--b-border-subtle)] pt-8 md:grid-cols-[1fr_2fr] md:gap-10">
@@ -610,6 +913,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </div>
         </section>
       )}
+      {group && <FeatureReport slug={guide.slug} guide={guide} />}
+      {group && guide.slug === "miro" && <DiagramPerformance />}
+      {group && guide.slug === "vs-code" && <EditorTiming />}
       {page.reading?.comparison && (
         <Differences
           guide={guide}
@@ -617,33 +923,41 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           {...page.reading.comparison}
         />
       )}
-      {!page.choice && !page.reading?.comparison && apps.length > 1 && (
-        <div
-          className={
-            apps.length === 3
-              ? "grid gap-x-8 md:grid-cols-3"
-              : "grid gap-x-8 sm:grid-cols-2"
-          }
-        >
-          {apps.map((app, i) => (
-            <a
-              key={app.id}
-              href={"#option-" + app.id}
-              className="flex gap-4 border-t border-[var(--b-border-subtle)] py-5 no-underline hover:no-underline"
+      {!group &&
+        !page.choice &&
+        !page.reading?.comparison &&
+        apps.length > 1 && (
+          <section>
+            <h2 className="mb-5 text-2xl font-medium tracking-tight">
+              {page.locale === "en-US" ? "Top alternatives" : page.hub}
+            </h2>
+            <div
+              className={
+                apps.length === 3
+                  ? "grid gap-x-8 md:grid-cols-3"
+                  : "grid gap-x-8 sm:grid-cols-2"
+              }
             >
-              <AppIcon app={app} size={36} />
-              <span className="min-w-0">
-                <span className="block font-medium text-[var(--b-text-primary)]">
-                  {app.name}
-                </span>
-                <span className="mt-1 block leading-relaxed text-[var(--b-text-secondary)]">
-                  {page.items[i]?.description}
-                </span>
-              </span>
-            </a>
-          ))}
-        </div>
-      )}
+              {apps.map((app, i) => (
+                <a
+                  key={app.id}
+                  href={"#option-" + app.id}
+                  className="group flex gap-4 border-t border-[var(--b-border-subtle)] py-5 no-underline hover:no-underline"
+                >
+                  <AppIcon app={app} size={36} />
+                  <span className="min-w-0">
+                    <span className="block font-medium text-[var(--b-text-primary)] group-hover:underline underline-offset-4">
+                      {app.name} ↓
+                    </span>
+                    <span className="mt-1 block leading-relaxed text-[var(--b-text-secondary)]">
+                      {page.items[i]?.description}
+                    </span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
       {!compared &&
         apps.map((app, i) => {
           const item = page.items.at(i);
@@ -688,7 +1002,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                       ))}
                     </ul>
                   ) : (
-                    <p className={body}>{item.description}</p>
+                    <p className={intro}>{item.description}</p>
                   )}
                   {option?.example && (
                     <pre
@@ -700,15 +1014,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                   )}
                   <div className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-3">
                     {!single && <StoreActions type="app" id={app.id} />}
-                    {app.source && (
-                      <a
-                        className="inline-flex items-center gap-1 text-sm text-[var(--b-text-secondary)] hover:underline"
-                        href={app.source}
-                      >
-                        {t("store.source")}
-                        <IconArrowUpRight size={15} aria-hidden />
-                      </a>
-                    )}
+                    <Link className={link} to={path(item.path)}>
+                      {t("store.modDetail.about", { app: app.name })}
+                      <IconArrowRight size={15} aria-hidden />
+                    </Link>
                   </div>
                 </div>
                 {shot && (
@@ -729,33 +1038,51 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           );
         })}
       {notes}
-      {compared && (
-        <div className="flex flex-wrap items-center gap-5 border-t border-[var(--b-border-subtle)] pt-6">
-          <Link to={path(first.path)} className={link}>
-            <AppIcon app={primary} size={32} />
-            {primary.name}
-            <IconArrowRight size={16} aria-hidden />
-          </Link>
-          {primary.source && (
-            <a
-              className="inline-flex items-center gap-1 text-sm text-[var(--b-text-secondary)] hover:underline"
-              href={primary.source}
-            >
-              {t("store.source")}
-              <IconArrowUpRight size={15} aria-hidden />
-            </a>
-          )}
-        </div>
+
+      {group && guide.slug === "miro" && <DiagramTiming />}
+      {decision && guide.slug === "figma" && <DesignTrial />}
+      {group && (
+        <section
+          id="reports"
+          className="scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+        >
+          <h2 className="m-0 text-2xl font-medium tracking-tight">
+            {article.reports}
+          </h2>
+          <CommunityReports app={guide.slug} />
+        </section>
+      )}
+      {decision && page.choice && (
+        <ReadingNotes choice={page.choice} app={decision.app} />
+      )}
+      {group && page.reading?.takeaway && (
+        <section
+          id="recommendation"
+          className="scroll-mt-32 rounded-xl bg-[var(--b-bg-raised)] border-s-2 border-[var(--b-border-default)] p-6"
+        >
+          <h2 className="mb-2 text-xl font-medium tracking-tight">
+            {article.verdict}
+          </h2>
+          <p className={body}>
+            <Highlights text={page.reading.takeaway} />
+          </p>
+        </section>
       )}
       {apps.map((app) => {
-        if (compared && app !== primary) return null;
+        if ((tabbed && app !== activeHost) || (compared && app !== primary))
+          return null;
         const tasks = page.tasks.filter(
           ({ mod }) => mod.app === app.id && mod.id !== highlight?.id,
         );
         return tasks.length ? (
           <Shelf
-            key={app.id}
-            title={app.name + " · " + t("guides.mods")}
+            key={tabbed ? "editor-shelf" : app.id}
+            headingId={tabbed || app === primary ? "editor-mods" : undefined}
+            title={
+              page.locale === "en-US"
+                ? "Mods for " + app.name
+                : app.name + " · " + t("guides.mods")
+            }
             action={
               page.choice && (
                 <Link
@@ -768,13 +1095,33 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               )
             }
           >
-            {page.choice && app === primary && (
-              <div className="max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
-                <p className="m-0">{customizationLabel(app.name)}</p>
-                <blockquote className="mt-2 mb-0 select-all border-s-2 border-[var(--b-border-default)] ps-4 text-[var(--b-text-primary)]">
-                  “{page.choice.prompt}”
-                </blockquote>
+            {tabbed && (
+              <div
+                role="group"
+                aria-label={article.editorMods}
+                className="flex flex-wrap gap-2 border-b border-[var(--b-border-subtle)] pb-4"
+              >
+                {modApps.map((app) => (
+                  <button
+                    key={app.id}
+                    type="button"
+                    aria-pressed={app === activeHost}
+                    onClick={() => setModHost(app.id)}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--b-border-default)] px-3 py-2 text-sm text-[var(--b-text-secondary)] aria-pressed:border-[var(--b-text-primary)] aria-pressed:text-[var(--b-text-primary)]"
+                  >
+                    <AppIcon app={app} size={22} />
+                    {app.name}
+                  </button>
+                ))}
               </div>
+            )}
+            {decision && page.choice && (
+              <p className="m-0 max-w-[88ch] leading-relaxed text-[var(--b-text-secondary)]">
+                {customizationLabel(app.name)}{" "}
+                <span className="select-all text-[var(--b-text-primary)]">
+                  “{page.choice.prompt}”
+                </span>
+              </p>
             )}
             <ModRows
               list={tasks.map((task) => task.mod)}
@@ -782,30 +1129,49 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 tasks.map((task) => [task.mod.id, task.summary]),
               )}
             />
+            {!decision && page.choice && app === primary && (
+              <div className="max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
+                <p className="m-0">{customizationLabel(app.name)}</p>
+                <blockquote className="mt-2 mb-0 select-all border-s-2 border-[var(--b-border-default)] ps-4 text-[var(--b-text-primary)]">
+                  “{page.choice.prompt}”
+                </blockquote>
+              </div>
+            )}
           </Shelf>
         ) : null;
       })}
+      {!decision && page.choice && (
+        <>
+          <Link className={link + " self-start"} to={path(first.path)}>
+            <AppIcon app={primary} size={32} />
+            {t("store.modDetail.about", { app: primary.name })}
+            <IconArrowRight size={15} aria-hidden />
+          </Link>
+          <ReadingNotes choice={page.choice} />
+        </>
+      )}
+      {page.locale === "en-US" && <ComparisonQuestions slug={guide.slug} />}
       {compared && otherApps.length > 0 && (
         <Shelf title={t("store.otherAlternatives", { product: guide.name })}>
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className={rowGrid}>
             {otherApps.map((app) => (
               <Link
                 key={app.id}
                 to={path("/apps/store/" + app.id + "/")}
-                className="flex items-start gap-4 rounded-xl border border-[var(--b-border-subtle)] p-5 no-underline hover:bg-[var(--b-bg-raised)] hover:no-underline"
+                className={resourceRow}
               >
                 <AppIcon app={app} size={44} />
-                <div className="flex-1">
-                  <span className="inline-flex items-center gap-2 font-medium">
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[15px] font-semibold">
                     {app.name}
-                    <IconArrowRight size={16} aria-hidden />
                   </span>
-                  <p className="mt-1 mb-0 text-base leading-relaxed text-[var(--b-text-secondary)]">
+                  <span className="block text-sm text-[var(--b-text-secondary)]">
                     {report && app.id === "compositor"
-                      ? "On a Mac, compare two saved edits with a draggable divider using the Compare edits mod."
+                      ? "Compare two saved edits with a draggable divider on a Mac."
                       : t(`store.summaries.${app.id}`)}
-                  </p>
-                </div>
+                  </span>
+                </span>
+                <IconArrowRight size={16} className="shrink-0" aria-hidden />
               </Link>
             ))}
           </div>
@@ -825,7 +1191,7 @@ export function StoreAlternatives({ page }: { page: Page }) {
   const guide = alternatives.find((item) => item.path === page.path);
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
-      <PageSection gridLines="edges">
+      <PageSection gridLines="edges" className="overflow-clip!">
         <GridInner className={panel}>
           <Link
             className={link + " self-start"}
@@ -858,3 +1224,12 @@ function guideIllustration(page: Page, appId: string) {
       }
     : undefined;
 }
+
+// Editorial content for the English comparison edition.
+const article = {
+  pdfExample: "See the sample design and compare PDF exports",
+  reports: "What people reported",
+  verdict: "Our recommendation",
+  nav: "On this page",
+  editorMods: "Show mods by editor",
+};

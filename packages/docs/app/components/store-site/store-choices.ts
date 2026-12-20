@@ -17,35 +17,35 @@ const choices: Partial<Record<string, EditorChoice>> = {
   ...documentChoices,
   photoshop: {
     artwork: {
-      src: "/store-preview/samples/riviera-editor.webp",
-      width: 2000,
-      height: 1660,
+      src: "/store-preview/samples/lake-photocraft.webp",
+      width: 1560,
+      height: 1020,
     },
     title: "PhotoCraft vs. Photoshop", // i18n-ignore: English editorial edition only.
-    lead: "If you deliver a finished poster or a JPEG, PhotoCraft gives you layers, masks and curves for free. If a client will change the headline or swap the photo in Photoshop, keep the master in Photoshop. A PSD can look right and still be hard to edit.",
+    lead: "Photoshop has been a staple of photo editing for decades. PhotoCraft is a newer, **free, open-source editor** with familiar tools for working with layers, masks and curves. How far can you take a project before you need Photoshop?",
     prompt:
       "When I export a JPEG, warn me if I’ve left a layer named Proof visible.",
     columns: ["PhotoCraft", "Photoshop"],
     rows: [
       [
-        "Sending a PSD back",
-        "PhotoCraft is in early alpha. Its compatibility notes describe files that render differently, and **Photoshop may reject some exports**.",
-        "**Keep the editable master in Photoshop** when a client needs live type or complex layer effects. Include linked assets and check that they have the fonts.",
+        "PSD compatibility",
+        "**All 26 PSDs reopened in Photoshop** after we added a blank layer in PhotoCraft. Some patterns looked different while we worked in PhotoCraft.",
+        "After replacing a missing font, we could **edit the text we added in PhotoCraft**. If a client needs to adjust layer effects, keep the master in Photoshop.",
       ],
       [
-        "Replacing artwork",
+        "Reusable designs",
         "**Check which layers you can edit** after opening a PSD. PhotoCraft can preserve some data it doesn’t understand when you save the file.",
         "**Replace artwork in a Smart Object** to reuse the same perspective and effects for the next image.",
       ],
       [
-        "Running a studio preset",
-        "**Photoshop plug-ins may be missing**. PhotoCraft lists .8BF filters and UXP panels as gaps. Check the filters your preset calls before moving a whole shoot.",
+        "Batch editing and plug-ins",
+        "**Photoshop plug-ins may be missing**. PhotoCraft lists .8BF filters and UXP panels as gaps. Check whether your usual filters are available.",
         "**Run an Action across a folder** with Batch. If the Action uses a plug-in, check that it’s installed and inspect a single output first.",
       ],
       [
         "Cost for one person",
         "**The open-source editor is free**. If you keep Adobe’s Photography plan for Lightroom, switching editors alone won’t lower your bill.",
-        "Adobe’s Photography plan includes **Photoshop and Lightroom for $19.99** a month. Photoshop alone costs $22.99. Both US plans are annual, billed monthly, checked December 19, 2026.",
+        "Adobe’s Photography plan includes **Photoshop and Lightroom for $19.99** a month. Photoshop alone costs $22.99. Both US plans are annual, billed monthly, checked December 2026.",
       ],
     ],
     voices: [
@@ -55,9 +55,9 @@ const choices: Partial<Record<string, EditorChoice>> = {
         url: "https://www.reddit.com/r/graphic_design/comments/1xaeofd/real_world_experience_an_deep_dive_on_artcrafts/",
       },
       {
-        label: "Jürgen Wolf’s PSD test for Photografix (in German)", // i18n-ignore: English editorial edition only.
-        body: "Wolf liked working with curves and masks on a Mac. In a layered Photoshop document, a shadow grew and editing type disturbed the layout. He tested version 0.9. Treat those details as things to check in your files today.",
-        url: "https://www.photografix-magazin.de/photocraft-und-lightcraft-im-test/",
+        label: "A business card mockup in both editors", // i18n-ignore: English editorial edition only.
+        body: "In Polygonus’s test, Photoshop CC 2015 could still edit the type and Smart Objects after PhotoCraft saved the file. Editing the text inside PhotoCraft 0.23.1 reset its styling.",
+        url: "https://polygonus.tech/reviews/photocraft/",
       },
     ],
     sources: [

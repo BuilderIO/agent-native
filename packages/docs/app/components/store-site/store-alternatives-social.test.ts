@@ -30,6 +30,17 @@ it("shares the right large card without duplicating the root canonical or Open G
       location: { pathname, search, hash: "", state: null, key: "share" },
     });
     if (!head) throw new Error("Missing metadata for " + pathname);
+    const pilot =
+      !locale &&
+      slug &&
+      ["photoshop", "figma", "miro", "vs-code"].includes(slug);
+    const reportTitle = expect.stringMatching(
+      /^.+: Features, .+ and user feedback$/,
+    );
+    expect(head).toContainEqual({
+      title: pilot ? reportTitle : page.title + " | Agent-Native",
+    });
+    expect(page.title).not.toContain("and user feedback");
     const image = site + "/store-preview/social/" + (slug ?? "index") + ".jpg";
     const canonical = site + canonicalPathForPath(pathname);
     expect(canonical).toBe(site + pathname);

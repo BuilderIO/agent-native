@@ -15,10 +15,12 @@ import { modSummary } from "./store-mods-copy";
 import { modsForApp } from "./store-mods-data";
 
 export function customizationLabel(app: string) {
+  if (app === "PhotoCraft" || app === "FigCraft")
+    return `Mods add tools to ${app} through Agent-Native. Pick one below or ask your AI to build a change for your workflow. For example, try`;
   return (
-    "Choose a mod below or ask your AI in Agent-Native to change " +
+    "You can install a mod for " +
     app +
-    " in your own words."
+    " or ask your AI in Agent-Native to build something specific. Here’s one idea."
   );
 }
 export function guideTitle(
@@ -27,6 +29,7 @@ export function guideTitle(
   fallback: string,
 ) {
   if (locale === "en-US") {
+    if (guide.slug === "vs-code") return "Open-source alternatives to VS Code";
     if (guide.slug === "capcut") return "FilmCraft vs. CapCut";
     if (guide.slug === "arc") return "Moving from Arc to Zen Browser";
     if (guide.slug === "google-photos") return "Immich vs Google Photos";
@@ -91,7 +94,7 @@ export function comparisonPage(
   const trial = guide
     ? copy.trials[guide.slug as keyof typeof copy.trials]
     : copy.intro;
-  const description =
+  const introduction =
     guide?.slug === "excel" && !reading
       ? trial + " " + store.univerLimit
       : (choice?.lead ?? reading?.lead ?? trial);
@@ -147,7 +150,7 @@ export function comparisonPage(
       }));
   return {
     title,
-    description,
+    description: introduction.replaceAll("**", ""),
     path,
 
     items,

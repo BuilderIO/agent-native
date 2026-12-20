@@ -2,10 +2,10 @@ import type { Reading } from "./store-alternative-guides";
 
 export const docsGuides: Partial<Record<string, Reading>> = {
   sibelius: {
-    lead: "Use MuseScore Studio on an Apple silicon Mac to write and play back a score. If an ensemble already rehearses from Sibelius parts, check the page turns before handing out replacements.",
+    lead: "MuseScore Studio can take a score from the first note to printed parts. For an ensemble already rehearsing from Sibelius, the biggest risk may be a page turn that moves into the middle of a phrase.",
     options: {
       musescore: {
-        fit: "Write, hear and revise individual parts.",
+        fit: "Write and play back individual parts on an Apple silicon Mac.",
         detail:
           "Open the MusicXML file in MuseScore Studio. Compare the last two bars of each page with the printed part. A line break that moves just one bar can leave a player turning the page in the middle of a phrase.",
       },
@@ -21,7 +21,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "final-cut-pro": {
-    lead: "FilmCraft suits a new interview edit. If you’re halfway through a cut and the next editor needs to adjust individual shots in Final Cut Pro, keep the original library and media.",
+    lead: "FilmCraft can cut an interview, layer in other footage and add captions. The harder question is whether someone else needs to reopen your edits in Final Cut Pro. For an ongoing production, keep the original library and media.",
     options: {
       filmcraft: {
         fit: "Cut between an interview and supporting footage.",
@@ -40,14 +40,14 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Sending a cut for review", // i18n-ignore: English editorial edition only.
         detail:
-          "If your reviewer needs an MP4, export a short scene before you switch. FilmCraft’s web release exported a playable MOV in our test, but the MP4 encoder failed.",
-        label: "Follow the MP4 fix", // i18n-ignore: English editorial edition only.
+          "If your reviewer needs an MP4, export a short scene before you switch. We could export a playable MOV in FilmCraft’s 0.21.1 web release, but MP4 export failed on the same clip.",
+        label: "FilmCraft’s MP4 export issue", // i18n-ignore: English editorial edition only.
         url: "https://github.com/storytold/filmcraft/pull/4636",
       },
     ],
   },
   "apple-notes": {
-    lead: "Memos keeps short notes and attachments in a private database on your Mac. If you add groceries on your Mac and check them off on your iPhone, keep that list in Apple Notes.",
+    lead: "For a private collection of recipes, photos or quick ideas on your Mac, Memos makes notes easy to find by tag. Apple Notes is a better fit for a list you update on your Mac and check off on your phone.",
     options: {
       memos: {
         fit: "Find personal notes by tag or search.",
@@ -66,7 +66,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "google-sheets": {
-    lead: "Univer Sheets saves edits on your Mac. It works well for a personal calculation. Keep a shared tracker in Google Sheets if teammates need to edit together or restore earlier versions.",
+    lead: "Univer Sheets gives you a private place to run the numbers on your Mac. Keep the team’s working copy in Google Sheets when several people edit it or you need to see who changed a figure.",
     options: {
       univer: {
         fit: "Calculate and filter a private copy of a table.",
@@ -85,7 +85,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   pitch: {
-    lead: "Open Slide works for a talk you’ll give yourself, especially if you want to mix React components with slides you edit on a canvas. Keep Pitch for a sales deck if you need to track visits to a link you’ve already sent.",
+    lead: "Open Slide lets you present a live React demo alongside ordinary slides. Pitch has the advantage after a sales call, when you want to know whether the client opened the deck you sent.",
     options: {
       openslide: {
         fit: "Present a live demo with speaker notes.",
@@ -104,31 +104,31 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   onenote: {
-    lead: "Use NoteCraft as a temporary sketchpad. Edits in this edition disappear when you close the tab. Keep the original notebook in OneNote for anything you’ll need after the meeting.",
+    lead: "NoteCraft can open OneNote files for a quick sketch or review. Edits in this edition disappear when you close the tab. Keep the original notebook in OneNote if you need a lasting record.",
     options: {
       notecraft: {
         fit: "Sketch on a copy during a single session.",
         detail:
-          "Copy a paragraph into NoteCraft and sketch two possible layouts beside it. Before closing the tab, record the decision in OneNote and attach a screenshot if you need the drawing. A screenshot preserves the picture but you can’t revise individual pen strokes in it.",
+          "Open a copy of a OneNote page in NoteCraft and sketch two possible layouts beside the meeting brief. Before closing the tab, record the decision in OneNote and attach a screenshot if you need the drawing. A screenshot preserves the picture but you can’t revise individual pen strokes in it.",
       },
     },
     notes: [
       {
         title: "Will the next person see the change?", // i18n-ignore: English editorial edition only.
         detail:
-          "If you share a OneNote notebook, check that the new page appears in the web version. If it’s missing, keep your local copy open while you check sync. Closing the NoteCraft tab won’t send your work to the notebook.",
+          "For a shared meeting agenda, send a link to the OneNote page. Add a picture of your sketch there so colleagues see the decision and the drawing together. Changes made in NoteCraft won’t appear in that shared notebook.",
         label: "Microsoft’s OneNote sync checks", // i18n-ignore: English editorial edition only.
         url: "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/fix-issues-when-you-can-t-sync-onenote",
       },
     ],
   },
   amplitude: {
-    lead: "PostHog can show where people abandon signup. You need an account and a PostHog Cloud project that receives your events. Cloud usage above the free allowance can cost money.",
+    lead: "PostHog can show where people abandon signup and let you watch a replay of the session. Moving from Amplitude means sending events to a PostHog Cloud project. Check your event and recording volumes before you compare costs.",
     options: {
       posthog: {
         fit: "Compare signup steps in a PostHog Cloud project.",
         detail:
-          "Use a day when both tools recorded signups. Count people who started, verified their email and created a workspace. Compare the first step before looking at percentages. If fewer people entered one funnel, check the event names and how each tool identifies returning users.",
+          "A signup funnel might show that most people leave between verifying their email and creating a workspace. In PostHog, open a replay from that step to see whether someone got stuck on the setup form or simply left the tab.",
       },
     },
     notes: [
@@ -142,19 +142,19 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       {
         title: "What will the events cost?", // i18n-ignore: English editorial edition only.
         detail:
-          "Use your monthly event count to estimate the bill. Check session recordings separately if you plan to watch what people did before leaving.",
+          "This Store edition requires a PostHog Cloud account. If you already pay for Amplitude, budget for the overlap while both tools collect events. PostHog charges for usage above its free allowances.",
         label: "PostHog Cloud pricing", // i18n-ignore: English editorial edition only.
         url: "https://posthog.com/pricing",
       },
     ],
   },
   "dbdiagram-io": {
-    lead: "Use drawDB to sketch tables locally without an account. Keep dbdiagram.io if your team reviews database changes by editing DBML together.",
+    lead: "drawDB lets you sketch tables locally and inspect the SQL without creating an account. Keep dbdiagram.io if your team reviews schema changes together in DBML.",
     options: {
       drawdb: {
         fit: "Draw relationships and inspect the resulting SQL.",
         detail:
-          "Create an authors table with id as its primary key and a books table with an author_id column. Connect the columns. Inspect the generated SQL for the reference from books to authors. One author should be able to have several books. Diagrams stay in your Desktop profile.",
+          "A reading list can start with two tables for books and authors. A book with two authors changes the design. Add a third table linking each book to its authors, then inspect both foreign keys in the SQL. Diagrams stay in your Desktop profile.",
       },
     },
     notes: [
@@ -168,7 +168,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "ableton-live": {
-    lead: "Choose openDAW to mix recorded audio with MIDI or Helio to write MIDI parts on an Apple silicon Mac. If you improvise by launching clips onstage, try a scene change before moving your live set.",
+    lead: "Mix recorded audio with MIDI in openDAW, or use Helio to write melodies and chord progressions. Ableton Live still has an edge onstage if you build the arrangement as you play.",
     options: {
       opendaw: {
         fit: "Arrange recorded takes alongside software instruments.",
@@ -176,7 +176,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
           "Build eight bars with a recorded vocal and a sampled beat. Move the vocal entrance back one beat, then listen across the loop boundary for a clipped syllable. This tests the timing you’ll hear in a finished mix.",
       },
       helio: {
-        fit: "Write melodies against a scale.",
+        fit: "Write melodies against a scale on an Apple silicon Mac.",
         detail:
           "Set the scale of your song and use the highlighted notes to write a bass line under a chord progression. Keep the vocal recording in your audio editor while you work out the notes.",
       },
@@ -192,10 +192,10 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   audition: {
-    lead: "For a spoken interview, Audacity works offline on an Apple silicon Mac. This edition disables external plug-ins and cloud sharing. Choose SoundCraft if you want to play software instruments alongside the recording.",
+    lead: "Audacity is a good fit for cleaning up speech offline. This edition leaves out external plug-ins and cloud sharing. SoundCraft is the better starting point if you’re writing the music under an interview as well as editing the voice.",
     options: {
       audacity: {
-        fit: "Clean up a voice recording with built-in effects.",
+        fit: "Edit speech with built-in effects on an Apple silicon Mac.",
         detail:
           "Work on a copy of one sentence. The optional Detect plosives mod marks pops so you can listen to each one. Compare the first consonant with the original after editing. A quieter pop isn’t worth losing the start of a word.",
       },
@@ -216,7 +216,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "after-effects": {
-    lead: "Try HyperFrames for charts that change with your data. Choose EffectCraft to animate text over footage. If a title must follow a moving subject, check how much of that motion you’ll need to set by hand.",
+    lead: "HyperFrames suits charts that change with your data. EffectCraft lets you animate titles over video. After Effects is worth keeping when you regularly need a label to follow a moving subject.",
     options: {
       hyperframes: {
         fit: "Build a reusable animation with HTML, CSS and JavaScript.",
@@ -264,7 +264,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   excel: {
-    lead: "GridCraft links charts to the cells behind them. Univer Sheets is useful for filtering a list on your Mac. This edition of Univer cannot import or export Excel files.",
+    lead: "GridCraft suits a budget with charts that update as you edit. Univer Sheets is handy for sorting a list on your Mac, but this edition can’t open or save Excel files. Keep Excel for workbooks that run VBA macros.",
     options: {
       gridcraft: {
         fit: "Track a budget with a chart that changes as you edit.",
@@ -281,14 +281,14 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Look at the file extension", // i18n-ignore: English editorial edition only.
         detail:
-          "An XLSM workbook can contain VBA macros. Saving it as XLSX strips that code. If a button generates your monthly report, keep the original in Excel and check the report itself before changing tools.",
+          "A workbook that looks like a simple table may run a macro when someone clicks a button. Look for the .xlsm extension and ask the person who prepares the monthly report which steps they rely on.",
         label: "Microsoft’s Excel file formats", // i18n-ignore: English editorial edition only.
         url: "https://support.microsoft.com/en-us/excel/file-formats-that-are-supported-in-excel",
       },
     ],
   },
   powerpoint: {
-    lead: "Use DeckCraft for a deck built around reusable layouts or Open Slide for a presentation with React components. If a client needs an editable PowerPoint file, agree on the handoff before rebuilding the deck.",
+    lead: "DeckCraft gives you reusable slide layouts. Open Slide lets you present an interactive React demo. If a client needs to revise the deck in PowerPoint, make sure they can edit a sample slide before rebuilding the rest.",
     options: {
       deckcraft: {
         fit: "Keep a series of slides consistent with a theme.",
@@ -305,14 +305,14 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Check the deck on a second machine", // i18n-ignore: English editorial edition only.
         detail:
-          "PowerPoint can embed supported fonts. If a teammate will rewrite the headline, embed all characters where the font allows it. Ask them to change the headline and check the line breaks before the presentation.",
+          "Ask a teammate to update the title of the longest slide on their own computer. If the new line covers the chart below it, check the fonts on both machines before changing the layout.",
         label: "Microsoft’s font embedding guide", // i18n-ignore: English editorial edition only.
         url: "https://support.microsoft.com/en-us/office/fonts/benefits-of-embedding-custom-fonts",
       },
     ],
   },
   typora: {
-    lead: "Choose StackEdit if you want your Markdown source visible beside the formatted page in a browser. Stay with Typora if you prefer to edit directly in a single formatted view.",
+    lead: "StackEdit shows your Markdown alongside the finished page. Typora lets you write directly in a single formatted view. The difference is easiest to spot when you fix a table or an image link.",
     options: {
       stackedit: {
         fit: "Check the source and preview side by side.",
@@ -332,12 +332,12 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   tableplus: {
-    lead: "DBeaver lets you browse tables and write SQL in a separate workspace. This edition leaves existing DBeaver connections alone. Use a sample database to try your everyday queries before setting up the rest.",
+    lead: "DBeaver puts the database schema, SQL editor and query results in one workspace. The main cost of moving from TablePlus is setting up your connections again. Start with the database you use most.",
     options: {
       dbeaver: {
         fit: "Browse a schema and check query results in one window.",
         detail:
-          "Open a sample SQLite database in both tools. Run this query to compare the result grids without changing any tables. Look for two orders totaling 35. Change 15 to 18 and check that the total updates to 38.",
+          "Run this example in a sample SQLite database. It creates two orders inside the query, so you can compare how both editors display the count and total without writing to a table.",
         example:
           "WITH orders(amount) AS (VALUES (20), (15))\nSELECT count(*) AS orders, sum(amount) AS total\nFROM orders;",
       },

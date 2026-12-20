@@ -139,12 +139,8 @@ it.each([
         `#mods img[src*="/store-preview/mods/${mod}.webp"]`,
       ),
     ).not.toBeNull();
-    // oracle-change: Get names the chosen app and the existing Desktop link retains its destination.
-    expect(
-      screen
-        .getByRole("link", { name: "downloadPage.alreadyInstalled" })
-        .getAttribute("href"),
-    ).toBe("agentnative-app://store/app/" + slug);
+    // oracle-change: The desktop deep link lives inside the setup dialog.
+    expect(container.querySelector('a[href^="agentnative-app:"]')).toBeNull();
     // oracle-change: The primary Store action names the app used to get the listing.
     expect(
       screen

@@ -2,12 +2,12 @@ import type { Reading } from "./store-alternative-guides";
 
 export const artsGuides: Partial<Record<string, Reading>> = {
   indesign: {
-    lead: "If the printer wants a finished PDF, try laying out a chapter in DesignCraft. If another designer needs to revise your InDesign file, agree on an editable format before moving the book.",
+    lead: "DesignCraft can take a book from flowing text to a **print-ready PDF**. The harder question is what happens when a designer using InDesign needs to revise the layout. That handoff depends on IDML.",
     options: {
       designcraft: {
         fit: "Lay out a publication whose text keeps changing.",
         detail:
-          "Add a paragraph near the start of a two-page spread. Follow the last line into the next column, then check the end of the story for missing text. Compare the page count with your original PDF before you send the revision.",
+          "A late correction to a chapter can push a photo caption onto the next page. With linked text frames, the story flows into the next column. Check the final frame for overflow before sending the PDF to print.",
       },
     },
     notes: [
@@ -28,7 +28,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   midjourney: {
-    lead: "Midjourney is the simpler starting point if you want to describe an image and see variations. ComfyUI is worth the setup if you want to save the steps behind a result and change them one at a time.",
+    lead: "Midjourney makes it easy to **explore variations** on an idea. ComfyUI is worth the setup when you need a **repeatable workflow**, such as making a whole catalog of product images with the same lighting and framing.",
     options: {
       comfyui: {
         fit: "Build a reusable image recipe on your Mac.",
@@ -80,7 +80,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   autocad: {
-    lead: "Try CADCraft for a new 2D floor plan. If you exchange DWG files with an AutoCAD team, start with a sheet that links to another drawing. The walls might appear even if the electrical plan is missing.",
+    lead: "CADCraft handles **2D plans and dimensions**. For an AutoCAD team, the bigger test is a shared DWG with linked drawings. A floor plan can look convincing even when an entire electrical layout is missing.",
     options: {
       cadcraft: {
         fit: "Draw and dimension a 2D plan.",
@@ -106,12 +106,12 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   solidworks: {
-    lead: "Try SolidCraft for a new bracket whose dimensions may change. If you’re moving a SolidWorks assembly, check how the parts move together before committing to a switch.",
+    lead: "SolidCraft lets you **revise a part by changing its sketch**. Moving an existing SOLIDWORKS assembly is a different job. You need the parts to fit together and to move in the same ways.",
     options: {
       solidcraft: {
         fit: "Build a part from a sketch you can revise.",
         detail:
-          "Sketch a plate 80 mm wide with a hole 10 mm from each end. Widen the plate to 100 mm. If both offsets hold, the hole centers should now be 80 mm apart. Try the same edit after reopening the saved project.",
+          "Imagine a mounting plate that comes in three widths. Constrain each bolt hole to its nearest end. Now changing the width should move the holes with the edges, saving you from redrawing each size.",
       },
     },
     notes: [
@@ -132,7 +132,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "substance-3d-painter": {
-    lead: "Try TextureCraft for a new prop you want to paint directly in 3D. If your studio relies on a Substance Painter export preset, check one finished prop in the game engine before moving the rest.",
+    lead: "TextureCraft lets you **paint directly on a 3D model**. If your studio relies on a Substance Painter preset, the deciding moment comes after export. Does the prop still look right under the lights in your game engine?",
     options: {
       texturecraft: {
         fit: "Paint wear onto a model and see how it catches the light.",
@@ -184,12 +184,12 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   conductor: {
-    lead: "If you use Conductor to run coding agents in parallel, try T3 Code with two changes you’d ship separately. Each conversation can have its own working copy of the project, so you can keep one change while revising the other.",
+    lead: "Conductor and T3 Code both let agents work in parallel. In T3 Code, each conversation can have **its own working copy** of the project. That matters when one change is ready to ship and another needs more work.",
     options: {
       t3: {
         fit: "Review each agent’s changes beside its conversation.",
         detail:
-          "Give one agent the signup form and the other the help page. Ask both to change the same phrase. Inspect the files changed in each thread. Could you ship the help text while the form still needs work?",
+          "Say the signup flow needs a fix and the help page still shows last year’s prices. Give each job a separate worktree. You can review and publish the price correction while the other agent investigates the signup bug.",
       },
     },
     notes: [
@@ -210,54 +210,50 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "vs-code": {
-    lead: "Some of what feels like VS Code is really the set of extensions you’ve collected over the years. That’s the part we’d look at first.",
+    lead: "Switching editors is easy until you need your usual **debugger, keyboard shortcuts** or a teammate’s help. How much of your VS Code setup can you keep in each of these four editors?",
     takeaway:
-      "Choose **VS Code (Open Source)** for the familiar layout and Open VSX. On an Apple silicon Mac, try **Zed for multi-file edits**, Lapce for Vim controls or CodeEdit for a native interface.",
-    perspective: {
-      heading: "What would you miss in an empty editor?", // i18n-ignore: English editorial edition only.
-      text: "Try opening a project in VS Code’s **Empty Profile**. If you miss a debugger before you’ve finished your first change, check whether the same publisher offers it on Open VSX. We’d keep VS Code for that project if the answer is no. If the first thing you miss is a workspace with several folders, Zed can open those folders together with a mod.", // i18n-ignore: English editorial edition only.
-    },
+      "**VS Code (OSS)** feels most familiar. Choose **Zed** for pair programming, **Lapce** for Vim-style editing or **CodeEdit** for a native Mac experience.",
     options: {
       "code-server": {
-        fit: "Keep the file tree, terminal and Git tools in one window.",
+        fit: "The familiar VS Code interface with Open VSX extensions.",
         detail:
-          "This edition uses code-server to open a local project in a separate profile. Try your usual formatter on a single file, review the Git diff and run the project’s tests in the terminal. If your work depends on a debugger, set a breakpoint and make sure execution stops there.",
+          "This edition runs code-server, a browser-based editor built from **VS Code’s open-source core**. It keeps the file explorer, terminal and Git tools together. Agent-Native gives it a separate profile and lets you describe changes to the editor in a prompt.",
       },
       zed: {
-        fit: "Edit related pieces of code from several files in one view.",
+        fit: "Real-time collaboration and multi-file editing.",
         detail:
-          "When a rename touches a component, its tests and a shared type, Zed lets you edit the matching lines together. If you keep several projects in a **.code-workspace file**, the Open workspace mod opens the local folders in one window. You’ll still need to set up your editor preferences and extensions separately.",
+          "Zed is a fast code editor designed for **pair programming**. Teammates can follow each other’s cursors and edit a project together. Its multibuffers are useful even when you work alone. They let you edit search results from several files in a single view.",
       },
       lapce: {
-        fit: "Navigate and edit with Vim keys.",
+        fit: "Keyboard-first editing with optional Vim controls.",
         detail:
-          "Try a familiar change without reaching for the mouse. Jump between two files, select a block of text and move it. If you usually rely on custom Vim mappings, check the ones you use every day.",
+          "Lapce is a Rust-based code editor with **Vim-style modal editing** built in. You can switch between typing and navigating with the keyboard while keeping a graphical file tree, tabs and terminal. Its smaller plug-in catalog is the main tradeoff.",
       },
       codeedit: {
-        fit: "Work in a native Mac editor with split views.",
+        fit: "A native Mac editor with a familiar sidebar and split views.",
         detail:
-          "Put a component beside its test, then run the test in the integrated terminal. This is a useful starting point if most of your work happens in files and the shell and you use few extensions.",
+          "CodeEdit is a **native macOS editor** built in Swift. Its project navigator, inspectors and split views will feel familiar to Xcode users. It suits developers who spend most of their time in the editor and terminal and depend on relatively few extensions.",
       },
     },
     notes: [
       {
-        title: "Save your current setup", // i18n-ignore: English editorial edition only.
+        title: "Settings and shortcuts", // i18n-ignore: English editorial edition only.
         detail:
-          "Export your VS Code profile to a local file. Keep it as a record of the extensions, settings and shortcuts you use. You can also try an Empty Profile in VS Code to see which features disappear when extensions are off.",
+          "A VS Code profile bundles preferences, keyboard shortcuts and extensions. Exporting it gives you a useful inventory. Zed, CodeEdit and Lapce each handle settings differently, so the same file won’t recreate your whole setup.",
         label: "VS Code profiles and export", // i18n-ignore: English editorial edition only.
         url: "https://code.visualstudio.com/docs/configure/profiles",
       },
       {
-        title: "Look up the publisher too", // i18n-ignore: English editorial edition only.
+        title: "Microsoft Marketplace and Open VSX", // i18n-ignore: English editorial edition only.
         detail:
-          "The extension catalogs differ. Search Open VSX for the full extension ID, including the publisher. If your team requires a particular extension and you can’t find it, keep VS Code for that project until you’ve tried a substitute.",
+          "An extension can appear in one catalog and be absent from the other. The publisher and extension ID are better guides than the display name, particularly for language servers and debugging tools.",
         label: "Why code-server uses a different catalog", // i18n-ignore: English editorial edition only.
         url: "https://coder.com/docs/code-server/FAQ",
       },
     ],
   },
   cursor: {
-    lead: "If you rely on Cursor Tab, try Zed’s edit predictions while you type. If you usually ask an agent to change several files, try that separately. The two features have different settings and can use different models.",
+    lead: "What would you miss most about Cursor? Zed offers **edit predictions** for people who rely on Cursor Tab and an **Agent Panel** for larger changes. You can choose a different model for each.",
     options: {
       zed: {
         fit: "Review changes across several files in one editor.",
@@ -283,7 +279,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   warp: {
-    lead: "Ghostty works well for keeping a shell beside a running log on a Mac. If you use Warp to find and share the output of one command, try that task first. A split pane solves a different problem.",
+    lead: "Ghostty’s **split panes** keep a shell beside a running log. Warp’s **command blocks** are especially useful when you need to find one failure in a long build and send it to a teammate.",
     options: {
       ghostty: {
         fit: "Run shells side by side with separate settings for this edition.",
@@ -309,7 +305,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "claude-code": {
-    lead: "OpenCode lets you choose a model provider and review a coding session in a web app on your Mac. If you depend on Claude Code’s terminal commands or project permissions, check those before moving a real repository.",
+    lead: "OpenCode gives you **a choice of model providers** in one coding workspace. If your team already uses Claude Code, you can often keep its written project instructions. You’ll still need to configure permissions in OpenCode.",
     options: {
       opencode: {
         fit: "Choose a provider and review changes by session.",

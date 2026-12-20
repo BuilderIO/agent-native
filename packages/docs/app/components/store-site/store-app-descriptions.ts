@@ -1,14 +1,12 @@
 // English editorial edition. Other locales use the translated Store listing.
 export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   excalidraw: [
-    "Excalidraw is a shared whiteboard for working out an idea while it’s still easy to change. Its hand-drawn lines make a rough sketch feel like an invitation to move things around.",
-    "Try mapping how a bug gets fixed. Draw a box for each step, connect the boxes with arrows and invite a teammate to fill in the missing decisions. When you move a box, its arrows follow. Save the board as an .excalidraw file so you can pick up where you left off.",
-    "If the flowchart gets crowded, the optional Tidy diagram mod lines up connected shapes in rows. The Paste table mod turns spreadsheet cells into an editable table right beside the drawing.",
+    "Excalidraw is a shared whiteboard for sketches, flowcharts and wireframes. Its hand-drawn lines give even a neatly organized diagram the feel of a work in progress.",
+    "That roughness is useful in a design review. Teammates can draw over a screen, suggest a different path or move a whole section while everyone watches. You can keep an editable copy of the board after the session ends.",
   ],
   openpencil: [
-    "OpenPencil gives you a local canvas for exploring a design from a Figma file. Open a copy of a .fig file, inspect the layers and try a different layout without touching the team’s original.",
-    "For a pricing page, build one plan card as a reusable component and lay out the plans side by side in a frame. Use design tokens for colors you want to keep consistent across the cards.",
-    "Two optional mods help with the details. Remap fonts lets you replace a missing typeface across the page and match individual weights. Compare gaps shows the distance in pixels between selected cards so you can spot uneven spacing.",
+    "OpenPencil is a design editor that opens Figma files on your computer. You can explore a new direction in a local copy while your team keeps working in the original.",
+    "It’s especially useful for reusable interface elements. A button can have several states, and a change to a shared color or spacing value carries through the design. If your team relies on Figma’s cloud libraries, keep the shared file in Figma.",
   ],
   photocraft: [
     "PhotoCraft is a layered photo editor for retouching portraits, combining images and making graphics. For a poster, put the subject and background on separate layers. Use a mask to hide the original background, then refine the edges of the subject as you try different backdrops.",
@@ -46,5 +44,20 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   dbeaver: [
     "DBeaver lets you browse tables, run SQL and move data between databases such as PostgreSQL, MySQL and SQLite. The Agent-Native edition opens in a separate workspace, so your existing DBeaver connections stay untouched.",
     "To document a schema, add the optional Copy Mermaid mod. Select related tables in the database navigator and copy a diagram into your README. You can edit the diagram as text as the schema changes.",
+  ],
+};
+
+export const appHighlights: Partial<Record<string, readonly string[]>> = {
+  excalidraw: [
+    "Freehand drawing, shapes and text on an infinite canvas",
+    "Arrows that stay attached when you move a shape",
+    "Reusable shapes and symbols from libraries",
+    "PNG and SVG exports, plus editable .excalidraw files",
+  ],
+  openpencil: [
+    "Local editing of Figma files",
+    "Auto layout for frames that resize with their contents",
+    "Component variants for states like hover and disabled",
+    "Design tokens for shared colors and spacing",
   ],
 };

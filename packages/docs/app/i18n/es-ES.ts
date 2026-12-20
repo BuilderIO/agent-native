@@ -56,7 +56,7 @@ const esES = {
       "google-sheets":
         "Prueba fórmulas y filtros. Esta versión de Univer no importa ni exporta archivos de Excel.",
       "vs-code":
-        "Abre un proyecto de prueba y busca tus extensiones esenciales en Open VSX.",
+        "VS Code (OSS) reúne Git y la terminal en una sola ventana. Busca tus extensiones en Open VSX. En un Mac con chip de Apple, Lapce ofrece comandos de Vim y CodeEdit tiene una interfaz nativa en Swift.",
       warp: "Divide la terminal y prueba tus atajos en ambos paneles.",
       "claude-code":
         "Conecta un proveedor de modelos y revisa las diferencias de un cambio pequeño.",

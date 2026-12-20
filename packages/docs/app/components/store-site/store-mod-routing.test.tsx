@@ -52,7 +52,11 @@ it.each(published)(
       const siblings = modsForApp(mod.app).filter((item) => item.id !== mod.id);
       const cards = [...document.querySelectorAll('#mods [id^="mod-"]')];
       expect(cards.length > 0).toBe(siblings.length > 0);
-      expect(cards.length).toBeLessThanOrEqual(3);
+      // oracle-change: Keep all siblings discoverable and cap full-size artwork at four.
+      expect(cards).toHaveLength(siblings.length);
+      expect(
+        document.querySelectorAll('#mods div[id^="mod-"]').length,
+      ).toBeLessThanOrEqual(4);
       expect(
         cards.every((card) =>
           siblings.some((item) => card.id === "mod-" + item.id),

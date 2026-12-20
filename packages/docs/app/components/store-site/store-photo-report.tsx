@@ -1,111 +1,362 @@
 import {
-  photoRows as rows,
-  project,
-  reportCopy,
-} from "./store-photo-report-data";
-const colors = {
-  "Built in": "text-emerald-300",
+  IconCheck,
+  IconChevronDown,
+  IconCircleHalf2,
+  IconLink,
+  IconPlus,
+  IconQuestionMark,
+  IconX,
+} from "@tabler/icons-react";
+import { Fragment, useState, useEffect } from "react";
 
-  Partial: "text-amber-300",
-  Unsupported: "text-[var(--b-text-primary)]",
-  Unverified: "text-[var(--b-text-secondary)]",
-};
-const proof =
-  "text-sm underline underline-offset-4 decoration-white/30 hover:decoration-current";
-const cell = "align-top py-4 text-left pe-3";
-export function PhotoReport() {
+import {
+  Tooltip,
+  TooltipProvider,
+  TooltipContent,
+  TooltipTrigger,
+} from "../ui/tooltip";
+import { DataDate } from "./store-data-date";
+import { Highlights } from "./store-highlights";
+import {
+  evidenceNote,
+  evidenceUrl,
+  featureReport,
+  featureIntros,
+  labels,
+  reportCopy,
+  type Status,
+} from "./store-photo-report-data";
+
+const marks = {
+  verified: [IconCheck, "bg-emerald-400/15 text-emerald-400"],
+  mod: [IconPlus, "bg-lime-300/15 text-lime-300"],
+  partial: [IconCircleHalf2, "bg-amber-400/15 text-amber-300"],
+  missing: [IconX, "bg-white/5 text-[var(--b-text-secondary)]"],
+  unknown: [IconQuestionMark, "bg-white/5 text-[var(--b-text-secondary)]"],
+} as const;
+function Mark({ status }: { status: Status }) {
+  const [Glyph, style] = marks[status];
+  return (
+    <span
+      className={
+        "inline-flex size-5 shrink-0 items-center justify-center rounded-full " +
+        style
+      }
+    >
+      <Glyph size={14} stroke={2.3} aria-hidden />
+      <span className="sr-only">{labels[status]}</span>
+    </span>
+  );
+}
+const sourceLink =
+  "inline-flex items-center gap-1 text-sm text-[var(--b-text-primary)] underline underline-offset-4";
+import type { Comparison } from "./store-alternatives-data";
+import { AppIcon } from "./store-tiles";
+export function FeatureReport({
+  slug,
+  guide,
+}: {
+  slug: string;
+  guide?: Comparison | undefined;
+}) {
+  const report = featureReport(slug);
+  const [expanded, setExpanded] = useState<string[]>([]);
+  useEffect(() => {
+    function reveal() {
+      const id = location.hash.slice("#matrix-".length);
+      if (
+        location.hash.startsWith("#matrix-") &&
+        featureReport(slug)?.rows.some((row) => row.id === id)
+      )
+        setExpanded([id]);
+    }
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    return () => window.removeEventListener("hashchange", reveal);
+  }, [slug]);
+  if (!report) return null;
+  const { apps, rows } = report;
+  const all = expanded.length === rows.length;
+  const legend: Status[] = ["verified", "mod", "partial", "missing", "unknown"];
+  const sticky =
+    "sticky start-0 z-10 bg-[var(--b-bg-base,#0b0b0b)] text-left font-normal";
   return (
     <section
       id="matrix"
-      className="scroll-mt-24 border-t border-[var(--b-border-subtle)] pt-8"
+      className="min-w-0 max-w-full scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="m-0 text-3xl font-medium tracking-tight">
+        <h2
+          id="matrix-heading"
+          className="m-0 text-2xl font-medium tracking-tight"
+        >
           {reportCopy.heading}
         </h2>
-        <a className={proof} href="#method-note">
-          {reportCopy.method}
-        </a>
       </div>
-      <p className="mt-3 mb-5 max-w-prose text-[var(--b-text-secondary)]">
-        {reportCopy.intro}
-      </p>
-      <table className="w-full wrap-anywhere table-fixed text-sm leading-relaxed md:text-base">
-        <thead>
-          <tr>
-            <th scope="col" className={cell}>
-              Task
-            </th>
-            <th scope="col" className={cell}>
-              PhotoCraft
-            </th>
-            <th scope="col" className={cell}>
-              Photoshop
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(
-            ([slug, task, state, label, url, note, ps, source, detail]) => (
-              <tr
-                key={task}
-                id={"matrix-" + slug}
-                className="group scroll-mt-24 border-t border-[var(--b-border-subtle)]"
-              >
-                <th scope="row" className={cell + " font-normal"}>
-                  <a className="hover:underline" href={"#matrix-" + slug}>
-                    {task}
-                  </a>
+      {featureIntros[slug] && (
+        <p className="mt-3 mb-5 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
+          <Highlights text={featureIntros[slug]} />
+        </p>
+      )}
+      <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pb-3">
+        <ul className="m-0 flex flex-wrap gap-x-5 gap-y-2 p-0 text-sm text-[var(--b-text-secondary)]">
+          {legend
+            .filter((status) => rows.some((row) => row.values.includes(status)))
+            .map((status) => (
+              <li key={status} className="flex items-center gap-1.5">
+                <span aria-hidden>
+                  <Mark status={status} />
+                </span>
+                {labels[status]}
+              </li>
+            ))}
+        </ul>
+        <button
+          type="button"
+          className="min-h-11 cursor-pointer text-sm underline underline-offset-4"
+          aria-controls="feature-table"
+          aria-expanded={all}
+          onClick={() => setExpanded(all ? [] : rows.map((r) => r.id))}
+        >
+          {all ? "Show summary" : "See the full report"}
+        </button>
+      </div>
+      <TooltipProvider delayDuration={180}>
+        <div
+          role="region"
+          aria-labelledby="matrix-heading"
+          tabIndex={0}
+          className="max-w-full overflow-x-auto overscroll-x-contain"
+        >
+          <table
+            id="feature-table"
+            aria-labelledby="matrix-heading"
+            className="w-full table-fixed border-separate border-spacing-0 text-sm"
+            style={{ minWidth: 155 + apps.length * 143 }}
+          >
+            <thead>
+              <tr>
+                <th
+                  scope="col"
+                  className={
+                    sticky +
+                    " w-[155px] py-3 text-[var(--b-text-secondary)] md:w-[30%]"
+                  }
+                >
+                  Feature
                 </th>
-                {(
-                  [
-                    [state, label, url, note],
-                    [ps, "Adobe docs", source, detail],
-                  ] as const
-                ).map(([status, sourceName, href, text]) => (
-                  <td key={href} className={cell}>
-                    <span className="hidden group-target:block mb-2">
-                      {href === source ? "Photoshop" : "PhotoCraft"}
-                    </span>
-                    <div className={colors[status]}>{status}</div>
-                    <div className="my-1 max-w-[34ch] text-[var(--b-text-secondary)]">
-                      {text}
-                    </div>
-                    <a href={href} className={proof}>
-                      {sourceName}
-                    </a>
-                    {slug === "history" && href === project && (
-                      <a
-                        className="mt-2 block text-sm text-teal-200 underline underline-offset-4"
-                        href="#history-wipe"
-                      >
-                        {reportCopy.addon}
-                      </a>
-                    )}
-                  </td>
-                ))}
+                {apps.map((name, i) => {
+                  const app = guide?.apps.find((a) => a.name === name);
+                  const pair = slug === "figma" || slug === "photoshop";
+                  return (
+                    <th
+                      key={name}
+                      scope="col"
+                      className="px-1 py-3 text-center font-medium md:text-base"
+                    >
+                      {pair && i === 2 ? (
+                        <a
+                          className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
+                          href={"/apps/store/" + name.toLowerCase() + "/"}
+                        >
+                          <img
+                            className="size-5"
+                            src={
+                              "/store-preview/icons/" +
+                              name.toLowerCase() +
+                              ".svg"
+                            }
+                            alt=""
+                          />
+                          {name}
+                        </a>
+                      ) : app && pair ? (
+                        <span className="inline-flex items-center gap-2">
+                          <AppIcon app={app} size={22} />
+                          {name}
+                        </span>
+                      ) : app ? (
+                        <a
+                          className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
+                          href={"#option-" + app.id}
+                        >
+                          <AppIcon app={app} size={22} />
+                          {name}
+                        </a>
+                      ) : (
+                        <span className="inline-flex items-center gap-2">
+                          {guide && (pair || i === 0) && (
+                            <img
+                              className="size-5 rounded"
+                              alt=""
+                              src={"/store-preview/brands/" + slug + ".png"}
+                            />
+                          )}
+                          {name}
+                        </span>
+                      )}
+                    </th>
+                  );
+                })}
               </tr>
-            ),
+            </thead>
+            <tbody>
+              {rows.map(({ id, name, values, note, sources, mod, tested }) => {
+                const key = "matrix-" + id;
+                const open = expanded.includes(id);
+                const toggle = () =>
+                  setExpanded(
+                    open ? expanded.filter((x) => x !== id) : [...expanded, id],
+                  );
+                return (
+                  <Fragment key={id}>
+                    <tr
+                      id={key}
+                      className="scroll-mt-32 hover:bg-white/[0.035] target:bg-white/5"
+                    >
+                      <th
+                        scope="row"
+                        className={
+                          sticky +
+                          " border-t border-[var(--b-border-subtle)] p-0"
+                        }
+                      >
+                        <button
+                          type="button"
+                          aria-controls={key + "-notes"}
+                          aria-expanded={open}
+                          onClick={toggle}
+                          className="flex min-h-12 w-full cursor-pointer items-center gap-2 py-2 pe-2 text-left md:text-base"
+                        >
+                          <IconChevronDown
+                            aria-hidden
+                            size={15}
+                            className={
+                              "shrink-0 text-[var(--b-text-secondary)] " +
+                              (open ? "rotate-180" : "")
+                            }
+                          />
+                          {name}
+                        </button>
+                      </th>
+                      {values.map((status, i) => (
+                        <td
+                          className="border-t border-[var(--b-border-subtle)] p-0 text-center"
+                          key={apps[i]}
+                        >
+                          {status === "mod" ? (
+                            <a
+                              href={sources[i]}
+                              className="inline-flex min-h-11 items-center justify-center gap-1 text-lime-300! hover:underline"
+                            >
+                              <Mark status={status} />
+                              {apps[i] === "Compositor" ? "Compare edits" : mod}
+                            </a>
+                          ) : (
+                            <Tooltip>
+                              <TooltipTrigger asChild>
+                                <button
+                                  type="button"
+                                  aria-label={
+                                    apps[i] +
+                                    " · " +
+                                    name +
+                                    " · " +
+                                    labels[status]
+                                  }
+                                  aria-controls={key + "-notes"}
+                                  aria-expanded={open}
+                                  onClick={toggle}
+                                  className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center"
+                                >
+                                  <Mark status={status} />
+                                </button>
+                              </TooltipTrigger>
+                              <TooltipContent className="max-w-xs">
+                                {note}
+                              </TooltipContent>
+                            </Tooltip>
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                    <tr id={key + "-notes"} hidden={!open}>
+                      <td
+                        colSpan={apps.length + 1}
+                        className="bg-white/[0.025] p-0"
+                      >
+                        <div className="sticky start-0 w-fit max-w-[min(85vw,70ch)] p-4">
+                          <p className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)]">
+                            {note}
+                          </p>
+                          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                            {sources.map(
+                              (url, i) =>
+                                url && (
+                                  <a
+                                    className={sourceLink}
+                                    key={apps[i]}
+                                    href={url}
+                                  >
+                                    {values[i] === "mod"
+                                      ? apps[i] === "Compositor"
+                                        ? "Compare edits"
+                                        : mod
+                                      : apps[i]}{" "}
+                                    ·{" "}
+                                    {tested?.includes(i)
+                                      ? "Hands-on"
+                                      : values[i] === "mod"
+                                        ? "Mod"
+                                        : "Source"}
+                                  </a>
+                                ),
+                            )}
+                            <a className={sourceLink} href={"#" + key}>
+                              <IconLink size={14} aria-hidden />
+                              {reportCopy.permalink}
+                            </a>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  </Fragment>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </TooltipProvider>
+      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 text-sm text-[var(--b-text-secondary)]">
+        <p className="m-0">
+          {evidenceNote}{" "}
+          <a className={sourceLink} href={evidenceUrl + "#feature-checks"}>
+            {article.method}
+          </a>
+          {slug === "miro" && (
+            <>
+              {" "}
+              ·{" "}
+              <a
+                className={sourceLink}
+                href={evidenceUrl.replace(
+                  "/README.md",
+                  "/diagram-checks/README.md",
+                )}
+              >
+                {article.diagramTests}
+              </a>
+            </>
           )}
-        </tbody>
-      </table>
-      <details
-        id="method"
-        className="scroll-mt-24 border-y border-[var(--b-border-subtle)] py-4"
-      >
-        <summary id="method-note" className="cursor-pointer scroll-mt-24">
-          {reportCopy.date}
-        </summary>
-        <p className="max-w-prose leading-relaxed text-[var(--b-text-secondary)]">
-          {reportCopy.order}
         </p>
-        <p className="max-w-prose leading-relaxed text-[var(--b-text-secondary)]">
-          {reportCopy.test}
-        </p>
-        <p className="max-w-prose leading-relaxed text-[var(--b-text-secondary)]">
-          {reportCopy.scope}
-        </p>
-      </details>
+        <DataDate section="features" />
+      </div>
     </section>
   );
 }
+
+// Editorial content for the English comparison edition.
+const article = {
+  method: "How we verify features",
+  diagramTests: "Diagram library tests",
+};

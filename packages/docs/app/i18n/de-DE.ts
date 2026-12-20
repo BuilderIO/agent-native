@@ -56,7 +56,7 @@ const deDE = {
       "google-sheets":
         "Teste Formeln und Filter. Diese Univer-Version kann Excel-Dateien weder importieren noch exportieren.",
       "vs-code":
-        "Öffne ein Testprojekt und suche deine wichtigsten Erweiterungen in Open VSX.",
+        "VS Code (OSS) vereint Git und Terminal in einem Fenster. Deine Erweiterungen kannst du auf Open VSX suchen. Auf einem Mac mit Apple-Chip bietet Lapce eine Vim-Steuerung und CodeEdit eine native Oberfläche in Swift.",
       warp: "Teile das Terminal und teste deine Tastenkürzel in beiden Bereichen.",
       "claude-code":
         "Verbinde einen Modellanbieter und prüfe den Diff einer kleinen Änderung.",
