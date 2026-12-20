@@ -5,12 +5,12 @@ import {
   type MetaFunction,
 } from "react-router";
 
+import { StoreReport } from "../components/store-site/store-report";
 import {
-  StoreReport,
   reportTitle,
   reportPath,
   reportDescription,
-} from "../components/store-site/store-report";
+} from "../components/store-site/store-report-shared";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { storeReport } from "../lib/store-report.server";
 import { SITE_URL, withDefaultSocialImage } from "../seo";

@@ -12,13 +12,10 @@ import { StoreDisclaimer } from "./store-parts";
 import { evidenceUrl } from "./store-photo-report-data";
 import { ReportInterfaces } from "./store-report-interfaces";
 import { ReportPerformance } from "./store-report-performance";
+import { checks, reportTitle, type Coverage } from "./store-report-shared";
 import { useStorePath } from "./store-site-flag";
 
 type Report = ReturnType<typeof storeReport>;
-type Coverage = Pick<
-  Report["overall"],
-  "supported" | "partial" | "missing" | "unknown"
->;
 const bands = [
   ["supported", "Supported", "bg-emerald-300"],
   ["partial", "Partial or via mod", "bg-amber-200"],
@@ -32,9 +29,6 @@ const heading =
   "m-0 text-balance text-3xl md:text-4xl font-medium tracking-tight";
 const ink = "text-[var(--b-text-primary)]";
 const fmt = (n: number) => n.toLocaleString("en-US");
-export function checks(row: Coverage) {
-  return row.supported + row.partial + row.missing + row.unknown;
-}
 function Bar({ row }: { row: Coverage }) {
   return (
     <span className="flex h-3 gap-px overflow-hidden rounded-sm" aria-hidden>
@@ -82,10 +76,6 @@ function Feedback({
     </div>
   );
 }
-export const reportPath = "/apps/alternatives/report/";
-export const reportTitle = "Can open source replace your apps?";
-export const reportDescription =
-  "We compared open-source alternatives with the apps they aim to replace. See which features carry over, how real files export and where switching gets difficult.";
 export function StoreReport({ report }: { report: Report }) {
   const path = useStorePath();
   const { overall: o, categories, comparisons } = report;

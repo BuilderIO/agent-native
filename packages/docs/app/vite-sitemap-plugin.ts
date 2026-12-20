@@ -53,7 +53,7 @@ import {
   reportPath,
   reportDescription,
   checks,
-} from "./components/store-site/store-report";
+} from "./components/store-site/store-report-shared";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
 import { buildAlternativesPages } from "./lib/alternatives-pages.server";
