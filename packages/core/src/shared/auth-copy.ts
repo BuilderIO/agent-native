@@ -4,6 +4,7 @@ import {
   type LocaleCode,
 } from "../localization/shared.js";
 
+export const AUTH_SIGNUP_UNAVAILABLE_CODE = "SIGNUP_UNAVAILABLE";
 export const AUTH_SIGNUP_INVITE_ONLY_CODE = "INVITE_ONLY";
 
 /**

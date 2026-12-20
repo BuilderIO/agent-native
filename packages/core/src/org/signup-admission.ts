@@ -5,6 +5,7 @@ import { getDbExec } from "../db/client.js";
 import { readEmailRetiredAt } from "../identity/retired-emails.js";
 import {
   AUTH_SIGNUP_DOMAIN_NOT_ALLOWED_CODE,
+  AUTH_SIGNUP_UNAVAILABLE_CODE,
   AUTH_SIGNUP_INVITE_ONLY_CODE,
 } from "../shared/auth-copy.js";
 import { hasAutoJoinDomainMatch } from "./auto-join-domain.js";
@@ -125,7 +126,7 @@ export async function enforceSignupAdmission(
     user.email &&
     (await readEmailRetiredAt(getDbExec(), user.email)) !== null
   )
-    throw new APIError("FORBIDDEN", { message: INVITE_ONLY_SIGNUP_CODE });
+    throw new APIError("FORBIDDEN", { message: AUTH_SIGNUP_UNAVAILABLE_CODE });
   if (
     getAppConfig().access.scim.enabled &&
     typeof context?.path === "string" &&

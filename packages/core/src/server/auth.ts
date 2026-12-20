@@ -156,6 +156,7 @@ import { readBody } from "../server/h3-helpers.js";
 import { putSetting } from "../settings/store.js";
 import {
   AUTH_SIGNUP_DOMAIN_NOT_ALLOWED_CODE,
+  AUTH_SIGNUP_UNAVAILABLE_CODE,
   AUTH_SIGNUP_INVITE_ONLY_CODE,
   resolveNativeAuthCopy,
   signupDomainNotAllowedMessage,
@@ -1995,6 +1996,7 @@ const EXPECTED_AUTH_FAILURE_PATTERNS: RegExp[] = [
   /already\s+(exists|registered|in\s+use)/i,
   /not\s+verified/i,
   /INVITE_ONLY|invite-only/i,
+  /SIGNUP_UNAVAILABLE/i,
   /SIGNUP_DOMAIN_NOT_ALLOWED/i,
   /sign[_ -]?up.*disabled|SIGNUP_DISABLED/i,
 ];
@@ -2139,6 +2141,13 @@ export function publicAuthError(
       ),
       statusCode: 403,
       code: AUTH_SIGNUP_DOMAIN_NOT_ALLOWED_CODE,
+    };
+  }
+  if (details.includes(AUTH_SIGNUP_UNAVAILABLE_CODE)) {
+    return {
+      message: "We couldn't create an account with this email address.",
+      statusCode: 403,
+      code: AUTH_SIGNUP_UNAVAILABLE_CODE,
     };
   }
   if (details.includes(AUTH_SIGNUP_INVITE_ONLY_CODE)) {

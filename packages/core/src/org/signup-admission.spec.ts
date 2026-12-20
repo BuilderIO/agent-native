@@ -43,7 +43,10 @@ describe("invite-only signup admission", () => {
         email: "old@example.test",
         emailVerified: true,
       }),
-    ).rejects.toMatchObject({ status: "FORBIDDEN" });
+    ).rejects.toMatchObject({
+      status: "FORBIDDEN",
+      message: "SIGNUP_UNAVAILABLE",
+    });
   });
 
   it("allows a pending invitation regardless of email case", async () => {
