@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#0f2937"/>
-  <path d="M18 32h14l14-12M32 32l14 12" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="18" cy="32" r="6" fill="#fff"/>
-  <circle cx="46" cy="20" r="6" fill="#38bdf8"/>
-  <circle cx="46" cy="44" r="6" fill="#38bdf8"/>
-  <circle cx="22" cy="15" r="4" fill="rgba(255,255,255,.28)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs><linearGradient id="g" x1=".16" x2=".87" y2="1"><stop stop-color="#4aa8ff"/><stop offset=".58" stop-color="#2358d8"/><stop offset="1" stop-color="#101a63"/></linearGradient><linearGradient id="c" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8ecff"/></linearGradient><radialGradient id="h" cx=".25" cy=".1" r=".8"><stop stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#g)"/><rect width="64" height="64" rx="15" fill="url(#h)"/>
+  <rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
+  <rect x="6" y="10" width="52" height="48" rx="8" fill="#0a0f33" fill-opacity="0.35"/><rect x="6" y="8" width="52" height="48" rx="8" fill="#0e1b45"/><rect x="6.500" y="8.500" width="51" height="47" rx="7.500" fill="none" stroke="#fff" stroke-opacity=".15"/>
+<g fill="none" stroke="#4a5f9e" stroke-width="2"><path d="M16 32C26 32 24 20 34 20M16 32C26 32 24 44 34 44M34 20C42 20 40 14 48 14M34 44C42 44 40 50 48 50"/></g>
+<path d="M16 32C26 32 24 20 34 20C42 20 40 26 48 26M34 20C42 20 40 14 48 14" fill="none" stroke="#5ff0ff" stroke-width="7" stroke-opacity=".2"/><path d="M16 32C26 32 24 20 34 20C42 20 40 14 48 14" fill="none" stroke="#5ff0ff" stroke-width="3"/>
+<circle cx="16" cy="32" r="5.500" fill="#fff"/><circle cx="34" cy="20" r="4" fill="#5ff0ff"/><circle cx="34" cy="44" r="4" fill="#4a5f9e"/><circle cx="48" cy="14" r="5" fill="#ffd36b"/><circle cx="48" cy="50" r="4" fill="#4a5f9e"/><circle cx="48" cy="26" r="0"/>
 </svg>

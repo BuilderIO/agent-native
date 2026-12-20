@@ -1,21 +1,17 @@
 import {
   AGENT_NATIVE_SOCIAL_IMAGE_PATH,
+  defaultSocialImageMeta,
   withAgentNativeSocialImageCacheBuster,
   withDefaultSocialImage as coreWithDefaultSocialImage,
 } from "@agent-native/core/shared";
 import type { MetaDescriptor } from "react-router";
 
-import enUS from "./i18n/en-US";
-
 export const SITE_URL = "https://www.agent-native.com";
 const DOCS_SOCIAL_IMAGE_ACCENT = "Agent-Native Docs";
 
-export const HERO_LINE = enUS.desktopHome.title.replace(
-  "{{word}}",
-  enUS.desktopHome.word,
-);
+const SOCIAL_IMAGE_ALT = "Open-source apps you can make your own.";
 
-export const DEFAULT_SOCIAL_IMAGE = agentNativeSocialImageUrl(HERO_LINE);
+export const DEFAULT_SOCIAL_IMAGE = SITE_URL + "/agent-native-apps.png";
 
 export function agentNativeSocialImageUrl(
   title: string,
@@ -68,6 +64,18 @@ export function withDefaultSocialImage(
 
   if (!hasMetaProperty(meta, "og:type")) {
     withOgText.push({ property: "og:type", content: "website" });
+  }
+
+  if (
+    image === DEFAULT_SOCIAL_IMAGE &&
+    !hasMetaProperty(meta, "og:image") &&
+    !meta.some(
+      (item) =>
+        "name" in item &&
+        (item.name === "twitter:image" || item.name === "twitter:card"),
+    )
+  ) {
+    return [...withOgText, ...defaultSocialImageMeta(image, SOCIAL_IMAGE_ALT)];
   }
 
   return coreWithDefaultSocialImage(

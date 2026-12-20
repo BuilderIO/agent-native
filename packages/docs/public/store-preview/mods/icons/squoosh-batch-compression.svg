@@ -1,12 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
   <defs>
-    <linearGradient id="g" x1=".15" y1="0" x2=".85" y2="1">
-      <stop stop-color="#ff985b"/>
-      <stop offset=".55" stop-color="#fa417a"/>
-      <stop offset="1" stop-color="#b61970"/>
-    </linearGradient>
+  <linearGradient id="bg" x1=".2" x2=".74" y2="1"><stop offset="0%" stop-color="#9ff1ce"/><stop offset="50%" stop-color="#13bfce"/><stop offset="100%" stop-color="#1553af"/></linearGradient>
+  <linearGradient id="paper" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#dfebff"/></linearGradient>
+  <linearGradient id="cool" x2="0" y2="1"><stop offset="0%" stop-color="#78ceff"/><stop offset="50%" stop-color="#5168ea"/><stop offset="100%" stop-color="#5023aa"/></linearGradient>
   </defs>
-  <rect width="64" height="64" rx="15" fill="url(#g)"/>
-  <path fill="#ffe5bd" d="M10 39V18a5 5 0 0 1 5-5h25a5 5 0 0 1 5 5H23a9 9 0 0 0-9 9v17a5 5 0 0 1-4-5Z"/>
-  <path fill="#fff" d="M18 27a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v19a5 5 0 0 1-5 5H23a5 5 0 0 1-5-5ZM24 28v15l20-15Z" fill-rule="evenodd"/>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <g transform="rotate(-14 32 32)">
+  <rect x="9" y="13" width="38" height="34" rx="6" fill="#171b48" opacity=".22"/>
+  <rect x="9" y="10" width="38" height="34" rx="6" fill="#ffbf56"/></g>
+  <g transform="rotate(9 32 32)">
+  <rect x="15" y="15" width="39" height="35" rx="6" fill="#171b48" opacity=".22"/>
+  <rect x="15" y="12" width="39" height="35" rx="6" fill="#fff"/></g>
+  <g transform="translate(15 19) scale(1)">
+  <rect x="0" y="3" width="39" height="35" rx="6" fill="#171b48" opacity=".22"/>
+  <rect x="0" y="0" width="39" height="35" rx="6" fill="url(#paper)"/>
+  <rect x="3" y="3" width="33" height="29" rx="3" fill="url(#cool)"/>
+  <circle cx="12" cy="11" r="4" fill="#fff5ce"/>
+  <path fill="#fff" d="M3 26L12 17L18 23L25 14L36 24V32H3Z"/>
+  <path fill="#37b599" d="M5 32L23 23L36 30V32Z"/></g>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
 </svg>

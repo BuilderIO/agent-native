@@ -1,3 +1,5 @@
+import { spawn, spawnSync } from "node:child_process";
+import { once } from "node:events";
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, dirname } from "node:path";
@@ -16,6 +18,7 @@ import {
   save,
   stateHome,
   withLease,
+  withAsyncLease,
 } from "./runtime.ts";
 import { project } from "./transaction.ts";
 
@@ -180,13 +183,96 @@ const recent = (value?: string) => {
   return age >= 0 && age <= 30 * 86400000;
 };
 
+function originProblem(root: string, repo: string) {
+  try {
+    if (upstreamRepo(root)?.toLowerCase() !== repo) return "origin changed";
+  } catch (error) {
+    return String(error);
+  }
+}
+
 export function updateNotice(root: string, commit: string) {
   const last = status().last;
   if (!recent(last?.checked) || !Array.isArray(last.reports)) return;
-  return last.reports.find(
+  const report = last.reports.find(
     (row: { root?: string; commit?: string }) =>
       row.root === root && row.commit === commit,
-  )?.next;
+  );
+  if (report?.next && report.repo && !originProblem(root, report.repo))
+    return report.next;
+}
+
+class Interrupted extends Error {}
+
+// A current catalog can outlive a reachable origin. Probe without fetching
+// refs or letting an unattended check wait for credentials.
+async function originReachable(root: string) {
+  const windows = process.platform === "win32";
+  const probe = spawn(
+    "git",
+    [
+      "-c",
+      "credential.interactive=false",
+      "ls-remote",
+      "--exit-code",
+      "origin",
+      "HEAD",
+    ],
+    {
+      cwd: root,
+      env: {
+        ...process.env,
+        GIT_DIR: undefined,
+        GIT_WORK_TREE: undefined,
+        GIT_COMMON_DIR: undefined,
+        GIT_TERMINAL_PROMPT: "0",
+        GIT_ASKPASS: "",
+        GIT_SSH_COMMAND: "ssh -o BatchMode=yes",
+      },
+      stdio: "ignore",
+      detached: !windows,
+      windowsHide: true,
+    },
+  );
+  // ls-remote delegates to a transport helper that can outlive Git itself.
+  const interruption = new AbortController();
+  const stop = () => {
+    if (!probe.pid || probe.exitCode !== null || probe.signalCode !== null)
+      return;
+    if (windows) {
+      const result = spawnSync(
+        "taskkill",
+        ["/PID", String(probe.pid), "/T", "/F"],
+        {
+          windowsHide: true,
+          stdio: "ignore",
+          timeout: 2000,
+        },
+      );
+      if (result.status !== 0) probe.kill();
+    } else {
+      try {
+        process.kill(-probe.pid, "SIGKILL");
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ESRCH") throw error;
+      }
+    }
+  };
+  const interrupt = () => {
+    interruption.abort(new Interrupted("Update check interrupted"));
+    stop();
+  };
+  const signals = ["SIGINT", "SIGTERM", "SIGHUP"] as const;
+  for (const signal of signals) process.on(signal, interrupt);
+  const timer = setTimeout(stop, 5000);
+  try {
+    const [code] = await once(probe, "exit");
+    interruption.signal.throwIfAborted();
+    return code === 0;
+  } finally {
+    clearTimeout(timer);
+    for (const signal of signals) process.off(signal, interrupt);
+  }
 }
 
 export async function checkUpdates(file?: string, scheduled = false) {
@@ -199,31 +285,38 @@ export async function checkUpdates(file?: string, scheduled = false) {
     include: (app) => !scheduled || recent(app.lastOpenedAt),
   });
   const source = eligible.length ? await catalog(file) : undefined;
-  return withLease(stateHome(), () => {
+  return withAsyncLease(stateHome(), async () => {
     if (!due()) return { state: "skipped", reason: "not due" };
-    const reports = [];
+    const pending = [];
     for (const app of eligible) {
       if (!source) break;
       const { data, origin } = source;
       const target = { app: app.id, root: app.root };
       try {
         const { common } = rootOf(app.root);
-        reports.push(
-          withLease(common, () => {
-            if (git(app.root, ["status", "--porcelain"]))
-              return { ...target, skipped: "dirty" };
+        pending.push(
+          await withAsyncLease(common, async () => {
+            const dirty = () => git(app.root, ["status", "--porcelain"]);
+            if (dirty()) return { ...target, skipped: "dirty" };
             if (origin === "cache" || origin === "bundled")
               return { ...target, skipped: "offline" };
+            const repo = upstreamRepo(app.root)?.toLowerCase();
+            const listing = data.apps.find(
+              (a) => a.id === app.id && a.repo.toLowerCase() === repo,
+            );
+            if (listing) {
+              if (!(await originReachable(app.root)))
+                return { ...target, skipped: "offline" };
+              // The lease excludes other CLI writers, not edits in the working tree.
+              if (dirty()) return { ...target, skipped: "dirty" };
+            }
             const state = project(app.root).status();
-            const repo = upstreamRepo(app.root);
-            const latest = data.apps.find(
-              (a) =>
-                a.id === app.id && a.repo.toLowerCase() === repo?.toLowerCase(),
-            )?.base;
+            const latest = listing?.base;
             const upstream = latest ? latest !== app.base : "unverified";
             const mods = state.mods
               .filter(
                 (m) =>
+                  listing &&
                   m.alias &&
                   data.mods.some(
                     (row) =>
@@ -237,6 +330,7 @@ export async function checkUpdates(file?: string, scheduled = false) {
             const changes = [...(upstream === true ? ["app"] : []), ...mods];
             return {
               ...target,
+              repo: listing?.repo.toLowerCase(),
               commit: state.commit,
               upstream,
               ...(upstream === true && { current: app.base, latest }),
@@ -259,9 +353,17 @@ export async function checkUpdates(file?: string, scheduled = false) {
           }),
         );
       } catch (error) {
-        reports.push({ ...target, skipped: String(error) });
+        if (error instanceof Interrupted) throw error;
+        pending.push({ ...target, skipped: String(error) });
       }
     }
+    // Another app's probe can still be pending when an earlier origin changes.
+    const reports = pending.map((row) => {
+      if (!("repo" in row) || !row.repo) return row;
+      const { app, root, repo } = row;
+      const skipped = originProblem(root, repo);
+      return skipped ? { app, root, skipped } : row;
+    });
     const last = { checked: new Date().toISOString(), reports, warnings };
     const info = status();
     if (info.enabled)

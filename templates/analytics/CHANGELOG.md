@@ -9,6 +9,10 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 
 - Chart panels now have a View data option that shows the rows behind the chart, with a Chart/Data toggle in full screen.
 
+### Improved
+
+- The first chat after a quiet spell starts faster and still sees your dbt metrics.
+
 ## 2026-12-17
 
 ### Improved

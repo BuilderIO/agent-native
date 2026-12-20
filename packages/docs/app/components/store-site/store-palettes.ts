@@ -70,6 +70,14 @@ const choices = [
   preferred.figcraft,
 ] as const;
 
+// Eight independently scrollable Featured cards can sit above any Creative
+// pair. Reserve three more families for when the usual palette is exhausted.
+const extraThemes = [
+  pastel("butter", "from-[#fff3bf] to-[#ffe088] text-[#513408]"),
+  pastel("slate", "from-[#e7edf7] to-[#becddb] text-[#152637]"),
+  pastel("orchid", "from-[#f8ddff] to-[#e7b2f3] text-[#461552]"),
+];
+
 function hashId(id: string) {
   let hash = 0;
   for (const char of id)
@@ -113,6 +121,7 @@ export function themedTiles<T extends { id: string; app?: string }>(
       options.find((option) => option === choices[hash % choices.length]) ??
       options.at(hash % Math.max(1, options.length)) ??
       choices.find(available) ??
+      extraThemes.find(available) ??
       choices.find((option) => !row.has(option.family)) ??
       choices[0];
     row.add(theme.family);

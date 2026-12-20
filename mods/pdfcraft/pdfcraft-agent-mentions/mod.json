@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "pdfcraft-agent-mentions",
+  "app": "pdfcraft",
+  "title": "Agent mentions",
+  "description": "Tag @Claude or @ChatGPT in any PDF comment to summarize clauses, flag risks, or draft redlines in place.",
+  "summary": "Get a second opinion on a clause in the same comment thread.",
+  "base": "1955e5635f37405e001a086eb00f06762d3296a7",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Post a PDF comment or reply with @Claude or @ChatGPT. Use the commented passage as context and return the answer to that thread as a normal, undoable PDF reply. Leave other comments alone."
+  }
+}

@@ -1,5 +1,37 @@
 # @agent-native/dispatch
 
+## 0.43.23
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [68571b1]
+- Updated dependencies [b6f0277]
+- Updated dependencies
+  - @agent-native/toolkit@0.245.4
+  - @agent-native/agentkit@0.245.4
+  - @agent-native/design-system@0.245.4
+
+## 0.43.22
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.245.3
+  - @agent-native/design-system@0.245.3
+  - @agent-native/toolkit@0.245.3
+
+## 0.43.21
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.245.2
+  - @agent-native/design-system@0.245.2
+  - @agent-native/toolkit@0.245.2
+
 ## 0.43.20
 
 ### Patch Changes
@@ -1875,87 +1907,5 @@
 - Updated dependencies [25dc407]
 - Updated dependencies [6ba23d3]
   - @agent-native/toolkit@0.20.1
-
-## 0.36.2
-
-### Patch Changes
-
-- c7688dd: Give the chat-first rail one owner for active state so exactly one entry ever
-  reads as active. `activeAppId` alone could not distinguish "no surface resolved
-  yet" from "a nav surface is active with no app selected", so every app icon kept
-  its in-color active treatment whenever Search Chats, Scheduled, Integrations, or
-  New chat owned the main area. Search Chats was worse: it rendered outside the
-  tablist with hover-only styling and no `ChatFirstPrimaryTab` member, so it could
-  never show an active state at all.
-
-  `ChatFirstPrimaryTab` now includes `search`, `ChatFirstAppsRail` accepts
-  `activeTab`, and both the rail and the primary navigation derive their
-  active/inactive presentation from the shared `chatFirstActiveSurface`,
-  `chatFirstAppIconState`, and `chatFirstNavTabActive` helpers.
-
-- 97564cd: Add reusable AppSidebar in toolkit and core, support top-left configurable alpha badges, and update app layouts to match the new sidebar design.
-- 71e22e1: Add canonical cross-app and lifecycle tracking signals across templates.
-- 210c7d0: Keep Dispatch covered by the AgentKit framework changeset contract.
-- 048bbe1: Stop the usage dashboard from reporting zero spend for the signed-in user when usage rows carry no organization id. `token_usage.org_id` is filled from the request context, so recurring jobs, automations, and every row written before that column was populated are NULL, and the org-equality read filter hid them from a query already narrowed to that user. Unattributed rows are admitted only for the viewer's own usage; workspace roll-ups and admin-selected members keep strict organization equality, so unattributed spend is never claimed for an organization that cannot be shown to own it.
-- b9bda76: Prevent repeated transient inline submissions, allow inline frames to shrink to content, route workspace apps to their authenticated homes, preserve sibling-app navigation from chat handoffs, and coalesce active-run cursor updates.
-- Release all public npm packages with a patch version bump.
-- 4515fe2: Settings gets a top-level API keys tab for every app, with a provider-tile empty state and a "+ New" menu that searches the keys the app declares or adds a custom one; the Integrations tab becomes one alphabetical provider list (MCP, messaging platforms, and Email together) with Builder.io featured at the top, and the two tabs link to each other. The Dispatch Vault uses the same "+ New" key picker. OpenRouter, Google Gemini, Groq, Mistral, and Cohere keys are registered so they appear wherever keys are added.
-- 5c40943: Tell MCP hosts to route granted app requests through their existing Dispatch connection.
-- Updated dependencies [210c7d0]
-- Updated dependencies [743039f]
-- Updated dependencies [bd3e96e]
-- Updated dependencies [b83d472]
-- Updated dependencies [875f793]
-- Updated dependencies [97564cd]
-- Updated dependencies [64e6346]
-- Updated dependencies [64e6346]
-- Updated dependencies [a30a54d]
-- Updated dependencies [587297c]
-- Updated dependencies
-- Updated dependencies [210c7d0]
-- Updated dependencies [7a9238c]
-- Updated dependencies [ccad889]
-  - @agent-native/toolkit@0.20.0
-
-## 0.36.1
-
-### Patch Changes
-
-- b7c56a1: Settings → Integrations → Keys now reports the value each app actually uses and where it comes from (personal, workspace, Vault, or environment) instead of only the row it wrote itself, so keys synced from the Dispatch Vault no longer look unset. The "+ New" menu keeps a custom-key row visible and turns typed text into a custom key. The Dispatch Vault add/edit dialogs are key-first, and its access card explains how apps see Vault keys.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [35eb1e6]
-- Updated dependencies [4676e71]
-- Updated dependencies
-  - @agent-native/toolkit@0.19.7
-
-## 0.36.0
-
-### Minor Changes
-
-- 774e549: Add scoped DAU and WAU trends and tabbed Dispatch metrics navigation.
-- 46391ca: Store the rendered HTML/text body of every transactional email send alongside the existing send-log record, and show it in the Dispatch send log detail dialog so an org admin can see exactly what was sent, not just the redacted provider request. Magic links, password-reset/verification links, JWT-shaped tokens, and OTP/verification codes are redacted from the body before it is persisted, since `email_log` is org-admin readable. The list query never returns bodies (fetched lazily per row via a new `get-email-log-body` action once a row is opened), and the sandboxed HTML preview now carries a restrictive CSP so a body can't load remote tracking images/styles.
-
-### Patch Changes
-
-- b6bd189: Suppress telemetry for `+autoz` QA identities across the shared tracking paths.
-- 840cb6c: Add recipient, sender, and template inclusion and exclusion filters to the transactional email send log action and Dispatch controls.
-- 554c771: Keep share dialogs readable while additive migrations are pending, and let
-  ordinary iframe pages load cross-origin subresources. Improve new-project setup
-  and Slack identity recovery guidance. Keep Cloudflare Workers builds below the
-  static-header rule limit, allow local Ollama endpoints on local non-production
-  servers, surface provider-setting errors, keep one PGlite client across dev
-  reload realms, permit the optional terminal build in fresh scaffolds, and
-  clarify standalone deployment.
-- 4822dad: Preserve Vite assets for colliding workspace app ids and reconcile deployed app registry records.
-- Release all public npm packages with a patch version bump.
-- 934301f: Give Dispatch app cards a subtle surface and remove hover feedback from their non-clickable containers.
-- 4822dad: Restore Dispatch access for all authenticated organization members.
-- e89b114: Keep Google and email authentication as the only visible sign-in choices while optionally bootstrapping a Dispatch session and local cross-app session after sign-in. The handoff uses a short-lived, one-time server-side handle and preserves existing local accounts and cookies.
-- 6b397ca: Create and persist a Builder project from the starter template when no project ID is configured.
-- Updated dependencies [e8b291e]
-- Updated dependencies [4915b82]
-- Updated dependencies
-- Updated dependencies [3bde94f]
-  - @agent-native/toolkit@0.19.6
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

@@ -1,0 +1,59 @@
+import Cocoa
+let a=CommandLine.arguments
+let pid=Int32(a[1])!
+let app=NSRunningApplication(processIdentifier:pid)!
+let ax=AXUIElementCreateApplication(pid)
+func post(_ code:UInt16,_ flags:CGEventFlags){
+ for down in [true,false] {
+ let e=CGEvent(keyboardEventSource:nil,virtualKey:code,keyDown:down)!
+ e.flags=flags
+ if code==7 { var x:UniChar=120; e.keyboardSetUnicodeString(stringLength:1,unicodeString:&x) }
+ e.postToPid(pid)
+ }
+}
+let orig=try Data(contentsOf:URL(fileURLWithPath:"original"))
+let path="repo/pnpm-lock.yaml"
+let expected=Data([120])+orig
+func now()->Double {ProcessInfo.processInfo.systemUptime}
+typealias Capture = @convention(c) (CGRect,CGWindowListOption,CGWindowID,CGWindowImageOption)->Unmanaged<CGImage>?
+let capture=unsafeBitCast(dlsym(dlopen(nil,RTLD_NOW),"CGWindowListCreateImage"),to:Capture.self)
+let w=UInt32(a[2])!
+func frame()->CGImage{
+ let im=capture(.null,.optionIncludingWindow,w,[.boundsIgnoreFraming,.nominalResolution])!.takeRetainedValue()
+ return im.cropping(to:CGRect(x:0,y:0,width:min(760,im.width),height:200))!
+}
+func writeFrame(_ im:CGImage,_ name:String){
+ try! NSBitmapImageRep(cgImage:im).representation(using:.png,properties:[:])!.write(to:URL(fileURLWithPath:"\(a[3])/\(name).png"))
+}
+if a.count>4 {
+ let start=now()
+ var sampled=[(Double,CGImage)]()
+ repeat {
+ let im=frame()
+ sampled.append((now(),im))
+ usleep(45000)
+ } while now()-start<2.5
+ for (i,pair) in sampled.enumerated(){print(i,pair.0);writeFrame(pair.1,"l\(i)")}
+ exit(0)
+}
+let before=frame()
+var frames=[(Double,CGImage)]()
+let t=now()
+post(7,[])
+while now()-t<0.15 {
+ let im=frame()
+ frames.append((now()-t,im))
+ usleep(2000)
+}
+let s=now()
+post(1,.maskCommand)
+var success=false
+while now()-s<4 {
+ if let size=(try? FileManager.default.attributesOfItem(atPath:path))?[.size] as? Int,size==expected.count,
+ let data=try? Data(contentsOf:URL(fileURLWithPath:path)),data==expected {success=true;break}
+ usleep(2000)
+}
+fputs("save \(success) \((now()-s)*1000) delay \((s-t)*1000)\n",stderr)
+//print("save",success,(now()-s)*1000,"delay",(s-t)*1000)
+writeFrame(before,"before")
+for (i,pair) in frames.enumerated(){fputs("\(i) \(pair.0*1000)\n",stderr);writeFrame(pair.1,"f\(i)")}

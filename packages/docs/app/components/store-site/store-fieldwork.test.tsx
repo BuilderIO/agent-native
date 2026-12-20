@@ -1,0 +1,353 @@
+// @vitest-environment jsdom
+import { render, cleanup, within } from "@testing-library/react";
+import { afterEach, assert, it, expect } from "vitest";
+
+import { storeFieldwork } from "../../lib/store-fieldwork.server";
+import { alternatives } from "./store-alternatives-data";
+import { communityScore } from "./store-community-data";
+import { FieldFeedback, matchedTasks, WorkflowTrial } from "./store-fieldwork";
+import { GroupQuickReview } from "./store-quick-review";
+afterEach(cleanup);
+it("withholds scores for issue-only samples", () => {
+  const guide = alternatives.find((x) => x.slug === "finder");
+  assert.isDefined(guide);
+  const f = storeFieldwork("en-US", guide.slug);
+  assert.isDefined(f);
+  assert.isDefined(f.grid);
+  assert.isDefined(f.feedback);
+  const v = render(
+    <>
+      <GroupQuickReview guide={guide} group={f.grid} fieldwork={f} />
+      <FieldFeedback feedback={f.feedback} />
+    </>,
+  );
+  // oracle-change: Sample sizes stay in the feedback section, with no numeric score for issue-only samples.
+  const reports = v
+    .getAllByRole("link", { name: /Sentiment/ })
+    .find((el) => el.textContent.includes("—"));
+  assert.isDefined(reports);
+  expect(v.getByText(/28 reports/)).toBeTruthy();
+  expect(reports.getAttribute("href")).toBe("#reports");
+  // oracle-change: use the section name in navigation and headings.
+  expect(v.getByRole("heading", { name: "User feedback" }).id).toBe(
+    "sentiment",
+  );
+  expect(reports.textContent).not.toContain("/100");
+});
+
+it("separates support, elapsed time and sample size on the scorecard", () => {
+  const view = render(
+    <GroupQuickReview
+      group={{
+        apps: ["Alpha", "Beta", "Gamma"],
+        rows: [
+          {
+            id: "open",
+            name: "Open",
+            values: ["verified", "verified", "verified"],
+            note: "",
+            sources: [],
+          },
+          {
+            id: "save",
+            name: "Save",
+            values: ["unknown", "missing", "verified"],
+            note: "",
+            sources: [],
+          },
+          {
+            id: "edit",
+            name: "Edit",
+            values: ["partial", "mod", "verified"],
+            note: "",
+            sources: [],
+          },
+        ],
+      }}
+      fieldwork={{
+        trial: {
+          summary: "",
+          method: "",
+          images: [],
+          source: "",
+          runs: ["Alpha", "Beta", "Gamma"].map((app, i) => ({
+            app,
+            tasks: [
+              {
+                task: "Open a drawing",
+                ms: [400, 200, 300].map((t) => t * (i + 1)),
+              },
+            ],
+          })),
+        },
+        feedback: [
+          {
+            name: "Alpha",
+            period: "",
+            takeaway: "",
+            href: "",
+            sources: [{ label: "Forum", counts: [15, 4, 1] }],
+          },
+          {
+            name: "Beta",
+            period: "",
+            takeaway: "",
+            href: "",
+            sources: [
+              { label: "GitHub Issues", counts: [0, 1, 16] },
+              { label: "Forum", counts: [3, 0, 0] },
+            ],
+          },
+        ],
+      }}
+    />,
+  );
+  const [a, b, c] = view.getAllByRole("article").map((card) => within(card));
+  assert.isDefined(a);
+  assert.isDefined(b);
+  assert.isDefined(c);
+  // oracle-change: A single task cannot justify a speed grade.
+  expect(
+    [a, b, c].map(
+      (card) => card.getByLabelText("Feature coverage grade").textContent,
+    ),
+  ).toEqual(["B", "C", "A"]);
+  // oracle-change: An individual task belongs in the timing section, never in the grade slot.
+  for (const card of [a, b, c]) {
+    const performance = card.getByRole("link", { name: /Performance/ });
+    expect(performance.textContent).toBe("PerformanceView timings");
+    expect(performance.getAttribute("href")).toBe("#performance");
+  }
+  expect(
+    [a, b, c].map(
+      (card) => card.getByRole("link", { name: /Sentiment/ }).textContent,
+    ),
+  ).toEqual(["Sentiment85/100", "Sentiment—", "Sentiment—"]);
+});
+
+it("requires the same repeated task for every product in a speed comparison", () => {
+  const trial = storeFieldwork("en-US", "tldraw")?.trial;
+  assert.isDefined(trial);
+  // oracle-change: Only full PNG export and warm reload have six comparable pairs. Drawing was driver-bound.
+  expect(matchedTasks(["Excalidraw", "tldraw"], trial)).toEqual([
+    {
+      task: "Export 96 rectangles as PNG",
+      values: [expect.closeTo(545.304, 4), expect.closeTo(352.3785, 4)],
+    },
+    {
+      task: "Reload 96 rectangles from a warm cache",
+      values: [expect.closeTo(148.051, 4), expect.closeTo(260.7185, 4)],
+    },
+  ]);
+  expect(matchedTasks(["Excalidraw", "tldraw", "Miro"], trial)).toEqual([]);
+  expect(matchedTasks(["tldraw"], trial)).toEqual([]);
+  expect(
+    matchedTasks(["Excalidraw", "tldraw"], {
+      ...trial,
+      runs: trial.runs.map((run) => ({
+        ...run,
+        tasks: run.tasks.map((task) => ({ ...task, ms: task.ms.slice(0, 2) })),
+      })),
+    }),
+  ).toEqual([]);
+});
+it("keeps sources and feature cells aligned with the products in each English guide", () => {
+  for (const guide of alternatives) {
+    expect(storeFieldwork("es-ES", guide.slug)).toBeUndefined();
+    const grid = storeFieldwork("en-US", guide.slug)?.grid;
+    if (!grid) continue;
+    assert.isAtLeast(grid.rows.length, 1);
+    for (const row of grid.rows) {
+      assert.lengthOf(row.values, grid.apps.length);
+      assert.lengthOf(row.sources, grid.apps.length);
+      for (const url of row.sources)
+        assert.equal(new URL(url).protocol, "https:");
+    }
+  }
+});
+
+it.each([
+  // oracle-change: Both spreadsheet guides include the same four six-run Univer measurements.
+  ["word", ["3,235 / 4 of 6", "696.5 / 4 of 4"]],
+  [
+    "excel",
+    [
+      "1,928 / 4 of 7",
+      "4,145 / 4 of 6",
+      "795 / 4 of 4",
+      "780 / 4 of 4",
+      "65.05 / 6 of 6",
+      "64.55 / 6 of 6",
+      "120.35 / 6 of 6",
+      "69.55 / 6 of 6",
+    ],
+  ],
+  [
+    "powerpoint",
+    ["3,488 / 4 of 5", "20,538.5 / 4 of 9", "847 / 4 of 4", "811 / 4 of 4"],
+  ],
+  ["google-docs", ["2,043.5 / 2 of 7", "2,419.5 / 2 of 5", "696.5 / 4 of 4"]],
+  [
+    "google-sheets",
+    [
+      "2,663 / 4 of 4",
+      "780 / 4 of 4",
+      "65.05 / 6 of 6",
+      "64.55 / 6 of 6",
+      "120.35 / 6 of 6",
+      "69.55 / 6 of 6",
+    ],
+  ],
+] as const)(
+  "shows each %s task separately with verified attempts",
+  (slug, expected) => {
+    const data = storeFieldwork("en-US", slug);
+    assert.isDefined(data?.trial);
+    assert.isDefined(data.grid);
+    const view = render(
+      <WorkflowTrial trial={data.trial} names={data.grid.apps} />,
+    );
+    // oracle-change: Only matched tasks get a comparison chart. Separate timings have one median per task.
+    expect(view.getByRole("heading").textContent).toBe(
+      "Performance comparison",
+    );
+    // oracle-change: Only the new five-run local pairs share a scale. The older web runs stay separate.
+    const paired = ["excel", "word", "powerpoint"].includes(slug);
+    expect(view.queryAllByRole("figure")).toHaveLength(paired ? 1 : 0);
+    expect(view.container.querySelectorAll("[style*=width]")).toHaveLength(
+      paired ? 2 : 0,
+    );
+    for (const value of view.getAllByRole("definition")) {
+      expect(value.closest("details")).toBeNull();
+    }
+    expect(data.trial.local?.runs.map((run) => run.ms.length)).toEqual(
+      paired ? [5, 5] : undefined,
+    );
+    expect(view.container.textContent).toMatch(
+      paired
+        ? /Earlier web tests/
+        : /No task has three valid runs in every app|Times can’t be compared across apps/,
+    );
+    expect(
+      view.getAllByRole("term", { hidden: true }).map((el) => el.textContent),
+    ).toEqual(
+      data.trial.runs.flatMap(({ app, tasks }) =>
+        tasks.map(() => expect.stringContaining(app)),
+      ),
+    );
+    expect(
+      view
+        .getAllByRole("definition", { hidden: true })
+        .map((el) => el.textContent),
+    ).toEqual(
+      expected.map(
+        (pair) => pair.replace(" / ", " ms median") + " attempts verified",
+      ),
+    );
+  },
+);
+
+it("labels a scoped run once without listing it as missing", () => {
+  const trial = storeFieldwork("en-US", "tinypng")?.trial;
+  assert.isDefined(trial);
+  const view = render(
+    <WorkflowTrial names={["TinyPNG", "Squoosh"]} trial={trial} />,
+  );
+  expect(view.getByText(/No comparable timing for TinyPNG\./)).toBeTruthy();
+  expect(
+    view
+      .getAllByRole("term")
+      .some((el) => el.textContent.includes("Squoosh with Limit size")),
+  ).toBe(true);
+  expect(view.queryByRole("figure")).toBeNull();
+});
+
+it("shows only FilmCraft’s export results on the CapCut page", () => {
+  const trial = storeFieldwork("en-US", "capcut")?.trial;
+  assert.isDefined(trial);
+  const view = render(
+    <WorkflowTrial names={["CapCut", "FilmCraft"]} trial={trial} />,
+  );
+  expect(view.getByText(/No comparable timing for CapCut/)).toBeTruthy();
+  expect(view.getByRole("definition").textContent).toBe(
+    "2,725.49 ms median3 runs",
+  );
+  expect(view.queryByRole("figure")).toBeNull();
+  expect(view.container.querySelector("[style*=width]")).toBeNull();
+  expect(
+    view
+      .getByText(/2,725.49 ms · 2,719.87 ms · 4,249.72 ms/)
+      .closest("details"),
+  ).toBeTruthy();
+  expect(view.queryByText(/lower is faster/i)).toBeNull();
+  expect(view.container.querySelector("img")).toBeNull();
+  const details = view.getByText("Methodology").closest("details");
+  expect(details?.open).toBe(false);
+  expect(details?.textContent).toContain(trial.method);
+});
+
+it("keeps additional tasks outside a matched comparison and withholds invalid measurements", () => {
+  const trial = storeFieldwork("en-US", "tldraw")?.trial;
+  assert.isDefined(trial);
+  const names = ["Excalidraw", "tldraw"];
+  const view = render(
+    <WorkflowTrial
+      names={names}
+      trial={{
+        ...trial,
+        runs: trial.runs.map((run, i) => ({
+          ...run,
+          tasks: [
+            ...run.tasks,
+            { task: "Print", ms: i ? [0, 2, 3] : [1, 2, 3] },
+          ],
+        })),
+      }}
+    />,
+  );
+  const matched = view.getByRole("figure");
+  const separate = view.getByRole("term");
+  // oracle-change: Both matched tasks show two bars, with six submillisecond-precision samples per series.
+  expect(matched.querySelectorAll("[style*=width]")).toHaveLength(4);
+  const details = view.getByText("Methodology").closest("details");
+  const milliseconds = new Intl.NumberFormat("en-US", {
+    maximumFractionDigits: 2,
+  });
+  for (const { tasks } of trial.runs)
+    for (const { ms } of tasks) {
+      expect(ms).toHaveLength(6);
+      expect(details?.textContent).toContain(
+        ms.map((t) => milliseconds.format(t) + " ms").join(" · "),
+      );
+    }
+  expect(matched.textContent).toContain("Export 96 rectangles as PNG");
+  expect(matched.textContent).toContain(
+    "Reload 96 rectangles from a warm cache",
+  );
+  expect(matched.textContent).not.toContain("Print");
+  expect(separate.textContent).toContain("tldrawPrint");
+  expect(separate.textContent).not.toContain("Excalidraw");
+});
+
+it("leaves untimed checks in methodology without implying a speed result", () => {
+  const trial = storeFieldwork("en-US", "finder")?.trial;
+  assert.isDefined(trial);
+  const view = render(
+    <WorkflowTrial names={["Finder", "RustyFiles"]} trial={trial} />,
+  );
+  expect(view.getByText(/No reliable timings/)).toBeTruthy();
+  expect(view.queryByRole("figure")).toBeNull();
+  expect(
+    view.getByText("Methodology").closest("details")?.textContent,
+  ).toContain(trial.summary.replaceAll("**", ""));
+});
+
+it("keeps troubleshooting in sample totals without scoring it as user satisfaction", () => {
+  expect(
+    communityScore([
+      { label: "Super User", counts: [0, 0, 6] },
+      { label: "GitHub", counts: [4, 0, 0] },
+      { label: "Forum", counts: [15, 4, 1] },
+    ]),
+  ).toEqual({ score: 85, total: 30, issues: 10 });
+});

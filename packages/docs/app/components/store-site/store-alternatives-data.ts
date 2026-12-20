@@ -13,6 +13,8 @@ type ListedId = (typeof appGroups)[number]["ids"][number];
 
 // Include adjacent workflows only when the guide explains the narrower fit.
 const additionalMatches: Partial<Record<ListedId, string[]>> = {
+  excalidraw: ["tldraw"],
+  zed: ["Visual Studio Code"],
   mail: ["Gmail"],
   compositor: ["Pixelmator Pro"],
   stackedit: ["Notion"],
@@ -72,7 +74,7 @@ function buildComparisons() {
     for (const name of names) add(name, app);
   }
   const recommended: Record<string, string> = {
-    figma: "openpencil",
+    figma: "figcraft",
     outlook: "mailcraft",
   };
   const guides = Array.from(byProduct, ([slug, { name, apps }]): Comparison => {

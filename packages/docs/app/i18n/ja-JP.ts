@@ -2,11 +2,31 @@ import type { PluralLocaleMessages } from "./en-US";
 
 const jaJP = {
   alternatives: {
+    intro:
+      "作業に合うツールを探して、乗り換えで変わる点や Mod で追加できる機能を確認できます。",
+    linkTitle: "{{product}} の代替アプリ",
     hub: "オープンソースの代替アプリ",
     title: "{{product}} に代わるオープンソースアプリ",
     workflow: "できること",
     compare: "比較する",
+    diagram: {
+      title: "tldraw と Excalidraw の比較",
+      test: "クリップボードの互換性",
+      steps:
+        "どちらかのファイルを対応するエディターで開き、「Triage」の枠をドラッグしてみてください。2 本の矢印が一緒に動くはずです。Excalidraw から tldraw に 3 つの枠をコピーし、両方の図を保存して開き直しました。3 つのラベルはすべて残り、枠を 130 px 動かすと矢印も 2 本とも追従しました。",
+      colors: "塗りつぶしの色",
+      fix: "青、紫、緑の塗りつぶしが tldraw ではすべてグレーになりました。Excalidraw で塗りつぶしの色だけを変えて再度コピーすると、今度は 3 色を区別できました。色で状態を示す場合は、ラベルも残しておきましょう。",
+      original: "Excalidraw の元の図",
+      imported: "tldraw に貼り付けた後",
+      retry: "配色を変えた後",
+      files: "2 回目のファイルを両方ダウンロード",
+      method:
+        "Excalidraw 0.18.1 と tldraw 5.7.0 をローカルで実行し、ブラウザーでの貼り付けをシミュレートしました。結果はバージョンによって異なる場合があります。",
+      download: "{{file}} をダウンロード",
+    },
     trials: {
+      tldraw:
+        "チームでアイデアをさっと描くなら、エンドツーエンド暗号化に対応した Excalidraw のリアルタイム共同編集が便利です。複数の図を 1 つのファイルにまとめ、ページごとに整理するなら tldraw が向いています。",
       "google-docs":
         "WordCraft でコピーを開き、変更履歴を使って校正します。共同編集が必要なら、移行前にリアルタイムで編集できるか確認してください。",
       outlook:
@@ -33,7 +53,7 @@ const jaJP = {
       "google-sheets":
         "数式とフィルターを試しましょう。この版のUniverはExcelの入出力に対応していません。",
       "vs-code":
-        "テスト用のプロジェクトを開き、必要な拡張機能をOpen VSXで探しましょう。",
+        "VS Code (OSS) では Git とターミナルを同じウィンドウで使えます。必要な拡張機能は Open VSX で探せます。Apple シリコン搭載の Mac では、Vim の操作に対応した Lapce や、Swift で作られたネイティブ UI の CodeEdit も選べます。",
       warp: "ターミナルを分割し、両方で普段のショートカットを試しましょう。",
       "claude-code":
         "モデル提供元に接続し、小さな修正を頼んで差分を確認しましょう。",
@@ -118,10 +138,10 @@ const jaJP = {
       "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
   },
   store: {
-    cliTitle: "CLI やエージェントスキルを使う",
+    cliTitle: "エージェントでアプリをカスタマイズ",
     cliBody:
-      "ターミナルで Mod を検索、インストール、更新できます。コーディングエージェントに任せることもできます。",
-    cliSetup: "CLI とエージェントスキルを設定する",
+      "スキルを一度インストールすれば、アプリのダウンロード、Mod の適用、手元のコピーの起動をエージェントに依頼できます。",
+    cliSetup: "スキルと CLI のガイドを読む",
     cliTerminal: "ターミナル",
     cliSkills: "エージェントスキル",
     modsDescription:
@@ -139,6 +159,8 @@ const jaJP = {
         task: "ノートのフォルダーを Markdown で書き出す",
         workflow:
           "ページやスペースの横のメニューから Export Markdown を選びます。新しいフォルダーの保存先を選んで、テキストエディターで見出しやリストやコードブロックを確認します。ワークスペース全体なら Settings の Manage data から始めます。データベースと添付ファイルは AppFlowy に残ります。",
+        detailAlt:
+          "Markdown のファイルツリーの横に Release plan.md が開き、書き出したチェックリスト、展開計画の表、コードブロックが表示されています。",
         alt: "リリース計画とチェックリストと表の横にある Export Markdown コマンド。",
         link: "ノートのまとまりを書き出す方法について語る AppFlowy ユーザー",
       },
@@ -146,6 +168,8 @@ const jaJP = {
         task: "データベース図を README にコピーする",
         workflow:
           "DBeaver のデータベースナビゲーターで関連テーブルを選んで右クリックし、Copy Mermaid を選びます。貼り付ける前に生成された Markdown と図を見比べます。列が変わったら図をテキストとしてコードの隣で編集できます。",
+        detailAlt:
+          "DBeaver で顧客、注文、領収書の関係図と Mermaid コードが並び、クリップボードへのコピー完了を知らせるメッセージが表示されています。",
         alt: "Teams と projects と milestones が外部キーでつながり、横に Mermaid ソースがある画面。",
         link: "DBeaver に Mermaid 図を求めるリクエスト",
       },
@@ -160,6 +184,8 @@ const jaJP = {
         task: "スプレッドシートのセルを表として貼り付ける",
         workflow:
           "列見出しを含む範囲をコピーしてキャンバスに貼り付け、Table を選びます。セルをダブルクリックして Enter を押すとテキストを編集できます。計画が変わってもグリッド全体を動かせて、後でマイルストーンを1つ直せます。",
+        detailAlt:
+          "Excalidraw のキャンバスに貼り付けた 5 月のリリース計画表に、作業項目、担当者、マイルストーン、進捗状況が並んでいます。",
         alt: "Text と Table の選択肢が分かれてプロジェクト日程を表示する貼り付けダイアログ。",
         link: "編集できる表を求めた Excalidraw コミュニティのリクエスト",
       },
@@ -204,6 +230,8 @@ const jaJP = {
         task: "ボーカルフレーズ間の無音を除く",
         workflow:
           "オーディオ領域を右クリックして Strip silence を選びます。編集を適用する前に陰影の間隔を確認します。Threshold を下げれば小さな発音を残せて、Min gap を上げれば短い息を残せて、Fade を調整すれば切り口を柔らかくできます。残ったフレーズは他のトラックとタイミングが合います。",
+        detailAlt:
+          "openDAW で、ハーモニー、エレクトリックピアノ、ベース、ドラムの連続したトラックの上に、リードボーカルのクリップが 6 つに分かれて並んでいます。",
         alt: "Threshold と gap と fade のコントロールと並んで6つのフレーズに分かれたボーカル波形。",
         link: "録音クリップから休止を切り取る方法を語る Ableton ユーザー",
       },
@@ -211,6 +239,8 @@ const jaJP = {
         task: "アイコンセット全体で色をそろえる",
         workflow:
           "アイコンのフレームを選んで Edit → Merge shades を選びます。OpenPencil が表示される単色の塗りと輪郭を比べて、各グループで一番多い色を使います。背景に対して輪郭を確認します。わずかな違いが意図的なものなら1手順で統合を取り消せます。",
+        detailAlt:
+          "OpenPencil で選択した 6 つのアイコンの背景が、同じグレー（#404040）に統一されています。",
         alt: "チャコール色の背景と白い輪郭がそろった選択中のナビゲーションアイコン6つ。",
         link: "似た色を整理することについての Figma の議論",
       },
@@ -247,6 +277,8 @@ const jaJP = {
         task: "メモ付きでページあたり3枚のスライドを印刷する",
         workflow:
           "Download を開いて Print handouts を選びます。各 A4 ページにスライドのサムネール3枚と各スライドに罫線8行が組み合わされます。まず PDF で保存して小さなグラフのラベルを確認し、部屋用のコピーを印刷します。短い最終ページにも書く余白が同じようにあります。",
+        detailAlt:
+          "Open Slide のスライド「Product Launch Brief」の上に書き出しメニューが開き、Print handouts が強調表示されています。",
         alt: "各スライドの下に8行の罫線があり、左にスライドサムネールと右にメモの余白がある配布資料ページ2枚。",
         link: "手書きメモの余白を残す方法について語る PowerPoint ユーザー",
       },
@@ -254,6 +286,8 @@ const jaJP = {
         task: "両面 PDF スキャンで白紙の裏面を見つける",
         workflow:
           "Edit → Pages → Find blank pages を選びます。PDFCraft がスキャンをローカルで確認し、白紙らしきものを選びます。選ばれたサムネールに薄い署名や鉛筆の跡や短い最終段落がないか見ます。残したいページの選択を外してから残りをまとめて削除します。",
+        detailAlt:
+          "PDFCraft で注文書のサンプルと白紙のスキャン画像が並び、サムネイルパネルでは 2、4、6 ページが選択されています。",
         alt: "PDF ページのサムネールメニューにある Find blank pages コマンド。",
         link: "スキャンでの白紙ページの扱いを語る Acrobat ユーザー",
       },
@@ -261,15 +295,32 @@ const jaJP = {
         task: "周波数分離で質感とトーンを分ける",
         workflow:
           "8-bit RGB 写真で表示中のピクセルレイヤーを選んで Image → Separate texture を選びます。Tone プレビューで細部が消えて大きな輪郭に鋭さが残るまで Radius を上げます。Texture に切り替えて細部を確認し、適用後に2レイヤーを別々にレタッチします。",
+        detailAlt:
+          "PhotoCraft に柑橘類の写真が表示され、元の背景の上にある Frequency Separation グループに Texture と Tone のレイヤーが並んでいます。",
         alt: "オレンジの皮の拡大と Tone プレビューと3ピクセルの分離半径。",
         link: "Photoshop での周波数分離を語るレタッチャー",
+      },
+      "excalidraw-tidy-diagram": {
+        task: "入り組んだフローチャートを整える",
+        workflow:
+          "図形と矢印を選択し、図形を右クリックして「Tidy diagram」を選びます。矢印の接続を保ったまま分岐先が横に並びます。ロックした図形は移動しません。「元に戻す」で元の配置に戻せます。",
+        beforeAlt: "分岐先の高さがそろわず、Worker が左にずれています。",
+        alt: "Request の下に Cache と Auth が並び、どちらも Queue を経て Worker につながっています。ロックした枠は右側に残っています。",
+      },
+      "svgedit-merge-shades": {
+        task: "SVG のよく似た塗りの色をまとめる",
+        workflow:
+          "SVG-Edit のメニューから「Merge shades」を選びます。プレビューを確認し、区別しておきたい単色の塗りはチェックを外します。Merge で選んだグループを適用し、Esc でキャンセルします。元に戻す操作 1 回ですべての色が戻ります。",
+        beforeAlt:
+          "プレビューで青い図形 4 個、緑の図形 2 個、赤い図形 3 個がそれぞれまとまっています。",
+        alt: "SVG-Edit に 9 個の図形を処理したと表示され、オレンジと紺の長方形は元の色のままです。",
       },
       "squoosh-limit-size": {
         task: "JPEG を 200 KB の制限に圧縮する",
         workflow:
-          "MozJPEG を選んで Limit size に 200 KB と入れて Fit をクリックします。結果のファイルサイズを確認し、毛のような細部で仕切りを動かします。画像が柔らかすぎる場合は先にリサイズしてから再び合わせてダウンロードします。",
-        alt: "200 KB を目標に圧縮前後のレッサーパンダの写真を比べる Squoosh。",
-        link: "JPEG アップロード制限を満たす方法について語る Photoshop ユーザー",
+          "MozJPEG を選び、Limit size に 200 KB と入力して Fit をクリックします。この写真では画質が 75 から 17 に、ファイルサイズが 862,478 バイトから 198,558 バイトになりました。境界線を毛並みの上で動かして細部を確認します。最低画質でも上限を超える場合は、画像の縦横のサイズを小さくして再試行してください。",
+        beforeAlt: "画質 75 の JPEG は 200 KB を超えています。",
+        alt: "同じ写真が画質 17 で 200 KB 未満になりました。",
       },
       "univer-compare-sheets": {
         task: "スプレッドシートの2バージョンを比べる",
@@ -282,6 +333,8 @@ const jaJP = {
         task: "数式を入力元までさかのぼる",
         workflow:
           "合計を選んで Formulas → Audit formulas を選びます。サイドバーで中間値を見て、最初におかしい結果を探します。Precedents をたどって数式に効くセルを見て、Dependents で修正が効く他の合計も確認します。",
+        detailAlt:
+          "Univer で F9 の予備費の数式をたどると、各プロジェクトの小計と 7.5% の料率が参照元として表示され、F9 を参照する予算総額が強調表示されています。",
         alt: "数式と結果の横で計算に使うセルがハイライトされた売上予測。",
       },
       "univer-match-names": {
@@ -313,6 +366,8 @@ const jaJP = {
         task: "書式ノイズなしでコード差分を読む",
         workflow:
           "ローカル編集のあるファイルを開き、Zed のタスクランナーから Compare syntax を実行するか ⌥⇧⌘D を押します。Git HEAD と比べて変更を確認します。フォーマッターがファイル全体を折り返しても変更された計算が目立ちます。このタスクはインストールされれば Difftastic を使います。",
+        detailAlt:
+          "Zed で 57 行の書式変更を除外すると、pricing.ts の構文に変更はないと表示されます。",
         alt: "変更された式を切り分ける構文比較の上に TypeScript ファイルがある画面。",
         link: "Difftastic サポートを求める Zed ユーザー",
       },
@@ -334,6 +389,8 @@ const jaJP = {
         task: "縦タブ一覧で開いているエディターを見つける",
         workflow:
           "サイドバーの Tabs ビューを開き、Filter open tabs にファイル名の一部と入力します。結果はエディターごとにまとまるので、index.ts という2ファイルを所属グループで区別できます。項目を選ぶとファイルに戻ります。",
+        detailAlt:
+          "縦型の Tabs サイドバーでは 6 ファイルがエディターのペイン別に整理され、orbit.ts と planets.ts が左右に並んで開いています。",
         alt: "アクティブファイルの横で2つのエディターグループに分かれた開いている TypeScript ファイルの縦一覧。",
       },
       "excalidraw-export-grid": {
@@ -463,7 +520,7 @@ const jaJP = {
       "svgedit-select-matching-paint":
         "グラデーションや継承スタイルには触れず、同じ単色の塗りまたは線を持つロックされていない表示図形を選択します。",
       "svgedit-merge-shades":
-        "パレットからほぼ同じ単色塗りをプレビューし、1 回の元に戻す操作で統合します。",
+        "似た塗りの色をプレビューで確認して、まとめる色を選べます。変更は一度に元に戻せます。",
       "graphviz-trace-branch":
         "描画されたノードを右クリックすると、DOT ソースを書き換えずに到達不能なノードを暗く表示します。Escape キーで解除します。",
       "graphviz-shortest-route":
@@ -596,22 +653,37 @@ const jaJP = {
         after: "更新された字幕と録音、取り消しボタン",
       },
     },
+    freeAlternative: "{{product}} に代わる無料のオープンソースアプリ",
+    excalidrawIntro:
+      "共有ホワイトボードにフローチャートを描けます。「Tidy diagram」を追加してつながった図形を整列させたり、スプレッドシートのセルを編集可能な表として貼り付けたりできます。",
+    otherAlternatives: "{{product}} に代わるその他のアプリ",
+    openpencilIntro:
+      ".fig ファイルを開き、手元の端末でレイヤーを編集できます。Agent-Native で OpenPencil に Mod を追加すると、フォントを割り当て直したり、レイヤー間の距離を表示したりできます。",
+    figcraftIntro:
+      "作成した画面をつないで、クリックできるプロトタイプを作成できます。Agent-Native で FigCraft に Mod を追加すると、タップ領域が小さすぎる箇所を見つけたり、長いラベルが収まるか試したりできます。",
+    photocraftIntro:
+      "レイヤーとマスクを使って写真を編集できます。Agent-Native で PhotoCraft に仕切り線を追加すると、線をドラッグして編集中の写真を以前のバージョンと見比べられます。",
     modDetail: {
-      alternativeTitle: "{{product}} の代替ソフト",
+      about: "{{app}} について",
+      more: "{{app}} のその他の Mod",
+      alternativeInfo:
+        "{{app}} は {{product}} に代わるオープンソースのアプリです。無料でダウンロードし、Agent-Native でカスタマイズできます。",
+      appInfo:
+        "{{app}} を無料でダウンロードし、Agent-Native でカスタマイズできます。",
+      get: "Agent-Native で入手",
+      selectMod: "{{app}} のページで Mod から「{{name}}」を選びます。",
       narrationExample:
         "拡大画像は、サンプル字幕と模擬音声を使って Narration パネルだけを表示したものです。",
       before: "変更前",
       after: "変更後",
       figcraft:
-        "「View → Panels」で「Classic UI」を選びます。左側でレイヤーを選択し、右側で塗りを調整します。同じメニューから元の表示に戻しても、キャンバス上の配置は変わりません。",
+        "「View → Panels」で「Classic UI」を選びます。左側でレイヤーを選択し、右側で塗りを調整します。同じメニューから元の表示に戻しても、キャンバス上の配置は変わりません。 ツールバーがコンパクトに表示される場合は、エディターの幅を広げてください。",
       pdfcraft:
         "OCR Verify で埋め込みテキストと新しいスキャン結果を比較します。請求書番号はそのままにし、修正した合計金額を選んで変更を適用します。",
       hyperframes:
         "「Narration」で字幕を選び、その行を編集してから録音を選びます。両方のテイクを聴き、新しいテイクが次のキューまでに収まるか確認します。変更を適用すると、テキストと音声が同時に更新されます。",
-      alternative: "{{product}} に代わる無料のオープンソースアプリ {{app}}",
       toolbarDiscussion: "Figma ユーザーが上部ツールバーを望む理由",
-      customize:
-        "Agent-Native で「Get」を 1 回クリックしてインストールを開始します。その後、変更したい点をエージェントに伝えましょう。",
+      host: "{{app}} 用の Mod",
     },
     storeName: "ストア",
     discover: "見つける",
@@ -671,6 +743,7 @@ const jaJP = {
     pickerMod: "ページ上で変更したい要素をエージェントに指定。",
     cornersMod: "ボタンや入力欄の角を四角くします。",
     scrollMod: "スクロールバーをつかみやすくします。",
+    craftTagline: "{{product}} に代わるオープンソースアプリ",
     summaries: {
       opendesign: "プロトタイプに直接コメントを付けられます。",
       pireel: "Mac で動画と字幕を編集できます。",
@@ -679,24 +752,26 @@ const jaJP = {
       audacity: "複数の音声トラックをオフラインで録音、編集できます。",
       "chrome-devtools": "Chromium でローカルのウェブページを調査できます。",
       codeedit: "Swift 製のネイティブエディターでプロジェクトを編集できます。",
-      compositor: "拡大縮小できるキャンバス上に画像を重ねて配置できます。",
-      helio: "ピアノロールで MIDI パートを作成できます。",
+      compositor:
+        "無料のオープンソースエディターでレイヤーを使って画像を編集できます。",
+      helio: "珍しい音階を扱えるオープンソースの音楽シーケンサーです。",
       immich: "Linux x64 で写真や動画をローカルに整理できます。",
-      lapce: "内蔵の Vim 操作でコードを編集できます。",
-      musescore: "楽譜を書いて各パートを試聴できます。",
-      opendaw: "クリップを並べてトラックをミックスできます。",
-      rustyfiles: "リストやタイルでファイルを閲覧できます。",
+      lapce: "Rust で書かれた高速なエディターでコードを編集できます。",
+      musescore: "楽譜を書くための無料のオープンソースソフトウェアです。",
+      opendaw: "登録不要の無料オープンソーススタジオで音楽を作れます。",
+      rustyfiles: "Rust で書かれた高速なファイルマネージャーです。",
       storybook: "ローカルの Storybook でコンポーネントを確認できます。",
       appflowy: "ノートとデータベースでプロジェクトを計画。",
-      dbeaver: "データベースを検索してテーブルを確認。",
+      dbeaver: "1 つの無料ツールで、ほぼあらゆるデータベースにクエリできます。",
       posthog: "PostHogのダッシュボードを表示。",
       plannotator: "計画に注釈を付けて変更をレビュー。",
-      hyperframes: "HTMLで作ったアニメーションをプレビュー。",
+      hyperframes: "HTML と CSS をローカルでレンダリングして動画にできます。",
       clips: "画面を録画して手順を共有。",
       design: "無限のキャンバスでアプリを作成。",
       mail: "いつもの Gmail でメールを読んで返信できます。",
       calendar: "お使いの Google カレンダーと同期できます。",
-      "super-productivity": "タスクを計画し、作業時間を記録。",
+      "super-productivity":
+        "アカウント不要で、オフラインでもタスクを計画し時間を記録できます。",
       readest: "電子書籍を読み、ハイライトやメモを追加。",
       marimo: "リアクティブな Python ノートブックでデータを分析。",
       drawdb: "データベースのテーブルを設計し、SQL を生成。",
@@ -725,7 +800,7 @@ const jaJP = {
       stencilcraft: "カット用の型紙を作成。",
       opencode: "好みの AI モデルでコードを作成・編集できます。",
       t3: "コーディングエージェントとプロジェクトを管理。",
-      excalidraw: "共有ホワイトボードに描画。",
+      excalidraw: "手描き風のホワイトボードで図をスケッチできます。",
       mermaid: "文章をフローチャートやシーケンス図に変換。",
       squoosh: "画像を圧縮して画質を比較。",
       jsoncrack: "JSONをグラフで操作。",
@@ -736,32 +811,31 @@ const jaJP = {
       memos: "プライベートなノートにすばやくメモ。",
       "open-webui":
         "接続したAIモデルと、プライベートなワークスペースでチャット。",
-      zen: "縦型タブと分割ビューのワークスペースでブラウズ。",
+      zen: "ワークスペースと分割表示を備えた Firefox ベースのブラウザです。",
       syncthing: "フォルダを他のデバイスとプライベートに同期。",
       openslide:
         "Reactでインタラクティブなデッキを作り、同じプロジェクトからプレゼン。",
-      brave: "トラッカーをブロックし、読んでいるページについて Leo に質問。",
+      brave:
+        "広告とトラッカーをブロックして、より速くプライベートに閲覧できます。",
       univer:
-        "スプレッドシートを作り、選択したセルについてエージェントに質問。",
-      mailspring: "キーボード中心の受信トレイで複数アカウントのメールを読む。",
-      "code-server":
-        "Open VSX拡張機能とプライベートなプロファイルでローカルプロジェクトを編集。",
-      zed: "独立したプロファイルのネイティブなGPU高速化エディターでコードを編集。",
-      ghostty: "分割とタブに対応した高速なネイティブターミナルを実行。",
+        "オープンソースのエンジン上に作られたスプレッドシートを編集できます。",
+      mailspring: "複数アカウントのメールを 1 つの高速な受信トレイで読めます。",
+      "code-server": "ブラウザのタブで VS Code を実行できます。",
+      zed: "高性能なオープンソースのコードエディターです。",
+      ghostty:
+        "ネイティブなインターフェースの、高速な GPU アクセラレーション対応ターミナルです。",
       openclaw:
-        "Control UI付きのプライベートなローカルエージェントワークスペースを実行。",
+        "自分のコンピューターで動くオープンソースの AI アシスタントです。",
       markmap:
         "Markdownのアウトラインをインタラクティブなマインドマップに変換。",
-      worldmonitor:
-        "公開ニュースダッシュボードを閲覧。設定は閉じるとリセット。",
+      worldmonitor: "世界のニュースやできごとを 1 つのライブマップで追えます。",
       openpencil:
-        "Figmaファイルを編集可能なレイアウトに変換し、Reactコードを書き出し。",
-      sculta:
-        "Webと印刷用の3Dパーツをモデリングし、.glb、.stl、.stepで書き出し。",
+        "ローカルのキャンバスで画面や .fig ファイルをデザインできます。",
+      sculta: "3D パーツをモデリングして GLB、STL、STEP で書き出せます。",
       comfyui: "ノードで画像ワークフローを構築。",
       pixelorama: "ドット絵を描き、スプライトを1コマずつアニメーション。",
       opencut:
-        "クリップをトリミングし、動画、音声、タイトルをタイムラインに配置。",
+        "タイムラインで動画を編集でき、ファイルはデバイスに保存されます。",
     },
   },
   siteContent: {
@@ -3017,13 +3091,52 @@ const jaJP = {
     },
   },
   downloadPage: {
+    getApp: "{{app}} を入手",
+    alreadyInstalled: "Agent-Native はインストール済みですか？",
+    makeMod: "自分だけの Mod を作る",
+    pickModApp: "「Mod」を開き、{{app}} で「Mod を作成」を選びます。",
+    pickMod: "「Mod」を開き、「Mod を作成」から対応アプリを選びます。",
+    describeMod: "変更内容をエージェントに伝え、保存する前に試してみましょう。",
+    openMods: "Mod を開く",
+    setupApp: "{{app}} を設定",
+    setupIntro:
+      "Agent-Native で {{app}} をインストールし、好みに合わせてカスタマイズできます。",
+    chooseInstaller: "インストーラを選択",
+    openInstaller: "Agent-Native をインストール",
+    continueApp: "{{app}} で続ける",
+    returnHere:
+      "インストールが完了したら、ここに戻ってストアで {{app}} を開いてください。",
+    otherDownloads: "その他のダウンロード",
+    chooseMac:
+      "Mac の Apple メニューから「この Mac について」を選ぶと、チップを確認できます。",
+    downloading: "Agent-Native をダウンロード中",
+    mobileTitle: "パソコンで続ける",
+    shareDesktop: "ダウンロードリンクを共有",
+    emailTitle: "パソコン版 Agent-Native を入手",
+    emailHint:
+      "メールアドレスを入力すると、パソコン用のダウンロードリンクが届きます。",
+    emailSend: "リンクをメールで受け取る",
+    emailSent: "受信トレイでダウンロードリンクをご確認ください。",
+    emailError:
+      "リンクを送信できませんでした。しばらくしてからもう一度お試しください。",
+    emailBusy: "送信中…",
+    emailLimit:
+      "リクエストが多すぎます。しばらくしてからもう一度お試しください。",
+    emailAddress: "メールアドレス",
+    afterInstall: "インストール後",
+    findApp: "ストアで {{app}} を探す",
+    notAvailable: "提供なし",
+    cached: "保存済みのバージョン {{version}} を表示しています。",
     getNotified: "通知を受け取る",
     title: "Agent-Native をダウンロード",
     body: "Appleシリコン搭載のMacで利用できます。Windows版またはLinux版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
     bodyWithIntel:
       "AppleシリコンまたはIntel搭載のMacで利用できます。Windows版またはLinux版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
     bodyWithLinux:
-      "MacとLinuxで利用できます。Windows版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
+      "{{mac}}とLinuxで利用できます。Windows版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
+    bodyAvailable: "{{platforms}} でご利用いただけます。",
+    installWindows:
+      "ダウンロードした .exe ファイルを開き、インストーラーの指示に従ってください。",
     installLinux:
       "ダウンロードした .AppImage ファイルを chmod +x で実行可能にしてから起動してください。",
     joined: "登録が完了しました。リリース時にメールでお知らせします。",
@@ -3052,6 +3165,10 @@ const jaJP = {
         primaryIntel: "Intel 向けをダウンロード",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      windows: {
+        primary: "Windows (x64) 向けをダウンロード",
+        primaryArm64: "Windows (arm64) 向けをダウンロード",
       },
       linux: {
         primary: "Linux (x64) 向けをダウンロード",

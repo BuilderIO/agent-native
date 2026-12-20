@@ -97,7 +97,7 @@ export const apps: App[] = [
     category: "Photography",
     source: "https://github.com/immich-app/immich",
     url: "",
-    icon: "immich.svg",
+    icon: "immich.jpg",
   },
   {
     id: "lapce",
@@ -589,7 +589,7 @@ export const apps: App[] = [
   },
   {
     id: "code-server",
-    name: "VS Code (Open Source)", // i18n-ignore: upstream product name
+    name: "VS Code (OSS)", // i18n-ignore: upstream product name
     category: "Development",
     source: "https://github.com/coder/code-server",
     url: "",
@@ -1071,20 +1071,25 @@ const compactOnly = new Set([
   "clips",
   "storybook",
 ]);
-export function canPromote(appId: string) {
+export function supportsLargeCards(appId: string) {
   return !compactOnly.has(appId);
 }
-export const featuredApps = appsById([
+
+// A branded app can show artwork on its own page, but stays a row in discovery.
+export function canPromote(appId: string) {
+  return !Object.hasOwn(firstPartyNames, appId) && supportsLargeCards(appId);
+}
+export function eligibleApp(app: App) {
+  return canPromote(app.id) && appScreenshots(app).length > 0;
+}
+
+// Keep compact rows and related links in editorial order, independent of
+// which eight apps lead the prerendered carousel.
+export const homeCatalog = appsById([
   "excalidraw",
   "photocraft",
   "hyperframes",
   "figcraft",
-]).filter(eligibleApp);
-
-export function eligibleApp(app: App) {
-  return canPromote(app.id) && appScreenshots(app).length > 0;
-}
-export const homeRows = appsById([
   "zen",
   "openpencil",
   "ghostty",
@@ -1100,7 +1105,22 @@ export const homeRows = appsById([
   "dbeaver",
   "drawdb",
   "brave",
-]);
+]).filter(eligibleApp);
+
+export const featuredApps = appsById([
+  "excalidraw",
+  "photocraft",
+  "hyperframes",
+  "figcraft",
+  "t3",
+  "appflowy",
+  "opencode",
+  "drawdb",
+]).filter((app) => homeCatalog.includes(app));
+
+export const homeRows = homeCatalog.filter(
+  (app) => !featuredApps.includes(app),
+);
 
 const craft = (app: App) => app.id.endsWith("craft");
 export function mixApps(list: App[]) {
@@ -1130,8 +1150,7 @@ export function mixApps(list: App[]) {
 }
 export function relatedApps(app: App) {
   const group = groupForApp(app);
-  const picks = [...featuredApps, ...homeRows];
-  const sibling = [...picks, ...storeApps].find(
+  const sibling = [...homeCatalog, ...storeApps].find(
     (candidate) =>
       candidate.id !== app.id &&
       groupForApp(candidate) === group &&
@@ -1139,7 +1158,7 @@ export function relatedApps(app: App) {
   );
   const related = sibling ? [sibling] : [];
   const seen = new Set([group]);
-  for (const pick of picks) {
+  for (const pick of homeCatalog) {
     const category = groupForApp(pick);
     if (!eligibleApp(pick) || seen.has(category)) continue;
     seen.add(category);

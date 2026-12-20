@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-19",
+  "cpu": "Apple M4 Max",
+  "platform": "macOS 27.2 arm64",
+  "MiB": 10,
+  "endpoint": "Launch request to first observed file access time change",
+  "versions": {
+    "VS": "1.148.0",
+    "Zed": "1.33.0",
+    "CodeEdit": "0.3.6",
+    "Lapce": "0.4.6"
+  },
+  "runs": [
+    {
+      "app": "Lapce",
+      "ms": 173.3,
+      "warmup": true
+    },
+    {
+      "app": "VS",
+      "ms": 1012.85,
+      "warmup": true
+    },
+    {
+      "app": "Zed",
+      "ms": 1700.04,
+      "warmup": true
+    },
+    {
+      "app": "CodeEdit",
+      "ms": 1519.94,
+      "warmup": true
+    },
+    {
+      "app": "VS",
+      "ms": 1046.98,
+      "warmup": false
+    },
+    {
+      "app": "Zed",
+      "ms": 273.16,
+      "warmup": false
+    },
+    {
+      "app": "CodeEdit",
+      "ms": 180.33,
+      "warmup": false
+    },
+    {
+      "app": "Lapce",
+      "ms": 169.59,
+      "warmup": false
+    },
+    {
+      "app": "Zed",
+      "ms": 231.79,
+      "warmup": false
+    },
+    {
+      "app": "CodeEdit",
+      "ms": 191.64,
+      "warmup": false
+    },
+    {
+      "app": "Lapce",
+      "ms": 171.36,
+      "warmup": false
+    },
+    {
+      "app": "VS",
+      "ms": 1030.94,
+      "warmup": false
+    },
+    {
+      "app": "CodeEdit",
+      "ms": 200.11,
+      "warmup": false
+    },
+    {
+      "app": "Lapce",
+      "ms": 158.07,
+      "warmup": false
+    },
+    {
+      "app": "VS",
+      "ms": 1021.17,
+      "warmup": false
+    },
+    {
+      "app": "Zed",
+      "ms": 277.16,
+      "warmup": false
+    },
+    {
+      "app": "Lapce",
+      "ms": 154.99,
+      "warmup": false
+    },
+    {
+      "app": "VS",
+      "ms": 989.02,
+      "warmup": false
+    },
+    {
+      "app": "Zed",
+      "ms": 267.31,
+      "warmup": false
+    },
+    {
+      "app": "CodeEdit",
+      "ms": 205.52,
+      "warmup": false
+    },
+    {
+      "app": "CodeEdit",
+      "ms": 201.21,
+      "warmup": false
+    },
+    {
+      "app": "Zed",
+      "ms": 308.55,
+      "warmup": false
+    },
+    {
+      "app": "VS",
+      "ms": 1023.96,
+      "warmup": false
+    },
+    {
+      "app": "Lapce",
+      "ms": 200.57,
+      "warmup": false
+    }
+  ],
+  "medians": {
+    "VS": 1023.96,
+    "Zed": 273.16,
+    "CodeEdit": 200.11,
+    "Lapce": 169.59
+  }
+}

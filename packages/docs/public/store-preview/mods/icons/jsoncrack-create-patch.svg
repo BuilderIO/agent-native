@@ -1,11 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2=".5" y2="1">
-      <stop stop-color="#10b981"/>
-      <stop offset="1" stop-color="#047857"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="15" fill="url(#g)"/>
-  <path d="M22 18c-4 0-5 2-5 6v4c0 2-1 4-4 4 3 0 4 2 4 4v4c0 4 1 6 5 6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M35 24h14M42 17v14M35 42h14" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs><linearGradient id="g" x1=".16" x2=".87" y2="1"><stop stop-color="#46567a"/><stop offset=".58" stop-color="#1d2640"/><stop offset="1" stop-color="#0c1226"/></linearGradient><linearGradient id="c" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8ecff"/></linearGradient><radialGradient id="h" cx=".25" cy=".1" r=".8"><stop stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#g)"/><rect width="64" height="64" rx="15" fill="url(#h)"/>
+  <rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
+  <path d="M20 26C26 26 24 18 31 18M20 26C26 26 24 38 31 38" fill="none" stroke="#8795c4" stroke-width="2"/><path d="M45 38h4" stroke="#6ee7a0" stroke-width="2" stroke-dasharray="2 2"/>
+<rect x="6" y="21" width="16" height="14" rx="5" fill="#0a0f33" fill-opacity="0.35"/><rect x="6" y="19" width="16" height="14" rx="5" fill="#fff"/><rect x="9.5" y="24" width="9" height="3" rx="1.5" fill="#3a4a80" fill-opacity="1"/><rect x="30" y="13" width="16" height="14" rx="5" fill="#0a0f33" fill-opacity="0.35"/><rect x="30" y="11" width="16" height="14" rx="5" fill="#fff"/><rect x="33.5" y="16" width="9" height="3" rx="1.5" fill="#8795c4" fill-opacity="1"/>
+<rect x="30" y="31" width="19" height="14" rx="5" fill="#6ee7a0" fill-opacity=".18" stroke="#6ee7a0" stroke-width="1.600" stroke-dasharray="3 2.400"/><path d="M36 38h7M39.500 34.500v7" stroke="#6ee7a0" stroke-width="2.400"/>
+<rect x="38" y="48" width="19" height="9" rx="4.500" fill="#ff6b81" fill-opacity=".9"/><path d="M43 52.500h9" stroke="#fff" stroke-width="2.400"/>
 </svg>

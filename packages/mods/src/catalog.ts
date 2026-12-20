@@ -46,7 +46,8 @@ export interface Listing {
 }
 export interface Catalog {
   schemaVersion: 1;
-  desktop: string;
+  desktop?: string;
+  repository?: "BuilderIO/agent-native";
   apps: App[];
   mods: Listing[];
 }
@@ -61,7 +62,10 @@ export function catalogData(input: unknown) {
   );
   const data = input as Catalog;
   check(
-    oid(data.desktop) && Array.isArray(data.apps) && Array.isArray(data.mods),
+    (data.repository === "BuilderIO/agent-native" ||
+      (data.desktop && oid(data.desktop))) &&
+      Array.isArray(data.apps) &&
+      Array.isArray(data.mods),
     "Invalid catalog",
   );
   const ids = new Set<string>();
@@ -197,14 +201,20 @@ export function listing(data: Catalog, ref: string) {
 }
 export async function payload(data: Catalog, path: string, digest: string) {
   const file = join(stateHome(), "objects", digest);
+  const bundled = new URL("./objects/" + digest, import.meta.url);
   const text = existsSync(file)
     ? read(file)
-    : await download(
-        "https://raw.githubusercontent.com/BuilderIO/agent-native-desktop/" +
-          data.desktop +
-          "/agent-native/mods/" +
-          path,
-      );
+    : existsSync(bundled)
+      ? readFileSync(bundled, "utf8")
+      : await download(
+          data.repository === "BuilderIO/agent-native"
+            ? "https://raw.githubusercontent.com/BuilderIO/agent-native/main/mods/" +
+                path
+            : "https://raw.githubusercontent.com/BuilderIO/agent-native-desktop/" +
+                data.desktop +
+                "/agent-native/mods/" +
+                path,
+        );
   check(hash(text) === digest, "Digest mismatch for " + path);
   if (!existsSync(file)) atomic(file, text);
   return text;
@@ -237,10 +247,12 @@ export async function fromStore(data: Catalog, ref: string) {
     manifest,
     patch,
     source:
-      "BuilderIO/agent-native-desktop/agent-native/mods/" +
-      path +
-      "@" +
-      data.desktop,
+      data.repository === "BuilderIO/agent-native"
+        ? "BuilderIO/agent-native/mods/" + path + "@main"
+        : "BuilderIO/agent-native-desktop/agent-native/mods/" +
+          path +
+          "@" +
+          data.desktop,
     repo: app.repo,
     alias: row.id,
     identity: s.identity,

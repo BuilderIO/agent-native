@@ -3,6 +3,12 @@
 All notable user-facing changes to Agent-Native Content are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-19
+
+### Fixed
+
+- PDF exports wait for page images to load before opening the print dialog.
+
 ## 2026-12-15
 
 ### Added
@@ -35,6 +41,7 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Fixed
 
+- Words you select in a comment stay selected, so you can copy them, and selecting them no longer opens the reply box.
 - A suggested edit inside a code block now marks just the words it changes on its card. Before, a rename across several lines struck through all the code between the renamed words, so unchanged code looked like it would be deleted.
 - An agent's suggested edit inside a code block now accepts as one change, even when it touches several lines. Before, each changed line got its own Accept, so taking only some of a rename could leave code that doesn't run.
 - Choosing how the AI responds to a comment keeps your cursor in the reply, without a stray focus ring
@@ -1311,11 +1318,5 @@ time from the command menu (Cmd+K → "What's new").
 ### Improved
 
 - Large Builder databases now show rows immediately and finish syncing much faster.
-
-## 2026-07-31
-
-### Improved
-
-- The Agent-Native logo stays visible when the sidebar is collapsed and toggles the sidebar when clicked.
 
 For the full list of updates, see the [changelog folder](./changelog/).

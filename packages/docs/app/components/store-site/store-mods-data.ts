@@ -1,4 +1,4 @@
-import { apps } from "./store-content";
+import { canPromote } from "./store-content";
 
 export const mods = [
   { id: "simple-sidebar", app: "t3", width: 960, height: 600 },
@@ -77,9 +77,6 @@ export const mods = [
     height: 1000,
     openApp: true,
   },
-  { id: "brave-clean-toolbar", app: "brave", useAppIcon: true, openApp: true },
-  { id: "brave-compact-chrome", app: "brave", useAppIcon: true, openApp: true },
-  { id: "brave-vertical-tabs", app: "brave", useAppIcon: true, openApp: true },
   {
     id: "chrome-devtools-quick-ports",
     app: "chrome-devtools",
@@ -89,39 +86,21 @@ export const mods = [
   {
     id: "chrome-devtools-responsive-bar",
     app: "chrome-devtools",
-    width: 1280,
-    height: 800,
+    width: 2200,
+    height: 1116,
   },
   {
-    id: "codeedit-focused-defaults",
-    app: "codeedit",
-    width: 1280,
-    height: 800,
-    openApp: true,
-  },
-  {
-    id: "codeedit-minimal-chrome",
-    app: "codeedit",
-    useAppIcon: true,
-    openApp: true,
-  },
-  {
-    id: "codeedit-terminal-comfort",
-    app: "codeedit",
-    useAppIcon: true,
-    openApp: true,
-  },
-  {
-    id: "compositor-follow-system",
+    id: "compositor-compare-edits",
     app: "compositor",
-    useAppIcon: true,
+    width: 1180,
+    height: 840,
     openApp: true,
   },
   {
-    id: "compositor-navigator",
-    app: "compositor",
-    width: 1280,
-    height: 800,
+    id: "codeedit-review-changes",
+    app: "codeedit",
+    width: 1480,
+    height: 712,
     openApp: true,
   },
   { id: "dbeaver-copy-mermaid", app: "dbeaver", width: 1008, height: 630 },
@@ -169,7 +148,6 @@ export const mods = [
   {
     id: "ghostty-assistant-handoff",
     app: "ghostty",
-    useAppIcon: true,
     openApp: true,
   },
   {
@@ -177,12 +155,6 @@ export const mods = [
     app: "ghostty",
     width: 1792,
     height: 1120,
-    openApp: true,
-  },
-  {
-    id: "ghostty-macos-comfort",
-    app: "ghostty",
-    useAppIcon: true,
     openApp: true,
   },
   {
@@ -199,19 +171,19 @@ export const mods = [
     height: 1600,
     openApp: true,
   },
-  { id: "helio-custom-scale", app: "helio", useAppIcon: true, openApp: true },
   {
-    id: "lapce-focused-defaults",
-    app: "lapce",
-    useAppIcon: true,
+    id: "helio-arpeggio-patterns",
+    app: "helio",
+    width: 832,
+    height: 520,
     openApp: true,
   },
-  { id: "lapce-minimal-chrome", app: "lapce", useAppIcon: true, openApp: true },
+  { id: "helio-custom-scale", app: "helio", openApp: true },
   {
-    id: "lapce-modal-editing",
+    id: "lapce-review-changes",
     app: "lapce",
-    width: 1280,
-    height: 800,
+    width: 1480,
+    height: 712,
     openApp: true,
   },
   {
@@ -305,19 +277,6 @@ export const mods = [
     height: 960,
   },
   {
-    id: "rustyfiles-adaptive-layout",
-    app: "rustyfiles",
-    width: 2176,
-    height: 1360,
-    openApp: true,
-  },
-  {
-    id: "rustyfiles-solid-surface",
-    app: "rustyfiles",
-    useAppIcon: true,
-    openApp: true,
-  },
-  {
     id: "squoosh-choose-background",
     app: "squoosh",
     width: 2880,
@@ -327,7 +286,14 @@ export const mods = [
   { id: "squoosh-limit-size", app: "squoosh", width: 2240, height: 1400 },
   { id: "squoosh-presets", app: "squoosh", width: 2240, height: 1480 },
   { id: "storybook-story-jump", app: "storybook", width: 1280, height: 800 },
-  { id: "storybook-viewport-bar", app: "storybook", width: 1280, height: 800 },
+  {
+    id: "rustyfiles-compare-folders",
+    app: "rustyfiles",
+    width: 820,
+    height: 330,
+    openApp: true,
+  },
+  { id: "storybook-viewport-bar", app: "storybook", width: 2200, height: 1116 },
   { id: "univer-agent-mentions", app: "univer", width: 2320, height: 1652 },
   { id: "univer-compare-sheets", app: "univer", width: 2240, height: 1400 },
   { id: "univer-formula-auditor", app: "univer", width: 2400, height: 1500 },
@@ -336,27 +302,12 @@ export const mods = [
   { id: "univer-unpivot-columns", app: "univer", width: 1280, height: 800 },
   { id: "zed-agent-tasks", app: "zed", openApp: true },
   { id: "zed-compare-syntax", app: "zed", width: 1280, height: 800 },
-  {
-    id: "zed-minimal-focus",
-    app: "zed",
-    width: 1600,
-    height: 1000,
-    openApp: true,
-  },
   { id: "zed-open-workspace", app: "zed", width: 1440, height: 900 },
-  { id: "zed-quiet-defaults", app: "zed", useAppIcon: true, openApp: true },
   {
     id: "zen-agent-split-view",
     app: "zen",
     width: 1280,
     height: 800,
-    openApp: true,
-  },
-  {
-    id: "zen-arc-command-chrome",
-    app: "zen",
-    width: 1600,
-    height: 1000,
     openApp: true,
   },
   {
@@ -366,8 +317,6 @@ export const mods = [
     height: 860,
     openApp: true,
   },
-  { id: "zen-compact-sidebar", app: "zen", useAppIcon: true, openApp: true },
-  { id: "zen-dual-toolbar", app: "zen", useAppIcon: true, openApp: true },
   {
     id: "zen-link-scrolling",
     app: "zen",
@@ -375,7 +324,6 @@ export const mods = [
     height: 900,
     openApp: true,
   },
-  { id: "zen-right-sidebar", app: "zen", useAppIcon: true, openApp: true },
   {
     id: "zen-smart-history",
     app: "zen",
@@ -805,14 +753,17 @@ export type Mod = (typeof mods)[number];
 export type ModAppId = Mod["app"];
 
 export function modImage(mod: Mod) {
-  if (mod.id === "rustyfiles-adaptive-layout")
-    return "/store-preview/apps/rustyfiles-2.webp";
   if (mod.id === "last-project") return "/store-preview/mods/last-project.svg";
   if (mod.id === "squoosh-batch-compression")
     return "/store-preview/mods/squoosh-batch-compression-detail.webp";
+  if (
+    mod.id === "chrome-devtools-responsive-bar" ||
+    mod.id === "storybook-viewport-bar"
+  )
+    return "/store-preview/mods/" + mod.id + ".webp?v=7e0c4a20a2";
   return "width" in mod ? "/store-preview/mods/" + mod.id + ".webp" : undefined;
 }
-export const featuredMods = [
+export const illustratedMods = [
   "photocraft-darkroom",
   "pdfcraft-find-blanks",
   "zed-open-workspace",
@@ -928,7 +879,16 @@ export const featuredMods = [
   "vectorcraft-flag-fractional-edges",
   "wordcraft-check-acronyms",
   "wordcraft-find-repeats",
+  "rustyfiles-compare-folders",
+  "lapce-review-changes",
+  "helio-arpeggio-patterns",
+  "compositor-compare-edits",
+  "codeedit-review-changes",
 ].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
+
+export const featuredMods = illustratedMods.filter(
+  (mod) => canPromote(mod.app) && modImage(mod),
+);
 
 export const showcasePairs = [
   ["figcraft-classic-tools", "excalidraw-code-window"],
@@ -947,11 +907,6 @@ export const modsForApp = (app: string) =>
   mods.filter((mod) => mod.app === app);
 
 export function modIcon(mod: Mod) {
-  if ("useAppIcon" in mod) {
-    const host = apps.find((app) => app.id === mod.app);
-    if (!host) throw new Error("Missing Store app for " + mod.id);
-    return "/store-preview/icons/" + host.icon;
-  }
   const id =
     mod.id === "figcraft-agent-mentions" ||
     mod.id === "photocraft-agent-mentions"
@@ -959,5 +914,6 @@ export function modIcon(mod: Mod) {
       : mod.id === "figcraft-original-tabs"
         ? "original-tabs"
         : mod.id;
-  return "/store-preview/mods/icons/" + id + ".svg";
+  // Bump the Desktop artwork revision when replacing icons at the same paths.
+  return `/store-preview/mods/icons/${id}.svg?v=7e0c4a20a2`;
 }

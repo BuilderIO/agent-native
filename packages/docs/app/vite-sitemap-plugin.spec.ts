@@ -15,6 +15,10 @@ import {
 import { loadSiteContentFromDisk } from "../lib/site-content-node";
 import { inventoryPublicAssets } from "../nitro.config";
 import { DOCS_LOCALES, sitePathForLocale } from "./components/docs-locale";
+import {
+  appDescriptions,
+  appHighlights,
+} from "./components/store-site/store-app-descriptions";
 import { storeApps } from "./components/store-site/store-content";
 import { listingCopy } from "./components/store-site/store-listing-copy";
 import { modSummary } from "./components/store-site/store-mods-copy";
@@ -22,6 +26,7 @@ import { mods } from "./components/store-site/store-mods-data";
 import { buildStorePages } from "./components/store-site/store-pages";
 import enUS from "./i18n/en-US";
 import { storeMessages } from "./lib/store-messages.server";
+import { benchmarkRows } from "./lib/store-report.server";
 import {
   SITE_URL,
   buildAgentWebPages,
@@ -42,6 +47,58 @@ describe("docs agent web generation", () => {
     pages = buildAgentWebPages(rootDir);
   }, AGENT_WEB_GENERATION_TIMEOUT_MS);
 
+  it("links every ranked app to one benchmark and its comparison guide", () => {
+    const byPath = new Map(pages.map((page) => [page.path, page]));
+    const index = byPath.get("/oss-benchmarks/")?.markdown;
+    const rows = benchmarkRows();
+    const pilot = "/oss-benchmarks/opencode-vs-t3-code/";
+    const benchmarks = pages.filter((p) =>
+      p.path.startsWith("/oss-benchmarks/"),
+    );
+    expect(benchmarks).toHaveLength(rows.length + 3);
+    for (const { id, slug, app } of rows) {
+      const segment =
+        id === "code-server"
+          ? "vs-code-oss"
+          : id === "photocraft"
+            ? "photoshop"
+            : id;
+      const path = `/oss-benchmarks/${segment}/`;
+      const page = byPath.get(path);
+      expect(index).toContain(`](${path})`);
+      expect(page?.title).toContain(app);
+      expect(page?.markdown).toContain(`](/apps/alternatives/${slug}/)`);
+      expect(byPath.get(`/apps/alternatives/${slug}/`)?.markdown).toContain(
+        `](${path})`,
+      );
+      expect(page?.markdown).toContain("](/oss-benchmarks/)");
+      expect(page?.markdown).toContain("](/oss-benchmarks/methodology/)");
+    }
+    expect(index).toContain(`](${pilot})`);
+    expect(byPath.get(pilot)?.title).toBe("OpenCode vs. T3 Code benchmarks");
+    expect(byPath.get(pilot)?.markdown).toContain(
+      "](/oss-benchmarks/opencode/)",
+    );
+    expect(byPath.get("/oss-benchmarks/opencode/")?.markdown).toContain(
+      `](${pilot})`,
+    );
+  });
+
+  it("connects the benchmark index to the Photoshop study and its data", () => {
+    const byPath = new Map(pages.map((page) => [page.path, page]));
+    expect(byPath.get("/oss-benchmarks/")?.markdown).toContain(
+      "/oss-benchmarks/photoshop/",
+    );
+    const study = byPath.get("/oss-benchmarks/photoshop/")?.markdown;
+    const methods = "/oss-benchmarks/methodology/";
+    expect(byPath.get("/oss-benchmarks/")?.markdown).toContain(methods);
+    expect(study).toContain(methods);
+    expect(byPath.get(methods)?.markdown).toContain(
+      "scripts/store-evidence/psd-import/README.md",
+    );
+    expect(study).toContain("/apps/alternatives/photoshop/");
+    expect(study).toContain("/store-preview/samples/psd/results.csv");
+  });
   it(
     "includes docs markdown mirrors with getting-started at /docs",
     () => {
@@ -63,7 +120,15 @@ describe("docs agent web generation", () => {
     for (const locale of DOCS_LOCALES) {
       const guides = storeMessages[locale].store.modGuides;
       expect(Object.keys(guides).sort()).toEqual([...ids].sort());
-      for (const [id, guide] of Object.entries(guides)) {
+      // oracle-change: The pending SVG-Edit comparison must stay out of every public mirror.
+      const { "svgedit-merge-shades": pending, ...published } = guides;
+      expect(pending.workflow).toBeTruthy();
+      expect(
+        byPath.has(
+          sitePathForLocale("/apps/mods/svgedit-merge-shades/", locale),
+        ),
+      ).toBe(false);
+      for (const [id, guide] of Object.entries(published)) {
         const path = sitePathForLocale("/apps/mods/" + id + "/", locale);
         const page = byPath.get(path);
         expect(page?.title).toContain(guide.task);
@@ -117,13 +182,28 @@ describe("docs agent web generation", () => {
         );
         const listing = listingCopy(app.id);
         if (!listing) throw new Error("Missing listing for " + app.id);
-        expect(detail?.markdown).toContain(listing.overview);
-        for (const feature of listing.features)
+        // oracle-change: Markdown mirrors each app’s full description and curated feature list.
+        for (const paragraph of appDescriptions[app.id] ?? [listing.overview])
+          expect(detail?.markdown).toContain(paragraph);
+        for (const feature of appHighlights[app.id] ??
+          listing.features.slice(0, 3))
           expect(detail?.markdown).toContain(feature);
       }
       expect(
         paths.filter((path) => path.startsWith("/apps/store/")).sort(),
       ).toEqual(storeApps.map((app) => "/apps/store/" + app.id + "/").sort());
+      for (const app of storeApps.filter((entry) =>
+        entry.name.endsWith("Craft"),
+      )) {
+        const detail = pages.find(
+          (page) => page.path === "/apps/store/" + app.id + "/",
+        );
+        const product = listingCopy(app.id)?.alternative;
+        expect(product).toBeTruthy();
+        const tagline = "Open source " + product + " alternative";
+        expect(detail?.title).toContain(tagline);
+        expect(detail?.markdown).toContain(tagline);
+      }
       const figcraft = pages.find(
         (page) => page.path === "/apps/store/figcraft/",
       );
@@ -340,6 +420,10 @@ describe("docs agent web generation", () => {
     "prerenders every published canonical site content sitemap page",
     () => {
       const prerenderPaths = new Set(buildPrerenderPaths());
+      for (const page of pages.filter((p) =>
+        p.path.startsWith("/oss-benchmarks/"),
+      ))
+        expect(prerenderPaths.has(page.path)).toBe(true);
       const siteContentPages = buildSiteContentPages(
         loadSiteContentFromDisk(rootDir),
       );
@@ -420,8 +504,9 @@ describe("docs agent web generation", () => {
       expect(read("apps/store/univer.md")).toContain(
         "](/apps/mods/univer-unpivot-columns/)",
       );
+      // oracle-change: The English Photoshop guide now compares both editors by name.
       expect(read("llms.txt")).toContain(
-        "[Open-source alternatives to Adobe Photoshop](https://www.agent-native.com/apps/alternatives/photoshop/)",
+        "[PhotoCraft vs. Photoshop](https://www.agent-native.com/apps/alternatives/photoshop/)",
       );
       expect(read("llms-full.txt")).toContain(
         "[PhotoCraft](https://www.agent-native.com/fr-fr/apps/store/photocraft/)",

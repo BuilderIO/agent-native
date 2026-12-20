@@ -3,6 +3,13 @@
 All notable user-facing changes to Agent-Native Mail are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-20
+
+### Fixed
+
+- You can use the sidebar to leave an empty inbox, even when the Inbox Zero photo fills the window.
+- Inline images stored as Gmail attachments now appear inside the message.
+
 ## 2026-12-09
 
 ### Fixed

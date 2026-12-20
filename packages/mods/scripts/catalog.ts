@@ -12,11 +12,8 @@ import {
   modSummary,
 } from "../../docs/app/components/store-site/store-mods-text";
 
-const [desktop, commit] = process.argv.slice(2);
-if (!desktop || !/^[a-f0-9]{40}$/.test(commit))
-  throw Error("Usage: pnpm catalog <Desktop export directory> <commit>");
-const read = (path: string) =>
-  readFileSync(join(desktop, "agent-native/mods", path), "utf8");
+const root = join(import.meta.dirname, "../../../mods");
+const read = (path: string) => readFileSync(join(root, path), "utf8");
 const hash = (text: string) => createHash("sha256").update(text).digest("hex");
 const slugs: Partial<Record<string, string>> = {
   "agent-inbox": "inbox",
@@ -43,6 +40,13 @@ const comparisons: Record<
     payload: "4ca1fbfa364310c7456db18db5711ba8958f17df",
   },
 };
+const extra: {
+  id: string;
+  app: string;
+  title: string;
+  summary: string;
+  url: string;
+}[] = [];
 const packages = new Map();
 const targets = new Map<string, string>();
 for (const path of Object.keys(JSON.parse(read("source-lock.json")))) {
@@ -53,10 +57,20 @@ for (const path of Object.keys(JSON.parse(read("source-lock.json")))) {
   if (
     kind !== "source" ||
     path !== app + "/" + id ||
-    !mods.some((m) => m.id === slug && m.app === app) ||
+    mods.some((m) => m.id === slug && m.app !== app) ||
     packages.has(slug)
   )
     throw Error("Unmatched package " + path);
+  if (!mods.some((m) => m.id === slug)) {
+    const { title, summary } = JSON.parse(manifest);
+    extra.push({
+      id: slug,
+      app,
+      title,
+      summary,
+      url: "https://github.com/BuilderIO/agent-native/tree/main/mods/" + path,
+    });
+  }
   if (targets.has(app) && targets.get(app) !== base)
     throw Error("Mixed pins for " + app);
   targets.set(app, base);
@@ -72,33 +86,54 @@ for (const path of Object.keys(JSON.parse(read("source-lock.json")))) {
 }
 const index = {
   schemaVersion: 1,
-  desktop: commit,
-  apps: apps.flatMap(({ id, name, source, aliases }) => {
+  // v0.1.3 and earlier require the final legacy Desktop pin to read the index.
+  desktop: "b1055f623e2ec3b4c3470e6eb4484191d6dee797",
+  repository: "BuilderIO/agent-native",
+  apps: [
+    ...apps,
+    ...(!apps.some((a) => String(a.id) === "actual-budget")
+      ? [
+          {
+            id: "actual-budget",
+            name: "Actual Budget",
+            source: "https://github.com/actualbudget/actual",
+            aliases: undefined,
+          },
+        ]
+      : []),
+  ].flatMap(({ id, name, source, aliases }) => {
     const repo = /^https:\/\/github.com\/([\w.-]+\/[\w.-]+)/.exec(source)?.[1];
     if (!repo) return [];
     const base = targets.get(id);
     const recipe = base
-      ? readdirSync(join(desktop, "agent-native/mods", id))
+      ? readdirSync(join(root, id))
           .filter((f) => /^\d+.*\.patch$/.test(f))
           .sort()
           .map((file) => ({ file, digest: hash(read(id + "/" + file)) }))
       : undefined;
     return [{ id, name, aliases, repo, base, recipe }];
   }),
-  mods: mods.map((mod) => {
-    const { id, app } = mod;
-    return {
-      id,
-      app,
-      title: modName(id),
-      summary: modSummary(id),
-      url:
-        "https://www.agent-native.com/apps/" +
-        (hasPublicModPage(mod) ? "mods/" + id + "/" : "?tab=mods&mod=" + id),
-      status: packages.has(id) ? "source" : "desktop",
-      source: packages.get(id),
-    };
-  }),
+  mods: [
+    ...mods.map((mod) => {
+      const { id, app } = mod;
+      return {
+        id,
+        app,
+        title: modName(id),
+        summary: modSummary(id),
+        url:
+          "https://www.agent-native.com/apps/" +
+          (hasPublicModPage(mod) ? "mods/" + id + "/" : "?tab=mods&mod=" + id),
+        status: packages.has(id) ? "source" : "desktop",
+        source: packages.get(id),
+      };
+    }),
+    ...extra.map((m) => ({
+      ...m,
+      status: "source",
+      source: packages.get(m.id),
+    })),
+  ],
 };
 for (const id of targets.keys())
   if (!index.apps.some((a) => a.id === id)) throw Error("Missing target " + id);

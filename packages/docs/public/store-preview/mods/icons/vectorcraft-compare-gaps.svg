@@ -1,16 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
   <defs>
-    <linearGradient id="vc-gaps-bg" x1="10" y1="2" x2="54" y2="62" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#F5805F"/>
-      <stop offset="1" stop-color="#B23A48"/>
-    </linearGradient>
+  <linearGradient id="bg" x1=".2" x2=".74" y2="1"><stop offset="0%" stop-color="#feb98c"/><stop offset="50%" stop-color="#f46974"/><stop offset="100%" stop-color="#992151"/></linearGradient>
+  <linearGradient id="paper" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#dfebff"/></linearGradient>
   </defs>
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#vc-gaps-bg)"/>
-  <rect x="7" y="19" width="10" height="18" rx="3" fill="#FFFFFF"/>
-  <rect x="21" y="19" width="10" height="18" rx="3" fill="#FFFFFF"/>
-  <rect x="47" y="19" width="10" height="18" rx="3" fill="#FFFFFF"/>
-  <rect x="31" y="16" width="16" height="24" fill="#FFD166" fill-opacity=".35"/>
-  <path stroke="#FFD166" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M34 28h10m-7-3-3 3 3 3m4-6 3 3-3 3"/>
-  <path stroke="#FFFFFF" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" d="M7 47h50"/>
-  <path stroke="#FFD166" stroke-width="3" stroke-linecap="round" d="M31 44v6m16-6v6"/>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <rect x="7" y="12" width="15" height="38" rx="4" fill="url(#paper)"/>
+  <rect x="42" y="12" width="15" height="38" rx="4" fill="url(#paper)"/>
+  <rect x="26" y="12" width="12" height="38" rx="2" fill="#872549"/>
+  <path fill="none" d="M26 31H38M26 25V37M38 25V37" stroke="#ffdd75" stroke-width="3"/>
+  <path fill="none" d="M11 19H17M11 24H17M46 19H52M46 24H52" stroke="#d07d82" stroke-width="2"/>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
 </svg>

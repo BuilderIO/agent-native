@@ -1,13 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
   <defs>
-    <linearGradient id="lc-peak-bg" x1="10" y1="2" x2="54" y2="62" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#2FB3C9"/>
-      <stop offset="1" stop-color="#1B4F8A"/>
-    </linearGradient>
+  <linearGradient id="bg" x1=".2" x2=".74" y2="1"><stop offset="0%" stop-color="#79efc4"/><stop offset="50%" stop-color="#208a83"/><stop offset="100%" stop-color="#104665"/></linearGradient>
   </defs>
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#lc-peak-bg)"/>
-  <rect x="9" y="13" width="46" height="38" rx="6" fill="#0F2E52"/>
-  <path fill="#7CC8E8" d="M9 43l13-14 9 9 10-16 14 17v6a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6z"/>
-  <path stroke="#B8F25B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M22 29l9 9 10-16 14 17"/>
-  <circle cx="44" cy="23" r="3.5" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <circle cx="32" cy="33" r="24" fill="#0d283b"/>
+  <circle cx="32" cy="32" r="19" fill="none" stroke="#61c5cf" stroke-width="2"/>
+  <path fill="#31658a" d="M16 36L26 25L34 34L42 21L49 35Q46 48 32 49Q19 48 16 36"/>
+  <path fill="none" d="M16 36L26 25L34 34L42 21L49 35" stroke="#d7ff64" stroke-width="3"/>
+  <path fill="#fff" d="M0 -10Q1 -1 9 0Q1 1 0 10Q-1 1 -9 0Q-1 -1 0 -10" transform="translate(43 16) scale(0.6)"/>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
 </svg>

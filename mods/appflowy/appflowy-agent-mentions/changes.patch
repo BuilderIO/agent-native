@@ -1,0 +1,352 @@
+diff --git a/frontend/appflowy_flutter/lib/agent_native/agent_mentions.dart b/frontend/appflowy_flutter/lib/agent_native/agent_mentions.dart
+new file mode 100644
+index 0000000..a7fc9f9
+--- /dev/null
++++ b/frontend/appflowy_flutter/lib/agent_native/agent_mentions.dart
+@@ -0,0 +1,84 @@
++import 'dart:io';
++
++import 'package:appflowy/agent_native/agent_bridge.dart';
++import 'package:appflowy/agent_native/ask_agent_dialog.dart';
++import 'package:appflowy/agent_native/mention_text.dart';
++import 'package:appflowy/plugins/inline_actions/inline_actions_result.dart';
++import 'package:appflowy/plugins/inline_actions/service_handler.dart';
++import 'package:appflowy_editor/appflowy_editor.dart';
++import 'package:flutter/material.dart';
++import 'package:flutter/services.dart';
++
++final mentionsEnabled =
++    Platform.environment['AGENT_NATIVE_APPFLOWY_MENTIONS'] == '1';
++
++class AgentMentionSuggestions extends InlineActionsDelegate {
++  @override
++  Future<InlineActionsResult> search(String? search) async {
++    final roster = AgentNativeBridge.instance.assistants.value;
++    final query = search?.toLowerCase() ?? '';
++    return InlineActionsResult(
++      results: [
++        for (final name in ['Claude', 'ChatGPT'])
++          if (name.toLowerCase().startsWith(query) &&
++              recipient(
++                    roster,
++                    name.toLowerCase(),
++                    (a) => a.name,
++                    (a) => a.handle,
++                  ) !=
++                  null)
++            InlineActionsMenuItem(
++              label: '@$name',
++              onSelected: (context, editor, menu, range) async {
++                final selection = editor.selection;
++                if (selection == null || !selection.isCollapsed) return;
++                final node = editor.getNodeAtPath(selection.end.path);
++                if (node == null || node.delta == null) return;
++                final transaction = editor.transaction
++                  ..replaceText(node, range.$1, range.$2, '@$name ');
++                await editor.apply(transaction);
++              },
++            ),
++      ],
++    );
++  }
++}
++
++CommandShortcutEvent mentionCommand(BuildContext context) =>
++    CommandShortcutEvent(
++      key: 'agent native mention',
++      getDescription: () => 'Ask about a note',
++      command: 'ctrl+enter',
++      macOSCommand: 'cmd+enter',
++      handler: (editor) {
++        final selection = editor.selection?.normalized;
++        if (!AgentNativeBridge.instance.enabled || selection == null) {
++          return KeyEventResult.ignored;
++        }
++        String text;
++        var comment = '';
++        if (selection.isCollapsed) {
++          final block = editor
++              .getNodeAtPath(selection.start.path)
++              ?.delta
++              ?.toPlainText();
++          if (block == null) return KeyEventResult.ignored;
++          final note = parseNote(block);
++          if (note == null) return KeyEventResult.ignored;
++          text = note.text;
++          comment = note.comment;
++        } else {
++          text = editor.getTextInSelection(selection).join('\n').trim();
++        }
++        if (text.isEmpty) return KeyEventResult.ignored;
++        showAskAgentDialog(
++          context,
++          editorState: editor,
++          selection: selection,
++          text: text,
++          comment: comment,
++        );
++        return KeyEventResult.handled;
++      },
++    );
+diff --git a/frontend/appflowy_flutter/lib/agent_native/ask_agent_dialog.dart b/frontend/appflowy_flutter/lib/agent_native/ask_agent_dialog.dart
+index 4f3a0e3..454e8b3 100644
+--- a/frontend/appflowy_flutter/lib/agent_native/ask_agent_dialog.dart
++++ b/frontend/appflowy_flutter/lib/agent_native/ask_agent_dialog.dart
+@@ -4,6 +4,8 @@ import 'package:flowy_infra_ui/flowy_infra_ui.dart';
+ import 'package:flutter/material.dart';
+ import 'package:flutter/services.dart';
+ 
++import 'mention_text.dart';
++
+ /// Asks one question about the selected text. Nothing is sent until Ask is pressed, and a reply
+ /// changes the document only when Insert below is pressed.
+ Future<void> showAskAgentDialog(
+@@ -11,6 +13,7 @@ Future<void> showAskAgentDialog(
+   required EditorState editorState,
+   required Selection selection,
+   required String text,
++  String? comment,
+ }) {
+   return showDialog<void>(
+     context: context,
+@@ -18,6 +21,7 @@ Future<void> showAskAgentDialog(
+       editorState: editorState,
+       selection: selection,
+       text: text,
++      comment: comment,
+     ),
+   );
+ }
+@@ -27,18 +31,20 @@ class _AskAgentDialog extends StatefulWidget {
+     required this.editorState,
+     required this.selection,
+     required this.text,
++    required this.comment,
+   });
+ 
+   final EditorState editorState;
+   final Selection selection;
+   final String text;
++  final String? comment;
+ 
+   @override
+   State<_AskAgentDialog> createState() => _AskAgentDialogState();
+ }
+ 
+ class _AskAgentDialogState extends State<_AskAgentDialog> {
+-  final TextEditingController question = TextEditingController();
++  late final question = TextEditingController(text: widget.comment);
+   AgentNativeAssistant? chosen;
+   AgentNativeReply? reply;
+   bool asking = false;
+@@ -57,7 +63,9 @@ class _AskAgentDialogState extends State<_AskAgentDialog> {
+     final next = await AgentNativeBridge.instance.ask(
+       assistant: assistant,
+       text: widget.text,
+-      question: question.text,
++      question: widget.comment == null
++          ? question.text
++          : cleanQuestion(question.text),
+     );
+     if (!mounted) return;
+     setState(() {
+@@ -67,6 +75,7 @@ class _AskAgentDialogState extends State<_AskAgentDialog> {
+   }
+ 
+   Future<void> insertBelow(String text) async {
++    if (widget.editorState.isDisposed) return;
+     final node = widget.editorState.getNodeAtPath(widget.selection.end.path);
+     if (node == null) return;
+     final transaction = widget.editorState.transaction
+@@ -85,7 +94,14 @@ class _AskAgentDialogState extends State<_AskAgentDialog> {
+       valueListenable: AgentNativeBridge.instance.assistants,
+       builder: (context, roster, _) {
+         final assistant = roster.contains(chosen) ? chosen : null;
+-        final current = assistant ?? (roster.isEmpty ? null : roster.first);
++        final tag = widget.comment == null
++            ? null
++            : agentTag.firstMatch(question.text)?.group(1)?.toLowerCase();
++        final current = widget.comment != null
++            ? (tag == null
++                  ? null
++                  : recipient(roster, tag, (a) => a.name, (a) => a.handle))
++            : assistant ?? (roster.isEmpty ? null : roster.first);
+         return AlertDialog(
+           title: const FlowyText.semibold('Ask an assistant', fontSize: 16),
+           content: SizedBox(
+@@ -123,6 +139,15 @@ class _AskAgentDialogState extends State<_AskAgentDialog> {
+                     fontSize: 12,
+                     maxLines: 3,
+                   )
++                else if (widget.comment != null)
++                  FlowyText.regular(
++                    tag == null
++                        ? 'Mention @Claude or @ChatGPT in your comment.'
++                        : current == null
++                        ? 'Connect this assistant in Agent Native.'
++                        : 'Send to ${current.name}',
++                    fontSize: 13,
++                  )
+                 else
+                   DropdownButton<AgentNativeAssistant>(
+                     isExpanded: true,
+@@ -131,15 +156,26 @@ class _AskAgentDialogState extends State<_AskAgentDialog> {
+                       for (final a in roster)
+                         DropdownMenuItem(value: a, child: Text('@${a.name}')),
+                     ],
+-                    onChanged: asking ? null : (a) => setState(() => chosen = a),
++                    onChanged: asking
++                        ? null
++                        : (a) => setState(() => chosen = a),
+                   ),
+                 TextField(
+                   controller: question,
++                  autofocus: widget.comment != null,
++                  onChanged: widget.comment == null
++                      ? null
++                      : (_) => setState(() => reply = null),
+                   maxLength: 500,
+                   enabled: !asking,
+-                  decoration: const InputDecoration(
+-                    hintText: 'Optional question, for example: make this shorter',
+-                  ),
++                  decoration: widget.comment != null
++                      ? const InputDecoration(
++                          hintText: '@Claude summarize this',
++                        )
++                      : const InputDecoration(
++                          hintText:
++                              'Optional question, for example: make this shorter',
++                        ),
+                 ),
+                 if (asking)
+                   const Padding(
+@@ -175,7 +211,11 @@ class _AskAgentDialogState extends State<_AskAgentDialog> {
+               child: const Text('Close'),
+             ),
+             FilledButton(
+-              onPressed: asking || current == null || overLimit
++              onPressed:
++                  asking ||
++                      current == null ||
++                      overLimit ||
++                      question.text.length > 500
+                   ? null
+                   : () => ask(current),
+               child: const Text('Ask'),
+diff --git a/frontend/appflowy_flutter/lib/agent_native/mention_text.dart b/frontend/appflowy_flutter/lib/agent_native/mention_text.dart
+new file mode 100644
+index 0000000..bf0937a
+--- /dev/null
++++ b/frontend/appflowy_flutter/lib/agent_native/mention_text.dart
+@@ -0,0 +1,46 @@
++final agentTag = RegExp(
++  r'(?:^|\s)@(Claude|ChatGPT)(?=\s|[,:!?]|\.(?:\s|$)|$)',
++  caseSensitive: false,
++);
++
++({String text, String comment})? parseNote(String block) {
++  final tag = agentTag.firstMatch(block);
++  if (tag == null) return null;
++  final before = block.substring(0, tag.start).trim();
++  if (before.isEmpty) {
++    final text = cleanQuestion(block);
++    if (text.isEmpty) return null;
++    return (text: text, comment: '${tag.group(0)!.trim()} Answer this note.');
++  }
++  return (
++    text: before,
++    comment: block.substring(tag.start).trim().replaceAll(RegExp(r'\s+'), ' '),
++  );
++}
++
++String cleanQuestion(String comment) => comment
++    .replaceFirst(agentTag, ' ')
++    .trim()
++    .replaceFirst(RegExp(r'^[:,]\s*'), '')
++    .replaceAll(RegExp(r'\s+'), ' ');
++
++T? recipient<T>(
++  List<T> roster,
++  String tag,
++  String Function(T) name,
++  String Function(T) handle,
++) {
++  if (tag != 'claude' && tag != 'chatgpt') return null;
++  for (final assistant in roster) {
++    if (name(assistant).toLowerCase() == tag ||
++        handle(assistant).toLowerCase() == tag)
++      return assistant;
++  }
++  final claude = tag == 'claude';
++  for (final assistant in roster) {
++    if (name(assistant).toLowerCase() == (claude ? 'claude code' : 'codex') ||
++        handle(assistant) == (claude ? 'editor-claudeagent' : 'editor-codex'))
++      return assistant;
++  }
++  return null;
++}
+diff --git a/frontend/appflowy_flutter/lib/plugins/document/presentation/editor_page.dart b/frontend/appflowy_flutter/lib/plugins/document/presentation/editor_page.dart
+index 736c252..6a2f632 100644
+--- a/frontend/appflowy_flutter/lib/plugins/document/presentation/editor_page.dart
++++ b/frontend/appflowy_flutter/lib/plugins/document/presentation/editor_page.dart
+@@ -1,5 +1,7 @@
++import 'dart:io' show Platform;
+ import 'dart:ui' as ui;
+ 
++import 'package:appflowy/agent_native/agent_mentions.dart';
+ import 'package:appflowy/agent_native/ask_agent_toolbar_item.dart';
+ import 'package:appflowy/core/helpers/url_launcher.dart';
+ import 'package:appflowy/features/page_access_level/logic/page_access_level_bloc.dart';
+@@ -86,10 +88,12 @@ class _AppFlowyEditorPageState extends State<AppFlowyEditorPage>
+       InlinePageReferenceService(currentViewId: documentBloc.documentId),
+       DateReferenceService(context),
+       ReminderReferenceService(context),
++      if (mentionsEnabled) AgentMentionSuggestions(),
+     ],
+   );
+ 
+   late final List<CommandShortcutEvent> commandShortcuts = [
++    if (mentionsEnabled) mentionCommand(context),
+     ...commandShortcutEvents,
+     ..._buildFindAndReplaceCommands(),
+   ];
+@@ -98,7 +102,8 @@ class _AppFlowyEditorPageState extends State<AppFlowyEditorPage>
+     improveWritingItem,
+     group0PaddingItem,
+     aiWriterItem,
+-    askAgentItem,
++    if (!mentionsEnabled || Platform.environment['AGENT_NATIVE_APPFLOWY_TOOLBAR'] == '1')
++      askAgentItem,
+     customTextHeadingItem,
+     buildPaddingPlaceholderItem(
+       1,
+diff --git a/frontend/appflowy_flutter/test/agent_native/mention_text_test.dart b/frontend/appflowy_flutter/test/agent_native/mention_text_test.dart
+new file mode 100644
+index 0000000..8dd2b97
+--- /dev/null
++++ b/frontend/appflowy_flutter/test/agent_native/mention_text_test.dart
+@@ -0,0 +1,23 @@
++import '../../lib/agent_native/mention_text.dart';
++
++void main() {
++  assert(parseNote('Contact me@claude.com or @ClaudeTeam') == null);
++  assert(parseNote('@Claude') == null);
++  final note = parseNote('Plan A\nPlan B @ChatGPT: compare these')!;
++  assert(note.text == 'Plan A\nPlan B');
++  assert(cleanQuestion(note.comment) == 'compare these');
++  assert(parseNote('@claude What is next?')!.text == 'What is next?');
++  assert(cleanQuestion('Can @CLAUDE help?') == 'Can help?');
++  final roster = [
++    ('Codex', 'editor-codex'),
++    ('Claude Code', 'editor-claudeagent'),
++  ];
++  String? resolve(String tag) =>
++      recipient(roster, tag, (a) => a.$1, (a) => a.$2)?.$2;
++  assert(resolve('chatgpt') == 'editor-codex');
++  assert(resolve('claude') == 'editor-claudeagent');
++  roster.add(('ChatGPT', 'custom'));
++  assert(resolve('chatgpt') == 'custom');
++  roster.clear();
++  assert(resolve('claude') == null);
++}

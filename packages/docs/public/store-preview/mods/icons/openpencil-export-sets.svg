@@ -1,7 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#4935CF"/>
-  <path fill="#AE9DFF" d="m9 40 23 11 23-11v6L32 57 9 46z"/>
-  <path fill="#DFD9FF" d="m9 30 23 11 23-11v6L32 47 9 36z"/>
-  <path fill="#fff" d="M9 23 32 12l23 11-23 11z"/>
-  <path fill="none" stroke="#4935CF" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M32 15v12m-6-5 6 5 6-5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+  <linearGradient id="bg" x1=".2" x2=".74" y2="1"><stop offset="0%" stop-color="#feed8d"/><stop offset="50%" stop-color="#ff996d"/><stop offset="100%" stop-color="#e33964"/></linearGradient>
+  <linearGradient id="ruby" x2="0" y2="1"><stop offset="0%" stop-color="#ffbf73"/><stop offset="50%" stop-color="#ff5465"/><stop offset="100%" stop-color="#c3215e"/></linearGradient>
+  <linearGradient id="paper" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#dfebff"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <g transform="rotate(-14 32 32)">
+  <rect x="10" y="16" width="39" height="35" rx="6" fill="#171b48" opacity=".22"/>
+  <rect x="10" y="13" width="39" height="35" rx="6" fill="url(#ruby)"/></g>
+  <g transform="rotate(8 32 32)">
+  <rect x="15" y="15" width="37" height="33" rx="6" fill="#171b48" opacity=".22"/>
+  <rect x="15" y="12" width="37" height="33" rx="6" fill="url(#paper)"/>
+  <circle cx="25" cy="22" r="4" fill="#ff9164"/>
+  <path fill="#3862a9" d="M19 38L28 28L33 32L42 22L49 38Z"/></g>
+  <rect x="29" y="35" width="27" height="21" rx="6" fill="#171b48"/>
+  <path fill="none" d="M42 39V51M36 46L42 51L48 46" stroke="#ffea8a" stroke-width="3"/>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
 </svg>

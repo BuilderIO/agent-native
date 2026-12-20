@@ -2371,6 +2371,14 @@ export interface ProductionAgentOptions {
     requestedTurnId?: string;
     internalContinuation: boolean;
   }) => Record<string, ActionEntry> | Promise<Record<string, ActionEntry>>;
+  /**
+   * Start the slow part of `resolveAdditionalActions` (connecting MCP
+   * servers) before `prepareRequest`, so the two overlap.
+   */
+  prewarmAdditionalActions?: (details: {
+    ownerEmail: string;
+    orgId: string | null;
+  }) => void;
   systemPrompt: string | ((event: any) => string | Promise<string>);
   apiKey?: string | undefined;
   engine?:
@@ -16636,6 +16644,16 @@ export function createProductionAgentHandler(
     }
     if (options.workspaceAppDiscovery) {
       startPromptAppDiscovery(options.appId, ownerEmail ?? undefined);
+    }
+    if (
+      options.prewarmAdditionalActions &&
+      ownerEmail &&
+      getRequestContext()?.agentRunAnonymous !== true
+    ) {
+      options.prewarmAdditionalActions({
+        ownerEmail,
+        orgId: getRequestOrgId() ?? null,
+      });
     }
     const preparedRequest = await options.prepareRequest?.({
       event,

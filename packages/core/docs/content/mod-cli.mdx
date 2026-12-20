@@ -1,55 +1,55 @@
 ---
-title: "Mod CLI and Agent Skills"
-description: "The Mod CLI gives you a local copy of an open-source app. Add a feature on a Git branch from your terminal or with a coding agent."
+title: "Mod apps with your agent"
+description: "Install the an-mod skill to download an open-source app, apply a mod and run your own copy. Use the CLI directly for scripts and custom checkouts."
 ---
 
-# Mod CLI and Agent Skills
+# Mod apps with your agent
 
-The Mod CLI gives you a personal copy of an open-source app. In this quickstart, you’ll add [Paste table](/apps/mods/excalidraw-paste-table/) to Excalidraw so you can paste spreadsheet cells onto a canvas. The change lives on a separate Git branch.
+## Install the skill {#skills}
 
-## Set up the CLI {#setup}
+Run this once in your project and choose your coding agent.
 
-For this Excalidraw revision, use the latest Node.js 22.x (22.18 or later) and Yarn Classic 1.22.22 for both installation and launch. Configure your name and email in Git. CLI 0.1.0 may warn that it expects Node 24, but this app requires Node 22 or earlier.
+```bash
+npx skills add BuilderIO/agent-native@an-mod
+```
 
-Run `npx an-mod` or use the scoped package `npx @agent-native/mods`.
+In your agent, ask for a personal copy of T3 Code with pinned chats that stay in place.
 
-## Try Paste table {#paste-table}
+```text
+/an-mod t3-code simple-sidebar
+```
 
-Review the [Excalidraw source](https://github.com/excalidraw/excalidraw) before running its scripts.
+For OpenCode, try `/an-mod opencode opencode-diff-bookmarks` to pin files and hunks in the review panel. If your agent uses natural language, ask it to use the `an-mod` skill with the same two IDs.
 
-With `an-mod` 0.1.0, use `find` and run `add` from the target checkout. The example assumes the default install folder.
+Your agent checks the source and tools, downloads a pinned checkout, applies the mod on a separate Git branch and launches the result. It can help resolve conflicts and check the feature. The first run installs dependencies and runs upstream code. Choose apps you trust.
+
+## Run the CLI directly {#setup}
+
+Use Node.js 22.18 or later and Git with your author name and email configured. Each app has its own requirements. This T3 Code revision uses Node.js 26.14.0 and pnpm 12.26.0. OpenCode uses Bun 1.4.4.
+
+```bash
+npx an-mod@latest t3-code simple-sidebar
+```
+
+Add `--plan` to inspect the repository, base revision and files before installing. The default parent is `~/.agent-native/apps`. Use `--dir <parent>` for a separate copy. Repeating the command opens the same modded branch. Use `npx an-mod rollback --repo t3` to undo the last change.
+
+## Apply a mod step by step {#paste-table}
+
+To try [Paste table](/apps/mods/excalidraw-paste-table/) in Excalidraw, review the [upstream source](https://github.com/excalidraw/excalidraw) and run the following commands.
 
 ```bash
 npx an-mod install excalidraw
 npx an-mod find "paste table"
-cd ~/.agent-native/apps/excalidraw
 npx an-mod add excalidraw-paste-table --plan
-```
-
-Check the target, files and base in the plan. When they match what you want, apply the patch and launch the result.
-
-```bash
 npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
-Copy two rows of cells, paste them onto the canvas and choose **Table**. Edit a cell to check that the table works. To undo the last change, run `npx an-mod rollback`.
+Copy two rows of cells, paste them onto the canvas and choose **Table**. Edit a cell to check that the table works.
 
-## Set up Agent Skills {#skills}
+## Other skills
 
-Run this in your project folder to install all four skills.
-
-```bash
-npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
-```
-
-If `npx an-mod --help` lists `skills install`, you can use this shortcut instead.
-
-```bash
-npx an-mod skills install
-```
-
-Installation makes the skills available. In agents that support slash commands, run one example at a time. Otherwise, ask the agent to use the named skill. Skip steps you already completed in the terminal.
+Run `npx an-mod skills install` to install the complete set.
 
 | Try in chat                                                        | What the agent does                                                                                       |
 | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |

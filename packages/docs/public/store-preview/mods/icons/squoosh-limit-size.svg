@@ -1,13 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
   <defs>
-    <linearGradient id="field" x2=".8" y2="1">
-      <stop stop-color="#FF7754"/>
-      <stop offset="1" stop-color="#C41877"/>
-    </linearGradient>
+  <linearGradient id="bg" x1=".2" x2=".74" y2="1"><stop offset="0%" stop-color="#5cddf2"/><stop offset="50%" stop-color="#3366ef"/><stop offset="100%" stop-color="#362696"/></linearGradient>
+  <linearGradient id="paper" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#dfebff"/></linearGradient>
+  <linearGradient id="cool" x2="0" y2="1"><stop offset="0%" stop-color="#78ceff"/><stop offset="50%" stop-color="#5168ea"/><stop offset="100%" stop-color="#5023aa"/></linearGradient>
   </defs>
-  <rect width="64" height="64" rx="15" fill="url(#field)"/>
-  <rect x="13" y="19" width="38" height="26" rx="5" fill="#47154C"/>
-  <circle cx="40" cy="27" r="4" fill="#FFCA75"/>
-  <path d="M16 41l10-15 9 11 5-5 8 9Z" fill="#FFF"/>
-  <path d="M23 8h18l-9 8Zm0 48h18l-9-8Z" fill="#FFF"/>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <g transform="translate(13 15) scale(1)">
+  <rect x="0" y="3" width="39" height="35" rx="6" fill="#171b48" opacity=".22"/>
+  <rect x="0" y="0" width="39" height="35" rx="6" fill="url(#paper)"/>
+  <rect x="3" y="3" width="33" height="29" rx="3" fill="url(#cool)"/>
+  <circle cx="12" cy="11" r="4" fill="#fff5ce"/>
+  <path fill="#fff" d="M3 26L12 17L18 23L25 14L36 24V32H3Z"/>
+  <path fill="#37b599" d="M5 32L23 23L36 30V32Z"/></g>
+  <path fill="#1a2256" d="M7 6H57V13H40L32 21L24 13H7ZM7 58H57V51H40L32 43L24 51H7Z"/>
+  <rect x="12" y="8" width="40" height="3" rx="1.5" fill="#92f8ff"/>
+  <rect x="12" y="53" width="40" height="3" rx="1.5" fill="#92f8ff"/>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
 </svg>

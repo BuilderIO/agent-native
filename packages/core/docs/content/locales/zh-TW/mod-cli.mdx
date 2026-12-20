@@ -5,24 +5,40 @@ description: "Mod CLI 讓你在本機擁有一份開放原始碼應用程式的�
 
 # Mod CLI 與 Agent Skills
 
-Mod CLI 讓你擁有一份開放原始碼應用程式的個人副本。在這份快速入門中，你將把 [Paste table](/apps/mods/excalidraw-paste-table/) 加入 Excalidraw，以便將試算表儲存格貼到畫布上。變更位於單獨的 Git 分支上。
+## 設定 Agent Skills {#skills}
+
+在專案中執行一次以下指令，並選擇程式設計代理程式。
+
+```bash
+npx skills add BuilderIO/agent-native@an-mod
+```
+
+在聊天中輸入以下任一指令。代理程式會下載指定版本，在獨立的 Git 分支套用模組並啟動應用程式。請只執行您信任的程式碼。
+
+```text
+/an-mod t3-code simple-sidebar
+/an-mod opencode opencode-diff-bookmarks
+```
 
 ## 設定 CLI {#setup}
 
-安裝及啟動此版本的 Excalidraw 時，請使用最新的 Node.js 22.x（22.18 或更新的 22.x 版本）和 Yarn Classic 1.22.22，並在 Git 中設定姓名和電子郵件地址。CLI 0.1.0 可能會提示需要 Node 24，但此應用程式需要 Node 22 或更舊的版本。
+Node.js ≥ 22.18 · Git · T3 Code (Node.js 26.14.0, pnpm 12.26.0) · OpenCode (Bun 1.4.4)
 
-執行 `npx an-mod`，或使用含範圍名稱的套件 `npx @agent-native/mods`。
+```bash
+npx an-mod@latest t3-code simple-sidebar
+```
+
+使用 `--plan` 預覽變更，用 `--dir <parent>` 指定上層資料夾，用 `--foreground` 等待應用程式結束。
 
 ## 試用 Paste table {#paste-table}
 
-執行指令碼前請先檢視 [Excalidraw 原始碼](https://github.com/excalidraw/excalidraw)。
+Excalidraw · Node.js 22.18+ (22.x) · Yarn Classic 1.22.22
 
-在 `an-mod` 0.1.0 中，使用 `find` 搜尋，並在目標工作副本中執行 `add`。範例使用預設安裝資料夾。
+執行指令碼前請先檢視 [Excalidraw 原始碼](https://github.com/excalidraw/excalidraw)。
 
 ```bash
 npx an-mod install excalidraw
 npx an-mod find "paste table"
-cd ~/.agent-native/apps/excalidraw
 npx an-mod add excalidraw-paste-table --plan
 ```
 
@@ -33,23 +49,13 @@ npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
-複製兩列儲存格，將它們貼到畫布上並選擇**表格**。編輯一個儲存格以確認表格可用。要復原上一次變更，請執行 `npx an-mod rollback`。
+複製兩列儲存格，將它們貼到畫布上並選擇**表格**。編輯一個儲存格以確認表格可用。要復原上一次變更，請執行 `npx an-mod rollback --repo excalidraw`。
 
-## 設定 Agent Skills {#skills}
-
-在專案資料夾執行下列指令，安裝全部四項技能。
-
-```bash
-npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
-```
-
-如果 `npx an-mod --help` 列出 `skills install`，也可以使用下列快捷指令。
+## 其他技能
 
 ```bash
 npx an-mod skills install
 ```
-
-安裝後即可使用這些技能。如果代理程式支援斜線指令，請逐一試用以下範例。否則，請告訴代理程式要使用的技能名稱。略過已在終端機完成的步驟。
 
 | 在聊天中試用                                                       | 代理程式的操作                                               |
 | ------------------------------------------------------------------ | ------------------------------------------------------------ |
@@ -57,5 +63,3 @@ npx an-mod skills install
 | [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | 尋找 Paste table 並檢查是否提供原始碼修補檔。                |
 | [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | 在獨立的分支上套用修補檔並顯示差異。                         |
 | [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | 將變更封裝為 `my-mod` 並預覽發佈位置。推送前需要你明確授權。 |
-
-[CLI 參考](/docs/mod-cli-reference/)列出了供指令碼使用的指令、旗標與結束代碼。

@@ -1755,6 +1755,14 @@ export function createAgentChatPlugin(
           ...(toolNames ? { toolNames } : {}),
         });
       };
+      const prewarmMcpActions = (details: {
+        ownerEmail: string;
+        orgId: string | null;
+      }) =>
+        prewarmMcpManagerForPrincipal({
+          userEmail: details.ownerEmail,
+          orgId: details.orgId,
+        });
       // Every registry any surface can dispatch to a built-in implementation,
       // pushed as each one is assembled below. App-supplied request actions
       // may not reuse any of these names, even on a surface (lean chat, A2A,
@@ -5790,6 +5798,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             { surface: "chat", ...details },
             prodHandlerActions,
           ),
+        prewarmAdditionalActions: prewarmMcpActions,
         // Resolve owner from session for usage attribution in hosted prod
         resolveOwnerEmail: isHostedProd ? getOwnerFromEvent : undefined,
       });
@@ -5988,6 +5997,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               { surface: "chat", ...details },
               devActions,
             ),
+          prewarmAdditionalActions: prewarmMcpActions,
           systemPrompt: async (event: any) => {
             const { owner, extra } = await prepareRun(event);
             const requestActionsPrompt = resolveRequestActionsPrompt(
@@ -11957,6 +11967,7 @@ export const defaultAgentChatPlugin: NitroPluginDef = createAgentChatPlugin();
 import {
   getMcpManagerForPrincipal,
   invalidateMcpManagersForScope,
+  prewarmMcpManagerForPrincipal,
   resolveBackgroundMcpToolSelection,
   setMcpToolAuthorizationResolver,
   stopAllMcpManagers,

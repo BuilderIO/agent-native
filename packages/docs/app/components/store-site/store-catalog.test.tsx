@@ -58,6 +58,12 @@ it("publishes a matching app identity and Markdown link only for listed apps", (
   }
   const listed = tags(app.id);
   const url = "https://www.agent-native.com/apps/store/figcraft/";
+  const description =
+    "Open source Figma alternative · Design interfaces and interactive prototypes.";
+  expect(listed).toContainEqual({
+    title: "FigCraft · Open source Figma alternative · Agent-Native",
+  });
+  expect(listed).toContainEqual({ name: "description", content: description });
   expect(listed).toContainEqual(
     expect.objectContaining({
       rel: "alternate",
@@ -71,6 +77,7 @@ it("publishes a matching app identity and Markdown link only for listed apps", (
         expect.objectContaining({
           "@type": "SoftwareApplication",
           name: "FigCraft",
+          description,
           url,
         }),
         expect.objectContaining({ "@type": "BreadcrumbList" }),
@@ -92,7 +99,7 @@ it("finds the four public Agent-Native apps in Store search", () => {
       (link) => link.pathname,
     ).sort((a, b) => a.localeCompare(b));
   }
-  // oracle-change: Search now includes mod results alongside the template links.
+  // oracle-change: Keep all matching mods without the fixed Clips and Design promotions.
   const selections = Array.from(
     container.querySelectorAll<HTMLAnchorElement>("a[href]"),
   ).filter((link) => new URL(link.href).searchParams.has("mod"));
@@ -105,12 +112,7 @@ it("finds the four public Agent-Native apps in Store search", () => {
   }
   expect(
     paths('a[href^="/apps/"]:not([href^="/apps/store/"]):not([role="tab"])'),
-  ).toEqual([
-    ...selections.map((link) => link.pathname),
-    // oracle-change(packages/docs/app/components/store-site/store-catalog.test.tsx): the alternatives hub now lives in the shared footer.
-    "/apps/clips/",
-    "/apps/design/",
-  ]);
+  ).toEqual(selections.map((link) => link.pathname));
   expect(paths("[data-app-rows] a")).toEqual([
     "/apps/store/calendar/",
     "/apps/store/clips/",
@@ -119,26 +121,32 @@ it("finds the four public Agent-Native apps in Store search", () => {
   ]);
 });
 
-it.each(["mail", "calendar"])(
+it.each([
+  ["mail", "mail-priority-inbox"],
+  ["calendar", "calendar-conflict-preview"],
+])(
   "opens %s in Desktop without sending visitors to a different template",
-  (slug) => {
+  (slug, mod) => {
     const result = loadApp(slug);
     if (!("app" in result)) throw new Error("Missing public app");
-    render(
+    const { container } = render(
       <MemoryRouter>
         <AppDetail app={result.app} />
       </MemoryRouter>,
     );
     expect(
-      screen
-        .getByRole("link", { name: "store.openInAgentNative" })
-        .getAttribute("href"),
-    ).toBe("agentnative-app://store/app/" + slug);
+      container.querySelector(
+        `#mods img[src*="/store-preview/mods/${mod}.webp"]`,
+      ),
+    ).not.toBeNull();
+    // oracle-change: The desktop deep link lives inside the setup dialog.
+    expect(container.querySelector('a[href^="agentnative-app:"]')).toBeNull();
+    // oracle-change: The primary Store action names the app used to get the listing.
     expect(
       screen
-        .getByRole("link", { name: "header.download" })
+        .getByRole("link", { name: "downloadPage.getApp" })
         .getAttribute("href"),
-    ).toBe("/download/");
+    ).toBe("/download/#store=app/" + slug);
     expect(screen.queryByRole("link", { name: "store.source" })).toBeNull();
     expect(screen.queryByRole("link", { name: "store.view" })).toBeNull();
   },
@@ -167,7 +175,9 @@ it.each([
   expect(
     screen.queryByRole("link", { name: "store.openInAgentNative" }),
   ).toBeNull();
-  expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
+  expect(
+    screen.queryByRole("link", { name: "store.modDetail.get" }),
+  ).toBeNull();
   expect(container.querySelector('[href*="mod=' + mod + '"]')).toBeNull();
   expect(
     container.querySelector('[href*="mod=figcraft-agent-mentions"]'),
@@ -191,7 +201,9 @@ it("links to the Mods catalog and renders every mod on the hub", () => {
   expect(
     screen.queryByRole("link", { name: "store.openInAgentNative" }),
   ).toBeNull();
-  expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
+  expect(
+    screen.queryByRole("link", { name: "store.modDetail.get" }),
+  ).toBeNull();
   // Compare the DOM attributes directly. The selector engine missed links containing &.
   const links = screen.getAllByRole("link");
   for (const mod of mods) {

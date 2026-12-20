@@ -1,0 +1,408 @@
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index 845f591..1deac34 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -333,6 +333,7 @@ impl SlideApp {
+             if self.session.active().is_none() {
+                 return;
+             }
++            crate::overflow::show(self, ui);
+             match self.ui.view {
+                 ViewMode::Sorter => sorter::show(self, ui),
+                 ViewMode::NotesPage => sorter::notes_page(self, ui),
+diff --git a/crates/ui-egui/src/app/keys.rs b/crates/ui-egui/src/app/keys.rs
+index 4c2769e..8914f47 100644
+--- a/crates/ui-egui/src/app/keys.rs
++++ b/crates/ui-egui/src/app/keys.rs
+@@ -50,6 +50,7 @@ impl SlideApp {
+ 
+     /// Keyboard and clipboard for the slide (with nothing or the document window focused).
+     pub(super) fn keyboard(&mut self, ctx: &egui::Context) {
++        crate::overflow::cancel(self, ctx);
+         let mut events = ctx.input(|i| i.events.clone());
+         if crate::framework::window_escape(ctx) {
+             events.push(crate::framework::ESCAPE_PRESS);
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index f866144..68966c3 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -34,6 +34,7 @@ pub mod ribbon;
+ pub mod settings;
+ pub mod show;
+ pub mod sorter;
++mod overflow;
+ pub mod status;
+ pub mod textures;
+ pub mod theme;
+diff --git a/crates/ui-egui/src/overflow.rs b/crates/ui-egui/src/overflow.rs
+new file mode 100644
+index 0000000..ef39080
+--- /dev/null
++++ b/crates/ui-egui/src/overflow.rs
+@@ -0,0 +1,352 @@
++use egui::{RichText, Ui};
++use std::sync::Arc;
++
++const TITLE: &str = "Flag overflow";
++const SLOT: &str = "craft_document_review";
++#[derive(Clone)]
++struct Report {
++    doc: u64,
++    rev: u64,
++    original: (deckcraft_engine::Selection, crate::ViewMode, bool),
++    rows: Arc<Vec<Row>>,
++    current: Option<usize>,
++}
++
++struct Row {
++    title: String,
++    detail: String,
++    target: (usize, u32),
++}
++
++fn excerpt(text: &str) -> String {
++    let line = text.split_whitespace().collect::<Vec<_>>().join(" ");
++    if line.chars().count() <= 48 { line } else { format!("{}…", line.chars().take(47).collect::<String>()) }
++}
++
++pub(crate) fn open(app: &mut crate::SlideApp, ui: &Ui) {
++    let Some(st) = app.session.active() else { return };
++    let (doc, rev) = (st.uid, st.revision);
++    let rows = scan(&st.doc);
++    let report = Report {
++        doc,
++        rev,
++        original: (st.selection.clone(), app.ui.view, app.ui.notes),
++        rows: Arc::new(rows),
++        current: None,
++    };
++    ui.data_mut(|m| {
++        m.insert_temp(egui::Id::unique(SLOT), TITLE);
++        m.insert_temp(egui::Id::unique(TITLE), report);
++    });
++    ui.ctx().request_repaint();
++}
++
++pub(crate) fn cancel(app: &mut crate::SlideApp, ctx: &egui::Context) {
++    if app.backstage.is_some() || !crate::framework::escape_pressed(ctx) {
++        return;
++    }
++    let slot = egui::Id::unique(SLOT);
++    let key = egui::Id::unique(TITLE);
++    if let Some(report) = ctx.data_mut(|m| {
++        if m.get_temp::<&str>(slot) != Some(TITLE) {
++            return None;
++        }
++        m.remove::<&str>(slot);
++        let report = m.get_temp::<Report>(key);
++        m.remove::<Report>(key);
++        report
++    }) {
++        ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape));
++        crate::framework::take_window_cancel(ctx);
++        if app.session.active().is_some_and(|st| (st.uid, st.revision) == (report.doc, report.rev)) {
++            restore(app, report);
++        }
++        ctx.request_repaint();
++    }
++}
++
++fn restore(app: &mut crate::SlideApp, report: Report) {
++    if report.current.is_some() {
++        let _ = app.session.select(|_, sel| *sel = report.original.0);
++        app.ui.view = report.original.1;
++        app.ui.notes = report.original.2;
++    }
++}
++
++pub(crate) fn show(app: &mut crate::SlideApp, ui: &mut Ui) {
++    let slot = egui::Id::unique(SLOT);
++    let key = egui::Id::unique(TITLE);
++    let Some(mut report) =
++        ui.data_mut(|m| (m.get_temp::<&str>(slot) == Some(TITLE)).then(|| m.get_temp::<Report>(key)).flatten())
++    else {
++        return;
++    };
++    let Some(st) = app.session.active() else { return };
++    let (doc, rev) = (st.uid, st.revision);
++    if (report.doc, report.rev) != (doc, rev) {
++        ui.data_mut(|m| {
++            m.remove::<Report>(key);
++            m.remove::<&str>(slot);
++        });
++        return;
++    }
++    let mut close = false;
++    let rows = &report.rows;
++    let count = rows.len();
++    let mut jump = None;
++    let t = crate::theme::Tokens::get(ui.ctx());
++    let (bg, text, muted, accent, selected, hover) =
++        (t.card, t.text, t.text_dim, t.accent.lerp_to_gamma(t.text, 0.3), t.selected, t.hover);
++    egui::Panel::right(TITLE)
++        .default_size(316.0)
++        .size_range(274.0..=410.0)
++        .frame(egui::Frame::NONE.fill(bg).inner_margin(egui::Margin::symmetric(16, 14)))
++        .show(ui, |ui| {
++            ui.horizontal(|ui| {
++                ui.label(RichText::new(TITLE).strong().size(17.0).color(text));
++                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
++                    close |= ui
++                        .add(egui::Button::new(RichText::new("×").size(19.0).color(muted)).frame(false))
++                        .on_hover_text("Close (Esc)")
++                        .clicked();
++                });
++            });
++            ui.add_space(6.0);
++            ui.label(
++                RichText::new("Text outside its frame after auto-fit. Select a box to inspect it.")
++                    .size(13.0)
++                    .color(muted),
++            );
++            ui.add_space(10.0);
++            if count == 0 {
++                ui.separator();
++                ui.label(RichText::new("All text fits its frames.").color(text));
++                return;
++            }
++            ui.horizontal(|ui| {
++                let label = match report.current {
++                    Some(i) => format!("{} of {count}", i + 1),
++                    None => format!("{count} {}", if count == 1 { "text box" } else { "text boxes" }),
++                };
++                ui.label(RichText::new(label).strong().color(accent));
++                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
++                    if ui.button("Next").clicked() {
++                        jump = Some(report.current.map_or(0, |i| (i + 1) % count));
++                    }
++                    if ui.button("Previous").clicked() {
++                        jump = Some(report.current.map_or(count - 1, |i| (i + count - 1) % count));
++                    }
++                });
++            });
++            ui.add_space(6.0);
++            ui.separator();
++            ui.add_space(4.0);
++            egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
++                for (i, row) in rows.iter().enumerate() {
++                    let active = jump.or(report.current) == Some(i);
++                    let frame = egui::Frame::NONE.inner_margin(10).corner_radius(6);
++                    let mut item = frame.begin(ui);
++                    let inner = &mut item.content_ui;
++                    inner.set_min_width(inner.available_width());
++                    inner.style_mut().interaction.selectable_labels = false;
++                    inner.label(RichText::new(&row.title).size(14.0).strong().color(if active {
++                        accent
++                    } else {
++                        text
++                    }));
++                    inner.add_space(2.0);
++                    inner.label(RichText::new(&row.detail).size(13.0).color(muted));
++                    let response = item
++                        .allocate_space(ui)
++                        .interact(egui::Sense::click())
++                        .on_hover_cursor(egui::CursorIcon::PointingHand);
++                    if response.clicked() {
++                        jump = Some(i);
++                    }
++                    item.frame.fill = if active {
++                        selected
++                    } else if response.hovered() {
++                        hover
++                    } else {
++                        egui::Color32::TRANSPARENT
++                    };
++                    item.paint(ui);
++                    if jump == Some(i) {
++                        response.scroll_to_me(None);
++                    }
++                    ui.add_space(2.0);
++                }
++            });
++        });
++    if close {
++        ui.data_mut(|m| {
++            m.remove::<Report>(key);
++            m.remove::<&str>(slot);
++        });
++        restore(app, report);
++    } else if let Some(i) = jump {
++        let target = &rows[i].target;
++        app.ui.view = crate::ViewMode::Normal;
++        let _ = app.run("slide.go", serde_json::json!({"index":target.0}));
++        let _ = app.run("selection.select", serde_json::json!({"ids":[target.1]}));
++        // Slide navigation also increments the session revision.
++        if let Some(st) = app.session.active() {
++            report.rev = st.revision;
++        }
++        report.current = Some(i);
++        ui.data_mut(|m| m.insert_temp(key, report));
++    }
++}
++
++use deckcraft_geom::{Affine, Rect, group_child_affine};
++use deckcraft_model::{Presentation, Shape, ShapeKind, resolve};
++use deckcraft_text::{NoFields, Opts, TextLayout};
++
++fn clipped(layout: &TextLayout) -> bool {
++    layout.overflow
++        || layout
++            .lines
++            .iter()
++            .any(|l| l.end > l.start && (l.extent.0 < layout.inner.x0 - 0.5 || l.extent.1 > layout.inner.x1 + 0.5))
++}
++
++/// Lays text out as the slide draws it: inside a group whose child space scales the shape, the
++/// text is set at the shape's size in slide points, so `parent` carries the group transforms.
++fn visit(ctx: &resolve::Ctx<'_>, index: usize, shapes: &[Shape], parent: Affine, depth: usize, rows: &mut Vec<Row>) {
++    if depth > 32 {
++        return;
++    }
++    for shape in shapes {
++        if shape.hidden {
++            continue;
++        }
++        let x = resolve::xfrm(ctx, shape);
++        if !x.is_finite() {
++            continue;
++        }
++        if let ShapeKind::Group { children, child } = &shape.kind {
++            let ch = Rect::new(child.x, child.y, child.x + child.w, child.y + child.h);
++            visit(ctx, index, children, parent * group_child_affine(&x, ch), depth + 1, rows);
++            continue;
++        }
++        let Some(body) = &shape.text else {
++            continue;
++        };
++        let text = body.text();
++        if text.trim().is_empty() {
++            continue;
++        }
++        let c = (parent * x.affine()).as_coeffs();
++        let (sx, sy) = (c[0].hypot(c[1]), c[2].hypot(c[3]));
++        let ok = |k: f64| k.is_finite() && k > 1e-9;
++        let (mut w, mut h) = (x.w, x.h);
++        if depth > 0 && ok(sx) && ok(sy) && ((sx - 1.0).abs() > 1e-9 || (sy - 1.0).abs() > 1e-9) && (w * sx).is_finite() && (h * sy).is_finite() {
++            (w, h) = (w * sx, h * sy);
++        }
++        let rect = deckcraft_render::shape_geometry(shape, w, h).text_rect;
++        let layout = deckcraft_text::layout(
++            ctx,
++            shape,
++            body,
++            &Opts { rect, fields: &NoFields, prompt_color: None, no_shrink: false },
++        );
++        if clipped(&layout) {
++            let edge = if layout.overflow { "Too tall" } else { "Too wide" };
++            rows.push(Row {
++                title: format!("Slide {}  ·  {edge}", index + 1),
++                detail: excerpt(&text),
++                target: (index, shape.id.0),
++            });
++        }
++    }
++}
++
++fn scan(pres: &Presentation) -> Vec<Row> {
++    let mut rows = Vec::new();
++    for (index, slide) in pres.slides.iter().enumerate() {
++        if let Some(ctx) = resolve::Ctx::for_slide(pres, slide) {
++            visit(&ctx, index, &slide.shapes, Affine::IDENTITY, 0, &mut rows);
++        }
++    }
++    rows
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn honors_the_layout_after_shrinking() {
++        let mut lay = TextLayout { font_scale: 0.7, ..Default::default() };
++        assert!(!clipped(&lay));
++        lay.overflow = true;
++        assert!(clipped(&lay));
++    }
++}
++
++#[test]
++fn checks_real_text_geometry_in_both_directions_and_skips_hidden_shapes() {
++    use deckcraft_model::{
++        LayoutType, Xfrm, defaults,
++        text::{AutoFit, TextBody},
++    };
++    let mut doc = Presentation::default();
++    let layout = defaults::layout_of_kind(&doc, LayoutType::TitleAndContent).unwrap();
++    let mut slide = defaults::new_slide(&mut doc, layout).unwrap();
++    let mut shape = slide.shapes.remove(1);
++    let mut body = TextBody::from_text("This line is wider than one inch");
++    body.body.autofit = Some(AutoFit::None);
++    body.body.wrap = Some(false);
++    shape.text = Some(body);
++    shape.xfrm = Some(Xfrm::new(0.0, 0.0, 72.0, 240.0));
++    slide.shapes = vec![shape];
++    doc.slides = vec![Arc::new(slide)];
++    let rows = scan(&doc);
++    assert_eq!(rows.len(), 1);
++    assert!(rows[0].title.contains("wide"));
++    Arc::make_mut(&mut doc.slides[0]).shapes[0].xfrm = Some(Xfrm::new(0.0, 0.0, 860.0, 6.0));
++    assert!(scan(&doc)[0].title.contains("tall"));
++    Arc::make_mut(&mut doc.slides[0]).shapes[0].xfrm = Some(Xfrm::new(0.0, 0.0, 860.0, 240.0));
++    assert!(scan(&doc).is_empty());
++    let sh = &mut Arc::make_mut(&mut doc.slides[0]).shapes[0];
++    sh.xfrm = Some(Xfrm::new(0.0, 0.0, 72.0, 6.0));
++    sh.hidden = true;
++    assert!(scan(&doc).is_empty());
++}
++
++#[test]
++fn checks_text_in_groups_at_the_size_the_slide_draws_it() {
++    use deckcraft_model::{
++        Xfrm,
++        text::{AutoFit, TextBody},
++    };
++    // A 400 x 60 pt box inside a group, with child space `k` times the group's. At k = 0.5 the
++    // box is drawn twice as big as its raw size, at k = 2 half as big.
++    let group = |k: f64, text: &str| {
++        let mut body = TextBody::from_text(text);
++        body.body.autofit = Some(AutoFit::None);
++        let child = Shape {
++            id: deckcraft_model::ShapeId(701),
++            xfrm: Some(Xfrm::new(0.0, 0.0, 400.0 * k, 60.0 * k)),
++            text: Some(body),
++            ..Default::default()
++        };
++        let mut p = Presentation::default();
++        let shape = Shape {
++            id: deckcraft_model::ShapeId(700),
++            xfrm: Some(Xfrm::new(100.0, 100.0, 400.0, 60.0)),
++            kind: ShapeKind::Group { children: vec![child], child: Xfrm::new(0.0, 0.0, 400.0 * k, 60.0 * k) },
++            ..Default::default()
++        };
++        Arc::make_mut(&mut p.slides[0]).shapes = vec![shape];
++        p
++    };
++    let long = "Line one of the text\nLine two of the text\nLine three of the text\nLine four of the text";
++    let short = "Short";
++    // Child space twice the size: raw 800 x 120 holds four lines, drawn at 400 x 60 it does not.
++    assert_eq!(scan(&group(2.0, long)).len(), 1);
++    assert!(scan(&group(2.0, short)).is_empty());
++    // Child space half the size: raw 200 x 30 would clip, drawn at 400 x 60 it still fits.
++    assert!(scan(&group(0.5, "Two\nLines")).is_empty());
++    // Unscaled groups behave like plain shapes.
++    assert_eq!(scan(&group(1.0, long)).len(), 1);
++}
+diff --git a/crates/ui-egui/src/sorter.rs b/crates/ui-egui/src/sorter.rs
+index b521b06..48bf80c 100644
+--- a/crates/ui-egui/src/sorter.rs
++++ b/crates/ui-egui/src/sorter.rs
+@@ -287,6 +287,9 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
+             if ui.add(egui::Button::new("Add Section").stroke(Stroke::new(1.0, t.border))).clicked() {
+                 let _ = app.run("section.add", json!({"at": cur}));
+             }
++            if ui.add(egui::Button::new("Flag overflow").stroke(Stroke::new(1.0, t.border))).clicked() {
++                crate::overflow::open(app, ui);
++            }
+         });
+         ui.add_space(8.0);
+         let tw = 200.0 * zoom;

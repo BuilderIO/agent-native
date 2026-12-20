@@ -5,14 +5,10 @@ description: "Mod CLI gestiona checkouts de fuente, pilas de parches y ramas de 
 
 # Referencia de Mod CLI
 
-Ejecuta `npx an-mod` o usa el paquete `npx @agent-native/mods`.
-
 ```bash
 npx an-mod --help
 npx an-mod find "paste table" --json
 ```
-
-Consulta `npx an-mod --help` para comprobar si admite `search`, `skills install`, `list --apps` y la selección automática de aplicación. La versión 0.1.0 carece de estas funciones y de integración con Desktop. Usa `find`, [instala las habilidades directamente](/docs/mod-cli/#skills) y ejecuta `add` en la copia de destino.
 
 Si la CLI indica que selecciona la aplicación automáticamente y solo hay una instalación compatible, puedes ejecutar estos comandos desde cualquier carpeta.
 
@@ -22,6 +18,15 @@ npx an-mod add excalidraw-paste-table --plan
 ```
 
 [inicio rápido](/docs/mod-cli/)
+
+## `an-mod <app> <mod>`
+
+```bash
+npx an-mod@latest t3-code simple-sidebar --plan
+npx an-mod@latest opencode opencode-diff-bookmarks
+```
+
+Usa `--plan` para revisar los cambios, `--dir <parent>` para elegir la carpeta principal y `--foreground` para esperar a que se cierre la aplicación.
 
 ## Opciones compartidas {#flags}
 
@@ -44,7 +49,7 @@ Usa `list --apps` para encontrar las instalaciones de la CLI y Desktop. Si hay I
 | `shortcut add <app>`    | Crea un lanzador de macOS en `~/Applications`.                                                                                                                                                                            |
 | `shortcut remove <app>` | Quita el lanzador y conserva el checkout de fuente.                                                                                                                                                                       |
 | `search`, `find`        | Busca IDs, títulos, resúmenes y aplicaciones. Entrecomilla una consulta de varias palabras.                                                                                                                               |
-| `skills install`        | Instala las cuatro [habilidades del agente](/docs/mod-cli/#skills). `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                                 |
+| `skills install`        | Instala las cinco [habilidades del agente](/docs/mod-cli/#skills). `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                                  |
 | `info <ref>`            | Inspecciona una entrada de la tienda con su ID o ID de fuente.                                                                                                                                                            |
 
 El descubrimiento prueba el índice en vivo, luego una caché validada y luego el catálogo incluido. Obtener archivos de fuente no cacheados aún requiere conexión.

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "materialcraft-trace-impact",
+  "app": "materialcraft",
+  "title": "Trace impact",
+  "description": "See the shortest path from a selected node to each output it affects.",
+  "summary": "See the shortest path from a selected node to each output it affects.",
+  "base": "c913d46dd0d04061be13b885212dc366e6a89123",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Select a node in a material graph and choose Tools > Trace impact. Choose an output to frame its shortest path. Shared paths and cycles are counted once per output. Support Previous and Next, and restore the original selection and view on Escape without changing the document."
+  }
+}

@@ -1,4 +1,4 @@
-import { useT } from "@agent-native/core/client/i18n";
+import { useLocale, useT } from "@agent-native/core/client/i18n";
 import {
   IconArrowLeft,
   IconArrowUpRight,
@@ -10,25 +10,27 @@ import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 
 import { useShellSettled } from "../../shell-ready";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
+import { GuideLinks } from "./store-alternatives";
 import { alternativesForApp } from "./store-alternatives-data";
+import { appDescriptions, appHighlights } from "./store-app-descriptions";
 import {
   type App,
   appGroups,
   type AppGroupId,
   mixApps,
-  firstPartyNames,
   groupForApp,
   relatedApps,
   appScreenshots,
   storeApps,
   appsInGroup,
 } from "./store-content";
-import { useListingCopy } from "./store-listing-copy";
+import { listingCopy, listingText, useListingCopy } from "./store-listing-copy";
 import { DiscoverMods, ModRows, ModsBrowser, StoreMods } from "./store-mods";
 import { mods, modAppIds, modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
+import { Rail } from "./store-rail";
 import { matchesSearch, useModSearch } from "./store-search";
 import { scrollerOf, StoreSectionNav } from "./store-section-nav";
 import { useAppShelves } from "./store-shelf";
@@ -269,7 +271,7 @@ export function StoreApps() {
           app.name,
           app.id,
           ...(app.aliases ?? []),
-          t(`store.summaries.${app.id}`),
+          listingText(app.id, t).description,
           app.category,
           t(`store.${groupForApp(app)}`),
           ...alternativesForApp(app.id).map(({ name }) => name),
@@ -445,12 +447,7 @@ export function StoreApps() {
       <PageSection gridLines="edges">
         <GridInner className={panel}>
           <h2 className={title}>{t("store.make")}</h2>
-          <p className={muted}>
-            {t("store.templates")} ·{" "}
-            <Link to={storePath("/apps/clips")}>{firstPartyNames.clips}</Link>,{" "}
-            <Link to={storePath("/apps/design")}>{firstPartyNames.design}</Link>
-            .
-          </p>
+          <p className={muted}>{t("store.templates")}</p>
           <Link
             data-an-prefetch="viewport"
             to={storePath("/framework")}
@@ -465,69 +462,139 @@ export function StoreApps() {
   );
 }
 
+function customizationIntro(id: string, t: ReturnType<typeof useT>) {
+  switch (id) {
+    case "excalidraw":
+      return t("store.excalidrawIntro", {
+        defaultValue:
+          "Sketch a flowchart on a shared whiteboard. Add Tidy diagram to line up connected shapes, or paste cells from a spreadsheet as an editable table.",
+      });
+    case "openpencil":
+      return t("store.openpencilIntro", {
+        defaultValue:
+          "Open a .fig file and edit its layers locally. Customize OpenPencil in Agent-Native with mods that remap fonts or show the spacing between layers.",
+      });
+    case "figcraft":
+      return t("store.figcraftIntro", {
+        defaultValue:
+          "Build a clickable prototype from your screens. Customize FigCraft in Agent-Native with mods that flag small tap targets or test how longer labels fit.",
+      });
+    case "photocraft":
+      return t("store.photocraftIntro", {
+        defaultValue:
+          "Edit photos with layers and masks. Customize PhotoCraft in Agent-Native with a draggable divider that compares your edits with an earlier version.",
+      });
+  }
+}
+
 export function AppDetail({ app }: { app: App }) {
   const storePath = useStorePath();
   const t = useT();
   const shots = appScreenshots(app);
+  const screenshots = shots.map((shot, index) => (
+    <div
+      key={shot.src}
+      className={`flex h-full items-center justify-center rounded-2xl bg-linear-to-br p-4 sm:p-8 ${tint(storeApps.findIndex((entry) => entry.id === app.id) + index)}`}
+    >
+      <StoreScreenshot
+        hero={index === 0}
+        src={shot.src}
+        width={shot.width}
+        height={shot.height}
+        style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
+        alt={
+          shots.length > 1
+            ? `${app.name} ${index + 1}/${shots.length}`
+            : app.name
+        }
+        className="block h-auto max-h-[560px] w-auto max-w-full rounded-lg object-contain shadow-xl"
+      />
+    </div>
+  ));
   const listing = useListingCopy(app.id);
+  const { tagline, comparison, summary } = listingText(app.id, t);
   const canOpenInDesktop = storeApps.some((entry) => entry.id === app.id);
   const template = app.url.startsWith("/") ? storePath(app.url) : undefined;
   const legacyUrl = !canOpenInDesktop && !template && app.url;
-  const hasMods = modsForApp(app.id).length > 0;
+  const appMods = modsForApp(app.id);
+  const guides = alternativesForApp(app.id);
+  const comparisonGuide = guides.find(
+    (guide) => guide.name === listing?.alternative,
+  );
+  // A guide can also cover tools suited to only one part of the workflow.
+  const peers = comparisonGuide?.apps.filter(
+    (peer) =>
+      peer.id !== app.id &&
+      listingCopy(peer.id)?.alternative === comparisonGuide.name,
+  );
+  const { locale } = useLocale();
+  const customIntro = customizationIntro(app.id, t);
+  const editorial = locale === "en-US" ? appDescriptions[app.id] : undefined;
+  const highlights =
+    (editorial && appHighlights[app.id]) ?? listing?.features.slice(0, 3);
+  const alternative = (editorial || customIntro) && listing?.alternative;
+  const intro = alternative || comparison ? summary : undefined;
+  const description =
+    editorial ?? (listing ? [customIntro ?? listing.overview] : []);
 
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
         <GridInner className={panel}>
           <div id="overview" className="flex scroll-mt-36 flex-col gap-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <Link
-                data-an-prefetch="viewport"
-                className="inline-flex items-center gap-2 text-sm"
-                to={storePath("/apps")}
-              >
-                <IconArrowLeft size={16} />
-                {t("store.all")}
-              </Link>
-              {app.source && (
-                <a
-                  className="ms-auto inline-flex items-center gap-1.5 text-sm text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)]"
-                  href={app.source}
-                >
-                  {t("store.source")}{" "}
-                  <IconArrowUpRight size={16} aria-hidden="true" />
-                </a>
+            <Link
+              data-an-prefetch="viewport"
+              className="inline-flex w-fit items-center gap-2 text-sm"
+              to={storePath("/apps")}
+            >
+              <IconArrowLeft size={16} />
+              {t("store.all")}
+            </Link>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+              <div className="@container flex min-w-0 flex-[1_1_26rem] items-center gap-4">
+                <AppIcon app={app} size={64} />
+                <div className="min-w-0">
+                  <h1 className="m-0 break-normal hyphens-none text-[length:min(3rem,calc((100cqw-80px)/7.5))] font-medium leading-tight tracking-[-0.035em]">
+                    {app.name}
+                  </h1>
+                  <p className="m-0 mt-1 text-lg leading-snug text-[var(--b-text-secondary)]">
+                    {alternative
+                      ? t("store.freeAlternative", {
+                          defaultValue:
+                            "Free, open-source alternative to {{product}}",
+                          product: alternative,
+                        })
+                      : tagline}
+                  </p>
+                </div>
+              </div>
+              {canOpenInDesktop && (
+                <div className="max-w-full sm:ms-auto">
+                  <StoreActions type="app" id={app.id} align="end" />
+                </div>
               )}
             </div>
-            <div className="@container flex items-center gap-4">
-              <AppIcon app={app} size={56} />
-              <h1 className="min-w-0 break-normal hyphens-none m-0 text-[length:min(var(--b-hero-title-size),calc((100cqw-72px)/7.5))] font-medium leading-tight tracking-[-0.035em]">
-                {app.name}
-              </h1>
-            </div>
-            <p className="m-0 text-xl">{t(`store.summaries.${app.id}`)}</p>
-            {listing && (
-              <p className={`${muted} max-w-[68ch] text-base`}>
-                {listing.overview}
+            {intro && (
+              <p className="m-0 max-w-[72ch] text-lg leading-relaxed">
+                {intro}
               </p>
             )}
-            {(canOpenInDesktop || template || legacyUrl) && (
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-                {canOpenInDesktop && <StoreActions type="app" id={app.id} />}
+            {(legacyUrl || template) && (
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium">
                 {legacyUrl && (
-                  <a className="text-sm hover:underline" href={legacyUrl}>
+                  <a className="hover:underline" href={legacyUrl}>
                     {t("store.open", { app: app.name })}
                   </a>
                 )}
                 {template && (
-                  <Link className="text-sm hover:underline" to={template}>
+                  <Link className="hover:underline" to={template}>
                     {t("store.view")}
                   </Link>
                 )}
               </div>
             )}
           </div>
-          {hasMods && (
+          {appMods.length > 0 && (
             <StoreSectionNav
               label={t("store.storeName")}
               sections={[
@@ -536,56 +603,58 @@ export function AppDetail({ app }: { app: App }) {
               ]}
             />
           )}
-          {shots.length > 0 && (
-            <div
-              className={
-                "grid gap-5 " +
-                (shots.length > 1 ? "md:grid-cols-2" : "max-w-[960px]")
-              }
-            >
-              {shots.map((shot, index) => (
-                <div
-                  key={shot.src}
-                  className={`flex items-center justify-center rounded-2xl bg-linear-to-br p-4 sm:p-8 ${tint(storeApps.findIndex((entry) => entry.id === app.id) + index)}`}
-                >
-                  <StoreScreenshot
-                    hero={index === 0}
-                    src={shot.src}
-                    width={shot.width}
-                    height={shot.height}
-                    style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
-                    alt={
-                      shots.length > 1
-                        ? `${app.name} ${index + 1}/${shots.length}`
-                        : app.name
-                    }
-                    className="block h-auto max-h-[560px] w-auto max-w-full rounded-lg object-contain shadow-xl"
-                  />
-                </div>
-              ))}
-            </div>
+          {shots.length === 1 ? (
+            <div className="max-w-[960px]">{screenshots}</div>
+          ) : shots.length > 1 ? (
+            <Rail key={app.id}>{screenshots}</Rail>
+          ) : null}
+          {description.length > 0 && (
+            <Shelf title={t("store.modDetail.about", { app: app.name })}>
+              <div className="flex max-w-[72ch] flex-col gap-4 text-base leading-relaxed">
+                {description.map((paragraph) => (
+                  <p key={paragraph} className="m-0">
+                    {paragraph}
+                  </p>
+                ))}
+                {!!highlights?.length && (
+                  <ul className="m-0 list-disc space-y-1.5 ps-5 marker:text-[var(--b-text-secondary)]">
+                    {highlights.map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </Shelf>
           )}
-          {listing && listing.features.length > 0 && (
-            <ul className="m-0 grid list-none gap-x-8 gap-y-3 p-0 text-[15px] leading-snug sm:grid-cols-2">
-              {listing.features.map((feature) => (
-                <li key={feature} className="list-disc ms-4">
-                  {feature}
-                </li>
-              ))}
-            </ul>
-          )}
-          {alternativesForApp(app.id).map((guide) => (
-            <Link
-              className="text-sm font-medium underline underline-offset-4"
-              key={guide.slug}
-              to={storePath(guide.path)}
-            >
-              {t("alternatives.title", { product: guide.name })}
-            </Link>
-          ))}
           <StoreMods appId={app.id} />
-          <h2 className={title}>{t("store.explore")}</h2>
-          <AppRows list={relatedApps(app)} />
+          {guides.length > 0 && (
+            <Shelf title={t("alternatives.hub")}>
+              <GuideLinks list={guides} />
+            </Shelf>
+          )}
+          {comparisonGuide && peers?.length ? (
+            <Shelf
+              title={t("store.otherAlternatives", {
+                product: comparisonGuide.name,
+                defaultValue: "Other alternatives to {{product}}",
+              })}
+            >
+              <AppRows list={peers} />
+            </Shelf>
+          ) : !comparisonGuide ? (
+            <Shelf title={t("store.explore")}>
+              <AppRows list={relatedApps(app)} />
+            </Shelf>
+          ) : null}
+          {app.source && (
+            <a
+              className="inline-flex items-center gap-1 text-sm font-normal text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)] hover:underline"
+              href={app.source}
+            >
+              {t("store.source")}
+              <IconArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          )}
         </GridInner>
       </PageSection>
       <StoreDisclaimer />

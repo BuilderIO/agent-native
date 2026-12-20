@@ -1,0 +1,550 @@
+diff --git a/packages/studio-ui/src/caption-correct-all-panel.tsx b/packages/studio-ui/src/caption-correct-all-panel.tsx
+new file mode 100644
+index 00000000..dd36f4eb
+--- /dev/null
++++ b/packages/studio-ui/src/caption-correct-all-panel.tsx
+@@ -0,0 +1,189 @@
++'use client';
++
++import { useMemo, useState, useLayoutEffect, useRef } from 'react';
++import { X } from 'lucide-react';
++import type { EditorDocumentV2 } from '@pireel/studio-engine/composition';
++import type { CaptionCueEdit } from '@pireel/studio-engine/caption-document-edit';
++import { toast } from '@pireel/ui/toast';
++import { t } from './i18n';
++import { buildLiteralPattern, ensureCorrectAllMessages, planCaptionReplaceAll } from './caption-correct-all';
++
++export function CaptionCorrectAllPanel({
++  document,
++  onEdit,
++  onClose,
++}: {
++  document: EditorDocumentV2;
++  onEdit: (edits: CaptionCueEdit[]) => boolean;
++  onClose: () => void;
++}) {
++  ensureCorrectAllMessages();
++  const [find, setFind] = useState('');
++  const [replace, setReplace] = useState('');
++  const [matchCase, setMatchCase] = useState(false);
++
++  const plan = useMemo(
++    () => planCaptionReplaceAll(document, find, replace, { matchCase }),
++    [document, find, replace, matchCase],
++  );
++
++  // Paint only live transcript text. Native selection, seeking and undo remain unchanged.
++  const panel = useRef<HTMLDivElement>(null);
++  useLayoutEffect(() => {
++    const list = panel.current?.parentElement?.querySelector('[data-transcript-text]');
++    if (!list || !find || !plan.matchCount || !CSS.highlights) return;
++    const ranges = new Highlight();
++    const pattern = buildLiteralPattern(find, matchCase);
++    for (const paragraph of list.querySelectorAll('[data-transcript-section] > p:first-of-type')) {
++      const words = Array.from(paragraph.querySelectorAll('[data-transcript-token]'));
++      let text = '';
++      const spans = words.map(word => {
++        const start = text.length;
++        text += word.parentElement!.textContent;
++        return { node: word.firstChild!, start, end: start + word.textContent!.length };
++      });
++      let i = 0;
++      for (const match of text.matchAll(pattern)) {
++        const start = match.index;
++        const end = start + match[0].length;
++        while (spans[i] && spans[i]!.end <= start) i++;
++        const first = spans[i];
++        while (spans[i] && spans[i]!.end < end) i++;
++        const last = spans[i];
++        if (!first || !last || first.start > start || last.start >= end) continue;
++        const range = window.document.createRange();
++        range.setStart(first.node, start - first.start);
++        range.setEnd(last.node, end - last.start);
++        ranges.add(range);
++      }
++    }
++    CSS.highlights.set('caption-find', ranges);
++    return () => { CSS.highlights.delete('caption-find'); };
++  }, [document, find, matchCase, plan.matchCount]);
++
++  const applyReplaceAll = () => {
++    if (!find) return;
++    if (!plan.cueEdits.length) {
++      if (plan.matchCount > 0 && plan.skippedEmptyLineCount === plan.matchedLineCount) {
++        toast.info(t('captions.correctAllSkippedEmpty', { n: plan.skippedEmptyLineCount }));
++      } else if (plan.matchCount > 0) {
++        toast.info(t('captions.correctAllUnchanged'));
++      }
++      return;
++    }
++    if (!onEdit(plan.cueEdits)) return;
++    toast.success(
++      plan.changedLineCount === 1
++        ? t('captions.correctAllDoneOne', { matches: plan.changedMatchCount })
++        : t('captions.correctAllDone', { matches: plan.changedMatchCount, cues: plan.changedLineCount }),
++    );
++    if (plan.skippedEmptyLineCount > 0) {
++      toast.info(t('captions.correctAllSkippedEmpty', { n: plan.skippedEmptyLineCount }));
++    }
++  };
++
++  const canApply = Boolean(find) && plan.changedLineCount > 0;
++  const previewText = !find
++    ? ''
++    : plan.matchCount === 0
++      ? t('captions.correctAllNoMatches')
++      : plan.matchedLineCount === 1
++        ? t('captions.correctAllMatchSummaryOne', { matches: plan.matchCount })
++        : t('captions.correctAllMatchSummary', { matches: plan.matchCount, cues: plan.matchedLineCount });
++
++  return (
++    <div
++      ref={panel}
++      data-caption-replace-panel
++      onKeyDown={(event) => {
++        if (event.key === 'Escape') {
++          event.stopPropagation();
++          onClose();
++        }
++      }}
++      className="border-line bg-panel mx-3 mb-2 flex shrink-0 flex-col gap-1.5 rounded-lg border p-2"
++    >
++      <style>{'::highlight(caption-find) { background-color: rgb(250 192 16 / 40%); }'}</style>
++      <div className="flex items-center gap-1.5">
++        <input
++          type="text"
++          autoFocus
++          data-caption-replace-find
++          value={find}
++          onChange={(event) => setFind(event.target.value)}
++          onKeyDown={(event) => {
++            if (event.key === 'Enter' && (event.metaKey || event.ctrlKey) && canApply) {
++              event.preventDefault();
++              applyReplaceAll();
++            }
++          }}
++          placeholder={t('captions.correctAllFindPlaceholder')}
++          aria-label={t('captions.correctAllFindPlaceholder')}
++          className="border-line bg-canvas text-ink placeholder:text-ink-4 focus:border-ink-3 h-7 min-w-0 flex-1 rounded-md border px-2 text-[11.5px] outline-none"
++        />
++        <button
++          type="button"
++          data-caption-replace-case
++          aria-pressed={matchCase}
++          title={t('captions.correctAllMatchCase')}
++          aria-label={t('captions.correctAllMatchCase')}
++          onClick={() => setMatchCase((value) => !value)}
++          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md border font-mono text-[11px] transition-colors ${
++            matchCase
++              ? 'border-accent bg-accent/15 text-ink font-semibold'
++              : 'border-line text-ink-3 hover:bg-panel-2/20 hover:text-ink'
++          }`}
++        >
++          Aa
++        </button>
++        <button
++          type="button"
++          data-caption-replace-close
++          title={t('workbench.close')}
++          aria-label={t('workbench.close')}
++          onClick={onClose}
++          className="text-ink-3 hover:bg-panel-2/20 hover:text-ink flex h-7 w-7 shrink-0 items-center justify-center rounded-md"
++        >
++          <X size={13} />
++        </button>
++      </div>
++      <div className="flex items-center gap-1.5">
++        <input
++          type="text"
++          data-caption-replace-with
++          value={replace}
++          onChange={(event) => setReplace(event.target.value)}
++          onKeyDown={(event) => {
++            if (event.key === 'Enter' && canApply) {
++              event.preventDefault();
++              applyReplaceAll();
++            }
++          }}
++          placeholder={t('captions.correctAllReplacePlaceholder')}
++          aria-label={t('captions.correctAllReplacePlaceholder')}
++          className="border-line bg-canvas text-ink placeholder:text-ink-4 focus:border-ink-3 h-7 min-w-0 flex-1 rounded-md border px-2 text-[11.5px] outline-none"
++        />
++        <button
++          type="button"
++          data-caption-replace-apply
++          disabled={!canApply}
++          onClick={applyReplaceAll}
++          className="bg-primary text-primary-foreground h-7 shrink-0 rounded-md px-2.5 text-[11.5px] font-medium enabled:hover:opacity-90 disabled:opacity-40"
++        >
++          {t('captions.correctAllApply')}
++        </button>
++      </div>
++      {find && (
++        <div data-caption-replace-count aria-live="polite" className="text-ink-4 flex items-center justify-between gap-2 px-0.5 text-[10.5px] tabular-nums">
++          <span>{previewText}</span>
++          {plan.skippedEmptyLineCount > 0 && (
++            <span>{t('captions.correctAllSkippedEmpty', { n: plan.skippedEmptyLineCount })}</span>
++          )}
++          {plan.spanningMatchCount > 0 && (
++            <span>{t('captions.correctAllSpanning', { n: plan.spanningMatchCount })}</span>
++          )}
++        </div>
++      )}
++    </div>
++  );
++}
+diff --git a/packages/studio-ui/src/caption-correct-all.test.ts b/packages/studio-ui/src/caption-correct-all.test.ts
+new file mode 100644
+index 00000000..702428e7
+--- /dev/null
++++ b/packages/studio-ui/src/caption-correct-all.test.ts
+@@ -0,0 +1,64 @@
++import { describe, expect, it } from 'vitest';
++import type { AsrSegment } from '@pireel/studio-engine/build-blocks';
++import { applyCaptionDocumentEdit } from '@pireel/studio-engine/caption-document-edit';
++import { emptyComposition } from '@pireel/studio-engine/composition-core';
++import { compositionToEditorDocument } from '@pireel/studio-engine/project-document';
++import { firstNarrativeAssetId, managedCaptionLineRows } from '@pireel/studio-engine/composition';
++import { planCaptionReplaceAll } from './caption-correct-all';
++
++const words = (text: string, start: number) => text.split(' ').map((w, i) => ({ text: w, start: start + i * 0.5, end: start + i * 0.5 + 0.4 }));
++const transcript: AsrSegment[] = [
++  { start: 0, end: 2, text: 'meet Jon Smyth today', words: words('meet Jon Smyth today', 0) },
++  { start: 3, end: 5, text: 'smyth said hello', words: words('smyth said hello', 3) },
++  { start: 6, end: 8, text: 'Smyth', words: words('Smyth', 6) },
++];
++
++function fixture() {
++  const composition = { ...emptyComposition(), video: { url: 'blob:main', durationSec: 9 }, shots: [{ id: 'main', srcStart: 0, srcEnd: 9, treatment: 'full' as const }] };
++  const document = compositionToEditorDocument({ projectId: 'replace', composition, videoSig: 'sig' }).document;
++  const on = applyCaptionDocumentEdit({ document, patch: { on: true, preset: 'ln-clean' }, mainTranscript: transcript, clipTranscripts: {} });
++  if (!on.ok) throw new Error('captions');
++  return on.document;
++}
++
++describe('caption replace all', () => {
++  it('replaces across captions in one edit and keeps every word time', () => {
++    const doc = fixture();
++    const plan = planCaptionReplaceAll(doc, 'smyth', 'Smith');
++    expect(plan.matchCount).toBe(3);
++    const out = applyCaptionDocumentEdit({ document: doc, mainTranscript: null, clipTranscripts: {}, cueEdits: plan.cueEdits });
++    expect(out.ok).toBe(true);
++    if (!out.ok) return;
++    const asset = firstNarrativeAssetId(out.document)!;
++    const texts = managedCaptionLineRows(out.document)!.map((r) => r.text).join(' | ');
++    expect(texts).toContain('Smith');
++    expect(texts).not.toMatch(/smyth/i);
++    const before = managedCaptionLineRows(doc)!.map((r) => [r.start, r.end]);
++    const after = managedCaptionLineRows(out.document)!.map((r) => [r.start, r.end]);
++    expect(after).toEqual(before);
++    expect(asset).toBeTruthy();
++  });
++
++  it('match case and literal symbols', () => {
++    const doc = fixture();
++    expect(planCaptionReplaceAll(doc, 'smyth', 'x', { matchCase: true }).matchCount).toBe(1);
++    const p = planCaptionReplaceAll(doc, 'Smyth', '$& $1 $$');
++    const out = applyCaptionDocumentEdit({ document: doc, mainTranscript: null, clipTranscripts: {}, cueEdits: p.cueEdits });
++    expect(out.ok && managedCaptionLineRows(out.document)!.some((r) => r.text.includes('$& $1 $$'))).toBe(true);
++  });
++});
++
++describe('phrases wrapped across caption lines', () => {
++  it('reports matches that span two lines instead of silently dropping them', () => {
++    const text = 'we spoke with Jon Smyth about the new release plan and the Jon Smyth team agreed to ship the build on Friday morning after review';
++    const ws = text.split(' ').map((w, i) => ({ text: w, start: i * 0.4, end: i * 0.4 + 0.35 }));
++    const composition = { ...emptyComposition(), video: { url: 'blob:m', durationSec: 12 }, shots: [{ id: 'main', srcStart: 0, srcEnd: 12, treatment: 'full' as const }] };
++    const base = compositionToEditorDocument({ projectId: 'wrap', composition, videoSig: 's' }).document;
++    const on = applyCaptionDocumentEdit({ document: base, patch: { on: true, preset: 'ln-clean' }, mainTranscript: [{ start: 0, end: 11, text, words: ws }], clipTranscripts: {} });
++    if (!on.ok) throw new Error('captions');
++    const plan = planCaptionReplaceAll(on.document, 'smyth about', 'Smith about');
++    expect(plan.matchCount).toBe(0);
++    expect(plan.spanningMatchCount).toBe(1);
++    expect(planCaptionReplaceAll(on.document, 'Jon Smyth', 'Jon Smith').spanningMatchCount).toBe(0);
++  });
++});
+diff --git a/packages/studio-ui/src/caption-correct-all.ts b/packages/studio-ui/src/caption-correct-all.ts
+new file mode 100644
+index 00000000..bd5922da
+--- /dev/null
++++ b/packages/studio-ui/src/caption-correct-all.ts
+@@ -0,0 +1,232 @@
++import { firstNarrativeAssetId, managedCaptionLineRows, type EditorDocumentV2 } from '@pireel/studio-engine/composition';
++import { joinWords } from '@pireel/studio-engine/caption-fx';
++import type { CaptionCueEdit } from '@pireel/studio-engine/caption-document-edit';
++import { registerMessages } from '@pireel/studio-engine/i18n';
++import { transcriptTokens } from './transcript-editor-model';
++
++const CORRECT_ALL_EN: Record<string, string> = {
++  'captions.correctAll': 'Find & replace',
++  'captions.correctAllHint': 'Find and replace text across all captions',
++  'captions.correctAllFindPlaceholder': 'Find in captions…',
++  'captions.correctAllReplacePlaceholder': 'Replace with…',
++  'captions.correctAllMatchCase': 'Match case',
++  'captions.correctAllApply': 'Replace all',
++  'captions.correctAllNoMatches': 'No matches',
++  'captions.correctAllMatchSummary': '{matches} matches in {cues} captions',
++  'captions.correctAllMatchSummaryOne': '{matches} in one caption',
++  'captions.correctAllDone': 'Replaced {matches} matches in {cues} captions',
++  'captions.correctAllDoneOne': 'Replaced {matches} in one caption',
++  'captions.correctAllUnchanged': 'Captions already match replacement',
++  'captions.correctAllSkippedEmpty': '{n} line(s) kept (cannot be empty)',
++  'captions.correctAllSpanning': '{n} across two lines, not changed',
++};
++
++const CORRECT_ALL_ZH: Record<string, string> = {
++  'captions.correctAll': '查找替换',
++  'captions.correctAllHint': '在全部字幕中查找并批量替换文字',
++  'captions.correctAllFindPlaceholder': '查找字幕内容…',
++  'captions.correctAllReplacePlaceholder': '替换为…',
++  'captions.correctAllMatchCase': '区分大小写',
++  'captions.correctAllApply': '全部替换',
++  'captions.correctAllNoMatches': '无匹配',
++  'captions.correctAllMatchSummary': '共 {matches} 处（{cues} 条字幕）',
++  'captions.correctAllMatchSummaryOne': '共 {matches} 处（1 条字幕）',
++  'captions.correctAllDone': '已替换 {cues} 条字幕中的 {matches} 处',
++  'captions.correctAllDoneOne': '已替换 1 条字幕中的 {matches} 处',
++  'captions.correctAllUnchanged': '字幕内容无需更改',
++  'captions.correctAllSkippedEmpty': '已跳过 {n} 条会变空的字幕',
++  'captions.correctAllSpanning': '{n} 处跨两行，未更改',
++};
++
++let messagesRegistered = false;
++
++export function ensureCorrectAllMessages(): void {
++  if (messagesRegistered) return;
++  messagesRegistered = true;
++  registerMessages('en', CORRECT_ALL_EN);
++  registerMessages('zh', CORRECT_ALL_ZH);
++}
++
++ensureCorrectAllMessages();
++
++export interface CaptionReplaceUnit {
++  assetId: string;
++  index: number;
++  w0: number;
++  w1: number;
++  text: string;
++}
++
++export interface CaptionReplacePlan {
++  matchCount: number;
++  matchedLineCount: number;
++  changedMatchCount: number;
++  changedLineCount: number;
++  skippedEmptyLineCount: number;
++  spanningMatchCount: number;
++  cueEdits: CaptionCueEdit[];
++}
++
++function escapeRegExp(literal: string): string {
++  return literal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
++}
++
++export function buildLiteralPattern(find: string, matchCase: boolean): RegExp {
++  const escaped = escapeRegExp(find);
++  try {
++    return new RegExp(escaped, matchCase ? 'gu' : 'giu');
++  } catch {
++    return new RegExp(escaped, matchCase ? 'g' : 'gi');
++  }
++}
++
++/**
++ * Collect editable caption cue units from managed caption rows when captions are laid out,
++ * falling back to contiguous visible sentence runs from the transcript when captions are off.
++ */
++export function collectCaptionReplaceUnits(document: EditorDocumentV2): CaptionReplaceUnit[] {
++  const seen = new Set<string>();
++  const units: CaptionReplaceUnit[] = [];
++  const push = (unit: CaptionReplaceUnit) => {
++    if (!document.semantics.transcripts[unit.assetId]?.[unit.index]) return;
++    const key = `${unit.assetId}\0${unit.index}\0${unit.w0}\0${unit.w1}`;
++    if (seen.has(key)) return;
++    seen.add(key);
++    units.push(unit);
++  };
++
++  const managed = managedCaptionLineRows(document);
++  if (managed?.length) {
++    const fallbackAssetId = firstNarrativeAssetId(document);
++    for (const row of managed) {
++      const assetId = row.assetId ?? fallbackAssetId;
++      if (!assetId) continue;
++      push({ assetId, index: row.seg, w0: row.w0, w1: row.w1, text: row.text });
++    }
++    return units;
++  }
++
++  const tokens = transcriptTokens(document);
++  const runs: Array<{ clipId: string; assetId: string; si: number; w0: number; w1: number; texts: string[] }> = [];
++  for (const token of tokens) {
++    const last = runs.at(-1);
++    if (last && last.clipId === token.clipId && last.assetId === token.assetId && last.si === token.si && last.w1 + 1 === token.w0) {
++      last.w1 = token.w1;
++      last.texts.push(token.text);
++    } else {
++      runs.push({ clipId: token.clipId, assetId: token.assetId, si: token.si, w0: token.w0, w1: token.w1, texts: [token.text] });
++    }
++  }
++  for (const run of runs) {
++    push({ assetId: run.assetId, index: run.si, w0: run.w0, w1: run.w1, text: joinWords(run.texts) });
++  }
++  return units;
++}
++
++/**
++ * Preview and build a single atomic batch of literal caption replacements.
++ * Uses a callback replacer so `$`, `$$`, `$&`, `$1`, and Unicode sequences stay strictly literal,
++ * and locks sibling cues in affected sentences so caption timing and boundaries stay intact.
++ */
++export function planCaptionReplaceAll(
++  document: EditorDocumentV2,
++  find: string,
++  replace: string,
++  options?: { matchCase?: boolean },
++): CaptionReplacePlan {
++  if (!find) {
++    return {
++      matchCount: 0,
++      matchedLineCount: 0,
++      changedMatchCount: 0,
++      changedLineCount: 0,
++      skippedEmptyLineCount: 0,
++      spanningMatchCount: 0,
++      cueEdits: [],
++    };
++  }
++
++  const units = collectCaptionReplaceUnits(document);
++  const pattern = buildLiteralPattern(find, options?.matchCase === true);
++  const updatedText = new Map<CaptionReplaceUnit, string>();
++  const affectedSentences = new Set<string>();
++
++  let matchCount = 0;
++  let matchedLineCount = 0;
++  let changedMatchCount = 0;
++  let changedLineCount = 0;
++  let skippedEmptyLineCount = 0;
++
++  // A phrase the caption layout wraps onto two lines never matches inside one line.
++  // Count those so the panel can say they were left alone instead of reporting a short total.
++  let spanningMatchCount = 0;
++  for (let i = 1; i < units.length; i++) {
++    const a = units[i - 1]!;
++    const b = units[i]!;
++    if (a.assetId !== b.assetId || a.index !== b.index || a.w1 + 1 !== b.w0) continue;
++    const joined = `${a.text} ${b.text}`;
++    pattern.lastIndex = 0;
++    for (const m of joined.matchAll(pattern)) {
++      if (m.index < a.text.length && m.index + m[0].length > a.text.length) spanningMatchCount += 1;
++    }
++  }
++
++  for (const unit of units) {
++    pattern.lastIndex = 0;
++    let hits = 0;
++    const replaced = unit.text.replace(pattern, () => {
++      hits += 1;
++      return replace;
++    });
++    if (hits === 0) continue;
++
++    matchCount += hits;
++    matchedLineCount += 1;
++
++    const normalized = replaced.replace(/\s+/g, ' ').trim();
++    if (!normalized) {
++      skippedEmptyLineCount += 1;
++      continue;
++    }
++    if (normalized === unit.text) continue;
++
++    updatedText.set(unit, normalized);
++    affectedSentences.add(`${unit.assetId}\0${unit.index}`);
++    changedMatchCount += hits;
++    changedLineCount += 1;
++  }
++
++  if (!changedLineCount) {
++    return {
++      matchCount,
++      matchedLineCount,
++      changedMatchCount: 0,
++      changedLineCount: 0,
++      skippedEmptyLineCount,
++      spanningMatchCount,
++      cueEdits: [],
++    };
++  }
++
++  const cueEdits: CaptionCueEdit[] = [];
++  for (const unit of units) {
++    if (!affectedSentences.has(`${unit.assetId}\0${unit.index}`)) continue;
++    cueEdits.push({
++      assetId: unit.assetId,
++      index: unit.index,
++      w0: unit.w0,
++      w1: unit.w1,
++      text: updatedText.get(unit) ?? unit.text,
++    });
++  }
++
++  return {
++    matchCount,
++    matchedLineCount,
++    changedMatchCount,
++    changedLineCount,
++    skippedEmptyLineCount,
++    spanningMatchCount,
++    cueEdits,
++  };
++}
+diff --git a/packages/studio-ui/src/transcript-editor.tsx b/packages/studio-ui/src/transcript-editor.tsx
+index 09e09676..8a97eb92 100644
+--- a/packages/studio-ui/src/transcript-editor.tsx
++++ b/packages/studio-ui/src/transcript-editor.tsx
+@@ -2,7 +2,7 @@
+ 
+ import { Fragment, memo, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+ import { createPortal } from 'react-dom';
+-import { ChevronDown, Highlighter, Loader2, Scissors, ScrollText, X } from 'lucide-react';
++import { ChevronDown, Highlighter, Loader2, Scissors, ScrollText, Search, X } from 'lucide-react';
+ import { managedCaptionLineRows, type EditorDocumentV2 } from '@pireel/studio-engine/composition';
+ import { joinWords, latinJoin } from '@pireel/studio-engine/caption-fx';
+ import { isFillerWord } from '@pireel/studio-engine/speech-fillers';
+@@ -19,6 +19,8 @@ import { TranscriptSelectionBar, type TimelineMaskTarget, type TimelineScriptCut
+ import { activeTranscriptTokenIndex, transcriptParagraphs, transcriptRemovals, transcriptSelectionEdits, transcriptTokens, type TranscriptParagraph, type TranscriptRemoval, type TranscriptToken } from './transcript-editor-model';
+ import { t } from './i18n';
+ import { CaptionsToolbarContext, TRANSCRIPT_TOOL_CLASS, TRANSCRIPT_TOOL_LABEL_CLASS, TRANSCRIPT_TOOLBAR_CLASS } from './captions-toolbar-slot';
++import { ensureCorrectAllMessages } from './caption-correct-all';
++import { CaptionCorrectAllPanel } from './caption-correct-all-panel';
+ import { playhead } from './playhead';
+ const noPlaybackSubscription = () => () => {};
+ /** Per side: whole scripts under ~6000 characters go to the drafting model in full. */
+@@ -230,6 +232,8 @@ export function TranscriptEditor({ document, currentTimeSec: pausedTimeSec, play
+   const [selection, setSelection] = useState<TranscriptSelection | null>(null);
+   const [drafts, setDrafts] = useState<CaptionCueEdit[] | null>(null);
+   const [highlighting, setHighlighting] = useState(false);
++  const [replaceOpen, setReplaceOpen] = useState(false);
++  ensureCorrectAllMessages();
+   const captionsToolbar = useContext(CaptionsToolbarContext);
+   // One call for every sentence on screen; the result lands as ordinary word highlights
+   // (one decorate commit, one undo). A phrase that is not in its row is skipped.
+@@ -425,12 +429,15 @@ export function TranscriptEditor({ document, currentTimeSec: pausedTimeSec, play
+       </DropdownMenu>
+       {autoHighlight && <button type="button" disabled={!tokens.length || highlighting} onClick={() => void runAutoHighlight()} title={t('captions.autoHighlightHint')} aria-label={t('captions.autoHighlight')}
+           className={TRANSCRIPT_TOOL_CLASS}>{highlighting ? <Loader2 size={13} className="animate-spin" /> : <Highlighter size={13} />}<span className={TRANSCRIPT_TOOL_LABEL_CLASS}>{t(highlighting ? 'captions.autoHighlighting' : 'captions.autoHighlight')}</span></button>}
++      <button type="button" data-caption-replace-toggle disabled={!tokens.length} aria-expanded={replaceOpen} onClick={() => setReplaceOpen((open) => !open)} title={t('captions.correctAllHint')} aria-label={t('captions.correctAll')}
++        className={`${TRANSCRIPT_TOOL_CLASS} ${replaceOpen ? 'bg-panel-2/35 text-ink' : ''}`}><Search size={13} /><span className={TRANSCRIPT_TOOL_LABEL_CLASS}>{t('captions.correctAll')}</span></button>
+       {captionsToolbar?.tools}
+       <div className="ml-auto flex items-center gap-1">
+         {extracting && <Loader2 size={14} className="text-ink-3 animate-spin" />}
+         {captionsToolbar?.end}
+       </div>
+     </div>
++    {replaceOpen && <CaptionCorrectAllPanel document={document} onEdit={onEdit} onClose={() => setReplaceOpen(false)} />}
+     <div className="text-ink-4 shrink-0 px-4 pb-1 text-[10.5px]">{t('captions.selectTranscriptHint')}</div>
+     <div ref={listRef} data-transcript-text tabIndex={0} aria-label={t('captions.transcriptEditor')}
+       className="min-h-0 flex-1 overflow-y-auto px-4 pb-8 pt-3 outline-none"

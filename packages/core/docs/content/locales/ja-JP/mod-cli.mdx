@@ -5,24 +5,40 @@ description: "Mod CLI はオープンソース アプリのローカル コピ�
 
 # Mod CLI と Agent Skills
 
-Mod CLI はオープンソース アプリの個人用コピーを作成します。このクイックスタートでは、スプレッドシートのセルをキャンバスに貼り付けられるよう、Excalidraw に [Paste table](/apps/mods/excalidraw-paste-table/) を追加します。変更内容は別の Git ブランチに保存されます。
+## Agent Skills をセットアップする {#skills}
+
+プロジェクトで次のコマンドを一度実行し、コーディングエージェントを選びます。
+
+```bash
+npx skills add BuilderIO/agent-native@an-mod
+```
+
+チャットで次のいずれかを入力します。エージェントは指定のバージョンをダウンロードし、別の Git ブランチで Mod を適用してアプリを起動します。信頼できるコードだけを実行してください。
+
+```text
+/an-mod t3-code simple-sidebar
+/an-mod opencode opencode-diff-bookmarks
+```
 
 ## CLI をセットアップする {#setup}
 
-このバージョンの Excalidraw のインストールと起動には、Node.js 22.x の最新版（22.18 以降）と Yarn Classic 1.22.22 を使います。Git に名前とメールアドレスを設定してください。CLI 0.1.0 では Node 24 を求める警告が出る場合がありますが、このアプリには Node 22 以下が必要です。
+Node.js ≥ 22.18 · Git · T3 Code (Node.js 26.14.0, pnpm 12.26.0) · OpenCode (Bun 1.4.4)
 
-`npx an-mod` を実行するか、スコープ付きパッケージの `npx @agent-native/mods` を使います。
+```bash
+npx an-mod@latest t3-code simple-sidebar
+```
+
+`--plan` で変更を確認し、`--dir <parent>` で親フォルダーを指定できます。`--foreground` を使うとアプリの終了を待ちます。
 
 ## Paste table を試す {#paste-table}
 
-実行前にスクリプトを確認できるよう、[Excalidraw のソース](https://github.com/excalidraw/excalidraw)を確認してください。
+Excalidraw · Node.js 22.18+ (22.x) · Yarn Classic 1.22.22
 
-`an-mod` 0.1.0 では `find` で検索し、対象の作業コピーで `add` を実行します。この例では既定のインストール先を使用します。
+実行前にスクリプトを確認できるよう、[Excalidraw のソース](https://github.com/excalidraw/excalidraw)を確認してください。
 
 ```bash
 npx an-mod install excalidraw
 npx an-mod find "paste table"
-cd ~/.agent-native/apps/excalidraw
 npx an-mod add excalidraw-paste-table --plan
 ```
 
@@ -33,23 +49,13 @@ npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
-セルを 2 行コピーしてキャンバスに貼り付け、**テーブル**を選択します。セルを編集してテーブルが動作することを確認してください。直前の変更を取り消すには、`npx an-mod rollback` を実行します。
+セルを 2 行コピーしてキャンバスに貼り付け、**テーブル**を選択します。セルを編集してテーブルが動作することを確認してください。直前の変更を取り消すには、`npx an-mod rollback --repo excalidraw` を実行します。
 
-## Agent Skills をセットアップする {#skills}
-
-プロジェクトのフォルダーで次のコマンドを実行して、4 つのスキルをインストールします。
-
-```bash
-npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
-```
-
-`npx an-mod --help` に `skills install` が表示される場合は、次の短いコマンドも使えます。
+## その他のスキル
 
 ```bash
 npx an-mod skills install
 ```
-
-インストールするとスキルが利用可能になります。スラッシュコマンドに対応するエージェントでは、例を 1 つずつ実行してください。それ以外の場合はスキル名を指定して依頼します。ターミナルで完了した手順は省略してください。
 
 | チャットで試す例                                                   | エージェントの動作                                                                     |
 | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
@@ -57,5 +63,3 @@ npx an-mod skills install
 | [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Paste table を検索し、ソースコードのパッチがあるか確認します。                         |
 | [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | 別のブランチにパッチを適用し、差分を表示します。                                       |
 | [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | 変更を `my-mod` としてまとめ、公開先を表示します。プッシュには明示的な許可が必要です。 |
-
-[CLI リファレンス](/docs/mod-cli-reference/)には、スクリプト向けのコマンド、フラグ、終了コードが記載されています。
