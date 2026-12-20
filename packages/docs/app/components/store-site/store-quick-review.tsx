@@ -1,24 +1,55 @@
-import { IconArrowDownRight } from "@tabler/icons-react";
+import { IconArrowDownRight, IconArrowLeft } from "@tabler/icons-react";
 
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import type { Comparison } from "./store-alternatives-data";
-import { sentimentIndex } from "./store-community";
+import {
+  communitySample,
+  communityScore,
+  pilotIds,
+} from "./store-community-data";
 import { matchedTasks, type Fieldwork } from "./store-fieldwork";
 import { designMatch } from "./store-file-fidelity";
-import { evidenceUrl, type FeatureGrid } from "./store-photo-report-data";
+import {
+  evidenceUrl,
+  featureReport,
+  type FeatureGrid,
+  type Status,
+} from "./store-photo-report-data";
+
+const statuses = {
+  verified: "full",
+  partial: "partial",
+  mod: "with mod",
+  unknown: "unverified",
+  missing: "unavailable",
+} as const;
+
+function coverage(grid: FeatureGrid, index: number) {
+  const counts = { verified: 0, partial: 0, mod: 0, unknown: 0, missing: 0 };
+  for (const row of grid.rows) counts[row.values.at(index) ?? "unknown"]++;
+  const detail = (Object.keys(statuses) as Status[])
+    .filter((key) => key !== "verified" && counts[key])
+    .map((key) => counts[key] + " " + statuses[key])
+    .join(" · ");
+  return { full: counts.verified, detail };
+}
 
 const marks = [
   ["differences", "Price", "Free", "Open-source editor"],
   ["interface", "Interface", "A−", "Familiar layers and curves"],
   ["matrix", "Features", "B", "Gaps in actions and plug-ins"],
   ["file-compatibility", "PSD fidelity", "B", "12 of 22 exact matches"],
-  ["performance", "Performance", "C", "Slower on our large edit"],
+  ["performance", "Performance", "C", "5.59 s to open, edit and export"],
 ] as const;
 
 type Mark = readonly [string, string, string, string];
 export function PhotoQuickReview({ figma = false }: { figma?: boolean }) {
   const app = figma ? "FigCraft" : "PhotoCraft";
-  const community = sentimentIndex(figma ? "figcraft" : "photocraft");
+  const grid = featureReport(figma ? "figma" : "photoshop");
+  const support = grid && coverage(grid, 0);
+  const community = communityScore(
+    communitySample(figma ? "figcraft" : "photocraft").sources,
+  );
   const cards: readonly Mark[] = figma
     ? [
         marks[0],
@@ -93,54 +124,20 @@ export function PhotoQuickReview({ figma = false }: { figma?: boolean }) {
             <span className="block text-sm text-[var(--b-text-secondary)]">
               {note}
             </span>
+            {id === "matrix" && grid && support && (
+              <span className="mt-1 block text-xs text-[var(--b-text-secondary)]">
+                {support.full +
+                  "/" +
+                  grid.rows.length +
+                  " full" +
+                  (support.detail ? " · " + support.detail : "")}
+              </span>
+            )}
           </a>
         ))}
       </div>
     </section>
   );
-}
-
-const communityIds: Partial<
-  Record<string, Parameters<typeof sentimentIndex>[0]>
-> = {
-  Miro: "miro",
-  Excalidraw: "excalidraw",
-  "Mermaid Live Editor": "mermaid",
-  "VS Code": "vscode",
-  "VS Code (OSS)": "code-server",
-  Lapce: "lapce",
-  CodeEdit: "codeedit",
-  Zed: "zed",
-};
-
-function feedbackScore(
-  name: string,
-  alias: string | undefined,
-  fieldwork?: Fieldwork,
-) {
-  const feedback = fieldwork?.feedback?.find(
-    (item) => item.name === name || item.name === alias,
-  );
-  if (!feedback) {
-    const id = communityIds[name];
-    return !fieldwork?.feedback && id ? sentimentIndex(id) : null;
-  }
-  let total = 0,
-    points = 0;
-  for (const {
-    counts: [positive, mixed, negative],
-  } of feedback.sources) {
-    total += positive + mixed + negative;
-    points += positive + mixed / 2;
-  }
-  return {
-    total,
-    score:
-      total >= 20 &&
-      feedback.sources.some((source) => source.label !== "GitHub")
-        ? Math.round((100 * points) / total)
-        : null,
-  };
 }
 
 // Use the first shared task in the published order, never the fastest result.
@@ -162,42 +159,55 @@ function sharedTask(names: string[], fieldwork?: Fieldwork) {
   if (first) return { label: first.task, times: first.values };
 }
 
-function Metric({
-  label,
-  value,
-  ratio,
-  href,
-  color,
+function elapsedTime(ms: number) {
+  return ms >= 1000
+    ? Number((ms / 1000).toFixed(2)) + " s"
+    : Number(ms.toFixed(2)) + " ms";
+}
+
+function FeedbackMetric({
+  sentiment,
 }: {
-  label: string;
-  value: string;
-  ratio: number | null;
-  href: string;
-  color: string;
+  sentiment: ReturnType<typeof communityScore>;
 }) {
-  return (
-    <a className="group block text-sm" href={href}>
-      <span className="flex items-baseline justify-between gap-1">
-        <span className="text-[var(--b-text-secondary)] group-hover:text-white">
-          {label}
-        </span>
-        <span className="tabular-nums">{value}</span>
+  if (!sentiment.total)
+    return (
+      <span className="block text-sm text-[var(--b-text-secondary)]">
+        {article.none}
       </span>
-      {ratio !== null && (
+    );
+  const { total, score, issues } = sentiment;
+  const sample = total + (total === 1 ? " report" : " reports");
+  const reason =
+    issues === total
+      ? article.issues
+      : issues * 2 > total
+        ? article.mostly
+        : article.small;
+  return (
+    <a href="#reports" className="group block text-sm">
+      <span className="flex flex-wrap items-baseline justify-between gap-x-2">
+        <span className="text-[var(--b-text-secondary)] group-hover:text-white">
+          {article.sentiment}
+        </span>
+        <span className="tabular-nums">
+          {score === null ? sample : score + "/100"}
+        </span>
+      </span>
+      {score !== null && (
         <span
           aria-hidden
-          className="mt-1.5 block h-2 overflow-hidden rounded-sm bg-white/10"
-          style={{
-            maskImage:
-              "repeating-linear-gradient(90deg, black 0 calc(10% - 2px), transparent calc(10% - 2px) 10%)",
-          }}
+          className="mt-1.5 block h-1.5 overflow-hidden rounded-sm bg-white/10"
         >
           <span
-            className={"block h-full " + color}
-            style={{ width: ratio * 100 + "%" }}
+            className="block h-full bg-emerald-300"
+            style={{ width: score + "%" }}
           />
         </span>
       )}
+      <span className="mt-1 block text-sm text-[var(--b-text-secondary)]">
+        {score === null ? reason : sample}
+      </span>
     </a>
   );
 }
@@ -219,21 +229,23 @@ export function GroupQuickReview({
             (item) => item.name === name || item.name === name + " Browser",
           )
         : undefined;
-    const supported = group.rows.filter(
-      (row) => row.values[i] === "verified",
-    ).length;
-    const unknown = group.rows.filter(
-      (row) => row.values[i] === "unknown",
-    ).length;
+    const id = pilotIds[name];
+    const sources = id
+      ? communitySample(id).sources
+      : (fieldwork?.feedback?.find(
+          (item) => item.name === name || item.name === app?.name,
+        )?.sources ?? []);
     return {
       name,
       app,
-      supported,
-      unknown,
-      sentiment: feedbackScore(name, app?.name, fieldwork),
+      ...coverage(group, i),
+      sentiment: communityScore(sources),
     };
   });
-  const showFeedback = products.some((item) => item.sentiment?.total);
+  const showFeedback = products.some((item) => item.sentiment.total);
+  const longest = task && Math.max(...task.times);
+  const step = longest && 10 ** Math.floor(Math.log10(longest));
+  const scale = longest && step && Math.ceil(longest / step) * step;
   return (
     <section aria-label={article.overview}>
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
@@ -247,9 +259,21 @@ export function GroupQuickReview({
           {article.grading}
         </a>
       </div>
+      {task && (
+        <a
+          href="#performance"
+          className="mb-4 flex flex-wrap items-baseline gap-x-2 text-sm text-[var(--b-text-secondary)] hover:underline underline-offset-4"
+        >
+          <span className="text-[var(--b-text-primary)]">{task.label}</span>
+          <span className="inline-flex items-center gap-1">
+            <IconArrowLeft size={14} aria-hidden className="text-amber-200" />
+            {article.speed}
+          </span>
+        </a>
+      )}
       <div
         className={
-          "grid gap-5 sm:grid-cols-2 " +
+          "grid gap-x-5 gap-y-6 min-[375px]:grid-cols-2 " +
           (products.length === 2
             ? ""
             : products.length === 3
@@ -259,7 +283,7 @@ export function GroupQuickReview({
                 : "md:grid-cols-3 xl:grid-cols-5")
         }
       >
-        {products.map(({ name, app, supported, unknown, sentiment }, i) => {
+        {products.map(({ name, app, full, detail, sentiment }, i) => {
           const icon = app
             ? "/store-preview/icons/" + app.icon
             : i === 0 && guide
@@ -269,7 +293,14 @@ export function GroupQuickReview({
           return (
             <article
               key={name}
-              className="min-w-0 space-y-4 border-t border-[var(--b-border-default)] pt-4"
+              className={
+                "grid min-w-0 grid-rows-subgrid gap-3 border-t border-[var(--b-border-default)] pt-4 " +
+                (task && showFeedback
+                  ? "row-span-4"
+                  : task || showFeedback
+                    ? "row-span-3"
+                    : "row-span-2")
+              }
             >
               <h3 className="m-0 flex min-h-8 items-center gap-2 text-base font-medium">
                 {icon && (
@@ -285,61 +316,72 @@ export function GroupQuickReview({
                 )}
                 {name}
               </h3>
-              <Metric
-                label={article.features}
-                value={supported + "/" + group.rows.length}
-                ratio={supported / group.rows.length}
-                color="bg-sky-300"
-                href="#matrix"
-              />
-              {task && elapsed !== undefined && (
-                <Metric
-                  label={article.performance}
-                  value={Number(elapsed.toFixed(2)) + " ms"}
-                  ratio={elapsed / Math.max(...task.times)}
-                  color="bg-amber-200"
-                  href="#performance"
-                />
+              <a className="group block text-sm" href="#matrix">
+                <span className="flex flex-wrap items-baseline justify-between gap-x-2">
+                  <span className="text-[var(--b-text-secondary)] group-hover:text-white">
+                    {article.features}
+                  </span>
+                  <span className="tabular-nums">
+                    {full + "/" + group.rows.length}
+                  </span>
+                </span>
+                <span
+                  className="mt-1.5 flex gap-0.5 overflow-hidden rounded-sm"
+                  aria-hidden
+                >
+                  {group.rows.map(({ id }, index) => (
+                    <span
+                      key={id}
+                      className={
+                        "h-1.5 flex-1 " +
+                        (index < full ? "bg-sky-300" : "bg-white/10")
+                      }
+                    />
+                  ))}
+                </span>
+                {detail && (
+                  <span className="mt-1 block text-sm text-[var(--b-text-secondary)]">
+                    {detail}
+                  </span>
+                )}
+              </a>
+              {task && elapsed !== undefined && scale && (
+                <a className="group block text-sm" href="#performance">
+                  <span className="flex flex-wrap items-baseline justify-between gap-x-2">
+                    <span className="text-[var(--b-text-secondary)] group-hover:text-white">
+                      {article.performance}
+                    </span>
+                    <span className="tabular-nums">{elapsedTime(elapsed)}</span>
+                  </span>
+                  <span className="sr-only">
+                    {article.speed + " · " + task.label}
+                  </span>
+                  <span
+                    aria-hidden
+                    className="mt-2.5 mx-1 block relative h-px bg-white/20"
+                  >
+                    <span
+                      className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-200"
+                      style={{ left: (100 * elapsed) / scale + "%" }}
+                    />
+                  </span>
+                  <span
+                    aria-hidden
+                    className="mt-1.5 flex justify-between text-xs text-[var(--b-text-secondary)]"
+                  >
+                    <span>0</span>
+                    <span>{elapsedTime(scale)}</span>
+                  </span>
+                </a>
               )}
-              {showFeedback && (
-                <Metric
-                  label={article.sentiment}
-                  value={
-                    sentiment?.score == null ? "—" : sentiment.score + "/100"
-                  }
-                  ratio={
-                    sentiment?.score == null ? null : sentiment.score / 100
-                  }
-                  color="bg-emerald-300"
-                  href="#reports"
-                />
-              )}
-              {(unknown > 0 || (showFeedback && sentiment?.score == null)) && (
-                <p className="text-xs text-[var(--b-text-secondary)]">
-                  {[
-                    unknown > 0 && unknown + " " + article.unknown,
-                    showFeedback &&
-                      sentiment?.score == null &&
-                      ((sentiment?.total ?? 0) >= 20
-                        ? article.issues
-                        : article.small),
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
-              )}
+              {showFeedback && <FeedbackMetric sentiment={sentiment} />}
             </article>
           );
         })}
       </div>
       <p className="mt-4 text-sm text-[var(--b-text-secondary)]">
         {article.supported}{" "}
-        {task && (
-          <>
-            <span className="text-[var(--b-text-primary)]">{task.label}.</span>{" "}
-            {article.speed}{" "}
-          </>
-        )}
+        {task?.label === article.save && article.saveNote + " "}
         {showFeedback && article.sample}
       </p>
     </section>
@@ -350,14 +392,17 @@ export function GroupQuickReview({
 const article = {
   grading: "How we graded it",
   overview: "At a glance",
-  features: "Features",
-  performance: "Performance",
+  features: "Full support",
+  performance: "Median time",
   sentiment: "Sentiment",
-  unknown: "unverified",
-  small: "Too few reports",
+  none: "No reports collected",
+  small: "Too few reports to score",
   issues: "Issue reports only",
-  supported: "We count features that work without a mod.",
-  speed: "Shorter bars mean less time on this test.",
-  save: "Edit and save a 10 MiB file. Compare the two VS Code editions separately because they used commands instead of shortcuts",
-  sample: "Sentiment reflects public reports in our sample.",
+  mostly: "Mostly issue reports",
+  supported: "Each blue segment is one feature fully supported without a mod.",
+  speed: "Lower is faster.",
+  save: "Edit and save a 10 MiB file",
+  saveNote:
+    "After a warm-up, we timed commands in both VS Code editions and keyboard shortcuts in the other editors. Compare within each group.",
+  sample: "Sentiment describes the selected reports.",
 };

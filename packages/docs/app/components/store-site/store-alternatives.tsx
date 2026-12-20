@@ -378,9 +378,11 @@ function Differences({
     );
   }
   const grid =
-    columns.length === 3
-      ? "md:grid-cols-[1fr_1.4fr_1.4fr_1.4fr]"
-      : "md:grid-cols-[1fr_2fr_2fr]";
+    columns.length === 4
+      ? "md:grid-cols-[1fr_repeat(4,minmax(0,1.25fr))]"
+      : columns.length === 3
+        ? "md:grid-cols-[1fr_1.4fr_1.4fr_1.4fr]"
+        : "md:grid-cols-[1fr_2fr_2fr]";
   return (
     <section id="differences" className="scroll-mt-32">
       <h2
@@ -528,6 +530,188 @@ const reading: Partial<Record<string, string[]>> = {
   acrobat: ["word"],
 };
 
+// Describe the action in each English guide's screenshot, not the product pitch.
+const heroDescriptions: Partial<Record<string, string>> = {
+  opendaw: "A multitrack arrangement with loops aligned to a shared timeline",
+  helio: "A piano roll with a musical scale selected beside the notes",
+  pdfcraft: "A PDF page with its comments listed in the right sidebar",
+  hyperframes: "A title sequence above its timeline and scene controls",
+  effectcraft: "A title animation with layers and keyframes on the timeline",
+  posthog: "An analytics dashboard with active users, trends and a breakdown",
+  memos: "A dated feed of notes with a calendar and tags",
+  zen: "Two articles open side by side with a vertical tab list",
+  audacity: "A stereo waveform below the playback and recording controls",
+  soundcraft: "Audio clips arranged across color-coded tracks",
+  cadcraft: "A floor plan with room dimensions and drafting tools",
+  filmcraft: "A captioned launch video above a multitrack timeline",
+  opencode: "A coding session showing the files changed to add task due dates",
+  zed: "Source code beside a list of commits and a branch graph",
+  drawdb: "A database diagram with lines linking related columns across tables",
+  syncthing: "A shared folder and connected devices with their sync status",
+  gridcraft: "A quarterly sales table with column and pie charts",
+  univer: "An order spreadsheet with colored status labels",
+  rustyfiles: "A project folder with file sizes, types and modification dates",
+  mail: "An inbox with a conversation open next to the message list",
+  calendar: "A week of appointments with a daily agenda on the right",
+  brave: "A video with a summary and key points in the sidebar",
+  wordcraft: "A handbook with a heading outline and a formatting ribbon",
+  immich: "A photo library with landscape thumbnails grouped by day",
+  vectorcraft: "A neon poster with its vector objects in the Layers panel",
+  designcraft: "A two-page spread with columns and layout guides",
+  lightcraft: "A black-and-white landscape with a filmstrip and tone controls",
+  clips: "A video library with screen recording options open",
+  mermaid: "Diagram source beside a server and database diagram",
+  graphviz: "DOT source beside a network of connected places",
+  openclaw: "A conversation about choosing a cover photo for a trail guide",
+  comfyui: "Connected image processing nodes and a preview of a purple bottle",
+  excalidraw: "A flowchart linking sketches, prototypes, feedback and release",
+  appflowy: "A workspace with a welcome page and a checklist",
+  stackedit: "Markdown travel notes beside their formatted preview",
+  notecraft: "A notebook page with headings, lists and an equation",
+  openslide: "An operating plan slide with the deck outline and slide settings",
+  compositor: "An image on a gradient background with transform controls",
+  photocraft: "The Great Wave with a Curves adjustment above the layer list",
+  deckcraft: "A slide showing the path from sunlight to an aurora",
+  solidcraft: "A 3D mounting plate with a raised cylinder and two holes",
+  materialcraft:
+    "A brick material shown as a node graph, texture and rendered cube",
+  texturecraft: "A retro television model beside its flat texture layout",
+  "super-productivity": "Today’s task list with time estimates and subtasks",
+  "code-server": "A code editor with a file explorer and a minimap",
+  lapce: "A code completion list open below the current line",
+  codeedit: "Two source files open side by side",
+  ghostty: "The command palette filtered to copy commands",
+};
+
+const heroMods: Partial<Record<string, { mod: string; alt: string }>> = {
+  chatgpt: {
+    mod: "open-webui-compare-answers",
+    alt: "Open WebUI highlighting changed words between two Llama replies",
+  },
+  datagrip: {
+    mod: "dbeaver-compare-results",
+    alt: "DBeaver showing added, removed and changed values across two SQL results",
+  },
+  gmail: {
+    mod: "mail-split-pane",
+    alt: "Agent-Native Mail showing a planning conversation alongside the inbox and contact details",
+  },
+};
+
+// Captions accompany the English-only editorial screenshots.
+const englishCaptions = {
+  mailcraft: "This sample inbox can’t send or receive mail.",
+  squoosh: "With the Limit size mod, 2.79 MB became 199 kB.",
+};
+function heroImage(
+  page: Page,
+  slug: string,
+  app: Comparison["apps"][number],
+  index: number,
+): { shot: Page["shot"]; alt: string; caption?: string } | undefined {
+  const shots = appScreenshots(app);
+  const shot = index === 0 ? page.shot : shots.at(0);
+  if (!shot) return;
+  if (page.locale !== "en-US" || page.decision)
+    return { shot, alt: index === 0 ? page.imageAlt : app.name };
+
+  if (app.id === "openslide" && slug === "pitch" && shots[2])
+    return {
+      shot: shots[2],
+      alt: "Open Slide presenter view with a timer, next slide and speaker notes",
+    };
+  if (app.id === "musescore" && shots[1])
+    return {
+      shot: shots[1],
+      alt: "MuseScore Studio displaying a short score in standard notation",
+    };
+  const modExample =
+    slug === "capcut"
+      ? page.reading?.options[app.id]?.illustration
+      : heroMods[slug];
+  if (modExample) {
+    const example = guideIllustration(page, app.id, modExample);
+    if (example?.src)
+      return {
+        shot: {
+          src: example.src,
+          width: example.width,
+          height: example.height,
+        },
+        alt: example.alt,
+        caption:
+          app.name + " with the optional " + modName(modExample.mod) + " mod.",
+      };
+  }
+  if (app.id === "filmcraft" && slug === "premiere-pro")
+    return {
+      shot: {
+        src: "/store-preview/workflows/media-filmcraft.webp",
+        width: 1600,
+        height: 960,
+      },
+      alt: "FilmCraft showing a timed caption over a screen recording with its subtitle track below",
+    };
+  if (app.id === "t3")
+    return {
+      shot: {
+        src: "/store-preview/workflows/dev-t3-workspace.webp",
+        width: 2200,
+        height: 1560,
+      },
+      alt: "T3 Code showing a terminal with order totals beneath a new chat",
+    };
+  if (app.id === "dbeaver")
+    return {
+      shot: {
+        src: "/store-preview/workflows/sql-db-after.webp",
+        width: 2592,
+        height: 1674,
+      },
+      alt: "DBeaver showing a SQL query and the order count and total sales for each region",
+    };
+  if (app.id === "drawdb" && slug === "dbdiagram-io")
+    return {
+      shot: {
+        src: "/store-preview/workflows/db-drawdb.webp",
+        width: 1440,
+        height: 900,
+      },
+      alt: "drawDB linking each book to its author through the author ID column",
+    };
+  if (app.id === "mailcraft")
+    return {
+      shot: {
+        src: "/store-preview/workflows/comms-mailcraft-after.webp",
+        width: 1280,
+        height: 800,
+      },
+      alt: "MailCraft with a sample meeting update open in the reading pane",
+      caption: englishCaptions.mailcraft,
+    };
+  if (app.id === "squoosh")
+    return {
+      shot: {
+        src: "/store-preview/workflows/visual-sq-after.webp",
+        width: 1440,
+        height: 960,
+      },
+      alt: "Squoosh comparing the fur on a red panda before and after JPEG compression",
+      caption: englishCaptions.squoosh,
+    };
+  if (app.id === "stackedit" && slug === "notion")
+    return {
+      shot: {
+        src: "/store-preview/workflows/notes-stack.webp",
+        width: 1440,
+        height: 900,
+      },
+      alt: "StackEdit showing a field checklist in Markdown and its formatted preview",
+    };
+  const description = heroDescriptions[app.id];
+  return { shot, alt: description ? app.name + ". " + description : app.name };
+}
+
 function ComparisonHero({
   apps,
   page,
@@ -544,14 +728,13 @@ function ComparisonHero({
     (page.locale === "en-US" && (slug === "miro" || slug === "vs-code"));
   const windows = apps
     .flatMap((app, i) => {
-      const shot = i === 0 ? page.shot : appScreenshots(app).at(0);
-      return shot
+      const image = heroImage(page, slug, app, i);
+      return image
         ? [
             {
               name: app.name,
               icon: "/store-preview/icons/" + app.icon,
-              shot,
-              alt: i === 0 ? page.imageAlt : app.name,
+              ...image,
             },
           ]
         : [];
@@ -584,40 +767,43 @@ function ComparisonHero({
         {windows.map(({ name, shot, alt }, i) => {
           const depth = (i - active + windows.length) % windows.length;
           const ratio = shot.width / shot.height / (8 / 5);
-          const width = bare
-            ? (100 - offset) * Math.min(1, ratio)
-            : 90 - offset;
-          const height = bare
-            ? (100 - offset) * Math.min(1, 1 / ratio)
-            : 86 - offset;
+          const frame = (bare ? 100 : 90) - offset;
+          const width = frame * Math.min(1, ratio);
+          const height = frame * Math.min(1, 1 / ratio);
           return (
-            <StoreScreenshot
+            <a
               key={name}
-              {...shot}
-              hero
-              alt={alt}
+              href={depth === 0 ? shot.src : undefined}
+              target="_blank"
+              rel="noreferrer"
               aria-hidden={depth !== 0}
               className={
-                "absolute rounded-lg shadow-xl motion-safe:transition-[left,top]"
+                "absolute rounded-lg shadow-xl motion-safe:transition-[left,top] " +
+                (depth === 0 ? "cursor-zoom-in" : "pointer-events-none")
               }
               style={{
                 width: width + "%",
-                left:
-                  (bare ? (100 - offset - width) / 2 : 5) + depth * step + "%",
-                top:
-                  (bare ? (100 - offset - height) / 2 : 7) +
-                  offset -
-                  depth * step +
-                  "%",
+                left: (100 - offset - width) / 2 + depth * step + "%",
+                top: (100 - offset - height) / 2 + offset - depth * step + "%",
                 height: height + "%",
-                objectFit: "cover",
-                objectPosition: "top left",
                 zIndex: windows.length - depth,
               }}
-            />
+            >
+              <StoreScreenshot
+                {...shot}
+                hero
+                alt={alt}
+                className="h-full w-full rounded-lg object-contain"
+              />
+            </a>
           );
         })}
       </div>
+      {windows[active]?.caption && (
+        <p className="mt-2 mb-0 text-center text-sm text-[var(--b-text-secondary)]">
+          {windows[active].caption}
+        </p>
+      )}
       {windows.length > 1 && (
         <div className="mt-3 flex flex-wrap justify-center gap-1">
           {windows.map(({ name, icon }, i) => (
@@ -637,15 +823,7 @@ function ComparisonHero({
                 width={22}
                 height={22}
               />
-              <span
-                className={
-                  windows.length === 2 || i === active
-                    ? ""
-                    : "sr-only xl:not-sr-only"
-                }
-              >
-                {name}
-              </span>
+              {name}
             </button>
           ))}
         </div>
@@ -1242,8 +1420,12 @@ export function StoreAlternatives({ page }: { page: Page }) {
   );
 }
 
-function guideIllustration(page: Page, appId: string) {
-  const illustration = page.reading?.options[appId]?.illustration;
+function guideIllustration(
+  page: Page,
+  appId: string,
+  illustration: { mod: string; alt: string } | undefined = page.reading
+    ?.options[appId]?.illustration,
+) {
   const exampleMod =
     illustration &&
     page.tasks.find(

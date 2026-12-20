@@ -1,5 +1,26 @@
-import type { Fieldwork } from "../components/store-site/store-fieldwork";
+import {
+  communitySample,
+  pilotIds,
+} from "../components/store-site/store-community-data";
+import type {
+  Fieldwork,
+  Feedback,
+} from "../components/store-site/store-fieldwork";
 import { evidenceUrl } from "../components/store-site/store-photo-report-data";
+
+// Use the same sample, interpretation and source link on every comparison.
+function dedicatedFeedback(name: string): Feedback {
+  const id = pilotIds[name];
+  if (!id) throw new Error("Missing community sample for " + name);
+  const { sources, praise, criticism, href } = communitySample(id);
+  return {
+    name,
+    sources,
+    period: "December 2026",
+    takeaway: praise + " " + criticism,
+    href,
+  };
+}
 
 // Send only the requested comparison to the browser.
 const reports: Partial<Record<string, Fieldwork>> = {
@@ -21,12 +42,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Microphone recording",
           id: "microphone-recording",
-          values: ["verified", "verified", "unknown"],
-          note: "openDAW can record several inputs at once. Helio documents keyboard recording, so check microphone capture before planning a vocal session.",
+          values: ["verified", "verified", "missing"],
+          note: "Helio records MIDI from a keyboard. To record a vocal through a microphone, use Live or openDAW.",
           sources: [
             "https://www.ableton.com/en/live/compare-editions/",
             "https://opendaw.org/",
-            "https://docs.helio.fm/print.html",
+            "https://github.com/helio-fm/helio-sequencer/blob/3.18/Docs/getting-started.md",
           ],
         },
         {
@@ -106,7 +127,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [14, 2, 4],
+            counts: [13, 2, 4],
           },
         ],
         takeaway:
@@ -326,11 +347,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Layer expressions",
           id: "layer-expressions",
-          values: ["verified", "unknown", "verified"],
-          note: "EffectCraft supports wiggle and loopOut. HyperFrames documents JavaScript timelines, but support for After Effects layer expressions is unclear.",
+          values: ["verified", "missing", "verified"],
+          note: "HyperFrames animates with JavaScript timelines (GSAP, CSS, Three.js), not After Effects layer expressions. Rewrite expressions such as wiggle and loopOut as timeline code.",
           sources: [
             "https://helpx.adobe.com/after-effects/desktop/work-with-expressions/expression-basics/expression-basics.html",
-            "https://hyperframes.heygen.com/concepts/compositions",
+            "https://github.com/heygen-com/hyperframes/blob/v0.10.42/packages/core/src/runtime/startExpression.ts",
             "https://github.com/storytold/effectcraft",
           ],
         },
@@ -559,8 +580,8 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Shared editing",
           id: "shared-editing",
-          values: ["verified", "unknown"],
-          note: "Apple lets people edit the same iCloud note. The Store edition of Memos describes a private Mac library.",
+          values: ["verified", "missing"],
+          note: "Apple Notes lets people edit the same iCloud note together. Memos in the Store is a private notebook stored on your Mac, with no shared editing.",
           sources: [
             "https://support.apple.com/en-ca/guide/notes/apd4e6e2c9a6/mac",
             "https://www.agent-native.com/apps/store/memos/",
@@ -803,12 +824,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Steady noise reduction",
           id: "steady-noise-reduction",
-          values: ["verified", "verified", "unknown"],
-          note: "Audacity learns the sound of a fan from a noise-only selection. I couldn’t verify a comparable cleanup tool in SoundCraft.",
+          values: ["verified", "verified", "missing"],
+          note: "SoundCraft has gates and a de-esser, but no built-in cleanup that learns a steady fan or hum from a noise-only selection and removes it. Clean the track in Audacity first, or use a plug-in.",
           sources: [
             "https://helpx.adobe.com/audition/desktop/effects-reference/noise-reduction-restoration-effects.html",
             "https://manual.audacityteam.org/man/noise_reduction.html",
-            "https://github.com/storytold/soundcraft",
+            "https://github.com/storytold/soundcraft/blob/v0.21.0/docs/plugin-parity.md",
           ],
         },
         {
@@ -960,11 +981,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "External references",
           id: "external-references",
-          values: ["verified", "unknown"],
-          note: "AutoCAD can reload linked drawings. Check that CADCraft brings in every referenced floor plan before issuing sheets.",
+          values: ["verified", "verified"],
+          note: "CADCraft attaches, reloads, binds and unloads external drawings, and loads them when the host drawing opens. Editing a referenced drawing in place is not available, so open it separately to change it.",
           sources: [
             "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-7947385D-1A5D-4474-9AB9-FD5E46ADEF53.htm",
-            "https://github.com/storytold/cadcraft#readme",
+            "https://github.com/storytold/cadcraft/blob/v0.21.0/crates/io/tests/it/xref_roundtrip.rs",
           ],
         },
         {
@@ -1089,6 +1110,19 @@ const reports: Partial<Record<string, Fieldwork>> = {
     grid: {
       apps: ["CapCut", "FilmCraft"],
       rows: [
+        {
+          name: "H.264 MP4 export",
+          id: "h264-mp4-export",
+          values: ["verified", "partial"],
+          note: "CapCut exports H.264 MP4. FilmCraft 0.21.1 for the web failed all three attempts. MOV worked, and a modified build exported MP4.",
+          sources: [
+            "https://www.capcut.com/resource/how-to-compress-a-video-on-pc",
+            evidenceUrl.replace(
+              "/README.md",
+              "/fieldwork/media/README.md#filmcraft-0211",
+            ),
+          ],
+        },
         {
           name: "Automatic captions",
           id: "automatic-captions",
@@ -1673,19 +1707,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           "Developers liked **model choice** for different coding tasks, and some kept Cursor for completions alone. Others missed familiar **VS Code workflows** as the interface changed or found direct model subscriptions better value.",
         href: "cursor.md",
       },
-      {
-        name: "Zed",
-        period: "2024–2026",
-        sources: [
-          {
-            label: "Hacker News",
-            counts: [10, 4, 6],
-          },
-        ],
-        takeaway:
-          "Fans praised the **uncluttered editor**, inline diffs and easy access to local models. Some saw little speed advantage over VS Code, and gaps in **extensions, keybindings and language support** sent developers back to familiar editors.",
-        href: "zed.md",
-      },
+      dedicatedFeedback("Zed"),
     ],
   },
   datagrip: {
@@ -1768,7 +1790,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "**Both apps exported all 20 regional totals correctly** from 100,000 orders. DBeaver put quotes around the column names and DataGrip left them off. A spreadsheet reads the same values either way, but a byte-for-byte comparison flags a difference.",
       method:
-        "December 19, 2026 · M5 · macOS 27.2 · DataGrip 2026.3.2 and DBeaver Community 26.3.0. Three saves per app after a warm-up, from the final click to the file’s modification time. This excludes query and setup time. Background load varied.",
+        "December 19, 2026 · M5 · macOS 27.2 · DataGrip 2026.3.2 and DBeaver Community 26.3.0. The TablePlus comparison uses these same DBeaver results. Three saves per app after a warm-up, from the final click to the file’s modification time. This excludes query and setup time. Background load varied.",
       source: "sql/README.md",
       runs: [
         {
@@ -1988,11 +2010,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Client download links",
           id: "client-download-links",
-          values: ["verified", "unknown"],
-          note: "Dropbox offers view-only links without an account. Syncthing documents device pairing, with no confirmed public link workflow.",
+          values: ["verified", "missing"],
+          note: "Syncthing shares folders between paired devices, not public download links for clients. Use a hosting service such as Dropbox when someone needs a link.",
           sources: [
             "https://help.dropbox.com/share/share-outside-dropbox",
-            "https://docs.syncthing.net/intro/getting-started.html",
+            "https://github.com/syncthing/syncthing/blob/v2.2.0/README.md",
           ],
         },
         {
@@ -2121,23 +2143,23 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "VBA macros",
           id: "vba-macros",
-          values: ["verified", "missing", "unknown"],
-          note: "GridCraft drops VBA when it opens a workbook. Keep the original XLSM file for Excel.",
+          values: ["verified", "missing", "missing"],
+          note: "GridCraft drops VBA when it opens a workbook. Univer does not run VBA macros or VBA user functions either, so rebuild the logic with its JavaScript API or keep the XLSM file in Excel.",
           sources: [
             "https://support.microsoft.com/en-us/excel/run-a-macro-in-excel",
             "https://github.com/storytold/gridcraft/blob/main/docs/gaps.md",
-            "https://agent-native.com/apps/store/univer/",
+            "https://univer.ai/compare/",
           ],
         },
         {
           name: "Live coauthoring",
           id: "live-coauthoring",
-          values: ["verified", "missing", "unknown"],
-          note: "GridCraft lacks live editing with teammates. Univer offers it through a separate server package.",
+          values: ["verified", "missing", "missing"],
+          note: "GridCraft lacks live editing with teammates. This Univer edition edits on your Mac alone, and live coauthoring needs Univer's separate collaboration server.",
           sources: [
             "https://support.microsoft.com/en-us/excel/co-author-a-workbook",
             "https://github.com/storytold/gridcraft/blob/main/docs/gaps.md",
-            "https://github.com/dream-num/univer#readme",
+            "https://agent-native.com/apps/store/univer/",
           ],
         },
         {
@@ -2154,12 +2176,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Linked charts",
           id: "linked-charts",
-          values: ["verified", "verified", "unknown"],
-          note: "GridCraft can plot a budget from its cells. The Univer Store listing leaves chart support unclear.",
+          values: ["verified", "verified", "missing"],
+          note: "GridCraft can plot a budget from its cells. Univer charts are paid Pro packages, so this Store edition has no linked charts. Plot the budget in Excel or GridCraft.",
           sources: [
             "https://support.microsoft.com/en-us/excel/basic-tasks-in-excel-for-the-web",
             "https://github.com/storytold/gridcraft#readme",
-            "https://agent-native.com/apps/store/univer/",
+            "https://docs.univer.ai/guides/sheets/features/charts",
           ],
         },
         {
@@ -2179,7 +2201,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "**Excel and GridCraft kept all eight formulas** when we changed a summer count and saved the workbook. The annual total rose from 478 to 488. In a separate test, Excel and Univer calculated the same eight totals from pasted data.",
       method:
-        "December 19, 2026 · Four validated runs per task. Excel for the web ran on an M4. GridCraft 0.20.0 and Univer Sheets Core 1.6.3 ran on a shared M5 Pro. We paced the XLSX edits to avoid dropped digits. The paste check compared 54 copied cells in Excel and eight totals in Univer. It didn’t test file export.",
+        "December 19, 2026 · We verified four of seven workbook downloads and four of six paste attempts in Excel for the web on an M4. We excluded missed inputs and interrupted automation. GridCraft 0.20.0 and Univer Sheets Core 1.6.3 ran on a shared M5 Pro. We paced the XLSX edits to avoid dropped digits. The paste check compared 54 copied cells in Excel and eight totals in Univer. It didn’t test file export.",
       source: "office/README.md#microsoft-365-for-the-web",
       runs: [
         {
@@ -2239,7 +2261,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [9, 1, 12],
+            counts: [9, 1, 11],
           },
         ],
         takeaway:
@@ -2445,11 +2467,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "AirDrop sharing",
           id: "airdrop-sharing",
-          values: ["verified", "unknown"],
-          note: "Finder sends files directly to nearby Apple devices. RustyFiles lists Ferry, but AirDrop integration is unconfirmed.",
+          values: ["verified", "missing"],
+          note: "RustyFiles sends files to other RustyFiles apps with Ferry, its own nearby protocol. It does not send to or receive from AirDrop on Apple devices.",
           sources: [
             "https://support.apple.com/guide/mac-help/mh35868/mac",
-            "https://github.com/gelenmedya/rustyfiles/tree/v1.3.0#readme",
+            "https://github.com/gelenmedya/rustyfiles/blob/v1.3.1/README.md",
           ],
         },
         {
@@ -2519,7 +2541,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [8, 2, 15],
+            counts: [7, 2, 15],
           },
         ],
         takeaway:
@@ -2970,8 +2992,8 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Version history",
           id: "version-history",
-          values: ["verified", "unknown"],
-          note: "Docs records changes by author. Comparing two saved WordCraft drafts requires keeping both copies.",
+          values: ["verified", "partial"],
+          note: "Docs records changes by author. WordCraft offers Track Changes, Compare documents and undo/redo, so keep saved copies as your snapshots when you need to go back.",
           sources: [
             "https://support.google.com/a/users/answer/9299931?hl=en",
             "https://github.com/storytold/wordcraft#readme",
@@ -3220,11 +3242,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Live coauthoring",
           id: "live-coauthoring",
-          values: ["verified", "unknown"],
-          note: "Google Sheets supports simultaneous edits. Univer documents a separate server package for collaboration.",
+          values: ["verified", "missing"],
+          note: "Google Sheets supports simultaneous edits. This Univer edition edits on your Mac alone, and live coauthoring needs Univer's separate collaboration server.",
           sources: [
             "https://support.google.com/drive/answer/2494822?hl=en",
-            "https://github.com/dream-num/univer#readme",
+            "https://agent-native.com/apps/store/univer/",
           ],
         },
         {
@@ -3240,11 +3262,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Version history",
           id: "version-history",
-          values: ["verified", "unknown"],
-          note: "Sheets shows who changed a figure. Univer lists edit history as a server feature.",
+          values: ["verified", "partial"],
+          note: "Sheets shows who changed a figure and lets you restore it. Univer gives you undo history in this edition, not a list of named versions by author, so keep key snapshots as separate sheets.",
           sources: [
             "https://support.google.com/a/users/answer/9300022?hl=en",
-            "https://github.com/dream-num/univer#readme",
+            "https://agent-native.com/apps/store/univer/",
           ],
         },
         {
@@ -3325,7 +3347,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [8, 3, 10],
+            counts: [8, 3, 9],
           },
         ],
         takeaway:
@@ -3354,12 +3376,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Editable AI exchange",
           id: "editable-ai-exchange",
-          values: ["verified", "partial", "unknown"],
-          note: "VectorCraft handles PDF-compatible AI files, but layers and live effects can change on the way back.",
+          values: ["verified", "partial", "missing"],
+          note: "SVG-Edit opens SVG files, not Illustrator .ai files. Export the artwork as SVG before editing it there.",
           sources: [
             "https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/save-artwork-in-illustrator-ai-format.html",
             "https://github.com/storytold/vectorcraft#readme",
-            "https://github.com/SVG-Edit/svgedit#readme",
+            "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/extensions/ext-opensave/ext-opensave.js",
           ],
         },
         {
@@ -3376,12 +3398,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "PDF/X delivery",
           id: "pdf-x-delivery",
-          values: ["verified", "verified", "unknown"],
-          note: "Illustrator and VectorCraft document PDF/X output. Confirm the exact standard with your printer.",
+          values: ["verified", "verified", "missing"],
+          note: "SVG-Edit can export a PDF, but it embeds a flattened PNG picture of the artwork, not a print-ready PDF/X file. Use Illustrator or VectorCraft PDF/X export for the printer.",
           sources: [
             "https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/pdf-x-standards-compatibility-general-options.html",
             "https://github.com/storytold/vectorcraft#readme",
-            "https://github.com/SVG-Edit/svgedit#readme",
+            "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/packages/svgcanvas/core/svg-exec.js",
           ],
         },
         {
@@ -3814,11 +3836,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Video downloads",
           id: "video-downloads",
-          values: ["verified", "unknown"],
-          note: "Loom downloads omit chapters and closed captions. Confirm how you’ll archive originals from Clips before moving a library.",
+          values: ["verified", "verified"],
+          note: "Loom downloads omit chapters and closed captions. Download the original recording file from the Clips editor to archive a clip, and check captions separately.",
           sources: [
             "https://support.atlassian.com/loom/docs/download-your-loom-video/",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/clips#features",
+            "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/app/components/editor/editor-toolbar.tsx",
           ],
         },
       ],
@@ -3858,11 +3880,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [8, 6, 8],
+            counts: [8, 6, 7],
           },
         ],
         takeaway:
-          "Teams liked sharing **instant links** to narrated demos and code walkthroughs across time zones. Recipients found frequent videos **hard to skim or search**, and some teams switched when Slack added recording.",
+          "Teams liked sharing **instant links** to narrated demos and code walkthroughs across time zones. Some found video updates **harder to skim and search** than documents. Others switched when Slack added recording.",
         href: "loom.md",
       },
     ],
@@ -3886,8 +3908,8 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Live coediting",
           id: "live-coediting",
-          values: ["verified", "unknown", "partial", "unknown"],
-          note: "Lucidchart supports simultaneous edits. Hosted drawDB requires Team. Mermaid edit links and Graphviz gists let people pass around revisions.",
+          values: ["verified", "missing", "partial", "missing"],
+          note: "Lucidchart supports simultaneous editing. Hosted drawDB requires Team. Mermaid links and Graphviz gists let people pass copies back and forth.",
           sources: [
             "https://help.lucid.co/hc/en-us/articles/13893815605268-Collaborate-in-Lucid",
             "https://github.com/mermaid-js/mermaid-live-editor",
@@ -3910,13 +3932,13 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Sequence diagrams",
           id: "sequence-diagrams",
-          values: ["verified", "verified", "unknown", "unknown"],
-          note: "Lucidchart and Mermaid can turn written messages into a sequence diagram. Their markup differs, so translate a short exchange first.",
+          values: ["verified", "verified", "unknown", "partial"],
+          note: "Lucidchart and Mermaid support sequence diagrams. In Graphviz, draw the lifelines and messages yourself. We couldn’t confirm this workflow in drawDB.",
           sources: [
             "https://help.lucid.co/hc/en-us/articles/16262874090900-Create-a-sequence-diagram-with-UML-markup-in-Lucidchart",
             "https://github.com/mermaid-js/mermaid-live-editor",
             "https://www.drawdb.app/",
-            "https://github.com/dreampuf/GraphvizOnline",
+            "https://graphviz.org/doc/info/lang.html",
           ],
         },
         {
@@ -3998,23 +4020,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           "People liked **building diagrams together** with ready-made icons and flexible connectors. Some still spent time aligning shapes by hand or ran into plan limits on a project.",
         href: "lucidchart.md",
       },
-      {
-        name: "Mermaid Live Editor",
-        period: "2023–2026",
-        sources: [
-          {
-            label: "GitHub",
-            counts: [0, 0, 17],
-          },
-          {
-            label: "Hacker News",
-            counts: [2, 1, 0],
-          },
-        ],
-        takeaway:
-          "Users liked **turning text into diagrams quickly**. Most accounts came from issue reports, especially about export differences, layout and readability. Some problems may come from the underlying Mermaid renderer.",
-        href: "mermaid-live-editor.md",
-      },
+      dedicatedFeedback("Mermaid Live Editor"),
       {
         name: "drawDB",
         period: "2025–2026",
@@ -4059,7 +4065,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           name: "Runs with laptop closed",
           id: "runs-with-laptop-closed",
           values: ["verified", "partial"],
-          note: "Manus offers an always-on cloud computer. For OpenClaw, run the gateway on a server or another machine that stays awake.",
+          note: "Manus offers an always-on cloud computer. The local OpenClaw edition needs your Mac awake. Running it elsewhere requires a separate gateway.",
           sources: [
             "https://manus.im/en/blog/manus-cloud-computer",
             "https://docs.openclaw.ai/gateway/remote",
@@ -4068,8 +4074,8 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Scheduled reports",
           id: "scheduled-reports",
-          values: ["verified", "verified"],
-          note: "Manus can schedule recurring research. OpenClaw can deliver a scheduled result to a chat channel or webhook.",
+          values: ["verified", "missing"],
+          note: "Manus can schedule a report. Agent-Native disables scheduled jobs in its OpenClaw edition. A separately hosted OpenClaw gateway can run them.",
           sources: [
             "https://manus.im/docs/automations",
             "https://docs.openclaw.ai/automation/cron-jobs",
@@ -4319,8 +4325,8 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Shared editing",
           id: "shared-editing",
-          values: ["verified", "unknown", "verified"],
-          note: "Notion lets you grant page access. StackEdit merges changes through a synced workspace. Check sharing separately for a local AppFlowy library.",
+          values: ["verified", "missing", "verified"],
+          note: "Notion lets you grant page access, and StackEdit merges simultaneous edits in a synced workspace. This AppFlowy edition works locally without an account or server, so teammates cannot edit together.",
           sources: [
             "https://www.notion.com/help/sharing-and-permissions",
             "https://www.agent-native.com/apps/store/appflowy/",
@@ -4330,11 +4336,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Markdown export",
           id: "markdown-export",
-          values: ["verified", "unknown", "verified"],
-          note: "Notion exports pages as Markdown and databases as CSV. AppFlowy’s Store listing describes an optional export mod.",
+          mod: "Export Markdown",
+          values: ["verified", "partial", "verified"],
+          note: "Notion exports documents as Markdown and databases as CSV. StackEdit edits Markdown directly. AppFlowy’s Export Markdown mod handles documents only.",
           sources: [
             "https://www.notion.com/help/export-your-content",
-            "https://www.agent-native.com/apps/store/appflowy/",
+            "https://www.agent-native.com/apps/mods/appflowy-export-markdown/",
             "https://stackedit.io/",
           ],
         },
@@ -4577,8 +4584,8 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Notebook sync",
           id: "notebook-sync",
-          values: ["verified", "unknown"],
-          note: "OneNote syncs shared notebooks. The Store listing confirms temporary edits but says nothing about syncing them.",
+          values: ["verified", "missing"],
+          note: "OneNote syncs notebooks across devices. NoteCraft edits last only while the tab stays open, so there is nothing to sync.",
           sources: [
             "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/sync-a-notebook-in-onenote",
             "https://www.agent-native.com/apps/store/notecraft/",
@@ -4607,8 +4614,8 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Shared notebooks",
           id: "shared-notebooks",
-          values: ["verified", "unknown"],
-          note: "OneNote can move a local notebook to OneDrive for collaborators. The Store edition of NoteCraft offers a temporary workspace.",
+          values: ["verified", "missing"],
+          note: "OneNote can move a notebook to OneDrive for collaborators. NoteCraft is a temporary scratchpad whose edits last only while the tab stays open, with no shared notebooks.",
           sources: [
             "https://support.microsoft.com/en-us/onenote/share-a-local-onenote-notebook-on-onedrive",
             "https://www.agent-native.com/apps/store/notecraft/",
@@ -4928,61 +4935,61 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Develop camera RAW",
           id: "develop-camera-raw",
-          values: ["verified", "verified", "unknown", "verified"],
-          note: "Compositor develops a RAW file before placing it in a composition. LightCraft keeps development settings with the photo.",
+          values: ["verified", "verified", "partial", "verified"],
+          note: "PhotoCraft develops most camera RAW files, including DNG, CR2, NEF and ARW. Canon CR3 files open from their embedded preview only, so sensor detail is not available for those.",
           sources: [
             "https://support.apple.com/guide/pixelmator-pro/open-a-document-pix3732b64d7/mac",
             "https://github.com/robbietilton/Compositor#readme",
-            "https://github.com/storytold/photocraft#readme",
+            "https://github.com/storytold/photocraft/blob/v0.24.6/docs/gaps.md",
             "https://github.com/storytold/lightcraft#readme",
           ],
         },
         {
           name: "Layer groups",
           id: "layer-groups",
-          values: ["verified", "verified", "verified", "unknown"],
-          note: "Compositor lets you move a whole folder of elements and adjust their opacity together.",
+          values: ["verified", "verified", "verified", "missing"],
+          note: "LightCraft edits photographs, not layered compositions, so it has no layer groups to move together. Use PhotoCraft or Compositor for grouped elements.",
           sources: [
             "https://support.apple.com/guide/pixelmator-pro/pixea4964220/mac",
             "https://github.com/robbietilton/Compositor#readme",
             "https://github.com/storytold/photocraft#readme",
-            "https://github.com/storytold/lightcraft#readme",
+            "https://github.com/storytold/lightcraft/blob/v0.22.0/docs/parity-checklist.md",
           ],
         },
         {
           name: "Layer masks",
           id: "layer-masks",
-          values: ["verified", "verified", "verified", "unknown"],
-          note: "Compositor can unlink a mask and move it independently. LightCraft’s local masks target photo adjustments.",
+          values: ["verified", "verified", "verified", "missing"],
+          note: "LightCraft masks let you adjust part of a photo. For a mask that moves separately from a layer, use PhotoCraft.",
           sources: [
             "https://support.apple.com/guide/pixelmator-pro/pixea4964220/mac",
             "https://github.com/robbietilton/Compositor#readme",
             "https://github.com/storytold/photocraft#readme",
-            "https://github.com/storytold/lightcraft#readme",
+            "https://github.com/storytold/lightcraft/blob/v0.22.0/docs/parity-checklist.md",
           ],
         },
         {
           name: "Editable text layers",
           id: "editable-text-layers",
-          values: ["verified", "verified", "verified", "unknown"],
-          note: "Compositor has resizable text boxes. PhotoCraft can also carry editable type through a PSD handoff.",
+          values: ["verified", "verified", "verified", "missing"],
+          note: "LightCraft has no editable text layers. Add the lettering in PhotoCraft if you need to change it later.",
           sources: [
             "https://support.apple.com/guide/pixelmator-pro/pixea4964220/mac",
             "https://github.com/robbietilton/Compositor#readme",
             "https://github.com/storytold/photocraft#readme",
-            "https://github.com/storytold/lightcraft#readme",
+            "https://github.com/storytold/lightcraft/blob/v0.22.0/docs/parity-checklist.md",
           ],
         },
         {
           name: "Adjustment layers",
           id: "adjustment-layers",
-          values: ["verified", "verified", "verified", "unknown"],
-          note: "Compositor and PhotoCraft let you keep color corrections on separate layers above the artwork.",
+          values: ["verified", "verified", "verified", "missing"],
+          note: "LightCraft adjustments are stored on the photograph, not on separate adjustment layers above it. Use PhotoCraft when corrections must stay editable as their own layer.",
           sources: [
             "https://support.apple.com/guide/pixelmator-pro/pixea4964220/mac",
             "https://github.com/robbietilton/Compositor#readme",
             "https://github.com/storytold/photocraft#readme",
-            "https://github.com/storytold/lightcraft#readme",
+            "https://github.com/storytold/lightcraft/blob/v0.22.0/docs/parity-checklist.md",
           ],
         },
         {
@@ -5038,36 +5045,8 @@ const reports: Partial<Record<string, Fieldwork>> = {
           "Mac users praised **responsive editing at a price they liked**. A few preferred the older interface or worried about subscription pricing. The latest account here dates to January 2026.",
         href: "pixelmator-pro.md",
       },
-      {
-        name: "Compositor",
-        period: "2026",
-        sources: [
-          {
-            label: "GitHub",
-            counts: [0, 1, 7],
-          },
-        ],
-        takeaway:
-          "All the accounts came from GitHub issues. Users reported **shortcut and selection problems**, including changes that affected an entire text layer. This sample tells us little about routine successful edits.",
-        href: "compositor.md",
-      },
-      {
-        name: "PhotoCraft",
-        period: "2026",
-        sources: [
-          {
-            label: "GitHub",
-            counts: [0, 0, 2],
-          },
-          {
-            label: "Hacker News",
-            counts: [12, 2, 4],
-          },
-        ],
-        takeaway:
-          "Several testers praised **quick startup or responsive editing**. One used PhotoCraft for masks, layers and format conversion. Others reported lag in a virtual machine or trouble isolating subjects.",
-        href: "photocraft.md",
-      },
+      dedicatedFeedback("Compositor"),
+      dedicatedFeedback("PhotoCraft"),
       {
         name: "LightCraft",
         period: "2026",
@@ -5109,12 +5088,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Slide layouts",
           id: "slide-layouts",
-          values: ["verified", "verified", "unknown"],
-          note: "DeckCraft includes eleven layouts with placeholders. Open Slide builds pages as React components.",
+          values: ["verified", "verified", "partial"],
+          note: "DeckCraft includes eleven layouts with placeholders. Open Slide has themes, but each page is built as a React component instead of chosen from placeholder layouts.",
           sources: [
             "https://support.microsoft.com/en-us/powerpoint/training/apply-a-slide-layout",
             "https://github.com/storytold/deckcraft#readme",
-            "https://github.com/open-slide/open-slide#readme",
+            "https://open-slide.dev/docs",
           ],
         },
         {
@@ -5167,7 +5146,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "**PowerPoint and DeckCraft kept all three slides in order** when we exported the deck as a PDF. Both kept the six lines of text, though DeckCraft substituted a font. In a separate test, the title and subtitle of a new presentation survived a reload in PowerPoint and Open Slide.",
       method:
-        "December 19, 2026 · Four PDF exports per editor, from selecting slide two through download. PowerPoint for the web ran on an M4. DeckCraft 0.20.0 and Open Slide 2.6.0 ran on a shared M5 Pro. The PDF check covered page order, text and rotation. The new-slide check used different controls and waits in each app, so we kept those times separate.",
+        "December 19, 2026 · PowerPoint for the web on an M4 completed four of five PDF trials and four of nine new-slide trials. We excluded attempts when automation missed a control or could not verify the result. DeckCraft 0.20.0 and Open Slide 2.6.0 ran on a shared M5 Pro. The PDF check covered page order, text and rotation. The new-slide check used different controls and waits in each app, so we kept those times separate.",
       source: "office/README.md#microsoft-365-for-the-web",
       runs: [
         {
@@ -5533,11 +5512,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Native assembly files",
           id: "native-assembly-files",
-          values: ["verified", "unknown"],
-          note: "SolidCraft lists several import formats, but opening an existing SLDASM with its referenced parts remains unconfirmed.",
+          values: ["verified", "missing"],
+          note: "SolidCraft cannot open SolidWorks (.sldasm/.sldprt) files directly. Export the assembly as STEP from SolidWorks and open that here instead.",
           sources: [
             "https://help.solidworks.com/2026/english/solidworks/acadhelp/c_moving2d3d_types_files.htm",
-            "https://github.com/tangency-labs/solidcraft#readme",
+            "https://github.com/tangency-labs/solidcraft/blob/v0.62.0/crates/io/src/native_cad/tests.rs",
           ],
         },
         {
@@ -5778,11 +5757,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Open SPP projects",
           id: "open-spp-projects",
-          values: ["verified", "unknown"],
-          note: "Painter saves editable SPP projects. TextureCraft documents mesh imports but leaves existing SPP layer stacks unconfirmed.",
+          values: ["verified", "missing"],
+          note: "TextureCraft cannot open existing Substance Painter (.spp) projects with their layer stacks yet. Export the texture set from Painter, then paint on the mesh here.",
           sources: [
             "https://experienceleague.adobe.com/en/docs/substance-3d-dev/painter-python/api/substancepainter-package/project",
-            "https://github.com/storytold/texturecraft#readme",
+            "https://github.com/storytold/texturecraft/blob/v0.7.3/docs/ui-parity.md",
           ],
         },
         {
@@ -5870,11 +5849,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "Substance Painter",
-        period: "2016–2026",
+        period: "2020–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [2, 2, 1],
+            counts: [1, 2, 1],
           },
           {
             label: "Steam",
@@ -5921,21 +5900,21 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Microsoft 365 mail",
           id: "microsoft-365-mail",
-          values: ["verified", "unknown"],
-          note: "Superhuman supports Microsoft 365 accounts. Agent-Native Mail documents Gmail connections only.",
+          values: ["verified", "missing"],
+          note: "Superhuman supports Microsoft 365 accounts. Agent-Native Mail connects Gmail accounts only, so Microsoft 365 mail stays in another client.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+            "https://raw.githubusercontent.com/BuilderIO/agent-native/main/templates/mail/README.md",
           ],
         },
         {
           name: "Custom inbox splits",
           id: "custom-inbox-splits",
-          values: ["verified", "unknown"],
-          note: "Superhuman turns a search into a separate inbox. Agent-Native Mail documents label rules, which may leave you with a different layout.",
+          values: ["verified", "verified"],
+          note: "Superhuman turns a search into a separate inbox. Turn on Split inbox into tabs in Mail and your views, labels and saved filters become separate inbox tabs.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005636204941-Custom-Split-Inbox",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+            "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/i18n/en-US.ts",
           ],
         },
         {
@@ -6109,7 +6088,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "Both apps exported **the same 20 regional totals**. The files differed in formatting, so compare the values if you automate this report. TablePlus finished the final save step sooner in these trials, but the files were only about 400 bytes each.",
       method:
-        "December 19, 2026 · M5 · macOS 27.2 · DBeaver Community 26.3.0 and TablePlus 27.5.0 (862), using different SQLite versions. Three warm exports per app, timed from the final click dispatch to the file’s modification timestamp. Setup time is excluded. Background load was uncontrolled.",
+        "December 19, 2026 · M5 · macOS 27.2 · DBeaver Community 26.3.0 and TablePlus 27.5.0 (862), using different SQLite versions. The DataGrip comparison uses these same DBeaver results. Three warm exports per app, timed from the final click dispatch to the file’s modification timestamp. Setup time is excluded. Background load was uncontrolled.",
       source: "sql/README.md",
       runs: [
         {
@@ -6190,11 +6169,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Batch uploads",
           id: "batch-uploads",
-          values: ["verified", "unknown"],
-          note: "TinyPNG’s free web app accepts 20 images per session, up to 5 MB each. Squoosh’s batch mod is separate.",
+          values: ["verified", "missing"],
+          note: "Squoosh compresses one image at a time, so each file needs its own pass. Use TinyPNG's batch upload when a folder needs compressing.",
           sources: [
             "https://tinypng.com/compress/png",
-            "https://github.com/GoogleChromeLabs/squoosh#readme",
+            "https://github.com/GoogleChromeLabs/squoosh/blob/e8d35e0/src/client/initial-app/App/index.tsx",
           ],
         },
         {
@@ -6435,19 +6414,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           "People praised **sketching with a pressure-sensitive pen** and embedding the canvas in other tools. Others struggled to recover drawings or select the objects they wanted. The sample includes both users and developers.",
         href: "tldraw.md",
       },
-      {
-        name: "Excalidraw",
-        period: "2024–2026",
-        sources: [
-          {
-            label: "Hacker News",
-            counts: [8, 9, 4],
-          },
-        ],
-        takeaway:
-          "Users liked how **a rough sketch still looks like a draft**. The small toolset helped them start quickly, though some wanted better organization for large drawings or more control over formal diagrams.",
-        href: "excalidraw.md",
-      },
+      dedicatedFeedback("Excalidraw"),
     ],
   },
   todoist: {
@@ -6699,8 +6666,8 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Command blocks",
           id: "command-blocks",
-          values: ["verified", "unknown"],
-          note: "Warp groups each command with its output for copying and filtering. Ghostty documents prompt navigation through shell integration.",
+          values: ["verified", "partial"],
+          note: "Warp groups each command with its output for copying and filtering. Ghostty marks prompts and jumps between them through shell integration, but commands are not grouped into blocks you can copy or filter one by one.",
           sources: [
             "https://docs.warp.dev/terminal/blocks/",
             "https://ghostty.org/docs/features/shell-integration",
@@ -6882,7 +6849,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "**Word and WordCraft kept all seven paragraphs** when we changed the heading and downloaded the DOCX. WordCraft warned that a font was missing. If page breaks matter, compare the layout before sending the file.",
       method:
-        "December 19, 2026 · We added “Annual ” to the heading and checked the downloaded text in four runs per editor. Word for the web on an M4 used the File menu. WordCraft 0.21.0 on an M5 Pro used a shortcut. Different controls and machines make the times unsuitable for a speed comparison.",
+        "December 19, 2026 · We added “Annual ” to the heading and checked the downloaded text in four runs per editor. Word for the web on an M4 used the File menu. We excluded two more attempts when automation missed the download confirmation. WordCraft 0.21.0 on an M5 Pro used a shortcut. Different controls and machines make the times unsuitable for a speed comparison.",
       source: "office/README.md#microsoft-365-for-the-web",
       runs: [
         {
@@ -6968,7 +6935,7 @@ export function storeFieldwork(locale: string, slug?: string) {
       ? {
           feedback: data.feedback.map((row) => ({
             ...row,
-            href: base + row.href,
+            href: new URL(row.href, base).href,
           })),
         }
       : {}),

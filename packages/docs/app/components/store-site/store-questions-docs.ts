@@ -4,13 +4,13 @@ export const docsQuestions: Record<string, Question[]> = {
   sibelius: [
     [
       "Why does my part take an extra page in MuseScore?",
-      "**The notes and the page layout travel separately.** MusicXML can include breaks and spacing, but missing settings fall back to MuseScore’s defaults. Before shrinking the whole part, compare the first line that wraps differently with your Sibelius PDF.",
+      "**Notes and page layout travel separately.** MusicXML can include breaks and spacing, but missing settings fall back to MuseScore’s defaults. Before shrinking the whole part, compare the first line that wraps differently with your Sibelius PDF.",
       "MuseScore’s MusicXML import settings",
       "https://handbook.musescore.org/en_gb/file-management/working-with-musicxml-files",
     ],
     [
       "Can I send the clarinet player just their part?",
-      "**Export the clarinet part as a PDF.** MuseScore creates parts for individual instruments. Open the part first to check the rests and page turns, then select it in the export dialog. The player can read the PDF without installing a notation editor.",
+      "**Export the clarinet part as a PDF.** Open the part first to check the rests and page turns, then select it in the export dialog. The player can read the PDF without installing a notation editor.",
       "Create, edit and export parts in MuseScore",
       "https://handbook.musescore.org/en_gb/basics/parts",
     ],
@@ -18,13 +18,13 @@ export const docsQuestions: Record<string, Question[]> = {
   "final-cut-pro": [
     [
       "Can I finish a Final Cut project in FilmCraft?",
-      "**Keep the Final Cut library and original clips.** A movie export combines your shots into one video. Final Cut can describe a timeline in XML, but we haven’t verified that FilmCraft can rebuild it. Start with a new cut if you need to keep editing individual shots.",
+      "**Keep the Final Cut library and original clips.** A movie export combines your shots into one video. Final Cut can describe a timeline in XML, but we haven’t verified that FilmCraft can rebuild it, so start with a new cut if you need to keep editing individual shots.",
       "What Final Cut transfers in XML",
       "https://support.apple.com/guide/final-cut-pro/use-xml-to-transfer-projects-verdbd66ae/mac",
     ],
     [
       "How do I keep captions editable when I move a video?",
-      "**Export a separate caption file** for each language before you leave Final Cut. Burning the words into the picture makes them hard to correct later. If you trim the opening in another editor, check the timing of the first line and the last.",
+      "**Export a separate caption file for each language before you leave Final Cut.** Burned-in words are hard to correct later. If you trim the opening in another editor, check the timing of the first line and the last.",
       "Apple’s caption export options",
       "https://support.apple.com/guide/final-cut-pro/export-closed-captions-ver245c7581b/mac",
     ],
@@ -32,7 +32,7 @@ export const docsQuestions: Record<string, Question[]> = {
   "apple-notes": [
     [
       "Is Markdown or PDF better for moving my notes?",
-      "**Choose Markdown for a draft and PDF for a visual record.** For a recipe you plan to rewrite, start with the Markdown. For a marked-up plan, keep a PDF beside it so you can see where the annotations belong.",
+      "**Choose by what you need next.** Start with Markdown for a recipe you plan to rewrite. Keep a PDF beside it for a marked-up plan, so you can see where the annotations belong.",
       "Export notes on a Mac",
       "https://support.apple.com/guide/notes/import-export-and-print-notes-not201900c07/mac",
     ],
@@ -65,8 +65,14 @@ export const docsQuestions: Record<string, Question[]> = {
       "https://help.pitch.com/en/articles/3748926-share-an-external-link-to-your-presentation",
     ],
     [
+      "How do I know whether the client opened the deck I sent?",
+      "**A Pitch external link can enable analytics.** We have not verified an equivalent in Open Slide, so treat that as unverified rather than absent. If the customer bookmarked the link, open that exact link after a revision, because a new deck in another app won’t update their bookmark.",
+      "Pitch’s sharing and analytics options",
+      "https://help.pitch.com/en/articles/3748926-share-an-external-link-to-your-presentation",
+    ],
+    [
       "Why did the headlines wrap differently after I exported to PowerPoint?",
-      "**The font may have changed.** Pitch can’t embed every typeface in a PPTX. Check which font the receiving computer actually uses before shortening the copy. If you need an exact visual reference, save a PDF too.",
+      "**The font may have changed.** Pitch can’t embed every typeface in a PPTX. Check which font the receiving computer actually uses before shortening the copy, and save a PDF too if you need an exact visual reference.",
       "What Pitch includes in PowerPoint exports",
       "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",
     ],
@@ -79,7 +85,7 @@ export const docsQuestions: Record<string, Question[]> = {
       "https://support.microsoft.com/en-us/office/export-and-import-onenote-notebooks-a4b60da5-8f33-464e-b1ba-b95ce540f309",
     ],
     [
-      "Which copy should I keep if my latest notes are missing online?",
+      "My latest notes are missing online. Which copy should I keep?",
       "**Keep the device with the newest page open.** Compare it with OneNote on the web and save a copy of missing text before troubleshooting sync. A sketch in this edition of NoteCraft also needs to be saved elsewhere before you close the tab.",
       "Troubleshoot OneNote sync",
       "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/fix-issues-when-you-can-t-sync-onenote",
@@ -102,13 +108,13 @@ export const docsQuestions: Record<string, Question[]> = {
   "dbdiagram-io": [
     [
       "Should I save DBML, SQL or an image before switching?",
-      "**Keep the DBML and export SQL for your database.** DBML preserves the source your team can revise in dbdiagram.io. SQL gives you a second way to check the tables and relationships. An image is useful for a design review.",
+      "**Keep the DBML and export SQL for your database.** DBML preserves the source your team can revise in dbdiagram.io. Generate the SQL, then compare its foreign keys with the diagram you rebuild; an image helps a design review but can’t recreate the tables.",
       "dbdiagram.io editing and export options",
       "https://docs.dbdiagram.io/basic-editing-experience/",
     ],
     [
       "How do I tell whether a relationship points the right way?",
-      "**Find the column that stores the reference.** For example, several books can belong to one author. Each book stores an author ID, so the foreign key belongs on books.author_id and references authors.id. Look for that pairing in the exported SQL.",
+      "**Find the column that stores the reference.** Several books can belong to one author, so each book stores an author ID: the foreign key belongs on books.author_id and references authors.id. Look for that pairing in the exported SQL.",
       "DBML relationship examples",
       "https://dbml.dbdiagram.io/docs/",
     ],
@@ -116,7 +122,7 @@ export const docsQuestions: Record<string, Question[]> = {
   "ableton-live": [
     [
       "How do I move a mix without losing the sound of my plug-ins?",
-      "**Render the tracks you need as audio** while the instruments and effects still work in Live. Use the same start point for every track. Export the full mix too, so you can hear if a shared reverb or master effect sounds different after the move.",
+      "**Render the tracks you need as audio while the instruments and effects still work in Live.** Use the same start point for every track. Export the full mix too, so you can hear if a shared reverb or master effect sounds different after the move.",
       "Ableton’s individual track export options",
       "https://www.ableton.com/en/manual/managing-files-and-sets/",
     ],
@@ -130,13 +136,13 @@ export const docsQuestions: Record<string, Question[]> = {
   audition: [
     [
       "Can Audacity remove a fan hum without damaging the voice?",
-      "**Start with a stretch of room tone** that contains the fan but no speech. Use it to capture a noise profile, then preview a sentence. Listen to the removed sound with Residue. If you hear words, reduce the effect.",
+      "**Start with room tone that contains the fan but no speech.** Use it to capture a noise profile, then preview a sentence and listen to the removed sound with Residue. If you hear words in that residue, reduce the effect.",
       "Audacity’s noise reduction controls",
       "https://manual.audacityteam.org/man/noise_reduction.html",
     ],
     [
       "What should I send a producer who wants to adjust the music later?",
-      "**Keep the voice and music on separate tracks.** Send the saved Audacity project to another Audacity user, or export separate audio files with a common start time for someone mixing elsewhere. A single stereo mix makes the balance much harder to change.",
+      "**Keep voice and music on separate tracks.** Send the saved Audacity project to another Audacity user, or export separate audio files with a common start time for someone mixing elsewhere. A single stereo mix makes the balance much harder to change.",
       "Saving and sharing Audacity projects",
       "https://manual.audacityteam.org/man/audacity_projects.html",
     ],
@@ -157,14 +163,14 @@ export const docsQuestions: Record<string, Question[]> = {
   ],
   notion: [
     [
-      "Will my linked Notion databases still work after CSV export?",
+      "Will my linked Notion databases still work after a CSV export?",
       "**Relations become text URLs.** A task may still show a link to a project, but editing the project won’t update a rollup in your spreadsheet. Rebuild one relationship and compare its totals before moving the rest.",
       "Notion’s explanation of exported relations",
       "https://www.notion.com/help/relations-and-rollups",
     ],
     [
       "Can I move a whole Notion wiki as Markdown?",
-      "**Include subpages when exporting** and keep the resulting folders together. Open an article several levels deep and follow its links. If an image or reference still points back to a private Notion page, your readers may need access there.",
+      "**Include subpages when exporting and keep the resulting folders together.** Open an article several levels deep and follow its links. If an image or reference still points back to a private Notion page, your readers may need access there.",
       "Notion’s page and workspace export options",
       "https://www.notion.com/help/export-your-content",
     ],
@@ -173,6 +179,12 @@ export const docsQuestions: Record<string, Question[]> = {
     [
       "Why did my monthly report button stop working after I saved a copy?",
       "**An XLSX file can’t store VBA macros.** Return to the original XLSM workbook if the button runs a macro. Changing the copy’s filename back to XLSM won’t restore the missing code.",
+      "Excel formats that preserve macros",
+      "https://support.microsoft.com/en-us/excel/file-formats-that-are-supported-in-excel",
+    ],
+    [
+      "Can Univer Sheets give my manager an Excel file back?",
+      "**Not in this edition: it can’t open or save Excel files.** Use it for sorting and filtering a working copy on your Mac, and keep the original workbook for anything you must return as Excel. Check the file extension first: a simple-looking table may still run a macro from .xlsm.",
       "Excel formats that preserve macros",
       "https://support.microsoft.com/en-us/excel/file-formats-that-are-supported-in-excel",
     ],
@@ -187,6 +199,12 @@ export const docsQuestions: Record<string, Question[]> = {
     [
       "Why does the deck look right until someone edits a heading?",
       "**The file may contain only the characters already used.** If the new heading needs different letters, PowerPoint may substitute a font. Embed all characters when the font permits it, or choose a typeface everyone has.",
+      "PowerPoint’s font embedding options",
+      "https://support.microsoft.com/en-us/office/fonts/benefits-of-embedding-custom-fonts",
+    ],
+    [
+      "Can a client safely revise a DeckCraft deck in PowerPoint?",
+      "**Test one sample slide first.** Ask the client to update the title of your longest slide on their own computer before rebuilding the rest. If the new line covers a chart, check the fonts on both machines before changing the layout.",
       "PowerPoint’s font embedding options",
       "https://support.microsoft.com/en-us/office/fonts/benefits-of-embedding-custom-fonts",
     ],
@@ -206,7 +224,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "How do I keep a vertical bar inside a table cell?",
-      "**Put a backslash before the bar** so the editor treats it as text. For example, write A \\| B inside one cell. In StackEdit, the preview makes it easy to see whether the rest of the row has shifted.",
+      "**Put a backslash before the bar** so the editor treats it as text: A \\| B inside one cell. In StackEdit, the preview makes it easy to see whether the rest of the row has shifted.",
       "GitHub Flavored Markdown table examples",
       "https://github.github.com/gfm/#tables-extension-",
     ],
@@ -214,13 +232,13 @@ export const docsQuestions: Record<string, Question[]> = {
   tableplus: [
     [
       "Can I use my TablePlus connection file in DBeaver?",
-      "**Plan to recreate the connection.** We haven’t verified a direct import of the TablePlus file. In DBeaver, choose the database driver and enter the host, port and database name. Use Test Connection before opening a data editor.",
+      "**Plan to recreate the connection.** We haven’t verified a direct import of the TablePlus file. In DBeaver, choose the database driver, enter host, port and database name, and use a read-only account for the first comparison. Run Test Connection before opening a data editor.",
       "DBeaver’s connection wizard",
       "https://dbeaver.com/docs/dbeaver/Create-Connection/",
     ],
     [
       "How do I run just one query from a longer SQL file?",
-      "**Select the statement you want** and use Execute SQL Statement in DBeaver. Execute SQL Script can run several statements in sequence. When comparing results, start with a read-only query and confirm which database is active.",
+      "**Select the statement you want and use Execute SQL Statement.** Execute SQL Script can run several statements in sequence, so start with a read-only query and confirm which database is active before anything that writes.",
       "DBeaver’s statement and script commands",
       "https://dbeaver.com/docs/dbeaver/SQL-Execution/",
     ],

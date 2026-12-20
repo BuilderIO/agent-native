@@ -331,7 +331,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   manus: {
-    lead: "Does your morning report need to run while your laptop is asleep? Manus offers a cloud computer for unattended jobs. OpenClaw in Agent-Native is a better fit for trying an agent on your Mac and inspecting each tool it uses.",
+    lead: "Manus can run a report in the cloud while your laptop sleeps. **OpenClaw in Agent-Native runs on demand** on your Mac. Choose it to inspect a one-off analysis. Keep Manus if you need scheduled delivery.",
     options: {
       openclaw: {
         fit: "Run a report on demand and inspect which tools the agent uses.",

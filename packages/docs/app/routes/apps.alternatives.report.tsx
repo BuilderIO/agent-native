@@ -21,7 +21,7 @@ export function loader({ request }: Pick<LoaderFunctionArgs, "request">) {
 }
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
   if (!loaderData) return [{ name: "robots", content: "noindex" }];
-  const image = SITE_URL + "/store-preview/social/report.jpg";
+  const image = SITE_URL + "/store-preview/social/report.jpg?v=2";
   return withDefaultSocialImage(
     [
       { title: reportTitle + " | Agent-Native" },

@@ -28,7 +28,10 @@ export type Reading = {
       }
     >
   >;
-  comparison?: Matrix<[string, string]> | Matrix<[string, string, string]>;
+  comparison?:
+    | Matrix<[string, string]>
+    | Matrix<[string, string, string]>
+    | Matrix<[string, string, string, string]>;
   notes: readonly {
     title: string;
     detail: string;
@@ -161,7 +164,7 @@ const guides: Partial<Record<string, Reading>> = {
     notes: [],
   },
   lucidchart: {
-    lead: "Lucidchart handles many kinds of diagrams. These three free editors each specialize in one kind of work.",
+    lead: "If your team edits a diagram together on one canvas, Lucidchart still makes sense. If the diagram belongs in a README, a database migration or a generated map, start with the file you need to share.",
     takeaway:
       "Use **Mermaid for diagrams in docs**, **drawDB for databases** or **Graphviz for networks**.",
     perspective: {
@@ -201,7 +204,7 @@ const guides: Partial<Record<string, Reading>> = {
   capcut: {
     lead: "FilmCraft is a free, open-source desktop video editor. It’s a good fit for cutting an interview or zooming in on a screen recording.",
     takeaway:
-      "Pick **FilmCraft for control over the timeline**. If you trim clips, add automatic captions and post from your phone, **CapCut is quicker**.",
+      "Pick **FilmCraft for control over the timeline**. If you trim clips, add automatic captions and post from your phone, **CapCut keeps that workflow on your phone**.",
     perspective: {
       heading: "Where the editing time goes", // i18n-ignore: English editorial edition only.
       text: "For a talking-head clip, we’d start in CapCut. Correcting a rough transcript is usually quicker than timing every line yourself. A software tutorial changes the calculation. In our FilmCraft edit, **each zoom stayed editable**. We could linger on a menu long enough to read it without recording the demo again.", // i18n-ignore: English editorial edition only.
@@ -257,9 +260,9 @@ const guides: Partial<Record<string, Reading>> = {
       {
         title: "Can you export for free?", // i18n-ignore: English editorial edition only.
         detail:
-          "Yes. FilmCraft is free, and our exported tutorial had no watermark. The web version we tried exported MOV but failed on MP4. If you need an MP4, check a short export in your version before cutting the full video.",
-        label: "FilmCraft’s MP4 export issue", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/storytold/filmcraft/pull/4636",
+          "Yes. We exported the tutorial without paying or signing in. There was no visible watermark on the finished video.",
+        label: "FilmCraft source and license", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/filmcraft",
       },
     ],
   },
@@ -270,22 +273,25 @@ const tables: Partial<Record<string, Reading["comparison"]>> = {
   ...artsTables,
   ...docsTables,
   lucidchart: {
-    columns: ["Mermaid Live Editor", "drawDB", "Graphviz Online"],
+    columns: ["Lucidchart", "Mermaid Live Editor", "drawDB", "Graphviz Online"],
     rows: [
       [
         "Best use",
+        "Review diagrams with a team",
         "Explain a sequence of events",
         "Design a database schema",
         "Explore a network of dependencies",
       ],
       [
         "How you edit",
+        "Move shapes on a shared canvas",
         "Change a line of Mermaid text",
         "Connect columns on a canvas",
         "Describe connections in DOT",
       ],
       [
         "What to share",
+        "A link to the editable document",
         "Diagram source alongside the README",
         "SQL for the database team",
         "A graph a script can regenerate",

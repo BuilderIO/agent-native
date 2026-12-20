@@ -1,5 +1,10 @@
 import { expect, it } from "vitest";
 
+import {
+  communitySample,
+  pilotIds,
+} from "../components/store-site/store-community-data";
+import { storeFieldwork } from "./store-fieldwork.server";
 import { storeReport } from "./store-report.server";
 
 const { overall, categories, comparisons } = storeReport();
@@ -36,10 +41,10 @@ it("covers every guide once, including unverified cells and the four pilot matri
     );
   }
   expect(overall).toMatchObject({
-    supported: 345,
-    partial: 45,
-    missing: 24,
-    unknown: 63,
+    supported: 347,
+    partial: 53,
+    missing: 50,
+    unknown: 28,
   });
 });
 
@@ -48,17 +53,17 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   // and the other communications alternatives have no qualifying sample.
   expect(
     categories.find((row) => row.name === "Audio and video"),
-  ).toMatchObject({ products: 15, reports: 320 });
+  ).toMatchObject({ products: 15, reports: 319 });
   expect(categories.find((row) => row.name === "Communication")).toMatchObject({
-    reports: 103,
+    reports: 102,
     alternativeFeedback: { products: 0, positive: 0, mixed: 0, negative: 0 },
   });
   expect(overall).toMatchObject({
     products: 113,
-    reports: 2735,
-    positive: 1081,
+    reports: 2729,
+    positive: 1078,
     mixed: 440,
-    negative: 1214,
+    negative: 1211,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -81,4 +86,43 @@ it("uses the same warmed CSV workload and DBeaver baseline in both database guid
     expect(run.tasks[0]?.task).toBe("Save a 20-row CSV after confirmation");
     expect(run.tasks[0]?.ms).toHaveLength(3);
   }
+});
+
+it("keeps the local OpenClaw edition distinct from upstream automation and names the tested FilmCraft export", () => {
+  expect(
+    storeFieldwork("en-US", "manus")?.grid?.rows.find(
+      (r) => r.id === "scheduled-reports",
+    )?.values,
+  ).toEqual(["verified", "missing"]);
+  expect(
+    storeFieldwork("en-US", "capcut")?.grid?.rows.find(
+      (r) => r.id === "h264-mp4-export",
+    )?.values,
+  ).toEqual(["verified", "partial"]);
+});
+
+it("uses the same feedback counts, links and takeaways when a product has a dedicated study", () => {
+  const names = new Set<string>();
+  for (const { slug } of comparisons) {
+    for (const sample of storeFieldwork("en-US", slug)?.feedback ?? []) {
+      const id = pilotIds[sample.name];
+      if (!id) continue;
+      const { sources, href, praise, criticism } = communitySample(id);
+      expect(sample).toMatchObject({
+        sources,
+        href,
+        takeaway: praise + " " + criticism,
+      });
+      names.add(sample.name);
+    }
+  }
+  expect(names).toEqual(
+    new Set([
+      "Compositor",
+      "Zed",
+      "Mermaid Live Editor",
+      "PhotoCraft",
+      "Excalidraw",
+    ]),
+  );
 });

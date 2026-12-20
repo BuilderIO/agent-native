@@ -2,7 +2,7 @@ import type { Reading } from "./store-alternative-guides";
 
 export const appsGuides: Partial<Record<string, Reading>> = {
   outlook: {
-    lead: "The Agent-Native edition of MailCraft opens an offline sample inbox. It’s a way to try the reading pane and calendar layout. Keep Outlook connected if you need to answer real mail today.",
+    lead: "**Keep Outlook for sending and receiving mail.** This edition of MailCraft gives you a sample inbox where you can try the reading pane and calendar without connecting your account.",
     options: {
       mailcraft: {
         fit: "Explore a sample mailbox offline.",
