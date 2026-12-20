@@ -2,12 +2,12 @@
 
 Checked December 19, 2026, using comments posted through December 18 UTC. Each row links to the original comments. The counts describe what those accounts reported about their own use. They cannot tell us how satisfied all users are.
 
-| Product | Mentions screened | Accounts with a verdict | Threads with a verdict | Positive | Mixed | Negative |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [PhotoCraft](hn-photocraft.json) | 123 | 26 | 16 | 15 | 3 | 8 |
-| [Photoshop](hn-photoshop.json) | 200 | 10 | 3 | 4 | 2 | 4 |
-| [FigCraft](hn-figcraft.json) | 3 | 0 | 0 | — | — | — |
-| [Figma](hn-figma.json) | 200 | 19 | 9 | 6 | 1 | 12 |
+| Product                          | Mentions screened | Accounts with a verdict | Threads with a verdict | Positive | Mixed | Negative |
+| -------------------------------- | ----------------: | ----------------------: | ---------------------: | -------: | ----: | -------: |
+| [PhotoCraft](hn-photocraft.json) |               123 |                      26 |                     16 |       15 |     3 |        8 |
+| [Photoshop](hn-photoshop.json)   |               200 |                      10 |                      3 |        4 |     2 |        4 |
+| [FigCraft](hn-figcraft.json)     |                 3 |                       0 |                      0 |        — |     — |        — |
+| [Figma](hn-figma.json)           |               200 |                      19 |                      9 |        6 |     1 |       12 |
 
 ## How to read this
 

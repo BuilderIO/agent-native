@@ -54,7 +54,9 @@ require("esbuild").buildSync({
       trials: [],
     };
     {
-      const id="pass",source=fs.readFileSync("pass.svg","utf8"),size=640;
+      const id = "pass",
+        source = fs.readFileSync("pass.svg", "utf8"),
+        size = 640;
       for (let trial = 0; trial < 2; trial++) {
         for (const name of trial % 2
           ? ["FigCraft", "OpenPencil"]
@@ -91,7 +93,8 @@ require("esbuild").buildSync({
                 img.src = "data:image/svg+xml;base64," + btoa(svg);
                 await img.decode();
                 const c = document.createElement("canvas");
-                c.width = size; c.height = 360;
+                c.width = size;
+                c.height = 360;
                 const ctx = c.getContext("2d");
                 ctx.drawImage(img, 0, 0, c.width, c.height);
                 return ctx.getImageData(0, 0, c.width, c.height).data;
@@ -122,4 +125,7 @@ require("esbuild").buildSync({
   } finally {
     await b.close();
   }
-})();
+})().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

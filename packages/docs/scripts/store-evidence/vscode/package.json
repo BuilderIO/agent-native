@@ -2,8 +2,8 @@
   "name": "editor-timing",
   "version": "0.0.1",
   "publisher": "local-sample",
+  "main": "./test.cjs",
   "engines": {
     "vscode": "^1.100.0"
-  },
-  "main": "./test.cjs"
+  }
 }

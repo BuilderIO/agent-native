@@ -14,12 +14,12 @@ To repeat the check, use New file → Import in Figma Drafts. Open the imported 
 
 We placed [a 1440 × 900 storefront](shop.svg) in a new Figma Design draft and measured the time from activating Export until the resulting file appeared in Downloads. These figures include browser and filesystem overhead and may depend on the network. They do not measure Figma’s .fig parser or the speed of AI generation.
 
-| Format | Median | Observed range |
-| --- | ---: | ---: |
-| PNG | 394 ms | 340–448 ms |
-| JPEG | 387 ms | 310–434 ms |
-| SVG with text | 459 ms | 430–605 ms |
-| PDF | 347 ms | 294–455 ms |
+| Format        | Median | Observed range |
+| ------------- | -----: | -------------: |
+| PNG           | 394 ms |     340–448 ms |
+| JPEG          | 387 ms |     310–434 ms |
+| SVG with text | 459 ms |     430–605 ms |
+| PDF           | 347 ms |     294–455 ms |
 
 [Editor](Figma-editor.png) · [PNG result](Figma-shop.png) · [SVG result](Figma-shop.svg) · [Export settings](Figma-svg-setting.png)
 

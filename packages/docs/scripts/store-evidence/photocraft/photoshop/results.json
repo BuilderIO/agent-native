@@ -8,15 +8,7 @@
   "fileBytes": 3093706,
   "sha256": "5a78a5d4d0b47f2eceb9da01f2f7d87569c3a7df74eec0ebaa2a37acdca3ed9d",
   "warmupMs": 7251.123,
-  "openMs": [
-    52.295,
-    48.915,
-    42.965,
-    40.724,
-    42.641,
-    48.539,
-    41.779
-  ],
+  "openMs": [52.295, 48.915, 42.965, 40.724, 42.641, 48.539, 41.779],
   "medianMs": 42.965,
   "layersEachTrial": 5,
   "activeLayerEachTrial": "Spring / Title"

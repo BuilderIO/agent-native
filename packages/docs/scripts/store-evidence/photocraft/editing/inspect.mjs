@@ -1,5 +1,5 @@
-import fs from "node:fs";
 import crypto from "node:crypto";
+import fs from "node:fs";
 const file = process.argv[2];
 const buf = fs.readFileSync(file);
 let o = 0;
@@ -81,7 +81,7 @@ if (lmLen > 0) {
       if (out.version === 2) o += 8;
       chans.push({ id, len });
     }
-    const blendSig = sig();
+    if (sig() !== "8BIM") throw new Error("Invalid blend mode signature");
     const blendKey = sig();
     o += 4;
     const extraLen = out.version === 2 ? Number(buf.readBigUInt64BE(o)) : u32();

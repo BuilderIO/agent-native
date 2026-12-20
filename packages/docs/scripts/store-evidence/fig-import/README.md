@@ -6,12 +6,12 @@
 
 A logo opened, but the words curved around its rim landed straight across the face. FigCraft specifically reported that vertical placement was unsupported. Compare the thumbnail stored in [the original file](https://github.com/open-pencil/open-pencil/blob/1d868a7880d009da54b5729e417491c8d0178900/tests/fixtures/circle-text.fig) with the opened artwork before relying on text on a path. The thumbnail is reference art, not a current Figma render. A missing font could also affect the lettering.
 
-| Input | FigCraft import median | OpenPencil core import median |
-| --- | ---: | ---: |
-| Slot components | 36.1 ms | 34.6 ms |
-| Curved logo | 57.0 ms | 25.1 ms |
-| Tour | 164.4 ms | 83.2 ms |
-| Gold preview | 308.8 ms | 374.0 ms |
+| Input           | FigCraft import median | OpenPencil core import median |
+| --------------- | ---------------------: | ----------------------------: |
+| Slot components |                36.1 ms |                       34.6 ms |
+| Curved logo     |                57.0 ms |                       25.1 ms |
+| Tour            |               164.4 ms |                       83.2 ms |
+| Gold preview    |               308.8 ms |                      374.0 ms |
 
 The two readers produced the same page counts on all four files. Every file triggered one or more FigCraft warnings. OpenPencil's return value does not expose comparable warnings. Do not infer equal fidelity from page counts or a winner from these numbers.
 

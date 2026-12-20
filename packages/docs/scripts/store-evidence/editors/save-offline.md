@@ -8,16 +8,16 @@ On this offline machine Zed 0.174.6 logged a formatter installation timeout in e
 
 Times in milliseconds, in trial order. Each median covers three successful trials. Different input methods and folder contexts make a single ranking misleading.
 
-| Editor | Condition | First | Second | Third | Median |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Lapce 0.4.6 | File only | 15.19 | 15.02 | 18.07 | 15.19 |
-| Zed 0.174.6 | File only, defaults | 2096.19 | 2034.99 | 2117.97 | 2096.19 |
-| Zed 0.174.6 | Format on save off | 26.81 | 24.38 | 24.59 | 24.59 |
-| CodeEdit 0.3.6 | File only, autosave possible | 1902.93 | 1903.00 | 1898.74 | 1902.93 |
-| VS Code 1.106.2 | File only, DevTools | 21.81 | 16.88 | 15.52 | 16.88 |
-| VS Code 1.106.2 | Workspace, DevTools | 9.98 | 12.72 | 20.98 | 12.72 |
-| code-server 4.151.0 | Workspace, first series | 47.03 | 48.23 | 47.86 | 47.86 |
-| code-server 4.151.0 | Workspace, matched series | 51.02 | 52.04 | 54.42 | 52.04 |
+| Editor              | Condition                    |   First |  Second |   Third |  Median |
+| ------------------- | ---------------------------- | ------: | ------: | ------: | ------: |
+| Lapce 0.4.6         | File only                    |   15.19 |   15.02 |   18.07 |   15.19 |
+| Zed 0.174.6         | File only, defaults          | 2096.19 | 2034.99 | 2117.97 | 2096.19 |
+| Zed 0.174.6         | Format on save off           |   26.81 |   24.38 |   24.59 |   24.59 |
+| CodeEdit 0.3.6      | File only, autosave possible | 1902.93 | 1903.00 | 1898.74 | 1902.93 |
+| VS Code 1.106.2     | File only, DevTools          |   21.81 |   16.88 |   15.52 |   16.88 |
+| VS Code 1.106.2     | Workspace, DevTools          |    9.98 |   12.72 |   20.98 |   12.72 |
+| code-server 4.151.0 | Workspace, first series      |   47.03 |   48.23 |   47.86 |   47.86 |
+| code-server 4.151.0 | Workspace, matched series    |   51.02 |   52.04 |   54.42 |   52.04 |
 
 ## Repeat the experiment
 

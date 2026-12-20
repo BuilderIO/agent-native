@@ -1,6 +1,6 @@
 # Public FIG compatibility run
 
-Run the script below and open index.html for the 21 nonblank comparisons. [report.json](report.json) holds per-file timings, command diagnostics, decoded document counts, import notes, matched viewport metadata, metrics and paths. [manifest.json](manifest.json) pins each public file and license declaration to its commit. The seven repository license records are in logs/*.license. Repository licensing does not independently verify third-party embedded assets. No generated replacements were used.
+Run the script below and open index.html for the 21 nonblank comparisons. [report.json](report.json) holds per-file timings, command diagnostics, decoded document counts, import notes, matched viewport metadata, metrics and paths. [manifest.json](manifest.json) pins each public file and license declaration to its commit. The seven repository license records are in logs/\*.license. Repository licensing does not independently verify third-party embedded assets. No generated replacements were used.
 
 Both headless importers opened 25 of 25 distinct files. All reported page node counts agree. Two documents have no page content. Three files lack thumbnails, including one of the empty documents. The other empty document is grida-blank, which both default page exporters declined to draw. Its explicit blank region is excluded from scoring.
 

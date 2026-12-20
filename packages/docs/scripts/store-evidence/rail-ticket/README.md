@@ -8,7 +8,6 @@ In FigCraft and OpenPencil we imported and exported the SVG twice in opposite or
 
 Use the builds and offline setup in [the SVG test](../svg/README.md). Run npm install in this folder, then npx playwright-core install chromium and node run.cjs /path/to/figcraft-web-dist to reproduce the exports. Run node shots.cjs to render the five files in Chromium. [Recorded results](results.json).
 
-
 ## Figma export options
 
 On the same Mac, place [the ticket](pass.svg) in a blank Figma Design file at its original size. Select the full ticket and export it as SVG. The [default export](Figma-pass.svg) turned the letters into paths. In SVG export settings, clear **Outline text** and export again. [This version](Figma-text.svg) contains 11 text elements. The font changed from Arial to Inter. If the recipient needs to change a name or time, send them the second version and check that they have the font.

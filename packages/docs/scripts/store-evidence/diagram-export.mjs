@@ -4,8 +4,9 @@
 // node diagram-export.mjs > my-results.json
 
 import os from "node:os";
-import { chromium } from "playwright";
+
 import { build } from "esbuild";
+import { chromium } from "playwright";
 const { outputFiles } = await build({
   stdin: {
     contents: `import mermaid from "mermaid/dist/mermaid.esm.min.mjs"

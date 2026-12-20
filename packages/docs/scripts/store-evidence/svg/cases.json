@@ -1,10 +1,10 @@
 {
-"transparent":"<rect x='24' y='24' width='48' height='48' fill='#17639b'/>",
-"solid":"<rect width='96' height='96' fill='#f6b176'/><rect x='24' y='24' width='48' height='48' fill='#17639b'/>",
-"gradient":"<defs><linearGradient id='blend'><stop stop-color='#ffee76'/><stop offset='1' stop-color='#5930aa'/></linearGradient></defs><rect width='96' height='96' fill='url(#blend)'/>",
-"rounded":"<rect width='96' height='96' fill='#fff'/><rect x='14' y='14' width='68' height='68' rx='14' fill='#0864e0'/>",
-"opacity":"<rect width='96' height='96' fill='#fff'/><g opacity='0.5'><rect x='6' y='8' width='48' height='64' fill='#f8004f'/><rect x='35' y='32' width='48' height='48' fill='#0077ee'/></g>",
-"clip":"<defs><clipPath id='window'><rect x='22' y='22' width='52' height='52'/></clipPath></defs><rect width='96' height='96' fill='#fff'/><rect width='96' height='96' fill='#d82462' clip-path='url(#window)'/>",
-"symbol":"<defs><rect id='tile' width='36' height='36' fill='#3366dd'/></defs><rect width='96' height='96' fill='#fff'/><use href='#tile' x='8' y='8'/><use href='#tile' x='52' y='52'/>",
-"dash":"<rect width='96' height='96' fill='#fff'/><path d='M8 48H88' stroke='#5516ac' stroke-width='6' stroke-dasharray='8 4'/>"
+  "transparent": "<rect x='24' y='24' width='48' height='48' fill='#17639b'/>",
+  "solid": "<rect width='96' height='96' fill='#f6b176'/><rect x='24' y='24' width='48' height='48' fill='#17639b'/>",
+  "gradient": "<defs><linearGradient id='blend'><stop stop-color='#ffee76'/><stop offset='1' stop-color='#5930aa'/></linearGradient></defs><rect width='96' height='96' fill='url(#blend)'/>",
+  "rounded": "<rect width='96' height='96' fill='#fff'/><rect x='14' y='14' width='68' height='68' rx='14' fill='#0864e0'/>",
+  "opacity": "<rect width='96' height='96' fill='#fff'/><g opacity='0.5'><rect x='6' y='8' width='48' height='64' fill='#f8004f'/><rect x='35' y='32' width='48' height='48' fill='#0077ee'/></g>",
+  "clip": "<defs><clipPath id='window'><rect x='22' y='22' width='52' height='52'/></clipPath></defs><rect width='96' height='96' fill='#fff'/><rect width='96' height='96' fill='#d82462' clip-path='url(#window)'/>",
+  "symbol": "<defs><rect id='tile' width='36' height='36' fill='#3366dd'/></defs><rect width='96' height='96' fill='#fff'/><use href='#tile' x='8' y='8'/><use href='#tile' x='52' y='52'/>",
+  "dash": "<rect width='96' height='96' fill='#fff'/><path d='M8 48H88' stroke='#5516ac' stroke-width='6' stroke-dasharray='8 4'/>"
 }

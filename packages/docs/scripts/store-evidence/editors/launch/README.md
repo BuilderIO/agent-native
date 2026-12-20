@@ -4,11 +4,11 @@
 
 On an Apple M4 Max, we launched a new background instance for each trial with a fresh profile and a freshly generated 10 MiB plain text file. We started the timer before requesting the launch and stopped when macOS reported the file name in a window title belonging to that app. The observer checked the window list with an 8 ms pause between polls. We discarded the first round and report the median of five trials per app.
 
-| Editor | Launch to named window |
-| --- | ---: |
-| Zed 1.33.0 | 225 ms |
-| CodeEdit 0.3.6 | 257 ms |
-| Microsoft VS Code 1.148.0 | 1,070 ms |
+| Editor                    | Launch to named window |
+| ------------------------- | ---------------------: |
+| Zed 1.33.0                |                 225 ms |
+| CodeEdit 0.3.6            |                 257 ms |
+| Microsoft VS Code 1.148.0 |               1,070 ms |
 
 A title can appear before the file is fully loaded or editable. We did not time display or typing. These were hidden launches with warm filesystem caches. VS Code ran from Applications. CodeEdit and Zed ran from their official mounted disk images. Profile creation, the storage location, and other system load can affect timing. Lapce 0.4.6 showed only “Lapce” in the title and could not be measured this way. Code-server runs inside a browser without a comparable native launch.
 

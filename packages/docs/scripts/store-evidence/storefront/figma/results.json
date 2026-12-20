@@ -33,12 +33,8 @@
   },
   "textElements": 62,
   "labelsChangedOnlyInWhitespace": 7,
-  "sourceFonts": [
-    "Arial, Helvetica, sans-serif"
-  ],
-  "exportedFonts": [
-    "Inter"
-  ],
+  "sourceFonts": ["Arial, Helvetica, sans-serif"],
+  "exportedFonts": ["Inter"],
   "undoRestoredCrop": true,
   "sha256": {
     "buttons.fig": "66aca7be64d7ab99cdb36e55b7a209ff187fcbf28df6fb5875f61d04e0b5c230",

@@ -19,35 +19,35 @@ Limits enforced by the decoder (`DocumentLimits`, also in `results.json`): max s
 
 The 3 failures are exactly the depth-32 fixtures in `sources.json` (`300dpi`, `pen-text`, `vector-mask`): the reader throws `PSDError.unsupportedDepth` ("Only 8-bit and 16-bit Photoshop files can be imported") before decoding layers, so their median is ~0 ms (immediate throw) and layer count is 0.
 
-| file | outcome | median_ms | layers | with_image | error |
-|---|---|---|---|---|---|
-| 1layer.psd | ok | 0.030 | 1 | 1 |  |
-| 2layers.psd | ok | 0.060 | 2 | 2 |  |
-| 300dpi.psd | failed | 0.000 | 0 | 0 | PSDError: Only 8-bit and 16-bit Photoshop files can be impor |
-| adjustment-mask.psd | ok | 0.710 | 2 | 1 |  |
-| adjustment_clipping.psd | ok | 0.183 | 7 | 2 |  |
-| artboard.psd | ok | 9.306 | 4 | 3 |  |
-| blend-and-clipping.psd | ok | 1.857 | 13 | 13 |  |
-| brightnesscontrast_rgb.psd | ok | 0.281 | 15 | 5 |  |
-| clipping-mask.psd | ok | 0.498 | 7 | 5 |  |
-| curves_rgb.psd | ok | 0.258 | 15 | 5 |  |
-| exposure_rgb.psd | ok | 0.278 | 15 | 5 |  |
-| huesaturation_rgb.psd | ok | 0.217 | 10 | 5 |  |
-| invert_rgb.psd | ok | 0.090 | 2 | 1 |  |
-| levels_rgb.psd | ok | 0.254 | 15 | 5 |  |
-| masks.psd | ok | 7.088 | 22 | 19 |  |
-| opacity-fill.psd | ok | 0.013 | 1 | 1 |  |
-| patterns.psd | ok | 0.948 | 13 | 13 |  |
-| pen-text.psd | failed | 0.000 | 0 | 0 | PSDError: Only 8-bit and 16-bit Photoshop files can be impor |
-| placedLayer.psd | ok | 0.319 | 4 | 4 |  |
-| semi-transparent-layers.psd | ok | 0.077 | 4 | 3 |  |
-| smart-object-v8.psd | ok | 0.015 | 2 | 2 |  |
-| stroke-center.psd | ok | 0.045 | 2 | 2 |  |
-| text.psd | ok | 0.455 | 2 | 2 |  |
-| threshold_rgb.psd | ok | 0.200 | 10 | 5 |  |
-| transparentbg-gimp.psd | ok | 0.012 | 1 | 1 |  |
-| vector-mask.psd | failed | 0.000 | 0 | 0 | PSDError: Only 8-bit and 16-bit Photoshop files can be impor |
+| file                        | outcome | median_ms | layers | with_image | error                                                        |
+| --------------------------- | ------- | --------- | ------ | ---------- | ------------------------------------------------------------ |
+| 1layer.psd                  | ok      | 0.030     | 1      | 1          |                                                              |
+| 2layers.psd                 | ok      | 0.060     | 2      | 2          |                                                              |
+| 300dpi.psd                  | failed  | 0.000     | 0      | 0          | PSDError: Only 8-bit and 16-bit Photoshop files can be impor |
+| adjustment-mask.psd         | ok      | 0.710     | 2      | 1          |                                                              |
+| adjustment_clipping.psd     | ok      | 0.183     | 7      | 2          |                                                              |
+| artboard.psd                | ok      | 9.306     | 4      | 3          |                                                              |
+| blend-and-clipping.psd      | ok      | 1.857     | 13     | 13         |                                                              |
+| brightnesscontrast_rgb.psd  | ok      | 0.281     | 15     | 5          |                                                              |
+| clipping-mask.psd           | ok      | 0.498     | 7      | 5          |                                                              |
+| curves_rgb.psd              | ok      | 0.258     | 15     | 5          |                                                              |
+| exposure_rgb.psd            | ok      | 0.278     | 15     | 5          |                                                              |
+| huesaturation_rgb.psd       | ok      | 0.217     | 10     | 5          |                                                              |
+| invert_rgb.psd              | ok      | 0.090     | 2      | 1          |                                                              |
+| levels_rgb.psd              | ok      | 0.254     | 15     | 5          |                                                              |
+| masks.psd                   | ok      | 7.088     | 22     | 19         |                                                              |
+| opacity-fill.psd            | ok      | 0.013     | 1      | 1          |                                                              |
+| patterns.psd                | ok      | 0.948     | 13     | 13         |                                                              |
+| pen-text.psd                | failed  | 0.000     | 0      | 0          | PSDError: Only 8-bit and 16-bit Photoshop files can be impor |
+| placedLayer.psd             | ok      | 0.319     | 4      | 4          |                                                              |
+| semi-transparent-layers.psd | ok      | 0.077     | 4      | 3          |                                                              |
+| smart-object-v8.psd         | ok      | 0.015     | 2      | 2          |                                                              |
+| stroke-center.psd           | ok      | 0.045     | 2      | 2          |                                                              |
+| text.psd                    | ok      | 0.455     | 2      | 2          |                                                              |
+| threshold_rgb.psd           | ok      | 0.200     | 10     | 5          |                                                              |
+| transparentbg-gimp.psd      | ok      | 0.012     | 1      | 1          |                                                              |
+| vector-mask.psd             | failed  | 0.000     | 0      | 0          | PSDError: Only 8-bit and 16-bit Photoshop files can be impor |
 
 See `results.json` for per-trial times, layer names/kinds, mask/group counts, expected vs decoded dimensions, and SHA-256 verification against `sources.json` (all 26 verified). Environment: {'platform': 'macOS-27.2-arm64-arm-64bit-Mach-O', 'machine': 'arm64', 'swift': 'Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)'}.
 
-Caveat: `PSDText.render` and live-vector shape rendering are stubbed at the leaf level (see shims above); text/vector *parsing* inside `PSDReader.read` is real upstream code. Speeds are for these small fixtures (largest 1.26 MB) on this machine and exclude app-level conversion/rendering.
+Caveat: `PSDText.render` and live-vector shape rendering are stubbed at the leaf level (see shims above); text/vector _parsing_ inside `PSDReader.read` is real upstream code. Speeds are for these small fixtures (largest 1.26 MB) on this machine and exclude app-level conversion/rendering.

@@ -127,4 +127,7 @@ require("esbuild").buildSync({
   } finally {
     await b.close();
   }
-})();
+})().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

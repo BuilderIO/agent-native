@@ -1,4 +1,3 @@
-#target photoshop
 (function () {
   var dir = File($.fileName).parent;
   var output = File(dir.fsName + "/layer-results.tsv");
@@ -14,22 +13,32 @@
     return executeActionGet(ref);
   }
   function filters(layer, label) {
-    var list = layer.getObjectValue(sid("smartObject")).getList(sid("filterFX"));
+    var list = layer
+      .getObjectValue(sid("smartObject"))
+      .getList(sid("filterFX"));
     write(label + " count", list.count);
     var item = list.getObjectValue(0);
     write(label + " name", item.getString(sid("name")));
     write(label + " enabled", item.getBoolean(sid("enabled")));
     write(label + " ID", item.getInteger(sid("filterID")));
-    write(label + " radius", item.getObjectValue(sid("filter")).getUnitDoubleValue(sid("radius")));
+    var radius = item
+      .getObjectValue(sid("filter"))
+      .getUnitDoubleValue(sid("radius"));
+    write(label + " radius", radius);
   }
   function inspect(file, read) {
     var copy = File(dir.fsName + "/" + file);
     if (!copy.exists) throw Error("Missing " + file);
     for (var i = 0; i < app.documents.length; i++) {
-      if (app.documents[i].name.toLowerCase() === file) throw Error("Already open");
+      if (app.documents[i].name.toLowerCase() === file)
+        throw Error("Already open");
     }
     var doc = app.open(copy);
-    try { read(doc); } finally { doc.close(SaveOptions.DONOTSAVECHANGES); }
+    try {
+      read(doc);
+    } finally {
+      doc.close(SaveOptions.DONOTSAVECHANGES);
+    }
   }
   if (output.exists || !output.open("w")) return;
   try {
@@ -46,8 +55,10 @@
           write(layers[i] + " " + keys[j], layer.getBoolean(sid(keys[j])));
       }
     });
-    var control = app.documents.add(new UnitValue(200, "px"), new UnitValue(200, "px"),
-      72, "Blur control", NewDocumentMode.RGB, DocumentFill.TRANSPARENT);
+    var size = new UnitValue(200, "px");
+    var fill = DocumentFill.TRANSPARENT;
+    var mode = NewDocumentMode.RGB;
+    var control = app.documents.add(size, size, 72, "Blur control", mode, fill);
     try {
       var layer = control.artLayers.add();
       layer.name = "Square";
@@ -56,13 +67,20 @@
       control.selection.selectAll();
       control.selection.fill(black);
       control.selection.deselect();
-      if (app.activeDocument.id !== control.id) throw Error("Unexpected document");
-      executeAction(sid("newPlacedLayer"), new ActionDescriptor(), DialogModes.NO);
+      if (app.activeDocument.id !== control.id)
+        throw Error("Unexpected document");
+      var place = sid("newPlacedLayer");
+      executeAction(place, new ActionDescriptor(), DialogModes.NO);
       var blur = new ActionDescriptor();
       blur.putUnitDouble(sid("radius"), sid("pixelsUnit"), 1);
       executeAction(sid("gaussianBlur"), blur, DialogModes.NO);
       filters(descriptor(control, control.activeLayer.name), "Photoshop");
-    } finally { control.close(SaveOptions.DONOTSAVECHANGES); }
-  } catch (err) { write("Error on line " + err.line, err.message); }
-  finally { output.close(); }
+    } finally {
+      control.close(SaveOptions.DONOTSAVECHANGES);
+    }
+  } catch (err) {
+    write("Error on line " + err.line, err.message);
+  } finally {
+    output.close();
+  }
 })();

@@ -16,9 +16,7 @@
       "12A",
       "Show ticket"
     ],
-    "fontFamilies": [
-      "Arial"
-    ]
+    "fontFamilies": ["Arial"]
   },
   {
     "file": "Figma-pass.svg",
@@ -44,9 +42,7 @@
       "12A",
       "Show ticket"
     ],
-    "fontFamilies": [
-      "Inter"
-    ]
+    "fontFamilies": ["Inter"]
   },
   {
     "file": "FigCraft-pass.svg",

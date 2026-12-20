@@ -289,12 +289,7 @@
             "gridRows": 2,
             "mainAlign": "min",
             "mode": "horizontal",
-            "padding": [
-              16,
-              16,
-              16,
-              16
-            ],
+            "padding": [16, 16, 16, 16],
             "reverseZ": false,
             "rowTracks": [],
             "strokesIncluded": true,
@@ -414,12 +409,7 @@
             "gridRows": 2,
             "mainAlign": "min",
             "mode": "horizontal",
-            "padding": [
-              16,
-              16,
-              16,
-              16
-            ],
+            "padding": [16, 16, 16, 16],
             "reverseZ": false,
             "rowTracks": [],
             "strokesIncluded": true,
@@ -486,12 +476,7 @@
           "gridRows": 2,
           "mainAlign": "min",
           "mode": "horizontal",
-          "padding": [
-            16,
-            16,
-            16,
-            16
-          ],
+          "padding": [16, 16, 16, 16],
           "reverseZ": false,
           "rowTracks": [],
           "strokesIncluded": true,
@@ -534,12 +519,7 @@
           "gridRows": 2,
           "mainAlign": "min",
           "mode": "horizontal",
-          "padding": [
-            16,
-            16,
-            16,
-            16
-          ],
+          "padding": [16, 16, 16, 16],
           "reverseZ": false,
           "rowTracks": [],
           "strokesIncluded": true,
@@ -711,9 +691,7 @@
         "ok": true,
         "result": [
           {
-            "folder": [
-              "Page 1"
-            ],
+            "folder": ["Page 1"],
             "id": 2,
             "instances": 2,
             "label": "Button",
@@ -812,9 +790,7 @@
       "resetAll": {
         "ok": true,
         "result": {
-          "ids": [
-            5
-          ]
+          "ids": [5]
         }
       },
       "i1AfterResetAll": {
@@ -842,11 +818,7 @@
       },
       "figOk": true,
       "figError": null,
-      "figKeys": [
-        "data",
-        "format",
-        "warnings"
-      ],
+      "figKeys": ["data", "format", "warnings"],
       "figWarnings": [],
       "svgDefault": {
         "ok": true,
@@ -883,9 +855,7 @@
         "ok": true,
         "result": [
           {
-            "folder": [
-              "Page 1"
-            ],
+            "folder": ["Page 1"],
             "id": 3,
             "instances": 2,
             "label": "Button",
@@ -1013,9 +983,7 @@
         "ok": true,
         "result": [
           {
-            "folder": [
-              "Page 1"
-            ],
+            "folder": ["Page 1"],
             "id": 3,
             "instances": 3,
             "label": "C",
@@ -1024,9 +992,7 @@
             "type": "COMPONENT"
           },
           {
-            "folder": [
-              "Page 1"
-            ],
+            "folder": ["Page 1"],
             "id": 5,
             "instances": 1,
             "label": "W",
@@ -1035,9 +1001,7 @@
             "type": "COMPONENT"
           },
           {
-            "folder": [
-              "Slots fixture"
-            ],
+            "folder": ["Slots fixture"],
             "id": 14,
             "instances": 3,
             "label": "Card empty slot",
@@ -1046,9 +1010,7 @@
             "type": "COMPONENT"
           },
           {
-            "folder": [
-              "Slots fixture"
-            ],
+            "folder": ["Slots fixture"],
             "id": 17,
             "instances": 5,
             "label": "Card default content",
@@ -1057,9 +1019,7 @@
             "type": "COMPONENT"
           },
           {
-            "folder": [
-              "Slots fixture"
-            ],
+            "folder": ["Slots fixture"],
             "id": 22,
             "instances": 6,
             "label": "Item",
@@ -1068,9 +1028,7 @@
             "type": "COMPONENT"
           },
           {
-            "folder": [
-              "Slots fixture"
-            ],
+            "folder": ["Slots fixture"],
             "id": 24,
             "instances": 3,
             "label": "List",
@@ -1079,9 +1037,7 @@
             "type": "COMPONENT"
           },
           {
-            "folder": [
-              "Slots fixture"
-            ],
+            "folder": ["Slots fixture"],
             "id": 27,
             "instances": 0,
             "label": "Panel",
@@ -1090,10 +1046,7 @@
             "type": "COMPONENT_SET"
           },
           {
-            "folder": [
-              "Slots fixture",
-              "Panel"
-            ],
+            "folder": ["Slots fixture", "Panel"],
             "id": 28,
             "instances": 1,
             "label": "Size=Small",
@@ -1102,10 +1055,7 @@
             "type": "COMPONENT"
           },
           {
-            "folder": [
-              "Slots fixture",
-              "Panel"
-            ],
+            "folder": ["Slots fixture", "Panel"],
             "id": 31,
             "instances": 1,
             "label": "Size=Large",

@@ -56,10 +56,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/grida-blank.FigCraft.png",
-        "rawSize": [
-          400,
-          400
-        ]
+        "rawSize": [400, 400]
       },
       "OpenPencil": {
         "exit": 0,
@@ -98,10 +95,7 @@
           "totalMs": 48.55599999999998
         },
         "regionPNG": "matched/grida-blank.OpenPencil.png",
-        "rawSize": [
-          400,
-          400
-        ]
+        "rawSize": [400, 400]
       },
       "pageNodeCountsAgree": true,
       "viewport": {
@@ -273,10 +267,7 @@
           "diagnostic": "",
           "scale": 1.6,
           "output": "renders/grida-components.FigCraft.png",
-          "size": [
-            400,
-            160
-          ]
+          "size": [400, 160]
         },
         "region": {
           "exit": 0,
@@ -285,10 +276,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/grida-components.FigCraft.png",
-        "rawSize": [
-          400,
-          400
-        ],
+        "rawSize": [400, 400],
         "metrics": {
           "mae": 0.0,
           "pctOver16": 0.0,
@@ -339,10 +327,7 @@
           "diagnostic": "",
           "scale": 1.6,
           "output": "renders/grida-components.OpenPencil.png",
-          "size": [
-            400,
-            160
-          ]
+          "size": [400, 160]
         },
         "region": {
           "page": "instances-with-overrides",
@@ -355,10 +340,7 @@
           "totalMs": 20.139291000000014
         },
         "regionPNG": "matched/grida-components.OpenPencil.png",
-        "rawSize": [
-          400,
-          400
-        ],
+        "rawSize": [400, 400],
         "metrics": {
           "mae": 0.2877,
           "pctOver16": 1.57,
@@ -463,10 +445,7 @@
           "diagnostic": "",
           "scale": 1.25,
           "output": "renders/grida-frame.FigCraft.png",
-          "size": [
-            400,
-            125
-          ]
+          "size": [400, 125]
         },
         "region": {
           "exit": 0,
@@ -475,10 +454,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/grida-frame.FigCraft.png",
-        "rawSize": [
-          400,
-          125
-        ],
+        "rawSize": [400, 125],
         "metrics": {
           "mae": 0.0,
           "pctOver16": 0.0,
@@ -524,10 +500,7 @@
           "diagnostic": "",
           "scale": 1.25,
           "output": "renders/grida-frame.OpenPencil.png",
-          "size": [
-            400,
-            125
-          ]
+          "size": [400, 125]
         },
         "region": {
           "page": "page-with-frame",
@@ -540,10 +513,7 @@
           "totalMs": 7.22704200000004
         },
         "regionPNG": "matched/grida-frame.OpenPencil.png",
-        "rawSize": [
-          400,
-          125
-        ],
+        "rawSize": [400, 125],
         "metrics": {
           "mae": 0.0033,
           "pctOver16": 0.0,
@@ -618,10 +588,7 @@
           "diagnostic": "",
           "scale": 3.6363636363636362,
           "output": "renders/grida-stroke.FigCraft.png",
-          "size": [
-            219,
-            364
-          ]
+          "size": [219, 364]
         },
         "region": {
           "exit": 0,
@@ -630,10 +597,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/grida-stroke.FigCraft.png",
-        "rawSize": [
-          291,
-          400
-        ],
+        "rawSize": [291, 400],
         "metrics": {
           "mae": 0.7906,
           "pctOver16": 1.4648,
@@ -667,10 +631,7 @@
           "diagnostic": "",
           "scale": 3.6363636363636362,
           "output": "renders/grida-stroke.OpenPencil.png",
-          "size": [
-            291,
-            400
-          ]
+          "size": [291, 400]
         },
         "region": {
           "page": "main",
@@ -683,10 +644,7 @@
           "totalMs": 10.935708000000034
         },
         "regionPNG": "matched/grida-stroke.OpenPencil.png",
-        "rawSize": [
-          291,
-          400
-        ],
+        "rawSize": [291, 400],
         "metrics": {
           "mae": 0.7605,
           "pctOver16": 1.8076,
@@ -761,10 +719,7 @@
           "diagnostic": "",
           "scale": 4.279775569081142,
           "output": "renders/grida-vector.FigCraft.png",
-          "size": [
-            396,
-            325
-          ]
+          "size": [396, 325]
         },
         "region": {
           "exit": 0,
@@ -773,10 +728,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/grida-vector.FigCraft.png",
-        "rawSize": [
-          400,
-          327
-        ],
+        "rawSize": [400, 327],
         "metrics": {
           "mae": 0.3276,
           "pctOver16": 0.6453,
@@ -810,10 +762,7 @@
           "diagnostic": "",
           "scale": 4.279775569081142,
           "output": "renders/grida-vector.OpenPencil.png",
-          "size": [
-            401,
-            330
-          ]
+          "size": [401, 330]
         },
         "region": {
           "page": "vector",
@@ -826,10 +775,7 @@
           "totalMs": 10.304500000000019
         },
         "regionPNG": "matched/grida-vector.OpenPencil.png",
-        "rawSize": [
-          400,
-          327
-        ],
+        "rawSize": [400, 327],
         "metrics": {
           "mae": 0.7174,
           "pctOver16": 0.9725,
@@ -885,9 +831,7 @@
             {
               "family": "Roboto Mono",
               "layers": 4,
-              "shownIn": [
-                "Inter"
-              ]
+              "shownIn": ["Inter"]
             }
           ],
           "name": "Untitled",
@@ -927,10 +871,7 @@
           "diagnostic": "",
           "scale": 0.4317032040472175,
           "output": "renders/open-pencil-checkout.FigCraft.png",
-          "size": [
-            508,
-            306
-          ]
+          "size": [508, 306]
         },
         "region": {
           "exit": 0,
@@ -939,10 +880,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/open-pencil-checkout.FigCraft.png",
-        "rawSize": [
-          512,
-          315
-        ],
+        "rawSize": [512, 315],
         "metrics": {
           "mae": 1.724,
           "pctOver16": 2.6389,
@@ -973,10 +911,7 @@
             "COMPONENT_SET": 1,
             "COMPONENT": 2
           },
-          "fonts": [
-            "Inter",
-            "Roboto Mono"
-          ]
+          "fonts": ["Inter", "Roboto Mono"]
         },
         "defaultExport": {
           "exit": 0,
@@ -985,10 +920,7 @@
           "diagnostic": "",
           "scale": 0.4317032040472175,
           "output": "renders/open-pencil-checkout.OpenPencil.png",
-          "size": [
-            501,
-            312
-          ]
+          "size": [501, 312]
         },
         "region": {
           "page": "Checkout",
@@ -1001,10 +933,7 @@
           "totalMs": 1244.769292
         },
         "regionPNG": "matched/open-pencil-checkout.OpenPencil.png",
-        "rawSize": [
-          512,
-          315
-        ],
+        "rawSize": [512, 315],
         "metrics": {
           "mae": 0.7567,
           "pctOver16": 0.7403,
@@ -1138,10 +1067,7 @@
           "diagnostic": "",
           "scale": 0.050532964863797866,
           "output": "renders/open-pencil-demo.FigCraft.png",
-          "size": [
-            88,
-            512
-          ]
+          "size": [88, 512]
         },
         "region": {
           "exit": 0,
@@ -1150,10 +1076,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/open-pencil-demo.FigCraft.png",
-        "rawSize": [
-          88,
-          512
-        ],
+        "rawSize": [88, 512],
         "metrics": {
           "mae": 1.4043,
           "pctOver16": 3.0162,
@@ -1185,9 +1108,7 @@
             "COMPONENT": 15,
             "COMPONENT_SET": 3
           },
-          "fonts": [
-            "Inter"
-          ]
+          "fonts": ["Inter"]
         },
         "defaultExport": {
           "exit": 0,
@@ -1196,10 +1117,7 @@
           "diagnostic": "",
           "scale": 0.050532964863797866,
           "output": "renders/open-pencil-demo.OpenPencil.png",
-          "size": [
-            88,
-            512
-          ]
+          "size": [88, 512]
         },
         "region": {
           "page": "Tour",
@@ -1212,10 +1130,7 @@
           "totalMs": 201.19320900000002
         },
         "regionPNG": "matched/open-pencil-demo.OpenPencil.png",
-        "rawSize": [
-          88,
-          512
-        ],
+        "rawSize": [88, 512],
         "metrics": {
           "mae": 0.0005,
           "pctOver16": 0.0,
@@ -1271,9 +1186,7 @@
             {
               "family": "Galada",
               "layers": 1,
-              "shownIn": [
-                "Inter"
-              ]
+              "shownIn": ["Inter"]
             }
           ],
           "name": "ArnoWithCircleText",
@@ -1309,10 +1222,7 @@
           "diagnostic": "",
           "scale": 0.6589785831960461,
           "output": "renders/open-pencil-circle-text.FigCraft.png",
-          "size": [
-            400,
-            400
-          ]
+          "size": [400, 400]
         },
         "region": {
           "exit": 0,
@@ -1321,10 +1231,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/open-pencil-circle-text.FigCraft.png",
-        "rawSize": [
-          400,
-          400
-        ],
+        "rawSize": [400, 400],
         "metrics": {
           "mae": 14.2919,
           "pctOver16": 12.8381,
@@ -1353,9 +1260,7 @@
             "VECTOR": 1,
             "TEXT": 1
           },
-          "fonts": [
-            "Galada"
-          ]
+          "fonts": ["Galada"]
         },
         "defaultExport": {
           "exit": 0,
@@ -1364,10 +1269,7 @@
           "diagnostic": "",
           "scale": 0.6589785831960461,
           "output": "renders/open-pencil-circle-text.OpenPencil.png",
-          "size": [
-            318,
-            326
-          ]
+          "size": [318, 326]
         },
         "region": {
           "page": "Page 1",
@@ -1380,10 +1282,7 @@
           "totalMs": 363.796959
         },
         "regionPNG": "matched/open-pencil-circle-text.OpenPencil.png",
-        "rawSize": [
-          400,
-          400
-        ],
+        "rawSize": [400, 400],
         "metrics": {
           "mae": 1.4055,
           "pctOver16": 3.875,
@@ -1468,10 +1367,7 @@
           "diagnostic": "",
           "scale": 0.31496062992125984,
           "output": "renders/open-pencil-gold-preview.FigCraft.png",
-          "size": [
-            400,
-            240
-          ]
+          "size": [400, 240]
         },
         "region": {
           "exit": 0,
@@ -1480,10 +1376,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/open-pencil-gold-preview.FigCraft.png",
-        "rawSize": [
-          400,
-          240
-        ],
+        "rawSize": [400, 240],
         "metrics": {
           "mae": 5.9518,
           "pctOver16": 8.2155,
@@ -1515,9 +1408,7 @@
             "TEXT": 178,
             "POLYGON": 5
           },
-          "fonts": [
-            "Inter"
-          ]
+          "fonts": ["Inter"]
         },
         "defaultExport": {
           "exit": 0,
@@ -1526,10 +1417,7 @@
           "diagnostic": "",
           "scale": 0.31496062992125984,
           "output": "renders/open-pencil-gold-preview.OpenPencil.png",
-          "size": [
-            400,
-            240
-          ]
+          "size": [400, 240]
         },
         "region": {
           "page": "Page 1",
@@ -1542,10 +1430,7 @@
           "totalMs": 376.8058329999999
         },
         "regionPNG": "matched/open-pencil-gold-preview.OpenPencil.png",
-        "rawSize": [
-          400,
-          239
-        ],
+        "rawSize": [400, 239],
         "metrics": {
           "mae": 7.085,
           "pctOver16": 8.5921,
@@ -1779,10 +1664,7 @@
           "diagnostic": "",
           "scale": 0.2789400278940028,
           "output": "renders/open-pencil-slots.FigCraft.png",
-          "size": [
-            146,
-            51
-          ]
+          "size": [146, 51]
         },
         "region": {
           "exit": 0,
@@ -1791,10 +1673,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/open-pencil-slots.FigCraft.png",
-        "rawSize": [
-          335,
-          400
-        ],
+        "rawSize": [335, 400],
         "metrics": {
           "mae": 1.4041,
           "pctOver16": 2.3657,
@@ -1829,9 +1708,7 @@
             "ROUNDED_RECTANGLE": 8,
             "COMPONENT_SET": 1
           },
-          "fonts": [
-            "Inter"
-          ]
+          "fonts": ["Inter"]
         },
         "defaultExport": {
           "exit": 0,
@@ -1840,10 +1717,7 @@
           "diagnostic": "",
           "scale": 0.2789400278940028,
           "output": "renders/open-pencil-slots.OpenPencil.png",
-          "size": [
-            95,
-            36
-          ]
+          "size": [95, 36]
         },
         "region": {
           "page": "Slots fixture",
@@ -1856,10 +1730,7 @@
           "totalMs": 24.419624999999996
         },
         "regionPNG": "matched/open-pencil-slots.OpenPencil.png",
-        "rawSize": [
-          335,
-          400
-        ],
+        "rawSize": [335, 400],
         "metrics": {
           "mae": 1.3238,
           "pctOver16": 2.5343,
@@ -2020,10 +1891,7 @@
           "diagnostic": "",
           "scale": 0.5555555555555556,
           "output": "renders/open-pencil-variable-override-precedence.FigCraft.png",
-          "size": [
-            644,
-            500
-          ]
+          "size": [644, 500]
         },
         "region": {
           "exit": 0,
@@ -2032,10 +1900,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/open-pencil-variable-override-precedence.FigCraft.png",
-        "rawSize": [
-          400,
-          245
-        ],
+        "rawSize": [400, 245],
         "metrics": {
           "mae": 1.2673,
           "pctOver16": 1.6199,
@@ -2072,9 +1937,7 @@
             "TEXT": 7,
             "INSTANCE": 10
           },
-          "fonts": [
-            "Inter"
-          ]
+          "fonts": ["Inter"]
         },
         "defaultExport": {
           "exit": 0,
@@ -2083,10 +1946,7 @@
           "diagnostic": "",
           "scale": 0.5555555555555556,
           "output": "renders/open-pencil-variable-override-precedence.OpenPencil.png",
-          "size": [
-            644,
-            500
-          ]
+          "size": [644, 500]
         },
         "region": {
           "page": "798 override precedence",
@@ -2099,10 +1959,7 @@
           "totalMs": 13.298208000000159
         },
         "regionPNG": "matched/open-pencil-variable-override-precedence.OpenPencil.png",
-        "rawSize": [
-          400,
-          244
-        ],
+        "rawSize": [400, 244],
         "metrics": {
           "mae": 1.0808,
           "pctOver16": 1.7357,
@@ -2185,10 +2042,7 @@
           "diagnostic": "",
           "scale": 0.6809118999578171,
           "output": "renders/openfig-core-OpenFigs.FigCraft.png",
-          "size": [
-            372,
-            400
-          ]
+          "size": [372, 400]
         },
         "region": {
           "exit": 0,
@@ -2197,10 +2051,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/openfig-core-OpenFigs.FigCraft.png",
-        "rawSize": [
-          372,
-          400
-        ],
+        "rawSize": [372, 400],
         "metrics": {
           "mae": 0.8204,
           "pctOver16": 1.5995,
@@ -2235,10 +2086,7 @@
           "diagnostic": "",
           "scale": 0.6809118999578171,
           "output": "renders/openfig-core-OpenFigs.OpenPencil.png",
-          "size": [
-            373,
-            401
-          ]
+          "size": [373, 401]
         },
         "region": {
           "page": "Page 1",
@@ -2251,10 +2099,7 @@
           "totalMs": 12.736041999999998
         },
         "regionPNG": "matched/openfig-core-OpenFigs.OpenPencil.png",
-        "rawSize": [
-          372,
-          400
-        ],
+        "rawSize": [372, 400],
         "metrics": {
           "mae": 0.8808,
           "pctOver16": 2.2272,
@@ -2337,10 +2182,7 @@
           "diagnostic": "",
           "scale": 1.1428571428571428,
           "output": "renders/openfig-core-circle.FigCraft.png",
-          "size": [
-            400,
-            400
-          ]
+          "size": [400, 400]
         },
         "region": {
           "exit": 0,
@@ -2349,10 +2191,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/openfig-core-circle.FigCraft.png",
-        "rawSize": [
-          400,
-          400
-        ],
+        "rawSize": [400, 400],
         "metrics": {
           "mae": 0.1835,
           "pctOver16": 0.4969,
@@ -2387,10 +2226,7 @@
           "diagnostic": "",
           "scale": 1.1428571428571428,
           "output": "renders/openfig-core-circle.OpenPencil.png",
-          "size": [
-            400,
-            400
-          ]
+          "size": [400, 400]
         },
         "region": {
           "page": "Page 1",
@@ -2403,10 +2239,7 @@
           "totalMs": 10.25191599999971
         },
         "regionPNG": "matched/openfig-core-circle.OpenPencil.png",
-        "rawSize": [
-          400,
-          400
-        ],
+        "rawSize": [400, 400],
         "metrics": {
           "mae": 0.2042,
           "pctOver16": 0.955,
@@ -2481,10 +2314,7 @@
           "diagnostic": "",
           "scale": 0.7692307692307693,
           "output": "renders/openfig-core-circle-and-rounded-rectangle-outline-stroke.FigCraft.png",
-          "size": [
-            400,
-            167
-          ]
+          "size": [400, 167]
         },
         "region": {
           "exit": 0,
@@ -2493,10 +2323,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/openfig-core-circle-and-rounded-rectangle-outline-stroke.FigCraft.png",
-        "rawSize": [
-          400,
-          167
-        ],
+        "rawSize": [400, 167],
         "metrics": {
           "mae": 0.7203,
           "pctOver16": 1.8847,
@@ -2530,10 +2357,7 @@
           "diagnostic": "",
           "scale": 0.7692307692307693,
           "output": "renders/openfig-core-circle-and-rounded-rectangle-outline-stroke.OpenPencil.png",
-          "size": [
-            400,
-            167
-          ]
+          "size": [400, 167]
         },
         "region": {
           "page": "Page 1",
@@ -2546,10 +2370,7 @@
           "totalMs": 6.643125000000055
         },
         "regionPNG": "matched/openfig-core-circle-and-rounded-rectangle-outline-stroke.OpenPencil.png",
-        "rawSize": [
-          400,
-          167
-        ],
+        "rawSize": [400, 167],
         "metrics": {
           "mae": 0.5093,
           "pctOver16": 2.0449,
@@ -2624,10 +2445,7 @@
           "diagnostic": "",
           "scale": 0.15625,
           "output": "renders/openfig-core-coloradjusted.FigCraft.png",
-          "size": [
-            400,
-            300
-          ]
+          "size": [400, 300]
         },
         "region": {
           "exit": 0,
@@ -2636,10 +2454,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/openfig-core-coloradjusted.FigCraft.png",
-        "rawSize": [
-          400,
-          300
-        ],
+        "rawSize": [400, 300],
         "metrics": {
           "mae": 5.7766,
           "pctOver16": 9.5458,
@@ -2673,10 +2488,7 @@
           "diagnostic": "",
           "scale": 0.15625,
           "output": "renders/openfig-core-coloradjusted.OpenPencil.png",
-          "size": [
-            400,
-            300
-          ]
+          "size": [400, 300]
         },
         "region": {
           "page": "Page 1",
@@ -2689,10 +2501,7 @@
           "totalMs": 385.43779099999983
         },
         "regionPNG": "matched/openfig-core-coloradjusted.OpenPencil.png",
-        "rawSize": [
-          400,
-          300
-        ],
+        "rawSize": [400, 300],
         "metrics": {
           "mae": 5.2448,
           "pctOver16": 6.1067,
@@ -2767,10 +2576,7 @@
           "diagnostic": "",
           "scale": 2.469837659691638,
           "output": "renders/openfig-core-corner-radius-middle-dot-20.FigCraft.png",
-          "size": [
-            331,
-            352
-          ]
+          "size": [331, 352]
         },
         "region": {
           "exit": 0,
@@ -2779,10 +2585,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/openfig-core-corner-radius-middle-dot-20.FigCraft.png",
-        "rawSize": [
-          364,
-          400
-        ],
+        "rawSize": [364, 400],
         "metrics": {
           "mae": 0.1802,
           "pctOver16": 0.8388,
@@ -2816,10 +2619,7 @@
           "diagnostic": "",
           "scale": 2.469837659691638,
           "output": "renders/openfig-core-corner-radius-middle-dot-20.OpenPencil.png",
-          "size": [
-            364,
-            401
-          ]
+          "size": [364, 401]
         },
         "region": {
           "page": "Page 1",
@@ -2832,10 +2632,7 @@
           "totalMs": 8.360625000000255
         },
         "regionPNG": "matched/openfig-core-corner-radius-middle-dot-20.OpenPencil.png",
-        "rawSize": [
-          363,
-          400
-        ],
+        "rawSize": [363, 400],
         "metrics": {
           "mae": 0.167,
           "pctOver16": 0.803,
@@ -2890,9 +2687,7 @@
           "missingFonts": [],
           "name": "curvy-squiggle",
           "nodes": 3,
-          "notes": [
-            "vectors without geometry are empty"
-          ],
+          "notes": ["vectors without geometry are empty"],
           "pages": [
             {
               "frames": [],
@@ -2912,10 +2707,7 @@
           "diagnostic": "",
           "scale": 0.8334862671767599,
           "output": "renders/openfig-core-curvy-squiggle.FigCraft.png",
-          "size": [
-            395,
-            249
-          ]
+          "size": [395, 249]
         },
         "region": {
           "exit": 0,
@@ -2924,10 +2716,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/openfig-core-curvy-squiggle.FigCraft.png",
-        "rawSize": [
-          400,
-          254
-        ],
+        "rawSize": [400, 254],
         "metrics": {
           "mae": 0.3149,
           "pctOver16": 1.4555,
@@ -2961,10 +2750,7 @@
           "diagnostic": "",
           "scale": 0.8334862671767599,
           "output": "renders/openfig-core-curvy-squiggle.OpenPencil.png",
-          "size": [
-            402,
-            255
-          ]
+          "size": [402, 255]
         },
         "region": {
           "page": "Page 1",
@@ -2977,10 +2763,7 @@
           "totalMs": 7.496791999999914
         },
         "regionPNG": "matched/openfig-core-curvy-squiggle.OpenPencil.png",
-        "rawSize": [
-          400,
-          253
-        ],
+        "rawSize": [400, 253],
         "metrics": {
           "mae": 0.3555,
           "pctOver16": 1.7411,
@@ -3055,10 +2838,7 @@
           "diagnostic": "",
           "scale": 2.0715921982755487,
           "output": "renders/openfig-core-straight-2-point-line.FigCraft.png",
-          "size": [
-            395,
-            106
-          ]
+          "size": [395, 106]
         },
         "region": {
           "exit": 0,
@@ -3067,10 +2847,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/openfig-core-straight-2-point-line.FigCraft.png",
-        "rawSize": [
-          400,
-          126
-        ],
+        "rawSize": [400, 126],
         "metrics": {
           "mae": 0.1004,
           "pctOver16": 0.5952,
@@ -3104,10 +2881,7 @@
           "diagnostic": "",
           "scale": 2.0715921982755487,
           "output": "renders/openfig-core-straight-2-point-line.OpenPencil.png",
-          "size": [
-            401,
-            127
-          ]
+          "size": [401, 127]
         },
         "region": {
           "page": "Page 1",
@@ -3120,10 +2894,7 @@
           "totalMs": 4.897334000000228
         },
         "regionPNG": "matched/openfig-core-straight-2-point-line.OpenPencil.png",
-        "rawSize": [
-          400,
-          126
-        ],
+        "rawSize": [400, 126],
         "metrics": {
           "mae": 0.1038,
           "pctOver16": 0.6429,
@@ -3198,10 +2969,7 @@
           "diagnostic": "",
           "scale": 1.5400095592634386,
           "output": "renders/openfig-core-word-outline-stroke.FigCraft.png",
-          "size": [
-            400,
-            73
-          ]
+          "size": [400, 73]
         },
         "region": {
           "exit": 0,
@@ -3210,10 +2978,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/openfig-core-word-outline-stroke.FigCraft.png",
-        "rawSize": [
-          400,
-          73
-        ],
+        "rawSize": [400, 73],
         "metrics": {
           "mae": 1.7042,
           "pctOver16": 3.0616,
@@ -3248,10 +3013,7 @@
           "diagnostic": "",
           "scale": 1.5400095592634386,
           "output": "renders/openfig-core-word-outline-stroke.OpenPencil.png",
-          "size": [
-            400,
-            73
-          ]
+          "size": [400, 73]
         },
         "region": {
           "page": "Page 1",
@@ -3264,10 +3026,7 @@
           "totalMs": 5.444042000000081
         },
         "regionPNG": "matched/openfig-core-word-outline-stroke.OpenPencil.png",
-        "rawSize": [
-          400,
-          73
-        ],
+        "rawSize": [400, 73],
         "metrics": {
           "mae": 1.6969,
           "pctOver16": 4.0308,
@@ -3350,10 +3109,7 @@
           "diagnostic": "",
           "scale": 1.4285714285714286,
           "output": "renders/openfig-cli-basic-shapes.FigCraft.png",
-          "size": [
-            382,
-            400
-          ]
+          "size": [382, 400]
         },
         "region": {
           "exit": 0,
@@ -3362,10 +3118,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/openfig-cli-basic-shapes.FigCraft.png",
-        "rawSize": [
-          382,
-          400
-        ],
+        "rawSize": [382, 400],
         "metrics": {
           "mae": 1.239,
           "pctOver16": 2.1693,
@@ -3406,10 +3159,7 @@
           "diagnostic": "",
           "scale": 1.4285714285714286,
           "output": "renders/openfig-cli-basic-shapes.OpenPencil.png",
-          "size": [
-            382,
-            400
-          ]
+          "size": [382, 400]
         },
         "region": {
           "page": "Page 1",
@@ -3422,10 +3172,7 @@
           "totalMs": 19.356500000000324
         },
         "regionPNG": "matched/openfig-cli-basic-shapes.OpenPencil.png",
-        "rawSize": [
-          381,
-          400
-        ],
+        "rawSize": [381, 400],
         "metrics": {
           "mae": 0.8469,
           "pctOver16": 1.9265,
@@ -3515,10 +3262,7 @@
           "diagnostic": "",
           "scale": 1.7937219730941705,
           "output": "renders/openfig-cli-clip-test.FigCraft.png",
-          "size": [
-            395,
-            180
-          ]
+          "size": [395, 180]
         },
         "region": {
           "exit": 0,
@@ -3527,10 +3271,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/openfig-cli-clip-test.FigCraft.png",
-        "rawSize": [
-          400,
-          187
-        ],
+        "rawSize": [400, 187],
         "metrics": {
           "mae": 0.2586,
           "pctOver16": 1.0267,
@@ -3565,10 +3306,7 @@
           "diagnostic": "",
           "scale": 1.7937219730941705,
           "output": "renders/openfig-cli-clip-test.OpenPencil.png",
-          "size": [
-            400,
-            187
-          ]
+          "size": [400, 187]
         },
         "region": {
           "page": "Page 1",
@@ -3581,10 +3319,7 @@
           "totalMs": 8.674874999999702
         },
         "regionPNG": "matched/openfig-cli-clip-test.OpenPencil.png",
-        "rawSize": [
-          400,
-          187
-        ],
+        "rawSize": [400, 187],
         "metrics": {
           "mae": 0.2056,
           "pctOver16": 1.0388,
@@ -3640,9 +3375,7 @@
             {
               "family": "Avenir Next",
               "layers": 16,
-              "shownIn": [
-                "Inter"
-              ]
+              "shownIn": ["Inter"]
             }
           ],
           "name": "medium_complex",
@@ -3721,10 +3454,7 @@
           "diagnostic": "",
           "scale": 0.5471956224350205,
           "output": "renders/openfig-cli-medium-complex.FigCraft.png",
-          "size": [
-            400,
-            334
-          ]
+          "size": [400, 334]
         },
         "region": {
           "exit": 0,
@@ -3733,10 +3463,7 @@
           "diagnostic": ""
         },
         "regionPNG": "matched/openfig-cli-medium-complex.FigCraft.png",
-        "rawSize": [
-          400,
-          334
-        ],
+        "rawSize": [400, 334],
         "metrics": {
           "mae": 2.542,
           "pctOver16": 7.4362,
@@ -3776,10 +3503,7 @@
             "GROUP": 2,
             "TEXT": 17
           },
-          "fonts": [
-            "Avenir Next",
-            "Inter"
-          ]
+          "fonts": ["Avenir Next", "Inter"]
         },
         "defaultExport": {
           "exit": 0,
@@ -3788,10 +3512,7 @@
           "diagnostic": "",
           "scale": 0.5471956224350205,
           "output": "renders/openfig-cli-medium-complex.OpenPencil.png",
-          "size": [
-            400,
-            334
-          ]
+          "size": [400, 334]
         },
         "region": {
           "page": "Great Seal Page",
@@ -3804,10 +3525,7 @@
           "totalMs": 204.63670899999988
         },
         "regionPNG": "matched/openfig-cli-medium-complex.OpenPencil.png",
-        "rawSize": [
-          400,
-          333
-        ],
+        "rawSize": [400, 333],
         "metrics": {
           "mae": 11.9359,
           "pctOver16": 15.7755,
@@ -3919,9 +3637,7 @@
             {
               "family": "Figlens Blocks",
               "layers": 2,
-              "shownIn": [
-                "Inter"
-              ]
+              "shownIn": ["Inter"]
             }
           ],
           "name": "figlens-design",
@@ -3971,9 +3687,7 @@
             "TEXT": 2,
             "VECTOR": 1
           },
-          "fonts": [
-            "Figlens Blocks"
-          ]
+          "fonts": ["Figlens Blocks"]
         }
       },
       "pageNodeCountsAgree": true,
@@ -4042,9 +3756,7 @@
             "TEXT": 1,
             "RECTANGLE": 1
           },
-          "fonts": [
-            "Inter"
-          ]
+          "fonts": ["Inter"]
         }
       },
       "pageNodeCountsAgree": true,
@@ -4060,9 +3772,7 @@
       "scored": 21,
       "medianMAE": 0.8204,
       "medianPctOver16": 1.6199,
-      "defaultExportFailures": [
-        "grida-blank"
-      ]
+      "defaultExportFailures": ["grida-blank"]
     },
     "OpenPencil": {
       "attempted": 25,
@@ -4072,9 +3782,7 @@
       "scored": 21,
       "medianMAE": 0.7567,
       "medianPctOver16": 1.7411,
-      "defaultExportFailures": [
-        "grida-blank"
-      ]
+      "defaultExportFailures": ["grida-blank"]
     }
   },
   "method": {

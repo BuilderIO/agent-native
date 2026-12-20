@@ -4,12 +4,12 @@ December 19, 2026 · PhotoCraft 0.24.6, official web build · Chromium 159
 
 We opened the [Riviera poster](../../../../public/store-preview/samples/riviera.psd) in a browser. All five raster layers appeared separately. The original lettering is pixels, so we added a type layer to test editable text. For each saved copy we reopened the PSD in PhotoCraft. These results alone cannot establish what another editor will preserve.
 
-| Try it with the poster | Result in PhotoCraft | Saved layer records |
-| --- | --- | --- |
+| Try it with the poster                                                       | Result in PhotoCraft                                                                                                                                                                            | Saved layer records                             |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
 | Select Spring / Title and add a Reveal All mask. Add an Exposure adjustment. | Toggle Last State removed the adjustment and restored it on the next press. After saving and reopening, the mask thumbnail remained. The mask was blank, so this leaves painted edges untested. | [Mask channel and bounds](out-mask-curves.json) |
-| Add a Curves adjustment and leave the line straight. | The Curves editor reopened. We did not move a point to check a custom curve. | [Curves layer](out-curves.json) |
-| Type HELLO on a new layer and save a copy. | The new layer reopened as editable text. | [Type layer](out-text.json) |
-| Convert that text layer to a Smart Object and apply Gaussian Blur. | Double-clicking the filter after reopening brought back the saved radius of 1 px. Other filters may behave differently. | [Smart Object](out-smart.json) |
+| Add a Curves adjustment and leave the line straight.                         | The Curves editor reopened. We did not move a point to check a custom curve.                                                                                                                    | [Curves layer](out-curves.json)                 |
+| Type HELLO on a new layer and save a copy.                                   | The new layer reopened as editable text.                                                                                                                                                        | [Type layer](out-text.json)                     |
+| Convert that text layer to a Smart Object and apply Gaussian Blur.           | Double-clicking the filter after reopening brought back the saved radius of 1 px. Other filters may behave differently.                                                                         | [Smart Object](out-smart.json)                  |
 
 Run `node inspect.mjs your-copy.psd` to inspect the saved layer records. The [reader](inspect.mjs) covers these eight-bit PSD examples. It does not render pixels or test whether the controls work. We checked the controls separately in the editor.
 

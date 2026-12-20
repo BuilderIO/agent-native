@@ -100,4 +100,7 @@ const [dir, file] = process.argv.slice(2);
   } finally {
     await b.close();
   }
-})();
+})().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

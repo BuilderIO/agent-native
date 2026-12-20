@@ -1,6 +1,5 @@
 const { chromium } = require("playwright-core"),
-  fs = require("fs"),
-  p = require("path");
+  fs = require("fs");
 (async () => {
   const b = await chromium.launch({ headless: true });
   try {
@@ -27,4 +26,7 @@ const { chromium } = require("playwright-core"),
   } finally {
     await b.close();
   }
-})();
+})().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

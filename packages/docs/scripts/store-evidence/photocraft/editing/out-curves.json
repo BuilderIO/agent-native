@@ -24,11 +24,7 @@
         "w": 1100,
         "h": 1260
       },
-      "channelIds": [
-        0,
-        1,
-        2
-      ],
+      "channelIds": [0, 1, 2],
       "blendKey": "norm",
       "hasMask": false,
       "mask": null,
@@ -63,12 +59,7 @@
         "w": 1016,
         "h": 1176
       },
-      "channelIds": [
-        -1,
-        0,
-        1,
-        2
-      ],
+      "channelIds": [-1, 0, 1, 2],
       "blendKey": "norm",
       "hasMask": false,
       "mask": null,
@@ -99,12 +90,7 @@
         "w": 428,
         "h": 428
       },
-      "channelIds": [
-        -1,
-        0,
-        1,
-        2
-      ],
+      "channelIds": [-1, 0, 1, 2],
       "blendKey": "norm",
       "hasMask": false,
       "mask": null,
@@ -135,12 +121,7 @@
         "w": 1016,
         "h": 612
       },
-      "channelIds": [
-        -1,
-        0,
-        1,
-        2
-      ],
+      "channelIds": [-1, 0, 1, 2],
       "blendKey": "norm",
       "hasMask": false,
       "mask": null,
@@ -171,12 +152,7 @@
         "w": 811,
         "h": 992
       },
-      "channelIds": [
-        -1,
-        0,
-        1,
-        2
-      ],
+      "channelIds": [-1, 0, 1, 2],
       "blendKey": "norm",
       "hasMask": false,
       "mask": null,
@@ -207,13 +183,7 @@
         "w": 0,
         "h": 0
       },
-      "channelIds": [
-        -1,
-        0,
-        1,
-        2,
-        -2
-      ],
+      "channelIds": [-1, 0, 1, 2, -2],
       "blendKey": "norm",
       "hasMask": true,
       "mask": {

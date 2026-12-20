@@ -1,25 +1,41 @@
-import mermaid from "mermaid";
-// @ts-ignore
+import {
+  exportToSvg,
+  serializeAsJSON,
+  convertToExcalidrawElements,
+} from "@excalidraw/excalidraw";
 import { parseMermaidToExcalidraw } from "@excalidraw/mermaid-to-excalidraw";
-// @ts-ignore
-import { exportToSvg, serializeAsJSON, convertToExcalidrawElements } from "@excalidraw/excalidraw";
+import mermaid from "mermaid";
 
 mermaid.initialize({ startOnLoad: false, securityLevel: "strict" });
 
-(window as any).runMermaid = async (src: string) => {
-  const { svg } = await mermaid.render("g" + Math.random().toString(36).slice(2), src);
-  return svg;
-};
-(window as any).convert = async (src: string) => {
-  await mermaid.initialize({ startOnLoad: false, securityLevel: "strict" });
-  const r: any = await parseMermaidToExcalidraw(src, {});
-  return r.elements ?? r;
-};
-(window as any).finalize = (skeleton: any[]) => convertToExcalidrawElements(skeleton, { regenerateIds: false });
-(window as any).toSvg = async (elements: any[]) => {
-  const svg: any = await exportToSvg({ elements, appState: { exportBackground: true } as any, files: {} });
-  return new XMLSerializer().serializeToString(svg);
-};
-(window as any).serialize = (elements: any[], appState: any) =>
-  serializeAsJSON(elements, appState ?? { gridSize: null }, "database", 2);
-(window as any).__ready = true;
+Object.assign(window, {
+  async runMermaid(src: string) {
+    const { svg } = await mermaid.render(
+      "g" + Math.random().toString(36).slice(2),
+      src,
+    );
+    return svg;
+  },
+  async convert(src: string) {
+    const { elements } = await parseMermaidToExcalidraw(src, {});
+    return elements;
+  },
+  finalize(skeleton: Parameters<typeof convertToExcalidrawElements>[0]) {
+    return convertToExcalidrawElements(skeleton, { regenerateIds: false });
+  },
+  async toSvg(elements: Parameters<typeof exportToSvg>[0]["elements"]) {
+    const svg = await exportToSvg({
+      elements,
+      appState: { exportBackground: true },
+      files: {},
+    });
+    return new XMLSerializer().serializeToString(svg);
+  },
+  serialize(
+    elements: Parameters<typeof serializeAsJSON>[0],
+    appState: Parameters<typeof serializeAsJSON>[1],
+  ) {
+    return serializeAsJSON(elements, appState, {}, "database");
+  },
+  __ready: true,
+});

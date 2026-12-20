@@ -12,14 +12,8 @@
     "maxLayersPerFile": 10000,
     "maxSide": 30000,
     "maxSurfacePixels": 200000000,
-    "supportedColorModes": [
-      3,
-      4
-    ],
-    "supportedDepth": [
-      8,
-      16
-    ]
+    "supportedColorModes": [3, 4],
+    "supportedDepth": [8, 16]
   },
   "method": "1 untimed warmup + 5 timed trials per file; Data preloaded outside timing; median_ms reported. Swift -O, macOS.",
   "ok": 23,
@@ -40,9 +34,7 @@
         "raster": 1
       },
       "layer_count": 1,
-      "layer_names": [
-        "\u0424\u043e\u043d"
-      ],
+      "layer_names": ["\u0424\u043e\u043d"],
       "layers_with_image": 1,
       "layers_with_mask": 0,
       "median_ms": 0.03,
@@ -59,13 +51,7 @@
         "width": 101
       },
       "total_layer_pixels": 5555,
-      "trials_ms": [
-        0.05,
-        0.04,
-        0.03,
-        0.027,
-        0.026
-      ],
+      "trials_ms": [0.05, 0.04, 0.03, 0.027, 0.026],
       "width": 101
     },
     {
@@ -82,10 +68,7 @@
         "raster": 2
       },
       "layer_count": 2,
-      "layer_names": [
-        "\u0424\u043e\u043d",
-        "\u0421\u043b\u043e\u0439"
-      ],
+      "layer_names": ["\u0424\u043e\u043d", "\u0421\u043b\u043e\u0439"],
       "layers_with_image": 2,
       "layers_with_mask": 0,
       "median_ms": 0.06,
@@ -102,13 +85,7 @@
         "width": 101
       },
       "total_layer_pixels": 9465,
-      "trials_ms": [
-        0.067,
-        0.064,
-        0.06,
-        0.058,
-        0.056
-      ],
+      "trials_ms": [0.067, 0.064, 0.06, 0.058, 0.056],
       "width": 101
     },
     {
@@ -139,13 +116,7 @@
         "width": 100
       },
       "total_layer_pixels": 0,
-      "trials_ms": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ]
+      "trials_ms": [0, 0, 0, 0, 0]
     },
     {
       "bytes": 60232,
@@ -162,10 +133,7 @@
         "raster": 1
       },
       "layer_count": 2,
-      "layer_names": [
-        "Background",
-        "Brightness/Contrast 1"
-      ],
+      "layer_names": ["Background", "Brightness/Contrast 1"],
       "layers_with_image": 1,
       "layers_with_mask": 1,
       "median_ms": 0.71,
@@ -182,13 +150,7 @@
         "width": 512
       },
       "total_layer_pixels": 262144,
-      "trials_ms": [
-        0.568,
-        0.618,
-        0.71,
-        0.874,
-        0.729
-      ],
+      "trials_ms": [0.568, 0.618, 0.71, 0.874, 0.729],
       "width": 512
     },
     {
@@ -231,13 +193,7 @@
         "width": 200
       },
       "total_layer_pixels": 49216,
-      "trials_ms": [
-        0.194,
-        0.189,
-        0.183,
-        0.18,
-        0.182
-      ],
+      "trials_ms": [0.194, 0.189, 0.183, 0.18, 0.182],
       "width": 200
     },
     {
@@ -256,12 +212,7 @@
         "text": 1
       },
       "layer_count": 4,
-      "layer_names": [
-        "Layer 0",
-        "First Artboard",
-        "border",
-        "Artboard 1"
-      ],
+      "layer_names": ["Layer 0", "First Artboard", "border", "Artboard 1"],
       "layers_with_image": 3,
       "layers_with_mask": 0,
       "median_ms": 9.306,
@@ -278,13 +229,7 @@
         "width": 1154
       },
       "total_layer_pixels": 4157548,
-      "trials_ms": [
-        10.093,
-        10.136,
-        9.08,
-        9.306,
-        9.02
-      ],
+      "trials_ms": [10.093, 10.136, 9.08, 9.306, 9.02],
       "width": 1154
     },
     {
@@ -334,13 +279,7 @@
         "width": 512
       },
       "total_layer_pixels": 371026,
-      "trials_ms": [
-        1.794,
-        1.857,
-        1.776,
-        1.869,
-        2.226
-      ],
+      "trials_ms": [1.794, 1.857, 1.776, 1.869, 2.226],
       "width": 512
     },
     {
@@ -392,13 +331,7 @@
         "width": 200
       },
       "total_layer_pixels": 49048,
-      "trials_ms": [
-        0.288,
-        0.553,
-        0.281,
-        0.269,
-        0.261
-      ],
+      "trials_ms": [0.288, 0.553, 0.281, 0.269, 0.261],
       "width": 200
     },
     {
@@ -442,13 +375,7 @@
         "width": 360
       },
       "total_layer_pixels": 124171,
-      "trials_ms": [
-        0.593,
-        0.513,
-        0.498,
-        0.493,
-        0.486
-      ],
+      "trials_ms": [0.593, 0.513, 0.498, 0.493, 0.486],
       "width": 360
     },
     {
@@ -500,13 +427,7 @@
         "width": 200
       },
       "total_layer_pixels": 49048,
-      "trials_ms": [
-        0.258,
-        0.257,
-        0.254,
-        0.306,
-        0.263
-      ],
+      "trials_ms": [0.258, 0.257, 0.254, 0.306, 0.263],
       "width": 200
     },
     {
@@ -558,13 +479,7 @@
         "width": 200
       },
       "total_layer_pixels": 49048,
-      "trials_ms": [
-        0.436,
-        0.517,
-        0.278,
-        0.263,
-        0.259
-      ],
+      "trials_ms": [0.436, 0.517, 0.278, 0.263, 0.259],
       "width": 200
     },
     {
@@ -611,13 +526,7 @@
         "width": 200
       },
       "total_layer_pixels": 49048,
-      "trials_ms": [
-        0.217,
-        0.225,
-        0.214,
-        0.269,
-        0.213
-      ],
+      "trials_ms": [0.217, 0.225, 0.214, 0.269, 0.213],
       "width": 200
     },
     {
@@ -635,10 +544,7 @@
         "raster": 1
       },
       "layer_count": 2,
-      "layer_names": [
-        "orion",
-        "Invert 1"
-      ],
+      "layer_names": ["orion", "Invert 1"],
       "layers_with_image": 1,
       "layers_with_mask": 1,
       "median_ms": 0.09,
@@ -655,13 +561,7 @@
         "width": 200
       },
       "total_layer_pixels": 43248,
-      "trials_ms": [
-        0.09,
-        0.091,
-        0.09,
-        0.094,
-        0.09
-      ],
+      "trials_ms": [0.09, 0.091, 0.09, 0.094, 0.09],
       "width": 200
     },
     {
@@ -713,13 +613,7 @@
         "width": 200
       },
       "total_layer_pixels": 49048,
-      "trials_ms": [
-        0.255,
-        0.256,
-        0.254,
-        0.253,
-        0.252
-      ],
+      "trials_ms": [0.255, 0.256, 0.254, 0.253, 0.252],
       "width": 200
     },
     {
@@ -779,13 +673,7 @@
         "width": 640
       },
       "total_layer_pixels": 2386834,
-      "trials_ms": [
-        7.228,
-        7.289,
-        7.088,
-        6.52,
-        6.738
-      ],
+      "trials_ms": [7.228, 7.289, 7.088, 6.52, 6.738],
       "width": 640
     },
     {
@@ -802,9 +690,7 @@
         "raster": 1
       },
       "layer_count": 1,
-      "layer_names": [
-        "Color Fill 1"
-      ],
+      "layer_names": ["Color Fill 1"],
       "layers_with_image": 1,
       "layers_with_mask": 0,
       "median_ms": 0.013,
@@ -821,13 +707,7 @@
         "width": 32
       },
       "total_layer_pixels": 1024,
-      "trials_ms": [
-        0.015,
-        0.014,
-        0.013,
-        0.013,
-        0.013
-      ],
+      "trials_ms": [0.015, 0.014, 0.013, 0.013, 0.013],
       "width": 32
     },
     {
@@ -876,13 +756,7 @@
         "width": 256
       },
       "total_layer_pixels": 108748,
-      "trials_ms": [
-        0.948,
-        0.957,
-        0.936,
-        0.929,
-        1.049
-      ],
+      "trials_ms": [0.948, 0.957, 0.936, 0.929, 1.049],
       "width": 256
     },
     {
@@ -913,13 +787,7 @@
         "width": 300
       },
       "total_layer_pixels": 0,
-      "trials_ms": [
-        0.001,
-        0,
-        0,
-        0,
-        0
-      ]
+      "trials_ms": [0.001, 0, 0, 0, 0]
     },
     {
       "bytes": 114796,
@@ -936,12 +804,7 @@
         "smartObject": 3
       },
       "layer_count": 4,
-      "layer_names": [
-        "Background",
-        "linked-png",
-        "linked-psd",
-        "embedded-png"
-      ],
+      "layer_names": ["Background", "linked-png", "linked-psd", "embedded-png"],
       "layers_with_image": 4,
       "layers_with_mask": 0,
       "median_ms": 0.319,
@@ -958,13 +821,7 @@
         "width": 256
       },
       "total_layer_pixels": 95948,
-      "trials_ms": [
-        0.317,
-        0.367,
-        0.329,
-        0.319,
-        0.311
-      ],
+      "trials_ms": [0.317, 0.367, 0.329, 0.319, 0.311],
       "width": 256
     },
     {
@@ -982,12 +839,7 @@
         "raster": 3
       },
       "layer_count": 4,
-      "layer_names": [
-        "Background",
-        "Rectangle 1",
-        "Layer 1",
-        "grp1"
-      ],
+      "layer_names": ["Background", "Rectangle 1", "Layer 1", "grp1"],
       "layers_with_image": 3,
       "layers_with_mask": 0,
       "median_ms": 0.077,
@@ -1004,13 +856,7 @@
         "width": 100
       },
       "total_layer_pixels": 20880,
-      "trials_ms": [
-        0.079,
-        0.078,
-        0.077,
-        0.077,
-        0.077
-      ],
+      "trials_ms": [0.079, 0.078, 0.077, 0.077, 0.077],
       "width": 100
     },
     {
@@ -1028,10 +874,7 @@
         "smartObject": 1
       },
       "layer_count": 2,
-      "layer_names": [
-        "Background",
-        "src"
-      ],
+      "layer_names": ["Background", "src"],
       "layers_with_image": 2,
       "layers_with_mask": 0,
       "median_ms": 0.015,
@@ -1048,13 +891,7 @@
         "width": 16
       },
       "total_layer_pixels": 320,
-      "trials_ms": [
-        0.015,
-        0.017,
-        0.015,
-        0.015,
-        0.014
-      ],
+      "trials_ms": [0.015, 0.017, 0.015, 0.015, 0.014],
       "width": 16
     },
     {
@@ -1072,10 +909,7 @@
         "vector": 1
       },
       "layer_count": 2,
-      "layer_names": [
-        "Background",
-        "Rectangle 1"
-      ],
+      "layer_names": ["Background", "Rectangle 1"],
       "layers_with_image": 2,
       "layers_with_mask": 0,
       "median_ms": 0.045,
@@ -1092,13 +926,7 @@
         "width": 100
       },
       "total_layer_pixels": 12704,
-      "trials_ms": [
-        0.046,
-        0.046,
-        0.045,
-        0.045,
-        0.045
-      ],
+      "trials_ms": [0.046, 0.046, 0.045, 0.045, 0.045],
       "width": 100
     },
     {
@@ -1116,10 +944,7 @@
         "text": 1
       },
       "layer_count": 2,
-      "layer_names": [
-        "Background",
-        "Line 1 Line 2 Line 3 and text"
-      ],
+      "layer_names": ["Background", "Line 1 Line 2 Line 3 and text"],
       "layers_with_image": 2,
       "layers_with_mask": 0,
       "median_ms": 0.455,
@@ -1136,13 +961,7 @@
         "width": 400
       },
       "total_layer_pixels": 163485,
-      "trials_ms": [
-        0.458,
-        0.456,
-        0.455,
-        0.442,
-        0.444
-      ],
+      "trials_ms": [0.458, 0.456, 0.455, 0.442, 0.444],
       "width": 400
     },
     {
@@ -1189,13 +1008,7 @@
         "width": 200
       },
       "total_layer_pixels": 49048,
-      "trials_ms": [
-        0.2,
-        0.201,
-        0.196,
-        0.195,
-        0.2
-      ],
+      "trials_ms": [0.2, 0.201, 0.196, 0.195, 0.2],
       "width": 200
     },
     {
@@ -1212,9 +1025,7 @@
         "raster": 1
       },
       "layer_count": 1,
-      "layer_names": [
-        "\u0424\u043e\u043d"
-      ],
+      "layer_names": ["\u0424\u043e\u043d"],
       "layers_with_image": 1,
       "layers_with_mask": 0,
       "median_ms": 0.012,
@@ -1231,13 +1042,7 @@
         "width": 40
       },
       "total_layer_pixels": 1600,
-      "trials_ms": [
-        0.013,
-        0.012,
-        0.012,
-        0.011,
-        0.012
-      ],
+      "trials_ms": [0.013, 0.012, 0.012, 0.011, 0.012],
       "width": 40
     },
     {
@@ -1268,13 +1073,7 @@
         "width": 100
       },
       "total_layer_pixels": 0,
-      "trials_ms": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ]
+      "trials_ms": [0, 0, 0, 0, 0]
     }
   ],
   "sources_json": "sources.json (26 entries, psd-tools fixtures)",

@@ -1,4 +1,3 @@
-#target photoshop
 (function () {
   var dir = File($.fileName).parent;
   var file = File(dir.parent.fsName + "/Summit.psd");
@@ -6,7 +5,8 @@
   if (!file.exists || log.exists || !log.open("w")) return;
   try {
     for (var i = 0; i < app.documents.length; i++) {
-      if (app.documents[i].name === file.name) throw Error("Close Summit first");
+      if (app.documents[i].name === file.name)
+        throw Error("Close Summit first");
     }
     log.writeln("round\ttotalMs\tbytes");
     for (var n = 0; n < 6; n++) {
@@ -16,9 +16,10 @@
       options.compression = 6;
       var doc = null;
       try {
-        var t = $.hiresTimer;
+        void $.hiresTimer;
         doc = app.open(file);
-        if (doc.activeLayer.name !== "Details") throw Error("Unexpected active layer");
+        if (doc.activeLayer.name !== "Details")
+          throw Error("Unexpected active layer");
         doc.activeLayer.invert();
         doc.saveAs(path, options, true, Extension.LOWERCASE);
         var elapsed = $.hiresTimer / 1000;
