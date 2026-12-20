@@ -316,25 +316,38 @@ it("labels a scoped run once without listing it as missing", () => {
   expect(view.queryByRole("figure")).toBeNull();
 });
 
-it("shows only FilmCraft’s export results on the CapCut page", () => {
+it("compares timeline edits and keeps FilmCraft’s export results separate", () => {
   const trial = storeFieldwork("en-US", "capcut")?.trial;
   assert.isDefined(trial);
   const view = render(
     <WorkflowTrial names={["CapCut", "FilmCraft"]} trial={trial} />,
   );
-  expect(view.getByText(/No comparable timing for CapCut/)).toBeTruthy();
+  // oracle-change: Both editors now have matched undo and redo observations. Only FilmCraft has an export.
+  expect(view.queryByText(/No comparable timing for CapCut/)).toBeNull();
   expect(view.getByRole("definition").textContent).toBe(
     "2,725.49 ms median3 runs",
   );
-  expect(view.queryByRole("figure")).toBeNull();
-  expect(view.container.querySelector("[style*=width]")).toBeNull();
+  const chart = within(view.getByRole("figure"));
+  expect(chart.getByText("Undo deleting a title")).toBeTruthy();
+  expect(chart.getByText("Redo deleting a title")).toBeTruthy();
+  expect(chart.queryByText(/Export a captioned MOV/)).toBeNull();
   expect(
     view
       .getByText(/2,725.49 ms · 2,719.87 ms · 4,249.72 ms/)
       .closest("details"),
   ).toBeTruthy();
-  expect(view.queryByText(/lower is faster/i)).toBeNull();
-  expect(view.container.querySelector("img")).toBeNull();
+  expect(chart.getByText(/lower is faster/i)).toBeTruthy();
+  // oracle-change: Each of the two timeline rows has both brand icons and no preview image.
+  expect(
+    Array.from(view.container.querySelectorAll("img"), (icon) =>
+      icon.getAttribute("src"),
+    ),
+  ).toEqual([
+    "/store-preview/brands/capcut.png",
+    "/store-preview/icons/filmcraft.png",
+    "/store-preview/brands/capcut.png",
+    "/store-preview/icons/filmcraft.png",
+  ]);
   const details = view.getByText("Methodology").closest("details");
   expect(details?.open).toBe(false);
   expect(details?.textContent).toContain(trial.method);
@@ -510,6 +523,24 @@ it.each([
 
 it.each([
   [
+    "onenote",
+    [12, 12],
+    6,
+    [
+      [24.8165, 358.269],
+      [52.389, 121.948],
+    ],
+  ],
+  [
+    "capcut",
+    [7, 7],
+    6,
+    [
+      [96.8175, 46.181],
+      [43.4745, 47.6345],
+    ],
+  ],
+  [
     "google-photos",
     [8, 8],
     6,
@@ -537,7 +568,7 @@ it.each([
     ],
   ],
 ] as const)(
-  "keeps only complete rounds for %s navigation",
+  "keeps only complete rounds for %s interactions",
   (slug, attempts, kept, expected) => {
     const data = storeFieldwork("en-US", slug);
     assert.isDefined(data?.grid);

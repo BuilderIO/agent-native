@@ -64,11 +64,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   });
   expect(overall).toMatchObject({
     products: 113,
-    // oracle-change: Add ten SolidWorks, eight Sibelius and four Conductor desktop reports.
-    reports: 4767,
-    positive: 1751,
-    mixed: 948,
-    negative: 2068,
+    // oracle-change: Count new Midjourney, ComfyUI, Amplitude and StackEdit reports once per product.
+    reports: 4820,
+    positive: 1779,
+    mixed: 960,
+    negative: 2081,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -180,9 +180,9 @@ it("splits the eligible feedback by forum without counting recurring products tw
   expect(overall.forums).toEqual([
     {
       label: "Hacker News",
-      // oracle-change: Include all 22 Sibelius reports plus ten new SolidWorks and four Conductor reports.
-      original: { positive: 920, total: 2046 },
-      alternative: { positive: 508, total: 993 },
+      // oracle-change: Add 27 original and 26 alternative reports. Count StackEdit once across guides.
+      original: { positive: 934, total: 2073 },
+      alternative: { positive: 522, total: 1019 },
     },
     {
       label: "Reddit",

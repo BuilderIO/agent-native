@@ -54,3 +54,22 @@ After a warmup we alternated first viewer, starting with AppFlowy. We excluded a
 | AppFlowy  | Scroll back to the title        | 214.84, 201.67, 198.73, 198.95, 200.67, 198.59 |
 | StackEdit | Scroll to the final instruction | 145.74, 148.59, 150.12, 134.07, 148.75, 137.64 |
 | StackEdit | Scroll back to the title        | 129.09, 133.28, 133.42, 130.61, 134.37, 134.82 |
+
+## Scrolling through a session note
+
+We followed the notebook link in this [public campaign log](https://forums.giantitp.com/archive/index.php/t-604031.html) to General → Session Notes → Session #1. We copied the title and 2,233 characters of normalized body text into NoteCraft 0.0.34 and added paragraph spacing. OneNote was in viewing mode. NoteCraft was editable. Fonts, decorations and the amount of visible text differed.
+
+With both pages loaded and offline, we placed the pointer at (860, 510) and sent wheel deltas of +550 and −1,200 CSS pixels. We checked a 620 × 565 region for the final bullet and the title respectively. OneNote matched on the first capture throughout.
+
+A warmup with a different capture method failed. All 24 preliminary rounds exceeded the original system disk activity limit. We excluded that series. Of 12 new rounds, we kept 3, 4, 6, 9, 10 and 12. OneNote request activity ruled out the other six. None of the retained rounds would have passed the original whole-disk check.
+
+December 20, 2026 · Shared M5 Pro · Playwright 1.63.0 · Headless Chromium 153.0.8010.12 at 1,300 × 840. After two warmup cycles per app, we timed input dispatch through receipt of the first full screenshot whose target area matched the reference. Decoding, hash comparison and a second check 220 ms later were outside the timer. We retained screenshot hashes for the measured actions. Each app went first three times in the six accepted rounds.
+
+After all initial notebook rounds failed the whole-disk check (a difference of at least 0.50 MB in total disk transfers between apps on either action), we changed the disk check for the new notebook and video runs. We measured browser disk transfers and file page-ins alongside system swap activity. All three stayed flat in accepted rounds. Other processes still used the disk. The shared host had 33 other headless processes. We did not retain the public editor’s script build identifiers.
+
+| App               | Task                      | Milliseconds in accepted order                       |
+| ----------------- | ------------------------- | ---------------------------------------------------- |
+| Microsoft OneNote | Scroll to the last bullet | 26.626, 23.188, 22.482, 24.598, 25.035, 26.38        |
+| Microsoft OneNote | Scroll back to the title  | 51.643, 56.859, 53.135, 50.304, 49.319, 57.379       |
+| NoteCraft         | Scroll to the last bullet | 369.385, 354.311, 359.776, 356.762, 351.362, 364.689 |
+| NoteCraft         | Scroll back to the title  | 100.849, 139.914, 103.982, 172.207, 98.401, 183.809  |

@@ -647,7 +647,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
           {
             label: "Hacker News",
-            counts: [13, 4, 3],
+            counts: [15, 5, 4],
           },
         ],
         takeaway:
@@ -1299,15 +1299,42 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
     },
     trial: {
+      scope:
+        "We timed undo and redo on a three-second title. Six of seven offline rounds passed browser checks. Only one of those six passed the original whole-disk check. Timings include screenshot capture.",
       summary:
-        "FilmCraft’s **MOV kept the corrected caption and zooms**. In the standard web release, all three H.264 MP4 exports failed to start.",
+        "FilmCraft **restored the title sooner** in all six pairs. The redo medians were about four milliseconds apart, too close to distinguish from capture overhead. In a separate export test, FilmCraft’s MOV kept the corrected caption and zooms. All three standard H.264 MP4 exports failed to start.",
       method:
-        "December 19, 2026 · M2 Pro · FilmCraft 0.21.1 web editor. We changed a caption in a four-second video and checked the exported movie. The separate patched build disabled video encoder threads. We didn’t run CapCut. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
-      source: "media/README.md",
+        "December 20, 2026 · Shared M5 Pro · Chromium 153. We timed the shortcut until the title clip appeared or disappeared in a timeline screenshot. We checked browser disk activity and system swap activity. Five retained pairs would have failed a stricter whole-disk check. CapCut showed an offline error and made blocked requests. We checked the timeline only. The following export test covered FilmCraft alone. December 19, 2026 · M2 Pro · FilmCraft 0.21.1 web editor. We changed a caption in a four-second video and checked the exported movie. The separate patched build disabled video encoder threads. Three runs per tested workflow on a shared Mac with uncontrolled background load.",
+      source: "media/README.md#undo-and-redo-on-a-title-clip",
       runs: [
+        {
+          app: "CapCut",
+          tasks: [
+            {
+              task: "Undo deleting a title",
+              ms: [101.581, 92.054, 90.036, 109.406, 108.072, 54.117],
+              attempts: 7,
+            },
+            {
+              task: "Redo deleting a title",
+              ms: [47.227, 39.325, 39.722, 47.558, 47.436, 38.771],
+              attempts: 7,
+            },
+          ],
+        },
         {
           app: "FilmCraft",
           tasks: [
+            {
+              task: "Undo deleting a title",
+              ms: [48.418, 44.351, 44.482, 46.161, 47.604, 46.201],
+              attempts: 7,
+            },
+            {
+              task: "Redo deleting a title",
+              ms: [81.597, 59.314, 46.435, 43.182, 48.834, 46.064],
+              attempts: 7,
+            },
             {
               task: "Export a captioned MOV",
               ms: [2725.491834, 2719.8655409999997, 4249.717916],
@@ -4787,7 +4814,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [9, 7, 5],
+            counts: [21, 11, 12],
           },
         ],
         takeaway:
@@ -4800,7 +4827,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [12, 5, 3],
+            counts: [23, 11, 6],
           },
         ],
         takeaway:
@@ -4984,7 +5011,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
           {
             label: "Hacker News",
-            counts: [16, 5, 2],
+            counts: [19, 6, 4],
           },
         ],
         takeaway:
@@ -5195,15 +5222,42 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
     },
     trial: {
+      scope:
+        "We scrolled the same 22 lines in OneNote and NoteCraft. Six of 12 rounds passed browser checks. None passed the original whole-disk check. Timings include screenshot capture.",
       summary:
-        "**Refreshing the NoteCraft demo erased the newly titled page.** Capture any sketch you want to keep before reloading or closing the tab.",
+        "OneNote reached **both ends of the note sooner** in all six rounds. The two pages used different spacing. In a separate test, refreshing the NoteCraft demo erased a newly titled page.",
       method:
-        "Dec 19, 2026 (Pacific), Mac M4, macOS 27.2. NoteCraft demo 0.0.39 ran outside Agent-Native in headless Chromium 159.0.8154.6. Five fresh browser contexts under uncontrolled shared system load. After load, timing ran from clicking Add page through detecting a blank title, typing at 35 ms per key, detecting title pixels and pressing Enter. Software WebGL and screenshot polling contributed to elapsed time. All five titles were visually checked. Times include automation overhead. On December 20 we timed a 100-paragraph paste and five undos in six fresh sessions each. Copying the result for verification took a substantial part of the time. Background disk scans overlapped these tests.",
-      source: "notes/README.md",
+        "December 20, 2026 · Shared M5 Pro · Chromium 153. We compared OneNote web in viewing mode with NoteCraft web 0.0.34 in edit mode. We timed a wheel gesture until a screenshot showed the last bullet or the title. After rejecting an initial 24 rounds for system disk activity, we started a new series tracking browser disk activity and system swap activity. All six retained rounds would have failed the earlier disk check. The separate NoteCraft editing tests used another build. Dec 19, 2026 (Pacific), Mac M4, macOS 27.2. NoteCraft demo 0.0.39 ran outside Agent-Native in headless Chromium 159.0.8154.6. Five fresh browser contexts under uncontrolled shared system load. After load, timing ran from clicking Add page through detecting a blank title, typing at 35 ms per key, detecting title pixels and pressing Enter. Software WebGL and screenshot polling contributed to elapsed time. All five titles were visually checked. Times include automation overhead. On December 20 we timed a 100-paragraph paste and five undos in six fresh sessions each. Copying the result for verification took a substantial part of the time. Background disk scans overlapped these tests.",
+      source: "notes/README.md#scrolling-through-a-session-note",
       runs: [
+        {
+          app: "Microsoft OneNote",
+          tasks: [
+            {
+              task: "Scroll to the last bullet",
+              ms: [26.626, 23.188, 22.482, 24.598, 25.035, 26.38],
+              attempts: 12,
+            },
+            {
+              task: "Scroll back to the title",
+              ms: [51.643, 56.859, 53.135, 50.304, 49.319, 57.379],
+              attempts: 12,
+            },
+          ],
+        },
         {
           app: "NoteCraft",
           tasks: [
+            {
+              task: "Scroll to the last bullet",
+              ms: [369.385, 354.311, 359.776, 356.762, 351.362, 364.689],
+              attempts: 12,
+            },
+            {
+              task: "Scroll back to the title",
+              ms: [100.849, 139.914, 103.982, 172.207, 98.401, 183.809],
+              attempts: 12,
+            },
             {
               task: "Paste and verify 100 paragraphs",
               ms: [897.73, 530.85, 354.66, 596.39, 275.03, 383.99],
@@ -7387,7 +7441,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
           {
             label: "Hacker News",
-            counts: [16, 5, 2],
+            counts: [19, 6, 4],
           },
         ],
         takeaway:

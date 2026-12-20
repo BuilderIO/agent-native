@@ -119,3 +119,20 @@ Removing the first 96,000 silent frames from the delayed export reproduced each 
 immediate-start samples. SoundCraft’s center level was about 3 dB lower.
 openDAW added 7,264 silent frames at the end (151 ms). These checks cover a short
 synthetic project. We did not time Ableton Live or Audition in this experiment.
+
+## Undo and redo on a title clip
+
+We loaded the [CapCut web editor](https://www.capcut.com/editor) and FilmCraft web 0.21.1. In each we created a three-second white title reading “New Text” over black, starting at zero on a 16:9 canvas. Fonts, preview sizes and frame rates differed. We deleted the selected title before timing. In CapCut we used Command-Z then Shift-Command-Z. In FilmCraft we used Control-Z then Control-Shift-Z. We checked a 316 × 84 region of the timeline for the restored clip and its removal. These checks do not establish when the preview finished rendering.
+
+We kept rounds 1, 2, 3, 5, 6 and 7. Round 4 had four swap-ins and a browser file page-in. Five retained rounds would have failed the earlier whole-disk rule. CapCut made 95 blocked requests during retained observations and an error message remained visible. All FilmCraft actions and all CapCut redos matched on the first screenshot. Treat small differences as inconclusive.
+
+December 20, 2026 · Shared M5 Pro · Playwright 1.63.0 · Headless Chromium 153.0.8010.12 at 1,300 × 840. After two warmup cycles per app, we timed input dispatch through receipt of the first full screenshot whose target area matched the reference. Decoding, hash comparison and a second check 220 ms later were outside the timer. We retained screenshot hashes for the measured actions. Each app went first three times in the six accepted rounds.
+
+After all initial notebook rounds failed the whole-disk check (a difference of at least 0.50 MB in total disk transfers between apps on either action), we changed the disk check for the new notebook and video runs. We measured browser disk transfers and file page-ins alongside system swap activity. All three stayed flat in accepted rounds. Other processes still used the disk. The shared host had 33 other headless processes. We did not retain the public editor’s script build identifiers.
+
+| App       | Task                  | Milliseconds in accepted order                    |
+| --------- | --------------------- | ------------------------------------------------- |
+| CapCut    | Undo deleting a title | 101.581, 92.054, 90.036, 109.406, 108.072, 54.117 |
+| CapCut    | Redo deleting a title | 47.227, 39.325, 39.722, 47.558, 47.436, 38.771    |
+| FilmCraft | Undo deleting a title | 48.418, 44.351, 44.482, 46.161, 47.604, 46.201    |
+| FilmCraft | Redo deleting a title | 81.597, 59.314, 46.435, 43.182, 48.834, 46.064    |
