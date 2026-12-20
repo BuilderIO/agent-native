@@ -3,7 +3,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import type { Plugin } from "vite";
+import { loadEnv, type Plugin } from "vite";
 
 import {
   buildSitemapXml as buildAgentWebSitemapXml,
@@ -43,8 +43,29 @@ import {
   type DocsLocale,
 } from "./components/docs-locale";
 import { isRedirectedDocsPath } from "./components/docs-slug-redirects";
+import { methodologyMarkdown } from "./components/store-site/benchmark-methodology";
+import {
+  benchmarkIndex,
+  benchmarkMethodology,
+  photoshopStudy,
+} from "./components/store-site/benchmark-pages";
+import {
+  appsMarkdown,
+  buildStorePages,
+  buildModPages,
+} from "./components/store-site/store-pages";
+import {
+  reportTitle,
+  reportPath,
+  reportDescription,
+  reportMethod,
+  checks,
+} from "./components/store-site/store-report-shared";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
+import { buildAlternativesPages } from "./lib/alternatives-pages.server";
+import { storeMessages } from "./lib/store-messages.server";
+import { storeReport } from "./lib/store-report.server";
 
 export const SITE_URL = "https://www.agent-native.com";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -73,6 +94,11 @@ function createLastmodLookup(rootDir: string): (filePath: string) => Date {
 }
 
 function siteGeneratorOptions(rootDir: string): AgentWebVitePluginOptions {
+  const { VITE_STORE_SITE } = loadEnv(
+    process.env.NODE_ENV ?? "production",
+    rootDir,
+    "VITE_STORE_SITE",
+  );
   const pkg = JSON.parse(
     fs.readFileSync(path.resolve(rootDir, "package.json"), "utf8"),
   );
@@ -83,7 +109,32 @@ function siteGeneratorOptions(rootDir: string): AgentWebVitePluginOptions {
       "Open source framework for building apps where AI agents and UI share one state model.",
     pages: () => buildAgentWebPages(rootDir),
     sitemapGroup: sitemapGroupForPage,
+    llmsTxtPages(pages) {
+      const directories = [
+        "/apps/",
+        "/apps/alternatives/",
+        benchmarkIndex.path,
+        "/apps/mods/",
+      ];
+      return pages
+        .filter((page) => !docsLocaleFromSegment(page.path.split("/")[1]))
+        .map(({ path, title, description }) => ({
+          path,
+          title,
+          ...(description ? { description } : {}),
+        }))
+        .sort(
+          (a, b) =>
+            Number(directories.includes(b.path)) -
+            Number(directories.includes(a.path)),
+        );
+    },
     whenToUse: [
+      ...(VITE_STORE_SITE === "false"
+        ? []
+        : [
+            "Compare open-source apps for Mac at https://www.agent-native.com/apps/alternatives/. Mods customize the listed Agent-Native app. Check the app page for supported workflows and account requirements.",
+          ]),
       "Use Agent-Native when an AI agent and a user-facing UI need to share the same actions, SQL data, and application state.",
       "Start with the documentation when you are building an agentic app, adding an action, or exposing a safe capability to external agents.",
       "Connect the MCP server when an external host such as Claude, ChatGPT, Codex, or Cursor should drive the app through its actions.",
@@ -192,17 +243,28 @@ export function buildPrerenderPaths(): string[] {
         !draftSlugs.has(page.docSlug) &&
         page.docSlug !== "getting-started" &&
         !isRedirectedDocsPath(page.path) &&
-        !isDynamicCommunityPath(page.path),
+        !isRequestRenderedAppPath(page.path) &&
+        // Translated pages are ~90% of the prerender; deploys still build them.
+        !(
+          process.env.AGENT_NATIVE_DOCS_PRERENDER_DEFAULT_LOCALE_ONLY ===
+            "true" &&
+          normalizeLocaleCode(page.path.split("/").filter(Boolean)[0])
+        ),
     )
     .map((page) => page.path);
 }
 
-export function isDynamicCommunityPath(pagePath: string): boolean {
+export function isRequestRenderedAppPath(pagePath: string): boolean {
   const segments = pagePath.split("/").filter(Boolean);
   const pathWithoutLocale = normalizeLocaleCode(segments[0])
     ? `/${segments.slice(1).join("/")}`
-    : pagePath;
-  return pathWithoutLocale.startsWith("/apps/community/");
+    : `/${segments.join("/")}`;
+  // Store links encode the selected tab, category, or mod in the query.
+  return (
+    pathWithoutLocale === "/apps" ||
+    pathWithoutLocale === "/apps/mods" ||
+    pathWithoutLocale.startsWith("/apps/community/")
+  );
 }
 
 export function buildAgentWebPages(rootDir: string): AgentWebPage[] {
@@ -311,6 +373,11 @@ export function buildSiteContentPages(content: SiteContent): AgentWebPage[] {
 type DocsSitePage = AgentWebPage & { docSlug?: string; draft?: boolean };
 
 function buildDocsSitePages(rootDir: string): DocsSitePage[] {
+  const { VITE_STORE_SITE } = loadEnv(
+    process.env.NODE_ENV ?? "production",
+    rootDir,
+    "VITE_STORE_SITE",
+  );
   const gitLastmod = createLastmodLookup(rootDir);
   const docsDir = path.resolve(rootDir, "../core/docs/content");
   const legalPolicyPath = (filename: string) =>
@@ -501,7 +568,7 @@ function buildDocsSitePages(rootDir: string): DocsSitePage[] {
 
 ${enUS.store.title} ${enUS.store.tagline}
 
-[Browse apps](/apps/) · [Browse mods](/apps/?tab=mods) · [Framework](/framework/)
+[Browse apps](/apps/) · ${VITE_STORE_SITE === "false" ? "" : "[Browse mods](/apps/mods/) · "}[Framework](/framework/)
 `,
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/_index.tsx")),
     },
@@ -591,7 +658,10 @@ ${enUS.store.title} ${enUS.store.tagline}
       path: sitePathForLocale("/apps"),
       title: "Agent-Native Apps",
       description: enUS.store.tagline,
-      markdown: `# Agent-Native Apps\n\n${enUS.store.tagline}\n`,
+      markdown:
+        VITE_STORE_SITE === "false"
+          ? `# Agent-Native Apps\n\n${enUS.store.tagline}\n`
+          : appsMarkdown(),
       lastmod: gitLastmod(
         path.resolve(rootDir, "app/components/store-site/store-content.ts"),
       ),
@@ -614,9 +684,17 @@ ${enUS.store.title} ${enUS.store.tagline}
         "# Agent Skills\n\nInstall app-backed skills your coding agent runs as slash commands. `/visual-plan` opens structured visual plans before you build; `/visual-recap` turns a PR diff into a high-altitude review. Install with `npx @agent-native/core@latest skills add visual-plan`.\n",
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/skills.tsx")),
     },
+    ...buildAlternativesPages(VITE_STORE_SITE),
+    ...(VITE_STORE_SITE === "false" ? [] : [reportPage(), ...benchmarkPages()]),
     ...buildSiteContentPages(loadSiteContentFromDisk(rootDir)),
     ...docsPages,
     ...localizedDocsPages,
+    ...buildStorePages(VITE_STORE_SITE),
+    ...(VITE_STORE_SITE === "false"
+      ? []
+      : DOCS_LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).flatMap(
+          (locale) => buildModPages(locale, storeMessages[locale]),
+        )),
     ...templatePages,
     ...communityPages,
   ]);
@@ -711,4 +789,106 @@ function titleFromSlug(slug: string): string {
     .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(" ");
+}
+
+function reportPage() {
+  const { overall, categories, comparisons } = storeReport();
+  return {
+    path: reportPath,
+    title: reportTitle,
+    description: reportDescription,
+    markdown: [
+      "# " + reportTitle,
+      "",
+      reportDescription,
+      "",
+      overall.supported +
+        " of " +
+        checks(overall) +
+        " checks were fully supported. Each alternative is counted separately for each feature supported by the original product. Unverified features remain in the denominator.",
+      "",
+      reportMethod,
+      "",
+      ...categories.flatMap((c) => [
+        "## " + c.name,
+        "",
+        c.supported +
+          " supported, " +
+          c.partial +
+          " partial, " +
+          c.missing +
+          " missing, " +
+          c.unknown +
+          " unverified.",
+        "",
+        ...comparisons
+          .filter((r) => r.category === c.name)
+          .map(
+            (r) =>
+              "- [" +
+              r.name +
+              " vs. " +
+              r.alternatives.join(", ") +
+              "](https://www.agent-native.com/apps/alternatives/" +
+              r.slug +
+              "/)",
+          ),
+        "",
+      ]),
+      "[Read the full report and methodology](https://www.agent-native.com" +
+        reportPath +
+        ")",
+      "",
+    ].join("\n"),
+  };
+}
+
+function benchmarkPages() {
+  const methodLink =
+    "[" + benchmarkMethodology.title + "](" + benchmarkMethodology.path + ")";
+  const studyLink =
+    "[Photoshop, PhotoCraft and the Compositor decoder](" +
+    photoshopStudy.path +
+    ")";
+  return [
+    {
+      ...benchmarkIndex,
+      markdown: [
+        "# " + benchmarkIndex.title,
+        "",
+        benchmarkIndex.description,
+        "",
+        "- " + studyLink,
+        "- " + methodLink,
+        "- [All comparison guides](/apps/alternatives/)",
+        "- [Software comparison report](" + reportPath + ")",
+        "",
+      ].join("\n"),
+    },
+    {
+      ...benchmarkMethodology,
+      markdown: methodologyMarkdown(),
+    },
+    {
+      ...photoshopStudy,
+      markdown: [
+        "# " + photoshopStudy.title,
+        "",
+        photoshopStudy.description,
+        "",
+        "PhotoCraft exported all 26 PSDs. Three 32-bit files needed tone mapping and an artboard produced different image sizes. Of the remaining 22 images, 12 matched Photoshop exactly and 17 were within eight levels per channel. The standalone Compositor decoder read 23 of 26 files.",
+        "",
+        "Photoshop reopened all 26 PhotoCraft saves after a blank layer was added. The 23 eight-bit files rendered identically in Photoshop before and after. This check does not establish that existing layers can still be edited.",
+        "",
+        "On the 145 MiB photo, the Photoshop script recorded a median of 1.42 seconds and PhotoCraft in Chromium recorded 5.59 seconds. Only the browser test waited for a redraw. The timings cannot establish which app responds faster.",
+        "",
+        methodLink,
+        "",
+        "[Per-file data (CSV)](/store-preview/samples/psd/results.csv) · [Reproduction instructions](https://github.com/BuilderIO/agent-native/tree/main/packages/docs/scripts/store-evidence/psd-import) · [Photoshop alternatives](/apps/alternatives/photoshop/) · [All benchmarks](" +
+          benchmarkIndex.path +
+          ")",
+        "",
+      ].join("\n"),
+    },
+  ];
 }

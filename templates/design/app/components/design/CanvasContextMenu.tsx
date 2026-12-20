@@ -28,6 +28,7 @@ import { cn } from "@/lib/utils";
 import { CanvasMenuItem } from "./context-menu-item";
 import { formatShortcutLabel } from "./keyboard-shortcuts";
 import type { CanvasLayerHitCandidate } from "./types";
+import { usePreviewCheckItems } from "./use-preview-check-items";
 
 export type CanvasContextMenuAction =
   | "paste-here"
@@ -201,6 +202,11 @@ export interface CanvasContextMenuShortcuts {
 }
 
 export interface CanvasContextMenuProps {
+  previewChecks?: {
+    screenId: string | undefined;
+    stress: string;
+    targets: string;
+  };
   children: ReactNode;
   disabled?: boolean;
   className?: string;
@@ -472,6 +478,7 @@ export const CanvasContextMenu = forwardRef<
     children,
     disabled,
     className,
+    previewChecks,
     selectedCount = 0,
     selectedLayerCount = 0,
     layerCandidates = [],
@@ -712,6 +719,12 @@ export const CanvasContextMenu = forwardRef<
     [hiddenActionSet],
   );
 
+  const checks = usePreviewCheckItems({
+    open: open && !disabled,
+    screenId: disabled ? undefined : previewChecks?.screenId,
+    labels: previewChecks,
+  });
+
   if (disabled) {
     return <>{children}</>;
   }
@@ -875,6 +888,7 @@ export const CanvasContextMenu = forwardRef<
                   </ContextMenuSubmenuPopup>
                 </ContextMenuSubmenuRoot>
               ) : null}
+              {checks}
               <CanvasMenuItem
                 hidden={isHiddenAction("copy-link")}
                 disabled={!canRun("copy-link", true)}

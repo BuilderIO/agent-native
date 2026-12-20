@@ -1407,6 +1407,10 @@ export default {
     promoteCustomBlockMessage:
       'कस्टम ब्लॉक "{{title}}" को पुन: उपयोग योग्य नेटिव Analytics ऐप कोड में प्रमोट करें।',
     fullScreen: "पूर्ण स्क्रीन",
+    viewData: "डेटा देखें",
+    panelViewLabel: "पैनल दृश्य",
+    chartView: "चार्ट",
+    dataView: "डेटा",
     refresh: "रीफ़्रेश करें",
     refreshing: "रीफ़्रेश हो रहा है...",
     updating: "अपडेट हो रहा है",

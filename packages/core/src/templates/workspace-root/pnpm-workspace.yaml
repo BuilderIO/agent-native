@@ -52,3 +52,5 @@ allowBuilds:
   lightningcss: true
   node-pty: true
   tesseract.js: true
+  "@vgpu/adapter-node": false
+  webgpu: false

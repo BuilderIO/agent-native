@@ -225,6 +225,8 @@ const database = {
   sourceMatchedOn: "تُطابَق الصفحات حسب {{field}}.",
   sourceMatchedOnIgnoringCase:
     "تُطابَق الصفحات حسب {{field}}، مع تجاهل حالة الأحرف.",
+  sourceAmbiguousMatch:
+    "بعض الخلايا فارغة لأن أكثر من صف في المصدر يطابقها. تحقّق من القيم المكررة في حقل المطابقة.",
   sourceMatchedOnCustom: "تُطابَق الصفحات حسب {{field}} بقاعدة مخصّصة.",
   sourceUnlinkKeepsPages: "تبقى الصفحات هنا وتصبح لك لتعديلها.",
   sourceUnlinkKeepsDetailPages: "تبقى الصفحات هنا وتظل لك لتعديلها.",

@@ -1407,6 +1407,7 @@ export const PARTS: readonly PartDefinition[] = [
     kind: "pattern",
     subParts: [
       "collaboration",
+      "constraint",
       "instance",
       "instance-heading",
       "layout",

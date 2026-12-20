@@ -33,6 +33,7 @@ function loaderArgs(
     context: {},
     params,
     request: new Request(url),
+    url: new URL(url),
   } as never;
 }
 

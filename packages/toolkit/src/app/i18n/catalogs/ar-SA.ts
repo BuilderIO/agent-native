@@ -790,6 +790,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "رفض مزوّد الذكاء الاصطناعي هذا الطلب مؤقتًا. عادةً ما يُحل هذا خلال دقيقة — أعد المحاولة.",
   "errorMessages.startNewChat": "بدء محادثة جديدة",
+  "errorMessages.outOfCreditsUntil":
+    "نفدت أرصدتك حتى {{time}}. تحتاج الرسائل إلى الوكيل إلى أرصدة.",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "نفدت أرصدة مساحة عملك حتى {{time}}. يحتاج الوكيل إلى أرصدة للرد.",
   "errorMessages.addCreditsInBuilder": "إضافة أرصدة في Builder",
   "feedback.inaccurate": "غير دقيق",
   "feedback.keyboardHint": "{{shortcut}} Enter للإرسال",

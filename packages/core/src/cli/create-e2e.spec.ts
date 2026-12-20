@@ -425,7 +425,11 @@ describe("standalone scaffold — chat template", { timeout: 180_000 }, () => {
     expect(workspaceYaml).toContain("node-pty: true");
     expect(workspaceYaml).toContain("node-pty@*:");
     expect(workspaceYaml).toContain("node-gyp: ^12.4.0");
-    expect(workspaceYaml).toContain("tesseract.js: true");
+    expect(parseYaml(workspaceYaml).allowBuilds).toMatchObject({
+      "tesseract.js": true,
+      "@vgpu/adapter-node": false,
+      webgpu: false,
+    });
     expect(workspaceYaml).toContain("ffmpeg-static: true");
     expect(workspaceYaml).not.toContain("onlyBuiltDependencies:");
   });
@@ -1312,7 +1316,7 @@ describe("workspace scaffold — required packages", { timeout: 60000 }, () => {
     expect(wsYaml).toContain("tailwindcss");
   });
 
-  it("allows Tesseract builds in workspace settings", async () => {
+  it("allows Tesseract builds and skips optional Node GPU scripts in workspaces", async () => {
     const wsDir = await scaffoldWorkspace("my-ws", ["chat"]);
     const wsYaml = fs.readFileSync(
       path.join(wsDir, "pnpm-workspace.yaml"),
@@ -1320,7 +1324,11 @@ describe("workspace scaffold — required packages", { timeout: 60000 }, () => {
     );
 
     expect(wsYaml).toContain("allowBuilds:");
-    expect(wsYaml).toContain("tesseract.js: true");
+    expect(parseYaml(wsYaml).allowBuilds).toMatchObject({
+      "tesseract.js": true,
+      "@vgpu/adapter-node": false,
+      webgpu: false,
+    });
   });
 
   it("does not override the framework Tiptap versions in workspaces", async () => {

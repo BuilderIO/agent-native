@@ -1,0 +1,1576 @@
+[
+  {
+    "app": "figcraft",
+    "sentiment": "mixed",
+    "topic": "File export",
+    "summary": "In a one-real-task-per-app trial on a Mac, saved and exported a PNG from FigCraft, but found menu titles did not render.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1x8gvsb/i_installed_all_13_craft_apps_on_a_mac_and_tried/",
+    "date": "2026-10-17",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "positive",
+    "topic": "Agent-assisted design",
+    "summary": "Reported ongoing personal use through the MCP and control protocol with effectively unlimited agent calls, in contrast to the competing tool's small free allowance, and strongly approved.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1x57yu1/comment/phlbc7n/",
+    "date": "2026-10-18",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "negative",
+    "topic": "Auto layout",
+    "summary": "Found new elements placed inside the selected auto-layout element instead of beside it, making the core layout workflow unusable for them.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1x8vz6r/figcraft_feedback/",
+    "date": "2026-10-18",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "positive",
+    "topic": "Agent-assisted design",
+    "summary": "Ran the app locally and controlled it through coding agents to derive a design system from a personal site and a company brand guide, then generated technical visualizations for business users; reported it working brilliantly, including watching changes live.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1x8vz6r/comment/19rebtd4vdwn9/",
+    "date": "2026-10-20",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "positive",
+    "topic": "Fonts",
+    "summary": "Worked around the font limitation by having an agent download a font and use it in their FigCraft design.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xip4qg/comment/19rubr9jui6ao/",
+    "date": "2026-10-29",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "negative",
+    "topic": "Fonts",
+    "summary": "Daily user of the competing tools who turned to this app for personal work on Linux reported being unable to use any installed system fonts in FigCraft.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xip4qg/system_fonts_in_figcraft/",
+    "date": "2026-10-29",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "positive",
+    "topic": "Fonts",
+    "summary": "Reported using system fonts in FigCraft without problems, suggesting registration of the fonts with the operating system was the missing step.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xip4qg/comment/19rx9fj3vb59g/",
+    "date": "2026-10-31",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "positive",
+    "topic": "Agent-assisted design",
+    "summary": "Had an agent build an initial design system in FigCraft for a personal game-customization project, then used a live canvas comment to steer a structural change and see it applied on the canvas, keeping design decisions organized without rebuilding the app.",
+    "url": "https://www.reddit.com/r/ClaudeCode/comments/1xr052d/working_with_figcraft_and_claudecode_on_uxui/",
+    "date": "2026-11-08",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "negative",
+    "topic": "Sharing and collaboration",
+    "summary": "As a new user, tried to share work online from FigCraft and repeatedly hit errors they could not resolve.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xrwfr4/can_i_share_my_work_online_in_figcraft/",
+    "date": "2026-11-09",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "negative",
+    "topic": "Sharing and collaboration",
+    "summary": "Reported experiencing the same failures when sharing through the public collaboration server and pointed to running a private server as a workaround.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xrwfr4/comment/19sdurtatebaa/",
+    "date": "2026-11-09",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "mixed",
+    "topic": "File import",
+    "summary": "Imported several large, poorly organized Figma projects; judged the result pretty accurate but reported the app usually froze or crashed on those larger documents.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xw3ttf/comment/19smq6270435v/",
+    "date": "2026-11-14",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "positive",
+    "topic": "Agent-assisted design",
+    "summary": "Reported rebuilding a company-facing interface in about a week using the approach discussed in the thread; in a later thread the same account reported rebuilding and launching a corporate portal interface with the same tooling in two weeks. Counted once, at the earliest report.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xw3ttf/comment/19smqo9xs9f5x/",
+    "date": "2026-11-14",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "positive",
+    "topic": "Agent-assisted design",
+    "summary": "Reported using the app as a base for a personal portfolio and finding the MCP connection great.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xw3ttf/comment/19sn7qn15bnk0/",
+    "date": "2026-11-14",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "mixed",
+    "topic": "Agent-assisted design",
+    "summary": "Designed a side-project interface manually and then had an agent iterate on the screens, components and variants; praised the result while reporting viewport resets on page switches and jittery zoom.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xw3ttf/figcraft_is_insane/",
+    "date": "2026-11-14",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Reported FigCraft (alongside another app in the suite) as incredibly fast and stable in current use.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xwjfqq/comment/19sobqlrfdgx0/",
+    "date": "2026-11-15",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "positive",
+    "topic": "File import",
+    "summary": "On first use, loaded a PNG image of a mixer and within minutes had a large multi-part editable base to build on.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xw3ttf/comment/19sqwxfoxuhhh/",
+    "date": "2026-11-17",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "positive",
+    "topic": "Everyday design work",
+    "summary": "Found FigCraft helpful for a small personal project where the competing tool had blocked certain features behind its paid tier.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xwjfqq/comment/19ssg27fjvso3/",
+    "date": "2026-11-17",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "positive",
+    "topic": "Agent-assisted design",
+    "summary": "Pasted a section of the project's setup documentation into a new agent session and reported that the agent configured the machine and got the connection working.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xw3ttf/comment/19t1bwv40ke80/",
+    "date": "2026-11-22",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "negative",
+    "topic": "Prototyping",
+    "summary": "Tried to build a simple default, hover and active button prototype and reported that the interaction would not connect with the other variants.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1x8vz6r/comment/19te58ptsd0uc/",
+    "date": "2026-11-30",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "mixed",
+    "topic": "File import",
+    "summary": "Tested importing a Figma file and judged the result rather correct but not yet perfect; described using it alongside Figma and agents for projects.",
+    "url": "https://www.reddit.com/r/FigmaDesign/comments/1ya4w4r/comment/19th0zrwzmrdw/",
+    "date": "2026-12-01",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "positive",
+    "topic": "File import",
+    "summary": "Reported also being able to copy and paste content from a diagramming tool, both on the web and through its note-app plugin, into FigCraft.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1ycmocl/comment/19tm57hymtf1h/",
+    "date": "2026-12-04",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "mixed",
+    "topic": "File import",
+    "summary": "Reported copying designs straight from Figma into FigCraft by paste, with components not linked as expected.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1ycmocl/copy_and_paste_from_figma_into_figcraft_works/",
+    "date": "2026-12-04",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "positive",
+    "topic": "Agent-assisted design",
+    "summary": "Reported doing the same agent-assisted interface redesign work at their own workplace and finding it great.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1ydhswy/comment/19toavr4ziqo0/",
+    "date": "2026-12-05",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "positive",
+    "topic": "Agent-assisted design",
+    "summary": "Downloaded FigCraft, connected an agent through MCP, and reported finally feeling like they had a true designer working with them.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1ydhswy/what_a_time_to_be_alive/",
+    "date": "2026-12-05",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figcraft",
+    "sentiment": "positive",
+    "topic": "File export",
+    "summary": "Produced a simple-to-medium complexity wireframe in FigCraft that imported back into the original design tool.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yerbex/comment/19tqrqetrpeqr/",
+    "date": "2026-12-07",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Retouching",
+    "summary": "From own experience, camera raw processing produced different colors in PhotoCraft than elsewhere.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yafl09/comment/19thgy7c2kfvl/",
+    "date": "2026-12-01",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Window management",
+    "summary": "Open images repeatedly disappeared behind the grey workspace background, including when toggling layer visibility, and dragging one image onto another failed to break through the frame.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yafl09/comment/19thhl9p5oj1d/",
+    "date": "2026-12-01",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Transform tools",
+    "summary": "Missed the Alt and Shift-Alt modifier keys that constrain layer deformation angle and perspective in the familiar editor.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yafl09/comment/19thilwcmhs9s/",
+    "date": "2026-12-01",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "mixed",
+    "topic": "Retouching",
+    "summary": "Object and person selection was worse than in the latest familiar editor and not smart at detecting subject or background, but still usable.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yafl09/comment/19tiw4m1bpzkx/",
+    "date": "2026-12-02",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "mixed",
+    "topic": "Retouching",
+    "summary": "Content-aware fill and object selection were disappointing, while the raw importer worked surprisingly well for an early alpha.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yafl09/comment/19ti4au495e1x/",
+    "date": "2026-12-02",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "File compatibility",
+    "summary": "Circular text never worked right and ruined a CD label design file.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yafl09/comment/19thh2a83d274/",
+    "date": "2026-12-01",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "mixed",
+    "topic": "Printing",
+    "summary": "For a writer who prints images, the lack of color-managed printing on Linux is a major issue, while overall progress so far was called impressive.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yafl09/comment/19thk11q5d3dt/",
+    "date": "2026-12-01",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Retouching",
+    "summary": "Select Subject was judged pretty awful, with an expectation that available open models could improve it over time.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yafl09/comment/19thkrv2qxvfp/",
+    "date": "2026-12-01",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Reliability",
+    "summary": "The same file processed differently between versions, with lots of behavior not working the same way.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yafl09/comment/19thhchkd1y03/",
+    "date": "2026-12-01",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Transform tools",
+    "summary": "An image placed into a layer in another image could not be resized; the imported photo edge outline vanished once the mouse moved outside the new image.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yafl09/comment/19tohb23gj2ht/",
+    "date": "2026-12-05",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Performance",
+    "summary": "On the writer's own PC the editor was very slow, menus literally stuck opening a large project, so attempts kept ending back in the familiar commercial editor.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yafl09/comment/19ti05wbfhug0/",
+    "date": "2026-12-02",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Retouching",
+    "summary": "Masking inside the camera-raw style smart filter was missing, in software described as incredibly young and moving quickly.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yafl09/comment/19tinr9hz8qjm/",
+    "date": "2026-12-02",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Everyday editing",
+    "summary": "Trying to make an animated GIF failed: the timeline did not work like the familiar editor and no way to do it in PhotoCraft could be found.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yafl09/comment/19tiv69p57bl1/",
+    "date": "2026-12-02",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Everyday editing",
+    "summary": "A long-time user of the main free alternative found PhotoCraft a welcome oasis and could not imagine going back.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yf9c1f/comment/19trvujjoinwg/",
+    "date": "2026-12-07",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Reliability",
+    "summary": "Went back to the 0.23 line because puppet warp was completely broken in the 0.24.x releases.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yf9c1f/comment/19tstsrnufds1/",
+    "date": "2026-12-08",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Performance",
+    "summary": "Unlike the initial release, the current version would not use the writer's GT 630 GPU and lagged badly enough to make the app unusable.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yf9c1f/comment/19tsen3ccicua/",
+    "date": "2026-12-08",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Brushes",
+    "summary": "Opening post: the brush was angular and inflexible and the cursor lagged in the work window even with the app on a dedicated graphics card.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xao6b0/photocraft_problems/",
+    "date": "2026-10-20",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "mixed",
+    "topic": "Automation",
+    "summary": "An agent was trained to remove backgrounds through PhotoCraft's command line and did so in the background: not a perfect job, but it learned skills and its mistakes.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1ygeqi3/comment/19tufbm6r03b4/",
+    "date": "2026-12-09",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Retouching",
+    "summary": "A standard test photo retried on every release: both Remove Background and Select Subject failed completely since first installing that past summer, unlike established editors that produced near-perfect masks.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1ygeqi3/comment/19tvjgdmdteiq/",
+    "date": "2026-12-09",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "mixed",
+    "topic": "Everyday editing",
+    "summary": "Opening post: recreated a thumbnail on Linux and switched primary editing from the browser incumbent, while shape layers lost outline and properties after moving, soft brushes lagged on large sizes, and minor panel glitches appeared.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xfw7od/photocraft_is_nuts/",
+    "date": "2026-10-26",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Printing",
+    "summary": "The app was good but currently unusable for this writer because spot channel creation, a production requirement, was not there yet.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xfw7od/comment/19roln6736cps/",
+    "date": "2026-10-26",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "mixed",
+    "topic": "File compatibility",
+    "summary": "Actively using the editor and hardly missing features, except the ability to paste vector objects from the sibling vector app as editable smart objects that reopen for editing.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xfw7od/comment/19roml0336yub/",
+    "date": "2026-10-26",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "In comparisons PhotoCraft was much faster than the others even on a weak PC.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xfw7od/comment/19rqce6bpwu04/",
+    "date": "2026-10-27",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "File compatibility",
+    "summary": "Switching from the browser incumbent on Linux: TIFF import needed for the workflow failed in a version from days earlier but worked in the current version tried that day.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xfw7od/comment/19rp1y2euua5g/",
+    "date": "2026-10-26",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "mixed",
+    "topic": "Brushes",
+    "summary": "Soft-edged brushes ran much slower than the familiar commercial editor on the same computer, even with PhotoCraft left open while using only the commercial app; still judged a promising near-future substitute.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xfw7od/comment/19roqvy3rfsh1/",
+    "date": "2026-10-26",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "mixed",
+    "topic": "Everyday editing",
+    "summary": "Loving the Linux build, while still waiting for the keyboard shortcut to return to 100 percent image scale to be enabled.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xfw7od/comment/19rqxe8s192ao/",
+    "date": "2026-10-27",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Brushes",
+    "summary": "In a basic side-by-side test with a roughly 430 pixel brush on a 4096 canvas, the rival produced a smooth stroke while PhotoCraft's stroke looked segmented, like many overlapping single brush stamps.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xfw7od/comment/19rr5aewy6orp/",
+    "date": "2026-10-27",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Familiar controls",
+    "summary": "Opening post from a decades-long user of the commercial editor, on an M-series Mac: after steeper learning curves with other alternatives, PhotoCraft felt at home almost straight away and editing could start without relearning where everything was.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xzpuyw/ive_used_photoshop_for_decades_and_photocraft/",
+    "date": "2026-11-18",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Everyday editing",
+    "summary": "Used PhotoCraft and the sibling vector app for image editing of logos for apps with no issues in those flows.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yerbex/comment/19tqy8e3krlk2/",
+    "date": "2026-12-07",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Everyday editing",
+    "summary": "Uses PhotoCraft regularly to make advertising banners and posts and retouch own pictures; it is fast and does the job.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yerbex/comment/19trh3pjyo3j4/",
+    "date": "2026-12-07",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Everyday editing",
+    "summary": "Has used PhotoCraft among the suite, found it very usable despite missing things, and had already replaced the commercial suite.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yerbex/comment/19trmzl0k1xwg/",
+    "date": "2026-12-07",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Brushes",
+    "summary": "PhotoCraft imported and appeared to correctly parse free brushes downloaded for the commercial editor.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yerbex/comment/19tqrqetrpeqr/",
+    "date": "2026-12-07",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "mixed",
+    "topic": "Everyday editing",
+    "summary": "PhotoCraft was close enough to be worth trying and fine for quality-checking and mockups, but not something to hang a deliverable on yet.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yerbex/comment/19tqqzefcy1uo/",
+    "date": "2026-12-07",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Reliability",
+    "summary": "For light use the apps worked quite well, except the Photoshop-equivalent app kept crashing for this writer.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yerbex/comment/19tr04cdhft2d/",
+    "date": "2026-12-07",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Everyday editing",
+    "summary": "Daily basic use of the suite including the photo app was usable and stable, easy to install and upgrade, after uninstalling the commercial office and design suites.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yerbex/comment/19tzuxocr7vfo/",
+    "date": "2026-12-12",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Everyday editing",
+    "summary": "Cancelled a work-provided commercial subscription: faster, does everything needed, runs on Linux, with PhotoCraft used daily and no looking back.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yahok5/comment/19thke0ksod7o/",
+    "date": "2026-12-01",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "mixed",
+    "topic": "Retouching",
+    "summary": "Still using an older commercial version, the writer saw no feature gap for own tasks except content-aware fill slightly worse than that old version and an inability to import own gradients and patterns.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yahok5/comment/19thk5feim6lc/",
+    "date": "2026-12-01",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Replaced a CS6-era commercial install: loads so much faster and otherwise the same for all intents and purposes.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yahok5/comment/19thlggwan5cz/",
+    "date": "2026-12-01",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Everyday editing",
+    "summary": "For very basic photo editing it works fine; ditching a subscription and upgrading an old CS5 install to the Craft suite.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yahok5/comment/19thkrbonb84g/",
+    "date": "2026-12-01",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Everyday editing",
+    "summary": "Current PhotoCraft replaces the commercial editor used for years to create thumbnails, video-tutorial graphics, and basic to advanced retouches and compositions.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yahok5/comment/19thlt9kf0an8/",
+    "date": "2026-12-01",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Everyday editing",
+    "summary": "Installed five suite apps including the photo app; fine for daily office tasks and simple photo editing and poster work at this writer's level.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yahok5/comment/19tig6a14jnc1/",
+    "date": "2026-12-02",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Reliability",
+    "summary": "A twenty-year user of the commercial editor was disappointed by the sheer volume of broken features and found PhotoCraft unusable for now.",
+    "url": "https://www.reddit.com/r/FuckAdobe/comments/1y072s5/comment/19sw73geosm4h/",
+    "date": "2026-11-19",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Opening post: switched on Mac simply because the Craft editor is faster, loads in a split second with everything where expected, and is better for elementary work than the slow commercial apps.",
+    "url": "https://www.reddit.com/r/FuckAdobe/comments/1y8f55b/ive_switched_to_the_craft_version_of_photoshop/",
+    "date": "2026-11-29",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "mixed",
+    "topic": "File compatibility",
+    "summary": "PhotoCraft could load and read PSD files, but fonts and kerning were still a mess.",
+    "url": "https://www.reddit.com/r/FuckAdobe/comments/1y8f55b/comment/19tddxo5dmpgg/",
+    "date": "2026-11-29",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Familiar controls",
+    "summary": "Used PhotoCraft seriously and found it works, on par with the commercial editor for a writer who knew that editor inside out, with serious work possible at this point.",
+    "url": "https://www.reddit.com/r/FuckAdobe/comments/1y8f55b/comment/19tdgsrhzrof6/",
+    "date": "2026-11-29",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Everyday editing",
+    "summary": "Uses PhotoCraft all the time in place of the commercial editor for technical work like masks and basic manipulation, and has never seen a bug.",
+    "url": "https://www.reddit.com/r/FuckAdobe/comments/1y8f55b/comment/19tdg9kbugorl/",
+    "date": "2026-11-29",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "mixed",
+    "topic": "Everyday editing",
+    "summary": "Opening post: unusable a few weeks earlier, then after a few hours trying again could hardly tell the original from the Craft version and fully adopted it.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xodxz0/i_tried_artcraft_a_few_weeks_ago_and_it_was/",
+    "date": "2026-11-05",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "mixed",
+    "topic": "Everyday editing",
+    "summary": "Uses PhotoCraft for everyday needs, mostly okay with minor non-deal-breaking bugs.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xodxz0/i_tried_artcraft_a_few_weeks_ago_and_it_was/comment/19s669ro4bnqc/",
+    "date": "2026-11-05",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Printing",
+    "summary": "Color profiles were the main gripe across PhotoCraft and siblings: most were compat approximations or misbehaved, and wide-gamut to sRGB export conversions produced really bad color quality.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xhruax/comment/19rsdyzqv4qrm/",
+    "date": "2026-10-28",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "mixed",
+    "topic": "Retouching",
+    "summary": "A thirty-year professional found the Photoshop equivalent hit-or-miss but mostly hitting in their actual workflow, with missing Camera Raw masking a huge deal.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xhruax/comment/19rshj15x216t/",
+    "date": "2026-10-28",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Familiar controls",
+    "summary": "Picked up PhotoCraft and created a desktop wallpaper start to finish, with thirty-five-plus years of familiarity with the commercial editor meaning no learning curve.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xhruax/comment/19rt5swl5zzi9/",
+    "date": "2026-10-29",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Everyday editing",
+    "summary": "Liked PhotoCraft so far while using only the real basic features, and valued the familiar setup after recently losing commercial-editor access through work.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xhruax/comment/19rwvq9k8bo90/",
+    "date": "2026-10-31",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "mixed",
+    "topic": "Reliability",
+    "summary": "Quicker and that was about it: for serious work not even close, with major brush, layer, and distortion bugs and countless other bugs encountered while trying basic editing.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xhruax/comment/19rxglwk80683/",
+    "date": "2026-10-31",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Everyday editing",
+    "summary": "Liked it for approximately two days, then went back to the commercial editor quickly: looks complete on first overview but much was missing or working poorly.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xhruax/comment/19s3o8goilsw0/",
+    "date": "2026-11-03",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Printing",
+    "summary": "Tested generating a TIFF for DTF printing from both the commercial editor and PhotoCraft and compared already-printed color profiles, seeing no changes.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xhruax/comment/19tdz2p7nlcw0/",
+    "date": "2026-11-29",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "mixed",
+    "topic": "Reliability",
+    "summary": "Just tried PhotoCraft: loads fast, but still a long way to go before relying on it for anything serious, with doubt about a near-term parity claim.",
+    "url": "https://www.reddit.com/r/creativecloud/comments/1wwnbl0/comment/pdp96v4/",
+    "date": "2026-10-03",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Channel editing",
+    "summary": "PhotoCraft looked nice but some functions did not work on Mac, like duplicating channels.",
+    "url": "https://www.reddit.com/r/creativecloud/comments/1wwnbl0/comment/pdszbhj/",
+    "date": "2026-10-04",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "The app opened super quick on an M1 MacBook; the same comment asked when PSD support would be added.",
+    "url": "https://www.reddit.com/r/creativecloud/comments/1wwnbl0/comment/pdo2gw7/",
+    "date": "2026-10-03",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "mixed",
+    "topic": "File compatibility",
+    "summary": "Played with PhotoCraft on Ubuntu for a bit: rough edges including drag-and-drop onto canvas not working under Wayland and missing AI tools, but opening even large complex PSD projects and saving to PSD were noteworthy, in a tiny package that launches instantly.",
+    "url": "https://www.reddit.com/r/graphic_design/comments/1x0y7vk/comment/pezz5e5/",
+    "date": "2026-10-10",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Tried PhotoCraft: opens in a second and does everything this non-advanced writer is used to doing, impressive for a week-old app.",
+    "url": "https://www.reddit.com/r/graphic_design/comments/1x0y7vk/comment/pf5ihyi/",
+    "date": "2026-10-11",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Downloaded and played around that day: bugs present, but the Photoshop clone was working pretty well and more efficiently than the writer's commercial software, with the laptop fan staying calm.",
+    "url": "https://www.reddit.com/r/graphic_design/comments/1x0y7vk/comment/pfafllp/",
+    "date": "2026-10-11",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Everyday editing",
+    "summary": "Opening post: on Linux photo drag-and-drop now works and everything works; mostly removes backgrounds and makes posters, made one in the app, missed no commercial-editor feature, and urged cancelling that subscription without regret.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xp8xr1/photocraft_is_fully_usable_now/",
+    "date": "2026-11-06",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "PhotoCraft was significantly faster across most operations than the commercial suite, in a comment disclosing that the writer is building a Swift equivalent to get an API work-alike.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xp8xr1/comment/19s8d4hexeotg/",
+    "date": "2026-11-06",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Everyday editing",
+    "summary": "A former commercial subscriber now on free alternatives found PhotoCraft very impressive and said it had done everything needed.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xp8xr1/comment/19s8v96ddpfz5/",
+    "date": "2026-11-06",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Brushes",
+    "summary": "Progress was good, but stylus drawing showed cursor lag with facets on curves and circles; fixing that plus importing ABR brushes would allow a switch.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xp8xr1/comment/19s832uohhzc1/",
+    "date": "2026-11-06",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Everyday editing",
+    "summary": "Great and does what the writer used to do in the commercial editor, and they personally cannot tell any color difference that others report.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xp8xr1/comment/19saues9ezpk3/",
+    "date": "2026-11-08",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "mixed",
+    "topic": "Transform tools",
+    "summary": "Does all that is needed with an external fill aid nearly perfect though slower, and Perspective Warp tried the night before was better and more responsive than in the commercial editor.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xp8xr1/comment/19s862qphg10i/",
+    "date": "2026-11-06",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Brushes",
+    "summary": "A Windows Ink bug disallowed right-clicking the pen barrel button, forcing mouse grabs instead of using the pen already in hand, called a real dealbreaker.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xp8xr1/comment/19s85vjtmjig5/",
+    "date": "2026-11-06",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Reliability",
+    "summary": "Opening post: after updating that day, blend-mode switching hover stopped working like it used to, and the writer asked which release was most stable.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yhf8ck/just_updated_photocraft_today_and_i_wish_i_didnt/",
+    "date": "2026-12-10",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Reliability",
+    "summary": "Downloaded the earlier release from the releases page: version 0.23.0 was fantastic and fit this writer's workflow.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yhf8ck/comment/19twrh8lvrrj8/",
+    "date": "2026-12-10",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Reliability",
+    "summary": "Moved to version 0.23.1 and found it stable too.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yhf8ck/comment/19twt4zjf55ph/",
+    "date": "2026-12-10",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Everyday editing",
+    "summary": "Tried the software that day and judged it far away from even the basic quality of the original programs, even on basic tasks, while allowing it might become good within a year.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1yhf8ck/comment/19u9rc330hcte/",
+    "date": "2026-12-17",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "mixed",
+    "topic": "Reliability",
+    "summary": "Spot healing caused its settings bar to half-hide behind the interface and be unusable, then the writer edited to note that specific fault had been fixed.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1ydzq9v/comment/19tpjeekhzkkl/",
+    "date": "2026-12-06",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Usability",
+    "summary": "The only problem found on Linux was incorrect emoji display despite emoji fonts being installed.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1ydzq9v/comment/19tpdhzb7boiq/",
+    "date": "2026-12-06",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Brushes",
+    "summary": "Opening post bumped an existing bug report: pen strokes came out jagged, and fixing this small issue would let the writer finally completely remove the commercial editor.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1ymbwk8/issue_with_pen_strokes_in_photocraft/",
+    "date": "2026-12-16",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "positive",
+    "topic": "Brushes",
+    "summary": "On build 0.24.6-1, reducing brush spacing to the minimum removed the jagged-stroke problem in the writer's own test, despite acknowledging very shaky test drawing.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1ymbwk8/comment/19u7ulio182tc/",
+    "date": "2026-12-16",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photocraft",
+    "sentiment": "negative",
+    "topic": "Everyday editing",
+    "summary": "After trying to get used to PhotoCraft, layer-group movement was impossible and a camera raw filter was missing, so the writer was going back to the commercial editor.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1ymbwk8/comment/19ua4jfrh4uo1/",
+    "date": "2026-12-17",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Retouching",
+    "summary": "Made complex masks faster and found the Remove tool useful.",
+    "url": "https://www.reddit.com/r/AskPhotography/comments/1p8g45j/people_who_own_both_lightroom_and_photoshop_why/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Retouching",
+    "summary": "Preferred Photoshop for removing unwanted items from wedding photos.",
+    "url": "https://www.reddit.com/r/AskPhotography/comments/1p8g45j/people_who_own_both_lightroom_and_photoshop_why/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Layers and compositing",
+    "summary": "Preferred the selection tools and ability to combine images in layers.",
+    "url": "https://www.reddit.com/r/AskPhotography/comments/1p8g45j/people_who_own_both_lightroom_and_photoshop_why/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Retouching",
+    "summary": "Preferred the removal and correction tools to Lightroom.",
+    "url": "https://www.reddit.com/r/AskPhotography/comments/1p8g45j/people_who_own_both_lightroom_and_photoshop_why/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Print preparation",
+    "summary": "Split a photograph into four pieces with bleed for a window frame.",
+    "url": "https://www.reddit.com/r/AskPhotography/comments/1p8g45j/people_who_own_both_lightroom_and_photoshop_why/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Retouching",
+    "summary": "Used sky replacement for real estate images and preferred Photoshop for removing distractions.",
+    "url": "https://www.reddit.com/r/AskPhotography/comments/1p8g45j/people_who_own_both_lightroom_and_photoshop_why/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Workspace",
+    "summary": "Liked keeping the image and controls on separate displays.",
+    "url": "https://www.reddit.com/r/AskPhotography/comments/1p8g45j/people_who_own_both_lightroom_and_photoshop_why/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Layers and compositing",
+    "summary": "Stacked multiple exposures to fill a scene with fireflies.",
+    "url": "https://www.reddit.com/r/AskPhotography/comments/1p8g45j/people_who_own_both_lightroom_and_photoshop_why/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Layers and compositing",
+    "summary": "A soft-light layer improved the result of dodging and burning.",
+    "url": "https://www.reddit.com/r/AskPhotography/comments/1p8g45j/people_who_own_both_lightroom_and_photoshop_why/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Layers and compositing",
+    "summary": "Valued layers for adjustments and composite images.",
+    "url": "https://www.reddit.com/r/AskPhotography/comments/1p8g45j/people_who_own_both_lightroom_and_photoshop_why/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Retouching",
+    "summary": "Relied on Photoshop for skin retouching after initial Lightroom edits.",
+    "url": "https://www.reddit.com/r/AskPhotography/comments/1p8g45j/people_who_own_both_lightroom_and_photoshop_why/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Retouching",
+    "summary": "Removed objects manually when Lightroom could not.",
+    "url": "https://www.reddit.com/r/AskPhotography/comments/1p8g45j/people_who_own_both_lightroom_and_photoshop_why/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Retouching",
+    "summary": "Preferred Photoshop for precise work on skin tones.",
+    "url": "https://www.reddit.com/r/AskPhotography/comments/1p8g45j/people_who_own_both_lightroom_and_photoshop_why/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "negative",
+    "topic": "Subscription",
+    "summary": "Canceled over recurring cost, slow performance and interface changes.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1xsuv6t/thinking_about_canceling_my_subscription_after_11/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "negative",
+    "topic": "Reliability",
+    "summary": "Encountered bugs in basic editing controls including Hue and Saturation.",
+    "url": "https://www.reddit.com/r/Adobe/comments/1ygrd5h/is_adobe_using_ai_to_write_photoshop_updates_now/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Reported increasing speed with successive releases.",
+    "url": "https://www.reddit.com/r/Adobe/comments/1ygrd5h/is_adobe_using_ai_to_write_photoshop_updates_now/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "mixed",
+    "topic": "Reliability",
+    "summary": "The hue adjustment worked but showed incorrect labels.",
+    "url": "https://www.reddit.com/r/Adobe/comments/1ygrd5h/is_adobe_using_ai_to_write_photoshop_updates_now/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "negative",
+    "topic": "Performance",
+    "summary": "Switching brushes on masks was unreliable and Fade ran slowly.",
+    "url": "https://www.reddit.com/r/Adobe/comments/1ygrd5h/is_adobe_using_ai_to_write_photoshop_updates_now/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "negative",
+    "topic": "Performance",
+    "summary": "Reported slower performance after successive updates.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1y09nna/ps_performance_are_getting_worse_every_update/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Reported normal performance on a desktop PC.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1y09nna/ps_performance_are_getting_worse_every_update/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "negative",
+    "topic": "Reliability",
+    "summary": "Kept an earlier release because an update broke a plug-in.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1y09nna/ps_performance_are_getting_worse_every_update/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Reliability",
+    "summary": "Reported stable daily use on Windows.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1y09nna/ps_performance_are_getting_worse_every_update/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "negative",
+    "topic": "Brushes",
+    "summary": "Painting felt choppy compared with other drawing applications.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1xag229/why_does_painting_in_the_current_version_feel/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "negative",
+    "topic": "Performance",
+    "summary": "Found the 2027 release too slow to use.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1y5s9gh/adobe_photoshop_2027_is_excruciatingly_lag_to_the/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "mixed",
+    "topic": "Performance",
+    "summary": "Disabling the AI assistant resolved lag.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1y5s9gh/adobe_photoshop_2027_is_excruciatingly_lag_to_the/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Observed no lag across three computers.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1y5s9gh/adobe_photoshop_2027_is_excruciatingly_lag_to_the/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Reported no slowdown with many files open.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1thyi8q/photoshop_has_become_a_unusable_piece_of_software/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Reported processing very large pictures without major trouble.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1thyi8q/photoshop_has_become_a_unusable_piece_of_software/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "mixed",
+    "topic": "Performance",
+    "summary": "Had to turn off anti-aliasing on guides and paths to reduce lag.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1thyi8q/photoshop_has_become_a_unusable_piece_of_software/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Reported no lag on either Mac or Windows.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1thyi8q/photoshop_has_become_a_unusable_piece_of_software/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Reported good performance with daily use.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1thyi8q/photoshop_has_become_a_unusable_piece_of_software/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "negative",
+    "topic": "Performance",
+    "summary": "Resizing artboards was slow enough to resemble a freeze.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1thyi8q/photoshop_has_become_a_unusable_piece_of_software/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "negative",
+    "topic": "Performance",
+    "summary": "Saw cursor lag while painting feathered masks.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1thyi8q/photoshop_has_become_a_unusable_piece_of_software/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Reported smooth performance on an older MacBook Pro.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1thyi8q/photoshop_has_become_a_unusable_piece_of_software/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "negative",
+    "topic": "Reliability",
+    "summary": "Reported inconsistent performance despite powerful hardware.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1thyi8q/photoshop_has_become_a_unusable_piece_of_software/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "negative",
+    "topic": "Subscription",
+    "summary": "Planned to leave the photography plan after a price increase.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1pgocph/adobe_are_increasing_cost_of_photoshop_by_50/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "negative",
+    "topic": "Subscription",
+    "summary": "Said an early cancellation charge came as a surprise.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1fl19ef/is_photoshop_worth_it/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "negative",
+    "topic": "Subscription",
+    "summary": "Looked for alternatives after repeated subscription increases.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xzpuyw/ive_used_photoshop_for_decades_and_photocraft/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Brushes",
+    "summary": "Reported smoother performance with soft brushes than in PhotoCraft.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1xfw7od/photocraft_is_nuts/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Reported no comparable delays after years of PC use.",
+    "url": "https://www.reddit.com/r/photoshop/comments/1thyi8q/photoshop_has_become_a_unusable_piece_of_software/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "photoshop",
+    "sentiment": "positive",
+    "topic": "Retouching",
+    "summary": "Relied on generative fill often enough to stay with Photoshop.",
+    "url": "https://www.reddit.com/r/ArtCraftAI/comments/1ygeqi3/keeping_an_eye_on_photocraft_still_waiting_for/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "negative",
+    "topic": "Design systems",
+    "summary": "Struggled to keep Figma components in sync with newer code.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1whp0rr/those_with_a_figma_design_system_who_dont_touch/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "mixed",
+    "topic": "Prototyping",
+    "summary": "Used Figma for basic flows but moved complex prototypes to another tool.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1whp0rr/those_with_a_figma_design_system_who_dont_touch/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "positive",
+    "topic": "Collaboration",
+    "summary": "Started designs visually and used shared screens to align the team.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1whp0rr/those_with_a_figma_design_system_who_dont_touch/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "positive",
+    "topic": "Design systems",
+    "summary": "Kept Figma as the team’s design system reference while building in code.",
+    "url": "https://www.reddit.com/r/FigmaDesign/comments/1xunyp9/how_are_people_using_figma_these_days_solely_via/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "positive",
+    "topic": "Design systems",
+    "summary": "Enjoyed iterating on components in a shared library.",
+    "url": "https://www.reddit.com/r/FigmaDesign/comments/1xunyp9/how_are_people_using_figma_these_days_solely_via/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "positive",
+    "topic": "Visual editing",
+    "summary": "Used Figma for core design before handing off to Claude.",
+    "url": "https://www.reddit.com/r/FigmaDesign/comments/1xunyp9/how_are_people_using_figma_these_days_solely_via/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "positive",
+    "topic": "Visual editing",
+    "summary": "Enjoyed designing by hand every day.",
+    "url": "https://www.reddit.com/r/FigmaDesign/comments/1xunyp9/how_are_people_using_figma_these_days_solely_via/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "positive",
+    "topic": "Agent-assisted design",
+    "summary": "Used MCP to adjust layouts and components before refining them manually.",
+    "url": "https://www.reddit.com/r/FigmaDesign/comments/1xunyp9/how_are_people_using_figma_these_days_solely_via/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "negative",
+    "topic": "Prototyping",
+    "summary": "Stopped paying and moved UI work to Claude.",
+    "url": "https://www.reddit.com/r/FigmaDesign/comments/1xunyp9/how_are_people_using_figma_these_days_solely_via/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "positive",
+    "topic": "Visual editing",
+    "summary": "Drew icons by hand for control over fine details.",
+    "url": "https://www.reddit.com/r/FigmaDesign/comments/1xunyp9/how_are_people_using_figma_these_days_solely_via/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "positive",
+    "topic": "Design systems",
+    "summary": "Used MCP to bring components and tokens into Figma for documentation.",
+    "url": "https://www.reddit.com/r/FigmaDesign/comments/1xunyp9/how_are_people_using_figma_these_days_solely_via/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "mixed",
+    "topic": "Subscription",
+    "summary": "Liked designing in Figma but found managing its pricing difficult.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1w4fn7p/what_is_something_you_were_doing_a_year_ago_but/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "positive",
+    "topic": "Agent-assisted design",
+    "summary": "Edited frames generated by a coding agent.",
+    "url": "https://www.reddit.com/r/productdesign/comments/1y4dzga/designers_who_dropped_figma_or_cut_it_down_to/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "negative",
+    "topic": "Auto layout",
+    "summary": "Found tokens and auto layout poorly integrated.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1s9ir14/what_do_you_find_annoying_about_figma/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "negative",
+    "topic": "Branching",
+    "summary": "Struggled to merge changes across multiple branches.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1s9ir14/what_do_you_find_annoying_about_figma/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "negative",
+    "topic": "Branching",
+    "summary": "Reported high memory use with branches loaded.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1s9ir14/what_do_you_find_annoying_about_figma/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "negative",
+    "topic": "File export",
+    "summary": "Reported PDF text turning into vector outlines.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1s9ir14/what_do_you_find_annoying_about_figma/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "negative",
+    "topic": "Developer handoff",
+    "summary": "Could not reposition automatically placed annotations.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1s9ir14/what_do_you_find_annoying_about_figma/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "negative",
+    "topic": "Variables",
+    "summary": "Reported rounding problems when setting fractional values.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1s9ir14/what_do_you_find_annoying_about_figma/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "negative",
+    "topic": "Reliability",
+    "summary": "Experienced intermittent copy and paste failures.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1s9ir14/what_do_you_find_annoying_about_figma/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "positive",
+    "topic": "Auto layout",
+    "summary": "Found automatic layout dependable.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1s9ir14/what_do_you_find_annoying_about_figma/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "negative",
+    "topic": "Developer handoff",
+    "summary": "Found developer notes difficult to position around designs.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1s9ir14/what_do_you_find_annoying_about_figma/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "negative",
+    "topic": "Variables",
+    "summary": "Reported having to detach a color variable to adjust opacity.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1s9ir14/what_do_you_find_annoying_about_figma/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "negative",
+    "topic": "Visual editing",
+    "summary": "Found deeply nested layers cumbersome to reach.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1s9ir14/what_do_you_find_annoying_about_figma/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "negative",
+    "topic": "Branching",
+    "summary": "Reported waiting minutes for the merge window.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1s9ir14/what_do_you_find_annoying_about_figma/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "negative",
+    "topic": "Prototyping",
+    "summary": "Could not reuse overlays across pages.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1s9ir14/what_do_you_find_annoying_about_figma/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "negative",
+    "topic": "Performance",
+    "summary": "Reported slow page changes and freezes during component updates.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1s9ir14/what_do_you_find_annoying_about_figma/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "negative",
+    "topic": "Visual editing",
+    "summary": "Had to restore hidden controls to inspect colors in split screen.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1s9ir14/what_do_you_find_annoying_about_figma/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "mixed",
+    "topic": "Tables",
+    "summary": "Built flexible tables with slots and grids but wanted dedicated table controls.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1so4v74/what_would_make_you_switch_from_figma_to_another/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "positive",
+    "topic": "Tables",
+    "summary": "Found grids improved frequent table work.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1so4v74/what_would_make_you_switch_from_figma_to_another/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "negative",
+    "topic": "Prototyping",
+    "summary": "Switched to coding tools for more capable prototypes.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1so4v74/what_would_make_you_switch_from_figma_to_another/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "mixed",
+    "topic": "Collaboration",
+    "summary": "Retained Figma for collaboration after moving most work elsewhere.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1so4v74/what_would_make_you_switch_from_figma_to_another/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "positive",
+    "topic": "Visual editing",
+    "summary": "Used the canvas for most iteration before refining animations elsewhere.",
+    "url": "https://www.reddit.com/r/FigmaDesign/comments/1w4re2v/i_love_figma_but/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "negative",
+    "topic": "Subscription",
+    "summary": "Stopped using the editor over quirks and token costs.",
+    "url": "https://www.reddit.com/r/FigmaDesign/comments/1w4re2v/i_love_figma_but/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "mixed",
+    "topic": "Agent-assisted design",
+    "summary": "Liked the UI results from Figma Make but enjoyed the process less.",
+    "url": "https://www.reddit.com/r/FigmaDesign/comments/1w4re2v/i_love_figma_but/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "positive",
+    "topic": "Visual editing",
+    "summary": "Valued being able to realize designs and teach others to use the editor.",
+    "url": "https://www.reddit.com/r/FigmaDesign/comments/1w4re2v/i_love_figma_but/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "positive",
+    "topic": "Visual editing",
+    "summary": "Used the canvas for quick iterations alongside Claude.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1we3kzt/company_wants_a_figma_alternative/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "mixed",
+    "topic": "Visual editing",
+    "summary": "Still used the canvas for exploration but preferred Sketch.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1we3kzt/company_wants_a_figma_alternative/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "negative",
+    "topic": "Agent-assisted design",
+    "summary": "Preferred the design output of Magic Patterns.",
+    "url": "https://www.reddit.com/r/UXDesign/comments/1we3kzt/company_wants_a_figma_alternative/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "positive",
+    "topic": "Visual editing",
+    "summary": "Built a workflow for quickly updating and organizing designs.",
+    "url": "https://www.reddit.com/r/FigmaDesign/comments/1uru1b2/whats_one_figma_habit_that_instantly_tells_you/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "figma",
+    "sentiment": "positive",
+    "topic": "Auto layout",
+    "summary": "Cleaned up a disorganized design without rebuilding its layouts.",
+    "url": "https://www.reddit.com/r/FigmaDesign/comments/1uru1b2/whats_one_figma_habit_that_instantly_tells_you/",
+    "sampledAt": "2026-12-19"
+  }
+]

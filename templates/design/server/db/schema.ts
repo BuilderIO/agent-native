@@ -405,6 +405,23 @@ export const designFrameCaptures = table(
   ],
 );
 
+export const designFrameElementEdits = table(
+  "design_frame_element_edits",
+  {
+    id: text("id").primaryKey(),
+    designId: text("design_id")
+      .notNull()
+      .references(() => designs.id, { onDelete: "cascade" }),
+    frameId: text("frame_id").notNull(),
+    target: text("target").notNull(),
+    editedBy: text("edited_by").notNull(),
+    editedAt: text("edited_at").notNull(),
+  },
+  (row) => [
+    index("design_frame_element_edits_frame_idx").on(row.frameId, row.editedAt),
+  ],
+);
+
 export const designAppPreviews = table(
   "design_app_previews",
   {

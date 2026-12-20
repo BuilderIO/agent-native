@@ -1458,6 +1458,10 @@ export default {
     promoteCustomBlockMessage:
       "將自訂區塊「{{title}}」提升為可重複使用的原生 Analytics 應用程式碼。",
     fullScreen: "全螢幕",
+    viewData: "檢視資料",
+    panelViewLabel: "面板檢視",
+    chartView: "圖表",
+    dataView: "資料",
     refresh: "重新整理",
     refreshing: "正在重新整理...",
     updating: "更新中",

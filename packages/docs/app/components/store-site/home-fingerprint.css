@@ -1,0 +1,48 @@
+.home-print {
+  --home-print-width: min(96cqw, 158cqh);
+  --home-print-x: min(80%, 50% + 350px);
+  position: relative;
+  height: clamp(460px, 61svh, 680px);
+  overflow: clip;
+  container-type: size;
+  color: var(--b-text-primary);
+  mask-image: linear-gradient(
+    90deg,
+    transparent 28%,
+    var(--b-text-primary) 60%
+  );
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.home-print-canvas {
+  position: absolute;
+  top: 0;
+  left: var(--home-print-x);
+  display: block;
+  width: var(--home-print-width);
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -4%);
+  pointer-events: none;
+}
+
+.home-print-ink {
+  opacity: 0.34;
+}
+
+@media (max-width: 760px) {
+  .home-print {
+    --home-print-width: min(115cqw, 94cqh);
+    --home-print-x: 61%;
+    height: clamp(400px, 58svh, 536px);
+    mask-image: linear-gradient(var(--b-text-primary) 14%, transparent 70%);
+  }
+}
+
+@media (max-width: 760px) and (max-height: 700px) {
+  .home-print {
+    mask-image: linear-gradient(var(--b-text-primary) 10%, transparent 52%);
+  }
+}

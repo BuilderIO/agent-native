@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="field" x2=".85" y2="1">
+      <stop stop-color="#34BDFF"/>
+      <stop offset="1" stop-color="#3736C1"/>
+    </linearGradient>
+    <pattern id="check" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path fill="#FFF" d="M0 0h16v16H0z"/>
+      <path fill="#BCD7FF" d="M0 0h8v8H0zm8 8h8v8H8z"/>
+    </pattern>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#field)"/>
+  <rect x="11" y="11" width="34" height="34" rx="6" fill="url(#check)"/>
+  <rect x="21" y="21" width="32" height="32" rx="6" fill="#172973" stroke="#FFF" stroke-width="3"/>
+  <path fill="#5DF4CE" d="M37 25c-3 5-9 10-9 15a9 9 0 0 0 18 0c0-5-6-10-9-15Z"/>
+</svg>

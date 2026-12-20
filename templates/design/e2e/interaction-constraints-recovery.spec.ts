@@ -74,13 +74,21 @@ test("absolute-position constraint controls survive close, reopen, and reload", 
     .getByRole("treeitem", { name: "Album art", exact: true })
     .click();
   await expect.poll(() => app.selectedLayers()).toStrictEqual(["Album art"]);
-  await layers
-    .getByRole("treeitem", { name: "Play button", exact: true })
-    .click();
+  const play = layers.getByRole("treeitem", {
+    name: "Play button",
+    exact: true,
+  });
+  await play.click();
   await expect.poll(() => app.selectedLayers()).toStrictEqual(["Play button"]);
   await expect(horizontal).toHaveText("Right");
   await expect(vertical).toHaveText("Bottom");
 
+  // Reload reads the URL, which is updated after the layer highlight.
+  const playId = await play.getAttribute("data-layer-node-id");
+  if (!playId) throw new Error("Missing Play button layer ID");
+  await app.page.waitForURL(
+    (url) => url.searchParams.get("selection") === playId,
+  );
   await app.page.reload({ waitUntil: "domcontentloaded" });
   await expect(
     app.page.getByRole("button", { name: "Move", exact: true }),

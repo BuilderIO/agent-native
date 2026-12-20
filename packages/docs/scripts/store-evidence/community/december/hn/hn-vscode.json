@@ -1,0 +1,331 @@
+[
+  {
+    "date": "2026-12-15T11:14:21Z",
+    "url": "https://news.ycombinator.com/item?id=50903439",
+    "sentiment": "positive",
+    "summary": "Found the integrations useful and speed sufficient for most languages.",
+    "topic": "integrations"
+  },
+  {
+    "date": "2026-12-14T19:01:27Z",
+    "url": "https://news.ycombinator.com/item?id=50894988",
+    "sentiment": "negative",
+    "summary": "Switched to Fresh after years in VS Code and preferred the terminal workflow.",
+    "topic": "replacement"
+  },
+  {
+    "date": "2026-12-14T10:49:29Z",
+    "url": "https://news.ycombinator.com/item?id=50888142",
+    "sentiment": "positive",
+    "summary": "Reported gaining access to newer language features when switching.",
+    "topic": "languages"
+  },
+  {
+    "date": "2026-12-13T15:54:10Z",
+    "url": "https://news.ycombinator.com/item?id=50877839",
+    "sentiment": "negative",
+    "summary": "Left over restrictions on development container tooling.",
+    "topic": "licensing"
+  },
+  {
+    "date": "2026-12-08T07:20:48Z",
+    "url": "https://news.ycombinator.com/item?id=50805246",
+    "sentiment": "positive",
+    "summary": "Used DBCode to replace a separate database application.",
+    "topic": "extensions"
+  },
+  {
+    "date": "2026-12-07T18:11:07Z",
+    "url": "https://news.ycombinator.com/item?id=50798373",
+    "sentiment": "positive",
+    "summary": "Reported success running their server in a container.",
+    "topic": "remote"
+  },
+  {
+    "date": "2026-12-05T18:02:29Z",
+    "url": "https://news.ycombinator.com/item?id=50776064",
+    "sentiment": "mixed",
+    "summary": "Previously loved VS Code but moved to an agent-focused workspace.",
+    "topic": "replacement"
+  },
+  {
+    "date": "2026-12-03T21:41:54Z",
+    "url": "https://news.ycombinator.com/item?id=50752865",
+    "sentiment": "positive",
+    "summary": "Liked having several coding agents together through extensions.",
+    "topic": "extensions"
+  },
+  {
+    "date": "2026-11-30T18:38:53Z",
+    "url": "https://news.ycombinator.com/item?id=50703940",
+    "sentiment": "positive",
+    "summary": "Chose VS Code for reading code after finding IDEA too heavy.",
+    "topic": "performance"
+  },
+  {
+    "date": "2026-11-30T17:31:37Z",
+    "url": "https://news.ycombinator.com/item?id=50702941",
+    "sentiment": "positive",
+    "summary": "Now handles quick edits in VS Code instead of JetBrains tools.",
+    "topic": "editing"
+  },
+  {
+    "date": "2026-11-29T15:52:17Z",
+    "url": "https://news.ycombinator.com/item?id=50689091",
+    "sentiment": "positive",
+    "summary": "Recommended connecting a Claude or ChatGPT subscription.",
+    "topic": "ai"
+  },
+  {
+    "date": "2026-11-26T18:30:45Z",
+    "url": "https://news.ycombinator.com/item?id=50658116",
+    "sentiment": "negative",
+    "summary": "Moved local review work to Pyor.",
+    "topic": "replacement"
+  },
+  {
+    "date": "2026-11-21T08:59:02Z",
+    "url": "https://news.ycombinator.com/item?id=50587358",
+    "sentiment": "positive",
+    "summary": "Found it covered non-Java work without a paid upgrade.",
+    "topic": "languages"
+  },
+  {
+    "date": "2026-11-19T17:30:15Z",
+    "url": "https://news.ycombinator.com/item?id=50563137",
+    "sentiment": "negative",
+    "summary": "Reported slower performance with AI integration.",
+    "topic": "performance"
+  },
+  {
+    "date": "2026-11-16T23:06:41Z",
+    "url": "https://news.ycombinator.com/item?id=50524852",
+    "sentiment": "negative",
+    "summary": "Said quality had declined since starting with the first release.",
+    "topic": "updates"
+  },
+  {
+    "date": "2026-11-11T23:23:02Z",
+    "url": "https://news.ycombinator.com/item?id=50460403",
+    "sentiment": "negative",
+    "summary": "Felt a delay between deciding on a change and carrying it out.",
+    "topic": "performance"
+  },
+  {
+    "date": "2026-11-09T21:56:09Z",
+    "url": "https://news.ycombinator.com/item?id=50432818",
+    "sentiment": "negative",
+    "summary": "Found shell-based edits in the Claude integration harder to review than formatted diffs.",
+    "topic": "ai"
+  },
+  {
+    "date": "2026-11-09T17:08:19Z",
+    "url": "https://news.ycombinator.com/item?id=50428358",
+    "sentiment": "positive",
+    "summary": "Kept the editor for language-server navigation during code reviews.",
+    "topic": "navigation"
+  },
+  {
+    "date": "2026-11-08T20:26:32Z",
+    "url": "https://news.ycombinator.com/item?id=50416797",
+    "sentiment": "negative",
+    "summary": "Switched to Zed and was considering returning to PyCharm.",
+    "topic": "replacement"
+  },
+  {
+    "date": "2026-11-08T20:00:29Z",
+    "url": "https://news.ycombinator.com/item?id=50416577",
+    "sentiment": "negative",
+    "summary": "Could not get Vim motions to feel natural in the editor.",
+    "topic": "vim"
+  },
+  {
+    "date": "2026-11-08T12:18:19Z",
+    "url": "https://news.ycombinator.com/item?id=50412627",
+    "sentiment": "positive",
+    "summary": "Preferred GitLens diffs to a narrower terminal view.",
+    "topic": "review"
+  },
+  {
+    "date": "2026-11-08T03:06:14Z",
+    "url": "https://news.ycombinator.com/item?id=50410088",
+    "sentiment": "positive",
+    "summary": "Preferred VS Code to IntelliJ.",
+    "topic": "fit"
+  },
+  {
+    "date": "2026-11-05T19:32:14Z",
+    "url": "https://news.ycombinator.com/item?id=50383338",
+    "sentiment": "negative",
+    "summary": "Used it for simple edits but would have preferred another editor.",
+    "topic": "fit"
+  },
+  {
+    "date": "2026-11-05T15:51:12Z",
+    "url": "https://news.ycombinator.com/item?id=50380647",
+    "sentiment": "negative",
+    "summary": "Preferred running code-server on localhost.",
+    "topic": "replacement"
+  },
+  {
+    "date": "2026-11-05T15:09:42Z",
+    "url": "https://news.ycombinator.com/item?id=50380057",
+    "sentiment": "positive",
+    "summary": "Used a local Qwen model through the OpenAI-compatible integration.",
+    "topic": "ai"
+  },
+  {
+    "date": "2026-11-04T17:13:16Z",
+    "url": "https://news.ycombinator.com/item?id=50368566",
+    "sentiment": "positive",
+    "summary": "Preferred the diff tool when reviewing several tasks separately.",
+    "topic": "review"
+  },
+  {
+    "date": "2026-11-02T01:46:48Z",
+    "url": "https://news.ycombinator.com/item?id=50332081",
+    "sentiment": "negative",
+    "summary": "Found it harder to follow file changes and agent activity after updates.",
+    "topic": "ai"
+  },
+  {
+    "date": "2026-10-30T09:16:41Z",
+    "url": "https://news.ycombinator.com/item?id=50301474",
+    "sentiment": "positive",
+    "summary": "Valued being able to inspect diffs and commit directly.",
+    "topic": "review"
+  },
+  {
+    "date": "2026-10-26T22:37:37Z",
+    "url": "https://news.ycombinator.com/item?id=50252115",
+    "sentiment": "positive",
+    "summary": "Used Pyrefly successfully in the editor and continuous integration.",
+    "topic": "python"
+  },
+  {
+    "date": "2026-10-24T10:46:15Z",
+    "url": "https://news.ycombinator.com/item?id=50220000",
+    "sentiment": "positive",
+    "summary": "Could follow a branch through code as easily as in Vim.",
+    "topic": "navigation"
+  },
+  {
+    "date": "2026-10-19T15:36:36Z",
+    "url": "https://news.ycombinator.com/item?id=50153727",
+    "sentiment": "positive",
+    "summary": "Found remote features mature enough to replace much of their Vim use.",
+    "topic": "remote"
+  },
+  {
+    "date": "2026-10-15T05:15:56Z",
+    "url": "https://news.ycombinator.com/item?id=50099458",
+    "sentiment": "negative",
+    "summary": "Wanted better Vim support for manual editing.",
+    "topic": "vim"
+  },
+  {
+    "date": "2026-10-10T14:03:20Z",
+    "url": "https://news.ycombinator.com/item?id=50033125",
+    "sentiment": "positive",
+    "summary": "Used the diff and Git tools to inspect, stage, commit and publish changes.",
+    "topic": "versioning"
+  },
+  {
+    "date": "2026-10-10T04:17:45Z",
+    "url": "https://news.ycombinator.com/item?id=50029509",
+    "sentiment": "positive",
+    "summary": "Switched after seeing better performance and lower memory use.",
+    "topic": "performance"
+  },
+  {
+    "date": "2026-10-08T21:42:14Z",
+    "url": "https://news.ycombinator.com/item?id=50012746",
+    "sentiment": "negative",
+    "summary": "Found a terminal and Neovim more productive.",
+    "topic": "productivity"
+  },
+  {
+    "date": "2026-10-06T17:00:53Z",
+    "url": "https://news.ycombinator.com/item?id=49981184",
+    "sentiment": "positive",
+    "summary": "Switched to avoid the overhead of IntelliJ on a large Java codebase.",
+    "topic": "performance"
+  },
+  {
+    "date": "2026-10-06T16:39:39Z",
+    "url": "https://news.ycombinator.com/item?id=49980915",
+    "sentiment": "positive",
+    "summary": "Found the editor lightweight even with many plugins installed.",
+    "topic": "performance"
+  },
+  {
+    "date": "2026-10-06T15:46:53Z",
+    "url": "https://news.ycombinator.com/item?id=49980244",
+    "sentiment": "positive",
+    "summary": "Found it sufficient for reading code.",
+    "topic": "editing"
+  },
+  {
+    "date": "2026-10-06T13:25:14Z",
+    "url": "https://news.ycombinator.com/item?id=49978103",
+    "sentiment": "negative",
+    "summary": "Preferred Rider for .NET work even after adding ReSharper to VS Code.",
+    "topic": "languages"
+  },
+  {
+    "date": "2026-10-06T12:36:54Z",
+    "url": "https://news.ycombinator.com/item?id=49977501",
+    "sentiment": "positive",
+    "summary": "Found Claude integration better than in IDEA or Rider.",
+    "topic": "ai"
+  },
+  {
+    "date": "2026-10-05T14:24:03Z",
+    "url": "https://news.ycombinator.com/item?id=49965313",
+    "sentiment": "positive",
+    "summary": "Was satisfied with automatic model selection.",
+    "topic": "ai"
+  },
+  {
+    "date": "2026-10-03T07:02:38Z",
+    "url": "https://news.ycombinator.com/item?id=49941993",
+    "sentiment": "positive",
+    "summary": "Relied on the built-in workflow for opening development containers.",
+    "topic": "containers"
+  },
+  {
+    "date": "2026-10-02T12:59:59Z",
+    "url": "https://news.ycombinator.com/item?id=49933068",
+    "sentiment": "positive",
+    "summary": "Stayed with Copilot Chat to keep a familiar editing environment.",
+    "topic": "interface"
+  },
+  {
+    "date": "2026-10-01T21:42:37Z",
+    "url": "https://news.ycombinator.com/item?id=49927402",
+    "sentiment": "positive",
+    "summary": "Was impressed by Pendant running in the editor.",
+    "topic": "extensions"
+  },
+  {
+    "date": "2026-09-24T19:06:42Z",
+    "url": "https://news.ycombinator.com/item?id=49835426",
+    "sentiment": "positive",
+    "summary": "Praised Remote after using it since launch.",
+    "topic": "remote"
+  },
+  {
+    "date": "2026-09-24T03:23:19Z",
+    "url": "https://news.ycombinator.com/item?id=49825842",
+    "sentiment": "negative",
+    "summary": "Moved to other editors after tiring of frequent warnings.",
+    "topic": "interface"
+  },
+  {
+    "date": "2026-09-24T00:54:34Z",
+    "url": "https://news.ycombinator.com/item?id=49824802",
+    "sentiment": "negative",
+    "summary": "Replaced VS Code with VSCodium.",
+    "topic": "replacement"
+  }
+]

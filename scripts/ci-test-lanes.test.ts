@@ -172,28 +172,31 @@ void test("includes disk-referenced CLI tests for Core source and launcher chang
   assert.equal(requiresFullCoreFastTests(["packages/core/package.json"]), true);
 });
 
-test("installs dynamic template dependencies only on lanes that load the templates", () => {
-  const files = [
-    ...catalogContractCoreSpecs(["packages/docs/app/routes/apps._index.tsx"]),
-    "src/agent/tool-search.benchmark.spec.ts",
-    "src/example.test.ts",
+void test("installs the workspace for Core lanes and keeps package-only lanes filtered", () => {
+  const specs = [
+    "src/vite/client.spec.ts",
+    "src/mcp/directory-template-profiles.spec.ts",
   ];
   const lanes = partitionWeighted(
-    [],
-    files.length,
-    files.length,
+    pkgs(["mail", 200]),
+    3,
+    2,
     undefined,
-    weighTests("packages/core", files, null),
+    weighTests("packages/core", specs, null),
   );
-  assert.ok(files.includes("src/action-conformance-inventory.spec.ts"));
+
+  assert.equal(lanes.length, 3);
+  assert.deepEqual(
+    lanes.flatMap((lane) => lane.coreFiles ?? []).sort(),
+    [...specs].sort(),
+  );
   for (const lane of lanes) {
-    const file = lane.coreFiles?.[0];
-    assert.equal(
-      lane.installFilter.split(" ").includes("{templates/*}..."),
-      file !== "src/example.test.ts",
-      file,
-    );
-    assert.deepEqual(lane.packages, []);
+    if (lane.coreShard) {
+      assert.equal(lane.installFilter, "", lane.coreFiles?.join(", "));
+    } else {
+      assert.deepEqual(lane.packages, ["mail"]);
+      assert.equal(lane.installFilter, "{.} mail...");
+    }
   }
 });
 

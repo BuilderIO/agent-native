@@ -113,6 +113,26 @@ test("runs a single pass when nothing selected prerenders", () => {
   );
 });
 
+test("deals each heavy app to a different shard", () => {
+  const names = [
+    "@agent-native/docs",
+    "a",
+    "b",
+    "content",
+    "dispatch",
+    "slides",
+    "z",
+  ];
+  assert.deepEqual(
+    [2, 3, 4].map((index) =>
+      shardNames(names, { index, total: 4 }).filter((n) =>
+        ["content", "dispatch", "slides"].includes(n),
+      ),
+    ),
+    [["content"], ["dispatch"], ["slides"]],
+  );
+});
+
 test("refuses missing or malformed workspace filters", () => {
   assert.throws(() => parseWorkspaceFilters(undefined), /--full/);
   assert.throws(() => parseWorkspaceFilters('{"a":1}'), /JSON array/);

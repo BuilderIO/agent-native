@@ -29,6 +29,20 @@ function assetsBlockOf(headers: string): string {
 }
 
 describe("Docs SSR cache key wrapper", () => {
+  it.each([
+    "/apps/",
+    "/ja-jp/apps/_.data",
+    "/apps/mods/",
+    "/fr-fr/apps/mods.data",
+    "/apps/mods/_.data",
+  ])("varies the Store response by its filters at %s", (pathname) => {
+    const headers = new Headers();
+    applyDocsSsrCacheKeyHeaders(headers, { pathname });
+    expect(headers.get("netlify-vary")).toBe(
+      "query=_routes|index|preview|appsCutover|tab|app|mod|category|q",
+    );
+  });
+
   afterEach(() => {
     vi.unstubAllEnvs();
   });
@@ -56,6 +70,8 @@ describe("Docs SSR cache key wrapper", () => {
     "/docs/desktop/",
     "/es-es/docs/mods.data",
     "/apps/store/figcraft/_.data",
+    "/fr-fr/apps/mods/figcraft-classic-tools.data",
+    "/apps/mods/pdfcraft-compare-ocr/",
   ])("separates public 404s and Store previews for %s", (pathname) => {
     vi.stubEnv("NETLIFY", "true");
     const headers = new Headers({ "netlify-vary": "query=_routes|index" });

@@ -1,0 +1,18 @@
+{
+  "photoshop": {
+    "medianMs": 1420.067,
+    "minMs": 1318.591,
+    "maxMs": 1469.62
+  },
+  "photocraft": {
+    "medianMs": 5591.0,
+    "minMs": 5470.0,
+    "maxMs": 5696.0
+  },
+  "export": {
+    "pixels": 8640000,
+    "different": 5289721,
+    "over8": 0,
+    "maxDelta": 2
+  }
+}

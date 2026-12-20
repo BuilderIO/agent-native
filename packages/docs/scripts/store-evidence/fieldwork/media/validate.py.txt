@@ -1,0 +1,55 @@
+import json,subprocess as sp,glob,array,xml.etree.ElementTree as ET,hashlib,statistics as st
+def decode(f,*args):
+ return sp.check_output(['ffmpeg','-xerror','-v','error','-i',f,*args,'-'])
+def rgb(f):return decode(f,'-pix_fmt','rgb24','-f','rawvideo')
+def pcm(f):return array.array('f',decode(f,'-ac','1','-ar','48000','-f','f32le'))
+def pitches(f):
+ x=ET.parse(f)
+ assert len(x.findall('.//measure'))==8
+ assert len(x.findall('.//note[type="quarter"]'))==32
+ return [12*int(p.findtext('octave'))+'C D EF G A B'.index(p.findtext('step'))+int(p.findtext('alter','0')) for p in x.findall('.//pitch')]
+def probe(f):return json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',f]))['streams'][0]
+def white(b):return sum(v>200 for v in b[283*1920+1::3])
+def colors(b):
+ row=b[165*1920:166*1920]
+ return [sum(g>160 and g-r>80 for r,g in zip(row[::3],row[1::3])),sum(r>200 and r-g>55 for r,g in zip(row[::3],row[1::3]))]
+src=pcm('Tide.wav')
+out={}
+for i in range(1,4):
+ f=f'daw-{i}.wav'
+ s=probe(f)
+ assert (s['codec_name'],s['sample_rate'],s['channels'])==('pcm_f32le','48000',2)
+ buf=pcm(f);a=src;b=buf[96000:480000]
+ assert len(b)==384000 and max(map(abs,buf[:96000]))<.0001 and max(map(abs,buf[480000:]))<.0001
+ corr=sum(x*y for x,y in zip(a,b))/(sum(x*x for x in a)*sum(y*y for y in b))**.5
+ print(f,corr,flush=True)
+ assert corr>.99
+ out[f]={'alignment_samples':96000,'correlation':corr,'samples':len(buf),'tail_samples':len(buf)-480000}
+ f=f'score-{i}.musicxml'
+ assert pitches(f)==[x+2 for x in pitches('Tide.musicxml')]
+ png=rgb(f'score-{i}-1.png')
+ assert min(png)<50 and max(png)>240
+ out[f]={'shift':2,'notes':32,'engraved':True}
+ f=f'soundcraft-web-0.21.0-{i}.wav'
+ s=probe(f)
+ assert (s['codec_name'],s['sample_rate'],s['channels'])==('pcm_s24le','48000',2)
+ buf=pcm(f);lag=len(buf)-len(src)
+ assert abs(lag-96000)<1000 and max(map(abs,buf[:lag]))<0.0001
+ a,b=src,buf[lag:]
+ corr=sum(x*y for x,y in zip(a,b))/(sum(x*x for x in a)*sum(y*y for y in b))**.5
+ print(f,lag,corr,flush=True)
+ assert corr>.99
+ out[f]={'silence_samples':lag,'correlation':corr,'samples':len(buf)}
+ for f in [f'hyper-{i}.mp4',f'effectcraft-web-0.26.0-{i}-frame.png']:
+  s=probe(f);assert (s['width'],s['height'])==(640,360)
+  data=rgb(f);n=640*360*3
+  frames=96 if f.endswith('mp4') else 1
+  assert len(data)==frames*n
+  if frames>1:assert s['avg_frame_rate']=='24/1' and float(s['duration'])==4 and s['codec_name']=='h264'
+  for j in range(frames):
+   b=data[j*n:(j+1)*n];assert min(colors(b))>90 and white(b)>150,(f,j,colors(b),white(b))
+  out[f]={'decoded_frames':frames,'colors_and_title':True}
+ assert '1-thread pool' in json.load(open(f'stock-{i}.json'))['mp4Error']
+for f in sorted(glob.glob('*.mov')+glob.glob('single-*.mp4')):
+ out[f]=sp.check_output(['python3','verify.py',f],text=True).strip()
+json.dump(out,open('validation.json','w'),indent=2)

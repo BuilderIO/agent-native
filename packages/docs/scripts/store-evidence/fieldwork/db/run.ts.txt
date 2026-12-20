@@ -1,0 +1,56 @@
+import {launch,urls} from './probe.ts'
+import fs from 'node:fs'
+const b=await launch(), read=f=>fs.readFileSync('fixtures/'+f,'utf8').trim()
+const samples=Number(process.env.REPEATS||3)
+const fx={drawdb:'schema.sql',dbdiagram:'schema.dbml',graphviz:'checkout.dot',mermaid:'checkout.mmd',excalidraw:'board.json',tldraw:'board.json'}
+async function trial(n,i){
+ const ctx=await b.newContext({viewport:{width:1440,height:900},locale:'en-US'})
+ const p=await ctx.newPage(),path='runs/'+n+'-'+i
+ p.setDefaultTimeout(11000)
+ const start=performance.now(), r:any={n,i,date:new Date(),url:urls[n],browser:b.version(),fixture:fx[n],status:'blocked'}
+ const exact=s=>p.getByText(s,{exact:true}).first(),click=s=>exact(s).click(),wait=ms=>p.waitForTimeout(ms)
+ const key=s=>p.keyboard.press(s),mouse=(x,y)=>p.mouse.click(x,y)
+ try{
+ if(n==='dbdiagram')await p.addInitScript(()=>{const proto=CanvasRenderingContext2D.prototype, original=proto.fillText;window.rendered=new Set();proto.fillText=function(...a){original.apply(this,a);if(this.canvas.width>600)window.rendered.add(a[0])}})
+ await p.goto(urls[n],{waitUntil:'domcontentloaded',timeout:35000})
+ const board=fx[n]==='board.json',gate=!fx[n]
+ if(gate)await p.getByText(/Log in or Sign up|Sign up free or log in|Log in or sign up to/i).first().waitFor()
+ else if(board)await p.locator(n==='tldraw'?'.tl-canvas':'canvas.interactive').first().waitFor()
+ else if(n==='drawdb'){await click('PostgreSQL');await click('Continue');await click('Import from SQL');await click('Create');await click('Upload file');await p.locator('input[type=file]').first().waitFor({state:'attached'})}
+ else await p.locator(n==='graphviz'?'.ace_content':'.monaco-editor .view-lines').first().waitFor()
+ r.setupMs=Math.round(performance.now()-start)
+ await wait(2100)
+ if(n==='dbdiagram'&&await p.getByText(/New: Architecture/).first().isVisible())await mouse(995,132)
+ if(n==='mermaid'&&await exact('Stay in mermaid.live').isVisible())await click('Stay in mermaid.live')
+ await wait(400)
+ if(gate){r.reason='Authentication required';return}
+ const input=read(fx[n])
+ if(!board&&n!=='drawdb'){const editor=p.locator('.ace_content,.monaco-editor .view-lines,.cm-content').first();await editor.click({position:{x:18,y:10}});await key('ControlOrMeta+a')}
+ const t=performance.now()
+ if(board){
+ for(const [label,x,y] of JSON.parse(input)){await key('t');await mouse(x,y);await wait(100);await p.keyboard.insertText(label);await key('Escape');await key('Escape')}
+ for(const x of [445,750]){await key('a');await p.mouse.move(x,397);await p.mouse.down();await p.mouse.move(x+160,397,{steps:10});await p.mouse.up();await key('Escape')}
+ await mouse(700,610)
+ }else{
+ if(n==='drawdb')await p.locator('input[type=file]').last().setInputFiles('fixtures/schema.sql');else if(n!=='dbdiagram')await p.keyboard.insertText(input);else await p.evaluate(input=>{const data=new DataTransfer();data.setData('text/plain',input);document.activeElement.dispatchEvent(new ClipboardEvent('paste',{clipboardData:data,bubbles:true,cancelable:true}))},input)
+ if(n==='drawdb'){await click('Import');await p.waitForFunction(()=>document.body.innerText.includes('Relationships (1)')&&document.body.innerText.includes('Tables (2)'),null,{polling:30})}
+ if(n==='dbdiagram')await p.waitForFunction(()=>['authors','books','author_id'].every(x=>window.rendered.has(x)),null,{polling:40})
+ if(['mermaid','graphviz'].includes(n))await p.waitForFunction(()=>Array.from(document.querySelectorAll('svg')).some(s=>['Order','Stock','Ship','Refund','available','sold out'].every(x=>s.textContent.includes(x))&&s.getBoundingClientRect().width>100),null,{polling:30})
+ }
+ r.actionMs=Math.round(performance.now()-t)
+ await wait(1200);await key('Escape');await wait(600)
+ await p.screenshot({path:path+'.png'})
+ if(board){
+ await p.reload({waitUntil:'domcontentloaded'});await wait(3400)
+ await p.screenshot({path:path+'-reload.png'})
+ r.labels=await p.evaluate(()=>document.querySelectorAll('.tl-shape').length||JSON.parse(localStorage.getItem('excalidraw')||'[]').filter(x=>!x.isDeleted).map(x=>x.text))
+ }
+ r.status='inspect'
+ }catch(e){r.reason=e.message.slice(0,350)}
+ finally{
+ r.build=await p.evaluate(()=>[document.title,...performance.getEntriesByType('resource').map(x=>x.name.split('?')[0]).filter(x=>/\.js(\.br)?$/.test(x)&&!(/analytics|recaptcha|tracking|sentry|chargebee|segment|googletag|pixel/.test(x))).slice(0,5)]).catch(()=>[])
+ if(r.status==='blocked')await p.screenshot({path:path+'.png'}).catch(()=>{})
+ fs.writeFileSync(path+'.json',JSON.stringify(r,null,2));console.log(n,i,r.actionMs,r.labels,r.reason?.slice(0,160));await ctx.close()
+ }}
+for(let i=1;i<=samples;i++)await Promise.all((process.argv.length>2?process.argv.slice(2):Object.keys(fx)).map(n=>trial(n,i)))
+await b.close()

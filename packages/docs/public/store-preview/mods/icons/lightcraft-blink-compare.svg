@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="lc-blink-bg" x1="10" y1="2" x2="54" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2FB3C9"/>
+      <stop offset="1" stop-color="#1B4F8A"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#lc-blink-bg)"/>
+  <rect x="8" y="14" width="24" height="30" rx="5" fill="#FFFFFF"/>
+  <rect x="32" y="20" width="24" height="30" rx="5" fill="#0F2E52" stroke="#FFFFFF" stroke-width="3"/>
+  <path fill="#7CC8E8" d="M11 40l7-8 5 5 6-9v15a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2z"/>
+  <path fill="#B8F25B" d="M35 46l7-8 5 5 6-9v10a2 2 0 0 1-2 2H37a2 2 0 0 1-2-2z"/>
+  <circle cx="17" cy="23" r="3" fill="#F5B83D"/>
+  <path stroke="#F5B83D" stroke-width="3" stroke-linecap="round" d="M44 8v4m8-1-2 3m-14-3 2 3"/>
+</svg>

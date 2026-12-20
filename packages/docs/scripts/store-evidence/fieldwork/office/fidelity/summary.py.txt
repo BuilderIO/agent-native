@@ -1,0 +1,22 @@
+from check import *
+from collections import Counter
+assert len(results)==60
+stages=['imported','saved','reopened']
+labels={
+'X':'SUM|AVERAGE|MIN|MAX|Variance|Product|Rounded ratio|IF threshold|COUNT|MEDIAN|Net subtotals|Absolute difference|Running SUM|MOD|INT|POWER|COUNTIF|SUMIF|Weighted margin|Rounded mean'.split('|'),
+'W':'Plain paragraphs|Heading levels|Nested bullets|Order table|Bold and italic|Line break|Page break|Tab stop|External link|Unicode|Strike and underline|Subscript|Center alignment|Right alignment and table|Heading and bullets|Bookmark|Blank paragraph|Highlight|Left indent|Two tables'.split('|'),
+'P':'Attendance text|Bar shapes|Arrow|Bullets|Mixed runs|Centered metric|Ellipse and triangle|Speaker notes|Rotation|Regional table|Roster table|Line chart|Pie chart|Transparency|Unicode|Multiline amount|Hyperlink|Highlight and underline|Shapes and notes|Roadmap columns'.split('|')}
+rows=[];totals={}
+for f,v in results.items():
+ assert v['inputs']=={}
+ label=labels[f[0]][int(f[1:3])-1]
+ scores=['skip' if t not in v else 'fail' if v[t] else 'pass' for t in stages]
+ keys=sorted({k.split('.',1)[-1] for t in stages for k in v.get(t,{})})
+ rows.append([f,label,*scores,', '.join(keys)])
+for app,c in [('GridCraft','X'),('WordCraft','W'),('DeckCraft','P')]:
+ subset=[r for r in rows if r[0].startswith(c)]
+ totals[app]={s:dict(Counter(r[i+2] for r in subset)) for i,s in enumerate(stages)}
+with open('replay.csv','w',newline='') as file:
+ w=csv.writer(file);w.writerow(['file','case','unedited export','edited save','fresh reopen export','differences']);w.writerows(rows)
+json.dump(totals,open('totals.json','w'),indent=2)
+print(totals)

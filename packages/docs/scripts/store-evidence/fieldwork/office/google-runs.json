@@ -1,0 +1,114 @@
+[
+  {
+    "app": "Google Docs",
+    "trial": 1,
+    "method": "menu",
+    "passed": false,
+    "ms": null
+  },
+  {
+    "app": "Google Docs",
+    "trial": 2,
+    "method": "menu",
+    "passed": true,
+    "ms": 2013
+  },
+  {
+    "app": "Google Docs",
+    "trial": 3,
+    "method": "menu",
+    "passed": false,
+    "ms": null
+  },
+  {
+    "app": "Google Docs",
+    "trial": 4,
+    "method": "menu",
+    "passed": true,
+    "ms": 2074
+  },
+  {
+    "app": "Google Docs",
+    "trial": 5,
+    "method": "menu",
+    "passed": false,
+    "ms": null
+  },
+  {
+    "app": "Google Docs",
+    "trial": 6,
+    "method": "menu",
+    "passed": false,
+    "ms": null
+  },
+  {
+    "app": "Google Docs",
+    "trial": 7,
+    "method": "menu",
+    "passed": false,
+    "ms": null
+  },
+  {
+    "app": "Google Docs",
+    "trial": 8,
+    "method": "search",
+    "passed": true,
+    "ms": 2338
+  },
+  {
+    "app": "Google Docs",
+    "trial": 9,
+    "method": "search",
+    "passed": true,
+    "ms": 2501
+  },
+  {
+    "app": "Google Docs",
+    "trial": 10,
+    "method": "search",
+    "passed": false,
+    "ms": null
+  },
+  {
+    "app": "Google Docs",
+    "trial": 11,
+    "method": "search",
+    "passed": false,
+    "ms": null
+  },
+  {
+    "app": "Google Docs",
+    "trial": 12,
+    "method": "search",
+    "passed": false,
+    "ms": null
+  },
+  {
+    "app": "Google Sheets",
+    "trial": 1,
+    "method": "fill",
+    "passed": true,
+    "ms": 2662
+  },
+  {
+    "app": "Google Sheets",
+    "trial": 2,
+    "method": "fill",
+    "passed": true,
+    "ms": 2682
+  },
+  {
+    "app": "Google Sheets",
+    "trial": 3,
+    "method": "fill",
+    "passed": true,
+    "ms": 2664
+  },
+  {
+    "app": "Google Sheets",
+    "trial": 4,
+    "method": "fill",
+    "passed": true,
+    "ms": 2662
+  }
+]

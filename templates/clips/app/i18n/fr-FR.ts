@@ -1826,6 +1826,10 @@ const messages = {
     editLabel: "Edit clip title (Localisé)",
   },
   chapterList: {
+    intro: "Introduction",
+    copyChapters: "Copier les chapitres",
+    loopSelection: "Lire en boucle",
+    stopLoop: "Arrêter la boucle",
     add: "Ajouter des chapitres",
     editLabel: "Modifier les chapitres",
     placeholder: "0:00 Introduction\n1:30 Section suivante",

@@ -140,7 +140,10 @@ already sent stands: after a silent hold it is dropped unless a word in it was
 said where the detector heard possible speech. A Whisper stop that fails or
 stalls ends as a provider error that offers the text so far, never as no
 speech. A Whisper dictation opens the mic before its model loads, so words
-said meanwhile are kept. Each dictation logs one `[vad]` line with the verdict
+said meanwhile are kept, and its start returns without waiting for the load.
+A key released before the model is ready still gets the whole recording
+transcribed once it is: the stop waits up to 20 s for the load, then for the
+worker to catch up. Each dictation logs one `[vad]` line with the verdict
 and one `[dictation]` line with `press_to_first_audio_ms`, the time from key
 press to the first mic audio (`none` when no key press started it).
 

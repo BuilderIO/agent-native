@@ -127,12 +127,7 @@ export function Scrubber(props: ScrubberProps) {
     (comments ?? []).forEach((c) => {
       const key = timelineMarkerMs(c.videoTimestampMs);
       const list = map.get(key) ?? [];
-      list.push({
-        id: c.id,
-        content: c.content,
-        authorEmail: c.authorEmail,
-        authorName: c.authorName,
-      });
+      list.push(c);
       map.set(key, list);
     });
     return map;

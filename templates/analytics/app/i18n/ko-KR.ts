@@ -1424,6 +1424,10 @@ export default {
     promoteCustomBlockMessage:
       '사용자 지정 블록 "{{title}}"을 재사용 가능한 네이티브 Analytics 앱 코드로 승격합니다.',
     fullScreen: "전체 화면",
+    viewData: "데이터 보기",
+    panelViewLabel: "패널 보기",
+    chartView: "차트",
+    dataView: "데이터",
     refresh: "새로고침",
     refreshing: "새로고침 중...",
     updating: "업데이트 중",

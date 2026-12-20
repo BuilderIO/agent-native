@@ -492,6 +492,10 @@ describe("VideoPlayer playback", () => {
   });
 
   it("keeps an active marker hover preview above the playback comment", () => {
+    const frame = {
+      url: "https://cdn.builder.io/api/v1/image/clip",
+      name: "Frame",
+    };
     act(() => {
       root.render(
         <TooltipProvider>
@@ -507,6 +511,7 @@ describe("VideoPlayer playback", () => {
               {
                 id: "comment-active",
                 content: "This is active.",
+                attachments: [frame],
                 videoTimestampMs: 1_000,
               },
             ]}
@@ -532,6 +537,13 @@ describe("VideoPlayer playback", () => {
     );
     expect(hoverPreview).not.toBeNull();
     expect(playbackComment).not.toBeNull();
+    for (const preview of [hoverPreview, playbackComment]) {
+      expect(
+        preview
+          ?.querySelector("[data-review-composer-image] img")
+          ?.getAttribute("src"),
+      ).toBe(frame.url);
+    }
     expect(hoverPreview?.className).toContain("z-50");
     expect(playbackComment?.className).toContain("z-40");
     expect(getPlayerControls().className).toContain("z-20");

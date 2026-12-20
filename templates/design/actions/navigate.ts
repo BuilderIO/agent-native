@@ -136,6 +136,12 @@ export default defineAction({
         .describe(
           "With view=list: filter Design home by this text (case-insensitive match on design titles)",
         ),
+      copyLiveFrame: z
+        .boolean()
+        .optional()
+        .describe(
+          "With view=editor on an app design: copy the live frame (it can't be edited) so the copy can be changed. The copy appears on the canvas a few seconds later; find it with get-design-snapshot.",
+        ),
       intent: navigationIntentSchema,
     })
     .superRefine((args, ctx) => {
@@ -200,6 +206,7 @@ export default defineAction({
     if (args.templateId) nav.templateId = args.templateId;
     if (args.path) nav.path = args.path;
     if (args.search) nav.search = args.search;
+    if (args.copyLiveFrame) nav.copyLiveFrame = true;
     await writeAppStateForCurrentTab("navigate", nav);
     return `Navigating to ${args.view || args.path}${
       args.designId ? ` (design: ${args.designId})` : ""

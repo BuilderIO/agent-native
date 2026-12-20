@@ -1,0 +1,31 @@
+{
+  "utc": "2026-12-19T20:28:54.673Z",
+  "browser": "159.0.8154.6",
+  "cpu": "Apple M4 Max",
+  "trials": [
+    {
+      "name": "OpenPencil",
+      "id": "pass",
+      "trial": 0,
+      "diff": 1033
+    },
+    {
+      "name": "FigCraft",
+      "id": "pass",
+      "trial": 0,
+      "diff": 9451
+    },
+    {
+      "name": "FigCraft",
+      "id": "pass",
+      "trial": 1,
+      "diff": 9451
+    },
+    {
+      "name": "OpenPencil",
+      "id": "pass",
+      "trial": 1,
+      "diff": 1033
+    }
+  ]
+}

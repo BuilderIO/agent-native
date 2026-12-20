@@ -8,6 +8,7 @@ import { and, eq, inArray } from "drizzle-orm";
 import {
   afterAll,
   afterEach,
+  assert,
   beforeAll,
   describe,
   expect,
@@ -314,6 +315,159 @@ async function seedStaleBuilderTopicsSnapshot(rowCount = 2) {
 
   return { databaseId, databaseDocId, sourceId, fieldId, rows, now };
 }
+
+it("matches current local URLs after attaching details, reloading and editing a row", async () => {
+  const db = getDb();
+  const now = new Date().toISOString();
+  const { default: attach } =
+    await import("./attach-content-database-source.js");
+  const { getContentDatabaseResponse } = await import("./_database-utils.js");
+  const { default: suggest } = await import("./suggest-source-join-key.js");
+  const stamp = { ownerEmail: OWNER, createdAt: now, updatedAt: now };
+  async function seedTable(
+    databaseId: string,
+    columns: string[],
+    rows: [string, string, number | string][],
+  ) {
+    const documentId = databaseId + "-page";
+    await db
+      .insert(schema.documents)
+      .values({ ...stamp, id: documentId, title: databaseId });
+    await db
+      .insert(schema.contentDatabases)
+      .values({ ...stamp, id: databaseId, documentId, title: databaseId });
+    await db.insert(schema.documentPropertyDefinitions).values(
+      columns.map((id, position) => ({
+        ...stamp,
+        id,
+        name: id,
+        databaseId,
+        position,
+        type: id === "signups" ? "number" : "text",
+        visibility: "always_show",
+        optionsJson: "{}",
+      })),
+    );
+    for (const [position, [title, url, value]] of rows.entries()) {
+      const id = databaseId + title;
+      await db.insert(schema.documents).values({ ...stamp, id, title });
+      await db.insert(schema.contentDatabaseItems).values({
+        ...stamp,
+        databaseId,
+        documentId: id,
+        id: id + "-item",
+        position,
+      });
+      await db.insert(schema.documentPropertyValues).values(
+        columns.map((propertyId, index) => ({
+          ...stamp,
+          id: id + propertyId,
+          documentId: id,
+          propertyId,
+          valueJson: JSON.stringify(index ? value : url),
+        })),
+      );
+    }
+  }
+  await seedTable(
+    "articles",
+    ["url", "notes"],
+    [
+      ["Alpha", "https://example.org/blog/alpha", "Draft"],
+      ["Beta", "/blog/beta", "Review"],
+      ["Gamma", "/blog/gamma", "Ready"],
+    ],
+  );
+  await seedTable(
+    "counts",
+    ["path", "signups"],
+    [
+      ["Third", "/blog/gamma", 33],
+      ["First", "/blog/alpha", 11],
+      ["Second", "/blog/beta", 22],
+    ],
+  );
+  await asOwner(async () => {
+    const databaseId = "articles";
+    const read = () =>
+      getContentDatabaseResponse(databaseId, { limit: 10, offset: 0 });
+    const match = () =>
+      suggest.run({
+        databaseId,
+        candidateSourceType: "local-table",
+        candidateSourceTable: "counts",
+        sampleLimit: 10,
+      });
+    const { suggestion } = await match();
+    assert.isOk(suggestion);
+    expect(suggestion.primary.keyField).toBe("url");
+    await attach.run({
+      databaseId,
+      sourceType: "local-table",
+      sourceTable: "counts",
+      relationshipMode: "details",
+      join: suggestion,
+      limit: 1,
+      offset: 0,
+    });
+    const connected = await read();
+    expect(connected.source?.sourceType).toBe("mock-local");
+    expect(connected.source?.rows[0]?.sourceValues).toEqual({});
+    const details = connected.sources?.find(
+      (source) => source.sourceTable === "counts",
+    );
+    assert.isOk(details);
+    const field = details.fields.find(
+      (entry) => entry.sourceFieldKey === "signups",
+    );
+    assert.isOk(field);
+    const { property } = await addSourceFieldPropertyAction.run({
+      databaseId,
+      sourceFieldId: field.id,
+    });
+    const values = async () =>
+      (await read()).items.map((item) => [
+        item.document.title,
+        item.properties.find((p) => p.definition.id === "notes")?.value,
+        item.properties.find(
+          (p) =>
+            p.definition.id === property.definition.id && p.editable === false,
+        )?.value,
+      ]);
+    const expected = [
+      ["Alpha", "Draft", 11],
+      ["Beta", "Review", 22],
+      ["Gamma", "Ready", 33],
+    ];
+    expect(await values()).toEqual(expected);
+    expect((await match()).suggestion?.primary.keyField).toBe("url");
+    const changeUrl = (url: string) =>
+      db
+        .update(schema.documentPropertyValues)
+        .set({ valueJson: JSON.stringify(url) })
+        .where(eq(schema.documentPropertyValues.id, "articlesAlphaurl"));
+    await changeUrl("/missing");
+    expect(await values()).toEqual([
+      ["Alpha", "Draft", null],
+      ...expected.slice(1),
+    ]);
+    await changeUrl("/blog/alpha");
+    expect(await values()).toEqual(expected);
+    const { default: refresh } =
+      await import("./refresh-content-database-source.js");
+    await refresh.run({ databaseId });
+    expect(await values()).toEqual(expected);
+    await db
+      .update(schema.documentPropertyValues)
+      .set({ valueJson: "44" })
+      .where(eq(schema.documentPropertyValues.id, "countsFirstsignups"));
+    await refresh.run({ databaseId, sourceId: details.id });
+    expect(await values()).toEqual([
+      ["Alpha", "Draft", 44],
+      ...expected.slice(1),
+    ]);
+  });
+});
 
 describe("bind-content-database-source-field (row-union)", () => {
   it("fails closed when the source field disappears before the bind update", async () => {

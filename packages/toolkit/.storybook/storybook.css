@@ -31,6 +31,8 @@
 @source "../src/ui/base-ui";
 @source "../dev/stories";
 @source "../dev/foundations";
+@source "../../../templates/design/app/components/design/edit-panel";
+@source "../../../templates/design/app/components/design/inspector";
 
 html,
 body {

@@ -44,4 +44,16 @@ describe("buildLaunchDarklyContext", () => {
       orgId: "org-1",
     });
   });
+
+  it("carries deployHost for signed-in and anonymous callers", () => {
+    expect(
+      buildLaunchDarklyContext({
+        userEmail: "ada@example.com",
+        deployHost: "design-api.agent-native.com",
+      }),
+    ).toMatchObject({ deployHost: "design-api.agent-native.com" });
+    expect(
+      buildLaunchDarklyContext({ deployHost: "design.agent-native.com" }),
+    ).toMatchObject({ anonymous: true, deployHost: "design.agent-native.com" });
+  });
 });

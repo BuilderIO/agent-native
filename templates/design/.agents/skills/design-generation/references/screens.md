@@ -267,4 +267,4 @@ selecting, moving, resizing, and entering focused single-screen editing via a
 frame's Interact button. Reserve single-screen mode as the default landing
 view only when the user asked to focus one specific screen.
 
-Interact's Capture to the canvas saves the running page of an HTML screen as a new screen beside it through `capture-screen-to-canvas`, which needs the live page's `html` from that preview and fails with `capture_needs_live_page` without it; a running app or URL page cannot be captured.
+Interact's Capture to the canvas saves the running page of an HTML screen as a new screen beside it through `capture-screen-to-canvas`, which needs the live page's `html` from that preview and fails with `capture_needs_live_page` without it; a URL page cannot be captured, and a running app's live frame is copied with `navigate` `copyLiveFrame: true` instead (`full-app-build`).

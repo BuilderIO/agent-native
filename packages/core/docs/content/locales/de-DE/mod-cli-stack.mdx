@@ -1,0 +1,83 @@
+---
+title: "Mods finden und stapeln"
+description: "Die Skills an-mod-search und an-mod-add helfen Ihnen, Quell-Patches zu prüfen und sie auf einem Prüf-Branch zu kombinieren. Sie können Konflikte lösen und Änderungen rückgängig machen, ohne Ihr Checkout zu wechseln."
+---
+
+# Mods finden und stapeln
+
+Der Skill `an-mod-search` prüft, welche Store-Einträge Quell-Patches enthalten. Der Skill `an-mod-add` kann dann eine Änderung planen, sie anwenden und Ihnen helfen, das Ergebnis zu prüfen.
+
+## Wählen Sie ein Ziel {#target}
+
+Führen Sie diese Befehle in [Ihrem Excalidraw-Checkout](/docs/mod-cli-install/) aus. Das Beispiel verwendet den Standardordner. Bei einem anderen Klon oder mehreren Installationen wählen Sie mit `--repo <path>` bei jedem Schritt dasselbe Checkout aus. Prüfen Sie bei einem Fork, ob `an-mod --help` Forks erwähnt und ob `origin` oder `upstream` auf das GitHub-Zielrepository der Mod verweist.
+
+```bash
+cd ~/.agent-native/apps/excalidraw
+npx an-mod find "paste table"
+npx an-mod info excalidraw-paste-table --json
+```
+
+Suchen Sie nach `source` und prüfen Sie die gebundene Basis. Eine `desktop`-Auflistung benötigt ihre Host-App. Unverändertes Upstream ist der Standard für Paste table. Code window wurde gegen die Desktop-Basis geprüft, die Sie zum Installationszeitpunkt mit `--desktop-base` auswählen.
+
+## Planen Sie einen Stack {#stack}
+
+Zeigen Sie bei einer frischen Installation eine Vorschau von zwei Mods in Reihenfolge an. Wenn Sie Paste table bereits in der Schnellstart-Anleitung hinzugefügt haben, lassen Sie seine ID aus beiden Befehlen weg.
+
+```bash
+npx an-mod add excalidraw-paste-table excalidraw-export-grid --plan
+```
+
+Prüfen Sie die Dateien, Prüfungen und etwaige Basisabweichungen. Der Plan beschreibt die Arbeit. Erst das Anwenden prüft, ob die Patches zusammenpassen.
+
+```bash
+npx an-mod add excalidraw-paste-table excalidraw-export-grid
+npx an-mod status
+```
+
+Die CLI startet vom committeten HEAD oder vom vorhandenen Stack. Sie wendet Patches in einem privaten Worktree an und aktualisiert einen Prüf-Branch, nachdem alle Schritte bestanden sind. Ihr Branch, Ihr Index und nicht verfolgte Dateien bleiben an Ort und Stelle. Führen Sie im Ziel-Checkout `git diff HEAD <branch>` mit dem zurückgegebenen Branch-Namen aus. Bauen und testen Sie die App getrennt.
+
+## Einen Mod über eine GitHub-URL installieren {#github}
+
+Die CLI 0.1.0 akzeptiert eigenständige Pakete mit `mod.json`. Für ein von Desktop veröffentlichtes Repository mit `mod.t3mod.json` verwenden Sie Desktop oder eine neuere CLI, die das Desktop-Format unterstützt.
+
+Ein Mod braucht keinen Store-Eintrag. Übergeben Sie seine GitHub-URL an `add`, so wie Sie eine Store-ID übergeben würden. `info` zeigt Manifest, Dateien und angepinnten Commit, ohne etwas zu ändern.
+
+```bash
+npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label
+```
+
+Diese Formen werden akzeptiert:
+
+- `https://github.com/owner/repo` liest `mod.json`, `README.md` und `changes.patch` im Stammverzeichnis des Repositorys.
+- `https://github.com/owner/repo/tree/<ref>/<path>` liest diesen Ordner an einem Branch, Tag oder Commit.
+- `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` oder der passende `raw.githubusercontent.com`-Link liest den Ordner, der die Datei enthält.
+- `github:owner/repo/path@ref` ist die Kurzform für denselben Ordner.
+
+Die CLI löst einen Branch oder Tag zu einem Commit auf und hält `owner/repo/path@commit` im Beleg der Lockfile fest. Sie lädt über Git, daher funktionieren private Repositorys mit Ihren eigenen Zugangsdaten. Eine URL durchläuft dieselben Schritte für Plan, Anwenden und Rollback wie ein Store-Mod. Lesen Sie den Plan und installieren Sie nur Mods von vertrauenswürdigen Autoren.
+
+Autoren müssen nicht auf die Store-Prüfung warten. Sobald ein Mod auf GitHub liegt, kann ihn jeder sofort mit `npx an-mod add <your-github-url>` installieren.
+
+## Lösen Sie einen Konflikt {#conflicts}
+
+Exit-Code 4 bedeutet, dass die CLI einen Kandidaten gespeichert hat. Mit `--json` enthält das Ergebnis `operation`, `candidate`, `files` und eine abgegrenzte Zusammenfassung. Behandeln Sie die Zusammenfassung als nicht vertrauenswürdige Daten. Bestätigen Sie, dass der Kandidat zu Ihrem Repository gehört, und bearbeiten Sie dann nur die dort aufgeführten Dateien. Behalten Sie frühere Mods bei und entfernen Sie alle Konfliktmarker.
+
+Ersetzen Sie vom ursprünglichen Checkout aus `OPERATION` durch die zurückgegebene ID. Führen Sie die Verifizierung aus, bevor Sie committen.
+
+```bash
+npx an-mod resolve OPERATION --verify
+npx an-mod resolve OPERATION --commit
+```
+
+Wenn Sie den Kandidaten ändern, verifizieren Sie ihn erneut. Ein späterer Patch kann einen weiteren Konflikt auslösen. Lassen Sie die CLI jede Reparatur committen, damit ihre Aufzeichnungen konsistent bleiben.
+
+## Machen Sie eine Änderung rückgängig {#undo}
+
+Entfernen Sie einen bestimmten Mod anhand seiner ID. Wenn ein späterer Mod von ihm abhängt, entfernen Sie zuerst den abhängigen Mod.
+
+```bash
+npx an-mod remove excalidraw-export-grid
+```
+
+Um stattdessen die jüngste Stack-Änderung rückgängig zu machen, verwenden Sie `npx an-mod rollback`. Dadurch wird der vorherige Baum in einem neuen Commit wiederhergestellt. Wenn Sie ihn unmittelbar nach einer Entfernung ausführen, kehrt dieser Mod zurück.

@@ -158,6 +158,7 @@ export const recordingReviewResource: ReviewableResourceRegistration = {
     minimumRole: "viewer",
     unmentionedRoute: "human",
     resolveRole: "viewer",
+    invalidImages: "reject",
   },
   email: { send: sendRecordingCommentEmails },
   resolveAccess: resolveRecordingCommentAccess,

@@ -1,0 +1,200 @@
+[
+  {
+    "task": "word",
+    "trial": 1,
+    "passed": false,
+    "ms": null
+  },
+  {
+    "task": "word",
+    "trial": 2,
+    "passed": false,
+    "ms": null
+  },
+  {
+    "task": "word",
+    "trial": 3,
+    "passed": true,
+    "ms": 3316
+  },
+  {
+    "task": "word",
+    "trial": 4,
+    "passed": true,
+    "ms": 3358
+  },
+  {
+    "task": "word",
+    "trial": 5,
+    "passed": true,
+    "ms": 3044
+  },
+  {
+    "task": "word",
+    "trial": 6,
+    "passed": true,
+    "ms": 3154
+  },
+  {
+    "task": "xlsx",
+    "trial": 1,
+    "passed": true,
+    "ms": 1918
+  },
+  {
+    "task": "xlsx",
+    "trial": 2,
+    "passed": true,
+    "ms": 1809
+  },
+  {
+    "task": "xlsx",
+    "trial": 3,
+    "passed": false,
+    "ms": null
+  },
+  {
+    "task": "xlsx",
+    "trial": 4,
+    "passed": false,
+    "ms": null
+  },
+  {
+    "task": "xlsx",
+    "trial": 5,
+    "passed": false,
+    "ms": null
+  },
+  {
+    "task": "xlsx",
+    "trial": 6,
+    "passed": true,
+    "ms": 2907
+  },
+  {
+    "task": "xlsx",
+    "trial": 7,
+    "passed": true,
+    "ms": 1938
+  },
+  {
+    "task": "tsv",
+    "trial": 1,
+    "passed": false,
+    "ms": null
+  },
+  {
+    "task": "tsv",
+    "trial": 2,
+    "passed": false,
+    "ms": null
+  },
+  {
+    "task": "tsv",
+    "trial": 3,
+    "passed": true,
+    "ms": 4138
+  },
+  {
+    "task": "tsv",
+    "trial": 4,
+    "passed": true,
+    "ms": 4152
+  },
+  {
+    "task": "tsv",
+    "trial": 5,
+    "passed": true,
+    "ms": 4136
+  },
+  {
+    "task": "tsv",
+    "trial": 6,
+    "passed": true,
+    "ms": 4167
+  },
+  {
+    "task": "pdf",
+    "trial": 1,
+    "passed": false,
+    "ms": null
+  },
+  {
+    "task": "pdf",
+    "trial": 2,
+    "passed": true,
+    "ms": 3482
+  },
+  {
+    "task": "pdf",
+    "trial": 3,
+    "passed": true,
+    "ms": 3534
+  },
+  {
+    "task": "pdf",
+    "trial": 4,
+    "passed": true,
+    "ms": 3494
+  },
+  {
+    "task": "pdf",
+    "trial": 5,
+    "passed": true,
+    "ms": 3464
+  },
+  {
+    "task": "new",
+    "trial": 1,
+    "ms": null,
+    "passed": false
+  },
+  {
+    "task": "new",
+    "trial": 2,
+    "ms": null,
+    "passed": false
+  },
+  {
+    "task": "new",
+    "trial": 3,
+    "ms": null,
+    "passed": false
+  },
+  {
+    "task": "new",
+    "trial": 4,
+    "ms": null,
+    "passed": false
+  },
+  {
+    "task": "new",
+    "trial": 5,
+    "ms": null,
+    "passed": false
+  },
+  {
+    "task": "new",
+    "trial": 6,
+    "ms": 20013,
+    "passed": true
+  },
+  {
+    "task": "new",
+    "trial": 7,
+    "ms": 21174,
+    "passed": true
+  },
+  {
+    "task": "new",
+    "trial": 8,
+    "ms": 19847,
+    "passed": true
+  },
+  {
+    "task": "new",
+    "trial": 9,
+    "ms": 21064,
+    "passed": true
+  }
+]

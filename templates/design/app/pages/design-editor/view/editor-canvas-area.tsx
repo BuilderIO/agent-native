@@ -329,6 +329,12 @@ export function renderEditorCanvasArea({
 
   return (
     <CanvasContextMenu
+      previewChecks={{
+        screenId:
+          selectedScreenIds.length === 1 ? selectedScreenIds[0] : undefined,
+        stress: t("layersPanel.stressText"),
+        targets: t("layersPanel.checkTapZones"),
+      }}
       ref={canvasContextMenuRef}
       hiddenActions={hostChat ? HOST_CHAT_HIDDEN_CANVAS_ACTIONS : undefined}
       selectedCount={selectedElement ? 1 : selectedScreenIds.length}

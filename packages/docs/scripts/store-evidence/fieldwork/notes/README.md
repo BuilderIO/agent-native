@@ -1,0 +1,28 @@
+# Harbor survey
+
+On December 19, 2026 Pacific time, four upstream apps ran outside Agent-Native on a Mac M4 with macOS 27.2. Shared system load was uncontrolled and some trials overlapped. Each series used five fresh 1440 × 900 headless Chromium 159.0.8154.6 contexts, en-US and UTC. UTC starts fall on December 20. Each \*-runs.json records the original observations in order, omitting local screenshot paths. Elapsed milliseconds use performance.now() and include automation and observation. No incumbent or AppFlowy measurements were taken. The results cannot rank products.
+
+- StackEdit web 5.15.4 (stack) took a median 140.33 ms from editor click through clearing the welcome text and pasting fixture.md to seeing the preview heading, bold time and final bullet. An earlier pilot retained welcome text and was excluded. Notion and Typora share this single series.
+- Memos 26.11.3 arm64 (memos) took a median 200.33 ms from local /explore navigation to seeing the heading and last item signed out. The public memo was seeded before timing.
+- NoteCraft demo 0.0.39 (note) took a median 3381.59 ms from Add page through blank-title detection, typing at 35 ms per key, title pixel detection and Enter. Software WebGL and screenshot polling affect this interval. All five captures read “Harbor survey”. Reload clears the demo.
+- Super Productivity web 20.4.0 (super) took a median 147.25 ms from Shift+A through three automated fills and submissions to confirming a hidden composer and three visible labels after Escape.
+
+Only Memos includes navigation. The other apps used locally replayed web assets with unmatched requests blocked. The selected images show run one except for Super Productivity, which shows a separate replay after dismissing the hint.
+
+## Replay
+
+Use a disposable copy of this proof directory on Apple silicon with Node 26.13.0, npm, sqlite3, curl, tar and port 18475 free. The commands overwrite the copied observations. The web manifests pin original responses by SHA-256. Upstream assets and binaries are excluded. If URLs change, exact replay requires the original matching files in assets/ named by their manifest IDs. The restore step rejects changed content. The synthetic database seed generates a disposable account identifier for replay.
+
+```sh
+set -e
+for file in *.txt; do cp "$file" "${file%.txt}"; done
+echo '{"type":"module","private":true}' > package.json
+npm install --ignore-scripts playwright@1.66.1 pngjs@7.0.0
+npx playwright install chromium --only-shell
+mkdir -p images publication
+curl -fL https://github.com/usememos/memos/releases/download/26.11.3/memos_26.11.3_darwin_arm64.tar.gz -o memos.tgz
+node restore.mjs
+node reproduce.ts
+```
+
+The runner verifies the archive before extracting it, starts Memos on loopback, seeds a temporary database, runs the four series concurrently and removes that database. Inspect the five note PNGs for the exact title. To recreate the separate task screenshot, run `PUBLISH=1 node run.ts super`. Use `cwebp -q 84` on the selected PNGs. System load and exact timings will vary.

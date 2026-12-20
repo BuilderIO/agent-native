@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <clipPath id="clip0">
+      <rect width="640" height="360"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip0)">
+    <path d="M0 0L640 0L640 360L0 360L0 0Z" fill="#E4E9E4"/>
+    <g transform="translate(64, 32)">
+      <path d="M22 0L490 0C502.15 0 512 9.85 512 22L512 274C512 286.15 502.15 296 490 296L22 296C9.85 296 0 286.15 0 274L0 22C0 9.85 9.85 0 22 0Z" fill="#FFFFFF"/>
+    </g>
+    <g transform="translate(52, 56)">
+      <g transform="translate(37, 0)">
+        <path d="M0 20C0 31.05 8.95 40 20 40C31.05 40 40 31.05 40 20C40 8.95 31.05 0 20 0C8.95 0 0 8.95 0 20Z" fill="#D6F357"/>
+      </g>
+      <g transform="translate(44, 12)">
+        <path d="M0 13L10 0L17 8L22 4L29 13L0 13Z" fill="#133C33"/>
+      </g>
+      <g transform="translate(90, 7)">
+        <text x="0" y="19" font-family="Arial" font-size="19" font-weight="700" fill="#133C33">FERN RAIL</text>
+      </g>
+      <g transform="translate(408, 11)">
+        <text x="0" y="14" font-family="Arial" font-size="14" fill="#133C33">ONE WAY</text>
+      </g>
+      <g transform="translate(42, 54)">
+        <text x="0" y="38" font-family="Arial" font-size="38" font-weight="700" fill="#133C33">Portland</text>
+      </g>
+      <g transform="translate(230, 69)">
+        <path d="M0 10L72 10L62 0M72 10L62 20" fill="none" stroke="#133C33" stroke-width="3"/>
+      </g>
+      <g transform="translate(354, 54)">
+        <text x="0" y="38" font-family="Arial" font-size="38" font-weight="700" fill="#133C33">Seattle</text>
+      </g>
+      <g transform="translate(44, 110)">
+        <text x="0" y="18" font-family="Arial" font-size="18" fill="#133C33">08:20 AM</text>
+      </g>
+      <g transform="translate(358, 110)">
+        <text x="0" y="18" font-family="Arial" font-size="18" fill="#133C33">11:50 AM</text>
+      </g>
+      <g transform="translate(12, 162)">
+        <path d="M0 0L512 0" fill="#133C33" stroke="#9CAEA8" stroke-width="2"/>
+      </g>
+      <g transform="translate(0, 150)">
+        <path d="M0 12C0 18.63 5.37 24 12 24C18.63 24 24 18.63 24 12C24 5.37 18.63 0 12 0C5.37 0 0 5.37 0 12Z" fill="#E4E9E4"/>
+      </g>
+      <g transform="translate(512, 150)">
+        <path d="M0 12C0 18.63 5.37 24 12 24C18.63 24 24 18.63 24 12C24 5.37 18.63 0 12 0C5.37 0 0 5.37 0 12Z" fill="#E4E9E4"/>
+      </g>
+      <g transform="translate(44, 189)">
+        <text x="0" y="13" font-family="Arial" font-size="13" fill="#133C33">COACH</text>
+      </g>
+      <g transform="translate(44, 211)">
+        <text x="0" y="26" font-family="Arial" font-size="26" fill="#133C33">04</text>
+      </g>
+      <g transform="translate(155, 189)">
+        <text x="0" y="13" font-family="Arial" font-size="13" fill="#133C33">SEAT</text>
+      </g>
+      <g transform="translate(155, 211)">
+        <text x="0" y="26" font-family="Arial" font-size="26" fill="#133C33">12A</text>
+      </g>
+      <g transform="translate(315, 193)">
+        <path d="M25 0L152 0C165.81 0 177 11.19 177 25L177 25C177 38.81 165.81 50 152 50L25 50C11.19 50 0 38.81 0 25L0 25C0 11.19 11.19 0 25 0Z" fill="#133C33"/>
+      </g>
+      <g transform="translate(347, 207)">
+        <text x="0" y="17" font-family="Arial" font-size="17" fill="#FFFFFF">Show ticket</text>
+      </g>
+    </g>
+  </g>
+</svg>

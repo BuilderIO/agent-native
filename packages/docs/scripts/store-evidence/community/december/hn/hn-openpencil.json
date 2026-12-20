@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://news.ycombinator.com/item?id=49926018",
+    "date": "2026-10-01",
+    "sentiment": "positive",
+    "topic": "Drop-in Figma replacement for everyday use",
+    "summary": "The commenter reports using it as a drop-in Figma replacement that works fine for their needs, and views self-hosted open-source alternatives as comparably capable."
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=50358710",
+    "date": "2026-11-03",
+    "topic": "Migration from Figma over MCP restrictions",
+    "summary": "The commenter reports switching to it after Figma restricted its MCP server for free accounts, indicating first-hand adoption as an alternative.",
+    "excluded": "Reported a switch without evaluating OpenPencil."
+  }
+]

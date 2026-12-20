@@ -339,7 +339,7 @@ export interface DesignSelectionPropertiesProps<
   renderCode?: (geometry: Geometry) => React.ReactNode;
   collaboration?: React.ReactNode;
   instanceControl?: React.ReactNode;
-  /** Trailing action beside the position fields, such as a ConstraintPicker. */
+  /** Position header action, such as a ConstraintPicker. */
   renderPositionAction?: (selection: {
     layers: readonly DesignLayerIdentity[];
     current: readonly Geometry[];
@@ -852,6 +852,29 @@ export function DesignSelectionProperties<
         title={copy.position}
         actions={
           <div className="design-property-inspector-property-actions">
+            {positionAction === undefined ? (
+              <Flyout
+                label={copy.position}
+                trigger={
+                  <Action label={copy.positionDetails}>
+                    <BoxModelIcon />
+                  </Action>
+                }
+              >
+                {() => (
+                  <>
+                    <p>{copy.coordinates}</p>
+                    <code>
+                      X {commonValue(current, (layer) => layer.x) ?? copy.mixed}{" "}
+                      · Y{" "}
+                      {commonValue(current, (layer) => layer.y) ?? copy.mixed}
+                    </code>
+                  </>
+                )}
+              </Flyout>
+            ) : (
+              positionAction
+            )}
             {frame &&
               tool(
                 copy.autoLayout,
@@ -862,7 +885,7 @@ export function DesignSelectionProperties<
           </div>
         }
       >
-        <InspectorGrid className="design-property-inspector-position-pair">
+        <InspectorGrid className="design-property-inspector-triplet">
           {groups.map((icons, axis) => (
             <BaseToolbar.Root
               className="segmented-control"
@@ -889,36 +912,12 @@ export function DesignSelectionProperties<
               ))}
             </BaseToolbar.Root>
           ))}
+          {transform}
         </InspectorGrid>
-        <InspectorGrid>
+        <InspectorGrid className="design-property-inspector-triplet">
           {num("X", "x")}
           {num("Y", "y")}
-          {positionAction === undefined ? (
-            <Flyout
-              label={copy.position}
-              trigger={
-                <Action label={copy.positionDetails}>
-                  <BoxModelIcon />
-                </Action>
-              }
-            >
-              {() => (
-                <>
-                  <p>{copy.coordinates}</p>
-                  <code>
-                    X {commonValue(current, (layer) => layer.x) ?? copy.mixed} ·
-                    Y {commonValue(current, (layer) => layer.y) ?? copy.mixed}
-                  </code>
-                </>
-              )}
-            </Flyout>
-          ) : (
-            positionAction
-          )}
-        </InspectorGrid>
-        <InspectorGrid className="design-property-inspector-position-pair">
           {num(copy.rotation, "rotation", "degree")}
-          {transform}
         </InspectorGrid>
       </Section>
     );

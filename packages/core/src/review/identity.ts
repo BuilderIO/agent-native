@@ -54,6 +54,12 @@ export function shouldRedactReviewIdentity(
 export function redactPublicReviewCommentIdentity(
   comment: ReviewComment,
 ): ReviewComment {
+  const metadata = redactPublicReviewMetadata(comment.metadata);
+  if (Array.isArray(metadata?.attachments)) {
+    metadata.attachments = metadata.attachments.map((image: unknown) =>
+      image && typeof image === "object" ? { ...image, name: "image" } : image,
+    );
+  }
   return {
     ...comment,
     authorEmail: null,
@@ -65,7 +71,7 @@ export function redactPublicReviewCommentIdentity(
     orgId: null,
     resolvedBy: null,
     deletedBy: null,
-    metadata: redactPublicReviewMetadata(comment.metadata),
+    metadata,
   };
 }
 

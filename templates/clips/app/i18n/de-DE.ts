@@ -1819,6 +1819,10 @@ const messages = {
     editLabel: "Edit clip title (Lokalisiert)",
   },
   chapterList: {
+    intro: "Einleitung",
+    copyChapters: "Kapitel kopieren",
+    loopSelection: "Auswahl wiederholen",
+    stopLoop: "Wiederholung stoppen",
     add: "Kapitel hinzufügen",
     editLabel: "Kapitel bearbeiten",
     placeholder: "0:00 Einführung\n1:30 Nächster Abschnitt",

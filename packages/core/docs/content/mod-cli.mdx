@@ -1,0 +1,59 @@
+---
+title: "Mod CLI and Agent Skills"
+description: "The Mod CLI gives you a local copy of an open-source app. Add a feature on a Git branch from your terminal or with a coding agent."
+---
+
+# Mod CLI and Agent Skills
+
+The Mod CLI gives you a personal copy of an open-source app. In this quickstart, you’ll add [Paste table](/apps/mods/excalidraw-paste-table/) to Excalidraw so you can paste spreadsheet cells onto a canvas. The change lives on a separate Git branch.
+
+## Set up the CLI {#setup}
+
+For this Excalidraw revision, use the latest Node.js 22.x (22.18 or later) and Yarn Classic 1.22.22 for both installation and launch. Configure your name and email in Git. CLI 0.1.0 may warn that it expects Node 24, but this app requires Node 22 or earlier.
+
+## Try Paste table {#paste-table}
+
+Review the [Excalidraw source](https://github.com/excalidraw/excalidraw) before running its scripts.
+
+With `an-mod` 0.1.0, use `find` and run `add` from the target checkout. The example assumes the default install folder.
+
+```bash
+npx an-mod install excalidraw
+npx an-mod find "paste table"
+cd ~/.agent-native/apps/excalidraw
+npx an-mod add excalidraw-paste-table --plan
+```
+
+Check the target, files and base in the plan. When they match what you want, apply the patch and launch the result.
+
+```bash
+npx an-mod add excalidraw-paste-table
+npx an-mod open excalidraw
+```
+
+Copy two rows of cells, paste them onto the canvas and choose **Table**. Edit a cell to check that the table works. To undo the last change, run `npx an-mod rollback`.
+
+## Set up Agent Skills {#skills}
+
+Run this in your project folder to install all four skills.
+
+```bash
+npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
+```
+
+If `npx an-mod --help` lists `skills install`, you can use this shortcut instead.
+
+```bash
+npx an-mod skills install
+```
+
+Installation makes the skills available. In agents that support slash commands, run one example at a time. Otherwise, ask the agent to use the named skill. Skip steps you already completed in the terminal.
+
+| Try in chat                                                        | What the agent does                                                                                       |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | Sets up an editable copy of Excalidraw and reports its path.                                              |
+| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Finds Paste table and checks whether it includes a source patch.                                          |
+| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | Applies the patch on a separate branch and shows you the diff.                                            |
+| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | Packages your changes as `my-mod` and previews the destination. A push requires your explicit permission. |
+
+The [CLI reference](/docs/mod-cli-reference/) lists the commands, flags and exit codes for scripts.

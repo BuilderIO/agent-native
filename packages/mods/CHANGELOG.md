@@ -1,0 +1,54 @@
+# @agent-native/mods
+
+## 0.1.3
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- bad0af8: Use `npx an-mod` consistently in CLI help, the quickstart and the command reference.
+- b3000de: Keep `npx an-mod` as the command and use `@agent-native/mod` for its implementation. Existing releases remain installable.
+
+## 0.1.2
+
+### Patch Changes
+
+- cd6d2b6: Skip app and mod update notices when the checkout’s Git origin no longer matches the catalog repository.
+- 9f9c349: After an interrupted mod commit, retry cleanup without republishing the change. Preserve newer candidate edits and report when they still need attention.
+- 6fa1bf1: Document how to add a native ⌘I command panel to a Ghostty source checkout without Agent-Native Desktop.
+- d300a24: Stop mod conflict resolution before staging files or updating the mod branch if the recovery checkout has switched branches or moved to another commit.
+- 56bca31: Stop mod verification and publication when the source checkout changes branches, even at the same commit. Keep multi-mod conflicts retryable after switching back.
+- 9f9c349: Show the interactive skill installer's own result without appending a success message after cancellation.
+- 8da1484: Preserve drafts staged by another Git client while a mod conflict resolution is being verified or committed.
+- Release all public npm packages with a patch version bump.
+- c032476: Prevent rollback and other mod commands from changing the current checkout when `--dir` selects a different install directory. Use `--repo <app> --dir <parent>` to select an install. Scoped list and status commands now show that directory's installs from inside a checkout.
+- dbbaef2: Use `an-mod add <mod> --repo <path>` for an existing Git checkout or fork. Search and add recognize a matching GitHub `upstream` on a fork. Managed installs still require a matching `origin`. A matching commit alone no longer authorizes an unrelated remote.
+
+  Count foreground launches only after a successful exit.
+
+- f4c7a30: Allow retrying a mod conflict after Git stops while preparing the resolution.
+- 7caea21: Report incomplete skill installs when a folder conflict skips a skill for one agent but another agent receives it.
+- 4bd87de: Keep `an-mod skills install --yes` in the current project even when the skills installer defaults to user-wide installs. Pass `--global` to update user-wide copies.
+- 15762f1: Clear update notices for apps whose Git origin is unreachable. The next update check retries when the origin is available again.
+- b14d53c: Keep mod updates and rollbacks from moving a review branch while a Git rebase or bisect is using it.
+- adf5fc6: Keep separately staged edits in a mod conflict checkout intact when verifying or committing the resolution.
+- 7db7f6e: Keep `resolve --verify` from publishing an interrupted mod change. Retrying `--commit` now checks the current edit against the verified candidate before updating the mod branch.
+- a4767e4: Recover interrupted mod conflict resolution on retry while preserving locks held by other Git clients.
+- 1d6f39f: Resume an interrupted mod installation after staging some or all conflict resolutions. Keep separate staged edits intact.
+- 91d8883: Recover an interrupted conflict resolution when Git has already applied a later mod in the stack.
+- a822bf3: Report which skills were installed and exit with an error when project settings skip requested skills during noninteractive setup.
+- 13ac3ce: Refuse a mod update or rollback if another worktree checks out the review branch while Git prepares the change.
+- f810014: Resume an interrupted mod installation when Git has already written the next conflict. Preserve edits made during recovery, recognize same-size changes on re-verification and refuse mismatched staged edits.
+- fe0e013: Stop Git transport helpers when a CLI update check times out or is interrupted. Skip update notices if local edits arrive while checking the remote.
+
+## 0.1.1
+
+### Patch Changes
+
+- 6c0b5d5: Read GitHub source mods published by Desktop with `info` and `add`. The CLI checks the publication against its embedded patch and applies compatible edits on a review branch in a matching checkout.
+- Release all public npm packages with a patch version bump.
+- 02acb9e: Use a compatible Node 22 and Yarn Classic for Excalidraw setup and launch on macOS and Linux without changing the user's default runtime. Support macOS mod commands on a reduced PATH.
+- 14a5555: Support Node.js 22.18 and later so the CLI can install and launch the pinned Excalidraw revision on Node 22. Report immediate launch failures without marking the app as recently opened. Clarify which GitHub publication formats work with CLI 0.1.0.
+- 65afb98: Run `npx an-mod add excalidraw-paste-table` to target the installed app automatically. If several copies match, choose one with `--dir` or `--repo`. Search the Store with `npx an-mod search "paste table"` or the existing `find` alias. Run `npx an-mod skills install` to install the four companion skills.
+- 3e47690: Install Mod skills directly from GitHub and use commands supported by the installed CLI, including version 0.1.0.
+- 707a670: Show the restored mod stack in Desktop after a CLI rollback and clean up untouched temporary checkouts when retrying an interrupted mod installation.
+- 14a7589: Run the standalone Mods CLI with `npx an-mod`, `npx an-mods` or `npx @agent-native/mods`. Both short commands install the matching CLI version.

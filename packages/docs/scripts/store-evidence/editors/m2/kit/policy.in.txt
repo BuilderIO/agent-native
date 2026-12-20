@@ -1,0 +1,5 @@
+(version 1)
+(allow default)
+(deny file-read* file-write* (subpath "USER_HOME"))
+(deny network-outbound (remote ip "*:*"))
+(allow network-outbound (remote ip "localhost:*"))

@@ -2,6 +2,8 @@
 
 This package builds the public docs site for Agent-Native.
 
+For Store changes, use the [page standards](STORE-PAGE-STANDARDS.md) and [comparison evidence](scripts/store-evidence/README.md).
+
 ## Source
 
 - App routes and UI live in `app/`.

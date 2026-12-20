@@ -1,5 +1,6 @@
 import { fail } from "../action.js";
 import { getActiveFileUploadProviderForRequest } from "../file-upload/registry.js";
+import type { ReviewCommentPolicy } from "./types.js";
 
 /** As many images as one comment keeps. */
 export const MAX_REVIEW_IMAGE_ATTACHMENTS = 5;
@@ -11,46 +12,79 @@ interface ReviewAttachmentRecord {
   provider?: string;
 }
 
+type ImagePolicy = "read" | NonNullable<ReviewCommentPolicy["invalidImages"]>;
+
+export function normalizeReviewImageAttachment(
+  value: unknown,
+): ReviewAttachmentRecord | null {
+  if (!value || typeof value !== "object") return null;
+  const attachment = value as Record<string, unknown>;
+  const url = attachmentUrl(value);
+  if (!url) return null;
+  const contentType =
+    typeof attachment.contentType === "string"
+      ? attachment.contentType.trim().toLowerCase()
+      : undefined;
+  if (!isReviewImageAttachmentContentType(contentType)) return null;
+  const provider =
+    typeof attachment.provider === "string"
+      ? attachment.provider.trim()
+      : undefined;
+  const name =
+    typeof attachment.name === "string"
+      ? attachment.name.trim().slice(0, 200)
+      : "";
+  return {
+    url,
+    name: name || "image",
+    ...(contentType ? { contentType } : {}),
+    ...(provider ? { provider } : {}),
+  };
+}
+
+function refuseInvalidImage(): never {
+  fail("An image could not be saved. Upload it again or remove it and retry.", {
+    errorCode: "invalid_comment_image",
+  });
+}
+
 export async function sanitizeReviewCommentMetadata(
   metadata: Record<string, unknown> | null | undefined,
+  policy: ImagePolicy = "read",
 ): Promise<Record<string, unknown> | null> {
   if (!metadata || !Array.isArray(metadata.attachments)) {
+    if (policy === "reject" && metadata?.attachments !== undefined)
+      refuseInvalidImage();
     return metadata ?? null;
   }
 
-  const provider = await getActiveFileUploadProviderForRequest();
+  let provider:
+    | ReturnType<typeof getActiveFileUploadProviderForRequest>
+    | undefined;
+  const getProvider = () =>
+    (provider ??= getActiveFileUploadProviderForRequest());
   const attachments: ReviewAttachmentRecord[] = [];
   for (const value of metadata.attachments) {
-    if (!value || typeof value !== "object") continue;
-    const attachment = value as Record<string, unknown>;
-    const url = typeof attachment.url === "string" ? attachment.url.trim() : "";
-    const contentType =
-      typeof attachment.contentType === "string"
-        ? attachment.contentType.trim().toLowerCase()
-        : undefined;
-    const providerId =
-      typeof attachment.provider === "string"
-        ? attachment.provider.trim()
-        : undefined;
-    if (
-      !url ||
-      !isReviewImageAttachmentContentType(contentType) ||
-      (providerId && providerId !== provider?.id) ||
-      !(await isOwnedReviewAttachmentUrl(url, provider))
-    ) {
-      continue;
+    if (policy === "reject" && value && typeof value === "object") {
+      const fields = value as Record<string, unknown>;
+      if (
+        ["name", "contentType", "provider"].some(
+          (key) => fields[key] !== undefined && typeof fields[key] !== "string",
+        )
+      )
+        refuseInvalidImage();
     }
-    attachments.push({
-      url,
-      name:
-        typeof attachment.name === "string" && attachment.name.trim()
-          ? attachment.name.trim().slice(0, 200)
-          : "image",
-      ...(contentType ? { contentType } : {}),
-      ...(providerId ? { provider: providerId } : {}),
-    });
+    const attachment = normalizeReviewImageAttachment(value);
+    if (
+      !attachment ||
+      !(await isOwnedReviewAttachmentUrl(attachment, getProvider, policy))
+    )
+      continue;
+    attachments.push(attachment);
     if (attachments.length >= MAX_REVIEW_IMAGE_ATTACHMENTS) break;
   }
+  if (policy === "reject" && attachments.length !== metadata.attachments.length)
+    refuseInvalidImage();
 
   const next = Object.fromEntries(
     Object.entries(metadata).filter(([key]) => key !== "attachments"),
@@ -73,14 +107,18 @@ export async function sanitizeReviewCommentMetadata(
 export async function sanitizeReviewCommentAttachmentEdit(
   attachments: readonly unknown[],
   storedMetadata: Record<string, unknown> | null | undefined,
+  invalidImages: ReviewCommentPolicy["invalidImages"] = "omit",
 ): Promise<Record<string, unknown>[]> {
   const stored = attachmentsByUrl(storedMetadata?.attachments);
-  const sanitized = await sanitizeReviewCommentMetadata({
-    attachments: attachments.filter((value) => {
-      const url = attachmentUrl(value);
-      return url !== null && !stored.has(url);
-    }),
-  });
+  const sanitized = await sanitizeReviewCommentMetadata(
+    {
+      attachments: attachments.filter((value) => {
+        const url = attachmentUrl(value);
+        return url === null || !stored.has(url);
+      }),
+    },
+    invalidImages,
+  );
   const checked = attachmentsByUrl(sanitized?.attachments);
   const next: Record<string, unknown>[] = [];
   const taken = new Set<string>();
@@ -148,8 +186,9 @@ function isReviewImageAttachmentContentType(
 }
 
 async function isOwnedReviewAttachmentUrl(
-  value: string,
-  provider: Awaited<ReturnType<typeof getActiveFileUploadProviderForRequest>>,
+  { url: value, provider: providerId }: ReviewAttachmentRecord,
+  getProvider: () => ReturnType<typeof getActiveFileUploadProviderForRequest>,
+  policy: ImagePolicy,
 ): Promise<boolean> {
   let url: URL;
   try {
@@ -159,9 +198,20 @@ async function isOwnedReviewAttachmentUrl(
     return false;
   }
   if (url.protocol !== "https:" && url.protocol !== "http:") return false;
-  if (url.protocol === "https:" && url.hostname === "cdn.builder.io") {
+  const builder =
+    url.protocol === "https:" && url.hostname === "cdn.builder.io";
+  if (
+    builder &&
+    (!providerId || (providerId === "builder" && policy !== "omit"))
+  ) {
     return true;
   }
+  const provider = await getProvider().catch((error: unknown) => {
+    if (policy === "omit") throw error;
+    return null;
+  });
+  if (providerId && providerId !== provider?.id) return false;
+  if (builder) return true;
   if (!provider?.isOwnedUrl) return false;
   try {
     return Boolean(await provider.isOwnedUrl(value));

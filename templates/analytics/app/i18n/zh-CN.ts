@@ -1368,6 +1368,10 @@ export default {
     promoteCustomBlockMessage:
       "将自定义块“{{title}}”提升为可复用的原生 Analytics 应用代码。",
     fullScreen: "全屏",
+    viewData: "查看数据",
+    panelViewLabel: "面板视图",
+    chartView: "图表",
+    dataView: "数据",
     refresh: "刷新",
     refreshing: "正在刷新...",
     updating: "正在更新",

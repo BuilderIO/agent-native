@@ -229,6 +229,8 @@ const database = {
   sourceMatchedOn: "पेज {{field}} के आधार पर मिलाए जाते हैं।",
   sourceMatchedOnIgnoringCase:
     "पेज {{field}} के आधार पर मिलाए जाते हैं, बड़े-छोटे अक्षरों को अनदेखा करके।",
+  sourceAmbiguousMatch:
+    "एक से ज़्यादा स्रोत पंक्तियाँ मेल खाने के कारण कुछ सेल खाली हैं। मिलान फ़ील्ड में डुप्लिकेट मान देखें।",
   sourceMatchedOnCustom: "पेज {{field}} के आधार पर एक कस्टम नियम से मिलाए जाते हैं।",
   sourceUnlinkKeepsPages: "पेज यहीं रहेंगे और आप उन्हें संपादित कर सकेंगे।",
   sourceUnlinkKeepsDetailPages:

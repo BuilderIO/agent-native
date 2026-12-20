@@ -8,6 +8,12 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import type { SlideStyleSnapshot } from "./slide-style";
 import { SlideContextToolbar } from "./SlideContextToolbar";
 
+const hostChat = vi.hoisted(() => ({ value: null as string | null }));
+
+vi.mock("@agent-native/core/client/host-chat", () => ({
+  useHostChat: () => hostChat.value,
+}));
+
 function snapshot(
   overrides: Partial<SlideStyleSnapshot> = {},
 ): SlideStyleSnapshot {
@@ -64,7 +70,10 @@ function renderToolbar(
 }
 
 describe("contextual toolbar kinds", () => {
-  afterEach(cleanup);
+  afterEach(() => {
+    hostChat.value = null;
+    cleanup();
+  });
 
   it("shows the insert cluster and no agent button when nothing is selected", () => {
     renderToolbar({ leading: <button type="button">Insert</button> });
@@ -97,6 +106,31 @@ describe("contextual toolbar kinds", () => {
     expect(onOpenAgent).toHaveBeenCalled();
     fireEvent.click(await screen.findByRole("menuitem", { name: "Polish" }));
     expect(onAgentQuickPick).toHaveBeenCalledWith("polish");
+  });
+
+  it("drops the open-agent-only button inside Desktop and keeps quick picks", () => {
+    const selected = { snapshot: snapshot(), onOpenAgent: vi.fn() };
+    renderToolbar(selected);
+    expect(
+      screen.queryByRole("button", { name: "Edit with agent" }),
+    ).not.toBeNull();
+    cleanup();
+
+    hostChat.value = "desktop";
+    renderToolbar(selected);
+    expect(
+      screen.queryByRole("button", { name: "Edit with agent" }),
+    ).toBeNull();
+    cleanup();
+
+    renderToolbar({
+      snapshot: snapshot({ isText: true, tagName: "H2" }),
+      onOpenAgent: vi.fn(),
+      onAgentQuickPick: vi.fn(),
+    });
+    expect(
+      screen.queryByRole("button", { name: "Edit with agent" }),
+    ).not.toBeNull();
   });
 
   it("toggles bold from the weight", () => {

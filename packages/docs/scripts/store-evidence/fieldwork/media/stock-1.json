@@ -1,0 +1,46 @@
+{
+  "app": "stock",
+  "id": "1",
+  "browser": "156.0.8078.4",
+  "date": "2026-12-20T01:12:28.853Z",
+  "ms": {
+    "ready": 313.86183300000005,
+    "import": 1819.3694999999998,
+    "open": 131.62287500000002,
+    "caption": 152.9502090000001,
+    "mp4": 105.27799999999979,
+    "mov": 2725.491834
+  },
+  "import": {
+    "errors": [],
+    "items": [900011],
+    "paths": ["/files/Palette.mp4"]
+  },
+  "project": {
+    "migrated": false,
+    "missingMedia": 0,
+    "path": "/projects/Palette-edited.fcproj",
+    "schemaVersion": 19
+  },
+  "edit": null,
+  "mp4Error": "page.evaluate: Error: encode: invalid configuration: cannot build the 1-thread pool: operation not supported on this platform",
+  "mov": {
+    "done": 96,
+    "etaSeconds": null,
+    "finished": true,
+    "id": 1,
+    "label": "Export Palette.mov",
+    "offlineMedia": [],
+    "progress": 1,
+    "result": {
+      "bytes": 2038865,
+      "encoder": "software",
+      "frames": 96,
+      "path": "/exports/Palette.mov",
+      "render_fps": 37.072793975670976,
+      "seconds": 2.5895
+    },
+    "status": "Done in 2.6s",
+    "total": 96
+  }
+}

@@ -60,6 +60,24 @@ describe("HtmlEmailBody frame", () => {
     );
   });
 
+  it("keeps inline Gmail images only in the message they belong to", async () => {
+    const src = "/api/attachments?messageId=m1&id=logo-1&mimeType=image%2Fpng";
+    const html = `<img alt="logo" src="${src}"><img alt="other" src="/api/other">`;
+    const { container, rerender } = render(
+      <HtmlEmailBody html={html} messageId="m1" />,
+    );
+    const image = (alt: string) =>
+      bodyFrame(container).contentDocument?.querySelector(`img[alt="${alt}"]`);
+
+    await waitFor(() => expect(isShowing(container)).toBe(true));
+    expect(image("logo")?.getAttribute("src")).toBe(src);
+    expect(image("other")?.getAttribute("src")).toBeNull();
+
+    rerender(<HtmlEmailBody html={html} messageId="m2" />);
+    await waitFor(() => expect(isShowing(container)).toBe(true));
+    expect(image("logo")?.getAttribute("src")).toBeNull();
+  });
+
   it("puts changed content in a new frame instead of navigating the open one", async () => {
     const { container, rerender } = render(
       <HtmlEmailBody html="<p>First version</p>" />,

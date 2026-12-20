@@ -1,0 +1,71 @@
+import {spawn,execFileSync} from 'node:child_process'
+import {mkdirSync, writeFileSync,rmSync,readFileSync,statSync,readdirSync,existsSync} from 'node:fs'
+import {setTimeout as wait} from 'node:timers/promises'
+import {once} from 'node:events'
+import {createServer} from 'node:net'
+import {randomUUID} from 'node:crypto'
+import {join,resolve} from 'node:path'
+import {createHash} from 'node:crypto'
+const root=resolve('.tmp'), runID=randomUUID()
+const manifest = {}
+for (const app of ['oc','tc']){
+  const meta=JSON.parse(readFileSync(join(root,app==='oc'?'opencode.json':'t3code.json'),'utf8'))
+  const asset=meta.assets.find(x=>x.name.includes('darwin-arm64'))
+  const bytes=readFileSync(join(root,asset.name))
+  if('sha256:'+createHash('sha256').update(bytes).digest('hex')!==asset.digest || bytes.length!==asset.size)throw Error('Unverified archive')
+  let unpackedBytes=0,files=0
+  for (const f of readdirSync(join(root,app),{recursive:true,withFileTypes:true}))if(f.isFile()){unpackedBytes+=statSync(join(f.parentPath,f.name)).size;files++}
+  manifest[app]={release:meta.html_url,version:meta.tag_name,url:asset.browser_download_url,archiveBytes:bytes.length,sha256:asset.digest.slice(7),unpackedBytes,files}
+}
+writeFileSync('releases.json',JSON.stringify(manifest,null,2)+'\n')
+const rows=[]
+async function test(app,round,mode){
+ const id=runID+'-'+app+'-'+round,home=join(root,'runs',id),cwd=join(home,'demo-repo')
+ if(mode==='fresh'){
+  mkdirSync(cwd,{recursive:true}); mkdirSync(join(home,'tmp'))
+  const git=(...args)=>execFileSync('/usr/bin/git',args,{cwd,env:{HOME:home,PATH:'/usr/bin:/bin',GIT_CONFIG_NOSYSTEM:'1',TMPDIR:join(home,'tmp')}})
+  git('init','-q','-b','main')
+  writeFileSync(join(cwd,'sum.js'),'export const sum = (a,b) => a + b\n')
+  git('add','sum.js');git('-c','user.name=Test','-c','user.email=test@example.invalid','commit','-qm','Fixture')
+ }
+ const server=createServer().listen(0,'127.0.0.1');await once(server,'listening')
+ const port=String(server.address().port);await new Promise(r=>server.close(r))
+ const url='http://127.0.0.1:'+port+'/'
+ const start=performance.now(),ms=()=>Math.round(performance.now()-start)
+ const b=spawn('/bin/zsh',['launch.sh',app,port,id,'serve',app==='oc'?'--hostname':'--host','127.0.0.1','--port',port],{stdio:'ignore',detached:true,env:{PATH:'/usr/bin:/bin',HOME:home,TMPDIR:join(home,'tmp')}})
+ const done=once(b,'exit')
+ try{
+ let n503=0
+ const get=u=>fetch(u,{redirect:'error',signal:AbortSignal.timeout(3000),headers:{'accept-encoding':'identity'}})
+ while(ms()<12000){
+  if(b.exitCode!==null || b.signalCode)throw Error('server exited')
+  let res
+  try{res=await get(url)}catch{await wait(20);continue}
+  const body=await res.bytes()
+  if(res.status===503){n503++;await wait(20);continue}
+  const htmlMs=ms()
+  if(res.status!==200||!res.headers.get('content-type')?.includes('text/html'))throw Error('unexpected response')
+  const entry=new TextDecoder().decode(body).match(/<script\b[^>]*\bsrc="([^"]+)"/i)?.[1]
+  if(!entry||new URL(entry,url).origin!==new URL(url).origin)throw Error('entry')
+  const script=await get(new URL(entry,url))
+  const jsBytes=(await script.bytes()).length,entryMs=ms()
+  if(script.status!==200||!script.headers.get('content-type')?.includes('javascript')||!jsBytes)throw Error('script')
+  const row={app,round,mode,htmlMs,entryMs,htmlBytes:body.length,jsBytes,n503}
+  rows.push(row);console.log(Object.values(row).join(','))
+  writeFileSync('runs.csv',[Object.keys(row).join(','),...rows.map(r=>Object.values(r).join(','))].join('\n')+'\n')
+  await wait(400);return
+ }
+ throw Error('timeout')
+ }finally{
+ try{process.kill(-b.pid,'SIGTERM')}catch{}
+ await Promise.race([done,wait(1500)])
+ try{process.kill(-b.pid,'SIGKILL')}catch{}
+ await done
+ await wait(150)
+ }
+}
+for(let i=1;i<=6;i++){
+ const order=i%2?['oc','tc']:['tc','oc']
+ for(const mode of ['fresh','restart'])for(const app of order)await test(app,i,mode)
+ for(const app of order)rmSync(join(root,'runs',runID+'-'+app+'-'+i),{recursive:true,force:true})
+}

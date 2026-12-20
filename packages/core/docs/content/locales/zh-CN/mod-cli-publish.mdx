@@ -1,0 +1,63 @@
+---
+title: "创建并发布 mod"
+description: "an-mod-publish 技能把一小份 Git 差异变成源码包。在分享固定提交的链接前，请先在本地审查补丁。"
+---
+
+# 创建并发布 mod
+
+一个源码 mod 是包含三个文件的文件夹。`an-mod-publish` 技能可以为审查准备它们，并在你授权推送前精确告诉你它们会放到哪里。
+
+## 捕获一项更改 {#capture}
+
+假设你改了 Excalidraw 中的一个菜单标签。在有你编辑内容的工作副本中，查看与起始提交的差异。[CLI](/docs/mod-cli/) 会包含已跟踪的编辑，并排除未跟踪文件和 `.agent-native` 目录。
+
+```bash
+npx an-mod diff --base HEAD
+npx an-mod init clear-menu-label --base HEAD
+```
+
+确认差异里只包含你想做的更改。CLI 会写入 `.agent-native/mods/clear-menu-label/` 并拒绝覆盖已有包。
+
+## 完成包内容 {#package}
+
+- **mod.json** 保存身份、版本、目标和意图。保留生成的 `schemaVersion: 2`、稳定的小写 `id`、`app` 别名和完整的基线提交。填入 `title`、`summary`、`description` 和 `author`。每次更新都把正整数 `version` 加一。
+- **README.md** 说明改了什么、如何试用以及移除后要检查什么。
+- **changes.patch** 包含普通的 Git 文本新增和编辑。所有路径都要保持在目标目录内。删除、符号链接和 Git 元数据更改会被拒绝。
+
+例如下面 `mod.json` 中的字段描述了一处英文菜单标签的更改。请替换为你实际改动的文件和文本。
+
+```json
+{
+  "target": { "repo": "excalidraw/excalidraw", "subdir": "." },
+  "metadata": {
+    "intent": "Clarify the menu item for exporting an image",
+    "checks": [
+      {
+        "file": "packages/excalidraw/locales/en.json",
+        "includes": "Export image"
+      }
+    ]
+  }
+}
+```
+
+检查会查找字面文本。如果没有文件检查，请把 `metadata.checks` 保持为空数组。先验证文件夹，再在另一个干净的工作副本中测试[应用和移除该 mod](/docs/mod-cli-stack/)。
+
+```bash
+npx an-mod validate .agent-native/mods/clear-menu-label
+```
+
+## 分享固定链接 {#share}
+
+把 `owner/repo` 替换为你控制的现有 GitHub 仓库。预览会显示目标位置、摘要和文件列表。
+
+```bash
+npx an-mod publish .agent-native/mods/clear-menu-label \
+  --to owner/repo/mods/clear-menu-label --dry-run
+```
+
+检查仓库可见性，并通读三个文件以确认没有私密数据。如果你有推送权限，重复同一命令但去掉 `--dry-run`。CLI 会推送一个审查分支，并返回形如 `owner/repo/mods/clear-menu-label@commit` 的引用。
+
+队友可以把该引用传给 `npx an-mod add` 并附带 `--plan`。把更高版本发布到同一路径前，先合并审查分支。提交到商店是单独的一步。
+
+mod 只要上传到 GitHub 就可以分享。在此期间，任何人都可以立即通过你的 GitHub URL，用 `npx an-mod add <your-github-url>` 安装你的 mod。`publish` 的结果包含用于分享的固定 `url`。参见[从 GitHub URL 安装任意 mod](/docs/mod-cli-stack/#github)。

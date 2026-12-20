@@ -331,6 +331,10 @@ a:hover {
   text-decoration: none;
 }
 
+.builder-brand-tokens a.underline {
+  text-decoration-line: underline;
+}
+
 a.site-content-inline-link {
   text-decoration: underline;
   text-underline-offset: 0.25rem;

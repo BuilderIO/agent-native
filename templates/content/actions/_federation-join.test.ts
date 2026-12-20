@@ -120,6 +120,45 @@ describe("federateSources", () => {
   const primaryFormula = 'replace({data.url}, "/blog/", "")';
   const secondaryFormula = 'replace(striphost({url}), "/blog/", "")';
 
+  it("uses current local properties even for new rows and flags conflicting details", () => {
+    const primary = source({
+      id: "local",
+      federation: federation("primary", "link", "striphost({link})"),
+      rows: [row("old", { link: "/old" })],
+    });
+    primary.sourceType = "mock-local";
+    primary.sourceTable = primary.databaseId;
+    const secondary = source({
+      id: "counts",
+      federation: federation("secondary", "path", "striphost({path})"),
+      rows: [
+        row("a", { path: "/alpha" }),
+        row("b", { path: "https://example.org/alpha" }),
+        row("c", { path: "/beta" }),
+        row("d", { path: " " }),
+      ],
+    });
+    const local = (id: string, value: string) => ({
+      ...item(id),
+      properties: [
+        { definition: { id: "link" }, value },
+      ] as ContentDatabaseItem["properties"],
+    });
+    const [old, added, empty] = federateSources({
+      items: [
+        local("old", "/alpha"),
+        local("new", "/beta"),
+        local("blank", ""),
+      ],
+      sources: [secondary, primary],
+    });
+    expect(old.ambiguousSourceIds).toEqual(["counts"]);
+    expect(old.sourceOverlays).toBeUndefined();
+    expect(added.sourceOverlays?.[0]?.sourceRowId).toBe("srow-c");
+    expect(empty.sourceOverlays).toBeUndefined();
+    expect(empty.canonicalKey).toBeNull();
+  });
+
   it("overlays matching secondary rows and drops orphan keys", () => {
     const items = [item("doc-foo"), item("doc-bar")];
     const primary = source({

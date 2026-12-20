@@ -1,0 +1,44 @@
+{
+  "excel": {
+    "task": "Save the edited XLSX",
+    "scope": "Univer Sheets in the Store cannot save XLSX files.",
+    "runs": [
+      {
+        "app": "Microsoft Excel",
+        "ms": [81, 80, 71, 79, 141]
+      },
+      {
+        "app": "GridCraft",
+        "ms": [69, 46, 37, 45, 44]
+      }
+    ]
+  },
+  "word": {
+    "task": "Save the revised DOCX",
+    "scope": "WordCraft flagged a missing font.",
+    "runs": [
+      {
+        "app": "Microsoft Word",
+        "ms": [340, 360, 341, 337, 568]
+      },
+      {
+        "app": "WordCraft",
+        "ms": [86, 89, 62, 62, 56]
+      }
+    ]
+  },
+  "powerpoint": {
+    "task": "Export three slides to PDF",
+    "scope": "Open Slide has no matching local run. DeckCraft flagged a substituted font.",
+    "runs": [
+      {
+        "app": "Microsoft PowerPoint",
+        "ms": [392, 383, 398, 373, 441]
+      },
+      {
+        "app": "DeckCraft",
+        "ms": [298, 288, 295, 293, 297]
+      }
+    ]
+  }
+}

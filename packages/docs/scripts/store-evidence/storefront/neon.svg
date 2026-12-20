@@ -1,0 +1,702 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-label="Aural Reference 01 Desktop Storefront">
+  <defs>
+    <!-- Canvas & Editorial Gradients -->
+    <linearGradient id="bgCanvas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F3EB"/>
+      <stop offset="100%" stop-color="#EFE9DC"/>
+    </linearGradient>
+
+    <!-- Studio Chamber Lighting -->
+    <radialGradient id="studioStage" cx="38%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#302A24"/>
+      <stop offset="48%" stop-color="#1C1916"/>
+      <stop offset="100%" stop-color="#12100E"/>
+    </radialGradient>
+
+    <radialGradient id="studioKeyGlow" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#D97A4A" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#C9A276" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#12100E" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="plinthTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2B2723"/>
+      <stop offset="100%" stop-color="#1A1715"/>
+    </linearGradient>
+
+    <linearGradient id="plinthEdge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3A342E" stop-opacity="0.3"/>
+      <stop offset="35%" stop-color="#6E6357" stop-opacity="0.85"/>
+      <stop offset="70%" stop-color="#4A423A" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#282420" stop-opacity="0.2"/>
+    </linearGradient>
+
+    <!-- Stand & Hardware Gradients -->
+    <linearGradient id="standShaft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#383430"/>
+      <stop offset="28%" stop-color="#6F6860"/>
+      <stop offset="55%" stop-color="#2B2724"/>
+      <stop offset="100%" stop-color="#1D1A18"/>
+    </linearGradient>
+
+    <linearGradient id="standBase" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#25221F"/>
+      <stop offset="32%" stop-color="#524B44"/>
+      <stop offset="68%" stop-color="#2E2A26"/>
+      <stop offset="100%" stop-color="#191715"/>
+    </linearGradient>
+
+    <linearGradient id="walnutCradle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6E4B32"/>
+      <stop offset="50%" stop-color="#4E3320"/>
+      <stop offset="100%" stop-color="#2E1D12"/>
+    </linearGradient>
+
+    <!-- Brushed Titanium / CNC Aluminum Gradients -->
+    <linearGradient id="aluminumArch" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#ECE7DD"/>
+      <stop offset="28%" stop-color="#CFC8BC"/>
+      <stop offset="58%" stop-color="#9B9387"/>
+      <stop offset="85%" stop-color="#756E64"/>
+      <stop offset="100%" stop-color="#B0A89C"/>
+    </linearGradient>
+
+    <linearGradient id="aluminumBody" x1="0.1" y1="0.1" x2="0.9" y2="0.9">
+      <stop offset="0%" stop-color="#E7E1D6"/>
+      <stop offset="30%" stop-color="#BEB7AA"/>
+      <stop offset="62%" stop-color="#7B746B"/>
+      <stop offset="88%" stop-color="#4B4640"/>
+      <stop offset="100%" stop-color="#8A8177"/>
+    </linearGradient>
+
+    <linearGradient id="aluminumBevel" x1="0.12" y1="0.08" x2="0.88" y2="0.92">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="22%" stop-color="#D8D1C4"/>
+      <stop offset="50%" stop-color="#8F877D"/>
+      <stop offset="78%" stop-color="#4E4842"/>
+      <stop offset="100%" stop-color="#B8B0A3"/>
+    </linearGradient>
+
+    <linearGradient id="yokeMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2EDE3"/>
+      <stop offset="35%" stop-color="#C6BFB2"/>
+      <stop offset="70%" stop-color="#7E776D"/>
+      <stop offset="100%" stop-color="#B4ACA0"/>
+    </linearGradient>
+
+    <linearGradient id="sliderSteel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8E877D"/>
+      <stop offset="35%" stop-color="#F1ECE2"/>
+      <stop offset="70%" stop-color="#A8A196"/>
+      <stop offset="100%" stop-color="#605A53"/>
+    </linearGradient>
+
+    <!-- Anodized Copper Signature Ring -->
+    <linearGradient id="copperRing" x1="0.1" y1="0.1" x2="0.9" y2="0.9">
+      <stop offset="0%" stop-color="#F09866"/>
+      <stop offset="28%" stop-color="#CD6030"/>
+      <stop offset="65%" stop-color="#823414"/>
+      <stop offset="90%" stop-color="#B84F23"/>
+      <stop offset="100%" stop-color="#E48857"/>
+    </linearGradient>
+
+    <linearGradient id="goldPlanar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6C285"/>
+      <stop offset="45%" stop-color="#B88746"/>
+      <stop offset="100%" stop-color="#6A481E"/>
+    </linearGradient>
+
+    <!-- Espresso Leather & Ear Cushion Shading -->
+    <linearGradient id="headbandLeather" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A3428"/>
+      <stop offset="45%" stop-color="#2D1F18"/>
+      <stop offset="100%" stop-color="#19110D"/>
+    </linearGradient>
+
+    <radialGradient id="earpadFar" cx="35%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#4A3E36"/>
+      <stop offset="42%" stop-color="#29221E"/>
+      <stop offset="82%" stop-color="#161210"/>
+      <stop offset="100%" stop-color="#241E1A"/>
+    </radialGradient>
+
+    <radialGradient id="earpadNear" cx="72%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#463B34"/>
+      <stop offset="45%" stop-color="#251F1C"/>
+      <stop offset="85%" stop-color="#13100E"/>
+      <stop offset="100%" stop-color="#29221E"/>
+    </radialGradient>
+
+    <radialGradient id="earCavity" cx="55%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#25201C"/>
+      <stop offset="70%" stop-color="#13100E"/>
+      <stop offset="100%" stop-color="#0B0908"/>
+    </radialGradient>
+
+    <radialGradient id="grilleSheen" cx="30%" cy="24%" r="72%">
+      <stop offset="0%" stop-color="#F7F2E8" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#B8AEA0" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0D0B0A" stop-opacity="0.42"/>
+    </radialGradient>
+
+    <linearGradient id="jackGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2D49B"/>
+      <stop offset="45%" stop-color="#C89B54"/>
+      <stop offset="100%" stop-color="#7A5A26"/>
+    </linearGradient>
+
+    <!-- Finish Swatch Gradients -->
+    <linearGradient id="swatchSilver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2EDE3"/>
+      <stop offset="50%" stop-color="#C7C0B3"/>
+      <stop offset="100%" stop-color="#8C857A"/>
+    </linearGradient>
+    <linearGradient id="swatchBronze" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8A6C56"/>
+      <stop offset="50%" stop-color="#564133"/>
+      <stop offset="100%" stop-color="#32251C"/>
+    </linearGradient>
+    <linearGradient id="swatchObsidian" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#484440"/>
+      <stop offset="50%" stop-color="#22201E"/>
+      <stop offset="100%" stop-color="#11100F"/>
+    </linearGradient>
+
+    <!-- Micro-Perforated Open-Back Acoustic Grille Pattern -->
+    <pattern id="acousticMesh" width="9" height="10.4" patternUnits="userSpaceOnUse">
+      <circle cx="2.25" cy="2.6" r="1.45" fill="#0B0A09" opacity="0.88"/>
+      <circle cx="6.75" cy="2.6" r="1.45" fill="#0B0A09" opacity="0.88"/>
+      <circle cx="4.5" cy="7.8" r="1.45" fill="#0B0A09" opacity="0.88"/>
+      <circle cx="0" cy="7.8" r="1.45" fill="#0B0A09" opacity="0.88"/>
+      <circle cx="9" cy="7.8" r="1.45" fill="#0B0A09" opacity="0.88"/>
+      <circle cx="2.0" cy="2.35" r="0.45" fill="#CFC6B8" opacity="0.22"/>
+      <circle cx="6.5" cy="2.35" r="0.45" fill="#CFC6B8" opacity="0.22"/>
+      <circle cx="4.25" cy="7.55" r="0.45" fill="#CFC6B8" opacity="0.22"/>
+    </pattern>
+
+    <!-- Subtle Inner Fabric Scrim Pattern -->
+    <pattern id="scrimPattern" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M 0 3 L 6 3 M 3 0 L 3 6" stroke="#362F2A" stroke-width="0.6" opacity="0.5"/>
+    </pattern>
+
+    <!-- Soft Shadow Filters -->
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="tightShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="cableShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+
+    <!-- Clip Paths -->
+    <clipPath id="stageClip">
+      <rect x="640" y="106" width="744" height="656" rx="6"/>
+    </clipPath>
+
+    <clipPath id="nearGrilleClip">
+      <ellipse cx="892" cy="508" rx="66" ry="96" transform="rotate(-11 892 508)"/>
+    </clipPath>
+
+    <clipPath id="farCavityClip">
+      <ellipse cx="1116" cy="492" rx="38" ry="66" transform="rotate(10 1116 492)"/>
+    </clipPath>
+  </defs>
+
+  <!-- ==================== FULL CANVAS GROUND ==================== -->
+  <rect width="1440" height="900" fill="url(#bgCanvas)"/>
+
+  <!-- Subtle Editorial Registration Corner Marks -->
+  <g stroke="#CFC6B7" stroke-width="1" opacity="0.65">
+    <path d="M 24 24 L 24 34 M 24 24 L 34 24"/>
+    <path d="M 1416 24 L 1416 34 M 1416 24 L 1406 24"/>
+    <path d="M 24 876 L 24 866 M 24 876 L 34 876"/>
+    <path d="M 1416 876 L 1416 866 M 1416 876 L 1406 876"/>
+  </g>
+
+  <!-- ==================== TOP NAVIGATION BAR (0..76) ==================== -->
+  <g id="navbar">
+    <!-- Brand Mark + Wordmark -->
+    <g transform="translate(56, 28)">
+      <!-- Minimalist Acoustic Wave / Tuning Emblem -->
+      <circle cx="10" cy="10" r="9.2" fill="none" stroke="#171513" stroke-width="1.35"/>
+      <circle cx="10" cy="10" r="4.6" fill="none" stroke="#C25528" stroke-width="1.35"/>
+      <circle cx="10" cy="10" r="1.4" fill="#171513"/>
+      <text x="31" y="15" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="6.5" fill="#171513">AURAL</text>
+    </g>
+
+    <!-- Center Editorial Navigation -->
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" letter-spacing="0.4">
+      <text x="488" y="43" fill="#171513" font-weight="600">Reference 01</text>
+      <circle cx="529" cy="54" r="2.2" fill="#C25528"/>
+
+      <text x="614" y="43" fill="#635B52" font-weight="400">Amplifiers</text>
+      <text x="720" y="43" fill="#635B52" font-weight="400">Acoustics</text>
+      <text x="822" y="43" fill="#635B52" font-weight="400">Atelier</text>
+      <text x="904" y="43" fill="#635B52" font-weight="400">Journal</text>
+    </g>
+
+    <!-- Right Utility & Bag -->
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" letter-spacing="0.3">
+      <!-- Subtle Search Icon -->
+      <g transform="translate(1152, 31)" stroke="#4C463E" stroke-width="1.35" fill="none">
+        <circle cx="6.5" cy="6.5" r="5.5"/>
+        <line x1="10.7" y1="10.7" x2="14.5" y2="14.5" stroke-linecap="round"/>
+      </g>
+      <text x="1194" y="43" fill="#4C463E">Showrooms</text>
+
+      <!-- Bag Pill -->
+      <rect x="1290" y="21" width="94" height="34" rx="17" fill="#171513"/>
+      <text x="1337" y="42.5" text-anchor="middle" fill="#F6F1E7" font-size="12.5" font-weight="500" letter-spacing="0.5">Bag (0)</text>
+    </g>
+
+    <!-- Architectural Bottom Hairline -->
+    <line x1="56" y1="76" x2="1384" y2="76" stroke="#DBD3C5" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== LEFT EDITORIAL COLUMN (x: 56..596) ==================== -->
+  <g id="editorial-left">
+    <!-- Eyebrow Tag -->
+    <circle cx="60" cy="134" r="3.2" fill="#C25528"/>
+    <text x="73" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="2.4" fill="#6F675C">EDITION 01  /  OPEN-BACK PLANAR MAGNETIC</text>
+
+    <!-- Hero Display Serif Headline -->
+    <g font-family="Georgia, 'Times New Roman', serif" font-size="76" fill="#171513" letter-spacing="-1.6">
+      <text x="54" y="218">Silence,</text>
+      <text x="54" y="294" font-style="italic">sculpted in</text>
+      <text x="54" y="370">aluminum.</text>
+    </g>
+
+    <!-- Lead Editorial Copy -->
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#4E473F" letter-spacing="0.1">
+      <text x="56" y="420">Hand-assembled in Copenhagen. Ultra-thin 1.8-micron planar</text>
+      <text x="56" y="445">diaphragms suspended inside CNC-milled 6061 aluminum for</text>
+      <text x="56" y="470">effortless, uncolored reference presence.</text>
+    </g>
+
+    <!-- Finish Selector Row -->
+    <g id="finish-selector" transform="translate(56, 502)">
+      <text x="0" y="14" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="2" fill="#7D7469">FINISH</text>
+      <text x="64" y="14" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#171513">Brushed Silver</text>
+
+      <!-- Swatch 1: Brushed Silver (Selected) -->
+      <circle cx="196" cy="10" r="13.5" fill="none" stroke="#171513" stroke-width="1.4"/>
+      <circle cx="196" cy="10" r="9.5" fill="url(#swatchSilver)" stroke="#A79F93" stroke-width="0.7"/>
+
+      <!-- Swatch 2: Smoked Bronze -->
+      <circle cx="232" cy="10" r="9.5" fill="url(#swatchBronze)" stroke="#5E4D40" stroke-width="0.7"/>
+
+      <!-- Swatch 3: Obsidian Matte -->
+      <circle cx="264" cy="10" r="9.5" fill="url(#swatchObsidian)" stroke="#322F2C" stroke-width="0.7"/>
+    </g>
+
+    <!-- Subtle Architectural Divider -->
+    <line x1="56" y1="546" x2="572" y2="546" stroke="#DBD3C5" stroke-width="1"/>
+
+    <!-- Price & Availability Block -->
+    <g id="price-block" transform="translate(56, 566)">
+      <text x="0" y="34" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#171513" letter-spacing="-0.6">$1,850</text>
+      <text x="132" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.6" fill="#7D7469">USD</text>
+
+      <!-- In Stock Pill -->
+      <rect x="182" y="14" width="84" height="22" rx="11" fill="#E9E1D3"/>
+      <circle cx="196" cy="25" r="3" fill="#3E7A50"/>
+      <text x="205" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#2A2622">In Stock</text>
+
+      <text x="0" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#686055">Free insured courier  ·  30-day home audition  ·  Balanced cable included</text>
+    </g>
+
+    <!-- Primary & Secondary Buy CTAs -->
+    <g id="buy-ctas" transform="translate(56, 650)">
+      <!-- Primary CTA: Add to Bag -->
+      <rect x="0" y="0" width="316" height="56" rx="3" fill="#171513"/>
+      <text x="34" y="33" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="500" letter-spacing="0.4" fill="#F6F1E7">Add to Bag  ·  $1,850</text>
+      <!-- Clean Arrow Icon -->
+      <g transform="translate(270, 22)" stroke="#DE7344" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="0" y1="6" x2="14" y2="6"/>
+        <polyline points="9,1 14,6 9,11"/>
+      </g>
+
+      <!-- Secondary CTA: Buy Now -->
+      <rect x="332" y="0" width="184" height="56" rx="3" fill="none" stroke="#171513" stroke-width="1.25"/>
+      <text x="424" y="33" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="500" letter-spacing="0.3" fill="#171513">Buy Now</text>
+    </g>
+
+    <!-- Quiet Provenance Footnote -->
+    <text x="56" y="738" font-family="ui-monospace, Menlo, Monaco, monospace" font-size="10.5" letter-spacing="0.8" fill="#857C70">BATCH NO. 0412  ·  5-YEAR ACOUSTIC WARRANTY  ·  SHIPS WITHIN 24H</text>
+  </g>
+
+  <!-- ==================== RIGHT HERO STUDIO STAGE (x: 640..1384, y: 106..762) ==================== -->
+  <g id="hero-stage">
+    <!-- Main Clipped Dark Architectural Studio Alcove -->
+    <g clip-path="url(#stageClip)">
+      <!-- Studio Chamber Wall -->
+      <rect x="640" y="106" width="744" height="656" fill="url(#studioStage)"/>
+      <ellipse cx="965" cy="435" rx="360" ry="300" fill="url(#studioKeyGlow)"/>
+
+      <!-- Subtle Architectural Acoustic Wave Rings in Background -->
+      <g fill="none" stroke="#E8DEC8" stroke-width="0.75" opacity="0.075">
+        <circle cx="972" cy="458" r="142"/>
+        <circle cx="972" cy="458" r="218"/>
+        <circle cx="972" cy="458" r="296"/>
+        <circle cx="972" cy="458" r="376"/>
+      </g>
+
+      <!-- Subtle Technical Crosshair Lines -->
+      <g stroke="#E8DEC8" stroke-width="0.6" opacity="0.08">
+        <line x1="640" y1="458" x2="1384" y2="458" stroke-dasharray="4 6"/>
+        <line x1="1002" y1="106" x2="1002" y2="632" stroke-dasharray="4 6"/>
+      </g>
+
+      <!-- Architectural Honed Basalt Plinth / Studio Tabletop -->
+      <rect x="640" y="630" width="744" height="132" fill="url(#plinthTop)"/>
+      <line x1="640" y1="630" x2="1384" y2="630" stroke="url(#plinthEdge)" stroke-width="1.2"/>
+
+      <!-- ==================== HERO ILLUSTRATION: AURAL REFERENCE 01 ==================== -->
+      <g id="aural-reference-01">
+
+        <!-- 1. Plinth Ambient Occlusion Shadows -->
+        <ellipse cx="1006" cy="662" rx="146" ry="18" fill="#060504" opacity="0.78" filter="url(#softShadow)"/>
+        <ellipse cx="894" cy="650" rx="88" ry="15" fill="#060504" opacity="0.62" filter="url(#softShadow)"/>
+        <ellipse cx="1118" cy="642" rx="74" ry="13" fill="#060504" opacity="0.55" filter="url(#softShadow)"/>
+
+        <!-- 2. Minimalist Architectural Acoustic Stand (Behind Headphones) -->
+        <!-- Weighted Circular Basalt & Brushed-Steel Base -->
+        <ellipse cx="1006" cy="656" rx="116" ry="15" fill="#12100E"/>
+        <path d="M 890 656 A 116 15 0 0 0 1122 656 L 1122 648 A 116 15 0 0 1 890 648 Z" fill="url(#standBase)"/>
+        <ellipse cx="1006" cy="648" rx="116" ry="15" fill="#2E2A26" stroke="#5A534B" stroke-width="0.8"/>
+        <ellipse cx="1006" cy="648" rx="108" ry="12.5" fill="none" stroke="#181614" stroke-width="0.9" opacity="0.7"/>
+
+        <!-- Vertical Tapered Brushed Column -->
+        <path d="M 999 646 L 1001 198 L 1011 198 L 1013 646 Z" fill="url(#standShaft)"/>
+        <ellipse cx="1006" cy="646" rx="14" ry="3.2" fill="#1A1715"/>
+        <ellipse cx="1006" cy="645" rx="12" ry="2.5" fill="#4E4740"/>
+
+        <!-- Hand-Oiled Walnut Saddle Cradle Seated Directly Under Headband Leather -->
+        <path d="M 952 197 C 974 185, 1038 185, 1060 197 C 1046 210, 966 210, 952 197 Z" fill="url(#walnutCradle)" stroke="#7F593D" stroke-width="0.8"/>
+        <ellipse cx="1006" cy="204" rx="10" ry="2.6" fill="#2A2420"/>
+
+        <!-- 3. Far (Right) Earcup Assembly (Behind Arch & Near Earcup) -->
+        <g id="far-earcup">
+          <!-- Far Slider Rod & Collar -->
+          <path d="M 1134 362 L 1143 360 L 1145 406 L 1136 408 Z" fill="url(#sliderSteel)"/>
+          <!-- Millimeter Detent Etchings on Far Slider -->
+          <g stroke="#504A43" stroke-width="0.75" opacity="0.75">
+            <line x1="1136" y1="372" x2="1141" y2="371"/>
+            <line x1="1136.5" y1="380" x2="1141.5" y2="379"/>
+            <line x1="1137" y1="388" x2="1142" y2="387"/>
+            <line x1="1137.5" y1="396" x2="1142.5" y2="395"/>
+          </g>
+
+          <!-- Far Curved Yoke Arm -->
+          <path d="M 1140 398 C 1172 406, 1200 442, 1202 486" fill="none" stroke="url(#yokeMetal)" stroke-width="10.5" stroke-linecap="round"/>
+          <path d="M 1140 398 C 1172 406, 1200 442, 1202 486" fill="none" stroke="#F4EFE6" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+
+          <!-- Far Outer Aluminum Shell (Visible along right edge) -->
+          <ellipse cx="1144" cy="494" rx="70" ry="104" transform="rotate(10 1144 494)" fill="url(#aluminumBody)" stroke="#686159" stroke-width="1"/>
+          <!-- Far Subtle Copper Trim Ring Peeking -->
+          <ellipse cx="1149" cy="494" rx="64" ry="96" transform="rotate(10 1149 494)" fill="none" stroke="url(#copperRing)" stroke-width="3" opacity="0.85"/>
+
+          <!-- Far Pivot Boss -->
+          <circle cx="1202" cy="488" r="10.5" fill="url(#aluminumBevel)" stroke="#49433D" stroke-width="1"/>
+          <circle cx="1202" cy="488" r="4.2" fill="#2A2622"/>
+
+          <!-- Far Plush Lambskin Memory-Foam Ear Cushion (Facing Left-Front) -->
+          <ellipse cx="1116" cy="492" rx="72" ry="108" transform="rotate(10 1116 492)" fill="url(#earpadFar)" stroke="#3D342E" stroke-width="1"/>
+          <!-- Soft Leather Rim Highlight -->
+          <path d="M 1072 408 C 1094 384, 1144 380, 1172 414" fill="none" stroke="#6E5F54" stroke-width="2" stroke-linecap="round" opacity="0.42"/>
+          <!-- Recessed Inner Ear Cavity -->
+          <ellipse cx="1116" cy="492" rx="38" ry="66" transform="rotate(10 1116 492)" fill="url(#earCavity)" stroke="#0A0807" stroke-width="2"/>
+          <!-- Subtle Acoustic Fabric Scrim Inside Ear Cavity -->
+          <g clip-path="url(#farCavityClip)">
+            <rect x="1064" y="420" width="104" height="148" fill="url(#scrimPattern)"/>
+            <!-- Faint Angled Driver Aperture Silhouette -->
+            <ellipse cx="1122" cy="492" rx="22" ry="42" transform="rotate(10 1122 492)" fill="#1D1916" opacity="0.7"/>
+            <text x="1118" y="498" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="18" font-weight="600" fill="#524941" opacity="0.45">R</text>
+          </g>
+        </g>
+
+        <!-- 4. Sculpted Spring-Steel & Stitched Espresso Leather Headband Arch -->
+        <g id="headband-arch">
+          <!-- Inner Shadow Rim of Arch -->
+          <path d="M 852 360 C 836 244, 906 168, 1004 168 C 1102 168, 1164 246, 1144 364" fill="none" stroke="#110E0C" stroke-width="34" stroke-linecap="butt"/>
+
+          <!-- Outer Brushed Titanium Spring-Steel Band -->
+          <path d="M 848 358 C 832 238, 904 162, 1004 162 C 1104 162, 1168 242, 1148 362" fill="none" stroke="url(#aluminumArch)" stroke-width="26" stroke-linecap="butt"/>
+
+          <!-- Razor-Crisp Top Metallic Specular Rim -->
+          <path d="M 838 346 C 824 234, 898 152, 1004 152 C 1106 152, 1174 234, 1158 350" fill="none" stroke="#FAF6EE" stroke-width="1.7" opacity="0.72"/>
+
+          <!-- Inner Stitched Espresso Leather Underside Cushion -->
+          <path d="M 862 350 C 848 248, 914 182, 1004 182 C 1094 182, 1150 250, 1134 352" fill="none" stroke="url(#headbandLeather)" stroke-width="18" stroke-linecap="round"/>
+
+          <!-- Subtle Quilted Cushion Ribs on Inner Leather -->
+          <g stroke="#140E0B" stroke-width="1.4" opacity="0.65">
+            <line x1="934" y1="194" x2="942" y2="210"/>
+            <line x1="974" y1="181" x2="977" y2="198"/>
+            <line x1="1032" y1="181" x2="1029" y2="198"/>
+            <line x1="1072" y1="195" x2="1064" y2="211"/>
+          </g>
+
+          <!-- Fine Champagne Saddle Stitching Along Leather Edge -->
+          <path d="M 860 342 C 848 246, 914 180, 1004 180 C 1094 180, 1150 248, 1136 344" fill="none" stroke="#A68766" stroke-width="0.95" stroke-dasharray="3.2 3.2" opacity="0.58"/>
+
+          <!-- Right Machined Aluminum End-Collar Block -->
+          <path d="M 1126 340 L 1160 346 L 1154 380 L 1120 374 Z" fill="url(#aluminumBevel)" stroke="#5C554D" stroke-width="0.9"/>
+          <circle cx="1142" cy="358" r="2.2" fill="#3B3631"/>
+
+          <!-- Left Machined Aluminum End-Collar Block (Near Side) -->
+          <path d="M 832 344 L 872 340 L 876 378 L 836 382 Z" fill="url(#aluminumBevel)" stroke="#5C554D" stroke-width="0.9"/>
+          <line x1="835" y1="347" x2="871" y2="343" stroke="#FAF6EE" stroke-width="1.2" opacity="0.7"/>
+          <circle cx="854" cy="359" r="2.4" fill="#322D28"/>
+          <text x="854" y="373" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="8.5" font-weight="700" fill="#4A443D">L</text>
+        </g>
+
+        <!-- 5. Detachable Braided Copper-Weave Studio Cable & 6.35mm Jack -->
+        <g id="studio-cable">
+          <!-- Cable Cast Shadow on Basalt Plinth -->
+          <path d="M 906 620 C 908 666, 874 696, 816 694 C 774 692, 742 678, 720 688" fill="none" stroke="#050403" stroke-width="7.5" stroke-linecap="round" opacity="0.65" filter="url(#cableShadow)"/>
+
+          <!-- Main Braided Espresso-Copper Cable -->
+          <path d="M 904 614 C 906 662, 872 690, 814 688 C 772 686, 740 672, 718 682" fill="none" stroke="#2D221B" stroke-width="5.2" stroke-linecap="round"/>
+          <!-- Woven Copper Metallic Thread Highlight -->
+          <path d="M 904 614 C 906 662, 872 690, 814 688 C 772 686, 740 672, 718 682" fill="none" stroke="#CE7546" stroke-width="3" stroke-dasharray="2.5 3.5" stroke-linecap="round" opacity="0.75"/>
+
+          <!-- Machined Titanium 3.5mm Entry Strain Relief Collar at Bottom of Earcup -->
+          <g transform="translate(904, 622) rotate(-6)">
+            <rect x="-5" y="-6" width="11" height="19" rx="2" fill="url(#sliderSteel)" stroke="#48433D" stroke-width="0.7"/>
+            <rect x="-3" y="12" width="7" height="7" rx="1.5" fill="#2A2622"/>
+            <line x1="-4.5" y1="3" x2="5.5" y2="3" stroke="#C25528" stroke-width="1.8"/>
+          </g>
+
+          <!-- CNC Machined 6.35mm Studio Plug Resting on Plinth -->
+          <g transform="translate(684, 694) rotate(-20)">
+            <!-- Plug Cast Shadow -->
+            <rect x="-4" y="4" width="66" height="10" rx="4" fill="#060504" opacity="0.6" filter="url(#cableShadow)"/>
+            <!-- Brushed Aluminum Barrel -->
+            <rect x="26" y="-5.5" width="32" height="11" rx="2" fill="url(#sliderSteel)" stroke="#554F48" stroke-width="0.7"/>
+            <!-- Copper Accent Band -->
+            <rect x="33" y="-5.5" width="3.5" height="11" fill="#C95E2E"/>
+            <!-- Strain Relief Boot -->
+            <path d="M 58 -4 L 68 -2.8 L 68 2.8 L 58 4 Z" fill="#272320"/>
+            <!-- Gold-Plated 6.35mm TRS Pin -->
+            <path d="M 26 -3 L 4 -3 L 0 -1.5 L 0 1.5 L 4 3 L 26 3 Z" fill="url(#jackGold)"/>
+            <!-- Black Insulator Rings -->
+            <rect x="9" y="-3" width="2.2" height="6" fill="#171513"/>
+            <rect x="16" y="-3" width="2.2" height="6" fill="#171513"/>
+          </g>
+        </g>
+
+        <!-- 6. Near (Hero) Earcup Assembly - Full Open-Back Planar Centerpiece -->
+        <g id="near-earcup">
+          <!-- Near Telescopic Stainless Slider Rod with Calibrated Millimeter Marks -->
+          <path d="M 850 378 L 861 377 L 864 426 L 853 427 Z" fill="url(#sliderSteel)" stroke="#59534B" stroke-width="0.6"/>
+          <g stroke="#4E4842" stroke-width="0.8" opacity="0.78">
+            <line x1="852" y1="388" x2="858" y2="387.5"/>
+            <line x1="852.5" y1="396" x2="858.5" y2="395.5"/>
+            <line x1="853" y1="404" x2="859" y2="403.5"/>
+            <line x1="853.5" y1="412" x2="859.5" y2="411.5"/>
+          </g>
+
+          <!-- Near Plush Lambskin Memory-Foam Ear Cushion (Peeking Right & Rear of Shell) -->
+          <ellipse cx="932" cy="512" rx="88" ry="122" transform="rotate(-11 932 512)" fill="url(#earpadNear)" stroke="#2F2824" stroke-width="1"/>
+          <!-- Soft Cushion Specular Rim on Top-Right -->
+          <path d="M 946 394 C 986 404, 1018 446, 1024 494" fill="none" stroke="#64574E" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
+
+          <!-- Deep CNC-Machined Aluminum Cylindrical Earcup Body -->
+          <ellipse cx="908" cy="510" rx="87" ry="120" transform="rotate(-11 908 510)" fill="url(#aluminumBody)" stroke="#524C45" stroke-width="1"/>
+
+          <!-- Subtle Recessed Knurled Copper Damping Wheel Integrated Into Lower-Left Housing Rim -->
+          <g transform="translate(828, 570) rotate(-29)">
+            <rect x="-6.5" y="-15" width="12" height="30" rx="3" fill="#181513"/>
+            <rect x="-5" y="-13" width="9.5" height="26" rx="2.2" fill="url(#copperRing)" stroke="#5A250E" stroke-width="0.75"/>
+            <g stroke="#F3B186" stroke-width="0.8" opacity="0.65">
+              <line x1="-4.2" y1="-8.5" x2="3.8" y2="-8.5"/>
+              <line x1="-4.2" y1="-4.2" x2="3.8" y2="-4.2"/>
+              <line x1="-4.2" y1="0" x2="3.8" y2="0"/>
+              <line x1="-4.2" y1="4.2" x2="3.8" y2="4.2"/>
+              <line x1="-4.2" y1="8.5" x2="3.8" y2="8.5"/>
+            </g>
+          </g>
+
+          <!-- Diamond-Cut Chamfered Outer Aluminum Face Bezel -->
+          <ellipse cx="892" cy="508" rx="84" ry="116" transform="rotate(-11 892 508)" fill="url(#aluminumBevel)" stroke="#625B53" stroke-width="1"/>
+          <!-- Crisp Top-Left Diamond Chamfer Catchlight -->
+          <path d="M 818 468 C 826 410, 868 386, 916 396" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+
+          <!-- Recessed Inner Bevel Shadow -->
+          <ellipse cx="892" cy="508" rx="75" ry="105" transform="rotate(-11 892 508)" fill="#181513"/>
+
+          <!-- Signature Anodized Burnt-Copper Acoustic Ring -->
+          <ellipse cx="892" cy="508" rx="72.5" ry="102" transform="rotate(-11 892 508)" fill="none" stroke="url(#copperRing)" stroke-width="4.4"/>
+
+          <!-- Deep Open-Back Transducer Chamber + Planar Magnetic Driver + Micro-Perforated Grille -->
+          <g clip-path="url(#nearGrilleClip)">
+            <!-- Deep Acoustic Chamber Background -->
+            <ellipse cx="892" cy="508" rx="68" ry="98" transform="rotate(-11 892 508)" fill="#12100E"/>
+
+            <!-- Visible Gold-Vaporized Planar Magnetic Diaphragm Traces & Neodymium Stator Bars -->
+            <g transform="rotate(-11 892 508)">
+              <!-- Warm Golden Diaphragm Core Glow -->
+              <ellipse cx="892" cy="508" rx="48" ry="74" fill="url(#goldPlanar)" opacity="0.24"/>
+
+              <!-- Vertical Parallel Neodymium Magnet Array Bars -->
+              <g fill="#26211D" stroke="#C7995B" stroke-width="0.65" opacity="0.82">
+                <rect x="854" y="422" width="6.5" height="172" rx="1"/>
+                <rect x="867" y="416" width="6.5" height="184" rx="1"/>
+                <rect x="880" y="413" width="6.5" height="190" rx="1"/>
+                <rect x="893" y="413" width="6.5" height="190" rx="1"/>
+                <rect x="906" y="416" width="6.5" height="184" rx="1"/>
+                <rect x="919" y="422" width="6.5" height="172" rx="1"/>
+              </g>
+
+              <!-- Serpentine Gold Voice-Coil Traces Glimmering Between Stator Bars -->
+              <g stroke="#E8C284" stroke-width="1.15" fill="none" opacity="0.52">
+                <line x1="863.5" y1="428" x2="863.5" y2="588"/>
+                <line x1="876.5" y1="420" x2="876.5" y2="596"/>
+                <line x1="889.5" y1="418" x2="889.5" y2="598"/>
+                <line x1="902.5" y1="420" x2="902.5" y2="596"/>
+                <line x1="915.5" y1="428" x2="915.5" y2="588"/>
+              </g>
+
+              <!-- Concentric Acoustic Baffle Ring Inside Transducer -->
+              <ellipse cx="892" cy="508" rx="44" ry="66" fill="none" stroke="#D9A86A" stroke-width="1" opacity="0.35"/>
+            </g>
+
+            <!-- Micro-Perforated Titanium Open-Back Grille Plate -->
+            <rect x="810" y="396" width="166" height="224" fill="#322D28" opacity="0.54"/>
+            <rect x="810" y="396" width="166" height="224" fill="url(#acousticMesh)"/>
+            <!-- Metallic Directional Sheen Over Grille -->
+            <ellipse cx="892" cy="508" rx="68" ry="98" transform="rotate(-11 892 508)" fill="url(#grilleSheen)"/>
+
+            <!-- Subtle Center Architectural Acoustic Spine Emblem (Tiny Brand Touch) -->
+            <g transform="translate(892, 508) rotate(-11)">
+              <circle cx="0" cy="0" r="14" fill="#1C1916" stroke="#A69E92" stroke-width="1"/>
+              <circle cx="0" cy="0" r="7.5" fill="none" stroke="#D97343" stroke-width="1.2"/>
+              <circle cx="0" cy="0" r="2.2" fill="#E8E1D6"/>
+            </g>
+          </g>
+
+          <!-- Crisp Inner Specular Bezel Edge -->
+          <ellipse cx="892" cy="508" rx="66" ry="96" transform="rotate(-11 892 508)" fill="none" stroke="#141210" stroke-width="1.4"/>
+
+          <!-- Sculpted Architectural Split Titanium Wishbone Yoke Clasping Outer Rim -->
+          <g id="near-yoke">
+            <!-- Yoke Shadow Cast Onto Shell -->
+            <path d="M 858 418 C 824 424, 804 468, 807 522" fill="none" stroke="#0C0A09" stroke-width="13" stroke-linecap="round" opacity="0.45" filter="url(#tightShadow)"/>
+            <!-- Left Arm of Split Wishbone Yoke -->
+            <path d="M 858 414 C 822 420, 802 464, 805 520" fill="none" stroke="url(#yokeMetal)" stroke-width="10.5" stroke-linecap="round"/>
+            <path d="M 856 411 C 821 417, 801 462, 804 518" fill="none" stroke="#FAF7F0" stroke-width="1.5" stroke-linecap="round" opacity="0.72"/>
+
+            <!-- Right Rear Arm of Split Wishbone Yoke -->
+            <path d="M 862 414 C 912 400, 962 428, 976 488" fill="none" stroke="url(#yokeMetal)" stroke-width="9.5" stroke-linecap="round"/>
+            <path d="M 864 411 C 912 397, 961 426, 975 486" fill="none" stroke="#FAF7F0" stroke-width="1.3" stroke-linecap="round" opacity="0.58"/>
+
+            <!-- Central Yoke Crown Junction Block -->
+            <rect x="847" y="405" width="24" height="16" rx="4" transform="rotate(-7 859 413)" fill="url(#aluminumBevel)" stroke="#554F48" stroke-width="0.9"/>
+            <circle cx="859" cy="413" r="2.6" fill="#2A2622"/>
+
+            <!-- Left Machined Pivot Boss + Recessed Hex Fastener -->
+            <circle cx="805" cy="521" r="11" fill="url(#aluminumBevel)" stroke="#4F4942" stroke-width="1"/>
+            <circle cx="805" cy="521" r="5.5" fill="#292521"/>
+            <circle cx="805" cy="521" r="2.2" fill="#9E968A"/>
+
+            <!-- Right Machined Pivot Boss -->
+            <circle cx="976" cy="489" r="9.5" fill="url(#aluminumBevel)" stroke="#4F4942" stroke-width="1"/>
+            <circle cx="976" cy="489" r="4.2" fill="#292521"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- ==================== STUDIO STAGE EDITORIAL OVERLAYS ==================== -->
+      <!-- Top-Left Technical Caption -->
+      <text x="668" y="138" font-family="ui-monospace, Menlo, Monaco, monospace" font-size="10.5" letter-spacing="1.8" fill="#A99F91">FIG. 01   AURAL REFERENCE 01</text>
+
+      <!-- Top-Right Mass & Alloy Caption -->
+      <text x="1356" y="138" text-anchor="end" font-family="ui-monospace, Menlo, Monaco, monospace" font-size="10.5" letter-spacing="1.6" fill="#A99F91">284 G  ·  CNC 6061-T6</text>
+
+      <!-- Bottom-Right Minimal Smoked-Glass Frequency Response Card -->
+      <g id="freq-card" transform="translate(1126, 650)">
+        <rect x="0" y="0" width="232" height="88" rx="4" fill="#171513" fill-opacity="0.82" stroke="#3E3832" stroke-width="1"/>
+        <text x="14" y="21" font-family="ui-monospace, Menlo, Monaco, monospace" font-size="9" letter-spacing="1.4" fill="#A89F92">FREQUENCY RESPONSE</text>
+        <text x="218" y="21" text-anchor="end" font-family="ui-monospace, Menlo, Monaco, monospace" font-size="9" fill="#DE7344">±0.8 dB</text>
+
+        <!-- Hairline Acoustic Grid -->
+        <g stroke="#3A342E" stroke-width="0.7">
+          <line x1="14" y1="36" x2="218" y2="36"/>
+          <line x1="14" y1="50" x2="218" y2="50" stroke-dasharray="2 3"/>
+          <line x1="14" y1="64" x2="218" y2="64"/>
+        </g>
+
+        <!-- Reference Planar Flat Response Curve -->
+        <path d="M 14 54 C 36 51, 54 48, 86 48 C 122 48, 148 47, 174 44 C 190 42, 204 46, 218 52" fill="none" stroke="#DE7344" stroke-width="1.8" stroke-linecap="round"/>
+
+        <!-- Frequency Scale Labels -->
+        <g font-family="ui-monospace, Menlo, Monaco, monospace" font-size="8.5" fill="#7D7469">
+          <text x="14" y="78">20 Hz</text>
+          <text x="116" y="78" text-anchor="middle">1 kHz</text>
+          <text x="218" y="78" text-anchor="end">42 kHz</text>
+        </g>
+      </g>
+
+      <!-- Bottom-Left Studio Scale / Finish Badge -->
+      <g transform="translate(668, 722)">
+        <circle cx="4" cy="-3.5" r="3" fill="#DE7344"/>
+        <text x="16" y="0" font-family="ui-monospace, Menlo, Monaco, monospace" font-size="10" letter-spacing="1.4" fill="#9E9487">OPEN-BACK ACOUSTIC CHAMBER  ·  COPENHAGEN</text>
+      </g>
+    </g>
+
+    <!-- Crisp Outer Architectural Frame Stroke Around Studio Stage -->
+    <rect x="640" y="106" width="744" height="656" rx="6" fill="none" stroke="#2D2824" stroke-width="1" opacity="0.25"/>
+  </g>
+
+  <!-- ==================== BOTTOM EDITORIAL SPEC & SERIES STRIP (y: 792..900) ==================== -->
+  <g id="bottom-strip">
+    <!-- Top Horizontal Architectural Rule -->
+    <line x1="56" y1="792" x2="1384" y2="792" stroke="#DBD3C5" stroke-width="1"/>
+
+    <!-- Vertical Column Hairlines -->
+    <line x1="388" y1="810" x2="388" y2="878" stroke="#DBD3C5" stroke-width="1"/>
+    <line x1="720" y1="810" x2="720" y2="878" stroke="#DBD3C5" stroke-width="1"/>
+    <line x1="1052" y1="810" x2="1052" y2="878" stroke="#DBD3C5" stroke-width="1"/>
+
+    <!-- Column 1: Driver -->
+    <g transform="translate(56, 822)">
+      <text x="0" y="0" font-family="ui-monospace, Menlo, Monaco, monospace" font-size="10" letter-spacing="1.6" fill="#8C8275">01 / TRANSDUCER</text>
+      <text x="0" y="24" font-family="Georgia, 'Times New Roman', serif" font-size="19" fill="#171513">106mm Planar Magnetic</text>
+      <text x="0" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#686055">1.8-micron gold-vaporized diaphragm</text>
+    </g>
+
+    <!-- Column 2: Acoustic Load -->
+    <g transform="translate(416, 822)">
+      <text x="0" y="0" font-family="ui-monospace, Menlo, Monaco, monospace" font-size="10" letter-spacing="1.6" fill="#8C8275">02 / SENSITIVITY</text>
+      <text x="0" y="24" font-family="Georgia, 'Times New Roman', serif" font-size="19" fill="#171513">32 Ohms  ·  103 dB/mW</text>
+      <text x="0" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#686055">Effortless from studio or portable DAC</text>
+    </g>
+
+    <!-- Column 3: Materials -->
+    <g transform="translate(748, 822)">
+      <text x="0" y="0" font-family="ui-monospace, Menlo, Monaco, monospace" font-size="10" letter-spacing="1.6" fill="#8C8275">03 / ARCHITECTURE</text>
+      <text x="0" y="24" font-family="Georgia, 'Times New Roman', serif" font-size="19" fill="#171513">CNC 6061-T6 Aluminum</text>
+      <text x="0" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#686055">Aniline lambskin &amp; replaceable cushions</text>
+    </g>
+
+    <!-- Column 4: Companion Series Teaser -->
+    <g transform="translate(1080, 822)">
+      <text x="0" y="0" font-family="ui-monospace, Menlo, Monaco, monospace" font-size="10" letter-spacing="1.6" fill="#C25528">PAIR WITH SERIES 01</text>
+      <text x="0" y="24" font-family="Georgia, 'Times New Roman', serif" font-size="19" fill="#171513">Aural Amp-01 Desktop</text>
+      <text x="0" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#686055">Class-A balanced DAC  ·  $940</text>
+
+      <!-- Minimalist Mini Amplifier Faceplate Icon -->
+      <g transform="translate(254, 6)">
+        <rect x="0" y="0" width="50" height="38" rx="3" fill="#EAE2D4" stroke="#CEC5B6" stroke-width="1"/>
+        <circle cx="9" cy="10" r="1.6" fill="#C25528"/>
+        <line x1="7" y1="27" x2="13" y2="27" stroke="#9C9386" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="30" cy="19" r="10.5" fill="#171513"/>
+        <circle cx="30" cy="19" r="8" fill="none" stroke="#59524A" stroke-width="0.7"/>
+        <line x1="30" y1="19" x2="35" y2="13.5" stroke="#DE7344" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>

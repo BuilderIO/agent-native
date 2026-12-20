@@ -1615,6 +1615,8 @@ describe("cross-screen drag identity provenance", () => {
   });
 
   it("keeps each released drop tied to its modifier snapshot across later drags and blur", async () => {
+    // Only Date is faked so same-millisecond timestamps can't tie and reorder.
+    vi.useFakeTimers({ toFake: ["Date"] });
     const onCrossScreenElementDrop = vi.fn();
     await act(async () => {
       root.render(
@@ -1751,6 +1753,7 @@ describe("cross-screen drag identity provenance", () => {
       );
     expect(firstProbe?.requestId).toBeTruthy();
 
+    vi.advanceTimersByTime(10);
     await act(async () => {
       start("second-request", "second-node");
       sendSourceMessage({
@@ -1777,6 +1780,7 @@ describe("cross-screen drag identity provenance", () => {
       });
       await Promise.resolve();
     });
+    vi.advanceTimersByTime(10);
     await act(async () => {
       move("second-request", "second-node");
       release();

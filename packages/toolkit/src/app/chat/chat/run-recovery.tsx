@@ -1,4 +1,8 @@
-import { isCreditsLimitErrorCode } from "@agent-native/core/agent/engine/error-detail";
+import {
+  AN_STUDIO_LIMIT_ERROR_CODE,
+  isCreditsLimitErrorCode,
+  studioLimitKind,
+} from "@agent-native/core/agent/engine/error-detail";
 import {
   isProviderAuthenticationError,
   localizeKnownChatErrorText,
@@ -133,6 +137,9 @@ type BuilderConnectTelemetryAttempt = {
   statusAvailableAfterStart: boolean;
   terminalErrorCleared: boolean;
 };
+
+// The limit's server message ends with its reset time as an ISO timestamp.
+const ISO_TIMESTAMP = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z/;
 
 export type LoopLimitInfo = { maxIterations?: number };
 
@@ -872,6 +879,7 @@ export function RunErrorRecoveryCard({
   onProviderConnected?: () => void;
 }) {
   const t = useT();
+  const { formatResetTime } = useFormatters();
   const peerBlocked = isPeerEndpointBlocked(info.errorCode, info.message);
   const formattedMessage = peerBlocked
     ? t("agentChat.recovery.peerEndpointBlockedHint")
@@ -1099,6 +1107,27 @@ export function RunErrorRecoveryCard({
       <IconX aria-hidden="true" />
     </IconButton>
   );
+
+  const studioLimit = studioLimitKind(info.message);
+  if (info.errorCode === AN_STUDIO_LIMIT_ERROR_CODE || studioLimit) {
+    // Retrying can't help before the reset, so this offers only dismiss.
+    const resetsAt = ISO_TIMESTAMP.exec(info.message)?.[0];
+    return (
+      <Callout color="gray" variant="surface" className="my-1 min-w-0">
+        <CalloutText>
+          {resetsAt
+            ? t(
+                studioLimit === "monthly"
+                  ? "agentChat.errorMessages.workspaceOutOfCreditsUntil"
+                  : "agentChat.errorMessages.outOfCreditsUntil",
+                { time: formatResetTime(resetsAt) },
+              )
+            : message}
+        </CalloutText>
+        <CalloutActions>{dismiss}</CalloutActions>
+      </Callout>
+    );
+  }
 
   if (isBuilderCreditsLimit) {
     const hideCommercial = commercialSurfacesHidden();

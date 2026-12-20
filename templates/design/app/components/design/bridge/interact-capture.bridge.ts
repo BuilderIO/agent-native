@@ -71,6 +71,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var MAX_CHAIN = 64;
   var INLINE_RESOURCE_BUDGET_BYTES = 5_000_000;
   var SOURCE_MAP_WAIT_MS = 3_000;
+  var PAGE_SETTLE_WAIT_MS = 8_000;
   var STATE_PARAM = "an-state";
 
   var selecting = false;
@@ -1045,6 +1046,26 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     };
   }
 
+  function pageIsLoading(): boolean {
+    return (
+      document.readyState !== "complete" ||
+      document.querySelector('[role="status"][aria-label*="loading" i]') !==
+        null
+    );
+  }
+
+  // Only the first load matters; a loaded app's own spinners must not stall every pick.
+  var pageSettled = false;
+  async function waitForPageToSettle(): Promise<void> {
+    var deadline = Date.now() + PAGE_SETTLE_WAIT_MS;
+    while (!pageSettled && pageIsLoading() && Date.now() < deadline) {
+      await new Promise(function (resolve) {
+        setTimeout(resolve, 200);
+      });
+    }
+    if (!pageIsLoading()) pageSettled = true;
+  }
+
   async function capture(
     requestId: number,
     mode: unknown,
@@ -1062,6 +1083,8 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     }
     capturing = true;
     try {
+      // The bridge reports ready before the app renders; copying then saves its loading screen.
+      if (!part) await waitForPageToSettle();
       var snapshot: RuntimeLayerSnapshot;
       var partRect: DOMRect | null = null;
       var partNodeId = "";

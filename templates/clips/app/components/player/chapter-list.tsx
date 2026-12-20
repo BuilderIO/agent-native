@@ -18,8 +18,12 @@
  * sidebar uses, so the two stay in sync.
  */
 
-import { useActionMutation } from "@agent-native/core/client/hooks";
+import {
+  useStarterMod,
+  useActionMutation,
+} from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { writeClipboardText } from "@agent-native/toolkit/clipboard";
 import {
   chapterSaveFailure,
   sameChapters,
@@ -39,6 +43,7 @@ import {
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import type { Chapter } from "@/hooks/use-player-shortcuts";
 import {
@@ -279,6 +284,61 @@ export function ChapterList(props: ChapterListProps) {
   );
 }
 
+export function chapterTimestamps(visible: VisibleChapter[], intro: string) {
+  const rows = new Map<number, string>();
+  for (const { chapter, editedMs } of visible) {
+    const second = Math.floor(editedMs / 1000);
+    const title = oneLine(chapter.title);
+    if (title && !rows.size && second > 0) rows.set(0, intro);
+    if (title && !rows.has(second)) rows.set(second, title);
+  }
+  return Array.from(
+    rows,
+    ([second, title]) => msToClock(second * 1000) + " " + title,
+  ).join("\n");
+}
+
+function ChapterCopy({ visible }: { visible: VisibleChapter[] }) {
+  const t = useT();
+  const [open, setOpen] = useState(false);
+  const text = chapterTimestamps(visible, t("chapterList.intro"));
+  async function copy() {
+    try {
+      if (!(await writeClipboardText(text))) {
+        toast.error(t("dictateRoute.copyFailed"));
+        return;
+      }
+      setOpen(false);
+      toast.success(t("dictateRoute.copied"));
+    } catch {
+      toast.error(t("dictateRoute.copyFailed"));
+    }
+  }
+  return (
+    <>
+      <Button size="sm" variant="ghost" onClick={() => setOpen(true)}>
+        {t("chapterList.copyChapters")}
+      </Button>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent>
+          <DialogTitle>{t("chapterList.copyChapters")}</DialogTitle>
+          <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-muted p-3 text-sm">
+            {text}
+          </pre>
+          <div className="flex justify-end gap-2">
+            <Button variant="ghost" onClick={() => setOpen(false)}>
+              {t("common.cancel")}
+            </Button>
+            <Button onClick={() => void copy()}>
+              {t("dictateRoute.copy")}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
+
 function ChapterRows({
   visible,
   onSeek,
@@ -286,6 +346,7 @@ function ChapterRows({
   visible: VisibleChapter[];
   onSeek: (originalMs: number) => void;
 }) {
+  const copy = useStarterMod("clips-copy-chapters");
   // Keyed by chapter, not position, so focus stays on the same chapter when
   // a save adds one above it.
   const seen = new Map<string, number>();
@@ -313,6 +374,11 @@ function ChapterRows({
           </button>
         </li>
       ))}
+      {copy && visible.length > 0 && (
+        <li>
+          <ChapterCopy visible={visible} />
+        </li>
+      )}
     </ul>
   );
 }

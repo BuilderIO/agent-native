@@ -1764,6 +1764,10 @@ const messages = {
     editLabel: "Edit clip title (현지화됨)",
   },
   chapterList: {
+    intro: "소개",
+    copyChapters: "챕터 복사",
+    loopSelection: "선택 구간 반복",
+    stopLoop: "반복 중지",
     add: "챕터 추가",
     editLabel: "챕터 편집",
     placeholder: "0:00 소개\n1:30 다음 섹션",

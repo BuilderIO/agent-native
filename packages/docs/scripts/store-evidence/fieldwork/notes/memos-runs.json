@@ -1,0 +1,38 @@
+{
+  "k": "memos",
+  "url": "http://127.0.0.1:18475/explore",
+  "browser": "159.0.8154.6",
+  "node": "v26.13.0",
+  "runs": [
+    {
+      "i": 1,
+      "start": "2026-12-20T01:14:36.083Z",
+      "ms": 200.33,
+      "verified": "Heading and last checklist item visible on signed-out timeline"
+    },
+    {
+      "i": 2,
+      "start": "2026-12-20T01:14:37.025Z",
+      "ms": 174.58,
+      "verified": "Heading and last checklist item visible on signed-out timeline"
+    },
+    {
+      "i": 3,
+      "start": "2026-12-20T01:14:37.922Z",
+      "ms": 201.42,
+      "verified": "Heading and last checklist item visible on signed-out timeline"
+    },
+    {
+      "i": 4,
+      "start": "2026-12-20T01:14:38.846Z",
+      "ms": 165.32,
+      "verified": "Heading and last checklist item visible on signed-out timeline"
+    },
+    {
+      "i": 5,
+      "start": "2026-12-20T01:14:39.721Z",
+      "ms": 206,
+      "verified": "Heading and last checklist item visible on signed-out timeline"
+    }
+  ]
+}

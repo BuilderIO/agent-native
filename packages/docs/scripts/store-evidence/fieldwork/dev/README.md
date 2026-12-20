@@ -1,0 +1,54 @@
+# Local tools and scripted AI providers
+
+December 19, 2026 · Apple M4 Max, macOS 27.2 · Node 26.13.0
+
+The tests used local files and isolated profiles. No language or image model generated these results. We measured elapsed time on both sides only for the file-reading task. We did not measure the Store installation flow, inference speed, coding ability or cost.
+
+## Can the client read a file and return its contents?
+
+The prompt was “Read ticket.txt using the read tool and return only the release tag.” In a fresh directory for each attempt, we wrote a different release tag to the file. A scripted provider requested the client's read tool. It echoed the tag only after seeing it returned in the messages. We checked that the client offered the tool, sent the tag back, printed the correct tag and exited successfully.
+
+| Client                             |    Run 1 |    Run 2 |    Run 3 | Provider requests per run |
+| ---------------------------------- | -------: | -------: | -------: | ------------------------: |
+| [Claude Code 2.1.353](claude.json) |   134 ms |   129 ms |   275 ms |                         2 |
+| [OpenCode 1.19.6](opencode.json)   | 3,657 ms | 2,780 ms | 2,293 ms |                         3 |
+
+The timer started before launching each sandboxed process and ended when it closed. The three values per client include startup and all tool and provider traffic. Claude Code used bare mode. OpenCode made an extra request. The clients ran concurrently, and background load and caches varied. The small sample and different startup paths rule out a general speed ranking.
+
+[OpenClaw 2026.12.16](openclaw.json) also returned all three tags using its local agent with read-only tool access. We did not test Manus, scheduling or messaging.
+
+### Repeat the file test
+
+Use an isolated Apple silicon Mac with Node 26 and the macOS sandbox utility. Use a clean temporary directory outside your home. The [test script](agents.ts.txt) uses only local responses. The fixture strings in its provider settings have no account privileges. No sign-in or API key is needed. The portable script expects the Claude executable in its working directory and omits private process logs.
+
+Start from the directory containing this README, with the matching standalone Claude Code binary installed on your path. Check the installed version first.
+
+```sh
+set -eu
+src="$PWD"
+work=$(mktemp -d /tmp/file-check.XXXXXXXX)
+cd "$work"
+printf '%s\n' '{"private":true,"type":"module"}' > package.json
+cp "$src/agents.ts.txt" agents.ts
+cp -L "$(command -v claude)" ./claude
+npm install --prefix "$PWD" --ignore-scripts --no-audit --no-fund opencode-darwin-arm64@1.19.6
+mkdir claw
+printf '%s\n' '{"private":true}' > claw/package.json
+npm install --prefix "$PWD/claw" --omit=optional --ignore-scripts --no-audit --no-fund openclaw@2026.12.16 @openclaw/fs-safe-darwin-arm64@0.28.2
+node agents.ts opencode claude openclaw
+```
+
+Compare the generated JSON with the linked observations. The recorded OpenClaw file omits timings because no matching Manus result was available. Exit code zero, all three boolean fields true and the correct per-run marker are the pass criteria. The clients use disposable home directories and loopback-only connections.
+
+## Editor and terminal checks
+
+Download [the three-order sample](ledger.ts.txt) as `ledger.ts`. Run `node ledger.ts`. The two paid orders should total $34.50, excluding the void order. We used a clean user profile for each app. Isolation affected keychain access and can change onboarding.
+
+- **T3 Code Beta 0.1.15 and Conductor 0.107.0.** Start T3 Code without an agent or project, open the terminal and run the sample three times. All three runs passed. Conductor could not initialize its database in the isolated environment because the default keychain was unavailable. We did not test worktrees.
+- **Ghostty 1.4.0 and Warp 0.2026.12.16.08.18.00.** Launch Ghostty without a custom configuration and run the same sample. All three runs passed. We stopped at Warp’s welcome screen.
+- **Zed 1.33.0 and Cursor 3.30.14.** Open the file at line eight, column one in a fresh profile. Zed displayed that location in restricted mode on all three launches. Cursor with extensions disabled showed sign-in on each launch. This does not establish that a login is required in other setups.
+
+## Chat persistence and image processing
+
+- **Open WebUI 0.14.3.** Use a local scripted chat provider with a fixed reply listing the two paid orders and the void order. In one chat send the ledger three times, numbering each turn. Reload the page and verify that the third copy of the reply and all earlier turns remain. We checked the restored conversation visually and located the third reply in the page. ChatGPT was not tested.
+- **ComfyUI 0.49.0.** Run [the four-node graph](graph.json) on CPU, changing the input color from red to green to blue. Leave caching enabled. The first color had a warm-up. Decode each saved PNG and check all pixels. [The results](pixels.json) list width, height, expected RGB as a decimal integer and whether all pixels matched. Every 960 × 540 result matched its expected cyan, magenta or yellow. We limited this check to primary colors after a preliminary non-primary sample changed by one channel level. We did not test image generation or Midjourney.

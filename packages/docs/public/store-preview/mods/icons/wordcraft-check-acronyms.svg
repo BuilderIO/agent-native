@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="bg" x1="0.16" y1="0" x2="0.87" y2="1"><stop offset="0.00" stop-color="#7A86FF"/><stop offset="1.00" stop-color="#3022B8"/></linearGradient><linearGradient id="gl" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".26"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="sh" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.6" flood-color="#0b0420" flood-opacity=".34"/></filter></defs>
+<rect width="64" height="64" rx="15" fill="url(#bg)"/><rect width="64" height="64" rx="15" fill="url(#gl)"/>
+
+<g filter="url(#sh)"><rect x="7" y="8" width="50" height="26" rx="6" fill="#fff"/></g>
+<rect x="12" y="13" width="16" height="3" rx="1.500" fill="#C9CEF5"/><rect x="31" y="13" width="20" height="3" rx="1.500" fill="#C9CEF5"/>
+<rect x="11" y="18.500" width="27" height="12" rx="3.500" fill="#3022B8"/>
+<path d="M14.500 28.600L18.500 20.800L22.500 28.600M16 26h5" fill="none" stroke="#fff" stroke-width="1.900"/><path d="M25.500 28.600V20.800H28a2.100 2.100 0 0 1 0 4.200H25.500M34 20.800V28.600" fill="none" stroke="#fff" stroke-width="1.900"/>
+<rect x="41" y="20" width="10" height="3" rx="1.500" fill="#C9CEF5"/>
+<g filter="url(#sh)"><path d="M10 40h44a4.500 4.500 0 0 1 4.500 4.500v6A4.500 4.500 0 0 1 54 55H24l-7 5v-5h-7a4.500 4.500 0 0 1-4.500-4.500v-6A4.500 4.500 0 0 1 10 40Z" fill="#1C1470" transform="translate(-0.500 -2)"/></g>
+<g fill="#fff"><rect x="12" y="41.500" width="22" height="3" rx="1.500"/><rect x="12" y="47" width="30" height="3" rx="1.500" fill-opacity=".6"/></g><circle cx="49.500" cy="44" r="5" fill="#18B97A"/><path d="M47 44l2 2.200 3.400-4" fill="none" stroke="#fff" stroke-width="1.900"/>
+<rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
+</svg>

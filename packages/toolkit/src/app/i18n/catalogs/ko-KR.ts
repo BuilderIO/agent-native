@@ -787,6 +787,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "AI 제공업체가 이 요청을 일시적으로 거부했습니다. 보통 1분 이내에 해결되니 다시 시도하세요.",
   "errorMessages.startNewChat": "새 채팅 시작",
+  "errorMessages.outOfCreditsUntil":
+    "{{time}}까지 크레딧이 없습니다. 에이전트에게 메시지를 보내려면 크레딧이 필요합니다.",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "워크스페이스의 크레딧이 {{time}}까지 없습니다. 에이전트가 답하려면 크레딧이 필요합니다.",
   "errorMessages.addCreditsInBuilder": "Builder에서 크레딧 추가",
   "feedback.inaccurate": "부정확함",
   "feedback.keyboardHint": "보내려면 {{shortcut}} Enter",

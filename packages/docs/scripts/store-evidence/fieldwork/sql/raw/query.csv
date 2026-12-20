@@ -1,0 +1,11 @@
+app,run,rows,display_ms,fetch_ms,observation
+DBeaver,1,20,23,6,17:34:14
+DBeaver,2,20,21,5,17:34:39
+DBeaver,3,20,21,5,17:34:43
+DBeaver,4,20,18,5,17:34:46
+DBeaver,5,20,19,5,17:34:49
+TablePlus,1,20,28,,1797730520603
+TablePlus,2,20,25,,1797730521279
+TablePlus,3,20,23,,1797730540646
+TablePlus,4,20,21,,1797730543803
+TablePlus,5,20,24,,1797730544434

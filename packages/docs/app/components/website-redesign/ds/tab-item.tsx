@@ -1,6 +1,8 @@
 import type { KeyboardEvent, ReactNode } from "react";
 
 interface TabItemProps {
+  id?: string;
+  controls?: string;
   active?: boolean;
   onClick: () => void;
   children: ReactNode;
@@ -25,6 +27,8 @@ function focusAdjacentTab(e: KeyboardEvent<HTMLButtonElement>, offset: number) {
 }
 
 export function TabItem({
+  id,
+  controls,
   active,
   onClick,
   children,
@@ -48,6 +52,9 @@ export function TabItem({
 
   return (
     <button
+      id={id}
+      aria-controls={controls}
+      tabIndex={controls && !isActive ? -1 : undefined}
       type="button"
       data-tab-item="true"
       role="tab"

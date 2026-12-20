@@ -1,0 +1,822 @@
+[
+  {
+    "date": "2026-12-18T13:05:07Z",
+    "url": "https://news.ycombinator.com/item?id=50950902"
+  },
+  {
+    "date": "2026-12-18T11:29:34Z",
+    "url": "https://news.ycombinator.com/item?id=50949993"
+  },
+  {
+    "date": "2026-12-17T16:45:52Z",
+    "url": "https://news.ycombinator.com/item?id=50938542"
+  },
+  {
+    "date": "2026-12-16T23:03:16Z",
+    "url": "https://news.ycombinator.com/item?id=50927567"
+  },
+  {
+    "date": "2026-12-15T23:13:21Z",
+    "url": "https://news.ycombinator.com/item?id=50912237"
+  },
+  {
+    "date": "2026-12-15T20:38:54Z",
+    "url": "https://news.ycombinator.com/item?id=50910404"
+  },
+  {
+    "date": "2026-12-15T20:16:59Z",
+    "url": "https://news.ycombinator.com/item?id=50910129"
+  },
+  {
+    "date": "2026-12-15T20:01:27Z",
+    "url": "https://news.ycombinator.com/item?id=50909917"
+  },
+  {
+    "date": "2026-12-15T17:55:48Z",
+    "url": "https://news.ycombinator.com/item?id=50908228"
+  },
+  {
+    "date": "2026-12-15T16:13:32Z",
+    "url": "https://news.ycombinator.com/item?id=50906696"
+  },
+  {
+    "date": "2026-12-15T15:36:00Z",
+    "url": "https://news.ycombinator.com/item?id=50906208"
+  },
+  {
+    "date": "2026-12-15T05:56:09Z",
+    "url": "https://news.ycombinator.com/item?id=50901438"
+  },
+  {
+    "date": "2026-12-15T00:23:17Z",
+    "url": "https://news.ycombinator.com/item?id=50899250"
+  },
+  {
+    "date": "2026-12-14T22:37:50Z",
+    "url": "https://news.ycombinator.com/item?id=50898258"
+  },
+  {
+    "date": "2026-12-14T21:47:25Z",
+    "url": "https://news.ycombinator.com/item?id=50897664"
+  },
+  {
+    "date": "2026-12-14T21:05:12Z",
+    "url": "https://news.ycombinator.com/item?id=50897106"
+  },
+  {
+    "date": "2026-12-14T20:46:02Z",
+    "url": "https://news.ycombinator.com/item?id=50896842"
+  },
+  {
+    "date": "2026-12-14T20:18:06Z",
+    "url": "https://news.ycombinator.com/item?id=50896423"
+  },
+  {
+    "date": "2026-12-14T19:12:04Z",
+    "url": "https://news.ycombinator.com/item?id=50895163"
+  },
+  {
+    "date": "2026-12-14T19:01:03Z",
+    "url": "https://news.ycombinator.com/item?id=50894983"
+  },
+  {
+    "date": "2026-12-14T17:27:49Z",
+    "url": "https://news.ycombinator.com/item?id=50893443"
+  },
+  {
+    "date": "2026-12-14T13:47:18Z",
+    "url": "https://news.ycombinator.com/item?id=50889877"
+  },
+  {
+    "date": "2026-12-14T11:19:05Z",
+    "url": "https://news.ycombinator.com/item?id=50888349"
+  },
+  {
+    "date": "2026-12-13T23:57:14Z",
+    "url": "https://news.ycombinator.com/item?id=50883080"
+  },
+  {
+    "date": "2026-12-13T16:39:57Z",
+    "url": "https://news.ycombinator.com/item?id=50878405"
+  },
+  {
+    "date": "2026-12-13T06:08:37Z",
+    "url": "https://news.ycombinator.com/item?id=50873282"
+  },
+  {
+    "date": "2026-12-12T22:40:40Z",
+    "url": "https://news.ycombinator.com/item?id=50870586"
+  },
+  {
+    "date": "2026-12-11T13:20:02Z",
+    "url": "https://news.ycombinator.com/item?id=50852505"
+  },
+  {
+    "date": "2026-12-11T04:37:20Z",
+    "url": "https://news.ycombinator.com/item?id=50848638"
+  },
+  {
+    "date": "2026-12-11T04:24:50Z",
+    "url": "https://news.ycombinator.com/item?id=50848570"
+  },
+  {
+    "date": "2026-12-11T04:10:05Z",
+    "url": "https://news.ycombinator.com/item?id=50848473"
+  },
+  {
+    "date": "2026-12-10T10:58:46Z",
+    "url": "https://news.ycombinator.com/item?id=50836454"
+  },
+  {
+    "date": "2026-12-10T04:22:37Z",
+    "url": "https://news.ycombinator.com/item?id=50833470"
+  },
+  {
+    "date": "2026-12-09T22:39:23Z",
+    "url": "https://news.ycombinator.com/item?id=50830151"
+  },
+  {
+    "date": "2026-12-09T20:56:56Z",
+    "url": "https://news.ycombinator.com/item?id=50828720"
+  },
+  {
+    "date": "2026-12-09T19:01:41Z",
+    "url": "https://news.ycombinator.com/item?id=50827079"
+  },
+  {
+    "date": "2026-12-09T16:25:36Z",
+    "url": "https://news.ycombinator.com/item?id=50824647"
+  },
+  {
+    "date": "2026-12-09T13:41:29Z",
+    "url": "https://news.ycombinator.com/item?id=50822446"
+  },
+  {
+    "date": "2026-12-09T11:28:58Z",
+    "url": "https://news.ycombinator.com/item?id=50821302",
+    "sentiment": "positive",
+    "summary": "Found it easier to control individual edits than with generative image tools."
+  },
+  {
+    "date": "2026-12-09T08:13:32Z",
+    "url": "https://news.ycombinator.com/item?id=50819958"
+  },
+  {
+    "date": "2026-12-09T07:45:42Z",
+    "url": "https://news.ycombinator.com/item?id=50819758"
+  },
+  {
+    "date": "2026-12-09T06:31:33Z",
+    "url": "https://news.ycombinator.com/item?id=50819155"
+  },
+  {
+    "date": "2026-12-09T00:57:49Z",
+    "url": "https://news.ycombinator.com/item?id=50816965"
+  },
+  {
+    "date": "2026-12-09T00:06:22Z",
+    "url": "https://news.ycombinator.com/item?id=50816604"
+  },
+  {
+    "date": "2026-12-08T22:36:10Z",
+    "url": "https://news.ycombinator.com/item?id=50815671"
+  },
+  {
+    "date": "2026-12-08T20:34:39Z",
+    "url": "https://news.ycombinator.com/item?id=50814188"
+  },
+  {
+    "date": "2026-12-08T19:30:55Z",
+    "url": "https://news.ycombinator.com/item?id=50813288"
+  },
+  {
+    "date": "2026-12-08T19:29:26Z",
+    "url": "https://news.ycombinator.com/item?id=50813262"
+  },
+  {
+    "date": "2026-12-08T18:49:36Z",
+    "url": "https://news.ycombinator.com/item?id=50812625"
+  },
+  {
+    "date": "2026-12-08T18:45:31Z",
+    "url": "https://news.ycombinator.com/item?id=50812567"
+  },
+  {
+    "date": "2026-12-08T18:42:19Z",
+    "url": "https://news.ycombinator.com/item?id=50812509"
+  },
+  {
+    "date": "2026-12-08T18:27:56Z",
+    "url": "https://news.ycombinator.com/item?id=50812297"
+  },
+  {
+    "date": "2026-12-08T18:20:54Z",
+    "url": "https://news.ycombinator.com/item?id=50812189"
+  },
+  {
+    "date": "2026-12-08T16:42:11Z",
+    "url": "https://news.ycombinator.com/item?id=50810644"
+  },
+  {
+    "date": "2026-12-08T13:06:08Z",
+    "url": "https://news.ycombinator.com/item?id=50807696"
+  },
+  {
+    "date": "2026-12-08T07:48:31Z",
+    "url": "https://news.ycombinator.com/item?id=50805421"
+  },
+  {
+    "date": "2026-12-08T06:25:52Z",
+    "url": "https://news.ycombinator.com/item?id=50804943"
+  },
+  {
+    "date": "2026-12-08T04:34:03Z",
+    "url": "https://news.ycombinator.com/item?id=50804277"
+  },
+  {
+    "date": "2026-12-08T03:31:09Z",
+    "url": "https://news.ycombinator.com/item?id=50803916"
+  },
+  {
+    "date": "2026-12-08T02:26:01Z",
+    "url": "https://news.ycombinator.com/item?id=50803535"
+  },
+  {
+    "date": "2026-12-08T01:23:30Z",
+    "url": "https://news.ycombinator.com/item?id=50803108",
+    "sentiment": "positive",
+    "summary": "Still installs CS6 because it performs the work they need reliably."
+  },
+  {
+    "date": "2026-12-08T00:46:15Z",
+    "url": "https://news.ycombinator.com/item?id=50802822",
+    "sentiment": "positive",
+    "summary": "Remembered Photoshop 4 as empowering after studying tutorials."
+  },
+  {
+    "date": "2026-12-08T00:03:01Z",
+    "url": "https://news.ycombinator.com/item?id=50802480"
+  },
+  {
+    "date": "2026-12-07T23:24:34Z",
+    "url": "https://news.ycombinator.com/item?id=50802123"
+  },
+  {
+    "date": "2026-12-07T22:33:12Z",
+    "url": "https://news.ycombinator.com/item?id=50801652"
+  },
+  {
+    "date": "2026-12-07T22:04:58Z",
+    "url": "https://news.ycombinator.com/item?id=50801296"
+  },
+  {
+    "date": "2026-12-07T21:57:32Z",
+    "url": "https://news.ycombinator.com/item?id=50801215"
+  },
+  {
+    "date": "2026-12-07T20:35:34Z",
+    "url": "https://news.ycombinator.com/item?id=50800280",
+    "sentiment": "mixed",
+    "summary": "Welcomed live text editing in early versions but disliked the emphasis on AI in later updates."
+  },
+  {
+    "date": "2026-12-07T19:50:51Z",
+    "url": "https://news.ycombinator.com/item?id=50799678"
+  },
+  {
+    "date": "2026-12-07T19:17:56Z",
+    "url": "https://news.ycombinator.com/item?id=50799237"
+  },
+  {
+    "date": "2026-12-07T18:32:23Z",
+    "url": "https://news.ycombinator.com/item?id=50798658"
+  },
+  {
+    "date": "2026-12-07T17:20:53Z",
+    "url": "https://news.ycombinator.com/item?id=50797782"
+  },
+  {
+    "date": "2026-12-07T15:56:36Z",
+    "url": "https://news.ycombinator.com/item?id=50796738",
+    "sentiment": "positive",
+    "summary": "Still uses CS3 daily despite its age."
+  },
+  {
+    "date": "2026-12-07T15:54:08Z",
+    "url": "https://news.ycombinator.com/item?id=50796699"
+  },
+  {
+    "date": "2026-12-07T15:11:45Z",
+    "url": "https://news.ycombinator.com/item?id=50796143"
+  },
+  {
+    "date": "2026-12-07T14:59:04Z",
+    "url": "https://news.ycombinator.com/item?id=50795997"
+  },
+  {
+    "date": "2026-12-07T14:52:37Z",
+    "url": "https://news.ycombinator.com/item?id=50795909"
+  },
+  {
+    "date": "2026-12-07T14:48:19Z",
+    "url": "https://news.ycombinator.com/item?id=50795845"
+  },
+  {
+    "date": "2026-12-07T14:33:50Z",
+    "url": "https://news.ycombinator.com/item?id=50795693"
+  },
+  {
+    "date": "2026-12-07T14:31:55Z",
+    "url": "https://news.ycombinator.com/item?id=50795667",
+    "sentiment": "negative",
+    "summary": "Dreads trying new versions after previously looking forward to them."
+  },
+  {
+    "date": "2026-12-07T14:21:39Z",
+    "url": "https://news.ycombinator.com/item?id=50795556"
+  },
+  {
+    "date": "2026-12-07T13:55:17Z",
+    "url": "https://news.ycombinator.com/item?id=50795279"
+  },
+  {
+    "date": "2026-12-07T13:39:43Z",
+    "url": "https://news.ycombinator.com/item?id=50795112"
+  },
+  {
+    "date": "2026-12-07T13:38:54Z",
+    "url": "https://news.ycombinator.com/item?id=50795108"
+  },
+  {
+    "date": "2026-12-07T13:25:03Z",
+    "url": "https://news.ycombinator.com/item?id=50794990",
+    "sentiment": "negative",
+    "summary": "Found the range of tools overwhelming when teaching photography."
+  },
+  {
+    "date": "2026-12-07T13:18:12Z",
+    "url": "https://news.ycombinator.com/item?id=50794919"
+  },
+  {
+    "date": "2026-12-07T13:03:55Z",
+    "url": "https://news.ycombinator.com/item?id=50794747"
+  },
+  {
+    "date": "2026-12-07T12:54:01Z",
+    "url": "https://news.ycombinator.com/item?id=50794671"
+  },
+  {
+    "date": "2026-12-07T12:46:44Z",
+    "url": "https://news.ycombinator.com/item?id=50794599"
+  },
+  {
+    "date": "2026-12-07T12:29:10Z",
+    "url": "https://news.ycombinator.com/item?id=50794439"
+  },
+  {
+    "date": "2026-12-07T12:16:52Z",
+    "url": "https://news.ycombinator.com/item?id=50794331"
+  },
+  {
+    "date": "2026-12-07T12:13:07Z",
+    "url": "https://news.ycombinator.com/item?id=50794299"
+  },
+  {
+    "date": "2026-12-07T07:33:09Z",
+    "url": "https://news.ycombinator.com/item?id=50792294"
+  },
+  {
+    "date": "2026-12-07T07:01:19Z",
+    "url": "https://news.ycombinator.com/item?id=50792065"
+  },
+  {
+    "date": "2026-12-06T07:35:06Z",
+    "url": "https://news.ycombinator.com/item?id=50781794"
+  },
+  {
+    "date": "2026-12-06T01:28:44Z",
+    "url": "https://news.ycombinator.com/item?id=50779945"
+  },
+  {
+    "date": "2026-12-05T00:29:48Z",
+    "url": "https://news.ycombinator.com/item?id=50768811"
+  },
+  {
+    "date": "2026-12-04T16:49:46Z",
+    "url": "https://news.ycombinator.com/item?id=50763347"
+  },
+  {
+    "date": "2026-12-04T15:50:18Z",
+    "url": "https://news.ycombinator.com/item?id=50762438"
+  },
+  {
+    "date": "2026-12-04T12:22:11Z",
+    "url": "https://news.ycombinator.com/item?id=50759822"
+  },
+  {
+    "date": "2026-12-04T10:36:17Z",
+    "url": "https://news.ycombinator.com/item?id=50759017"
+  },
+  {
+    "date": "2026-12-04T00:18:10Z",
+    "url": "https://news.ycombinator.com/item?id=50754504"
+  },
+  {
+    "date": "2026-12-03T21:25:36Z",
+    "url": "https://news.ycombinator.com/item?id=50752683"
+  },
+  {
+    "date": "2026-12-03T19:16:13Z",
+    "url": "https://news.ycombinator.com/item?id=50750943"
+  },
+  {
+    "date": "2026-12-03T19:14:24Z",
+    "url": "https://news.ycombinator.com/item?id=50750916"
+  },
+  {
+    "date": "2026-12-03T18:27:01Z",
+    "url": "https://news.ycombinator.com/item?id=50750246"
+  },
+  {
+    "date": "2026-12-03T17:38:01Z",
+    "url": "https://news.ycombinator.com/item?id=50749461"
+  },
+  {
+    "date": "2026-12-03T10:15:36Z",
+    "url": "https://news.ycombinator.com/item?id=50743498"
+  },
+  {
+    "date": "2026-12-03T05:31:50Z",
+    "url": "https://news.ycombinator.com/item?id=50741144"
+  },
+  {
+    "date": "2026-12-03T01:44:46Z",
+    "url": "https://news.ycombinator.com/item?id=50739527"
+  },
+  {
+    "date": "2026-12-03T00:20:46Z",
+    "url": "https://news.ycombinator.com/item?id=50738770"
+  },
+  {
+    "date": "2026-12-02T23:19:53Z",
+    "url": "https://news.ycombinator.com/item?id=50738054"
+  },
+  {
+    "date": "2026-12-02T20:33:53Z",
+    "url": "https://news.ycombinator.com/item?id=50735657"
+  },
+  {
+    "date": "2026-12-02T20:10:59Z",
+    "url": "https://news.ycombinator.com/item?id=50735257"
+  },
+  {
+    "date": "2026-12-02T19:08:21Z",
+    "url": "https://news.ycombinator.com/item?id=50734151"
+  },
+  {
+    "date": "2026-12-02T18:11:52Z",
+    "url": "https://news.ycombinator.com/item?id=50733019"
+  },
+  {
+    "date": "2026-12-02T17:59:10Z",
+    "url": "https://news.ycombinator.com/item?id=50732833"
+  },
+  {
+    "date": "2026-12-02T17:53:55Z",
+    "url": "https://news.ycombinator.com/item?id=50732757"
+  },
+  {
+    "date": "2026-12-02T17:43:57Z",
+    "url": "https://news.ycombinator.com/item?id=50732620"
+  },
+  {
+    "date": "2026-12-02T17:37:11Z",
+    "url": "https://news.ycombinator.com/item?id=50732513"
+  },
+  {
+    "date": "2026-12-02T17:29:23Z",
+    "url": "https://news.ycombinator.com/item?id=50732388"
+  },
+  {
+    "date": "2026-12-02T17:17:44Z",
+    "url": "https://news.ycombinator.com/item?id=50732200"
+  },
+  {
+    "date": "2026-12-02T17:04:20Z",
+    "url": "https://news.ycombinator.com/item?id=50731966"
+  },
+  {
+    "date": "2026-12-02T16:34:13Z",
+    "url": "https://news.ycombinator.com/item?id=50731487"
+  },
+  {
+    "date": "2026-12-02T16:29:24Z",
+    "url": "https://news.ycombinator.com/item?id=50731397"
+  },
+  {
+    "date": "2026-12-02T15:59:47Z",
+    "url": "https://news.ycombinator.com/item?id=50730853"
+  },
+  {
+    "date": "2026-12-02T14:41:54Z",
+    "url": "https://news.ycombinator.com/item?id=50729604"
+  },
+  {
+    "date": "2026-12-02T13:56:15Z",
+    "url": "https://news.ycombinator.com/item?id=50729072"
+  },
+  {
+    "date": "2026-12-02T07:52:04Z",
+    "url": "https://news.ycombinator.com/item?id=50726378"
+  },
+  {
+    "date": "2026-12-01T20:00:56Z",
+    "url": "https://news.ycombinator.com/item?id=50720223"
+  },
+  {
+    "date": "2026-12-01T12:50:59Z",
+    "url": "https://news.ycombinator.com/item?id=50714319"
+  },
+  {
+    "date": "2026-12-01T12:25:45Z",
+    "url": "https://news.ycombinator.com/item?id=50714092"
+  },
+  {
+    "date": "2026-12-01T02:08:34Z",
+    "url": "https://news.ycombinator.com/item?id=50709852"
+  },
+  {
+    "date": "2026-12-01T01:49:00Z",
+    "url": "https://news.ycombinator.com/item?id=50709710"
+  },
+  {
+    "date": "2026-12-01T00:24:17Z",
+    "url": "https://news.ycombinator.com/item?id=50708933"
+  },
+  {
+    "date": "2026-11-30T21:56:02Z",
+    "url": "https://news.ycombinator.com/item?id=50707050"
+  },
+  {
+    "date": "2026-11-30T16:38:10Z",
+    "url": "https://news.ycombinator.com/item?id=50702064"
+  },
+  {
+    "date": "2026-11-30T13:16:51Z",
+    "url": "https://news.ycombinator.com/item?id=50699404"
+  },
+  {
+    "date": "2026-11-30T04:21:02Z",
+    "url": "https://news.ycombinator.com/item?id=50695715"
+  },
+  {
+    "date": "2026-11-30T00:43:00Z",
+    "url": "https://news.ycombinator.com/item?id=50694222"
+  },
+  {
+    "date": "2026-11-30T00:42:27Z",
+    "url": "https://news.ycombinator.com/item?id=50694221"
+  },
+  {
+    "date": "2026-11-30T00:35:27Z",
+    "url": "https://news.ycombinator.com/item?id=50694168"
+  },
+  {
+    "date": "2026-11-29T18:42:45Z",
+    "url": "https://news.ycombinator.com/item?id=50690763"
+  },
+  {
+    "date": "2026-11-29T15:42:21Z",
+    "url": "https://news.ycombinator.com/item?id=50688982"
+  },
+  {
+    "date": "2026-11-29T05:23:50Z",
+    "url": "https://news.ycombinator.com/item?id=50685250"
+  },
+  {
+    "date": "2026-11-29T04:21:04Z",
+    "url": "https://news.ycombinator.com/item?id=50684971"
+  },
+  {
+    "date": "2026-11-29T03:33:36Z",
+    "url": "https://news.ycombinator.com/item?id=50684753"
+  },
+  {
+    "date": "2026-11-29T02:29:25Z",
+    "url": "https://news.ycombinator.com/item?id=50684424"
+  },
+  {
+    "date": "2026-11-29T01:09:41Z",
+    "url": "https://news.ycombinator.com/item?id=50683939"
+  },
+  {
+    "date": "2026-11-28T22:31:23Z",
+    "url": "https://news.ycombinator.com/item?id=50682826"
+  },
+  {
+    "date": "2026-11-28T20:00:32Z",
+    "url": "https://news.ycombinator.com/item?id=50681455"
+  },
+  {
+    "date": "2026-11-28T19:53:57Z",
+    "url": "https://news.ycombinator.com/item?id=50681397"
+  },
+  {
+    "date": "2026-11-28T19:36:50Z",
+    "url": "https://news.ycombinator.com/item?id=50681232"
+  },
+  {
+    "date": "2026-11-28T18:29:56Z",
+    "url": "https://news.ycombinator.com/item?id=50680516"
+  },
+  {
+    "date": "2026-11-28T16:08:39Z",
+    "url": "https://news.ycombinator.com/item?id=50679017"
+  },
+  {
+    "date": "2026-11-28T15:01:27Z",
+    "url": "https://news.ycombinator.com/item?id=50678363"
+  },
+  {
+    "date": "2026-11-28T14:48:33Z",
+    "url": "https://news.ycombinator.com/item?id=50678236"
+  },
+  {
+    "date": "2026-11-28T14:35:09Z",
+    "url": "https://news.ycombinator.com/item?id=50678128"
+  },
+  {
+    "date": "2026-11-28T14:11:55Z",
+    "url": "https://news.ycombinator.com/item?id=50677888"
+  },
+  {
+    "date": "2026-11-28T13:57:10Z",
+    "url": "https://news.ycombinator.com/item?id=50677728"
+  },
+  {
+    "date": "2026-11-28T13:56:47Z",
+    "url": "https://news.ycombinator.com/item?id=50677724"
+  },
+  {
+    "date": "2026-11-28T07:21:48Z",
+    "url": "https://news.ycombinator.com/item?id=50675501"
+  },
+  {
+    "date": "2026-11-28T06:30:36Z",
+    "url": "https://news.ycombinator.com/item?id=50675263"
+  },
+  {
+    "date": "2026-11-27T23:55:50Z",
+    "url": "https://news.ycombinator.com/item?id=50672863"
+  },
+  {
+    "date": "2026-11-27T23:03:13Z",
+    "url": "https://news.ycombinator.com/item?id=50672539"
+  },
+  {
+    "date": "2026-11-27T21:39:55Z",
+    "url": "https://news.ycombinator.com/item?id=50671939"
+  },
+  {
+    "date": "2026-11-27T17:30:43Z",
+    "url": "https://news.ycombinator.com/item?id=50669378"
+  },
+  {
+    "date": "2026-11-27T14:54:54Z",
+    "url": "https://news.ycombinator.com/item?id=50667647"
+  },
+  {
+    "date": "2026-11-27T14:11:50Z",
+    "url": "https://news.ycombinator.com/item?id=50667167"
+  },
+  {
+    "date": "2026-11-26T23:30:46Z",
+    "url": "https://news.ycombinator.com/item?id=50661027"
+  },
+  {
+    "date": "2026-11-26T20:22:07Z",
+    "url": "https://news.ycombinator.com/item?id=50659314"
+  },
+  {
+    "date": "2026-11-26T18:33:50Z",
+    "url": "https://news.ycombinator.com/item?id=50658145"
+  },
+  {
+    "date": "2026-11-26T18:27:58Z",
+    "url": "https://news.ycombinator.com/item?id=50658088"
+  },
+  {
+    "date": "2026-11-26T18:03:16Z",
+    "url": "https://news.ycombinator.com/item?id=50657823"
+  },
+  {
+    "date": "2026-11-26T16:41:20Z",
+    "url": "https://news.ycombinator.com/item?id=50656966"
+  },
+  {
+    "date": "2026-11-26T14:58:00Z",
+    "url": "https://news.ycombinator.com/item?id=50656012"
+  },
+  {
+    "date": "2026-11-26T12:41:14Z",
+    "url": "https://news.ycombinator.com/item?id=50654677"
+  },
+  {
+    "date": "2026-11-26T11:06:10Z",
+    "url": "https://news.ycombinator.com/item?id=50653989"
+  },
+  {
+    "date": "2026-11-26T10:30:27Z",
+    "url": "https://news.ycombinator.com/item?id=50653770",
+    "sentiment": "negative",
+    "summary": "Reported slower performance on a Mac and wanted an older version."
+  },
+  {
+    "date": "2026-11-26T09:46:13Z",
+    "url": "https://news.ycombinator.com/item?id=50653488"
+  },
+  {
+    "date": "2026-11-26T09:42:12Z",
+    "url": "https://news.ycombinator.com/item?id=50653463"
+  },
+  {
+    "date": "2026-11-26T09:39:17Z",
+    "url": "https://news.ycombinator.com/item?id=50653441"
+  },
+  {
+    "date": "2026-11-26T09:02:58Z",
+    "url": "https://news.ycombinator.com/item?id=50653195"
+  },
+  {
+    "date": "2026-11-26T07:41:17Z",
+    "url": "https://news.ycombinator.com/item?id=50652586"
+  },
+  {
+    "date": "2026-11-26T07:34:13Z",
+    "url": "https://news.ycombinator.com/item?id=50652537"
+  },
+  {
+    "date": "2026-11-26T07:32:03Z",
+    "url": "https://news.ycombinator.com/item?id=50652520",
+    "sentiment": "mixed",
+    "summary": "Removed unwanted objects quickly but disliked AI labels on lightly edited photos."
+  },
+  {
+    "date": "2026-11-26T06:58:39Z",
+    "url": "https://news.ycombinator.com/item?id=50652333"
+  },
+  {
+    "date": "2026-11-26T02:46:39Z",
+    "url": "https://news.ycombinator.com/item?id=50650810"
+  },
+  {
+    "date": "2026-11-26T02:36:06Z",
+    "url": "https://news.ycombinator.com/item?id=50650735"
+  },
+  {
+    "date": "2026-11-26T02:33:40Z",
+    "url": "https://news.ycombinator.com/item?id=50650720",
+    "sentiment": "negative",
+    "summary": "Said repeated update prompts contributed to leaving Photoshop."
+  },
+  {
+    "date": "2026-11-26T02:28:23Z",
+    "url": "https://news.ycombinator.com/item?id=50650669"
+  },
+  {
+    "date": "2026-11-26T01:59:55Z",
+    "url": "https://news.ycombinator.com/item?id=50650464"
+  },
+  {
+    "date": "2026-11-26T01:40:38Z",
+    "url": "https://news.ycombinator.com/item?id=50650309"
+  },
+  {
+    "date": "2026-11-26T01:17:01Z",
+    "url": "https://news.ycombinator.com/item?id=50650137"
+  },
+  {
+    "date": "2026-11-26T01:06:12Z",
+    "url": "https://news.ycombinator.com/item?id=50650034"
+  },
+  {
+    "date": "2026-11-26T00:43:42Z",
+    "url": "https://news.ycombinator.com/item?id=50649865"
+  },
+  {
+    "date": "2026-11-26T00:42:03Z",
+    "url": "https://news.ycombinator.com/item?id=50649846"
+  },
+  {
+    "date": "2026-11-26T00:34:26Z",
+    "url": "https://news.ycombinator.com/item?id=50649789"
+  },
+  {
+    "date": "2026-11-26T00:32:14Z",
+    "url": "https://news.ycombinator.com/item?id=50649760"
+  },
+  {
+    "date": "2026-11-26T00:17:52Z",
+    "url": "https://news.ycombinator.com/item?id=50649636"
+  }
+]

@@ -1,1 +1,1 @@
-export { default, loader, meta } from "./apps._index";
+export { clientLoader, default, loader, meta } from "./apps._index";

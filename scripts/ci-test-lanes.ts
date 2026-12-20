@@ -497,7 +497,17 @@ function listCoreSrcTests(coreDir: string): string[] {
 }
 
 function readCoreFastTestFiles(since?: string): string[] {
-  const args = ["--filter", CORE, "exec", "vitest", "list", "--dir", "src"];
+  // pnpm writes workspace engine warnings to stdout before Vitest’s JSON on Node 22.
+  const args = [
+    "--loglevel=error",
+    "--filter",
+    CORE,
+    "exec",
+    "vitest",
+    "list",
+    "--dir",
+    "src",
+  ];
   if (since) args.push("--changed", since);
   args.push("--filesOnly", "--json", "--passWithNoTests");
   for (const exclude of FAST_TEST_EXCLUDES) {
@@ -868,24 +878,14 @@ function toLanes(bins: LaneBin[], coreMode: "changed" | "full"): Lane[] {
       const packages = b.items
         .filter((item) => !item.shard)
         .map((item) => item.name);
-      const installed = [
-        ...(b.coreShard ? [CORE] : []),
-        ...b.items.map((item) => item.name),
-      ];
-      // These Core specs load template registries and plugins dynamically, outside Core's
-      // dependency graph. Expand installation only, leaving the test selection unchanged.
-      if (
-        b.coreFiles?.some(
-          (file) =>
-            file === TOOL_SEARCH_BENCHMARK_CORE_SPEC ||
-            CATALOG_CONTRACT_CORE_SPECS.some((spec) => spec === file),
-        )
-      )
-        installed.push("{templates/*}");
+      const installed = b.items.map((item) => item.name);
       return {
         lane: `lane-${i + 1}`,
         filters: packages.map((p) => `--filter ${p}`).join(" "),
-        installFilter: `{.} ${[...new Set(installed)].map((n) => `${n}...`).join(" ")}`,
+        // Core tests load templates and plugins outside Core's dependency graph.
+        installFilter: b.coreShard
+          ? ""
+          : `{.} ${[...new Set(installed)].map((n) => `${n}...`).join(" ")}`,
         packages,
         packageShards: b.items.flatMap((item) =>
           item.shard

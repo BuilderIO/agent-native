@@ -1,0 +1,30 @@
+# Final Cut Pro · Community feedback
+
+Reviewers say straightforward controls help them learn quickly and speed up everyday video and audio edits. Several report multicam syncing failures or crashes in version 13, alongside occasional freezes that require restarting.
+
+[How we selected reports](README.md#community-feedback)
+
+| Date       | Source                                                                                                       | Assessment | Experience                                                                                         |
+| ---------- | ------------------------------------------------------------------------------------------------------------ | ---------- | -------------------------------------------------------------------------------------------------- |
+| 2026-12-11 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14902493529) | Positive   | Completed a feature film for distribution in Final Cut Pro.                                        |
+| 2026-12-11 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14902036201) | Mixed      | Loved the editor but struggled to sync to a monitoring angle.                                      |
+| 2026-12-09 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14893498664) | Positive   | Found it well suited to adding audio to web cartoons.                                              |
+| 2026-12-07 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14884957766) | Positive   | Recovered the purchase cost and appreciated years of improvements without recurring charges.       |
+| 2026-12-06 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14881595228) | Negative   | Reported repeated crashes while syncing multicam footage in version 13.                            |
+| 2026-12-02 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14864702078) | Negative   | Could no longer sync multicam clips in 13.0.                                                       |
+| 2026-11-23 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14824938474) | Mixed      | A longtime user struggled with missing files, crashes and harder-to-find keyframes after updating. |
+| 2026-11-22 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14821925772) | Positive   | Built-in captions made a major difference in daily professional editing.                           |
+| 2026-11-19 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14811257418) | Mixed      | Preferred performance on existing computers despite more manual work than alternatives.            |
+| 2026-11-14 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14791520861) | Positive   | Enjoyed the effects selection and straightforward editing.                                         |
+| 2026-11-13 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14786641430) | Mixed      | Appreciated updates but wanted more transitions and disliked subscription restrictions.            |
+| 2026-11-11 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14780217936) | Positive   | Learned quickly and built a professional editing career using it.                                  |
+| 2026-11-06 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14758995207) | Positive   | Found the initial experience easy immediately after download.                                      |
+| 2026-11-05 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14755176371) | Positive   | Loved using it for YouTube production.                                                             |
+| 2026-11-02 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14744117027) | Negative   | Recent changes in the multicam editor sometimes triggered crashes.                                 |
+| 2026-10-28 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14722239122) | Mixed      | Found controls intuitive but sometimes had to restart after freezes.                               |
+| 2026-10-26 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14715444895) | Negative   | Wanted a legacy version to keep using an earlier purchase on older hardware.                       |
+| 2026-10-20 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14691870101) | Positive   | Quickly learned enough to start creating content.                                                  |
+| 2026-10-20 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14691399722) | Positive   | Simpler controls sped up both video and audio edits.                                               |
+| 2026-10-19 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14686426329) | Mixed      | Was gaining confidence but wanted a manual.                                                        |
+| 2026-10-15 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14670762274) | Negative   | Reported freezes and audio rendering trouble since 12.x on an M1 Max.                              |
+| 2026-10-15 | [Mac App Store](https://apps.apple.com/us/app/id424389933?see-all=reviews&platform=mac&reviewId=14670421051) | Positive   | Found the basics approachable and enjoyed researching harder tasks.                                |

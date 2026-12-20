@@ -140,6 +140,7 @@ describe("review comment rules", () => {
         unmentionedRoute: "human",
         resolveRole: "commenter",
         agentDeleteApproval: true,
+        invalidImages: "reject",
       },
     });
     registerReviewableResource({
@@ -151,18 +152,21 @@ describe("review comment rules", () => {
       unmentionedRoute: "agent",
       resolveRole: "editor",
       agentDeleteApproval: false,
+      invalidImages: "omit",
     });
     expect(reviewCommentPolicy("deck")).toEqual({
       minimumRole: "viewer",
       unmentionedRoute: "human",
       resolveRole: "commenter",
       agentDeleteApproval: true,
+      invalidImages: "reject",
     });
     expect(reviewCommentPolicy("board")).toEqual({
       minimumRole: "commenter",
       unmentionedRoute: "human",
       resolveRole: "editor",
       agentDeleteApproval: false,
+      invalidImages: "omit",
     });
     expect(reviewCommentPolicy("mystery").minimumRole).toBe("commenter");
     // A suggester needs the policy's role, and never less than a commenter.

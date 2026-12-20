@@ -745,6 +745,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "AI 供應商暫時拒絕了這個請求。這種情況通常會在一分鐘內恢復,請重試。",
   "errorMessages.startNewChat": "開始新聊天",
+  "errorMessages.outOfCreditsUntil":
+    "你的點數已用完，將於 {{time}} 恢復。傳送訊息給代理程式需要點數。",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "你的工作區點數已用完，將於 {{time}} 恢復。代理程式需要點數才能回覆。",
   "errorMessages.addCreditsInBuilder": "在 Builder 中新增點數",
   "feedback.inaccurate": "不準確",
   "feedback.keyboardHint": "{{shortcut}} Enter 送出",

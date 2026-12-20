@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+  <linearGradient id="bg" x1=".2" x2=".74" y2="1"><stop offset="0%" stop-color="#263645"/><stop offset="50%" stop-color="#0c2239"/><stop offset="100%" stop-color="#140e33"/></linearGradient>
+  <linearGradient id="glass" x2="0" y2="1"><stop offset="0%" stop-color="#b9ffff"/><stop offset="50%" stop-color="#55ded9"/><stop offset="100%" stop-color="#159dd6"/></linearGradient>
+  <linearGradient id="gold" x2="0" y2="1"><stop offset="0%" stop-color="#fff9b3"/><stop offset="50%" stop-color="#ffd473"/><stop offset="100%" stop-color="#fb8c25"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <g transform="rotate(32 32 32)">
+  <path fill="none" d="M22 33V19A10 10 0 0 1 42 19V30A10 10 0 0 1 32 40M42 31V46A10 10 0 0 1 22 46V35A10 10 0 0 1 32 25" stroke="#0c122d" stroke-width="14"/>
+  <path fill="none" d="M22 32V18A10 10 0 0 1 42 18V29A10 10 0 0 1 32 39H31" stroke="url(#glass)" stroke-width="9"/>
+  <path fill="none" d="M42 32V46A10 10 0 0 1 22 46V35A10 10 0 0 1 32 25H33" stroke="url(#gold)" stroke-width="9"/>
+  <path fill="none" d="M19 29V18Q19 11 25 7" stroke="#d9ffff" stroke-width="1.6"/>
+  <path fill="none" d="M20 46V35Q20 27 27 24" stroke="#fff5ad" stroke-width="1.5"/></g>
+  <path fill="#84f7fd" d="M7 17L14 8L21 17Z"/>
+  <path fill="#ffcb56" d="M43 47H57L50 56Z"/>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
+</svg>

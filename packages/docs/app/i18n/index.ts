@@ -3,10 +3,10 @@ import {
   type LocaleCode,
 } from "@agent-native/core/client/i18n";
 
-import enUS from "./en-US";
+import enUS, { type PluralLocaleMessages } from "./en-US";
 
 const localeLoaders: Partial<
-  Record<LocaleCode, () => Promise<Record<string, unknown>>>
+  Record<LocaleCode, () => Promise<PluralLocaleMessages>>
 > = {
   "zh-CN": async () => (await import("./zh-CN")).default,
   "zh-TW": async () => (await import("./zh-TW")).default,

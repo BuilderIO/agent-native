@@ -32,6 +32,8 @@ export default defineAction({
     "changes, bug fixes) for designs backed by a running app container. For " +
     "small scoped visual edits on a specific screen/element, prefer " +
     "queue-builder-edit + apply-builder-edits instead so edits can be batched. " +
+    "To change only what a live frame shows, copy it with navigate " +
+    "copyLiveFrame and edit the copy instead, unless the user asks to build. " +
     "On a design with a fusionApp the app code lives in that Builder branch: " +
     "unless the container tools are on (then use them instead), make every app code change (styles, components, source copy, data, " +
     "routes) here or through the queued-edit tools, with a precise prompt. It " +
@@ -91,8 +93,8 @@ export default defineAction({
 
     if (
       !firstPrompt &&
-      isContainerToolsEnabled() &&
       !isOutsideAgentCall(ctx) &&
+      (await isContainerToolsEnabled()) &&
       !(await getAnStudioOwner(designId))
     ) {
       fail(

@@ -2523,9 +2523,41 @@ describe("queryFirstPartyAnalytics", () => {
       backfillCompleted: true,
     });
 
-    await queryFirstPartyAnalytics(
-      "SELECT SAFE_DIVIDE(COUNT(*), 2) AS count FROM analytics_events",
-      { userEmail: "alice@example.com", orgId: "org_123" },
+    const sql = `
+      SELECT COUNT(*) AS requests
+      FROM analytics_events
+      WHERE event_name = 'http.response'
+        AND (
+          '{{timeRange}}' IN ('', 'all')
+          OR ('{{timeRange}}' = '1h' AND received_at >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 HOUR))
+          OR ('{{timeRange}}' = '6h' AND received_at >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 6 HOUR))
+          OR ('{{timeRange}}' = '24h' AND received_at >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 24 HOUR))
+          OR ('{{timeRange}}' = '7d' AND received_at >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY))
+          OR ('{{timeRange}}' = '30d' AND received_at >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 30 DAY))
+        )
+        AND (
+          '{{appFilter}}' IN ('', 'all')
+          OR LOWER(COALESCE(NULLIF(app, ''), NULLIF(JSON_VALUE(properties, '$."app"'), ''), NULLIF(template, ''), 'unknown')) = LOWER('{{appFilter}}')
+        )
+        AND COALESCE(
+          NULLIF(JSON_VALUE(properties, '$."status_class"'), ''),
+          CASE
+            WHEN SAFE_CAST(JSON_VALUE(properties, '$."status_code"') AS INT64) IS NOT NULL
+              THEN CONCAT(CAST(DIV(SAFE_CAST(JSON_VALUE(properties, '$."status_code"') AS INT64), 100) AS STRING), 'xx')
+            ELSE 'unknown'
+          END
+        ) = '5xx'
+    `;
+
+    await queryFirstPartyAnalytics(sql, {
+      userEmail: "alice@example.com",
+      orgId: "org_123",
+    });
+    expect(backendMocks.query).toHaveBeenCalledWith(
+      expect.stringContaining("DIV(SAFE_CAST(JSON_VALUE(properties"),
+      expect.any(Array),
+      expect.any(Object),
+      expect.any(Object),
     );
 
     expect(backendMocks.query).toHaveBeenCalledTimes(1);

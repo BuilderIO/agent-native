@@ -1,0 +1,409 @@
+diff --git a/macos/Sources/App/AppDelegate.swift b/macos/Sources/App/AppDelegate.swift
+index d559e54..6078db2 100644
+--- a/macos/Sources/App/AppDelegate.swift
++++ b/macos/Sources/App/AppDelegate.swift
+@@ -621,6 +621,25 @@ class AppDelegate: NSObject,
+     }
+
+     private func localEventKeyDown(_ event: NSEvent) -> NSEvent? {
++        // Reserve only an unbound Command-I in the focused terminal.
++        if event.modifierFlags.intersection([.command, .control, .option, .shift]) == .command,
++           event.charactersIgnoringModifiers?.lowercased() == "i",
++           let window = event.window, window.isKeyWindow,
++           let controller = window.windowController as? BaseTerminalController,
++           let surface = window.firstResponder as? Ghostty.SurfaceView,
++           surface.keySequence.isEmpty, surface.keyTables.isEmpty,
++           !controller.commandPaletteIsShowing, let model = surface.surfaceModel {
++            var key = event.ghosttyKeyEvent(GHOSTTY_ACTION_PRESS)
++            let bound = (event.characters ?? "").withCString { ptr in
++                key.text = ptr
++                return MainActor.assumeIsolated { model.keyIsBinding(key) != nil }
++            }
++            if !bound {
++                if !event.isARepeat { controller.suggestionTarget = surface }
++                return nil
++            }
++        }
++
+         // If the tab overview is visible and escape is pressed, close it.
+         // This can't POSSIBLY be right and is probably a FirstResponder problem
+         // that we should handle elsewhere in our program. But this works and it
+diff --git a/macos/Sources/Features/Terminal/BaseTerminalController.swift b/macos/Sources/Features/Terminal/BaseTerminalController.swift
+index 79ca5b6..8954f10 100644
+--- a/macos/Sources/Features/Terminal/BaseTerminalController.swift
++++ b/macos/Sources/Features/Terminal/BaseTerminalController.swift
+@@ -53,6 +53,8 @@ class BaseTerminalController: NSWindowController,
+         }
+     }
+
++    @Published var suggestionTarget: Ghostty.SurfaceView?
++
+     /// This can be set to show/hide the command palette.
+     @Published var commandPaletteIsShowing: Bool = false
+
+@@ -335,6 +337,7 @@ class BaseTerminalController: NSWindowController,
+     /// Subclasses should call super first.
+     func surfaceTreeDidChange(from: SplitTree<Ghostty.SurfaceView>, to: SplitTree<Ghostty.SurfaceView>) {
+         for surfaceView in from where !to.contains(surfaceView) {
++            if suggestionTarget === surfaceView { suggestionTarget = nil }
+             cancelPendingClipboardConfirmation(for: surfaceView)
+         }
+
+@@ -1232,6 +1235,7 @@ class BaseTerminalController: NSWindowController,
+         guard let window else { return }
+
+         for surfaceView in surfaceTree {
++            if suggestionTarget === surfaceView { suggestionTarget = nil }
+             cancelPendingClipboardConfirmation(for: surfaceView)
+         }
+
+@@ -1273,6 +1277,7 @@ class BaseTerminalController: NSWindowController,
+     }
+
+     func windowDidResignKey(_ notification: Notification) {
++        suggestionTarget = nil
+         // Becoming/losing key means we have to notify our surface(s) that we have focus
+         // so things like cursors blink, pty events are sent, etc.
+         self.syncFocusToSurfaceTree()
+@@ -1427,6 +1432,7 @@ class BaseTerminalController: NSWindowController,
+     }
+
+     @IBAction func toggleCommandPalette(_ sender: Any?) {
++        suggestionTarget = nil
+         commandPaletteIsShowing.toggle()
+         if commandPaletteIsShowing {
+             // Fix the incorrect focus when toggling from InlineTitleEditor
+diff --git a/macos/Sources/Features/Terminal/TerminalView.swift b/macos/Sources/Features/Terminal/TerminalView.swift
+index b6e1c63..209a6d2 100644
+--- a/macos/Sources/Features/Terminal/TerminalView.swift
++++ b/macos/Sources/Features/Terminal/TerminalView.swift
+@@ -30,6 +30,8 @@ protocol TerminalViewModel: ObservableObject {
+     /// and children. This should be @Published.
+     var surfaceTree: SplitTree<Ghostty.SurfaceView> { get set }
+
++    var suggestionTarget: Ghostty.SurfaceView? { get set }
++
+     /// The command palette state.
+     var commandPaletteIsShowing: Bool { get set }
+
+@@ -89,6 +91,9 @@ struct TerminalView<ViewModel: TerminalViewModel>: View {
+                         .onChange(of: focusedSurface) { newValue in
+                             // We want to keep track of our last focused surface so even if
+                             // we lose focus we keep this set to the last non-nil value.
++                            if let newValue, let target = viewModel.suggestionTarget, newValue !== target {
++                                viewModel.suggestionTarget = nil
++                            }
+                             if newValue != nil {
+                                 lastFocusedSurface = .init(newValue)
+                                 self.delegate?.focusedSurfaceDidChange(to: newValue)
+@@ -117,6 +122,18 @@ struct TerminalView<ViewModel: TerminalViewModel>: View {
+                     }
+                 }
+
++                if let target = viewModel.suggestionTarget {
++                    CommandSuggestionView(backgroundColor: ghostty.config.backgroundColor) { command in
++                        guard viewModel.suggestionTarget === target else { return }
++                        viewModel.suggestionTarget = nil
++                        guard let window = target.window, window.isKeyWindow,
++                              viewModel.surfaceTree.contains(target),
++                              window.makeFirstResponder(target) else { return }
++                        if let command { target.surfaceModel?.pasteText(command) }
++                    }
++                    .id(target.id)
++                }
++
+                 // Show update information above all else.
+                 if viewModel.updateOverlayIsVisible {
+                     UpdateOverlay()
+diff --git a/macos/Sources/Features/Terminal/CommandSuggestion.swift b/macos/Sources/Features/Terminal/CommandSuggestion.swift
+new file mode 100644
+index 0000000..cd3c918
+--- /dev/null
++++ b/macos/Sources/Features/Terminal/CommandSuggestion.swift
+@@ -0,0 +1,144 @@
++import Combine
++import Foundation
++
++/// A request runs in an empty directory, with no terminal contents or shell startup files.
++@MainActor
++final class CommandSuggestion: ObservableObject {
++    enum State: Equatable {
++        case idle, waiting, failed
++        case ready(String)
++    }
++
++    enum Provider: String, CaseIterable {
++        case codex, claude
++
++        var title: String { self == .codex ? "Codex" : "Claude" }
++
++        var arguments: [String] {
++            switch self {
++            case .codex:
++                return [
++                    "exec", "--ephemeral", "--skip-git-repo-check", "--ignore-user-config",
++                    "--sandbox", "read-only", "--disable", "shell_tool", "--color", "never",
++                    "-c", "features.hooks=false", "-c", "features.codex_hooks=false",
++                    "-c", "features.connectors=false", "-c", "features.apps=false",
++                    "-c", "features.plugins=false", "-c", "features.view_image=false",
++                    "-c", "features.unified_exec=false", "-c", "web_search=\"disabled\"", "-"
++                ]
++            case .claude:
++                return [
++                    "-p", "--safe-mode", "--tools", "", "--strict-mcp-config",
++                    "--mcp-config", #"{"mcpServers":{}}"#, "--settings", #"{"disableAllHooks":true}"#,
++                    "--disable-slash-commands", "--no-session-persistence", "--permission-mode", "dontAsk"
++                ]
++            }
++        }
++    }
++
++    @Published private(set) var state: State = .idle
++    private var process: Process?
++    private let environment: [String: String]
++    let binaries: [Provider: URL]
++
++    init(environment: [String: String] = ProcessInfo.processInfo.environment) {
++        let home = environment["HOME"] ?? NSHomeDirectory()
++        let path = (environment["PATH"] ?? "").split(separator: ":").map(String.init).filter {
++            $0.hasPrefix("/")
++        } + [home + "/.local/bin", "/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin"]
++        let keys = ["HOME", "USER", "LOGNAME", "TMPDIR", "LANG", "XDG_CONFIG_HOME", "CODEX_HOME", "CLAUDE_CONFIG_DIR"]
++        var safe = environment.filter { keys.contains($0.key) }
++        safe["PATH"] = path.joined(separator: ":")
++        self.environment = safe
++        var found: [Provider: URL] = [:]
++        for provider in Provider.allCases {
++            if let bin = path.map({ $0 + "/" + provider.rawValue }).first(where: FileManager.default.isExecutableFile) {
++                found[provider] = URL(fileURLWithPath: bin)
++            }
++        }
++        binaries = found
++    }
++
++    nonisolated static func parse(_ data: Data) -> String? {
++        guard var line = String(data: data, encoding: .utf8), line.hasPrefix("COMMAND: ") else { return nil }
++        if line.last == "\n" || line.last == "\r\n" { line.removeLast() }
++        guard !Ghostty.Shell.containsControlCharacters(line),
++              !line.unicodeScalars.contains(where: {
++                  [.format, .lineSeparator, .paragraphSeparator].contains($0.properties.generalCategory)
++              }), !line.contains("```") else { return nil }
++        let command = line.dropFirst("COMMAND: ".count).trimmingCharacters(in: .whitespaces)
++        return (1...1000).contains(command.utf8.count) ? command : nil
++    }
++
++    func cancel() {
++        if let process, process.isRunning { kill(process.processIdentifier, SIGKILL) }
++        process = nil
++        state = .idle
++    }
++
++    func ask(_ question: String, using provider: Provider) {
++        guard state == .idle || state == .failed else { return }
++        let request = question.trimmingCharacters(in: .whitespacesAndNewlines)
++        guard !request.isEmpty, request.utf8.count <= 2000,
++              let binary = binaries[provider] else {
++            state = .failed
++            return
++        }
++        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
++        let child = Process()
++        let input = Pipe()
++        let output = Pipe()
++        child.executableURL = binary
++        child.arguments = provider.arguments
++        child.currentDirectoryURL = directory
++        child.environment = environment
++        child.standardInput = input
++        child.standardOutput = output
++        child.standardError = FileHandle.nullDevice
++        do {
++            try FileManager.default.createDirectory(
++                at: directory, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
++            try child.run()
++            process = child
++            state = .waiting
++            let prompt = """
++            Suggest a single safe macOS shell command. Never use tools or run commands.
++            Reply on one line with COMMAND: followed by the command, without formatting or commentary.
++            If unsure or unsafe reply NONE.
++            Request: \(request)
++            """
++            _ = fcntl(input.fileHandleForWriting.fileDescriptor, F_SETNOSIGPIPE, 1)
++            try input.fileHandleForWriting.write(contentsOf: Data(prompt.utf8))
++            try input.fileHandleForWriting.close()
++        } catch {
++            try? FileManager.default.removeItem(at: directory)
++            cancel()
++            state = .failed
++            return
++        }
++
++        // Drain while the CLI is running so a full pipe cannot block its exit.
++        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
++            defer { try? FileManager.default.removeItem(at: directory) }
++            var data = Data()
++            while data.count <= 16384 {
++                let chunk = output.fileHandleForReading.readData(ofLength: 16385 - data.count)
++                guard !chunk.isEmpty else { break }
++                data.append(chunk)
++            }
++            if data.count > 16384, child.isRunning { kill(child.processIdentifier, SIGKILL) }
++            child.waitUntilExit()
++            let answer = child.terminationStatus == 0 && data.count <= 16384 ? Self.parse(data) : nil
++            DispatchQueue.main.async { [weak self] in
++                guard let self, self.process === child else { return }
++                self.process = nil
++                self.state = answer.map(State.ready) ?? .failed
++            }
++        }
++
++        DispatchQueue.main.asyncAfter(deadline: .now() + 45) { [weak self, weak child] in
++            guard let self, let child, self.process === child else { return }
++            self.cancel()
++            self.state = .failed
++        }
++    }
++}
+diff --git a/macos/Sources/Features/Terminal/CommandSuggestionView.swift b/macos/Sources/Features/Terminal/CommandSuggestionView.swift
+new file mode 100644
+index 0000000..c89015d
+--- /dev/null
++++ b/macos/Sources/Features/Terminal/CommandSuggestionView.swift
+@@ -0,0 +1,102 @@
++import SwiftUI
++
++struct CommandSuggestionView: View {
++    let backgroundColor: Color
++    let finish: (String?) -> Void
++
++    @StateObject private var suggestion = CommandSuggestion()
++    @State private var query = ""
++    @State private var provider = CommandSuggestion.Provider.codex
++    @FocusState private var focused: Bool
++
++    private func ask() {
++        guard !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
++        suggestion.ask(query, using: provider)
++    }
++
++    var body: some View {
++        ZStack(alignment: .top) {
++            Color.clear.contentShape(Rectangle()).onTapGesture { finish(nil) }
++            VStack(alignment: .leading, spacing: 0) {
++                HStack {
++                    Image(systemName: "terminal")
++                        .foregroundStyle(.secondary)
++                    TextField("Describe a command…", text: $query)
++                        .font(.system(size: 18, weight: .light))
++                        .textFieldStyle(.plain)
++                        .focused($focused)
++                        .onSubmit(ask)
++                        .onChange(of: query) { _ in suggestion.cancel() }
++                    if suggestion.binaries.count > 1 {
++                        Picker("Provider", selection: $provider) {
++                            ForEach(CommandSuggestion.Provider.allCases, id: \.self) { choice in
++                                Text(choice.title).tag(choice)
++                            }
++                        }
++                        .fixedSize()
++                        .labelsHidden()
++                        .onChange(of: provider) { _ in suggestion.cancel() }
++                    }
++                    if suggestion.state == .waiting {
++                        ProgressView().controlSize(.small)
++                    } else if !suggestion.binaries.isEmpty && (suggestion.state == .idle || suggestion.state == .failed) {
++                        Button("Suggest", action: ask)
++                            .disabled(query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
++                    }
++                    Button { finish(nil) } label: {
++                        Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
++                    }
++                    .buttonStyle(.plain)
++                    .accessibilityLabel("Dismiss")
++                    .keyboardShortcut(.cancelAction)
++                }
++                .padding()
++                if suggestion.binaries.isEmpty {
++                    Divider()
++                    Text("Install Codex or Claude Code and sign in to suggest commands.").padding()
++                } else if case let .ready(command) = suggestion.state {
++                    Divider()
++                    VStack(alignment: .leading, spacing: 12) {
++                        let preview = Text(verbatim: command)
++                            .font(.system(.body, design: .monospaced))
++                            .textSelection(.enabled)
++                            .frame(maxWidth: .infinity, alignment: .leading)
++                        ViewThatFits(in: .vertical) {
++                            preview.fixedSize(horizontal: false, vertical: true)
++                            ScrollView { preview }
++                        }
++                        .frame(maxHeight: 100, alignment: .top)
++                        .fixedSize(horizontal: false, vertical: true)
++                        HStack {
++                            Text("Review before running.").foregroundStyle(.secondary)
++                            Spacer()
++                            Button("Insert") { finish(command) }
++                                .buttonStyle(.borderedProminent)
++                        }
++                    }.padding()
++                } else if suggestion.state == .failed {
++                    Divider()
++                    Text("No command from \(provider.title). Check your CLI sign-in or try another request.").padding()
++                }
++            }
++            .frame(maxWidth: 560)
++            .background(
++                ZStack {
++                    Rectangle().fill(.ultraThinMaterial)
++                    Rectangle().fill(backgroundColor).blendMode(.color)
++                }.compositingGroup()
++            )
++            .clipShape(RoundedRectangle(cornerRadius: 10))
++            .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color(nsColor: .tertiaryLabelColor)))
++            .shadow(radius: 32, y: 12)
++            .padding(.horizontal)
++            .padding(.top, 44)
++            .environment(\.colorScheme, NSColor(backgroundColor).isLightColor ? .light : .dark)
++        }
++        .onAppear {
++            if suggestion.binaries[.codex] == nil { provider = .claude }
++            DispatchQueue.main.async { focused = true }
++        }
++        .onDisappear { suggestion.cancel() }
++    }
++}
+diff --git a/macos/Tests/CommandSuggestionTests.swift b/macos/Tests/CommandSuggestionTests.swift
+new file mode 100644
+index 0000000..8c92268
+--- /dev/null
++++ b/macos/Tests/CommandSuggestionTests.swift
+@@ -0,0 +1,28 @@
++import Foundation
++import Testing
++@testable import Ghostty
++
++struct CommandSuggestionTests {
++    @Test(arguments: [
++        "COMMAND: ls\ntouch another",
++        "COMMAND: ls\rwhoami",
++        "COMMAND: ls\u{1b}[2J",
++        "COMMAND: ls\u{15}whoami",
++        "COMMAND: ls\u{202e}whoami",
++        "COMMAND: ls\u{2028}whoami",
++        "COMMAND: \n",
++        "COMMAND: " + String(repeating: "a", count: 1001),
++        "NONE",
++    ])
++    func rejectsUnsafeResponses(_ response: String) {
++        #expect(CommandSuggestion.parse(Data(response.utf8)) == nil)
++    }
++
++    @Test func acceptsOneLineWithoutSubmittingIt() {
++        let command = "find . -type f -name '*.swift'"
++        #expect(CommandSuggestion.parse(Data("COMMAND: \(command)\r\n".utf8)) == command)
++        #expect(CommandSuggestion.parse(Data("COMMAND: \(command)\n".utf8)) == command)
++        #expect(CommandSuggestion.parse(Data("COMMAND: \(command)".utf8)) == command)
++        #expect(CommandSuggestion.parse(Data("COMMAND: ls".utf8) + Data([0xff])) == nil)
++    }
++}

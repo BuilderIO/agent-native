@@ -21,6 +21,10 @@ export type {
   ReviewableResourceRegistration,
 } from "./types.js";
 export {
+  normalizeReviewImageAttachment,
+  sanitizeReviewCommentMetadata,
+} from "./attachments.js";
+export {
   ReviewAnchorError,
   ReviewCommentEmptyError,
   ReviewCommentLinkConflictError,

@@ -1,0 +1,21 @@
+import { open, launch } from "./guest.ts";
+const b = await launch();
+try {
+  await Promise.all(
+    ["pdfcraft", "wordcraft"].map(async (id) => {
+      const p = await open(b, id),
+        pdf = id === "pdfcraft";
+      await p.waitForTimeout(2400);
+      const choose = p.waitForEvent("filechooser");
+      await p.keyboard.press("Meta+o");
+      await (await choose).setFiles("results/" + id + "-4." + (pdf ? "pdf" : "docx"));
+      await p.waitForTimeout(850);
+      await p.mouse.click(...(pdf ? [85, 315] : [555, 602]));
+      await p.mouse.move(10, 5);
+      await p.waitForTimeout(600);
+      await p.screenshot({ path: "public/" + id + "-reopened.png", scale: "css" });
+    }),
+  );
+} finally {
+  await b.close();
+}

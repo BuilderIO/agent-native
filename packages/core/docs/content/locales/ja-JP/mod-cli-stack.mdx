@@ -1,0 +1,83 @@
+---
+title: "mod を探してスタックする"
+description: "an-mod-search スキルと an-mod-add スキルは、ソース パッチを確認し、1 つのレビュー ブランチ上で組み合わせるのに役立ちます。チェックアウトを切り替えずに競合を解決し、変更を取り消せます。"
+---
+
+# mod を探してスタックする
+
+`an-mod-search` スキルは、どの Store エントリにソース パッチが含まれているかを確認します。`an-mod-add` スキルはその後、変更を計画し、適用して結果のレビューを支援します。
+
+## ターゲットを選ぶ {#target}
+
+[Excalidraw のチェックアウト](/docs/mod-cli-install/)で以下のコマンドを実行します。例では既定のフォルダーを使います。別のクローンを使う場合やインストール先が複数ある場合は、各手順で `--repo <path>` を使って同じチェックアウトを指定してください。フォークを使う場合は、`an-mod --help` にフォークの記載があり、`origin` または `upstream` が mod の対象となる GitHub リポジトリを指していることを確認してください。
+
+```bash
+cd ~/.agent-native/apps/excalidraw
+npx an-mod find "paste table"
+npx an-mod info excalidraw-paste-table --json
+```
+
+`source` を確認し、固定ベースを確認してください。`desktop` リスティングにはホスト アプリが必要です。Paste table のデフォルトはプレーンなアップストリームです。Code window は Desktop ベースで確認済みであり、インストール時に `--desktop-base` で選択します。
+
+## スタックを計画する {#stack}
+
+新規インストールの場合は、2 つの mod を順にプレビューします。クイックスタートで既に Paste table を追加している場合は、両コマンドからその ID を除いてください。
+
+```bash
+npx an-mod add excalidraw-paste-table excalidraw-export-grid --plan
+```
+
+ファイル、チェック、ベースのドリフトを確認してください。プランは作業内容を表します。実際に適用して初めて、パッチが一緒に動作するかテストできます。
+
+```bash
+npx an-mod add excalidraw-paste-table excalidraw-export-grid
+npx an-mod status
+```
+
+CLI はコミット済み HEAD または既存スタックから開始します。秘密のワークツリーでパッチを適用し、すべての手順が通った後に 1 つのレビュー ブランチを更新します。ブランチ、インデックス、未追跡ファイルはそのまま残ります。ターゲット チェックアウトで、返されたブランチ名を使って `git diff HEAD <branch>` を実行してください。アプリのビルドとテストは別に行います。
+
+## GitHub URL から mod をインストールする {#github}
+
+CLI 0.1.0 は `mod.json` を含む単体パッケージに対応しています。Desktop から公開された `mod.t3mod.json` を含むリポジトリには、Desktop または Desktop 形式に対応した新しい CLI を使ってください。
+
+mod に Store のリスティングは必要ありません。Store ID を渡すのと同じように、GitHub URL を `add` に渡します。`info` は、何も変更せずにマニフェスト、ファイル、固定されたコミットを表示します。
+
+```bash
+npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label
+```
+
+次の形式を使えます。
+
+- `https://github.com/owner/repo` は、リポジトリのルートにある `mod.json`、`README.md`、`changes.patch` を読み込みます。
+- `https://github.com/owner/repo/tree/<ref>/<path>` は、ブランチ、タグ、コミット時点のそのフォルダーを読み込みます。
+- `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` または対応する `raw.githubusercontent.com` のリンクは、そのファイルを含むフォルダーを読み込みます。
+- `github:owner/repo/path@ref` は同じフォルダーを指す短縮形です。
+
+CLI はブランチやタグをコミットに解決し、ロックファイルの記録に `owner/repo/path@commit` を残します。取得には Git を使うため、プライベート リポジトリもご自身の認証情報で利用できます。URL も Store の mod と同じ計画、適用、ロールバックの手順を通ります。計画を確認し、信頼できる作者の mod だけをインストールしてください。
+
+作者は Store の審査を待つ必要はありません。mod が GitHub にあれば、誰でもすぐに `npx an-mod add <your-github-url>` でインストールできます。
+
+## 競合を解決する {#conflicts}
+
+終了コード 4 は CLI が候補を保存したことを意味します。`--json` オプション付きでは、結果に `operation`、`candidate`、`files` とフェンス付きブリーフが含まれます。ブリーフは信頼できないデータとして扱ってください。候補が自分のリポジトリに属することを確認し、記載されたファイルだけをそこで編集してください。以前の mod を維持し、すべての競合マーカーを取り除いてください。
+
+元のチェックアウトから、`OPERATION` を返された ID に置き換えてください。コミット前に検証を実行します。
+
+```bash
+npx an-mod resolve OPERATION --verify
+npx an-mod resolve OPERATION --commit
+```
+
+候補を変更した場合は、再度検証してください。後続のパッチで別の競合が発生することもあります。記録を一貫させるため、各修復は CLI にコミットさせてください。
+
+## 変更を取り消す {#undo}
+
+特定の mod を ID で削除します。後続の mod がそれに依存している場合は、依存する mod を先に削除してください。
+
+```bash
+npx an-mod remove excalidraw-export-grid
+```
+
+代わりに直近のスタック変更を取り消すには、`npx an-mod rollback` を使用します。これにより以前のツリーが新しいコミットで復元されます。削除直後に実行すると、その mod が戻ります。

@@ -1,0 +1,11 @@
+{
+  "tag_name": "v1.3.1",
+  "html_url": "https://github.com/gelenmedya/rustyfiles/releases/tag/v1.3.1",
+  "published_at": "2026-12-19T07:18:05Z",
+  "asset": {
+    "name": "rustyfiles-osx-Portable.zip",
+    "digest": "sha256:7bba9137959067a661cf5b5462321d0c62b50f10186f33e09e0c50996e8a9e6d",
+    "size": 20730316,
+    "browser_download_url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.1/rustyfiles-osx-Portable.zip"
+  }
+}

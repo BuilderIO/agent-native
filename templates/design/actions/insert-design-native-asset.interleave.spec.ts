@@ -179,6 +179,7 @@ vi.mock("../server/db/index.js", () => {
         }),
       }),
     }),
+    insert: (_table: unknown) => ({ values: async () => undefined }),
     update: (table: unknown) => ({
       set: (values: Record<string, unknown>) => ({
         where: (predicate: Predicate) => {

@@ -246,6 +246,8 @@ const database = {
   sourceMatchedOn: "Les pages sont associées par {{field}}.",
   sourceMatchedOnIgnoringCase:
     "Les pages sont associées par {{field}}, sans tenir compte des majuscules.",
+  sourceAmbiguousMatch:
+    "Certaines cellules sont vides car plusieurs lignes de la source correspondent. Vérifiez les doublons dans le champ de correspondance.",
   sourceMatchedOnCustom:
     "Les pages sont associées par {{field}} selon une règle personnalisée.",
   sourceUnlinkKeepsPages:

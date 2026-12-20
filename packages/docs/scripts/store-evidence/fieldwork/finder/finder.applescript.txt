@@ -1,0 +1,39 @@
+use framework "Foundation"
+use scripting additions
+on stamp()
+ return (current application's NSProcessInfo's processInfo()'s systemUptime()) as real
+end stamp
+on run argv
+ set baseFolder to (POSIX file (item 1 of argv)) as alias
+ set n to item 2 of argv
+ set op to item 3 of argv
+ set labelName to "Sample" & n
+ set needle to "Probe" & n & "-07"
+ set matchesFound to {}
+ tell application "Finder"
+  if op is "create" then
+   set t to my stamp()
+   make new folder at baseFolder with properties {name:"New folder"}
+  else if op is "rename" then
+   set t to my stamp()
+   set name of folder "New folder" of baseFolder to labelName
+  else if op is "duplicate" then
+   set t to my stamp()
+   duplicate folder labelName of baseFolder
+  else if op is "search" then
+   set t to my stamp()
+   set matchesFound to (every file of entire contents of baseFolder whose name contains needle)
+  else if op is "window" then
+   set w to make new Finder window to baseFolder
+   set toolbar visible of w to false
+   set bounds of w to {240, 160, 1050, 560}
+   return id of w
+  end if
+  set elapsed to (my stamp()) - t
+  set resultText to (elapsed * 1000) as text
+  repeat with hit in matchesFound
+   set resultText to resultText & linefeed & POSIX path of (hit as alias)
+  end repeat
+  return resultText
+ end tell
+end run

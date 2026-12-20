@@ -1,0 +1,62 @@
+[
+  {
+    "name": "bundle loads offline (external requests aborted)",
+    "ok": true,
+    "detail": "errors so far: none"
+  },
+  {
+    "name": "T1 mermaid renders returns-flow to SVG with all key labels",
+    "ok": true,
+    "detail": "svgLen=26927 hasDecline=true"
+  },
+  {
+    "name": "T2 mermaid source edit propagates to render",
+    "ok": true,
+    "detail": "edited label present, old label absent"
+  },
+  {
+    "name": "T3 mermaid rejects non-diagram/sticky input (no sticky notes)",
+    "ok": true,
+    "detail": "Error: page.evaluate: UnknownDiagramError: No diagram type detected matching given configuration for text: sticky \"hello\"\n    at detectType (<anonymous>:17357:1"
+  },
+  {
+    "name": "T4 mermaid->excalidraw skeleton carries labels, no source link",
+    "ok": true,
+    "detail": "skeleton=23 labelled=18 anyMermaid=false"
+  },
+  {
+    "name": "T4b finalize (convertToExcalidrawElements) yields real text elements",
+    "ok": true,
+    "detail": "final=41 texts=18"
+  },
+  {
+    "name": "T5 excalidraw element text editable after conversion",
+    "ok": true,
+    "detail": "texts before=18"
+  },
+  {
+    "name": "T6 excalidraw exportToSvg produces SVG with edited text",
+    "ok": true,
+    "detail": "len=24580 hasText=true"
+  },
+  {
+    "name": "T7 excalidraw reopen: serialize->parse preserves element ids",
+    "ok": true,
+    "detail": "type=excalidraw version=2 n=8 source=http://127.0.0.1:56096"
+  },
+  {
+    "name": "T7b fixture boundElements all resolve",
+    "ok": true,
+    "detail": "bound=3 containers"
+  },
+  {
+    "name": "T8 reopen-after-edit persists change in .excalidraw JSON",
+    "ok": true,
+    "detail": "first element recolored"
+  },
+  {
+    "name": "T9 offline fresh page renders mermaid SVG",
+    "ok": true,
+    "detail": "<svg id=\"g3pbjkrq1jre\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fl"
+  }
+]

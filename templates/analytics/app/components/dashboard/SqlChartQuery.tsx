@@ -195,7 +195,7 @@ function SqlChartLoadingSkeleton({ panel }: { panel: SqlPanel }) {
 interface SqlChartProps {
   panel: SqlPanel;
   onDatumClick?: DatumClickHandler;
-  resolvedSql?: string;
+  resolvedSql?: string | undefined;
   className?: string;
   loadData?: boolean;
   resultOverride?: SqlQueryResult;
@@ -206,7 +206,7 @@ interface SqlChartProps {
    * instead of the skeleton.
    */
   retainWhileOffscreen?: boolean;
-  timeRange?: number;
+  timeRange?: number | undefined;
   reportScreenshot?: boolean;
   refreshToken?: number;
   onRefreshRequested?: () => void;
@@ -229,7 +229,7 @@ interface SqlChartProps {
   /** Passing this makes a table's rows clickable; it gets the row and the rows in shown order. */
   onTableRowClick?: TableRowClickHandler;
   isTableRowActive?: (row: Record<string, unknown>) => boolean;
-  dashboardId?: string;
+  dashboardId?: string | undefined;
   extensionContext?: Record<string, unknown> | null;
 }
 

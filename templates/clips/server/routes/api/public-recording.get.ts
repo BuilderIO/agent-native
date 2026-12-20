@@ -381,7 +381,11 @@ export default defineEventHandler(async (event) => {
 
   const comments =
     rec.enableComments || viewerIsOwner
-      ? await listRecordingComments(recordingId)
+      ? await listRecordingComments(recordingId, {
+          role: viewerAccess?.role ?? "viewer",
+          visibility: rec.visibility === "public" ? "public" : null,
+          userEmail: session?.email ?? null,
+        })
       : [];
   const hydratedComments = await hydrateCommentAuthorNames(comments);
 
@@ -579,6 +583,7 @@ export default defineEventHandler(async (event) => {
       authorEmail: c.authorEmail,
       authorName: c.authorName,
       content: c.content,
+      attachments: c.attachments,
       mentions: displayCommentMentions(c.mentions),
       videoTimestampMs: c.videoTimestampMs,
       emojiReactionsJson: c.emojiReactionsJson,

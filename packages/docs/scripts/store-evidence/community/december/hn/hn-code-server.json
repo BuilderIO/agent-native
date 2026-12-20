@@ -1,0 +1,212 @@
+[
+  {
+    "date": "2026-11-05T15:51:12Z",
+    "url": "https://news.ycombinator.com/item?id=50380647",
+    "sentiment": "positive",
+    "summary": "Preferred running the editor locally in a browser alongside other web apps.",
+    "topic": "browser"
+  },
+  {
+    "date": "2026-11-05T12:54:55Z",
+    "url": "https://news.ycombinator.com/item?id=50378530",
+    "sentiment": "positive",
+    "summary": "Switched between server projects and an AI coding tool by changing browser tabs.",
+    "topic": "browser"
+  },
+  {
+    "date": "2026-04-13T15:33:48Z",
+    "url": "https://news.ycombinator.com/item?id=47753515",
+    "sentiment": "negative",
+    "summary": "Could not copy text in a Mac session with tmux mouse mode enabled.",
+    "topic": "clipboard"
+  },
+  {
+    "date": "2026-04-01T20:31:40Z",
+    "url": "https://news.ycombinator.com/item?id=47606173",
+    "sentiment": "positive",
+    "summary": "Swapped development tools by rebuilding a container and kept the same browser interface.",
+    "topic": "containers"
+  },
+  {
+    "date": "2026-01-05T18:53:17Z",
+    "url": "https://news.ycombinator.com/item?id=46502971",
+    "sentiment": "positive",
+    "summary": "Used a self-hosted editor on an iPad and returned to it for a visual Git history.",
+    "topic": "remote"
+  },
+  {
+    "date": "2025-12-02T01:20:11Z",
+    "url": "https://news.ycombinator.com/item?id=46116096",
+    "sentiment": "negative",
+    "summary": "Missed terminal access in their embedded browser setup.",
+    "topic": "terminal"
+  },
+  {
+    "date": "2025-10-15T18:13:31Z",
+    "url": "https://news.ycombinator.com/item?id=45596437",
+    "sentiment": "negative",
+    "summary": "Found the experience in Blink too close to Safari and missed local Git.",
+    "topic": "mobile"
+  },
+  {
+    "date": "2025-05-14T10:08:21Z",
+    "url": "https://news.ycombinator.com/item?id=43982765",
+    "sentiment": "positive",
+    "summary": "Kept source code on a powerful remote computer while editing from smaller devices.",
+    "topic": "remote"
+  },
+  {
+    "date": "2025-02-26T13:17:30Z",
+    "url": "https://news.ycombinator.com/item?id=43183357",
+    "sentiment": "positive",
+    "summary": "Found keyboard shortcuts worked well in an isolated browser session.",
+    "topic": "keyboard"
+  },
+  {
+    "date": "2025-01-13T22:53:24Z",
+    "url": "https://news.ycombinator.com/item?id=42690643",
+    "sentiment": "mixed",
+    "summary": "Liked the remote editor but gave up because of the small screen and keyboard.",
+    "topic": "mobile"
+  },
+  {
+    "date": "2025-01-02T07:04:08Z",
+    "url": "https://news.ycombinator.com/item?id=42572396",
+    "sentiment": "positive",
+    "summary": "Found remote editing more responsive than their previous IntelliJ setup.",
+    "topic": "responsiveness"
+  },
+  {
+    "date": "2024-08-27T12:11:37Z",
+    "url": "https://news.ycombinator.com/item?id=41366672",
+    "sentiment": "positive",
+    "summary": "Edited code on a small iPad during a commute by running the tools on a server.",
+    "topic": "mobile"
+  },
+  {
+    "date": "2024-07-15T20:11:18Z",
+    "url": "https://news.ycombinator.com/item?id=40971080",
+    "sentiment": "mixed",
+    "summary": "Liked editing through Termux on a phone but could not get PyTorch running there.",
+    "topic": "mobile"
+  },
+  {
+    "date": "2024-07-08T12:58:44Z",
+    "url": "https://news.ycombinator.com/item?id=40905031",
+    "sentiment": "positive",
+    "summary": "Found a restricted Docker setup worked well for their team.",
+    "topic": "containers"
+  },
+  {
+    "date": "2024-06-07T10:13:01Z",
+    "url": "https://news.ycombinator.com/item?id=40607107",
+    "sentiment": "positive",
+    "summary": "Found it easy to set up a remote development environment on a virtual server.",
+    "topic": "setup"
+  },
+  {
+    "date": "2024-05-28T10:21:45Z",
+    "url": "https://news.ycombinator.com/item?id=40499200",
+    "sentiment": "mixed",
+    "summary": "Ran a debugger and compiler on a Galaxy Tab but preferred the larger laptop screen.",
+    "topic": "mobile"
+  },
+  {
+    "date": "2024-02-05T16:28:11Z",
+    "url": "https://news.ycombinator.com/item?id=39262980",
+    "sentiment": "positive",
+    "summary": "Felt comfortable using it as a simple text editor with few extensions.",
+    "topic": "editing"
+  },
+  {
+    "date": "2023-10-07T12:52:34Z",
+    "url": "https://news.ycombinator.com/item?id=37801313",
+    "sentiment": "positive",
+    "summary": "Paired a Chromebook tablet with a self-hosted editor and a separate keyboard.",
+    "topic": "remote"
+  },
+  {
+    "date": "2023-09-06T14:29:43Z",
+    "url": "https://news.ycombinator.com/item?id=37405686",
+    "sentiment": "negative",
+    "summary": "Missing hover and text selection on Samsung DeX made code suggestions hard to use.",
+    "topic": "mobile"
+  },
+  {
+    "date": "2023-09-06T06:50:11Z",
+    "url": "https://news.ycombinator.com/item?id=37402015",
+    "sentiment": "negative",
+    "summary": "Switched to an official VS Code build after problems with proprietary extensions.",
+    "topic": "extensions"
+  },
+  {
+    "date": "2023-09-01T05:35:57Z",
+    "url": "https://news.ycombinator.com/item?id=37347198",
+    "sentiment": "positive",
+    "summary": "Found editing responsive inside an isolated virtual machine.",
+    "topic": "responsiveness"
+  },
+  {
+    "date": "2023-08-27T00:37:32Z",
+    "url": "https://news.ycombinator.com/item?id=37278264",
+    "sentiment": "positive",
+    "summary": "Used a Linux host and Bluetooth keyboard to code comfortably on a Boox tablet.",
+    "topic": "remote"
+  },
+  {
+    "date": "2023-08-25T23:07:14Z",
+    "url": "https://news.ycombinator.com/item?id=37268145",
+    "sentiment": "mixed",
+    "summary": "Found the editor worked well on a fast connection but returned to Emacs.",
+    "topic": "network"
+  },
+  {
+    "date": "2023-08-02T02:06:32Z",
+    "url": "https://news.ycombinator.com/item?id=36966082",
+    "sentiment": "positive",
+    "summary": "Kept editing on a tablet after a laptop display failed, including use of the terminal.",
+    "topic": "terminal"
+  },
+  {
+    "date": "2023-07-01T13:39:24Z",
+    "url": "https://news.ycombinator.com/item?id=36549985",
+    "sentiment": "positive",
+    "summary": "Used the editor and terminal together for quick configuration changes on individual servers.",
+    "topic": "terminal"
+  },
+  {
+    "date": "2023-07-01T10:59:26Z",
+    "url": "https://news.ycombinator.com/item?id=36548783",
+    "sentiment": "negative",
+    "summary": "Inconsistent scrolling and text selection interrupted work in the self-hosted editor.",
+    "topic": "selection"
+  },
+  {
+    "date": "2023-06-30T12:08:46Z",
+    "url": "https://news.ycombinator.com/item?id=36533442",
+    "sentiment": "negative",
+    "summary": "Lost debugging sessions when iPad Safari suspended background tabs.",
+    "topic": "mobile"
+  },
+  {
+    "date": "2023-06-30T12:02:42Z",
+    "url": "https://news.ycombinator.com/item?id=36533379",
+    "sentiment": "positive",
+    "summary": "Used the web app on an iPad to travel light with access to a remote computer.",
+    "topic": "mobile"
+  },
+  {
+    "date": "2023-06-30T05:47:41Z",
+    "url": "https://news.ycombinator.com/item?id=36530990",
+    "sentiment": "mixed",
+    "summary": "Coded on an iPad for years but had to adapt Vim shortcuts to a keyboard without Escape.",
+    "topic": "keyboard"
+  },
+  {
+    "date": "2023-02-06T15:06:54Z",
+    "url": "https://news.ycombinator.com/item?id=34678340",
+    "sentiment": "positive",
+    "summary": "Used a phone with a monitor for most coding instead of buying a laptop.",
+    "topic": "mobile"
+  }
+]

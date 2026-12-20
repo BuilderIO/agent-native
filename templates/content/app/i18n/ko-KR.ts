@@ -237,6 +237,8 @@ const database = {
   sourceMatchedOn: "페이지는 {{field}} 기준으로 연결됩니다.",
   sourceMatchedOnIgnoringCase:
     "페이지는 {{field}} 기준으로 연결되며, 대소문자는 무시합니다.",
+  sourceAmbiguousMatch:
+    "여러 원본 행이 일치하여 일부 셀이 비어 있습니다. 일치 기준 필드에 중복 값이 있는지 확인하세요.",
   sourceMatchedOnCustom:
     "페이지는 사용자 지정 규칙에 따라 {{field}} 기준으로 연결됩니다.",
   sourceUnlinkKeepsPages: "페이지는 여기에 남고 직접 편집할 수 있게 됩니다.",

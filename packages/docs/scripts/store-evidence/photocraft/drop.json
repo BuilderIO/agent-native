@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-19T19:25:10.152Z",
+  "browser": "159.0.8154.6",
+  "cpu": "Apple M4 Max",
+  "sha256": "5a78a5d4d0b47f2eceb9da01f2f7d87569c3a7df74eec0ebaa2a37acdca3ed9d",
+  "trials": [
+    {
+      "openMs": 357.60000002384186,
+      "title": "Spring / Title"
+    },
+    {
+      "openMs": 345.2000000476837,
+      "title": "Spring / Title"
+    },
+    {
+      "openMs": 345.10000002384186,
+      "title": "Spring / Title"
+    },
+    {
+      "openMs": 371.5,
+      "title": "Spring / Title"
+    },
+    {
+      "openMs": 348.2000000476837,
+      "title": "Spring / Title"
+    },
+    {
+      "openMs": 358.39999997615814,
+      "title": "Spring / Title"
+    },
+    {
+      "openMs": 348.60000002384186,
+      "title": "Spring / Title"
+    },
+    {
+      "openMs": 336.5,
+      "title": "Spring / Title"
+    }
+  ],
+  "medianMs": 348.2000000476837
+}

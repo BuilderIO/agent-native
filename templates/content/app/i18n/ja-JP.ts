@@ -243,6 +243,8 @@ const database = {
   sourceMatchedOn: "ページは {{field}} で照合されます。",
   sourceMatchedOnIgnoringCase:
     "ページは {{field}} で照合されます（大文字と小文字は区別しません）。",
+  sourceAmbiguousMatch:
+    "一致するソース行が複数あるため、一部のセルは空白です。照合フィールドの重複を確認してください。",
   sourceMatchedOnCustom:
     "ページは {{field}} で独自のルールにより照合されます。",
   sourceUnlinkKeepsPages:

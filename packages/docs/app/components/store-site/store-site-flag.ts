@@ -1,9 +1,14 @@
 import { useLocale } from "@agent-native/core/client/i18n";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { data, useLocation, useNavigate } from "react-router";
 
 import { useShellSettled } from "../../shell-ready";
 import { sitePathForLocale } from "../docs-locale";
+import {
+  listingDestination,
+  readStoreDestination,
+  type storeDestination,
+} from "./store-destination";
 
 // Render the Store on first load in every build. Only an explicit rollback opts out.
 export const STORE_SITE_ENABLED = import.meta.env.VITE_STORE_SITE !== "false";
@@ -17,7 +22,7 @@ export const STORE_PREVIEW_INIT_SCRIPT = String.raw`(() => {
     if (!link || event.defaultPrevented || link.hasAttribute("download")) return;
     const url = new URL(link.getAttribute("href"), document.baseURI);
     if (url.origin !== location.origin || url.searchParams.has("preview")) return;
-    if (!/^\/(?:[a-z]{2}-[a-z]{2}\/)?(?:(?:apps(?:\/(?:store\/)?[a-z0-9-]+)?|docs|download|framework)\/?)?$/i.test(url.pathname)) return;
+    if (!/^\/(?:[a-z]{2}-[a-z]{2}\/)?(?:(?:apps(?:\/(?:(?:store|mods)\/)?[a-z0-9-]+)?|docs|download|framework)\/?)?$/i.test(url.pathname)) return;
     url.searchParams.set("preview", "store");
     link.setAttribute("href", url.pathname + url.search + url.hash);
   }
@@ -49,9 +54,30 @@ export function useStorePath() {
   };
 }
 
-export function useDesktopDownloadPath() {
+export function useMobileDevice() {
+  const [mobile, setMobile] = useState<boolean>();
+  useEffect(() => {
+    setMobile(
+      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+        (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1),
+    );
+  }, []);
+  return mobile;
+}
+
+export function useDesktopDownloadPath(
+  target?: ReturnType<typeof storeDestination>,
+  query = "",
+) {
   const storePath = useStorePath();
-  return storePath("/download");
+  const { pathname, search, hash } = useLocation();
+  const mounted = useShellSettled();
+  const destination =
+    target ??
+    (/\/download\/?$/.test(pathname)
+      ? readStoreDestination(mounted ? hash : "")
+      : listingDestination(pathname, new URLSearchParams(search)));
+  return storePath("/download", query) + (destination?.hash ?? "");
 }
 
 // A preview document keeps ?preview=store in the address bar, so reload, Back

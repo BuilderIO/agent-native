@@ -1,0 +1,74 @@
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { chromium } from "playwright-core";
+export const repo = path.resolve("desktop");
+export const b = await chromium.launch({
+  executablePath: fs.readFileSync("browser-path.txt", "utf8").trim(),
+  headless: true,
+  args: ["--enable-unsafe-swiftshader"],
+});
+console.log(b.version());
+export async function start(a) {
+  const root =
+    a === "svg"
+      ? "package/dist/editor"
+      : a === "sq"
+        ? "squoosh/build"
+        : a === "imm"
+          ? ""
+          : a + "/" + fs.readdirSync(a)[0];
+  const p = await b.newPage({
+    viewport: { width: 1440, height: 960 },
+    serviceWorkers: "block",
+    acceptDownloads: true,
+  });
+  p.setDefaultTimeout(9000);
+  p.on("pageerror", (e) => console.log(a, e.message.slice(0, 140)));
+  const server = http.createServer((req, res) => {
+    const u = new URL(req.url, "http://127.0.0.1");
+    if (a === "imm") {
+      res.setHeader("content-type", "text/html");
+      return res.end("<!DOCTYPE html><body></body>");
+    }
+    const f = path.resolve(
+      root,
+      "." + decodeURIComponent(u.pathname === "/" ? "/index.html" : u.pathname),
+    );
+    if (
+      !f.startsWith(path.resolve(root) + "/") ||
+      !fs.statSync(f, { throwIfNoEntry: false })?.isFile()
+    ) {
+      res.writeHead(404);
+      return res.end();
+    }
+    res.writeHead(200, {
+      "content-type":
+        {
+          ".html": "text/html; charset=utf-8",
+          ".wasm": "application/wasm",
+          ".js": "text/javascript",
+          ".css": "text/css",
+          ".svg": "image/svg+xml",
+          ".json": "application/json",
+        }[path.extname(f)] || "application/octet-stream",
+      "Cross-Origin-Embedder-Policy": "require-corp",
+      "Cross-Origin-Opener-Policy": "same-origin",
+    });
+    fs.createReadStream(f).pipe(res);
+  });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  p.on("close", () => {
+    server.close();
+    server.closeAllConnections();
+  });
+  const url = "http://127.0.0.1:" + server.address().port + "/";
+  await p
+    .context()
+    .route("**/*", (r) => (r.request().url().startsWith(url) ? r.continue() : r.abort()));
+  await p.goto(
+    url +
+      (a === "svg" ? "index.html?forceStorage=true" : a === "imm" ? "utilities/duplicates" : ""),
+  );
+  return p;
+}

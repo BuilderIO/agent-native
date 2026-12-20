@@ -845,6 +845,19 @@ CREATE INDEX IF NOT EXISTS design_motion_bridge_receipt_challenges_chain_idx
     name: "design-frame-capture-source-screen",
     sql: `ALTER TABLE design_frame_captures ADD COLUMN IF NOT EXISTS source_screen_id TEXT`,
   },
+  {
+    version: 67,
+    name: "design-frame-element-edits",
+    sql: `CREATE TABLE IF NOT EXISTS design_frame_element_edits (
+      id TEXT PRIMARY KEY,
+      design_id TEXT NOT NULL REFERENCES designs(id) ON DELETE CASCADE,
+      frame_id TEXT NOT NULL,
+      target TEXT NOT NULL,
+      edited_by TEXT NOT NULL,
+      edited_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS design_frame_element_edits_frame_idx ON design_frame_element_edits (frame_id, edited_at)`,
+  },
 ];
 
 export const designVisualEditPendingBigintRevisionMigration =

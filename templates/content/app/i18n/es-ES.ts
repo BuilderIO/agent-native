@@ -244,6 +244,8 @@ const database = {
   sourceMatchedOn: "Las páginas se emparejan por {{field}}.",
   sourceMatchedOnIgnoringCase:
     "Las páginas se emparejan por {{field}}, sin tener en cuenta mayúsculas.",
+  sourceAmbiguousMatch:
+    "Algunas celdas están vacías porque coinciden varias filas de origen. Busca duplicados en el campo de coincidencia.",
   sourceMatchedOnCustom:
     "Las páginas se emparejan por {{field}} con una regla propia.",
   sourceUnlinkKeepsPages:

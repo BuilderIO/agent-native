@@ -1,0 +1,310 @@
+[
+  {
+    "date": "2026-12-16T20:45:49Z",
+    "url": "https://news.ycombinator.com/item?id=50925833",
+    "sentiment": "negative",
+    "summary": "Their team stopped finding Figma useful after changing its workflow.",
+    "topic": "replacement"
+  },
+  {
+    "date": "2026-12-15T16:20:27Z",
+    "url": "https://news.ycombinator.com/item?id=50906790",
+    "sentiment": "negative",
+    "summary": "Reported difficulty inspecting gradients and working with unreliable internet during design collaboration.",
+    "topic": "collaboration"
+  },
+  {
+    "date": "2026-12-14T22:57:28Z",
+    "url": "https://news.ycombinator.com/item?id=50898466",
+    "sentiment": "negative",
+    "summary": "Objected to the desktop app adding a login item and requesting access to other tools.",
+    "topic": "access"
+  },
+  {
+    "date": "2026-12-14T21:56:32Z",
+    "url": "https://news.ycombinator.com/item?id=50897780",
+    "sentiment": "negative",
+    "summary": "Found recent changes rushed and now uses Figma for fewer tasks.",
+    "topic": "interface"
+  },
+  {
+    "date": "2026-12-12T23:36:49Z",
+    "url": "https://news.ycombinator.com/item?id=50871068",
+    "sentiment": "positive",
+    "summary": "Requested components through Claude and edited tokens manually.",
+    "topic": "ai"
+  },
+  {
+    "date": "2026-12-07T15:51:26Z",
+    "url": "https://news.ycombinator.com/item?id=50796676",
+    "sentiment": "negative",
+    "summary": "Stopped using Figma after relying on it for much of their work and did not miss it.",
+    "topic": "replacement"
+  },
+  {
+    "date": "2026-12-03T17:50:23Z",
+    "url": "https://news.ycombinator.com/item?id=50749674",
+    "sentiment": "negative",
+    "summary": "Found navigating an infinite canvas frustrating.",
+    "topic": "interface"
+  },
+  {
+    "date": "2026-11-24T09:44:17Z",
+    "url": "https://news.ycombinator.com/item?id=50625920",
+    "sentiment": "negative",
+    "summary": "Found Figma too slow to work with compared with Sketch.",
+    "topic": "speed"
+  },
+  {
+    "date": "2026-11-11T08:43:25Z",
+    "url": "https://news.ycombinator.com/item?id=50451055",
+    "sentiment": "negative",
+    "summary": "Cancelled Figma in favor of Claude Design.",
+    "topic": "replacement"
+  },
+  {
+    "date": "2026-11-11T07:00:42Z",
+    "url": "https://news.ycombinator.com/item?id=50450472",
+    "sentiment": "negative",
+    "summary": "Had tried Figma and no longer intended to use it, preferring a simpler tool.",
+    "topic": "interface"
+  },
+  {
+    "date": "2026-11-09T00:17:43Z",
+    "url": "https://news.ycombinator.com/item?id=50419287",
+    "sentiment": "positive",
+    "summary": "Returned to Figma for complex workflows when generated designs fell short.",
+    "topic": "ai"
+  },
+  {
+    "date": "2026-11-08T20:04:43Z",
+    "url": "https://news.ycombinator.com/item?id=50416609",
+    "sentiment": "mixed",
+    "summary": "Still uses Figma for selected design explorations but prefers direct prototypes for interactions.",
+    "topic": "prototyping"
+  },
+  {
+    "date": "2026-11-05T19:48:28Z",
+    "url": "https://news.ycombinator.com/item?id=50383546",
+    "sentiment": "positive",
+    "summary": "Rebuilt wireframes with reusable components and iterated with a product manager.",
+    "topic": "collaboration"
+  },
+  {
+    "date": "2026-11-05T09:55:33Z",
+    "url": "https://news.ycombinator.com/item?id=50377278",
+    "sentiment": "positive",
+    "summary": "Preferred Figma together with Claude for frequent design revisions.",
+    "topic": "ai"
+  },
+  {
+    "date": "2026-11-04T12:03:52Z",
+    "url": "https://news.ycombinator.com/item?id=50364429",
+    "sentiment": "positive",
+    "summary": "Found Figma better for interface design than other tools they had used.",
+    "topic": "interface"
+  },
+  {
+    "date": "2026-11-04T04:31:44Z",
+    "url": "https://news.ycombinator.com/item?id=50361515",
+    "sentiment": "positive",
+    "summary": "Recommended the Codex plugin after using it for most edits.",
+    "topic": "ai"
+  },
+  {
+    "date": "2026-11-04T01:18:00Z",
+    "url": "https://news.ycombinator.com/item?id=50360433",
+    "sentiment": "negative",
+    "summary": "Replaced Figma with interactive pages and found drawing in Figma distracting.",
+    "topic": "replacement"
+  },
+  {
+    "date": "2026-11-03T23:18:11Z",
+    "url": "https://news.ycombinator.com/item?id=50359569",
+    "sentiment": "negative",
+    "summary": "Stopped using Figma because non-HTML designs no longer fit their workflow.",
+    "topic": "replacement"
+  },
+  {
+    "date": "2026-11-03T22:49:37Z",
+    "url": "https://news.ycombinator.com/item?id=50359346",
+    "sentiment": "negative",
+    "summary": "Found outputs from Figma Make less useful than results from Copilot.",
+    "topic": "ai"
+  },
+  {
+    "date": "2026-11-03T21:53:33Z",
+    "url": "https://news.ycombinator.com/item?id=50358731",
+    "sentiment": "mixed",
+    "summary": "Liked the interface for general design work but found the AI tools behind alternatives.",
+    "topic": "interface"
+  },
+  {
+    "date": "2026-11-03T20:53:19Z",
+    "url": "https://news.ycombinator.com/item?id=50358025",
+    "sentiment": "mixed",
+    "summary": "Still used Figma for detailed exploration but preferred other tools for AI design.",
+    "topic": "ai"
+  },
+  {
+    "date": "2026-10-02T04:55:33Z",
+    "url": "https://news.ycombinator.com/item?id=49929966",
+    "sentiment": "positive",
+    "summary": "Built a design handoff tool using the Figma API to extract a simpler structure and screenshots.",
+    "topic": "api"
+  },
+  {
+    "date": "2026-10-01T22:31:22Z",
+    "url": "https://news.ycombinator.com/item?id=49927833",
+    "sentiment": "positive",
+    "summary": "Used Figma’s plugin API to control a design through a local service.",
+    "topic": "api"
+  },
+  {
+    "date": "2026-10-01T17:10:31Z",
+    "url": "https://news.ycombinator.com/item?id=49924330",
+    "sentiment": "negative",
+    "summary": "Reported needing paid developer access on each team to use the MCP integration.",
+    "topic": "access"
+  },
+  {
+    "date": "2026-10-01T16:34:23Z",
+    "url": "https://news.ycombinator.com/item?id=49923900",
+    "sentiment": "mixed",
+    "summary": "Got an MCP client working after changing its configuration.",
+    "topic": "access"
+  },
+  {
+    "date": "2026-10-01T16:33:33Z",
+    "url": "https://news.ycombinator.com/item?id=49923888",
+    "sentiment": "negative",
+    "summary": "Could not connect an internal tool using the service account their team required.",
+    "topic": "access"
+  },
+  {
+    "date": "2026-10-01T16:30:57Z",
+    "url": "https://news.ycombinator.com/item?id=49923856",
+    "sentiment": "negative",
+    "summary": "Found the integration limits restrictive and got similar results with direct computer control.",
+    "topic": "access"
+  },
+  {
+    "date": "2026-10-01T16:09:58Z",
+    "url": "https://news.ycombinator.com/item?id=49923571",
+    "sentiment": "mixed",
+    "summary": "Found the remote MCP integration inefficient for iOS but got better results through Figma’s REST API.",
+    "topic": "api"
+  },
+  {
+    "date": "2026-09-09T14:13:36Z",
+    "url": "https://news.ycombinator.com/item?id=49626960",
+    "sentiment": "positive",
+    "summary": "Used shared Figma components across product screens, demos, marketing materials and a website.",
+    "topic": "collaboration"
+  },
+  {
+    "date": "2026-09-06T16:47:24Z",
+    "url": "https://news.ycombinator.com/item?id=49588309",
+    "sentiment": "mixed",
+    "summary": "Designed laser-cut SVGs successfully but needed to adjust units and exports.",
+    "topic": "export"
+  },
+  {
+    "date": "2026-08-28T09:49:38Z",
+    "url": "https://news.ycombinator.com/item?id=49476465",
+    "sentiment": "positive",
+    "summary": "Used the free version to generate ideas for a site redesign.",
+    "topic": "ai"
+  },
+  {
+    "date": "2026-08-13T11:14:23Z",
+    "url": "https://news.ycombinator.com/item?id=49284298",
+    "sentiment": "positive",
+    "summary": "Valued familiar controls after years of regular use.",
+    "topic": "interface"
+  },
+  {
+    "date": "2026-08-06T04:22:33Z",
+    "url": "https://news.ycombinator.com/item?id=49192399",
+    "sentiment": "negative",
+    "summary": "Replaced Figma with an automated SVG workflow for project thumbnails.",
+    "topic": "replacement"
+  },
+  {
+    "date": "2026-07-18T17:06:14Z",
+    "url": "https://news.ycombinator.com/item?id=48959936",
+    "sentiment": "positive",
+    "summary": "Iterated on designs with collaborators and compared alternatives together.",
+    "topic": "collaboration"
+  },
+  {
+    "date": "2026-06-21T14:08:50Z",
+    "url": "https://news.ycombinator.com/item?id=48619137",
+    "sentiment": "negative",
+    "summary": "Moved front-end product design to a coding assistant.",
+    "topic": "replacement"
+  },
+  {
+    "date": "2026-06-08T17:52:52Z",
+    "url": "https://news.ycombinator.com/item?id=48448655",
+    "sentiment": "positive",
+    "summary": "Turned Figma screenshots into a close implementation using a coding assistant.",
+    "topic": "handoff"
+  },
+  {
+    "date": "2026-06-08T15:58:39Z",
+    "url": "https://news.ycombinator.com/item?id=48447060",
+    "sentiment": "positive",
+    "summary": "Preferred Figma for working through requirements and FigJam for exploring flows with engineers.",
+    "topic": "collaboration"
+  },
+  {
+    "date": "2026-06-07T10:20:46Z",
+    "url": "https://news.ycombinator.com/item?id=48433451",
+    "sentiment": "negative",
+    "summary": "Moved a long-standing team design workflow into Storybook.",
+    "topic": "replacement"
+  },
+  {
+    "date": "2026-06-07T08:52:11Z",
+    "url": "https://news.ycombinator.com/item?id=48433065",
+    "sentiment": "positive",
+    "summary": "Preferred Figma for collaborative design.",
+    "topic": "collaboration"
+  },
+  {
+    "date": "2026-06-07T07:08:15Z",
+    "url": "https://news.ycombinator.com/item?id=48432593",
+    "sentiment": "negative",
+    "summary": "Switched to voice-driven design after sharing an existing Figma design system with a coding assistant.",
+    "topic": "replacement"
+  },
+  {
+    "date": "2026-06-07T06:14:38Z",
+    "url": "https://news.ycombinator.com/item?id=48432333",
+    "sentiment": "negative",
+    "summary": "Could not import their brand guidelines into Figma Make from a Figma file.",
+    "topic": "ai"
+  },
+  {
+    "date": "2026-06-07T06:01:27Z",
+    "url": "https://news.ycombinator.com/item?id=48432261",
+    "sentiment": "mixed",
+    "summary": "Started new designs in code but sometimes returned to Figma for refinement.",
+    "topic": "handoff"
+  },
+  {
+    "date": "2026-06-04T03:06:32Z",
+    "url": "https://news.ycombinator.com/item?id=48393203",
+    "sentiment": "positive",
+    "summary": "Their team used Figma’s MCP integration to turn designs into web pages.",
+    "topic": "handoff"
+  },
+  {
+    "date": "2026-05-21T08:06:44Z",
+    "url": "https://news.ycombinator.com/item?id=48219372",
+    "sentiment": "negative",
+    "summary": "Left after struggling with speed and keyboard shortcuts in an older browser version.",
+    "topic": "performance"
+  }
+]

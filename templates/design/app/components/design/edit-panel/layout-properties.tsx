@@ -1208,7 +1208,7 @@ export function LayoutSizeRows({
               />
             </InspectorField>
           </div>
-          <div className="flex min-w-0 items-center justify-end">
+          <div className="flex min-w-0 items-center justify-center">
             <Tooltip>
               <TooltipTrigger
                 render={

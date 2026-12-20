@@ -993,10 +993,15 @@ describe("get-recording-player-data for agents reading a YouTube clip", () => {
     });
   });
 
-  it("keeps the browser player's payload unchanged", async () => {
+  it("keeps image-only comments in the browser player without agent context", async () => {
+    const attachments = [
+      { url: "https://cdn.builder.io/api/v1/image/clip", name: "Frame" },
+    ];
+    mockComments.mockResolvedValue([{ ...comment, content: "", attachments }]);
     const result = await action.run({ recordingId: "rec-yt" });
 
     expect(result).not.toHaveProperty("media");
+    expect(result.comments[0]).toMatchObject({ content: "", attachments });
     expect(result.comments[0]).not.toHaveProperty("transcriptContext");
   });
 });

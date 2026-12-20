@@ -1,0 +1,542 @@
+[
+  {
+    "date": "2026-12-18",
+    "url": "https://news.ycombinator.com/item?id=50954213"
+  },
+  {
+    "date": "2026-12-18",
+    "url": "https://news.ycombinator.com/item?id=50949695"
+  },
+  {
+    "date": "2026-12-14",
+    "url": "https://news.ycombinator.com/item?id=50888349",
+    "sentiment": "positive",
+    "summary": "The commenter found the features they use and reported faster startup."
+  },
+  {
+    "date": "2026-12-13",
+    "url": "https://news.ycombinator.com/item?id=50878405"
+  },
+  {
+    "date": "2026-12-09",
+    "url": "https://news.ycombinator.com/item?id=50825045"
+  },
+  {
+    "date": "2026-12-09",
+    "url": "https://news.ycombinator.com/item?id=50816562",
+    "sentiment": "mixed",
+    "summary": "The editor felt familiar and met most needs, although recent changes caused problems."
+  },
+  {
+    "date": "2026-12-07",
+    "url": "https://news.ycombinator.com/item?id=50802441",
+    "sentiment": "negative",
+    "summary": "A color selection for transparency proved frustrating enough to reinstall GIMP."
+  },
+  {
+    "date": "2026-12-07",
+    "url": "https://news.ycombinator.com/item?id=50795997"
+  },
+  {
+    "date": "2026-12-07",
+    "url": "https://news.ycombinator.com/item?id=50795909"
+  },
+  {
+    "date": "2026-12-07",
+    "url": "https://news.ycombinator.com/item?id=50795845"
+  },
+  {
+    "date": "2026-12-07",
+    "url": "https://news.ycombinator.com/item?id=50795556"
+  },
+  {
+    "date": "2026-12-07",
+    "url": "https://news.ycombinator.com/item?id=50795108",
+    "summary": "The commenter replaced Photoshop for professional work and found the controls familiar.",
+    "supersededBy": "https://news.ycombinator.com/item?id=50888349"
+  },
+  {
+    "date": "2026-12-07",
+    "url": "https://news.ycombinator.com/item?id=50794671"
+  },
+  {
+    "date": "2026-12-07",
+    "url": "https://news.ycombinator.com/item?id=50794299"
+  },
+  {
+    "date": "2026-12-03",
+    "url": "https://news.ycombinator.com/item?id=50751861"
+  },
+  {
+    "date": "2026-12-03",
+    "url": "https://news.ycombinator.com/item?id=50750582"
+  },
+  {
+    "date": "2026-12-03",
+    "url": "https://news.ycombinator.com/item?id=50750494"
+  },
+  {
+    "date": "2026-12-03",
+    "url": "https://news.ycombinator.com/item?id=50749793"
+  },
+  {
+    "date": "2026-12-01",
+    "url": "https://news.ycombinator.com/item?id=50713605"
+  },
+  {
+    "date": "2026-12-01",
+    "url": "https://news.ycombinator.com/item?id=50713461"
+  },
+  {
+    "date": "2026-12-01",
+    "url": "https://news.ycombinator.com/item?id=50712299",
+    "sentiment": "positive",
+    "summary": "The commenter recommended PhotoCraft based on their own experience."
+  },
+  {
+    "date": "2026-12-01",
+    "url": "https://news.ycombinator.com/item?id=50709710",
+    "sentiment": "positive",
+    "summary": "A former GIMP user found the familiar interface sufficient."
+  },
+  {
+    "date": "2026-11-26",
+    "url": "https://news.ycombinator.com/item?id=50654983"
+  },
+  {
+    "date": "2026-11-26",
+    "url": "https://news.ycombinator.com/item?id=50653720"
+  },
+  {
+    "date": "2026-11-26",
+    "url": "https://news.ycombinator.com/item?id=50649865"
+  },
+  {
+    "date": "2026-11-26",
+    "url": "https://news.ycombinator.com/item?id=50649760"
+  },
+  {
+    "date": "2026-11-25",
+    "url": "https://news.ycombinator.com/item?id=50649214"
+  },
+  {
+    "date": "2026-11-25",
+    "url": "https://news.ycombinator.com/item?id=50648739"
+  },
+  {
+    "date": "2026-11-25",
+    "url": "https://news.ycombinator.com/item?id=50648603",
+    "sentiment": "positive",
+    "summary": "One user reported more than a month of use on an older Mac without problems."
+  },
+  {
+    "date": "2026-11-25",
+    "url": "https://news.ycombinator.com/item?id=50641650"
+  },
+  {
+    "date": "2026-11-24",
+    "url": "https://news.ycombinator.com/item?id=50631255"
+  },
+  {
+    "date": "2026-11-22",
+    "url": "https://news.ycombinator.com/item?id=50601545",
+    "sentiment": "negative",
+    "summary": "A user reported lag when running PhotoCraft."
+  },
+  {
+    "date": "2026-11-20",
+    "url": "https://news.ycombinator.com/item?id=50573200"
+  },
+  {
+    "date": "2026-11-20",
+    "url": "https://news.ycombinator.com/item?id=50570789",
+    "sentiment": "positive",
+    "summary": "A longtime Photoshop user switched and cancelled their subscription."
+  },
+  {
+    "date": "2026-11-20",
+    "url": "https://news.ycombinator.com/item?id=50570762"
+  },
+  {
+    "date": "2026-11-20",
+    "url": "https://news.ycombinator.com/item?id=50570736",
+    "sentiment": "positive",
+    "summary": "One Mac user removed GIMP after trying PhotoCraft for a week."
+  },
+  {
+    "date": "2026-11-17",
+    "url": "https://news.ycombinator.com/item?id=50533487"
+  },
+  {
+    "date": "2026-11-17",
+    "url": "https://news.ycombinator.com/item?id=50532838"
+  },
+  {
+    "date": "2026-11-17",
+    "url": "https://news.ycombinator.com/item?id=50528348"
+  },
+  {
+    "date": "2026-11-14",
+    "url": "https://news.ycombinator.com/item?id=50496624",
+    "sentiment": "positive",
+    "summary": "Switched to PhotoCraft for light editing on Linux."
+  },
+  {
+    "date": "2026-11-13",
+    "url": "https://news.ycombinator.com/item?id=50488212"
+  },
+  {
+    "date": "2026-11-13",
+    "url": "https://news.ycombinator.com/item?id=50487056",
+    "sentiment": "mixed",
+    "summary": "Liked the ease of installation but found extra transparent space around a copied selection."
+  },
+  {
+    "date": "2026-11-13",
+    "url": "https://news.ycombinator.com/item?id=50486996",
+    "sentiment": "positive",
+    "summary": "Found the features they needed in daily use."
+  },
+  {
+    "date": "2026-11-13",
+    "url": "https://news.ycombinator.com/item?id=50481326",
+    "sentiment": "negative",
+    "summary": "Encountered several errors at first use and returned to GIMP."
+  },
+  {
+    "date": "2026-11-12",
+    "url": "https://news.ycombinator.com/item?id=50470906"
+  },
+  {
+    "date": "2026-11-09",
+    "url": "https://news.ycombinator.com/item?id=50430361"
+  },
+  {
+    "date": "2026-11-09",
+    "url": "https://news.ycombinator.com/item?id=50422334",
+    "summary": "Found the interface sluggish inside a virtual machine.",
+    "supersededBy": "https://news.ycombinator.com/item?id=50601545"
+  },
+  {
+    "date": "2026-11-09",
+    "url": "https://news.ycombinator.com/item?id=50421962"
+  },
+  {
+    "date": "2026-11-09",
+    "url": "https://news.ycombinator.com/item?id=50421452"
+  },
+  {
+    "date": "2026-11-09",
+    "url": "https://news.ycombinator.com/item?id=50421402"
+  },
+  {
+    "date": "2026-11-08",
+    "url": "https://news.ycombinator.com/item?id=50410495",
+    "summary": "Reported lag in a virtual machine without a GPU.",
+    "supersededBy": "https://news.ycombinator.com/item?id=50601545"
+  },
+  {
+    "date": "2026-11-07",
+    "url": "https://news.ycombinator.com/item?id=50407670",
+    "summary": "Reported lag in a virtual machine without a GPU.",
+    "supersededBy": "https://news.ycombinator.com/item?id=50601545"
+  },
+  {
+    "date": "2026-11-07",
+    "url": "https://news.ycombinator.com/item?id=50407595"
+  },
+  {
+    "date": "2026-11-07",
+    "url": "https://news.ycombinator.com/item?id=50401801"
+  },
+  {
+    "date": "2026-11-07",
+    "url": "https://news.ycombinator.com/item?id=50401717"
+  },
+  {
+    "date": "2026-11-07",
+    "url": "https://news.ycombinator.com/item?id=50400565"
+  },
+  {
+    "date": "2026-11-06",
+    "url": "https://news.ycombinator.com/item?id=50390798",
+    "sentiment": "mixed",
+    "summary": "Found a lightweight alternative to Paint.NET but struggled with the shortcuts and layout."
+  },
+  {
+    "date": "2026-11-03",
+    "url": "https://news.ycombinator.com/item?id=50352238",
+    "sentiment": "positive",
+    "summary": "Preferred PhotoCraft\u2019s speed to Photopea on the same computer."
+  },
+  {
+    "date": "2026-11-02",
+    "url": "https://news.ycombinator.com/item?id=50334063",
+    "sentiment": "positive",
+    "summary": "Familiar Photoshop habits transferred to everyday edits."
+  },
+  {
+    "date": "2026-11-02",
+    "url": "https://news.ycombinator.com/item?id=50333271"
+  },
+  {
+    "date": "2026-10-26",
+    "url": "https://news.ycombinator.com/item?id=50244619"
+  },
+  {
+    "date": "2026-10-25",
+    "url": "https://news.ycombinator.com/item?id=50234891"
+  },
+  {
+    "date": "2026-10-25",
+    "url": "https://news.ycombinator.com/item?id=50234222"
+  },
+  {
+    "date": "2026-10-25",
+    "url": "https://news.ycombinator.com/item?id=50234179"
+  },
+  {
+    "date": "2026-10-25",
+    "url": "https://news.ycombinator.com/item?id=50234090"
+  },
+  {
+    "date": "2026-10-25",
+    "url": "https://news.ycombinator.com/item?id=50233790"
+  },
+  {
+    "date": "2026-10-24",
+    "url": "https://news.ycombinator.com/item?id=50219187"
+  },
+  {
+    "date": "2026-10-23",
+    "url": "https://news.ycombinator.com/item?id=50216909"
+  },
+  {
+    "date": "2026-10-19",
+    "url": "https://news.ycombinator.com/item?id=50158048"
+  },
+  {
+    "date": "2026-10-19",
+    "url": "https://news.ycombinator.com/item?id=50150651",
+    "sentiment": "negative",
+    "summary": "Tried PhotoCraft and preferred Krita."
+  },
+  {
+    "date": "2026-10-13",
+    "url": "https://news.ycombinator.com/item?id=50068848"
+  },
+  {
+    "date": "2026-10-13",
+    "url": "https://news.ycombinator.com/item?id=50068704"
+  },
+  {
+    "date": "2026-10-13",
+    "url": "https://news.ycombinator.com/item?id=50065582",
+    "sentiment": "positive",
+    "summary": "Switched for layers, masks and image conversion."
+  },
+  {
+    "date": "2026-10-12",
+    "url": "https://news.ycombinator.com/item?id=50058831"
+  },
+  {
+    "date": "2026-10-12",
+    "url": "https://news.ycombinator.com/item?id=50058712"
+  },
+  {
+    "date": "2026-10-12",
+    "url": "https://news.ycombinator.com/item?id=50054454"
+  },
+  {
+    "date": "2026-10-12",
+    "url": "https://news.ycombinator.com/item?id=50053031"
+  },
+  {
+    "date": "2026-10-12",
+    "url": "https://news.ycombinator.com/item?id=50053011"
+  },
+  {
+    "date": "2026-10-12",
+    "url": "https://news.ycombinator.com/item?id=50052809"
+  },
+  {
+    "date": "2026-10-12",
+    "url": "https://news.ycombinator.com/item?id=50052754",
+    "sentiment": "positive",
+    "summary": "Reported a quick launch."
+  },
+  {
+    "date": "2026-10-12",
+    "url": "https://news.ycombinator.com/item?id=50052487"
+  },
+  {
+    "date": "2026-10-12",
+    "url": "https://news.ycombinator.com/item?id=50051935",
+    "sentiment": "positive",
+    "summary": "Most basic editing tasks worked."
+  },
+  {
+    "date": "2026-10-12",
+    "url": "https://news.ycombinator.com/item?id=50050828"
+  },
+  {
+    "date": "2026-10-12",
+    "url": "https://news.ycombinator.com/item?id=50050813",
+    "sentiment": "negative",
+    "summary": "Recalled bugs when using PhotoCraft alongside other Craft apps."
+  },
+  {
+    "date": "2026-10-11",
+    "url": "https://news.ycombinator.com/item?id=50049228"
+  },
+  {
+    "date": "2026-10-11",
+    "url": "https://news.ycombinator.com/item?id=50048547"
+  },
+  {
+    "date": "2026-10-11",
+    "url": "https://news.ycombinator.com/item?id=50041578"
+  },
+  {
+    "date": "2026-10-10",
+    "url": "https://news.ycombinator.com/item?id=50033144"
+  },
+  {
+    "date": "2026-10-10",
+    "url": "https://news.ycombinator.com/item?id=50030865"
+  },
+  {
+    "date": "2026-10-10",
+    "url": "https://news.ycombinator.com/item?id=50029289"
+  },
+  {
+    "date": "2026-10-10",
+    "url": "https://news.ycombinator.com/item?id=50029110"
+  },
+  {
+    "date": "2026-10-09",
+    "url": "https://news.ycombinator.com/item?id=50024760"
+  },
+  {
+    "date": "2026-10-09",
+    "url": "https://news.ycombinator.com/item?id=50019548"
+  },
+  {
+    "date": "2026-10-09",
+    "url": "https://news.ycombinator.com/item?id=50018536"
+  },
+  {
+    "date": "2026-10-09",
+    "url": "https://news.ycombinator.com/item?id=50017296"
+  },
+  {
+    "date": "2026-10-08",
+    "url": "https://news.ycombinator.com/item?id=50010735",
+    "sentiment": "negative",
+    "summary": "The app ignored the requested resolution and DPI for a new document."
+  },
+  {
+    "date": "2026-10-08",
+    "url": "https://news.ycombinator.com/item?id=50005994"
+  },
+  {
+    "date": "2026-10-08",
+    "url": "https://news.ycombinator.com/item?id=50004523"
+  },
+  {
+    "date": "2026-10-08",
+    "url": "https://news.ycombinator.com/item?id=50003362",
+    "sentiment": "positive",
+    "summary": "Used Claude with PhotoCraft to combine people from two photographs."
+  },
+  {
+    "date": "2026-10-08",
+    "url": "https://news.ycombinator.com/item?id=50003216"
+  },
+  {
+    "date": "2026-10-08",
+    "url": "https://news.ycombinator.com/item?id=50001039",
+    "sentiment": "positive",
+    "summary": "Found the interface responsive and intuitive."
+  },
+  {
+    "date": "2026-10-07",
+    "url": "https://news.ycombinator.com/item?id=49993907"
+  },
+  {
+    "date": "2026-10-07",
+    "url": "https://news.ycombinator.com/item?id=49993900"
+  },
+  {
+    "date": "2026-10-07",
+    "url": "https://news.ycombinator.com/item?id=49991295"
+  },
+  {
+    "date": "2026-10-07",
+    "url": "https://news.ycombinator.com/item?id=49989702"
+  },
+  {
+    "date": "2026-10-07",
+    "url": "https://news.ycombinator.com/item?id=49987935"
+  },
+  {
+    "date": "2026-10-07",
+    "url": "https://news.ycombinator.com/item?id=49986182"
+  },
+  {
+    "date": "2026-10-07",
+    "url": "https://news.ycombinator.com/item?id=49986073"
+  },
+  {
+    "date": "2026-10-06",
+    "url": "https://news.ycombinator.com/item?id=49985953"
+  },
+  {
+    "date": "2026-10-06",
+    "url": "https://news.ycombinator.com/item?id=49982228",
+    "sentiment": "negative",
+    "summary": "Couldn\u2019t paste an image and missed live feedback from the clone stamp."
+  },
+  {
+    "date": "2026-10-06",
+    "url": "https://news.ycombinator.com/item?id=49981942"
+  },
+  {
+    "date": "2026-10-06",
+    "url": "https://news.ycombinator.com/item?id=49981939"
+  },
+  {
+    "date": "2026-10-06",
+    "url": "https://news.ycombinator.com/item?id=49981450"
+  },
+  {
+    "date": "2026-10-06",
+    "url": "https://news.ycombinator.com/item?id=49975034"
+  },
+  {
+    "date": "2026-10-05",
+    "url": "https://news.ycombinator.com/item?id=49968726"
+  },
+  {
+    "date": "2026-10-05",
+    "url": "https://news.ycombinator.com/item?id=49960226"
+  },
+  {
+    "date": "2026-10-05",
+    "url": "https://news.ycombinator.com/item?id=49960138",
+    "sentiment": "negative",
+    "summary": "Reported difficulty selecting and resizing type in existing layouts."
+  },
+  {
+    "date": "2026-10-05",
+    "url": "https://news.ycombinator.com/item?id=49959781"
+  },
+  {
+    "date": "2026-10-03",
+    "url": "https://news.ycombinator.com/item?id=49941773"
+  },
+  {
+    "date": "2026-10-02",
+    "url": "https://news.ycombinator.com/item?id=49934844"
+  }
+]

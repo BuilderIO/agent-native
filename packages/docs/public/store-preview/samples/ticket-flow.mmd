@@ -1,0 +1,6 @@
+flowchart TD
+    A[Ticket arrives] --> B{Outage?}
+    B -->|Yes| C[On-call engineer]
+    B -->|No| D[Support queue]
+    C --> E[Reply to customer]
+    D --> E

@@ -1,0 +1,21 @@
+#!/bin/zsh
+# Run from a new directory containing the published pilot files.
+set -eu
+umask 077
+mkdir .tmp
+export TMPDIR="$PWD/.tmp"
+for app in opencode t3code; do
+  case "$app" in
+    opencode) repo=anomalyco/opencode; tag=v2.6.6; code=oc; name=opencode-darwin-arm64.zip;;
+    t3code) repo=pingdotgg/t3code; tag=v0.1.17; code=tc; name=t3-0.1.17-darwin-arm64.tar.gz;;
+  esac
+  curl -q -fLsS "https://api.github.com/repos/$repo/releases/tags/$tag" -o ".tmp/$app.json"
+  curl -q -fLsS "https://github.com/$repo/releases/download/$tag/$name" -o ".tmp/$name"
+  expected=$(node -p "require('./releases.json').$code.sha256")
+  echo "$expected  .tmp/$name" | shasum -a 256 -c -
+done
+mkdir .tmp/tc
+unzip -q .tmp/opencode-darwin-arm64.zip -d .tmp/oc
+tar -xzf .tmp/t3-0.1.17-darwin-arm64.tar.gz -C .tmp/tc
+node pilot.ts
+node summarize.ts

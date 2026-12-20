@@ -1,0 +1,417 @@
+import { IconChevronDown } from "@tabler/icons-react";
+
+import { Highlights } from "./store-highlights";
+import { evidenceUrl } from "./store-photo-report-data";
+import { appsQuestions } from "./store-questions-apps";
+import { artsQuestions } from "./store-questions-arts";
+import { docsQuestions } from "./store-questions-docs";
+
+export type Question = [
+  question: string,
+  answer: string,
+  label: string,
+  href: string,
+];
+export const questions: Partial<Record<string, Question[]>> = {
+  ...appsQuestions,
+  ...artsQuestions,
+  ...docsQuestions,
+  word: [
+    [
+      "Can I send a WordCraft document to someone who uses Word?",
+      "**Save a DOCX for editing and a PDF for reference.** Your recipient can compare the two if a missing font moves a heading or changes where a page ends.",
+      "WordCraft’s supported formats",
+      "https://github.com/storytold/wordcraft/blob/261c6192c03d90fe6de6ca2ccd4beae37f865159/README.md",
+    ],
+    [
+      "What should I check before returning tracked changes?",
+      "**Try rejecting a deleted table row in Word.** A reviewer reported lost revisions inside tables even though other parts of the file survived. Keep the original until you’ve checked the revision history.",
+      "Try the sample order form",
+      "#sample-files",
+    ],
+    [
+      "Can I run a Word macro in WordCraft?",
+      "**WordCraft keeps the VBA code but won’t run it.** If a template depends on a macro to fill in names or calculate totals, run it in desktop Word before sending the completed document.",
+      "WordCraft compatibility notes",
+      "https://github.com/storytold/wordcraft/blob/261c6192c03d90fe6de6ca2ccd4beae37f865159/docs/gaps.md",
+    ],
+    [
+      "Can two people edit the same paragraph at once?",
+      "Use **a shared Word document** if both writers need to see changes as they type. WordCraft suits a draft that passes from one writer to the next.",
+      "Live coauthoring",
+      "#matrix-live-coauthoring",
+    ],
+    [
+      "How can I find edits when a reviewer forgot to track changes?",
+      "**Compare the two drafts.** Keep the copy you sent and compare it with the returned document before accepting any revisions.",
+      "Compare drafts",
+      "#matrix-compare-drafts",
+    ],
+  ],
+  acrobat: [
+    [
+      "Can I correct a scanned invoice in PdfCraft?",
+      "**You can correct what search finds.** OCR Verify fixes the text behind the scan. To change the number a customer sees, edit the source invoice and generate a new PDF, or use a scan editor such as Acrobat Pro.",
+      "See how the sample scan works",
+      "#sample-files",
+    ],
+    [
+      "Will OCR recognize names with accents?",
+      "The bundled models in PdfCraft 0.23.2 cover **unaccented Latin letters**. Search for a name you know contains an accent before relying on the index for a whole archive.",
+      "PdfCraft’s OCR limits",
+      "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/docs/gaps.md",
+    ],
+    [
+      "Will I lose bookmarks when I merge several PDFs?",
+      "**PdfCraft keeps the existing bookmarks** under a new bookmark for each file. That gives readers a shortcut to each original document.",
+      "Combining PDFs",
+      "#matrix-combine-pdfs",
+    ],
+    [
+      "Do I need Acrobat for a timestamped signature?",
+      "If the recipient requires a **trusted server timestamp**, keep Acrobat for that step. PdfCraft can sign a document but cannot request that timestamp.",
+      "Signature support",
+      "#matrix-trusted-timestamps",
+    ],
+    [
+      "Can I make a whole folder of scans searchable?",
+      "**PdfCraft handles folders in batches.** Try a few representative pages first, then check that searching for a known invoice number finds the right page.",
+      "Batch recognition",
+      "#matrix-searchable-scans",
+    ],
+  ],
+  "google-photos": [
+    [
+      "Can I try Immich without moving my photo folders?",
+      "**Add an external library** on your Immich server. It scans the folders where you already keep the originals. Start with one folder and mount it read-only if you want to prevent changes to those files.",
+      "Immich’s external library guide",
+      "https://docs.immich.app/features/libraries/",
+    ],
+    [
+      "Can I back up just my camera roll?",
+      "**Choose which albums to upload** in the Immich mobile app. Take a new photo and confirm it appears on your server before enabling uploads for the rest of your library.",
+      "Set up mobile backup",
+      "https://docs.immich.app/features/mobile-backup/",
+    ],
+    [
+      "Can I share a trip album without leaving the link open forever?",
+      "**Set an expiry date** on the Immich link. You can also add a password if only invited guests should see the photos.",
+      "Sharing controls",
+      "#matrix-share-by-link",
+    ],
+    [
+      "Why can’t I find photos by describing them yet?",
+      "**Immich needs a search model and an index.** Let the server finish processing the library before judging the results of a search like “dog on a beach”.",
+      "Descriptive search",
+      "#matrix-search-by-description",
+    ],
+    [
+      "Can I automatically share just the photos of my child?",
+      "Google Photos offers **partner sharing by person**. Immich’s partner sharing is library-wide, so use a separate album when you want to limit what someone sees.",
+      "Partner sharing",
+      "#matrix-partner-sharing",
+    ],
+  ],
+  capcut: [
+    [
+      "Can FilmCraft zoom in on clicks in an existing video?",
+      "**Only if you saved the click data** for the Zoom clicks mod. A video alone shows the pointer but doesn’t tell the mod when you clicked. For an older recording, position the zooms by hand.",
+      "See the screen recording example",
+      "#option-filmcraft",
+    ],
+    [
+      "Should I put the subtitles in the video or send a separate file?",
+      "**Burn them in for a muted social feed** where the words need to be visible immediately. Send an SRT alongside the video when the player lets viewers choose whether to show captions.",
+      "Compare caption options",
+      "#differences",
+    ],
+    [
+      "Can I deliver an MP4 from FilmCraft?",
+      "**Keep CapCut for an H.264 deadline.** FilmCraft 0.21.1 failed all three stock web exports in our published test. MOV worked. The successful MP4 came from a modified build.",
+      "Export results",
+      "#matrix-h264-mp4-export",
+    ],
+    [
+      "Will FilmCraft generate captions automatically?",
+      "**Check your desktop build first.** Speech recognition requires a compatible build and a downloaded model. Editing existing captions doesn’t test transcription.",
+      "Automatic captions",
+      "#matrix-automatic-captions",
+    ],
+    [
+      "How do I remove a green background in FilmCraft?",
+      "Look for **Ultra Key** in video effects. It fills the role of Chroma Key in CapCut. Check the edges around hair against the replacement background.",
+      "Green screen controls",
+      "#matrix-green-screen",
+    ],
+  ],
+  lightroom: [
+    [
+      "Will importing my Lightroom catalog move my photos?",
+      "**Your originals stay where they are.** Choose Create a new library when you import the Classic catalog in LightCraft. Ratings and flags carry over, but Smart Collections become regular albums. New photos won’t join those albums automatically.",
+      "LightCraft’s catalog import guide",
+      "https://github.com/storytold/lightcraft/blob/84fad67b66816941bd8b35adf86f60ec5155413c/docs/lightroom-catalog-import.md",
+    ],
+    [
+      "Why did LightCraft export both photos when I only picked one?",
+      "**Export uses the selection.** The pick flag marks a favorite without changing which thumbnails are selected. Click the winning thumbnail on its own and look for “Export 1 Photo” before you save.",
+      "Try it with the two Apollo photos",
+      "#sample-files",
+    ],
+    [
+      "Why do my RAW photos look different with the same settings?",
+      "The editors interpret camera color and adjustments differently. **Compare finished exports** before changing a preset. A soft preview can look sharp at full size, while a difference in skin tone or highlight detail can remain.",
+      "See a photographer’s comparison",
+      "https://www.manuelrossi.com/en/blog/lightcraft-free-lightroom-clone/",
+    ],
+    [
+      "Will edits on my Mac appear on my phone?",
+      "**LightCraft keeps the catalog local.** Keep Lightroom if you regularly start on your phone and finish the same edit on your Mac.",
+      "Cloud sync",
+      "#matrix-built-in-cloud-sync",
+    ],
+    [
+      "How do I pick the sharpest frame from a burst?",
+      "**Synchronize zoom** in LightCraft and compare the same detail in each frame. Check the eyes in a portrait before assigning stars.",
+      "Side-by-side inspection",
+      "#matrix-compare-similar-shots",
+    ],
+  ],
+  illustrator: [
+    [
+      "Can I open an Illustrator file in VectorCraft?",
+      "**Yes, if the .ai file contains a PDF-compatible copy.** If it won’t open, ask the designer to save it again with Create PDF Compatible File enabled. Keep the original for revisions that depend on live effects.",
+      "Adobe’s save options",
+      "https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/save-artwork-in-illustrator-ai-format.html",
+    ],
+    [
+      "Should I outline the text in a logo before sending it?",
+      "**Keep an editable master.** Outlines preserve the letter shapes when a client lacks the font, but the client can’t type a new name. If they need both, send an outlined copy alongside the editable artwork and identify the font.",
+      "Try editing the sample logo",
+      "#sample-files",
+    ],
+    [
+      "Is a print-ready PDF enough for the next designer?",
+      "Only if they need the finished artwork. **PDF/X is for print delivery.** If they’ll need to change an Illustrator effect, send the original .ai file as well.",
+      "Adobe’s PDF options",
+      "https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/pdf-x-standards-compatibility-general-options.html",
+    ],
+    [
+      "Which editor can handle a gradient mesh?",
+      "**VectorCraft documents mesh gradients.** SVG-Edit offers linear and radial fills, which work well for simpler shading.",
+      "Gradient support",
+      "#matrix-gradient-fills",
+    ],
+    [
+      "Can I use my Substance materials on a 3D logo?",
+      "**Keep Illustrator for that render.** VectorCraft can shade 3D artwork but lacks Adobe Substance materials and ray tracing.",
+      "3D rendering",
+      "#matrix-3d-rendering",
+    ],
+  ],
+  tldraw: [
+    [
+      "Can I move an Excalidraw diagram into tldraw without redrawing it?",
+      "**Our labels and connectors survived the paste**, but three different fills turned gray. If color tells readers what’s approved or blocked, check those shapes first. Keep the original drawing for revisions.",
+      "Compare the two drawings",
+      "#sample-files",
+    ],
+    [
+      "Which whiteboard works better for breakout groups?",
+      "**Use tldraw for separate pages** when groups need their own space in one document. Use Excalidraw frames if the point of the exercise is to connect everyone’s ideas on a single canvas.",
+      "Compare sharing and organization",
+      "#differences",
+    ],
+    [
+      "Does the tldraw license apply if I just share a drawing?",
+      "**Sharing a drawing and embedding the editor are different uses.** The production license key is for developers building with the SDK. If you plan to put a whiteboard inside your product, check the SDK terms before choosing.",
+      "Read the tldraw SDK license",
+      "https://tldraw.dev/community/license",
+    ],
+    [
+      "Can I update a diagram without sending a new link?",
+      "**Publish a revised snapshot in tldraw.** Readers can use the same address for the new version while you keep the working board separate.",
+      "Read-only links",
+      "#matrix-read-only-sharing",
+    ],
+    [
+      "Will arrows stay attached when I rearrange the diagram?",
+      "**Both editors support attached arrows.** Connect an arrow to the shape itself, then move the shape to check the endpoint follows it.",
+      "Connectors",
+      "#matrix-connected-arrows",
+    ],
+  ],
+  photoshop: [
+    [
+      "Can I send a PhotoCraft PSD back to someone using Photoshop?",
+      "**Test a copy with the edits your client needs.** Photoshop reopened all 26 PSDs after we added a blank layer in PhotoCraft. We left the artwork untouched. PhotoCraft exported a purple square as red in one PNG, but Photoshop rendered the returned PSD exactly as before.",
+      "See the blend mode example",
+      "#psd-blend-and-clipping",
+    ],
+    [
+      "Is there a free editor that does everything Photoshop does?",
+      "**Neither PhotoCraft nor Compositor covers every Photoshop workflow.** For example, PhotoCraft can’t run Photoshop’s UXP panels, and Compositor turns imported Smart Objects into pixels. If you rely on a particular plug-in or reusable mockup, that’s the first thing to check.",
+      "Compare editing features",
+      "#matrix",
+    ],
+    [
+      "How long did a large edit take in PhotoCraft?",
+      "PhotoCraft took **5.59 seconds** to open an 11-layer photo, invert a layer and save a PNG. The Photoshop script took 1.42 seconds on the same Mac. The browser test includes waiting for a visible change. The desktop script doesn’t measure that wait.",
+      "See timings and test conditions",
+      "#performance",
+    ],
+    [
+      "Why does my PSD look different if all the layers are still there?",
+      "The editor can preserve a layer while **drawing its effects differently**. We saw this with patterns and color adjustments. Compare an exported PNG with the original before you flatten a file or send it to print.",
+      "Inspect the pixel differences",
+      "#file-compatibility",
+    ],
+    [
+      "Can I reuse my Photoshop actions in PhotoCraft?",
+      "**Some actions need changes.** PhotoCraft stops at a step it can’t run and names that step. Try your action on a copy of one photo before applying it to a whole shoot.",
+      "Check action support",
+      "#matrix-actions",
+    ],
+  ],
+  figma: [
+    [
+      "Can I open my Figma files in FigCraft or OpenPencil?",
+      "**Both importers read all 25 local .fig files we tried.** Check the details before moving a project. FigCraft straightened curved lettering and OpenPencil lost part of a shield. In a separate browser test, FigCraft couldn’t open a large design kit and OpenPencil timed out.",
+      "Compare the imported designs",
+      "#file-compatibility",
+    ],
+    [
+      "Will my components still work if I go back to Figma?",
+      "In our FigCraft button set, **both buttons stayed linked to the main component**. Moving its label in Figma moved the text on both buttons, and the red Cancel button kept its own styling. That small example leaves shared team libraries untested.",
+      "See the component test",
+      "#matrix-fig",
+    ],
+    [
+      "How do I export a Figma design as one PDF?",
+      "In Figma, put each page in its own top-level frame, then choose **File → Export frames to PDF**. Figma reads the frames from the top left, so check the order before sending it. If you only need some frames, copy those to a separate page first.",
+      "Figma’s export guide",
+      "https://www.figma.com/blog/our-path-to-creating-the-highest-quality-pdf-exporter/",
+    ],
+    [
+      "Can a developer change the text in my exported SVG?",
+      "**Only if the letters are still text.** Figma kept our labels editable with Outline text switched off. In FigCraft, turn off text outlines before exporting. OpenPencil kept the text, but some spacing changed.",
+      "See the SVG export settings",
+      evidenceUrl.replace("/README.md", "/storefront/README.md"),
+    ],
+    [
+      "Does FigCraft keep auto layout when I reopen a design?",
+      "**Yes, in the native file we tried.** We widened one button after reopening the file. The frame grew and the adjacent button moved with it. If you share a component library, test the links between files separately.",
+      "Check the layout test",
+      "#matrix-layout",
+    ],
+  ],
+  miro: [
+    [
+      "Can I use Excalidraw offline?",
+      "**Yes.** Open Excalidraw while you’re online so the browser can cache it. Save a copy as an .excalidraw file if you want to move the drawing to another device. You’ll need a connection to work together live.",
+      "Excalidraw’s offline features",
+      "https://github.com/excalidraw/excalidraw#excalidrawcom",
+    ],
+    [
+      "Can my team edit the same board if we host Excalidraw ourselves?",
+      "**Yes, with a separate collaboration server.** Hosting the drawing editor alone gives everyone a place to draw, but it won’t put you in the same live session. The hosted version of Excalidraw includes shared rooms.",
+      "Compare live editing options",
+      "#matrix-live-collaboration",
+    ],
+    [
+      "Can I edit a flowchart visually and keep the Mermaid code in sync?",
+      "**Miro keeps supported changes in sync** until you switch to free-form editing. Excalidraw turns the diagram into independent shapes. If your team reviews changes in Git, keep the Mermaid text as the original.",
+      "See how each editor handles Mermaid",
+      "#matrix-mermaid-editing",
+    ],
+    [
+      "Can I run a timed vote in Excalidraw?",
+      "**You can vote with dots, but you’ll need to count them yourself.** For a workshop with a deadline and an automatic tally, Miro offers timed voting on eligible plans.",
+      "Compare workshop tools",
+      "#matrix-timed-voting",
+    ],
+    [
+      "Which file should I share so someone else can edit my diagram?",
+      "Send **the .excalidraw file or the Mermaid source**. A screenshot is fine for a slide, but it won’t let a teammate change a label or reconnect an arrow.",
+      "Compare editable backups",
+      "#matrix-editable-backups",
+    ],
+  ],
+  "vs-code": [
+    [
+      "Can I keep my VS Code extensions if I switch?",
+      "**Check the extensions you rely on individually.** The browser version here uses code-server, which gets extensions from Open VSX. You can install Vim there, but Microsoft’s Live Share isn’t listed. Zed and Lapce have their own catalogs.",
+      "Compare extension support",
+      "#matrix-extensions",
+    ],
+    [
+      "Which editor lets me work on a remote machine without VS Code?",
+      "**Zed and Lapce can open remote projects** from a desktop app. If you want to work from a browser instead, run code-server on the machine that holds your files.",
+      "Compare remote access",
+      "#matrix-remote-development",
+    ],
+    [
+      "Why can saving code feel slower than saving plain text?",
+      "**A formatter can delay the save.** On an offline Mac, Zed 0.174.6 waited about two seconds for a formatter installation to time out. With formatting off, the same file saved in 25 milliseconds. If only one file type feels slow, check its formatter first.",
+      "See the offline save tests",
+      evidenceUrl.replace("/README.md", "/editors/save-offline.md"),
+    ],
+    [
+      "Is the open-source version the same as the VS Code I download from Microsoft?",
+      "**They share an editor core.** Microsoft adds proprietary parts to its distribution. The browser edition here runs through code-server, so the extension catalog and remote workflow differ.",
+      "See what you can customize",
+      "#matrix-customize-the-source",
+    ],
+    [
+      "Can a teammate join my coding session without Live Share?",
+      "**Zed includes project sharing.** For a team working in code-server, CodeTogether is another option. Agree on the tool first so a teammate can join before you start debugging.",
+      "Compare collaboration options",
+      "#matrix-live-collaboration",
+    ],
+  ],
+};
+
+export function ComparisonQuestions({ slug }: { slug: string }) {
+  const items = questions[slug];
+  if (!items) return null;
+  return (
+    <section
+      id="questions"
+      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+    >
+      <h2 className="m-0 mb-4 text-2xl font-medium tracking-tight">
+        {article.faqHeading}
+      </h2>
+      {items.map(([question, answer, label, href]) => (
+        <details
+          key={question}
+          className="group border-b border-[var(--b-border-subtle)]"
+        >
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg leading-snug [&::-webkit-details-marker]:hidden">
+            {question}
+            <IconChevronDown
+              size={18}
+              aria-hidden
+              className="shrink-0 group-open:rotate-180"
+            />
+          </summary>
+          <div className="lg:max-w-[75%] pb-6 leading-relaxed text-[var(--b-text-secondary)]">
+            <p className="m-0 mb-3">
+              <Highlights text={answer} />
+            </p>
+            <a
+              className="text-sm underline underline-offset-4 hover:text-[var(--b-text-primary)]"
+              href={href}
+            >
+              {label}
+            </a>
+          </div>
+        </details>
+      ))}
+    </section>
+  );
+}
+
+// Editorial content for the English comparison edition.
+const article = {
+  faqHeading: "Frequently asked questions",
+};

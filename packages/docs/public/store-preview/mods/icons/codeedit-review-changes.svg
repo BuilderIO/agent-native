@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="cr-bg" x1=".16" x2=".87" y2="1"><stop stop-color="#b4f27a"/><stop offset=".58" stop-color="#2fb86b"/><stop offset="1" stop-color="#0b6552"/></linearGradient>
+    <linearGradient id="cr-card" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8f3ec"/></linearGradient>
+    <clipPath id="cr-c"><rect x="6" y="8" width="52" height="44" rx="7"/></clipPath>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#cr-bg)"/>
+  <rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
+  <rect x="6" y="10" width="52" height="44" rx="7" fill="#06352c" fill-opacity=".28"/>
+  <rect x="6" y="8" width="52" height="44" rx="7" fill="url(#cr-card)"/>
+  <g clip-path="url(#cr-c)">
+    <rect x="6" y="14" width="52" height="14" fill="#fecaca"/>
+    <rect x="6" y="28" width="52" height="14" fill="#a7f0c3"/>
+    <rect x="6" y="14" width="5" height="14" fill="#ef4444"/>
+    <rect x="6" y="28" width="5" height="14" fill="#1f9a57"/>
+  </g>
+  <rect x="16" y="19" width="22" height="4" rx="2" fill="#dc2626"/>
+  <rect x="16" y="33" width="30" height="4" rx="2" fill="#15803d"/>
+  <path d="M34 34h20a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5H49l-6 6v-6h-9a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5z" transform="translate(-1 -1)" fill="#0b4f3a" stroke="#fff" stroke-width="2.2"/>
+  <path d="M36 43h14M36 48.5h8" stroke="#fff" stroke-width="2.4" fill="none" transform="translate(-1 -1)"/>
+</svg>

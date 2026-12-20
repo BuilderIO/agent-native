@@ -5,7 +5,8 @@ name: Storybook story tests
 # appearance, and a screenshot of each.
 #
 # Pull requests call this from ci.yml and compare their screenshots with the
-# baseline the latest successful run on main recorded. Screenshot differences are advisory.
+# baseline the latest successful run on main recorded. Studio inspector differences block the build.
+# Other screenshot differences are advisory.
 # Interaction, layout and accessibility failures block the build.
 #
 # A passing run publishes the static Storybook to its own Netlify site:
@@ -29,6 +30,13 @@ on:
     branches: [main]
     # The paths scripts/ci-change-scope.ts names for storybook_tests.
     paths:
+      - "templates/design/app/components/design/edit-panel/**"
+      - "templates/design/app/components/design/inspector/**"
+      - "templates/design/storybook/**"
+      - "templates/design/app/components/design/EditPanel.tsx"
+      - "templates/design/app/global.css"
+      - "templates/design/app/i18n/en-US.ts"
+      - "templates/design/shared/layout-model.ts"
       - "packages/design-system/**"
       - "packages/design-system-react/**"
       - "packages/toolkit/src/**"
@@ -66,6 +74,7 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
+          fetch-depth: 2
 
       - uses: ./.github/actions/setup-pnpm
         with:
@@ -166,12 +175,24 @@ jobs:
           STORYBOOK_VISUAL_REGRESSION: ${{ steps.visual.outputs.mode }}
         run: pnpm --filter @agent-native/toolkit test:storybook
 
+      - name: Identify the first Studio inspector comparison
+        id: inspector
+        if: github.event_name == 'pull_request'
+        run: |
+          set -euo pipefail
+          added="$(git diff --diff-filter=A --name-only HEAD^1 HEAD -- templates/design/storybook/studio-inspector.stories.tsx)"
+          if [ -n "$added" ]; then
+            echo "initial=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Report visual changes
         id: report
         if: ${{ !cancelled() && (steps.tests.outcome == 'success' || steps.tests.outcome == 'failure') }}
         run: >-
           node --experimental-strip-types packages/toolkit/dev/visual-regression/report.ts
           --dir .tmp/storybook-visual
+          --check-inspector
+          ${{ steps.inspector.outputs.initial == 'true' && '--initial-inspector' || '' }}
           --mode ${{ steps.visual.outputs.mode }}
           --out .tmp/storybook-visual/report
           --summary "$GITHUB_STEP_SUMMARY"

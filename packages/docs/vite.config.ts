@@ -73,12 +73,7 @@ export default defineConfig({
           "@agent-native/toolkit > culori",
         ],
       },
-      routeWarmup: {
-        strategy: "off",
-        data: true,
-        modules: true,
-        maxConcurrent: 8,
-      },
+      routeWarmup: "intent",
     }),
   ],
 });

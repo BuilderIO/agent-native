@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#e4e9e4"/>
+<rect x="64" y="32" width="512" height="296" rx="22" fill="#ffffff"/>
+<g font-family="Arial" fill="#133c33">
+<circle cx="109" cy="76" r="20" fill="#d6f357"/>
+<path d="M96 81 L106 68 L113 76 L118 72 L125 81 Z" fill="#133c33"/>
+<text x="142" y="82" font-size="19" font-weight="bold">FERN RAIL</text>
+<text x="460" y="81" font-size="14">ONE WAY</text>
+<text x="94" y="148" font-size="38" font-weight="bold">Portland</text>
+<path d="M282 135 H354 M344 125 L354 135 L344 145" stroke="#133c33" stroke-width="3" fill="none"/>
+<text x="406" y="148" font-size="38" font-weight="bold">Seattle</text>
+<text x="96" y="184" font-size="18">08:20 AM</text>
+<text x="410" y="184" font-size="18">11:50 AM</text>
+<path d="M64 218 H576" stroke="#9caea8" stroke-width="2" stroke-dasharray="6 6"/>
+<circle cx="64" cy="218" r="12" fill="#e4e9e4"/><circle cx="576" cy="218" r="12" fill="#e4e9e4"/>
+<text x="96" y="258" font-size="13">COACH</text><text x="96" y="293" font-size="26">04</text>
+<text x="207" y="258" font-size="13">SEAT</text><text x="207" y="293" font-size="26">12A</text>
+<rect x="367" y="249" width="177" height="50" rx="25" fill="#133c33"/>
+<text x="399" y="280" font-size="17" fill="#ffffff">Show ticket</text></g></svg>

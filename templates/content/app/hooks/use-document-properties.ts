@@ -927,7 +927,24 @@ export function useSetDocumentProperty(
       ) {
         invalidateSubItemLists(queryClient, databaseId);
       }
-      if (dependencyWrite) {
+      const affectsMatch = queryClient
+        .getQueriesData<ContentDatabaseResponse>(
+          contentDatabaseQueryFilter(databaseDocumentId),
+        )
+        .some(([, response]) => {
+          const source = response?.source;
+          const join = source?.metadata.federation;
+          return (
+            source?.sourceType === "mock-local" &&
+            source.sourceTable === databaseId &&
+            join?.role === "primary" &&
+            (join.keyField === variables.propertyId ||
+              join.join.normalizationFormula.includes(
+                `{${variables.propertyId}}`,
+              ))
+          );
+        });
+      if (dependencyWrite || affectsMatch) {
         holdDatabaseRefetch(queryClient, databaseDocumentId, true);
       }
       if (!isLatestDocumentPropertyMutation(queryClient, mutationContext)) {

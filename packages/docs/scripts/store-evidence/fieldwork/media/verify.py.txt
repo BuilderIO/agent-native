@@ -1,0 +1,21 @@
+import subprocess as sp,json,sys,hashlib
+for f in sys.argv[1:]:
+ v=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',f]))['streams']
+ assert len(v)==1
+ s=v[0]
+ assert (s['codec_name'],s['width'],s['height'],s['avg_frame_rate'],float(s['duration']))==('h264' if f.endswith('.mp4') else 'mjpeg',640,360,'24/1',4)
+ data=sp.check_output(['ffmpeg','-xerror','-v','error','-i',f,'-fps_mode','passthrough','-pix_fmt','rgb24','-f','rawvideo','-'])
+ n=640*360*3
+ assert len(data)==96*n
+ widths=[];captions=[]
+ for i in range(96):
+  b=data[i*n:(i+1)*n]
+  row=b[165*1920:166*1920]
+  mint=[x for x,(r,g,a) in enumerate(zip(*[row[j::3] for j in range(3)])) if g>160 and g-r>80]
+  coral=[x for x,(r,g,a) in enumerate(zip(*[row[j::3] for j in range(3)])) if r>200 and r-g>55]
+  widths.append([max(xs)-min(xs)+1 if xs else 0 for xs in [mint,coral]])
+  if b[278*1920+1::3].translate(bytes(int(i>200) for i in range(256))).count(1)>100: captions.append(i)
+ print(f,s['codec_name'],len(data)//n,'frames', [widths[i] for i in [0,28,48,76,95]],'caption frames',len(captions),hashlib.sha256(open(f,'rb').read()).hexdigest())
+ assert captions==[*range(12,42),*range(60,90)],captions
+ assert all(abs(widths[i][0]-113)<=3 and abs(widths[i][1]-112)<=3 for i in [0,48,95])
+ assert abs(widths[28][0]-170)<=3 and abs(widths[76][1]-168)<=3

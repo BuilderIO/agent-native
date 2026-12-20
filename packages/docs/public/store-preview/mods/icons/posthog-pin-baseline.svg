@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="bg" x1="0.16" y1="0" x2="0.87" y2="1"><stop offset="0.00" stop-color="#34384A"/><stop offset="1.00" stop-color="#0B0C11"/></linearGradient><linearGradient id="gl" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".26"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="sh" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.6" flood-color="#0b0420" flood-opacity=".34"/></filter></defs>
+<rect width="64" height="64" rx="15" fill="url(#bg)"/><rect width="64" height="64" rx="15" fill="url(#gl)"/>
+
+<g filter="url(#sh)"><rect x="6" y="10" width="52" height="42" rx="6" fill="#171A25"/></g><rect x="6" y="10" width="52" height="42" rx="6" fill="none" stroke="#fff" stroke-opacity=".14"/>
+<path d="M12 40H52" stroke="#FFB629" stroke-width="1.800" stroke-dasharray="3.500 3"/>
+<path d="M11 44L21 34L28 38L38 24L45 28L53 16" fill="none" stroke="#5EA1FF" stroke-width="3.200"/><path d="M11 44L21 34L28 38L38 24L45 28L53 16V47H11Z" fill="#5EA1FF" fill-opacity=".14"/>
+<circle cx="53" cy="16" r="3.200" fill="#fff"/>
+<path d="M16 38V45" stroke="#fff" stroke-width="1.800"/><g filter="url(#sh)"><path d="M12 28h8l-1.200 6.500H13.200Z" fill="#FFC21E"/><rect x="10.500" y="26" width="11" height="3.200" rx="1.600" fill="#FFB629"/><rect x="14" y="34" width="4" height="4.500" fill="#E89A00"/></g>
+<rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
+</svg>

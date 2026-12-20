@@ -1,0 +1,1 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="bundle.css"><body style="margin:0"><div id="app" style="height:100vh"></div><script src="bundle.js"></script>

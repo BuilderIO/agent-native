@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" viewBox="0 0 560 420">
+  <title>Regatta sailing club badge</title>
+  <rect width="560" height="420" fill="#fcf3dd"/>
+  <g id="sails">
+    <path id="mainsail" d="M276 44 Q240 139 102 242 L276 242 Z" fill="#115f62"/>
+    <path id="jib" d="M290 98 L448 242 L290 242 Z" fill="#ed6240"/>
+  </g>
+  <path id="hull" d="M90 256 H470 L426 289 H132 Z" fill="#183549"/>
+  <text id="club-name" x="280" y="362" fill="#183549" font-family="Georgia, serif" font-size="64" font-weight="bold" text-anchor="middle">Regatta</text>
+</svg>

@@ -1,0 +1,16 @@
+import time,json,subprocess
+melody='CEGAGFED'+'DFABAGFE'+'EGABAGFE'+'DCDEGFDC'
+body=''
+for i in range(8):
+ body+=f'<measure number="{i+1}">'
+ if not i:body+='<attributes><divisions>1</divisions><key><fifths>0</fifths></key><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>'
+ for note in melody[i*4:i*4+4]:body+=f'<note><pitch><step>{note}</step><octave>4</octave></pitch><duration>1</duration><type>quarter</type></note>'
+ body+='</measure>'
+open('Tide.musicxml','w').write('<?xml version="1.0" encoding="UTF-8"?><score-partwise version="4.0"><work><work-title>Tide Study</work-title></work><part-list><score-part id="P1"><part-name>Flute</part-name></score-part></part-list><part id="P1">'+body+'</part></score-partwise>')
+for i in range(1,4):
+ out=f'score-{i}'
+ t=time.perf_counter()
+ subprocess.run(['bash','isolate.sh','musescore','mscore','--transpose','{"mode":"by_interval","direction":"up","transposeInterval":4,"transposeKeySignatures":true}','-o',out+'.musicxml','Tide.musicxml'],timeout=65,check=True)
+ a=time.perf_counter()
+ subprocess.run(['bash','isolate.sh','musescore','mscore','-T','40','-o',out+'.png',out+'.musicxml'],timeout=65,check=True)
+ json.dump({'xml_ms':(a-t)*1000,'png_ms':(time.perf_counter()-a)*1000},open(out+'.json','w'))

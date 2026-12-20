@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs><linearGradient id="g" x1=".16" x2=".87" y2="1"><stop stop-color="#22e3a4"/><stop offset=".56" stop-color="#059669"/><stop offset="1" stop-color="#064e3b"/></linearGradient></defs>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#g)"/>
+  <rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
+  <rect x="9" y="12" width="46" height="40" rx="7" fill="#fff"/>
+  <rect x="14" y="18" width="10" height="10" rx="3" fill="#02da96"/>
+  <rect x="27" y="18" width="10" height="10" rx="3" fill="#6366f1"/>
+  <rect x="40" y="18" width="10" height="10" rx="3" fill="#f43f5e"/>
+  <rect x="14" y="33" width="10" height="10" rx="3" fill="#f59e0b"/>
+  <rect x="27" y="33" width="10" height="10" rx="3" fill="#0ea5e9"/>
+  <rect x="40" y="33" width="10" height="10" rx="3" fill="#8b5cf6"/>
+  <circle cx="49" cy="14" r="6" fill="#047857" stroke="#fff" stroke-width="2"/>
+  <path d="M46.5 14l1.7 1.7 3.3-3.4" fill="none" stroke="#fff" stroke-width="2"/>
+</svg>

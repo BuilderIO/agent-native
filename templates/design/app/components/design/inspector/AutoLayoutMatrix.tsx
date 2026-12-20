@@ -1788,7 +1788,7 @@ function SizingConstraintField({
   onChange: (value: number, meta?: ScrubInputChangeMeta) => void;
 }) {
   return (
-    <div className="min-w-0">
+    <div className="design-property-inspector-constraint">
       <TokenScrubInput
         tokenBinding={{
           ...(tokenBinding ?? NO_FIELD_TOKENS),

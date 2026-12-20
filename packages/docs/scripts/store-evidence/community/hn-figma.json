@@ -1,0 +1,842 @@
+[
+  {
+    "date": "2026-12-16T22:31:44Z",
+    "url": "https://news.ycombinator.com/item?id=50927255"
+  },
+  {
+    "date": "2026-12-16T20:45:49Z",
+    "url": "https://news.ycombinator.com/item?id=50925833",
+    "sentiment": "negative",
+    "summary": "Their team stopped finding Figma useful after changing its workflow."
+  },
+  {
+    "date": "2026-12-16T07:52:27Z",
+    "url": "https://news.ycombinator.com/item?id=50916272"
+  },
+  {
+    "date": "2026-12-15T20:43:16Z",
+    "url": "https://news.ycombinator.com/item?id=50910452"
+  },
+  {
+    "date": "2026-12-15T16:56:58Z",
+    "url": "https://news.ycombinator.com/item?id=50907356"
+  },
+  {
+    "date": "2026-12-15T16:20:27Z",
+    "url": "https://news.ycombinator.com/item?id=50906790",
+    "sentiment": "negative",
+    "summary": "Reported difficulty inspecting gradients and working with unreliable internet during design collaboration."
+  },
+  {
+    "date": "2026-12-15T16:19:23Z",
+    "url": "https://news.ycombinator.com/item?id=50906766"
+  },
+  {
+    "date": "2026-12-15T13:25:48Z",
+    "url": "https://news.ycombinator.com/item?id=50904523"
+  },
+  {
+    "date": "2026-12-15T12:30:53Z",
+    "url": "https://news.ycombinator.com/item?id=50903969"
+  },
+  {
+    "date": "2026-12-15T10:46:20Z",
+    "url": "https://news.ycombinator.com/item?id=50903280"
+  },
+  {
+    "date": "2026-12-15T08:46:22Z",
+    "url": "https://news.ycombinator.com/item?id=50902447"
+  },
+  {
+    "date": "2026-12-15T03:13:15Z",
+    "url": "https://news.ycombinator.com/item?id=50900470"
+  },
+  {
+    "date": "2026-12-14T23:50:48Z",
+    "url": "https://news.ycombinator.com/item?id=50898966"
+  },
+  {
+    "date": "2026-12-14T23:26:45Z",
+    "url": "https://news.ycombinator.com/item?id=50898750"
+  },
+  {
+    "date": "2026-12-14T22:57:28Z",
+    "url": "https://news.ycombinator.com/item?id=50898466",
+    "sentiment": "negative",
+    "summary": "Objected to the desktop app adding a login item and requesting access to other tools."
+  },
+  {
+    "date": "2026-12-14T22:56:12Z",
+    "url": "https://news.ycombinator.com/item?id=50898456"
+  },
+  {
+    "date": "2026-12-14T22:55:43Z",
+    "url": "https://news.ycombinator.com/item?id=50898452"
+  },
+  {
+    "date": "2026-12-14T22:37:48Z",
+    "url": "https://news.ycombinator.com/item?id=50898257"
+  },
+  {
+    "date": "2026-12-14T22:24:20Z",
+    "url": "https://news.ycombinator.com/item?id=50898127"
+  },
+  {
+    "date": "2026-12-14T21:56:32Z",
+    "url": "https://news.ycombinator.com/item?id=50897780",
+    "sentiment": "negative",
+    "summary": "Found recent changes rushed and now uses Figma for fewer tasks."
+  },
+  {
+    "date": "2026-12-14T20:18:06Z",
+    "url": "https://news.ycombinator.com/item?id=50896423"
+  },
+  {
+    "date": "2026-12-14T20:14:33Z",
+    "url": "https://news.ycombinator.com/item?id=50896367"
+  },
+  {
+    "date": "2026-12-14T20:13:25Z",
+    "url": "https://news.ycombinator.com/item?id=50896344"
+  },
+  {
+    "date": "2026-12-14T20:10:58Z",
+    "url": "https://news.ycombinator.com/item?id=50896299"
+  },
+  {
+    "date": "2026-12-14T19:46:14Z",
+    "url": "https://news.ycombinator.com/item?id=50895864"
+  },
+  {
+    "date": "2026-12-14T17:49:53Z",
+    "url": "https://news.ycombinator.com/item?id=50893802"
+  },
+  {
+    "date": "2026-12-12T23:36:49Z",
+    "url": "https://news.ycombinator.com/item?id=50871068",
+    "sentiment": "positive",
+    "summary": "Requested components through Claude and edited tokens manually."
+  },
+  {
+    "date": "2026-12-12T13:18:15Z",
+    "url": "https://news.ycombinator.com/item?id=50865351"
+  },
+  {
+    "date": "2026-12-11T04:20:41Z",
+    "url": "https://news.ycombinator.com/item?id=50848537"
+  },
+  {
+    "date": "2026-12-10T08:59:56Z",
+    "url": "https://news.ycombinator.com/item?id=50835518"
+  },
+  {
+    "date": "2026-12-09T18:25:13Z",
+    "url": "https://news.ycombinator.com/item?id=50826453"
+  },
+  {
+    "date": "2026-12-09T12:58:41Z",
+    "url": "https://news.ycombinator.com/item?id=50822038"
+  },
+  {
+    "date": "2026-12-09T11:35:14Z",
+    "url": "https://news.ycombinator.com/item?id=50821356"
+  },
+  {
+    "date": "2026-12-08T21:47:12Z",
+    "url": "https://news.ycombinator.com/item?id=50815091"
+  },
+  {
+    "date": "2026-12-08T10:33:08Z",
+    "url": "https://news.ycombinator.com/item?id=50806521"
+  },
+  {
+    "date": "2026-12-08T09:50:09Z",
+    "url": "https://news.ycombinator.com/item?id=50806222"
+  },
+  {
+    "date": "2026-12-07T20:57:15Z",
+    "url": "https://news.ycombinator.com/item?id=50800562"
+  },
+  {
+    "date": "2026-12-07T20:52:25Z",
+    "url": "https://news.ycombinator.com/item?id=50800507"
+  },
+  {
+    "date": "2026-12-07T20:30:04Z",
+    "url": "https://news.ycombinator.com/item?id=50800209"
+  },
+  {
+    "date": "2026-12-07T16:44:07Z",
+    "url": "https://news.ycombinator.com/item?id=50797317"
+  },
+  {
+    "date": "2026-12-07T15:51:26Z",
+    "url": "https://news.ycombinator.com/item?id=50796676",
+    "sentiment": "negative",
+    "summary": "Stopped using Figma after relying on it for much of their work and did not miss it."
+  },
+  {
+    "date": "2026-12-07T01:28:40Z",
+    "url": "https://news.ycombinator.com/item?id=50789875"
+  },
+  {
+    "date": "2026-12-07T00:16:00Z",
+    "url": "https://news.ycombinator.com/item?id=50789346"
+  },
+  {
+    "date": "2026-12-06T10:33:52Z",
+    "url": "https://news.ycombinator.com/item?id=50782730"
+  },
+  {
+    "date": "2026-12-06T07:07:53Z",
+    "url": "https://news.ycombinator.com/item?id=50781689"
+  },
+  {
+    "date": "2026-12-06T05:55:10Z",
+    "url": "https://news.ycombinator.com/item?id=50781368"
+  },
+  {
+    "date": "2026-12-06T02:48:16Z",
+    "url": "https://news.ycombinator.com/item?id=50780397"
+  },
+  {
+    "date": "2026-12-06T01:50:17Z",
+    "url": "https://news.ycombinator.com/item?id=50780080"
+  },
+  {
+    "date": "2026-12-06T00:26:15Z",
+    "url": "https://news.ycombinator.com/item?id=50779571"
+  },
+  {
+    "date": "2026-12-06T00:06:45Z",
+    "url": "https://news.ycombinator.com/item?id=50779422"
+  },
+  {
+    "date": "2026-12-05T20:52:32Z",
+    "url": "https://news.ycombinator.com/item?id=50777721"
+  },
+  {
+    "date": "2026-12-05T19:59:00Z",
+    "url": "https://news.ycombinator.com/item?id=50777239"
+  },
+  {
+    "date": "2026-12-05T14:06:36Z",
+    "url": "https://news.ycombinator.com/item?id=50773708"
+  },
+  {
+    "date": "2026-12-05T00:20:45Z",
+    "url": "https://news.ycombinator.com/item?id=50768732"
+  },
+  {
+    "date": "2026-12-04T21:17:42Z",
+    "url": "https://news.ycombinator.com/item?id=50766991"
+  },
+  {
+    "date": "2026-12-04T19:42:38Z",
+    "url": "https://news.ycombinator.com/item?id=50765818"
+  },
+  {
+    "date": "2026-12-03T17:50:23Z",
+    "url": "https://news.ycombinator.com/item?id=50749674",
+    "sentiment": "negative",
+    "summary": "Found navigating an infinite canvas frustrating."
+  },
+  {
+    "date": "2026-12-03T16:00:39Z",
+    "url": "https://news.ycombinator.com/item?id=50747777"
+  },
+  {
+    "date": "2026-12-03T10:15:36Z",
+    "url": "https://news.ycombinator.com/item?id=50743498"
+  },
+  {
+    "date": "2026-12-03T08:39:02Z",
+    "url": "https://news.ycombinator.com/item?id=50742650"
+  },
+  {
+    "date": "2026-12-03T08:11:40Z",
+    "url": "https://news.ycombinator.com/item?id=50742424"
+  },
+  {
+    "date": "2026-12-03T06:07:30Z",
+    "url": "https://news.ycombinator.com/item?id=50741405"
+  },
+  {
+    "date": "2026-12-03T00:24:55Z",
+    "url": "https://news.ycombinator.com/item?id=50738833"
+  },
+  {
+    "date": "2026-12-02T22:20:52Z",
+    "url": "https://news.ycombinator.com/item?id=50737271"
+  },
+  {
+    "date": "2026-12-02T20:33:53Z",
+    "url": "https://news.ycombinator.com/item?id=50735657"
+  },
+  {
+    "date": "2026-12-02T19:05:34Z",
+    "url": "https://news.ycombinator.com/item?id=50734101"
+  },
+  {
+    "date": "2026-12-02T19:05:26Z",
+    "url": "https://news.ycombinator.com/item?id=50734097"
+  },
+  {
+    "date": "2026-12-02T18:43:45Z",
+    "url": "https://news.ycombinator.com/item?id=50733661"
+  },
+  {
+    "date": "2026-12-02T14:12:03Z",
+    "url": "https://news.ycombinator.com/item?id=50729260"
+  },
+  {
+    "date": "2026-12-02T14:01:52Z",
+    "url": "https://news.ycombinator.com/item?id=50729133"
+  },
+  {
+    "date": "2026-12-02T10:06:42Z",
+    "url": "https://news.ycombinator.com/item?id=50727236"
+  },
+  {
+    "date": "2026-12-02T07:49:23Z",
+    "url": "https://news.ycombinator.com/item?id=50726357"
+  },
+  {
+    "date": "2026-12-02T05:36:09Z",
+    "url": "https://news.ycombinator.com/item?id=50725452"
+  },
+  {
+    "date": "2026-12-02T02:06:43Z",
+    "url": "https://news.ycombinator.com/item?id=50724090"
+  },
+  {
+    "date": "2026-12-01T22:27:25Z",
+    "url": "https://news.ycombinator.com/item?id=50721956"
+  },
+  {
+    "date": "2026-12-01T21:42:58Z",
+    "url": "https://news.ycombinator.com/item?id=50721435"
+  },
+  {
+    "date": "2026-12-01T21:35:26Z",
+    "url": "https://news.ycombinator.com/item?id=50721332"
+  },
+  {
+    "date": "2026-12-01T20:38:15Z",
+    "url": "https://news.ycombinator.com/item?id=50720712"
+  },
+  {
+    "date": "2026-12-01T20:00:56Z",
+    "url": "https://news.ycombinator.com/item?id=50720223"
+  },
+  {
+    "date": "2026-12-01T19:27:21Z",
+    "url": "https://news.ycombinator.com/item?id=50719757"
+  },
+  {
+    "date": "2026-12-01T19:25:37Z",
+    "url": "https://news.ycombinator.com/item?id=50719740"
+  },
+  {
+    "date": "2026-12-01T18:56:33Z",
+    "url": "https://news.ycombinator.com/item?id=50719323"
+  },
+  {
+    "date": "2026-12-01T18:05:40Z",
+    "url": "https://news.ycombinator.com/item?id=50718589"
+  },
+  {
+    "date": "2026-12-01T17:43:03Z",
+    "url": "https://news.ycombinator.com/item?id=50718225"
+  },
+  {
+    "date": "2026-12-01T16:19:28Z",
+    "url": "https://news.ycombinator.com/item?id=50716916"
+  },
+  {
+    "date": "2026-12-01T16:02:34Z",
+    "url": "https://news.ycombinator.com/item?id=50716624"
+  },
+  {
+    "date": "2026-11-30T18:36:49Z",
+    "url": "https://news.ycombinator.com/item?id=50703910"
+  },
+  {
+    "date": "2026-11-30T16:39:44Z",
+    "url": "https://news.ycombinator.com/item?id=50702095"
+  },
+  {
+    "date": "2026-11-30T16:15:48Z",
+    "url": "https://news.ycombinator.com/item?id=50701741"
+  },
+  {
+    "date": "2026-11-29T13:52:39Z",
+    "url": "https://news.ycombinator.com/item?id=50687901"
+  },
+  {
+    "date": "2026-11-28T20:00:32Z",
+    "url": "https://news.ycombinator.com/item?id=50681455"
+  },
+  {
+    "date": "2026-11-28T19:10:34Z",
+    "url": "https://news.ycombinator.com/item?id=50680993"
+  },
+  {
+    "date": "2026-11-27T16:09:37Z",
+    "url": "https://news.ycombinator.com/item?id=50668459"
+  },
+  {
+    "date": "2026-11-24T20:41:01Z",
+    "url": "https://news.ycombinator.com/item?id=50634389"
+  },
+  {
+    "date": "2026-11-24T09:44:17Z",
+    "url": "https://news.ycombinator.com/item?id=50625920",
+    "sentiment": "negative",
+    "summary": "Found Figma too slow to work with compared with Sketch."
+  },
+  {
+    "date": "2026-11-23T16:50:53Z",
+    "url": "https://news.ycombinator.com/item?id=50614988"
+  },
+  {
+    "date": "2026-11-23T11:24:54Z",
+    "url": "https://news.ycombinator.com/item?id=50610263"
+  },
+  {
+    "date": "2026-11-23T05:41:44Z",
+    "url": "https://news.ycombinator.com/item?id=50607902"
+  },
+  {
+    "date": "2026-11-23T01:16:59Z",
+    "url": "https://news.ycombinator.com/item?id=50606216"
+  },
+  {
+    "date": "2026-11-22T21:28:26Z",
+    "url": "https://news.ycombinator.com/item?id=50604082"
+  },
+  {
+    "date": "2026-11-20T22:03:50Z",
+    "url": "https://news.ycombinator.com/item?id=50582936"
+  },
+  {
+    "date": "2026-11-20T17:27:25Z",
+    "url": "https://news.ycombinator.com/item?id=50578475"
+  },
+  {
+    "date": "2026-11-20T02:55:04Z",
+    "url": "https://news.ycombinator.com/item?id=50569594"
+  },
+  {
+    "date": "2026-11-20T01:34:47Z",
+    "url": "https://news.ycombinator.com/item?id=50569050"
+  },
+  {
+    "date": "2026-11-19T22:15:07Z",
+    "url": "https://news.ycombinator.com/item?id=50567226"
+  },
+  {
+    "date": "2026-11-19T20:21:39Z",
+    "url": "https://news.ycombinator.com/item?id=50565798"
+  },
+  {
+    "date": "2026-11-19T18:46:06Z",
+    "url": "https://news.ycombinator.com/item?id=50564347"
+  },
+  {
+    "date": "2026-11-19T18:30:03Z",
+    "url": "https://news.ycombinator.com/item?id=50564063"
+  },
+  {
+    "date": "2026-11-19T17:56:58Z",
+    "url": "https://news.ycombinator.com/item?id=50563514"
+  },
+  {
+    "date": "2026-11-19T13:49:11Z",
+    "url": "https://news.ycombinator.com/item?id=50560072"
+  },
+  {
+    "date": "2026-11-19T00:33:22Z",
+    "url": "https://news.ycombinator.com/item?id=50554406"
+  },
+  {
+    "date": "2026-11-17T16:13:42Z",
+    "url": "https://news.ycombinator.com/item?id=50533536"
+  },
+  {
+    "date": "2026-11-17T11:30:35Z",
+    "url": "https://news.ycombinator.com/item?id=50530055"
+  },
+  {
+    "date": "2026-11-16T18:53:34Z",
+    "url": "https://news.ycombinator.com/item?id=50521368"
+  },
+  {
+    "date": "2026-11-15T20:51:22Z",
+    "url": "https://news.ycombinator.com/item?id=50510603"
+  },
+  {
+    "date": "2026-11-12T15:41:53Z",
+    "url": "https://news.ycombinator.com/item?id=50469230"
+  },
+  {
+    "date": "2026-11-12T15:33:02Z",
+    "url": "https://news.ycombinator.com/item?id=50469076"
+  },
+  {
+    "date": "2026-11-12T13:05:39Z",
+    "url": "https://news.ycombinator.com/item?id=50466549"
+  },
+  {
+    "date": "2026-11-12T12:26:42Z",
+    "url": "https://news.ycombinator.com/item?id=50466198"
+  },
+  {
+    "date": "2026-11-11T22:52:42Z",
+    "url": "https://news.ycombinator.com/item?id=50460016"
+  },
+  {
+    "date": "2026-11-11T20:52:57Z",
+    "url": "https://news.ycombinator.com/item?id=50458515"
+  },
+  {
+    "date": "2026-11-11T19:31:37Z",
+    "url": "https://news.ycombinator.com/item?id=50457438"
+  },
+  {
+    "date": "2026-11-11T18:20:11Z",
+    "url": "https://news.ycombinator.com/item?id=50456611"
+  },
+  {
+    "date": "2026-11-11T17:06:56Z",
+    "url": "https://news.ycombinator.com/item?id=50455743"
+  },
+  {
+    "date": "2026-11-11T17:01:28Z",
+    "url": "https://news.ycombinator.com/item?id=50455675"
+  },
+  {
+    "date": "2026-11-11T14:08:40Z",
+    "url": "https://news.ycombinator.com/item?id=50453614",
+    "summary": "Replaced most team use with Claude Design but kept Figma for fine adjustments.",
+    "supersededBy": "https://news.ycombinator.com/item?id=50925833"
+  },
+  {
+    "date": "2026-11-11T13:24:56Z",
+    "url": "https://news.ycombinator.com/item?id=50453127"
+  },
+  {
+    "date": "2026-11-11T11:49:39Z",
+    "url": "https://news.ycombinator.com/item?id=50452304"
+  },
+  {
+    "date": "2026-11-11T08:49:12Z",
+    "url": "https://news.ycombinator.com/item?id=50451086"
+  },
+  {
+    "date": "2026-11-11T08:43:25Z",
+    "url": "https://news.ycombinator.com/item?id=50451055",
+    "sentiment": "negative",
+    "summary": "Cancelled Figma in favor of Claude Design."
+  },
+  {
+    "date": "2026-11-11T07:00:42Z",
+    "url": "https://news.ycombinator.com/item?id=50450472",
+    "sentiment": "negative",
+    "summary": "Had tried Figma and no longer intended to use it, preferring a simpler tool."
+  },
+  {
+    "date": "2026-11-11T03:44:11Z",
+    "url": "https://news.ycombinator.com/item?id=50449530"
+  },
+  {
+    "date": "2026-11-11T02:22:37Z",
+    "url": "https://news.ycombinator.com/item?id=50449077"
+  },
+  {
+    "date": "2026-11-11T00:59:29Z",
+    "url": "https://news.ycombinator.com/item?id=50448493"
+  },
+  {
+    "date": "2026-11-10T22:03:02Z",
+    "url": "https://news.ycombinator.com/item?id=50446920"
+  },
+  {
+    "date": "2026-11-10T21:54:08Z",
+    "url": "https://news.ycombinator.com/item?id=50446833"
+  },
+  {
+    "date": "2026-11-10T20:45:36Z",
+    "url": "https://news.ycombinator.com/item?id=50446092"
+  },
+  {
+    "date": "2026-11-10T20:44:12Z",
+    "url": "https://news.ycombinator.com/item?id=50446069"
+  },
+  {
+    "date": "2026-11-10T20:44:07Z",
+    "url": "https://news.ycombinator.com/item?id=50446067"
+  },
+  {
+    "date": "2026-11-10T20:40:14Z",
+    "url": "https://news.ycombinator.com/item?id=50446014"
+  },
+  {
+    "date": "2026-11-10T20:35:47Z",
+    "url": "https://news.ycombinator.com/item?id=50445944"
+  },
+  {
+    "date": "2026-11-10T20:29:18Z",
+    "url": "https://news.ycombinator.com/item?id=50445863"
+  },
+  {
+    "date": "2026-11-10T20:27:39Z",
+    "url": "https://news.ycombinator.com/item?id=50445843"
+  },
+  {
+    "date": "2026-11-10T20:02:35Z",
+    "url": "https://news.ycombinator.com/item?id=50445531"
+  },
+  {
+    "date": "2026-11-10T19:58:27Z",
+    "url": "https://news.ycombinator.com/item?id=50445484"
+  },
+  {
+    "date": "2026-11-10T18:35:35Z",
+    "url": "https://news.ycombinator.com/item?id=50444301"
+  },
+  {
+    "date": "2026-11-10T10:14:57Z",
+    "url": "https://news.ycombinator.com/item?id=50438234"
+  },
+  {
+    "date": "2026-11-10T09:08:11Z",
+    "url": "https://news.ycombinator.com/item?id=50437816"
+  },
+  {
+    "date": "2026-11-09T22:42:17Z",
+    "url": "https://news.ycombinator.com/item?id=50433331"
+  },
+  {
+    "date": "2026-11-09T16:31:20Z",
+    "url": "https://news.ycombinator.com/item?id=50427847"
+  },
+  {
+    "date": "2026-11-09T16:30:42Z",
+    "url": "https://news.ycombinator.com/item?id=50427832"
+  },
+  {
+    "date": "2026-11-09T00:17:43Z",
+    "url": "https://news.ycombinator.com/item?id=50419287",
+    "sentiment": "positive",
+    "summary": "Returned to Figma for complex workflows when generated designs fell short."
+  },
+  {
+    "date": "2026-11-08T22:25:42Z",
+    "url": "https://news.ycombinator.com/item?id=50418072"
+  },
+  {
+    "date": "2026-11-08T20:04:43Z",
+    "url": "https://news.ycombinator.com/item?id=50416609",
+    "sentiment": "mixed",
+    "summary": "Still uses Figma for selected design explorations but prefers direct prototypes for interactions."
+  },
+  {
+    "date": "2026-11-08T18:46:19Z",
+    "url": "https://news.ycombinator.com/item?id=50415851"
+  },
+  {
+    "date": "2026-11-08T16:53:59Z",
+    "url": "https://news.ycombinator.com/item?id=50414901"
+  },
+  {
+    "date": "2026-11-08T14:16:52Z",
+    "url": "https://news.ycombinator.com/item?id=50413573"
+  },
+  {
+    "date": "2026-11-08T12:15:40Z",
+    "url": "https://news.ycombinator.com/item?id=50412603"
+  },
+  {
+    "date": "2026-11-07T18:44:04Z",
+    "url": "https://news.ycombinator.com/item?id=50406888"
+  },
+  {
+    "date": "2026-11-06T12:21:37Z",
+    "url": "https://news.ycombinator.com/item?id=50391508"
+  },
+  {
+    "date": "2026-11-06T12:18:40Z",
+    "url": "https://news.ycombinator.com/item?id=50391489"
+  },
+  {
+    "date": "2026-11-06T10:54:18Z",
+    "url": "https://news.ycombinator.com/item?id=50390773"
+  },
+  {
+    "date": "2026-11-05T22:59:30Z",
+    "url": "https://news.ycombinator.com/item?id=50385748"
+  },
+  {
+    "date": "2026-11-05T22:34:07Z",
+    "url": "https://news.ycombinator.com/item?id=50385469"
+  },
+  {
+    "date": "2026-11-05T20:14:55Z",
+    "url": "https://news.ycombinator.com/item?id=50383885"
+  },
+  {
+    "date": "2026-11-05T19:48:28Z",
+    "url": "https://news.ycombinator.com/item?id=50383546",
+    "sentiment": "positive",
+    "summary": "Rebuilt wireframes with reusable components and iterated with a product manager."
+  },
+  {
+    "date": "2026-11-05T18:51:11Z",
+    "url": "https://news.ycombinator.com/item?id=50382848"
+  },
+  {
+    "date": "2026-11-05T09:55:33Z",
+    "url": "https://news.ycombinator.com/item?id=50377278",
+    "sentiment": "positive",
+    "summary": "Preferred Figma together with Claude for frequent design revisions."
+  },
+  {
+    "date": "2026-11-05T08:33:35Z",
+    "url": "https://news.ycombinator.com/item?id=50376674"
+  },
+  {
+    "date": "2026-11-05T02:01:36Z",
+    "url": "https://news.ycombinator.com/item?id=50374149"
+  },
+  {
+    "date": "2026-11-04T22:41:16Z",
+    "url": "https://news.ycombinator.com/item?id=50372501"
+  },
+  {
+    "date": "2026-11-04T22:38:03Z",
+    "url": "https://news.ycombinator.com/item?id=50372467"
+  },
+  {
+    "date": "2026-11-04T19:52:35Z",
+    "url": "https://news.ycombinator.com/item?id=50370630"
+  },
+  {
+    "date": "2026-11-04T19:48:47Z",
+    "url": "https://news.ycombinator.com/item?id=50370593"
+  },
+  {
+    "date": "2026-11-04T19:38:33Z",
+    "url": "https://news.ycombinator.com/item?id=50370477"
+  },
+  {
+    "date": "2026-11-04T14:38:45Z",
+    "url": "https://news.ycombinator.com/item?id=50366144"
+  },
+  {
+    "date": "2026-11-04T13:34:53Z",
+    "url": "https://news.ycombinator.com/item?id=50365320"
+  },
+  {
+    "date": "2026-11-04T13:12:02Z",
+    "url": "https://news.ycombinator.com/item?id=50365075"
+  },
+  {
+    "date": "2026-11-04T12:52:15Z",
+    "url": "https://news.ycombinator.com/item?id=50364864"
+  },
+  {
+    "date": "2026-11-04T12:48:47Z",
+    "url": "https://news.ycombinator.com/item?id=50364830"
+  },
+  {
+    "date": "2026-11-04T12:03:52Z",
+    "url": "https://news.ycombinator.com/item?id=50364429",
+    "sentiment": "positive",
+    "summary": "Found Figma better for interface design than other tools they had used."
+  },
+  {
+    "date": "2026-11-04T11:03:16Z",
+    "url": "https://news.ycombinator.com/item?id=50363865"
+  },
+  {
+    "date": "2026-11-04T10:12:35Z",
+    "url": "https://news.ycombinator.com/item?id=50363473"
+  },
+  {
+    "date": "2026-11-04T08:21:12Z",
+    "url": "https://news.ycombinator.com/item?id=50362727"
+  },
+  {
+    "date": "2026-11-04T07:21:46Z",
+    "url": "https://news.ycombinator.com/item?id=50362392"
+  },
+  {
+    "date": "2026-11-04T05:14:55Z",
+    "url": "https://news.ycombinator.com/item?id=50361721"
+  },
+  {
+    "date": "2026-11-04T04:31:44Z",
+    "url": "https://news.ycombinator.com/item?id=50361515",
+    "sentiment": "positive",
+    "summary": "Recommended the Codex plugin after using it for most edits."
+  },
+  {
+    "date": "2026-11-04T03:09:02Z",
+    "url": "https://news.ycombinator.com/item?id=50361092"
+  },
+  {
+    "date": "2026-11-04T02:39:10Z",
+    "url": "https://news.ycombinator.com/item?id=50360919"
+  },
+  {
+    "date": "2026-11-04T01:18:00Z",
+    "url": "https://news.ycombinator.com/item?id=50360433",
+    "sentiment": "negative",
+    "summary": "Replaced Figma with interactive pages and found drawing in Figma distracting."
+  },
+  {
+    "date": "2026-11-04T01:01:11Z",
+    "url": "https://news.ycombinator.com/item?id=50360330"
+  },
+  {
+    "date": "2026-11-04T00:55:05Z",
+    "url": "https://news.ycombinator.com/item?id=50360285"
+  },
+  {
+    "date": "2026-11-04T00:50:21Z",
+    "url": "https://news.ycombinator.com/item?id=50360254"
+  },
+  {
+    "date": "2026-11-03T23:53:44Z",
+    "url": "https://news.ycombinator.com/item?id=50359870"
+  },
+  {
+    "date": "2026-11-03T23:35:32Z",
+    "url": "https://news.ycombinator.com/item?id=50359708"
+  },
+  {
+    "date": "2026-11-03T23:35:17Z",
+    "url": "https://news.ycombinator.com/item?id=50359705"
+  },
+  {
+    "date": "2026-11-03T23:26:18Z",
+    "url": "https://news.ycombinator.com/item?id=50359629"
+  },
+  {
+    "date": "2026-11-03T23:18:11Z",
+    "url": "https://news.ycombinator.com/item?id=50359569",
+    "sentiment": "negative",
+    "summary": "Stopped using Figma because non-HTML designs no longer fit their workflow."
+  },
+  {
+    "date": "2026-11-03T23:13:20Z",
+    "url": "https://news.ycombinator.com/item?id=50359532"
+  },
+  {
+    "date": "2026-11-03T22:49:37Z",
+    "url": "https://news.ycombinator.com/item?id=50359346",
+    "sentiment": "negative",
+    "summary": "Found outputs from Figma Make less useful than results from Copilot."
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "utc": "2026-12-19T22:28:07.262Z",
+  "browser": "159.0.8154.6",
+  "cpu": "Apple M4 Max",
+  "trials": [
+    {
+      "name": "OpenPencil",
+      "id": "figma",
+      "trial": 0,
+      "diff": 13428
+    },
+    {
+      "name": "FigCraft",
+      "id": "figma",
+      "trial": 0,
+      "diff": 67645
+    },
+    {
+      "name": "FigCraft",
+      "id": "figma",
+      "trial": 1,
+      "diff": 67645
+    },
+    {
+      "name": "OpenPencil",
+      "id": "figma",
+      "trial": 1,
+      "diff": 13428
+    },
+    {
+      "name": "OpenPencil",
+      "id": "figcraft",
+      "trial": 0,
+      "diff": 9279
+    },
+    {
+      "name": "FigCraft",
+      "id": "figcraft",
+      "trial": 0,
+      "diff": 85460
+    },
+    {
+      "name": "FigCraft",
+      "id": "figcraft",
+      "trial": 1,
+      "diff": 85460
+    },
+    {
+      "name": "OpenPencil",
+      "id": "figcraft",
+      "trial": 1,
+      "diff": 9279
+    },
+    {
+      "name": "OpenPencil",
+      "id": "openpencil",
+      "trial": 0,
+      "diff": 14303
+    },
+    {
+      "name": "FigCraft",
+      "id": "openpencil",
+      "trial": 0,
+      "diff": 67093
+    },
+    {
+      "name": "FigCraft",
+      "id": "openpencil",
+      "trial": 1,
+      "diff": 67093
+    },
+    {
+      "name": "OpenPencil",
+      "id": "openpencil",
+      "trial": 1,
+      "diff": 14303
+    }
+  ]
+}

@@ -779,6 +779,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "AI प्रदाता ने इस अनुरोध को अस्थायी रूप से अस्वीकार कर दिया। यह आमतौर पर एक मिनट के भीतर ठीक हो जाता है — फिर से प्रयास करें।",
   "errorMessages.startNewChat": "नई चैट शुरू करें",
+  "errorMessages.outOfCreditsUntil":
+    "{{time}} तक आपके क्रेडिट खत्म हो गए हैं। एजेंट को संदेश भेजने के लिए क्रेडिट चाहिए।",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "{{time}} तक आपके वर्कस्पेस के क्रेडिट खत्म हो गए हैं। जवाब देने के लिए एजेंट को क्रेडिट चाहिए।",
   "errorMessages.addCreditsInBuilder": "Builder में क्रेडिट जोड़ें",
   "feedback.inaccurate": "गलत जानकारी",
   "feedback.keyboardHint": "भेजने के लिए {{shortcut}} Enter",

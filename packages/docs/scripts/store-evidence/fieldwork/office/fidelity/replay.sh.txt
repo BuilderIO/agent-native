@@ -1,0 +1,16 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+# Refuse old results so a missing download cannot count as a pass.
+mkdir .tmp inputs saved imported reopened shots
+python3 grid.py
+python3 docs.py
+node slides.cjs
+for group in X W P; do
+  files=(inputs/"$group"??.*)
+  test "${#files[@]}" -eq 20
+  node run.mjs "${files[@]#inputs/}"
+done
+python3 controls.py
+python3 audit.py
+python3 summary.py

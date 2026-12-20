@@ -1,0 +1,92 @@
+{
+  "system": "Apple M2 Pro, 16 GB, macOS 26.5.2 arm64",
+  "tools": "Chromium headless 156.0.8078.4, Playwright Core 1.66.1, Node 26.15.1, FFmpeg 8.0.1",
+  "n": 3,
+  "runs": {
+    "openDAW 0.5.2": {
+      "raw": ["daw-1.json", "daw-2.json", "daw-3.json"],
+      "median_ms": {
+        "drop_to_track": 298.79,
+        "mix_to_save": 815.81
+      }
+    },
+    "FilmCraft 0.21.1 stock": {
+      "raw": ["stock-1.json", "stock-2.json", "stock-3.json"],
+      "median_ms": {
+        "import": 1819.37,
+        "open": 183.8,
+        "caption": 152.95,
+        "mov": 2725.49
+      }
+    },
+    "FilmCraft 0.21.1 local debug patch": {
+      "raw": ["single-1.json", "single-2.json", "single-3.json"],
+      "median_ms": {
+        "import": 2000.52,
+        "open": 315.64,
+        "caption": 177.24,
+        "mp4": 5116.89,
+        "mov": 4260.29
+      }
+    },
+    "EffectCraft 0.26.0": {
+      "raw": [
+        "effectcraft-web-0.26.0-1.json",
+        "effectcraft-web-0.26.0-2.json",
+        "effectcraft-web-0.26.0-3.json"
+      ],
+      "median_ms": {
+        "stage": 498.29,
+        "import": 105.91,
+        "title": 51.43,
+        "png": 82.1
+      }
+    },
+    "SoundCraft 0.21.0": {
+      "raw": [
+        "soundcraft-web-0.21.0-1.json",
+        "soundcraft-web-0.21.0-2.json",
+        "soundcraft-web-0.21.0-3.json"
+      ],
+      "median_ms": {
+        "bounce": 680.42
+      }
+    },
+    "HyperFrames CLI 0.10.42": {
+      "raw": ["hyper-1.json", "hyper-2.json", "hyper-3.json"],
+      "median_ms": {
+        "render": 3806.0
+      }
+    },
+    "MuseScore Studio 4.7.8": {
+      "raw": ["score-1.json", "score-2.json", "score-3.json"],
+      "median_ms": {
+        "xml_ms": 696.25,
+        "png_ms": 1747.55
+      }
+    }
+  },
+  "validation": "validation.json",
+  "findings": [
+    "openDAW bounced stereo float WAV with the source aligned at 2 seconds and trailing silence.",
+    "FilmCraft stock H.264 failed 3/3 before job creation. Local debug patch H.264 passed 3/3. Both MOV exports passed 3/3.",
+    "EffectCraft exported a single titled PNG per run. HyperFrames rendered a four-second titled MP4.",
+    "SoundCraft moved 384000 mono samples by 96256 samples and bounced stereo WAV.",
+    "MuseScore transposed all 32 pitches by two semitones and engraved a PNG."
+  ],
+  "comparative_claims_supported": false,
+  "blockers": {
+    "unavailable_on_M2": [
+      "CapCut",
+      "Final Cut Pro",
+      "Premiere Pro",
+      "After Effects",
+      "Ableton Live",
+      "Audition",
+      "Sibelius"
+    ],
+    "Audacity 4.0.2": "Verified arm64 DMG. Isolated WAV launch stopped at audio plug-in validation. Skip did not dismiss the dialog. No import or render confirmed.",
+    "Helio 3.18": "Verified DMG. Isolated MIDI launch opened the starter arrangement. MIDI import and render unverified."
+  },
+  "limitations": "Different workloads and timing boundaries. Shared host load, cached dependencies, short synthetic media. See README.md."
+}

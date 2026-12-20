@@ -10,7 +10,8 @@
       "@agent-native/design-system-react",
       "@agent-native/agentkit",
       "@agent-native/core-corpus"
-    ]
+    ],
+    ["@agent-native/mod", "an-mod"]
   ],
   "linked": [],
   "access": "public",

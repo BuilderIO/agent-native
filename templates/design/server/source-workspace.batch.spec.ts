@@ -171,6 +171,10 @@ beforeAll(async () => {
   await execute(
     "ALTER TABLE design_files ADD COLUMN IF NOT EXISTS content_operation_revisions TEXT NOT NULL DEFAULT '{}'",
   );
+  // raw-sql-ok: fixed test DDL literal, no interpolation
+  await execute(
+    "CREATE TABLE IF NOT EXISTS design_frame_element_edits (id TEXT PRIMARY KEY, design_id TEXT NOT NULL, frame_id TEXT NOT NULL, target TEXT NOT NULL, edited_by TEXT NOT NULL, edited_at TEXT NOT NULL)",
+  );
   await deleteCollabState("source-batch-table-init");
 });
 

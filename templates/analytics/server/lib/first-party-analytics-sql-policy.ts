@@ -121,6 +121,7 @@ const SAFE_BIGQUERY_FUNCTIONS = new Set([
   "datetime_sub",
   "datetime_trunc",
   "dense_rank",
+  "div",
   "ends_with",
   "first_value",
   "floor",

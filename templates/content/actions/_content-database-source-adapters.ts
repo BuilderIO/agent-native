@@ -3,6 +3,7 @@ import type {
   ContentDatabaseSourceType,
 } from "../shared/api.js";
 import {
+  BUILDER_CMS_MAX_READ_LIMIT,
   readBuilderCmsContentEntries,
   readBuilderCmsModelFields,
   type BuilderCmsReadProgress,
@@ -41,7 +42,7 @@ const builderCmsAdapter: ContentDatabaseSourceAdapter = {
       model: sourceTable,
       fieldPaths: fields.map((field) => `data.${field.name}`),
       maxPages: fullRefresh ? undefined : 1,
-      limit: fullRefresh ? 10_000 : undefined,
+      limit: fullRefresh ? BUILDER_CMS_MAX_READ_LIMIT : undefined,
     });
     return { ...read, fields };
   },
@@ -49,10 +50,10 @@ const builderCmsAdapter: ContentDatabaseSourceAdapter = {
 
 const localTableAdapter: ContentDatabaseSourceAdapter = {
   sourceType: "local-table",
-  async read({ sourceTable, limit, offset }) {
+  async read({ sourceTable, limit, offset, fullRefresh }) {
     const { entries, modelFields: fields } = await readLocalTableEntries(
       sourceTable,
-      { limit, offset },
+      { limit, offset, all: fullRefresh === true },
     );
     return {
       state: "live",

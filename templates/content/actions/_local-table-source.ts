@@ -1,13 +1,12 @@
+import { fail } from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
 import { eq } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
-import type {
-  BuilderCmsModelFieldSummary,
-  DocumentPropertyValue,
-} from "../shared/api.js";
+import type { BuilderCmsModelFieldSummary } from "../shared/api.js";
 import type { BuilderCmsSourceEntry } from "./_builder-cms-source-adapter.js";
 import { getContentDatabaseResponse } from "./_database-utils.js";
+import { localRowValues } from "./_federation-join.js";
 
 const LOCAL_TABLE_SOURCE_READ_LIMIT = 500;
 
@@ -27,35 +26,50 @@ export async function resolveReadableLocalTableSource(
 
 export async function readLocalTableEntries(
   targetDatabaseId: string,
-  options: { limit?: number; offset?: number } = {},
+  options: { limit?: number; offset?: number; all?: boolean } = {},
 ): Promise<{
   entries: BuilderCmsSourceEntry[];
   modelFields: BuilderCmsModelFieldSummary[];
 }> {
   await resolveReadableLocalTableSource(targetDatabaseId);
-  const response = await getContentDatabaseResponse(targetDatabaseId, {
-    limit: options.limit ?? LOCAL_TABLE_SOURCE_READ_LIMIT,
-    offset: options.offset ?? 0,
-  });
-
-  const entries: BuilderCmsSourceEntry[] = response.items.map((item, index) => {
-    const sourceValues: Record<string, DocumentPropertyValue> = {
-      title: item.document.title ?? "",
-    };
-    for (const property of item.properties) {
-      const key = property.definition.id;
-      if (!key) continue;
-      sourceValues[key] = property.value;
+  const read = (offset: number) =>
+    getContentDatabaseResponse(targetDatabaseId, {
+      limit: options.all
+        ? LOCAL_TABLE_SOURCE_READ_LIMIT
+        : (options.limit ?? LOCAL_TABLE_SOURCE_READ_LIMIT),
+      offset,
+    });
+  const response = await read(options.all ? 0 : (options.offset ?? 0));
+  const entries: BuilderCmsSourceEntry[] = [];
+  const ids = new Set<string>();
+  let page = response;
+  for (;;) {
+    for (const item of page.items) {
+      const id = item.document.id;
+      if (ids.has(id))
+        fail("The source changed during the read. Try refreshing again.", {
+          errorCode: "local_source_changed",
+          statusCode: 409,
+        });
+      ids.add(id);
+      entries.push({
+        id,
+        model: targetDatabaseId,
+        title: item.document.title,
+        urlPath: "",
+        updatedAt: item.document.updatedAt,
+        sourceValues: localRowValues(item),
+      });
     }
-    return {
-      id: item.document.id || `local-${index + 1}`,
-      model: targetDatabaseId,
-      title: item.document.title ?? `Row ${index + 1}`,
-      urlPath: "",
-      updatedAt: item.document.updatedAt ?? "",
-      sourceValues,
-    };
-  });
+    if (!options.all || !page.pagination?.hasMore) break;
+    if (!page.items.length || entries.length >= 10000) {
+      fail(
+        "Could not read the entire source within 10,000 rows. Choose a smaller table.",
+        { errorCode: "local_source_incomplete", statusCode: 422 },
+      );
+    }
+    page = await read(entries.length);
+  }
 
   const seen = new Set<string>(["title"]);
   const modelFields: BuilderCmsModelFieldSummary[] = [

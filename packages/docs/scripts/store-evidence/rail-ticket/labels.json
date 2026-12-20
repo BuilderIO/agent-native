@@ -1,0 +1,54 @@
+[
+  {
+    "file": "pass.svg",
+    "dimensions": "0 0 640 360",
+    "textElements": 11,
+    "strings": [
+      "FERN RAIL",
+      "ONE WAY",
+      "Portland",
+      "Seattle",
+      "08:20 AM",
+      "11:50 AM",
+      "COACH",
+      "04",
+      "SEAT",
+      "12A",
+      "Show ticket"
+    ],
+    "fontFamilies": ["Arial"]
+  },
+  {
+    "file": "Figma-pass.svg",
+    "dimensions": "0 0 640 360",
+    "textElements": 0,
+    "strings": [],
+    "fontFamilies": []
+  },
+  {
+    "file": "Figma-text.svg",
+    "dimensions": "0 0 640 360",
+    "textElements": 11,
+    "strings": [
+      "FERN RAIL",
+      "ONE WAY",
+      "Portland",
+      "Seattle",
+      "08:20 AM",
+      "11:50 AM",
+      "COACH",
+      "04",
+      "SEAT",
+      "12A",
+      "Show ticket"
+    ],
+    "fontFamilies": ["Inter"]
+  },
+  {
+    "file": "FigCraft-pass.svg",
+    "dimensions": "0 0 640 360",
+    "textElements": 0,
+    "strings": [],
+    "fontFamilies": []
+  }
+]

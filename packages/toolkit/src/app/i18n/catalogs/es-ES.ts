@@ -1540,6 +1540,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "El proveedor de IA rechazó temporalmente esta solicitud. Esto suele resolverse en menos de un minuto: vuelve a intentarlo.",
   "errorMessages.startNewChat": "Iniciar un chat nuevo",
+  "errorMessages.outOfCreditsUntil":
+    "Te has quedado sin créditos hasta {{time}}. Los mensajes al agente necesitan créditos.",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "Tu espacio de trabajo se ha quedado sin créditos hasta {{time}}. El agente necesita créditos para responder.",
   "errorMessages.addCreditsInBuilder": "Añadir créditos en Builder",
   "feedback.inaccurate": "Impreciso",
   "feedback.keyboardHint": "{{shortcut}} Enter para enviar",

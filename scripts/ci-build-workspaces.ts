@@ -108,6 +108,15 @@ export function selectedPrerenderPackages(
 // The docs site alone takes ~5 min, as long as every other shard combined.
 const SOLO_SHARD_PACKAGE = "@agent-native/docs";
 
+// Dealt first so round-robin gives each shard one; name order put all three on shard 4, 2 min behind the rest.
+const HEAVY_PACKAGES = ["content", "dispatch", "slides"];
+const heavyFirst = (names: readonly string[]) =>
+  [...names].sort(
+    (a, b) =>
+      Number(HEAVY_PACKAGES.includes(b)) - Number(HEAVY_PACKAGES.includes(a)) ||
+      a.localeCompare(b),
+  );
+
 /** Shard 1 builds only the docs site; the rest are dealt across shards 2..n. Without docs, every shard shares the rest. */
 export function shardNames(
   names: readonly string[],
@@ -115,12 +124,11 @@ export function shardNames(
 ): string[] {
   if (shard.total < 2) return [...names].sort();
   if (!names.includes(SOLO_SHARD_PACKAGE))
-    return [...names]
-      .sort()
-      .filter((_, position) => position % shard.total === shard.index - 1);
+    return heavyFirst(names).filter(
+      (_, position) => position % shard.total === shard.index - 1,
+    );
   if (shard.index === 1) return names.filter((n) => n === SOLO_SHARD_PACKAGE);
-  return [...names]
-    .sort()
+  return heavyFirst(names)
     .filter((n) => n !== SOLO_SHARD_PACKAGE)
     .filter((_, position) => position % (shard.total - 1) === shard.index - 2);
 }

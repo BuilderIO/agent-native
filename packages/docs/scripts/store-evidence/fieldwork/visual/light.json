@@ -1,0 +1,32 @@
+[
+  {
+    "file": "light1.jpg",
+    "ms": 716.1,
+    "bytes": 1396635,
+    "sha256": "4fbf15083d9f06573cf0dd5548fa61b26c07a946bb419bd9681a169d342300c3"
+  },
+  {
+    "file": "light2.jpg",
+    "ms": 645.5,
+    "bytes": 1396635,
+    "sha256": "4fbf15083d9f06573cf0dd5548fa61b26c07a946bb419bd9681a169d342300c3"
+  },
+  {
+    "file": "light3.jpg",
+    "ms": 666.7,
+    "bytes": 1396635,
+    "sha256": "4fbf15083d9f06573cf0dd5548fa61b26c07a946bb419bd9681a169d342300c3"
+  },
+  {
+    "file": "light4.jpg",
+    "ms": 653.1,
+    "bytes": 1396635,
+    "sha256": "4fbf15083d9f06573cf0dd5548fa61b26c07a946bb419bd9681a169d342300c3"
+  },
+  {
+    "file": "light5.jpg",
+    "ms": 738.1,
+    "bytes": 1396635,
+    "sha256": "4fbf15083d9f06573cf0dd5548fa61b26c07a946bb419bd9681a169d342300c3"
+  }
+]

@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:04,500
+The first prototype is ready.
+
+2
+00:00:08,000 --> 00:00:12,500
+Open the Atlas workspace.
+
+3
+00:00:16,000 --> 00:00:20,500
+Choose the weekly report.
+
+4
+00:00:24,000 --> 00:00:28,500
+Export the summary as a PDF.
+
+5
+00:00:32,000 --> 00:00:36,500
+Share it at the design review.

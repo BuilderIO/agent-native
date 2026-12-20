@@ -105,6 +105,7 @@ export type DocumentRequestHandler = (
 
 export function createDocumentRequestHandler(
   ServerRouter: ServerRouterComponent,
+  options?: { includeAnalytics?: (pathname: string) => boolean },
 ): DocumentRequestHandler {
   return async function handleDocumentRequest(
     request: Request,
@@ -167,13 +168,13 @@ export function createDocumentRequestHandler(
         buildIdStampScriptTag() +
         documentBuildIdMetaTag() +
         (sessionPath ? getSsrSessionBootstrapScriptTag(sessionPath) : "");
-      return new Response(
-        wrapWithAnalytics(installEarlyHeadScripts(body, headScripts)),
-        {
-          headers: responseHeaders,
-          status: responseStatusCode,
-        },
-      );
+      const shell = installEarlyHeadScripts(body, headScripts);
+      const includeAnalytics =
+        options?.includeAnalytics?.(url.pathname) ?? true;
+      return new Response(includeAnalytics ? wrapWithAnalytics(shell) : shell, {
+        headers: responseHeaders,
+        status: responseStatusCode,
+      });
     } finally {
       clearTimeout(timeoutId);
     }

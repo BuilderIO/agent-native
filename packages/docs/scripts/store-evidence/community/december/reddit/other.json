@@ -1,0 +1,1477 @@
+[
+  {
+    "app": "code-server",
+    "sentiment": "mixed",
+    "topic": "Hosting and access",
+    "summary": "Excited to host code-server for collaborators and a complete remote workflow, but hit Docker limits, repeated GitHub re-authentication and single-user design.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/15lqvyz/anyone_else_hosting_codeserver/",
+    "date": "2023-08-08",
+    "sampledAt": "2026-12-19",
+    "context": "behind HTTPS reverse proxy as reported"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "mixed",
+    "topic": "Git",
+    "summary": "Solved Git re-authentication with an SSH key and reported heavy copy-paste working, while noting multi-user was out of scope by design.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/15lqvyz/anyone_else_hosting_codeserver/jvcb8fd/",
+    "date": "2023-08-08",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "mixed",
+    "topic": "Remote work",
+    "summary": "Ran code-server on a Proxmox Ubuntu VM with Docker and Git added directly, finding no multi-user support.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/15lqvyz/anyone_else_hosting_codeserver/jvc6mlv/",
+    "date": "2023-08-08",
+    "sampledAt": "2026-12-19",
+    "context": "Proxmox VM, non-Docker install"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Remote work",
+    "summary": "Used a similar self-hosted box for all development, testing and Docker work accessed remotely.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/15lqvyz/anyone_else_hosting_codeserver/jvcyo7h/",
+    "date": "2023-08-08",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "mixed",
+    "topic": "Hosting and access",
+    "summary": "Used code-server steadily for about two years for nearly all development, while noting it lacks multi-user and workspace management.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/15lqvyz/anyone_else_hosting_codeserver/jvelux4/",
+    "date": "2023-08-09",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "mixed",
+    "topic": "Language tooling",
+    "summary": "Never got the Python extension fully working: completion worked but import and type errors were not highlighted.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/15lqvyz/anyone_else_hosting_codeserver/kcccfhi/",
+    "date": "2023-12-07",
+    "sampledAt": "2026-12-19",
+    "context": "Python extension in browser editor"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Clipboard",
+    "summary": "Reported copy-paste working fine in both protocols and browsers, suggesting extension interference for failures elsewhere.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/15lqvyz/anyone_else_hosting_codeserver/jvgb27t/",
+    "date": "2023-08-09",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "mixed",
+    "topic": "Hosting and access",
+    "summary": "Worked around Docker and Git limits using a third-party Docker image with mounted SSH keys and an external access gateway.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/15lqvyz/anyone_else_hosting_codeserver/l6upqas/",
+    "date": "2024-06-03",
+    "sampledAt": "2026-12-19",
+    "context": "third-party docker-code-server image, not official image"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Remote work",
+    "summary": "Used code-server all the time from an iPad backed by a powerful server processor.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/15lqvyz/anyone_else_hosting_codeserver/l4k1iw3/",
+    "date": "2024-05-18",
+    "sampledAt": "2026-12-19",
+    "context": "iPad client, powerful server host"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Hosting and access",
+    "summary": "Hosted code-server for public domain reachability while restricting outside access without approval.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/15lqvyz/anyone_else_hosting_codeserver/p137n1k/",
+    "date": "2026-08-01",
+    "sampledAt": "2026-12-19",
+    "context": "localhost-bound with domain gate as reported"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Remote work",
+    "summary": "Developed via browser for a decade, using ChromeOS as a thin client against code-server packaged in a reproducible home-server container.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/19577lf/should_i_selfhost_codeserver/khl7dtj/",
+    "date": "2024-01-12",
+    "sampledAt": "2026-12-19",
+    "context": "home server, authentication proxy in front as reported"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Remote work",
+    "summary": "Kept a local dev machine as primary but used code-server via VPN and browser for code and manifest edits while away.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/19577lf/should_i_selfhost_codeserver/khl23ta/",
+    "date": "2024-01-12",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Found code-server lighter and slightly lower-latency than full remote desktop, with tunnel or VPN access to remote web apps.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/19577lf/should_i_selfhost_codeserver/khl1wg4/",
+    "date": "2024-01-12",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Remote work",
+    "summary": "Used code-server a lot for home-lab tasks away from home and called it pretty useful.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/19577lf/should_i_selfhost_codeserver/khl29uz/",
+    "date": "2024-01-12",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "mixed",
+    "topic": "Extensions",
+    "summary": "Reported some extensions not working in code-server when last checked and recommended an SSH container workflow for feature parity.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/19577lf/should_i_selfhost_codeserver/khl4h79/",
+    "date": "2024-01-12",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Session continuity",
+    "summary": "Self-hosted a Coder setup built on code-server, resuming work from any system including an iPad with working file upload.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/19577lf/should_i_selfhost_codeserver/kho6ucn/",
+    "date": "2024-01-13",
+    "sampledAt": "2026-12-19",
+    "context": "Coder platform hosting code-server workspaces"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "mixed",
+    "topic": "Switching",
+    "summary": "Was very happy with code-server for Docker deployments and development for a while before moving to a colocated server approach.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/19577lf/should_i_selfhost_codeserver/khrcaks/",
+    "date": "2024-01-14",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Remote work",
+    "summary": "Used code-server constantly to visually edit server configs and scripts in place.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/19577lf/should_i_selfhost_codeserver/khl3k6s/",
+    "date": "2024-01-12",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Everyday editing",
+    "summary": "Reported loving self-hosted code-server and reserving the desktop editor mainly for hobby work.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/19577lf/should_i_selfhost_codeserver/khlocjj/",
+    "date": "2024-01-13",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Remote work",
+    "summary": "Found code-server good for editing Docker configuration without SSH into the server.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/19577lf/should_i_selfhost_codeserver/khmljzs/",
+    "date": "2024-01-13",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "negative",
+    "topic": "Usability",
+    "summary": "Found the Docker-hosted browser editor annoying: only server files opened, some edits blocked by permissions, and no clear path to other files.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/19577lf/should_i_selfhost_codeserver/khs2xp2/",
+    "date": "2024-01-14",
+    "sampledAt": "2026-12-19",
+    "context": "Docker install on own server"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "mixed",
+    "topic": "Session continuity",
+    "summary": "Used code-server for years and loved it, frustrated that switching browsers or machines lost open-file, cursor and undo continuity.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/1kmn8yb/codeserver_but_persistent_between_browsers/",
+    "date": "2025-05-14",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "negative",
+    "topic": "Remote development",
+    "summary": "Reported the browser server lacked SSH-to-other-machines support and hoped for a fuller remote experience.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/1kmn8yb/codeserver_but_persistent_between_browsers/msca8gs/",
+    "date": "2025-05-14",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "negative",
+    "topic": "Extensions",
+    "summary": "Reported a blank page when opening the SQLTools extension in code-server.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/1kmn8yb/codeserver_but_persistent_between_browsers/msbir8l/",
+    "date": "2025-05-14",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "mixed",
+    "topic": "Extensions",
+    "summary": "Got SQLTools working eventually after repeated restarts and a host crash, unsure what fixed it.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/1kmn8yb/codeserver_but_persistent_between_browsers/msbsq0i/",
+    "date": "2025-05-14",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Remote work",
+    "summary": "Offloaded development to a Raspberry Pi 5 code-server to avoid a laptop memory upgrade, using a tablet as an occasional thin client.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/1uf16rc/repurposed_pi5_as_a_codeserver_and_it_saved_me/",
+    "date": "2026-06-25",
+    "sampledAt": "2026-12-19",
+    "context": "Raspberry Pi 5 host, laptop and tablet clients"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Remote work",
+    "summary": "Built a Docker code-server workspace adding a full-screen terminal, file browser and visual scheduler beyond stock editing.",
+    "url": "https://www.reddit.com/r/docker/comments/smm4xg/my_coding_environment_in_docker_with_codeserver_a/",
+    "date": "2022-02-07",
+    "sampledAt": "2026-12-19",
+    "context": "custom Docker image with added tools"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "negative",
+    "topic": "Remote work",
+    "summary": "Tried the iPad-against-Pi code-server setup once and found the accumulated friction not fun.",
+    "url": "https://www.reddit.com/r/docker/comments/smm4xg/my_coding_environment_in_docker_with_codeserver_a/hw0wstl/",
+    "date": "2022-02-08",
+    "sampledAt": "2026-12-19",
+    "context": "iPad client, Pi host as context"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Remote work",
+    "summary": "Recalled an old team working daily from tablets against homelab-hosted code-server away from the office.",
+    "url": "https://www.reddit.com/r/docker/comments/smm4xg/my_coding_environment_in_docker_with_codeserver_a/l88uq1p/",
+    "date": "2024-06-12",
+    "sampledAt": "2026-12-19",
+    "context": "tablet clients, homelab host"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Remote work",
+    "summary": "Built a portable Docker Ansible lab using code-server as the browser IDE, reporting seconds-to-start browser-based playbook work.",
+    "url": "https://www.reddit.com/r/ansible/comments/1tiqal7/built_a_dockerized_ansible_lab_with_a/",
+    "date": "2026-05-20",
+    "sampledAt": "2026-12-19",
+    "context": "builder lab; Docker Compose controller plus worker containers"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "positive",
+    "topic": "Remote work",
+    "summary": "Used a phone-hosted code-server over local WiFi, opening it in a tablet browser to code away from their computer.",
+    "url": "https://www.reddit.com/r/vscode/comments/1ntmfvp/remote_vscode_options_which_to_choose/nguyc97/",
+    "date": "2025-09-29",
+    "sampledAt": "2026-12-19",
+    "context": "phone host via UserLAnd, tablet browser client"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "mixed",
+    "topic": "Extensions",
+    "summary": "Compared code-server with desktop VS Code on a Chromebook under Crostini; sideloaded extensions worked, with version lag behind desktop releases.",
+    "url": "https://www.reddit.com/r/Crostini/comments/e6ucut/vscode_vs_codeserver_in_crostini/",
+    "date": "2019-12-06",
+    "sampledAt": "2026-12-19",
+    "context": "Chromebook Crostini, late-2019 builds"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "mixed",
+    "topic": "Extensions",
+    "summary": "Hit broken extensions from the community repo and recommended manually downloading official VSIX files instead.",
+    "url": "https://www.reddit.com/r/Crostini/comments/e6ucut/vscode_vs_codeserver_in_crostini/f9tpnyb/",
+    "date": "2019-12-06",
+    "sampledAt": "2026-12-19",
+    "context": "late-2019 builds"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "negative",
+    "topic": "Extensions",
+    "summary": "Needed official remote-development tools on a shared EC2 host and found code-server lacked main extension support.",
+    "url": "https://www.reddit.com/r/Crostini/comments/e6ucut/vscode_vs_codeserver_in_crostini/f9tac51/",
+    "date": "2019-12-06",
+    "sampledAt": "2026-12-19",
+    "context": "shared EC2 instance, late-2019 builds"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "mixed",
+    "topic": "Debugging",
+    "summary": "Found code-server okay on a VPS for a new small project while the Microsoft .NET debugger was unavailable.",
+    "url": "https://www.reddit.com/r/Crostini/comments/e6ucut/vscode_vs_codeserver_in_crostini/fa04rem/",
+    "date": "2019-12-07",
+    "sampledAt": "2026-12-19",
+    "context": "VPS, late-2019 builds"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "negative",
+    "topic": "Hosting and access",
+    "summary": "Could not deploy a container from inside the Docker-hosted code-server terminal because the compose binary was missing.",
+    "url": "https://www.reddit.com/r/docker/comments/16fvcpq/code_server_docker_container_help/",
+    "date": "2023-09-11",
+    "sampledAt": "2026-12-19",
+    "context": "Docker container on Ubuntu 22.04"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "mixed",
+    "topic": "Reliability",
+    "summary": "Used code-server natively in Termux for months, broke it by deleting a compatibility patch, and restored it by downgrading versions.",
+    "url": "https://www.reddit.com/r/termux/comments/1y9xqmn/months_using_codeserver_in_native_termux_until_i/",
+    "date": "2026-12-01",
+    "sampledAt": "2026-12-19",
+    "context": "Android Termux native install"
+  },
+  {
+    "app": "code-server",
+    "sentiment": "mixed",
+    "topic": "Performance",
+    "summary": "Found code-server lightweight on a low-end Windows laptop via WSL or Ubuntu package, after a native npm install failure resolved via yarn.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/1e18jns/codeserver_low_end_device/",
+    "date": "2024-07-12",
+    "sampledAt": "2026-12-19",
+    "context": "low-end Windows laptop, WSL/Docker and Ubuntu package installs as tested"
+  },
+  {
+    "app": "lapce",
+    "sentiment": "negative",
+    "topic": "Usability",
+    "summary": "Tried Lapce a couple of months earlier and found it feature-lacking, uncomfortable and unpolished compared with established editors.",
+    "url": "https://www.reddit.com/r/rust/comments/1uin0gp/what_do_you_think_about_the_lapce_editor_how_does/ougwe0o/",
+    "date": "2026-06-29",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "lapce",
+    "sentiment": "mixed",
+    "topic": "Reliability",
+    "summary": "Liked Lapce overall but found the Windows version quite unstable a few months earlier and used other editors meanwhile.",
+    "url": "https://www.reddit.com/r/rust/comments/1uin0gp/what_do_you_think_about_the_lapce_editor_how_does/ougzurl/",
+    "date": "2026-06-29",
+    "sampledAt": "2026-12-19",
+    "context": "Windows"
+  },
+  {
+    "app": "lapce",
+    "sentiment": "negative",
+    "topic": "Reliability",
+    "summary": "Wanted Lapce as a daily driver but found too many bugs on the last try.",
+    "url": "https://www.reddit.com/r/rust/comments/1uin0gp/what_do_you_think_about_the_lapce_editor_how_does/ouhqr6j/",
+    "date": "2026-06-29",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "lapce",
+    "sentiment": "mixed",
+    "topic": "Language tooling",
+    "summary": "Tried Lapce a few years earlier with a good Rust experience and had not used it since.",
+    "url": "https://www.reddit.com/r/rust/comments/1uin0gp/what_do_you_think_about_the_lapce_editor_how_does/ouhbuqa/",
+    "date": "2026-06-29",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "lapce",
+    "sentiment": "mixed",
+    "topic": "Language tooling",
+    "summary": "Liked Lapce a lot for Rust but reported rust-analyzer and plugins breaking over time, making it mostly unusable.",
+    "url": "https://www.reddit.com/r/lapce/comments/1ot8fut/is_lapce_already_dead/",
+    "date": "2025-11-10",
+    "sampledAt": "2026-12-19",
+    "context": "Rust / rust-analyzer toolchain"
+  },
+  {
+    "app": "lapce",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Valued Lapce as a snappy, lightweight graphical editor without imposed AI features.",
+    "url": "https://www.reddit.com/r/lapce/comments/1ot8fut/is_lapce_already_dead/nopwknm/",
+    "date": "2025-11-13",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "lapce",
+    "sentiment": "mixed",
+    "topic": "Terminal",
+    "summary": "Got Lapce configured to their liking with no same-mindset alternative, but flagged the built-in terminal and instability concerns.",
+    "url": "https://www.reddit.com/r/lapce/comments/1ot8fut/is_lapce_already_dead/noromro/",
+    "date": "2025-11-14",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "lapce",
+    "sentiment": "mixed",
+    "topic": "Reliability",
+    "summary": "Found Lapce promising but crashed within minutes of developing and judged the UI unintuitive.",
+    "url": "https://www.reddit.com/r/rust/comments/1bbyr9w/rust_bytes_meet_lapce_a_powerful_code_editor/kue7vd6/",
+    "date": "2024-03-11",
+    "sampledAt": "2026-12-19",
+    "context": "early 2024 build"
+  },
+  {
+    "app": "lapce",
+    "sentiment": "mixed",
+    "topic": "Reliability",
+    "summary": "Loved Lapce in concept but reported nonstop crashes and broken newer GUIs.",
+    "url": "https://www.reddit.com/r/rust/comments/1bbyr9w/rust_bytes_meet_lapce_a_powerful_code_editor/kue4ump/",
+    "date": "2024-03-11",
+    "sampledAt": "2026-12-19",
+    "context": "early 2024 build"
+  },
+  {
+    "app": "lapce",
+    "sentiment": "mixed",
+    "topic": "Performance",
+    "summary": "Tried Lapce earlier and found it fast while missing most features considered essential for an IDE-lite workflow.",
+    "url": "https://www.reddit.com/r/programming/comments/10xttc2/lapce_a_modern_open_source_code_editor_in_rust/j7uq87x/",
+    "date": "2023-02-09",
+    "sampledAt": "2026-12-19",
+    "context": "early 2023 build"
+  },
+  {
+    "app": "lapce",
+    "sentiment": "negative",
+    "topic": "Extensions",
+    "summary": "Reported a missing Elixir plugin, broken Vim shift-bracket motions and no open-recent-folder feature.",
+    "url": "https://www.reddit.com/r/programming/comments/10xttc2/lapce_a_modern_open_source_code_editor_in_rust/j7uv012/",
+    "date": "2023-02-09",
+    "sampledAt": "2026-12-19",
+    "context": "early 2023 build"
+  },
+  {
+    "app": "lapce",
+    "sentiment": "mixed",
+    "topic": "Reliability",
+    "summary": "Tried Lapce days earlier and found it lightweight but features unreliable, hoping for stability.",
+    "url": "https://www.reddit.com/r/programming/comments/10xttc2/lapce_a_modern_open_source_code_editor_in_rust/j7uwh0e/",
+    "date": "2023-02-09",
+    "sampledAt": "2026-12-19",
+    "context": "early 2023 build"
+  },
+  {
+    "app": "lapce",
+    "sentiment": "negative",
+    "topic": "Reliability",
+    "summary": "Reported Lapce very buggy and not working on macOS at that time.",
+    "url": "https://www.reddit.com/r/programming/comments/10xttc2/lapce_a_modern_open_source_code_editor_in_rust/l0gyxar/",
+    "date": "2024-04-20",
+    "sampledAt": "2026-12-19",
+    "context": "macOS, 2024"
+  },
+  {
+    "app": "lapce",
+    "sentiment": "mixed",
+    "topic": "Reliability",
+    "summary": "Liked Lapce lightweight feel but found external changes to an open file did not refresh inside Lapce.",
+    "url": "https://www.reddit.com/r/programming/comments/10xttc2/lapce_a_modern_open_source_code_editor_in_rust/m408wjz/",
+    "date": "2024-12-27",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "positive",
+    "topic": "Diff and merge",
+    "summary": "Switched from VS Code over a year earlier; kept VS Code only for diff rendering at first, then stopped launching it once Zed diff improved.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y2ka96/switched_from_vs_code_to_zed_in_just_one_weekend/19t0ofb1a6zcz/",
+    "date": "2026-11-22",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "positive",
+    "topic": "Switching",
+    "summary": "Said they wished they had switched months earlier and credited VS Code as a strong standard-setter before moving.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y2ka96/switched_from_vs_code_to_zed_in_just_one_weekend/19t0q4o6uv2wz/",
+    "date": "2026-11-22",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Diff and merge",
+    "summary": "Reported Zed still lacked a three-way merge editor, which VS Code provided well.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y2ka96/switched_from_vs_code_to_zed_in_just_one_weekend/19t16jhjv8874/",
+    "date": "2026-11-22",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "positive",
+    "topic": "Language tooling",
+    "summary": "Used an agent to tune Python defaults for fast IntelliSense and a terminal shortcut, and reported loving Zed.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y2ka96/switched_from_vs_code_to_zed_in_just_one_weekend/19t0jjshm4dc4/",
+    "date": "2026-11-22",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "mixed",
+    "topic": "Agent tools",
+    "summary": "Uninstalled a bloated VS Code fork after finding agent support in Zed, but had to downgrade an agent version to work around a compaction failure.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y2ka96/switched_from_vs_code_to_zed_in_just_one_weekend/19t0tukw43m2o/",
+    "date": "2026-11-22",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "mixed",
+    "topic": "Extensions",
+    "summary": "Recently switched despite a VS Code-built work setup; stopped using the agent panel, ran CLI agents as terminal tasks, and still missed one capability.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y2ka96/switched_from_vs_code_to_zed_in_just_one_weekend/19t107dei7pfo/",
+    "date": "2026-11-22",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Terminal",
+    "summary": "Stayed on VS Code for now because Zed integrated terminal had no image support.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y2ka96/switched_from_vs_code_to_zed_in_just_one_weekend/19t4yu56xi5qc/",
+    "date": "2026-11-24",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "positive",
+    "topic": "Agent tools",
+    "summary": "Switched a few months earlier and found Zed better in almost everything tried, with AI presence the only bug, neutralized by a disable switch.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y2ka96/switched_from_vs_code_to_zed_in_just_one_weekend/19txr4ffeqo3p/",
+    "date": "2026-12-11",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "mixed",
+    "topic": "Remote development",
+    "summary": "Wanted to leave IntelliJ for lean Zed but kept it because agent work in remote projects executed locally rather than on the remote host.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y2ka96/switched_from_vs_code_to_zed_in_just_one_weekend/19t1vrefyuidd/",
+    "date": "2026-11-23",
+    "sampledAt": "2026-12-19",
+    "context": "remote SSH host effect"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Extensions",
+    "summary": "Still needed VS Code or workarounds for most work because Zed extension API was limited.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y2ka96/switched_from_vs_code_to_zed_in_just_one_weekend/19t5n0mdu2hdw/",
+    "date": "2026-11-25",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "mixed",
+    "topic": "Diff and merge",
+    "summary": "Used Zed as daily editor over VS Code yet kept using VS Code diff command for side-by-side diffs.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1p7aw3c/goodbye_vs_code_hello_zed/nqwryeu/",
+    "date": "2025-11-26",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "mixed",
+    "topic": "Performance",
+    "summary": "Left VS Code after saves and formatting lagged for minutes; Zed was much faster after lint setup, though servers occasionally needed restarts.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1p7aw3c/goodbye_vs_code_hello_zed/nqwxr6i/",
+    "date": "2025-11-26",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Switching",
+    "summary": "Tried Zed for a while before returning to Emacs as the more comfortable editor.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1p7aw3c/goodbye_vs_code_hello_zed/nqwty6d/",
+    "date": "2025-11-26",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "mixed",
+    "topic": "Diff and merge",
+    "summary": "Continuously swapped between VS Code and Zed, judging VS Code code review setup unparalleled.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1p7aw3c/goodbye_vs_code_hello_zed/nqwpgi7/",
+    "date": "2025-11-26",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "mixed",
+    "topic": "Language tooling",
+    "summary": "Would commit to Zed if Biome behaved as in VS Code; found import organization differed between editors despite shared config.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1p7aw3c/goodbye_vs_code_hello_zed/nqwjbbh/",
+    "date": "2025-11-26",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Git",
+    "summary": "Tried Zed most weeks but could not move over: Git commit and partial-staging support was incomplete and Biome worked worse than in VS Code.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1p7aw3c/goodbye_vs_code_hello_zed/nrp2v4w/",
+    "date": "2025-12-01",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Language tooling",
+    "summary": "Missed VS Code-style internal linking from ESLint and TypeScript diagnostics in Zed.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1p7aw3c/goodbye_vs_code_hello_zed/nqwqopn/",
+    "date": "2025-11-26",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "mixed",
+    "topic": "Performance",
+    "summary": "Credited Zed with redefining IDE performance expectations while noting missing features and reserving JetBrains for large refactors.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1p7aw3c/goodbye_vs_code_hello_zed/nqyibu5/",
+    "date": "2025-11-26",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Debugging",
+    "summary": "Named the missing Run button as a key missing feature in Zed.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1p7aw3c/goodbye_vs_code_hello_zed/nqx4er6/",
+    "date": "2025-11-26",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "mixed",
+    "topic": "Extensions",
+    "summary": "Used Zed mainly when VS Code configuration failed; judged it fast but not a replacement without a large plugin ecosystem.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1p7aw3c/goodbye_vs_code_hello_zed/nqzib60/",
+    "date": "2025-11-27",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "positive",
+    "topic": "Switching",
+    "summary": "Used up to three editors by task, choosing Zed for AI work on relatively structured projects.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1p7aw3c/goodbye_vs_code_hello_zed/nqwnlgg/",
+    "date": "2025-11-26",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Saw no feature difference from VS Code but found Zed faster, and would return to VS Code without issue if Zed disappeared.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y3f35u/is_it_worth_to_switch_from_vs_code_to_zed/19t2dxbcgbwv5/",
+    "date": "2026-11-23",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "mixed",
+    "topic": "Vim and navigation",
+    "summary": "Chose Zed for native Helix mode after a broken VS Code approximation, but missed detaching tabs or panels across three screens.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y3f35u/is_it_worth_to_switch_from_vs_code_to_zed/19t2idtgcip0j/",
+    "date": "2026-11-23",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "mixed",
+    "topic": "Performance",
+    "summary": "Called Zed a no-brainer for Alpine remote SSH alone, while listing more bugs, a hard-to-write extension architecture and an auto-hiding menu bar as costs.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y3f35u/is_it_worth_to_switch_from_vs_code_to_zed/19t2qkwknmbkz/",
+    "date": "2026-11-23",
+    "sampledAt": "2026-12-19",
+    "context": "remote SSH on Alpine/musl"
+  },
+  {
+    "app": "zed",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Preferred Zed as faster and easier to maintain than VS Code plus extensions on limited-memory hardware.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y3f35u/is_it_worth_to_switch_from_vs_code_to_zed/19t2jg27ran8k/",
+    "date": "2026-11-23",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "mixed",
+    "topic": "Extensions",
+    "summary": "Did most work in Zed but kept VS Code for a time-saving competitive programming extension.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y3f35u/is_it_worth_to_switch_from_vs_code_to_zed/19t2f9z6mz6sl/",
+    "date": "2026-11-23",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "positive",
+    "topic": "Switching",
+    "summary": "Reported a week into a deliberate switch that Zed worked fine with a cautious no-extensions approach.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y3f35u/is_it_worth_to_switch_from_vs_code_to_zed/19t2kqao1tjxc/",
+    "date": "2026-11-23",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Reliability",
+    "summary": "Kept hitting bugs across needed features and repeatedly returned to other editors after brief retries.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y3f35u/is_it_worth_to_switch_from_vs_code_to_zed/19t2kqmnia61x/",
+    "date": "2026-11-23",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Language tooling",
+    "summary": "Used Zed for months before returning to VS Code, citing an unstable PHP language server as unusable.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y3f35u/is_it_worth_to_switch_from_vs_code_to_zed/19t2r9xnxhdet/",
+    "date": "2026-11-23",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Ditched VS Code for a much faster, less bloated Zed and called it a good decision for their team.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y3f35u/is_it_worth_to_switch_from_vs_code_to_zed/19t2wey2qryud/",
+    "date": "2026-11-23",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Extensions",
+    "summary": "Spent an hour setting up Zed then found snippet variables unsupported, which VS Code and Sublime provided.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y3f35u/is_it_worth_to_switch_from_vs_code_to_zed/19t3e5965ek9s/",
+    "date": "2026-11-24",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "mixed",
+    "topic": "Extensions",
+    "summary": "Wanted to switch but found Zed extensions limited, requiring separate apps where VS Code extensions had sufficed.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y3f35u/is_it_worth_to_switch_from_vs_code_to_zed/19t4bm0k0duea/",
+    "date": "2026-11-24",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "positive",
+    "topic": "Everyday editing",
+    "summary": "Used Zed as a fast Notepad replacement on Windows and Mac, valuing tabs and Markdown rendering.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y3f35u/is_it_worth_to_switch_from_vs_code_to_zed/19t4lp609yyas/",
+    "date": "2026-11-24",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Notebooks",
+    "summary": "As a data scientist, reported missing stable notebook support, image and PDF viewing, and Python environment management kept them from switching.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y3f35u/is_it_worth_to_switch_from_vs_code_to_zed/19t9kx2egawip/",
+    "date": "2026-11-27",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "positive",
+    "topic": "Switching",
+    "summary": "Switched months earlier without regrets, faster overall, and worked around missing in-editor diagram and PDF features.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y3f35u/is_it_worth_to_switch_from_vs_code_to_zed/19t2qi669m6g5/",
+    "date": "2026-11-23",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Remote development",
+    "summary": "Stayed on VS Code citing missing remote devcontainer support as experienced, no proper CMake configuration, and monorepo strengths.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1y3f35u/is_it_worth_to_switch_from_vs_code_to_zed/19t2ruz1cwpwk/",
+    "date": "2026-11-23",
+    "sampledAt": "2026-12-19",
+    "context": "remote SSH and devcontainer as reported by commenter"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Everyday editing",
+    "summary": "Retried Zed every few months and found missing basic features disqualifying even for plain text editing.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19rrw9fuhpazm/",
+    "date": "2026-10-28",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "mixed",
+    "topic": "Usability",
+    "summary": "Liked Zed speed but it did not fit a design workflow needing an in-workspace browser panel.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19rrpje9vplnl/",
+    "date": "2026-10-28",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "positive",
+    "topic": "Usability",
+    "summary": "Found Zed easy to set up for script-based project builds without a complicated workflow.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19rrmgxfotzhh/",
+    "date": "2026-10-28",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Extensions",
+    "summary": "Found Zed extensions very limited and speed alone not enough to be good.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19rrg86hsy1np/",
+    "date": "2026-10-28",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Switching",
+    "summary": "Judged Zed a more advanced text editor than an IDE and not an acceptable VS Code replacement yet.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19rrgo0bwb5k4/",
+    "date": "2026-10-28",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Git",
+    "summary": "Liked much about Zed but could not get used to its Git panel.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19s431jxprtuo/",
+    "date": "2026-11-04",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Debugging",
+    "summary": "Checked Zed a few months earlier and found no test runner or Jupyter support.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19rritjbprylg/",
+    "date": "2026-10-28",
+    "sampledAt": "2026-12-19",
+    "context": "comparison host was VSCodium, excluded from VS Code sample"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Agent tools",
+    "summary": "Retried Zed and found the agent UI hid its plan output and the debugger finicky, then returned to terminal tools.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19rsfpgqzze1u/",
+    "date": "2026-10-28",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "mixed",
+    "topic": "Performance",
+    "summary": "Preferred Zed over heavy VS Code for their needs, with Linux font alias and brief freeze issues.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19ru29t428r1f/",
+    "date": "2026-10-29",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "mixed",
+    "topic": "Performance",
+    "summary": "Still used Zed daily but reported memory eating over long multi-agent threads even with 96GB RAM.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19rvnfaria02p/",
+    "date": "2026-10-30",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "mixed",
+    "topic": "Extensions",
+    "summary": "Liked using Zed while missing official Flutter and Dioxus extensions found elsewhere.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19rz62cdnbc2o/",
+    "date": "2026-11-01",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Usability",
+    "summary": "Kept on VS Code by missing HTML preview, a very slow terminal and menu friction in Zed.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19s07l853vaar/",
+    "date": "2026-11-02",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "zed",
+    "sentiment": "negative",
+    "topic": "Usability",
+    "summary": "Retried Zed repeatedly but uninstalled after agent panel and Claude connection friction.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19rrga0n558te/",
+    "date": "2026-10-28",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Debugging",
+    "summary": "Found VS Code run buttons inconsistent and duplicative across language and runner extensions, and was waiting for Zed maturity before switching.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1p7aw3c/goodbye_vs_code_hello_zed/nqxdaq7/",
+    "date": "2025-11-26",
+    "sampledAt": "2026-12-19",
+    "context": "cross-editor comparison; VS Code extensions"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "positive",
+    "topic": "Session continuity",
+    "summary": "Found VS Code good enough on speed and stability after Electron improvements, with reliable session recovery.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19rrw9fuhpazm/",
+    "date": "2026-10-28",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "mixed",
+    "topic": "Performance",
+    "summary": "Used both editors; found VS Code memory-heavy and reduced a self-stripped fork from 1200MB to 400MB.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19rrmgxfotzhh/",
+    "date": "2026-10-28",
+    "sampledAt": "2026-12-19",
+    "context": "self-stripped fork, not stock VS Code"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "mixed",
+    "topic": "Extensions",
+    "summary": "Valued VS Code extensibility as near-IDE for some languages while acknowledging memory use and slower web foundation.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19rrg86hsy1np/",
+    "date": "2026-10-28",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Preferred VS Code as a frontend with faster linting in Bun and Vite projects and snappy Go experience.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19rry4a9p70th/",
+    "date": "2026-10-28",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "positive",
+    "topic": "Extensions",
+    "summary": "Chose VS Code always, judging another editor nowhere near it on tooling, extensions and customisation.",
+    "url": "https://www.reddit.com/r/ZedEditor/comments/1xhcv0v/vscode_vs_zed/19rscv8gvmmzl/",
+    "date": "2026-10-28",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Vim and navigation",
+    "summary": "Found the VS Code Vim plugin slow and laggy under load, with search failing on large files.",
+    "url": "https://www.reddit.com/r/vscode/comments/1thib4i/i_still_dont_understand_the_hype_around_zed_over/omnjmaa/",
+    "date": "2026-05-19",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Performance",
+    "summary": "Returned to VS Code from a smoother alternative yet reported 20-second saves with many extensions.",
+    "url": "https://www.reddit.com/r/vscode/comments/1thib4i/i_still_dont_understand_the_hype_around_zed_over/omnjfcj/",
+    "date": "2026-05-19",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "mixed",
+    "topic": "Everyday editing",
+    "summary": "Mostly .NET-focused, found VS Code impressive for its web basis but quickly reached limits on huge CSVs and .NET projects.",
+    "url": "https://www.reddit.com/r/vscode/comments/1thib4i/i_still_dont_understand_the_hype_around_zed_over/omo5uoe/",
+    "date": "2026-05-19",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "mixed",
+    "topic": "Performance",
+    "summary": "Reported high RAM use as the only issue, judging VS Code fast enough to stay.",
+    "url": "https://www.reddit.com/r/vscode/comments/1thib4i/i_still_dont_understand_the_hype_around_zed_over/omq2158/",
+    "date": "2026-05-19",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Performance",
+    "summary": "Long-time VS Code user for Go and Python reported recent slowness even with basic extensions.",
+    "url": "https://www.reddit.com/r/vscode/comments/1thib4i/i_still_dont_understand_the_hype_around_zed_over/omv27o9/",
+    "date": "2026-05-20",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Agent tools",
+    "summary": "Criticized rushed AI feature additions driven by Copilot monetization, contrasting slower language-server pain shared by editors.",
+    "url": "https://www.reddit.com/r/vscode/comments/1thib4i/i_still_dont_understand_the_hype_around_zed_over/omna50a/",
+    "date": "2026-05-19",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Performance",
+    "summary": "Reported VS Code unusable on a company project despite high-end hardware, needing hourly reloads and reaching 18GB RAM.",
+    "url": "https://www.reddit.com/r/vscode/comments/1thib4i/i_still_dont_understand_the_hype_around_zed_over/ori77ql/",
+    "date": "2026-06-13",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Vim and navigation",
+    "summary": "Found Vim motions painful in VS Code compared with a native modal alternative.",
+    "url": "https://www.reddit.com/r/vscode/comments/1thib4i/i_still_dont_understand_the_hype_around_zed_over/omodl7p/",
+    "date": "2026-05-19",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "mixed",
+    "topic": "Performance",
+    "summary": "Mobile developer who found VS Code a great editor overall but waited seconds for IntelliSense and problem diagnostics at analysis startup, suspecting Flutter and Dart extensions.",
+    "url": "https://www.reddit.com/r/vscode/comments/1qwiwep/vscode_is_unbearably_slow/",
+    "date": "2026-02-05",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "mixed",
+    "topic": "Performance",
+    "summary": "Reported paste-hook friction and Copilot-related typing lag that eased but did not disappear after snoozing suggestions.",
+    "url": "https://www.reddit.com/r/vscode/comments/1qwiwep/vscode_is_unbearably_slow/o3pip00/",
+    "date": "2026-02-05",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Compared VS Code with Cursor, Antigravity and Trae on the same project and found stock VS Code fastest, never noticing slowness.",
+    "url": "https://www.reddit.com/r/vscode/comments/1qwiwep/vscode_is_unbearably_slow/o3umney/",
+    "date": "2026-02-06",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "positive",
+    "topic": "Language tooling",
+    "summary": "Enjoyed VS Code because IntelliSense immediately showed a function declared in an unsaved header file.",
+    "url": "https://www.reddit.com/r/vscode/comments/1qwiwep/vscode_is_unbearably_slow/o3q41rz/",
+    "date": "2026-02-05",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Reported performance restored after disabling all AI extensions.",
+    "url": "https://www.reddit.com/r/vscode/comments/1qwiwep/vscode_is_unbearably_slow/o3vrh43/",
+    "date": "2026-02-06",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "positive",
+    "topic": "Remote development",
+    "summary": "Kept on VS Code for HPC work because Remote-SSH gave instantaneous file browsing, editing and live log tailing compared with sshfs mounts.",
+    "url": "https://www.reddit.com/r/kde/comments/1yckdhk/trying_to_switch_from_vs_code_to_kate_for_phd/",
+    "date": "2026-12-04",
+    "sampledAt": "2026-12-19",
+    "context": "university HPC cluster remote host"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "mixed",
+    "topic": "Usability",
+    "summary": "Used VS Code as a daily driver for a year after a decade of Vim; valued panel Git, debugger and clickable references, then returned to Vim when reading became the main job.",
+    "url": "https://www.reddit.com/r/commandline/comments/1u8fy60/after_a_decade_of_the_terminal_i_tried_an_ide_for/",
+    "date": "2026-06-17",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Reliability",
+    "summary": "Reported feeling lost under company-mandated VS Code use and hitting freezes where keypresses stopped updating the file.",
+    "url": "https://www.reddit.com/r/commandline/comments/1u8fy60/after_a_decade_of_the_terminal_i_tried_an_ide_for/osakttm/",
+    "date": "2026-06-18",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "mixed",
+    "topic": "Agent tools",
+    "summary": "As a TypeScript developer who had moved through Sublime to VS Code, reported struggling with agent-era context switching despite Zen mode and switched away.",
+    "url": "https://www.reddit.com/r/commandline/comments/1u8fy60/after_a_decade_of_the_terminal_i_tried_an_ide_for/osb59eo/",
+    "date": "2026-06-18",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Usability",
+    "summary": "Reported inconsistent keyboard shortcuts across VS Code editor tabs versus other text widgets such as commit, search and AI chat inputs.",
+    "url": "https://www.reddit.com/r/commandline/comments/1u8fy60/after_a_decade_of_the_terminal_i_tried_an_ide_for/osc3fth/",
+    "date": "2026-06-18",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Usability",
+    "summary": "Lifetime terminal user judged VS Code added nothing over a small Vim and tmux setup, citing screen widget clutter.",
+    "url": "https://www.reddit.com/r/commandline/comments/1u8fy60/after_a_decade_of_the_terminal_i_tried_an_ide_for/19ta289jbgg1s/",
+    "date": "2026-11-27",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "mixed",
+    "topic": "Performance",
+    "summary": "Long-time VS Code user who used Cursor for its tab completion and inline chat, returned to VS Code, yet judged it heavy and bloated for common actions at roughly 1GB memory use.",
+    "url": "https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/",
+    "date": "2026-07-28",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Performance",
+    "summary": "Left VS Code over resource use and startup time for quick markdown and script tasks, despite another editor freezing on large files.",
+    "url": "https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/p0cv0om/",
+    "date": "2026-07-28",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "positive",
+    "topic": "Usability",
+    "summary": "Tried an alternative for a week and crawled back to VS Code, preferring its vertical Activity Bar and multi-root workspace support for monorepos.",
+    "url": "https://www.reddit.com/r/Frontend/comments/1v9207h/anybody_here_using_zed_as_their_daily_driver/p0bm9dz/",
+    "date": "2026-07-28",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Performance",
+    "summary": "Reported VS Code showing an extreme memory figure after waking a sleeping Mac, draining the battery.",
+    "url": "https://www.reddit.com/r/vscode/comments/1l41uk2/why_is_vscode_using_that_much_ram/",
+    "date": "2025-06-05",
+    "sampledAt": "2026-12-19",
+    "context": "Insiders build as reported"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Performance",
+    "summary": "Reported the same memory issue in Go development, attributing it to the language server.",
+    "url": "https://www.reddit.com/r/vscode/comments/1l41uk2/why_is_vscode_using_that_much_ram/mw5fal7/",
+    "date": "2025-06-05",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Performance",
+    "summary": "Hit the same memory problem on a 32GB machine where VS Code process explorer did not explain system-reported allocation.",
+    "url": "https://www.reddit.com/r/vscode/comments/1l41uk2/why_is_vscode_using_that_much_ram/mw9qvq1/",
+    "date": "2025-06-06",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Performance",
+    "summary": "After experiencing the same issue, started using Neovim and GoLand instead.",
+    "url": "https://www.reddit.com/r/vscode/comments/1l41uk2/why_is_vscode_using_that_much_ram/mwb6dao/",
+    "date": "2025-06-06",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Agent tools",
+    "summary": "Attributed sluggish behavior starting this year to AI features and hidden background processes.",
+    "url": "https://www.reddit.com/r/vscode/comments/1l41uk2/why_is_vscode_using_that_much_ram/mwgtl4p/",
+    "date": "2025-06-07",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "positive",
+    "topic": "Everyday editing",
+    "summary": "Valued VS Code as an always-good general tool even when rarely the best specialist choice.",
+    "url": "https://www.reddit.com/r/learnprogramming/comments/1s5tibn/is_there_any_reason_to_still_use_vs_code_now_that/ocx17yt/",
+    "date": "2026-03-28",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "positive",
+    "topic": "Remote development",
+    "summary": "Used VS Code for container development, Remote-SSH, multi-file SSH work and most frontend and backend work except C#.",
+    "url": "https://www.reddit.com/r/learnprogramming/comments/1s5tibn/is_there_any_reason_to_still_use_vs_code_now_that/ocx3v5b/",
+    "date": "2026-03-28",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "positive",
+    "topic": "Agent tools",
+    "summary": "Reported Claude Max with VS Code working much better than a previously used fork editor.",
+    "url": "https://www.reddit.com/r/CursorAI/comments/1xx0qpy/quitting_cursor_but_where_do_you_migrate_to/19sq3iskovb7o/",
+    "date": "2026-11-16",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "mixed",
+    "topic": "Agent tools",
+    "summary": "Preferred the VS Code Copilot harness for curated, reviewed changes and debugging coworking, while finding it slightly worse for long tasks than the CLI.",
+    "url": "https://www.reddit.com/r/GithubCopilot/comments/1vf3ceu/vs_code_vs_copilot_app_vs_cli/p1m02cm/",
+    "date": "2026-08-04",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "negative",
+    "topic": "Agent tools",
+    "summary": "Found the VS Code Copilot version much slower than CLI and app alternatives.",
+    "url": "https://www.reddit.com/r/GithubCopilot/comments/1vf3ceu/vs_code_vs_copilot_app_vs_cli/p1w13i4/",
+    "date": "2026-08-05",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "positive",
+    "topic": "Agent tools",
+    "summary": "Valued selecting a code section in VS Code and directing the AI to refactor exactly those lines.",
+    "url": "https://www.reddit.com/r/GithubCopilot/comments/1vf3ceu/vs_code_vs_copilot_app_vs_cli/p1lusde/",
+    "date": "2026-08-04",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "vscode",
+    "sentiment": "positive",
+    "topic": "Everyday editing",
+    "summary": "Reported using VS Code for all coding tasks and a separate app only for non-coding work.",
+    "url": "https://www.reddit.com/r/GithubCopilot/comments/1vf3ceu/vs_code_vs_copilot_app_vs_cli/p21t81x/",
+    "date": "2026-08-06",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "miro",
+    "sentiment": "negative",
+    "topic": "Hosting and cost",
+    "summary": "Wanted to switch away from cloud hosting and subscription terms.",
+    "url": "https://www.reddit.com/r/selfhosted/comments/1jtjtj3/b2b_replacing_miro_with_excalidraw_feasible/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "miro",
+    "sentiment": "positive",
+    "topic": "Diagramming",
+    "summary": "Found the editor adequate for the diagrams they made.",
+    "url": "https://www.reddit.com/r/ExperiencedDevs/comments/1bei9xv/what_tool_do_you_use_to_make_diagramsschemas/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "miro",
+    "sentiment": "mixed",
+    "topic": "Performance",
+    "summary": "Valued collaboration but found the editor slow.",
+    "url": "https://www.reddit.com/r/ExperiencedDevs/comments/1bei9xv/what_tool_do_you_use_to_make_diagramsschemas/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "miro",
+    "sentiment": "positive",
+    "topic": "Collaboration",
+    "summary": "Tried moving to FigJam but found the tradeoffs too large.",
+    "url": "https://www.reddit.com/r/ProductManagement/comments/17egx8n/pms_which_whiteboarding_tools_are_you_using_and/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "miro",
+    "sentiment": "positive",
+    "topic": "Templates",
+    "summary": "Preferred the template variety for planning and workshops.",
+    "url": "https://www.reddit.com/r/ProductManagement/comments/17egx8n/pms_which_whiteboarding_tools_are_you_using_and/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "miro",
+    "sentiment": "positive",
+    "topic": "Presentations",
+    "summary": "Received positive feedback when presenting directly from a board.",
+    "url": "https://www.reddit.com/r/ProductManagement/comments/11ykq01/tool_talk_do_you_use_figmafigjam_or_miro/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "miro",
+    "sentiment": "mixed",
+    "topic": "Collaboration",
+    "summary": "Enjoyed the board but found FigJam more practical alongside Figma.",
+    "url": "https://www.reddit.com/r/ProductManagement/comments/11ykq01/tool_talk_do_you_use_figmafigjam_or_miro/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "miro",
+    "sentiment": "mixed",
+    "topic": "Templates",
+    "summary": "Liked the tools and shapes but ran into free plan board limits.",
+    "url": "https://www.reddit.com/r/ProductManagement/comments/11ykq01/tool_talk_do_you_use_figmafigjam_or_miro/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "miro",
+    "sentiment": "positive",
+    "topic": "Performance",
+    "summary": "Reported faster work than with Mural during a team exercise.",
+    "url": "https://www.reddit.com/r/ProductManagement/comments/11ykq01/tool_talk_do_you_use_figmafigjam_or_miro/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "excalidraw",
+    "sentiment": "mixed",
+    "topic": "Sketching",
+    "summary": "Found the Obsidian integration useful for sketches but disliked the interface and AI features.",
+    "url": "https://www.reddit.com/r/ObsidianMD/comments/1yn1q3p/alternative_to_excalidraw_for_use_in_obsidian_not/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "excalidraw",
+    "sentiment": "negative",
+    "topic": "File export",
+    "summary": "Reported saving and high-resolution export problems on large tutoring boards.",
+    "url": "https://www.reddit.com/r/TechNook/comments/1xhiimg/excalidraw_vs_eraser_vs_miro_what_do_you_use_to/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "excalidraw",
+    "sentiment": "positive",
+    "topic": "Sketching",
+    "summary": "Used sketches in slide decks and Confluence and shared a whiteboard on Zoom.",
+    "url": "https://www.reddit.com/r/ExperiencedDevs/comments/1bei9xv/what_tool_do_you_use_to_make_diagramsschemas/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "excalidraw",
+    "sentiment": "positive",
+    "topic": "Usability",
+    "summary": "Found the interface simple and easy to use.",
+    "url": "https://www.reddit.com/r/ProductManagement/comments/17egx8n/pms_which_whiteboarding_tools_are_you_using_and/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "mermaid",
+    "sentiment": "mixed",
+    "topic": "Styling",
+    "summary": "Found suitable diagram types but struggled with styling.",
+    "url": "https://www.reddit.com/r/ObsidianMD/comments/1yn1q3p/alternative_to_excalidraw_for_use_in_obsidian_not/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "mermaid",
+    "sentiment": "positive",
+    "topic": "Text editing",
+    "summary": "Preferred scripting diagrams over manual drawing for many tasks.",
+    "url": "https://www.reddit.com/r/ExperiencedDevs/comments/1bei9xv/what_tool_do_you_use_to_make_diagramsschemas/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "mermaid",
+    "sentiment": "positive",
+    "topic": "Version control",
+    "summary": "Stored database diagrams in Markdown alongside schema changes.",
+    "url": "https://www.reddit.com/r/ExperiencedDevs/comments/1bei9xv/what_tool_do_you_use_to_make_diagramsschemas/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "mermaid",
+    "sentiment": "positive",
+    "topic": "Version control",
+    "summary": "Used native support in an Azure DevOps wiki.",
+    "url": "https://www.reddit.com/r/ExperiencedDevs/comments/1bei9xv/what_tool_do_you_use_to_make_diagramsschemas/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "mermaid",
+    "sentiment": "mixed",
+    "topic": "Text editing",
+    "summary": "Liked fast diagram creation but moved detailed work to Miro.",
+    "url": "https://www.reddit.com/r/ExperiencedDevs/comments/1bei9xv/what_tool_do_you_use_to_make_diagramsschemas/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "mermaid",
+    "sentiment": "negative",
+    "topic": "Agent tools",
+    "summary": "Reported disappointing results creating diagrams with Claude Code.",
+    "url": "https://www.reddit.com/r/ClaudeCode/comments/1xawhaa/whats_the_best_way_to_create_diagrams_with_claude/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "mermaid",
+    "sentiment": "positive",
+    "topic": "Version control",
+    "summary": "Valued GitHub rendering and version history.",
+    "url": "https://www.reddit.com/r/bioinformatics/comments/1rcxyvg/what_tool_do_you_recommend_for_diagramming_a/",
+    "sampledAt": "2026-12-19"
+  },
+  {
+    "app": "mermaid",
+    "sentiment": "positive",
+    "topic": "Text editing",
+    "summary": "Found the syntax approachable and the output usable.",
+    "url": "https://www.reddit.com/r/foss/comments/1ygvokc/trying_to_draw_a_flowchart_or_diagram_without/",
+    "sampledAt": "2026-12-19"
+  }
+]

@@ -240,6 +240,8 @@ const database = {
   sourceMatchedOn: "As páginas são combinadas por {{field}}.",
   sourceMatchedOnIgnoringCase:
     "As páginas são combinadas por {{field}}, ignorando maiúsculas.",
+  sourceAmbiguousMatch:
+    "Algumas células estão vazias porque várias linhas de origem correspondem. Verifique se há duplicatas no campo de correspondência.",
   sourceMatchedOnCustom:
     "As páginas são combinadas por {{field}} com uma regra própria.",
   sourceUnlinkKeepsPages:

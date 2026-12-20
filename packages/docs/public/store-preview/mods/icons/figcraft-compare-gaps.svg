@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+  <linearGradient id="bg" x1=".2" x2=".74" y2="1"><stop offset="0%" stop-color="#83ddff"/><stop offset="50%" stop-color="#4d76df"/><stop offset="100%" stop-color="#302669"/></linearGradient>
+  <linearGradient id="paper" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#dfebff"/></linearGradient>
+  <linearGradient id="glass" x2="0" y2="1"><stop offset="0%" stop-color="#b9ffff"/><stop offset="50%" stop-color="#55ded9"/><stop offset="100%" stop-color="#159dd6"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <rect x="7" y="16" width="14" height="38" rx="4" fill="#171b48" opacity=".22"/>
+  <rect x="7" y="13" width="14" height="38" rx="4" fill="url(#glass)"/>
+  <rect x="43" y="16" width="14" height="38" rx="4" fill="#171b48" opacity=".22"/>
+  <rect x="43" y="13" width="14" height="38" rx="4" fill="url(#paper)"/>
+  <path fill="none" d="M26 31H38M30 26L25 31L30 36M34 26L39 31L34 36" stroke="#fff6ba" stroke-width="3"/>
+  <path fill="#fff" d="M24 12H40L32 20Z"/>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
+</svg>

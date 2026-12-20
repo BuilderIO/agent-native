@@ -1,0 +1,75 @@
+import { launch, open } from "./guest.mjs";
+import fs from "node:fs";
+const b = await launch();
+try {
+  for (const file of process.argv.slice(2)) {
+    const g = file.endsWith("xlsx"),
+      d = file.endsWith("pptx"),
+      id = g ? "gridcraft" : d ? "deckcraft" : "wordcraft";
+    for (const stage of ["imported", "reopened"]) {
+      const p = await open(b, id),
+        wait = (n = 180) => p.waitForTimeout(n),
+        key = (k) => p.keyboard.press(k),
+        click = async (x, y) => {
+          await p.mouse.click(x, y);
+          await wait();
+        },
+        shot = async (s) =>
+          p.screenshot({ path: "shots/" + file + "." + s + ".png" });
+      async function save(s) {
+        const download = p
+          .waitForEvent("download", { timeout: 4000 })
+          .catch(() => null);
+        if (d) {
+          for (const xy of [
+            [31, 51],
+            [64, 396],
+            [300, 222],
+            [540, 584],
+          ])
+            await click(...xy);
+        } else await key("Meta+s");
+        const a = await download;
+        if (!a || !a.suggestedFilename().endsWith(file.slice(-5)))
+          throw Error("download " + a?.suggestedFilename());
+        await a.saveAs(s + "/" + file);
+        await wait();
+      }
+      try {
+        await wait(1300);
+        await p.evaluate(() => delete window.showSaveFilePicker);
+        const c = p.waitForEvent("filechooser");
+        await key("Meta+o");
+        await (
+          await c
+        ).setFiles((stage == "imported" ? "inputs/" : "saved/") + file);
+        await wait(690);
+        await shot(stage);
+        await save(stage);
+        if (stage == "imported") {
+          if (g) {
+            await click(320, 402);
+            await p.keyboard.type("158", { delay: 80 });
+            await key("Enter");
+          } else if (d) {
+            await click(26, 61);
+            await click(120, 350);
+            await key("Delete");
+          } else await p.keyboard.type("Final ", { delay: 45 });
+          await wait(300);
+          await shot("edited");
+          await save("saved");
+        }
+        console.log(file, stage, "ok");
+      } catch (e) {
+        await shot("error");
+        console.log(file, stage, e.message.slice(0, 120));
+        break;
+      } finally {
+        await p.context().close();
+      }
+    }
+  }
+} finally {
+  await b.close();
+}

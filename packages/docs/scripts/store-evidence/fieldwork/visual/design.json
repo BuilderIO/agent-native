@@ -1,0 +1,32 @@
+[
+  {
+    "file": "design1.pdf",
+    "ms": 205.9,
+    "bytes": 1284194,
+    "sha256": "fb6a505b468ed8dcf39db7728be670d2de099a06a3ed43758ff911d36c29d59b"
+  },
+  {
+    "file": "design2.pdf",
+    "ms": 157.1,
+    "bytes": 1284194,
+    "sha256": "fb6a505b468ed8dcf39db7728be670d2de099a06a3ed43758ff911d36c29d59b"
+  },
+  {
+    "file": "design3.pdf",
+    "ms": 158.8,
+    "bytes": 1284194,
+    "sha256": "fb6a505b468ed8dcf39db7728be670d2de099a06a3ed43758ff911d36c29d59b"
+  },
+  {
+    "file": "design4.pdf",
+    "ms": 155.8,
+    "bytes": 1284194,
+    "sha256": "fb6a505b468ed8dcf39db7728be670d2de099a06a3ed43758ff911d36c29d59b"
+  },
+  {
+    "file": "design5.pdf",
+    "ms": 148.8,
+    "bytes": 1284194,
+    "sha256": "fb6a505b468ed8dcf39db7728be670d2de099a06a3ed43758ff911d36c29d59b"
+  }
+]

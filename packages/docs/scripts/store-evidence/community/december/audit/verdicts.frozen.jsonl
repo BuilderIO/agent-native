@@ -1,0 +1,393 @@
+{"idx": 0, "product": "code-server", "id": "50380647", "verdict": "positive", "reason": "Runs code-server locally in place of desktop VS Code as part of a browser-centric setup; no drawback stated."}
+{"idx": 1, "product": "code-server", "id": "50378530", "verdict": "positive", "reason": "Keeps projects accessible via code-server on home server; easy tab-switching, laptop use described as better interface."}
+{"idx": 2, "product": "code-server", "id": "47753515", "verdict": "negative", "reason": "Reports inability to copy text on Mac with mouse mode on, at least in code-server."}
+{"idx": 3, "product": "code-server", "id": "47606173", "verdict": "positive", "reason": "Builds custom container images on code-server, restarts cleanly, replaced scattered per-machine build tools."}
+{"idx": 4, "product": "code-server", "id": "46502971", "verdict": "positive", "reason": "Long-term self-hosted code-server user; still loads it for features missing elsewhere."}
+{"idx": 5, "product": "code-server", "id": "46116096", "verdict": "mixed", "reason": "Uses code-server in browser but found terminal functionality missing and wants it added."}
+{"idx": 6, "product": "code-server", "id": "45596437", "verdict": "negative", "reason": "Finds code-server experience not particularly good; notes no local git."}
+{"idx": 7, "product": "code-server", "id": "43982765", "verdict": "positive", "reason": "Uses code-server on remote machine via VPN from lesser devices; keeps source remote."}
+{"idx": 8, "product": "code-server", "id": "43183357", "verdict": "mixed", "reason": "Distrusts security posture and contains it in container or VM, but praises UI and hotkeys as working perfectly."}
+{"idx": 9, "product": "code-server", "id": "42690643", "verdict": "mixed", "reason": "Calls browser-hosted VS Code server a pretty usable IDE, but gave up the workflow due to small screen and keyboard."}
+{"idx": 10, "product": "code-server", "id": "42572396", "verdict": "positive", "reason": "Started using code-server remotely, found it pretty good and more responsive than local IntelliJ."}
+{"idx": 11, "product": "code-server", "id": "41366672", "verdict": "positive", "reason": "Daily-drove tablet via cloud code-server on droplet; made underpowered tablet easy to use."}
+{"idx": 12, "product": "code-server", "id": "40971080", "verdict": "mixed", "reason": "Says code-server via Termux works very well but some things missing and PyTorch would not work."}
+{"idx": 13, "product": "code-server", "id": "40905031", "verdict": "positive", "reason": "Org runs code-server in locked-down Docker; works really well and blocks exfiltration."}
+{"idx": 14, "product": "code-server", "id": "40607107", "verdict": "positive", "reason": "Uses code-server for remote dev on VPS; quite easy to set up."}
+{"idx": 15, "product": "code-server", "id": "40499200", "verdict": "positive", "reason": "Tried Termux plus code-server on tablet; ran debugger and compiler with few limitations, though prefers laptops."}
+{"idx": 16, "product": "code-server", "id": "39262980", "verdict": "positive", "reason": "Runs code-server as simple text editor with few extensions; honestly comfortable with that."}
+{"idx": 17, "product": "code-server", "id": "37801313", "verdict": "positive", "reason": "Own server with code-server perfect for ChromeOS remote dev; works better than expensive tablet setup."}
+{"idx": 18, "product": "code-server", "id": "37405686", "verdict": "negative", "reason": "Biggest gripe is lack of mouse hover and text selection in code-server PWA on DeX; calls it a show stopper."}
+{"idx": 19, "product": "code-server", "id": "37402015", "verdict": "mixed", "reason": "Had too many issues with code-server extensions and browser key handling, but liked the full-screen PWA on DeX."}
+{"idx": 20, "product": "code-server", "id": "37347198", "verdict": "positive", "reason": "Runs code-server in guest VM; great middle ground for snappy editing and isolation."}
+{"idx": 21, "product": "code-server", "id": "37278264", "verdict": "positive", "reason": "Put code-server on Linux box; uses it a lot on tablet and it works great."}
+{"idx": 22, "product": "code-server", "id": "37268145", "verdict": "positive", "reason": "Trialed code-server setup for weeks and was shocked how well it works; returned to preferred editor."}
+{"idx": 23, "product": "code-server", "id": "36966082", "verdict": "positive", "reason": "Termux plus code-server on tablet gave full editing experience including terminal; called it stunning."}
+{"idx": 24, "product": "code-server", "id": "36549985", "verdict": "mixed", "reason": "Self-hosts code-server on VMs, finds it very nice for quick edits, but says not perfect and uses it infrequently."}
+{"idx": 25, "product": "code-server", "id": "36548783", "verdict": "negative", "reason": "Tested self-hosted code-server; text selection and scrolling issues made it barely usable at times."}
+{"idx": 26, "product": "code-server", "id": "36533442", "verdict": "negative", "reason": "Tried for months to make iPad plus code-server work; background tab suspension made it very infuriating."}
+{"idx": 27, "product": "code-server", "id": "36533379", "verdict": "positive", "reason": "Says code-server works really well on iPad as web app; excellent solution when travelling light."}
+{"idx": 28, "product": "code-server", "id": "36530990", "verdict": "mixed", "reason": "Used iPad plus code-server for over two years; not best experience and missing Esc key is a pain, offset by size and battery."}
+{"idx": 29, "product": "code-server", "id": "34678340", "verdict": "positive", "reason": "Does most coding web-based via code-server on phone with DeX; no need for new laptop."}
+{"idx": 30, "product": "excalidraw", "id": "50479501", "verdict": "mixed", "reason": "Uses Excalidraw for most workflow and system diagrams but could not manage diagrams easily and worried about losing them."}
+{"idx": 31, "product": "excalidraw", "id": "50133371", "verdict": "mixed", "reason": "Says Excalidraw does not cut it for free thinking due to shape-switching attention, though works okay for designing systems."}
+{"idx": 32, "product": "excalidraw", "id": "49861034", "verdict": "negative", "reason": "Found agent work with Excalidraw MCP burdensome due to large JSON and coordinate estimations, preferring HTML diagrams."}
+{"idx": 33, "product": "excalidraw", "id": "49858591", "verdict": "negative", "reason": "Explored Excalidraw for agent whiteboarding and found it not good enough; moved to Mermaid instead."}
+{"idx": 34, "product": "excalidraw", "id": "49696004", "verdict": "positive", "reason": "Prefers Excalidraw look and feel over ink-blobby alternatives, seeing it as intentional and competent."}
+{"idx": 35, "product": "excalidraw", "id": "48964203", "verdict": "mixed", "reason": "Finds Excalidraw really good with mouse, but screen drawing feels dizzying and pen and paper still preferred for thinking."}
+{"idx": 36, "product": "excalidraw", "id": "48581149", "verdict": "positive", "reason": "Uses Excalidraw for diagrams; slow drawing is enjoyable because it forces checking assumptions."}
+{"idx": 37, "product": "excalidraw", "id": "47580359", "verdict": "negative", "reason": "Wants to love Excalidraw but finds it frustratingly mediocre with resizing, undo, attachment and customization problems."}
+{"idx": 38, "product": "excalidraw", "id": "47577014", "verdict": "mixed", "reason": "Loves Excalidraw but finds its look unprofessional for customer diagrams and now sticks to draw.io."}
+{"idx": 39, "product": "excalidraw", "id": "47576890", "verdict": "negative", "reason": "Uses PWA saving individual files; only point is managing multiple scenes should be easier."}
+{"idx": 40, "product": "excalidraw", "id": "47576371", "verdict": "mixed", "reason": "Uses Excalidraw a lot but finds managing different drawings hard; praises integration giving each drawing its own note and permalink."}
+{"idx": 41, "product": "excalidraw", "id": "47572128", "verdict": "positive", "reason": "Frequently uses Excalidraw in day-to-day work and calls it a really nice diagramming tool."}
+{"idx": 42, "product": "excalidraw", "id": "47572016", "verdict": "positive", "reason": "Uses Obsidian Excalidraw plugin to add diagrams to notes without leaving Obsidian."}
+{"idx": 43, "product": "excalidraw", "id": "47571904", "verdict": "positive", "reason": "Says excalidraw.com saves drawing locally without account and offers share or disk save options."}
+{"idx": 44, "product": "excalidraw", "id": "47571719", "verdict": "mixed", "reason": "Uses extensively at work, close to perfection with excellent UI, but self-hosted multiplayer is a pain to set up."}
+{"idx": 45, "product": "excalidraw", "id": "47571644", "verdict": "mixed", "reason": "Started using it and finds it better than previous tool overall, though some things drive him crazy."}
+{"idx": 46, "product": "excalidraw", "id": "46882402", "verdict": "positive", "reason": "Building hand-drawn diagram tool combining experiences of software he enjoyed using, including Excalidraw."}
+{"idx": 47, "product": "excalidraw", "id": "45613203", "verdict": "positive", "reason": "Loves absence of grid enforcement in Excalidraw, allowing good-enough designs without forced alignment."}
+{"idx": 48, "product": "excalidraw", "id": "45613106", "verdict": "positive", "reason": "Likes Excalidraw for UI mock-ups."}
+{"idx": 49, "product": "excalidraw", "id": "44813007", "verdict": "positive", "reason": "Uses VS Code Excalidraw plugin solution and describes himself as a happy user."}
+{"idx": 50, "product": "excalidraw", "id": "44118480", "verdict": "positive", "reason": "Uses Excalidraw for technical designs, preferring it to whiteboard as prettier and encouraging edits."}
+{"idx": 51, "product": "excalidraw", "id": "44078786", "verdict": "negative", "reason": "Tried Excalidraw for auth flow chart; found it laggy on large charts and typing easier than mouse drawing."}
+{"idx": 52, "product": "excalidraw", "id": "44078635", "verdict": "positive", "reason": "Did system design interview in Excalidraw and really enjoyed it; uses it frequently for normal work."}
+{"idx": 53, "product": "excalidraw", "id": "43559472", "verdict": "positive", "reason": "Made diagrams on excalidraw.com, using it for years and absolutely loving it."}
+{"idx": 54, "product": "excalidraw", "id": "43372516", "verdict": "exclude", "reason": "Only tried Excalidraw briefly and deferred learning it while preferring legal pad; no formed use verdict on the tool."}
+{"idx": 55, "product": "excalidraw", "id": "43371252", "verdict": "negative", "reason": "Used Excalidraw in past but found it does not integrate well with his environment."}
+{"idx": 56, "product": "excalidraw", "id": "43370087", "verdict": "positive", "reason": "Says nothing beats Excalidraw for freehand drawing; uses it for system design, planning and explaining concepts."}
+{"idx": 57, "product": "excalidraw", "id": "43107399", "verdict": "positive", "reason": "Calls Excalidraw a really great tool and says he enjoys using it."}
+{"idx": 58, "product": "excalidraw", "id": "43083567", "verdict": "positive", "reason": "Loves Excalidraw and uses it all the time."}
+{"idx": 59, "product": "excalidraw", "id": "42504039", "verdict": "positive", "reason": "Loves using excalidraw.com for quick diagrams despite no design skills; would recommend."}
+{"idx": 60, "product": "excalidraw", "id": "42136112", "verdict": "positive", "reason": "Recently tried Excalidraw and really likes its looks and arrow snapping."}
+{"idx": 61, "product": "excalidraw", "id": "42046575", "verdict": "mixed", "reason": "Values Excalidraw sketching, sharing, SVG export and self-hosting, while noting it is less polished and robust than alternatives."}
+{"idx": 62, "product": "excalidraw", "id": "41522162", "verdict": "negative", "reason": "Tried Excalidraw for a while for wireframing but found it too fiddly even with libraries."}
+{"idx": 63, "product": "excalidraw", "id": "40848312", "verdict": "positive", "reason": "Loves Excalidraw; small toolset and draft style perfect for quick informal sketches."}
+{"idx": 64, "product": "excalidraw", "id": "40804699", "verdict": "negative", "reason": "Used Excalidraw for a while but found novelty wears off; calls it very basic and unsuitable for proper technical diagrams."}
+{"idx": 65, "product": "excalidraw", "id": "40804115", "verdict": "mixed", "reason": "Uses Excalidraw a lot but excitement has waned."}
+{"idx": 66, "product": "excalidraw", "id": "40745695", "verdict": "positive", "reason": "Says multi-touch-style drawing on Excalidraw is great on his MacBook, like fingers on screen."}
+{"idx": 67, "product": "excalidraw", "id": "40666348", "verdict": "positive", "reason": "Used Obsidian plus Excalidraw system and calls it best of both worlds."}
+{"idx": 68, "product": "excalidraw", "id": "40231669", "verdict": "positive", "reason": "Enjoying Excalidraw freedom after years of Visio and PlantUML; recommends trying it."}
+{"idx": 69, "product": "excalidraw", "id": "39939173", "verdict": "positive", "reason": "Fan of Excalidraw because disposable wireframes can be saved or thrown out freely."}
+{"idx": 70, "product": "excalidraw", "id": "39673197", "verdict": "positive", "reason": "Stayed away from alternative because Obsidian Excalidraw plugin is unbelievably good; loves it."}
+{"idx": 71, "product": "excalidraw", "id": "39036565", "verdict": "negative", "reason": "Advising another project; states dislike of Excalidraw keyboard commands, borrowing from Mac idioms."}
+{"idx": 72, "product": "excalidraw", "id": "38719087", "verdict": "positive", "reason": "Uses Excalidraw for almost everything; calls it brilliant and in-Obsidian use a game changer."}
+{"idx": 73, "product": "excalidraw", "id": "38504060", "verdict": "mixed", "reason": "Likes Excalidraw for live discussions but prefers other tools for detailed or better-looking diagrams."}
+{"idx": 74, "product": "figma", "id": "50925833", "verdict": "negative", "reason": "Team AI adoption post reports Figma died to us as workflows changed."}
+{"idx": 75, "product": "figma", "id": "50906790", "verdict": "negative", "reason": "Calls Figma atrocious and terrible with long list of usability, permission, offline and sharing frustrations."}
+{"idx": 76, "product": "figma", "id": "50898466", "verdict": "negative", "reason": "Opened Figma app after years; auto-update, unasked login agent and LLM access request called trash etiquette."}
+{"idx": 77, "product": "figma", "id": "50897780", "verdict": "mixed", "reason": "Design engineer uses Figma a lot but AI reduced need to few cases; sees rushed changes and out-of-touch demos."}
+{"idx": 78, "product": "figma", "id": "50871068", "verdict": "positive", "reason": "Hooked Claude up to Figma to request components; better than expected with manual edits and implementation working."}
+{"idx": 79, "product": "figma", "id": "50796676", "verdict": "negative", "reason": "Moved work to Figma over years, now uses none of Adobe suite including Figma and does not miss it."}
+{"idx": 80, "product": "figma", "id": "50749674", "verdict": "negative", "reason": "Praises another tool with pages while saying infinite scroll was even worse when enduring Figma."}
+{"idx": 81, "product": "figma", "id": "50625920", "verdict": "negative", "reason": "Says really cannot work with Figma; web delivery inherently slow versus native apps."}
+{"idx": 82, "product": "figma", "id": "50451055", "verdict": "negative", "reason": "Calls rival AI design tool incredible and says we have canceled Figma."}
+{"idx": 83, "product": "figma", "id": "50450472", "verdict": "negative", "reason": "Previously downloaded and used Figma with other tools; now will not open it again as AI platforms simplify design."}
+{"idx": 84, "product": "figma", "id": "50419287", "verdict": "positive", "reason": "For complex workflow features, reaches for Figma to do the work himself after LLM attempts fall short."}
+{"idx": 85, "product": "figma", "id": "50416609", "verdict": "mixed", "reason": "Still reaches for Figma for very specific problems, but views static-screen crafting days as gone in favor of direct prototyping."}
+{"idx": 86, "product": "figma", "id": "50383546", "verdict": "positive", "reason": "Current workflow recreates wireframes in Figma, iterates there successfully preserving modes, then generates code."}
+{"idx": 87, "product": "figma", "id": "50377278", "verdict": "positive", "reason": "Bought yearly Figma subscription; calls it best workflow for heavy design iteration."}
+{"idx": 88, "product": "figma", "id": "50364429", "verdict": "positive", "reason": "Calls Figma excellent and drastically better than past UI tools, despite doubting its future."}
+{"idx": 89, "product": "figma", "id": "50361515", "verdict": "exclude", "reason": "Advises plugin setup and notes he has not manually edited Figma lately beyond tweaks; no evaluative verdict given."}
+{"idx": 90, "product": "figma", "id": "50360433", "verdict": "negative", "reason": "Completely replaced Figma usage with agent-built HTML routes; finds drawing in Figma a distraction."}
+{"idx": 91, "product": "figma", "id": "50359569", "verdict": "negative", "reason": "Used to love Figma, now does not touch it and sees no purpose given HTML prototype generation."}
+{"idx": 92, "product": "figma", "id": "50359346", "verdict": "negative", "reason": "Finds Figma Make results worse than same models via another assistant for matching intent."}
+{"idx": 93, "product": "figma", "id": "50358731", "verdict": "mixed", "reason": "Pro-Figma generalist says it nails UX and feels great, but AI is only good enough and specialists needs unmet."}
+{"idx": 94, "product": "figma", "id": "50358025", "verdict": "mixed", "reason": "Product designer still spends 20 percent in Figma for detailed manual work, but calls its AI agent essentially useless."}
+{"idx": 95, "product": "figma", "id": "49929966", "verdict": "exclude", "reason": "Describes building own MCP over Figma API; workaround report with no verdict on using Figma itself."}
+{"idx": 96, "product": "figma", "id": "49927833", "verdict": "exclude", "reason": "Describes using Figma plugin API shim he built; technical how-to with no evaluative verdict."}
+{"idx": 97, "product": "figma", "id": "49924330", "verdict": "negative", "reason": "Last time he used Figma, MCP access required paying for a dev seat per team; pricing barrier noted."}
+{"idx": 98, "product": "figma", "id": "49923900", "verdict": "positive", "reason": "Likes new MCP oauth client field that made Figma MCP work with his setup."}
+{"idx": 99, "product": "figma", "id": "49923888", "verdict": "negative", "reason": "Calls Figma dog shit on MCP openness; team cannot include it in internal tool without service account they refuse."}
+{"idx": 100, "product": "figma", "id": "49923856", "verdict": "mixed", "reason": "Figma MCP limits to 6 accesses daily whitelisted or 200 paying; finds computer-use workaround just as good."}
+{"idx": 101, "product": "figma", "id": "49923571", "verdict": "negative", "reason": "Found Figma remote MCP poor fit for iOS work, token-hungry React output; got much better results with own REST tools."}
+{"idx": 102, "product": "figma", "id": "49626960", "verdict": "exclude", "reason": "Describes team designing in Figma and syncing design system with website; no evaluative verdict stated."}
+{"idx": 103, "product": "figma", "id": "49588309", "verdict": "mixed", "reason": "Finds Figma really good for SVG laser-cut designs and solid, but had to fix export and unit issues."}
+{"idx": 104, "product": "figma", "id": "49476465", "verdict": "positive", "reason": "Used free Figma enough to get ideas to redesign part of his site; recommends it."}
+{"idx": 105, "product": "figma", "id": "49284298", "verdict": "positive", "reason": "Uses Figma regularly with decade of muscle memory and wants its consistent cross-platform behavior preserved."}
+{"idx": 106, "product": "figma", "id": "49192399", "verdict": "negative", "reason": "Replaced Figma with Claude SVG approach that produces project thumbnails."}
+{"idx": 107, "product": "figma", "id": "48959936", "verdict": "exclude", "reason": "Reports iterating designs on Figma with collaborators; praise is for people, no verdict on Figma itself."}
+{"idx": 108, "product": "figma", "id": "48619137", "verdict": "negative", "reason": "Uses Claude Code frontend design as replacement for Figma when designing products."}
+{"idx": 109, "product": "figma", "id": "48448655", "verdict": "exclude", "reason": "Wondering about visual-to-code and feeding Figma screenshots to assistant; no verdict on Figma experience."}
+{"idx": 110, "product": "figma", "id": "48447060", "verdict": "positive", "reason": "Designer calls Figma still preferred canvas and FigJam still great, with manual pixel work sometimes genuinely faster."}
+{"idx": 111, "product": "figma", "id": "48433451", "verdict": "negative", "reason": "Workplace migrating away from Figma into Storybook code designs, with Chromatic covering reviews."}
+{"idx": 112, "product": "figma", "id": "48433065", "verdict": "positive", "reason": "States still prefers Figma for collaboration."}
+{"idx": 113, "product": "figma", "id": "48432593", "verdict": "negative", "reason": "Gave Claude his Figma-built design system and has not opened Figma again; voice designing much faster."}
+{"idx": 114, "product": "figma", "id": "48432333", "verdict": "negative", "reason": "Says Figma Make has catching up to do; could not even import brand guidelines already in Figma format."}
+{"idx": 115, "product": "figma", "id": "48432261", "verdict": "mixed", "reason": "Figma no longer starting point for concepts; prototypes start in dev then designer improves in Figma, with return visits declining."}
+{"idx": 116, "product": "figma", "id": "48393203", "verdict": "positive", "reason": "Team workflow uses designer-produced Figma via MCP to build web pages, part of process cutting completion time substantially."}
+{"idx": 117, "product": "figma", "id": "48219372", "verdict": "negative", "reason": "Tried Figma years ago, found it unperformant and browser experience awful with unreliable shortcuts; abandoned it."}
+{"idx": 118, "product": "lapce", "id": "44661549", "verdict": "mixed", "reason": "Explored Lapce and found it great, but lack of ecosystem stares glaringly; sticks with VS Code setup."}
+{"idx": 119, "product": "lapce", "id": "42870197", "verdict": "negative", "reason": "Tried Lapce; clunky UI, random crashes, no easy way to add LSPs, limited extensions."}
+{"idx": 120, "product": "lapce", "id": "42863769", "verdict": "positive", "reason": "Says Lapce is quickly growing on him as editor choice."}
+{"idx": 121, "product": "lapce", "id": "40035296", "verdict": "positive", "reason": "Used Lapce for Rust; fast, lightweight, modern and a joy to use."}
+{"idx": 122, "product": "lapce", "id": "39433328", "verdict": "positive", "reason": "Likes Lapce as simple and easy to use; still enjoys it occasionally despite terminal switch."}
+{"idx": 123, "product": "lapce", "id": "39425348", "verdict": "mixed", "reason": "Reports Lapce using far more memory than VS Code in informal bug report, while calling it impressive and a potential future switch."}
+{"idx": 124, "product": "lapce", "id": "39424608", "verdict": "mixed", "reason": "Big fan of fast native Lapce but stepped away over possible data corruption he has not pinned on it."}
+{"idx": 125, "product": "lapce", "id": "39422522", "verdict": "negative", "reason": "Tried Lapce several times over years; never got more than five minutes without hanging or crashing."}
+{"idx": 126, "product": "lapce", "id": "39422023", "verdict": "mixed", "reason": "Lapce loaded very fast but portable setup lacked sensible errors, LSP refactorings could not be applied and debugging did not work."}
+{"idx": 127, "product": "lapce", "id": "39420212", "verdict": "mixed", "reason": "Used Lapce and was quite impressed, while noting it is a little rough around edges in alpha."}
+{"idx": 128, "product": "lapce", "id": "39419956", "verdict": "positive", "reason": "Calls Lapce his Zed replacement, cross-platform with same performance."}
+{"idx": 129, "product": "lapce", "id": "38265038", "verdict": "negative", "reason": "Code folding still not supported in Lapce; calls it a dealbreaker."}
+{"idx": 130, "product": "lapce", "id": "37110679", "verdict": "positive", "reason": "Recently started using Lapce as barebones VS Code alternative; nice for hobbyist case and integrates needed tools."}
+{"idx": 131, "product": "lapce", "id": "35263759", "verdict": "negative", "reason": "Tried Lapce on Mac; empty editor ate most of CPU and many open bug issues were not reassuring."}
+{"idx": 132, "product": "lapce", "id": "35262305", "verdict": "positive", "reason": "Recently tried Lapce and was surprised it was noticeably more snappy than VS Code."}
+{"idx": 133, "product": "lapce", "id": "34153599", "verdict": "negative", "reason": "Uses alternative on ancient Chromebook because VS Code and Lapce feel sluggish in comparison."}
+{"idx": 134, "product": "lapce", "id": "33567677", "verdict": "positive", "reason": "Moved to Lapce finding it even faster than previous editor and open source; good enough though not feature complete."}
+{"idx": 135, "product": "lapce", "id": "33498849", "verdict": "negative", "reason": "Cannot find Lapce server integrations beyond a few languages; no Python support noted."}
+{"idx": 136, "product": "lapce", "id": "30990076", "verdict": "positive", "reason": "Calls Lapce remote development pretty good with good WSL integration."}
+{"idx": 137, "product": "lapce", "id": "30709891", "verdict": "mixed", "reason": "Likes single executable and fast loading with quick browsing, but reports pre-alpha bugs failing basic editing features."}
+{"idx": 138, "product": "lapce", "id": "30709852", "verdict": "negative", "reason": "Lapce window mostly black due to apparent hardware incompatibility on his Ubuntu setup."}
+{"idx": 139, "product": "mermaid", "id": "50850062", "verdict": "exclude", "reason": "General discussion of deterministic diagrams and UML history; mentions Mermaid generically with no personal use verdict."}
+{"idx": 140, "product": "mermaid", "id": "50278665", "verdict": "positive", "reason": "Still diagrams using mermaid.js; calls it a great way to think about requirements before coding."}
+{"idx": 141, "product": "mermaid", "id": "50141905", "verdict": "negative", "reason": "Used mermaidjs in static site build but found it very heavy requiring full Chromium; switched away."}
+{"idx": 142, "product": "mermaid", "id": "50139527", "verdict": "negative", "reason": "Migrated docs diagrams away from Mermaid combo that needed panzoom and workarounds for styling and dark theme."}
+{"idx": 143, "product": "mermaid", "id": "50138796", "verdict": "negative", "reason": "Calls theming Mermaid server-side a nightmare with many CSS variable and dark mode issues."}
+{"idx": 144, "product": "mermaid", "id": "50134757", "verdict": "negative", "reason": "Anything beyond toy diagrams with Mermaid ends in frustration over arcane, topologically poor layouts."}
+{"idx": 145, "product": "mermaid", "id": "50090728", "verdict": "positive", "reason": "Reports pretty decent success with models generating Mermaid charts to trace flows and understand unfamiliar code."}
+{"idx": 146, "product": "mermaid", "id": "49875374", "verdict": "mixed", "reason": "Mostly switched to Mermaid for availability and GitHub rendering, calling it one mediocre tool that works everywhere; not happy but preferred."}
+{"idx": 147, "product": "mermaid", "id": "49860550", "verdict": "mixed", "reason": "Mermaid works great for sequence diagrams and Gantt charts but is bad for flowcharts where position matters."}
+{"idx": 148, "product": "mermaid", "id": "49860294", "verdict": "negative", "reason": "Always struggled with presentation in Mermaid context and wishes for better integrated option."}
+{"idx": 149, "product": "mermaid", "id": "49859823", "verdict": "mixed", "reason": "Really likes Mermaid but complicated diagrams drawn its own way, prompting reach for Draw.io."}
+{"idx": 150, "product": "mermaid", "id": "49859743", "verdict": "negative", "reason": "Likes linked alternative while stating he has too many issues with Mermaid."}
+{"idx": 151, "product": "mermaid", "id": "49644332", "verdict": "negative", "reason": "Started visualizer with Mermaid but needed much hacking and abuse to get desired result; moved to React Flow."}
+{"idx": 152, "product": "mermaid", "id": "49592539", "verdict": "mixed", "reason": "Likes Mermaid sequence diagrams more than alternatives but uses D2 for everything else."}
+{"idx": 153, "product": "mermaid", "id": "49496394", "verdict": "positive", "reason": "Currently uses separate markdown file to capture Mermaid diagrams of code; helps get overview of file and scenarios."}
+{"idx": 154, "product": "mermaid", "id": "49344906", "verdict": "mixed", "reason": "Uses Mermaid sometimes in blog posts but rebuild cycle to preview small changes is slow."}
+{"idx": 155, "product": "mermaid", "id": "49269380", "verdict": "negative", "reason": "Does not want hand-tuning Mermaid layouts; even clearer ELK output left him unhappy presenting to others."}
+{"idx": 156, "product": "mermaid", "id": "49267934", "verdict": "negative", "reason": "Switched to D2 from Mermaid after ELK removal; Dagre layout does not work for him."}
+{"idx": 157, "product": "mermaid", "id": "48841558", "verdict": "mixed", "reason": "Loves Mermaid but struggled to get agents to be any good at it."}
+{"idx": 158, "product": "mermaid", "id": "48835378", "verdict": "positive", "reason": "Converted generic project description via GPT into Mermaid then visualized in Lucid; worked out nicely."}
+{"idx": 159, "product": "mermaid", "id": "48306119", "verdict": "positive", "reason": "Built markdown rendering pipeline with Mermaid diagrams; reports it works very well for design documents."}
+{"idx": 160, "product": "mermaid", "id": "48055821", "verdict": "positive", "reason": "Had great experience with Mermaid diagram explaining architecture at work, though pasted-in renderer was poor."}
+{"idx": 161, "product": "mermaid", "id": "47855252", "verdict": "positive", "reason": "Finds Claude can make decent Mermaid diagrams pretty reliably."}
+{"idx": 162, "product": "mermaid", "id": "47831194", "verdict": "negative", "reason": "Finds Mermaid rendering quite ugly by default; switched slides to generated SVG when rendering could not look good."}
+{"idx": 163, "product": "mermaid", "id": "47826920", "verdict": "positive", "reason": "Excellent luck generating Mermaid diagrams headlessly to PNG; really helped engineering proposal versus past Visio struggle."}
+{"idx": 164, "product": "mermaid", "id": "47783909", "verdict": "mixed", "reason": "Actually likes Mermaid text approach a lot but finds rendering quality rough with arbitrary arrow routing and layout."}
+{"idx": 165, "product": "mermaid", "id": "47577950", "verdict": "mixed", "reason": "Loves Mermaid for version-controlled text diagrams, while noting large complex diagrams can get unwieldy."}
+{"idx": 166, "product": "mermaid", "id": "47575796", "verdict": "positive", "reason": "Uses Mermaid too because Claude generates it easily; exceedingly useful for trace diagrams from logs."}
+{"idx": 167, "product": "mermaid", "id": "47575194", "verdict": "positive", "reason": "Makes heavy use of Mermaid finding small changes and bulk generate-and-copy easy for publishing."}
+{"idx": 168, "product": "mermaid", "id": "47573308", "verdict": "mixed", "reason": "Uses Mermaid a lot and finds it outrules alternatives for process flows, while finding other tool nicer for high-level visualization."}
+{"idx": 169, "product": "mermaid", "id": "46810022", "verdict": "positive", "reason": "Loves Mermaid and Markdown combination for documentation."}
+{"idx": 170, "product": "mermaid", "id": "46030206", "verdict": "positive", "reason": "Uses Mermaid for diagrams and says it works flawlessly within Obsidian."}
+{"idx": 171, "product": "mermaid", "id": "45744006", "verdict": "positive", "reason": "Used autogenerated Mermaid and it worked out pretty well; values restylable SVG and HTML output."}
+{"idx": 172, "product": "mermaid", "id": "45695157", "verdict": "negative", "reason": "Used Markdown plus Mermaid for financial model documentation; beyond certain complexity it really hurts, now uses Typst."}
+{"idx": 173, "product": "mermaid", "id": "45386947", "verdict": "positive", "reason": "Now uses Mermaid for live dependency graphs in meetings and docs; calls real-time rendering great for focus."}
+{"idx": 174, "product": "mermaid", "id": "45134727", "verdict": "mixed", "reason": "Likes using Mermaid but frustrated by editor ecosystem, especially Live Editor free-tier export rate limits."}
+{"idx": 175, "product": "mermaid", "id": "44695431", "verdict": "positive", "reason": "Has been doing diagrams with Mermaid and praises LLM-assisted editing; only wishes host had free rendering."}
+{"idx": 176, "product": "mermaid", "id": "44676635", "verdict": "positive", "reason": "Often provides Mermaid diagrams in prompts; calls it good common markup between humans and LLMs."}
+{"idx": 177, "product": "mermaid", "id": "44587847", "verdict": "positive", "reason": "Used Mermaid to create story visual snapshots that were useful when editing the physical book."}
+{"idx": 178, "product": "mermaid", "id": "44434069", "verdict": "mixed", "reason": "Finds Mermaid.js ugly with difficult and buggy syntax, while acknowledging it is among best supported in static generators."}
+{"idx": 179, "product": "mermaid", "id": "44203442", "verdict": "negative", "reason": "Trying to use Mermaid in Markdown was frustrating, with text constantly cut off or covered."}
+{"idx": 180, "product": "mermaid", "id": "44078521", "verdict": "negative", "reason": "Tried Mermaid and other text-to-diagram tools for work but found them lacking; compares to collaborative boards."}
+{"idx": 181, "product": "miro", "id": "50277997", "verdict": "positive", "reason": "Using Miro on Mac trackpad, scroll in all directions and zoom feel intuitive; never felt need for touchscreen."}
+{"idx": 182, "product": "miro", "id": "49649193", "verdict": "negative", "reason": "Used Miro for retros and whiteboarding but did not renew; little added value over already-paid alternative."}
+{"idx": 183, "product": "miro", "id": "49647975", "verdict": "mixed", "reason": "Miro always fine to use at work and not offensive, but somewhat preferred LucidChart."}
+{"idx": 184, "product": "miro", "id": "49644523", "verdict": "positive", "reason": "Used Miro and found it quite nice, despite worries about acquirer dark patterns."}
+{"idx": 185, "product": "miro", "id": "49644282", "verdict": "positive", "reason": "Personally loved Miro as one of best design tools; old company used it across board as swiss-army tool."}
+{"idx": 186, "product": "miro", "id": "47110882", "verdict": "positive", "reason": "Uses Miro at work for diagramming; drafting via its MCP then implementing works surprisingly well."}
+{"idx": 187, "product": "miro", "id": "46686558", "verdict": "negative", "reason": "Praises Figma tools but states did not like Miro pricing model."}
+{"idx": 188, "product": "miro", "id": "45044677", "verdict": "negative", "reason": "Says somewhat dislikes Miro and similarly over-engineered services while seeking moodboard sharing alternative."}
+{"idx": 189, "product": "miro", "id": "44938605", "verdict": "mixed", "reason": "Enjoyed Miro for structuring projects but found canvas copies disconnected and throwaway versus real files."}
+{"idx": 190, "product": "miro", "id": "44438444", "verdict": "positive", "reason": "Company uses Miro a ton; realtime collaboration as good or better, decent desktop app."}
+{"idx": 191, "product": "miro", "id": "44433751", "verdict": "negative", "reason": "Used Miro but says nothing was as polished as linked new tool it compares against."}
+{"idx": 192, "product": "miro", "id": "44150791", "verdict": "positive", "reason": "Uses Miro for presentations to zoom into anything wanted."}
+{"idx": 193, "product": "miro", "id": "44081891", "verdict": "mixed", "reason": "Does not like Miro for docs because embedding linking third party, but likes it for brainstorming."}
+{"idx": 194, "product": "miro", "id": "43999887", "verdict": "negative", "reason": "Cites Miro as modern zoomable canvas and states hates it."}
+{"idx": 195, "product": "miro", "id": "43371030", "verdict": "positive", "reason": "Says Miro works great and really likes the UI."}
+{"idx": 196, "product": "miro", "id": "42877535", "verdict": "positive", "reason": "Finds Miro better than Draw for scaling text with box, his main diagramming use case."}
+{"idx": 197, "product": "miro", "id": "42640680", "verdict": "mixed", "reason": "Company cannot exit Miro because cloud sharing with customers is needed, while noting hosting costs and open-source feature gaps."}
+{"idx": 198, "product": "miro", "id": "41651431", "verdict": "positive", "reason": "Uses Miro among visual tools; lessened cognitive load described as stunning."}
+{"idx": 199, "product": "miro", "id": "41604730", "verdict": "negative", "reason": "Workplace started Miro retrospectives but he found it inconvenient and built alternative."}
+{"idx": 200, "product": "miro", "id": "41133845", "verdict": "negative", "reason": "Uses Miro at work and finds it awful on unreliable internet connections like trains."}
+{"idx": 201, "product": "miro", "id": "40314931", "verdict": "mixed", "reason": "Constant tool switching in Miro is hell without shortcuts, but with learned shortcuts he can fly."}
+{"idx": 202, "product": "miro", "id": "40053536", "verdict": "negative", "reason": "Calls Miro way too slow and clunky for collaboration, preferring Figma and FigJam."}
+{"idx": 203, "product": "miro", "id": "39771946", "verdict": "mixed", "reason": "Liked Miro breadth from kanban to structured data and found no good replacement, but says it only gets him partway there."}
+{"idx": 204, "product": "miro", "id": "38036808", "verdict": "mixed", "reason": "Uses Miro for high-level ideation with post-its pretty good, but beyond mid-level better tools exist."}
+{"idx": 205, "product": "miro", "id": "37704314", "verdict": "positive", "reason": "Happy they stopped Jamboard and switched to Miro; calls it joyful freedom and proper UX with no close free alternative."}
+{"idx": 206, "product": "miro", "id": "37694606", "verdict": "positive", "reason": "Uses Miro as pretty solid; PMs use it for almost everything though developers prefer draw.io."}
+{"idx": 207, "product": "miro", "id": "37233034", "verdict": "mixed", "reason": "Uses Miro for team training because multiplayer needs no DSL knowledge, but notes Miro is merely fine and quickly reaches limits."}
+{"idx": 208, "product": "miro", "id": "36897462", "verdict": "positive", "reason": "Introducing virtual whiteboards like Miro made remote design rituals more tolerable and actionable."}
+{"idx": 209, "product": "miro", "id": "34761577", "verdict": "negative", "reason": "Finds Miro infuriating for almost any purpose; cannot find what others drew quickly."}
+{"idx": 210, "product": "miro", "id": "34669328", "verdict": "mixed", "reason": "Has not found great whiteboard replacement; Miro and FigJam come close but slower to spin up diagrams."}
+{"idx": 211, "product": "miro", "id": "34539641", "verdict": "negative", "reason": "Finds himself avoiding Miro and FigJam due to point-and-click formatting needed for flowcharts."}
+{"idx": 212, "product": "miro", "id": "33652578", "verdict": "negative", "reason": "Currently uses Miro for this workflow but finds it way too manual."}
+{"idx": 213, "product": "miro", "id": "33353099", "verdict": "mixed", "reason": "Sometimes embeds videos in Miro boards for notes, but attaching notes to timestamps is tricky."}
+{"idx": 214, "product": "miro", "id": "31748314", "verdict": "positive", "reason": "Workplace uses Miro sticky notes for group planning; very effective for everyone arranging ideas."}
+{"idx": 215, "product": "miro", "id": "31651727", "verdict": "positive", "reason": "Uses miro.com to think visually with stickies, images and tables leading to better decisions."}
+{"idx": 216, "product": "miro", "id": "31330312", "verdict": "mixed", "reason": "Used Miro, good for gathering information but not as good for synthesizing or collaborating on design diagrams as whiteboard."}
+{"idx": 217, "product": "miro", "id": "31324896", "verdict": "positive", "reason": "Workplace whiteboarding solution is Miro; extremely happy with it."}
+{"idx": 218, "product": "miro", "id": "31286034", "verdict": "mixed", "reason": "Loves tools like Miro for collaborative sessions but boards go unused afterward and get forgotten."}
+{"idx": 219, "product": "miro", "id": "31252192", "verdict": "positive", "reason": "Using Miro lets team brainstorm much more effectively than single whiteboard with everyone contributing."}
+{"idx": 220, "product": "miro", "id": "31251073", "verdict": "positive", "reason": "Uses Miro too and calls it great, while noting it differs from in-person brainstorming."}
+{"idx": 221, "product": "miro", "id": "30302417", "verdict": "mixed", "reason": "Uses Miro, pretty good once used to it and better for some cases, but way worse than analog for sketching together."}
+{"idx": 222, "product": "miro", "id": "29867084", "verdict": "positive", "reason": "Used Miro before for mind maps and finds it great as whiteboard after suggestion."}
+{"idx": 223, "product": "miro", "id": "29085481", "verdict": "mixed", "reason": "Uses Miro realtime with live cursors in workshops; verdict is only that it is ok."}
+{"idx": 224, "product": "miro", "id": "28310226", "verdict": "positive", "reason": "Team standardized on individual Miro laptops; easier equal control with live cursors and bring-everyone feature."}
+{"idx": 225, "product": "miro", "id": "27831956", "verdict": "mixed", "reason": "Workplace uses Miro which tracks changes since last visit, while he would rather use diagrams with pull-request review."}
+{"idx": 226, "product": "photocraft", "id": "50888349", "verdict": "positive", "reason": "His basic Photoshop features happen to be in PhotoCraft; faster to start and use for his workflow."}
+{"idx": 227, "product": "photocraft", "id": "50816562", "verdict": "mixed", "reason": "New PhotoCraft releases substantially better with hiccups remaining; his needed parity is basically there despite alpha stage."}
+{"idx": 228, "product": "photocraft", "id": "50802441", "verdict": "negative", "reason": "Tried PhotoCraft color-range selection and transparency, got fed up and reinstalled GIMP; release needed much more work."}
+{"idx": 229, "product": "photocraft", "id": "50712299", "verdict": "positive", "reason": "Says PhotoCraft is perfect for him and highly recommends trying it."}
+{"idx": 230, "product": "photocraft", "id": "50709710", "verdict": "positive", "reason": "After years struggling with GIMP interface, downloaded PhotoCraft, has not looked back; familiar and does everything needed."}
+{"idx": 231, "product": "photocraft", "id": "50648603", "verdict": "positive", "reason": "Used PhotoCraft for over a month without problem; enables latest editing software on older Mac."}
+{"idx": 232, "product": "photocraft", "id": "50601545", "verdict": "negative", "reason": "Tried running PhotoCraft in VM without GPU and found it laggy."}
+{"idx": 233, "product": "photocraft", "id": "50570789", "verdict": "positive", "reason": "Canceled Adobe subscription and fully moved to PhotoCraft; could do needed Photoshop work even if development stopped."}
+{"idx": 234, "product": "photocraft", "id": "50570736", "verdict": "positive", "reason": "Removed GIMP after successfully testing PhotoCraft for a week; happy and finds it good enough for free."}
+{"idx": 235, "product": "photocraft", "id": "50496624", "verdict": "positive", "reason": "Personally switched to PhotoCraft for limited image editing needs on Linux."}
+{"idx": 236, "product": "photocraft", "id": "50487056", "verdict": "mixed", "reason": "PhotoCraft copy-selection added extra transparent space versus Photoshop exact boundary; recommends trying with frequent updates but not for critical unverified work."}
+{"idx": 237, "product": "photocraft", "id": "50486996", "verdict": "positive", "reason": "Using PhotoCraft and suite, has not found missing features yet; calls them drop-in bloat-free replacements."}
+{"idx": 238, "product": "photocraft", "id": "50481326", "verdict": "negative", "reason": "Found three errors immediately on opening PhotoCraft including null-parameter complaint; too buggy and switched back to GIMP."}
+{"idx": 239, "product": "photocraft", "id": "50390798", "verdict": "mixed", "reason": "PhotoCraft working alright for small simple edits but Photoshop-style bindings and layout still a little confusing."}
+{"idx": 240, "product": "photocraft", "id": "50352238", "verdict": "positive", "reason": "Tested PhotoCraft on same hardware; much faster and better in every way versus alternative, will not return."}
+{"idx": 241, "product": "photocraft", "id": "50334063", "verdict": "mixed", "reason": "PhotoCraft matches muscle memory and is useful enough now, but may not be ready as professional drop-in replacement yet."}
+{"idx": 242, "product": "photocraft", "id": "50234179", "verdict": "positive", "reason": "Uses PhotoCraft everyday, no longer needs Photoshop; faster and does everything needed."}
+{"idx": 243, "product": "photocraft", "id": "50150651", "verdict": "negative", "reason": "Tried PhotoCraft but judges Krita superior application and still uses Krita instead."}
+{"idx": 244, "product": "photocraft", "id": "50065582", "verdict": "positive", "reason": "PhotoCraft near parity for day-to-day use; completely migrated from GIMP and Photopea for simple editing and layering."}
+{"idx": 245, "product": "photocraft", "id": "50052754", "verdict": "positive", "reason": "Tried PhotoCraft and it opened in about a second versus Photoshop thirty-second cold start."}
+{"idx": 246, "product": "photocraft", "id": "50051935", "verdict": "mixed", "reason": "Says most clone apps are pre-alpha and do not work, though his super basic PhotoCraft use cases mostly worked."}
+{"idx": 247, "product": "photocraft", "id": "50050813", "verdict": "negative", "reason": "Tried clones including PhotoCraft; everything buggy, buttons crash, poor UX, far from working solution even casually."}
+{"idx": 248, "product": "photocraft", "id": "50010735", "verdict": "mixed", "reason": "First PhotoCraft task creating document at specific resolution and DPI silently failed, while still finding it impressive in some ways."}
+{"idx": 249, "product": "photocraft", "id": "50003362", "verdict": "positive", "reason": "Used PhotoCraft via MCP with Claude to combine photos from two shots in minutes where generative tool failed."}
+{"idx": 250, "product": "photocraft", "id": "50001039", "verdict": "positive", "reason": "Finds PhotoCraft much faster with better UX where things work as expected versus rival rebuild."}
+{"idx": 251, "product": "photocraft", "id": "49982228", "verdict": "negative", "reason": "Just tried PhotoCraft: missing incomplete features, could not paste from clipboard, clone stamp lacked live update."}
+{"idx": 252, "product": "photocraft", "id": "49960226", "verdict": "positive", "reason": "Downloaded, installed and launched PhotoCraft with no sign-up, dialogs or licensing agreement."}
+{"idx": 253, "product": "photocraft", "id": "49960138", "verdict": "negative", "reason": "Opened PhotoCraft with simple layout projects and lists selector, text editing, lag, panels and shortcuts all broken."}
+{"idx": 254, "product": "photoshop", "id": "50821302", "verdict": "positive", "reason": "Uses Photoshop for work editing; finds it gives much more control than generative layer tools."}
+{"idx": 255, "product": "photoshop", "id": "50803108", "verdict": "positive", "reason": "Still uses CS6 because it gets job done essentially free and reliably; first install on new workstation."}
+{"idx": 256, "product": "photoshop", "id": "50802822", "verdict": "positive", "reason": "Recalls Photoshop 4 as otherworldly magic tool helping reach goals after tutorials."}
+{"idx": 257, "product": "photoshop", "id": "50800280", "verdict": "mixed", "reason": "Remembered early Photoshop live-editing excitement, now sarcastically dismissive of repeated new AI features."}
+{"idx": 258, "product": "photoshop", "id": "50796738", "verdict": "positive", "reason": "Still uses Photoshop CS3 daily despite it being abandoned after one patch."}
+{"idx": 259, "product": "photoshop", "id": "50795667", "verdict": "negative", "reason": "Once excited to try new Photoshop versions, today dreads them and uses software only as least bad must-use."}
+{"idx": 260, "product": "photoshop", "id": "50794990", "verdict": "mixed", "reason": "Teaches Photoshop including it, while calling sheer tool volume overwhelming with steep proficiency learning curve."}
+{"idx": 261, "product": "photoshop", "id": "50653770", "verdict": "negative", "reason": "Wishes Photoshop could be downgraded pre-AI and pre-2020; sees no real improvement for huge performance hit."}
+{"idx": 262, "product": "photoshop", "id": "50652520", "verdict": "mixed", "reason": "Finds Photoshop AI removal flawless and time-saving in photo editing, while frustrated by AI labeling and metadata."}
+{"idx": 263, "product": "photoshop", "id": "50650720", "verdict": "negative", "reason": "Disabled Photoshop auto-updates years ago but prompts eventually appeared; one reason he ditched it."}
+{"idx": 264, "product": "photoshop", "id": "50626170", "verdict": "negative", "reason": "Wants to pay for Photoshop and own forever, rejects continuous paying and lockout from depended-on software."}
+{"idx": 265, "product": "photoshop", "id": "50620079", "verdict": "exclude", "reason": "Hardware anecdote about influencer machines; notes Photoshop ran fine on his powerful machine but gives no use verdict."}
+{"idx": 266, "product": "photoshop", "id": "50573289", "verdict": "mixed", "reason": "Hated GIMP UI coming from Photoshop but found himself just as lost returning to Photoshop."}
+{"idx": 267, "product": "photoshop", "id": "50540279", "verdict": "positive", "reason": "Misses Photoshop on Linux desktop; finds GIMP and Krita nowhere close and emulation janky."}
+{"idx": 268, "product": "photoshop", "id": "50495703", "verdict": "negative", "reason": "Struggles with Photoshop horrible payment model, missing Linux support and constant changes; happily uses GIMP for decades."}
+{"idx": 269, "product": "photoshop", "id": "50487056", "verdict": "positive", "reason": "Notes Photoshop copied selection boundary exactly where PhotoCraft added extra transparent space."}
+{"idx": 270, "product": "photoshop", "id": "50486411", "verdict": "negative", "reason": "Bought Photoshop for Pantone support but killed PS when it went online subscription model; refuses online-only software."}
+{"idx": 271, "product": "photoshop", "id": "50466696", "verdict": "mixed", "reason": "Moved department off Adobe products yet calls Photoshop king and best by a mile with essential features others lack for a decade."}
+{"idx": 272, "product": "photoshop", "id": "50405852", "verdict": "mixed", "reason": "Photoshop and Lightroom used to crash for basic operations; with more RAM situation somewhat decent though still crashes less."}
+{"idx": 273, "product": "photoshop", "id": "50378777", "verdict": "mixed", "reason": "Recalls Photoshop 7 learning curve tough with scarce resources, while proud of figuring animated GIF himself."}
+{"idx": 274, "product": "photoshop", "id": "50235440", "verdict": "positive", "reason": "Photography workflow adds Photoshop magic after local models and Lightroom; result exactly wanted, suits perfectly."}
+{"idx": 275, "product": "photoshop", "id": "50234426", "verdict": "positive", "reason": "States daily-used clone is not as good as Photoshop for brushes, quick selection, masking and type engine."}
+{"idx": 276, "product": "photoshop", "id": "50234179", "verdict": "negative", "reason": "Uses clone everyday, does not need Photoshop anymore."}
+{"idx": 277, "product": "photoshop", "id": "50234057", "verdict": "mixed", "reason": "Keeps Photoshop 7 copy; recalls Photoshop once really excellent before glory clouded by subscriptions."}
+{"idx": 278, "product": "photoshop", "id": "50234011", "verdict": "positive", "reason": "Keeps CC subscription partly because Photoshop gives maximum control over inkjet prints."}
+{"idx": 279, "product": "photoshop", "id": "50106976", "verdict": "negative", "reason": "Calls Photoshop lethargic starting up like slowest app he uses."}
+{"idx": 280, "product": "photoshop", "id": "50058712", "verdict": "negative", "reason": "Praises clone opening instantly while Photoshop and GIMP take over five seconds."}
+{"idx": 281, "product": "photoshop", "id": "50052924", "verdict": "mixed", "reason": "Team on full Adobe plans with a few niche workflows only Photoshop has, while streamlined competitors could compete."}
+{"idx": 282, "product": "photoshop", "id": "50052754", "verdict": "negative", "reason": "Photoshop takes about thirty seconds to cold start versus clone opening in a second."}
+{"idx": 283, "product": "photoshop", "id": "50052646", "verdict": "mixed", "reason": "Used to pay for Photoshop and was very happy until subscription business began."}
+{"idx": 284, "product": "photoshop", "id": "50047303", "verdict": "positive", "reason": "Contrasts clone slow jagged brushes and laggy layers with Photoshop smooth brushes and instant typing."}
+{"idx": 285, "product": "photoshop", "id": "50011303", "verdict": "mixed", "reason": "Paid thousands for Photoshop since CS2 and would gladly pay for good software, while criticizing Adobe dragging innovation with hostile subscription pricing."}
+{"idx": 286, "product": "photoshop", "id": "50011271", "verdict": "positive", "reason": "Still regularly uses Photoshop 7 bought in college on modern Windows and Mac VM without issue; 99 percent of newer for his use."}
+{"idx": 287, "product": "photoshop", "id": "49990407", "verdict": "negative", "reason": "Inkscape and Photopea fully replaced Photoshop for him; has not touched Adobe graphics app in years."}
+{"idx": 288, "product": "photoshop", "id": "49986853", "verdict": "mixed", "reason": "Calls Adobe suite annoying now but recalls late-eighties Photoshop as revelation that earned its throne for a decade."}
+{"idx": 289, "product": "photoshop", "id": "49986179", "verdict": "negative", "reason": "Does not like Photoshop, only has it to get Lightroom; uses Photoshop a few hours yearly for minor edits."}
+{"idx": 290, "product": "photoshop", "id": "49984071", "verdict": "negative", "reason": "Stopped using Photoshop when it stopped working well under Wine."}
+{"idx": 291, "product": "photoshop", "id": "49961401", "verdict": "positive", "reason": "Says any open-source alternative lacks ten major features Photoshop has; tried leaving Creative Suite for years, no competitor close."}
+{"idx": 292, "product": "photoshop", "id": "49883213", "verdict": "mixed", "reason": "Stuck with Windows at home because of Lightroom and Photoshop, which run almost but not quite well enough under Wine."}
+{"idx": 293, "product": "photoshop", "id": "49708112", "verdict": "exclude", "reason": "Mentions keeping Windows VM for Photoshop among non-native programs; no evaluative verdict on Photoshop."}
+{"idx": 294, "product": "photoshop", "id": "49517017", "verdict": "positive", "reason": "Runs last fully-buyable pre-subscription Photoshop version; calls it great."}
+{"idx": 295, "product": "photoshop", "id": "49485025", "verdict": "negative", "reason": "Built own image editor now used as replacement for Photoshop predatory subscription with cancellation penalty."}
+{"idx": 296, "product": "photoshop", "id": "49463189", "verdict": "negative", "reason": "Says AI crammed into Photoshop instead of fixing issues since 2009 broke straw; left Adobe entirely."}
+{"idx": 297, "product": "photoshop", "id": "49434312", "verdict": "positive", "reason": "Uses Photoshop on M4 machines; experience about 100x better than old Intel, only stutters after stacking effects."}
+{"idx": 298, "product": "photoshop", "id": "49333743", "verdict": "positive", "reason": "Says GIMP still lags behind Photoshop he used in late nineties and early 2000s."}
+{"idx": 299, "product": "photoshop", "id": "49330757", "verdict": "mixed", "reason": "Got quite good at Photoshop muscle memory in nineties but defends extra export keypresses in workflow discussion."}
+{"idx": 300, "product": "photoshop", "id": "49330228", "verdict": "mixed", "reason": "Used Photoshop almost twenty years; switching meant accepting lost productivity from familiarity, while GIMP UX remains hard to accept."}
+{"idx": 301, "product": "photoshop", "id": "49329982", "verdict": "negative", "reason": "Recent Photoshop attempts left him unable to figure even basic layer masks."}
+{"idx": 302, "product": "vscode", "id": "50903439", "verdict": "positive", "reason": "Uses VSCode for most languages because good integration, fast enough and free."}
+{"idx": 303, "product": "vscode", "id": "50894988", "verdict": "negative", "reason": "After years using VSCode switched to alternative he calls absolutely amazing."}
+{"idx": 304, "product": "vscode", "id": "50888142", "verdict": "positive", "reason": "Move to VSCode enabled newer C standard features and rewiring USB stack with string syntax finally working."}
+{"idx": 305, "product": "vscode", "id": "50877839", "verdict": "negative", "reason": "Main issue Microsoft moving functionality behind closed source including devcontainers; refuses spyware editor and migrated away."}
+{"idx": 306, "product": "vscode", "id": "50805246", "verdict": "mixed", "reason": "Keeps VSCode open mainly for database extension convenience while actively seeking simpler alternatives and agent SQL workflows."}
+{"idx": 307, "product": "vscode", "id": "50798373", "verdict": "positive", "reason": "Says VSCode works perfectly running server in container."}
+{"idx": 308, "product": "vscode", "id": "50776064", "verdict": "negative", "reason": "Used to love VSCode but has not opened it all year while living in alternative ADE."}
+{"idx": 309, "product": "vscode", "id": "50752865", "verdict": "positive", "reason": "Still uses VSCode with agent extensions; it does not get in way and prefers everything in one place."}
+{"idx": 310, "product": "vscode", "id": "50703940", "verdict": "exclude", "reason": "Mainly discusses leaving JetBrains IDEA; VSCode mentioned only as occasional code reading use with no verdict."}
+{"idx": 311, "product": "vscode", "id": "50702941", "verdict": "exclude", "reason": "Mainly JetBrains critique; VSCode mentioned as quick-edit tool with no evaluative verdict on VSCode."}
+{"idx": 312, "product": "vscode", "id": "50689091", "verdict": "positive", "reason": "Uses Zed or VSCode with AI subscriptions and can recommend this approach."}
+{"idx": 313, "product": "vscode", "id": "50658116", "verdict": "negative", "reason": "No longer uses VSCode; describes agent review workflow in alternative tool instead."}
+{"idx": 314, "product": "vscode", "id": "50587358", "verdict": "positive", "reason": "For non-Java work VSCode does the job and avoids paying pro version for language support."}
+{"idx": 315, "product": "vscode", "id": "50563137", "verdict": "negative", "reason": "Every AI-integrated app including VSCode slower; new chat feature buggy making trivial tasks take longer."}
+{"idx": 316, "product": "vscode", "id": "50524852", "verdict": "negative", "reason": "Says VSCode has become trash despite using it since day one."}
+{"idx": 317, "product": "vscode", "id": "50460403", "verdict": "negative", "reason": "Using VSCode feels like laggy piano chaotic mouse-keyboard dance versus subconscious emacs and vim flow."}
+{"idx": 318, "product": "vscode", "id": "50432818", "verdict": "negative", "reason": "Used to lose mind because assistant in VSCode used bash instead of edit tool diffs."}
+{"idx": 319, "product": "vscode", "id": "50428358", "verdict": "mixed", "reason": "Opens VSCode during review mainly for LSP and jumping refs; only reason still installed, frozen with AI disabled."}
+{"idx": 320, "product": "vscode", "id": "50416797", "verdict": "negative", "reason": "Switched from VSCode to Zed and now probably going back to PyCharm."}
+{"idx": 321, "product": "vscode", "id": "50416577", "verdict": "negative", "reason": "Used vim motions in VSCode among others; no extension reached natural feeling without deficiencies."}
+{"idx": 322, "product": "vscode", "id": "50412627", "verdict": "positive", "reason": "Uses VSCode GitLens for diffs because terminal git viewport too narrow for context."}
+{"idx": 323, "product": "vscode", "id": "50410088", "verdict": "positive", "reason": "States much prefers VSCode to IntelliJ."}
+{"idx": 324, "product": "vscode", "id": "50383338", "verdict": "mixed", "reason": "Uses VSCode for simple stuff but says definitely not favourite after other editor disappointments."}
+{"idx": 325, "product": "vscode", "id": "50380647", "verdict": "exclude", "reason": "Runs code-server instead of VSCode in browser-centric setup; no VSCode use experience described."}
+{"idx": 326, "product": "vscode", "id": "50380057", "verdict": "exclude", "reason": "Lists VSCode among local-model workflow setup without evaluative verdict."}
+{"idx": 327, "product": "vscode", "id": "50368566", "verdict": "positive", "reason": "Much prefers VSCode diff tool in per-task clones and uses it to launch builds."}
+{"idx": 328, "product": "vscode", "id": "50332081", "verdict": "negative", "reason": "Recent VSCode updates obscuring reasoning blocks and file diffs made observing agent process hard."}
+{"idx": 329, "product": "vscode", "id": "50301474", "verdict": "positive", "reason": "Calls VSCode with Claude extension still preferred development environment, missing its diffs and commits."}
+{"idx": 330, "product": "vscode", "id": "50252115", "verdict": "positive", "reason": "Uses extension in VSCode and everything works well for his type-checking workflow."}
+{"idx": 331, "product": "vscode", "id": "50220000", "verdict": "positive", "reason": "Says VSCode follows branch path just as well as vim in his experience, with lighter plugin process."}
+{"idx": 332, "product": "vscode", "id": "50153727", "verdict": "positive", "reason": "VSCode remote features became good enough he did not need vim anymore though still go-to when needed."}
+{"idx": 333, "product": "vscode", "id": "50099458", "verdict": "exclude", "reason": "Rarely makes manual changes in VSCode and asks for vim plugin; no evaluative verdict on VSCode."}
+{"idx": 334, "product": "vscode", "id": "50033125", "verdict": "positive", "reason": "Claims same diff, branch and commit functionalities exist within his VSCode setup."}
+{"idx": 335, "product": "vscode", "id": "50029509", "verdict": "positive", "reason": "Switched to VSCode because it runs a lot better and uses less memory than JVM IDE."}
+{"idx": 336, "product": "vscode", "id": "50012746", "verdict": "negative", "reason": "Assures far more productive in tmux plus nvim than in VSCode."}
+{"idx": 337, "product": "vscode", "id": "49981184", "verdict": "positive", "reason": "Switched to VSCode because heavy IDE overhead unjustified; basic navigation editor enough for eyeballing code."}
+{"idx": 338, "product": "vscode", "id": "49980915", "verdict": "mixed", "reason": "Finds VSCode lightweight in comparison despite plugins, while saying he endures it at work rather than being a user."}
+{"idx": 339, "product": "vscode", "id": "49980244", "verdict": "positive", "reason": "Needs VSCode to look through code and finds it good enough for read-only purposes."}
+{"idx": 340, "product": "vscode", "id": "49978103", "verdict": "negative", "reason": "For dotnet Rider runs rings around VSCode; even with plugin nowhere near functionality and too manual to configure."}
+{"idx": 341, "product": "vscode", "id": "49977501", "verdict": "mixed", "reason": "Still loves JetBrains IDEs but attention moved to VSCode because Claude plugin experience better and free."}
+{"idx": 342, "product": "vscode", "id": "49965313", "verdict": "positive", "reason": "Uses auto model selection in VSCode and calls it good enough."}
+{"idx": 343, "product": "vscode", "id": "49941993", "verdict": "positive", "reason": "Relies on VSCode-class editors because devcontainer native support just works after installing needed tools."}
+{"idx": 344, "product": "vscode", "id": "49933068", "verdict": "positive", "reason": "Was perfectly happy with VSCode before and uses its Copilot chat; calls rival GUIs far worse than VSCode."}
+{"idx": 345, "product": "vscode", "id": "49927402", "verdict": "positive", "reason": "Uses agent tool with VSCode at home and calls it really quite impressive."}
+{"idx": 346, "product": "vscode", "id": "49835426", "verdict": "positive", "reason": "Using VSCode Remote since it came out; calls it godsend giving near-local experience on trusted LAN."}
+{"idx": 347, "product": "vscode", "id": "49825842", "verdict": "negative", "reason": "Got tired of VSCode always complaining about something; likes alternatives that never gave headache."}
+{"idx": 348, "product": "vscode", "id": "49824802", "verdict": "negative", "reason": "After preferring system-ssh extension uninstalled VSCode and fully moved to VSCodium."}
+{"idx": 349, "product": "zed", "id": "50926037", "verdict": "mixed", "reason": "Finds Zed much faster and very capable yet AI integration feels afterthought gimmick not enough for him."}
+{"idx": 350, "product": "zed", "id": "50923437", "verdict": "negative", "reason": "Moved to Orca from Zed after prior VS Code; praises new agent runner for keeping sessions."}
+{"idx": 351, "product": "zed", "id": "50893119", "verdict": "positive", "reason": "Uses Zed and says they are great."}
+{"idx": 352, "product": "zed", "id": "50884857", "verdict": "negative", "reason": "Used Zed plus nvim but Zed does not refactor mangled YAML string blocks as well as VSCode; moved to VSCodium."}
+{"idx": 353, "product": "zed", "id": "50883984", "verdict": "positive", "reason": "Uses Zed with Vim mode, felt at home moving from Neovim and finds Zed works better out of box."}
+{"idx": 354, "product": "zed", "id": "50883960", "verdict": "negative", "reason": "Wants to like Zed but cold startup still higher than VSCode OSS version."}
+{"idx": 355, "product": "zed", "id": "50878238", "verdict": "negative", "reason": "Tried Zed but found its Claude integration not polished enough."}
+{"idx": 356, "product": "zed", "id": "50877839", "verdict": "positive", "reason": "Refuses closed-source VSCode and migrated to Zed for much of his work."}
+{"idx": 357, "product": "zed", "id": "50875786", "verdict": "positive", "reason": "Switched to Zed two years ago and never looked back; never wanted VSCode runtime."}
+{"idx": 358, "product": "zed", "id": "50875135", "verdict": "negative", "reason": "Every few months tries Zed but finds Go developer experience underwhelming."}
+{"idx": 359, "product": "zed", "id": "50874658", "verdict": "positive", "reason": "Switched to Zed almost two years ago and has not needed to return to VS Code for a long time."}
+{"idx": 360, "product": "zed", "id": "50874566", "verdict": "positive", "reason": "Moved to Zed liking lower memory footprint, native AI integration and vim bindings, occasionally launching VSCode for extensions."}
+{"idx": 361, "product": "zed", "id": "50835319", "verdict": "negative", "reason": "Cannot fully disable word wrap is only consistent pain point; would love to fully use Zed but says simply not option."}
+{"idx": 362, "product": "zed", "id": "50832692", "verdict": "negative", "reason": "Tried Zed on Linux again; font bugs, cannot fully disable word wrap and obvious search UX bug."}
+{"idx": 363, "product": "zed", "id": "50831569", "verdict": "negative", "reason": "Stopped using Zed because GPUI does not feel native on macOS and lacks Cocoa details like search pasteboard."}
+{"idx": 364, "product": "zed", "id": "50788277", "verdict": "positive", "reason": "Realized IDEA resource hog only after using Zed; switching projects in Zed is split second versus seconds in IDEA."}
+{"idx": 365, "product": "zed", "id": "50753492", "verdict": "positive", "reason": "Now using Zed lightweight and faster than previous IDE with nice diff view for code review work."}
+{"idx": 366, "product": "zed", "id": "50689091", "verdict": "positive", "reason": "Uses Zed or VSCode with AI subscriptions and can recommend this approach."}
+{"idx": 367, "product": "zed", "id": "50446147", "verdict": "positive", "reason": "After decade using Rider now just uses Zed and is surprised how fast language server is."}
+{"idx": 368, "product": "zed", "id": "50426115", "verdict": "negative", "reason": "Really dislikes Zed diff viewer, tried many times could not get used to it and stayed on VSCode."}
+{"idx": 369, "product": "zed", "id": "50416797", "verdict": "mixed", "reason": "Uses Zed terminal approach calling it best of both worlds, but switched from VSCode there and now probably going back to PyCharm."}
+{"idx": 370, "product": "zed", "id": "50405242", "verdict": "negative", "reason": "Tried Zed based on hype thinking it would feel amazing versus VSCode and it just did not."}
+{"idx": 371, "product": "zed", "id": "50404634", "verdict": "positive", "reason": "Recently switched to Zed because VSCode becoming bloated."}
+{"idx": 372, "product": "zed", "id": "50385255", "verdict": "negative", "reason": "Tried Zed quite a bit and noticed no performance difference versus VSCode; calls angle possibly overrated."}
+{"idx": 373, "product": "zed", "id": "50381494", "verdict": "positive", "reason": "Uses Zed for IDE and highly recommends it as super fast, intuitive and open source."}
+{"idx": 374, "product": "zed", "id": "50378907", "verdict": "mixed", "reason": "Primarily uses Zed and JetBrains; Zed has better agent support while JetBrains still better IDEs, both with limitations."}
+{"idx": 375, "product": "zed", "id": "50368526", "verdict": "positive", "reason": "At work uses Zed with corporate Claude subscription and calls it good setup."}
+{"idx": 376, "product": "zed", "id": "50270268", "verdict": "mixed", "reason": "Recently trying Zed more instead of PHPStorm and things feel mostly stable, while still wanting beefier machine."}
+{"idx": 377, "product": "zed", "id": "50252115", "verdict": "positive", "reason": "Uses extension in Zed among editors and everything works well for type-checking workflow."}
+{"idx": 378, "product": "zed", "id": "50241158", "verdict": "positive", "reason": "Tried other editor many times not good enough; switched to Zed since it was better."}
+{"idx": 379, "product": "zed", "id": "50237099", "verdict": "mixed", "reason": "Zed Agent with Codex native ACP convenient, but noticed discrepancies using Zed external agent with Claude."}
+{"idx": 380, "product": "zed", "id": "50236426", "verdict": "negative", "reason": "Finds Zed pretty basic on navigation and deep semantics loved in JetBrains tools for large codebases."}
+{"idx": 381, "product": "zed", "id": "50235874", "verdict": "positive", "reason": "Canceled long JetBrains subscription as unneeded; when IDE needed something like Zed was more than sufficient."}
+{"idx": 382, "product": "zed", "id": "50219918", "verdict": "positive", "reason": "Moved to Zed due to agentic coding after vi and VS Code extension years."}
+{"idx": 383, "product": "zed", "id": "50099801", "verdict": "positive", "reason": "Just uses Zed interfacing to agents via ACP; works like a charm."}
+{"idx": 384, "product": "zed", "id": "49909636", "verdict": "mixed", "reason": "Thinking-level selector in Zed never worked with bridged agent, but everything else used has worked."}
+{"idx": 385, "product": "zed", "id": "49871211", "verdict": "mixed", "reason": "Loves Zed editor but its AI review features lacking versus VSCode; goes back frequently ready to switch when usability resolved."}
+{"idx": 386, "product": "zed", "id": "49849581", "verdict": "positive", "reason": "Stopped VSCode over UI long ago and went to Zed; never going back."}
+{"idx": 387, "product": "zed", "id": "49791513", "verdict": "positive", "reason": "Uses Zed among editors for giant files like 100MB logs which it handles fine; mostly switched to Zed for those."}
+{"idx": 388, "product": "zed", "id": "49754991", "verdict": "negative", "reason": "Had to stop using Zed because main thread beachballed over thirty seconds in large macOS repos; issue closed unfixed."}
+{"idx": 389, "product": "zed", "id": "49745389", "verdict": "positive", "reason": "Uses Zed agent with markdown issues workflow; asking agent to implement works pretty well."}
+{"idx": 390, "product": "zed", "id": "49492843", "verdict": "positive", "reason": "Tab completion in Zed works great for him; also uses it with Claude Code extensively."}
+{"idx": 391, "product": "zed", "id": "49430966", "verdict": "positive", "reason": "For in-editor experience Zed is top notch; prefers Claude Code plus Zed combination."}
+{"idx": 392, "product": "zed", "id": "49429266", "verdict": "positive", "reason": "Calls Zed fine editor with nothing but good to say, while personally preferring Emacs muscle memory."}

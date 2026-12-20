@@ -1,0 +1,507 @@
+{
+  "https://app.super-productivity.com/": {
+    "id": "52bd639db97fdb98e9fcf01fed7e3c29446f4003d669cedc252e4402b4eae1ff",
+    "type": "text/html",
+    "status": 200
+  },
+  "https://app.super-productivity.com/styles-UADWF642.css": {
+    "id": "acfec16c1002a9da9fbded5a3f87e157d6f7e513a793ca576c36365da6d113b8",
+    "type": "text/css",
+    "status": 200
+  },
+  "https://app.super-productivity.com/polyfills-UK25TGHA.js": {
+    "id": "202d96418e30339cdb990db7a4afbf64505d3e9868809b2077a27bca9753883a",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/media/open-sans-latin-400-normal-WXNQF4GQ.woff2": {
+    "id": "0e44026ad31376af1b56593cd4acb4f353f8e8789c51759e18f64578e4ef296a",
+    "type": "font/woff2",
+    "status": 200
+  },
+  "https://app.super-productivity.com/main-23R33SUM.js": {
+    "id": "d0707e4a5bc244e6865a2c5a778da165178aa000fa0bb5de67eab6689570c964",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/i18n/en.json": {
+    "id": "5078f9f14798074907384e26d08ccdc2792bbee47f9ee641ffbf281b2d2565a3",
+    "type": "application/json",
+    "status": 200
+  },
+  "https://app.super-productivity.com/worker-UOC5ANLM.js": {
+    "id": "95722acc1d5e7c606055f77d7db55cea5d86c31bde0d4ee223ce84c1182757c5",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/media/material-symbols-outlined-B7I5BG3Z.woff2": {
+    "id": "f7ebbdfac4f5f19c7d4dd7da5b836955fea1e8eda7fc8288d12c8a482a95ed7f",
+    "type": "font/woff2",
+    "status": 200
+  },
+  "https://app.super-productivity.com/media/open-sans-symbols-400-normal-DSFHTPJY.woff2": {
+    "id": "c6c1ab23bf9b597a33167d2dccb714a5ca66f1dd7b9ba0d789b0319da16482ee",
+    "type": "font/woff2",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-DhsX0HZi.js": {
+    "id": "9de18be25b5e91a3c8b0ad7e3997d65539cce9ad9fd8bb434ef48f0a1124b0d4",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/gitlab.svg": {
+    "id": "8ef26a363a4b18dc39d2323051748beb9e8b60004fa312b21ee3d0e0d3c64188",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/plainspace.svg": {
+    "id": "67fe351fd0d7fff88e787377cd2b7beef3f37e779b992bb3df56db20a7af7f4b",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/gitea.svg": {
+    "id": "13dd7d806c3700b8e2f97dfaf4457822d746d5115a34263bf5368f458d8a975b",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/sync-off.svg": {
+    "id": "cc29e3ab4402bfeb16cd4afa985d285fb60b54a30fdbe41a64d81eb0d20c1f27",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/azure_devops.svg": {
+    "id": "f13db4e3475ddab39914b519f818235f22646311ddd5ce269b66f52ecf7f2efc",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/sync-ring.svg": {
+    "id": "43f3ba3c65345aac0c1c070ac08425c9fd41fab63800b2abc0e439a0ef5453f4",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/caldav.svg": {
+    "id": "5d39c266d4390e76324b8e9b3fdb65d18d1236cc69c3ac1d3a0995e5623b9514",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/calendar.svg": {
+    "id": "b6a744350f1fd4ae9fbe00461af64143a46f753771bb200f16cc13a88404c750",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/sync-in-progress.svg": {
+    "id": "3f5d483f7d2512a5d3b4da52897ef7e3acc66453927caa8a91dd0c52551974bb",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/github.svg": {
+    "id": "d1dc8bf7780f6e55d029bad55714d2b938bdb9651471818cdb791df37c5aac89",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/open-project.svg": {
+    "id": "a5e91962fe6f86462ac7e7119e8e72c0e1820533d5deffdec8616d7594071246",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/jira.svg": {
+    "id": "261227a242d53c25c3ddb5f2e78e062f0350412ff35fed081b47697809ba4c8e",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/remove-today-48px.svg": {
+    "id": "8efaa25afcab844a7e9e65efe1cf4923ff7a7395aed5023f2695711da747daf1",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/sync-done.svg": {
+    "id": "42a04ce0970b6a455a0566d1fdb6ce3e32abfaab4a19dc75965a0ffdf0cfab54",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/sp.svg": {
+    "id": "78afa163004244ffd318182988a38ff5ad4ae00f25cac9a400f26ca5a8eb864f",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/clickup.svg": {
+    "id": "664bc05f3d4a8d0dd2fe2bfe99284973b0043cb7e9da6ea64f88bd67d047a578",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/linear.svg": {
+    "id": "74e37c82a9e2cbe64940cc48a7315051201df740f817a2e570afd33633c8c52c",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/sync-error.svg": {
+    "id": "c8a425e08e57a3fe3440a3ff55ad61fc2a04e263619c6ade9e82997f11ae2595",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-CmMh7DwL.js": {
+    "id": "48cb9af33ed8f6afe6a719d00e2199fcfd864c75038558247e0aa1c0f395dd50",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-DfLZF-16.js": {
+    "id": "c82de05862282349bcf2a2263c88019dcde37132396199ad55b855aa0d758471",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-BUUHE0z2.js": {
+    "id": "8ecebb58b8a75f26166effe82e9a7a6014471624451432d0ec7e5986b0da18cd",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-DVZvTRwz.js": {
+    "id": "895f909cabe6f780ea98aa67801eb1f272442675883833392fcf85cb43400e7b",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-OG728GWJ.js": {
+    "id": "e1b99047976e1a5abaf177723c0521f97441782d1f17095aea1d33c21c6e1363",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-DW7Fus-x.js": {
+    "id": "c152fd2d327f54670cd37b6736f20c210df8cf0b1e9c82c140f7f1a5af793e36",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk--FmQF0sD.js": {
+    "id": "c33f32a1b514c6363b67bcff5d276d194f70321efe87d9012bee20d058c82d1d",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-DPuV7KN8.js": {
+    "id": "8dd8fd1a0affeb94f636dac790fe4e9b6aaf1bf84795f4e39837a07cd40635b2",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-DV1Dxdd7.js": {
+    "id": "6da269ee549246c29060ccc2ce72ad5c2f112f592a53dce4c829d9523a2e55a6",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-BYbMFqML.js": {
+    "id": "41661348399cb648597b6b8e0ec4eebbbd77c11ed7e5af675ed238871ed69a46",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/redmine.svg": {
+    "id": "067ba25518c677f57c4375ba75e4ee4da6bc6f4cbdd018fd647719ffc67e2757",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/trello.svg": {
+    "id": "772c1b38a89adce05d41edff114a13e4c6b02b8def569c69ad518bf7a75adaf0",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/icons/nextcloud_deck.svg": {
+    "id": "5ec3e62cd4b8efe20c26b11cc3a18bea2cf185940408e36d26deed4149139674",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-3-5mIZzs.js": {
+    "id": "de19aa3363de11ec30c0292745099bbdb771eda35228c34af892134c7c786262",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-BpKzu9Bk.js": {
+    "id": "273dc627a8ee634a7c859d2338e01385dcb974bc73f5548d1680aca5585ec0f3",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-Bd8HEj-R.js": {
+    "id": "2410c0f3db286af8e9862a4a69e83cd4e4decfa26d6801a089caf2f8de3c5556",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-2vweVDL8.js": {
+    "id": "566cb58b9680868323e04fdd597e5d27e8b27591ba570e66c6d2f7100cdf8ac2",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-DcywvsVs.js": {
+    "id": "6806d043f93fcb730d5b103c589784ba4d4bd39af9a544259082091fe8d9426f",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-DiPBfwpy.js": {
+    "id": "cd923852df25dec263a6616e4089ecbefec8e3f912d5c48a189075b258c7e96e",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-BIo1zmSs.js": {
+    "id": "9a3a897f00252a2c53453017e154f59606b3d56428e8c7784e0030409d84153a",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-BmleAKeg.js": {
+    "id": "f4cbccc33b1bb67e23d989e7d9a9ddeadbb67bccad9623b018d10710e305f02e",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-rChgDmg9.js": {
+    "id": "37d0129bdb418d3ee2bbb6b1abe3367ab55350fc00a3d4b8945d102edcad3d61",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-Bp51mIoh.js": {
+    "id": "9f69cf1279bb7a852c911788cb4f8fb2d3fb5df610b04794aa9f00ab74d94717",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-BHuKSazR.js": {
+    "id": "d838067caaf806268bcfc45b40dde9089706c705b5c379249efee37e8f4b47ec",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-BaizeaON.js": {
+    "id": "456642e08d712a1b3490ee1e19c8345eec27d5a0593e01893137f596f8b15599",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-B9pLOOG-.js": {
+    "id": "f91dbc6f932a0468ff14c21d3cb008db02e8c27eb7694c69222532489aef1050",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-D0WEZvEt.js": {
+    "id": "af8ffd2ea7ee21e3ef6f1242028768fafef016e2f8eb13201ff3af098a667925",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-CtckoRKj.js": {
+    "id": "4c4a4b732c64dc8ca01909a3f198f2b7742c12e3036fb9fba4c46fdd255bdc30",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-DcxjMJFK.js": {
+    "id": "c387ccf146c3b115e4c289216e76b0ecb110f66ca539b465c1187cf297325112",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-CB_wdXWH.js": {
+    "id": "e248e7d47b020989d88f2bc5fb94315831a4a5ba0de53e8425d2a3a3d3417711",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-CPCGjYB1.js": {
+    "id": "5d9a36a28a3700309ea6bedacbbdb98428e53d9ba35c7d272cd4f977ecbe75ec",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-D0CG4pra.js": {
+    "id": "defe9dbeb67c5fd9486f5868cdf7178e7a75b60552c76222ac578a222adec978",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-Cjxk4Wir.js": {
+    "id": "e82994be32115046cce9edd762a010827fe3913b7721ac0ffa47a712a526d2c2",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/bundled-plugins/yesterday-tasks-plugin/manifest.json": {
+    "id": "1a87a51c13b4c12ead4ad69d8e6faa449f50c0f126c250f9ca0e84dd85b7651c",
+    "type": "application/json",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-BO74aAto.js": {
+    "id": "b62c5080e65fdd8b3ea9956f99daf8ccb3a9f8f23e17f189390f35e01efc4eef",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-CAJHTA4h.js": {
+    "id": "9ae17eb27d169384b2c7a601f796ff109e48cf034135119cd51a3136da39c719",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-20V7Y-sc.js": {
+    "id": "ee2800b539cd3203d38002927900923419f1f16276fddd2bfa94c68c8c26910b",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-xevOCduP.js": {
+    "id": "77a002b45a009232759f7d2d48026b839a1a0bfa8e3a7a88b64be937aa1feb79",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-sJHDmIbZ.js": {
+    "id": "75c704d3e91a19b5f0a1cb36e7c4b7ca7d92e2e8b9c1a68bceffc45cd58ee488",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/bundled-plugins/yesterday-tasks-plugin/icon.svg": {
+    "id": "8e2aeaf34d89cd82240fd9bf53705d3ba77791325190e325023e64675389003e",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-CaYpxc7k.js": {
+    "id": "59d90125f52fc04748982ef442fff33eb9e9ece0eefcfcf7d557055c5552728d",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-C93oGqoc.js": {
+    "id": "b7c0dd7119fa2804f2bb3dbde8a569a6860987f8484fa87d7fdbecaebb9b0940",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-BX3ec9jZ.js": {
+    "id": "948925679a3a6fb8c0442107f7478696ca839674700da79b870cf1cb038126df",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-BGmEap4q.js": {
+    "id": "5736747fb51fce75ba9b7320bbd6b2fbac4800a710e05695f894ec85ac0e1174",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-DjO231Kv.js": {
+    "id": "460430fbf404d0104c6008d775c5e8acc6c868f967ca0eedb891994ff321edbc",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-BxqSnyAH.js": {
+    "id": "c4ec03c956d3844a1d0bcc14fca6ab9f4127e3ea889953b5f97c37f1e94782b9",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-B4sdJrv3.js": {
+    "id": "dbd76dccd4d66922fd7ffcb1caec51c1d604432424f022aa8b36f05ebf80da6c",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-CW2mSDBF.js": {
+    "id": "9d040bce9fbcd5a1f4f3b8c0716f38304a3cb56c2d73226a31a83d1f52036906",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-DrQVEI0d.js": {
+    "id": "fb43f4779b8d21510ee43628257f6c5800a49b5c42ceb6376f06d23db76deac2",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-jh0w4CLx.js": {
+    "id": "8c0ef20fe4fcfdaa07baf38cfb13535ad4966391a1a8208fb8533f93310d2afa",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-EJXbv7FU.js": {
+    "id": "6ba587af1bf7a6ebb92e4fc900f81e931b1794812d73a8600313782743c3f19b",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-H-CxZHbl.js": {
+    "id": "8e3788eb41af54d2901733f6e84282f6529e1573942eebd7bae1ed4e822a1d8f",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/bundled-plugins/sync-md/manifest.json": {
+    "id": "118b1f1c7e9ef09d76c1de9272cccac22345505dbfc8724c8c9ab2b7e2ed7f5d",
+    "type": "application/json",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-B4EOb65q.js": {
+    "id": "6c1b5a4634513cffe4fe7642a9b0c6d78342a52889f323d441b2d3e5a94effb3",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-CYZAIEh6.js": {
+    "id": "ee44ac17f8e980ba3c7047907650f073c3d6e0e4d0ee3d9d4abf02e2262b8697",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-DrJ5IzE8.js": {
+    "id": "27f55330af9795bdeaf6f7bae70116ba6c2e3d24417baa1f33e4d4292a9b5c2d",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-C4iDArlv.js": {
+    "id": "ecca46577239ded23eaa0fcd98aa8a6da9e4a4abfee5969d2c9956c42d6d4426",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-CB7kzaDH.js": {
+    "id": "52b0f3b5c938370d346e070dbdb55e0a7b4bcad2e137b75c0c1aa45cdc5dcc4e",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-DTerwnNp.js": {
+    "id": "749ddfd065dcd0ff60031340619cf0dfd0ab57ac727f7da97912216cfea76a76",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-XePr40rx.js": {
+    "id": "571e6de867387a43f5a1a07100c734a263c2a9e1e4d772c8f6208a379b172614",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-RRDEnC4y.js": {
+    "id": "ea9d033d5b9c78e3a7157062ab2859905de9114bdb028f6942f6f65a7424d5d6",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-B0LeWpdI.js": {
+    "id": "7076683470faa067fa1137de594d1a8d1f561238d1b7c9ceef6ede54e2bbdc1b",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/bundled-plugins/sync-md/icon.svg": {
+    "id": "a4bce13208667bc005006c05b57eed3af087dac339407005d4a31e91e2a7382f",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-DCm0JM1l.js": {
+    "id": "bc8f6aa8ce79cce63b07fcf718ab35dc2107e78bc23855dc295ac06222cffa6d",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-DPfE-FIf.js": {
+    "id": "1cb28a020e61c56de0f25076232accf22223f097423df04db65e8c638af19a75",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/chunk-BAaFqXo_.js": {
+    "id": "7ac7551fbca74f345216422115a016c8c0ed31dd5b2f1b81d05ac5475f76b640",
+    "type": "application/javascript",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/bundled-plugins/api-test-plugin/manifest.json": {
+    "id": "77c3142994cf1c006d964a6fbb470c9a995cd703040de914c1f44e6a42c560a4",
+    "type": "application/json",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/bundled-plugins/api-test-plugin/icon.svg": {
+    "id": "63de210f106661fc5878f9b9af95c093cfc2a9d98befe83750242e06761b5b11",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/bundled-plugins/procrastination-buster/manifest.json": {
+    "id": "b803b73b34ef484ae963dc96d29594a67d95db8b3bd0cd340485d6d4720c6f80",
+    "type": "application/json",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/bundled-plugins/procrastination-buster/icon.svg": {
+    "id": "dbe6592edf40f101afb5646f68018eba92c7e4baf69190c0a4f433adfc0a263b",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/bundled-plugins/automations/manifest.json": {
+    "id": "a000def35425d9246f1d9d77a610234d782ed99340ef9c15e53a04095aea2c1b",
+    "type": "application/json",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/bundled-plugins/automations/icon.svg": {
+    "id": "23c45a908511602a8b576489816c88e29e1e4db460e7e7e021f878fe7deb0e29",
+    "type": "image/svg+xml",
+    "status": 200
+  },
+  "https://app.super-productivity.com/assets/bundled-plugins/github-issue-provider/manifest.json": {
+    "id": "e7ef5f85f2da6bd4739f8f86566ecba9389423a210eaeba5e8edb97bbdd18c31",
+    "type": "application/json",
+    "status": 200
+  }
+}

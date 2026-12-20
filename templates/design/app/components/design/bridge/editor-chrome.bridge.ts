@@ -101,6 +101,7 @@ import {
   type FrameworkDebugProvenance,
 } from "./debug-provenance";
 import { NATIVE_EDITOR_VIEWPORT_CLIP_RULE } from "./native-region-export";
+import { previewChecks } from "./preview-checks";
 import { serializeRuntimeLayerSnapshot as serializeSharedRuntimeLayerSnapshot } from "./runtime-layer-snapshot";
 import {
   collectRuntimeSnapshotResources,
@@ -1250,7 +1251,28 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     );
     // Insert after the previous source node so later CSS keeps winning the cascade.
     var cursor: Node | null = null;
-    Array.prototype.slice.call(next.children).forEach(function (node: Element) {
+    // Nodes after the last one that matches a live node are new at the end of
+    // the head; inserting them after the cursor or at the top would put them
+    // ahead of live rules the source doesn't know, and those would win.
+    var remaining: Record<string, number> = {};
+    Object.keys(present).forEach(function (key) {
+      remaining[key] = (present[key] || []).length;
+    });
+    var lastMatched = -1;
+    Array.prototype.forEach.call(
+      next.children,
+      function (node: Element, index: number) {
+        var key = node.outerHTML;
+        if (remaining[key]) {
+          remaining[key] -= 1;
+          lastMatched = index;
+        }
+      },
+    );
+    Array.prototype.slice.call(next.children).forEach(function (
+      node: Element,
+      index: number,
+    ) {
       var key = node.outerHTML;
       var match = present[key] && present[key].shift();
       if (match) {
@@ -1271,7 +1293,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var inserted = document.importNode(node, true);
       document.head.insertBefore(
         inserted,
-        cursor ? (cursor as Node).nextSibling : document.head.firstChild,
+        index > lastMatched
+          ? null
+          : cursor
+            ? (cursor as Node).nextSibling
+            : document.head.firstChild,
       );
       cursor = inserted;
     });
@@ -30576,9 +30602,18 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     { capture: true, passive: true },
   );
 
+  let restorePreviewChecks: (() => void) | undefined;
   window.addEventListener("message", function (e) {
     if (e.source !== window.parent) return;
     if (!e.data) return;
+    if (e.data.type === "agent-native:preview-checks") {
+      restorePreviewChecks?.();
+      restorePreviewChecks =
+        e.data.stress === true || e.data.targets === true
+          ? previewChecks(e.data.stress === true, e.data.targets === true)
+          : undefined;
+      return;
+    }
     if (e.data.type === "agent-native:cross-screen-modifier-snapshot-probe") {
       if (typeof e.data.requestId !== "string") return;
       var snapshotId =

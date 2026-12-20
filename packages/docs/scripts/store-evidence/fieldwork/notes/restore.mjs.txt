@@ -1,0 +1,12 @@
+import fs from 'node:fs'
+import {createHash} from 'node:crypto'
+fs.mkdirSync('assets',{recursive:true})
+for(const k of ['stack','note','super']){
+ const map=JSON.parse(fs.readFileSync(k+'.json','utf8'))
+ for(const [url,{id}] of Object.entries(map)){
+  const file='assets/'+id
+  const bytes=fs.existsSync(file)?fs.readFileSync(file):Buffer.from(await (await fetch(url,{redirect:'error'})).arrayBuffer())
+  if(createHash('sha256').update(bytes).digest('hex')!==id)throw Error('Original asset unavailable at '+url)
+  fs.writeFileSync(file,bytes)
+ }
+}

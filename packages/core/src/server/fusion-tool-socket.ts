@@ -159,7 +159,10 @@ export function openFusionToolSocket(ref: FusionBranchRef): FusionToolSocket {
         error,
       );
       // Keep in-flight calls; an idle socket would otherwise carry the expiring token into the next call.
-      if (ws === socket && pending.size === 0) socket.close();
+      if (ws === socket && pending.size === 0) {
+        ws = undefined;
+        socket.close();
+      }
     }
   }
 

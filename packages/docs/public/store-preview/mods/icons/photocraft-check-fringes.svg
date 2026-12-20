@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <clipPath id="card">
+      <rect width="64" height="64" rx="14"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="32" height="64" fill="#181A22"/>
+    <rect x="32" width="32" height="64" fill="#EFF1F6"/>
+    <path d="M32 12A20 20 0 0 0 32 52" stroke="#00D4FF" stroke-width="5" stroke-linecap="round"/>
+    <path d="M32 12A20 20 0 0 1 32 52" stroke="#FF2E88" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="32" cy="32" r="14" fill="#3B4258"/>
+    <path d="M32 18A14 14 0 0 1 32 46Z" fill="#CBD5E1"/>
+    <line x1="32" y1="8" x2="32" y2="56" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5"/>
+  </g>
+</svg>

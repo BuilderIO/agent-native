@@ -8,24 +8,20 @@ import {
 export const GRID_COLUMNS = 3;
 
 function GridLines({ gridLines }: { gridLines: "all" | "edges" }) {
-  const columns = gridLines === "all" ? GRID_COLUMNS : 1;
+  const interior = gridLines === "all";
   return (
     <div
       aria-hidden="true"
-      className={[
-        "pointer-events-none absolute inset-y-0 left-1/2 z-0 box-border grid w-full max-w-site -translate-x-1/2 gap-px",
-        "border-x border-solid border-[var(--b-border-subtle)]",
-        columns === GRID_COLUMNS ? "grid-cols-3" : "grid-cols-1",
-      ].join(" ")}
+      className="pointer-events-none absolute inset-x-0 inset-y-0 z-0 mx-auto grid w-full max-w-site grid-cols-3"
     >
-      {Array.from({ length: columns }, (_, i) => (
+      {Array.from({ length: GRID_COLUMNS }, (_, col) => (
         <div
-          key={i}
-          className={
-            i > 0
-              ? "-ml-px border-l border-solid border-[var(--b-border-subtle)]"
-              : undefined
-          }
+          key={col}
+          className={[
+            "box-border border-solid border-[var(--b-border-subtle)]",
+            col === 0 || interior ? "border-l" : "",
+            col === GRID_COLUMNS - 1 ? "border-r" : "",
+          ].join(" ")}
         />
       ))}
     </div>

@@ -15,12 +15,14 @@ describe("openFusionToolSocket", () => {
   let methods: string[];
 
   function mintReady(expiresInMs = 15 * 60_000) {
-    mintMock.mockResolvedValue({
+    const session = {
       status: "ready",
       socketUrl: `ws://127.0.0.1:${(server.address() as AddressInfo).port}`,
       token: "tool-token",
       expiresAt: new Date(Date.now() + expiresInMs).toISOString(),
-    });
+    };
+    mintMock.mockResolvedValue(session);
+    return session;
   }
 
   beforeEach(async () => {
@@ -160,12 +162,19 @@ describe("openFusionToolSocket", () => {
   });
 
   it("drops an idle socket when the token refresh fails", async () => {
-    mintReady(60_000);
+    let failRefresh: (error: Error) => void = () => {};
+    mintMock.mockResolvedValueOnce(mintReady(60_000)).mockReturnValueOnce(
+      new Promise((_, reject) => {
+        failRefresh = reject;
+      }),
+    );
     const socket = openFusionToolSocket({ projectId: "p", branchName: "b" });
     try {
       await socket.call("read", []);
-      mintMock.mockRejectedValueOnce(new Error("auth down"));
+      // The refresh fires right after connecting; fail it only once the call is done.
       await vi.waitFor(() => expect(mintMock).toHaveBeenCalledTimes(2));
+      failRefresh(new Error("auth down"));
+      await vi.waitFor(() => expect(server.clients.size).toBe(0));
       await socket.call("read", []);
       expect(protocols).toEqual(["tool-token", "tool-token"]);
     } finally {

@@ -7,6 +7,7 @@ import {
   designSourceMutationLockKey,
   lockDesignFilesTable,
 } from "../source-workspace.js";
+import { recordFrameElementEdits } from "./frame-element-edits.js";
 import {
   assertVisualEditBoardDataSize,
   assertVisualEditBoardFileSize,
@@ -390,6 +391,12 @@ async function mutateDesignDataUnlocked<TTransactionResult>({
               id: file.id,
               content: mutation.content,
               previousContent: file.content,
+            });
+            await recordFrameElementEdits(tx, {
+              designId,
+              frameId: file.id,
+              before: file.content,
+              after: mutation.content,
             });
           }
         }

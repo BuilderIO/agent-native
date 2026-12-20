@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="1440" height="900" fill="#F6F1EA"/>
+  <!-- Announcement bar -->
+  <rect x="0" y="0" width="1440" height="36" fill="#171A21"/>
+  <text x="720" y="23" text-anchor="middle" font-size="12" letter-spacing="1.5" fill="#F6F1EA">FREE SHIPPING OVER $199 &#183; 45-DAY HOME TRIAL &#183; 2-YEAR WARRANTY</text>
+  <!-- Header -->
+  <rect x="0" y="36" width="1440" height="62" fill="#FFFFFF"/>
+  <rect x="0" y="97" width="1440" height="1" fill="#E6DDD2"/>
+  <circle cx="80" cy="67" r="17" fill="#FF5A2D"/>
+  <text x="80" y="74" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF">a</text>
+  <text x="108" y="72" font-size="23" font-weight="700" letter-spacing="3" fill="#171A21">AURAL</text>
+  <text x="109" y="88" font-size="8" letter-spacing="3" fill="#8A8378">AUDIO CO.</text>
+  <text x="375" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#171A21">Headphones</text>
+  <rect x="335" y="84" width="80" height="3" rx="1.5" fill="#FF5A2D"/>
+  <text x="495" y="72" text-anchor="middle" font-size="15" fill="#3D3831">Earbuds</text>
+  <text x="600" y="72" text-anchor="middle" font-size="15" fill="#3D3831">Speakers</text>
+  <text x="715" y="72" text-anchor="middle" font-size="15" fill="#3D3831">Accessories</text>
+  <text x="845" y="72" text-anchor="middle" font-size="15" fill="#3D3831">Support</text>
+  <!-- Search -->
+  <rect x="1015" y="49" width="195" height="36" rx="18" fill="#F6F1EA" stroke="#E0D6C8" stroke-width="1"/>
+  <circle cx="1037" cy="67" r="6" fill="none" stroke="#171A21" stroke-width="2"/>
+  <line x1="1041.5" y1="71.5" x2="1046" y2="76" stroke="#171A21" stroke-width="2" stroke-linecap="round"/>
+  <text x="1056" y="72" font-size="13" fill="#8A8378">Search audio</text>
+  <!-- Icon buttons -->
+  <circle cx="1242" cy="67" r="18" fill="#F6F1EA" stroke="#E0D6C8" stroke-width="1"/>
+  <path d="M1234 62h3l2.5 11h9l2-9h-13" fill="none" stroke="#171A21" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1241" cy="77" r="1.8" fill="#171A21"/>
+  <circle cx="1249" cy="77" r="1.8" fill="#171A21"/>
+  <circle cx="1261" cy="51" r="9" fill="#FF5A2D" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="1261" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
+  <circle cx="1294" cy="67" r="18" fill="#F6F1EA" stroke="#E0D6C8" stroke-width="1"/>
+  <path d="M1294 76c-5-3.4-8-6-8-9.2 0-2 1.4-3.3 3.1-3.3 1.9 0 3.4 1.2 4.9 3.1 1.5-1.9 3-3.1 4.9-3.1 1.7 0 3.1 1.3 3.1 3.3 0 3.2-3 5.8-8 9.2z" fill="none" stroke="#171A21" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="1346" cy="67" r="18" fill="#F6F1EA" stroke="#E0D6C8" stroke-width="1"/>
+  <circle cx="1346" cy="63.5" r="4" fill="none" stroke="#171A21" stroke-width="1.8"/>
+  <path d="M1339 75c1.6-3.2 4.2-4.8 7-4.8s5.4 1.6 7 4.8" fill="none" stroke="#171A21" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Hero copy -->
+  <rect x="80" y="122" width="216" height="28" rx="14" fill="#FFFFFF" stroke="#E6DDD2" stroke-width="1"/>
+  <circle cx="97" cy="136" r="4" fill="#FF5A2D"/>
+  <text x="109" y="140" font-size="11" font-weight="700" letter-spacing="1.5" fill="#B33A1F">NEW &#183; AURAL ONE MK II</text>
+  <text x="80" y="212" font-size="64" font-weight="700" letter-spacing="-1" fill="#171A21">Hear every</text>
+  <text x="80" y="296" font-size="64" font-weight="700" letter-spacing="-1" fill="#171A21">detail<tspan fill="#FF5A2D">.</tspan></text>
+  <text x="80" y="334" font-size="17" fill="#5C554B">Studio-grade sound, sculpted for everyday listening.</text>
+  <text x="80" y="359" font-size="17" fill="#5C554B">Adaptive noise cancelling and 40 hours of playtime.</text>
+  <rect x="80" y="376" width="182" height="52" rx="26" fill="#171A21"/>
+  <text x="171" y="408" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">Shop headphones</text>
+  <rect x="276" y="376" width="168" height="52" rx="26" fill="none" stroke="#171A21" stroke-width="1.5"/>
+  <text x="360" y="408" text-anchor="middle" font-size="15" font-weight="700" fill="#171A21">Explore bundles</text>
+  <text x="80" y="452" font-size="13" fill="#5C554B">&#10003; 45-day home trial      &#10003; Free shipping      &#10003; 2-year warranty</text>
+  <!-- Hero product illustration -->
+  <circle cx="1065" cy="300" r="208" fill="none" stroke="#EAD9C6" stroke-width="1.5" stroke-dasharray="3 8"/>
+  <circle cx="1065" cy="300" r="184" fill="#FCE8D8"/>
+  <circle cx="1065" cy="300" r="184" fill="none" stroke="#F3D3B8" stroke-width="1"/>
+  <ellipse cx="1065" cy="460" rx="140" ry="15" fill="#EAD9C6"/>
+  <path d="M925 340 A140 140 0 0 1 1205 340" fill="none" stroke="#171A21" stroke-width="34" stroke-linecap="round"/>
+  <path d="M938 332 A127 127 0 0 1 1192 332" fill="none" stroke="#FF5A2D" stroke-width="5" stroke-linecap="round"/>
+  <path d="M952 338 A114 114 0 0 1 1178 338" fill="none" stroke="#3A3F4B" stroke-width="10" stroke-linecap="round"/>
+  <rect x="918" y="262" width="18" height="52" rx="9" fill="#171A21"/>
+  <rect x="1194" y="262" width="18" height="52" rx="9" fill="#171A21"/>
+  <circle cx="1065" cy="180" r="7" fill="#171A21"/>
+  <rect x="893" y="298" width="74" height="122" rx="34" fill="#171A21"/>
+  <rect x="905" y="320" width="50" height="78" rx="25" fill="#FF5A2D"/>
+  <rect x="919" y="342" width="22" height="34" rx="11" fill="#171A21"/>
+  <circle cx="930" cy="359" r="4" fill="#F6F1EA"/>
+  <rect x="1163" y="298" width="74" height="122" rx="34" fill="#171A21"/>
+  <rect x="1175" y="320" width="50" height="78" rx="25" fill="#FF5A2D"/>
+  <rect x="1189" y="342" width="22" height="34" rx="11" fill="#171A21"/>
+  <circle cx="1200" cy="359" r="4" fill="#F6F1EA"/>
+  <path d="M1200 420 C1218 452 1160 470 1128 500" fill="none" stroke="#171A21" stroke-width="4" stroke-linecap="round"/>
+  <!-- Hero floating chips -->
+  <rect x="748" y="178" width="138" height="40" rx="20" fill="#FFFFFF" stroke="#E6DDD2" stroke-width="1"/>
+  <circle cx="768" cy="198" r="5" fill="#1E3A3A"/>
+  <text x="781" y="203" font-size="13" font-weight="700" fill="#171A21">40h battery</text>
+  <rect x="1244" y="178" width="154" height="40" rx="20" fill="#FFFFFF" stroke="#E6DDD2" stroke-width="1"/>
+  <circle cx="1264" cy="198" r="5" fill="#FF5A2D"/>
+  <text x="1277" y="203" font-size="13" font-weight="700" fill="#171A21">Adaptive ANC</text>
+  <circle cx="1232" cy="138" r="36" fill="#171A21"/>
+  <text x="1232" y="134" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">$349</text>
+  <text x="1232" y="151" text-anchor="middle" font-size="8" letter-spacing="1.5" fill="#F6C9B8">SAVE $50</text>
+  <rect x="1198" y="438" width="176" height="42" rx="21" fill="#FFFFFF" stroke="#E6DDD2" stroke-width="1"/>
+  <text x="1286" y="455" text-anchor="middle" font-size="13" font-weight="700" fill="#171A21">Aural One</text>
+  <text x="1286" y="471" text-anchor="middle" font-size="10" fill="#8A8378">Matte Black &#183; Hi-Res Audio</text>
+  <!-- Decorative dots -->
+  <circle cx="795" cy="300" r="4" fill="#FF5A2D"/>
+  <circle cx="795" cy="322" r="4" fill="#171A21"/>
+  <circle cx="795" cy="344" r="4" fill="#1E3A3A"/>
+  <circle cx="1335" cy="300" r="4" fill="#1E3A3A"/>
+  <circle cx="1335" cy="322" r="4" fill="#FF5A2D"/>
+  <circle cx="1335" cy="344" r="4" fill="#171A21"/>
+  <!-- Category navigation -->
+  <text x="80" y="536" font-size="15" font-weight="700" fill="#171A21">Shop by category</text>
+  <rect x="325" y="510" width="92" height="38" rx="19" fill="#FFFFFF" stroke="#E0D6C8" stroke-width="1"/>
+  <text x="371" y="534" text-anchor="middle" font-size="14" fill="#3D3831">All</text>
+  <rect x="429" y="510" width="152" height="38" rx="19" fill="#171A21"/>
+  <text x="505" y="534" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">Headphones</text>
+  <rect x="593" y="510" width="118" height="38" rx="19" fill="#FFFFFF" stroke="#E0D6C8" stroke-width="1"/>
+  <text x="652" y="534" text-anchor="middle" font-size="14" fill="#3D3831">Earbuds</text>
+  <rect x="723" y="510" width="118" height="38" rx="19" fill="#FFFFFF" stroke="#E0D6C8" stroke-width="1"/>
+  <text x="782" y="534" text-anchor="middle" font-size="14" fill="#3D3831">Speakers</text>
+  <rect x="853" y="510" width="142" height="38" rx="19" fill="#FFFFFF" stroke="#E0D6C8" stroke-width="1"/>
+  <text x="924" y="534" text-anchor="middle" font-size="14" fill="#3D3831">Accessories</text>
+  <rect x="1007" y="510" width="108" height="38" rx="19" fill="#FFFFFF" stroke="#E0D6C8" stroke-width="1"/>
+  <text x="1061" y="534" text-anchor="middle" font-size="14" fill="#3D3831">Bundles</text>
+  <!-- Section heading -->
+  <text x="80" y="588" font-size="22" font-weight="700" fill="#171A21">Featured products</text>
+  <text x="1360" y="588" text-anchor="end" font-size="14" font-weight="700" fill="#B33A1F">View all products &#8594;</text>
+  <!-- Card 1: Headphones -->
+  <rect x="80" y="602" width="410" height="276" rx="20" fill="#FFFFFF" stroke="#E6DDD2" stroke-width="1"/>
+  <rect x="96" y="618" width="378" height="108" rx="14" fill="#E9E6E0"/>
+  <rect x="108" y="630" width="96" height="22" rx="11" fill="#171A21"/>
+  <text x="156" y="645" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1" fill="#FFFFFF">BESTSELLER</text>
+  <ellipse cx="285" cy="716" rx="72" ry="7" fill="#D8D2C6"/>
+  <path d="M228 690 A57 57 0 0 1 342 690" fill="none" stroke="#171A21" stroke-width="15" stroke-linecap="round"/>
+  <path d="M236 686 A49 49 0 0 1 334 686" fill="none" stroke="#FF5A2D" stroke-width="3" stroke-linecap="round"/>
+  <rect x="208" y="664" width="34" height="50" rx="15" fill="#171A21"/>
+  <rect x="216" y="676" width="18" height="26" rx="9" fill="#FF5A2D"/>
+  <rect x="328" y="664" width="34" height="50" rx="15" fill="#171A21"/>
+  <rect x="336" y="676" width="18" height="26" rx="9" fill="#FF5A2D"/>
+  <text x="104" y="752" font-size="13" fill="#FF5A2D">&#9733;&#9733;&#9733;&#9733;&#9733;</text>
+  <text x="196" y="752" font-size="12" fill="#8A8378">4.9 (248 reviews)</text>
+  <text x="104" y="777" font-size="19" font-weight="700" fill="#171A21">Aural One Headphones</text>
+  <text x="104" y="797" font-size="13" fill="#5C554B">Adaptive ANC &#183; 40-hour battery</text>
+  <text x="104" y="822" font-size="20" font-weight="700" fill="#171A21">$349</text>
+  <text x="162" y="822" font-size="14" fill="#8A8378">$399</text>
+  <circle cx="332" cy="812" r="15" fill="none" stroke="#171A21" stroke-width="1.5"/>
+  <circle cx="332" cy="812" r="10" fill="#171A21"/>
+  <circle cx="364" cy="812" r="10" fill="#EDE4D3" stroke="#D8CDB8" stroke-width="1"/>
+  <circle cx="396" cy="812" r="10" fill="#FF5A2D"/>
+  <rect x="104" y="832" width="362" height="34" rx="17" fill="#171A21"/>
+  <text x="285" y="854" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">Add to cart</text>
+  <!-- Card 2: Earbuds -->
+  <rect x="515" y="602" width="410" height="276" rx="20" fill="#FFFFFF" stroke="#E6DDD2" stroke-width="1"/>
+  <rect x="531" y="618" width="378" height="108" rx="14" fill="#E3EAD9"/>
+  <rect x="543" y="630" width="56" height="22" rx="11" fill="#1E3A3A"/>
+  <text x="571" y="645" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1" fill="#FFFFFF">NEW</text>
+  <ellipse cx="720" cy="716" rx="66" ry="7" fill="#C9D4BC"/>
+  <circle cx="682" cy="650" r="17" fill="#5F7163"/>
+  <rect x="675" y="662" width="11" height="24" rx="5.5" fill="#5F7163"/>
+  <circle cx="678" cy="646" r="5" fill="#F6F1EA"/>
+  <circle cx="758" cy="650" r="17" fill="#EDF0E6" stroke="#B9C4AC" stroke-width="1"/>
+  <rect x="751" y="662" width="11" height="24" rx="5.5" fill="#EDF0E6" stroke="#B9C4AC" stroke-width="1"/>
+  <circle cx="754" cy="646" r="5" fill="#5F7163"/>
+  <rect x="662" y="672" width="116" height="44" rx="18" fill="#FDFCF9" stroke="#C2CCB4" stroke-width="1"/>
+  <line x1="662" y1="688" x2="778" y2="688" stroke="#D8DCC8" stroke-width="1.5"/>
+  <circle cx="720" cy="701" r="3.5" fill="#7A8B6F"/>
+  <text x="539" y="752" font-size="13" fill="#FF5A2D">&#9733;&#9733;&#9733;&#9733;&#9733;</text>
+  <text x="631" y="752" font-size="12" fill="#8A8378">4.8 (512 reviews)</text>
+  <text x="539" y="777" font-size="19" font-weight="700" fill="#171A21">Aural Buds Pro</text>
+  <text x="539" y="797" font-size="13" fill="#5C554B">Spatial audio &#183; Wireless charging</text>
+  <text x="539" y="822" font-size="20" font-weight="700" fill="#171A21">$179</text>
+  <text x="597" y="822" font-size="14" fill="#8A8378">$219</text>
+  <circle cx="767" cy="812" r="15" fill="none" stroke="#171A21" stroke-width="1.5"/>
+  <circle cx="767" cy="812" r="10" fill="#7A8B6F"/>
+  <circle cx="799" cy="812" r="10" fill="#FDFCF9" stroke="#D8CDB8" stroke-width="1"/>
+  <circle cx="831" cy="812" r="10" fill="#171A21"/>
+  <rect x="539" y="832" width="362" height="34" rx="17" fill="#1E3A3A"/>
+  <text x="720" y="854" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">Add to cart</text>
+  <!-- Card 3: Speaker -->
+  <rect x="950" y="602" width="410" height="276" rx="20" fill="#FFFFFF" stroke="#E6DDD2" stroke-width="1"/>
+  <rect x="966" y="618" width="378" height="108" rx="14" fill="#FCE8D8"/>
+  <rect x="978" y="630" width="78" height="22" rx="11" fill="#FF5A2D"/>
+  <text x="1017" y="645" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1" fill="#FFFFFF">LIMITED</text>
+  <ellipse cx="1155" cy="716" rx="64" ry="7" fill="#EFD2B8"/>
+  <path d="M1126 640 A29 22 0 0 1 1184 640" fill="none" stroke="#B45A32" stroke-width="6" stroke-linecap="round"/>
+  <rect x="1112" y="638" width="86" height="78" rx="16" fill="#171A21"/>
+  <rect x="1122" y="648" width="66" height="10" rx="5" fill="#FF5A2D"/>
+  <circle cx="1155" cy="678" r="16" fill="none" stroke="#F6F1EA" stroke-width="3"/>
+  <circle cx="1155" cy="678" r="6.5" fill="#FF5A2D"/>
+  <circle cx="1138" cy="703" r="2.5" fill="#8A8378"/>
+  <circle cx="1155" cy="703" r="2.5" fill="#8A8378"/>
+  <circle cx="1172" cy="703" r="2.5" fill="#8A8378"/>
+  <text x="974" y="752" font-size="13" fill="#FF5A2D">&#9733;&#9733;&#9733;&#9733;&#9733;</text>
+  <text x="1066" y="752" font-size="12" fill="#8A8378">4.9 (186 reviews)</text>
+  <text x="974" y="777" font-size="19" font-weight="700" fill="#171A21">Aural Field Speaker</text>
+  <text x="974" y="797" font-size="13" fill="#5C554B">Room-filling sound &#183; Water resistant</text>
+  <text x="974" y="822" font-size="20" font-weight="700" fill="#171A21">$229</text>
+  <text x="1032" y="822" font-size="14" fill="#8A8378">$279</text>
+  <circle cx="1202" cy="812" r="15" fill="none" stroke="#171A21" stroke-width="1.5"/>
+  <circle cx="1202" cy="812" r="10" fill="#C96F2E"/>
+  <circle cx="1234" cy="812" r="10" fill="#1E3A3A"/>
+  <circle cx="1266" cy="812" r="10" fill="#171A21"/>
+  <rect x="974" y="832" width="362" height="34" rx="17" fill="#FF5A2D"/>
+  <text x="1155" y="854" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">Add to cart</text>
+</svg>
