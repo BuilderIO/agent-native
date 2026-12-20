@@ -17,6 +17,10 @@ The timer started before launching each sandboxed process and ended when it clos
 
 [OpenClaw 2026.12.16](openclaw.json) also returned all three tags using its local agent with read-only tool access. We did not test Manus, scheduling or messaging.
 
+### Claude Code plugin validation
+
+The [terminal capture](../../../../public/store-preview/workflows/claude-plugin.webp) shows a separate, untimed offline check on December 20. Claude Code 2.1.353 validated a synthetic release-tools plugin. The shell filtered the JSON response to show success and the names of the skill and agent. We replayed the recorded session in a terminal to capture it. Neither the skill nor the agent ran.
+
 ### Repeat the file test
 
 Use an isolated Apple silicon Mac with Node 26 and the macOS sandbox utility. Use a clean temporary directory outside your home. The [test script](agents.ts.txt) uses only local responses. The fixture strings in its provider settings have no account privileges. No sign-in or API key is needed. The portable script expects the Claude executable in its working directory and omits private process logs.

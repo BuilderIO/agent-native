@@ -1092,7 +1092,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [13, 2, 6],
+            counts: [25, 3, 9],
           },
           {
             label: "Reddit",
@@ -1100,7 +1100,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
         ],
         takeaway:
-          "Longtime users liked **speeding up repetitive drawing with commands and scripts**. Licensing costs and changes to familiar shortcuts frustrated some users. The accounts cover several generations of AutoCAD.",
+          "Longtime users sped up **repetitive drawings with commands and scripts**. Others struggled to learn 3D modeling or keep older licenses working. These reports span several releases, including AutoCAD LT.",
         href: "autocad.md",
       },
       {
@@ -1470,7 +1470,14 @@ const reports: Partial<Record<string, Fieldwork>> = {
           ],
         },
       ],
-      images: [],
+      images: [
+        {
+          app: "Claude Code",
+          src: "/store-preview/workflows/claude-plugin.webp",
+          caption:
+            "A recorded terminal session shows Claude Code validating a local plugin and listing its skill and agent.",
+        },
+      ],
     },
     feedback: [
       {
@@ -1479,11 +1486,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [10, 1, 9],
+            counts: [17, 4, 17],
           },
         ],
         takeaway:
-          "Developers credited Claude Code with **catching review issues** and finishing fixes where other tools stalled. Several preferred the terminal to the desktop app. **Unexpected charges and usage limits** made alternatives more appealing to some.",
+          "Developers credited Claude Code with **catching review issues** and finishing fixes in the terminal. Others ran into unexpected charges, usage limits or missed instructions in long sessions.",
         href: "claude-code.md",
       },
       {
@@ -1711,11 +1718,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [6, 3, 11],
+            counts: [11, 17, 19],
           },
         ],
         takeaway:
-          "Developers liked **model choice** for different coding tasks, and some kept Cursor for completions alone. Others missed familiar **VS Code workflows** as the interface changed or found direct model subscriptions better value.",
+          "Developers liked **switching models by task**. Some kept Cursor just for Tab completions. Others found billing hard to predict or missed familiar VS Code workflows after updates.",
         href: "cursor.md",
       },
       dedicatedFeedback("Zed"),
@@ -2918,9 +2925,9 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "Chrome and Brave **kept the draft after navigating back** in all eight rounds each. Chrome opened the local record sooner in seven rounds. Median download and return times differed by less than 1.5 ms.",
+        "Chrome **found the target in a 4,000-row page sooner** in all eight pairs and opened a local record sooner in seven. Both browsers restored every draft and form. Median download and return times differed by less than 1.5 ms.",
       method:
-        "December 20, 2026 · M2 Pro · Chrome 159.0.8154.108 and Brave 1.101.67 (Chromium 159.0.8154.113). Each of four blocks used fresh profiles and two paired rounds. Chrome went first in blocks one and four, Brave in two and three. Each timer included checking the record text, downloaded bytes and filename, or restored draft. All 48 checks passed. This measures a local fixture with automation overhead, excluding internet latency.",
+        "December 20, 2026 · M2 Pro · Chrome 159.0.8154.108 and Brave 1.101.67 (Chromium 159.0.8154.113). The record, download and draft tests used four profile pairs with two rounds each. A separate headless test used eight fresh profile pairs and alternated browser order. It checked the selection and scroll position after window.find, then verified all four form values after navigating back. All 80 checks passed. Times include automation and validation on local pages. They exclude internet latency and opening the Find bar.",
       source: "files/README.md",
       runs: [
         {
@@ -2944,6 +2951,16 @@ const reports: Partial<Record<string, Fieldwork>> = {
                 46.931, 29.029, 43.626, 18.456, 35.466, 28.661, 34.426, 33.729,
               ],
             },
+            {
+              task: "Find text in 4,000 rows",
+              ms: [
+                41.178, 23.768, 36.442, 28.786, 40.413, 41.788, 37.799, 44.842,
+              ],
+            },
+            {
+              task: "Restore four form fields",
+              ms: [19.657, 19.9, 29.92, 21.047, 25.744, 30.369, 26.987, 28.717],
+            },
           ],
         },
         {
@@ -2965,6 +2982,18 @@ const reports: Partial<Record<string, Fieldwork>> = {
                 41.496, 24.041, 56.511, 21.188, 40.878, 30.084, 46.487, 21.758,
               ],
             },
+            {
+              task: "Find text in 4,000 rows",
+              ms: [
+                55.479, 62.874, 46.694, 32.516, 52.764, 52.473, 40.305, 50.765,
+              ],
+            },
+            {
+              task: "Restore four form fields",
+              ms: [
+                21.951, 26.574, 23.845, 25.439, 26.066, 21.101, 29.881, 39.237,
+              ],
+            },
           ],
         },
       ],
@@ -2973,28 +3002,28 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "Google Chrome",
-        period: "2019–2026",
+        period: "2009–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [12, 1, 12],
+            counts: [27, 18, 24],
           },
         ],
         takeaway:
-          "Several people switched to Chrome for **site compatibility** or higher-resolution video playback. Speed comparisons with Firefox went both ways. **Ad blocker restrictions** repeatedly prompted departures, particularly among uBlock Origin users.",
+          "Readers stayed for **site compatibility and developer tools**. Memory use, battery drain and restrictions on ad blockers drove some back to Firefox or Safari.",
         href: "google-chrome.md",
       },
       {
         name: "Brave Browser",
-        period: "2025–2026",
+        period: "2017–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [13, 3, 9],
+            counts: [37, 14, 17],
           },
         ],
         takeaway:
-          "Readers praised **ad blocking** on phones and desktops, especially for YouTube, though some also used network filters. Several preferred disabling optional extras. Mobile users reported **broken links, playback and page formatting** on particular sites.",
+          "Readers praised **built-in ad blocking**, especially on YouTube. Many turned off rewards and wallet features. Some reported sync failures or broken links on mobile.",
         href: "brave-browser.md",
       },
     ],
@@ -3532,15 +3561,15 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "Adobe Illustrator",
-        period: "2009–2025",
+        period: "2009–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [12, 1, 9],
+            counts: [21, 4, 14],
           },
         ],
         takeaway:
-          "Experienced users valued **quick, precise edits** once they knew the shortcuts. Others struggled with selection tools or saw artwork change when converting formats. Some accounts describe much older versions.",
+          "Designers relied on **artboards and print controls** for production work. Some preferred a lighter editor for interface design or saw artwork change when converting formats.",
         href: "adobe-illustrator.md",
       },
       {
@@ -3679,11 +3708,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [11, 6, 3],
+            counts: [16, 10, 5],
           },
         ],
         takeaway:
-          "Designers valued **precise control over text wrapping and page breaks** in books and print layouts. Some found it harder to change an existing layout or clean up formatting imported from Word.",
+          "Designers valued **control over text wrapping and page breaks** in books and print layouts. Some spent time cleaning up imported formatting or saw memory use climb during long sessions.",
         href: "adobe-indesign.md",
       },
     ],
@@ -3797,7 +3826,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [7, 4, 8],
+            counts: [22, 9, 11],
           },
           {
             label: "Reddit",
@@ -3805,7 +3834,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
         ],
         takeaway:
-          "Photographers liked **getting through RAW edits quickly**, sometimes with plugins that saved a trip to Photoshop. Large catalogs divided opinion, particularly around disk activity, organization and slowdowns.",
+          "Photographers liked **finding and editing RAW files** in one place. Large catalogs divided opinion, particularly over search and speed. The reports cover several versions, including Lightroom Classic.",
         href: "adobe-lightroom.md",
       },
       {
@@ -4068,11 +4097,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [12, 6, 3],
+            counts: [28, 18, 11],
           },
         ],
         takeaway:
-          "People liked **building diagrams together** with ready-made icons and flexible connectors. Some still spent time aligning shapes by hand or ran into plan limits on a project.",
+          "People liked **building diagrams together** with ready-made icons and flexible connectors. Some found hand drawing quicker or ran into plan limits when sharing a diagram.",
         href: "lucidchart.md",
       },
       dedicatedFeedback("Mermaid Live Editor"),
@@ -4221,11 +4250,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [5, 3, 14],
+            counts: [8, 11, 20],
           },
         ],
         takeaway:
-          "Two people reported **low costs with DeepSeek**. Others described **heavy token use** on stalled tasks. One person liked scheduled prompts, a feature disabled in the Agent-Native edition.",
+          "Some users kept costs down with **small, focused tasks**. Others reported high token use and slow responses from local models. The scheduled updates some praised are disabled in the Store edition.",
         href: "openclaw.md",
       },
     ],
@@ -4827,11 +4856,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [7, 1, 12],
+            counts: [7, 2, 29],
           },
         ],
         takeaway:
-          "Some users valued **mail rules** and keeping scheduling, contacts and tasks alongside email. Others reported **delivery and sync interruptions** or missed Windows features on Mac. Experiences varied considerably across versions and workplace setups.",
+          "Some users valued **mail rules and calendar integration**. Others ran into repeated sign-in prompts or had trouble with sync and search. Experiences varied by version and workplace setup.",
         href: "microsoft-outlook.md",
       },
       {

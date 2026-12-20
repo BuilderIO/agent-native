@@ -17,6 +17,17 @@ The table gives each paired round in milliseconds. Use the draft procedure below
 | 7     | 50.409      | 63.187     | 42.758          | 31.118         | 34.426      | 46.487     |
 | 8     | 43.019      | 55.467     | 29.618          | 27.640         | 33.729      | 21.758     |
 
+## Find a record and restore a four-field form
+
+[Eight additional pairs](find-and-restore.csv) ran on the same M2 Pro and browser versions on December 20, 2026. We used macOS 26.5.2, Playwright 1.62.1 and Node 24.24.0. Each of the 16 headless processes used a fresh profile at 1160 × 820. Chrome went first in odd pairs. Each browser ran Find before the form test.
+
+1. Load a local 4,000-row page and allow 500 ms to settle. Time a native window.find call for FN-13862 through verification that the selection is correct and row 3,862 has scrolled into view. This excludes opening the Find bar and the final screen paint.
+2. Fill four form controls, navigate away and wait 300 ms. Time going back through page load, URL verification and an exact match of all four values.
+
+The Node clock included automation and checks. Startup, initial page load, data entry, outgoing navigation and screenshots were outside the timers. All 32 checks passed. We kept every measured pair after the pilot. Background load was uncontrolled.
+
+Chrome finished Find first in all eight pairs. For the form, Chrome finished first in six pairs, but Brave’s median was 0.613 ms lower. The median of each browser’s eight times and the count of individual wins answer different questions. These offline tests cannot predict general browsing speed.
+
 ## Earlier browser series and Syncthing trials
 
 December 19, 2026 · Apple M2 Pro · [All 84 observations](operations.csv)

@@ -39,6 +39,12 @@ In December 2026 we collected firsthand experiences by searching product names, 
 
 **Who’s missing.** The sample reflects what we could find and read. Hacker News favors technical users and GitHub issues concentrate on problems that may already be fixed. Some Reddit threads were inaccessible. Reports span 2007 to 2026. An older version or a mobile app can behave differently from the current desktop release. Apple review links include review IDs but may open the ratings list instead of a specific review. Use the recurring themes to decide what to check in your own workflow.
 
+### Browser, design and developer tools
+
+On December 20, 2026, we added 270 Hacker News experiences across 11 products. The new sample includes 87 browser reports, 67 about Adobe design tools and AutoCAD, 36 about Lucidchart, 62 about coding tools and OpenClaw, and 18 about desktop Outlook.
+
+A second reader checked the original comments and surrounding discussion. We checked for repeat accounts within each product and left out 18 more candidates at the final review because the edition or the assessment was unclear. The dates are publication dates. Some reports refer to earlier releases. We kept mobile store reviews out of this expansion.
+
 ### Desktop database clients
 
 On December 20, 2026, a second review of 142 additional Hacker News observations found 68 with a firsthand outcome and a clear assessment of the desktop app. We added 27 for [DBeaver](dbeaver.md), 22 for [DataGrip](datagrip.md) and 19 for [TablePlus](tableplus.md). We checked the original comments and their parent discussions where necessary, and screened for repeated accounts within each product. One comment qualified for two products. Both guides use the same DBeaver sample.
