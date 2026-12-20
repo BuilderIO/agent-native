@@ -124,6 +124,11 @@ export function FeatureReport({
           {all ? "Show summary" : "See the full report"}
         </button>
       </div>
+      {apps.length > 3 && (
+        <p className="mb-2 text-xs text-[var(--b-text-secondary)] sm:hidden">
+          {article.scroll}
+        </p>
+      )}
       <TooltipProvider delayDuration={180}>
         <div
           role="region"
@@ -135,7 +140,11 @@ export function FeatureReport({
             id="feature-table"
             aria-labelledby="matrix-heading"
             className="w-full table-fixed border-separate border-spacing-0 text-sm"
-            style={{ minWidth: 155 + apps.length * 143 }}
+            style={
+              apps.length > 3
+                ? { minWidth: 120 + apps.length * 100 }
+                : undefined
+            }
           >
             <thead>
               <tr>
@@ -143,7 +152,12 @@ export function FeatureReport({
                   scope="col"
                   className={
                     sticky +
-                    " w-[155px] py-3 text-[var(--b-text-secondary)] md:w-[30%]"
+                    " py-3 text-[var(--b-text-secondary)] " +
+                    (apps.length > 3
+                      ? "w-[120px] md:w-[24%]"
+                      : apps.length === 3
+                        ? "w-[34%] md:w-[30%]"
+                        : "w-[40%] md:w-[30%]")
                   }
                 >
                   Feature
@@ -155,7 +169,7 @@ export function FeatureReport({
                     <th
                       key={name}
                       scope="col"
-                      className="px-1 py-3 text-center font-medium md:text-base"
+                      className="px-0.5 py-3 text-center align-top text-xs font-medium [overflow-wrap:anywhere] sm:align-middle sm:text-sm md:text-base [&>a]:max-sm:flex-col [&>span]:max-sm:flex-col [&>*]:max-w-full"
                     >
                       {pair && i === 2 ? (
                         <a
@@ -233,7 +247,7 @@ export function FeatureReport({
                           aria-controls={key + "-notes"}
                           aria-expanded={open}
                           onClick={toggle}
-                          className="flex min-h-12 w-full cursor-pointer items-center gap-2 py-2 pe-2 text-left md:text-base"
+                          className="flex min-h-12 w-full cursor-pointer items-center gap-1 py-2 pe-1 text-left text-xs [overflow-wrap:anywhere] sm:gap-2 sm:pe-2 sm:text-sm md:text-base"
                         >
                           <IconChevronDown
                             aria-hidden
@@ -254,7 +268,7 @@ export function FeatureReport({
                           {status === "mod" ? (
                             <a
                               href={sources[i]}
-                              className="inline-flex min-h-11 items-center justify-center gap-1 text-lime-300! hover:underline"
+                              className="inline-flex min-h-11 max-w-full flex-col items-center justify-center gap-1 py-1 text-xs [overflow-wrap:anywhere] text-lime-300! sm:flex-row sm:text-sm hover:underline"
                             >
                               <Mark status={status} />
                               {apps[i] === "Compositor" ? "Compare edits" : mod}
@@ -365,5 +379,6 @@ export function FeatureReport({
 // Editorial content for the English comparison edition.
 const article = {
   method: "How we verify features",
+  scroll: "Swipe across the table to see all the apps.",
   diagramTests: "Diagram library tests",
 };

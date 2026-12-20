@@ -77,6 +77,13 @@ function Bar({ row }: { row: Coverage }) {
     </span>
   );
 }
+function includedReports(row: Report["overall"]) {
+  return [row.originalFeedback, row.alternativeFeedback].reduce(
+    (n, group) => n + group.positive + group.negative + group.mixed,
+    0,
+  );
+}
+
 function Feedback({
   name,
   sample,
@@ -89,27 +96,39 @@ function Feedback({
   return (
     <div className="min-w-0">
       <h3 className="mb-1 text-xl font-medium">{name}</h3>
-      <div className={subdued}>
-        {fmt(total)} {article.reportsAcross} {sample.products}{" "}
-        {article.products}{" "}
-      </div>
-      <div
-        className="my-4 flex h-4 overflow-hidden rounded-sm gap-px"
-        aria-hidden
-      >
-        {values.map((n, i) => (
-          <span key={i} className={bands[i]?.[2]} style={{ flex: n }} />
-        ))}
-      </div>
-      <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-        {["Positive", "Mixed", "Negative"].map((label, i) => (
-          <span key={label} className="inline-flex items-center gap-2">
-            <span className={"size-2 rounded-sm " + bands[i]?.[2]} />
-            {label} {Math.round((100 * (values[i] ?? 0)) / total)}% ({values[i]}
-            )
-          </span>
-        ))}
-      </div>
+      {sample.products === 0 ? (
+        <p className={subdued}>{article.noSample}</p>
+      ) : (
+        <>
+          <div className={subdued}>
+            {fmt(total)}{" "}
+            {sample.products === 1
+              ? article.about + sample.soleProduct
+              : article.reportsAcross +
+                " " +
+                sample.products +
+                " " +
+                article.products}
+          </div>
+          <div
+            className="my-4 flex h-4 overflow-hidden rounded-sm gap-px"
+            aria-hidden
+          >
+            {values.map((n, i) => (
+              <span key={i} className={bands[i]?.[2]} style={{ flex: n }} />
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {["Positive", "Mixed", "Negative"].map((label, i) => (
+              <span key={label} className="inline-flex items-center gap-2">
+                <span className={"size-2 rounded-sm " + bands[i]?.[2]} />
+                {label} {Math.round((100 * (values[i] ?? 0)) / total)}% (
+                {values[i]})
+              </span>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }
@@ -117,10 +136,7 @@ export function StoreReport({ report }: { report: Report }) {
   const path = useStorePath();
   const { overall: o, categories, comparisons } = report;
   const total = checks(o);
-  const included = [o.originalFeedback, o.alternativeFeedback].reduce(
-    (n, group) => n + group.positive + group.negative + group.mixed,
-    0,
-  );
+  const included = includedReports(o);
   const columns = 30;
   const marks = bands.flatMap(([key, , , color]) =>
     Array<string>(o[key]).fill(color),
@@ -280,22 +296,27 @@ export function StoreReport({ report }: { report: Report }) {
                   </summary>
                   <div className={"pb-4 text-sm " + subdued}>
                     {c.partial} {article.partial} {c.missing} {article.missing}{" "}
-                    {c.unknown} {article.unverified} {fmt(c.reports)}{" "}
-                    {article.communityReports}{" "}
+                    {c.unknown} {article.unverified}
                   </div>
+                  <p className={"mb-4 text-sm " + subdued}>
+                    {fmt(includedReports(c))} {article.outOf} {fmt(c.reports)}{" "}
+                    {article.eligible}{" "}
+                    <a
+                      href="#feedback"
+                      className="underline underline-offset-4"
+                    >
+                      {article.criteriaLink}
+                    </a>
+                  </p>
                   <div className="grid gap-4 md:grid-cols-2 mb-6">
-                    {c.originalFeedback.products > 0 && (
-                      <Feedback
-                        name="Original apps"
-                        sample={c.originalFeedback}
-                      />
-                    )}
-                    {c.alternativeFeedback.products > 0 && (
-                      <Feedback
-                        name="Open-source alternatives"
-                        sample={c.alternativeFeedback}
-                      />
-                    )}
+                    <Feedback
+                      name="Original apps"
+                      sample={c.originalFeedback}
+                    />
+                    <Feedback
+                      name="Open-source alternatives"
+                      sample={c.alternativeFeedback}
+                    />
                   </div>
                   {comparisons
                     .filter((x) => x.category === c.name)
@@ -518,11 +539,15 @@ const article = {
   creative:
     "Creative tools fully supported 100 of 144 checks. Another 23 needed a mod or covered only part of the task. A drawing app can handle the sketch you made in Miro and still leave you without a way to run a team vote.",
   smallSamples:
-    "The smaller samples deserve a closer look. Productivity tools covered 11 of 12 checks, but that tells us much less about the whole category. Expand a row to see exactly which apps we included.",
+    "The smaller samples deserve a closer look. Productivity tools covered 11 of 12 checks, but that tells us much less about the whole category. Each comparison counts only tasks the original app fully supports. Expand a row to see the apps and results.",
   partial: "partial ·",
   missing: "missing ·",
-  unverified: "unverified ·",
-  communityReports: "community reports",
+  unverified: "unverified",
+  eligible: "community reports met the criteria for this chart.",
+  criteriaLink: "How we selected reports",
+  about: "reports about ",
+  noSample:
+    "No product met both criteria. We require at least 20 reports per product, with at least half from outside GitHub issues.",
   feedbackTitle: "What people liked and what went wrong",
   outOf: "of",
   sentiment:

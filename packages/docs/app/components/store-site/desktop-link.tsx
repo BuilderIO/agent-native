@@ -19,7 +19,10 @@ import {
   DialogTrigger,
 } from "../ui/dialog";
 import { Button, buttonClassName } from "../website-redesign/ds/button";
+import { copyText } from "../website-redesign/ds/clipboard";
 import { Input } from "../website-redesign/ds/input";
+import { readStoreDestination } from "./store-destination";
+import { useModCopy } from "./store-mods-copy";
 
 function Platforms({ windows }: { windows: boolean | null }) {
   const t = useT();
@@ -73,6 +76,12 @@ export function DesktopLinkForm({
   const t = useT();
   const { locale } = useLocale();
   const id = useId();
+  const copy = useModCopy();
+  const destination = readStoreDestination(hash);
+  const selection = destination?.mod
+    ? copy.name(destination.mod.id) + " · " + destination.app.name
+    : destination?.app.name;
+  const [copied, setCopied] = useState<boolean>();
   const { windowsAvailable, emailAvailable } = useDesktopRelease(true);
   const [manual, setManual] = useState(false);
   const url = SITE_URL + sitePathForLocale("/download", locale) + hash;
@@ -123,7 +132,18 @@ export function DesktopLinkForm({
   return (
     <div className="mx-auto flex w-full max-w-sm flex-col gap-5 text-center">
       <Title className="m-0 text-balance hyphens-none text-2xl font-medium leading-tight tracking-tight">
-        {t("downloadPage.emailTitle").replace("Agent-Native", "Agent‑Native")}
+        {selection && (
+          <span className="block [overflow-wrap:anywhere]">{selection}</span>
+        )}
+        <span
+          className={
+            selection
+              ? "mt-1.5 block text-base font-normal tracking-normal text-[var(--b-text-secondary)]"
+              : undefined
+          }
+        >
+          {t("downloadPage.emailTitle").replace("Agent-Native", "Agent‑Native")}
+        </span>
       </Title>
       <Platforms windows={windowsAvailable} />
       <Description
@@ -154,12 +174,32 @@ export function DesktopLinkForm({
             {t("downloadPage.shareDesktop")}
           </Button>
         ) : (
-          <Input
-            aria-label={t("siteContent.copyLink")}
-            value={url}
-            readOnly
-            onFocus={(event) => event.currentTarget.select()}
-          />
+          <>
+            <Button
+              type="button"
+              variant="cta"
+              icon={null}
+              onClick={() => void copyText(url).then(setCopied)}
+            >
+              <span aria-live="polite">
+                {t(copied ? "siteContent.copied" : "siteContent.copyLink")}
+              </span>
+            </Button>
+            {copied === false && (
+              <div className="grid gap-2 text-sm">
+                <span role="alert">{t("siteContent.copyFailed")}</span>
+                <textarea
+                  aria-label={t("siteContent.copyLink")}
+                  className="w-full resize-none rounded-[var(--b-radius)] border border-[var(--b-border-default)] p-2 text-base"
+                  rows={4}
+                  dir="ltr"
+                  value={url}
+                  readOnly
+                  onFocus={(event) => event.currentTarget.select()}
+                />
+              </div>
+            )}
+          </>
         ))}
       {emailAvailable && status !== "sent" && (
         <form
