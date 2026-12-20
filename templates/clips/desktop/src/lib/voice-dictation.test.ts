@@ -271,6 +271,12 @@ function emitFinal(runId: number, text: string) {
   }
 }
 
+function emitPartial(runId: number, text: string) {
+  for (const callback of tauri.transcripts.partial) {
+    callback({ text, source: "mic", runId });
+  }
+}
+
 describe("desktop voice dictation runs", () => {
   let dispose: (() => void) | undefined;
   let restoreAudioContext: (() => void) | undefined;
@@ -1902,18 +1908,102 @@ describe("desktop voice dictation runs", () => {
       },
     );
 
+    // The first dictation after launch lost its last words: Whisper's stop
+    // answered only once its model had loaded and run a cold first pass, by
+    // which time the run had ended on the partial text.
+    it("pastes every word of a Whisper dictation whose stop answers late after a cold start", async () => {
+      let answer!: (stop: StopAnswer) => void;
+      engineStopAnswers(
+        () =>
+          new Promise((resolve) => {
+            answer = resolve;
+          }),
+      );
+      const runId = await startRun("whisper");
+      // The cold first pass has heard only the start of the dictation.
+      emitPartial(runId, "recognized");
+      await release();
+      await vi.advanceTimersByTimeAsync(12_000);
+      await settle();
+      expect(runStates(runId)).not.toContain("error");
+
+      emitFinal(runId, "recognized words and the rest");
+      answer({ failure: null, dictation: null, voice: "heard", words: "keep" });
+      await vi.advanceTimersByTimeAsync(250);
+      await settle();
+      expect(tauri.invoke).toHaveBeenCalledWith("complete_voice_dictation", {
+        text: "recognized words and the rest",
+      });
+      expect(runStates(runId)).not.toContain("error");
+    });
+
+    it("tells a released Whisper dictation to drop its words when it is cancelled", async () => {
+      engineStopAnswers(() => new Promise(() => {}));
+      const runId = await startRun("whisper");
+      await release();
+      await settle();
+      await dispatch("voice:cancel");
+      await settle();
+
+      expectDiscarded("whisper", runId);
+    });
+
+    it("closes a Whisper dictation whose model failed to load while the key was held", async () => {
+      const runId = await startRun("whisper");
+      for (const callback of tauri.transcripts.error) {
+        callback({
+          error: "whisper model load failed: bad file",
+          source: "mic",
+          runId,
+        });
+      }
+      await settle();
+
+      expectDiscarded("whisper", runId);
+      expect(stateChanges().at(-1)).toMatchObject({ runId, state: "error" });
+    });
+
+    it("closes a Whisper dictation whose model failed before its start answered", async () => {
+      let finishStart!: () => void;
+      tauri.invoke.mockImplementation((command) => {
+        if (command === "audio_transcription_start") {
+          return new Promise<void>((resolve) => {
+            finishStart = resolve;
+          });
+        }
+        return Promise.resolve(undefined);
+      });
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      const runId = await startRun("whisper", { held: false, mode: "toggle" });
+      for (const callback of tauri.transcripts.error) {
+        callback({
+          error: "whisper model load failed: bad file",
+          source: "mic",
+          runId,
+        });
+      }
+      finishStart();
+      await settle();
+
+      expectDiscarded("whisper", runId);
+      expect(runStates(runId)).not.toContain("recording");
+      expect(stateChanges().at(-1)).toMatchObject({ runId, state: "error" });
+    });
+
     it("ends a Whisper stop that never answers as a provider failure, not no speech", async () => {
       vi.spyOn(console, "warn").mockImplementation(() => {});
       engineStopAnswers(() => new Promise(() => {}));
       const runId = await startRun("whisper");
       emitFinal(runId, "recognized words");
       await release();
-      // Whisper's own stop gives up on its worker after 4 s.
-      await vi.advanceTimersByTimeAsync(4_000);
+      // Whisper's own stop gives up after at most 24 s plus the recording's
+      // length, when its model was still loading and then caught up. This
+      // key was held for about a second, so the interface waits about 27 s.
+      await vi.advanceTimersByTimeAsync(26_000);
       await settle();
       expect(runStates(runId)).not.toContain("error");
 
-      await vi.advanceTimersByTimeAsync(1_000);
+      await vi.advanceTimersByTimeAsync(2_000);
       await settle();
       expect(stateChanges().at(-1)).toMatchObject({
         runId,
