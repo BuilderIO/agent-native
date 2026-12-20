@@ -1,6 +1,10 @@
 import type { MetaFunction } from "react-router";
 
-import { SITE_URL, withDefaultSocialImage } from "../../seo";
+import {
+  SITE_URL,
+  storeSocialImageMeta,
+  withDefaultSocialImage,
+} from "../../seo";
 
 // English research pages share their metadata with the sitemap and Markdown exports.
 export const benchmarkIndex = {
@@ -89,7 +93,12 @@ export function benchmarkMeta(
   return ({ loaderData, params }) => {
     const page = staticPage ?? benchmarkForSegment(params.app);
     if (!loaderData || !page) return [{ name: "robots", content: "noindex" }];
+    const segment = page.path.slice(benchmarkIndex.path.length, -1) || "index";
     return withDefaultSocialImage([
+      ...storeSocialImageMeta("benchmarks/" + segment, page.title),
+      { property: "og:title", content: page.title },
+      { name: "twitter:title", content: page.title },
+      { name: "twitter:description", content: page.description },
       { title: page.title + " | Agent-Native" },
       { name: "description", content: page.description },
       {

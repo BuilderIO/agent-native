@@ -13,3 +13,7 @@ The three apps in the table did not display release numbers. The last column ide
 ## Amplitude
 
 On December 20, 2026, we opened the [public e-commerce dashboard](https://app.amplitude.com/analytics/share/1117935ea5cd43948d81000491fc48f4) signed out in Chromium 159.0.8154.6 at 1440 × 900 on macOS. Scroll to the purchased categories chart and the average cart value table. The [full screenshot](../../public/store-preview/interfaces/web-amplitude.png) includes an empty neighboring chart. The dashboard uses rolling dates, so the values can change. The page loaded `v0-main-Bra3q8sE.js` and Highcharts 11.4.9.
+
+## Google Calendar
+
+On December 20, 2026 we opened the [public U.S. holiday calendar](https://calendar.google.com/calendar/embed?src=en.usa%23holiday%40group.v.calendar.google.com&ctz=America%2FLos_Angeles&hl=en&mode=MONTH&dates=20261101%2F20261201) signed out in Chromium 159.0.8154.6 at 1440 × 900. Select Thanksgiving Day in the November 2026 month view to reproduce the [screenshot](../../public/store-preview/interfaces/web-google-calendar.png). This is the read-only embed used in the [holiday navigation comparison](fieldwork/comms/README.md#holiday-calendar-navigation). We captured it separately without accessing a personal calendar.

@@ -84,6 +84,24 @@ export function withDefaultSocialImage(
   ) as MetaDescriptor[];
 }
 
+export function storeSocialImageMeta(
+  key: string,
+  title: string,
+): MetaDescriptor[] {
+  const image = SITE_URL + "/store-preview/social/" + key + ".jpg?v=2";
+  return [
+    { property: "og:image", content: image },
+    { property: "og:image:secure_url", content: image },
+    { property: "og:image:type", content: "image/jpeg" },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: title },
+    { name: "twitter:image", content: image },
+    { name: "twitter:image:alt", content: title },
+    { name: "twitter:card", content: "summary_large_image" },
+  ];
+}
+
 export function withTemplateSocialImage(
   meta: MetaDescriptor[],
   templateName: string,

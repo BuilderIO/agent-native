@@ -523,6 +523,24 @@ it.each([
 
 it.each([
   [
+    "acrobat",
+    [47, 28],
+    [6, 5],
+    [
+      [32.4405, 60.4825],
+      [33.333, 65.114],
+    ],
+  ],
+  [
+    "google-calendar",
+    [11, 9],
+    6,
+    [
+      [108.2405, 180.6005],
+      [1129.717, 191.1845],
+    ],
+  ],
+  [
     "onenote",
     [12, 12],
     6,
@@ -584,7 +602,9 @@ it.each([
       rows.forEach((row, index) => {
         const measurement = run.tasks.find((item) => item.task === row.task);
         assert.isDefined(measurement);
-        expect(measurement.ms).toHaveLength(kept);
+        const count = typeof kept === "number" ? kept : kept[index];
+        assert.isDefined(count);
+        expect(measurement.ms).toHaveLength(count);
         expect(measurement.attempts).toBe(attempts[index]);
       });
     }

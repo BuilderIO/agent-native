@@ -21,7 +21,7 @@ import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
 import { localeAlternates } from "../lib/site-content-seo";
 import { storeFieldwork } from "../lib/store-fieldwork.server";
-import { SITE_URL, withDefaultSocialImage } from "../seo";
+import { SITE_URL, storeSocialImageMeta, withDefaultSocialImage } from "../seo";
 
 export async function loader({
   params,
@@ -53,15 +53,6 @@ export const meta: MetaFunction<typeof loader> = ({
       ? comparisonTitles[params.slug]
       : undefined;
   const documentTitle = searchTitle ?? title + " | Agent-Native";
-  const image =
-    SITE_URL + "/store-preview/social/" + (params.slug ?? "index") + ".jpg";
-  const imageAlt = params.slug
-    ? items
-        .filter((item) => !item.image.startsWith("/store-preview/icons/"))
-        .slice(0, 3)
-        .map((item) => item.name)
-        .join(", ")
-    : "PhotoCraft, FigCraft, Excalidraw";
   const url = (path: string) => SITE_URL + sitePathForLocale(path, locale);
   const crumbs: [string, string][] = [
     [page.appsLabel, "/apps"],
@@ -95,41 +86,31 @@ export const meta: MetaFunction<typeof loader> = ({
       })),
     },
   ];
-  return withDefaultSocialImage(
-    [
-      { title: documentTitle },
-      { name: "description", content: description },
-      { name: "robots", content: "max-image-preview:large" },
-      { property: "og:title", content: title },
-      { property: "og:type", content: params.slug ? "article" : "website" },
-      { property: "og:locale", content: locale.replace("-", "_") },
-      ...DOCS_LOCALES.filter((other) => other !== locale).map((other) => ({
-        property: "og:locale:alternate",
-        content: other.replace("-", "_"),
-      })),
-      { property: "og:image", content: image },
-      { property: "og:image:secure_url", content: image },
-      { property: "og:image:type", content: "image/jpeg" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: imageAlt },
-      { name: "twitter:image", content: image },
-      { name: "twitter:image:alt", content: imageAlt },
-      { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
-      {
-        tagName: "link",
-        rel: "alternate",
-        type: "text/markdown",
-        href: url(path).slice(0, -1) + ".md",
-      },
-      ...localeAlternates(path, DOCS_LOCALES),
-      {
-        "script:ld+json": { "@context": "https://schema.org", "@graph": graph },
-      },
-    ],
-    image,
-  );
+  return withDefaultSocialImage([
+    { title: documentTitle },
+    { name: "description", content: description },
+    { name: "robots", content: "max-image-preview:large" },
+    { property: "og:title", content: title },
+    { property: "og:type", content: params.slug ? "article" : "website" },
+    { property: "og:locale", content: locale.replace("-", "_") },
+    ...DOCS_LOCALES.filter((other) => other !== locale).map((other) => ({
+      property: "og:locale:alternate",
+      content: other.replace("-", "_"),
+    })),
+    ...storeSocialImageMeta(params.slug ?? "index", title),
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
+    {
+      tagName: "link",
+      rel: "alternate",
+      type: "text/markdown",
+      href: url(path).slice(0, -1) + ".md",
+    },
+    ...localeAlternates(path, DOCS_LOCALES),
+    {
+      "script:ld+json": { "@context": "https://schema.org", "@graph": graph },
+    },
+  ]);
 };
 
 export default function Alternatives() {
