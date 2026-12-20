@@ -1,7 +1,9 @@
 import { IconArrowDownRight } from "@tabler/icons-react";
 
+import saves from "../../../scripts/store-evidence/editors/save/results.json";
+import type { Comparison } from "./store-alternatives-data";
 import { sentimentIndex } from "./store-community";
-import { playerImport } from "./store-editor-timing";
+import { matchedTasks, type Fieldwork } from "./store-fieldwork";
 import { designMatch } from "./store-file-fidelity";
 import { evidenceUrl, type FeatureGrid } from "./store-photo-report-data";
 
@@ -24,16 +26,11 @@ export function PhotoQuickReview({ figma = false }: { figma?: boolean }) {
         ["matrix", "Features", "B", "More work to share libraries"],
         [
           "file-compatibility",
-          "Median pixel match",
-          designMatch("figcraft").match,
-          "Against 21 saved previews",
+          ".fig import accuracy",
+          "B",
+          designMatch("figcraft").match + " median pixel match",
         ],
-        [
-          "performance",
-          "Music player import",
-          Math.round(playerImport) + " ms",
-          "Before drawing the canvas",
-        ],
+        ["performance", "Performance", "A−", "56–116 ms median exports"],
       ]
     : marks;
   return (
@@ -59,7 +56,7 @@ export function PhotoQuickReview({ figma = false }: { figma?: boolean }) {
             "reports",
             "User sentiment",
             community.score == null ? "—" : community.score + "/100",
-            community.total + " forum reports",
+            community.total + " reports",
           ] as const,
         ].map(([id, label, grade, note]) => (
           <a
@@ -82,13 +79,13 @@ export function PhotoQuickReview({ figma = false }: { figma?: boolean }) {
             <span
               className={
                 "my-1.5 block text-3xl tracking-tight " +
-                (grade === "A−" || grade === "Free"
-                  ? "text-emerald-300"
-                  : grade === "B" ||
-                      id === "file-compatibility" ||
-                      (id === "performance" && figma)
-                    ? "text-sky-300"
-                    : "text-amber-200")
+                (grade === "—"
+                  ? "text-[var(--b-text-secondary)]"
+                  : grade === "A−" || grade === "Free"
+                    ? "text-emerald-300"
+                    : grade === "B"
+                      ? "text-sky-300"
+                      : "text-amber-200")
               }
             >
               {grade}
@@ -103,65 +100,248 @@ export function PhotoQuickReview({ figma = false }: { figma?: boolean }) {
   );
 }
 
-const useCases: Record<string, string> = {
-  Miro: "Facilitated workshops",
-  Excalidraw: "Sketching together",
-  "Mermaid Live Editor": "Diagrams in code",
-  "VS Code": "Extension-heavy projects",
-  "VS Code (OSS)": "Working in a browser",
-  Lapce: "Keyboard-first editing",
-  CodeEdit: "Native Mac editing",
-  Zed: "Pair programming",
+const communityIds: Partial<
+  Record<string, Parameters<typeof sentimentIndex>[0]>
+> = {
+  Miro: "miro",
+  Excalidraw: "excalidraw",
+  "Mermaid Live Editor": "mermaid",
+  "VS Code": "vscode",
+  "VS Code (OSS)": "code-server",
+  Lapce: "lapce",
+  CodeEdit: "codeedit",
+  Zed: "zed",
 };
-export function GroupQuickReview({ group }: { group: FeatureGrid }) {
+
+function feedbackScore(
+  name: string,
+  alias: string | undefined,
+  fieldwork?: Fieldwork,
+) {
+  const feedback = fieldwork?.feedback?.find(
+    (item) => item.name === name || item.name === alias,
+  );
+  if (!feedback) {
+    const id = communityIds[name];
+    return !fieldwork?.feedback && id ? sentimentIndex(id) : null;
+  }
+  let total = 0,
+    points = 0;
+  for (const {
+    counts: [positive, mixed, negative],
+  } of feedback.sources) {
+    total += positive + mixed + negative;
+    points += positive + mixed / 2;
+  }
+  return {
+    total,
+    score:
+      total >= 20 &&
+      feedback.sources.some((source) => source.label !== "GitHub")
+        ? Math.round((100 * points) / total)
+        : null,
+  };
+}
+
+// Use the first shared task in the published order, never the fastest result.
+function sharedTask(names: string[], fieldwork?: Fieldwork) {
+  if (!fieldwork?.trial && names.includes("VS Code (OSS)")) {
+    const { VS, OSS, Lapce, CodeEdit, Zed } = saves.medians;
+    const byName: Record<string, number> = {
+      "VS Code": VS,
+      "VS Code (OSS)": OSS,
+      Lapce,
+      CodeEdit,
+      Zed,
+    };
+    const times = names.flatMap((name) => byName[name] ?? []);
+    if (times.length === names.length) return { label: article.save, times };
+  }
+  if (!fieldwork?.trial) return;
+  const first = matchedTasks(names, fieldwork.trial).at(0);
+  if (first) return { label: first.task, times: first.values };
+}
+
+function Metric({
+  label,
+  value,
+  ratio,
+  href,
+  color,
+}: {
+  label: string;
+  value: string;
+  ratio: number | null;
+  href: string;
+  color: string;
+}) {
   return (
-    <section aria-label={article.coverage}>
-      <h2 className="m-0 text-xl font-medium tracking-tight">
-        {article.coverage}
-      </h2>
-      <p className="mt-2 mb-4 text-sm text-[var(--b-text-secondary)]">
-        {article.supported}{" "}
+    <a className="group block text-sm" href={href}>
+      <span className="flex items-baseline justify-between gap-1">
+        <span className="text-[var(--b-text-secondary)] group-hover:text-white">
+          {label}
+        </span>
+        <span className="tabular-nums">{value}</span>
+      </span>
+      {ratio !== null && (
+        <span
+          aria-hidden
+          className="mt-1.5 block h-2 overflow-hidden rounded-sm bg-white/10"
+          style={{
+            maskImage:
+              "repeating-linear-gradient(90deg, black 0 calc(10% - 2px), transparent calc(10% - 2px) 10%)",
+          }}
+        >
+          <span
+            className={"block h-full " + color}
+            style={{ width: ratio * 100 + "%" }}
+          />
+        </span>
+      )}
+    </a>
+  );
+}
+
+export function GroupQuickReview({
+  group,
+  guide,
+  fieldwork,
+}: {
+  group: FeatureGrid;
+  guide?: Comparison | undefined;
+  fieldwork?: Fieldwork | undefined;
+}) {
+  const task = sharedTask(group.apps, fieldwork);
+  const products = group.apps.map((name, i) => {
+    const app =
+      i > 0
+        ? guide?.apps.find(
+            (item) => item.name === name || item.name === name + " Browser",
+          )
+        : undefined;
+    const supported = group.rows.filter(
+      (row) => row.values[i] === "verified",
+    ).length;
+    const unknown = group.rows.filter(
+      (row) => row.values[i] === "unknown",
+    ).length;
+    return {
+      name,
+      app,
+      supported,
+      unknown,
+      sentiment: feedbackScore(name, app?.name, fieldwork),
+    };
+  });
+  const showFeedback = products.some((item) => item.sentiment?.total);
+  return (
+    <section aria-label={article.overview}>
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+        <h2 className="m-0 text-xl font-medium tracking-tight">
+          {article.overview}
+        </h2>
         <a
-          className="underline underline-offset-4"
+          className="text-sm text-[var(--b-text-secondary)] underline underline-offset-4 hover:text-white"
           href={evidenceUrl + "#reading-the-alternatives-scorecards"}
         >
-          Methodology
+          {article.grading}
         </a>
-      </p>
+      </div>
       <div
         className={
-          group.apps.length === 3
-            ? "grid gap-4 sm:grid-cols-3"
-            : "grid gap-4 sm:grid-cols-3 lg:grid-cols-5"
+          "grid gap-5 sm:grid-cols-2 " +
+          (products.length === 2
+            ? ""
+            : products.length === 3
+              ? "lg:grid-cols-3"
+              : products.length === 4
+                ? "lg:grid-cols-4"
+                : "md:grid-cols-3 xl:grid-cols-5")
         }
       >
-        {group.apps.map((name, i) => {
-          const count = (v: string) =>
-            group.rows.filter((row) => row.values[i] === v).length;
-          const unknown = count("unknown");
+        {products.map(({ name, app, supported, unknown, sentiment }, i) => {
+          const icon = app
+            ? "/store-preview/icons/" + app.icon
+            : i === 0 && guide
+              ? "/store-preview/brands/" + guide.slug + ".png"
+              : undefined;
+          const elapsed = task?.times[i];
           return (
-            <a
+            <article
               key={name}
-              href="#matrix"
-              className="group border-t border-[var(--b-border-default)] pt-3 hover:border-white"
+              className="min-w-0 space-y-4 border-t border-[var(--b-border-default)] pt-4"
             >
-              <span className="flex items-center justify-between">
+              <h3 className="m-0 flex min-h-8 items-center gap-2 text-base font-medium">
+                {icon && (
+                  <img
+                    alt=""
+                    width={30}
+                    height={30}
+                    decoding="async"
+                    loading="lazy"
+                    className="size-[30px] shrink-0 object-contain"
+                    src={icon}
+                  />
+                )}
                 {name}
-                <IconArrowDownRight size={15} aria-hidden />
-              </span>
-              <span className="mt-1 block text-sm text-[var(--b-text-secondary)]">
-                {useCases[name]}
-              </span>
-              <span className="mt-2 block text-2xl text-sky-300 tabular-nums">
-                {count("verified")}/{group.rows.length}
-                <span className="ms-2 text-sm text-[var(--b-text-secondary)]">
-                  supported{unknown ? " · " + unknown + " unknown" : ""}
-                </span>
-              </span>
-            </a>
+              </h3>
+              <Metric
+                label={article.features}
+                value={supported + "/" + group.rows.length}
+                ratio={supported / group.rows.length}
+                color="bg-sky-300"
+                href="#matrix"
+              />
+              {task && elapsed !== undefined && (
+                <Metric
+                  label={article.performance}
+                  value={Number(elapsed.toFixed(2)) + " ms"}
+                  ratio={elapsed / Math.max(...task.times)}
+                  color="bg-amber-200"
+                  href="#performance"
+                />
+              )}
+              {showFeedback && (
+                <Metric
+                  label={article.sentiment}
+                  value={
+                    sentiment?.score == null ? "—" : sentiment.score + "/100"
+                  }
+                  ratio={
+                    sentiment?.score == null ? null : sentiment.score / 100
+                  }
+                  color="bg-emerald-300"
+                  href="#reports"
+                />
+              )}
+              {(unknown > 0 || (showFeedback && sentiment?.score == null)) && (
+                <p className="text-xs text-[var(--b-text-secondary)]">
+                  {[
+                    unknown > 0 && unknown + " " + article.unknown,
+                    showFeedback &&
+                      sentiment?.score == null &&
+                      ((sentiment?.total ?? 0) >= 20
+                        ? article.issues
+                        : article.small),
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+              )}
+            </article>
           );
         })}
       </div>
+      <p className="mt-4 text-sm text-[var(--b-text-secondary)]">
+        {article.supported}{" "}
+        {task && (
+          <>
+            <span className="text-[var(--b-text-primary)]">{task.label}.</span>{" "}
+            {article.speed}{" "}
+          </>
+        )}
+        {showFeedback && article.sample}
+      </p>
     </section>
   );
 }
@@ -169,6 +349,15 @@ export function GroupQuickReview({ group }: { group: FeatureGrid }) {
 // Editorial content for the English comparison edition.
 const article = {
   grading: "How we graded it",
-  coverage: "Feature coverage at a glance",
-  supported: "We count features marked Supported in the table below.",
+  overview: "At a glance",
+  features: "Features",
+  performance: "Performance",
+  sentiment: "Sentiment",
+  unknown: "unverified",
+  small: "Too few reports",
+  issues: "Issue reports only",
+  supported: "We count features that work without a mod.",
+  speed: "Shorter bars mean less time on this test.",
+  save: "Edit and save a 10 MiB file. Compare the two VS Code editions separately because they used commands instead of shortcuts",
+  sample: "Sentiment reflects public reports in our sample.",
 };

@@ -416,7 +416,8 @@ it.each(["capcut", "google-photos"])(
     assert.isDefined(perspective);
     expect(html.indexOf(firstNote.title)).toBeGreaterThan(walkthrough);
     expect(html.indexOf(perspective.heading)).toBeGreaterThan(firstAction);
-    expect(html.indexOf(perspective.heading)).toBeLessThan(table);
+    // oracle-change: Compare the options before discussing a specific workflow.
+    expect(html.indexOf(perspective.heading)).toBeGreaterThan(walkthrough);
     const markdown = buildAlternativesPages(undefined).find(
       (entry) => entry.path === path,
     )?.markdown;

@@ -3,7 +3,7 @@ import { groupReport } from "./store-group-report-data";
 import { relatedFeatures } from "./store-related-features";
 // Support can be verified from first-party references. Hands-on checks are identified separately.
 export const evidenceUrl =
-  "https://github.com/BuilderIO/agent-native/blob/cab004de1f51c84f53058231247421ba984b6454/packages/docs/scripts/store-evidence/README.md";
+  "https://github.com/BuilderIO/agent-native/blob/35c012ace0b08aa54127cff35f431f94d7e7e86c/packages/docs/scripts/store-evidence/README.md";
 const photoEditing = evidenceUrl.replace(
   "/README.md",
   "/photocraft/editing/README.md",
@@ -329,8 +329,10 @@ export function featureReport(slug: string): FeatureGrid | undefined {
 }
 export const evidenceNote =
   "Checks indicate support confirmed in testing or from project and extension sources. Expand a row for evidence and limitations.";
-export function featureReportMarkdown(slug: string) {
-  const report = featureReport(slug);
+export function featureReportMarkdown(
+  slug: string,
+  report = featureReport(slug),
+) {
   if (!report) return [];
   return [
     "## " + reportCopy.heading,

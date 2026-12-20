@@ -28,10 +28,14 @@ import {
   canPromote,
   groupForApp,
 } from "./store-content";
-import { DesignTrial } from "./store-design-trial";
 import { DiagramTiming, DiagramPerformance } from "./store-diagram-timing";
 import { DiagramTrial } from "./store-diagram-trial";
 import { PhotoTiming, EditorTiming, ImportTiming } from "./store-editor-timing";
+import {
+  type Fieldwork,
+  FieldFeedback,
+  WorkflowTrial,
+} from "./store-fieldwork";
 import { DesignFidelity, PsdFidelity } from "./store-file-fidelity";
 import { groupReport } from "./store-group-report-data";
 import { Highlights } from "./store-highlights";
@@ -54,8 +58,9 @@ import {
   rowGrid,
 } from "./store-tiles";
 import { StoreTrial } from "./store-trials";
-
-type Page = ReturnType<typeof comparisonPage>;
+type Page = ReturnType<typeof comparisonPage> & {
+  fieldwork?: Fieldwork | undefined;
+};
 const panel =
   "flex flex-col gap-10 md:gap-14 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
 const title =
@@ -200,6 +205,7 @@ function GuideCards({
 }
 
 function Hub({ page }: { page: Page }) {
+  const path = useStorePath();
   const t = useT();
   const featured = alternatives
     .filter((guide) => canPromote(guide.apps[0].id))
@@ -210,6 +216,15 @@ function Hub({ page }: { page: Page }) {
       <div className="flex flex-col gap-4">
         <h1 className={title}>{page.title}</h1>
         <p className={intro}>{page.description}</p>
+        {page.locale === "en-US" && (
+          <Link
+            className={link + " self-start"}
+            to={path(alternativesPath + "report/")}
+          >
+            {article.report}
+            <IconArrowRight size={16} />
+          </Link>
+        )}
       </div>
       <GuideCards list={featured} eager />
       {appGroups.map((group) => {
@@ -441,7 +456,7 @@ function ReadingNotes({
   const [expanded, setExpanded] = useState(false);
   return (
     <section
-      id="reports"
+      id={app ? "reports" : "references"}
       className="scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -583,8 +598,7 @@ function ComparisonHero({
               alt={alt}
               aria-hidden={depth !== 0}
               className={
-                "absolute rounded-lg shadow-xl motion-safe:transition-[left,top] " +
-                (bare ? "ring-1 ring-white/15" : "ring-1 ring-black/10")
+                "absolute rounded-lg shadow-xl motion-safe:transition-[left,top]"
               }
               style={{
                 width: width + "%",
@@ -615,6 +629,8 @@ function ComparisonHero({
               className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-sm text-[var(--b-text-secondary)] hover:bg-white/5 aria-pressed:bg-white/10 aria-pressed:text-[var(--b-text-primary)]"
             >
               <img
+                decoding="async"
+                loading="lazy"
                 src={icon}
                 alt=""
                 className="size-[22px] object-contain"
@@ -766,11 +782,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               text={page.choice?.lead ?? page.reading?.lead ?? page.description}
             />
           </p>
-          {!group && page.reading?.takeaway && (
-            <p className={intro}>
-              <Highlights text={page.reading.takeaway} />
-            </p>
-          )}
           {(single || compared) && (
             <div className="flex flex-wrap items-center self-start">
               <StoreActions type="app" id={primary.id} />
@@ -785,7 +796,14 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         />
       </div>
       {decision && <PhotoQuickReview figma={guide.slug === "figma"} />}
-      {group && <GroupQuickReview group={group} />}
+      {group && <GroupQuickReview group={group} guide={guide} />}
+      {page.fieldwork?.grid && (
+        <GroupQuickReview
+          group={page.fieldwork.grid}
+          guide={guide}
+          fieldwork={page.fieldwork}
+        />
+      )}
       {(group || decision) && <SectionNav pair={Boolean(decision)} />}
       {page.choice && (
         <Differences
@@ -894,24 +912,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         </details>
       ) : (
         !report && page.locale === "en-US" && <StoreTrial slug={guide.slug} />
-      )}
-      {perspective && (
-        <section className="grid gap-3 border-t border-[var(--b-border-subtle)] pt-8 md:grid-cols-[1fr_2fr] md:gap-10">
-          <h2 className="m-0 text-balance text-2xl font-medium tracking-tight">
-            {perspective.heading}
-          </h2>
-          <div className="max-w-[68ch]">
-            <p className="m-0 text-lg leading-relaxed text-[var(--b-text-secondary)]">
-              <Highlights text={perspective.text} />
-            </p>
-            {perspective.source && (
-              <a className={link + " mt-3"} href={perspective.source.url}>
-                {perspective.source.label}
-                <IconArrowUpRight size={15} aria-hidden />
-              </a>
-            )}
-          </div>
-        </section>
       )}
       {group && <FeatureReport slug={guide.slug} guide={guide} />}
       {group && guide.slug === "miro" && <DiagramPerformance />}
@@ -1039,8 +1039,24 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         })}
       {notes}
 
+      {page.fieldwork?.grid && (
+        <FeatureReport
+          slug={guide.slug}
+          guide={guide}
+          grid={page.fieldwork.grid}
+        />
+      )}
+      {page.fieldwork?.trial && (
+        <WorkflowTrial
+          trial={page.fieldwork.trial}
+          names={page.fieldwork.grid?.apps ?? []}
+        />
+      )}
+      {page.fieldwork?.feedback && (
+        <FieldFeedback feedback={page.fieldwork.feedback} />
+      )}
       {group && guide.slug === "miro" && <DiagramTiming />}
-      {decision && guide.slug === "figma" && <DesignTrial />}
+
       {group && (
         <section
           id="reports"
@@ -1055,7 +1071,25 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {decision && page.choice && (
         <ReadingNotes choice={page.choice} app={decision.app} />
       )}
-      {group && page.reading?.takeaway && (
+      {perspective && (
+        <section className="grid gap-3 border-t border-[var(--b-border-subtle)] pt-8 md:grid-cols-[1fr_2fr] md:gap-10">
+          <h2 className="m-0 text-balance text-2xl font-medium tracking-tight">
+            {perspective.heading}
+          </h2>
+          <div className="max-w-[68ch]">
+            <p className="m-0 text-lg leading-relaxed text-[var(--b-text-secondary)]">
+              <Highlights text={perspective.text} />
+            </p>
+            {perspective.source && (
+              <a className={link + " mt-3"} href={perspective.source.url}>
+                {perspective.source.label}
+                <IconArrowUpRight size={15} aria-hidden />
+              </a>
+            )}
+          </div>
+        </section>
+      )}
+      {page.reading?.takeaway && (
         <section
           id="recommendation"
           className="scroll-mt-32 rounded-xl bg-[var(--b-bg-raised)] border-s-2 border-[var(--b-border-default)] p-6"
@@ -1229,6 +1263,7 @@ function guideIllustration(page: Page, appId: string) {
 const article = {
   pdfExample: "See the sample design and compare PDF exports",
   reports: "What people reported",
+  report: "Can open source replace your apps? Read the full report",
   verdict: "Our recommendation",
   nav: "On this page",
   editorMods: "Show mods by editor",

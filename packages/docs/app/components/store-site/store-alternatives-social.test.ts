@@ -38,7 +38,12 @@ it("shares the right large card without duplicating the root canonical or Open G
       /^.+: Features, .+ and user feedback$/,
     );
     expect(head).toContainEqual({
-      title: pilot ? reportTitle : page.title + " | Agent-Native",
+      // oracle-change: The English edition now includes sourced user feedback beyond the four pilots.
+      title: pilot
+        ? reportTitle
+        : page.fieldwork?.feedback?.length
+          ? page.title + ": Features and user feedback"
+          : page.title + " | Agent-Native",
     });
     expect(page.title).not.toContain("and user feedback");
     const image = site + "/store-preview/social/" + (slug ?? "index") + ".jpg";

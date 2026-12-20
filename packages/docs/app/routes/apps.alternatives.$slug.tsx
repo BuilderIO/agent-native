@@ -20,6 +20,7 @@ import { comparisonPage } from "../components/store-site/store-comparison";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
 import { localeAlternates } from "../lib/site-content-seo";
+import { storeFieldwork } from "../lib/store-fieldwork.server";
 import { SITE_URL, withDefaultSocialImage } from "../seo";
 
 export async function loader({
@@ -34,7 +35,10 @@ export async function loader({
     return data(null, { status: 404 });
   const messages = await loadDocsMessages(locale);
   if (!messages) throw new Error("Missing catalog for " + locale);
-  return comparisonPage(locale, messages, guide);
+  return {
+    ...comparisonPage(locale, messages, guide),
+    fieldwork: storeFieldwork(locale, guide?.slug),
+  };
 }
 
 export const meta: MetaFunction<typeof loader> = ({
@@ -51,7 +55,12 @@ export const meta: MetaFunction<typeof loader> = ({
     "vs-code": "Features, speed and user feedback",
   };
   const evidence =
-    locale === "en-US" && params.slug && evidenceTitles[params.slug];
+    locale === "en-US" &&
+    params.slug &&
+    (evidenceTitles[params.slug] ??
+      (page.fieldwork?.feedback?.length
+        ? "Features and user feedback"
+        : undefined));
   const documentTitle = evidence
     ? title + ": " + evidence
     : title + " | Agent-Native";

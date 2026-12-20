@@ -2,9 +2,12 @@
 import { ok } from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-import { fireEvent, render, cleanup } from "@testing-library/react";
+import { fireEvent, render, cleanup, within } from "@testing-library/react";
 import { it, expect, afterEach } from "vitest";
 
+import counts from "../../../scripts/store-evidence/community/december/counts.json";
+import saves from "../../../scripts/store-evidence/editors/save/results.json";
+import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
 import { alternatives } from "./store-alternatives-data";
 import { DiagramPerformance } from "./store-diagram-timing";
 import { groupReport } from "./store-group-report-data";
@@ -116,18 +119,52 @@ it("shows the median of successful SVG exports after the warmup", () => {
     }
 });
 
-// oracle-change: forum samples are side by side. Individual reports live in the linked evidence.
-it.each(["photocraft", "figcraft", "miro", "vs-code"])(
-  "keeps both forums visible with separate source links for %s",
-  async (app) => {
+// oracle-change: Each product now pools reports once and links only to sources with evidence.
+const samples = {
+  photocraft: ["photocraft", "photoshop", "compositor"],
+  figcraft: ["figcraft", "figma", "openpencil"],
+  miro: ["miro", "excalidraw", "mermaid"],
+  "vs-code": ["vscode", "code-server", "lapce", "codeedit", "zed"],
+} as const;
+const anchors: Record<string, string> = {
+  hn: "hacker-news",
+  reddit: "reddit",
+  github: "github",
+  trustpilot: "trustpilot",
+  youtube: "youtube",
+  osd: "open-source-design",
+};
+it.each(Object.entries(samples))(
+  "pools %s reports and links to each contributing source",
+  async (app, ids) => {
     const { CommunityReports } = await import("./store-community");
     const view = render(<CommunityReports app={app} />);
     expect(view.getByText("Last updated December 2026")).toBeTruthy();
-    for (const card of view.getAllByRole("article")) {
-      const links = card.querySelectorAll("a");
-      expect(links[0]?.href).toMatch(/#hacker-news$/);
-      expect(links[1]?.href).toMatch(/#reddit$/);
+    const cards = view.getAllByRole("article");
+    expect(cards).toHaveLength(ids.length);
+    for (const [index, id] of ids.entries()) {
+      const card = cards.at(index);
+      ok(card);
+      const sources = counts[id];
+      const links = Array.from(card.querySelectorAll("a"), (link) =>
+        link.href.split("/community/december/").at(-1),
+      );
+      expect(links).toEqual(
+        Object.keys(sources).map((key) => id + ".md#" + anchors[key]),
+      );
       expect(card.closest("details")).toBeNull();
+      const values = Object.values<number[]>(sources);
+      const total = values.flat().reduce((a, b) => a + b, 0);
+      expect(
+        within(card).getByText(
+          total ? total + " reports" : "No firsthand reports",
+        ),
+      ).toBeTruthy();
+      if (!total) continue;
+      for (const [i, label] of ["Positive", "Mixed", "Negative"].entries()) {
+        const count = values.reduce((sum, source) => sum + (source[i] ?? 0), 0);
+        expect(within(card).getByText(count + " " + label)).toBeTruthy();
+      }
     }
   },
 );
@@ -177,20 +214,73 @@ it("checks photocraft community evidence", async () => {
   ).toBeTruthy();
 });
 
-it("keeps the launch endpoint distinct from open file timings", async () => {
+// oracle-change: The shared save workload replaced mismatched launch and file-open endpoints.
+it("pairs each editor with its median save time after the warmup", async () => {
   const { EditorTiming } = await import("./store-editor-timing");
   const view = render(<EditorTiming />);
-  for (const ms of ["80.85", "127.22", "8.45", "2.07"])
-    expect(view.getByText(ms + " ms")).toBeTruthy();
-  expect(view.getByText("416.46 ms")).toBeTruthy();
-  expect(view.getByText("868.06 ms")).toBeTruthy();
+  const chart = within(view.getByRole("group", { name: "Edit and save" }));
+  const editors = {
+    VS: "VS Code",
+    OSS: "VS Code (OSS)",
+    Lapce: "Lapce",
+    CodeEdit: "CodeEdit",
+    Zed: "Zed",
+  };
+  for (const key of Object.keys(editors) as (keyof typeof editors)[]) {
+    const runs = saves.runs[key].slice(1).sort((a, b) => a - b);
+    expect(runs).toHaveLength(11);
+    const median = runs.at(5);
+    ok(median !== undefined);
+    const time = chart.getByText(Number(median.toFixed(2)) + " ms");
+    expect(time.closest("details")).toBeNull();
+    expect(time.parentElement).toBe(
+      chart.getByText(editors[key]).parentElement,
+    );
+  }
+  expect(view.getByText(/keyboard shortcuts to Lapce/)).toBeTruthy();
   expect(
-    // oracle-change: the launch endpoint and large-file results are visible at first glance.
-    view.getByText("10 MiB · May still be loading").closest("details"),
-  ).toBeNull();
-  expect(view.getByText("169.59 ms")).toBeTruthy();
-  for (const value of ["27.21", "121.45", "257.14", "66.68", "214.73"])
-    expect(view.getByText(value + " ms").closest("details")).toBeNull();
+    view.getByText("Test setup, code and results").getAttribute("href"),
+  ).toContain("/editors/save/README.md");
+});
+
+// oracle-change: Only the first frame with the typed character shares a clock across the five M2 editors.
+it("shows the three-trial M2 edit medians separately from M4 saves", async () => {
+  const { EditorTiming } = await import("./store-editor-timing");
+  const view = render(<EditorTiming />);
+  const chart = within(view.getByRole("group", { name: "First visible edit" }));
+  const [header, ...rows] = readFileSync(
+    "scripts/store-evidence/editors/m2/times.csv",
+    "utf8",
+  )
+    .trim()
+    .split(/\r?\n/);
+  ok(header);
+  const editColumn = header.split(",").indexOf("edit_ms");
+  expect(editColumn).toBeGreaterThan(0);
+  for (const [prefix, name] of Object.entries({
+    vs: "VS Code",
+    web: "VS Code (OSS)",
+    lap: "Lapce",
+    ce: "CodeEdit",
+    zed: "Zed",
+  })) {
+    const runs = rows
+      .filter(
+        (line) => line.startsWith(prefix) && !line.startsWith("ceControl,"),
+      )
+      .map((line) => Number(line.split(",")[editColumn]))
+      .sort((a, b) => a - b);
+    expect(runs).toHaveLength(3);
+    const median = runs.at(1);
+    ok(median !== undefined);
+    const time = chart.getByText(Number(median.toFixed(2)) + " ms");
+    expect(time.parentElement).toBe(chart.getByText(name).parentElement);
+    expect(time.closest("details")).toBeNull();
+  }
+  expect(view.getAllByRole("group", { name: /.+/ })).toHaveLength(2);
+  expect(
+    view.getByText(/paired screenshots and edit timings/).getAttribute("href"),
+  ).toContain("/editors/m2/README.md");
 });
 
 it("tracks the current section while reading a comparison", async () => {
@@ -221,23 +311,44 @@ it("tracks the current section while reading a comparison", async () => {
   );
 });
 
-it("shows what the PSD and Figma import timings measure", async () => {
-  const { PhotoTiming, ImportTiming } = await import("./store-editor-timing");
+it("explains how the two PSD opening times were measured", async () => {
+  const { PhotoTiming } = await import("./store-editor-timing");
   const photo = render(<PhotoTiming />);
   expect(photo.getByText("59.7 ms")).toBeTruthy();
   expect(photo.getByText(/42.9[67] ms/)).toBeTruthy();
   expect(photo.getByText(/Photoshop opened a local file/)).toBeTruthy();
-  photo.unmount();
+});
+
+// oracle-change: All three editors now time Export through file appearance. Recompute each median from the retained runs.
+it("pairs all twelve export medians with the right format and editor", async () => {
+  const { ImportTiming } = await import("./store-editor-timing");
   const design = render(<ImportTiming />);
+  expect(designExports.series).toHaveLength(12);
+  for (const format of ["PNG", "JPEG", "SVG", "PDF"]) {
+    const row = design.getByText(format).parentElement;
+    ok(row);
+    for (const app of ["FigCraft", "Figma", "OpenPencil"]) {
+      const sample = designExports.series.find(
+        (s) => s.app === app && s.format === format,
+      );
+      ok(sample);
+      expect(sample.samplesMs).toHaveLength(7);
+      const median = [...sample.samplesMs].sort((a, b) => a - b).at(3);
+      ok(median !== undefined);
+      const time = within(row).getByText(Number(median.toFixed(2)) + " ms");
+      expect(time.parentElement).toBe(within(row).getByText(app).parentElement);
+      expect(time.closest("details")).toBeNull();
+    }
+  }
   expect(
-    design.getByText("OpenPencil core", { selector: "figcaption span" }),
-  ).toBeTruthy();
+    design
+      .getByText(/Figma ran online, while FigCraft and OpenPencil ran locally/)
+      .closest("details"),
+  ).toBeNull();
+  expect(design.getByText(/seven exports after one warm-up/)).toBeTruthy();
   expect(
-    design.getByText("Figma web", { selector: "figcaption span" }),
-  ).toBeTruthy();
-  expect(design.getByText("394.5 ms")).toBeTruthy();
-  for (const value of ["37.7 ms", "1.3 ms"])
-    expect(design.getByText(value).closest("details")).toBeNull();
+    design.getByText("Test setup, code and results").getAttribute("href"),
+  ).toContain("/figexports/README.md");
   expect(design.getByText("Last updated December 2026")).toBeTruthy();
 });
 
@@ -335,7 +446,10 @@ it("leaves small samples unscored and gives mixed reports half weight", async ()
   const { sentimentIndex } = await import("./store-community");
   expect(sentimentIndex("openpencil").score).toBeNull();
   expect(sentimentIndex("compositor").score).toBeNull();
-  expect(sentimentIndex("figcraft")).toMatchObject({ total: 25, score: 70 });
+  // oracle-change: Two mixed YouTube reports join 25 Reddit accounts. A switch without a verdict is excluded.
+  expect(sentimentIndex("figcraft")).toMatchObject({ total: 27, score: 69 });
+  expect(sentimentIndex("openpencil").total).toBe(2);
+  expect(sentimentIndex("figma")).toMatchObject({ total: 133, score: 36 });
 });
 
 it("links each PhotoCraft assessment to its evidence and keeps forum sentiment separate", async () => {
@@ -358,24 +472,25 @@ it("links each PhotoCraft assessment to its evidence and keeps forum sentiment s
     "#how-we-grade-photocraft",
   );
 });
-it("distinguishes generated art from the shared export fixture", async () => {
-  const { DesignTrial } = await import("./store-design-trial");
-  const view = render(<DesignTrial />);
-  expect(
-    view.getByText("one shared storefront").getAttribute("href"),
-  ).toContain("figma.svg");
-  expect(
-    view.getByText("View SVG").closest("a")?.getAttribute("href"),
-  ).toContain("neon.svg");
-});
-
+// oracle-change: The synthetic design trial was removed. Link to measured fidelity and the shared export measurements.
 it("links FigCraft’s scorecard to the matching measurements", async () => {
   const { PhotoQuickReview } = await import("./store-quick-review");
   const view = render(<PhotoQuickReview figma />);
-  expect(view.getByText("98.38%").closest("a")?.hash).toBe(
+  expect(view.getByText("98.38% median pixel match").closest("a")?.hash).toBe(
     "#file-compatibility",
   );
-  expect(view.getByText("164 ms").closest("a")?.hash).toBe("#performance");
+  const times = designExports.series
+    .filter((row) => row.app === "FigCraft")
+    .flatMap((row) => row.samplesMs);
+  expect(times).toHaveLength(28);
+  // oracle-change: All three editors now use windowed Chrome. Check the full median range displayed on the card.
+  const medians = designExports.series
+    .filter((row) => row.app === "FigCraft")
+    .map((row) => Math.round(row.medianMs));
+  expect(medians.sort((a, b) => a - b)).toEqual([56, 61, 63, 116]);
+  expect(view.getByText("56–116 ms median exports").closest("a")?.hash).toBe(
+    "#performance",
+  );
 });
 it.each(["lightroom", "illustrator", "tldraw"])(
   "starts %s switching questions closed",

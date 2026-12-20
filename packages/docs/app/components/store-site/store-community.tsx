@@ -1,4 +1,11 @@
-import { IconBrandReddit } from "@tabler/icons-react";
+import {
+  IconBrandReddit,
+  IconBrandGithub,
+  IconBrandYoutube,
+  IconBrandSteam,
+  IconStar,
+  IconMessages,
+} from "@tabler/icons-react";
 
 import counts from "../../../scripts/store-evidence/community/december/counts.json";
 import { DataDate } from "./store-data-date";
@@ -13,12 +20,17 @@ const pairs: Partial<Record<string, Id[]>> = {
   "vs-code": ["vscode", "code-server", "lapce", "codeedit", "zed"],
 };
 const apps: Record<Id, [string, string, string, string]> = {
-  compositor: ["Compositor", "icons/compositor.svg", "", ""],
+  compositor: [
+    "Compositor",
+    "icons/compositor.svg",
+    "We found **only GitHub issues**, which skew toward problems.",
+    "One person liked the speed but struggled with **keyboard shortcuts** on a non-English layout.",
+  ],
   openpencil: [
     "OpenPencil",
     "icons/openpencil.svg",
-    "Two people described **switching from Figma**.",
-    "That’s too little feedback to draw a broader conclusion.",
+    "One person found it **a good fit for everyday Figma work**.",
+    "The other noticed **lag while sketching**. Two reports leave a lot unanswered.",
   ],
   photocraft: [
     "PhotoCraft",
@@ -42,7 +54,7 @@ const apps: Record<Id, [string, string, string, string]> = {
     "Figma",
     "brands/figma.png",
     "Teams liked **editing together** and refining designs on one canvas.",
-    "Designers described friction with **branching and prototyping**.",
+    "Designers struggled with branching and prototyping. The Trustpilot reviews lean heavily toward **billing and support complaints**.",
   ],
   miro: [
     "Miro",
@@ -91,77 +103,113 @@ const apps: Record<Id, [string, string, string, string]> = {
 const colors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
 const labels = ["Positive", "Mixed", "Negative"];
 const directory = evidenceUrl.replace("/README.md", "/community/december/");
-function Breakdown({ id, source }: { id: Id; source: "hn" | "reddit" }) {
-  const row: Partial<Record<"hn" | "reddit", number[]>> = counts[id];
-  const values = row[source];
-  const total = values?.reduce((a, b) => a + b, 0) ?? 0;
-  const name = source === "hn" ? "Hacker News" : "Reddit";
-  return (
-    <a
-      href={
-        directory + id + ".md#" + (source === "hn" ? "hacker-news" : "reddit")
-      }
-      className="group grid grid-cols-[7.75rem_1fr] items-center gap-3 py-1.5 text-sm"
-      aria-label={
-        apps[id][0] +
-        " · " +
-        name +
-        " · " +
-        (values
-          ? values.map((n, i) => n + " " + labels[i]).join(", ")
-          : "Too few reports")
-      }
-    >
-      <span className="flex gap-2 items-center group-hover:underline">
-        {source === "hn" ? (
-          <span
-            aria-hidden
-            className="inline-grid size-4 place-items-center rounded-sm bg-orange-600 text-xs text-white"
-          >
-            Y
-          </span>
-        ) : (
-          <IconBrandReddit size={17} aria-hidden className="text-orange-400" />
-        )}
-        {name}
+
+const sourceNames: Record<string, string> = {
+  hn: "Hacker News",
+  reddit: "Reddit",
+  youtube: "YouTube",
+  github: "GitHub",
+  trustpilot: "Trustpilot",
+  osd: "Open Source Design",
+};
+type FeedbackSource = {
+  label: string;
+  counts: readonly number[];
+  href?: string;
+};
+function SourceIcon({ source }: { source: string }) {
+  if (source === "Hacker News")
+    return (
+      <span
+        aria-hidden
+        className="inline-grid size-4 place-items-center rounded-sm bg-orange-600 text-xs text-white"
+      >
+        Y
       </span>
-      {values ? (
-        <span className="flex items-center gap-2">
-          <span className="text-xs tabular-nums text-[var(--b-text-secondary)]">
-            {total ? total + " reports" : "No firsthand reports"}
-          </span>
+    );
+  if (source === "Reddit")
+    return (
+      <IconBrandReddit size={17} aria-hidden className="text-orange-400" />
+    );
+  if (source === "YouTube")
+    return <IconBrandYoutube size={17} aria-hidden className="text-red-400" />;
+  if (source === "GitHub") return <IconBrandGithub size={17} aria-hidden />;
+  if (source === "Steam") return <IconBrandSteam size={17} aria-hidden />;
+  if (source === "Trustpilot")
+    return <IconStar size={17} aria-hidden className="text-emerald-300" />;
+  return <IconMessages size={17} aria-hidden />;
+}
+export function PooledBreakdown({
+  sources,
+  href,
+  name,
+}: {
+  sources: readonly FeedbackSource[];
+  href: string;
+  name?: string;
+}) {
+  const pooled = labels.map((_, i) =>
+    sources.reduce((sum, s) => sum + (s.counts[i] ?? 0), 0),
+  );
+  const total = pooled.reduce((a, b) => a + b, 0);
+  if (!total)
+    return (
+      <span className="text-sm text-[var(--b-text-secondary)]">
+        {article.empty}
+      </span>
+    );
+  const issuesOnly = sources.every(
+    (s) => s.label === "GitHub" || s.label === "GitHub Issues",
+  );
+  return (
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm tabular-nums">
+        <span>{total + (total === 1 ? article.single : article.multiple)}</span>
+        {pooled.map((n, i) => (
           <span
-            className="flex flex-1 h-2.5 rounded-sm gap-px overflow-hidden"
-            aria-hidden
+            key={i}
+            className="inline-flex items-center gap-1.5 text-[var(--b-text-secondary)]"
           >
-            {values.map((n, i) =>
-              n ? (
-                <span key={i} className={colors[i]} style={{ flex: n }} />
-              ) : null,
-            )}
+            <span aria-hidden className={"size-2 rounded-sm " + colors[i]} />
+            {n + " " + labels[i]}
           </span>
-          <span
-            className="grid grid-cols-3 gap-1 text-end tabular-nums text-xs"
-            title={total + " reports"}
-          >
-            {values.map((n, i) => (
-              <span
-                className={
-                  ["text-emerald-300", "text-amber-200", "text-rose-300"][i]
-                }
-                key={i}
-              >
-                {n}
-              </span>
-            ))}
-          </span>
-        </span>
-      ) : (
-        <span className="text-[var(--b-text-secondary)]">
-          {article.smallSample}
-        </span>
+        ))}
+      </div>
+      {total >= 5 && !issuesOnly && (
+        <div
+          aria-hidden
+          className="flex gap-px h-2.5 overflow-hidden rounded-sm"
+        >
+          {pooled.map((n, i) =>
+            n ? (
+              <span key={i} className={colors[i]} style={{ flex: n }} />
+            ) : null,
+          )}
+        </div>
       )}
-    </a>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--b-text-secondary)]">
+        {sources.map((s) => (
+          <a
+            key={s.label}
+            href={s.href ?? href}
+            className="inline-flex items-center gap-1.5 py-1 hover:underline hover:text-white"
+            aria-label={[
+              name,
+              s.label,
+              s.counts.map((n, i) => n + " " + labels[i]).join(", "),
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          >
+            <SourceIcon source={s.label} />
+            {s.label}
+            <span className="tabular-nums">
+              {"(" + s.counts.reduce((a, b) => a + b, 0) + ")"}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
   );
 }
 export function sentimentIndex(id: Id) {
@@ -177,74 +225,31 @@ export function sentimentIndex(id: Id) {
   return {
     id,
     total,
-    score: total >= 20 ? Math.round((100 * points) / total) : null,
+    score:
+      total >= 20 && Object.keys(counts[id]).some((key) => key !== "github")
+        ? Math.round((100 * points) / total)
+        : null,
   };
-}
-function SentimentIndex({ ids }: { ids: Id[] }) {
-  const summaries = ids.map(sentimentIndex);
-  return (
-    <div className="mb-7">
-      <ol className="my-4 grid list-none grid-cols-2 gap-x-5 gap-y-4 p-0 md:flex md:flex-wrap">
-        {summaries.map(({ id, total, score }) => (
-          <li
-            key={id}
-            className="min-w-0 flex-1 border-s border-[var(--b-border-default)] ps-3"
-          >
-            <div className="flex items-center gap-2 text-sm">
-              <img
-                className="size-5"
-                alt=""
-                src={"/store-preview/" + apps[id][1]}
-              />
-              {id === "code-server" ? "code-server" : apps[id][0]}
-            </div>
-            <div className="my-1 flex items-baseline gap-1 tabular-nums">
-              <span
-                className={
-                  "text-3xl " +
-                  (score == null
-                    ? "text-[var(--b-text-secondary)]"
-                    : score >= 60
-                      ? "text-emerald-300"
-                      : score >= 40
-                        ? "text-amber-200"
-                        : "text-rose-300")
-                }
-              >
-                {score ?? "—"}
-              </span>
-              {score != null && (
-                <span className="text-xs text-[var(--b-text-secondary)]">
-                  / 100
-                </span>
-              )}
-            </div>
-            <div className="text-xs text-[var(--b-text-secondary)]">
-              {total ? total + " reports" : "No firsthand reports"}
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
 }
 export function CommunityReports({ app }: { app: string }) {
   const ids = pairs[app];
   if (!ids) return null;
   return (
     <>
-      <SentimentIndex ids={ids} />
-      <div className="my-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[var(--b-text-secondary)]">
-        {labels.map((label, i) => (
-          <span key={label} className="flex items-center gap-2">
-            <span aria-hidden className={"size-2 rounded-sm " + colors[i]} />
-            {label}
-          </span>
-        ))}
-      </div>
+      <p className="my-4 max-w-3xl text-[var(--b-text-secondary)]">
+        {article.selection}
+      </p>
       <div className="grid gap-x-8 gap-y-5 md:grid-cols-2">
         {ids.map((id) => {
-          if (!sentimentIndex(id).total) return null;
+          const href = directory + id + ".md";
+          const sources = Object.entries(counts[id]).map(([key, values]) => {
+            const label = sourceNames[key] ?? key;
+            return {
+              label,
+              counts: values as number[],
+              href: href + "#" + label.toLowerCase().replaceAll(" ", "-"),
+            };
+          });
           const [name, icon, praise, criticism] = apps[id];
           return (
             <article
@@ -253,17 +258,20 @@ export function CommunityReports({ app }: { app: string }) {
             >
               <h3 className="mt-0 mb-3 flex items-center gap-2 text-base font-medium">
                 <img
+                  decoding="async"
+                  loading="lazy"
                   alt=""
                   className="size-6 rounded-md"
                   src={"/store-preview/" + icon}
                 />
                 {name}
               </h3>
-              <Breakdown id={id} source="hn" />
-              <Breakdown id={id} source="reddit" />
-              <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)]">
-                <Highlights text={praise + " " + criticism} />
-              </p>
+              <PooledBreakdown sources={sources} href={href} name={name} />
+              {sources.length > 0 && (
+                <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)]">
+                  <Highlights text={praise + " " + criticism} />
+                </p>
+              )}
             </article>
           );
         })}
@@ -283,6 +291,10 @@ export function CommunityReports({ app }: { app: string }) {
 
 // Editorial content for the English comparison edition.
 const article = {
-  smallSample: "Too few reports",
+  empty: "No firsthand reports",
+  single: " report",
+  multiple: " reports",
+  selection:
+    "These are selected experiences. A single discussion can shape the results, and support forums attract complaints. Follow each source to see what people tried and when.",
   sources: "Methodology and sources",
 };

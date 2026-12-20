@@ -86,8 +86,8 @@ const guides: Partial<Record<string, Reading>> = {
     takeaway:
       "We’d pick **Immich for a private archive**. Phone uploads require your own server. For **hands-off backup**, we’d keep Google Photos.",
     perspective: {
-      heading: "Would you still use both?", // i18n-ignore: English editorial edition only.
-      text: "We would, at least through the first family trip. A private archive is useful even if everyone still shares pictures in Google Photos. When Robert Triggs wrote about his move to Immich, he still used Google Photos for quick edits and sharing. **Try one shared album first** and see whether everyone can contribute without asking you for help.", // i18n-ignore: English editorial edition only.
+      heading: "Sharing photos with family", // i18n-ignore: English editorial edition only.
+      text: "A private archive is useful even if everyone still shares pictures in Google Photos. When Robert Triggs wrote about his move to Immich, he still used Google Photos for quick edits and sharing. **Try one shared album first** and see whether everyone can contribute without asking you for help.", // i18n-ignore: English editorial edition only.
       source: {
         label: "Robert Triggs on moving his library to Immich", // i18n-ignore: English editorial edition only.
         url: "https://www.androidauthority.com/google-photos-vs-immich-3628122/",

@@ -31,6 +31,7 @@ export function DiagramTiming() {
                   aria-label={"View full-size " + name + " diagram"}
                 >
                   <img
+                    decoding="async"
                     className="h-[clamp(250px,28vw,370px)] w-full object-contain mix-blend-multiply"
                     width={1520}
                     height={1880}

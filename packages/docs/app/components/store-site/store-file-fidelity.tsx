@@ -44,6 +44,7 @@ export function FileGallery({ files }: { files: FileView[] }) {
           >
             <a href={src} className="block">
               <img
+                decoding="async"
                 loading="lazy"
                 src={src}
                 alt={file.name + " · " + label}

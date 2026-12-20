@@ -191,9 +191,9 @@ export const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Can a developer change the text in my exported SVG?",
-      "**Only if the letters are still text.** Figma kept our prices editable with Outline text switched off. In FigCraft, turn off text outlines before exporting. OpenPencil kept the text, but some spacing changed.",
-      "Compare the same storefront in three editors",
-      "#design-test",
+      "**Only if the letters are still text.** Figma kept our labels editable with Outline text switched off. In FigCraft, turn off text outlines before exporting. OpenPencil kept the text, but some spacing changed.",
+      "See the SVG export settings",
+      evidenceUrl.replace("/README.md", "/storefront/README.md"),
     ],
     [
       "Does FigCraft keep auto layout when I reopen a design?",

@@ -25,6 +25,7 @@ import {
   labels,
   reportCopy,
   type Status,
+  type FeatureGrid,
 } from "./store-photo-report-data";
 
 const marks = {
@@ -55,25 +56,27 @@ import { AppIcon } from "./store-tiles";
 export function FeatureReport({
   slug,
   guide,
+  grid,
 }: {
   slug: string;
   guide?: Comparison | undefined;
+  grid?: FeatureGrid | undefined;
 }) {
-  const report = featureReport(slug);
+  const report = grid ?? featureReport(slug);
   const [expanded, setExpanded] = useState<string[]>([]);
   useEffect(() => {
     function reveal() {
       const id = location.hash.slice("#matrix-".length);
       if (
         location.hash.startsWith("#matrix-") &&
-        featureReport(slug)?.rows.some((row) => row.id === id)
+        (grid ?? featureReport(slug))?.rows.some((row) => row.id === id)
       )
         setExpanded([id]);
     }
     reveal();
     window.addEventListener("hashchange", reveal);
     return () => window.removeEventListener("hashchange", reveal);
-  }, [slug]);
+  }, [slug, grid]);
   if (!report) return null;
   const { apps, rows } = report;
   const all = expanded.length === rows.length;
@@ -160,6 +163,8 @@ export function FeatureReport({
                           href={"/apps/store/" + name.toLowerCase() + "/"}
                         >
                           <img
+                            decoding="async"
+                            loading="lazy"
                             className="size-5"
                             src={
                               "/store-preview/icons/" +
@@ -170,7 +175,7 @@ export function FeatureReport({
                           />
                           {name}
                         </a>
-                      ) : app && pair ? (
+                      ) : app && (pair || grid) ? (
                         <span className="inline-flex items-center gap-2">
                           <AppIcon app={app} size={22} />
                           {name}
@@ -187,6 +192,8 @@ export function FeatureReport({
                         <span className="inline-flex items-center gap-2">
                           {guide && (pair || i === 0) && (
                             <img
+                              decoding="async"
+                              loading="lazy"
                               className="size-5 rounded"
                               alt=""
                               src={"/store-preview/brands/" + slug + ".png"}

@@ -1,17 +1,13 @@
 import { IconChevronDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
-import launches from "../../../scripts/store-evidence/editors/access/results.json";
-import desktop from "../../../scripts/store-evidence/editors/edit/desktop.json";
-import oss from "../../../scripts/store-evidence/editors/edit/oss.json";
+import visible from "../../../scripts/store-evidence/editors/m2/medians.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
-import imports from "../../../scripts/store-evidence/fig-import/results.json";
+import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
 import photoshop from "../../../scripts/store-evidence/photocraft/photoshop/results.json";
 import photo from "../../../scripts/store-evidence/photocraft/results.json";
 import large from "../../../scripts/store-evidence/psd-import/large.json";
 import workflow from "../../../scripts/store-evidence/psd-import/workflow/summary.json";
-import editable from "../../../scripts/store-evidence/storefront/editable.json";
-import storefront from "../../../scripts/store-evidence/storefront/figma/results.json";
 import { DataDate } from "./store-data-date";
 import { Highlights } from "./store-highlights";
 import { evidenceUrl } from "./store-photo-report-data";
@@ -47,11 +43,15 @@ export function TimingChart({ names, rows }: { names: string[]; rows: Row[] }) {
             {image && (
               <a href={image} className="group relative shrink-0">
                 <img
+                  decoding="async"
+                  loading="lazy"
                   className="size-12 rounded-md bg-white/5 object-contain"
                   src={image}
                   alt={"View " + task + " file preview"}
                 />
                 <img
+                  decoding="async"
+                  loading="lazy"
                   aria-hidden
                   alt=""
                   src={image}
@@ -91,11 +91,13 @@ export function TimingChart({ names, rows }: { names: string[]; rows: Row[] }) {
   );
 }
 export function TimingSection({
+  heading = article.performance,
   summary,
   children,
   more,
   method,
 }: {
+  heading?: string;
   summary: string;
   children: ReactNode;
   more: ReactNode;
@@ -106,9 +108,7 @@ export function TimingSection({
       id="performance"
       className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-7"
     >
-      <h2 className="m-0 text-2xl font-medium tracking-tight">
-        {article.performance}
-      </h2>
+      <h2 className="m-0 text-2xl font-medium tracking-tight">{heading}</h2>
       <p className="my-4 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
         <Highlights text={summary} />
       </p>
@@ -141,108 +141,47 @@ function measurement<T>(value: T | undefined, label: string): T {
   return value;
 }
 
-function median(sorted: number[]) {
-  const mid = Math.floor(sorted.length / 2);
-  const right = measurement(sorted[mid], "median");
-  return sorted.length % 2
-    ? right
-    : (measurement(sorted[mid - 1], "median") + right) / 2;
-}
-
 export function EditorTiming() {
-  const names = ["VS Code", "VS Code (OSS)"];
-  const opens = desktop.medians.map((row) => ({
-    task: row.MiB + " MiB text file",
-    values: [
-      row.openMs,
-      measurement(
-        oss.medians.find((other) => other.MiB === row.MiB),
-        `OSS ${row.MiB} MiB`,
-      ).openMs,
-    ],
-  }));
-  const inserts = (first: boolean) =>
-    desktop.medians.map(({ MiB }) => ({
-      task: MiB + " MiB text file",
-      values: [desktop, oss].map(({ runs }) => {
-        const times = runs
-          .filter((r) => r.trial > 0 && r.MiB === MiB)
-          .flatMap((r) =>
-            first ? r.insertMs.slice(0, 1) : r.insertMs.slice(1),
-          )
-          .sort((a, b) => a - b);
-        return median(times);
-      }),
-    }));
+  const names = ["VS Code", "VS Code (OSS)", "Lapce", "CodeEdit", "Zed"];
+  const values = ({ VS, OSS, Lapce, CodeEdit, Zed }: typeof visible) => [
+    VS,
+    OSS,
+    Lapce,
+    CodeEdit,
+    Zed,
+  ];
   return (
     <TimingSection
-      summary="We added one character to a **10 MiB file** and saved it in all five editors. **Zed** finished first by keyboard. With the same extension, **VS Code** saved sooner than the browser version running on a local server. Compare editors within each row."
-      method={evidenceUrl.replace("/README.md", "/editors/README.md")}
+      summary={article.editorSummary}
+      method={evidenceUrl.replace("/README.md", "/editors/save/README.md")}
       more={
         <>
-          <h3 className="my-3 text-lg font-medium">{article.openFile}</h3>
-          <TimingChart names={names} rows={opens.slice(0, 2)} />
-          <h3 className="my-3 text-lg font-medium">{article.firstEdit}</h3>
-          <TimingChart names={names} rows={inserts(true)} />
-          <h3 className="my-3 text-lg font-medium">{article.laterEdit}</h3>
-          <TimingChart names={names} rows={inserts(false)} />
-          <p className="text-sm text-[var(--b-text-secondary)]">
-            We timed five first inserts and 50 later inserts per size. Each
-            insert ends when the editor accepts the change. It excludes typing
-            and screen updates. VS Code (OSS) ran through code-server in a local
-            browser. For launches we started with five fresh profiles per
-            desktop editor. A helper can read the file before you can type.
-            Code-server runs in a browser, so we excluded it from the desktop
-            launch test. For saves, we timed eleven edits per app after a
-            warmup, including a 5 ms pause before requesting a save. We stopped
-            when the file grew by one byte. A background save could also trigger
-            that check. We checked the full contents after every save. The
-            keyboard and extension tests use different input methods, so their
-            times aren’t directly comparable.
+          <p className="text-sm leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
+            {article.visibleMethod}{" "}
+            <a
+              className="underline underline-offset-4"
+              href={evidenceUrl.replace("/README.md", "/editors/m2/README.md")}
+            >
+              {article.visibleSource}
+            </a>
+          </p>
+          <p className="text-sm leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
+            {article.saveMethod}
           </p>
         </>
       }
     >
-      <p className="my-3 text-sm text-[var(--b-text-secondary)]">
-        {article.scale}
-      </p>
       <SpeedRow
-        label="Edit and save by keyboard" // i18n-ignore: English editorial edition only.
-        note="10 MiB · One character"
-        names={["Zed", "Lapce", "CodeEdit"]}
-        values={[
-          saves.medians.Zed,
-          saves.medians.Lapce,
-          saves.medians.CodeEdit,
-        ]}
-      />
-      <SpeedRow
-        label="Edit and save by extension" // i18n-ignore: English editorial edition only.
-        note="10 MiB · One character"
+        label={article.visibleEdit}
+        note={article.visibleScale}
         names={names}
-        values={[saves.medians.VS, saves.medians.OSS]}
+        values={values(visible)}
       />
       <SpeedRow
-        label="Open a large file" // i18n-ignore: English editorial edition only.
-        note="50 MiB plain text"
+        label={article.editAndSave}
+        note={article.saveScale}
         names={names}
-        values={
-          measurement(
-            opens.find((row) => row.task === "50 MiB text file"),
-            "50 MiB",
-          ).values
-        }
-      />
-      <SpeedRow
-        label="Launch to first file access" // i18n-ignore: English editorial edition only.
-        note="10 MiB · May still be loading"
-        names={["Lapce", "CodeEdit", "Zed", "VS Code"]}
-        values={[
-          launches.medians.Lapce,
-          launches.medians.CodeEdit,
-          launches.medians.Zed,
-          launches.medians.VS,
-        ]}
+        values={values(saves.medians)}
       />
     </TimingSection>
   );
@@ -261,14 +200,16 @@ function SpeedRow({
   const colors: Record<string, string> = {
     "VS Code": "bg-sky-300",
     "VS Code (OSS)": "bg-violet-300",
-    FigCraft: "bg-sky-300",
-    "OpenPencil core": "bg-violet-300",
     Zed: "bg-amber-200",
     CodeEdit: "bg-emerald-300",
     Lapce: "bg-rose-300",
   };
   return (
-    <div className="grid items-center gap-3 border-t border-[var(--b-border-subtle)] py-4 md:grid-cols-[15rem_1fr]">
+    <div
+      role="group"
+      aria-label={label}
+      className="grid items-center gap-3 border-t border-[var(--b-border-subtle)] py-4 md:grid-cols-[15rem_1fr]"
+    >
       <div>
         {label}
         <span className="block text-sm text-[var(--b-text-secondary)]">
@@ -339,6 +280,7 @@ export function PhotoTiming() {
               <figure key={file} className="m-0">
                 <a href={"/store-preview/samples/riviera-" + file + ".webp"}>
                   <img
+                    decoding="async"
                     loading="lazy"
                     className="aspect-video w-full object-contain"
                     src={"/store-preview/samples/riviera-" + file + ".webp"}
@@ -406,91 +348,30 @@ export function PhotoTiming() {
   );
 }
 
-export function importMedian(
-  file: (typeof imports.files)[number],
-  key: "FigCraft" | "OpenPencil",
-) {
-  const sorted = file.trials
-    .slice(1)
-    .map((run) => run[key].ms)
-    .sort((a, b) => a - b);
-  return median(sorted);
-}
-export const playerImport = importMedian(
-  measurement(
-    imports.files.find((file) => file.name === "demo.fig"),
-    "demo.fig",
-  ),
-  "FigCraft",
-);
 export function ImportTiming() {
-  const tasks: Record<string, string> = {
-    "slots.fig": "Slot components",
-    "circle-text.fig": "Curved logo",
-    "demo.fig": "Music player",
-    "gold-preview.fig": "Design system preview",
-  };
-  const names = ["FigCraft", "OpenPencil core"];
-  const rows = imports.files.map((file) => ({
-    task: tasks[file.name] ?? file.name,
-    image:
-      "/store-preview/samples/fig-files/open-pencil-" +
-      file.name.replace(".fig", ".png"),
-    values: (["FigCraft", "OpenPencil"] as const).map((key) =>
-      importMedian(file, key),
+  const names = ["FigCraft", "Figma", "OpenPencil"];
+  const rows = ["PNG", "JPEG", "SVG", "PDF"].map((format) => ({
+    task: format,
+    values: names.map((app) =>
+      measurement(
+        designExports.series.find(
+          (row) => row.app === app && row.format === format,
+        )?.medianMs,
+        app + " " + format,
+      ),
     ),
   }));
-  const svgTimes = ["FigCraft", "OpenPencil"].map((name) => {
-    const times = editable.trials
-      .filter((r) => r.name === name && r.trial > 0)
-      .map((r) => r.ms)
-      .sort((a, b) => a - b);
-    return median(times);
-  });
-  const download = (format: keyof typeof storefront.elapsedMs) =>
-    Number(storefront.elapsedMs[format].median.toFixed(1));
   return (
     <TimingSection
-      summary="Both tools read all four .fig files in **under half a second** at the median. OpenPencil’s library was quicker on three files. FigCraft’s import command was faster on the design system preview. We stopped the clock before either tool drew the canvas."
-      method={evidenceUrl.replace("/README.md", "/storefront/README.md")}
+      summary={article.exportSummary}
+      method={evidenceUrl.replace("/README.md", "/figexports/README.md")}
       more={
-        <div className="mb-5 space-y-3 lg:max-w-[75%]">
-          <p>{article.exportMethod}</p>
-          <p>{article.importMethod}</p>
-          <a
-            className="inline-block text-sm underline underline-offset-4"
-            href={evidenceUrl.replace("/README.md", "/fig-import/README.md")}
-          >
-            {article.importSources}
-          </a>
-        </div>
+        <p className="text-sm leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
+          {article.exportMethod}
+        </p>
       }
     >
-      <h3 className="mt-6 mb-3 text-lg">{article.localFiles}</h3>
-      <TimingChart
-        names={names}
-        rows={[...rows, { task: "Export editable SVG", values: svgTimes }]}
-      />
-      <figure className="m-0 mt-7">
-        <figcaption className="mb-3 text-lg">
-          <span>{article.figmaWeb}</span> {article.storefrontDownload}
-        </figcaption>
-        <p className="mb-4 text-[var(--b-text-secondary)] lg:max-w-[75%]">
-          {article.formatResults}
-        </p>
-        <dl className="m-0 grid grid-cols-2 gap-y-3 border-t border-[var(--b-border-subtle)] pt-4 sm:grid-cols-4">
-          {(["svg", "png", "pdf", "jpg"] as const).map((format) => (
-            <div key={format}>
-              <dt className="text-sm text-[var(--b-text-secondary)]">
-                {format === "jpg" ? "JPEG" : format.toUpperCase()}
-              </dt>
-              <dd className="m-0 mt-1 text-lg tabular-nums">
-                {download(format)} ms
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </figure>
+      <TimingChart names={names} rows={rows} />
     </TimingSection>
   );
 }
@@ -500,11 +381,17 @@ const article = {
   median: "Median time · Lower is faster",
   performance: "Performance comparison",
   setup: "Test setup, code and results",
-  openFile: "Open a file",
-  firstEdit: "First insert after opening · Editor API",
-  laterEdit: "Later inserts · Editor API",
-  scale:
-    "Median time on an Apple M4 Max · Shorter is faster · Each task has its own scale",
+  editorSummary:
+    "In four editors, we saw the **first typed character within 67 ms** in the median trial. CodeEdit took 131 ms. The character could appear between screenshots, so close results are hard to distinguish. The separate save test used a larger file on a different Mac.",
+  visibleEdit: "First visible edit",
+  visibleScale: "1.8 MiB YAML · Median on M2 Pro",
+  visibleMethod:
+    "We sent an x to the start of an open file and timed the first screenshot showing it. Each median covers three runs and includes capture time. VS Code (OSS) ran in Chrome through a local code-server.",
+  visibleSource: "See the paired screenshots and edit timings",
+  editAndSave: "Edit and save",
+  saveScale: "10 MiB text · Median on M4 Max",
+  saveMethod:
+    "We sent keyboard shortcuts to Lapce, CodeEdit and Zed. An extension sent commands to VS Code and VS Code (OSS), which ran locally in a browser. Each time, we added a letter, waited 5 ms and requested a save. We stopped the clock when the file grew, then checked every byte. We used the middle of 11 runs per editor after a warm-up on a shared Mac.",
   psdSetup: "We used an M4 Max and a 145 MiB PSD built from a",
   psdRepeat: ". After a warm-up, we took the median of five runs. In the",
   psdResults:
@@ -517,14 +404,8 @@ const article = {
   stepTiming:
     "We timed the individual steps separately. Opening a smaller five-layer poster after warm-up took PhotoCraft",
   photoshopTime: "and Photoshop",
+  exportSummary:
+    "For the same storefront design, **all four formats typically took under half a second** in each editor. We timed the wait from pressing Export to seeing the file on disk. Figma ran online, while FigCraft and OpenPencil ran locally. That difference makes it hard to tell how much time each editor spent rendering.",
   exportMethod:
-    "We used an Apple M4 Max and took the median of seven exports after a warm-up. We turned off text outlines in Figma and FigCraft. We ignored repeated spaces when checking the labels. Figma substituted Inter for Arial, so the lettering can still look different.",
-  importMethod:
-    "We timed eight imports per file after a warm-up. FigCraft received an editor command for both tests. We called OpenPencil’s library directly, which skips that overhead. Neither local test includes drawing the canvas.",
-  importSources: "Import files, code and results",
-  localFiles: "Local imports and exports",
-  figmaWeb: "Figma web",
-  storefrontDownload: "· Download the storefront",
-  formatResults:
-    "Each format took under half a second to download at the median. These times include saving to disk, which the local SVG test skips.",
+    "We exported one 1440 × 900 frame on the same M4 Max Mac. All three ran in Chrome windows. Each bar shows the median of seven exports after one warm-up. In Figma we pressed Space and checked the Downloads folder repeatedly. In FigCraft and OpenPencil we clicked Export and watched for the final filename. We excluded import and setup time. Font substitutions and compression settings can change how the files look.",
 };

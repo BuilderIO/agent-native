@@ -8,6 +8,7 @@ import {
 import { questions } from "../components/store-site/store-comparison-questions";
 import { isLinuxOnly } from "../components/store-site/store-content";
 import { storeDownloadHash } from "../components/store-site/store-destination";
+import { matchedTasks } from "../components/store-site/store-fieldwork";
 import { isModIndexable } from "../components/store-site/store-mod-details";
 import { modName } from "../components/store-site/store-mods-copy";
 import { storeModPath } from "../components/store-site/store-pages";
@@ -17,6 +18,7 @@ import {
   palettes,
   drawings,
 } from "../components/store-site/store-trial-data";
+import { storeFieldwork } from "./store-fieldwork.server";
 import { storeMessages as messages } from "./store-messages.server";
 
 export function buildAlternativesPages(
@@ -39,6 +41,7 @@ export function buildAlternativesPages(
         reading,
         reverse,
       } = comparisonPage(locale, messages[locale], guide);
+      const fieldwork = storeFieldwork(locale, guide?.slug);
       const trial =
         guide && locale === "en-US" ? comparisonTrial(guide.slug) : undefined;
       const diagram = messages[locale].alternatives.diagram;
@@ -64,10 +67,6 @@ export function buildAlternativesPages(
           "",
           description,
           "",
-          ...(reading?.takeaway &&
-          !["miro", "vs-code"].includes(guide?.slug ?? "")
-            ? [reading.takeaway, ""]
-            : []),
           ...(choice
             ? [
                 "## Where they differ",
@@ -112,7 +111,64 @@ export function buildAlternativesPages(
               ]
             : []),
           ...(guide && locale === "en-US"
-            ? featureReportMarkdown(guide.slug)
+            ? featureReportMarkdown(guide.slug, fieldwork?.grid)
+            : []),
+          ...(fieldwork?.trial
+            ? [
+                "## What we tried",
+                "",
+                fieldwork.trial.summary,
+                "",
+                ...matchedTasks(
+                  fieldwork.grid?.apps ?? [],
+                  fieldwork.trial,
+                ).flatMap(({ task, values }) =>
+                  values.map(
+                    (value, i) =>
+                      "- " +
+                      fieldwork.grid?.apps[i] +
+                      " · " +
+                      task +
+                      " · median " +
+                      Number(value.toFixed(2)) +
+                      " ms",
+                  ),
+                ),
+                "",
+                fieldwork.trial.method,
+                "",
+                "[Test setup and results](" + fieldwork.trial.source + ")",
+                "",
+              ]
+            : []),
+          ...(fieldwork?.feedback
+            ? [
+                "## What people reported",
+                "",
+                "These discussions are a sample, not a satisfaction survey.",
+                "",
+                ...fieldwork.feedback.flatMap(
+                  ({ name, href, takeaway, sources }) => [
+                    "### [" + name + "](" + href + ")",
+                    "",
+                    takeaway,
+                    "",
+                    ...sources.map(
+                      ({ label, counts }) =>
+                        "- " +
+                        label +
+                        " · " +
+                        counts[0] +
+                        " positive, " +
+                        counts[1] +
+                        " mixed, " +
+                        counts[2] +
+                        " negative",
+                    ),
+                    "",
+                  ],
+                ),
+              ]
             : []),
           ...(guide?.slug === "tldraw"
             ? [
@@ -218,8 +274,7 @@ export function buildAlternativesPages(
             ];
           }),
           ...notes,
-          ...(reading?.takeaway &&
-          ["miro", "vs-code"].includes(guide?.slug ?? "")
+          ...(reading?.takeaway
             ? ["## Our recommendation", "", reading.takeaway, ""]
             : []),
           ...tasks
