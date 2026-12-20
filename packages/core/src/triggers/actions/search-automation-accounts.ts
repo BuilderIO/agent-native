@@ -10,12 +10,22 @@ export interface AutomationAccountSearchResult {
   outsideOrganization: boolean;
 }
 
+const emailAddress = z.string().email();
+
 export default defineAction({
   description:
     "Search existing accounts for the automation sharing picker. This action never creates or invites accounts.",
   agentTool: false,
   schema: z.object({
-    query: z.string().trim().min(2).max(100),
+    query: z
+      .string()
+      .trim()
+      .min(2)
+      .max(320)
+      .refine(
+        (value) => value.length <= 100 || emailAddress.safeParse(value).success,
+        "For searches over 100 characters, enter a complete email address.",
+      ),
     limit: z.number().int().min(1).max(20).default(10),
   }),
   http: { method: "GET" },
@@ -30,7 +40,7 @@ export default defineAction({
     }
 
     const emailQuery = query.trim().toLowerCase();
-    const exact = z.string().email().safeParse(emailQuery).success;
+    const exact = emailAddress.safeParse(emailQuery).success;
     if (!ctx.orgId && !exact) return [];
     const term = "%" + emailQuery.replace(/[!%_]/g, "!$&") + "%";
     const accounts = await getDbExec().execute({

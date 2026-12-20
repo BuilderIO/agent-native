@@ -67,6 +67,27 @@ describe("search-automation-accounts", () => {
     ]);
   });
 
+  it("allows long complete addresses while keeping partial searches bounded", async () => {
+    const email = "a".repeat(60) + "@" + "b".repeat(50) + ".example.com";
+    await expect(
+      searchAutomationAccounts.run({ query: "a".repeat(101), limit: 10 }, ctx),
+    ).rejects.toThrow();
+    await expect(
+      searchAutomationAccounts.run(
+        { query: "a".repeat(321) + "@example.com", limit: 10 },
+        ctx,
+      ),
+    ).rejects.toThrow();
+    expect(execute).not.toHaveBeenCalled();
+    execute.mockResolvedValueOnce({ rows: [{ email }] });
+    await expect(
+      searchAutomationAccounts.run({ query: email, limit: 10 }, ctx),
+    ).resolves.toEqual([
+      { email, name: null, avatar: null, outsideOrganization: true },
+    ]);
+    expect(execute.mock.calls[0][0].args[3]).toBe(email);
+  });
+
   it("requires an exact email without an organization", async () => {
     const personal = { caller: "frontend" as const, userEmail: ctx.userEmail };
     await expect(
