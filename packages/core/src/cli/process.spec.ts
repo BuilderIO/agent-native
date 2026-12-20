@@ -8,6 +8,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   cliSpawnOptions,
+  tsxInvocation,
   DEV_SERVER_READY_FILE_ENV,
   DEV_SERVER_RECOVERY_EXIT_CODE,
   DEV_SERVER_SUPERVISOR_ENV,
@@ -58,6 +59,20 @@ describe("markDevServerReady", () => {
 });
 
 describe("cli process launch options", () => {
+  it("passes Windows script arguments to Node unchanged", () => {
+    const args = [
+      "actions/run.ts",
+      "save",
+      JSON.stringify({ title: "Tea & cake" }),
+      "two words",
+    ];
+    const target = tsxInvocation(args, "tsx", "win32");
+    expect(target.command).toBe(process.execPath);
+    expect(target.shell).toBe(false);
+    expect(target.args.slice(1)).toEqual(args);
+    expect(fs.existsSync(target.args[0])).toBe(true);
+  });
+
   it("allows real Windows executable paths to bypass cmd.exe", () => {
     expect(cliSpawnOptions({ shell: false }, "win32").shell).toBe(false);
   });

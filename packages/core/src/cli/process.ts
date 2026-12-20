@@ -4,7 +4,9 @@ import {
   type SpawnOptions,
 } from "node:child_process";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import { constants as osConstants } from "node:os";
+import path from "node:path";
 
 export const DEV_SERVER_SUPERVISOR_ENV = "AGENT_NATIVE_DEV_SUPERVISOR";
 export const DEV_SERVER_RECOVERY_EXIT_CODE = 86;
@@ -23,6 +25,21 @@ export function markDevServerReady(env: NodeJS.ProcessEnv = process.env): void {
     fs.writeFileSync(file, String(Date.now()), { flag: "wx" });
     // coercion-ok: the file already exists, or telemetry can't write it
   } catch {}
+}
+
+export function tsxInvocation(
+  args: string[],
+  bin: string,
+  platform: NodeJS.Platform = process.platform,
+  cwd = process.cwd(),
+) {
+  if (platform !== "win32") return { command: bin, args, shell: false };
+  const require = createRequire(path.join(cwd, "package.json"));
+  return {
+    command: process.execPath,
+    args: [require.resolve("tsx/cli"), ...args],
+    shell: false,
+  };
 }
 
 export function cliSpawnOptions(
