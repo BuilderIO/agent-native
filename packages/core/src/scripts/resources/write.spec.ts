@@ -79,6 +79,36 @@ describe("resource-write", () => {
     });
   });
 
+  it.each([false, true])(
+    "preserves the shared job creator with revision checking %s",
+    async (conditional) => {
+      const content = "---\ncreatedBy: other@example.com\n---\nReview.";
+      const path = "jobs/review.md";
+      mocks.resourceGetByPath.mockResolvedValue({
+        ...stored(content, "__organization__:org-1"),
+        path,
+      });
+      await expect(
+        runWithRequestContext(
+          { userEmail: "alice@example.com", orgId: "org-1" },
+          () =>
+            resourceWriteScript([
+              "--scope",
+              "shared",
+              "--path",
+              path,
+              "--content=---\ncreatedBy: alice@example.com\n---\nReview.",
+              ...(conditional
+                ? ["--expected-revision", revisionOf(content)]
+                : []),
+            ]),
+        ),
+      ).rejects.toThrow(/Only the creator/);
+      expect(mocks.resourcePut).not.toHaveBeenCalled();
+      expect(mocks.resourcePutIfSnapshot).not.toHaveBeenCalled();
+    },
+  );
+
   it("rejects shared writes by an organization member", async () => {
     mocks.getOrgRoleForEmail.mockResolvedValue("member");
 

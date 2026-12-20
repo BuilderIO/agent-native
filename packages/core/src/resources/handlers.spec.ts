@@ -1404,6 +1404,52 @@ Legacy webhook.`,
       );
     });
 
+    it("keeps a shared job's original creator on create and update", async () => {
+      const path = "jobs/review.md";
+      const content = "---\ncreatedBy: test@test.com\n---\nReview.";
+      const existing = {
+        id: "job1",
+        owner: "__shared__",
+        path,
+        content: "---\ncreatedBy: other@test.com\n---\nReview.",
+        mimeType: "text/markdown",
+      };
+      mockResourceGetByPath.mockResolvedValue(existing);
+      mockResourceGet.mockResolvedValue(existing);
+      await handleCreateResource({ _body: { shared: true, path, content } });
+      expect(lastStatus).toBe(403);
+      lastStatus = 200;
+      await handleUpdateResource({
+        _params: { id: "job1" },
+        _body: { content },
+        context: {},
+      });
+      expect(lastStatus).toBe(403);
+      expect(mockResourcePut).not.toHaveBeenCalled();
+      expect(mockResourcePutIfSnapshot).not.toHaveBeenCalled();
+    });
+
+    it("refuses to overwrite a shared job changed during a save", async () => {
+      const path = "jobs/review.md";
+      const content = "---\ncreatedBy: test@test.com\n---\nReview.";
+      const existing = {
+        id: "job1",
+        owner: "__shared__",
+        path,
+        content,
+        mimeType: "text/markdown",
+      };
+      mockResourceGetByPath.mockResolvedValue(existing);
+      await handleCreateResource({
+        _body: { shared: true, path, content: content + " More." },
+      });
+      expect(mockResourcePutIfSnapshot).toHaveBeenCalledWith(
+        expect.objectContaining({ previous: existing }),
+      );
+      expect(lastStatus).toBe(409);
+      expect(mockResourcePut).not.toHaveBeenCalled();
+    });
+
     it("creates shared resource when shared flag is set", async () => {
       mockResourcePut.mockResolvedValue({ id: "s1" });
 

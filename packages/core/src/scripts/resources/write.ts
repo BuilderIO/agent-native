@@ -2,6 +2,10 @@ import { getOrgRoleForEmail } from "../../mcp/actions/service-token-access.js";
 import { canManageDeploymentWithoutOrg } from "../../org/orgless-access.js";
 import { canManageOrg } from "../../org/permissions.js";
 import {
+  canWriteSharedJob,
+  isJobPath,
+} from "../../resources/job-write-policy.js";
+import {
   RESOURCE_CONTENT_RECORD,
   resourceContentRevision,
 } from "../../resources/revision.js";
@@ -102,7 +106,7 @@ async function writeIfCurrent(input: {
   content: string;
   mimeType: string;
   options: ResourceWriteOptions;
-  expectedRevision: string;
+  expectedRevision: string | undefined;
 }): Promise<Resource> {
   const orgId = getRequestOrgId() ?? null;
   const lookup = input.scope === "personal" ? undefined : { orgId };
@@ -113,6 +117,33 @@ async function writeIfCurrent(input: {
         ? await resourceGetByPath(SHARED_OWNER, input.path, lookup)
         : null;
     const seen = current ?? legacy;
+    if (
+      input.scope === "shared" &&
+      seen &&
+      !canWriteSharedJob(
+        input.path,
+        seen.content,
+        getRequestUserEmail() ?? getAmbientUserEmail(),
+      )
+    ) {
+      fail("Only the creator can replace a shared job file.");
+    }
+    if (!input.expectedRevision) {
+      const result = await resourcePutIfSnapshot({
+        previous: current,
+        owner: input.owner,
+        path: input.path,
+        content: input.content,
+        mimeType: input.mimeType,
+        options: input.options,
+      });
+      if (!result)
+        fail("The job changed while saving. Read it again before retrying.", {
+          errorCode: SAVE_CONFLICT_ERROR_CODE,
+          statusCode: 409,
+        });
+      return result.resource;
+    }
     if (!seen) {
       countSaveOutcome(RESOURCE_CONTENT_RECORD, "conflict");
       fail(
@@ -226,6 +257,15 @@ Options:
   let owner: string;
   if (scope === "shared") {
     await assertCanWriteSharedResource();
+    if (
+      !canWriteSharedJob(
+        resourcePath,
+        content,
+        getRequestUserEmail() ?? getAmbientUserEmail(),
+      )
+    ) {
+      fail("Shared job files must name you as their creator.");
+    }
     owner = sharedResourceOwner(getRequestOrgId());
   } else if (scope === "workspace") {
     owner = WORKSPACE_OWNER;
@@ -251,19 +291,26 @@ Options:
   if (expectedRevision !== undefined && !expectedRevision.trim()) {
     fail("--expected-revision must be the revision from your read.");
   }
-  const resource = expectedRevision
-    ? await writeIfCurrent({
-        owner,
-        scope,
-        path: resourcePath,
-        content,
-        mimeType,
-        options: writeOptions,
-        expectedRevision,
-      })
-    : hasWriteOptions
-      ? await resourcePut(owner, resourcePath, content, mimeType, writeOptions)
-      : await resourcePut(owner, resourcePath, content, mimeType);
+  const resource =
+    expectedRevision || (scope === "shared" && isJobPath(resourcePath))
+      ? await writeIfCurrent({
+          owner,
+          scope,
+          path: resourcePath,
+          content,
+          mimeType,
+          options: writeOptions,
+          expectedRevision,
+        })
+      : hasWriteOptions
+        ? await resourcePut(
+            owner,
+            resourcePath,
+            content,
+            mimeType,
+            writeOptions,
+          )
+        : await resourcePut(owner, resourcePath, content, mimeType);
   console.log(
     `Wrote resource: ${resource.path} (${resource.size} bytes, revision ${resourceContentRevision(resource)})`,
   );
