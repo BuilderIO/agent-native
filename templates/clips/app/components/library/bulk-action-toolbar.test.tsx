@@ -57,7 +57,7 @@ function renderToolbar(props: Parameters<typeof BulkActionToolbar>[0]) {
 function visibilityItems(container: HTMLElement) {
   return Array.from(
     container.querySelectorAll<HTMLButtonElement>('[role="menuitem"]'),
-  ).filter((item) => item.textContent?.includes("shareUi.visibility."));
+  ).filter((item) => item.textContent.includes("shareUi.visibility."));
 }
 
 afterEach(() => {
