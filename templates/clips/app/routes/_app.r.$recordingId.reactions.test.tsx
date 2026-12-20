@@ -375,9 +375,10 @@ describe("recording page with comments off", () => {
       deleteItem.click();
     });
 
-    expect(mocks.mutationCalls).toEqual([
-      { name: "delete-comment", args: { id: "comment-1" } },
-    ]);
+    await expect
+      .poll(() => mocks.mutationCalls)
+      .toEqual([{ name: "delete-comment", args: { id: "comment-1" } }]);
+    expect(deleteItem.isConnected).toBe(false);
   });
 
   it("hides the reaction button when reactions are off", async () => {
