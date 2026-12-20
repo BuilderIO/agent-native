@@ -399,7 +399,8 @@ const article = {
   small: "Too few reports to score",
   issues: "Issue reports only",
   mostly: "Mostly issue reports",
-  supported: "Each blue segment is one feature fully supported without a mod.",
+  supported:
+    "Each blue segment is one feature fully supported without a mod. This guide counts every row. The overall report counts only tasks the original app fully supports.",
   speed: "Lower is faster.",
   save: "Edit and save a 10 MiB file",
   saveNote:

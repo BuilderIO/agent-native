@@ -30,6 +30,7 @@ function readGuide(guide: Comparison) {
   const original = grid.apps.indexOf(originalName);
   if (original < 0) throw new Error("Missing original product: " + slug);
   const features = featureCounts();
+  const byApp = grid.apps.map((app) => ({ app, ...featureCounts() }));
   for (const row of grid.rows) {
     if (row.values[original] !== "verified") continue;
     for (const [index, status] of row.values.entries()) {
@@ -40,6 +41,9 @@ function readGuide(guide: Comparison) {
           : status === "mod"
             ? "partial"
             : status;
+      const app = byApp.at(index);
+      if (!app) throw new Error("Unexpected comparison column: " + slug);
+      app[bucket]++;
       features[bucket]++;
     }
   }
@@ -58,11 +62,19 @@ function readGuide(guide: Comparison) {
     }
     return {
       product,
+      sources,
       original: index === original,
       feedback,
       includeInSplit: communityScore(sources).score !== null,
     };
   });
+  const alternatives = byApp.filter((_, i) => i !== original);
+  const candidates = alternatives.filter((r) => !r.missing && !r.partial);
+  const outcome = candidates.some((r) => r.supported > 0 && !r.unknown)
+    ? "covered"
+    : candidates.length
+      ? "unclear"
+      : "compromise";
   const counts = feedbackCounts();
   for (const { feedback } of products) addFeedback(counts, feedback);
   return {
@@ -70,10 +82,12 @@ function readGuide(guide: Comparison) {
       slug,
       name,
       category: en.store[groupForApp(guide.apps[0])],
-      alternatives: grid.apps.filter((_, i) => i !== original),
+      alternatives: alternatives.map((r) => r.app),
+      byApp: alternatives,
+      outcome,
       ...features,
       ...counts,
-    },
+    } as const,
     products,
   };
 }
@@ -98,6 +112,11 @@ function summarize(name: string, guides: Guide[]) {
       unique.set(item.product, item);
     }
   }
+  const forums = ["Hacker News", "Reddit"].map((label) => ({
+    label,
+    original: { positive: 0, total: 0 },
+    alternative: { positive: 0, total: 0 },
+  }));
   const totals = feedbackCounts();
   const sample = () => ({ ...feedbackCounts(), products: 0, soleProduct: "" });
   const originalFeedback = sample();
@@ -107,9 +126,17 @@ function summarize(name: string, guides: Guide[]) {
     original,
     feedback,
     includeInSplit,
+    sources,
   } of unique.values()) {
     addFeedback(totals, feedback);
     if (!includeInSplit) continue;
+    for (const source of sources) {
+      const forum = forums.find((f) => f.label === source.label);
+      if (!forum) continue;
+      const group = original ? forum.original : forum.alternative;
+      group.positive += source.counts[0];
+      group.total += source.counts.reduce((a, b) => a + b, 0);
+    }
     const side = original ? originalFeedback : alternativeFeedback;
     side.soleProduct = side.products === 0 ? product : "";
     side.products++;
@@ -117,6 +144,7 @@ function summarize(name: string, guides: Guide[]) {
   }
   return {
     name,
+    forums,
     guides: guides.length,
     ...features,
     products: unique.size,
@@ -129,19 +157,28 @@ function summarize(name: string, guides: Guide[]) {
 
 export function storeReport() {
   const guides = alternatives.map(readGuide);
+  const outcomes = { covered: 0, unclear: 0, compromise: 0 };
+  for (const guide of guides) outcomes[guide.comparison.outcome]++;
   return {
+    outcomes,
+    pairedGuides: guides.filter(
+      (g) =>
+        g.products.some((p) => p.original && p.includeInSplit) &&
+        g.products.some((p) => !p.original && p.includeInSplit),
+    ).length,
     csvExports: ["datagrip", "tableplus"].map((slug) => {
       const runs = storeFieldwork("en-US", slug)?.trial?.runs;
       if (!runs?.length) throw new Error("Missing export results for " + slug);
       return { slug, runs };
     }),
     overall: summarize("All categories", guides),
-    categories: appGroups.map(({ id }) =>
-      summarize(
+    categories: appGroups.map(({ id }) => ({
+      id,
+      ...summarize(
         en.store[id],
         guides.filter((g) => g.comparison.category === en.store[id]),
       ),
-    ),
+    })),
     comparisons: guides.map(({ comparison }) => comparison),
   };
 }

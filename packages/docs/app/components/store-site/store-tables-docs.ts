@@ -95,9 +95,9 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
         "Read private notes in speaker view.",
       ],
       [
-        "Follow up with a buyer",
-        "Send a new link if you move the presentation out of Pitch.",
-        "Keep the external link and enable analytics to track visits.",
+        "Track views after a pitch",
+        "We couldn’t confirm whether Open Slide tracks visits.",
+        "Enable analytics on the link you send to the buyer.",
       ],
     ],
   },
@@ -151,12 +151,12 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Review a schema change",
-        "Keep the diagram in your Desktop profile and share an export.",
-        "Edit the shared DBML together.",
+        "Share an export or use the hosted Team plan for live cursors.",
+        "Edit DBML together if the host has a paid plan.",
       ],
       [
         "Create the tables",
-        "Generate SQL and check the foreign key.",
+        "Our SQLite export kept the foreign key but dropped both VARCHAR lengths.",
         "Export SQL for your database and keep the DBML for future edits.",
       ],
     ],
@@ -270,8 +270,8 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Keep a VBA report",
-        "Keep the original XLSM file for running the report.",
-        "Work with the figures separately from the macro.",
+        "GridCraft drops VBA on import. Keep the original XLSM file.",
+        "Copy the figures only. Univer can’t run the macro.",
         "Save as XLSM. Saving as XLSX removes the VBA code.",
       ],
     ],
@@ -292,9 +292,9 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
         "Resize the title placeholder and check the wrap.",
       ],
       [
-        "Present on another computer",
-        "Check the theme and title spacing on the other machine.",
-        "Run the interactive slide there before the talk.",
+        "Hand off an editable deck",
+        "Our exported titles and chart data stayed editable in a separate tool.",
+        "Each slide becomes an image in the PPTX. Recipients can’t edit its text.",
         "Embed all characters in supported fonts if someone will edit the deck.",
       ],
     ],
@@ -324,7 +324,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     rows: [
       [
         "Set up a connection",
-        "Enter the database type, host and port in the separate workspace.",
+        "Plan to reenter the host, port and database name for a remote connection.",
         "Reuse a saved connection or import a TablePlus connection file.",
       ],
       [
@@ -333,9 +333,9 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
         "Select the table in the sidebar to browse its rows.",
       ],
       [
-        "Check a total",
-        "Run the sum in the SQL editor and read the result grid.",
-        "Run the same query in a SQL tab and compare the total.",
+        "Export a sales report",
+        "All 20 totals matched. DBeaver put quotes around the column names.",
+        "The same 20 totals came back with unquoted column names.",
       ],
     ],
   },

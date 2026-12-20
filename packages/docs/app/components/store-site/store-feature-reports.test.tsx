@@ -6,6 +6,7 @@ import { fireEvent, render, cleanup, within } from "@testing-library/react";
 import { it, expect, afterEach } from "vitest";
 
 import counts from "../../../scripts/store-evidence/community/december/counts.json";
+import readable from "../../../scripts/store-evidence/editors/readable/trials.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
 import { alternatives } from "./store-alternatives-data";
@@ -568,4 +569,17 @@ it("links the tested Office files and distinguishes saved content from visible t
   view.rerender(<OfficeFiles slug="word" />);
   expect(view.getByRole("img").getAttribute("alt")).toContain("W10");
   expect(view.queryByText("586")).toBeNull();
+});
+
+it("keeps the readable-text claim within every paired observation interval", () => {
+  const reference = readable["VS Code"];
+  expect(reference).toHaveLength(8);
+  for (const runs of [readable.Lapce, readable.CodeEdit, readable.Zed]) {
+    expect(runs).toHaveLength(8);
+    runs.forEach((run, i) => {
+      const baseline = reference.at(i);
+      ok(baseline);
+      expect(baseline.low - run.high).toBeGreaterThan(500);
+    });
+  }
 });

@@ -66,7 +66,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "How do I know whether the client opened the deck I sent?",
-      "**A Pitch external link can enable analytics.** We have not verified an equivalent in Open Slide, so treat that as unverified rather than absent. If the customer bookmarked the link, open that exact link after a revision, because a new deck in another app won’t update their bookmark.",
+      "**Enable analytics on the Pitch link you send.** If you move to Open Slide, send a new link. A client’s existing bookmark still points to Pitch.",
       "Pitch’s sharing and analytics options",
       "https://help.pitch.com/en/articles/3748926-share-an-external-link-to-your-presentation",
     ],
@@ -184,9 +184,9 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can Univer Sheets give my manager an Excel file back?",
-      "**Not in this edition: it can’t open or save Excel files.** Use it for sorting and filtering a working copy on your Mac, and keep the original workbook for anything you must return as Excel. Check the file extension first: a simple-looking table may still run a macro from .xlsm.",
-      "Excel formats that preserve macros",
-      "https://support.microsoft.com/en-us/excel/file-formats-that-are-supported-in-excel",
+      "**This edition can’t open or save Excel files.** If you only need to sort the figures, paste them into Univer Sheets. If you need to send back an edited XLSX file, use GridCraft or Excel.",
+      "What the Store edition of Univer Sheets includes",
+      "https://www.agent-native.com/apps/store/univer/",
     ],
     [
       "Can I use CSV to move a workbook with multiple tabs?",

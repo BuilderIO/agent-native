@@ -142,3 +142,38 @@ it("identifies the only eligible product and separates chart reports from the br
     }
   }
 });
+
+it("requires one alternative to cover the whole checklist and separates uncertain results", () => {
+  const { outcomes } = storeReport();
+  expect(outcomes).toEqual({ covered: 17, compromise: 37, unclear: 2 });
+  expect(
+    comparisons
+      .filter((c) => c.outcome === "unclear")
+      .map((c) => c.slug)
+      .sort(),
+  ).toEqual(["notion", "todoist"]);
+  expect(comparisons.flatMap((c) => c.byApp)).toHaveLength(73);
+  for (const row of comparisons) {
+    expect(row.byApp.map((item) => item.app)).toEqual(row.alternatives);
+    for (const key of ["supported", "partial", "missing", "unknown"] as const)
+      expect(row.byApp.reduce((sum, item) => sum + item[key], 0)).toBe(
+        row[key],
+      );
+  }
+});
+
+it("splits the eligible feedback by forum without counting recurring products twice", () => {
+  expect(storeReport().pairedGuides).toBe(24);
+  expect(overall.forums).toEqual([
+    {
+      label: "Hacker News",
+      original: { positive: 500, total: 1006 },
+      alternative: { positive: 317, total: 551 },
+    },
+    {
+      label: "Reddit",
+      original: { positive: 61, total: 134 },
+      alternative: { positive: 82, total: 215 },
+    },
+  ]);
+});

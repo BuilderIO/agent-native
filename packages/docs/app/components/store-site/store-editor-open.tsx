@@ -4,7 +4,7 @@ import { evidenceUrl } from "./store-photo-report-data";
 const copy = {
   title: "How soon can you read a large file?", // i18n-ignore: English-only benchmark article.
   result:
-    "Lapce and Zed both showed the first lines in about a quarter of a second. Their ranges overlap, so we couldn’t pick a winner. CodeEdit took about half a second and VS Code just over a second.",
+    "In all eight rounds, Lapce, Zed and CodeEdit each showed the first lines before VS Code did. Even the closest gap was over half a second. Lapce and Zed were too close to call.",
   scale: "Median time to readable text · Lower is faster",
   method:
     "All 32 launches displayed the expected text. We opened the same 1.8 MiB YAML file eight times per app on an M2 Pro after one warm-up each. Each band brackets the moment text appeared between screen captures. We didn’t time when typing became possible.",
