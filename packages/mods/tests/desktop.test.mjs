@@ -4,7 +4,10 @@ import { test } from "node:test";
 import { createSourceModReader } from "../desktop/SourceModPackage.ts";
 import { createStoreCatalog } from "../desktop/store/catalog.ts";
 import { createRuntimeMods } from "../desktop/store/runtimeMods.ts";
-import { createStoreModListings } from "../desktop/store/storeModListings.ts";
+import {
+  localWebModListings,
+  hasLocalWebListings,
+} from "../desktop/store/storeModListings.ts";
 
 test("the host's path policy applies to every file in a source mod", () => {
   const reader = createSourceModReader({
@@ -51,13 +54,20 @@ test("Store search ranks a supplied app once and never adds an unavailable resul
   assert.ok(!storeSearchCatalog.some((row) => row.id === "pdfcraft"));
 });
 
-test("host translations and installed app support stay independent", () => {
-  const listings = createStoreModListings((text) => "translated " + text);
-  assert.ok(
-    listings.localWebModListings.some(
-      (row) => row.name === "translated Copy join",
-    ),
+test("Store messages keep their source text regardless of the installed apps", () => {
+  const patch = localWebModListings.find(
+    (row) => row.appId === "jsoncrack" && row.id === "create-patch",
   );
+  assert.equal(patch?.name, "Create patch");
+  assert.equal(
+    patch?.summary,
+    "Open Tools to generate and export an RFC 6902 JSON Patch edit list against pasted JSON.",
+  );
+  assert.equal(hasLocalWebListings("jsoncrack"), true);
+  assert.equal(hasLocalWebListings("unknown"), false);
+});
+
+test("runtime theme support follows the installed apps", () => {
   const { runtimeMods, editorTheme, withEditorTheme } = createRuntimeMods(
     (id) => id === "figcraft",
   );

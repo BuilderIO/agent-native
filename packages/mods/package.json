@@ -33,6 +33,7 @@
   },
   "devDependencies": {
     "@types/node": "^25.9.2",
+    "gt-i18n": "2.0.0-samsara.15",
     "tsx": "^4.21.0",
     "typescript": "catalog:"
   },
