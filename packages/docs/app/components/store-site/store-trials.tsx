@@ -8,8 +8,9 @@ export function StoreTrial({ slug }: { slug: string }) {
   const compact = trial.width <= 560;
   return (
     <section
+      id="sample-files"
       className={
-        "grid items-center gap-8 border-t border-[var(--b-border-subtle)] pt-8 " +
+        "scroll-mt-32 grid items-center gap-8 border-t border-[var(--b-border-subtle)] pt-8 " +
         (compact ? "md:grid-cols-[1fr_2fr]" : "md:grid-cols-2")
       }
     >

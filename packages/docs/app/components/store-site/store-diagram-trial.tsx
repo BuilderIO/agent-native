@@ -26,7 +26,7 @@ export function DiagramTrial({ reverse }: { reverse?: string | undefined }) {
   const t = useT();
   return (
     <>
-      <section className="flex flex-col gap-3">
+      <section id="sample-files" className="scroll-mt-32 flex flex-col gap-3">
         <h2 className={heading}>{t("alternatives.diagram.test")}</h2>
         <p className={copy}>{t("alternatives.diagram.steps")}</p>
       </section>

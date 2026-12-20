@@ -186,7 +186,7 @@ export function Shelf({
         <h2
           id={heading}
           tabIndex={headingId ? -1 : undefined}
-          className="m-0 scroll-mt-20 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]"
+          className="m-0 scroll-mt-20 [&#editor-mods]:scroll-mt-32 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]"
         >
           {title}
         </h2>

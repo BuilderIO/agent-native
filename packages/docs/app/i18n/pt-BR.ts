@@ -55,7 +55,7 @@ const ptBR = {
       "google-sheets":
         "Teste fórmulas e filtros. Esta versão do Univer não importa nem exporta arquivos do Excel.",
       "vs-code":
-        "Abra um projeto de teste e procure suas extensões essenciais no Open VSX.",
+        "O VS Code (OSS) reúne o Git e o terminal na mesma janela. Procure suas extensões no Open VSX. No Mac com chip da Apple, o Lapce oferece comandos do Vim e o CodeEdit tem uma interface nativa feita em Swift.",
       warp: "Divida o terminal e teste seus atalhos nos dois painéis.",
       "claude-code":
         "Conecte um provedor de modelos e revise as diferenças de uma pequena edição.",

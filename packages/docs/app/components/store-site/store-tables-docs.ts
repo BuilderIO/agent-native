@@ -1,0 +1,342 @@
+import type { Reading } from "./store-alternative-guides";
+
+export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
+  sibelius: {
+    columns: ["MuseScore Studio", "Sibelius"],
+    rows: [
+      [
+        "Reopen a score",
+        "Import the MusicXML copy.",
+        "Open the original Sibelius file.",
+      ],
+      [
+        "Check a revised passage",
+        "Play back the imported notes and listen for changes.",
+        "Play the passage with the score’s existing settings.",
+      ],
+      [
+        "Print a player’s part",
+        "Compare page breaks with the old PDF wherever the import used default spacing.",
+        "Adjust page turns in the linked part before printing.",
+      ],
+    ],
+  },
+  "final-cut-pro": {
+    columns: ["FilmCraft", "Final Cut Pro"],
+    rows: [
+      [
+        "Cover a cut in an interview",
+        "Layer a second shot above the interview and leave the voice playing.",
+        "Connect a cutaway to the interview in the primary storyline.",
+      ],
+      [
+        "Send a review copy",
+        "Allow for MOV. The web version’s MP4 export failed in the cited test.",
+        "Choose MPEG-4 if the reviewer needs an MP4.",
+      ],
+      [
+        "Hand off an editable cut",
+        "Check a short scene first. FCPXML exchange is unverified.",
+        "Share the library and media or export project details as FCPXML.",
+      ],
+    ],
+  },
+  "apple-notes": {
+    columns: ["Memos", "Apple Notes"],
+    rows: [
+      [
+        "Save a recipe",
+        "Attach the photo to a memo and tag it #dinner.",
+        "Keep the photo and shopping checklist in one note.",
+      ],
+      [
+        "Find it again",
+        "Search for an ingredient or browse the tag.",
+        "Search your notes or browse tags.",
+      ],
+      [
+        "Shop from your phone",
+        "Copy the list to your phone before leaving the Mac.",
+        "Sync the note with iCloud and check off items on your iPhone.",
+      ],
+    ],
+  },
+  "google-sheets": {
+    columns: ["Univer Sheets", "Google Sheets"],
+    rows: [
+      [
+        "Try a different quote",
+        "Change quantities in a private copy on your Mac.",
+        "Duplicate the sheet to keep the original figures intact.",
+      ],
+      [
+        "Ask for comments",
+        "Send the figures separately. The local copy has its own edits.",
+        "Give a teammate commenter access to the live sheet.",
+      ],
+      [
+        "Return an Excel file",
+        "This edition can’t import or export Excel workbooks.",
+        "Download a copy in Excel format.",
+      ],
+    ],
+  },
+  pitch: {
+    columns: ["Open Slide", "Pitch"],
+    rows: [
+      [
+        "Build a demo slide",
+        "Put a React component between canvas slides.",
+        "Arrange the walkthrough as slides in the shared deck.",
+      ],
+      [
+        "Rehearse a sales call",
+        "Add speaker notes and practice switching into the demo.",
+        "Read private notes in speaker view.",
+      ],
+      [
+        "Follow up with a buyer",
+        "Send a new link if you move the presentation out of Pitch.",
+        "Keep the external link and enable analytics to track visits.",
+      ],
+    ],
+  },
+  onenote: {
+    columns: ["NoteCraft", "Microsoft OneNote"],
+    rows: [
+      [
+        "Sketch during a call",
+        "Draw beside a paragraph copied into the tab.",
+        "Draw directly on the meeting page.",
+      ],
+      [
+        "Share a decision",
+        "Capture the sketch as an image before closing the tab.",
+        "Share the notebook and check that the page has synced.",
+      ],
+      [
+        "Revise the drawing tomorrow",
+        "Closing the tab discards the strokes. A screenshot keeps only the image.",
+        "Reopen the page and edit the ink.",
+      ],
+    ],
+  },
+  amplitude: {
+    columns: ["PostHog", "Amplitude"],
+    rows: [
+      [
+        "Start a signup funnel",
+        "Send signup events to a PostHog Cloud project.",
+        "Select the events already arriving in your Amplitude project.",
+      ],
+      [
+        "Locate the drop-off",
+        "Compare the count at each step, from signup to workspace creation.",
+        "Use the same ordered steps and check how many people entered the funnel.",
+      ],
+      [
+        "Count late signups",
+        "Set the conversion window from the first event.",
+        "A 24-hour window excludes a signup finished 26 hours after it began.",
+      ],
+    ],
+  },
+  "dbdiagram-io": {
+    columns: ["drawDB", "dbdiagram.io"],
+    rows: [
+      [
+        "Link books to authors",
+        "Draw a connection from author_id to the author’s primary key.",
+        "Write the reference in DBML and inspect the diagram.",
+      ],
+      [
+        "Review a schema change",
+        "Keep the diagram in your Desktop profile and share an export.",
+        "Edit the shared DBML together.",
+      ],
+      [
+        "Create the tables",
+        "Generate SQL and check the foreign key.",
+        "Export SQL for your database and keep the DBML for future edits.",
+      ],
+    ],
+  },
+  "ableton-live": {
+    columns: ["openDAW", "Helio", "Ableton Live"],
+    rows: [
+      [
+        "Write a bass line",
+        "Sequence MIDI against a recorded beat.",
+        "Use the highlighted scale notes in the piano roll.",
+        "Write a MIDI clip and loop it with the drums.",
+      ],
+      [
+        "Time a vocal entrance",
+        "Move the recording against the MIDI tracks.",
+        "Adjust the MIDI part and keep the vocal in an audio editor.",
+        "Line up the audio and MIDI clips in Arrangement View.",
+      ],
+      [
+        "Extend a verse onstage",
+        "Plan the extra bars in the arrangement.",
+        "Write the longer phrase into the sequence.",
+        "Keep the drum clip running and launch the bass when ready.",
+      ],
+    ],
+  },
+  audition: {
+    columns: ["Audacity", "SoundCraft", "Adobe Audition"],
+    rows: [
+      [
+        "Find a distracting sound",
+        "The optional Detect plosives mod marks pops to audition.",
+        "Listen to the voice track on its own to locate the noise.",
+        "Inspect the spectral display for a whistle under the voice.",
+      ],
+      [
+        "Repair a line",
+        "Use built-in effects. This edition disables external plug-ins.",
+        "Replace the sentence on the narration track.",
+        "Select the affected frequencies for a targeted repair.",
+      ],
+      [
+        "Add music",
+        "Mix a recorded backing track under the voice.",
+        "Play a software instrument alongside the narration.",
+        "Balance voice and music clips in the Multitrack Editor.",
+      ],
+    ],
+  },
+  "after-effects": {
+    columns: ["HyperFrames", "EffectCraft", "Adobe After Effects"],
+    rows: [
+      [
+        "Animate a title",
+        "Style the text in HTML and CSS and script the timing.",
+        "Set position keyframes on a text layer.",
+        "Animate the text layer’s position with keyframes.",
+      ],
+      [
+        "Follow a speaker",
+        "Script the title’s path over the shot.",
+        "Add a keyframe where the speaker changes direction.",
+        "Track the motion in the footage and apply it to the title.",
+      ],
+      [
+        "Update a weekly chart",
+        "Feed new values into the JavaScript that sizes the bars.",
+        "Adjust the bars and labels on their layers.",
+        "Link animation properties to an imported JSON file.",
+      ],
+    ],
+  },
+  notion: {
+    columns: ["AppFlowy", "StackEdit", "Notion"],
+    rows: [
+      [
+        "Draft a project brief",
+        "Write a private page on your Mac.",
+        "Edit Markdown beside the formatted page.",
+        "Write on a workspace page your teammates can edit.",
+      ],
+      [
+        "Track due dates",
+        "Create a local task database.",
+        "List dates in a Markdown table and update them by hand.",
+        "Relate tasks to projects in shared databases.",
+      ],
+      [
+        "Give a teammate access",
+        "Send a copy from the local workspace.",
+        "Share the text and check any links back to Notion.",
+        "Grant access to the page and the records it links to.",
+      ],
+    ],
+  },
+  excel: {
+    columns: ["GridCraft", "Univer Sheets", "Microsoft Excel"],
+    rows: [
+      [
+        "Compare monthly costs",
+        "Chart the cells and watch the bars change as you edit.",
+        "Filter the list by month and compare the figures.",
+        "Chart the monthly totals in the workbook.",
+      ],
+      [
+        "Return a workbook",
+        "Check that the recipient can edit the chart’s source cells in Excel.",
+        "This edition can’t open or save Excel files.",
+        "Send the workbook with its source cells and chart together.",
+      ],
+      [
+        "Keep a VBA report",
+        "Keep the original XLSM file for running the report.",
+        "Work with the figures separately from the macro.",
+        "Save as XLSM. Saving as XLSX removes the VBA code.",
+      ],
+    ],
+  },
+  powerpoint: {
+    columns: ["DeckCraft", "Open Slide", "Microsoft PowerPoint"],
+    rows: [
+      [
+        "Repeat a slide design",
+        "Apply a theme and reuse a layout.",
+        "Reuse a React component across slides.",
+        "Choose a layout from the slide master.",
+      ],
+      [
+        "Fit a longer headline",
+        "Use the optional Flag overflow mod to spot clipped text.",
+        "Check the new line breaks on the canvas or adjust the component.",
+        "Resize the title placeholder and check the wrap.",
+      ],
+      [
+        "Present on another computer",
+        "Check the theme and title spacing on the other machine.",
+        "Run the interactive slide there before the talk.",
+        "Embed all characters in supported fonts if someone will edit the deck.",
+      ],
+    ],
+  },
+  typora: {
+    columns: ["StackEdit", "Typora"],
+    rows: [
+      [
+        "Write a heading",
+        "Keep the Markdown marks visible beside the formatted heading.",
+        "See the heading take shape in the same pane as you type.",
+      ],
+      [
+        "Add a table row",
+        "Edit the separators in the source and check the columns alongside.",
+        "Insert a row in the rendered table.",
+      ],
+      [
+        "Check an image path",
+        "Compare the path in the source with the image in the browser.",
+        "Switch to source code mode to inspect the Markdown path.",
+      ],
+    ],
+  },
+  tableplus: {
+    columns: ["DBeaver", "TablePlus"],
+    rows: [
+      [
+        "Set up a connection",
+        "Enter the database type, host and port in the separate workspace.",
+        "Reuse a saved connection or import a TablePlus connection file.",
+      ],
+      [
+        "Inspect a table",
+        "Expand the schema in Database Navigator and open the table.",
+        "Select the table in the sidebar to browse its rows.",
+      ],
+      [
+        "Check a total",
+        "Run the sum in the SQL editor and read the result grid.",
+        "Run the same query in a SQL tab and compare the total.",
+      ],
+    ],
+  },
+};

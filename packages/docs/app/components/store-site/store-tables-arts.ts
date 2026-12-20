@@ -1,0 +1,264 @@
+import type { Reading } from "./store-alternative-guides";
+
+export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
+  indesign: {
+    columns: ["DesignCraft", "Adobe InDesign"],
+    rows: [
+      [
+        "Revise a chapter",
+        "Link text frames so a longer paragraph flows onto the next page",
+        "Edit the story in its existing chain of text frames",
+      ],
+      [
+        "Return an editable file",
+        "Export IDML and check page breaks in InDesign",
+        "Send the original INDD with its linked artwork",
+      ],
+      [
+        "Send to print",
+        "Export a PDF/X-4 file if the printer accepts it",
+        "Run Preflight before exporting the printer’s requested PDF",
+      ],
+    ],
+  },
+  midjourney: {
+    columns: ["ComfyUI", "Midjourney"],
+    rows: [
+      [
+        "Make a first image",
+        "Load a model into a text-to-image workflow",
+        "Describe the picture in a prompt",
+      ],
+      [
+        "Try a different color",
+        "Keep the seed fixed and change the color in the prompt",
+        "Use Remix to change the prompt for a variation",
+      ],
+      [
+        "Repeat a look",
+        "Save the workflow and record which model it needs",
+        "Reuse the prompt and a favorite image as a style reference",
+      ],
+    ],
+  },
+  tinypng: {
+    columns: ["Squoosh", "TinyPNG"],
+    rows: [
+      [
+        "Shrink a photo",
+        "Adjust quality and watch the file size change",
+        "Upload the photo for automatic compression",
+      ],
+      [
+        "Check fine detail",
+        "Drag the divider across hair or lettering",
+        "Compare the downloaded image with the original",
+      ],
+      [
+        "Keep a logo transparent",
+        "Choose a format that supports transparency, such as PNG",
+        "Compress the PNG and keep its transparent edges",
+      ],
+    ],
+  },
+  autocad: {
+    columns: ["CADCraft", "AutoCAD"],
+    rows: [
+      [
+        "Draw a floor plan",
+        "Draw walls to scale and add dimensions in 2D",
+        "Start from your team’s drawing template and dimension styles",
+      ],
+      [
+        "Open an existing DWG",
+        "Check a real sheet carefully. The project tested the 2018 reader only on generated files",
+        "Use External References to find any missing linked drawings",
+      ],
+      [
+        "Send revisions back",
+        "Save a separate DWG or DXF in the recipient’s version and check it in AutoCAD",
+        "Package the DWG and its references with eTransmit",
+      ],
+    ],
+  },
+  solidworks: {
+    columns: ["SolidCraft", "SolidWorks"],
+    rows: [
+      [
+        "Resize a bracket",
+        "Change a sketch dimension in the editable timeline",
+        "Edit the dimension in the original feature sketch",
+      ],
+      [
+        "Check a hinge",
+        "Define a joint and inspect its motion",
+        "Use mates to allow rotation and restrict sliding",
+      ],
+      [
+        "Hand off a part",
+        "Export STEP for a shop that needs the finished shape",
+        "Send the native part file if the next designer needs the sketch history",
+      ],
+    ],
+  },
+  "substance-3d-painter": {
+    columns: ["TextureCraft", "Substance Painter"],
+    rows: [
+      [
+        "Paint worn edges",
+        "Use a mask to keep scratches on selected corners",
+        "Use a mask generator driven by the mesh’s curvature",
+      ],
+      [
+        "Adjust a finish",
+        "Edit the material’s exposed controls from MaterialCraft",
+        "Adjust the material on a fill layer",
+      ],
+      [
+        "Export for a game",
+        "Choose an engine preset and verify the texture channels",
+        "Reuse the studio’s output template for channel packing and filenames",
+      ],
+    ],
+  },
+  "substance-3d-designer": {
+    columns: ["MaterialCraft", "Substance Designer"],
+    rows: [
+      [
+        "Build a tile pattern",
+        "Follow each step in the graph’s thumbnail previews",
+        "Connect pattern and surface nodes in a Substance graph",
+      ],
+      [
+        "Deliver a fixed finish",
+        "Export color and roughness maps as images",
+        "Export the graph outputs as texture images",
+      ],
+      [
+        "Let an artist adjust wear",
+        "Send a material with live controls to TextureCraft as .mcmat",
+        "Expose the wear control and publish an SBSAR for a compatible app",
+      ],
+    ],
+  },
+  conductor: {
+    columns: ["T3 Code", "Conductor"],
+    rows: [
+      [
+        "Split two features",
+        "Give each thread its own Git worktree",
+        "Create a separate workspace for each feature",
+      ],
+      [
+        "Write tests for unfinished code",
+        "Continue in the thread that has the edits",
+        "Run a second agent in the same workspace",
+      ],
+      [
+        "Review one change",
+        "Check the branch and diff in that thread",
+        "Review the workspace diff, which includes edits from agents sharing it",
+      ],
+    ],
+  },
+  cursor: {
+    columns: ["Zed", "Cursor"],
+    rows: [
+      [
+        "Predict the next edit",
+        "Turn on edit predictions and choose a provider",
+        "Use Cursor Tab for suggestions as you type",
+      ],
+      [
+        "Change several files",
+        "Open the Agent Panel and select a provider or external agent",
+        "Give Cursor Agent the task and review its edits",
+      ],
+      [
+        "Keep familiar shortcuts",
+        "The optional Cursor mode mod brings over shortcuts and themes",
+        "Keep your existing keybindings and theme",
+      ],
+    ],
+  },
+  warp: {
+    columns: ["Ghostty", "Warp"],
+    rows: [
+      [
+        "Watch a build while testing",
+        "Split the window and run the tests in a second pane",
+        "Split the tab into two terminal panes",
+      ],
+      [
+        "Copy one failure",
+        "Select the relevant lines in the terminal history",
+        "Copy the block containing the command and its output",
+      ],
+      [
+        "Get help with an error",
+        "Select the error and use the optional Fix errors mod",
+        "Ask Warp’s agent about the failed command block",
+      ],
+    ],
+  },
+  "claude-code": {
+    columns: ["OpenCode", "Claude Code"],
+    rows: [
+      [
+        "Start a session",
+        "Choose a provider in the web app on your Mac",
+        "Start Claude Code in the project’s terminal",
+      ],
+      [
+        "Approve file changes",
+        "Set the edit permission to ask before writing",
+        "Use Plan Mode for read-only work, then review proposed edits in default mode",
+      ],
+      [
+        "Restrict shell commands",
+        "Set allow, ask or deny rules for command patterns",
+        "Use Bash permission rules for commands that need approval or must be blocked",
+      ],
+    ],
+  },
+  manus: {
+    columns: ["OpenClaw", "Manus"],
+    rows: [
+      [
+        "Prepare a report",
+        "Start a session on your Mac and point it at a notes folder",
+        "Give the cloud computer access to the source material",
+      ],
+      [
+        "Repeat it every morning",
+        "Start each run yourself in this edition",
+        "Schedule the report to run while your laptop sleeps",
+      ],
+      [
+        "Check where files go",
+        "Inspect file reads and check what your model provider receives",
+        "Review what you upload or connect to the cloud computer",
+      ],
+    ],
+  },
+  arc: {
+    columns: ["Zen", "Arc"],
+    rows: [
+      [
+        "Group project tabs",
+        "Create a workspace and pin its daily tabs",
+        "Keep pinned tabs and folders in a Space",
+      ],
+      [
+        "Reach favorite sites everywhere",
+        "Put frequently used sites in Essentials",
+        "Add Favorites to the sidebar across Spaces in a profile",
+      ],
+      [
+        "Separate two accounts",
+        "Assign each workspace a different default container",
+        "Assign the Spaces to different profiles",
+      ],
+    ],
+  },
+};

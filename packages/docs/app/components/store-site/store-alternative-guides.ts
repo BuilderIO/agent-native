@@ -1,6 +1,9 @@
 import { appsGuides } from "./store-switch-apps";
 import { artsGuides } from "./store-switch-arts";
 import { docsGuides } from "./store-switch-docs";
+import { appsTables } from "./store-tables-apps";
+import { artsTables } from "./store-tables-arts";
+import { docsTables } from "./store-tables-docs";
 // English editorial guides. The Store supplies names, images and actions separately.
 type Matrix<T extends string[]> = {
   columns: readonly [...T];
@@ -83,8 +86,8 @@ const guides: Partial<Record<string, Reading>> = {
     takeaway:
       "We’d pick **Immich for a private archive**. Phone uploads require your own server. For **hands-off backup**, we’d keep Google Photos.",
     perspective: {
-      heading: "Would you still use both?", // i18n-ignore: English editorial edition only.
-      text: "We would, at least through the first family trip. A private archive is useful even if everyone still shares pictures in Google Photos. When Robert Triggs wrote about his move to Immich, he still used Google Photos for quick edits and sharing. **Try one shared album first** and see whether everyone can contribute without asking you for help.", // i18n-ignore: English editorial edition only.
+      heading: "Sharing photos with family", // i18n-ignore: English editorial edition only.
+      text: "A private archive is useful even if everyone still shares pictures in Google Photos. When Robert Triggs wrote about his move to Immich, he still used Google Photos for quick edits and sharing. **Try one shared album first** and see whether everyone can contribute without asking you for help.", // i18n-ignore: English editorial edition only.
       source: {
         label: "Robert Triggs on moving his library to Immich", // i18n-ignore: English editorial edition only.
         url: "https://www.androidauthority.com/google-photos-vs-immich-3628122/",
@@ -140,78 +143,22 @@ const guides: Partial<Record<string, Reading>> = {
     ],
   },
   miro: {
-    lead: "Miro brings brainstorming, diagramming and group decisions onto one board. If you mostly draw diagrams, two free, open-source tools cover different parts of that work.",
+    lead: "Miro combines a shared whiteboard with tools for running workshops. Excalidraw gives you a canvas to **sketch on together**. Mermaid Live Editor turns **text into diagrams** you can keep alongside your code.",
     takeaway:
       "Choose **Excalidraw for live sketching** or **Mermaid for diagrams in docs**. Keep **Miro for facilitated workshops**.",
-    perspective: {
-      heading: "Who changes the diagram after the meeting?", // i18n-ignore: English editorial edition only.
-      text: "We’d start a planning session in Excalidraw. When someone asks “What if legal says no?”, they can sketch the return path while everyone is still talking. But if that approval process belongs in a handbook, we’d put the final version in Mermaid. **The next change can travel with the document** instead of leaving an outdated screenshot behind.", // i18n-ignore: English editorial edition only.
-    },
-    comparison: {
-      columns: ["Miro", "Excalidraw", "Mermaid Live Editor"],
-      rows: [
-        [
-          "Best for",
-          "**Facilitating workshops** with a group",
-          "**Sketching together** as ideas change",
-          "**Documenting a process** alongside code",
-        ],
-        [
-          "Editing a diagram",
-          "Arrange shapes and sticky notes by hand",
-          "Draw freehand or drag shapes into place",
-          "Edit text and let Mermaid lay out the diagram",
-        ],
-        [
-          "Working together",
-          "Share a board and leave comments",
-          "Invite others to a live drawing session",
-          "Share a link or review changes in Git",
-        ],
-        [
-          "Team voting",
-          "Built in on paid and Education plans",
-          "Mark choices by hand",
-          "Use a separate polling tool",
-        ],
-        [
-          "Customize the source",
-          "No. Extend Miro through its API",
-          "**Yes.** Edit the drawing tools or add a mod",
-          "**Yes.** Change the editor or add a mod",
-        ],
-      ],
-    },
     options: {
       excalidraw: {
         fit: "Sketch with teammates and move ideas around by hand.",
         detail:
-          "While the process is still taking shape, draw the steps together in Excalidraw. Anyone can move a box or sketch a second route. **Save the editable .excalidraw file** alongside the image you share. The image alone may leave the next person redrawing the board.",
+          "Excalidraw is a **collaborative whiteboard with a hand-drawn look**. Teams can sketch freely, move sticky notes and connect shapes with arrows that follow as the board changes. It’s a natural fit for brainstorming. Miro has the edge when a facilitator needs to run a timed vote.",
       },
       mermaid: {
         fit: "Keep a process diagram up to date alongside your docs.",
         detail:
-          "Once the process is agreed, save the steps as Mermaid text. Paste this example into the editor, then change Review to Legal review. **The layout adjusts for you.** That makes revisions easy to track in Git, but you give up control over exactly where each box sits.",
-        example:
-          "flowchart LR\n  Draft --> Review --> Publish\n  Review --> Draft",
+          "Mermaid Live Editor turns **plain text into diagrams**. It draws flowcharts, sequences and timelines as you type, so a team can keep the diagram in the same Git repository as its documentation. The trade-off is layout control. Mermaid decides where the boxes go.",
       },
     },
-    notes: [
-      {
-        title: "Moving an existing board", // i18n-ignore: English editorial edition only.
-        detail:
-          "Keep the original board if you need its comment history. A PDF preserves the layout and a CSV gives you the sticky-note text. Neither gives you an editable copy of the board in the new tool.",
-        label: "Miro’s export options", // i18n-ignore: English editorial edition only.
-        url: "https://help.miro.com/hc/en-us/articles/360017572754-How-to-export-your-board",
-      },
-      {
-        title: "For a team retrospective", // i18n-ignore: English editorial edition only.
-        detail:
-          "Drawing dots beside ideas in Excalidraw works for an informal show of hands. If votes need to stay private until everyone finishes, Miro can collect them on the board and reveal the results together.",
-        label: "How voting works in Miro", // i18n-ignore: English editorial edition only.
-        url: "https://help.miro.com/hc/en-us/articles/360017572274-Voting",
-      },
-    ],
+    notes: [],
   },
   lucidchart: {
     lead: "Lucidchart handles many kinds of diagrams. These three free editors each specialize in one kind of work.",
@@ -318,6 +265,59 @@ const guides: Partial<Record<string, Reading>> = {
   },
 };
 
-export function alternativeGuide(slug: string) {
-  return guides[slug];
+const tables: Partial<Record<string, Reading["comparison"]>> = {
+  ...appsTables,
+  ...artsTables,
+  ...docsTables,
+  lucidchart: {
+    columns: ["Mermaid Live Editor", "drawDB", "Graphviz Online"],
+    rows: [
+      [
+        "Best use",
+        "Explain a sequence of events",
+        "Design a database schema",
+        "Explore a network of dependencies",
+      ],
+      [
+        "How you edit",
+        "Change a line of Mermaid text",
+        "Connect columns on a canvas",
+        "Describe connections in DOT",
+      ],
+      [
+        "What to share",
+        "Diagram source alongside the README",
+        "SQL for the database team",
+        "A graph a script can regenerate",
+      ],
+    ],
+  },
+  pixelmator: {
+    columns: ["Compositor", "PhotoCraft", "LightCraft"],
+    rows: [
+      [
+        "Best use",
+        "Arrange finished images",
+        "Retouch a single image",
+        "Develop a shoot",
+      ],
+      [
+        "Starting point",
+        "Portrait and background layers",
+        "A layered PSD",
+        "A folder of RAW files",
+      ],
+      [
+        "Check before switching",
+        "Can you move the elements separately?",
+        "Can you still paint on the mask?",
+        "Does the exported color match your reference?",
+      ],
+    ],
+  },
+};
+export function alternativeGuide(slug: string): Reading | undefined {
+  const guide = guides[slug];
+  const comparison = tables[slug];
+  return guide && comparison ? { ...guide, comparison } : guide;
 }

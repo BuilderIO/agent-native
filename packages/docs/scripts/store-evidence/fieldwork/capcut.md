@@ -1,0 +1,30 @@
+# CapCut · Community feedback
+
+Beginners find video editing approachable, but frequent subscription prompts interrupt work and longtime users object to paying for previously available tools. Reviews also describe missing templates, stalled generation and notices that block editing.
+
+[How we selected reports](README.md#community-feedback)
+
+| Date       | Source                                                                                                       | Assessment | Experience                                                                                         |
+| ---------- | ------------------------------------------------------------------------------------------------------------ | ---------- | -------------------------------------------------------------------------------------------------- |
+| 2026-12-18 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14929416062) | Negative   | Decided to delete the app after years of free use because of subscription prompts.                 |
+| 2026-12-18 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14929413716) | Negative   | A security notice prevented editing alongside new paywalls.                                        |
+| 2026-12-18 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14929189582) | Negative   | Could not see text templates despite paying for premium.                                           |
+| 2026-12-17 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14927136901) | Negative   | Lost two hours of progress while using AI assistance.                                              |
+| 2026-12-17 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14927011375) | Positive   | Found Pro made video editing easier.                                                               |
+| 2026-12-17 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14926519306) | Positive   | Found the editor welcoming for beginners.                                                          |
+| 2026-12-17 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14926377919) | Mixed      | Liked editing but found most options required payment.                                             |
+| 2026-12-17 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14926243540) | Negative   | Repeated premium prompts interrupted video creation.                                               |
+| 2026-12-17 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14926231799) | Mixed      | Liked editing but disliked frequent pop-ups.                                                       |
+| 2026-12-17 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14926022323) | Negative   | Could not use templates or other in-app tools.                                                     |
+| 2026-12-17 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14925935087) | Mixed      | Previously favored CapCut but encountered a charge for 1080p export.                               |
+| 2026-12-17 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14925818493) | Mixed      | Liked the editor despite freezes on iPad.                                                          |
+| 2026-12-17 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14924889651) | Negative   | Repeated update prompts prevented opening the app.                                                 |
+| 2026-12-17 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14924170720) | Negative   | A security notice persisted through several updates and blocked use.                               |
+| 2026-12-16 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14923224214) | Negative   | Reported losing over 500 credits correcting failed results and deleted the app.                    |
+| 2026-12-16 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14922758526) | Mixed      | Enjoyed the app but objected to AI content and offensive templates.                                |
+| 2026-12-16 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14922589218) | Negative   | Heard no sound even from newly added audio.                                                        |
+| 2026-12-16 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14922547670) | Mixed      | Loved making videos but needed an option to disable chat and comments.                             |
+| 2026-12-16 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14922462144) | Negative   | After three years, objected to paid audio extraction and AI promotion.                             |
+| 2026-12-16 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14922451668) | Negative   | Frequently saw template generation stall at 90 percent.                                            |
+| 2026-12-16 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14922350631) | Negative   | Could not import clips and returned to the home screen after trying AI dialogue with three photos. |
+| 2026-12-16 | [App Store](https://apps.apple.com/us/app/id1500855883?see-all=reviews&platform=iphone&reviewId=14921789706) | Mixed      | Liked editing but wanted broader access to the creator program.                                    |

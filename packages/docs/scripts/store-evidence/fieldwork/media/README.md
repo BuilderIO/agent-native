@@ -1,0 +1,50 @@
+# Can I use the exported file?
+
+December 19, 2026 · Apple M2 Pro, 16 GB · macOS 26.5.2
+
+These are functional observations from standalone builds. The completed workflows ran three times on a shared Mac. Background activity varied. The [timing summary](summary.json) links to each trial. The [output checks](validation.json) cover the exported media. The workflows have different start and finish points, so their times cannot rank the apps. We did not run Final Cut Pro, Premiere Pro, CapCut, After Effects, Audition, Ableton Live or Sibelius.
+
+The following steps describe how to check the same behavior with your own short files. The original project files and rendered media are not included. The accompanying screenshots show editor controls, not exported output.
+
+## FilmCraft 0.21.1
+
+The three video guides refer to the same FilmCraft test. We used a four-second project at 640 × 360 and 24 frames per second. We changed a caption to “Choose mint” and checked that the movement remained visible.
+
+| Build                                                       | MOV                            | H.264 MP4                                                  |
+| ----------------------------------------------------------- | ------------------------------ | ---------------------------------------------------------- |
+| Stock web release                                           | Exported on all three attempts | Failed before the export job started on all three attempts |
+| Local build with WebAssembly video encoder threads disabled | Exported on all three attempts | Exported on all three attempts                             |
+
+The MOV outputs were identical. The second build was a local experiment. This result does not establish whether another installed version has the same fix.
+
+To repeat, put a moving element and a caption in a short clip. Replace the caption, export each format separately and play the result from start to finish. Check that the new text appears over the moving image. Distinguish failure to start an export from a file that fails to play. This exercise does not test importing a project from another editor.
+
+## Titles over video
+
+- **EffectCraft 0.26.0.** Import a video, add a text layer and export the frame at one second to PNG. The exported still showed the title over the video. We did not establish whether the entire sequence would export.
+- **HyperFrames CLI 0.10.42.** Render an HTML title with color patches to a four-second MP4 at 24 fps using one worker. Decode the file and count the frames. Four seconds at this rate gives 96 frames. The decoded frame count, patch colors and title pixels passed the checks.
+
+## Placing audio on a timeline
+
+Use an eight-second mono WAV at 48 kHz with a distinctive waveform. Drag it into the project, export a stereo WAV, then align the original and exported waveforms by cross-correlation. Measure the offset from the start of the output and listen for trailing silence.
+
+- **SoundCraft 0.21.0.** All 384,000 input samples aligned at offset 96,256, about 2.005 seconds into the stereo bounce. Correlation establishes that the recording is present. It does not establish a bit-perfect copy. Audacity 4.0.2 stalled at plug-in validation, so we could not run the same task there.
+- **openDAW 0.5.2.** We moved the clip one bar and used the download fallback to save a stereo floating-point WAV. The recording aligned at offset 96,000, two seconds into the file, with silence at the end. A bar’s duration depends on the project tempo and meter. We did not verify the Helio 3.18 MIDI workflow.
+
+Those offsets describe the location of the recording inside a file. They are not export times or estimates of audio latency.
+
+## Transposing a score in MuseScore Studio 4.7.8
+
+Import eight measures containing 32 quarter notes. Transpose up a major second, export MusicXML, reopen it in MuseScore and render the engraved score to PNG. Compare the note sequence and pitches against the original. All 32 notes were present and two semitones higher. This is a MuseScore round trip. It does not establish compatibility with Sibelius or preservation of complex page layout.
+
+## Checking the results
+
+To recalculate the medians without opening an editor, copy this folder to a scratch directory. Rename [summary.py.txt](summary.py.txt) to `summary.py` and run `python3 summary.py` there. This overwrites the copied summary. The middle reading of three trials is the median. Times are in milliseconds. The recorded stock MP4 attempts measure how long the error took to appear. They are excluded from export medians.
+
+The drivers below document the original trials. To adapt them, remove the final `.txt` extension in a disposable working copy. Keep the same filenames for linked helpers. These scripts require the corresponding apps and fixtures. The web tests used Node 26.15.1, Playwright Core 1.66.1 and headless Chromium 156.0.8078.4, with `CHROME` set to the browser executable. Archive timestamps use UTC, so an evening trial on December 19 in California can appear as December 20.
+
+- [FilmCraft, EffectCraft and SoundCraft driver](run.mjs.txt). With builds in the adjacent `../runtime/` directory and the appropriate `Palette.mp4`, `Palette-edited.fcproj` or `Tide.wav` beside the driver, the invocation is `node run.mjs BUILD TRIAL`. BUILD is `stock`, `single`, `effectcraft-web-0.26.0` or `soundcraft-web-0.21.0`. TRIAL is 1 through 3. FilmCraft measures the export command through job completion. EffectCraft measures the frame command through the in-app PNG write. SoundCraft measures from clicking export through saving the download.
+- [openDAW driver](daw.mjs.txt). Use the build path specified in the driver and place `Tide.wav` beside it. Run `node daw.mjs TRIAL` for trials 1 through 3. The timer stops when Save appears, before the file download. The audio check uses the downloaded file.
+- [HyperFrames driver](hyper.py.txt). With the HTML project under `scene/` and HyperFrames under `../runtime/node_modules/`, run `python3 hyper.py`. Each trial includes the time from starting the command until the process exits.
+- [MuseScore driver](score.py.txt) and [macOS isolation wrapper](isolate.sh.txt). With the app under `../runtime/musescore/`, run `python3 score.py`. It creates the MusicXML input, then times transposition and engraving as separate application invocations.
+- [Output checks](validate.py.txt) and [video verification](verify.py.txt) require the source WAV, score, rendered outputs and FFmpeg with ffprobe. Run `python3 validate.py` in a scratch copy containing those outputs to write a fresh validation file. The image checks expect the original colors and title positions. Adjust them for a different scene.

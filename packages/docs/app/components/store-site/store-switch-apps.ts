@@ -28,7 +28,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "premiere-pro": {
-    lead: "FilmCraft is easiest to try on a new cut. If a client expects an editable Premiere project back, keep working in Premiere until you’ve agreed on a different handoff.",
+    lead: "FilmCraft gives you a multitrack timeline for editing interviews, layering music and adding captions. It’s a good fit for a new cut. If a client needs an **editable Premiere project** back, stay in Premiere.",
     options: {
       filmcraft: {
         fit: "Cut an interview on a multitrack timeline.",
@@ -54,7 +54,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   chatgpt: {
-    lead: "Open WebUI lets you choose which model answers. You’ll need to run one yourself or connect a provider. If you want to start chatting without setting up either, ChatGPT is simpler.",
+    lead: "With Open WebUI you can **switch models inside one chat app**, including models you run on your own computer. ChatGPT is simpler if you want to start writing without choosing a provider or setting up a local model.",
     options: {
       "open-webui": {
         fit: "Choose a model for each conversation.",
@@ -94,14 +94,14 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Fit the same chart on a slide", // i18n-ignore: English editorial edition only.
         detail:
-          "In the example below, add the line “rankdir=LR” just inside the opening brace to lay out the steps from left to right. If you find yourself nudging every box to match an existing page, a manual drawing canvas will save time.",
+          "Add “rankdir=LR” just inside the opening brace of the DOT example to lay out the steps from left to right. If you find yourself nudging every box to match an existing page, a manual drawing canvas will save time.",
         label: "How Graphviz lays out directed graphs", // i18n-ignore: English editorial edition only.
         url: "https://graphviz.org/docs/layouts/dot/",
       },
     ],
   },
   "google-chrome": {
-    lead: "Brave uses Chromium and blocks ads and trackers by default. Try it alongside Chrome for a day with your usual extensions before making it your default browser.",
+    lead: "Brave uses Chromium and blocks ads and trackers by default. You can keep most desktop extensions, but **Brave has its own sync system**. If you use Chrome on your phone too, plan to move both browsers together.",
     options: {
       brave: {
         fit: "Adjust privacy controls for one site at a time.",
@@ -120,26 +120,26 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Which extensions matter?", // i18n-ignore: English editorial edition only.
         detail:
-          "Brave supports Chrome extensions. Start with the one you rely on most, such as a work sign-in tool. Check the entire sign-in process, including the return to your work app, before bringing over the rest.",
+          "Start with a work sign-in tool or password manager. A successful login should bring you all the way back to the right account in the original tab. Keep Chrome installed until that works on the sites you use every day.",
         label: "Brave’s comparison with Chrome", // i18n-ignore: English editorial edition only.
         url: "https://brave.com/compare/chrome-vs-brave/",
       },
     ],
   },
   finder: {
-    lead: "RustyFiles is for Apple silicon Macs running macOS 26 or later. Try it alongside Finder if you switch between browsing photos by sight and checking filenames in a list. Nearby sharing and automatic organization are off in this edition.",
+    lead: "RustyFiles lets you **browse two folders side by side** and open a ZIP like a folder. That’s handy when you’re checking what went into a delivery. Keep Finder close if you organize projects with saved searches or share files with AirDrop.",
     options: {
       rustyfiles: {
         fit: "Check two folders before handing off photos.",
         detail:
-          "Make two copies of a small folder. Leave one photo out of the second copy and crop another without changing its name. Use the Compare folders mod from the menu bar and see whether you can distinguish the missing photo from the edited one.",
+          "Before you send a client a folder of photos, open Compare folders from the menu bar. Compare the delivery with your approved selects. Look for missing images and files that changed after approval, even if the names are identical.",
       },
     },
     notes: [
       {
-        title: "Do you organize projects with tags?", // i18n-ignore: English editorial edition only.
+        title: "Using RustyFiles alongside Finder", // i18n-ignore: English editorial edition only.
         detail:
-          "Finder lets one file appear under several tags without making copies. Pick a file with two tags and locate it from each tag in Finder. If browsing folders in RustyFiles takes longer for the same task, keep Finder’s sidebar for those projects.",
+          "The Agent-Native edition requires an Apple silicon Mac running macOS 26 or later. Nearby sharing and automatic organization are off in this edition. You can still use Finder’s tags to group related files across different folders.",
         label: "Apple’s Finder organization guide", // i18n-ignore: English editorial edition only.
         url: "https://support.apple.com/guide/mac-help/organize-your-files-in-the-finder-mchle9f0a1b2/mac",
       },
@@ -217,7 +217,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   loom: {
-    lead: "Agent-Native Clips suits a walkthrough where viewers need to find one answer quickly. If you already share Loom videos with restricted audiences, check who can open a Clips link before moving a private recording.",
+    lead: "Clips puts **screen recordings, meetings and voice notes** in one searchable library. If you’re moving a Loom training library, budget time to restore chapters and captions that disappear from downloaded videos.",
     options: {
       clips: {
         fit: "Turn a screen recording into a searchable walkthrough.",
@@ -317,7 +317,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   datagrip: {
-    lead: "DBeaver can query PostgreSQL, MySQL and SQLite in one workspace. To see how the editor handles revisions, try comparing two versions of the same query before moving your connections.",
+    lead: "DBeaver lets you query PostgreSQL, MySQL and SQLite in one workspace. The free edition works well for inspecting rows and moving data. If you use DataGrip to **synchronize whole tables**, check which comparison tools your DBeaver edition includes.",
     options: {
       dbeaver: {
         fit: "Check changes across two query results.",
@@ -345,7 +345,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "google-docs": {
-    lead: "WordCraft 0.21.0 supports tracked changes for reviewers who take turns. Keep Google Docs if two people need to write in the same document at once. This version of WordCraft has no live coauthoring.",
+    lead: "WordCraft works well when a reviewer sends back a file with **tracked changes**. Keep Google Docs if two people need to write in the same document at once. WordCraft 0.21.0 has no live coauthoring.",
     options: {
       wordcraft: {
         fit: "Review one revision at a time.",

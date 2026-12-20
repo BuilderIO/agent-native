@@ -47,7 +47,8 @@ const zhCN = {
       onenote: "请导入副本。关闭标签页后，NoteCraft 的编辑内容会丢失。",
       "google-sheets":
         "测试公式和筛选器。此版本的 Univer 无法导入或导出 Excel 文件。",
-      "vs-code": "打开示例项目，在 Open VSX 中查找常用扩展。",
+      "vs-code":
+        "VS Code (OSS) 让你在同一个窗口中使用 Git 和终端。你可以在 Open VSX 上查找所需的扩展。在搭载 Apple 芯片的 Mac 上，你还可以选择支持 Vim 操作的 Lapce，或采用 Swift 原生界面的 CodeEdit。",
       warp: "拆分终端，在两个窗格中测试常用快捷键。",
       "claude-code": "连接模型提供商，要求做一次小改动并检查差异。",
       manus: "启用频道或定时任务前，先检查本地会话。",

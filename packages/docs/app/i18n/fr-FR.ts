@@ -58,7 +58,7 @@ const frFR = {
       "google-sheets":
         "Recréez une feuille avec formules et filtres. Cette version d’Univer ne lit ni n’exporte les fichiers Excel.",
       "vs-code":
-        "Ouvrez un projet test et cherchez vos extensions indispensables dans Open VSX.",
+        "VS Code (OSS) réunit Git et le terminal dans une même fenêtre. Cherchez vos extensions sur Open VSX. Sur un Mac avec puce Apple, Lapce propose les commandes de Vim et CodeEdit une interface native écrite en Swift.",
       warp: "Divisez le terminal et testez vos raccourcis dans les deux volets.",
       "claude-code":
         "Connectez un fournisseur de modèles et vérifiez le diff d’une petite modification.",

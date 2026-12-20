@@ -53,7 +53,7 @@ const jaJP = {
       "google-sheets":
         "数式とフィルターを試しましょう。この版のUniverはExcelの入出力に対応していません。",
       "vs-code":
-        "テスト用のプロジェクトを開き、必要な拡張機能をOpen VSXで探しましょう。",
+        "VS Code (OSS) では Git とターミナルを同じウィンドウで使えます。必要な拡張機能は Open VSX で探せます。Apple シリコン搭載の Mac では、Vim の操作に対応した Lapce や、Swift で作られたネイティブ UI の CodeEdit も選べます。",
       warp: "ターミナルを分割し、両方で普段のショートカットを試しましょう。",
       "claude-code":
         "モデル提供元に接続し、小さな修正を頼んで差分を確認しましょう。",

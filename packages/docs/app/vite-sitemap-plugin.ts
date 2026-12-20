@@ -48,10 +48,17 @@ import {
   buildStorePages,
   buildModPages,
 } from "./components/store-site/store-pages";
+import {
+  reportTitle,
+  reportPath,
+  reportDescription,
+  checks,
+} from "./components/store-site/store-report-shared";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
 import { buildAlternativesPages } from "./lib/alternatives-pages.server";
 import { storeMessages } from "./lib/store-messages.server";
+import { storeReport } from "./lib/store-report.server";
 
 export const SITE_URL = "https://www.agent-native.com";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -666,6 +673,7 @@ ${enUS.store.title} ${enUS.store.tagline}
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/skills.tsx")),
     },
     ...buildAlternativesPages(VITE_STORE_SITE),
+    ...(VITE_STORE_SITE === "false" ? [] : [reportPage()]),
     ...buildSiteContentPages(loadSiteContentFromDisk(rootDir)),
     ...docsPages,
     ...localizedDocsPages,
@@ -769,4 +777,54 @@ function titleFromSlug(slug: string): string {
     .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(" ");
+}
+
+function reportPage() {
+  const { overall, categories, comparisons } = storeReport();
+  return {
+    path: reportPath,
+    title: reportTitle,
+    description: reportDescription,
+    markdown: [
+      "# " + reportTitle,
+      "",
+      reportDescription,
+      "",
+      overall.supported +
+        " of " +
+        checks(overall) +
+        " checks were fully supported. Each alternative is counted separately for each feature supported by the original product. Unverified features remain in the denominator.",
+      "",
+      ...categories.flatMap((c) => [
+        "## " + c.name,
+        "",
+        c.supported +
+          " supported, " +
+          c.partial +
+          " partial, " +
+          c.missing +
+          " missing, " +
+          c.unknown +
+          " unverified.",
+        "",
+        ...comparisons
+          .filter((r) => r.category === c.name)
+          .map(
+            (r) =>
+              "- [" +
+              r.name +
+              " vs. " +
+              r.alternatives.join(", ") +
+              "](https://www.agent-native.com/apps/alternatives/" +
+              r.slug +
+              "/)",
+          ),
+        "",
+      ]),
+      "[Read the full report and methodology](https://www.agent-native.com" +
+        reportPath +
+        ")",
+      "",
+    ].join("\n"),
+  };
 }

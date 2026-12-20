@@ -6,7 +6,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
 import { hasModDetail } from "./store-mod-details";
-import { ModsBrowser } from "./store-mods";
+import { ModsBrowser, StoreMods } from "./store-mods";
 import { mods, modsForApp, showcasePairs, type Mod } from "./store-mods-data";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
@@ -135,5 +135,27 @@ it("keeps search compact and suggests only siblings below the selected mod", () 
   expect(related?.querySelector("#mod-" + selected.id)).toBeNull();
   for (const card of related?.querySelectorAll('[id^="mod-"]') ?? []) {
     expect(squoosh.some((mod) => card.id === "mod-" + mod.id)).toBe(true);
+  }
+});
+
+it("keeps every OpenPencil mod reachable with four large cards on app and mod pages", () => {
+  const list = modsForApp("openpencil");
+  const selected = list.find((mod) => mod.id === "openpencil-remap-fonts");
+  if (!selected) throw new Error("Missing Remap fonts");
+  for (const current of [undefined, selected]) {
+    const { container, unmount } = render(
+      <MemoryRouter>
+        <StoreMods appId="openpencil" {...(current ? { current } : {})} />
+      </MemoryRouter>,
+    );
+    expectEachModOnce(
+      container,
+      list.filter((mod) => mod !== current),
+    );
+    expect(container.querySelectorAll('div[id^="mod-"]')).toHaveLength(4);
+    expect(container.querySelectorAll('a[id^="mod-"]')).toHaveLength(
+      list.length - 4 - Number(Boolean(current)),
+    );
+    unmount();
   }
 });

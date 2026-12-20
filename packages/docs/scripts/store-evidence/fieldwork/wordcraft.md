@@ -1,0 +1,29 @@
+# WordCraft · Community feedback
+
+Users praise the small installation, quick startup and easy PDF output. GitHub issues skew toward failures, including slow editing in long or illustrated documents and comments that obscure text or resist copying.
+
+[How we selected reports](README.md#community-feedback)
+
+| Date       | Source                                                                                                 | Assessment | Experience                                                                                                  |
+| ---------- | ------------------------------------------------------------------------------------------------------ | ---------- | ----------------------------------------------------------------------------------------------------------- |
+| 2026-12-19 | [GitHub](https://github.com/storytold/wordcraft/issues/11576)                                          | Negative   | Traced pointer lag in documents over 100 pages to custom cursor drawing in a local build.                   |
+| 2026-12-19 | [GitHub](https://github.com/storytold/wordcraft/issues/11574)                                          | Negative   | Found the available interface scales either too small or too large on a 14-inch screen.                     |
+| 2026-12-19 | [GitHub](https://github.com/storytold/wordcraft/issues/11593)                                          | Negative   | Had to maximize new document windows again on Windows 11.                                                   |
+| 2026-12-19 | [GitHub](https://github.com/storytold/wordcraft/issues/11595)                                          | Negative   | Vietnamese input on Wayland skipped capitalization after periods in 0.21.0.                                 |
+| 2026-12-19 | [GitHub](https://github.com/storytold/wordcraft/issues/11500)                                          | Negative   | Missed the touchscreen page scrolling used for reviewing on an HP laptop.                                   |
+| 2026-12-18 | [Reddit](https://www.reddit.com/r/ArtCraftAI/comments/1ynt7z1/how_wordcraft_changed_my_life_on_linux/) | Positive   | After trying Linux word processors for two years, particularly liked the default interface.                 |
+| 2026-12-18 | [GitHub](https://github.com/storytold/wordcraft/issues/11428)                                          | Negative   | Still encountered clipboard trouble with the 0.21.0 Flatpak on native Wayland.                              |
+| 2026-12-18 | [GitHub](https://github.com/storytold/wordcraft/issues/11410)                                          | Negative   | Saw high CPU usage even during light typing.                                                                |
+| 2026-12-18 | [GitHub](https://github.com/storytold/wordcraft/issues/11409)                                          | Negative   | A book manuscript with many figures exceeded the unpacked file limit.                                       |
+| 2026-12-18 | [GitHub](https://github.com/storytold/wordcraft/issues/11408)                                          | Negative   | Saw CPU usage climb on illustrated pages and fall on text-only pages.                                       |
+| 2026-12-18 | [GitHub](https://github.com/storytold/wordcraft/issues/11402)                                          | Negative   | Distributing selected columns also resized the first column.                                                |
+| 2026-12-18 | [GitHub](https://github.com/storytold/wordcraft/issues/11394)                                          | Negative   | Found generic titles confusing when editing several existing documents.                                     |
+| 2026-12-18 | [GitHub](https://github.com/storytold/wordcraft/issues/11389)                                          | Negative   | Saw comments overlap text and struggled to match notes to their passages.                                   |
+| 2026-12-18 | [GitHub](https://github.com/storytold/wordcraft/issues/11351)                                          | Negative   | Could not copy text from comment cards with either mouse or keyboard.                                       |
+| 2026-11-26 | [Hacker News](https://news.ycombinator.com/item?id=50657431)                                           | Mixed      | Liked quick loading and the small footprint despite encountering bugs.                                      |
+| 2026-11-24 | [Hacker News](https://news.ycombinator.com/item?id=50621632)                                           | Positive   | Came away impressed after trying the desktop editor.                                                        |
+| 2026-11-13 | [Hacker News](https://news.ycombinator.com/item?id=50486996)                                           | Positive   | Had yet to encounter a missing feature in routine work and liked the small installation.                    |
+| 2026-11-13 | [Hacker News](https://news.ycombinator.com/item?id=50487056)                                           | Mixed      | Could not remove paragraph spacing that Word recognized, but appreciated easy Mac installation and updates. |
+| 2026-10-27 | [Hacker News](https://news.ycombinator.com/item?id=50260647)                                           | Positive   | Fixed a document and exported it to PDF successfully on the first outing.                                   |
+| 2026-10-12 | [Hacker News](https://news.ycombinator.com/item?id=50052553)                                           | Positive   | Found it easy to create a polished document and print to PDF.                                               |
+| 2026-10-11 | [Hacker News](https://news.ycombinator.com/item?id=50046901)                                           | Positive   | Reported fast startup, responsive editing and no crashes in use.                                            |

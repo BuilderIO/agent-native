@@ -26,16 +26,16 @@ const trials = [
   },
   {
     slug: "photoshop",
-    heading: "Which parts of a layered PSD can you still edit?", // i18n-ignore: English editorial exercise
+    heading: "Download the layered poster", // i18n-ignore: English editorial exercise
     samples: [["Download Riviera (PSD, 3.1 MB)", "riviera.psd"]],
     image: "/store-preview/samples/riviera-layers.webp",
     width: 1140,
     height: 970,
     alt: "Riviera’s five layers with Spring / Sun between Coast and Sky",
     instructions:
-      "PhotoCraft 0.24.6 opened all five raster layers in this poster. The sun sits on its own layer, so you can move it without shifting the coastline.",
+      "The sun in this poster sits on its own layer. You can move it closer to the horizon without shifting the coastline or repainting the sky.",
     check:
-      "The lettering is painted into the artwork. This sample can’t tell you whether a client could edit a headline or adjust a mask in Photoshop after you save. We haven’t verified that handoff.",
+      "The title is on a separate layer too, but its letters are pixels. You can move the word “Riviera” as a whole. Changing the name means replacing the lettering.",
   },
   {
     slug: "illustrator",
@@ -55,14 +55,15 @@ const trials = [
     image: "/store-preview/samples/fieldwork.webp",
     width: 1800,
     height: 1072,
-    heading: "Put the cover first without moving frames", // i18n-ignore: English editorial exercise
+    heading: "What changes when you export a PDF?", // i18n-ignore: English editorial exercise
     instructions:
-      "Figma can export multiple frames as a single PDF. In this FigCraft brand guide, the brand story comes before the cover, and the sketches are still in progress.",
+      "Both editors can turn frames into a multipage PDF. Keep the design file if someone needs to edit the frames. A PDF is for sharing the finished pages.",
     check:
-      "With FigCraft’s PDF page order mod, we put the cover first and left the sketches out of the client PDF. The original FigCraft file keeps every frame in place.",
+      "We used FigCraft’s PDF page order mod to move the cover and omit a draft. All five pages matched the originals visually, right down to the printed page numbers. Those still need updating by hand.",
     alt: "FigCraft’s PDF page order dialog with Cover above Brand story and Exploration unchecked",
-    caption: // i18n-ignore: English editorial exercise
-      "This test build of the mod lists visible top-level frames on a single page. Both PDFs are available without the mod.",
+    // i18n-ignore: English editorial exercise
+    caption: // i18n-ignore: English editorial edition only.
+      "PDF page order works with visible top-level frames on one page. The two PDFs below show the original and the client version.",
     samples: [
       ["Original PDF", "fieldwork-original.pdf"],
       ["Client PDF", "fieldwork-ordered.pdf"],
@@ -80,7 +81,8 @@ const trials = [
       "Download both JPEGs and import them into LightCraft. Select the pair, open Compare and zoom in on the tread. Both views move together. Which angle makes the ridges easier to see?",
     check:
       "Flagging your favorite leaves both photos selected. To export just your pick, click its thumbnail first.",
-    caption: // i18n-ignore: English editorial exercise
+    // i18n-ignore: English editorial exercise
+    caption: // i18n-ignore: English editorial edition only.
       "Buzz Aldrin photographed the same bootprint from two angles during Apollo 11. Photos courtesy of NASA.",
     samples: [
       ["Upright shot (JPEG)", "AS11-40-5877.jpg"],

@@ -52,7 +52,7 @@ const koKR = {
       "google-sheets":
         "수식과 필터를 시험하세요. 이 버전의 Univer는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
       "vs-code":
-        "테스트 프로젝트를 열고 Open VSX에서 필요한 확장 프로그램을 찾으세요.",
+        "VS Code (OSS)에서는 한 창에서 Git과 터미널을 함께 쓸 수 있습니다. 필요한 확장 프로그램은 Open VSX에서 찾아보세요. Apple Silicon을 탑재한 Mac에서는 Vim 명령어를 지원하는 Lapce나 Swift로 만든 네이티브 인터페이스를 갖춘 CodeEdit도 선택할 수 있습니다.",
       warp: "터미널을 분할하고 양쪽에서 자주 쓰는 단축키를 시험하세요.",
       "claude-code":
         "모델 제공업체를 연결하고 작은 수정을 요청한 뒤 변경 사항을 검토하세요.",
