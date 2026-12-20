@@ -56,7 +56,7 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   // and the other communications alternatives have no qualifying sample.
   expect(
     categories.find((row) => row.name === "Audio and video"),
-  ).toMatchObject({ products: 15, reports: 582 });
+  ).toMatchObject({ products: 15, reports: 586 });
   expect(categories.find((row) => row.name === "Communication")).toMatchObject({
     // oracle-change: Seven additional Superhuman reports clear the desktop review.
     reports: 180,
@@ -65,10 +65,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   expect(overall).toMatchObject({
     products: 113,
     // oracle-change: Include 38 more editor, office, mail and analytics experiences, excluding a modified GridCraft build.
-    reports: 4729,
-    positive: 1739,
-    mixed: 935,
-    negative: 2055,
+    // oracle-change: Add 12 InDesign and four Audition reports from distinct accounts.
+    reports: 4745,
+    positive: 1747,
+    mixed: 939,
+    negative: 2059,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -135,7 +136,8 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
 it("identifies eligible audio and video products and separates chart reports from the broader collection", () => {
   const audio = categories.find((c) => c.name === "Audio and video");
   // oracle-change: Audacity and MuseScore join FilmCraft with sufficient firsthand feedback.
-  expect(audio?.reports).toBe(582);
+  // oracle-change: Four more Audition reports passed the desktop review.
+  expect(audio?.reports).toBe(586);
   expect(audio?.alternativeFeedback).toMatchObject({
     products: 3,
     soleProduct: "",
@@ -180,7 +182,7 @@ it("splits the eligible feedback by forum without counting recurring products tw
     {
       label: "Hacker News",
       // oracle-change: Add the eligible note, editor, OpenClaw and Pixelmator reports once per product.
-      original: { positive: 906, total: 1994 },
+      original: { positive: 914, total: 2010 },
       alternative: { positive: 508, total: 993 },
     },
     {

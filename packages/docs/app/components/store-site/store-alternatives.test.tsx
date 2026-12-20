@@ -374,7 +374,7 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   }
   const intro = html.split('id="option-excalidraw"')[0];
   expect(intro).toContain('href="#option-mermaid"');
-  expect(intro).toContain("/store-preview/brands/miro.png");
+  expect(intro.split("<h1")[0]).toContain("/store-preview/brands/miro.png");
   expect(intro).not.toContain("Excalidraw for live sketching");
   expect(html).toContain("Excalidraw for live sketching");
   expect(intro).not.toContain("agentnative-app:");
@@ -382,6 +382,29 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   for (const item of page.items) {
     expect(intro).toContain(item.image);
   }
+});
+
+it("shows only WordCraft above the Google Docs alternative heading", async () => {
+  const slug = "google-docs";
+  const path = "/apps/alternatives/google-docs/";
+  const page = await loader({
+    request: new Request(siteUrl + path),
+    params: { slug },
+  });
+  if (!("title" in page)) throw new Error("Expected a comparison");
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[path]}>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const [opening, heading] = html.split("<h1");
+  expect(opening).toContain("/store-preview/icons/wordcraft.png");
+  expect(opening).not.toContain("/store-preview/brands/google-docs.png");
+  expect(heading?.split("</h1>")[0]).toContain(
+    "A free, open-source alternative to Google Docs",
+  );
 });
 
 it.each(["capcut", "google-photos"])(
@@ -430,7 +453,8 @@ it.each(["capcut", "google-photos"])(
     expect(page.description).not.toContain("x64");
     expect(html).not.toContain("**");
     const opening = html.split("<h1")[0];
-    expect(opening).toContain("/store-preview/brands/" + slug + ".png");
+    // oracle-change: Only the app named above the subtitle gets a hero icon.
+    expect(opening).not.toContain("/store-preview/brands/");
     expect(opening).toContain("/store-preview/icons/");
     // oracle-change: CapCut readers see the optional Zoom clicks tool in the opening screenshot.
     const heroSrc =

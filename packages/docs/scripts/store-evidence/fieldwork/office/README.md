@@ -212,3 +212,35 @@ After warmup, we alternated six pairs on the shared M5 Pro. Both windows measure
 | PdfCraft thumbnails         | 67.991 | 64.555 | 56.653 | 66.005 | 63.299 | 59.420 |
 | Adobe embed page jump       | 44.224 | 44.217 | 45.676 | 35.515 | 40.995 | 36.664 |
 | PdfCraft page jump          | 71.842 | 93.454 | 88.975 | 86.319 | 72.086 | 84.880 |
+
+## Reading a document and moving between slides
+
+On December 20, 2026, we tested these web viewers in Chromium 153.0.8010.12 on a shared M5 Pro running macOS 27.2. We started each task with the file open. Times include screenshot capture and end at the first matching frame. They exclude startup, loading and the later stability check. The two studies overlapped. We used the same public file URLs for Microsoft’s viewers and local downloads. We could not verify the bytes Microsoft cached.
+
+### First and last pages
+
+Open the [eight-page sample](https://calibre-ebook.com/downloads/demos/demo.docx) in [Word’s web viewer](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fcalibre-ebook.com%2Fdownloads%2Fdemos%2Fdemo.docx) (16.0.20815.41001) and WordCraft 0.21.0. Press Ctrl+End from the title. Check the final sentence and the fourth list item on page eight. Press Ctrl+Home from that page and check the document title. WordCraft reported one missing font.
+
+After warmup, we kept six alternating pairs per task. Uneven disk activity excluded five of eleven jumps to the end and one of seven returns. We checked the destination, the absence of the previous marker and a confirmation frame. All 120 retained image checks passed.
+
+| Viewer and shortcut, ms |       1 |       2 |       3 |       4 |       5 |       6 |
+| ----------------------- | ------: | ------: | ------: | ------: | ------: | ------: |
+| Word End                | 271.770 | 270.596 | 290.809 | 289.578 | 272.190 | 275.934 |
+| WordCraft End           |  96.122 | 227.735 | 215.028 |  94.691 | 102.386 |  92.330 |
+| Word Home               | 304.029 | 274.777 | 274.933 | 273.672 | 263.905 | 308.459 |
+| WordCraft Home          | 101.664 |  95.525 |  99.332 | 102.762 | 108.276 |  91.325 |
+
+### Slide navigation
+
+We opened [Microsoft’s sample presentation](https://raw.githubusercontent.com/microsoft/markitdown/main/packages/markitdown-ocr/tests/ocr_test_data/pptx_image_middle.pptx) in PowerPoint web (script build 162081445608_PptScripts) and DeckCraft 0.20.0. We recreated the two slides in Open Slide 2.6.0 and verified the titles and embedded PNG after reopening. Fonts and margins differed.
+
+We clicked from Introduction to Architecture and back. Each destination had to match the expected title and diagram area. We excluded warmup and seven of thirteen rounds with swap-ins. Two of those rounds also had uneven disk activity. The six retained rounds cover all six possible viewer orders. Capture overhead makes small differences hard to interpret.
+
+| Viewer and direction, ms |      1 |      2 |      3 |       4 |      5 |      6 |
+| ------------------------ | -----: | -----: | -----: | ------: | -----: | -----: |
+| PowerPoint forward       | 78.149 | 43.597 | 37.052 |  36.453 | 41.730 | 40.998 |
+| DeckCraft forward        | 86.886 | 54.993 | 92.752 |  66.787 | 49.284 | 94.847 |
+| Open Slide forward       | 35.802 | 38.420 | 35.041 |  43.298 | 39.578 | 38.875 |
+| PowerPoint back          | 58.227 | 82.413 | 41.872 |  62.115 | 45.937 | 41.961 |
+| DeckCraft back           | 99.240 | 49.181 | 83.401 | 100.231 | 49.120 | 92.713 |
+| Open Slide back          | 39.727 | 43.597 | 32.739 |  42.022 | 43.820 | 38.525 |

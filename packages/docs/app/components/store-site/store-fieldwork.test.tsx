@@ -264,10 +264,17 @@ it.each([
     // oracle-change: Both navigation tasks share a scale. File exports and formula tests keep their own timing boundaries.
     const paired = ["excel", "word", "powerpoint"].includes(slug);
     const matched = matchedTasks(data.grid.apps, data.trial);
-    const navigation = ["google-docs", "google-sheets"].includes(slug);
-    expect(view.queryAllByRole("figure")).toHaveLength(1);
+    // oracle-change: Word and PowerPoint add a second chart for matched web navigation.
+    const both = slug === "word" || slug === "powerpoint";
+    expect(view.queryAllByRole("figure")).toHaveLength(both ? 2 : 1);
     expect(view.container.querySelectorAll("[style*=width]")).toHaveLength(
-      navigation ? 4 : 2,
+      slug === "powerpoint"
+        ? 8
+        : slug === "word"
+          ? 6
+          : slug === "excel"
+            ? 2
+            : 4,
     );
     for (const value of view.getAllByRole("definition")) {
       expect(value.closest("details")).toBeNull();
@@ -439,6 +446,27 @@ it("matches the recreated Team Bulletin navigation without counting the local re
 });
 
 it.each([
+  [
+    "amplitude",
+    [
+      [106.9, 45.9],
+      [66, 49.45],
+    ],
+  ],
+  [
+    "word",
+    [
+      [274.062, 99.254],
+      [274.855, 100.498],
+    ],
+  ],
+  [
+    "powerpoint",
+    [
+      [41.364, 76.8365, 38.6475],
+      [52.082, 88.057, 40.8745],
+    ],
+  ],
   [
     "manus",
     [

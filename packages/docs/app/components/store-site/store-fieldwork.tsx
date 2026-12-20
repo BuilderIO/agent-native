@@ -215,6 +215,9 @@ export function WorkflowTrial({
           ]}
         />
       )}
+      {local && rows.length > 0 && trial.scope && (
+        <p className="text-sm text-[var(--b-text-secondary)]">{trial.scope}</p>
+      )}
       {rows.length > 0 && <TimingChart names={[...names]} rows={rows} />}
       {(local || rows.length > 0) && separate.length > 0 && (
         <p className="text-sm text-[var(--b-text-secondary)]">

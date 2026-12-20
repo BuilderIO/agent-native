@@ -584,15 +584,43 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
     },
     trial: {
+      scope:
+        "We moved between two values on each public chart, then moved away. These six pairs cover tooltip response on different datasets. Dashboard loading is timed separately.",
       summary:
-        "The public PostHog chart **opened in 1.30 seconds** at the median. Moving to the next day changed the tooltip in 27 ms.",
+        "Once both charts were visible, **PostHog changed the tooltip in 46 ms** at the median. Amplitude took 107 ms. Moving away hid the tooltip in 49 and 66 ms respectively.",
       method:
-        "December 20, 2026 · Shared M5 Pro · Chromium 153. Six signed-out visits to a public dashboard. We timed navigation until the daily active users chart painted, then pointer movement until two frames showed the new date and value. Amplitude required sign-in.",
+        "December 20, 2026 · Shared M4 Max · Chromium 159. Six alternating pairs on two public dashboards. We moved between categories in Amplitude and dates in PostHog, then moved outside the plot. Each timer included two frames after the new value appeared or the tooltip disappeared. The separate M5 Pro chart load and next-day check cover only PostHog.",
       source: "dashboard.md",
       runs: [
         {
+          app: "Amplitude",
+          tasks: [
+            {
+              task: "Inspect a different chart value",
+              ms: [95.6, 100.1, 100.3, 117, 113.5, 125.9],
+              attempts: 6,
+            },
+            {
+              task: "Move off the chart to hide the tooltip",
+              ms: [62.9, 66.1, 66, 66, 66, 55.9],
+              attempts: 6,
+            },
+          ],
+        },
+        {
           app: "PostHog",
           tasks: [
+            {
+              task: "Inspect a different chart value",
+              ms: [40.8, 45.2, 46.8, 44.3, 48.3, 46.6],
+              attempts: 6,
+            },
+            {
+              task: "Move off the chart to hide the tooltip",
+              ms: [37.6, 46.2, 49.6, 49.6, 49.5, 49.4],
+              attempts: 6,
+            },
+
             {
               task: "Open the daily active users chart",
               ms: [1281.8, 1338.1, 1307.4, 1287.8, 1319, 1286.8],
@@ -1009,11 +1037,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
           {
             label: "Hacker News",
-            counts: [10, 4, 1],
+            counts: [12, 4, 3],
           },
         ],
         takeaway:
-          "Podcast editors liked the **multitrack controls** for trimming clips and cleaning up noise. Some had trouble isolating voices or keeping separate channels intact during export.",
+          "Editors used **multitrack controls** to clean up speech and keep music on the beat. Some had trouble separating voices or getting exported audio to play correctly.",
         href: "adobe-audition.md",
       },
       {
@@ -3927,11 +3955,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [16, 10, 5],
+            counts: [22, 14, 7],
           },
         ],
         takeaway:
-          "Designers valued **control over text wrapping and page breaks** in books and print layouts. Some spent time cleaning up imported formatting or saw memory use climb during long sessions.",
+          "Designers used **linked text frames and styles** to keep formatting consistent as pages changed. Some struggled with long edits or lost work when saving.",
         href: "adobe-indesign.md",
       },
     ],
@@ -5568,15 +5596,27 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       local: localOffice.powerpoint,
+      scope:
+        "Slide navigation used the web viewers on a shared M5 Pro. Open Slide used a recreation with the same titles and diagram. We timed six rounds through the first matching screenshot.",
       summary:
-        "PowerPoint and DeckCraft **kept all three slides in order** and all six lines of text in PDF. DeckCraft substituted a font, so check line breaks before sharing.",
+        "The diagram appeared in **about 40 ms** in PowerPoint’s web viewer and Open Slide, and 77 ms in DeckCraft. Open Slide used a recreation with the same text and image.",
       method:
-        "December 19, 2026 · PowerPoint for the web on an M4 completed four of five PDF trials and four of nine new-slide trials. We excluded attempts when automation missed a control or could not verify the result. DeckCraft 0.20.0 and Open Slide 2.6.0 ran on a shared M5 Pro. The PDF check covered page order, text and rotation. The new-slide check used different controls and waits in each app, so we kept those times separate. On December 20 we also timed a title edit and PPTX export in each app’s own one-slide template. Open Slide required an explicit save and kept extra template text. Only DeckCraft opened the 90-slide file in this test.",
-      source: "office/README.md#local-saves-and-exports",
+        "December 20, 2026 · Shared M5 Pro · Chromium 153. We timed each navigation click to the first matching screenshot. Six rounds covered every viewer order. Memory paging ruled out seven more. Fonts, margins and screenshot overhead limit close comparisons. The separate PDF, slide creation and export tests used different controls or machines.",
+      source: "office/README.md#slide-navigation",
       runs: [
         {
           app: "Microsoft PowerPoint",
           tasks: [
+            {
+              task: "Advance to the architecture diagram",
+              ms: [78.149, 43.597, 37.052, 36.453, 41.73, 40.998],
+              attempts: 13,
+            },
+            {
+              task: "Return to the introduction slide",
+              ms: [58.227, 82.413, 41.872, 62.115, 45.937, 41.961],
+              attempts: 13,
+            },
             {
               task: "Select slide two and download a PDF copy",
               attempts: 5,
@@ -5593,6 +5633,16 @@ const reports: Partial<Record<string, Fieldwork>> = {
           app: "DeckCraft",
           tasks: [
             {
+              task: "Advance to the architecture diagram",
+              ms: [86.886, 54.993, 92.752, 66.787, 49.284, 94.847],
+              attempts: 13,
+            },
+            {
+              task: "Return to the introduction slide",
+              ms: [99.24, 49.181, 83.401, 100.231, 49.12, 92.713],
+              attempts: 13,
+            },
+            {
               task: "Select a slide and export a PDF",
               attempts: 4,
               ms: [834, 916, 855, 839],
@@ -5603,6 +5653,16 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           app: "Open Slide",
           tasks: [
+            {
+              task: "Advance to the architecture diagram",
+              ms: [35.802, 38.42, 35.041, 43.298, 39.578, 38.875],
+              attempts: 13,
+            },
+            {
+              task: "Return to the introduction slide",
+              ms: [39.727, 43.597, 32.739, 42.022, 43.82, 38.525],
+              attempts: 13,
+            },
             {
               task: "Create, save and reload a deck",
               attempts: 4,
@@ -7366,15 +7426,27 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       local: localOffice.word,
+      scope:
+        "For navigation, we opened the same eight-page document in both web viewers on a shared M5 Pro. We timed six jumps in each direction until the expected text appeared.",
       summary:
-        "Word and WordCraft **kept all seven paragraphs** after a heading edit and DOCX download. WordCraft flagged a missing font, so check page breaks before sharing.",
+        "WordCraft reached either end of the eight-page document in **about 100 ms**. Word’s web viewer took about 275 ms. Both kept all seven paragraphs in a separate save test.",
       method:
-        "December 19, 2026 · We added “Annual ” to the heading and checked the downloaded text in four runs per editor. Word for the web on an M4 used the File menu. We excluded two more attempts when automation missed the download confirmation. WordCraft 0.21.0 on an M5 Pro used a shortcut. Different controls and machines make the times unsuitable for a speed comparison. On December 20, WordCraft and GridCraft ran together on an M5 Pro. We kept seven of 13 completed pairs after excluding memory paging. Opening and editing ended at the first verified screenshot. Saving ended at local download completion.",
-      source: "office/README.md#local-saves-and-exports",
+        "December 20, 2026 · Shared M5 Pro · Chromium 153. We timed Ctrl+End and Ctrl+Home until a screenshot showed the expected text in Microsoft’s web viewer and WordCraft 0.21.0. Six alternating pairs per shortcut passed. Disk activity ruled out five end jumps and one return. The separate heading edits used different computers and save controls.",
+      source: "office/README.md#first-and-last-pages",
       runs: [
         {
           app: "Microsoft Word",
           tasks: [
+            {
+              task: "Jump to the last page of the DOCX",
+              ms: [271.77, 270.596, 290.809, 289.578, 272.19, 275.934],
+              attempts: 11,
+            },
+            {
+              task: "Return to the first page of the DOCX",
+              ms: [304.029, 274.777, 274.933, 273.672, 263.905, 308.459],
+              attempts: 7,
+            },
             {
               task: "Edit the heading and download a Word copy",
               attempts: 6,
@@ -7385,6 +7457,16 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           app: "WordCraft",
           tasks: [
+            {
+              task: "Jump to the last page of the DOCX",
+              ms: [96.122, 227.735, 215.028, 94.691, 102.386, 92.33],
+              attempts: 11,
+            },
+            {
+              task: "Return to the first page of the DOCX",
+              ms: [101.664, 95.525, 99.332, 102.762, 108.276, 91.325],
+              attempts: 7,
+            },
             {
               task: "Edit the heading and save a DOCX",
               attempts: 4,

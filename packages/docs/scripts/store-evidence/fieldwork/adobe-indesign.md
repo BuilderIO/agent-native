@@ -1,6 +1,6 @@
 # Adobe InDesign · Community feedback
 
-Designers valued control over text wrapping and page breaks in books and print layouts. Some spent time cleaning up imported formatting or saw memory use climb during long sessions.
+Designers used linked text frames and styles to keep formatting consistent as pages changed. Some struggled with long edits or lost work when saving.
 
 [How we selected reports](README.md#community-feedback)
 
@@ -11,11 +11,20 @@ Designers valued control over text wrapping and page breaks in books and print l
 | 2026-03-08 | [Hacker News](https://news.ycombinator.com/item?id=47294618) | Positive   | Used InDesign for chart-heavy papers because it gave explicit page control.                                                                     |
 | 2025-12-12 | [Hacker News](https://news.ycombinator.com/item?id=46240641) | Negative   | Built a custom layout clone after tiring of InDesign quirks, as staff preferred Canva.                                                          |
 | 2025-07-10 | [Hacker News](https://news.ycombinator.com/item?id=44516939) | Positive   | Recalled excellent layout software after extensive use of earlier versions.                                                                     |
+| 2025-04-12 | [Hacker News](https://news.ycombinator.com/item?id=43665095) | Positive   | A print shop usually got the intended result on its first pass with both digital and offset presses.                                            |
 | 2024-09-30 | [Hacker News](https://news.ycombinator.com/item?id=41694800) | Positive   | Appreciated layout preservation while translating a children’s booklet.                                                                         |
 | 2024-08-14 | [Hacker News](https://news.ycombinator.com/item?id=41248041) | Negative   | Needed several support chats to cancel and dispute a fee.                                                                                       |
+| 2024-04-29 | [Hacker News](https://news.ycombinator.com/item?id=40199394) | Positive   | Used GREP styles to format selected words automatically across structured text.                                                                 |
+| 2024-02-02 | [Hacker News](https://news.ycombinator.com/item?id=39231337) | Mixed      | Laid out architectural presentations in InDesign but moved extensive text edits into Word.                                                      |
 | 2023-01-24 | [Hacker News](https://news.ycombinator.com/item?id=34509165) | Positive   | Relied on pagination and flowing text across containers.                                                                                        |
 | 2022-09-16 | [Hacker News](https://news.ycombinator.com/item?id=32862321) | Mixed      | Prepared a book quickly despite disliking payment plans.                                                                                        |
 | 2022-02-05 | [Hacker News](https://news.ycombinator.com/item?id=30222586) | Mixed      | Could not replace it despite frustration with contracts.                                                                                        |
+| 2021-03-18 | [Hacker News](https://news.ycombinator.com/item?id=26504586) | Negative   | Lost work during a save and saw repeated crashes adding a tenth page to a résumé.                                                               |
+| 2018-02-28 | [Hacker News](https://news.ycombinator.com/item?id=16481078) | Positive   | Interviewers remembered the distinctive layout and muted colors of a résumé.                                                                    |
+| 2018-02-18 | [Hacker News](https://news.ycombinator.com/item?id=16404348) | Positive   | Rebuilt a 20-page document in 20 minutes after spending hours trying to fix typography in Word.                                                 |
+| 2017-06-08 | [Hacker News](https://news.ycombinator.com/item?id=14517772) | Positive   | Linked an RTF file to text frames so the text flowed between them as the layout changed.                                                        |
+| 2017-01-09 | [Hacker News](https://news.ycombinator.com/item?id=13353701) | Mixed      | A longtime book designer knew the tools well but found newer versions cumbersome and disliked subscription pricing.                             |
+| 2016-10-30 | [Hacker News](https://news.ycombinator.com/item?id=12831179) | Negative   | A magazine team found that licensing costs and hardware requirements concentrated production in too few hands.                                  |
 | 2015-07-08 | [Hacker News](https://news.ycombinator.com/item?id=9852524)  | Mixed      | Smart apostrophes broke code samples despite overall preference over LaTeX.                                                                     |
 | 2015-06-14 | [Hacker News](https://news.ycombinator.com/item?id=9715136)  | Positive   | Successfully brought book content into layout through Pandoc conversion.                                                                        |
 | 2014-12-29 | [Hacker News](https://news.ycombinator.com/item?id=8810015)  | Mixed      | Updating résumé content was easier than changing its layout.                                                                                    |
@@ -25,6 +34,7 @@ Designers valued control over text wrapping and page breaks in books and print l
 | 2014-03-08 | [Hacker News](https://news.ycombinator.com/item?id=7363630)  | Positive   | Learned InDesign 2 shortcuts from its manual and quickly reached experienced prepress level.                                                    |
 | 2014-03-07 | [Hacker News](https://news.ycombinator.com/item?id=7360585)  | Positive   | Switched from Quark when it lagged on OS X and found InDesign superior for print.                                                               |
 | 2014-03-07 | [Hacker News](https://news.ycombinator.com/item?id=7362551)  | Positive   | Moved from slow QuarkXPress to InDesign for print publishing features Quark lacked.                                                             |
+| 2014-03-07 | [Hacker News](https://news.ycombinator.com/item?id=7361352)  | Positive   | Matched Quark keyboard shortcuts to make switching tools at a print shop easier.                                                                |
 | 2014-02-17 | [Hacker News](https://news.ycombinator.com/item?id=7251100)  | Positive   | Preferred receiving InDesign work during web development.                                                                                       |
 | 2014-02-01 | [Hacker News](https://news.ycombinator.com/item?id=7163936)  | Mixed      | Credited early InDesign releases with strong typography and press-ready PDF but refused Creative Cloud upgrades beyond CS6 over bloat and bugs. |
 | 2014-01-30 | [Hacker News](https://news.ycombinator.com/item?id=7153810)  | Positive   | Chose InDesign to control unwanted gaps and breaks in an ebook.                                                                                 |
@@ -32,7 +42,9 @@ Designers valued control over text wrapping and page breaks in books and print l
 | 2013-10-18 | [Hacker News](https://news.ycombinator.com/item?id=6571065)  | Positive   | Worked on Windows without problems across several creative apps.                                                                                |
 | 2013-05-06 | [Hacker News](https://news.ycombinator.com/item?id=5663938)  | Negative   | Found subscription costs hard to justify while still using CS3.                                                                                 |
 | 2013-05-06 | [Hacker News](https://news.ycombinator.com/item?id=5663965)  | Mixed      | Made flyers and booklets with a Creative Suite purchase but refused Creative Cloud prices.                                                      |
+| 2013-05-01 | [Hacker News](https://news.ycombinator.com/item?id=5637152)  | Mixed      | Liked storing resources separately but found the workflow difficult for colleagues to learn.                                                    |
 | 2013-02-08 | [Hacker News](https://news.ycombinator.com/item?id=5190076)  | Negative   | Direct Word imports caused formatting problems and crashes.                                                                                     |
+| 2012-11-07 | [Hacker News](https://news.ycombinator.com/item?id=4755553)  | Mixed      | Used a paid import tool to automate magazine production and found the time savings worth the expense.                                           |
 | 2012-03-13 | [Hacker News](https://news.ycombinator.com/item?id=3698210)  | Positive   | Enjoyed using it for print design.                                                                                                              |
 | 2012-01-13 | [Hacker News](https://news.ycombinator.com/item?id=3461628)  | Positive   | Found the time spent learning it worthwhile.                                                                                                    |
 | 2009-09-28 | [Hacker News](https://news.ycombinator.com/item?id=848742)   | Mixed      | As a plug-in developer, found InDesign solid and impressive but its interface dated and development slowed.                                     |
