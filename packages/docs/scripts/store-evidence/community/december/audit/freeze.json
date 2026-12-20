@@ -1,0 +1,6 @@
+{
+ "frozen_at_utc": "2026-12-19T21:32:18.992047+00:00",
+ "sha256": "2c90f57180a194079aa977451b2c6e49c8dae1cd094876c0c18a0736dc14743c",
+ "n": 393,
+ "note": "Frozen before original labels were loaded for comparison. Hash over verdicts.jsonl bytes sorted by idx."
+}

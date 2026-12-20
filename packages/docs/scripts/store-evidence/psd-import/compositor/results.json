@@ -1,0 +1,1288 @@
+{
+  "decoder": "robbietilton/Compositor PSDReader.read(Data) -> PSDDocument (inner decoder only; no app UI, no PSDDocumentBuilder/ImageLayer conversion)",
+  "environment": {
+    "machine": "arm64",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)"
+  },
+  "failed": 3,
+  "files": 26,
+  "limits": {
+    "documentPixelBudget": 800000000,
+    "maxLayersPerFile": 10000,
+    "maxSide": 30000,
+    "maxSurfacePixels": 200000000,
+    "supportedColorModes": [
+      3,
+      4
+    ],
+    "supportedDepth": [
+      8,
+      16
+    ]
+  },
+  "method": "1 untimed warmup + 5 timed trials per file; Data preloaded outside timing; median_ms reported. Swift -O, macOS.",
+  "ok": 23,
+  "partial": 0,
+  "ran_at_utc": "2026-12-19T22:30:45.506333+00:00",
+  "results": [
+    {
+      "bytes": 6476,
+      "expected_depth": 8,
+      "expected_height": 55,
+      "expected_mode": 3,
+      "expected_width": 101,
+      "file": "1layer.psd",
+      "groups": 0,
+      "height": 55,
+      "hidden_layers": 0,
+      "kinds": {
+        "raster": 1
+      },
+      "layer_count": 1,
+      "layer_names": [
+        "\u0424\u043e\u043d"
+      ],
+      "layers_with_image": 1,
+      "layers_with_mask": 0,
+      "median_ms": 0.03,
+      "outcome": "ok",
+      "resolution": 72,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 55,
+        "id": "1layer",
+        "mode": 3,
+        "sha256": "c2b457581d549f4bea2e5c34a04b68b2917f640bce0e958b6bca9c65be75174b",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/1layer.psd",
+        "width": 101
+      },
+      "total_layer_pixels": 5555,
+      "trials_ms": [
+        0.05,
+        0.04,
+        0.03,
+        0.027,
+        0.026
+      ],
+      "width": 101
+    },
+    {
+      "bytes": 14176,
+      "expected_depth": 8,
+      "expected_height": 55,
+      "expected_mode": 3,
+      "expected_width": 101,
+      "file": "2layers.psd",
+      "groups": 0,
+      "height": 55,
+      "hidden_layers": 0,
+      "kinds": {
+        "raster": 2
+      },
+      "layer_count": 2,
+      "layer_names": [
+        "\u0424\u043e\u043d",
+        "\u0421\u043b\u043e\u0439"
+      ],
+      "layers_with_image": 2,
+      "layers_with_mask": 0,
+      "median_ms": 0.06,
+      "outcome": "ok",
+      "resolution": 72,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 55,
+        "id": "2layers",
+        "mode": 3,
+        "sha256": "406ddf7cbf5a1065b992b9c0d2a59be6290a371b90f23b9a04c0e6bbc94beb0c",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/2layers.psd",
+        "width": 101
+      },
+      "total_layer_pixels": 9465,
+      "trials_ms": [
+        0.067,
+        0.064,
+        0.06,
+        0.058,
+        0.056
+      ],
+      "width": 101
+    },
+    {
+      "bytes": 201944,
+      "error": "PSDError: Only 8-bit and 16-bit Photoshop files can be imported.",
+      "expected_depth": 32,
+      "expected_height": 150,
+      "expected_mode": 3,
+      "expected_width": 100,
+      "file": "300dpi.psd",
+      "groups": 0,
+      "hidden_layers": 0,
+      "kinds": {},
+      "layer_count": 0,
+      "layer_names": [],
+      "layers_with_image": 0,
+      "layers_with_mask": 0,
+      "median_ms": 0,
+      "outcome": "failed",
+      "sha256_verified": true,
+      "source": {
+        "depth": 32,
+        "height": 150,
+        "id": "300dpi",
+        "mode": 3,
+        "sha256": "613a5c22e0afdaed8fc3e2c11ab0f30267c515cecb27165833b0ed3833d0f51f",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/300dpi.psd",
+        "width": 100
+      },
+      "total_layer_pixels": 0,
+      "trials_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "bytes": 60232,
+      "expected_depth": 8,
+      "expected_height": 512,
+      "expected_mode": 3,
+      "expected_width": 512,
+      "file": "adjustment-mask.psd",
+      "groups": 0,
+      "height": 512,
+      "hidden_layers": 0,
+      "kinds": {
+        "adjustment": 1,
+        "raster": 1
+      },
+      "layer_count": 2,
+      "layer_names": [
+        "Background",
+        "Brightness/Contrast 1"
+      ],
+      "layers_with_image": 1,
+      "layers_with_mask": 1,
+      "median_ms": 0.71,
+      "outcome": "ok",
+      "resolution": 150,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 512,
+        "id": "adjustment-mask",
+        "mode": 3,
+        "sha256": "6c866b95c1458b5a639249f379fad009e3dd6f8cfa2d3dfbbb431ee637c30390",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/adjustment-mask.psd",
+        "width": 512
+      },
+      "total_layer_pixels": 262144,
+      "trials_ms": [
+        0.568,
+        0.618,
+        0.71,
+        0.874,
+        0.729
+      ],
+      "width": 512
+    },
+    {
+      "bytes": 39036,
+      "expected_depth": 8,
+      "expected_height": 200,
+      "expected_mode": 3,
+      "expected_width": 200,
+      "file": "adjustment_clipping.psd",
+      "groups": 0,
+      "height": 200,
+      "hidden_layers": 0,
+      "kinds": {
+        "adjustment": 5,
+        "raster": 2
+      },
+      "layer_count": 7,
+      "layer_names": [
+        "Gradient Fill 1",
+        "Gradient Fill 2",
+        "Curves 1",
+        "Curves 1 copy",
+        "Curves 2",
+        "Curves 3",
+        "Curves 4"
+      ],
+      "layers_with_image": 2,
+      "layers_with_mask": 3,
+      "median_ms": 0.183,
+      "outcome": "ok",
+      "resolution": 72,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 200,
+        "id": "adjustment_clipping",
+        "mode": 3,
+        "sha256": "7dc81242cc78a22cf11a9b587e335299235de37e29b869a7bbb37c6ad7bf29d8",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/adjustments/adjustment_clipping.psd",
+        "width": 200
+      },
+      "total_layer_pixels": 49216,
+      "trials_ms": [
+        0.194,
+        0.189,
+        0.183,
+        0.18,
+        0.182
+      ],
+      "width": 200
+    },
+    {
+      "bytes": 563641,
+      "expected_depth": 8,
+      "expected_height": 1061,
+      "expected_mode": 3,
+      "expected_width": 1154,
+      "file": "artboard.psd",
+      "groups": 1,
+      "height": 1061,
+      "hidden_layers": 0,
+      "kinds": {
+        "group": 1,
+        "raster": 2,
+        "text": 1
+      },
+      "layer_count": 4,
+      "layer_names": [
+        "Layer 0",
+        "First Artboard",
+        "border",
+        "Artboard 1"
+      ],
+      "layers_with_image": 3,
+      "layers_with_mask": 0,
+      "median_ms": 9.306,
+      "outcome": "ok",
+      "resolution": 299.9999694824219,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 1061,
+        "id": "artboard",
+        "mode": 3,
+        "sha256": "86d3ccc572cfeec57b271467ba103fb9e32c4f33351276abbf4f962913072b81",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/artboard.psd",
+        "width": 1154
+      },
+      "total_layer_pixels": 4157548,
+      "trials_ms": [
+        10.093,
+        10.136,
+        9.08,
+        9.306,
+        9.02
+      ],
+      "width": 1154
+    },
+    {
+      "bytes": 173476,
+      "expected_depth": 8,
+      "expected_height": 512,
+      "expected_mode": 3,
+      "expected_width": 512,
+      "file": "blend-and-clipping.psd",
+      "groups": 0,
+      "height": 512,
+      "hidden_layers": 0,
+      "kinds": {
+        "raster": 1,
+        "text": 4,
+        "vector": 8
+      },
+      "layer_count": 13,
+      "layer_names": [
+        "Background",
+        "Rectangle 1",
+        "Rectangle 2",
+        "clipping",
+        "Rectangle 1 copy",
+        "Rectangle 2 copy",
+        "interior clipping",
+        "Rectangle 1 copy 2",
+        "Rectangle 2 copy 2",
+        "none",
+        "Rectangle 1 copy 3",
+        "Rectangle 2 copy 3",
+        "interior"
+      ],
+      "layers_with_image": 13,
+      "layers_with_mask": 0,
+      "median_ms": 1.857,
+      "outcome": "ok",
+      "resolution": 150,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 512,
+        "id": "blend-and-clipping",
+        "mode": 3,
+        "sha256": "3bf2015eeb25319fd365711f9b5ea52bf1099f7f767dd1bea47d08283cc0eaa8",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/blend-and-clipping.psd",
+        "width": 512
+      },
+      "total_layer_pixels": 371026,
+      "trials_ms": [
+        1.794,
+        1.857,
+        1.776,
+        1.869,
+        2.226
+      ],
+      "width": 512
+    },
+    {
+      "bytes": 299567,
+      "expected_depth": 8,
+      "expected_height": 200,
+      "expected_mode": 3,
+      "expected_width": 200,
+      "file": "brightnesscontrast_rgb.psd",
+      "groups": 2,
+      "height": 200,
+      "hidden_layers": 0,
+      "kinds": {
+        "adjustment": 4,
+        "group": 2,
+        "raster": 9
+      },
+      "layer_count": 15,
+      "layer_names": [
+        "orion",
+        "Layer 1",
+        "Layer 8 copy",
+        "Layer 8 copy 2",
+        "Layer 8 copy 3",
+        "color palettes",
+        "Layer 2",
+        "Layer 3",
+        "Layer 4",
+        "Layer 5",
+        "masks",
+        "Brightness/Contrast 1",
+        "Brightness/Contrast 2",
+        "Brightness/Contrast 3",
+        "Brightness/Contrast 4"
+      ],
+      "layers_with_image": 5,
+      "layers_with_mask": 8,
+      "median_ms": 0.281,
+      "outcome": "ok",
+      "resolution": 72,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 200,
+        "id": "brightnesscontrast_rgb",
+        "mode": 3,
+        "sha256": "bc2e1771b28268b101b6f50fe4f71444f54d170266de4b5bfb0244e47a9a8df2",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/adjustments/brightnesscontrast_rgb.psd",
+        "width": 200
+      },
+      "total_layer_pixels": 49048,
+      "trials_ms": [
+        0.288,
+        0.553,
+        0.281,
+        0.269,
+        0.261
+      ],
+      "width": 200
+    },
+    {
+      "bytes": 95259,
+      "expected_depth": 8,
+      "expected_height": 200,
+      "expected_mode": 3,
+      "expected_width": 360,
+      "file": "clipping-mask.psd",
+      "groups": 2,
+      "height": 200,
+      "hidden_layers": 0,
+      "kinds": {
+        "group": 2,
+        "raster": 2,
+        "vector": 3
+      },
+      "layer_count": 7,
+      "layer_names": [
+        "Background",
+        "Shape 3",
+        "Shape 4",
+        "Group 1",
+        "Shape 1",
+        "Shape 2",
+        "Group 2"
+      ],
+      "layers_with_image": 5,
+      "layers_with_mask": 0,
+      "median_ms": 0.498,
+      "outcome": "ok",
+      "resolution": 71.99998474121094,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 200,
+        "id": "clipping-mask",
+        "mode": 3,
+        "sha256": "0a44262635e68fe2c6823eed6cb840ddc43b9d2620c8d6948e1aae81291ac55a",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/clipping-mask.psd",
+        "width": 360
+      },
+      "total_layer_pixels": 124171,
+      "trials_ms": [
+        0.593,
+        0.513,
+        0.498,
+        0.493,
+        0.486
+      ],
+      "width": 360
+    },
+    {
+      "bytes": 291957,
+      "expected_depth": 8,
+      "expected_height": 200,
+      "expected_mode": 3,
+      "expected_width": 200,
+      "file": "curves_rgb.psd",
+      "groups": 2,
+      "height": 200,
+      "hidden_layers": 0,
+      "kinds": {
+        "adjustment": 4,
+        "group": 2,
+        "raster": 9
+      },
+      "layer_count": 15,
+      "layer_names": [
+        "orion",
+        "Layer 1",
+        "Layer 8 copy",
+        "Layer 8 copy 2",
+        "Layer 8 copy 3",
+        "color palettes",
+        "Layer 2",
+        "Layer 3",
+        "Layer 4",
+        "Layer 5",
+        "masks",
+        "Curves 2",
+        "Curves 1",
+        "Curves 3",
+        "Curves 4"
+      ],
+      "layers_with_image": 5,
+      "layers_with_mask": 8,
+      "median_ms": 0.258,
+      "outcome": "ok",
+      "resolution": 72,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 200,
+        "id": "curves_rgb",
+        "mode": 3,
+        "sha256": "ca20254c47a9fcc0029caa81f7ac7e197ff3657808332c22b75e23920fd040bb",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/adjustments/curves_rgb.psd",
+        "width": 200
+      },
+      "total_layer_pixels": 49048,
+      "trials_ms": [
+        0.258,
+        0.257,
+        0.254,
+        0.306,
+        0.263
+      ],
+      "width": 200
+    },
+    {
+      "bytes": 280352,
+      "expected_depth": 8,
+      "expected_height": 200,
+      "expected_mode": 3,
+      "expected_width": 200,
+      "file": "exposure_rgb.psd",
+      "groups": 2,
+      "height": 200,
+      "hidden_layers": 0,
+      "kinds": {
+        "adjustment": 4,
+        "group": 2,
+        "raster": 9
+      },
+      "layer_count": 15,
+      "layer_names": [
+        "orion",
+        "Layer 1",
+        "Layer 8 copy",
+        "Layer 8 copy 2",
+        "Layer 8 copy 3",
+        "color palettes",
+        "Layer 2",
+        "Layer 3",
+        "Layer 4",
+        "Layer 5",
+        "masks",
+        "Exposure 1",
+        "Exposure 2",
+        "Exposure 3",
+        "Exposure 4"
+      ],
+      "layers_with_image": 5,
+      "layers_with_mask": 8,
+      "median_ms": 0.278,
+      "outcome": "ok",
+      "resolution": 72,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 200,
+        "id": "exposure_rgb",
+        "mode": 3,
+        "sha256": "3e188d416aa2608fc22e34ef274787d58dd4172510760dcef3cbc8c470607379",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/adjustments/exposure_rgb.psd",
+        "width": 200
+      },
+      "total_layer_pixels": 49048,
+      "trials_ms": [
+        0.436,
+        0.517,
+        0.278,
+        0.263,
+        0.259
+      ],
+      "width": 200
+    },
+    {
+      "bytes": 292084,
+      "expected_depth": 8,
+      "expected_height": 200,
+      "expected_mode": 3,
+      "expected_width": 200,
+      "file": "huesaturation_rgb.psd",
+      "groups": 1,
+      "height": 200,
+      "hidden_layers": 0,
+      "kinds": {
+        "adjustment": 4,
+        "group": 1,
+        "raster": 5
+      },
+      "layer_count": 10,
+      "layer_names": [
+        "orion",
+        "Layer 8",
+        "Layer 8 copy",
+        "Layer 8 copy 2",
+        "Layer 8 copy 3",
+        "color palettes",
+        "Hue/Saturation 2",
+        "Hue/Saturation 3",
+        "Hue/Saturation 4",
+        "Hue/Saturation 1"
+      ],
+      "layers_with_image": 5,
+      "layers_with_mask": 4,
+      "median_ms": 0.217,
+      "outcome": "ok",
+      "resolution": 72,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 200,
+        "id": "huesaturation_rgb",
+        "mode": 3,
+        "sha256": "2c81966b5f43f48ea0596ee02b41a18eff3db92e3a9a54c83769e561f018f55d",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/adjustments/huesaturation_rgb.psd",
+        "width": 200
+      },
+      "total_layer_pixels": 49048,
+      "trials_ms": [
+        0.217,
+        0.225,
+        0.214,
+        0.269,
+        0.213
+      ],
+      "width": 200
+    },
+    {
+      "bytes": 279000,
+      "expected_depth": 8,
+      "expected_height": 200,
+      "expected_mode": 3,
+      "expected_width": 200,
+      "file": "invert_rgb.psd",
+      "groups": 0,
+      "height": 200,
+      "hidden_layers": 0,
+      "kinds": {
+        "adjustment": 1,
+        "raster": 1
+      },
+      "layer_count": 2,
+      "layer_names": [
+        "orion",
+        "Invert 1"
+      ],
+      "layers_with_image": 1,
+      "layers_with_mask": 1,
+      "median_ms": 0.09,
+      "outcome": "ok",
+      "resolution": 72,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 200,
+        "id": "invert_rgb",
+        "mode": 3,
+        "sha256": "6a48998f4d0c970b973eab4d465997f8fe7183f1d757013089a3144c124152a4",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/adjustments/invert_rgb.psd",
+        "width": 200
+      },
+      "total_layer_pixels": 43248,
+      "trials_ms": [
+        0.09,
+        0.091,
+        0.09,
+        0.094,
+        0.09
+      ],
+      "width": 200
+    },
+    {
+      "bytes": 283764,
+      "expected_depth": 8,
+      "expected_height": 200,
+      "expected_mode": 3,
+      "expected_width": 200,
+      "file": "levels_rgb.psd",
+      "groups": 2,
+      "height": 200,
+      "hidden_layers": 0,
+      "kinds": {
+        "adjustment": 4,
+        "group": 2,
+        "raster": 9
+      },
+      "layer_count": 15,
+      "layer_names": [
+        "orion",
+        "Layer 1",
+        "Layer 8 copy",
+        "Layer 8 copy 2",
+        "Layer 8 copy 3",
+        "color palettes",
+        "Layer 2",
+        "Layer 3",
+        "Layer 4",
+        "Layer 5",
+        "masks",
+        "Levels 4",
+        "Levels 3",
+        "Levels 2",
+        "Levels 1"
+      ],
+      "layers_with_image": 5,
+      "layers_with_mask": 8,
+      "median_ms": 0.254,
+      "outcome": "ok",
+      "resolution": 72,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 200,
+        "id": "levels_rgb",
+        "mode": 3,
+        "sha256": "7c6a8e94a97b66d554748ad09be068a6dcbe3cd8d56ea3809eb231a8168905df",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/adjustments/levels_rgb.psd",
+        "width": 200
+      },
+      "total_layer_pixels": 49048,
+      "trials_ms": [
+        0.255,
+        0.256,
+        0.254,
+        0.253,
+        0.252
+      ],
+      "width": 200
+    },
+    {
+      "bytes": 694395,
+      "expected_depth": 8,
+      "expected_height": 1394,
+      "expected_mode": 3,
+      "expected_width": 640,
+      "file": "masks.psd",
+      "groups": 3,
+      "height": 1394,
+      "hidden_layers": 2,
+      "kinds": {
+        "group": 3,
+        "raster": 2,
+        "text": 6,
+        "vector": 11
+      },
+      "layer_count": 22,
+      "layer_names": [
+        "background",
+        "Color Fill 1",
+        "Rectangle 1",
+        "replaced",
+        "divider",
+        "replaced",
+        "email",
+        "twitter",
+        "linkedin",
+        "facebook",
+        "Social",
+        "Footer",
+        "Rounded Rectangle 3 copy",
+        "replaced",
+        "Rounded Rectangle 3",
+        "replaced",
+        "text replaced",
+        "Rectangle 2",
+        "sign in",
+        "thin arrow",
+        "thick arrow",
+        "Header"
+      ],
+      "layers_with_image": 19,
+      "layers_with_mask": 0,
+      "median_ms": 7.088,
+      "outcome": "ok",
+      "resolution": 72,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 1394,
+        "id": "masks",
+        "mode": 3,
+        "sha256": "8cd1a0d53274436e79662a96d0f8d020a73df0626cf7921429047a6fe7bf0d07",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/masks.psd",
+        "width": 640
+      },
+      "total_layer_pixels": 2386834,
+      "trials_ms": [
+        7.228,
+        7.289,
+        7.088,
+        6.52,
+        6.738
+      ],
+      "width": 640
+    },
+    {
+      "bytes": 23424,
+      "expected_depth": 8,
+      "expected_height": 32,
+      "expected_mode": 3,
+      "expected_width": 32,
+      "file": "opacity-fill.psd",
+      "groups": 0,
+      "height": 32,
+      "hidden_layers": 0,
+      "kinds": {
+        "raster": 1
+      },
+      "layer_count": 1,
+      "layer_names": [
+        "Color Fill 1"
+      ],
+      "layers_with_image": 1,
+      "layers_with_mask": 0,
+      "median_ms": 0.013,
+      "outcome": "ok",
+      "resolution": 72,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 32,
+        "id": "opacity-fill",
+        "mode": 3,
+        "sha256": "b3568a8c6491d2da4b9e2aa8c6842b443c09b51aca6ffe44bcbfcc2ae17189ef",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/opacity-fill.psd",
+        "width": 32
+      },
+      "total_layer_pixels": 1024,
+      "trials_ms": [
+        0.015,
+        0.014,
+        0.013,
+        0.013,
+        0.013
+      ],
+      "width": 32
+    },
+    {
+      "bytes": 426771,
+      "expected_depth": 8,
+      "expected_height": 256,
+      "expected_mode": 3,
+      "expected_width": 256,
+      "file": "patterns.psd",
+      "groups": 0,
+      "height": 256,
+      "hidden_layers": 0,
+      "kinds": {
+        "raster": 1,
+        "vector": 12
+      },
+      "layer_count": 13,
+      "layer_names": [
+        "Background",
+        "Rectangle 1",
+        "Rectangle 1 copy",
+        "Rectangle 1 copy 2",
+        "Rectangle 1 copy 3",
+        "Rectangle 1 copy 4",
+        "Rectangle 1 copy 5",
+        "Rectangle 1 copy 6",
+        "Rectangle 1 copy 7",
+        "Rectangle 1 copy 8",
+        "Rectangle 1 copy 9",
+        "Rectangle 1 copy 10",
+        "Rectangle 1 copy 11"
+      ],
+      "layers_with_image": 13,
+      "layers_with_mask": 0,
+      "median_ms": 0.948,
+      "outcome": "ok",
+      "resolution": 150,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 256,
+        "id": "patterns",
+        "mode": 3,
+        "sha256": "8624d62d1d2a94eff2119a08621e02e0d8513db4da0b24e9939e2a9feffb5841",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/patterns.psd",
+        "width": 256
+      },
+      "total_layer_pixels": 108748,
+      "trials_ms": [
+        0.948,
+        0.957,
+        0.936,
+        0.929,
+        1.049
+      ],
+      "width": 256
+    },
+    {
+      "bytes": 1258678,
+      "error": "PSDError: Only 8-bit and 16-bit Photoshop files can be imported.",
+      "expected_depth": 32,
+      "expected_height": 300,
+      "expected_mode": 3,
+      "expected_width": 300,
+      "file": "pen-text.psd",
+      "groups": 0,
+      "hidden_layers": 0,
+      "kinds": {},
+      "layer_count": 0,
+      "layer_names": [],
+      "layers_with_image": 0,
+      "layers_with_mask": 0,
+      "median_ms": 0,
+      "outcome": "failed",
+      "sha256_verified": true,
+      "source": {
+        "depth": 32,
+        "height": 300,
+        "id": "pen-text",
+        "mode": 3,
+        "sha256": "83514b47cb106a79bc1d676dfd851be372d315f6ba209a943cb7add03f242aa4",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/pen-text.psd",
+        "width": 300
+      },
+      "total_layer_pixels": 0,
+      "trials_ms": [
+        0.001,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "bytes": 114796,
+      "expected_depth": 8,
+      "expected_height": 256,
+      "expected_mode": 3,
+      "expected_width": 256,
+      "file": "placedLayer.psd",
+      "groups": 0,
+      "height": 256,
+      "hidden_layers": 0,
+      "kinds": {
+        "raster": 1,
+        "smartObject": 3
+      },
+      "layer_count": 4,
+      "layer_names": [
+        "Background",
+        "linked-png",
+        "linked-psd",
+        "embedded-png"
+      ],
+      "layers_with_image": 4,
+      "layers_with_mask": 0,
+      "median_ms": 0.319,
+      "outcome": "ok",
+      "resolution": 144,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 256,
+        "id": "placedLayer",
+        "mode": 3,
+        "sha256": "69ea01bf88cb85c48d3a78c3bb9e06ae141c9c9fc6a88267eae95c315e16180e",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/placedLayer.psd",
+        "width": 256
+      },
+      "total_layer_pixels": 95948,
+      "trials_ms": [
+        0.317,
+        0.367,
+        0.329,
+        0.319,
+        0.311
+      ],
+      "width": 256
+    },
+    {
+      "bytes": 37746,
+      "expected_depth": 8,
+      "expected_height": 100,
+      "expected_mode": 3,
+      "expected_width": 100,
+      "file": "semi-transparent-layers.psd",
+      "groups": 1,
+      "height": 100,
+      "hidden_layers": 0,
+      "kinds": {
+        "group": 1,
+        "raster": 3
+      },
+      "layer_count": 4,
+      "layer_names": [
+        "Background",
+        "Rectangle 1",
+        "Layer 1",
+        "grp1"
+      ],
+      "layers_with_image": 3,
+      "layers_with_mask": 0,
+      "median_ms": 0.077,
+      "outcome": "ok",
+      "resolution": 300,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 100,
+        "id": "semi-transparent-layers",
+        "mode": 3,
+        "sha256": "2d190efddf648408ad0115852f8a029eec44de10bd29f6ff222aaa574cc31bc1",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/semi-transparent-layers.psd",
+        "width": 100
+      },
+      "total_layer_pixels": 20880,
+      "trials_ms": [
+        0.079,
+        0.078,
+        0.077,
+        0.077,
+        0.077
+      ],
+      "width": 100
+    },
+    {
+      "bytes": 68968,
+      "expected_depth": 8,
+      "expected_height": 16,
+      "expected_mode": 3,
+      "expected_width": 16,
+      "file": "smart-object-v8.psd",
+      "groups": 0,
+      "height": 16,
+      "hidden_layers": 0,
+      "kinds": {
+        "raster": 1,
+        "smartObject": 1
+      },
+      "layer_count": 2,
+      "layer_names": [
+        "Background",
+        "src"
+      ],
+      "layers_with_image": 2,
+      "layers_with_mask": 0,
+      "median_ms": 0.015,
+      "outcome": "ok",
+      "resolution": 72,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 16,
+        "id": "smart-object-v8",
+        "mode": 3,
+        "sha256": "7952b3052b262510a0984ab2dbd2af08b02dcd989ab5fbf0307b0e676ae6e9b5",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/smart-object-v8.psd",
+        "width": 16
+      },
+      "total_layer_pixels": 320,
+      "trials_ms": [
+        0.015,
+        0.017,
+        0.015,
+        0.015,
+        0.014
+      ],
+      "width": 16
+    },
+    {
+      "bytes": 30534,
+      "expected_depth": 8,
+      "expected_height": 100,
+      "expected_mode": 3,
+      "expected_width": 100,
+      "file": "stroke-center.psd",
+      "groups": 0,
+      "height": 100,
+      "hidden_layers": 0,
+      "kinds": {
+        "raster": 1,
+        "vector": 1
+      },
+      "layer_count": 2,
+      "layer_names": [
+        "Background",
+        "Rectangle 1"
+      ],
+      "layers_with_image": 2,
+      "layers_with_mask": 0,
+      "median_ms": 0.045,
+      "outcome": "ok",
+      "resolution": 72,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 100,
+        "id": "stroke-center",
+        "mode": 3,
+        "sha256": "9dd230f2ab0bd34a47da0cc4410890adfa650c509fa1f4c7f5624146c698f924",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/stroke-center.psd",
+        "width": 100
+      },
+      "total_layer_pixels": 12704,
+      "trials_ms": [
+        0.046,
+        0.046,
+        0.045,
+        0.045,
+        0.045
+      ],
+      "width": 100
+    },
+    {
+      "bytes": 93949,
+      "expected_depth": 8,
+      "expected_height": 400,
+      "expected_mode": 3,
+      "expected_width": 400,
+      "file": "text.psd",
+      "groups": 0,
+      "height": 400,
+      "hidden_layers": 0,
+      "kinds": {
+        "raster": 1,
+        "text": 1
+      },
+      "layer_count": 2,
+      "layer_names": [
+        "Background",
+        "Line 1 Line 2 Line 3 and text"
+      ],
+      "layers_with_image": 2,
+      "layers_with_mask": 0,
+      "median_ms": 0.455,
+      "outcome": "ok",
+      "resolution": 72,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 400,
+        "id": "text",
+        "mode": 3,
+        "sha256": "eb40ec54a5f270913463bcc847be65672ce6fff0d0d56288725f58e299e00f1c",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/text.psd",
+        "width": 400
+      },
+      "total_layer_pixels": 163485,
+      "trials_ms": [
+        0.458,
+        0.456,
+        0.455,
+        0.442,
+        0.444
+      ],
+      "width": 400
+    },
+    {
+      "bytes": 188772,
+      "expected_depth": 8,
+      "expected_height": 200,
+      "expected_mode": 3,
+      "expected_width": 200,
+      "file": "threshold_rgb.psd",
+      "groups": 1,
+      "height": 200,
+      "hidden_layers": 0,
+      "kinds": {
+        "adjustment": 4,
+        "group": 1,
+        "raster": 5
+      },
+      "layer_count": 10,
+      "layer_names": [
+        "orion",
+        "Layer 8",
+        "Layer 8 copy",
+        "Layer 8 copy 2",
+        "Layer 8 copy 3",
+        "color palettes",
+        "Threshold 1",
+        "Threshold 2",
+        "Threshold 3",
+        "Threshold 4"
+      ],
+      "layers_with_image": 5,
+      "layers_with_mask": 4,
+      "median_ms": 0.2,
+      "outcome": "ok",
+      "resolution": 72,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 200,
+        "id": "threshold_rgb",
+        "mode": 3,
+        "sha256": "d61e095b3bf816a39eac075243ca0cadeb1922411b14db13c3fda598b741c5f0",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/adjustments/threshold_rgb.psd",
+        "width": 200
+      },
+      "total_layer_pixels": 49048,
+      "trials_ms": [
+        0.2,
+        0.201,
+        0.196,
+        0.195,
+        0.2
+      ],
+      "width": 200
+    },
+    {
+      "bytes": 2912,
+      "expected_depth": 8,
+      "expected_height": 40,
+      "expected_mode": 3,
+      "expected_width": 40,
+      "file": "transparentbg-gimp.psd",
+      "groups": 0,
+      "height": 40,
+      "hidden_layers": 0,
+      "kinds": {
+        "raster": 1
+      },
+      "layer_count": 1,
+      "layer_names": [
+        "\u0424\u043e\u043d"
+      ],
+      "layers_with_image": 1,
+      "layers_with_mask": 0,
+      "median_ms": 0.012,
+      "outcome": "ok",
+      "resolution": 72,
+      "sha256_verified": true,
+      "source": {
+        "depth": 8,
+        "height": 40,
+        "id": "transparentbg-gimp",
+        "mode": 3,
+        "sha256": "9c700d3e7ad0429ac3ea83a40bb02f364a3d4e7713e7d608e23a8e03014d3b9c",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/transparentbg-gimp.psd",
+        "width": 40
+      },
+      "total_layer_pixels": 1600,
+      "trials_ms": [
+        0.013,
+        0.012,
+        0.012,
+        0.011,
+        0.012
+      ],
+      "width": 40
+    },
+    {
+      "bytes": 223718,
+      "error": "PSDError: Only 8-bit and 16-bit Photoshop files can be imported.",
+      "expected_depth": 32,
+      "expected_height": 150,
+      "expected_mode": 3,
+      "expected_width": 100,
+      "file": "vector-mask.psd",
+      "groups": 0,
+      "hidden_layers": 0,
+      "kinds": {},
+      "layer_count": 0,
+      "layer_names": [],
+      "layers_with_image": 0,
+      "layers_with_mask": 0,
+      "median_ms": 0,
+      "outcome": "failed",
+      "sha256_verified": true,
+      "source": {
+        "depth": 32,
+        "height": 150,
+        "id": "vector-mask",
+        "mode": 3,
+        "sha256": "e0dd21d3325a42cd81c6abc17a4fdc283101eca0ba306f852fe8bc167926d502",
+        "source": "https://raw.githubusercontent.com/psd-tools/psd-tools/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/vector-mask.psd",
+        "width": 100
+      },
+      "total_layer_pixels": 0,
+      "trials_ms": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "sources_json": "sources.json (26 entries, psd-tools fixtures)",
+  "trials_per_file": 5,
+  "upstream": {
+    "commit": "cabf6f4beb7b8f447ad19791139629da1f31a6fd",
+    "decoder_entry": "PSDReader.read(_ data: Data, remainingPixels:) -> PSDDocument",
+    "repo": "https://github.com/robbietilton/Compositor",
+    "scope": "inner decoder only (PSDReader + PSDChannelCoder + PSDTypes + PSDEffects + PSDText.parse + PSDVector + CMYK); no PSDDocumentBuilder, no ImageLayer conversion, no app UI"
+  }
+}

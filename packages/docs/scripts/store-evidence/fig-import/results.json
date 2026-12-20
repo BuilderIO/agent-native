@@ -1,0 +1,962 @@
+{
+  "utc": "2026-12-19T20:15:26.561Z",
+  "browser": "159.0.8154.6",
+  "cpu": "Apple M4 Max",
+  "files": [
+    {
+      "name": "slots.fig",
+      "bytes": 45710,
+      "sha256": "5d3c0855b44db5552c8ac801225062b5f4d88bed08fc7e1a72b829cbb00b29a6",
+      "trials": [
+        {
+          "i": 0,
+          "OpenPencil": {
+            "ms": 46.59999990463257,
+            "pages": [
+              "Page 1",
+              "Slots fixture"
+            ],
+            "nodes": 100
+          },
+          "FigCraft": {
+            "ms": 70.90000009536743,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 0,
+                "layers": 96,
+                "name": "Untitled",
+                "pages": 2
+              },
+              "warnings": [
+                "non-default slot settings are not represented and were skipped",
+                "preferred slot component keys cannot be resolved to file nodes and were skipped"
+              ]
+            }
+          }
+        },
+        {
+          "i": 1,
+          "FigCraft": {
+            "ms": 56.10000002384186,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 0,
+                "layers": 96,
+                "name": "Untitled",
+                "pages": 2
+              },
+              "warnings": [
+                "non-default slot settings are not represented and were skipped",
+                "preferred slot component keys cannot be resolved to file nodes and were skipped"
+              ]
+            }
+          },
+          "OpenPencil": {
+            "ms": 45.699999928474426,
+            "pages": [
+              "Page 1",
+              "Slots fixture"
+            ],
+            "nodes": 100
+          }
+        },
+        {
+          "i": 2,
+          "OpenPencil": {
+            "ms": 29.399999976158142,
+            "pages": [
+              "Page 1",
+              "Slots fixture"
+            ],
+            "nodes": 100
+          },
+          "FigCraft": {
+            "ms": 35.60000002384186,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 0,
+                "layers": 96,
+                "name": "Untitled",
+                "pages": 2
+              },
+              "warnings": [
+                "non-default slot settings are not represented and were skipped",
+                "preferred slot component keys cannot be resolved to file nodes and were skipped"
+              ]
+            }
+          }
+        },
+        {
+          "i": 3,
+          "FigCraft": {
+            "ms": 36.10000002384186,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 0,
+                "layers": 96,
+                "name": "Untitled",
+                "pages": 2
+              },
+              "warnings": [
+                "non-default slot settings are not represented and were skipped",
+                "preferred slot component keys cannot be resolved to file nodes and were skipped"
+              ]
+            }
+          },
+          "OpenPencil": {
+            "ms": 43.299999952316284,
+            "pages": [
+              "Page 1",
+              "Slots fixture"
+            ],
+            "nodes": 100
+          }
+        },
+        {
+          "i": 4,
+          "OpenPencil": {
+            "ms": 28.199999928474426,
+            "pages": [
+              "Page 1",
+              "Slots fixture"
+            ],
+            "nodes": 100
+          },
+          "FigCraft": {
+            "ms": 36,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 0,
+                "layers": 96,
+                "name": "Untitled",
+                "pages": 2
+              },
+              "warnings": [
+                "non-default slot settings are not represented and were skipped",
+                "preferred slot component keys cannot be resolved to file nodes and were skipped"
+              ]
+            }
+          }
+        },
+        {
+          "i": 5,
+          "FigCraft": {
+            "ms": 45.799999952316284,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 0,
+                "layers": 96,
+                "name": "Untitled",
+                "pages": 2
+              },
+              "warnings": [
+                "non-default slot settings are not represented and were skipped",
+                "preferred slot component keys cannot be resolved to file nodes and were skipped"
+              ]
+            }
+          },
+          "OpenPencil": {
+            "ms": 45.799999952316284,
+            "pages": [
+              "Page 1",
+              "Slots fixture"
+            ],
+            "nodes": 100
+          }
+        },
+        {
+          "i": 6,
+          "OpenPencil": {
+            "ms": 28.899999976158142,
+            "pages": [
+              "Page 1",
+              "Slots fixture"
+            ],
+            "nodes": 100
+          },
+          "FigCraft": {
+            "ms": 35,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 0,
+                "layers": 96,
+                "name": "Untitled",
+                "pages": 2
+              },
+              "warnings": [
+                "non-default slot settings are not represented and were skipped",
+                "preferred slot component keys cannot be resolved to file nodes and were skipped"
+              ]
+            }
+          }
+        },
+        {
+          "i": 7,
+          "FigCraft": {
+            "ms": 40.199999928474426,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 0,
+                "layers": 96,
+                "name": "Untitled",
+                "pages": 2
+              },
+              "warnings": [
+                "non-default slot settings are not represented and were skipped",
+                "preferred slot component keys cannot be resolved to file nodes and were skipped"
+              ]
+            }
+          },
+          "OpenPencil": {
+            "ms": 39.700000047683716,
+            "pages": [
+              "Page 1",
+              "Slots fixture"
+            ],
+            "nodes": 100
+          }
+        },
+        {
+          "i": 8,
+          "OpenPencil": {
+            "ms": 28.5,
+            "pages": [
+              "Page 1",
+              "Slots fixture"
+            ],
+            "nodes": 100
+          },
+          "FigCraft": {
+            "ms": 32.799999952316284,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 0,
+                "layers": 96,
+                "name": "Untitled",
+                "pages": 2
+              },
+              "warnings": [
+                "non-default slot settings are not represented and were skipped",
+                "preferred slot component keys cannot be resolved to file nodes and were skipped"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "circle-text.fig",
+      "bytes": 155324,
+      "sha256": "23fd94a2593021ca996d96ebe33701aca0831936299f2b2da6819f3709f6136a",
+      "trials": [
+        {
+          "i": 0,
+          "OpenPencil": {
+            "ms": 19.699999928474426,
+            "pages": [
+              "Page 1"
+            ],
+            "nodes": 8
+          },
+          "FigCraft": {
+            "ms": 67.39999997615814,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 0,
+                "layers": 5,
+                "name": "ArnoWithCircleText",
+                "pages": 1
+              },
+              "warnings": [
+                "style settings of some vector segments aren't supported; those segments use the layer's stroke",
+                "text path uses unsupported vertical placement; text imports off its path"
+              ]
+            }
+          }
+        },
+        {
+          "i": 1,
+          "FigCraft": {
+            "ms": 58.799999952316284,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 0,
+                "layers": 5,
+                "name": "ArnoWithCircleText",
+                "pages": 1
+              },
+              "warnings": [
+                "style settings of some vector segments aren't supported; those segments use the layer's stroke",
+                "text path uses unsupported vertical placement; text imports off its path"
+              ]
+            }
+          },
+          "OpenPencil": {
+            "ms": 33.800000071525574,
+            "pages": [
+              "Page 1"
+            ],
+            "nodes": 8
+          }
+        },
+        {
+          "i": 2,
+          "OpenPencil": {
+            "ms": 18.200000047683716,
+            "pages": [
+              "Page 1"
+            ],
+            "nodes": 8
+          },
+          "FigCraft": {
+            "ms": 55.200000047683716,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 0,
+                "layers": 5,
+                "name": "ArnoWithCircleText",
+                "pages": 1
+              },
+              "warnings": [
+                "style settings of some vector segments aren't supported; those segments use the layer's stroke",
+                "text path uses unsupported vertical placement; text imports off its path"
+              ]
+            }
+          }
+        },
+        {
+          "i": 3,
+          "FigCraft": {
+            "ms": 62.699999928474426,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 0,
+                "layers": 5,
+                "name": "ArnoWithCircleText",
+                "pages": 1
+              },
+              "warnings": [
+                "style settings of some vector segments aren't supported; those segments use the layer's stroke",
+                "text path uses unsupported vertical placement; text imports off its path"
+              ]
+            }
+          },
+          "OpenPencil": {
+            "ms": 32,
+            "pages": [
+              "Page 1"
+            ],
+            "nodes": 8
+          }
+        },
+        {
+          "i": 4,
+          "OpenPencil": {
+            "ms": 18.100000023841858,
+            "pages": [
+              "Page 1"
+            ],
+            "nodes": 8
+          },
+          "FigCraft": {
+            "ms": 53.09999990463257,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 0,
+                "layers": 5,
+                "name": "ArnoWithCircleText",
+                "pages": 1
+              },
+              "warnings": [
+                "style settings of some vector segments aren't supported; those segments use the layer's stroke",
+                "text path uses unsupported vertical placement; text imports off its path"
+              ]
+            }
+          }
+        },
+        {
+          "i": 5,
+          "FigCraft": {
+            "ms": 63.199999928474426,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 0,
+                "layers": 5,
+                "name": "ArnoWithCircleText",
+                "pages": 1
+              },
+              "warnings": [
+                "style settings of some vector segments aren't supported; those segments use the layer's stroke",
+                "text path uses unsupported vertical placement; text imports off its path"
+              ]
+            }
+          },
+          "OpenPencil": {
+            "ms": 33.60000002384186,
+            "pages": [
+              "Page 1"
+            ],
+            "nodes": 8
+          }
+        },
+        {
+          "i": 6,
+          "OpenPencil": {
+            "ms": 18.299999952316284,
+            "pages": [
+              "Page 1"
+            ],
+            "nodes": 8
+          },
+          "FigCraft": {
+            "ms": 53.200000047683716,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 0,
+                "layers": 5,
+                "name": "ArnoWithCircleText",
+                "pages": 1
+              },
+              "warnings": [
+                "style settings of some vector segments aren't supported; those segments use the layer's stroke",
+                "text path uses unsupported vertical placement; text imports off its path"
+              ]
+            }
+          }
+        },
+        {
+          "i": 7,
+          "FigCraft": {
+            "ms": 66.5,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 0,
+                "layers": 5,
+                "name": "ArnoWithCircleText",
+                "pages": 1
+              },
+              "warnings": [
+                "style settings of some vector segments aren't supported; those segments use the layer's stroke",
+                "text path uses unsupported vertical placement; text imports off its path"
+              ]
+            }
+          },
+          "OpenPencil": {
+            "ms": 33.60000002384186,
+            "pages": [
+              "Page 1"
+            ],
+            "nodes": 8
+          }
+        },
+        {
+          "i": 8,
+          "OpenPencil": {
+            "ms": 18.199999928474426,
+            "pages": [
+              "Page 1"
+            ],
+            "nodes": 8
+          },
+          "FigCraft": {
+            "ms": 51.5,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 0,
+                "layers": 5,
+                "name": "ArnoWithCircleText",
+                "pages": 1
+              },
+              "warnings": [
+                "style settings of some vector segments aren't supported; those segments use the layer's stroke",
+                "text path uses unsupported vertical placement; text imports off its path"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "demo.fig",
+      "bytes": 295110,
+      "sha256": "08bab1969ed5557c88546a508cafb990fe1f179f4be3c0ff5d4c211d485c07d7",
+      "trials": [
+        {
+          "i": 0,
+          "OpenPencil": {
+            "ms": 101.89999997615814,
+            "pages": [
+              "Tour"
+            ],
+            "nodes": 603
+          },
+          "FigCraft": {
+            "ms": 125.89999997615814,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 4,
+                "layers": 600,
+                "name": "Untitled",
+                "pages": 1
+              },
+              "warnings": [
+                "non-default slot settings are not represented and were skipped (×2)"
+              ]
+            }
+          }
+        },
+        {
+          "i": 1,
+          "FigCraft": {
+            "ms": 110.20000004768372,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 4,
+                "layers": 600,
+                "name": "Untitled",
+                "pages": 1
+              },
+              "warnings": [
+                "non-default slot settings are not represented and were skipped (×2)"
+              ]
+            }
+          },
+          "OpenPencil": {
+            "ms": 96.89999997615814,
+            "pages": [
+              "Tour"
+            ],
+            "nodes": 603
+          }
+        },
+        {
+          "i": 2,
+          "OpenPencil": {
+            "ms": 76.30000007152557,
+            "pages": [
+              "Tour"
+            ],
+            "nodes": 603
+          },
+          "FigCraft": {
+            "ms": 98.60000002384186,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 4,
+                "layers": 600,
+                "name": "Untitled",
+                "pages": 1
+              },
+              "warnings": [
+                "non-default slot settings are not represented and were skipped (×2)"
+              ]
+            }
+          }
+        },
+        {
+          "i": 3,
+          "FigCraft": {
+            "ms": 112.89999997615814,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 4,
+                "layers": 600,
+                "name": "Untitled",
+                "pages": 1
+              },
+              "warnings": [
+                "non-default slot settings are not represented and were skipped (×2)"
+              ]
+            }
+          },
+          "OpenPencil": {
+            "ms": 89,
+            "pages": [
+              "Tour"
+            ],
+            "nodes": 603
+          }
+        },
+        {
+          "i": 4,
+          "OpenPencil": {
+            "ms": 77.10000002384186,
+            "pages": [
+              "Tour"
+            ],
+            "nodes": 603
+          },
+          "FigCraft": {
+            "ms": 167.39999997615814,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 4,
+                "layers": 600,
+                "name": "Untitled",
+                "pages": 1
+              },
+              "warnings": [
+                "non-default slot settings are not represented and were skipped (×2)"
+              ]
+            }
+          }
+        },
+        {
+          "i": 5,
+          "FigCraft": {
+            "ms": 165.10000002384186,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 4,
+                "layers": 600,
+                "name": "Untitled",
+                "pages": 1
+              },
+              "warnings": [
+                "non-default slot settings are not represented and were skipped (×2)"
+              ]
+            }
+          },
+          "OpenPencil": {
+            "ms": 88.70000004768372,
+            "pages": [
+              "Tour"
+            ],
+            "nodes": 603
+          }
+        },
+        {
+          "i": 6,
+          "OpenPencil": {
+            "ms": 77.60000002384186,
+            "pages": [
+              "Tour"
+            ],
+            "nodes": 603
+          },
+          "FigCraft": {
+            "ms": 166.20000004768372,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 4,
+                "layers": 600,
+                "name": "Untitled",
+                "pages": 1
+              },
+              "warnings": [
+                "non-default slot settings are not represented and were skipped (×2)"
+              ]
+            }
+          }
+        },
+        {
+          "i": 7,
+          "FigCraft": {
+            "ms": 176.10000002384186,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 4,
+                "layers": 600,
+                "name": "Untitled",
+                "pages": 1
+              },
+              "warnings": [
+                "non-default slot settings are not represented and were skipped (×2)"
+              ]
+            }
+          },
+          "OpenPencil": {
+            "ms": 94,
+            "pages": [
+              "Tour"
+            ],
+            "nodes": 603
+          }
+        },
+        {
+          "i": 8,
+          "OpenPencil": {
+            "ms": 77.5,
+            "pages": [
+              "Tour"
+            ],
+            "nodes": 603
+          },
+          "FigCraft": {
+            "ms": 163.70000004768372,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 4,
+                "layers": 600,
+                "name": "Untitled",
+                "pages": 1
+              },
+              "warnings": [
+                "non-default slot settings are not represented and were skipped (×2)"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "gold-preview.fig",
+      "bytes": 550091,
+      "sha256": "8e54efe5f1e11a1bf3cce669a4de8e3fa42047f4325472da2d8cd3b152c2da33",
+      "trials": [
+        {
+          "i": 0,
+          "OpenPencil": {
+            "ms": 340.8000000715256,
+            "pages": [
+              "Page 1"
+            ],
+            "nodes": 2369
+          },
+          "FigCraft": {
+            "ms": 390.6999999284744,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 3,
+                "layers": 2334,
+                "name": "Untitled",
+                "pages": 1
+              },
+              "warnings": [
+                "style settings of some vector segments aren't supported; those segments use the layer's stroke (×4)"
+              ]
+            }
+          }
+        },
+        {
+          "i": 1,
+          "FigCraft": {
+            "ms": 310.39999997615814,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 3,
+                "layers": 2334,
+                "name": "Untitled",
+                "pages": 1
+              },
+              "warnings": [
+                "style settings of some vector segments aren't supported; those segments use the layer's stroke (×4)"
+              ]
+            }
+          },
+          "OpenPencil": {
+            "ms": 411.10000002384186,
+            "pages": [
+              "Page 1"
+            ],
+            "nodes": 2369
+          }
+        },
+        {
+          "i": 2,
+          "OpenPencil": {
+            "ms": 338.6999999284744,
+            "pages": [
+              "Page 1"
+            ],
+            "nodes": 2369
+          },
+          "FigCraft": {
+            "ms": 373.2000000476837,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 3,
+                "layers": 2334,
+                "name": "Untitled",
+                "pages": 1
+              },
+              "warnings": [
+                "style settings of some vector segments aren't supported; those segments use the layer's stroke (×4)"
+              ]
+            }
+          }
+        },
+        {
+          "i": 3,
+          "FigCraft": {
+            "ms": 314.39999997615814,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 3,
+                "layers": 2334,
+                "name": "Untitled",
+                "pages": 1
+              },
+              "warnings": [
+                "style settings of some vector segments aren't supported; those segments use the layer's stroke (×4)"
+              ]
+            }
+          },
+          "OpenPencil": {
+            "ms": 411.60000002384186,
+            "pages": [
+              "Page 1"
+            ],
+            "nodes": 2369
+          }
+        },
+        {
+          "i": 4,
+          "OpenPencil": {
+            "ms": 329.7999999523163,
+            "pages": [
+              "Page 1"
+            ],
+            "nodes": 2369
+          },
+          "FigCraft": {
+            "ms": 370.89999997615814,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 3,
+                "layers": 2334,
+                "name": "Untitled",
+                "pages": 1
+              },
+              "warnings": [
+                "style settings of some vector segments aren't supported; those segments use the layer's stroke (×4)"
+              ]
+            }
+          }
+        },
+        {
+          "i": 5,
+          "FigCraft": {
+            "ms": 307.10000002384186,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 3,
+                "layers": 2334,
+                "name": "Untitled",
+                "pages": 1
+              },
+              "warnings": [
+                "style settings of some vector segments aren't supported; those segments use the layer's stroke (×4)"
+              ]
+            }
+          },
+          "OpenPencil": {
+            "ms": 409.2999999523163,
+            "pages": [
+              "Page 1"
+            ],
+            "nodes": 2369
+          }
+        },
+        {
+          "i": 6,
+          "OpenPencil": {
+            "ms": 336.89999997615814,
+            "pages": [
+              "Page 1"
+            ],
+            "nodes": 2369
+          },
+          "FigCraft": {
+            "ms": 296.5,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 3,
+                "layers": 2334,
+                "name": "Untitled",
+                "pages": 1
+              },
+              "warnings": [
+                "style settings of some vector segments aren't supported; those segments use the layer's stroke (×4)"
+              ]
+            }
+          }
+        },
+        {
+          "i": 7,
+          "FigCraft": {
+            "ms": 298.39999997615814,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 3,
+                "layers": 2334,
+                "name": "Untitled",
+                "pages": 1
+              },
+              "warnings": [
+                "style settings of some vector segments aren't supported; those segments use the layer's stroke (×4)"
+              ]
+            }
+          },
+          "OpenPencil": {
+            "ms": 409.39999997615814,
+            "pages": [
+              "Page 1"
+            ],
+            "nodes": 2369
+          }
+        },
+        {
+          "i": 8,
+          "OpenPencil": {
+            "ms": 328.2000000476837,
+            "pages": [
+              "Page 1"
+            ],
+            "nodes": 2369
+          },
+          "FigCraft": {
+            "ms": 290.60000002384186,
+            "res": {
+              "index": 1,
+              "summary": {
+                "images": 3,
+                "layers": 2334,
+                "name": "Untitled",
+                "pages": 1
+              },
+              "warnings": [
+                "style settings of some vector segments aren't supported; those segments use the layer's stroke (×4)"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

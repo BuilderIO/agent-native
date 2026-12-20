@@ -13,3 +13,14 @@ https://www.lpi.usra.edu/resources/apollo/images/print/AS11/40/5877.jpg
 https://www.lpi.usra.edu/resources/apollo/images/print/AS11/40/5878.jpg
 https://science.nasa.gov/resource/apollo-11-bootprint/
 lightcraft-compare.png — LightCraft 0.22.0 showing those two frames in Compare, with 5878 rated and picked.
+rail-figma-editor.png — Our Figma capture of the original Fern Rail ticket with SVG export settings open. The same capture appears in scripts/store-evidence/rail-ticket.
+summit-photocraft.webp and summit-photoshop.webp — Our captures of the same layered Summit document. Mountain photograph from https://www.pexels.com/photo/417173/.
+storefront-figcraft.webp and storefront-figma.webp — Our captures of the same fictional audio shop imported from a single SVG in FigCraft and Figma.
+lake-photocraft.webp and lake-photoshop.webp — Our captures of the same alpine lake photograph from https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=2700.
+curves-photocraft.webp and curves-photoshop.webp — Our captures of Curves on the same sunset photograph from https://images.pexels.com/photos/189349/pexels-photo-189349.jpeg?auto=compress&cs=tinysrgb&w=2700.
+psd/ — Photoshop and PhotoCraft exports and pixel comparisons of psd-tools fixtures. Sources and license in scripts/store-evidence/psd-import/.
+fig-files/ — Embedded previews, matched renders and difference images. See scripts/store-evidence/fig-files/manifest.json for each source and logs/ for repository licenses.
+storefront/ — Fictional Aural designs and exports. Source artwork and prompt in scripts/store-evidence/storefront/.
+psd/summit-*.webp — The separate 11-layer mountain example uses Pexels 417173. Images are reduced from large0.png and web/Summit0.png. The difference view multiplies absolute RGB differences by 100 before resizing. See scripts/store-evidence/psd-import/make-report.py for the original pixel comparison.
+night-drive-figcraft.webp and night-drive-figma.webp — Our captures of the Hero frame in OpenPencil’s public demo.fig. MIT © 2026 Danila Poyarkov and OpenPencil contributors. https://github.com/open-pencil/open-pencil/blob/2ea014df270a273389cf264b847b48e99f02f46c/public/demo.fig
+storefront/neon.webp and storefront/sonnet.webp — Independent fictional storefront designs from Gemini 4 Neon High and Claude Sonnet 5.5. SVGs and brief in scripts/store-evidence/storefront/.
