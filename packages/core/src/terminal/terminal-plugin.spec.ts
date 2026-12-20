@@ -90,26 +90,31 @@ describe("createTerminalPlugin", () => {
     expect(createPtyWebSocketServer).not.toHaveBeenCalled();
   });
 
-  it("passes the production authCheck through to the PTY server", async () => {
-    rememberEnv();
-    process.env.NODE_ENV = "production";
-    process.env.AGENT_TERMINAL_ENABLED = "true";
-    const authCheck = vi.fn(() => true);
-    const { createTerminalPlugin } = await import("./terminal-plugin.js");
-    const app = createNitroApp();
+  it.each(["production", "development"] as const)(
+    "passes the configured authCheck through to the PTY server in %s",
+    async (mode) => {
+      rememberEnv();
+      process.env.NODE_ENV = mode;
+      process.env.AGENT_TERMINAL_ENABLED = "true";
+      const authCheck = vi.fn(() => true);
+      const { createTerminalPlugin } = await import("./terminal-plugin.js");
+      const app = createNitroApp();
 
-    await createTerminalPlugin({ authCheck, command: "codex" })(app);
+      await createTerminalPlugin({ authCheck, command: "codex" })(app);
 
-    expect(createPtyWebSocketServer).toHaveBeenCalledWith(
-      expect.objectContaining({
-        authCheck,
+      expect(createPtyWebSocketServer).toHaveBeenCalledWith(
+        expect.objectContaining({
+          authCheck,
+          command: "codex",
+        }),
+      );
+      expect(
+        await route(app, "/_agent-native/agent-terminal-info")({}),
+      ).toEqual({
+        available: true,
+        wsPort: 4567,
         command: "codex",
-      }),
-    );
-    expect(await route(app, "/_agent-native/agent-terminal-info")({})).toEqual({
-      available: true,
-      wsPort: 4567,
-      command: "codex",
-    });
-  });
+      });
+    },
+  );
 });
