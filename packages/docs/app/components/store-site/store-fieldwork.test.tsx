@@ -21,11 +21,12 @@ it("withholds scores for issue-only samples", () => {
       <FieldFeedback feedback={f.feedback} />
     </>,
   );
-  expect(v.getByText(/Issue reports only/)).toBeTruthy();
-  // oracle-change: Insufficient evidence shows a sample count and reason instead of a dash.
-  const reports = v.getByRole("link", {
-    name: /28 reports.*Issue reports only/,
-  });
+  // oracle-change: Sample sizes stay in the feedback section, with no numeric score for issue-only samples.
+  const reports = v
+    .getAllByRole("link", { name: /Sentiment/ })
+    .find((el) => el.textContent.includes("—"));
+  assert.isDefined(reports);
+  expect(v.getByText(/28 reports/)).toBeTruthy();
   expect(reports.getAttribute("href")).toBe("#reports");
   expect(v.getByRole("heading", { name: "What users are saying" }).id).toBe(
     "sentiment",
@@ -104,27 +105,23 @@ it("separates support, elapsed time and sample size on the scorecard", () => {
   assert.isDefined(a);
   assert.isDefined(b);
   assert.isDefined(c);
+  // oracle-change: A single task cannot justify a speed grade.
   expect(
-    a
-      .getByRole("link", {
-        name: /Full support.*1\/3.*1 partial.*1 unverified/i,
-      })
-      .getAttribute("href"),
-  ).toBe("#matrix");
+    [a, b, c].map(
+      (card) => card.getByLabelText("Feature coverage grade").textContent,
+    ),
+  ).toEqual(["B", "C", "A"]);
+  for (const card of [a, b, c]) {
+    expect(card.getByRole("link", { name: /Performance/ }).textContent).toBe(
+      "Performance—",
+    );
+  }
   expect(
-    b.getByRole("link", { name: /1 with mod.*1 unavailable/i }),
-  ).toBeTruthy();
-  expect(view.getByText("Open a drawing")).toBeTruthy();
-  expect(
-    a
-      .getByRole("link", { name: /300 ms.*lower is faster/i })
-      .getAttribute("href"),
-  ).toBe("#performance");
-  expect(a.getByRole("link", { name: /85\/100.*20 reports/ })).toBeTruthy();
-  expect(
-    b.getByRole("link", { name: /20 reports.*Mostly issue reports/ }),
-  ).toBeTruthy();
-  expect(c.getByText("No reports collected")).toBeTruthy();
+    [a, b, c].map(
+      (card) => card.getByRole("link", { name: /Sentiment/ }).textContent,
+    ),
+  ).toEqual(["Sentiment85/100", "Sentiment—", "Sentiment—"]);
+  expect(view.queryByText(/300 ms/)).toBeNull();
 });
 
 it("requires the same repeated task for every product in a speed comparison", () => {

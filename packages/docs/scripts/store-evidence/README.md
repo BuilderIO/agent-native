@@ -6,12 +6,12 @@ A check indicates support confirmed by an official reference or a hands-on resul
 
 ## How we grade PhotoCraft
 
-December 2026. These are qualitative judgments from an AI-assisted review of the paired screenshots and the tests below. The question is whether someone editing layered photos can switch from Photoshop. There is no combined score. A means little friction on the task we inspected, B means useful with specific gaps, C means a substantial compromise, and D means the workflow was blocked. A minus marks a narrower check.
+These observations describe the tasks we checked. See the [shared grading rules](#reading-the-alternatives-scorecards) for the current scorecards.
 
-- **Interface · A−.** We could locate layers, blend modes and Curves in both editors. The screenshots show how the controls differ. We did not measure how quickly new users could learn them.
-- **Features · B.** Layer masks, Curves and a Gaussian Blur worked in our examples. Unsupported action steps and missing Photoshop panels can rule out a switch for an automated workflow.
-- **PSD fidelity · B.** Twelve of 22 comparable PNG pairs matched exactly. Five had only small channel shifts. Some patterns and adjustments changed visibly. [Inspect the individual files](psd-import/README.md).
-- **Performance · C.** Both completed the [large edit](psd-import/workflow/README.md). We waited about four seconds longer on the browser path. The desktop script and browser automation include different overhead. This grade applies to that task only.
+- **Interface.** We could locate layers, blend modes and Curves in both editors. The screenshots show how the controls differ. We did not measure how quickly new users could learn them.
+- **Features.** Layer masks, Curves and a Gaussian Blur worked in our examples. Unsupported action steps and missing Photoshop panels can rule out a switch for an automated workflow.
+- **PSD fidelity.** Twelve of 22 comparable PNG pairs matched exactly. Five had only small channel shifts. Some patterns and adjustments changed visibly. [Inspect the individual files](psd-import/README.md).
+- **Performance.** Both completed the [large edit](psd-import/workflow/README.md). We waited about four seconds longer on the browser path. The desktop script and browser automation include different overhead.
 
 [Community sentiment](community/december/README.md#reading-the-pooled-counts) is a separate sample index. Its denominator is the selected reports. It cannot measure the share of satisfied customers.
 
@@ -107,20 +107,28 @@ Start with the reader’s decision. For a named pair, explain the practical trad
 
 ## How we grade FigCraft
 
-December 2026. We grade the work a designer would need to repeat after switching from Figma. The letters are editorial judgments. A means little friction, B means useful with specific gaps, C means a substantial compromise and D means the task was blocked. A minus marks a narrow test. A dash means there’s too little comparable evidence to grade.
+These observations describe the tasks we checked. See the [shared grading rules](#reading-the-alternatives-scorecards) for the current scorecards.
 
-- **Interface · A−.** We could locate frames, artwork and text in both layer trees. We didn’t measure how long a new user takes to learn either editor.
-- **Features · B.** Auto layout and component overrides survived saving and reopening. The browser build could publish a component but couldn’t add a library from another file.
-- **.fig import accuracy · B.** FigCraft opened all 25 files. We counted a pixel as matching when each RGB channel was within 16 levels of the saved preview. The median pixel match was 98.38% across 21 [comparable previews](fig-files/README.md), but four differed by more than 5% and curved lettering changed visibly. Embedded previews can be stale. A visual match alone doesn’t establish layer editability.
-- **Export speed · A−.** Across 28 measured [exports](figexports/README.md), the medians were 63 ms for SVG, 61 ms for PDF, 56 ms for JPEG and 116 ms for PNG. We graded the short wait on one design, from activating Export to seeing the file on disk. All three ran in visible Chrome windows. Figma ran online and both alternatives ran locally. Input methods, file detection and encoding differed. This narrow test cannot establish overall editor speed or visual fidelity.
+- **Interface.** We could locate frames, artwork and text in both layer trees. We didn’t measure how long a new user takes to learn either editor.
+- **Features.** Auto layout and component overrides survived saving and reopening. The browser build could publish a component but couldn’t add a library from another file.
+- **.fig import accuracy.** FigCraft opened all 25 files. We counted a pixel as matching when each RGB channel was within 16 levels of the saved preview. The median pixel match was 98.38% across 21 [comparable previews](fig-files/README.md), but four differed by more than 5% and curved lettering changed visibly. Embedded previews can be stale. A visual match alone doesn’t establish layer editability.
+- **Export speed.** Across 28 measured [exports](figexports/README.md), the medians were 63 ms for SVG, 61 ms for PDF, 56 ms for JPEG and 116 ms for PNG. We measured the wait on one design, from activating Export to seeing the file on disk. All three ran in visible Chrome windows. Figma ran online and both alternatives ran locally. Input methods, file detection and encoding differed. This narrow test cannot establish overall editor speed or visual fidelity.
+
+## Desktop Office file checks
+
+See the [LibreOffice replay and 60 results](libreoffice/README.md) and [GenOffice CLI edits](genoffice.md). These checks are separate from the core feature totals.
 
 ## Reading the alternatives scorecards
 
 Select a measure to see the tasks, sources and individual results behind it. We don’t combine the measures into an overall winner.
 
 - **Feature grades.** Built-in support earns one point, partial support and mods earn half, and unavailable features earn zero. Exclude unverified rows. Withhold the grade when no core rows are known. For products with an additional tracker, weight the core percentage at 75% and additional coverage at 25%. Other products use core coverage alone. A starts at 90%, B at 75%, C at 50%, and D falls below 50%. The letter describes the selected features only. The overall report counts core tasks the original product fully supports.
+- **Performance grades.** Take each app’s median divided by the fastest median in that task. Across at least two tasks with three or more readings each, use the median ratio. A is at most 1.25×, B at most 2×, C at most 4× and D above 4×. We use the four individual PSD steps, the four design export formats, the two editor tasks (visible edit and save) and matched browser actions. A grade describes the tested setup, including automation, server and rendering overhead. An ungraded product has insufficient comparable measurements.
+- **Customization.** A means you can edit the app source, B means documented extensions, scripting or APIs and C means settings or templates. Check the [specific examples and sources](customization.json). For a Store mod, follow the link under the product. Source access alone does not guarantee redistribution rights.
 - **Median time.** Compare medians on a shared scale only for matched tasks. Show unmatched observations separately. Check the input method, versions and timing boundaries before interpreting differences.
 - **Sampling.** Aim for 40 distinct firsthand accounts per product and source. Disclose shortfalls and keep issue reports separate from broader discussion.
 - **Sentiment.** Each positive report earns one point, mixed earns half and negative earns zero. We exclude GitHub issues and Super User troubleshooting from the scored sample. We divide by the scored sample size, multiply by 100 and round to the nearest whole number. We withhold the score when there are fewer than 20 reports outside those support sources or more than half come from support sources. A bug tracker draws people who need help, so the balance of comments there can be misleading. These scores describe the selected reports. They cannot establish what percentage of customers are happy.
 
 Read the [selection criteria and exclusions](fieldwork/README.md#community-feedback) and the [dedicated samples for design, whiteboard and code editors](community/december/README.md#reading-the-pooled-counts).
+
+Examples of the published file comparisons and performance measurements are available as screenshots for [Figma](examples/figma.png) and [Photoshop](examples/photoshop.png).

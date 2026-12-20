@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, within } from "@testing-library/react";
-import { afterEach, expect, it } from "vitest";
+import { afterEach, expect, it, assert } from "vitest";
 
 import { FeatureReport } from "./store-photo-report";
-import { GroupQuickReview, PhotoQuickReview } from "./store-quick-review";
+import { featureReport as scoreGrid } from "./store-photo-report-data";
+import { GroupQuickReview } from "./store-quick-review";
 
 afterEach(cleanup);
 
@@ -37,12 +38,14 @@ it("grades verified feature coverage independently of the other evidence", () =>
           within(card).getByLabelText("Feature coverage grade").textContent,
       ),
   ).toEqual(["A", "B", "—", "B"]);
-  expect(view.getByText("1.5/2")).toBeTruthy();
+  expect(view.queryByText("1.5/2")).toBeNull();
   expect(view.queryByRole("link", { name: /Performance/ })).toBeNull();
 });
 
 it("keeps pilot measurements and editorial grades with their own product", () => {
-  const view = render(<PhotoQuickReview figma />);
+  const grid = scoreGrid("figma");
+  assert.isDefined(grid);
+  const view = render(<GroupQuickReview group={grid} slug="figma" />);
   const cards = view.getAllByRole("article");
   expect(
     cards.map((card) => within(card).getByRole("heading").textContent),
@@ -53,22 +56,27 @@ it("keeps pilot measurements and editorial grades with their own product", () =>
       .map((link) => link.getAttribute("href"));
     expect(links).toEqual(
       expect.arrayContaining([
-        "#interface",
+        "#customization",
         "#matrix",
         "#performance",
         "#reports",
       ]),
     );
-    expect(card.textContent.includes("56–116 ms median exports")).toBe(
-      card.textContent.includes("FigCraft"),
+    expect(card.textContent).not.toMatch(
+      /screenshots?| ms|median|pixel match/i,
     );
+    expect(
+      within(card).getByRole("link", { name: /Performance\s*[ABCD]/ }),
+    ).toBeTruthy();
   }
 });
 
 it("weights additional checks only for the documented app and keeps them outside the matrix", () => {
+  const grid = scoreGrid("photoshop");
+  assert.isDefined(grid);
   const view = render(
     <>
-      <PhotoQuickReview />
+      <GroupQuickReview group={grid} slug="photoshop" />
       <FeatureReport slug="photoshop" />
     </>,
   );
@@ -77,14 +85,15 @@ it("weights additional checks only for the documented app and keeps them outside
     original = cards.at(1),
     third = cards.at(2);
   if (!photo || !original || !third) throw new Error("Incomplete comparison");
-  expect(photo.getByText("6.5/9")).toBeTruthy();
-  expect(photo.getByText("17/19").closest("a")?.hash).toBe(
-    "#additional-features",
-  );
   expect(photo.getByLabelText("Feature coverage grade").textContent).toBe("B");
-  expect(original.getByText("8/8")).toBeTruthy();
-  for (const other of [original, third])
-    expect(other.queryByText("Additional features")).toBeNull();
+  expect(original.getByLabelText("Feature coverage grade").textContent).toBe(
+    "A",
+  );
+  expect(
+    view
+      .getByText("Additional features", { selector: "a" })
+      .getAttribute("href"),
+  ).toBe("#additional-features");
   const trigger = view.getByText("Additional features", {
     selector: "summary",
   });
@@ -113,9 +122,11 @@ it("weights additional checks only for the documented app and keeps them outside
 });
 
 it("opens pricing and additional checks from the scorecard", () => {
+  const grid = scoreGrid("photoshop");
+  assert.isDefined(grid);
   const view = render(
     <>
-      <PhotoQuickReview />
+      <GroupQuickReview group={grid} slug="photoshop" />
       <FeatureReport slug="photoshop" />
     </>,
   );

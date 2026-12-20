@@ -1102,24 +1102,24 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
     rows: [
       {
         feature: "Attachment search",
-        status: "verified",
-        note: "Use has:attachment with a sender or date to narrow results across mailboxes in the desktop app.",
+        status: "unknown",
+        note: "The desktop app supports has:attachment. We couldn’t verify that filter in the sample inbox.",
         url: "https://github.com/UCSLabs/mailcraft/blob/b7136c823e071d14ec82e07ce69a17a5c9c366a6/README.md?plain=1#L37",
         originalUrl:
           "https://support.microsoft.com/en-us/outlook/find-all-messages-with-attachments-in-outlook",
       },
       {
         feature: "Inbox rules",
-        status: "verified",
-        note: "MailCraft 0.18.0 can move, flag or categorize matching messages as they arrive or when you run a rule.",
+        status: "missing",
+        note: "The offline demo cannot receive mail or apply rules as it arrives. The desktop app supports incoming rules.",
         url: "https://github.com/UCSLabs/mailcraft/blob/b7136c823e071d14ec82e07ce69a17a5c9c366a6/README.md?plain=1#L39",
         originalUrl:
           "https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook",
       },
       {
         feature: "Read receipts",
-        status: "partial",
-        note: "You can request a receipt. MailCraft can’t answer incoming requests or show returned receipts.",
+        status: "missing",
+        note: "The demo cannot send a receipt request. Desktop MailCraft lets senders request one.",
         url: "https://github.com/UCSLabs/mailcraft/blob/b7136c823e071d14ec82e07ce69a17a5c9c366a6/docs/gaps.md?plain=1#L35",
         originalUrl:
           "https://support.microsoft.com/en-us/outlook/mail/add-and-request-read-receipts-and-delivery-notifications-in-outlook",
@@ -1140,24 +1140,24 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
     rows: [
       {
         feature: "Note tags",
-        status: "verified",
-        note: "Mark individual notes with tags or add to-do boxes in the desktop app.",
+        status: "unknown",
+        note: "Desktop NoteCraft offers tags and to-do boxes. Tagging in the browser demo is unverified.",
         url: "https://github.com/AlienTechSoftware/notecraft/blob/177875d02405db837267894db1394c5a5f65fcca/README.md?plain=1#L111",
         originalUrl:
           "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/apply-a-tag-to-a-note-in-onenote",
       },
       {
         feature: "Spoken-word search",
-        status: "partial",
-        note: "Search an approved, timed transcript. A match opens the line on the page without starting playback at that point.",
+        status: "unknown",
+        note: "The desktop project documents transcript search. We couldn’t confirm it in the browser demo.",
         url: "https://github.com/AlienTechSoftware/notecraft/blob/177875d02405db837267894db1394c5a5f65fcca/docs/gaps.md?plain=1#L629",
         originalUrl:
           "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/search-notes-in-onenote",
       },
       {
         feature: "Voice dictation",
-        status: "partial",
-        note: "Desktop dictation uses a local speech model. You can review text before inserting it, but tables and inline equations are excluded.",
+        status: "unknown",
+        note: "Desktop dictation uses a local speech model. Dictation in the browser demo is unverified.",
         url: "https://github.com/AlienTechSoftware/notecraft/blob/177875d02405db837267894db1394c5a5f65fcca/docs/gaps.md?plain=1#L113",
         originalUrl:
           "https://support.microsoft.com/en-us/onenote/dictate-your-notes-in-onenote",

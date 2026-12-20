@@ -17,6 +17,11 @@ import {
   comparisonPage,
 } from "../components/store-site/store-comparison";
 import { questions } from "../components/store-site/store-comparison-questions";
+import {
+  options,
+  prices,
+  desktopSuites,
+} from "../components/store-site/store-comparison-sources";
 import { isLinuxOnly } from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { storeDownloadHash } from "../components/store-site/store-destination";
@@ -253,6 +258,7 @@ export function buildAlternativesPages(
         reading?.takeaway ?? (slug ? recommendations[slug] : undefined);
       const publisher = slug ? publisherScreens[slug] : undefined;
       const reference = slug ? interfaceReferences[slug] : undefined;
+      const desktop = slug && desktopSuites[slug];
       const tracker = slug ? additionalFeatures[slug] : undefined;
       const comparison = choice ?? reading?.comparison;
       const capture = (label: string, src: string) =>
@@ -333,6 +339,37 @@ export function buildAlternativesPages(
                         ]),
                     ]),
                 ...featureReportMarkdown(slug, grid),
+                "### Price and customization",
+                "",
+                ...names.flatMap((name) => {
+                  const price = prices[name],
+                    custom = options[name];
+                  return price && custom
+                    ? [
+                        "- " +
+                          link(name + " · " + price.label, price.url) +
+                          " " +
+                          link(custom.note, custom.url),
+                      ]
+                    : [];
+                }),
+                "",
+                ...(desktop
+                  ? [
+                      "### Other desktop suites to consider",
+                      "",
+                      "Separate checks outside the grades. GenOffice used a command-line edit, LibreOffice saved unedited files and ONLYOFFICE is documented only.",
+                      "",
+                      ...desktop.map(
+                        (item) =>
+                          "- " +
+                          link(item.name, item.url) +
+                          " " +
+                          link(item.note, item.source),
+                      ),
+                      "",
+                    ]
+                  : []),
                 ...(tracker && names.includes(tracker.app)
                   ? [
                       "### Additional features",

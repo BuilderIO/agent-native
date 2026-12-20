@@ -491,6 +491,15 @@ it("gives every English comparison a table and sourced questions that start clos
     const grades = html.match(/aria-label="Feature coverage grade"/g) ?? [];
     expect(grades.length).toBeGreaterThanOrEqual(2);
     expect(html.match(/href="#pricing"/g)).toHaveLength(grades.length);
+    // oracle-change: One disclosure serves every product. Detailed measurements belong below the cards.
+    const cards =
+      html.split('aria-label="Feature grades"')[1]?.split("</section>")[0] ??
+      "";
+    expect(cards.match(/<details/g)).toHaveLength(1);
+    expect(cards.match(/href="#customization"/g)).toHaveLength(grades.length);
+    expect(cards).not.toMatch(
+      /href="#interface"|Median time|\d+ screenshots?|\d+ ms\b/,
+    );
     for (const match of html.matchAll(/href="#([^"]+)"/g)) {
       expect(html).toContain('id="' + match[1] + '"');
     }

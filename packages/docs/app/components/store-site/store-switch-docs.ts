@@ -264,7 +264,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   excel: {
-    lead: "GridCraft suits a budget with charts that update as you edit. Univer Sheets is handy for sorting a list on your Mac, but this edition can’t open or save Excel files. Keep Excel for workbooks that run VBA macros.",
+    lead: "GridCraft can edit an Excel budget and update its charts. Keep Excel if the workbook runs VBA. Univer Sheets is an embeddable spreadsheet editor. This edition can’t open or save XLSX files.",
     options: {
       gridcraft: {
         fit: "Track a budget with a chart that changes as you edit.",

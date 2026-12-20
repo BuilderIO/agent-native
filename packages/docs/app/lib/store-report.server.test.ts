@@ -41,9 +41,9 @@ it("covers every guide once, including unverified cells and the four pilot matri
     );
   }
   expect(overall).toMatchObject({
-    // oracle-change: MaterialCraft bitmap delivery is partial and Squoosh batch import requires a mod.
-    supported: 346,
-    partial: 55,
+    // oracle-change: FilmCraft imports cutaways into lanes, but linked movement is unverified.
+    supported: 345,
+    partial: 56,
     missing: 49,
     unknown: 28,
   });

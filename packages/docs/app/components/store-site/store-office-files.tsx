@@ -83,7 +83,9 @@ export function OfficeFiles({ slug }: { slug?: string }) {
                   {app} · {format}
                 </h3>
               )}
-              <p className="mt-0 text-sm text-emerald-300">{copy.passed}</p>
+              <p className="mt-0 text-sm text-emerald-300 light:text-emerald-800">
+                {copy.passed}
+              </p>
               <p className="leading-relaxed text-[var(--b-text-secondary)]">
                 {finding}
               </p>

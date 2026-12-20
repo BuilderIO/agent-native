@@ -2365,8 +2365,8 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Connected cutaways",
           id: "connected-cutaways",
-          values: ["verified", "verified"],
-          note: "Final Cut attaches a cutaway to the primary storyline. FilmCraft maps connected clips to lanes when reading FCPXML.",
+          values: ["verified", "partial"],
+          note: "Final Cut attaches a cutaway to the primary storyline. FilmCraft imports connected clips into lanes. We haven’t verified that moving the underlying shot also moves the cutaway.",
           sources: [
             "https://support.apple.com/guide/final-cut-pro/ver7a77ef9e/mac",
             "https://github.com/storytold/filmcraft",
@@ -2920,7 +2920,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "Chrome and Brave **kept the draft after navigating back** in all eight rounds each. Chrome opened the local record sooner in seven rounds. Median download and return times differed by less than 1.5 ms.",
       method:
-        "December 20, 2026 · M2 Pro · Chrome 159.0.8154.108 and Brave 1.101.67 (Chromium 159.0.8154.113). Four balanced blocks used four fresh profiles per browser and alternating local records. Each timer included checking the record text, downloaded bytes and filename, or restored draft. All 48 checks passed. This measures a local fixture with automation overhead, excluding internet latency.",
+        "December 20, 2026 · M2 Pro · Chrome 159.0.8154.108 and Brave 1.101.67 (Chromium 159.0.8154.113). Each of four blocks used fresh profiles and two paired rounds. Chrome went first in blocks one and four, Brave in two and three. Each timer included checking the record text, downloaded bytes and filename, or restored draft. All 48 checks passed. This measures a local fixture with automation overhead, excluding internet latency.",
       source: "files/README.md",
       runs: [
         {

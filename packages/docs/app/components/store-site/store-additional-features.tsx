@@ -30,7 +30,10 @@ export function AdditionalFeatures({
         />
       </summary>
       <p className="mb-4 max-w-prose leading-relaxed text-[var(--b-text-secondary)]">
-        {app} {copy.scope} {reference}. {copy.method}
+        {app} {copy.scope} {reference}.{" "}
+        {rows.some((row) => row.status !== "unknown")
+          ? copy.method
+          : copy.unscored}
       </p>
       <ul className="m-0 list-none p-0">
         {rows.map(({ feature, status, note, url, originalUrl }) => (
@@ -47,7 +50,7 @@ export function AdditionalFeatures({
                 {feature}
               </a>
               <a
-                className="block text-xs text-[var(--b-text-secondary)] underline underline-offset-4 hover:text-white"
+                className="block text-xs text-[var(--b-text-secondary)] underline underline-offset-4 hover:text-[var(--b-text-primary)]"
                 href={url}
                 aria-label={app + " · " + feature + " · " + labels[status]}
               >
@@ -68,6 +71,8 @@ const copy = {
   heading: "Additional features", // i18n-ignore: English editorial edition only.
   scope:
     "support comes from its published documentation and code. Feature names link to",
+  unscored:
+    "We couldn’t verify these features in this edition. The grade uses core features only.",
   method:
     "Select a status to see the evidence. These checks count for 25% of this app’s feature grade. Core features count for 75%. Other apps use core features alone.",
 };

@@ -189,7 +189,7 @@ export function StoreReport({ report }: { report: Report }) {
               </div>
               <figure className="m-0 min-w-0">
                 <div className="mb-5 flex items-baseline gap-3">
-                  <span className="text-5xl tracking-tighter text-emerald-300 md:text-6xl">
+                  <span className="text-5xl tracking-tighter text-emerald-300 light:text-emerald-800 md:text-6xl">
                     {Math.round((o.supported * 100) / total)}%
                   </span>
                   <span className="max-w-[18ch] leading-tight">
@@ -455,6 +455,23 @@ export function StoreReport({ report }: { report: Report }) {
             </div>
           </section>
           <OfficeFiles />
+          <section className={section} id="desktop-suites">
+            <h2 className={heading}>{article.suites}</h2>
+            <p className={subdued}>{article.suiteFindings}</p>
+            <div className="flex flex-wrap gap-5 underline underline-offset-4">
+              <a
+                href={evidenceUrl.replace(
+                  "/README.md",
+                  "/libreoffice/README.md",
+                )}
+              >
+                {article.libre}
+              </a>
+              <a href={evidenceUrl.replace("/README.md", "/genoffice.md")}>
+                {article.gen}
+              </a>
+            </div>
+          </section>
           <section className={section} id="export-checks">
             <h2 className={heading}>{article.exportTitle}</h2>
             <p className={prose}>{article.exportIntro}</p>
@@ -675,6 +692,11 @@ const article = {
   exportIntro:
     "A diagram can look right and a recording can play all the way through. We checked what the next tool actually received.",
   download: "Download feature coverage by comparison (CSV)",
+  suites: "What did two more desktop suites preserve?",
+  suiteFindings:
+    "LibreOffice kept all 160 formulas and their stored results when we saved 20 workbooks without editing them. The 20 documents and 20 decks also kept the content we checked. In a separate command-line test, GenOffice saved one edit in each format. It recalculated the spreadsheet correctly but added an empty paragraph after a Word table. Neither test checked the visual layout in Microsoft Office. These suites are outside the graded totals.",
+  libre: "60 LibreOffice results",
+  gen: "Three GenOffice edits",
   office: "Would you send the file to a client?",
   officeIntro:
     "All 30 local files passed their content checks. We ran five trials per app with Office for Mac and local Craft web builds on the same M4 Max. The text and numbers held up. Typography was less predictable.",

@@ -29,7 +29,7 @@ export function FileGallery({ files }: { files: FileView[] }) {
             key={name}
             type="button"
             aria-pressed={selected === i}
-            className="cursor-pointer rounded-full border border-[var(--b-border-default)] px-4 py-2 text-sm text-[var(--b-text-secondary)] aria-pressed:bg-[var(--b-text-primary)] aria-pressed:text-black"
+            className="cursor-pointer rounded-full border border-[var(--b-border-default)] px-4 py-2 text-sm text-[var(--b-text-secondary)] aria-pressed:bg-[var(--b-text-primary)] aria-pressed:text-[var(--b-bg-page)]"
             onClick={() => select(i)}
           >
             {name}
@@ -363,7 +363,7 @@ export function DesignFidelity() {
           <button
             key={app}
             type="button"
-            className="cursor-pointer border-b-2 border-transparent py-1 text-[var(--b-text-secondary)] aria-pressed:border-white aria-pressed:text-white"
+            className="cursor-pointer border-b-2 border-transparent py-1 text-[var(--b-text-secondary)] aria-pressed:border-current aria-pressed:text-[var(--b-text-primary)]"
             aria-pressed={app === editor}
             onClick={() => setEditor(app)}
           >

@@ -22,6 +22,7 @@ import {
   type comparisonPage,
 } from "./store-comparison";
 import { ComparisonQuestions } from "./store-comparison-questions";
+import { desktopSuites } from "./store-comparison-sources";
 import {
   appScreenshots,
   appGroups,
@@ -54,7 +55,7 @@ import { themedTiles } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { featureReport } from "./store-photo-report-data";
-import { PhotoQuickReview, GroupQuickReview } from "./store-quick-review";
+import { Customization, GroupQuickReview } from "./store-quick-review";
 import { recommendations } from "./store-recommendations";
 import { useStorePath } from "./store-site-flag";
 import {
@@ -282,6 +283,7 @@ export function SectionNav({
     ...(performance ? [["performance", "Performance"]] : []),
     ...(pair ? [["file-compatibility", "File imports"]] : []),
     ["reports", "User feedback"],
+    ["customization", "Customization"],
     ...(mods ? [["editor-mods", "Mods"]] : []),
     ["recommendation", "Recommendation"],
     ["questions", "FAQs"],
@@ -318,7 +320,7 @@ export function SectionNav({
     <nav
       ref={nav}
       aria-label={article.nav}
-      className="sticky top-16 z-30 flex gap-6 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-base,#0b0b0b)] py-3 text-sm whitespace-nowrap text-[var(--b-text-secondary)]"
+      className="sticky top-16 z-30 flex gap-6 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] py-3 text-sm whitespace-nowrap text-[var(--b-text-secondary)]"
     >
       {links.map(([id, label]) => (
         <a
@@ -1116,6 +1118,20 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     (page.locale === "en-US" ? recommendations[guide.slug] : undefined);
   const group = page.locale === "en-US" && groupReport(guide.slug);
   const [modHost, setModHost] = useState("");
+  const scoreGrid =
+    page.locale === "en-US"
+      ? (page.fieldwork?.grid ?? featureReport(guide.slug))
+      : undefined;
+  const desktop = desktopSuites[guide.slug];
+  const examples = new Map<string, { name: string; href: string }>();
+  for (const app of apps) {
+    const example = page.tasks.find(({ mod }) => mod.app === app.id)?.mod;
+    if (example)
+      examples.set(screens.displayName(app.name), {
+        name: modName(example.id),
+        href: modHref(path, example),
+      });
+  }
   const modApps = apps.filter((app) =>
     page.tasks.some(({ mod }) => mod.app === app.id),
   );
@@ -1156,23 +1172,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           page={page}
         />
       </div>
-      {decision && (
-        <PhotoQuickReview
-          captures={screens.captures}
-          figma={guide.slug === "figma"}
-        />
-      )}
-      {group && (
+      {scoreGrid && (
         <GroupQuickReview
-          captures={screens.captures}
-          group={group}
-          guide={guide}
-        />
-      )}
-      {page.fieldwork?.grid && (
-        <GroupQuickReview
-          captures={screens.captures}
-          group={page.fieldwork.grid}
+          group={scoreGrid}
           guide={guide}
           fieldwork={page.fieldwork}
         />
@@ -1193,6 +1195,34 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           guide={guide}
           {...(page.fieldwork?.grid ? { grid: page.fieldwork.grid } : {})}
         />
+      )}
+      {desktop && scoreGrid && (
+        <section className="border-t border-[var(--b-border-subtle)] pt-8">
+          <h2 className="m-0 text-2xl font-medium tracking-tight">
+            {article.desktop}
+          </h2>
+          <p className="text-[var(--b-text-secondary)]">{article.suiteScope}</p>
+          <div className="grid gap-5 md:grid-cols-3">
+            {desktop.map((item) => (
+              <div key={item.name}>
+                <h3 className="mt-0 mb-2 text-lg font-medium">
+                  <a href={item.url} className="underline underline-offset-4">
+                    {item.name}
+                  </a>
+                </h3>
+                <p className="my-2 leading-relaxed text-[var(--b-text-secondary)]">
+                  {item.note}
+                </p>
+                <a
+                  href={item.source}
+                  className="text-sm underline underline-offset-4"
+                >
+                  {article.source}
+                </a>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
       {page.choice && (
         <Differences
@@ -1389,6 +1419,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {decision && page.choice && (
         <ReadingNotes choice={page.choice} app={decision.app} />
       )}
+      {scoreGrid && <Customization names={scoreGrid.apps} mods={examples} />}
       {apps.map((app) => {
         if ((tabbed && app !== activeHost) || (compared && app !== primary))
           return null;
@@ -1574,6 +1605,9 @@ function guideIllustration(
 
 // Editorial content for the English comparison edition.
 const article = {
+  desktop: "Other desktop suites to consider",
+  suiteScope:
+    "We checked one edit with the GenOffice command line and 20 unedited saves with LibreOffice. The ONLYOFFICE example comes from its documentation. These separate checks don’t count toward the grades above.",
   samples: "Sample files",
   interface: "Interface comparison",
   options: "Top alternatives",
