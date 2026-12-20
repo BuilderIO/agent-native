@@ -82,11 +82,21 @@ it("renders every ranked pair and links back to the rankings, guide and sibling 
   expect(fig.indexOf('id="performance"')).toBeLessThan(
     fig.indexOf('id="file-compatibility"'),
   );
-  expect(fig.indexOf('id="file-compatibility"')).toBeLessThan(
-    fig.indexOf(">Interfaces<"),
+  // oracle-change: The paired interfaces now lead the page above all six grades.
+  expect(fig.indexOf('id="interfaces"')).toBeGreaterThan(0);
+  expect(fig.indexOf('id="interfaces"')).toBeLessThan(
+    fig.indexOf('id="performance"'),
   );
+  expect(fig).toContain("Related links");
+  expect(fig).not.toContain("Related benchmarks");
+  expect(fig.split('id="performance"')[0]).toContain(">Performance<");
+  expect(fig.split('id="performance"')[0]).not.toContain("63.32 ms");
   expect(fig).toContain("12.84% diff");
-  expect(code).not.toContain("Readable text");
+  // oracle-change: code-server has four measured tasks. Only native editors have a readable-launch result.
+  expect(code).toContain("Open a 50 MiB text file");
+  expect(code).toContain("868.06 ms");
+  expect(code).toContain("416.46 ms");
+  expect(code).not.toContain("Time to readable text");
 });
 it("keeps the coding pilot separate and returns 404 for unknown names", () => {
   expect(read(benchmarkPath("t3-code"))).toMatchObject({ kind: "coding" });

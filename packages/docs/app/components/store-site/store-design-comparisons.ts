@@ -58,22 +58,22 @@ const guides = {
   figma: {
     galleryPair: undefined,
     app: "figcraft",
-    alt: "FigCraft with the Aural headphone storefront open and the Storefront frame in Layers",
+    alt: "Night Drive music player selected on the FigCraft canvas",
     editor: {
-      src: "/store-preview/samples/storefront-figma.webp",
+      src: "/store-preview/samples/night-drive-figma.webp",
       width: 2304,
-      height: 1320,
-      alt: "Aural storefront selected in Figma with product prices in the Layers panel",
+      height: 1376,
+      alt: "Night Drive music player inside the Hello frame in Figma",
     },
     canvas:
-      "FigCraft puts the layer tree on the left and groups design settings and export controls on the right.",
+      "FigCraft shows the selected player on the canvas. The layer list is on the left and export controls are on the right.",
     originalCanvas:
-      "Figma lists individual layers on the left. Select a frame to see its size, position and fill on the right.",
+      "Figma shows the player inside a larger design. Expand a frame in the Layers panel to see its contents.",
     detail: {
       src: "/store-preview/apps/figcraft.webp",
-      alt: "Three mobile travel screens side by side on the FigCraft canvas",
+      alt: "Three hiking app screens on the FigCraft canvas",
       caption: // i18n-ignore: English editorial edition only.
-        "A single canvas can hold several screens at once. Here, three stages of a booking sit side by side.",
+        "Compare the light and dark trail lists beside a route detail screen.",
     },
     originalDetail: {
       src: "/store-preview/samples/rail-figma-editor.png",
@@ -84,7 +84,7 @@ const guides = {
     mod: "figcraft-compare-gaps",
     customize: "The design interface",
     overview:
-      "Both editors show the same **1440 × 900 design**. The canvas sits between the layer list and the controls for the current selection.",
+      "Both editors show the **Night Drive music player**. FigCraft zooms in on the player. Figma shows it within the surrounding page.",
     summary: // i18n-ignore: English editorial edition only.
       "The choice often comes down to **how your team shares work**. A standalone prototype is handy when the client needs to present offline. A shared link is easier when the design changes between reviews.",
     example:
@@ -101,6 +101,27 @@ const guides = {
     modAlt: "Compare gaps marks the wider gap between cards in FigCraft",
   },
 };
+
+export const openPencilSlides = [
+  {
+    src: "/store-preview/apps/openpencil.webp",
+    alt: "Lumen music player, library and settings screens in OpenPencil",
+    caption: // i18n-ignore: English editorial edition only.
+      "The canvas shows light and dark versions of the music app. Select the album cover to see its size and position.",
+  },
+  {
+    src: "/store-preview/apps/openpencil-3.webp",
+    alt: "Button styles and their Markdown specification in OpenPencil",
+    caption: // i18n-ignore: English editorial edition only.
+      "The button guide pairs a rendered example with Markdown for its labels, colors and corner radius.",
+  },
+  {
+    src: "/store-preview/apps/openpencil-2.webp",
+    alt: "Lisbon trip card with a booking button beside OpenPencil’s chat panel",
+    caption: // i18n-ignore: English editorial edition only.
+      "The chat panel shows the request for a trip card and offers to undo the change.",
+  },
+];
 
 export function designComparison(slug: string) {
   return slug === "figma" || slug === "photoshop" ? guides[slug] : undefined;

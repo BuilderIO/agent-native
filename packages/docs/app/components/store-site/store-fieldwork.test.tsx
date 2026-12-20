@@ -112,16 +112,12 @@ it("separates support, elapsed time and sample size on the scorecard", () => {
       (card) => card.getByLabelText("Feature coverage grade").textContent,
     ),
   ).toEqual(["B", "C", "A"]);
-  // oracle-change: A single task still has a measurable median even when no grade is assigned.
-  expect(
-    [a, b, c].map(
-      (card) => card.getByRole("link", { name: /Performance/ }).textContent,
-    ),
-  ).toEqual([
-    "PerformanceOpen a drawing300 ms",
-    "PerformanceOpen a drawing600 ms",
-    "PerformanceOpen a drawing900 ms",
-  ]);
+  // oracle-change: An individual task belongs in the timing section, never in the grade slot.
+  for (const card of [a, b, c]) {
+    const performance = card.getByRole("link", { name: /Performance/ });
+    expect(performance.textContent).toBe("PerformanceView timings");
+    expect(performance.getAttribute("href")).toBe("#performance");
+  }
   expect(
     [a, b, c].map(
       (card) => card.getByRole("link", { name: /Sentiment/ }).textContent,
@@ -171,17 +167,37 @@ it("keeps sources and feature cells aligned with the products in each English gu
 });
 
 it.each([
+  // oracle-change: Both spreadsheet guides include the same four six-run Univer measurements.
   ["word", ["3,235 / 4 of 6", "696.5 / 4 of 4"]],
   [
     "excel",
-    ["1,928 / 4 of 7", "4,145 / 4 of 6", "795 / 4 of 4", "780 / 4 of 4"],
+    [
+      "1,928 / 4 of 7",
+      "4,145 / 4 of 6",
+      "795 / 4 of 4",
+      "780 / 4 of 4",
+      "65.05 / 6 of 6",
+      "64.55 / 6 of 6",
+      "120.35 / 6 of 6",
+      "69.55 / 6 of 6",
+    ],
   ],
   [
     "powerpoint",
     ["3,488 / 4 of 5", "20,538.5 / 4 of 9", "847 / 4 of 4", "811 / 4 of 4"],
   ],
   ["google-docs", ["2,043.5 / 2 of 7", "2,419.5 / 2 of 5", "696.5 / 4 of 4"]],
-  ["google-sheets", ["2,663 / 4 of 4", "780 / 4 of 4"]],
+  [
+    "google-sheets",
+    [
+      "2,663 / 4 of 4",
+      "780 / 4 of 4",
+      "65.05 / 6 of 6",
+      "64.55 / 6 of 6",
+      "120.35 / 6 of 6",
+      "69.55 / 6 of 6",
+    ],
+  ],
 ] as const)(
   "shows each %s task separately with verified attempts",
   (slug, expected) => {

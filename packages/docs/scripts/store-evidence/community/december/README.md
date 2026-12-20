@@ -43,3 +43,7 @@ I compared visible reviewer identities within each source and product in memory,
 ## OpenPencil count audit
 
 The December index counts stored sentiment labels correctly. The Hacker News file contains two records from two different authors. I checked the [name search](https://hn.algolia.com/api/v1/search?query=openpencil&tags=comment&hitsPerPage=500) and read all six returned matches. The [first account](https://news.ycombinator.com/item?id=49926018) explicitly reports satisfactory use. The [second](https://news.ycombinator.com/item?id=50358710) reports switching after a Figma restriction without evaluating OpenPencil. Calling that positive assumes adoption signals satisfaction. For an explicit verdict sample, keep one positive and exclude the switch as adoption only. Neither comment links the project directly. The other matches concern cloning a repository, a comparison, a creator post and a product description. The index excludes the adoption-only comment and preserves it in the source file with an explanation.
+
+### Lapce follow-up on December 20
+
+[Fourteen further Hacker News reports](lapce-followup.json) supplement the original 21. A second reader checked 21 additional candidates against the original comments and their context. Fourteen described firsthand desktop use with a clear assessment. We held the other seven out and checked accounts against the earlier Lapce sample. The earlier query statistics cover the original search. These reports include older builds, especially from 2022, so a reported problem may have changed since then.

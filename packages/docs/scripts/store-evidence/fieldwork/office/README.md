@@ -115,3 +115,14 @@ node --input-type=module -e 'import {verify} from "./verify-local.mjs"; console.
 ```
 
 All 30 outputs passed a second check. WordCraft and DeckCraft showed font warnings. GridCraft retained a modified indicator after downloading. The [earlier web trials](#microsoft-365-for-the-web) use different timing boundaries and stay separate.
+
+## Recalculating a larger table in Univer Sheets
+
+[Paired observations in milliseconds](univer-scaling.csv) · December 20, 2026 · M2 Pro, Univer Sheets 1.6.3, Chromium 156.0.8078.4, Playwright 1.62.1
+
+Six pairs alternated which sheet size went first after one excluded warmup pair.
+A synthetic clipboard event passed through the app’s paste handler. Timers ended when the canvas
+received the expected values. Each sheet passed checks for cell content, dependent formulas,
+an unrelated edit and undo. All 12 totals rose by 80, from 601 to 681 for 24 rows and
+from 23,979 to 24,059 for 960 rows. These trials measure one app and include automation.
+They do not establish a relative speed grade or physical display latency.

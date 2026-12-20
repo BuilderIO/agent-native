@@ -96,14 +96,14 @@ it("opens the study on the layered photo and keeps the diagnostic and source dat
   const detail = benchmarkDetail("photocraft");
   if (!detail) throw Error("Missing PhotoCraft page");
   const view = show(<StoreBenchmarkDetail detail={detail} />);
+  // oracle-change: Show the edited community artwork before synthetic fixtures.
   expect(
-    view.container.querySelector("#psd-summit")?.getAttribute("aria-pressed"),
+    view.container.querySelector("#psd-reeds")?.getAttribute("aria-pressed"),
   ).toBe("true");
   expect(
-    view.container
-      .querySelector("#psd-blend-and-clipping")
-      ?.getAttribute("aria-pressed"),
-  ).toBe("false");
+    view.container.querySelector("#psd-blend-and-clipping")?.closest("details")
+      ?.open,
+  ).toBe(false);
   expect(
     view.container.querySelector('a[href$="/psd/results.csv"]'),
   ).toBeTruthy();
@@ -112,7 +112,7 @@ it("opens the study on the layered photo and keeps the diagnostic and source dat
   expect(
     Array.from(
       view.container.querySelectorAll(
-        "#file-compatibility [role=group] + div figcaption img",
+        "#file-compatibility > div > [role=group] + div figcaption img",
       ),
       (image) => [image.getAttribute("src"), image.getAttribute("alt")],
     ),
@@ -140,29 +140,57 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   const score = (app: string) =>
     view
       .getByRole("link", { name: new RegExp("^" + app + ", ") })
-      .querySelector("strong")?.textContent;
+      .querySelector(":scope > span:nth-child(3)")?.textContent;
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
   const gridScore = score("GridCraft");
-  expect(gridScore).toMatch(/^\d/);
+  // oracle-change: A grade precedes the smaller numeric score. Missing evidence remains ungraded.
+  expect(gridScore).toMatch(/^[A-D]\d/);
   fireEvent.change(view.getByRole("slider", { name: "User sentiment" }), {
     target: { value: "100" },
   });
   expect(weights()).toEqual([0, 0, 0, 0, 100]);
   const photo = rows.find((r) => r.app === "PhotoCraft");
   if (!photo) throw Error("PhotoCraft missing");
-  expect(score("PhotoCraft")).toBe(String(photo.feedback));
+  expect(score("PhotoCraft")).toBe("C" + photo.feedback);
   expect(score("GridCraft")).toBe("—");
   fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
     target: { value: "100" },
   });
-  expect(score("FigCraft")).toBe("81");
+  expect(score("FigCraft")).toBe("B81");
   expect(score("Compositor")).toBe("—");
   fireEvent.change(view.getByRole("slider", { name: "Performance" }), {
     target: { value: "100" },
   });
-  expect(score("FigCraft")).toBe("—");
-  expect(score("Brave")).toBe("96");
+  // oracle-change: All four frame export formats now contribute to the aggregate.
+  expect(score("FigCraft")).toBe("B78.8");
+  expect(score("GridCraft")).toBe("—");
+  expect(score("Brave")).toBe("A96");
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
   expect(score("GridCraft")).toBe(gridScore);
+});
+
+it("switches OpenPencil screenshots, captions and full-size links together", () => {
+  const detail = benchmarkDetail("openpencil");
+  if (detail?.kind !== "pair") throw Error("Missing OpenPencil report");
+  const slides = detail.images.at(1)?.slides ?? [];
+  const next = slides.at(1);
+  if (!next) throw Error("Missing the second OpenPencil screenshot");
+  expect(slides.length).toBeGreaterThanOrEqual(3);
+  const view = show(<StoreBenchmarkDetail detail={detail} />);
+  const gallery = view.container.querySelector(
+    "#interfaces figure:nth-of-type(2)",
+  );
+  if (!gallery) throw Error("Missing screenshot gallery");
+  const button = view.getByRole("button", { name: next.alt });
+  expect(gallery.querySelector("a")?.getAttribute("href")).toBe(
+    slides.at(0)?.src,
+  );
+  fireEvent.click(button);
+  expect(button.getAttribute("aria-pressed")).toBe("true");
+  expect(gallery.querySelector("a")?.getAttribute("href")).toBe(next.src);
+  expect(gallery.querySelector("a img")?.getAttribute("alt")).toBe(next.alt);
+  expect(gallery.querySelector("figcaption")?.textContent).toContain(
+    next.caption,
+  );
 });

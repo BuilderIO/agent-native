@@ -4,6 +4,7 @@ import type { benchmarkRows } from "../../lib/store-report.server";
 import { benchmarkPath } from "./benchmark-pages";
 import { storeApps } from "./store-content";
 import { development } from "./store-development";
+import { Grade, display } from "./store-grade";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon } from "./store-tiles";
 
@@ -23,7 +24,8 @@ const text = {
     "Active development",
     "User sentiment",
   ],
-  gap: "Times with units show a measured task. Only scores out of 100 count toward the ranking. We redistribute the weight of any missing score.",
+  gap: "Adjust the weights above to match what matters to you.",
+  observations: "View timings",
   cli: "Scripted CLI speed",
   overall: "Score",
   leaderboard: "Rankings",
@@ -82,8 +84,7 @@ function redistribute(weights: number[], index: number, next: number) {
     (nextWeights[largest] ?? 0) + 100 - nextWeights.reduce((a, b) => a + b, 0);
   return nextWeights;
 }
-export const display = (v: number | null) =>
-  v === null ? "—" : v.toFixed(1).replace(/\.0$/, "");
+export { display };
 export function Ranking({
   rows,
   children,
@@ -236,7 +237,7 @@ export function Ranking({
                     (r.id === "opencode" && i === 2 ? text.cli : field) +
                     " " +
                     (i === 2 && r.reading
-                      ? r.reading.task + " " + r.reading.time
+                      ? text.observations
                       : display(r.values[i] ?? null)),
                 ),
               ].join(", ")}
@@ -253,21 +254,19 @@ export function Ranking({
               </span>
               <span className={muted}>{r.original}</span>
               <span className="text-end">
-                <strong className="block text-base text-teal-300 light:text-teal-800">
-                  {display(r.score)}
-                </strong>
+                {r.score === null ? display(null) : <Grade value={r.score} />}
               </span>
               {r.values.map((value, i) => (
                 <span key={i} className="hidden text-end lg:block">
-                  {i === 2 && r.reading ? (
-                    <>
-                      {r.reading.time}
-                      <span className={"block text-balance " + fine}>
-                        {r.reading.task}
-                      </span>
-                    </>
+                  {value != null ? (
+                    <Grade
+                      value={value}
+                      grade={i === 3 ? r.project?.grade : undefined}
+                    />
+                  ) : i === 2 && r.reading ? (
+                    <span className={fine}>{text.observations}</span>
                   ) : (
-                    display(value)
+                    display(null)
                   )}
                   {r.id === "opencode" && i === 2 && (
                     <span className={"block " + fine} title={text.cli}>

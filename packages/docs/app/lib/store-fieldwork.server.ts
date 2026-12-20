@@ -113,12 +113,25 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "openDAW preserved the clip’s two-second offset and all eight seconds of audio. Trim **245 ms of trailing silence** from the WAV before looping it.",
       method:
-        "December 19, 2026 · M2 Pro · openDAW 0.5.2. We imported an eight-second mono WAV, moved it one bar and checked the stereo export from the download fallback. We couldn’t verify Helio 3.18’s MIDI workflow and didn’t run Ableton Live. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
+        "December 19, 2026 · M2 Pro · openDAW 0.5.2. We imported an eight-second mono WAV, moved it one bar and checked the stereo export from the download fallback. We couldn’t verify Helio 3.18’s MIDI workflow and didn’t run Ableton Live. Three runs per tested workflow on a shared Mac with uncontrolled background load. The separate December 20 trials timed a centered four-second clip from Export through the saved WAV in offline Chromium on the same M2 Pro. Both start positions preserved the audio. openDAW added 151 ms of silence at the end of these shorter exports.",
       source: "media/README.md",
       runs: [
         {
           app: "openDAW",
           tasks: [
+            {
+              task: "Export a four-second 24-bit WAV from the start",
+              ms: [
+                297.381, 314.149, 304.699, 324.48, 341.254, 302.33, 295.253,
+                309.667,
+              ],
+              attempts: 8,
+            },
+            {
+              task: "Export a four-second 24-bit WAV with two seconds of leading silence",
+              ms: [346.436, 348.682, 355.339, 355.732, 340.802, 348.497],
+              attempts: 6,
+            },
             {
               task: "Mix until the Save button appears",
               ms: [815.8053330000002, 821.6663749999998, 811.2011659999998],
@@ -567,24 +580,24 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
           {
             label: "Hacker News",
-            counts: [6, 1, 1],
+            counts: [13, 4, 3],
           },
         ],
         takeaway:
-          "Teams liked **exploring events across roles**. Most of the sample comes from SDK issues, where developers reported trouble with attribution, tracking settings and session replay. That skews the picture toward setup problems.",
+          "Teams used **funnels and cohorts** to explore how people used a product. Some struggled to build the right chart or found the jump in price steep when they outgrew the free plan.",
         href: "amplitude.md",
       },
       {
         name: "PostHog",
-        period: "2022–2026",
+        period: "2020–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [13, 3, 4],
+            counts: [19, 8, 8],
           },
         ],
         takeaway:
-          "Startup teams liked **getting started on the free plan** and choosing where to host their data. Some found the interface complex or queries slow. Few described costs at scale.",
+          "Teams liked having **analytics, feature flags and session replay** in one place. Some found the interface hard to navigate or moved to the cloud when managing their own installation became too much work.",
         href: "posthog.md",
       },
     ],
@@ -911,12 +924,25 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "SoundCraft kept the full recording. Each channel in the stereo WAV was **3 dB below the mono source**.",
       method:
-        "December 19, 2026 · M2 Pro · SoundCraft 0.21.0. We matched the entire source waveform against the exported WAV at 48 kHz. Audacity 4.0.2 stalled while checking plug-ins in this setup. We didn’t run Audition. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
+        "December 19, 2026 · M2 Pro · SoundCraft 0.21.0. We matched the entire source waveform against the exported WAV at 48 kHz. Audacity 4.0.2 stalled while checking plug-ins in this setup. We didn’t run Audition. Three runs per tested workflow on a shared Mac with uncontrolled background load. The separate December 20 trials timed a centered four-second clip from Export through the saved WAV in offline Chromium on the same M2 Pro. Both start positions preserved the audio. The centered 24-bit files kept the same 3 dB reduction.",
       source: "media/README.md",
       runs: [
         {
           app: "SoundCraft",
           tasks: [
+            {
+              task: "Export a four-second 24-bit WAV from the start",
+              ms: [
+                256.0, 246.544, 249.586, 260.557, 256.747, 252.251, 257.061,
+                246.349,
+              ],
+              attempts: 8,
+            },
+            {
+              task: "Export a four-second 24-bit WAV with two seconds of leading silence",
+              ms: [369.088, 368.902, 363.999, 363.393, 364.741, 368.664],
+              attempts: 6,
+            },
             {
               task: "Mix and download a stereo WAV",
               ms: [626.8020830000005, 686.2432499999995, 680.417625],
@@ -944,16 +970,16 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
           {
             label: "Hacker News",
-            counts: [7, 0, 0],
+            counts: [10, 4, 1],
           },
         ],
         takeaway:
-          "Editors appreciate **hands-on audio cleanup** for podcasts and recordings, though isolating voices or background noise can prove difficult. Other recurring frustrations involve **monitoring inputs** and preserving separate channels through multitrack transfers and exports.",
+          "Podcast editors liked the **multitrack controls** for trimming clips and cleaning up noise. Some had trouble isolating voices or keeping separate channels intact during export.",
         href: "adobe-audition.md",
       },
       {
         name: "Audacity",
-        period: "2013–2026",
+        period: "2009–2026",
         sources: [
           {
             label: "GitHub",
@@ -961,11 +987,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
           {
             label: "Hacker News",
-            counts: [5, 2, 0],
+            counts: [18, 11, 13],
           },
         ],
         takeaway:
-          "Longtime users like **familiar controls** and minimal setup for trimming voice clips or filtering noisy recordings. GitHub issues overrepresent failures, especially **export crashes** across audio formats and recording devices that stop working after upgrades.",
+          "Users liked how quickly they could **record a voice clip**, trim it and filter background noise. Some found the editing modes hard to learn. Other reports describe slow drawing on high-resolution screens and crashes during export.",
         href: "audacity.md",
       },
       {
@@ -1092,7 +1118,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [25, 3, 9],
+            counts: [27, 3, 10],
           },
           {
             label: "Reddit",
@@ -2228,7 +2254,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "Excel and GridCraft **kept all eight formulas** in the saved workbook. Changing one seasonal count by ten raised the annual total from 478 to 488.",
       method:
-        "December 19, 2026 · We verified four of seven workbook downloads and four of six paste attempts in Excel for the web on an M4. We excluded missed inputs and interrupted automation. GridCraft 0.20.0 and Univer Sheets Core 1.6.3 ran on a shared M5 Pro. We paced the XLSX edits to avoid dropped digits. The paste check compared 54 copied cells in Excel and eight totals in Univer. It didn’t test file export.",
+        "December 19, 2026 · We verified four of seven workbook downloads and four of six paste attempts in Excel for the web on an M4. We excluded missed inputs and interrupted automation. GridCraft 0.20.0 and Univer Sheets Core 1.6.3 ran on a shared M5 Pro. We paced the XLSX edits to avoid dropped digits. The paste check compared 54 copied cells in Excel and eight totals in Univer. It didn’t test file export. On December 20, six additional pairs in Univer Sheets 1.6.3 on an M2 Pro timed a scripted paste and a formula update until the canvas received the expected values. Totals rose by 80 on all 12 sheets.",
       source: "office/README.md#local-saves-and-exports",
       runs: [
         {
@@ -2263,6 +2289,26 @@ const reports: Partial<Record<string, Fieldwork>> = {
               task: "Paste the table and fill eight totals",
               attempts: 4,
               ms: [758, 755, 802, 827],
+            },
+            {
+              task: "Paste 24 rows",
+              ms: [66.1, 65.2, 69.4, 60.9, 62.9, 64.9],
+              attempts: 6,
+            },
+            {
+              task: "Edit and recalculate 24 rows",
+              ms: [71.5, 65.5, 74.9, 61.4, 63.0, 63.6],
+              attempts: 6,
+            },
+            {
+              task: "Paste 960 rows",
+              ms: [118.8, 118.5, 121.0, 121.9, 123.1, 119.7],
+              attempts: 6,
+            },
+            {
+              task: "Edit and recalculate 960 rows",
+              ms: [70.2, 70.9, 72.7, 65.5, 68.9, 67.8],
+              attempts: 6,
             },
           ],
         },
@@ -2725,15 +2771,15 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "Gmail",
-        period: "2009–2024",
+        period: "2008–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [10, 4, 8],
+            counts: [25, 10, 26],
           },
         ],
         takeaway:
-          "Users liked **automatic categories and Priority Inbox** for reducing manual sorting. Experiences with **spam filtering** diverged sharply. Some rarely saw junk, while others reported persistent scams or legitimate messages landing in spam.",
+          "Users relied on **search, labels and filters** to manage large inboxes. Some rarely saw spam, while others found scams in their inbox or had to rescue legitimate messages from the spam folder.",
         href: "gmail.md",
       },
     ],
@@ -2850,11 +2896,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [11, 3, 7],
+            counts: [25, 7, 23],
           },
         ],
         takeaway:
-          "Users valued **Gmail integration**, shared meeting details and reminders across devices. Several struggled with **unwanted invitations** or bogus reminders, while others reported missed invitations, delayed alerts or sync interruptions.",
+          "People used **shared calendars** to coordinate family schedules and meetings across time zones. Others reported unwanted invitations, delayed alerts and events that failed to sync.",
         href: "google-calendar.md",
       },
     ],
@@ -2927,7 +2973,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "Chrome **found the target in a 4,000-row page sooner** in all eight pairs and opened a local record sooner in seven. Both browsers restored every draft and form. Median download and return times differed by less than 1.5 ms.",
+        "Chrome **found the target in a 4,000-row page sooner** in all eight pairs and opened a local HTML file sooner in seven. Both browsers restored every draft and form. Median download and return times differed by less than 1.5 ms.",
       method:
         "December 20, 2026 · M2 Pro · Chrome 159.0.8154.108 and Brave 1.101.67 (Chromium 159.0.8154.113). The record, download and draft tests used four profile pairs with two rounds each. A separate headless test used eight fresh profile pairs and alternated browser order. It checked the selection and scroll position after window.find, then verified all four form values after navigating back. All 80 checks passed. Times include automation and validation on local pages. They exclude internet latency and opening the Find bar.",
       source: "files/README.md",
@@ -2936,13 +2982,13 @@ const reports: Partial<Record<string, Fieldwork>> = {
           app: "Google Chrome",
           tasks: [
             {
-              task: "Open a local record",
+              task: "Open a local HTML file",
               ms: [
                 59.827, 60.698, 52.179, 54.511, 46.555, 52.781, 50.409, 43.019,
               ],
             },
             {
-              task: "Download the file",
+              task: "Download a file",
               ms: [
                 35.72, 26.174, 30.464, 28.832, 38.35, 22.872, 42.758, 29.618,
               ],
@@ -2969,13 +3015,13 @@ const reports: Partial<Record<string, Fieldwork>> = {
           app: "Brave",
           tasks: [
             {
-              task: "Open a local record",
+              task: "Open a local HTML file",
               ms: [
                 63.114, 51.101, 57.326, 56.769, 62.674, 62.281, 63.187, 55.467,
               ],
             },
             {
-              task: "Download the file",
+              task: "Download a file",
               ms: [31.784, 45.38, 31.719, 27.797, 25.46, 19.878, 31.118, 27.64],
             },
             {
@@ -3361,7 +3407,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "Google Sheets and Univer Sheets Core **produced the same eight totals** after filling one SUM formula down the column.",
       method:
-        "December 19, 2026 · Google Sheets in Chrome on an M4 and Univer Sheets Core 1.6.3 on an M5 Pro. Both tests started with a paste. Sheets copied 54 cells for verification, while Univer read the totals directly. Different machines, scripted delays and background load rule out a speed ranking. We didn’t test workbook import or export.",
+        "December 19, 2026 · Google Sheets in Chrome on an M4 and Univer Sheets Core 1.6.3 on an M5 Pro. Both tests started with a paste. Sheets copied 54 cells for verification, while Univer read the totals directly. Different machines, scripted delays and background load rule out a speed ranking. We didn’t test workbook import or export. On December 20, six additional pairs in Univer Sheets 1.6.3 on an M2 Pro timed a scripted paste and a formula update until the canvas received the expected values. Totals rose by 80 on all 12 sheets.",
       source: "office/README.md",
       runs: [
         {
@@ -3381,6 +3427,26 @@ const reports: Partial<Record<string, Fieldwork>> = {
               task: "Paste the table and fill eight totals",
               attempts: 4,
               ms: [758, 755, 802, 827],
+            },
+            {
+              task: "Paste 24 rows",
+              ms: [66.1, 65.2, 69.4, 60.9, 62.9, 64.9],
+              attempts: 6,
+            },
+            {
+              task: "Edit and recalculate 24 rows",
+              ms: [71.5, 65.5, 74.9, 61.4, 63.0, 63.6],
+              attempts: 6,
+            },
+            {
+              task: "Paste 960 rows",
+              ms: [118.8, 118.5, 121.0, 121.9, 123.1, 119.7],
+              attempts: 6,
+            },
+            {
+              task: "Edit and recalculate 960 rows",
+              ms: [70.2, 70.9, 72.7, 65.5, 68.9, 67.8],
+              attempts: 6,
             },
           ],
         },
@@ -3548,7 +3614,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [21, 4, 14],
+            counts: [22, 5, 15],
           },
         ],
         takeaway:
@@ -4839,7 +4905,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [7, 2, 29],
+            counts: [8, 4, 29],
           },
         ],
         takeaway:
@@ -5558,24 +5624,20 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "Sibelius",
-        period: "2013–2026",
+        period: "2013–2024",
         sources: [
           {
-            label: "App Store",
-            counts: [1, 1, 14],
-          },
-          {
             label: "Hacker News",
-            counts: [1, 0, 3],
+            counts: [2, 5, 7],
           },
         ],
         takeaway:
-          "Mobile users find Sibelius useful for **sketching scores** and studying orchestral music. Several iPad reviewers report **crashes and lost edits**, sometimes during playback, and describe difficulty selecting notes or finding familiar desktop controls.",
+          "Desktop users said that entering notes with a **keypad or MIDI keyboard** became fast with practice. Some found it difficult to make changes across measures.",
         href: "sibelius.md",
       },
       {
         name: "MuseScore Studio",
-        period: "2017–2026",
+        period: "2015–2026",
         sources: [
           {
             label: "GitHub",
@@ -5583,11 +5645,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
           {
             label: "Hacker News",
-            counts: [9, 1, 2],
+            counts: [18, 18, 12],
           },
         ],
         takeaway:
-          "Musicians value **immediate playback** and visual feedback when entering notes, especially for learning and lead sheets. Some find simple notation cumbersome. GitHub issues overrepresent breakage, including **altered ties and articulations** after editing or file transfers.",
+          "Composers used **playback** to check notes as they wrote and exported scores to other tools for production or typesetting. Some found it awkward to specify each note’s duration before entering its pitch.",
         href: "musescore-studio.md",
       },
     ],
@@ -6093,11 +6155,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [10, 5, 5],
+            counts: [10, 9, 12],
           },
         ],
         takeaway:
-          "Users credited **keyboard shortcuts** and consistently fast responses with making busy inboxes quicker to clear. **Subscription cost** prompted several cancellations, and some missed a unified inbox or more control over conversation grouping.",
+          "Users said **keyboard shortcuts** helped them clear busy inboxes quickly. Some canceled over the price or missed being able to see multiple accounts in one inbox.",
         href: "superhuman.md",
       },
     ],
@@ -6599,8 +6661,8 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Team assignments",
           id: "team-assignments",
-          values: ["verified", "unknown"],
-          note: "Todoist lets you assign tasks to teammates. Super Productivity relies on a Plainspace connection for shared projects. We haven’t confirmed it in the Store edition.",
+          values: ["verified", "missing"],
+          note: "Todoist lets you assign tasks to teammates. The local Store edition of Super Productivity 20.3.2 blocks the connection to Plainspace that assignments require.",
           sources: [
             "https://www.todoist.com/features",
             "https://github.com/super-productivity/super-productivity/blob/6b023e11b87c2e5087950ac203eea941e4d79ade/docs/wiki/2.07-Manage-Task-Integrations.md#L80-L101",
@@ -6641,28 +6703,28 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [17, 4, 1],
+            counts: [34, 10, 3],
           },
         ],
         takeaway:
-          "Longtime users praised **quick mobile capture** and scheduling recurring tasks in plain language. Complaints were less consistent, ranging from **complex filters** and awkward multi-selection to sluggishness and limited control over hosting.",
+          "People used **quick entry and recurring tasks** to keep track of everyday commitments for years. Some struggled to reschedule repeat tasks or manage several items at once.",
         href: "todoist.md",
       },
       {
         name: "Super Productivity",
-        period: "2022–2026",
+        period: "2021–2026",
         sources: [
           {
             label: "GitHub",
-            counts: [0, 2, 18],
+            counts: [0, 1, 15],
           },
           {
             label: "Hacker News",
-            counts: [2, 0, 0],
+            counts: [2, 1, 0],
           },
         ],
         takeaway:
-          "Users appreciated **focus timers** and Android widgets. GitHub issues overrepresent bugs here, with repeated reports of **missing sync emails** and tasks appearing under unexpected dates or disappearing from the Today view.",
+          "Users liked the **focus timer** for staying on task. Others reported missing sync emails and tasks disappearing from the Today view or landing on the wrong date.",
         href: "super-productivity.md",
       },
     ],

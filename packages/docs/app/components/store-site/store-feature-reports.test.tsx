@@ -280,7 +280,15 @@ it("shows the three-trial M2 edit medians separately from M4 saves", async () =>
     expect(time.parentElement).toBe(chart.getByText(name).parentElement);
     expect(time.closest("details")).toBeNull();
   }
-  expect(view.getAllByRole("group", { name: /.+/ })).toHaveLength(2);
+  // oracle-change: The 50 MiB open and insert commands join the existing edit and save charts.
+  expect(view.getAllByRole("group", { name: /.+/ })).toHaveLength(4);
+  expect(
+    view.getByRole("group", { name: "Open a 50 MiB text file" }).textContent,
+  ).toContain("868.06 ms");
+  expect(
+    view.getByRole("group", { name: "Insert a character in 50 MiB" })
+      .textContent,
+  ).toContain("2.14 ms");
   expect(
     view.getByText(/paired screenshots and edit timings/).getAttribute("href"),
   ).toContain("/editors/m2/README.md");
@@ -320,7 +328,7 @@ it("explains how the two PSD opening times were measured", async () => {
   expect(photo.getByText(/Photoshop opened a local file/)).toBeTruthy();
 });
 
-// oracle-change: Show the four import fixtures plus SVG and PDF exports. Keep all twelve raw export series.
+// oracle-change: Show the four import fixtures plus all four formats. Keep all twelve raw export series.
 it("pairs import and export medians with the right file and editor", async () => {
   const { ImportTiming } = await import("./store-editor-timing");
   const design = render(<ImportTiming />);
@@ -344,7 +352,7 @@ it("pairs import and export medians with the right file and editor", async () =>
       expect(time.parentElement).toBe(within(row).getByText(app).parentElement);
     }
   }
-  for (const format of ["SVG", "PDF"]) {
+  for (const format of ["SVG", "PDF", "PNG", "JPEG"]) {
     // oracle-change: The compact chart labels each export with the action and file format.
     const row = design.getByText("Export " + format).parentElement;
     ok(row);
@@ -528,16 +536,12 @@ it("links FigCraft’s scorecard to the matching measurements", async () => {
   const grid = scoreGrid("figma");
   ok(grid);
   const view = render(<GroupQuickReview group={grid} slug="figma" />);
-  // oracle-change: Display the SVG medians without grading different export methods.
+  // oracle-change: Use all four end-to-end export medians in the grade.
   expect(
     view
       .getAllByRole("link", { name: /Performance/ })
       .map((el) => el.textContent),
-  ).toEqual([
-    "PerformanceSVG export63.32 ms",
-    "PerformanceSVG export459.32 ms",
-    "PerformanceSVG export30.13 ms",
-  ]);
+  ).toEqual(["PerformanceB78.8", "PerformanceD12.4", "PerformanceA100"]);
   expect(view.queryByText(/median exports/)).toBeNull();
 });
 it.each(["lightroom", "illustrator", "tldraw"])(
@@ -654,6 +658,8 @@ it("changes the PSD tolerance while keeping the comparison mask and exclusions f
   }
   const previous = location.href;
   try {
+    // oracle-change: Focus the gallery on real edits. Diagnostic layers are under a disclosure.
+    fireEvent.click(view.getByText("Layer and effect tests"));
     fireEvent.click(view.getByRole("button", { name: "Blend modes" }));
     expect(view.getByText(/rendered it purple/)).toBeTruthy();
     expect(location.hash).toBe("#psd-blend-and-clipping");
@@ -671,11 +677,16 @@ it("reopens the PSD sample shared from a clean page and tracks later links", asy
   try {
     history.replaceState(null, "", "/oss-benchmarks/photoshop/");
     const gallery = render(<PsdFidelity study />);
+    // oracle-change: The separate diagnostic disclosure opens on a deep link.
+    fireEvent.click(gallery.getByText("Layer and effect tests"));
     fireEvent.click(gallery.getByRole("button", { name: "Patterns" }));
     expect(location.hash).toBe("#psd-patterns");
     gallery.unmount();
 
     const reopened = render(<PsdFidelity study />);
+    expect(
+      reopened.getByText("Layer and effect tests").closest("details")?.open,
+    ).toBe(true);
     expect(
       reopened.getByRole("button", { name: "Patterns", pressed: true }),
     ).toBeTruthy();

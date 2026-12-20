@@ -5,6 +5,7 @@ import { afterEach, expect, it } from "vitest";
 import projects from "../../../scripts/store-evidence/activity/repos.json";
 import {
   activityGrade,
+  activitySummary,
   development,
   months,
   through,
@@ -15,7 +16,8 @@ afterEach(cleanup);
 
 function requiredProject(name: string) {
   const item = development(name);
-  if (!item) throw new Error("No activity for " + name);
+  if (item?.kind !== "repository")
+    throw new Error("No repository activity for " + name);
   return item;
 }
 
@@ -32,6 +34,38 @@ it("counts recent weeks, with no extra credit for volume", () => {
   expect(activityGrade(week(0), false)).toBe("D");
   expect(activityGrade(week(12), true)).toBe("D");
   expect(development("Photoshop")).toBeUndefined();
+});
+
+it("grades only stable Mac announcements for Chrome and keeps repository filters separate", () => {
+  const item = development("Google Chrome");
+  if (item?.kind !== "releases") throw new Error("Missing Chrome releases");
+  expect(item.grade).toBe("A");
+  expect(item.active).toBe(12);
+  expect(item.total).toBe(17);
+  expect(item.weeks.map((dates) => dates.length)).toEqual([
+    2, 1, 2, 1, 2, 1, 2, 1, 1, 1, 1, 2,
+  ]);
+  expect(activitySummary(item.name)).toContain(
+    "Stable Mac release announcements in 12/12 weeks",
+  );
+  expect(item).not.toHaveProperty("counts");
+  expect(item).not.toHaveProperty("repo");
+  const view = render(<Development names={[item.name, "Brave"]} />);
+  const weekly = () => view.getByRole("list", { name: /Stable Mac releases/ });
+  expect(weekly().children).toHaveLength(12);
+  expect(
+    view
+      .getByRole("link", { name: /Latest announcement Dec 17, 2026/ })
+      .getAttribute("href"),
+  ).toBe(item.latest.source_url);
+  fireEvent.change(view.getByRole("combobox"), { target: { value: "3" } });
+  expect(
+    view.getByRole("list", { name: "Brave · Pull requests merged" }),
+  ).toBeTruthy();
+  expect(weekly().children).toHaveLength(12);
+  view.rerender(<Development names={[item.name]} />);
+  expect(view.queryByRole("combobox")).toBeNull();
+  expect(view.queryByText(/Last commit/)).toBeNull();
 });
 
 it("keeps all upstream weeks inside their observation windows", () => {

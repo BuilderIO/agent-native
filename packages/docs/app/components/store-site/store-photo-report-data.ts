@@ -243,16 +243,6 @@ const reports: Partial<Record<string, Report>> = {
         formats,
         figma + "360040028114-Export-static-designs-from-Figma",
       ],
-      [
-        "text-expansion",
-        "Preview longer translations",
-        "mod",
-        "unknown",
-        "Stress test text makes a temporary copy with longer labels so you can spot clipping before translation. We haven’t verified an equivalent Figma workflow.",
-        "/apps/mods/figcraft-stress-test-text/",
-        "",
-        "Stress test text",
-      ],
     ],
   },
 };

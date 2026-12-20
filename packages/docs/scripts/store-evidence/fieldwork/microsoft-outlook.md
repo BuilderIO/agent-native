@@ -31,7 +31,9 @@ Some users valued mail rules and calendar integration. Others ran into repeated 
 | 2026-04-09 | [Hacker News](https://news.ycombinator.com/item?id=47710812) | Negative   | Mailbox claimed storage was full from retained attachments until a hidden storage page was found.      |
 | 2026-04-03 | [Hacker News](https://news.ycombinator.com/item?id=47627886) | Negative   | Work sign-in repeatedly loops credentials and two-factor codes while the screen flickers.              |
 | 2026-03-03 | [Hacker News](https://news.ycombinator.com/item?id=47233082) | Negative   | Reported longstanding difficulty receiving mail from one provider.                                     |
+| 2024-09-27 | [Hacker News](https://news.ycombinator.com/item?id=41668174) | Mixed      | Preferred the new Windows layout but found unread status and category searches unreliable.             |
 | 2023-08-02 | [Hacker News](https://news.ycombinator.com/item?id=36972447) | Negative   | Was unhappy with required workplace Outlook and its web version.                                       |
+| 2021-10-19 | [Hacker News](https://news.ycombinator.com/item?id=28919390) | Mixed      | Liked room scheduling and Exchange sync but struggled with crashes and local cache problems.           |
 | 2017-03-18 | [Hacker News](https://news.ycombinator.com/item?id=13899663) | Positive   | Rated the Android app highest among tried mail apps.                                                   |
 | 2015-05-10 | [Hacker News](https://news.ycombinator.com/item?id=9519889)  | Negative   | Missed advanced Windows functions on the Mac client.                                                   |
 | 2015-03-01 | [Hacker News](https://news.ycombinator.com/item?id=9125822)  | Positive   | Had a good experience with Outlook.com.                                                                |
@@ -42,5 +44,6 @@ Some users valued mail rules and calendar integration. Others ran into repeated 
 | 2013-02-04 | [Hacker News](https://news.ycombinator.com/item?id=5162520)  | Negative   | Processed messages more quickly in Mutt.                                                               |
 | 2010-03-31 | [Hacker News](https://news.ycombinator.com/item?id=1230929)  | Positive   | Preferred handling tasks, contacts and scheduling together with email.                                 |
 | 2010-02-04 | [Hacker News](https://news.ycombinator.com/item?id=1101604)  | Positive   | Valued filing shortcuts and mail rules while testing Outlook 2010.                                     |
+| 2009-11-18 | [Hacker News](https://news.ycombinator.com/item?id=948745)   | Positive   | Relied on Outlook 2007 folders, spam filters and Exchange sync across three computers.                 |
 | 2007-09-11 | [Hacker News](https://news.ycombinator.com/item?id=53242)    | Negative   | Disliked being required to use it at work.                                                             |
 | 2007-09-11 | [Hacker News](https://news.ycombinator.com/item?id=53443)    | Negative   | Disliked mandated Outlook 2003 use at work.                                                            |

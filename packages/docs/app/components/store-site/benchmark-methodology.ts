@@ -53,7 +53,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Performance · 20%",
         explanation:
-          "We need at least two matching tasks with three or more trials per app. For each task we divide the app’s median time by the fastest median in its group. The score is 100 divided by the median of those ratios. Taking twice as long earns 50. Scripted CLI tasks measure the clients with identical local responses and no AI inference.",
+          "We need at least two matching tasks with three or more trials per app. For each task we divide the app’s median time by the fastest median in its group. The score is 100 divided by the median of those ratios. Taking twice as long earns 50. Frame exports compare SVG, PDF, PNG and JPEG across Figma and both alternatives. Photoshop and PhotoCraft use PNG and JPEG saves to disk. File sizes, compression and automation differ, so these scores describe the tested workflows. Desktop editor scores use the first captured readable text and first visible edit on the M2 Pro. VS Code (OSS) uses the visible edit, a 10 MiB save and two 50 MiB commands against VS Code. Scripted CLI tasks measure the clients with identical local responses and no AI inference.",
         sources: [
           ["Timing rules", components + "store-fieldwork.tsx"],
           ["Client trials", evidence + "fieldwork/dev/README.md"],
@@ -63,7 +63,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Active development · 10%",
         explanation:
-          "We reward regular updates. One commit counts as much as a hundred in a week. Nine active weeks out of 12 earn 75 points. Archived projects score zero. We count the whole default branch, including automated work. Our Mail, Calendar and Clips guides show the same activity because those apps share a repository.",
+          "For Chrome we count weeks with stable Mac release announcements. For public repositories we count weeks with commits. One commit counts as much as a hundred in a week. Nine active weeks out of 12 earn 75 points. Archived projects score zero. We count the whole default branch, including automated work. Our Mail, Calendar and Clips guides show the same activity because those apps share a repository.",
         sources: [
           ["Project mapping", evidence + "activity/repos.json"],
           ["GitHub queries", evidence + "activity/collect.mjs"],

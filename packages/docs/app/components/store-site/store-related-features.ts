@@ -96,10 +96,5 @@ export const relatedFeatures: Record<
       "OpenPencil reads and writes .fig files. Check complex layouts after import.",
       "https://openpencil.dev/reference/file-format",
     ],
-    "text-expansion": [
-      "unknown",
-      "We couldn’t confirm a matching command in OpenPencil.",
-      "https://openpencil.dev/reference/figma-compatibility",
-    ],
   },
 };

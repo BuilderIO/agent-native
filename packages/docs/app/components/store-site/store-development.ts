@@ -1,3 +1,4 @@
+import chrome from "../../../scripts/store-evidence/activity/chrome-releases.json";
 import fixes from "../../../scripts/store-evidence/activity/fixes.json";
 import projects from "../../../scripts/store-evidence/activity/repos.json";
 import snapshot from "../../../scripts/store-evidence/activity/snapshot.json";
@@ -6,7 +7,7 @@ export const { through, months } = snapshot;
 const repositories = new Map(Object.entries(snapshot.repositories));
 export const developmentTitle = "Active development";
 export const developmentRule =
-  "A means commits in at least 10 of the last 12 weeks, including one of the last two. B requires six active weeks, including one of the last four. C means some activity below those thresholds. D means no commits in 12 weeks or an archived project. A dash means we couldn’t assess a public source repository.";
+  "We count weeks with commits unless a release measure is shown. A requires at least 10 of the last 12 weeks, including one of the last two. B requires six active weeks, including one of the last four. C means some activity below those thresholds. D means no activity in 12 weeks or an archived project. A dash means we lack public evidence.";
 
 export function activityGrade(
   weeks: readonly (string | null)[],
@@ -19,13 +20,51 @@ export function activityGrade(
   return "C";
 }
 
+function chromeActivity(name: string) {
+  // A newer repository snapshot needs a matching release window.
+  if (chrome.window.through_utc_date_inclusive !== through) return;
+  const start = chrome.window.start_utc_date_inclusive;
+  if (Date.parse(through) - Date.parse(start) !== 83 * 86400000) return;
+  const weeks = Array.from({ length: 12 }, () => [] as string[]);
+  const posts = [...chrome.primary_releases].sort((a, b) =>
+    a.blog_date.localeCompare(b.blog_date),
+  );
+  const latest = posts.at(-1);
+  if (!latest) return;
+  for (const post of posts) {
+    const index = Math.floor(
+      (Date.parse(post.blog_date) - Date.parse(start)) / 604800000,
+    );
+    if (!Number.isInteger(index) || index < 0) return;
+    const week = weeks.at(index);
+    if (!week) return;
+    week.push(post.blog_date);
+  }
+  const dates = weeks.map((week) => week.at(-1) ?? null);
+  return {
+    kind: "releases" as const,
+    label: "Stable Mac releases", // i18n-ignore: English benchmark edition.
+    name,
+    weeks,
+    active: dates.filter(Boolean).length,
+    grade: activityGrade(dates, false),
+    archived: undefined,
+    start,
+    latest,
+    total: posts.length,
+    url: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/activity/chrome-releases.json",
+  };
+}
+
 export function development(name: string) {
+  if (name === "Google Chrome") return chromeActivity(name);
   const project = projects.find((item) => item.name === name);
   if (!project) return;
   const stats = repositories.get(project.repo);
   if (!stats) throw new Error("Missing activity snapshot for " + project.repo);
   if (stats.mirror) return;
   return {
+    kind: "repository" as const,
     ...stats,
     name,
     scope: project.scope,
@@ -45,6 +84,8 @@ export function development(name: string) {
 export function activitySummary(name: string) {
   const item = development(name);
   if (!item) return;
+  if (item.kind === "releases")
+    return `${item.name} · ${item.grade} · Stable Mac release announcements in ${item.active}/12 weeks · Latest announcement ${item.latest.blog_date}`;
   return (
     item.name +
     " · " +

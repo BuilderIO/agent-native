@@ -7,7 +7,9 @@ Designers relied on artboards and print controls for production work. Some prefe
 | Date       | Source                                                       | Assessment | Experience                                                                                             |
 | ---------- | ------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------ |
 | 2026-11-06 | [Hacker News](https://news.ycombinator.com/item?id=50390309) | Negative   | Found Inkscape more intuitive with clearer feedback when starting vector design.                       |
+| 2025-10-29 | [Hacker News](https://news.ycombinator.com/item?id=45749947) | Negative   | Never felt comfortable drawing in Illustrator despite using it across several versions.                |
 | 2025-07-13 | [Hacker News](https://news.ycombinator.com/item?id=44551540) | Positive   | Found an earlier version easy to learn as a student.                                                   |
+| 2024-02-13 | [Hacker News](https://news.ycombinator.com/item?id=39363611) | Positive   | Recovered three illustrations as PDFs while preserving their fonts, vector paths and bounds.           |
 | 2023-11-18 | [Hacker News](https://news.ycombinator.com/item?id=38321305) | Positive   | Enjoyed occasional use of CS2 on Windows 10.                                                           |
 | 2023-09-26 | [Hacker News](https://news.ycombinator.com/item?id=37653845) | Negative   | Lost access to CS6 Illustrator after a Mac update.                                                     |
 | 2023-08-10 | [Hacker News](https://news.ycombinator.com/item?id=37070176) | Negative   | Still preferred FreeHand drawing controls after decades in Illustrator.                                |
@@ -41,6 +43,7 @@ Designers relied on artboards and print controls for production work. Some prefe
 | 2013-06-23 | [Hacker News](https://news.ycombinator.com/item?id=5926398)  | Positive   | Valued the hand tool shortcut for recentering.                                                         |
 | 2013-06-20 | [Hacker News](https://news.ycombinator.com/item?id=5911746)  | Positive   | An education plan made years of use affordable.                                                        |
 | 2013-05-06 | [Hacker News](https://news.ycombinator.com/item?id=5665277)  | Positive   | Found comparable artwork smoother than Sketch on a MacBook Air.                                        |
+| 2013-05-06 | [Hacker News](https://news.ycombinator.com/item?id=5663276)  | Mixed      | Liked the precision of SVG icon editing but struggled with large sets of shapes and gradients.         |
 | 2013-03-20 | [Hacker News](https://news.ycombinator.com/item?id=5409215)  | Positive   | Quickly edited objects and exported high-resolution website prototypes.                                |
 | 2012-11-14 | [Hacker News](https://news.ycombinator.com/item?id=4785897)  | Negative   | Iterated on sketches faster on paper.                                                                  |
 | 2009-12-11 | [Hacker News](https://news.ycombinator.com/item?id=989808)   | Positive   | Used Illustrator for pie charts when R and Matlab output looked poor.                                  |

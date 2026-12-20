@@ -4,8 +4,9 @@
 
 ## Hacker News
 
-8 positive · 4 mixed · 9 negative
+10 positive · 12 mixed · 13 negative
 
+- [2026-11-01 · positive](https://news.ycombinator.com/item?id=50326232) · Found Lapce starts noticeably faster than Zed in his experience, with LSP support on both.
 - [2025-07-23 · mixed](https://news.ycombinator.com/item?id=44661549) · Enjoyed Lapce but missed the ecosystem of other editors.
 - [2025-01-29 · negative](https://news.ycombinator.com/item?id=42870197) · Encountered random crashes and found the interface awkward.
 - [2025-01-29 · positive](https://news.ycombinator.com/item?id=42863769) · Found the editor increasingly appealing for everyday use.
@@ -17,16 +18,29 @@
 - [2024-02-18 · negative](https://news.ycombinator.com/item?id=39422023) · Needed a writable data folder for the portable version and found the error unclear.
 - [2024-02-18 · mixed](https://news.ycombinator.com/item?id=39420212) · Was impressed with an early release despite rough edges.
 - [2024-02-18 · positive](https://news.ycombinator.com/item?id=39419956) · Switched from Zed and found comparable performance across platforms.
+- [2024-02-18 · mixed](https://news.ycombinator.com/item?id=39422953) · Portable version loaded instantly on Windows 10, but remote SSH did not work at all.
+- [2024-02-18 · negative](https://news.ycombinator.com/item?id=39422032) · Retries Lapce every few months and still finds it way too early for a daily driver beside Zed and JetBrains.
+- [2023-11-16 · negative](https://news.ycombinator.com/item?id=38287031) · Hit a bug in the newest version that removes syntax highlighting.
+- [2023-11-15 · negative](https://news.ycombinator.com/item?id=38272214) · Measured hello-world memory at 900MB for Lapce versus 400MB for VS Code on Windows 11.
 - [2023-11-14 · negative](https://news.ycombinator.com/item?id=38265038) · Said the lack of folding at the time ruled it out.
+- [2023-11-14 · mixed](https://news.ycombinator.com/item?id=38267449) · Used Lapce for three to four months and liked it, but pasting huge blocks broke files enough to send him back to Lite XL.
+- [2023-11-14 · positive](https://news.ycombinator.com/item?id=38266319) · Has used Lapce for a year to navigate larger codebases, valuing the clean minimal UI, filesystem tree and LSP navigation.
 - [2023-08-13 · positive](https://news.ycombinator.com/item?id=37110679) · Found it covered the integrations needed for hobby projects.
+- [2023-05-22 · negative](https://news.ycombinator.com/item?id=36030882) · Last tried Lapce and found the overall UX not there yet.
 - [2023-03-22 · negative](https://news.ycombinator.com/item?id=35263759) · Reported high CPU use with a single empty tab on a Mac.
 - [2023-03-22 · positive](https://news.ycombinator.com/item?id=35262305) · Found it noticeably more responsive than VS Code.
 - [2022-12-27 · negative](https://news.ycombinator.com/item?id=34153599) · Found it sluggish on an older Chromebook.
+- [2022-12-21 · mixed](https://news.ycombinator.com/item?id=34079435) · Installed Lapce with other native Rust and Go editors and removed them all as immature, while seeing promise.
 - [2022-11-11 · positive](https://news.ycombinator.com/item?id=33567677) · Switched from Sublime for faster editing.
 - [2022-11-06 · negative](https://news.ycombinator.com/item?id=33498849) · Could find only a limited range of language server integrations.
+- [2022-10-10 · mixed](https://news.ycombinator.com/item?id=33148633) · Found Lapce very fast with a surprisingly complete UI, marred by alignment and context-menu niggles on Windows.
+- [2022-09-04 · mixed](https://news.ycombinator.com/item?id=32717091) · Fast startup on Windows 11, but high idle CPU and GPU use made it a pass for now.
 - [2022-04-11 · positive](https://news.ycombinator.com/item?id=30990076) · Liked remote development and WSL support.
+- [2022-03-18 · mixed](https://news.ycombinator.com/item?id=30718638) · Hit a completion and command-palette key-navigation bug and worked around it with a custom keymap, happy enough with editable keymaps.
 - [2022-03-17 · mixed](https://news.ycombinator.com/item?id=30709891) · Liked the single executable and startup speed but encountered bugs in an early build.
 - [2022-03-17 · negative](https://news.ycombinator.com/item?id=30709852) · Saw an almost entirely black window on Ubuntu.
+- [2022-03-17 · mixed](https://news.ycombinator.com/item?id=30708893) · Just tried Lapce on Linux: single fast binary, but new and lacking ecosystem, with broken arrow keys in the command palette.
+- [2022-03-17 · mixed](https://news.ycombinator.com/item?id=30711053) · Tried Lapce briefly: half the memory of other graphical editors and extremely fast, but needs more language support and system dialogs.
 
 ## Reddit
 

@@ -45,13 +45,16 @@ export function benchmarkDetail(id: string) {
     page,
   );
   const images = apps.flatMap((name) => {
-    const slide = screens.captures.get(name)?.[0];
-    if (!slide) return [];
-    const source =
-      screens.publisher?.src === slide.src
-        ? screens.publisher.source
-        : undefined;
-    return [{ ...slide, name, source }];
+    const slides = (screens.captures.get(name) ?? []).map((slide) => ({
+      ...slide,
+      source:
+        screens.publisher?.src === slide.src
+          ? screens.publisher.source
+          : screens.decision?.reference.src === slide.src
+            ? screens.decision.reference.url
+            : undefined,
+    }));
+    return slides.length ? [{ name, slides }] : [];
   });
   const feedback = apps.flatMap<Feedback>((name) => {
     const pilot = pilotIds[name];

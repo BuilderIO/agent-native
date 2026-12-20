@@ -44,30 +44,31 @@ it("covers every guide once, including unverified cells and the four pilot matri
     // oracle-change: Quick Compare adds two mod comparisons. CodeEdit extensions are partial and Compositor lacks ATN playback and UXP panels.
     supported: 345,
     partial: 62,
-    missing: 65,
-    unknown: 8,
+    // oracle-change: The local Store edition cannot connect to Plainspace for team assignments.
+    missing: 66,
+    unknown: 7,
   });
 });
 
 it("counts each product sample once, while keeping issue-only feedback out of the two-sided summary", () => {
-  // oracle-change: Added 39 Premiere Pro and 43 Final Cut Pro reports, counted once per product.
+  // oracle-change: New desktop audio reports replace iPad coverage in the Sibelius counts.
   // FilmCraft appears in three guides. MailCraft has only issue reports,
   // and the other communications alternatives have no qualifying sample.
   expect(
     categories.find((row) => row.name === "Audio and video"),
-  ).toMatchObject({ products: 15, reports: 509 });
+  ).toMatchObject({ products: 15, reports: 582 });
   expect(categories.find((row) => row.name === "Communication")).toMatchObject({
-    // oracle-change: 18 additional desktop Outlook experiences.
-    reports: 120,
+    // oracle-change: Gmail, Superhuman and Outlook add 53 verified reports.
+    reports: 173,
     alternativeFeedback: { products: 0, positive: 0, mixed: 0, negative: 0 },
   });
   expect(overall).toMatchObject({
     products: 113,
-    // oracle-change: 225 new reports across nine products, counting WordCraft once across two guides.
-    reports: 4366,
-    positive: 1597,
-    mixed: 817,
-    negative: 1952,
+    // oracle-change: Add 253 verified reports and move 24 mobile-only reports outside desktop totals.
+    reports: 4595,
+    positive: 1687,
+    mixed: 890,
+    negative: 2018,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -133,14 +134,14 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
 
 it("identifies eligible audio and video products and separates chart reports from the broader collection", () => {
   const audio = categories.find((c) => c.name === "Audio and video");
-  // oracle-change: The 82 additional video reports cover the original editors.
-  expect(audio?.reports).toBe(509);
+  // oracle-change: Audacity and MuseScore join FilmCraft with sufficient firsthand feedback.
+  expect(audio?.reports).toBe(582);
   expect(audio?.alternativeFeedback).toMatchObject({
-    products: 1,
-    soleProduct: "FilmCraft",
-    positive: 12,
-    mixed: 7,
-    negative: 25,
+    products: 3,
+    soleProduct: "",
+    positive: 48,
+    mixed: 36,
+    negative: 50,
   });
   for (const row of [...categories, overall]) {
     for (const side of [row.originalFeedback, row.alternativeFeedback]) {
@@ -151,14 +152,17 @@ it("identifies eligible audio and video products and separates chart reports fro
 
 it("requires one alternative to cover the whole checklist and separates uncertain results", () => {
   const { outcomes } = storeReport();
-  // oracle-change: StackEdit stores Markdown tables, resolving the Notion database gap.
-  expect(outcomes).toEqual({ covered: 17, compromise: 38, unclear: 1 });
+  // oracle-change: The Todoist comparison now has a confirmed team assignment gap.
+  expect(outcomes).toEqual({ covered: 17, compromise: 39, unclear: 0 });
   expect(
     comparisons
       .filter((c) => c.outcome === "unclear")
       .map((c) => c.slug)
       .sort(),
-  ).toEqual(["todoist"]);
+  ).toEqual([]);
+  expect(comparisons.find((row) => row.slug === "todoist")?.outcome).toBe(
+    "compromise",
+  );
   expect(comparisons.flatMap((c) => c.byApp)).toHaveLength(73);
   for (const row of comparisons) {
     expect(row.byApp.map((item) => item.app)).toEqual(row.alternatives);
@@ -170,14 +174,14 @@ it("requires one alternative to cover the whole checklist and separates uncertai
 });
 
 it("splits the eligible feedback by forum without counting recurring products twice", () => {
-  // oracle-change: WordCraft now qualifies in both the Word and Google Docs comparisons.
-  expect(storeReport().pairedGuides).toBe(28);
+  // oracle-change: Both sides now qualify in the Audition and Amplitude comparisons.
+  expect(storeReport().pairedGuides).toBe(30);
   expect(overall.forums).toEqual([
     {
       label: "Hacker News",
-      // oracle-change: Include new forum samples and the earlier WordCraft reports that now qualify.
-      original: { positive: 813, total: 1775 },
-      alternative: { positive: 448, total: 836 },
+      // oracle-change: Include qualifying desktop reports from the audio, productivity, communication, design and editor samples.
+      original: { positive: 878, total: 1917 },
+      alternative: { positive: 492, total: 955 },
     },
     {
       label: "Reddit",
