@@ -18,6 +18,7 @@ import {
 } from "./store-development";
 import { EditorLabel } from "./store-editor-label";
 import { speedRatios, type Fieldwork } from "./store-fieldwork";
+import { performanceReading } from "./store-performance-reading";
 import { type FeatureGrid, type Status } from "./store-photo-report-data";
 
 const green = "text-emerald-300 light:text-emerald-800";
@@ -109,21 +110,27 @@ function featureGrade(core: number | null, extra: number | null) {
 
 function Metric({
   label,
+  detail,
   href,
   tone = muted,
   children,
 }: {
   label: string;
+  detail?: string;
   href?: string | undefined;
   tone?: string;
   children: ReactNode;
 }) {
   const content = (
     <>
-      <span className="text-[var(--b-text-secondary)]">{label}</span>
+      <span className="text-[var(--b-text-secondary)]">
+        {label}
+        {detail && <span className="block text-xs leading-4">{detail}</span>}
+      </span>
       <span
         className={
-          "min-w-0 text-right font-semibold tabular-nums " +
+          (detail ? "shrink-0 " : "min-w-0 ") +
+          "text-right font-semibold tabular-nums " +
           (href
             ? "decoration-current/40 underline underline-offset-4 group-hover:decoration-current "
             : "") +
@@ -173,7 +180,7 @@ export function GroupQuickReview({
   });
   const speed = speedRatios(group.apps, fieldwork?.trial).map((ratio) =>
     ratio === null
-      ? "—"
+      ? undefined
       : ratio <= 1.25
         ? "A"
         : ratio <= 2
@@ -316,7 +323,11 @@ export function GroupQuickReview({
           const grade = featureGrade(core, extra);
           const activity = development(name);
           const custom = customGrade(name),
-            timing = speed[i] ?? "—";
+            timing = speed[i];
+          const reading =
+            !timing && performance
+              ? performanceReading(name, fieldwork?.trial)
+              : undefined;
           return (
             <article
               key={name}
@@ -366,10 +377,11 @@ export function GroupQuickReview({
               )}
               <Metric
                 label={fieldwork?.trial?.metric ?? article.performance}
-                tone={colors[timing]}
+                detail={reading?.task}
+                tone={colors[timing ?? "—"]}
                 href={performance ? "#performance" : undefined}
               >
-                {timing}
+                {timing ?? reading?.time ?? article.untimed}
               </Metric>
               <Metric
                 label={article.sentiment}
@@ -435,9 +447,10 @@ const article = {
   psdSpeed:
     "Performance · Only PhotoCraft waited for a visible redraw. We show the recorded times without assigning speed grades. Compositor’s decoder test did not measure editor speed.",
   speed:
-    "Performance · We compare at least two shared tasks with three or more runs each. Divide each median time by the fastest median for that task, then take the median ratio. A up to 1.25×, B up to 2×, C up to 4×, D above 4×. These grades cover the tested setups only.",
+    "Performance · Times are medians for the named tasks. We grade speed only when all apps share at least two tasks with three or more runs each. Divide each median time by the fastest median for that task, then take the median ratio. A up to 1.25×, B up to 2×, C up to 4×, D above 4×. These grades cover the tested setups only.",
   terms: "US prices · December 2026",
   performance: "Performance",
+  untimed: "No timing",
   sentiment: "Sentiment",
   price: "Price",
 };

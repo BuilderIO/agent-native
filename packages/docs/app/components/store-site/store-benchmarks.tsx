@@ -17,7 +17,10 @@ const copy = {
   intro:
     "Compare each open-source app with the product it could replace. Choose a row to see the feature checks, file tests and measurements behind its score.",
   methodology: "How we score apps",
+  resources: "Further reading",
+  guides: "All comparison guides",
   coding: "OpenCode vs. T3 Code",
+  methods: "Test files and scoring criteria",
   filterCategoryGroup: "Filter benchmarks by category",
   catAll: "All",
   catCreative: "Creative",
@@ -80,14 +83,18 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
             </div>
           </Ranking>
 
-          {(category === "all" || category === "editors") && (
-            <Link
-              className="underline! underline-offset-4"
-              to={path(benchmarkPath("t3-code"))}
-            >
-              {copy.coding}
-            </Link>
-          )}
+          <section className="border-t border-[var(--b-border-subtle)] pt-6">
+            <h2 className="m-0 text-xl font-medium">{copy.resources}</h2>
+            <nav className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm [&_a]:underline! [&_a]:underline-offset-4">
+              <Link to={path("/apps/alternatives/")}>{copy.guides}</Link>
+              <Link to={path(benchmarkMethodology.path + "#evidence")}>
+                {copy.methods}
+              </Link>
+              {(category === "all" || category === "editors") && (
+                <Link to={path(benchmarkPath("t3-code"))}>{copy.coding}</Link>
+              )}
+            </nav>
+          </section>
           <StoreDisclaimer />
         </GridInner>
       </PageSection>

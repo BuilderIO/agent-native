@@ -10,9 +10,9 @@ import { editorChoice } from "./store-choices";
 import { appScreenshots } from "./store-content";
 import { designComparison } from "./store-design-comparisons";
 import { listingCopy, listingText } from "./store-listing-copy";
-import { isModIndexable } from "./store-mod-details";
+import { isModIndexable, modDetail } from "./store-mod-details";
 import { modSummary } from "./store-mods-copy";
-import { modsForApp } from "./store-mods-data";
+import { featuredMods, modsForApp } from "./store-mods-data";
 
 // Shared copy for the English comparison guides and their Markdown editions.
 export const modGuide = {
@@ -106,8 +106,8 @@ export function comparisonPage(
   const apps = guide
     ? [primary, ...guide.apps.filter((app) => app !== primary)]
     : [];
-  const availableTasks = apps.flatMap((app) =>
-    modsForApp(app.id).flatMap((mod) => {
+  const tasks = apps.flatMap((app) => {
+    const available = modsForApp(app.id).flatMap((mod) => {
       const summary =
         locale === "en-US"
           ? modSummary(mod.id)
@@ -115,16 +115,16 @@ export function comparisonPage(
       return summary && (locale === "en-US" || isModIndexable(mod))
         ? [{ mod, summary, host: app.name }]
         : [];
-    }),
-  );
-  const tasks =
-    guide?.slug === "tldraw" && choice
-      ? [
-          "excalidraw-tidy-diagram",
-          "excalidraw-select-branch",
-          "excalidraw-slides",
-        ].flatMap((id) => availableTasks.filter(({ mod }) => mod.id === id))
-      : availableTasks;
+    });
+    if (locale !== "en-US") return available;
+    // Lead with a verified example or a Store pick. Keep the rest in catalog order.
+    const lead =
+      available.find(({ mod }) => modDetail(mod)?.verifiedInApp) ??
+      available.find(({ mod }) => featuredMods.includes(mod));
+    return lead
+      ? [lead, ...available.filter((task) => task !== lead)]
+      : available;
+  });
   const items = guide
     ? apps.map((app) => ({
         name: app.name,

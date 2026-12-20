@@ -1,0 +1,110 @@
+import diagrams from "../../../public/store-preview/samples/diagram-export.json";
+import saves from "../../../scripts/store-evidence/editors/save/results.json";
+import exportsData from "../../../scripts/store-evidence/figexports/chart-input.json";
+import decoder from "../../../scripts/store-evidence/psd-import/compositor/results.json";
+import workflow from "../../../scripts/store-evidence/psd-import/workflow/summary.json";
+import type { Trial } from "./store-fieldwork";
+
+// Keep the measured component or mod in the label when it differs from the app.
+const scopedRuns: Record<string, string> = {
+  Immich: "Rank sharpness mod only",
+  "SVG-Edit": "SVG-Edit with Merge shades",
+  Squoosh: "Squoosh with Limit size",
+  MaterialCraft: "MaterialCraft CLI",
+  "Univer Sheets": "Univer Sheets Core",
+  "Agent-Native Mail": "Agent-Native Mail · reader component",
+  "Agent-Native Clips": "Agent-Native Clips · transcript component",
+  "Agent-Native Calendar": "Agent-Native Calendar · search component",
+};
+
+function reading(task: string, ms: number) {
+  return {
+    task,
+    time:
+      ms >= 1000
+        ? (ms / 1000).toFixed(2) + " s"
+        : Number(ms.toFixed(2)) + " ms",
+  };
+}
+
+function valid({ ms, attempts }: { ms: number[]; attempts?: number }) {
+  return (
+    ms.length > 0 &&
+    ms.every((t) => Number.isFinite(t) && t > 0) &&
+    (attempts === undefined ||
+      (Number.isInteger(attempts) && attempts >= ms.length))
+  );
+}
+
+function median(task: string, ms: number[]) {
+  const sorted = [...ms].sort((a, b) => a - b);
+  const low = sorted.at(Math.floor((sorted.length - 1) / 2));
+  const high = sorted.at(Math.floor(sorted.length / 2));
+  if (low === undefined || high === undefined) return undefined;
+  return reading(task, (low + high) / 2);
+}
+
+export function performanceReading(
+  name: string,
+  trial?: Trial,
+): { task: string; time: string } | undefined {
+  // An editor can appear in several guides with different tests.
+  if (trial) {
+    const local = trial.local?.runs.find((run) => run.app === name);
+    if (trial.local && local && valid(local))
+      return median(trial.local.task, local.ms);
+    const run =
+      trial.runs.find((r) => r.app === name) ??
+      trial.runs.find((r) => r.app === scopedRuns[name]);
+    if (!run) return undefined;
+    const tasks = run.tasks.filter(valid);
+    const sample =
+      tasks.find(({ task }) =>
+        trial.runs.every((other) =>
+          other.tasks.some((t) => t.task === task && valid(t)),
+        ),
+      ) ?? tasks.at(0);
+    if (!sample) return undefined;
+    const label =
+      run.app === name ? sample.task : run.app + " · " + sample.task;
+    return median(label, sample.ms);
+  }
+
+  if (name === "Compositor")
+    return median(
+      "PSD decoder only",
+      decoder.results
+        .filter((file) => file.outcome === "ok")
+        .map((file) => file.median_ms),
+    );
+  if (name === "PhotoCraft" || name === "Photoshop") {
+    const edit =
+      name === "PhotoCraft" ? workflow.photocraft : workflow.photoshop;
+    return reading("Complete edit", edit.medianMs);
+  }
+  const svg = exportsData.series.find(
+    (r) => r.app === name && r.format === "SVG",
+  );
+  if (svg) return reading("SVG export", svg.medianMs);
+  const editors: Partial<Record<string, number>> = {
+    "VS Code": saves.medians.VS,
+    "VS Code (OSS)": saves.medians.OSS,
+    Zed: saves.medians.Zed,
+    CodeEdit: saves.medians.CodeEdit,
+    Lapce: saves.medians.Lapce,
+  };
+  const elapsed = editors[name];
+  if (typeof elapsed === "number") return reading("Edit and save", elapsed);
+  if (name === "Excalidraw" || name === "Mermaid Live Editor") {
+    const tool = name === "Excalidraw" ? name : "Mermaid";
+    const first = diagrams.tests.find((test) => test.mode === "first");
+    if (first)
+      return median(
+        "First SVG export from text",
+        first.runs
+          .filter((r) => r.tool === tool && r.valid && !r.warmup)
+          .map((r) => r.ms),
+      );
+  }
+  return undefined;
+}

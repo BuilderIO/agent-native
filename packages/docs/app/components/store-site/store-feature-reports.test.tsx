@@ -345,7 +345,8 @@ it("pairs import and export medians with the right file and editor", async () =>
     }
   }
   for (const format of ["SVG", "PDF"]) {
-    const row = design.getByText(format).parentElement;
+    // oracle-change: The compact chart labels each export with the action and file format.
+    const row = design.getByText("Export " + format).parentElement;
     ok(row);
     for (const app of ["FigCraft", "Figma", "OpenPencil"]) {
       const sample = designExports.series.find(
@@ -526,12 +527,16 @@ it("links FigCraft’s scorecard to the matching measurements", async () => {
   const grid = scoreGrid("figma");
   ok(grid);
   const view = render(<GroupQuickReview group={grid} slug="figma" />);
-  // oracle-change: Online and local exports are not interchangeable speed tests.
+  // oracle-change: Display the SVG medians without grading different export methods.
   expect(
     view
       .getAllByRole("link", { name: /Performance/ })
       .map((el) => el.textContent),
-  ).toEqual(["Performance—", "Performance—", "Performance—"]);
+  ).toEqual([
+    "PerformanceSVG export63.32 ms",
+    "PerformanceSVG export459.32 ms",
+    "PerformanceSVG export30.13 ms",
+  ]);
   expect(view.queryByText(/median exports/)).toBeNull();
 });
 it.each(["lightroom", "illustrator", "tldraw"])(

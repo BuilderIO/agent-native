@@ -289,6 +289,11 @@ it("shows the return trip and leads with Tidy diagram for Excalidraw", async () 
   if (!("choice" in page) || !page.choice)
     throw new Error("Missing comparison");
   expect(page.tasks.at(0)?.mod.id).toBe("excalidraw-tidy-diagram");
+  expect(page.tasks.map(({ mod }) => mod.id).sort()).toEqual(
+    modsForApp("excalidraw")
+      .map((mod) => mod.id)
+      .sort(),
+  );
   const html = renderToStaticMarkup(
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
       <MemoryRouter>
@@ -488,15 +493,13 @@ it("gives every English comparison a table and sourced questions that start clos
     const grades = html.match(/aria-label="Feature coverage grade"/g) ?? [];
     expect(grades.length).toBeGreaterThanOrEqual(2);
     expect(html.match(/href="#pricing"/g)).toHaveLength(grades.length);
-    // oracle-change: One disclosure serves every product. Detailed measurements belong below the cards.
+    // oracle-change: One disclosure serves every product. Named task times can appear on cards.
     const cards =
       html.split('aria-label="Feature grades"')[1]?.split("</section>")[0] ??
       "";
     expect(cards.match(/<details/g)).toHaveLength(1);
     expect(cards.match(/href="#customization"/g)).toHaveLength(grades.length);
-    expect(cards).not.toMatch(
-      /href="#interface"|Median time|\d+ screenshots?|\d+ ms\b/,
-    );
+    expect(cards).not.toMatch(/href="#interface"|Median time|\d+ screenshots?/);
     for (const match of html.matchAll(/href="#([^"]+)"/g)) {
       expect(html).toContain('id="' + match[1] + '"');
     }

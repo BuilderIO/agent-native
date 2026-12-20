@@ -40,10 +40,14 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Compatibility · 20%",
         explanation:
-          "We score the percentage of comparable files that passed the relevant test. For PSD and Figma files we check visual differences. For Office files we check content after export, editing and reopening. A decoder check alone earns no compatibility score.",
+          "We score the share of comparable files or extension IDs that pass each check. For VS Code (OSS), we look up the recommended extensions of three projects in Open VSX by publisher and ID. This measures catalog availability only. For PSD and Figma files we check visual differences. For Office files we check content after export, editing and reopening. A decoder check alone earns no compatibility score.",
         sources: [
           ["File test criteria", benchmarkMethodology.path + "#evidence"],
-          ["Recorded file comparisons", components + "store-benchmarks.tsx"],
+          [
+            "Recorded file comparisons",
+            components + "store-benchmark-compatibility.ts",
+          ],
+          ["Extension catalog checks", evidence + "editors/catalog/README.md"],
         ],
       },
       {
@@ -78,7 +82,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Changing the weights",
         explanation:
-          "Multiply each score by its weight and divide the sum by the total weight of the available scores. If only core features and activity have scores, 90 for features and 75 for activity gives (90 × 40 + 75 × 10) ÷ 50 = 87. We drop the weight of any missing score. A dash appears if no available score has weight.",
+          "Multiply each score by its weight and divide the sum by the total weight of the available scores. If only core features and activity have scores, 90 for features and 75 for activity gives (90 × 40 + 75 × 10) ÷ 50 = 87. We drop the weight of any missing score. Overall grades start at 90 for A, 75 for B and 50 for C. Lower scores earn D. A dash appears if no available score has weight.",
         sources: [
           ["Ranking code", components + "store-benchmark-ranking.tsx"],
           ["Adjust the weights", benchmarkIndex.path],

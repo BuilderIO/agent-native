@@ -21,9 +21,9 @@ const guides = {
       alt: "Photoshop with the same alpine lake photograph open",
     },
     canvas:
-      "Lift the left side of the curve to brighten the waves. PhotoCraft shows a histogram behind the curve so you can see how much of the photo sits in shadow.",
+      "PhotoCraft keeps the toolbar on the left and stacks adjustment controls above the layers on the right.",
     originalCanvas:
-      "In Photoshop, the Curves adjustment has its own mask. Paint black on the mask over the sky to keep the adjustment on the water.",
+      "Photoshop puts tool options across the top. The dock on the right groups Properties, Layers and other panels into tabs.",
     detail: {
       src: "/store-preview/samples/riviera-editor.webp",
       alt: "Riviera poster with five layers visible in PhotoCraft",
@@ -39,7 +39,7 @@ const guides = {
     mod: "photocraft-history-wipe",
     customize: "The editing interface",
     overview:
-      "How would you **brighten the waves without washing out the sunset**? Both editors put the Curves controls above the Layers panel, so you can adjust the light and choose where the change applies.",
+      "Both editors put the canvas between a narrow toolbar and a stack of panels. Compare the same photo and layered poster in each workspace.",
     summary: // i18n-ignore: English editorial edition only.
       "The biggest difference is **what you need to deliver**. For a finished JPEG, you can judge the result by eye. For a layered PSD, your client also needs to be able to change the headline, swap a photo and keep the effects intact.",
     example:
@@ -51,7 +51,7 @@ const guides = {
       url: "https://helpx.adobe.com/photoshop/desktop/get-started/set-up-toolbars-panels/manage-image-states.html",
       alt: "Photoshop’s History panel with Revert selected",
       caption: // i18n-ignore: English editorial edition only.
-        "Select an earlier state in the History panel to see the whole image at that point. Select the latest state to return to your edit.",
+        "Photoshop’s History panel lists recent edits and lets you return to an earlier version of the image.",
     },
     modAlt: "History wipe divider through a color test image in PhotoCraft",
   },
@@ -66,25 +66,25 @@ const guides = {
       alt: "Aural storefront selected in Figma with product prices in the Layers panel",
     },
     canvas:
-      "Expand Storefront in the Layers panel to find the product cards. The Design panel on the right shows the page color and export options.",
+      "FigCraft puts the layer tree on the left and groups design settings and export controls on the right.",
     originalCanvas:
-      "Figma lists the prices as text layers on the left. The selected frame’s dimensions and fill appear on the right.",
+      "Figma lists individual layers on the left. Select a frame to see its size, position and fill on the right.",
     detail: {
       src: "/store-preview/apps/figcraft.webp",
       alt: "Three mobile travel screens side by side on the FigCraft canvas",
       caption: // i18n-ignore: English editorial edition only.
-        "Keep related screens side by side to compare the same elements at different stages of a booking.",
+        "A single canvas can hold several screens at once. Here, three stages of a booking sit side by side.",
     },
     originalDetail: {
       src: "/store-preview/samples/rail-figma-editor.png",
       alt: "Figma’s SVG export settings beside the Fern Rail ticket",
-      caption:
-        "Figma’s SVG export options let you choose whether to outline text. Clear Outline text if someone needs to edit the route in another app.",
+      caption: // i18n-ignore: English editorial edition only.
+        "Figma keeps the export options next to the selected design, including the choice to convert text to outlines.",
     },
     mod: "figcraft-compare-gaps",
     customize: "The design interface",
     overview:
-      "We opened the same **1440 × 900 storefront** in Figma and FigCraft. Compare the spacing between the sale price and the original price on the first card.",
+      "Both editors show the same **1440 × 900 design**. The canvas sits between the layer list and the controls for the current selection.",
     summary: // i18n-ignore: English editorial edition only.
       "The choice often comes down to **how your team shares work**. A standalone prototype is handy when the client needs to present offline. A shared link is easier when the design changes between reviews.",
     example:

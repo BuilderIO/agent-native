@@ -50,6 +50,12 @@ it("renders every ranked pair and links back to the rankings, guide and sibling 
       expect(html).toContain('href="' + related.path + '"');
     pages.set(path, html);
   }
+  // oracle-change: A recorded time always points to its named task even when there is no speed grade.
+  for (const row of benchmarkRows().filter((entry) => entry.reading)) {
+    const page = pages.get(benchmarkPath(row.id));
+    expect(page).toContain(row.reading?.time);
+    expect(page).toContain('id="performance"');
+  }
   const cli = pages.get(benchmarkPath("opencode"));
   expect(cli).toContain("Scripted CLI speed");
   expect(cli).toContain("https://claude.com/");
@@ -58,7 +64,25 @@ it("renders every ranked pair and links back to the rankings, guide and sibling 
   );
   const code = pages.get("/oss-benchmarks/vs-code-oss/");
   expect(code).toContain("Open VSX");
-  expect(code).toContain("2/5 metrics");
+  // oracle-change: Coverage is visible per metric. Extension availability now has a measured denominator.
+  expect(code).not.toMatch(/\d\/5 metrics/);
+  expect(code).toContain("6/10");
+  expect(code).toContain("ms-vscode.extension-test-runner");
+  expect(code).toContain("Overall score");
+  const fig = pages.get(benchmarkPath("figcraft"));
+  if (!fig) throw Error("Missing FigCraft report");
+  // oracle-change: Attribute the decoder timing, and keep saved-file checks separate from preview scores.
+  expect(pages.get(benchmarkPath("compositor"))).toContain("PSD decoder only");
+  expect(fig).toContain("57 of 2,334");
+  expect(fig).toContain("fig-handoff/README.md");
+  expect(fig.indexOf('id="performance"')).toBeGreaterThan(0);
+  expect(fig.indexOf('id="performance"')).toBeLessThan(
+    fig.indexOf('id="file-compatibility"'),
+  );
+  expect(fig.indexOf('id="file-compatibility"')).toBeLessThan(
+    fig.indexOf(">Interfaces<"),
+  );
+  expect(fig).toContain("12.84% diff");
   expect(code).not.toContain("Readable text");
 });
 it("keeps the coding pilot separate and returns 404 for unknown names", () => {

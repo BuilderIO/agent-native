@@ -21,13 +21,14 @@ import { storeApps } from "./store-content";
 import { DesignBenchmark } from "./store-design-benchmark";
 import { Development } from "./store-development-chart";
 import { DiagramPerformance } from "./store-diagram-timing";
-import { EditorTiming, ImportTiming } from "./store-editor-timing";
+import { EditorTiming, ImportTiming, PhotoTiming } from "./store-editor-timing";
+import { ExtensionCatalog } from "./store-extension-catalog";
 import { FieldFeedback, WorkflowTrial } from "./store-fieldwork";
+import { PsdFidelity } from "./store-file-fidelity";
 import { OfficeFiles } from "./store-office-files";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
-import { StorePhotoshopBenchmark } from "./store-photoshop-benchmark";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon } from "./store-tiles";
 
@@ -40,23 +41,23 @@ const section =
 const copy = {
   rankings: "All benchmarks", // i18n-ignore: English benchmark edition.
   scoring: "Scoring method",
-  score: "Default score",
+  score: "Overall score",
+  catalog: "Extension availability",
   explanation:
-    "Scores use a 100-point scale. A dash means there isn’t enough comparable evidence. We divide that weight among the other measures.",
+    "Only scores out of 100 count toward the overall grade. We leave out ungraded measures and show individual task times where available.",
   screens: "Interfaces",
   credit: "Publisher screenshot",
-  code: "We tested code-server, which runs VS Code (OSS) in a browser and uses Open VSX for extensions. Microsoft’s desktop build uses the Visual Studio Marketplace.",
   decoder: "PSD compatibility",
   decoded: "files decoded",
   limit:
-    "The Swift decoder rejected three 32-bit files. We didn’t test how the app displayed or edited the other files, so decoding doesn’t count toward the compatibility score.",
+    "We timed the Swift decoder alone, with each file already in memory. The summary shows the median of five-run medians for the 23 files it read. It rejected three 32-bit files. We didn’t test how the app displayed or edited the other files, so decoding doesn’t count toward the compatibility score.",
   source: "Decoder results",
   related: "Related benchmarks",
 };
 
 function Decoder() {
   return (
-    <section className={section}>
+    <section id="performance" className={section}>
       <h2 className={heading}>{copy.decoder}</h2>
       <p className="text-xl font-medium tabular-nums">
         {decoder.ok}/{decoder.files} {copy.decoded}
@@ -89,6 +90,31 @@ function Decoder() {
   );
 }
 
+function Score({ value, overall }: { value: number | null; overall: boolean }) {
+  if (value === null)
+    return <dd className="m-0 text-3xl text-[var(--b-text-secondary)]">—</dd>;
+  const score = Number(display(value));
+  const grade = score >= 90 ? "A" : score >= 75 ? "B" : score >= 50 ? "C" : "D";
+  const tone =
+    score >= 75
+      ? "text-emerald-300 light:text-emerald-800"
+      : score >= 50
+        ? "text-amber-200 light:text-amber-800"
+        : "text-rose-300 light:text-rose-800";
+  return (
+    <dd
+      className={
+        "m-0 text-3xl tracking-tight tabular-nums " +
+        tone +
+        (overall ? " font-semibold" : "")
+      }
+    >
+      {display(value)}
+      {overall && <span className="ms-2 text-lg">{grade}</span>}
+    </dd>
+  );
+}
+
 function PairResults({
   detail,
 }: {
@@ -105,36 +131,57 @@ function PairResults({
   return (
     <>
       <section className="space-y-4">
-        {row.id === "code-server" && (
-          <p className="mt-0 max-w-[76ch] leading-relaxed">{copy.code}</p>
-        )}
         <dl className="m-0 grid grid-cols-2 gap-x-4 gap-y-5 border-y border-[var(--b-border-subtle)] py-6 sm:grid-cols-3 xl:grid-cols-6">
           {[copy.score, ...benchmarkFields].map((label, i) => (
             <div key={label} className="flex flex-col justify-between gap-2">
               <dt className={muted}>
-                {i === 3 && trial?.metric ? trial.metric : label}
+                {i === 3
+                  ? (row.reading?.task ?? trial?.metric ?? label)
+                  : i === 2 && row.id === "code-server"
+                    ? copy.catalog
+                    : label}
               </dt>
-              <dd
-                className={
-                  "m-0 text-3xl tracking-tight tabular-nums " +
-                  (i === 0 ? "font-semibold" : "font-normal")
-                }
-              >
-                {display(i === 0 ? score.score : (score.values[i - 1] ?? null))}
-              </dd>
+              {i === 3 && row.reading ? (
+                <dd className="m-0 whitespace-nowrap text-2xl tracking-tight tabular-nums">
+                  <a
+                    className="underline-offset-4 hover:underline"
+                    href="#performance"
+                  >
+                    {row.reading.time}
+                  </a>
+                </dd>
+              ) : (
+                <Score
+                  value={i === 0 ? score.score : (score.values[i - 1] ?? null)}
+                  overall={i === 0}
+                />
+              )}
             </div>
           ))}
         </dl>
         <p className={muted}>
-          <strong>{score.coverage}</strong>
-          {" · "}
           {copy.explanation}{" "}
           <Link to={path(benchmarkMethodology.path)} className={link}>
             {copy.scoring}
           </Link>
         </p>
       </section>
-      {row.id === "photocraft" && <StorePhotoshopBenchmark />}
+      {row.id === "photocraft" && <PhotoTiming />}
+      {row.slug === "miro" && <DiagramPerformance app={row.app} />}
+      {row.slug === "vs-code" && <EditorTiming app={row.app} />}
+      {row.slug === "figma" && <ImportTiming app={row.app} />}
+      {trial && <WorkflowTrial names={grid.apps} trial={trial} />}
+      <FeatureReport
+        slug={row.slug}
+        guide={guide}
+        grid={grid}
+        showIntro={false}
+      />
+      {row.id === "photocraft" && <PsdFidelity study />}
+      {row.id === "code-server" && <ExtensionCatalog />}
+      {row.slug === "figma" && <DesignBenchmark editor={row.app} />}
+      {row.id === "compositor" && <Decoder />}
+      {row.category === "office" && <OfficeFiles slug={row.slug} />}
       {images.length > 0 && (
         <section className="flex flex-col gap-5">
           <h2 className={heading}>{copy.screens}</h2>
@@ -181,21 +228,8 @@ function PairResults({
           </div>
         </section>
       )}
-      {row.slug === "figma" && <DesignBenchmark editor={row.app} />}
-      {row.id === "compositor" && <Decoder />}
-      {row.category === "office" && <OfficeFiles slug={row.slug} />}
-      <FeatureReport
-        slug={row.slug}
-        guide={guide}
-        grid={grid}
-        showIntro={false}
-      />
-      {row.slug === "miro" && <DiagramPerformance app={row.app} />}
-      {row.slug === "vs-code" && <EditorTiming app={row.app} />}
-      {row.slug === "figma" && <ImportTiming app={row.app} />}
-      {trial && <WorkflowTrial names={grid.apps} trial={trial} />}
-      <Development names={[row.app]} />
       {feedback.length > 0 && <FieldFeedback feedback={feedback} />}
+      <Development names={[row.app]} />
     </>
   );
 }
@@ -240,18 +274,22 @@ export function StoreBenchmarkDetail({ detail }: { detail: Detail }) {
           ) : (
             <PairResults key={pair.id} detail={detail} />
           )}
-          {related.length > 0 && (
-            <section className={section}>
-              <h2 className={heading}>{copy.related}</h2>
-              <nav className="flex flex-wrap gap-x-6 gap-y-3">
-                {related.map((p) => (
-                  <Link key={p.id} className={link} to={path(p.path)}>
-                    {p.title}
-                  </Link>
-                ))}
-              </nav>
-            </section>
-          )}
+          <section className={section}>
+            <h2 className={heading}>{copy.related}</h2>
+            <nav className="flex flex-wrap gap-x-6 gap-y-3">
+              <Link className={link} to={path(benchmarkIndex.path)}>
+                {copy.rankings}
+              </Link>
+              <Link className={link} to={path(benchmarkMethodology.path)}>
+                {copy.scoring}
+              </Link>
+              {related.map((p) => (
+                <Link key={p.id} className={link} to={path(p.path)}>
+                  {p.title}
+                </Link>
+              ))}
+            </nav>
+          </section>
           <StoreDisclaimer />
         </GridInner>
       </PageSection>

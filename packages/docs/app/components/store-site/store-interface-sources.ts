@@ -14,11 +14,11 @@ export const publisherScreens: Partial<
 > = {
   "vs-code": {
     app: "VS Code",
-    src: "/store-preview/interfaces/devui-vs-code.webp",
+    src: "/store-preview/interfaces/devui-vs-code.png",
     caption: // i18n-ignore: Credited English-edition interface caption.
-      "The Search Editor groups matching lines by file and shows the surrounding code.",
+      "VS Code splits the workspace into editor groups. Here, two source files sit beside a Markdown preview.",
     source:
-      "https://code.visualstudio.com/assets/docs/editing/codebasics/search-editor-overview.png",
+      "https://code.visualstudio.com/assets/docs/editing/userinterface/sidebyside.png",
   },
   "claude-code": {
     app: "Claude Code",
@@ -116,8 +116,35 @@ export const publisherScreens: Partial<
     source: "https://www.todoist.com/brand-assets/todoist-screenshots.zip",
   },
 };
+
+// Signed-out captures. See scripts/store-evidence/web-interfaces.md.
+export const webScreens: Partial<
+  Record<string, { src: string; alt: string; caption: string }>
+> = {
+  capcut: {
+    src: "/store-preview/interfaces/web-capcut.png",
+    alt: "A mint-green title selected above a three-second text clip in CapCut", // i18n-ignore: English guide screenshot.
+    caption: // i18n-ignore: English guide screenshot.
+      "CapCut’s web editor keeps text templates on the left and formatting controls on the right. The orange clip shows how long the title stays on screen.",
+  },
+  tinypng: {
+    src: "/store-preview/interfaces/web-tinypng.png",
+    alt: "TinyPNG’s empty drop zone with automatic conversion to AVIF and WebP selected", // i18n-ignore: English guide screenshot.
+    caption: // i18n-ignore: English guide screenshot.
+      "TinyPNG lets you choose several output formats before uploading a batch. Here, AVIF and WebP are selected.",
+  },
+  manus: {
+    src: "/store-preview/interfaces/web-manus-slides.png",
+    alt: "An unsent weekly sales report prompt above four presentation templates in Manus", // i18n-ignore: English guide screenshot.
+    caption: // i18n-ignore: English guide screenshot.
+      "In Manus, you can choose a slide count and browse templates while you write the brief. This draft requests 8 to 12 slides.",
+  },
+};
+
 export const interfaceReferences: Partial<Record<string, string>> = {
-  capcut: "https://www.capcut.com/resource/how-to-use-capcut-on-pc",
+  capcut: "https://www.capcut.com/editor",
+  tinypng: "https://tinypng.com/",
+  manus: "https://manus.im/",
   "premiere-pro":
     "https://helpx.adobe.com/premiere/desktop/edit-projects/edit-video-using-text-based-editing/overview-of-text-based-editing.html",
   "final-cut-pro": "https://support.apple.com/guide/final-cut-pro/welcome/mac",

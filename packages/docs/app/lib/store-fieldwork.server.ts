@@ -813,7 +813,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [13, 3, 9],
+            counts: [26, 18, 18],
           },
         ],
         takeaway:
@@ -826,7 +826,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [14, 4, 7],
+            counts: [26, 13, 16],
           },
         ],
         takeaway:
@@ -2145,11 +2145,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "Dropbox",
-        period: "2019–2026",
+        period: "2009–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [16, 1, 9],
+            counts: [26, 9, 24],
           },
         ],
         takeaway:
@@ -2158,11 +2158,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
       },
       {
         name: "Syncthing",
-        period: "2022–2026",
+        period: "2014–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [20, 5, 3],
+            counts: [41, 11, 5],
           },
         ],
         takeaway:
@@ -2493,11 +2493,15 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "Final Cut Pro",
-        period: "2026",
+        period: "2011–2026",
         sources: [
           {
             label: "Mac App Store",
             counts: [11, 6, 5],
+          },
+          {
+            label: "Hacker News",
+            counts: [21, 10, 12],
           },
         ],
         takeaway:
@@ -3304,7 +3308,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [14, 2, 6],
+            counts: [16, 12, 19],
           },
         ],
         takeaway:
@@ -3317,7 +3321,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [17, 2, 3],
+            counts: [34, 13, 5],
           },
         ],
         takeaway:
@@ -4495,11 +4499,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "Notion",
-        period: "2016–2025",
+        period: "2016–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [9, 8, 7],
+            counts: [15, 21, 13],
           },
         ],
         takeaway:
@@ -4516,7 +4520,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
           {
             label: "Hacker News",
-            counts: [0, 0, 1],
+            counts: [0, 1, 1],
           },
         ],
         takeaway:
@@ -4533,7 +4537,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
           {
             label: "Hacker News",
-            counts: [10, 2, 0],
+            counts: [16, 5, 2],
           },
         ],
         takeaway:
@@ -5495,7 +5499,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
           {
             label: "Hacker News",
-            counts: [1, 0, 3],
+            counts: [14, 9, 20],
           },
         ],
         takeaway:
@@ -6793,7 +6797,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [15, 4, 1],
+            counts: [34, 21, 2],
           },
         ],
         takeaway:
@@ -6810,7 +6814,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
           {
             label: "Hacker News",
-            counts: [10, 2, 0],
+            counts: [16, 5, 2],
           },
         ],
         takeaway:

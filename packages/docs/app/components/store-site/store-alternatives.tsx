@@ -35,6 +35,7 @@ import { DiagramTiming, DiagramPerformance } from "./store-diagram-timing";
 import { DiagramTrial } from "./store-diagram-trial";
 import { EditorLabel } from "./store-editor-label";
 import { PhotoTiming, EditorTiming, ImportTiming } from "./store-editor-timing";
+import { ExtensionCatalog } from "./store-extension-catalog";
 import {
   type Fieldwork,
   FieldFeedback,
@@ -46,9 +47,10 @@ import { Highlights } from "./store-highlights";
 import {
   publisherScreens,
   interfaceReferences,
+  webScreens,
 } from "./store-interface-sources";
 import { modDetail } from "./store-mod-details";
-import { ModRows, ModPromoGrid } from "./store-mods";
+import { ModRows } from "./store-mods";
 import { modImage } from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { OfficeFiles } from "./store-office-files";
@@ -109,7 +111,8 @@ function GuideIcon({
   const paired =
     guide.slug === "tldraw" ||
     (locale === "en-US" &&
-      (editorChoice(guide.slug) ||
+      ((heroApp && guide.apps.length === 1) ||
+        editorChoice(guide.slug) ||
         [
           "claude-code",
           "google-chrome",
@@ -960,6 +963,8 @@ export function guideScreens(
       decision.reference,
     ]);
   }
+  const web = page.locale === "en-US" && webScreens[guide.slug];
+  if (web) captures.set(guide.name, [web]);
   const publisher = publisherScreens[guide.slug];
   const reference = interfaceReferences[guide.slug];
   if (publisher)
@@ -1131,6 +1136,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const screens = guideScreens(guide, apps, page);
   const single = apps.length === 1;
   const compared = !!page.choice;
+  const subtitle =
+    page.locale === "en-US" && (single || compared)
+      ? (guideSubtitles[guide.slug] ?? article.alternative + guide.name)
+      : undefined;
   const report = guide.slug === "photoshop" && page.locale === "en-US";
   const benchmarks =
     page.locale === "en-US"
@@ -1174,17 +1183,38 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       <div className="grid items-center gap-8 md:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-5">
           <GuideIcon guide={guide} heroApp={primary} />
-          <h1 className={title}>{page.title}</h1>
+          <h1 className={title}>
+            {subtitle ? (
+              <>
+                {primary.name}{" "}
+                <span className="mt-2 block text-balance text-[clamp(1.25rem,2vw,1.75rem)] leading-tight font-normal tracking-[-0.02em] text-[var(--b-text-secondary)]">
+                  {subtitle}
+                </span>
+              </>
+            ) : (
+              page.title
+            )}
+          </h1>
           <p className={intro}>
             <Highlights
               text={page.choice?.lead ?? page.reading?.lead ?? page.description}
             />
           </p>
           {benchmarks.length > 0 && (
-            <div className={researchLinks}>
+            <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
               {benchmarks.map((pair) => (
-                <Link key={pair.path} to={path(pair.path)}>
-                  {pair.app} {article.benchmarks}
+                <Link
+                  key={pair.path}
+                  to={path(pair.path)}
+                  className="group flex flex-col items-start gap-1 text-[var(--b-text-primary)] no-underline!"
+                >
+                  <span className="font-medium">
+                    <EditorLabel name={pair.app} compact="inline" />
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[var(--b-text-secondary)] underline underline-offset-4 group-hover:text-[var(--b-text-primary)]">
+                    {article.benchmarks}
+                    <IconArrowRight size={14} aria-hidden />
+                  </span>
                 </Link>
               ))}
             </div>
@@ -1269,6 +1299,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           {...page.reading.comparison}
         />
       )}
+      {group && guide.slug === "vs-code" && <ExtensionCatalog />}
       {decision && guide.slug === "photoshop" && <PhotoTiming />}
       {decision && guide.slug === "figma" && <ImportTiming />}
       {group && guide.slug === "miro" && <DiagramPerformance />}
@@ -1535,7 +1566,42 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               </p>
             )}
             {promos.length > 0 && (
-              <ModPromoGrid list={promos.map((t) => t.mod)} />
+              <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+                {promos.map(({ mod, summary }) => (
+                  <Link
+                    key={mod.id}
+                    id={"mod-" + mod.id}
+                    to={modHref(path, mod)}
+                    className="group flex min-w-0 scroll-mt-36 items-center gap-4 rounded-xl text-[var(--b-text-primary)] no-underline! sm:gap-6"
+                  >
+                    <span className="relative w-[42%] shrink-0 sm:w-[48%]">
+                      <StoreScreenshot
+                        hero={false}
+                        src={modImage(mod)}
+                        {...("width" in mod
+                          ? { width: mod.width, height: mod.height }
+                          : {})}
+                        className="block w-full rounded-lg border border-[var(--b-border-subtle)]"
+                        alt=""
+                      />
+                      <span className="absolute -bottom-1 start-1 rounded-lg bg-[var(--b-bg-page)] p-0.5 shadow-sm">
+                        <AppIcon app={app} size={28} />
+                      </span>
+                    </span>
+                    <span className="flex min-w-0 flex-col items-start gap-1.5 [overflow-wrap:anywhere]">
+                      <span className="text-base leading-snug font-medium tracking-tight sm:text-lg">
+                        {modName(mod.id)}
+                      </span>
+                      <span className="text-sm leading-snug text-[var(--b-text-secondary)]">
+                        {summary}
+                      </span>
+                      <span className="mt-1 text-sm underline underline-offset-4 group-hover:decoration-2">
+                        {t("store.viewMod")}
+                      </span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
             )}
             {compact.length > 0 && (
               <ModRows
@@ -1675,7 +1741,19 @@ function guideIllustration(
 }
 
 // Editorial content for the English comparison edition.
+const guideSubtitles: Partial<Record<string, string>> = {
+  onenote: "A scratchpad for quick sketches alongside OneNote",
+  outlook: "An offline demo for Microsoft Outlook users",
+  gmail: "An open-source email client for Gmail",
+  "google-calendar": "An open-source calendar for Google Calendar users",
+  superhuman: "An open-source alternative to Superhuman",
+  loom: "An open-source alternative to Loom",
+  chatgpt: "A ChatGPT alternative for local and hosted models",
+  amplitude: "An alternative to Amplitude for product analytics",
+};
+
 const article = {
+  alternative: "A free, open-source alternative to ",
   desktop: "Other desktop suites to consider",
   suiteScope:
     "We checked one edit with the GenOffice command line and 20 unedited saves with LibreOffice. The ONLYOFFICE example comes from its documentation. These separate checks don’t count toward the grades above.",
@@ -1687,7 +1765,7 @@ const article = {
   view: "See the ",
   workspace: " interface",
   reports: "User feedback",
-  benchmarks: "benchmarks",
+  benchmarks: "Benchmarks",
   verdict: "Our recommendation",
   nav: "On this page",
   editorMods: "Show mods by editor",

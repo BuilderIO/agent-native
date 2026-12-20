@@ -1,7 +1,8 @@
 import { IconChevronDown, IconPhoto } from "@tabler/icons-react";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 
 import designs from "../../../scripts/store-evidence/fig-files/summary.json";
+import psdEdits from "../../../scripts/store-evidence/psd-import/edits/results.json";
 import psds from "../../../scripts/store-evidence/psd-import/metrics.json";
 import {
   Tooltip,
@@ -26,10 +27,12 @@ export type FileView = {
 function SampleTabs<T extends Pick<FileView, "name" | "anchor">>({
   files,
   thumbnail,
+  compact = false,
   children,
 }: {
   files: T[];
   thumbnail: (file: T) => string | undefined;
+  compact?: boolean;
   children: (file: T) => React.ReactNode;
 }) {
   const [selected, select] = useState(0);
@@ -50,7 +53,11 @@ function SampleTabs<T extends Pick<FileView, "name" | "anchor">>({
   return (
     <div className="min-w-0">
       <div
-        className="my-5 grid max-w-3xl grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-3"
+        className={
+          compact
+            ? "my-5 flex flex-wrap gap-2"
+            : "my-5 grid max-w-3xl grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-3"
+        }
         role="group"
         aria-label={article.sample}
       >
@@ -63,7 +70,10 @@ function SampleTabs<T extends Pick<FileView, "name" | "anchor">>({
               id={anchor}
               type="button"
               aria-pressed={selected === i}
-              className="flex min-w-0 scroll-mt-36 cursor-pointer flex-col gap-1.5 rounded-lg border-2 border-transparent p-1 text-xs text-[var(--b-text-secondary)] hover:bg-[var(--b-border-subtle)] focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:border-current aria-pressed:text-[var(--b-text-primary)]"
+              className={
+                "flex min-w-0 scroll-mt-36 cursor-pointer gap-1.5 rounded-lg border-2 border-transparent p-1 text-xs text-[var(--b-text-secondary)] hover:bg-[var(--b-border-subtle)] focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:border-current aria-pressed:text-[var(--b-text-primary)] " +
+                (compact ? "items-center pe-2" : "flex-col")
+              }
               onClick={() => {
                 select(i);
                 if (anchor && location.hash !== "#" + anchor) {
@@ -77,7 +87,10 @@ function SampleTabs<T extends Pick<FileView, "name" | "anchor">>({
                   loading="lazy"
                   decoding="async"
                   src={src}
-                  className="aspect-[5/3] w-full rounded bg-[var(--b-border-subtle)] object-contain"
+                  className={
+                    "rounded bg-[var(--b-border-subtle)] object-contain " +
+                    (compact ? "size-7 shrink-0" : "aspect-[5/3] w-full")
+                  }
                 />
               )}
               <span className="w-full pb-0.5 text-center leading-tight">
@@ -94,7 +107,11 @@ function SampleTabs<T extends Pick<FileView, "name" | "anchor">>({
 
 export function FileGallery({ files }: { files: FileView[] }) {
   return (
-    <SampleTabs files={files} thumbnail={(file) => file.images.at(0)?.src}>
+    <SampleTabs
+      compact
+      files={files}
+      thumbnail={(file) => file.images.at(0)?.src}
+    >
       {(file) => (
         <>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
@@ -226,6 +243,35 @@ const summit: FileView = {
     },
   ],
 };
+function psdImages(id: string, difference = "Differences in coral") {
+  return ["Photoshop", "PhotoCraft", difference].map((label, i) => ({
+    ...(i < 2 ? { editor: label } : {}),
+    label,
+    src:
+      "/store-preview/samples/psd/" +
+      id +
+      "-" +
+      ["adobe", "web", "diff"][i] +
+      ".png",
+  }));
+}
+const editedFiles = psdEdits.map(({ id, source, edited }) => ({
+  name: id === "reeds" ? "Illuminated reeds" : "Retro interface",
+  anchor: "psd-" + id,
+  source,
+  sourceLabel: "Download original PSD",
+  result:
+    id === "reeds"
+      ? "We raised the lights layer from 32% to 60% opacity. No color channel differed by more than " +
+        edited.maxDelta +
+        "/255."
+      : "We hid the Screen Effects group. PhotoCraft reported a missing Fixedsys font.",
+  images: psdImages(
+    id,
+    edited.over8Percent.toLocaleString("en-US", { maximumFractionDigits: 2 }) +
+      "% of pixels over 8/255",
+  ),
+}));
 const examples = [
   ["blend-and-clipping", "Blend modes"],
   ["huesaturation_rgb", "Hue and saturation"],
@@ -251,21 +297,10 @@ const files = examples.map(([id, name]) => {
           (id === "blend-and-clipping"
             ? " Look at the lower-left square. Photoshop rendered it purple and PhotoCraft rendered it red."
             : ""),
-    images: ["Photoshop", "PhotoCraft", "Differences in coral"].map(
-      (label, i) => ({
-        ...(i < 2 ? { editor: label } : {}),
-        label,
-        src:
-          "/store-preview/samples/psd/" +
-          id +
-          "-" +
-          ["adobe", "web", "diff"][i] +
-          ".png",
-      }),
-    ),
+    images: psdImages(id),
   };
 });
-export const psdExamples = [summit, ...files];
+export const psdExamples = [summit, ...editedFiles, ...files];
 export const comparedPsds = psds
   .flatMap((file) => {
     if (file.depth === 32 || file.id === "artboard") return [];
@@ -286,12 +321,9 @@ function PixelBenchmark() {
   const [limit, setLimit] = useState(8);
   const pass = comparedPsds.filter((row) => row.maxDelta <= limit).length;
   return (
-    <figure
-      id="psd-benchmark"
-      className="mx-0 my-6 min-w-0 scroll-mt-36 rounded-xl border border-[var(--b-border-subtle)] p-4 sm:p-6"
-    >
+    <figure id="psd-benchmark" className="mx-0 my-6 min-w-0 scroll-mt-36">
       <figcaption className="flex flex-wrap items-center justify-between gap-3">
-        <span className="text-lg font-medium">{article.tolerance}</span>
+        <span className="text-sm font-medium">{article.limit}</span>
         <div
           role="group"
           aria-label={article.limit}
@@ -350,13 +382,7 @@ function PixelBenchmark() {
         ))}
       </div>
       <p className="mt-4 mb-0 text-sm leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
-        {article.tiles}{" "}
-        <a
-          className="underline! underline-offset-4"
-          href="#psd-blend-and-clipping"
-        >
-          {article.blend}
-        </a>
+        {article.tiles}
       </p>
     </figure>
   );
@@ -401,6 +427,15 @@ export function PsdFidelity({
           {article.roundTrip}
         </a>{" "}
         {article.reopen}{" "}
+        <a
+          className="underline! underline-offset-4"
+          href={evidenceUrl.replace(
+            "/README.md",
+            "/psd-import/edits/README.md",
+          )}
+        >
+          {article.layerEdits}
+        </a>{" "}
         <a
           className="underline! underline-offset-4"
           href={evidenceUrl.replace(
@@ -558,7 +593,11 @@ function PixelDiff({
   app,
   delta,
   diff,
-}: (typeof designSamples)[number]["renders"][number]) {
+}: {
+  app: string;
+  delta: number;
+  diff?: string;
+}) {
   const [open, setOpen] = useState(false);
   const tone =
     delta <= passLimit
@@ -570,15 +609,17 @@ function PixelDiff({
   const view = app + " · " + article.amplified;
   return (
     <span className="ms-auto inline-flex items-center gap-1 text-xs">
-      <a
-        className="inline-flex min-h-9 min-w-9 items-center gap-0.5 whitespace-nowrap hover:underline! focus-visible:underline!"
-        href={diff}
-        title={view}
-        aria-label={view}
-      >
-        <IconPhoto size={15} aria-hidden />
-        {article.amplification}
-      </a>
+      {diff && (
+        <a
+          className="inline-flex min-h-9 min-w-9 items-center gap-0.5 whitespace-nowrap hover:underline! focus-visible:underline!"
+          href={diff}
+          title={view}
+          aria-label={view}
+        >
+          <IconPhoto size={15} aria-hidden />
+          {article.amplification}
+        </a>
+      )}
       <Tooltip open={open} onOpenChange={setOpen}>
         <TooltipTrigger
           type="button"
@@ -608,18 +649,16 @@ function PixelDiff({
 }
 
 function DesignImage({
-  app,
   src,
   alt,
   children,
 }: {
-  app: string;
   src: string;
   alt: string;
   children: React.ReactNode;
 }) {
   return (
-    <figure className="m-0 col-span-2 min-w-0 first:col-start-2 md:col-span-1 md:first:col-start-auto">
+    <figure className="m-0 col-span-2 min-w-0 md:col-span-1">
       <a
         href={src}
         className="flex aspect-square max-h-72 items-center justify-center rounded-xl"
@@ -632,8 +671,7 @@ function DesignImage({
           className="max-h-full max-w-full rounded-xl object-contain"
         />
       </a>
-      <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-x-1 text-sm">
-        <EditorLabel name={app} compact="inline" />
+      <figcaption className="mt-2 flex min-h-9 flex-wrap items-center justify-between gap-x-1 text-sm">
         {children}
       </figcaption>
     </figure>
@@ -663,16 +701,17 @@ export function DesignGallery({ editor }: { editor?: string } = {}) {
           <div
             key={file.anchor}
             className={
-              editor
-                ? "grid gap-5 sm:grid-cols-2 [&>figure]:col-span-1! [&>figure]:col-start-auto!"
-                : "grid grid-cols-4 gap-3 md:grid-cols-3 md:gap-6"
+              "grid grid-cols-4 gap-3 md:grid-cols-3 md:gap-6 " +
+              (editor
+                ? "max-md:[&>figure:last-child]:col-start-2"
+                : "max-md:[&>figure:first-child]:col-start-2")
             }
           >
             <DesignImage
-              app="Figma"
               src={file.preview}
               alt={file.name + " · " + article.reference}
             >
+              <EditorLabel name="Figma" compact="inline" />
               <a
                 className="ms-auto inline-flex min-h-9 items-center text-xs underline! underline-offset-4"
                 href={file.source}
@@ -681,14 +720,26 @@ export function DesignGallery({ editor }: { editor?: string } = {}) {
               </a>
             </DesignImage>
             {file.renders.map((render) => (
-              <DesignImage
-                key={render.app}
-                app={render.app}
-                src={render.src}
-                alt={file.name + " · " + render.app}
-              >
-                <PixelDiff {...render} />
-              </DesignImage>
+              <Fragment key={render.app}>
+                <DesignImage
+                  src={render.src}
+                  alt={file.name + " · " + render.app}
+                >
+                  <EditorLabel name={render.app} compact="inline" />
+                  {!editor && <PixelDiff {...render} />}
+                </DesignImage>
+                {editor && (
+                  <DesignImage
+                    src={render.diff}
+                    alt={
+                      file.name + " · " + render.app + " · " + article.amplified
+                    }
+                  >
+                    <span>{article.diffCaption}</span>
+                    <PixelDiff app={render.app} delta={render.delta} />
+                  </DesignImage>
+                )}
+              </Fragment>
             ))}
           </div>
         </TooltipProvider>
@@ -712,6 +763,19 @@ export function DesignMatchBars() {
     />
   ));
 }
+export function DesignHandoff() {
+  return (
+    <p className="mt-5 max-w-[78ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
+      {article.figSave}{" "}
+      <a
+        className="underline! underline-offset-4"
+        href={evidenceUrl.replace("/README.md", "/fig-handoff/README.md")}
+      >
+        {article.figSaveLink}
+      </a>
+    </p>
+  );
+}
 export function DesignFidelity() {
   return (
     <section
@@ -728,6 +792,7 @@ export function DesignFidelity() {
         <DesignMatchBars />
       </div>
       <DesignGallery />
+      <DesignHandoff />
       <p className="mt-5 lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]">
         {article.figMedian}
       </p>
@@ -782,24 +847,23 @@ const article = {
   resultFiles: "files and results",
   psdHeading: "File compatibility · PSD",
   diagnostics: "PSD compatibility",
-  tolerance: "PSD pixel differences",
-  limit: "Maximum difference per color channel out of 255",
+  limit: "Allowed difference per color channel (0–255)",
   exact: "Exact",
   accepted: "Within tolerance",
   outside: "Over tolerance",
   pixelPerfect: "files matched pixel for pixel.",
-  within: "files differed by at most {n}/255 in any color channel.",
+  within: "files stayed within {n}/255 for every red, green and blue value.",
   tiles:
-    "Each block represents one file. Across the 22 files, 0.86% of pixels differed by more than 8 levels. We tested the mountain photo separately.",
-  blend: "Inspect the blend mode test.",
+    "Each block is one file. Across the 22 exports, 0.86% of pixels differed by more than 8 levels. We tested the mountain, reeds and retro interface separately.",
   fullStudy: "Read the full Photoshop benchmark",
   csv: "Download all 26 results (CSV)",
   roundTrip: "26/26 files reopened in Photoshop.",
   reopen:
-    "PhotoCraft added a blank layer to each file without changing the artwork. In a separate poster test, Photoshop could edit the new text layer after substituting a font.",
+    "We added a blank layer to each file in PhotoCraft. On the reeds and retro interface, Photoshop also reopened and reversed",
+  layerEdits: "both edits to existing layers.",
   edits: "Text, masks and Smart Object results",
   comparison:
-    "Both apps opened all 26 test files. We compared the pixels in 22 exports. We excluded three 32-bit files that needed tone mapping and one artboard that exported at different sizes.",
+    "Both apps opened 26 PSDs. We compared 22 exports. Three 32-bit files needed tone mapping and one artboard exported at different sizes. Exact requires identical pixels. The other settings allow color differences up to the selected limit in every pixel.",
   decoderIntro: "We also ran the files through",
   decoder: "Compositor’s PSD reader",
   decoderResults:
@@ -809,6 +873,9 @@ const article = {
   psdFile: "Source PSD",
   threshold: "Pixels over 8/255",
   evidence: "Test files, code and results",
+  figSave: // i18n-ignore: English research edition.
+    "On one design system, FigCraft 0.20 reopened 57 of 2,334 layers after exporting to .fig. Calendar dates and upload controls disappeared. Its native save kept all 2,334 layers. OpenPencil 0.18’s .fig export preserved the text and layer counts in both editors. We didn’t reopen these copies in Figma.",
+  figSaveLink: "Save and reopen results", // i18n-ignore: English research edition.
   figHeading: "Compatibility",
   figMedian:
     "The match is the median share of pixels within 16 levels out of 255 in each color channel. The bars group files by how many pixels fell outside that tolerance. Embedded previews can be out of date, and fonts and smoothing affect the result.",
@@ -820,6 +887,7 @@ const article = {
   reference: "Figma preview embedded in the .fig file",
   source: "Source .fig",
   amplified: "View pixel differences amplified 4×",
+  diffCaption: "Differences ×4",
   amplification: "4×",
   criterion:
     "of pixels differ from the preview embedded in the .fig file by more than 16 out of 255 in at least one RGB channel.",

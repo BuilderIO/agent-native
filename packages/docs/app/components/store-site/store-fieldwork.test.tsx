@@ -112,17 +112,21 @@ it("separates support, elapsed time and sample size on the scorecard", () => {
       (card) => card.getByLabelText("Feature coverage grade").textContent,
     ),
   ).toEqual(["B", "C", "A"]);
-  for (const card of [a, b, c]) {
-    expect(card.getByRole("link", { name: /Performance/ }).textContent).toBe(
-      "Performance—",
-    );
-  }
+  // oracle-change: A single task still has a measurable median even when no grade is assigned.
+  expect(
+    [a, b, c].map(
+      (card) => card.getByRole("link", { name: /Performance/ }).textContent,
+    ),
+  ).toEqual([
+    "PerformanceOpen a drawing300 ms",
+    "PerformanceOpen a drawing600 ms",
+    "PerformanceOpen a drawing900 ms",
+  ]);
   expect(
     [a, b, c].map(
       (card) => card.getByRole("link", { name: /Sentiment/ }).textContent,
     ),
   ).toEqual(["Sentiment85/100", "Sentiment—", "Sentiment—"]);
-  expect(view.queryByText(/300 ms/)).toBeNull();
 });
 
 it("requires the same repeated task for every product in a speed comparison", () => {

@@ -11,6 +11,7 @@ import {
 } from "../components/store-site/store-community-data";
 import { appGroups, groupForApp } from "../components/store-site/store-content";
 import { speedRatios } from "../components/store-site/store-fieldwork";
+import { performanceReading } from "../components/store-site/store-performance-reading";
 import { featureReport } from "../components/store-site/store-photo-report-data";
 import en from "../i18n/en-US";
 import { storeFieldwork } from "./store-fieldwork.server";
@@ -207,9 +208,10 @@ export function benchmarkRows() {
     )?.[0];
     if (!category) return [];
     const { comparison, products } = readGuide(guide);
+    const trial = storeFieldwork("en-US", guide.slug)?.trial;
     const ratios = speedRatios(
       products.map((p) => p.product),
-      storeFieldwork("en-US", guide.slug)?.trial,
+      trial,
     );
     return comparison.byApp.flatMap((row) => {
       const index = products.findIndex((p) => p.product === row.app);
@@ -228,6 +230,7 @@ export function benchmarkRows() {
           slug: guide.slug,
           original: guide.name,
           performance: ratio ? 100 / ratio : null,
+          reading: ratio ? undefined : performanceReading(row.app, trial),
           feedback: feedback.score,
           reports: feedback.total,
         },

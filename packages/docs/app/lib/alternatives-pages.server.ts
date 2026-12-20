@@ -40,6 +40,7 @@ import {
 } from "../components/store-site/store-fieldwork";
 import {
   publisherScreens,
+  webScreens,
   interfaceReferences,
 } from "../components/store-site/store-interface-sources";
 import { isModIndexable } from "../components/store-site/store-mod-details";
@@ -264,6 +265,7 @@ export function buildAlternativesPages(
       const feedback = fieldwork?.feedback ?? pilotFeedback(names);
       const verdict =
         reading?.takeaway ?? (slug ? recommendations[slug] : undefined);
+      const web = slug ? webScreens[slug] : undefined;
       const publisher = slug ? publisherScreens[slug] : undefined;
       const reference = slug ? interfaceReferences[slug] : undefined;
       const desktop = slug && desktopSuites[slug];
@@ -307,6 +309,7 @@ export function buildAlternativesPages(
                       "",
                     ]
                   : [
+                      ...(web ? [capture(web.caption, web.src), ""] : []),
                       ...(publisher
                         ? [
                             capture(

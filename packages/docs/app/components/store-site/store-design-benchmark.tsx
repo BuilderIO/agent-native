@@ -1,20 +1,19 @@
 import { benchmarkMethodology } from "./benchmark-pages";
-import { EditorLabel } from "./store-editor-label";
-import { DesignGallery, designGrades } from "./store-file-fidelity";
+import {
+  DesignGallery,
+  DesignHandoff,
+  designGrades,
+} from "./store-file-fidelity";
 import { evidenceUrl } from "./store-photo-report-data";
 import { useStorePath } from "./store-site-flag";
 
 // English benchmark edition.
 const copy = {
   grade: "Compatibility", // i18n-ignore: English benchmark edition.
-  rule: "The grade is the percentage of files that passed. A file passes if at most 5% of pixels differ from the embedded .fig preview by more than 16 out of 255 in any RGB channel.",
+  rule: "A file passes if at least 95% of its pixels match the saved Figma preview within 16 levels of red, green and blue on a 0–255 scale. The score is the percentage of files that passed.",
   files: "files passed",
   caveat:
     "We compared command-line renders to embedded previews, which can be out of date. Three files lacked previews and one other was blank. Fonts and smoothing can change the result.",
-  handoff: "Component edits",
-  buttons:
-    "In Figma, moving a label in a FigCraft component moved it in both copies. The red Cancel button kept its color and wording. We tested one button set.",
-  handoffLink: "See the edit in Figma",
   method: "How we grade imports",
   code: "Pixel comparison code",
 };
@@ -28,39 +27,32 @@ const evidence = evidenceUrl.replace("/README.md", "");
 
 export function DesignBenchmark({ editor }: { editor: string }) {
   const path = useStorePath();
+  const row = designGrades.find(({ app }) => app === editor);
   return (
-    <div className="flex min-w-0 flex-col gap-5">
+    <section
+      id="file-compatibility"
+      className="flex min-w-0 scroll-mt-32 flex-col gap-5"
+    >
       <div className={"grid gap-5 pt-8 sm:grid-cols-[1fr_auto] " + rule}>
         <div className="flex flex-col gap-3">
           <h2 className={heading}>{copy.grade}</h2>
           <p className={note}>{copy.rule}</p>
         </div>
-        {designGrades
-          .filter((row) => row.app === editor)
-          .map(({ app, passed, total, grade }) => (
-            <div
-              key={app}
-              className="flex flex-wrap items-center gap-x-4 text-sm tabular-nums sm:block"
-            >
-              <div className="font-medium">
-                <EditorLabel name={app} />
-              </div>
-              <div className="text-emerald-300 light:text-emerald-800">
-                <strong className="block text-2xl font-medium tracking-tight">
-                  {grade}
-                  <span className="text-sm">/100</span>
-                </strong>
-                <span className="font-medium">
-                  {passed}/{total}
-                </span>{" "}
-                <span className="text-[var(--b-text-secondary)]">
-                  {copy.files}
-                </span>
-              </div>
-            </div>
-          ))}
+        {row && (
+          <div className="flex flex-wrap items-center gap-x-4 text-sm tabular-nums text-emerald-300 sm:block sm:text-right light:text-emerald-800">
+            <strong className="block text-2xl font-medium tracking-tight">
+              {row.grade}
+              <span className="text-sm">/100</span>
+            </strong>
+            <span className="font-medium">
+              {row.passed}/{row.total}
+            </span>{" "}
+            <span className="text-[var(--b-text-secondary)]">{copy.files}</span>
+          </div>
+        )}
       </div>
       <DesignGallery editor={editor} />
+      <DesignHandoff />
       <p className={note}>
         {copy.caveat}{" "}
         <a
@@ -74,23 +66,6 @@ export function DesignBenchmark({ editor }: { editor: string }) {
           {copy.code}
         </a>
       </p>
-      {editor === "FigCraft" && (
-        <>
-          <h2 className={heading}>{copy.handoff}</h2>
-          <p className={note}>
-            {copy.buttons}{" "}
-            <a
-              className={link}
-              href={
-                evidence +
-                "/storefront/figma/README.md#a-component-handoff-from-figcraft"
-              }
-            >
-              {copy.handoffLink}
-            </a>
-          </p>
-        </>
-      )}
-    </div>
+    </section>
   );
 }

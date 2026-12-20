@@ -1,3 +1,4 @@
+import catalog from "../../../scripts/store-evidence/editors/catalog/results.json";
 import cases from "../../../scripts/store-evidence/fieldwork/office/fidelity/cases.csv?raw";
 import { comparedPsds, designGrades } from "./store-file-fidelity";
 
@@ -7,10 +8,22 @@ const fileRows = cases
   .slice(1)
   .map((line) => line.split(","));
 const formats = { GridCraft: "xlsx", WordCraft: "docx", DeckCraft: "pptx" };
+export const extensionMatches = catalog.results.map((row) => ({
+  ...row,
+  listed:
+    row.openVSX === 200 &&
+    (row.namespace + "." + row.name).toLowerCase() === row.id.toLowerCase(),
+}));
+export const extensionResult = {
+  passed: extensionMatches.filter((r) => r.listed).length,
+  total: extensionMatches.length,
+  label: "Extension IDs on Open VSX", // i18n-ignore: English benchmark edition.
+};
 const results = new Map<
   string,
   { passed: number; total: number; label: string }
 >([
+  ["VS Code (OSS)", extensionResult],
   [
     "PhotoCraft",
     {

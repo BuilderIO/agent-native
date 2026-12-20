@@ -23,7 +23,7 @@ const text = {
     "Active development",
     "User sentiment",
   ],
-  gap: "A dash means we lack comparable data. We redistribute that weight across the available scores.",
+  gap: "Times with units show a measured task. Only scores out of 100 count toward the ranking. We redistribute the weight of any missing score.",
   cli: "Scripted CLI speed",
   overall: "Score",
   leaderboard: "Rankings",
@@ -56,11 +56,6 @@ export function fitScore(row: RankedApp, weights: number[]) {
     ...row,
     values,
     parts,
-    coverage:
-      values.filter((v) => v !== null).length +
-      "/" +
-      values.length +
-      " metrics",
     score: sum ? parts.reduce((a, b) => a + b, 0) : null,
     project,
     total,
@@ -138,10 +133,8 @@ export function Ranking({
               <a
                 key={r.id}
                 href={r.href}
-                title={r.app + " · " + r.coverage}
-                aria-label={
-                  r.app + " · " + display(r.score) + " · " + r.coverage
-                }
+                title={r.app + " · " + display(r.score)}
+                aria-label={r.app + " · " + display(r.score)}
                 className="group relative flex min-w-0 items-center gap-2 py-2 pe-10 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 md:max-w-32 md:flex-1 md:flex-col md:gap-0 md:p-0 md:pt-6"
               >
                 <span className="flex w-28 shrink-0 items-center gap-2 md:order-last md:mt-3 md:w-full md:flex-col md:gap-1">
@@ -238,12 +231,13 @@ export function Ranking({
                 r.app,
                 r.original,
                 text.overall + " " + display(r.score),
-                r.coverage,
                 ...text.fields.map(
                   (field, i) =>
                     (r.id === "opencode" && i === 2 ? text.cli : field) +
                     " " +
-                    display(r.values[i] ?? null),
+                    (i === 2 && r.reading
+                      ? r.reading.task + " " + r.reading.time
+                      : display(r.values[i] ?? null)),
                 ),
               ].join(", ")}
               className={
@@ -262,11 +256,19 @@ export function Ranking({
                 <strong className="block text-base text-teal-300 light:text-teal-800">
                   {display(r.score)}
                 </strong>
-                <span className={fine}>{r.coverage}</span>
               </span>
               {r.values.map((value, i) => (
                 <span key={i} className="hidden text-end lg:block">
-                  {display(value)}
+                  {i === 2 && r.reading ? (
+                    <>
+                      {r.reading.time}
+                      <span className={"block text-balance " + fine}>
+                        {r.reading.task}
+                      </span>
+                    </>
+                  ) : (
+                    display(value)
+                  )}
                   {r.id === "opencode" && i === 2 && (
                     <span className={"block " + fine} title={text.cli}>
                       CLI

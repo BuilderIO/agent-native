@@ -1,6 +1,6 @@
 # AppFlowy · Community feedback
 
-Reports include years of successful self-hosting and remote access from a phone. GitHub issues overrepresent bugs here, including repeated reports of desktop launch failures, inaccessible documents and edits that failed to save.
+Reports include years of successful self-hosting and remote access from a phone, and one Hacker News account called AppFlowy the closest used reproduction of Notion while noting it remained pre-1.0 software after more than three years of development. GitHub issues overrepresent bugs here, including repeated reports of desktop launch failures, inaccessible documents and edits that failed to save.
 
 [How we selected reports](README.md#community-feedback)
 
@@ -25,4 +25,5 @@ Reports include years of successful self-hosting and remote access from a phone.
 | 2026-11-18 | [GitHub](https://github.com/AppFlowy-IO/AppFlowy/issues/9141) | Negative   | Tried multiple ways to sign in to a self-hosted instance without success. |
 | 2026-11-17 | [GitHub](https://github.com/AppFlowy-IO/AppFlowy/issues/9138) | Negative   | Reported an immediate crash opening the Mac app.                          |
 | 2026-11-17 | [GitHub](https://github.com/AppFlowy-IO/AppFlowy/issues/9137) | Negative   | Google blocked an attempted Calendar connection.                          |
+| 2025-03-17 | [Hacker News](https://news.ycombinator.com/item?id=43386888)  | Mixed      | Found AppFlowy, which he had seen and used, the closest reproduction of Notion and ticking some boxes Notion did not, but still 0.x software after over three years to reach an on-par-ish state. |
 | 2024-09-03 | [Hacker News](https://news.ycombinator.com/item?id=41440086)  | Negative   | Stopped at the cloud sign-in requirement for local AI.                    |

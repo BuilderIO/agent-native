@@ -50,12 +50,12 @@ it("covers every guide once, including unverified cells and the four pilot matri
 });
 
 it("counts each product sample once, while keeping issue-only feedback out of the two-sided summary", () => {
-  // oracle-change: Expanded Microsoft Office, CapCut and FilmCraft samples, counted once per product.
+  // oracle-change: Added 39 Premiere Pro and 43 Final Cut Pro reports, counted once per product.
   // FilmCraft appears in three guides. MailCraft has only issue reports,
   // and the other communications alternatives have no qualifying sample.
   expect(
     categories.find((row) => row.name === "Audio and video"),
-  ).toMatchObject({ products: 15, reports: 427 });
+  ).toMatchObject({ products: 15, reports: 509 });
   expect(categories.find((row) => row.name === "Communication")).toMatchObject({
     // oracle-change: 18 additional desktop Outlook experiences.
     reports: 120,
@@ -63,11 +63,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   });
   expect(overall).toMatchObject({
     products: 113,
-    // oracle-change: 73 more terminal reports from 34 Warp and 39 Ghostty users.
-    reports: 3801,
-    positive: 1367,
-    mixed: 657,
-    negative: 1777,
+    // oracle-change: 340 new reports across 12 products, including StackEdit once across two guides.
+    reports: 4141,
+    positive: 1507,
+    mixed: 769,
+    negative: 1865,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -133,7 +133,8 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
 
 it("identifies eligible audio and video products and separates chart reports from the broader collection", () => {
   const audio = categories.find((c) => c.name === "Audio and video");
-  expect(audio?.reports).toBe(427);
+  // oracle-change: The 82 additional video reports cover the original editors.
+  expect(audio?.reports).toBe(509);
   expect(audio?.alternativeFeedback).toMatchObject({
     products: 1,
     soleProduct: "FilmCraft",
@@ -169,14 +170,14 @@ it("requires one alternative to cover the whole checklist and separates uncertai
 });
 
 it("splits the eligible feedback by forum without counting recurring products twice", () => {
-  // oracle-change: The larger tldraw sample qualifies alongside Excalidraw.
-  expect(storeReport().pairedGuides).toBe(24);
+  // oracle-change: StackEdit now qualifies alongside both Notion and Typora.
+  expect(storeReport().pairedGuides).toBe(26);
   expect(overall.forums).toEqual([
     {
       label: "Hacker News",
-      // oracle-change: Additional Hacker News reports include 14 positive for Warp and 13 for Ghostty.
-      original: { positive: 677, total: 1413 },
-      alternative: { positive: 358, total: 675 },
+      // oracle-change: 239 new original reports and 112 eligible alternative reports including StackEdit’s prior 12.
+      original: { positive: 761, total: 1652 },
+      alternative: { positive: 424, total: 787 },
     },
     {
       label: "Reddit",
