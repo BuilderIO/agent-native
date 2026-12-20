@@ -502,3 +502,21 @@ it.each(["lightroom", "illustrator", "tldraw"])(
     expect(view.container.querySelector("details[open]")).toBeNull();
   },
 );
+
+it("keeps launch uncertainty visible and excludes the four warm-ups", async () => {
+  const { EditorOpen } = await import("./store-editor-open");
+  const view = render(<EditorOpen />);
+  for (const [editor, interval] of Object.entries({
+    Lapce: "245–299 ms",
+    Zed: "247–304 ms",
+    CodeEdit: "499–570 ms",
+    "VS Code": "1132–1188 ms",
+  })) {
+    expect(view.getByText(editor).parentElement).toBe(
+      view.getByText(interval).parentElement,
+    );
+  }
+  expect(view.getByRole("link").getAttribute("href")).toContain(
+    "/editors/readable/README.md",
+  );
+});

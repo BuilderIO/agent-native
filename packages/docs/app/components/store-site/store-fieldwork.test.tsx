@@ -4,7 +4,7 @@ import { afterEach, assert, it, expect } from "vitest";
 
 import { storeFieldwork } from "../../lib/store-fieldwork.server";
 import { alternatives } from "./store-alternatives-data";
-import { matchedTasks } from "./store-fieldwork";
+import { matchedTasks, WorkflowTrial } from "./store-fieldwork";
 import { GroupQuickReview } from "./store-quick-review";
 afterEach(cleanup);
 it("withholds scores for issue-only samples", () => {
@@ -151,3 +151,39 @@ it("keeps sources and feature cells aligned with the products in each English gu
     }
   }
 });
+
+it.each([
+  ["word", ["3,235 / 4 of 6", "696.5 / 4 of 4"]],
+  [
+    "excel",
+    ["1,928 / 4 of 7", "4,145 / 4 of 6", "795 / 4 of 4", "780 / 4 of 4"],
+  ],
+  [
+    "powerpoint",
+    ["3,488 / 4 of 5", "20,538.5 / 4 of 9", "847 / 4 of 4", "811 / 4 of 4"],
+  ],
+  ["google-docs", ["2,043.5 / 2 of 7", "2,419.5 / 2 of 5", "696.5 / 4 of 4"]],
+  ["google-sheets", ["2,663 / 4 of 4", "780 / 4 of 4"]],
+] as const)(
+  "shows each %s task separately with verified attempts",
+  (slug, expected) => {
+    const data = storeFieldwork("en-US", slug);
+    assert.isDefined(data?.trial);
+    assert.isDefined(data.grid);
+    const view = render(
+      <WorkflowTrial trial={data.trial} names={data.grid.apps} />,
+    );
+    expect(view.getByRole("heading").textContent).toBe("What we tried");
+    expect(view.getByText(/can’t tell you which app is faster/)).toBeTruthy();
+    expect(view.getAllByRole("term").map((el) => el.textContent)).toEqual(
+      data.trial.runs.flatMap(({ app, tasks }) =>
+        tasks.map(({ task }) => app + task),
+      ),
+    );
+    expect(view.getAllByRole("definition").map((el) => el.textContent)).toEqual(
+      expected.map(
+        (pair) => pair.replace(" / ", " ms median") + " attempts verified",
+      ),
+    );
+  },
+);

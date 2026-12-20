@@ -542,6 +542,6 @@ const article = {
     "Each square on the cover represents one feature check. We included a task when the original product supported it. A guide with three alternatives contributes three checks per eligible task. A feature available only through a mod counts as partial. Sources include product documentation and hands-on tests, labeled in each guide. The percentage describes the tasks we chose. It cannot predict how much of your work will transfer.",
   weCounted: "We counted",
   selection:
-    "reports across the collection, including issue trackers. We used one sample per product and kept the dedicated study when samples overlapped. Products can appear in multiple categories, so category totals can overlap. We timed specific tasks and kept different workflows separate.",
+    "reports across the collection, including issue trackers. We used one sample per product and kept the dedicated study when samples overlapped. The same 62 Mermaid reports appear in both Creative tools and Data and diagrams. We counted them once overall. We timed specific tasks and kept different workflows separate.",
   sources: "Test files, methods and source data",
 };

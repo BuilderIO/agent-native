@@ -8,7 +8,10 @@ export type Trial = {
   summary: string;
   method: string;
   source: string;
-  runs: { app: string; tasks: { task: string; ms: number[] }[] }[];
+  runs: {
+    app: string;
+    tasks: { task: string; ms: number[]; attempts?: number }[];
+  }[];
   images: { src: string; caption: string }[];
 };
 export type Feedback = {
@@ -50,6 +53,39 @@ export function matchedTasks(names: readonly string[], trial: Trial) {
     return values.length === names.length ? [{ task, values }] : [];
   });
 }
+function OfficeTaskTimes({ runs }: Pick<Trial, "runs">) {
+  return (
+    <div className="my-5">
+      <p className="text-sm leading-relaxed text-[var(--b-text-secondary)]">
+        {copy.officeScope}
+      </p>
+      <dl className="m-0">
+        {runs.flatMap(({ app, tasks }) =>
+          tasks.map(({ task, ms, attempts }) => (
+            <div
+              key={app + task}
+              className="flex flex-col gap-1 border-t border-[var(--b-border-subtle)] py-3 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+            >
+              <dt>
+                <span className="block font-medium">{app}</span>
+                <span className="text-[var(--b-text-secondary)]">{task}</span>
+              </dt>
+              <dd className="m-0 shrink-0 tabular-nums sm:text-right">
+                <span>
+                  {medianMs(ms).toLocaleString("en-US")} {copy.median}
+                </span>
+                <span className="ml-2 text-[var(--b-text-secondary)] sm:ml-0 sm:block">
+                  {ms.length} {copy.of} {attempts} {copy.validated}
+                </span>
+              </dd>
+            </div>
+          )),
+        )}
+      </dl>
+    </div>
+  );
+}
+
 export function WorkflowTrial({
   trial,
   names,
@@ -66,6 +102,11 @@ export function WorkflowTrial({
       more={<p>{trial.method}</p>}
     >
       {rows.length > 0 && <TimingChart names={[...names]} rows={rows} />}
+      {!rows.length &&
+        trial.runs.length > 1 &&
+        trial.runs.every(({ tasks }) =>
+          tasks.every(({ attempts }) => attempts !== undefined),
+        ) && <OfficeTaskTimes runs={trial.runs} />}
       {trial.images.length > 0 && (
         <div
           className={
@@ -102,6 +143,11 @@ const copy = {
     "These are firsthand accounts from public discussions. The mix depends on which threads we found. It doesn’t measure satisfaction across all users.",
   workflow: "What we tried",
   timing: "Performance comparison",
+  officeScope:
+    "We timed different steps on different Macs, so these results can’t tell you which app is faster. Medians include only runs where we could verify the result. Automation failures also count toward total attempts.",
+  median: "ms median",
+  of: "of",
+  validated: "attempts verified",
   evidence: "Read the reports",
 };
 

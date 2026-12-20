@@ -2209,10 +2209,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
           tasks: [
             {
               task: "Change C6 and download a workbook copy",
+              attempts: 7,
               ms: [1918, 1809, 2907, 1938],
             },
             {
               task: "Paste, fill and verify all 54 cells",
+              attempts: 6,
               ms: [4138, 4152, 4136, 4167],
             },
           ],
@@ -2222,6 +2224,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           tasks: [
             {
               task: "Change one cell and save an XLSX",
+              attempts: 4,
               ms: [795, 794, 795, 820],
             },
           ],
@@ -2231,6 +2234,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           tasks: [
             {
               task: "Paste the table and fill eight totals",
+              attempts: 4,
               ms: [758, 755, 802, 827],
             },
           ],
@@ -3053,10 +3057,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
           tasks: [
             {
               task: "Edit the heading and export via File menu",
+              attempts: 7,
               ms: [2013, 2074],
             },
             {
               task: "Edit the heading and export via menu search",
+              attempts: 5,
               ms: [2338, 2501],
             },
           ],
@@ -3066,6 +3072,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           tasks: [
             {
               task: "Edit the heading and save a DOCX",
+              attempts: 4,
               ms: [682, 693, 700, 717],
             },
           ],
@@ -3313,6 +3320,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           tasks: [
             {
               task: "Paste, fill eight totals and verify 54 copied cells",
+              attempts: 4,
               ms: [2662, 2682, 2664, 2662],
             },
           ],
@@ -3322,6 +3330,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           tasks: [
             {
               task: "Paste the table and fill eight totals",
+              attempts: 4,
               ms: [758, 755, 802, 827],
             },
           ],
@@ -5154,10 +5163,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
           tasks: [
             {
               task: "Select slide two and download a PDF copy",
+              attempts: 5,
               ms: [3482, 3534, 3494, 3464],
             },
             {
               task: "Create a web presentation and verify the reloaded slide",
+              attempts: 9,
               ms: [20013, 21174, 19847, 21064],
             },
           ],
@@ -5167,6 +5178,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           tasks: [
             {
               task: "Select a slide and export a PDF",
+              attempts: 4,
               ms: [834, 916, 855, 839],
             },
           ],
@@ -5176,6 +5188,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           tasks: [
             {
               task: "Create, save and reload a deck",
+              attempts: 4,
               ms: [773, 1408, 809, 813],
             },
           ],
@@ -6857,6 +6870,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           tasks: [
             {
               task: "Edit the heading and download a Word copy",
+              attempts: 6,
               ms: [3316, 3358, 3044, 3154],
             },
           ],
@@ -6866,6 +6880,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           tasks: [
             {
               task: "Edit the heading and save a DOCX",
+              attempts: 4,
               ms: [682, 693, 700, 717],
             },
           ],
