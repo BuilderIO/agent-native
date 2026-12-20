@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { execGuardCommand } from "./lib/changed-lines.mjs";
+import { isLegacyModReadme } from "./lib/legacy-mod-readme.js";
 
 const SELF_PATH = "scripts/guard-agent-native-brand.ts";
 const LEGACY_ASSET_RE = /\bagent[ \t]+native(?:[ \t]+nightly)?-/gi;
@@ -31,14 +32,12 @@ export function findBrandViolations(files: readonly BrandFile[]): string[] {
   const violations: string[] = [];
 
   for (const file of files) {
-    if (file.path === SELF_PATH) continue;
+    if (file.path === SELF_PATH || isLegacyModReadme(file)) continue;
 
     // Store patches are exact upstream diffs. Historical package metadata, embedded
     // plug-ins and preference markers also participate in upgrade and removal checks.
     if (/^mods\/.+\.patch$/.test(file.path)) continue;
-    const packaged = /^mods\/[^/]+\/[^/]+\/(?:mod\.json|README\.md)$/.test(
-      file.path,
-    );
+    const packaged = /^mods\/[^/]+\/[^/]+\/mod\.json$/.test(file.path);
     const lines = file.text.split(/\r?\n/);
     const isLogoSvg = LOGO_SVG_RE.test(file.path);
     for (const [index, line] of lines.entries()) {

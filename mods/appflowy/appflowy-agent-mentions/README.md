@@ -1,6 +1,6 @@
 # Agent mentions
 
-[Get Agent mentions](https://www.agent-native.com/apps/?utm_source=github&utm_medium=referral&utm_content=mod-readme&tab=mods&mod=appflowy-agent-mentions) and reopen AppFlowy from Agent-Native.
+[Get Agent mentions](https://www.agent-native.com/apps/?tab=mods&mod=appflowy-agent-mentions) and reopen AppFlowy from Agent Native.
 
 Type **@** to see connected assistants in the usual AppFlowy menu. Add “@Claude turn this into a checklist” at the end of a paragraph and press **Command + Return**. To comment on a selection, highlight the passage first, press **Command + Return** and type “@ChatGPT what’s missing?” Check the recipient and text, then choose **Ask**. ChatGPT uses Codex when no assistant named ChatGPT is connected.
 

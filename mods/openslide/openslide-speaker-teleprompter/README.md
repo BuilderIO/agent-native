@@ -6,4 +6,4 @@ Use **+** and **-** to adjust the text. Scroll by hand or choose **Auto-scroll**
 
 Use the left and right arrow keys or the buttons below the slide to move through the deck. **Escape** or **Exit** returns to the editor at the slide you started from. Disable the mod to restore the original Present menu.
 
-[Open in the Store](https://www.agent-native.com/apps/?utm_source=github&utm_medium=referral&utm_content=mod-readme&tab=mods&mod=openslide-speaker-teleprompter)
+[Open in the Store](https://www.agent-native.com/apps/?tab=mods&mod=openslide-speaker-teleprompter)
