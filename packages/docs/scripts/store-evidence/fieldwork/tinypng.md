@@ -13,6 +13,7 @@ Users liked shrinking transparent graphics with little effort. A few spotted com
 | 2017-12-16 | [Hacker News](https://news.ycombinator.com/item?id=15941285) | Positive   | Liked results on both JPEG and PNG files.                           |
 | 2017-05-03 | [Hacker News](https://news.ycombinator.com/item?id=14255496) | Positive   | Cut a background image by nearly half.                              |
 | 2017-03-16 | [Hacker News](https://news.ycombinator.com/item?id=13889766) | Negative   | Saw pixelated JPEGs from the WordPress plugin.                      |
+| 2016-12-18 | [Hacker News](https://news.ycombinator.com/item?id=13204225) | Negative   | Uploading an image to the service returned an error.                |
 | 2016-06-29 | [Hacker News](https://news.ycombinator.com/item?id=11998923) | Positive   | Praised reliability across PNG and JPEG work.                       |
 | 2016-01-06 | [Hacker News](https://news.ycombinator.com/item?id=10852306) | Positive   | Reduced a transparent graphic with little additional visible loss.  |
 | 2014-11-23 | [Hacker News](https://news.ycombinator.com/item?id=8647159)  | Positive   | Reported consistent satisfaction across many uses.                  |
@@ -20,3 +21,5 @@ Users liked shrinking transparent graphics with little effort. A few spotted com
 | 2012-11-23 | [Hacker News](https://news.ycombinator.com/item?id=4821935)  | Mixed      | Noted possible artifacts after compressing a large preview.         |
 | 2012-06-27 | [Hacker News](https://news.ycombinator.com/item?id=4168269)  | Mixed      | Saw a tiny file grow and a larger file shrink with visible damage.  |
 | 2012-06-27 | [Hacker News](https://news.ycombinator.com/item?id=4169178)  | Positive   | Reduced one previously optimized file from 131 KB to 42 KB.         |
+| 2012-06-27 | [Hacker News](https://news.ycombinator.com/item?id=4168278)  | Negative   | One file grew from 10,842 bytes to 15,863 bytes, a 46% increase.    |
+| 2012-06-27 | [Hacker News](https://news.ycombinator.com/item?id=4168446)  | Positive   | Reduced a PNG from 238 KB to 106 KB with no artifacts seen.         |
