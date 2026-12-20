@@ -342,29 +342,36 @@ export function featureReportMarkdown(
     "",
     "[How we verify features](" + evidenceUrl + "#feature-checks)",
     "",
-    ...report.rows.flatMap(({ name, values, note, sources, mod, tested }) => [
-      "### " + name,
-      "",
-      ...report.apps.map((app, i) => {
-        const status = values.at(i);
-        if (!status) throw new Error(`Missing feature status: ${app}/${name}`);
-        const text =
-          app +
-          " · " +
-          (status === "mod"
-            ? app === "Compositor"
-              ? "Compare edits"
-              : mod
-            : labels[status]) +
-          (tested?.includes(i) ? " (hands-on)" : "");
-        return (
-          "- " + (sources[i] ? "[" + text + "](" + sources[i] + ")" : text)
-        );
-      }),
-      "",
-      note,
-      "",
-    ]),
+    ...report.rows.flatMap(
+      ({ id, name, values, note, sources, mod, tested }) => [
+        "### " + name,
+        "",
+        ...report.apps.map((app, i) => {
+          const status = values.at(i);
+          if (!status)
+            throw new Error(`Missing feature status: ${app}/${name}`);
+          const text =
+            app +
+            " · " +
+            (status === "mod"
+              ? app === "Compositor"
+                ? "Compare edits"
+                : mod
+              : labels[status]) +
+            (id === "open-psd" && app === "Compositor"
+              ? " (decoder test)"
+              : tested?.includes(i)
+                ? " (hands-on)"
+                : "");
+          return (
+            "- " + (sources[i] ? "[" + text + "](" + sources[i] + ")" : text)
+          );
+        }),
+        "",
+        note,
+        "",
+      ],
+    ),
     reportCopy.date,
     "",
   ];

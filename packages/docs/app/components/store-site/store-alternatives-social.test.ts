@@ -7,6 +7,7 @@ import { alternatives } from "./store-alternatives-data";
 const site = "https://www.agent-native.com";
 
 it("shares the right large card without duplicating the root canonical or Open Graph tags", async () => {
+  const titles = new Map<string, string>();
   for (const { slug, locale } of [
     { slug: undefined, locale: undefined },
     ...alternatives.map(({ slug }) => ({ slug, locale: undefined })),
@@ -30,21 +31,13 @@ it("shares the right large card without duplicating the root canonical or Open G
       location: { pathname, search, hash: "", state: null, key: "share" },
     });
     if (!head) throw new Error("Missing metadata for " + pathname);
-    const pilot =
-      !locale &&
-      slug &&
-      ["photoshop", "figma", "miro", "vs-code"].includes(slug);
-    const reportTitle = expect.stringMatching(
-      /^.+: Features, .+ and user feedback$/,
-    );
-    expect(head).toContainEqual({
-      // oracle-change: The English edition now includes sourced user feedback beyond the four pilots.
-      title: pilot
-        ? reportTitle
-        : page.fieldwork?.feedback?.length
-          ? page.title + ": Features and user feedback"
-          : page.title + " | Agent-Native",
-    });
+    // oracle-change: English search titles describe the task. Social cards keep the H1.
+    const documentTitle = head.find((tag) => "title" in tag);
+    if (!documentTitle || !("title" in documentTitle))
+      throw new Error(pathname);
+    expect(documentTitle.title).toBeTruthy();
+    titles.set(pathname, String(documentTitle.title));
+    expect(documentTitle.title).not.toContain("Features and user feedback");
     expect(page.title).not.toContain("and user feedback");
     const image = site + "/store-preview/social/" + (slug ?? "index") + ".jpg";
     const canonical = site + canonicalPathForPath(pathname);
@@ -94,4 +87,27 @@ it("shares the right large card without duplicating the root canonical or Open G
       href: canonical,
     });
   }
+  for (const slug of [
+    "photoshop",
+    "lightroom",
+    "illustrator",
+    "word",
+    "acrobat",
+    "excel",
+    "powerpoint",
+    "figma",
+    "capcut",
+  ]) {
+    expect(titles.get("/apps/alternatives/" + slug + "/")).toMatch(
+      /free .+ alternative/i,
+    );
+  }
+  for (const slug of ["gmail", "outlook", "onenote"]) {
+    expect(titles.get("/apps/alternatives/" + slug + "/")).not.toMatch(
+      /free .*alternative/i,
+    );
+  }
+  expect(titles.get("/fr-fr/apps/alternatives/miro/")).toMatch(
+    / \| Agent-Native$/,
+  );
 });

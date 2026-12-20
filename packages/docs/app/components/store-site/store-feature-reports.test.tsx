@@ -585,3 +585,26 @@ it("keeps the readable-text claim within every paired observation interval", () 
     });
   }
 });
+
+it("changes the PSD tolerance while keeping the comparison mask and exclusions fixed", async () => {
+  const { PsdFidelity } = await import("./store-file-fidelity");
+  const view = render(<PsdFidelity />);
+  const figure = view.container.querySelector("#psd-benchmark");
+  ok(figure);
+  expect(figure.textContent).toContain("17/22");
+  for (const [button, count] of [
+    ["Exact", 12],
+    ["1", 16],
+    ["64", 20],
+    ["8", 17],
+  ] as const) {
+    fireEvent.click(view.getByRole("button", { name: button }));
+    expect(figure.textContent).toContain(count + "/22");
+    expect(view.getByText("Pixels over 8/255")).toBeTruthy();
+  }
+  fireEvent.click(view.getByRole("button", { name: "Blend modes" }));
+  expect(view.getByText(/rendered it purple/)).toBeTruthy();
+  expect(view.getByText(/Download all 26 results/).getAttribute("href")).toBe(
+    "/store-preview/samples/psd/results.csv",
+  );
+});

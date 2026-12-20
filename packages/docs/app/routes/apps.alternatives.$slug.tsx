@@ -48,22 +48,11 @@ export const meta: MetaFunction<typeof loader> = ({
   if (!page) return [{ name: "robots", content: "noindex" }];
   const { title, description, path, locale, items } = page;
   // Only describe evidence shown in this edition. Keep the H1 and share cards short.
-  const evidenceTitles: Record<string, string> = {
-    photoshop: "Features, speed and user feedback",
-    figma: "Features, file imports and user feedback",
-    miro: "Features, export speed and user feedback",
-    "vs-code": "Features, speed and user feedback",
-  };
-  const evidence =
-    locale === "en-US" &&
-    params.slug &&
-    (evidenceTitles[params.slug] ??
-      (page.fieldwork?.feedback?.length
-        ? "Features and user feedback"
-        : undefined));
-  const documentTitle = evidence
-    ? title + ": " + evidence
-    : title + " | Agent-Native";
+  const searchTitle =
+    locale === "en-US" && params.slug
+      ? comparisonTitles[params.slug]
+      : undefined;
+  const documentTitle = searchTitle ?? title + " | Agent-Native";
   const image =
     SITE_URL + "/store-preview/social/" + (params.slug ?? "index") + ".jpg";
   const imageAlt = params.slug
@@ -148,3 +137,33 @@ export default function Alternatives() {
   if (!page) return <h1>404</h1>;
   return <StoreAlternatives page={page} />;
 }
+
+// English search titles name the task or limitation a reader can check on the page.
+// Keep clients, demos and products with separate usage costs distinct.
+const comparisonTitles: Record<string, string> = {
+  photoshop: "Free Photoshop alternatives: PhotoCraft’s 26-file PSD test",
+  lightroom: "LightCraft as a free Lightroom alternative for RAW photos",
+  illustrator:
+    "Free Illustrator alternatives for SVG, PDF and editable artwork",
+  word: "WordCraft as a free Microsoft Word alternative: 20 DOCX files",
+  acrobat: "A free Adobe Acrobat alternative for scans: PdfCraft OCR",
+  excel: "Free Excel alternatives: XLSX files, formulas and VBA limits",
+  autocad: "CADCraft as a free AutoCAD alternative for 2D drawings",
+  dropbox: "Syncthing as a free Dropbox alternative for syncing devices",
+  "after-effects":
+    "Free After Effects alternatives for animation and video titles",
+  powerpoint: "Free PowerPoint alternatives: editing and sharing PPTX files",
+  indesign: "DesignCraft as a free InDesign alternative: INDD and IDML support",
+  capcut: "FilmCraft as a free CapCut alternative: captions and MP4 export",
+  "premiere-pro":
+    "A free Premiere Pro alternative: editing and exporting in FilmCraft",
+  solidworks: "A free SolidWorks alternative for 3D modeling and STL export",
+  loom: "A free Loom alternative for screen recording and subtitles",
+  lucidchart:
+    "Free Lucidchart alternatives for flowcharts and database diagrams",
+  figma: "Free Figma alternatives: 25 FIG files in FigCraft and OpenPencil",
+  miro: "Free Miro alternatives for whiteboards and diagrams",
+  notion: "Free Notion alternatives for notes, Markdown and local files",
+  chatgpt: "Is Open WebUI free? Local models, API costs and ChatGPT imports",
+  "vs-code": "VS Code alternatives: startup, editing and save benchmarks",
+};

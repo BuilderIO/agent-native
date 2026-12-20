@@ -332,11 +332,14 @@ export function FeatureReport({
                                         : mod
                                       : apps[i]}{" "}
                                     ·{" "}
-                                    {tested?.includes(i)
-                                      ? "Hands-on"
-                                      : values[i] === "mod"
-                                        ? "Mod"
-                                        : "Source"}
+                                    {id === "open-psd" &&
+                                    apps[i] === "Compositor"
+                                      ? "Decoder test"
+                                      : tested?.includes(i)
+                                        ? "Hands-on"
+                                        : values[i] === "mod"
+                                          ? "Mod"
+                                          : "Source"}
                                   </a>
                                 ),
                             )}

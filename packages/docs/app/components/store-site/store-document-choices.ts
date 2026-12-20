@@ -2,7 +2,7 @@
 export const documentChoices = {
   word: {
     title: "WordCraft vs Microsoft Word", // i18n-ignore: English editorial edition only.
-    lead: "If you write a report on your own and send a PDF, WordCraft can take you from draft to delivery. If three people need to edit one live document, or a client needs every tracked change back in Word, keep that file in Word.",
+    lead: "WordCraft is a free, open-source alternative to Microsoft Word for writing reports and sending them as PDFs. If three people need to edit one live document, or a client needs every tracked change back in Word, keep that file in Word.",
     prompt:
       "Before I send a draft, list unresolved comments and jump to each one when I click it.",
     columns: ["WordCraft", "Microsoft Word"],
@@ -56,7 +56,7 @@ export const documentChoices = {
   },
   acrobat: {
     title: "PdfCraft vs Adobe Acrobat Pro", // i18n-ignore: English editorial edition only.
-    lead: "If you need to find an invoice number in a stack of scans, try PdfCraft. If you need to change the address printed on a scanned letter, Acrobat Pro can turn the scan into editable text. The difference is what happens to the page image.",
+    lead: "For a free way to search scanned invoices, try PdfCraft’s open-source OCR tools. If you need to change the address printed on a scanned letter, Acrobat Pro can turn the scan into editable text. The difference is what happens to the page image.",
     prompt: "Show me which pages have no searchable text before I run OCR.",
     columns: ["PdfCraft", "Adobe Acrobat Pro"],
     rows: [

@@ -79,7 +79,7 @@ export const creativeChoices = {
   },
   illustrator: {
     title: "VectorCraft vs. Illustrator", // i18n-ignore: English editorial comparison.
-    lead: "If a client needs a logo as an SVG and a press PDF, VectorCraft is worth trying. If their next designer needs to open the master in Illustrator and adjust a live effect, keep that master in Illustrator. A PDF can look exactly right while the underlying artwork has changed.",
+    lead: "VectorCraft is a free, open-source Illustrator alternative for delivering a logo as an SVG or PDF. If their next designer needs to open the master in Illustrator and adjust a live effect, keep that master in Illustrator. A PDF can look exactly right while the underlying artwork has changed.",
     prompt:
       "Before I export an SVG, list text layers that still depend on a font the client might not have.",
     columns: ["VectorCraft", "Illustrator"],

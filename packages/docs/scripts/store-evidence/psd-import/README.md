@@ -17,6 +17,14 @@ The [results](metrics.json) show each file separately. To avoid counting invisib
 - [Adobe document log](adobe-open.tsv) · [Photoshop export script](reference.jsx) · [PhotoCraft browser script](open.mjs) · [Pixel comparisons](compare.py)
 - [Source repository at the tested revision](https://github.com/psd-tools/psd-tools/tree/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files) · [License](fixture-license.txt)
 
+### How much does the tolerance matter?
+
+[Download the 26 results](../../../public/store-preview/samples/psd/results.csv). For each pair, take the largest absolute channel change over either background. Count the files whose maximum is at most the selected tolerance. A limit of 0, 1, 8, 16 or 64 gives 12, 16, 17, 17 or 20 passes respectively out of 22. The difference images always use 8. We did not define a perceptual pass score.
+
+Pooling all 2,133,510 pixels, 18,399 (0.86%) exceeded 8. Patterns and hue/saturation account for 11,964 of those pixels. At a threshold of 64, only the blend-and-clipping and hue/saturation files exceed the threshold anywhere. Their original PNG pairs are in the [sample folder](../../../public/store-preview/samples/psd/). To reproduce the “Over 64” column, count `(peak > 64).sum()` alongside `(peak > 8).sum()` in `compare.py`. Blank counts indicate an excluded pair.
+
+The [Compositor outcomes](compositor/results.json) cover its standalone Swift reader. The [return trip](handoff/README.md) compares Photoshop renders before and after saving through PhotoCraft. The same file can fail a cross-editor visual comparison and still return intact.
+
 ## Repeat the import checks
 
 Use a fresh copy of this directory. Close any documents with the same filenames. Install Python 3 with Pillow and NumPy, and Node.js with playwright-core. Pass the directory containing the extracted official web release’s index.html with `--photocraft`. Install Chromium with `npx playwright-core install chromium` or pass `--chromium /path/to/chromium` to use a specific executable. The web harness uses a new browser profile and only serves the editor on loopback.

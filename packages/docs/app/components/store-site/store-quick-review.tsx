@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import typing from "../../../scripts/store-evidence/editors/m2/medians.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import exportsData from "../../../scripts/store-evidence/figexports/chart-input.json";
-import large from "../../../scripts/store-evidence/psd-import/large.json";
 import { additionalFeatures } from "./store-additional-features-data";
 import type { Comparison } from "./store-alternatives-data";
 import {
@@ -135,17 +134,6 @@ function speedGrades(
         const key = keys[name];
         return key && data[key];
       }),
-    );
-  }
-  if (slug === "photoshop") {
-    rows = (["openMs", "invertMs", "pngMs", "jpegMs"] as const).map((key) =>
-      names.map((name) =>
-        name === "PhotoCraft"
-          ? large.photocraft[key]
-          : name === "Photoshop"
-            ? large.photoshop[key]
-            : undefined,
-      ),
     );
   }
   return names.map((_, i) => {
@@ -292,7 +280,7 @@ export function GroupQuickReview({
                 article.coreOnly
               )}
             </p>
-            <p>{article.speed}</p>
+            <p>{slug === "photoshop" ? article.psdSpeed : article.speed}</p>
             <p>{article.sentimentRule}</p>
             <p>{article.customRule}</p>
             <a
@@ -448,6 +436,8 @@ const article = {
     "Customization · A for editable app source, B for extensions, scripting or APIs, C for documented settings or templates. Mods let you change a workflow without rebuilding the app.",
   sentimentRule:
     "Sentiment · Positive reports earn one point and mixed reports earn half. We exclude support forums and require at least 20 other reports and at least half the sample from outside support forums. A dash means there’s too little evidence to grade.",
+  psdSpeed:
+    "Performance · Only PhotoCraft waited for a visible redraw. We show the recorded times without assigning speed grades. Compositor’s decoder test did not measure editor speed.",
   speed:
     "Performance · We compare at least two shared tasks with three or more runs each. Divide each median time by the fastest median for that task, then take the median ratio. A up to 1.25×, B up to 2×, C up to 4×, D above 4×. These grades cover the tested setups only.",
   terms: "US prices · December 2026",
