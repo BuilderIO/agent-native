@@ -4,6 +4,7 @@ import { defineAction, fail } from "../../action.js";
 import type { ActionRunContext } from "../../action.js";
 import { getOrgRoleForEmail } from "../../mcp/actions/service-token-access.js";
 import { canManageOrg } from "../../org/permissions.js";
+import { isJobPath } from "../job-write-policy.js";
 import {
   RESOURCE_PACK_MAX_BODY_BYTES,
   RESOURCE_PACK_MAX_BYTES,
@@ -17,6 +18,7 @@ import {
   resourcePut,
   resourcePutIfAbsent,
 } from "../store.js";
+import { isPersonalResourceOwner } from "../user-owner.js";
 import { mapWithConcurrency } from "./map-with-concurrency.js";
 
 const IMPORT_RESOURCE_WRITE_CONCURRENCY = 8;
@@ -169,7 +171,8 @@ export async function importResourcePackForCaller(
   ctx?: ActionRunContext,
 ): Promise<ImportResourcePackResult> {
   const userEmail = ctx?.userEmail;
-  if (!userEmail) fail("Not authenticated.", { statusCode: 401 });
+  if (!userEmail || !isPersonalResourceOwner(userEmail))
+    fail("Not authenticated.", { statusCode: 401 });
 
   const targetScope = args.targetScope;
   if (targetScope === "workspace") {
@@ -217,6 +220,10 @@ export async function importResourcePackForCaller(
     IMPORT_RESOURCE_WRITE_CONCURRENCY,
     async (resource) => {
       try {
+        // Like shared uploads, packs cannot establish or replace a job creator.
+        if (targetScope === "organization" && isJobPath(resource.path)) {
+          throw new Error("Use the automation editor to create a shared job.");
+        }
         const mimeType = mimeTypeForPath(resource.path);
         if (args.onConflict === "overwrite") {
           await resourcePut(owner, resource.path, resource.content, mimeType);

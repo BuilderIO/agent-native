@@ -123,6 +123,54 @@ describe("import-resource-pack", () => {
     expect(mockResourcePutIfAbsent).not.toHaveBeenCalled();
   });
 
+  it.each(["skip", "overwrite"] as const)(
+    "keeps shared jobs out of %s imports while importing ordinary files",
+    async (onConflict) => {
+      const result = await importResourcePack.run(
+        {
+          pack: packOf([
+            {
+              path: "jobs/weekly.md",
+              content: "---\ncreatedBy: bob@x.com\n---\nWeekly",
+            },
+            { path: "AGENTS.md", content: "Notes" },
+          ]),
+          targetScope: "organization",
+          onConflict,
+        },
+        { userEmail: "alice@x.com", caller: "http", orgId: "org-1" },
+      );
+      expect(result).toMatchObject({
+        imported: 1,
+        skipped: 0,
+        errors: [
+          {
+            path: "jobs/weekly.md",
+            error: expect.stringContaining("automation editor"),
+          },
+        ],
+      });
+      expect(
+        [
+          ...mockResourcePut.mock.calls,
+          ...mockResourcePutIfAbsent.mock.calls,
+        ].map(([, path]) => path),
+      ).toEqual(["AGENTS.md"]);
+    },
+  );
+
+  it("rejects personal imports with an organization identity", async () => {
+    await expect(
+      importResourcePack.run(
+        {
+          pack: packOf([{ path: "jobs/weekly.md", content: "Weekly" }]),
+        },
+        { userEmail: "__organization__:org-1", caller: "http" },
+      ),
+    ).rejects.toMatchObject({ statusCode: 401 });
+    expect(mockResourcePutIfAbsent).not.toHaveBeenCalled();
+  });
+
   it("imports into organization scope for admins", async () => {
     mockGetOrgRoleForEmail.mockResolvedValue("admin");
 

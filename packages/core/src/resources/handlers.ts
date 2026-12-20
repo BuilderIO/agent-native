@@ -1499,7 +1499,7 @@ export async function handleUploadResource(event: any) {
     }
   }
   const owner = await resolveOwner(event, shared);
-  if (shared && path.startsWith("jobs/")) {
+  if (shared && isJobPath(path)) {
     setResponseStatus(event, 403);
     return { error: "Use the automation editor to create a shared job." };
   }
