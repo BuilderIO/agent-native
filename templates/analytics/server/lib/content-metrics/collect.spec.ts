@@ -3547,38 +3547,22 @@ describe("content collection", () => {
   });
 
   describe("X", () => {
-    type FakeLink = { url: string; expanded_url: string; display_url: string };
     type FakePost = {
       id: string;
       authorId: string;
       createdAt: string;
       text: string;
-      links?: FakeLink[];
-      quoted?: { id: string; userName: string };
+      links?: string[];
+      quoted?: { id: string; handle: string };
       kind?: "retweet" | "reply";
       views: number;
     };
     type Failure = { status: number; body: unknown };
     const SPACED_BRAND = ["Agent", "Native"].join(" ");
     const USERS = new Map([
-      ["builderio", { id: "1", userName: "builderio" }],
-      ["steve8708", { id: "2", userName: "Steve8708" }],
+      ["builderio", { id: "1", handle: "builderio" }],
+      ["steve8708", { id: "2", handle: "Steve8708" }],
     ]);
-    const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    const MONTH_NAMES = [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec",
-    ];
     let posts: FakePost[] = [];
     let pinned = new Map<string, FakePost>();
     let requests: URL[] = [];
@@ -3599,48 +3583,48 @@ describe("content collection", () => {
       );
     }
 
-    function xDate(iso: string) {
-      const date = new Date(iso);
-      const two = (value: number) => String(value).padStart(2, "0");
-      return `${DAY_NAMES[date.getUTCDay()]} ${MONTH_NAMES[date.getUTCMonth()]} ${two(date.getUTCDate())} ${two(date.getUTCHours())}:${two(date.getUTCMinutes())}:${two(date.getUTCSeconds())} +0000 ${date.getUTCFullYear()}`;
-    }
-
     function raw(post: FakePost) {
       const author = [...USERS.values()].find(
         (user) => user.id === post.authorId,
       );
       return {
-        type: "tweet",
         id: post.id,
-        url: `https://x.com/${author?.userName ?? "i"}/status/${post.id}`,
+        url: `https://x.com/${author?.handle ?? "i"}/status/${post.id}`,
         text: post.text,
-        createdAt: xDate(post.createdAt),
-        viewCount: post.views,
-        likeCount: 2,
-        retweetCount: 1,
-        replyCount: 1,
-        quoteCount: 0,
-        bookmarkCount: 0,
-        isReply: post.kind === "reply",
-        isRetweet: post.kind === "retweet",
-        isQuote: post.quoted !== undefined,
-        author: { id: post.authorId, userName: author?.userName ?? "unknown" },
-        entities: { urls: post.links ?? [] },
-        quoted_tweet: post.quoted
-          ? { id: post.quoted.id, author: { userName: post.quoted.userName } }
-          : null,
+        created_at: post.createdAt.replace(/\.000Z$/, "Z"),
+        author_id: post.authorId,
+        views: post.views,
+        likes: 2,
+        retweets: 1,
+        replies: 1,
+        quotes: 0,
+        bookmarks: 0,
+        is_reply: post.kind === "reply",
+        is_retweet: post.kind === "retweet",
+        is_quote: post.quoted !== undefined,
+        author: { id: post.authorId, handle: author?.handle ?? "unknown" },
+        urls: post.links ?? [],
+        ...(post.quoted
+          ? {
+              quoted_id: post.quoted.id,
+              quoted_tweet: {
+                id: post.quoted.id,
+                author: { handle: post.quoted.handle },
+              },
+            }
+          : {}),
       };
     }
 
     function page(tweets: unknown[], next?: string) {
       return {
-        status: "success",
-        code: 0,
-        msg: "success",
-        data: { pin_tweet: null, tweets },
-        has_next_page: next !== undefined,
-        next_cursor: next ?? "",
+        data: tweets,
+        ...(next === undefined ? {} : { next_cursor: next }),
       };
+    }
+
+    function cursorParam(url: URL) {
+      return url.searchParams.get("cursor") ?? "";
     }
 
     function newestFirst(a: FakePost, b: FakePost) {
@@ -3648,10 +3632,7 @@ describe("content collection", () => {
     }
 
     function isTimeline(url: URL, userId: string) {
-      return (
-        url.pathname === "/twitter/user/last_tweets" &&
-        url.searchParams.get("userId") === userId
-      );
+      return url.pathname === `/v1/users/${userId}/tweets`;
     }
 
     function serveX() {
@@ -3662,53 +3643,44 @@ describe("content collection", () => {
           requests.push(url);
           const failure = await failWith(url);
           if (failure) return json(failure.body, failure.status);
-          if (url.pathname === "/twitter/user/info") {
-            const user = USERS.get(
-              (url.searchParams.get("userName") ?? "").toLowerCase(),
-            );
-            return json(
-              user
-                ? {
-                    status: "success",
-                    msg: "success",
-                    data: { ...user, name: user.userName },
-                  }
-                : { status: "error", msg: "user not found" },
-            );
-          }
-          if (url.pathname === "/twitter/user/last_tweets") {
-            const userId = url.searchParams.get("userId") ?? "";
-            const cursor = url.searchParams.get("cursor") ?? "";
-            const offset = Number(cursor.replace(/^\D*/, "")) || 0;
+          const timeline = /^\/v1\/users\/(\d+)\/tweets$/.exec(url.pathname);
+          if (timeline) {
+            const userId = timeline[1];
+            const offset = Number(cursorParam(url).replace(/^\D*/, "")) || 0;
             const own = posts
               .filter((post) => post.authorId === userId)
               .sort(newestFirst);
             const more = own.length > offset + 20;
             const pin = offset === 0 ? pinned.get(userId) : undefined;
-            return json({
-              ...page(
-                own.slice(offset, offset + 20).map(raw),
-                more ? `after:${offset + 20}` : undefined,
-              ),
-              data: {
-                pin_tweet: pin ? raw(pin) : null,
-                tweets: own.slice(offset, offset + 20).map(raw),
-              },
-            });
+            const shown = own.slice(offset, offset + 20);
+            if (pin && !shown.some((post) => post.id === pin.id)) {
+              shown.push(pin);
+            }
+            const tweets = shown.map((post) => ({
+              ...raw(post),
+              is_pinned: post.id === pin?.id,
+            }));
+            return json(
+              page(tweets, more ? `after:${offset + 20}` : undefined),
+            );
           }
-          if (url.pathname === "/twitter/tweets") {
-            const ids = (url.searchParams.get("tweet_ids") ?? "").split(",");
+          if (url.pathname === "/v1/tweets/batch") {
+            const ids = (url.searchParams.get("ids") ?? "").split(",");
             const found = posts.filter(
               (post) => ids.includes(post.id) && !withheld.has(post.id),
             );
-            return json({
-              status: "success",
-              code: 0,
-              msg: "success",
-              tweets: found.map(raw),
-            });
+            return json({ data: found.map(raw), errors: [] });
           }
-          return json({ detail: "Not Found" }, 404);
+          const profile = /^\/v1\/users\/([^/]+)$/.exec(url.pathname);
+          const handle = profile?.[1];
+          const user = handle
+            ? USERS.get(decodeURIComponent(handle).toLowerCase())
+            : undefined;
+          if (user) return json({ data: { ...user, name: user.handle } });
+          return json(
+            { error: { code: "not_found", message: "Not found" } },
+            404,
+          );
         }),
       );
     }
@@ -3810,19 +3782,17 @@ describe("content collection", () => {
     }
 
     function lookups() {
-      return requests.filter((url) => url.pathname === "/twitter/tweets");
+      return requests.filter((url) => url.pathname === "/v1/tweets/batch");
     }
 
     function lookedUp() {
       return lookups().map((url) =>
-        (url.searchParams.get("tweet_ids") ?? "").split(",").sort(),
+        (url.searchParams.get("ids") ?? "").split(",").sort(),
       );
     }
 
     function timelines(userId: string) {
-      return requests
-        .filter((url) => isTimeline(url, userId))
-        .map((url) => url.searchParams.get("cursor"));
+      return requests.filter((url) => isTimeline(url, userId)).map(cursorParam);
     }
 
     async function postIds() {
@@ -3887,7 +3857,7 @@ describe("content collection", () => {
       expect(requests).toEqual([]);
     });
 
-    it("backfills 30 days of each account through TwitterAPI.io, counting every @builderio post and others only by the rule", async () => {
+    it("backfills 30 days of each account through xdataapi.io, counting every @builderio post and others only by the rule", async () => {
       await xOnly();
       posts = [
         {
@@ -3908,14 +3878,8 @@ describe("content collection", () => {
           id: "2001",
           authorId: "2",
           createdAt: "2026-11-25T08:00:00.000Z",
-          text: "New article https://www.builder.io/blog/fusion",
-          links: [
-            {
-              url: "https://t.co/a",
-              expanded_url: "https://www.builder.io/blog/fusion",
-              display_url: "builder.io/blog/fusion",
-            },
-          ],
+          text: "New article https://t.co/a",
+          links: ["https://www.builder.io/blog/fusion"],
           views: 300,
         },
         {
@@ -3945,25 +3909,17 @@ describe("content collection", () => {
           Object.fromEntries(url.searchParams),
         ]),
       ).toEqual([
+        ["https://api.xdataapi.io", "/v1/users/builderio", {}],
+        ["https://api.xdataapi.io", "/v1/users/Steve8708", {}],
         [
-          "https://api.twitterapi.io",
-          "/twitter/user/info",
-          { userName: "builderio" },
+          "https://api.xdataapi.io",
+          "/v1/users/1/tweets",
+          { count: "20", replies: "false" },
         ],
         [
-          "https://api.twitterapi.io",
-          "/twitter/user/info",
-          { userName: "Steve8708" },
-        ],
-        [
-          "https://api.twitterapi.io",
-          "/twitter/user/last_tweets",
-          { userId: "1", cursor: "", includeReplies: "false" },
-        ],
-        [
-          "https://api.twitterapi.io",
-          "/twitter/user/last_tweets",
-          { userId: "2", cursor: "", includeReplies: "false" },
+          "https://api.xdataapi.io",
+          "/v1/users/2/tweets",
+          { count: "20", replies: "false" },
         ],
       ]);
       expect(
@@ -3992,7 +3948,8 @@ describe("content collection", () => {
         {
           external_id: "2001",
           url: "https://x.com/Steve8708/status/2001",
-          title: "New article builder.io/blog/fusion",
+          // oracle-change: xdataapi.io sends only the expanded address of a link, not its t.co form or display text, so the title keeps the t.co link
+          title: "New article https://t.co/a",
           author: "@Steve8708",
           relevance: "counted",
           metadata:
@@ -4093,7 +4050,7 @@ describe("content collection", () => {
       expect(run.cost_usd).toBeCloseTo(0.00111, 8);
     });
 
-    it("counts a quote of an @builderio post through the quoted post TwitterAPI.io sends with it", async () => {
+    it("counts a quote of an @builderio post through the quoted post xdataapi.io sends with it", async () => {
       await xOnly({ accounts: [{ handle: "@Steve8708", allPosts: false }] });
       posts = [
         {
@@ -4101,7 +4058,7 @@ describe("content collection", () => {
           authorId: "2",
           createdAt: "2026-11-25T08:00:00.000Z",
           text: "This is the one to read",
-          quoted: { id: "1000", userName: "builderio" },
+          quoted: { id: "1000", handle: "builderio" },
           views: 70,
         },
       ];
@@ -4143,12 +4100,15 @@ describe("content collection", () => {
       }
 
       expect(
-        requests.filter((url) => url.pathname === "/twitter/user/info"),
+        requests.filter((url) => url.pathname === "/v1/users/builderio"),
       ).toHaveLength(1);
       expect(timelines("1")).toEqual(days.map(() => ""));
-      expect(lookups().map((url) => url.searchParams.get("tweet_ids"))).toEqual(
-        ["3000", "3000", "3000", "3000"],
-      );
+      expect(lookups().map((url) => url.searchParams.get("ids"))).toEqual([
+        "3000",
+        "3000",
+        "3000",
+        "3000",
+      ]);
       expect(
         await rows(
           "SELECT s.metric_date, MAX(s.value) FILTER (WHERE s.metric = 'x_age_hours') AS age_hours, MAX(s.value) FILTER (WHERE s.metric = 'x_views') AS views FROM analytics_content_metric_snapshots s GROUP BY s.metric_date ORDER BY s.metric_date",
@@ -4242,7 +4202,7 @@ describe("content collection", () => {
         kind: "retweet",
       };
       failWith = (url) =>
-        isTimeline(url, "1") && url.searchParams.get("cursor") === ""
+        isTimeline(url, "1") && cursorParam(url) === ""
           ? {
               status: 200,
               body: page(
@@ -4397,7 +4357,7 @@ describe("content collection", () => {
       await runX("2026-11-26T08:00:00.000Z");
 
       const batches = lookups().map((url) =>
-        (url.searchParams.get("tweet_ids") ?? "").split(","),
+        (url.searchParams.get("ids") ?? "").split(","),
       );
       expect(batches.map((ids) => ids.length)).toEqual([50, 50, 32]);
       expect(first(batches).slice(0, 2).sort()).toEqual(["6000", "6001"]);
@@ -4411,7 +4371,7 @@ describe("content collection", () => {
       ).toEqual([{ reads: 130 }]);
     });
 
-    it("holds back posts TwitterAPI.io didn't return from a re-read and tries them again while their window is open", async () => {
+    it("holds back posts xdataapi.io didn't return from a re-read and tries them again while their window is open", async () => {
       await xOnly({ accounts: [{ handle: "@builderio", allPosts: true }] });
       await storeAccount(
         { id: "1", username: "builderio" },
@@ -4439,7 +4399,7 @@ describe("content collection", () => {
       ).toEqual([undefined, undefined]);
       const run = await xRun();
       expect(run.detail).toContain(
-        "TwitterAPI.io didn't return 2 posts due a re-read; they may have been deleted or made private. The next run tries again while the window is open.",
+        "xdataapi.io didn't return 2 posts due a re-read; they may have been deleted or made private. The next run tries again while the window is open.",
       );
       expect(run.detail).toContain("1 re-read.");
 
@@ -4449,7 +4409,7 @@ describe("content collection", () => {
       expect(lookedUp()).toEqual([["7001", "7002"]]);
     });
 
-    it("stops when TwitterAPI.io is out of credits with the pages it read saved", async () => {
+    it("stops when xdataapi.io is out of credits with the pages it read saved", async () => {
       await xOnly();
       posts = [builderPost("1000")];
       failWith = (url) =>
@@ -4457,8 +4417,10 @@ describe("content collection", () => {
           ? {
               status: 402,
               body: {
-                error: "Unauthorized",
-                message: "Credits is not enough.Please recharge",
+                error: {
+                  code: "no_credits",
+                  message: "The balance is used up",
+                },
               },
             }
           : null;
@@ -4471,7 +4433,7 @@ describe("content collection", () => {
       ]);
       expect(await postIds()).toEqual(["1000"]);
       const run = await xRun();
-      expect(run.error_message).toContain("TwitterAPI.io is out of credits");
+      expect(run.error_message).toContain("xdataapi.io is out of credits");
       expect(run.cost_usd).toBeCloseTo(0.00051, 8);
     });
 
@@ -4485,8 +4447,10 @@ describe("content collection", () => {
           ? {
               status: 402,
               body: {
-                error: "Unauthorized",
-                message: "Credits is not enough.Please recharge",
+                error: {
+                  code: "no_credits",
+                  message: "The balance is used up",
+                },
               },
             }
           : null;
@@ -4518,7 +4482,7 @@ describe("content collection", () => {
       );
     });
 
-    it("keeps the pages a failed run read, so the next run reads on from them, and the whole reservation of a request TwitterAPI.io never answered", async () => {
+    it("keeps the pages a failed run read, so the next run reads on from them, and the whole reservation of a request xdataapi.io never answered", async () => {
       await xOnly();
       posts = [builderPost("1000")];
       failWith = (url) =>
@@ -4559,7 +4523,7 @@ describe("content collection", () => {
       posts = [older, newer];
       failWith = (url) => {
         if (!isTimeline(url, "1")) return null;
-        return url.searchParams.get("cursor") === ""
+        return cursorParam(url) === ""
           ? { status: 200, body: page([raw(newer), raw(older)], "more") }
           : { status: 503, body: { error: "Service Unavailable" } };
       };
@@ -4611,7 +4575,7 @@ describe("content collection", () => {
       expect((await xRun()).cost_usd).toBeCloseTo(0.00366, 8);
     });
 
-    it("keeps the reservation when TwitterAPI.io answers with a body that isn't JSON", async () => {
+    it("keeps the reservation when xdataapi.io answers with a body that isn't JSON", async () => {
       await xOnly();
       posts = [builderPost("1000")];
       failWith = (url) =>
@@ -4647,9 +4611,9 @@ describe("content collection", () => {
         }),
       ]);
       expect(requests.map((url) => url.pathname)).toEqual([
-        "/twitter/user/info",
-        "/twitter/user/info",
-        "/twitter/user/last_tweets",
+        "/v1/users/builderio",
+        "/v1/users/Steve8708",
+        "/v1/users/1/tweets",
       ]);
       expect(await postIds()).toEqual([]);
       const run = await xRun();
@@ -4671,9 +4635,9 @@ describe("content collection", () => {
         expect.objectContaining({ status: "succeeded" }),
       ]);
       expect(requests.map((url) => url.pathname)).toEqual([
-        "/twitter/user/info",
-        "/twitter/user/info",
-        "/twitter/user/last_tweets",
+        "/v1/users/builderio",
+        "/v1/users/Steve8708",
+        "/v1/users/1/tweets",
       ]);
       const run = await xRun();
       expect(run.detail).toContain(
@@ -4731,7 +4695,7 @@ describe("content collection", () => {
         expect.objectContaining({ status: "succeeded" }),
       ]);
       expect(requests.map((url) => url.pathname)).toEqual([
-        "/twitter/user/info",
+        "/v1/users/builderio",
       ]);
       const run = await xRun();
       expect(run.detail).toContain(
@@ -4820,7 +4784,7 @@ describe("content collection", () => {
       expect(await postIds()).toHaveLength(800);
     });
 
-    it("fails visibly when TwitterAPI.io's posts lack the fields the collection reads", async () => {
+    it("fails visibly when xdataapi.io's posts lack the fields the collection reads", async () => {
       await xOnly();
       failWith = (url) =>
         isTimeline(url, "1")
@@ -4837,7 +4801,7 @@ describe("content collection", () => {
         }),
       ]);
       const run = await xRun();
-      expect(run.error_message).toContain("viewCount");
+      expect(run.error_message).toContain("views");
       expect(run.cost_usd).toBeCloseTo(0.00051, 8);
       expect(await postIds()).toEqual([]);
     });
@@ -4855,7 +4819,7 @@ describe("content collection", () => {
       ]);
       expect((await xRun()).cost_usd).toBeCloseTo(0.00366, 8);
 
-      body = { status: "success", data: {} };
+      body = { data: {} };
       expect(await runX("2026-11-27T08:00:00.000Z")).toEqual([
         expect.objectContaining({
           status: "failed",
@@ -4869,7 +4833,7 @@ describe("content collection", () => {
       await xOnly({ accounts: [{ handle: "@builderio", allPosts: true }] });
       posts = [builderPost("1000")];
       failWith = (url) =>
-        isTimeline(url, "1") && url.searchParams.get("cursor") === ""
+        isTimeline(url, "1") && cursorParam(url) === ""
           ? { status: 200, body: page([], "after-empty") }
           : null;
 
@@ -4902,16 +4866,25 @@ describe("content collection", () => {
         }),
       );
       expect((await xRun()).detail).toContain(
-        "TwitterAPI.io's next page of @builderio's posts was the same page again, so the run stopped reading them; the next run reads them again from the newest.",
+        "xdataapi.io's next page of @builderio's posts was the same page again, so the run stopped reading them; the next run reads them again from the newest.",
       );
       expect((await cursorOf("1")).coveredRunId).toBeNull();
     });
 
-    it("fails a run whose account TwitterAPI.io no longer finds", async () => {
+    it("fails a run whose account xdataapi.io no longer finds", async () => {
       await xOnly();
       failWith = (url) =>
         isTimeline(url, "2")
-          ? { status: 200, body: { status: "error", msg: "user not found" } }
+          ? {
+              status: 404,
+              body: {
+                error: {
+                  code: "not_found",
+                  message: "Account not found",
+                  reason: "nonexistent",
+                },
+              },
+            }
           : null;
 
       expect(await runX("2026-11-26T08:00:00.000Z")).toEqual([
@@ -4922,17 +4895,18 @@ describe("content collection", () => {
       ]);
     });
 
-    it("skips an account TwitterAPI.io says is unavailable, with a note", async () => {
+    it("skips an account xdataapi.io says is unavailable, with a note", async () => {
       await xOnly();
       failWith = (url) =>
-        url.pathname === "/twitter/user/info" &&
-        url.searchParams.get("userName") === "Steve8708"
+        url.pathname === "/v1/users/Steve8708"
           ? {
-              status: 200,
+              status: 404,
               body: {
-                status: "success",
-                msg: "success",
-                data: { unavailable: true, unavailableReason: "Suspended" },
+                error: {
+                  code: "not_found",
+                  message: "Account suspended",
+                  reason: "suspended",
+                },
               },
             }
           : null;
@@ -4943,7 +4917,7 @@ describe("content collection", () => {
       ]);
       expect(timelines("2")).toEqual([]);
       expect((await xRun()).detail).toContain(
-        "TwitterAPI.io didn't return @Steve8708 (Suspended), so they were skipped.",
+        "xdataapi.io didn't return @Steve8708 (suspended), so they were skipped.",
       );
     });
 
@@ -4967,7 +4941,7 @@ describe("content collection", () => {
       expect(run.cost_usd).toBeCloseTo(0.00036, 8);
     });
 
-    it("names a missing TwitterAPI.io API key, accounts or counting rule as not set up, without calling TwitterAPI.io", async () => {
+    it("names a missing xdataapi.io API key, accounts or counting rule as not set up, without calling xdataapi.io", async () => {
       mocks.xToken = null;
       await xOnly();
       expect(await runX("2026-11-24T08:00:00.000Z")).toEqual([

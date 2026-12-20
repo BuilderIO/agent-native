@@ -108,7 +108,7 @@ export const credentialKeys: CredentialKeyConfig[] = [
     required: false,
   },
   { key: "NOTION_API_KEY", label: "Notion", required: false },
-  { key: "TWITTER_BEARER_TOKEN", label: "Twitter/X", required: false },
+  { key: "XDATAAPI_API_KEY", label: "Twitter/X", required: false },
   { key: "YOUTUBE_API_KEY", label: "YouTube Data API Key", required: false },
   { key: "PYLON_API_KEY", label: "Pylon", required: false },
   { key: "COMMONROOM_API_TOKEN", label: "Common Room", required: false },
@@ -275,7 +275,7 @@ export const credentialProviderConfigs: CredentialProviderConfig[] = [
   {
     provider: "twitter",
     label: "X / Twitter",
-    requiredKeys: ["TWITTER_BEARER_TOKEN"],
+    requiredKeys: ["XDATAAPI_API_KEY"],
   },
   {
     provider: "youtube",
@@ -343,8 +343,8 @@ const credentialAliases: Record<string, string[]> = {
   sentry: ["SENTRY_AUTH_TOKEN", "SENTRY_ORG_SLUG", "SENTRY_SERVER_TOKEN"],
   slack: ["SLACK_BOT_TOKEN", "SLACK_BOT_TOKEN_2"],
   stripe: ["STRIPE_SECRET_KEY"],
-  twitter: ["TWITTER_BEARER_TOKEN"],
-  x: ["TWITTER_BEARER_TOKEN"],
+  twitter: ["XDATAAPI_API_KEY"],
+  x: ["XDATAAPI_API_KEY"],
   youtube: ["YOUTUBE_API_KEY"],
 };
 

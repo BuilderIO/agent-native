@@ -218,10 +218,10 @@ reports `not_configured` without channels or a key, and costs about one
 quota unit per 25 videos of the key's free 10,000 a day. A run whose channels
 have more than 10,000 videos in all fails rather than storing part of them.
 
-The `x` step reads posts through TwitterAPI.io (`api.twitterapi.io`), a
-third-party X data service, with the TwitterAPI.io API key saved as
-`TWITTER_BEARER_TOKEN` under Data Sources → X / Twitter; the key name predates
-the switch from X's own API and stays so saved keys keep working.
+The `x` step reads posts through xdataapi.io (`api.xdataapi.io`), a
+third-party X data service, with the xdataapi.io API key saved as
+`XDATAAPI_API_KEY` under Data Sources → X / Twitter. A TwitterAPI.io key saved
+as `TWITTER_BEARER_TOKEN` before is not used: TwitterAPI.io stopped its API.
 Set it with `configure-content-collection --x --xAccounts --xLinks --xTerms`:
 each account is `{ handle, allPosts }`, listed once in any case, and a post
 counts when its account has `allPosts`, when a link's expanded address is
@@ -245,44 +245,45 @@ the panels; an account never finished stays uncovered. The X panels read only
 the accounts the newest successful `x` run covered, so a failed or stopped run
 never changes what they show. Only counted posts get `x_views`, `x_likes`, `x_reposts`,
 `x_replies`, `x_quotes`, `x_bookmarks` and `x_age_hours` snapshots (from
-TwitterAPI.io's `viewCount`, `likeCount`, `retweetCount`, `replyCount`,
-`quoteCount` and `bookmarkCount`), when first seen and once more in the 30
-hours after each of 1, 3, 7 and 30 days old.
+xdataapi.io's `views`, `likes`, `retweets`, `replies`, `quotes` and
+`bookmarks`), when first seen and once more in the 30 hours after each of 1,
+3, 7 and 30 days old.
 
-TwitterAPI.io has no `since_id`, so each run reads an account's timeline
-from the newest page (20 posts) and follows `next_cursor` until a page's oldest
-post, leaving out the pinned post, is at or before the mark, keeping only
-posts newer than it and skipping posts already stored. The mark moves to the
-newest post seen only when the read reached it; a run that stops partway keeps
-the old mark, so the next run reads again from the newest. A run reads at most
-40 pages of an account; past that it moves the mark anyway and its detail says
-which posts went unread. Re-reads look posts up 50 at a time; a post
-TwitterAPI.io doesn't return is held back and tried again while its window is
-open, since TwitterAPI.io doesn't say whether it was deleted or made private.
-Each page is saved as it is read.
+xdataapi.io's timeline has no `since_id`, so each run reads an account's
+timeline from the newest page (20 posts) and follows `next_cursor` until a
+page's oldest post, leaving out the post marked `is_pinned`, is at or before
+the mark, keeping only posts newer than it and skipping posts already stored.
+The mark moves to the newest post seen only when the read reached it; a run
+that stops partway keeps the old mark, so the next run reads again from the
+newest. A run reads at most 40 pages of an account; past that it moves the mark
+anyway and its detail says which posts went unread. Re-reads look posts up 50
+at a time; a post xdataapi.io doesn't return is held back and tried again while
+its window is open, since it may only be unavailable for now. Each page is
+saved as it is read.
 
-TwitterAPI.io bills $0.15 per 1,000 posts ($0.00015 a post) and up to $0.00018
-an account lookup, at least one post's worth a request, so an empty page still
-costs one post. Before each request a run reserves the request's most in its
-`cost_usd` (21 posts for a timeline page, pinned post included), then lowers it
-to what the answer returned (for a re-read, every post it asked for, returned
-or not), or to nothing when TwitterAPI.io refused the
-request (401, 402, 403 or 429); any other failure, including an answer that
-reports a problem, keeps its reservation, since it doesn't show what was
-billed. A 402 means TwitterAPI.io is out of credits
-and stops the run as `cost_limited` (`x_spending_limit_reached`). Runs stop as
-`cost_limited` (`x_monthly_cap`) before the `x` runs' spend this UTC calendar
-month would pass $25, skipping 30-day re-reads first when the month-end
-projection would pass it. That cap covers only this collection; anything else
-using the same key spends the same TwitterAPI.io credits. A run sends nothing
-in the last 2 minutes of a UTC month, and each request gives up after 60
-seconds, so its reads are billed in the month that reserved them; the Sources
-table counts the month in UTC whatever the database's time zone. A post
-without all six counts fails the run as `x_fields_missing`. The first run
-reads back 30 days, and a retried first read never reads back further. It stays off until turned on and reports `not_configured`
-without accounts, a counting rule or a key. A changed rule applies only to
-posts read after the change, and a run whose settings change midway keeps the
-pages it saved before and stops as `content_config_changed`.
+xdataapi.io takes one credit per post or account it returns and nothing for an
+empty answer or a failed request. The step's own count is an estimate kept from
+TwitterAPI.io's prices: $0.15 per 1,000 posts ($0.00015 a post) and $0.00018 an
+account lookup, found or not, at least one post's worth a request, so an empty
+page still counts one post. Before each request a run reserves the request's
+most in its `cost_usd` (21 posts for a timeline page, pinned post included),
+then lowers it to what the answer returned (for a re-read, every post it asked
+for, returned or not), or to nothing when xdataapi.io refused the request (401,
+402, 404 or 429); any other failure, including an answer it can't read, keeps
+its reservation. A 402 means xdataapi.io is out of credits and stops the run as
+`cost_limited` (`x_spending_limit_reached`). Runs stop as `cost_limited`
+(`x_monthly_cap`) before the `x` runs' spend this UTC calendar month would pass
+$25, skipping 30-day re-reads first when the month-end projection would pass
+it. That cap covers only this collection; anything else using the same key
+spends the same xdataapi.io credits. A run sends nothing in the last 2 minutes
+of a UTC month, and each request gives up after 60 seconds, so its reads are
+billed in the month that reserved them; the Sources table counts the month in
+UTC whatever the database's time zone. A post without all six counts fails the
+run as `x_fields_missing`. The first run reads back 30 days, and a retried
+first read never reads back further. It stays off until turned on and reports
+`not_configured` without accounts, a counting rule or a key. A changed rule
+applies only to posts read after the change, and a run whose settings change
+midway keeps the pages it saved before and stops as `content_config_changed`.
 
 The catalog's "Content" dashboard (`content-view`) is the reference for these
 tables: start from its panels before writing new content SQL. Its Missing

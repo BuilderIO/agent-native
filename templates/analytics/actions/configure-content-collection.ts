@@ -113,7 +113,7 @@ export default defineAction({
     x: cliBoolean
       .optional()
       .describe(
-        "Collect posts from xAccounts once a day through TwitterAPI.io, a third-party X data service: each new post when first seen, then its views, likes, reposts and replies again at 1, 3, 7 and 30 days old, for the posts that count. Needs a TwitterAPI.io API key under Data Sources (saved as TWITTER_BEARER_TOKEN). TwitterAPI.io bills $0.15 per 1,000 posts it returns, at least one post a request, so the step stops before $25 of reads in a UTC calendar month.",
+        "Collect posts from xAccounts once a day through xdataapi.io, a third-party X data service: each new post when first seen, then its views, likes, reposts and replies again at 1, 3, 7 and 30 days old, for the posts that count. Needs an xdataapi.io API key under Data Sources (saved as XDATAAPI_API_KEY). The step counts $0.15 per 1,000 posts it reads, at least one post a request, and stops before $25 of reads in a UTC calendar month.",
       ),
     xAccounts: xAccountsSchema
       .optional()
