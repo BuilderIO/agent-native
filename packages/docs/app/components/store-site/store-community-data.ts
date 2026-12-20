@@ -109,6 +109,7 @@ const sourceNames: Record<string, string> = {
   hn: "Hacker News",
   reddit: "Reddit",
   youtube: "YouTube",
+  bluesky: "Bluesky",
   github: "GitHub",
   trustpilot: "Trustpilot",
   osd: "Open Source Design",

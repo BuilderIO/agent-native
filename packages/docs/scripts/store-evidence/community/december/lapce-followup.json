@@ -6,6 +6,12 @@
     "summary": "Found Lapce starts noticeably faster than Zed in his experience, with LSP support on both."
   },
   {
+    "date": "2025-06-19",
+    "url": "https://news.ycombinator.com/item?id=44319190",
+    "sentiment": "negative",
+    "summary": "Tried Lapce alongside Helix and Neovim and found it felt like a VS Code clone that did nothing special and was not ready to serve as a daily driver."
+  },
+  {
     "date": "2024-02-18",
     "url": "https://news.ycombinator.com/item?id=39422953",
     "sentiment": "mixed",
@@ -82,5 +88,47 @@
     "url": "https://news.ycombinator.com/item?id=30711053",
     "sentiment": "mixed",
     "summary": "Tried Lapce briefly: half the memory of other graphical editors and extremely fast, but needs more language support and system dialogs."
+  },
+  {
+    "date": "2022-03-17",
+    "url": "https://news.ycombinator.com/item?id=30708971",
+    "sentiment": "mixed",
+    "summary": "Praised early Lapce as fast with a built-in terminal that detected his virtualenv and opened accordingly, plus rudimentary git support in a single binary, while expecting it would not become his daily driver."
+  },
+  {
+    "date": "2022-03-17",
+    "url": "https://news.ycombinator.com/item?id=30709042",
+    "sentiment": "negative",
+    "summary": "Crashed Lapce by deleting the last character in the settings font-family box, after which the program would not open again."
+  },
+  {
+    "date": "2022-03-17",
+    "url": "https://news.ycombinator.com/item?id=30709191",
+    "sentiment": "negative",
+    "summary": "Found Lapce click handling frustrating because it acted on mouse press rather than click, leaving no way to abort by dragging away and breaking touchscreen presses that fire clicks."
+  },
+  {
+    "date": "2022-03-17",
+    "url": "https://news.ycombinator.com/item?id=30709214",
+    "sentiment": "negative",
+    "summary": "Could not run Lapce on Windows 7 because a required console API entry point was missing from the system library."
+  },
+  {
+    "date": "2022-03-17",
+    "url": "https://news.ycombinator.com/item?id=30709525",
+    "sentiment": "negative",
+    "summary": "Saw Lapce panic immediately on launch when opening a test file on Arch Linux under Sway on Wayland, both on a plain run and with a full backtrace."
+  },
+  {
+    "date": "2022-03-17",
+    "url": "https://news.ycombinator.com/item?id=30710163",
+    "sentiment": "negative",
+    "summary": "Found modal editing in Lapce very barebones, limited to basic movement and entering insert mode with the usual keys while basic operator-plus-motion commands were not yet supported."
+  },
+  {
+    "date": "2022-03-17",
+    "url": "https://news.ycombinator.com/item?id=30710250",
+    "sentiment": "mixed",
+    "summary": "Felt Lapce was faster than VS Code but was put off by a gigantic executable for its feature set and by a custom interface that brought no usability gain over Electron-style apps."
   }
 ]

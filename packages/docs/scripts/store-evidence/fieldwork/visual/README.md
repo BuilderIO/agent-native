@@ -72,3 +72,58 @@ Squoosh used an existing build at the revision above. Its replay checks the exac
 ## Images and credits
 
 Apollo 11 frame AS11-40-5878 by NASA / Edwin “Buzz” Aldrin. [NASA caption](https://science.nasa.gov/resource/apollo-11-bootprint/) and [Lunar and Planetary Institute scan](https://www.lpi.usra.edu/resources/apollo/images/print/AS11/40/5878.jpg). The compression image and the small sharpness samples come from [Squoosh’s bundled demo photo](https://github.com/GoogleChromeLabs/squoosh/blob/e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3/src/shared/prerendered-app/Intro/imgs/demos/demo-large-photo.jpg). The magazine is DesignCraft’s built-in sample.
+
+## PhotoCraft PNG exports under concurrent load
+
+On December 20 we ran PhotoCraft 0.24.6 in two independent contexts in the same headless Chromium 159.0.8154.6 process on an M4 Max. We used Playwright Core 1.63.0 at 1440 × 980 with service workers and external requests blocked. The [36 timed exports](photocraft.csv) include the initial state, the flipped image and the result after undo. The guide shows the flipped state. Sixteen of the 36 measured intervals overlapped an export in the other context. These times include automation and disk writes.
+
+1. Use the [pinned sources](../../psd-import/sources.json) for `blend-and-clipping.psd` (512 × 512) and `clipping-mask.psd` (360 × 200). Check SHA-256 before opening each file in its own context. Use the [local web setup](../../psd-import/README.md).
+2. With both documents open, repeat this sequence concurrently in each context. Export a PNG, apply Flip Canvas Horizontal, export again, undo and export a third time. Keep each file open for one warm-up sequence and six measured sequences. An earlier warm-up stopped on a disk space check and contributed no data.
+3. For each export, open the command palette with Ctrl+F and enter Quick Export as PNG. Start the timer immediately before pressing Enter and stop when Playwright finishes saving the download. Decode afterward.
+4. Check dimensions and compare each output with the original PhotoCraft render, its horizontal reflection or the restored original. Compare each RGB channel over both black and white backgrounds. All 36 images matched their expected states. Within each file, all six flipped exports shared one digest and every undo matched the pre-edit PNG byte for byte.
+
+The two inputs exercise different masks and blends. Neither result measures the time to perform the flip or the fidelity of an edited PSD in another editor.
+
+## December 20 shared M5 Pro tests
+
+We used a 48 GiB M5 Pro running macOS 27.2 under variable background load. Times in milliseconds follow trial order. The two series used different browsers and file operations.
+
+### Stock Squoosh
+
+We opened [Squoosh](https://squoosh.app/) signed out in Chromium 159.0.8154.6 at 1360 × 900, alternating file and setting order in fresh contexts. The web build was unpinned. We timed file selection through saving the download. Adjusted settings include waiting for the default encode first. We excluded pilots and checked the downloaded images separately. Both 1280 × 800 synthetic inputs were opaque. All six runs per setting produced identical bytes within that setting.
+
+| Setting            | Output bytes | Six observations (ms)                                |
+| ------------------ | -----------: | ---------------------------------------------------- |
+| OxiPNG effort 2    |       90,057 | 1866.52, 1841.36, 2346.41, 1824.55, 1830.47, 2330.99 |
+| OxiPNG 256 colors  |      121,024 | 2347.68, 2359.87, 2346.03, 2337.68, 2342.14, 2359.00 |
+| MozJPEG quality 75 |       75,467 | 815.38, 341.09, 330.91, 328.80, 344.26, 331.50       |
+| MozJPEG quality 55 |       42,254 | 511.16, 502.79, 503.81, 507.00, 500.33, 505.03       |
+
+The original gradient PNG occupied 124,762 bytes. The default PNG preserved every pixel while the 256-color version with dithering introduced visible differences. The landscape JPEG input occupied 560,090 bytes at quality 96. Mean absolute channel error was 4.03 at quality 75 and 4.43 at quality 55 on an 8-bit scale. TinyPNG rejected both files with HTTP 401 and 400 responses. Error times are excluded.
+
+### PhotoCraft layered poster
+
+In the cached demo editor (build 1505) we opened the 1100 × 1260 Riviera PSD in Chromium 156.0.8078.4 at 1440 × 980. Opening ran from the file input change to the first sampled frame matching four canvas probes. Revision ran from Ctrl+I on the title through verifying inversion, Ctrl+S, local download and cleanup. The final round used a fresh browser after an interruption.
+
+- Open (ms) 913, 894.7, 889, 897.2, 1034.7, 943.6.
+- Revise and save (ms) 391.267, 503.314, 519.709, 497.334, 517.460, 499.238.
+
+All six saved PSDs retained five layers with their names, order and bounds. The other four layers decoded identically, and 60,210 visible title pixels inverted exactly. In the flattened composite, 464 pixels outside the title changed by at most one channel level. We did not reopen the files in Photoshop.
+
+## Shared album viewing
+
+On December 20, 2026 we opened a public Google Photos album of two synthetic wallpapers while signed out on a shared M5 Pro. Six warm runs checked the first image in the viewer and then the next one. We required the distinct decoded 423 × 920 viewer images, checking their sources and screenshots against the warmup. A stretched 132 × 288 thumbnail did not qualify. The Immich demo required sign-in and its sample share was unavailable. The earlier Immich mod timing measures a separate task.
+
+- Open (ms) 516.4, 515.0, 515.4, 516.4, 517.1, 514.6.
+- Next (ms) 345.6, 347.5, 330.7, 340.6, 341.1, 342.2.
+
+## Moving one shape
+
+On December 20, 2026, SVG-Edit 7.5.0 and VectorCraft 0.25.3 opened the [same 640 × 480 SVG](nudge.svg) in fresh offline contexts on a shared M4 Max. We alternated six pairs after a warmup in headless Chromium 159.0.8154.6. Adobe Illustrator was unmeasured.
+
+We timed file selection until drawing appeared, and a click on the blue rectangle through Shift-Right and the visible move. Both timings included two more animation frames. SVG-Edit exposed element bounds while VectorCraft used canvas pixels. Export ran from final confirmation through saving the download. Each file preserved all four IDs, fills and bounds, including the expected 10-pixel shift. VectorCraft converted the rounded rectangle to a path and 151 pixels differed from the reference. SVG-Edit matched the reference pixels.
+
+| Editor      | Import (ms)                            | Move (ms)                                | Save (ms)                           |
+| ----------- | -------------------------------------- | ---------------------------------------- | ----------------------------------- |
+| SVG-Edit    | 59.5, 55, 58, 54.8, 58.4, 57.3         | 32.1, 33.3, 33.4, 33.3, 33.3, 33.3       | 41.6, 32.1, 29.3, 29.3, 33.9, 28.4  |
+| VectorCraft | 241.9, 274.4, 280.9, 283, 276.2, 388.9 | 422.2, 466.6, 459.9, 449.3, 415.1, 615.7 | 34.3, 69.6, 44.9, 67.8, 101.8, 40.4 |

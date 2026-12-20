@@ -10,6 +10,7 @@ reddit = read("reddit/reports.json") + read("reddit/other.json")
 additional = read("additional.json")
 sites = {
     "youtube": ("YouTube", "https://www.youtube.com/watch?"),
+    "bluesky": ("Bluesky", "https://bsky.app/profile/"),
     "trustpilot": ("Trustpilot", "https://www.trustpilot.com/reviews/"),
     "osd": ("Open Source Design", "https://discourse.opensourcedesign.net/t/"),
     "github": ("GitHub", "https://github.com/robbietilton/Compositor/issues/"),

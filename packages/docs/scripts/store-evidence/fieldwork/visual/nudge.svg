@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <rect id="hero-rect" x="48" y="40" width="120" height="90" fill="#2667ba"/>
+  <circle id="accent-circle" cx="300" cy="200" r="94" fill="#d46438"/>
+  <path id="tri-path" d="M64 412 L188 279 L208 412 Z" fill="#309779"/>
+  <rect id="card-rect" x="428" y="220" width="147" height="184" rx="22" fill="#493b80"/>
+</svg>

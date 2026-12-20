@@ -126,3 +126,46 @@ received the expected values. Each sheet passed checks for cell content, depende
 an unrelated edit and undo. All 12 totals rose by 80, from 601 to 681 for 24 rows and
 from 23,979 to 24,059 for 960 rows. These trials measure one app and include automation.
 They do not establish a relative speed grade or physical display latency.
+
+## December 20 shared-load measurements
+
+The [individual measurements in milliseconds](shared.json) are in trial order within each task. We used Playwright 1.63.0 with headless Chromium 153.0.8010.12 on a 48 GiB M5 Pro running macOS 27.2. The viewport was 1440 × 920 at 1× for the document, workbook and presentation runs. Other jobs used the same machine throughout. These timings include automation. The separate local save comparison above uses different boundaries.
+
+### Large files
+
+WordCraft 0.21.0 and GridCraft 0.20.0 ran offline in separate browser processes, in fresh contexts. Import, edit and save overlapped in all seven retained pairs. The corresponding entries in the two series refer to the same pair. Six of 13 completed pairs had swap-ins during the timed window and were excluded. We also excluded warmups, setup failures and an interrupted pair. Swap-ins during validation after the final timed window did not affect admission.
+
+- Import ran from Command-O through file selection to the first screenshot matching the document title or worksheet marker. Edit ran from the first input to the updated marker. Matching required 94% agreement in the changing pixels. Save ran from Command-S to completion of the local download. Full-file checks followed.
+- WordCraft added “Final ” before “Project handoff” in a 22,360-word document. All seven saved files kept 753 paragraphs, 750 bold runs and 600 italic runs. The title was the only text change.
+- GridCraft changed C6 from 55 to 158 in a workbook with 30,006 cells. We waited two frames after clicking the cell and pressed Enter after typing. Recomputing all 5,000 formulas confirmed 4,993 totals rose by 103. The screenshot established that the cell changed. Recalculation was checked in the saved file.
+
+In a separate series, the official Univer Sheets preset demo ran alongside an audio editor in two isolated offline browsers. We alternated which table size came first, excluded warmups and timed paste, relative formula fill and undo through result verification. Every phase overlapped the audio workload. For each of six runs per size we checked all inputs, formulas and results plus adjacent control cells. This includes verification work beyond the earlier canvas test.
+
+### Presentation editing
+
+DeckCraft 0.20.0 opened 3-slide and 90-slide synthetic presentations in alternating order. Both had two text boxes per slide. The longer file added six vector bars and speaker notes per slide. Import ended at the first verified title screenshot after Command-O and file selection. We selected the second thumbnail, waited two animation frames, pressed Delete and verified the following title. We timed the File menu through Export, Change File Type, PowerPoint Save As and saving the local download. Each output kept the other slides in order. DeckCraft reported a Calibri substitution. The three-slide control runs in milliseconds were as follows.
+
+| Action |      1 |      2 |      3 |      4 |      5 |      6 |
+| ------ | -----: | -----: | -----: | -----: | -----: | -----: |
+| Open   | 218.98 | 208.82 | 206.14 | 197.16 | 263.61 | 387.35 |
+| Delete | 177.59 | 170.48 | 170.82 | 170.76 | 181.20 | 194.66 |
+| Export | 239.83 | 215.24 | 174.13 | 239.23 | 365.45 | 362.70 |
+
+Open Slide 2.6.0 did not open the files through the tested shortcut and drop paths. We also created a one-slide presentation in each app using its own template. Open Slide ran first in odd pairs. From a double-click on “Attendance overview” we waited two frames, selected the title, inserted “Coastal bird survey”, clicked away and verified the new title on screen. Export ended at the completed local PPTX download. DeckCraft used the menu path above. Open Slide required Save and confirmation before downloading. An unsaved pilot retained the old title. All 12 exports kept an editable new title. Open Slide also kept instructional copy and a static slide counter. Microsoft PowerPoint was not part of this test.
+
+### Presentation viewing
+
+We alternated the [Pitch Team Bulletin](https://pitch.com/embed/ac0e268f-890a-45eb-a3ef-045ba8ea26f7) public embed and the built-in Product Launch Brief in [Open Slide 2.6.0](https://github.com/open-slide/open-slide/tree/94bd950352398dff9066ef6962dc7b26428fdf9b) with Store patches. From a preloaded deck, each arrow key started a timer that ended on the second frame showing the destination marker. After 450 ms we confirmed the counter and checked that the prior marker disappeared. We excluded one warmup per deck. The 24-slide and four-slide samples have different content and transitions. These measurements show when a marker appeared, without timing complete animations.
+
+The initial viewer runs used different content. Pitch took 27, 9.8, 6.1, 6.9, 6.5 and 16.1 ms forward, and 17.5, 8.1, 6.6, 9.1, 6.5 and 10.2 ms back. Open Slide took 55.99, 51.6, 68.34, 54.29, 66.50 and 57.43 ms forward, and 53.38, 67.13, 62.06, 56.92, 64.08 and 66.78 ms back. These initial results are ungraded.
+
+For the [scored navigation runs](shared.json) we recreated Team Bulletin locally in Open Slide and verified the text of all 24 slides after reloading. We used native shapes to approximate the first two slides’ layout and artwork. The same marker checks covered the same slide numbers in both viewers. Six alternating pairs passed after warmup. We excluded one interrupted attempt. Fonts, artwork and delivery still differed, so this comparison applies only to the two navigation actions.
+
+### PDF page rotation
+
+PdfCraft Web 0.23.2 ran on a shared M4 Max in headless Chromium 159.0.8154.6. We alternated the two file sizes after two warmups per size. Command-O through a verified blue page marker included automated file selection. The second timer ran from Organize pages through rotating page one and saving the download. The longer document required two screenshot polls for rotation versus one on the shorter file. Every file kept its page count and text. Only page one rotated 90 degrees. Acrobat required a login or declined access.
+
+| Pages | Open (ms)                    | Organize, rotate and save (ms) |
+| ----- | ---------------------------- | ------------------------------ |
+| 3     | 439, 359, 370, 340, 448, 357 | 609, 455, 400, 474, 421, 404   |
+| 60    | 353, 355, 359, 350, 352, 304 | 760, 716, 583, 706, 582, 589   |

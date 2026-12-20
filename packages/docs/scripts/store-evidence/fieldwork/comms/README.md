@@ -27,3 +27,13 @@ To check the recorded samples locally with Python 3, run the following command i
 ```sh
 python3 verify.py.txt
 ```
+
+## December 20 component checks
+
+On a shared M4 Max, headless Chromium 159.0.8154.6 ran the isolated reader, search and event views offline. Each task had one excluded warmup and six fresh contexts. We timed the click through visibility of the expected UI and two animation frames. Search included entering “design”, verifying the query, showing the design review and checking that the planning call disappeared. Event details used a week view with a sample calendar. A background disk scan overlapped these tests. Timings include automation and exclude full-app launch, network access and live calendar updates.
+
+| Component task              | Recorded times in milliseconds                       |
+| --------------------------- | ---------------------------------------------------- |
+| Expand invitation addresses | 61.921, 62.438, 51.468, 66.116, 62.201, 61.281       |
+| Search calendar             | 351.610, 341.890, 348.021, 350.191, 350.744, 344.293 |
+| Open event details          | 108.107, 88.642, 87.028, 87.860, 106.658, 73.122     |

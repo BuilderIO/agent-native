@@ -1,3 +1,4 @@
+import { medianMs, diagramTrials } from "./store-performance-reading";
 import { TimingChart, TimingSection } from "./store-editor-timing";
 import { evidenceUrl } from "./store-photo-report-data";
 const results = [{ name: "Mermaid" }, { name: "Excalidraw" }];
@@ -80,7 +81,10 @@ export function DiagramTiming() {
     </>
   );
 }
-export function DiagramPerformance({ app }: { app?: string } = {}) {
+export function DiagramPerformance({
+  app,
+  score,
+}: { app?: string; score?: number | null } = {}) {
   const names = app ? [app] : results.map((r) => r.name);
   const rows = app
     ? diagramActions.map((r) => ({
@@ -90,18 +94,18 @@ export function DiagramPerformance({ app }: { app?: string } = {}) {
         ),
       }))
     : diagramActions;
+  const boards = diagramTrials.filter(
+    (row) => !app || row.app === "Miro" || row.app === app,
+  );
   return (
     <TimingSection
-      summary={
-        app
-          ? article.single
-          : "**Mermaid was faster at turning text into a diagram.** For repeat exports, **Excalidraw reused the layout** and took about a tenth of the time. We timed the two libraries in a browser. Miro’s hosted board wasn’t part of this test."
-      }
+      score={score}
+      summary={article.boardSummary}
       method={evidenceUrl + "#diagram-benchmark"}
       more={
         <>
           <p className="text-sm text-[var(--b-text-secondary)]">
-            {article.diagramMethod}
+            {article.boardMethod} {article.diagramMethod}
           </p>
           <a
             className="text-sm underline"
@@ -113,6 +117,45 @@ export function DiagramPerformance({ app }: { app?: string } = {}) {
         </>
       }
     >
+      <TimingChart
+        names={boards.map((row) => row.app)}
+        rows={[
+          { task: article.pan, values: boards.map((row) => medianMs(row.pan)) },
+          {
+            task: article.center,
+            values: boards.map((row) => medianMs(row.center)),
+          },
+        ]}
+      />
+      <h3 className="my-3 text-lg font-medium">{article.zoom}</h3>
+      <p className="text-sm text-[var(--b-text-secondary)]">
+        {article.zoomMethod}{" "}
+        <a
+          className="underline"
+          href={evidenceUrl.replace(
+            "/README.md",
+            "/fieldwork/boards/navigation.json",
+          )}
+        >
+          {article.navigationData}
+        </a>
+      </p>
+      <dl className="m-0">
+        {boards.map((row) => (
+          <div
+            key={row.app}
+            className="grid gap-1 border-t border-[var(--b-border-subtle)] py-3 sm:grid-cols-2"
+          >
+            <dt>
+              {row.app} · {row.before} → {row.after} px
+            </dt>
+            <dd className="m-0 tabular-nums sm:text-end">
+              {Number(medianMs(row.zoomIn).toFixed(2))} {article.zoomIn} ·{" "}
+              {Number(medianMs(row.zoomOut).toFixed(2))} {article.zoomOut}
+            </dd>
+          </div>
+        ))}
+      </dl>
       <h3 className="my-3 text-lg font-medium">{article.svgTiming}</h3>
       <TimingChart names={names} rows={rows} />
     </TimingSection>
@@ -130,8 +173,17 @@ export const diagramActions = [
 
 // Editorial content for the English comparison edition.
 const article = {
-  single:
-    "We timed SVG exports with the drawing library in a browser. We have no matched Miro measurement, so these times don’t contribute to the score.", // i18n-ignore: English benchmark edition.
+  boardMethod:
+    "On December 20, 2026, we used Chromium 156 on a shared M5 Pro and tested all six editor orders after warmup. Each diagram moved down 120 pixels. We restored the view with Alt+1 in Miro, Shift+1 in Excalidraw and Reset view in Mermaid Live. Timing ended within one pixel of the target. Waiting for exact edges raised Miro’s restore median to 123.8 ms. The SVG test used only the two drawing libraries.",
+  zoom: "Zoom in and back out",
+  zoomMethod:
+    "We timed six clicks in each direction on a shared M5 Pro, from pressing the control until the diagram stopped resizing. Each editor returned to the starting width. Miro’s larger animated step makes these medians unsuitable for ranking.",
+  zoomIn: "ms in",
+  zoomOut: "ms out",
+  pan: "Pan down 120 pixels",
+  center: "Restore the fitted view",
+  boardSummary:
+    "We graded movement and recentering across all three editors. Each restored the original diagram position in six out of six trials. Zoom and SVG exports are separate tests.", // i18n-ignore: English benchmark edition.
   promptHeading: "AI generation comparison",
   diagramIntro:
     "We asked GPT Astra to draw a shop’s returns policy, then opened the same diagram in Mermaid and Excalidraw. Both show a decision the shop never asked for.",
@@ -142,7 +194,8 @@ const article = {
   sourceDownload: "Download Mermaid source",
   methodHeading: "How we compared the outputs",
   diagramMethod:
-    "We ran each task 12 times in Chromium on an Apple M4 Max. The first export starts on a fresh page with the libraries loaded. The first three tasks use 127 shapes. The larger diagram uses 255 shapes and warmed libraries. Timing ends when the SVG is ready, before saving to disk.",
+    "We ran each SVG export 12 times in Chromium on an Apple M4 Max. The first export starts on a fresh page with the libraries loaded. The first three tasks use 127 shapes. The larger diagram uses 255 shapes and warmed libraries. Timing ends when the SVG is ready, before saving to disk.",
+  navigationData: "View movement and zoom trials",
   rawDownload: "Download diagrams and raw results",
   svgTiming: "Time to export an SVG",
 };

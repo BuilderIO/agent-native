@@ -126,12 +126,22 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   const rows = benchmarkRows();
   // oracle-change: add Brave and OpenCode with repeated matched workloads.
   expect(rows).toHaveLength(16);
-  // oracle-change: DBeaver now has 48 eligible Hacker News reports.
-  expect(rows.filter((r) => r.feedback !== null)).toHaveLength(7);
+  // oracle-change: Lapce now has 43 eligible Hacker News reports in addition to its Reddit sample.
+  expect(rows.filter((r) => r.feedback !== null)).toHaveLength(8);
+  expect(rows.find((r) => r.app === "Lapce")).toMatchObject({
+    reports: 43,
+    feedback: 40,
+  });
   expect(rows.find((r) => r.app === "DBeaver")).toMatchObject({
     reports: 48,
     feedback: 64,
   });
+  expect(rows.find((r) => r.app === "Excalidraw")?.performance).toBeCloseTo(
+    65.53,
+  );
+  expect(
+    rows.find((r) => r.app === "Mermaid Live Editor")?.performance,
+  ).toBeCloseTo(94.41);
   const view = show(<StoreBenchmarks rows={rows} />);
   const weights = () =>
     view

@@ -154,7 +154,10 @@ export function WorkflowTrial({
           </dt>
           <dd className="m-0 flex flex-wrap items-baseline gap-x-3 tabular-nums md:flex-col md:items-end">
             <span>
-              {milliseconds.format(medianMs(measurement.ms))} {copy.median}
+              {milliseconds.format(
+                Number(medianMs(measurement.ms).toPrecision(15)),
+              )}{" "}
+              {copy.median}
             </span>
             <span className="text-sm text-[var(--b-text-secondary)]">
               {sampleCount(measurement)}
@@ -230,7 +233,7 @@ const copy = {
   timing: "Performance comparison",
   local:
     "Five saves or exports per app on the same M4 Max. We timed the final action through file validation. **Office ran natively on Mac** and the Craft app ran locally in headless Chrome. Different automation and download steps affect the times.",
-  web: "Earlier web tests included different steps and machines. Compare each result only with a repeat of that task.",
+  web: "Additional web tests ran on shared Macs. The files and steps differ across apps.",
   matched:
     "These times cover only the steps shown. Small differences may reflect background activity.",
   extra: "These additional tasks lack matching runs across all apps.",

@@ -64,11 +64,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   });
   expect(overall).toMatchObject({
     products: 113,
-    // oracle-change: Add 253 verified reports and move 24 mobile-only reports outside desktop totals.
-    reports: 4595,
-    positive: 1687,
-    mixed: 890,
-    negative: 2018,
+    // oracle-change: Add 99 verified reports and remove three ambiguous or purchase-only Pixelmator rows.
+    reports: 4691,
+    positive: 1719,
+    mixed: 925,
+    negative: 2047,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -179,9 +179,9 @@ it("splits the eligible feedback by forum without counting recurring products tw
   expect(overall.forums).toEqual([
     {
       label: "Hacker News",
-      // oracle-change: Include qualifying desktop reports from the audio, productivity, communication, design and editor samples.
-      original: { positive: 878, total: 1917 },
-      alternative: { positive: 492, total: 955 },
+      // oracle-change: Add the eligible note, editor, OpenClaw and Pixelmator reports once per product.
+      original: { positive: 903, total: 1987 },
+      alternative: { positive: 495, total: 973 },
     },
     {
       label: "Reddit",

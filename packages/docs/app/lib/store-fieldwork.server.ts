@@ -1,3 +1,4 @@
+import sharedOffice from "../../scripts/store-evidence/fieldwork/office/shared.json";
 import localOffice from "../../scripts/store-evidence/fieldwork/office/local.json";
 import {
   communitySample,
@@ -269,12 +270,25 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "PdfCraft can **rotate a single page** without turning the others. The saved PDF kept all six lines of text in order.",
       method:
-        "December 19, 2026 · Apple M5 Pro · Chrome 159. In PdfCraft 0.23.2 we timed opening Organize pages through finishing the PDF download. We checked rotation and extracted text separately. Four runs included scripted pauses. The Mac was running other jobs, so background load varied.",
+        "December 19, 2026 · Apple M5 Pro · Chrome 159. In PdfCraft 0.23.2 we timed opening Organize pages through finishing the PDF download. We checked rotation and extracted text separately. Four runs included scripted pauses. On December 20, six runs per size on a shared M4 Max timed opening until a page marker appeared, then Organize pages through saving. The 60-page file required an extra screenshot check during rotation. All 12 PDFs kept every page and its text. Acrobat required sign-in.",
       source: "office/README.md",
       runs: [
         {
           app: "PdfCraft",
           tasks: [
+            {
+              task: "Open a three-page PDF",
+              ms: [439, 359, 370, 340, 448, 357],
+            },
+            { task: "Open a 60-page PDF", ms: [353, 355, 359, 350, 352, 304] },
+            {
+              task: "Rotate page one and save three pages",
+              ms: [609, 455, 400, 474, 421, 404],
+            },
+            {
+              task: "Rotate page one and save 60 pages",
+              ms: [760, 716, 583, 706, 582, 589],
+            },
             {
               task: "Rotate one page and save a PDF",
               ms: [515, 514, 526, 522],
@@ -569,6 +583,31 @@ const reports: Partial<Record<string, Fieldwork>> = {
         },
       ],
     },
+    trial: {
+      summary:
+        "The public PostHog chart **opened in 1.30 seconds** at the median. Moving to the next day changed the tooltip in 27 ms.",
+      method:
+        "December 20, 2026 · Shared M5 Pro · Chromium 153. Six signed-out visits to a public dashboard. We timed navigation until the daily active users chart painted, then pointer movement until two frames showed the new date and value. Amplitude required sign-in.",
+      source: "dashboard.md",
+      runs: [
+        {
+          app: "PostHog",
+          tasks: [
+            {
+              task: "Open the daily active users chart",
+              ms: [1281.8, 1338.1, 1307.4, 1287.8, 1319, 1286.8],
+              attempts: 6,
+            },
+            {
+              task: "Inspect the next day’s tooltip",
+              ms: [20.8, 28.7, 19.6, 26.1, 30, 31.1],
+              attempts: 6,
+            },
+          ],
+        },
+      ],
+      images: [],
+    },
     feedback: [
       {
         name: "Amplitude",
@@ -697,15 +736,15 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "Apple Notes",
-        period: "2024–2026",
+        period: "2014–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [10, 1, 9],
+            counts: [17, 8, 19],
           },
         ],
         takeaway:
-          "People kept returning for **simple everyday notes** and planning. Experiences with **sync and collaboration** varied, and some writers wanted easier formatting controls or a better way to work with long documents.",
+          "Mac users kept Apple Notes for **everyday capture, checklists and running lists**, praising Spotlight search and simple folders. Reliability split sharply, from praised sync to **corrupted databases and notes lost when sync was disabled**, alongside missing markdown support.",
         href: "apple-notes.md",
       },
       {
@@ -718,11 +757,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
           {
             label: "Hacker News",
-            counts: [3, 1, 0],
+            counts: [5, 2, 1],
           },
         ],
         takeaway:
-          "Users valued **self-hosting**, browser and mobile access, and organizing notes by date. GitHub issues overrepresent bugs, with recurring reports of **missed search results**, editing interruptions and incomplete or failed exports.",
+          "People liked capturing notes **without picking a folder**. Reports of connection problems came from the public demo and self-hosted installations. The Store edition saves notes on your Mac.",
         href: "memos.md",
       },
     ],
@@ -1968,14 +2007,24 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "SQLite **enforced the relationship in drawDB’s export** with foreign keys enabled. It rejected both an unknown author and deletion of an author with books still on file.",
+        "drawDB **imported the PostgreSQL file sooner in all six pairs**. Both editors took about 0.56 seconds to expand the diagram from two tables to five.",
       method:
-        "December 19, 2026 · Apple M4 Max · Chromium 159 · Three runs per web editor under heavy, uncontrolled background load. In dbdiagram.io (build BWfvpMi-) we timed a paste until the canvas drew both table names and the foreign key. In drawDB (build amlITnMx) we timed file selection and import until the sidebar counted two tables and one relationship. We timed different tasks, so the times don’t establish which editor is faster. We tested the SQLite export separately.",
-      source: "db/README.md",
+        "December 20, 2026 · Shared M4 Max · Chromium 159. We alternated which editor went first across six pairs. Import included file selection and each editor’s confirmation step. We then pasted the same expanded DBML. Timers ended after the expected diagram appeared plus two animation frames. The earlier December 19 tasks used different inputs and are shown separately.",
+      scope:
+        "Six runs per editor on the same Mac. Import includes each app’s validation and confirmation steps. Both editors drew the expanded schema in about 0.56 seconds.",
+      source: "db/README.md#matched-schema-workflows",
       runs: [
         {
           app: "dbdiagram.io",
           tasks: [
+            {
+              task: "Import a two-table PostgreSQL file",
+              ms: [1319.47, 1653.3, 1393.42, 1300.93, 1354.28, 1301.71],
+            },
+            {
+              task: "Expand the diagram to five tables",
+              ms: [557.56, 554.8, 555.47, 554.55, 555.7, 550.24],
+            },
             {
               task: "Paste a DBML schema",
               ms: [528, 530, 525],
@@ -1985,6 +2034,14 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           app: "drawDB",
           tasks: [
+            {
+              task: "Import a two-table PostgreSQL file",
+              ms: [139.95, 137.79, 139.46, 137.67, 136.71, 131.21],
+            },
+            {
+              task: "Expand the diagram to five tables",
+              ms: [551.91, 568.91, 549.94, 566.44, 558.76, 552.42],
+            },
             {
               task: "Import a PostgreSQL schema",
               ms: [114, 138, 135],
@@ -2254,7 +2311,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "Excel and GridCraft **kept all eight formulas** in the saved workbook. Changing one seasonal count by ten raised the annual total from 478 to 488.",
       method:
-        "December 19, 2026 · We verified four of seven workbook downloads and four of six paste attempts in Excel for the web on an M4. We excluded missed inputs and interrupted automation. GridCraft 0.20.0 and Univer Sheets Core 1.6.3 ran on a shared M5 Pro. We paced the XLSX edits to avoid dropped digits. The paste check compared 54 copied cells in Excel and eight totals in Univer. It didn’t test file export. On December 20, six additional pairs in Univer Sheets 1.6.3 on an M2 Pro timed a scripted paste and a formula update until the canvas received the expected values. Totals rose by 80 on all 12 sheets.",
+        "December 19, 2026 · We verified four of seven workbook downloads and four of six paste attempts in Excel for the web on an M4. We excluded missed inputs and interrupted automation. GridCraft 0.20.0 and Univer Sheets Core 1.6.3 ran on a shared M5 Pro. We paced the XLSX edits to avoid dropped digits. The paste check compared 54 copied cells in Excel and eight totals in Univer. It didn’t test file export. On December 20, six additional pairs in Univer Sheets 1.6.3 on an M2 Pro timed a scripted paste and a formula update until the canvas received the expected values. Totals rose by 80 on all 12 sheets. On December 20, WordCraft and GridCraft ran together on an M5 Pro. We kept seven of 13 completed pairs after excluding memory paging. Opening and editing ended at the first verified screenshot. Saving ended at local download completion. In a separate test on the shared M5 Pro, Univer ran alongside an audio editor. We verified pasted cells, formula results and undo at both table sizes.",
       source: "office/README.md#local-saves-and-exports",
       runs: [
         {
@@ -2280,6 +2337,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
               attempts: 4,
               ms: [795, 794, 795, 820],
             },
+            ...sharedOffice.grid,
           ],
         },
         {
@@ -2310,6 +2368,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
               ms: [70.2, 70.9, 72.7, 65.5, 68.9, 67.8],
               attempts: 6,
             },
+            ...sharedOffice.univer,
           ],
         },
       ],
@@ -2737,14 +2796,18 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "When an invitation shows only a first name, **expand the header in Agent-Native Mail** to check the sender and recipient addresses.",
       method:
-        "December 19, 2026 · Apple M4 Max · Chromium 159.0.8154.6. In the isolated Mail reader, we timed the click through the appearance of the address details plus two animation frames. The chart uses the second batch of five runs on a synthetic invitation. Background load varied.",
+        "December 19, 2026 · Apple M4 Max · Chromium 159.0.8154.6. In the isolated Mail reader, we timed the click through the appearance of the address details plus two animation frames. Five trials used a synthetic invitation. We repeated the test six times on December 20 with a disk scan in the background.",
       source: "comms/README.md",
       runs: [
         {
           app: "Agent-Native Mail · reader component",
           tasks: [
             {
-              task: "Reveal sender and recipient",
+              task: "Expand invitation details on Dec 20",
+              ms: [61.921, 62.438, 51.468, 66.116, 62.201, 61.281],
+            },
+            {
+              task: "Reveal sender and recipient on Dec 19",
               ms: [
                 71.66491700000006, 77.42620799999986, 85.82458299999962,
                 51.48924999999963, 58.499665999999706,
@@ -2864,18 +2927,31 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "Agent-Native Calendar **found the design review** among sample events. Search results alone can’t tell you whether a booking link respects a busy slot on another calendar.",
       method:
-        "December 19, 2026 · Apple M4 Max · Chromium 159.0.8154.6. The second batch of five searches ran in an isolated Calendar view with sample events. Timing began on clicking Search and ended two animation frames after the matching result appeared. We verified the query and filtered results. A separate attempt to open event details timed out in this setup, which lacked a live event stream. Booking links and calendar conflicts were outside the search task. Background load varied.",
+        "December 19, 2026 · Apple M4 Max · Chromium 159.0.8154.6. Five searches ran in an isolated Calendar view with sample events. Timing began on clicking Search and ended two animation frames after the matching result appeared. We verified the query and filtered results. A separate attempt to open event details timed out in this setup, which lacked a live event stream. On December 20 we repeated search and opened event details in a separate sample week view, six times each during a disk scan. Booking links and calendar conflicts remain untested.",
       source: "comms/README.md",
       runs: [
         {
           app: "Agent-Native Calendar · search component",
           tasks: [
             {
-              task: "Find the design review",
+              task: "Search for design on Dec 20",
+              ms: [351.61, 341.89, 348.021, 350.191, 350.744, 344.293],
+            },
+            {
+              task: "Find the design review on Dec 19",
               ms: [
                 367.0241670000005, 329.7138330000007, 334.5383329999995,
                 328.98145899999963, 336.68316699999923,
               ],
+            },
+          ],
+        },
+        {
+          app: "Agent-Native Calendar · week view component",
+          tasks: [
+            {
+              task: "Open event details in the week view",
+              ms: [108.107, 88.642, 87.028, 87.86, 106.658, 73.122],
             },
           ],
         },
@@ -3156,7 +3232,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "Google Docs and WordCraft both **saved the revised heading in DOCX**. Docs started from pasted text. WordCraft opened the original file and flagged a missing font.",
       method:
-        "December 19, 2026 · Google Docs in Chrome on an M4 exported the expected text twice through the File menu and twice through menu search. Eight other attempts failed validation or automation. WordCraft 0.21.0 on an M5 Pro completed four edits and downloads. The machines, controls and pauses differed, and background load varied. These times cannot establish which editor saves faster.",
+        "December 19, 2026 · Google Docs in Chrome on an M4 exported the expected text twice through the File menu and twice through menu search. Eight other attempts failed validation or automation. WordCraft 0.21.0 on an M5 Pro completed four edits and downloads. The machines, controls and pauses differed, and background load varied. These times cannot establish which editor saves faster. On December 20, WordCraft and GridCraft ran together on an M5 Pro. We kept seven of 13 completed pairs after excluding memory paging. Opening and editing ended at the first verified screenshot. Saving ended at local download completion.",
       source: "office/README.md",
       runs: [
         {
@@ -3182,6 +3258,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
               attempts: 4,
               ms: [682, 693, 700, 717],
             },
+            ...sharedOffice.word,
           ],
         },
       ],
@@ -3293,9 +3370,22 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "The optional Rank sharpness mod for Immich **put the sharper photo first** without changing the selection. It ranked supplied photos, so duplicate detection remains untested.",
       method:
-        "19 December 2026 · M4 Max · Chrome 159. Isolated mod test at revision 9f5baf3. We timed the menu click to the first rank badge in a simulated row with two photos and one unreadable image. Neither Immich’s server nor Google Photos ran in this test. Five runs per task on a shared Mac with uncontrolled background load. Timings include automation overhead and exclude startup.",
+        "19 December 2026 · M4 Max · Chrome 159. Isolated mod test at revision 9f5baf3. We timed the menu click to the first rank badge in a simulated row with two photos and one unreadable image. Five runs excluded startup and the Immich server. Separately, on December 20 we opened two wallpapers in a public Google Photos album six times on a shared M5 Pro. We verified the decoded viewer images against the warmup. The Immich demo required sign-in.",
       source: "visual/README.md",
       runs: [
+        {
+          app: "Google Photos",
+          tasks: [
+            {
+              task: "Open a wallpaper in the shared album",
+              ms: [516.4, 515, 515.4, 516.4, 517.1, 514.6],
+            },
+            {
+              task: "Show the next wallpaper",
+              ms: [345.6, 347.5, 330.7, 340.6, 341.1, 342.2],
+            },
+          ],
+        },
         {
           app: "Rank sharpness mod only",
           tasks: [
@@ -3407,7 +3497,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "Google Sheets and Univer Sheets Core **produced the same eight totals** after filling one SUM formula down the column.",
       method:
-        "December 19, 2026 · Google Sheets in Chrome on an M4 and Univer Sheets Core 1.6.3 on an M5 Pro. Both tests started with a paste. Sheets copied 54 cells for verification, while Univer read the totals directly. Different machines, scripted delays and background load rule out a speed ranking. We didn’t test workbook import or export. On December 20, six additional pairs in Univer Sheets 1.6.3 on an M2 Pro timed a scripted paste and a formula update until the canvas received the expected values. Totals rose by 80 on all 12 sheets.",
+        "December 19, 2026 · Google Sheets in Chrome on an M4 and Univer Sheets Core 1.6.3 on an M5 Pro. Both tests started with a paste. Sheets copied 54 cells for verification, while Univer read the totals directly. Different machines, scripted delays and background load rule out a speed ranking. We didn’t test workbook import or export. On December 20, six additional pairs in Univer Sheets 1.6.3 on an M2 Pro timed a scripted paste and a formula update until the canvas received the expected values. Totals rose by 80 on all 12 sheets. In a separate test on the shared M5 Pro, Univer ran alongside an audio editor. We verified pasted cells, formula results and undo at both table sizes.",
       source: "office/README.md",
       runs: [
         {
@@ -3448,6 +3538,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
               ms: [70.2, 70.9, 72.7, 65.5, 68.9, 67.8],
               attempts: 6,
             },
+            ...sharedOffice.univer,
           ],
         },
       ],
@@ -3570,15 +3661,44 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "VectorCraft’s SVG looked nearly identical, but **rounded rectangles became paths**. Keep the original if you’ll need to adjust the corner radius later.",
       method:
-        "19 December 2026 · M4 Max · Chrome 159. VectorCraft 0.25.3 ran from export confirmation to a saved file. SVG-Edit 7.5.0 ran from confirming the merge after preview to reading the new fills. These are different tasks. We didn’t time Illustrator. Five runs per task on a shared Mac with uncontrolled background load. Timings include automation overhead and exclude startup.",
+        "19 December 2026 · M4 Max · Chrome 159. VectorCraft 0.25.3 ran from export confirmation to a saved file. SVG-Edit 7.5.0 ran from confirming the merge after preview to reading the new fills. These are different tasks. These five-run tests excluded startup. On December 20 we also ran six pairs with a four-shape SVG. We checked rendering after import and movement, then timed final confirmation through file save. Both exports preserved all four shapes’ bounds. We didn’t time Illustrator.",
       source: "visual/README.md",
       runs: [
         {
           app: "VectorCraft",
           tasks: [
             {
+              task: "Import a four-shape SVG",
+              ms: [241.9, 274.4, 280.9, 283, 276.2, 388.9],
+            },
+            {
+              task: "Move one rectangle 10 pixels",
+              ms: [422.2, 466.6, 459.9, 449.3, 415.1, 615.7],
+            },
+            {
+              task: "Save the edited SVG",
+              ms: [34.3, 69.6, 44.9, 67.8, 101.8, 40.4],
+            },
+            {
               task: "Save a 12-shape SVG",
               ms: [42.8, 34.8, 60, 51.6, 31.1],
+            },
+          ],
+        },
+        {
+          app: "SVG-Edit",
+          tasks: [
+            {
+              task: "Import a four-shape SVG",
+              ms: [59.5, 55, 58, 54.8, 58.4, 57.3],
+            },
+            {
+              task: "Move one rectangle 10 pixels",
+              ms: [32.1, 33.3, 33.4, 33.3, 33.3, 33.3],
+            },
+            {
+              task: "Save the edited SVG",
+              ms: [41.6, 32.1, 29.3, 29.3, 33.9, 28.4],
             },
           ],
         },
@@ -4299,11 +4419,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [8, 11, 20],
+            counts: [11, 14, 24],
           },
         ],
         takeaway:
-          "Some users kept costs down with **small, focused tasks**. Others reported high token use and slow responses from local models. The scheduled updates some praised are disabled in the Store edition.",
+          "Some users kept costs down with **small, focused tasks**, while others reported high token use and slow responses from local models. The scheduled updates some praised are **disabled in the Store edition**, so channel-dependent reports describe upstream OpenClaw.",
         href: "openclaw.md",
       },
     ],
@@ -4496,12 +4616,20 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "StackEdit **previews a checklist as you type**, showing how headings, bold text and bullets will look before you share the note.",
       method:
-        "Dec 19, 2026 (Pacific), Mac M4, macOS 27.2. StackEdit web 5.15.4 ran outside Agent-Native in headless Chromium 159.0.8154.6. Five fresh browser contexts under uncontrolled shared system load. After load, the timer ran from clicking the editor through selecting and clearing the welcome text, a synthetic paste and visibility of the preview heading, bold time and last bullet. The Notion and Typora guides share this series. Times include automation overhead. Only StackEdit was timed for this guide.",
+        "Dec 19, 2026 (Pacific), Mac M4, macOS 27.2. StackEdit web 5.15.4 ran outside Agent-Native in headless Chromium 159.0.8154.6. Five fresh browser contexts under uncontrolled shared system load. After load, the timer ran from clicking the editor through selecting and clearing the welcome text, a synthetic paste and visibility of the preview heading, bold time and last bullet. The Notion and Typora guides share this series. Times include automation overhead. On December 20 we timed a 100-paragraph paste and five undos in six fresh sessions each. Copying the result for verification took a substantial part of the time. Background disk scans overlapped these tests.",
       source: "notes/README.md",
       runs: [
         {
           app: "StackEdit",
           tasks: [
+            {
+              task: "Paste and verify 100 paragraphs",
+              ms: [125.05, 128.59, 128.24, 128.3, 128.46, 127.94],
+            },
+            {
+              task: "Undo five insertions and verify text",
+              ms: [187.62, 183.46, 171.9, 176.33, 180.84, 179.84],
+            },
             {
               task: "Replace welcome text and render Markdown",
               ms: [169.37, 119.8, 151.33, 140.33, 117.8],
@@ -4773,12 +4901,20 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "**Refreshing the NoteCraft demo erased the newly titled page.** Capture any sketch you want to keep before reloading or closing the tab.",
       method:
-        "Dec 19, 2026 (Pacific), Mac M4, macOS 27.2. NoteCraft demo 0.0.39 ran outside Agent-Native in headless Chromium 159.0.8154.6. Five fresh browser contexts under uncontrolled shared system load. After load, timing ran from clicking Add page through detecting a blank title, typing at 35 ms per key, detecting title pixels and pressing Enter. Software WebGL and screenshot polling contributed to elapsed time. All five titles were visually checked. Times include automation overhead. Only NoteCraft was timed for this guide.",
+        "Dec 19, 2026 (Pacific), Mac M4, macOS 27.2. NoteCraft demo 0.0.39 ran outside Agent-Native in headless Chromium 159.0.8154.6. Five fresh browser contexts under uncontrolled shared system load. After load, timing ran from clicking Add page through detecting a blank title, typing at 35 ms per key, detecting title pixels and pressing Enter. Software WebGL and screenshot polling contributed to elapsed time. All five titles were visually checked. Times include automation overhead. On December 20 we timed a 100-paragraph paste and five undos in six fresh sessions each. Copying the result for verification took a substantial part of the time. Background disk scans overlapped these tests.",
       source: "notes/README.md",
       runs: [
         {
           app: "NoteCraft",
           tasks: [
+            {
+              task: "Paste and verify 100 paragraphs",
+              ms: [897.73, 530.85, 354.66, 596.39, 275.03, 383.99],
+            },
+            {
+              task: "Undo five insertions and verify text",
+              ms: [588.25, 642.66, 637.43, 423.58, 968.27, 917.64],
+            },
             {
               task: "Add a page and type its title",
               ms: [1337.41, 4428.95, 4110.22, 2185.88, 3381.59],
@@ -4802,11 +4938,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [20, 3, 4],
+            counts: [29, 14, 9],
           },
         ],
         takeaway:
-          "Longtime users praised **cross-device sync** and combining handwriting, scans and images in notebooks. Some found **moving years of notes** to another app difficult, and one found the freeform canvas awkward for ordinary paragraphs.",
+          "Long-running desktop users praise the **freeform page, handwriting and ink** and notebook search across growing notebooks. They fault **edition churn that drops local notebooks**, blocked or cloud-only sync, and one-way export.",
         href: "microsoft-onenote.md",
       },
     ],
@@ -4995,14 +5131,21 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "Open Slide **restored the title and subtitle** after a refresh in the same browser. Cross-device access remains unverified.",
+        "Open Slide **restored the title and subtitle** after a refresh in the same browser. Pitch and Open Slide both displayed the next slide and returned to the first in all six viewer trials.",
       method:
-        "December 19, 2026 · Apple M5 Pro · Chrome 159. In Open Slide 2.6.0 we timed New deck through the return of the edited title and subtitle after a reload in the same browser. Four runs included scripted pauses. The Mac was running other jobs, so background load varied.",
-      source: "office/README.md",
+        "December 19, 2026 · Apple M5 Pro · Chrome 159. In Open Slide 2.6.0 we timed New deck through the return of the edited title and subtitle after a reload in the same browser. Four runs included scripted pauses. On December 20 we timed arrow keys through two frames showing the destination on a shared M5 Pro. We recreated the 24-slide Team Bulletin in Open Slide and verified every slide’s text after reload. We alternated which viewer went first. The first two slides used similar layouts but different fonts, artwork and delivery.",
+      scope:
+        "We timed navigation between the first two slides in six pairs. The local Open Slide recreation matched the public Pitch deck’s text, with different fonts and illustrations. Times include viewer transitions until the new content appeared.",
+      source: "office/README.md#presentation-viewing",
       runs: [
+        {
+          app: "Pitch",
+          tasks: sharedOffice.pitchViewer,
+        },
         {
           app: "Open Slide",
           tasks: [
+            ...sharedOffice.openViewer,
             {
               task: "Create, save and reload a deck",
               ms: [773, 1408, 809, 813],
@@ -5148,11 +5291,34 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "LightCraft **preserved the star rating in a smaller JPEG**. All five exports of the same photo were identical.",
+        "LightCraft **preserved the star rating in a smaller JPEG**. PhotoCraft exported two layered files after a horizontal flip. Undo restored **every original pixel** in both files.",
       method:
-        "19 December 2026 · M4 Max · Chrome 159. LightCraft 0.22.0 web build, from confirming export to saving the JPEG. We used a 3,900 × 3,900 photo, sRGB and quality 90. Only LightCraft was timed in this workflow. Five runs per task on a shared Mac with uncontrolled background load. Timings include automation overhead and exclude startup.",
+        "December 19–20, 2026 · M4 Max · Chromium 159. We timed export confirmation through file save. LightCraft 0.22.0 resized a 3,900 × 3,900 photo at JPEG quality 90 in five runs. Two PhotoCraft 0.24.6 sessions ran concurrently, each exporting a different PSD six times after a flip. The edits and pixel checks fell outside the timers. Separately, on a shared M5 Pro, we timed the demo editor opening a five-layer poster and saving a title inversion. The PSD kept all five layers. File sizes, formats and background load differed.",
       source: "visual/README.md",
       runs: [
+        {
+          app: "PhotoCraft",
+          tasks: [
+            {
+              task: "Open a five-layer poster",
+              ms: [913, 894.7, 889, 897.2, 1034.7, 943.6],
+              attempts: 6,
+            },
+            {
+              task: "Invert its title and save the PSD",
+              ms: [391.267, 503.314, 519.709, 497.334, 517.46, 499.238],
+              attempts: 6,
+            },
+            {
+              task: "Export a flipped 512 × 512 PSD as PNG",
+              ms: [162.76, 150, 134.6, 139.39, 168.97, 199.85],
+            },
+            {
+              task: "Export a flipped 360 × 200 PSD as PNG",
+              ms: [72.17, 122.29, 201.95, 178.44, 163.82, 142.29],
+            },
+          ],
+        },
         {
           app: "LightCraft",
           tasks: [
@@ -5175,15 +5341,15 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "Pixelmator Pro",
-        period: "2020–2026",
+        period: "2017–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [19, 2, 1],
+            counts: [28, 11, 4],
           },
         ],
         takeaway:
-          "Mac users praised **responsive editing at a price they liked**. A few preferred the older interface or worried about subscription pricing. The latest account here dates to January 2026.",
+          "Mac users praise **responsive editing at a one-time price** for thumbnails and touch-ups without a subscription. Drawbacks include **missing destructive crop and AVIF export**, a thin vector toolset, and unlabelled tool icons.",
         href: "pixelmator-pro.md",
       },
       dedicatedFeedback("Compositor"),
@@ -5288,7 +5454,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "PowerPoint and DeckCraft **kept all three slides in order** and all six lines of text in PDF. DeckCraft substituted a font, so check line breaks before sharing.",
       method:
-        "December 19, 2026 · PowerPoint for the web on an M4 completed four of five PDF trials and four of nine new-slide trials. We excluded attempts when automation missed a control or could not verify the result. DeckCraft 0.20.0 and Open Slide 2.6.0 ran on a shared M5 Pro. The PDF check covered page order, text and rotation. The new-slide check used different controls and waits in each app, so we kept those times separate.",
+        "December 19, 2026 · PowerPoint for the web on an M4 completed four of five PDF trials and four of nine new-slide trials. We excluded attempts when automation missed a control or could not verify the result. DeckCraft 0.20.0 and Open Slide 2.6.0 ran on a shared M5 Pro. The PDF check covered page order, text and rotation. The new-slide check used different controls and waits in each app, so we kept those times separate. On December 20 we also timed a title edit and PPTX export in each app’s own one-slide template. Open Slide required an explicit save and kept extra template text. Only DeckCraft opened the 90-slide file in this test.",
       source: "office/README.md#local-saves-and-exports",
       runs: [
         {
@@ -5314,6 +5480,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
               attempts: 4,
               ms: [834, 916, 855, 839],
             },
+            ...sharedOffice.deck,
           ],
         },
         {
@@ -5324,6 +5491,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
               attempts: 4,
               ms: [773, 1408, 809, 813],
             },
+            ...sharedOffice.open,
           ],
         },
       ],
@@ -6117,14 +6285,18 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "Agent-Native Mail **reveals the recipient address in the message header**, so you can check which inbox received an invitation before replying.",
       method:
-        "December 19, 2026 · Apple M4 Max · Chromium 159.0.8154.6. In the isolated Mail reader, we timed the click through the appearance of the address details plus two animation frames. The chart uses the second batch of five runs on a synthetic invitation. Background load varied.",
+        "December 19, 2026 · Apple M4 Max · Chromium 159.0.8154.6. In the isolated Mail reader, we timed the click through the appearance of the address details plus two animation frames. Five trials used a synthetic invitation. We repeated the test six times on December 20 with a disk scan in the background.",
       source: "comms/README.md",
       runs: [
         {
           app: "Agent-Native Mail · reader component",
           tasks: [
             {
-              task: "Reveal sender and recipient",
+              task: "Expand invitation details on Dec 20",
+              ms: [61.921, 62.438, 51.468, 66.116, 62.201, 61.281],
+            },
+            {
+              task: "Reveal sender and recipient on Dec 19",
               ms: [
                 71.66491700000006, 77.42620799999986, 85.82458299999962,
                 51.48924999999963, 58.499665999999706,
@@ -6390,11 +6562,36 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "Squoosh’s Limit size mod **fit the photo under 200 KB** at full resolution. JPEG quality fell from 75 to 17, so inspect fine detail before saving.",
+        "Squoosh’s **lossless PNG was 31 KB smaller** than the 256-color version of our gradient. For the landscape JPEG, lowering quality from 75 to 55 cut another 33 KB.",
       method:
-        "19 December 2026 · M4 Max · Chrome 159. Squoosh build e8d35e0 with Limit size, from clicking Fit until the 198,558-byte result was ready. We checked every 50 ms and downloaded the file afterward. We didn’t upload the photo to TinyPNG. Five runs per task on a shared Mac with uncontrolled background load. Timings include automation overhead and exclude startup.",
+        "19 December 2026 · M4 Max · Chrome 159. Squoosh build e8d35e0 with Limit size, from clicking Fit until the 198,558-byte result was ready. We checked every 50 ms and downloaded the file afterward. On December 20 we also timed stock Squoosh on a shared M5 Pro, from selecting a synthetic 1,280 × 800 image through local download. Changing settings included waiting for the default encode. TinyPNG rejected both synthetic files.",
       source: "visual/README.md",
       runs: [
+        {
+          app: "Squoosh",
+          tasks: [
+            {
+              task: "Download a lossless PNG",
+              ms: [1866.52, 1841.36, 2346.41, 1824.55, 1830.47, 2330.99],
+              attempts: 6,
+            },
+            {
+              task: "Reduce to 256 colors and download",
+              ms: [2347.68, 2359.87, 2346.03, 2337.68, 2342.14, 2359],
+              attempts: 6,
+            },
+            {
+              task: "Download a JPEG at quality 75",
+              ms: [815.38, 341.09, 330.91, 328.8, 344.26, 331.5],
+              attempts: 6,
+            },
+            {
+              task: "Change to quality 55 and download",
+              ms: [511.16, 502.79, 503.81, 507, 500.33, 505.03],
+              attempts: 6,
+            },
+          ],
+        },
         {
           app: "Squoosh with Limit size",
           tasks: [
@@ -6793,12 +6990,20 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "StackEdit **shows Markdown beside the formatted note**, so you can see which characters turn a line into a heading or a bullet.",
       method:
-        "Dec 19, 2026 (Pacific), Mac M4, macOS 27.2. StackEdit web 5.15.4 ran outside Agent-Native in headless Chromium 159.0.8154.6. Five fresh browser contexts under uncontrolled shared system load. After load, the timer ran from clicking the editor through selecting and clearing the welcome text, a synthetic paste and visibility of the preview heading, bold time and last bullet. The Notion and Typora guides share this series. Times include automation overhead. Only StackEdit was timed for this guide.",
+        "Dec 19, 2026 (Pacific), Mac M4, macOS 27.2. StackEdit web 5.15.4 ran outside Agent-Native in headless Chromium 159.0.8154.6. Five fresh browser contexts under uncontrolled shared system load. After load, the timer ran from clicking the editor through selecting and clearing the welcome text, a synthetic paste and visibility of the preview heading, bold time and last bullet. The Notion and Typora guides share this series. Times include automation overhead. On December 20 we timed a 100-paragraph paste and five undos in six fresh sessions each. Copying the result for verification took a substantial part of the time. Background disk scans overlapped these tests.",
       source: "notes/README.md",
       runs: [
         {
           app: "StackEdit",
           tasks: [
+            {
+              task: "Paste and verify 100 paragraphs",
+              ms: [125.05, 128.59, 128.24, 128.3, 128.46, 127.94],
+            },
+            {
+              task: "Undo five insertions and verify text",
+              ms: [187.62, 183.46, 171.9, 176.33, 180.84, 179.84],
+            },
             {
               task: "Replace welcome text and render Markdown",
               ms: [169.37, 119.8, 151.33, 140.33, 117.8],
@@ -7040,7 +7245,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "Word and WordCraft **kept all seven paragraphs** after a heading edit and DOCX download. WordCraft flagged a missing font, so check page breaks before sharing.",
       method:
-        "December 19, 2026 · We added “Annual ” to the heading and checked the downloaded text in four runs per editor. Word for the web on an M4 used the File menu. We excluded two more attempts when automation missed the download confirmation. WordCraft 0.21.0 on an M5 Pro used a shortcut. Different controls and machines make the times unsuitable for a speed comparison.",
+        "December 19, 2026 · We added “Annual ” to the heading and checked the downloaded text in four runs per editor. Word for the web on an M4 used the File menu. We excluded two more attempts when automation missed the download confirmation. WordCraft 0.21.0 on an M5 Pro used a shortcut. Different controls and machines make the times unsuitable for a speed comparison. On December 20, WordCraft and GridCraft ran together on an M5 Pro. We kept seven of 13 completed pairs after excluding memory paging. Opening and editing ended at the first verified screenshot. Saving ended at local download completion.",
       source: "office/README.md#local-saves-and-exports",
       runs: [
         {
@@ -7061,6 +7266,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
               attempts: 4,
               ms: [682, 693, 700, 717],
             },
+            ...sharedOffice.word,
           ],
         },
       ],
