@@ -222,7 +222,14 @@ export async function importResourcePackForCaller(
       try {
         // Like shared uploads, packs cannot establish or replace a job creator.
         if (targetScope === "organization" && isJobPath(resource.path)) {
-          throw new Error("Use the automation editor to create a shared job.");
+          return {
+            imported: 0,
+            skipped: 0,
+            error: {
+              path: resource.path,
+              error: "Use the automation editor to create a shared job.",
+            },
+          };
         }
         const mimeType = mimeTypeForPath(resource.path);
         if (args.onConflict === "overwrite") {
