@@ -231,7 +231,7 @@
   },
   "GridCraft": {
     "level": "source",
-    "note": "GridCraft is open source. Use mods to change how it works, from comparing sheets to adding your own formulas.",
+    "note": "GridCraft is open source. You can edit the code directly or use a mod to compare sheets.",
     "url": "https://github.com/storytold/gridcraft"
   },
   "Helio": {
@@ -506,8 +506,8 @@
   },
   "Univer Sheets": {
     "level": "source",
-    "note": "Univer’s spreadsheet core is open source. You can change how cells display values or add tools with mods.",
-    "url": "https://github.com/dream-num/univer"
+    "note": "You can embed Univer’s open-source spreadsheet editor in your web app to build a pricing calculator.",
+    "url": "https://docs.univer.ai/guides/sheets/getting-started/integrations/react"
   },
   "VS Code": {
     "level": "extensions",

@@ -16,11 +16,7 @@ import {
 } from "./store-alternatives-data";
 import { editorChoice } from "./store-choices";
 import { CommunityReports } from "./store-community";
-import {
-  customizationLabel,
-  guideTitle,
-  type comparisonPage,
-} from "./store-comparison";
+import { modGuide, guideTitle, type comparisonPage } from "./store-comparison";
 import { ComparisonQuestions } from "./store-comparison-questions";
 import { desktopSuites } from "./store-comparison-sources";
 import {
@@ -1123,19 +1119,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       ? (page.fieldwork?.grid ?? featureReport(guide.slug))
       : undefined;
   const desktop = desktopSuites[guide.slug];
-  const examples = new Map<string, { name: string; href: string }>();
-  for (const app of apps) {
-    const example = page.tasks.find(({ mod }) => mod.app === app.id)?.mod;
-    if (example)
-      examples.set(screens.displayName(app.name), {
-        name: modName(example.id),
-        href: modHref(path, example),
-      });
-  }
+  const modTasks = page.tasks.filter(({ mod }) => mod.id !== highlight?.id);
   const modApps = apps.filter((app) =>
-    page.tasks.some(({ mod }) => mod.app === app.id),
+    modTasks.some(({ mod }) => mod.app === app.id),
   );
-  const tabbed = group && guide.slug === "vs-code" && modApps.length > 1;
+  const tabbed = page.locale === "en-US" && modApps.length > 1;
   const activeHost = modApps.find((app) => app.id === modHost) ?? modApps[0];
   const neighbors = reading[guide.slug];
   const related = alternatives
@@ -1419,17 +1407,25 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {decision && page.choice && (
         <ReadingNotes choice={page.choice} app={decision.app} />
       )}
-      {scoreGrid && <Customization names={scoreGrid.apps} mods={examples} />}
-      {apps.map((app) => {
-        if ((tabbed && app !== activeHost) || (compared && app !== primary))
-          return null;
-        const tasks = page.tasks.filter(
-          ({ mod }) => mod.app === app.id && mod.id !== highlight?.id,
-        );
+      {scoreGrid && (
+        <Customization
+          names={scoreGrid.apps}
+          modHosts={
+            new Map(
+              modApps.map((app) => [screens.displayName(app.name), app.id]),
+            )
+          }
+          selectHost={setModHost}
+        />
+      )}
+      {modApps.map((app) => {
+        if (tabbed && app !== activeHost) return null;
+        const tasks = modTasks.filter(({ mod }) => mod.app === app.id);
+        const prompt = app === primary && page.choice?.prompt;
         return tasks.length ? (
           <Shelf
             key={tabbed ? "editor-shelf" : app.id}
-            headingId={tabbed || app === primary ? "editor-mods" : undefined}
+            headingId={app === activeHost ? "editor-mods" : undefined}
             title={
               page.locale === "en-US"
                 ? "Mods for " + app.name
@@ -1467,12 +1463,25 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 ))}
               </div>
             )}
-            {decision && page.choice && (
+            {page.locale === "en-US" && (
               <p className="m-0 max-w-[88ch] leading-relaxed text-[var(--b-text-secondary)]">
-                {customizationLabel(app.name)}{" "}
-                <span className="select-all text-[var(--b-text-primary)]">
-                  “{page.choice.prompt}”
-                </span>
+                {modGuide.intro}
+                <Link
+                  className="text-[var(--b-text-primary)] underline! underline-offset-4"
+                  to={path(modGuide.path) + modGuide.hash}
+                >
+                  {modGuide.action}
+                </Link>
+                {modGuide.end}
+                {decision && prompt && (
+                  <>
+                    {" "}
+                    {modGuide.example}{" "}
+                    <span className="select-all text-[var(--b-text-primary)]">
+                      “{prompt}”
+                    </span>
+                  </>
+                )}
               </p>
             )}
             <ModRows
@@ -1481,11 +1490,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 tasks.map((task) => [task.mod.id, task.summary]),
               )}
             />
-            {!decision && page.choice && app === primary && (
+            {!decision && prompt && (
               <div className="max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
-                <p className="m-0">{customizationLabel(app.name)}</p>
+                <p className="m-0">{modGuide.example}</p>
                 <blockquote className="mt-2 mb-0 select-all border-s-2 border-[var(--b-border-default)] ps-4 text-[var(--b-text-primary)]">
-                  “{page.choice.prompt}”
+                  “{prompt}”
                 </blockquote>
               </div>
             )}

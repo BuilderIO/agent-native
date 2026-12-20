@@ -41,3 +41,40 @@ it("switches one mod shelf between the four editors", async () => {
     view.unmount();
   }
 });
+
+it("opens each spreadsheet’s own mods from Customization and links to the creation guide", async () => {
+  const page = await loader({
+    params: { slug: "excel" },
+    request: new Request(
+      "https://www.agent-native.com/apps/alternatives/excel/",
+    ),
+  });
+  if (!("items" in page)) throw Error("Missing Excel guide");
+  const view = render(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  try {
+    expect(
+      view.getByText(/embed Univer’s open-source spreadsheet editor/),
+    ).toBeTruthy();
+    for (const name of ["Univer Sheets", "GridCraft"]) {
+      const link = view.getByRole("link", {
+        name: "Customize with mods · " + name,
+      });
+      expect(link.getAttribute("href")).toBe("#editor-mods");
+      fireEvent.click(link);
+      expect(view.getByRole("heading", { name: "Mods for " + name }).id).toBe(
+        "editor-mods",
+      );
+      expect(
+        view.getByRole("link", { name: "make your own" }).getAttribute("href"),
+      ).toBe("/docs/mods/#make-your-own-mod");
+    }
+  } finally {
+    view.unmount();
+  }
+});

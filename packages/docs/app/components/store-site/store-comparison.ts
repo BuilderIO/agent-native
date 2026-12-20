@@ -14,15 +14,16 @@ import { isModIndexable } from "./store-mod-details";
 import { modSummary } from "./store-mods-copy";
 import { modsForApp } from "./store-mods-data";
 
-export function customizationLabel(app: string) {
-  if (app === "PhotoCraft" || app === "FigCraft")
-    return `Mods add tools to ${app} through Agent-Native. Pick one below or ask your AI to build a change for your workflow. For example, try`;
-  return (
-    "You can install a mod for " +
-    app +
-    " or ask your AI in Agent-Native to build something specific. Here’s one idea."
-  );
-}
+// Shared copy for the English comparison guides and their Markdown editions.
+export const modGuide = {
+  intro: "Mods change how an app looks or works. Install one below or ",
+  action: "make your own",
+  end: " by describing the change you want.",
+  path: "/docs/mods",
+  hash: "#make-your-own-mod",
+  example: "For example, try",
+};
+
 export function guideTitle(
   guide: Comparison,
   locale: string,

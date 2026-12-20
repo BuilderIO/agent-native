@@ -13,7 +13,7 @@ import {
   pilotIds,
 } from "../components/store-site/store-community-data";
 import {
-  customizationLabel,
+  modGuide,
   comparisonPage,
 } from "../components/store-site/store-comparison";
 import { questions } from "../components/store-site/store-comparison-questions";
@@ -264,9 +264,7 @@ export function buildAlternativesPages(
       const capture = (label: string, src: string) =>
         link(label, new URL(src, url(path)).href);
       const finding = slug && compatibility[slug];
-      const hosts = [...new Set(tasks.map((t) => t.host))].filter(
-        (host) => !choice || host === choice.columns[0],
-      );
+      const hosts = [...new Set(tasks.map((t) => t.host))];
       return {
         title,
         path: sitePathForLocale(path, locale),
@@ -593,9 +591,19 @@ export function buildAlternativesPages(
               "",
             ];
           }),
-          ...hosts.flatMap((host) => [
+          ...hosts.flatMap((host, i) => [
             ...(slug ? ["## Mods for " + host, ""] : []),
-            ...(decision ? [decision.example, ""] : []),
+            ...(slug && i === 0
+              ? [
+                  modGuide.intro +
+                    link(modGuide.action, url(modGuide.path) + modGuide.hash) +
+                    modGuide.end,
+                  "",
+                ]
+              : []),
+            ...(decision && host === choice?.columns[0]
+              ? [decision.example, ""]
+              : []),
             ...tasks
               .filter((t) => t.host === host)
               .map(({ mod, summary }) => {
@@ -608,8 +616,8 @@ export function buildAlternativesPages(
                 );
               }),
             "",
-            ...(choice
-              ? [customizationLabel(host), "", "> " + choice.prompt, ""]
+            ...(choice && host === choice.columns[0]
+              ? [modGuide.example, "", "> " + choice.prompt, ""]
               : []),
           ]),
           ...(verdict ? ["## Our recommendation", "", verdict, ""] : []),

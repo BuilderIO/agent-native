@@ -1,4 +1,4 @@
-import { IconChevronDown } from "@tabler/icons-react";
+import { IconArrowDown, IconChevronDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
 import typing from "../../../scripts/store-evidence/editors/m2/medians.json";
@@ -36,10 +36,12 @@ function customGrade(name: string) {
 
 export function Customization({
   names,
-  mods,
+  modHosts,
+  selectHost,
 }: {
   names: readonly string[];
-  mods: ReadonlyMap<string, { name: string; href: string }>;
+  modHosts: ReadonlyMap<string, string>;
+  selectHost: (id: string) => void;
 }) {
   return (
     <section
@@ -52,26 +54,28 @@ export function Customization({
       <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {names.map((name) => {
           const item = options[name],
-            mod = mods.get(name),
+            host = modHosts.get(name),
             grade = customGrade(name);
           if (!item) return null;
           return (
-            <div key={name}>
-              <h3 className="m-0 flex items-baseline justify-between text-base font-medium">
+            <div key={name} className="flex flex-col items-start">
+              <h3 className="m-0 flex w-full items-baseline justify-between text-base font-medium">
                 <a href={item.url} className="underline underline-offset-4">
                   {name}
                 </a>
                 <span className={colors[grade]}>{grade}</span>
               </h3>
-              <p className="mt-2 mb-0 leading-relaxed text-[var(--b-text-secondary)]">
+              <p className="mt-2 mb-0 grow leading-relaxed text-[var(--b-text-secondary)]">
                 {item.note}
               </p>
-              {mod && (
+              {host && (
                 <a
-                  className="mt-2 inline-block text-sm underline underline-offset-4"
-                  href={mod.href}
+                  className="mt-2 inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline! focus-visible:underline!"
+                  href="#editor-mods"
+                  aria-label={article.mods + " · " + name}
+                  onClick={() => selectHost(host)}
                 >
-                  {mod.name} {article.mod}
+                  {article.mods} <IconArrowDown size={15} aria-hidden />
                 </a>
               )}
             </div>
@@ -430,7 +434,7 @@ const article = {
     "’s grade combines 75% core and 25% additional coverage. Other grades use core features alone.",
   coreOnly: "Grades cover the core features in this comparison.",
   custom: "Customization",
-  mod: "mod",
+  mods: "Customize with mods",
   additional: "Additional features",
   customRule:
     "Customization · A for editable app source, B for extensions, scripting or APIs, C for documented settings or templates. Mods let you change a workflow without rebuilding the app.",
