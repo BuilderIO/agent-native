@@ -5,6 +5,24 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, vi } from "vitest";
 import { describe, expect, it } from "vitest";
 
+const hostChat = vi.hoisted(() => ({
+  getHostChat: vi.fn(),
+  submitToHostChat: vi.fn(),
+}));
+vi.mock("@agent-native/core/client/host-chat", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/core/client/host-chat")
+  >()),
+  ...hostChat,
+}));
+const sendToChat = vi.hoisted(() => vi.fn());
+vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/core/client/agent-chat")
+  >()),
+  sendToAgentChat: sendToChat,
+}));
+
 const appBridgeHarness = vi.hoisted(() => ({
   app: null as any,
   enabled: false,
@@ -101,6 +119,7 @@ import {
   isMcpAppReadyMessage,
   MCP_APP_INITIALIZE_TIMEOUT_MS,
   McpAppRenderer,
+  injectCsp,
   supportedMcpAppPermissions,
 } from "./McpAppRenderer.js";
 
@@ -124,6 +143,9 @@ describe("McpAppRenderer security helpers", () => {
     appBridgeHarness.connected = null;
     appBridgeHarness.toolInput = null;
     appBridgeHarness.toolResult = null;
+    sendToChat.mockReset();
+    hostChat.getHostChat.mockReset();
+    hostChat.submitToHostChat.mockReset();
     getMcpManagerForPrincipalMock.mockReset();
     vi.useRealTimers();
     vi.restoreAllMocks();
@@ -170,6 +192,15 @@ describe("McpAppRenderer security helpers", () => {
       false,
     );
     expect(isMcpAppReadyMessage(null)).toBe(false);
+  });
+
+  it("places host policy before all app markup", () => {
+    const html = "<!-- <head> --><html><head></head><body>Card</body></html>";
+    const result = injectCsp(html, "default-src 'none'");
+    expect(result.indexOf("Content-Security-Policy")).toBeGreaterThan(0);
+    expect(result.indexOf("Content-Security-Policy")).toBeLessThan(
+      result.indexOf(html),
+    );
   });
 
   it("builds a restrictive CSP and drops invalid source expressions", () => {
@@ -266,6 +297,7 @@ describe("McpAppRenderer security helpers", () => {
     expect(container.textContent).toContain("Loading app");
     const iframe = container.querySelector("iframe");
     expect(iframe?.contentWindow).toBeTruthy();
+    expect(iframe?.getAttribute("sandbox")).toBe("allow-scripts allow-forms");
 
     await act(async () => {
       window.dispatchEvent(
@@ -313,6 +345,56 @@ describe("McpAppRenderer security helpers", () => {
     expect(container.querySelector(".agent-mcp-app__error-box")).toBeTruthy();
     expect(container.querySelector("iframe")).toBe(iframe);
     expect(iframe?.hasAttribute(SESSION_REPLAY_BLOCK_ATTRIBUTE)).toBe(true);
+  });
+
+  it("offers app text as a separate unsent draft without selecting a chat mode", async () => {
+    appBridgeHarness.enabled = true;
+    const app = mcpAppPayload({
+      resourceHtml: "<p>Review</p>",
+      openUrl: "https://plan.example.test/preview",
+    });
+    await act(async () => {
+      root.render(React.createElement(McpAppRenderer, { app }));
+    });
+    await act(async () => {
+      await vi.waitFor(() => expect(appBridgeHarness.connected).toBeTruthy());
+      await appBridgeHarness.connected;
+      await vi.waitFor(() => expect(appBridgeHarness.toolInput).not.toBeNull());
+    });
+    const content = [{ type: "text", text: "Review the summary" }];
+    await appBridgeHarness.app.sendMessage({
+      role: "user",
+      content,
+      mode: "act",
+    });
+    expect(sendToChat).toHaveBeenCalledExactlyOnceWith({
+      message: "Review the summary",
+      newTab: true,
+      submit: false,
+      openSidebar: true,
+    });
+    const result = await appBridgeHarness.app.sendMessage({
+      role: "user",
+      content: [
+        ...content,
+        { type: "image", mimeType: "image/png", data: "AA==" },
+      ],
+    });
+    expect(result.isError).toBe(true);
+    hostChat.getHostChat.mockReturnValue("mcp-app");
+    hostChat.submitToHostChat.mockResolvedValue({
+      delivered: false,
+      reason: "draft-unsupported",
+    });
+    const unsupported = await appBridgeHarness.app.sendMessage({
+      role: "user",
+      content,
+    });
+    expect(unsupported.isError).toBe(true);
+    expect(hostChat.submitToHostChat).toHaveBeenCalledWith(
+      expect.objectContaining({ submit: false }),
+    );
+    expect(sendToChat).toHaveBeenCalledTimes(1);
   });
 
   it("initializes the v2 bridge and proxies MCP tool listing and calls through the app API", async () => {

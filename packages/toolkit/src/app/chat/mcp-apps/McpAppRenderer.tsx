@@ -1,8 +1,9 @@
-import {
-  sendToAgentChat,
-  type AgentChatRequestMode,
-} from "@agent-native/core/client/agent-chat";
+import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
 import { agentNativePath } from "@agent-native/core/client/api-path";
+import {
+  getHostChat,
+  submitToHostChat,
+} from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import {
   AGENT_NATIVE_EMBED_MESSAGE_TYPES,
@@ -49,7 +50,7 @@ export const DEFAULT_MCP_APP_IFRAME_HEIGHT = 220;
 export const MCP_APP_INITIALIZE_TIMEOUT_MS = 8000;
 const MIN_IFRAME_HEIGHT = 220;
 const VIEWPORT_MARGIN = 16;
-const SANDBOX_FLAGS = "allow-scripts allow-forms allow-popups";
+const SANDBOX_FLAGS = "allow-scripts allow-forms";
 const useBrowserLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -69,9 +70,6 @@ type ResourceUiMeta = {
 type McpContentPart = {
   type?: unknown;
   text?: unknown;
-  data?: unknown;
-  mimeType?: unknown;
-  url?: unknown;
 };
 
 type McpAppModelContext = {
@@ -348,16 +346,20 @@ export function McpAppRenderer({
     bridge.onmessage = async (params) => {
       if (readOnly) return { isError: true };
       const message = messageTextFromMcpUiMessage(params);
-      if (!message.trim()) return { isError: true };
-      const mode = requestModeFromMcpUiMessage(params);
-      sendToAgentChat({
-        message,
-        context: contextTextFromMcpModelContext(modelContextRef.current),
-        images: imageDataUrlsFromMcpContent(params.content),
-        submit: true,
+      if (!message || params.content.some((part) => part.type !== "text")) {
+        return { isError: true };
+      }
+      const context = contextTextFromMcpModelContext(modelContextRef.current);
+      const draft = {
+        message: context ? [message, context].join("\n\n") : message,
+        submit: false,
         openSidebar: true,
-        ...(mode ? { mode } : {}),
-      });
+      };
+      if (getHostChat()) {
+        const result = await submitToHostChat(draft);
+        return result.delivered ? {} : { isError: true };
+      }
+      sendToAgentChat({ ...draft, newTab: true });
       return {};
     };
     bridge.onupdatemodelcontext = async (params) => {
@@ -504,17 +506,6 @@ function messageTextFromMcpUiMessage(params: { content?: unknown }): string {
   return textPartsFromMcpContent(params.content).join("\n\n").trim();
 }
 
-function requestModeFromMcpUiMessage(
-  params: unknown,
-): AgentChatRequestMode | undefined {
-  const record =
-    params && typeof params === "object" && !Array.isArray(params)
-      ? (params as { mode?: unknown; requestMode?: unknown })
-      : {};
-  const mode = record.requestMode ?? record.mode;
-  return mode === "act" || mode === "plan" ? mode : undefined;
-}
-
 function contextTextFromMcpModelContext(
   context: McpAppModelContext | null,
 ): string | undefined {
@@ -543,27 +534,6 @@ function textPartsFromMcpContent(content: unknown): string[] {
       return text || null;
     })
     .filter((text): text is string => Boolean(text));
-}
-
-function imageDataUrlsFromMcpContent(content: unknown): string[] | undefined {
-  if (!Array.isArray(content)) return undefined;
-  const images = content
-    .map((part): string | null => {
-      const record = contentPartRecord(part);
-      if (!record || record.type !== "image") return null;
-      if (typeof record.url === "string" && record.url.trim()) {
-        return record.url;
-      }
-      if (typeof record.data !== "string" || !record.data.trim()) return null;
-      const mimeType =
-        typeof record.mimeType === "string" &&
-        record.mimeType.startsWith("image/")
-          ? record.mimeType
-          : "image/png";
-      return `data:${mimeType};base64,${record.data}`;
-    })
-    .filter((image): image is string => Boolean(image));
-  return images.length ? images : undefined;
 }
 
 function contentPartRecord(part: unknown): McpContentPart | null {
@@ -789,18 +759,9 @@ function sanitizeCspSource(value: string): string | null {
   return null;
 }
 
-function injectCsp(html: string, csp: string): string {
+export function injectCsp(html: string, csp: string): string {
   const meta = `<meta http-equiv="Content-Security-Policy" content="${escapeAttribute(csp)}">`;
-  if (/<head\b[^>]*>/i.test(html)) {
-    return html.replace(/<head\b[^>]*>/i, (head) => `${head}${meta}`);
-  }
-  if (/<html\b[^>]*>/i.test(html)) {
-    return html.replace(
-      /<html\b[^>]*>/i,
-      (htmlTag) => `${htmlTag}<head>${meta}</head>`,
-    );
-  }
-  return `<!doctype html><html><head>${meta}</head><body>${html}</body></html>`;
+  return "<!doctype html><html><head>" + meta + "</head>" + html + "</html>";
 }
 
 function escapeAttribute(value: string): string {
