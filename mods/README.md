@@ -20,3 +20,10 @@ pnpm --filter @agent-native/mod test
 Review the lock and index diffs. Test installation and removal against the pinned app. Include a changeset for `@agent-native/mod` and `an-mod` when the shipped catalog or CLI changes.
 
 Desktop imports a pinned snapshot. After merge, update [Desktop's revision](https://github.com/BuilderIO/agent-native-desktop/tree/main/agent-native/mods) and run `node agent-native/sync-mods.ts` in that repo. Verify the host tests and packaged resources there.
+
+## Shared Desktop code
+
+- [Embedded web app mods](../packages/mods/desktop/localWeb) contain guest scripts, styles and extension installers. Desktop supplies the app launcher and Electron lifecycle.
+- [Store search and listings](../packages/mods/desktop/store) own the catalog metadata, ranking, aliases and runtime mod flags. The host passes in available apps and localized strings. Keep the public Store page list explicit. A pinned source package can be installed without a landing page.
+- [Source package validation](../packages/mods/desktop/SourceModPackage.ts), [edit composition](../packages/mods/desktop/AdaptedMods.ts) and [transactions](../packages/mods/desktop/transaction.ts) use the host's app and path policies.
+- [App routing](../packages/core/src/manifest/routing.ts) and [native capability declarations](../packages/core/src/app-config/native-capabilities.ts) live in core. The [browser control engine](../packages/browser-control-extension-core) accepts approved tab and origin grants from Desktop. Permission prompts, grants, profile state and OS access stay in the host.
