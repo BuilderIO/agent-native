@@ -63,3 +63,22 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
 });
+
+it("uses the same warmed CSV workload and DBeaver baseline in both database guides", () => {
+  const { csvExports } = storeReport();
+  const first = csvExports.at(0),
+    second = csvExports.at(1);
+  if (!first || !second) throw new Error("Missing database guide");
+  expect(first.runs.find((r) => r.app === "DBeaver")).toEqual(
+    second.runs.find((r) => r.app === "DBeaver"),
+  );
+  const runs = csvExports.flatMap((g) => g.runs);
+  expect(new Set(runs.map((r) => r.app))).toEqual(
+    new Set(["DataGrip", "DBeaver", "TablePlus"]),
+  );
+  for (const run of runs) {
+    expect(run.tasks).toHaveLength(1);
+    expect(run.tasks[0]?.task).toBe("Save a 20-row CSV after confirmation");
+    expect(run.tasks[0]?.ms).toHaveLength(3);
+  }
+});

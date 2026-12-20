@@ -145,6 +145,11 @@ function summarize(name: string, guides: Guide[]) {
 export function storeReport() {
   const guides = alternatives.map(readGuide);
   return {
+    csvExports: ["datagrip", "tableplus"].map((slug) => {
+      const runs = storeFieldwork("en-US", slug)?.trial?.runs;
+      if (!runs?.length) throw new Error("Missing export results for " + slug);
+      return { slug, runs };
+    }),
     overall: summarize("All categories", guides),
     categories: appGroups.map(({ id }) =>
       summarize(

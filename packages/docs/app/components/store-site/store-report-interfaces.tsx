@@ -3,6 +3,7 @@ import { Link } from "react-router";
 
 import { alternativesPath } from "./store-alternatives-data";
 import { Highlights } from "./store-highlights";
+import { Chapter, reportHeading } from "./store-report-chapters";
 import { useStorePath } from "./store-site-flag";
 import { StoreScreenshot } from "./store-tiles";
 
@@ -65,10 +66,8 @@ export function ReportInterfaces() {
       aria-labelledby="interfaces-title"
       className="mx-auto w-full scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
-      <h2
-        id="interfaces-title"
-        className="m-0 text-2xl font-medium tracking-tight"
-      >
+      <Chapter id="interfaces" />
+      <h2 id="interfaces-title" className={reportHeading}>
         {interfaceHeading}
       </h2>
       {pairs.map(({ slug, title, insight, screens }) => (

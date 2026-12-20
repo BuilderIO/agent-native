@@ -3,10 +3,13 @@ import { Link } from "react-router";
 
 import exportsData from "../../../scripts/store-evidence/figexports/chart-input.json";
 import photo from "../../../scripts/store-evidence/psd-import/workflow/summary.json";
+import type { storeReport } from "../../lib/store-report.server";
 import { alternativesPath } from "./store-alternatives-data";
 import { DataDate } from "./store-data-date";
+import { medianMs } from "./store-fieldwork";
 import { Highlights } from "./store-highlights";
 import { evidenceUrl } from "./store-photo-report-data";
+import { Chapter, reportHeading } from "./store-report-chapters";
 import { useStorePath } from "./store-site-flag";
 
 type Timing = { medianMs: number; minMs: number; maxMs: number };
@@ -31,7 +34,7 @@ const exportsByFormat = ["PNG", "SVG", "PDF", "JPEG"].map((task) => ({
 const copy = {
   heading: "How long do everyday edits take?", // i18n-ignore: English research article.
   guide:
-    "The dot marks the **median time**. The line spans the fastest and slowest runs. Shorter waits sit farther left. We used the same M4 Max Mac and excluded one warm-up per test.",
+    "The dot marks the **median time**. The line spans the fastest and slowest runs. Shorter waits sit farther left. We ran the two design tests on an M4 Max and the database test on an M5. We excluded one warm-up per test.",
   exportHeading: "Export a storefront design",
   exportFinding:
     "For this 1440 × 900 design, **SVG showed the biggest gap**. A typical export took 30 ms in OpenPencil, 63 ms in FigCraft and 459 ms in Figma. For PNG, the two local editors’ medians were just 6 ms apart.",
@@ -48,6 +51,12 @@ const copy = {
   editLink: "Compare the photo editors",
   editTask: "Open, invert and save",
   evidence: "View the trials",
+  sql: "Save the same 20 rows",
+  finding:
+    "All three tools returned the same regional totals from 100,000 orders. **The numbers matched in all 12 files**, including warm-ups. DBeaver added quotes around column names, which changed the file without changing the data.",
+  setup:
+    "Three timed saves per app, from the final click until the file timestamp changed. This measures only the last step of a warm export. It excludes the query and the time spent in export dialogs.",
+  sqlAxis: "Median save time",
 };
 const editRows = [
   {
@@ -68,7 +77,12 @@ function TimePlot({
   end: number;
   unit: "ms" | "s";
 }) {
-  const ticks = unit === "s" ? [0, 2000, 4000, 6000] : [0, 200, 400, 600];
+  const ticks =
+    end === 200
+      ? [0, 50, 100, 150, 200]
+      : unit === "s"
+        ? [0, 2000, 4000, 6000]
+        : [0, 200, 400, 600];
   const position = (ms: number) => `${(100 * ms) / end}%`;
   const amount = (ms: number) =>
     (unit === "s" ? Number((ms / 1000).toFixed(2)) : Math.round(ms)) +
@@ -137,7 +151,22 @@ function TimePlot({
   );
 }
 
-export function ReportPerformance() {
+export function ReportPerformance({
+  csvExports,
+}: {
+  csvExports: ReturnType<typeof storeReport>["csvExports"];
+}) {
+  const exportsByApp = new Map(
+    csvExports.flatMap(({ runs }) =>
+      runs.map(({ app, tasks }) => {
+        const save = tasks.find(
+          (task) => task.task === "Save a 20-row CSV after confirmation",
+        );
+        if (!save) throw new Error("Missing CSV results for " + app);
+        return [app, save.ms] as const;
+      }),
+    ),
+  );
   const storePath = useStorePath();
   return (
     <section
@@ -145,11 +174,9 @@ export function ReportPerformance() {
       aria-labelledby="performance-title"
       className="mx-auto w-full min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
+      <Chapter id="performance" />
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2
-          id="performance-title"
-          className="m-0 text-2xl font-medium tracking-tight"
-        >
+        <h2 id="performance-title" className={reportHeading}>
           {copy.heading}
         </h2>
         <DataDate section="performance" />
@@ -254,6 +281,57 @@ export function ReportPerformance() {
           </article>
         ),
       )}
+      <article className="grid gap-6 border-t border-[var(--b-border-default)] pt-8 md:grid-cols-[2fr_3fr] md:gap-12">
+        <div>
+          <h3 className="m-0 text-xl font-medium">{copy.sql}</h3>
+          <p className="mt-3 leading-relaxed text-[var(--b-text-secondary)]">
+            <Highlights text={copy.finding} />
+          </p>
+          <a
+            className="text-sm underline underline-offset-4"
+            href={evidenceUrl.replace("/README.md", "/fieldwork/sql/README.md")}
+          >
+            {copy.evidence}
+          </a>
+        </div>
+        <div className="min-w-0">
+          <TimePlot
+            unit="ms"
+            end={200}
+            rows={[
+              {
+                task: copy.sqlAxis,
+                results: Array.from(exportsByApp, ([app, ms]) => ({
+                  app,
+                  medianMs: medianMs(ms),
+                  minMs: Math.min(...ms),
+                  maxMs: Math.max(...ms),
+                  color:
+                    app === "DBeaver"
+                      ? "text-violet-300"
+                      : app === "TablePlus"
+                        ? "text-amber-200"
+                        : "text-sky-300",
+                })),
+              },
+            ]}
+          />
+          <p className="mt-4 mb-0 text-sm leading-relaxed text-[var(--b-text-secondary)]">
+            {copy.setup}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-4 text-sm">
+            {csvExports.map(({ slug, runs }) => (
+              <Link
+                key={slug}
+                className="underline underline-offset-4"
+                to={storePath(alternativesPath + slug + "/") + "#performance"}
+              >
+                {runs.map((r) => r.app).join(" vs ")}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </article>
     </section>
   );
 }

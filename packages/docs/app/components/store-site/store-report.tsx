@@ -1,4 +1,5 @@
 import {
+  IconDownload,
   IconArrowLeft,
   IconArrowRight,
   IconChevronDown,
@@ -10,6 +11,12 @@ import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { alternativesPath } from "./store-alternatives-data";
 import { StoreDisclaimer } from "./store-parts";
 import { evidenceUrl } from "./store-photo-report-data";
+import {
+  Chapter,
+  chapters,
+  chapterLabel,
+  reportHeading as heading,
+} from "./store-report-chapters";
 import { ReportInterfaces } from "./store-report-interfaces";
 import { ReportPerformance } from "./store-report-performance";
 import { checks, reportTitle, type Coverage } from "./store-report-shared";
@@ -17,18 +24,46 @@ import { useStorePath } from "./store-site-flag";
 
 type Report = ReturnType<typeof storeReport>;
 const bands = [
-  ["supported", "Supported", "bg-emerald-300"],
-  ["partial", "Partial or via mod", "bg-amber-200"],
-  ["missing", "Missing", "bg-rose-300"],
-  ["unknown", "Unverified", "bg-neutral-600"],
+  ["supported", "Supported", "bg-emerald-300", "fill-emerald-300"],
+  ["partial", "Partial or via mod", "bg-amber-200", "fill-amber-200"],
+  ["missing", "Missing", "bg-rose-300", "fill-rose-300"],
+  ["unknown", "Unverified", "bg-neutral-600", "fill-neutral-600"],
 ] as const;
 const subdued = "text-[var(--b-text-secondary)]";
 const prose = "my-4 max-w-[75ch] text-lg leading-relaxed " + subdued;
 const section = "scroll-mt-24 border-t border-[var(--b-border-default)] pt-9";
-const heading =
-  "m-0 text-balance text-3xl md:text-4xl font-medium tracking-tight";
 const ink = "text-[var(--b-text-primary)]";
 const fmt = (n: number) => n.toLocaleString("en-US");
+function coverageCsv(rows: Report["comparisons"]) {
+  const csv = [
+    [
+      "Category",
+      "Original",
+      "Alternatives",
+      "Supported",
+      "Partial or via mod",
+      "Missing",
+      "Unverified",
+    ],
+    ...rows.map((row) => [
+      row.category,
+      row.name,
+      row.alternatives.join(" / "),
+      row.supported,
+      row.partial,
+      row.missing,
+      row.unknown,
+    ]),
+  ]
+    .map((row) =>
+      row
+        .map((value) => '"' + String(value).replaceAll('"', '""') + '"')
+        .join(","),
+    )
+    .join("\r\n");
+  return "data:text/csv;charset=utf-8," + encodeURIComponent(csv);
+}
+
 function Bar({ row }: { row: Coverage }) {
   return (
     <span className="flex h-3 gap-px overflow-hidden rounded-sm" aria-hidden>
@@ -69,7 +104,8 @@ function Feedback({
         {["Positive", "Mixed", "Negative"].map((label, i) => (
           <span key={label} className="inline-flex items-center gap-2">
             <span className={"size-2 rounded-sm " + bands[i]?.[2]} />
-            {label} {values[i]}
+            {label} {Math.round((100 * (values[i] ?? 0)) / total)}% ({values[i]}
+            )
           </span>
         ))}
       </div>
@@ -80,6 +116,14 @@ export function StoreReport({ report }: { report: Report }) {
   const path = useStorePath();
   const { overall: o, categories, comparisons } = report;
   const total = checks(o);
+  const included = [o.originalFeedback, o.alternativeFeedback].reduce(
+    (n, group) => n + group.positive + group.negative + group.mixed,
+    0,
+  );
+  const columns = 30;
+  const marks = bands.flatMap(([key, , , color]) =>
+    Array<string>(o[key]).fill(color),
+  );
   return (
     <div
       className={
@@ -96,72 +140,123 @@ export function StoreReport({ report }: { report: Report }) {
               <IconArrowLeft size={16} />
               {article.openSourceAlternatives}{" "}
             </Link>
-            <div className="mt-12 flex flex-wrap items-center gap-3 text-sm text-emerald-200">
-              {article.softwareReport} <span aria-hidden>·</span>{" "}
-              {article.december}{" "}
+            <div
+              className={
+                "mt-9 flex justify-between border-y border-[var(--b-border-default)] py-4 " +
+                chapterLabel
+              }
+            >
+              <span>{article.softwareReport}</span>
+              <span>{article.december}</span>
             </div>
-            <h1 className="my-5 max-w-[16ch] text-balance text-[clamp(2.6rem,6vw,5.6rem)] font-medium leading-[1.02] tracking-[-0.055em]">
-              {reportTitle}
-            </h1>
-            <p className={prose}>
-              {article.lead}{" "}
-              <span className={ink}>{article.leadEmphasis} </span>{" "}
-              {article.example}{" "}
-            </p>
-            <div className="mt-9 grid gap-6 rounded-2xl border border-[var(--b-border-default)] bg-[var(--b-bg-raised)] p-6 md:grid-cols-[1fr_2fr] md:items-center md:p-9">
+            <div className="grid items-center gap-9 py-10 md:grid-cols-2 md:gap-14 md:py-10">
               <div>
-                <div className="text-6xl tracking-tighter text-emerald-200 md:text-8xl">
-                  {Math.round((o.supported * 100) / total)}%
-                </div>
-                <div className="mt-2 text-base">{article.coverageLabel} </div>
+                <h1 className="m-0 max-w-[14ch] text-balance text-[clamp(2.75rem,5.4vw,5.25rem)] font-medium leading-[1.02] tracking-[-0.055em]">
+                  {reportTitle}
+                </h1>
+                <p
+                  className={
+                    "mt-6 mb-0 max-w-[46ch] text-lg leading-relaxed " + subdued
+                  }
+                >
+                  {article.lead}{" "}
+                  <strong className={"font-medium " + ink}>
+                    {article.leadEmphasis}
+                  </strong>{" "}
+                  {article.example}
+                </p>
               </div>
-              <div>
-                <Bar row={o} />
-                <div className="my-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  {bands.map(([key, label, color]) => (
-                    <div key={key}>
-                      <div className="text-2xl tabular-nums">{o[key]}</div>
-                      <span
-                        className={
-                          "inline-flex items-center gap-1.5 text-sm " + subdued
-                        }
-                      >
-                        <span
-                          className={"size-2 shrink-0 rounded-sm " + color}
-                        />
-                        {label}
-                      </span>
-                    </div>
+              <figure className="m-0 min-w-0">
+                <div className="mb-5 flex items-baseline gap-3">
+                  <span className="text-5xl tracking-tighter text-emerald-300 md:text-6xl">
+                    {Math.round((o.supported * 100) / total)}%
+                  </span>
+                  <span className="max-w-[18ch] leading-tight">
+                    {article.coverageLabel}
+                  </span>
+                </div>
+                <svg
+                  aria-hidden="true"
+                  className="block w-full"
+                  viewBox={`0 0 ${columns * 10} ${Math.ceil(total / columns) * 10}`}
+                >
+                  {marks.map((color, i) => (
+                    <rect
+                      key={i}
+                      className={color}
+                      x={(i % columns) * 10}
+                      y={Math.floor(i / columns) * 10}
+                      width="7.6"
+                      height="7.6"
+                      rx="1.4"
+                    />
                   ))}
-                </div>
-                <div className={"text-sm leading-relaxed " + subdued}>
-                  {total} {article.checksAcross} {o.guides}{" "}
-                  {article.coverageScope}{" "}
-                  <a href="#method" className="underline underline-offset-4">
-                    {article.howWeCounted}{" "}
-                  </a>
-                </div>
-              </div>
+                </svg>
+                <figcaption className="mt-4 grid grid-cols-2 gap-x-5 gap-y-2 text-sm">
+                  {bands.map(([key, label, color]) => (
+                    <span key={key} className="flex items-center gap-2">
+                      <span className={"size-2 shrink-0 rounded-sm " + color} />
+                      <span className={subdued}>{label}</span>
+                      <span className="ms-auto tabular-nums">{o[key]}</span>
+                    </span>
+                  ))}
+                </figcaption>
+              </figure>
             </div>
-            <nav className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+            <div className="grid grid-cols-3 gap-3 border-y border-[var(--b-border-default)] py-6">
               {[
-                ["features", "Features"],
-                ["interfaces", "Interfaces"],
-                ["file-compatibility", "File imports"],
-                ["performance", "Performance"],
-                ["feedback", "User feedback"],
-                ["method", "Methods"],
-              ].map(([id, label]) => (
-                <a key={id} href={"#" + id} className="hover:underline">
+                [fmt(o.guides), article.guides],
+                [fmt(total), article.features],
+                [fmt(o.reports), article.reports],
+              ].map(([n, label]) => (
+                <div
+                  key={label}
+                  className="grid gap-1 md:flex md:items-baseline md:gap-3"
+                >
+                  <span className="text-3xl tracking-tight md:text-4xl">
+                    {n}
+                  </span>
+                  <span className={"text-sm md:text-base " + subdued}>
+                    {label}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <nav className="mt-6 grid grid-cols-2 gap-x-3 gap-y-4 text-sm sm:grid-cols-3 lg:flex lg:justify-between">
+              {Object.entries(chapters).map(([id, label], i) => (
+                <a
+                  key={id}
+                  href={"#" + id}
+                  className="flex items-baseline gap-2 hover:underline"
+                >
+                  <span className={chapterLabel}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   {label}
                 </a>
               ))}
             </nav>
           </header>
           <section id="features" className={section}>
+            <Chapter id="features" />
             <h2 className={heading}>{article.categoryTitle}</h2>
             <p className={prose}>{article.creative} </p>
             <p className={prose}>{article.smallSamples}</p>
+            <div
+              className={
+                "flex flex-wrap gap-x-5 gap-y-2 py-3 text-sm " + subdued
+              }
+            >
+              {bands.map(([, label, color]) => (
+                <span key={label} className="inline-flex items-center gap-2">
+                  <span className={"size-2 rounded-sm " + color} />
+                  {label}
+                </span>
+              ))}
+              <a href="#method" className="underline underline-offset-4">
+                {article.howWeCounted}
+              </a>
+            </div>
             {categories
               .filter((c) => c.guides)
               .map((c) => (
@@ -223,9 +318,18 @@ export function StoreReport({ report }: { report: Report }) {
                     ))}
                 </details>
               ))}
+            <a
+              className="mt-6 inline-flex items-center gap-2 text-sm hover:underline"
+              href={coverageCsv(comparisons)}
+              download="feature-coverage-2026-12.csv"
+            >
+              <IconDownload size={16} />
+              {article.download}
+            </a>
           </section>
           <ReportInterfaces />
           <section id="file-compatibility" className={section}>
+            <Chapter id="file-compatibility" />
             <h2 className={heading}>{article.fileTitle}</h2>
             <p className={prose}>{article.fileStory}</p>
             <div className="grid grid-cols-3 gap-3 md:gap-6 my-6">
@@ -258,11 +362,52 @@ export function StoreReport({ report }: { report: Report }) {
             >
               {article.fileSource}
             </Link>
+            <div className="mt-12 grid items-start gap-7 md:grid-cols-[2fr_3fr]">
+              <div>
+                <h3 className="m-0 text-2xl font-medium tracking-tight">
+                  {article.office}
+                </h3>
+                <p className={"my-4 leading-relaxed " + subdued}>
+                  {article.officeIntro}
+                </p>
+                <a
+                  className="text-sm underline underline-offset-4"
+                  href={evidenceUrl.replace(
+                    "/README.md",
+                    "/fieldwork/office/README.md#microsoft-365-for-the-web",
+                  )}
+                >
+                  {article.officeData}
+                </a>
+              </div>
+              <div>
+                {office.map(([slug, format, apps, outcome]) => (
+                  <Link
+                    key={slug}
+                    to={path(alternativesPath + slug + "/") + "#performance"}
+                    className="group grid grid-cols-[3.6rem_1fr_auto] items-baseline gap-3 border-t border-[var(--b-border-default)] py-4"
+                  >
+                    <span className={chapterLabel}>{format}</span>
+                    <div>
+                      <span className="font-medium group-hover:underline">
+                        {apps}
+                      </span>
+                      <p className={"mt-1 mb-0 leading-relaxed " + subdued}>
+                        {outcome}
+                      </p>
+                    </div>
+                    <IconArrowRight size={16} />
+                  </Link>
+                ))}
+              </div>
+            </div>
           </section>
-          <ReportPerformance />
+          <ReportPerformance csvExports={report.csvExports} />
           <section id="feedback" className={section}>
+            <Chapter id="feedback" />
             <h2 className={heading}>{article.feedbackTitle}</h2>
             <p className={prose}>
+              {fmt(included)} {article.outOf} {fmt(o.reports)}{" "}
               {article.sentiment} <span className={ink}>{article.thread}</span>
               {article.sensitivity}{" "}
             </p>
@@ -285,7 +430,7 @@ export function StoreReport({ report }: { report: Report }) {
               </Link>
             </p>
           </section>
-          <section className={section}>
+          <aside className="rounded-xl border border-[var(--b-border-default)] bg-[var(--b-bg-raised)] p-6 md:p-10">
             <h2 className={heading}>{article.conclusionTitle}</h2>
             <p className={prose}>
               {article.test} <span className={ink}>{article.handoff} </span>{" "}
@@ -297,8 +442,9 @@ export function StoreReport({ report }: { report: Report }) {
             >
               {article.findYourApp} <IconArrowRight size={17} />
             </Link>
-          </section>
+          </aside>
           <section id="method" className={section}>
+            <Chapter id="method" />
             <h2 className={heading}>{article.howWeCounted}</h2>
             <p className={prose}>{article.disclosure} </p>
             <p className={prose}>{article.criteria} </p>
@@ -317,7 +463,32 @@ export function StoreReport({ report }: { report: Report }) {
 }
 
 // English editorial edition, served only on the English report route.
+const office = [
+  [
+    "word",
+    "DOCX",
+    "Word and WordCraft",
+    "All seven paragraphs survived the heading change. WordCraft warned about a missing font.",
+  ],
+  [
+    "excel",
+    "XLSX",
+    "Excel and GridCraft",
+    "Both kept all eight formulas. Adding ten to one cell raised the annual total from 478 to 488.",
+  ],
+  [
+    "powerpoint",
+    "PDF",
+    "PowerPoint and DeckCraft",
+    "Both exported three slides in order with all six lines of text. DeckCraft substituted a font.",
+  ],
+] as const;
 const article = {
+  download: "Download feature coverage by comparison (CSV)",
+  office: "Would you send the file to a client?",
+  officeIntro:
+    "We repeated each task four times in Microsoft 365 for the web and four times in the alternative. The text and numbers held up. For a presentation, we’d still check the typography before sending it.",
+  officeData: "Office files and all 33 Microsoft attempts",
   fileTitle: "The file opened. The lettering moved.",
   fileStory:
     "FigCraft and OpenPencil both opened all 25 Figma files. We could compare 21 against the preview stored inside the file. In this logo, FigCraft straightened the curved lettering. An import check alone would have missed it.",
@@ -327,16 +498,16 @@ const article = {
   openSourceAlternatives: "Open-source alternatives",
   softwareReport: "Software report",
   december: "December 2026",
-  lead: "For an individual project, switching can be surprisingly easy. For a team, the real test is",
-  leadEmphasis: "whether the next person can keep editing.",
+  lead: "An open-source alternative can handle the work and still",
+  leadEmphasis: "change what you deliver.",
   example:
-    "We compared the features, file handling and speed of the tools you might switch to.",
+    "In our tests, GridCraft kept all eight Excel formulas. A slide deck changed fonts and a logo lost its curved lettering.",
   coverageLabel: "of feature checks fully supported",
-  checksAcross: "checks across",
-  coverageScope:
-    "comparisons. We counted each alternative separately and kept unknowns in the denominator.",
+  guides: "comparisons",
+  features: "feature checks",
+  reports: "community reports",
   howWeCounted: "How we counted",
-  categoryTitle: "What carries over in your category?",
+  categoryTitle: "Which features carry over?",
   creative:
     "Creative tools covered 99 of 144 checks. Another 22 worked only in part. A drawing app can handle the sketch you made in Miro and still leave you without a way to run a team vote.",
   smallSamples:
@@ -346,8 +517,9 @@ const article = {
   unverified: "unverified ·",
   communityReports: "community reports",
   feedbackTitle: "What people liked and what went wrong",
+  outOf: "of",
   sentiment:
-    "The two groups drew a similar mix of praise and criticism. Which conversations we found mattered more than the small gap between them. In the Photoshop Reddit sample,",
+    "reports came from products with feedback beyond GitHub. The share of positive reports was similar for both groups, but a single conversation could change the picture. In the Photoshop Reddit sample,",
   thread: "one discussion supplied 13 positive reports",
   sensitivity: ". Leave it out and positive reports fall from 61% to 43%.",
   selectionBias:
@@ -362,7 +534,7 @@ const article = {
   disclosure:
     "Agent-Native distributes many of the alternatives here. We selected tools from our Store and paired them with products people use for similar work. Some are specialized tools. We make no claim that this sample represents all open-source software.",
   criteria:
-    "We included a task when the original product supported it. A guide with three alternatives contributes three checks per eligible task. A feature available only through a mod counts as partial. Sources include product documentation and hands-on tests, labeled in each guide. The percentage describes the tasks we chose. It cannot predict how much of your work will transfer.",
+    "Each square on the cover represents one feature check. We included a task when the original product supported it. A guide with three alternatives contributes three checks per eligible task. A feature available only through a mod counts as partial. Sources include product documentation and hands-on tests, labeled in each guide. The percentage describes the tasks we chose. It cannot predict how much of your work will transfer.",
   weCounted: "We counted",
   selection:
     "reports across the collection, including issue trackers. We used one sample per product and kept the dedicated study when samples overlapped. Products can appear in multiple categories, so category totals can overlap. We timed specific tasks and kept different workflows separate.",

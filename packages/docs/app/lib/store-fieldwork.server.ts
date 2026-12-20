@@ -2177,11 +2177,24 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "GridCraft saved **all eight formulas** after we changed a cell. We had to slow down automated typing to keep it from dropping digits. In a separate test, Univer calculated every total correctly from pasted data.",
+        "**Excel and GridCraft kept all eight formulas** when we changed a summer count and saved the workbook. The annual total rose from 478 to 488. In a separate test, Excel and Univer calculated the same eight totals from pasted data.",
       method:
-        "December 19, 2026 · Apple M5 Pro · Chrome 159. GridCraft 0.20.0 ran from selecting a cell to finishing the XLSX download, with 115 ms between digits. In the public Univer Sheets Core 1.6.3 preset, we timed pasting a table through checking the eight calculated totals. We did not test saving or exporting a file. Four runs included scripted pauses. The Mac was running other jobs, so background load varied.",
-      source: "office/README.md",
+        "December 19, 2026 · Four validated runs per task. Excel for the web ran on an M4. GridCraft 0.20.0 and Univer Sheets Core 1.6.3 ran on a shared M5 Pro. We paced the XLSX edits to avoid dropped digits. The paste check compared 54 copied cells in Excel and eight totals in Univer. It didn’t test file export.",
+      source: "office/README.md#microsoft-365-for-the-web",
       runs: [
+        {
+          app: "Microsoft Excel",
+          tasks: [
+            {
+              task: "Change C6 and download a workbook copy",
+              ms: [1918, 1809, 2907, 1938],
+            },
+            {
+              task: "Paste, fill and verify all 54 cells",
+              ms: [4138, 4152, 4136, 4167],
+            },
+          ],
+        },
         {
           app: "GridCraft",
           tasks: [
@@ -2202,6 +2215,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         },
       ],
       images: [
+        {
+          src: "/store-preview/workflows/office-excel.webp",
+          caption:
+            "Excel shows the original survey after filling the annual totals down to Inlet. Its four counts add up to 344.",
+        },
         {
           src: "/store-preview/workflows/office-gridcraft.webp",
           caption:
@@ -5147,11 +5165,24 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "DeckCraft turned a PowerPoint file into a PDF with **all three slides in order**, though it substituted a font. We also made a new deck in Open Slide and checked that our edits survived a reload.",
+        "**PowerPoint and DeckCraft kept all three slides in order** when we exported the deck as a PDF. Both kept the six lines of text, though DeckCraft substituted a font. In a separate test, the title and subtitle of a new presentation survived a reload in PowerPoint and Open Slide.",
       method:
-        "December 19, 2026 · Apple M5 Pro · Chrome 159. DeckCraft 0.20.0 ran from selecting slide two to finishing the PDF download. We checked page order and text separately. In Open Slide 2.6.0 we timed New deck through the return of the edited title and subtitle after a reload in the same browser. Four runs included scripted pauses. The Mac was running other jobs, so background load varied.",
-      source: "office/README.md",
+        "December 19, 2026 · Four PDF exports per editor, from selecting slide two through download. PowerPoint for the web ran on an M4. DeckCraft 0.20.0 and Open Slide 2.6.0 ran on a shared M5 Pro. The PDF check covered page order, text and rotation. The new-slide check used different controls and waits in each app, so we kept those times separate.",
+      source: "office/README.md#microsoft-365-for-the-web",
       runs: [
+        {
+          app: "Microsoft PowerPoint",
+          tasks: [
+            {
+              task: "Select slide two and download a PDF copy",
+              ms: [3482, 3534, 3494, 3464],
+            },
+            {
+              task: "Create a web presentation and verify the reloaded slide",
+              ms: [20013, 21174, 19847, 21064],
+            },
+          ],
+        },
         {
           app: "DeckCraft",
           tasks: [
@@ -5172,6 +5203,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         },
       ],
       images: [
+        {
+          src: "/store-preview/workflows/office-powerpoint.webp",
+          caption:
+            "PowerPoint for the web shows the second slide, with the estuary count highlighted in yellow.",
+        },
         {
           src: "/store-preview/workflows/office-deckcraft.webp",
           caption:
@@ -6844,11 +6880,20 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "WordCraft kept **the entire document text** when we changed a heading and saved the file. It also flagged a missing font. If line breaks matter, compare the finished pages before sending them.",
+        "**Word and WordCraft kept all seven paragraphs** when we changed the heading and downloaded the DOCX. WordCraft warned that a font was missing. If page breaks matter, compare the layout before sending the file.",
       method:
-        "December 19, 2026 · Apple M5 Pro · Chrome 159. In WordCraft 0.21.0 we timed typing “Annual ” through the end of the DOCX download. We checked the saved text separately. Four runs included scripted pauses. The Mac was running other jobs, so background load varied.",
-      source: "office/README.md",
+        "December 19, 2026 · We added “Annual ” to the heading and checked the downloaded text in four runs per editor. Word for the web on an M4 used the File menu. WordCraft 0.21.0 on an M5 Pro used a shortcut. Different controls and machines make the times unsuitable for a speed comparison.",
+      source: "office/README.md#microsoft-365-for-the-web",
       runs: [
+        {
+          app: "Microsoft Word",
+          tasks: [
+            {
+              task: "Edit the heading and download a Word copy",
+              ms: [3316, 3358, 3044, 3154],
+            },
+          ],
+        },
         {
           app: "WordCraft",
           tasks: [
@@ -6860,6 +6905,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         },
       ],
       images: [
+        {
+          src: "/store-preview/workflows/office-word.webp",
+          caption:
+            "Word for the web shows the revised heading and the survey’s two section headings.",
+        },
         {
           src: "/store-preview/workflows/office-wordcraft.webp",
           caption:
