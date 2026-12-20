@@ -19,4 +19,12 @@ const save=rows.filter(r=>r.app===app&&r.run).map(r=>r.ms)
 assert.equal(query.length,5);assert.equal(save.length,3);assert(save.every(v=>v>0))
 console.log(name,{query,save,queryMedian:median(query),saveMedian:median(save)})
 }
-console.log('All 8 CSVs match regenerated SQLite output')
+const dg=JSON.parse(read('raw/datagrip-exports.json'))
+assert.deepEqual(dg.map((r:{file:string})=>r.file),['dg0.csv','dg1.csv','dg2.csv','dg3.csv'])
+for(const r of dg){
+  assert.equal(read('raw/'+r.file),expected)
+  assert.equal(+(r.mtime-r.start).toFixed(3),r.ms)
+}
+const save=dg.slice(1).map((r:{ms:number})=>r.ms)
+console.log('DataGrip',{save,saveMedian:median(save)})
+console.log('All 12 CSVs match regenerated SQLite output')
