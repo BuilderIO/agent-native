@@ -72,8 +72,8 @@ const guides = {
     detail: {
       src: "/store-preview/apps/figcraft.webp",
       alt: "Three hiking app screens on the FigCraft canvas",
-      caption:
-        "Compare the light and dark trail lists beside a route detail screen.", // i18n-ignore: English editorial edition only.
+      caption: // i18n-ignore: English editorial edition only.
+        "Compare the light and dark trail lists beside a route detail screen.",
     },
     originalDetail: {
       src: "/store-preview/samples/rail-figma-editor.png",
@@ -118,8 +118,8 @@ export const openPencilSlides = [
   {
     src: "/store-preview/apps/openpencil-2.webp",
     alt: "Lisbon trip card with a booking button beside OpenPencil’s chat panel",
-    caption:
-      "The chat panel shows the request for a trip card and offers to undo the change.", // i18n-ignore: English editorial edition only.
+    caption: // i18n-ignore: English editorial edition only.
+      "The chat panel shows the request for a trip card and offers to undo the change.",
   },
 ];
 

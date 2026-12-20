@@ -1,6 +1,9 @@
 import { useState } from "react";
 
 import { StoreScreenshot } from "./store-tiles";
+
+export const publisherScreenshot = "Publisher screenshot"; // i18n-ignore: English comparison articles only.
+
 export function InterfaceGallery({
   slides,
   name,
@@ -71,7 +74,7 @@ export function InterfaceGallery({
           <>
             {" "}
             <a className="underline! underline-offset-4" href={slide.source}>
-              Publisher screenshot
+              {publisherScreenshot}
             </a>
           </>
         )}

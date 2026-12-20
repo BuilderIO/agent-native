@@ -13,7 +13,7 @@ const copy = {
   method: "How we counted",
   sample:
     "We checked the extensions recommended by the VS Code, TypeScript and Vue projects.",
-  summary: "IDs appeared in Open VSX. Microsoft’s Marketplace listed all ten.",
+  summary: "IDs appeared in Open VSX. Microsoft’s Marketplace listed all ten.", // i18n-ignore: English benchmark edition.
   caveat:
     "The compatibility score uses these ID matches. We didn’t test whether the extensions run in the browser.",
   details: "Compare extension IDs",

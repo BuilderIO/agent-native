@@ -131,11 +131,16 @@ export function performanceReading(
   return undefined;
 }
 
-export const largeEditorTasks = [desktop, oss].map(({ medians }) => {
+function largeEditorTask({ medians }: typeof desktop | typeof oss) {
   const row = medians.find((item) => item.MiB === 50);
   if (!row) throw new Error("Missing 50 MiB editor task");
   return row;
-});
+}
+
+export const largeEditorTasks = [
+  largeEditorTask(desktop),
+  largeEditorTask(oss),
+] as const;
 
 // These studies predate the fieldwork format. Use only workloads with the same
 // endpoint for every member of the cohort. Each task has at least three runs.
@@ -168,10 +173,9 @@ export function studyRatio(name: string) {
     );
   }
   if (name === "VS Code (OSS)") {
+    const [vs, server] = largeEditorTasks;
     return medianMs([
       ...(["openMs", "insertMs"] as const).map((key) => {
-        const [vs, server] = largeEditorTasks;
-        if (!vs || !server) throw new Error("Missing editor comparison");
         return server[key] / Math.min(vs[key], server[key]);
       }),
       visible.OSS / Math.min(visible.VS, visible.OSS),

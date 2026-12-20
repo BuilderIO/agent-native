@@ -35,14 +35,15 @@ function chromeActivity(name: string) {
     const index = Math.floor(
       (Date.parse(post.blog_date) - Date.parse(start)) / 604800000,
     );
-    const week = weeks[index];
+    if (!Number.isInteger(index) || index < 0) return;
+    const week = weeks.at(index);
     if (!week) return;
     week.push(post.blog_date);
   }
   const dates = weeks.map((week) => week.at(-1) ?? null);
   return {
     kind: "releases" as const,
-    label: "Stable Mac releases",
+    label: "Stable Mac releases", // i18n-ignore: English benchmark edition.
     name,
     weeks,
     active: dates.filter(Boolean).length,

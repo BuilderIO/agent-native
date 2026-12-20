@@ -45,7 +45,10 @@ import {
 import { DesignFidelity, PsdFidelity } from "./store-file-fidelity";
 import { groupReport } from "./store-group-report-data";
 import { Highlights } from "./store-highlights";
-import { InterfaceGallery } from "./store-interface-gallery";
+import {
+  InterfaceGallery,
+  publisherScreenshot,
+} from "./store-interface-gallery";
 import {
   publisherScreens,
   interfaceReferences,
@@ -1707,7 +1710,7 @@ const article = {
   samples: "Sample files",
   interface: "Interface comparison",
   options: "Top alternatives",
-  source: "Publisher screenshot",
+  source: publisherScreenshot,
   more: "Learn more about ",
   view: "See the ",
   workspace: " interface",

@@ -43,6 +43,7 @@ const copy = {
     "Only scores out of 100 count toward the overall grade. We leave out ungraded measures and show individual task times where available.",
   screens: "Interfaces",
   decoder: "PSD compatibility",
+  decoderScope: "PSD decoder only",
   decoded: "files decoded",
   related: "Related links",
   openCode: "A scripted conversation in a sample project.",
@@ -53,7 +54,7 @@ function Decoder() {
   return (
     <section id="performance" className={section}>
       <h2 className={heading}>{copy.decoder}</h2>
-      <p className={muted}>PSD decoder only</p>
+      <p className={muted}>{copy.decoderScope}</p>
       <p className="text-xl font-medium tabular-nums">
         {decoder.ok}/{decoder.files} {copy.decoded}
       </p>
@@ -171,7 +172,7 @@ function BenchmarkHero({ detail }: { detail: Detail }) {
       ? detail.images
       : [original, candidate].flatMap((app) => {
           if (!app) return [];
-          const shot = appScreenshots(app)[0];
+          const shot = appScreenshots(app).at(0);
           if (!shot) return [];
           const caption = app.id === "opencode" ? copy.openCode : copy.t3;
           return [

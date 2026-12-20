@@ -173,15 +173,19 @@ it("updates the ranking without inventing scores for apps with no weighted evide
 it("switches OpenPencil screenshots, captions and full-size links together", () => {
   const detail = benchmarkDetail("openpencil");
   if (detail?.kind !== "pair") throw Error("Missing OpenPencil report");
-  const slides = detail.images[1]?.slides;
-  const next = slides?.[1];
-  if (!next || !slides) throw Error("Missing the second OpenPencil screenshot");
+  const slides = detail.images.at(1)?.slides ?? [];
+  const next = slides.at(1);
+  if (!next) throw Error("Missing the second OpenPencil screenshot");
   expect(slides.length).toBeGreaterThanOrEqual(3);
   const view = show(<StoreBenchmarkDetail detail={detail} />);
-  const gallery = view.container.querySelectorAll("#interfaces figure")[1];
+  const gallery = view.container.querySelector(
+    "#interfaces figure:nth-of-type(2)",
+  );
   if (!gallery) throw Error("Missing screenshot gallery");
   const button = view.getByRole("button", { name: next.alt });
-  expect(gallery.querySelector("a")?.getAttribute("href")).toBe(slides[0]?.src);
+  expect(gallery.querySelector("a")?.getAttribute("href")).toBe(
+    slides.at(0)?.src,
+  );
   fireEvent.click(button);
   expect(button.getAttribute("aria-pressed")).toBe("true");
   expect(gallery.querySelector("a")?.getAttribute("href")).toBe(next.src);

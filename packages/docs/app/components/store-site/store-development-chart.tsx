@@ -230,6 +230,8 @@ export function Development({
       : { ...item, values: monthlyCounts(item, metric) },
   );
   const projects = charts.filter((item) => item.kind === "repository");
+  const soleProject =
+    projects.length === 1 && items.length > 1 ? projects.at(0) : undefined;
   const peak = Math.max(
     1,
     ...projects.flatMap(({ values }) => values.map(({ value }) => value)),
@@ -253,9 +255,7 @@ export function Development({
             >
               {[4, 3, 2, 1, 0].map((i) => (
                 <option value={i} key={i}>
-                  {projects.length === 1 && items.length > 1
-                    ? projects[0].name + " · "
-                    : ""}
+                  {soleProject ? soleProject.name + " · " : ""}
                   {text.metrics[i]}
                 </option>
               ))}
