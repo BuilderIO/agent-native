@@ -39,3 +39,18 @@ We dispatched a paste of 100 numbered paragraphs into an empty editor. The separ
 | StackEdit undo  | 187.62, 183.46, 171.90, 176.33, 180.84, 179.84 |
 | NoteCraft paste | 897.73, 530.85, 354.66, 596.39, 275.03, 383.99 |
 | NoteCraft undo  | 588.25, 642.66, 637.43, 423.58, 968.27, 917.64 |
+
+## Reading an event plan
+
+On December 20, 2026, we used [AppFlowy’s published event plan](https://appflowy.com/5fca8c8a-8126-428e-bb5e-0efeef22ab56/Event-Planning-SOP) in the web viewer (index-B1JdJRAd.js) and a Markdown recreation in StackEdit 5.15.4 Reader mode. Notion’s public template returned HTTP 429, leaving the three-way comparison open.
+
+On a shared M4 Max running macOS 27.2, Playwright 1.66.1 drove headless Chromium 159.0.8154.6 at 1440 × 900. Each timer included four wheel events of 550 pixels each, one frame after each of the first three, two after the last, and a check that the final feedback instruction or the title was fully visible and unobstructed. Neither viewer made network requests during timing. The layouts and verification costs differed. We kept the raw elapsed times without subtracting controls.
+
+After a warmup we alternated first viewer, starting with AppFlowy. We excluded attempts 4, 5 and 8 for unequal file reads, with swap-ins also affecting attempt 8. We retained both directions for each remaining pair.
+
+| App       | Task                            | Milliseconds in round order                    |
+| --------- | ------------------------------- | ---------------------------------------------- |
+| AppFlowy  | Scroll to the final instruction | 158.87, 180.75, 167.93, 161.42, 183.54, 182.4  |
+| AppFlowy  | Scroll back to the title        | 214.84, 201.67, 198.73, 198.95, 200.67, 198.59 |
+| StackEdit | Scroll to the final instruction | 145.74, 148.59, 150.12, 134.07, 148.75, 137.64 |
+| StackEdit | Scroll back to the title        | 129.09, 133.28, 133.42, 130.61, 134.37, 134.82 |

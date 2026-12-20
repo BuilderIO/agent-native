@@ -244,3 +244,20 @@ We clicked from Introduction to Architecture and back. Each destination had to m
 | PowerPoint back          | 58.227 | 82.413 | 41.872 |  62.115 | 45.937 | 41.961 |
 | DeckCraft back           | 99.240 | 49.181 | 83.401 | 100.231 | 49.120 | 92.713 |
 | Open Slide back          | 39.727 | 43.597 | 32.739 |  42.022 | 43.820 | 38.525 |
+
+## Keyboard selection
+
+On December 20, 2026, we opened [Microsoft’s Financial Sample](https://download.microsoft.com/download/1/4/E/14EDED28-6C58-4055-A65C-23B4DA81C4DE/Financial%20Sample.xlsx) in the [Excel web viewer](https://view.officeapps.live.com/op/embed.aspx?src=https%3A%2F%2Fdownload.microsoft.com%2Fdownload%2F1%2F4%2FE%2F14EDED28-6C58-4055-A65C-23B4DA81C4DE%2FFinancial%2520Sample.xlsx) and GridCraft web 0.20.0. The [Univer Sheets demo](https://office.univer.ai/playground/sheets/basic-via-preset) received the same 11,216 cell values through its API. Formatting and table metadata differed. GridCraft used 85% zoom. Microsoft’s server copy could not be checked byte for byte.
+
+Playwright 1.63.0 drove Chromium 153.0.8010.12 at 1440 × 920 on a shared M5 Pro. Excel reported frame versions 16.0.20813.42305 and 16.0.20424.15170. Univer loaded index-RqcwQCGc.js. We started just before Right Arrow from D10 or Down Arrow with Shift already held at E10. Timing ended when the first matching screenshot returned. E10 contained 1899 and E11 contained 1545. We checked the selection again after 135 ms outside the timer. GridCraft needed two captures in every retained trial and showed an extra range control. The others needed one capture. These results include polling overhead.
+
+After six warmups we kept four of 19 navigation starts and four of ten range starts. Two navigation rounds stopped early. We discarded whole rounds for a disk activity spread of at least 0.50 MB (eight navigation, five range), network events during a timed action (three navigation) or swap-ins anywhere in the round (two navigation, one range). Some requests ran between actions. The remaining orders were uneven. With E for Excel, G for GridCraft and U for Univer, navigation ran UGE, GUE, EUG, UEG and selection ran EGU, UGE, EUG, UEG. GridCraft never went first for range selection. Times below are rounded to five decimal places at most.
+
+| App             | Task                        | Milliseconds in round order            |
+| --------------- | --------------------------- | -------------------------------------- |
+| Microsoft Excel | Move from D10 to E10        | 17.96, 21.06379, 5.73208, 5.62221      |
+| Microsoft Excel | Extend the selection to E11 | 16.95, 17.97, 11.65092, 31.25383       |
+| GridCraft       | Move from D10 to E10        | 198.05, 202.34304, 198.9685, 197.21962 |
+| GridCraft       | Extend the selection to E11 | 255.41, 262.08, 256.91958, 256.78621   |
+| Univer Sheets   | Move from D10 to E10        | 41.45, 41.64337, 30.65313, 37.35446    |
+| Univer Sheets   | Extend the selection to E11 | 34.17, 26.78, 36.49675, 33.38508       |

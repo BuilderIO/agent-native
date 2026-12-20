@@ -121,6 +121,12 @@ export const publisherScreens: Partial<
 export const webScreens: Partial<
   Record<string, { src: string; alt: string; caption: string }>
 > = {
+  amplitude: {
+    src: "/store-preview/interfaces/web-amplitude.png",
+    alt: "Amplitude dashboard with five product categories and a table of average cart values", // i18n-ignore: English guide screenshot.
+    caption: // i18n-ignore: English guide screenshot.
+      "Digital content leads by purchases, while fashion has the highest average cart value in this sample.",
+  },
   capcut: {
     src: "/store-preview/interfaces/web-capcut.png",
     alt: "A mint-green title selected above a three-second text clip in CapCut", // i18n-ignore: English guide screenshot.

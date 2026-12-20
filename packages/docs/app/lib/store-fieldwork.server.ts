@@ -1710,7 +1710,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       {
         name: "Conductor",
         period: "2025–2026",
-        sources: [{ label: "Hacker News", counts: [19, 5, 10] }],
+        sources: [{ label: "Hacker News", counts: [21, 6, 11] }],
         takeaway:
           "Developers used Conductor to give each agent its own worktree and copy local settings into each workspace. Some had trouble with Docker ports or with changes that spanned several repositories.",
         href: "conductor.md",
@@ -2346,15 +2346,49 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       local: localOffice.excel,
+      scope:
+        "The web test timed two keyboard selections in an open sheet. Four rounds per task passed. Capturing the selection took two screenshots in GridCraft and one in the other viewers.",
       summary:
         "Excel and GridCraft **kept all eight formulas** in the saved workbook. Changing one seasonal count by ten raised the annual total from 478 to 488.",
       method:
-        "December 19, 2026 · We verified four of seven workbook downloads and four of six paste attempts in Excel for the web on an M4. We excluded missed inputs and interrupted automation. GridCraft 0.20.0 and Univer Sheets Core 1.6.3 ran on a shared M5 Pro. We paced the XLSX edits to avoid dropped digits. The paste check compared 54 copied cells in Excel and eight totals in Univer. It didn’t test file export. On December 20, six additional pairs in Univer Sheets 1.6.3 on an M2 Pro timed a scripted paste and a formula update until the canvas received the expected values. Totals rose by 80 on all 12 sheets. On December 20, WordCraft and GridCraft ran together on an M5 Pro. We kept seven of 13 completed pairs after excluding memory paging. Opening and editing ended at the first verified screenshot. Saving ended at local download completion. In a separate test on the shared M5 Pro, Univer ran alongside an audio editor. We verified pasted cells, formula results and undo at both table sizes.",
-      source: "office/README.md#local-saves-and-exports",
+        "December 20, 2026 · Shared M5 Pro · Chromium 153. We timed Right Arrow and Shift+Down until a screenshot showed the expected selection. We used Excel’s web viewer, GridCraft 0.20.0 and the Univer Sheets demo with the same values. We excluded interrupted rounds and rounds with uneven disk activity, network traffic during timing or memory paging. The remaining app orders were uneven. Loading and recalculation were outside the timers. December 19, 2026 · We verified four of seven workbook downloads and four of six paste attempts in Excel for the web on an M4. We excluded missed inputs and interrupted automation. GridCraft 0.20.0 and Univer Sheets Core 1.6.3 ran on a shared M5 Pro. We paced the XLSX edits to avoid dropped digits. The paste check compared 54 copied cells in Excel and eight totals in Univer. It didn’t test file export. On December 20, six additional pairs in Univer Sheets 1.6.3 on an M2 Pro timed a scripted paste and a formula update until the canvas received the expected values. Totals rose by 80 on all 12 sheets. On December 20, WordCraft and GridCraft ran together on an M5 Pro. We kept seven of 13 completed pairs after excluding memory paging. Opening and editing ended at the first verified screenshot. Saving ended at local download completion. In a separate test on the shared M5 Pro, Univer ran alongside an audio editor. We verified pasted cells, formula results and undo at both table sizes.",
+      source: "office/README.md#keyboard-selection",
       runs: [
+        {
+          app: "Univer Sheets",
+          tasks: [
+            {
+              task: "Move from D10 to E10",
+              ms: [
+                41.45, 41.64337499999965, 30.653125000000728,
+                37.354458000001614,
+              ],
+              attempts: 19,
+            },
+            {
+              task: "Extend the selection to E11",
+              ms: [34.17, 26.78, 36.49674999999843, 33.38508400000137],
+              attempts: 10,
+            },
+          ],
+        },
+
         {
           app: "Microsoft Excel",
           tasks: [
+            {
+              task: "Move from D10 to E10",
+              ms: [
+                17.96, 21.06379200000083, 5.7320829999989655, 5.622209000001021,
+              ],
+              attempts: 19,
+            },
+            {
+              task: "Extend the selection to E11",
+              ms: [16.95, 17.97, 11.650916999999026, 31.253834000002826],
+              attempts: 10,
+            },
+
             {
               task: "Change C6 and download a workbook copy",
               attempts: 7,
@@ -2370,6 +2404,20 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           app: "GridCraft",
           tasks: [
+            {
+              task: "Move from D10 to E10",
+              ms: [
+                198.05, 202.34304200000042, 198.96849999999904,
+                197.2196249999979,
+              ],
+              attempts: 19,
+            },
+            {
+              task: "Extend the selection to E11",
+              ms: [255.41, 262.08, 256.91958399999567, 256.78620900000533],
+              attempts: 10,
+            },
+
             {
               task: "Change one cell and save an XLSX",
               attempts: 4,
@@ -3424,15 +3472,28 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
     },
     trial: {
+      metric: "Photo panning speed",
+      scope:
+        "We moved an already loaded image 120 pixels left and back. The viewers used different pictures and zoom levels. These times cover panning only.",
       summary:
-        "The optional Rank sharpness mod for Immich **put the sharper photo first** without changing the selection. It ranked supplied photos, so duplicate detection remains untested.",
+        "Immich **settled sooner in all six pairs** in both directions. Separately, the Rank sharpness mod put the sharper photo first in a simulated row.",
       method:
-        "19 December 2026 · M4 Max · Chrome 159. Isolated mod test at revision 9f5baf3. We timed the menu click to the first rank badge in a simulated row with two photos and one unreadable image. Five runs excluded startup and the Immich server. Separately, on December 20 we opened two wallpapers in a public Google Photos album six times on a shared M5 Pro. We verified the decoded viewer images against the warmup. The Immich demo required sign-in.",
-      source: "visual/README.md",
+        "December 20, 2026 · Shared M5 Pro · Chromium 156. We timed each pointer move until the picture held its expected position for three consecutive frames. We kept six of eight rounds, alternating the first viewer. We excluded two for background requests. Google Photos used 1.33× zoom and Immich used 2× on a public share. Zooming, loading and the checks after release were outside the timer. December 19, 2026 · M4 Max · Chrome 159. Isolated mod test at revision 9f5baf3. We timed the menu click to the first rank badge in a simulated row with two photos and one unreadable image. Five runs excluded startup and the Immich server. Separately, on December 20 we opened two wallpapers in a public Google Photos album six times on a shared M5 Pro. We verified the decoded viewer images against the warmup. The earlier Immich demo required sign-in.",
+      source: "visual/README.md#panning-a-photo",
       runs: [
         {
           app: "Google Photos",
           tasks: [
+            {
+              task: "Pan left 120 pixels",
+              ms: [51.2, 51.2, 51.4, 50, 50, 50.1],
+              attempts: 8,
+            },
+            {
+              task: "Pan back to center",
+              ms: [48.9, 50, 50, 48.9, 50, 50],
+              attempts: 8,
+            },
             {
               task: "Open a wallpaper in the shared album",
               ms: [516.4, 515, 515.4, 516.4, 517.1, 514.6],
@@ -3440,6 +3501,21 @@ const reports: Partial<Record<string, Fieldwork>> = {
             {
               task: "Show the next wallpaper",
               ms: [345.6, 347.5, 330.7, 340.6, 341.1, 342.2],
+            },
+          ],
+        },
+        {
+          app: "Immich",
+          tasks: [
+            {
+              task: "Pan left 120 pixels",
+              ms: [32.8, 27.1, 29.6, 21, 20.6, 30],
+              attempts: 8,
+            },
+            {
+              task: "Pan back to center",
+              ms: [26.4, 20.3, 38.7, 34.5, 23.3, 35.6],
+              attempts: 8,
             },
           ],
         },
@@ -4330,15 +4406,60 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
     },
     trial: {
+      scope:
+        "We dragged the pointer 120 pixels and restored the fitted view in four web apps. Five of 12 rounds passed. Momentum and menus affected the timings.",
+      metric: "Canvas navigation speed",
       summary:
-        "Mermaid and Graphviz **sent each branch to the correct destination**. Mermaid used four lines of text. The Graphviz source also specified rounded boxes and a left-to-right layout.",
+        "All four tools **restored the original view**. The same drag moved the diagram 108 pixels in drawDB, 120 in Mermaid and Graphviz, and 148 to 152 in Lucidchart.",
       method:
-        "December 19, 2026 · Apple M4 Max · Chromium 159 · Three runs per web editor under heavy, uncontrolled background load. We timed source entry until the SVG contained four nodes and both branch labels. This includes editor delays and ends before we check the final picture. We used Mermaid Live Editor 13.0.0 and Graphviz Online (script fingerprint 632895d71a98). Lucidchart required sign-in. The task covered flowcharts, so we left out drawDB, a database editor.",
-      source: "db/README.md",
+        "December 20, 2026 · Shared M4 Max · Chromium 159. We recreated the three entities and two relationships from a public Lucidchart example. We timed a ten-step drag and each app’s fit command until movement settled. Lucidchart and drawDB required a menu. Paging and disk reads ruled out seven whole rounds, leaving uneven app order. The separate flowchart tests below measured editing. December 19, 2026 · Apple M4 Max · Chromium 159 · Three runs per web editor under heavy, uncontrolled background load. We timed source entry until the SVG contained four nodes and both branch labels. This includes editor delays and ends before we check the final picture. We used Mermaid Live Editor 13.0.0 and Graphviz Online (script fingerprint 632895d71a98). Editing in Lucidchart required sign-in. The task covered flowcharts, so we left out drawDB, a database editor.",
+      source: "db/README.md#canvas-navigation",
       runs: [
+        {
+          app: "Lucidchart",
+          tasks: [
+            {
+              task: "Drag the canvas 120 pixels left",
+              ms: [338.23, 320.89, 334.96, 337.07, 322.25],
+              attempts: 12,
+            },
+            {
+              task: "Fit the diagram back into view",
+              ms: [588.84, 591.33, 593.28, 589.69, 588.77],
+              attempts: 12,
+            },
+          ],
+        },
+        {
+          app: "drawDB",
+          tasks: [
+            {
+              task: "Drag the canvas 120 pixels left",
+              ms: [239.74, 239.4, 238.75, 239.86, 251.94],
+              attempts: 12,
+            },
+            {
+              task: "Fit the diagram back into view",
+              ms: [318.24, 317.33, 301.93, 317.85, 309.81],
+              attempts: 12,
+            },
+          ],
+        },
+
         {
           app: "Mermaid Live Editor",
           tasks: [
+            {
+              task: "Drag the canvas 120 pixels left",
+              ms: [221.01, 221.33, 221.23, 222.9, 233.21],
+              attempts: 12,
+            },
+            {
+              task: "Fit the diagram back into view",
+              ms: [64.03, 67.52, 65.36, 67.26, 57.99],
+              attempts: 12,
+            },
+
             {
               task: "Render a Mermaid flowchart",
               ms: [31, 28, 27],
@@ -4348,6 +4469,17 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           app: "Graphviz Online",
           tasks: [
+            {
+              task: "Drag the canvas 120 pixels left",
+              ms: [235.25, 223.75, 222.67, 223.86, 221.75],
+              attempts: 12,
+            },
+            {
+              task: "Fit the diagram back into view",
+              ms: [40.64, 48.17, 51.26, 49.83, 42.27],
+              attempts: 12,
+            },
+
             {
               task: "Render a DOT flowchart",
               ms: [1528, 1523, 1529],
@@ -4752,14 +4884,41 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "StackEdit **previews a checklist as you type**, showing how headings, bold text and bullets will look before you share the note.",
+        "AppFlowy and StackEdit both **showed the final instruction** after four scrolls and returned to the title. We could not verify this task in Notion.",
       method:
-        "Dec 19, 2026 (Pacific), Mac M4, macOS 27.2. StackEdit web 5.15.4 ran outside Agent-Native in headless Chromium 159.0.8154.6. Five fresh browser contexts under uncontrolled shared system load. After load, the timer ran from clicking the editor through selecting and clearing the welcome text, a synthetic paste and visibility of the preview heading, bold time and last bullet. The Notion and Typora guides share this series. Times include automation overhead. On December 20 we timed a 100-paragraph paste and five undos in six fresh sessions each. Copying the result for verification took a substantial part of the time. Background disk scans overlapped these tests.",
-      source: "notes/README.md",
+        "December 20, 2026 · Shared M4 Max · Chromium 159. We read the same event plan in AppFlowy’s public web viewer and StackEdit Reader mode. Each timer included four scrolls, frame waits and a check that the target text was visible. Six of nine rounds passed. We excluded three for uneven disk reads or paging. The public Notion page blocked automated access. Dec 19, 2026 (Pacific), Mac M4, macOS 27.2. StackEdit web 5.15.4 ran outside Agent-Native in headless Chromium 159.0.8154.6. Five fresh browser contexts under uncontrolled shared system load. After load, the timer ran from clicking the editor through selecting and clearing the welcome text, a synthetic paste and visibility of the preview heading, bold time and last bullet. The Notion and Typora guides share this series. Times include automation overhead. On December 20 we timed a 100-paragraph paste and five undos in six fresh sessions each. Copying the result for verification took a substantial part of the time. Background disk scans overlapped these tests.",
+      source: "notes/README.md#reading-an-event-plan",
       runs: [
+        {
+          app: "AppFlowy",
+          tasks: [
+            {
+              task: "Scroll to the final instruction",
+              ms: [158.87, 180.75, 167.93, 161.42, 183.54, 182.4],
+              attempts: 9,
+            },
+            {
+              task: "Scroll back to the title",
+              ms: [214.84, 201.67, 198.73, 198.95, 200.67, 198.59],
+              attempts: 9,
+            },
+          ],
+        },
+
         {
           app: "StackEdit",
           tasks: [
+            {
+              task: "Scroll to the final instruction",
+              ms: [145.74, 148.59, 150.12, 134.07, 148.75, 137.64],
+              attempts: 9,
+            },
+            {
+              task: "Scroll back to the title",
+              ms: [129.09, 133.28, 133.42, 130.61, 134.37, 134.82],
+              attempts: 9,
+            },
+
             {
               task: "Paste and verify 100 paragraphs",
               ms: [125.05, 128.59, 128.24, 128.3, 128.46, 127.94],
@@ -5980,11 +6139,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [2, 5, 7],
+            counts: [3, 7, 12],
           },
         ],
         takeaway:
-          "Desktop users said that entering notes with a **keypad or MIDI keyboard** became fast with practice. Some found it difficult to make changes across measures.",
+          "Musicians liked **entering notes with a keypad or MIDI keyboard** and extracting individual parts from an orchestral score. Some had trouble editing across measures or moving scores between apps with MusicXML.",
         href: "sibelius.md",
       },
       {
@@ -6114,11 +6273,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [9, 5, 8],
+            counts: [10, 11, 11],
           },
         ],
         takeaway:
-          "Users valued **modeling mechanical parts that move together** and preparing models for printing. Some found a personal license hard to justify or struggled to run the software outside Windows.",
+          "Users valued **modeling parts that move together** and preparing them for printing. Others struggled to round edges reliably or manage large assemblies with teammates.",
         href: "solidworks.md",
       },
       {
