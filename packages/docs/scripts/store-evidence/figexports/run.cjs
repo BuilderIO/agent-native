@@ -1,6 +1,6 @@
 const fs = require("fs"),
   { chromium } = require("playwright-core"),
-  out = (process.env.FIGEXPORTS_DIR || __dirname) + "/",
+  out = (process.argv[4] || __dirname) + "/",
   source = fs.readFileSync(out + "Figma/shop.svg", "base64");
 (async () => {
   const ctx = await chromium.launchPersistentContext("", {
