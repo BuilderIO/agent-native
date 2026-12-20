@@ -1,13 +1,26 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
+import { parseArgs } from "node:util";
 
 // Boot official PhotoCraft 0.24.6 web build (extracted launcher package) in headless Chromium.
 // Serve the extracted official build on 127.0.0.1 and reject external requests.
 import { chromium } from "playwright-core";
 
-const DIR = path.resolve(process.env.PHOTOCRAFT_DIR);
-const EXE = process.env.CHROMIUM_EXECUTABLE;
+const { values, positionals } = parseArgs({
+  options: {
+    photocraft: { type: "string" },
+    chromium: { type: "string" },
+    debug: { type: "boolean" },
+  },
+  allowPositionals: true,
+});
+if (!values.photocraft)
+  throw new Error("Supply --photocraft /path/to/web-release");
+const DIR = path.resolve(values.photocraft);
+if (!fs.existsSync(path.join(DIR, "index.html")))
+  throw new Error("Missing PhotoCraft index.html");
+const EXE = values.chromium;
 const MIME = {
   ".html": "text/html",
   ".js": "text/javascript",
@@ -45,7 +58,7 @@ const browser = await chromium.launch({
   headless: true,
   args: [],
 });
-const names = process.argv.slice(2);
+const names = positionals;
 async function run(id) {
   const page = await browser.newPage({
     viewport: { width: 1440, height: 980 },
@@ -72,13 +85,13 @@ async function run(id) {
 
     await page.keyboard.press("Control+Shift+n");
     await page.waitForTimeout(320);
-    if (process.env.DEBUG)
+    if (values.debug)
       await page.screenshot({ path: "handoff/shots/" + id + "-new.png" });
     await page.keyboard.press("Control+a");
     await page.keyboard.type("Handoff");
     await page.keyboard.press("Enter");
     await page.waitForTimeout(450);
-    if (process.env.DEBUG)
+    if (values.debug)
       await page.screenshot({ path: "handoff/shots/" + id + "-after.png" });
     const ready = page
       .waitForEvent("download", { timeout: 4500 })

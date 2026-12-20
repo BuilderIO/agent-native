@@ -29,7 +29,7 @@ for name in slots circle-text gold-preview; do
   curl -fL "https://media.githubusercontent.com/media/open-pencil/open-pencil/$ref/tests/fixtures/$name.fig" -o "$name.fig"
 done
 curl -fL "https://raw.githubusercontent.com/open-pencil/open-pencil/$ref/public/demo.fig" -o demo.fig
-node run.cjs /path/to/stock slots.fig circle-text.fig demo.fig gold-preview.fig
+node run.cjs --trials 9 /path/to/stock slots.fig circle-text.fig demo.fig gold-preview.fig
 python3 summarize.py results.json
 unzip -p circle-text.fig thumbnail.png > circle-source.png
 node capture.cjs /path/to/stock circle-text.fig

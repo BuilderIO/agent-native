@@ -1,13 +1,25 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
+import { parseArgs } from "node:util";
 
 // Boot official PhotoCraft 0.24.6 web build (extracted launcher package) in headless Chromium.
 // Serve the extracted official build on 127.0.0.1 and reject external requests.
 import { chromium } from "playwright-core";
 
-const DIR = path.resolve(process.env.PHOTOCRAFT_DIR);
-const EXE = process.env.CHROMIUM_EXECUTABLE;
+const { values, positionals } = parseArgs({
+  options: {
+    photocraft: { type: "string" },
+    chromium: { type: "string" },
+  },
+  allowPositionals: true,
+});
+if (!values.photocraft)
+  throw new Error("Supply --photocraft /path/to/web-release");
+const DIR = path.resolve(values.photocraft);
+if (!fs.existsSync(path.join(DIR, "index.html")))
+  throw new Error("Missing PhotoCraft index.html");
+const EXE = values.chromium;
 const MIME = {
   ".html": "text/html",
   ".js": "text/javascript",
@@ -165,7 +177,7 @@ async function trial(i) {
   }
 }
 try {
-  for (let i = 0; i < Number(process.argv[2] || 6); i++) await trial(i);
+  for (let i = 0; i < Number(positionals[0] || 6); i++) await trial(i);
 } finally {
   await browser.close();
   server.close();

@@ -9,8 +9,8 @@
   {
     "url": "https://news.ycombinator.com/item?id=50358710",
     "date": "2026-11-03",
-    "sentiment": "positive",
     "topic": "Migration from Figma over MCP restrictions",
-    "summary": "The commenter reports switching to it after Figma restricted its MCP server for free accounts, indicating first-hand adoption as an alternative."
+    "summary": "The commenter reports switching to it after Figma restricted its MCP server for free accounts, indicating first-hand adoption as an alternative.",
+    "excluded": "Reported a switch without evaluating OpenPencil."
   }
 ]

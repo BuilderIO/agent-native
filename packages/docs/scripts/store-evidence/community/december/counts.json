@@ -1,7 +1,10 @@
 {
-  "compositor": {},
+  "compositor": {
+    "github": [0, 1, 7]
+  },
   "openpencil": {
-    "hn": [2, 0, 0]
+    "hn": [1, 0, 0],
+    "osd": [0, 0, 1]
   },
   "photocraft": {
     "hn": [17, 3, 8],
@@ -12,11 +15,13 @@
     "reddit": [25, 3, 13]
   },
   "figcraft": {
-    "reddit": [15, 5, 5]
+    "reddit": [15, 5, 5],
+    "youtube": [0, 2, 0]
   },
   "figma": {
     "hn": [16, 7, 21],
-    "reddit": [16, 6, 19]
+    "reddit": [16, 6, 19],
+    "trustpilot": [4, 11, 33]
   },
   "miro": {
     "hn": [22, 12, 11],

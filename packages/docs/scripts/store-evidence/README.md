@@ -1,6 +1,6 @@
 # How we check Store comparisons
 
-December 19, 2026 · [Diagram benchmark](#diagram-benchmark) · [Prompt](#one-prompt-two-diagrams) · [Feature checks](#feature-checks)
+December 19, 2026 · [Diagram benchmark](#diagram-benchmark) · [Prompt](#one-prompt-two-diagrams) · [Feature checks](#feature-checks) · [Workflow tests and community feedback](fieldwork/README.md) · [Scorecards](#reading-the-alternatives-scorecards)
 
 A check indicates support confirmed by an official reference or a hands-on result. Expand a feature on the site for the evidence. A mod gets its own link. A partial result names the limitation. Unknown means we could not confirm support. We do not treat missing evidence as a failure.
 
@@ -13,7 +13,7 @@ December 2026. These are qualitative judgments from an AI-assisted review of the
 - **PSD fidelity · B.** Twelve of 22 comparable PNG pairs matched exactly. Five had only small channel shifts. Some patterns and adjustments changed visibly. [Inspect the individual files](psd-import/README.md).
 - **Performance · C.** Both completed the [large edit](psd-import/workflow/README.md). We waited about four seconds longer on the browser path. The desktop script and browser automation include different overhead. This grade applies to that task only.
 
-[Forum sentiment](community/december/README.md#how-the-sentiment-index-works) is a separate sample index. Its denominator is the selected reports. It cannot measure the share of satisfied customers.
+[Community sentiment](community/december/README.md#reading-the-pooled-counts) is a separate sample index. Its denominator is the selected reports. It cannot measure the share of satisfied customers.
 
 ## File compatibility and performance
 
@@ -107,12 +107,17 @@ Start with the reader’s decision. For a named pair, explain the practical trad
 
 ## How we grade FigCraft
 
-December 2026. The letters use the same editorial scale as PhotoCraft. They describe the tasks below. We keep file measurements and forum feedback separate.
+December 2026. We grade the work a designer would need to repeat after switching from Figma. The letters are editorial judgments. A means little friction, B means useful with specific gaps, C means a substantial compromise and D means the task was blocked. A minus marks a narrow test. A dash means there’s too little comparable evidence to grade.
 
-- **Interface · A−.** In the same music player design we could find the frame, artwork and labels in the layer tree. This is a narrow comparison of navigation. It does not measure learning time.
-- **Features · B.** Auto layout and component overrides survived saving and reopening. A designer who depends on shared team libraries still needs to check their publishing workflow. The browser build could publish a component but could not add a library from another file.
-- **File compatibility.** Both importers opened 25 files. For each of the 21 comparable previews, we counted pixels within 16 levels per RGB channel, then took the median across files. A high match can hide a missing detail. The [file results](fig-files/README.md) do not establish that every layer stays editable.
+- **Interface · A−.** We could locate frames, artwork and text in both layer trees. We didn’t measure how long a new user takes to learn either editor.
+- **Features · B.** Auto layout and component overrides survived saving and reopening. The browser build could publish a component but couldn’t add a library from another file.
+- **.fig import accuracy · B.** FigCraft opened all 25 files. We counted a pixel as matching when each RGB channel was within 16 levels of the saved preview. The median pixel match was 98.38% across 21 [comparable previews](fig-files/README.md), but four differed by more than 5% and curved lettering changed visibly. Embedded previews can be stale. A visual match alone doesn’t establish layer editability.
+- **Export speed · A−.** Across 28 measured [exports](figexports/README.md), the medians were 63 ms for SVG, 61 ms for PDF, 56 ms for JPEG and 116 ms for PNG. We graded the short wait on one design, from activating Export to seeing the file on disk. All three ran in visible Chrome windows. Figma ran online and both alternatives ran locally. Input methods, file detection and encoding differed. This narrow test cannot establish overall editor speed or visual fidelity.
 
 ## Reading the alternatives scorecards
 
-The fraction counts rows marked Supported in the feature table. Every row has the same weight. We show unknowns separately so sparse documentation is visible. Partial support and optional mods have their own labels in the table. The task beside each app is an editorial recommendation. A specialized editor may be the best choice even when it covers fewer rows.
+Each bar links to its evidence. We don’t combine the measures into an overall winner.
+
+- **Features** show the fraction of listed tasks with full support. Every row counts once. Partial support, optional mods and unverified features stay outside the numerator. Unverified counts appear separately because a gap in documentation can lower the fraction.
+- **Performance** shows median elapsed time for the first task in the published order with at least three readings per product. Shorter is faster on that task. The longest time fills the scale. The [editor save test](editors/save/README.md) used commands for both VS Code editions and shortcuts for the other editors. Compare within each input group. Background activity, build versions and automation can affect timings.
+- **Sentiment** pools the reports shown for each product. Positive counts as one point, mixed as half and negative as zero. We divide by the number of reports, multiply by 100 and round to the nearest whole number. We withhold the score for fewer than 20 reports or when every report comes from an issue tracker. Read the [selection criteria and exclusions](fieldwork/README.md#community-feedback) and the [separate sample for design, whiteboard and code editors](community/december/README.md#reading-the-pooled-counts). The sources and discussions vary. These numbers describe the sample and can’t establish which product users prefer overall.

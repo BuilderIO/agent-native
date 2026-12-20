@@ -1,0 +1,67 @@
+import http from "node:http";
+import { chromium } from "playwright";
+import fs from "node:fs";
+import path from "node:path";
+export const launch = () =>
+  chromium.launch({
+    channel: "chrome",
+    headless: true,
+    env: { ...process.env, TMPDIR: path.resolve(".tmp") },
+  });
+export async function open(browser, id) {
+  const base = path.resolve(
+    "builds",
+    id,
+    id.endsWith("craft")
+      ? fs.readdirSync("builds/" + id).find((x) => x.startsWith(id + "-web"))
+      : "",
+  );
+  let p = await browser.newPage({
+    viewport: { width: 1440, height: 920 },
+    deviceScaleFactor: 1.5,
+    locale: "en-US",
+    serviceWorkers: "block",
+  });
+  p.setDefaultTimeout(4500);
+  const server = http.createServer((req, res) => {
+    let u = new URL(req.url, "http://localhost"),
+      file = path.resolve(
+        base,
+        "." + decodeURIComponent(u.pathname) + (u.pathname.endsWith("/") ? "index.html" : ""),
+      );
+    if (!file.startsWith(base + "/") || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
+      res.writeHead(404);
+      res.end();
+      return;
+    }
+    res.writeHead(200, {
+      "Content-Type":
+        {
+          ".html": "text/html; charset=utf-8",
+          ".wasm": "application/wasm",
+          ".js": "application/javascript",
+          ".mjs": "application/javascript",
+          ".css": "text/css",
+          ".json": "application/json",
+          ".svg": "image/svg+xml",
+        }[path.extname(file)] || "application/octet-stream",
+      "Cross-Origin-Opener-Policy": "same-origin",
+      "Cross-Origin-Embedder-Policy": "require-corp",
+    });
+    fs.createReadStream(file).pipe(res);
+  });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  p.on("close", () => server.close());
+  let origin = "http://127.0.0.1:" + server.address().port;
+  await p.route("**/*", (r) =>
+    r
+      .request()
+      .url()
+      .startsWith(origin + "/")
+      ? r.continue()
+      : r.abort(),
+  );
+  p.on("pageerror", (e) => console.log(id, e.message.slice(0, 140)));
+  await p.goto(origin);
+  return p;
+}

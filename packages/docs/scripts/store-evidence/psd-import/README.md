@@ -19,11 +19,11 @@ The [results](metrics.json) show each file separately. To avoid counting invisib
 
 ## Repeat the import checks
 
-Use a fresh copy of this directory. Close any documents with the same filenames. Install Python 3 with Pillow and NumPy, and Node.js with playwright-core. Set PHOTOCRAFT_DIR to the directory containing the extracted official web release’s index.html. Set CHROMIUM_EXECUTABLE to the Chromium executable path. The web harness uses a new browser profile and only serves the editor on loopback.
+Use a fresh copy of this directory. Close any documents with the same filenames. Install Python 3 with Pillow and NumPy, and Node.js with playwright-core. Pass the directory containing the extracted official web release’s index.html with `--photocraft`. Install Chromium with `npx playwright-core install chromium` or pass `--chromium /path/to/chromium` to use a specific executable. The web harness uses a new browser profile and only serves the editor on loopback.
 
 1. Run `python3 get-samples.py` to download the 26 pinned PSDs and check their SHA-256 values.
 2. Run `reference.jsx` from File → Scripts → Browse in Photoshop. It opens and closes each file without saving changes to the original and writes PNGs for the 8-bit inputs.
-3. Run `node open.mjs $(node -p "require('./sources.json').map(row=>row.id).join(' ')")` to open each file in a new PhotoCraft page, capture the editor and use Quick Export as PNG.
+3. Run `node open.mjs --photocraft /path/to/web-release $(node -p "require('./sources.json').map(row=>row.id).join(' ')")` to open each file in a new PhotoCraft page, capture the editor and use Quick Export as PNG.
 4. Run `python3 compare.py` to generate per-file counts and difference images. Inspect the saved screenshots if the browser misses a shortcut.
 
 ## A larger file
@@ -39,7 +39,7 @@ Open measured the time from requesting the PSD until the active layer was availa
 
 For PNG, Photoshop used compression 6 and PhotoCraft used Quick Export. For JPEG, Photoshop used quality 10 of 12 and PhotoCraft used its default 85 of 100. We measured from invoking the save or confirming the export to a file saved on disk. The browser JPEG dialog may prepare a preview before the click. Output sizes differ and so do the codecs and settings. Read these as observations of two workflows, not direct measures of engine speed.
 
-To rerun, make an empty copy of the scripts and download the JPEG. Run make-mountain.jsx and then heavy.jsx in Photoshop. Run `mkdir -p web shots` and `node web-heavy.mjs 6` with the same browser setup as above. Run `python3 make-report.py` to verify the output files and compute medians. The browser script uses specific keyboard shortcuts and click positions for the English version at 1560 × 1020.
+To rerun, make an empty copy of the scripts and download the JPEG. Run make-mountain.jsx and then heavy.jsx in Photoshop. Run `mkdir -p web shots` and `node web-heavy.mjs --photocraft /path/to/web-release 6` with the same browser setup as above. Run `python3 make-report.py` to verify the output files and compute medians. The browser script uses specific keyboard shortcuts and click positions for the English version at 1560 × 1020.
 
 [Photoshop trials](large-adobe.tsv) · [PhotoCraft trials](large-web.jsonl) · [Summary](large.json)
 

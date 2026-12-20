@@ -7,6 +7,13 @@ root = Path(__file__).parent
 def read(file):
     return json.loads((root/file).read_text())
 reddit = read("reddit/reports.json") + read("reddit/other.json")
+additional = read("additional.json")
+sites = {
+    "youtube": ("YouTube", "https://www.youtube.com/watch?"),
+    "trustpilot": ("Trustpilot", "https://www.trustpilot.com/reviews/"),
+    "osd": ("Open Source Design", "https://discourse.opensourcedesign.net/t/"),
+    "github": ("GitHub", "https://github.com/robbietilton/Compositor/issues/"),
+}
 result = {}
 names = {"compositor":"Compositor","openpencil":"OpenPencil","photocraft":"PhotoCraft","photoshop":"Photoshop","figcraft":"FigCraft","figma":"Figma","miro":"Miro","mermaid":"Mermaid","excalidraw":"Excalidraw","vscode":"VS Code","code-server":"code-server","lapce":"Lapce","codeedit":"CodeEdit","zed":"Zed"}
 for app,name in names.items():
@@ -24,7 +31,13 @@ for app,name in names.items():
     rd = [r for r in reddit if r["app"]==app]
     result[app] = {}
     lines = ["# "+name+" · December 2026", "", "[How we selected these reports](README.md)", ""]
-    for key,label,rows in [("hn","Hacker News",hn),("reddit","Reddit",rd)]:
+    groups = [("hn","Hacker News",hn),("reddit","Reddit",rd)]
+    for key,(label,prefix) in sites.items():
+        extra = [r for r in additional if r["product"] == name and r["source"] == label]
+        if extra:
+            assert all(r["url"].startswith(prefix) for r in extra)
+            groups.append((key,label,extra))
+    for key,label,rows in groups:
         lines += ["## "+label,""]
         if not rows:
             lines += ["Too few firsthand reports for a breakdown."]
@@ -52,11 +65,12 @@ for app,name in names.items():
         for row in rows:
             date=row.get("date","")[:10]
             source=(date or "Discussion")+" · "+row["sentiment"]
-            assert row["url"].startswith(("https://news.ycombinator.com/","https://www.reddit.com/","https://reddit.com/"))
+            assert key in sites or row["url"].startswith(("https://news.ycombinator.com/","https://www.reddit.com/","https://reddit.com/"))
             context = " (" + row["context"] + ")" if row.get("context") else ""
             lines += [f"- [{source}]({row['url']}) · {row['summary']}{context}"]
         lines += [""]
     if app == "miro":
         lines += ["[More workshop experiences from r/agile](reddit/miro-workshops.md) · Separate sample, excluded from the chart.",""]
     (root/(app+".md")).write_text("\n".join(lines))
+assert sum(sum(group.get(k, [])) for group in result.values() for k in sites) == len(additional)
 (root/"counts.json").write_text(json.dumps(result,indent=2)+"\n")

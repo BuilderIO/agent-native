@@ -1,0 +1,64 @@
+{
+  "app": "single",
+  "id": "1",
+  "browser": "156.0.8078.4",
+  "date": "2026-12-20T01:12:35.779Z",
+  "ms": {
+    "ready": 400.57033300000006,
+    "import": 1915.864625,
+    "open": 177.0038330000002,
+    "caption": 164.18912499999988,
+    "mp4": 4997.099249999999,
+    "mov": 4181.224833
+  },
+  "import": {
+    "errors": [],
+    "items": [900011],
+    "paths": ["/files/Palette.mp4"]
+  },
+  "project": {
+    "migrated": false,
+    "missingMedia": 0,
+    "path": "/projects/Palette-edited.fcproj",
+    "schemaVersion": 19
+  },
+  "edit": null,
+  "mp4": {
+    "done": 96,
+    "etaSeconds": null,
+    "finished": true,
+    "id": 1,
+    "label": "Export Palette.mp4",
+    "offlineMedia": [],
+    "progress": 1,
+    "result": {
+      "bytes": 1093930,
+      "encoder": "software",
+      "frames": 96,
+      "path": "/exports/Palette.mp4",
+      "render_fps": 20.123676763441985,
+      "seconds": 4.7705
+    },
+    "status": "Done in 4.8s",
+    "total": 96
+  },
+  "mov": {
+    "done": 96,
+    "etaSeconds": null,
+    "finished": true,
+    "id": 2,
+    "label": "Export Palette.mov",
+    "offlineMedia": [],
+    "progress": 1,
+    "result": {
+      "bytes": 2038865,
+      "encoder": "software",
+      "frames": 96,
+      "path": "/exports/Palette.mov",
+      "render_fps": 24.548034878666225,
+      "seconds": 3.9107
+    },
+    "status": "Done in 3.9s",
+    "total": 96
+  }
+}

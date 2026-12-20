@@ -1,13 +1,12 @@
 // npm install playwright-core@1.63.0 monaco-editor@0.52.2 && npx playwright-core install chromium
-// node run.cjs > results.json
+// node run.cjs [path/to/monaco-editor] > results.json
 const fs = require("node:fs"),
   os = require("node:os"),
   path = require("node:path");
-const pw = process.env.PLAYWRIGHT_CORE || "playwright-core";
-const { chromium } = require(pw);
-const base =
-  process.env.MONACO_DIR ||
-  path.dirname(require.resolve("monaco-editor/package.json"));
+const { chromium } = require("playwright-core");
+const base = process.argv[2]
+  ? path.resolve(process.argv[2])
+  : path.dirname(require.resolve("monaco-editor/package.json"));
 const sizes = [1, 10, 50];
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "textbench-"));
 (async () => {

@@ -1,7 +1,17 @@
 const fs = require("fs"),
   path = require("path"),
   { chromium } = require("playwright-core");
-const root = path.resolve(process.argv[2]);
+const { values, positionals } = require("node:util").parseArgs({
+  options: { trials: { type: "string", default: "9" } },
+  allowPositionals: true,
+});
+const trials = Number(values.trials);
+if (!Number.isSafeInteger(trials) || trials < 1 || positionals.length < 2) {
+  throw new Error(
+    "Usage: node run.cjs [--trials N] stock-directory file.fig ...",
+  );
+}
+const root = path.resolve(positionals[0]);
 require("esbuild").buildSync({
   entryPoints: ["entry.js"],
   bundle: true,
@@ -50,7 +60,7 @@ require("esbuild").buildSync({
       cpu: require("os").cpus()[0].model,
       files: [],
     };
-    for (const file of process.argv.slice(3)) {
+    for (const file of positionals.slice(1)) {
       const bytes = fs.readFileSync(file);
       const row = {
         name: path.basename(file),
@@ -62,7 +72,7 @@ require("esbuild").buildSync({
         trials: [],
       };
       report.files.push(row);
-      for (let i = 0; i < Number(process.env.TRIALS || 9); i++) {
+      for (let i = 0; i < trials; i++) {
         await p.goto("https://fixture.invalid/index.html?control");
         await p.waitForFunction(() => window.figcraft?.request);
         await p.evaluate(() => {

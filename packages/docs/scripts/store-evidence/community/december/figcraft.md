@@ -39,3 +39,10 @@ The [largest discussion](https://www.reddit.com/r/ArtCraftAI/comments/1xw3ttf/co
 - [2026-12-05 · positive](https://www.reddit.com/r/ArtCraftAI/comments/1ydhswy/comment/19toavr4ziqo0/) · Reported doing the same agent-assisted interface redesign work at their own workplace and finding it great.
 - [2026-12-05 · positive](https://www.reddit.com/r/ArtCraftAI/comments/1ydhswy/what_a_time_to_be_alive/) · Downloaded FigCraft, connected an agent through MCP, and reported finally feeling like they had a true designer working with them.
 - [2026-12-07 · positive](https://www.reddit.com/r/ArtCraftAI/comments/1yerbex/comment/19tqrqetrpeqr/) · Produced a simple-to-medium complexity wireframe in FigCraft that imported back into the original design tool.
+
+## YouTube
+
+0 positive · 2 mixed · 0 negative
+
+- [2026-10-13 · mixed](https://www.youtube.com/watch?v=GViXkqTHVS8) · Built a clickable prototype in 0.5.1 but could not import the Figma file used for the trial.
+- [2026-12-11 · mixed](https://www.youtube.com/watch?v=5L8L3uVs0es) · In 0.20.0, exported a smart home prototype that ran offline, but the screens lacked scrolling and animation.

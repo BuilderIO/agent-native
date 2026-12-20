@@ -1,4 +1,4 @@
-const { chromium } = require(process.env.PLAYWRIGHT_CORE || "playwright-core"),
+const { chromium } = require("playwright-core"),
   fs = require("fs"),
   path = require("path");
 const [dir, file] = process.argv.slice(2);

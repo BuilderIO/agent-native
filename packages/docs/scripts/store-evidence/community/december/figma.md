@@ -100,3 +100,56 @@ The [largest discussion](https://www.reddit.com/r/UXDesign/comments/1s9ir14/what
 - [Discussion · negative](https://www.reddit.com/r/UXDesign/comments/1we3kzt/company_wants_a_figma_alternative/) · Preferred the design output of Magic Patterns.
 - [Discussion · positive](https://www.reddit.com/r/FigmaDesign/comments/1uru1b2/whats_one_figma_habit_that_instantly_tells_you/) · Built a workflow for quickly updating and organizing designs.
 - [Discussion · positive](https://www.reddit.com/r/FigmaDesign/comments/1uru1b2/whats_one_figma_habit_that_instantly_tells_you/) · Cleaned up a disorganized design without rebuilding its layouts.
+
+## Trustpilot
+
+4 positive · 11 mixed · 33 negative
+
+- [2026-12-08 · negative](https://www.trustpilot.com/reviews/6b184036b238b056165cbbd5) · Could not find how to save assets for offline use.
+- [2026-11-29 · negative](https://www.trustpilot.com/reviews/6b0b77425be85804b6a02579) · Expected a collaboration seat for vector work and received a higher bill for a full seat.
+- [2026-11-24 · negative](https://www.trustpilot.com/reviews/6b0607c044a1e1a6c84ab29a) · Reported unintended edits and could only roll back the conversation when trying to restore code.
+- [2026-10-29 · mixed](https://www.trustpilot.com/reviews/6ae38ad8e7f651298323de0c) · Liked the AI tool but needed repeated calls to resolve unexpected subscription charges.
+- [2026-10-16 · negative](https://www.trustpilot.com/reviews/6ad1e8a1380bf6946c2068ca) · Still faced an unpaid invoice and a locked team after cancelling.
+- [2026-10-11 · negative](https://www.trustpilot.com/reviews/6acb94a227954796f2674a13) · Lost access to a long-standing account after the sign-in details changed.
+- [2026-10-09 · negative](https://www.trustpilot.com/reviews/6ac95dab1fea03c4f37f8b14) · Found the steps to end a subscription unusually difficult to navigate.
+- [2026-09-27 · negative](https://www.trustpilot.com/reviews/6ab95122de4da216da3c2f4c) · Reported continuing card charges months after cancellation and difficulty reaching support.
+- [2026-09-22 · negative](https://www.trustpilot.com/reviews/6ab28a03e302d5488b8ac0c2) · Abandoned checkout when the monthly rate depended on annual payment and taxes appeared later.
+- [2026-09-09 · mixed](https://www.trustpilot.com/reviews/6aa1719b315c9a9a2d60b040) · Previously found Figma versatile but struggled to access templates and got an irrelevant AI result for a timeline.
+- [2026-09-03 · mixed](https://www.trustpilot.com/reviews/6a991b395b5beb7b6f2e66cb) · Found the software usable but received an additional charge in the first month.
+- [2026-09-01 · negative](https://www.trustpilot.com/reviews/6a97212c214515602cd86116) · Found the editor interface especially difficult to use.
+- [2026-08-17 · negative](https://www.trustpilot.com/reviews/6a82d3595acd98cdf1c8f29d) · Could not complete the signup challenge and decided to look elsewhere.
+- [2026-08-13 · negative](https://www.trustpilot.com/reviews/6a7dd00d1b08d106d2341194) · After reorganizing a team, struggled to apply prepaid unused seats toward collaboration seats.
+- [2026-07-30 · negative](https://www.trustpilot.com/reviews/6a6b2bbe2403cd6edf8f1f83) · Reported losing access to work after a paid account was suspended without warning.
+- [2026-07-21 · mixed](https://www.trustpilot.com/reviews/6a5f3121b345f383b7cc5fd7) · Valued shared editing but experienced delays in large projects.
+- [2026-07-21 · negative](https://www.trustpilot.com/reviews/6a5e9b391d09437caa621e52) · Reported a first month’s charge well above the expected monthly price.
+- [2026-07-17 · negative](https://www.trustpilot.com/reviews/6a595cadde387718976fd4bb) · Hit a usage limit during an integration trial and found the upgrade too costly.
+- [2026-07-12 · negative](https://www.trustpilot.com/reviews/6a53d114d01059a1a9b89940) · Reported a failed trial followed by invoices for services they had not requested.
+- [2026-07-06 · positive](https://www.trustpilot.com/reviews/6a4b3d29250b8939a92e52a8) · Found it easy to work across branding, wireframes, prototypes and social graphics with teammates.
+- [2026-07-05 · negative](https://www.trustpilot.com/reviews/6a4a53ba5d6c2a96829c6cfc) · Had trouble getting support to investigate a disputed card charge.
+- [2026-07-02 · negative](https://www.trustpilot.com/reviews/6a45990cee202eff56a07a17) · Used three credit allocations while iterating on one homepage.
+- [2026-06-22 · negative](https://www.trustpilot.com/reviews/6a391eb2db622b57b574c878) · Could not get the help needed to assess an organization plan for the team.
+- [2026-06-17 · negative](https://www.trustpilot.com/reviews/6a326ebfdfcbfee28acf783b) · Repeated invoice questions yielded only automated responses.
+- [2026-06-11 · mixed](https://www.trustpilot.com/reviews/6a29f3419513e772712bd689) · Found the learning curve steep but liked the website built by prompting on the free plan.
+- [2026-06-08 · negative](https://www.trustpilot.com/reviews/6a270c0fe7632b813cd47109) · Verification errors prevented sign-in after registration.
+- [2026-05-28 · mixed](https://www.trustpilot.com/reviews/6a17ff4826f51f3876a176d7) · Liked the service but found it too expensive and reported a charge after cancellation.
+- [2026-05-22 · mixed](https://www.trustpilot.com/reviews/6a1018a354974605eee27ca1) · Praised the design tools but found automatic seat assignments hard to track as an administrator.
+- [2026-04-30 · negative](https://www.trustpilot.com/reviews/69f305f120e57cdd0592d9bb) · Found basic web design actions took too many clicks and struggled to find shortcuts.
+- [2026-04-24 · negative](https://www.trustpilot.com/reviews/69eb2befffdea41243e4de84) · Expected monthly payments and was surprised by an annual subscription.
+- [2026-04-18 · negative](https://www.trustpilot.com/reviews/69e3502a3632c4525408bf0a) · Reported that support closed a lengthy exchange without supplying the requested invoice.
+- [2026-04-12 · positive](https://www.trustpilot.com/reviews/69d54f4daa98f9443c68796b) · Found Figma useful for developing concepts and interfaces for personal apps.
+- [2026-04-07 · positive](https://www.trustpilot.com/reviews/69d544dfc29f96e455aa438f) · Increasingly used Figma for work because it felt lightweight and easy to navigate.
+- [2026-04-05 · mixed](https://www.trustpilot.com/reviews/69d2920bc5c065f98f581d48) · Liked some generated designs but reported repeated damage to existing work over four months.
+- [2026-04-01 · negative](https://www.trustpilot.com/reviews/69cd6ca9fe74abb3d9a2693c) · Reported prompt help upgrading but missed a downgrade deadline while awaiting a reply.
+- [2026-03-30 · positive](https://www.trustpilot.com/reviews/69c3c29759f9fb3f817f4d1d) · A team using Figma for wireframes appreciated a quick, flexible response to an unusual request.
+- [2026-02-20 · negative](https://www.trustpilot.com/reviews/699840a487d1dba571b16c41) · Received an unexpected quarterly charge in addition to an individual annual subscription.
+- [2026-01-30 · negative](https://www.trustpilot.com/reviews/697cdf3ea52c5eb342f65b37) · Received a larger bill after opting out and found support unhelpful.
+- [2026-01-27 · mixed](https://www.trustpilot.com/reviews/6976319354bb05c486b99073) · Liked organizing and sharing website designs in one place but noted delays in large files.
+- [2026-01-14 · negative](https://www.trustpilot.com/reviews/696612242209a9b2043a81f3) · Needed four seats briefly but ended up with an annual commitment they could not reduce.
+- [2026-01-02 · negative](https://www.trustpilot.com/reviews/695822f0b0b3f9a57159412e) · Applying brand guidelines to a generated website made the result worse for this reviewer.
+- [2025-12-30 · negative](https://www.trustpilot.com/reviews/6953e354d2168eddb309645f) · Reported recurring charges for nearly a year after closing an account.
+- [2025-12-29 · mixed](https://www.trustpilot.com/reviews/6952b98f2f436484e14bac6d) · Liked the product but reported repeated student verification failures despite supplying documentation.
+- [2025-12-04 · negative](https://www.trustpilot.com/reviews/692ba56a0859d79a7e0ca165) · Struggled to position text and shapes precisely.
+- [2025-11-25 · negative](https://www.trustpilot.com/reviews/6924f47a00f0ba506bb063a4) · Had to explain the same problem repeatedly during a support exchange.
+- [2025-11-19 · negative](https://www.trustpilot.com/reviews/691d2f4d044b2d3d2a696ee6) · Reported declining output quality and long-running attempts to fix problems after the first month.
+- [2025-11-07 · negative](https://www.trustpilot.com/reviews/690e365d33fe130c4bcacb2d) · Reported that poor support led the company to switch tools.
+- [2025-11-03 · mixed](https://www.trustpilot.com/reviews/69091e28f36a5fb616b9df77) · Valued the editor’s capabilities despite slowdowns and the need for workarounds.

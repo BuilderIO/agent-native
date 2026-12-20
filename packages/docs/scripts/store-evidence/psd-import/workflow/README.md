@@ -9,4 +9,4 @@ Same Mac, same source image, one warm-up then five measured trials per editor. S
 
 [Native trials](desktop.tsv) · [Browser trials](web.jsonl) · [Medians, range and pixel comparison](summary.json)
 
-To reproduce, create the large PSD as described one level up. In a clean run directory with no output images or logs, run finish.jsx from Photoshop. In the parent directory run `node workflow/finish.mjs` with the same browser environment. From this folder run `python3 result.py` to verify PNG dimensions, check that all exports within one editor have the same decoded RGB pixels, and compare the two editors’ outputs.
+To reproduce, create the large PSD as described one level up. In a clean run directory with no output images or logs, run finish.jsx from Photoshop. In the parent directory run `node workflow/finish.mjs --photocraft /path/to/web-release` with the same browser environment. From this folder run `python3 result.py` to verify PNG dimensions, check that all exports within one editor have the same decoded RGB pixels, and compare the two editors’ outputs.

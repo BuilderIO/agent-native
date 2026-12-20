@@ -14,7 +14,7 @@ Why can the [two editors’ exports](../README.md#how-close-were-the-exports) di
 
 First complete the import and export checks in the parent directory. Use a new copy of these scripts and keep the test documents closed between steps.
 
-1. From the parent folder, create `handoff/out`, `handoff/adobe` and `handoff/shots`. Run `node handoff/save.mjs $(node -p "require('./sources.json').map(row=>row.id).join(' ')")`. The browser enters a layer name, confirms creation and saves a new PSD to the output directory.
+1. From the parent folder, create `handoff/out`, `handoff/adobe` and `handoff/shots`. Run `node handoff/save.mjs --photocraft /path/to/web-release $(node -p "require('./sources.json').map(row=>row.id).join(' ')")`. The browser enters a layer name, confirms creation and saves a new PSD to the output directory.
 2. Run [reopen.jsx](reopen.jsx) in Photoshop to read each original and its returned copy. The script records layer types recursively and sorts them, so it cannot detect a change in layer order, name or position.
 3. Run [after.jsx](after.jsx) in Photoshop to export the edited copies. As in the original export, we use PNG for the eight-bit inputs.
 4. From this folder run `python3 count.py` and `python3 compare-return.py` to repeat the [structure check](count.py) and [render check](compare-return.py).
