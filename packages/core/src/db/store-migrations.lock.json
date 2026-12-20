@@ -633,6 +633,12 @@
       "checksum": null
     }
   ],
+  "identity_rekeys": [
+    {
+      "name": "baseline",
+      "checksum": null
+    }
+  ],
   "identity_retired_emails": [
     {
       "name": "baseline",
@@ -651,6 +657,16 @@
     {
       "name": "identity-sso-timestamps-bigint",
       "checksum": "a17c0175452484cc"
+    }
+  ],
+  "identity_subjects": [
+    {
+      "name": "baseline",
+      "checksum": null
+    },
+    {
+      "name": "backfill-user-secrets",
+      "checksum": null
     }
   ],
   "integration_campaigns": [

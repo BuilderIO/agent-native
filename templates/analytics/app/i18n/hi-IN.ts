@@ -714,7 +714,7 @@ export default {
     uploadFile: "फ़ाइल अपलोड करें",
     googleSheetsExport: "Google Sheets निर्यात",
     googleSheetsExportDescription:
-      "साझा Google कनेक्शन के माध्यम से डैशबोर्ड रिपोर्ट को Google Sheets में निर्यात करें।",
+      "डैशबोर्ड रिपोर्ट को अपने Google Drive में Google Sheets के रूप में निर्यात करें।",
     connected: "कनेक्टेड",
     googleSheets: "Google Sheets",
     open: "खुला",
@@ -1407,6 +1407,10 @@ export default {
     promoteCustomBlockMessage:
       'कस्टम ब्लॉक "{{title}}" को पुन: उपयोग योग्य नेटिव Analytics ऐप कोड में प्रमोट करें।',
     fullScreen: "पूर्ण स्क्रीन",
+    viewData: "डेटा देखें",
+    panelViewLabel: "पैनल दृश्य",
+    chartView: "चार्ट",
+    dataView: "डेटा",
     refresh: "रीफ़्रेश करें",
     refreshing: "रीफ़्रेश हो रहा है...",
     updating: "अपडेट हो रहा है",
@@ -2181,6 +2185,12 @@ export default {
   semanticLayer: {
     addDefinition: "परिभाषा जोड़ें",
     adminOnlyNote: "केवल संगठन के एडमिन परिभाषाएँ बदल सकते हैं।",
+    dbtEmpty: "अभी कोई dbt मेट्रिक नहीं है।",
+    dbtLoadFailed: "dbt मेट्रिक्स लोड नहीं हो सके। फिर से कोशिश करें।",
+    dbtNotConnected:
+      "यहाँ इसके मेट्रिक्स देखने के लिए सेटिंग्स › इंटीग्रेशन में dbt Cloud कनेक्ट करें।",
+    dbtPartial: "कुछ dbt मेट्रिक्स पढ़े नहीं जा सके।",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "परिभाषाएँ",
     edit: "संपादित करें",
     editNamed: "{{name}} संपादित करें",

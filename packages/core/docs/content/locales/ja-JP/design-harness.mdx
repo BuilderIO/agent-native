@@ -34,7 +34,7 @@ style.imagery; // image direction for the selected imagery role
 
 `designGuides` は、`guideIdSchema` の各値を、`charts`、`mobile`、`interaction` など、そのテーマに関する短いガイダンスに対応付けます。テキストには製品固有のツール名は含まれません。ある項目に独自のツールを持つホスト(たとえば Design の `edit` と `multi-screen` のガイダンス)は、`designGuides` を展開し、それらの項目を置き換えることができます。
 
-`experimentDirection(planningStep?)` は、1 件の作成リクエストに対する Diverge の指示を返します。`planningStep` は任意のテキストで、ホストの計画呼び出しを指定し、`direction` と `outline` を埋める文の前に挿入されます。
+`experimentDirection(planningStep?)` は、1 件の作成リクエストに対する Diverge の指示を返します。`planningStep` は任意のテキストで、ホストの計画呼び出しを指定し、`direction` と `outline` を埋める文の前に挿入されます。`plannedExperimentDirection()` は、計画呼び出し自体の結果向けに同じテキストを返しますが、`direction` と `outline` を埋める文は含みません。
 
 ## レンダリングチェック
 

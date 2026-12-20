@@ -23,7 +23,6 @@ import type {
   IframeHotkeyPayload,
   IframeImagePastePayload,
 } from "../design-canvas/iframe-events";
-import type { RefreshChoice } from "../FrameChangeMenu";
 import type {
   DeviceFrameType,
   ElementInfo,
@@ -187,8 +186,6 @@ export interface MultiScreenCanvasProps {
     inView: readonly string[];
   }) => void;
   onSourceRetry?: (screenId: string) => void;
-  onRetryBuild?: (frameId: string) => void;
-  buildRetryPending?: boolean;
   zoom: number;
   activeId?: string | null;
   selectedScreenIds?: string[];
@@ -200,9 +197,9 @@ export interface MultiScreenCanvasProps {
   pendingReviewScreenIds?: ReadonlySet<string> | readonly string[];
   onReviewPendingScreen?: (screenId: string) => void;
   appFrameLabels?: Record<string, AppFrameLabel>;
-  pendingCountsByScreenId?: PendingCounts;
-  onOpenAppFrame?: (screenId: string) => void;
-  onRefreshAppFrame?: (screenId: string, choice: RefreshChoice) => void;
+  liveBuilding?: boolean;
+  liveFrameId?: string | null;
+  onEditLiveFrame?: () => void;
   interactMode?: boolean;
   interactScreenId?: string | null;
   focusedInteractViewport?: { width: number; height: number } | null;
@@ -1110,16 +1107,9 @@ export type {
   RuntimeStructureRollbackRequest,
 };
 
-export type PendingCounts = Readonly<Record<string, number>> | "unknown";
-
 export interface AppFrameLabel {
   page: string;
-  badge:
-    | "code-changed"
-    | "status-unknown"
-    | "building"
-    | "build-failed"
-    | undefined;
+  stale?: boolean;
   preview?: AppFramePreview;
 }
 

@@ -1,0 +1,428 @@
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router";
+import { assert, expect, it } from "vitest";
+
+import { docsI18nCatalog } from "../../i18n";
+import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
+import { loader } from "../../routes/apps.alternatives.$slug";
+import { DOCS_LOCALES } from "../docs-locale";
+import { alternativeGuide } from "./store-alternative-guides";
+import { StoreAlternatives } from "./store-alternatives";
+import { alternatives, alternativesForApp } from "./store-alternatives-data";
+import { appScreenshots, storeApps } from "./store-content";
+import { listingCopy } from "./store-listing-copy";
+
+const siteUrl = "https://www.agent-native.com";
+
+it("groups public listings by product and keeps their canonical paths", () => {
+  for (const app of storeApps) {
+    // oracle-change: A listing can stand on its own without a replacement claim.
+    const product = listingCopy(app.id)?.alternative;
+    const products = alternativesForApp(app.id).map((guide) => guide.name);
+    expect(products).toEqual(expect.arrayContaining(product ? [product] : []));
+    expect(products.length > 0).toBe(!!product);
+  }
+  // oracle-change: One guide covers both directions of the diagram comparison.
+  expect(alternatives).toHaveLength(56);
+  expect(
+    alternatives.find((g) => g.slug === "google-docs")?.apps.map((a) => a.id),
+  ).toEqual(["wordcraft"]);
+  // oracle-change: Match the hub card to the editor featured by the guide.
+  expect(alternatives.find((g) => g.slug === "figma")?.apps[0].id).toBe(
+    "figcraft",
+  );
+  expect(
+    alternatives
+      .find(({ slug }) => slug === "figma")
+      ?.apps.map((app) => app.id),
+  ).toEqual(expect.arrayContaining(["figcraft", "openpencil", "design"]));
+  expect(alternativesForApp("code-server")).toContainEqual(
+    expect.objectContaining({ path: "/apps/alternatives/vs-code/" }),
+  );
+  // oracle-change: FilmCraft remains available for CapCut workflows after OpenCut left Desktop browsing.
+  expect(alternativesForApp("opencut")).toEqual([]);
+  expect(alternativesForApp("filmcraft")).toContainEqual(
+    expect.objectContaining({ path: "/apps/alternatives/capcut/" }),
+  );
+  for (const guide of alternatives) {
+    expect(appScreenshots(guide.apps[0]).length).toBeGreaterThan(0);
+  }
+});
+
+it("keeps app links and visible switching advice in the generated guides", async () => {
+  const request = new Request(siteUrl + "/apps/alternatives/photoshop/");
+  const page = await loader({ params: { slug: "photoshop" }, request });
+  if (!("title" in page)) throw new Error("Expected a comparison");
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const hero = html
+    .split(">")
+    .find((image) =>
+      image.includes('src="/store-preview/samples/riviera-editor.webp"'),
+    );
+  expect(hero).toContain('loading="eager"');
+  expect(html).toContain('href="/apps/store/photocraft/"');
+  expect(html).toContain('href="agentnative-app://store/app/photocraft"');
+  expect(html).toContain("layered PSD");
+  // oracle-change: The feature report replaces the duplicate product bullet list.
+  expect(html).toContain('href="#matrix"');
+  expect(html).toContain('id="matrix"');
+  expect(html).toContain('id="matrix-psd-handoff"');
+  expect(html).toContain('href="#history-wipe"');
+  expect(html).toContain("Unverified");
+  expect(html).toContain("Toggle Last State");
+  expect(html).toContain("modified build of PhotoCraft");
+  expect(html).toContain("We didn’t run Photoshop");
+  expect(html).toContain("Other alternatives to Adobe Photoshop");
+  expect(html).not.toContain("Compositor · Mods");
+  expect(html).not.toContain("Work in layers to change one part");
+  // oracle-change: Lead with the deliverable and a specific reason to keep Photoshop.
+  expect(html).toContain("keep the master in Photoshop");
+  expect(html).not.toContain("Open source Adobe Photoshop alternative");
+  // oracle-change: The actual migration test is now the lead, without generic FAQs.
+  expect(html).toContain(page.description);
+  expect(html).not.toContain("How can I customize");
+  expect(html).toContain('href="/download/#store=app/photocraft"');
+  // oracle-change: Left-aligned comparisons put Get first, including in keyboard order.
+  expect(html.indexOf('href="/download/#store=app/photocraft"')).toBeLessThan(
+    html.indexOf('href="agentnative-app:'),
+  );
+  const pages = buildAlternativesPages(undefined);
+  expect(
+    pages.filter(({ path }) => path.endsWith("/alternatives/photoshop/")),
+  ).toHaveLength(DOCS_LOCALES.length);
+  expect(new Set(pages.map(({ path }) => path)).size).toBe(pages.length);
+  expect(buildAlternativesPages("false")).toEqual([]);
+});
+
+it("does not serve a directory for an unknown product", async () => {
+  const request = new Request(siteUrl + "/apps/alternatives/unknown/");
+  expect(await loader({ params: { slug: "unknown" }, request })).toMatchObject({
+    init: { status: 404 },
+  });
+});
+
+it.each(["polypane", "chromatic", "fresco", "postman"])(
+  "retires %s in every locale",
+  async (slug) => {
+    for (const locale of DOCS_LOCALES) {
+      const request = new Request(siteUrl + "/apps/alternatives/" + slug + "/");
+      expect(await loader({ params: { slug, locale }, request })).toMatchObject(
+        { init: { status: 404 } },
+      );
+    }
+  },
+);
+
+it.each([
+  ["figma", "figcraft", "Classic UI", "https://www.figma.com/pricing/"],
+  [
+    "photoshop",
+    "photocraft",
+    "History wipe",
+    "https://www.adobe.com/products/photoshop/plans.html",
+  ],
+])(
+  "pairs the %s trial with the featured editor and plan source",
+  async (slug, app, mod, source) => {
+    const path = "/apps/alternatives/" + slug + "/";
+    const page = await loader({
+      params: { slug },
+      request: new Request(siteUrl + path),
+    });
+    if (!("title" in page)) throw new Error("Expected a comparison");
+    expect(page.items[0]?.path).toBe("/apps/store/" + app + "/");
+    expect(
+      page.tasks.filter((t) => t.mod.app === app).length,
+    ).toBeLessThanOrEqual(3);
+    expect(
+      page.tasks.some(({ mod }) =>
+        ["compositor-follow-system", "compositor-navigator"].includes(mod.id),
+      ),
+    ).toBe(false);
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter initialEntries={[path]}>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const markdown = buildAlternativesPages(undefined).find(
+      (entry) => entry.path === path,
+    )?.markdown;
+    expect(html).toContain('href="agentnative-app://store/app/' + app + '"');
+    // oracle-change: Use the editor showing the same file readers can download.
+    expect(html).toContain('src="' + page.shot.src);
+    for (const content of [html, markdown]) {
+      expect(content).toContain(source);
+      expect(content).toContain(mod);
+      expect(content).toContain("/download/#store=app/" + app);
+    }
+  },
+);
+
+it("includes the editable drawing pairs in every language and keeps the PDF test in its English edition", () => {
+  const pages = buildAlternativesPages(undefined);
+  const diagrams = pages.filter((p) =>
+    p.path.endsWith("/alternatives/tldraw/"),
+  );
+  expect(diagrams).toHaveLength(DOCS_LOCALES.length);
+  for (const page of diagrams) {
+    for (const suffix of [
+      ".tldr",
+      ".excalidraw",
+      "-palette.tldr",
+      "-palette.excalidraw",
+    ]) {
+      expect(page.markdown).toContain(
+        "/store-preview/samples/bug-triage" + suffix,
+      );
+    }
+    expect(page.markdown).toContain("Triage");
+  }
+  expect(
+    pages
+      .filter((p) => p.markdown?.includes("fieldwork-ordered.pdf"))
+      .map((p) => p.path),
+  ).toEqual(["/apps/alternatives/figma/"]);
+});
+
+it.each([
+  "photoshop",
+  "figma",
+  "acrobat",
+  "illustrator",
+  "word",
+  "lightroom",
+  "tldraw",
+])(
+  "puts the decision and sources before the %s exercise on both surfaces",
+  async (slug) => {
+    const path = "/apps/alternatives/" + slug + "/";
+    const page = await loader({
+      params: { slug },
+      request: new Request(siteUrl + path),
+    });
+    if (!("choice" in page) || !page.choice)
+      throw new Error("Missing comparison " + slug);
+    const { choice } = page;
+    const report = choice.voices.at(0);
+    assert.isDefined(report);
+    expect(page.items[0]?.name).toBe(choice.columns[0]);
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const markdown = buildAlternativesPages(undefined).find(
+      (entry) => entry.path === path,
+    )?.markdown;
+    expect(html).toContain("<blockquote");
+    expect(markdown).toContain("> " + choice.prompt);
+    expect(html).toContain(
+      "/apps/mods/?app=" + page.items[0]?.path.split("/").at(-2),
+    );
+    for (const [, left, right] of choice.rows) {
+      for (const cell of [left, right]) {
+        const parts = cell.split("**");
+        expect(parts).toHaveLength(3);
+        const phrase = parts.at(1);
+        assert.isDefined(phrase);
+        expect(phrase.trim()).toBeTruthy();
+        expect(html).toContain(">" + phrase + "</strong>");
+        expect(markdown).toContain("**" + phrase + "**");
+      }
+    }
+    expect(html).not.toContain("**");
+    for (const content of [html, markdown]) {
+      if (!content) throw new Error("No comparison content");
+      expect(content).toContain("Where they differ");
+      for (const { url } of [...choice.voices, ...choice.sources])
+        expect(content).toContain(url);
+      for (const [heading] of choice.rows) expect(content).toContain(heading);
+      expect(content.indexOf("Where they differ")).toBeLessThan(
+        content.indexOf(report.url),
+      );
+    }
+  },
+);
+
+it("shows the return trip and leads with Tidy diagram for Excalidraw", async () => {
+  const slug = "tldraw";
+  const page = await loader({
+    params: { slug },
+    request: new Request(siteUrl + "/apps/alternatives/tldraw/"),
+  });
+  if (!("choice" in page) || !page.choice)
+    throw new Error("Missing comparison");
+  expect(page.tasks.at(0)?.mod.id).toBe("excalidraw-tidy-diagram");
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  expect(html).toContain("return-trip.webp");
+  expect(html).toContain("Miro alternatives");
+  expect(html).toContain("Lucidchart alternatives");
+});
+
+it("names guide destinations and keeps app badges off directory links", async () => {
+  const page = await loader({
+    params: {},
+    request: new Request(siteUrl + "/apps/alternatives/"),
+  });
+  if (!("items" in page)) throw new Error("Missing alternatives directory");
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  expect(page.items).toHaveLength(alternatives.length);
+  for (const guide of alternatives) {
+    const card = html.split('href="' + guide.path + '"')[1]?.split("</a>")[0];
+    const name: string | undefined = page.items.find(
+      ({ path }) => path === guide.path,
+    )?.name;
+    assert.isDefined(name);
+    expect(name).not.toBe(guide.name);
+    expect(card).toContain(name);
+    // oracle-change: A guide shows the named product’s mark, paired with the app only for direct comparisons.
+    expect(card).toContain("/store-preview/brands/" + guide.slug + ".png");
+  }
+  expect(html).toContain("FigCraft vs. Figma");
+  expect(html).toContain("PhotoCraft vs. Photoshop");
+});
+
+it("lets readers compare Miro alternatives before offering either app", async () => {
+  const path = "/apps/alternatives/miro/";
+  const page = await loader({
+    params: { slug: "miro" },
+    request: new Request(siteUrl + path),
+  });
+  if (!("items" in page)) throw new Error("Missing Miro guide");
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const markdown = buildAlternativesPages(undefined).find(
+    (entry) => entry.path === path,
+  )?.markdown;
+  assert.isDefined(markdown);
+  for (const content of [html, markdown]) {
+    expect(content).toContain("Customize the source");
+    expect(content).toContain("How voting works in Miro");
+    expect(content.indexOf("Where they differ")).toBeLessThan(
+      content.indexOf("For a team retrospective"),
+    );
+    expect(content).toContain("https://help.miro.com/");
+    for (const app of ["excalidraw", "mermaid"]) {
+      const get = content.indexOf("/download/#store=app/" + app);
+      // oracle-change: Compare first, then show each editor before migration and workshop advice.
+      expect(get).toBeGreaterThan(content.indexOf("Customize the source"));
+      expect(get).toBeLessThan(content.indexOf("Moving an existing board"));
+      expect(content).toContain("/apps/store/" + app + "/");
+    }
+  }
+  const intro = html.split('id="option-excalidraw"')[0];
+  expect(intro).toContain('href="#option-mermaid"');
+  expect(intro).toContain("/store-preview/brands/miro.png");
+  expect(intro).toContain("Excalidraw for live sketching");
+  expect(intro).not.toContain("agentnative-app:");
+  // oracle-change: Both editors now appear before any install action.
+  for (const item of page.items) {
+    expect(intro).toContain(item.image);
+  }
+});
+
+it.each(["capcut", "google-photos"])(
+  "offers Get in the introduction only for a single app on %s",
+  async (slug) => {
+    const path = "/apps/alternatives/" + slug + "/";
+    const page = await loader({
+      request: new Request(siteUrl + path),
+      params: { slug },
+    });
+    if (!("title" in page)) throw new Error("Expected a comparison");
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter initialEntries={[path]}>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const firstAction = html.indexOf("/download/#store=app/");
+    expect(firstAction).toBeGreaterThan(0);
+
+    const app = slug === "capcut" ? "FilmCraft" : "Immich";
+    expect(page.title).toContain(app);
+    expect(page.title).toContain(
+      slug === "capcut" ? "CapCut" : "Google Photos",
+    );
+    const table = html.indexOf('role="table"');
+    const walkthrough = html.indexOf('id="option-' + app.toLowerCase() + '"');
+    expect(table).toBeGreaterThan(firstAction);
+    expect(walkthrough).toBeGreaterThan(table);
+    const firstNote = page.reading?.notes[0];
+    const perspective = page.reading?.perspective;
+    assert.isDefined(firstNote);
+    assert.isDefined(perspective);
+    expect(html.indexOf(firstNote.title)).toBeGreaterThan(walkthrough);
+    expect(html.indexOf(perspective.heading)).toBeGreaterThan(firstAction);
+    expect(html.indexOf(perspective.heading)).toBeLessThan(table);
+    const markdown = buildAlternativesPages(undefined).find(
+      (entry) => entry.path === path,
+    )?.markdown;
+    assert.isDefined(markdown);
+    expect(markdown).toContain(perspective.text);
+    assert.isDefined(perspective.source);
+    expect(html).toContain(perspective.source.url);
+    expect(markdown).toContain(perspective.source.url);
+
+    expect(page.description).not.toContain("x64");
+    expect(html).not.toContain("**");
+    const opening = html.split("<h1")[0];
+    expect(opening).toContain("/store-preview/brands/" + slug + ".png");
+    expect(opening).toContain("/store-preview/icons/");
+    expect(firstAction).toBeLessThan(html.indexOf('src="' + page.shot.src));
+    expect(
+      html.split("/download/#store=app/" + app.toLowerCase()),
+    ).toHaveLength(2);
+  },
+);
+
+it("keeps English editorial perspectives out of localized comparison guides", () => {
+  const pages = buildAlternativesPages(undefined);
+  for (const slug of [
+    "miro",
+    "lucidchart",
+    "google-photos",
+    "capcut",
+    "vs-code",
+  ]) {
+    const perspective = alternativeGuide(slug)?.perspective;
+    assert.isDefined(perspective);
+    const path = "/apps/alternatives/" + slug + "/";
+    const variants = pages.filter((entry) => entry.path.endsWith(path));
+    expect(variants).toHaveLength(DOCS_LOCALES.length);
+    expect(
+      variants
+        .filter((entry) => entry.markdown?.includes(perspective.heading))
+        .map((entry) => entry.path),
+    ).toEqual([path]);
+  }
+});

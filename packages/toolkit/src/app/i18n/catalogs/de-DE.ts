@@ -1537,6 +1537,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "Der KI-Anbieter hat diese Anfrage vorübergehend abgelehnt. Das behebt sich meist innerhalb einer Minute – versuche es erneut.",
   "errorMessages.startNewChat": "Neuen Chat starten",
+  "errorMessages.outOfCreditsUntil":
+    "Du hast bis {{time}} keine Credits mehr. Nachrichten an den Agenten brauchen Credits.",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "Dein Workspace hat bis {{time}} keine Credits mehr. Der Agent braucht Credits, um zu antworten.",
   "errorMessages.addCreditsInBuilder": "Credits bei Builder hinzufügen",
   "feedback.inaccurate": "Ungenau",
   "feedback.keyboardHint": "{{shortcut}} Enter zum Senden",

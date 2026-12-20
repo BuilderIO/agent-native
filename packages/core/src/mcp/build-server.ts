@@ -75,7 +75,7 @@ import {
   validateEmbedRequestOrigin,
 } from "../server/embed-request-origin.js";
 import { publicFrameworkPath } from "../server/framework-route-prefix.js";
-import { refusesLocalDevCredential } from "../server/local-dev-identity.js";
+import { refusesPrivilegedOperation } from "../server/privileged-operation.js";
 import {
   getRequestContext,
   getRequestOrgId,
@@ -130,6 +130,7 @@ import {
   createMcpSkillCatalog,
   filterAuthorizedMcpSkills,
   resolveConfiguredMcpSkills,
+  withMcpSkillsPointer,
   type McpSkillAuthContext,
   type McpSkillCatalog,
   type McpSkillConfig,
@@ -4169,19 +4170,22 @@ export async function createMCPServerForRequest(
     configuredSkills.length > 0 &&
     hasEligibleMcpSkillsIdentity(effectiveIdentity);
   const server = new Server(mcpServerInfo(config, requestMeta), {
-    instructions: directoryCatalog
-      ? config.directoryProfile?.instructions
-      : scriptCatalog
-        ? mcpScriptInstructions({ writes: scriptWrites })
-        : withMcpScriptCatalogPointer(
-            agentNativeMcpInstructions(
-              config.instructions,
-              servedKeyToolNames,
-              TOOL_SEARCH_TOOL_NAME in advertisedActions &&
-                isAdvertisable(TOOL_SEARCH_TOOL_NAME),
+    instructions: withMcpSkillsPointer(
+      directoryCatalog
+        ? config.directoryProfile?.instructions
+        : scriptCatalog
+          ? mcpScriptInstructions({ writes: scriptWrites })
+          : withMcpScriptCatalogPointer(
+              agentNativeMcpInstructions(
+                config.instructions,
+                servedKeyToolNames,
+                TOOL_SEARCH_TOOL_NAME in advertisedActions &&
+                  isAdvertisable(TOOL_SEARCH_TOOL_NAME),
+              ),
+              pointedScriptCatalog,
             ),
-            pointedScriptCatalog,
-          ),
+      servesSkills ? configuredSkills : [],
+    ),
     capabilities: {
       tools: {},
       ...(supportsMcpApps || servesSkills
@@ -6530,7 +6534,7 @@ export async function verifyAuth(
         );
       }
       if (issued) {
-        if (refusesLocalDevCredential(issued.userEmail, options.event)) {
+        if (refusesPrivilegedOperation(issued.userEmail, options.event)) {
           return { authed: false, refusal: "local-dev-identity" };
         }
         return admitIssuedMcpCredential(issued, options.requestOrigin);

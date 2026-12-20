@@ -810,6 +810,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "AIプロバイダーがこのリクエストを一時的に拒否しました。通常は1分以内に解消するので、再試行してください。",
   "errorMessages.startNewChat": "新しいチャットを開始",
+  "errorMessages.outOfCreditsUntil":
+    "{{time}}までクレジットがありません。エージェントへのメッセージにはクレジットが必要です。",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "ワークスペースのクレジットは{{time}}までありません。エージェントが返信するにはクレジットが必要です。",
   "errorMessages.addCreditsInBuilder": "Builderでクレジットを追加",
   "feedback.inaccurate": "不正確",
   "feedback.keyboardHint": "{{shortcut}} Enter で送信",

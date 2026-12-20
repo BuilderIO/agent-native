@@ -420,3 +420,4 @@ export {
   parseAgentProfileMetadata,
   type AgentProfileMetadata,
 } from "./agent-profile.js";
+export { agentNativeMcpInstructions } from "./agent-mcp-metadata.js";

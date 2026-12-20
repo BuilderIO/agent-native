@@ -40,6 +40,11 @@ import {
   withExecutionFence,
   type ExecutionFence,
 } from "./execution-fence.js";
+import {
+  isHostedRuntime,
+  isLongRunningHostedRuntime,
+  isShortRequestWallRuntime,
+} from "./host-runtime.js";
 import { LeaseRenewalDiagnostics } from "./lease-renewal-diagnostics.js";
 import {
   AGENT_RUN_NO_OUTPUT_ERROR_CODE,
@@ -225,6 +230,14 @@ const MAX_UNSETTLED_HEARTBEATS = 4;
 export const DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS = 40_000;
 
 export const HOSTED_SOFT_TIMEOUT_CEILING_MS = 40_000;
+
+/**
+ * Foreground soft timeout on hosts that stream a response for as long as it
+ * runs (Cloud Run, Fly, Render). It is a checkpoint just under a 30-minute
+ * service request timeout, not a slice: Cloud Run's timeout caps the whole
+ * streamed request, so a run past it would die without a checkpoint.
+ */
+export const LONG_RUNNING_HOST_RUN_SOFT_TIMEOUT_MS = 25 * 60_000;
 
 export const DEFAULT_BACKGROUND_NO_PROGRESS_TIMEOUT_MS =
   RUN_NO_PROGRESS_HARD_TIMEOUT_MS;
@@ -516,42 +529,20 @@ export interface ResolveRunSoftTimeoutOptions {
   backgroundFunction?: boolean;
 }
 
-export function isHostedRuntime(): boolean {
-  if (process.env.NETLIFY_LOCAL === "true") return false;
-  if (process.env.NETLIFY === "false") return false;
-  if (process.env.SITE_ID) return true; // guard:allow-env-credential -- Netlify's read-only public site identifier is a runtime host marker, not a user credential.
-  if (
-    process.env.NETLIFY &&
-    process.env.NETLIFY !== "false" &&
-    process.env.NETLIFY_LOCAL !== "true"
-  ) {
-    return true;
-  }
-  if (
-    process.env.AWS_LAMBDA_FUNCTION_NAME &&
-    process.env.NETLIFY_LOCAL !== "true"
-  ) {
-    return true;
-  }
-  return Boolean(
-    process.env.CF_PAGES ||
-    process.env.VERCEL ||
-    process.env.VERCEL_ENV ||
-    process.env.RENDER ||
-    process.env.FLY_APP_NAME ||
-    process.env.K_SERVICE,
-  );
-}
+export { isHostedRuntime, isShortRequestWallRuntime };
 
 export function resolveRunSoftTimeoutMs(
   overrideMs?: number,
   options?: ResolveRunSoftTimeoutOptions,
 ): number {
   const hosted = isHostedRuntime();
+  const longRunningHost = isLongRunningHostedRuntime();
   const background = options?.backgroundFunction === true;
   const hostedForegroundCeilingMs =
     getAppConfig().agent.hostedRunSoftTimeoutCeilingMs ??
-    HOSTED_SOFT_TIMEOUT_CEILING_MS;
+    (longRunningHost
+      ? LONG_RUNNING_HOST_RUN_SOFT_TIMEOUT_MS
+      : HOSTED_SOFT_TIMEOUT_CEILING_MS);
   const ceiling = background
     ? BACKGROUND_SOFT_TIMEOUT_CEILING_MS
     : hostedForegroundCeilingMs;
@@ -566,9 +557,10 @@ export function resolveRunSoftTimeoutMs(
   if (background) {
     return hosted ? BACKGROUND_SOFT_TIMEOUT_CEILING_MS : 0;
   }
-  return options?.useHostedDefault && hosted
-    ? Math.min(DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS, hostedForegroundCeilingMs)
-    : 0;
+  if (!options?.useHostedDefault || !hosted) return 0;
+  return longRunningHost
+    ? hostedForegroundCeilingMs
+    : Math.min(DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS, hostedForegroundCeilingMs);
 }
 
 export function resolveCompletedRunRetentionMs(): number {

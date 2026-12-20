@@ -57,6 +57,7 @@ Cursor · Codex
 dashboard_.$ticketId.tsx
 dbQuery / dbExec
 dbt MCP
+dbt Semantic Layer
 Debian / Ubuntu
 Fedora / RHEL
 Deno Deploy

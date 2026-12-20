@@ -457,6 +457,7 @@ import { useRowsAfterFirstPaint } from "./first-paint-rows";
 import { DatabaseFormView } from "./FormView";
 import { DatabaseGalleryView } from "./GalleryView";
 import type { GitHubCollectionPlace } from "./github-availability";
+import { DatabaseRowGitHubWriteBack } from "./github-row-write-back";
 import { GitHubSourcePanel, useGitHubSourcesRow } from "./GitHubSourcePanel";
 import { GitHubSourceStatusLine } from "./GitHubSourceStatusLine";
 import { showInlineCollectionView } from "./inline-collection-views";
@@ -18622,7 +18623,7 @@ export function DatabaseSubItemToggle({
   );
 }
 
-function RowNameCell({
+export function RowNameCell({
   item,
   nesting,
   onSubItemsOpenChange,
@@ -18733,7 +18734,9 @@ function RowNameCell({
       className={cn(
         "group group/name flex min-w-0 gap-1 hover:bg-muted/25",
         databaseRowNameCellDensityClass(rowDensity),
-        wrapCells ? "items-start" : "items-center",
+        wrapCells
+          ? "items-start"
+          : "items-center has-[[data-database-row-github]]:items-start",
       )}
     >
       {nesting ? (
@@ -18781,28 +18784,31 @@ function RowNameCell({
           placeholder="Untitled"
         />
       ) : (
-        <button
-          type="button"
-          className={cn(
-            "flex min-w-0 flex-1 items-center rounded-sm px-1 text-left text-sm hover:bg-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            databaseTitleButtonDensityClass(rowDensity, wrapCells),
-          )}
-          {...databaseRowOpenTarget(item.document.id)}
-          onClick={onPreview}
-          aria-label={`Open ${item.document.title || "Untitled"} preview`}
-        >
-          <span
+        <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-1">
+          <button
+            type="button"
             className={cn(
-              "min-w-0",
-              wrapCells
-                ? "whitespace-pre-wrap break-words"
-                : "truncate whitespace-nowrap",
-              !item.document.title && "text-muted-foreground/70",
+              "flex min-w-0 grow basis-28 items-center rounded-sm px-1 text-left text-sm hover:bg-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              databaseTitleButtonDensityClass(rowDensity, wrapCells),
             )}
+            {...databaseRowOpenTarget(item.document.id)}
+            onClick={onPreview}
+            aria-label={`Open ${item.document.title || "Untitled"} preview`}
           >
-            {item.document.title || "Untitled"}
-          </span>
-        </button>
+            <span
+              className={cn(
+                "min-w-0",
+                wrapCells
+                  ? "whitespace-pre-wrap break-words"
+                  : "truncate whitespace-nowrap",
+                !item.document.title && "text-muted-foreground/70",
+              )}
+            >
+              {item.document.title || "Untitled"}
+            </span>
+          </button>
+          <DatabaseRowGitHubWriteBack item={item} />
+        </div>
       )}
       {!editingTitle ? <DatabaseRowCommentCount item={item} /> : null}
       {canEditTitle && !editingTitle ? (

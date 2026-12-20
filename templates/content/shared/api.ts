@@ -98,6 +98,10 @@ export interface DocumentSourceInfo {
   url?: string;
   writeMode?: "review";
   syncState?: "conflicted" | "taking-file";
+  githubWriteBack?: {
+    pullRequest?: { number: number; url: string };
+    note?: { reason: "waiting" | "refused"; message: string; line?: number };
+  };
 }
 
 export type SyncState = "idle" | "linked" | "syncing" | "error" | "conflict";

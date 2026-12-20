@@ -1,3 +1,43 @@
+## 0.19.7
+
+### Patch Changes
+
+- 35eb1e6: Align dropdown submenu trigger icon spacing with menu items (`gap-2`).
+- 4676e71: Show popular OpenRouter models in the chat picker and preserve custom selections.
+- Release all public npm packages with a patch version bump.
+
+## 0.19.6
+
+### Patch Changes
+
+- e8b291e: Use the shared mouse-reactive wave animation as the branded auth background across all templates.
+- 4915b82: Style Tiptap collaboration carets and labels so remote presence indicators stay compact and non-disruptive.
+- Release all public npm packages with a patch version bump.
+- 3bde94f: Reduce avatar border and presence-ring weight across shared app surfaces.
+
+## 0.19.5
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 58d9dc3: Allow callers to keep the AI presence avatar display-only.
+
+## 0.19.4
+
+### Patch Changes
+
+- e29fee8: Add a shared hook for browser-persisted sidebar collapse preferences.
+- cef8c06: Route Clips' shadcn UI primitives through the shared Toolkit while preserving its intentional line-tab variant.
+- Release all public npm packages with a patch version bump.
+- 73c36ce: Preserve non-overlapping local edits when a newer authoritative rich-document revision arrives, and report overlapping changes without replacing the local draft.
+
+## 0.19.3
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 760d108: Add an opt-in DataGrid edge affordance that reveals horizontally scrollable content without replacing the native scroll surface.
+
 ## 0.19.2
 
 ### Patch Changes

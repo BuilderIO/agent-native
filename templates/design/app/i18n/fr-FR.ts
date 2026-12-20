@@ -1093,11 +1093,23 @@ export default {
     },
   },
   anStudioLimit: {
-    daily:
-      "Vous avez utilisé les crédits du jour. Ils sont réinitialisés à {{time}}.",
-    monthly:
-      "Votre espace de travail a utilisé les crédits du mois. Ils sont réinitialisés à {{time}}.",
-    apps: "Vous avez atteint la limite de {{count}} applications. Supprimez-en une pour en créer une autre.",
+    daily: "Vous n'avez plus de crédits jusqu'à {{time}}",
+    monthly: "Votre espace de travail n'a plus de crédits jusqu'à {{time}}",
+    apps: "Vous avez atteint la limite de {{count}} apps",
+    creditsBody:
+      "L'agent a besoin de crédits pour créer ou mettre à jour des apps. Vous pouvez continuer à modifier vos designs à la main. Votre prompt est toujours dans le champ.",
+    creditsBodyJoined:
+      "L'agent a besoin de crédits pour créer ou mettre à jour des apps. Vous pouvez continuer à modifier vos designs à la main. Votre prompt est toujours dans le champ. Nous avons bien noté votre demande précédente pour la liste d'attente.",
+    appsBody:
+      "Supprimez une app dont vous n'avez plus besoin pour faire de la place, ou rejoignez la liste d'attente pour plus d'apps. Votre prompt est toujours dans le champ.",
+    appsBodyJoined:
+      "Supprimez une app dont vous n'avez plus besoin pour faire de la place. Votre prompt est toujours dans le champ. Nous avons bien noté votre demande précédente pour la liste d'attente.",
+    joinWaitlist: "Rejoindre la liste d'attente",
+    ok: "OK",
+    done: "Terminé",
+    close: "Fermer",
+    joinedTitle: "Vous êtes sur la liste d'attente",
+    joinFailed: "Impossible de rejoindre la liste d'attente. Réessayez.",
     deleteApp: "Supprimer une ancienne app",
   },
   appRuns: {
@@ -1409,38 +1421,11 @@ export default {
       },
       unreadable: "Impossible de lire la page pour la capturer.",
       failed: "Impossible de capturer sur le canevas.",
-      refreshed: "{{name}} actualisé depuis l'app",
-      refreshedBuild:
-        "{{name}} actualisé : {{landed}} appliqués, {{missed}} manqués",
-      pending: "{{count}} en attente",
-      pendingHint:
-        "Modifié sur le canevas. Ces modifications ne figurent pas dans le code de l'application.",
-      codeChanged: "Code modifié",
-      codeChangedHint:
-        "Un agent a modifié le code de ce cadre. Ouvrez-le dans Interact ou actualisez la copie du canevas.",
-      building: "Construction en cours",
-      buildFailed: "Échec de la construction",
-      statusUnknown: "Statut inconnu",
       notInPreview: "Absent de l'aperçu",
       notInPreviewAtWidth: "Absent de l'aperçu à cette largeur",
-      statusUnknownHint:
-        "Impossible de vérifier si le code de ce cadre a changé.",
-      origin: "Capturé depuis",
       originWidth: "{{width}} px de large",
       askAgent: "Demander à l'agent",
       openInInteract: "Ouvrir dans Interact",
-      buildFrame: "Compiler ce cadre",
-      refreshKeep: "Conserver mes modifications",
-      refreshReplace: "Remplacer par la nouvelle capture",
-      refreshNew: "Capturer comme nouveau cadre",
-      replaceConfirmTitle: "Supprimer vos modifications sur ce cadre ?",
-      replaceConfirmDescription:
-        "Le remplacer par la nouvelle capture supprime les modifications faites ici. Cette action est irréversible.",
-      refreshReplaceAction: "Remplacer",
-      refreshUnplaced:
-        "Certaines modifications de {{name}} n'ont pas pu être conservées. L'agent les applique.",
-      refreshUnplacedPrompt:
-        "L'actualisation de {{name}} n'a pas pu appliquer ces modifications à la nouvelle capture. Applique chacune sur ce cadre avec edit-design, puis dis-moi ce que tu as fait :\n{{edits}}",
       deleteFrame: "Supprimer le cadre",
       captured: "Capturé sur le canevas sous le nom {{name}}",
       showOnCanvas: "Afficher sur le canevas",
@@ -1781,36 +1766,41 @@ export default {
       binary: "Fichier binaire",
       select: "Sélectionne un fichier",
     },
+    liveFrame: {
+      badge: "En direct : l'app en cours d'exécution",
+      building: "Construction",
+      locked: "C'est l'app en direct. Elle ne peut pas être modifiée.",
+      makeCopy: "Faire une copie",
+      inspectorTitle: "En direct · {{route}}",
+      inspectorBody:
+        "L'app en cours d'exécution. Elle se met à jour à chaque changement de l'app. Parcourez-la dans Interagir ; elle ne peut pas être modifiée.",
+      built: "{{name}} construit dans {{route}}",
+      copyOf: "Copie de {{route}}",
+      made: "Créée",
+      differs: "Différences avec la version en direct",
+      frames_one: "{{count}} cadre",
+      frames_many: "{{count}} cadres",
+      frames_other: "{{count}} cadres",
+    },
+    buildChip: {
+      placeholder: "Posez une question ou modifiez la sélection…",
+      note: "Ajouter une note (facultatif)",
+      label: "Construire {{name}} · {{detail}}",
+      places_one: "{{count}} endroit",
+      places_many: "{{count}} endroits",
+      places_other: "{{count}} endroits",
+      overlap: "Les deux modifient {{route}}. L'agent les combinera.",
+      stale:
+        "Cette copie est basée sur {{route}} du {{time}}. L'app a changé depuis.",
+      buildOnLatest: "Construire sur la dernière version",
+      refreshFirst: "Actualiser la copie d'abord",
+      send: "Envoyer",
+      remove: "Retirer",
+    },
     build: {
-      trigger: "Build",
-      dismiss: "Ignorer la modification",
-      retry: "Réessayer",
-      text: "Texte",
-      loadError: "Impossible de charger vos modifications",
-      truncated: "Seuls les 50 premiers frames sont vérifiés",
-      cannotDismiss: "Cette modification ne peut pas être ignorée ici",
-      added: "Ajouté",
-      removed: "Supprimé",
       copies: "Build modifie les {{count}} copies",
       justThisOne: "Seulement celui-ci",
       justThisOneFailed: "Impossible de modifier ce réglage",
-      run: "Lancer le Build",
-      finished: "Build terminé",
-      nothingToBuild: "Aucune modification en attente à compiler",
-      result:
-        "{{landed}} appliqués, {{missed}} manqués, {{waiting}} en attente d'actualisation",
-      files: "Fichiers modifiés : {{files}}",
-      filesUnknown: "Les fichiers modifiés ne sont pas connus",
-      statusLanded: "Dans le code",
-      statusMissed: "Introuvable",
-      statusSent: "Envoyé",
-      statusNotSent: "Non envoyé",
-      statusFailed: "Non appliqué",
-      discard: "Annuler les modifications",
-      checkAppTitle: "Réessayer ce changement ?",
-      checkAppDescription:
-        "Builder applique peut-être encore ce changement. Vérifiez d'abord l'application.",
-      checkAppCancel: "Annuler",
       textFromData:
         "Ce texte provient de données. Build le modifiera là où ces données sont définies.",
     },
@@ -2545,6 +2535,8 @@ export default {
     copyAgentPrompt: "Copier le prompt de l'agent",
   },
   layersPanel: {
+    stressText: "Allonger le texte",
+    checkTapZones: "Vérifier les zones tactiles",
     title: "Calques",
     screens: "Cadres",
     pages: "Pages",
@@ -3509,9 +3501,14 @@ export default {
   fusionApp: {
     banner: {
       starting: "Démarrage de votre app…",
-      building: "Création de votre app…",
       buildFailed: "Impossible de créer votre app",
       retry: "Réessayer",
+    },
+    setup: {
+      title: "Configuration de votre app",
+      project: "Préparation de votre projet",
+      install: "Installation du nécessaire",
+      start: "Démarrage de votre app",
     },
     menu: {
       previewOrPublish: "Prévisualiser ou publier l'app",

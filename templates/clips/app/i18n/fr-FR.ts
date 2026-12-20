@@ -1553,6 +1553,7 @@ const messages = {
     transcript: "Transcription",
     comment: "Commentaire",
     titleOrDescription: "Titre ou description",
+    meaning: "Lié par le sens",
     matchAt: "Correspondance à {{time}} dans la vidéo",
   },
   organizationSwitcher: {
@@ -1825,6 +1826,10 @@ const messages = {
     editLabel: "Edit clip title (Localisé)",
   },
   chapterList: {
+    intro: "Introduction",
+    copyChapters: "Copier les chapitres",
+    loopSelection: "Lire en boucle",
+    stopLoop: "Arrêter la boucle",
     add: "Ajouter des chapitres",
     editLabel: "Modifier les chapitres",
     placeholder: "0:00 Introduction\n1:30 Section suivante",

@@ -48,6 +48,18 @@ namespaced tables; this layer adds its own fixed tables.
   the change feed, and hybrid search in Content's `search-documents`, which
   fuses word and meaning matches. Organizations can turn it off (see
   [Meaning lane](#meaning-lane)).
+- **Clips:** registers three kinds of item in
+  `templates/clips/server/db/search.ts`, with change capture as migrations
+  114 to 120: recordings (title and description), transcripts (filed under
+  their recording's id, with no title, so renaming a recording doesn't embed
+  its transcript again, and whole: `semanticChunkLimit` 160, about three hours
+  of talk), and meetings (title, AI summary and the owner's notes).
+  `search-recordings` and `search-meetings` read them as Content does, with
+  hybrid search, and fall back to their old scans while the index builds. They
+  keep their own access rules and check each meaning match against them; the
+  index only proposes candidates. Comments, attendees and dictations are
+  still scanned. A meaning match opens a recording at its start, since the
+  index doesn't say where in a transcript it matched.
 - **Not built yet:** the `searchResources` library call, `createSearchAction`,
   the per-app `search` action, cursors, chunks and passage snippets, audience
   tokens, `ts_rank_cd` ordering, the `search_vocabulary` table and typo
@@ -546,7 +558,15 @@ OpenAI's `text-embedding-3-small`.
   it. The budget's capacity and window are part of its key, so a release that
   changes them starts counting afresh.
 - **Chunks.** About 1,200 characters each, cut at sentence ends and led by the
-  title and summary (cut to 400 characters), with at most 12 per page. A page
+  title and summary (cut to 400 characters), with at most 12 per page. A
+  registration with long text, such as call transcripts, raises that with
+  `semanticChunkLimit` (at most 200, about three hours of talk). A page with
+  more chunks than one call carries is embedded in several calls, sent
+  together and taken from the provider's budget together, so it gets them all
+  or waits whole. A model is held to what it sends in eight calls and one
+  window of its budget, never fewer than 12 chunks: one that takes a single
+  input a call embeds 12 as before. Searches on such a registration read 200
+  chunk matches instead of 100, so a few long pages can't fill them. A page
   scores as its best chunk. A resource whose `load` returns `semantic: false`,
   such as a trashed or hidden Content page, stays in the word index but isn't
   embedded, and its vectors are deleted; restoring it embeds it again.

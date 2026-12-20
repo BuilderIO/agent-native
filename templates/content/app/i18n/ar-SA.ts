@@ -46,7 +46,8 @@ const database = {
   githubModeViewOnly: "للعرض فقط",
   githubModeViewOnlyHelp: "لتغيير صفحة، عدّل ملفها على GitHub.",
   githubModeReview: "المراجعة قبل إرسال التعديلات",
-  githubModeReviewHelp: "تُحرَّر الصفحات هنا، ويُدمج كل push مع هذه التعديلات.",
+  githubModeReviewHelp:
+    "تُحرَّر الصفحات هنا. يقترح روبوت GitHub الخاص بـ Content هذه التعديلات في طلب سحب، ويُدمج كل push معها.",
   githubModeBotNotInstalled:
     "يحتاج التحرير هنا إلى تثبيت روبوت GitHub الخاص بـ Content على هذا المستودع.",
   githubModeInstallBot: "تثبيت الروبوت على GitHub",
@@ -199,7 +200,7 @@ const database = {
   sourceLoadingPageContent: "جارٍ تحميل محتوى الصفحات: {{done}} من {{total}}",
   sourceEditingGitHub: "لا يمكنك تعديل هذه الصفحات هنا. عدّلها على GitHub.",
   sourceEditingGitHubReview:
-    "يمكنك تعديل هذه الصفحات هنا. تبقى التعديلات في Content، ويُدمج كل push إلى GitHub معها.",
+    "يمكنك تعديل هذه الصفحات هنا. إذا كان روبوت GitHub الخاص بـ Content مثبتًا على هذا المستودع، فإنه يقترح هذه التعديلات في طلب سحب. ويُدمج كل push إلى GitHub معها.",
   sourceEditingNotion: "لا يمكنك تعديل تفاصيل Notion هنا. عدّلها في Notion.",
   sourceEditingBuilderDetails:
     "لا يمكنك تعديل تفاصيل Builder هنا. عدّلها في Builder.",
@@ -820,7 +821,7 @@ const editor = {
     "للعرض فقط. تتبع هذه الصفحة ملفًا في GitHub وتتحدث بعد كل دفع.",
   githubSourceOpenFile: "فتح في GitHub",
   githubSourceReview:
-    "تتبع هذه الصفحة ملفًا في GitHub. تبقى التعديلات هنا في Content، ويُدمج كل push معها.",
+    "تتبع هذه الصفحة ملفًا في GitHub. إذا كان روبوت GitHub الخاص بـ Content مثبتًا على المستودع، فإنه يقترح التعديلات التي تُجرى هنا في طلب سحب. ويُدمج كل push مع هذه التعديلات.",
   githubSourceConflict:
     "غيّر push إلى GitHub شيئًا عُدِّل هنا أيضًا، لذلك احتفظت هذه الصفحة بتعديلاتها وتخطّت تلك النسخة من الملف.",
   githubSourceUseFile: "استخدام نسخة GitHub",
@@ -834,6 +835,16 @@ const editor = {
   githubSourceTryAgain: "حاول مرة أخرى",
   githubSourceUseFileHeldAgain:
     "عُدّلت الصفحة بعد طلبك، لذا احتفظ Content بهذه التعديلات ولم يستخدم نسخة GitHub.",
+  githubSourceReviewSends:
+    "تتبع هذه الصفحة ملفًا في GitHub. تنتقل التعديلات هنا إلى طلب سحب، ويُدمج كل push معها.",
+  githubWriteBackInPullRequest: "في PR #{{number}}",
+  githubWriteBackWaiting: "تعديلات جديدة قيد الانتظار",
+  githubWriteBackWaitingReason:
+    "تنتظر التعديلات الجديدة على هذه الصفحة إرسالها إلى GitHub.",
+  githubWriteBackRefused: "تعديلات جديدة لم تُرسل",
+  githubWriteBackRefusedReason:
+    "لا يمكن إرسال التعديلات الجديدة على هذه الصفحة إلى GitHub.",
+  githubWriteBackLine: "راجع السطر {{line}} من الملف.",
   syncedPageBuilder: "تأتي هذه الصفحة من نموذج {{name}} في Builder.",
   syncedPageBuilderReadOnly: "لا تُرسل التعديلات هنا إلى Builder.",
   syncedPageBuilderStageOnly:

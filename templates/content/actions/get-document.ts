@@ -79,8 +79,8 @@ import {
   documentRevisionToken,
 } from "./_document-edit-mutation.js";
 import { serializeDocumentSource } from "./_document-source.js";
+import { readGitHubPageStatuses } from "./_github-sender.js";
 import { refreshGitHubPageBeforeRead } from "./_github-source-freshness.js";
-import { readGitHubRowStatus } from "./_github-source.js";
 import {
   interactiveHtmlBlockLinks,
   type InteractiveHtmlBlockLink,
@@ -519,7 +519,7 @@ export default defineAction({
           )
         : undefined,
       source?.writeMode === GITHUB_REVIEW_WRITE_MODE
-        ? readGitHubRowStatus(doc.id)
+        ? readGitHubPageStatuses([{ id: doc.id, source }], undefined, doc)
         : null,
     ]);
     const bodyHydrationTarget =
@@ -766,9 +766,8 @@ export default defineAction({
       fullWidth: Boolean(doc.fullWidth),
       visibility: doc.visibility,
       source:
-        source &&
-        (githubRowStatus === "conflicted" || githubRowStatus === "taking-file")
-          ? { ...source, syncState: githubRowStatus }
+        source && githubRowStatus
+          ? { ...source, ...githubRowStatus.get(doc.id) }
           : source,
       accessRole: access.role,
       canComment: canCommentRole(access.role),

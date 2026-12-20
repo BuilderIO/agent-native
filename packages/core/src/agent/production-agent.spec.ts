@@ -13,7 +13,7 @@ import {
 } from "@agent-native/agentkit/protocol";
 import { mockEvent } from "h3";
 import sharp from "sharp";
-import { describe, expect, it, onTestFinished, vi } from "vitest";
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { z } from "zod";
 
 import { actionArgumentsHash } from "../action-arguments-identity.js";
@@ -11346,6 +11346,8 @@ describe("createProductionAgentHandler", () => {
 
   it("adds MCP actions for authenticated requests and skips anonymous runs", async () => {
     const seenActionNames: string[][] = [];
+    const prewarmAdditionalActions = vi.fn();
+    const prepareRequest = vi.fn(() => ({}));
     const mcpToolName = `mcp__user_${hashEmail("alice@example.com")}_calendar__list`;
     const resolveAdditionalActions = vi.fn(async () => ({
       [mcpToolName]: actionEntry({}),
@@ -11372,6 +11374,8 @@ describe("createProductionAgentHandler", () => {
       engine,
       actions: {},
       resolveAdditionalActions,
+      prewarmAdditionalActions,
+      prepareRequest,
       resolveActionSurface: async ({ availableActionNames }) => {
         seenActionNames.push(availableActionNames);
         return { mode: "default" };
@@ -11398,6 +11402,13 @@ describe("createProductionAgentHandler", () => {
       internalContinuation: false,
     });
     expect(seenActionNames[0]).toContain(mcpToolName);
+    expect(prewarmAdditionalActions).toHaveBeenCalledExactlyOnceWith({
+      ownerEmail: "alice@example.com",
+      orgId: "acme",
+    });
+    expect(prewarmAdditionalActions.mock.invocationCallOrder[0]).toBeLessThan(
+      prepareRequest.mock.invocationCallOrder[0] ?? 0,
+    );
 
     await runWithRequestContext(
       {
@@ -11409,6 +11420,7 @@ describe("createProductionAgentHandler", () => {
     );
 
     expect(resolveAdditionalActions).toHaveBeenCalledOnce();
+    expect(prewarmAdditionalActions).toHaveBeenCalledOnce();
     expect(seenActionNames[1]).not.toContain(mcpToolName);
   });
 
@@ -15140,6 +15152,43 @@ describe("runAgentLoop", () => {
     }
   });
 
+  it.each<[string, () => void]>([
+    ["Cloud Run", () => vi.stubEnv("K_SERVICE", "analytics-api")],
+    ["Fly", () => vi.stubEnv("FLY_APP_NAME", "analytics")],
+    ["Render", () => vi.stubEnv("RENDER", "true")],
+  ])(
+    "a hung FIRST model event has NO in-loop bound on a streaming host (%s)",
+    async (_host, markHost) => {
+      const restoreEnv = snapshotAndClearRuntimePredicateEnv();
+      markHost();
+      vi.useFakeTimers({ now: 1_000_000 });
+      const events: AgentChatEvent[] = [];
+      const controller = new AbortController();
+
+      try {
+        const run = runAgentLoop({
+          engine: abortableHangingEngine(),
+          model: "test-model",
+          systemPrompt: "system",
+          tools: [],
+          messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+          actions: {},
+          send: (event) => events.push(event),
+          signal: controller.signal,
+        });
+        void run.catch(() => undefined);
+
+        await vi.advanceTimersByTimeAsync(10 * 60_000);
+        expect(events).toEqual([{ type: "model_stream", status: "start" }]);
+        controller.abort();
+        await run.catch(() => undefined);
+      } finally {
+        vi.useRealTimers();
+        restoreEnv();
+      }
+    },
+  );
+
   it("a gap AFTER the first event is NEVER bounded in-loop, even on hosted foreground", async () => {
     const restoreEnv = snapshotAndClearRuntimePredicateEnv();
     process.env.AWS_LAMBDA_FUNCTION_NAME = "server";
@@ -18486,6 +18535,11 @@ describe("runAgentLoop", () => {
   });
 
   describe("provider-api-request POST retries", () => {
+    // provider-api-request sends with stored credentials, so it needs a caller.
+    beforeEach(() => {
+      vi.stubEnv("AGENT_USER_EMAIL", "owner@example.com");
+      return () => vi.unstubAllEnvs();
+    });
     const providerRequestAction = (
       executeRequest: (args: unknown) => Promise<unknown>,
     ): ActionEntry => ({

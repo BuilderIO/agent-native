@@ -115,6 +115,8 @@ export {
   recordBuilderSignupBinding,
   getSession,
   getBrowserCookieSession,
+  startGoogleVerification,
+  completeGoogleVerification,
   isSessionResolutionUnavailable,
   getMcpOAuthBearerSession,
   logout,
@@ -958,7 +960,14 @@ export {
   type FusionBranchRef,
   type EnsureFusionContainerResult,
   type SendFusionMessageResult,
+  mintFusionToolSession,
+  type FusionToolSession,
 } from "./fusion-app.js";
+export {
+  openFusionToolSocket,
+  FusionToolSocketError,
+  type FusionToolSocket,
+} from "./fusion-tool-socket.js";
 export {
   isAnStudioFlagEnabled,
   registerAnStudioChatHooks,
@@ -1107,6 +1116,12 @@ export function defineNitroPlugin(def: NitroPluginDef): NitroPluginDef {
   return def;
 }
 export { appStateListKeysByKeySuffixPrefix } from "./application-state-maintenance.js";
+export {
+  PRIVILEGED_OPERATION_REFUSED_ERROR_CODE,
+  PRIVILEGED_OPERATION_REFUSED_MESSAGE,
+  privilegedRequestRefusal,
+  refusesPrivilegedOperation,
+} from "./privileged-operation.js";
 export {
   PROVIDER_PAUSE_FORBIDDEN,
   assertProviderPauseOperator,

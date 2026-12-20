@@ -48,7 +48,7 @@ const database = {
     "페이지를 바꾸려면 GitHub에서 해당 파일을 편집하세요.",
   githubModeReview: "되쓰기 전 검토",
   githubModeReviewHelp:
-    "페이지를 여기서 편집하고, 푸시할 때마다 그 편집과 병합됩니다.",
+    "페이지를 여기서 편집합니다. Content의 GitHub 봇이 그 편집을 풀 리퀘스트로 제안하고, 푸시할 때마다 그 편집과 병합됩니다.",
   githubModeBotNotInstalled:
     "여기서 편집하려면 이 저장소에 Content의 GitHub 봇이 필요합니다.",
   githubModeInstallBot: "GitHub에서 봇 설치",
@@ -211,7 +211,7 @@ const database = {
   sourceEditingGitHub:
     "이 페이지는 여기서 편집할 수 없습니다. GitHub에서 편집하세요.",
   sourceEditingGitHubReview:
-    "이 페이지는 여기서 편집할 수 있습니다. 편집 내용은 Content에 남고, GitHub에 푸시할 때마다 병합됩니다.",
+    "이 페이지는 여기서 편집할 수 있습니다. 이 저장소에 Content의 GitHub 봇이 설치되어 있으면 봇이 그 편집을 풀 리퀘스트로 제안합니다. GitHub에 푸시할 때마다 그 편집과 병합됩니다.",
   sourceEditingNotion:
     "Notion의 세부 정보는 여기서 편집할 수 없습니다. Notion에서 편집하세요.",
   sourceEditingBuilderDetails:
@@ -841,7 +841,7 @@ const editor = {
     "보기 전용. 이 페이지는 GitHub의 파일을 따르며 푸시할 때마다 업데이트됩니다.",
   githubSourceOpenFile: "GitHub에서 열기",
   githubSourceReview:
-    "이 페이지는 GitHub의 파일을 따릅니다. 여기서 한 편집은 Content에 남고, 푸시할 때마다 병합됩니다.",
+    "이 페이지는 GitHub의 파일을 따릅니다. 저장소에 Content의 GitHub 봇이 설치되어 있으면 봇이 여기서 한 편집을 풀 리퀘스트로 제안합니다. 푸시할 때마다 그 편집과 병합됩니다.",
   githubSourceConflict:
     "GitHub 푸시가 여기서도 편집된 부분을 바꿔서, 이 페이지는 편집 내용을 유지하고 해당 버전의 파일을 건너뛰었습니다.",
   githubSourceUseFile: "GitHub 버전 사용",
@@ -856,6 +856,16 @@ const editor = {
   githubSourceTryAgain: "다시 시도",
   githubSourceUseFileHeldAgain:
     "요청 후 페이지가 편집되어 그 편집을 유지했고 GitHub 버전은 사용하지 않았습니다.",
+  githubSourceReviewSends:
+    "이 페이지는 GitHub의 파일을 따릅니다. 여기서 한 편집은 풀 리퀘스트로 보내지고, 푸시할 때마다 병합됩니다.",
+  githubWriteBackInPullRequest: "PR #{{number}}에 포함됨",
+  githubWriteBackWaiting: "새 편집 대기 중",
+  githubWriteBackWaitingReason:
+    "이 페이지의 새 편집이 GitHub로 보내지기를 기다리고 있습니다.",
+  githubWriteBackRefused: "새 편집 전송 안 됨",
+  githubWriteBackRefusedReason:
+    "이 페이지의 새 편집을 GitHub로 보낼 수 없습니다.",
+  githubWriteBackLine: "파일의 {{line}}번째 줄을 확인하세요.",
   syncedPageBuilder: "이 페이지는 Builder의 {{name}} 모델에서 가져왔습니다.",
   syncedPageBuilderReadOnly:
     "여기서 편집한 내용은 Builder로 보내지지 않습니다.",

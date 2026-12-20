@@ -195,7 +195,7 @@ describe("The GitHub step in Sources", () => {
     );
     const text = document.body.textContent;
     expect(text).toContain(
-      "Edit these pages here. Edits stay in Content, and each push to GitHub merges with them.",
+      "Edit these pages here. If Content's GitHub bot is installed on this repository, it proposes those edits in a pull request. Each push to GitHub merges with them.",
     );
     expect(text).not.toContain("You can’t edit these pages here.");
   });

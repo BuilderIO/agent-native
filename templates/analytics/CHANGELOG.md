@@ -3,6 +3,28 @@
 All notable user-facing changes to Agent-Native Analytics are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-18
+
+### Added
+
+- Chart panels now have a View data option that shows the rows behind the chart, with a Chart/Data toggle in full screen.
+
+### Improved
+
+- The first chat after a quiet spell starts faster and still sees your dbt metrics.
+
+## 2026-12-17
+
+### Improved
+
+- Inside Agent-Native Desktop, Analytics opens on dashboards and leaves chat to the Desktop sidebar instead of showing a second Ask chat.
+
+## 2026-12-15
+
+### Fixed
+
+- Google Sheets export now saves each person's export to their own Google Drive, using their own Sheets connection.
+
 ## 2026-12-14
 
 ### Added
@@ -1275,40 +1297,5 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 ### Fixed
 
 - Chat no longer claims a data source is disconnected when it simply hadn't checked, which could make the agent refuse its own follow-up as a prompt injection.
-
-## 2026-07-26
-
-### Added
-
-- Line, area, and bar dashboard panels can plot series on a second right-hand y-axis, so counts and rates read correctly on one chart.
-
-### Fixed
-
-- Error issues now group by message as well as stack frame, and 'users affected' counts only real identities instead of every anonymous event
-- Scheduled dashboard email reports now arrive complete and reliably every time
-- Session replays now detect rage clicks, so the rage-click filter and badge finally surface frustrated sessions
-
-## 2026-07-25
-
-### Improved
-
-- Analytics dashboards and scheduled reports are faster and more reliable with large event histories.
-- App branding now uses the product name without the Agent-Native prefix.
-- Settings navigation now keeps Manage agent as a dedicated linked destination at the bottom.
-
-## 2026-07-24
-
-### Improved
-
-- Analytics charts now explain slow loads and offer a direct retry action.
-- Analytics finds saved dashboards and queries far more reliably, and answers list and cohort questions in one query instead of grinding for minutes
-- Secondary controls and dashboard surfaces now use quieter borderless styling.
-- Manage agent is clearly marked as a link to its dedicated page
-- Sidebar utility controls now follow a consistent footer order.
-
-### Fixed
-
-- Daily dashboard emails now load signed reports more reliably instead of falling back to a link-only message
-- Notion access errors now explain that a page needs sharing with the integration, instead of naming an unrelated integration label
 
 For the full list of updates, see the [changelog folder](./changelog/).
