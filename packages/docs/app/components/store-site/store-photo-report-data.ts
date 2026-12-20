@@ -3,7 +3,7 @@ import { groupReport } from "./store-group-report-data";
 import { relatedFeatures } from "./store-related-features";
 // Support can be verified from first-party references. Hands-on checks are identified separately.
 export const evidenceUrl =
-  "https://github.com/BuilderIO/agent-native/blob/35c012ace0b08aa54127cff35f431f94d7e7e86c/packages/docs/scripts/store-evidence/README.md";
+  "https://github.com/BuilderIO/agent-native/blob/e5cdf4d8082482b5e2841604c3e79f423d370f74/packages/docs/scripts/store-evidence/README.md";
 const photoEditing = evidenceUrl.replace(
   "/README.md",
   "/photocraft/editing/README.md",
