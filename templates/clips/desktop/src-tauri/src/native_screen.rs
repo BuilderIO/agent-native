@@ -938,9 +938,9 @@ struct SegmentFinalize {
 }
 
 impl SegmentFinalize {
-    fn new(stops_child: bool) -> Self {
+    fn new(stops_child: bool, stopped_at: Instant) -> Self {
         Self {
-            stopped_at: Instant::now(),
+            stopped_at,
             stops_child,
             outcome: Mutex::new(None),
             done: Condvar::new(),
@@ -1016,6 +1016,12 @@ pub(crate) enum NativeFullscreenBackend {
         clip_sink: Arc<Mutex<Option<custom_capture::ClipSinkSlot>>>,
         /// Live cadence control: an attached explicit Clip demands its rate here.
         cadence: custom_capture::CustomCaptureCadence,
+    },
+    /// Lets tests keep a segment save pending and control when its stream ended.
+    #[cfg(test)]
+    TestStream {
+        ended_at: Option<Instant>,
+        save: Option<std::sync::mpsc::Receiver<()>>,
     },
 }
 
@@ -1449,6 +1455,8 @@ impl Drop for NativeFullscreenBackend {
                     shutdown.store(true, Ordering::SeqCst);
                 }
             }
+            #[cfg(test)]
+            NativeFullscreenBackend::TestStream { .. } => {}
         }
     }
 }
@@ -5766,6 +5774,8 @@ fn stream_ended_at(backend: &NativeFullscreenBackend) -> Option<Instant> {
     match backend {
         #[cfg(target_os = "macos")]
         NativeFullscreenBackend::ScreenCaptureKit { finish, .. } => finish.ended_at(),
+        #[cfg(test)]
+        NativeFullscreenBackend::TestStream { ended_at, .. } => *ended_at,
         _ => None,
     }
 }
@@ -5791,13 +5801,14 @@ fn finalize_segment_unlocked<'a>(
     Result<(), String>,
 )> {
     let session = guard.as_mut()?;
+    let stopped_at = recording_end_at(session, Instant::now());
     let Some(mut backend) = session.backend.take() else {
         return Some((guard, Ok(())));
     };
-    let pending = Arc::new(SegmentFinalize::new(matches!(
-        backend,
-        NativeFullscreenBackend::Screencapture { .. }
-    )));
+    let pending = Arc::new(SegmentFinalize::new(
+        matches!(backend, NativeFullscreenBackend::Screencapture { .. }),
+        stopped_at,
+    ));
     session.finalizing = Some(Arc::clone(&pending));
     drop(guard);
     let outcome = stop_native_recording(&mut backend, true);
@@ -9818,6 +9829,13 @@ pub(crate) fn stop_native_recording(
 
             Ok(())
         }
+        #[cfg(test)]
+        NativeFullscreenBackend::TestStream { save, .. } => {
+            if let Some(save) = save.take() {
+                let _ = save.recv();
+            }
+            Ok(())
+        }
     }
 }
 
@@ -13605,10 +13623,10 @@ mod audio_track_probe_tests {
 #[cfg(test)]
 mod segment_recovery_tests {
     use super::{
-        mark_pause_failure, media_durations_materially_match,
+        finalize_segment_unlocked, mark_pause_failure, media_durations_materially_match,
         recover_from_unusable_current_segment, take_and_finalize_active_session,
-        validate_recording_segment_file, NativeFullscreenRecordingState, NativeFullscreenSession,
-        RestartInfo, SegmentFinalize, MP4_RECORDING_MIME_TYPE,
+        validate_recording_segment_file, NativeFullscreenBackend, NativeFullscreenRecordingState,
+        NativeFullscreenSession, RestartInfo, SegmentFinalize, MP4_RECORDING_MIME_TYPE,
     };
     use std::io::Write;
     use std::path::PathBuf;
@@ -13745,8 +13763,7 @@ mod segment_recovery_tests {
             if paused {
                 session.paused_at = Some(capture_ended_at);
             } else {
-                let mut pending = SegmentFinalize::new(false);
-                pending.stopped_at = capture_ended_at;
+                let pending = SegmentFinalize::new(false, capture_ended_at);
                 pending.finish(Ok(()));
                 session.finalizing = Some(Arc::new(pending));
             }
@@ -13757,6 +13774,70 @@ mod segment_recovery_tests {
             let _ = std::fs::remove_file(path);
             assert_eq!(result.unwrap().duration_ms, 25_000);
         }
+    }
+
+    #[test]
+    fn stop_during_a_slow_file_switch_keeps_the_stream_end_time() {
+        let started_at = Instant::now()
+            .checked_sub(Duration::from_secs(40))
+            .unwrap_or_else(Instant::now);
+        let stream_ended_at = started_at + Duration::from_secs(30);
+        let stop_requested_at = started_at + Duration::from_secs(42);
+        let path = temp_path("slow-file-switch");
+        write_mp4(&path, true);
+        let mut session = test_session(vec![path.clone()]);
+        session.started_at = started_at;
+        let (release_save, save) = std::sync::mpsc::channel();
+        session.backend = Some(NativeFullscreenBackend::TestStream {
+            ended_at: Some(stream_ended_at),
+            save: Some(save),
+        });
+        let state = NativeFullscreenRecordingState::default();
+        *state.inner.lock().unwrap() = Some(session);
+
+        std::thread::scope(|scope| {
+            let save = scope
+                .spawn(|| finalize_segment_unlocked(&state, state.inner.lock().unwrap()).is_some());
+            let deadline = Instant::now() + Duration::from_secs(10);
+            loop {
+                let pending = state.inner.try_lock().is_ok_and(|guard| {
+                    guard
+                        .as_ref()
+                        .is_some_and(|session| session.finalizing.is_some())
+                });
+                if pending {
+                    break;
+                }
+                assert!(
+                    Instant::now() < deadline,
+                    "file switch save never became pending"
+                );
+                std::thread::yield_now();
+            }
+
+            let stop = scope.spawn(|| {
+                take_and_finalize_active_session(&state, None, stop_requested_at, |_| {})
+            });
+            loop {
+                let taken = state.inner.try_lock().is_ok_and(|guard| guard.is_none());
+                if taken {
+                    break;
+                }
+                assert!(
+                    Instant::now() < deadline,
+                    "Stop did not take over the pending save"
+                );
+                std::thread::yield_now();
+            }
+            drop(release_save);
+
+            let result = stop.join().unwrap().unwrap();
+            assert!(!save.join().unwrap());
+            assert_eq!(result.stop_outcome, Ok(()));
+            assert_eq!(result.consolidate_outcome, Ok(()));
+            assert_eq!(result.duration_ms, 30_000);
+        });
+        let _ = std::fs::remove_file(path);
     }
 
     #[test]
