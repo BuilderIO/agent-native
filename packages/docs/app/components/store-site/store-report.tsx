@@ -9,6 +9,7 @@ import { Link } from "react-router";
 import type { storeReport } from "../../lib/store-report.server";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { alternativesPath } from "./store-alternatives-data";
+import { EditorLabel } from "./store-editor-label";
 import { OfficeFiles } from "./store-office-files";
 import { StoreDisclaimer } from "./store-parts";
 import { evidenceUrl } from "./store-photo-report-data";
@@ -406,7 +407,13 @@ export function StoreReport({ report }: { report: Report }) {
                     }
                     alt={label}
                   />
-                  <figcaption className="mt-2 text-sm">{label}</figcaption>
+                  <figcaption className="mt-2 text-sm">
+                    {suffix && label ? (
+                      <EditorLabel name={label} compact />
+                    ) : (
+                      label
+                    )}
+                  </figcaption>
                 </figure>
               ))}
             </div>

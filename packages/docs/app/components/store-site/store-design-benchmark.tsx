@@ -3,6 +3,7 @@ import { benchmarkMethodology } from "./benchmark-pages";
 import { BenchmarkEditorDetails } from "./store-benchmark-editor-details";
 import { creativeChoices } from "./store-creative-choices";
 import { designComparison } from "./store-design-comparisons";
+import { EditorLabel } from "./store-editor-label";
 import { designMatch, FileGallery, type FileView } from "./store-file-fidelity";
 import { evidenceUrl } from "./store-photo-report-data";
 import { useStorePath } from "./store-site-flag";
@@ -84,6 +85,7 @@ const samples: FileView[] = examples.map(([id, name, observation]) => {
           throw new Error("Missing preview measurement for " + id);
         return {
           src: base + "-" + app + "-matched.png",
+          editor: app,
           label: app + " · " + delta.toFixed(2) + "% " + copy.limit,
         };
       }),
@@ -121,16 +123,18 @@ export function DesignBenchmark() {
     <div className="min-w-0 space-y-6 lg:col-span-2">
       <div
         className={
-          "grid gap-4 pt-5 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr] " + rule
+          "grid gap-4 pt-5 grid-cols-2 lg:grid-cols-[2fr_1fr_1fr] " + rule
         }
       >
-        <div className="space-y-2 sm:col-span-2 lg:col-span-1">
+        <div className="space-y-2 col-span-2 lg:col-span-1">
           <h4 className={heading}>{copy.grade}</h4>
           <p className={note}>{copy.rule}</p>
         </div>
         {grades.map(({ app, passed, total, grade }) => (
           <div key={app} className="text-sm tabular-nums">
-            <div className="font-medium">{app}</div>
+            <div className="font-medium">
+              <EditorLabel name={app} />
+            </div>
             <strong className="block text-2xl font-medium tracking-tight">
               {grade}
               <span className="text-sm text-[var(--b-text-secondary)]">

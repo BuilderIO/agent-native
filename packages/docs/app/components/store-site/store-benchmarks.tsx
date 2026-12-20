@@ -32,6 +32,7 @@ import { DataDate } from "./store-data-date";
 import { DesignBenchmark } from "./store-design-benchmark";
 import { Development } from "./store-development-chart";
 import { diagramActions } from "./store-diagram-timing";
+import { EditorLabel } from "./store-editor-label";
 import { medianMs } from "./store-fieldwork";
 import { designMatch, FileGallery, psdExamples } from "./store-file-fidelity";
 import { StoreDisclaimer } from "./store-parts";
@@ -679,7 +680,7 @@ const copy = {
     "All 12 exports matched SQLite reference values. DBeaver quoted headers.",
   officeNote:
     "A content pass does not guarantee the same layout. In two spot checks, the saved text still contained 東京, but the apps showed boxes.",
-  psdDirectoryVisual: `Visual match (${psdComparable} comparable PNGs)`,
+  psdDirectoryVisual: `PhotoCraft · Visual match (${psdComparable} comparable PNGs)`,
   psdDirectoryDecoder: "Compositor decoder only · no rendering",
   psdBuckets: `${psdWithin8} more within 8/255 · ${psdOver8} over 8/255 · ${psdExcluded} excluded (three 32-bit files and one size mismatch)`,
   methodHeading: "Methodology & open data",
@@ -983,7 +984,7 @@ function PsdCompactSummary() {
       <div>
         <div className="mb-1.5 flex items-baseline justify-between gap-2 text-xs">
           <span className="text-[var(--b-text-secondary)]">
-            {copy.psdDirectoryVisual}
+            <EditorLabel name="PhotoCraft" label={copy.psdDirectoryVisual} />
           </span>
           <span className="font-medium tabular-nums text-emerald-400 light:text-emerald-800">
             {psdExact}/{psdComparable} {copy.psdLegendExact}
@@ -1008,7 +1009,7 @@ function PsdCompactSummary() {
       <div>
         <div className="mb-1.5 flex items-baseline justify-between gap-2 text-xs">
           <span className="text-[var(--b-text-secondary)]">
-            {copy.psdDirectoryDecoder}
+            <EditorLabel name="Compositor" label={copy.psdDirectoryDecoder} />
           </span>
           <span className="font-medium tabular-nums text-sky-400 light:text-sky-800">
             {compositorPsd.ok}/{compositorPsd.files} {copy.compositorLegendOk}

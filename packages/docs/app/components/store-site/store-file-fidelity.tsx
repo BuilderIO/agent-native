@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 import psds from "../../../scripts/store-evidence/psd-import/metrics.json";
 import { DataDate } from "./store-data-date";
+import { EditorLabel } from "./store-editor-label";
 import { Highlights } from "./store-highlights";
 import { evidenceUrl } from "./store-photo-report-data";
 
@@ -12,7 +13,7 @@ export type FileView = {
   source: string;
   sourceLabel?: string;
   anchor?: string;
-  images: { label: string; src: string }[];
+  images: { label: string; src: string; editor?: string }[];
 };
 export function FileGallery({ files }: { files: FileView[] }) {
   const [selected, select] = useState(0);
@@ -56,7 +57,7 @@ export function FileGallery({ files }: { files: FileView[] }) {
         ))}
       </div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
-        {file.images.map(({ label, src }, i) => (
+        {file.images.map(({ label, src, editor }, i) => (
           <figure
             key={label}
             className={i === 2 ? "m-0 col-span-2 md:col-span-1" : "m-0"}
@@ -74,7 +75,7 @@ export function FileGallery({ files }: { files: FileView[] }) {
               />
             </a>
             <figcaption className="mt-2 text-center text-sm">
-              {label}
+              {editor ? <EditorLabel name={editor} label={label} /> : label}
             </figcaption>
           </figure>
         ))}
@@ -90,10 +91,12 @@ export function FileGallery({ files }: { files: FileView[] }) {
 }
 
 function MatchBar({
+  editor,
   name,
   labels,
   counts,
 }: {
+  editor: string;
   name: string;
   labels: string[];
   counts: number[];
@@ -102,7 +105,9 @@ function MatchBar({
   const colors = ["bg-emerald-400", "bg-amber-300", "bg-rose-400"];
   return (
     <figure className="m-0 min-w-0">
-      <figcaption className="mb-2 text-sm">{name}</figcaption>
+      <figcaption className="mb-2 text-sm">
+        <EditorLabel name={editor} label={name} />
+      </figcaption>
       <div
         aria-hidden
         className="flex h-2.5 gap-0.5 overflow-hidden rounded-sm"
@@ -163,10 +168,12 @@ const summit: FileView = {
     "Before the edit, the two PNGs differed by at most 2 levels out of 255 per color channel. The third image magnifies those differences.",
   images: [
     {
+      editor: "Photoshop",
       label: "Photoshop",
       src: "/store-preview/samples/psd/summit-photoshop.webp",
     },
     {
+      editor: "PhotoCraft",
       label: "PhotoCraft",
       src: "/store-preview/samples/psd/summit-photocraft.webp",
     },
@@ -203,6 +210,7 @@ const files = examples.map(([id, name]) => {
             : ""),
     images: ["Photoshop", "PhotoCraft", "Differences in coral"].map(
       (label, i) => ({
+        ...(i < 2 ? { editor: label } : {}),
         label,
         src:
           "/store-preview/samples/psd/" +
@@ -462,7 +470,7 @@ export function DesignFidelity() {
             "% of pixels differed by more than 16 levels out of 255.",
       images: [
         { label: "Preview inside the .fig file", src: prefix + ".png" }, // i18n-ignore: English editorial edition only.
-        { label: editor, src: prefix + "-" + editor + "-matched.png" },
+        { editor, label: editor, src: prefix + "-" + editor + "-matched.png" },
         {
           label: "Differences amplified 4×", // i18n-ignore: English editorial edition only.
           src: prefix + "-" + editor + "-diffs.png",
@@ -484,15 +492,12 @@ export function DesignFidelity() {
       <div className="my-6 grid gap-5 lg:grid-cols-2 lg:gap-10">
         {(["figcraft", "pencil"] as const).map((key, i) => {
           const { values, match } = designMatch(key);
+          const app = i === 0 ? "FigCraft" : "OpenPencil";
           return (
             <MatchBar
               key={key}
-              name={
-                (i === 0 ? "FigCraft" : "OpenPencil") +
-                " · " +
-                match +
-                " median pixel match"
-              }
+              editor={app}
+              name={app + " · " + match + " median pixel match"}
               labels={["files under 1%", "files at 1–5%", "files over 5%"]}
               counts={[
                 values.filter((x) => x < 1).length,
@@ -512,7 +517,7 @@ export function DesignFidelity() {
             aria-pressed={app === editor}
             onClick={() => setEditor(app)}
           >
-            {app}
+            <EditorLabel name={app} />
           </button>
         ))}
       </div>
@@ -532,9 +537,13 @@ export function DesignFidelity() {
         <table className="w-full table-fixed text-left text-sm">
           <thead>
             <tr>
-              <th className="w-[48%] font-medium">{article.figFile}</th>
-              <th className="text-right font-medium">FigCraft</th>
-              <th className="text-right font-medium">OpenPencil</th>
+              <th className="w-[40%] font-medium">{article.figFile}</th>
+              <th className="text-right font-medium">
+                <EditorLabel compact name="FigCraft" />
+              </th>
+              <th className="text-right font-medium">
+                <EditorLabel compact name="OpenPencil" />
+              </th>
             </tr>
           </thead>
           <tbody>

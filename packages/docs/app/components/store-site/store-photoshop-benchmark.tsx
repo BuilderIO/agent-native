@@ -8,6 +8,7 @@ import { benchmarkMethodology } from "./benchmark-pages";
 import { alternativesPath } from "./store-alternatives-data";
 import { DataDate } from "./store-data-date";
 import { Development } from "./store-development-chart";
+import { EditorLabel } from "./store-editor-label";
 import { comparedPsds, PsdFidelity } from "./store-file-fidelity";
 import { PhotoBenchmarkDetails } from "./store-photo-benchmark-details";
 import { evidenceUrl } from "./store-photo-report-data";
@@ -71,12 +72,12 @@ export function StorePhotoshopBenchmark() {
                         src={file}
                         loading="lazy"
                         decoding="async"
-                        alt={article.posterAlt + app}
+                        alt={article.posterAlt + article.editions[app]}
                         className="aspect-[5/4] w-full object-contain"
                       />
                     </a>
                     <figcaption className="mt-2 text-center text-sm">
-                      {app}
+                      <EditorLabel name={app} label={article.editions[app]} />
                     </figcaption>
                   </figure>
                 ))}
@@ -126,15 +127,17 @@ export function StorePhotoshopBenchmark() {
               <dl className="mt-6 mb-0">
                 {(
                   [
-                    ["Photoshop for Mac", workflow.photoshop, article.desktop],
-                    ["PhotoCraft web", workflow.photocraft, article.web],
+                    ["Photoshop", workflow.photoshop, article.desktop],
+                    ["PhotoCraft", workflow.photocraft, article.web],
                   ] as const
                 ).map(([app, times, steps]) => (
                   <div
                     key={app}
                     className="grid gap-x-5 gap-y-2 border-t border-[var(--b-border-subtle)] py-4 sm:grid-cols-[9rem_1fr]"
                   >
-                    <dt className="font-medium">{app}</dt>
+                    <dt className="font-medium">
+                      <EditorLabel name={app} label={article.editions[app]} />
+                    </dt>
                     <dd className="m-0">
                       <span className="tabular-nums">
                         {seconds(times.medianMs)} {article.median} (
@@ -294,10 +297,11 @@ const article = {
   handoffHeading: "Could a designer revise the poster in Photoshop?",
   handoffLead:
     "The Riviera poster opens with five separate layers. The original lettering is pixels, so we added a new text layer in PhotoCraft web. We also tested which adjustments Photoshop could recognize.",
+  editions: { Photoshop: "Photoshop for Mac", PhotoCraft: "PhotoCraft web" },
   poster: [
-    ["Photoshop for Mac", "/store-preview/samples/riviera-photoshop.webp"],
-    ["PhotoCraft web", "/store-preview/samples/riviera-editor.webp"],
-  ],
+    ["Photoshop", "/store-preview/samples/riviera-photoshop.webp"],
+    ["PhotoCraft", "/store-preview/samples/riviera-editor.webp"],
+  ] as const,
   posterAlt: "Original Riviera poster with its Layers panel open in ",
   download: "Download the original Riviera PSD",
   posterNote:

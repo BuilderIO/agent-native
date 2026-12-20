@@ -1,5 +1,6 @@
 import { IconDownload } from "@tabler/icons-react";
 
+import { EditorLabel } from "./store-editor-label";
 import { evidenceUrl } from "./store-photo-report-data";
 
 const tests = [
@@ -80,7 +81,7 @@ export function OfficeFiles({ slug }: { slug?: string }) {
             <div>
               {!slug && (
                 <h3 className="mt-0 mb-2 text-lg font-medium">
-                  {app} · {format}
+                  <EditorLabel name={app} label={app + " · " + format} />
                 </h3>
               )}
               <p className="mt-0 text-sm text-emerald-300 light:text-emerald-800">

@@ -98,3 +98,28 @@ it("opens the linked app’s score breakdown on a direct visit", () => {
     window.history.replaceState(null, "", url);
   }
 });
+
+it("keeps each editor icon with its results when changing import samples", () => {
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  function icons(selector: string) {
+    return Array.from(view.container.querySelectorAll(selector), (image) => [
+      image.getAttribute("src"),
+      image.getAttribute("alt"),
+    ]);
+  }
+  const designIcons = [
+    ["/store-preview/icons/figcraft.png", ""],
+    ["/store-preview/icons/openpencil.svg", ""],
+  ];
+  expect(icons("#figma-fidelity [role=group] + div figcaption img")).toEqual(
+    designIcons,
+  );
+  fireEvent.click(view.getByRole("button", { name: "Shield" }));
+  expect(icons("#figma-fidelity [role=group] + div figcaption img")).toEqual(
+    designIcons,
+  );
+  expect(icons("#photoshop-psd [role=group] + div figcaption img")).toEqual([
+    ["/store-preview/brands/photoshop.png", ""],
+    ["/store-preview/icons/photocraft.png", ""],
+  ]);
+});
