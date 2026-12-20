@@ -2,7 +2,7 @@ import type { Reading } from "./store-alternative-guides";
 
 export const artsGuides: Partial<Record<string, Reading>> = {
   indesign: {
-    lead: "DesignCraft can take a book from flowing text to a **print-ready PDF**. The harder question is what happens when a designer using InDesign needs to revise the layout. That handoff depends on IDML.",
+    lead: "If the next designer needs an **editable INDD file**, keep InDesign. DesignCraft exported a four-page magazine with selectable text. We didn’t check whether an IDML exchange preserved the layout or whether the PDF met a printer’s requirements.",
     options: {
       designcraft: {
         fit: "Lay out a publication whose text keeps changing.",
@@ -14,7 +14,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       {
         title: "What can you send back?", // i18n-ignore: English editorial edition only.
         detail:
-          "DesignCraft can read InDesign’s INDD files. For exchange in both directions, it lists IDML. Send a sample IDML file to the next designer. Ask them to reopen it in InDesign, change a heading and check where the page breaks fall.",
+          "DesignCraft can read InDesign’s INDD files. For exchange in both directions, it lists IDML. Try a spread with a linked story and a placed photo. Reopen the exported IDML in InDesign, compare page breaks against the original PDF and run Preflight to catch missing links.",
         label: "DesignCraft file formats", // i18n-ignore: English editorial edition only.
         url: "https://github.com/storytold/designcraft#readme",
       },
@@ -28,7 +28,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   midjourney: {
-    lead: "Midjourney makes it easy to **explore variations** on an idea. ComfyUI is worth the setup when you need a **repeatable workflow**, such as making a whole catalog of product images with the same lighting and framing.",
+    lead: "Choose Midjourney to try ideas with short prompts. Choose ComfyUI to **save and rerun a sequence of edits**. We inverted and resized three solid colors without a model. Whether a generated product keeps the same lighting and framing is still an open question.",
     options: {
       comfyui: {
         fit: "Build a reusable image recipe on your Mac.",
@@ -40,7 +40,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Start with one picture", // i18n-ignore: English editorial edition only.
         detail:
-          "Try “a blue enamel kettle on a cream background, soft window light.” In Midjourney, a short description like this is enough to start. If changing the color or lighting in words gets you the result you need, you may have little use for a canvas full of controls.",
+          "Try “a blue enamel kettle on a cream background, soft window light.” In Midjourney, a short description like this is enough to start. Try the same prompt in ComfyUI with a model loaded. In both tools, change only “blue” to “red.” Compare the crop and the shadow under the kettle before choosing a tool for a catalog.",
         label: "Midjourney’s prompting guide", // i18n-ignore: English editorial edition only.
         url: "https://docs.midjourney.com/hc/en-us/articles/32023408776205-Prompt-Basics/",
       },
@@ -59,7 +59,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       squoosh: {
         fit: "Compare a compressed image with the original.",
         detail:
-          "In Agent-Native, drop in several photos to compare sizes and save individual JPEGs. The optional Compress multiple images mod adds a ZIP download. If an upload form caps each photo at 200 KB, the Limit size mod can target that limit.",
+          "Squoosh normally opens one photo at a time. In Agent-Native, the optional Compress multiple images mod lets you drop in several photos and save the JPEGs individually or together in a ZIP. Our 200 KB example used a separate mod, Limit size.",
       },
     },
     notes: [
@@ -132,7 +132,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "substance-3d-painter": {
-    lead: "TextureCraft lets you **paint directly on a 3D model**. If your studio relies on a Substance Painter preset, the deciding moment comes after export. Does the prop still look right under the lights in your game engine?",
+    lead: "Keep Substance Painter if you need to **edit layers in an existing .spp project**. Try TextureCraft for painting a new model. We exported five maps in a ZIP but didn’t check how they looked in a game engine.",
     options: {
       texturecraft: {
         fit: "Paint wear onto a model and see how it catches the light.",
@@ -158,7 +158,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "substance-3d-designer": {
-    lead: "MaterialCraft can turn one pattern into a family of textures. The deciding question is who adjusts the material next. A set of exported images works for a finished floor, while another artist may need a wear slider inside their own app.",
+    lead: "Keep Substance Designer if another artist needs **adjustable controls in an SBSAR**. For a fixed finish, try exporting your MaterialCraft graph before committing to it. We saw no download in three browser attempts.",
     options: {
       materialcraft: {
         fit: "Build variations of a surface from one graph.",
@@ -170,7 +170,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       {
         title: "For a fixed finish", // i18n-ignore: English editorial edition only.
         detail:
-          "MaterialCraft can export texture maps. Keep the graph so you can make changes later. Give the artist the color and roughness maps for both finishes and check that they line up on the same floor.",
+          "MaterialCraft documents bitmap export. Its command-line tool gave us a height map from a different template. Before promising a set of maps, export color and roughness from the same graph and check that they line up on the floor in the receiving app.",
         label: "MaterialCraft’s export examples", // i18n-ignore: English editorial edition only.
         url: "https://github.com/storytold/materialcraft#readme",
       },
@@ -184,12 +184,12 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   conductor: {
-    lead: "Conductor and T3 Code both let agents work in parallel. In T3 Code, each conversation can have **its own working copy** of the project. That matters when one change is ready to ship and another needs more work.",
+    lead: "Should the second agent see the first agent’s unfinished edits? Conductor lets agents share a workspace. For **independent changes**, both apps offer separate Git worktrees. Our T3 Code trial checked the terminal alone.",
     options: {
       t3: {
         fit: "Review each agent’s changes beside its conversation.",
         detail:
-          "Say the signup flow needs a fix and the help page still shows last year’s prices. Give each job a separate worktree. You can review and publish the price correction while the other agent investigates the signup bug.",
+          "Say the signup flow needs a fix and the help page still shows last year’s prices. Give each job a separate worktree. Leave the signup edit uncommitted. Open the pricing diff in each app and check that it shows only the price correction. Ask the pricing agent what it sees in its copy of the signup file.",
       },
     },
     notes: [
@@ -253,7 +253,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   cursor: {
-    lead: "What would you miss most about Cursor? Zed offers **edit predictions** for people who rely on Cursor Tab and an **Agent Panel** for larger changes. You can choose a different model for each.",
+    lead: "If you rely on **Cursor Tab**, keep Cursor until you’ve compared its suggestions with Zed’s on a familiar edit. Zed opened our file at line eight. Cursor stopped at sign-in, so we couldn’t compare predictions.",
     options: {
       zed: {
         fit: "Review changes across several files in one editor.",
@@ -265,7 +265,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       {
         title: "How much typing does Tab save?", // i18n-ignore: English editorial edition only.
         detail:
-          "Change a function argument and start updating the next call. Look at what Zed suggests before pressing Tab. Does it predict the new argument, or just finish the line? Repeat this in a file you edit often.",
+          "Enable predictions in both editors and start each from the same file. Rename an argument at the first call, then move to the next two calls. Which changes does each editor offer before you type, and what do you still have to enter?",
         label: "Zed’s edit prediction providers", // i18n-ignore: English editorial edition only.
         url: "https://zed.dev/docs/ai/edit-prediction",
       },
@@ -336,7 +336,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       openclaw: {
         fit: "Run a report on demand and inspect which tools the agent uses.",
         detail:
-          "Start with a sample folder and ask for a summary of yesterday’s notes. Check which files the agent read. A remote model may receive text from local files. Check your provider’s data settings before using private notes.",
+          "Try two sample notes. Put “Launch Friday” in one and “Launch moved to Monday” in a later correction. Ask for the revised launch day and both filenames. Check that the agent read both and reported Monday. A remote model may receive text from local files. Check your provider’s data settings before using private notes.",
       },
     },
     notes: [

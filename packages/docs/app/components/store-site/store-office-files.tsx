@@ -62,9 +62,7 @@ export function OfficeFiles({ slug }: { slug?: string }) {
       className="scroll-mt-28 border-t border-[var(--b-border-subtle)] pt-8"
     >
       <h2 className="m-0 text-2xl font-medium tracking-tight">
-        {slug
-          ? "What did " + first.app + " keep in 20 " + first.format + " files?"
-          : copy.heading}
+        {slug ? "File compatibility · " + first.format : copy.heading}
       </h2>
       {!slug && (
         <p className="my-4 max-w-[75ch] leading-relaxed">{copy.summary}</p>

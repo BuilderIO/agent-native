@@ -118,7 +118,7 @@ const actions = [
 
 // Editorial content for the English comparison edition.
 const article = {
-  promptHeading: "AI comparison · From prompt to flowchart",
+  promptHeading: "AI generation comparison",
   diagramIntro:
     "We asked GPT Astra to draw a shop’s returns policy, then opened the same diagram in Mermaid and Excalidraw. Both show a decision the shop never asked for.",
   miroIntro: "Working in Miro? Paste the same source into",

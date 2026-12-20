@@ -39,6 +39,10 @@ import {
 import { DesignFidelity, PsdFidelity } from "./store-file-fidelity";
 import { groupReport } from "./store-group-report-data";
 import { Highlights } from "./store-highlights";
+import {
+  publisherScreens,
+  interfaceReferences,
+} from "./store-interface-sources";
 import { modDetail } from "./store-mod-details";
 import { ModRows } from "./store-mods";
 import { modImage } from "./store-mods-data";
@@ -46,10 +50,12 @@ import { modName } from "./store-mods-text";
 import { OfficeFiles } from "./store-office-files";
 import { StoreActions } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
-import { themedTiles, tint } from "./store-palettes";
+import { themedTiles } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
+import { featureReport } from "./store-photo-report-data";
 import { PhotoQuickReview, GroupQuickReview } from "./store-quick-review";
+import { recommendations } from "./store-recommendations";
 import { useStorePath } from "./store-site-flag";
 import {
   AppIcon,
@@ -58,6 +64,7 @@ import {
   StoreScreenshot,
   rowGrid,
 } from "./store-tiles";
+import { comparisonTrial } from "./store-trial-data";
 import { StoreTrial } from "./store-trials";
 type Page = ReturnType<typeof comparisonPage> & {
   fieldwork?: Fieldwork | undefined;
@@ -258,28 +265,27 @@ function Hub({ page }: { page: Page }) {
   );
 }
 
-export function SectionNav({ pair }: { pair: boolean }) {
+export function SectionNav({
+  pair,
+  performance = true,
+  mods = true,
+}: {
+  pair: boolean;
+  performance?: boolean;
+  mods?: boolean;
+}) {
   const nav = useRef<HTMLElement>(null);
   const [active, setActive] = useState("");
-  const links = pair
-    ? [
-        ["differences", "Where they differ"],
-        ["interface", "Interface"],
-        ["matrix", "Features"],
-        ["file-compatibility", "File imports"],
-        ["performance", "Performance"],
-        ["reports", "User reports"],
-        ["editor-mods", "Mods"],
-        ["questions", "FAQs"],
-      ]
-    : [
-        ["matrix", "Features"],
-        ["performance", "Performance"],
-        ["reports", "User reports"],
-        ["recommendation", "Recommendation"],
-        ["editor-mods", "Mods"],
-        ["questions", "FAQs"],
-      ];
+  const links = [
+    ["interface", "Interface"],
+    ["matrix", "Features"],
+    ...(performance ? [["performance", "Performance"]] : []),
+    ...(pair ? [["file-compatibility", "File imports"]] : []),
+    ["reports", "User feedback"],
+    ...(mods ? [["editor-mods", "Mods"]] : []),
+    ["recommendation", "Recommendation"],
+    ["questions", "FAQs"],
+  ];
   useEffect(() => {
     const bar = nav.current;
     if (!bar) return;
@@ -300,7 +306,7 @@ export function SectionNav({ pair }: { pair: boolean }) {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, [pair]);
+  }, [pair, performance, mods]);
   useEffect(() => {
     const bar = nav.current,
       link = bar?.querySelector<HTMLElement>("[aria-current]");
@@ -385,13 +391,21 @@ function Differences({
         ? "md:grid-cols-[1fr_1.4fr_1.4fr_1.4fr]"
         : "md:grid-cols-[1fr_2fr_2fr]";
   return (
-    <section id="differences" className="scroll-mt-32">
-      <h2
+    <details
+      id="differences"
+      className="group scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-4"
+    >
+      <summary
         id="differences-heading"
-        className="mb-5 text-2xl font-medium tracking-tight"
+        className="flex cursor-pointer items-center gap-2 list-none text-lg font-medium group-open:mb-4 [&::-webkit-details-marker]:hidden"
       >
         {"Where they differ"}
-      </h2>
+        <IconChevronDown
+          size={16}
+          className="group-open:rotate-180"
+          aria-hidden
+        />
+      </summary>
       {summary && (
         <p className={body}>
           <Highlights text={summary} />
@@ -445,7 +459,7 @@ function Differences({
           </div>
         ))}
       </div>
-    </section>
+    </details>
   );
 }
 
@@ -724,9 +738,7 @@ function ComparisonHero({
 }) {
   const [active, setActive] = useState(0);
   const { decision } = page;
-  const bare =
-    !!decision ||
-    (page.locale === "en-US" && (slug === "miro" || slug === "vs-code"));
+
   const windows = apps
     .flatMap((app, i) => {
       const image = heroImage(page, slug, app, i);
@@ -740,7 +752,7 @@ function ComparisonHero({
           ]
         : [];
     })
-    .slice(0, bare ? 4 : 3);
+    .slice(0, 4);
   if (decision) {
     windows.push({
       name: decision.reference.name,
@@ -749,26 +761,15 @@ function ComparisonHero({
       alt: decision.editor.alt,
     });
   }
-  const step = bare
-    ? 13 / Math.max(1, windows.length - 1)
-    : windows.length === 3
-      ? 9
-      : 14;
+  const step = 13 / Math.max(1, windows.length - 1);
   const offset = (windows.length - 1) * step;
   return (
     <div className="min-w-0">
-      <div
-        className={
-          bare
-            ? "relative aspect-[8/5]"
-            : "relative aspect-[8/5] overflow-hidden rounded-2xl bg-linear-to-br " +
-              tint(appGroups.findIndex((g) => g.id === groupForApp(apps[0])))
-        }
-      >
+      <div className="relative aspect-[8/5]">
         {windows.map(({ name, shot, alt }, i) => {
           const depth = (i - active + windows.length) % windows.length;
           const ratio = shot.width / shot.height / (8 / 5);
-          const frame = (bare ? 100 : 90) - offset;
+          const frame = 100 - offset;
           const width = frame * Math.min(1, ratio);
           const height = frame * Math.min(1, 1 / ratio);
           return (
@@ -854,29 +855,31 @@ function InterfaceGallery({
           hero={false}
           referrerPolicy="no-referrer"
           alt={slide.alt}
-          className="aspect-[8/5] w-full rounded-xl bg-[var(--b-bg-raised)] object-contain"
+          className="aspect-[8/5] w-full rounded-xl object-contain"
         />
       </a>
-      <div className="mt-3 flex gap-3">
-        {slides.map((item, i) => (
-          <button
-            key={item.src}
-            type="button"
-            aria-label={item.alt}
-            aria-pressed={selected === i}
-            onClick={() => setSelected(i)}
-            className="cursor-pointer rounded-md opacity-65 transition-opacity hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-2 aria-pressed:ring-[var(--b-text-primary)] aria-pressed:ring-offset-2 aria-pressed:ring-offset-[var(--b-bg-page)]"
-          >
-            <StoreScreenshot
-              src={item.src}
-              alt=""
-              hero={false}
-              referrerPolicy="no-referrer"
-              className="h-12 w-20 rounded-md object-cover"
-            />
-          </button>
-        ))}
-      </div>
+      {slides.length > 1 && (
+        <div className="mt-3 flex gap-3">
+          {slides.map((item, i) => (
+            <button
+              key={item.src}
+              type="button"
+              aria-label={item.alt}
+              aria-pressed={selected === i}
+              onClick={() => setSelected(i)}
+              className="cursor-pointer rounded-md opacity-65 transition-opacity hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-2 aria-pressed:ring-[var(--b-text-primary)] aria-pressed:ring-offset-2 aria-pressed:ring-offset-[var(--b-bg-page)]"
+            >
+              <StoreScreenshot
+                src={item.src}
+                alt=""
+                hero={false}
+                referrerPolicy="no-referrer"
+                className="h-12 w-20 rounded-md object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      )}
       <figcaption
         aria-live="polite"
         className="mt-3 leading-relaxed text-[var(--b-text-secondary)]"
@@ -887,17 +890,218 @@ function InterfaceGallery({
   );
 }
 
+function guideScreens(guide: Comparison, apps: Comparison["apps"], page: Page) {
+  const captures = new Map<
+    string,
+    { src: string; alt: string; caption: string }[]
+  >();
+  const { decision } = page;
+  const primary = apps[0];
+  const highlight = page.tasks.find(({ mod }) => mod.id === decision?.mod)?.mod;
+  const roster =
+    page.fieldwork?.grid?.apps ??
+    groupReport(guide.slug)?.apps ??
+    featureReport(guide.slug)?.apps ??
+    [];
+  const displayName = (name: string) =>
+    roster.find(
+      (product) =>
+        name === product + " Browser" ||
+        name === product.replace(/^Microsoft /, "") + " for the web",
+    ) ?? name;
+  if (decision) {
+    const image =
+      highlight && (modDetail(highlight)?.screenshot ?? modImage(highlight));
+    captures.set(primary.name, [
+      {
+        ...(decision.galleryPair?.app ?? {
+          src: page.shot.src,
+          alt: decision.alt,
+        }),
+        caption: decision.canvas,
+      },
+      decision.detail,
+      ...(image
+        ? [{ src: image, alt: decision.modAlt, caption: decision.example }]
+        : []),
+    ]);
+    captures.set(decision.reference.name, [
+      {
+        ...(decision.galleryPair?.original ?? decision.editor),
+        caption: decision.originalCanvas,
+      },
+      decision.originalDetail,
+      decision.reference,
+    ]);
+  }
+  const publisher = publisherScreens[guide.slug];
+  const reference = interfaceReferences[guide.slug];
+  if (publisher)
+    captures.set(publisher.app, [
+      {
+        src: publisher.src,
+        alt: publisher.caption,
+        caption: publisher.caption,
+      },
+    ]);
+  for (const shot of page.fieldwork?.trial?.images ?? []) {
+    if (!shot.app || shot.app === "PDF output") continue;
+    const name = displayName(shot.app);
+    const slides = captures.get(name) ?? [];
+    slides.push({ src: shot.src, alt: shot.caption, caption: shot.caption });
+    captures.set(name, slides);
+  }
+  for (const app of apps) {
+    if (decision && app === primary) continue;
+    const name = displayName(app.name);
+    if (roster.length && !roster.includes(name)) continue;
+    const slides = captures.get(name) ?? [];
+    const shot = appScreenshots(app).at(0);
+    if (shot && !slides.some((item) => item.src === shot.src)) {
+      const caption =
+        heroDescriptions[app.id] ??
+        page.reading?.options[app.id]?.fit ??
+        page.items.find((item) => item.name === app.name)?.description ??
+        app.name;
+      slides.push({ src: shot.src, alt: app.name + " · " + caption, caption });
+    }
+    if (slides.length) captures.set(name, slides);
+  }
+  return {
+    captures,
+    roster,
+    displayName,
+    primary,
+    highlight,
+    publisher,
+    reference,
+    decision,
+  };
+}
+function GuideInterfaces({
+  guide,
+  apps,
+  screens,
+}: {
+  guide: Comparison;
+  apps: Comparison["apps"];
+  screens: ReturnType<typeof guideScreens>;
+}) {
+  const path = useStorePath();
+  const {
+    captures,
+    roster,
+    displayName,
+    primary,
+    highlight,
+    publisher,
+    reference,
+    decision,
+  } = screens;
+  if (!captures.size) return null;
+  const entries = Array.from(captures).sort(
+    ([a], [b]) => roster.indexOf(a) - roster.indexOf(b),
+  );
+  const single = entries.length === 1;
+  return (
+    <section id="interface" className="scroll-mt-32">
+      <h2 className="mb-5 text-2xl font-medium tracking-tight">
+        {article.interface}
+      </h2>
+      {decision && (
+        <p className={body + " mb-5"}>
+          <Highlights text={decision.overview} />
+        </p>
+      )}
+      <div
+        className={
+          single
+            ? "max-w-3xl"
+            : entries.length === 3
+              ? "grid gap-6 lg:grid-cols-3"
+              : "grid gap-7 md:grid-cols-2"
+        }
+      >
+        {entries.map(([name, slides]) => {
+          const app = guide.apps.find(
+            (item) => displayName(item.name) === name,
+          );
+          return (
+            <div
+              key={name}
+              id={app && apps.length === 1 ? "option-" + app.id : undefined}
+              className="min-w-0 scroll-mt-32"
+            >
+              <h3 className="mb-3 flex items-center gap-2 text-lg font-medium">
+                {app ? (
+                  <AppIcon app={app} size={24} />
+                ) : (
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width={24}
+                    height={24}
+                    src={"/store-preview/brands/" + guide.slug + ".png"}
+                    alt=""
+                    className="size-6 object-contain"
+                  />
+                )}
+                {name}
+              </h3>
+              <InterfaceGallery slides={slides} />
+              {decision?.reference.name === name && (
+                <a href={decision.reference.url} className={link + " mt-3"}>
+                  {decision.reference.label}
+                  <IconArrowUpRight size={16} aria-hidden />
+                </a>
+              )}
+              {highlight && app === primary && (
+                <Link className={link + " mt-3"} to={modHref(path, highlight)}>
+                  {modName(highlight.id)} mod
+                  <IconArrowRight size={16} aria-hidden />
+                </Link>
+              )}
+              {publisher?.app === name && (
+                <a href={publisher.source} className={link + " mt-2"}>
+                  {article.source}
+                  <IconArrowUpRight size={15} aria-hidden />
+                </a>
+              )}
+              {app && (apps.length === 1 || decision) && (
+                <Link
+                  to={path("/apps/store/" + app.id + "/")}
+                  className={link + " mt-2"}
+                >
+                  {article.more + app.name}
+                  <IconArrowRight size={15} aria-hidden />
+                </Link>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      {reference && (
+        <a href={reference} className={link + " mt-4"}>
+          {article.view + guide.name + article.workspace}
+          <IconArrowUpRight size={15} aria-hidden />
+        </a>
+      )}
+    </section>
+  );
+}
+
 function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const path = useStorePath();
   const t = useT();
   const { decision } = page;
-  const perspective = page.reading?.perspective;
+
   const primary =
     guide.apps.find((app) => app.id === page.primaryId) ?? guide.apps[0];
   const apps: Comparison["apps"] = [
     primary,
     ...guide.apps.filter((app) => app !== primary),
   ];
+  const screens = guideScreens(guide, apps, page);
   const single = apps.length === 1;
   const compared = !!page.choice;
   const report = guide.slug === "photoshop" && page.locale === "en-US";
@@ -906,32 +1110,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const highlight = page.tasks.find(
     (task) => task.mod.id === decision?.mod,
   )?.mod;
-  const image =
-    highlight && (modDetail(highlight)?.screenshot ?? modImage(highlight));
   if (!first) throw new Error("Missing comparison items for " + guide.slug);
-  const notes = !!page.reading?.notes.length && (
-    <div
-      className={
-        "grid gap-7 border-t border-[var(--b-border-subtle)] pt-7 " +
-        (page.reading.notes.length > 1 ? "md:grid-cols-2" : "")
-      }
-    >
-      {page.reading.notes.map((note) => (
-        <section key={note.title} className="max-w-prose">
-          <h2 className="m-0 text-xl font-medium tracking-tight">
-            {note.title}
-          </h2>
-          <p className="mt-2 mb-3 leading-relaxed text-[var(--b-text-secondary)]">
-            {note.detail}
-          </p>
-          <a href={note.url} className={link}>
-            {note.label}
-            <IconArrowUpRight size={16} aria-hidden />
-          </a>
-        </section>
-      ))}
-    </div>
-  );
+  const verdict =
+    page.reading?.takeaway ??
+    (page.locale === "en-US" ? recommendations[guide.slug] : undefined);
   const group = page.locale === "en-US" && groupReport(guide.slug);
   const [modHost, setModHost] = useState("");
   const modApps = apps.filter((app) =>
@@ -974,141 +1156,98 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           page={page}
         />
       </div>
-      {decision && <PhotoQuickReview figma={guide.slug === "figma"} />}
-      {group && <GroupQuickReview group={group} guide={guide} />}
+      {decision && (
+        <PhotoQuickReview
+          captures={screens.captures}
+          figma={guide.slug === "figma"}
+        />
+      )}
+      {group && (
+        <GroupQuickReview
+          captures={screens.captures}
+          group={group}
+          guide={guide}
+        />
+      )}
       {page.fieldwork?.grid && (
         <GroupQuickReview
+          captures={screens.captures}
           group={page.fieldwork.grid}
           guide={guide}
           fieldwork={page.fieldwork}
         />
       )}
-      {(group || decision) && <SectionNav pair={Boolean(decision)} />}
+      {page.locale === "en-US" ? (
+        <SectionNav
+          pair={Boolean(decision)}
+          performance={Boolean(group || decision || page.fieldwork?.trial)}
+          mods={modApps.length > 0}
+        />
+      ) : null}
+      {page.locale === "en-US" && (
+        <GuideInterfaces guide={guide} apps={apps} screens={screens} />
+      )}
+      {page.locale === "en-US" && (
+        <FeatureReport
+          slug={guide.slug}
+          guide={guide}
+          {...(page.fieldwork?.grid ? { grid: page.fieldwork.grid } : {})}
+        />
+      )}
       {page.choice && (
         <Differences
-          guide={decision ? guide : undefined}
+          guide={guide}
           summary={decision?.summary}
           columns={page.choice.columns}
           rows={page.choice.rows}
         />
       )}
-      {decision && highlight && image && (
-        <section id="interface" className="scroll-mt-32">
-          <h2 className="mb-5 text-2xl font-medium tracking-tight">
-            {decision.customize}
-          </h2>
-          <p className={body}>
-            <Highlights text={decision.overview} />
-          </p>
-          <div className="mt-5 grid gap-7 md:grid-cols-2">
-            <div>
-              <h3 className="mb-3 text-lg font-medium">
-                <Link
-                  className="inline-flex items-center gap-2 hover:underline"
-                  to={path(first.path)}
-                >
-                  {primary.name}
-                  <IconArrowRight size={16} aria-hidden />
-                </Link>
-              </h3>
-              <InterfaceGallery
-                key={primary.id}
-                slides={[
-                  {
-                    ...(decision.galleryPair?.app ?? {
-                      src: page.shot.src,
-                      alt: decision.alt,
-                    }),
-                    caption: decision.canvas,
-                  },
-                  decision.detail,
-                  {
-                    src: image,
-                    alt: decision.modAlt,
-                    caption: decision.example,
-                  },
-                ]}
-              />
-              <Link className={link + " mt-3"} to={modHref(path, highlight)}>
-                {modName(highlight.id)} mod
-                <IconArrowRight size={16} aria-hidden />
-              </Link>
-            </div>
-            <div>
-              <h3 className="mb-3 text-lg font-medium">
-                {decision.reference.name}
-              </h3>
-              <InterfaceGallery
-                key={guide.slug}
-                slides={[
-                  {
-                    ...(decision.galleryPair?.original ?? decision.editor),
-                    caption: decision.originalCanvas,
-                  },
-                  decision.originalDetail,
-                  decision.reference,
-                ]}
-              />
-              <a href={decision.reference.url} className={link + " mt-3"}>
-                {decision.reference.label}
-                <IconArrowUpRight size={16} aria-hidden />
-              </a>
-            </div>
-          </div>
-        </section>
-      )}
-      {page.choice && page.locale === "en-US" && (
-        <FeatureReport slug={guide.slug} guide={decision ? guide : undefined} />
-      )}
-
-      {decision && guide.slug === "photoshop" && (
-        <>
-          <PsdFidelity />
-          <PhotoTiming />
-        </>
-      )}
-      {decision && guide.slug === "figma" && (
-        <>
-          <DesignFidelity />
-          <ImportTiming />
-        </>
-      )}
-      {guide.slug === "tldraw" ? (
-        <DiagramTrial reverse={page.reverse} />
-      ) : guide.slug === "figma" && page.locale === "en-US" ? (
-        <details className="group border-t border-[var(--b-border-subtle)] pt-5">
-          <summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden text-base">
-            {article.pdfExample}
-            <IconChevronDown
-              size={17}
-              aria-hidden
-              className="shrink-0 group-open:rotate-180"
-            />
-          </summary>
-          <div className="mt-5">
-            <StoreTrial slug="figma" />
-          </div>
-        </details>
-      ) : (
-        !report && page.locale === "en-US" && <StoreTrial slug={guide.slug} />
-      )}
-      {group && <FeatureReport slug={guide.slug} guide={guide} />}
-      {group && guide.slug === "miro" && <DiagramPerformance />}
-      {group && guide.slug === "vs-code" && <EditorTiming />}
-      {page.reading?.comparison && (
+      {page.reading?.comparison && !page.choice && (
         <Differences
           guide={guide}
-          options={apps}
+          {...(!single ? { options: apps } : {})}
           {...page.reading.comparison}
         />
       )}
-      {!group &&
+      {decision && guide.slug === "photoshop" && <PhotoTiming />}
+      {decision && guide.slug === "figma" && <ImportTiming />}
+      {group && guide.slug === "miro" && <DiagramPerformance />}
+      {group && guide.slug === "vs-code" && <EditorTiming />}
+      {page.fieldwork?.trial && (
+        <WorkflowTrial
+          trial={page.fieldwork.trial}
+          names={page.fieldwork.grid?.apps ?? []}
+        />
+      )}
+      {decision && guide.slug === "photoshop" && <PsdFidelity />}
+      {decision && guide.slug === "figma" && <DesignFidelity />}
+      {page.locale === "en-US" && <OfficeFiles slug={guide.slug} />}
+      {page.locale === "en-US" && !decision && comparisonTrial(guide.slug) && (
+        <details className="group scroll-mt-32" id="sample-files">
+          <summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
+            {article.samples}
+            <IconChevronDown
+              size={16}
+              aria-hidden
+              className="transition-transform group-open:rotate-180"
+            />
+          </summary>
+          <StoreTrial slug={guide.slug} />
+        </details>
+      )}
+      {guide.slug === "tldraw" && <DiagramTrial reverse={page.reverse} />}
+      {group && guide.slug === "miro" && <DiagramTiming />}
+      {page.fieldwork?.feedback && (
+        <FieldFeedback feedback={page.fieldwork.feedback} />
+      )}
+      {page.locale !== "en-US" &&
+        !group &&
         !page.choice &&
         !page.reading?.comparison &&
         apps.length > 1 && (
           <section>
             <h2 className="mb-5 text-2xl font-medium tracking-tight">
-              {page.locale === "en-US" ? "Top alternatives" : page.hub}
+              {page.hub}
             </h2>
             <div
               className={
@@ -1137,106 +1276,105 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             </div>
           </section>
         )}
-      {!compared &&
-        apps.map((app, i) => {
-          const item = page.items.at(i);
-          if (!item) throw new Error("Missing comparison item for " + app.id);
-          const option = page.reading?.options[app.id];
-          const shots = appScreenshots(app);
-          const shot = shots.at(1) ?? (!single ? shots.at(0) : undefined);
-          return (
-            <section
-              id={"option-" + app.id}
-              key={app.id}
-              className="scroll-mt-28 border-t border-[var(--b-border-subtle)] pt-8"
-            >
-              <div
-                className={
-                  shot
-                    ? "grid items-center gap-6 md:grid-cols-2 md:gap-12"
-                    : "flex flex-wrap items-center justify-between gap-5"
-                }
-              >
-                <div className="flex min-w-0 max-w-prose flex-col items-start gap-4">
-                  <h2 className="m-0 text-xl font-medium tracking-tight">
-                    <Link
-                      to={path(item.path)}
-                      className="inline-flex items-center gap-3 underline-offset-4 hover:underline"
-                    >
-                      <AppIcon app={app} size={36} />
-                      {app.name}
-                      <IconArrowRight size={17} aria-hidden />
-                    </Link>
-                  </h2>
-                  {option ? (
-                    <p className="m-0 leading-relaxed text-[var(--b-text-secondary)]">
-                      <Highlights text={option.detail} />
-                    </p>
-                  ) : item.features ? (
-                    <ul className="m-0 grid gap-x-6 gap-y-1 ps-4 text-[var(--b-text-secondary)] sm:grid-cols-2">
-                      {item.features.map((feature) => (
-                        <li key={feature} className="list-disc">
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className={intro}>{item.description}</p>
-                  )}
-                  {option?.example && (
-                    <pre
-                      dir="ltr"
-                      className="m-0 w-full overflow-auto rounded-lg bg-[var(--b-bg-raised)] p-4 text-sm leading-relaxed select-all"
-                    >
-                      <code>{option.example}</code>
-                    </pre>
-                  )}
-                  <div className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-3">
-                    {!single && <StoreActions type="app" id={app.id} />}
-                    <Link className={link} to={path(item.path)}>
-                      {t("store.modDetail.about", { app: app.name })}
-                      <IconArrowRight size={15} aria-hidden />
-                    </Link>
-                  </div>
-                </div>
-                {shot && (
-                  <StoreScreenshot
-                    {...(guideIllustration(page, app.id) ?? {
-                      ...shot,
-                      alt: app.name,
-                    })}
-                    hero={false}
+      {!compared && (!single || page.locale !== "en-US") && (
+        <section>
+          {page.locale === "en-US" && (
+            <h2 className="mb-5 text-2xl font-medium tracking-tight">
+              {article.options}
+            </h2>
+          )}
+          <div
+            className={
+              page.locale === "en-US"
+                ? "grid gap-7 md:grid-cols-2"
+                : "grid gap-10"
+            }
+          >
+            {apps.map((app, i) => {
+              const item = page.items.at(i);
+              if (!item)
+                throw new Error("Missing comparison item for " + app.id);
+              const option = page.reading?.options[app.id];
+              const shots = appScreenshots(app);
+              const shot =
+                page.locale === "en-US"
+                  ? undefined
+                  : (shots.at(1) ?? (!single ? shots.at(0) : undefined));
+              return (
+                <section
+                  id={"option-" + app.id}
+                  key={app.id}
+                  className="scroll-mt-28 border-t border-[var(--b-border-subtle)] pt-8"
+                >
+                  <div
                     className={
-                      "block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]" +
-                      (i % 2 ? " md:order-first" : "")
+                      shot
+                        ? "grid items-center gap-6 md:grid-cols-2 md:gap-12"
+                        : "flex flex-wrap items-center justify-between gap-5"
                     }
-                  />
-                )}
-              </div>
-            </section>
-          );
-        })}
-      {notes}
-
-      {page.fieldwork?.grid && (
-        <FeatureReport
-          slug={guide.slug}
-          guide={guide}
-          grid={page.fieldwork.grid}
-        />
+                  >
+                    <div className="flex min-w-0 max-w-prose flex-col items-start gap-4">
+                      <h2 className="m-0 text-xl font-medium tracking-tight">
+                        <Link
+                          to={path(item.path)}
+                          className="inline-flex items-center gap-3 underline-offset-4 hover:underline"
+                        >
+                          <AppIcon app={app} size={36} />
+                          {app.name}
+                          <IconArrowRight size={17} aria-hidden />
+                        </Link>
+                      </h2>
+                      {option ? (
+                        <p className="m-0 leading-relaxed text-[var(--b-text-secondary)]">
+                          <Highlights text={option.detail} />
+                        </p>
+                      ) : item.features ? (
+                        <ul className="m-0 grid gap-x-6 gap-y-1 ps-4 text-[var(--b-text-secondary)] sm:grid-cols-2">
+                          {item.features.map((feature) => (
+                            <li key={feature} className="list-disc">
+                              {feature}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className={intro}>{item.description}</p>
+                      )}
+                      {option?.example && (
+                        <pre
+                          dir="ltr"
+                          className="m-0 w-full overflow-auto rounded-lg bg-[var(--b-bg-raised)] p-4 text-sm leading-relaxed select-all"
+                        >
+                          <code>{option.example}</code>
+                        </pre>
+                      )}
+                      <div className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-3">
+                        {!single && <StoreActions type="app" id={app.id} />}
+                        <Link className={link} to={path(item.path)}>
+                          {t("store.modDetail.about", { app: app.name })}
+                          <IconArrowRight size={15} aria-hidden />
+                        </Link>
+                      </div>
+                    </div>
+                    {shot && (
+                      <StoreScreenshot
+                        {...(guideIllustration(page, app.id) ?? {
+                          ...shot,
+                          alt: app.name,
+                        })}
+                        hero={false}
+                        className={
+                          "block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]" +
+                          (i % 2 ? " md:order-first" : "")
+                        }
+                      />
+                    )}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        </section>
       )}
-      {page.locale === "en-US" && <OfficeFiles slug={guide.slug} />}
-      {page.fieldwork?.trial && (
-        <WorkflowTrial
-          trial={page.fieldwork.trial}
-          names={page.fieldwork.grid?.apps ?? []}
-        />
-      )}
-      {page.fieldwork?.feedback && (
-        <FieldFeedback feedback={page.fieldwork.feedback} />
-      )}
-      {group && guide.slug === "miro" && <DiagramTiming />}
-
       {group && (
         <section
           id="reports"
@@ -1250,37 +1388,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       )}
       {decision && page.choice && (
         <ReadingNotes choice={page.choice} app={decision.app} />
-      )}
-      {perspective && (
-        <section className="grid gap-3 border-t border-[var(--b-border-subtle)] pt-8 md:grid-cols-[1fr_2fr] md:gap-10">
-          <h2 className="m-0 text-balance text-2xl font-medium tracking-tight">
-            {perspective.heading}
-          </h2>
-          <div className="max-w-[68ch]">
-            <p className="m-0 text-lg leading-relaxed text-[var(--b-text-secondary)]">
-              <Highlights text={perspective.text} />
-            </p>
-            {perspective.source && (
-              <a className={link + " mt-3"} href={perspective.source.url}>
-                {perspective.source.label}
-                <IconArrowUpRight size={15} aria-hidden />
-              </a>
-            )}
-          </div>
-        </section>
-      )}
-      {page.reading?.takeaway && (
-        <section
-          id="recommendation"
-          className="scroll-mt-32 rounded-xl bg-[var(--b-bg-raised)] border-s-2 border-[var(--b-border-default)] p-6"
-        >
-          <h2 className="mb-2 text-xl font-medium tracking-tight">
-            {article.verdict}
-          </h2>
-          <p className={body}>
-            <Highlights text={page.reading.takeaway} />
-          </p>
-        </section>
       )}
       {apps.map((app) => {
         if ((tabbed && app !== activeHost) || (compared && app !== primary))
@@ -1364,6 +1471,28 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           <ReadingNotes choice={page.choice} />
         </>
       )}
+      {page.reading?.perspective?.source && (
+        <a
+          className={link + " self-start"}
+          href={page.reading.perspective.source.url}
+        >
+          {page.reading.perspective.source.label}
+          <IconArrowUpRight size={16} aria-hidden />
+        </a>
+      )}
+      {verdict && (
+        <section
+          id="recommendation"
+          className="scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+        >
+          <h2 className="mb-3 text-2xl font-medium tracking-tight">
+            {article.verdict}
+          </h2>
+          <p className={body}>
+            <Highlights text={verdict} />
+          </p>
+        </section>
+      )}
       {page.locale === "en-US" && <ComparisonQuestions slug={guide.slug} />}
       {compared && otherApps.length > 0 && (
         <Shelf title={t("store.otherAlternatives", { product: guide.name })}>
@@ -1445,8 +1574,14 @@ function guideIllustration(
 
 // Editorial content for the English comparison edition.
 const article = {
-  pdfExample: "See the sample design and compare PDF exports",
-  reports: "What people reported",
+  samples: "Sample files",
+  interface: "Interface comparison",
+  options: "Top alternatives",
+  source: "Publisher screenshot",
+  more: "Learn more about ",
+  view: "See the ",
+  workspace: " interface",
+  reports: "What users are saying",
   report: "Can open source replace your apps? Read the full report",
   verdict: "Our recommendation",
   nav: "On this page",

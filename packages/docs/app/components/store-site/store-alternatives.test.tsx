@@ -166,14 +166,14 @@ it.each([
     const markdown = buildAlternativesPages(undefined).find(
       (entry) => entry.path === path,
     )?.markdown;
-    // oracle-change: Explain workflow differences before illustrating one tool.
+    // oracle-change: Both editors are visible before the core matrix. The optional prose comparison follows it.
     // oracle-change: Credit the official panel guide independently of our own captures.
     assert(page.decision);
     expect(html).toContain(page.decision.reference.url);
     expect(html.indexOf(page.decision.reference.label)).toBeGreaterThan(
-      html.indexOf('id="differences"'),
+      html.indexOf('id="interface"'),
     );
-    expect(html.indexOf('id="differences"')).toBeLessThan(
+    expect(html.indexOf('id="differences"')).toBeGreaterThan(
       html.indexOf('id="matrix"'),
     );
     // oracle-change: show the month of the evidence refresh, keeping exact dates in the report.
@@ -407,17 +407,15 @@ it.each(["capcut", "google-photos"])(
       slug === "capcut" ? "CapCut" : "Google Photos",
     );
     const table = html.indexOf('role="table"');
-    const walkthrough = html.indexOf('id="option-' + app.toLowerCase() + '"');
-    expect(table).toBeGreaterThan(firstAction);
-    expect(walkthrough).toBeGreaterThan(table);
-    const firstNote = page.reading?.notes[0];
+    // oracle-change: Readers now see the interface before the matrix and the verdict after feedback.
+    const gallery = html.indexOf('id="interface"');
+    expect(gallery).toBeGreaterThan(firstAction);
+    expect(table).toBeGreaterThan(gallery);
+    expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
+      html.indexOf('id="reports"'),
+    );
     const perspective = page.reading?.perspective;
-    assert.isDefined(firstNote);
     assert.isDefined(perspective);
-    expect(html.indexOf(firstNote.title)).toBeGreaterThan(walkthrough);
-    expect(html.indexOf(perspective.heading)).toBeGreaterThan(firstAction);
-    // oracle-change: Compare the options before discussing a specific workflow.
-    expect(html.indexOf(perspective.heading)).toBeGreaterThan(walkthrough);
     const markdown = buildAlternativesPages(undefined).find(
       (entry) => entry.path === path,
     )?.markdown;
@@ -486,12 +484,37 @@ it("gives every English comparison a table and sourced questions that start clos
         </MemoryRouter>
       </AgentNativeI18nProvider>,
     );
+    // oracle-change: A pilot improvement must reach both direct and multi-product guides.
+    expect(html).not.toMatch(
+      /What we tried|What people reported|At a glance|What did .*? keep in 20 /,
+    );
+    const grades = html.match(/aria-label="Feature coverage grade"/g) ?? [];
+    expect(grades.length).toBeGreaterThanOrEqual(2);
+    expect(html.match(/href="#pricing"/g)).toHaveLength(grades.length);
+    for (const match of html.matchAll(/href="#([^"]+)"/g)) {
+      expect(html).toContain('id="' + match[1] + '"');
+    }
+    const ids = [
+      "interface",
+      "matrix",
+      "reports",
+      "recommendation",
+      "questions",
+    ];
+    if (page.fieldwork?.trial?.runs.length) ids.splice(2, 0, "performance");
+    let previous = -1;
+    for (const id of ids) {
+      const pos = html.indexOf('id="' + id + '"');
+      expect(pos).toBeGreaterThan(previous);
+      previous = pos;
+    }
     const [article, tail] = html.split('id="questions"');
     if (!tail) throw new Error("Missing questions on " + path);
     expect(article).toMatch(/<table|role="table"/);
     const section = tail.split("</section>")[0] ?? "";
     const items = section.match(/<details\b[\s\S]*?<\/details>/g) ?? [];
-    expect(items.length).toBeGreaterThanOrEqual(2);
+    // oracle-change: Each guide now includes at least five sourced questions.
+    expect(items.length).toBeGreaterThanOrEqual(5);
     for (const item of items) {
       expect(item).not.toMatch(/<details[^>]*\bopen[ =>]/);
       expect(item).toMatch(/<summary[^>]*>[^<]+\?/);

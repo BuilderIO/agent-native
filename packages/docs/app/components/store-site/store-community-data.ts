@@ -136,6 +136,10 @@ export function communitySample(id: Id) {
   return { name, icon, praise, criticism, sources, href };
 }
 
+export function isSupportSource(label: string) {
+  return label.toLowerCase().startsWith("github") || label === "Super User";
+}
+
 export function communityScore(
   sources: readonly { label: string; counts: readonly number[] }[],
 ) {
@@ -148,12 +152,15 @@ export function communityScore(
     const [positive = 0, mixed = 0, negative = 0] = counts;
     const size = positive + mixed + negative;
     total += size;
-    if (label.toLowerCase().startsWith("github")) issues += size;
+    if (isSupportSource(label)) {
+      issues += size;
+      continue;
+    }
     points += positive + mixed / 2;
   }
   const score =
-    total >= 20 && issues * 2 <= total
-      ? Math.round((100 * points) / total)
+    total - issues >= 20 && issues * 2 <= total
+      ? Math.round((100 * points) / (total - issues))
       : null;
   return { total, issues, score };
 }

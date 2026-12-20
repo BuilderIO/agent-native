@@ -427,7 +427,7 @@ export function DesignFidelity() {
 const article = {
   seeAll: "See all",
   resultFiles: "files and results",
-  psdHeading: "How closely did the PSDs match?",
+  psdHeading: "File compatibility · PSD",
   roundTrip: "Round-trip results",
   decoderIntro: "We also ran the files through",
   decoder: "Compositor’s PSD reader",
@@ -438,7 +438,7 @@ const article = {
   psdFile: "Source PSD",
   threshold: "Above threshold",
   evidence: "Test files, code and results",
-  figHeading: "How closely did the Figma files match?",
+  figHeading: "File compatibility · FIG",
   figMedian:
     "The match is the median share of pixels within 16 levels out of 255 in each color channel. The bars group files by how many pixels fell outside that tolerance. Embedded previews can be out of date, and fonts and smoothing affect the result. In a separate browser test, the",
   nuxtKit: "Nuxt UI design kit",

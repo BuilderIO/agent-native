@@ -15,6 +15,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "../ui/tooltip";
+import { AdditionalFeatures } from "./store-additional-features";
 import { DataDate } from "./store-data-date";
 import { Highlights } from "./store-highlights";
 import {
@@ -372,6 +373,7 @@ export function FeatureReport({
         </p>
         <DataDate section="features" />
       </div>
+      <AdditionalFeatures slug={slug} apps={apps} />
     </section>
   );
 }

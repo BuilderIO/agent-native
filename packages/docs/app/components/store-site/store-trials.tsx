@@ -8,16 +8,15 @@ export function StoreTrial({ slug }: { slug: string }) {
   const compact = trial.width <= 560;
   return (
     <section
-      id="sample-files"
       className={
         "scroll-mt-32 grid items-center gap-8 border-t border-[var(--b-border-subtle)] pt-8 " +
         (compact ? "md:grid-cols-[1fr_2fr]" : "md:grid-cols-2")
       }
     >
       <div className="flex min-w-0 flex-col gap-4">
-        <h2 className="m-0 text-2xl font-medium tracking-tight">
+        <h3 className="m-0 text-2xl font-medium tracking-tight">
           {trial.heading}
-        </h2>
+        </h3>
         <p className="m-0 max-w-prose text-base leading-relaxed text-[var(--b-text-secondary)]">
           {trial.instructions}
         </p>

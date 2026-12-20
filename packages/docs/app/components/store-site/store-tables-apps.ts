@@ -116,7 +116,7 @@ export const appsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Send a file nearby",
-        "Nearby sharing is off in this edition",
+        "This edition disables Ferry and can’t use AirDrop",
         "Use AirDrop with a nearby Apple device",
       ],
     ],
@@ -150,13 +150,13 @@ export const appsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     columns: ["Agent-Native Mail", "Superhuman"],
     rows: [
       [
-        "Choose what to read first",
-        "Work through a queue of conversations needing attention",
+        "Choose an inbox",
+        "Turn views, labels and saved filters into tabs",
         "Open a specific Split Inbox, such as Important",
       ],
       [
         "Separate newsletters",
-        "Use the Priority Inbox mod to change what comes first",
+        "Give a newsletter label its own tab",
         "Give newsletters their own split",
       ],
       [
@@ -225,8 +225,8 @@ export const appsTables: Record<string, NonNullable<Reading["comparison"]>> = {
         "Create an appointment schedule and share its booking page",
       ],
       [
-        "Spot conflicts",
-        "Use Conflict Preview when moving a meeting",
+        "Avoid double bookings",
+        "Booking links check primary Google calendars by default",
         "Choose which calendars to check for booking conflicts",
       ],
     ],

@@ -289,7 +289,7 @@ it("tracks the current section while reading a comparison", async () => {
   const view = render(
     <>
       <SectionNav pair />
-      <section id="differences" />
+      <section id="interface" />
       <section id="matrix" />
     </>,
   );
@@ -299,7 +299,7 @@ it("tracks the current section while reading a comparison", async () => {
   matrix.getBoundingClientRect = () => new DOMRect(0, y, 0, 0);
 
   fireEvent.scroll(window);
-  expect(view.getByText("Where they differ").getAttribute("aria-current")).toBe(
+  expect(view.getByText("Interface").getAttribute("aria-current")).toBe(
     "location",
   );
   y = 128;
@@ -307,9 +307,7 @@ it("tracks the current section while reading a comparison", async () => {
   expect(view.getByText("Features").getAttribute("aria-current")).toBe(
     "location",
   );
-  expect(view.getByText("Where they differ").hasAttribute("aria-current")).toBe(
-    false,
-  );
+  expect(view.getByText("Interface").hasAttribute("aria-current")).toBe(false);
 });
 
 it("explains how the two PSD opening times were measured", async () => {
@@ -456,22 +454,28 @@ it("leaves small samples unscored and gives mixed reports half weight", async ()
 it("links each PhotoCraft assessment to its evidence and keeps forum sentiment separate", async () => {
   const { PhotoQuickReview } = await import("./store-quick-review");
   const view = render(<PhotoQuickReview />);
-  expect(
+  // oracle-change: Every product links directly to the relevant evidence from its scorecard.
+  const targets = new Set(
     Array.from(view.container.querySelectorAll("a[href^='#']"), (link) =>
       link.getAttribute("href"),
     ),
-  ).toEqual([
-    "#differences",
-    "#interface",
-    "#matrix",
-    "#file-compatibility",
-    "#performance",
-    "#reports",
-  ]);
-  expect(view.getByText("55/100")).toBeTruthy();
-  expect(view.getByText("How we graded it").getAttribute("href")).toContain(
-    "#how-we-grade-photocraft",
   );
+  expect(targets).toEqual(
+    new Set([
+      "#interface",
+      "#pricing",
+      "#additional-features",
+      "#matrix",
+      "#file-compatibility",
+      "#performance",
+      "#reports",
+    ]),
+  );
+  expect(view.getByText("55/100")).toBeTruthy();
+  // oracle-change: Show the current weighted rubric directly in the guide.
+  expect(
+    view.getByText("How we graded it").closest("details")?.textContent,
+  ).toContain("75% core");
 });
 // oracle-change: The synthetic design trial was removed. Link to measured fidelity and the shared export measurements.
 it("links FigCraft’s scorecard to the matching measurements", async () => {
@@ -499,7 +503,8 @@ it.each(["lightroom", "illustrator", "tldraw"])(
     const { ComparisonQuestions } =
       await import("./store-comparison-questions");
     const view = render(<ComparisonQuestions slug={slug} />);
-    expect(view.container.querySelectorAll("details")).toHaveLength(3);
+    // oracle-change: Each of these guides has five sourced questions.
+    expect(view.container.querySelectorAll("details")).toHaveLength(5);
     expect(view.container.querySelector("details[open]")).toBeNull();
   },
 );

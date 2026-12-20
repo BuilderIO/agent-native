@@ -1,3 +1,4 @@
+import localOffice from "../../scripts/store-evidence/fieldwork/office/local.json";
 import {
   communitySample,
   pilotIds,
@@ -21,6 +22,18 @@ function dedicatedFeedback(name: string): Feedback {
     href,
   };
 }
+
+const filmCraftFeedback: Feedback = {
+  name: "FilmCraft",
+  period: "2026",
+  sources: [
+    { label: "Reddit", counts: [9, 7, 24] },
+    { label: "Hacker News", counts: [3, 0, 1] },
+  ],
+  takeaway:
+    "Editors liked the **familiar Premiere controls** for simple cuts. Others saw **frozen previews or slow renders**. Try a short export with your own footage before committing to a long edit.",
+  href: "filmcraft.md",
+};
 
 // Send only the requested comparison to the browser.
 const reports: Partial<Record<string, Fieldwork>> = {
@@ -98,7 +111,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "In openDAW, the clip we placed one bar into a project **started two seconds into the exported WAV**. The full eight seconds survived, followed by **245 ms of extra silence**. Trim the tail before looping the clip onstage.",
+        "openDAW preserved the clip’s two-second offset and all eight seconds of audio. Trim **245 ms of trailing silence** from the WAV before looping it.",
       method:
         "December 19, 2026 · M2 Pro · openDAW 0.5.2. We imported an eight-second mono WAV, moved it one bar and checked the stereo export from the download fallback. We couldn’t verify Helio 3.18’s MIDI workflow and didn’t run Ableton Live. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
       source: "media/README.md",
@@ -115,6 +128,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "openDAW",
           src: "/store-preview/workflows/media-opendaw.webp",
           caption: "The waveform in openDAW starts one bar into the project.",
         },
@@ -240,7 +254,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "PdfCraft let us **rotate just one page**. After we saved the PDF and reopened it, the other two pages were still upright and all six lines of text appeared in the original order.",
+        "PdfCraft can **rotate a single page** without turning the others. The saved PDF kept all six lines of text in order.",
       method:
         "December 19, 2026 · Apple M5 Pro · Chrome 159. In PdfCraft 0.23.2 we timed opening Organize pages through finishing the PDF download. We checked rotation and extracted text separately. Four runs included scripted pauses. The Mac was running other jobs, so background load varied.",
       source: "office/README.md",
@@ -257,6 +271,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "PdfCraft",
           src: "/store-preview/workflows/office-pdfcraft-reopened.webp",
           caption:
             "The saved PDF reopened with only the first page turned clockwise.",
@@ -392,7 +407,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "For an animated title, HyperFrames made a **playable four-second MP4** from HTML. With EffectCraft we put text over an imported clip and checked one frame as a PNG. That still image tells us how the title looked at one second, but it can’t show whether the animation survived.",
+        "HyperFrames rendered an animated HTML title as a **four-second MP4**. EffectCraft’s PNG shows the title over video at one second, leaving full animation export unconfirmed.",
       method:
         "December 19, 2026 · M2 Pro · HyperFrames CLI 0.10.42 used one worker at 24 fps. We decoded the movie and checked its frame count, color patches and title pixels. In EffectCraft 0.26.0 we exported a frame at one second. We didn’t run After Effects. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
       source: "media/README.md",
@@ -418,6 +433,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "EffectCraft",
           src: "/store-preview/workflows/media-effectcraft.webp",
           caption:
             "The selected title sits on its own layer above the imported clip in EffectCraft.",
@@ -641,7 +657,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "Memos let us **read a shared checklist without signing in**. We opened a public memo on a local server. If you’re keeping private notes, check the visibility setting before sharing a link.",
+        "Anyone with the link can **read a public Memos checklist without signing in**. Check visibility before sharing a private note.",
       method:
         "Dec 19, 2026 (Pacific), Mac M4, macOS 27.2. Memos 26.11.3 arm64 ran outside Agent-Native in headless Chromium 159.0.8154.6. Five fresh browser contexts under uncontrolled shared system load. Timing began at navigation to the local /explore page and ended when both the heading and final list item were visible. Page load was included. Database setup and writing were excluded. Times include automation overhead. Only Memos was timed for this guide.",
       source: "notes/README.md",
@@ -658,6 +674,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "Memos",
           src: "/store-preview/workflows/notes-memos.webp",
           caption:
             "A synthetic public memo on the signed-out Memos timeline, served locally.",
@@ -765,7 +782,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "If you’re rebuilding your Arc sidebar by hand, Zen kept a pinned tab through **all three restarts**. Selecting the pin reopened the same local page each time. We didn’t test importing Arc Spaces or an export file.",
+        "Zen **restored a manually pinned tab after all three restarts**. Automatic import of Arc Spaces remains unverified.",
       method:
         "December 19, 2026 · Apple M4 Max · macOS 27.2 · Zen 1.27.1b. Three fresh profiles, each restarted once. Timed from relaunch setup until Zen’s sidebar reported a pinned Field guide tab with nonzero height, including automation startup and polling. We checked the local page after timing. Local load and caches were uncontrolled.",
       source: "zen/README.md",
@@ -782,6 +799,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "Zen",
           src: "/store-preview/workflows/zen-restored.webp",
           caption:
             "After restart, selecting the Field guide pin in Zen’s sidebar reopened the Point Reyes test page.",
@@ -891,7 +909,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "SoundCraft **kept the full recording** when we imported an eight-second mono clip and exported it as stereo. The audio started about two seconds in and came back **3 dB quieter** in our mix. Check the level against the original before putting it under a video.",
+        "SoundCraft’s stereo mix kept the full mono recording but came back **3 dB quieter**. Check the level before mixing it with dialogue.",
       method:
         "December 19, 2026 · M2 Pro · SoundCraft 0.21.0. We matched the entire source waveform against the exported WAV at 48 kHz. Audacity 4.0.2 stalled while checking plug-ins in this setup. We didn’t run Audition. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
       source: "media/README.md",
@@ -908,6 +926,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "SoundCraft",
           src: "/store-preview/workflows/media-soundcraft.webp",
           caption:
             "In SoundCraft, the recording starts about two seconds into the timeline.",
@@ -1042,7 +1061,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "In CADCraft, **Undo and Redo carried through to the DXF**. We removed a circle, exported the drawing, then brought the circle back. The restored file matched the original exactly.",
+        "CADCraft’s DXF export **reflects Undo and Redo**. Restoring a deleted circle brought the file back to an exact match with the original.",
       method:
         "19 December 2026 · Shared Apple silicon Mac, macOS 27.2, uncontrolled load. CADCraft 0.21.0 standalone web build. Headless Chromium 156 timed the first pointer move through the DXF download event, including scripted pauses and screenshots. Desktop and the commercial alternative were untested.",
       source: "cad/README.md",
@@ -1059,6 +1078,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "CADCraft",
           src: "/store-preview/workflows/cad-drawing.webp",
           caption:
             "The rectangular outline and circle in CADCraft before saving.",
@@ -1187,7 +1207,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "FilmCraft kept our zooms in place when we corrected a caption. **MOV worked every time**, but the web version we tested couldn’t start an MP4 export. If you need MP4, try exporting a short clip before editing the whole video.",
+        "FilmCraft’s **MOV kept the corrected caption and zooms**. In the standard web release, all three H.264 MP4 exports failed to start.",
       method:
         "December 19, 2026 · M2 Pro · FilmCraft 0.21.1 web editor. We changed a caption in a four-second video and checked the exported movie. The separate patched build disabled video encoder threads. We didn’t run CapCut. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
       source: "media/README.md",
@@ -1204,6 +1224,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "FilmCraft",
           src: "/store-preview/workflows/media-filmcraft.webp",
           caption:
             "FilmCraft shows the edited caption beneath the highlighted Mint button.",
@@ -1213,30 +1234,17 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "CapCut",
-        period: "2026",
+        period: "2020–2026",
         sources: [
-          {
-            label: "App Store",
-            counts: [2, 7, 13],
-          },
+          { label: "App Store", counts: [3, 44, 12] },
+          { label: "Reddit", counts: [10, 9, 22] },
+          { label: "Hacker News", counts: [5, 1, 0] },
         ],
         takeaway:
-          "Beginners find **video editing** approachable, but frequent **subscription prompts** interrupt work and longtime users object to paying for previously available tools. Reviews also describe missing templates, stalled generation and notices that block editing.",
+          "Editors liked **automatic captions and quick cuts** for short videos. Some reported hitting a **paywall at export** when they wanted to remove the watermark.",
         href: "capcut.md",
       },
-      {
-        name: "FilmCraft",
-        period: "2026",
-        sources: [
-          {
-            label: "GitHub",
-            counts: [0, 2, 18],
-          },
-        ],
-        takeaway:
-          "Editors report **smooth 4K editing** on Linux and good performance on a long timeline in an earlier build. GitHub issues skew toward breakage, particularly **overlapping track controls**, unresponsive playback shortcuts and faulty video exports.",
-        href: "filmcraft.md",
-      },
+      filmCraftFeedback,
     ],
   },
   chatgpt: {
@@ -1317,13 +1325,14 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "Open WebUI **kept the conversation after a reload**. All three exchanges reappeared in the same chat. A local script supplied the answers, so this checks chat history without measuring a model’s reasoning or response time.",
+        "Open WebUI **restored all three exchanges** in the same chat after a browser refresh. The replies came from a script, so model speed remains unmeasured.",
       method:
         "December 19, 2026 · M4 Max, macOS 27.2 · Open WebUI 0.14.3 ran locally with a scripted endpoint. We checked the saved turns after refreshing the browser. We didn’t run ChatGPT. Background load was uncontrolled.",
       source: "dev/README.md",
       runs: [],
       images: [
         {
+          app: "Open WebUI",
           src: "/store-preview/workflows/dev-18785.webp",
           caption:
             "The three order summaries after reloading Open WebUI. The replies came from a test script.",
@@ -1437,7 +1446,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "Both tools **read the right release tag in every run**. A local script told each tool which file to open and echoed the result. These timings include starting the programs, so they won’t tell you how quickly a model can solve a coding problem.",
+        "Claude Code and OpenCode both **read the correct release tag** from a local file. The timings include startup and a scripted file request, with no AI model involved.",
       method:
         "December 19, 2026 · M4 Max, macOS 27.2 · Three fresh folders per client, timed from process launch to exit. Claude Code 2.1.353 ran in bare mode. OpenCode 1.19.6 made an extra request each time. No model was involved. Background load was uncontrolled.",
       source: "dev/README.md",
@@ -1560,13 +1569,14 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "We could **run a script in T3 Code before connecting an agent**. Its terminal correctly excluded a void order from the total. Conductor couldn’t open its database without a default keychain in the isolated profile, so we couldn’t compare worktrees or code review.",
+        "T3 Code’s terminal **runs scripts before you connect an agent**. Conductor couldn’t open its database in a profile without a default keychain.",
       method:
         "December 19, 2026 · M4 Max, macOS 27.2 · T3 Code Beta 0.1.15 and Conductor 0.107.0. We checked the terminal output in three runs without a project or model. The isolated setup can affect startup. Background load was uncontrolled.",
       source: "dev/README.md",
       runs: [],
       images: [
         {
+          app: "T3 Code",
           src: "/store-preview/workflows/dev-t3-workspace.webp",
           caption:
             "T3 Code’s terminal shows the two paid orders totaling $34.50 beneath an empty chat.",
@@ -1680,13 +1690,14 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "Zed **opened the file at the requested line** while the project stayed in restricted mode. Cursor showed its sign-in screen in each fresh profile. We stopped there, so this check doesn’t compare editing or AI suggestions.",
+        "Zed **opened the file at the requested line** in restricted mode. Cursor opened to sign-in in each fresh profile, leaving editing speed unmeasured.",
       method:
         "December 19, 2026 · M4 Max, macOS 27.2 · Zed 1.33.0 and Cursor 3.30.14. We inspected three fresh launches of each with the same TypeScript file. Cursor extensions were disabled. Background load was uncontrolled.",
       source: "dev/README.md",
       runs: [],
       images: [
         {
+          app: "Zed",
           src: "/store-preview/workflows/dev-zed.webp",
           caption:
             "Zed displays the order calculation at line eight with the project still in restricted mode.",
@@ -1788,7 +1799,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "**Both apps exported all 20 regional totals correctly** from 100,000 orders. DBeaver put quotes around the column names and DataGrip left them off. A spreadsheet reads the same values either way, but a byte-for-byte comparison flags a difference.",
+        "DataGrip and DBeaver exported **all 20 regional totals correctly** from 100,000 orders. DBeaver quoted the CSV headers, which matters for scripts that compare raw files.",
       method:
         "December 19, 2026 · M5 · macOS 27.2 · DataGrip 2026.3.2 and DBeaver Community 26.3.0. The TablePlus comparison uses these same DBeaver results. Three saves per app after a warm-up, from the final click to the file’s modification time. This excludes query and setup time. Background load varied.",
       source: "sql/README.md",
@@ -1814,11 +1825,13 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "DataGrip",
           src: "/store-preview/workflows/sql-dg-after.webp",
           caption:
             "DataGrip shows the 20 regions after export. Each has 5,000 orders.",
         },
         {
+          app: "DBeaver",
           src: "/store-preview/workflows/sql-db-after.webp",
           caption:
             "DBeaver groups 100,000 orders by region. Each row shows the order count and sales in cents.",
@@ -1919,7 +1932,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "Both editors drew the link between books and authors. **Would the database enforce it?** We loaded drawDB’s export into SQLite with foreign keys enabled. It rejected a book with an unknown author and refused to delete an author who still had a book.",
+        "SQLite **enforced the relationship in drawDB’s export** with foreign keys enabled. It rejected both an unknown author and deletion of an author with books still on file.",
       method:
         "December 19, 2026 · Apple M4 Max · Chromium 159 · Three runs per web editor under heavy, uncontrolled background load. In dbdiagram.io (build BWfvpMi-) we timed a paste until the canvas drew both table names and the foreign key. In drawDB (build amlITnMx) we timed file selection and import until the sidebar counted two tables and one relationship. We timed different tasks, so the times don’t establish which editor is faster. We tested the SQLite export separately.",
       source: "db/README.md",
@@ -1945,11 +1958,13 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "dbdiagram.io",
           src: "/store-preview/workflows/db-dbdiagram.webp",
           caption:
             "In dbdiagram.io, the last line of DBML connects each book to its author.",
         },
         {
+          app: "drawDB",
           src: "/store-preview/workflows/db-drawdb.webp",
           caption:
             "The diagram shows VARCHAR(100) and VARCHAR(200). Both became plain VARCHAR in all four SQLite exports.",
@@ -2061,7 +2076,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "A change reached the other folder in **about 2.3 seconds** in most runs. One deletion took 6.5 seconds. Both copies were on the same Mac, so a remote laptop or a slower network could give you a different result.",
+        "Syncthing copied most changes between two folders on one Mac in **about 2.3 seconds**. One deletion took 6.5 seconds to appear in the other folder.",
       method:
         "December 19, 2026 · M2 Pro · Syncthing 2.2.0. We timed each file change until the second local peer reflected it, including automation and validation. We ran three rounds with each of two fresh pairs, checked every 25 ms and left background load uncontrolled. We didn’t time Dropbox.",
       source: "files/README.md",
@@ -2090,6 +2105,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "Syncthing",
           src: "/store-preview/workflows/files-syncthing.webp",
           caption:
             "Syncthing marks the shared Survey records folder as up to date on our local test device.",
@@ -2141,13 +2157,13 @@ const reports: Partial<Record<string, Fieldwork>> = {
           ],
         },
         {
-          name: "VBA macros",
+          name: "Run VBA macros",
           id: "vba-macros",
           values: ["verified", "missing", "missing"],
-          note: "GridCraft drops VBA when it opens a workbook. Univer does not run VBA macros or VBA user functions either, so rebuild the logic with its JavaScript API or keep the XLSM file in Excel.",
+          note: "GridCraft preserves VBA in XLSM files but cannot run the macros. Univer does not run VBA macros or VBA user functions either, so rebuild the logic with its JavaScript API or keep the XLSM file in Excel.",
           sources: [
             "https://support.microsoft.com/en-us/excel/run-a-macro-in-excel",
-            "https://github.com/storytold/gridcraft/blob/main/docs/gaps.md",
+            "https://github.com/storytold/gridcraft/blob/894b418bf24f4366c83e35a964567c876cfe6df1/docs/file-format-parity.md#L86",
             "https://univer.ai/compare/",
           ],
         },
@@ -2198,11 +2214,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
     },
     trial: {
+      local: localOffice.excel,
       summary:
-        "**Excel and GridCraft kept all eight formulas** when we changed a summer count and saved the workbook. The annual total rose from 478 to 488. In a separate test, Excel and Univer calculated the same eight totals from pasted data.",
+        "Excel and GridCraft **kept all eight formulas** in the saved workbook. Changing one seasonal count by ten raised the annual total from 478 to 488.",
       method:
         "December 19, 2026 · We verified four of seven workbook downloads and four of six paste attempts in Excel for the web on an M4. We excluded missed inputs and interrupted automation. GridCraft 0.20.0 and Univer Sheets Core 1.6.3 ran on a shared M5 Pro. We paced the XLSX edits to avoid dropped digits. The paste check compared 54 copied cells in Excel and eight totals in Univer. It didn’t test file export.",
-      source: "office/README.md#microsoft-365-for-the-web",
+      source: "office/README.md#local-saves-and-exports",
       runs: [
         {
           app: "Microsoft Excel",
@@ -2242,16 +2259,31 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "Microsoft Excel",
+          src: "/store-preview/interfaces/local-excel.webp",
+          caption:
+            "Excel for Mac · Excel and GridCraft both show 158 in C6 and a recalculated annual total of 488.",
+        },
+        {
+          app: "GridCraft",
+          src: "/store-preview/interfaces/local-gridcraft.webp",
+          caption:
+            "GridCraft in Chrome · Excel and GridCraft both show 158 in C6 and a recalculated annual total of 488.",
+        },
+        {
+          app: "Excel for the web",
           src: "/store-preview/workflows/office-excel.webp",
           caption:
             "Excel shows the original survey after filling the annual totals down to Inlet. Its four counts add up to 344.",
         },
         {
+          app: "GridCraft",
           src: "/store-preview/workflows/office-gridcraft.webp",
           caption:
             "Changing the estuary’s summer count from 148 to 158 raised its annual total to 488.",
         },
         {
+          app: "Univer Sheets",
           src: "/store-preview/workflows/office-univer.webp",
           caption:
             "The original counts in Univer Sheets Core add up to 2,631 across the eight stations.",
@@ -2265,11 +2297,19 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [9, 1, 11],
+            counts: [24, 10, 16],
+          },
+          {
+            label: "App Store",
+            counts: [10, 4, 41],
+          },
+          {
+            label: "Super User",
+            counts: [0, 4, 37],
           },
         ],
         takeaway:
-          "Users rely on **VBA and custom functions** for automation and value seeing models update as assumptions change. **CSV handling** repeatedly costs time, especially when Excel misreads delimiters or users need reliable UTF-8 exports.",
+          "Users rely on **automatic recalculation** to check models and on VBA to automate work. Mac reviewers describe sign-in loops that block saving. **Super User** questions skew toward problems, including unexpected results after sorting or refreshing data.",
         href: "microsoft-excel.md",
       },
       {
@@ -2278,7 +2318,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "GitHub",
-            counts: [0, 0, 17],
+            counts: [0, 0, 47],
           },
           {
             label: "Hacker News",
@@ -2286,7 +2326,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
         ],
         takeaway:
-          "Users like the **small installation**, quick startup and familiar controls for light spreadsheet work. GitHub issues skew toward failures, including **Korean text entry** on Mac, formatting changes and formulas turning into values when pasted between windows.",
+          "Users like the **quick startup** and familiar controls for everyday spreadsheets. GitHub issues dominate this sample and skew toward failures. Reports describe pasted tables losing their structure and **formulas turning into values** between windows.",
         href: "gridcraft.md",
       },
       {
@@ -2295,11 +2335,15 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "GitHub",
-            counts: [0, 1, 19],
+            counts: [0, 1, 39],
+          },
+          {
+            label: "Hacker News",
+            counts: [0, 1, 0],
           },
         ],
         takeaway:
-          "These upstream **GitHub issues** overrepresent breakage. Reports describe multirow deletion removing only the last selection, **decimal separators** being lost during entry and formulas that calculate in Univer but fail after export to other spreadsheets.",
+          "One developer built a **SQL spreadsheet** but needed substantial setup code. Almost all reports are upstream GitHub issues, which skew toward failures. Users describe **formulas pointing to the wrong rows** after sorting and results falling out of sync after inserting columns.",
         href: "univer-sheets.md",
       },
     ],
@@ -2392,7 +2436,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "We corrected a caption in FilmCraft without disturbing the zooms. **The MOV played as expected**, but the web version we tried couldn’t export an H.264 MP4. We didn’t try moving the timeline into Final Cut Pro.",
+        "FilmCraft’s **MOV preserved the zooms after a caption edit**. The standard web release couldn’t start an H.264 MP4 export, and transfer to Final Cut Pro remains unverified.",
       method:
         "December 19, 2026 · M2 Pro · FilmCraft 0.21.1 web editor. We changed a caption in a four-second video and checked the exported movie. The separate patched build disabled video encoder threads. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
       source: "media/README.md",
@@ -2409,6 +2453,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "FilmCraft",
           src: "/store-preview/workflows/media-filmcraft.webp",
           caption:
             "FilmCraft shows the edited caption beneath the highlighted Mint button.",
@@ -2429,19 +2474,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           "Reviewers say **straightforward controls** help them learn quickly and speed up everyday video and audio edits. Several report **multicam syncing** failures or crashes in version 13, alongside occasional freezes that require restarting.",
         href: "final-cut-pro.md",
       },
-      {
-        name: "FilmCraft",
-        period: "2026",
-        sources: [
-          {
-            label: "GitHub",
-            counts: [0, 2, 18],
-          },
-        ],
-        takeaway:
-          "Editors report **smooth 4K editing** on Linux and good performance on a long timeline in an earlier build. GitHub issues skew toward breakage, particularly **overlapping track controls**, unresponsive playback shortcuts and faulty video exports.",
-        href: "filmcraft.md",
-      },
+      filmCraftFeedback,
     ],
   },
   finder: {
@@ -2472,7 +2505,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           name: "AirDrop sharing",
           id: "airdrop-sharing",
           values: ["verified", "missing"],
-          note: "RustyFiles sends files to other RustyFiles apps with Ferry, its own nearby protocol. It does not send to or receive from AirDrop on Apple devices.",
+          note: "The Agent-Native edition of RustyFiles disables Ferry, its nearby sharing feature, and can’t use AirDrop. Use Finder to send or receive files over AirDrop.",
           sources: [
             "https://support.apple.com/guide/mac-help/mh35868/mac",
             "https://github.com/gelenmedya/rustyfiles/blob/v1.3.1/README.md",
@@ -2522,17 +2555,19 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "Both apps **copied every file byte for byte** in three rounds. Finder named the duplicate “Sample1 copy” and RustyFiles called it “Sample1 - Copy”. If a script looks for a specific folder name, check that suffix before switching.",
+        "Finder and RustyFiles made **byte-for-byte copies**. Scripts that look for Finder’s “Sample1 copy” will need to recognize RustyFiles’ “Sample1 - Copy” too.",
       method:
         "December 19, 2026 · M2 Pro · macOS 26.5.2. We created, renamed and duplicated a folder of 16 files in RustyFiles 1.3.1 and Finder 26.4, then found the same filename in both folders. Keyboard events and AppleScript measure different things, so we left out speed comparisons. Background load was uncontrolled.",
       source: "finder/README.md",
       runs: [],
       images: [
         {
+          app: "RustyFiles",
           src: "/store-preview/workflows/finder-rust.webp",
           caption: "RustyFiles selects the new folder, “Sample1 - Copy”.",
         },
         {
+          app: "Finder",
           src: "/store-preview/workflows/finder-finder.webp",
           caption: "Finder lists “Sample1 copy” beside the original folder.",
         },
@@ -2645,7 +2680,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "When an invitation shows only a first name, **expand the message header to check both addresses**. In a local test of the Mail reader, the sender and recipient matched the invitation every time.",
+        "When an invitation shows only a first name, **expand the header in Agent-Native Mail** to check the sender and recipient addresses.",
       method:
         "December 19, 2026 · Apple M4 Max · Chromium 159.0.8154.6. In the isolated Mail reader, we timed the click through the appearance of the address details plus two animation frames. The chart uses the second batch of five runs on a synthetic invitation. Background load varied.",
       source: "comms/README.md",
@@ -2665,11 +2700,13 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "Agent-Native Mail",
           src: "/store-preview/workflows/comms-mail-before.webp",
           caption:
             "The invitation shows only the sender’s first name in the isolated Mail reader.",
         },
         {
+          app: "Agent-Native Mail",
           src: "/store-preview/workflows/comms-mail-after.webp",
           caption:
             "Expanding the header reveals both addresses and the time of the invitation.",
@@ -2770,9 +2807,9 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "In a local test of Calendar search, typing **“design” found the November review** and filtered out a planning call. We could find the meeting, but opening its details timed out in an earlier attempt.",
+        "Agent-Native Calendar **found the design review** among sample events. Search results alone can’t tell you whether a booking link respects a busy slot on another calendar.",
       method:
-        "December 19, 2026 · Apple M4 Max · Chromium 159.0.8154.6. We timed the click into Search through the matching result plus two animation frames. The chart uses the second batch of five searches against a synthetic list of events. We verified the query and the filtered results. Background load varied.",
+        "December 19, 2026 · Apple M4 Max · Chromium 159.0.8154.6. The second batch of five searches ran in an isolated Calendar view with sample events. Timing began on clicking Search and ended two animation frames after the matching result appeared. We verified the query and filtered results. A separate attempt to open event details timed out in this setup, which lacked a live event stream. Booking links and calendar conflicts were outside the search task. Background load varied.",
       source: "comms/README.md",
       runs: [
         {
@@ -2790,6 +2827,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "Agent-Native Calendar",
           src: "/store-preview/workflows/comms-calendar.webp",
           caption:
             "The isolated search view shows the matching review at 9:30 a.m. on November 4.",
@@ -2880,9 +2918,9 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "Both browsers **kept the draft when we went back**. The downloaded files had the expected names and contents in every round. These were local pages, and the Brave build was much older than Chrome’s, so the timings can’t tell you which browser is faster on the web.",
+        "Chrome and Brave **kept the draft after navigating back** in all eight rounds each. Chrome opened the local record sooner in seven rounds. Median download and return times differed by less than 1.5 ms.",
       method:
-        "December 19, 2026 · M2 Pro · Chrome 159.0.8154.108 and Brave 116.1.57.62. We ran five rounds in each of two fresh headless profiles per browser, Chrome first. Each timer included the action and the check of the record text, downloaded bytes and filename, or restored draft. Background load was uncontrolled.",
+        "December 20, 2026 · M2 Pro · Chrome 159.0.8154.108 and Brave 1.101.67 (Chromium 159.0.8154.113). Four balanced blocks used four fresh profiles per browser and alternating local records. Each timer included checking the record text, downloaded bytes and filename, or restored draft. All 48 checks passed. This measures a local fixture with automation overhead, excluding internet latency.",
       source: "files/README.md",
       runs: [
         {
@@ -2891,22 +2929,19 @@ const reports: Partial<Record<string, Fieldwork>> = {
             {
               task: "Open a local record",
               ms: [
-                416.398, 40.705, 41.727, 55.486, 43.961, 65.32, 40.995, 50.217,
-                49.643, 50.853,
+                59.827, 60.698, 52.179, 54.511, 46.555, 52.781, 50.409, 43.019,
               ],
             },
             {
               task: "Download the file",
               ms: [
-                29.177, 37.87, 35.822, 36.204, 37.507, 37.383, 35.237, 30.756,
-                30.8, 31.509,
+                35.72, 26.174, 30.464, 28.832, 38.35, 22.872, 42.758, 29.618,
               ],
             },
             {
               task: "Return to the draft",
               ms: [
-                15.118, 16.544, 22.245, 19.49, 15.772, 18.487, 15.416, 16.71,
-                15.58, 15.226,
+                46.931, 29.029, 43.626, 18.456, 35.466, 28.661, 34.426, 33.729,
               ],
             },
           ],
@@ -2917,22 +2952,17 @@ const reports: Partial<Record<string, Fieldwork>> = {
             {
               task: "Open a local record",
               ms: [
-                35.484, 28.925, 30.558, 34.789, 35.018, 37.97, 31.247, 28.282,
-                30.119, 37.451,
+                63.114, 51.101, 57.326, 56.769, 62.674, 62.281, 63.187, 55.467,
               ],
             },
             {
               task: "Download the file",
-              ms: [
-                17.667, 26.801, 27.591, 25.278, 23.438, 23.292, 25.292, 21.702,
-                24.105, 24.772,
-              ],
+              ms: [31.784, 45.38, 31.719, 27.797, 25.46, 19.878, 31.118, 27.64],
             },
             {
               task: "Return to the draft",
               ms: [
-                12.192, 13.125, 12.664, 13.355, 13.832, 13.284, 12.346, 12.558,
-                12.785, 13.487,
+                41.496, 24.041, 56.511, 21.188, 40.878, 30.084, 46.487, 21.758,
               ],
             },
           ],
@@ -3047,7 +3077,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "**Both editors kept the new heading in a DOCX.** Google Docs started with pasted text. WordCraft opened the original document and warned about a missing font. The screenshots show the different starting layouts.",
+        "Google Docs and WordCraft both **saved the revised heading in DOCX**. Docs started from pasted text. WordCraft opened the original file and flagged a missing font.",
       method:
         "December 19, 2026 · Google Docs in Chrome on an M4 exported the expected text twice through the File menu and twice through menu search. Eight other attempts failed validation or automation. WordCraft 0.21.0 on an M5 Pro completed four edits and downloads. The machines, controls and pauses differed, and background load varied. These times cannot establish which editor saves faster.",
       source: "office/README.md",
@@ -3080,11 +3110,13 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "Google Docs",
           src: "/store-preview/workflows/office-google-docs.webp",
           caption:
             "Google Docs shows the edited heading in both the document outline and the pasted survey.",
         },
         {
+          app: "WordCraft",
           src: "/store-preview/workflows/office-wordcraft.webp",
           caption:
             "The saved DOCX reopened in WordCraft with “Annual” in the heading and a warning about a missing font.",
@@ -3111,19 +3143,19 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "GitHub",
-            counts: [0, 0, 13],
-          },
-          {
-            label: "Hacker News",
-            counts: [5, 2, 0],
+            counts: [0, 1, 41],
           },
           {
             label: "Reddit",
             counts: [1, 0, 0],
           },
+          {
+            label: "Hacker News",
+            counts: [5, 2, 1],
+          },
         ],
         takeaway:
-          "Users praise the **small installation**, quick startup and easy PDF output. GitHub issues skew toward failures, including **slow editing** in long or illustrated documents and comments that obscure text or resist copying.",
+          "Users praise **quick startup** and easy PDF creation. Most reports come from GitHub issues, which skew toward failures. Writers opening Word files describe **clipped tables**, changed column widths and page counts that differ from Word.",
         href: "wordcraft.md",
       },
     ],
@@ -3196,7 +3228,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "The optional Rank sharpness mod put the **sharper photo first** and left the existing selection alone. Restoring the original order worked each time. We supplied the duplicates ourselves, so this tells you nothing about how well Immich finds them.",
+        "The optional Rank sharpness mod for Immich **put the sharper photo first** without changing the selection. It ranked supplied photos, so duplicate detection remains untested.",
       method:
         "19 December 2026 · M4 Max · Chrome 159. Isolated mod test at revision 9f5baf3. We timed the menu click to the first rank badge in a simulated row with two photos and one unreadable image. Neither Immich’s server nor Google Photos ran in this test. Five runs per task on a shared Mac with uncontrolled background load. Timings include automation overhead and exclude startup.",
       source: "visual/README.md",
@@ -3310,7 +3342,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "**Google Sheets and Univer calculated the same eight totals** in all four runs. We entered the SUM formula once and filled it down. The survey added up to 2,631 birds in both editors.",
+        "Google Sheets and Univer Sheets Core **produced the same eight totals** after filling one SUM formula down the column.",
       method:
         "December 19, 2026 · Google Sheets in Chrome on an M4 and Univer Sheets Core 1.6.3 on an M5 Pro. Both tests started with a paste. Sheets copied 54 cells for verification, while Univer read the totals directly. Different machines, scripted delays and background load rule out a speed ranking. We didn’t test workbook import or export.",
       source: "office/README.md",
@@ -3338,11 +3370,13 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "Google Sheets",
           src: "/store-preview/workflows/office-google-sheets.webp",
           caption:
             "Google Sheets shows the filled formula for Inlet. Its four seasonal counts add up to 344.",
         },
         {
+          app: "Univer Sheets",
           src: "/store-preview/workflows/office-univer.webp",
           caption:
             "The original counts in Univer Sheets Core add up to 2,631 across the eight stations.",
@@ -3369,11 +3403,15 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "GitHub",
-            counts: [0, 1, 19],
+            counts: [0, 1, 39],
+          },
+          {
+            label: "Hacker News",
+            counts: [0, 1, 0],
           },
         ],
         takeaway:
-          "These upstream **GitHub issues** overrepresent breakage. Reports describe multirow deletion removing only the last selection, **decimal separators** being lost during entry and formulas that calculate in Univer but fail after export to other spreadsheets.",
+          "One developer built a **SQL spreadsheet** but needed substantial setup code. Almost all reports are upstream GitHub issues, which skew toward failures. Users describe **formulas pointing to the wrong rows** after sorting and results falling out of sync after inserting columns.",
         href: "univer-sheets.md",
       },
     ],
@@ -3452,7 +3490,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "In VectorCraft, the exported SVG looked almost identical, but **the rounded rectangles became paths**. That matters if you want to adjust their corner radius later. In a separate test, SVG-Edit’s Merge shades mod reduced the palette from 11 colors to six.",
+        "VectorCraft’s SVG looked nearly identical, but **rounded rectangles became paths**. Keep the original if you’ll need to adjust the corner radius later.",
       method:
         "19 December 2026 · M4 Max · Chrome 159. VectorCraft 0.25.3 ran from export confirmation to a saved file. SVG-Edit 7.5.0 ran from confirming the merge after preview to reading the new fills. These are different tasks. We didn’t time Illustrator. Five runs per task on a shared Mac with uncontrolled background load. Timings include automation overhead and exclude startup.",
       source: "visual/README.md",
@@ -3478,11 +3516,13 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "VectorCraft",
           src: "/store-preview/workflows/visual-vector-source.webp",
           caption:
             "VectorCraft opened the sample with all 12 shapes, including the background.",
         },
         {
+          app: "SVG-Edit",
           src: "/store-preview/workflows/visual-svg-dialog.webp",
           caption:
             "The SVG-Edit mod grouped similar blues, greens and reds for review.",
@@ -3603,7 +3643,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "DesignCraft exported its sample magazine as a **four-page PDF with selectable text** on every page. We could extract the cover headline and the body copy. We haven’t checked whether a print shop would accept the file or how an existing InDesign layout would transfer.",
+        "DesignCraft’s sample magazine exported as a **four-page PDF with selectable text** throughout. Compatibility with existing InDesign layouts remains unverified.",
       method:
         "19 December 2026 · M4 Max · Chrome 159. DesignCraft 0.22.0 web build, from confirming export to saving the PDF. We checked the page count and extracted each page’s text separately. We didn’t time InDesign. Five runs per task on a shared Mac with uncontrolled background load. Timings include automation overhead and exclude startup.",
       source: "visual/README.md",
@@ -3620,11 +3660,13 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "DesignCraft",
           src: "/store-preview/workflows/visual-design-source.webp",
           caption:
             "The magazine cover in DesignCraft with column guides visible.",
         },
         {
+          app: "PDF output",
           src: "/store-preview/workflows/visual-pages.webp",
           caption: "All four pages rendered from the exported PDF.",
         },
@@ -3724,7 +3766,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "LightCraft kept the **five-star rating** in every resized JPEG. That makes the rating useful if you’re passing a selection to an editor who reads photo metadata. We couldn’t recover the Pick flag from the exported file.",
+        "LightCraft’s resized JPEGs **kept the five-star rating**. The Pick flag couldn’t be recovered, so use stars to pass selections to another editor.",
       method:
         "19 December 2026 · M4 Max · Chrome 159. LightCraft 0.22.0 web build, from confirming export to saving the JPEG. We used a 3,900 × 3,900 photo, sRGB and quality 90. We didn’t time Lightroom. Five runs per task on a shared Mac with uncontrolled background load. Timings include automation overhead and exclude startup.",
       source: "visual/README.md",
@@ -3741,6 +3783,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "LightCraft",
           src: "/store-preview/workflows/visual-light-dialog.webp",
           caption:
             "The export dialog shows the resize setting and the option to remove metadata. Photo by NASA / Buzz Aldrin, Apollo 11.",
@@ -3856,7 +3899,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "If you already have a transcript, **the SRT download keeps the cue times**. The Clips panel grouped several lines together on screen, but the exported file kept all five captions and their exact start and end times. We didn’t test speech recognition.",
+        "Agent-Native Clips **preserved all five captions and their exact times** in the SRT download, even where the transcript grouped lines on screen.",
       method:
         "December 19, 2026 · Apple M4 Max · Chromium 159.0.8154.6. We timed the click on Download through reading the saved file. The chart uses the second batch of five runs in the isolated transcript panel with five supplied cues. Background load varied.",
       source: "comms/README.md",
@@ -3876,6 +3919,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "Agent-Native Clips",
           src: "/store-preview/workflows/comms-clips.webp",
           caption:
             "The transcript panel groups lines for reading. The downloaded SRT keeps each cue separate.",
@@ -3978,7 +4022,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "**Both editors drew the checkout decision correctly.** Orders in stock went to shipping and sold-out orders went to a refund. Mermaid needed four lines of text. In Graphviz we also specified rounded boxes and a left-to-right layout.",
+        "Mermaid and Graphviz **sent each branch to the correct destination**. Mermaid used four lines of text. The Graphviz source also specified rounded boxes and a left-to-right layout.",
       method:
         "December 19, 2026 · Apple M4 Max · Chromium 159 · Three runs per web editor under heavy, uncontrolled background load. We timed source entry until the SVG contained four nodes and both branch labels. This includes editor delays and ends before we check the final picture. We used Mermaid Live Editor 13.0.0 and Graphviz Online (script fingerprint 632895d71a98). Lucidchart required sign-in. The task covered flowcharts, so we left out drawDB, a database editor.",
       source: "db/README.md",
@@ -4004,11 +4048,13 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "Mermaid Live Editor",
           src: "/store-preview/workflows/db-mermaid.webp",
           caption:
             "Mermaid Live Editor drew the same branches from four lines of text.",
         },
         {
+          app: "Graphviz Online",
           src: "/store-preview/workflows/db-graphviz.webp",
           caption:
             "Graphviz Online placed both outcomes to the right of the stock check. The DOT source sets the direction.",
@@ -4144,7 +4190,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "OpenClaw **read a local file** and returned the right release tag in three fresh folders. A script selected the tool for it. We didn’t test whether an AI agent could plan the work, schedule a follow-up or send the result.",
+        "OpenClaw **read a local release tag** when a script chose the file tool. Whether an agent could choose the right tool on its own remains open.",
       method:
         "December 19, 2026 · M4 Max, macOS 27.2 · OpenClaw 2026.12.16 used a local scripted provider with only the read tool enabled. We checked each tag against the file. We didn’t run Manus. Background load was uncontrolled.",
       source: "dev/README.md",
@@ -4252,13 +4298,14 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "ComfyUI **repeated the same image edits** on three different colors. We checked every pixel after inverting, resizing and saving each image. This tests a repeatable editing pipeline. It doesn’t tell you how good an image model is at following a prompt.",
+        "ComfyUI **repeated the same inversion and resize** across three images with pixel-accurate results. This workflow used fixed edits without a generative model.",
       method:
         "December 19, 2026 · M4 Max, macOS 27.2 · ComfyUI 0.49.0 on CPU, using four built-in nodes and no model weights. We checked each saved PNG for the expected color and dimensions. We didn’t run Midjourney. Background load was uncontrolled.",
       source: "dev/README.md",
       runs: [],
       images: [
         {
+          app: "ComfyUI",
           src: "/store-preview/workflows/dev-18783.webp",
           caption:
             "The graph turns a red image cyan and resizes it before saving.",
@@ -4369,7 +4416,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "For a checklist, StackEdit showed us **how the finished note would look as we typed**. Headings, bold text and bullets appeared in the preview. We didn’t test shared editing or sync.",
+        "StackEdit **previews a checklist as you type**, showing how headings, bold text and bullets will look before you share the note.",
       method:
         "Dec 19, 2026 (Pacific), Mac M4, macOS 27.2. StackEdit web 5.15.4 ran outside Agent-Native in headless Chromium 159.0.8154.6. Five fresh browser contexts under uncontrolled shared system load. After load, the timer ran from clicking the editor through selecting and clearing the welcome text, a synthetic paste and visibility of the preview heading, bold time and last bullet. The Notion and Typora guides share this series. Times include automation overhead. Only StackEdit was timed for this guide.",
       source: "notes/README.md",
@@ -4386,6 +4433,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "StackEdit",
           src: "/store-preview/workflows/notes-stack.webp",
           caption:
             "StackEdit shows the Markdown on the left and the formatted checklist on the right while offline.",
@@ -4520,7 +4568,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "**Graphviz placed the branches for us.** We told it which way the chart should read and which step followed each stock decision. We didn’t have to position the boxes or draw the connecting lines.",
+        "Graphviz **positions boxes and routes arrows automatically**. Specify the reading direction and which steps connect to build a branching flowchart.",
       method:
         "December 19, 2026 · Apple M4 Max · Chromium 159 · Three runs per web editor under heavy, uncontrolled background load. We timed source entry until the SVG contained four nodes and both branch labels. This includes editor delays and ends before we check the final picture. Graphviz Online served the script with fingerprint 632895d71a98. We didn’t time OmniGraffle.",
       source: "db/README.md",
@@ -4537,6 +4585,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "Graphviz Online",
           src: "/store-preview/workflows/db-graphviz.webp",
           caption:
             "Graphviz Online placed both outcomes to the right of the stock check. The DOT source sets the direction.",
@@ -4594,7 +4643,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           name: "Notebook sync",
           id: "notebook-sync",
           values: ["verified", "missing"],
-          note: "OneNote syncs notebooks across devices. NoteCraft edits last only while the tab stays open, so there is nothing to sync.",
+          note: "OneNote syncs notebooks across devices. The NoteCraft demo clears edits on refresh and offers no notebook sync.",
           sources: [
             "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/sync-a-notebook-in-onenote",
             "https://www.agent-native.com/apps/store/notecraft/",
@@ -4614,7 +4663,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           name: "Pen sketches",
           id: "pen-sketches",
           values: ["verified", "verified"],
-          note: "NoteCraft works for trying out a drawing. Capture it before closing the tab.",
+          note: "NoteCraft works for trying out a drawing. Capture it before refreshing or closing the tab.",
           sources: [
             "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/basic-tasks-in-onenote-on-windows",
             "https://www.agent-native.com/apps/store/notecraft/",
@@ -4624,7 +4673,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           name: "Shared notebooks",
           id: "shared-notebooks",
           values: ["verified", "missing"],
-          note: "OneNote can move a notebook to OneDrive for collaborators. NoteCraft is a temporary scratchpad whose edits last only while the tab stays open, with no shared notebooks.",
+          note: "OneNote can move a notebook to OneDrive for collaborators. NoteCraft’s temporary pages disappear on refresh and can’t be shared as a notebook.",
           sources: [
             "https://support.microsoft.com/en-us/onenote/share-a-local-onenote-notebook-on-onedrive",
             "https://www.agent-native.com/apps/store/notecraft/",
@@ -4644,7 +4693,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "NoteCraft let us **create and title a page**, but the demo lost it when we refreshed. Use a saved workspace before you move any notes you want to keep.",
+        "**Refreshing the NoteCraft demo erased the newly titled page.** Capture any sketch you want to keep before reloading or closing the tab.",
       method:
         "Dec 19, 2026 (Pacific), Mac M4, macOS 27.2. NoteCraft demo 0.0.39 ran outside Agent-Native in headless Chromium 159.0.8154.6. Five fresh browser contexts under uncontrolled shared system load. After load, timing ran from clicking Add page through detecting a blank title, typing at 35 ms per key, detecting title pixels and pressing Enter. Software WebGL and screenshot polling contributed to elapsed time. All five titles were visually checked. Times include automation overhead. Only NoteCraft was timed for this guide.",
       source: "notes/README.md",
@@ -4661,6 +4710,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "NoteCraft",
           src: "/store-preview/workflows/notes-note.webp",
           caption:
             "The new page title appears in the page list and above the empty note body.",
@@ -4751,17 +4801,19 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "In MailCraft’s offline demo, **selecting a message opened it beside the inbox**. The subject and body appeared in all ten attempts. Timings varied too much between batches to give a reliable estimate.",
+        "MailCraft’s offline demo **opens sample messages beside the inbox**. The two batches varied too much to predict how quickly a message will appear.",
       method:
         "December 19, 2026 · Apple M4 Max · Chromium 159.0.8154.6. We tested the MailCraft 0.17.1 web release in two batches of five. After selecting the roadmap email, we compared the reading pane with a reference image. This involved no Outlook account or live delivery. Background load varied.",
       source: "comms/README.md",
       runs: [],
       images: [
         {
+          app: "MailCraft",
           src: "/store-preview/workflows/comms-mailcraft-before.webp",
           caption: "MailCraft’s sample inbox before selecting a message.",
         },
         {
+          app: "MailCraft",
           src: "/store-preview/workflows/comms-mailcraft-after.webp",
           caption:
             "The reading pane shows the new review time alongside the rest of the inbox.",
@@ -4865,7 +4917,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "In Open Slide, **both lines on the cover slide survived a reload**. That’s useful for drafting on one computer. We didn’t check whether a teammate could open the deck on another device.",
+        "Open Slide **restored the title and subtitle** after a refresh in the same browser. Cross-device access remains unverified.",
       method:
         "December 19, 2026 · Apple M5 Pro · Chrome 159. In Open Slide 2.6.0 we timed New deck through the return of the edited title and subtitle after a reload in the same browser. Four runs included scripted pauses. The Mac was running other jobs, so background load varied.",
       source: "office/README.md",
@@ -4882,6 +4934,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "Open Slide",
           src: "/store-preview/workflows/office-openslide.webp",
           caption:
             "The new title and subtitle in Open Slide appeared again after reloading the page.",
@@ -4916,11 +4969,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "GitHub",
-            counts: [0, 1, 19],
+            counts: [0, 2, 38],
           },
         ],
         takeaway:
-          "Exported text can stay **editable**, though users report overlapping lines and altered graphics. GitHub issues overrepresent breakage and also describe **comments and edits** landing on the wrong instance of a repeated slide element.",
+          "Users report that **editable PowerPoint exports** can preserve text but lose animations or video playback. Others saw text overlap in Google Slides. All reports come from **GitHub issues**, which overrepresent failures.",
         href: "open-slide.md",
       },
     ],
@@ -5017,7 +5070,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "For a photo handoff, LightCraft exported a smaller JPEG and **preserved the star rating**. All five exports were identical. This test covers a single photo, so it tells you little about editing a layered composition.",
+        "LightCraft **preserved the star rating in a smaller JPEG**. All five exports of the same photo were identical.",
       method:
         "19 December 2026 · M4 Max · Chrome 159. LightCraft 0.22.0 web build, from confirming export to saving the JPEG. We used a 3,900 × 3,900 photo, sRGB and quality 90. Only LightCraft was timed in this workflow. Five runs per task on a shared Mac with uncontrolled background load. Timings include automation overhead and exclude startup.",
       source: "visual/README.md",
@@ -5034,6 +5087,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "LightCraft",
           src: "/store-preview/workflows/visual-light-source.webp",
           caption:
             "The five-star original in LightCraft before export. Photo by NASA / Buzz Aldrin, Apollo 11.",
@@ -5152,11 +5206,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
     },
     trial: {
+      local: localOffice.powerpoint,
       summary:
-        "**PowerPoint and DeckCraft kept all three slides in order** when we exported the deck as a PDF. Both kept the six lines of text, though DeckCraft substituted a font. In a separate test, the title and subtitle of a new presentation survived a reload in PowerPoint and Open Slide.",
+        "PowerPoint and DeckCraft **kept all three slides in order** and all six lines of text in PDF. DeckCraft substituted a font, so check line breaks before sharing.",
       method:
         "December 19, 2026 · PowerPoint for the web on an M4 completed four of five PDF trials and four of nine new-slide trials. We excluded attempts when automation missed a control or could not verify the result. DeckCraft 0.20.0 and Open Slide 2.6.0 ran on a shared M5 Pro. The PDF check covered page order, text and rotation. The new-slide check used different controls and waits in each app, so we kept those times separate.",
-      source: "office/README.md#microsoft-365-for-the-web",
+      source: "office/README.md#local-saves-and-exports",
       runs: [
         {
           app: "Microsoft PowerPoint",
@@ -5196,16 +5251,31 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "Microsoft PowerPoint",
+          src: "/store-preview/interfaces/local-powerpoint.webp",
+          caption:
+            "PowerPoint for Mac · The coastal survey deck exported with all three pages and six lines of text in order.",
+        },
+        {
+          app: "DeckCraft",
+          src: "/store-preview/interfaces/local-deckcraft.webp",
+          caption:
+            "DeckCraft in Chrome · The coastal survey deck exported with all three pages and six lines of text in order.",
+        },
+        {
+          app: "PowerPoint for the web",
           src: "/store-preview/workflows/office-powerpoint.webp",
           caption:
             "PowerPoint for the web shows the second slide, with the estuary count highlighted in yellow.",
         },
         {
+          app: "DeckCraft",
           src: "/store-preview/workflows/office-deckcraft.webp",
           caption:
             "Slide two in DeckCraft highlights the estuary’s summer count. The PDF included all three slides.",
         },
         {
+          app: "Open Slide",
           src: "/store-preview/workflows/office-openslide.webp",
           caption:
             "The new title and subtitle in Open Slide appeared again after reloading the page.",
@@ -5215,19 +5285,27 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "Microsoft PowerPoint",
-        period: "2011–2026",
+        period: "2009–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [7, 3, 9],
+            counts: [19, 4, 18],
           },
           {
             label: "Trustpilot",
             counts: [1, 0, 0],
           },
+          {
+            label: "App Store",
+            counts: [5, 1, 40],
+          },
+          {
+            label: "Super User",
+            counts: [1, 0, 43],
+          },
         ],
         takeaway:
-          "Users build **clickable prototypes** and quick illustrations with precise placement controls. Detailed drawing takes more effort, and people report **misaligned bullets** and unexpected font changes in generated decks or slides shared online.",
+          "Presenters like using **speaker notes** and turning slides into clickable prototypes. Mac reviewers report trouble reopening older decks. **Super User** questions skew toward problems, including fonts and colors changing on export to PDF.",
         href: "microsoft-powerpoint.md",
       },
       {
@@ -5236,7 +5314,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "GitHub",
-            counts: [0, 1, 17],
+            counts: [0, 1, 40],
           },
           {
             label: "Hacker News",
@@ -5244,7 +5322,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
         ],
         takeaway:
-          "Users report success editing **PowerPoint files** and printing simple decks to PDF, though older slides can display incorrectly. GitHub issues overrepresent breakage, particularly missing **font styles**, limited sizing controls and trouble pasting shapes or copying between decks.",
+          "Users report success editing PowerPoint files and **printing simple decks to PDF**. GitHub issues dominate this sample and skew toward failures. Presenters describe **video playback** problems and slides that stop advancing with the space bar.",
         href: "deckcraft.md",
       },
       {
@@ -5253,11 +5331,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "GitHub",
-            counts: [0, 1, 19],
+            counts: [0, 2, 38],
           },
         ],
         takeaway:
-          "Exported text can stay **editable**, though users report overlapping lines and altered graphics. GitHub issues overrepresent breakage and also describe **comments and edits** landing on the wrong instance of a repeated slide element.",
+          "Users report that **editable PowerPoint exports** can preserve text but lose animations or video playback. Others saw text overlap in Google Slides. All reports come from **GitHub issues**, which overrepresent failures.",
         href: "open-slide.md",
       },
     ],
@@ -5330,7 +5408,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "We could **send a MOV for review** after correcting a caption in FilmCraft. In the web version we tried, the H.264 MP4 export failed before it started. We didn’t test transferring an editable project to Premiere Pro.",
+        "FilmCraft produced a **playable MOV for review** after a caption edit. Its standard web release couldn’t start an H.264 MP4 export. Editable Premiere Pro transfer remains unverified.",
       method:
         "December 19, 2026 · M2 Pro · FilmCraft 0.21.1 web editor. We changed a caption in a four-second video and checked the exported movie. The separate patched build disabled video encoder threads. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
       source: "media/README.md",
@@ -5347,6 +5425,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "FilmCraft",
           src: "/store-preview/workflows/media-filmcraft.webp",
           caption:
             "FilmCraft shows the edited caption beneath the highlighted Mint button.",
@@ -5371,19 +5450,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           "Individual accounts mention reliable regular use or a preference for earlier masking controls. Troubleshooting posts describe **project crashes**, missing markers after reopening and **timing changes** when replacing proxies or exporting from the source monitor.",
         href: "premiere-pro.md",
       },
-      {
-        name: "FilmCraft",
-        period: "2026",
-        sources: [
-          {
-            label: "GitHub",
-            counts: [0, 2, 18],
-          },
-        ],
-        takeaway:
-          "Editors report **smooth 4K editing** on Linux and good performance on a long timeline in an earlier build. GitHub issues skew toward breakage, particularly **overlapping track controls**, unresponsive playback shortcuts and faulty video exports.",
-        href: "filmcraft.md",
-      },
+      filmCraftFeedback,
     ],
   },
   sibelius: {
@@ -5464,7 +5531,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "We moved a short score up a whole step and reopened it from MusicXML in MuseScore. **Every note kept its new pitch.** For a rehearsal, you’ll still want to check the printed parts. The sample was too short to tell us how page turns would change.",
+        "MuseScore **kept every transposed pitch** after reopening the short score from MusicXML. Check page turns separately for longer parts.",
       method:
         "December 19, 2026 · M2 Pro · MuseScore Studio 4.7.8. We checked 32 quarter notes across eight measures after transposing, exporting and reopening the file. We also rendered the score as a PNG. We didn’t open it in Sibelius. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
       source: "media/README.md",
@@ -5596,7 +5663,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "SolidCraft saved the sample plate with **all nine features**. To get a file for a slicer, we had to confirm the STL settings. Saving the project alone left us with an editable model and no STL.",
+        "SolidCraft saved **all nine features in the editable project**. To send the plate to a slicer, confirm the STL settings in a separate export.",
       method:
         "19 December 2026 · Shared Apple silicon Mac, macOS 27.2, uncontrolled load. SolidCraft 0.62.0 standalone web build. Headless Chromium 156 timed the first pointer move through the STL download event, including scripted pauses and screenshots. Only runs 2–4 included the final Save click. Desktop and the commercial alternative were untested.",
       source: "cad/README.md",
@@ -5613,6 +5680,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "SolidCraft",
           src: "/store-preview/workflows/cad-plate.webp",
           caption: "The bundled plate and its feature tree before export.",
         },
@@ -5694,8 +5762,8 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           name: "Bitmap export",
           id: "bitmap-export",
-          values: ["verified", "verified"],
-          note: "Both export finished maps. MaterialCraft can write 16-bit PNGs for surfaces that need fine height detail.",
+          values: ["verified", "partial"],
+          note: "Designer exports finished maps. MaterialCraft documents bitmap export, but no download appeared during three browser attempts. Its command-line tool exported a 16-bit PNG height map from a different template.",
           sources: [
             "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/exporting-bitmaps",
             "https://github.com/storytold/materialcraft#readme",
@@ -5715,7 +5783,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "We could see the material in MaterialCraft, but **the browser download never appeared** in three short tests. The command-line tool exported a height map from a different template. We couldn’t use it to recover the graph from the browser.",
+        "MaterialCraft’s **three browser export attempts showed no download** during observation. Its command-line tool produced a 16-bit height map from a different template.",
       method:
         "19 December 2026 · Shared Apple silicon Mac, macOS 27.2, uncontrolled load. MaterialCraft 0.5.0 standalone web build and CLI 0.5.0 (c913d46). Headless Chromium 156 recorded two SBS attempts and one MCRAFT attempt. Only the CLI export is timed, from process launch through exit, excluding graph creation and rendering. Desktop and the commercial alternative were untested.",
       source: "cad/README.md",
@@ -5732,11 +5800,13 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "MaterialCraft",
           src: "/store-preview/workflows/cad-graph.webp",
           caption:
             "The Atomic graph with its cube and height previews in the web build.",
         },
         {
+          app: "MaterialCraft",
           src: "/store-preview/workflows/cad-export.webp",
           caption:
             "Both outputs were selected in the PNG export dialog. No download event followed during observation.",
@@ -5831,7 +5901,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "TextureCraft exported **five texture maps in one ZIP**. Our brush stroke showed up in the base color. The metallic and height maps stayed uniform, so check those channels separately before moving the material to a renderer.",
+        "TextureCraft packed **five maps into one ZIP**. The brush stroke appeared in base color while metallic and height stayed uniform. Check those channels before rendering.",
       method:
         "19 December 2026 · Shared Apple silicon Mac, macOS 27.2, uncontrolled load. TextureCraft 0.7.3 standalone web build with WebGL2. Headless Chromium 156 timed the first pointer move through the ZIP download event, including scripted pauses and screenshots. Desktop and the commercial alternative were untested.",
       source: "cad/README.md",
@@ -5848,11 +5918,13 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "TextureCraft",
           src: "/store-preview/workflows/cad-blank.webp",
           caption:
             "The imported tile before painting, shown in 3D and UV views.",
         },
         {
+          app: "TextureCraft",
           src: "/store-preview/workflows/cad-stroke.webp",
           caption:
             "A single light stroke appears along the right edge in both views.",
@@ -5974,7 +6046,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "Before replying, you can **check which address received the message** without opening another window. We tested the Mail reader with a sample invitation. The timing covers revealing those details, without connecting to a mail server.",
+        "Agent-Native Mail **reveals the recipient address in the message header**, so you can check which inbox received an invitation before replying.",
       method:
         "December 19, 2026 · Apple M4 Max · Chromium 159.0.8154.6. In the isolated Mail reader, we timed the click through the appearance of the address details plus two animation frames. The chart uses the second batch of five runs on a synthetic invitation. Background load varied.",
       source: "comms/README.md",
@@ -5994,11 +6066,13 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "Agent-Native Mail",
           src: "/store-preview/workflows/comms-mail-before.webp",
           caption:
             "The invitation shows only the sender’s first name in the isolated Mail reader.",
         },
         {
+          app: "Agent-Native Mail",
           src: "/store-preview/workflows/comms-mail-after.webp",
           caption:
             "Expanding the header reveals both addresses and the time of the invitation.",
@@ -6099,7 +6173,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "Both apps exported **the same 20 regional totals**. The files differed in formatting, so compare the values if you automate this report. TablePlus finished the final save step sooner in these trials, but the files were only about 400 bytes each.",
+        "TablePlus and DBeaver **exported the same 20 regional totals** with different CSV formatting. Compare parsed values when automating the report.",
       method:
         "December 19, 2026 · M5 · macOS 27.2 · DBeaver Community 26.3.0 and TablePlus 27.5.0 (862), using different SQLite versions. The DataGrip comparison uses these same DBeaver results. Three warm exports per app, timed from the final click dispatch to the file’s modification timestamp. Setup time is excluded. Background load was uncontrolled.",
       source: "sql/README.md",
@@ -6125,11 +6199,13 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "DBeaver",
           src: "/store-preview/workflows/sql-db-after.webp",
           caption:
             "DBeaver groups 100,000 orders by region. Each row shows the order count and sales in cents.",
         },
         {
+          app: "TablePlus",
           src: "/store-preview/workflows/sql-tp-query.webp",
           caption:
             "TablePlus shows the same regional totals without thousands separators.",
@@ -6180,13 +6256,15 @@ const reports: Partial<Record<string, Fieldwork>> = {
           ],
         },
         {
-          name: "Batch uploads",
+          name: "Batch compression",
           id: "batch-uploads",
-          values: ["verified", "missing"],
-          note: "Squoosh compresses one image at a time, so each file needs its own pass. Use TinyPNG's batch upload when a folder needs compressing.",
+          mod: "Compress multiple images",
+          values: ["verified", "mod"],
+          note: "TinyPNG accepts multiple uploads. Standard Squoosh opens one image at a time. In Agent-Native, the optional Compress multiple images mod accepts several photos and saves the JPEGs individually or together in a ZIP.",
           sources: [
             "https://tinypng.com/compress/png",
-            "https://github.com/GoogleChromeLabs/squoosh/blob/e8d35e0/src/client/initial-app/App/index.tsx",
+            // Single-image editor: https://github.com/GoogleChromeLabs/squoosh/blob/e8d35e0/src/client/initial-app/App/index.tsx
+            "https://www.agent-native.com/apps/mods/squoosh-batch-compression/",
           ],
         },
         {
@@ -6243,7 +6321,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "Squoosh’s Limit size mod got the photo under **200 KB without resizing it**. The smaller file came at a cost. JPEG quality dropped from 75 to 17, so check fine detail before you use the image.",
+        "Squoosh’s Limit size mod **fit the photo under 200 KB** at full resolution. JPEG quality fell from 75 to 17, so inspect fine detail before saving.",
       method:
         "19 December 2026 · M4 Max · Chrome 159. Squoosh build e8d35e0 with Limit size, from clicking Fit until the 198,558-byte result was ready. We checked every 50 ms and downloaded the file afterward. We didn’t upload the photo to TinyPNG. Five runs per task on a shared Mac with uncontrolled background load. Timings include automation overhead and exclude startup.",
       source: "visual/README.md",
@@ -6260,11 +6338,13 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "Squoosh",
           src: "/store-preview/workflows/visual-sq-before.webp",
           caption:
             "The bundled red panda photo at quality 75 produced an 862,478-byte JPEG.",
         },
         {
+          app: "Squoosh",
           src: "/store-preview/workflows/visual-sq-after.webp",
           caption:
             "At quality 17, the JPEG kept its original 3,872 × 2,592 dimensions. Look at the fur to judge the trade-off.",
@@ -6372,7 +6452,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "**Both boards kept the sketch after a reload** in all three attempts. We could draw a simple order flow and come back to it in the same browser without signing in. We didn’t test opening it on another device.",
+        "tldraw and Excalidraw **restored the sketch after a refresh** in the same browser without sign-in. Neither result establishes cross-device access.",
       method:
         "December 19, 2026 · Apple M4 Max · Chromium 159 · Three runs per web editor under heavy, uncontrolled background load. The timer covered placing three labels and drawing two arrows in tldraw (build kjZdSszi) and Excalidraw (build 9_ZP4zcW). Automation paused for 100 ms per label. We reloaded after timing and checked that all five objects were still visible. The small timing gap is inconclusive.",
       source: "db/README.md",
@@ -6398,11 +6478,13 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "tldraw",
           src: "/store-preview/workflows/db-tldraw.webp",
           caption:
             "tldraw reopened the order flow with all three labels and both arrows.",
         },
         {
+          app: "Excalidraw",
           src: "/store-preview/workflows/db-excalidraw.webp",
           caption:
             "Excalidraw restored the same five objects in the original browser.",
@@ -6498,7 +6580,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "Super Productivity let us **add three tasks in a row** from quick add. Each appeared as a separate item on the list, ready to schedule or check off.",
+        "Super Productivity’s **Quick Add creates a separate task for each entry**. You can enter several in succession and schedule them individually later.",
       method:
         "Dec 19, 2026 (Pacific), Mac M4, macOS 27.2. Super Productivity web 20.4.0 ran outside Agent-Native in headless Chromium 159.0.8154.6. Five fresh browser contexts under uncontrolled shared system load. After load, timing ran from the first Shift+A through filling and submitting three tasks with Enter, pressing Escape and verifying the composer was hidden and all three labels visible. Times include automation overhead. Only Super Productivity was timed for this guide.",
       source: "notes/README.md",
@@ -6515,6 +6597,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "Super Productivity",
           src: "/store-preview/workflows/notes-super.webp",
           caption:
             "Today shows the three survey tasks in a separate replay with the onboarding hint dismissed.",
@@ -6616,7 +6699,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "StackEdit kept the **Markdown and the formatted note side by side**. That made it easy to spot which characters turned a line into a heading or a bullet without switching views.",
+        "StackEdit **shows Markdown beside the formatted note**, so you can see which characters turn a line into a heading or a bullet.",
       method:
         "Dec 19, 2026 (Pacific), Mac M4, macOS 27.2. StackEdit web 5.15.4 ran outside Agent-Native in headless Chromium 159.0.8154.6. Five fresh browser contexts under uncontrolled shared system load. After load, the timer ran from clicking the editor through selecting and clearing the welcome text, a synthetic paste and visibility of the preview heading, bold time and last bullet. The Notion and Typora guides share this series. Times include automation overhead. Only StackEdit was timed for this guide.",
       source: "notes/README.md",
@@ -6633,6 +6716,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "StackEdit",
           src: "/store-preview/workflows/notes-stack.webp",
           caption:
             "StackEdit shows the Markdown on the left and the formatted checklist on the right while offline.",
@@ -6740,13 +6824,14 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "Ghostty **ran the local script on all three attempts**. Each time it skipped the void order and totaled the two paid orders. We stopped at Warp’s welcome screen, so we can’t compare the terminals’ performance.",
+        "Ghostty **ran the local script on all three attempts**. The Warp trial ended at the welcome screen, leaving no comparable script time.",
       method:
         "December 19, 2026 · M4 Max, macOS 27.2 · Ghostty 1.4.0 ran with a clean configuration. We verified its output against the expected total. Warp 0.2026.12.16.08.18.00 was launched in an isolated profile. No AI tools were used. Background load was uncontrolled.",
       source: "dev/README.md",
       runs: [],
       images: [
         {
+          app: "Ghostty",
           src: "/store-preview/workflows/dev-ghostty.webp",
           caption:
             "Ghostty shows all three orders and the $34.50 total for the two paid ones.",
@@ -6859,11 +6944,12 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
     },
     trial: {
+      local: localOffice.word,
       summary:
-        "**Word and WordCraft kept all seven paragraphs** when we changed the heading and downloaded the DOCX. WordCraft warned that a font was missing. If page breaks matter, compare the layout before sending the file.",
+        "Word and WordCraft **kept all seven paragraphs** after a heading edit and DOCX download. WordCraft flagged a missing font, so check page breaks before sharing.",
       method:
         "December 19, 2026 · We added “Annual ” to the heading and checked the downloaded text in four runs per editor. Word for the web on an M4 used the File menu. We excluded two more attempts when automation missed the download confirmation. WordCraft 0.21.0 on an M5 Pro used a shortcut. Different controls and machines make the times unsuitable for a speed comparison.",
-      source: "office/README.md#microsoft-365-for-the-web",
+      source: "office/README.md#local-saves-and-exports",
       runs: [
         {
           app: "Microsoft Word",
@@ -6888,11 +6974,25 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
       images: [
         {
+          app: "Microsoft Word",
+          src: "/store-preview/interfaces/local-word.webp",
+          caption:
+            "Word for Mac · The revised title begins with “Annual” and the saved text matches the original with that one addition.",
+        },
+        {
+          app: "WordCraft",
+          src: "/store-preview/interfaces/local-wordcraft.webp",
+          caption:
+            "WordCraft in Chrome · The revised title begins with “Annual” and the saved text matches the original with that one addition.",
+        },
+        {
+          app: "Word for the web",
           src: "/store-preview/workflows/office-word.webp",
           caption:
             "Word for the web shows the revised heading and the survey’s two section headings.",
         },
         {
+          app: "WordCraft",
           src: "/store-preview/workflows/office-wordcraft.webp",
           caption:
             "The saved DOCX reopened in WordCraft with “Annual” in the heading and a warning about a missing font.",
@@ -6902,15 +7002,23 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "Microsoft Word",
-        period: "2012–2026",
+        period: "2009–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [7, 2, 12],
+            counts: [17, 3, 22],
+          },
+          {
+            label: "Super User",
+            counts: [1, 1, 45],
+          },
+          {
+            label: "App Store",
+            counts: [5, 2, 41],
           },
         ],
         takeaway:
-          "Users praise **fast desktop startup** and flexible formatting controls. Writers working on longer documents describe **layout shifts** when inserting pictures or tables, unexpected automatic formatting and difficulty keeping graphics aligned with text.",
+          "Writers value **tracked edits** for exchanging contracts and mail merge for producing documents in batches. Mac reviewers report trouble opening paid accounts. **Super User** questions skew toward problems, including numbering and layout changes when moving text between files.",
         href: "microsoft-word.md",
       },
       {
@@ -6919,19 +7027,19 @@ const reports: Partial<Record<string, Fieldwork>> = {
         sources: [
           {
             label: "GitHub",
-            counts: [0, 0, 13],
-          },
-          {
-            label: "Hacker News",
-            counts: [5, 2, 0],
+            counts: [0, 1, 41],
           },
           {
             label: "Reddit",
             counts: [1, 0, 0],
           },
+          {
+            label: "Hacker News",
+            counts: [5, 2, 1],
+          },
         ],
         takeaway:
-          "Users praise the **small installation**, quick startup and easy PDF output. GitHub issues skew toward failures, including **slow editing** in long or illustrated documents and comments that obscure text or resist copying.",
+          "Users praise **quick startup** and easy PDF creation. Most reports come from GitHub issues, which skew toward failures. Writers opening Word files describe **clipped tables**, changed column widths and page counts that differ from Word.",
         href: "wordcraft.md",
       },
     ],

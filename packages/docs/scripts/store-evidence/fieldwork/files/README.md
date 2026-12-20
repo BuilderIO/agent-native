@@ -1,5 +1,24 @@
 # Browser drafts and file synchronization
 
+## Browser comparison on Chromium 159
+
+December 20, 2026 · M2 Pro · Chrome 159.0.8154.108 and Brave 1.101.67 (Chromium 159.0.8154.113). Four balanced blocks used four fresh profiles per browser and alternating local records. Each timer included checking the record text, downloaded bytes and filename, or restored draft. All 48 checks passed. This measures a local fixture with automation overhead, excluding internet latency.
+
+The table gives each paired round in milliseconds. Use the draft procedure below with these versions. The runner used macOS isolation with outbound connections and personal directories blocked. The nested Chromium sandbox failed in the pilot. The older December 19 series is retained separately and excluded from the browser scorecards.
+
+| Round | Chrome open | Brave open | Chrome download | Brave download | Chrome back | Brave back |
+| ----- | ----------- | ---------- | --------------- | -------------- | ----------- | ---------- |
+| 1     | 59.827      | 63.114     | 35.720          | 31.784         | 46.931      | 41.496     |
+| 2     | 60.698      | 51.101     | 26.174          | 45.380         | 29.029      | 24.041     |
+| 3     | 52.179      | 57.326     | 30.464          | 31.719         | 43.626      | 56.511     |
+| 4     | 54.511      | 56.769     | 28.832          | 27.797         | 18.456      | 21.188     |
+| 5     | 46.555      | 62.674     | 38.350          | 25.460         | 35.466      | 40.878     |
+| 6     | 52.781      | 62.281     | 22.872          | 19.878         | 28.661      | 30.084     |
+| 7     | 50.409      | 63.187     | 42.758          | 31.118         | 34.426      | 46.487     |
+| 8     | 43.019      | 55.467     | 29.618          | 27.640         | 33.729      | 21.758     |
+
+## Earlier browser series and Syncthing trials
+
 December 19, 2026 · Apple M2 Pro · [All 84 observations](operations.csv)
 
 The CSV transcribes the original timing tables in run order. Each source row is split into one line per operation. Milliseconds retain the three decimal places supplied by the runner. Those digits describe recording precision. The timer included automation, waiting and result checks, and background load varied. The displayed values are medians over all observations for each product and task. We retained the slowest runs.

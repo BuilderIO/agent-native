@@ -423,7 +423,7 @@ export function StoreReport({ report }: { report: Report }) {
                   className="text-sm underline underline-offset-4"
                   href={evidenceUrl.replace(
                     "/README.md",
-                    "/fieldwork/office/README.md#microsoft-365-for-the-web",
+                    "/fieldwork/office/README.md#local-saves-and-exports",
                   )}
                 >
                   {article.officeData}
@@ -677,9 +677,9 @@ const article = {
   download: "Download feature coverage by comparison (CSV)",
   office: "Would you send the file to a client?",
   officeIntro:
-    "We checked four exports per editor for each file type. The text and numbers held up. Typography was less predictable.",
+    "All 30 local files passed their content checks. We ran five trials per app with Office for Mac and local Craft web builds on the same M4 Max. The text and numbers held up. Typography was less predictable.",
   attempts:
-    "Across five Microsoft tasks, we verified 20 of 33 attempts. We excluded interrupted runs and results we couldn’t confirm. Those exclusions don’t measure app reliability.",
+    "In separate Microsoft 365 web tests, we verified 20 of 33 attempts. We excluded interrupted runs and results we couldn’t confirm. Those exclusions don’t measure app reliability.",
   officeData: "Office files and trial results",
   fileTitle: "The file opened. The lettering moved.",
   fileStory:
@@ -707,7 +707,7 @@ const article = {
   criteriaLink: "How we selected reports",
   about: "reports about ",
   noSample:
-    "No product met both criteria. We require at least 20 reports per product, with at least half from outside GitHub issues.",
+    "No product met both criteria. We require at least 20 reports outside support forums and no more than half from support forums.",
   feedbackTitle: "What people liked and what went wrong",
   outOf: "of",
   sentiment:
@@ -715,7 +715,7 @@ const article = {
   thread: "one discussion supplied 13 positive reports",
   sensitivity: ". Leave it out and positive reports fall from 61% to 43%.",
   selectionBias:
-    "We included products with at least 20 reports and at least half from outside GitHub issues. Products with more reports carry more weight. These are self-selected accounts, so the counts cannot tell us how satisfied the average user is.",
+    "We included products with at least 20 reports outside support forums and no more than half from support forums. We excluded GitHub issues and Super User troubleshooting from the split. Products with more reports carry more weight. These are self-selected accounts, so the counts cannot tell us how satisfied the average user is.",
   sampleLink: "Explore the Photoshop sample",
   conclusionTitle: "Try a round trip before switching",
   test: "Take a copy of a project you finished last week. Make the change a client would actually ask for, then have a teammate reopen it in the original app.",
