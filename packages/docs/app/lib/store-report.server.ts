@@ -99,12 +99,19 @@ function summarize(name: string, guides: Guide[]) {
     }
   }
   const totals = feedbackCounts();
-  const originalFeedback = { ...feedbackCounts(), products: 0 };
-  const alternativeFeedback = { ...feedbackCounts(), products: 0 };
-  for (const { original, feedback, includeInSplit } of unique.values()) {
+  const sample = () => ({ ...feedbackCounts(), products: 0, soleProduct: "" });
+  const originalFeedback = sample();
+  const alternativeFeedback = sample();
+  for (const {
+    product,
+    original,
+    feedback,
+    includeInSplit,
+  } of unique.values()) {
     addFeedback(totals, feedback);
     if (!includeInSplit) continue;
     const side = original ? originalFeedback : alternativeFeedback;
+    side.soleProduct = side.products === 0 ? product : "";
     side.products++;
     addFeedback(side, feedback);
   }

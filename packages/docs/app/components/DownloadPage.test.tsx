@@ -95,6 +95,7 @@ import { MemoryRouter } from "react-router";
 
 import Page from "../routes/download";
 import { useDesktopRelease } from "./desktop-download";
+import { DesktopLinkDialog } from "./store-site/desktop-link";
 
 function DownloadPage({ hash = "" }: { hash?: string }) {
   return (
@@ -291,6 +292,51 @@ describe("DownloadPage", () => {
       ).toBeNull();
     },
   );
+
+  it("identifies the mod and host before copying the exact mobile handoff link", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    try {
+      render(
+        <DesktopLinkDialog
+          hash="#store=mod/excalidraw-paste-table"
+          label="Get"
+        />,
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Get" }));
+      expect(
+        await screen.findByRole("dialog", { name: /Paste table · Excalidraw/ }),
+      ).toBeTruthy();
+      const button = await screen.findByRole("button", {
+        name: "siteContent.copyLink",
+      });
+      expect(writeText).not.toHaveBeenCalled();
+      fireEvent.click(button);
+      await screen.findByText("siteContent.copied");
+      expect(writeText).toHaveBeenCalledWith(
+        "https://www.agent-native.com/download/#store=mod/excalidraw-paste-table",
+      );
+    } finally {
+      Reflect.deleteProperty(navigator, "clipboard");
+    }
+  });
+
+  it("offers the full selectable link if clipboard access is unavailable", async () => {
+    render(<DesktopLinkDialog hash="#store=app/photocraft" label="Get" />);
+    fireEvent.click(screen.getByRole("button", { name: "Get" }));
+    await screen.findByRole("dialog", { name: /PhotoCraft/ });
+    fireEvent.click(
+      await screen.findByRole("button", { name: "siteContent.copyLink" }),
+    );
+    expect(
+      await screen.findByDisplayValue(
+        "https://www.agent-native.com/download/#store=app/photocraft",
+      ),
+    ).toBeTruthy();
+  });
 
   it("preserves the selected app in native sharing when no mailer is available", async () => {
     Object.defineProperty(navigator, "userAgent", {

@@ -126,3 +126,19 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
     ]),
   );
 });
+
+it("identifies the only eligible product and separates chart reports from the broader collection", () => {
+  const audio = categories.find((c) => c.name === "Audio and video");
+  expect(audio?.reports).toBe(319);
+  expect(audio?.alternativeFeedback).toMatchObject({
+    products: 1,
+    positive: 9,
+    mixed: 1,
+    negative: 12,
+  });
+  for (const row of [...categories, overall]) {
+    for (const side of [row.originalFeedback, row.alternativeFeedback]) {
+      expect(Boolean(side.soleProduct)).toBe(side.products === 1);
+    }
+  }
+});
