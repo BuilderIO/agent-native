@@ -2,7 +2,7 @@
 
 On December 19, 2026, we ran four trials per editor on an Apple M5 Pro using macOS 27.2 (26B123), Chrome 159.0.8154.110 in headless mode, Playwright 1.66.1, Node 24.14.0 and Poppler 26.10.0. The files describe a fictional survey. The measurements cover scripted workflows in a browser. They include input delays, browser automation and time spent waiting for the interface. They do not measure app launch or isolated computation.
 
-**The M5 was shared.** Other jobs were active, including model training. The fourth trial overlapped part of the preceding batch. These short runs show whether an example worked under those conditions. They cannot establish which product is faster. This batch did not measure Microsoft Office, Acrobat or Pitch. See the [separate Google checks](#google-docs-and-google-sheets) for the two signed-in workflows on another Mac.
+**The M5 was shared.** Other jobs were active, including model training. The fourth trial overlapped part of the preceding batch. These short runs show whether an example worked under those conditions. They cannot establish which product is faster. This batch did not measure Microsoft Office, Acrobat or Pitch. We tested [Google](#google-docs-and-google-sheets) and [Microsoft](#microsoft-365-for-the-web) web editors separately on an M4.
 
 ## What survived on the M5
 
@@ -54,7 +54,7 @@ Inspect the new raw.ndjson for failed checks before calculating medians. Sort th
 
 December 19, 2026 · Apple M4 · Google’s web editors in Chrome · [All attempts](google-runs.json) · [Expected Sheets output](google-totals.tsv)
 
-The same fictional survey supplied the text and counts. The Google and M5 tests used different input paths, delays and machines under variable background load. We keep each set of measurements separate. No Microsoft workflow is included.
+The same fictional survey supplied the text and counts. The Google and M5 tests used different input paths, delays and machines under variable background load. We keep each set of measurements separate.
 
 ### Can I pass along the revised heading?
 
@@ -71,3 +71,27 @@ Two File menu exports passed in 2,013 and 2,074 ms. The submenu waits differed. 
 3. Repeat four times. The eight totals sum to 2,631. Every copied range matched. The median was 2,663 ms including range selection, keyboard pauses, clipboard transfer and validation. This confirms the displayed values only.
 
 The publication files contain task names, trial numbers, timing results and synthetic values. They omit the original Google downloads, browser session details and account identifiers.
+
+## Microsoft 365 for the web
+
+December 19, 2026 · Apple M4 · Chrome · [All attempts](microsoft-runs.json)
+
+We used the same fictional survey as the M5 checks. These results cover the web editors. Timing includes the scripted input, pauses, menus and network waits. The hardware, input methods and validation steps differ from the M5 runs. Compare the saved results across editors. The medians below describe just this run.
+
+| Task                           | Valid attempts |      Median | What we checked                                                                |
+| ------------------------------ | -------------: | ----------: | ------------------------------------------------------------------------------ |
+| Word heading and DOCX download |         4 of 6 |    3,235 ms | All seven paragraphs matched the expected text.                                |
+| Excel edit and XLSX download   |         4 of 7 |    1,928 ms | C6 changed to 158, all eight SUM formulas survived and F6 recalculated to 488. |
+| Excel paste and fill           |         4 of 6 |    4,145 ms | All 54 displayed values matched, including the eight original totals.          |
+| PowerPoint PDF download        |         4 of 5 |    3,488 ms | Three upright pages retained all six lines in order.                           |
+| PowerPoint new slide           |         4 of 9 | 20,538.5 ms | The saved title and subtitle reappeared after reload.                          |
+
+To repeat, use disposable copies of the linked files. Start each attempt from the original content. A null time marks an excluded attempt. Automation mistakes, missed confirmations and interrupted checks do not establish an app failure rate.
+
+- **Word** (`word`). In [brief.docx](fixtures/brief.docx), type “Annual ” at the start of the first heading with 55 ms between keystrokes. Pause 220 ms and choose File → Create a Copy → Download a copy. Time from the first character through download, including confirmation. Compare the seven paragraphs against the input with only the prefix added. The first two attempts missed confirmation.
+- **Excel** (`xlsx`). In [counts.xlsx](fixtures/counts.xlsx), change C6 from 148 to 158 with 115 ms between digits, commit the edit, wait 220 ms and download a copy. Stop the clock at download. Inspect C6 and the formulas and cached values in F2 through F9. One attempt edited the wrong row, and two stopped during setup. The last two runs included a check of C6 before timing.
+- **Excel paste** (`tsv`). Clear A1 through F9 while retaining formatting. Paste [counts.tsv](fixtures/counts.tsv) at A1, type `=SUM(B2:E2)` into F2 at 45 ms intervals and fill down through F9. Time from paste through checking the copied range against [these values](google-totals.tsv). Normalize line endings. The first attempt missed the paste and the second rejected Windows line endings.
+- **PowerPoint** (`pdf`). Open [coast.pptx](fixtures/coast.pptx) on slide one. Select slide two and choose File → Export → Download as PDF. Time from selection to download. Compare the text on each page against [coast.pdf](fixtures/coast.pdf) and check rotations with `pdfinfo`. The first attempt missed the download action.
+- **New presentation** (`new`). Create a blank presentation with “Coastal bird survey” as the title and “Eight stations along the western shore” as the subtitle. Save, then reload the page. Check that the presentation has one slide, the title is present and the slide area matches the [reference image](slide-reference.png). We verified both fields before reloading, then compared the rendered pixels. The clock includes launch, a five-second wait, ownership checks, naming, typing, saving and reload validation. Keep these times separate from Open Slide’s local reload test. The early attempts needed a manual correction, timed out or exposed placeholder labels after reload. One setup check could not confirm ownership.
+
+Only synthetic inputs and anonymized observations are included. Exported Microsoft files, account details, private links and scripts tied to the original browser session are omitted.
