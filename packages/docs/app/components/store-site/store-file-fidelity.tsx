@@ -301,7 +301,34 @@ const files = examples.map(([id, name]) => {
     images: psdImages(id),
   };
 });
-export const psdExamples = [summit, ...editedFiles, ...files];
+export const psdExamples = [...editedFiles, summit];
+function PsdExamples() {
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => {
+    function reveal() {
+      if (files.some((item) => location.hash === "#" + item.anchor))
+        setExpanded(true);
+    }
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    return () => window.removeEventListener("hashchange", reveal);
+  }, []);
+  return (
+    <>
+      <FileGallery files={psdExamples} />
+      <details
+        open={expanded}
+        onToggle={(e) => setExpanded(e.currentTarget.open)}
+        className="mt-5"
+      >
+        <summary className="cursor-pointer text-sm font-medium">
+          {article.isolated}
+        </summary>
+        <FileGallery files={files} />
+      </details>
+    </>
+  );
+}
 export const comparedPsds = psds
   .flatMap((file) => {
     if (file.depth === 32 || file.id === "artboard") return [];
@@ -437,8 +464,8 @@ export function PsdFidelity({
       <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
         {article.comparison}
       </p>
+      <PsdExamples />
       <PixelBenchmark />
-      <FileGallery files={psdExamples} />
       <p
         id="psd-handoff"
         className="mt-5 max-w-[78ch] scroll-mt-36 text-sm leading-relaxed text-[var(--b-text-secondary)]"
@@ -855,6 +882,7 @@ export function DesignFidelity() {
 
 // Editorial content for the English comparison edition.
 const article = {
+  isolated: "Layer and effect tests", // i18n-ignore: English benchmark edition.
   seeAll: "See all",
   resultFiles: "files and results",
   psdHeading: "File compatibility · PSD",

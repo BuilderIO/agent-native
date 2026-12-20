@@ -42,7 +42,7 @@ it("grades verified feature coverage independently of the other evidence", () =>
   expect(view.queryByRole("link", { name: /Performance/ })).toBeNull();
 });
 
-it("links all three design editors to their timings without ranking incompatible exports", () => {
+it("links all three design editors to the four measured export workflows", () => {
   const grid = scoreGrid("figma");
   assert.isDefined(grid);
   const view = render(<GroupQuickReview group={grid} slug="figma" />);
@@ -62,11 +62,11 @@ it("links all three design editors to their timings without ranking incompatible
         "#reports",
       ]),
     );
-    // oracle-change: Incompatible export methods allow a raw time, never a speed grade.
+    // oracle-change: The performance link shows the aggregate instead of selecting an arbitrary format.
     expect(card.textContent).not.toMatch(/screenshots?|median|pixel match/i);
     expect(
       within(card).getByRole("link", { name: /Performance/ }).textContent,
-    ).toMatch(/^PerformanceSVG export[0-9.]+ ms$/);
+    ).toMatch(/^Performance[A-D][0-9.]+$/);
   }
 });
 
@@ -84,9 +84,10 @@ it("keeps a pair’s additional checks outside the grades in a three-app compari
     original = cards.at(1),
     third = cards.at(2);
   if (!photo || !original || !third) throw new Error("Incomplete comparison");
-  expect(third.getByText("0.25 ms").closest("a")?.getAttribute("href")).toBe(
-    "#psd-reader",
-  );
+  // oracle-change: Decoder-only runs remain linked, outside the grade.
+  expect(
+    third.getByText("View timings").closest("a")?.getAttribute("href"),
+  ).toBe("#psd-reader");
   // oracle-change: Compositor has no additional checklist here. All three use the core matrix.
   expect(photo.getByLabelText("Feature coverage grade").textContent).toBe("C");
   expect(

@@ -8,16 +8,11 @@ import {
   benchmarkMethodology,
   benchmarkPairs,
 } from "./benchmark-pages";
-import { alternatives, alternativesPath } from "./store-alternatives-data";
+import { alternatives } from "./store-alternatives-data";
 import { fileResult } from "./store-benchmark-compatibility";
-import {
-  benchmarkFields,
-  defaults,
-  display,
-  fitScore,
-} from "./store-benchmark-ranking";
+import { benchmarkFields, defaults, fitScore } from "./store-benchmark-ranking";
 import { CodingComparison } from "./store-coding-comparison";
-import { storeApps } from "./store-content";
+import { appScreenshots, storeApps } from "./store-content";
 import { DesignBenchmark } from "./store-design-benchmark";
 import { Development } from "./store-development-chart";
 import { DiagramPerformance } from "./store-diagram-timing";
@@ -25,6 +20,8 @@ import { EditorTiming, ImportTiming, PhotoTiming } from "./store-editor-timing";
 import { ExtensionCatalog } from "./store-extension-catalog";
 import { FieldFeedback, WorkflowTrial } from "./store-fieldwork";
 import { DecoderTiming, PsdFidelity } from "./store-file-fidelity";
+import { Grade } from "./store-grade";
+import { InterfaceGallery } from "./store-interface-gallery";
 import { OfficeFiles } from "./store-office-files";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
@@ -41,20 +38,22 @@ const copy = {
   rankings: "All benchmarks", // i18n-ignore: English benchmark edition.
   scoring: "Scoring method",
   score: "Overall score",
-  catalog: "Extension availability",
+  observations: "View timings",
   explanation:
     "Only scores out of 100 count toward the overall grade. We leave out ungraded measures and show individual task times where available.",
   screens: "Interfaces",
-  credit: "Publisher screenshot",
   decoder: "PSD compatibility",
   decoded: "files decoded",
-  related: "Related benchmarks",
+  related: "Related links",
+  openCode: "A scripted conversation in a sample project.",
+  t3: "A desktop workspace with a sample project.",
 };
 
 function Decoder() {
   return (
     <section id="performance" className={section}>
       <h2 className={heading}>{copy.decoder}</h2>
+      <p className={muted}>PSD decoder only</p>
       <p className="text-xl font-medium tabular-nums">
         {decoder.ok}/{decoder.files} {copy.decoded}
       </p>
@@ -75,72 +74,45 @@ function Decoder() {
   );
 }
 
-function Score({ value, overall }: { value: number | null; overall: boolean }) {
-  if (value === null)
-    return <dd className="m-0 text-3xl text-[var(--b-text-secondary)]">—</dd>;
-  const score = Number(display(value));
-  const grade = score >= 90 ? "A" : score >= 75 ? "B" : score >= 50 ? "C" : "D";
-  const tone =
-    score >= 75
-      ? "text-emerald-300 light:text-emerald-800"
-      : score >= 50
-        ? "text-amber-200 light:text-amber-800"
-        : "text-rose-300 light:text-rose-800";
-  return (
-    <dd
-      className={
-        "m-0 text-3xl tracking-tight tabular-nums " +
-        tone +
-        (overall ? " font-semibold" : "")
-      }
-    >
-      {display(value)}
-      {overall && <span className="ms-2 text-lg">{grade}</span>}
-    </dd>
-  );
-}
-
 function PairResults({
   detail,
 }: {
   detail: Extract<Detail, { kind: "pair" }>;
 }) {
-  const { row, grid, images, trial, feedback } = detail;
+  const { row, grid, trial, feedback } = detail;
   const guide = alternatives.find((g) => g.slug === row.slug);
   const score = fitScore(
     { ...row, compatibility: fileResult(row.app) },
     defaults,
   );
   const path = useStorePath();
-  const icon = storeApps.find((app) => app.id === row.id);
   return (
     <>
       <section className="space-y-4">
         <dl className="m-0 grid grid-cols-2 gap-x-4 gap-y-5 border-y border-[var(--b-border-subtle)] py-6 sm:grid-cols-3 xl:grid-cols-6">
           {[copy.score, ...benchmarkFields].map((label, i) => (
             <div key={label} className="flex flex-col justify-between gap-2">
-              <dt className={muted}>
-                {i === 3
-                  ? (row.reading?.task ?? trial?.metric ?? label)
-                  : i === 2 && row.id === "code-server"
-                    ? copy.catalog
-                    : label}
-              </dt>
-              {i === 3 && row.reading ? (
-                <dd className="m-0 whitespace-nowrap text-2xl tracking-tight tabular-nums">
+              <dt className={muted}>{label}</dt>
+              <dd className="m-0">
+                {i === 3 && row.reading ? (
                   <a
-                    className="underline-offset-4 hover:underline"
                     href="#performance"
+                    className="text-sm underline underline-offset-4"
                   >
-                    {row.reading.time}
+                    {copy.observations}
                   </a>
-                </dd>
-              ) : (
-                <Score
-                  value={i === 0 ? score.score : (score.values[i - 1] ?? null)}
-                  overall={i === 0}
-                />
-              )}
+                ) : (i === 0 ? score.score : score.values[i - 1]) == null ? (
+                  "—"
+                ) : (
+                  <Grade
+                    large
+                    value={
+                      i === 0 ? score.score : (score.values[i - 1] ?? null)
+                    }
+                    grade={i === 4 ? score.project?.grade : undefined}
+                  />
+                )}
+              </dd>
             </div>
           ))}
         </dl>
@@ -151,77 +123,122 @@ function PairResults({
           </Link>
         </p>
       </section>
-      {row.id === "photocraft" && <PhotoTiming />}
+      {row.id === "photocraft" && <PhotoTiming score={row.performance} />}
       {row.slug === "miro" && <DiagramPerformance app={row.app} />}
-      {row.slug === "vs-code" && <EditorTiming app={row.app} />}
-      {row.slug === "figma" && <ImportTiming app={row.app} />}
-      {trial && <WorkflowTrial names={grid.apps} trial={trial} />}
+      {row.slug === "vs-code" && (
+        <EditorTiming score={row.performance} app={row.app} />
+      )}
+      {row.slug === "figma" && (
+        <ImportTiming score={row.performance} app={row.app} />
+      )}
+      {trial && (
+        <WorkflowTrial
+          score={row.performance}
+          names={grid.apps}
+          trial={trial}
+        />
+      )}
       <FeatureReport
         slug={row.slug}
         guide={guide}
         grid={grid}
         showIntro={false}
+        score={score.values[0] ?? null}
       />
       {row.id === "photocraft" && <PsdFidelity study />}
       {row.id === "code-server" && <ExtensionCatalog />}
       {row.slug === "figma" && <DesignBenchmark editor={row.app} />}
       {row.id === "compositor" && <Decoder />}
       {row.category === "office" && <OfficeFiles slug={row.slug} />}
-      {images.length > 0 && (
-        <section className="flex flex-col gap-5">
-          <h2 className={heading}>{copy.screens}</h2>
-          <div className="grid gap-6 md:grid-cols-2">
-            {images.map(({ name, src, caption, alt, source }) => (
-              <figure key={name} className="m-0 min-w-0">
-                <a href={src} className="block cursor-zoom-in">
-                  <img
-                    src={src}
-                    alt={alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[16/10] w-full rounded-xl bg-[var(--b-border-subtle)] object-contain"
-                  />
-                </a>
-                <figcaption className="mt-3 space-y-1">
-                  <span className="inline-flex items-center gap-2 font-medium">
-                    {name === row.app && icon ? (
-                      <AppIcon app={icon} size={22} />
-                    ) : (
-                      <img
-                        src={"/store-preview/brands/" + row.slug + ".png"}
-                        alt=""
-                        width={22}
-                        height={22}
-                        loading="lazy"
-                        decoding="async"
-                        className="size-[22px] rounded"
-                      />
-                    )}
-                    {name}
-                  </span>
-                  <span className={"block " + muted}>
-                    {caption}{" "}
-                    {source && (
-                      <a href={source} className={link}>
-                        {copy.credit}
-                      </a>
-                    )}
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-      )}
-      {feedback.length > 0 && <FieldFeedback feedback={feedback} />}
+      {feedback.length > 0 && <FieldFeedback benchmark feedback={feedback} />}
       <Development names={[row.app]} />
     </>
+  );
+}
+
+function BenchmarkHero({ detail }: { detail: Detail }) {
+  const { pair } = detail;
+  const path = useStorePath();
+  const coding = detail.kind === "coding";
+  const candidate = storeApps.find(
+    (app) => app.id === (coding ? "t3" : pair.id),
+  );
+  const original = coding
+    ? storeApps.find((app) => app.id === "opencode")
+    : undefined;
+  const images: Extract<Detail, { kind: "pair" }>["images"] =
+    detail.kind === "pair"
+      ? detail.images
+      : [original, candidate].flatMap((app) => {
+          if (!app) return [];
+          const shot = appScreenshots(app)[0];
+          if (!shot) return [];
+          const caption = app.id === "opencode" ? copy.openCode : copy.t3;
+          return [
+            {
+              name: app.name,
+              slides: [
+                {
+                  src: shot.src,
+                  alt: app.name + " · " + caption,
+                  caption,
+                  source: undefined,
+                },
+              ],
+            },
+          ];
+        });
+  return (
+    <header className="grid min-w-0 items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10">
+      <div className="flex min-w-0 flex-col items-start gap-5">
+        <div aria-hidden className="relative h-16 w-[102px]">
+          {original ? (
+            <AppIcon app={original} size={56} />
+          ) : (
+            <img
+              src={`/store-preview/brands/${pair.slug}.png`}
+              width={56}
+              height={56}
+              loading="lazy"
+              decoding="async"
+              alt=""
+              className="size-14 rounded-[22%] object-contain"
+            />
+          )}
+          {candidate && (
+            <span className="absolute end-0 bottom-0 rounded-[22%] bg-[var(--b-bg-page)] shadow-sm ring-2 ring-[var(--b-bg-page)]">
+              <AppIcon app={candidate} size={56} />
+            </span>
+          )}
+        </div>
+        <h1 className="m-0 text-balance text-[clamp(2rem,3.4vw,3.5rem)] leading-[1.07] font-medium tracking-[-0.045em]">
+          {pair.title}
+        </h1>
+        <Link className={link + " text-sm"} to={path(benchmarkIndex.path)}>
+          {copy.rankings}
+        </Link>
+      </div>
+      <section
+        id="interfaces"
+        aria-label={copy.screens}
+        className="grid min-w-0 grid-cols-2 gap-3 sm:gap-5"
+      >
+        {images.map(({ name, slides }) => (
+          <InterfaceGallery key={name} name={name} slides={slides} />
+        ))}
+      </section>
+    </header>
   );
 }
 
 export function StoreBenchmarkDetail({ detail }: { detail: Detail }) {
   const path = useStorePath();
   const { pair } = detail;
+  const appId = detail.kind === "coding" ? "t3" : pair.id;
+  const guide = alternatives.find((g) => g.slug === pair.slug);
+  const otherGuides = alternatives.filter(
+    (g) => g !== guide && g.apps.some((app) => app.id === appId),
+  );
   const related = benchmarkPairs.filter(
     (p) =>
       p.id !== pair.id &&
@@ -233,24 +250,7 @@ export function StoreBenchmarkDetail({ detail }: { detail: Detail }) {
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
         <GridInner className="flex flex-col gap-10 px-[var(--b-hero-px)] py-10 md:gap-14 md:py-12">
-          <header className="flex flex-col gap-5">
-            <h1 className="m-0 text-balance text-[clamp(2.15rem,4.6vw,4.25rem)] leading-[1.05] font-medium tracking-[-0.045em]">
-              {pair.title}
-            </h1>
-            <nav className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
-              <Link className={link} to={path(benchmarkIndex.path)}>
-                {copy.rankings}
-              </Link>
-              {detail.kind === "pair" && (
-                <Link
-                  className={link}
-                  to={path(alternativesPath + pair.slug + "/")}
-                >
-                  {pair.original + " alternatives"}
-                </Link>
-              )}
-            </nav>
-          </header>
+          <BenchmarkHero key={pair.id} detail={detail} />
           {detail.kind === "coding" ? (
             <>
               <CodingComparison />
@@ -261,18 +261,28 @@ export function StoreBenchmarkDetail({ detail }: { detail: Detail }) {
           )}
           <section className={section}>
             <h2 className={heading}>{copy.related}</h2>
-            <nav className="flex flex-wrap gap-x-6 gap-y-3">
-              <Link className={link} to={path(benchmarkIndex.path)}>
-                {copy.rankings}
-              </Link>
-              <Link className={link} to={path(benchmarkMethodology.path)}>
-                {copy.scoring}
-              </Link>
-              {related.map((p) => (
-                <Link key={p.id} className={link} to={path(p.path)}>
-                  {p.title}
+            <nav
+              aria-label={copy.related}
+              className="flex flex-wrap gap-x-6 gap-y-3"
+            >
+              {guide && (
+                <Link className={link} to={path(guide.path)}>
+                  {guide.name + " alternatives"}
+                </Link>
+              )}
+              {otherGuides.map((g) => (
+                <Link key={g.slug} className={link} to={path(g.path)}>
+                  {g.name + " alternatives"}
                 </Link>
               ))}
+              {related.map((p) => (
+                <Link key={p.id} className={link} to={path(p.path)}>
+                  {p.title.replace(/ benchmarks$/, "")}
+                </Link>
+              ))}
+              <Link className={link} to={path("/apps/store/" + appId + "/")}>
+                {pair.app + " in the Store"}
+              </Link>
             </nav>
           </section>
           <StoreDisclaimer />

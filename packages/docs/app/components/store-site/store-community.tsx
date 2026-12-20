@@ -6,6 +6,7 @@ import {
 } from "./store-community-data";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
+import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
 
 type Id = keyof typeof counts;
@@ -87,8 +88,9 @@ export function CommunityReports({ app }: { app: string }) {
               key={id}
               className="min-w-0 border-t border-[var(--b-border-subtle)] pt-4"
             >
-              <h3 className="mt-0 mb-3 flex items-center gap-2 text-base font-medium">
+              <h3 className="mt-0 mb-3 flex items-center justify-between gap-2 text-base font-medium">
                 <EditorLabel name={name} />
+                <Grade value={communityScore(sources).score} />
               </h3>
               <PooledBreakdown sources={sources} />
               {sources.length > 0 && (

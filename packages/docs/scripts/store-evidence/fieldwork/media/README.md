@@ -95,3 +95,27 @@ for app in ("daw", "soundcraft-web-0.21.0"):
     print(app, start, len(left)-end, 20*log10(gain),
           max(abs(b-gain*a) for a,b in zip(source, clip)))
 ```
+
+## Centered 24-bit WAV exports
+
+[Paired timings](pcm24.csv) · December 20, 2026 · M2 Pro, 16 GiB, macOS 26.5.2, headless Chromium 156.0.8078.4, Playwright 1.66.1
+
+Each pair used openDAW Studio 0.5.2 (od) and SoundCraft web 0.21.0 (sc) in fresh offline
+contexts. At 120 BPM in 4/4, import the same four-second mono PCM16 clip (48 kHz,
+192,000 frames, initial impulse of 0.75 and 997 Hz tone). Use the default fader and
+center pan. Start at bar one or move one bar later. Bounce the full session from zero
+to stereo 48 kHz PCM24. Choose 24 Bit in openDAW and leave normalization and dither
+off in SoundCraft. Exclude one warmup per editor in each series. Alternate which app runs first.
+
+Start at Export or Bounce and stop when the WAV finishes saving locally. This includes
+openDAW’s extra Save click. Setup, import, screenshots and validation are outside that timer.
+The import columns record time to a matching waveform screenshot. Unequal screenshot
+intervals make those timings unsuitable for ranking.
+
+SoundCraft finished sooner in all eight immediate-start pairs and openDAW in all six
+delayed pairs. Start position, session and rendered length vary together.
+All 28 exports placed the peak at frame 0 or 96,000 with identical left and right channels.
+Removing the first 96,000 silent frames from the delayed export reproduced each editor’s
+immediate-start samples. SoundCraft’s center level was about 3 dB lower.
+openDAW added 7,264 silent frames at the end (151 ms). These checks cover a short
+synthetic project. We did not time Ableton Live or Audition in this experiment.

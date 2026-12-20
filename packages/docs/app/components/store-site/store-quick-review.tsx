@@ -18,6 +18,7 @@ import {
 } from "./store-development";
 import { EditorLabel } from "./store-editor-label";
 import { speedRatios, type Fieldwork } from "./store-fieldwork";
+import { Grade } from "./store-grade";
 import { performanceReading } from "./store-performance-reading";
 import { type FeatureGrid, type Status } from "./store-photo-report-data";
 
@@ -179,15 +180,7 @@ export function GroupQuickReview({
     return count ? [name + " " + count] : [];
   });
   const speed = speedRatios(group.apps, fieldwork?.trial).map((ratio) =>
-    ratio === null
-      ? undefined
-      : ratio <= 1.25
-        ? "A"
-        : ratio <= 2
-          ? "B"
-          : ratio <= 4
-            ? "C"
-            : "D",
+    ratio === null ? null : 100 / ratio,
   );
   const performance =
     fieldwork?.trial ||
@@ -376,9 +369,7 @@ export function GroupQuickReview({
                 </Metric>
               )}
               <Metric
-                label={fieldwork?.trial?.metric ?? article.performance}
-                detail={reading?.task}
-                tone={colors[timing ?? "—"]}
+                label={article.performance}
                 href={
                   slug === "photoshop" && name === "Compositor"
                     ? "#psd-reader"
@@ -387,7 +378,13 @@ export function GroupQuickReview({
                       : undefined
                 }
               >
-                {timing ?? reading?.time ?? article.untimed}
+                {timing != null ? (
+                  <Grade value={timing} />
+                ) : reading ? (
+                  article.observations
+                ) : (
+                  article.untimed
+                )}
               </Metric>
               <Metric
                 label={article.sentiment}
@@ -412,7 +409,11 @@ export function GroupQuickReview({
                 {custom}
               </Metric>
               <Metric
-                label={developmentTitle}
+                label={
+                  activity?.kind === "releases"
+                    ? activity.label
+                    : developmentTitle
+                }
                 href="#development"
                 tone={colors[activity?.grade ?? "—"]}
               >
@@ -447,13 +448,14 @@ const article = {
   sentimentRule:
     "Sentiment · Positive reports earn one point and mixed reports earn half. We exclude support forums and require at least 20 other reports and at least half the sample from outside support forums. A dash means there’s too little evidence to grade.",
   figmaSpeed:
-    "Performance · We pressed Space to export in Figma and clicked Export in the local editors. We also detected downloads differently. We show times without speed grades.",
+    "Performance · We grade four frame exports across all three editors. Differences in hosting, file detection and compression affect the times.",
   editorSpeed:
-    "Performance · Edit timings are upper bounds. Save tests used different input methods across editors. We show times without speed grades.",
+    "Performance · Desktop scores use the first captured readable text and visible edit. VS Code (OSS) uses the visible edit, a 10 MiB save and two 50 MiB commands against VS Code.",
   psdSpeed:
-    "Performance · Only PhotoCraft waited for a visible redraw. We show the recorded times without assigning speed grades. Compositor’s decoder test did not measure editor speed.",
+    "Performance · We grade PNG and JPEG saves to disk. Compression settings differed. Opening, redraw and standalone decoder times are separate.",
   speed:
-    "Performance · Times are medians for the named tasks. We grade speed only when all apps share at least two tasks with three or more runs each. Divide each median time by the fastest median for that task, then take the median ratio. A up to 1.25×, B up to 2×, C up to 4×, D above 4×. These grades cover the tested setups only.",
+    "Performance · We grade at least two shared tasks with three or more runs each. We divide 100 by the median slowdown relative to each task’s fastest time.",
+  observations: "View timings",
   terms: "US prices · December 2026",
   performance: "Performance",
   untimed: "No timing",

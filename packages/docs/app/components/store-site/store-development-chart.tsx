@@ -15,8 +15,13 @@ const text = {
   archive: "Archived",
   method: "How we grade development",
   measure: "Monthly activity",
+  weekly: "Weekly announcements",
+  announcements: "announcements",
+  announced: "Latest announcement",
+  proxy:
+    "We use Google’s stable Chrome updates for Mac as a proxy for development. We count each announcement once. Rollouts can take several days.",
   detail:
-    "We count weeks with a commit on the default branch, including automated work. The charts use one scale for the six full months shown. Reopened issues are excluded. A closed issue may be a duplicate. Merged changes may take time to reach a release.",
+    "Repository charts cover six full months on a shared scale. We count commits on the default branch, including automated work. Reopened issues are excluded. A closed issue may be a duplicate. Merged changes may take time to reach a release.",
   source: "Data and method",
   disabled: "This repository has issues turned off.",
   changes: "Merged",
@@ -44,7 +49,8 @@ const format = (date: string, monthOnly = false) =>
     timeZone: "UTC",
   });
 
-type Project = NonNullable<ReturnType<typeof development>>;
+type Activity = NonNullable<ReturnType<typeof development>>;
+type Project = Extract<Activity, { kind: "repository" }>;
 function monthlyCounts(item: Project, metric: number) {
   return months.map((month, index) => {
     const value = item.counts.at(index)?.at(metric);
@@ -54,6 +60,78 @@ function monthlyCounts(item: Project, metric: number) {
       );
     return { month, value };
   });
+}
+
+function ActivityHeading({ item }: { item: Activity }) {
+  return (
+    <div className="flex items-baseline justify-between gap-2">
+      <a href={item.url} className={"font-medium " + link}>
+        <EditorLabel name={item.name} />
+      </a>
+      <span className={"text-xl font-semibold " + colors[item.grade]}>
+        {item.grade}
+      </span>
+    </div>
+  );
+}
+
+function ReleaseChart({
+  item,
+}: {
+  item: Extract<Activity, { kind: "releases" }>;
+}) {
+  return (
+    <div className="row-span-3 grid min-w-0 grid-rows-subgrid gap-y-0">
+      <div>
+        <ActivityHeading item={item} />
+        <p className={"mt-1 mb-0 text-sm " + muted}>
+          {item.label} · {item.active}/12 {text.active}
+        </p>
+        <p className={"mt-1 mb-0 text-xs " + muted}>
+          {item.total} {text.announcements} ·{" "}
+          <a className={link} href={item.latest.source_url}>
+            {text.announced} {format(item.latest.blog_date)}
+          </a>
+        </p>
+      </div>
+      <div className="mt-4 text-xs tabular-nums">
+        <ol
+          className="m-0 grid list-none grid-cols-12 gap-1 p-0"
+          aria-label={item.label + " · " + text.weekly}
+        >
+          {item.weeks.map((dates, index) => (
+            <li
+              key={index}
+              className="flex h-24 flex-col items-center justify-end gap-1"
+              title={dates.map((date) => format(date)).join(", ")}
+            >
+              <span>{dates.length}</span>
+              {dates.map((date) => (
+                <span
+                  key={date}
+                  aria-hidden
+                  className="h-7 w-full max-w-5 rounded-sm bg-[var(--b-text-link)]"
+                />
+              ))}
+            </li>
+          ))}
+        </ol>
+        <div
+          className={
+            "flex justify-between gap-2 border-t border-[var(--b-border-default)] pt-1 " +
+            muted
+          }
+        >
+          <time dateTime={item.start}>{format(item.start)}</time>
+          <span className="text-center">{text.weekly}</span>
+          <time dateTime={through}>{format(through)}</time>
+        </div>
+      </div>
+      <p className={"mt-4 mb-0 text-sm leading-relaxed " + muted}>
+        {text.proxy}
+      </p>
+    </div>
+  );
 }
 
 function Chart({
@@ -70,14 +148,7 @@ function Chart({
   return (
     <div className="row-span-3 grid min-w-0 grid-rows-subgrid gap-y-0">
       <div>
-        <div className="flex items-baseline justify-between gap-2">
-          <a href={item.url} className={"font-medium " + link}>
-            <EditorLabel name={item.name} />
-          </a>
-          <span className={"text-xl font-semibold " + colors[item.grade]}>
-            {item.grade}
-          </span>
-        </div>
+        <ActivityHeading item={item} />
         <p className={"mt-1 mb-0 text-sm " + muted}>
           {item.archived ? text.archive + " · " : ""}
           {item.active}/12 {text.active} ·{" "}
@@ -150,16 +221,18 @@ export function Development({
 }) {
   const items = names
     .map(development)
-    .filter((item): item is Project => !!item);
+    .filter((item): item is Activity => !!item);
   const [metric, setMetric] = useState(4);
   if (!items.length) return null;
-  const charts = items.map((item) => ({
-    item,
-    values: monthlyCounts(item, metric),
-  }));
+  const charts = items.map((item) =>
+    item.kind === "releases"
+      ? item
+      : { ...item, values: monthlyCounts(item, metric) },
+  );
+  const projects = charts.filter((item) => item.kind === "repository");
   const peak = Math.max(
     1,
-    ...charts.flatMap(({ values }) => values.map(({ value }) => value)),
+    ...projects.flatMap(({ values }) => values.map(({ value }) => value)),
   );
   const body = (
     <>
@@ -171,18 +244,23 @@ export function Development({
         )}
         <div className={"flex flex-wrap items-center gap-3 text-sm " + muted}>
           <time dateTime={through}>{format(through)}</time>
-          <select
-            className="cursor-pointer rounded-md border border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-2 py-1.5 text-[var(--b-text-primary)]"
-            aria-label={text.measure}
-            value={metric}
-            onChange={(e) => setMetric(Number(e.target.value))}
-          >
-            {[4, 3, 2, 1, 0].map((i) => (
-              <option value={i} key={i}>
-                {text.metrics[i]}
-              </option>
-            ))}
-          </select>
+          {projects.length > 0 && (
+            <select
+              className="cursor-pointer rounded-md border border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-2 py-1.5 text-[var(--b-text-primary)]"
+              aria-label={text.measure}
+              value={metric}
+              onChange={(e) => setMetric(Number(e.target.value))}
+            >
+              {[4, 3, 2, 1, 0].map((i) => (
+                <option value={i} key={i}>
+                  {projects.length === 1 && items.length > 1
+                    ? projects[0].name + " · "
+                    : ""}
+                  {text.metrics[i]}
+                </option>
+              ))}
+            </select>
+          )}
         </div>
       </div>
       <div
@@ -195,28 +273,34 @@ export function Development({
               : "md:grid-cols-2 xl:grid-cols-3")
         }
       >
-        {charts.map(({ item, values }) => (
-          <Chart
-            key={item.name}
-            item={item}
-            values={values}
-            metric={metric}
-            peak={peak}
-          />
-        ))}
+        {charts.map((item) =>
+          item.kind === "releases" ? (
+            <ReleaseChart key={item.name} item={item} />
+          ) : (
+            <Chart
+              key={item.name}
+              item={item}
+              values={item.values}
+              metric={metric}
+              peak={peak}
+            />
+          ),
+        )}
       </div>
       <details className={"mt-5 max-w-3xl text-sm leading-relaxed " + muted}>
         <summary className="cursor-pointer">{text.method}</summary>
         <p>{developmentRule}</p>
-        <p>
-          {text.detail}{" "}
-          <a
-            className={link}
-            href="https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/activity/README.md"
-          >
-            {text.source}
-          </a>
-        </p>
+        {projects.length > 0 && (
+          <p>
+            {text.detail}{" "}
+            <a
+              className={link}
+              href="https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/activity/README.md"
+            >
+              {text.source}
+            </a>
+          </p>
+        )}
       </details>
     </>
   );

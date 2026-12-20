@@ -1,0 +1,86 @@
+[
+  {
+    "date": "2026-11-01",
+    "url": "https://news.ycombinator.com/item?id=50326232",
+    "sentiment": "positive",
+    "summary": "Found Lapce starts noticeably faster than Zed in his experience, with LSP support on both."
+  },
+  {
+    "date": "2024-02-18",
+    "url": "https://news.ycombinator.com/item?id=39422953",
+    "sentiment": "mixed",
+    "summary": "Portable version loaded instantly on Windows 10, but remote SSH did not work at all."
+  },
+  {
+    "date": "2024-02-18",
+    "url": "https://news.ycombinator.com/item?id=39422032",
+    "sentiment": "negative",
+    "summary": "Retries Lapce every few months and still finds it way too early for a daily driver beside Zed and JetBrains."
+  },
+  {
+    "date": "2023-11-16",
+    "url": "https://news.ycombinator.com/item?id=38287031",
+    "sentiment": "negative",
+    "summary": "Hit a bug in the newest version that removes syntax highlighting."
+  },
+  {
+    "date": "2023-11-15",
+    "url": "https://news.ycombinator.com/item?id=38272214",
+    "sentiment": "negative",
+    "summary": "Measured hello-world memory at 900MB for Lapce versus 400MB for VS Code on Windows 11."
+  },
+  {
+    "date": "2023-11-14",
+    "url": "https://news.ycombinator.com/item?id=38267449",
+    "sentiment": "mixed",
+    "summary": "Used Lapce for three to four months and liked it, but pasting huge blocks broke files enough to send him back to Lite XL."
+  },
+  {
+    "date": "2023-11-14",
+    "url": "https://news.ycombinator.com/item?id=38266319",
+    "sentiment": "positive",
+    "summary": "Has used Lapce for a year to navigate larger codebases, valuing the clean minimal UI, filesystem tree and LSP navigation."
+  },
+  {
+    "date": "2023-05-22",
+    "url": "https://news.ycombinator.com/item?id=36030882",
+    "sentiment": "negative",
+    "summary": "Last tried Lapce and found the overall UX not there yet."
+  },
+  {
+    "date": "2022-12-21",
+    "url": "https://news.ycombinator.com/item?id=34079435",
+    "sentiment": "mixed",
+    "summary": "Installed Lapce with other native Rust and Go editors and removed them all as immature, while seeing promise."
+  },
+  {
+    "date": "2022-10-10",
+    "url": "https://news.ycombinator.com/item?id=33148633",
+    "sentiment": "mixed",
+    "summary": "Found Lapce very fast with a surprisingly complete UI, marred by alignment and context-menu niggles on Windows."
+  },
+  {
+    "date": "2022-09-04",
+    "url": "https://news.ycombinator.com/item?id=32717091",
+    "sentiment": "mixed",
+    "summary": "Fast startup on Windows 11, but high idle CPU and GPU use made it a pass for now."
+  },
+  {
+    "date": "2022-03-18",
+    "url": "https://news.ycombinator.com/item?id=30718638",
+    "sentiment": "mixed",
+    "summary": "Hit a completion and command-palette key-navigation bug and worked around it with a custom keymap, happy enough with editable keymaps."
+  },
+  {
+    "date": "2022-03-17",
+    "url": "https://news.ycombinator.com/item?id=30708893",
+    "sentiment": "mixed",
+    "summary": "Just tried Lapce on Linux: single fast binary, but new and lacking ecosystem, with broken arrow keys in the command palette."
+  },
+  {
+    "date": "2022-03-17",
+    "url": "https://news.ycombinator.com/item?id=30711053",
+    "sentiment": "mixed",
+    "summary": "Tried Lapce briefly: half the memory of other graphical editors and extremely fast, but needs more language support and system dialogs."
+  }
+]

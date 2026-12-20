@@ -17,6 +17,7 @@ import {
 } from "../ui/tooltip";
 import { AdditionalFeatures } from "./store-additional-features";
 import { DataDate } from "./store-data-date";
+import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
 import {
   evidenceNote,
@@ -65,11 +66,13 @@ export function FeatureReport({
   guide,
   grid,
   showIntro = true,
+  score,
 }: {
   slug: string;
   guide?: Comparison | undefined;
   grid?: FeatureGrid | undefined;
   showIntro?: boolean;
+  score?: number | null;
 }) {
   const report = grid ?? featureReport(slug);
   const [expanded, setExpanded] = useState<string[]>([]);
@@ -104,6 +107,7 @@ export function FeatureReport({
         >
           {reportCopy.heading}
         </h2>
+        <Grade value={score ?? null} />
       </div>
       {showIntro && featureIntros[slug] && (
         <p className="mt-3 mb-5 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">

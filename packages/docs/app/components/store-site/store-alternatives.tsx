@@ -30,6 +30,7 @@ import {
   canPromote,
   groupForApp,
 } from "./store-content";
+import { openPencilSlides } from "./store-design-comparisons";
 import { Development } from "./store-development-chart";
 import { DiagramTiming, DiagramPerformance } from "./store-diagram-timing";
 import { DiagramTrial } from "./store-diagram-trial";
@@ -44,6 +45,7 @@ import {
 import { DesignFidelity, PsdFidelity } from "./store-file-fidelity";
 import { groupReport } from "./store-group-report-data";
 import { Highlights } from "./store-highlights";
+import { InterfaceGallery } from "./store-interface-gallery";
 import {
   publisherScreens,
   interfaceReferences,
@@ -859,62 +861,6 @@ function ComparisonHero({
   );
 }
 
-function InterfaceGallery({
-  slides,
-}: {
-  slides: { src: string; alt: string; caption: string }[];
-}) {
-  const [selected, setSelected] = useState(0);
-  const slide = slides.at(selected) ?? slides.at(0);
-  if (!slide) return null;
-  return (
-    <figure className="m-0">
-      <a
-        href={slide.src}
-        target="_blank"
-        rel="noreferrer"
-        className="block cursor-zoom-in"
-      >
-        <StoreScreenshot
-          src={slide.src}
-          hero={false}
-          referrerPolicy="no-referrer"
-          alt={slide.alt}
-          className="aspect-[8/5] w-full rounded-xl object-contain"
-        />
-      </a>
-      {slides.length > 1 && (
-        <div className="mt-3 flex gap-3">
-          {slides.map((item, i) => (
-            <button
-              key={item.src}
-              type="button"
-              aria-label={item.alt}
-              aria-pressed={selected === i}
-              onClick={() => setSelected(i)}
-              className="cursor-pointer rounded-md opacity-65 transition-opacity hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-2 aria-pressed:ring-[var(--b-text-primary)] aria-pressed:ring-offset-2 aria-pressed:ring-offset-[var(--b-bg-page)]"
-            >
-              <StoreScreenshot
-                src={item.src}
-                alt=""
-                hero={false}
-                referrerPolicy="no-referrer"
-                className="h-12 w-20 rounded-md object-cover"
-              />
-            </button>
-          ))}
-        </div>
-      )}
-      <figcaption
-        aria-live="polite"
-        className="mt-3 leading-relaxed text-[var(--b-text-secondary)]"
-      >
-        {slide.caption}
-      </figcaption>
-    </figure>
-  );
-}
-
 export function guideScreens(
   guide: Comparison,
   apps: Comparison["apps"],
@@ -983,6 +929,8 @@ export function guideScreens(
     slides.push({ src: shot.src, alt: shot.caption, caption: shot.caption });
     captures.set(name, slides);
   }
+  if (guide.slug === "figma" && page.locale === "en-US")
+    captures.set("OpenPencil", [...openPencilSlides]);
   for (const app of apps) {
     if (decision && app === primary) continue;
     const name = displayName(app.name);
@@ -1145,6 +1093,8 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     page.locale === "en-US"
       ? benchmarkPairs.filter((pair) => pair.slug === guide.slug)
       : [];
+  const nameBenchmarks =
+    benchmarks.length > 1 || !subtitle || benchmarks[0]?.id !== primary.id;
   const otherApps = apps.slice(1);
   const first = page.items[0];
   const highlight = page.tasks.find(
@@ -1200,28 +1150,25 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               text={page.choice?.lead ?? page.reading?.lead ?? page.description}
             />
           </p>
+          {(single || compared) && (
+            <div className="flex flex-wrap items-center self-start">
+              <StoreActions type="app" id={primary.id} />
+            </div>
+          )}
           {benchmarks.length > 0 && (
-            <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 text-sm text-[var(--b-text-secondary)]">
+              {nameBenchmarks && <span>{article.benchmarks}</span>}
               {benchmarks.map((pair) => (
                 <Link
                   key={pair.path}
                   to={path(pair.path)}
-                  className="group flex flex-col items-start gap-1 text-[var(--b-text-primary)] no-underline!"
+                  aria-label={pair.title}
+                  className="inline-flex min-h-6 items-center gap-1 font-medium underline! underline-offset-4 hover:text-[var(--b-text-primary)]"
                 >
-                  <span className="font-medium">
-                    <EditorLabel name={pair.app} compact="inline" />
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[var(--b-text-secondary)] underline underline-offset-4 group-hover:text-[var(--b-text-primary)]">
-                    {article.benchmarks}
-                    <IconArrowRight size={14} aria-hidden />
-                  </span>
+                  {nameBenchmarks ? pair.app : article.benchmarks}
+                  <IconArrowRight size={14} aria-hidden />
                 </Link>
               ))}
-            </div>
-          )}
-          {(single || compared) && (
-            <div className="flex flex-wrap items-center self-start">
-              <StoreActions type="app" id={primary.id} />
             </div>
           )}
         </div>
@@ -1645,12 +1592,12 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {verdict && (
         <section
           id="recommendation"
-          className="scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+          className="scroll-mt-32 rounded-xl bg-[var(--b-bg-alternative)] p-5 sm:p-8"
         >
-          <h2 className="mb-3 text-2xl font-medium tracking-tight">
+          <h2 className="mt-0 mb-3 text-2xl font-medium tracking-tight text-[var(--b-text-link)]">
             {article.verdict}
           </h2>
-          <p className={body}>
+          <p className="m-0 max-w-[72ch] text-pretty text-lg leading-relaxed text-[var(--b-text-highlight)] [&_strong]:font-semibold">
             <Highlights text={verdict} />
           </p>
         </section>

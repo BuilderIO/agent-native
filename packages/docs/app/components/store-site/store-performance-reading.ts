@@ -1,7 +1,12 @@
 import diagrams from "../../../public/store-preview/samples/diagram-export.json";
+import desktop from "../../../scripts/store-evidence/editors/edit/desktop.json";
+import oss from "../../../scripts/store-evidence/editors/edit/oss.json";
+import visible from "../../../scripts/store-evidence/editors/m2/medians.json";
+import launches from "../../../scripts/store-evidence/editors/readable/trials.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import exportsData from "../../../scripts/store-evidence/figexports/chart-input.json";
 import decoder from "../../../scripts/store-evidence/psd-import/compositor/results.json";
+import large from "../../../scripts/store-evidence/psd-import/large.json";
 import workflow from "../../../scripts/store-evidence/psd-import/workflow/summary.json";
 import type { Trial } from "./store-fieldwork";
 
@@ -124,4 +129,75 @@ export function performanceReading(
       );
   }
   return undefined;
+}
+
+export const largeEditorTasks = [desktop, oss].map(({ medians }) => {
+  const row = medians.find((item) => item.MiB === 50);
+  if (!row) throw new Error("Missing 50 MiB editor task");
+  return row;
+});
+
+// These studies predate the fieldwork format. Use only workloads with the same
+// endpoint for every member of the cohort. Each task has at least three runs.
+export function studyRatio(name: string) {
+  const exports = exportsData.series.filter((s) => s.app === name);
+  if (exports.length) {
+    const formats = ["SVG", "PDF", "PNG", "JPEG"];
+    const ratios = formats.map((format) => {
+      const group = exportsData.series.filter((s) => s.format === format);
+      const current = group.find((s) => s.app === name);
+      if (
+        !current ||
+        group.length !== 3 ||
+        group.some((s) => s.samplesMs.length < 3)
+      )
+        throw new Error("Incomplete frame exports for " + format);
+      return current.medianMs / Math.min(...group.map((s) => s.medianMs));
+    });
+    return medianMs(ratios);
+  }
+  if (name === "PhotoCraft" || name === "Photoshop") {
+    const times = name === "PhotoCraft" ? large.photocraft : large.photoshop;
+    // Opening and inversion have different redraw endpoints. Both export
+    // timers run from save confirmation to a local file on disk.
+    return medianMs(
+      (["pngMs", "jpegMs"] as const).map(
+        (key) =>
+          times[key] / Math.min(large.photocraft[key], large.photoshop[key]),
+      ),
+    );
+  }
+  if (name === "VS Code (OSS)") {
+    return medianMs([
+      ...(["openMs", "insertMs"] as const).map((key) => {
+        const [vs, server] = largeEditorTasks;
+        if (!vs || !server) throw new Error("Missing editor comparison");
+        return server[key] / Math.min(vs[key], server[key]);
+      }),
+      visible.OSS / Math.min(visible.VS, visible.OSS),
+      saves.medians.OSS / Math.min(saves.medians.VS, saves.medians.OSS),
+    ]);
+  }
+  const editor = name === "VS Code" ? "VS" : name;
+  if (
+    editor === "VS" ||
+    editor === "Lapce" ||
+    editor === "CodeEdit" ||
+    editor === "Zed"
+  ) {
+    const first = Math.min(
+      visible.VS,
+      visible.Lapce,
+      visible.CodeEdit,
+      visible.Zed,
+    );
+    const upper = (runs: typeof launches.Zed) =>
+      medianMs(runs.map((r) => r.high));
+    const launch = upper(launches[editor === "VS" ? "VS Code" : editor]);
+    return medianMs([
+      visible[editor] / first,
+      launch / Math.min(...Object.values(launches).map(upper)),
+    ]);
+  }
+  return null;
 }

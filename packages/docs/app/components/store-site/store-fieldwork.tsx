@@ -1,10 +1,16 @@
 import { PooledBreakdown } from "./store-community";
-import { isSupportSource } from "./store-community-data";
+import {
+  benchmarkFeedback,
+  communityScore,
+  isSupportSource,
+} from "./store-community-data";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
 import { TimingChart, TimingSection } from "./store-editor-timing";
+import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
 import {
+  studyRatio,
   validSeries,
   medianMs,
   missingTimings,
@@ -62,7 +68,7 @@ export function matchedTasks(names: readonly string[], trial: Trial) {
 export function speedRatios(names: readonly string[], trial?: Trial) {
   const rows = trial ? matchedTasks(names, trial) : [];
   return names.map((_, i) => {
-    if (rows.length < 2) return null;
+    if (rows.length < 2) return trial ? null : studyRatio(names[i] ?? "");
     const ratios = rows.map(({ values }) => {
       const time = values.at(i);
       if (time === undefined) throw new Error("Missing matched time");
@@ -108,10 +114,12 @@ function sampleCount({ ms, attempts }: Measurement) {
 }
 
 export function WorkflowTrial({
+  score,
   trial,
   names,
 }: {
   trial: Trial;
+  score?: number | null;
   names: readonly string[];
 }) {
   const local = trial.local;
@@ -158,6 +166,7 @@ export function WorkflowTrial({
   );
   return (
     <TimingSection
+      score={score}
       heading={trial.metric ?? copy.timing}
       summary={
         local
@@ -239,7 +248,13 @@ const copy = {
   evidence: "Read the reports",
 };
 
-export function FieldFeedback({ feedback }: { feedback: Feedback[] }) {
+export function FieldFeedback({
+  feedback,
+  benchmark = false,
+}: {
+  feedback: Feedback[];
+  benchmark?: boolean;
+}) {
   const hasSupport = feedback.some((item) =>
     item.sources.some((source) => isSupportSource(source.label)),
   );
@@ -265,8 +280,14 @@ export function FieldFeedback({ feedback }: { feedback: Feedback[] }) {
             key={name}
             className="min-w-0 border-t border-[var(--b-border-subtle)] pt-4"
           >
-            <h3 className="mt-0 mb-3 text-lg font-medium">
+            <h3 className="mt-0 mb-3 flex items-baseline justify-between gap-2 text-lg font-medium">
               <EditorLabel name={name} />
+              <Grade
+                value={
+                  (benchmark ? benchmarkFeedback : communityScore)(sources)
+                    .score
+                }
+              />
             </h3>
             <PooledBreakdown sources={sources} />
             <p className="leading-relaxed text-[var(--b-text-secondary)]">
