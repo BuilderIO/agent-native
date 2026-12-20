@@ -1,4 +1,4 @@
-import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
+import { sendToAgentChatAndConfirm } from "@agent-native/core/client/agent-chat";
 import { agentNativePath } from "@agent-native/core/client/api-path";
 import {
   getHostChat,
@@ -359,8 +359,12 @@ export function McpAppRenderer({
         const result = await submitToHostChat(draft);
         return result.delivered ? {} : { isError: true };
       }
-      sendToAgentChat({ ...draft, newTab: true });
-      return {};
+      const result = await sendToAgentChatAndConfirm({
+        ...draft,
+        chatTarget: "local",
+        newTab: true,
+      });
+      return result.delivered ? {} : { isError: true };
     };
     bridge.onupdatemodelcontext = async (params) => {
       modelContextRef.current = params as McpAppModelContext;

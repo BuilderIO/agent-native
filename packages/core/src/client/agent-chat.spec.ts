@@ -1494,6 +1494,47 @@ describe("sendToAgentChat", () => {
     expect(id1).not.toBe(id2);
   });
 
+  it.each([true, false])(
+    "confirms local drafts only after the composer reports delivery (%s)",
+    async (delivered) => {
+      vi.useFakeTimers();
+      const result = sendToAgentChatAndConfirm({
+        message: "Review me",
+        chatTarget: "local",
+        submit: false,
+        newTab: true,
+      });
+      vi.advanceTimersByTime(0);
+      const payload = selfPostMessageSpy.mock.calls.at(-1)?.[0];
+      expect(payload?.data).toMatchObject({
+        submit: false,
+        newTab: true,
+        submitMessageId: expect.any(String),
+      });
+      expect(parentPostMessageSpy).not.toHaveBeenCalled();
+      reportAgentChatSubmitResult(
+        payload.data.submitMessageId,
+        delivered,
+        delivered ? undefined : "composer-disabled",
+      );
+      await expect(result).resolves.toMatchObject({ delivered });
+    },
+  );
+
+  it("does not relay a draft confirmation to a parent frame", async () => {
+    parentFrameState.inFrame = true;
+    await expect(
+      sendToAgentChatAndConfirm(
+        { message: "Review me", submit: false },
+        { confirmParentFrame: true },
+      ),
+    ).resolves.toMatchObject({
+      delivered: false,
+      reason: "unsupported-target",
+    });
+    expect(parentPostMessageSpy).not.toHaveBeenCalled();
+  });
+
   it("confirms a local submit after the receiving chat accepts it", async () => {
     vi.useFakeTimers();
     const resultPromise = sendToAgentChatAndConfirm({

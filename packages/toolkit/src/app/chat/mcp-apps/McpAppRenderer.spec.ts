@@ -20,7 +20,7 @@ vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => ({
   ...(await importOriginal<
     typeof import("@agent-native/core/client/agent-chat")
   >()),
-  sendToAgentChat: sendToChat,
+  sendToAgentChatAndConfirm: sendToChat,
 }));
 
 const appBridgeHarness = vi.hoisted(() => ({
@@ -362,13 +362,16 @@ describe("McpAppRenderer security helpers", () => {
       await vi.waitFor(() => expect(appBridgeHarness.toolInput).not.toBeNull());
     });
     const content = [{ type: "text", text: "Review the summary" }];
-    await appBridgeHarness.app.sendMessage({
+    sendToChat.mockResolvedValueOnce({ delivered: true });
+    const accepted = await appBridgeHarness.app.sendMessage({
       role: "user",
       content,
       mode: "act",
     });
+    expect(accepted.isError).not.toBe(true);
     expect(sendToChat).toHaveBeenCalledExactlyOnceWith({
       message: "Review the summary",
+      chatTarget: "local",
       newTab: true,
       submit: false,
       openSidebar: true,
@@ -395,6 +398,22 @@ describe("McpAppRenderer security helpers", () => {
       expect.objectContaining({ submit: false }),
     );
     expect(sendToChat).toHaveBeenCalledTimes(1);
+    hostChat.getHostChat.mockReturnValue(null);
+    for (const reason of [
+      "composer-disabled",
+      "thread-creation-failed",
+      "timeout",
+    ]) {
+      sendToChat.mockResolvedValueOnce({ delivered: false, reason });
+      const rejected = await appBridgeHarness.app.sendMessage({
+        role: "user",
+        content,
+      });
+      expect(rejected.isError).toBe(true);
+      expect(sendToChat).toHaveBeenLastCalledWith(
+        expect.objectContaining({ submit: false, newTab: true }),
+      );
+    }
   });
 
   it("initializes the v2 bridge and proxies MCP tool listing and calls through the app API", async () => {
