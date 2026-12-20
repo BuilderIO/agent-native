@@ -48,3 +48,50 @@ The drivers below document the original trials. To adapt them, remove the final 
 - [HyperFrames driver](hyper.py.txt). With the HTML project under `scene/` and HyperFrames under `../runtime/node_modules/`, run `python3 hyper.py`. Each trial includes the time from starting the command until the process exits.
 - [MuseScore driver](score.py.txt) and [macOS isolation wrapper](isolate.sh.txt). With the app under `../runtime/musescore/`, run `python3 score.py`. It creates the MusicXML input, then times transposition and engraving as separate application invocations.
 - [Output checks](validate.py.txt) and [video verification](verify.py.txt) require the source WAV, score, rendered outputs and FFmpeg with ffprobe. Run `python3 validate.py` in a scratch copy containing those outputs to write a fresh validation file. The image checks expect the original colors and title positions. Adjust them for a different scene.
+
+### What changed in the WAV?
+
+We decoded the individual stereo channels with FFmpeg. Each app produced three identical files. Left and right matched in both exports. Both contained the full eight seconds of audio.
+
+| App        | Placement of the source | Extra silence after the clip | Level relative to source |
+| ---------- | ----------------------- | ---------------------------- | ------------------------ |
+| openDAW    | 96,000 frames           | 11,744 frames (245 ms)       | −0.001 dB                |
+| SoundCraft | 96,256 frames           | 0 frames                     | −3.0 dB                  |
+
+These are properties of these mixes. We did not isolate the effects of pan settings, gain defaults or clip placement. We aligned the first nonzero sample with the source, allowing for its own 38 silent frames. We estimated a constant gain across 384,000 samples. The largest absolute residual after scaling was below 0.0000001 in each export on a scale where full amplitude is 1.
+
+Recreate the source with the command below. After the three exports per app described above, run this check on a little-endian machine with Python 3 and FFmpeg.
+
+```sh
+ffmpeg -f lavfi -i 'aevalsrc=0.3*sin(440*PI*t)*sin(2*PI*t)^2+0.17*sin(660*PI*t)*sin(3*PI*t)^2:s=48000:d=8' Tide.wav
+```
+
+```python
+from array import array
+from math import log10
+from pathlib import Path
+from subprocess import check_output
+
+def samples(path):
+    return array("f", check_output(["ffmpeg", "-v", "error", "-xerror",
+                                    "-i", str(path), "-f", "f32le", "-"]))
+
+def first(signal):
+    return next(i for i, sample in enumerate(signal) if sample)
+
+source = samples("Tide.wav")
+assert len(source) == 384000
+for app in ("daw", "soundcraft-web-0.21.0"):
+    paths = [Path(f"{app}-{i}.wav") for i in (1, 2, 3)]
+    assert len({p.read_bytes() for p in paths}) == 1
+    stereo = samples(paths[0])
+    left = stereo[::2]
+    assert left == stereo[1::2]
+    start = first(left) - first(source)
+    end = start + len(source)
+    clip = left[start:end]
+    assert len(clip) == len(source) and not any(left[end:])
+    gain = sum(a*b for a,b in zip(source, clip)) / sum(a*a for a in source)
+    print(app, start, len(left)-end, 20*log10(gain),
+          max(abs(b-gain*a) for a,b in zip(source, clip)))
+```

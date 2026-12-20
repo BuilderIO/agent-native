@@ -8,7 +8,7 @@ const tests = [
     app: "GridCraft",
     format: "XLSX",
     finding:
-      "We changed one cell in each workbook. All 160 formulas survived, and the saved results matched our independent calculations. That included 21 results that needed to change.",
+      "We changed one cell in each workbook. All 160 formulas survived, and the saved results matched our independent calculations. We then changed the input again outside GridCraft. The formulas stayed intact. We checked recalculation only in GridCraft.",
     tip: "Before switching, change a number that feeds several totals in your own workbook. Reopen it and check that those totals update.",
   },
   {
@@ -16,7 +16,7 @@ const tests = [
     app: "WordCraft",
     format: "DOCX",
     finding:
-      "We added “Final” to each title. The documents kept the text and structure we checked, including nested lists, tables and links.",
+      "We added “Final” to each title. The documents kept the text and structure we checked, including nested lists, tables and links. Outside WordCraft, we replaced “Final” with “Approved” in all 20 titles and read them back.",
     sample: "W10",
     expected: "São Paulo — 東京 · €35",
     tip: "Check names and addresses in every language you use before sending a document.",
@@ -26,7 +26,7 @@ const tests = [
     app: "DeckCraft",
     format: "PPTX",
     finding:
-      "We deleted the middle slide from each three-slide deck. The remaining slides kept the text, shapes, chart data and speaker notes we checked.",
+      "We deleted the middle slide from each three-slide deck. Outside DeckCraft, we could still edit all 40 remaining slide titles and replace the numbers behind four charts. One deck lost a link color setting but kept the destination.",
     sample: "P15",
     expected: "Montréal · 東京 · São Paulo",
     tip: "Use Export to save a PowerPoint copy, then present it on the computer you’ll use in the room.",
@@ -35,14 +35,17 @@ const tests = [
 const copy = {
   heading: "What changed after we reopened 60 Office files?", // i18n-ignore: English research article.
   summary: // i18n-ignore: English research article.
-    "All 60 files kept the content we checked. But on our Mac, two files showed boxes where the Japanese characters for Tokyo should have been. The characters were still in the file.",
+    "We could still edit all 60 exports with separate tools. Two files showed boxes instead of the Japanese characters for Tokyo on our Mac, even though the text was still there.",
   scope:
-    "We used synthetic files and checked the contents after an unedited export, an edit and a fresh reopen. We reopened each file in the same app. These checks don’t establish visual fidelity or compatibility with Microsoft Office.",
+    "We used synthetic files and checked the contents after an unedited export, an edit and a fresh reopen. After reopening in the same app, we exported again and made another edit using a separate software library for each format. We didn’t open these files in Microsoft Office.",
   note: "The file kept 東京, but the characters appeared as boxes both times we opened it. We couldn’t isolate whether the app or the available fonts caused this.",
   source: "Test method and results for each file",
-  download: "Download 20 ",
+  originals: "Originals",
+  exports: "Edited exports",
   passed: "20 of 20 passed the content checks",
   expected: "Expected text",
+  workbookAlt:
+    "GridCraft after reopening X13 with 158 in C6 and a final total of 586 in F9",
   workbook:
     "X13 · Changing C6 from 102 to 158 updated all four running totals.",
   before: "Before",
@@ -86,15 +89,23 @@ export function OfficeFiles({ slug }: { slug?: string }) {
               <p className="leading-relaxed text-[var(--b-text-secondary)]">
                 {finding}
               </p>
-              <a
-                className="inline-flex items-center gap-2 text-sm underline underline-offset-4"
-                download
-                href={base + format.toLowerCase() + ".zip"}
-              >
-                <IconDownload size={16} aria-hidden />
-                {copy.download}
-                {format} files
-              </a>
+              <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                {[
+                  [copy.originals, ""],
+                  [copy.exports, "-exports"],
+                ].map(([label, suffix]) => (
+                  <a
+                    key={label}
+                    className="inline-flex items-center gap-1.5 underline underline-offset-4"
+                    aria-label={label + " · 20 " + format + " files"}
+                    download
+                    href={base + format.toLowerCase() + suffix + ".zip"}
+                  >
+                    <IconDownload size={16} aria-hidden />
+                    {label}
+                  </a>
+                ))}
+              </div>
             </div>
             <div>
               {format === "XLSX" && (
@@ -127,6 +138,17 @@ export function OfficeFiles({ slug }: { slug?: string }) {
                     ))}
                   </tbody>
                 </table>
+              )}
+              {slug && format === "XLSX" && (
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full rounded-lg"
+                  width={734}
+                  height={324}
+                  src={base + "xlsx.webp"}
+                  alt={copy.workbookAlt}
+                />
               )}
               {sample && (
                 <figure className="mx-0 my-4">

@@ -39,3 +39,19 @@ bash replay.sh
 [Package versions](package.json.txt) pin Playwright and PptxGenJS. [Release pins](../pins.json) supply the three downloads and SHA-256 checksums. The generators build [workbooks](grid.py.txt) from [counts.xlsx](../fixtures/counts.xlsx), [documents](docs.py.txt) from [brief.docx](../fixtures/brief.docx) and [decks](slides.cjs.txt) from scratch. The [runner](run.mjs.txt) uses fixed waits and click positions. If automation misses a control, inspect the screenshots before attributing a failure to the app.
 
 Compare the first six columns of `cases.csv` with `replay.csv`. A missing output is a skip. For mismatches, `diff.json` lists the expected and observed fields. The original CSV’s last column records a human-readable visual check from the first run only. Inspect the new W10 and P15 screenshots in `shots/` yourself because installed fonts can change what appears.
+
+## Can someone else edit the export?
+
+We used separate Python libraries to make a second edit to each of the 60 final exports. We saved those changes in memory and opened them again with the same library. All 60 passed. These libraries read and write Office formats. They do not run Microsoft Office or test how it draws a slide or page.
+
+- **GridCraft.** We changed C6 from 158 to 200. All 160 formulas remained intact. This second pass checks the expressions only. openpyxl does not recalculate their results. The original GridCraft test above checked calculated values.
+- **WordCraft.** We replaced “Final” with “Approved” in all 20 headings and read each revised heading back.
+- **DeckCraft.** We edited 40 slide titles. In P12 and P13 we also replaced the data series in four charts and read back the revised values (50, 25, 39). In P17 both retained slides kept their link destinations but lost the explicit hyperlink color setting. Compare hlinkClr in the source and exported slide XML. We did not determine whether the appearance changed.
+
+Download the three export archives from the report, or use the copies in `packages/docs/public/store-preview/samples/office`. Run this [check](handoff.py.txt) from that directory in a fresh virtual environment.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install python-docx==1.2.0 openpyxl==3.1.5 python-pptx==1.0.2
+.venv/bin/python ../../../../scripts/store-evidence/fieldwork/office/fidelity/handoff.py.txt
+```

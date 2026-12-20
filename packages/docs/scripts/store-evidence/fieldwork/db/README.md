@@ -35,3 +35,11 @@ node version.ts
 ```
 
 The runner submits only the supplied synthetic examples to public editors. Review each numbered PNG in runs against the expected result above, including the reload PNGs. A JSON status of `inspect` means the timer completed and visual review is still required. Keep blocked attempts separate. For each editor sort its three valid `actionMs` values and take the middle one. Scripts use the default Chromium install unless CHROME points to a browser executable.
+
+## Does drawDB keep the foreign key?
+
+In four fresh Chromium sessions on December 19 we selected SQLite in drawDB (index-amlITnMx), chose Import from SQL and used File → Export SQL. All four downloads matched byte for byte. We imported [the two tables](fixtures/schema.sql) in drawDB, exported [the generated SQL](fixtures/output.sql) and loaded each script into an empty SQLite database. With foreign keys enabled, both databases joined a book to its author. Both rejected an unknown author, deletion of the referenced author, a duplicate book ID and a missing title.
+
+The diagram displayed VARCHAR(100) and VARCHAR(200), but both became VARCHAR in the download. The declared lengths disappeared. Neither SQLite database enforced those lengths. This test says nothing about how a PostgreSQL export handles them.
+
+Run `cd fixtures && python3 verify.py.txt` to replay the [four rejected writes and the valid join](fixtures/verify.py.txt) in memory. The timed PostgreSQL import above was a different test.

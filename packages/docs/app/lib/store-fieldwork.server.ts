@@ -98,7 +98,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "In openDAW, the clip we placed one bar into a project **started two seconds into the exported WAV**. The file also had silence at the end. If you need a seamless loop, listen across the join before using the export onstage.",
+        "In openDAW, the clip we placed one bar into a project **started two seconds into the exported WAV**. The full eight seconds survived, followed by **245 ms of extra silence**. Trim the tail before looping the clip onstage.",
       method:
         "December 19, 2026 · M2 Pro · openDAW 0.5.2. We imported an eight-second mono WAV, moved it one bar and checked the stereo export from the download fallback. We couldn’t verify Helio 3.18’s MIDI workflow and didn’t run Ableton Live. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
       source: "media/README.md",
@@ -891,7 +891,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "SoundCraft **kept the full recording** when we imported an eight-second mono clip and exported it as stereo. The audio started about two seconds into the file, so check the lead-in before putting the track under a video.",
+        "SoundCraft **kept the full recording** when we imported an eight-second mono clip and exported it as stereo. The audio started about two seconds in and came back **3 dB quieter** in our mix. Check the level against the original before putting it under a video.",
       method:
         "December 19, 2026 · M2 Pro · SoundCraft 0.21.0. We matched the entire source waveform against the exported WAV at 48 kHz. Audacity 4.0.2 stalled while checking plug-ins in this setup. We didn’t run Audition. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
       source: "media/README.md",
@@ -1882,7 +1882,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           name: "SQL generation",
           id: "sql-generation",
           values: ["verified", "verified"],
-          note: "Both generate SQL from the model. In drawDB, choose the target dialect before exporting DDL.",
+          note: "Both generate SQL. In our SQLite test, drawDB kept the foreign key but dropped the two declared VARCHAR lengths.",
           sources: [
             "https://docs.dbdiagram.io/basic-editing-experience/",
             "https://www.drawdb.app/",
@@ -1919,9 +1919,9 @@ const reports: Partial<Record<string, Fieldwork>> = {
     },
     trial: {
       summary:
-        "Both editors drew the link between books and authors. **Start with the file you already have.** We could give drawDB the SQL directly. In dbdiagram.io we pasted the equivalent DBML. The two workflows take different steps, so the times don’t tell us which editor is faster.",
+        "Both editors drew the link between books and authors. **Would the database enforce it?** We loaded drawDB’s export into SQLite with foreign keys enabled. It rejected a book with an unknown author and refused to delete an author who still had a book.",
       method:
-        "December 19, 2026 · Apple M4 Max · Chromium 159 · Three runs per web editor under heavy, uncontrolled background load. In dbdiagram.io (build BWfvpMi-) we timed a paste until the canvas drew both table names and the foreign key. In drawDB (build amlITnMx) we timed file selection and import until the sidebar counted two tables and one relationship. Setup and final visual checks were separate.",
+        "December 19, 2026 · Apple M4 Max · Chromium 159 · Three runs per web editor under heavy, uncontrolled background load. In dbdiagram.io (build BWfvpMi-) we timed a paste until the canvas drew both table names and the foreign key. In drawDB (build amlITnMx) we timed file selection and import until the sidebar counted two tables and one relationship. We timed different tasks, so the times don’t establish which editor is faster. We tested the SQLite export separately.",
       source: "db/README.md",
       runs: [
         {
@@ -1952,7 +1952,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         {
           src: "/store-preview/workflows/db-drawdb.webp",
           caption:
-            "drawDB showed the many-to-one relationship, but the tables obscured part of the connector label at the initial zoom.",
+            "The diagram shows VARCHAR(100) and VARCHAR(200). Both became plain VARCHAR in all four SQLite exports.",
         },
       ],
     },
@@ -3954,7 +3954,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           name: "SQL generation",
           id: "sql-generation",
           values: ["verified", "unknown", "verified", "unknown"],
-          note: "Lucidchart and drawDB can turn a schema into SQL. Keep the table definitions alongside a Mermaid or DOT drawing.",
+          note: "Lucidchart and drawDB generate SQL. SQLite enforced the foreign key in our drawDB export, but both VARCHAR lengths disappeared.",
           sources: [
             "https://help.lucid.co/hc/en-us/articles/16471565238292-Create-an-Entity-Relationship-Diagram-in-Lucidchart",
             "https://github.com/mermaid-js/mermaid-live-editor",
@@ -5087,7 +5087,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
           name: "Editable PPTX files",
           id: "editable-pptx-files",
           values: ["verified", "verified", "missing"],
-          note: "DeckCraft opens and saves PPTX files. Open Slide turns each slide into one image, so a client cannot edit its text.",
+          note: "We edited 40 slide titles and replaced four chart series in DeckCraft’s PPTX exports using another tool. Open Slide exports each slide as an image, so the text isn’t editable.",
           sources: [
             "https://support.microsoft.com/en-us/powerpoint/file-formats-that-are-supported-in-powerpoint",
             "https://github.com/storytold/deckcraft#readme",
