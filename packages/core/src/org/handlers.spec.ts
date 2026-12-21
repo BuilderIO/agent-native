@@ -549,6 +549,20 @@ describe("org handlers", () => {
       expect(createOrganization).not.toHaveBeenCalled();
     });
 
+    it("refuses a bootstrap admin the app's policy refuses", async () => {
+      registerOrgCreationPolicy({
+        id: "owners",
+        allow: () => ({ status: "refused" }),
+      });
+      mockGetSession.mockResolvedValue({
+        email: "operator@example.test",
+        emailVerified: true,
+      });
+
+      await expect(create()).rejects.toMatchObject({ statusCode: 403 });
+      expect(createOrganization).not.toHaveBeenCalled();
+    });
+
     it("lets a bootstrap admin create another organization instead of joining one", async () => {
       mockGetSession.mockResolvedValue({
         email: "operator@example.test",

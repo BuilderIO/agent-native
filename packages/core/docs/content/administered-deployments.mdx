@@ -129,6 +129,10 @@ enough.
 - **Every path:** the check also applies when an action calls
   `createOrganization`. An organization copied from another app's identity hub
   isn't checked again.
+- **Where it applies:** the policy is asked only with
+  `ORG_CREATION=restricted`. Register it before any `await` in the plugin.
+  Commands that run outside the server, such as `pnpm action`, don't load
+  `server/plugins`, so register it in `actions/_cli-bootstrap.ts` too.
 - **No automatic organizations:** `AUTO_CREATE_DEFAULT_ORG` is ignored. Unlike
   with `open` and `closed`, a bootstrap admin doesn't join an existing
   organization on sign-in.
