@@ -276,6 +276,13 @@ export interface ActionRunContext {
   blockedA2ATargets?: Map<string, string>;
   attachments?: AgentChatAttachment[];
   signal?: AbortSignal;
+  /**
+   * Epoch ms by which an agent tool call must return before the agent loop
+   * cuts it off, at its own timeout or at the end of the run's time slice.
+   * Work that can outlast it, like waiting on a remote task, should return a
+   * resumable result first. Absent outside the agent loop.
+   */
+  deadlineAt?: number;
   actionName?: string;
   /** Present only on frontend GETs authorized by a scoped directory-widget read capability. */
   mcpDirectoryWidgetReadOnly?: true;

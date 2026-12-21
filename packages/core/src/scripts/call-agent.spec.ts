@@ -2082,6 +2082,180 @@ describe("call-agent action", () => {
     consoleError.mockRestore();
   });
 
+  describe("run time slice", () => {
+    const sliceTimeout = () =>
+      Object.assign(new Error("A2A task remote-slow did not complete"), {
+        name: "A2ATaskTimeoutError",
+        taskId: "remote-slow",
+      });
+
+    beforeEach(() => {
+      integrationRequestContextMock.mockReturnValue(undefined);
+    });
+
+    it("returns the pending taskId before a 40s hosted slice cuts the call off", async () => {
+      vi.useFakeTimers({ now: 1_000_000 });
+      try {
+        callAgentMock.mockRejectedValueOnce(sliceTimeout());
+        const send = vi.fn();
+        const { run } = await import("./call-agent.js");
+
+        const result = await run(
+          { agent: "team-pulse", message: "summarize today's standups" },
+          { caller: "tool", send, deadlineAt: 1_000_000 + 30_000 },
+        );
+
+        expect(callAgentMock.mock.calls[0]?.[2]).toMatchObject({
+          timeoutMs: 28_500,
+        });
+        expect(callAgentMock.mock.calls[0]?.[2]).not.toHaveProperty(
+          "submissionTimeoutMs",
+        );
+        expect(result).toContain('taskId="remote-slow"');
+        expect(result).toContain("omit message");
+        expect(send).toHaveBeenCalledWith(
+          expect.objectContaining({
+            type: "agent_call",
+            status: "pending",
+            taskId: "remote-slow",
+            terminalCode: "timeout_pending",
+          }),
+        );
+        expect(insertA2AContinuationMock).not.toHaveBeenCalled();
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("bounds the next slice's poll of the same task", async () => {
+      vi.useFakeTimers({ now: 2_000_000 });
+      try {
+        callAgentMock.mockResolvedValueOnce("Standup summary");
+        const { run } = await import("./call-agent.js");
+
+        const result = await run(
+          { agent: "team-pulse", taskId: "remote-slow" },
+          { caller: "tool", send: vi.fn(), deadlineAt: 2_000_000 + 20_000 },
+        );
+
+        expect(result).toBe("Standup summary");
+        expect(callAgentMock.mock.calls[0]?.[2]).toMatchObject({
+          taskId: "remote-slow",
+          timeoutMs: 18_500,
+        });
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("still polls once when the slice is nearly spent", async () => {
+      vi.useFakeTimers({ now: 3_000_000 });
+      try {
+        callAgentMock.mockResolvedValueOnce("Handled");
+        const { run } = await import("./call-agent.js");
+
+        await run(
+          { agent: "team-pulse", message: "summarize" },
+          { caller: "tool", send: vi.fn(), deadlineAt: 3_000_000 + 500 },
+        );
+
+        expect(callAgentMock.mock.calls[0]?.[2]).toMatchObject({
+          timeoutMs: 2_000,
+        });
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("keeps the default wait when no slice limits the run", async () => {
+      vi.useFakeTimers({ now: 4_000_000 });
+      try {
+        callAgentMock.mockResolvedValue("Handled");
+        const { run } = await import("./call-agent.js");
+
+        await run(
+          { agent: "team-pulse", message: "summarize" },
+          { caller: "tool", send: vi.fn() },
+        );
+        await run(
+          { agent: "team-pulse", message: "summarize" },
+          {
+            caller: "tool",
+            send: vi.fn(),
+            deadlineAt: 4_000_000 + 12 * 60_000,
+          },
+        );
+
+        for (const call of callAgentMock.mock.calls) {
+          expect(call[2]).not.toHaveProperty("timeoutMs");
+        }
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("bounds the non-streaming path by the slice", async () => {
+      vi.useFakeTimers({ now: 5_000_000 });
+      try {
+        callAgentMock.mockRejectedValueOnce(sliceTimeout());
+        const { run } = await import("./call-agent.js");
+
+        const result = await run(
+          { agent: "team-pulse", message: "summarize" },
+          { caller: "tool", deadlineAt: 5_000_000 + 30_000 },
+        );
+
+        expect(callAgentMock.mock.calls[0]?.[2]).toMatchObject({
+          timeoutMs: 28_500,
+        });
+        expect(result).toContain('taskId="remote-slow"');
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("takes the shorter of the integration wait and the slice", async () => {
+      process.env.AWS_LAMBDA_FUNCTION_NAME = "server";
+      vi.useFakeTimers({ now: 6_000_000 });
+      try {
+        callAgentMock.mockResolvedValueOnce("Handled");
+        const { run } = await import("./call-agent.js");
+
+        await run(
+          { agent: "team-pulse", message: "summarize" },
+          { caller: "tool", send: vi.fn(), deadlineAt: 6_000_000 + 10_000 },
+        );
+
+        expect(callAgentMock.mock.calls[0]?.[2]).toMatchObject({
+          timeoutMs: 8_500,
+        });
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("fits the Netlify submission window and wait inside the slice", async () => {
+      process.env.NETLIFY = "true";
+      vi.useFakeTimers({ now: 7_000_000 });
+      try {
+        callAgentMock.mockResolvedValueOnce("Handled");
+        const { run } = await import("./call-agent.js");
+
+        await run(
+          { agent: "team-pulse", message: "summarize" },
+          { caller: "tool", send: vi.fn(), deadlineAt: 7_000_000 + 10_000 },
+        );
+
+        expect(callAgentMock.mock.calls[0]?.[2]).toMatchObject({
+          submissionTimeoutMs: 8_500,
+          timeoutMs: 1,
+        });
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+  });
+
   describe("poll-driven progress", () => {
     const makeTask = (
       state: string,
