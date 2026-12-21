@@ -146,6 +146,10 @@ const tints = [
 ];
 export const tint = (index: number) => tints.at(index % tints.length) ?? "";
 
+function finishAt(index: number): Finish {
+  return finishes.at(index % finishes.length) ?? finishes[0];
+}
+
 function hashId(id: string) {
   let hash = 0;
   for (const char of id)
@@ -207,12 +211,10 @@ export function themedTiles<T extends { id: string; app?: string }>(
       const swatch =
         reserved[index] ?? choices.at(hash % choices.length) ?? palette.blue;
       used.add(swatch.family);
-      const candidate = finishes[hash % finishes.length];
+      const candidate = finishAt(hash);
       const finish =
         illustrations[item.id] ??
-        (candidate === last?.finish
-          ? finishes[(hash + 1) % finishes.length]
-          : candidate);
+        (candidate === last?.finish ? finishAt(hash + 1) : candidate);
       const theme = { ...swatch, finish };
       tiles.push({ item, theme });
       current.push(theme);
