@@ -125,14 +125,17 @@ export function usePendingChanges({
     >(),
   );
   const diffed = useMemo(() => {
-    if (!baselines || !listed) return [];
+    if (!baselines) return [];
     const authorByNode = new Map(
-      listed.changes.map((c) => [`${c.frameId}|${c.nodeId}`, c.author]),
+      (listed?.changes ?? []).map((c) => [
+        `${c.frameId}|${c.nodeId}`,
+        c.author,
+      ]),
     );
     return Object.entries(baselines).flatMap(([frameId, baseline]) => {
       const html = getScreenContent(frameId);
       // The server diff is authoritative; only unsaved local edits are diffed here.
-      if (listed.savedHashByFrame[frameId] === sourceContentHash(html)) {
+      if (listed?.savedHashByFrame[frameId] === sourceContentHash(html)) {
         return listed.changes.filter((c) => c.frameId === frameId);
       }
       const cached = diffCache.current.get(frameId);
@@ -154,6 +157,8 @@ export function usePendingChanges({
   const changes = useMemo(
     () =>
       diffed.filter((change) => {
+        // Build never sends style-rule changes, so they cannot be built or discarded here.
+        if (change.rule) return false;
         const status = statusByKey?.[changeKey(change)];
         return !status || !ALREADY_BUILT_STATUSES.includes(status);
       }),

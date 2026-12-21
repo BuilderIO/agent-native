@@ -26,6 +26,11 @@ export function currentEditor(): string {
   return externalAgentCall.getStore() ? "agent:external" : "user";
 }
 
+/** False for the editor's own saves, which reach the same actions with a run context but no agent. */
+export function isAgentWrite(): boolean {
+  return currentEditor() !== "user";
+}
+
 function frameElementEditRows(input: {
   designId: string;
   frameId: string;

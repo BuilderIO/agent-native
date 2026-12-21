@@ -5,7 +5,10 @@ import { z } from "zod";
 
 import { snapshotDesignBeforeAgentEdit } from "../server/lib/design-versions.js";
 import { failOnSourceInputError } from "../server/lib/fail-on-source-input-error.js";
-import { markActionCaller } from "../server/lib/frame-element-edits.js";
+import {
+  isAgentWrite,
+  markActionCaller,
+} from "../server/lib/frame-element-edits.js";
 import {
   findSourceWorkspaceFile,
   readLiveSourceFile,
@@ -81,7 +84,8 @@ export default defineAction({
     markActionCaller(context);
     const turnStart = (await snapshotDesignBeforeAgentEdit(designId, context))
       ?.createdAt;
-    const turn = turnStart ? { agentTurnStart: turnStart } : {};
+    const agentTurnStart = isAgentWrite() ? turnStart : undefined;
+    const turn = agentTurnStart ? { agentTurnStart } : {};
     if (edit.kind !== "full-replace" && edit.kind !== "exact-replace") {
       if (file.fileType !== "html" || expectedVersionHash === undefined) {
         fail(

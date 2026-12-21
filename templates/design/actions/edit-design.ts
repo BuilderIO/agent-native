@@ -16,6 +16,7 @@ import { getDb, schema } from "../server/db/index.js";
 import { trackDesign } from "../server/lib/design-tracking.js";
 import { snapshotDesignBeforeAgentEdit } from "../server/lib/design-versions.js";
 import {
+  isAgentWrite,
   markActionCaller,
   type SkippedAgentTarget,
 } from "../server/lib/frame-element-edits.js";
@@ -514,7 +515,7 @@ export default defineAction({
           file: workspaceFile,
           content: nextContent,
           expectedVersionHash: live.versionHash,
-          ...(turnStart ? { agentTurnStart: turnStart } : {}),
+          ...(turnStart && isAgentWrite() ? { agentTurnStart: turnStart } : {}),
         }));
       } catch (error) {
         if (
