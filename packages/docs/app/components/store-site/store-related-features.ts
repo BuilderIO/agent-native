@@ -67,8 +67,8 @@ export const relatedFeatures: Record<
       "https://openpencil.dev/user-guide/components",
     ],
     libraries: [
-      "verified",
-      "OpenPencil can publish components and styles for other files.",
+      "partial",
+      "OpenPencil supports local libraries. The Store edition excludes hosted libraries, and we haven’t verified updates across local files.",
       "https://openpencil.dev/user-guide/component-libraries",
     ],
     prototypes: [
@@ -77,14 +77,14 @@ export const relatedFeatures: Record<
       "https://openpencil.dev/reference/figma-compatibility",
     ],
     collaboration: [
-      "verified",
-      "OpenPencil supports shared editing with live cursors.",
-      "https://openpencil.dev/user-guide/collaboration",
+      "missing",
+      "Store OpenPencil can’t connect to a collaboration room.",
+      "https://openpencil.dev/overview/privacy",
     ],
     inspection: [
       "partial",
-      "OpenPencil generates code for selected layers but offers only part of this workflow.",
-      "https://openpencil.dev/reference/figma-compatibility",
+      "In OpenPencil, inspect a selection and copy its code locally. The Store edition can’t create a hosted review link.",
+      "https://openpencil.dev/user-guide/specs",
     ],
     pdf: [
       "verified",

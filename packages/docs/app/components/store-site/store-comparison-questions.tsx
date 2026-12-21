@@ -293,7 +293,7 @@ export const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Will my components still work if I go back to Figma?",
-      "In our FigCraft button set, **both buttons stayed linked to the main component**. Moving its label in Figma moved the text on both buttons, and the red Cancel button kept its own styling. That small example leaves shared team libraries untested.",
+      "In our FigCraft button set, **both buttons stayed linked to the main component**. Moving its label in Figma moved the text on both buttons, and the red Cancel button kept its own styling. We tested the links inside one file.",
       "See the component test",
       "#matrix-fig",
     ],
@@ -310,8 +310,14 @@ export const questions: Partial<Record<string, Question[]>> = {
       evidenceUrl.replace("/README.md", "/storefront/README.md"),
     ],
     [
+      "Can a client try my FigCraft prototype offline?",
+      "Choose **File → Export prototype as HTML**. Each visible top-level frame becomes an image with clickable links. Overlays and transitions disappear. If a confirmation appears in an overlay, put it in its own frame and link the button to that frame. Open the HTML file and try the flow before sending it.",
+      "FigCraft’s HTML export limits",
+      "https://github.com/storytold/figcraft/blob/7caa0f2a188a0ce83e7d50562dfff50d81705d20/docs/prototyping-parity.md?plain=1#L108",
+    ],
+    [
       "Does FigCraft keep auto layout when I reopen a design?",
-      "**Yes, in the native file we tried.** We widened one button after reopening the file. The frame grew and the adjacent button moved with it. If you share a component library, test the links between files separately.",
+      "**Yes, in the native file we tried.** We widened one button after reopening the file. The frame grew and the adjacent button moved with it.",
       "Check the layout test",
       "#matrix-layout",
     ],

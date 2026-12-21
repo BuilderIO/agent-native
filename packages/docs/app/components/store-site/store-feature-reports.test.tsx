@@ -399,7 +399,7 @@ it("distinguishes the tested button handoff from full design system support", as
   const { featureReport } = await import("./store-photo-report-data");
   const rows = featureReport("figma")?.rows;
   ok(rows);
-  for (const id of ["layout", "components", "inspection", "libraries", "fig"]) {
+  for (const id of ["layout", "components", "inspection", "fig"]) {
     const row = rows.find((item) => item.id === id);
     ok(row);
     // oracle-change: Both importers ran the corpus and Figma opened the exported button set.
@@ -411,8 +411,21 @@ it("distinguishes the tested button handoff from full design system support", as
   expect(rows.find((item) => item.id === "fig")?.sources[1]).toContain(
     "/storefront/figma/README.md",
   );
-  for (const id of ["fig", "libraries"])
-    expect(rows.find((item) => item.id === id)?.values[0]).toBe("partial");
+  expect(rows.find((item) => item.id === "fig")?.values[0]).toBe("partial");
+  // oracle-change: The single-file button test can't establish team access in either Store edition.
+  for (const id of ["libraries", "collaboration"]) {
+    const row = rows.find((item) => item.id === id);
+    ok(row);
+    expect(row.tested).toEqual([]);
+    expect(row.sources[0]).toContain(
+      "/figcraft/editing/README.md#store-editions",
+    );
+    expect(row.values).toEqual([
+      "missing",
+      "verified",
+      id === "libraries" ? "partial" : "missing",
+    ]);
+  }
   const editors = groupReport("vs-code");
   ok(editors);
 
@@ -474,7 +487,8 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
       await import("./store-comparison-questions");
     const view = render(<ComparisonQuestions slug={slug} />);
     const answers = view.container.querySelectorAll("details");
-    expect(answers.length).toBe(5);
+    // oracle-change: The Figma guide also explains offline prototype export.
+    expect(answers.length).toBe(slug === "figma" ? 6 : 5);
     for (const item of answers) {
       expect(item.open).toBe(false);
       const summary = item.querySelector("summary");
