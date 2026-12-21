@@ -831,7 +831,10 @@ export async function getTask(
   return taskFromRow(rows[0]);
 }
 
-/** Claim only the exact pause that was checked, even if a newer question is already pending. */
+/**
+ * Claim only the exact pause that was checked. Recovery measures both lifetime
+ * caps from created_at, so start a fresh lifetime only when accepting an answer.
+ */
 export async function resumeA2ATaskWithInput(
   task: Task,
   scope: A2ATaskAccessScope,
@@ -849,7 +852,7 @@ export async function resumeA2ATaskWithInput(
           status_timestamp = ${sql.value(new Date(now).toISOString())},
           history = ${sql.value(JSON.stringify(history))},
           metadata = ${sql.value(metadata ? JSON.stringify(metadata) : null)},
-          updated_at = ${sql.value(now)}
+          created_at = ${sql.value(now)}, updated_at = ${sql.value(now)}
       WHERE id = ${sql.value(task.id)}${taskAccessPredicate(scope)}
         AND context_id = ${sql.value(task.contextId ?? null)}
         AND status_state IN ${taskIn("answerInput")}

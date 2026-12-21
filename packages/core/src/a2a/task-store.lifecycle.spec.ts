@@ -155,6 +155,58 @@ describe("task-store lifecycle (real pglite)", () => {
     },
   );
 
+  it("excludes a long input pause from queued and processing lifetimes", async () => {
+    const store = await loadStore();
+    const scope = {
+      ownerEmail: "alice@example.org",
+      ownerScope: store.A2A_PERSONAL_OWNER_SCOPE,
+    };
+    const { id } = await store.createTask(
+      makeMessage("Choose a color"),
+      "ctx",
+      undefined,
+      scope.ownerEmail,
+      scope.ownerScope,
+    );
+    const paused = await store.updateTask(id, {
+      state: "input-required",
+      message: makeMessage("Which color?", "agent"),
+    });
+    if (!paused) throw new Error("Expected a paused task");
+    const minute = 60_000;
+    const now = Date.now();
+    const beforePause = now - 31 * minute;
+    await dbExec.execute({
+      sql: "UPDATE a2a_tasks SET created_at = ?, updated_at = ? WHERE id = ?",
+      args: [beforePause, beforePause, id],
+    });
+    const resumed = await store.resumeA2ATaskWithInput(
+      paused,
+      scope,
+      makeMessage("blue"),
+      { __a2a_processor: {} },
+    );
+    expect(resumed).toMatchObject({ id, status: { state: "working" } });
+    expect(
+      await store.failStuckQueuedA2ATask(id, now - 3 * minute, "queue expired"),
+    ).toBe(false);
+    expect(await store.claimA2ATaskForProcessing(id)).toMatchObject({
+      id,
+      status: { state: "processing" },
+    });
+    expect(
+      await store.failStuckA2ATask(
+        id,
+        now - minute,
+        "run expired",
+        now - 30 * minute,
+      ),
+    ).toBe(false);
+    expect(
+      await store.failStuckA2ATask(id, now - minute, "run expired", Date.now()),
+    ).toBe(true);
+  });
+
   describe("createTask owner scoping", () => {
     it("records the verified owner email and exposes it via getTaskOwner", async () => {
       const { createTask, getTaskOwner } = await loadStore();
