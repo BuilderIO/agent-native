@@ -1,4 +1,28 @@
-# Copying a project folder
+# Grouping and compressing photos on Mac
+
+On December 21, 2026 we compared Finder 27.2 (1865.1.20) with the [Store release of RustyFiles 1.3.0](../../../../../../mods/rustyfiles/source.json) on the same M4 Max running macOS 27.2 (26B123). We checked the disk image against the manifest and verified the signature and notarization. We launched the Mac app with the Store’s standard arguments and RF_NOFERRY, opening the test folder directly. No optional mods were enabled.
+
+## Two commands on the same selection
+
+Each trial started in a fresh folder with four synthetic JPEGs named IMG_001.jpg through IMG_004.jpg (9,344, 8,740, 10,064 and 9,409 bytes). We selected the middle two rows through macOS Accessibility and verified both selections. We opened the context menu by right-clicking the second image and checked which command was under the pointer. The timer began when the mouse button was released on that command.
+
+- **New Folder with Selection** ended when the original folder contained three entries and the new subfolder contained both selected images with the original names and bytes. We kept the default folder name.
+- **Compress** in Finder and **Compress to ZIP** in RustyFiles ended when a fifth entry appeared with the ZIP end record. We checked every archive entry and CRC afterwards. Both archives contained exactly the two selected JPEGs at the root. Finder also wrote two AppleDouble metadata files under `__MACOSX`. Its archive was 2,766 bytes versus 2,107 bytes for RustyFiles.
+
+We requested a 1.5 ms pause between filesystem checks. We verified all four original image hashes before each command and checked the expected paths and file bytes afterwards, ignoring .DS_Store. We excluded one warmup per app and task. Finder went first for ZIPs in rounds 1 and 3 and for folders in rounds 2 and 4. Task order also alternated. No measured trial failed. Pageout and swap counters stayed unchanged.
+
+| Command in milliseconds |       1 |       2 |       3 |       4 |
+| ----------------------- | ------: | ------: | ------: | ------: |
+| Finder folder           | 381.976 | 388.468 | 379.913 | 387.687 |
+| Finder ZIP              | 382.019 | 359.812 | 383.767 | 365.635 |
+| RustyFiles folder       | 354.914 | 355.112 | 353.817 | 356.756 |
+| RustyFiles ZIP          | 351.315 | 357.403 | 357.637 | 354.602 |
+
+These short times include menu dismissal. They exclude startup, selecting the files, locating the command and waiting for the refreshed window. The two archives carry different metadata. The results say little about large files or compression throughput.
+
+# Earlier check · Copying a project folder
+
+The screenshots and the copy exercise below are separate from the two timed tasks.
 
 December 19, 2026 · Apple M2 Pro · macOS 26.5.2 (25F84) · RustyFiles 1.3.1 portable, then Finder 26.4. Background load was uncontrolled.
 
