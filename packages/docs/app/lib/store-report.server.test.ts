@@ -123,10 +123,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     // oracle-change: The 27 Mac OmniGraffle reports add 11 positive, six mixed and ten negative experiences.
     // oracle-change: 152 Immich accounts add 85 positive, 58 mixed and 9 negative reports. The support set is separate.
     // oracle-change: 90 additional Google Photos reports include 34 positive, 17 mixed and 39 negative experiences.
-    reports: 6581,
-    positive: 2379,
-    mixed: 1561,
-    negative: 2641,
+    // oracle-change: 37 Mac App Store and five Hacker News reports add eight positive, 22 mixed and 12 negative experiences with Pixelmator Pro.
+    reports: 6623,
+    positive: 2387,
+    mixed: 1583,
+    negative: 2653,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -330,7 +331,8 @@ it("splits the eligible feedback by forum without counting recurring products tw
       // oracle-change: All 22 TinyPNG comments now count, including 13 positive.
       // oracle-change: Of 24 new Mac OmniGraffle reports from Hacker News, ten are positive.
       // oracle-change: 31 of the 79 additional Google Photos reports on Hacker News were positive.
-      original: { positive: 1304, total: 3094 },
+      // oracle-change: Four of five additional Pixelmator Pro accounts on Hacker News were positive.
+      original: { positive: 1308, total: 3099 },
       // oracle-change: One new StackEdit report counts once across the Notion and Typora guides.
       // oracle-change: 156 additional Ghostty Hacker News reports count on the alternative side, including 61 positive.
       // oracle-change: Seven new Squoosh comments include six positive.

@@ -6857,13 +6857,11 @@ const reports: Partial<Record<string, Report>> = {
         name: "Pixelmator Pro",
         period: "2017–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [28, 11, 4],
-          },
+          { label: "Hacker News", counts: [32, 12, 4] },
+          { label: "Mac App Store", counts: [4, 21, 12] },
         ],
         takeaway:
-          "Mac users praise **responsive editing at a one-time price** for thumbnails and touch-ups without a subscription. Drawbacks include **missing destructive crop and AVIF export**, a thin vector toolset, and unlabelled tool icons.",
+          "Mac users liked **quick touch-ups and background removal**. Several enlarged old photos with good results. Some struggled to open RAW files from particular cameras or lost details when moving SVG artwork between editors.",
         href: "pixelmator-pro.md",
       },
       dedicatedFeedback("Compositor"),
