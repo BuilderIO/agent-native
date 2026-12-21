@@ -283,6 +283,12 @@ export const docsQuestions: Record<string, Question[]> = {
       "https://www.ableton.com/en/manual/managing-files-and-sets/",
     ],
     [
+      "How do I keep the notes editable when moving a Live Set?",
+      "**Keep the original .als file** for your instruments, effects and scenes. Export the parts you want to edit as MIDI files. In openDAW, choose Import MIDI File from a MIDI track’s menu and assign an instrument to hear the part.",
+      "How openDAW imports MIDI notes",
+      "https://github.com/andremichelle/openDAW/blob/8984bf5adf302d12e2da3a00200fc24e086d946e/packages/app/studio/src/ui/timeline/MidiImport.ts#L120-L136",
+    ],
+    [
       "Can I bring in the bass while the drums keep looping in openDAW?",
       "**openDAW can launch a group of clips together.** We haven’t verified whether you can bring in the bass independently. Rehearse that transition before moving your live set.",
       "How Session View launches clips",

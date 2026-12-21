@@ -10,9 +10,11 @@ On December 20, 2026, we ran tldraw 5.7.0 and Excalidraw 6917251 on an Apple M2 
 | Export control                                    |   91.4 |      118.1 |
 | Warm reload                                       |  260.7 |      148.1 |
 
-tldraw finished the whole export first in six of six pairs. The median paired lead was 192.6 ms. Excalidraw took less time after the final button appeared in every pair. Its export dialog already showed a preview. Timing just the final click would have reversed the result.
+tldraw finished the whole export first in six of six pairs. The median paired lead was 192.6 ms. Excalidraw took less time after the final button appeared in every pair. Its export dialog already showed a preview. Starting the timer when the final button became visible would have reversed the result.
 
-Excalidraw finished first in all six [warm reload pairs](reload.csv), with a median paired lead of 113.0 ms. Both editors restored all 96 rectangles offline with the exact same IDs and positions. The CSV includes two static controls per editor per pair. The median difference between the editors’ control averages was 1.35 ms in Excalidraw’s favor.
+Excalidraw finished first in all six [warm reload pairs](reload.csv), with a median paired lead of 113.0 ms. After reloading offline, each editor restored all 96 rectangles with the IDs and positions recorded in that editor before the reload. The CSV includes two static controls per editor per pair. The median difference between the editors’ control averages was 1.35 ms in Excalidraw’s favor.
+
+The CSVs preserve the timings and output dimensions. They omit the exported images and individual shape records, so the timing data alone can’t reproduce the visual and identity checks.
 
 ## Repeat the comparison
 

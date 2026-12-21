@@ -175,12 +175,12 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       opendaw: {
         fit: "Arrange recorded takes alongside software instruments.",
         detail:
-          "Build eight bars with a recorded vocal and a sampled beat. Move the vocal entrance back one beat, then listen across the loop boundary for a clipped syllable. This tests the timing you’ll hear in a finished mix.",
+          "Export the vocal and drums from Live as separate WAV files with the same start time. Drop both together at bar one in an empty openDAW arrangement. Check the first beat against your original mix, then export an .odb bundle to keep a portable copy.",
       },
       helio: {
         fit: "Write melodies against a scale on an Apple silicon Mac.",
         detail:
-          "Set the scale of your song and use the highlighted notes to write a bass line under a chord progression. Keep the vocal recording in your audio editor while you work out the notes.",
+          "Import the bass part as a MIDI file. Set the scale, change a note in the piano roll and save a .helio project. Keep the vocal recording in your audio editor.",
       },
     },
     notes: [

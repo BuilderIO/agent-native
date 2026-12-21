@@ -97,22 +97,22 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Microphone recording",
           id: "microphone-recording",
-          values: ["verified", "verified", "missing"],
-          note: "Helio records MIDI from a keyboard. To record a vocal through a microphone, use Live or openDAW.",
+          values: ["verified", "missing", "missing"],
+          note: "Record vocals in Live. The Store edition of openDAW blocks microphone access, so import a recorded WAV. Helio records MIDI from a keyboard.",
           sources: [
             "https://www.ableton.com/en/live/compare-editions/",
-            "https://opendaw.org/",
+            "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
             "https://github.com/helio-fm/helio-sequencer/blob/3.18/Docs/getting-started.md",
           ],
         },
         {
-          name: "MIDI performance capture",
+          name: "Record a MIDI keyboard",
           id: "midi-performance-capture",
-          values: ["verified", "verified", "verified"],
-          note: "Helio can record a keyboard performance with F12. In openDAW you can capture MIDI alongside live audio.",
+          values: ["verified", "missing", "verified"],
+          note: "To record a MIDI keyboard, use Live or press F12 in Helio. The Store edition of openDAW blocks hardware MIDI. You can still import a MIDI file and edit the notes.",
           sources: [
             "https://www.ableton.com/en/live/compare-editions/",
-            "https://opendaw.org/",
+            "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
             "https://docs.helio.fm/print.html",
           ],
         },
@@ -1636,10 +1636,10 @@ const reports: Partial<Record<string, Report>> = {
     trial: {
       timing: { kind: "cli", apps: ["Claude Code", "OpenCode"] },
       scope:
-        "We measured command-line tasks from launch to exit. Both clients received the same scripted instructions. No AI model ran. We haven’t measured typing latency in either desktop app.",
+        "We timed the command-line tools from launch to exit. Both received the same prompts and followed scripted tool calls. No AI model ran. These results don’t measure the OpenCode web app in the Store.",
       metric: "Scripted CLI speed",
       summary:
-        "Both clients **returned the right release tag and applied the same one-line fix** in every measured round. OpenCode also requested a title on each run.",
+        "Both clients **returned the right release tag and applied the same one-line fix** in every measured round. OpenCode made one extra request for a title on each run. We couldn’t isolate how much time it added.",
       method:
         "December 20, 2026 · M4 Max · Claude Code 2.1.353 in bare mode and OpenCode 1.19.6. Six pairs per task after warmup, alternating which client ran first. We timed each fresh process from launch to exit. File checks ran afterward. The clients used different local protocols and startup paths. This test cannot predict the speed or quality of a model’s answers.",
       source: "dev/README.md",
@@ -2991,10 +2991,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Search across accounts",
           id: "search-across-accounts",
           values: ["unknown", "verified"],
-          note: "In Gmail on the web, switch accounts to search a second inbox. In Agent-Native Mail, you can ask for results from both accounts in one search.",
+          note: "In Gmail on the web, switch accounts to search a second inbox. In Agent-Native Mail, select both inboxes under Accounts and search once. If one account fails to respond, the results may be incomplete.",
           sources: [
             "https://support.google.com/accounts/answer/1721977?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+            "https://github.com/BuilderIO/agent-native/blob/ba8ae9568069da3ef9a730ed445c408920cb4a9b/templates/mail/server/lib/list-inbox-emails.ts#L116-L177",
           ],
         },
         {
@@ -3142,10 +3142,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Calendar subscriptions",
           id: "calendar-subscriptions",
           values: ["verified", "verified"],
-          note: "Agent-Native Calendar treats subscribed ICS feeds as read-only. Make changes in the source calendar.",
+          note: "Agent-Native Calendar shows subscribed ICS events as read-only. A subscription alone won’t block bookings. To reserve the time, mark it Busy on your connected primary Google calendar.",
           sources: [
             "https://support.google.com/calendar/answer/37100?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
+            "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/templates/calendar/server/handlers/bookings.ts#L709-L906",
           ],
         },
       ],
@@ -7311,10 +7311,10 @@ const reports: Partial<Record<string, Report>> = {
     trial: {
       timing: { kind: "web-first", apps: ["tldraw", "Excalidraw"] },
       scope:
-        "On a board with 96 rectangles, **tldraw exported the PNG faster** and **Excalidraw reloaded faster** in all six pairs. Both restored every rectangle offline with its original ID and position.",
+        "On a board with 96 rectangles, **tldraw exported the PNG faster** and **Excalidraw reloaded faster** in all six pairs. After a warm offline reload, each editor restored its own 96 rectangle IDs and positions.",
       metric: "Export and reload speed",
       summary:
-        "We timed the full export from opening the menu through decoding the saved PNG. Excalidraw already showed a preview when its download button appeared. From that point on, it finished faster in every pair.",
+        "We timed export from opening the menu through decoding the saved PNG. Both images passed checks at all 96 positions. Padding and stroke styles differed. Excalidraw already showed a preview when its download button appeared. From that point on, it finished faster in every pair.",
       method:
         "December 20, 2026 · Apple M2 Pro · Chromium Headless 156 · tldraw 5.7.0 and Excalidraw 6917251. We alternated which editor went first in signed-out sessions with a warm cache and network access blocked. We excluded drawing from the grade because replaying the same inputs on a static image took about 99% as long. The screenshots show a separate five-object check from December 19 on an M4 Max in Chromium 159.",
       source: "boards/README.md",
