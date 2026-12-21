@@ -2061,7 +2061,7 @@ describe("useChatThreads", () => {
     expect(hook!.threads).toEqual([]);
   });
 
-  it("confirms a route thread selected after the initial history load", async () => {
+  it("confirms a route selection once and keeps its off-page title on refresh", async () => {
     const routeThread: ChatThreadSummary = {
       id: "later-route-thread",
       title: "Later route",
@@ -2110,7 +2110,21 @@ describe("useChatThreads", () => {
     expect(hook!.activeThreadId).toBe("later-route-thread");
     expect(hook!.isThreadPersisted("later-route-thread")).toBe(true);
     expect(hook!.isNewThread("later-route-thread")).toBe(false);
-    expect(fetchMock).toHaveBeenCalledWith("/chat/threads/later-route-thread");
+    const lookups = () =>
+      fetchMock.mock.calls.filter(
+        ([url]) => url === "/chat/threads/later-route-thread",
+      );
+    expect(lookups()).toHaveLength(1);
+
+    routeThread.title = "Updated title";
+    await act(async () => {
+      hook!.refreshThreads();
+    });
+    expect(hook!.activeThreadId).toBe(routeThread.id);
+    expect(
+      hook!.threads.find((thread) => thread.id === routeThread.id)?.title,
+    ).toBe("Updated title");
+    expect(lookups()).toHaveLength(2);
   });
 
   it("retries an initial route lookup after an unavailable response", async () => {
