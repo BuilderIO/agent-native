@@ -29,7 +29,10 @@ const measured = new Date(galleries.measuredAt).toLocaleDateString("en-US", {
 
 export function ExtensionCatalog() {
   return (
-    <section className="min-w-0 space-y-4 border-t border-[var(--b-border-subtle)] pt-7">
+    <section
+      id="extension-catalog"
+      className="min-w-0 space-y-4 border-t border-[var(--b-border-subtle)] pt-7"
+    >
       <h2 className="m-0 text-2xl font-medium tracking-tight">
         {copy.heading}
       </h2>

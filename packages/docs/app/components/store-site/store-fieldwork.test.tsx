@@ -91,7 +91,8 @@ it("separates support, elapsed time and sample size on the scorecard", () => {
             period: "",
             takeaway: "",
             href: "",
-            sources: [{ label: "Forum", counts: [15, 4, 1] }],
+            // oracle-change: This positive control now needs 40 reports from the same source.
+            sources: [{ label: "Forum", counts: [30, 8, 2] }],
           },
           {
             name: "Beta",
@@ -302,12 +303,101 @@ it.each([
   },
 );
 
-// oracle-change: The public loader must keep functional observations but strip both local and shared times.
+// oracle-change: The native WordCraft comparisons supersede the mixed-edition checks.
+it("keeps the two WordCraft studies separate and out of speed grades", () => {
+  const word = storeFieldwork("en-US", "word");
+  const docs = storeFieldwork("en-US", "google-docs");
+  assert.isDefined(word?.trial);
+  assert.isDefined(docs?.trial);
+  expect(word.additionalTrials).toEqual([docs.trial]);
+  expect(docs.additionalTrials).toBeUndefined();
+  for (const [study, count, results] of [
+    [
+      word,
+      4,
+      [
+        [557.18, 238.64],
+        [299.31, 325.68],
+        [297.93, 319.82],
+      ],
+    ],
+    [
+      docs,
+      6,
+      [
+        [624.99, 326.55],
+        [619.76, 320.13],
+      ],
+    ],
+  ] as const) {
+    assert.isDefined(study.grid);
+    const { apps } = study.grid;
+    expect(speedRatios(apps, study.trial)).toEqual([null, null]);
+    expect(study.trial.local).toBeUndefined();
+    expect(
+      matchedTasks(apps, study.trial).map(({ values }) =>
+        values.map((ms) => Number(ms.toFixed(2))),
+      ),
+    ).toEqual(results);
+    expect(study.trial.runs.map(({ app }) => app)).toEqual(apps);
+    for (const run of study.trial.runs) {
+      expect(run.tasks.map(({ ms }) => ms.length)).toEqual(
+        results.map(() => count),
+      );
+    }
+  }
+});
+
+// oracle-change: Each three-app Office guide has a separate two-app study.
 it.each([
-  "word",
+  {
+    slug: "excel",
+    apps: ["Microsoft Excel", "Univer Sheets"],
+    tasks: [
+      {
+        task: "Jump from A1 to A28",
+        values: [expect.closeTo(149.146, 3), expect.closeTo(39.276, 3)],
+      },
+      {
+        task: "Select A2 through A31",
+        values: [expect.closeTo(139.972, 3), expect.closeTo(36.755, 3)],
+      },
+    ],
+  },
+  {
+    slug: "powerpoint",
+    apps: ["Microsoft PowerPoint", "Open Slide"],
+    tasks: [
+      {
+        task: "Click the first thumbnail from slide 3",
+        values: [expect.closeTo(81.471, 3), expect.closeTo(80.3, 3)],
+      },
+      {
+        task: "Press Down Arrow from slide 1 to slide 2",
+        values: [expect.closeTo(59.806, 3), expect.closeTo(50.087, 3)],
+      },
+    ],
+  },
+])(
+  "keeps the $slug pair separate from the full grid and out of speed grades",
+  ({ slug, apps, tasks }) => {
+    const data = storeFieldwork("en-US", slug);
+    assert.isDefined(data?.grid);
+    const trial = data.additionalTrials?.at(0);
+    assert.isDefined(trial);
+    expect(trial.runs.map(({ app }) => app)).toEqual(apps);
+    expect(matchedTasks(data.grid.apps, trial)).toEqual([]);
+    expect(speedRatios(apps, trial)).toEqual([null, null]);
+    expect(matchedTasks(apps, trial)).toEqual(tasks);
+    for (const run of trial.runs) {
+      expect(run.tasks.map(({ ms }) => ms.length)).toEqual([6, 6]);
+    }
+  },
+);
+
+it.each([
   "excel",
   "powerpoint",
-  "google-docs",
   "pitch",
   "loom",
   "manus",
@@ -519,4 +609,22 @@ it("shows the isolated Cursor and Zed measurements without a speed grade", () =>
   const view = render(<WorkflowTrial names={names} trial={trial} />);
   expect(view.getByText(/Different window sizes/)).toBeTruthy();
   expect(view.getByText(/Six of 20 pairs/)).toBeTruthy();
+});
+
+it("keeps the four terminal pairs separate from Ghostty’s launch diagnostic", () => {
+  const data = storeFieldwork("en-US", "warp");
+  assert.isDefined(data?.grid);
+  expect(data.trial.runs.map((r) => r.tasks.map((t) => t.ms.length))).toEqual([
+    [4, 4],
+    [4, 4],
+  ]);
+  const results = matchedTasks(data.grid.apps, data.trial);
+  expect(results.map((row) => row.values.map((ms) => ms.toFixed(2)))).toEqual([
+    ["326.12", "321.75"],
+    ["123.08", "169.11"],
+  ]);
+  expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null]);
+  expect(data.additionalTrials?.at(0)?.runs.map((r) => r.app)).toEqual([
+    "Ghostty",
+  ]);
 });

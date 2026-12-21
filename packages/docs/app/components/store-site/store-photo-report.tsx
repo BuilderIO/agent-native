@@ -7,7 +7,7 @@ import {
   IconQuestionMark,
   IconX,
 } from "@tabler/icons-react";
-import { Fragment, useState, useEffect } from "react";
+import { Fragment, useState, useEffect, useMemo } from "react";
 
 import {
   Tooltip,
@@ -16,7 +16,9 @@ import {
   TooltipTrigger,
 } from "../ui/tooltip";
 import { AdditionalFeatures } from "./store-additional-features";
+import { additionalFeatures } from "./store-additional-features-data";
 import { DataDate } from "./store-data-date";
+import { ExpandRows } from "./store-expand-rows";
 import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
 import {
@@ -74,24 +76,70 @@ export function FeatureReport({
   showIntro?: boolean;
   score?: number | null;
 }) {
-  const report = grid ?? featureReport(slug);
+  const report = useMemo(() => grid ?? featureReport(slug), [grid, slug]);
   const [expanded, setExpanded] = useState<string[]>([]);
+  const [more, setMore] = useState(false);
+  const [different, setDifferent] = useState(false);
+  const tracker = additionalFeatures[slug];
+  // A two-column checklist is only comparable when both products line up.
+  const combined =
+    tracker &&
+    report?.apps.length === 2 &&
+    report.apps.includes(tracker.app) &&
+    report.apps.includes(tracker.reference)
+      ? tracker
+      : undefined;
+  const rows = useMemo<FeatureGrid["rows"]>(() => {
+    if (!report) return [];
+    if (!combined) return report.rows;
+    return report.rows.concat(
+      combined.rows.map((row, i) => ({
+        id: "extra-" + (i + 1),
+        name: row.feature,
+        note: row.note,
+        sources: report.apps.map((name) =>
+          name === combined.app ? row.url : row.originalUrl,
+        ),
+        values: report.apps.map(
+          (name): Status =>
+            name === combined.app
+              ? row.status
+              : row.originalUrl
+                ? "verified"
+                : "unknown",
+        ),
+      })),
+    );
+  }, [report, combined]);
   useEffect(() => {
     function reveal() {
-      const id = location.hash.slice("#matrix-".length);
+      const hash = location.hash;
+      const id = hash.slice("#matrix-".length);
       if (
-        location.hash.startsWith("#matrix-") &&
-        (grid ?? featureReport(slug))?.rows.some((row) => row.id === id)
-      )
-        setExpanded([id]);
+        (hash === "#additional-features" && combined) ||
+        (hash.startsWith("#matrix-") && rows.some((row) => row.id === id))
+      ) {
+        setMore(true);
+        setDifferent(false);
+        if (hash.startsWith("#matrix-")) setExpanded([id]);
+        requestAnimationFrame(() =>
+          document
+            .getElementById(hash.slice(1))
+            ?.scrollIntoView({ block: "start" }),
+        );
+      }
     }
     reveal();
     window.addEventListener("hashchange", reveal);
     return () => window.removeEventListener("hashchange", reveal);
-  }, [slug, grid]);
+  }, [rows, combined]);
   if (!report) return null;
-  const { apps, rows } = report;
+  const { apps } = report;
   const all = expanded.length === rows.length;
+  const limit = Math.min(7, report.rows.length);
+  const differs = (row: FeatureGrid["rows"][number]) =>
+    new Set(row.values).size > 1;
+  const differences = rows.filter(differs).length;
   const legend: Status[] = ["verified", "mod", "partial", "missing", "unknown"];
   const sticky =
     "sticky start-0 z-10 bg-[var(--b-bg-page)] text-left font-normal";
@@ -127,12 +175,27 @@ export function FeatureReport({
               </li>
             ))}
         </ul>
+        {differences > 0 && differences < rows.length && (
+          <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={different}
+              aria-controls="feature-table"
+              onChange={(e) => setDifferent(e.target.checked)}
+            />
+            {article.differences} ({differences})
+          </label>
+        )}
         <button
           type="button"
           className="min-h-11 cursor-pointer text-sm underline underline-offset-4"
           aria-controls="feature-table"
           aria-expanded={all}
-          onClick={() => setExpanded(all ? [] : rows.map((r) => r.id))}
+          onClick={() => {
+            setExpanded(all ? [] : rows.map((r) => r.id));
+            setDifferent(false);
+            setMore(!all);
+          }}
         >
           {all ? "Show summary" : "See the full report"}
         </button>
@@ -209,7 +272,11 @@ export function FeatureReport({
               </tr>
             </thead>
             <tbody>
-              {rows.map(({ id, name, values, note, sources, mod, tested }) => {
+              {rows.map((row, index) => {
+                const { id, name, values, note, sources, mod, tested } = row;
+                const hidden = different
+                  ? !differs(row)
+                  : !more && index >= limit;
                 const key = "matrix-" + id;
                 const open = expanded.includes(id);
                 const toggle = () =>
@@ -220,6 +287,7 @@ export function FeatureReport({
                   <Fragment key={id}>
                     <tr
                       id={key}
+                      hidden={hidden}
                       className="scroll-mt-32 hover:bg-white/[0.035] target:bg-white/5"
                     >
                       <th
@@ -288,7 +356,7 @@ export function FeatureReport({
                         </td>
                       ))}
                     </tr>
-                    <tr id={key + "-notes"} hidden={!open}>
+                    <tr id={key + "-notes"} hidden={hidden || !open}>
                       <td
                         colSpan={apps.length + 1}
                         className="bg-white/[0.025] p-0"
@@ -338,6 +406,28 @@ export function FeatureReport({
           </table>
         </div>
       </TooltipProvider>
+      {!different && (
+        <ExpandRows
+          expanded={more}
+          onToggle={() => {
+            setMore(!more);
+            if (more) setExpanded([]);
+          }}
+          count={rows.length}
+          limit={limit}
+          noun="features"
+          target="feature-table"
+        />
+      )}
+      {combined && (
+        <p
+          id="additional-features"
+          className="mt-3 scroll-mt-36 text-sm text-[var(--b-text-secondary)]"
+        >
+          {article.core} {report.rows.length} {article.extra}{" "}
+          {combined.rows.length}.
+        </p>
+      )}
       <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 text-sm text-[var(--b-text-secondary)]">
         <p className="m-0">
           {evidenceNote}{" "}
@@ -362,13 +452,16 @@ export function FeatureReport({
         </p>
         <DataDate section="features" />
       </div>
-      <AdditionalFeatures slug={slug} apps={apps} />
+      {!combined && <AdditionalFeatures slug={slug} apps={apps} />}
     </section>
   );
 }
 
 // Editorial content for the English comparison edition.
 const article = {
+  differences: "Show differences only", // i18n-ignore: English editorial edition.
+  core: "Core features graded for the benchmark ·",
+  extra: "· Additional checks for switching ·",
   method: "How we verify features",
   scroll: "Swipe across the table to see all the apps.",
   diagramTests: "Diagram library tests",

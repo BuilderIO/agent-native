@@ -1,5 +1,12 @@
+import { readFileSync } from "node:fs";
+
 import type { AgentWebPage } from "../../../core/src/agent-web/index";
 import { sitePathForLocale, type DocsLocale } from "../components/docs-locale";
+import {
+  benchmarkIndex,
+  benchmarkMethodology,
+  codingStudy,
+} from "../components/store-site/benchmark-pages";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
@@ -34,6 +41,8 @@ import {
   type Trial,
 } from "../components/store-site/store-fieldwork";
 import { decoderMedian } from "../components/store-site/store-file-fidelity";
+import { compatibilityResults } from "../components/store-site/store-file-results";
+import { display, letterGrade } from "../components/store-site/store-grade";
 import {
   publisherScreens,
   webScreens,
@@ -60,13 +69,25 @@ import {
   labels,
 } from "../components/store-site/store-photo-report-data";
 import { recommendations } from "../components/store-site/store-recommendations";
+import { benchmarkFields } from "../components/store-site/store-scoring";
 import {
   comparisonTrial,
   drawings,
   palettes,
 } from "../components/store-site/store-trial-data";
-import { storeFieldwork } from "./store-fieldwork.server";
 import { storeMessages as messages } from "./store-messages.server";
+import { guideScores } from "./store-report.server";
+
+// The sitemap runs while Vite is loading its config, before ?raw imports are available.
+const { guideScore } = compatibilityResults(
+  readFileSync(
+    new URL(
+      "../../scripts/store-evidence/fieldwork/office/fidelity/cases.csv",
+      import.meta.url,
+    ),
+    "utf8",
+  ),
+);
 
 const evidence = (folder: string) =>
   evidenceUrl.replace("/README.md", "/" + folder + "/README.md");
@@ -242,7 +263,9 @@ export function buildAlternativesPages(
         reading,
         reverse,
       } = comparisonPage(locale, messages[locale], guide);
-      const fieldwork = storeFieldwork(locale, guide?.slug);
+      const report =
+        locale === "en-US" && guide ? guideScores(guide) : undefined;
+      const fieldwork = report?.fieldwork;
       const slug = locale === "en-US" ? guide?.slug : undefined;
       const trial = slug ? comparisonTrial(slug) : undefined;
       const diagram = messages[locale].alternatives.diagram;
@@ -275,6 +298,64 @@ export function buildAlternativesPages(
           "",
           ...(slug
             ? [
+                "## Benchmark scores",
+                "",
+                ...(report?.rows.flatMap((row) => {
+                  const { score, values, project, compatibility } =
+                    guideScore(row);
+                  return [
+                    "### " + link(row.app, url("/apps/store/" + row.id + "/")),
+                    "",
+                    ...[score, ...values].map((value, i) => {
+                      const label =
+                        i === 0 ? "Overall" : benchmarkFields[i - 1];
+                      const grade =
+                        value === null
+                          ? "Unscored"
+                          : (i === 4 && project
+                              ? project.grade
+                              : letterGrade(value)) +
+                            " · " +
+                            display(value) +
+                            "/100";
+                      return "- " + label + " · " + grade;
+                    }),
+                    "- Core features · " +
+                      row.supported +
+                      " supported, " +
+                      row.partial +
+                      " partial, " +
+                      row.missing +
+                      " missing, " +
+                      row.unknown +
+                      " unverified",
+                    ...(compatibility
+                      ? [
+                          "- " +
+                            compatibility.label +
+                            " · " +
+                            compatibility.passed +
+                            "/" +
+                            compatibility.total,
+                        ]
+                      : []),
+                    ...(row.reports
+                      ? [
+                          "- User sentiment · " +
+                            row.reports +
+                            " scored reports",
+                        ]
+                      : []),
+                    "",
+                  ];
+                }) ?? []),
+                link(
+                  benchmarkMethodology.title,
+                  url(benchmarkMethodology.path),
+                ) +
+                  " · " +
+                  link(benchmarkIndex.title, url(benchmarkIndex.path)),
+                "",
                 "## Interface comparison",
                 "",
                 ...(decision
@@ -457,6 +538,28 @@ export function buildAlternativesPages(
                     ]
                   : []),
                 ...performance(slug, names, fieldwork?.trial),
+                ...(fieldwork?.additionalTrials ?? []).flatMap((t) =>
+                  performance(
+                    slug,
+                    t.runs.map((r) => r.app),
+                    t,
+                  ),
+                ),
+                ...(path === codingStudy.path
+                  ? [
+                      "## " + codingStudy.title,
+                      "",
+                      "Both clients preserved the existing files after a failed CSV edit and applied the same fix on retry. A script supplied the tool calls and the solution, so the test measures recovery and file preservation.",
+                      "",
+                      link(
+                        "Recovery trials",
+                        evidence("coding-tools/controls"),
+                      ),
+                      link("OpenCode", url("/apps/store/opencode/")),
+                      link("T3 Code", url("/apps/store/t3/")),
+                      "",
+                    ]
+                  : []),
               ]
             : []),
           ...(guide?.slug === "tldraw"
@@ -522,6 +625,15 @@ export function buildAlternativesPages(
                           evidence("psd-import/compositor"),
                         ),
                         "",
+                        "Three 32-bit files needed tone mapping and an artboard produced different image sizes. The standalone Compositor decoder read 23 of 26 files.",
+                        link(
+                          "Per-file data (CSV)",
+                          url("/store-preview/samples/psd/results.csv"),
+                        ),
+                        link(
+                          "Reproduction instructions",
+                          evidence("psd-import"),
+                        ),
                         link("PSD import results", evidence("psd-import")),
                         link(
                           "Reopening in Photoshop",

@@ -15,6 +15,7 @@ import {
 import { loadSiteContentFromDisk } from "../lib/site-content-node";
 import { inventoryPublicAssets } from "../nitro.config";
 import { DOCS_LOCALES, sitePathForLocale } from "./components/docs-locale";
+import { alternatives } from "./components/store-site/store-alternatives-data";
 import {
   appDescriptions,
   appHighlights,
@@ -47,73 +48,62 @@ describe("docs agent web generation", () => {
     pages = buildAgentWebPages(rootDir);
   }, AGENT_WEB_GENERATION_TIMEOUT_MS);
 
-  it("links every ranked app to one benchmark and its comparison guide", () => {
+  // oracle-change: Each comparison has one canonical page for the article and its benchmark results.
+  it("publishes one guide per comparison and links every score from the benchmark index", () => {
     const byPath = new Map(pages.map((page) => [page.path, page]));
     const index = byPath.get("/oss-benchmarks/")?.markdown;
-    const rows = benchmarkRows();
-    const pilot = "/oss-benchmarks/opencode-vs-t3-code/";
-    const benchmarks = pages.filter((p) =>
-      p.path.startsWith("/oss-benchmarks/"),
-    );
-    expect(benchmarks).toHaveLength(rows.length + 3);
-    for (const { id, slug, app } of rows) {
-      const segment =
-        id === "code-server"
-          ? "vs-code-oss"
-          : id === "photocraft"
-            ? "photoshop"
-            : id;
-      const path = `/oss-benchmarks/${segment}/`;
-      const page = byPath.get(path);
-      expect(index).toContain(`](${path})`);
-      expect(page?.title).toContain(app);
-      expect(page?.markdown).toContain(`](/apps/alternatives/${slug}/)`);
-      expect(byPath.get(`/apps/alternatives/${slug}/`)?.markdown).toContain(
-        `](${path})`,
-      );
-      expect(page?.markdown).toContain("](/oss-benchmarks/)");
-      expect(page?.markdown).toContain("](/oss-benchmarks/methodology/)");
-    }
-    // oracle-change: Markdown must use the same edition and metric eligibility as the hub.
-    for (const row of rows) {
-      const segment =
-        row.id === "code-server"
-          ? "vs-code-oss"
-          : row.id === "photocraft"
-            ? "photoshop"
-            : row.id;
-      const markdown = byPath.get(`/oss-benchmarks/${segment}/`)?.markdown;
-      expect(markdown?.includes("- Performance · ")).toBe(
-        row.performance !== null,
+    expect(
+      pages
+        .filter((p) => p.path.startsWith("/oss-benchmarks/"))
+        .map((p) => p.path)
+        .sort(),
+    ).toEqual(["/oss-benchmarks/", "/oss-benchmarks/methodology/"]);
+    for (const { path } of alternatives) {
+      expect(index).toContain("](" + path + ")");
+      const markdown = byPath.get(path)?.markdown;
+      expect(markdown).toContain("## Benchmark scores");
+      expect(markdown).toContain("](" + SITE_URL + "/oss-benchmarks/)");
+      expect(markdown).toContain(
+        "](" + SITE_URL + "/oss-benchmarks/methodology/)",
       );
     }
-    expect(byPath.get(pilot)?.markdown).not.toContain("Startup trials");
-    expect(byPath.get(pilot)?.markdown).toContain("Recovery trials");
-    expect(index).toContain(`](${pilot})`);
-    expect(byPath.get(pilot)?.title).toBe("OpenCode vs. T3 Code benchmarks");
+    for (const { id, slug, app, performance } of benchmarkRows()) {
+      const path = "/apps/alternatives/" + slug + "/";
+      expect(index).toContain("(" + path + "#score-" + id + ")");
+      const scores = byPath
+        .get(path)
+        ?.markdown?.split("### [" + app + "](")[1]
+        ?.split("### ")[0];
+      expect(scores).toContain("- Overall · ");
+      expect(scores?.includes("- Performance · Unscored")).toBe(
+        performance === null,
+      );
+    }
+    const pilot = "/apps/alternatives/conductor/";
+    expect(index).toContain("](" + pilot + "#opencode-vs-t3-code)");
     expect(byPath.get(pilot)?.markdown).toContain(
-      "](/oss-benchmarks/opencode/)",
+      "coding-tools/controls/README.md",
     );
-    expect(byPath.get("/oss-benchmarks/opencode/")?.markdown).toContain(
-      `](${pilot})`,
-    );
+    expect(byPath.get(pilot)?.markdown).toContain("OpenCode");
   });
 
   it("connects the benchmark index to the Photoshop study and its data", () => {
     const byPath = new Map(pages.map((page) => [page.path, page]));
     expect(byPath.get("/oss-benchmarks/")?.markdown).toContain(
-      "/oss-benchmarks/photoshop/",
+      "/apps/alternatives/photoshop/",
     );
-    const study = byPath.get("/oss-benchmarks/photoshop/")?.markdown;
+    const study = byPath.get("/apps/alternatives/photoshop/")?.markdown;
     const methods = "/oss-benchmarks/methodology/";
     expect(byPath.get("/oss-benchmarks/")?.markdown).toContain(methods);
     expect(study).toContain(methods);
     expect(study).not.toMatch(/5\.59 seconds|1\.42 seconds/);
-    expect(study).toContain("12 matched Photoshop exactly");
+    expect(study).toContain("12 pixel-perfect matches");
     expect(byPath.get(methods)?.markdown).toContain(
       "scripts/store-evidence/psd-import/README.md",
     );
-    expect(study).toContain("/apps/alternatives/photoshop/");
+    expect(byPath.get(methods)?.markdown).toContain(
+      "/apps/alternatives/photoshop/",
+    );
     expect(study).toContain("/store-preview/samples/psd/results.csv");
   });
   it(
@@ -437,6 +427,13 @@ describe("docs agent web generation", () => {
     "prerenders every published canonical site content sitemap page",
     () => {
       const prerenderPaths = new Set(buildPrerenderPaths());
+      for (const { path } of alternatives)
+        expect(prerenderPaths.has(path)).toBe(true);
+      expect(
+        [...prerenderPaths].filter((path) =>
+          path.startsWith("/oss-benchmarks/"),
+        ),
+      ).toHaveLength(2);
       for (const page of pages.filter((p) =>
         p.path.startsWith("/oss-benchmarks/"),
       ))

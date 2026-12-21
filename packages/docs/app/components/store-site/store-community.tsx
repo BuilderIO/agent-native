@@ -2,6 +2,7 @@ import counts from "../../../scripts/store-evidence/community/december/counts.js
 import {
   communitySample,
   communityScore,
+  benchmarkFeedback,
   directory,
 } from "./store-community-data";
 import { DataDate } from "./store-data-date";
@@ -90,7 +91,7 @@ export function CommunityReports({ app }: { app: string }) {
             >
               <h3 className="mt-0 mb-3 flex items-center justify-between gap-2 text-base font-medium">
                 <EditorLabel name={name} />
-                <Grade value={communityScore(sources).score} />
+                <Grade value={benchmarkFeedback(sources).score} />
               </h3>
               <PooledBreakdown sources={sources} />
               {sources.length > 0 && (

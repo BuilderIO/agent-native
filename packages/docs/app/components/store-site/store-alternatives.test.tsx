@@ -538,7 +538,15 @@ it("gives every English comparison a table and sourced questions that start clos
       "questions",
     ];
     // oracle-change: Untimed checks retain evidence without a performance anchor or score.
-    const timed = hasGuideTimings(page.fieldwork?.trial) || slug === "vs-code";
+    // oracle-change: A separate pair can have verified tasks even when the full matrix has no times.
+    const timed =
+      hasGuideTimings(page.fieldwork?.trial) ||
+      page.fieldwork?.additionalTrials?.some(hasGuideTimings) === true ||
+      slug === "vs-code";
+    expect(page.scores?.length).toBeGreaterThan(0);
+    for (const row of page.scores ?? []) {
+      expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
+    }
     if (timed) ids.splice(2, 0, "performance");
     expect(html.includes('id="performance"')).toBe(timed);
     expect(html).not.toMatch(/5\.59 seconds|1\.42 seconds/);

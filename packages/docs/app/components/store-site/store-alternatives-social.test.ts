@@ -8,7 +8,6 @@ import {
   benchmarkIndex,
   benchmarkMethodology,
   benchmarkMeta,
-  benchmarkPairs,
 } from "./benchmark-pages";
 import { alternatives } from "./store-alternatives-data";
 
@@ -60,6 +59,12 @@ it("shares the right large card without duplicating the root canonical or Open G
     expectSocialCard(image);
     const canonical = site + canonicalPathForPath(pathname);
     expect(canonical).toBe(site + pathname);
+    expect(head).toContainEqual({
+      tagName: "link",
+      rel: "alternate",
+      type: "text/markdown",
+      href: canonical.slice(0, -1) + ".md",
+    });
     expect(head.some((tag) => "rel" in tag && tag.rel === "canonical")).toBe(
       false,
     );
@@ -129,15 +134,12 @@ it("shares the right large card without duplicating the root canonical or Open G
   );
 });
 
-it("shares a unique large card for every benchmark article, the index and the methodology", () => {
+// oracle-change: Individual studies use the comparison guide cards verified above.
+it("shares distinct cards for the benchmark index and methodology", () => {
   const images = new Set<string>();
-  for (const page of [
-    benchmarkIndex,
-    benchmarkMethodology,
-    ...benchmarkPairs,
-  ]) {
+  for (const page of [benchmarkIndex, benchmarkMethodology]) {
     const app = page.path.split("/")[2];
-    const meta = benchmarkMeta("id" in page ? undefined : page);
+    const meta = benchmarkMeta(page);
     const tags = meta({
       loaderData: true,
       params: { app },
@@ -169,5 +171,5 @@ it("shares a unique large card for every benchmark article, the index and the me
     expectSocialCard(image);
     images.add(image);
   }
-  expect(images.size).toBe(benchmarkPairs.length + 2);
+  expect(images.size).toBe(2);
 });

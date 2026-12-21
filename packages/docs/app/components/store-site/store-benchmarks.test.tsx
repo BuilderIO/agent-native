@@ -5,10 +5,13 @@ import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
-import { benchmarkDetail } from "../../lib/store-benchmark-detail.server";
 import { benchmarkRows } from "../../lib/store-report.server";
-import { StoreBenchmarkDetail } from "./store-benchmark-detail";
+import { loader } from "../../routes/apps.alternatives.$slug";
+import { StoreAlternatives } from "./store-alternatives";
+import { alternatives } from "./store-alternatives-data";
+import { StoreBenchmarkMethodology } from "./store-benchmark-methodology";
 import { StoreBenchmarks } from "./store-benchmarks";
+import { openPencilSlides } from "./store-design-comparisons";
 
 afterEach(() => {
   cleanup();
@@ -23,7 +26,16 @@ function show(page: React.ReactElement) {
   );
 }
 
-// oracle-change: Both chart and ranking now link to full studies instead of expanding hash targets.
+async function showGuide(slug: string) {
+  const request = new Request(
+    "https://www.agent-native.com/apps/alternatives/" + slug + "/",
+  );
+  const page = await loader({ params: { slug }, request });
+  if (!("title" in page)) throw Error("Missing comparison: " + slug);
+  return show(<StoreAlternatives page={page} />);
+}
+
+// oracle-change: Both chart and ranking link to the measured app within a single comparison guide.
 it.each([390, 1440])(
   "links each bar and row directly to its study at %ipx",
   (width) => {
@@ -44,14 +56,18 @@ it.each([390, 1440])(
       [
         /^VS Code \(OSS\) · /,
         /^VS Code \(OSS\), /,
-        "/oss-benchmarks/vs-code-oss/",
+        "/apps/alternatives/vs-code/#score-code-server",
       ],
       [
         /^PhotoCraft · /,
         /^PhotoCraft, Adobe Photoshop, Score /,
-        "/oss-benchmarks/photoshop/",
+        "/apps/alternatives/photoshop/#score-photocraft",
       ],
-      [/^FigCraft · /, /^FigCraft, /, "/oss-benchmarks/figcraft/"],
+      [
+        /^FigCraft · /,
+        /^FigCraft, /,
+        "/apps/alternatives/figma/#score-figcraft",
+      ],
     ] as const) {
       for (const name of [bar, row]) {
         const link = view.getByRole("link", { name });
@@ -68,7 +84,29 @@ it.each([390, 1440])(
   },
 );
 
-// oracle-change: Category filters narrow the chart and rows. The studies have their own pages.
+it("links to every guide, including comparisons outside the ranked sample", () => {
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const guides = view.getByRole("navigation", {
+    name: "All comparison guides",
+  });
+  for (const guide of alternatives)
+    expect(guides.querySelector(`a[href="${guide.path}"]`)?.textContent).toBe(
+      guide.name,
+    );
+});
+it("links from the methodology directly to each merged study and the evidence section", () => {
+  const view = show(<StoreBenchmarkMethodology />);
+  for (const [name, href] of [
+    [
+      "OpenCode vs. T3 Code",
+      "/apps/alternatives/conductor/#opencode-vs-t3-code",
+    ],
+    ["Photoshop study", "/apps/alternatives/photoshop/"],
+    ["File test criteria", "/oss-benchmarks/methodology/#evidence"],
+  ] as const)
+    expect(view.getByRole("link", { name }).getAttribute("href")).toBe(href);
+});
+
 it("filters both rankings and links to the coding comparison and methodology", () => {
   const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
   expect(
@@ -79,7 +117,7 @@ it("filters both rankings and links to the coding comparison and methodology", (
     view
       .getByRole("link", { name: /OpenCode vs\. T3 Code/ })
       .getAttribute("href"),
-  ).toBe("/oss-benchmarks/opencode-vs-t3-code/");
+  ).toBe("/apps/alternatives/conductor/#opencode-vs-t3-code");
   expect(view.getAllByRole("link", { name: /^VS Code \(OSS\)/ })).toHaveLength(
     2,
   );
@@ -92,10 +130,8 @@ it("filters both rankings and links to the coding comparison and methodology", (
   expect(view.queryByRole("link", { name: /^GridCraft/ })).toBeNull();
 });
 
-it("opens the study on the layered photo and keeps the diagnostic and source data accessible", () => {
-  const detail = benchmarkDetail("photocraft");
-  if (!detail) throw Error("Missing PhotoCraft page");
-  const view = show(<StoreBenchmarkDetail detail={detail} />);
+it("opens the study on the layered photo and keeps the diagnostic and source data accessible", async () => {
+  const view = await showGuide("photoshop");
   // oracle-change: Show the edited community artwork before synthetic fixtures.
   expect(
     view.container.querySelector("#psd-reeds")?.getAttribute("aria-pressed"),
@@ -160,7 +196,15 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   for (const id of held) {
     const row = rows.find((entry) => entry.id === id);
     expect(row?.performance).toBeNull();
-    expect(row?.reading).toBeFalsy();
+    // oracle-change: The Store build of WordCraft now has a measured save time but no matched speed grade.
+    expect(row?.reading).toEqual(
+      id === "wordcraft"
+        ? {
+            task: "Save the edited DOCX",
+            time: "238.64 ms",
+          }
+        : undefined,
+    );
   }
   const view = show(<StoreBenchmarks rows={rows} />);
   const weights = () =>
@@ -202,19 +246,15 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(score("GridCraft")).toBe(gridScore);
 });
 
-it("switches OpenPencil screenshots, captions and full-size links together", () => {
-  const detail = benchmarkDetail("openpencil");
-  if (detail?.kind !== "pair") throw Error("Missing OpenPencil report");
-  const slides = detail.images.at(1)?.slides ?? [];
+it("switches OpenPencil screenshots, captions and full-size links together", async () => {
+  const slides = openPencilSlides;
   const next = slides.at(1);
   if (!next) throw Error("Missing the second OpenPencil screenshot");
   expect(slides.length).toBeGreaterThanOrEqual(3);
-  const view = show(<StoreBenchmarkDetail detail={detail} />);
-  const gallery = view.container.querySelector(
-    "#interfaces figure:nth-of-type(2)",
-  );
-  if (!gallery) throw Error("Missing screenshot gallery");
+  const view = await showGuide("figma");
   const button = view.getByRole("button", { name: next.alt });
+  const gallery = button.closest("figure");
+  if (!gallery) throw Error("Missing screenshot gallery");
   expect(gallery.querySelector("a")?.getAttribute("href")).toBe(
     slides.at(0)?.src,
   );

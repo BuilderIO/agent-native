@@ -2,7 +2,7 @@
 export const documentChoices = {
   word: {
     title: "WordCraft vs Microsoft Word", // i18n-ignore: English editorial edition only.
-    lead: "WordCraft is a free, open-source alternative to Microsoft Word for writing reports and sending them as PDFs. If three people need to edit one live document, or a client needs every tracked change back in Word, keep that file in Word.",
+    lead: "Use WordCraft to write reports, review comments and send a finished PDF. If three people need to edit one live document, or a client needs every tracked change back in Word, keep that file in Word.",
     prompt:
       "Before I send a draft, list unresolved comments and jump to each one when I click it.",
     columns: ["WordCraft", "Microsoft Word"],

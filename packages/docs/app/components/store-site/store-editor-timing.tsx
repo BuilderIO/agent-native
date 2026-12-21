@@ -1,9 +1,10 @@
 import { IconChevronDown } from "@tabler/icons-react";
-import type { ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
 import { EditorOpen } from "./store-editor-open";
+import { ExpandRows } from "./store-expand-rows";
 import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
 import {
@@ -18,70 +19,88 @@ import { evidenceUrl } from "./store-photo-report-data";
 
 type Row = { task: string; values: number[]; image?: string; names?: string[] };
 export function TimingChart({ names, rows }: { names: string[]; rows: Row[] }) {
+  const [expanded, setExpanded] = useState(false);
+  const id = useId();
   const max = Math.max(...rows.flatMap((row) => row.values));
   return (
     <figure className="m-0">
       <figcaption className="mb-3 text-sm text-[var(--b-text-secondary)]">
         {article.median}
       </figcaption>
-      {rows.map(({ task, values, image, names: editors = names }) => (
-        <div
-          key={task}
-          className="grid items-center gap-2 border-t border-[var(--b-border-subtle)] py-3 md:grid-cols-[14rem_1fr]"
-        >
-          <span className="flex items-center gap-3">
-            {image && (
-              <a href={image} className="group relative shrink-0">
-                <img
-                  decoding="async"
-                  loading="lazy"
-                  className="size-12 rounded-md bg-white/5 object-contain"
-                  src={image}
-                  alt={"View " + task + " file preview"}
-                />
-                <img
-                  decoding="async"
-                  loading="lazy"
-                  aria-hidden
-                  alt=""
-                  src={image}
-                  className="pointer-events-none absolute bottom-full start-0 z-20 mb-1 hidden w-56 max-w-none rounded-lg bg-black shadow-xl group-hover:block group-focus-visible:block"
-                />
-              </a>
-            )}
-            {task}
-          </span>
-          <div className="space-y-2">
-            {values.map((value, i) => (
-              <div
-                key={editors[i]}
-                className="grid grid-cols-[minmax(0,40%)_1fr_5rem] items-center gap-2 text-xs tabular-nums sm:grid-cols-[11rem_1fr_5.5rem] sm:text-sm"
-              >
-                <EditorLabel
-                  compact="inline"
-                  name={measurement(editors[i], task)}
-                />
-                <div className="h-3 rounded-sm bg-white/5">
-                  <div
-                    className={
-                      "h-full rounded-sm " +
-                      ["bg-sky-300", "bg-violet-300", "bg-amber-200"][
-                        names.indexOf(measurement(editors[i], task))
-                      ]
-                    }
-                    style={{ width: (100 * value) / max + "%" }}
+      <div id={id}>
+        {rows.map(({ task, values, image, names: editors = names }, index) => (
+          <div
+            key={task}
+            hidden={!expanded && index >= 3}
+            className="grid items-center gap-2 border-t border-[var(--b-border-subtle)] py-3 md:grid-cols-[14rem_1fr]"
+          >
+            <span className="flex items-center gap-3">
+              {image && (
+                <a href={image} className="group relative shrink-0">
+                  <img
+                    decoding="async"
+                    loading="lazy"
+                    className="size-12 rounded-md bg-white/5 object-contain"
+                    src={image}
+                    alt={"View " + task + " file preview"}
                   />
+                  <img
+                    decoding="async"
+                    loading="lazy"
+                    aria-hidden
+                    alt=""
+                    src={image}
+                    className="pointer-events-none absolute bottom-full start-0 z-20 mb-1 hidden w-56 max-w-none rounded-lg bg-black shadow-xl group-hover:block group-focus-visible:block"
+                  />
+                </a>
+              )}
+              {task}
+            </span>
+            <div className="space-y-2">
+              {values.map((value, i) => (
+                <div
+                  key={editors[i]}
+                  className="grid grid-cols-[minmax(0,40%)_1fr_5rem] items-center gap-2 text-xs tabular-nums sm:grid-cols-[11rem_1fr_5.5rem] sm:text-sm"
+                >
+                  <EditorLabel
+                    compact="inline"
+                    name={measurement(editors[i], task)}
+                  />
+                  <div className="h-3 rounded-sm bg-white/5">
+                    <div
+                      className={
+                        "h-full rounded-sm " +
+                        [
+                          "bg-sky-300",
+                          "bg-emerald-300",
+                          "bg-amber-200",
+                          "bg-violet-300",
+                          "bg-rose-300",
+                        ][names.indexOf(measurement(editors[i], task))]
+                      }
+                      style={{ width: (100 * value) / max + "%" }}
+                    />
+                  </div>
+                  <span className="text-end">{formatDuration(value)}</span>
                 </div>
-                <span className="text-end">{formatDuration(value)}</span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
+      <ExpandRows
+        expanded={expanded}
+        onToggle={() => setExpanded(!expanded)}
+        target={id}
+        count={rows.length}
+        limit={3}
+        noun="tasks"
+      />
     </figure>
   );
 }
 export function TimingSection({
+  id = "performance",
   heading = article.performance,
   score,
   summary,
@@ -89,6 +108,7 @@ export function TimingSection({
   more,
   method,
 }: {
+  id?: string;
   heading?: string;
   score?: number | null | undefined;
   summary: string;
@@ -98,7 +118,7 @@ export function TimingSection({
 }) {
   return (
     <section
-      id="performance"
+      id={id}
       className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-7"
     >
       <div className="flex items-baseline justify-between gap-3">

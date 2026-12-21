@@ -5,8 +5,9 @@ import { GridInner, PageSection } from "../website-redesign/page-grid";
 import {
   benchmarkIndex,
   benchmarkMethodology,
-  benchmarkPath,
+  codingStudy,
 } from "./benchmark-pages";
+import { alternatives, alternativesPath } from "./store-alternatives-data";
 import { fileResult } from "./store-benchmark-compatibility";
 import { Ranking, type RankingRows } from "./store-benchmark-ranking";
 import { StoreDisclaimer } from "./store-parts";
@@ -19,7 +20,6 @@ const copy = {
   methodology: "How we score apps",
   resources: "Further reading",
   guides: "All comparison guides",
-  coding: "OpenCode vs. T3 Code",
   methods: "Test files and scoring criteria",
   filterCategoryGroup: "Filter benchmarks by category",
   catAll: "All",
@@ -35,6 +35,10 @@ const categoryOptions: { id: CategoryId; textKey: keyof typeof copy }[] = [
   { id: "office", textKey: "catOffice" },
   { id: "data", textKey: "catData" },
 ];
+
+const guides = [...alternatives].sort((a, b) =>
+  a.name.localeCompare(b.name, "en"),
+);
 
 const pillBase =
   "cursor-pointer border-b-2 border-transparent py-2 text-sm font-medium text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)] aria-pressed:border-current aria-pressed:text-[var(--b-text-primary)]";
@@ -86,13 +90,35 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
           <section className="border-t border-[var(--b-border-subtle)] pt-6">
             <h2 className="m-0 text-xl font-medium">{copy.resources}</h2>
             <nav className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm [&_a]:underline! [&_a]:underline-offset-4">
-              <Link to={path("/apps/alternatives/")}>{copy.guides}</Link>
               <Link to={path(benchmarkMethodology.path) + "#evidence"}>
                 {copy.methods}
               </Link>
               {(category === "all" || category === "editors") && (
-                <Link to={path(benchmarkPath("t3-code"))}>{copy.coding}</Link>
+                <Link to={path(codingStudy.path) + codingStudy.hash}>
+                  {codingStudy.title}
+                </Link>
               )}
+            </nav>
+          </section>
+          <section className="border-t border-[var(--b-border-subtle)] pt-6">
+            <h2 className="m-0 text-xl font-medium">
+              <Link to={path(alternativesPath)} className="hover:underline">
+                {copy.guides}
+              </Link>
+            </h2>
+            <nav
+              aria-label={copy.guides}
+              className="mt-5 columns-2 gap-x-6 text-sm sm:columns-3 lg:columns-4"
+            >
+              {guides.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  to={path(guide.path)}
+                  className="block break-inside-avoid py-2 [overflow-wrap:anywhere] hover:underline"
+                >
+                  {guide.name}
+                </Link>
+              ))}
             </nav>
           </section>
           <StoreDisclaimer />

@@ -45,6 +45,7 @@ export type Feedback = {
 export type Fieldwork = {
   grid?: FeatureGrid;
   trial?: Trial;
+  additionalTrials?: Trial[];
   feedback?: Feedback[];
 };
 
@@ -130,11 +131,54 @@ function sampleCount({ ms, attempts }: Measurement) {
     : [ms.length, copy.of, attempts, copy.validated].join(" ");
 }
 
+export function MeasurementsDownload({
+  fieldwork,
+  slug,
+}: {
+  fieldwork: Fieldwork;
+  slug: string;
+}) {
+  const data = [fieldwork.trial, ...(fieldwork.additionalTrials ?? [])].flatMap(
+    (trial) =>
+      trial?.runs.flatMap((run) =>
+        run.tasks
+          .filter(validSeries)
+          .flatMap(({ task, ms }) =>
+            ms.map((time, i) => [
+              trial.metric ?? copy.timing,
+              run.app,
+              task,
+              i + 1,
+              time,
+            ]),
+          ),
+      ) ?? [],
+  );
+  if (!data.length) return null;
+  const csv = [["Study", "App", "Task", "Observation", "Milliseconds"], ...data]
+    .map((row) =>
+      row
+        .map((value) => '"' + String(value).replaceAll('"', '""') + '"')
+        .join(","),
+    )
+    .join("\r\n");
+  return (
+    <a
+      download={slug + "-measurements.csv"}
+      href={"data:text/csv;charset=utf-8," + encodeURIComponent(csv)}
+    >
+      {copy.download} {data.length} {copy.csv}
+    </a>
+  );
+}
+
 export function WorkflowTrial({
+  id = "performance",
   score,
   trial,
   names,
 }: {
+  id?: string;
   trial: Trial;
   score?: number | null;
   names: readonly string[];
@@ -206,6 +250,7 @@ export function WorkflowTrial({
   );
   return (
     <TimingSection
+      id={id}
       score={score}
       heading={trial.metric ?? copy.timing}
       summary={
@@ -256,6 +301,8 @@ const copy = {
     "The totals include support requests. We exclude them from scores because support forums attract more complaints.",
   timing: "Performance comparison",
   details: "Test details",
+  download: "Download",
+  csv: "measurements (CSV)",
   matched:
     "These times cover only the steps shown. Small differences may reflect background activity.",
   extra: "These additional tasks lack matching runs across all apps.",

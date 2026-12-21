@@ -20,7 +20,7 @@ import { comparisonPage } from "../components/store-site/store-comparison";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
 import { localeAlternates } from "../lib/site-content-seo";
-import { storeFieldwork } from "../lib/store-fieldwork.server";
+import { guideScores } from "../lib/store-report.server";
 import { SITE_URL, storeSocialImageMeta, withDefaultSocialImage } from "../seo";
 
 export async function loader({
@@ -35,9 +35,11 @@ export async function loader({
     return data(null, { status: 404 });
   const messages = await loadDocsMessages(locale);
   if (!messages) throw new Error("Missing catalog for " + locale);
+  const report = guide && locale === "en-US" ? guideScores(guide) : undefined;
   return {
     ...comparisonPage(locale, messages, guide),
-    fieldwork: storeFieldwork(locale, guide?.slug),
+    fieldwork: report?.fieldwork,
+    scores: report?.rows,
   };
 }
 

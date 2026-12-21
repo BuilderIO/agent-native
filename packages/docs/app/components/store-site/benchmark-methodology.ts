@@ -1,7 +1,7 @@
 import {
   benchmarkIndex,
   benchmarkMethodology,
-  photoshopStudy,
+  codingStudy,
 } from "./benchmark-pages";
 
 const docs =
@@ -109,7 +109,7 @@ export const methodSections: MethodSection[] = [
         explanation:
           "We scripted Photoshop and drove PhotoCraft in a browser. Both opened 26 PSDs. Three needed tone mapping and one exported at different dimensions. Of 22 comparable pairs, 12 matched exactly on black and white backgrounds. With a tolerance of eight levels per color channel, 17 passed. A small patch can change the design even when most pixels match.",
         sources: [
-          ["Photoshop study", photoshopStudy.path],
+          ["Photoshop study", "/apps/alternatives/photoshop/"],
           ["PSD protocol", evidence + "psd-import/README.md"],
           ["Pixel comparison code", evidence + "psd-import/compare.py"],
         ],
@@ -117,7 +117,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Grade Figma imports",
         explanation:
-          "FigCraft and OpenPencil opened all 25 public Figma files. We could compare 21 nonblank designs to embedded previews at the same crop and scale. Three files lacked previews and another had no page content. We count a pixel as different if any RGB channel shifts by more than 16 levels out of 255. A file passes if at most 5% of its pixels differ. The grade is 100 × passes ÷ 21, rounded to the nearest integer. These cutoffs allow for small rendering differences. A stale preview or a missing font can still affect this visual check.",
+          "FigCraft and OpenPencil opened all 25 public Figma files. We could compare 21 nonblank designs to embedded previews at the same crop and scale. Three files lacked previews and another had no page content. We count a pixel as different if any RGB channel shifts by more than 16 levels out of 255. A file passes if at most 5% of its pixels differ. The grade is 100 × passes ÷ 21, rounded to one decimal place. These cutoffs allow for small rendering differences. A stale preview or a missing font can still affect this visual check.",
         sources: [
           ["Design files", evidence + "fig-files/manifest.json"],
           ["Rendering protocol", evidence + "fig-files/README.md"],
@@ -142,6 +142,7 @@ export const methodSections: MethodSection[] = [
         explanation:
           "We gave OpenCode and T3 Code the same scripted tool calls, including a failed edit and its repair. We checked that each client fixed the CSV export and preserved an existing filename and an untracked note. The script supplied the solution, so this test tells us how the clients handle errors.",
         sources: [
+          [codingStudy.title, codingStudy.path + codingStudy.hash],
           ["Recovery checks", evidence + "coding-tools/controls/README.md"],
         ],
       },
@@ -154,18 +155,18 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Coverage depends on the job",
         explanation:
-          "The ranking covers selected comparisons. Each original has its own task list, so compare alternatives for the same job first. Guides skip unverified features and give additional features 25% of the grade when available. A starts at 90%, B at 75%, C at 50% and D falls below 50%. The ranking counts all eligible core tasks.",
+          "The ranking covers selected comparisons. Each guide uses the default weights above. Changing the weights updates the rankings only. Each original has its own task list, so compare alternatives for the same job first.",
         sources: [
-          ["Guide grading code", components + "store-quick-review.tsx"],
+          ["Guide grading code", components + "store-guide-scores.tsx"],
           ["Comparison guides", "/apps/alternatives/"],
         ],
       },
       {
-        topic: "Different evidence thresholds",
+        topic: "Feature coverage grades",
         explanation:
-          "A guide can show sentiment with 20 reports outside support forums if those reports make up at least half the sample. The ranking requires the larger sample per source. We compare task times only within a matched group. Each file format has its own pass criteria.",
+          "The feature grade beside each app in Pricing and feature coverage skips unverified features. When we can compare additional features, they count for 25% of that grade. The overall score uses the core feature checks above.",
         sources: [
-          ["Guide sentiment rules", components + "store-community-data.ts"],
+          ["Feature grading code", components + "store-quick-review.tsx"],
         ],
       },
     ],

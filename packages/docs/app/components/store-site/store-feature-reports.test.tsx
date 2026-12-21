@@ -11,7 +11,7 @@ import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import designImports from "../../../scripts/store-evidence/fig-import/results.json";
 import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
 import { alternatives } from "./store-alternatives-data";
-import { BoardSamples } from "./store-editor-timing";
+import { TimingChart, BoardSamples } from "./store-editor-timing";
 import { groupReport } from "./store-group-report-data";
 import { FeatureReport } from "./store-photo-report";
 import { featureReport as scoreGrid } from "./store-photo-report-data";
@@ -565,7 +565,8 @@ it("links each PhotoCraft assessment to its evidence and keeps forum sentiment s
       "#reports",
     ]),
   );
-  expect(view.getByText("55/100")).toBeTruthy();
+  // oracle-change: Only the 77 Reddit reports clear the per-source minimum for PhotoCraft.
+  expect(view.getByText("51/100")).toBeTruthy();
   // oracle-change: Use the common rubric when only one alternative has an extended checklist.
   expect(
     view.getByText("Grading & pricing").closest("details")?.textContent,
@@ -712,15 +713,15 @@ it("reopens the PSD sample shared from a clean page and tracks later links", asy
   const { PsdFidelity } = await import("./store-file-fidelity");
   const previous = location.href;
   try {
-    history.replaceState(null, "", "/oss-benchmarks/photoshop/");
-    const gallery = render(<PsdFidelity study />);
+    history.replaceState(null, "", "/apps/alternatives/photoshop/");
+    const gallery = render(<PsdFidelity />);
     // oracle-change: The separate diagnostic disclosure opens on a deep link.
     fireEvent.click(gallery.getByText("Layer and effect tests"));
     fireEvent.click(gallery.getByRole("button", { name: "Patterns" }));
     expect(location.hash).toBe("#psd-patterns");
     gallery.unmount();
 
-    const reopened = render(<PsdFidelity study />);
+    const reopened = render(<PsdFidelity />);
     expect(
       reopened.getByText("Layer and effect tests").closest("details")?.open,
     ).toBe(true);
@@ -737,4 +738,52 @@ it("reopens the PSD sample shared from a clean page and tracks later links", asy
   } finally {
     history.replaceState(null, "", previous);
   }
+});
+
+it("keeps extra Word checks in the same matrix and filters across collapsed rows", async () => {
+  const { storeFieldwork } = await import("../../lib/store-fieldwork.server");
+  const grid = storeFieldwork("en-US", "word")?.grid;
+  ok(grid);
+  const view = render(<FeatureReport slug="word" grid={grid} />);
+  const visible = () =>
+    Array.from(
+      view.container.querySelectorAll("tbody tr[id]:not([hidden]) th"),
+    );
+  expect(visible()).toHaveLength(7);
+  const toggle = view.getByRole("button", {
+    name: "Show all 19 features · 12 more",
+  });
+  fireEvent.click(toggle);
+  expect(visible()).toHaveLength(19);
+  expect(toggle.getAttribute("aria-expanded")).toBe("true");
+  fireEvent.click(toggle);
+  const filter = view.getByRole("checkbox", { name: /Show differences only/ });
+  fireEvent.click(filter);
+  expect(visible()).toHaveLength(6);
+  expect(
+    visible().some((cell) =>
+      cell.parentElement?.id.startsWith("matrix-extra-"),
+    ),
+  ).toBe(true);
+  fireEvent.click(filter);
+  expect(visible()).toHaveLength(7);
+});
+
+it("keeps performance observations in the page when readers collapse longer charts", () => {
+  const rows = Array.from({ length: 5 }, (_, i) => ({
+    task: "Task " + (i + 1),
+    values: [10 + i, 20 + i],
+  }));
+  const view = render(
+    <TimingChart rows={rows} names={["WordCraft", "Microsoft Word"]} />,
+  );
+  const toggle = view.getByRole("button", {
+    name: "Show all 5 tasks · 2 more",
+  });
+  const last = view.getByText("Task 5").parentElement;
+  expect(last?.hidden).toBe(true);
+  fireEvent.click(toggle);
+  expect(last?.hidden).toBe(false);
+  fireEvent.click(toggle);
+  expect(last?.hidden).toBe(true);
 });

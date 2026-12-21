@@ -199,11 +199,11 @@ const groups = {
 };
 
 // Both editions use the same fieldwork snapshot for scores and observations.
-export function benchmarkGuide(guide: Comparison) {
-  const category = Object.entries(groups).find(([, slugs]) =>
-    slugs.includes(guide.slug),
-  )?.[0];
-  if (!category) return undefined;
+export function guideScores(guide: Comparison) {
+  const category =
+    Object.entries(groups).find(([, slugs]) =>
+      slugs.includes(guide.slug),
+    )?.[0] ?? "other";
   const { comparison, products, fieldwork, grid, original } = readGuide(guide);
   const trial = fieldwork?.trial;
   const ratios = speedRatios(grid.apps, trial, guide.slug);
@@ -213,7 +213,7 @@ export function benchmarkGuide(guide: Comparison) {
     const app = guide.apps.find(
       (a) => a.name === row.app || a.name === row.app + " Browser",
     );
-    if (!app || app.id === "univer" || app.id === "openslide") return [];
+    if (!app) return [];
     const sources = products[index]?.sources ?? [];
     const feedback = benchmarkFeedback(sources);
     return [
@@ -234,5 +234,10 @@ export function benchmarkGuide(guide: Comparison) {
 }
 
 export function benchmarkRows() {
-  return alternatives.flatMap((guide) => benchmarkGuide(guide)?.rows ?? []);
+  return alternatives.flatMap((guide) =>
+    guideScores(guide).rows.filter(
+      ({ category, id }) =>
+        category !== "other" && id !== "univer" && id !== "openslide",
+    ),
+  );
 }
