@@ -431,7 +431,7 @@ const article = {
   sentimentRule:
     "Sentiment · Positive reports earn one point and mixed reports earn half. We exclude support forums and require at least 20 other reports and at least half the sample from outside support forums. A dash means there’s too little evidence to grade.",
   editorSpeed:
-    "Performance · We compare four desktop editors on the first capture with readable text and the first visible edit. We leave the separate save and extension tests out of the grade.",
+    "Performance · We timed two separate tasks in four desktop editors. We measured how soon text appeared after launch and how soon an edit appeared in an already open file. We leave the separate save and extension tests out of the grade.",
   speed:
     "Performance · We grade at least two shared tasks with three or more runs each. We divide 100 by the median slowdown relative to each task’s fastest time.",
   observations: "View timings",

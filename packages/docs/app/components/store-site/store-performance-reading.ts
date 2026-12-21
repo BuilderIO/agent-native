@@ -126,11 +126,15 @@ export const textNavigation = {
   link: "Plain-text trials",
 };
 
+export const editorLaunchNote =
+  "We score the upper end of each launch range. Holding edit times fixed, other times within those ranges could put Lapce or Zed at B instead of A and CodeEdit at C instead of D. VS Code stays at D."; // i18n-ignore: English research article.
+
 export const desktopEditors = (
   ["VS Code", "Lapce", "CodeEdit", "Zed"] as const
 ).map((name) => {
   const key = name === "VS Code" ? "VS" : name;
   const runs = launches[name];
+  if (runs.length !== 8) throw new Error("Expected eight measured launches");
   return {
     name,
     edit: visible[key],

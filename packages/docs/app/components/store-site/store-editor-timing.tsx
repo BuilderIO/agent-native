@@ -429,7 +429,7 @@ const article = {
     "In a separate test, a VS Code extension opened a local file five times and inserted 55 characters in total. The timer stopped when the command finished, before checking the screen.",
   commandSource: "Large-file trials",
   pairSummary:
-    "The grade compares four desktop editors on an M2 Pro using the first capture with readable text and the first visible edit. Save times used different input methods, so they are shown separately.",
+    "We graded four desktop editors on two M2 Pro tasks. One measured when a sample YAML file became readable after launch. The other measured when an edit appeared in an already open lockfile of the same size. We left saves out of the grade because the input methods differed.",
   editorSummary:
     "In three desktop editors, we saw the **first typed character within 67 ms** in the median trial. CodeEdit took 131 ms. The character could appear between screenshots, so close results are hard to distinguish. The separate save test used a larger file on a different Mac.",
   visibleEdit: "First visible edit",
