@@ -91,6 +91,7 @@ function createLastmodLookup(rootDir: string): (filePath: string) => Date {
 }
 
 function siteGeneratorOptions(rootDir: string): AgentWebVitePluginOptions {
+  let pages: AgentWebPage[] | undefined;
   const { VITE_STORE_SITE } = loadEnv(
     process.env.NODE_ENV ?? "production",
     rootDir,
@@ -104,7 +105,7 @@ function siteGeneratorOptions(rootDir: string): AgentWebVitePluginOptions {
     siteUrl: SITE_URL,
     description:
       "Open source framework for building apps where AI agents and UI share one state model.",
-    pages: () => buildAgentWebPages(rootDir),
+    pages: () => (pages ??= buildAgentWebPages(rootDir)),
     sitemapGroup: sitemapGroupForPage,
     llmsTxtPages(pages) {
       const directories = [
@@ -215,9 +216,18 @@ function siteGeneratorOptions(rootDir: string): AgentWebVitePluginOptions {
 }
 
 export function sitemapPlugin(): Plugin {
-  return createAgentWebVitePlugin(
-    siteGeneratorOptions(path.resolve(__dirname, "..")),
-  ) as unknown as Plugin;
+  const options = siteGeneratorOptions(path.resolve(__dirname, ".."));
+  return {
+    ...(createAgentWebVitePlugin(options) as unknown as Plugin),
+    config() {
+      const pages =
+        typeof options.pages === "function" ? options.pages() : options.pages;
+      const paths = pages
+        .filter((page) => sitemapGroupForPage(page) === "en-us")
+        .map((page) => page.path);
+      return { define: { __SITE_PUBLIC_PATHS__: JSON.stringify(paths) } };
+    },
+  };
 }
 
 export function sitemapGroupForPage(page: AgentWebPage): string {

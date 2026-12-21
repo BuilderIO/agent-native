@@ -581,6 +581,22 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function Root() {
+  const { pathname } = useLocation();
+  const site = useRef<typeof import("./lib/site-analytics") | undefined>(
+    undefined,
+  );
+  useEffect(() => {
+    if (
+      import.meta.env.PROD &&
+      import.meta.env.VITE_SITE_POSTHOG_TOKEN &&
+      location.origin === SITE_URL
+    ) {
+      void import("./lib/site-analytics").then((analytics) => {
+        site.current = analytics;
+        analytics.trackSitePage();
+      });
+    }
+  }, [pathname]);
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -617,10 +633,10 @@ export default function Root() {
           sessionReplay: false,
           // Public pages: the slug is what its analytics report on.
           routeTemplates: false,
-          getDefaultProps: (_name, properties) => ({
-            ...properties,
-            app: "agent-native-docs",
-          }),
+          getDefaultProps: (name, properties) => {
+            if (name === "web_vitals") site.current?.reportVitals(properties);
+            return { ...properties, app: "agent-native-docs" };
+          },
         });
       },
     );
