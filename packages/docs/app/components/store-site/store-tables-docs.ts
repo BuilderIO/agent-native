@@ -299,7 +299,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       [
         "Hand off an editable deck",
         "Our exported titles and chart data stayed editable in a separate tool.",
-        "Each slide becomes an image in the PPTX. Recipients can’t edit its text.",
+        "Choose “Export as PPTX” for editable text. “Export as image PPTX” turns slides into pictures.",
         "Embed all characters in supported fonts if someone will edit the deck.",
       ],
     ],

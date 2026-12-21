@@ -86,6 +86,7 @@ const compatibility: Partial<Record<string, string>> = {
 function performance(slug: string, names: readonly string[], trial?: Trial) {
   const lines: string[] = [];
   const methods: string[] = [];
+  const singleApp = trial?.runs.length === 1;
   const row = (task: string, app: string, ms: number) =>
     `- ${task} · ${app} · ${time(ms)}`;
   if (trial && !hasGuideTimings(trial))
@@ -117,18 +118,18 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
         return [row(task, app, medianMs(ms)) + " · " + count];
       }),
     );
-    if (separate.length)
+    if (separate.length && !singleApp)
       lines.push(
         "",
         "These tasks were timed separately. Their results can’t be compared across apps.",
         "",
-        ...separate,
       );
+    lines.push(...separate);
     const missing = missingTimings(names, trial);
     if (missing.length)
       lines.push("", "No timing available for " + missing.join(", ") + ".");
     methods.push(
-      trial.summary,
+      ...(singleApp ? [] : [trial.summary]),
       trial.method,
       link("Methodology", trial.source),
     );
@@ -193,8 +194,9 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
   return [
     "## " + (trial?.metric ?? "Performance comparison"),
     "",
+    ...(singleApp ? [trial.summary, ""] : []),
     ...(lines.some((line) => line.startsWith("- "))
-      ? ["Median time · Lower is faster", ""]
+      ? [singleApp ? "Median time" : "Median time · Lower is faster", ""]
       : []),
     ...lines,
     "",

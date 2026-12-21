@@ -25,6 +25,11 @@ function dedicatedFeedback(name: string): Feedback {
   };
 }
 
+const openSlideExport = evidenceUrl.replace(
+  "/README.md",
+  "/fieldwork/office/README.md#open-slide-text-export",
+);
+
 const drawDBFeedback: Feedback = {
   name: "drawDB",
   period: "2024–2026",
@@ -498,11 +503,12 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       timing: { kind: "diagnostic", apps: ["HyperFrames"] },
+      metric: "Rendering a title with HyperFrames",
       summary:
-        "HyperFrames rendered an animated HTML title as a **four-second MP4**. EffectCraft’s PNG shows the title over video at one second, leaving full animation export unconfirmed.",
+        "The four-second MP4 contained **all 96 frames** at 24 fps. We also checked the title and colors. In EffectCraft we verified a single frame, so only HyperFrames has a full render time.",
       method:
         "December 19, 2026 · M2 Pro · HyperFrames CLI 0.10.42 used one worker at 24 fps. We decoded the movie and checked its frame count, color patches and title pixels. In EffectCraft 0.26.0 we exported a frame at one second. We didn’t run After Effects. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
-      source: "media/README.md",
+      source: "media/README.md#titles-over-video",
       runs: [
         {
           app: "HyperFrames",
@@ -928,8 +934,9 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       timing: { kind: "diagnostic", apps: ["Zen"] },
+      metric: "Restoring a pinned tab in Zen",
       summary:
-        "Zen **restored a manually pinned tab after all three restarts**. Automatic import of Arc Spaces remains unverified.",
+        "The pinned tab returned on **all three restarts**. We stopped the timer when the pin appeared in the sidebar and checked the page afterward. We pinned the tab by hand, so this leaves importing Arc Spaces untested.",
       method:
         "December 19, 2026 · Apple M4 Max · macOS 27.2 · Zen 1.27.1b. Three fresh profiles, each restarted once. Timed from relaunch setup until Zen’s sidebar reported a pinned Field guide tab with nonzero height, including automation startup and polling. We checked the local page after timing. Local load and caches were uncontrolled.",
       source: "zen/README.md",
@@ -1782,11 +1789,12 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       timing: { kind: "diagnostic", apps: ["T3 Code"] },
+      metric: "Running a script in T3 Code",
       summary:
-        "T3 Code’s terminal **runs scripts before you connect an agent**. Conductor couldn’t open its database in a profile without a default keychain.",
+        "We ran a script in an open terminal before connecting an agent. It correctly totaled two paid orders at **$34.50** and skipped a void order. Conductor couldn’t open its database without a default keychain in our isolated profile.",
       method:
-        "December 19, 2026 · M4 Max, macOS 27.2 · T3 Code Beta 0.1.15 and Conductor 0.107.0. We checked the terminal output in three runs without a project or model. The isolated setup can affect startup. Background load was uncontrolled. The timer ran from Enter to detecting the correct result on disk, with checks every 20 ms. This includes starting Node.",
-      source: "dev/README.md",
+        "December 19, 2026 · M4 Max, macOS 27.2 · T3 Code Beta 0.1.15 and Conductor 0.107.0. We checked the terminal output in three runs without a project or model. The isolated setup can affect startup. We retained all three times in field notes. The original event logs are unavailable. Background load was uncontrolled. The timer ran from Enter to detecting the correct result on disk, with checks every 20 ms. This includes starting Node.",
+      source: "dev/README.md#individual-local-timings-on-december-19",
       runs: [
         {
           app: "T3 Code",
@@ -2053,11 +2061,14 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       timing: { kind: "diagnostic", apps: ["DataGrip", "DBeaver"] },
+      metric: "Saving a CSV in DataGrip and DBeaver",
+      scope:
+        "We timed three saves per app, from sending the final click to the file’s modification time. Both apps had already run the query. This single task carries no performance grade.",
       summary:
         "DataGrip and DBeaver exported **all 20 regional totals correctly** from 100,000 orders. DBeaver quoted the CSV headers, which matters for scripts that compare raw files.",
       method:
-        "December 19, 2026 · M5 · macOS 27.2 · DataGrip 2026.3.2 and DBeaver Community 26.3.0. The export study also includes TablePlus. Its separate query test measures time to a visible result grid. Three saves per app after a warm-up, from the final click to the file’s modification time. This excludes query and setup time. Background load varied.",
-      source: "sql/README.md",
+        "December 19, 2026 · M5 · macOS 27.2 · DataGrip 2026.3.2 and DBeaver Community 26.3.0. Each app saved one warm-up file first. Background load varied.",
+      source: "sql/README.md#separate-csv-export-study",
       runs: [
         {
           app: "DataGrip",
@@ -2334,11 +2345,13 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       timing: { kind: "diagnostic", apps: ["Syncthing"] },
+      metric: "Syncing two folders on one Mac with Syncthing",
       summary:
-        "Syncthing copied most changes between two folders on one Mac in **about 2.3 seconds**. One deletion took 6.5 seconds to appear in the other folder.",
+        "All **24 file changes** reached the second folder. Most took about 2.3 seconds, though one deletion took 6.5 seconds. No files crossed the internet.",
       method:
         "December 19, 2026 · M2 Pro · Syncthing 2.2.0. We timed each file change until the second local peer reflected it, including automation and validation. We ran three rounds with each of two fresh pairs, checked every 25 ms and left background load uncontrolled. We didn’t time Dropbox.",
-      source: "files/README.md",
+      source:
+        "files/README.md#how-quickly-does-a-second-folder-reflect-my-change",
       runs: [
         {
           app: "Syncthing",
@@ -5606,10 +5619,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "PowerPoint export",
           id: "powerpoint-export",
           values: ["partial", "partial"],
-          note: "Pitch exports text and shapes but drops animations. Open Slide flattens each slide into an image.",
+          note: "Pitch exports text and shapes but drops animations. Open Slide has two PPTX options. Choose “Export as PPTX” if someone needs to edit the text later.",
           sources: [
             "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",
-            "https://open-slide.dev/docs/core-feature/export",
+            openSlideExport,
           ],
         },
         {
@@ -5656,12 +5669,12 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "Open Slide **restored the title and subtitle** after a refresh in the same browser. Pitch and Open Slide both displayed the next slide and returned to the first in all six viewer trials.",
+        "We built a three-slide deck in Open Slide and changed the label, heading and paragraph on every slide. All nine edits survived a reload. The PPTX file contained **nine text boxes** in the same positions as in the editor.",
       method:
-        "December 19–20, 2026 · We verified the text on all 24 slides after reloading the Team Bulletin recreation in Open Slide 2.6.0. The public Pitch deck used different artwork and fonts.",
+        "December 20, 2026 · We checked the text and layout coordinates in the file exported by Open Slide 2.6.0. We haven’t opened this deck in PowerPoint.",
       scope:
         "We timed navigation between the first two slides in six pairs. The local Open Slide recreation matched the public Pitch deck’s text, with different fonts and illustrations. Times include viewer transitions until the new content appeared.",
-      source: "office/README.md#presentation-viewing",
+      source: "office/README.md#open-slide-text-export",
       runs: [
         {
           app: "Pitch",
@@ -5909,12 +5922,12 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Editable PPTX files",
           id: "editable-pptx-files",
-          values: ["verified", "verified", "missing"],
-          note: "We edited 40 slide titles and replaced four chart series in DeckCraft’s PPTX exports using another tool. Open Slide exports each slide as an image, so the text isn’t editable.",
+          values: ["verified", "verified", "partial"],
+          note: "We edited 40 titles and replaced four chart series in DeckCraft exports using another tool. In Open Slide, we chose “Export as PPTX” and found all nine text boxes in the file. We haven’t checked how PowerPoint renders them.",
           sources: [
             "https://support.microsoft.com/en-us/powerpoint/file-formats-that-are-supported-in-powerpoint",
             "https://github.com/storytold/deckcraft#readme",
-            "https://open-slide.dev/docs/core-feature/export",
+            openSlideExport,
           ],
         },
         {
@@ -5981,8 +5994,8 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "PowerPoint and DeckCraft **kept the text of all three slides in order** in the exported PDFs. DeckCraft warned about a substituted font.",
       method:
-        "December 19–20, 2026 · We checked the exported text separately from the layout. In a separate navigation check the diagram appeared in all three web viewers. We recreated the same titles and diagram in Open Slide, where the title and subtitle also survived a reload.",
-      source: "office/README.md#slide-navigation",
+        "December 20, 2026 · We checked all six lines of text in five PDF exports each from PowerPoint for Mac and DeckCraft in Chrome. This check covers text order only.",
+      source: "office/README.md#local-saves-and-exports",
       runs: [
         {
           app: "Microsoft PowerPoint",
@@ -6329,11 +6342,12 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       timing: { kind: "diagnostic", apps: ["MuseScore Studio"] },
+      metric: "Transposing a score in MuseScore Studio",
       summary:
-        "MuseScore **kept every transposed pitch** after reopening the short score from MusicXML. Check page turns separately for longer parts.",
+        "All **32 notes** came back two semitones higher when we reopened the MusicXML file. We timed the transposition and export, then reopened the score and checked the pitches separately.",
       method:
         "December 19, 2026 · M2 Pro · MuseScore Studio 4.7.8. We checked 32 quarter notes across eight measures after transposing, exporting and reopening the file. We also rendered the score as a PNG. We didn’t open it in Sibelius. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
-      source: "media/README.md",
+      source: "media/README.md#transposing-a-score-in-musescore-studio-478",
       runs: [
         {
           app: "MuseScore Studio",
@@ -6578,11 +6592,12 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       timing: { kind: "diagnostic", apps: ["MaterialCraft CLI"] },
+      metric: "Exporting a height map with the MaterialCraft CLI",
       summary:
-        "MaterialCraft’s **three browser export attempts showed no download** during observation. Its command-line tool produced a 16-bit height map from a different template.",
+        "The command-line tool exported a **16-bit PNG** from the Atomic template. The time includes starting the program. We saw no download in three separate attempts in the browser editor.",
       method:
         "19 December 2026 · Shared Apple silicon Mac, macOS 27.2, uncontrolled load. MaterialCraft 0.5.0 standalone web build and CLI 0.5.0 (c913d46). Headless Chromium 156 recorded two SBS attempts and one MCRAFT attempt. Only the CLI export is timed, from process launch through exit, excluding graph creation and rendering. Desktop and the commercial alternative were untested.",
-      source: "cad/README.md",
+      source: "cad/README.md#read-the-measurements",
       runs: [
         {
           app: "MaterialCraft CLI",
@@ -7706,11 +7721,12 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       timing: { kind: "diagnostic", apps: ["Ghostty"] },
+      metric: "Launching Ghostty and running a script",
       summary:
-        "Ghostty **ran the local script on all three attempts**. The Warp trial ended at the welcome screen, leaving no comparable script time.",
+        "The script returned the correct total on **all three launches**. We timed from launch until the result appeared on disk, including the time to run the script. We stopped at Warp’s welcome screen.",
       method:
-        "December 19, 2026 · M4 Max, macOS 27.2 · Ghostty 1.4.0 ran with a clean configuration. We verified its output against the expected total. Warp 0.2026.12.16.08.18.00 was launched in an isolated profile. No AI tools were used. Background load was uncontrolled. From process launch we checked for the expected result on disk at roughly 100 ms intervals.",
-      source: "dev/README.md",
+        "December 19, 2026 · M4 Max, macOS 27.2 · Ghostty 1.4.0 ran with a clean configuration. We verified its output against the expected total. Warp 0.2026.12.16.08.18.00 was launched in an isolated profile. No AI tools were used. We retained all three times in field notes. The original event logs are unavailable. Background load was uncontrolled. From process launch we checked for the expected result on disk at roughly 100 ms intervals.",
+      source: "dev/README.md#individual-local-timings-on-december-19",
       runs: [
         {
           app: "Ghostty",

@@ -280,3 +280,21 @@ We warmed both readers, then worked offline on a shared Apple M5 Pro running mac
 After four warmups we kept six of 47 Next pairs and five of 28 Previous pairs. Of 75 starts, 63 failed checks for disk differences (58), load (14), swap-ins (12), repeated input records (10) or interruption (1). Reasons overlap. One Next pair came from a fresh session with both readers warmed again. Each reader went first three times for Next. Previous split three to two.
 
 We also removed both sides of one Previous pair because cleanup lost three key PdfCraft frames. Keeping its recorded 33.749 and 60.599 ms would give medians of 33.541 and 64.6545 ms, with Acrobat still ahead in all 12 pairs. The 11 retained pairs have the key images for both readers. Some intermediate frames survive only as scores and hashes. These results cover warm navigation in one document and say nothing about opening or editing other files.
+
+## Open Slide text export
+
+Open Slide 2.6.0 offers two PowerPoint downloads. On December 20, 2026, we chose **Download → Export as PPTX**. The [exported deck](fixtures/openslide-text.pptx) contains nine native text boxes across three slides. **Export as image PPTX** is a separate option. We did not test that option.
+
+We ran the local Store build of [Open Slide](https://github.com/open-slide/open-slide/tree/94bd950352398dff9066ef6962dc7b26428fdf9b) in an isolated WebKit view on an M4 Max. In a new deck we replaced the label, heading and body on each starter slide and cleared the starter note. We used scripted input on the editor controls, reloaded the page and checked all nine strings before downloading the file.
+
+| Slide | Label | Heading     | Body          |
+| ----- | ----- | ----------- | ------------- |
+| 1     | A01   | North ridge | Amber marker  |
+| 2     | B02   | East harbor | Blue beacon   |
+| 3     | C03   | South trail | Green lantern |
+
+To check the file, unzip the deck and follow the slide order in `ppt/presentation.xml` through `ppt/_rels/presentation.xml.rels`. Each slide in `ppt/slides/` contains three `p:sp` shapes marked `txBox="1"`. The `a:t` elements contain the strings above. None of the slides contains a picture. The x and y offsets, widths and heights of all nine boxes matched the editor’s 1920 × 1080 layout after scaling to the deck’s 12,192,000 × 6,858,000 units and rounding.
+
+WebKit logged one missing-file sandbox warning. The download completed and the archive passed its integrity check. The 8,222-byte file has SHA-256 `fb1ffe3d25a6eec9cee37ac4679e6a2508ae3e1bbea08cfde22f436eb67d64b1`.
+
+This check covers the structure of a text-only export. We did not open the file in PowerPoint, check font rendering there, test charts or animations, or measure performance.

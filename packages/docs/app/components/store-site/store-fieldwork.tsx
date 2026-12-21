@@ -158,11 +158,12 @@ export function WorkflowTrial({
       !rows.some((row) => row.task === measurement.task),
   );
   const missing = missingTimings(names, trial);
+  const singleApp = trial.runs.length === 1;
   const scope = missing.length
     ? copy.missing +
       new Intl.ListFormat("en").format(missing) +
       "." +
-      (separate.length > 1 ? " " + copy.independent : "")
+      (!singleApp && separate.length > 1 ? " " + copy.independent : "")
     : copy.separate;
   const observations = separate.length > 0 && (
     <dl className="m-0">
@@ -172,8 +173,14 @@ export function WorkflowTrial({
           className="grid items-center gap-1 border-t border-[var(--b-border-subtle)] py-3 md:grid-cols-[1fr_auto] md:gap-4"
         >
           <dt>
-            <span className="block font-medium">{app}</span>
-            <span className="text-sm text-[var(--b-text-secondary)]">
+            {!singleApp && <span className="block font-medium">{app}</span>}
+            <span
+              className={
+                singleApp
+                  ? "font-medium"
+                  : "text-sm text-[var(--b-text-secondary)]"
+              }
+            >
               {labels[measurement.task] ?? measurement.task}
             </span>
           </dt>
@@ -197,18 +204,22 @@ export function WorkflowTrial({
       score={score}
       heading={trial.metric ?? copy.timing}
       summary={
-        rows.length
-          ? (trial.scope ?? copy.matched)
-          : separate.length
-            ? scope
-            : copy.untimed
+        singleApp
+          ? trial.summary
+          : rows.length
+            ? (trial.scope ?? copy.matched)
+            : separate.length
+              ? scope
+              : copy.untimed
       }
       method={trial.source}
       more={
         <div className="text-sm leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
-          <p>
-            <Highlights text={trial.summary} />
-          </p>
+          {!singleApp && (
+            <p>
+              <Highlights text={trial.summary} />
+            </p>
+          )}
           <p>{trial.method}</p>
           {samples.map(({ app, measurement }) => (
             <p key={app + measurement.task}>
@@ -227,6 +238,9 @@ export function WorkflowTrial({
         <p className="text-sm text-[var(--b-text-secondary)]">{copy.extra}</p>
       )}
       {observations}
+      {singleApp && missing.length > 0 && (
+        <p className="text-sm text-[var(--b-text-secondary)]">{scope}</p>
+      )}
     </TimingSection>
   );
 }
