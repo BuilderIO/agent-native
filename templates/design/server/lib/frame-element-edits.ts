@@ -31,6 +31,15 @@ export function isAgentWrite(): boolean {
   return currentEditor() !== "user";
 }
 
+const EXTERNAL_WRITE_WINDOW_MS = 5 * 60_000;
+
+/** MCP and A2A callers get no turn checkpoint, so they are protected against edits from the last few minutes. */
+export function agentWriteWindowStart(turnStart: string | undefined): string {
+  return (
+    turnStart ?? new Date(Date.now() - EXTERNAL_WRITE_WINDOW_MS).toISOString()
+  );
+}
+
 function frameElementEditRows(input: {
   designId: string;
   frameId: string;
@@ -157,6 +166,11 @@ export function restoreUserEdits(
   const both = targets.flatMap((id) => {
     const was = beforeSpans.get(id);
     const now = afterSpans.get(id);
+    if (was && !now) {
+      throw new Error(
+        "An element you removed was changed by the user after your turn began. Re-read the design and leave it in place.",
+      );
+    }
     return was && now ? [{ id, was, now }] : [];
   });
   // A touched element inside another touched one is restored with its parent.

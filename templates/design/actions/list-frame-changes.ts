@@ -29,6 +29,7 @@ const change = z.object({
   placedAfter: anchor.optional(),
   lookalikes: z.number().optional(),
   fromData: z.boolean().optional(),
+  inherited: z.literal(true).optional(),
   rule: z.literal(true).optional(),
   author: z
     .union([

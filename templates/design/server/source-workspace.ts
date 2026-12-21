@@ -1076,36 +1076,15 @@ export type InlineSourceBatchCollaborationFileStatus = {
 };
 
 export async function writeInlineSourceFilesBatch(
-  input: Parameters<typeof writeInlineSourceFilesBatchContent>[0] & {
-    /** Set for an agent write: elements the user changed after this time keep the user's version. */
-    agentTurnStart?: string;
-  },
-): Promise<
-  Awaited<ReturnType<typeof writeInlineSourceFilesBatchContent>> & {
-    skipped: SkippedAgentTarget[];
-  }
-> {
-  const { agentTurnStart, ...rest } = input;
-  const skipped: SkippedAgentTarget[] = [];
-  const files = await Promise.all(
-    rest.files.map(async (entry) => {
-      const touched = agentTurnStart
-        ? await userTouchedElements(
-            input.designId,
-            entry.file.id,
-            agentTurnStart,
-          )
-        : new Set<string>();
-      const kept = restoreUserEdits(
-        entry.file.content ?? "",
-        entry.content,
-        touched,
-      );
-      skipped.push(...kept.skipped);
-      return { ...entry, content: restoreSignedCanvasImageUrls(kept.content) };
-    }),
-  );
-  const args = { ...rest, files };
+  input: Parameters<typeof writeInlineSourceFilesBatchContent>[0],
+): Promise<Awaited<ReturnType<typeof writeInlineSourceFilesBatchContent>>> {
+  const args = {
+    ...input,
+    files: input.files.map((entry) => ({
+      ...entry,
+      content: restoreSignedCanvasImageUrls(entry.content),
+    })),
+  };
   const result = await writeWithLegacyEmailFrameTypes({
     designId: args.designId,
     markedFileIds: args.files.flatMap(({ file }) =>
@@ -1113,7 +1092,7 @@ export async function writeInlineSourceFilesBatch(
     ),
     write: (stored) => writeInlineSourceFilesBatchContent(args, stored),
   });
-  return { ...result, skipped };
+  return result;
 }
 
 async function writeInlineSourceFilesBatchContent(

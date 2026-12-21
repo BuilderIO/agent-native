@@ -6,6 +6,7 @@ import { z } from "zod";
 import { snapshotDesignBeforeAgentEdit } from "../server/lib/design-versions.js";
 import { failOnSourceInputError } from "../server/lib/fail-on-source-input-error.js";
 import {
+  agentWriteWindowStart,
   isAgentWrite,
   markActionCaller,
 } from "../server/lib/frame-element-edits.js";
@@ -84,7 +85,9 @@ export default defineAction({
     markActionCaller(context);
     const turnStart = (await snapshotDesignBeforeAgentEdit(designId, context))
       ?.createdAt;
-    const agentTurnStart = isAgentWrite() ? turnStart : undefined;
+    const agentTurnStart = isAgentWrite()
+      ? agentWriteWindowStart(turnStart)
+      : undefined;
     const turn = agentTurnStart ? { agentTurnStart } : {};
     if (edit.kind !== "full-replace" && edit.kind !== "exact-replace") {
       if (file.fileType !== "html" || expectedVersionHash === undefined) {

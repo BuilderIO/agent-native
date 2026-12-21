@@ -16,6 +16,7 @@ import { getDb, schema } from "../server/db/index.js";
 import { trackDesign } from "../server/lib/design-tracking.js";
 import { snapshotDesignBeforeAgentEdit } from "../server/lib/design-versions.js";
 import {
+  agentWriteWindowStart,
   isAgentWrite,
   markActionCaller,
   type SkippedAgentTarget,
@@ -510,13 +511,17 @@ export default defineAction({
       });
 
       try {
-        ({ skipped } = await writeInlineSourceFile({
+        const write = await writeInlineSourceFile({
           designId: file.designId,
-          file: workspaceFile,
+          file: { ...workspaceFile, content: base },
           content: nextContent,
           expectedVersionHash: live.versionHash,
-          ...(turnStart && isAgentWrite() ? { agentTurnStart: turnStart } : {}),
-        }));
+          ...(isAgentWrite()
+            ? { agentTurnStart: agentWriteWindowStart(turnStart) }
+            : {}),
+        });
+        skipped = write.skipped;
+        changed = write.changed;
       } catch (error) {
         if (
           error instanceof SourceWorkspaceEditConflictError &&
