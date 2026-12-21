@@ -635,6 +635,10 @@ it("keeps the two read-only query examples available in the DataGrip guide and M
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
+  // The CSV screenshots now belong to a supplemental trial.
+  const gallery = html.split('id="interface"')[1]?.split("</section>")[0];
+  expect(gallery).toContain("/store-preview/workflows/sql-dg-after.webp");
+  expect(gallery).toContain("/store-preview/workflows/sql-db-after.webp");
   const example = page.reading?.options.dbeaver?.example;
   assert.isDefined(example);
   expect(example.split("\n")).toHaveLength(2);
