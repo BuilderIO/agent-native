@@ -89,28 +89,28 @@ Seven setups stopped before warmup. We excluded 12 warmup actions across three b
 
 Times below are milliseconds. Each row covers both commands in both editors.
 
-| Pair | First editor | Cursor end | Zed end | Cursor start | Zed start | Decision |
-| ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 1 | Cursor | 44.325417 | 94.002083 | 41.190625 | 86.502583 | disk throughput, disk transactions, pageouts |
-| 2 | Zed | 56.51975 | 83.857791 | 45.53525 | 81.377916 | disk throughput, disk transactions, pageouts |
-| 3 | Cursor | 42.291 | 151.31075 | 42.887 | 82.956625 | disk throughput, pageouts |
-| 4 | Zed | 39.992583 | 121.680667 | 40.266417 | 90.709666 | disk throughput, CPU, disk transactions, pageouts |
-| 5 | Cursor | 62.931459 | 83.968917 | 54.49175 | 128.543416 | disk throughput, disk transactions |
-| 6 | Zed | 46.831334 | 87.346084 | 48.829917 | 98.429083 | disk throughput, disk transactions, pageouts |
-| 7 | Cursor | 45.909959 | 82.94425 | 45.340917 | 81.141958 | disk throughput, pageouts |
-| 8 | Zed | 46.30825 | 84.037459 | 71.428875 | 55.101167 | pageouts |
-| 9 | Cursor | 49.760959 | 82.279583 | 73.805125 | 64.577 | disk throughput, disk transactions |
-| 10 | Zed | 45.045542 | 48.484333 | 67.365792 | 100.5315 | disk throughput, disk transactions |
-| 11 | Cursor | 46.958958 | 82.878708 | 48.021834 | 156.635833 | disk transactions, pageouts |
-| 12 | Zed | 44.68925 | 52.110833 | 53.698208 | 60.334125 | Retained |
-| 13 | Cursor | 41.807834 | 87.208791 | 40.345125 | 78.761 | disk throughput, disk transactions, pageouts |
-| 14 | Zed | 42.054459 | 88.923833 | 44.00875 | 159.86775 | disk throughput, pageouts |
-| 15 | Cursor | 46.863209 | 48.6295 | 63.297625 | 52.724458 | pageouts |
-| 16 | Zed | 46.828959 | 61.3225 | 54.317792 | 52.374167 | Retained |
-| 17 | Cursor | 48.667667 | 80.007084 | 53.321167 | 54.152083 | Retained |
-| 18 | Zed | 43.046 | 56.351916 | 56.93775 | 121.977541 | Retained |
-| 19 | Cursor | 40.040334 | 86.548833 | 42.426375 | 53.288208 | Retained |
-| 20 | Zed | 51.738833 | 79.236458 | 46.218958 | 127.642667 | Retained |
+| Pair | First editor | Cursor end |    Zed end | Cursor start |  Zed start | Decision                                          |
+| ---: | ------------ | ---------: | ---------: | -----------: | ---------: | ------------------------------------------------- |
+|    1 | Cursor       |  44.325417 |  94.002083 |    41.190625 |  86.502583 | disk throughput, disk transactions, pageouts      |
+|    2 | Zed          |   56.51975 |  83.857791 |     45.53525 |  81.377916 | disk throughput, disk transactions, pageouts      |
+|    3 | Cursor       |     42.291 |  151.31075 |       42.887 |  82.956625 | disk throughput, pageouts                         |
+|    4 | Zed          |  39.992583 | 121.680667 |    40.266417 |  90.709666 | disk throughput, CPU, disk transactions, pageouts |
+|    5 | Cursor       |  62.931459 |  83.968917 |     54.49175 | 128.543416 | disk throughput, disk transactions                |
+|    6 | Zed          |  46.831334 |  87.346084 |    48.829917 |  98.429083 | disk throughput, disk transactions, pageouts      |
+|    7 | Cursor       |  45.909959 |   82.94425 |    45.340917 |  81.141958 | disk throughput, pageouts                         |
+|    8 | Zed          |   46.30825 |  84.037459 |    71.428875 |  55.101167 | pageouts                                          |
+|    9 | Cursor       |  49.760959 |  82.279583 |    73.805125 |     64.577 | disk throughput, disk transactions                |
+|   10 | Zed          |  45.045542 |  48.484333 |    67.365792 |   100.5315 | disk throughput, disk transactions                |
+|   11 | Cursor       |  46.958958 |  82.878708 |    48.021834 | 156.635833 | disk transactions, pageouts                       |
+|   12 | Zed          |   44.68925 |  52.110833 |    53.698208 |  60.334125 | Retained                                          |
+|   13 | Cursor       |  41.807834 |  87.208791 |    40.345125 |     78.761 | disk throughput, disk transactions, pageouts      |
+|   14 | Zed          |  42.054459 |  88.923833 |     44.00875 |  159.86775 | disk throughput, pageouts                         |
+|   15 | Cursor       |  46.863209 |    48.6295 |    63.297625 |  52.724458 | pageouts                                          |
+|   16 | Zed          |  46.828959 |    61.3225 |    54.317792 |  52.374167 | Retained                                          |
+|   17 | Cursor       |  48.667667 |  80.007084 |    53.321167 |  54.152083 | Retained                                          |
+|   18 | Zed          |     43.046 |  56.351916 |     56.93775 | 121.977541 | Retained                                          |
+|   19 | Cursor       |  40.040334 |  86.548833 |    42.426375 |  53.288208 | Retained                                          |
+|   20 | Zed          |  51.738833 |  79.236458 |    46.218958 | 127.642667 | Retained                                          |
 
 ## Chat persistence and image processing
 

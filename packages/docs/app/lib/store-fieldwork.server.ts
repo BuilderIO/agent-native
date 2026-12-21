@@ -2871,15 +2871,15 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "Finder",
-        period: "2019–2026",
+        period: "2014–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [7, 2, 15],
+            counts: [9, 3, 23],
           },
         ],
         takeaway:
-          "Fans of **column view** liked seeing their path through nested folders and being able to retrace it. Others struggled to discover **basic file operations**, from moving folders to finding applications and recent work.",
+          "People liked how **column view** kept the path through nested folders visible. **Return to rename** split opinion. Some used it constantly, while others pressed Return expecting a file to open. Several people found unrelated results when Finder searched beyond the current folder.",
         href: "finder.md",
       },
       {
