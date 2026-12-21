@@ -100,6 +100,14 @@ it("switches both app charts, keeping disabled issue trackers distinct from zero
       (bar) => bar.textContent,
     );
   expect(values("Brave · Commits")).toHaveLength(6);
+  // Only Brave had commits in the first three months. PhotoCraft's
+  // first commits should show the new total without a growth rate.
+  expect(view.getAllByText(/%/).map((el) => el.textContent)).toEqual([
+    "+20.3%",
+  ]);
+  expect(view.getByText("21,277")).toBeTruthy();
+  fireEvent.change(view.getByRole("combobox"), { target: { value: "3" } });
+  expect(view.getAllByText(/%/).map((el) => el.textContent)).toEqual(["-4%"]);
   for (const [metric, label] of [
     "Issues opened",
     "Issues closed",

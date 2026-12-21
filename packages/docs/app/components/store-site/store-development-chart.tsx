@@ -15,13 +15,14 @@ const text = {
   archive: "Archived",
   method: "How we grade development",
   measure: "Monthly activity",
+  scales: "Each chart uses its own scale.",
   weekly: "Weekly announcements",
   announcements: "announcements",
   announced: "Latest announcement",
   proxy:
     "We use Google’s stable Chrome updates for Mac as a proxy for development. We count each announcement once. Rollouts can take several days.",
   detail:
-    "Repository charts cover six full months on a shared scale. We count commits on the default branch, including automated work. Reopened issues are excluded. A closed issue may be a duplicate. Merged changes may take time to reach a release.",
+    "The percentage compares the last three full months with the previous three. Each chart starts at zero. Volume doesn’t affect the grade. We count commits on the default branch, including automated work. Reopened issues are excluded. A closed issue may be a duplicate. Merged changes may take time to reach a release.",
   source: "Data and method",
   disabled: "This repository has issues turned off.",
   changes: "Merged",
@@ -134,17 +135,114 @@ function ReleaseChart({
   );
 }
 
-function Chart({
-  item,
-  metric,
-  peak,
-  values,
-}: {
-  item: Project;
-  metric: number;
-  peak: number;
-  values: ReturnType<typeof monthlyCounts>;
-}) {
+function MonthlyTrend({ item, metric }: { item: Project; metric: number }) {
+  const values = monthlyCounts(item, metric);
+  const peak = Math.max(1, ...values.map(({ value }) => value));
+  // Center each point over its month, with half a column at either end.
+  const width = values.length * 2;
+  const points = values
+    .map(({ value }, i) => [i * 2 + 1, 100 - (100 * value) / peak].join(","))
+    .join(" ");
+  const period = (offset: number) => {
+    const slice = values.slice(offset, offset + 3);
+    const first = slice.at(0);
+    const last = slice.at(2);
+    if (!first || !last)
+      throw new Error("Incomplete activity period for " + item.repo);
+    return {
+      label: [first, last]
+        .map(({ month }) => format(month + "-01", true))
+        .join("–"),
+      total: slice.reduce((sum, { value }) => sum + value, 0),
+    };
+  };
+  const earlier = period(0);
+  const recent = period(3);
+  const delta = recent.total - earlier.total;
+  return (
+    <div className="mt-4 text-xs tabular-nums">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 text-sm">
+        <span className="flex flex-wrap items-baseline gap-x-2">
+          {[earlier, recent].map(({ label, total }, index) => (
+            <span key={label} className="whitespace-nowrap">
+              {index === 1 && (
+                <span aria-hidden className={"me-2 " + muted}>
+                  →
+                </span>
+              )}
+              <span className={muted}>{label}</span>{" "}
+              <strong className="font-medium">
+                {total.toLocaleString("en-US")}
+              </strong>
+            </span>
+          ))}
+        </span>
+        {earlier.total > 0 && (
+          <span className="font-medium">
+            {(delta / earlier.total).toLocaleString("en-US", {
+              style: "percent",
+              signDisplay: "exceptZero",
+              maximumFractionDigits: 1,
+            })}
+          </span>
+        )}
+      </div>
+      <div className="relative mt-4 mb-2 h-16 text-[var(--b-text-link)]">
+        <svg
+          aria-hidden="true"
+          viewBox={`0 0 ${width} 100`}
+          preserveAspectRatio="none"
+          className="absolute inset-0 size-full overflow-visible"
+        >
+          <polygon
+            points={`1,100 ${points} ${width - 1},100`}
+            fill="currentColor"
+            opacity=".08"
+          />
+          <polyline
+            points={points}
+            vectorEffect="non-scaling-stroke"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+        </svg>
+        {values.map(({ month, value }, i) => (
+          <span
+            key={month}
+            aria-hidden
+            className="absolute size-1.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-current"
+            style={{
+              left: ((i + 0.5) / values.length) * 100 + "%",
+              bottom: (value / peak) * 100 + "%",
+            }}
+          />
+        ))}
+      </div>
+      <div
+        className="grid grid-cols-6 text-center"
+        role="list"
+        aria-label={item.name + " · " + text.metrics[metric]}
+      >
+        {values.map(({ month, value }) => (
+          <div
+            key={month}
+            className="flex min-w-0 flex-col items-center"
+            role="listitem"
+          >
+            <span>{value.toLocaleString("en-US")}</span>
+            <time className={muted} dateTime={month}>
+              {format(month + "-01", true)}
+            </time>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Chart({ item, metric }: { item: Project; metric: number }) {
   return (
     <div className="row-span-3 grid min-w-0 grid-rows-subgrid gap-y-0">
       <div>
@@ -166,39 +264,7 @@ function Chart({
       {!item.issues && metric < 2 ? (
         <p className={"text-sm " + muted}>{text.disabled}</p>
       ) : (
-        <div
-          className="mt-4 grid grid-cols-6 gap-1 text-center text-xs tabular-nums"
-          role="list"
-          aria-label={item.name + " · " + text.metrics[metric]}
-        >
-          {values.map(({ month, value }) => (
-            <div
-              key={month}
-              className="flex min-w-0 flex-col items-center"
-              role="listitem"
-            >
-              <span className="flex h-24 flex-col items-center justify-end gap-1">
-                <span>{value.toLocaleString("en-US")}</span>
-                <span
-                  aria-hidden
-                  className="w-6 rounded-t-sm bg-[var(--b-text-primary)] sm:w-7"
-                  style={{
-                    height: value ? Math.max(1, (value / peak) * 72) : 0,
-                  }}
-                />
-              </span>
-              <time
-                className={
-                  "w-full border-t border-[var(--b-border-default)] pt-1 " +
-                  muted
-                }
-                dateTime={month}
-              >
-                {format(month + "-01", true)}
-              </time>
-            </div>
-          ))}
-        </div>
+        <MonthlyTrend item={item} metric={metric} />
       )}
       {item.fixes.slice(0, 1).map((fix) => (
         <p key={fix.number} className="mt-4 mb-0 text-sm leading-relaxed">
@@ -212,38 +278,24 @@ function Chart({
   );
 }
 
-export function Development({
-  names,
-  compact = false,
-}: {
-  names: readonly string[];
-  compact?: boolean;
-}) {
+export function Development({ names }: { names: readonly string[] }) {
   const items = names
     .map(development)
     .filter((item): item is Activity => !!item);
   const [metric, setMetric] = useState(4);
   if (!items.length) return null;
-  const charts = items.map((item) =>
-    item.kind === "releases"
-      ? item
-      : { ...item, values: monthlyCounts(item, metric) },
-  );
-  const projects = charts.filter((item) => item.kind === "repository");
+  const projects = items.filter((item) => item.kind === "repository");
   const soleProject =
     projects.length === 1 && items.length > 1 ? projects.at(0) : undefined;
-  const peak = Math.max(
-    1,
-    ...projects.flatMap(({ values }) => values.map(({ value }) => value)),
-  );
-  const body = (
-    <>
+  return (
+    <section
+      id="development"
+      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        {!compact && (
-          <h2 className="m-0 text-2xl font-medium tracking-tight">
-            {developmentTitle}
-          </h2>
-        )}
+        <h2 className="m-0 text-2xl font-medium tracking-tight">
+          {developmentTitle}
+        </h2>
         <div className={"flex flex-wrap items-center gap-3 text-sm " + muted}>
           <time dateTime={through}>{format(through)}</time>
           {projects.length > 0 && (
@@ -263,6 +315,9 @@ export function Development({
           )}
         </div>
       </div>
+      {projects.length > 1 && (
+        <p className={"mt-2 mb-0 text-xs " + muted}>{text.scales}</p>
+      )}
       <div
         className={
           "mt-5 grid gap-x-8 gap-y-6 " +
@@ -273,17 +328,11 @@ export function Development({
               : "md:grid-cols-2 xl:grid-cols-3")
         }
       >
-        {charts.map((item) =>
+        {items.map((item) =>
           item.kind === "releases" ? (
             <ReleaseChart key={item.name} item={item} />
           ) : (
-            <Chart
-              key={item.name}
-              item={item}
-              values={item.values}
-              metric={metric}
-              peak={peak}
-            />
+            <Chart key={item.name} item={item} metric={metric} />
           ),
         )}
       </div>
@@ -302,29 +351,6 @@ export function Development({
           </p>
         )}
       </details>
-    </>
-  );
-  if (compact)
-    return (
-      <details className="min-w-0 lg:col-span-2">
-        <summary className={"cursor-pointer text-sm " + muted}>
-          {developmentTitle} ·{" "}
-          {items.map((item) => (
-            <span key={item.name} className="me-3 inline-block">
-              {item.name}{" "}
-              <strong className={colors[item.grade]}>{item.grade}</strong>
-            </span>
-          ))}
-        </summary>
-        <div className="pt-4">{body}</div>
-      </details>
-    );
-  return (
-    <section
-      id="development"
-      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
-    >
-      {body}
     </section>
   );
 }
