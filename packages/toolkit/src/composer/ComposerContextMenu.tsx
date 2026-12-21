@@ -855,10 +855,15 @@ export function ComposerContextMenu({
         const files = Array.from(event.target.files ?? []);
         event.target.value = "";
         setError(null);
+        let reported = false;
         for (const file of files) {
           void Promise.resolve()
             .then(() => addAttachment(file))
-            .catch((cause) => reportError(cause, file.name));
+            .catch((cause) => {
+              if (reported) return;
+              reported = true;
+              reportError(cause, file.name);
+            });
         }
       }}
     />

@@ -148,7 +148,12 @@ describe("composer attach-only mode", () => {
   it.each(["attach-only", "upload-only"] as const)(
     "names a rejected file and keeps its valid neighbor in %s mode",
     async (plusMenuMode) => {
-      await mount({ plusMenuMode, attachmentsEnabled: true });
+      const onAttachmentError = vi.fn();
+      await mount({
+        plusMenuMode,
+        attachmentsEnabled: true,
+        onAttachmentError,
+      });
       const input =
         container.querySelector<HTMLInputElement>('input[type="file"]');
       if (!input) throw new Error("Missing file picker");
@@ -165,7 +170,12 @@ describe("composer attach-only mode", () => {
       const rejected = new File(["bad"], "outline.zzz", {
         type: "application/octet-stream",
       });
-      await pick(brief, rejected);
+      await pick(
+        brief,
+        rejected,
+        new File(["bad"], "other.zzz", { type: "application/octet-stream" }),
+      );
+      expect(onAttachmentError).toHaveBeenCalledOnce();
       const alert = container.querySelector('[role="alert"]');
       expect(alert?.textContent).toContain("outline.zzz");
       expect(alert?.textContent).not.toContain("Accepted types:");
