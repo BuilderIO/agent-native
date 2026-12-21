@@ -1733,6 +1733,7 @@ export default {
       copyOf: "{{route}} की कॉपी",
       made: "बनाई गई",
       differs: "लाइव से अंतर",
+      leftOut: "छोड़ा गया: स्रोत स्थान नहीं",
       frames_one: "{{count}} फ़्रेम",
       frames_other: "{{count}} फ़्रेम",
     },
