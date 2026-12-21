@@ -171,6 +171,33 @@ it("keeps sources and feature cells aligned with the products in each English gu
   }
 });
 
+it("shows the measured app and its result before standalone timings", () => {
+  const data = storeFieldwork("en-US", "dropbox");
+  assert.isDefined(data?.trial);
+  assert.isDefined(data.grid);
+  const { trial } = data;
+  const view = render(<WorkflowTrial trial={trial} names={data.grid.apps} />);
+  expect(view.getByRole("heading").textContent).toContain("Syncthing");
+  expect(view.queryByRole("figure")).toBeNull();
+  expect(view.getByText("24 file changes").closest("details")).toBeNull();
+  expect(view.getByText(/No comparable timing for Dropbox/)).toBeDefined();
+  expect(view.getAllByRole("definition")).toHaveLength(4);
+  expect(speedRatios(data.grid.apps, trial)).toEqual([null, null]);
+});
+
+it("separates the CSV save from database query speed", () => {
+  const data = storeFieldwork("en-US", "datagrip");
+  assert.isDefined(data?.trial);
+  assert.isDefined(data.grid);
+  const view = render(
+    <WorkflowTrial trial={data.trial} names={data.grid.apps} />,
+  );
+  expect(view.getByRole("heading").textContent).toContain("CSV");
+  expect(view.getByText(/already run the query/).closest("details")).toBeNull();
+  expect(matchedTasks(data.grid.apps, data.trial)).toHaveLength(1);
+  expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null]);
+});
+
 // oracle-change: The Univer web study belongs to Google Sheets alone. Mixed Office trials are archived.
 it.each([
   [

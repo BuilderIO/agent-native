@@ -44,8 +44,9 @@ it("covers every guide once, including unverified cells and the four pilot matri
   expect(overall).toMatchObject({
     // oracle-change: Of seven unresolved editor cells, one has plugin support and six features are missing.
     supported: 345,
-    partial: 63,
-    missing: 72,
+    // oracle-change: Open Slide preserved text boxes in a PPTX export. Complex content remains untested.
+    partial: 64,
+    missing: 71,
     unknown: 0,
   });
 });
