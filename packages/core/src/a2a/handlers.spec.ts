@@ -118,6 +118,15 @@ vi.mock("./task-store.js", () => {
     a2aTaskLeaseThreadId: (taskId: string) => `a2a-task:${taskId}`,
     a2aTaskLeaseThreadId: (taskId: string) => `a2a-task:${taskId}`,
     createTask,
+    resumeA2ATaskWithInput: vi.fn<
+      typeof import("./task-store.js").resumeA2ATaskWithInput
+    >(async (current, _scope, message, metadata) => {
+      const task = tasks[current.id];
+      task.history.push(message);
+      task.status = { state: "working", timestamp: new Date().toISOString() };
+      task.metadata = metadata;
+      return task;
+    }),
     async createOrReuseTask(
       message: Message,
       contextId?: string,
@@ -359,7 +368,9 @@ vi.mock("../org/context.js", () => ({
   resolveOrgIdForEmail: resolveOrgIdForEmailMock,
 }));
 
-vi.mock("./client.js", () => ({
+vi.mock("./client.js", async (importOriginal) => ({
+  canAnswerTask: (await importOriginal<typeof import("./client.js")>())
+    .canAnswerTask,
   callAction: callActionMock,
 }));
 
@@ -1308,6 +1319,125 @@ describe("handleJsonRpc", () => {
     );
     expect(result.error?.message).toContain("storage-or-signing-unavailable");
     expect(handler).not.toHaveBeenCalled();
+  });
+
+  describe("message/send replies", () => {
+    const answer = {
+      role: "user",
+      contextId: "conversation",
+      messageId: "answer",
+      parts: [{ type: "text", text: "blue" }],
+    } satisfies Message & { contextId: string; messageId: string };
+    const handler = vi.fn(async () => ({
+      message: {
+        role: "agent",
+        parts: [{ type: "text", text: "Saved" }],
+      } satisfies Message,
+    }));
+    const send = (message: Record<string, unknown>, params = {}) =>
+      handleJsonRpc(
+        {
+          jsonrpc: "2.0",
+          id: 42,
+          method: "message/send",
+          params: { message, ...params },
+        },
+        {
+          ...mockEvent(),
+          context: { __a2aVerifiedEmail: "alice@example.org" },
+        },
+        { ...customHandler, handler },
+      );
+
+    beforeEach(() => {
+      handler.mockClear();
+    });
+
+    it.each([
+      { taskId: " " },
+      { taskId: 123 },
+      { role: "agent" },
+      { contextId: " " },
+      { contextId: undefined },
+      { messageId: " " },
+      { messageId: 123 },
+      { parts: [null] },
+      { parts: [{ type: "text", text: "   " }] },
+      { parts: [{ type: "text", text: 12 }] },
+      { parts: [{ type: "data", text: "blue" }] },
+    ])("rejects malformed replies before dispatch: %j", async (invalid) => {
+      const response = await send({ ...answer, taskId: "paused", ...invalid });
+      expect(response).toMatchObject({
+        id: 42,
+        error: { code: -32602, message: "Invalid task reply or context" },
+      });
+      expect(handler).not.toHaveBeenCalled();
+    });
+
+    it("rejects conflicting contexts rather than overriding the message context", async () => {
+      const response = await send(
+        { ...answer, taskId: "paused" },
+        { contextId: "other", async: true },
+      );
+      expect(response.error).toMatchObject({
+        code: -32602,
+        message: "Invalid task reply or context",
+      });
+      expect(handler).not.toHaveBeenCalled();
+    });
+
+    it("only dispatches a fresh answer for the matching pause and rejects a lost claim", async () => {
+      const store = await import("./task-store.js");
+      const initial = {
+        ...answer,
+        messageId: "initial",
+        parts: [{ type: "text" as const, text: "Choose a color" }],
+      };
+      const task = await store.createTask(
+        initial,
+        answer.contextId,
+        undefined,
+        "alice@example.org",
+        "__personal__",
+      );
+      const reply = { ...answer, taskId: task.id };
+      expect((await send(reply)).error).toMatchObject({
+        code: -32002,
+        message: "Task is not waiting for this input",
+      });
+      await store.updateTask(task.id, {
+        state: "input-required",
+        message: {
+          role: "agent",
+          parts: [{ type: "text", text: "Which color?" }],
+        },
+      });
+      expect(
+        (await send({ ...reply, contextId: "other" })).error,
+      ).toMatchObject({ code: -32602, message: "Task context mismatch" });
+      expect((await send({ ...reply, messageId: "initial" })).error?.code).toBe(
+        -32002,
+      );
+      vi.mocked(store.resumeA2ATaskWithInput).mockResolvedValueOnce(null);
+      expect((await send(reply)).error).toMatchObject({
+        code: -32002,
+        message: "Task changed before input was accepted",
+      });
+      expect(handler).not.toHaveBeenCalled();
+      const result = await send(reply);
+      expect(result.result).toMatchObject({
+        id: task.id,
+        contextId: answer.contextId,
+        status: { state: "completed" },
+      });
+      expect(handler).toHaveBeenCalledExactlyOnceWith(
+        reply,
+        expect.objectContaining({
+          taskId: task.id,
+          contextId: answer.contextId,
+        }),
+      );
+    });
   });
 
   it("reuses an authenticated owner's task for duplicate message/send keys", async () => {
