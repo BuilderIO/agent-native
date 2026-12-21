@@ -1636,6 +1636,59 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["CapCut", "FilmCraft"] },
+        metric: "Moving through a vertical video",
+        summary:
+          "Both Mac editors showed the correct frame in about 40 ms. Their medians were within 4 ms on both shortcuts.",
+        scope:
+          "We checked the frame number in the picture because CapCut’s timeline clock advanced before the picture during setup. These results cover two shortcuts in an open clip. They do not measure playback or export.",
+        method:
+          "December 21, 2026 · M4 Max · CapCut 10.0.0 (10.0.0.4893) and FilmCraft 0.21.1 for Mac. We started on frame 179 of the same six-second clip and pressed Left Arrow or Home. Four of ten pairs per shortcut passed the memory checks.",
+        source: "media/portrait-timeline.md",
+        runs: [
+          {
+            app: "CapCut",
+            tasks: [
+              {
+                task: "Step back one frame",
+                ms: [40.443417, 41.523458, 35.236208, 56.850833],
+                attempts: 10,
+              },
+              {
+                task: "Jump to the first frame",
+                ms: [43.179833, 42.868875, 41.849334, 49.523875],
+                attempts: 10,
+              },
+            ],
+          },
+          {
+            app: "FilmCraft",
+            tasks: [
+              {
+                task: "Step back one frame",
+                ms: [37.572583, 40.0365, 44.085792, 35.413125],
+                attempts: 10,
+              },
+              {
+                task: "Jump to the first frame",
+                ms: [38.545916, 41.198334, 36.074208, 42.3045],
+                attempts: 10,
+              },
+            ],
+          },
+        ],
+        images: [
+          {
+            app: "CapCut",
+            src: "/store-preview/workflows/capcut-desktop.webp",
+            caption:
+              "CapCut for Mac shows the number 002 in the vertical video during setup, with the clip on the timeline below.",
+          },
+        ],
+      },
+    ],
     feedback: [
       {
         name: "CapCut",
@@ -6253,6 +6306,59 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["Pitch", "Open Slide"] },
+        metric: "Moving between slides in the editor",
+        summary:
+          "Open Slide showed the first slide in 76 ms versus 108 ms in Pitch. Advancing one slide took 54 ms versus 73 ms. Those are medians from three pairs per action.",
+        scope:
+          "The same subtitles wrapped onto two lines in Pitch and fit on one line in Open Slide. We checked that every word was visible. This comparison covers navigation in the editor, excluding import, export and presentation mode.",
+        method:
+          "December 21, 2026 · M4 Max · Pitch for Mac 2.158.0-stable.5 (ci8786026) and Open Slide 2.6.0 in Chrome 159.0.8154.108. We clicked a thumbnail or pressed Down Arrow and timed the wait for the slide to settle. Swap activity excluded seven of ten pairs for each action.",
+        source: "office/slide-navigation.md",
+        runs: [
+          {
+            app: "Pitch",
+            tasks: [
+              {
+                task: "Click the first slide from slide three",
+                ms: [98.491208, 108.604375, 107.722875],
+                attempts: 10,
+              },
+              {
+                task: "Advance from slide one to slide two",
+                ms: [86.382209, 71.488041, 72.877],
+                attempts: 10,
+              },
+            ],
+          },
+          {
+            app: "Open Slide",
+            tasks: [
+              {
+                task: "Click the first slide from slide three",
+                ms: [69.433, 75.867875, 81.393625],
+                attempts: 10,
+              },
+              {
+                task: "Advance from slide one to slide two",
+                ms: [54.174833, 78.9155, 45.732125],
+                attempts: 10,
+              },
+            ],
+          },
+        ],
+        images: [
+          {
+            app: "Pitch",
+            src: "/store-preview/workflows/pitch-desktop.webp",
+            caption:
+              "Pitch for Mac shows all three thumbnails beside North ridge. The subtitle Amber marker wraps onto two lines.",
+          },
+        ],
+      },
+    ],
     feedback: [
       {
         name: "Pitch",
