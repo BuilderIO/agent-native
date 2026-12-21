@@ -102,7 +102,8 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   ).toMatchObject({ products: 15, reports: 595 });
   expect(categories.find((row) => row.name === "Communication")).toMatchObject({
     // oracle-change: Gmail adds 240 firsthand reports from four sources.
-    reports: 435,
+    // oracle-change: Loom adds 79 firsthand reports to Communication.
+    reports: 514,
     alternativeFeedback: { products: 0, positive: 0, mixed: 0, negative: 0 },
   });
   expect(overall).toMatchObject({
@@ -110,10 +111,13 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     // oracle-change: The Gmail expansion excludes 22 unverified search snippets.
     // oracle-change: Notion adds 206 reports and Dropbox adds 106 user reports, excluding 2 editorial tests.
     // oracle-change: Acrobat adds 224 Hacker News reports (47 positive, 75 mixed, 102 negative) after dropping 9 weak candidates from the 233-report batch.
-    reports: 5650,
-    positive: 2050,
-    mixed: 1243,
-    negative: 2357,
+    // oracle-change: Ghostty adds 191 reports and Warp adds 118. The 22 exclusions include an account-signup objection with no reported use.
+    // oracle-change: Five independent AppFlowy reports add one positive, two mixed and two negative experiences.
+    // oracle-change: 36 Hacker News comments, 41 G2 reviews and two blog posts add 28 positive, 44 mixed and seven negative Loom reports.
+    reports: 6043,
+    positive: 2196,
+    mixed: 1386,
+    negative: 2461,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -297,9 +301,12 @@ it("splits the eligible feedback by forum without counting recurring products tw
       // oracle-change: 123 of the additional Gmail reports came from Hacker News, including 47 positive reports.
       // oracle-change: 286 additional Hacker News reports are original-side Notion and Dropbox reports, including 104 positive.
       // oracle-change: The expanded 243-report Acrobat sample now clears the split threshold, so the full sample counts on the Hacker News original side, including 54 positive.
-      original: { positive: 1157, total: 2762 },
+      // oracle-change: 96 additional Warp Hacker News reports count on the original side, including 35 positive.
+      // oracle-change: Of the 36 new Loom comments on Hacker News, 23 are positive.
+      original: { positive: 1215, total: 2894 },
       // oracle-change: One new StackEdit report counts once across the Notion and Typora guides.
-      alternative: { positive: 537, total: 1041 },
+      // oracle-change: 156 additional Ghostty Hacker News reports count on the alternative side, including 61 positive.
+      alternative: { positive: 598, total: 1197 },
     },
     {
       label: "Reddit",
