@@ -929,11 +929,17 @@ export function guideScreens(
         caption: publisher.caption,
       },
     ]);
-  for (const shot of page.fieldwork?.trial?.images ?? []) {
+  const trials = [
+    page.fieldwork?.trial,
+    ...(page.fieldwork?.additionalTrials ?? []),
+  ];
+  for (const shot of trials.flatMap((trial) => trial?.images ?? [])) {
     if (guide.slug === "claude-code") continue;
     if (!shot.app || shot.app === "PDF output") continue;
     const name = displayName(shot.app);
+    if (roster.length && !roster.includes(name)) continue;
     const slides = captures.get(name) ?? [];
+    if (slides.some((item) => item.src === shot.src)) continue;
     slides.push({ src: shot.src, alt: shot.caption, caption: shot.caption });
     captures.set(name, slides);
   }

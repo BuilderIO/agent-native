@@ -6590,6 +6590,60 @@ const reports: Partial<Record<string, Report>> = {
       ],
       images: [],
     },
+    additionalTrials: [
+      {
+        timing: {
+          kind: "diagnostic",
+          apps: ["Sibelius First", "MuseScore Studio"],
+        },
+        metric: "Selecting measures in a flute score",
+        scope:
+          "Both apps selected the right measures in all six rounds. The median gaps were smaller than one frame at 60 Hz, so we left speed ungraded.",
+        summary:
+          "We clicked the last measure with the first selected. In a separate test we started on the last measure and pressed Command-A. Both selections covered all 32 measures. Sibelius First also selected the title.",
+        method:
+          "December 21, 2026 · M4 Max · Sibelius First 2026.11 and MuseScore Studio 4.7.8 for Mac. We opened the same MusicXML score at 50% zoom. After warmup we alternated which app went first and timed each action until two consecutive captures showed the expected selection. We checked the measure numbers separately.",
+        source: "media/flute-selection.md",
+        runs: [
+          {
+            app: "Sibelius First",
+            tasks: [
+              {
+                task: "Select the last measure",
+                ms: [
+                  61.289792, 83.241917, 106.394416, 68.505417, 88.150584,
+                  84.739417,
+                ],
+              },
+              {
+                task: "Select all 32 measures",
+                ms: [
+                  45.030584, 46.857458, 63.349083, 64.271042, 63.340083,
+                  65.58875,
+                ],
+              },
+            ],
+          },
+          {
+            app: "MuseScore Studio",
+            tasks: [
+              {
+                task: "Select the last measure",
+                ms: [
+                  149.934167, 79.6925, 66.446792, 73.465334, 80.188333,
+                  65.673375,
+                ],
+              },
+              {
+                task: "Select all 32 measures",
+                ms: [88.592417, 67.71975, 61.966, 75.28525, 57.3665, 54.772333],
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+    ],
     feedback: [
       {
         name: "Sibelius",

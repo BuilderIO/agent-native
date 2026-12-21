@@ -396,7 +396,7 @@ it("keeps the two WordCraft studies separate and out of speed grades", () => {
   }
 });
 
-// oracle-change: Each three-app Office guide has a separate two-app study.
+// oracle-change: The Sibelius comparison covers First only, separate from the full product grid.
 it.each([
   {
     slug: "excel",
@@ -409,6 +409,20 @@ it.each([
       {
         task: "Select A2 through A31",
         values: [expect.closeTo(139.972, 3), expect.closeTo(36.755, 3)],
+      },
+    ],
+  },
+  {
+    slug: "sibelius",
+    apps: ["Sibelius First", "MuseScore Studio"],
+    tasks: [
+      {
+        task: "Select the last measure",
+        values: [expect.closeTo(83.991, 3), expect.closeTo(76.579, 3)],
+      },
+      {
+        task: "Select all 32 measures",
+        values: [expect.closeTo(63.345, 3), expect.closeTo(64.843, 3)],
       },
     ],
   },
