@@ -1,5 +1,5 @@
 import { IconChevronDown, IconPhoto } from "@tabler/icons-react";
-import { Fragment, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import designs from "../../../scripts/store-evidence/fig-files/summary.json";
 import decoder from "../../../scripts/store-evidence/psd-import/compositor/results.json";
@@ -11,8 +11,10 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "../ui/tooltip";
+import { benchmarkMethodology } from "./benchmark-pages";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
+import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
 import { medianMs } from "./store-performance-reading";
 import { evidenceUrl } from "./store-photo-report-data";
@@ -194,18 +196,18 @@ function MatchBar({
     </figure>
   );
 }
-function FileDetails({
-  count,
+export function FileDetails({
+  summary,
   children,
 }: {
-  count: number;
+  summary: string;
   children: React.ReactNode;
 }) {
   return (
     <details className="group mt-6 border-y border-[var(--b-border-subtle)] text-sm leading-relaxed text-[var(--b-text-secondary)]">
       <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 py-4 [&::-webkit-details-marker]:hidden">
         <span className="inline-flex items-center gap-2 text-[var(--b-text-primary)]">
-          {article.seeAll} {count} {article.resultFiles}
+          {article.seeAll} {summary}
           <IconChevronDown
             size={17}
             aria-hidden
@@ -330,7 +332,7 @@ function PsdExamples() {
     </>
   );
 }
-export const comparedPsds = psds
+const comparedPsds = psds
   .flatMap((file) => {
     if (file.depth === 32 || file.id === "artboard") return [];
     const { pixelCount, changedPixels, over8, over8Percent, maxDelta } = file;
@@ -346,8 +348,14 @@ export const comparedPsds = psds
   })
   .sort((a, b) => a.maxDelta - b.maxDelta);
 
+const psdTolerance = 8;
+export const psdGrade = {
+  passed: comparedPsds.filter((row) => row.maxDelta <= psdTolerance).length,
+  total: comparedPsds.length,
+};
+
 function PixelBenchmark() {
-  const [limit, setLimit] = useState(8);
+  const [limit, setLimit] = useState(psdTolerance);
   const pass = comparedPsds.filter((row) => row.maxDelta <= limit).length;
   return (
     <figure id="psd-benchmark" className="mx-0 my-6 min-w-0 scroll-mt-36">
@@ -417,9 +425,15 @@ function PixelBenchmark() {
   );
 }
 const exactCount = comparedPsds.filter((row) => row.maxDelta === 0).length;
-const psdsByDifference = [...psds].sort(
-  (a, b) => (b.over8Percent ?? -1) - (a.over8Percent ?? -1),
-);
+const psdsByDifference = psds
+  .map((row) => {
+    const reader = decoder.results.find(
+      (item) => item.file === row.id + ".psd",
+    );
+    if (!reader) throw new Error("Missing PSD decoder result: " + row.id);
+    return { ...row, reader };
+  })
+  .sort((a, b) => (b.over8Percent ?? -1) - (a.over8Percent ?? -1));
 
 export function decoderMedian() {
   const times = decoder.results
@@ -428,7 +442,7 @@ export function decoderMedian() {
   return times.length ? medianMs(times).toFixed(2) + " ms" : null;
 }
 
-export function DecoderTiming() {
+function DecoderTiming() {
   const time = decoderMedian();
   if (!time) return null;
   return (
@@ -445,6 +459,8 @@ export function DecoderTiming() {
       >
         {article.decoder}
       </a>{" "}
+      · {article.decoderScope} · {decoder.ok}/{decoder.files} {article.decoded}{" "}
+      ·{" "}
       <strong className="text-[var(--b-text-primary)] tabular-nums">
         {time}
       </strong>{" "}
@@ -453,24 +469,40 @@ export function DecoderTiming() {
   );
 }
 
-export function PsdFidelity({
-  studyHref,
-  study = false,
-}: { studyHref?: string; study?: boolean } = {}) {
+function GradingLinks({ folder }: { folder: "fig-files" | "psd-import" }) {
+  return (
+    <>
+      <a
+        className="underline! underline-offset-4"
+        href={benchmarkMethodology.path + "#evidence"}
+      >
+        {article.gradeMethod}
+      </a>
+      <a
+        className="underline! underline-offset-4"
+        href={evidenceUrl.replace("/README.md", "/" + folder + "/compare.py")}
+      >
+        {article.compareCode}
+      </a>
+    </>
+  );
+}
+
+export function PsdFidelity() {
   return (
     <section
       id="file-compatibility"
-      className={
-        study
-          ? "min-w-0 scroll-mt-32"
-          : "min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
-      }
+      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
       <h2 className="m-0 text-2xl font-medium tracking-tight">
-        {study ? article.diagnostics : article.psdHeading}
+        {article.psdHeading}
       </h2>
       <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
         {article.comparison}
+      </p>
+      <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+        <Grade value={(psdGrade.passed * 100) / psdGrade.total} />
+        <span>{article.psdRule}</span>
       </p>
       <PsdExamples />
       <PixelBenchmark />
@@ -507,9 +539,9 @@ export function PsdFidelity({
           {article.edits}
         </a>
       </p>
-      {!study && <DecoderTiming />}
+      <DecoderTiming />
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm underline underline-offset-4">
-        {studyHref && <a href={studyHref}>{article.fullStudy}</a>}
+        <GradingLinks folder="psd-import" />
         <a download href="/store-preview/samples/psd/results.csv">
           {article.csv}
         </a>
@@ -517,14 +549,23 @@ export function PsdFidelity({
           {article.evidence}
         </a>
       </div>
-      <FileDetails count={psds.length}>
+      <FileDetails summary={psds.length + " " + article.resultFiles}>
         <p className="my-4 lg:max-w-[75%]">{article.psdMethod}</p>
-        <table className="w-full table-fixed text-left text-sm">
+        <table className="w-full table-fixed text-left text-xs [overflow-wrap:anywhere] sm:text-sm">
           <thead>
             <tr>
-              <th className="w-[37%] font-medium">{article.psdFile}</th>
-              <th className="w-[24%] font-medium">Pixels</th>
-              <th className="text-right font-medium">{article.threshold}</th>
+              <th scope="col" className="w-[32%] font-medium">
+                {article.psdFile}
+              </th>
+              <th scope="col" className="text-right font-medium">
+                {article.threshold}
+              </th>
+              <th scope="col" className="w-[22%] ps-2 text-right font-medium">
+                {article.psdGrade}
+              </th>
+              <th scope="col" className="w-[24%] ps-2 text-right font-medium">
+                {article.readerMedian}
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -540,9 +581,9 @@ export function PsdFidelity({
                   >
                     {row.id}
                   </a>
-                </td>
-                <td>
-                  {row.width} × {row.height}
+                  <span className="block text-xs tabular-nums">
+                    {row.width} × {row.height} px
+                  </span>
                 </td>
                 <td className="text-right tabular-nums">
                   {row.over8Percent !== undefined && (
@@ -563,6 +604,31 @@ export function PsdFidelity({
                         ? "Size differs"
                         : row.depth + "-bit"
                       : row.over8Percent.toFixed(2) + "%"}
+                </td>
+                <td className="ps-2 text-right tabular-nums">
+                  {row.maxDelta === undefined ? (
+                    article.unscored
+                  ) : (
+                    <>
+                      <span
+                        className={
+                          row.maxDelta <= psdTolerance
+                            ? "text-emerald-300 light:text-emerald-800"
+                            : "text-rose-300 light:text-rose-800"
+                        }
+                      >
+                        {row.maxDelta <= psdTolerance
+                          ? article.pass
+                          : article.fail}
+                      </span>
+                      <span className="block text-xs">{row.maxDelta}/255</span>
+                    </>
+                  )}
+                </td>
+                <td className="ps-2 text-right tabular-nums">
+                  {row.reader.outcome === "ok"
+                    ? row.reader.median_ms.toFixed(3) + " ms"
+                    : article.rejected}
                 </td>
               </tr>
             ))}
@@ -599,7 +665,7 @@ export const designGrades = editors.map(([app, key]) => {
     match,
     passed,
     total,
-    grade: Math.round((100 * passed) / total),
+    grade: (100 * passed) / total,
   };
 });
 
@@ -643,7 +709,7 @@ function PixelDiff({
 }: {
   app: string;
   delta: number;
-  diff?: string;
+  diff: string;
 }) {
   const [open, setOpen] = useState(false);
   const tone =
@@ -656,17 +722,15 @@ function PixelDiff({
   const view = app + " · " + article.amplified;
   return (
     <span className="ms-auto inline-flex items-center gap-1 text-xs">
-      {diff && (
-        <a
-          className="inline-flex min-h-9 min-w-9 items-center gap-0.5 whitespace-nowrap hover:underline! focus-visible:underline!"
-          href={diff}
-          title={view}
-          aria-label={view}
-        >
-          <IconPhoto size={15} aria-hidden />
-          {article.amplification}
-        </a>
-      )}
+      <a
+        className="inline-flex min-h-9 min-w-9 items-center gap-0.5 whitespace-nowrap hover:underline! focus-visible:underline!"
+        href={diff}
+        title={view}
+        aria-label={view}
+      >
+        <IconPhoto size={15} aria-hidden />
+        {article.amplification}
+      </a>
       <Tooltip open={open} onOpenChange={setOpen}>
         <TooltipTrigger
           type="button"
@@ -725,15 +789,9 @@ function DesignImage({
   );
 }
 
-export function DesignGallery({ editor }: { editor?: string } = {}) {
-  const samples = editor
-    ? designSamples.map((file) => ({
-        ...file,
-        renders: file.renders.filter((r) => r.app === editor),
-      }))
-    : designSamples;
+function DesignGallery() {
   return (
-    <SampleTabs files={samples} thumbnail={(file) => file.preview}>
+    <SampleTabs files={designSamples} thumbnail={(file) => file.preview}>
       {(file) => (
         <TooltipProvider delayDuration={150}>
           <span className="sr-only" aria-live="polite" aria-atomic="true">
@@ -747,12 +805,7 @@ export function DesignGallery({ editor }: { editor?: string } = {}) {
           </span>
           <div
             key={file.anchor}
-            className={
-              "grid grid-cols-4 gap-3 md:grid-cols-3 md:gap-6 " +
-              (editor
-                ? "max-md:[&>figure:last-child]:col-start-2"
-                : "max-md:[&>figure:first-child]:col-start-2")
-            }
+            className="grid grid-cols-4 gap-3 md:grid-cols-3 md:gap-6 max-md:[&>figure:first-child]:col-start-2"
           >
             <DesignImage
               src={file.preview}
@@ -767,26 +820,14 @@ export function DesignGallery({ editor }: { editor?: string } = {}) {
               </a>
             </DesignImage>
             {file.renders.map((render) => (
-              <Fragment key={render.app}>
-                <DesignImage
-                  src={render.src}
-                  alt={file.name + " · " + render.app}
-                >
-                  <EditorLabel name={render.app} compact="inline" />
-                  {!editor && <PixelDiff {...render} />}
-                </DesignImage>
-                {editor && (
-                  <DesignImage
-                    src={render.diff}
-                    alt={
-                      file.name + " · " + render.app + " · " + article.amplified
-                    }
-                  >
-                    <span>{article.diffCaption}</span>
-                    <PixelDiff app={render.app} delta={render.delta} />
-                  </DesignImage>
-                )}
-              </Fragment>
+              <DesignImage
+                key={render.app}
+                src={render.src}
+                alt={file.name + " · " + render.app}
+              >
+                <EditorLabel name={render.app} compact="inline" />
+                <PixelDiff {...render} />
+              </DesignImage>
             ))}
           </div>
         </TooltipProvider>
@@ -795,22 +836,29 @@ export function DesignGallery({ editor }: { editor?: string } = {}) {
   );
 }
 
-export function DesignMatchBars() {
-  return designGrades.map(({ app, values, match, passed }) => (
-    <MatchBar
-      key={app}
-      editor={app}
-      name={app + " · " + match + " median pixel match"}
-      labels={["≤5% diff", ">5–10% diff", ">10% diff"]}
-      counts={[
-        passed,
-        values.filter((x) => x > passLimit && x <= 10).length,
-        values.filter((x) => x > 10).length,
-      ]}
-    />
+function DesignMatchBars() {
+  return designGrades.map(({ app, values, match, passed, total, grade }) => (
+    <div key={app} className="min-w-0">
+      <p className="mt-0 mb-2 flex items-center gap-3 text-sm">
+        <Grade value={grade} />
+        <span>
+          {passed}/{total} {article.filesPassed}
+        </span>
+      </p>
+      <MatchBar
+        editor={app}
+        name={app + " · " + match + " median pixel match"}
+        labels={["≤5% diff", ">5–10% diff", ">10% diff"]}
+        counts={[
+          passed,
+          values.filter((x) => x > passLimit && x <= 10).length,
+          values.filter((x) => x > 10).length,
+        ]}
+      />
+    </div>
   ));
 }
-export function DesignHandoff() {
+function DesignHandoff() {
   return (
     <p className="mt-5 max-w-[78ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
       {article.figSave}{" "}
@@ -843,7 +891,10 @@ export function DesignFidelity() {
       <p className="mt-5 lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]">
         {article.figMedian}
       </p>
-      <FileDetails count={25}>
+      <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <GradingLinks folder="fig-files" />
+      </div>
+      <FileDetails summary={designs.length + " " + article.resultFiles}>
         <p className="my-4 lg:max-w-[75%]">{article.figMethod}</p>
         <table className="w-full table-fixed text-left text-sm">
           <thead>
@@ -870,7 +921,7 @@ export function DesignFidelity() {
                 </td>
                 {[row.figcraft, row.pencil].map((v, i) => (
                   <td key={i} className="text-right tabular-nums">
-                    {v == null ? "Unscored" : v.toFixed(2) + "%"}
+                    {v == null ? article.unscored : v.toFixed(2) + "%"}
                   </td>
                 ))}
               </tr>
@@ -894,7 +945,6 @@ const article = {
   seeAll: "See all",
   resultFiles: "files and results",
   psdHeading: "File compatibility · PSD",
-  diagnostics: "PSD compatibility",
   limit: "Allowed difference per color channel (0–255)",
   exact: "Exact",
   accepted: "Within tolerance",
@@ -903,7 +953,17 @@ const article = {
   within: "files stayed within {n}/255 for every red, green and blue value.",
   tiles:
     "Each block is one file. Across the 22 exports, 0.86% of pixels differed by more than 8 levels. We tested the mountain, reeds and retro interface separately.",
-  fullStudy: "Read the full Photoshop benchmark",
+  psdRule:
+    "PhotoCraft’s score uses the share of files that stayed within 8/255 in every color channel. Adjusting the limit below changes only the chart.",
+  psdGrade: "PhotoCraft · Max difference",
+  readerMedian: "Compositor · Median read",
+  pass: "Pass",
+  fail: "Fail",
+  unscored: "Unscored",
+  rejected: "Rejected",
+  gradeMethod: "How we grade imports",
+  compareCode: "Pixel comparison code",
+  filesPassed: "files passed",
   csv: "Download all 26 results (CSV)",
   roundTrip: "26/26 files reopened in Photoshop.",
   reopen:
@@ -913,8 +973,10 @@ const article = {
   comparison:
     "Both apps opened 26 PSDs. We compared 22 exports. Three 32-bit files needed tone mapping and one artboard exported at different sizes. Exact requires identical pixels. The other settings allow color differences up to the selected limit in every pixel.",
   decoder: "Compositor’s PSD reader",
+  decoderScope: "PSD decoder only",
+  decoded: "files decoded",
   decoderResults:
-    "per file. We timed five reads per file in memory and took the median time for each. We report the median across the 23 files that decoded. The reader rejected three 32-bit files. We didn’t time display or editing.",
+    "per file. We timed five reads from memory per file and took the median across the 23 file medians. The reader rejected three 32-bit files. This check excludes loading, display and editing and carries no grade.",
   psdMethod:
     "These small files isolate individual features. Photoshop cropped the artboard to 916 × 984 pixels. PhotoCraft exported the full 1154 × 1061 canvas. We compared PNGs over white and black backgrounds. In the sample comparisons, coral marks pixels where any red, green or blue value differed by more than 8 on either background. The table and coral overlays always use the 8-level cutoff. The control above changes only the file counts. A match says nothing about whether layers stay editable.",
   psdFile: "Source PSD",
@@ -926,7 +988,7 @@ const article = {
   figSaveLink: "Save and reopen results", // i18n-ignore: English research edition.
   figHeading: "Compatibility",
   figMedian:
-    "The match is the median share of pixels within 16 levels out of 255 in each color channel. The bars group files by how many pixels fell outside that tolerance. Embedded previews can be out of date, and fonts and smoothing affect the result.",
+    "A file passes if at least 95% of its pixels match the saved Figma preview within 16 levels per color channel on a 0–255 scale. The score is the percentage of files that passed. The bars group files by how many pixels fell outside that tolerance. Previews can be out of date, and fonts and smoothing affect the result.",
   figMethod:
     "We counted pixels where any RGB channel differed by more than 16 out of 255. Smaller percentages mean a closer match to the saved preview. Three files lacked previews and one was blank. Both tools also opened a second empty file.",
   figFile: "Source .fig",
@@ -935,7 +997,6 @@ const article = {
   reference: "Figma preview embedded in the .fig file",
   source: "Source .fig",
   amplified: "View pixel differences amplified 4×",
-  diffCaption: "Differences ×4",
   amplification: "4×",
   criterion:
     "of pixels differ from the preview embedded in the .fig file by more than 16 out of 255 in at least one RGB channel.",

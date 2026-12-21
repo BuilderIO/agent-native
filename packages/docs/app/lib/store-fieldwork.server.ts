@@ -1,5 +1,8 @@
+import excelUniver from "../../scripts/store-evidence/fieldwork/office/excel-univer.json";
 import localOffice from "../../scripts/store-evidence/fieldwork/office/local.json";
+import powerpointOpenSlide from "../../scripts/store-evidence/fieldwork/office/powerpoint-open-slide.json";
 import sharedOffice from "../../scripts/store-evidence/fieldwork/office/shared.json";
+import wordCraft from "../../scripts/store-evidence/fieldwork/office/wordcraft.json";
 import {
   communitySample,
   pilotIds,
@@ -77,7 +80,37 @@ function publicTrial(record: RecordedTrial, base: string): Trial {
   };
 }
 
-type Report = Omit<Fieldwork, "trial"> & { trial: RecordedTrial };
+const docsNavigation: RecordedTrial = {
+  timing: { kind: "diagnostic", apps: ["Google Docs", "WordCraft"] },
+  metric: "Navigating a long document",
+  scope:
+    "Google Docs and WordCraft for Mac both reached the right line in all six pairs. WordCraft showed it in the first screenshot. Docs took two or three. These times include the shortcut, scrolling and screen capture.",
+  summary:
+    "In a separate export check, both editors **saved the revised heading in DOCX**. Docs started from pasted text. WordCraft opened the original and flagged a missing font.",
+  method:
+    "December 20, 2026 · We used Command–Down Arrow and Command–Up Arrow to move between the title and last entry of the same 124 paragraphs in Google Docs in Chrome and WordCraft 0.21.0 for Mac. We excluded one pair for uneven disk activity. The six remaining pairs include automation time and do not affect the grade.",
+  source: "office/wordcraft.md#navigating-a-long-document",
+  runs: wordCraft.docs,
+  images: [
+    {
+      app: "Google Docs",
+      src: "/store-preview/workflows/office-google-docs.webp",
+      caption:
+        "Google Docs shows the edited heading in both the document outline and the pasted survey.",
+    },
+    {
+      app: "WordCraft",
+      src: "/store-preview/workflows/office-wordcraft.webp",
+      caption:
+        "The saved DOCX reopened in WordCraft with “Annual” in the heading and a warning about a missing font.",
+    },
+  ],
+};
+
+type Report = Omit<Fieldwork, "trial" | "additionalTrials"> & {
+  trial: RecordedTrial;
+  additionalTrials?: RecordedTrial[];
+};
 const reports: Partial<Record<string, Report>> = {
   "ableton-live": {
     grid: {
@@ -2485,6 +2518,24 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: {
+          kind: "diagnostic",
+          apps: ["Microsoft Excel", "Univer Sheets"],
+        },
+        metric: "Selecting cells in Excel and Univer Sheets",
+        scope:
+          "The selection reached A28 in a median of **149.15 ms in Excel for Mac** and **39.28 ms in Univer Sheets**. Both apps selected all 30 cells in the second task. These times include animation and screen capture. We didn’t test GridCraft in this comparison.",
+        summary:
+          "We checked the highlighted cells against reference images twice in a row and again after a pause. All six pairs per task passed. These two selection tasks carry no performance grade.",
+        method:
+          "December 21, 2026 · On an M4 Max we loaded the same 186 cells in Excel for Mac 16.118 and the Store build of Univer Sheets 1.6.3 in Chrome. We alternated which app went first. Timing started when we pressed Enter after typing A28 or Command-Shift-Down from A2 and stopped at the second matching screenshot.",
+        source: "office/excel-univer.md",
+        runs: excelUniver,
+        images: [],
+      },
+    ],
     trial: {
       local: localOffice.excel,
       scope:
@@ -3522,74 +3573,7 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
-    trial: {
-      metric: "Document navigation speed",
-      scope:
-        "Google Docs reached the last page sooner. WordCraft showed the first search result sooner **in a sidebar**. Google Docs highlighted it in the document. These times include screenshot checks.",
-      summary:
-        "Google Docs and WordCraft both **saved the revised heading in DOCX**. Docs started from pasted text. WordCraft opened the original file and flagged a missing font.",
-      method:
-        "December 19–20, 2026 · Docs exported the expected text twice through File and twice through menu search. Eight other attempts failed validation or automation. WordCraft 0.21.0 completed four edits and downloads. In a separate five-page document, Docs highlighted search results in the text and WordCraft listed them in a sidebar.",
-      source: "office/README.md",
-      runs: [
-        {
-          app: "Google Docs",
-          tasks: [
-            {
-              task: "Show the first readable match",
-              ms: [231.48, 241.23, 225.12, 223.62, 238.75, 228.01],
-            },
-            {
-              task: "Scroll to the last entry",
-              ms: [36.5, 42.32, 39.82, 44.47, 34.9, 39.41],
-            },
-            {
-              task: "Edit the heading and export via File menu",
-              attempts: 7,
-              ms: [2013, 2074],
-            },
-            {
-              task: "Edit the heading and export via menu search",
-              attempts: 5,
-              ms: [2338, 2501],
-            },
-          ],
-        },
-        {
-          app: "WordCraft",
-          tasks: [
-            {
-              task: "Show the first readable match",
-              ms: [205.46, 168.32, 174.1, 221.45, 159.77, 173.46],
-            },
-            {
-              task: "Scroll to the last entry",
-              ms: [327.35, 303.43, 318.58, 339.03, 304.96, 331.96],
-            },
-            {
-              task: "Edit the heading and save a DOCX",
-              attempts: 4,
-              ms: [682, 693, 700, 717],
-            },
-            ...sharedOffice.word,
-          ],
-        },
-      ],
-      images: [
-        {
-          app: "Google Docs",
-          src: "/store-preview/workflows/office-google-docs.webp",
-          caption:
-            "Google Docs shows the edited heading in both the document outline and the pasted survey.",
-        },
-        {
-          app: "WordCraft",
-          src: "/store-preview/workflows/office-wordcraft.webp",
-          caption:
-            "The saved DOCX reopened in WordCraft with “Annual” in the heading and a warning about a missing font.",
-        },
-      ],
-    },
+    trial: docsNavigation,
     feedback: [
       {
         name: "Google Docs",
@@ -5999,6 +5983,24 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: {
+          kind: "diagnostic",
+          apps: ["Microsoft PowerPoint", "Open Slide"],
+        },
+        metric: "Moving between slides in PowerPoint and Open Slide",
+        scope:
+          "Both editors showed the correct slide in every run. The median times differed by **less than one screen capture interval** on both tasks, so we couldn’t tell which editor responded sooner.",
+        summary:
+          "We clicked the first thumbnail from slide 3, then used Down Arrow from slide 1 to reach slide 2. Each task had six pairs. We tested these two editors separately from DeckCraft and left the results out of the performance grade.",
+        method:
+          "December 21, 2026 · On an M4 Max we reopened a three-slide deck in the Store build of Open Slide 2.6.0 in Chrome and opened its editable PPTX export in PowerPoint for Mac 16.118. We alternated which app went first. We timed each click or keypress until two consecutive screenshots matched the target slide. We tested navigation in the editor only.",
+        source: "office/powerpoint-open-slide.md",
+        runs: powerpointOpenSlide,
+        images: [],
+      },
+    ],
     trial: {
       local: localOffice.powerpoint,
       scope:
@@ -7732,18 +7734,40 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
-      timing: { kind: "diagnostic", apps: ["Ghostty"] },
-      metric: "Launching Ghostty and running a script",
+      timing: { kind: "diagnostic", apps: ["Warp", "Ghostty"] },
+      metric: "Find a line and copy earlier output",
+      scope:
+        "Both terminals found the line in about a third of a second. Copying took **123 ms in Warp and 169 ms in Ghostty**. The extra clicks in Ghostty account for the gap.",
       summary:
-        "The script returned the correct total on **all three launches**. We timed from launch until the result appeared on disk, including the time to run the script. We stopped at Warp’s welcome screen.",
+        "All eight copies contained exactly the three lines we wanted. Warp copied the selected block’s output. Ghostty used shell integration to select the output with a Command-triple-click.",
       method:
-        "December 19, 2026 · M4 Max, macOS 27.2 · Ghostty 1.4.0 ran with a clean configuration. We verified its output against the expected total. Warp 0.2026.12.16.08.18.00 was launched in an isolated profile. No AI tools were used. We retained all three times in field notes. The original event logs are unavailable. Background load was uncontrolled. From process launch we checked for the expected result on disk at roughly 100 ms intervals.",
-      source: "dev/README.md#individual-local-timings-on-december-19",
+        "December 21, 2026 · M2 Pro, macOS 26.5.2 · Warp Stable 0.2026.12.16.08.18.00 and Ghostty 1.4.0. We alternated the order for four pairs per task. Find ended when the highlight appeared above 240 lines. Copy ended when the clipboard changed to the expected text. The script budgeted 48 ms for the four extra mouse events in Ghostty. We excluded both tasks from the speed grade.",
+      source: "dev/terminal.md",
       runs: [
+        {
+          app: "Warp",
+          tasks: [
+            {
+              task: "Find an offscreen line",
+              ms: [326.873, 325.358, 314.895, 346.012],
+            },
+            {
+              task: "Copy earlier output",
+              ms: [122.637, 122.357, 128.824, 123.52],
+            },
+          ],
+        },
         {
           app: "Ghostty",
           tasks: [
-            { task: "Launch and run a local script", ms: [2354, 709, 1016] },
+            {
+              task: "Find an offscreen line",
+              ms: [322.221, 321.277, 322.286, 318.256],
+            },
+            {
+              task: "Copy earlier output",
+              ms: [180.524, 166.05, 168.607, 169.62],
+            },
           ],
         },
       ],
@@ -7756,6 +7780,26 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["Ghostty"] },
+        metric: "Launching Ghostty and running a script",
+        summary:
+          "The script returned the correct total on **all three launches**. We timed from launch until the result appeared on disk, including the time to run the script. We stopped at Warp’s welcome screen.",
+        method:
+          "December 19, 2026 · M4 Max, macOS 27.2 · Ghostty 1.4.0 ran with a clean configuration. We verified its output against the expected total. Warp 0.2026.12.16.08.18.00 was launched in an isolated profile. No AI tools were used. We retained all three times in field notes. The original event logs are unavailable. Background load was uncontrolled. From process launch we checked for the expected result on disk at roughly 100 ms intervals.",
+        source: "dev/README.md#individual-local-timings-on-december-19",
+        runs: [
+          {
+            app: "Ghostty",
+            tasks: [
+              { task: "Launch and run a local script", ms: [2354, 709, 1016] },
+            ],
+          },
+        ],
+        images: [],
+      },
+    ],
     feedback: [
       {
         name: "Warp",
@@ -7861,58 +7905,18 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [docsNavigation],
     trial: {
-      local: localOffice.word,
+      timing: { kind: "diagnostic", apps: ["Microsoft Word", "WordCraft"] },
+      metric: "Editing a short report",
       scope:
-        "For navigation, we opened the same eight-page document in both web viewers on a shared M5 Pro. We timed six jumps in each direction until the expected text appeared.",
+        "Saving the revised report took a median of **239 ms in WordCraft** and **557 ms in Word for Mac**, including the file check. Both editors finished selecting the text by the first screenshot, so we couldn’t tell which responded first.",
       summary:
-        "Word and WordCraft **kept all seven paragraphs** when we edited the heading and saved the DOCX. WordCraft flagged a missing font.",
+        "Both Mac editors **kept all seven paragraphs** with the revised heading. In a separate browser check, WordCraft flagged a missing font.",
       method:
-        "December 19–20, 2026 · We checked the revised title and the remaining text separately from layout. In a separate eight-page document we checked that the Ctrl+Home and Ctrl+End shortcuts reached the first and last pages in both web viewers.",
-      source: "office/README.md#first-and-last-pages",
-      runs: [
-        {
-          app: "Microsoft Word",
-          tasks: [
-            {
-              task: "Jump to the last page of the DOCX",
-              ms: [271.77, 270.596, 290.809, 289.578, 272.19, 275.934],
-              attempts: 11,
-            },
-            {
-              task: "Return to the first page of the DOCX",
-              ms: [304.029, 274.777, 274.933, 273.672, 263.905, 308.459],
-              attempts: 7,
-            },
-            {
-              task: "Edit the heading and download a Word copy",
-              attempts: 6,
-              ms: [3316, 3358, 3044, 3154],
-            },
-          ],
-        },
-        {
-          app: "WordCraft",
-          tasks: [
-            {
-              task: "Jump to the last page of the DOCX",
-              ms: [96.122, 227.735, 215.028, 94.691, 102.386, 92.33],
-              attempts: 11,
-            },
-            {
-              task: "Return to the first page of the DOCX",
-              ms: [101.664, 95.525, 99.332, 102.762, 108.276, 91.325],
-              attempts: 7,
-            },
-            {
-              task: "Edit the heading and save a DOCX",
-              attempts: 4,
-              ms: [682, 693, 700, 717],
-            },
-            ...sharedOffice.word,
-          ],
-        },
-      ],
+        "December 20, 2026 · We opened local copies in Word for Mac 16.118.26121439 and WordCraft 0.21.0 for Mac. We checked the saved text twice and compared selection screenshots with reference images. Four of ten save pairs and four of twelve selection pairs passed the CPU and disk checks. Window sizes differed, which affects capture time. Only one task measured a verified save, so performance stays out of the grade.",
+      source: "office/wordcraft.md#editing-a-short-report",
+      runs: wordCraft.word,
       images: [
         {
           app: "Microsoft Word",
@@ -7984,6 +7988,11 @@ export function storeFieldwork(locale: string, slug?: string) {
   return {
     ...(data.grid && { grid: data.grid }),
     trial: publicTrial(data.trial, base),
+    ...(data.additionalTrials && {
+      additionalTrials: data.additionalTrials.map((trial) =>
+        publicTrial(trial, base),
+      ),
+    }),
     ...(data.feedback
       ? {
           feedback: data.feedback.map((row) => ({

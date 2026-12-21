@@ -7,7 +7,7 @@ import { additionalFeatures } from "./store-additional-features-data";
 import type { Comparison } from "./store-alternatives-data";
 import {
   communitySample,
-  communityScore,
+  benchmarkFeedback,
   pilotIds,
 } from "./store-community-data";
 import { options, prices } from "./store-comparison-sources";
@@ -184,16 +184,20 @@ export function GroupQuickReview({
   );
   const graded = speed.some((score) => score !== null);
   return (
-    <section aria-label={article.overview} className="min-w-0">
-      <div className="mb-4 relative">
-        <h2 className="m-0 text-lg font-medium tracking-tight sm:text-xl">
+    <section
+      id="prices"
+      aria-label={article.coverage}
+      className="min-w-0 scroll-mt-32"
+    >
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+        <h2 className="m-0 text-2xl font-medium tracking-tight">
           {article.overview}
         </h2>
         <details
           id="pricing"
-          className="group scroll-mt-36 text-sm leading-5 text-[var(--b-text-secondary)]"
+          className="group scroll-mt-36 open:w-full text-sm leading-5 text-[var(--b-text-secondary)]"
         >
-          <summary className="absolute end-0 top-1 flex cursor-pointer text-xs sm:text-sm list-none items-center gap-1 [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer text-xs sm:text-sm list-none items-center gap-1 [&::-webkit-details-marker]:hidden">
             {article.grading}
             <IconChevronDown
               size={16}
@@ -291,7 +295,7 @@ export function GroupQuickReview({
           const feedback = fieldwork?.feedback?.find(
             (item) => item.name === name || item.name === app?.name,
           );
-          const { score } = communityScore(
+          const { score } = benchmarkFeedback(
             feedback?.sources ?? sample?.sources ?? [],
           );
           const core = coverage(
@@ -307,9 +311,10 @@ export function GroupQuickReview({
           const custom = customGrade(name),
             timing = speed[i];
           const reading =
-            !timing && fieldwork?.trial
-              ? performanceReading(name, fieldwork?.trial)
-              : undefined;
+            !timing &&
+            [fieldwork?.trial, ...(fieldwork?.additionalTrials ?? [])].some(
+              (t) => t && performanceReading(name, t),
+            );
           return (
             <article
               key={name}
@@ -414,13 +419,14 @@ export function GroupQuickReview({
 const article = {
   grading: "Grading & pricing",
   study: "How we tested the apps and analyzed feedback",
-  overview: "Feature grades",
+  overview: "Pricing and feature coverage",
+  coverage: "Feature grades",
   grade: "Feature coverage grade",
   scale: "Scoring · A ≥90% · B ≥75% · C ≥50% · D below 50%",
   method:
     "Each supported feature earns one point. Partial support or a required mod earns half a point. Unavailable features earn zero. Unverified features are excluded from both points and possible totals.",
   weight:
-    "Both grades use 75% core and 25% additional features. The original gets full credit for the documented features used as the baseline. We skip unverified extras for both apps.",
+    "The feature coverage letters here use 75% core and 25% additional features. Only core features count toward the overall benchmark. The original gets full credit for the documented features used as the baseline. We skip unverified extras for both apps.",
   coreOnly: "Grades cover core features only.",
   unverified: "Unverified core features ·",
   custom: "Customization",
@@ -429,7 +435,7 @@ const article = {
   customRule:
     "Customization · A for editable app source, B for extensions, scripting or APIs, C for documented settings or templates. Mods let you change a workflow without rebuilding the app.",
   sentimentRule:
-    "Sentiment · Positive reports earn one point and mixed reports earn half. We exclude support forums and require at least 20 other reports and at least half the sample from outside support forums. A dash means there’s too little evidence to grade.",
+    "Sentiment · Positive reports earn one point and mixed reports earn half. We exclude support forums and only score sources with at least 40 firsthand reports. A dash means there’s too little evidence to grade.",
   editorSpeed:
     "Performance · We timed two separate tasks in four desktop editors. We measured how soon text appeared after launch and how soon an edit appeared in an already open file. We leave the separate save and extension tests out of the grade.",
   speed:

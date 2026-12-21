@@ -47,20 +47,17 @@ import { methodologyMarkdown } from "./components/store-site/benchmark-methodolo
 import {
   benchmarkIndex,
   benchmarkMethodology,
-  benchmarkPairs,
-  photoshopStudy,
+  codingStudy,
 } from "./components/store-site/benchmark-pages";
-import { alternativesPath } from "./components/store-site/store-alternatives-data";
 import {
-  development,
-  through,
-} from "./components/store-site/store-development";
+  alternatives,
+  alternativesPath,
+} from "./components/store-site/store-alternatives-data";
 import {
   appsMarkdown,
   buildStorePages,
   buildModPages,
 } from "./components/store-site/store-pages";
-import { evidenceUrl } from "./components/store-site/store-photo-report-data";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
 import { buildAlternativesPages } from "./lib/alternatives-pages.server";
@@ -684,7 +681,7 @@ ${enUS.store.title} ${enUS.store.tagline}
         "# Agent Skills\n\nInstall app-backed skills your coding agent runs as slash commands. `/visual-plan` opens structured visual plans before you build; `/visual-recap` turns a PR diff into a high-altitude review. Install with `npx @agent-native/core@latest skills add visual-plan`.\n",
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/skills.tsx")),
     },
-    ...buildAlternativesPages(VITE_STORE_SITE).map(withBenchmarkLinks),
+    ...buildAlternativesPages(VITE_STORE_SITE),
     ...(VITE_STORE_SITE === "false" ? [] : benchmarkPages()),
     ...buildSiteContentPages(loadSiteContentFromDisk(rootDir)),
     ...docsPages,
@@ -791,36 +788,7 @@ function titleFromSlug(slug: string): string {
     .join(" ");
 }
 
-function benchmarkLink({ title, path }: typeof benchmarkIndex) {
-  return `- [${title}](${path})`;
-}
-
-function withBenchmarkLinks(page: AgentWebPage) {
-  const links = benchmarkPairs
-    .filter((pair) => page.path === alternativesPath + pair.slug + "/")
-    .map(benchmarkLink);
-  if (!links.length) return page;
-  return {
-    ...page,
-    markdown: [page.markdown, "## Benchmarks", links.join("\n"), ""].join(
-      "\n\n",
-    ),
-  };
-}
-
 function benchmarkPages() {
-  const rows = benchmarkRows();
-  const methodLink = benchmarkLink(benchmarkMethodology);
-  const indexLink = benchmarkLink(benchmarkIndex);
-  const study = [
-    "PhotoCraft exported all 26 PSDs. Three 32-bit files needed tone mapping and an artboard produced different image sizes. Of the remaining 22 images, 12 matched Photoshop exactly and 17 were within eight levels per channel. The standalone Compositor decoder read 23 of 26 files.",
-    "",
-    "Photoshop reopened all 26 PhotoCraft saves after a blank layer was added. The 23 eight-bit files rendered identically in Photoshop before and after. This check does not establish that existing layers can still be edited.",
-    "",
-    "[Per-file data (CSV)](/store-preview/samples/psd/results.csv) · [Reproduction instructions](https://github.com/BuilderIO/agent-native/tree/main/packages/docs/scripts/store-evidence/psd-import)",
-    "",
-  ];
-  const coding = evidenceUrl.replace("/README.md", "/coding-tools/");
   return [
     {
       ...benchmarkIndex,
@@ -829,11 +797,17 @@ function benchmarkPages() {
         "",
         benchmarkIndex.description,
         "",
-        ...benchmarkPairs.map(benchmarkLink),
+        ...benchmarkRows().map(
+          ({ app, original, slug, id }) =>
+            `- [${app} vs. ${original}](${alternativesPath}${slug}/#score-${id})`,
+        ),
         "",
-        methodLink,
-        "- [All comparison guides](/apps/alternatives/)",
-
+        `- [${benchmarkMethodology.title}](${benchmarkMethodology.path})`,
+        `- [${codingStudy.title}](${codingStudy.path}${codingStudy.hash})`,
+        "",
+        `## [All comparison guides](${alternativesPath})`,
+        "",
+        ...alternatives.map(({ name, path }) => `- [${name}](${path})`),
         "",
       ].join("\n"),
     },
@@ -841,54 +815,5 @@ function benchmarkPages() {
       ...benchmarkMethodology,
       markdown: methodologyMarkdown(),
     },
-    ...benchmarkPairs.map(
-      ({ id, slug, app, original, path, title, description }) => {
-        const lines = ["# " + title, "", description, ""];
-        if (id === "t3-code") {
-          lines.push(
-            "Both clients preserved the existing files after a failed CSV edit and applied the same fix on retry. A script supplied the tool calls and the solution, so the test measures recovery and file preservation.",
-            "",
-            `[Recovery trials](${coding}controls/README.md)`,
-            "",
-            "- [OpenCode](/apps/store/opencode/)",
-            "- [T3 Code](/apps/store/t3/)",
-          );
-        } else {
-          const row = rows.find((item) => item.id === id);
-          if (!row) throw new Error("Missing benchmark results for " + id);
-          const project = development(app);
-          lines.push(
-            `${app} fully supports ${row.supported} of the ${row.supported + row.partial + row.missing + row.unknown} tasks we checked in ${original}.`,
-            "",
-            `- Core features · ${row.supported} supported, ${row.partial} partial, ${row.missing} missing, ${row.unknown} unverified`,
-          );
-          if (project)
-            lines.push(
-              `- [Development](${project.url}) · commits in ${project.active} of 12 weeks through ${through}`,
-            );
-          if (row.performance !== null)
-            lines.push(`- Performance · ${row.performance.toFixed(1)}/100`);
-          if (row.feedback !== null)
-            lines.push(
-              `- User sentiment · ${row.feedback}/100 from ${row.reports} reports`,
-            );
-          lines.push("");
-          if (path === photoshopStudy.path) lines.push(...study);
-          lines.push(
-            `- [${original} alternatives](${alternativesPath}${slug}/)`,
-            `- [${app}](/apps/store/${id}/)`,
-          );
-        }
-        const related = benchmarkPairs.filter(
-          (other) =>
-            other.id !== id &&
-            (other.slug === slug ||
-              other.app === original ||
-              other.original === app),
-        );
-        lines.push(...related.map(benchmarkLink), methodLink, indexLink, "");
-        return { path, title, description, markdown: lines.join("\n") };
-      },
-    ),
   ];
 }

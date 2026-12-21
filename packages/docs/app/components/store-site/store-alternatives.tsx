@@ -10,16 +10,18 @@ import { Link } from "react-router";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import {
   benchmarkIndex,
-  benchmarkPath,
-  benchmarkPairs,
-  photoshopStudy,
+  codingStudy,
+  benchmarkMethodology,
 } from "./benchmark-pages";
 import {
   alternatives,
   alternativesPath,
   type Comparison,
 } from "./store-alternatives-data";
+import { guideScore } from "./store-benchmark-compatibility";
+import type { RankingRows } from "./store-benchmark-ranking";
 import { editorChoice } from "./store-choices";
+import { CodingComparison } from "./store-coding-comparison";
 import { CommunityReports } from "./store-community";
 import { modGuide, guideTitle, type comparisonPage } from "./store-comparison";
 import { ComparisonQuestions } from "./store-comparison-questions";
@@ -47,9 +49,11 @@ import {
   hasGuideTimings,
   FieldFeedback,
   WorkflowTrial,
+  MeasurementsDownload,
 } from "./store-fieldwork";
 import { DesignFidelity, PsdFidelity } from "./store-file-fidelity";
 import { groupReport } from "./store-group-report-data";
+import { GuideScores } from "./store-guide-scores";
 import { Highlights } from "./store-highlights";
 import {
   InterfaceGallery,
@@ -85,6 +89,7 @@ import { comparisonTrial } from "./store-trial-data";
 import { StoreTrial } from "./store-trials";
 type Page = ReturnType<typeof comparisonPage> & {
   fieldwork?: Fieldwork | undefined;
+  scores?: RankingRows | undefined;
 };
 const panel =
   "flex flex-col gap-10 md:gap-14 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
@@ -265,10 +270,12 @@ function Hub({ page }: { page: Page }) {
 
 export function SectionNav({
   pair,
+  office = false,
   performance = true,
   mods = true,
 }: {
   pair: boolean;
+  office?: boolean;
   performance?: boolean;
   mods?: boolean;
 }) {
@@ -277,14 +284,17 @@ export function SectionNav({
   const links = [
     ["interface", "Interface"],
     ["matrix", "Features"],
-    ...(performance ? [["performance", "Performance"]] : []),
+    ["prices", "Pricing"],
+    ...(office ? [["office-files", "Compatibility"]] : []),
     ...(pair ? [["file-compatibility", "File imports"]] : []),
+    ...(performance ? [["performance", "Performance"]] : []),
     ["reports", "User feedback"],
     ["development", "Development"],
     ["customization", "Customization"],
     ...(mods ? [["editor-mods", "Mods"]] : []),
     ["recommendation", "Recommendation"],
     ["questions", "FAQs"],
+    ["scoring", "How we grade ↓"],
   ];
   useEffect(() => {
     const bar = nav.current;
@@ -300,13 +310,13 @@ export function SectionNav({
       setActive(current);
     }
     update();
-    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("scroll", update, { passive: true, capture: true });
     window.addEventListener("resize", update);
     return () => {
-      window.removeEventListener("scroll", update);
+      window.removeEventListener("scroll", update, true);
       window.removeEventListener("resize", update);
     };
-  }, [pair, performance, mods]);
+  }, [pair, office, performance, mods]);
   useEffect(() => {
     const bar = nav.current,
       link = bar?.querySelector<HTMLElement>("[aria-current]");
@@ -318,12 +328,12 @@ export function SectionNav({
     <nav
       ref={nav}
       aria-label={article.nav}
-      className="sticky top-16 z-30 flex gap-6 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] py-3 text-sm whitespace-nowrap text-[var(--b-text-secondary)]"
+      className="sticky top-16 z-30 -mt-10 flex gap-5 md:-mt-14 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] py-3 text-sm whitespace-nowrap text-[var(--b-text-secondary)]"
     >
       {links.map(([id, label]) => (
         <a
           key={id}
-          className="hover:text-[var(--b-text-primary)] aria-[current=location]:text-[var(--b-text-primary)]"
+          className="hover:text-[var(--b-text-primary)] aria-[current=location]:text-[var(--b-text-primary)] last:ms-auto last:text-blue-300 light:last:text-blue-800"
           aria-current={active === id ? "location" : undefined}
           href={"#" + id}
         >
@@ -1090,12 +1100,12 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       ? (guideSubtitles[guide.slug] ?? article.alternative + guide.name)
       : undefined;
   const report = guide.slug === "photoshop" && page.locale === "en-US";
-  const benchmarks =
-    page.locale === "en-US"
-      ? benchmarkPairs.filter((pair) => pair.slug === guide.slug)
-      : [];
-  const nameBenchmarks =
-    benchmarks.length > 1 || !subtitle || benchmarks[0]?.id !== primary.id;
+  const scores = page.scores ?? [];
+  const office = ["word", "excel", "powerpoint"].includes(guide.slug);
+  const additional = page.fieldwork?.additionalTrials ?? [];
+  const extra = additional.at(0);
+  const hasPrimary = hasGuideTimings(page.fieldwork?.trial);
+  const extras = hasPrimary ? additional : additional.slice(1);
   const otherApps = apps.slice(1);
   const first = page.items[0];
   const highlight = page.tasks.find(
@@ -1135,7 +1145,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       <div className="grid items-center gap-8 md:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-5">
           {subtitle || single ? (
-            <AppIcon app={primary} size={64} />
+            <AppIcon app={primary} size={76} />
           ) : (
             <img
               loading="lazy"
@@ -1147,11 +1157,15 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               alt=""
             />
           )}
-          <h1 className={title}>
+          <h1
+            className={
+              subtitle ? title + " lg:text-[clamp(3rem,5vw,4.5rem)]" : title
+            }
+          >
             {subtitle ? (
               <>
                 {primary.name}{" "}
-                <span className="mt-2 block text-balance text-[clamp(1.25rem,2vw,1.75rem)] leading-tight font-normal tracking-[-0.02em] text-[var(--b-text-secondary)]">
+                <span className="mt-2 block text-balance text-[clamp(1.25rem,2.2vw,2rem)] leading-tight font-normal tracking-[-0.02em] text-[var(--b-text-secondary)]">
                   {subtitle}
                 </span>
               </>
@@ -1165,24 +1179,14 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             />
           </p>
           {(single || compared) && (
-            <div className="flex flex-wrap items-center self-start">
+            <div className="flex flex-wrap items-center gap-5 self-start">
               <StoreActions type="app" id={primary.id} />
-            </div>
-          )}
-          {benchmarks.length > 0 && (
-            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 text-sm text-[var(--b-text-secondary)]">
-              {nameBenchmarks && <span>{article.benchmarks}</span>}
-              {benchmarks.map((pair) => (
-                <Link
-                  key={pair.path}
-                  to={path(pair.path)}
-                  aria-label={pair.title}
-                  className="inline-flex min-h-6 items-center gap-1 font-medium underline! underline-offset-4 hover:text-[var(--b-text-primary)]"
-                >
-                  {nameBenchmarks ? pair.app : article.benchmarks}
-                  <IconArrowRight size={14} aria-hidden />
-                </Link>
-              ))}
+              {page.locale === "en-US" && primary.source && (
+                <a className={link} href={primary.source}>
+                  {article.sourceCode}
+                  <IconArrowUpRight size={16} aria-hidden />
+                </a>
+              )}
             </div>
           )}
         </div>
@@ -1193,20 +1197,17 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           page={page}
         />
       </div>
-      {scoreGrid && (
-        <GroupQuickReview
-          group={scoreGrid}
-          guide={guide}
-          fieldwork={page.fieldwork}
-        />
+      {scores.length > 0 && (
+        <GuideScores rows={scores} fieldwork={page.fieldwork} />
       )}
-      {page.locale === "en-US" ? (
+      {page.locale === "en-US" && (
         <SectionNav
           pair={Boolean(decision)}
-          performance={desktopEditors || hasGuideTimings(page.fieldwork?.trial)}
+          office={office}
+          performance={desktopEditors || hasPrimary || Boolean(extra)}
           mods={modApps.length > 0}
         />
-      ) : null}
+      )}
       {page.locale === "en-US" && (
         <GuideInterfaces guide={guide} apps={apps} screens={screens} />
       )}
@@ -1214,7 +1215,17 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         <FeatureReport
           slug={guide.slug}
           guide={guide}
+          {...(scores.length === 1 && scores[0]
+            ? { score: guideScore(scores[0]).values[0] ?? null }
+            : {})}
           {...(page.fieldwork?.grid ? { grid: page.fieldwork.grid } : {})}
+        />
+      )}
+      {scoreGrid && (
+        <GroupQuickReview
+          group={scoreGrid}
+          guide={guide}
+          fieldwork={page.fieldwork}
         />
       )}
       {desktop && scoreGrid && (
@@ -1281,16 +1292,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {decision && guide.slug === "photoshop" && <PhotoSamples showDecoder />}
       {decision && guide.slug === "figma" && <DesignSamples />}
       {group && guide.slug === "miro" && <BoardSamples />}
-      {desktopEditors && <EditorTiming />}
-      {page.fieldwork?.trial && (
-        <WorkflowTrial
-          trial={page.fieldwork.trial}
-          names={page.fieldwork.grid?.apps ?? []}
-        />
-      )}
-      {decision && guide.slug === "photoshop" && (
-        <PsdFidelity studyHref={path(photoshopStudy.path)} />
-      )}
+      {decision && guide.slug === "photoshop" && <PsdFidelity />}
       {decision && guide.slug === "figma" && <DesignFidelity />}
       {page.locale === "en-US" && <OfficeFiles slug={guide.slug} />}
       {page.locale === "en-US" && !decision && comparisonTrial(guide.slug) && (
@@ -1306,10 +1308,39 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           <StoreTrial slug={guide.slug} />
         </details>
       )}
+      {desktopEditors && <EditorTiming />}
+      {page.fieldwork?.trial && (
+        <WorkflowTrial
+          trial={page.fieldwork.trial}
+          names={page.fieldwork.grid?.apps ?? []}
+          score={scores.length === 1 ? (scores[0]?.performance ?? null) : null}
+        />
+      )}
+      {extra && !hasPrimary && (
+        <WorkflowTrial trial={extra} names={extra.runs.map((r) => r.app)} />
+      )}
+      {extras.map((trial, index) => (
+        <details key={trial.source} className="group/extra min-w-0">
+          <summary className="flex cursor-pointer list-none items-center justify-center gap-2 rounded-lg border border-[var(--b-border-default)] px-4 py-3 text-center text-sm font-medium hover:bg-white/5 [&::-webkit-details-marker]:hidden">
+            {article.moreTasks} · {trial.runs[0]?.tasks.length} ·{" "}
+            {trial.runs.map((r) => r.app).join(" vs. ")}
+            <IconChevronDown
+              size={17}
+              aria-hidden
+              className="group-open/extra:rotate-180"
+            />
+          </summary>
+          <WorkflowTrial
+            id={"performance-" + (index + 2)}
+            trial={trial}
+            names={trial.runs.map((r) => r.app)}
+          />
+        </details>
+      ))}
       {guide.slug === "tldraw" && <DiagramTrial reverse={page.reverse} />}
       {group && guide.slug === "miro" && <DiagramTiming />}
       {page.fieldwork?.feedback && (
-        <FieldFeedback feedback={page.fieldwork.feedback} />
+        <FieldFeedback benchmark feedback={page.fieldwork.feedback} />
       )}
       {page.locale !== "en-US" &&
         !group &&
@@ -1453,7 +1484,26 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {decision && page.choice && (
         <ReadingNotes choice={page.choice} app={decision.app} />
       )}
-      {scoreGrid && <Development names={scoreGrid.apps} />}
+      {page.locale === "en-US" && guide.path === codingStudy.path && (
+        <section
+          id={codingStudy.hash.slice(1)}
+          className="min-w-0 scroll-mt-32 space-y-4 border-t border-[var(--b-border-subtle)] pt-8"
+        >
+          <h2 className="m-0 text-2xl font-medium tracking-tight">
+            {codingStudy.title}
+          </h2>
+          <CodingComparison />
+        </section>
+      )}
+      {scoreGrid && (
+        <Development
+          names={
+            guide.path === codingStudy.path
+              ? [...new Set([...scoreGrid.apps, "OpenCode"])]
+              : scoreGrid.apps
+          }
+        />
+      )}
       {scoreGrid && (
         <Customization
           names={scoreGrid.apps}
@@ -1653,10 +1703,47 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </div>
         </Shelf>
       )}
+      {scores.length > 0 && (
+        <section
+          id="scoring"
+          className="scroll-mt-32 space-y-4 border-t border-[var(--b-border-subtle)] pt-8"
+        >
+          <h2 className="m-0 text-2xl font-medium tracking-tight">
+            {article.scoring}
+          </h2>
+          <p className={body}>{article.scoringText}</p>
+          <p className={body}>{article.feedbackRule}</p>
+          <nav aria-label={article.related} className={researchLinks}>
+            {page.fieldwork && (
+              <MeasurementsDownload
+                slug={guide.slug}
+                fieldwork={page.fieldwork}
+              />
+            )}
+            <Link to={path(benchmarkMethodology.path)}>
+              {benchmarkMethodology.title}
+            </Link>
+            <Link to={path(benchmarkIndex.path)}>{benchmarkIndex.title}</Link>
+            {apps.map((app) => (
+              <Link key={app.id} to={path("/apps/store/" + app.id + "/")}>
+                {app.name} in the Store
+              </Link>
+            ))}
+            {guide.path === codingStudy.path && (
+              <Link to={path("/apps/alternatives/claude-code/")}>
+                Claude Code vs. OpenCode
+              </Link>
+            )}
+          </nav>
+        </section>
+      )}
       {related.length > 0 && (
         <Shelf title={t("store.explore")}>
           {page.locale === "en-US" && guide.slug === "claude-code" && (
-            <Link className={link} to={path(benchmarkPath("t3-code"))}>
+            <Link
+              className={link}
+              to={path(codingStudy.path) + codingStudy.hash}
+            >
               <EditorLabel name="T3 Code" />
               {" vs. "}
               <EditorLabel name="OpenCode" />
@@ -1736,7 +1823,14 @@ const article = {
   view: "See the ",
   workspace: " interface",
   reports: "User feedback",
-  benchmarks: "Benchmarks",
+  sourceCode: "Source code", // i18n-ignore: English editorial edition.
+  scoring: "How we grade",
+  related: "Related links",
+  moreTasks: "More tasks",
+  scoringText:
+    "Core features count for 40%, file or extension compatibility for 20%, performance for 20%, development for 10% and user sentiment for 10%. We redistribute the weight of unscored categories across the others. A score of 90 earns an A, 75 a B and 50 a C. The development letter also accounts for how recently the project was active.",
+  feedbackRule:
+    "For sentiment, we count sources with at least 40 firsthand reports each and exclude support forums. You can still read the full sample above.",
   verdict: "Our recommendation",
   nav: "On this page",
   editorMods: "Show mods by editor",

@@ -1,29 +1,27 @@
 import { useState } from "react";
 
-import type { benchmarkRows } from "../../lib/store-report.server";
-import { benchmarkPath } from "./benchmark-pages";
+import { alternativesPath } from "./store-alternatives-data";
 import { storeApps } from "./store-content";
-import { development } from "./store-development";
 import { Grade, display } from "./store-grade";
+import {
+  benchmarkFields,
+  defaults,
+  fitScore,
+  type RankedApp,
+} from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon } from "./store-tiles";
-
-export type RankingRows = ReturnType<typeof benchmarkRows>;
-type RankedApp = RankingRows[number] & {
-  compatibility?: { passed: number; total: number; label: string } | undefined;
-};
-export const defaults = [40, 20, 20, 10, 10];
+export {
+  benchmarkFields,
+  defaults,
+  fitScore,
+  type RankingRows,
+} from "./store-scoring";
 const text = {
   heading: "Benchmark scores", // i18n-ignore: English research edition.
   adjust: "Score weights",
   reset: "Reset",
-  fields: [
-    "Core features",
-    "Compatibility",
-    "Performance",
-    "Active development",
-    "User sentiment",
-  ],
+  fields: benchmarkFields,
   gap: "Adjust the weights above to match what matters to you.",
   observations: "View timings",
   cli: "Scripted CLI speed",
@@ -32,37 +30,10 @@ const text = {
   original: "Compared with",
   app: "App",
 };
-export const benchmarkFields = text.fields;
 const colors = ["#168477", "#75bfa4", "#daaa49", "#7197c6", "#aa8acc"];
 const muted = "text-[var(--b-text-secondary)]";
 const fine = "text-xs " + muted;
 const rule = "border-t border-[var(--b-border-subtle)]";
-
-export function fitScore(row: RankedApp, weights: number[]) {
-  const project = development(row.app);
-  const total = row.supported + row.partial + row.missing + row.unknown;
-  const values = [
-    total ? ((row.supported + row.partial / 2) * 100) / total : null,
-    row.compatibility?.total
-      ? (row.compatibility.passed * 100) / row.compatibility.total
-      : null,
-    row.performance,
-    project ? (project.archived ? 0 : (project.active * 100) / 12) : null,
-    row.feedback,
-  ];
-  const sum = weights.reduce((n, w, i) => n + (values[i] === null ? 0 : w), 0);
-  const parts = values.map((v, i) =>
-    sum ? ((v ?? 0) * (weights[i] ?? 0)) / sum : 0,
-  );
-  return {
-    ...row,
-    values,
-    parts,
-    score: sum ? parts.reduce((a, b) => a + b, 0) : null,
-    project,
-    total,
-  };
-}
 
 function redistribute(weights: number[], index: number, next: number) {
   const remaining = 100 - (weights[index] ?? 0);
@@ -102,7 +73,11 @@ export function Ranking({
   const items = sorted.map((r) => {
     const icon = storeApps.find((app) => app.id === r.id);
     if (!icon) throw new Error("Missing benchmark app " + r.id);
-    return { ...r, icon, href: path(benchmarkPath(r.id)) };
+    return {
+      ...r,
+      icon,
+      href: path(alternativesPath + r.slug + "/") + "#score-" + r.id,
+    };
   });
   return (
     <section className={rule + " pt-6"}>
