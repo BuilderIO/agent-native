@@ -1,6 +1,6 @@
 # Agent-Native mods
 
-Install the skill with `npx skills add BuilderIO/agent-native@an-mod`, then try `/an-mod t3-code simple-sidebar` or `/an-mod opencode opencode-diff-bookmarks`. See the [CLI reference and examples](../packages/mods/README.md) for direct use.
+Install the skills with `npx an-mod skills install`, then try `/an-mod t3-code simple-sidebar` or `/an-mod opencode opencode-diff-bookmarks`. See the [CLI reference and examples](../packages/mods/README.md) for direct use.
 
 ## Contribute a mod
 
