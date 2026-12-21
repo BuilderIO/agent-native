@@ -54,6 +54,13 @@ export function hasGuideTimings(trial?: Trial) {
   return Boolean(trial?.runs.length);
 }
 
+// A guide can use a separate feature matrix with more apps than the timed pair.
+export function trialNames(fieldwork?: Fieldwork) {
+  return (
+    fieldwork?.grid?.apps ?? fieldwork?.trial?.runs.map((run) => run.app) ?? []
+  );
+}
+
 type Measurement = Trial["runs"][number]["tasks"][number];
 
 export function matchedTasks(names: readonly string[], trial: Trial) {

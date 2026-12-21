@@ -47,6 +47,7 @@ import { ExtensionCatalog } from "./store-extension-catalog";
 import {
   type Fieldwork,
   hasGuideTimings,
+  trialNames,
   FieldFeedback,
   WorkflowTrial,
   MeasurementsDownload,
@@ -1312,7 +1313,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {page.fieldwork?.trial && (
         <WorkflowTrial
           trial={page.fieldwork.trial}
-          names={page.fieldwork.grid?.apps ?? []}
+          names={trialNames(page.fieldwork)}
           score={scores.length === 1 ? (scores[0]?.performance ?? null) : null}
         />
       )}

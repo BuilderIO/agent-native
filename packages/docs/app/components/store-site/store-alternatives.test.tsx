@@ -105,6 +105,16 @@ it("keeps app links and visible switching advice in the generated guides", async
   // oracle-change: One Get action opens the app-specific setup dialog.
   expect(html.split('href="/download/#store=app/photocraft"')).toHaveLength(2);
   const pages = buildAlternativesPages(undefined);
+  const markdown = pages.find(
+    (p) => p.path === "/apps/alternatives/photoshop/",
+  )?.markdown;
+  for (const output of [html, markdown]) {
+    expect(output).toContain("Photoshop updated the Layers panel sooner");
+    expect(output).toContain("visual/layers.md");
+    expect(output).toContain("Duplicate the layer");
+    expect(output).toContain("Undo the duplication");
+    expect(output).not.toContain("These tasks were timed separately.");
+  }
   expect(
     pages.filter(({ path }) => path.endsWith("/alternatives/photoshop/")),
   ).toHaveLength(DOCS_LOCALES.length);

@@ -9,6 +9,7 @@ import {
   FieldFeedback,
   matchedTasks,
   speedRatios,
+  trialNames,
   WorkflowTrial,
 } from "./store-fieldwork";
 import { GroupQuickReview } from "./store-quick-review";
@@ -215,6 +216,35 @@ it("shows the measured app and its result before standalone timings", () => {
   expect(speedRatios(data.grid.apps, trial)).toEqual([null, null]);
 });
 
+it.each([
+  {
+    slug: "figma",
+    apps: ["Figma", "OpenPencil"],
+    times: [
+      [53.874, 55.219],
+      [57.334, 50.205],
+    ],
+  },
+  {
+    slug: "photoshop",
+    apps: ["Photoshop", "Compositor"],
+    times: [
+      [47.569, 133.772],
+      [51.291, 125.666],
+    ],
+  },
+])("shows only the timed pair in the $slug chart", ({ slug, apps, times }) => {
+  const data = storeFieldwork("en-US", slug);
+  assert.isDefined(data?.trial);
+  expect(trialNames(data)).toEqual(apps);
+  expect(matchedTasks(apps, data.trial).map((row) => row.values)).toEqual(
+    times.map((row) => row.map((v) => expect.closeTo(v, 3))),
+  );
+  expect(speedRatios(apps, data.trial)).toEqual([null, null]);
+  for (const run of data.trial.runs)
+    expect(run.tasks.map(({ ms }) => ms.length)).toEqual([6, 6]);
+});
+
 it("keeps the long report timings ungraded after the disk filter changed", () => {
   const data = storeFieldwork("en-US", "typora");
   assert.isDefined(data?.trial);
@@ -379,6 +409,20 @@ it.each([
       {
         task: "Select A2 through A31",
         values: [expect.closeTo(139.972, 3), expect.closeTo(36.755, 3)],
+      },
+    ],
+  },
+  {
+    slug: "notion",
+    apps: ["Notion", "StackEdit"],
+    tasks: [
+      {
+        task: "Select to the end of the line",
+        values: [expect.closeTo(52.567, 3), expect.closeTo(43.322, 3)],
+      },
+      {
+        task: "Leave out the final period",
+        values: [expect.closeTo(39.588, 3), expect.closeTo(30.653, 3)],
       },
     ],
   },
