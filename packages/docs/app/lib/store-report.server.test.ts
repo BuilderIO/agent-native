@@ -58,16 +58,16 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     categories.find((row) => row.name === "Audio and video"),
   ).toMatchObject({ products: 15, reports: 594 });
   expect(categories.find((row) => row.name === "Communication")).toMatchObject({
-    // oracle-change: Seven additional Superhuman reports clear the desktop review.
-    reports: 180,
+    // oracle-change: Three Superhuman reports cover onboarding, responsiveness and pricing.
+    reports: 183,
     alternativeFeedback: { products: 0, positive: 0, mixed: 0, negative: 0 },
   });
   expect(overall).toMatchObject({
     products: 113,
-    // oracle-change: Seven Finder reports on Quick Look, aliases and file paths add three positive and four negative outcomes.
-    reports: 4857,
+    // oracle-change: The three new Superhuman reports each describe a tradeoff.
+    reports: 4860,
     positive: 1791,
-    mixed: 962,
+    mixed: 965,
     negative: 2104,
   });
   for (const row of [overall, ...categories])
@@ -208,8 +208,8 @@ it("splits the eligible feedback by forum without counting recurring products tw
   expect(overall.forums).toEqual([
     {
       label: "Hacker News",
-      // oracle-change: The additional seven Hacker News reports for Finder include three positive outcomes.
-      original: { positive: 941, total: 2094 },
+      // oracle-change: Three mixed Superhuman reports increase the sample without adding positive outcomes.
+      original: { positive: 941, total: 2097 },
       // oracle-change: Squoosh now qualifies with 21 Hacker News reports, including 14 positive outcomes.
       alternative: { positive: 536, total: 1040 },
     },

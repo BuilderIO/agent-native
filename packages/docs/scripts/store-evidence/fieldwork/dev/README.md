@@ -139,3 +139,21 @@ These three M4 Max checks have no corresponding measurement in the other app. Ti
 - Ghostty took 2,354, 709 and 1,016 ms from launching the process to seeing PASS in the result file. The script checked about every 100 ms. We retained all three launches.
 - T3 Code took 128, 128 and 128 ms from Enter in its open terminal to detecting PASS in the output file. The check ran every 20 ms in one session.
 - Open WebUI took 223, 105 and 85 ms from Enter to the expected scripted reply becoming visible in three successive turns. A reload retained the replies.
+
+## Plain-text navigation
+
+On December 20, 2026 we tested VS Code 1.106.2 and Zed 0.174.6 (20250220.175127) on an M2 Pro running macOS 26.5.2 (25F84). Both editors used Plain Text with 16-point Menlo, 24-point rows and 23 full rows visible. Each 1,024 × 700 point window showed an identical read-only file with 20,001 lines, LF endings and no wrapping (1,060,025 bytes, SHA-256 0f3bfedbdcf9890809e484f358907d1721bacc0f49e3421eae89f20eb6ef9cd5). We excluded the earlier session in which the editors used different syntax highlighting.
+
+1. Start at line 16,001, column 1. Open Find, clear the field and type “qqqq” at a target interval of 65 ms. Check the highlighted match at line 10,001, column 12. Dismiss Find and confirm the four selected characters.
+2. Open Go to Line, type “16001” and press Return. Check for JUNIPER at line 16,001, column 1 with the dialog closed.
+
+We measured from the first targeted keydown to the first matching ScreenCaptureKit callback for the editor window using CLOCK_UPTIME_RAW. The confirmation frame arrived 371–440 ms later, outside the timer. The elapsed time includes keyboard pacing, monitoring overhead and capture delivery. Input dispatch varied and the editors had different layouts.
+
+After four warmups, 4 of 24 pairs passed. We added a quiet period before attempts 18–24. The 20 exclusions had overlapping causes. We recorded 15 pageout failures, nine disk throughput failures, five transaction-rate failures and two CPU failures. VS Code went first in attempts 7 and 23. Zed went first in 8 and 22. We kept these observations separate from the four-editor launch and edit grades.
+
+| Attempt | VS Code find (ms) | Zed find (ms) | VS Code go to line (ms) | Zed go to line (ms) |
+| ------- | ----------------: | ------------: | ----------------------: | ------------------: |
+| 7       |           272.901 |       273.187 |                 378.581 |             456.638 |
+| 8       |           289.895 |       273.910 |                 387.676 |             385.137 |
+| 22      |           272.880 |       261.506 |                 389.617 |             393.856 |
+| 23      |           263.998 |       259.297 |                 394.699 |             431.501 |

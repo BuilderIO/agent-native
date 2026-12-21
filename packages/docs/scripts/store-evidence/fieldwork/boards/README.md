@@ -32,8 +32,10 @@ The screenshots come from the [December 19 five-object check](../db/README.md) o
 
 ## Diagram navigation
 
+We excluded this study from the [performance grade](../../README.md#reading-the-alternatives-scorecards). Miro showed a public template preview, and the fitted diagrams differed in size. We could verify the movement in each view but could not establish that all three editors rendered the same workload.
+
 On December 20, 2026, a shared M5 Pro ran [Miro’s public flowchart](https://miro.com/templates/simple-flowchart/) (118c4bfb8e9e63cb), [Excalidraw](https://excalidraw.com/) (6917251) and [Mermaid Live Editor](https://mermaid.live/edit) (13.0.0) in Chromium 156.0.8078.4. The [individual measurements](navigation.json) use milliseconds for times and pixels for widths.
 
-We moved the fitted diagram down 120 pixels and restored the view with Alt+1, Shift+1 or Reset view respectively. Six rounds covered every editor order after six excluded warmup actions. All 36 actions reached their final bounds exactly. The timer allowed a one-pixel tolerance for settling. Requiring exact edges changes Miro’s animated restore median from 107.11 to 123.8 ms. The other medians were unchanged. Only pan and restore contribute to the performance grade.
+We moved the fitted diagram down 120 pixels and restored the view with Alt+1, Shift+1 or Reset view respectively. Six rounds covered every editor order after six excluded warmup actions. All 36 actions reached their final bounds exactly. The timer allowed a one-pixel tolerance for settling. Requiring exact edges changes Miro’s animated restore median from 107.11 to 123.8 ms. The other medians were unchanged.
 
 Separately, we timed a single zoom step in each direction from pointer press to stable rendered bounds, alternating forward and reverse editor order across six rounds. Miro increased width from 406 to 671 pixels, Excalidraw from 417 to 474 and Mermaid from 393 to 431. Zooming out restored the original sizes. Different scale changes and animations prevent a like-for-like comparison.

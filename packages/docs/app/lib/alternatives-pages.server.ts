@@ -46,7 +46,9 @@ import {
   medianMs,
   validSeries,
   desktopEditors,
+  textNavigation,
   largeEditorTask,
+  extensionHeading,
   missingTimings,
 } from "../components/store-site/store-performance-reading";
 import {
@@ -152,10 +154,31 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
         row("Edit and save", name, save),
       );
     }
+    lines.push(
+      "",
+      "### " + textNavigation.title,
+      "",
+      textNavigation.summary,
+      "",
+    );
+    for (const { label, values } of textNavigation.rows) {
+      textNavigation.names.forEach((name, i) => {
+        const ms = values.at(i);
+        if (ms !== undefined) lines.push(row(label, name, ms));
+      });
+    }
+    methods.push(
+      link(
+        textNavigation.link,
+        evidenceUrl.replace("README.md", textNavigation.source),
+      ),
+    );
     const large = largeEditorTask();
     lines.push(
       "",
-      "Separate VS Code extension commands on a 50 MiB file. These end when the command finishes, before checking the screen.",
+      "### " + extensionHeading,
+      "",
+      "These commands ran on a 50 MiB file. Timing ended when the command finished, before checking the screen.",
       "",
       row("Open a 50 MiB text file", "VS Code", large.openMs),
       row("Insert a character in 50 MiB", "VS Code", large.insertMs),
