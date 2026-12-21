@@ -4224,15 +4224,61 @@ const reports: Partial<Record<string, Report>> = {
       ],
       images: [],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["Google Photos", "Immich"] },
+        metric: "Confirmed navigation between photos",
+        scope:
+          "We timed the arrow key until both the image and the active photo in the viewer matched. The picture was already visible in the previous capture. These times include the extra check and don’t measure when the picture first appeared.",
+        summary:
+          "Moving forward and back took **65 ms and 63 ms** with local Immich, compared with **367 ms and 362 ms** in a shared Google Photos album. Both photos were already loaded. The local and hosted setups differ, so we left speed ungraded.",
+        method:
+          "December 21, 2026 · Apple M2 Pro · Chromium Headless Shell 156.0.8078.4. We used the same two originals in the signed-out Google Photos web viewer and a local server running upstream Immich 3.4.3 outside the Store. We kept three of six pairs in each direction and excluded the rest for paging or disk activity.",
+        source: "visual/photo-navigation.md",
+        runs: [
+          {
+            app: "Google Photos",
+            tasks: [
+              {
+                task: "Show the next photo",
+                ms: [367.029416, 362.120458, 377.681875],
+                attempts: 6,
+              },
+              {
+                task: "Return to the previous photo",
+                ms: [361.758666, 361.586542, 360.975541],
+                attempts: 6,
+              },
+            ],
+          },
+          {
+            app: "Immich",
+            tasks: [
+              {
+                task: "Show the next photo",
+                ms: [65.854917, 60.904459, 65.317208],
+                attempts: 6,
+              },
+              {
+                task: "Return to the previous photo",
+                ms: [63.090625, 62.931541, 61.663792],
+                attempts: 6,
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+    ],
     feedback: [
       {
         name: "Google Photos",
         period: "2015–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [16, 12, 19],
-          },
+          { label: "Hacker News", counts: [47, 27, 52] },
+          { label: "Lemmy", counts: [3, 1, 4] },
+          { label: "Blog", counts: [0, 1, 1] },
+          { label: "DEV Community", counts: [0, 0, 1] },
         ],
         takeaway:
           "People liked **finding old photos quickly** and sharing albums across devices. Moving a large library elsewhere was harder. Some had trouble getting original files back in the form they wanted.",
@@ -4242,13 +4288,12 @@ const reports: Partial<Record<string, Report>> = {
         name: "Immich",
         period: "2023–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [34, 13, 5],
-          },
+          { label: "Hacker News", counts: [99, 50, 13] },
+          { label: "Blog", counts: [7, 7, 0] },
+          { label: "Lemmy", counts: [13, 14, 1] },
         ],
         takeaway:
-          "People liked **keeping family photos on their own hardware** while still searching and browsing from a phone. Several reported problems with large iPhone uploads or syncing from outside their home network.",
+          "People liked **keeping a photo library on their own hardware** and sharing albums with family. Some struggled with large imports, syncing away from home or keeping the server running through upgrades.",
         href: "immich.md",
       },
     ],
