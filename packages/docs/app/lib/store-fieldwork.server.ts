@@ -6079,7 +6079,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "Removing one arrow changed the shortest route from **two steps to three**. The diagram had no route back from Publish to Draft.",
       method:
-        "December 20, 2026 · We rendered five nodes and six arrows with Graphviz Online’s bundled Viz.js 3.17.0. We checked the optional Shortest route and Trace branch mods on the resulting SVG in a simulated page. We didn’t run OmniGraffle.",
+        "December 20, 2026 · We rendered five nodes and six arrows with Graphviz Online’s bundled Viz.js 3.17.0. We checked the optional Shortest route and Trace branch mods on the resulting SVG in a simulated page. This separate route check covered Graphviz Online only.",
       source: "db/publication.md",
       runs: [
         {
@@ -6101,6 +6101,55 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: {
+          kind: "diagnostic",
+          apps: ["OmniGraffle", "Graphviz Online"],
+        },
+        metric: "Zooming in and fitting a diagram",
+        scope:
+          "In 15 of 16 observations, the new view was already visible in the first frame we captured. The differences between the medians were too small to call a winner.",
+        summary:
+          "We zoomed in until the outer boxes were partly offscreen, then checked how quickly each viewer brought all seven boxes back into view.",
+        method:
+          "December 21, 2026 · Apple M2 Pro · OmniGraffle 7.26.1 Free Viewer for Mac and Graphviz Online (Graphviz 13.1.2) in Chrome Canary. We used the same mouse input and screen capture method for both viewers. We kept four pairs per task after excluding one zoom pair for memory paging and one fit pair for disk activity.",
+        source: "db/diagram-zoom.md",
+        runs: [
+          {
+            app: "OmniGraffle",
+            tasks: [
+              {
+                task: "Zoom in",
+                ms: [17.285459, 15.09975, 23.635417, 16.440875],
+                attempts: 5,
+              },
+              {
+                task: "Fit the entire diagram",
+                ms: [28.757917, 14.786208, 17.851167, 18.247958],
+                attempts: 5,
+              },
+            ],
+          },
+          {
+            app: "Graphviz Online",
+            tasks: [
+              {
+                task: "Zoom in",
+                ms: [15.631625, 15.907791, 18.936042, 14.964417],
+                attempts: 5,
+              },
+              {
+                task: "Fit the entire diagram",
+                ms: [16.360791, 23.741084, 22.55525, 18.789541],
+                attempts: 5,
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+    ],
     feedback: [
       {
         name: "OmniGraffle",
