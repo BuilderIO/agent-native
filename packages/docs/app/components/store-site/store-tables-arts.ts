@@ -11,7 +11,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Return an editable file",
-        "Export IDML and check page breaks in InDesign",
+        "Export IDML and check page breaks and endnote numbering in InDesign",
         "Send the original INDD with its linked artwork",
       ],
       [
@@ -196,7 +196,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Copy one failure",
-        "Select the relevant lines in the terminal history",
+        "With shell integration, hold ⌘ and triple-click the output, then press ⌘C",
         "Copy the block containing the command and its output",
       ],
       [

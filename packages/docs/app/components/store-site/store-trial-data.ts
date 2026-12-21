@@ -165,9 +165,9 @@ const trials = [
     height: 624,
     alt: "Harbor Press invoice HP-0462 for $1,405",
     instructions:
-      "Open this invoice in PdfCraft’s OCR Verify and run recognition. If it misreads HP-0462, drag a box around the number and right-click to choose Re-OCR this region. Correct any remaining errors, save and search for HP-0462.",
+      "Search the sample for HP-0462 first. The number is part of the image. In PdfCraft, choose Scan & OCR → Correct recognized text. Set Output to Searchable Image (Exact) and click Run OCR. Check the number, correct any errors and click Accept.",
     check:
-      "The customer still sees the original image. If the invoice itself is wrong, Acrobat Pro can edit the visible text on the scanned page.",
+      "Save a copy and reopen it. Search should now find HP-0462 at the top right. The invoice should still look the same, including the $1,405.00 total.",
   },
   {
     slug: "photoshop",

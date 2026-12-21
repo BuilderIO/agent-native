@@ -4,13 +4,13 @@ export const docsQuestions: Record<string, Question[]> = {
   sibelius: [
     [
       "Why does my part take an extra page in MuseScore?",
-      "**MuseScore uses its own defaults for any spacing settings missing from the MusicXML file.** MusicXML can include system and page breaks. Compare the first line that wraps differently with your Sibelius PDF before shrinking the whole part.",
+      "**Check the import settings before reopening the original MusicXML file.** In Preferences → Import → MusicXML, enable both Import layout and Import system and page breaks. Fonts and spacing can still shift a page turn. Compare the first line that wraps differently with the Sibelius PDF.",
       "MuseScore’s MusicXML import settings",
       "https://handbook.musescore.org/en_gb/file-management/working-with-musicxml-files",
     ],
     [
       "Can I send the clarinet player just their part?",
-      "**Export the clarinet part as a PDF.** Open the part first to check the rests and page turns, then select it in the export dialog. The player can read the PDF without installing a notation editor.",
+      "**Open Parts from the full score.** Select the clarinet and choose Open selected. Check the rests and page turns in Page view, then export just the clarinet part as a PDF.",
       "Create, edit and export parts in MuseScore",
       "https://handbook.musescore.org/en_gb/basics/parts",
     ],
@@ -28,9 +28,9 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I export every part as a separate PDF in one go?",
-      "**Choose Select all in File → Export and keep the separate-file option.** MuseScore defaults to PDF, so you can send each player just their part.",
+      "**Choose File → Export → PDF.** Select the instrument parts, clear the full score and choose Each part to a separate file. Open the PDFs to check page turns before sending them to the players.",
       "Export multiple parts in MuseScore",
-      "https://handbook.musescore.org/en_gb/basics/parts",
+      "https://handbook.musescore.org/en_gb/file-management/file-export",
     ],
   ],
   "final-cut-pro": [
@@ -159,6 +159,12 @@ export const docsQuestions: Record<string, Question[]> = {
       "**Build the demo as a React slide in Open Slide.** You can edit the surrounding slides on the canvas and present them in the same deck.",
       "Open Slide’s React and canvas slides",
       "https://www.agent-native.com/apps/store/openslide/",
+    ],
+    [
+      "Can I present an Open Slide deck offline?",
+      "**Choose Download → Export as HTML.** If you get a ZIP, extract it and keep the assets folder beside the HTML file. Rehearse offline on the presentation computer. Linked fonts and media may be missing, and a live React demo may behave differently.",
+      "How Open Slide packages HTML and assets",
+      "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/lib/export-html.ts#L13-L183",
     ],
     [
       "Why did my recorded demo turn into a thumbnail in PowerPoint?",

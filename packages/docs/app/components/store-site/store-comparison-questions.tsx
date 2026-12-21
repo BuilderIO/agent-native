@@ -51,7 +51,7 @@ export const questions: Partial<Record<string, Question[]>> = {
   acrobat: [
     [
       "Can I correct a scanned invoice in PdfCraft?",
-      "**You can correct what search finds.** OCR Verify fixes the text behind the scan. To change the number a customer sees, edit the source invoice and generate a new PDF, or use a scan editor such as Acrobat Pro.",
+      "In OCR Verify, **Searchable Image (Exact)** keeps the scan and puts corrected text behind it. **Editable text** creates a separate PDF with visible text. To change the amount on the original invoice, correct the source document and generate a new PDF.",
       "See how the sample scan works",
       "#sample-files",
     ],
@@ -69,15 +69,15 @@ export const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Do I need Acrobat for a timestamped signature?",
-      "If the recipient requires a **trusted server timestamp**, keep Acrobat for that step. PdfCraft can sign a document but cannot request that timestamp.",
+      "If the recipient requires a **trusted server timestamp**, keep Acrobat for that step and configure a timestamp server. Adding a visible signature or typing a date in PdfCraft won’t meet that requirement.",
       "Signature support",
       "#matrix-trusted-timestamps",
     ],
     [
-      "Can I make a whole folder of scans searchable?",
-      "**PdfCraft handles folders in batches.** Try a few representative pages first, then check that searching for a known invoice number finds the right page.",
-      "Batch recognition",
-      "#matrix-searchable-scans",
+      "Can I make several scanned PDFs searchable at once?",
+      "Choose **Scan & OCR → Recognize text → In multiple files** and select the PDFs. Give each file a unique name first. If two files have the same name, PdfCraft stops the whole batch before it starts.",
+      "How PdfCraft checks file names",
+      "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/crates/ui-egui/src/workflows/ocr_ui.rs#L753-L763",
     ],
   ],
   "google-photos": [
@@ -293,7 +293,7 @@ export const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Will my components still work if I go back to Figma?",
-      "In our FigCraft button set, **both buttons stayed linked to the main component**. Moving its label in Figma moved the text on both buttons, and the red Cancel button kept its own styling. That small example leaves shared team libraries untested.",
+      "In our FigCraft button set, **both buttons stayed linked to the main component**. Moving its label in Figma moved the text on both buttons, and the red Cancel button kept its own styling. We tested the links inside one file.",
       "See the component test",
       "#matrix-fig",
     ],
@@ -310,8 +310,14 @@ export const questions: Partial<Record<string, Question[]>> = {
       evidenceUrl.replace("/README.md", "/storefront/README.md"),
     ],
     [
+      "Can a client try my FigCraft prototype offline?",
+      "Choose **File → Export prototype as HTML**. Each visible top-level frame becomes an image with clickable links. Overlays and transitions disappear. If a confirmation appears in an overlay, put it in its own frame and link the button to that frame. Open the HTML file and try the flow before sending it.",
+      "FigCraft’s HTML export limits",
+      "https://github.com/storytold/figcraft/blob/7caa0f2a188a0ce83e7d50562dfff50d81705d20/docs/prototyping-parity.md?plain=1#L108",
+    ],
+    [
       "Does FigCraft keep auto layout when I reopen a design?",
-      "**Yes, in the native file we tried.** We widened one button after reopening the file. The frame grew and the adjacent button moved with it. If you share a component library, test the links between files separately.",
+      "**Yes, in the native file we tried.** We widened one button after reopening the file. The frame grew and the adjacent button moved with it.",
       "Check the layout test",
       "#matrix-layout",
     ],

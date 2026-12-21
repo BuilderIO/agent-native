@@ -19,7 +19,7 @@ const gridcraft =
 const filmcraft =
   "https://github.com/storytold/filmcraft/blob/c4e987c11c3b06e9f2d337421b6697ce7bb081d0";
 const figcraft =
-  "https://github.com/storytold/figcraft/blob/bf48d7424e2212d749871d3e4986a29898c9f44f";
+  "https://github.com/storytold/figcraft/blob/7caa0f2a188a0ce83e7d50562dfff50d81705d20";
 const wordcraft =
   "https://github.com/storytold/wordcraft/blob/4e1536b6abb46ad0f30d668483cdb28e51ea4546";
 const deckcraft =
@@ -694,16 +694,16 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       },
       {
         feature: "Video fills",
-        status: "partial",
-        note: "FigCraft plays H.264 video fills on desktop. The browser build leaves out the decoder.",
-        url: figcraft + "/docs/gaps.md?plain=1#L522-L526",
+        status: "missing",
+        note: "Video fills won’t play in the Store edition. The standalone desktop app can play H.264 fills.",
+        url: figcraft + "/docs/gaps.md?plain=1#L487-L491",
         originalUrl: "https://developers.figma.com/docs/plugins/api/Paint/",
       },
       {
         feature: "Spell check",
         status: "missing",
         note: "FigCraft doesn’t underline spelling errors or suggest corrections while you type.",
-        url: figcraft + "/docs/gaps.md?plain=1#L511-L513",
+        url: figcraft + "/docs/gaps.md?plain=1#L476-L478",
         originalUrl:
           "https://help.figma.com/hc/en-us/articles/27323589692055-Use-spell-check",
       },

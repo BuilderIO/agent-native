@@ -15,9 +15,10 @@ it("counts each alternative separately and locates the original on either side o
   // of nine checks, even when both alternatives support the same task.
   expect(comparisons.find((item) => item.slug === "figma")).toMatchObject({
     alternatives: ["FigCraft", "OpenPencil"],
-    supported: 12,
-    partial: 5,
-    missing: 1,
+    // oracle-change: Neither Store editor has live sessions. Only OpenPencil has partial library support.
+    supported: 10,
+    partial: 4,
+    missing: 4,
     unknown: 0,
   });
   expect(
@@ -76,13 +77,14 @@ it("covers every guide once, including unverified cells and the four pilot matri
     // oracle-change: Five Immich features require external access or machine learning. Store StackEdit lacks shared editing in the Notion comparison.
     // oracle-change: Free Excalidraw shares a snapshot but has no viewer role in live rooms.
     // oracle-change: Store openDAW blocks both microphone and hardware MIDI input.
-    supported: 336,
+    // oracle-change: The four Figma library and collaboration checks reflect the Store builds.
+    supported: 334,
     // oracle-change: CADCraft rejects DWG. FilmCraft includes the H.264 fix but lacks speech recognition in three guides. Store SoundCraft lacks microphone input.
     // oracle-change: Store NoteCraft’s file picker cannot select a OneNote section for import.
     // oracle-change: Store drawDB lacks live coediting. Only Lucidchart includes it in the original checklist.
-    partial: 58,
+    partial: 57,
     // oracle-change: Importing existing audio and MIDI files does not enable either input.
-    missing: 86,
+    missing: 89,
     unknown: 0,
   });
 });

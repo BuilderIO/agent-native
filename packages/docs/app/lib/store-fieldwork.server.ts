@@ -239,10 +239,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Searchable scans",
           id: "searchable-scans",
           values: ["verified", "verified"],
-          note: "PdfCraft can recognize a page range or turn a folder of scans into searchable copies.",
+          note: "PdfCraft can recognize a range of pages in one PDF. For a batch, select individual PDFs. Each searchable copy downloads separately.",
           sources: [
             "https://www.adobe.com/acrobat/online/ocr-pdf.html",
-            "https://github.com/storytold/pdfcraft#readme",
+            "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/crates/ui-egui/src/workflows/ocr_web.rs#L444-L519",
           ],
         },
         {
@@ -279,10 +279,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Trusted timestamps",
           id: "trusted-timestamps",
           values: ["verified", "missing"],
-          note: "PdfCraft supports basic digital signatures but cannot request a timestamp from a server.",
+          note: "PdfCraft lists Digitally sign separately from Timestamp. Timestamp is unavailable. We haven’t verified saving a certificate-signed PDF in the Store edition.",
           sources: [
             "https://helpx.adobe.com/acrobat/desktop/e-sign-documents/fill-sign-documents/add-time-stamps.html",
-            "https://github.com/storytold/pdfcraft/blob/main/docs/gaps.md",
+            "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/crates/engine/src/catalog.rs#L383-L398",
           ],
         },
         {
@@ -4116,7 +4116,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "IDML exchange",
           id: "idml-exchange",
           values: ["verified", "verified"],
-          note: "Both open and export IDML. DesignCraft drops editorial notes on export and turns endnotes into ordinary text.",
+          note: "Both editors open and export IDML. DesignCraft keeps endnote text and numbers, but the numbers won’t update if you insert another note. Save editorial notes separately before exporting.",
           sources: [
             "https://helpx.adobe.com/indesign/desktop/get-started/system-and-product-info/supported-file-formats.html",
             "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/crates/idml/src/export/story.rs#L425-L446",
@@ -4126,20 +4126,20 @@ const reports: Partial<Record<string, Report>> = {
           name: "Open INDD files",
           id: "open-indd-files",
           values: ["verified", "verified"],
-          note: "DesignCraft’s built-in converter opens INDD documents and INDT templates. Keep the original because you can’t save changes back to INDD.",
+          note: "DesignCraft converts INDD documents and INDT templates to IDML as it opens them. Check conversion warnings. If a file won’t open, export IDML from InDesign and try that copy.",
           sources: [
             "https://helpx.adobe.com/indesign/desktop/get-started/system-and-product-info/supported-file-formats.html",
-            "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/apps/designcraft-web/src/web.rs#L7-L11",
+            "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/crates/engine/src/cmd/interchange.rs#L485-L558",
           ],
         },
         {
           name: "Print PDF export",
           id: "print-pdf-export",
           values: ["verified", "verified"],
-          note: "DesignCraft offers PDF/X-4 for printers that accept it.",
+          note: "If the printer asks for PDF/X-4, choose that preset in DesignCraft. Commercial Printing adds crop and bleed marks but leaves the PDF standard set to None.",
           sources: [
             "https://helpx.adobe.com/indesign/desktop/print/print-production-and-file-creation/produce-print-ready-pdf-files.html",
-            "https://github.com/storytold/designcraft#readme",
+            "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/crates/ui-egui/src/dialogs.rs#L1001-L1016",
           ],
         },
         {
@@ -5600,10 +5600,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "PowerPoint export",
           id: "powerpoint-export",
           values: ["partial", "partial"],
-          note: "Pitch exports text and shapes but drops animations. Open Slide has two PPTX options. Choose “Export as PPTX” if someone needs to edit the text later.",
+          note: "Pitch exports text and shapes but drops animations. In Open Slide, choose “Export as PPTX” for editable text and simple shapes. Complex effects can turn a group into a picture. “Export as image PPTX” makes each slide a single picture. Both options keep speaker notes.",
           sources: [
             "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",
-            openSlideExport,
+            "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/lib/export-pptx.ts#L43-L183",
           ],
         },
         {
@@ -6818,10 +6818,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Open tracking",
           id: "open-tracking",
           values: ["verified", "verified"],
-          note: "Superhuman shows recent opens in a feed. Agent-Native Mail tracks opens and link clicks on sent messages.",
+          note: "Superhuman shows recent opens in a feed. Agent-Native Mail leaves tracking off by default. Before sending, go to Settings → Tracking and enable Track email opens or Track link clicks. Counts appear below the sent message once there’s activity.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005603745293-Read-Statuses-and-Recent-Opens-Feed",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+            "https://github.com/BuilderIO/agent-native/blob/8053be697a781990d965b99998e1e2a1ed086ac8/templates/mail/app/pages/SettingsPage.tsx#L1319-L1359",
           ],
         },
         {
@@ -7642,7 +7642,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Command blocks",
           id: "command-blocks",
           values: ["verified", "partial"],
-          note: "Warp groups each command with its output for copying and filtering. Ghostty marks prompts and jumps between them through shell integration, but commands are not grouped into blocks you can copy or filter one by one.",
+          note: "Warp lets you copy a command with its output or filter the lines in that block. With shell integration, Ghostty can select one command’s output. Its search covers the terminal history.",
           sources: [
             "https://docs.warp.dev/terminal/blocks/",
             "https://ghostty.org/docs/features/shell-integration",

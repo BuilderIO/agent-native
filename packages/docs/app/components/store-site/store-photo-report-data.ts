@@ -20,6 +20,10 @@ const adjustments =
   "create-manage-layers/create-layer-compositions/non-destructive-editing-techniques.html";
 const fc =
   "https://github.com/storytold/figcraft/blob/7caa0f2a188a0ce83e7d50562dfff50d81705d20";
+const storeEditions = evidenceUrl.replace(
+  "/README.md",
+  "/figcraft/editing/README.md#store-editions",
+);
 const fig = fc + "/README.md";
 const figma = "https://help.figma.com/hc/en-us/articles/";
 const sharing = figma + "360040531773-Share-files-and-prototypes";
@@ -54,7 +58,7 @@ export const featureIntros: Partial<Record<string, string>> = {
   photoshop:
     "All three editors cover **layers, masks and curves**. Photoshop pulls ahead for **reusable Smart Objects and batch edits**. If you hand off layered files, check which parts stay editable after saving.",
   figma:
-    "FigCraft and Figma support **components and interactive prototypes**. OpenPencil is another option for editing .fig files. FigCraft lets you manage your own design files. Figma makes it easier to **share a library across a team**.",
+    "All three editors let you **reuse components**. For a clickable prototype you can send offline, choose FigCraft. For **live editing and a hosted team library**, choose Figma. The FigCraft and OpenPencil columns cover the Store editions.",
   miro: "For **live workshops**, Miro has the widest range of tools. Excalidraw is a good fit for **sketching together**, while Mermaid keeps **diagrams editable as text**.",
   "vs-code":
     "Every editor here has **Git tools and a terminal**. The bigger differences are in **extensions, debugging and remote work**. Check the tools you rely on before moving a project.",
@@ -192,10 +196,10 @@ const reports: Partial<Record<string, Report>> = {
       [
         "libraries",
         "Shared libraries",
-        "partial",
+        "missing",
         "verified",
-        "FigCraft’s browser editor published a component but required the desktop app to link a local library. Figma hosts shared libraries on eligible plans.",
-        fc + "/docs/components-parity.md#libraries",
+        "Store FigCraft can’t link a local library or connect to a library server. Figma hosts team libraries on eligible plans.",
+        storeEditions,
         libraries,
       ],
       [
@@ -203,17 +207,17 @@ const reports: Partial<Record<string, Report>> = {
         "Interactive prototypes",
         "verified",
         "verified",
-        "FigCraft can export a standalone HTML prototype. Figma lets you share a link that follows your latest changes.",
-        fig,
+        "FigCraft’s offline HTML export keeps links between screens but drops overlays and transitions. Figma’s prototype link follows your latest changes.",
+        fc + "/docs/prototyping-parity.md?plain=1#L108",
         sharing,
       ],
       [
         "collaboration",
         "Live collaboration",
-        "partial",
+        "missing",
         "verified",
-        "FigCraft’s live sessions are in preview and need a local network or a server. Figma hosts the shared file.",
-        fig,
+        "Figma lets teammates edit the same file together. Store FigCraft can’t host or join a live session.",
+        storeEditions,
         sharing,
       ],
       [
@@ -262,7 +266,7 @@ export function featureReport(slug: string): FeatureGrid | undefined {
   const editing =
     slug === "photoshop"
       ? ["masks", "curves", "smart-filters", "history"]
-      : ["layout", "components", "libraries", "inspection"];
+      : ["layout", "components", "inspection"];
   const pair = reports[slug];
   if (!pair) return groupReport(slug);
   return {
