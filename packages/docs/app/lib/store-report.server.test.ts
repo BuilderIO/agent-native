@@ -121,10 +121,13 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     // oracle-change: Ten TinyPNG and eleven Squoosh reports add 15 positive, four mixed and two negative experiences.
     // oracle-change: The researcher's Graphviz Online experience counts once across two guides.
     // oracle-change: The 27 Mac OmniGraffle reports add 11 positive, six mixed and ten negative experiences.
-    reports: 6339,
-    positive: 2260,
-    mixed: 1486,
-    negative: 2593,
+    // oracle-change: 152 Immich accounts add 85 positive, 58 mixed and 9 negative reports. The support set is separate.
+    // oracle-change: 90 additional Google Photos reports include 34 positive, 17 mixed and 39 negative experiences.
+    // oracle-change: 37 Mac App Store and five Hacker News reports add eight positive, 22 mixed and 12 negative experiences with Pixelmator Pro.
+    reports: 6623,
+    positive: 2387,
+    mixed: 1583,
+    negative: 2653,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -327,11 +330,14 @@ it("splits the eligible feedback by forum without counting recurring products tw
       // oracle-change: With 166 troubleshooting accounts, After Effects leaves the scored split, including its original three Hacker News comments (one positive).
       // oracle-change: All 22 TinyPNG comments now count, including 13 positive.
       // oracle-change: Of 24 new Mac OmniGraffle reports from Hacker News, ten are positive.
-      original: { positive: 1273, total: 3015 },
+      // oracle-change: 31 of the 79 additional Google Photos reports on Hacker News were positive.
+      // oracle-change: Four of five additional Pixelmator Pro accounts on Hacker News were positive.
+      original: { positive: 1308, total: 3099 },
       // oracle-change: One new StackEdit report counts once across the Notion and Typora guides.
       // oracle-change: 156 additional Ghostty Hacker News reports count on the alternative side, including 61 positive.
       // oracle-change: Seven new Squoosh comments include six positive.
-      alternative: { positive: 604, total: 1204 },
+      // oracle-change: 110 new Immich accounts on Hacker News include 65 positive.
+      alternative: { positive: 669, total: 1314 },
     },
     {
       label: "Reddit",
