@@ -8,6 +8,11 @@ export default {
     ...messages.dispatch,
     pages: {
       ...messages.dispatch.pages,
+      adminAccessRequired: "يلزم الوصول بصلاحيات المسؤول",
+      adminAccessRequiredDescription:
+        "يمكن لمالكي مساحة العمل ومسؤوليها فقط فتح هذه الصفحة.",
+      workspaceMetricsAdminOnly:
+        "يمكن لمالكي مساحة العمل ومسؤوليها فقط عرض استخدام مساحة العمل.",
       suggestionCreateAppOperation: "إنشاء تطبيق في مساحة العمل هذه",
       suggestionCustomizeOperation: "تخصيص",
       reviewActionSuggestionLabel: "مراجعة {{label}}",

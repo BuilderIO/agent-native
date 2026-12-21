@@ -8,6 +8,11 @@ export default {
     ...messages.dispatch,
     pages: {
       ...messages.dispatch.pages,
+      adminAccessRequired: "Se requiere acceso de administrador",
+      adminAccessRequiredDescription:
+        "Solo los propietarios y administradores del espacio de trabajo pueden abrir esta página.",
+      workspaceMetricsAdminOnly:
+        "Solo los propietarios y administradores del espacio de trabajo pueden ver el uso del espacio de trabajo.",
       suggestionCreateAppOperation:
         "Crear una aplicación en este espacio de trabajo",
       suggestionCustomizeOperation: "Personalizar",

@@ -269,6 +269,11 @@ export function createListSecretsHandler() {
       rejections = null;
     }
     const payload: SecretStatusPayload[] = [];
+    let sharedScopeAccess: Promise<boolean> | undefined;
+    const canManageSharedScope = () =>
+      (sharedScopeAccess ??= getSecretOrgContext(event).then(
+        (ctx) => !ctx.orgId || ctx.role === "owner" || ctx.role === "admin",
+      ));
 
     for (const secret of secrets) {
       const base: SecretStatusPayload = {
@@ -339,9 +344,16 @@ export function createListSecretsHandler() {
       };
       base.effectiveScope = hit.scope;
       const meta = await readAppSecretMeta(hit);
+      base.source = secretSource(hit.scope, meta);
+      // Members see that a shared key is set, never its fingerprint, and
+      // cannot rotate or delete it.
+      if (hit.scope !== "user" && !(await canManageSharedScope())) {
+        base.managedHere = false;
+        payload.push(base);
+        continue;
+      }
       base.last4 = meta?.last4 || last4(effective.value);
       base.updatedAt = meta?.updatedAt;
-      base.source = secretSource(hit.scope, meta);
       base.managedHere = hit.scope === secret.scope && hit.scopeId === scopeId;
       if (base.managedHere && secret.scope === "user") {
         const shared = await asRequestUser(

@@ -165,6 +165,7 @@ interface DispatchUsageMetrics {
     role: string | null;
     scope: "organization" | "solo";
     totalUsers: number;
+    canViewWorkspace?: boolean;
   };
   totals: {
     costCents: number;
@@ -525,6 +526,14 @@ function LoadingMetrics() {
       </div>
       <Skeleton className="h-80 rounded-lg" />
     </div>
+  );
+}
+
+function isForbiddenError(error: unknown): boolean {
+  return (
+    !!error &&
+    typeof error === "object" &&
+    (error as { status?: unknown }).status === 403
   );
 }
 
@@ -1355,7 +1364,7 @@ export default function MetricsRoute() {
               >
                 {t("allApps")}
               </Link>
-            ) : (
+            ) : metrics?.access.canViewWorkspace === false ? null : (
               <ScopeSelector
                 value={scope === "workspace" ? "workspace" : "me"}
                 onChange={setScope}
@@ -1377,9 +1386,14 @@ export default function MetricsRoute() {
             <IconAlertTriangle className="h-4 w-4" />
             <AlertTitle>{t("dispatch.pages.metricsUnavailable")}</AlertTitle>
             <AlertDescription>
-              {error instanceof Error
-                ? error.message
-                : t("dispatch.pages.unableToLoadUsage")}
+              {scope === "workspace" && isForbiddenError(error)
+                ? t("dispatch.pages.workspaceMetricsAdminOnly", {
+                    defaultValue:
+                      "Only workspace owners and admins can view workspace usage.",
+                  })
+                : error instanceof Error
+                  ? error.message
+                  : t("dispatch.pages.unableToLoadUsage")}
             </AlertDescription>
           </Alert>
         ) : null}

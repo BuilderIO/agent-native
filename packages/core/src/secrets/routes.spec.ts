@@ -893,6 +893,96 @@ describe("secrets routes", () => {
     });
   });
 
+  it("hides a shared key's fingerprint and controls from an organization member", async () => {
+    mockGetOrgContext.mockResolvedValue({
+      orgId: "org-qa",
+      email: "member@example.com",
+      role: "member",
+    });
+    mockListRequiredSecrets.mockReturnValue([
+      {
+        key: "GOOGLE_API_KEY",
+        label: "Google API key",
+        scope: "workspace",
+        kind: "api-key",
+        required: false,
+      },
+    ]);
+    mockResolveSecretDetailed.mockResolvedValue({
+      value: "sk-live-vault-value",
+      lookupFailed: false,
+      source: "org",
+      scopeId: "org-qa",
+    });
+    mockReadAppSecretMeta.mockResolvedValue({
+      key: "GOOGLE_API_KEY",
+      scope: "org",
+      scopeId: "org-qa",
+      last4: "vaul",
+      description: "Synced from Dispatch vault: Google",
+      urlAllowlist: null,
+      createdAt: 1,
+      updatedAt: 2,
+    });
+
+    const handler = createListSecretsHandler();
+    const result = await handler(event("/", "GET"));
+
+    expect(lastStatus).toBe(200);
+    expect(result).toEqual([
+      expect.objectContaining({
+        key: "GOOGLE_API_KEY",
+        status: "set",
+        source: "vault",
+        managedHere: false,
+      }),
+    ]);
+    expect(result[0]).not.toHaveProperty("last4");
+    expect(result[0]).not.toHaveProperty("updatedAt");
+  });
+
+  it("still shows an organization member their own personal key", async () => {
+    mockGetOrgContext.mockResolvedValue({
+      orgId: "org-qa",
+      email: "alice+qa@example.com",
+      role: "member",
+    });
+    mockListRequiredSecrets.mockReturnValue([
+      {
+        key: "OPENAI_API_KEY",
+        label: "OpenAI API key",
+        scope: "user",
+        kind: "api-key",
+        required: false,
+      },
+    ]);
+    mockResolveSecretDetailed.mockImplementation(
+      async (_key: string, opts?: { skipUserScope?: boolean }) =>
+        opts?.skipUserScope
+          ? { value: null, lookupFailed: false }
+          : {
+              value: "sk-personal-1234",
+              lookupFailed: false,
+              source: "user",
+              scopeId: "alice+qa@example.com",
+            },
+    );
+    mockReadAppSecretMeta.mockResolvedValue({ last4: "1234", updatedAt: 7 });
+
+    const handler = createListSecretsHandler();
+    const result = await handler(event("/", "GET"));
+
+    expect(result).toEqual([
+      expect.objectContaining({
+        key: "OPENAI_API_KEY",
+        status: "set",
+        managedHere: true,
+        last4: "1234",
+        updatedAt: 7,
+      }),
+    ]);
+  });
+
   it("reports an organization key created through the Vault as the Vault's", async () => {
     mockListRequiredSecrets.mockReturnValue([
       {

@@ -483,6 +483,10 @@ const messages = {
       threadDebugNoThreads: "找不到討論串。",
       threadDebugSelectPrompt: "選取失敗執行或討論串以進行檢查。",
       ...chatFirstPageTranslations["zh-TW"],
+      adminAccessRequired: "需要管理員權限",
+      adminAccessRequiredDescription:
+        "只有工作區擁有者和管理員可以開啟此頁面。",
+      workspaceMetricsAdminOnly: "只有工作區擁有者和管理員可以檢視工作區用量。",
       suggestionCreateAppOperation: "在此工作區建立應用程式",
       suggestionCustomizeOperation: "自訂",
       reviewActionSuggestionLabel: "檢視{{label}}",

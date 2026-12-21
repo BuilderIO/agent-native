@@ -8,6 +8,11 @@ export default {
     ...messages.dispatch,
     pages: {
       ...messages.dispatch.pages,
+      adminAccessRequired: "Administratorzugriff erforderlich",
+      adminAccessRequiredDescription:
+        "Nur Inhaber und Administratoren des Arbeitsbereichs können diese Seite öffnen.",
+      workspaceMetricsAdminOnly:
+        "Nur Inhaber und Administratoren des Arbeitsbereichs können die Nutzung des Arbeitsbereichs sehen.",
       suggestionCreateAppOperation: "App in diesem Arbeitsbereich erstellen",
       suggestionCustomizeOperation: "Anpassen",
       reviewActionSuggestionLabel: "„{{label}}“ prüfen",

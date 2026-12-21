@@ -8,6 +8,10 @@ export default {
     ...messages.dispatch,
     pages: {
       ...messages.dispatch.pages,
+      adminAccessRequired: "需要管理员权限",
+      adminAccessRequiredDescription:
+        "只有工作区所有者和管理员可以打开此页面。",
+      workspaceMetricsAdminOnly: "只有工作区所有者和管理员可以查看工作区用量。",
       suggestionCreateAppOperation: "在此工作区创建应用",
       suggestionCustomizeOperation: "自定义",
       reviewActionSuggestionLabel: "查看{{label}}",
