@@ -3356,7 +3356,7 @@ const reports: Partial<Record<string, Report>> = {
         sources: [
           {
             label: "Mac App Store",
-            counts: [11, 6, 5],
+            counts: [80, 138, 168],
           },
           {
             label: "Hacker News",
@@ -3364,7 +3364,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "Reviewers say **straightforward controls** help them learn quickly and speed up everyday video and audio edits. Several report **multicam syncing** failures or crashes in version 13, alongside occasional freezes that require restarting.",
+          "Editors liked **trimming clips with the magnetic timeline** and cleaning up speech. Some had to relink missing media or retry exports. Reports span several versions, so older problems may no longer apply.",
         href: "final-cut-pro.md",
       },
       filmCraftFeedback,
@@ -5087,17 +5087,13 @@ const reports: Partial<Record<string, Report>> = {
         name: "Adobe Lightroom",
         period: "2013–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [22, 9, 11],
-          },
-          {
-            label: "Reddit",
-            counts: [2, 0, 0],
-          },
+          { label: "Hacker News", counts: [25, 11, 11] },
+          { label: "Reddit", counts: [2, 0, 0] },
+          { label: "Mac App Store", counts: [33, 56, 111] },
+          { label: "Personal blog", counts: [0, 1, 0] },
         ],
         takeaway:
-          "Photographers liked **finding and editing RAW files** in one place. Large catalogs divided opinion, particularly over search and speed. The reports cover several versions, including Lightroom Classic.",
+          "Photographers liked **finding and editing RAW files** in one place. Some used noise reduction to rescue low-light shots. Others lost edits after a crash or struggled to move photos between local storage and the cloud. Older reports include Lightroom Classic.",
         href: "adobe-lightroom.md",
       },
       {
