@@ -38,7 +38,14 @@ const secondary =
 function AgentNativeIcon() {
   return (
     <span className="grid size-[30px] shrink-0 place-items-center rounded-[9px] border border-[var(--c-neutral-700)] bg-[var(--c-neutral-950)] ring-2 ring-[var(--b-bg-page)]">
-      <img src="/agent-native-icon-dark.svg" width={19} height={11} alt="" />
+      <img
+        src="/agent-native-icon-dark.svg"
+        width={19}
+        height={11}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
     </span>
   );
 }
