@@ -413,6 +413,20 @@ it.each([
     ],
   },
   {
+    slug: "illustrator",
+    apps: ["Adobe Illustrator", "SVG-Edit"],
+    tasks: [
+      {
+        task: "Select the square",
+        values: [expect.closeTo(52.77, 3), expect.closeTo(43.204, 3)],
+      },
+      {
+        task: "Move the square 10 units right",
+        values: [expect.closeTo(58.952, 3), expect.closeTo(36.88, 3)],
+      },
+    ],
+  },
+  {
     slug: "sibelius",
     apps: ["Sibelius First", "MuseScore Studio"],
     tasks: [
@@ -670,6 +684,29 @@ it("keeps five verified fits per app without grading Lucidchart navigation", () 
     );
     expect(fit?.ms).toHaveLength(5);
     expect(fit?.attempts).toBe(12);
+  }
+});
+
+it("keeps the two-app diagram study separate from the four-app fit check", () => {
+  const data = storeFieldwork("en-US", "lucidchart");
+  const pair = data?.additionalTrials?.at(0);
+  assert.isDefined(data?.grid);
+  assert.isDefined(pair);
+  const names = ["Lucidchart", "Graphviz Online"];
+  expect(matchedTasks(data.grid.apps, pair)).toEqual([]);
+  expect(speedRatios(names, pair)).toEqual([null, null]);
+  expect(matchedTasks(names, pair)).toEqual([
+    {
+      task: "Reveal Schedules and Target date",
+      values: [expect.closeTo(588.708, 3), expect.closeTo(578.4465, 4)],
+    },
+    { task: "Fit the entire diagram", values: [569.178, 186.549] },
+  ]);
+  for (const { tasks } of pair.runs) {
+    expect(tasks.map(({ ms, attempts }) => [ms.length, attempts])).toEqual([
+      [6, 10],
+      [5, 18],
+    ]);
   }
 });
 

@@ -4186,6 +4186,66 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["Adobe Illustrator", "SVG-Edit"] },
+        metric: "Selecting and moving a square",
+        scope:
+          "SVG-Edit showed the selection and the move sooner in all six pairs. We tested one square in an open SVG. We left speed ungraded because this comparison covers only two of the three editors.",
+        summary:
+          "We clicked the square and checked that the selection handles appeared. In a separate test we pressed Shift-Right with the square selected. Both editors moved it exactly 10 units without resizing it.",
+        method:
+          "December 21, 2026 · M4 Max · Illustrator 2027 (31.0.1) for Mac and SVG-Edit 7.5.0 in Chrome 159. We matched the square’s size on screen at 56.5% zoom in Illustrator and 100% in SVG-Edit. After warmup we alternated which editor went first. Times include input and two consecutive screen captures showing the expected result.",
+        source: "visual/square-selection.md",
+        runs: [
+          {
+            app: "Adobe Illustrator",
+            tasks: [
+              {
+                task: "Select the square",
+                ms: [
+                  52.344833, 57.13575, 52.117334, 51.816958, 53.195042, 73.394,
+                ],
+              },
+              {
+                task: "Move the square 10 units right",
+                ms: [
+                  58.925416, 58.978917, 50.728583, 175.735417, 48.138,
+                  67.768542,
+                ],
+              },
+            ],
+          },
+          {
+            app: "SVG-Edit",
+            tasks: [
+              {
+                task: "Select the square",
+                ms: [
+                  37.150833, 46.948792, 34.787875, 46.064208, 40.344375,
+                  53.719917,
+                ],
+              },
+              {
+                task: "Move the square 10 units right",
+                ms: [
+                  34.820208, 37.0805, 33.682708, 37.013041, 39.188375,
+                  36.747125,
+                ],
+              },
+            ],
+          },
+        ],
+        images: [
+          {
+            app: "Adobe Illustrator",
+            src: "/store-preview/workflows/illustrator-selection.webp",
+            caption:
+              "Illustrator shows handles around the selected square. The Transform panel lists its width and height as 100 points each.",
+          },
+        ],
+      },
+    ],
     feedback: [
       {
         name: "Adobe Illustrator",
@@ -4824,6 +4884,52 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["Lucidchart", "Graphviz Online"] },
+        metric: "Finding a field and restoring the full diagram",
+        scope:
+          "Both apps revealed the same fields in about 0.6 seconds. Graphviz Online restored the full diagram in 187 ms versus 569 ms in Lucidchart. This separate two-app study does not determine the four-app speed grade.",
+        summary:
+          "We moved each diagram 835 pixels left and 240 up to reveal Schedules and its Target date. For the second task, we started with Schedule history clipped and checked that all three entities, nine attributes and two relationships came back into view.",
+        method:
+          "December 21, 2026 · M2 Pro · Chromium 156. We used the public Lucidchart viewer and a matching Graphviz drawing. Times include input, screen capture and checks that the image stopped changing. After warmup, six of ten pan pairs and five of 18 fit pairs passed. We dropped whole pairs when the Mac paged memory to disk.",
+        source: "db/viewport.md",
+        runs: [
+          {
+            app: "Lucidchart",
+            tasks: [
+              {
+                task: "Reveal Schedules and Target date",
+                ms: [570.985, 606.575, 587.503, 582.784, 589.913, 604.669],
+                attempts: 10,
+              },
+              {
+                task: "Fit the entire diagram",
+                ms: [574.353, 569.178, 563.474, 582.176, 556.885],
+                attempts: 18,
+              },
+            ],
+          },
+          {
+            app: "Graphviz Online",
+            tasks: [
+              {
+                task: "Reveal Schedules and Target date",
+                ms: [578.121, 563.738, 579.104, 586.993, 578.586, 578.307],
+                attempts: 10,
+              },
+              {
+                task: "Fit the entire diagram",
+                ms: [191.83, 186.675, 176.498, 179.734, 186.549],
+                attempts: 18,
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+    ],
     feedback: [
       {
         name: "Lucidchart",
