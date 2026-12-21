@@ -3310,11 +3310,11 @@ const reports: Partial<Record<string, Report>> = {
     trial: {
       timing: { kind: "desktop", apps: ["Google Chrome", "Brave"] },
       scope:
-        "Chrome found the record first in all eight pairs on a local page. We timed the browser’s search function through selection and scrolling. Opening the Find bar, drawing the final frame and loading sites over the internet were outside that test.",
+        "On a local page with 4,000 rows, **Chrome found the record first in all eight pairs**, even when Brave ran first. Brave finished the small file download first in six of eight pairs. Neither test measures internet speed.",
       summary:
-        "Chrome opened the local HTML file first in seven of eight pairs. Both browsers restored every draft and form. Chrome restored the four fields first in six pairs, yet **Brave’s median was 0.61 ms lower**. The median uses each browser’s middle two times, so it can differ from the result in most pairs.",
+        "Chrome opened the file first in seven pairs and restored the draft first in five. Both browsers recovered every draft and form. Chrome restored the four fields first in six pairs, yet **Brave’s median was 0.61 ms lower**. Each median uses that browser’s two middle times, which can come from different pairs.",
       method:
-        "December 20, 2026 · M2 Pro · Chrome 159.0.8154.108 and Brave 1.101.67 (Chromium 159.0.8154.113). The record, download and draft tests used four profile pairs with two rounds each. A separate headless test used eight fresh profile pairs and alternated browser order. It checked the selection and scroll position after window.find, then verified all four form values after navigating back. All 80 checks passed. Times include automation and validation on local pages. They exclude internet latency and opening the Find bar.",
+        "December 20, 2026 · M2 Pro · Chrome 159.0.8154.108 and Brave 1.101.67 (Chromium 159.0.8154.113). The record, download and draft tests used four profile pairs with two rounds each. A separate headless test used eight fresh profile pairs and alternated browser order. We timed window.find through text selection and scrolling, excluding the Find bar and final screen paint. After navigating back, we checked every form value. All 80 checks passed. Timings include automation and validation.",
       source: "files/README.md",
       runs: [
         {
@@ -3928,10 +3928,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Editable AI exchange",
           id: "editable-ai-exchange",
           values: ["verified", "partial", "missing"],
-          note: "SVG-Edit opens SVG files, not Illustrator .ai files. Export the artwork as SVG before editing it there.",
+          note: "VectorCraft can recover layers and text from some .ai files. A PDF-compatible copy gives it another way to open the artwork, but you may lose editable objects. Export SVG for SVG-Edit.",
           sources: [
             "https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/save-artwork-in-illustrator-ai-format.html",
-            "https://github.com/storytold/vectorcraft#readme",
+            "https://github.com/storytold/vectorcraft/blob/c390b247d77ec5ee50ac5e2bde6acb41c7fa8b9d/crates/engine/src/cmd/fileio/load.rs#L260-L303",
             "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/extensions/ext-opensave/ext-opensave.js",
           ],
         },
@@ -3950,10 +3950,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "PDF/X delivery",
           id: "pdf-x-delivery",
           values: ["verified", "verified", "missing"],
-          note: "SVG-Edit can export a PDF, but it embeds a flattened PNG picture of the artwork, not a print-ready PDF/X file. Use Illustrator or VectorCraft PDF/X export for the printer.",
+          note: "Illustrator and VectorCraft offer PDF/X export. Ask the printer which preset to use and have them preflight a sample. SVG-Edit embeds a flattened PNG in its PDF.",
           sources: [
             "https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/pdf-x-standards-compatibility-general-options.html",
-            "https://github.com/storytold/vectorcraft#readme",
+            "https://github.com/storytold/vectorcraft/blob/c390b247d77ec5ee50ac5e2bde6acb41c7fa8b9d/crates/pdf/src/pdfx.rs#L155-L188",
             "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/packages/svgcanvas/core/svg-exec.js",
           ],
         },

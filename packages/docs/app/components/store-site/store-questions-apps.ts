@@ -99,6 +99,12 @@ export const appsQuestions: Record<string, Question[]> = {
   ],
   omnigraffle: [
     [
+      "Can I move a .graffle document into Graphviz Online?",
+      "**If you have the original .dot or .gv file, paste its text into Graphviz Online.** OmniGraffle can import some DOT diagrams, but Omni doesn’t list DOT as an export format. If you only have the .graffle file, use it as a reference and recreate each connection in DOT.",
+      "OmniGraffle’s import and export formats",
+      "https://www.omnigroup.com/omnigraffle/specs/",
+    ],
+    [
       "Can I keep two boxes on the same row in Graphviz?",
       "**Give both nodes the same rank.** With the default top-to-bottom layout, adding { rank=same Editor Legal } puts Editor and Legal side by side. In a left-to-right chart, they’ll share a column.",
       "Graphviz’s rank examples",
