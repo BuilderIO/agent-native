@@ -119,6 +119,12 @@ it("keeps app links and visible switching advice in the generated guides", async
     pages.filter(({ path }) => path.endsWith("/alternatives/photoshop/")),
   ).toHaveLength(DOCS_LOCALES.length);
   expect(new Set(pages.map(({ path }) => path)).size).toBe(pages.length);
+  const compression = pages.find(
+    (p) => p.path === "/apps/alternatives/tinypng/",
+  )?.markdown;
+  expect(compression).toContain(" · 1 report · ");
+  expect(compression).toMatch(/ · (?:[2-9]|[1-9]\d+) reports · /);
+  expect(compression).not.toContain(" · 1 reports · ");
   expect(buildAlternativesPages("false")).toEqual([]);
 });
 

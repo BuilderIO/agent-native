@@ -687,8 +687,10 @@ export function buildAlternativesPages(
                     takeaway,
                     "",
                     ...sources.map(
-                      ({ label, counts: [positive, mixed, negative] }) =>
-                        `- ${label} · ${positive + mixed + negative} reports · ${positive} positive, ${mixed} mixed, ${negative} negative`,
+                      ({ label, counts: [positive, mixed, negative] }) => {
+                        const total = positive + mixed + negative;
+                        return `- ${label} · ${total} ${total === 1 ? "report" : "reports"} · ${positive} positive, ${mixed} mixed, ${negative} negative`;
+                      },
                     ),
                     "",
                   ],
