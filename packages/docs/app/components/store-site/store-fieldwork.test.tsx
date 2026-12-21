@@ -741,3 +741,47 @@ it("keeps the four terminal pairs separate from Ghostty’s launch diagnostic", 
     "Ghostty",
   ]);
 });
+
+it.each([
+  [
+    "acrobat",
+    [6, 6],
+    [
+      [56.828, 76.573],
+      [58.474, 40.313],
+    ],
+  ],
+  [
+    "indesign",
+    [6, 4],
+    [
+      [38.274, 37.533],
+      [35.221, 36.293],
+    ],
+  ],
+  [
+    "todoist",
+    [6, 6],
+    [
+      [27.347, 30.991],
+      [35.014, 30.273],
+    ],
+  ],
+] as const)(
+  "publishes only the matched Mac workflows for %s without a speed grade",
+  (slug, counts, medians) => {
+    const data = storeFieldwork("en-US", slug);
+    assert.isDefined(data?.grid);
+    expect(data.trial.runs).toEqual([]);
+    const study = data.additionalTrials?.[0];
+    assert.isDefined(study);
+    expect(speedRatios(data.grid.apps, study)).toEqual([null, null]);
+    expect(
+      matchedTasks(data.grid.apps, study).map(({ values }) =>
+        values.map((ms) => Number(ms.toFixed(3))),
+      ),
+    ).toEqual(medians);
+    for (const run of study.runs)
+      expect(run.tasks.map((task) => task.ms.length)).toEqual(counts);
+  },
+);
