@@ -1406,6 +1406,10 @@ const messages: ToolkitAgentChatTranslation = {
   "credentialChoice.orgRowMineInUse": "يُستخدم مفتاحك الخاص بدلًا منه",
   "credentialChoice.secretsOrgsInUse":
     "مفتاحك الشخصي محفوظ، لكن تُستخدم قيمة مساحة العمل بدلًا منه.",
+  "credentialChoice.secretsOrgRequired":
+    "مفتاحك الشخصي محفوظ، لكن مسؤولي مؤسستك يشترطون أن يستخدم الجميع قيمة مساحة العمل.",
+  "credentialChoice.secretsOrgRequiredVault":
+    "مفتاحك الشخصي محفوظ، لكن مسؤولي مؤسستك يشترطون أن يستخدم الجميع قيمة Vault لمساحة العمل.",
   "credentialChoice.switchFailed": "تعذّر تبديل المفتاح",
   "secrets.testing": "جارٍ الاختبار…",
   "secrets.cannotCheckAlone": "لا يمكن التحقق من هذا المفتاح بمفرده",

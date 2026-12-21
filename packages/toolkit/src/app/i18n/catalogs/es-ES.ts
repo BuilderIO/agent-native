@@ -1072,6 +1072,10 @@ const messages: ToolkitAgentChatTranslation = {
   "credentialChoice.orgRowMineInUse": "Se usa tu propia clave en su lugar",
   "credentialChoice.secretsOrgsInUse":
     "Tu clave personal está guardada, pero se usa el valor del espacio de trabajo en su lugar.",
+  "credentialChoice.secretsOrgRequired":
+    "Tu clave personal está guardada, pero los administradores de tu organización exigen que todos usen el valor del espacio de trabajo.",
+  "credentialChoice.secretsOrgRequiredVault":
+    "Tu clave personal está guardada, pero los administradores de tu organización exigen que todos usen el valor de Vault del espacio de trabajo.",
   "credentialChoice.switchFailed": "No se pudo cambiar de clave",
   "secrets.testing": "Probando…",
   "secrets.cannotCheckAlone": "Esta clave no se puede comprobar por sí sola",

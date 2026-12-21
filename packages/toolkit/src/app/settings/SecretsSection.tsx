@@ -756,7 +756,13 @@ function SecretCard({
               {isShadowedSet && (
                 <>
                   <p className="text-[10px] text-muted-foreground">
-                    {secret.personalUnused ? (
+                    {secret.personalUnused === "policy" ? (
+                      secret.source === "vault" ? (
+                        t("agentChat.credentialChoice.secretsOrgRequiredVault")
+                      ) : (
+                        t("agentChat.credentialChoice.secretsOrgRequired")
+                      )
+                    ) : secret.personalUnused ? (
                       <>
                         {t("agentChat.credentialChoice.secretsOrgsInUse")}{" "}
                         <CredentialChoiceButton

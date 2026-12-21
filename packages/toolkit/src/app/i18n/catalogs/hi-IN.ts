@@ -1377,6 +1377,10 @@ const messages: ToolkitAgentChatTranslation = {
   "credentialChoice.orgRowMineInUse": "इसकी जगह आपकी अपनी कुंजी इस्तेमाल होती है",
   "credentialChoice.secretsOrgsInUse":
     "आपकी पर्सनल कुंजी सेव है, लेकिन इसकी जगह वर्कस्पेस वैल्यू इस्तेमाल होती है।",
+  "credentialChoice.secretsOrgRequired":
+    "आपकी पर्सनल कुंजी सेव है, लेकिन आपके संगठन के एडमिन चाहते हैं कि सभी वर्कस्पेस वैल्यू इस्तेमाल करें।",
+  "credentialChoice.secretsOrgRequiredVault":
+    "आपकी पर्सनल कुंजी सेव है, लेकिन आपके संगठन के एडमिन चाहते हैं कि सभी वर्कस्पेस की Vault वैल्यू इस्तेमाल करें।",
   "credentialChoice.switchFailed": "कुंजी नहीं बदली जा सकी",
   "secrets.testing": "परीक्षण हो रहा है…",
   "secrets.cannotCheckAlone": "इस कुंजी की अकेले जाँच नहीं की जा सकती",

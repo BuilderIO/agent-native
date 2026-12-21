@@ -749,7 +749,7 @@ describe("SecretsSection", () => {
         status: "set",
         source: "workspace",
         managedHere: false,
-        personalUnused: true,
+        personalUnused: "choice",
         last4: "1234",
       },
     ]);
@@ -774,6 +774,35 @@ describe("SecretsSection", () => {
       { key: "OPENAI_API_KEY", use: "personal" },
       { method: "POST" },
     );
+  });
+
+  it("says the organization requires its value when personal keys are restricted", async () => {
+    mockFetchWithSecrets([
+      {
+        key: "OPENAI_API_KEY",
+        label: "OpenAI API key",
+        description: "OpenAI services",
+        scope: "user",
+        kind: "api-key",
+        required: false,
+        status: "set",
+        source: "vault",
+        managedHere: false,
+        personalUnused: "policy",
+        last4: "1234",
+      },
+    ]);
+
+    await act(async () => {
+      renderSecretsSection(root);
+    });
+    await openRow("OpenAI API key");
+
+    expect(container.textContent).toContain(
+      "Your personal key is saved, but your organization's admins require everyone to use the workspace Vault value.",
+    );
+    expect(findButton("Use mine")).toBeUndefined();
+    expect(findButton("Use a personal key instead")).toBeUndefined();
   });
 
   it("shows a key its provider rejected as invalid, still with Rotate and Delete", async () => {

@@ -22,8 +22,11 @@ export interface SecretStatus {
   source?: SecretSource;
   managedHere?: boolean;
   overrides?: "vault" | "workspace";
-  /** Saved personally, but the organization's value answers instead. */
-  personalUnused?: true;
+  /**
+   * Saved personally, but the organization's value answers instead: by the
+   * caller's choice, or because the organization restricts personal keys.
+   */
+  personalUnused?: "choice" | "policy";
   last4?: string;
   updatedAt?: number;
   oauthProvider?: string;

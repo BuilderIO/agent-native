@@ -1422,6 +1422,10 @@ const messages: ToolkitAgentChatTranslation = {
   "credentialChoice.orgRowMineInUse": "代わりにあなた自身のキーが使われます",
   "credentialChoice.secretsOrgsInUse":
     "個人用キーは保存されていますが、代わりにワークスペースの値が使われます。",
+  "credentialChoice.secretsOrgRequired":
+    "個人用キーは保存されていますが、組織の管理者が全員にワークスペースの値を使うよう求めています。",
+  "credentialChoice.secretsOrgRequiredVault":
+    "個人用キーは保存されていますが、組織の管理者が全員にワークスペースの Vault の値を使うよう求めています。",
   "credentialChoice.switchFailed": "キーを切り替えられませんでした",
   "secrets.testing": "テスト中…",
   "secrets.cannotCheckAlone": "このキーは単独では確認できません",

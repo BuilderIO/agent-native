@@ -1079,6 +1079,10 @@ const messages: ToolkitAgentChatTranslation = {
     "Votre propre clé est utilisée à la place",
   "credentialChoice.secretsOrgsInUse":
     "Votre clé personnelle est enregistrée, mais la valeur de l'espace de travail est utilisée à la place.",
+  "credentialChoice.secretsOrgRequired":
+    "Votre clé personnelle est enregistrée, mais les administrateurs de votre organisation exigent que tout le monde utilise la valeur de l'espace de travail.",
+  "credentialChoice.secretsOrgRequiredVault":
+    "Votre clé personnelle est enregistrée, mais les administrateurs de votre organisation exigent que tout le monde utilise la valeur Vault de l'espace de travail.",
   "credentialChoice.switchFailed": "Impossible de changer de clé",
   "secrets.testing": "Test en cours…",
   "secrets.cannotCheckAlone": "Cette clé ne peut pas être vérifiée seule",

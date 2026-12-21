@@ -1402,6 +1402,10 @@ const messages = {
   "credentialChoice.orgRowMineInUse": "Your own key is used instead",
   "credentialChoice.secretsOrgsInUse":
     "Your personal key is saved, but the workspace value is used instead.",
+  "credentialChoice.secretsOrgRequired":
+    "Your personal key is saved, but your organization's admins require everyone to use the workspace value.",
+  "credentialChoice.secretsOrgRequiredVault":
+    "Your personal key is saved, but your organization's admins require everyone to use the workspace Vault value.",
   "credentialChoice.switchFailed": "Couldn't switch keys",
   "secrets.testing": "Testing…",
   "secrets.cannotCheckAlone": "This key can't be checked on its own",

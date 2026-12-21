@@ -1117,7 +1117,7 @@ describe("secrets routes", () => {
         key: "GOOGLE_API_KEY",
         effectiveScope: "org",
         managedHere: false,
-        personalUnused: true,
+        personalUnused: "choice",
       }),
     ]);
     expect(mockReadAppSecretMeta).toHaveBeenCalledWith({
@@ -1125,6 +1125,56 @@ describe("secrets routes", () => {
       scope: "user",
       scopeId: "alice+qa@example.com",
     });
+  });
+
+  it("reports a restricted member's saved provider key as unused by policy", async () => {
+    mockListRequiredSecrets.mockReturnValue([
+      {
+        key: "ANTHROPIC_API_KEY",
+        label: "Anthropic API key",
+        scope: "user",
+        kind: "api-key",
+        required: false,
+      },
+    ]);
+    mockGetOrgSetting.mockImplementation(async (_orgId: string, key: string) =>
+      key === "restrict-personal-provider-keys" ? { restricted: true } : null,
+    );
+    mockGetOrgContext.mockResolvedValue({
+      orgId: "org-qa",
+      email: "alice+qa@example.com",
+      role: "member",
+    });
+    mockResolveSecretDetailed.mockResolvedValue({
+      value: "org-value",
+      lookupFailed: false,
+      source: "org",
+      scopeId: "org-qa",
+    });
+    mockReadAppSecretMeta.mockImplementation(
+      ({ scope, scopeId }: { scope: string; scopeId: string }) =>
+        Promise.resolve({
+          key: "ANTHROPIC_API_KEY",
+          scope,
+          scopeId,
+          last4: scope === "user" ? "pers" : "orgv",
+          description: null,
+          urlAllowlist: null,
+          createdAt: 1,
+          updatedAt: 2,
+        }),
+    );
+
+    const handler = createListSecretsHandler();
+    const result = await handler(event("/", "GET"));
+
+    expect(result).toEqual([
+      expect.objectContaining({
+        key: "ANTHROPIC_API_KEY",
+        effectiveScope: "org",
+        personalUnused: "policy",
+      }),
+    ]);
   });
 
   it("does not report deployment environment values as saved user keys", async () => {

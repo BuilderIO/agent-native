@@ -1396,6 +1396,10 @@ const messages: ToolkitAgentChatTranslation = {
   "credentialChoice.orgRowMineInUse": "대신 내 키가 사용됩니다",
   "credentialChoice.secretsOrgsInUse":
     "개인 키가 저장되어 있지만 대신 워크스페이스 값이 사용됩니다.",
+  "credentialChoice.secretsOrgRequired":
+    "개인 키가 저장되어 있지만 조직 관리자가 모두 워크스페이스 값을 사용하도록 요구합니다.",
+  "credentialChoice.secretsOrgRequiredVault":
+    "개인 키가 저장되어 있지만 조직 관리자가 모두 워크스페이스 Vault 값을 사용하도록 요구합니다.",
   "credentialChoice.switchFailed": "키를 전환하지 못했습니다",
   "secrets.testing": "테스트 중…",
   "secrets.cannotCheckAlone": "이 키는 단독으로 확인할 수 없습니다",

@@ -66,6 +66,8 @@ async function canMutateOrgScope(
 }
 import { listOAuthAccountsByOwner } from "../oauth-tokens/store.js";
 import {
+  isPersonalProviderKeyUseRestricted,
+  isPersonalProviderPolicyKey,
   PERSONAL_PROVIDER_KEYS_RESTRICTED_ERROR_CODE,
   resolvePersonalProviderKeySaveDenial,
 } from "../server/personal-provider-key-policy.js";
@@ -160,10 +162,11 @@ export interface SecretStatusPayload {
   overrides?: Exclude<SecretSource, "personal">;
   overriddenScope?: Exclude<SecretScope, "user">;
   /**
-   * The caller saved their own value, but chose the organization's, which
-   * answers instead (`set-credential-choice` switches back).
+   * The caller saved their own value, but the organization's answers instead:
+   * by their choice (`set-credential-choice` switches back), or because the
+   * organization restricts personal provider keys.
    */
-  personalUnused?: true;
+  personalUnused?: "choice" | "policy";
   /** Last 4 chars — for api-key kind when status is "set" or "invalid". */
   last4?: string;
   /** Timestamp (ms) of the last write — when status is "set" or "invalid". */
@@ -355,7 +358,15 @@ export function createListSecretsHandler() {
         (hit.scope === "org" || hit.scope === "workspace") &&
         (await readAppSecretMeta({ key: secret.key, scope: "user", scopeId }))
       ) {
-        base.personalUnused = true;
+        const ctx = await getSecretOrgContext(event);
+        const restricted =
+          isPersonalProviderPolicyKey(secret.key) &&
+          (await isPersonalProviderKeyUseRestricted({
+            email: scopeId,
+            orgId: ctx.orgId,
+            role: ctx.role,
+          }));
+        base.personalUnused = restricted ? "policy" : "choice";
       }
       if (base.managedHere && secret.scope === "user") {
         const shared = await asRequestUser(

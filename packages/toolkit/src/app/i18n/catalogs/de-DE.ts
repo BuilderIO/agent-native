@@ -1079,6 +1079,10 @@ const messages: ToolkitAgentChatTranslation = {
     "Stattdessen wird dein eigener Schlüssel verwendet",
   "credentialChoice.secretsOrgsInUse":
     "Dein persönlicher Schlüssel ist gespeichert, aber stattdessen wird der Wert des Arbeitsbereichs verwendet.",
+  "credentialChoice.secretsOrgRequired":
+    "Dein persönlicher Schlüssel ist gespeichert, aber die Admins deiner Organisation verlangen, dass alle den Wert des Arbeitsbereichs verwenden.",
+  "credentialChoice.secretsOrgRequiredVault":
+    "Dein persönlicher Schlüssel ist gespeichert, aber die Admins deiner Organisation verlangen, dass alle den Vault-Wert des Arbeitsbereichs verwenden.",
   "credentialChoice.switchFailed": "Schlüssel konnte nicht gewechselt werden",
   "secrets.testing": "Wird getestet…",
   "secrets.cannotCheckAlone":

@@ -1309,6 +1309,10 @@ const messages: ToolkitAgentChatTranslation = {
   "credentialChoice.orgRowMineInUse": "改为使用你自己的密钥",
   "credentialChoice.secretsOrgsInUse":
     "你的个人密钥已保存，但改为使用工作区的值。",
+  "credentialChoice.secretsOrgRequired":
+    "你的个人密钥已保存，但你所在组织的管理员要求所有人使用工作区的值。",
+  "credentialChoice.secretsOrgRequiredVault":
+    "你的个人密钥已保存，但你所在组织的管理员要求所有人使用工作区 Vault 中的值。",
   "credentialChoice.switchFailed": "无法切换密钥",
   "secrets.testing": "正在测试…",
   "secrets.cannotCheckAlone": "无法单独检查此密钥",
