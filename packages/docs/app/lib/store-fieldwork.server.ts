@@ -5200,15 +5200,14 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Loom",
-        period: "2017–2025",
+        period: "2017–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [19, 7, 7],
-          },
+          { label: "Hacker News", counts: [42, 13, 14] },
+          { label: "G2 via Capterra", counts: [4, 37, 0] },
+          { label: "Personal blog", counts: [1, 1, 0] },
         ],
         takeaway:
-          "One developer shared a **three-minute walkthrough** of a pull request and got approval a few hours later. Others found video updates **harder to skim and search** than written notes. One person usually skimmed a coworker’s transcript instead of watching the video.",
+          "People used **short walkthroughs** to show bugs and review code. One developer got a pull request approved hours after sharing a three-minute video. Some viewers found videos harder to skim than written notes and relied on **transcripts and chapters**. Others reported slow processing or trouble finding older clips.",
         href: "loom.md",
       },
     ],
@@ -5722,7 +5721,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "ComfyUI saved **three 960 × 540 PNGs**. Red turned cyan, green turned magenta and blue turned yellow. Every pixel matched the expected color.",
       method:
-        "December 19, 2026 · M4 Max, macOS 27.2 · We used four built-in nodes in ComfyUI 0.49.0 on CPU to create, invert, resize and save solid colors. This separate workflow needed no model weights. We didn’t run Midjourney.",
+        "December 19, 2026 · M4 Max, macOS 27.2 · We used four built-in nodes in ComfyUI 0.49.0 on CPU to create, invert, resize and save solid colors. This checks pixel accuracy without an image model. We left speed ungraded because Midjourney’s terms prohibit the automated input we use for timing.",
       source: "dev/README.md",
       runs: [],
       images: [
@@ -5967,17 +5966,14 @@ const reports: Partial<Record<string, Report>> = {
         name: "AppFlowy",
         period: "2024–2026",
         sources: [
-          {
-            label: "GitHub",
-            counts: [1, 1, 17],
-          },
-          {
-            label: "Hacker News",
-            counts: [0, 1, 1],
-          },
+          { label: "GitHub", counts: [1, 1, 17] },
+          { label: "Hacker News", counts: [0, 1, 1] },
+          { label: "AlternativeTo", counts: [1, 0, 2] },
+          { label: "Personal blog", counts: [0, 1, 0] },
+          { label: "Medium", counts: [0, 1, 0] },
         ],
         takeaway:
-          "Reports include years of successful **self-hosting** and remote access from a phone. GitHub issues overrepresent bugs here, including repeated reports of **desktop launch failures**, inaccessible documents and edits that failed to save.",
+          "People who tried **self-hosting** valued control of their data and access across devices. Some struggled with disconnects or maintenance. GitHub issues account for 19 of 26 reports and include desktop launch failures and lost edits.",
         href: "appflowy.md",
       },
       {
@@ -6079,7 +6075,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "Removing one arrow changed the shortest route from **two steps to three**. The diagram had no route back from Publish to Draft.",
       method:
-        "December 20, 2026 · We rendered five nodes and six arrows with Graphviz Online’s bundled Viz.js 3.17.0. We checked the optional Shortest route and Trace branch mods on the resulting SVG in a simulated page. We didn’t run OmniGraffle.",
+        "December 20, 2026 · We rendered five nodes and six arrows with Graphviz Online’s bundled Viz.js 3.17.0. We checked the optional Shortest route and Trace branch mods on the resulting SVG in a simulated page. This separate route check covered Graphviz Online only.",
       source: "db/publication.md",
       runs: [
         {
@@ -6101,6 +6097,55 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: {
+          kind: "diagnostic",
+          apps: ["OmniGraffle", "Graphviz Online"],
+        },
+        metric: "Zooming in and fitting a diagram",
+        scope:
+          "In 15 of 16 observations, the new view was already visible in the first frame we captured. The differences between the medians were too small to call a winner.",
+        summary:
+          "We zoomed in until the outer boxes were partly offscreen, then checked how quickly each viewer brought all seven boxes back into view.",
+        method:
+          "December 21, 2026 · Apple M2 Pro · OmniGraffle 7.26.1 Free Viewer for Mac and Graphviz Online (Graphviz 13.1.2) in Chrome Canary. We used the same mouse input and screen capture method for both viewers. We kept four pairs per task after excluding one zoom pair for memory paging and one fit pair for disk activity.",
+        source: "db/diagram-zoom.md",
+        runs: [
+          {
+            app: "OmniGraffle",
+            tasks: [
+              {
+                task: "Zoom in",
+                ms: [17.285459, 15.09975, 23.635417, 16.440875],
+                attempts: 5,
+              },
+              {
+                task: "Fit the entire diagram",
+                ms: [28.757917, 14.786208, 17.851167, 18.247958],
+                attempts: 5,
+              },
+            ],
+          },
+          {
+            app: "Graphviz Online",
+            tasks: [
+              {
+                task: "Zoom in",
+                ms: [15.631625, 15.907791, 18.936042, 14.964417],
+                attempts: 5,
+              },
+              {
+                task: "Fit the entire diagram",
+                ms: [16.360791, 23.741084, 22.55525, 18.789541],
+                attempts: 5,
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+    ],
     feedback: [
       {
         name: "OmniGraffle",
@@ -8927,28 +8972,31 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Warp",
-        period: "April 2022–October 2026",
+        period: "July 2021–December 2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [23, 12, 19],
-          },
+          { label: "Hacker News", counts: [58, 42, 50] },
+          { label: "Lobsters", counts: [0, 2, 3] },
+          { label: "Personal blog", counts: [2, 4, 0] },
+          { label: "DEV Community", counts: [1, 1, 0] },
+          { label: "Zenn", counts: [2, 1, 0] },
+          { label: "Atomic Object", counts: [2, 2, 0] },
+          { label: "Medium", counts: [1, 0, 0] },
+          { label: "Substack", counts: [0, 1, 0] },
         ],
         takeaway:
-          "Users liked **editing long commands** with familiar shortcuts, fast completions and output grouped by command. Some used AI to recall syntax. Others objected to new tabs opening in agent mode or switched terminals over sign-in prompts, high memory use or conflicts with their shell settings.",
+          "Users liked **editing long commands** with familiar shortcuts, fast completions and output grouped by command. Some used AI to recall syntax. Others switched terminals after encountering sign-in prompts, high memory use or conflicts with their shell settings. Several disliked new tabs opening in agent mode.",
         href: "warp.md",
       },
       {
         name: "Ghostty",
-        period: "August 2024–November 2026",
+        period: "May 2024–November 2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [23, 19, 17],
-          },
+          { label: "Hacker News", counts: [84, 59, 72] },
+          { label: "Lobsters", counts: [7, 5, 6] },
+          { label: "Personal blog", counts: [6, 11, 0] },
         ],
         takeaway:
-          "Users praised **fast rendering** on macOS and Linux and liked opening a terminal with one shortcut. Some Linux users reported slow starts or crashes. Others saw rendering glitches or high memory use. Several missed output search in earlier versions, though some saw it improve.",
+          "Users praised **fast rendering** on macOS and Linux and liked opening a terminal with one shortcut. Some Linux users reported slow starts or crashes. Others saw rendering glitches, high memory use or problems over SSH. Some who missed output search in earlier versions reported improvements.",
         href: "ghostty.md",
       },
     ],

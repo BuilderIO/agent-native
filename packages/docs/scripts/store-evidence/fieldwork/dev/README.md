@@ -117,7 +117,11 @@ Times below are milliseconds. Each row covers both commands in both editors.
 ## Chat persistence and image processing
 
 - **Open WebUI 0.14.3.** Use a local scripted chat provider with a fixed reply listing the two paid orders and the void order. In one chat send the ledger three times, numbering each turn. Reload the page and verify that the third copy of the reply and all earlier turns remain. We checked the restored conversation visually and located the third reply in the page. ChatGPT was not tested.
-- **ComfyUI 0.49.0.** Run [the four-node graph](graph.json) on CPU, changing the input color from red to green to blue. Leave caching enabled. The first color had a warm-up. Decode each saved PNG and check all pixels. [The results](pixels.json) list width, height, expected RGB as a decimal integer and whether all pixels matched. Every 960 × 540 result matched its expected cyan, magenta or yellow. We limited this check to primary colors after a preliminary non-primary sample changed by one channel level. We did not test image generation or Midjourney.
+- **ComfyUI 0.49.0.** Run [the four-node graph](graph.json) on CPU, changing the input color from red to green to blue. Leave caching enabled. The first color had a warm-up. Decode each saved PNG and check all pixels. [The results](pixels.json) list width, height, expected RGB as a decimal integer and whether all pixels matched. Every 960 × 540 result matched its expected cyan, magenta or yellow. We limited this check to primary colors after a preliminary non-primary sample changed by one channel level. These results cover pixel accuracy only.
+
+### Why there’s no Midjourney speed comparison
+
+[Midjourney’s terms](https://docs.midjourney.com/hc/en-us/articles/32083055291277-Terms-of-Service) prohibit automated interaction with the service. That rules out our scripted input timing method even for edits to an unsent prompt. We recorded no Midjourney timings. The ComfyUI graph above uses no image model and cannot establish how long either app takes to generate an image.
 
 ## Prompt editing on December 20
 
