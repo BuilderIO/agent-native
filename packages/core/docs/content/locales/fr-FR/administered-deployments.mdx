@@ -80,9 +80,10 @@ export default defineNitroPlugin(() => {
 });
 ```
 
-Une organisation n’est créée que si une politique renvoie `allowed`, ou si le compte figure dans `AUTH_BOOTSTRAP_ADMINS`. Sans politique enregistrée, seules ces adresses peuvent en créer une. Renvoyer `undefined` signifie qu’elle n’a pas d’avis. Une erreur, ou l’absence de réponse au bout de cinq secondes, compte comme un refus. Si vous en enregistrez plusieurs, un seul refus suffit.
+Une organisation n’est créée que si une politique renvoie `allowed`. Sans politique enregistrée, seules les adresses de `AUTH_BOOTSTRAP_ADMINS` peuvent en créer une. Renvoyer `undefined` signifie qu’elle n’a pas d’avis. Une erreur, ou l’absence de réponse au bout de cinq secondes, compte comme un refus. Si vous en enregistrez plusieurs, un seul refus suffit.
 
-- **Adresses confirmées uniquement :** l’e-mail du compte doit être vérifié, administrateur d’amorçage ou non. La politique n’est pas interrogée pour les administrateurs d’amorçage.
+- **Adresses confirmées uniquement :** l’e-mail du compte doit être vérifié, administrateur d’amorçage ou non.
+- **Administrateurs d’amorçage :** dès qu’une politique est enregistrée, elle décide aussi pour eux. S’ils doivent continuer à créer des organisations, renvoyez `allowed` pour eux.
 - **Tous les chemins :** le contrôle s’applique aussi quand une action appelle `createOrganization`. Une organisation copiée depuis le hub d’identité d’une autre application n’est pas contrôlée à nouveau.
 - **Pas d’organisation automatique :** `AUTO_CREATE_DEFAULT_ORG` est ignoré. Contrairement à `open` et `closed`, un administrateur d’amorçage ne rejoint pas une organisation existante à la connexion.
 - **Comptes sans organisation :** comme avec `closed`, ils ne peuvent exécuter ni actions ni agent tant qu’ils n’ont pas créé ou rejoint une organisation. Les écrans d’organisation intégrés ne proposent la création qu’aux comptes autorisés à en créer une, et invitent les autres à s’adresser à un administrateur.

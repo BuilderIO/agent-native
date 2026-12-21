@@ -111,14 +111,16 @@ export default defineNitroPlugin(() => {
 });
 ```
 
-An organization is created only if a policy returns `allowed`, or if the account
-is in `AUTH_BOOTSTRAP_ADMINS`. With no policy registered, only those addresses
-can create one. Returning `undefined` means no opinion. An error, or no answer
-within five seconds, counts as a refusal. If you register several policies, one
-refusal is enough.
+An organization is created only if a policy returns `allowed`. With no policy
+registered, only the addresses in `AUTH_BOOTSTRAP_ADMINS` can create one.
+Returning `undefined` means no opinion. An error, or no answer within five
+seconds, counts as a refusal. If you register several policies, one refusal is
+enough.
 
 - **Confirmed addresses only:** the account's email must be verified, bootstrap
-  admin or not. The policy isn't asked about bootstrap admins.
+  admin or not.
+- **Bootstrap admins:** once you register a policy, it decides for them too. If
+  they should still create organizations, return `allowed` for them.
 - **Every path:** the check also applies when an action calls
   `createOrganization`. An organization copied from another app's identity hub
   isn't checked again.

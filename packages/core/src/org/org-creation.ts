@@ -3,7 +3,10 @@ import type { H3Event } from "h3";
 import { getAppConfig } from "../app-config/index.js";
 import { getDbExec } from "../db/client.js";
 import { ForbiddenError } from "../sharing/errors.js";
-import { askOrgCreationPolicies } from "./org-creation-policies.js";
+import {
+  askOrgCreationPolicies,
+  hasOrgCreationPolicies,
+} from "./org-creation-policies.js";
 import { isBootstrapAdmin } from "./signup-admission.js";
 
 export const ORG_CREATION_REFUSED_MESSAGE =
@@ -12,7 +15,8 @@ export const ORG_CREATION_REFUSED_MESSAGE =
 /**
  * Whether an account may create an organization under the deployment's
  * `ORG_CREATION` mode. `closed` refuses here: its one organization comes from
- * the bootstrap-admin path.
+ * the bootstrap-admin path. Under `restricted`, a registered policy decides for
+ * everyone, bootstrap admins included; they are the rule only without one.
  */
 export async function canCreateOrganization(account: {
   email?: string | null;
@@ -23,7 +27,7 @@ export async function canCreateOrganization(account: {
   if (orgCreation === "closed") return false;
   const email = account.email?.trim().toLowerCase();
   if (!email || account.emailVerified !== true) return false;
-  if (isBootstrapAdmin(email)) return true;
+  if (!hasOrgCreationPolicies()) return isBootstrapAdmin(email);
   return (await askOrgCreationPolicies({ email })) === "allowed";
 }
 

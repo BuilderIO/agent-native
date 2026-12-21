@@ -80,9 +80,10 @@ export default defineNitroPlugin(() => {
 });
 ```
 
-Eine Organisation wird nur erstellt, wenn eine Richtlinie `allowed` zurückgibt oder das Konto in `AUTH_BOOTSTRAP_ADMINS` steht. Ist keine Richtlinie registriert, können nur diese Adressen eine erstellen. `undefined` bedeutet keine Meinung. Ein Fehler oder keine Antwort innerhalb von fünf Sekunden gilt als Ablehnung. Bei mehreren Richtlinien genügt eine Ablehnung.
+Eine Organisation wird nur erstellt, wenn eine Richtlinie `allowed` zurückgibt. Ist keine Richtlinie registriert, können nur die Adressen in `AUTH_BOOTSTRAP_ADMINS` eine erstellen. `undefined` bedeutet keine Meinung. Ein Fehler oder keine Antwort innerhalb von fünf Sekunden gilt als Ablehnung. Bei mehreren Richtlinien genügt eine Ablehnung.
 
-- **Nur bestätigte Adressen:** Die E-Mail-Adresse des Kontos muss bestätigt sein, auch bei Bootstrap-Admins. Zu Bootstrap-Admins wird die Richtlinie nicht befragt.
+- **Nur bestätigte Adressen:** Die E-Mail-Adresse des Kontos muss bestätigt sein, auch bei Bootstrap-Admins.
+- **Bootstrap-Admins:** Sobald eine Richtlinie registriert ist, entscheidet sie auch über sie. Sollen sie weiterhin Organisationen erstellen können, gib für sie `allowed` zurück.
 - **Jeder Weg:** Die Prüfung gilt auch, wenn eine Action `createOrganization` aufruft. Eine aus dem Identity Hub einer anderen App übernommene Organisation wird nicht erneut geprüft.
 - **Keine automatischen Organisationen:** `AUTO_CREATE_DEFAULT_ORG` wird ignoriert. Anders als bei `open` und `closed` tritt ein Bootstrap-Admin bei der Anmeldung keiner bestehenden Organisation bei.
 - **Konten ohne Organisation:** Wie bei `closed` können sie weder Actions noch den Agenten ausführen, bis sie eine Organisation erstellen oder einer beitreten. Die eingebauten Organisationsansichten bieten die Erstellung nur Konten an, die eine erstellen dürfen, und bitten die anderen, sich an einen Administrator zu wenden.

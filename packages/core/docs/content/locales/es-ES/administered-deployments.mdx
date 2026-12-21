@@ -80,9 +80,10 @@ export default defineNitroPlugin(() => {
 });
 ```
 
-Una organización se crea solo si una política devuelve `allowed`, o si la cuenta está en `AUTH_BOOTSTRAP_ADMINS`. Sin ninguna política registrada, solo esas direcciones pueden crear una. Devolver `undefined` significa que no opina. Un error, o no responder en cinco segundos, cuenta como rechazo. Si registras varias, basta con que una rechace.
+Una organización se crea solo si una política devuelve `allowed`. Sin ninguna política registrada, solo las direcciones de `AUTH_BOOTSTRAP_ADMINS` pueden crear una. Devolver `undefined` significa que no opina. Un error, o no responder en cinco segundos, cuenta como rechazo. Si registras varias, basta con que una rechace.
 
-- **Solo direcciones confirmadas:** el correo de la cuenta debe estar verificado, sea o no de un administrador de inicio. A la política no se le pregunta por los administradores de inicio.
+- **Solo direcciones confirmadas:** el correo de la cuenta debe estar verificado, sea o no de un administrador de inicio.
+- **Administradores de inicio:** en cuanto registras una política, también decide sobre ellos. Si deben seguir creando organizaciones, devuelve `allowed` para ellos.
 - **Todos los caminos:** la comprobación también se aplica cuando una acción llama a `createOrganization`. Una organización copiada del centro de identidad de otra aplicación no se vuelve a comprobar.
 - **Sin organizaciones automáticas:** `AUTO_CREATE_DEFAULT_ORG` se ignora. A diferencia de lo que ocurre con `open` y `closed`, un administrador de inicio no se une a una organización existente al iniciar sesión.
 - **Cuentas sin organización:** como con `closed`, no pueden ejecutar acciones ni el agente hasta que creen una organización o se unan a una. Las pantallas de organización integradas solo ofrecen crearla a las cuentas que pueden hacerlo, y a las demás les indican que pidan acceso a un administrador.

@@ -113,19 +113,42 @@ describe("restricted organization creation", () => {
     ).toThrow("An organization creation policy needs an id.");
   });
 
-  it("lets a bootstrap admin create whatever the policies say", async () => {
+  it.each<[string, () => unknown, boolean]>([
+    ["refuses", () => ({ status: "refused" }), false],
+    ["has no opinion", () => undefined, false],
+    ["fails", () => Promise.reject(new Error("billing is down")), false],
+    ["allows", () => ({ status: "allowed" }), true],
+  ])(
+    "leaves a bootstrap admin to the policy when it %s",
+    async (_label, decide, expected) => {
+      configure({
+        ORG_CREATION: "restricted",
+        AUTH_BOOTSTRAP_ADMINS: "operator@example.test",
+      });
+      const allow = policy("owners", decide);
+      await expect(
+        canCreateOrganization({
+          email: "operator@example.test",
+          emailVerified: true,
+        }),
+      ).resolves.toBe(expected);
+      expect(allow).toHaveBeenCalledWith({ email: "operator@example.test" });
+    },
+  );
+
+  it("returns to bootstrap admins when the last policy is removed", async () => {
     configure({
       ORG_CREATION: "restricted",
       AUTH_BOOTSTRAP_ADMINS: "operator@example.test",
     });
-    const allow = policy("owners", () => ({ status: "refused" }));
-    await expect(
-      canCreateOrganization({
-        email: "operator@example.test",
-        emailVerified: true,
-      }),
-    ).resolves.toBe(true);
-    expect(allow).not.toHaveBeenCalled();
+    const operator = { email: "operator@example.test", emailVerified: true };
+    const remove = registerOrgCreationPolicy({
+      id: "owners",
+      allow: () => ({ status: "refused" }),
+    });
+    await expect(canCreateOrganization(operator)).resolves.toBe(false);
+    remove();
+    await expect(canCreateOrganization(operator)).resolves.toBe(true);
   });
 
   it.each<[string, () => unknown]>([

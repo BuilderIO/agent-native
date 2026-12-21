@@ -40,9 +40,10 @@ const policies = createPolicyRegistry<
 /**
  * Register an organization creation policy: an app's own code deciding who may
  * create an organization. With `ORG_CREATION=restricted` an account with a
- * confirmed email creates one only when a policy allows it, or when it is
- * listed in `AUTH_BOOTSTRAP_ADMINS`, which is also the rule when no policy is
- * registered. Every registered policy is asked, and one refusal is enough.
+ * confirmed email creates one only when a policy allows it. The addresses in
+ * `AUTH_BOOTSTRAP_ADMINS` are the rule only while no policy is registered: a
+ * policy is asked about them too. Every registered policy is asked, and one
+ * refusal is enough.
  *
  * A different policy under an id already taken throws, except in development,
  * where a reload replaces the first. Returns a function that removes the policy.
@@ -51,6 +52,10 @@ export function registerOrgCreationPolicy(
   policy: OrgCreationPolicy,
 ): () => void {
   return policies.register(policy);
+}
+
+export function hasOrgCreationPolicies(): boolean {
+  return policies.has();
 }
 
 export function clearOrgCreationPoliciesForTests(): void {

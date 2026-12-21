@@ -80,9 +80,10 @@ export default defineNitroPlugin(() => {
 });
 ```
 
-Uma organização só é criada se uma política retornar `allowed`, ou se a conta estiver em `AUTH_BOOTSTRAP_ADMINS`. Sem nenhuma política registrada, só esses endereços podem criar uma. Retornar `undefined` significa que ela não tem opinião. Um erro, ou a falta de resposta em cinco segundos, conta como recusa. Se você registrar várias, basta uma recusa.
+Uma organização só é criada se uma política retornar `allowed`. Sem nenhuma política registrada, só os endereços em `AUTH_BOOTSTRAP_ADMINS` podem criar uma. Retornar `undefined` significa que ela não tem opinião. Um erro, ou a falta de resposta em cinco segundos, conta como recusa. Se você registrar várias, basta uma recusa.
 
-- **Só endereços confirmados:** o e-mail da conta precisa estar verificado, seja ela de um administrador de bootstrap ou não. A política não é consultada sobre administradores de bootstrap.
+- **Só endereços confirmados:** o e-mail da conta precisa estar verificado, seja ela de um administrador de bootstrap ou não.
+- **Administradores de bootstrap:** depois que você registra uma política, ela também decide sobre eles. Se eles devem continuar criando organizações, retorne `allowed` para eles.
 - **Todos os caminhos:** a verificação também vale quando uma ação chama `createOrganization`. Uma organização copiada do hub de identidade de outro aplicativo não é verificada de novo.
 - **Sem organizações automáticas:** `AUTO_CREATE_DEFAULT_ORG` é ignorado. Ao contrário do que acontece com `open` e `closed`, um administrador de bootstrap não entra numa organização existente ao fazer login.
 - **Contas sem organização:** como com `closed`, elas não podem executar ações nem o agente até criar uma organização ou entrar em uma. As telas de organização do framework só oferecem a criação às contas que podem criar, e orientam as demais a pedir acesso a um administrador.

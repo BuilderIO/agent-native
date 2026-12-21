@@ -20,7 +20,7 @@ export const accessConfig = z.object({
   }),
   orgCreation: z.enum(["open", "closed", "restricted"]).default("open").meta({
     env: "ORG_CREATION",
-    doc: "Whether authenticated users can create organizations. Closed deployments allow only configured bootstrap admins to create the canonical org. Restricted deployments let verified bootstrap admins, and accounts an organization creation policy the app registers allows, create any number of organizations.",
+    doc: "Whether authenticated users can create organizations. Closed deployments allow only configured bootstrap admins to create the canonical org. Restricted deployments let the verified accounts allowed by the organization creation policy the app registers create any number of organizations, or verified bootstrap admins when no policy is registered.",
   }),
   autoCreateDefaultOrg: z.boolean().default(true).meta({
     env: "AUTO_CREATE_DEFAULT_ORG",
