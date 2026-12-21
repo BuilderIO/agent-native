@@ -5,7 +5,12 @@ import { afterEach, assert, it, expect } from "vitest";
 import { storeFieldwork } from "../../lib/store-fieldwork.server";
 import { alternatives } from "./store-alternatives-data";
 import { communityScore } from "./store-community-data";
-import { FieldFeedback, matchedTasks, WorkflowTrial } from "./store-fieldwork";
+import {
+  FieldFeedback,
+  matchedTasks,
+  speedRatios,
+  WorkflowTrial,
+} from "./store-fieldwork";
 import { GroupQuickReview } from "./store-quick-review";
 afterEach(cleanup);
 it("withholds scores for issue-only samples", () => {
@@ -631,4 +636,18 @@ it("shows the two reading trials without scoring the missing Notion viewer", () 
   expect(view.getByText(/No comparable timing for Notion\./)).toBeTruthy();
   expect(view.queryByRole("figure")).toBeNull();
   expect(view.getAllByText("6 of 9 attempts verified")).toHaveLength(4);
+});
+
+it("shows the isolated Cursor and Zed measurements without a speed grade", () => {
+  const trial = storeFieldwork("en-US", "cursor")?.trial;
+  assert.isDefined(trial);
+  const names = ["Cursor", "Zed"];
+  expect(matchedTasks(names, trial)).toEqual([
+    { task: "Jump to the last line", values: [45.7591045, 70.279479] },
+    { task: "Return to the first line", values: [53.5096875, 57.243104] },
+  ]);
+  expect(speedRatios(names, trial)).toEqual([null, null]);
+  const view = render(<WorkflowTrial names={names} trial={trial} />);
+  expect(view.getByText(/Different window sizes/)).toBeTruthy();
+  expect(view.getByText(/Six of 20 pairs/)).toBeTruthy();
 });

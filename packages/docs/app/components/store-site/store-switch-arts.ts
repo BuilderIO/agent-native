@@ -253,7 +253,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   cursor: {
-    lead: "If you rely on **Cursor Tab**, keep Cursor until you’ve compared its suggestions with Zed’s on a familiar edit. Zed opened our file at line eight. Cursor stopped at sign-in, so we couldn’t compare predictions.",
+    lead: "If you rely on **Cursor Tab**, try Zed’s suggestions on a familiar edit before switching. In our Mac test, Cursor reached the end of a long file sooner, but the trip back took about the same time in both editors. We tested navigation offline, so the results tell us little about which editor saves you more typing.",
     options: {
       zed: {
         fit: "Review changes across several files in one editor.",

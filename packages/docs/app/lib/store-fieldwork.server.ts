@@ -1869,18 +1869,62 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
     },
     trial: {
+      metric: "Offline file navigation",
+      unranked: true,
+      scope:
+        "We jumped between the first and last lines of a 20,002-line JavaScript file on a Mac. Cursor reached the last line first in all six pairs. The return trip was closer. Different window sizes and editor settings keep these results out of the speed grade.",
       summary:
-        "Zed **opened the file at the requested line** in restricted mode. Cursor opened to sign-in in each fresh profile, leaving editing speed unmeasured.",
+        "We timed each shortcut until the target line appeared in a window capture and checked it again at least 300 ms later. Six of 20 pairs passed our checks for disk activity, memory paging and CPU load.",
       method:
-        "December 19, 2026 · M4 Max, macOS 27.2 · Zed 1.33.0 and Cursor 3.30.14. We inspected three fresh launches of each with the same TypeScript file. Cursor extensions were disabled. Background load was uncontrolled.",
-      source: "dev/README.md",
-      runs: [],
+        "December 20, 2026 · M2 Pro · Cursor 3.13.13 and Zed 0.174.6. Both ran offline in a macOS sandbox. Cursor ran without extensions, updates or its inner Chromium sandbox. Zed had no language servers. The windows measured 1,280 × 800 and 1,024 × 701 points respectively. Capture time is included. We did not test completions or AI edits.",
+      source: "dev/README.md#offline-file-navigation",
+      runs: [
+        {
+          app: "Cursor",
+          tasks: [
+            {
+              task: "Jump to the last line",
+              ms: [
+                44.68925, 46.828959, 48.667667, 43.046, 40.040334, 51.738833,
+              ],
+              attempts: 20,
+            },
+            {
+              task: "Return to the first line",
+              ms: [
+                53.698208, 54.317792, 53.321167, 56.93775, 42.426375, 46.218958,
+              ],
+              attempts: 20,
+            },
+          ],
+        },
+        {
+          app: "Zed",
+          tasks: [
+            {
+              task: "Jump to the last line",
+              ms: [
+                52.110833, 61.3225, 80.007084, 56.351916, 86.548833, 79.236458,
+              ],
+              attempts: 20,
+            },
+            {
+              task: "Return to the first line",
+              ms: [
+                60.334125, 52.374167, 54.152083, 121.977541, 53.288208,
+                127.642667,
+              ],
+              attempts: 20,
+            },
+          ],
+        },
+      ],
       images: [
         {
           app: "Zed",
           src: "/store-preview/workflows/dev-zed.webp",
           caption:
-            "Zed displays the order calculation at line eight with the project still in restricted mode.",
+            "In a separate launch check, Zed 1.33.0 opened the order calculation at line eight in restricted mode.",
         },
       ],
     },
@@ -2827,15 +2871,15 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "Finder",
-        period: "2019–2026",
+        period: "2014–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [7, 2, 15],
+            counts: [9, 3, 23],
           },
         ],
         takeaway:
-          "Fans of **column view** liked seeing their path through nested folders and being able to retrace it. Others struggled to discover **basic file operations**, from moving folders to finding applications and recent work.",
+          "People liked how **column view** kept the path through nested folders visible. **Return to rename** split opinion. Some used it constantly, while others pressed Return expecting a file to open. Several people found unrelated results when Finder searched beyond the current folder.",
         href: "finder.md",
       },
       {
