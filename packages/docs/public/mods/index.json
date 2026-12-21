@@ -390,6 +390,10 @@
         {
           "file": "005-error-dialog-focus.patch",
           "digest": "ba011c60afb4ebfe40b43e8fb5ff5e971624321063d74e09e4c2f7b034fde197"
+        },
+        {
+          "file": "006-toolbar-fit.patch",
+          "digest": "bf1eb77980c79b968f99f4e106b5c3c799eef73c7161563e265492df9ee8ecf8"
         }
       ]
     },
