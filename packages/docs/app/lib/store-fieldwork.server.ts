@@ -8301,9 +8301,9 @@ const reports: Partial<Record<string, Report>> = {
         timing: { kind: "diagnostic", apps: ["TinyPNG", "Squoosh"] },
         metric: "Compressing and saving an image",
         scope:
-          "These times include saving the file. Our Squoosh route through Save As took three extra actions in Safari. The results can’t isolate encoder speed.",
+          "We paused half a second before each action. Saving from Squoosh took three extra actions in Safari. Those pauses alone account for 1.5 seconds of the 1.51-second JPEG gap. These times include saving and transfer, so they can’t tell us which encoder is faster.",
         summary:
-          "TinyPNG finished both downloads sooner. Squoosh made the smaller JPEG, saving 92% versus 86%. TinyPNG made the smaller transparent PNG, saving 72% versus 67%.",
+          "Squoosh made the smaller JPEG, saving 92% versus 86%. TinyPNG made the smaller transparent PNG, saving 72% versus 67%. Both preserved the original dimensions and the PNG’s soft edges.",
         method:
           "December 21, 2026 · Apple M2 Pro · Safari 26.5.2 on macOS 26.5.2. We timed TinyPNG Web Free and standard Squoosh from confirming the input file until the download finished. We kept three pairs per image after verifying dimensions, format, image quality and at least 20% savings. We also checked PNG transparency.",
         source: "visual/compression.md",
