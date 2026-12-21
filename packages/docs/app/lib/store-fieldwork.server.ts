@@ -8246,7 +8246,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "Squoosh’s **lossless PNG was 31 KB smaller** than the 256-color version of our gradient. For the landscape JPEG, lowering quality from 75 to 55 cut another 33 KB.",
       method:
-        "December 19–20, 2026 · Squoosh’s optional Limit size mod kept the red panda photo at 3,872 × 2,592 and reduced it from 862,478 to 198,558 bytes at JPEG quality 17. All five finished downloads met the 200,000-byte target. We used standard Squoosh for the two 1,280 × 800 images. TinyPNG rejected both synthetic files.",
+        "December 19–20, 2026 · Squoosh’s optional Limit size mod kept the red panda photo at 3,872 × 2,592 and reduced it from 862,478 to 198,558 bytes at JPEG quality 17. All five finished downloads met the 200,000-byte target. We used standard Squoosh for the two 1,280 × 800 images. TinyPNG rejected those two files. We used different originals for the paired downloads below.",
       source: "visual/README.md",
       runs: [
         {
@@ -8299,6 +8299,52 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["TinyPNG", "Squoosh"] },
+        metric: "Compressing and saving an image",
+        scope:
+          "These times include saving the file. Our Squoosh route through Save As took three extra actions in Safari. The results can’t isolate encoder speed.",
+        summary:
+          "TinyPNG finished both downloads sooner. Squoosh made the smaller JPEG, saving 92% versus 86%. TinyPNG made the smaller transparent PNG, saving 72% versus 67%.",
+        method:
+          "December 21, 2026 · Apple M2 Pro · Safari 26.5.2 on macOS 26.5.2. We timed TinyPNG Web Free and standard Squoosh from confirming the input file until the download finished. We kept three pairs per image after verifying dimensions, format, image quality and at least 20% savings. We also checked PNG transparency.",
+        source: "visual/compression.md",
+        runs: [
+          {
+            app: "TinyPNG",
+            tasks: [
+              {
+                task: "Compress and save a JPEG",
+                ms: [2407.553875, 2244.251417, 2248.575333],
+                attempts: 5,
+              },
+              {
+                task: "Compress and save a transparent PNG",
+                ms: [1876.361375, 1997.386208, 1907.351583],
+                attempts: 5,
+              },
+            ],
+          },
+          {
+            app: "Squoosh",
+            tasks: [
+              {
+                task: "Compress and save a JPEG",
+                ms: [3759.272875, 3776.843584, 3735.805625],
+                attempts: 5,
+              },
+              {
+                task: "Compress and save a transparent PNG",
+                ms: [5844.019042, 5876.4345, 6127.6985],
+                attempts: 5,
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+    ],
     feedback: [
       {
         name: "TinyPNG",
