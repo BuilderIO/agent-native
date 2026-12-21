@@ -101,18 +101,19 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     categories.find((row) => row.name === "Audio and video"),
   ).toMatchObject({ products: 15, reports: 595 });
   expect(categories.find((row) => row.name === "Communication")).toMatchObject({
-    // oracle-change: Twelve additional Loom reports cover recording, editing and sharing.
-    reports: 195,
+    // oracle-change: Gmail adds 240 firsthand reports from four sources.
+    reports: 435,
     alternativeFeedback: { products: 0, positive: 0, mixed: 0, negative: 0 },
   });
   expect(overall).toMatchObject({
     products: 113,
-    // oracle-change: Loom adds eleven positive and one mixed report. StackEdit adds one positive report across two guides.
-    // oracle-change: One more mixed Audition report describes editing vocal syllables.
-    reports: 4874,
-    positive: 1803,
-    mixed: 967,
-    negative: 2104,
+    // oracle-change: The Gmail expansion excludes 22 unverified search snippets.
+    // oracle-change: Notion adds 206 reports and Dropbox adds 106 user reports, excluding 2 editorial tests.
+    // oracle-change: Acrobat adds 224 Hacker News reports (47 positive, 75 mixed, 102 negative) after dropping 9 weak candidates from the 233-report batch.
+    reports: 5650,
+    positive: 2050,
+    mixed: 1243,
+    negative: 2357,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -293,8 +294,10 @@ it("splits the eligible feedback by forum without counting recurring products tw
   expect(overall.forums).toEqual([
     {
       label: "Hacker News",
-      // oracle-change: Twelve Loom reports and one mixed Audition report add eleven positive outcomes to the original apps.
-      original: { positive: 952, total: 2110 },
+      // oracle-change: 123 of the additional Gmail reports came from Hacker News, including 47 positive reports.
+      // oracle-change: 286 additional Hacker News reports are original-side Notion and Dropbox reports, including 104 positive.
+      // oracle-change: The expanded 243-report Acrobat sample now clears the split threshold, so the full sample counts on the Hacker News original side, including 54 positive.
+      original: { positive: 1157, total: 2762 },
       // oracle-change: One new StackEdit report counts once across the Notion and Typora guides.
       alternative: { positive: 537, total: 1041 },
     },

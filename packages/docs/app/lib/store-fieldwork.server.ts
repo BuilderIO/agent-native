@@ -469,11 +469,11 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Adobe Acrobat",
-        period: "2015–2026",
+        period: "2009–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [7, 3, 9],
+            counts: [54, 78, 111],
           },
         ],
         takeaway:
@@ -1893,15 +1893,57 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
+      timing: { kind: "diagnostic", apps: ["ChatGPT", "Open WebUI"] },
+      metric: "Typing and undoing an unsent message",
       summary:
-        "Open WebUI **restored all three exchanges** in the same chat after a browser refresh.",
+        "The words appeared in a median of 54 ms in ChatGPT and 33 ms in Open WebUI. Undo took 34 ms and 19 ms respectively.",
+      scope:
+        "We measured only how soon the text changed on screen. We sent no messages and timed no model replies.",
       method:
-        "December 19, 2026 · We used scripted replies in standalone Open WebUI 0.14.3 and checked the saved chat after a refresh. The Store package uses 0.14.0. We didn’t test that build or ChatGPT.",
-      source: "dev/README.md",
+        "December 21, 2026 · M2 Pro · ChatGPT for Mac 26.1212.42035 in Temporary Chat and Store Open WebUI 0.14.0 running locally in Chrome Canary. We typed “harbor map” into an empty field and separately undid the whole edit. We checked the displayed text and the accessibility value. We kept six pairs per task and excluded three typing pairs for disk or paging activity.",
+      source: "dev/chat-editing.md",
       runs: [
         {
+          app: "ChatGPT",
+          tasks: [
+            {
+              task: "Type “harbor map”",
+              ms: [
+                53.748959, 59.375125, 39.759083, 43.358958, 55.217708,
+                56.291792,
+              ],
+              attempts: 9,
+            },
+            {
+              task: "Undo the draft",
+              ms: [
+                36.285166, 29.753334, 29.819083, 38.632125, 31.918541,
+                38.219042,
+              ],
+              attempts: 6,
+            },
+          ],
+        },
+        {
           app: "Open WebUI",
-          tasks: [{ task: "Show a scripted reply", ms: [223, 105, 85] }],
+          tasks: [
+            {
+              task: "Type “harbor map”",
+              ms: [
+                22.735625, 33.947542, 33.104834, 37.457125, 32.583917,
+                33.181166,
+              ],
+              attempts: 9,
+            },
+            {
+              task: "Undo the draft",
+              ms: [
+                19.803542, 39.852208, 17.727666, 19.162042, 35.047458,
+                14.082542,
+              ],
+              attempts: 6,
+            },
+          ],
         },
       ],
       images: [
@@ -1909,7 +1951,7 @@ const reports: Partial<Record<string, Report>> = {
           app: "Open WebUI",
           src: "/store-preview/workflows/dev-18785.webp",
           caption:
-            "The three order summaries after reloading Open WebUI. The replies came from a test script.",
+            "An earlier restore check in standalone Open WebUI 0.14.3. A script supplied these three replies. We used the Store edition for the typing test.",
         },
       ],
     },
@@ -2822,10 +2864,9 @@ const reports: Partial<Record<string, Report>> = {
         name: "Dropbox",
         period: "2009–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [26, 9, 24],
-          },
+          { label: "Hacker News", counts: [77, 33, 52] },
+          { label: "MacRumors Forums", counts: [1, 0, 1] },
+          { label: "DEV Community", counts: [0, 1, 0] },
         ],
         takeaway:
           "People repeatedly praised **low-maintenance sync**, especially for password databases shared across computers and phones. Others encountered **conflicting copies** or left over storage and device limits. Some wanted more control over encryption.",
@@ -3594,12 +3635,12 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Gmail",
-        period: "2008–2026",
+        period: "2007–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [25, 10, 26],
-          },
+          { label: "Hacker News", counts: [72, 39, 73] },
+          { label: "SiteJabber", counts: [38, 33, 17] },
+          { label: "SoftwareSuggest", counts: [7, 11, 0] },
+          { label: "Product Hunt", counts: [2, 9, 0] },
         ],
         takeaway:
           "Users relied on **search, labels and filters** to manage large inboxes. Some rarely saw spam, while others found scams in their inbox or had to rescue legitimate messages from the spam folder.",
@@ -5914,10 +5955,9 @@ const reports: Partial<Record<string, Report>> = {
         name: "Notion",
         period: "2016–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [15, 21, 13],
-          },
+          { label: "Hacker News", counts: [68, 93, 71] },
+          { label: "SoftwareSuggest", counts: [0, 11, 0] },
+          { label: "Product Hunt", counts: [1, 11, 0] },
         ],
         takeaway:
           "Users valued **flexible blocks** for collecting notes, links and project documents in one place. **Slow loading**, especially on phones, pushed some toward other apps for quick notes. Search also frustrated regular users.",
