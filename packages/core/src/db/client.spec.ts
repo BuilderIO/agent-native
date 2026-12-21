@@ -2681,6 +2681,7 @@ describe("db/client shared connection pools", () => {
 
 describe("db/client postgres-js request pool recovery", () => {
   afterEach(async () => {
+    vi.useRealTimers();
     const { closeDbExec } = await import("./client.js");
     await closeDbExec();
     vi.doUnmock("postgres");
@@ -2691,6 +2692,7 @@ describe("db/client postgres-js request pool recovery", () => {
   });
 
   it("bounds a budgeted transaction statement on the server, and only that statement", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
     vi.stubEnv("DATABASE_URL", "postgres://db.test/app");
     vi.stubEnv("DATABASE_URL_UNPOOLED", "");
     vi.stubEnv("NETLIFY_DATABASE_URL", "");
