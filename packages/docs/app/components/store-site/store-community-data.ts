@@ -142,7 +142,13 @@ export function communitySample(id: Id) {
 }
 
 export function isSupportSource(label: string) {
-  return label.toLowerCase().startsWith("github") || label === "Super User";
+  return (
+    label.toLowerCase().startsWith("github") ||
+    label === "Super User" ||
+    label === "Adobe Community" ||
+    label === "Creative COW" ||
+    label.endsWith(" Stack Exchange")
+  );
 }
 
 export function communityScore(

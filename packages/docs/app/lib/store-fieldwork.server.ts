@@ -694,19 +694,16 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Adobe After Effects",
-        period: "2010–2026",
+        period: "2006–2026",
         sources: [
-          {
-            label: "Creative COW",
-            counts: [0, 2, 17],
-          },
-          {
-            label: "Hacker News",
-            counts: [1, 1, 1],
-          },
+          { label: "Adobe Community", counts: [1, 26, 54] },
+          { label: "Creative COW", counts: [2, 19, 43] },
+          { label: "Graphic Design Stack Exchange", counts: [0, 2, 4] },
+          { label: "Hacker News", counts: [7, 12, 10] },
+          { label: "Video Production Stack Exchange", counts: [0, 9, 6] },
         ],
         takeaway:
-          "Artists value the **effects library** for rotation, particle animation and product shots. Troubleshooting posts describe **plugin errors** after upgrades, maps that ignore motion or transforms and difficulty getting precise control over complex movement.",
+          "Artists used the **effects library** for rotation, particle animation and product shots. Editors seeking help reported **preview glitches**, render failures and plugin errors after upgrades. Troubleshooting accounts make up 166 of the 195 reports, so we couldn’t grade overall satisfaction.",
         href: "adobe-after-effects.md",
       },
       {

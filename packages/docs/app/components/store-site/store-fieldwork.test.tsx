@@ -631,6 +631,18 @@ it("links untimed checks to their evidence without implying a speed result", () 
   ).toBe(trial.source);
 });
 
+it("withholds the After Effects grade when troubleshooting dominates the sample", () => {
+  const sample = storeFieldwork("en-US", "after-effects")?.feedback?.find(
+    (item) => item.name === "Adobe After Effects",
+  );
+  assert.isDefined(sample);
+  expect(communityScore(sample.sources)).toEqual({
+    score: null,
+    total: 195,
+    issues: 166,
+  });
+});
+
 it("keeps troubleshooting in sample totals without scoring it as user satisfaction", () => {
   expect(
     communityScore([
