@@ -54,9 +54,9 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Check MP4 delivery first", // i18n-ignore: English editorial edition only.
         detail:
-          "Our test of FilmCraft’s web editor produced a playable MOV, but the MP4 export failed. Your build may behave differently. Export ten seconds with sound and captions and try the actual upload destination before you cut the full interview.",
-        label: "FilmCraft’s export formats and MP4 notes", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/storytold/filmcraft/blob/main/crates/export/README.md",
+          "The Store build includes a fix for H.264 export. Export ten seconds with sound and captions and try the actual upload destination before you cut the full interview.",
+        label: "How the Store builds FilmCraft", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/build.sh#L52-L60",
       },
     ],
   },
@@ -191,7 +191,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Which messages should come first?", // i18n-ignore: English editorial edition only.
         detail:
-          "Turn on “Split inbox into tabs” in Mail. Find the same request, newsletter and receipt in both apps. Which tabs or splits contain each one? Archive the newsletter by keyboard in each app and check which message comes next. Try the Priority Inbox mod afterward if you want a different order. Our reader test checked the addresses on a sample invitation only.",
+          "Turn on “Split inbox into tabs” in Mail. Find the same request, newsletter and receipt in both apps. Which tabs or splits contain each one? Archive the newsletter by keyboard in each app and check which message comes next. Try the Priority Inbox mod afterward if you want a different order. In our local example, one invoice matched both a label and a saved filter.",
         label: "How Superhuman’s default splits work", // i18n-ignore: English editorial edition only.
         url: "https://help.superhuman.com/hc/en-us/articles/46005619081101-Default-Split-Inbox",
       },
@@ -269,7 +269,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   todoist: {
-    lead: "Super Productivity pairs a daily planner with a timer for each task. It’s a good place to find out why a morning of short tasks takes all day. Keep Todoist for recurring deadlines until you’ve checked the next date and reminder. Our trial covered adding tasks only.",
+    lead: "Super Productivity pairs a daily planner with a timer for each task. It’s a good place to find out why a morning of short tasks takes all day. If you plan on a laptop and check tasks on your phone, keep Todoist. The Store edition of Super Productivity saves tasks on this device. Our trial covered adding tasks only.",
     options: {
       "super-productivity": {
         fit: "Compare the time you planned with the time you spent.",
@@ -286,16 +286,16 @@ export const appsGuides: Partial<Record<string, Reading>> = {
         url: "https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN",
       },
       {
-        title: "Where will tomorrow’s plan be?", // i18n-ignore: English editorial edition only.
+        title: "How do I keep a backup?", // i18n-ignore: English editorial edition only.
         detail:
-          "Super Productivity stores tasks locally by default. If you normally plan on a laptop and check tasks on a phone, confirm your sync setup shows the same completed task on both devices before relying on it away from home.",
-        label: "Super Productivity’s storage and sync policy", // i18n-ignore: English editorial edition only.
-        url: "https://super-productivity.com/privacy/",
+          "In Super Productivity, open Backup & restore and choose Export Data. Check that the JSON file was saved. Import from File replaces the tasks and settings already on the destination, so back up that device first.",
+        label: "Super Productivity’s backup controls", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/super-productivity/super-productivity/blob/6b023e11b87c2e5087950ac203eea941e4d79ade/src/app/imex/file-imex/file-imex.component.html#L40-L89",
       },
     ],
   },
   pixelmator: {
-    lead: "For a layered portrait, try reopening a copy in PhotoCraft and checking that the text and masks stay editable. Our JPEG resize test in LightCraft didn’t check layers. For a whole shoot of RAW files, start with LightCraft. If you mainly assemble finished images into a layout, try Compositor.",
+    lead: "Keep your original Pixelmator Pro project. Export a PSD copy and open that in PhotoCraft to check the text and masks. Our JPEG resize test in LightCraft didn’t check layers. For a whole shoot of RAW files, start with LightCraft. If you mainly assemble finished images into a layout, try Compositor.",
     options: {
       compositor: {
         fit: "Arrange finished images in layers.",
@@ -317,9 +317,9 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Will your layers survive the move?", // i18n-ignore: English editorial edition only.
         detail:
-          "Keep the original Pixelmator project. Export a PSD copy of a file with text, a mask and an adjustment. In the new editor, change a word and paint on the mask. A picture can look exactly right even when the layers you need have been flattened.",
-        label: "Krita’s explanation of PSD compatibility", // i18n-ignore: English editorial edition only.
-        url: "https://docs.krita.org/en/general_concepts/file_formats/file_psd.html",
+          "In Pixelmator Pro, choose File → Export and select Photoshop Document as the format. Save a separate PNG for comparison. In the receiving editor, change a word, paint on a mask and adjust an existing correction. Reopen the project and check all three edits.",
+        label: "Apple’s export instructions for Pixelmator Pro", // i18n-ignore: English editorial edition only.
+        url: "https://support.apple.com/guide/pixelmator-pro/export-photos-videos-and-documents-pixa7f02d291/mac",
       },
     ],
   },

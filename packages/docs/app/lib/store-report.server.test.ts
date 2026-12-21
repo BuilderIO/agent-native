@@ -20,6 +20,22 @@ it("counts each alternative separately and locates the original on either side o
     missing: 1,
     unknown: 0,
   });
+  expect(
+    storeFieldwork("en-US", "autocad")?.grid?.rows.find(
+      (row) => row.id === "dwg-editing",
+    )?.values,
+  ).toEqual(["verified", "missing"]);
+  // oracle-change: The Store LightCraft picker excludes catalogs. EffectCraft can import a subset of After Effects projects.
+  expect(
+    storeFieldwork("en-US", "lightroom")?.grid?.rows.find(
+      (row) => row.id === "classic-catalog-migration",
+    )?.values,
+  ).toEqual(["verified", "missing"]);
+  expect(
+    storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
+      (row) => row.id === "open-aep-projects",
+    )?.values,
+  ).toEqual(["verified", "missing", "partial"]);
   // Miro is in the first column. Excalidraw's layout mod is partial.
   expect(comparisons.find((item) => item.slug === "miro")).toMatchObject({
     alternatives: ["Excalidraw", "Mermaid Live Editor"],
@@ -43,10 +59,14 @@ it("covers every guide once, including unverified cells and the four pilot matri
   }
   expect(overall).toMatchObject({
     // oracle-change: Of seven unresolved editor cells, one has plugin support and six features are missing.
-    supported: 345,
-    // oracle-change: Open Slide preserved text boxes in a PPTX export. Complex content remains untested.
-    partial: 64,
-    missing: 71,
+    // oracle-change: Store Memos can copy text, but the ZIP download is blocked.
+    // oracle-change: AppFlowy exports an individual document as Markdown without a mod.
+    // oracle-change: Five Immich features require external access or machine learning. Store StackEdit lacks shared editing in the Notion comparison.
+    supported: 339,
+    // oracle-change: CADCraft rejects DWG. FilmCraft includes the H.264 fix but lacks speech recognition in three guides. Store SoundCraft lacks microphone input.
+    // oracle-change: Store NoteCraft’s file picker cannot select a OneNote section for import.
+    partial: 58,
+    missing: 83,
     unknown: 0,
   });
 });
@@ -57,7 +77,7 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   // and the other communications alternatives have no qualifying sample.
   expect(
     categories.find((row) => row.name === "Audio and video"),
-  ).toMatchObject({ products: 15, reports: 594 });
+  ).toMatchObject({ products: 15, reports: 595 });
   expect(categories.find((row) => row.name === "Communication")).toMatchObject({
     // oracle-change: Twelve additional Loom reports cover recording, editing and sharing.
     reports: 195,
@@ -66,9 +86,10 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   expect(overall).toMatchObject({
     products: 113,
     // oracle-change: Loom adds eleven positive and one mixed report. StackEdit adds one positive report across two guides.
-    reports: 4873,
+    // oracle-change: One more mixed Audition report describes editing vocal syllables.
+    reports: 4874,
     positive: 1803,
-    mixed: 966,
+    mixed: 967,
     negative: 2104,
   });
   for (const row of [overall, ...categories])
@@ -132,7 +153,18 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
     storeFieldwork("en-US", "capcut")?.grid?.rows.find(
       (r) => r.id === "h264-mp4-export",
     )?.values,
-  ).toEqual(["verified", "partial"]);
+  ).toEqual(["verified", "verified"]);
+  for (const [slug, id] of [
+    ["capcut", "automatic-captions"],
+    ["final-cut-pro", "automatic-captions"],
+    ["premiere-pro", "speech-transcription"],
+    ["audition", "recording-retakes"],
+  ] as const) {
+    const row = storeFieldwork("en-US", slug)?.grid?.rows.find(
+      (item) => item.id === id,
+    );
+    expect(row?.values.at(-1)).toBe("missing");
+  }
 });
 
 it("uses the same feedback counts, links and takeaways when a product has a dedicated study", () => {
@@ -164,8 +196,8 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
 it("identifies eligible audio and video products and separates chart reports from the broader collection", () => {
   const audio = categories.find((c) => c.name === "Audio and video");
   // oracle-change: Audacity and MuseScore join FilmCraft with sufficient firsthand feedback.
-  // oracle-change: The eight new Sibelius reports count on the original side.
-  expect(audio?.reports).toBe(594);
+  // oracle-change: Eight Sibelius reports and one Audition report count on the original side.
+  expect(audio?.reports).toBe(595);
   expect(audio?.alternativeFeedback).toMatchObject({
     products: 3,
     soleProduct: "",
@@ -183,7 +215,15 @@ it("identifies eligible audio and video products and separates chart reports fro
 it("requires one alternative to cover the whole checklist and separates uncertain results", () => {
   const { outcomes } = storeReport();
   // oracle-change: The Todoist comparison now has a confirmed team assignment gap.
-  expect(outcomes).toEqual({ covered: 17, compromise: 39, unclear: 0 });
+  // oracle-change: Local Immich lacks remote backup, remote sharing and machine learning.
+  expect(comparisons.find((row) => row.slug === "google-photos")).toMatchObject(
+    {
+      outcome: "compromise",
+      supported: 1,
+      missing: 5,
+    },
+  );
+  expect(outcomes).toEqual({ covered: 16, compromise: 40, unclear: 0 });
   expect(
     comparisons
       .filter((c) => c.outcome === "unclear")
@@ -209,8 +249,8 @@ it("splits the eligible feedback by forum without counting recurring products tw
   expect(overall.forums).toEqual([
     {
       label: "Hacker News",
-      // oracle-change: Twelve Loom reports add eleven positive outcomes to the original apps.
-      original: { positive: 952, total: 2109 },
+      // oracle-change: Twelve Loom reports and one mixed Audition report add eleven positive outcomes to the original apps.
+      original: { positive: 952, total: 2110 },
       // oracle-change: One new StackEdit report counts once across the Notion and Typora guides.
       alternative: { positive: 537, total: 1041 },
     },

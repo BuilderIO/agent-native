@@ -31,12 +31,12 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Send a review copy",
-        "Allow for MOV. The web version’s MP4 export failed in the cited test.",
+        "Try MP4 first. MOV worked in both builds we tested.",
         "Choose MPEG-4 if the reviewer needs an MP4.",
       ],
       [
         "Import the cut into FilmCraft",
-        "FilmCraft reads connected clips into lanes and lists FCPXML 1.9 through 1.11.",
+        "Import FCPXML 1.9 through 1.11. Connected clips appear in lanes.",
         "Export FCPXML and keep the source media available.",
       ],
       [
@@ -58,6 +58,11 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
         "Find it again",
         "Search for an ingredient or browse the tag.",
         "Search your notes or browse tags.",
+      ],
+      [
+        "Take a copy elsewhere",
+        "Choose Copy Content for the Markdown text and save the photo separately.",
+        "Export the note as Markdown for editing or as a PDF for reference.",
       ],
       [
         "Shop from your phone",
@@ -121,7 +126,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Revise the drawing tomorrow",
-        "Our new page disappeared on refresh. A screenshot preserves only the image.",
+        "Refreshing the 0.0.39 demo cleared our page. A screenshot keeps only the picture.",
         "Reopen the page and edit the ink.",
       ],
     ],
@@ -201,7 +206,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       [
         "Repair a line",
         "Use built-in effects. This edition disables external plug-ins.",
-        "Replace the sentence on the narration track.",
+        "Import a new take and replace the sentence on the narration track.",
         "Select the affected frequencies for a targeted repair.",
       ],
       [
@@ -238,6 +243,12 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
   notion: {
     columns: ["AppFlowy", "StackEdit", "Notion"],
     rows: [
+      [
+        "Move a project",
+        "Choose + → Import beside a space or page. Import Markdown files as pages and CSV files as grids.",
+        "Open the Markdown files and check links to other pages.",
+        "Export the project as Markdown & CSV with subpages included.",
+      ],
       [
         "Draft a project brief",
         "Write a private page on your Mac.",
@@ -298,7 +309,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Hand off an editable deck",
-        "Our exported titles and chart data stayed editable in a separate tool.",
+        "Titles and chart values stayed editable in a separate tool. Keep the original for the embedded Excel workbook.",
         "Choose “Export as PPTX” for editable text. “Export as image PPTX” turns slides into pictures.",
         "Embed all characters in supported fonts if someone will edit the deck.",
       ],
@@ -307,6 +318,11 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
   typora: {
     columns: ["StackEdit", "Typora"],
     rows: [
+      [
+        "Keep a copy outside the editor",
+        "Choose Import/export → Export as Markdown. Save the file outside the app.",
+        "Save the Markdown file in a folder you back up.",
+      ],
       [
         "Write a heading",
         "Keep the Markdown marks visible beside the formatted heading.",

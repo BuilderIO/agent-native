@@ -83,31 +83,31 @@ export const questions: Partial<Record<string, Question[]>> = {
   "google-photos": [
     [
       "Can I try Immich without moving my photo folders?",
-      "**Add an external library** on your Immich server. It scans the folders where you already keep the originals. Start with one folder and mount it read-only if you want to prevent changes to those files.",
+      "**Upload copies of a few pictures to the Store library.** To browse folders in place, you need a separate Immich server with the folders mounted as an external library.",
       "Immich’s external library guide",
       "https://docs.immich.app/features/libraries/",
     ],
     [
       "Can I back up just my camera roll?",
-      "**Choose which albums to upload** in the Immich mobile app. Take a new photo and confirm it appears on your server before enabling uploads for the rest of your library.",
+      "**The Store library is local to your computer.** With a separate server that your phone can reach, you can select just the camera roll in the Immich mobile app.",
       "Set up mobile backup",
       "https://docs.immich.app/features/mobile-backup/",
     ],
     [
       "Can I share a trip album without leaving the link open forever?",
-      "**Set an expiry date** on the Immich link. You can also add a password if only invited guests should see the photos.",
+      "**A link to the Store library won’t open on a friend’s device.** On a separate Immich server that guests can reach, set an expiration date and a password.",
       "Sharing controls",
       "#matrix-share-by-link",
     ],
     [
-      "Why can’t I find photos by describing them yet?",
-      "**Immich needs a search model and an index.** Let the server finish processing the library before judging the results of a search like “dog on a beach”.",
+      "Can I search for “dog on a beach”?",
+      "**The Store edition has machine learning turned off.** Waiting for indexing won’t enable descriptive search. For that feature, use an Immich server with machine learning enabled.",
       "Descriptive search",
       "#matrix-search-by-description",
     ],
     [
       "Can I automatically share just the photos of my child?",
-      "Google Photos offers **partner sharing by person**. Immich’s partner sharing is library-wide, so use a separate album when you want to limit what someone sees.",
+      "Google Photos offers **partner sharing by person** where face grouping is available. The Store library can’t share with another device. On a separate Immich server, use a selected album to limit which photos someone can see.",
       "Partner sharing",
       "#matrix-partner-sharing",
     ],
@@ -127,13 +127,13 @@ export const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Can I deliver an MP4 from FilmCraft?",
-      "**Keep CapCut for an H.264 deadline.** FilmCraft 0.21.1 failed all three stock web exports in our published test. MOV worked. The successful MP4 came from a modified build.",
+      "**Export a short MP4 before editing the full recording.** Choose a section with a zoom and a caption. Play it on the device your audience uses and check that the text stays legible as the picture moves. If export fails, try MOV.",
       "Export results",
       "#matrix-h264-mp4-export",
     ],
     [
       "Will FilmCraft generate captions automatically?",
-      "**Check your desktop build first.** Speech recognition requires a compatible build and a downloaded model. Editing existing captions doesn’t test transcription.",
+      "**The Store edition can’t generate captions from speech.** Import an SRT file or type the lines on the timeline. Some standalone FilmCraft builds can transcribe audio after you download a speech model.",
       "Automatic captions",
       "#matrix-automatic-captions",
     ],
@@ -146,8 +146,8 @@ export const questions: Partial<Record<string, Question[]>> = {
   ],
   lightroom: [
     [
-      "Will importing my Lightroom catalog move my photos?",
-      "**Your originals stay where they are.** Choose Create a new library when you import the Classic catalog in LightCraft. Ratings and flags carry over, but Smart Collections become regular albums. New photos won’t join those albums automatically.",
+      "Can I bring my Lightroom Classic catalog into the Store edition?",
+      "**The Store edition imports photos directly.** To import a .lrcat file, open standalone LightCraft on your desktop and choose File → Import Lightroom Catalog. Create a new library and check a collection you know well. The original photos stay in place.",
       "LightCraft’s catalog import guide",
       "https://github.com/storytold/lightcraft/blob/84fad67b66816941bd8b35adf86f60ec5155413c/docs/lightroom-catalog-import.md",
     ],
@@ -306,16 +306,16 @@ export const questions: Partial<Record<string, Question[]>> = {
   ],
   miro: [
     [
-      "Can I use Excalidraw offline?",
-      "**Yes.** Open Excalidraw while you’re online so the browser can cache it. Save a copy as an .excalidraw file if you want to move the drawing to another device. You’ll need a connection to work together live.",
-      "Excalidraw’s offline features",
-      "https://github.com/excalidraw/excalidraw#excalidrawcom",
+      "Can we sketch together in Miro without creating accounts?",
+      "**Yes, on a temporary Miro Lite board.** Anyone with the link can edit it. The board lasts up to 24 hours, so export a PDF or JPG before the workshop ends. Sign up to keep editing the board later.",
+      "Miro Lite sharing and storage limits",
+      "https://miro.com/online-whiteboard/",
     ],
     [
-      "Can my team edit the same board if we host Excalidraw ourselves?",
-      "**Yes, with a separate collaboration server.** Hosting the drawing editor alone gives everyone a place to draw, but it won’t put you in the same live session. The hosted version of Excalidraw includes shared rooms.",
-      "Compare live editing options",
-      "#matrix-live-collaboration",
+      "Can I use Excalidraw offline?",
+      "**Yes.** Open Excalidraw while you’re online so the browser can cache it. Save a copy as an .excalidraw file if you want to move the drawing to another device. Live editing needs a connection. Excalidraw’s hosted app includes shared rooms. If you host it yourself, you’ll also need a collaboration server.",
+      "Excalidraw’s offline features",
+      "https://github.com/excalidraw/excalidraw#excalidrawcom",
     ],
     [
       "Can I edit a flowchart visually and keep the Mermaid code in sync?",

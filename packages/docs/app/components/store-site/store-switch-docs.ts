@@ -21,7 +21,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "final-cut-pro": {
-    lead: "FilmCraft lists support for FCPXML 1.9 through 1.11 and reads connected clips into lanes. If the next editor needs to revise the cut in Final Cut Pro, keep the original library and media. We haven’t verified the return trip.",
+    lead: "FilmCraft reads and writes FCPXML 1.9 through 1.11. Connected clips appear in lanes. If the next editor needs to revise the cut in Final Cut Pro, keep the original library and media. We haven’t verified the return trip.",
     options: {
       filmcraft: {
         fit: "Cut between an interview and supporting footage.",
@@ -40,9 +40,9 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Sending a cut for review", // i18n-ignore: English editorial edition only.
         detail:
-          "If your reviewer needs an MP4, export a short scene before you switch. We could export a playable MOV in FilmCraft’s 0.21.1 web release, but MP4 export failed on the same clip.",
-        label: "FilmCraft’s MP4 export issue", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/storytold/filmcraft/pull/4636",
+          "The Store build includes a fix for H.264 export. Send a short MP4 to your reviewer first. If their player struggles with it, try the MOV export that worked in both versions we tested.",
+        label: "How the Store builds FilmCraft", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/build.sh#L52-L60",
       },
     ],
   },
@@ -104,12 +104,12 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   onenote: {
-    lead: "Use NoteCraft for a temporary sketch. In our demo, refreshing the tab erased a newly titled page. Keep your meeting notes in OneNote and capture any sketch you need before refreshing or closing NoteCraft.",
+    lead: "Keep the meeting notes in OneNote. Copy a paragraph into NoteCraft to sketch beside it during a call. Before refreshing or closing the tab, copy any new text back and attach a screenshot of the drawing to the original page.",
     options: {
       notecraft: {
-        fit: "Sketch on a copy during a single session.",
+        fit: "Sketch beside a paragraph during a call.",
         detail:
-          "Open a copy of an unprotected OneNote section in NoteCraft. Sketch beside the meeting brief, then attach a screenshot to the original page in OneNote. Reopen that page to check the image. You can’t edit individual strokes in a screenshot.",
+          "A screenshot keeps the picture but loses editable pen strokes. Draw directly on the OneNote page if you plan to revise the sketch later.",
       },
     },
     notes: [
@@ -192,7 +192,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   audition: {
-    lead: "Audacity offers offline speech cleanup with built-in effects, but version 4.0.2 stalled while checking plug-ins in our test. Try SoundCraft if you also write music under the voice. We measured volume and timing with an eight-second WAV. We didn’t compare speech cleanup.",
+    lead: "Audacity offers offline speech cleanup with built-in effects, but version 4.0.2 stalled while checking plug-ins in our test. If you’re mixing a podcast in SoundCraft, record the narration elsewhere and import the WAV. We checked the level and placement of an eight-second clip. We didn’t compare speech cleanup.",
     options: {
       audacity: {
         fit: "Edit speech with built-in effects on an Apple silicon Mac.",
@@ -216,7 +216,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "after-effects": {
-    lead: "Keep After Effects if you need to revise an existing .aep project. EffectCraft uses .ecproj files and excludes proprietary project formats. For new work, try EffectCraft for a title that follows a speaker or HyperFrames for charts that change with your data.",
+    lead: "For a title that follows a speaker, try EffectCraft. For a chart you update every week, try HyperFrames. If a client sends an After Effects project, open a copy in EffectCraft and compare the layers before committing to the handoff.",
     options: {
       hyperframes: {
         fit: "Build a reusable animation with HTML, CSS and JavaScript.",
@@ -245,7 +245,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       appflowy: {
         fit: "Organize private project notes and records on your Mac.",
         detail:
-          "Rebuild one project with two tasks. Change the due date and check where you expect to see it. If you have to correct the date in several places, keep the linked records in Notion until you can reproduce that relationship.",
+          "Unzip the Notion export first. Local AppFlowy can’t import the entire Notion ZIP. Check the column types it picked for your CSV and rebuild any formulas, views and relations you need. Change one due date and see whether it updates everywhere you expect.",
       },
       stackedit: {
         fit: "Revise a Markdown article alongside its formatted preview.",
@@ -317,7 +317,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       stackedit: {
         fit: "Check the source and preview side by side.",
         detail:
-          "Paste this table into StackEdit. Add another row in the source and watch which column the price lands in. Before moving a folder of drafts, check a page with a relative image link in the browser and again where you’ll publish it.",
+          "Paste this table into StackEdit. Add another row in the source and watch which column the price lands in. The Store edition keeps drafts on this device. Use Workspace backups to save a separate JSON copy of your files and folders. Check that you can reopen important Markdown files before clearing local data. Before moving a folder of drafts, check a page with a relative image link in the browser and again where you’ll publish it.",
         example: "| Item | Price |\n| --- | ---: |\n| Tea | 3 |",
       },
     },

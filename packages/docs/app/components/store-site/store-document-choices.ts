@@ -67,7 +67,7 @@ export const documentChoices = {
       ],
       [
         "Working with scans",
-        "Recognize text **adds a searchable layer** over the image. OCR Verify flags uncertain words for correction. The bundled models in 0.23.2 are limited to unaccented Latin letters.",
+        "Recognize text **adds a searchable layer** over the image. Check names and invoice numbers yourself. PdfCraft 0.23.2’s built-in engine doesn’t flag uncertain words and can miss accents.",
         "Open a scan in Edit. Acrobat recognizes the words so you can **edit the text on the page**. Check names and numbers against the original.",
       ],
       [

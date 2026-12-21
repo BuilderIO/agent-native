@@ -36,7 +36,7 @@ export const docsQuestions: Record<string, Question[]> = {
   "final-cut-pro": [
     [
       "Can I finish a Final Cut project in FilmCraft?",
-      "**FilmCraft lists FCPXML versions 1.9 through 1.11.** It imports connected clips into lanes. Try moving an interview clip and watch whether its cutaway follows. Keep the original Final Cut library if you’ll need to send the timeline back.",
+      "**FilmCraft imports and exports FCPXML 1.9 through 1.11.** It imports connected clips into lanes. Try moving an interview clip and watch whether its cutaway follows. Keep the original Final Cut library if you’ll need to send the timeline back.",
       "What Final Cut transfers in XML",
       "https://support.apple.com/guide/final-cut-pro/use-xml-to-transfer-projects-verdbd66ae/mac",
     ],
@@ -53,10 +53,10 @@ export const docsQuestions: Record<string, Question[]> = {
       "https://support.apple.com/guide/final-cut-pro/use-xml-to-transfer-projects-verdbd66ae/mac",
     ],
     [
-      "Can I export an MP4 from FilmCraft’s web editor?",
-      "**MP4 export failed in our test of FilmCraft 0.21.1 on the web.** The MOV played successfully. A contributor proposed a fix for browser exports, so try a short MP4 in your version before agreeing to deliver one.",
-      "Proposed fix for FilmCraft’s browser exports",
-      "https://github.com/storytold/filmcraft/pull/4636",
+      "Can I send an MP4 for review?",
+      "**Send a short sample first.** Include a caption and a moving shot, then ask the reviewer to play the file on the device they’ll use. Both builds we tried could also export MOV.",
+      "FilmCraft’s H.264 build settings",
+      "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/build.sh#L52-L60",
     ],
     [
       "Can the next editor reopen my FilmCraft cut in Final Cut?",
@@ -68,7 +68,7 @@ export const docsQuestions: Record<string, Question[]> = {
   "apple-notes": [
     [
       "Which Apple Notes export should I use for notes I want to edit in Memos?",
-      "**Choose Markdown for editable text.** Save a PDF too if you want to preserve the layout for reference. Check for missing photos and attach them to the memo separately.",
+      "**Choose Markdown for editable text.** Open the exported file, copy the text and paste it into a new memo. Attach photos separately. The Memos importer expects a Memos ZIP and won’t open an Apple Notes export directly.",
       "Export notes on a Mac",
       "https://support.apple.com/guide/notes/import-export-and-print-notes-not201900c07/mac",
     ],
@@ -176,9 +176,9 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I reopen a NoteCraft sketch tomorrow to keep drawing?",
-      "**Save a screenshot before you refresh or close NoteCraft.** Our new page disappeared on refresh. A screenshot preserves the image but loses the editable pen strokes, so use OneNote for a sketch you want to keep drawing.",
+      "**Save a screenshot before you refresh or close NoteCraft.** The standalone version can remember your preferences while losing the page. A screenshot preserves the picture. If you want to edit individual strokes tomorrow, draw directly in OneNote.",
       "NoteCraft’s limits on saving edits",
-      "https://www.agent-native.com/apps/store/notecraft/",
+      "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/notecraft/001-web-build.patch#L167-L179",
     ],
     [
       "Why did OneNote make two copies of our meeting notes?",
@@ -316,12 +316,18 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I replace one spoken line without recording the music again?",
-      "**Keep the narration on its own SoundCraft track.** Replace the line there and leave the backing track in place.",
+      "**Keep the narration on its own SoundCraft track.** Record the replacement in Audacity and import it as a WAV. Line up the new sentence with the start of the old one and listen through the transition before removing the original.",
       "SoundCraft’s multitrack editor",
       "https://www.agent-native.com/apps/store/soundcraft/",
     ],
   ],
   "after-effects": [
+    [
+      "Can I send an editable project back to After Effects?",
+      "**Keep the original and save your working copy as .ecproj.** In EffectCraft, choose File → Export → Adobe After Effects Project. Conversion can stop if an effect or layer can’t transfer. Reopen the exported .aep in After Effects and compare the keyframes and effects before sending it. We haven’t tested that round trip.",
+      "EffectCraft’s AEP export limits",
+      "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/docs/aep-export.md#L47-L56",
+    ],
     [
       "Can I reuse a chart animation every week without moving every bar?",
       "**Drive the bars and labels from the same data.** In HyperFrames you can calculate their positions in JavaScript. Give the chart one unusually long label and one very large value before you settle on a layout.",
@@ -330,7 +336,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can EffectCraft make a title follow a moving subject?",
-      "**Both EffectCraft and After Effects can apply tracked motion to a title layer.** Play the whole shot to check whether the title drifts. For an existing .aep project, stay in After Effects. EffectCraft uses its own .ecproj format.",
+      "**Both EffectCraft and After Effects can apply tracked motion to a title layer.** Play the whole shot to check whether the title drifts. Check the corners of the frame too, where the subject may briefly leave the shot.",
       "Adobe’s motion tracking guide",
       "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/track-motion/tracking-stabilizing-motion-cs5.html",
     ],
@@ -362,7 +368,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I move a whole Notion wiki as Markdown?",
-      "**Include subpages when exporting and keep the resulting folders together.** Open an article several levels deep and follow its links. If an image or reference still points back to a private Notion page, your readers may need access there.",
+      "**Export as Markdown & CSV with Include subpages turned on.** Unzip the download and keep the original archive and asset folders. Local AppFlowy imports the extracted files and can’t open a Notion ZIP directly. Check images and follow links on a deeply nested page before giving up access to Notion.",
       "Notion’s page and workspace export options",
       "https://www.notion.com/help/export-your-content",
     ],
@@ -426,9 +432,9 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Will a client be able to edit my DeckCraft chart in PowerPoint?",
-      "**Use PowerPoint if the client needs to update chart data.** We could edit DeckCraft’s exported chart data and titles in another tool. Before relying on that in PowerPoint, change a value there and check that the chart updates and the title still fits.",
-      "PowerPoint’s font embedding options",
-      "https://support.microsoft.com/en-us/office/fonts/benefits-of-embedding-custom-fonts",
+      "**Keep the original deck if your client needs the embedded Excel workbook.** Editing a chart in DeckCraft can remove that workbook when you save. We changed chart data in another tool. Before delivery, open a copy in PowerPoint, choose Edit Data and check that the spreadsheet opens.",
+      "DeckCraft’s tests for embedded workbooks",
+      "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d/crates/pptx/tests/it/chart_embed.rs#L94-L144",
     ],
     [
       "What should I send when the client only needs to approve the slides?",
@@ -440,7 +446,7 @@ export const docsQuestions: Record<string, Question[]> = {
       "Can I shorten a DeckCraft presentation without deleting the extra slides?",
       "**Hide the slides you want to skip.** They stay in the deck for the longer version, so remove any confidential material before sending the file.",
       "DeckCraft’s hidden slides",
-      "https://github.com/storytold/deckcraft/blob/68caaba785661d03c61310ded8dc46e45423c0ad/docs/parity-checklist.md?plain=1#L87",
+      "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d/docs/parity-checklist.md?plain=1#L85",
     ],
     [
       "Can I give the audience space to take notes beside each slide?",

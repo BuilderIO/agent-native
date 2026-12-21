@@ -153,10 +153,10 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "openDAW preserved the clip’s two-second offset and all eight seconds of audio. Trim **245 ms of trailing silence** from the WAV before looping it.",
+        "openDAW kept all eight seconds of music and added **245 ms of silence** at the end. For a four-bar loop at 120 BPM in 4/4, trim to the music before repeating it.",
       method:
-        "December 19–20, 2026 · We moved an eight-second mono clip by one bar in openDAW 0.5.2 and checked the downloaded stereo WAV. The shorter four-second exports preserved both start positions and added 151 ms of silence. We couldn’t verify Helio’s MIDI workflow and didn’t run Ableton Live.",
-      source: "media/README.md",
+        "December 19–20, 2026 · In three openDAW 0.5.2 exports, the clip began two seconds in. Each WAV had 11,744 silent frames after the clip at 48 kHz. A separate four-second test added 151 ms, so check your own end point. We couldn’t verify Helio’s MIDI workflow and didn’t run Ableton Live.",
+      source: "media/README.md#what-changed-in-the-wav",
       runs: [
         {
           app: "openDAW",
@@ -249,10 +249,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "OCR corrections",
           id: "ocr-corrections",
           values: ["verified", "verified"],
-          note: "Both flag uncertain words for review. PdfCraft can run recognition again on just the selected region.",
+          note: "Acrobat flags uncertain words. PdfCraft’s built-in engine leaves that check to you. Select a region to run recognition again without redoing the page.",
           sources: [
             "https://helpx.adobe.com/nz/acrobat/desktop/create-documents/scan-documents-to-pdfs/fix-scanned-text.html",
-            "https://github.com/storytold/pdfcraft#readme",
+            "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/crates/ui-egui/src/workflows/ocr_verify/source.rs#L287-L310",
           ],
         },
         {
@@ -414,12 +414,12 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Open AEP projects",
           id: "open-aep-projects",
-          values: ["verified", "missing", "missing"],
-          note: "HyperFrames opens a project folder containing index.html. EffectCraft opens its own .ecproj files. Render the AEP composition in After Effects before reusing it in either editor.",
+          values: ["verified", "missing", "partial"],
+          note: "EffectCraft can import .aep and .aepx files. Unsupported layers or effects can block the import. For HyperFrames, render the footage first or rebuild the animation in HTML.",
           sources: [
             "https://helpx.adobe.com/after-effects/desktop/work-with-projects/after-effects-projects/projects.html",
             "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/cli/src/utils/project.ts#L46-L72",
-            "https://github.com/storytold/effectcraft",
+            "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/engine/src/cmd/file.rs#L454-L475",
           ],
         },
         {
@@ -505,9 +505,9 @@ const reports: Partial<Record<string, Report>> = {
       timing: { kind: "diagnostic", apps: ["HyperFrames"] },
       metric: "Rendering a title with HyperFrames",
       summary:
-        "The four-second MP4 contained **all 96 frames** at 24 fps. We also checked the title and colors. In EffectCraft we verified a single frame, so only HyperFrames has a full render time.",
+        "All three HyperFrames movies contained **96 frames**. We checked the title and color patches on every frame. In EffectCraft we checked a single still from each run.",
       method:
-        "December 19, 2026 · M2 Pro · HyperFrames CLI 0.10.42 used one worker at 24 fps. We decoded the movie and checked its frame count, color patches and title pixels. In EffectCraft 0.26.0 we exported a frame at one second. We didn’t run After Effects. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
+        "December 19, 2026 · M2 Pro · HyperFrames CLI 0.10.42 used one worker at 24 fps. We decoded three four-second MP4s. In EffectCraft 0.26.0 we exported a PNG at one second and checked the same colors and title area. We didn’t test a full EffectCraft movie export. We didn’t run After Effects. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
       source: "media/README.md#titles-over-video",
       runs: [
         {
@@ -798,21 +798,21 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Note export",
           id: "note-export",
-          values: ["verified", "verified"],
-          note: "Apple exports individual notes as PDF or Markdown. Memos bundles notes and attachments in a ZIP.",
+          values: ["verified", "partial"],
+          note: "Apple Notes exports PDF or Markdown. In the Store edition of Memos, Copy Content gives you the Markdown text. Save attachments separately because the Store blocks the ZIP download.",
           sources: [
             "https://support.apple.com/guide/notes/not201900c07/mac",
-            "https://usememos.com/docs/usage/export-import",
+            "https://github.com/usememos/memos/blob/26.11.3/web/src/lib/memo-export.ts#L32-L43",
           ],
         },
       ],
     },
     trial: {
       summary:
-        "Anyone with the link can **read a public Memos checklist without signing in**. Check visibility before sharing a private note.",
+        "We could read a public checklist on a separate Memos server without signing in. The Store keeps your notes on your Mac. **Check that you have a copy of each photo** before moving a recipe.",
       method:
-        "December 19, 2026 · In five fresh browser sessions we checked that the heading and final item on the public checklist appeared in Memos 26.11.3.",
-      source: "notes/README.md",
+        "December 19–20, 2026 · The heading and last item appeared in all five visits to the public checklist. We also checked the Store’s download rules separately. We haven’t restored a notebook in the app.",
+      source: "notes/memos-transfer.md",
       runs: [
         {
           app: "Memos",
@@ -874,17 +874,17 @@ const reports: Partial<Record<string, Report>> = {
           name: "Sidebar migration",
           id: "sidebar-migration",
           values: ["verified", "verified"],
-          note: "Arc exports a list of links. Zen can read the original profile directly to rebuild Spaces, folders and pins.",
+          note: "On Mac, Zen 1.26b reads the original Arc profile to rebuild Spaces, nonempty folders and pins. Deep folders can flatten. Favorites go to Essentials or overflow into pinned tabs. The Markdown export is for manual recovery.",
           sources: [
             "https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc",
-            "https://github.com/zen-browser/desktop/blob/1.26b/src/zen/migration/ZenProfileMigrators.sys.mjs#L89-L96",
+            "https://github.com/zen-browser/desktop/blob/a9b6d24f890de22ec0ea6b547d278431a2c02ed1/src/zen/migration/ZenMigrationUtils.sys.mjs#L286-L497",
           ],
         },
         {
           name: "Separate sign-ins",
           id: "separate-sign-ins",
           values: ["verified", "verified"],
-          note: "Arc associates Spaces with profiles. In Zen, choose a default container for each workspace to separate accounts.",
+          note: "Arc associates Spaces with profiles. Zen uses containers for additional Arc profiles. Check each sign-in after importing and assign different default containers to separate accounts.",
           sources: [
             "https://resources.arc.net/hc/en-us/articles/22513842649623-Arc-for-Windows-2023-2026-Release-Notes",
             "https://docs.zen-browser.app/user-manual/workspaces",
@@ -997,7 +997,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Steady noise reduction",
           id: "steady-noise-reduction",
           values: ["verified", "verified", "missing"],
-          note: "SoundCraft has gates and a de-esser, but no built-in cleanup that learns a steady fan or hum from a noise-only selection and removes it. Clean the track in Audacity first, or use a plug-in.",
+          note: "SoundCraft has gates and a de-esser, but no built-in cleanup that learns a steady fan or hum from a noise-only selection and removes it. Reduce the noise in Audacity before importing the WAV. The Store edition of SoundCraft can’t load external effects.",
           sources: [
             "https://helpx.adobe.com/audition/desktop/effects-reference/noise-reduction-restoration-effects.html",
             "https://manual.audacityteam.org/man/noise_reduction.html",
@@ -1029,19 +1029,19 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Recording retakes",
           id: "recording-retakes",
-          values: ["verified", "verified", "verified"],
-          note: "All three record audio. SoundCraft can keep each pass through a loop on its own playlist.",
+          values: ["verified", "verified", "missing"],
+          note: "The Store edition of SoundCraft shows a Loop Rec button but can’t accept microphone input. Record the new line in Audition or Audacity and import it as a WAV.",
           sources: [
             "https://helpx.adobe.com/audition/desktop/importing-recording-and-playing/recording-audio.html",
             "https://manual.audacityteam.org/man/recording.html",
-            "https://github.com/storytold/soundcraft",
+            "https://github.com/RustAudio/cpal/blob/e1612d5d98152f8dc2a62e1b51ef7cbf4f7f26b7/src/host/webaudio/mod.rs#L195-L200",
           ],
         },
         {
           name: "Volume automation",
           id: "volume-automation",
           values: ["verified", "verified", "verified"],
-          note: "Draw an envelope to lower the music under a voice in Audacity. SoundCraft can also record your fader moves during playback.",
+          note: "Draw an envelope to lower the music under a voice in Audacity. In SoundCraft, choose Touch in the mixer and ride the fader during playback.",
           sources: [
             "https://helpx.adobe.com/audition/desktop/mixing-multitrack-sessions/automating-mixes-envelopes1.html",
             "https://manual.audacityteam.org/man/envelope_tool.html",
@@ -1052,7 +1052,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "WAV mixdown",
           id: "wav-mixdown",
           values: ["verified", "verified", "verified"],
-          note: "All three can deliver a WAV mix. SoundCraft can also bounce separate stems for another mixer.",
+          note: "All three can deliver a WAV mix. To send voice and music separately from SoundCraft, solo each track in turn and export the same time range twice.",
           sources: [
             "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",
             "https://manual.audacityteam.org/man/file_export_dialog.html",
@@ -1063,10 +1063,10 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "SoundCraft kept the full recording. Each channel in the stereo WAV was **3 dB below the mono source**.",
+        "SoundCraft kept the full eight-second clip. The left and right channels matched, each **3 dB below the mono source**.",
       method:
-        "December 19–20, 2026 · We compared the full 48 kHz waveforms in SoundCraft 0.21.0. Both start positions preserved the audio in the four-second, 24-bit exports with the same level reduction. Audacity stalled while checking plug-ins. We didn’t run Audition.",
-      source: "media/README.md",
+        "December 19–20, 2026 · We aligned all 384,000 samples in each of three SoundCraft 0.21.0 exports at 48 kHz. A separate four-second, 24-bit test showed the same level change at both start positions. Audacity stalled while checking plug-ins. We didn’t run Audition.",
+      source: "media/README.md#what-changed-in-the-wav",
       runs: [
         {
           app: "SoundCraft",
@@ -1103,7 +1103,7 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Adobe Audition",
-        period: "2008–2025",
+        period: "2008–2026",
         sources: [
           {
             label: "Creative COW",
@@ -1111,11 +1111,11 @@ const reports: Partial<Record<string, Report>> = {
           },
           {
             label: "Hacker News",
-            counts: [12, 4, 3],
+            counts: [12, 5, 3],
           },
         ],
         takeaway:
-          "Editors used **multitrack controls** to clean up speech and keep music on the beat. Some had trouble separating voices or getting exported audio to play correctly.",
+          "Editors used **multitrack controls** to clean up speech and keep music on the beat. One musician built a vocal line by moving individual syllables, a painstaking job in an older version of Audition. Others had trouble separating voices or playing exported audio.",
         href: "adobe-audition.md",
       },
       {
@@ -1157,11 +1157,11 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "DWG editing",
           id: "dwg-editing",
-          values: ["verified", "partial"],
-          note: "CADCraft reads and writes DWG, but its 2018 reader has only been tested on synthetic files.",
+          values: ["verified", "missing"],
+          note: "The Store uses CADCraft 0.21.0 for the web. Its file picker lists DWG, but this build can’t open or save it. Ask for DXF instead.",
           sources: [
             "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-5692ECA7-091D-446B-B946-BC8FF893E296.htm",
-            "https://github.com/storytold/cadcraft#readme",
+            "https://github.com/storytold/craft-libs/blob/8fa4db64a9bb943520259ea95331a303ba788f21/crates/dwg/src/lib.rs#L1690-L1720",
           ],
         },
         {
@@ -1178,10 +1178,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "DXF exchange",
           id: "dxf-exchange",
           values: ["verified", "verified"],
-          note: "CADCraft reads DXF back to R12 and writes versions from 2000 through 2018.",
+          note: "CADCraft reads ASCII R12 files and saves DXF in versions from 2000 through 2018. It can’t read binary R12.",
           sources: [
             "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-5692ECA7-091D-446B-B946-BC8FF893E296.htm",
-            "https://github.com/storytold/cadcraft#readme",
+            "https://github.com/storytold/cadcraft/blob/8c0f7658a3cadea9c9b303bd1cc80b5108328bc6/docs/file-format-parity.md#L80-L85",
           ],
         },
         {
@@ -1228,9 +1228,9 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "CADCraft’s DXF export **reflects Undo and Redo**. Restoring a deleted circle brought the file back to an exact match with the original.",
+        "CADCraft saved a **closed four-vertex polyline and a circle** in the DXF. Undo removed the circle. Redo restored the original file byte for byte.",
       method:
-        "December 19, 2026 · We drew two shapes in CADCraft 0.21.0 in Chromium and compared DXF files before Undo, after Undo and after Redo. We didn’t test the desktop edition or AutoCAD.",
+        "December 19, 2026 · Three exports from CADCraft 0.21.0 in Chromium were identical. We checked Undo and Redo separately. We didn’t test the desktop edition or AutoCAD.",
       source: "cad/README.md",
       runs: [
         {
@@ -1300,8 +1300,8 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "H.264 MP4 export",
           id: "h264-mp4-export",
-          values: ["verified", "partial"],
-          note: "CapCut exports H.264 MP4. FilmCraft 0.21.1 for the web failed all three attempts. MOV worked, and a modified build exported MP4.",
+          values: ["verified", "verified"],
+          note: "CapCut exports H.264 MP4. The Store build includes a fix for H.264 export. We verified three MP4 exports in a locally patched FilmCraft build. Try a short clip in your installed version.",
           sources: [
             "https://www.capcut.com/resource/how-to-compress-a-video-on-pc",
             evidenceUrl.replace(
@@ -1313,11 +1313,11 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Automatic captions",
           id: "automatic-captions",
-          values: ["verified", "partial"],
-          note: "CapCut recognizes speech on phones, desktop and web. FilmCraft needs a compatible desktop build and a downloaded speech model.",
+          values: ["verified", "missing"],
+          note: "CapCut recognizes speech on phones, desktop and web. In the Store edition of FilmCraft, import a timed SRT file or enter captions by hand.",
           sources: [
             "https://www.capcut.com/help/how-to-recognise-subtitles",
-            "https://github.com/storytold/filmcraft/blob/main/docs/transcripts.md",
+            "https://github.com/storytold/filmcraft/blob/b2853f13f27f3bafdaf96666f9c5f121bf98f7df/docs/transcripts.md",
           ],
         },
         {
@@ -1376,9 +1376,9 @@ const reports: Partial<Record<string, Report>> = {
       scope:
         "We timed undo and redo on a three-second title. Six of seven offline rounds passed browser checks. Only one of those six passed the original whole-disk check. Timings include screenshot capture.",
       summary:
-        "FilmCraft’s MOV **kept the corrected caption and zooms**. All three H.264 MP4 exports in the standard web release failed to start.",
+        "FilmCraft’s MOV **kept the corrected caption and zooms**. Both builds produced the same MOV file.",
       method:
-        "December 19, 2026 · We edited a caption in a four-second FilmCraft 0.21.1 project. All three MOV files played through all 96 frames. A separate experimental build exported MP4 after we disabled encoder threads. We didn’t test moving the project into CapCut.",
+        "December 19, 2026 · We edited a caption in a four-second FilmCraft 0.21.1 project. All three MOV files played through all 96 frames. Our local build with the fix exported three MP4s. The original web release failed all three attempts. We didn’t test the packaged Store download or transfer the project to CapCut.",
       source: "media/README.md#filmcraft-0211",
       runs: [
         {
@@ -1489,7 +1489,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Reusable documents",
           id: "reusable-documents",
           values: ["verified", "verified"],
-          note: "ChatGPT keeps reference files in a project. Open WebUI lets you attach a knowledge base to a chat or model.",
+          note: "ChatGPT keeps reference files in a project. Open WebUI lets you attach a knowledge base to a chat or model. The Store edition doesn’t include document search. Searching by meaning requires a separate embedding service.",
           sources: [
             "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
             "https://docs.openwebui.com/features/knowledge/knowledge-bases/",
@@ -1521,7 +1521,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "Open WebUI **restored all three exchanges** in the same chat after a browser refresh.",
       method:
-        "December 19, 2026 · Open WebUI 0.14.3 ran locally with scripted replies. We checked the saved conversation after refreshing the browser. We didn’t run ChatGPT.",
+        "December 19, 2026 · We used scripted replies in standalone Open WebUI 0.14.3 and checked the saved chat after a refresh. The Store package uses 0.14.0. We didn’t test that build or ChatGPT.",
       source: "dev/README.md",
       runs: [
         {
@@ -2693,7 +2693,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "FCPXML exchange",
           id: "fcpxml-exchange",
           values: ["verified", "partial"],
-          note: "FilmCraft lists FCPXML 1.9 through 1.11. Check the XML version and keep the original Final Cut library for revisions.",
+          note: "FilmCraft reads and writes FCPXML 1.9 through 1.11. Send a separate caption file and keep the original library for revisions.",
           sources: [
             "https://support.apple.com/guide/final-cut-pro/verdbd66ae/mac",
             "https://github.com/storytold/filmcraft",
@@ -2712,11 +2712,11 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Automatic captions",
           id: "automatic-captions",
-          values: ["verified", "partial"],
-          note: "Final Cut can caption spoken dialogue. FilmCraft requires a speech model and a compatible desktop build.",
+          values: ["verified", "missing"],
+          note: "Final Cut can caption spoken dialogue. Generate captions in Final Cut first and import the SRT file into FilmCraft. The Store edition can’t transcribe speech.",
           sources: [
             "https://www.apple.com/final-cut-pro/",
-            "https://github.com/storytold/filmcraft/blob/main/docs/transcripts.md",
+            "https://github.com/storytold/filmcraft/blob/b2853f13f27f3bafdaf96666f9c5f121bf98f7df/docs/transcripts.md",
           ],
         },
         {
@@ -2773,9 +2773,9 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "FilmCraft’s **MOV preserved the zooms after a caption edit**. The standard web release couldn’t start an H.264 MP4 export, and transfer to Final Cut Pro remains unverified.",
+        "FilmCraft’s **MOV preserved the zooms after a caption edit**. We haven’t checked whether the timeline reopens correctly in Final Cut Pro.",
       method:
-        "December 19, 2026 · We changed a caption in a four-second FilmCraft 0.21.1 project. All three MOV exports matched byte for byte and played at 24 frames per second. A separate experimental build exported MP4 with encoder threads disabled.",
+        "December 19, 2026 · We changed a caption in a four-second FilmCraft 0.21.1 project. All three MOV exports matched byte for byte and played at 24 frames per second. The Store build includes a fix for H.264 export. Our local build with the fix exported three MP4s. The original web release failed all three attempts. We didn’t test the packaged Store download.",
       source: "media/README.md#filmcraft-0211",
       runs: [
         {
@@ -2991,7 +2991,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Search across accounts",
           id: "search-across-accounts",
           values: ["unknown", "verified"],
-          note: "Google shows how to switch accounts in Gmail. We couldn’t verify a single search across separate accounts on the web. Agent-Native Mail searches all connected inboxes at once.",
+          note: "In Gmail on the web, switch accounts to search a second inbox. In Agent-Native Mail, you can ask for results from both accounts in one search.",
           sources: [
             "https://support.google.com/accounts/answer/1721977?hl=en",
             "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
@@ -3021,10 +3021,10 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "When an invitation shows only a first name, **expand the header in Agent-Native Mail** to check the sender and recipient addresses.",
+        "We gave Agent-Native Mail three messages from the same sender across two simulated inboxes. It returned **two conversations** and kept the unread message with the right account. If an invitation shows only a first name, expand the header to check both addresses.",
       method:
-        "December 19–20, 2026 · We expanded a synthetic invitation in the isolated Mail reader in Chromium and checked the address details.",
-      source: "comms/README.md",
+        "December 19–20, 2026 · We tested the search action with simulated mailbox responses and checked a sample invitation in the reader separately. No live Gmail accounts were connected.",
+      source: "comms/mail-search.md",
       runs: [
         {
           app: "Agent-Native Mail · reader component",
@@ -3122,10 +3122,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Co-hosts",
           id: "co-hosts",
           values: ["verified", "verified"],
-          note: "Agent-Native Calendar supports required co-hosts. In Google, include co-host calendars in availability checks to avoid conflicts.",
+          note: "Agent-Native Calendar checks a required co-host’s busy times. For both sets of working hours to apply, add each other to your calendar views and save your hours. In Google, include the co-host’s calendar in conflict checks.",
           sources: [
-            "https://support.google.com/calendar/answer/10729749?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
+            "https://support.google.com/calendar/answer/16287054?hl=en",
+            "https://github.com/BuilderIO/agent-native/blob/6283471f7acc1e9df827384fc233993a8a7dc1fc/templates/calendar/server/lib/booking-host-availability.ts#L57-L105",
           ],
         },
         {
@@ -3155,10 +3155,10 @@ const reports: Partial<Record<string, Report>> = {
         "We compared Google’s public calendar embed with an Agent-Native Calendar month view seeded with the same nine U.S. holidays. Six pairs passed for each task.",
       metric: "Calendar navigation speed",
       summary:
-        "Google’s public calendar and Agent-Native Calendar both **showed Thanksgiving Day details**. We could also find the design review by searching sample events.",
+        "Agent-Native Calendar found **two, four, then two** shared half-hour starts on March 8, 15 and 29, 2027. Los Angeles and London change their clocks on different Sundays.",
       method:
-        "December 19–20, 2026 · We switched between November and December using the same nine U.S. holidays. Google could sync online. Agent-Native Calendar used local data. An isolated search view without a live event stream couldn’t open event details. A separate week view did. We didn’t check booking links or conflicts.",
-      source: "comms/README.md#holiday-calendar-navigation",
+        "December 20, 2026 · We checked the scheduling code offline with two hosts and simulated calendars. On March 15, one meeting and ten minutes of padding on each side left one opening. We didn’t publish a booking page or test Google’s live scheduler.",
+      source: "comms/meeting-times.md",
       runs: [
         {
           app: "Google Calendar",
@@ -3587,18 +3587,18 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Automatic phone backup",
           id: "automatic-phone-backup",
-          values: ["verified", "verified"],
-          note: "Google saves photos to your account. Immich uploads selected phone albums to your server.",
+          values: ["verified", "missing"],
+          note: "Google Photos can back up your phone automatically. The Store library runs locally. Phone backup needs a separate Immich server.",
           sources: [
             "https://support.google.com/photos/answer/6193313?hl=en",
             "https://docs.immich.app/features/mobile-backup",
           ],
         },
         {
-          name: "Partner sharing",
+          name: "Partner sharing across devices",
           id: "partner-sharing",
-          values: ["verified", "verified"],
-          note: "Google can filter by date or person. Immich shares the library in one direction with another server user.",
+          values: ["verified", "missing"],
+          note: "Google can filter by date or person. To reach a partner on another device, use a separate Immich server.",
           sources: [
             "https://support.google.com/photos/answer/7378858?hl=en",
             "https://docs.immich.app/features/partner-sharing",
@@ -3607,8 +3607,8 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Face grouping",
           id: "face-grouping",
-          values: ["verified", "verified"],
-          note: "Google limits face grouping in some regions. Immich runs recognition on your own hardware.",
+          values: ["verified", "missing"],
+          note: "Google limits face grouping in some regions. The Store edition of Immich disables the machine learning service that groups faces.",
           sources: [
             "https://support.google.com/photos/answer/6128838?hl=en",
             "https://docs.immich.app/features/facial-recognition",
@@ -3617,8 +3617,8 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Search by description",
           id: "search-by-description",
-          values: ["verified", "verified"],
-          note: "Immich needs a machine learning model and time to index the library before descriptive searches work.",
+          values: ["verified", "missing"],
+          note: "Store Immich has machine learning turned off. A separate server with a search model can index photos by subject.",
           sources: [
             "https://support.google.com/photos/answer/15235862?hl=en",
             "https://docs.immich.app/features/searching",
@@ -3627,8 +3627,8 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Share by link",
           id: "share-by-link",
-          values: ["verified", "verified"],
-          note: "Immich lets you set a password and expiration date for a public link.",
+          values: ["verified", "missing"],
+          note: "The Store library has no public address. Passwords and expiry dates are useful on a separate Immich server that guests can reach.",
           sources: [
             "https://support.google.com/photos/answer/6131416?hl=en",
             "https://docs.immich.app/features/sharing",
@@ -3992,10 +3992,10 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "VectorCraft’s SVG looked nearly identical, but **rounded rectangles became paths**. Keep the original if you’ll need to adjust the corner radius later.",
+        "VectorCraft kept **all 12 shapes and 11 colors**. The four blue rectangles still looked rounded, but they became paths. Keep the original if you’ll need to adjust the corner radius later.",
       method:
-        "December 19–20, 2026 · We inspected the exported SVG in VectorCraft 0.25.3 and the merged fills in SVG-Edit 7.5.0. We also moved shapes in a four-shape SVG. Both exports preserved the bounds of all four shapes.",
-      source: "visual/README.md",
+        "December 19–20, 2026 · In Chromium, 160 of 307,200 pixels differed between the original and the VectorCraft 0.25.3 export. In SVG-Edit 7.5.0, the optional Merge shades mod reduced 11 colors to six and kept the corners editable. Undo restored all 11 colors. In a separate test, both editors preserved the bounds of all four shapes after a move.",
+      source: "visual/README.md#what-worked",
       runs: [
         {
           app: "VectorCraft",
@@ -4114,20 +4114,20 @@ const reports: Partial<Record<string, Report>> = {
           name: "IDML exchange",
           id: "idml-exchange",
           values: ["verified", "verified"],
-          note: "Both read and write IDML. Check line breaks after the receiving designer opens the file.",
+          note: "Both open and export IDML. DesignCraft drops editorial notes on export and turns endnotes into ordinary text.",
           sources: [
             "https://helpx.adobe.com/indesign/desktop/get-started/system-and-product-info/supported-file-formats.html",
-            "https://github.com/storytold/designcraft#readme",
+            "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/crates/idml/src/export/story.rs#L425-L446",
           ],
         },
         {
           name: "Open INDD files",
           id: "open-indd-files",
           values: ["verified", "verified"],
-          note: "DesignCraft imports through indd-utils. Keep the original INDD for future revisions.",
+          note: "DesignCraft’s built-in converter opens INDD documents and INDT templates. Keep the original because you can’t save changes back to INDD.",
           sources: [
             "https://helpx.adobe.com/indesign/desktop/get-started/system-and-product-info/supported-file-formats.html",
-            "https://github.com/storytold/designcraft#readme",
+            "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/apps/designcraft-web/src/web.rs#L7-L11",
           ],
         },
         {
@@ -4226,11 +4226,11 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Classic catalog migration",
           id: "classic-catalog-migration",
-          values: ["verified", "partial"],
-          note: "LightCraft reads the original catalog without changing it. Camera profiles and some masks can render differently.",
+          values: ["verified", "missing"],
+          note: "The Store edition of LightCraft imports photos but can’t open a Lightroom Classic catalog. The standalone desktop app can import .lrcat files.",
           sources: [
             "https://helpx.adobe.com/lightroom/desktop/migrate-photos/migrate-to-lightroom-cc.html",
-            "https://github.com/storytold/lightcraft/blob/main/docs/lightroom-catalog-import.md",
+            "https://github.com/storytold/lightcraft/blob/84fad67b66816941bd8b35adf86f60ec5155413c/docs/lightroom-catalog-import.md#L147-L151",
           ],
         },
         {
@@ -4287,10 +4287,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Reusable presets",
           id: "reusable-presets",
           values: ["verified", "verified"],
-          note: "LightCraft reads XMP presets, but its own color profiles can change the finished look.",
+          note: "Save a look in LightCraft and reuse it across a shoot. The Store edition has no file picker for importing Lightroom presets.",
           sources: [
             "https://helpx.adobe.com/lightroom/desktop/edit-photos/presets.html",
-            "https://github.com/storytold/lightcraft#readme",
+            "https://github.com/storytold/lightcraft/blob/84fad67b66816941bd8b35adf86f60ec5155413c/apps/lightcraft-web/src/web.rs#L297-L309",
           ],
         },
       ],
@@ -4461,10 +4461,10 @@ const reports: Partial<Record<string, Report>> = {
       scope:
         "Both players streamed the same one-minute video. **Loom reached the 30-second mark sooner in all six pairs.** The playback start times overlapped.",
       summary:
-        "Agent-Native Clips **preserved five cues and their exact timestamps** in the downloaded SRT.",
+        "Clips kept **both captions and all four timestamps** when we supplied matching SRT and WebVTT files. When the captions overlapped, the first ended as soon as the second began.",
       method:
-        "December 19, 2026 · We loaded five timed captions into the Clips transcript panel. All ten SRT downloads matched the reference file byte for byte across two builds. We supplied the text and didn’t test speech recognition, recording or sharing.",
-      source: "comms/README.md#repeat-the-checks",
+        "December 19–20, 2026 · Eight offline checks covered the Clips import parser with a four-second video duration. In a separate export check, all ten SRT downloads matched our five-caption file byte for byte. We supplied the text and didn’t test speech recognition.",
+      source: "comms/caption-import.md",
       runs: [
         {
           app: "Loom",
@@ -4966,9 +4966,9 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "ComfyUI **repeated the same inversion and resize** across three images with pixel-accurate results. This workflow used fixed edits without a generative model.",
+        "ComfyUI saved **three 960 × 540 PNGs**. Red turned cyan, green turned magenta and blue turned yellow. Every pixel matched the expected color.",
       method:
-        "December 19, 2026 · M4 Max, macOS 27.2 · ComfyUI 0.49.0 on CPU, using four built-in nodes and no model weights. We checked each saved PNG for the expected color and dimensions. We didn’t run Midjourney. Background load was uncontrolled.",
+        "December 19, 2026 · M4 Max, macOS 27.2 · We used four built-in nodes in ComfyUI 0.49.0 on CPU to create, invert, resize and save solid colors. This separate workflow needed no model weights. We didn’t run Midjourney.",
       source: "dev/README.md",
       runs: [],
       images: [
@@ -5049,8 +5049,8 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Shared editing",
           id: "shared-editing",
-          values: ["verified", "missing", "verified"],
-          note: "Notion lets you grant page access, and StackEdit merges simultaneous edits in a synced workspace. This AppFlowy edition works locally without an account or server, so teammates cannot edit together.",
+          values: ["verified", "missing", "missing"],
+          note: "Notion lets you grant page access. Both Store alternatives work locally. The hosted version of StackEdit can merge synced edits, but the Store edition can’t connect to cloud services.",
           sources: [
             "https://www.notion.com/help/sharing-and-permissions",
             "https://www.agent-native.com/apps/store/appflowy/",
@@ -5060,12 +5060,11 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Markdown export",
           id: "markdown-export",
-          mod: "Export Markdown",
-          values: ["verified", "partial", "verified"],
-          note: "Notion exports documents as Markdown and databases as CSV. StackEdit edits Markdown directly. AppFlowy’s Export Markdown mod handles documents only.",
+          values: ["verified", "verified", "verified"],
+          note: "Notion exports pages as Markdown and databases as CSV. AppFlowy can export a single document as a Markdown ZIP. Its optional Export Markdown mod handles nested pages but leaves out attachments, chats and database contents. Export databases separately as CSV. StackEdit edits Markdown directly.",
           sources: [
             "https://www.notion.com/help/export-your-content",
-            "https://www.agent-native.com/apps/mods/appflowy-export-markdown/",
+            "https://github.com/AppFlowy-IO/AppFlowy/blob/8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93/frontend/appflowy_flutter/lib/plugins/shared/share/export_tab.dart#L23-L81",
             "https://stackedit.io/",
           ],
         },
@@ -5073,7 +5072,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Comments",
           id: "comments",
           values: ["verified", "verified", "verified"],
-          note: "Notion supports comments on selected text. AppFlowy shows comments on database pages, and StackEdit embeds discussions in files.",
+          note: "Notion supports comments on selected text. AppFlowy shows comments on database pages, and StackEdit stores discussions in local files. Other people won’t see them through cloud sync in the Store edition.",
           sources: [
             "https://www.notion.com/help/comments-mentions-and-reminders",
             "https://github.com/AppFlowy-IO/AppFlowy",
@@ -5271,10 +5270,10 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "Graphviz **positions boxes and routes arrows automatically**. Specify the reading direction and which steps connect to build a branching flowchart.",
+        "Removing one arrow changed the shortest route from **two steps to three**. The diagram had no route back from Publish to Draft.",
       method:
-        "December 19, 2026 · We entered a flowchart in Graphviz Online in Chromium and checked that the resulting SVG contained four nodes and both branch labels.",
-      source: "db/README.md",
+        "December 20, 2026 · We rendered five nodes and six arrows with Graphviz Online’s bundled Viz.js 3.17.0. We checked the optional Shortest route and Trace branch mods on the resulting SVG in a simulated page. We didn’t run OmniGraffle.",
+      source: "db/publication.md",
       runs: [
         {
           app: "Graphviz Online",
@@ -5336,7 +5335,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Keep edits after closing",
           id: "keep-edits-after-closing",
           values: ["verified", "missing"],
-          note: "OneNote saves as you work. Closing the NoteCraft tab discards the edits.",
+          note: "OneNote saves as you work. In standalone NoteCraft, reloading clears your pages even if the browser remembers your settings.",
           sources: [
             "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/basic-tasks-in-onenote-on-windows",
             "https://www.agent-native.com/apps/store/notecraft/",
@@ -5346,7 +5345,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Notebook sync",
           id: "notebook-sync",
           values: ["verified", "missing"],
-          note: "OneNote syncs notebooks across devices. The NoteCraft demo clears edits on refresh and offers no notebook sync.",
+          note: "OneNote syncs notebooks across devices. The Store edition of NoteCraft has no cross-device notebook sync.",
           sources: [
             "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/sync-a-notebook-in-onenote",
             "https://www.agent-native.com/apps/store/notecraft/",
@@ -5376,20 +5375,20 @@ const reports: Partial<Record<string, Report>> = {
           name: "Shared notebooks",
           id: "shared-notebooks",
           values: ["verified", "missing"],
-          note: "OneNote can move a notebook to OneDrive for collaborators. NoteCraft’s temporary pages disappear on refresh and can’t be shared as a notebook.",
+          note: "OneNote lets a team return to a shared notebook on OneDrive. NoteCraft’s invitation sessions are temporary.",
           sources: [
             "https://support.microsoft.com/en-us/onenote/share-a-local-onenote-notebook-on-onedrive",
             "https://www.agent-native.com/apps/store/notecraft/",
           ],
         },
         {
-          name: "Section structure",
+          name: "Import OneNote sections",
           id: "section-structure",
-          values: ["verified", "partial"],
-          note: "NoteCraft reads OneNote sections and pages but skips password-protected sections and page dates.",
+          values: ["verified", "missing"],
+          note: "The Store edition can’t import .one sections or .onepkg notebooks. Copy the text you need from OneNote instead.",
           sources: [
             "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/basic-tasks-in-onenote-on-windows",
-            "https://github.com/AlienTechSoftware/notecraft",
+            "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/notecraft/001-web-build.patch#L1463-L1475",
           ],
         },
       ],
@@ -5398,9 +5397,9 @@ const reports: Partial<Record<string, Report>> = {
       scope:
         "We scrolled the same 22 lines in OneNote and NoteCraft. Six of 12 rounds passed browser checks. None passed the original whole-disk check. Timings include screenshot capture.",
       summary:
-        "Refreshing the NoteCraft demo **erased a newly titled page**. Check how your installation saves changes before moving a notebook.",
+        "Refreshing the NoteCraft 0.0.39 demo **erased a newly titled page**. The Store ships 0.0.34. We haven’t run that reload check in the Store version.",
       method:
-        "December 19, 2026 · We created a page titled “Harbor survey” in the NoteCraft 0.0.39 demo. The title appeared in all five checks. Reloading cleared the demo. We didn’t test whether a local installation keeps the page.",
+        "December 19, 2026 · We created a page titled “Harbor survey” in the NoteCraft 0.0.39 demo. The title appeared in all five checks. Reloading cleared the demo.",
       source: "notes/README.md#harbor-survey",
       runs: [
         {
@@ -5669,7 +5668,7 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "We built a three-slide deck in Open Slide and changed the label, heading and paragraph on every slide. All nine edits survived a reload. The PPTX file contained **nine text boxes** in the same positions as in the editor.",
+        "We built a three-slide deck in Open Slide and changed the label, heading and paragraph on every slide. All nine edits survived a reload. The PPTX contained **nine separate text boxes**. We changed one title in the file’s XML and checked that the other eight strings and all nine box positions and sizes stayed the same.",
       method:
         "December 20, 2026 · We checked the text and layout coordinates in the file exported by Open Slide 2.6.0. We haven’t opened this deck in PowerPoint.",
       scope:
@@ -5745,11 +5744,11 @@ const reports: Partial<Record<string, Report>> = {
           name: "PSD import",
           id: "psd-import",
           values: ["verified", "partial", "verified", "partial"],
-          note: "Compositor accepts 8-bit RGB and rasterizes some objects. LightCraft opens the merged image. PhotoCraft also reads CMYK and high-bit-depth files.",
+          note: "Compositor imports 8-bit RGB PSD files. Simple horizontal text can stay editable, while vertical text becomes pixels. PhotoCraft also reads CMYK and high-bit-depth files. LightCraft opens the merged image.",
           sources: [
             "https://support.apple.com/guide/pixelmator-pro/supported-media-formats-a7veyq8q24zq/mac",
-            "https://github.com/robbietilton/Compositor#readme",
-            "https://github.com/storytold/photocraft#readme",
+            "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/README.md#L89",
+            "https://github.com/storytold/photocraft/blob/3d66f4ef4448acd3ff969884df052d4b8cacf2f7/docs/file-format-parity.md#L26",
             "https://github.com/storytold/lightcraft#readme",
           ],
         },
@@ -5945,10 +5944,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Presenter view",
           id: "presenter-view",
           values: ["verified", "partial", "verified"],
-          note: "DeckCraft has a presenter view but cannot automatically put it on the second display.",
+          note: "DeckCraft’s web edition uses a separate window for notes, a timer and the next slide. It can’t place that window on a second screen automatically. Rehearse on your presentation setup.",
           sources: [
             "https://support.microsoft.com/en-us/powerpoint/training/use-presenter-view-in-powerpoint",
-            "https://github.com/storytold/deckcraft/blob/main/docs/gaps.md",
+            "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d/docs/slideshow-parity.md#L45-L52",
             "https://github.com/open-slide/open-slide#readme",
           ],
         },
@@ -5967,10 +5966,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Slide transitions",
           id: "slide-transitions",
           values: ["verified", "verified", "verified"],
-          note: "All three support transitions. DeckCraft and Open Slide can also animate matching objects between slides.",
+          note: "All three support transitions. DeckCraft can play Morph, but some effects look different. Rehearse the transition between two slides with the same object before presenting.",
           sources: [
             "https://support.microsoft.com/en-us/powerpoint/training/add-change-or-remove-transitions-between-slides",
-            "https://github.com/storytold/deckcraft#readme",
+            "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d/docs/animation-parity.md#L35-L48",
             "https://github.com/open-slide/open-slide#readme",
           ],
         },
@@ -6159,7 +6158,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Open Premiere projects",
           id: "open-premiere-projects",
           values: ["verified", "missing"],
-          note: "FilmCraft cannot open .prproj files. Export a sequence as FCP 7 XML or AAF while you still have access to Premiere.",
+          note: "FilmCraft can’t open or save .prproj files. Export a short sequence from Premiere as Final Cut Pro 7 XML, then relink the media and check the cuts.",
           sources: [
             "https://helpx.adobe.com/premiere/desktop/organize-media/create-projects/open-projects.html",
             "https://github.com/storytold/filmcraft",
@@ -6168,11 +6167,11 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Speech transcription",
           id: "speech-transcription",
-          values: ["verified", "partial"],
-          note: "FilmCraft can transcribe locally after a model download on supported desktop builds. Its web build cannot run the recognizer.",
+          values: ["verified", "missing"],
+          note: "The Store edition of FilmCraft can edit imported subtitles but can’t transcribe dialogue. Local recognition requires a compatible standalone build and a speech model.",
           sources: [
             "https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/auto-transcribe-video-using-speech-to-text.html",
-            "https://github.com/storytold/filmcraft/blob/main/docs/transcripts.md",
+            "https://github.com/storytold/filmcraft/blob/b2853f13f27f3bafdaf96666f9c5f121bf98f7df/docs/transcripts.md",
           ],
         },
         {
@@ -6219,9 +6218,9 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "FilmCraft produced a **playable MOV for review** after a caption edit. Its standard web release couldn’t start an H.264 MP4 export. Editable Premiere Pro transfer remains unverified.",
+        "FilmCraft produced a **playable MOV for review** after a caption edit. We haven’t tested transferring an editable Premiere sequence.",
       method:
-        "December 19, 2026 · We replaced a caption in FilmCraft 0.21.1 and checked all three MOV files. Each contained 96 frames, with the caption visible for 60. MP4 export worked only in a separate build with encoder threads disabled.",
+        "December 19, 2026 · We replaced a caption in FilmCraft 0.21.1 and checked all three MOV files. Each contained 96 frames, with the caption visible for 60. The Store build includes a fix for H.264 export. Our local build with the fix exported three MP4s. The original web release failed all three attempts. We didn’t test the packaged Store download.",
       source: "media/README.md#filmcraft-0211",
       runs: [
         {
@@ -6346,7 +6345,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "All **32 notes** came back two semitones higher when we reopened the MusicXML file. We timed the transposition and export, then reopened the score and checked the pitches separately.",
       method:
-        "December 19, 2026 · M2 Pro · MuseScore Studio 4.7.8. We checked 32 quarter notes across eight measures after transposing, exporting and reopening the file. We also rendered the score as a PNG. We didn’t open it in Sibelius. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
+        "December 19, 2026 · M2 Pro · MuseScore Studio 4.7.8. We checked all eight bars of the flute part and rendered a PNG. In the first bar, C, E, G, A should become D, F♯, A, B. We didn’t open the score in Sibelius or check page turns. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
       source: "media/README.md#transposing-a-score-in-musescore-studio-478",
       runs: [
         {
@@ -6422,10 +6421,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "STEP exchange",
           id: "step-exchange",
           values: ["verified", "verified"],
-          note: "Both exchange STEP geometry. Check separately whether the receiving team needs editable feature history.",
+          note: "SolidCraft imports the shape as an Import feature. Check a known dimension and keep the SolidWorks files for the original sketches and mates.",
           sources: [
             "https://help.solidworks.com/2024/english/SolidWorks/Sldworks/c_Step_Files.htm",
-            "https://github.com/tangency-labs/solidcraft#readme",
+            "https://github.com/tangency-labs/solidcraft/blob/dd93d97dabb9425838c3523bcd2a2a827ea37c09/docs/step-import.md#L34-L76",
           ],
         },
         {
@@ -6472,9 +6471,9 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "SolidCraft saved **all nine features in the editable project**. To send the plate to a slicer, confirm the STL settings in a separate export.",
+        "SolidCraft kept **all nine features** in the editable project. The STL contained 14,828 triangles. Keep the project if you’ll need to change a hole or fillet later.",
       method:
-        "December 19, 2026 · In SolidCraft 0.62.0 for the web we opened Sample Plate and checked the editable project and STL export. Only attempts two through four included the final Save click. We didn’t test the desktop edition or SolidWorks.",
+        "December 19, 2026 · In SolidCraft 0.62.0 for the web, the first attempt saved only the Sample Plate project. The next three produced identical STL files spanning 80 × 50 × 22 coordinate units. We didn’t check print readiness, desktop SolidCraft or SolidWorks.",
       source: "cad/README.md",
       runs: [
         {
@@ -6594,7 +6593,7 @@ const reports: Partial<Record<string, Report>> = {
       timing: { kind: "diagnostic", apps: ["MaterialCraft CLI"] },
       metric: "Exporting a height map with the MaterialCraft CLI",
       summary:
-        "The command-line tool exported a **16-bit PNG** from the Atomic template. The time includes starting the program. We saw no download in three separate attempts in the browser editor.",
+        "All three command-line exports from the Atomic template produced the same **16-bit height map**. The 1,024 × 1,024 PNG contained 19,092 distinct values. The time includes starting the program. We saw no download in three separate attempts in the browser editor.",
       method:
         "19 December 2026 · Shared Apple silicon Mac, macOS 27.2, uncontrolled load. MaterialCraft 0.5.0 standalone web build and CLI 0.5.0 (c913d46). Headless Chromium 156 recorded two SBS attempts and one MCRAFT attempt. Only the CLI export is timed, from process launch through exit, excluding graph creation and rendering. Desktop and the commercial alternative were untested.",
       source: "cad/README.md#read-the-measurements",
@@ -6712,9 +6711,9 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "TextureCraft packed **five maps into one ZIP**. The brush stroke appeared in base color while metallic and height stayed uniform. Check those channels before rendering.",
+        "TextureCraft exported **five 1,024 × 1,024 PNGs**. The stroke appeared in base color, but the metallic and height maps stayed uniform.",
       method:
-        "December 19, 2026 · In TextureCraft 0.7.3 for the web we imported a UV tile, painted one stroke and checked the maps in the downloaded ZIP. We didn’t test the desktop edition or Substance 3D Painter.",
+        "December 19, 2026 · We imported a UV tile into TextureCraft 0.7.3 for the web and painted one stroke. All three ZIP exports matched byte for byte. We didn’t test the desktop edition or Substance 3D Painter.",
       source: "cad/README.md",
       runs: [
         {
@@ -6807,10 +6806,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Custom inbox splits",
           id: "custom-inbox-splits",
           values: ["verified", "verified"],
-          note: "Superhuman turns a search into a separate inbox. Turn on Split inbox into tabs in Mail and your views, labels and saved filters become separate inbox tabs.",
+          note: "Superhuman turns a search into a separate inbox. In Mail, turn on Split inbox into tabs. One conversation can match more than one tab, so adding the counts can overstate the size of your inbox.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005636204941-Custom-Split-Inbox",
-            "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/i18n/en-US.ts",
+            "https://github.com/BuilderIO/agent-native/blob/6283471f7acc1e9df827384fc233993a8a7dc1fc/templates/mail/server/lib/inbox-tabs-server.ts#L133-L165",
           ],
         },
         {
@@ -6857,10 +6856,10 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "Agent-Native Mail **reveals the recipient address in the message header**, so you can check which inbox received an invitation before replying.",
+        "Mail showed **one invoice in two tabs**. The Clients label and the Billing filter both matched. All counted the conversation once.",
       method:
-        "December 19–20, 2026 · We expanded a synthetic invitation in the isolated Mail reader in Chromium and checked the address details.",
-      source: "comms/README.md",
+        "December 20, 2026 · Nine offline checks used seven invented messages and Mail’s local inbox rules. We kept a draft, an archived message and a trashed message out of the inbox. We didn’t connect Gmail or test Superhuman.",
+      source: "comms/inbox-tabs.md",
       runs: [
         {
           app: "Agent-Native Mail · reader component",
@@ -7163,7 +7162,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "Squoosh’s **lossless PNG was 31 KB smaller** than the 256-color version of our gradient. For the landscape JPEG, lowering quality from 75 to 55 cut another 33 KB.",
       method:
-        "December 19–20, 2026 · We checked the 198,558-byte result from Squoosh with Limit size and then tested stock Squoosh on two 1,280 × 800 images. TinyPNG rejected both synthetic files.",
+        "December 19–20, 2026 · Squoosh’s optional Limit size mod kept the red panda photo at 3,872 × 2,592 and reduced it from 862,478 to 198,558 bytes at JPEG quality 17. All five finished downloads met the 200,000-byte target. We used standard Squoosh for the two 1,280 × 800 images. TinyPNG rejected both synthetic files.",
       source: "visual/README.md",
       runs: [
         {
@@ -7449,7 +7448,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Project lists",
           id: "project-lists",
           values: ["verified", "verified"],
-          note: "Both organize tasks by project. Super Productivity keeps the local task list in browser storage.",
+          note: "Both organize tasks by project. The Store version of Super Productivity saves tasks on this device and can’t connect to outside sync services.",
           sources: [
             "https://www.todoist.com/features",
             "https://www.agent-native.com/apps/store/super-productivity/",
@@ -7571,17 +7570,17 @@ const reports: Partial<Record<string, Report>> = {
           name: "HTML output",
           id: "html-output",
           values: ["verified", "verified"],
-          note: "Typora exports a document to HTML. StackEdit also offers HTML when publishing a file.",
+          note: "Both editors export HTML files. In StackEdit, choose Import/export → Export as HTML to save a local copy.",
           sources: [
             "https://support.typora.io/Quick-Start/",
-            "https://stackedit.io/",
+            "https://github.com/benweet/stackedit/blob/6dce2a5e36b755a0c244522b48a06c91a2df0f59/src/components/menus/ImportExportMenu.vue#L81-L113",
           ],
         },
         {
           name: "Shared drafts",
           id: "shared-drafts",
-          values: ["unknown", "verified"],
-          note: "StackEdit merges simultaneous edits in a shared workspace. Typora recommends syncing Markdown files through services like Dropbox. We couldn’t verify automatic merging in Typora.",
+          values: ["unknown", "missing"],
+          note: "The Store edition of StackEdit can’t sync a shared draft. Export a Markdown copy to send it to someone. Typora recommends third-party file sync. We couldn’t verify automatic merging in Typora.",
           sources: ["https://support.typora.io/Sync/", "https://stackedit.io/"],
         },
       ],

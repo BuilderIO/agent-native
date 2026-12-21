@@ -14,14 +14,14 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       {
         title: "What can you send back?", // i18n-ignore: English editorial edition only.
         detail:
-          "DesignCraft can read InDesign’s INDD files. For exchange in both directions, it lists IDML. Try a spread with a linked story and a placed photo. Reopen the exported IDML in InDesign, compare page breaks against the original PDF and run Preflight to catch missing links.",
-        label: "DesignCraft file formats", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/storytold/designcraft#readme",
+          "Send an IDML file if the next designer needs to keep editing. Try a spread with linked text frames and a placed photo first. Reopen it in InDesign and compare page breaks with a PDF of the original.",
+        label: "DesignCraft’s layout limitations", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/docs/gaps.md#L42-L76",
       },
       {
         title: "Keep the linked artwork", // i18n-ignore: English editorial edition only.
         detail:
-          "Before leaving InDesign, run Preflight to catch missing fonts and linked images. Package the document with its assets and keep a reference PDF so you can spot a substituted font or a missing photograph later.",
+          "An INDD file can show a photo preview even when the original is missing. Package the artwork with the document and run Preflight in InDesign before printing.",
         label: "Adobe’s packaging instructions", // i18n-ignore: English editorial edition only.
         url: "https://helpx.adobe.com/indesign/desktop/print/preflight/package-files-for-output.html",
       },
@@ -33,7 +33,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       comfyui: {
         fit: "Build a reusable image recipe on your Mac.",
         detail:
-          "Run the starter workflow first. It works without a model. For a text-to-image workflow, choose a model and save the workflow alongside the image. The seed sets the starting noise. Keep it fixed while you change the prompt. Then try a new seed with the same words.",
+          "In the Store edition, open start-here-no-model.json under Workflows and run it. You’ll see a solid color inverted in the preview. To generate images from text, supply a compatible model. Keep the seed fixed while you change the prompt, then try a new seed with the same words.",
       },
     },
     notes: [
@@ -80,7 +80,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   autocad: {
-    lead: "CADCraft handles **2D plans and dimensions** and lists DWG support through the 2018 file format. Before an AutoCAD team switches, open a copy of a shared DWG with linked drawings. A floor plan can look convincing even when an entire electrical layout is missing.",
+    lead: "Ask for a **DXF copy** before moving a floor plan to CADCraft. The Store edition can’t open or save DWG. If the electrical layout lives in a separate drawing, check that the sender included it before you start revising the plan.",
     options: {
       cadcraft: {
         fit: "Draw and dimension a 2D plan.",
@@ -92,9 +92,9 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Which DWG version?", // i18n-ignore: English editorial edition only.
         detail:
-          "CADCraft lists DWG reading through the 2018 file format. Its project notes say the 2018 reader was tested only with computer-generated samples. Keep the original and save your changes to a separate file until you’ve checked a real project in both editors.",
-        label: "CADCraft’s DWG and DXF support", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/storytold/cadcraft#readme",
+          "The native CADCraft app supports DWG. The web edition in the Store requires DXF. Confirm which format your contractor accepts before you edit the plan.",
+        label: "CADCraft’s file version table", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/cadcraft/blob/8c0f7658a3cadea9c9b303bd1cc80b5108328bc6/docs/file-format-parity.md#L66-L85",
       },
       {
         title: "Check the files behind the sheet", // i18n-ignore: English editorial edition only.
@@ -158,7 +158,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "substance-3d-designer": {
-    lead: "Keep Substance Designer if another artist needs **adjustable controls in an SBSAR**. For a fixed finish, try exporting your MaterialCraft graph before committing to it. We saw no download in three browser attempts.",
+    lead: "Keep Substance Designer if another artist needs **adjustable controls in an SBSAR**. For a fixed finish, MaterialCraft can open an SBS graph and offers bitmap export. We haven’t verified that both editors produce the same maps from that graph.",
     options: {
       materialcraft: {
         fit: "Build variations of a surface from one graph.",
@@ -170,9 +170,9 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       {
         title: "For a fixed finish", // i18n-ignore: English editorial edition only.
         detail:
-          "MaterialCraft documents bitmap export. Its command-line tool gave us a height map from a different template. Before promising a set of maps, export color and roughness from the same graph and check that they line up on the floor in the receiving app.",
-        label: "MaterialCraft’s export examples", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/storytold/materialcraft#readme",
+          "Open a copy of the SBS graph in each editor. Export the base color and normal maps at the same resolution. Apply each pair to the same tile under the same light. If grooves look raised, check the normal map’s green channel orientation before changing the graph.",
+        label: "MaterialCraft’s bitmap export code", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/materialcraft/blob/c913d46dd0d04061be13b885212dc366e6a89123/crates/ui-egui/src/web_files.rs#L196-L216",
       },
       {
         title: "For an adjustable material", // i18n-ignore: English editorial edition only.

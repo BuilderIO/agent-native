@@ -145,8 +145,8 @@ export const creativeChoices = {
     rows: [
       [
         "Moving a Classic catalog",
-        "In LightCraft, choose **File → Import Lightroom Catalog** and open your .lrcat file. Choose “Create a new library” to keep the import separate. Ratings, flags and collections come over. Originals stay in place.",
-        "**Keep your Classic catalog** if you rely on Smart Collections. They become regular albums in LightCraft and stop updating automatically. LightCraft also can’t reproduce Adobe’s camera profiles or all of its mask settings.",
+        "**Import a few original photos** into the Store edition. To bring over a .lrcat catalog, use standalone LightCraft for desktop.",
+        "**Keep your Classic catalog** if you rely on Smart Collections. The standalone LightCraft importer turns them into ordinary albums that no longer update automatically.",
       ],
       [
         "Comparing two photos",
@@ -165,7 +165,7 @@ export const creativeChoices = {
       ],
       [
         "Retouching a portrait",
-        "**Brush a mask by hand** or install a separate model to select objects. Sky and Subject use built-in selection rules.",
+        "**Brush a mask by hand** to adjust a face. Check the edges around hair before applying the same adjustment to the next shot.",
         "Classic’s **People masks isolate individual features** such as hair. You can adjust one person in a group portrait.",
       ],
       [
