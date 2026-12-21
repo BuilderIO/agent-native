@@ -216,15 +216,18 @@ const trials = [
   {
     slug: "acrobat",
     heading: "What does a correction change on a scan?", // i18n-ignore: English editorial exercise
-    samples: [["Download the scanned invoice (PDF)", "invoice-scan.pdf"]],
+    samples: [
+      ["Download the scanned invoice (PDF)", "invoice-scan.pdf"],
+      ["Download the matching pages (PDF)", "invoice-pair.pdf"],
+    ],
     image: "/store-preview/samples/duplicate-invoices.webp",
     width: 476,
     height: 624,
     alt: "Harbor Press invoice HP-0462 for $1,405",
     instructions:
-      "Search the sample for HP-0462 first. The number is part of the image. In PdfCraft, choose Scan & OCR → Correct recognized text. Set Output to Searchable Image (Exact) and click Run OCR. Check the number, correct any errors and click Accept.",
+      "Open the scanned invoice. HP-0462 is part of the image. In PdfCraft, choose Scan & OCR → Correct recognized text. Set Output to Searchable Image (Exact) and click Run OCR. Correct the number if needed and click Accept. Save a copy, reopen it and search for HP-0462. The total should still read $1,405.00.",
     check:
-      "Save a copy and reopen it. Search should now find HP-0462 at the top right. The invoice should still look the same, including the $1,405.00 total.",
+      "Now open the matching pages. Both show HP-0462, but we put a typo in the hidden text on page 1. Search for HP-0467, then HP-0462. Keep page 2 for its correct searchable number.",
   },
   {
     slug: "photoshop",

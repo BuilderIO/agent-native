@@ -11,7 +11,6 @@ afterEach(cleanup);
 
 // Serve the real sample file, not the thumbnail or a missing public asset.
 it.each([
-  ["acrobat", "PDF", "%PDF-"],
   // oracle-change: Readers now use a real DOCX to test tracked table edits.
   ["word", "DOCX", "PK\x03\x04"],
   ["photoshop", "PSD", "8BPS"],
@@ -22,6 +21,28 @@ it.each([
   expect(link.hasAttribute("download")).toBe(true);
   const file = readFileSync(resolve("public", "." + link.getAttribute("href")));
   expect(file.subarray(0, signature.length).toString()).toBe(signature);
+  const image = screen.getByRole("img");
+  expect(
+    readFileSync(resolve("public", "." + image.getAttribute("src"))).length,
+  ).toBeGreaterThan(0);
+});
+
+it("offers a single scan and a separate two-page comparison for Acrobat", () => {
+  render(<StoreTrial slug="acrobat" />);
+  // oracle-change: The scan and the matching pair must download distinct PDFs.
+  for (const [name, pages] of [
+    [/scanned invoice/, 1],
+    [/matching pages/, 2],
+  ] as const) {
+    const link = screen.getByRole("link", { name });
+    expect(link.hasAttribute("download")).toBe(true);
+    const file = readFileSync(
+      resolve("public", "." + link.getAttribute("href")),
+      "latin1",
+    );
+    expect(file.startsWith("%PDF-")).toBe(true);
+    expect(file.match(/\/Type\s*\/Page\b/g)).toHaveLength(pages);
+  }
   const image = screen.getByRole("img");
   expect(
     readFileSync(resolve("public", "." + image.getAttribute("src"))).length,
