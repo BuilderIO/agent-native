@@ -1,4 +1,8 @@
-import { defineAction, fail } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isAgentConnectionRequiredError,
+} from "@agent-native/core/action";
 import { getCredentialContext } from "@agent-native/core/server/request-context";
 import { z } from "zod";
 
@@ -10,6 +14,7 @@ import {
 import { resolveAnalyticsPanelSource } from "../server/lib/dashboard-panel-source-resolver";
 import { exportDashboardPanelToGoogleSheet } from "../server/lib/google-sheets-export";
 import { openDashboard } from "../server/lib/open-dashboard";
+import { GOOGLE_SHEETS_NOT_CONNECTED_ERROR_CODE } from "../shared/google-sheets-export";
 import {
   readTrafficFilterValue,
   TRAFFIC_FILTER_ID,
@@ -154,7 +159,7 @@ export default defineAction({
       );
     }
 
-    return exportDashboardPanelToGoogleSheet({
+    const exportInput = {
       dashboardId,
       dashboardTitle:
         typeof title === "string" && title.trim()
@@ -173,6 +178,26 @@ export default defineAction({
       rows: queryResult.rows,
       schema: Array.isArray(queryResult.schema) ? queryResult.schema : [],
       bytesProcessed: queryResult.bytesProcessed,
-    });
+    };
+    try {
+      return await exportDashboardPanelToGoogleSheet(exportInput);
+    } catch (error) {
+      // The panel source can also need a connection; only the Sheets one
+      // sends the user to connect Google Sheets.
+      if (
+        isAgentConnectionRequiredError(error) &&
+        error.provider === "google_sheets"
+      ) {
+        fail(
+          "Google Sheets is not connected. Connect it on the Data Sources page, then export again.",
+          {
+            errorCode: GOOGLE_SHEETS_NOT_CONNECTED_ERROR_CODE,
+            statusCode: 409,
+            details: { reason: error.reason },
+          },
+        );
+      }
+      throw error;
+    }
   },
 });

@@ -1492,6 +1492,7 @@ export default {
     exportingToGoogleSheets: "正在匯出到 Google Sheets...",
     googleSheetsExported: "已匯出到 Google Sheets",
     openGoogleSheet: "開啟試算表",
+    googleSheetsConnectRequired: "連結 Google Sheets 以匯出此面板。",
     googleSheetsExportFailed: "無法匯出到 Google Sheets：{{message}}",
     viewSql: "檢視 SQL",
     dragToReorder: "拖動以重新排序",

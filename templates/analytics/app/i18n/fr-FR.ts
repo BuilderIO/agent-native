@@ -1515,6 +1515,8 @@ export default {
     exportingToGoogleSheets: "Exportation vers Google Sheets...",
     googleSheetsExported: "Exporté vers Google Sheets",
     openGoogleSheet: "Ouvrir la feuille",
+    googleSheetsConnectRequired:
+      "Connectez Google Sheets pour exporter ce panneau.",
     googleSheetsExportFailed:
       "Impossible d’exporter vers Google Sheets : {{message}}",
     viewSql: "Voir SQL",
