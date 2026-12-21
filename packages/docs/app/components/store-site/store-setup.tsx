@@ -349,7 +349,8 @@ function SetupSteps({
           <span
             aria-hidden
             className={
-              numberStyle + " bg-[var(--b-text-primary)] text-[var(--b-bg-page)]"
+              numberStyle +
+              " bg-[var(--b-text-primary)] text-[var(--b-bg-page)]"
             }
           >
             2
