@@ -69,9 +69,7 @@ vi.mock("../a2a/anthropic-managed-agents.js", () => ({
 }));
 
 vi.mock("../a2a/client.js", async (importOriginal) => ({
-  A2ATaskTerminalError: (
-    await importOriginal<typeof import("../a2a/client.js")>()
-  ).A2ATaskTerminalError,
+  ...(await importOriginal<typeof import("../a2a/client.js")>()),
   MAX_A2A_CALLER_RESPONSE_CHARS: 32_768,
   A2ATaskTimeoutError: class A2ATaskTimeoutError extends Error {
     taskId: string;
@@ -1300,6 +1298,26 @@ describe("call-agent action", () => {
   });
 
   describe("input-required answers", () => {
+    it("asks for an answer and forwards it without the new-task hint", async () => {
+      const pending = terminalTaskError("input-required", "Which color?");
+      pending.task.contextId = "peer-context";
+      callAgentMock
+        .mockRejectedValueOnce(pending)
+        .mockResolvedValueOnce("saved");
+      const { run } = await import("./call-agent.js");
+      const prompt = await run({
+        agent: "analytics",
+        message: "Choose a color",
+      });
+      expect(prompt).toContain('taskId="task-child" and message');
+      await run({ agent: "analytics", taskId: "task-child", message: "blue" });
+      expect(callAgentMock).toHaveBeenLastCalledWith(
+        expect.any(String),
+        "blue",
+        expect.objectContaining({ taskId: "task-child" }),
+      );
+    });
+
     const connectionRequired = () =>
       terminalTaskError(
         "input-required",
