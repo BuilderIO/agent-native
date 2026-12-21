@@ -2864,10 +2864,9 @@ const reports: Partial<Record<string, Report>> = {
         name: "Dropbox",
         period: "2009–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [26, 9, 24],
-          },
+          { label: "Hacker News", counts: [77, 33, 52] },
+          { label: "MacRumors Forums", counts: [1, 0, 1] },
+          { label: "DEV Community", counts: [0, 1, 0] },
         ],
         takeaway:
           "People repeatedly praised **low-maintenance sync**, especially for password databases shared across computers and phones. Others encountered **conflicting copies** or left over storage and device limits. Some wanted more control over encryption.",
@@ -5956,10 +5955,9 @@ const reports: Partial<Record<string, Report>> = {
         name: "Notion",
         period: "2016–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [15, 21, 13],
-          },
+          { label: "Hacker News", counts: [68, 93, 71] },
+          { label: "SoftwareSuggest", counts: [0, 11, 0] },
+          { label: "Product Hunt", counts: [1, 11, 0] },
         ],
         takeaway:
           "Users valued **flexible blocks** for collecting notes, links and project documents in one place. **Slow loading**, especially on phones, pushed some toward other apps for quick notes. Search also frustrated regular users.",

@@ -108,10 +108,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   expect(overall).toMatchObject({
     products: 113,
     // oracle-change: The Gmail expansion excludes 22 unverified search snippets.
-    reports: 5114,
-    positive: 1897,
-    mixed: 1049,
-    negative: 2168,
+    // oracle-change: Notion adds 206 reports and Dropbox adds 106 user reports, excluding 2 editorial tests.
+    reports: 5426,
+    positive: 2003,
+    mixed: 1168,
+    negative: 2255,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -293,7 +294,8 @@ it("splits the eligible feedback by forum without counting recurring products tw
     {
       label: "Hacker News",
       // oracle-change: 123 of the additional Gmail reports came from Hacker News, including 47 positive reports.
-      original: { positive: 999, total: 2233 },
+      // oracle-change: 286 additional Hacker News reports are original-side Notion and Dropbox reports, including 104 positive.
+      original: { positive: 1103, total: 2519 },
       // oracle-change: One new StackEdit report counts once across the Notion and Typora guides.
       alternative: { positive: 537, total: 1041 },
     },
