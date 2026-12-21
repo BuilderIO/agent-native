@@ -110,9 +110,9 @@ export const appsTables: Record<string, NonNullable<Reading["comparison"]>> = {
         "Use Gallery view for large previews or List view for filenames",
       ],
       [
-        "Find related files",
-        "Follow the path bar between project folders",
-        "Use a tag to group files across folders",
+        "Reuse a saved search",
+        "Open a .savedSearch file to run it again locally",
+        "Create a Smart Folder or change its search criteria",
       ],
       [
         "Send a file nearby",

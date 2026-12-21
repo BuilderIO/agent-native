@@ -59,16 +59,16 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     categories.find((row) => row.name === "Audio and video"),
   ).toMatchObject({ products: 15, reports: 594 });
   expect(categories.find((row) => row.name === "Communication")).toMatchObject({
-    // oracle-change: Three Superhuman reports cover onboarding, responsiveness and pricing.
-    reports: 183,
+    // oracle-change: Twelve additional Loom reports cover recording, editing and sharing.
+    reports: 195,
     alternativeFeedback: { products: 0, positive: 0, mixed: 0, negative: 0 },
   });
   expect(overall).toMatchObject({
     products: 113,
-    // oracle-change: The three new Superhuman reports each describe a tradeoff.
-    reports: 4860,
-    positive: 1791,
-    mixed: 965,
+    // oracle-change: Loom adds eleven positive and one mixed report. StackEdit adds one positive report across two guides.
+    reports: 4873,
+    positive: 1803,
+    mixed: 966,
     negative: 2104,
   });
   for (const row of [overall, ...categories])
@@ -209,10 +209,10 @@ it("splits the eligible feedback by forum without counting recurring products tw
   expect(overall.forums).toEqual([
     {
       label: "Hacker News",
-      // oracle-change: Three mixed Superhuman reports increase the sample without adding positive outcomes.
-      original: { positive: 941, total: 2097 },
-      // oracle-change: Squoosh now qualifies with 21 Hacker News reports, including 14 positive outcomes.
-      alternative: { positive: 536, total: 1040 },
+      // oracle-change: Twelve Loom reports add eleven positive outcomes to the original apps.
+      original: { positive: 952, total: 2109 },
+      // oracle-change: One new StackEdit report counts once across the Notion and Typora guides.
+      alternative: { positive: 537, total: 1041 },
     },
     {
       label: "Reddit",
