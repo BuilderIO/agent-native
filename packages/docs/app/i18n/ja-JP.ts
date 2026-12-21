@@ -3098,14 +3098,20 @@ const jaJP = {
     pickMod: "「Mod」を開き、「Mod を作成」から対応アプリを選びます。",
     describeMod: "変更内容をエージェントに伝え、保存する前に試してみましょう。",
     openMods: "Mod を開く",
-    setupApp: "{{app}} を設定",
+    setupApp: "{{app}} を自分好みに",
     setupIntro:
-      "Agent-Native で {{app}} をインストールし、好みに合わせてカスタマイズできます。",
+      "新しい機能を追加して、作業スタイルに合わせて {{app}} をカスタマイズできます。",
+    getVia: "Agent-Native で入手",
+    standard: "通常版をご希望ですか？",
+    downloadFrom: "{{host}} からダウンロード",
+    openListing: "{{app}} のストアページを開く",
+    backHere: "その後、ここに戻ってください。",
     chooseInstaller: "インストーラを選択",
     openInstaller: "Agent-Native をインストール",
     continueApp: "{{app}} で続ける",
     returnHere:
-      "インストールが完了したら、ここに戻ってストアで {{app}} を開いてください。",
+      "ストアの {{app}} のページで「入手」を選び、インストールします。",
+    openApp: "Agent-Native で {{app}} を開く",
     otherDownloads: "その他のダウンロード",
     chooseMac:
       "Mac の Apple メニューから「この Mac について」を選ぶと、チップを確認できます。",

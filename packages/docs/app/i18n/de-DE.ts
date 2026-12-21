@@ -3155,14 +3155,20 @@ const deDE = {
     describeMod:
       "Beschreibe deinem Agenten die Änderung und teste sie vor dem Speichern.",
     openMods: "Mods öffnen",
-    setupApp: "{{app}} einrichten",
+    setupApp: "{{app}} nach deinem Geschmack",
     setupIntro:
-      "Agent-Native installiert {{app}} und lässt dich die App anpassen.",
+      "Füge neue Funktionen hinzu und passe {{app}} an deine Arbeitsweise an.",
+    getVia: "Über Agent-Native laden",
+    standard: "Lieber die Standardversion?",
+    downloadFrom: "Von {{host}} herunterladen",
+    openListing: "{{app}} im Store ansehen",
+    backHere: "Komm dann hierher zurück.",
     chooseInstaller: "Installationsprogramm wählen",
     openInstaller: "Agent-Native installieren",
     continueApp: "Mit {{app}} fortfahren",
     returnHere:
-      "Komm nach der Installation hierher zurück, um {{app}} im Store zu öffnen.",
+      "Wähle im Store auf der Seite von {{app}} „Laden“, um die App zu installieren.",
+    openApp: "{{app}} in Agent-Native öffnen",
     otherDownloads: "Weitere Downloads",
     chooseMac:
       "Öffne auf deinem Mac das Apple-Menü und wähle „Über diesen Mac“, um zu sehen, welchen Chip du hast.",

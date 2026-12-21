@@ -3098,13 +3098,18 @@ const enUS = {
     describeMod:
       "Describe the change to your agent. Try it before you keep it.",
     openMods: "Open Mods",
-    setupApp: "Set up {{app}}",
-    setupIntro: "Agent-Native installs {{app}} and lets you customize it.",
+    setupApp: "{{app}}, your way",
+    setupIntro: "Add new features and tailor {{app}} to how you work.",
+    getVia: "Get via Agent-Native",
+    standard: "Prefer the standard version?",
+    downloadFrom: "Download from {{host}}",
+    openListing: "Open {{app}}’s listing",
+    backHere: "Then come back here.",
     chooseInstaller: "Choose an installer",
     openInstaller: "Install Agent-Native",
     continueApp: "Continue with {{app}}",
-    returnHere:
-      "Once it’s installed, come back here to open {{app}} in the Store.",
+    returnHere: "Choose Get on the {{app}} Store page to install it.",
+    openApp: "Open {{app}} in Agent-Native",
     otherDownloads: "Other downloads",
     chooseMac:
       "On your Mac, open the Apple menu and choose About This Mac to check your chip.",

@@ -3136,13 +3136,20 @@ const ptBR = {
       "Abra Mods, escolha “Criar um mod” e selecione um aplicativo compatível.",
     describeMod: "Descreva a alteração ao seu agente e teste antes de salvar.",
     openMods: "Abrir Mods",
-    setupApp: "Configurar {{app}}",
+    setupApp: "{{app}} do seu jeito",
     setupIntro:
-      "O Agent-Native instala {{app}} e permite que você personalize o app.",
+      "Adicione recursos e adapte o {{app}} à sua forma de trabalhar.",
+    getVia: "Obter via Agent-Native",
+    standard: "Prefere a versão padrão?",
+    downloadFrom: "Baixar de {{host}}",
+    openListing: "Ver {{app}} na loja",
+    backHere: "Depois, volte aqui.",
     chooseInstaller: "Escolha um instalador",
     openInstaller: "Instalar o Agent-Native",
     continueApp: "Continuar com {{app}}",
-    returnHere: "Após a instalação, volte aqui para abrir {{app}} na loja.",
+    returnHere:
+      "Na página do {{app}} na loja, selecione “Obter” para instalar o app.",
+    openApp: "Abrir {{app}} no Agent-Native",
     otherDownloads: "Outros downloads",
     chooseMac:
       "Para ver qual é o chip do seu Mac, abra o menu Apple e escolha “Sobre Este Mac”.",
