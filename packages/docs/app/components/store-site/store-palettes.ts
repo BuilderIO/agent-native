@@ -205,15 +205,14 @@ export function themedTiles<T extends { id: string; app?: string }>(
       );
       const choices = regular.length ? regular : pool;
       const swatch =
-        reserved[index] ?? choices[hash % choices.length] ?? palette.blue;
+        reserved[index] ?? choices.at(hash % choices.length) ?? palette.blue;
       used.add(swatch.family);
       const candidate = finishes[hash % finishes.length];
       const finish =
         illustrations[item.id] ??
         (candidate === last?.finish
           ? finishes[(hash + 1) % finishes.length]
-          : candidate) ??
-        "aurora";
+          : candidate);
       const theme = { ...swatch, finish };
       tiles.push({ item, theme });
       current.push(theme);
