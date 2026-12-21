@@ -227,6 +227,25 @@ it("checks photocraft community evidence", async () => {
   ).toBeTruthy();
 });
 
+it("keeps two-editor text navigation out of other editor comparisons", async () => {
+  const { EditorTiming } = await import("./store-editor-timing");
+  const view = render(<EditorTiming />);
+  for (const [task, vs, zed] of [
+    ["Find a unique match", "272.89 ms", "267.35 ms"],
+    ["Go to line 16,001", "388.65 ms", "412.68 ms"],
+  ] as const) {
+    const chart = within(view.getByRole("group", { name: task }));
+    expect(chart.getByText(vs).parentElement).toBe(
+      chart.getByText("VS Code").parentElement,
+    );
+    expect(chart.getByText(zed).parentElement).toBe(
+      chart.getByText("Zed").parentElement,
+    );
+  }
+  view.rerender(<EditorTiming app="Lapce" />);
+  expect(view.queryByRole("group", { name: "Find a unique match" })).toBeNull();
+});
+
 // oracle-change: The shared save workload replaced mismatched launch and file-open endpoints.
 it("pairs each editor with its median save time after the warmup", async () => {
   const { EditorTiming } = await import("./store-editor-timing");
@@ -294,7 +313,8 @@ it("shows the three-trial M2 edit medians separately from M4 saves", async () =>
   expect(view.container.textContent).not.toMatch(
     /VS Code \(OSS\)|868\.06 ms|2\.14 ms/,
   );
-  expect(view.getAllByRole("group", { name: /.+/ })).toHaveLength(4);
+  // oracle-change: Find and Go to Line add two desktop groups alongside edit, save and the two extension commands.
+  expect(view.getAllByRole("group", { name: /.+/ })).toHaveLength(6);
   expect(
     view.getByRole("group", { name: "Open a 50 MiB text file" }).textContent,
   ).toContain("416.46 ms");

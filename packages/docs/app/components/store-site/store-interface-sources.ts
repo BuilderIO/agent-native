@@ -12,6 +12,14 @@ export const publisherScreens: Partial<
     }
   >
 > = {
+  "ableton-live": {
+    app: "Ableton Live",
+    src: "/store-preview/interfaces/ableton-live-12.4-session-view.png",
+    // Documentation only. Omit hero dimensions to keep the press image out of the decorative stack.
+    caption: // i18n-ignore: Credited English-edition interface caption.
+      "In Session View, the scene controls on the right launch a whole row of clips. Image from Ableton’s Live 12.4 press kit. Ableton AG has not authorized, sponsored or approved this independent guide. Ableton and Live are trademarks of Ableton AG.",
+    source: "https://www.ableton.com/en/press/",
+  },
   "vs-code": {
     app: "VS Code",
     src: "/store-preview/interfaces/devui-vs-code.png",

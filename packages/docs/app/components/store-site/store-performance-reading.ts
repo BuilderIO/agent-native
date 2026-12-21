@@ -86,6 +86,32 @@ export function performanceReading(
   return undefined;
 }
 
+// Separate two-app study. Only the four-way launch and edit trials feed studyRatio.
+export const textNavigation = {
+  title: "Finding text and jumping to a line", // i18n-ignore: English research article.
+  summary: // i18n-ignore: English research article.
+    "We used the same 20,001-line text file in VS Code 1.106.2 and Zed 0.174.6 on an M2 Pro. Zed reached the search match first in three of four pairs. VS Code reached line 16,001 first in three of four. Only four of 24 pairs passed the resource checks. The times include paced typing and screen capture. We left this two-editor test out of the grade.",
+  names: ["VS Code", "Zed"],
+  rows: [
+    {
+      label: "Find a unique match", // i18n-ignore: English study task.
+      values: [
+        medianMs([272.901, 289.895, 272.88, 263.998]),
+        medianMs([273.187, 273.91, 261.506, 259.297]),
+      ],
+    },
+    {
+      label: "Go to line 16,001", // i18n-ignore: English study task.
+      values: [
+        medianMs([378.581, 387.676, 389.617, 394.699]),
+        medianMs([456.638, 385.137, 393.856, 431.501]),
+      ],
+    },
+  ],
+  source: "fieldwork/dev/README.md#plain-text-navigation",
+  link: "Plain-text trials",
+};
+
 export const desktopEditors = (
   ["VS Code", "Lapce", "CodeEdit", "Zed"] as const
 ).map((name) => {
@@ -99,6 +125,8 @@ export const desktopEditors = (
     high: medianMs(runs.map((run) => run.high)),
   };
 });
+
+export const extensionHeading = "VS Code extension commands"; // i18n-ignore: English research article.
 
 export function largeEditorTask() {
   const row = desktop.medians.find((item) => item.MiB === 50);

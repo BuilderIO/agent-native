@@ -6,7 +6,12 @@ import { EditorLabel } from "./store-editor-label";
 import { EditorOpen } from "./store-editor-open";
 import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
-import { desktopEditors, largeEditorTask } from "./store-performance-reading";
+import {
+  desktopEditors,
+  largeEditorTask,
+  extensionHeading,
+  textNavigation,
+} from "./store-performance-reading";
 import { evidenceUrl } from "./store-photo-report-data";
 
 type Row = { task: string; values: number[]; image?: string; names?: string[] };
@@ -181,6 +186,26 @@ export function EditorTiming({
       />
       {!app && (
         <>
+          <h3 className="mt-6 text-lg font-medium">{textNavigation.title}</h3>
+          <p className="my-3 text-sm leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
+            {textNavigation.summary}{" "}
+            <a
+              className="underline underline-offset-4"
+              href={evidenceUrl.replace("README.md", textNavigation.source)}
+            >
+              {textNavigation.link}
+            </a>
+          </p>
+          {textNavigation.rows.map(({ label, values }) => (
+            <SpeedRow
+              key={label}
+              label={label}
+              names={textNavigation.names}
+              values={values}
+              note="Median of four pairs"
+            />
+          ))}
+          <h3 className="mt-6 text-lg font-medium">{extensionHeading}</h3>
           <SpeedRow
             label={article.openLarge}
             note={article.command}

@@ -1,5 +1,7 @@
 # Editing a coastal bird survey
 
+These notes include earlier browser and mixed-edition studies. For the [performance grade](../../README.md#reading-the-alternatives-scorecards) in the Google Sheets guide, we use only the matched Google Sheets and Univer Sheets tasks on the same class list. We jumped to E28 and selected A2 through A31. The Microsoft Office browser runs do not count toward desktop grades.
+
 On December 19, 2026, we ran four trials per editor on an Apple M5 Pro using macOS 27.2 (26B123), Chrome 159.0.8154.110 in headless mode, Playwright 1.66.1, Node 24.14.0 and Poppler 26.10.0. The files describe a fictional survey. The measurements cover scripted workflows in a browser. They include input delays, browser automation and time spent waiting for the interface. They do not measure app launch or isolated computation.
 
 **The M5 was shared.** Other jobs were active, including model training. The fourth trial overlapped part of the preceding batch. These short runs show whether an example worked under those conditions. They cannot establish which product is faster. This batch did not measure Microsoft Office, Acrobat or Pitch. We tested [Google](#google-docs-and-google-sheets) and [Microsoft](#microsoft-365-for-the-web) web editors separately on an M4.
@@ -159,7 +161,7 @@ We alternated the [Pitch Team Bulletin](https://pitch.com/embed/ac0e268f-890a-45
 
 The initial viewer runs used different content. Pitch took 27, 9.8, 6.1, 6.9, 6.5 and 16.1 ms forward, and 17.5, 8.1, 6.6, 9.1, 6.5 and 10.2 ms back. Open Slide took 55.99, 51.6, 68.34, 54.29, 66.50 and 57.43 ms forward, and 53.38, 67.13, 62.06, 56.92, 64.08 and 66.78 ms back. These initial results are ungraded.
 
-For the [scored navigation runs](shared.json) we recreated Team Bulletin locally in Open Slide and verified the text of all 24 slides after reloading. We used native shapes to approximate the first two slides’ layout and artwork. The same marker checks covered the same slide numbers in both viewers. Six alternating pairs passed after warmup. We excluded one interrupted attempt. Fonts, artwork and delivery still differed, so this comparison applies only to the two navigation actions.
+For the [follow-up navigation runs](shared.json) we recreated Team Bulletin locally in Open Slide and verified the text of all 24 slides after reloading. We used native shapes to approximate the first two slides’ layout and artwork. The same marker checks covered the same slide numbers in both viewers. Six alternating pairs passed after warmup. We excluded one interrupted attempt. Pitch ran in an embedded viewer. Fonts, artwork and delivery differed between the two copies, so we excluded both actions from the grade.
 
 ### PDF page rotation
 

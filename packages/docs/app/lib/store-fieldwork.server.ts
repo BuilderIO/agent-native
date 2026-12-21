@@ -2978,9 +2978,9 @@ const reports: Partial<Record<string, Report>> = {
           name: "Search across accounts",
           id: "search-across-accounts",
           values: ["unknown", "verified"],
-          note: "Gmail documents search operators within a mailbox. Agent-Native Mail searches every connected inbox in one query.",
+          note: "Google shows how to switch accounts in Gmail. We couldn’t verify a single search across separate accounts on the web. Agent-Native Mail searches all connected inboxes at once.",
           sources: [
-            "https://support.google.com/mail/answer/7190?hl=en",
+            "https://support.google.com/accounts/answer/1721977?hl=en",
             "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
           ],
         },
@@ -6886,11 +6886,11 @@ const reports: Partial<Record<string, Report>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [13, 12, 13],
+            counts: [13, 15, 13],
           },
         ],
         takeaway:
-          "Users said **keyboard shortcuts** helped them clear busy inboxes quickly. Some canceled over the price or missed being able to see multiple accounts in one inbox.",
+          "Users said **keyboard shortcuts** helped them clear busy inboxes quickly. One reviewer liked the app after a month but couldn’t justify paying for the whole team. Others missed seeing multiple accounts in one inbox.",
         href: "superhuman.md",
       },
     ],
@@ -7566,8 +7566,8 @@ const reports: Partial<Record<string, Report>> = {
           name: "Shared drafts",
           id: "shared-drafts",
           values: ["unknown", "verified"],
-          note: "StackEdit can merge simultaneous edits in a synced workspace. Check your collaboration workflow before moving to local Typora files.",
-          sources: ["https://typora.io/", "https://stackedit.io/"],
+          note: "StackEdit merges simultaneous edits in a shared workspace. Typora recommends syncing Markdown files through services like Dropbox. We couldn’t verify automatic merging in Typora.",
+          sources: ["https://support.typora.io/Sync/", "https://stackedit.io/"],
         },
       ],
     },
