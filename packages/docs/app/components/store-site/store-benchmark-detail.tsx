@@ -15,8 +15,11 @@ import { CodingComparison } from "./store-coding-comparison";
 import { appScreenshots, storeApps } from "./store-content";
 import { DesignBenchmark } from "./store-design-benchmark";
 import { Development } from "./store-development-chart";
-import { DiagramPerformance } from "./store-diagram-timing";
-import { EditorTiming, ImportTiming, PhotoTiming } from "./store-editor-timing";
+import {
+  DesignSamples,
+  EditorTiming,
+  PhotoSamples,
+} from "./store-editor-timing";
 import { ExtensionCatalog } from "./store-extension-catalog";
 import { FieldFeedback, WorkflowTrial } from "./store-fieldwork";
 import { DecoderTiming, PsdFidelity } from "./store-file-fidelity";
@@ -52,9 +55,10 @@ const copy = {
 
 function Decoder() {
   return (
-    <section id="performance" className={section}>
+    <section id="file-compatibility" className={section}>
       <h2 className={heading}>{copy.decoder}</h2>
       <p className={muted}>{copy.decoderScope}</p>
+      <DecoderTiming />
       <p className="text-xl font-medium tabular-nums">
         {decoder.ok}/{decoder.files} {copy.decoded}
       </p>
@@ -70,7 +74,6 @@ function Decoder() {
           />
         ))}
       </div>
-      <DecoderTiming />
     </section>
   );
 }
@@ -124,15 +127,8 @@ function PairResults({
           </Link>
         </p>
       </section>
-      {row.id === "photocraft" && <PhotoTiming score={row.performance} />}
-      {row.slug === "miro" && (
-        <DiagramPerformance app={row.app} score={row.performance} />
-      )}
-      {row.slug === "vs-code" && (
+      {row.slug === "vs-code" && row.performance !== null && (
         <EditorTiming score={row.performance} app={row.app} />
-      )}
-      {row.slug === "figma" && (
-        <ImportTiming score={row.performance} app={row.app} />
       )}
       {trial && (
         <WorkflowTrial
@@ -148,9 +144,19 @@ function PairResults({
         showIntro={false}
         score={score.values[0] ?? null}
       />
-      {row.id === "photocraft" && <PsdFidelity study />}
+      {row.id === "photocraft" && (
+        <>
+          <PsdFidelity study />
+          <PhotoSamples />
+        </>
+      )}
       {row.id === "code-server" && <ExtensionCatalog />}
-      {row.slug === "figma" && <DesignBenchmark editor={row.app} />}
+      {row.slug === "figma" && (
+        <>
+          <DesignBenchmark editor={row.app} />
+          <DesignSamples app={row.app} />
+        </>
+      )}
       {row.id === "compositor" && <Decoder />}
       {row.category === "office" && <OfficeFiles slug={row.slug} />}
       {feedback.length > 0 && <FieldFeedback benchmark feedback={feedback} />}

@@ -179,15 +179,10 @@ export function GroupQuickReview({
     ).length;
     return count ? [name + " " + count] : [];
   });
-  const speed = speedRatios(group.apps, fieldwork?.trial).map((ratio) =>
+  const speed = speedRatios(group.apps, fieldwork?.trial, slug).map((ratio) =>
     ratio === null ? null : 100 / ratio,
   );
-  const performance =
-    fieldwork?.trial ||
-    slug === "photoshop" ||
-    slug === "figma" ||
-    slug === "miro" ||
-    slug === "vs-code";
+  const graded = speed.some((score) => score !== null);
   return (
     <section aria-label={article.overview} className="min-w-0">
       <div className="mb-4 relative">
@@ -251,15 +246,9 @@ export function GroupQuickReview({
                 {article.unverified} {unverified.join(" · ")}
               </p>
             )}
-            <p>
-              {slug === "photoshop"
-                ? article.psdSpeed
-                : slug === "figma"
-                  ? article.figmaSpeed
-                  : slug === "vs-code"
-                    ? article.editorSpeed
-                    : article.speed}
-            </p>
+            {graded && (
+              <p>{slug === "vs-code" ? article.editorSpeed : article.speed}</p>
+            )}
             <p>{article.sentimentRule}</p>
             <p>{article.customRule}</p>
             <p>
@@ -318,7 +307,7 @@ export function GroupQuickReview({
           const custom = customGrade(name),
             timing = speed[i];
           const reading =
-            !timing && performance
+            !timing && fieldwork?.trial
               ? performanceReading(name, fieldwork?.trial)
               : undefined;
           return (
@@ -370,13 +359,7 @@ export function GroupQuickReview({
               )}
               <Metric
                 label={article.performance}
-                href={
-                  slug === "photoshop" && name === "Compositor"
-                    ? "#psd-reader"
-                    : performance
-                      ? "#performance"
-                      : undefined
-                }
+                href={timing != null || reading ? "#performance" : undefined}
               >
                 {timing != null ? (
                   <Grade value={timing} />
@@ -447,12 +430,8 @@ const article = {
     "Customization · A for editable app source, B for extensions, scripting or APIs, C for documented settings or templates. Mods let you change a workflow without rebuilding the app.",
   sentimentRule:
     "Sentiment · Positive reports earn one point and mixed reports earn half. We exclude support forums and require at least 20 other reports and at least half the sample from outside support forums. A dash means there’s too little evidence to grade.",
-  figmaSpeed:
-    "Performance · We grade four frame exports across all three editors. Differences in hosting, file detection and compression affect the times.",
   editorSpeed:
-    "Performance · Desktop scores use the first captured readable text and visible edit. VS Code (OSS) uses the visible edit, a 10 MiB save and two 50 MiB commands against VS Code.",
-  psdSpeed:
-    "Performance · We grade PNG and JPEG saves to disk. Compression settings differed. Opening, redraw and standalone decoder times are separate.",
+    "Performance · We compare four desktop editors on the first capture with readable text and the first visible edit. We leave the separate save and extension tests out of the grade.",
   speed:
     "Performance · We grade at least two shared tasks with three or more runs each. We divide 100 by the median slowdown relative to each task’s fastest time.",
   observations: "View timings",

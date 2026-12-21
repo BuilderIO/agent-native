@@ -1,21 +1,12 @@
 import { IconChevronDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
-import visible from "../../../scripts/store-evidence/editors/m2/medians.json";
-import saves from "../../../scripts/store-evidence/editors/save/results.json";
-import cli from "../../../scripts/store-evidence/fig-import/cli.json";
-import designImports from "../../../scripts/store-evidence/fig-import/results.json";
-import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
-import photoshop from "../../../scripts/store-evidence/photocraft/photoshop/results.json";
-import photo from "../../../scripts/store-evidence/photocraft/results.json";
-import large from "../../../scripts/store-evidence/psd-import/large.json";
-import workflow from "../../../scripts/store-evidence/psd-import/workflow/summary.json";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
 import { EditorOpen } from "./store-editor-open";
 import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
-import { largeEditorTasks, medianMs } from "./store-performance-reading";
+import { desktopEditors, largeEditorTask } from "./store-performance-reading";
 import { evidenceUrl } from "./store-photo-report-data";
 
 type Row = { task: string; values: number[]; image?: string; names?: string[] };
@@ -147,22 +138,16 @@ export function EditorTiming({
   app,
   score,
 }: { app?: string; score?: number | null } = {}) {
-  const allNames = ["VS Code", "VS Code (OSS)", "Lapce", "CodeEdit", "Zed"];
-  const names = app ? ["VS Code", app] : allNames;
-  const values = ({ VS, OSS, Lapce, CodeEdit, Zed }: typeof visible) =>
-    [VS, OSS, Lapce, CodeEdit, Zed].filter((_, index) =>
-      names.includes(allNames[index] ?? ""),
-    );
+  if (app && !desktopEditors.some((editor) => editor.name === app)) return null;
+  const editors = desktopEditors.filter(
+    ({ name }) => !app || name === "VS Code" || name === app,
+  );
+  const names = editors.map(({ name }) => name);
+  const large = largeEditorTask();
   return (
     <TimingSection
       score={score}
-      summary={
-        app === "VS Code (OSS)"
-          ? article.browserSummary
-          : app
-            ? article.pairSummary
-            : article.editorSummary
-      }
+      summary={app ? article.pairSummary : article.editorSummary}
       method={evidenceUrl.replace("/README.md", "/editors/save/README.md")}
       more={
         <>
@@ -181,32 +166,32 @@ export function EditorTiming({
         </>
       }
     >
-      {app !== "VS Code (OSS)" && <EditorOpen />}
+      <EditorOpen />
       <SpeedRow
         label={article.visibleEdit}
         note={article.visibleScale}
         names={names}
-        values={values(visible)}
+        values={editors.map(({ edit }) => edit)}
       />
       <SpeedRow
         label={article.editAndSave}
         note={article.saveScale}
         names={names}
-        values={values(saves.medians)}
+        values={editors.map(({ save }) => save)}
       />
-      {(!app || app === "VS Code (OSS)") && (
+      {!app && (
         <>
           <SpeedRow
             label={article.openLarge}
             note={article.command}
-            names={["VS Code", "VS Code (OSS)"]}
-            values={largeEditorTasks.map((r) => r.openMs)}
+            names={["VS Code"]}
+            values={[large.openMs]}
           />
           <SpeedRow
             label={article.editLarge}
             note={article.command}
-            names={["VS Code", "VS Code (OSS)"]}
-            values={largeEditorTasks.map((r) => r.insertMs)}
+            names={["VS Code"]}
+            values={[large.insertMs]}
           />
           <p className="my-4 text-sm text-[var(--b-text-secondary)]">
             {article.commandNote}{" "}
@@ -238,7 +223,6 @@ function SpeedRow({
 }) {
   const colors: Record<string, string> = {
     "VS Code": "bg-sky-300",
-    "VS Code (OSS)": "bg-violet-300",
     Zed: "bg-amber-200",
     CodeEdit: "bg-emerald-300",
     Lapce: "bg-rose-300",
@@ -282,249 +266,136 @@ function SpeedRow({
   );
 }
 
-export const photoTasks = [
-  {
-    task: "Complete edit",
-    values: [workflow.photocraft.medianMs, workflow.photoshop.medianMs],
-  },
-  {
-    task: "Open the 145 MiB PSD",
-    values: [large.photocraft.openMs, large.photoshop.openMs],
-  },
-  {
-    task: "Invert one layer",
-    values: [large.photocraft.invertMs, large.photoshop.invertMs],
-  },
-  {
-    task: "Export PNG",
-    values: [large.photocraft.pngMs, large.photoshop.pngMs],
-  },
-  {
-    task: "Export JPEG",
-    values: [large.photocraft.jpegMs, large.photoshop.jpegMs],
-  },
-];
+// These checks describe what survived an edit or import. The original studies
+// used browser builds, so their timings stay in the source records.
+export const sampleFindings = {
+  boards:
+    "Miro, Excalidraw and Mermaid each restored the diagram’s original position in all six trials. Zooming in and back out restored the original size in all three editors.",
+  photo:
+    "PhotoCraft and Photoshop both saved the inverted layer in the 145 MiB mountain photo. Their PNGs differed by at most two levels per color channel.",
+  poster:
+    "Both editors opened the five layers of the Riviera poster. The title is an image, so changing the wording means replacing the lettering.",
+  decoder:
+    "Compositor’s standalone PSD reader decoded 23 of 26 files. It rejected all three 32-bit files. We didn’t test display or editing in the app.",
+  figcraft:
+    "The FigCraft browser editor couldn’t open the 85.7 MB Nuxt UI design kit.",
+  pencil:
+    "We stopped the OpenPencil core reader before it finished importing the 85.7 MB Nuxt UI design kit.",
+  cli: "All 24 edits made with the FigCraft command line reopened successfully. Each saved file contained the new rectangle.",
+};
 
-export function PhotoTiming({ score }: { score?: number | null } = {}) {
-  const seconds = (ms: number) => (ms / 1000).toFixed(2);
+export function PhotoSamples({
+  showDecoder = false,
+}: {
+  showDecoder?: boolean;
+}) {
   return (
-    <TimingSection
-      score={score}
-      summary={`**Photoshop for Mac finished faster** on this 145 MiB PSD. Opening the file, inverting a layer and exporting a PNG took **${seconds(workflow.photoshop.medianMs)} s** in Photoshop and **${seconds(workflow.photocraft.medianMs)} s** in PhotoCraft web. Only the browser test waited for a redraw. Only the PNG and JPEG saves to disk count toward the performance grade. Both used each editor’s own compression settings.`}
-      method={evidenceUrl.replace("/README.md", "/psd-import/README.md")}
-      more={
-        <div className="mb-5">
-          <p className="lg:max-w-[75%]">
-            {article.psdSetup}{" "}
-            <a
-              className="underline"
-              href="https://www.pexels.com/photo/417173/"
-            >
-              mountain photo
-            </a>
-            {article.psdRepeat}{" "}
-            <a
-              className="underline"
-              href={evidenceUrl.replace(
-                "/README.md",
-                "/psd-import/workflow/README.md",
-              )}
-            >
-              complete edit
-            </a>
-            {article.psdResults}
-          </p>
-          <p>
-            {article.redraw}{" "}
-            <a
-              className="underline!"
-              href={evidenceUrl.replace(
-                "/README.md",
-                "/psd-import/refresh-adobe.tsv",
-              )}
-            >
-              {article.readings}
-            </a>
-          </p>
-          <h3 className="text-base">{article.posterHeading}</h3>
-          <div className="grid gap-4 md:grid-cols-2">
-            {[
-              ["PhotoCraft", "editor"],
-              ["Photoshop", "photoshop"],
-            ].map(([app, file]) => (
-              <figure key={file} className="m-0">
-                <a href={"/store-preview/samples/riviera-" + file + ".webp"}>
-                  <img
-                    decoding="async"
-                    loading="lazy"
-                    className="aspect-video w-full object-contain"
-                    src={"/store-preview/samples/riviera-" + file + ".webp"}
-                    alt={"Riviera poster and its layers in " + app}
-                  />
-                </a>
-                <figcaption>{app}</figcaption>
-              </figure>
-            ))}
-          </div>
-          <p className="lg:max-w-[75%]">
-            {article.opened}{" "}
-            <a className="underline" href="/store-preview/samples/riviera.psd">
-              {article.samePsd}
-            </a>{" "}
-            {article.posterMethod}{" "}
-            <a
-              className="underline"
-              href={evidenceUrl.replace("/README.md", "/photocraft/README.md")}
-            >
-              poster results
-            </a>{" "}
-            include the warm-up and the excluded drag-and-drop test.
-          </p>
-        </div>
-      }
-    >
-      <div id="psd-workflow" className="scroll-mt-36">
-        <TimingChart
-          names={["PhotoCraft web", "Photoshop desktop"]}
-          rows={photoTasks}
+    <details className="group border-t border-[var(--b-border-subtle)]">
+      <summary className="flex cursor-pointer list-none items-center gap-2 py-4 [&::-webkit-details-marker]:hidden">
+        {article.posterHeading}
+        <IconChevronDown
+          size={17}
+          aria-hidden
+          className="group-open:rotate-180"
         />
+      </summary>
+      <div className="grid gap-4 md:grid-cols-2">
+        {[
+          ["PhotoCraft", "editor"],
+          ["Photoshop", "photoshop"],
+        ].map(([app, file]) => (
+          <figure key={file} className="m-0">
+            <a href={"/store-preview/samples/riviera-" + file + ".webp"}>
+              <img
+                decoding="async"
+                loading="lazy"
+                className="aspect-video w-full object-contain"
+                src={"/store-preview/samples/riviera-" + file + ".webp"}
+                alt={"Riviera poster and its layers in " + app}
+              />
+            </a>
+            <figcaption>{app}</figcaption>
+          </figure>
+        ))}
       </div>
-      <p className="my-4 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
-        {article.stepTiming}{" "}
-        <span className="text-[var(--b-text-primary)]">
-          {Number(photo.medianMs.toFixed(2))} ms
-        </span>{" "}
-        {article.photoshopTime}{" "}
-        <span className="text-[var(--b-text-primary)]">
-          {Number(photoshop.medianMs.toFixed(2))} ms
-        </span>
-        .
+      <p className="lg:max-w-[75%]">
+        {sampleFindings.poster}{" "}
+        <a className="underline" href="/store-preview/samples/riviera.psd">
+          {article.samePsd}
+        </a>
+        {" · "}
+        <a
+          className="underline"
+          href={evidenceUrl.replace("/README.md", "/photocraft/README.md")}
+        >
+          {article.posterSource}
+        </a>
       </p>
-    </TimingSection>
+      <p className="lg:max-w-[75%]">
+        {sampleFindings.photo}{" "}
+        <a
+          className="underline"
+          href={evidenceUrl.replace(
+            "/README.md",
+            "/psd-import/workflow/README.md",
+          )}
+        >
+          {article.photoSource}
+        </a>
+      </p>
+      {showDecoder && (
+        <p className="lg:max-w-[75%]">
+          {sampleFindings.decoder}{" "}
+          <a
+            className="underline"
+            href={evidenceUrl.replace(
+              "/README.md",
+              "/psd-import/compositor/README.md",
+            )}
+          >
+            {article.decoderSource}
+          </a>
+        </p>
+      )}
+    </details>
   );
 }
 
-export function ImportTiming({
-  app,
-  score,
-}: { app?: string; score?: number | null } = {}) {
-  const readers = (["FigCraft", "OpenPencil"] as const).filter(
-    (name) => !app || app === name,
-  );
-  const imports = designImports.files.map(({ name, bytes, trials }) => ({
-    task: name + " · " + Math.round(bytes / 1000) + " kB",
-    names: readers,
-    values: readers.map((reader) => {
-      const times = trials
-        .filter((t) => t.i > 0)
-        .map((t) => t[reader].ms)
-        .sort((a, b) => a - b);
-      const left = measurement(
-        times.at(Math.floor((times.length - 1) / 2)),
-        name,
-      );
-      const right = measurement(times.at(Math.floor(times.length / 2)), name);
-      return (left + right) / 2;
-    }),
-  }));
-  const names = app ? ["Figma", app] : ["Figma", "FigCraft", "OpenPencil"];
-  const rows = ["SVG", "PDF", "PNG", "JPEG"].map((format) => ({
-    task: article.export + " " + format,
-    values: names.map((app) =>
-      measurement(
-        designExports.series.find(
-          (row) => row.app === app && row.format === format,
-        )?.medianMs,
-        app + " " + format,
-      ),
-    ),
-  }));
+export function BoardSamples() {
   return (
-    <TimingSection
-      score={score}
-      summary={app ? article.importPair : article.exportSummary}
-      method={evidenceUrl.replace("/README.md", "/figexports/README.md")}
-      more={
-        <div className="max-w-[76ch] space-y-3 text-sm leading-relaxed text-[var(--b-text-secondary)]">
-          <p>
-            {app === "FigCraft"
-              ? article.figcraftImport
-              : app === "OpenPencil"
-                ? article.pencilImport
-                : article.readers}{" "}
-            <a
-              className="underline! underline-offset-4"
-              href={evidenceUrl.replace("/README.md", "/fig-import/README.md")}
-            >
-              {article.importSource}
-            </a>
-          </p>
-          <p>{article.exportMethod}</p>
-        </div>
-      }
-    >
-      <TimingChart names={names} rows={rows} />
-      <details className="group border-t border-[var(--b-border-subtle)]">
-        <summary className="flex cursor-pointer list-none items-center gap-2 py-4 text-sm [&::-webkit-details-marker]:hidden">
-          {article.allSizes}
-          <IconChevronDown
-            size={17}
-            aria-hidden
-            className="group-open:rotate-180"
-          />
-        </summary>
-        <p className="mb-4 max-w-[78ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
-          {article.importGap}{" "}
-          <a
-            className="underline! underline-offset-4"
-            href={evidenceUrl.replace(
-              "/README.md",
-              "/storefront/figma/README.md",
-            )}
-          >
-            {article.figmaHandoff}
-          </a>
-        </p>
-        <TimingChart names={names} rows={imports} />
-        <p className="my-4 max-w-[78ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
-          {app !== "OpenPencil" && article.largeFigCraft}{" "}
-          {app !== "FigCraft" && article.largePencil}
-        </p>
-        {app !== "OpenPencil" && (
-          <>
-            <h3 className="my-3 text-lg font-medium">{article.cli}</h3>
-            <p className="text-sm text-[var(--b-text-secondary)]">
-              {article.cliMethod}
-            </p>
-            <dl className="m-0">
-              {cli.map((item) => (
-                <div
-                  key={item.name}
-                  className="grid gap-1 border-t border-[var(--b-border-subtle)] py-3 sm:grid-cols-[1fr_auto]"
-                >
-                  <dt>{item.name}</dt>
-                  <dd className="m-0 text-sm tabular-nums">
-                    {Number(medianMs(item.render).toFixed(2))}{" "}
-                    {article.cliRender} ·{" "}
-                    {Number(medianMs(item.save).toFixed(2))} {article.cliSave}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </>
+    <p className="lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]">
+      {sampleFindings.boards}{" "}
+      <a
+        className="underline"
+        href={evidenceUrl.replace(
+          "/README.md",
+          "/fieldwork/boards/README.md#diagram-navigation",
         )}
-      </details>
-    </TimingSection>
+      >
+        {article.boardSource}
+      </a>
+    </p>
+  );
+}
+
+export function DesignSamples({ app }: { app?: string }) {
+  return (
+    <p className="lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]">
+      {app !== "OpenPencil" && sampleFindings.figcraft}{" "}
+      {app !== "FigCraft" && sampleFindings.pencil}{" "}
+      {app !== "OpenPencil" && sampleFindings.cli}{" "}
+      <a
+        className="underline"
+        href={evidenceUrl.replace("/README.md", "/fig-import/README.md")}
+      >
+        {article.importSource}
+      </a>
+    </p>
   );
 }
 
 // Editorial content for the English comparison edition.
 const article = {
-  cli: "FigCraft command line",
-  cliMethod:
-    "Medians of six runs on a shared M5 Pro, including startup. Rendering reads a Figma file and writes a PNG. Editing adds a rectangle to a converted document and saves it in FigCraft’s native format. All 24 edits reopened successfully.",
-  cliRender: "ms to render",
-  cliSave: "ms to edit and save",
   median: "Median time · Lower is faster",
   performance: "Performance comparison",
   setup: "Test setup, code and results",
@@ -532,56 +403,27 @@ const article = {
   editLarge: "Insert a character in 50 MiB",
   command: "Extension command · M4 Max",
   commandNote:
-    "The same extension opened a local file five times and inserted 55 characters in each editor. The timer stopped when the command finished, before checking the screen.",
+    "In a separate test, a VS Code extension opened a local file five times and inserted 55 characters in total. The timer stopped when the command finished, before checking the screen.",
   commandSource: "Large-file trials",
-  browserSummary:
-    "The grade combines the first visible edit on an M2 Pro with three extension commands on an M4 Max. The same extension ran in desktop VS Code and in a browser connected to code-server.",
   pairSummary:
     "The grade compares four desktop editors on an M2 Pro using the first capture with readable text and the first visible edit. Save times used different input methods, so they are shown separately.",
   editorSummary:
-    "In four editors, we saw the **first typed character within 67 ms** in the median trial. CodeEdit took 131 ms. The character could appear between screenshots, so close results are hard to distinguish. The separate save test used a larger file on a different Mac.",
+    "In three desktop editors, we saw the **first typed character within 67 ms** in the median trial. CodeEdit took 131 ms. The character could appear between screenshots, so close results are hard to distinguish. The separate save test used a larger file on a different Mac.",
   visibleEdit: "First visible edit",
   visibleScale: "1.8 MiB YAML · Median on M2 Pro",
   visibleMethod:
-    "We sent an x to the start of an open file and timed the first screenshot showing it. Each median covers three runs and includes capture time. VS Code (OSS) ran in Chrome through a local code-server.",
+    "We sent an x to the start of an open file and timed the first screenshot showing it. Each median covers three runs and includes capture time.",
   visibleSource: "See the paired screenshots and edit timings",
   editAndSave: "Edit and save",
   saveScale: "10 MiB text · Median on M4 Max",
   saveMethod:
-    "We sent keyboard shortcuts to Lapce, CodeEdit and Zed. An extension sent commands to VS Code and VS Code (OSS), which ran locally in a browser. Each time, we added a letter, waited 5 ms and requested a save. We stopped the clock when the file grew, then checked every byte. We used the middle of 11 runs per editor after a warm-up on a shared Mac.",
-  psdSetup: "We used an M4 Max and a 145 MiB PSD built from a",
-  psdRepeat: ". After a warm-up, we took the median of five runs. In the",
-  psdResults:
-    ", both apps saved the inverted image. Their PNGs differed by at most two levels per color channel. In separate tests we undid the edit before exporting. The apps used different compression settings.",
-  redraw: `Photoshop 28.1 ran on macOS and PhotoCraft 0.24.6 ran in Chromium. When we required Photoshop to redraw the canvas, its median inversion time went from ${large.photoshop.invertMs} ms to 1.06 s.`,
-  readings: "Redraw measurements",
+    "We sent keyboard shortcuts to Lapce, CodeEdit and Zed. An extension sent commands to VS Code. Each time, we added a letter, waited 5 ms and requested a save. We stopped the clock when the file grew, then checked every byte. We used the middle of 11 runs per editor after a warm-up on a shared Mac.",
+
   posterHeading: "Opening the Riviera poster",
-  opened: "We opened the",
-  samePsd: "same PSD",
-  posterMethod:
-    "seven times after a warm-up on one M4 Max. Photoshop opened a local file. PhotoCraft ran in Chromium with the file already in memory. We stopped when each editor reported the selected layer, before checking the screen. The",
-  stepTiming:
-    "We timed the individual steps separately. Opening a smaller five-layer poster after warm-up took PhotoCraft",
-  photoshopTime: "and Photoshop",
-  export: "Export",
-  allSizes: ".fig file reads by size",
-  importGap:
-    "The timer stopped when the file was in memory, before the canvas appeared. We didn’t time Figma’s .fig imports. In a separate check, Figma opened a button set and updated both copies when we moved the original label.",
-  figmaHandoff: "Figma file and results",
-  figcraftImport:
-    "We timed eight imports per file through FigCraft’s app command. The clock stopped before the design appeared on screen.",
-  pencilImport:
-    "We timed eight imports per file through OpenPencil’s core library. The clock stopped before the design appeared on screen.",
-  readers:
-    "We timed eight imports per file. FigCraft’s app command includes communication with the editor. OpenPencil’s library reads the file directly. Neither time includes drawing the canvas.",
-  largeFigCraft: "FigCraft couldn’t open the 85.7 MB Nuxt UI design kit.",
-  largePencil:
-    "We stopped OpenPencil’s import of the 85.7 MB Nuxt UI kit after 90 seconds without a result.",
+  samePsd: "Download the layered PSD",
+  posterSource: "Poster results",
+  decoderSource: "Decoder results",
+  boardSource: "Diagram navigation tests",
+  photoSource: "Compare the PNG exports",
   importSource: "Import tests and files",
-  importPair:
-    "We exported the same 1440 × 900 frame in four formats. Figma ran online and the alternative ran locally. JPEG files differed in size, and we didn’t match compression quality.",
-  exportSummary:
-    "We exported the same 1440 × 900 frame in four formats. Figma ran online, while FigCraft and OpenPencil ran locally. JPEG files differed in size, and we didn’t match compression quality.",
-  exportMethod:
-    "We used the Aural storefront file for timing. We timed the wait from pressing Export until the file appeared on disk. All three editors ran in Chrome on the same M4 Max. Each export bar shows the median of seven exports after one warm-up. In Figma we pressed Space and checked the Downloads folder repeatedly. In FigCraft and OpenPencil we clicked Export and watched for the final filename. We excluded import and setup time. Font substitutions and compression settings can change how the files look.",
 };

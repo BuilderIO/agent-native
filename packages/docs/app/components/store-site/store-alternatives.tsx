@@ -32,13 +32,19 @@ import {
 } from "./store-content";
 import { openPencilSlides } from "./store-design-comparisons";
 import { Development } from "./store-development-chart";
-import { DiagramTiming, DiagramPerformance } from "./store-diagram-timing";
+import { DiagramTiming } from "./store-diagram-timing";
 import { DiagramTrial } from "./store-diagram-trial";
 import { EditorLabel } from "./store-editor-label";
-import { PhotoTiming, EditorTiming, ImportTiming } from "./store-editor-timing";
+import {
+  BoardSamples,
+  PhotoSamples,
+  EditorTiming,
+  DesignSamples,
+} from "./store-editor-timing";
 import { ExtensionCatalog } from "./store-extension-catalog";
 import {
   type Fieldwork,
+  hasGuideTimings,
   FieldFeedback,
   WorkflowTrial,
 } from "./store-fieldwork";
@@ -1085,6 +1091,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     page.reading?.takeaway ??
     (page.locale === "en-US" ? recommendations[guide.slug] : undefined);
   const group = page.locale === "en-US" && groupReport(guide.slug);
+  const desktopEditors = Boolean(group && guide.slug === "vs-code");
   const [modHost, setModHost] = useState("");
   const scoreGrid =
     page.locale === "en-US"
@@ -1181,7 +1188,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {page.locale === "en-US" ? (
         <SectionNav
           pair={Boolean(decision)}
-          performance={Boolean(group || decision || page.fieldwork?.trial)}
+          performance={desktopEditors || hasGuideTimings(page.fieldwork?.trial)}
           mods={modApps.length > 0}
         />
       ) : null}
@@ -1238,11 +1245,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           {...page.reading.comparison}
         />
       )}
-      {group && guide.slug === "vs-code" && <ExtensionCatalog />}
-      {decision && guide.slug === "photoshop" && <PhotoTiming />}
-      {decision && guide.slug === "figma" && <ImportTiming />}
-      {group && guide.slug === "miro" && <DiagramPerformance />}
-      {group && guide.slug === "vs-code" && <EditorTiming />}
+      {desktopEditors && <ExtensionCatalog />}
+      {decision && guide.slug === "photoshop" && <PhotoSamples showDecoder />}
+      {decision && guide.slug === "figma" && <DesignSamples />}
+      {group && guide.slug === "miro" && <BoardSamples />}
+      {desktopEditors && <EditorTiming />}
       {page.fieldwork?.trial && (
         <WorkflowTrial
           trial={page.fieldwork.trial}

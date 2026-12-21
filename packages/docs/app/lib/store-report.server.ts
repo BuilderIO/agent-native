@@ -24,7 +24,7 @@ function featureCounts() {
 function feedbackCounts() {
   return { positive: 0, mixed: 0, negative: 0 };
 }
-export function readGuide(guide: Comparison) {
+function readGuide(guide: Comparison) {
   const { slug, name } = guide;
   const fieldwork = storeFieldwork("en-US", slug);
   const grid = fieldwork?.grid ?? featureReport(slug);
@@ -93,6 +93,9 @@ export function readGuide(guide: Comparison) {
       ...counts,
     } as const,
     products,
+    fieldwork,
+    grid,
+    original,
   };
 }
 function addFeedback(
@@ -188,48 +191,48 @@ export function storeReport() {
   };
 }
 
-// The benchmark hub uses the same original-supported rows as the report CSV.
-// Send counts to the browser, leaving field notes and raw sources on the server.
-export function benchmarkRows() {
-  const groups = {
-    creative: ["photoshop", "figma"],
-    office: ["excel", "word", "powerpoint"],
-    editors: ["vs-code", "claude-code"],
-    data: ["miro", "datagrip", "google-chrome"],
-  };
-  return alternatives.flatMap((guide) => {
-    const category = Object.entries(groups).find(([, slugs]) =>
-      slugs.includes(guide.slug),
-    )?.[0];
-    if (!category) return [];
-    const { comparison, products } = readGuide(guide);
-    const trial = storeFieldwork("en-US", guide.slug)?.trial;
-    const ratios = speedRatios(
-      products.map((p) => p.product),
-      trial,
+const groups = {
+  creative: ["photoshop", "figma"],
+  office: ["excel", "word", "powerpoint"],
+  editors: ["vs-code", "claude-code"],
+  data: ["miro", "datagrip", "google-chrome"],
+};
+
+// Both editions use the same fieldwork snapshot for scores and observations.
+export function benchmarkGuide(guide: Comparison) {
+  const category = Object.entries(groups).find(([, slugs]) =>
+    slugs.includes(guide.slug),
+  )?.[0];
+  if (!category) return undefined;
+  const { comparison, products, fieldwork, grid, original } = readGuide(guide);
+  const trial = fieldwork?.trial;
+  const ratios = speedRatios(grid.apps, trial, guide.slug);
+  const rows = comparison.byApp.flatMap((row) => {
+    const index = products.findIndex((p) => p.product === row.app);
+    const ratio = ratios[index];
+    const app = guide.apps.find(
+      (a) => a.name === row.app || a.name === row.app + " Browser",
     );
-    return comparison.byApp.flatMap((row) => {
-      const index = products.findIndex((p) => p.product === row.app);
-      const ratio = ratios[index];
-      const app = guide.apps.find(
-        (a) => a.name === row.app || a.name === row.app + " Browser",
-      );
-      if (!app || app.id === "univer" || app.id === "openslide") return [];
-      const sources = products[index]?.sources ?? [];
-      const feedback = benchmarkFeedback(sources);
-      return [
-        {
-          ...row,
-          category,
-          id: app.id,
-          slug: guide.slug,
-          original: guide.name,
-          performance: ratio ? 100 / ratio : null,
-          reading: ratio ? undefined : performanceReading(row.app, trial),
-          feedback: feedback.score,
-          reports: feedback.total,
-        },
-      ];
-    });
+    if (!app || app.id === "univer" || app.id === "openslide") return [];
+    const sources = products[index]?.sources ?? [];
+    const feedback = benchmarkFeedback(sources);
+    return [
+      {
+        ...row,
+        category,
+        id: app.id,
+        slug: guide.slug,
+        original: guide.name,
+        performance: ratio ? 100 / ratio : null,
+        reading: ratio ? undefined : performanceReading(row.app, trial),
+        feedback: feedback.score,
+        reports: feedback.total,
+      },
+    ];
   });
+  return { rows, fieldwork, grid, original };
+}
+
+export function benchmarkRows() {
+  return alternatives.flatMap((guide) => benchmarkGuide(guide)?.rows ?? []);
 }

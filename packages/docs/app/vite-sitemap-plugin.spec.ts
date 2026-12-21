@@ -74,6 +74,21 @@ describe("docs agent web generation", () => {
       expect(page?.markdown).toContain("](/oss-benchmarks/)");
       expect(page?.markdown).toContain("](/oss-benchmarks/methodology/)");
     }
+    // oracle-change: Markdown must use the same edition and metric eligibility as the hub.
+    for (const row of rows) {
+      const segment =
+        row.id === "code-server"
+          ? "vs-code-oss"
+          : row.id === "photocraft"
+            ? "photoshop"
+            : row.id;
+      const markdown = byPath.get(`/oss-benchmarks/${segment}/`)?.markdown;
+      expect(markdown?.includes("- Performance · ")).toBe(
+        row.performance !== null,
+      );
+    }
+    expect(byPath.get(pilot)?.markdown).not.toContain("Startup trials");
+    expect(byPath.get(pilot)?.markdown).toContain("Recovery trials");
     expect(index).toContain(`](${pilot})`);
     expect(byPath.get(pilot)?.title).toBe("OpenCode vs. T3 Code benchmarks");
     expect(byPath.get(pilot)?.markdown).toContain(
@@ -93,6 +108,8 @@ describe("docs agent web generation", () => {
     const methods = "/oss-benchmarks/methodology/";
     expect(byPath.get("/oss-benchmarks/")?.markdown).toContain(methods);
     expect(study).toContain(methods);
+    expect(study).not.toMatch(/5\.59 seconds|1\.42 seconds/);
+    expect(study).toContain("12 matched Photoshop exactly");
     expect(byPath.get(methods)?.markdown).toContain(
       "scripts/store-evidence/psd-import/README.md",
     );

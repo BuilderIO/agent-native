@@ -254,10 +254,10 @@ export const questions: Partial<Record<string, Question[]>> = {
       "#matrix",
     ],
     [
-      "How long did a large edit take in PhotoCraft?",
-      "PhotoCraft took **5.59 seconds** to open an 11-layer photo, invert a layer and save a PNG. The Photoshop script took 1.42 seconds on the same Mac. The browser test includes waiting for a visible change. The desktop script doesn’t measure that wait.",
-      "See timings and test conditions",
-      "#performance",
+      "Can I compare a 32-bit PSD with the original export?",
+      "**Three 32-bit files needed tone mapping** before we could compare them. We also set aside one artboard because its dimensions changed. That left 22 of the 26 files for our pixel comparison.",
+      "See which exports matched",
+      "#file-compatibility",
     ],
     [
       "Why does my PSD look different if all the layers are still there?",
@@ -275,7 +275,7 @@ export const questions: Partial<Record<string, Question[]>> = {
   figma: [
     [
       "Can I open my Figma files in FigCraft or OpenPencil?",
-      "**Both importers read all 25 local .fig files we tried.** Check the details before moving a project. FigCraft straightened curved lettering and OpenPencil lost part of a shield. In a separate browser test, FigCraft couldn’t open a large design kit and OpenPencil timed out.",
+      "**Both command-line importers read all 25 local .fig files we tried.** Check the details before moving a project. FigCraft straightened curved lettering and OpenPencil lost part of a shield. In a separate test, the FigCraft browser editor couldn’t open an 85.7 MB design kit.",
       "Compare the imported designs",
       "#file-compatibility",
     ],

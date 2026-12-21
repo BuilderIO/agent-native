@@ -11,7 +11,7 @@ import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import designImports from "../../../scripts/store-evidence/fig-import/results.json";
 import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
 import { alternatives } from "./store-alternatives-data";
-import { DiagramPerformance } from "./store-diagram-timing";
+import { BoardSamples } from "./store-editor-timing";
 import { groupReport } from "./store-group-report-data";
 import { FeatureReport } from "./store-photo-report";
 import { featureReport as scoreGrid } from "./store-photo-report-data";
@@ -78,7 +78,7 @@ it.each(["figma", "photoshop"])(
     ).toHaveLength(buttons.length - 1);
   },
 );
-it("shows the median of successful SVG exports after the warmup", () => {
+it("keeps the raw SVG observations outside the browser board comparison", () => {
   const { tests } = JSON.parse(
     readFileSync("public/store-preview/samples/diagram-export.json", "utf8"),
   ) as {
@@ -96,7 +96,7 @@ it("shows the median of successful SVG exports after the warmup", () => {
       }[];
     }[];
   };
-  const view = render(<DiagramPerformance />);
+  const view = render(<BoardSamples />);
   // oracle-change: First render and reopening a saved file are now separate measurements.
   expect(tests).toHaveLength(7);
   for (const test of tests)
@@ -111,14 +111,9 @@ it("shows the median of successful SVG exports after the warmup", () => {
         })
         .sort((a, b) => a - b);
       expect(times).toHaveLength(12);
-      // oracle-change: The chart keeps the largest warmed export and the three 127-shape workflows.
-      if (test.mode === "render" && !test.edit && test.count !== 255) continue;
-      const lower = times.at(5);
-      const upper = times.at(6);
-      ok(lower !== undefined && upper !== undefined);
-      expect(
-        view.getByText(Number(((lower + upper) / 2).toFixed(2)) + " ms"),
-      ).toBeTruthy();
+      // oracle-change: The library fixture still passes, but cannot stand in for a board editor.
+      expect(times.every((t) => Number.isFinite(t) && t > 0)).toBe(true);
+      expect(view.container.textContent).not.toMatch(/\d+ ms/);
     }
 });
 
@@ -239,7 +234,7 @@ it("pairs each editor with its median save time after the warmup", async () => {
   const chart = within(view.getByRole("group", { name: "Edit and save" }));
   const editors = {
     VS: "VS Code",
-    OSS: "VS Code (OSS)",
+
     Lapce: "Lapce",
     CodeEdit: "CodeEdit",
     Zed: "Zed",
@@ -261,7 +256,7 @@ it("pairs each editor with its median save time after the warmup", async () => {
   ).toContain("/editors/save/README.md");
 });
 
-// oracle-change: Only the first frame with the typed character shares a clock across the five M2 editors.
+// oracle-change: Only the first frame with the typed character shares a clock across the native M2 editors.
 it("shows the three-trial M2 edit medians separately from M4 saves", async () => {
   const { EditorTiming } = await import("./store-editor-timing");
   const view = render(<EditorTiming />);
@@ -277,7 +272,7 @@ it("shows the three-trial M2 edit medians separately from M4 saves", async () =>
   expect(editColumn).toBeGreaterThan(0);
   for (const [prefix, name] of Object.entries({
     vs: "VS Code",
-    web: "VS Code (OSS)",
+
     lap: "Lapce",
     ce: "CodeEdit",
     zed: "Zed",
@@ -295,15 +290,18 @@ it("shows the three-trial M2 edit medians separately from M4 saves", async () =>
     expect(time.parentElement).toBe(chart.getByText(name).parentElement);
     expect(time.closest("details")).toBeNull();
   }
-  // oracle-change: The 50 MiB open and insert commands join the existing edit and save charts.
+  // oracle-change: Only desktop observations belong in these charts.
+  expect(view.container.textContent).not.toMatch(
+    /VS Code \(OSS\)|868\.06 ms|2\.14 ms/,
+  );
   expect(view.getAllByRole("group", { name: /.+/ })).toHaveLength(4);
   expect(
     view.getByRole("group", { name: "Open a 50 MiB text file" }).textContent,
-  ).toContain("868.06 ms");
+  ).toContain("416.46 ms");
   expect(
     view.getByRole("group", { name: "Insert a character in 50 MiB" })
       .textContent,
-  ).toContain("2.14 ms");
+  ).toContain("8.51 ms");
   expect(
     view.getByText(/paired screenshots and edit timings/).getAttribute("href"),
   ).toContain("/editors/m2/README.md");
@@ -335,65 +333,45 @@ it("tracks the current section while reading a comparison", async () => {
   expect(view.getByText("Interface").hasAttribute("aria-current")).toBe(false);
 });
 
-it("explains how the two PSD opening times were measured", async () => {
-  const { PhotoTiming } = await import("./store-editor-timing");
-  const photo = render(<PhotoTiming />);
-  expect(photo.getByText("59.7 ms")).toBeTruthy();
-  expect(photo.getByText(/42.9[67] ms/)).toBeTruthy();
-  expect(photo.getByText(/Photoshop opened a local file/)).toBeTruthy();
+// oracle-change: Preserve file outcomes without presenting browser timings as desktop evidence.
+it("keeps the layered poster and decoder results separate", async () => {
+  const { PhotoSamples } = await import("./store-editor-timing");
+  const photo = render(<PhotoSamples showDecoder />);
+  expect(
+    photo.getByText("Opening the Riviera poster").closest("details")?.open,
+  ).toBe(false);
+  expect(photo.container.textContent).toContain("two levels per color channel");
+  expect(photo.container.textContent).toContain("23 of 26 files");
+  expect(photo.container.textContent).not.toMatch(/\d+ ms|5\.59 seconds/);
 });
 
-// oracle-change: Show the four import fixtures plus all four formats. Keep all twelve raw export series.
-it("pairs import and export medians with the right file and editor", async () => {
-  const { ImportTiming } = await import("./store-editor-timing");
-  const design = render(<ImportTiming />);
+it("preserves the raw design samples and reports file outcomes without browser medians", async () => {
+  const { DesignSamples } = await import("./store-editor-timing");
+  const design = render(<DesignSamples />);
   expect(designExports.series).toHaveLength(12);
   expect(designImports.files).toHaveLength(4);
-  for (const { name, trials } of designImports.files) {
-    const row = design.getByText(name, { exact: false }).parentElement;
-    ok(row);
+  for (const { trials } of designImports.files) {
     for (const app of ["FigCraft", "OpenPencil"] as const) {
-      const times = trials
-        .slice(1)
-        .map((t) => t[app].ms)
-        .sort((a, b) => a - b);
+      const times = trials.slice(1).map((t) => t[app].ms);
       expect(times).toHaveLength(8);
-      const left = times.at(3),
-        right = times.at(4);
-      ok(left !== undefined && right !== undefined);
-      const time = within(row).getByText(
-        Number(((left + right) / 2).toFixed(2)) + " ms",
-      );
-      expect(time.parentElement).toBe(within(row).getByText(app).parentElement);
+      expect(times.every(Number.isFinite)).toBe(true);
     }
   }
   for (const format of ["SVG", "PDF", "PNG", "JPEG"]) {
-    // oracle-change: The compact chart labels each export with the action and file format.
-    const row = design.getByText("Export " + format).parentElement;
-    ok(row);
     for (const app of ["FigCraft", "Figma", "OpenPencil"]) {
       const sample = designExports.series.find(
         (s) => s.app === app && s.format === format,
       );
       ok(sample);
       expect(sample.samplesMs).toHaveLength(7);
-      const median = [...sample.samplesMs].sort((a, b) => a - b).at(3);
-      ok(median !== undefined);
-      const time = within(row).getByText(Number(median.toFixed(2)) + " ms");
-      expect(time.parentElement).toBe(within(row).getByText(app).parentElement);
-      expect(time.closest("details")).toBeNull();
+      expect(sample.samplesMs.every(Number.isFinite)).toBe(true);
     }
   }
-  expect(
-    design
-      .getByText(/Figma ran online, while FigCraft and OpenPencil ran locally/)
-      .closest("details"),
-  ).toBeNull();
-  expect(design.getByText(/seven exports after one warm-up/)).toBeTruthy();
-  expect(
-    design.getByText("Test setup, code and results").getAttribute("href"),
-  ).toContain("/figexports/README.md");
-  expect(design.getByText("Last updated December 2026")).toBeTruthy();
+  expect(design.container.textContent).toContain("85.7 MB Nuxt UI design kit");
+  expect(design.container.textContent).toContain("All 24 edits");
+  expect(design.container.textContent).not.toMatch(
+    /\d+ ms|seven exports after one warm-up/,
+  );
 });
 
 it("distinguishes the tested button handoff from full design system support", async () => {
@@ -548,9 +526,7 @@ it("links each PhotoCraft assessment to its evidence and keeps forum sentiment s
       "#pricing",
       "#additional-features",
       "#matrix",
-      "#performance",
-      // oracle-change: The standalone reader has its own timing destination.
-      "#psd-reader",
+      // oracle-change: Browser speed and decoder-only timings do not have product links.
       "#reports",
     ]),
   );
@@ -560,18 +536,14 @@ it("links each PhotoCraft assessment to its evidence and keeps forum sentiment s
     view.getByText("Grading & pricing").closest("details")?.textContent,
   ).toContain("core features only");
 });
-// oracle-change: The synthetic design trial was removed. Link to measured fidelity and the shared export measurements.
-it("links FigCraft’s scorecard to the matching measurements", async () => {
+// oracle-change: Reusing an app name must never restore excluded export grades.
+it("keeps design scorecards ungraded for performance without a matched study", async () => {
   const { GroupQuickReview } = await import("./store-quick-review");
   const grid = scoreGrid("figma");
   ok(grid);
   const view = render(<GroupQuickReview group={grid} slug="figma" />);
-  // oracle-change: Use all four end-to-end export medians in the grade.
-  expect(
-    view
-      .getAllByRole("link", { name: /Performance/ })
-      .map((el) => el.textContent),
-  ).toEqual(["PerformanceB78.8", "PerformanceD12.4", "PerformanceA100"]);
+  expect(view.queryAllByRole("link", { name: /Performance/ })).toHaveLength(0);
+  expect(view.getAllByText("No timing")).toHaveLength(3);
   expect(view.queryByText(/median exports/)).toBeNull();
 });
 it.each(["lightroom", "illustrator", "tldraw"])(
