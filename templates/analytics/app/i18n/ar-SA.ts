@@ -1455,6 +1455,8 @@ export default {
     exportingToGoogleSheets: "جارٍ التصدير إلى Google Sheets...",
     googleSheetsExported: "تم التصدير إلى Google Sheets",
     openGoogleSheet: "فتح الورقة",
+    googleSheetsConnectRequired: "اربط Google Sheets لتصدير هذه اللوحة.",
+    googleSheetsReconnectRequired: "أعد ربط Google Sheets لتصدير هذه اللوحة.",
     googleSheetsExportFailed: "تعذر التصدير إلى Google Sheets: {{message}}",
     viewSql: "عرض SQL",
     dragToReorder: "اسحب لإعادة الترتيب",
