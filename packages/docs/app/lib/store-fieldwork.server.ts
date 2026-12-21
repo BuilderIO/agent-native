@@ -8345,15 +8345,35 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "TinyPNG",
-        period: "2012–2023",
+        period: "2012–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [10, 4, 3],
+            counts: [13, 5, 4],
+          },
+          {
+            label: "Kanakugi",
+            counts: [1, 0, 0],
+          },
+          {
+            label: "Karada Cafe",
+            counts: [1, 0, 0],
+          },
+          {
+            label: "MSWhite Blog",
+            counts: [1, 0, 0],
+          },
+          {
+            label: "Negi-note",
+            counts: [0, 1, 0],
+          },
+          {
+            label: "Netexl Blog",
+            counts: [1, 0, 0],
           },
         ],
         takeaway:
-          "Users liked **shrinking transparent graphics with little effort**. A few spotted compression artifacts or avoided uploading sensitive files. These accounts date from 2012 to 2023, so they describe earlier versions.",
+          "People liked **shrinking transparent graphics with little effort**. Some saw artifacts in gradients or avoided uploading sensitive images. The oldest reports date to 2012, when the service focused on PNG files.",
         href: "tinypng.md",
       },
       {
@@ -8361,12 +8381,28 @@ const reports: Partial<Record<string, Report>> = {
         period: "2018–2026",
         sources: [
           {
+            label: "Hacker News",
+            counts: [20, 3, 5],
+          },
+          {
             label: "GitHub",
             counts: [0, 1, 5],
           },
           {
-            label: "Hacker News",
-            counts: [14, 3, 4],
+            label: "Daifuku Diary",
+            counts: [1, 0, 0],
+          },
+          {
+            label: "DEV Community",
+            counts: [0, 1, 0],
+          },
+          {
+            label: "FC2 Blog",
+            counts: [1, 0, 0],
+          },
+          {
+            label: "note.com",
+            counts: [0, 1, 0],
           },
         ],
         takeaway:

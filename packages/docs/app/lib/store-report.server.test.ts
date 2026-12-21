@@ -118,10 +118,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     // oracle-change: 36 Hacker News comments, 41 G2 reviews and two blog posts add 28 positive, 44 mixed and seven negative Loom reports.
     // oracle-change: 59 Hacker News comments, 13 KVR posts and two personal accounts add 28 positive, 25 mixed and 21 negative Live reports.
     // oracle-change: The After Effects audit adds 9 positive, 65 mixed and 99 negative reports.
-    reports: 6290,
-    positive: 2233,
-    mixed: 1476,
-    negative: 2581,
+    // oracle-change: Ten TinyPNG and eleven Squoosh reports add 15 positive, four mixed and two negative experiences.
+    reports: 6311,
+    positive: 2248,
+    mixed: 1480,
+    negative: 2583,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -300,7 +301,8 @@ it("requires one alternative to cover the whole checklist and separates uncertai
 
 it("splits the eligible feedback by forum without counting recurring products twice", () => {
   // oracle-change: The Sibelius desktop sample now qualifies alongside MuseScore.
-  expect(storeReport().pairedGuides).toBe(31);
+  // oracle-change: TinyPNG now has 27 independent reports and qualifies alongside Squoosh.
+  expect(storeReport().pairedGuides).toBe(32);
   expect(overall.forums).toEqual([
     {
       label: "Hacker News",
@@ -311,10 +313,12 @@ it("splits the eligible feedback by forum without counting recurring products tw
       // oracle-change: Of the 36 new Loom comments on Hacker News, 23 are positive.
       // oracle-change: Ableton Live now qualifies, so all 78 Hacker News comments count, including 36 positive.
       // oracle-change: With 166 troubleshooting accounts, After Effects leaves the scored split, including its original three Hacker News comments (one positive).
-      original: { positive: 1250, total: 2969 },
+      // oracle-change: All 22 TinyPNG comments now count, including 13 positive.
+      original: { positive: 1263, total: 2991 },
       // oracle-change: One new StackEdit report counts once across the Notion and Typora guides.
       // oracle-change: 156 additional Ghostty Hacker News reports count on the alternative side, including 61 positive.
-      alternative: { positive: 598, total: 1197 },
+      // oracle-change: Seven new Squoosh comments include six positive.
+      alternative: { positive: 604, total: 1204 },
     },
     {
       label: "Reddit",
