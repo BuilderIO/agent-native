@@ -64,11 +64,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   });
   expect(overall).toMatchObject({
     products: 113,
-    // oracle-change: Eleven additional Finder reports contribute two positive, one mixed and eight negative outcomes.
-    reports: 4850,
-    positive: 1788,
+    // oracle-change: Seven Finder reports on Quick Look, aliases and file paths add three positive and four negative outcomes.
+    reports: 4857,
+    positive: 1791,
     mixed: 962,
-    negative: 2100,
+    negative: 2104,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -208,8 +208,8 @@ it("splits the eligible feedback by forum without counting recurring products tw
   expect(overall.forums).toEqual([
     {
       label: "Hacker News",
-      // oracle-change: All eleven new Finder reports come from Hacker News, including two positive outcomes.
-      original: { positive: 938, total: 2087 },
+      // oracle-change: The additional seven Hacker News reports for Finder include three positive outcomes.
+      original: { positive: 941, total: 2094 },
       // oracle-change: Squoosh now qualifies with 21 Hacker News reports, including 14 positive outcomes.
       alternative: { positive: 536, total: 1040 },
     },

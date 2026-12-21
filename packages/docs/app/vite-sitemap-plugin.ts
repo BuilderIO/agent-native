@@ -817,8 +817,6 @@ function benchmarkPages() {
     "",
     "Photoshop reopened all 26 PhotoCraft saves after a blank layer was added. The 23 eight-bit files rendered identically in Photoshop before and after. This check does not establish that existing layers can still be edited.",
     "",
-    "On the 145 MiB photo, the Photoshop script recorded a median of 1.42 seconds and PhotoCraft in Chromium recorded 5.59 seconds. Only the browser test waited for a redraw. The timings cannot establish which app responds faster.",
-    "",
     "[Per-file data (CSV)](/store-preview/samples/psd/results.csv) · [Reproduction instructions](https://github.com/BuilderIO/agent-native/tree/main/packages/docs/scripts/store-evidence/psd-import)",
     "",
   ];
@@ -850,7 +848,7 @@ function benchmarkPages() {
           lines.push(
             "Both clients preserved the existing files after a failed CSV edit and applied the same fix on retry. A script supplied the tool calls and the solution, so the test measures recovery and file preservation.",
             "",
-            `[Startup trials](${coding}README.md) · [Recovery trials](${coding}controls/README.md)`,
+            `[Recovery trials](${coding}controls/README.md)`,
             "",
             "- [OpenCode](/apps/store/opencode/)",
             "- [T3 Code](/apps/store/t3/)",

@@ -2,6 +2,7 @@ import { IconChevronDown, IconPhoto } from "@tabler/icons-react";
 import { Fragment, useEffect, useState } from "react";
 
 import designs from "../../../scripts/store-evidence/fig-files/summary.json";
+import decoder from "../../../scripts/store-evidence/psd-import/compositor/results.json";
 import psdEdits from "../../../scripts/store-evidence/psd-import/edits/results.json";
 import psds from "../../../scripts/store-evidence/psd-import/metrics.json";
 import {
@@ -13,7 +14,7 @@ import {
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
 import { Highlights } from "./store-highlights";
-import { performanceReading } from "./store-performance-reading";
+import { medianMs } from "./store-performance-reading";
 import { evidenceUrl } from "./store-photo-report-data";
 
 export type FileView = {
@@ -420,9 +421,16 @@ const psdsByDifference = [...psds].sort(
   (a, b) => (b.over8Percent ?? -1) - (a.over8Percent ?? -1),
 );
 
+export function decoderMedian() {
+  const times = decoder.results
+    .filter((file) => file.outcome === "ok")
+    .map((file) => file.median_ms);
+  return times.length ? medianMs(times).toFixed(2) + " ms" : null;
+}
+
 export function DecoderTiming() {
-  const reading = performanceReading("Compositor");
-  if (!reading) return null;
+  const time = decoderMedian();
+  if (!time) return null;
   return (
     <p
       id="psd-reader"
@@ -438,7 +446,7 @@ export function DecoderTiming() {
         {article.decoder}
       </a>{" "}
       <strong className="text-[var(--b-text-primary)] tabular-nums">
-        {reading.time}
+        {time}
       </strong>{" "}
       {article.decoderResults}
     </p>
@@ -912,7 +920,8 @@ const article = {
   psdFile: "Source PSD",
   threshold: "Pixels over 8/255",
   evidence: "Test files, code and results",
-  figSave: // i18n-ignore: English research edition.
+  // i18n-ignore: English research edition.
+  figSave:
     "On one design system, FigCraft 0.20 reopened 57 of 2,334 layers after exporting to .fig. Calendar dates and upload controls disappeared. Its native save kept all 2,334 layers. OpenPencil 0.18’s .fig export preserved the text and layer counts in both editors. We didn’t reopen these copies in Figma.",
   figSaveLink: "Save and reopen results", // i18n-ignore: English research edition.
   figHeading: "Compatibility",

@@ -7,22 +7,19 @@ import {
 } from "../components/store-site/store-community-data";
 import { comparisonPage } from "../components/store-site/store-comparison";
 import type { Feedback } from "../components/store-site/store-fieldwork";
-import { featureReport } from "../components/store-site/store-photo-report-data";
 import en from "../i18n/en-US";
-import { storeFieldwork } from "./store-fieldwork.server";
-import { benchmarkRows, readGuide } from "./store-report.server";
+import { benchmarkGuide } from "./store-report.server";
 export function benchmarkDetail(id: string) {
   const pair = benchmarkPairs.find((p) => p.id === id);
   if (!pair) return null;
   if (id === "t3-code") return { pair, kind: "coding" as const };
-  const row = benchmarkRows().find((r) => r.id === id);
   const guide = alternatives.find((g) => g.slug === pair.slug);
-  if (!row || !guide) return null;
-  const fieldwork = storeFieldwork("en-US", guide.slug);
-  const grid = fieldwork?.grid ?? featureReport(guide.slug);
-  if (!grid) throw Error("Missing benchmark data for " + id);
-  const { products } = readGuide(guide);
-  const original = products.findIndex((p) => p.original);
+  if (!guide) return null;
+  const result = benchmarkGuide(guide);
+  if (!result) return null;
+  const { rows: rankings, grid, fieldwork, original } = result;
+  const row = rankings.find((r) => r.id === id);
+  if (!row) return null;
   const candidate = grid.apps.indexOf(row.app);
   const name = grid.apps[original];
   if (!name || candidate < 0) throw Error("Missing pair for " + id);
@@ -88,14 +85,6 @@ export function benchmarkDetail(id: string) {
           ...trial,
           runs: trial.runs.filter((r) => apps.includes(r.app)),
           images: [],
-          ...(trial.local
-            ? {
-                local: {
-                  ...trial.local,
-                  runs: trial.local.runs.filter((r) => apps.includes(r.app)),
-                },
-              }
-            : {}),
         }
       : undefined,
   };

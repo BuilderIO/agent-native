@@ -10,19 +10,19 @@ import {
 export const benchmarkIndex = {
   path: "/oss-benchmarks/",
   title: "Open Source App Benchmarks", // i18n-ignore: English research pages only.
-  description: // i18n-ignore: English research pages only.
+  /* i18n-ignore: English research pages only. */ description:
     "Compare open-source alternatives on features, compatibility, performance, development and user sentiment. Open any ranking to see the measurements.",
 };
 export const benchmarkMethodology = {
   path: "/oss-benchmarks/methodology/",
   title: "How we benchmark open-source apps", // i18n-ignore: English research pages only.
-  description: // i18n-ignore: English research pages only.
+  /* i18n-ignore: English research pages only. */ description:
     "See how we choose tasks, check exported files, measure performance and grade open-source alternatives. Follow the results back to the test files and code.",
 };
 export const photoshopStudy = {
   path: "/oss-benchmarks/photoshop/",
   title: "Photoshop vs. PhotoCraft benchmarks", // i18n-ignore: English research pages only.
-  description: // i18n-ignore: English research pages only.
+  /* i18n-ignore: English research pages only. */ description:
     "Inspect 26 PSD tests, compare pixel differences across 22 matched renders, and see which edits survive a return to Photoshop.",
 };
 
@@ -70,8 +70,8 @@ export const benchmarkPairs = [
     original: "OpenCode",
     path: "/oss-benchmarks/opencode-vs-t3-code/",
     title: "OpenCode vs. T3 Code benchmarks", // i18n-ignore: English research pages only.
-    description: // i18n-ignore: English research pages only.
-      "Compare startup times and see how OpenCode and T3 Code recovered from a failed edit with the same scripted instructions.",
+    /* i18n-ignore: English research pages only. */ description:
+      "Compare how OpenCode and T3 Code handle approvals, isolate changes and recover from a failed edit with the same scripted instructions.",
   },
 ];
 

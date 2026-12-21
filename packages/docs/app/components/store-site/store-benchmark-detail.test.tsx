@@ -56,9 +56,18 @@ it("renders every ranked pair and links back to the rankings, guide and sibling 
     expect(page).toContain(row.reading?.time);
     expect(page).toContain('id="performance"');
   }
-  expect(
-    pages.get(benchmarkPath("compositor"))?.split('id="psd-reader"')[1],
-  ).toContain("0.25 ms");
+  // oracle-change: A standalone decoder is not an editor performance sample.
+  const compositor = pages.get(benchmarkPath("compositor"));
+  expect(compositor).toContain('id="file-compatibility"');
+  expect(compositor).not.toContain('id="performance"');
+  expect(compositor?.split('id="psd-reader"')[1]).toContain("0.25 ms");
+  for (const row of benchmarkRows().filter(
+    (entry) => !entry.reading && entry.performance === null,
+  )) {
+    const html = pages.get(benchmarkPath(row.id));
+    expect(html).toBeDefined();
+    expect(html).not.toMatch(/(?:href="#|id=")performance"/);
+  }
   const cli = pages.get(benchmarkPath("opencode"));
   expect(cli).toContain("Scripted CLI speed");
   expect(cli).toContain("https://claude.com/");
@@ -78,24 +87,18 @@ it("renders every ranked pair and links back to the rankings, guide and sibling 
   expect(pages.get(benchmarkPath("compositor"))).toContain("PSD decoder only");
   expect(fig).toContain("57 of 2,334");
   expect(fig).toContain("fig-handoff/README.md");
-  expect(fig.indexOf('id="performance"')).toBeGreaterThan(0);
-  expect(fig.indexOf('id="performance"')).toBeLessThan(
-    fig.indexOf('id="file-compatibility"'),
-  );
-  // oracle-change: The paired interfaces now lead the page above all six grades.
+  // oracle-change: Compatibility follows the interfaces even when speed is ungraded.
   expect(fig.indexOf('id="interfaces"')).toBeGreaterThan(0);
-  expect(fig.indexOf('id="interfaces"')).toBeLessThan(
-    fig.indexOf('id="performance"'),
+  expect(fig.indexOf('id="file-compatibility"')).toBeGreaterThan(
+    fig.indexOf('id="interfaces"'),
   );
   expect(fig).toContain("Related links");
   expect(fig).not.toContain("Related benchmarks");
   expect(fig.split('id="performance"')[0]).toContain(">Performance<");
   expect(fig.split('id="performance"')[0]).not.toContain("63.32 ms");
   expect(fig).toContain("12.84% diff");
-  // oracle-change: code-server has four measured tasks. Only native editors have a readable-launch result.
-  expect(code).toContain("Open a 50 MiB text file");
-  expect(code).toContain("868.06 ms");
-  expect(code).toContain("416.46 ms");
+  // oracle-change: Desktop command times do not belong to the browser editor.
+  expect(code).not.toMatch(/Open a 50 MiB text file|868\.06 ms|416\.46 ms/);
   expect(code).not.toContain("Time to readable text");
 });
 it("keeps the coding pilot separate and returns 404 for unknown names", () => {

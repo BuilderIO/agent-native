@@ -48,6 +48,11 @@ export type Fieldwork = {
   feedback?: Feedback[];
 };
 
+// File checks and screenshots can be available without any eligible measurements.
+export function hasGuideTimings(trial?: Trial) {
+  return Boolean(trial?.runs.length);
+}
+
 type Measurement = Trial["runs"][number]["tasks"][number];
 
 export function matchedTasks(names: readonly string[], trial: Trial) {
@@ -66,11 +71,16 @@ export function matchedTasks(names: readonly string[], trial: Trial) {
   });
 }
 
-export function speedRatios(names: readonly string[], trial?: Trial) {
+export function speedRatios(
+  names: readonly string[],
+  trial?: Trial,
+  slug?: string,
+) {
+  if (!trial && slug === "vs-code") return names.map(studyRatio);
   if (trial?.unranked) return names.map(() => null);
   const rows = trial ? matchedTasks(names, trial) : [];
   return names.map((_, i) => {
-    if (rows.length < 2) return trial ? null : studyRatio(names[i] ?? "");
+    if (rows.length < 2) return null;
     const ratios = rows.map(({ values }) => {
       const time = values.at(i);
       if (time === undefined) throw new Error("Missing matched time");
@@ -124,7 +134,20 @@ export function WorkflowTrial({
   score?: number | null;
   names: readonly string[];
 }) {
-  const local = trial.local;
+  if (!hasGuideTimings(trial))
+    return (
+      <div className="lg:max-w-[75%] leading-relaxed">
+        <p>
+          <Highlights text={trial.summary} />
+        </p>
+        <p className="text-sm text-[var(--b-text-secondary)]">
+          {trial.method}{" "}
+          <a className="underline underline-offset-4" href={trial.source}>
+            {copy.details}
+          </a>
+        </p>
+      </div>
+    );
   const rows = matchedTasks(names, trial);
   const samples = trial.runs.flatMap(({ app, tasks }) =>
     tasks.filter(validSeries).map((measurement) => ({ app, measurement })),
@@ -174,13 +197,11 @@ export function WorkflowTrial({
       score={score}
       heading={trial.metric ?? copy.timing}
       summary={
-        local
-          ? copy.local + " " + local.scope
-          : rows.length
-            ? (trial.scope ?? copy.matched)
-            : separate.length
-              ? scope
-              : copy.untimed
+        rows.length
+          ? (trial.scope ?? copy.matched)
+          : separate.length
+            ? scope
+            : copy.untimed
       }
       method={trial.source}
       more={
@@ -188,11 +209,6 @@ export function WorkflowTrial({
           <p>
             <Highlights text={trial.summary} />
           </p>
-          {local?.runs.map((run) => (
-            <p key={run.app}>
-              {run.app} · {local.task} · {run.ms.join(" · ")} ms
-            </p>
-          ))}
           <p>{trial.method}</p>
           {samples.map(({ app, measurement }) => (
             <p key={app + measurement.task}>
@@ -206,25 +222,9 @@ export function WorkflowTrial({
         </div>
       }
     >
-      {local && (
-        <TimingChart
-          names={local.runs.map((run) => run.app)}
-          rows={[
-            {
-              task: local.task,
-              values: local.runs.map((run) => medianMs(run.ms)),
-            },
-          ]}
-        />
-      )}
-      {local && rows.length > 0 && trial.scope && (
-        <p className="text-sm text-[var(--b-text-secondary)]">{trial.scope}</p>
-      )}
       {rows.length > 0 && <TimingChart names={[...names]} rows={rows} />}
-      {(local || rows.length > 0) && separate.length > 0 && (
-        <p className="text-sm text-[var(--b-text-secondary)]">
-          {local ? copy.web : copy.extra}
-        </p>
+      {rows.length > 0 && separate.length > 0 && (
+        <p className="text-sm text-[var(--b-text-secondary)]">{copy.extra}</p>
       )}
       {observations}
     </TimingSection>
@@ -236,9 +236,7 @@ const copy = {
   context:
     "The totals include support requests. We exclude them from scores because support forums attract more complaints.",
   timing: "Performance comparison",
-  local:
-    "Five saves or exports per app on the same M4 Max. We timed the final action through file validation. **Office ran natively on Mac** and the Craft app ran locally in headless Chrome. Different automation and download steps affect the times.",
-  web: "Additional web tests ran on shared Macs. The files and steps differ across apps.",
+  details: "Test details",
   matched:
     "These times cover only the steps shown. Small differences may reflect background activity.",
   extra: "These additional tasks lack matching runs across all apps.",

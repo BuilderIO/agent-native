@@ -42,7 +42,7 @@ it("grades verified feature coverage independently of the other evidence", () =>
   expect(view.queryByRole("link", { name: /Performance/ })).toBeNull();
 });
 
-it("links all three design editors to the four measured export workflows", () => {
+it("keeps evidence links without borrowing a browser grade for design editors", () => {
   const grid = scoreGrid("figma");
   assert.isDefined(grid);
   const view = render(<GroupQuickReview group={grid} slug="figma" />);
@@ -55,18 +55,12 @@ it("links all three design editors to the four measured export workflows", () =>
       .getAllByRole("link")
       .map((link) => link.getAttribute("href"));
     expect(links).toEqual(
-      expect.arrayContaining([
-        "#customization",
-        "#matrix",
-        "#performance",
-        "#reports",
-      ]),
+      expect.arrayContaining(["#customization", "#matrix", "#reports"]),
     );
-    // oracle-change: The performance link shows the aggregate instead of selecting an arbitrary format.
+    // oracle-change: No desktop grade or link for the archived browser exports.
+    expect(links).not.toContain("#performance");
     expect(card.textContent).not.toMatch(/screenshots?|median|pixel match/i);
-    expect(
-      within(card).getByRole("link", { name: /Performance/ }).textContent,
-    ).toMatch(/^Performance[A-D][0-9.]+$/);
+    expect(within(card).getByText("No timing").closest("a")).toBeNull();
   }
 });
 
@@ -84,10 +78,10 @@ it("keeps a pair’s additional checks outside the grades in a three-app compari
     original = cards.at(1),
     third = cards.at(2);
   if (!photo || !original || !third) throw new Error("Incomplete comparison");
-  // oracle-change: Decoder-only runs remain linked, outside the grade.
-  expect(
-    third.getByText("View timings").closest("a")?.getAttribute("href"),
-  ).toBe("#psd-reader");
+  // oracle-change: A decoder alone cannot supply an app timing link.
+  for (const card of [photo, original, third]) {
+    expect(card.queryByRole("link", { name: /Performance/ })).toBeNull();
+  }
   // oracle-change: Compositor has no additional checklist here. All three use the core matrix.
   expect(photo.getByLabelText("Feature coverage grade").textContent).toBe("C");
   expect(
@@ -176,4 +170,26 @@ it("uses both sets of documented features for both products in a pair", () => {
           within(card).getByLabelText("Feature coverage grade").textContent,
       ),
   ).toEqual(["C", "A"]);
+});
+
+it("does not borrow Zed’s VS Code grade when the Cursor study is absent", () => {
+  const view = render(
+    <GroupQuickReview
+      slug="cursor"
+      group={{
+        apps: ["Cursor", "Zed"],
+        rows: [
+          {
+            id: "open",
+            name: "Open",
+            values: ["verified", "verified"],
+            note: "",
+            sources: [],
+          },
+        ],
+      }}
+    />,
+  );
+  expect(view.getAllByText("No timing")).toHaveLength(2);
+  expect(view.queryByRole("link", { name: /Performance/ })).toBeNull();
 });

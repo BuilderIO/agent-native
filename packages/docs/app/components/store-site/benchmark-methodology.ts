@@ -53,15 +53,12 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Performance · 20%",
         explanation:
-          "We need at least two matching tasks with three or more trials per app. For each task we divide the app’s median time by the fastest median in its group. The score is 100 divided by the median of those ratios. Taking twice as long earns 50. Board navigation compares a 120-pixel pan and restoring the fitted view. Frame exports compare SVG, PDF, PNG and JPEG across Figma and both alternatives. Photoshop and PhotoCraft use PNG and JPEG saves to disk. File sizes, compression and automation differ, so these scores describe the tested workflows. Desktop editor scores use the first captured readable text and first visible edit on the M2 Pro. VS Code (OSS) uses the visible edit, a 10 MiB save and two 50 MiB commands against VS Code. Scripted CLI tasks measure the clients with identical local responses and no AI inference.",
+          "We time desktop-first products in their desktop apps, web-first products in a browser and command-line tools in a terminal. We exclude timings when we can’t confirm which edition ran. A score requires at least two matching tasks with three or more trials per app for each task. For each task we divide the app’s median time by the fastest median in its group. The score is 100 divided by the median of those ratios. Taking twice as long earns 50. Desktop editor scores use the first captured readable text and first visible edit on the M2 Pro. Scripted CLI tasks measure the clients with identical local responses and no AI inference.",
         sources: [
           ["Timing rules", components + "store-fieldwork.tsx"],
           ["Client trials", evidence + "fieldwork/dev/README.md"],
           ["Browser trials", evidence + "fieldwork/files/README.md"],
-          [
-            "Board navigation",
-            evidence + "fieldwork/boards/README.md#diagram-navigation",
-          ],
+          ["Desktop editor trials", evidence + "editors/readable/README.md"],
         ],
       },
       {
@@ -141,11 +138,10 @@ export const methodSections: MethodSection[] = [
         ],
       },
       {
-        topic: "Separate speed from success",
+        topic: "Check recovery after a failed edit",
         explanation:
-          "A server can deliver a script before an app is usable. We timed startup and browser rendering separately for OpenCode and T3 Code. In a different test, a scripted provider supplied identical edits and retries. That isolates how the clients handle failures without judging a model’s coding ability.",
+          "We gave OpenCode and T3 Code the same scripted tool calls, including a failed edit and its repair. We checked that each client fixed the CSV export and preserved an existing filename and an untracked note. The script supplied the solution, so this test tells us how the clients handle errors.",
         sources: [
-          ["Startup timings", evidence + "coding-tools/README.md"],
           ["Recovery checks", evidence + "coding-tools/controls/README.md"],
         ],
       },

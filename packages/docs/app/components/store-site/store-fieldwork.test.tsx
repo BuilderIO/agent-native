@@ -171,67 +171,8 @@ it("keeps sources and feature cells aligned with the products in each English gu
   }
 });
 
+// oracle-change: The Univer web study belongs to Google Sheets alone. Mixed Office trials are archived.
 it.each([
-  // oracle-change: Separate shared-load series keep their own verified samples and do not extend the local chart.
-  [
-    "word",
-    [
-      "3,235 / 4 of 6",
-      "696.5 / 4 of 4",
-      "708.81 / 7 of 13",
-      "277.73 / 7 of 13",
-      "102.49 / 7 of 13",
-    ],
-  ],
-  [
-    "excel",
-    [
-      "1,928 / 4 of 7",
-      "4,145 / 4 of 6",
-      "795 / 4 of 4",
-      "316.3 / 7 of 13",
-      "554.07 / 7 of 13",
-      "68.31 / 7 of 13",
-      "780 / 4 of 4",
-      "65.05 / 6 of 6",
-      "64.55 / 6 of 6",
-      "120.35 / 6 of 6",
-      "69.55 / 6 of 6",
-      "53.9 / 6 of 6",
-      "92.9 / 6 of 6",
-      "17.26 / 6 of 6",
-      "78.93 / 6 of 6",
-      "139.5 / 6 of 6",
-      "17.07 / 6 of 6",
-    ],
-  ],
-  [
-    "powerpoint",
-    [
-      "3,488 / 4 of 5",
-      "20,538.5 / 4 of 9",
-      "847 / 4 of 4",
-      "167.13 / 6 of 6",
-      "176.53 / 6 of 6",
-      "274.55 / 6 of 6",
-      "249.65 / 6 of 6",
-      "216.28 / 6 of 6",
-      "811 / 4 of 4",
-      "70.94 / 6 of 6",
-      "137.07 / 6 of 6",
-    ],
-  ],
-  [
-    "google-docs",
-    [
-      "2,043.5 / 2 of 7",
-      "2,419.5 / 2 of 5",
-      "696.5 / 4 of 4",
-      "708.81 / 7 of 13",
-      "277.73 / 7 of 13",
-      "102.49 / 7 of 13",
-    ],
-  ],
   [
     "google-sheets",
     [
@@ -260,30 +201,19 @@ it.each([
     );
     // oracle-change: Only matched tasks get a comparison chart. Separate timings have one median per task.
     expect(view.getByRole("heading").textContent).toBe(
-      slug === "google-docs"
-        ? "Document navigation speed"
-        : slug === "google-sheets"
-          ? "Spreadsheet navigation speed"
-          : "Performance comparison",
+      "Spreadsheet navigation speed",
     );
-    // oracle-change: Both navigation tasks share a scale. File exports and formula tests keep their own timing boundaries.
-    const paired = ["excel", "word", "powerpoint"].includes(slug);
     const matched = matchedTasks(data.grid.apps, data.trial);
-    // oracle-change: All three Office pages now have a second chart for web navigation.
-    expect(view.queryAllByRole("figure")).toHaveLength(paired ? 2 : 1);
-    expect(view.container.querySelectorAll("[style*=width]")).toHaveLength(
-      slug === "powerpoint" || slug === "excel" ? 8 : slug === "word" ? 6 : 4,
-    );
+    expect(view.queryAllByRole("figure")).toHaveLength(1);
+    expect(view.container.querySelectorAll("[style*=width]")).toHaveLength(4);
     for (const value of view.getAllByRole("definition")) {
       expect(value.closest("details")).toBeNull();
     }
     expect(data.trial.local?.runs.map((run) => run.ms.length)).toEqual(
-      paired ? [5, 5] : undefined,
+      undefined,
     );
     expect(view.container.textContent).toMatch(
-      paired
-        ? /Additional web tests/
-        : /These additional tasks lack matching runs across all apps/,
+      /These additional tasks lack matching runs across all apps/,
     );
     expect(
       view.getAllByRole("term", { hidden: true }).map((el) => el.textContent),
@@ -306,56 +236,40 @@ it.each([
   },
 );
 
-it("labels a scoped run once without listing it as missing", () => {
-  const trial = storeFieldwork("en-US", "tinypng")?.trial;
-  assert.isDefined(trial);
+// oracle-change: The public loader must keep functional observations but strip both local and shared times.
+it.each([
+  "word",
+  "excel",
+  "powerpoint",
+  "google-docs",
+  "pitch",
+  "loom",
+  "manus",
+  "google-photos",
+  "capcut",
+  "acrobat",
+  "lightroom",
+  "google-calendar",
+  "onenote",
+  "tinypng",
+  "notion",
+])("keeps %s checks without publishing an ineligible timing", (slug) => {
+  const data = storeFieldwork("en-US", slug);
+  assert.isDefined(data?.grid);
+  assert.isDefined(data.trial);
+  expect(data.trial.runs).toEqual([]);
+  expect(data.trial.local).toBeUndefined();
+  expect(data.trial.unranked).toBe(true);
+  expect(data.trial.summary.trim()).not.toBe("");
+  expect(data.trial.method.trim()).not.toBe("");
+  expect(matchedTasks(data.grid.apps, data.trial)).toEqual([]);
   const view = render(
-    <WorkflowTrial names={["TinyPNG", "Squoosh"]} trial={trial} />,
+    <WorkflowTrial names={data.grid.apps} trial={data.trial} />,
   );
-  expect(view.getByText(/No comparable timing for TinyPNG\./)).toBeTruthy();
-  expect(
-    view
-      .getAllByRole("term")
-      .some((el) => el.textContent.includes("Squoosh with Limit size")),
-  ).toBe(true);
   expect(view.queryByRole("figure")).toBeNull();
-});
-
-it("compares timeline edits and keeps FilmCraft’s export results separate", () => {
-  const trial = storeFieldwork("en-US", "capcut")?.trial;
-  assert.isDefined(trial);
-  const view = render(
-    <WorkflowTrial names={["CapCut", "FilmCraft"]} trial={trial} />,
+  expect(view.container.textContent).not.toMatch(
+    /ms median|lower is faster|attempts verified/i,
   );
-  // oracle-change: Both editors now have matched undo and redo observations. Only FilmCraft has an export.
-  expect(view.queryByText(/No comparable timing for CapCut/)).toBeNull();
-  expect(view.getByRole("definition").textContent).toBe(
-    "2,725.49 ms median3 runs",
-  );
-  const chart = within(view.getByRole("figure"));
-  expect(chart.getByText("Undo deleting a title")).toBeTruthy();
-  expect(chart.getByText("Redo deleting a title")).toBeTruthy();
-  expect(chart.queryByText(/Export a captioned MOV/)).toBeNull();
-  expect(
-    view
-      .getByText(/2,725.49 ms · 2,719.87 ms · 4,249.72 ms/)
-      .closest("details"),
-  ).toBeTruthy();
-  expect(chart.getByText(/lower is faster/i)).toBeTruthy();
-  // oracle-change: Each of the two timeline rows has both brand icons and no preview image.
-  expect(
-    Array.from(view.container.querySelectorAll("img"), (icon) =>
-      icon.getAttribute("src"),
-    ),
-  ).toEqual([
-    "/store-preview/brands/capcut.png",
-    "/store-preview/icons/filmcraft.png",
-    "/store-preview/brands/capcut.png",
-    "/store-preview/icons/filmcraft.png",
-  ]);
-  const details = view.getByText("Methodology").closest("details");
-  expect(details?.open).toBe(false);
-  expect(details?.textContent).toContain(trial.method);
 });
 
 it("keeps additional tasks outside a matched comparison and withholds invalid measurements", () => {
@@ -401,17 +315,20 @@ it("keeps additional tasks outside a matched comparison and withholds invalid me
   expect(separate.textContent).not.toContain("Excalidraw");
 });
 
-it("leaves untimed checks in methodology without implying a speed result", () => {
+it("links untimed checks to their evidence without implying a speed result", () => {
   const trial = storeFieldwork("en-US", "finder")?.trial;
   assert.isDefined(trial);
   const view = render(
     <WorkflowTrial names={["Finder", "RustyFiles"]} trial={trial} />,
   );
-  expect(view.getByText(/No reliable timings/)).toBeTruthy();
+  // oracle-change: Checks without timings retain their result and evidence link inline.
   expect(view.queryByRole("figure")).toBeNull();
+  expect(view.container.textContent).toContain(
+    trial.summary.replaceAll("**", ""),
+  );
   expect(
-    view.getByText("Methodology").closest("details")?.textContent,
-  ).toContain(trial.summary.replaceAll("**", ""));
+    view.getByRole("link", { name: "Test details" }).getAttribute("href"),
+  ).toBe(trial.source);
 });
 
 it("keeps troubleshooting in sample totals without scoring it as user satisfaction", () => {
@@ -440,30 +357,7 @@ it("grades only the two shared database diagram tasks", () => {
   ]);
 });
 
-it("matches the recreated Team Bulletin navigation without counting the local reload", () => {
-  const data = storeFieldwork("en-US", "pitch");
-  assert.isDefined(data?.trial);
-  assert.isDefined(data.grid);
-  expect(matchedTasks(data.grid.apps, data.trial)).toEqual([
-    {
-      task: "Advance to slide 2 in Team Bulletin",
-      values: [11, expect.closeTo(48.52, 4)],
-    },
-    {
-      task: "Return to slide 1 in Team Bulletin",
-      values: [11.75, expect.closeTo(43.68, 4)],
-    },
-  ]);
-});
-
 it.each([
-  [
-    "loom",
-    [
-      [230.08, 221.425],
-      [183.055, 210.765],
-    ],
-  ],
   [
     "amplitude",
     [
@@ -472,38 +366,10 @@ it.each([
     ],
   ],
   [
-    "word",
-    [
-      [274.062, 99.254],
-      [274.855, 100.498],
-    ],
-  ],
-  [
-    "powerpoint",
-    [
-      [41.364, 76.8365, 38.6475],
-      [52.082, 88.057, 40.8745],
-    ],
-  ],
-  [
-    "manus",
-    [
-      [29.65, 30.2],
-      [24.3, 24.5],
-    ],
-  ],
-  [
     "google-sheets",
     [
       [30.15, 31.05],
       [29.85, 28.75],
-    ],
-  ],
-  [
-    "google-docs",
-    [
-      [229.745, 173.78],
-      [39.615, 322.965],
     ],
   ],
 ] as const)(
@@ -527,69 +393,6 @@ it.each([
 );
 
 it.each([
-  [
-    "lightroom",
-    [10, 10],
-    6,
-    [
-      [34.235, 284.01],
-      [35.405, 267.79],
-    ],
-  ],
-  [
-    "acrobat",
-    [47, 28],
-    [6, 5],
-    [
-      [32.4405, 60.4825],
-      [33.333, 65.114],
-    ],
-  ],
-  [
-    "google-calendar",
-    [11, 9],
-    6,
-    [
-      [108.2405, 180.6005],
-      [1129.717, 191.1845],
-    ],
-  ],
-  [
-    "onenote",
-    [12, 12],
-    6,
-    [
-      [24.8165, 358.269],
-      [52.389, 121.948],
-    ],
-  ],
-  [
-    "capcut",
-    [7, 7],
-    6,
-    [
-      [96.8175, 46.181],
-      [43.4745, 47.6345],
-    ],
-  ],
-  [
-    "google-photos",
-    [8, 8],
-    6,
-    [
-      [50.65, 28.35],
-      [50, 30.45],
-    ],
-  ],
-  [
-    "excel",
-    [19, 10],
-    4,
-    [
-      [11.846041, 198.50925, 39.402229],
-      [17.46, 256.852897, 33.777542],
-    ],
-  ],
   [
     "lucidchart",
     [12, 12],
@@ -624,19 +427,6 @@ it.each([
     }
   },
 );
-
-it("shows the two reading trials without scoring the missing Notion viewer", () => {
-  const data = storeFieldwork("en-US", "notion");
-  assert.isDefined(data?.grid);
-  assert.isDefined(data.trial);
-  expect(matchedTasks(data.grid.apps, data.trial)).toEqual([]);
-  const view = render(
-    <WorkflowTrial trial={data.trial} names={data.grid.apps} />,
-  );
-  expect(view.getByText(/No comparable timing for Notion\./)).toBeTruthy();
-  expect(view.queryByRole("figure")).toBeNull();
-  expect(view.getAllByText("6 of 9 attempts verified")).toHaveLength(4);
-});
 
 it("shows the isolated Cursor and Zed measurements without a speed grade", () => {
   const trial = storeFieldwork("en-US", "cursor")?.trial;

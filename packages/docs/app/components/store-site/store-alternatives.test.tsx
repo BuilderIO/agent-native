@@ -5,6 +5,7 @@ import { assert, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
+import { hasGuideTimings } from "./store-fieldwork";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
 import { alternativeGuide } from "./store-alternative-guides";
@@ -536,7 +537,15 @@ it("gives every English comparison a table and sourced questions that start clos
       "recommendation",
       "questions",
     ];
-    if (page.fieldwork?.trial?.runs.length) ids.splice(2, 0, "performance");
+    // oracle-change: Untimed checks retain evidence without a performance anchor or score.
+    const timed = hasGuideTimings(page.fieldwork?.trial) || slug === "vs-code";
+    if (timed) ids.splice(2, 0, "performance");
+    expect(html.includes('id="performance"')).toBe(timed);
+    expect(html).not.toMatch(/5\.59 seconds|1\.42 seconds/);
+    expect(cards).not.toContain("#psd-reader");
+    expect(!timed && /View timings|href="#performance"/.test(cards)).toBe(
+      false,
+    );
     let previous = -1;
     for (const id of ids) {
       const pos = html.indexOf('id="' + id + '"');

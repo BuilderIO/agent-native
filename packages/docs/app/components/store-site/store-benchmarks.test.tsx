@@ -145,12 +145,23 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     reports: 48,
     feedback: 64,
   });
-  expect(rows.find((r) => r.app === "Excalidraw")?.performance).toBeCloseTo(
-    65.53,
-  );
-  expect(
-    rows.find((r) => r.app === "Mermaid Live Editor")?.performance,
-  ).toBeCloseTo(94.41);
+  // oracle-change: A browser or mixed-edition trial cannot supply a desktop grade or task reading.
+  const held = [
+    "figcraft",
+    "openpencil",
+    "photocraft",
+    "excalidraw",
+    "mermaid",
+    "code-server",
+    "wordcraft",
+    "gridcraft",
+    "deckcraft",
+  ];
+  for (const id of held) {
+    const row = rows.find((entry) => entry.id === id);
+    expect(row?.performance).toBeNull();
+    expect(row?.reading).toBeFalsy();
+  }
   const view = show(<StoreBenchmarks rows={rows} />);
   const weights = () =>
     view
@@ -158,7 +169,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
       .map((slider) => (slider as HTMLInputElement).valueAsNumber);
   const score = (app: string) =>
     view
-      .getByRole("link", { name: new RegExp("^" + app + ", ") })
+      .getByRole("link", { name: (name) => name.startsWith(app + ", ") })
       .querySelector(":scope > span:nth-child(3)")?.textContent;
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
   const gridScore = score("GridCraft");
@@ -180,10 +191,10 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   fireEvent.change(view.getByRole("slider", { name: "Performance" }), {
     target: { value: "100" },
   });
-  // oracle-change: All four frame export formats now contribute to the aggregate.
-  expect(score("FigCraft")).toBe("B78.8");
-  // oracle-change: GridCraft now has two shared keyboard tasks. Compositor still has no matched timing.
-  expect(score("GridCraft")).toBe("D6.4");
+  // oracle-change: Performance-only weighting must leave every held study ungraded.
+  for (const row of rows.filter(({ id }) => held.includes(id))) {
+    expect(score(row.app)).toBe("—");
+  }
   expect(score("Compositor")).toBe("—");
   expect(score("Brave")).toBe("A96");
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
