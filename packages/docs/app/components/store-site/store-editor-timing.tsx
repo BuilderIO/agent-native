@@ -8,6 +8,8 @@ import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
 import {
   desktopEditors,
+  formatMilliseconds,
+  formatDuration,
   largeEditorTask,
   extensionHeading,
   textNavigation,
@@ -70,11 +72,7 @@ export function TimingChart({ names, rows }: { names: string[]; rows: Row[] }) {
                     style={{ width: (100 * value) / max + "%" }}
                   />
                 </div>
-                <span className="text-end">
-                  {value >= 1000
-                    ? (value / 1000).toFixed(2) + " s"
-                    : Number(value.toFixed(2)) + " ms"}
-                </span>
+                <span className="text-end">{formatDuration(value)}</span>
               </div>
             ))}
           </div>
@@ -282,7 +280,7 @@ function SpeedRow({
               />
             </div>
             <span className="text-end">
-              {Number(measurement(values[i], name).toFixed(2))} ms
+              {formatMilliseconds(measurement(values[i], name))}
             </span>
           </div>
         ))}

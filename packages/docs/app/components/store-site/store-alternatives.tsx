@@ -463,6 +463,17 @@ function Differences({
   );
 }
 
+function ExampleCode({ text }: { text: string }) {
+  return (
+    <pre
+      dir="ltr"
+      className="m-0 w-full overflow-auto rounded-lg bg-[var(--b-bg-raised)] p-4 text-sm leading-relaxed whitespace-pre-wrap select-all"
+    >
+      <code>{text}</code>
+    </pre>
+  );
+}
+
 function ReadingNotes({
   choice,
   app,
@@ -1070,6 +1081,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const screens = guideScreens(guide, apps, page);
   const single = apps.length === 1;
   const compared = !!page.choice;
+  const exercise =
+    single && page.locale === "en-US"
+      ? page.reading?.options[primary.id]
+      : undefined;
   const subtitle =
     page.locale === "en-US" && (single || compared)
       ? (guideSubtitles[guide.slug] ?? article.alternative + guide.name)
@@ -1245,6 +1260,23 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           {...page.reading.comparison}
         />
       )}
+      {exercise?.example && (
+        <details className="group min-w-0">
+          <summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
+            {exercise.fit}
+            <IconChevronDown
+              size={16}
+              className="shrink-0 transition-transform group-open:rotate-180"
+            />
+          </summary>
+          <div className="mt-4 grid min-w-0 max-w-prose gap-4">
+            <p className="m-0 leading-relaxed text-[var(--b-text-secondary)]">
+              <Highlights text={exercise.detail} />
+            </p>
+            <ExampleCode text={exercise.example} />
+          </div>
+        </details>
+      )}
       {desktopEditors && <ExtensionCatalog />}
       {decision && guide.slug === "photoshop" && <PhotoSamples showDecoder />}
       {decision && guide.slug === "figma" && <DesignSamples />}
@@ -1378,14 +1410,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                       ) : (
                         <p className={intro}>{item.description}</p>
                       )}
-                      {option?.example && (
-                        <pre
-                          dir="ltr"
-                          className="m-0 w-full overflow-auto rounded-lg bg-[var(--b-bg-raised)] p-4 text-sm leading-relaxed select-all"
-                        >
-                          <code>{option.example}</code>
-                        </pre>
-                      )}
+                      {option?.example && <ExampleCode text={option.example} />}
                       <div className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-3">
                         {!single && <StoreActions type="app" id={app.id} />}
                         <Link className={link} to={path(item.path)}>

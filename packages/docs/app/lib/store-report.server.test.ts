@@ -57,16 +57,30 @@ it("covers every guide once, including unverified cells and the four pilot matri
       overall[field],
     );
   }
+  for (const [slug, id] of [
+    ["lucidchart", "live-coediting"],
+    ["dbdiagram-io", "live-editing"],
+    ["dbdiagram-io", "version-history"],
+  ] as const) {
+    const grid = storeFieldwork("en-US", slug)?.grid;
+    const drawDB = grid?.apps.indexOf("drawDB") ?? -1;
+    expect(drawDB).toBeGreaterThanOrEqual(0);
+    expect(grid?.rows.find((row) => row.id === id)?.values[drawDB]).toBe(
+      "missing",
+    );
+  }
   expect(overall).toMatchObject({
     // oracle-change: Of seven unresolved editor cells, one has plugin support and six features are missing.
     // oracle-change: Store Memos can copy text, but the ZIP download is blocked.
     // oracle-change: AppFlowy exports an individual document as Markdown without a mod.
     // oracle-change: Five Immich features require external access or machine learning. Store StackEdit lacks shared editing in the Notion comparison.
-    supported: 339,
+    // oracle-change: Free Excalidraw shares a snapshot but has no viewer role in live rooms.
+    supported: 338,
     // oracle-change: CADCraft rejects DWG. FilmCraft includes the H.264 fix but lacks speech recognition in three guides. Store SoundCraft lacks microphone input.
     // oracle-change: Store NoteCraft’s file picker cannot select a OneNote section for import.
+    // oracle-change: Store drawDB lacks live coediting. Only Lucidchart includes it in the original checklist.
     partial: 58,
-    missing: 83,
+    missing: 84,
     unknown: 0,
   });
 });

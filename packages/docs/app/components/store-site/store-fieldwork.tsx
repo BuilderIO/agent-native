@@ -56,16 +56,21 @@ export function hasGuideTimings(trial?: Trial) {
 type Measurement = Trial["runs"][number]["tasks"][number];
 
 export function matchedTasks(names: readonly string[], trial: Trial) {
-  if (names.length < 2) return [];
-  const tasks = names.map(
-    (name) => trial.runs.find((run) => run.app === name)?.tasks,
-  );
+  if (names.length < 2 || new Set(names).size !== names.length) return [];
+  const tasks = names.map((name) => {
+    const runs = trial.runs.filter((run) => run.app === name);
+    return runs.length === 1 ? runs[0]?.tasks : undefined;
+  });
   return (tasks[0] ?? []).flatMap(({ task }) => {
+    if (!task.trim()) return [];
     const values = tasks.flatMap((list) => {
-      const samples = list?.find(
-        (entry) => entry.task === task && validSeries(entry),
-      )?.ms;
-      return samples && samples.length >= 3 ? [medianMs(samples)] : [];
+      const matches = list?.filter(
+        (entry) => entry.task.trim() === task.trim(),
+      );
+      const entry = matches?.length === 1 ? matches[0] : undefined;
+      return entry && entry.ms.length >= 3 && validSeries(entry)
+        ? [medianMs(entry.ms)]
+        : [];
     });
     return values.length === names.length ? [{ task, values }] : [];
   });

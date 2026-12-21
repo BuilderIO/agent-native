@@ -305,7 +305,8 @@ it("shows the three-trial M2 edit medians separately from M4 saves", async () =>
     expect(runs).toHaveLength(3);
     const median = runs.at(1);
     ok(median !== undefined);
-    const time = chart.getByText(Number(median.toFixed(2)) + " ms");
+    // oracle-change: Lapce’s recorded 60.355 ms rounds to 60.36 ms. Round the CSV median in hundredths.
+    const time = chart.getByText(Math.round(median * 100) / 100 + " ms");
     expect(time.parentElement).toBe(chart.getByText(name).parentElement);
     expect(time.closest("details")).toBeNull();
   }

@@ -131,8 +131,14 @@ export const appsQuestions: Record<string, Question[]> = {
   ],
   "google-chrome": [
     [
+      "What if Brave doesn’t list my Chrome profile?",
+      "**Export a bookmarks HTML file from Chrome.** In Bookmark Manager, open the three-dot menu and choose Export bookmarks. In the Brave window opened from the Store, choose Bookmarks → Import Bookmarks and Settings and select the HTML file. This copies your bookmarks once.",
+      "Chrome’s bookmark export instructions",
+      "https://support.google.com/chrome/answer/96816?hl=en",
+    ],
+    [
       "Will my Chrome extensions work in Brave?",
-      "**Most desktop Chrome extensions work in Brave.** Visit the Chrome Web Store in Brave and choose Add to Brave. An extension can install successfully and still need a fresh sign-in or new site permissions, so test the ones you rely on.",
+      "**Check which extensions came over with your Chrome profile.** Brave can import enabled Chrome Web Store extensions. For any missing ones, open the Chrome Web Store in the same Brave window and check the requested permissions before installing.",
       "Installing extensions in Brave",
       "https://support.brave.app/hc/en-us/articles/360017909112-How-can-I-add-extensions-to-Brave",
     ],
@@ -144,7 +150,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I bring over just my Chrome bookmarks?",
-      "**Choose Bookmarks → Import Bookmarks and Settings in Brave.** Select Chrome and leave only bookmarks checked. You can also import a bookmarks HTML file.",
+      "**Open Brave from the Store first.** It uses a separate profile. Choose Bookmarks → Import Bookmarks and Settings, select your Chrome profile and leave only bookmarks checked. Verify a nested folder in that Brave window.",
       "Brave’s bookmark import guide",
       "https://support.brave.app/hc/en-us/articles/360019782291-How-do-I-import-or-export-browsing-data",
     ],
@@ -328,9 +334,15 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I limit access to one walkthrough?",
-      "**Set permissions on that clip before sharing its link.** Check the link from an account outside the intended group before you share a private recording.",
-      "Clips sharing permissions",
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/clips#features",
+      "**Open Share → General access** in Clips and limit viewing to invited people. Review who already has access, remove anyone who no longer needs it and invite the intended viewers. Check the sharing link before sending it.",
+      "How the Clips template handles sharing",
+      "https://github.com/BuilderIO/agent-native/blob/ba8ae9568069da3ef9a730ed445c408920cb4a9b/templates/clips/app/components/player/share-dialog.tsx#L216-L250",
+    ],
+    [
+      "Is a temporary Clips download link private?",
+      "**Anyone with the temporary file link can download the recording until it expires.** In the Clips template, owners can create these links even for private recordings. They expire after ten minutes by default. Send the ordinary restricted sharing link to viewers instead.",
+      "Clips download link settings",
+      "https://github.com/BuilderIO/agent-native/blob/ba8ae9568069da3ef9a730ed445c408920cb4a9b/templates/clips/actions/create-recording-download-link.ts#L28-L57",
     ],
   ],
   "google-calendar": [
@@ -449,10 +461,10 @@ export const appsQuestions: Record<string, Question[]> = {
       "https://dbeaver.com/docs/dbeaver/Data-compare/",
     ],
     [
-      "Can I copy rows into a table in another database?",
-      "**Use DBeaver’s data transfer wizard.** Choose the destination table and check the column mapping. Try a small sample first, especially if an ID starts with zeros.",
-      "DBeaver data transfer",
-      "https://dbeaver.com/docs/dbeaver/Data-transfer/",
+      "Why does an order look deleted when it’s still in the database?",
+      "**Check for a partial results warning.** The Compare results mod compares only loaded rows. When we gave its comparison code just the first row of the second result, order 42 appeared removed. Load all rows in both tabs and compare again with id as the key.",
+      "How we checked the comparison",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/sql/compare-results.md",
     ],
     [
       "How do I export just a few rows from a query?",

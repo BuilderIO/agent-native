@@ -69,9 +69,11 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     lead: "Univer Sheets gives you a private place to run the numbers on your Mac. Keep the team’s working copy in Google Sheets when several people edit it or you need to see who changed a figure.",
     options: {
       univer: {
-        fit: "Calculate and filter a private copy of a table.",
+        fit: "Which price should you keep?",
         detail:
-          "This edition can’t import or export Excel files. To check a quote, enter quantities in column A and prices in B. Type =A2*B2 in C2 and change the quantity. You can check the new total without changing the team’s quote.",
+          "Enable the optional Keep latest mod in Univer Sheets. Paste this table into A1, select A1:C7, right-click and choose Keep latest. Pick ID and Quote date, then choose Create sheets. Look for the price of 90 under Latest records and 88 under Excluded rows. All four Q2 and Q3 rows need review.",
+        example:
+          "ID\tQuote date\tPrice\nQ1\t2026-12-05\t90\nQ1\t2026-12-03\t88\nQ2\t2026-12-03\t40\nQ2\t2026-12-03\t45\nQ3\tunconfirmed\t50\nQ3\t2026-12-02\t58",
       },
     },
     notes: [
@@ -154,16 +156,16 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       drawdb: {
         fit: "Draw relationships and inspect the resulting SQL.",
         detail:
-          "A reading list can start with two tables for books and authors. A book with two authors changes the design. Add a third table linking each book to its authors, then inspect both foreign keys in the SQL. Diagrams stay in your Desktop profile.",
+          "A reading list can start with two tables for books and authors. A book with two authors changes the design. Add a third table linking each book to its authors, then inspect both foreign keys in the SQL. The Store saves diagrams in your local profile. Export a copy before moving to another computer.",
       },
     },
     notes: [
       {
         title: "Keep the editable schema", // i18n-ignore: English editorial edition only.
         detail:
-          "In dbdiagram.io, save your DBML and generate SQL for the database you use. Compare the foreign keys in that SQL with the diagram you rebuild. An exported image is useful for review, but you can’t use it to recreate the tables directly.",
-        label: "dbdiagram.io’s DBML editor and export options", // i18n-ignore: English editorial edition only.
-        url: "https://docs.dbdiagram.io/basic-editing-experience/",
+          "Keep your DBML from dbdiagram.io. In drawDB, export a diagram backup and test importing it before removing the original. Check the table positions, notes and both foreign keys. SQL describes the database, but it won’t tell you how you arranged the canvas.",
+        label: "How drawDB stores diagrams", // i18n-ignore: English editorial edition only.
+        url: "https://www.drawdb.app/docs/",
       },
     ],
   },
@@ -264,7 +266,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   excel: {
-    lead: "GridCraft is a free, open-source Excel alternative for updating budgets and charts. Keep Excel if the workbook runs VBA. Univer Sheets is an embeddable spreadsheet editor. This edition can’t open or save XLSX files.",
+    lead: "GridCraft is a free, open-source Excel alternative for updating budgets and charts. Keep the original XLSM in Excel for VBA. GridCraft’s Store download is an XLSX copy without the macros. Univer Sheets is an embeddable spreadsheet editor. This edition can’t open or save XLSX files.",
     options: {
       gridcraft: {
         fit: "Track a budget with a chart that changes as you edit.",

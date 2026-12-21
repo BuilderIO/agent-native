@@ -99,6 +99,12 @@ export const docsQuestions: Record<string, Question[]> = {
   ],
   "google-sheets": [
     [
+      "Why did Keep latest flag a row with a valid date?",
+      "**One bad date affects every row with that ID.** In our example, one Q3 date says “unconfirmed”, so even its dated quote goes to Review dates. Both Q2 quotes have the same latest date. Correct the dates in your source and run the mod again. The result sheets are snapshots.",
+      "How we checked the six quotes",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/office/keep-latest.md",
+    ],
+    [
       "Can I take a live price list offline and still get updates?",
       "**A pasted price is a snapshot.** If your quote uses IMPORTRANGE, Google Sheets fetches prices from another spreadsheet. Label the local copy with the date and refresh it from the source before sending a new quote.",
       "How IMPORTRANGE refreshes data",
@@ -106,7 +112,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "How can I try a different budget without changing the team’s sheet?",
-      "**Keep the shared sheet as the original.** Copy just the quantities and rates you want to vary into Univer Sheets, then calculate a separate total. When the team agrees, update the shared sheet so the decision appears in its version history.",
+      "**Keep the shared sheet as the original.** In a blank Univer sheet, paste the quantity into A2 and the unit price into B2. Enter =A2*B2 in C2 and change the quantity to check the total. When the team agrees, update the shared sheet so the decision appears in its version history.",
       "Google Sheets sharing and version history",
       "https://support.google.com/docs/answer/9331169?hl=en",
     ],
@@ -195,6 +201,18 @@ export const docsQuestions: Record<string, Question[]> = {
   ],
   amplitude: [
     [
+      "Why did a signup just before midnight drop out of my PostHog funnel?",
+      "**Check the report end date.** Someone who signs up at 11 pm and creates a workspace at 1 am finishes in two hours. A PostHog report ending at midnight misses that last step. Extend the report by a day for a 24-hour conversion window and filter the signup step to the original dates.",
+      "How PostHog applies the date range",
+      "https://posthog.com/docs/product-analytics/funnels",
+    ],
+    [
+      "Can I replay a visit from before I set up PostHog?",
+      "**Only visits you recorded are available.** Configure recording and masking on your site or app before the test. Check that a test recording reaches your PostHog Cloud project before relying on replay to investigate drop-offs.",
+      "Set up PostHog session replay",
+      "https://posthog.com/docs/session-replay/installation/web",
+    ],
+    [
       "Why do the same events produce different signup rates?",
       "**Compare the number of people at each step.** If the first count differs, check how each tool identifies a visitor who signs in. If the counts diverge later, match the step order, filters and time allowed to finish.",
       "PostHog’s funnel settings",
@@ -220,7 +238,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Will my Amplitude events appear when I open PostHog?",
-      "**Opening PostHog won’t bring over your Amplitude history.** The Store app reads your PostHog Cloud project. Make sure it receives both signup and workspace creation events before comparing conversion rates.",
+      "**Opening PostHog won’t bring over your Amplitude history.** The Store app reads your PostHog Cloud project. Check that both projects receive signup, email verification and workspace creation events.",
       "PostHog account and project requirements",
       "https://www.agent-native.com/apps/store/posthog/",
     ],
@@ -228,7 +246,7 @@ export const docsQuestions: Record<string, Question[]> = {
   "dbdiagram-io": [
     [
       "Should I save DBML, SQL or an image before switching?",
-      "**Keep the DBML and export SQL for your database.** DBML preserves the source your team can revise in dbdiagram.io. Compare the foreign keys in the SQL with the diagram you rebuild. Use an image for visual review.",
+      "**Keep the DBML and export SQL for your database.** The Store keeps drawDB diagrams in your local profile. Before moving computers, export a diagram backup and check it on the new machine. Verify the foreign keys, notes and table positions. An image is useful for review.",
       "dbdiagram.io editing and export options",
       "https://docs.dbdiagram.io/basic-editing-experience/",
     ],
@@ -394,15 +412,15 @@ export const docsQuestions: Record<string, Question[]> = {
   excel: [
     [
       "Why did my monthly report button stop working after I saved a copy?",
-      "**An XLSX file can’t store VBA macros.** Return to the original XLSM workbook if the button runs a macro. Changing the copy’s filename back to XLSM won’t restore the missing code.",
-      "Excel formats that preserve macros",
-      "https://support.microsoft.com/en-us/excel/file-formats-that-are-supported-in-excel",
+      "**Return to the original XLSM workbook in Excel.** GridCraft’s Save As command in the Store downloads an XLSX copy without VBA. Changing the filename back to XLSM won’t restore the code behind the button.",
+      "How GridCraft writes macro-enabled workbooks",
+      "https://github.com/storytold/gridcraft/blob/fc9fd456b70041e7beced6d295085b83349c3ea3/crates/xlsx/src/write.rs#L413-L417",
     ],
     [
-      "Can I edit an XLSX workbook in Univer Sheets and send it back?",
-      "**The Store edition of Univer Sheets can’t open or save XLSX files.** You can paste in figures to sort them. Use GridCraft or Excel to edit the workbook itself.",
-      "What the Store edition of Univer Sheets includes",
-      "https://www.agent-native.com/apps/store/univer/",
+      "Why did the customer count change after I refreshed a PivotTable?",
+      "**Check whether Excel switched from Distinct Count to Count.** A GridCraft export can show one customer at first, then count two orders from that customer after a refresh in Excel. Test with two orders from one customer before sharing the report.",
+      "How GridCraft exports Distinct Count",
+      "https://github.com/storytold/gridcraft/blob/fc9fd456b70041e7beced6d295085b83349c3ea3/crates/xlsx/src/pivot.rs#L8-L15",
     ],
     [
       "Can I use CSV to move a workbook with multiple tabs?",
@@ -414,13 +432,13 @@ export const docsQuestions: Record<string, Question[]> = {
       "Can GridCraft send an old XLS file back in the same format?",
       "**GridCraft reads older XLS files with some limitations and saves the edited copy as XLSX.** If another system requires XLS, keep the original and use an editor that can write that format.",
       "GridCraft’s Excel 97–2003 file support",
-      "https://github.com/storytold/gridcraft/blob/894b418bf24f4366c83e35a964567c876cfe6df1/docs/file-format-parity.md?plain=1#L89",
+      "https://github.com/storytold/gridcraft/blob/fc9fd456b70041e7beced6d295085b83349c3ea3/docs/file-format-parity.md?plain=1#L97",
     ],
     [
       "Will a password still protect the copy I save in GridCraft?",
       "**Save As writes an unencrypted copy** of a supported password-encrypted workbook. Keep the original and protect the new file before sharing it.",
       "GridCraft’s encrypted workbook limits",
-      "https://github.com/storytold/gridcraft/blob/894b418bf24f4366c83e35a964567c876cfe6df1/docs/file-format-parity.md?plain=1#L94",
+      "https://github.com/storytold/gridcraft/blob/fc9fd456b70041e7beced6d295085b83349c3ea3/docs/file-format-parity.md?plain=1#L102",
     ],
   ],
   powerpoint: [

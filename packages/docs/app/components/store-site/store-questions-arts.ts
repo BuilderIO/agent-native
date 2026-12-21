@@ -393,6 +393,18 @@ export const artsQuestions: Record<string, Question[]> = {
   ],
   arc: [
     [
+      "Can I import Arc Data Export.md directly into Zen?",
+      "**Zen needs the local Arc profile for automatic import.** On Mac, go to Settings → General → Import Data, choose Arc, select a profile and choose Spaces and pinned tabs. If you only have the Markdown file, open it in a text editor and pin the links you want in each Zen workspace.",
+      "How Zen finds Arc profiles",
+      "https://github.com/zen-browser/desktop/blob/a9b6d24f890de22ec0ea6b547d278431a2c02ed1/src/zen/migration/ZenProfileMigrators.sys.mjs#L24-L154",
+    ],
+    [
+      "What comes back when I restore archived tabs in Zen?",
+      "**The optional Archive idle tabs mod reopens saved links.** Save unfinished work first. Two tabs showing different sections of the same page can appear under Duplicates. Review the selection before choosing Archive & Close. In Local Archive, choose Restore and check which account is active. If the original container fails to open, the mod retries without specifying a container.",
+      "See the simulated tab and container checks",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/dev/zen-archive.md",
+    ],
+    [
       "Does an Arc Markdown export include my Easels?",
       "**Export your Easels separately.** On a Mac, download the Easels you created as a ZIP, unzip it and open index.html. If someone else owns a shared Easel, ask them for a copy.",
       "Arc’s instructions for saving Easels",
