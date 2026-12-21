@@ -314,8 +314,8 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "PdfCraft **rotated just the first page** and kept all six lines of text in order. Acrobat required sign-in to edit the file.",
       method:
-        "December 19–20, 2026 · We checked page changes in both web viewers using the same 15-page PDF. In separate checks with PdfCraft 0.23.2, all 12 exports of three-page and 60-page files kept every page and its text.",
-      source: "office/README.md#acrobat-web-and-pdfcraft",
+        "December 19–20, 2026 · In four checks with a three-page PDF, PdfCraft 0.23.2 turned the first page 90° clockwise and left the other two upright. We then tested three-page and 60-page PDFs six times each in the web editor. All 12 downloads kept the page count and text.",
+      source: "office/README.md#pdf-page-rotation",
       runs: [
         {
           app: "Adobe Acrobat",
@@ -1378,8 +1378,8 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "FilmCraft’s MOV **kept the corrected caption and zooms**. All three H.264 MP4 exports in the standard web release failed to start.",
       method:
-        "December 19–20, 2026 · We checked a four-second movie in FilmCraft 0.21.1. A separate patched build disabled video encoder threads. Both web editors restored and removed a title on the timeline with Undo and Redo. We checked the timeline only. CapCut displayed an offline error and made blocked requests.",
-      source: "media/README.md#undo-and-redo-on-a-title-clip",
+        "December 19, 2026 · We edited a caption in a four-second FilmCraft 0.21.1 project. All three MOV files played through all 96 frames. A separate experimental build exported MP4 after we disabled encoder threads. We didn’t test moving the project into CapCut.",
+      source: "media/README.md#filmcraft-0211",
       runs: [
         {
           app: "CapCut",
@@ -2492,8 +2492,8 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "Excel and GridCraft **kept all eight formulas** in the saved workbook. Changing one seasonal count by ten raised the annual total from 478 to 488.",
       method:
-        "December 19–20, 2026 · We verified four of seven workbook downloads and four of six paste attempts in Excel for the web. We checked selections in Excel, GridCraft and Univer Sheets. In GridCraft, entering digits too closely together caused lost input. The modified indicator remained after download. We checked pasted cells, formula results and undo in Univer, including the 80-point increase across 12 sheets. The Store edition of Univer Sheets cannot save XLSX files.",
-      source: "office/README.md#keyboard-selection",
+        "December 20, 2026 · We changed cell C6 from 148 to 158 in Excel for Mac 16.118 and GridCraft 0.20.0 in a browser. We checked five saved copies per editor. In a separate web test we could verify only four of seven Excel downloads. GridCraft missed digits when we typed too quickly and still showed unsaved changes after download. The Store edition of Univer Sheets can recalculate formulas but can’t save XLSX files.",
+      source: "office/README.md#local-saves-and-exports",
       runs: [
         {
           app: "Univer Sheets",
@@ -2775,8 +2775,8 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "FilmCraft’s **MOV preserved the zooms after a caption edit**. The standard web release couldn’t start an H.264 MP4 export, and transfer to Final Cut Pro remains unverified.",
       method:
-        "December 19, 2026 · We changed a caption in a four-second video in FilmCraft 0.21.1 and checked the exported movie. We also checked a patched build with video encoder threads disabled.",
-      source: "media/README.md",
+        "December 19, 2026 · We changed a caption in a four-second FilmCraft 0.21.1 project. All three MOV exports matched byte for byte and played at 24 frames per second. A separate experimental build exported MP4 with encoder threads disabled.",
+      source: "media/README.md#filmcraft-0211",
       runs: [
         {
           app: "FilmCraft",
@@ -2836,10 +2836,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Smart Folders",
           id: "smart-folders",
           values: ["verified", "partial"],
-          note: "Create the Smart Folder in Finder. RustyFiles can open the saved search and rerun it locally.",
+          note: "Create and edit Smart Folders in Finder. RustyFiles can rerun a saved search, but it skips the network portion of a search and returns up to 50,000 results.",
           sources: [
             "https://support.apple.com/guide/mac-help/mchlp2804/mac",
-            "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/Finderlike.swift#L39-L72",
+            "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/Finderlike.swift#L39-L76",
           ],
         },
         {
@@ -2849,27 +2849,27 @@ const reports: Partial<Record<string, Report>> = {
           note: "The Agent-Native edition of RustyFiles disables Ferry, its nearby sharing feature, and can’t use AirDrop. Use Finder to send or receive files over AirDrop.",
           sources: [
             "https://support.apple.com/guide/mac-help/mh35868/mac",
-            "https://github.com/gelenmedya/rustyfiles/blob/v1.3.1/README.md",
+            "https://github.com/BuilderIO/agent-native/blob/main/mods/rustyfiles/README.md#launch-preferences",
           ],
         },
         {
           name: "ZIP archives",
           id: "zip-archives",
           values: ["verified", "verified"],
-          note: "Finder expands a ZIP into a folder. RustyFiles lets you browse inside the archive first.",
+          note: "Finder expands the whole ZIP. RustyFiles lets you browse subfolders and copy just the files you need.",
           sources: [
             "https://support.apple.com/guide/mac-help/zip-and-unzip-files-and-folders-on-mac-mchlp2528/mac",
-            "https://github.com/gelenmedya/rustyfiles/tree/v1.3.0#readme",
+            "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/FileListController.swift#L1308-L1335",
           ],
         },
         {
           name: "Quick Look",
           id: "quick-look",
           values: ["verified", "verified"],
-          note: "Press Space in either Mac app to check a file without opening its editor.",
+          note: "Press Space to preview a file in either app. Inside a ZIP, RustyFiles makes a temporary copy for Quick Look.",
           sources: [
             "https://support.apple.com/guide/mac-help/mh14119/mac",
-            "https://github.com/gelenmedya/rustyfiles/tree/v1.3.0#readme",
+            "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/FileListController.swift#L2646-L2671",
           ],
         },
         {
@@ -2886,10 +2886,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Color tags",
           id: "color-tags",
           values: ["verified", "verified"],
-          note: "Both offer color tags. Check whether existing Finder tags carry over before reorganizing a library.",
+          note: "RustyFiles reads and changes Finder tags on your files. It keeps its own list of tag names and colors for the menu and sidebar.",
           sources: [
             "https://support.apple.com/guide/mac-help/organize-your-files-in-the-finder-mchle9f0a1b2/mac",
-            "https://github.com/gelenmedya/rustyfiles/tree/v1.3.0#readme",
+            "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/ContextMenus.swift#L157-L178",
           ],
         },
       ],
@@ -2898,7 +2898,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "Finder and RustyFiles made **byte-for-byte copies**. Scripts that look for Finder’s “Sample1 copy” will need to recognize RustyFiles’ “Sample1 - Copy” too.",
       method:
-        "December 19, 2026 · M2 Pro · macOS 26.5.2. We created, renamed and duplicated a folder of 16 files in RustyFiles 1.3.1 and Finder 26.4, then found the same filename in both folders. Keyboard events and AppleScript measure different things, so we left out speed comparisons. Background load was uncontrolled.",
+        "December 19, 2026 · M2 Pro · macOS 26.5.2. We created, renamed and duplicated a folder of 16 files in the portable release of RustyFiles 1.3.1 and Finder 26.4, then found the same filename in both folders. The Store ships RustyFiles 1.3.0. Keyboard events and AppleScript measure different things, so we left out speed comparisons. Background load was uncontrolled.",
       source: "finder/README.md",
       runs: [],
       images: [
@@ -3653,8 +3653,8 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "The Rank sharpness mod **put the sharper photo first** in a simulated row.",
       method:
-        "December 19–20, 2026 · We checked two photos and one unreadable image without the Immich server. In separate public shares we moved different pictures 120 pixels and back at 1.33× zoom in Google Photos and 2× in Immich. We verified the two Google Photos wallpapers against the original viewer images. An earlier Immich demo required sign-in.",
-      source: "visual/README.md#panning-a-photo",
+        "December 19, 2026 · In all five checks the Immich mod put the sharp photo first, the blurred copy second and the unreadable file last. It kept our original selection and restored the original order when we turned it off. We used a simulated gallery without an Immich server.",
+      source: "visual/README.md#what-worked",
       runs: [
         {
           app: "Google Photos",
@@ -4302,8 +4302,8 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "LightCraft **kept the five-star rating** in resized JPEGs. We couldn’t recover the Pick flag, so use stars to pass selections to another editor.",
       method:
-        "December 19–20, 2026 · We exported a 3,900 × 3,900 photo in LightCraft 0.22.0 at quality 90 in sRGB. In a separate test with the same open JPEG, a click raised exposure by 1.00 EV in Lightroom web and 0.99 EV in LightCraft. A double-click reset both to zero.",
-      source: "visual/README.md#exposure-adjustments",
+        "December 19, 2026 · We marked a 3,900 × 3,900 photo as a Pick and gave it five stars in LightCraft 0.22.0. All five 2,048 × 2,048 JPEG exports matched byte for byte. The exported XMP metadata contained the rating but no Pick field. We didn’t test how Lightroom imports those ratings.",
+      source: "visual/README.md#what-worked",
       runs: [
         {
           app: "Adobe Lightroom",
@@ -4463,8 +4463,8 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "Agent-Native Clips **preserved five cues and their exact timestamps** in the downloaded SRT.",
       method:
-        "December 20, 2026 · We checked playback and seeking in the public Loom embed and the Clips player with the same one-minute video. We checked caption export separately. We didn’t test recording or sharing.",
-      source: "comms/README.md#streaming-the-same-video",
+        "December 19, 2026 · We loaded five timed captions into the Clips transcript panel. All ten SRT downloads matched the reference file byte for byte across two builds. We supplied the text and didn’t test speech recognition, recording or sharing.",
+      source: "comms/README.md#repeat-the-checks",
       runs: [
         {
           app: "Loom",
@@ -4521,15 +4521,15 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Loom",
-        period: "2017–2024",
+        period: "2017–2025",
         sources: [
           {
             label: "Hacker News",
-            counts: [8, 6, 7],
+            counts: [19, 7, 7],
           },
         ],
         takeaway:
-          "Teams liked sharing **instant links** to narrated demos and code walkthroughs across time zones. Some found video updates **harder to skim and search** than documents. Others switched when Slack added recording.",
+          "One developer shared a **three-minute walkthrough** of a pull request and got approval a few hours later. Others found video updates **harder to skim and search** than written notes. One person usually skimmed a coworker’s transcript instead of watching the video.",
         href: "loom.md",
       },
     ],
@@ -5184,11 +5184,11 @@ const reports: Partial<Record<string, Report>> = {
           },
           {
             label: "Hacker News",
-            counts: [19, 6, 4],
+            counts: [20, 6, 4],
           },
         ],
         takeaway:
-          "Readers liked **live Markdown previews**, math support and saving work to Drive or GitHub. **Mobile editing** and sync occasionally disrupted typing. GitHub issues overrepresent bugs in this mixed sample.",
+          "Readers liked **live Markdown previews**, math support and saving work to Drive or GitHub. In one early report, following a link to a heading scrolled both the editor and the preview to that section. **Mobile editing** and sync occasionally disrupted typing. GitHub issues overrepresent bugs in this mixed sample.",
         href: "stackedit.md",
       },
     ],
@@ -5400,8 +5400,8 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "Refreshing the NoteCraft demo **erased a newly titled page**. Check how your installation saves changes before moving a notebook.",
       method:
-        "December 19–20, 2026 · We checked five titles in NoteCraft demo 0.0.39, pasted 100 paragraphs and verified five undos. We also scrolled the same 22 lines in OneNote web in viewing mode and NoteCraft 0.0.34 in edit mode. The pages used different spacing.",
-      source: "notes/README.md#scrolling-through-a-session-note",
+        "December 19, 2026 · We created a page titled “Harbor survey” in the NoteCraft 0.0.39 demo. The title appeared in all five checks. Reloading cleared the demo. We didn’t test whether a local installation keeps the page.",
+      source: "notes/README.md#harbor-survey",
       runs: [
         {
           app: "Microsoft OneNote",
@@ -6221,8 +6221,8 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "FilmCraft produced a **playable MOV for review** after a caption edit. Its standard web release couldn’t start an H.264 MP4 export. Editable Premiere Pro transfer remains unverified.",
       method:
-        "December 19, 2026 · We changed a caption in a four-second video in FilmCraft 0.21.1 and checked the exported movie. We also checked a patched build with video encoder threads disabled.",
-      source: "media/README.md",
+        "December 19, 2026 · We replaced a caption in FilmCraft 0.21.1 and checked all three MOV files. Each contained 96 frames, with the caption visible for 60. MP4 export worked only in a separate build with encoder threads disabled.",
+      source: "media/README.md#filmcraft-0211",
       runs: [
         {
           app: "FilmCraft",
@@ -7644,11 +7644,11 @@ const reports: Partial<Record<string, Report>> = {
           },
           {
             label: "Hacker News",
-            counts: [19, 6, 4],
+            counts: [20, 6, 4],
           },
         ],
         takeaway:
-          "Readers liked **live Markdown previews**, math support and saving work to Drive or GitHub. **Mobile editing** and sync occasionally disrupted typing. GitHub issues overrepresent bugs in this mixed sample.",
+          "Readers liked **live Markdown previews**, math support and saving work to Drive or GitHub. In one early report, following a link to a heading scrolled both the editor and the preview to that section. **Mobile editing** and sync occasionally disrupted typing. GitHub issues overrepresent bugs in this mixed sample.",
         href: "stackedit.md",
       },
     ],

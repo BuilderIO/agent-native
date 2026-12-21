@@ -85,7 +85,7 @@ export const recommendations: Record<string, string> = {
   "google-chrome":
     "Brave blocks **third-party ads by default**. Choose it if your extensions work there and you can pair your devices with Brave Sync. Keep Chrome to open your computer’s tabs on a phone through your Google Account.",
   finder:
-    "Use RustyFiles to compare a ZIP with the original folder **before extracting it**. Keep Finder for Smart Folders and AirDrop deliveries.",
+    "RustyFiles is a good fit if you often **pull a few files from a ZIP**. Keep Finder for editing saved searches and sharing files over AirDrop.",
   dropbox:
     "Choose Syncthing if you control both computers and they’re regularly **online together**. Keep Dropbox if clients need a download link that works while your laptop sleeps.",
   superhuman:

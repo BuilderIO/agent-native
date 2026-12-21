@@ -188,7 +188,8 @@ export const interfaceReferences: Partial<Record<string, string>> = {
   manus: "https://manus.im/",
   "premiere-pro":
     "https://helpx.adobe.com/premiere/desktop/edit-projects/edit-video-using-text-based-editing/overview-of-text-based-editing.html",
-  "final-cut-pro": "https://support.apple.com/guide/final-cut-pro/welcome/mac",
+  "final-cut-pro":
+    "https://support.apple.com/guide/final-cut-pro/final-cut-pro-interface-ver92bd100a/mac",
   audition:
     "https://helpx.adobe.com/audition/desktop/workspace-and-setup/viewing-zooming-navigating-audio.html",
   "ableton-live": "https://www.ableton.com/en/live-manual/12/first-steps/",
@@ -207,5 +208,6 @@ export const interfaceReferences: Partial<Record<string, string>> = {
     "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/workspace/interface",
   "substance-3d-painter":
     "https://store.steampowered.com/app/4329260/Substance_3D_Painter_2026/",
-  pixelmator: "https://support.apple.com/guide/pixelmator-pro/welcome/mac",
+  pixelmator:
+    "https://support.apple.com/guide/pixelmator-pro/pixelmator-pro-interface-pix96e754af4/4.4/mac/26",
 };

@@ -134,21 +134,21 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   finder: {
-    lead: "RustyFiles lets you **browse two folders side by side** and open a ZIP like a folder. That’s handy when you’re checking what went into a delivery. Keep Finder close if you organize projects with saved searches or share files with AirDrop.",
+    lead: "When a client sends a ZIP of photos and you need just one, RustyFiles lets you **open the archive in one pane** and your project folder in the other. Press Space to check the shot, then copy it across.",
     options: {
       rustyfiles: {
         fit: "Check two folders before handing off photos.",
         detail:
-          "Before you send a client a folder of photos, open Compare folders from the menu bar. Compare the delivery with your approved selects. Look for missing images and files that changed after approval, even if the names are identical.",
+          "Enable the **Compare folders** mod and open it from the menu bar. Drop in the approved folder and the delivery folder. It checks subfolders and catches edits even when the filename, size and date still match. If the delivery is a ZIP, extract it first.",
       },
     },
     notes: [
       {
         title: "Using RustyFiles alongside Finder", // i18n-ignore: English editorial edition only.
         detail:
-          "The Agent-Native edition requires an Apple silicon Mac running macOS 26 or later. This edition turns off automatic organization and Ferry, RustyFiles’ nearby sharing feature. Use Finder for AirDrop. You can still use Finder’s tags to group related files across different folders.",
-        label: "Apple’s Finder organization guide", // i18n-ignore: English editorial edition only.
-        url: "https://support.apple.com/guide/mac-help/organize-your-files-in-the-finder-mchle9f0a1b2/mac",
+          "The Store offers RustyFiles 1.3.0 for Apple silicon Macs running macOS 26 or later. The Mac app is in beta. Finder stays your default file manager. Use it for AirDrop and for creating Smart Folders.",
+        label: "RustyFiles in the Store", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/BuilderIO/agent-native/blob/main/mods/rustyfiles/README.md",
       },
     ],
   },

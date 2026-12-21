@@ -164,21 +164,27 @@ export const appsQuestions: Record<string, Question[]> = {
   finder: [
     [
       "Can I check a ZIP file in RustyFiles before unpacking it?",
-      "**Open the archive like a folder.** RustyFiles also browses 7z, RAR, tar and ISO files. To check a delivery, put the archive in one pane and your source folder in the other.",
-      "RustyFiles 1.3.0 archive support",
-      "https://github.com/gelenmedya/rustyfiles/tree/v1.3.0#readme",
+      "**Double-click the ZIP** and browse its folders. Select a file, press ⌘C, open the destination and press ⌘V. RustyFiles extracts the selection to temporary storage when you copy it.",
+      "How RustyFiles copies files from an archive",
+      "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/FileListController.swift#L1308-L1335",
     ],
     [
       "Where are the files in a Finder Smart Folder stored?",
-      "**A Smart Folder saves a search.** The files stay in their original folders, and the results change as files start or stop matching. Use each file’s original location to find it in RustyFiles.",
+      "**A Smart Folder saves a search.** The files stay in their original folders, and the results change as files start or stop matching. In RustyFiles, double-click the .savedSearch file to run the search again.",
       "How Smart Folders work on Mac",
       "https://support.apple.com/guide/mac-help/mchlp2804/mac",
     ],
     [
       "Can I preview files with the space bar in RustyFiles?",
-      "**Press Space for Quick Look on the Mac.** Select a file in either pane to preview it before you copy it.",
-      "RustyFiles for macOS",
-      "https://github.com/gelenmedya/rustyfiles/tree/v1.3.0#readme",
+      "**Select a file and press Space.** This works even inside a ZIP, where the side preview pane is unavailable.",
+      "Quick Look inside archives",
+      "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/FileListController.swift#L2646-L2671",
+    ],
+    [
+      "Will RustyFiles see my Finder tags?",
+      "**Yes.** Select a file and press ⌘I to see its tags. Right-click the file and choose Tags to change them. If a custom name is missing from the menu, choose Edit tags, then New tag and enter the same name.",
+      "Custom tags in RustyFiles",
+      "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/Tags.swift#L155-L175",
     ],
     [
       "Can I rename a batch of photos in RustyFiles?",
