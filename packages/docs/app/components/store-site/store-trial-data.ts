@@ -34,6 +34,38 @@ const captions = {
 
 const trials = [
   {
+    slug: "notion",
+    heading: "Did two projects turn into one?", // i18n-ignore: English editorial exercise
+    image: "/store-preview/samples/project-hours.svg",
+    width: 560,
+    height: 312,
+    alt: "Write copy and Check fonts belong to project 007 and total five hours. Proof, revise belongs to project 7 and takes two hours.",
+    instructions:
+      "In AppFlowy, choose Import → CSV in the sidebar and open the first file. Look for three tasks, including “Proof, revise” in one cell. Check whether the grid shows two project IDs or turns 007 into 7.",
+    check:
+      "Import the second file into a separate grid. Filter by ID-007 to find two tasks totaling five hours. ID-7 has one task taking two hours. Both files total seven hours, so the grand total alone can hide a lost ID.",
+    samples: [
+      ["Download the project hours (CSV)", "project-hours.csv"],
+      [
+        "Download the copy with ID prefixes (CSV)",
+        "project-hours-prefixed.csv",
+      ],
+    ],
+  },
+  {
+    slug: "autocad",
+    heading: "Why do five circles mean four holes?", // i18n-ignore: English editorial exercise
+    image: "/store-preview/samples/five-circles.svg",
+    width: 560,
+    height: 328,
+    alt: "Four circles near the corners of a rectangular plate are on the DRILL layer. The center circle is on MARK. All five have a diameter of 8 drawing units.",
+    instructions:
+      "Open the DXF in CADCraft with the optional Group circles mod enabled. Clear the selection and choose Tools → Group circles. Expand diameter 8. Four circles belong to DRILL. The fifth, at (60, 30), is a reference mark on MARK.",
+    check:
+      "Try the optional Total paths mod with nothing selected. The full drawing measures 485.664 units. Add just OUTLINE and DRILL to get 460.531. Hiding MARK still leaves its circle in the total.",
+    samples: [["Download the practice plate (DXF)", "five-circles.dxf"]],
+  },
+  {
     slug: "omnigraffle",
     heading: "Which route reaches Publish?", // i18n-ignore: English editorial exercise
     image: "/store-preview/samples/publication.svg",
@@ -48,6 +80,19 @@ const trials = [
       ["Download the diagram source (DOT text)", "publication.dot.txt"],
       ["Download the diagram (SVG)", "publication.svg"],
     ],
+  },
+  {
+    slug: "apple-notes",
+    heading: "Can you find a recipe by an ingredient in a photo?", // i18n-ignore: English editorial exercise
+    image: "/store-preview/samples/citrus-card.png",
+    width: 560,
+    height: 324,
+    alt: "Citrus salad for two. Thinly slice one bulb of fennel and toss with two sliced oranges, one tablespoon of olive oil and a pinch of salt.",
+    instructions:
+      "In Memos, attach the card to a new memo and type only “Citrus salad #dinner”. Save it and search for “fennel”. The word is on the card, so you can read it, but Memos searches the memo text.",
+    check:
+      "Add “fennel” to the memo, save and search again. This time the recipe should appear. Open it and check that you can still see the card before moving more recipes.",
+    samples: [["Download the recipe card (PNG)", "citrus-card.png"]],
   },
   {
     slug: "superhuman",

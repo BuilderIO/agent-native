@@ -403,6 +403,24 @@ export const appsQuestions: Record<string, Question[]> = {
       "https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN",
     ],
     [
+      "How do I schedule the same 20 minutes in Todoist?",
+      "**On Todoist Pro or Business, open Quick Add** and type “Edit proof tomorrow 13:00 for 20m #Studio”. Choose Studio from the suggestions. Check that the task starts at 1 pm and lasts 20 minutes.",
+      "How Todoist reads task durations",
+      "https://www.todoist.com/help/todoist/features/set-a-task-duration-L1kYkZv8d",
+    ],
+    [
+      "Why did Quick capture leave the time in my task title?",
+      "**Use “tomorrow 1pm 20m” in Quick capture.** The mod reads 1pm as the scheduled time and 20m as the estimate. If you paste Todoist’s “tomorrow 13:00 for 20m”, the words “13:00 for” stay in the title and the task has no start time. Set a deadline or reminder separately.",
+      "How Quick capture reads dates and estimates",
+      "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/super-productivity/super-productivity-quick-capture/changes.patch#L292-L344",
+    ],
+    [
+      "Why does Quick capture show Inbox instead of my project?",
+      "**Check that the name after # matches exactly one project.** If Studio is missing or two projects share that name, Quick capture leaves #Studio in the title and sends the task to Inbox. If you already saved it, choose Undo in the Task added notification and enter it again.",
+      "How Quick capture saves and removes a task",
+      "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/super-productivity/super-productivity-quick-capture/changes.patch#L215-L246",
+    ],
+    [
       "Can I move a work session without changing the deadline?",
       "**Super Productivity schedules work separately from the deadline.** If your proposal is due Friday, you can move Tuesday’s writing session to Wednesday without changing the due date.",
       "How scheduled tasks work",

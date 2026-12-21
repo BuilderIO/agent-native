@@ -92,9 +92,15 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "How can I find recipes in Memos without recreating my folders?",
-      "**Add a tag like #dinner to each recipe.** Browse the tag for meal ideas or search for an ingredient in the text.",
-      "Tags and search in Memos",
-      "https://www.agent-native.com/apps/store/memos/",
+      "**Select #dinner in the sidebar on Home.** Use Quick Find to search for an ingredient within that tag. Type the ingredient into the memo itself so you can find it even when the recipe is a photo.",
+      "How Memos combines search terms and tags",
+      "https://github.com/usememos/memos/blob/26.11.3/web/src/hooks/useMemoFilters.ts#L60-L96",
+    ],
+    [
+      "How do I find the Apple note that contains a particular photo?",
+      "**Choose View → Show Attachments Browser in Notes on Mac.** Control-click the photo and choose Show in Note. Locked notes stay out of this browser even after you unlock them. If the photo is missing, look for the note by title.",
+      "Apple’s guide to finding attachments",
+      "https://support.apple.com/guide/notes/apd9953dabf9/mac",
     ],
     [
       "Can I let someone read a shared Apple note without giving them editing access?",
@@ -133,6 +139,12 @@ export const docsQuestions: Record<string, Question[]> = {
       "**Give them Commenter access to the Google sheet.** They can leave a question on the cell while you keep control of the figure.",
       "Google Sheets access levels",
       "https://support.google.com/docs/answer/9331169?hl=en",
+    ],
+    [
+      "Why did a blank month appear in my list?",
+      "**Clear the cell and run Unpivot columns again.** The optional Univer mod treats a space as a value, even when Skip blank values is on. A zero also stays in the list. Keep it when the month had no sales and leave the cell empty when the figure is unknown.",
+      "How Univer’s Unpivot columns mod checks for blanks",
+      "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/univer/univer-unpivot-columns/changes.patch#L767-L775",
     ],
     [
       "Can I return my Univer Sheets changes as an Excel workbook?",
@@ -181,6 +193,18 @@ export const docsQuestions: Record<string, Question[]> = {
   ],
   onenote: [
     [
+      "Can I share just one live OneNote page?",
+      "**A page link takes people to the page if they already have notebook access.** OneNote no longer offers live sharing for a single page. Sharing the notebook can expose other pages, even with view-only access.",
+      "Microsoft’s notebook sharing rules",
+      "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/how-to-share-a-onenote-notebook",
+    ],
+    [
+      "How do I send a single page from OneNote for Mac?",
+      "**Open the page and choose File → Save as PDF.** Review the saved file before sending it. Later changes stay in OneNote, so send a fresh PDF if the decision changes.",
+      "Save a OneNote page as a PDF on Mac",
+      "https://support.microsoft.com/en-us/onenote/onenote-for-mac-help-and-learning/export-notes-as-a-pdf-file-in-onenote-for-mac",
+    ],
+    [
       "Why can’t I download my whole work notebook?",
       "**OneNote’s web export is for personal OneDrive notebooks.** It excludes notebooks stored in work or school OneDrive accounts and SharePoint. Check the notebook’s location before planning a bulk move.",
       "Microsoft’s notebook export limits",
@@ -194,9 +218,21 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I reopen a NoteCraft sketch tomorrow to keep drawing?",
-      "**Save a screenshot before you refresh or close NoteCraft.** The standalone version can remember your preferences while losing the page. A screenshot preserves the picture. If you want to edit individual strokes tomorrow, draw directly in OneNote.",
-      "NoteCraft’s limits on saving edits",
-      "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/notecraft/001-web-build.patch#L167-L179",
+      "**Draw in OneNote if you need editable strokes tomorrow.** In NoteCraft, try File → Print → Save as PDF. We haven’t verified the PDF download in the Store edition. Open the file and check the text and pen marks together. If anything is missing, take a screenshot before closing the tab.",
+      "How NoteCraft prepares the PDF download",
+      "https://github.com/AlienTechSoftware/notecraft/blob/f3b267d4c2e13ea82058001ad140839b9d851b0e/crates/ui-egui/src/app.rs#L11911-L11958",
+    ],
+    [
+      "Which notes refer to a decision I changed?",
+      "**Right-click the decision page in NoteCraft and choose Show backlinks** with the optional mod enabled. Select a result to jump to the paragraph that links to your decision. Two paragraphs on one page can appear as two results.",
+      "How Show backlinks finds referring paragraphs",
+      "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/notecraft/notecraft-show-backlinks/changes.patch#L112-L164",
+    ],
+    [
+      "Does NoteCraft check links to websites?",
+      "**The optional Find broken links mod skips web addresses.** Open notebook search, choose the scope and click Find broken links. It flags missing local targets and links outside the notebook. Check web links separately.",
+      "Which links NoteCraft checks",
+      "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/notecraft/notecraft-find-broken-links/changes.patch#L129-L182",
     ],
     [
       "Why did OneNote make two copies of our meeting notes?",
@@ -416,9 +452,15 @@ export const docsQuestions: Record<string, Question[]> = {
   notion: [
     [
       "Will my linked Notion databases still work after a CSV export?",
-      "**Relations become text URLs.** A task may still show a link to a project, but editing the project won’t update a rollup in your spreadsheet. Rebuild one relationship and compare its totals before moving the rest.",
+      "**Relations become text URLs.** A task can still point to its Notion project without updating the project total. If the CSV includes a calculated value, treat it as a snapshot until you rebuild the calculation and check it by changing a task.",
       "Notion’s explanation of exported relations",
       "https://www.notion.com/help/relations-and-rollups",
+    ],
+    [
+      "Why did a project ID lose its leading zeros?",
+      "**AppFlowy checks the first ten nonempty values to choose a column type.** If they all look numeric, 007 can appear as 7. Keep the original CSV. In a copy, add a prefix such as ID- to each project code before importing. Check the same codes in any related tables.",
+      "How AppFlowy detects numbers in CSV columns",
+      "https://github.com/AppFlowy-IO/AppFlowy-Collab/blob/4dfccefb9e4fd35240107b93fb4b5966295b452e/collab-database/src/template/csv.rs#L179-L221",
     ],
     [
       "Can I move a whole Notion wiki as Markdown?",
@@ -451,6 +493,12 @@ export const docsQuestions: Record<string, Question[]> = {
       "**Return to the original XLSM workbook in Excel.** GridCraft’s Save As command in the Store downloads an XLSX copy without VBA. Changing the filename back to XLSM won’t restore the code behind the button.",
       "How GridCraft writes macro-enabled workbooks",
       "https://github.com/storytold/gridcraft/blob/fc9fd456b70041e7beced6d295085b83349c3ea3/crates/xlsx/src/write.rs#L413-L417",
+    ],
+    [
+      "How can I include April when I refresh a monthly report?",
+      "**In Excel’s Power Query Editor, select the columns you want to keep, such as Rep.** Choose Unpivot Other Columns. Add April inside the source table and refresh the query. Check that April reaches that step and that any new column you want to keep, such as Region, is also selected as an ID.",
+      "How Power Query handles new columns on refresh",
+      "https://learn.microsoft.com/en-us/power-query/unpivot-column#unpivot-other-columns",
     ],
     [
       "Why did the customer count change after I refreshed a PivotTable?",

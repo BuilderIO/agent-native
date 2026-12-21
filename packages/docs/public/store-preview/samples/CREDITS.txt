@@ -45,3 +45,9 @@ publication.dot.txt and publication.svg — Original publishing workflow and the
 four-bar-cues.wav — Original 48 kHz mono practice track with one, two, three and four notes in successive bars at 120 BPM.
 tide-in-d.musicxml — Reference score for the transposition exercise. Each note in Tide Study moves up a major second.
 split-mics.wav — Original 48 kHz stereo channel exercise. One 220 Hz tone on the left and two 880 Hz tones on the right, each peaking at −12.04 dBFS.
+
+citrus-card.png — Original recipe card for the Apple Notes search exercise. The ingredient names appear only in the image pixels.
+
+five-circles.dxf and five-circles.svg — Original practice drawing and annotated diagram for the AutoCAD guide. Dimensions are in drawing units.
+
+project-hours.csv, project-hours-prefixed.csv and project-hours.svg — Original three-task exercise for the Notion guide. The two project IDs are intentionally different.

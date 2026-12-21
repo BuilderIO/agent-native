@@ -269,12 +269,13 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   todoist: {
-    lead: "Super Productivity pairs a daily planner with a timer for each task. It’s a good place to find out why a morning of short tasks takes all day. If you plan on a laptop and check tasks on your phone, keep Todoist. The Store edition of Super Productivity saves tasks on this device. Our trial covered adding tasks only.",
+    lead: "Super Productivity pairs a daily planner with a timer for each task. It’s a good place to find out why a morning of short tasks takes all day. If you plan on a laptop and check tasks on your phone, keep Todoist. The Store edition of Super Productivity saves tasks on this device. Our task-entry trial used Quick Add. The Quick capture example below requires a separate mod.",
     options: {
       "super-productivity": {
         fit: "Compare the time you planned with the time you spent.",
         detail:
-          "Give a task a 20-minute estimate and run its timer while you work. If it takes 35 minutes, make room for that extra time in tomorrow’s plan. Try the Reschedule overdue tasks mod on a missed work session and check that the final deadline stays put.",
+          "Enable the optional Quick capture mod. Open Quick capture in the header and enter the line below, replacing Studio with an existing one-word project name. Check the project, tomorrow’s date, 1 pm and 20 min before pressing Enter. Run the timer while you review the proof and compare the result with your estimate.",
+        example: "Edit proof tomorrow 1pm 20m #Studio",
       },
     },
     notes: [
