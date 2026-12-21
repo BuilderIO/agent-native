@@ -65,7 +65,7 @@ Quand un même déploiement sert de nombreux clients, chacun avec sa propre orga
 
 ```ts filename="server/plugins/org-creation.ts"
 import { registerOrgCreationPolicy } from "@agent-native/core/org";
-import { defineNitroPlugin } from "@agent-native/core/server";
+import { defineNitroPlugin, getAppConfig } from "@agent-native/core/server";
 
 import { hasBusinessPlan } from "../lib/customers.js";
 
@@ -73,6 +73,11 @@ export default defineNitroPlugin(() => {
   registerOrgCreationPolicy({
     id: "business-owners",
     async allow({ email }) {
+      // Operators first, so a failing plan lookup can't lock them out.
+      const operators = getAppConfig().access.bootstrapAdmins;
+      if (operators.some((admin) => admin.trim().toLowerCase() === email)) {
+        return { status: "allowed" };
+      }
       const allowed = await hasBusinessPlan(email);
       return { status: allowed ? "allowed" : "refused" };
     },
