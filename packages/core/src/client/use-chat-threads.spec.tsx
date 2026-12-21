@@ -2107,9 +2107,13 @@ describe("useChatThreads", () => {
       await Promise.resolve();
     });
 
-    expect(hook!.activeThreadId).toBe("later-route-thread");
-    expect(hook!.isThreadPersisted("later-route-thread")).toBe(true);
-    expect(hook!.isNewThread("later-route-thread")).toBe(false);
+    function currentHook() {
+      if (!hook) throw new Error("Expected the thread hook to be mounted");
+      return hook;
+    }
+    expect(currentHook().activeThreadId).toBe("later-route-thread");
+    expect(currentHook().isThreadPersisted("later-route-thread")).toBe(true);
+    expect(currentHook().isNewThread("later-route-thread")).toBe(false);
     const lookups = () =>
       fetchMock.mock.calls.filter(
         ([url]) => url === "/chat/threads/later-route-thread",
@@ -2118,11 +2122,12 @@ describe("useChatThreads", () => {
 
     routeThread.title = "Updated title";
     await act(async () => {
-      hook!.refreshThreads();
+      currentHook().refreshThreads();
     });
-    expect(hook!.activeThreadId).toBe(routeThread.id);
+    expect(currentHook().activeThreadId).toBe(routeThread.id);
     expect(
-      hook!.threads.find((thread) => thread.id === routeThread.id)?.title,
+      currentHook().threads.find((thread) => thread.id === routeThread.id)
+        ?.title,
     ).toBe("Updated title");
     expect(lookups()).toHaveLength(2);
   });
