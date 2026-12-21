@@ -1819,6 +1819,10 @@ const messages = {
     editLabel: "Edit clip title (Lokalisiert)",
   },
   chapterList: {
+    intro: "Einleitung",
+    copyChapters: "Kapitel kopieren",
+    loopSelection: "Auswahl wiederholen",
+    stopLoop: "Wiederholung stoppen",
     add: "Kapitel hinzufügen",
     editLabel: "Kapitel bearbeiten",
     placeholder: "0:00 Einführung\n1:30 Nächster Abschnitt",
@@ -2301,6 +2305,7 @@ const messages = {
     flowSavingHistory: "Wird im Verlauf gespeichert…",
     flowPasted: "Eingefügt",
     flowCopied: "In die Zwischenablage kopiert",
+    flowAlsoOnClipboard: "Auch in die Zwischenablage kopiert",
     flowPastedHistoryFailed: "Eingefügt, aber nicht im Verlauf gespeichert",
     flowCopiedHistoryFailed: "Kopiert, aber nicht im Verlauf gespeichert",
     flowHistoryNotSaved: "Diktat wurde nicht im Verlauf gespeichert",

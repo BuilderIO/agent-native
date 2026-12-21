@@ -1049,6 +1049,8 @@ const rawLiteralFileIgnore = [
   ".stories.",
   "/ui/",
   "/__tests__/",
+  // Homepage films: mock app UI drawn as illustration (was baked into MP4s).
+  "/store-site/films/",
 ];
 
 const rawLiteralAttributeNames = [

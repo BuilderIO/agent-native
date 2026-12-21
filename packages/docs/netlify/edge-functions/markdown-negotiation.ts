@@ -1,3 +1,5 @@
+import { benchmarkRedirects } from "../../lib/benchmark-redirects.ts";
+
 const MARKDOWN_REWRITE_PREFIX = "/__agent-native-markdown";
 
 export function acceptsMarkdown(header: string | null): boolean {
@@ -26,6 +28,7 @@ export default function markdownNegotiation(request: Request): URL | undefined {
     !acceptsMarkdown(request.headers.get("accept")) ||
     url.pathname === MARKDOWN_REWRITE_PREFIX ||
     url.pathname.startsWith(`${MARKDOWN_REWRITE_PREFIX}/`) ||
+    benchmarkRedirects.has(url.pathname) ||
     isStaticAsset(url.pathname)
   ) {
     return undefined;
@@ -47,6 +50,9 @@ export const config = {
     "/__agent-native-markdown/*",
     "/api/*",
     "/assets/*",
+    "/apps/alternatives/report",
+    "/apps/alternatives/report/",
+    "/apps/alternatives/report.md",
     "/examples/self-hosted-chat/Dockerfile",
     "/apps/brain",
     "/apps/brain/",

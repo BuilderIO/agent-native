@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "notecraft-find-broken-links",
+  "app": "notecraft",
+  "title": "Find broken links",
+  "description": "Scan your notebooks from search and list unresolved local link targets without creating new pages.",
+  "summary": "Scan your notebooks from search and list unresolved local link targets without creating new pages.",
+  "base": "f3b267d4c2e13ea82058001ad140839b9d851b0e",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add a Find broken links action to NoteCraft's notebook search popup that scans the selected search scope read-only using forward link resolution, lists every missing or out-of-notebook local link in a native right-side panel without creating any pages or files, jumps to the source paragraph on click, and closes cleanly with Close or Esc."
+  }
+}

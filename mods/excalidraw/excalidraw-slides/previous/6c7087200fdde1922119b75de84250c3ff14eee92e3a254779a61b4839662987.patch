@@ -1,0 +1,638 @@
+diff --git a/packages/excalidraw/components/DefaultSidebar.tsx b/packages/excalidraw/components/DefaultSidebar.tsx
+index 70b0c2d6c..a9b9d26a3 100644
+--- a/packages/excalidraw/components/DefaultSidebar.tsx
++++ b/packages/excalidraw/components/DefaultSidebar.tsx
+@@ -15,6 +15,7 @@ import type { SidebarProps, SidebarTriggerProps } from "./Sidebar/common";
+ import { Sidebar } from "./Sidebar/Sidebar";
+ import "../components/dropdownMenu/DropdownMenu.scss";
+ import { SearchMenu } from "./SearchMenu";
++import { SLIDES_SIDEBAR_TAB, SlidesMenu, slidesIcon } from "./SlidesMenu";
+ import { LibraryIcon, searchIcon } from "./icons";
+ 
+ const DefaultSidebarTrigger = withInternalFallback(
+@@ -99,6 +100,9 @@ export const DefaultSidebar = Object.assign(
+                 <Sidebar.TabTrigger tab={LIBRARY_SIDEBAR_TAB}>
+                   {LibraryIcon}
+                 </Sidebar.TabTrigger>
++                <Sidebar.TabTrigger tab={SLIDES_SIDEBAR_TAB}>
++                  {slidesIcon}
++                </Sidebar.TabTrigger>
+                 <DefaultSidebarTabTriggersTunnel.Out />
+               </Sidebar.TabTriggers>
+             </Sidebar.Header>
+@@ -108,6 +112,9 @@ export const DefaultSidebar = Object.assign(
+             <Sidebar.Tab tab={CANVAS_SEARCH_TAB}>
+               <SearchMenu />
+             </Sidebar.Tab>
++            <Sidebar.Tab tab={SLIDES_SIDEBAR_TAB}>
++              <SlidesMenu />
++            </Sidebar.Tab>
+             {children}
+           </Sidebar.Tabs>
+         </Sidebar>
+diff --git a/packages/excalidraw/components/SlidesMenu.scss b/packages/excalidraw/components/SlidesMenu.scss
+new file mode 100644
+index 000000000..9f69ff681
+--- /dev/null
++++ b/packages/excalidraw/components/SlidesMenu.scss
+@@ -0,0 +1,96 @@
++.excalidraw {
++  .layer-ui__slides {
++    flex: 1 0 auto;
++    display: flex;
++    flex-direction: column;
++    padding: 8px 0 0 0;
++    min-height: 0;
++  }
++
++  .layer-ui__slides-header {
++    display: flex;
++    flex-direction: column;
++    gap: 0.75rem;
++    padding: 0 0.75rem 0.75rem 0.75rem;
++  }
++
++  .layer-ui__slides-title {
++    display: flex;
++    align-items: center;
++    gap: 0.5rem;
++    font-size: 0.875rem;
++    font-weight: 600;
++    color: var(--color-on-surface);
++  }
++
++  .layer-ui__slides-count {
++    font-size: 0.75rem;
++    font-weight: 400;
++    color: var(--color-gray-50);
++  }
++
++  .layer-ui__slides-sort {
++    width: 100%;
++  }
++
++  .layer-ui__slides-empty {
++    padding: 0.75rem 1rem;
++    font-size: 0.875rem;
++    color: var(--color-gray-50);
++  }
++
++  .layer-ui__slides-list {
++    list-style: none;
++    margin: 0;
++    padding: 0 0.5rem 0.75rem 0.5rem;
++    overflow-y: auto;
++    border-top: 1px solid var(--sidebar-border-color);
++  }
++
++  .layer-ui__slides-item {
++    display: flex;
++    align-items: center;
++    gap: 0.625rem;
++    width: 100%;
++    margin-top: 0.25rem;
++    padding: 0.5rem 0.625rem;
++    border: 0;
++    border-radius: var(--border-radius-md);
++    background: transparent;
++    color: var(--color-on-surface);
++    font: inherit;
++    font-size: 0.875rem;
++    text-align: start;
++    cursor: pointer;
++
++    &:hover {
++      background: var(--button-hover-bg);
++    }
++
++    &.is-selected {
++      background: var(--color-surface-primary-container);
++    }
++  }
++
++  .layer-ui__slides-number {
++    flex: 0 0 auto;
++    min-width: 1.25rem;
++    color: var(--color-gray-50);
++    font-variant-numeric: tabular-nums;
++  }
++
++  .layer-ui__slides-name {
++    flex: 1 1 auto;
++    min-width: 0;
++    overflow: hidden;
++    text-overflow: ellipsis;
++    white-space: nowrap;
++  }
++
++  .layer-ui__slides-x {
++    flex: 0 0 auto;
++    font-size: 0.75rem;
++    color: var(--color-gray-50);
++    font-variant-numeric: tabular-nums;
++  }
++}
+diff --git a/packages/excalidraw/components/SlidesMenu.tsx b/packages/excalidraw/components/SlidesMenu.tsx
+new file mode 100644
+index 000000000..9498002e3
+--- /dev/null
++++ b/packages/excalidraw/components/SlidesMenu.tsx
+@@ -0,0 +1,129 @@
++import clsx from "clsx";
++import { useApp, useExcalidrawElements, useExcalidrawSetAppState } from "./App";
++import { FilledButton } from "./FilledButton";
++import { createIcon } from "./icons";
++import { CaptureUpdateAction } from "../store";
++import {
++  getSlides,
++  isSortedLeftToRight,
++  rankUnrankedSlides,
++  slideLeft,
++  sortSlidesLeftToRight,
++} from "../element/slides";
++
++import "./SlidesMenu.scss";
++
++export const SLIDES_SIDEBAR_TAB = "slides";
++
++export const slidesIcon = createIcon(
++  <g strokeWidth={1.5}>
++    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
++    <path d="M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" />
++    <path d="M8 21h8" />
++    <path d="M12 17v4" />
++  </g>,
++  { width: 24, height: 24, fill: "none", stroke: "currentColor" },
++);
++
++const sortIcon = createIcon(
++  <g strokeWidth={1.5}>
++    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
++    <path d="M4 7h10" />
++    <path d="M4 12h7" />
++    <path d="M4 17h4" />
++    <path d="M17 8l3 -3l3 3" transform="translate(-1 0)" />
++    <path d="M19 5v14" />
++  </g>,
++  { width: 24, height: 24, fill: "none", stroke: "currentColor" },
++);
++
++export const SlidesMenu = () => {
++  const app = useApp();
++  const setAppState = useExcalidrawSetAppState();
++  // Re-reads when the board changes, so the list follows every drag and duplicate.
++  const elements = useExcalidrawElements();
++  const slides = getSlides(elements);
++  const sorted = isSortedLeftToRight(elements);
++
++  // Only a sort writes anything. Frames without a rank get one first, outside Undo and in an
++  // earlier commit than the sort, so the sort swaps one number for another and one Undo puts the
++  // old numbers back. Opening the list leaves the board untouched.
++  const sort = async () => {
++    const ranked = rankUnrankedSlides(app.scene.getElementsIncludingDeleted());
++    if (ranked) {
++      app.syncActionResult({
++        elements: ranked,
++        captureUpdate: CaptureUpdateAction.NEVER,
++      });
++      await new Promise((resolve) => setTimeout(resolve, 0));
++    }
++    const sortedScene = sortSlidesLeftToRight(
++      app.scene.getElementsIncludingDeleted(),
++    );
++    if (!sortedScene) {
++      return;
++    }
++    app.syncActionResult({
++      elements: sortedScene,
++      captureUpdate: CaptureUpdateAction.IMMEDIATELY,
++    });
++  };
++
++  const show = (id: string) => {
++    const frame = slides.find((slide) => slide.frame.id === id)?.frame;
++    if (!frame) {
++      return;
++    }
++    setAppState({ selectedElementIds: { [id]: true } });
++    app.scrollToContent(frame, { animate: true, fitToViewport: false });
++  };
++
++  return (
++    <div className="layer-ui__slides">
++      <div className="layer-ui__slides-header">
++        <span className="layer-ui__slides-title">
++          Slides
++          <span className="layer-ui__slides-count">{slides.length}</span>
++        </span>
++        <FilledButton
++          className="layer-ui__slides-sort"
++          label="Sort left to right"
++          size="medium"
++          variant={sorted ? "outlined" : "filled"}
++          color="primary"
++          icon={sortIcon}
++          onClick={sort}
++        >
++          Sort left to right
++        </FilledButton>
++      </div>
++      {slides.length === 0 ? (
++        <div className="layer-ui__slides-empty">
++          Draw a frame to make a slide.
++        </div>
++      ) : (
++        <ol className="layer-ui__slides-list">
++          {slides.map(({ frame, index }) => (
++            <li key={frame.id}>
++              <button
++                type="button"
++                className={clsx("layer-ui__slides-item", {
++                  "is-selected": !!app.state.selectedElementIds[frame.id],
++                })}
++                onClick={() => show(frame.id)}
++              >
++                <span className="layer-ui__slides-number">{index + 1}</span>
++                <span className="layer-ui__slides-name">
++                  {frame.name || `Frame ${index + 1}`}
++                </span>
++                <span className="layer-ui__slides-x">
++                  x {Math.round(slideLeft(frame))}
++                </span>
++              </button>
++            </li>
++          ))}
++        </ol>
++      )}
++    </div>
++  );
++};
+diff --git a/packages/excalidraw/element/slides.ts b/packages/excalidraw/element/slides.ts
+new file mode 100644
+index 000000000..314211523
+--- /dev/null
++++ b/packages/excalidraw/element/slides.ts
+@@ -0,0 +1,124 @@
++import type { ExcalidrawElement, ExcalidrawFrameLikeElement } from "./types";
++import { isFrameLikeElement } from "./typeChecks";
++import { newElementWith } from "./mutateElement";
++
++/** The key in a frame's customData that holds where it sits in the slide order. */
++export const SLIDE_ORDER_KEY = "slideOrder";
++
++export type Slide = {
++  frame: ExcalidrawFrameLikeElement;
++  /** Position in the scene array, the last tie breaker. */
++  sceneIndex: number;
++  /** Position in the slide order, from zero. */
++  index: number;
++};
++
++const rankOf = (frame: ExcalidrawFrameLikeElement) => {
++  const rank = frame.customData?.[SLIDE_ORDER_KEY];
++  return typeof rank === "number" && Number.isFinite(rank) ? rank : Infinity;
++};
++
++/**
++ * Top level frames in slide order: by their saved rank, then by where they sit in the scene. A
++ * frame without a rank follows the ranked ones. The scene array, and so what covers what, is
++ * never touched.
++ */
++export const getSlides = (elements: readonly ExcalidrawElement[]): Slide[] => {
++  const found: { frame: ExcalidrawFrameLikeElement; sceneIndex: number }[] = [];
++  elements.forEach((frame, sceneIndex) => {
++    if (!frame.isDeleted && isFrameLikeElement(frame) && !frame.frameId) {
++      found.push({ frame, sceneIndex });
++    }
++  });
++  return found
++    .sort(
++      (a, b) =>
++        (rankOf(a.frame) === rankOf(b.frame)
++          ? 0
++          : rankOf(a.frame) < rankOf(b.frame)
++          ? -1
++          : 1) || a.sceneIndex - b.sceneIndex,
++    )
++    .map((slide, index) => ({ ...slide, index }));
++};
++
++/** The left edge on the canvas, whichever way the frame was drawn. */
++export const slideLeft = (frame: ExcalidrawFrameLikeElement) =>
++  Math.min(frame.x, frame.x + frame.width);
++const slideTop = (frame: ExcalidrawFrameLikeElement) =>
++  Math.min(frame.y, frame.y + frame.height);
++
++/** Slides leftmost to rightmost by canvas X. Ties keep top to bottom, then the scene order. */
++const leftToRight = (slides: readonly Slide[]) =>
++  [...slides].sort(
++    (a, b) =>
++      slideLeft(a.frame) - slideLeft(b.frame) ||
++      slideTop(a.frame) - slideTop(b.frame) ||
++      a.sceneIndex - b.sceneIndex,
++  );
++
++/**
++ * Gives a rank to every frame that has none, after the ranked ones and in the order they already
++ * show. The order on screen does not change. Excalidraw cannot undo a property coming from
++ * nothing, so this runs first, outside Undo, and the sort that follows swaps one number for
++ * another. Returns null when every frame already has a rank.
++ */
++export const rankUnrankedSlides = (
++  elements: readonly ExcalidrawElement[],
++): ExcalidrawElement[] | null => {
++  const slides = getSlides(elements);
++  const missing = slides.filter((slide) => rankOf(slide.frame) === Infinity);
++  if (!missing.length) {
++    return null;
++  }
++  const highest = Math.max(
++    0,
++    ...slides
++      .filter((slide) => rankOf(slide.frame) !== Infinity)
++      .map((slide) => rankOf(slide.frame)),
++  );
++  const ranks = new Map(
++    missing.map((slide, i) => [slide.frame.id, highest + i + 1]),
++  );
++  return elements.map((element) => {
++    const rank = ranks.get(element.id);
++    return rank === undefined
++      ? element
++      : newElementWith(element, {
++          customData: { ...element.customData, [SLIDE_ORDER_KEY]: rank },
++        });
++  });
++};
++
++/** True when the slide order and every saved rank already read left to right. */
++export const isSortedLeftToRight = (elements: readonly ExcalidrawElement[]) => {
++  const current = getSlides(elements);
++  return leftToRight(current).every(
++    (slide, i) =>
++      slide.frame === current[i].frame && rankOf(slide.frame) === i + 1,
++  );
++};
++
++/**
++ * Ranks every slide 1, 2, 3 by canvas X and writes them to each frame's customData. Frames stay
++ * where they are, and the scene array keeps its order, so overlapping frames cover each other as
++ * before. Returns null when the order and the saved ranks already read left to right.
++ */
++export const sortSlidesLeftToRight = (
++  elements: readonly ExcalidrawElement[],
++): ExcalidrawElement[] | null => {
++  if (isSortedLeftToRight(elements)) {
++    return null;
++  }
++  const ranks = new Map(
++    leftToRight(getSlides(elements)).map((slide, i) => [slide.frame.id, i + 1]),
++  );
++  return elements.map((element) => {
++    const rank = ranks.get(element.id);
++    return rank === undefined
++      ? element
++      : newElementWith(element, {
++          customData: { ...element.customData, [SLIDE_ORDER_KEY]: rank },
++        });
++  });
++};
+diff --git a/packages/excalidraw/tests/slides.test.tsx b/packages/excalidraw/tests/slides.test.tsx
+new file mode 100644
+index 000000000..fba81aca5
+--- /dev/null
++++ b/packages/excalidraw/tests/slides.test.tsx
+@@ -0,0 +1,233 @@
++import React from "react";
++import { Excalidraw } from "../index";
++import { CaptureUpdateAction } from "../store";
++import { Keyboard } from "./helpers/ui";
++import { API } from "./helpers/api";
++import { act, fireEvent, render, screen } from "./test-utils";
++import {
++  getSlides,
++  SLIDE_ORDER_KEY,
++  sortSlidesLeftToRight,
++} from "../element/slides";
++
++const { h } = window;
++
++const frame = (id: string, x: number, y = 0, name: string | null = null) =>
++  API.createElement({
++    type: "frame",
++    id,
++    x,
++    y,
++    width: 400,
++    height: 300,
++    ...(name ? { name } : {}),
++  } as any);
++const child = (id: string, frameId: string, x: number) =>
++  API.createElement({
++    type: "rectangle",
++    id,
++    x,
++    y: 20,
++    width: 50,
++    height: 50,
++    frameId,
++  });
++const loose = (id: string, x: number) =>
++  API.createElement({ type: "ellipse", id, x, y: 600, width: 40, height: 40 });
++
++// A scene the person already had: part of the Undo baseline, not an Undo step of its own.
++const seed = (elements: readonly any[]) => {
++  act(() => {
++    h.app.updateScene({
++      elements,
++      captureUpdate: CaptureUpdateAction.NEVER,
++    });
++  });
++};
++
++const ids = () => h.elements.filter((e) => !e.isDeleted).map((e) => e.id);
++const position = (id: string) => {
++  const e = h.elements.find((el) => el.id === id)!;
++  return [e.x, e.y];
++};
++
++describe("Slides sidebar", () => {
++  beforeEach(async () => {
++    await render(<Excalidraw theme="dark" handleKeyboardGlobally />);
++  });
++
++  // Alt-drag duplicates a frame after the original in the stack, wherever it was dropped.
++  const outOfOrder = () => {
++    seed([
++      child("a1", "A", 10),
++      frame("A", 0),
++      loose("loose1", 900),
++      child("b1", "B", 1010),
++      child("b2", "B", 1100),
++      frame("B", 1000),
++      child("c1", "C", -590),
++      frame("C", -600),
++      frame("D", 500),
++    ]);
++  };
++  const listed = () => getSlides(h.elements).map((slide) => slide.frame.id);
++  const rank = (id: string) =>
++    h.elements.find((e) => e.id === id)?.customData?.[SLIDE_ORDER_KEY];
++
++  const openSlides = () => {
++    act(() => {
++      h.setState({ openSidebar: { name: "default", tab: "slides" } });
++    });
++  };
++  const sortClick = async () => {
++    await act(async () => {
++      fireEvent.click(
++        screen.getByRole("button", { name: "Sort left to right" }),
++      );
++      await new Promise((resolve) => setTimeout(resolve, 10));
++    });
++  };
++
++  it("sorts by canvas X without touching the stack or any position", async () => {
++    outOfOrder();
++    openSlides();
++    const stack = ids();
++    const before = ["A", "B", "C", "D", "a1", "b1", "b2", "c1", "loose1"].map(
++      (id) => [id, ...position(id)],
++    );
++    expect(listed()).toEqual(["A", "B", "C", "D"]);
++    await sortClick();
++    expect(listed()).toEqual(["C", "A", "D", "B"]);
++    expect(["C", "A", "D", "B"].map(rank)).toEqual([1, 2, 3, 4]);
++    // The scene array keeps its order, so nothing covers anything it did not before.
++    expect(ids()).toEqual(stack);
++    expect(
++      ["A", "B", "C", "D", "a1", "b1", "b2", "c1", "loose1"].map((id) => [
++        id,
++        ...position(id),
++      ]),
++    ).toEqual(before);
++    expect(h.elements.find((e) => e.id === "b1")!.frameId).toBe("B");
++    expect(
++      [...document.querySelectorAll(".layer-ui__slides-x")].map(
++        (node) => node.textContent,
++      ),
++    ).toEqual(["x -600", "x 0", "x 500", "x 1000"]);
++  });
++
++  it("restores the previous order with one Undo and sorts again on Redo", async () => {
++    outOfOrder();
++    openSlides();
++    await sortClick();
++    Keyboard.undo();
++    expect(listed()).toEqual(["A", "B", "C", "D"]);
++    // The ranks given when the list opened stay, so the order is exactly what it was.
++    expect(["A", "B", "C", "D"].map(rank)).toEqual([1, 2, 3, 4]);
++    Keyboard.redo();
++    expect(listed()).toEqual(["C", "A", "D", "B"]);
++  });
++
++  it("keeps overlapping frames stacked exactly as they were", () => {
++    API.setElements([
++      frame("under", 300, 0),
++      API.createElement({
++        type: "rectangle",
++        id: "art",
++        x: 320,
++        y: 20,
++        width: 200,
++        height: 200,
++        frameId: "under",
++      }),
++      frame("over", 100, 40),
++    ]);
++    const stack = ids();
++    const sorted = sortSlidesLeftToRight(h.elements)!;
++    expect(sorted.map((e) => e.id)).toEqual(stack);
++    API.setElements(sorted as any);
++    expect(listed()).toEqual(["over", "under"]);
++    expect(ids()).toEqual(stack);
++    expect(position("over")).toEqual([100, 40]);
++    expect(position("under")).toEqual([300, 0]);
++  });
++
++  it("sorts a duplicate that inherited its source frame's rank", async () => {
++    outOfOrder();
++    openSlides();
++    await sortClick();
++    // Alt-drag copies customData, so the copy shares the rank of C and sits far to the right.
++    const source = h.elements.find((e) => e.id === "C")!;
++    API.setElements([
++      ...h.elements,
++      {
++        ...source,
++        id: "C2",
++        x: 2000,
++        y: 0,
++        customData: { ...source.customData },
++      } as any,
++    ]);
++    expect(rank("C2")).toBe(rank("C"));
++    expect(listed().slice(0, 2)).toEqual(["C", "C2"]);
++    await sortClick();
++    expect(listed()).toEqual(["C", "A", "D", "B", "C2"]);
++    expect(["C", "A", "D", "B", "C2"].map(rank)).toEqual([1, 2, 3, 4, 5]);
++    expect(position("C2")).toEqual([2000, 0]);
++  });
++
++  it("breaks ties by Y, then by the scene order, and does nothing when sorted", () => {
++    API.setElements([
++      frame("low", 100, 400),
++      frame("high", 100, 0),
++      frame("same1", 300, 0),
++      frame("same2", 300, 0),
++    ]);
++    const sorted = sortSlidesLeftToRight(h.elements)!;
++    API.setElements(sorted as any);
++    expect(listed()).toEqual(["high", "low", "same1", "same2"]);
++    expect(sortSlidesLeftToRight(h.elements)).toBeNull();
++  });
++
++  it("ignores deleted frames", () => {
++    API.setElements([
++      frame("A", 500),
++      { ...frame("gone", -500), isDeleted: true },
++      frame("B", 0),
++    ]);
++    const sorted = sortSlidesLeftToRight(h.elements)!;
++    API.setElements(sorted as any);
++    expect(listed()).toEqual(["B", "A"]);
++    expect(rank("gone")).toBeUndefined();
++  });
++
++  it("saves the order with the frames", async () => {
++    outOfOrder();
++    openSlides();
++    await sortClick();
++    const saved = JSON.parse(JSON.stringify(h.elements));
++    expect(
++      saved
++        .filter((e: any) => e.type === "frame")
++        .map((e: any) => [e.id, e.customData?.[SLIDE_ORDER_KEY]]),
++    ).toEqual([
++      ["A", 2],
++      ["B", 4],
++      ["C", 1],
++      ["D", 3],
++    ]);
++  });
++
++  it("leaves the board untouched when the sidebar only opens", async () => {
++    outOfOrder();
++    const before = JSON.stringify(h.elements);
++    const versions = h.elements.map((e) => e.version);
++    openSlides();
++    await act(async () => {
++      await new Promise((resolve) => setTimeout(resolve, 50));
++    });
++    expect(listed()).toEqual(["A", "B", "C", "D"]);
++    expect(h.elements.map((e) => e.version)).toEqual(versions);
++    expect(JSON.stringify(h.elements)).toBe(before);
++    expect(h.elements.some((e) => e.customData?.[SLIDE_ORDER_KEY])).toBe(false);
++  });
++});

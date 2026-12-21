@@ -1677,6 +1677,10 @@ const messages = {
     editLabel: "Edit clip title (已本地化)",
   },
   chapterList: {
+    intro: "开场",
+    copyChapters: "复制章节",
+    loopSelection: "循环播放选区",
+    stopLoop: "停止循环",
     add: "添加章节",
     editLabel: "编辑章节",
     placeholder: "0:00 简介\n1:30 下一部分",
@@ -2130,6 +2134,7 @@ const messages = {
     flowSavingHistory: "正在保存到历史记录…",
     flowPasted: "已粘贴",
     flowCopied: "已复制到剪贴板",
+    flowAlsoOnClipboard: "也已复制到剪贴板",
     flowPastedHistoryFailed: "已粘贴，但未保存到历史记录",
     flowCopiedHistoryFailed: "已复制，但未保存到历史记录",
     flowHistoryNotSaved: "听写未保存到历史记录",

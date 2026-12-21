@@ -1737,6 +1737,10 @@ const messages = {
     editLabel: "Edit clip title (स्थानीयकृत)",
   },
   chapterList: {
+    intro: "परिचय",
+    copyChapters: "अध्याय कॉपी करें",
+    loopSelection: "चयन दोहराएँ",
+    stopLoop: "दोहराना रोकें",
     add: "अध्याय जोड़ें",
     editLabel: "अध्याय संपादित करें",
     placeholder: "0:00 परिचय\n1:30 अगला भाग",
@@ -2205,6 +2209,7 @@ const messages = {
     flowSavingHistory: "इतिहास में सेव हो रहा है…",
     flowPasted: "पेस्ट हो गया",
     flowCopied: "क्लिपबोर्ड पर कॉपी हो गया",
+    flowAlsoOnClipboard: "क्लिपबोर्ड पर भी कॉपी किया गया",
     flowPastedHistoryFailed: "पेस्ट हो गया, लेकिन इतिहास में सेव नहीं हुआ",
     flowCopiedHistoryFailed: "कॉपी हो गया, लेकिन इतिहास में सेव नहीं हुआ",
     flowHistoryNotSaved: "डिक्टेशन इतिहास में सेव नहीं हुआ",

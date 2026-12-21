@@ -62,6 +62,13 @@ const actionMocks = vi.hoisted(() => ({
   realMutations: false,
 }));
 
+vi.mock("@agent-native/core/client/uploads", () => ({
+  uploadEditorImage: async (file: File) => ({
+    src: "https://cdn.builder.io/api/v1/image/" + file.name,
+    provider: "builder",
+  }),
+}));
+
 vi.mock("@agent-native/core/client/hooks", async (importOriginal) => {
   const actual =
     await importOriginal<typeof import("@agent-native/core/client/hooks")>();
@@ -214,8 +221,8 @@ describe("comment timestamps", () => {
 
 async function openMenu(trigger: HTMLButtonElement | null) {
   expect(trigger).not.toBeNull();
-  trigger?.focus();
   await act(async () => {
+    trigger?.focus();
     trigger?.dispatchEvent(
       new KeyboardEvent("keydown", {
         key: "ArrowDown",
@@ -351,6 +358,7 @@ describe("CommentsPanel reply composer", () => {
     canDeleteOwnComments?: boolean,
     commentAccessToken?: string,
     canReopenAnyThread?: boolean,
+    currentMs = 34_000,
   ) {
     act(() => {
       root.render(
@@ -359,7 +367,7 @@ describe("CommentsPanel reply composer", () => {
             commentAccessToken={commentAccessToken}
             recordingId="recording-1"
             comments={comments}
-            currentMs={34_000}
+            currentMs={currentMs}
             currentUserEmail={currentUserEmail}
             enableComments={enableComments}
             canComment={enableComments}
@@ -388,6 +396,7 @@ describe("CommentsPanel reply composer", () => {
 
   afterEach(() => {
     act(() => root.unmount());
+    window.localStorage.clear();
     container.remove();
     vi.unstubAllGlobals();
     actionMocks.mutationOptions.clear();
@@ -582,6 +591,290 @@ describe("CommentsPanel reply composer", () => {
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
   };
+
+  const frame = {
+    url: "https://cdn.builder.io/api/v1/image/frame.png",
+    name: "frame.png",
+    contentType: "image/png",
+    provider: "builder",
+  };
+
+  async function attachFrame(box: CommentBoxElement) {
+    const input = box
+      .closest("form")
+      ?.querySelector<HTMLInputElement>("[data-review-image-input]");
+    assert.isDefined(input);
+    assert.isNotNull(input);
+    Object.defineProperty(input, "files", {
+      configurable: true,
+      value: [new File(["frame"], frame.name, { type: frame.contentType })],
+    });
+    await act(async () => {
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(box.closest("form")?.querySelector("img")?.getAttribute("src")).toBe(
+      frame.url,
+    );
+  }
+
+  it.each(["share", "inline", "default"] as const)(
+    "posts an image alone through the %s player and shows it immediately",
+    async (presentation) => {
+      renderPanel("viewer@example.com", [rootComment], presentation);
+      const box = findCommentBox("commentsPanel.leaveComment", container);
+      assert.isNotNull(box);
+      await attachFrame(box);
+      await act(async () => {
+        boxSendButton(box)?.click();
+      });
+      expect(actionMocks.addComment).toHaveBeenCalledWith(
+        expect.objectContaining({
+          content: "",
+          attachments: [frame],
+          videoTimestampMs: 34000,
+        }),
+      );
+      expect(
+        container
+          .querySelector("[data-review-comment-attachments] img")
+          ?.getAttribute("src"),
+      ).toBe(frame.url);
+      expect(
+        box.closest("form")?.querySelector("[data-review-composer-image]"),
+      ).toBeNull();
+    },
+  );
+
+  it("restores a viewer's draft at its original frame and forgets it after sending", async () => {
+    const composer = () => {
+      const box = findCommentBox("commentsPanel.leaveComment", container);
+      assert.isNotNull(box);
+      return box;
+    };
+    await attachFrame(composer());
+    replaceBoxText(composer(), "Keep this frame");
+    act(() => root.render(null));
+    renderPanel("other@example.com");
+    expect(boxText(composer())).toBe("");
+    expect(container.querySelector("[data-review-composer-image]")).toBeNull();
+    renderPanel(
+      "viewer@example.com",
+      [rootComment],
+      "share",
+      true,
+      undefined,
+      undefined,
+      undefined,
+      51000,
+    );
+    expect(boxText(composer())).toBe("Keep this frame");
+    await act(async () => {
+      boxSendButton(composer())?.click();
+    });
+    expect(actionMocks.addComment).toHaveBeenCalledWith(
+      expect.objectContaining({
+        content: "Keep this frame",
+        attachments: [frame],
+        videoTimestampMs: 34000,
+      }),
+    );
+    act(() => root.render(null));
+    renderPanel();
+    expect(boxText(composer())).toBe("");
+    expect(container.querySelector("[data-review-composer-image]")).toBeNull();
+  });
+
+  it("keeps reply drafts with their own parent across switches and reloads", async () => {
+    const other = {
+      ...rootComment,
+      id: "second",
+      threadId: "second",
+      content: "Second thread",
+    };
+    const show = () => renderPanel("viewer@example.com", [rootComment, other]);
+    const reply = async (content: string) => {
+      await pressCommentButton(content, "commentsPanel.reply");
+      const box = findCommentBox("commentsPanel.writeReply", container);
+      assert.isNotNull(box);
+      return box;
+    };
+    show();
+    const first = await reply(rootComment.content);
+    replaceBoxText(first, "For the first thread");
+    await attachFrame(first);
+    const second = await reply(other.content);
+    expect(boxText(second)).toBe("");
+    expect(container.querySelector("[data-review-composer-image]")).toBeNull();
+    replaceBoxText(second, "For the second thread");
+    act(() => root.render(null));
+    show();
+    expect(boxText(await reply(rootComment.content))).toBe(
+      "For the first thread",
+    );
+    expect(
+      container
+        .querySelector("[data-review-composer-image] img")
+        ?.getAttribute("src"),
+    ).toBe(frame.url);
+    expect(boxText(await reply(other.content))).toBe("For the second thread");
+  });
+
+  it("keeps a reply image on its parent's frame and out of the main draft", async () => {
+    await pressCommentButton(rootComment.content, "commentsPanel.reply");
+    const box = findCommentBox("commentsPanel.writeReply", container);
+    assert.isNotNull(box);
+    await attachFrame(box);
+    replaceBoxText(box, "See this");
+    await act(async () => {
+      boxSendButton(box)?.click();
+    });
+    expect(actionMocks.addComment).toHaveBeenCalledWith(
+      expect.objectContaining({
+        content: "See this",
+        attachments: [frame],
+        parentId: rootComment.id,
+        videoTimestampMs: rootComment.videoTimestampMs,
+      }),
+    );
+    expect(container.querySelector("[data-review-composer-image]")).toBeNull();
+  });
+
+  async function editRoot() {
+    await openMenu(
+      container.querySelector<HTMLButtonElement>(
+        '[aria-label="commentsPanel.moreActions"]',
+      ),
+    );
+    const edit = Array.from(
+      document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
+    ).find((item) => item.textContent.trim() === "commentsPanel.editComment");
+    assert.isDefined(edit);
+    await act(async () => {
+      edit.click();
+    });
+    const box = findCommentBox("commentsPanel.editComment", container);
+    assert.isNotNull(box);
+    return box;
+  }
+
+  it("recovers an unfinished edit and its image until the author cancels", async () => {
+    const reopen = () => {
+      act(() => root.render(null));
+      renderPanel(rootComment.authorEmail);
+      return editRoot();
+    };
+    const editor = await reopen();
+    replaceBoxText(editor, "New caption");
+    await attachFrame(editor);
+    expect(boxText(await reopen())).toBe("New caption");
+    expect(
+      container
+        .querySelector("[data-review-composer-image] img")
+        ?.getAttribute("src"),
+    ).toBe(frame.url);
+    act(() => {
+      Array.from(container.querySelectorAll("button"))
+        .find((button) => button.textContent.trim() === "common.cancel")
+        ?.click();
+    });
+    expect(boxText(await reopen())).toBe(rootComment.content);
+    expect(container.querySelector("[data-review-composer-image]")).toBeNull();
+  });
+
+  it("restores an edit and its image after a failed save", async () => {
+    renderPanel(rootComment.authorEmail);
+    const box = await editRoot();
+    replaceBoxText(box, "Keep my changes");
+    await attachFrame(box);
+    await act(async () => {
+      boxSendButton(box)?.click();
+    });
+    const vars = actionMocks.updateComment.mock.calls[0]?.[0];
+    assert.isDefined(vars);
+    const options = actionMocks.mutationOptions.get("update-comment");
+    await act(async () => {
+      options.onError(new Error("Save failed"), vars, {
+        type: "update",
+        commentId: rootComment.id,
+        operationToken: 1,
+      });
+    });
+    expect(
+      boxText(findCommentBox("commentsPanel.editComment", container)),
+    ).toBe("Keep my changes");
+    expect(
+      container
+        .querySelector("[data-review-composer-image] img")
+        ?.getAttribute("src"),
+    ).toBe(frame.url);
+    act(() => {
+      Array.from(container.querySelectorAll("button"))
+        .find((button) => button.textContent.trim() === "common.cancel")
+        ?.click();
+    });
+    expect(
+      container.querySelector("[data-review-comment-attachments]"),
+    ).toBeNull();
+    expect(container.textContent).toContain(rootComment.content);
+  });
+
+  it("drops an unfinished edit if the original comment changed elsewhere", async () => {
+    renderPanel(rootComment.authorEmail);
+    replaceBoxText(await editRoot(), "Local edit");
+    act(() => root.render(null));
+    renderPanel(rootComment.authorEmail, [
+      { ...rootComment, content: "More recent edit" },
+    ]);
+    expect(boxText(await editRoot())).toBe("More recent edit");
+  });
+
+  it("accepts an empty caption when the saved edit still has an image", async () => {
+    renderPanel(rootComment.authorEmail, [
+      { ...rootComment, attachments: [frame] },
+    ]);
+    const box = await editRoot();
+    replaceBoxText(box, "");
+    await act(async () => {
+      boxSendButton(box)?.click();
+    });
+    const vars = actionMocks.updateComment.mock.calls[0]?.[0];
+    expect(vars).toMatchObject({ id: rootComment.id, content: "" });
+    expect(vars).not.toHaveProperty("attachments");
+    expect(
+      container
+        .querySelector("[data-review-comment-attachments] img")
+        ?.getAttribute("src"),
+    ).toBe(frame.url);
+  });
+
+  it("removes a visible image without changing the caption or dropping hidden references", async () => {
+    const hidden = { ...frame, url: "https://uploads.example.test/other.png" };
+    renderPanel(rootComment.authorEmail, [
+      { ...rootComment, attachments: [frame, hidden] },
+    ]);
+    expect(
+      container.querySelectorAll("[data-review-comment-attachments] img"),
+    ).toHaveLength(1);
+    const box = await editRoot();
+    await act(async () => {
+      box
+        .closest("form")
+        ?.querySelector<HTMLButtonElement>(
+          "[data-review-composer-image] button",
+        )
+        ?.click();
+    });
+    await act(async () => {
+      boxSendButton(box)?.click();
+    });
+    expect(actionMocks.updateComment).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: rootComment.id,
+        attachments: [hidden],
+        content: rootComment.content,
+      }),
+    );
+  });
 
   it("supplies current password proof to every comment mutation after rotation", () => {
     for (const token of ["fake-first-grant", "fake-rotated-grant", undefined]) {
@@ -910,7 +1203,9 @@ describe("CommentsPanel reply composer", () => {
     };
     const chooseMenuItem = async (label: string) => {
       await openMenu(
-        container.querySelector<HTMLButtonElement>('[aria-haspopup="menu"]'),
+        container.querySelector<HTMLButtonElement>(
+          '[aria-label="commentsPanel.moreActions"]',
+        ),
       );
       const item = Array.from(
         document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
@@ -918,8 +1213,8 @@ describe("CommentsPanel reply composer", () => {
       expect(item).toBeDefined();
       await act(async () => {
         item?.click();
-        await Promise.resolve();
       });
+      await flush();
     };
 
     await submitComment("Fake fresh-proof comment");
@@ -934,7 +1229,7 @@ describe("CommentsPanel reply composer", () => {
         .querySelector<HTMLButtonElement>("button[aria-pressed]")
         ?.click();
     });
-    expect(feed()).toContain("👍 2");
+    expect(feed()).toContain("👍2");
     expect(sent(1)).toMatchObject({
       token: "fake-proof-1",
       body: { commentId: "comment-1", emoji: "👍" },
@@ -1035,9 +1330,14 @@ describe("CommentsPanel reply composer", () => {
     );
   });
 
-  it.each(["comment", "reply"] as const)(
-    "returns a failed %s to its composer with feedback when stale proof cannot renew",
-    async (kind) => {
+  it.each([
+    ["comment", false],
+    ["reply", false],
+    ["comment", true],
+    ["reply", true],
+  ] as const)(
+    "returns a failed %s to its composer with feedback when stale proof cannot renew (image %s)",
+    async (kind, withImage) => {
       vi.useFakeTimers({ toFake: ["Date"] });
       onTestFinished(() => {
         vi.useRealTimers();
@@ -1091,6 +1391,7 @@ describe("CommentsPanel reply composer", () => {
       const field = composer();
       assert.isNotNull(field);
       await mentionMember(field, "Hi");
+      if (withImage) await attachFrame(field);
       playheadMs = 50_000;
       vi.setSystemTime(Date.now() + 300_000);
 
@@ -1105,6 +1406,12 @@ describe("CommentsPanel reply composer", () => {
       expect(container.querySelectorAll("li")).toHaveLength(1);
       expect(fetch).not.toHaveBeenCalled();
       expect(boxText(composer())).toBe("Hi @Member");
+      expect(
+        composer()
+          ?.closest("form")
+          ?.querySelector("[data-review-composer-image] img")
+          ?.getAttribute("src"),
+      ).toBe(withImage ? frame.url : undefined);
       expect(container.querySelector('[role="alert"]')?.textContent).toBe(
         "notificationsRoute.sendFailed",
       );
@@ -1123,6 +1430,7 @@ describe("CommentsPanel reply composer", () => {
       );
       expect(JSON.parse(String(init.body))).toMatchObject({
         content: "Hi @Member",
+        ...(withImage ? { attachments: [frame] } : {}),
         mentions: [{ email: "member@example.com", name: "Member" }],
         ...(kind === "reply"
           ? {
@@ -1438,6 +1746,111 @@ describe("CommentsPanel reply composer", () => {
       expect(boxText(replyComposer())).toBe("Fake newer reply");
     },
   );
+
+  it("restores the player bar separately from the panel for the same viewer and workspace", async () => {
+    const show = (orgId: string | undefined, atMs: number) => {
+      act(() =>
+        root.render(
+          <QueryClientProvider client={queryClient}>
+            <TimestampedCommentBar
+              recordingId="recording-1"
+              currentUserEmail="viewer@example.com"
+              orgId={orgId}
+              atMs={atMs}
+              onClose={vi.fn()}
+            />
+          </QueryClientProvider>,
+        ),
+      );
+      const box = findCommentBox(
+        "commentsPanel.composerPlaceholder",
+        container,
+      );
+      assert.isNotNull(box);
+      return box;
+    };
+    const field = show(undefined, 12000);
+    replaceBoxText(field, "My player draft");
+    await attachFrame(field);
+    act(() => root.render(null));
+    renderPanel();
+    const panel = findCommentBox("commentsPanel.leaveComment", container);
+    assert.isNotNull(panel);
+    expect(boxText(panel)).toBe("");
+    expect(container.querySelector("[data-review-composer-image]")).toBeNull();
+    expect(boxText(show("b", 22000))).toBe("");
+    expect(container.querySelector("[data-review-composer-image]")).toBeNull();
+    expect(boxText(show(undefined, 34000))).toBe("My player draft");
+    expect(
+      container
+        .querySelector("[data-review-composer-image] img")
+        ?.getAttribute("src"),
+    ).toBe(frame.url);
+    expect(
+      sendButton("commentsPanel.commentAt 0:34", container),
+    ).not.toBeNull();
+  });
+
+  it("keeps an image-only draft through fullscreen changes and retries the same image at its frame", async () => {
+    const transport = deferredCommentTransport();
+    const { bar, setFullscreen, isOpen } = renderFullscreenCommentPage({
+      recordingId: "recording-1",
+      atMs: 12000,
+      onClose: vi.fn(),
+      getCommentAccessToken: transport.getCommentAccessToken,
+    });
+    await attachFrame(bar().composer);
+    setFullscreen(false);
+    await act(async () => {
+      bar().send.click();
+    });
+    await transport.renew("fake-proof-1");
+    const sent = transport.sent(0);
+    expect(sent.body).toMatchObject({
+      content: "",
+      videoTimestampMs: 12000,
+      attachments: [frame],
+    });
+    await transport.respond(403);
+    setFullscreen(true);
+    expect(
+      bar().composer.closest("form")?.querySelector("img")?.getAttribute("src"),
+    ).toBe(frame.url);
+    await act(async () => {
+      bar().send.click();
+    });
+    await transport.renew("fake-proof-2");
+    expect(transport.sent(1).body).toEqual(sent.body);
+    await transport.respond(200);
+    expect(isOpen()).toBe(false);
+  });
+
+  it("previews an image-only comment at its frame without loading unrelated hosts", () => {
+    const other = { ...frame, url: "https://other.example.test/image.png" };
+    act(() =>
+      root.render(
+        <PlaybackCommentOverlay
+          currentMs={12000}
+          comments={[
+            {
+              ...rootComment,
+              content: "",
+              videoTimestampMs: 12000,
+              attachments: [frame, other],
+            },
+          ]}
+        />,
+      ),
+    );
+    expect(
+      container.querySelectorAll("[data-review-composer-image] img"),
+    ).toHaveLength(1);
+    expect(
+      container
+        .querySelector("[data-review-composer-image] img")
+        ?.getAttribute("src"),
+    ).toBe(frame.url);
+  });
 
   it("keeps a fullscreen draft with feedback when proof cannot renew, then sends it on retry after leaving fullscreen and reopening", async () => {
     const fetch = vi.fn<typeof globalThis.fetch>(
@@ -2386,7 +2799,7 @@ describe("CommentsPanel reply composer", () => {
 
     renderPanel("author@example.com");
     const menuTrigger = container.querySelector<HTMLButtonElement>(
-      '[data-comment-actions] [aria-haspopup="menu"]',
+      '[data-comment-actions] [aria-label="commentsPanel.moreActions"]',
     );
     expect(menuTrigger?.className).toContain("hover:bg-accent");
     expect(menuTrigger?.className).toContain("hover:text-accent-foreground");
@@ -2416,6 +2829,70 @@ describe("CommentsPanel reply composer", () => {
     );
     expect(buttons).not.toContain("commentsPanel.reply");
     expect(buttons).not.toContain("commentsPanel.unresolve");
+  });
+
+  it("lets the author resolve a root, hides replies, and restores it if the save fails", async () => {
+    renderPanel(rootComment.authorEmail, [
+      rootComment,
+      {
+        ...rootComment,
+        id: "reply-1",
+        parentId: rootComment.id,
+        content: "A reply",
+      },
+    ]);
+    const buttons = (label: string) =>
+      Array.from(container.querySelectorAll("button")).filter(
+        (button) => button.textContent.trim() === label,
+      );
+    expect(buttons("commentsPanel.resolve")).toHaveLength(1);
+    await pressCommentButton(rootComment.content, "commentsPanel.resolve");
+    const vars = { id: rootComment.id, resolved: true };
+    expect(actionMocks.requests).toHaveBeenCalledWith(
+      "resolve-comment",
+      vars,
+      undefined,
+    );
+    expect(buttons("commentsPanel.reply")).toHaveLength(0);
+    expect(buttons("commentsPanel.unresolve")).toHaveLength(1);
+    expect(container.textContent).toContain("A reply");
+    await act(async () => {
+      actionMocks.mutationOptions
+        .get("resolve-comment")
+        .onError(new Error("save failed"), vars, undefined);
+    });
+    expect(buttons("commentsPanel.resolve")).toHaveLength(1);
+    expect(buttons("commentsPanel.reply").length).toBeGreaterThan(0);
+  });
+
+  it("offers Resolve on another person's thread only to signed-in editors when comments are enabled", () => {
+    const offered = () =>
+      Array.from(container.querySelectorAll("button")).some(
+        (button) => button.textContent.trim() === "commentsPanel.resolve",
+      );
+    expect(offered()).toBe(false);
+    renderPanel(
+      "editor@example.com",
+      [rootComment],
+      "share",
+      true,
+      undefined,
+      undefined,
+      true,
+    );
+    expect(offered()).toBe(true);
+    renderPanel(
+      "editor@example.com",
+      [rootComment],
+      "share",
+      false,
+      undefined,
+      undefined,
+      true,
+    );
+    expect(offered()).toBe(false);
+    renderPanel("", [rootComment], "share", true, undefined, undefined, true);
+    expect(offered()).toBe(false);
   });
 
   it("lets the thread's author reopen it, and then reply", async () => {
@@ -2644,7 +3121,29 @@ describe("CommentsPanel reply composer", () => {
     expect(onUnauthenticated).toHaveBeenCalledWith("comment");
   });
 
-  it("keeps reply and reaction affordances visible before the account gate", () => {
+  it("offers all Clips reactions through the shared picker", async () => {
+    const trigger = container.querySelector<HTMLButtonElement>(
+      '[data-review-reaction-bar] button[aria-label="commentsPanel.react"]',
+    );
+    await openMenu(trigger);
+    const choices = Array.from(
+      document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
+    );
+    expect(
+      choices.map((item) => item.querySelector("[aria-hidden]")?.textContent),
+    ).toEqual(["👍", "❤️", "🔥", "👏", "🎉", "😂", "🤯", "👀"]);
+    const choice = choices[6];
+    assert.isDefined(choice);
+    await act(async () => {
+      choice.click();
+    });
+    expect(actionMocks.otherMutation).toHaveBeenCalledWith({
+      commentId: rootComment.id,
+      emoji: "🤯",
+    });
+  });
+
+  it("keeps reply and reaction affordances visible before the account gate", async () => {
     const onUnauthenticated = vi.fn();
 
     act(() => {
@@ -2676,6 +3175,12 @@ describe("CommentsPanel reply composer", () => {
     expect(react).toBeDefined();
     act(() => reply?.click());
     expect(onUnauthenticated).toHaveBeenCalledWith("comment");
+    await openMenu(react);
+    await act(async () => {
+      document.body.querySelector<HTMLElement>('[role="menuitem"]')?.click();
+    });
+    expect(onUnauthenticated).toHaveBeenCalledWith("react");
+    expect(actionMocks.otherMutation).not.toHaveBeenCalled();
   });
 
   it("renders inline Markdown while flattening headings", () => {
@@ -2939,8 +3444,8 @@ describe("CommentsPanel reply composer", () => {
     });
 
     const commentText = container.textContent ?? "";
-    expect(commentText).toContain("💡 1");
-    expect(commentText).not.toContain("👍 1");
+    expect(commentText).toContain("💡1");
+    expect(commentText).not.toContain("👍1");
     expect(second).toMatchObject({ type: "reaction", emoji: "💡" });
   });
 
@@ -2972,7 +3477,7 @@ describe("CommentsPanel reply composer", () => {
       await Promise.resolve();
     });
 
-    expect(container.textContent).not.toContain("👍 1");
+    expect(container.textContent).not.toContain("👍1");
   });
 
   it("ignores an older reaction response after a newer toggle", async () => {
@@ -2998,7 +3503,7 @@ describe("CommentsPanel reply composer", () => {
       );
       await Promise.resolve();
     });
-    expect(container.textContent).not.toContain("👍 1");
+    expect(container.textContent).not.toContain("👍1");
     expect(invalidateQueries).not.toHaveBeenCalled();
 
     await act(async () => {
@@ -3009,7 +3514,7 @@ describe("CommentsPanel reply composer", () => {
       );
       await Promise.resolve();
     });
-    expect(container.textContent).not.toContain("👍 1");
+    expect(container.textContent).not.toContain("👍1");
     expect(invalidateQueries).toHaveBeenCalledWith({
       queryKey: ["recording", "recording-1"],
     });
@@ -3055,12 +3560,14 @@ describe("CommentsPanel reply composer", () => {
   });
 
   it("only offers comment editing to the comment author", () => {
-    expect(container.querySelector('li [aria-haspopup="menu"]')).toBeNull();
+    expect(
+      container.querySelector('li [aria-label="commentsPanel.moreActions"]'),
+    ).toBeNull();
 
     renderPanel("AUTHOR@example.com");
 
     const menuTrigger = container.querySelector<HTMLButtonElement>(
-      '[aria-haspopup="menu"]',
+      '[aria-label="commentsPanel.moreActions"]',
     );
     expect(menuTrigger).not.toBeNull();
     expect(menuTrigger?.className).toContain("opacity-0");
@@ -3074,7 +3581,7 @@ describe("CommentsPanel reply composer", () => {
     renderPanel("author@example.com");
 
     const menuTrigger = container.querySelector<HTMLButtonElement>(
-      '[aria-haspopup="menu"]',
+      '[aria-label="commentsPanel.moreActions"]',
     );
     await openMenu(menuTrigger);
 
@@ -3124,7 +3631,9 @@ describe("CommentsPanel reply composer", () => {
       },
     ]);
     await openMenu(
-      container.querySelector<HTMLButtonElement>('li [aria-haspopup="menu"]'),
+      container.querySelector<HTMLButtonElement>(
+        'li [aria-label="commentsPanel.moreActions"]',
+      ),
     );
     const editItem = Array.from(
       document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
@@ -3162,7 +3671,7 @@ describe("CommentsPanel reply composer", () => {
     renderPanel("author@example.com");
 
     const menuTrigger = container.querySelector<HTMLButtonElement>(
-      '[aria-haspopup="menu"]',
+      '[aria-label="commentsPanel.moreActions"]',
     );
     await openMenu(menuTrigger);
     const editItem = Array.from(
@@ -3373,7 +3882,9 @@ describe("CommentsPanel reply composer", () => {
         act(() => reply.click());
       } else {
         await openMenu(
-          container.querySelector<HTMLButtonElement>('[aria-haspopup="menu"]'),
+          container.querySelector<HTMLButtonElement>(
+            '[aria-label="commentsPanel.moreActions"]',
+          ),
         );
         const edit = Array.from(
           document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
@@ -3457,7 +3968,7 @@ describe("CommentsPanel reply composer", () => {
         canDeleteOwnComments,
       );
       const menuTrigger = container.querySelector<HTMLButtonElement>(
-        '[aria-haspopup="menu"]',
+        '[aria-label="commentsPanel.moreActions"]',
       );
       if (items === null) {
         expect(menuTrigger).toBeNull();
@@ -3492,13 +4003,19 @@ describe("CommentsPanel reply composer", () => {
       );
     expect(buttons()).not.toContain("commentsPanel.reply");
     expect(buttons()).not.toContain("commentsPanel.react");
-    expect(buttons()).not.toContain("👍 1");
-    expect(container.textContent).toContain("👍 1");
+    expect(
+      container.querySelector<HTMLButtonElement>(
+        "[data-review-reaction-bar] button",
+      )?.disabled,
+    ).toBe(true);
+    expect(container.textContent).toContain("👍1");
     expect(container.textContent).not.toContain("commentsPanel.resolve");
     expect(container.querySelector('[role="textbox"]')).toBeNull();
 
     await openMenu(
-      container.querySelector<HTMLButtonElement>('[aria-haspopup="menu"]'),
+      container.querySelector<HTMLButtonElement>(
+        '[aria-label="commentsPanel.moreActions"]',
+      ),
     );
     const deleteItem = Array.from(
       document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
@@ -3506,8 +4023,8 @@ describe("CommentsPanel reply composer", () => {
     assert.isDefined(deleteItem);
     await act(async () => {
       deleteItem.click();
-      await new Promise((resolve) => setTimeout(resolve, 0));
     });
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
 
     expect(actionMocks.deleteComment).toHaveBeenCalledWith({
       id: rootComment.id,

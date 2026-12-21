@@ -48,7 +48,9 @@ import {
   useRouteError,
   useLocation,
   useRevalidator,
+  type ClientLoaderFunctionArgs,
   type LoaderFunctionArgs,
+  type ShouldRevalidateFunctionArgs,
 } from "react-router";
 
 import { getGithubStarCount } from "../server/lib/github-star-count.server";
@@ -124,22 +126,6 @@ const JSON_LD = JSON.stringify({
       description:
         "Open source framework for building agentic applications where AI agents and UI share the same database and state.",
     },
-    {
-      "@type": "SoftwareApplication",
-      name: "Agent-Native",
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "Cross-platform",
-      description:
-        "Open source framework for building agentic applications where AI agents and UI share the same database and state.",
-      url: SITE_URL,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      license: "https://opensource.org/licenses/MIT",
-      sourceOrganization: {
-        "@type": "Organization",
-        name: "Builder.io",
-        url: "https://builder.io",
-      },
-    },
   ],
 });
 
@@ -152,19 +138,46 @@ async function initialMessagesForLocale(locale: DocsLocale) {
   return loadDocsMessages(locale);
 }
 
-export async function loader({ request, url }: LoaderFunctionArgs) {
-  const requestUrl = url ?? new URL(request.url);
-  const locale = resolveLayoutLocale(requestUrl.pathname);
-  const [messages, starCount] = await Promise.all([
-    initialMessagesForLocale(locale),
-    getGithubStarCount(),
-  ]);
+async function loadRootLocale(locale: DocsLocale) {
   return {
     locale,
     preference: { locale },
-    messages,
-    starCount,
+    messages: await initialMessagesForLocale(locale),
   };
+}
+
+export async function loader({ url }: LoaderFunctionArgs) {
+  const locale = resolveLayoutLocale(url.pathname);
+  const [localeData, starCount] = await Promise.all([
+    loadRootLocale(locale),
+    STORE_SITE_ENABLED ? null : getGithubStarCount(),
+  ]);
+  return { ...localeData, starCount };
+}
+
+export async function clientLoader({
+  request,
+  serverLoader,
+}: ClientLoaderFunctionArgs) {
+  if (!STORE_SITE_ENABLED) return serverLoader<typeof loader>();
+  return {
+    ...(await loadRootLocale(
+      resolveLayoutLocale(new URL(request.url).pathname),
+    )),
+    starCount: null,
+  };
+}
+
+export function shouldRevalidate({
+  currentUrl,
+  nextUrl,
+  defaultShouldRevalidate,
+}: ShouldRevalidateFunctionArgs) {
+  if (!STORE_SITE_ENABLED) return defaultShouldRevalidate;
+  return (
+    resolveLayoutLocale(currentUrl.pathname) !==
+    resolveLayoutLocale(nextUrl.pathname)
+  );
 }
 
 function DocsWebMcpNavigationRegistration() {
@@ -341,11 +354,13 @@ function DocsChrome({ children }: { children: React.ReactNode }) {
     // from a token system the brand palette knows nothing about. Painting --bg
     // here is what actually decides the page color, on every route.
     <div
-      className="min-h-screen w-full min-w-0 overflow-x-clip bg-[var(--bg)]"
+      className="min-h-screen w-full min-w-0 shrink-0 overflow-x-clip bg-[var(--bg)]"
       onClick={handleClick}
     >
       <ScrollManager />
-      <GithubStarCountRevalidator starCount={starCount} />
+      {!STORE_SITE_ENABLED && (
+        <GithubStarCountRevalidator starCount={starCount} />
+      )}
       <SnackbarProvider>
         <SiteHeader starCount={starCount} />
         <DocsSections />
@@ -453,7 +468,11 @@ function ScrollManager() {
     const isInitialEffect = isInitialEffectRef.current;
     isInitialEffectRef.current = false;
 
-    if (hash) {
+    // A Store handoff is navigation state, not an anchor. Reset the shell
+    // scroll when Download was reached from the bottom of a listing.
+    const handoff =
+      /\/download\/?$/.test(pathname) && hash.startsWith("#store=");
+    if (hash && !handoff) {
       const id = decodeURIComponent(hash.slice(1));
       let raf = 0;
       const timers: number[] = [];
@@ -562,6 +581,23 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function Root() {
+  const { pathname } = useLocation();
+  const site = useRef<typeof import("./lib/site-analytics") | undefined>(
+    undefined,
+  );
+  useEffect(() => {
+    if (
+      !import.meta.env.SSR &&
+      import.meta.env.PROD &&
+      import.meta.env.VITE_SITE_POSTHOG_TOKEN &&
+      location.origin === SITE_URL
+    ) {
+      void import("./lib/site-analytics").then((analytics) => {
+        site.current = analytics;
+        analytics.trackSitePage();
+      });
+    }
+  }, [pathname]);
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -598,10 +634,10 @@ export default function Root() {
           sessionReplay: false,
           // Public pages: the slug is what its analytics report on.
           routeTemplates: false,
-          getDefaultProps: (_name, properties) => ({
-            ...properties,
-            app: "agent-native-docs",
-          }),
+          getDefaultProps: (name, properties) => {
+            if (name === "web_vitals") site.current?.reportVitals(properties);
+            return { ...properties, app: "agent-native-docs" };
+          },
         });
       },
     );

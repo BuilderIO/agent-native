@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "zed-cursor-mode",
+  "app": "zed",
+  "title": "Cursor mode",
+  "summary": "Style Zed in matte Cursor Dark Midnight and Light with VS Code and Cursor keybindings.",
+  "description": "Make Zed feel instantly familiar when switching from Cursor. Installs matte obsidian Cursor Dark Midnight and crisp Cursor Light themes that follow macOS appearance automatically, tunes tabs, indent guides and editor spacing, switches base_keymap to VSCode and wires Cmd+Shift+P, Cmd+P, Cmd+B, Cmd+J, Cmd+L, Cmd+I and Cmd+K for Command Palette, Quick Open, sidebar, terminal, Agent Panel and Inline Assistant. Turn it off anytime to restore your previous theme, keymap and settings cleanly.",
+  "base": "5d80497d046a802b9b9f418a35a3ff6ff31ccb691bcbba4328a8f0168e626938",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "preset",
+  "metadata": {
+    "zedVersion": "1.33.0",
+    "nativeExternalAppId": "zed",
+    "nativeExternalModId": "cursor-mode",
+    "themeFamily": "Cursor Modern",
+    "darkTheme": "Cursor Dark Midnight",
+    "lightTheme": "Cursor Light",
+    "baseKeymap": "VSCode"
+  }
+}

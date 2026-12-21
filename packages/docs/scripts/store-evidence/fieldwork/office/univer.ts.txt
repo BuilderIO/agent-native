@@ -1,0 +1,12 @@
+import { createUniver, LocaleType, mergeLocales } from "@univerjs/presets";
+import { UniverSheetsCorePreset } from "@univerjs/preset-sheets-core";
+import en from "@univerjs/preset-sheets-core/locales/en-US";
+import "@univerjs/preset-sheets-core/lib/index.css";
+const { univerAPI } = createUniver({
+  locale: LocaleType.EN_US,
+  locales: { [LocaleType.EN_US]: mergeLocales(en) },
+  presets: [UniverSheetsCorePreset({ container: "app" })],
+});
+univerAPI.createWorkbook({ name: "Field survey" });
+window.readCell = (address) =>
+  univerAPI.getActiveWorkbook().getActiveSheet().getRange(address).getValue();

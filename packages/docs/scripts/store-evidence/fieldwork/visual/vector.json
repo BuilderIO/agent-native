@@ -1,0 +1,32 @@
+[
+  {
+    "file": "vector1.svg",
+    "ms": 42.8,
+    "bytes": 1847,
+    "sha256": "b6b26b30f78afddcc4d3fe86bcfa0a96e10134a35dca5a02001d0362f5ae3479"
+  },
+  {
+    "file": "vector2.svg",
+    "ms": 34.8,
+    "bytes": 1847,
+    "sha256": "b6b26b30f78afddcc4d3fe86bcfa0a96e10134a35dca5a02001d0362f5ae3479"
+  },
+  {
+    "file": "vector3.svg",
+    "ms": 60,
+    "bytes": 1847,
+    "sha256": "b6b26b30f78afddcc4d3fe86bcfa0a96e10134a35dca5a02001d0362f5ae3479"
+  },
+  {
+    "file": "vector4.svg",
+    "ms": 51.6,
+    "bytes": 1847,
+    "sha256": "b6b26b30f78afddcc4d3fe86bcfa0a96e10134a35dca5a02001d0362f5ae3479"
+  },
+  {
+    "file": "vector5.svg",
+    "ms": 31.1,
+    "bytes": 1847,
+    "sha256": "b6b26b30f78afddcc4d3fe86bcfa0a96e10134a35dca5a02001d0362f5ae3479"
+  }
+]

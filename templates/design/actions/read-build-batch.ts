@@ -146,7 +146,7 @@ export default defineAction({
                 {
                   key: changeKey(change),
                   frameId: row.frameId,
-                  file: change.anchor.file,
+                  file: change.anchor?.file ?? "",
                   property: change.property,
                   status: status.data,
                 },

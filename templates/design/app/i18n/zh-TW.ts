@@ -1247,9 +1247,23 @@ export default {
     },
   },
   anStudioLimit: {
-    daily: "你今天的額度已用完，將於 {{time}} 重置。",
-    monthly: "你的工作區本月的額度已用完，將於 {{time}} 重置。",
-    apps: "你已達到 {{count}} 個應用程式的上限。請刪除一個後再建立。",
+    daily: "你的點數已用完，將於 {{time}} 恢復",
+    monthly: "你的工作區點數已用完，將於 {{time}} 恢復",
+    apps: "你已達到 {{count}} 個應用程式的上限",
+    creditsBody:
+      "代理程式需要點數才能建置或更新應用程式。你仍可以手動編輯設計。你的提示詞還在輸入框中。",
+    creditsBodyJoined:
+      "代理程式需要點數才能建置或更新應用程式。你仍可以手動編輯設計。你的提示詞還在輸入框中。我們已記下你先前的候補名單申請。",
+    appsBody:
+      "刪除一個不再需要的應用程式來騰出空間，或加入更多應用程式的候補名單。你的提示詞還在輸入框中。",
+    appsBodyJoined:
+      "刪除一個不再需要的應用程式來騰出空間。你的提示詞還在輸入框中。我們已記下你先前的候補名單申請。",
+    joinWaitlist: "加入候補名單",
+    ok: "確定",
+    done: "完成",
+    close: "關閉",
+    joinedTitle: "你已加入候補名單",
+    joinFailed: "無法加入候補名單，請再試一次。",
     deleteApp: "刪除舊應用程式",
   },
   appRuns: {
@@ -1900,6 +1914,7 @@ export default {
       copyOf: "{{route}} 的副本",
       made: "建立於",
       differs: "與即時版本的差異",
+      leftOut: "已排除：沒有原始碼位置",
       frames_other: "{{count}} 個畫框",
     },
     buildChip: {
@@ -2547,6 +2562,8 @@ export default {
     copyAgentPrompt: "複製智慧代理提示詞",
   },
   layersPanel: {
+    stressText: "延長文字",
+    checkTapZones: "檢查點按區域",
     title: "圖層",
     screens: "畫框",
     pages: "頁面",

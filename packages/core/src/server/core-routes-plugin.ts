@@ -404,6 +404,7 @@ import {
   type ScopedKeySaveRequestScope,
 } from "./scoped-key-storage.js";
 import { createSpeakHandler } from "./speak.js";
+import { withoutSharedCacheWhenCookiesStaged } from "./staged-cookie-cache-guard.js";
 import { shouldDisableInProcessSweeps } from "./sweep-runtime.js";
 import { createTranscribeVoiceHandler } from "./transcribe-voice.js";
 import { mountUiActionCapabilityRoute } from "./ui-action-capability.js";
@@ -1392,6 +1393,8 @@ const BUILDER_WAITLIST_USE_CASES = new Set([
 ]);
 const BUILDER_WAITLIST_USE_CASE_GROUPS = new Map([
   ["design_make_real_waitlist", "design_publish_app"],
+  ["design_more_apps_waitlist", "design_publish_app"],
+  ["design_more_credits_waitlist", "design_publish_app"],
   ["design_system_workflows_waitlist", "design_publish_app"],
   ["design_system_waitlist", "design_publish_app"],
 ]);
@@ -3594,6 +3597,7 @@ export function createCoreRoutesPlugin(
           )) {
             setResponseHeader(event, name, value);
           }
+          withoutSharedCacheWhenCookiesStaged(event, event.res.headers);
           return EMPTY_SPECULATION_RULES;
         }),
       );

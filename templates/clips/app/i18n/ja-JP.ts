@@ -1785,6 +1785,10 @@ const messages = {
     editLabel: "Edit clip title (ローカライズ済み)",
   },
   chapterList: {
+    intro: "はじめに",
+    copyChapters: "チャプターをコピー",
+    loopSelection: "選択範囲をループ再生",
+    stopLoop: "ループ再生を停止",
     add: "チャプターを追加",
     editLabel: "チャプターを編集",
     placeholder: "0:00 はじめに\n1:30 次のセクション",
@@ -2264,6 +2268,7 @@ const messages = {
     flowSavingHistory: "履歴に保存しています…",
     flowPasted: "貼り付けました",
     flowCopied: "クリップボードにコピーしました",
+    flowAlsoOnClipboard: "クリップボードにもコピーしました",
     flowPastedHistoryFailed: "貼り付けましたが、履歴に保存できませんでした",
     flowCopiedHistoryFailed: "コピーしましたが、履歴に保存できませんでした",
     flowHistoryNotSaved: "音声入力を履歴に保存できませんでした",

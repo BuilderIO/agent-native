@@ -544,10 +544,16 @@ async function fusionJsonRequest(
   init: {
     method: "GET" | "POST" | "PUT" | "DELETE";
     body?: Record<string, unknown>;
+    oauthOnly?: boolean;
   },
   params?: Record<string, string>,
 ): Promise<Record<string, unknown>> {
   const auth = await resolveFusionAuth(requiredScope);
+  if (init.oauthOnly && auth.source !== "oauth") {
+    throw new Error(
+      "Sign in to Builder.io in Settings so the agent can edit this app's code.",
+    );
+  }
   const response = await fetchWithAnStudioKey(fusionUrl(path, auth, params), {
     method: init.method,
     headers: {
@@ -589,6 +595,36 @@ export async function pushFusionBranch(
       method: "POST",
       body: { projectId: ref.projectId, branchName: ref.branchName },
     },
+  );
+}
+
+const fusionToolSessionSchema = z.discriminatedUnion("status", [
+  z.object({
+    status: z.literal("ready"),
+    socketUrl: z.string(),
+    token: z.string(),
+    expiresAt: z.string(),
+  }),
+  z.object({ status: z.literal("waking"), retryAfterMs: z.number() }),
+  z.object({ status: z.literal("unavailable"), reason: z.string() }),
+]);
+
+export type FusionToolSession = z.infer<typeof fusionToolSessionSchema>;
+
+/** Mints a 15-minute tools token for the branch's container. OAuth only: the route refuses private keys. */
+export async function mintFusionToolSession(
+  ref: FusionBranchRef,
+): Promise<FusionToolSession> {
+  return fusionToolSessionSchema.parse(
+    await fusionJsonRequest(
+      "/projects/branch/tool-session",
+      "builder:projects:write",
+      {
+        method: "POST",
+        body: { projectId: ref.projectId, branchName: ref.branchName },
+        oauthOnly: true,
+      },
+    ),
   );
 }
 

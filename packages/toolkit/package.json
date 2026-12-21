@@ -1,6 +1,6 @@
 {
   "name": "@agent-native/toolkit",
-  "version": "0.244.0",
+  "version": "0.245.5",
   "description": "Reusable app-building UI and helpers for Agent-Native apps.",
   "homepage": "https://github.com/BuilderIO/agent-native#readme",
   "bugs": {
@@ -674,9 +674,9 @@
     "prepublishOnly": "npm run build",
     "typecheck": "tsgo --noEmit",
     "typecheck:spec": "tsgo -p tsconfig.spec.json",
-    "storybook": "storybook dev --port 6006 --no-open",
-    "storybook:build": "storybook build --output-dir ../../.tmp/storybook-static",
-    "test:storybook": "vitest run --config vitest.storybook.config.ts",
+    "storybook": "pnpm --filter design codegen:bridge && storybook dev --port 6006 --no-open",
+    "storybook:build": "pnpm --filter design codegen:bridge && storybook build --output-dir ../../.tmp/storybook-static",
+    "test:storybook": "pnpm --filter design codegen:bridge && vitest run --config vitest.storybook.config.ts",
     "test": "vitest --run --dir src --passWithNoTests"
   },
   "dependencies": {
@@ -821,7 +821,7 @@
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "@agent-native/core": ">=0.244.0-0",
+    "@agent-native/core": ">=0.245.5-0",
     "@excalidraw/excalidraw": ">=0.18",
     "@excalidraw/mermaid-to-excalidraw": ">=2",
     "@tanstack/react-query": "^5.99.2",

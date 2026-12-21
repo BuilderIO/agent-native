@@ -6,7 +6,11 @@ import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { NPM_PUBLISH_PACKAGE_NAMES } from "./public-package-names.ts";
+import {
+  MOD_COMMAND,
+  MOD_PACKAGE,
+  NPM_PUBLISH_PACKAGE_NAMES,
+} from "./public-package-names.ts";
 
 export { NPM_PUBLISH_PACKAGE_NAMES } from "./public-package-names.ts";
 
@@ -55,7 +59,7 @@ const availabilityTimeoutMs = Number(
   process.env.AGENT_NATIVE_NPM_AVAILABILITY_TIMEOUT_MS ??
     DEFAULT_NPM_AVAILABILITY_TIMEOUT_MS,
 );
-const npmPublishAllowlist = new Set(NPM_PUBLISH_PACKAGE_NAMES);
+const npmPublishAllowlist = new Set<string>(NPM_PUBLISH_PACKAGE_NAMES);
 
 async function readJson<T>(filePath: string): Promise<T> {
   return JSON.parse(await readFile(filePath, "utf8")) as T;
@@ -192,6 +196,12 @@ async function assertPackedManifestIsPublishable(
 
   const packedPackageJson = JSON.parse(result.stdout) as PackageJson;
   const failures = protocolDependencyFailures(packedPackageJson);
+  if (
+    pkg.name === MOD_COMMAND &&
+    packedPackageJson.dependencies?.[MOD_PACKAGE] !== pkg.version
+  ) {
+    failures.push(`${pkg.name} must pin ${MOD_PACKAGE} to ${pkg.version}`);
+  }
   if (failures.length > 0) {
     throw new Error(
       `Packed manifest for ${tagName(pkg)} is not publishable:\n${failures
@@ -234,6 +244,10 @@ async function getPublishPackages(): Promise<PublishPackage[]> {
     });
   }
 
+  // Keep other uploads ahead of the registry wait for an-mod.
+  packages.sort(
+    (a, b) => Number(a.name === MOD_COMMAND) - Number(b.name === MOD_COMMAND),
+  );
   return sortByLocalDependencies(packages);
 }
 
@@ -371,6 +385,12 @@ export function publishNotFoundHint(
       `Settings > Trusted Publisher, with the same values as the other ` +
       `@agent-native packages (${TRUSTED_PUBLISHER_SETTINGS}). The next run ` +
       `then publishes it, and the packages skipped because they depend on it.`
+    );
+  }
+  if (packageName === MOD_COMMAND || packageName === MOD_PACKAGE) {
+    return (
+      `${packageName} does not exist on npm yet. Follow .changeset/README.md to bootstrap the Mod CLI packages from pnpm-packed tarballs, scoped package first. ` +
+      `Then allow npm publish and npm dist-tag for each Trusted Publisher (${TRUSTED_PUBLISHER_SETTINGS}).`
     );
   }
   return (
@@ -864,6 +884,8 @@ async function writePublishedPackagesOutput(
 
 async function main() {
   const packages = await getPublishPackages();
+  const mods = packages.find((pkg) => pkg.name === MOD_PACKAGE);
+  let modsReady: Promise<void> | undefined;
   await assertNpmSupportsTrustedDistTag();
   const packagesNeedingTags: PublishPackage[] = [];
   const failures: { pkg: PublishPackage; error: unknown }[] = [];
@@ -887,6 +909,21 @@ async function main() {
       `${pkg.name} is being published because local version ${pkg.version} has not been published on npm`,
     );
     try {
+      // Bootstrap publishes directly to the target tag. Waiting until tag
+      // promotion would expose an-mod with an uninstallable dependency.
+      if (pkg.name === MOD_COMMAND) {
+        if (
+          !mods ||
+          mods.version !== pkg.version ||
+          failures.some((failure) => failure.pkg === mods)
+        ) {
+          throw new Error(
+            `Cannot publish ${tagName(pkg)} without ${MOD_PACKAGE}@${pkg.version}`,
+          );
+        }
+        modsReady ??= waitForPackageAvailability(mods);
+        await modsReady;
+      }
       if ((await publishPackage(pkg)) && !(await hasRemoteTag(pkg))) {
         packagesNeedingTags.push(pkg);
       }
@@ -909,9 +946,8 @@ async function main() {
     }
   }
 
-  const fetchable = await waitForEach(
-    packagesNeedingTags,
-    waitForPackageAvailability,
+  const fetchable = await waitForEach(packagesNeedingTags, (pkg) =>
+    pkg === mods && modsReady ? modsReady : waitForPackageAvailability(pkg),
   );
   for (const failure of fetchable.failures) {
     failures.push(failure);

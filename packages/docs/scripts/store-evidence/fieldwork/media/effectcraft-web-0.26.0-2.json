@@ -1,0 +1,36 @@
+{
+  "app": "effectcraft-web-0.26.0",
+  "id": "2",
+  "browser": "156.0.8078.4",
+  "date": "2026-12-20T01:13:59.640Z",
+  "ms": {
+    "ready": 249.22849999999994,
+    "stage": 482.797459,
+    "import": 103.62045799999999,
+    "title": 50.5670419999999,
+    "png": 81.26933400000007
+  },
+  "file": "/Palette.mp4",
+  "import": {
+    "comps": [],
+    "errors": [],
+    "items": [896],
+    "unlabeledAlpha": [],
+    "warnings": []
+  },
+  "comp": {
+    "comp": 897
+  },
+  "layer": {
+    "layer": 898
+  },
+  "edit": {
+    "layer": 921
+  },
+  "export": {
+    "height": 360,
+    "path": "/Spring.png",
+    "time": 1,
+    "width": 640
+  }
+}

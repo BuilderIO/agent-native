@@ -141,6 +141,7 @@ vi.mock("@agent-native/core/private-blob", () => ({
 
 vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestAuthCapability: vi.fn(),
+  getRequestRunContext: vi.fn(() => undefined),
   getRequestUserEmail: vi.fn(() => "owner@example.com"),
 }));
 

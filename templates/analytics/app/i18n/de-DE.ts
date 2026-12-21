@@ -1480,6 +1480,10 @@ export default {
     promoteCustomBlockMessage:
       "Den benutzerdefinierten Block „{{title}}“ in wiederverwendbaren nativen Analytics-App-Code überführen.",
     fullScreen: "Vollbild",
+    viewData: "Daten anzeigen",
+    panelViewLabel: "Panelansicht",
+    chartView: "Diagramm",
+    dataView: "Daten",
     refresh: "Aktualisieren",
     refreshing: "Wird aktualisiert...",
     updating: "Wird aktualisiert",

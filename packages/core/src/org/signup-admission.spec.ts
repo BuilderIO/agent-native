@@ -113,7 +113,7 @@ describe("deployment email domain restriction", () => {
         email: "person@builder.io",
         emailVerified: false,
       }),
-    ).rejects.toMatchObject({ message: INVITE_ONLY_SIGNUP_CODE });
+    ).rejects.toMatchObject({ message: "SIGNUP_VERIFIED_EMAIL_REQUIRED" });
   });
 });
 

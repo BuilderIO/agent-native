@@ -1078,10 +1078,23 @@ export default {
     },
   },
   anStudioLimit: {
-    daily: "오늘의 크레딧을 모두 사용했습니다. {{time}}에 초기화됩니다.",
-    monthly:
-      "워크스페이스의 이번 달 크레딧을 모두 사용했습니다. {{time}}에 초기화됩니다.",
-    apps: "앱 {{count}}개 한도에 도달했습니다. 새로 만들려면 하나를 삭제하세요.",
+    daily: "{{time}}까지 크레딧이 없습니다",
+    monthly: "워크스페이스의 크레딧이 {{time}}까지 없습니다",
+    apps: "앱 {{count}}개 한도에 도달했습니다",
+    creditsBody:
+      "에이전트가 앱을 만들거나 업데이트하려면 크레딧이 필요합니다. 디자인은 계속 직접 편집할 수 있습니다. 프롬프트는 입력란에 그대로 있습니다.",
+    creditsBodyJoined:
+      "에이전트가 앱을 만들거나 업데이트하려면 크레딧이 필요합니다. 디자인은 계속 직접 편집할 수 있습니다. 프롬프트는 입력란에 그대로 있습니다. 이전에 신청하신 대기자 명단 요청이 접수되어 있습니다.",
+    appsBody:
+      "더 이상 필요 없는 앱을 삭제해 공간을 만들거나, 앱 추가 대기자 명단에 등록하세요. 프롬프트는 입력란에 그대로 있습니다.",
+    appsBodyJoined:
+      "더 이상 필요 없는 앱을 삭제해 공간을 만드세요. 프롬프트는 입력란에 그대로 있습니다. 이전에 신청하신 대기자 명단 요청이 접수되어 있습니다.",
+    joinWaitlist: "대기자 명단 등록",
+    ok: "확인",
+    done: "완료",
+    close: "닫기",
+    joinedTitle: "대기자 명단에 등록되었습니다",
+    joinFailed: "대기자 명단에 등록하지 못했습니다. 다시 시도하세요.",
     deleteApp: "오래된 앱 삭제",
   },
   appRuns: {
@@ -1725,6 +1738,7 @@ export default {
       copyOf: "{{route}}의 사본",
       made: "생성",
       differs: "라이브와 다른 점",
+      leftOut: "제외됨: 소스 위치 없음",
       frames_other: "프레임 {{count}}개",
     },
     buildChip: {
@@ -2448,6 +2462,8 @@ export default {
     copyAgentPrompt: "에이전트 프롬프트 복사",
   },
   layersPanel: {
+    stressText: "텍스트 늘리기",
+    checkTapZones: "터치 영역 확인",
     title: "레이어",
     screens: "프레임",
     pages: "페이지",

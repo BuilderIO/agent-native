@@ -1680,6 +1680,10 @@ const messages = {
     editLabel: "編輯剪輯標題",
   },
   chapterList: {
+    intro: "開場",
+    copyChapters: "複製章節",
+    loopSelection: "循環播放選取範圍",
+    stopLoop: "停止循環",
     add: "新增章節",
     editLabel: "編輯章節",
     placeholder: "0:00 簡介\n1:30 下一部分",
@@ -2118,6 +2122,7 @@ const messages = {
     flowSavingHistory: "正在儲存至歷史記錄…",
     flowPasted: "已貼上",
     flowCopied: "已複製到剪貼簿",
+    flowAlsoOnClipboard: "也已複製到剪貼簿",
     flowPastedHistoryFailed: "已貼上，但未儲存至歷史記錄",
     flowCopiedHistoryFailed: "已複製，但未儲存至歷史記錄",
     flowHistoryNotSaved: "聽寫未儲存至歷史記錄",

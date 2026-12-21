@@ -4838,6 +4838,9 @@ void test("runs story tests for the stories, the source they render, and their c
     "packages/toolkit/.storybook/preview.tsx",
     "packages/toolkit/src/ui/base-ui/table.tsx",
     "packages/toolkit/src/app/settings/SettingsSection.tsx",
+    "templates/design/app/components/design/edit-panel/layout-section.tsx",
+    "templates/design/app/components/design/inspector/AutoLayoutMatrix.tsx",
+    "templates/design/storybook/inspector-geometry.ts",
     "packages/design-system/css/parts/table.css",
     "packages/design-system/src/index.ts",
     "packages/design-system-react/package.json",
@@ -4853,6 +4856,7 @@ void test("runs story tests for the stories, the source they render, and their c
   }
   for (const path of [
     "packages/toolkit/src/ui/base-ui/table.spec.tsx",
+    "templates/design/app/components/design/inspector/AutoLayoutMatrix.test.tsx",
     "packages/design-system/src/palette.test.ts",
     "packages/toolkit/vitest.config.ts",
     "packages/core/src/feature-flags/registry.ts",

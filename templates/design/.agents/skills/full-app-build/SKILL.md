@@ -115,7 +115,7 @@ Instead:
   "sent" and returns immediately, it does not wait for the app agent to
   finish.
 - **`send-builder-message`** `{designId, prompt}` (or `{designId,
-  firstPrompt: true}` for the saved build prompt) — for larger freeform
+firstPrompt: true}` for the saved build prompt) — for larger freeform
   requests that don't fit the "queue small edits, batch them" model (new
   features, structural changes, "wire up the backend for X"), relay a
   message straight to the app's coding agent instead of queuing edits.
@@ -126,6 +126,23 @@ asynchronously — it is not applied synchronously like an inline `edit-design`
 call. Screens reflect the change once the in-container agent finishes and the
 dev server updates; call `sync-builder-app` again or have the user reload the
 screen to see it land.
+
+### Container tools
+
+When your context has the CONTAINER TOOLS instructions (a per-user flag turned
+them on),
+make code changes yourself in the app's branch container instead of sending
+prompts to Builder: `container-read`, `container-edit`, `container-write`,
+`container-bash` (search with grep, rg or find through it),
+`container-screenshot` and `container-logs`. The turn's first call returns the
+project's own instructions; follow them. End every turn that touched the
+container with `container-commit` and a one-line summary; if it reports
+`failed`, fix the reason and commit again. A pending visual-edit handoff is
+applied the same way; pass its revision as `visualEditRevision` to
+`container-commit`. `send-builder-message` then only takes `firstPrompt: true`,
+except on designs that use the Studio key, where container tools refuse and
+the Builder hand-off stays. Without those instructions, or if a container tool
+says they are off, use `send-builder-message` as usual.
 
 ## Adding More Routes As Screens
 
@@ -174,8 +191,12 @@ the copy's own Build (see the leans below).
 ### Live Frame And Copies
 
 Each route has one live frame: the running app. It can't be edited. When the
-user asks to change the live frame, make a copy first with
-`capture-screen-to-canvas`, then edit the copy with `edit-design`. Copies never
+user asks to change what a live frame shows, call `navigate` with
+`view: "editor"`, the design id and `copyLiveFrame: true`, wait for the new copy
+in `get-design-snapshot`, then edit the copy with `edit-design`. The copy is of
+the page the preview shows; if that isn't the page the user meant, ask them to
+open it in Interact and copy again. Don't edit the
+app code for a visual change unless the user asks to build it. Copies never
 update on their own.
 
 ### Building Edits Made On Captured Frames

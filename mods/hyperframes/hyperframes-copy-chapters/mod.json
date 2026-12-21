@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "hyperframes-copy-chapters",
+  "app": "hyperframes",
+  "title": "Copy chapters",
+  "description": "Paste a finished list of chapter titles and timestamps straight into a video description.",
+  "summary": "Paste a finished list of chapter titles and timestamps straight into a video description.",
+  "base": "929059f380980ee733dcf44edc1784ac25eabab1",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Copy chapters to the timeline ruler and scrubber menus. Show the current chapter names with one timestamp per second starting at 0:00. Copy the displayed lines in one click without editing the video or narration."
+  }
+}
