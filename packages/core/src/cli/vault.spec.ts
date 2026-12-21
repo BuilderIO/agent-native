@@ -1,4 +1,9 @@
-import { createHash, createPublicKey, verify } from "node:crypto";
+import {
+  createHash,
+  createPublicKey,
+  generateKeyPairSync,
+  verify,
+} from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -51,6 +56,8 @@ interface FakeVault {
   requests: Array<{ path: string; body: Record<string, unknown> }>;
   dataCalls: Array<{ method: string; path: string; claims: unknown }>;
   publicKey?: string;
+  /** Answers every signed data-plane call with this error, as for a pending or revoked app. */
+  refusal?: { status: number; code: string };
   items: Map<string, string>;
   pollAnswers: Array<Record<string, unknown>>;
   refreshes: number;
@@ -113,6 +120,11 @@ function fakeVault(): FakeVault {
         ) {
           return reply(401, {
             error: { code: "invalid_signature", message: "bad signature" },
+          });
+        }
+        if (vault.refusal) {
+          return reply(vault.refusal.status, {
+            error: { code: vault.refusal.code, message: "refused" },
           });
         }
         const claimsHeader = request.headers.get("AN-Vault-Claims");
@@ -385,6 +397,25 @@ describe("vault connect in a workspace", () => {
     );
   });
 
+  it("refuses to run in a workspace folder that isn't apps/<app-id>", async () => {
+    for (const folder of [
+      path.join(root, "packages", "shared"),
+      path.join(root, "apps"),
+      path.join(appDir, "src"),
+    ]) {
+      fs.mkdirSync(folder, { recursive: true });
+      err = [];
+      process.exitCode = undefined;
+      await runIn(folder, "connect", "--admin-url", ADMIN, "--url", DATA);
+      expect(process.exitCode).toBe(1);
+      expect(err).toEqual([
+        "This folder isn't one of the workspace's apps. Run `agent-native vault connect` from the app's folder, apps/<app-id>.",
+      ]);
+      expect(fs.existsSync(path.join(folder, ".env"))).toBe(false);
+    }
+    expect(vault.requests).toEqual([]);
+  });
+
   it("connects from apps/<app-id>, naming the workspace after its root folder", async () => {
     vault.pollAnswers.push(APPROVED);
     await runIn(appDir, "connect", "--admin-url", ADMIN, "--url", DATA);
@@ -453,6 +484,30 @@ describe("vault items", () => {
       accessToken: "access-2",
       refreshToken: "refresh-2",
     });
+  });
+
+  it("says how to recover when AN Vault stops taking the app's key", async () => {
+    vault.publicKey = generateKeyPairSync("ed25519")
+      .publicKey.export({ format: "der", type: "spki" })
+      .subarray(-32)
+      .toString("base64");
+    await run("get", "HELLO");
+    expect(process.exitCode).toBe(1);
+    expect(err[0]).toBe("AN Vault refused: bad signature (invalid_signature)");
+    expect(err[1]).toContain("`agent-native vault connect --reenroll`");
+  });
+
+  it("says what to do when the app isn't active", async () => {
+    vault.refusal = { status: 403, code: "app_unavailable" };
+    await run("list");
+    expect(process.exitCode).toBe(1);
+    expect(err[1]).toContain("Pending changes");
+    expect(err[1]).toContain("`agent-native vault connect --reenroll`");
+  });
+
+  it("adds no hint to other refusals", async () => {
+    await run("get", "MISSING");
+    expect(err).toHaveLength(1);
   });
 
   it("reports a missing item as a failure, not an empty value", async () => {

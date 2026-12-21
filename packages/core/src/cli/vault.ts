@@ -33,6 +33,15 @@ export const AN_VAULT_ENV = {
 const STATE_FILE = path.join(".agent-native", "an-vault.json");
 const REFRESH_MARGIN_MS = 60_000;
 
+const REENROLL = "`agent-native vault connect --reenroll`";
+/** What to do when AN Vault stops taking this app's key or tokens. */
+const LOCKOUT_HINTS: Record<string, string> = {
+  app_unavailable: `The app isn't active. If it's waiting for approval, another owner can approve it under Pending changes in the AN Vault console. If it was revoked or needs re-enrollment, run ${REENROLL}.`,
+  invalid_signature: `AN Vault doesn't know this app's key. If the app was connected again from another copy, the key here stopped working: run ${REENROLL} to give this copy a new key, which stops the other copy's.`,
+  refresh_token_reused: `AN Vault locked the app and alerted its owners. Once you know why, run ${REENROLL}.`,
+  enrollment_code_reused: `AN Vault locked the app and alerted its owners. Once you know why, run ${REENROLL}.`,
+};
+
 export interface VaultDeps {
   cwd?: string;
   fetchImpl?: typeof fetch;
@@ -163,6 +172,9 @@ export async function runVault(
       r.err(`${error.message}\n\n${HELP}`);
     } else if (error instanceof AnVaultError) {
       r.err(`AN Vault refused: ${error.message} (${error.code})`);
+      const hint =
+        command === "connect" ? undefined : LOCKOUT_HINTS[error.code];
+      if (hint) r.err(hint);
     } else {
       r.err(error instanceof Error ? error.message : String(error));
     }
@@ -286,10 +298,13 @@ const POLL_INTERVAL_MS = 3_000;
 
 async function connect(r: Resolved, flags: Flags): Promise<void> {
   const workspaceRoot = findWorkspaceRoot(r.cwd);
-  if (workspaceRoot === r.cwd) {
-    throw new Error(
-      "This folder is the agent-native workspace root. Run `agent-native vault connect` from the app's folder, apps/<app-id>.",
-    );
+  if (workspaceRoot) {
+    const inside = path.relative(workspaceRoot, r.cwd).split(path.sep);
+    if (inside.length !== 2 || inside[0] !== "apps") {
+      throw new Error(
+        `${workspaceRoot === r.cwd ? "This folder is the agent-native workspace root" : "This folder isn't one of the workspace's apps"}. Run \`agent-native vault connect\` from the app's folder, apps/<app-id>.`,
+      );
+    }
   }
   const file = envFile(r.cwd);
   const env = readEnv(file);
