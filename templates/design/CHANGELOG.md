@@ -3,6 +3,12 @@
 All notable user-facing changes to Design are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-21
+
+### Fixed
+
+- Large PNG and PDF exports fit the image size limit even when dimensions round up.
+
 ## 2026-12-18
 
 ### Fixed
@@ -61,6 +67,12 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 ### Fixed
 
 - Opening a design shared with everyone in another organization you belong to now switches you to that organization so you can edit it.
+
+## 2026-12-12
+
+### Fixed
+
+- Fixed screen titles for routes with accented letters, such as "über-uns" showing as "üBer Uns"
 
 ## 2026-12-11
 
@@ -2179,22 +2191,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - A closed pen path now takes the same fill and no stroke a drawn rectangle takes, instead of a black outline you had to hide.
 - Edit with AI now opens a focused editing prompt for selected elements in multi-screen view and reliably returns generated options without misclassifying an active request as superseded.
 - A greeting or question as the first message in a new design no longer ends with a false "couldn't confirm that a Design artifact was saved" reply.
-
-## 2026-09-01
-
-### Fixed
-
-- Frame labels now move smoothly into place after canvas zoom changes.
-- The Share button stays inside the editor's right panel. At the panel's default width the action row was wider than the panel, so Share was clipped at the window edge; Add to Context now collapses to an icon with a tooltip when the panel is narrow, and the whole row fits.
-
-## 2026-08-28
-
-### Added
-
-- Screens can carry a configurable 8px layout grid: set its size in the inspector and elements drawn, dragged, or resized inside the screen snap to it. Ctrl+G (Ctrl+Shift+4 on Windows) shows or hides the grid; holding Cmd while dragging bypasses it, and the agent reads the grid when creating layouts.
-
-### Fixed
-
-- X and Y are always whole numbers now. Drawing or dropping something while zoomed out used to commit a position like 192.1px, and the inspector showed the fraction back to you; every placement, drag, resize, and constraint change now lands on a whole pixel. The big nudge (Shift plus an arrow key) moved from 10px to 8px so it steps along the same grid, and board frames finally respect the nudge amounts you configure.
 
 For the full list of updates, see the [changelog folder](./changelog/).

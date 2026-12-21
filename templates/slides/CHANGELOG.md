@@ -3,6 +3,12 @@
 All notable user-facing changes to Agent-Native Slides are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-21
+
+### Fixed
+
+- Slides identifies files whose contents do not match their format and lets you choose a replacement without retrying the same file.
+
 ## 2026-12-17
 
 ### Improved
@@ -1469,11 +1475,5 @@ time from the command menu (Cmd+K → "What's new").
 ### Improved
 
 - Deck lists load much faster and no longer re-download slide content in the background
-
-## 2026-07-09
-
-### Fixed
-
-- Fixed the slide rail going permanently stale during a long agent run if the live-update connection dropped, so new slides now show up without needing a page reload
 
 For the full list of updates, see the [changelog folder](./changelog/).

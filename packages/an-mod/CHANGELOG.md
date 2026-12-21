@@ -1,5 +1,16 @@
 # an-mod
 
+## 0.2.1
+
+### Patch Changes
+
+- a1aa33a: Keep the Excalidraw Library button within reach when chat and the sidebar leave a narrow canvas.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [a1aa33a]
+- Updated dependencies
+- Updated dependencies [f0ee6fa]
+  - @agent-native/mod@0.2.1
+
 ## 0.2.0
 
 ### Minor Changes

@@ -1,5 +1,11 @@
 # @agent-native/creative-context
 
+## 0.8.100
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.8.99
 
 ### Patch Changes
@@ -614,16 +620,6 @@
 - Release all public npm packages with a patch version bump.
 
 ## 0.8.1
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.8.0
-
-### Minor Changes
-
-- 24ed917: Add a default-off Creative Context lab and keep What's new in its own settings group.
 
 ### Patch Changes
 

@@ -1,5 +1,12 @@
 # @agent-native/agentkit
 
+## 0.245.5
+
+### Patch Changes
+
+- 8ad294b: Add a `default` condition to every AgentKit subpath export so CommonJS-style resolution of `@agent-native/agentkit/client` and friends no longer throws `ERR_PACKAGE_PATH_NOT_EXPORTED` when `pnpm action` loads a workspace config.
+- Release all public npm packages with a patch version bump.
+
 ## 0.245.4
 
 ### Patch Changes
@@ -838,21 +845,5 @@
 - Updated dependencies
 - Updated dependencies [c9cb7de]
   - @agent-native/toolkit@0.20.2
-
-## 0.2.1
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [9f08f5d]
-- Updated dependencies [cd40555]
-- Updated dependencies [1f43d89]
-- Updated dependencies [25dc407]
-- Updated dependencies [e32e1d5]
-- Updated dependencies
-- Updated dependencies [657bba1]
-- Updated dependencies [25dc407]
-- Updated dependencies [6ba23d3]
-  - @agent-native/toolkit@0.20.1
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

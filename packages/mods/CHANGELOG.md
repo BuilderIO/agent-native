@@ -1,5 +1,13 @@
 # @agent-native/mods
 
+## 0.2.1
+
+### Patch Changes
+
+- a1aa33a: Keep the Excalidraw Library button within reach when chat and the sidebar leave a narrow canvas.
+- Release all public npm packages with a patch version bump.
+- f0ee6fa: Use `npx an-mod skills install` in the mod quickstart to install the bundled skills together.
+
 ## 0.2.0
 
 ### Minor Changes
