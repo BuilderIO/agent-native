@@ -225,12 +225,11 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Ableton Live",
-        period: "2013–2026",
+        period: "2005–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [13, 2, 4],
-          },
+          { label: "Hacker News", counts: [36, 19, 23] },
+          { label: "KVR Audio Forum", counts: [4, 7, 2] },
+          { label: "Personal blog", counts: [1, 1, 0] },
         ],
         takeaway:
           "Musicians like **Session View** for layering samples and trying arrangements before committing to a song structure. Real-time routing earns praise, though some find Live hard to learn or want smoother **MIDI editing** and conversion.",
@@ -695,19 +694,16 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Adobe After Effects",
-        period: "2010–2026",
+        period: "2006–2026",
         sources: [
-          {
-            label: "Creative COW",
-            counts: [0, 2, 17],
-          },
-          {
-            label: "Hacker News",
-            counts: [1, 1, 1],
-          },
+          { label: "Adobe Community", counts: [1, 26, 54] },
+          { label: "Creative COW", counts: [2, 19, 43] },
+          { label: "Graphic Design Stack Exchange", counts: [0, 2, 4] },
+          { label: "Hacker News", counts: [7, 12, 10] },
+          { label: "Video Production Stack Exchange", counts: [0, 9, 6] },
         ],
         takeaway:
-          "Artists value the **effects library** for rotation, particle animation and product shots. Troubleshooting posts describe **plugin errors** after upgrades, maps that ignore motion or transforms and difficulty getting precise control over complex movement.",
+          "Artists used the **effects library** for rotation, particle animation and product shots. Editors seeking help reported **preview glitches**, render failures and plugin errors after upgrades. Troubleshooting accounts make up 166 of the 195 reports, so we couldn’t grade overall satisfaction.",
         href: "adobe-after-effects.md",
       },
       {
@@ -8247,7 +8243,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "Squoosh’s **lossless PNG was 31 KB smaller** than the 256-color version of our gradient. For the landscape JPEG, lowering quality from 75 to 55 cut another 33 KB.",
       method:
-        "December 19–20, 2026 · Squoosh’s optional Limit size mod kept the red panda photo at 3,872 × 2,592 and reduced it from 862,478 to 198,558 bytes at JPEG quality 17. All five finished downloads met the 200,000-byte target. We used standard Squoosh for the two 1,280 × 800 images. TinyPNG rejected both synthetic files.",
+        "December 19–20, 2026 · Squoosh’s optional Limit size mod kept the red panda photo at 3,872 × 2,592 and reduced it from 862,478 to 198,558 bytes at JPEG quality 17. All five finished downloads met the 200,000-byte target. We used standard Squoosh for the two 1,280 × 800 images. TinyPNG rejected those two files. We used different originals for the paired downloads below.",
       source: "visual/README.md",
       runs: [
         {
@@ -8300,6 +8296,52 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["TinyPNG", "Squoosh"] },
+        metric: "Compressing and saving an image",
+        scope:
+          "We paused half a second before each action. Saving from Squoosh took three extra actions in Safari. Those pauses alone account for 1.5 seconds of the 1.51-second JPEG gap. These times include saving and transfer, so they can’t tell us which encoder is faster.",
+        summary:
+          "Squoosh made the smaller JPEG, saving 92% versus 86%. TinyPNG made the smaller transparent PNG, saving 72% versus 67%. Both preserved the original dimensions and the PNG’s soft edges.",
+        method:
+          "December 21, 2026 · Apple M2 Pro · Safari 26.5.2 on macOS 26.5.2. We timed TinyPNG Web Free and standard Squoosh from confirming the input file until the download finished. We kept three pairs per image after verifying dimensions, format, image quality and at least 20% savings. We also checked PNG transparency.",
+        source: "visual/compression.md",
+        runs: [
+          {
+            app: "TinyPNG",
+            tasks: [
+              {
+                task: "Compress and save a JPEG",
+                ms: [2407.553875, 2244.251417, 2248.575333],
+                attempts: 5,
+              },
+              {
+                task: "Compress and save a transparent PNG",
+                ms: [1876.361375, 1997.386208, 1907.351583],
+                attempts: 5,
+              },
+            ],
+          },
+          {
+            app: "Squoosh",
+            tasks: [
+              {
+                task: "Compress and save a JPEG",
+                ms: [3759.272875, 3776.843584, 3735.805625],
+                attempts: 5,
+              },
+              {
+                task: "Compress and save a transparent PNG",
+                ms: [5844.019042, 5876.4345, 6127.6985],
+                attempts: 5,
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+    ],
     feedback: [
       {
         name: "TinyPNG",

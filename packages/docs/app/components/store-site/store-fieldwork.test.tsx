@@ -518,6 +518,38 @@ it.each([
   );
 });
 
+it("compares completed image downloads without grading the encoders", () => {
+  const data = storeFieldwork("en-US", "tinypng");
+  assert.isDefined(data?.grid);
+  const trial = data.additionalTrials?.at(0);
+  assert.isDefined(trial);
+  const { apps } = data.grid;
+  expect(trial.runs.map(({ app }) => app)).toEqual(apps);
+  expect(
+    trial.runs.map((run) => run.tasks.map((t) => [t.ms.length, t.attempts])),
+  ).toEqual([
+    [
+      [3, 5],
+      [3, 5],
+    ],
+    [
+      [3, 5],
+      [3, 5],
+    ],
+  ]);
+  expect(matchedTasks(apps, trial)).toEqual([
+    {
+      task: "Compress and save a JPEG",
+      values: [expect.closeTo(2248.575, 3), expect.closeTo(3759.273, 3)],
+    },
+    {
+      task: "Compress and save a transparent PNG",
+      values: [expect.closeTo(1907.352, 3), expect.closeTo(5876.4345, 4)],
+    },
+  ]);
+  expect(speedRatios(apps, trial)).toEqual([null, null]);
+});
+
 it("keeps additional tasks outside a matched comparison and withholds invalid measurements", () => {
   const trial = storeFieldwork("en-US", "tldraw")?.trial;
   assert.isDefined(trial);
@@ -597,6 +629,18 @@ it("links untimed checks to their evidence without implying a speed result", () 
   expect(
     view.getByRole("link", { name: "Test details" }).getAttribute("href"),
   ).toBe(trial.source);
+});
+
+it("withholds the After Effects grade when troubleshooting dominates the sample", () => {
+  const sample = storeFieldwork("en-US", "after-effects")?.feedback?.find(
+    (item) => item.name === "Adobe After Effects",
+  );
+  assert.isDefined(sample);
+  expect(communityScore(sample.sources)).toEqual({
+    score: null,
+    total: 195,
+    issues: 166,
+  });
 });
 
 it("keeps troubleshooting in sample totals without scoring it as user satisfaction", () => {
