@@ -215,17 +215,35 @@ it("shows the measured app and its result before standalone timings", () => {
   expect(speedRatios(data.grid.apps, trial)).toEqual([null, null]);
 });
 
+it("keeps the long report timings ungraded after the disk filter changed", () => {
+  const data = storeFieldwork("en-US", "typora");
+  assert.isDefined(data?.trial);
+  assert.isDefined(data.grid);
+  expect(matchedTasks(data.grid.apps, data.trial)).toHaveLength(2);
+  for (const run of data.trial.runs)
+    expect(run.tasks.map((t) => [t.ms.length, t.attempts])).toEqual([
+      [5, 8],
+      [3, 12],
+    ]);
+  expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null]);
+});
+
+// oracle-change: The paired query study now supplies the grade. CSV export remains a separate diagnostic.
 it("separates the CSV save from database query speed", () => {
   const data = storeFieldwork("en-US", "datagrip");
   assert.isDefined(data?.trial);
   assert.isDefined(data.grid);
-  const view = render(
-    <WorkflowTrial trial={data.trial} names={data.grid.apps} />,
-  );
+  expect(speedRatios(data.grid.apps, data.trial)).toEqual([
+    expect.closeTo((404.549 / 144.947 + 390.546 / 112.688) / 2, 4),
+    1,
+  ]);
+  const csv = data.additionalTrials?.[0];
+  assert.isDefined(csv);
+  const view = render(<WorkflowTrial trial={csv} names={data.grid.apps} />);
   expect(view.getByRole("heading").textContent).toContain("CSV");
   expect(view.getByText(/already run the query/).closest("details")).toBeNull();
-  expect(matchedTasks(data.grid.apps, data.trial)).toHaveLength(1);
-  expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null]);
+  expect(matchedTasks(data.grid.apps, csv)).toHaveLength(1);
+  expect(speedRatios(data.grid.apps, csv)).toEqual([null, null]);
 });
 
 // oracle-change: The December 21 study matched the local Store build and Google Sheets on both selections.

@@ -2093,22 +2093,34 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
-      timing: { kind: "diagnostic", apps: ["DataGrip", "DBeaver"] },
-      metric: "Saving a CSV in DataGrip and DBeaver",
+      timing: { kind: "desktop", apps: ["DataGrip", "DBeaver"] },
+      metric: "Running two local SQLite queries",
       scope:
-        "We timed three saves per app, from sending the final click to the file’s modification time. Both apps had already run the query. This single task carries no performance grade.",
+        "DBeaver displayed the complete result first in all 12 matched pairs. Both apps returned the same 20 rows in the same order for each query.",
       summary:
-        "DataGrip and DBeaver exported **all 20 regional totals correctly** from 100,000 orders. DBeaver quoted the CSV headers, which matters for scripts that compare raw files.",
+        "We grouped 100,000 orders by region, then looked up the 20 largest purchases. We timed each query from Command-Return until two consecutive captures showed the expected grid. The measurements include the SQLite driver, drawing the rows and capturing the screen.",
       method:
-        "December 19, 2026 · M5 · macOS 27.2 · DataGrip 2026.3.2 and DBeaver Community 26.3.0. Each app saved one warm-up file first. Background load varied.",
-      source: "sql/README.md#separate-csv-export-study",
+        "December 21, 2026 · M4 Max · macOS 27.2 · DataGrip 2026.3.2 with SQLite JDBC 3.51.1.0 and DBeaver Community 26.3.0 with SQLite JDBC 3.55.0.0. Each app used an identical local database with temporary storage in memory. After warmup we alternated which app went first. We excluded two pairs for uneven CPU load and discarded an earlier series with an unstable toolbar. The separate CSV study used a different Mac and clock.",
+      source: "sql/datagrip.md",
       runs: [
         {
           app: "DataGrip",
           tasks: [
             {
-              task: "Save a 20-row CSV after confirmation",
-              ms: [148.578, 133.23, 140.593],
+              task: "Group orders by region",
+              attempts: 6,
+              ms: [
+                411.561375, 412.244875, 404.681541, 398.662917, 404.415875,
+                402.799375,
+              ],
+            },
+            {
+              task: "Show the 20 largest purchases",
+              attempts: 8,
+              ms: [
+                390.740542, 398.709125, 387.405291, 383.75375, 393.045416,
+                390.351667,
+              ],
             },
           ],
         },
@@ -2116,27 +2128,73 @@ const reports: Partial<Record<string, Report>> = {
           app: "DBeaver",
           tasks: [
             {
-              task: "Save a 20-row CSV after confirmation",
-              ms: [166.485603, 196.85274, 166.867921],
+              task: "Group orders by region",
+              attempts: 6,
+              ms: [
+                148.288958, 153.158708, 143.031458, 142.133083, 128.649708,
+                146.861917,
+              ],
+            },
+            {
+              task: "Show the 20 largest purchases",
+              attempts: 8,
+              ms: [
+                116.908, 112.557167, 107.549208, 113.668, 112.819416,
+                111.667042,
+              ],
             },
           ],
         },
       ],
-      images: [
-        {
-          app: "DataGrip",
-          src: "/store-preview/workflows/sql-dg-after.webp",
-          caption:
-            "DataGrip shows the 20 regions after export. Each has 5,000 orders.",
-        },
-        {
-          app: "DBeaver",
-          src: "/store-preview/workflows/sql-db-after.webp",
-          caption:
-            "DBeaver groups 100,000 orders by region. Each row shows the order count and sales in cents.",
-        },
-      ],
+      images: [],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["DataGrip", "DBeaver"] },
+        metric: "Saving a CSV in DataGrip and DBeaver",
+        scope:
+          "We timed three saves per app, from sending the final click to the file’s modification time. Both apps had already run the query. This single task carries no performance grade.",
+        summary:
+          "DataGrip and DBeaver exported **all 20 regional totals correctly** from 100,000 orders. DBeaver quoted the CSV headers, which matters for scripts that compare raw files.",
+        method:
+          "December 19, 2026 · M5 · macOS 27.2 · DataGrip 2026.3.2 and DBeaver Community 26.3.0. Each app saved one warm-up file first. Background load varied.",
+        source: "sql/README.md#separate-csv-export-study",
+        runs: [
+          {
+            app: "DataGrip",
+            tasks: [
+              {
+                task: "Save a 20-row CSV after confirmation",
+                ms: [148.578, 133.23, 140.593],
+              },
+            ],
+          },
+          {
+            app: "DBeaver",
+            tasks: [
+              {
+                task: "Save a 20-row CSV after confirmation",
+                ms: [166.485603, 196.85274, 166.867921],
+              },
+            ],
+          },
+        ],
+        images: [
+          {
+            app: "DataGrip",
+            src: "/store-preview/workflows/sql-dg-after.webp",
+            caption:
+              "DataGrip shows the 20 regions after export. Each has 5,000 orders.",
+          },
+          {
+            app: "DBeaver",
+            src: "/store-preview/workflows/sql-db-after.webp",
+            caption:
+              "DBeaver groups 100,000 orders by region. Each row shows the order count and sales in cents.",
+          },
+        ],
+      },
+    ],
     feedback: [
       {
         name: "DataGrip",
@@ -7601,39 +7659,85 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
+      timing: { kind: "diagnostic", apps: ["Typora", "StackEdit"] },
+      metric: "Navigating and copying a long report",
+      scope:
+        "StackEdit reached the last line sooner in all five accepted pairs. Both editors copied the complete text in three accepted pairs. We left speed ungraded because the disk activity limits were set after we saw spikes.",
       summary:
-        "StackEdit **shows Markdown beside the formatted note**, so you can see which characters turn a line into a heading or a bullet.",
+        "We opened the same 302-paragraph report in each editor. Command-Down took us to the last line. We timed the first frame showing its final position and confirmed it in a second frame. To copy the report we pressed Command-A, waited 80 ms, pressed Command-C and checked every character on the clipboard.",
       method:
-        "December 19–20, 2026 · In StackEdit 5.15.4 we checked the heading, bold text and final bullet after replacing the welcome text. We also verified a 100-paragraph paste and five undos. The Notion guide shares these checks.",
-      source: "notes/README.md",
+        "December 21, 2026 · M2 Pro · macOS 26.5.2 · Typora 1.14.18 for Mac and StackEdit 5 in Safari 26.5.2. We alternated the starting app after warmup. Times include scrolling animation or the fixed selection delay. We rejected whole pairs for paging, high disk activity or incorrect text.",
+      source: "notes/typora.md",
       runs: [
+        {
+          app: "Typora",
+          tasks: [
+            {
+              task: "Jump to the last line",
+              attempts: 8,
+              ms: [425.358, 427.422, 448.117, 421.27, 425.243],
+            },
+            {
+              task: "Copy the entire report",
+              attempts: 12,
+              ms: [202.374, 213.954, 204.518],
+            },
+          ],
+        },
         {
           app: "StackEdit",
           tasks: [
             {
-              task: "Paste and verify 100 paragraphs",
-              ms: [125.05, 128.59, 128.24, 128.3, 128.46, 127.94],
+              task: "Jump to the last line",
+              attempts: 8,
+              ms: [19.981, 20.172, 22.133, 21.017, 42.148],
             },
             {
-              task: "Undo five insertions and verify text",
-              ms: [187.62, 183.46, 171.9, 176.33, 180.84, 179.84],
-            },
-            {
-              task: "Replace welcome text and render Markdown",
-              ms: [169.37, 119.8, 151.33, 140.33, 117.8],
+              task: "Copy the entire report",
+              attempts: 12,
+              ms: [123.854, 120.215, 121.298],
             },
           ],
         },
       ],
-      images: [
-        {
-          app: "StackEdit",
-          src: "/store-preview/workflows/notes-stack.webp",
-          caption:
-            "StackEdit shows the Markdown on the left and the formatted checklist on the right while offline.",
-        },
-      ],
+      images: [],
     },
+    additionalTrials: [
+      {
+        summary:
+          "StackEdit **shows Markdown beside the formatted note**, so you can see which characters turn a line into a heading or a bullet.",
+        method:
+          "December 19–20, 2026 · In StackEdit 5.15.4 we checked the heading, bold text and final bullet after replacing the welcome text. We also verified a 100-paragraph paste and five undos. The Notion guide shares these checks.",
+        source: "notes/README.md",
+        runs: [
+          {
+            app: "StackEdit",
+            tasks: [
+              {
+                task: "Paste and verify 100 paragraphs",
+                ms: [125.05, 128.59, 128.24, 128.3, 128.46, 127.94],
+              },
+              {
+                task: "Undo five insertions and verify text",
+                ms: [187.62, 183.46, 171.9, 176.33, 180.84, 179.84],
+              },
+              {
+                task: "Replace welcome text and render Markdown",
+                ms: [169.37, 119.8, 151.33, 140.33, 117.8],
+              },
+            ],
+          },
+        ],
+        images: [
+          {
+            app: "StackEdit",
+            src: "/store-preview/workflows/notes-stack.webp",
+            caption:
+              "StackEdit shows the Markdown on the left and the formatted checklist on the right while offline.",
+          },
+        ],
+      },
+    ],
     feedback: [
       {
         name: "Typora",

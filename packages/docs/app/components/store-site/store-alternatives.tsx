@@ -1319,24 +1319,28 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {extra && !hasPrimary && (
         <WorkflowTrial trial={extra} names={extra.runs.map((r) => r.app)} />
       )}
-      {extras.map((trial, index) => (
-        <details key={trial.source} className="group/extra min-w-0">
-          <summary className="flex cursor-pointer list-none items-center justify-center gap-2 rounded-lg border border-[var(--b-border-default)] px-4 py-3 text-center text-sm font-medium hover:bg-white/5 [&::-webkit-details-marker]:hidden">
-            {article.moreTasks} · {trial.runs[0]?.tasks.length} ·{" "}
-            {trial.runs.map((r) => r.app).join(" vs. ")}
-            <IconChevronDown
-              size={17}
-              aria-hidden
-              className="group-open/extra:rotate-180"
+      {extras.map((trial, index) =>
+        hasGuideTimings(trial) ? (
+          <details key={trial.source} className="group/extra min-w-0">
+            <summary className="flex cursor-pointer list-none items-center justify-center gap-2 rounded-lg border border-[var(--b-border-default)] px-4 py-3 text-center text-sm font-medium hover:bg-white/5 [&::-webkit-details-marker]:hidden">
+              {article.moreTasks} · {trial.runs[0]?.tasks.length} ·{" "}
+              {trial.runs.map((r) => r.app).join(" vs. ")}
+              <IconChevronDown
+                size={17}
+                aria-hidden
+                className="group-open/extra:rotate-180"
+              />
+            </summary>
+            <WorkflowTrial
+              id={"performance-" + (index + 2)}
+              trial={trial}
+              names={trial.runs.map((r) => r.app)}
             />
-          </summary>
-          <WorkflowTrial
-            id={"performance-" + (index + 2)}
-            trial={trial}
-            names={trial.runs.map((r) => r.app)}
-          />
-        </details>
-      ))}
+          </details>
+        ) : (
+          <WorkflowTrial key={trial.source} trial={trial} names={[]} />
+        ),
+      )}
       {guide.slug === "tldraw" && <DiagramTrial reverse={page.reverse} />}
       {group && guide.slug === "miro" && <DiagramTiming />}
       {page.fieldwork?.feedback && (

@@ -1,4 +1,4 @@
-import { expect, it } from "vitest";
+import { assert, expect, it } from "vitest";
 
 import {
   communitySample,
@@ -156,7 +156,17 @@ it("scores only the two matched desktop queries for TablePlus", () => {
 });
 
 it("keeps the earlier DataGrip CSV export separate from query timings", () => {
-  const runs = storeFieldwork("en-US", "datagrip")?.trial?.runs;
+  const data = storeFieldwork("en-US", "datagrip");
+  assert.isDefined(data?.trial);
+  expect(
+    matchedTasks(["DataGrip", "DBeaver"], data.trial).map((r) => r.task),
+  ).toEqual(["Group orders by region", "Show the 20 largest purchases"]);
+  for (const run of data.trial.runs)
+    expect(run.tasks.map((t) => [t.ms.length, t.attempts])).toEqual([
+      [6, 6],
+      [6, 8],
+    ]);
+  const runs = data.additionalTrials?.[0]?.runs;
   expect(runs?.map((r) => r.app)).toEqual(["DataGrip", "DBeaver"]);
   for (const run of runs ?? []) {
     expect(run.tasks).toHaveLength(1);

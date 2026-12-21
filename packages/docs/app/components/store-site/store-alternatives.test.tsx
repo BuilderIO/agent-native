@@ -549,6 +549,7 @@ it("gives every English comparison a table and sourced questions that start clos
     }
     if (timed) ids.splice(2, 0, "performance");
     expect(html.includes('id="performance"')).toBe(timed);
+    expect(html).not.toMatch(/More tasks ·\s*·/);
     expect(html).not.toMatch(/5\.59 seconds|1\.42 seconds/);
     expect(cards).not.toContain("#psd-reader");
     expect(!timed && /View timings|href="#performance"/.test(cards)).toBe(
