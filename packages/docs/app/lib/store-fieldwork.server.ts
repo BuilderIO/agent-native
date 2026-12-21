@@ -1114,6 +1114,57 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["Dia", "Zen"] },
+        metric: "Finding a row in Dia and Zen for Mac",
+        summary:
+          "Zen highlighted the match in 63 ms and Dia in 68 ms. Returning to the first row took 188 ms in Dia and 201 ms in Zen. Both median gaps were shorter than one frame at 60 Hz.",
+        scope:
+          "These timings compare Dia and Zen only. We did not time Arc or use these results to grade it.",
+        method:
+          "December 21, 2026 · M4 Max · Dia 1.62.2 (93918) and Zen 1.26b (126.12.10) for Mac. On a local 4,000-row page, we typed the final digit of FN-13862 into Find. Separately, we closed Find on row 3,862 and pressed Command-Up. We timed each keypress through the second matching screenshot, including scrolling and capture time. Six Find pairs and four return pairs passed.",
+        source: "zen/dia-navigation.md",
+        runs: [
+          {
+            app: "Dia",
+            tasks: [
+              {
+                task: "Find row 3,862 with the last digit",
+                ms: [
+                  79.922084, 55.499541, 58.805042, 69.790083, 79.2725, 66.06675,
+                ],
+                attempts: 6,
+              },
+              {
+                task: "Return to the first row",
+                ms: [188.594708, 187.134291, 198.138667, 187.853416],
+                attempts: 6,
+              },
+            ],
+          },
+          {
+            app: "Zen",
+            tasks: [
+              {
+                task: "Find row 3,862 with the last digit",
+                ms: [
+                  55.398666, 77.184041, 55.222667, 62.898083, 68.509291,
+                  63.876417,
+                ],
+                attempts: 6,
+              },
+              {
+                task: "Return to the first row",
+                ms: [195.561292, 203.259834, 324.232542, 197.916625],
+                attempts: 6,
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+    ],
     feedback: [
       {
         name: "Arc",
