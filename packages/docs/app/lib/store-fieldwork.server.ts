@@ -407,6 +407,65 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["Adobe Acrobat", "PdfCraft"] },
+        metric: "Navigating a 32-page PDF",
+        scope:
+          "Acrobat Pro reached the last page sooner in all six pairs. PdfCraft was quicker in all six when moving back one page. These results cover navigation in an open document only.",
+        summary:
+          "Both Mac apps reached station 32 with End and returned to station 31 with Page Up. We checked the two-digit station marker on each page.",
+        method:
+          "December 21, 2026 · M4 Max · Acrobat Pro 26.003.22210 and PdfCraft 0.23.2 for Mac. We opened the same local PDF at Fit Page. Each shortcut had six verified pairs. We alternated which app went first after warmup and timed input through the second matching screen capture.",
+        source: "office/desktop-pdf.md",
+        runs: [
+          {
+            app: "Adobe Acrobat",
+            tasks: [
+              {
+                task: "Jump from page 1 to page 32",
+                ms: [
+                  51.000042, 61.081, 53.61375, 65.333375, 60.043042, 49.038459,
+                ],
+              },
+              {
+                task: "Return from page 32 to page 31",
+                ms: [
+                  65.624167, 75.837833, 51.652875, 56.954417, 54.187666,
+                  59.9945,
+                ],
+              },
+            ],
+          },
+          {
+            app: "PdfCraft",
+            tasks: [
+              {
+                task: "Jump from page 1 to page 32",
+                ms: [
+                  67.752583, 363.22075, 80.192417, 73.420875, 79.725542,
+                  69.98625,
+                ],
+              },
+              {
+                task: "Return from page 32 to page 31",
+                ms: [
+                  51.713583, 39.357, 39.157375, 40.357542, 51.672333, 40.268458,
+                ],
+              },
+            ],
+          },
+        ],
+        images: [
+          {
+            app: "Adobe Acrobat",
+            src: "/store-preview/workflows/acrobat-desktop.webp",
+            caption:
+              "Acrobat Pro shows station 01 on the first page of the 32-page field guide.",
+          },
+        ],
+      },
+    ],
     feedback: [
       {
         name: "Adobe Acrobat",
@@ -4389,6 +4448,63 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["Adobe InDesign", "DesignCraft"] },
+        metric: "Selecting and moving a layout frame",
+        scope:
+          "The medians were within 1.1 ms on both tasks. Neither editor had a clear advantage. These results cover one frame in a simple layout.",
+        summary:
+          "Both Mac editors opened the same nine shapes from an IDML file. We selected the center square and checked that Shift-Right moved it exactly 10 points.",
+        method:
+          "December 21, 2026 · M4 Max · InDesign 2027 (22.0.1.10) and DesignCraft 0.22.0 for Mac. We matched the displayed size at 56.5% and 100% zoom respectively. We kept all six selection pairs and four movement pairs after excluding two for memory paging. We alternated which app went first after warmup and timed input through the second matching screen capture.",
+        source: "visual/desktop-frame.md",
+        runs: [
+          {
+            app: "Adobe InDesign",
+            tasks: [
+              {
+                task: "Select the center frame",
+                ms: [
+                  36.428667, 35.749709, 38.904292, 39.430917, 39.098834,
+                  37.643375,
+                ],
+              },
+              {
+                task: "Move the frame 10 points right",
+                ms: [36.752167, 33.690542, 38.887125, 33.563208],
+                attempts: 6,
+              },
+            ],
+          },
+          {
+            app: "DesignCraft",
+            tasks: [
+              {
+                task: "Select the center frame",
+                ms: [
+                  37.719708, 39.169292, 36.43175, 46.171792, 35.888417,
+                  37.346667,
+                ],
+              },
+              {
+                task: "Move the frame 10 points right",
+                ms: [34.953167, 40.488584, 36.270459, 36.315666],
+                attempts: 6,
+              },
+            ],
+          },
+        ],
+        images: [
+          {
+            app: "Adobe InDesign",
+            src: "/store-preview/workflows/indesign-desktop.webp",
+            caption:
+              "InDesign shows selection handles around the center square in the nine-frame IDML layout.",
+          },
+        ],
+      },
+    ],
     feedback: [
       {
         name: "Adobe InDesign",
@@ -7882,6 +7998,59 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["Todoist", "Super Productivity"] },
+        metric: "Selecting text in a new task",
+        scope:
+          "The median gaps were under 5 ms. Neither app had a clear advantage. We tested selection feedback before saving a task.",
+        summary:
+          "In both Mac apps we selected the rest of the title, then tested leaving just the period outside the selection. Both drafts were discarded.",
+        method:
+          "December 21, 2026 · M4 Max · Todoist 9.37.0 (12392) and Super Productivity 20.3.2 for Mac. Each shortcut had six verified pairs in an open task form. This check excludes saving and syncing. We alternated which app went first after warmup and timed input through the second matching screen capture.",
+        source: "notes/todoist-selection.md",
+        runs: [
+          {
+            app: "Todoist",
+            tasks: [
+              {
+                task: "Select to the end of the title",
+                ms: [
+                  27.266542, 27.848791, 23.777875, 28.741541, 27.427917,
+                  26.19975,
+                ],
+              },
+              {
+                task: "Leave out the final period",
+                ms: [
+                  26.251292, 28.126125, 37.5715, 38.934541, 40.271541, 32.4565,
+                ],
+              },
+            ],
+          },
+          {
+            app: "Super Productivity",
+            tasks: [
+              {
+                task: "Select to the end of the title",
+                ms: [
+                  29.418291, 31.215667, 31.446667, 29.119459, 30.766625,
+                  40.398958,
+                ],
+              },
+              {
+                task: "Leave out the final period",
+                ms: [
+                  32.013458, 29.234417, 31.310958, 26.129625, 28.1355,
+                  37.425208,
+                ],
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+    ],
     feedback: [
       {
         name: "Todoist",
