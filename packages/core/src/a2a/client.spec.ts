@@ -971,13 +971,14 @@ describe("A2AClient", () => {
     async (version) => {
       const v1 = version === "1.0";
       const methods: string[] = [];
+      const requests: unknown[] = [];
       const task = { id: "paused", contextId: "peer-context" };
       vi.stubGlobal("fetch", async (_url: string, init?: RequestInit) => {
         if (init?.method !== "POST") return new Response(null, { status: 404 });
         const { id, method, params } = JSON.parse(String(init.body));
         methods.push(method);
+        requests.push(params);
         if (methods.length === 1) {
-          expect(params.id).toBe(task.id);
           return Response.json({
             jsonrpc: "2.0",
             id,
@@ -990,13 +991,6 @@ describe("A2AClient", () => {
           });
         }
         if (methods.length === 2) {
-          expect(params.message).toMatchObject({
-            messageId: expect.any(String),
-            taskId: task.id,
-            contextId: task.contextId,
-            role: v1 ? "ROLE_USER" : "user",
-            parts: [v1 ? { text: "blue" } : { kind: "text", text: "blue" }],
-          });
           if (v1) throw new DOMException("Request timed out", "AbortError");
           return Response.json({
             jsonrpc: "2.0",
@@ -1004,7 +998,6 @@ describe("A2AClient", () => {
             result: { ...task, status: { state: "working" } },
           });
         }
-        expect(params.id).toBe(task.id);
         return Response.json({
           jsonrpc: "2.0",
           id,
@@ -1029,6 +1022,19 @@ describe("A2AClient", () => {
           timeoutMs: 1000,
         }),
       ).resolves.toBe("saved");
+      expect(requests).toMatchObject([
+        { id: task.id },
+        {
+          message: {
+            messageId: expect.any(String),
+            taskId: task.id,
+            contextId: task.contextId,
+            role: v1 ? "ROLE_USER" : "user",
+            parts: [v1 ? { text: "blue" } : { kind: "text", text: "blue" }],
+          },
+        },
+        { id: task.id },
+      ]);
       expect(methods).toEqual(
         v1
           ? ["GetTask", "SendMessage", "GetTask"]

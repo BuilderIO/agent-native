@@ -2115,21 +2115,30 @@ export async function callAgent(
       });
       let task: Task;
       if (useAsync) {
+        const waitOptions = {
+          ...(opts?.timeoutMs !== undefined
+            ? { timeoutMs: opts.timeoutMs }
+            : {}),
+          ...(opts?.pollIntervalMs !== undefined
+            ? { pollIntervalMs: opts.pollIntervalMs }
+            : {}),
+          ...(opts?.onUpdate ? { onUpdate: opts.onUpdate } : {}),
+        };
         task =
           opts?.taskId && !replyTaskId
-            ? await client.waitForTask(opts.taskId, {
-                timeoutMs: opts.timeoutMs,
-                pollIntervalMs: opts.pollIntervalMs,
-                onUpdate: opts.onUpdate,
-              })
+            ? await client.waitForTask(opts.taskId, waitOptions)
             : await client.sendAndWait(message, {
-                contextId: opts?.contextId,
+                ...waitOptions,
+                ...(opts?.contextId !== undefined
+                  ? { contextId: opts.contextId }
+                  : {}),
                 metadata,
-                idempotencyKey: effectiveIdempotencyKey,
-                timeoutMs: opts?.timeoutMs,
-                submissionTimeoutMs: opts?.submissionTimeoutMs,
-                pollIntervalMs: opts?.pollIntervalMs,
-                onUpdate: opts?.onUpdate,
+                ...(effectiveIdempotencyKey !== undefined
+                  ? { idempotencyKey: effectiveIdempotencyKey }
+                  : {}),
+                ...(opts?.submissionTimeoutMs !== undefined
+                  ? { submissionTimeoutMs: opts.submissionTimeoutMs }
+                  : {}),
               });
       } else {
         if (opts?.taskId) {

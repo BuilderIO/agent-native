@@ -74,13 +74,14 @@ import {
   isChannelAccountEmail,
   normalizeChannelRequesterEmail,
 } from "./channel-requester.js";
-import { callAction } from "./client.js";
+import { callAction, canAnswerTask } from "./client.js";
 import { sanitizeA2ACorrelationMetadata } from "./correlation.js";
 import { runAsA2AForegroundCall } from "./foreground-call-scope.js";
 import { assertA2APersistablePayload } from "./persistence-safety.js";
 import {
   createTask,
   createOrReuseTask,
+  resumeA2ATaskWithInput,
   cancelA2ATask,
   getIdempotentTask,
   getTask,
@@ -503,7 +504,7 @@ async function processClaimedA2ATask(
   event?: any,
   processingAttemptId?: string,
 ): Promise<void> {
-  const message = claimed.history?.[0];
+  const message = claimed.history?.at(-1);
   if (!message) {
     await settleProcessingA2ATask(taskId, {
       state: "failed",
@@ -1221,7 +1222,13 @@ async function handleSend(
   config: A2AConfig,
   event?: any,
 ): Promise<JsonRpcResponse & { _id: string | number }> {
-  const incomingMessage = params.message as Message | undefined;
+  const incomingMessage = params.message as
+    | (Message & {
+        taskId?: unknown;
+        contextId?: unknown;
+        messageId?: unknown;
+      })
+    | undefined;
   const chatTurnClaim =
     incomingMessage?.metadata?.[MCP_CHAT_TURN_FIELD] ??
     (params.metadata as Record<string, unknown> | undefined)?.[
@@ -1268,7 +1275,9 @@ async function handleSend(
     };
   }
 
-  const contextId = params.contextId as string | undefined;
+  const contextId =
+    (params.contextId as string | undefined) ??
+    (typeof message.contextId === "string" ? message.contextId : undefined);
   const metadata = params.metadata as Record<string, unknown> | undefined;
   const sourceContext = await trustedSourceContext(
     metadata?.sourceContext,
@@ -1313,6 +1322,85 @@ async function handleSend(
   const asyncMode =
     params.async === true || (event && event.context?.__a2aForceAsync === true);
   if (!asyncMode) idempotencyKey = undefined;
+
+  const replyId = message.taskId;
+  const prepareTask = async (taskMetadata?: Record<string, unknown>) => {
+    if (replyId === undefined) {
+      return createOrReuseTask(
+        message,
+        contextId,
+        taskMetadata,
+        ownerEmailForTask,
+        ownerScopeForTask,
+        idempotencyKey,
+      );
+    }
+    if (
+      typeof replyId !== "string" ||
+      !replyId.trim() ||
+      message.role !== "user" ||
+      !message.parts.some(
+        (part: unknown) =>
+          typeof part === "object" &&
+          part !== null &&
+          "type" in part &&
+          "text" in part &&
+          part.type === "text" &&
+          typeof part.text === "string" &&
+          part.text.trim(),
+      ) ||
+      (message.messageId !== undefined &&
+        (typeof message.messageId !== "string" || !message.messageId.trim())) ||
+      typeof contextId !== "string" ||
+      !contextId.trim() ||
+      (message.contextId !== undefined && message.contextId !== contextId)
+    ) {
+      return {
+        error: jsonRpcError(0, -32602, "Invalid task reply or context"),
+      };
+    }
+    const ownership = await getTaskOwnership(replyId);
+    const denied = authorizeTaskAccess(
+      ownership.ownerEmail,
+      ownership.ownerScope,
+      event,
+      config,
+    );
+    const scope = taskAccessScope(ownership, event);
+    if (denied || !scope)
+      return { error: denied ?? jsonRpcError(0, -32001, "Task not found") };
+    const current = await getTask(replyId, scope);
+    if (!current) return { error: jsonRpcError(0, -32001, "Task not found") };
+    if (current.contextId !== contextId)
+      return { error: jsonRpcError(0, -32602, "Task context mismatch") };
+    if (
+      !canAnswerTask(current) ||
+      (message.messageId &&
+        current.history?.some(
+          (entry) =>
+            "messageId" in entry && entry.messageId === message.messageId,
+        ))
+    ) {
+      return {
+        error: jsonRpcError(0, -32002, "Task is not waiting for this input"),
+      };
+    }
+    const task = await resumeA2ATaskWithInput(
+      current,
+      scope,
+      message,
+      taskMetadata,
+    );
+    if (!task)
+      return {
+        error: jsonRpcError(
+          0,
+          -32002,
+          "Task changed before input was accepted",
+        ),
+      };
+    return { task, reused: false };
+  };
 
   if (asyncMode) {
     // Refuse async mode entirely without the shared secret in production.
@@ -1375,6 +1463,7 @@ async function handleSend(
     };
     event?.context?.__a2aBeforeTaskPersistence?.();
     if (
+      replyId === undefined &&
       idempotencyKey &&
       ownerEmailForTask &&
       event?.context?.__a2aOrgFromSoleMembership === true
@@ -1395,14 +1484,9 @@ async function handleSend(
         };
       }
     }
-    const { task, reused } = await createOrReuseTask(
-      message,
-      contextId,
-      taskMetadata,
-      ownerEmailForTask,
-      ownerScopeForTask,
-      idempotencyKey,
-    );
+    const prepared = await prepareTask(taskMetadata);
+    if ("error" in prepared) return { ...prepared.error, _id: 0 };
+    const { task, reused } = prepared;
     if (reused) {
       return {
         ...jsonRpcResult(0, sanitizeTaskForResponse(task)),
@@ -1416,7 +1500,10 @@ async function handleSend(
     if (admitted.status === "refused") {
       return failRefusedChatTurn(task.id, admitted.reason);
     }
-    const working = await updateTask(task.id, { state: "working" });
+    const working =
+      replyId === undefined
+        ? await updateTask(task.id, { state: "working" })
+        : task;
 
     try {
       await fireProcessTaskDispatch(event, task.id, config);
@@ -1438,14 +1525,9 @@ async function handleSend(
   }
 
   return withA2ARequestContext(metadata, event, async () => {
-    const { task, reused } = await createOrReuseTask(
-      message,
-      contextId,
-      undefined,
-      ownerEmailForTask,
-      ownerScopeForTask,
-      idempotencyKey,
-    );
+    const prepared = await prepareTask();
+    if ("error" in prepared) return { ...prepared.error, _id: 0 };
+    const { task, reused } = prepared;
     if (reused) {
       return {
         ...jsonRpcResult(0, sanitizeTaskForResponse(task)),
@@ -1464,7 +1546,8 @@ async function handleSend(
       task.id,
       event,
       async () => {
-        await updateTask(task.id, { state: "working" });
+        if (replyId === undefined)
+          await updateTask(task.id, { state: "working" });
 
         const ctx = makeHandlerContext(
           task.id,
