@@ -46,8 +46,7 @@ function contentScore(app: string) {
 
 const copy = {
   heading: "Office file compatibility", // i18n-ignore: English research article.
-  // i18n-ignore: English research article.
-  summary:
+  summary: // i18n-ignore: English research article.
     "We could still edit all 60 exports with separate tools. Two files showed boxes instead of the Japanese characters for Tokyo on our Mac, even though the text was still there.",
   scope:
     "We tested synthetic files in the browser. We checked each export before editing, after saving an edit and after reopening in a fresh session. We used a separate library to edit each final export. Visual spot checks can miss layout changes. We didn’t open these files in Microsoft Office.",

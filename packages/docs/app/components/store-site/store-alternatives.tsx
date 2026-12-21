@@ -1726,12 +1726,14 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             <Link to={path(benchmarkIndex.path)}>{benchmarkIndex.title}</Link>
             {apps.map((app) => (
               <Link key={app.id} to={path("/apps/store/" + app.id + "/")}>
-                {app.name} in the Store
+                {t("downloadPage.findApp", { app: app.name })}
               </Link>
             ))}
             {guide.path === codingStudy.path && (
               <Link to={path("/apps/alternatives/claude-code/")}>
-                Claude Code vs. OpenCode
+                <EditorLabel name="Claude Code" />
+                {" vs. "}
+                <EditorLabel name="OpenCode" />
               </Link>
             )}
           </nav>
