@@ -12,6 +12,7 @@ import {
   listing,
   search,
 } from "./catalog.ts";
+import { launchTarget } from "./checkout.ts";
 import { openDesktop } from "./desktop.ts";
 import {
   type Mod,
@@ -42,7 +43,8 @@ function inCheckout() {
 }
 const help = `npx an-mod <command> (Node 22.18+ and Git)
 Excalidraw uses automatic Node 22 selection on macOS and Linux (arm64/x64).
-  <app> <mod> [--dir <apps-home>] [--plan] [--foreground] (e.g. t3-code simple-sidebar)
+  <app> <mod> [--dir <apps-home> | --repo <clone>] [--plan] [--yes] [--foreground] (e.g. t3-code simple-sidebar)
+    First run: install (default) or remember a trusted clone. --yes skips the prompt.
   list --apps | status --repo <app> (use --dir <parent> or desktop:<app> for duplicates)
   install <slug|owner/repo[@ref]> [--dir <apps-home>] [--dock] [--desktop-base] [--no-setup]
   open <app> | shortcut add|remove <app>
@@ -82,7 +84,7 @@ const flags = {
   catalog: "s",
 };
 const allowed: Record<string, string[]> = {
-  launch: ["dir", "plan", "foreground"],
+  launch: ["dir", "repo", "plan", "foreground", "yes"],
   install: ["dir", "dock", "no-setup", "desktop-base", "catalog"],
   open: ["dir", "foreground"],
   shortcut: ["dir"],
@@ -163,11 +165,22 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   if (action === "launch") {
     count(1);
     check(command && command !== "launch", "Supply an app and a mod ID.");
+    check(!repo || !dir, "Choose --repo <clone> or --dir <parent>, not both.");
     return launchMod(
       bundledCatalog(),
       command,
       first,
       dir,
+      repo,
+      !!(
+        process.stdin.isTTY &&
+        process.stderr.isTTY &&
+        !process.env.CI &&
+        !v.plan &&
+        !v.json &&
+        !v.yes &&
+        !dir
+      ),
       !!v.plan,
       !!v.foreground,
     );
@@ -435,7 +448,9 @@ async function launchMod(
   data: Catalog,
   name: string,
   ref: string,
-  dir?: string,
+  dir: string | undefined,
+  repo: string | undefined,
+  interactive: boolean,
   plan = false,
   foreground = false,
 ) {
@@ -450,13 +465,13 @@ async function launchMod(
   );
   const mod = await fromStore(data, ref);
   validate(mod.manifest, mod.patch, true);
-  dir = appHome(dir);
-  const current = installed(id, dir, false);
-  check(
-    current?.owner !== "desktop",
-    "Desktop manages this copy. Use --dir <new parent> for a separate copy.",
+  const { current, custom, remember } = await launchTarget(
+    target,
+    dir,
+    repo,
+    interactive,
   );
-  if (current) {
+  if (current && !custom) {
     check(
       current.base === target.base &&
         checkoutSources(rootOf(current.root)).matches(target.repo),
@@ -480,8 +495,10 @@ async function launchMod(
       mod: summary(mod),
       installed: !!receipt,
       root: current?.root,
+      custom,
     };
-  const app = current ?? (await install(id, data, dir, false, false, false));
+  const app =
+    current ?? (await install(id, data, appHome(dir), false, false, false));
   check(
     app.launch.length,
     "No known launch command. Inspect the app instructions in " + app.root,
@@ -496,8 +513,9 @@ async function launchMod(
     "Mod is no longer installed",
     3,
   );
+  remember?.();
   return {
-    ...(await openApp(app, foreground, status.commit)),
+    ...(await openApp(app, foreground, status.commit, !custom)),
     root: app.root,
     branch: status.branch,
     mod: mod.manifest.id,

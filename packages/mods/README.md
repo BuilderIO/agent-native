@@ -18,7 +18,7 @@ In your agent, ask for a personal copy of T3 Code with pinned chats that stay in
 
 For OpenCode, try `/an-mod opencode opencode-diff-bookmarks` to pin files and hunks in the review panel. If your agent uses natural language, ask it to use the `an-mod` skill with the same two IDs.
 
-Your agent checks the source and tools, downloads a pinned checkout, applies the mod on a separate Git branch and launches the result. It can help resolve conflicts and check the feature. The first run installs dependencies and runs upstream code. Choose apps you trust.
+Your agent checks the source and tools, offers to install the app or use your existing clone, applies the mod on a separate Git branch and launches the result. It can help resolve conflicts and check the feature. The first run installs dependencies and runs upstream code. Choose apps you trust.
 
 ## Run the CLI directly
 
@@ -28,7 +28,15 @@ Use Node.js 22.18 or later and Git with your author name and email configured. E
 npx an-mod@latest t3-code simple-sidebar
 ```
 
-Add `--plan` to inspect the repository, base revision and files before installing. The default parent is `~/.agent-native/apps`. Use `--dir <parent>` for a separate copy. Repeating the command opens the same modded branch. Use `npx an-mod rollback --repo t3` to undo the last change.
+Add `--plan` to inspect the repository, base revision and files without installing or saving a choice. On the first interactive run, press Enter to install in `~/.agent-native/apps`, or choose 2 and enter the root of an existing Git clone. The CLI remembers the clone for that app and checks its GitHub origin or upstream each time. Only choose a clone you trust. The app runs from a separate worktree based on committed changes.
+
+```sh
+npx an-mod photocraft photocraft-history-wipe --repo ~/Projects/photocraft
+```
+
+PhotoCraft needs Rust and Cargo to build from source. The CLI waits for the build and shows Cargo diagnostics. Cargo reuses cached artifacts on later launches. Repeat the command without `--repo` to reopen the same modded branch. To change a saved location, pass `--repo <clone>` again. Use `--dir <parent>` to select a managed copy for one run. The saved choice is scoped to the app and its apps directory. With `--yes`, `--json`, CI or no terminal, the CLI skips the prompt and uses the saved clone or the default install. A missing or mismatched saved clone requires a new choice.
+
+To undo the last change, use `npx an-mod rollback --repo <clone>` for a custom path or `npx an-mod rollback --repo t3` for a managed T3 Code install.
 
 ## Apply a mod step by step
 
