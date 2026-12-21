@@ -43,6 +43,21 @@ vi.mock("../components/live-waveform", () => ({ LiveWaveform: () => null }));
 
 import { FlowBar } from "./flow-bar";
 
+const addButton = () =>
+  [...document.querySelectorAll("button")].find(
+    (button) =>
+      button.getAttribute("aria-label") === "dictateRoute.flowLearnWordAdd",
+  );
+
+async function fire(name: string, payload: unknown) {
+  const listener = mocks.listeners.get(name);
+  expect(listener).toBeDefined();
+  await act(async () => {
+    listener?.({ payload });
+    await Promise.resolve();
+  });
+}
+
 describe("FlowBar", () => {
   let host: HTMLDivElement;
   let root: Root;
@@ -82,6 +97,7 @@ describe("FlowBar", () => {
 
   afterEach(async () => {
     await act(async () => root.unmount());
+    vi.useRealTimers();
     host.remove();
     vi.unstubAllGlobals();
     vi.clearAllMocks();
@@ -186,5 +202,167 @@ describe("FlowBar", () => {
     expect(
       host.querySelector(".flow-bar-result-copy")?.textContent,
     ).not.toContain("AppleSpeech");
+  });
+
+  it("asks before learning a corrected word and sends the answer", async () => {
+    const onStateChange = mocks.listeners.get("voice:state-change");
+    await act(async () => {
+      onStateChange?.({ payload: { state: "complete", runId: 124 } });
+      await Promise.resolve();
+    });
+    const onSuggestion = mocks.listeners.get("voice:vocab-suggestion");
+    expect(onSuggestion).toBeDefined();
+    await act(async () => {
+      onSuggestion?.({
+        payload: {
+          id: 7,
+          term: "kublectl",
+          replacement: "kubectl",
+          expiresAt: Date.now() + 12_000,
+        },
+      });
+      await Promise.resolve();
+    });
+    expect(host.textContent).toContain("dictateRoute.flowLearnWordQuestion");
+    expect(host.textContent).toContain("kublectl → kubectl");
+
+    const add = addButton();
+    await act(async () => {
+      add?.click();
+      await Promise.resolve();
+    });
+    expect(mocks.emitted).toContainEqual({
+      name: "voice:vocab-suggestion-answer",
+      payload: { id: 7, accept: true },
+    });
+    expect(host.textContent).not.toContain(
+      "dictateRoute.flowLearnWordQuestion",
+    );
+    expect(host.textContent).toContain("dictateRoute.flowLearnWordSaving");
+
+    const onSaved = mocks.listeners.get("voice:vocab-suggestion-saved");
+    await act(async () => {
+      onSaved?.({ payload: { id: 6, saved: true } });
+      await Promise.resolve();
+    });
+    expect(host.textContent).toContain("dictateRoute.flowLearnWordSaving");
+    await act(async () => {
+      onSaved?.({ payload: { id: 7, saved: false } });
+      await Promise.resolve();
+    });
+    expect(host.textContent).toContain("dictateRoute.flowLearnWordFailed");
+
+    await act(async () => {
+      onSuggestion?.({
+        payload: {
+          id: 8,
+          term: "Nevel",
+          replacement: "Nevil",
+          expiresAt: Date.now() + 12_000,
+        },
+      });
+      await Promise.resolve();
+    });
+    await act(async () => {
+      onSaved?.({ payload: { id: 7, saved: true } });
+      await Promise.resolve();
+    });
+    expect(host.textContent).toContain("Nevel → Nevil");
+    expect(host.textContent).not.toContain("dictateRoute.flowLearnWordSaved");
+
+    await act(async () => {
+      onSuggestion?.({
+        payload: {
+          id: 7,
+          term: "kublectl",
+          replacement: "kubectl",
+          expiresAt: Date.now() + 12_000,
+        },
+      });
+      await Promise.resolve();
+    });
+    expect(host.textContent).toContain("Nevel → Nevil");
+  });
+
+  it("takes Add away when the suggestion expires, also for a late replay", async () => {
+    vi.useFakeTimers();
+    await fire("voice:state-change", { state: "idle", runId: 130 });
+    await fire("voice:vocab-suggestion", {
+      id: 20,
+      term: "kublectl",
+      replacement: "kubectl",
+      expiresAt: Date.now() - 1,
+    });
+    expect(addButton()).toBeUndefined();
+
+    await fire("voice:vocab-suggestion", {
+      id: 21,
+      term: "kublectl",
+      replacement: "kubectl",
+      expiresAt: Date.now() + 2_000,
+    });
+    expect(addButton()).toBeDefined();
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2_000);
+    });
+    expect(addButton()).toBeUndefined();
+    expect(mocks.invoke).toHaveBeenCalledWith("hide_flow_bar");
+  });
+
+  it("does not send an Add clicked after the deadline", async () => {
+    vi.useFakeTimers();
+    await fire("voice:state-change", { state: "idle", runId: 133 });
+    await fire("voice:vocab-suggestion", {
+      id: 40,
+      term: "kublectl",
+      replacement: "kubectl",
+      expiresAt: Date.now() + 1_000,
+    });
+    vi.setSystemTime(Date.now() + 1_001);
+    await act(async () => {
+      addButton()?.click();
+      await Promise.resolve();
+    });
+
+    expect(mocks.emitted).not.toContainEqual(
+      expect.objectContaining({ name: "voice:vocab-suggestion-answer" }),
+    );
+    expect(addButton()).toBeUndefined();
+  });
+
+  it("lets a new dictation's result replace a pending save", async () => {
+    await fire("voice:state-change", { state: "idle", runId: 131 });
+    await fire("voice:vocab-suggestion", {
+      id: 30,
+      term: "kublectl",
+      replacement: "kubectl",
+      expiresAt: Date.now() + 12_000,
+    });
+    await act(async () => {
+      addButton()?.click();
+      await Promise.resolve();
+    });
+    expect(host.textContent).toContain("dictateRoute.flowLearnWordSaving");
+
+    await fire("voice:state-change", { state: "recording", runId: 132 });
+    await fire("voice:vocab-suggestion-saved", { id: 30, saved: true });
+    await fire("voice:state-change", {
+      state: "complete",
+      runId: 132,
+      insertion: "inserted",
+    });
+
+    expect(host.textContent).not.toContain("dictateRoute.flowLearnWordSaved");
+    expect(
+      host.querySelector(
+        ".flow-bar-complete-content:not(.flow-bar-suggestion)",
+      ),
+    ).not.toBeNull();
+  });
+
+  it("tells a new flow bar's suggestion listener is ready", () => {
+    expect(mocks.emitted.map((e) => e.name)).toContain(
+      "voice:vocab-suggestion-ready",
+    );
   });
 });
