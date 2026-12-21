@@ -9,18 +9,50 @@ import {
   type AppSidebarHeaderProps as ToolkitAppSidebarHeaderProps,
   type AppSidebarFooterProps as ToolkitAppSidebarFooterProps,
 } from "@agent-native/toolkit/app-shell";
-import { forwardRef } from "react";
-import { useHref, useLinkClickHandler } from "react-router";
+import { forwardRef, useContext } from "react";
+import {
+  matchRoutes,
+  UNSAFE_DataRouterContext,
+  useHref,
+  useLinkClickHandler,
+  type RouteObject,
+} from "react-router";
 
 import { FeedbackButton } from "../feedback/FeedbackButton.js";
 import { AgentNativeIcon } from "./AgentNativeIcon.js";
 import { EnvironmentBadge } from "./EnvironmentBadge.js";
 
+function resolvesToRoute(routes: RouteObject[], path: string): boolean {
+  const matches = matchRoutes(routes, path.split(/[?#]/, 1)[0] || "/");
+  return Boolean(matches && !matches.at(-1)?.route.path?.endsWith("*"));
+}
+
+// Router links add the basename themselves, so a mounted app passing
+// `appPath("/home")` would land on `/<app>/<app>/home`. Strip the mount only
+// when the given path matches no route and the stripped one does: an app whose
+// own route repeats its mount name (Tasks at /tasks has a `/tasks` route) keeps
+// its link.
+function useRouterRelativeDestination(destination: string): string {
+  const base = useHref("/").replace(/\/+$/, "");
+  const routes = useContext(UNSAFE_DataRouterContext)?.router.routes;
+  if (!base || !routes) return destination;
+  const pathname = destination.split(/[?#]/, 1)[0] ?? destination;
+  if (pathname !== base && !pathname.startsWith(`${base}/`)) {
+    return destination;
+  }
+  const rest = destination.slice(base.length);
+  const stripped = rest.startsWith("/") ? rest : `/${rest}`;
+  return !resolvesToRoute(routes, destination) &&
+    resolvesToRoute(routes, stripped)
+    ? stripped
+    : destination;
+}
+
 export const RouterSidebarLink = forwardRef<
   HTMLAnchorElement,
   AppSidebarLinkProps
 >(({ to, href, children, onClick, target, ...props }, ref) => {
-  const destination = to ?? href ?? "/";
+  const destination = useRouterRelativeDestination(to ?? href ?? "/");
   const resolvedHref = useHref(destination);
   const handleRouterClick = useLinkClickHandler(destination, { target });
 
