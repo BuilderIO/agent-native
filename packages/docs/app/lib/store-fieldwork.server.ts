@@ -987,6 +987,66 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: {
+          kind: "diagnostic",
+          apps: ["Apple Notes", "Memos"],
+        },
+        metric: "Moving through a 100-item note",
+        summary:
+          "Apple Notes showed the last item in 41 ms and Memos in 169 ms. Returning to the first item took 37 ms in Apple Notes and 162 ms in Memos. These are medians from six pairs in each direction.",
+        scope:
+          "We measured navigation inside an open note. The times include scrolling and screen capture. We didn’t test search or sync speed.",
+        method:
+          "December 21, 2026 · M2 Pro · Apple Notes 4.13 for Mac and Memos 26.11.3 running locally in Chrome Canary 156. We used the same 100 items in equally sized windows. We timed Command-Down and Command-Up to the first frame showing the requested item, then checked each position independently.",
+        source: "notes/notes-navigation.md",
+        images: [],
+        runs: [
+          {
+            app: "Apple Notes",
+            tasks: [
+              {
+                task: "Reveal the last item",
+                ms: [
+                  41.077167, 37.183083, 42.544667, 41.663959, 42.075, 41.214125,
+                ],
+                attempts: 8,
+              },
+              {
+                task: "Return to the first item",
+                ms: [
+                  40.698375, 35.611333, 37.873041, 44.166334, 35.258125,
+                  31.937292,
+                ],
+                attempts: 8,
+              },
+            ],
+          },
+          {
+            app: "Memos",
+            tasks: [
+              {
+                task: "Reveal the last item",
+                ms: [
+                  153.827792, 169.160208, 166.1325, 171.392375, 169.4955,
+                  170.519792,
+                ],
+                attempts: 8,
+              },
+              {
+                task: "Return to the first item",
+                ms: [
+                  163.836125, 158.949083, 166.1345, 160.7455, 165.728625,
+                  160.568125,
+                ],
+                attempts: 8,
+              },
+            ],
+          },
+        ],
+      },
+    ],
     feedback: [
       {
         name: "Apple Notes",
@@ -1114,6 +1174,57 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["Dia", "Zen"] },
+        metric: "Finding a row in Dia and Zen for Mac",
+        summary:
+          "Zen highlighted the match in 63 ms and Dia in 68 ms. Returning to the first row took 188 ms in Dia and 201 ms in Zen. Both median gaps were shorter than one frame at 60 Hz.",
+        scope:
+          "These timings compare Dia and Zen only. We did not time Arc or use these results to grade it.",
+        method:
+          "December 21, 2026 · M4 Max · Dia 1.62.2 (93918) and Zen 1.26b (126.12.10) for Mac. On a local 4,000-row page, we typed the final digit of FN-13862 into Find. Separately, we closed Find on row 3,862 and pressed Command-Up. We timed each keypress through the second matching screenshot, including scrolling and capture time. Six Find pairs and four return pairs passed.",
+        source: "zen/dia-navigation.md",
+        runs: [
+          {
+            app: "Dia",
+            tasks: [
+              {
+                task: "Find row 3,862 with the last digit",
+                ms: [
+                  79.922084, 55.499541, 58.805042, 69.790083, 79.2725, 66.06675,
+                ],
+                attempts: 6,
+              },
+              {
+                task: "Return to the first row",
+                ms: [188.594708, 187.134291, 198.138667, 187.853416],
+                attempts: 6,
+              },
+            ],
+          },
+          {
+            app: "Zen",
+            tasks: [
+              {
+                task: "Find row 3,862 with the last digit",
+                ms: [
+                  55.398666, 77.184041, 55.222667, 62.898083, 68.509291,
+                  63.876417,
+                ],
+                attempts: 6,
+              },
+              {
+                task: "Return to the first row",
+                ms: [195.561292, 203.259834, 324.232542, 197.916625],
+                attempts: 6,
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+    ],
     feedback: [
       {
         name: "Arc",
@@ -5418,6 +5529,55 @@ const reports: Partial<Record<string, Report>> = {
       ],
       images: [],
     },
+    additionalTrials: [
+      {
+        timing: {
+          kind: "diagnostic",
+          apps: ["Manus", "OpenClaw"],
+        },
+        metric: "Editing an unsent prompt on Mac",
+        summary:
+          "Replacing two digits took a median of 40 ms in Manus and 43 ms in OpenClaw. Undo took 34 ms and 37 ms respectively. With only three pairs per task and less than 3 ms between medians, we couldn’t distinguish a meaningful speed difference.",
+        scope:
+          "We timed the prompt editors. Nothing was sent, so these results say nothing about how quickly either agent completes a request.",
+        method:
+          "December 21, 2026 · M4 Max · Manus Studio 2.1.11 and OpenClaw 2026.12.13 for Mac. We replaced the selected number in a table request and separately pressed Command-Z to restore it. Timing included two matching screen captures. We also checked the full text and excluded pairs affected by CPU load or memory activity.",
+        source: "dev/manus-editing.md",
+        images: [],
+        runs: [
+          {
+            app: "Manus",
+            tasks: [
+              {
+                task: "Replace 53 with 61",
+                ms: [52.376167, 40.218417, 31.242834],
+                attempts: 6,
+              },
+              {
+                task: "Undo the change",
+                ms: [34.458416, 28.0945, 38.376375],
+                attempts: 6,
+              },
+            ],
+          },
+          {
+            app: "OpenClaw",
+            tasks: [
+              {
+                task: "Replace 53 with 61",
+                ms: [42.887125, 52.977167, 36.779459],
+                attempts: 6,
+              },
+              {
+                task: "Undo the change",
+                ms: [37.241625, 41.62725, 27.85625],
+                attempts: 6,
+              },
+            ],
+          },
+        ],
+      },
+    ],
     feedback: [
       {
         name: "Manus",
