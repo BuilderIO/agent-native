@@ -661,7 +661,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "Once both charts were visible, **PostHog changed the tooltip in 46 ms** at the median. Amplitude took 107 ms. Moving away hid the tooltip in 49 and 66 ms respectively.",
       method:
-        "December 20, 2026 · Shared M4 Max · Chromium 159. Six alternating pairs on two public dashboards. We moved between categories in Amplitude and dates in PostHog, then moved outside the plot. Each timer included two frames after the new value appeared or the tooltip disappeared. The separate M5 Pro chart load and next-day check cover only PostHog.",
+        "December 20, 2026 · Shared M4 Max · Chromium 159. Six alternating pairs on two public dashboards. We moved between categories in Amplitude and dates in PostHog, then moved outside the plot. We started with a visible tooltip and waited two frames after the new label and number appeared. For dismissal, we waited two frames after the tooltip disappeared. The separate M5 Pro chart load and next-day check cover only PostHog.",
       source: "dashboard.md",
       runs: [
         {
@@ -2170,21 +2170,21 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Live editing",
           id: "live-editing",
-          values: ["partial", "partial"],
-          note: "dbdiagram.io requires a paid host for coediting. drawDB offers live cursors on its hosted Team plan.",
+          values: ["partial", "missing"],
+          note: "dbdiagram.io requires a paid host for coediting. The Store edition of drawDB saves diagrams locally. Live collaboration requires a separate hosted workspace.",
           sources: [
             "https://docs.dbdiagram.io/collaborations/",
-            "https://www.drawdb.app/pricing",
+            "https://www.drawdb.app/docs/",
           ],
         },
         {
           name: "Version history",
           id: "version-history",
-          values: ["partial", "partial"],
-          note: "dbdiagram.io includes history on Pro. drawDB’s restore feature requires a hosted paid plan.",
+          values: ["partial", "missing"],
+          note: "dbdiagram.io includes history on Pro. The Store edition of drawDB has no hosted version history. Export a copy before a major change.",
           sources: [
             "https://docs.dbdiagram.io/version-history/",
-            "https://www.drawdb.app/pricing",
+            "https://www.drawdb.app/docs/",
           ],
         },
         {
@@ -2203,7 +2203,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 20, 2026 · Shared M4 Max · Chromium 159. We alternated which editor went first across six pairs. Import included file selection and each editor’s confirmation step. We then pasted the same expanded DBML. Timers ended after the expected diagram appeared plus two animation frames. The earlier December 19 tasks used different inputs and are shown separately.",
       scope:
-        "Six runs per editor on the same Mac. Import includes each app’s validation and confirmation steps. Both editors drew the expanded schema in about 0.56 seconds.",
+        "We ran six pairs in the hosted web editors on the same Mac. Import includes validation and confirmation. Both drew the expanded schema in about 0.56 seconds. The difference was smaller than our 10 ms polling interval. We didn’t time the installed Store package.",
       source: "db/README.md#matched-schema-workflows",
       runs: [
         {
@@ -2432,10 +2432,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Run VBA macros",
           id: "vba-macros",
           values: ["verified", "missing", "missing"],
-          note: "GridCraft preserves VBA in XLSM files but cannot run the macros. Univer does not run VBA macros or VBA user functions either, so rebuild the logic with its JavaScript API or keep the XLSM file in Excel.",
+          note: "Neither alternative runs VBA. GridCraft opens XLSM files, but Save As in the Store downloads an XLSX copy without the VBA project. Keep the original in Excel.",
           sources: [
             "https://support.microsoft.com/en-us/excel/run-a-macro-in-excel",
-            "https://github.com/storytold/gridcraft/blob/894b418bf24f4366c83e35a964567c876cfe6df1/docs/file-format-parity.md#L86",
+            "https://github.com/storytold/gridcraft/blob/fc9fd456b70041e7beced6d295085b83349c3ea3/crates/ui-egui/src/app/commands.rs#L461-L478",
             "https://univer.ai/compare/",
           ],
         },
@@ -3309,8 +3309,10 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       timing: { kind: "desktop", apps: ["Google Chrome", "Brave"] },
+      scope:
+        "Chrome found the record first in all eight pairs on a local page. We timed the browser’s search function through selection and scrolling. Opening the Find bar, drawing the final frame and loading sites over the internet were outside that test.",
       summary:
-        "Chrome **found the target in a 4,000-row page sooner** in all eight pairs and opened a local HTML file sooner in seven. Both browsers restored every draft and form. Median download and return times differed by less than 1.5 ms.",
+        "Chrome opened the local HTML file first in seven of eight pairs. Both browsers restored every draft and form. Chrome restored the four fields first in six pairs, yet **Brave’s median was 0.61 ms lower**. The median uses each browser’s middle two times, so it can differ from the result in most pairs.",
       method:
         "December 20, 2026 · M2 Pro · Chrome 159.0.8154.108 and Brave 1.101.67 (Chromium 159.0.8154.113). The record, download and draft tests used four profile pairs with two rounds each. A separate headless test used eight fresh profile pairs and alternated browser order. It checked the selection and scroll position after window.find, then verified all four form values after navigating back. All 80 checks passed. Times include automation and validation on local pages. They exclude internet latency and opening the Find bar.",
       source: "files/README.md",
@@ -3803,16 +3805,16 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       timing: {
-        kind: "web-first",
+        kind: "diagnostic",
         apps: ["Google Sheets", "Univer Sheets", "Univer Sheets Core"],
       },
-      metric: "Spreadsheet navigation speed",
+      metric: "Spreadsheet navigation in Google Sheets and the Univer demo",
       scope:
-        "Both took **about 30 ms** to jump to a cell or select 30 rows. We used Google Sheets and the official Univer Sheets demo with the same class list. These tasks exclude calculation and saving.",
+        "Google Sheets and the official Univer Sheets preset demo each took **about 30 ms** to jump to E28 or select 30 cells in one column. We didn’t record the demo build or test the Store edition on these tasks, so we left them ungraded.",
       summary:
         "Google Sheets and Univer Sheets Core **produced the same eight totals** after filling one SUM formula down the column.",
       method:
-        "December 20, 2026 · Shared M5 Pro · Chromium 153.0.8010.12. We alternated six pairs after warmup. From the first click in the name box or the range selection shortcut, we checked the new selection for two frames and verified its contents. Separate formula tests follow. December 19, 2026 · Google Sheets in Chrome on an M4 and Univer Sheets Core 1.6.3 on an M5 Pro. Both tests started with a paste. Sheets copied 54 cells for verification, while Univer read the totals directly. Different machines, scripted delays and background load rule out comparing these formula times. We didn’t test workbook import or export. On December 20, six additional pairs in Univer Sheets 1.6.3 on an M2 Pro timed a scripted paste and a formula update until the canvas received the expected values. Totals rose by 80 on all 12 sheets. In a separate test on the shared M5 Pro, Univer ran alongside an audio editor. We verified pasted cells, formula results and undo at both table sizes.",
+        "December 20, 2026 · Shared M5 Pro · Chromium 153.0.8010.12. We used the same 186 fields and alternated six pairs after warmup. From A1, we clicked the name box, typed E28 and pressed Enter. From A2, we pressed Command-Shift-Down to select A2 through A31. Timing began with the click or shortcut. We checked the address and focus for two frames, verified the contents and counted 30 cells in the range. Separate formula tests follow. December 19, 2026 · Google Sheets in Chrome on an M4 and Univer Sheets Core 1.6.3 on an M5 Pro. Both tests started with a paste. Sheets copied 54 cells for verification, while Univer read the totals directly. Different machines, scripted delays and background load rule out comparing these formula times. We didn’t test workbook import or export. On December 20, six additional pairs in Univer Sheets 1.6.3 on an M2 Pro timed a scripted paste and a formula update until the canvas received the expected values. Totals rose by 80 on all 12 sheets. In a separate test on the shared M5 Pro, Univer ran alongside an audio editor. We verified pasted cells, formula results and undo at both table sizes.",
       source: "office/README.md",
       runs: [
         {
@@ -4408,10 +4410,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Link permissions",
           id: "link-permissions",
           values: ["verified", "verified"],
-          note: "Set access for each recording in Clips. Check the audience on any Loom link you replace.",
+          note: "Use Share → General access to limit who can open a Clips recording. Review existing invitations before sending the link.",
           sources: [
             "https://support.atlassian.com/loom/docs/manage-the-permissions-and-privacy-of-your-videos/",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/clips#features",
+            "https://github.com/BuilderIO/agent-native/blob/ba8ae9568069da3ef9a730ed445c408920cb4a9b/templates/clips/app/components/player/share-dialog.tsx#L216-L250",
           ],
         },
         {
@@ -4553,12 +4555,12 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Live coediting",
           id: "live-coediting",
-          values: ["verified", "missing", "partial", "missing"],
-          note: "Lucidchart supports simultaneous editing. Hosted drawDB requires Team. Mermaid links and Graphviz gists let people pass copies back and forth.",
+          values: ["verified", "missing", "missing", "missing"],
+          note: "Lucidchart supports simultaneous editing. Store drawDB users can exchange exported copies. Mermaid links and Graphviz gists also share copies.",
           sources: [
             "https://help.lucid.co/hc/en-us/articles/13893815605268-Collaborate-in-Lucid",
             "https://github.com/mermaid-js/mermaid-live-editor",
-            "https://www.drawdb.app/pricing",
+            "https://www.drawdb.app/docs/",
             "https://github.com/dreampuf/GraphvizOnline",
           ],
         },
@@ -4623,22 +4625,17 @@ const reports: Partial<Record<string, Report>> = {
         ],
       },
       scope:
-        "We dragged the pointer 120 pixels and restored the fitted view in four web apps. Five of 12 rounds passed. Momentum and menus affected the timings.",
-      metric: "Canvas navigation speed",
+        "Five of 12 rounds passed our checks. In each one, all four web apps returned the diagram to its starting position. The same drag moved the diagrams different distances, so only the fit command qualified. One task is too few for a speed grade.",
+      metric: "Restoring a diagram to fit the window",
       summary:
-        "All four tools **restored the original view**. The same drag moved the diagram 108 pixels in drawDB, 120 in Mermaid and Graphviz, and 148 to 152 in Lucidchart.",
+        "Moving the pointer **120 pixels left** shifted the diagram 108 pixels in drawDB, 120 in Mermaid and Graphviz, and 148 to 152 in Lucidchart. The evidence table keeps those drag times separately.",
       method:
-        "December 20, 2026 · Shared M4 Max · Chromium 159. We recreated the three entities and two relationships from a public Lucidchart example. We timed a ten-step drag and each app’s fit command until movement settled. Lucidchart and drawDB required a menu. Paging and disk reads ruled out seven whole rounds, leaving uneven app order. The separate flowchart tests below measured editing. December 19, 2026 · Apple M4 Max · Chromium 159 · Three runs per web editor under heavy, uncontrolled background load. We timed source entry until the SVG contained four nodes and both branch labels. This includes editor delays and ends before we check the final picture. We used Mermaid Live Editor 13.0.0 and Graphviz Online (script fingerprint 632895d71a98). Editing in Lucidchart required sign-in. The task covered flowcharts, so we left out drawDB, a database editor.",
+        "December 20, 2026 · Shared M4 Max · Chromium 159. We opened a public diagram in the Lucidchart viewer and recreated its three entities and two relationships in the other editors. After a ten-step drag, we timed each fit command until movement settled. This included opening a menu in Lucidchart and drawDB. Paging and disk reads ruled out seven whole rounds, leaving uneven app order. The separate flowchart tests below measured editing. December 19, 2026 · Apple M4 Max · Chromium 159 · Three runs per web editor under heavy, uncontrolled background load. We timed source entry until the SVG contained four nodes and both branch labels. This includes editor delays and ends before we check the final picture. We used Mermaid Live Editor 13.0.0 and Graphviz Online (script fingerprint 632895d71a98). Editing in Lucidchart required sign-in. The task covered flowcharts, so we left out drawDB, a database editor.",
       source: "db/README.md#canvas-navigation",
       runs: [
         {
           app: "Lucidchart",
           tasks: [
-            {
-              task: "Drag the canvas 120 pixels left",
-              ms: [338.23, 320.89, 334.96, 337.07, 322.25],
-              attempts: 12,
-            },
             {
               task: "Fit the diagram back into view",
               ms: [588.84, 591.33, 593.28, 589.69, 588.77],
@@ -4650,11 +4647,6 @@ const reports: Partial<Record<string, Report>> = {
           app: "drawDB",
           tasks: [
             {
-              task: "Drag the canvas 120 pixels left",
-              ms: [239.74, 239.4, 238.75, 239.86, 251.94],
-              attempts: 12,
-            },
-            {
               task: "Fit the diagram back into view",
               ms: [318.24, 317.33, 301.93, 317.85, 309.81],
               attempts: 12,
@@ -4665,11 +4657,6 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "Mermaid Live Editor",
           tasks: [
-            {
-              task: "Drag the canvas 120 pixels left",
-              ms: [221.01, 221.33, 221.23, 222.9, 233.21],
-              attempts: 12,
-            },
             {
               task: "Fit the diagram back into view",
               ms: [64.03, 67.52, 65.36, 67.26, 57.99],
@@ -4685,11 +4672,6 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "Graphviz Online",
           tasks: [
-            {
-              task: "Drag the canvas 120 pixels left",
-              ms: [235.25, 223.75, 222.67, 223.86, 221.75],
-              attempts: 12,
-            },
             {
               task: "Fit the diagram back into view",
               ms: [40.64, 48.17, 51.26, 49.83, 42.27],
@@ -7275,11 +7257,11 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Read-only sharing",
           id: "read-only-sharing",
-          values: ["verified", "verified"],
-          note: "Both share a view-only link. tldraw also lets you publish a revised snapshot at the same address.",
+          values: ["verified", "partial"],
+          note: "tldraw lets guests view a board without editing it. Free Excalidraw shares a fixed snapshot. Readers can edit their own copies. Anyone who joins the live room can edit the shared drawing.",
           sources: [
             "https://tldraw.dev/blog/whats-new-2025",
-            "https://github.com/excalidraw/excalidraw",
+            "https://github.com/excalidraw/excalidraw/blob/9743fa54f920249a594305c9306e8204b6dbeaf7/excalidraw-app/share/ShareDialog.tsx#L174-L225",
           ],
         },
         {

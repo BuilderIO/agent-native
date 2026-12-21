@@ -16,14 +16,28 @@ const scopedRuns: Record<string, string> = {
   "Agent-Native Calendar": "Agent-Native Calendar · search component",
 };
 
+const milliseconds = new Intl.NumberFormat("en-US", {
+  maximumFractionDigits: 2,
+  useGrouping: false,
+});
+const seconds = new Intl.NumberFormat("en-US", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+  useGrouping: false,
+});
+
+export function formatMilliseconds(ms: number) {
+  return milliseconds.format(Number(ms.toPrecision(15))) + " ms";
+}
+
+export function formatDuration(ms: number) {
+  return ms >= 1000
+    ? seconds.format(Number((ms / 1000).toPrecision(15))) + " s"
+    : formatMilliseconds(ms);
+}
+
 function reading(task: string, ms: number) {
-  return {
-    task,
-    time:
-      ms >= 1000
-        ? (ms / 1000).toFixed(2) + " s"
-        : Number(ms.toFixed(2)) + " ms",
-  };
+  return { task, time: formatDuration(ms) };
 }
 
 export function validSeries({

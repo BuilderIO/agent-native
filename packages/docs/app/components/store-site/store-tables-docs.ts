@@ -136,18 +136,18 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     rows: [
       [
         "Start a signup funnel",
-        "Send signup events to a PostHog Cloud project.",
-        "Select the events already arriving in your Amplitude project.",
+        "Send signup, email verification and workspace creation events to your PostHog Cloud project.",
+        "Use the same three test signups in both tools. All three verify their email within an hour. Two create workspaces that hour and the third takes 26 hours.",
       ],
       [
         "Locate the drop-off",
-        "Compare the count at each step, from signup to workspace creation.",
-        "Use the same ordered steps and check how many people entered the funnel.",
+        "Count unique people in order. Expect three signups, three email verifications and two workspaces in the example.",
+        "Match the people who signed up in the same period. Count each person once, even if they started anonymously.",
       ],
       [
-        "Count late signups",
-        "Use the same 24-hour window and check that the 26-hour finish drops out.",
-        "A 24-hour window excludes a signup finished 26 hours after it began.",
+        "Check the reporting dates",
+        "Include the full 24 hours after the last signup in the report. Restrict the first step to your original signup dates.",
+        "Select the signup dates and allow 24 hours to finish. The person who took 26 hours falls outside the window.",
       ],
     ],
   },
@@ -161,7 +161,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Review a schema change",
-        "Share an export or use the hosted Team plan for live cursors.",
+        "Send an export for review. The Store edition has no live coediting.",
         "Edit DBML together if the host has a paid plan.",
       ],
       [
@@ -281,12 +281,12 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       [
         "Return a workbook",
         "Check that the recipient can edit the chart’s source cells in Excel.",
-        "This edition can’t open or save Excel files.",
+        "Paste figures into Univer to sort them. This edition can’t open or save Excel files.",
         "Send the workbook with its source cells and chart together.",
       ],
       [
         "Keep a VBA report",
-        "GridCraft preserves VBA in XLSM files but can’t run it. Keep the original XLSM file.",
+        "GridCraft opens XLSM files but can’t run VBA. The Store downloads an XLSX copy without the macros.",
         "Copy the figures only. Univer can’t run the macro.",
         "Save as XLSM. Saving as XLSX removes the VBA code.",
       ],

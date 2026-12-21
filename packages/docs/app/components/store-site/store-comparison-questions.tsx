@@ -82,6 +82,18 @@ export const questions: Partial<Record<string, Question[]>> = {
   ],
   "google-photos": [
     [
+      "Why did a photo move to a different day after import?",
+      "**Check a photo whose date you changed in Google Photos.** Compare the date and time zone there with the imported copy. The file may still contain the original capture time. Immich’s regular uploader skips the extra details in Google Takeout’s JSON files.",
+      "Google’s illustrated example of changing dates on the web (2016)",
+      "https://blog.google/products-and-platforms/products/photos/google-photos-one-year-200-million/",
+    ],
+    [
+      "How can I compare two similar shots in Immich?",
+      "With the optional **Compare details** mod enabled, select two still photos in Photos and choose Compare details from the menu. Scroll over a detail to zoom both pictures together. Drag to pan and double-click either picture to reset both views. We checked these controls in a simulated viewer.",
+      "What we checked in the photo viewer",
+      evidenceUrl.replace("/README.md", "/fieldwork/visual/compare-details.md"),
+    ],
+    [
       "Can I try Immich without moving my photo folders?",
       "**Upload copies of a few pictures to the Store library.** To browse folders in place, you need a separate Immich server with the folders mounted as an external library.",
       "Immich’s external library guide",
@@ -229,7 +241,7 @@ export const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Can I update a diagram without sending a new link?",
-      "**Publish a revised snapshot in tldraw.** Readers can use the same address for the new version while you keep the working board separate.",
+      "**Publish a revised snapshot in tldraw.** Readers can keep the same address. In free Excalidraw, use Export to Link again and send the new address. The old link still opens the earlier version.",
       "Read-only links",
       "#matrix-read-only-sharing",
     ],
@@ -330,10 +342,10 @@ export const questions: Partial<Record<string, Question[]>> = {
       "#matrix-timed-voting",
     ],
     [
-      "Which file should I share so someone else can edit my diagram?",
-      "Send **the .excalidraw file or the Mermaid source**. A screenshot is fine for a slide, but it won’t let a teammate change a label or reconnect an arrow.",
-      "Compare editable backups",
-      "#matrix-editable-backups",
+      "How can I share a diagram without changing the original?",
+      "**Choose Export to Link in free Excalidraw.** Guests can edit their own copies. A live room lets everyone edit together. Turning on View mode only changes your own view. For an editable file, send the .excalidraw drawing or the Mermaid source.",
+      "Excalidraw’s sharing options",
+      "https://github.com/excalidraw/excalidraw/blob/9743fa54f920249a594305c9306e8204b6dbeaf7/excalidraw-app/share/ShareDialog.tsx#L174-L225",
     ],
   ],
   "vs-code": [

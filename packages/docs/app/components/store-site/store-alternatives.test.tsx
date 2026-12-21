@@ -601,3 +601,26 @@ it.each(["tinypng", "lucidchart", "outlook"])(
     );
   },
 );
+
+it("keeps the two read-only query examples available in the DataGrip guide and Markdown", async () => {
+  const path = "/apps/alternatives/datagrip/";
+  const page = await loader({
+    request: new Request(siteUrl + path),
+    params: { slug: "datagrip" },
+  });
+  if (!("title" in page)) throw new Error("Missing DataGrip guide");
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[path]}>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const example = page.reading?.options.dbeaver?.example;
+  assert.isDefined(example);
+  expect(example.split("\n")).toHaveLength(2);
+  expect(html.split("<code>" + example + "</code>")).toHaveLength(2);
+  expect(
+    buildAlternativesPages("true").find((item) => item.path === path)?.markdown,
+  ).toContain(example);
+});

@@ -108,7 +108,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "google-chrome": {
-    lead: "Brave uses Chromium and blocks ads and trackers by default. You can keep most desktop extensions, but **Brave has its own sync system**. If you use Chrome on your phone too, plan to move both browsers together.",
+    lead: "Brave uses Chromium and blocks ads and trackers by default. You can keep most desktop extensions, but **Brave has its own sync system**. You can keep Chrome on your phone. To sync new bookmarks between devices with Brave, use Brave on both.",
     options: {
       brave: {
         fit: "Adjust privacy controls for one site at a time.",
@@ -118,9 +118,9 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     },
     notes: [
       {
-        title: "Bring one Chrome profile across", // i18n-ignore: English editorial edition only.
+        title: "Import from one Chrome profile", // i18n-ignore: English editorial edition only.
         detail:
-          "In Brave’s settings, look for the option to import bookmarks and settings. Choose the Chrome profile you use most. Check a nested bookmark folder, then test your password manager on a familiar site. Chrome passwords may require a separate transfer, so keep your original profile available.",
+          "Open Brave from the Store. Choose Bookmarks → Import Bookmarks and Settings, then select the Chrome profile you use most. Check a nested bookmark folder, then test your password manager on a familiar site. Chrome passwords may require a separate transfer, so keep your original profile available.",
         label: "Brave’s import instructions", // i18n-ignore: English editorial edition only.
         url: "https://support.brave.app/hc/en-us/articles/360019782291-How-do-I-import-or-export-browsing-data",
       },
@@ -329,7 +329,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       dbeaver: {
         fit: "Check changes across two query results.",
         detail:
-          "Run each statement below separately in SQLite and keep the two result tabs open. With the Compare results mod, check that order 41 changed amount and order 42 stayed the same. Then try your usual query with a stable ID in every row.",
+          "Run the two SQLite queries in separate tabs. With the optional Compare results mod enabled, right-click the first grid, choose Compare results and select the second grid. Choose id as the key. We found one change for order 41, from 12 to 15. Choosing amount instead made the same edit look like a removal and an addition.",
         example:
           "SELECT 41 AS id, 12 AS amount UNION ALL SELECT 42, 8;\nSELECT 41 AS id, 15 AS amount UNION ALL SELECT 42, 8;",
       },

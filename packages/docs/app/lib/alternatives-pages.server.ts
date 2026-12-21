@@ -44,6 +44,7 @@ import { modName } from "../components/store-site/store-mods-copy";
 import { storeModPath } from "../components/store-site/store-pages";
 import {
   medianMs,
+  formatMilliseconds,
   validSeries,
   desktopEditors,
   textNavigation,
@@ -69,7 +70,6 @@ import { storeMessages as messages } from "./store-messages.server";
 const evidence = (folder: string) =>
   evidenceUrl.replace("/README.md", "/" + folder + "/README.md");
 const link = (label: string, href: string) => `[${label}](${href})`;
-const time = (ms: number) => Number(ms.toFixed(2)) + " ms";
 
 const compatibility: Partial<Record<string, string>> = {
   excel:
@@ -88,7 +88,7 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
   const methods: string[] = [];
   const singleApp = trial?.runs.length === 1;
   const row = (task: string, app: string, ms: number) =>
-    `- ${task} · ${app} · ${time(ms)}`;
+    `- ${task} · ${app} · ${formatMilliseconds(ms)}`;
   if (trial && !hasGuideTimings(trial))
     return [
       trial.summary,

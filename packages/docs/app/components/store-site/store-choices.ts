@@ -101,7 +101,7 @@ const choices: Partial<Record<string, EditorChoice>> = {
       ],
       [
         "Sharing the result",
-        "Start an **end-to-end encrypted session** on excalidraw.com. For a project README, export an SVG with the drawing embedded so you can edit it again.",
+        "Choose **Export to Link** for a fixed copy. Send a new link after revisions. Start a live session when everyone should edit together.",
         "**Share a read-only link** when you want people to explore a large board without moving objects. Keep a .tldr copy for a separate version.",
       ],
       [

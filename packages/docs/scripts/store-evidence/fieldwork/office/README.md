@@ -1,6 +1,6 @@
 # Editing a coastal bird survey
 
-These notes include earlier browser and mixed-edition studies. For the [performance grade](../../README.md#reading-the-alternatives-scorecards) in the Google Sheets guide, we use only the matched Google Sheets and Univer Sheets tasks on the same class list. We jumped to E28 and selected A2 through A31. The Microsoft Office browser runs do not count toward desktop grades.
+These notes include earlier browser and mixed-edition studies. The [class list study](#selecting-cells) compared Google Sheets with the official Univer Sheets preset demo. We did not record the demo build. The [Store edition](../../../../../../mods/univer/SOURCE.md) uses a separate build, so we leave spreadsheet navigation [ungraded](../../README.md#reading-the-alternatives-scorecards). The Microsoft Office browser runs do not count toward desktop grades.
 
 On December 19, 2026, we ran four trials per editor on an Apple M5 Pro using macOS 27.2 (26B123), Chrome 159.0.8154.110 in headless mode, Playwright 1.66.1, Node 24.14.0 and Poppler 26.10.0. The files describe a fictional survey. The measurements cover scripted workflows in a browser. They include input delays, browser automation and time spent waiting for the interface. They do not measure app launch or isolated computation.
 

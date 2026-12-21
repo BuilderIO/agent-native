@@ -156,6 +156,35 @@ it("requires the same repeated task for every product in a speed comparison", ()
     }),
   ).toEqual([]);
 });
+
+it("requires unique tasks and participants before awarding a speed score", () => {
+  const jump = { task: "Jump", ms: [1, 2, 3] };
+  const select = { task: "Select", ms: [4, 5, 6] };
+  const a = { app: "A", tasks: [jump, jump] };
+  const b = { app: "B", tasks: [jump, select] };
+  const trial = {
+    summary: "",
+    method: "",
+    source: "",
+    images: [],
+    runs: [a, b],
+  };
+  expect(speedRatios(["A", "B"], trial)).toEqual([null, null]);
+  expect(matchedTasks(["B", "A"], trial)).toEqual([]);
+  expect(matchedTasks(["B", "B"], trial)).toEqual([]);
+  const padded = { ...jump, task: "Jump " };
+  expect(
+    matchedTasks(["A", "B"], {
+      ...trial,
+      runs: [{ ...a, tasks: [jump, padded, select] }, b],
+    }),
+  ).toEqual([{ task: "Select", values: [5, 5] }]);
+  expect(
+    matchedTasks(["A", "B"], { ...trial, runs: [{ ...b, app: "A" }, b, b] }),
+  ).toEqual([]);
+  const distinct = { ...trial, runs: [{ ...a, tasks: [jump, select] }, b] };
+  expect(speedRatios(["A", "B"], distinct)).toEqual([1, 1]);
+});
 it("keeps sources and feature cells aligned with the products in each English guide", () => {
   for (const guide of alternatives) {
     expect(storeFieldwork("es-ES", guide.slug)).toBeUndefined();
@@ -198,6 +227,14 @@ it("separates the CSV save from database query speed", () => {
   expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null]);
 });
 
+it("keeps the Univer preset demo separate from Store performance grades", () => {
+  const data = storeFieldwork("en-US", "google-sheets");
+  assert.isDefined(data?.grid);
+  assert.isDefined(data.trial);
+  expect(data.trial.scope).toContain("official Univer Sheets preset demo");
+  expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null]);
+});
+
 // oracle-change: The Univer web study belongs to Google Sheets alone. Mixed Office trials are archived.
 it.each([
   [
@@ -226,9 +263,9 @@ it.each([
     const view = render(
       <WorkflowTrial trial={data.trial} names={data.grid.apps} />,
     );
-    // oracle-change: Only matched tasks get a comparison chart. Separate timings have one median per task.
+    // oracle-change: Name the demo in the chart heading so the result cannot be mistaken for a Store grade.
     expect(view.getByRole("heading").textContent).toBe(
-      "Spreadsheet navigation speed",
+      "Spreadsheet navigation in Google Sheets and the Univer demo",
     );
     const matched = matchedTasks(data.grid.apps, data.trial);
     expect(view.queryAllByRole("figure")).toHaveLength(1);
@@ -382,6 +419,11 @@ it("grades only the two shared database diagram tasks", () => {
       values: [expect.closeTo(555.135, 4), expect.closeTo(555.59, 4)],
     },
   ]);
+  // The median of 554.80 and 555.47 should display as 555.14, including on the chart.
+  const view = render(
+    <WorkflowTrial trial={data.trial} names={data.grid.apps} />,
+  );
+  expect(within(view.getByRole("figure")).getByText("555.14 ms")).toBeTruthy();
 });
 
 it.each([
@@ -419,41 +461,27 @@ it.each([
   },
 );
 
-it.each([
-  [
-    "lucidchart",
-    [12, 12],
-    5,
-    [
-      [334.96, 221.33, 239.74, 223.75],
-      [589.69, 65.36, 317.33, 48.17],
-    ],
-  ],
-] as const)(
-  "keeps only complete rounds for %s interactions",
-  (slug, attempts, kept, expected) => {
-    const data = storeFieldwork("en-US", slug);
-    assert.isDefined(data?.grid);
-    assert.isDefined(data.trial);
-    const rows = matchedTasks(data.grid.apps, data.trial);
-    expect(rows.map((row) => row.values)).toEqual(
-      expected.map((values) => values.map((value) => expect.closeTo(value, 4))),
+it("keeps five verified fits per app without grading Lucidchart navigation", () => {
+  const data = storeFieldwork("en-US", "lucidchart");
+  assert.isDefined(data?.grid);
+  assert.isDefined(data.trial);
+  // oracle-change: Equal pointer travel moved the diagrams different distances. Only Fit restored a common view.
+  const apps = data.grid.apps;
+  expect(speedRatios(apps, data.trial)).toEqual([null, null, null, null]);
+  expect(matchedTasks(apps, data.trial)).toEqual([
+    {
+      task: "Fit the diagram back into view",
+      values: [589.69, 65.36, 317.33, 48.17],
+    },
+  ]);
+  for (const { tasks } of data.trial.runs) {
+    const fit = tasks.find(
+      (item) => item.task === "Fit the diagram back into view",
     );
-    const { runs } = data.trial;
-    for (const app of data.grid.apps) {
-      const run = runs.find((item) => item.app === app);
-      assert.isDefined(run);
-      rows.forEach((row, index) => {
-        const measurement = run.tasks.find((item) => item.task === row.task);
-        assert.isDefined(measurement);
-        const count = typeof kept === "number" ? kept : kept[index];
-        assert.isDefined(count);
-        expect(measurement.ms).toHaveLength(count);
-        expect(measurement.attempts).toBe(attempts[index]);
-      });
-    }
-  },
-);
+    expect(fit?.ms).toHaveLength(5);
+    expect(fit?.attempts).toBe(12);
+  }
+});
 
 it("shows the isolated Cursor and Zed measurements without a speed grade", () => {
   const trial = storeFieldwork("en-US", "cursor")?.trial;
