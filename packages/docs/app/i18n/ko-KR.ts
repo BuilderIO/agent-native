@@ -3072,13 +3072,18 @@ const koKR = {
     describeMod:
       "에이전트에게 원하는 변경 사항을 설명하고 저장하기 전에 테스트하세요.",
     openMods: "모드 열기",
-    setupApp: "{{app}} 설정",
-    setupIntro:
-      "Agent-Native에서 {{app}} 앱을 설치하고 원하는 대로 맞춤 설정할 수 있습니다.",
+    setupApp: "나만의 {{app}}",
+    setupIntro: "새 기능을 추가하고 작업 방식에 맞게 {{app}} 앱을 꾸며 보세요.",
+    getVia: "Agent-Native로 받기",
+    standard: "기본 버전을 원하시나요?",
+    downloadFrom: "{{host}}에서 다운로드",
+    openListing: "{{app}} 스토어 페이지 열기",
+    backHere: "그런 다음 여기로 돌아오세요.",
     chooseInstaller: "설치 프로그램 선택",
     openInstaller: "Agent-Native 설치",
     continueApp: "{{app}} 앱으로 계속하기",
-    returnHere: "설치가 끝나면 여기로 돌아와 스토어에서 {{app}} 앱을 여세요.",
+    returnHere: "스토어의 {{app}} 페이지에서 받기를 선택해 설치하세요.",
+    openApp: "Agent-Native에서 {{app}} 열기",
     otherDownloads: "기타 다운로드",
     chooseMac:
       "Mac에서 Apple 메뉴를 열고 ‘이 Mac에 관하여’를 선택하면 칩을 확인할 수 있습니다.",

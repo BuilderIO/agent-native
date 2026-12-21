@@ -43,6 +43,7 @@ afterEach(() => {
   vi.restoreAllMocks();
   localStorage.clear();
 });
+// oracle-change: the Get dialog now names Agent-Native before download and opens the selected listing after installation.
 it("keeps FilmCraft selected from the installer chooser through the Desktop link", async () => {
   const fetch = vi.fn(async () => Response.json(release));
   vi.stubGlobal("fetch", (url: string) =>
@@ -54,6 +55,9 @@ it("keeps FilmCraft selected from the installer chooser through the Desktop link
   expect(get.getAttribute("href")).toMatch(/download\/#store=app\/filmcraft$/);
   fireEvent.click(get);
   const dialog = within(screen.getByRole("dialog"));
+  fireEvent.click(
+    await dialog.findByRole("button", { name: "Get via Agent-Native" }),
+  );
   const arm = await dialog.findByRole("link", {
     name: "Download for Apple Silicon",
   });
@@ -66,12 +70,15 @@ it("keeps FilmCraft selected from the installer chooser through the Desktop link
   fireEvent.click(arm);
   expect(
     dialog
-      .getByRole("link", { name: "Continue with FilmCraft" })
+      .getByRole("link", { name: "Open FilmCraft in Agent-Native" })
       .getAttribute("href"),
   ).toBe("agentnative-app://store/app/filmcraft");
   fireEvent.keyDown(document, { key: "Escape" });
   expect(screen.queryByRole("dialog")).toBeNull();
   fireEvent.click(get);
+  fireEvent.click(
+    await screen.findByRole("button", { name: "Get via Agent-Native" }),
+  );
   expect(
     await screen.findByRole("link", { name: "Download for Intel" }),
   ).toBeDefined();
@@ -89,12 +96,13 @@ it("recovers from an unavailable release without losing PhotoCraft", async () =>
   fireEvent.click(screen.getByRole("link", { name: "Get PhotoCraft" }));
   fireEvent.click(await screen.findByRole("button", { name: "Retry" }));
   const linux = await screen.findByRole("link", {
-    name: "Download for Linux (x64)",
+    name: "Get via Agent-Native",
   });
+  expect(linux.getAttribute("href")).toBe(release.assets.at(2)?.url);
   fireEvent.click(linux);
   expect(
     screen
-      .getByRole("link", { name: "Continue with PhotoCraft" })
+      .getByRole("link", { name: "Open PhotoCraft in Agent-Native" })
       .getAttribute("href"),
   ).toBe("agentnative-app://store/app/photocraft");
 });
@@ -138,10 +146,14 @@ it.each([
       fireEvent.click(get);
       const options = await within(screen.getByRole("dialog")).findAllByRole(
         "link",
-        { name: /Download for/ },
+        { name: "Get via Agent-Native" },
       );
       expect(options).toHaveLength(1);
-      expect(options[0]?.textContent).toContain(label);
+      expect(options[0]?.getAttribute("title")).toContain(label);
+      expect(options[0]?.getAttribute("href")).toBe(
+        release.assets[architecture === "arm" ? 0 : 1]?.url,
+      );
+      expect(screen.queryByRole("link", { name: /Download for/ })).toBeNull();
       expect(fetch).toHaveBeenCalledTimes(1);
     } finally {
       Reflect.deleteProperty(navigator, "userAgentData");
@@ -187,3 +199,55 @@ it.each([
     expect(screen.queryByRole("dialog")).toBeNull();
   },
 );
+
+it("offers the official Ghostty download separately from the installer and returns to the same app", async () => {
+  vi.stubGlobal("fetch", async () => Response.json(release));
+  show("Linux x86_64", "ghostty");
+  fireEvent.click(screen.getByRole("link", { name: "Get Ghostty" }));
+  const modal = within(screen.getByRole("dialog", { name: "Get Ghostty" }));
+  const publisher = modal.getByRole("link", {
+    name: "Download from ghostty.org",
+  });
+  expect(publisher.getAttribute("href")).toBe("https://ghostty.org/download");
+  expect(publisher.querySelector("img,svg")).toBeNull();
+  const desktop = "agentnative-app://store/app/ghostty";
+  expect(
+    modal
+      .getByRole("link", { name: "Open Ghostty’s listing" })
+      .getAttribute("href"),
+  ).toBe(desktop);
+  const install = await modal.findByRole("link", {
+    name: "Get via Agent-Native",
+  });
+  expect(install.getAttribute("href")).toBe(release.assets[2]?.url);
+  fireEvent.click(install);
+  expect(
+    modal.getByRole("heading", { name: "Downloading Agent-Native" }),
+  ).toBeDefined();
+  expect(modal.getAllByRole("listitem")).toHaveLength(2);
+  expect(
+    modal
+      .getByRole("link", { name: "Open Ghostty in Agent-Native" })
+      .getAttribute("href"),
+  ).toBe(desktop);
+  expect(
+    modal
+      .getByRole("link", { name: /Try downloading again/ })
+      .getAttribute("href"),
+  ).toBe(install.getAttribute("href"));
+});
+
+it("keeps the search destination for apps without a detail route", async () => {
+  vi.stubGlobal("fetch", async () => Response.json(release));
+  show("Linux x86_64", "codeedit");
+  fireEvent.click(screen.getByRole("link", { name: "Get CodeEdit" }));
+  const find = () =>
+    screen
+      .getByRole("link", { name: "Find CodeEdit in the Store" })
+      .getAttribute("href");
+  expect(find()).toBe("agentnative-app://store/?tab=apps&q=codeedit");
+  fireEvent.click(
+    await screen.findByRole("link", { name: "Get via Agent-Native" }),
+  );
+  expect(find()).toBe("agentnative-app://store/?tab=apps&q=codeedit");
+});

@@ -3172,14 +3172,20 @@ const frFR = {
     describeMod:
       "Décrivez le changement à votre agent et essayez-le avant de le conserver.",
     openMods: "Ouvrir Mods",
-    setupApp: "Configurer {{app}}",
+    setupApp: "{{app}} à votre façon",
     setupIntro:
-      "Agent-Native installe {{app}} et vous permet de personnaliser l’application.",
+      "Ajoutez des fonctionnalités et adaptez {{app}} à votre façon de travailler.",
+    getVia: "Obtenir via Agent-Native",
+    standard: "Vous préférez la version standard ?",
+    downloadFrom: "Télécharger depuis {{host}}",
+    openListing: "Voir la fiche de {{app}}",
+    backHere: "Puis revenez ici.",
     chooseInstaller: "Choisissez un programme d’installation",
     openInstaller: "Installer Agent-Native",
     continueApp: "Continuer avec {{app}}",
     returnHere:
-      "Une fois l’installation terminée, revenez ici pour ouvrir {{app}} dans la boutique.",
+      "Sur la fiche de {{app}} dans la boutique, choisissez « Obtenir » pour installer l’application.",
+    openApp: "Ouvrir {{app}} dans Agent-Native",
     otherDownloads: "Autres téléchargements",
     chooseMac:
       "Pour identifier la puce de votre Mac, ouvrez le menu Pomme et choisissez « À propos de ce Mac ».",
