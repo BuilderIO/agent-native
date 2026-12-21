@@ -303,8 +303,8 @@ export const artsQuestions: Record<string, Question[]> = {
   ],
   warp: [
     [
-      "Can Ghostty jump back to the start of a long command’s output?",
-      "**Yes, with shell integration.** Bind Ghostty’s jump_to_prompt action to move back to the previous prompt, then select the lines you need.",
+      "Can I copy just one command’s output in Ghostty?",
+      "**Hold ⌘ and triple-click anywhere in the output, then press ⌘C.** With shell integration active, Ghostty selects the output of that command. On Mac, press ⌘⇧↑ to jump back to the previous prompt if the error has scrolled out of view.",
       "Ghostty shell integration",
       "https://ghostty.org/docs/features/shell-integration",
     ],

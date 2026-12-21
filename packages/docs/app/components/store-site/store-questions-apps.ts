@@ -175,6 +175,12 @@ export const appsQuestions: Record<string, Question[]> = {
   ],
   finder: [
     [
+      "Can two folders match even if a linked photo changed?",
+      "**Yes.** For symbolic links, the optional Compare folders mod checks the stored path. The same relative path can lead to different photos. Enable the mod, open it from the menu bar and drop in the two folders containing the originals. Extract ZIPs first. If the summary says some files could not be checked, verify those separately.",
+      "Compare folders in RustyFiles",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/finder/README.md#what-compare-folders-checks",
+    ],
+    [
       "Can I check a ZIP file in RustyFiles before unpacking it?",
       "**Double-click the ZIP** and browse its folders. Select a file, press ⌘C, open the destination and press ⌘V. RustyFiles extracts the selection to temporary storage when you copy it.",
       "How RustyFiles copies files from an archive",
@@ -250,6 +256,12 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
   ],
   superhuman: [
+    [
+      "Does an open count mean someone read my email?",
+      "**An open means the tracking image was requested.** Image blocking can hide a read, and automated requests can count as opens or clicks. Check the totals below the sent message. Ask for a reply if you need confirmation.",
+      "How Agent-Native Mail records opens and clicks",
+      "https://github.com/BuilderIO/agent-native/blob/8053be697a781990d965b99998e1e2a1ed086ac8/templates/mail/server/lib/email-tracking.ts#L84-L118",
+    ],
     [
       "Can I search both Gmail inboxes at once in Agent-Native Mail?",
       "**Yes.** Leave both inboxes checked under Accounts. Type the sender’s address in the search bar and press Enter. Before replying, check which address you’re sending from.",
@@ -448,6 +460,12 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
   ],
   datagrip: [
+    [
+      "Why does my CSV stop after the first page of results?",
+      "**“Use fetched rows” saves only the rows DBeaver has loaded.** For a read-only query, right-click the results and choose Export data → CSV → Query the database. This runs the query again, so the results can change. Leave both selection filters off and check the exported row count.",
+      "DBeaver’s export options",
+      "https://dbeaver.com/docs/dbeaver/Data-export/",
+    ],
     [
       "How do I keep the first query result visible when I run a second query?",
       "**Run the second statement in a new tab.** In DBeaver, right-click that statement and choose Execute → Execute SQL in new tab. Both result sets stay open, so you can compare a revised filter with the original.",

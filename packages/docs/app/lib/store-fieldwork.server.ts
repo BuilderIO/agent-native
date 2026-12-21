@@ -5600,10 +5600,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "PowerPoint export",
           id: "powerpoint-export",
           values: ["partial", "partial"],
-          note: "Pitch exports text and shapes but drops animations. Open Slide has two PPTX options. Choose “Export as PPTX” if someone needs to edit the text later.",
+          note: "Pitch exports text and shapes but drops animations. In Open Slide, choose “Export as PPTX” for editable text and simple shapes. Complex effects can turn a group into a picture. “Export as image PPTX” makes each slide a single picture. Both options keep speaker notes.",
           sources: [
             "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",
-            openSlideExport,
+            "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/lib/export-pptx.ts#L43-L183",
           ],
         },
         {
@@ -6818,10 +6818,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Open tracking",
           id: "open-tracking",
           values: ["verified", "verified"],
-          note: "Superhuman shows recent opens in a feed. Agent-Native Mail tracks opens and link clicks on sent messages.",
+          note: "Superhuman shows recent opens in a feed. Agent-Native Mail leaves tracking off by default. Before sending, go to Settings → Tracking and enable Track email opens or Track link clicks. Counts appear below the sent message once there’s activity.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005603745293-Read-Statuses-and-Recent-Opens-Feed",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+            "https://github.com/BuilderIO/agent-native/blob/8053be697a781990d965b99998e1e2a1ed086ac8/templates/mail/app/pages/SettingsPage.tsx#L1319-L1359",
           ],
         },
         {
@@ -7642,7 +7642,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Command blocks",
           id: "command-blocks",
           values: ["verified", "partial"],
-          note: "Warp groups each command with its output for copying and filtering. Ghostty marks prompts and jumps between them through shell integration, but commands are not grouped into blocks you can copy or filter one by one.",
+          note: "Warp lets you copy a command with its output or filter the lines in that block. With shell integration, Ghostty can select one command’s output. Its search covers the terminal history.",
           sources: [
             "https://docs.warp.dev/terminal/blocks/",
             "https://ghostty.org/docs/features/shell-integration",

@@ -39,3 +39,11 @@ Use a disposable, authorized Mac test environment with Python 3, Swift, Accessib
 ## Why there is no speed chart
 
 The observations in raw.jsonl are milliseconds. RustyFiles used targeted keyboard events and filesystem polling with a requested 1 ms sleep. Duplication ended once all 16 files had full size. Byte verification followed. The RustyFiles search measurement includes a deliberate one-second wait and screenshot capture. Finder measured synchronous AppleScript calls including Apple event overhead. The endpoints differ and neither establishes durable storage or display latency.
+
+## What Compare folders checks
+
+On December 20, 2026, we checked the Swift comparison code behind the optional [Compare folders mod](../../../../../../mods/rustyfiles/README.md#compare-folders) on an Apple M4. We used synthetic files in two temporary folders. This was a separate check from the portable app trial above. We did not test the menu or time these comparisons.
+
+- **Linked photos.** Each folder contained a symbolic link named `linked.bin` pointing to `../actual.bin`. The two parent folders held different files at that relative path. The comparison reported a match. When we changed one link to `../different.bin` and made the target contents identical, it reported a difference. Compare the original files separately.
+- **Hidden files.** Changing only `.DS_Store` left the folders matching. Changing a hidden file named `.delivery-manifest` produced a difference.
+- **Incomplete checks.** Two files of 1,048,577 bytes differed only in the last byte. We reduced the combined read limit to 2,097,153 bytes, one byte short of the total. The comparison reported one unchecked file and no differences. Raising that limit by one byte let it detect the change. The normal combined read limit is 8 GiB.
