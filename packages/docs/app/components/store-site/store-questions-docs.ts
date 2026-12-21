@@ -413,10 +413,22 @@ export const docsQuestions: Record<string, Question[]> = {
   ],
   "after-effects": [
     [
+      "What should I ask for besides the .aep file?",
+      "**Ask for the footage and a reference movie.** In After Effects, choose File → Dependencies → Collect Files. Select For All Comps to gather the footage and proxies used by the compositions. Send the collected folder and check the report for required fonts and effects.",
+      "Adobe’s guide to collecting source files",
+      "https://helpx.adobe.com/after-effects/desktop/render-and-export/basics-of-rendering-and-exporting/basics-rendering-exporting.html",
+    ],
+    [
       "Can I send an editable project back to After Effects?",
-      "**Keep the original and save your working copy as .ecproj.** In EffectCraft, choose File → Export → Adobe After Effects Project. Conversion can stop if an effect or layer can’t transfer. Reopen the exported .aep in After Effects and compare the keyframes and effects before sending it. We haven’t tested that round trip.",
-      "EffectCraft’s AEP export limits",
-      "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/docs/aep-export.md#L47-L56",
+      "**Keep your .ecproj working copy.** Choose File → Export → Adobe After Effects Project. Review any changes EffectCraft lists. Choose Cancel to go back or Export Anyway to accept those losses. Reopen the .aep in After Effects, inspect the layers and compare playback with the reference movie. We haven’t tested that round trip.",
+      "EffectCraft’s conversion warnings",
+      "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/ui-egui/src/panels/aep_losses.rs#L110-L150",
+    ],
+    [
+      "How do I export a title with a transparent background in EffectCraft?",
+      "**Hide the background layer** and choose Composition → Add to Render Queue. Expand the item. Reopen Output Module for each setting and choose QuickTime (ProRes), Apple ProRes 4444, RGB + Alpha and Straight (Unmatted). Set Output To and click Render. Check the edges over light and dark footage. H.264 MP4 won’t keep the transparency.",
+      "EffectCraft’s output and alpha settings",
+      "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/ui-egui/src/panels/render_queue.rs#L146-L180",
     ],
     [
       "Can I reuse a chart animation every week without moving every bar?",
@@ -444,9 +456,9 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "What should I send a client who wants to revise a HyperFrames animation?",
-      "**Send the HTML project and its assets along with the MP4.** The movie is useful for review. The project lets the next editor change the labels and render a new version.",
-      "HyperFrames projects and rendering",
-      "https://github.com/heygen-com/hyperframes",
+      "**Send the HTML project and its assets** so the next editor can change the labels. Include a review movie if you have one. HyperFrames Studio needs FFmpeg to export, so check that you can render a short clip before promising an MP4.",
+      "How HyperFrames Studio checks for FFmpeg",
+      "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/studio/src/components/renders/RenderQueue.tsx#L395-L405",
     ],
   ],
   notion: [

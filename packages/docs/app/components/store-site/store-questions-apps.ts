@@ -205,10 +205,16 @@ export const appsQuestions: Record<string, Question[]> = {
       "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/Tags.swift#L155-L175",
     ],
     [
-      "Can I rename a batch of photos in RustyFiles?",
-      "**Select the photos and use bulk rename.** Try a few copies first to check how the names sort alongside the rest of the shoot.",
-      "RustyFiles file operations",
-      "https://github.com/gelenmedya/rustyfiles/tree/v1.3.0#readme",
+      "How do I rename photos without losing the shot numbers?",
+      "**Replace just the prefix.** In RustyFiles, select IMG_002.jpg and IMG_003.jpg in one folder. Right-click and choose Bulk rename… → Find and replace. Enter IMG_ in Find and Trail- in Replace. Leave “Change the extension too” unchecked. Check that the preview shows Trail-002.jpg and Trail-003.jpg, then click Apply. If a name turns red, resolve the conflict first.",
+      "RustyFiles rename preview",
+      "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/BulkRename.swift#L196-L208",
+    ],
+    [
+      "How do I send only the two photos I picked?",
+      "**Select the two files together** and right-click the selection. In Finder, choose Compress to create Archive.zip. In RustyFiles, choose Compress to ZIP. If you don’t see it, check Other formats or Compress. Open the ZIP and check both filenames before sending it.",
+      "RustyFiles compression menu",
+      "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/FileListController.swift#L2151-L2168",
     ],
     [
       "How do I keep the destination visible while sorting downloads?",

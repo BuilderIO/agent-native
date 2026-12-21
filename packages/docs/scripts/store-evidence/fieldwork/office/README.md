@@ -1,6 +1,6 @@
 # Editing a coastal bird survey
 
-These notes include earlier browser and mixed-edition studies. The [class list study](#selecting-cells) compared Google Sheets with the official Univer Sheets preset demo. We did not record the demo build. The [Store edition](../../../../../../mods/univer/SOURCE.md) uses a separate build, so we leave spreadsheet navigation [ungraded](../../README.md#reading-the-alternatives-scorecards). The Microsoft Office browser runs do not count toward desktop grades.
+The [current selection results](#selecting-cells) compare Google Sheets with the [Store build of Univer Sheets](../../../../../../mods/univer/SOURCE.md). Earlier demo and mixed-edition observations below are historical. Microsoft Office browser runs are excluded from desktop grades.
 
 On December 19, 2026, we ran four trials per editor on an Apple M5 Pro using macOS 27.2 (26B123), Chrome 159.0.8154.110 in headless mode, Playwright 1.66.1, Node 24.14.0 and Poppler 26.10.0. The files describe a fictional survey. The measurements cover scripted workflows in a browser. They include input delays, browser automation and time spent waiting for the interface. They do not measure app launch or isolated computation.
 
@@ -190,6 +190,38 @@ Open the same [Chromium help document](https://docs.google.com/document/d/1qUjtK
 All 24 endpoints matched the reference text pixels at the 94% threshold. The times include screenshot polling. Fonts differ. Loading, resets and synchronization were outside the test.
 
 ### Selecting cells
+
+December 21, 2026 · Apple M4 Max · Google Chrome 159.0.8154.113 · 1,420 × 1,160 at 100% zoom. We opened the public [Class Data spreadsheet](https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit) signed out in view-only mode. We built Univer Sheets 1.6.3 from revision `fbd23961232b6704a14c4ff91ab567f20d89023e` with the Store base patch, Node 26.13.0 and pnpm 12.21.0. We loaded those files in the same browser without optional mods. This measures the editor, excluding launcher startup.
+
+We verified the local entry script against the build and matched the six largest Google scripts from preflight by SHA-256. Both editors copied exactly the same 186 fields from A1:F31. For each task we excluded one warmup pair and alternated which editor went first. Google went first on odd jump pairs and even range pairs.
+
+These script response bodies matched in preflight and measurement. Google can serve additional scripts on demand. The fingerprints identify the observed files only.
+
+| Editor        |   Bytes | SHA-256                                                            |
+| ------------- | ------: | ------------------------------------------------------------------ |
+| Univer Sheets | 7611524 | `5d8360c0008789271372c8482dea685b24efebf3b01cb41dd43443811ae97564` |
+| Google Sheets | 4839169 | `b1063973e1666a99491f688eeaf0fa96f91ba28d7bac83498fd40b8b4c6b952c` |
+| Google Sheets | 3117465 | `a0bec6ef9d69cbb6ba356ac32d331d2d2ca21bb2c789d985ea4176983ba58c1e` |
+| Google Sheets | 2813673 | `580a55c9836801eeafae226fdfd01da96316e1c73e0836698a98b17a7eca7084` |
+| Google Sheets | 2704980 | `b9bfd07d5af9831926fe9aa900236112585a0191551e153f7df4c242755aa7ee` |
+| Google Sheets | 1619143 | `52531b30c889691337aa9ccb7688753f3dec4087304e2a88676ba9fd9b10fd29` |
+| Google Sheets | 1076232 | `774f4f5135df54fc7c112c6c26108e094cbff5947107b84d5fc9d3e2c31ba0c5` |
+
+- Start in A1. Enter A28 in the name box. Time the Enter key. Verify the selected name is Sean.
+- Start independently in A2. Time Command-Shift-Down from the down arrow keypress. Verify A2:A31 and all 30 names in order.
+
+Time runs from keydown to the second consecutive animation frame with the requested address and grid focus. After each run we checked the highlighted row headers against the reference capture and compared the copied text. All 24 measured selections passed. Copy outlines can change cell shading. No pageouts or swap activity occurred during the pairs. A frame or less can separate the medians. Avoid generalizing to editing, calculation or file handling.
+
+| Task in milliseconds |    1 |    2 |    3 |    4 |    5 |    6 |
+| -------------------- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Google Sheets jump   | 11.3 | 13.6 | 14.2 | 13.3 | 13.7 | 18.0 |
+| Univer Sheets jump   | 32.1 | 18.0 | 23.5 | 24.1 | 18.6 | 33.1 |
+| Google Sheets range  | 26.2 | 23.1 | 24.2 | 28.0 | 19.9 | 25.3 |
+| Univer Sheets range  | 28.7 | 28.3 | 20.3 | 19.3 | 17.1 | 24.4 |
+
+### Earlier preset demo, excluded from scores
+
+December 20, 2026 · M5 Pro · Chromium 153.0.8010.12. The demo revision was unrecorded. Timing for its jump included entering the address.
 
 Use the [Google Sheets quickstart](https://developers.google.com/workspace/sheets/api/quickstart/nodejs) Class Data sheet and the same 186 fields in the [official Univer Sheets preset demo](https://office.univer.ai/playground/sheets/basic-via-preset). Start in A1, click the name box, type E28 and press Enter. Separately, start at A2 and press Command-Shift-Down to select all 30 entries. Start timing at mouse down or keydown. Require the expected address and focus for two consecutive frames. Check the formula bar for Physics or Alexandra and the range count for 30.
 

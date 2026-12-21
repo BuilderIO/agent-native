@@ -193,6 +193,12 @@ export const artsQuestions: Record<string, Question[]> = {
   ],
   "substance-3d-painter": [
     [
+      "Why can’t I change a MaterialCraft slider in TextureCraft?",
+      "**Edit the original graph in MaterialCraft.** The Store edition of TextureCraft can show settings saved with a linked material, but changing them requires the MaterialCraft command-line tool. Ask for the editable project if you only received the .mcmat file.",
+      "How TextureCraft handles linked controls",
+      "https://github.com/storytold/texturecraft/blob/ba453860ff28cca2a571b95cebbe19753a8713e5/crates/ui-egui/src/fill_material_panel.rs#L124-L125",
+    ],
+    [
       "Can I keep editing a Substance Painter project in TextureCraft?",
       "**Keep the .spp project for layer edits.** Export the texture set from Painter and bring the mesh and maps into TextureCraft. The original Painter layer stack won’t transfer this way.",
       "TextureCraft’s supported files",
@@ -232,15 +238,15 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Why did my MaterialCraft graph lose its images on another computer?",
-      "**A standalone .sbs can depend on a nearby resources folder.** Send both together, or save a .mcraft package that bundles graph and resources. Open it from a different folder to catch missing images before the handoff.",
-      "How MaterialCraft packages a graph",
-      "https://github.com/storytold/materialcraft#readme",
+      "**Send the whole ZIP.** In File → Save as, choose SBS XML Package and click Download. For a project named Tile, look for Tile_sbs.zip. Extract it and keep the resources folder beside Tile.sbs. If both artists use MaterialCraft, choose MaterialCraft Project for a single .mcraft file.",
+      "MaterialCraft’s Save package options",
+      "https://github.com/storytold/materialcraft/blob/c913d46dd0d04061be13b885212dc366e6a89123/crates/ui-egui/src/web_files/package_save.rs#L71-L113",
     ],
     [
       "Can a painter adjust the wear after I send the material?",
-      "**Make wear a graph input**, then choose File → Send to TextureCraft. The .mcmat material keeps inputs such as sliders and colors editable on the painted mesh.",
-      "MaterialCraft’s TextureCraft integration",
-      "https://github.com/storytold/materialcraft#readme",
+      "**Send the .mcraft project so the painter can change wear in MaterialCraft.** In the Store edition, Send to TextureCraft can’t write to a shared library. File → Export material requests a download in .mcmat format, but Store TextureCraft can’t apply that file to the mesh.",
+      "Why Send to TextureCraft needs a shared folder",
+      "https://github.com/storytold/materialcraft/blob/c913d46dd0d04061be13b885212dc366e6a89123/crates/engine/src/material_cmds.rs#L91-L115",
     ],
     [
       "Will an existing SBS graph look the same in MaterialCraft?",

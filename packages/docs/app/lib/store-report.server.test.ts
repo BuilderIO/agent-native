@@ -78,14 +78,18 @@ it("covers every guide once, including unverified cells and the four pilot matri
     // oracle-change: Free Excalidraw shares a snapshot but has no viewer role in live rooms.
     // oracle-change: Store openDAW blocks both microphone and hardware MIDI input.
     // oracle-change: The four Figma library and collaboration checks reflect the Store builds.
-    supported: 334,
+    // oracle-change: Store TextureCraft cannot edit exposed MaterialCraft controls.
+    // oracle-change: The standalone HyperFrames CLI render does not verify Store Studio export.
+    supported: 332,
     // oracle-change: CADCraft rejects DWG. FilmCraft includes the H.264 fix but lacks speech recognition in three guides. Store SoundCraft lacks microphone input.
     // oracle-change: Store NoteCraft’s file picker cannot select a OneNote section for import.
     // oracle-change: Store drawDB lacks live coediting. Only Lucidchart includes it in the original checklist.
     partial: 57,
     // oracle-change: Importing existing audio and MIDI files does not enable either input.
-    missing: 89,
-    unknown: 0,
+    // oracle-change: Linked material controls require the desktop MaterialCraft CLI.
+    missing: 90,
+    // oracle-change: MP4 delivery from the Store edition of HyperFrames remains unverified.
+    unknown: 1,
   });
 });
 

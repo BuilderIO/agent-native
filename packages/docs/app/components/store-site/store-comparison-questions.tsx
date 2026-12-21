@@ -68,6 +68,18 @@ export const questions: Partial<Record<string, Question[]>> = {
       "#matrix-combine-pdfs",
     ],
     [
+      "Can two identical-looking pages have different search results?",
+      "**Yes. Check the text before deleting a copy.** With the optional Find duplicate pages mod in PdfCraft, choose Edit → Pages → Find duplicate pages. It selects later visual matches for review. A later page might have the corrected invoice number in its search layer. The tool skips pages with links, comments or form fields.",
+      "How PdfCraft compares pages",
+      "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/pdfcraft/pdfcraft-find-duplicates/README.md",
+    ],
+    [
+      "How do I remove the wrong copy in Acrobat?",
+      "**Save the merged PDF under a new name first.** In Acrobat Standard or Pro, choose All tools → Organize pages. Select the unwanted thumbnail, choose Delete pages and confirm with OK. Save and reopen the file to check the remaining page. This requires editing permission.",
+      "Remove pages in Acrobat",
+      "https://helpx.adobe.com/acrobat/desktop/edit-documents/organize-pages/delete-pages.html",
+    ],
+    [
       "Do I need Acrobat for a timestamped signature?",
       "If the recipient requires a **trusted server timestamp**, keep Acrobat for that step and configure a timestamp server. Adding a visible signature or typing a date in PdfCraft won’t meet that requirement.",
       "Signature support",
@@ -88,6 +100,12 @@ export const questions: Partial<Record<string, Question[]>> = {
       "https://blog.google/products-and-platforms/products/photos/google-photos-one-year-200-million/",
     ],
     [
+      "Why is the Duplicates page empty after I upload a burst?",
+      "**Immich checks for identical files during upload.** Finding similar shots takes machine learning, which the Store edition disables. Rank sharpness sorts existing groups by edge contrast. To compare a burst, select two frames and use the optional Compare details mod.",
+      "How Immich decides when to look for similar photos",
+      "https://github.com/immich-app/immich/blob/3cda48cf1587ab1d7bece6a52418bc78b4f98789/server/src/utils/misc.ts#L94-L102",
+    ],
+    [
       "How can I compare two similar shots in Immich?",
       "With the optional **Compare details** mod enabled, select two still photos in Photos and choose Compare details from the menu. Scroll over a detail to zoom both pictures together. Drag to pan and double-click either picture to reset both views. We checked these controls in a simulated viewer.",
       "What we checked in the photo viewer",
@@ -98,6 +116,18 @@ export const questions: Partial<Record<string, Question[]>> = {
       "**Upload copies of a few pictures to the Store library.** To browse folders in place, you need a separate Immich server with the folders mounted as an external library.",
       "Immich’s external library guide",
       "https://docs.immich.app/features/libraries/",
+    ],
+    [
+      "Are my Google Photos Locked Folder pictures backed up?",
+      "**Check Locked Folder backup separately** before you erase an old phone. A photo without a backup may exist only on that device. Edited copies and copies saved by other people stay outside the folder when you move the original.",
+      "Check Locked Folder backup in Google Photos",
+      "https://support.google.com/photos/answer/10694388?hl=en",
+    ],
+    [
+      "Will my photo reappear in its albums when I move it out of Locked Folder?",
+      "**Immich removes the photo from every album when you move it to Locked Folder.** Note the album names first. If you move the photo back to the timeline, add it to those albums again.",
+      "How Immich handles albums when you lock a photo",
+      "https://github.com/immich-app/immich/blob/3cda48cf1587ab1d7bece6a52418bc78b4f98789/server/src/services/asset.service.ts#L171-L177",
     ],
     [
       "Can I back up just my camera roll?",

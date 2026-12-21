@@ -227,15 +227,17 @@ it("separates the CSV save from database query speed", () => {
   expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null]);
 });
 
-it("keeps the Univer preset demo separate from Store performance grades", () => {
+// oracle-change: The December 21 study matched the local Store build and Google Sheets on both selections.
+it("grades only the two matched selections, excluding separate formula runs", () => {
   const data = storeFieldwork("en-US", "google-sheets");
   assert.isDefined(data?.grid);
   assert.isDefined(data.trial);
-  expect(data.trial.scope).toContain("official Univer Sheets preset demo");
-  expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null]);
+  expect(speedRatios(data.grid.apps, data.trial)).toEqual([
+    expect.closeTo((1 + 24.75 / 22.35) / 2, 4),
+    expect.closeTo((23.8 / 13.65 + 1) / 2, 4),
+  ]);
 });
 
-// oracle-change: The Univer web study belongs to Google Sheets alone. Mixed Office trials are archived.
 it.each([
   [
     "google-sheets",
@@ -263,9 +265,9 @@ it.each([
     const view = render(
       <WorkflowTrial trial={data.trial} names={data.grid.apps} />,
     );
-    // oracle-change: Name the demo in the chart heading so the result cannot be mistaken for a Store grade.
+    // oracle-change: The chart now covers the verified local build.
     expect(view.getByRole("heading").textContent).toBe(
-      "Spreadsheet navigation in Google Sheets and the Univer demo",
+      "Selecting cells in Google Sheets and Univer Sheets",
     );
     const matched = matchedTasks(data.grid.apps, data.trial);
     expect(view.queryAllByRole("figure")).toHaveLength(1);
@@ -437,8 +439,8 @@ it.each([
   [
     "google-sheets",
     [
-      [30.15, 31.05],
-      [29.85, 28.75],
+      [13.65, 23.8],
+      [24.75, 22.35],
     ],
   ],
 ] as const)(

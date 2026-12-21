@@ -415,11 +415,11 @@ const reports: Partial<Record<string, Report>> = {
           name: "Open AEP projects",
           id: "open-aep-projects",
           values: ["verified", "missing", "partial"],
-          note: "EffectCraft can import .aep and .aepx files. Unsupported layers or effects can block the import. For HyperFrames, render the footage first or rebuild the animation in HTML.",
+          note: "EffectCraft can import .aep and .aepx files. Review any listed changes before choosing Import Anyway. For HyperFrames, render the footage first or rebuild the animation in HTML.",
           sources: [
             "https://helpx.adobe.com/after-effects/desktop/work-with-projects/after-effects-projects/projects.html",
             "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/cli/src/utils/project.ts#L46-L72",
-            "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/engine/src/cmd/file.rs#L454-L475",
+            "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/ui-egui/src/panels/aep_losses.rs#L1-L9",
           ],
         },
         {
@@ -491,12 +491,12 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "MP4 rendering",
           id: "mp4-rendering",
-          values: ["verified", "verified", "verified"],
-          note: "HyperFrames renders an HTML composition to MP4. EffectCraft also offers ProRes 4444 with alpha for an overlay.",
+          values: ["verified", "unknown", "verified"],
+          note: "The HyperFrames command-line tool produced an MP4. We haven’t verified movie export from HyperFrames Studio in the Store. EffectCraft offers H.264 for MP4 and ProRes 4444 for transparent overlays.",
           sources: [
             "https://helpx.adobe.com/after-effects/desktop/render-and-export/export-h-264-from-the-after-effects/exporting-h264-from-the-after-effects-render-queue.html",
-            "https://github.com/heygen-com/hyperframes",
-            "https://github.com/storytold/effectcraft",
+            "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/cli/src/server/studioServer.ts#L1228-L1242",
+            "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/project/src/render_queue.rs#L518-L522",
           ],
         },
       ],
@@ -2876,10 +2876,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Batch rename",
           id: "batch-rename",
           values: ["verified", "verified"],
-          note: "Both rename groups of files. Finder can replace matching text across the selection.",
+          note: "In Finder, select the photos and choose Rename → Replace Text. In RustyFiles, Bulk rename previews each new name and disables Apply when it detects a conflict.",
           sources: [
-            "https://support.apple.com/guide/mac-help/rename-files-folders-and-disks-on-mac-mchlp1144/27/mac/27",
-            "https://github.com/gelenmedya/rustyfiles/tree/v1.3.0#readme",
+            "https://support.apple.com/guide/mac-help/rename-files-folders-and-disks-on-mac-mchlp1144/mac",
+            "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/BulkRename.swift#L196-L208",
           ],
         },
         {
@@ -3640,7 +3640,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Locked folder",
           id: "locked-folder",
           values: ["verified", "verified"],
-          note: "Google uses your device lock or account password. Immich uses a PIN for temporary access.",
+          note: "Google uses your device lock or account password. Immich uses a PIN. While the folder is unlocked, its photos can appear in search. Choose Lock to hide them again.",
           sources: [
             "https://support.google.com/photos/answer/10694388?hl=en",
             "https://docs.immich.app/features/locked-folder",
@@ -3805,28 +3805,28 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       timing: {
-        kind: "diagnostic",
+        kind: "web-first",
         apps: ["Google Sheets", "Univer Sheets", "Univer Sheets Core"],
       },
-      metric: "Spreadsheet navigation in Google Sheets and the Univer demo",
+      metric: "Selecting cells in Google Sheets and Univer Sheets",
       scope:
-        "Google Sheets and the official Univer Sheets preset demo each took **about 30 ms** to jump to E28 or select 30 cells in one column. We didn’t record the demo build or test the Store edition on these tasks, so we left them ungraded.",
+        "Google Sheets moved to A28 in **13.65 ms** and the local Store build of Univer Sheets took **23.8 ms**. Selecting 30 names took about 25 ms in Google Sheets and 22 ms in Univer. These small differences cover selection only.",
       summary:
-        "Google Sheets and Univer Sheets Core **produced the same eight totals** after filling one SUM formula down the column.",
+        "Both editors selected **the same 30 names in order**. In a separate formula check, Google Sheets and Univer Sheets Core produced the same eight totals.",
       method:
-        "December 20, 2026 · Shared M5 Pro · Chromium 153.0.8010.12. We used the same 186 fields and alternated six pairs after warmup. From A1, we clicked the name box, typed E28 and pressed Enter. From A2, we pressed Command-Shift-Down to select A2 through A31. Timing began with the click or shortcut. We checked the address and focus for two frames, verified the contents and counted 30 cells in the range. Separate formula tests follow. December 19, 2026 · Google Sheets in Chrome on an M4 and Univer Sheets Core 1.6.3 on an M5 Pro. Both tests started with a paste. Sheets copied 54 cells for verification, while Univer read the totals directly. Different machines, scripted delays and background load rule out comparing these formula times. We didn’t test workbook import or export. On December 20, six additional pairs in Univer Sheets 1.6.3 on an M2 Pro timed a scripted paste and a formula update until the canvas received the expected values. Totals rose by 80 on all 12 sheets. In a separate test on the shared M5 Pro, Univer ran alongside an audio editor. We verified pasted cells, formula results and undo at both table sizes.",
+        "December 21, 2026 · M4 Max · Chrome 159.0.8154.113. We opened Google’s public class list in view-only mode and loaded the same 186 cells in the Store build of Univer Sheets 1.6.3 in Chrome. After warmup we alternated six pairs per task. From A1 we timed Enter after typing A28 in the name box. From A2 we timed Command-Shift-Down. We stopped after two frames with the expected address and grid focus, then checked the highlighted rows and copied text. All 24 checks passed. Separate formula tests follow. December 19, 2026 · Google Sheets in Chrome on an M4 and Univer Sheets Core 1.6.3 on an M5 Pro. Both tests started with a paste. Sheets copied 54 cells for verification, while Univer read the totals directly. Different machines, scripted delays and background load rule out comparing these formula times. We didn’t test workbook import or export. On December 20, six additional pairs in Univer Sheets 1.6.3 on an M2 Pro timed a scripted paste and a formula update until the canvas received the expected values. Totals rose by 80 on all 12 sheets. In a separate test on the shared M5 Pro, Univer ran alongside an audio editor. We verified pasted cells, formula results and undo at both table sizes.",
       source: "office/README.md",
       runs: [
         {
           app: "Google Sheets",
           tasks: [
             {
-              task: "Go to cell E28",
-              ms: [25.7, 37.7, 33.4, 27.1, 32.6, 27.7],
+              task: "Go to cell A28",
+              ms: [11.3, 13.6, 14.2, 13.3, 13.7, 18],
             },
             {
               task: "Select A2 through A31",
-              ms: [30.4, 28.2, 22.2, 29.3, 34.5, 34.3],
+              ms: [26.2, 23.1, 24.2, 28, 19.9, 25.3],
             },
             {
               task: "Paste, fill eight totals and verify 54 copied cells",
@@ -3838,10 +3838,10 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "Univer Sheets",
           tasks: [
-            { task: "Go to cell E28", ms: [32.7, 37, 26.6, 35.2, 29.4, 28] },
+            { task: "Go to cell A28", ms: [32.1, 18, 23.5, 24.1, 18.6, 33.1] },
             {
               task: "Select A2 through A31",
-              ms: [17.7, 30.1, 31.5, 32.3, 25.7, 27.4],
+              ms: [28.7, 28.3, 20.3, 19.3, 17.1, 24.4],
             },
           ],
         },
@@ -6513,30 +6513,30 @@ const reports: Partial<Record<string, Report>> = {
           name: "Publish SBSAR",
           id: "publish-sbsar",
           values: ["verified", "missing"],
-          note: "Designer publishes SBSAR packages. MaterialCraft offers MCMAT for TextureCraft. Our browser trial produced no download.",
+          note: "Designer publishes SBSAR packages. MaterialCraft’s Export material command offers MCMAT, a different format. We haven’t verified the MCMAT download.",
           sources: [
             "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",
-            "https://github.com/storytold/materialcraft/blob/c913d46dd0d04061be13b885212dc366e6a89123/crates/ui-egui/src/export/mod.rs#L260-L273",
+            "https://github.com/storytold/materialcraft/blob/c913d46dd0d04061be13b885212dc366e6a89123/crates/ui-egui/src/export/mod.rs#L372-L380",
           ],
         },
         {
           name: "Edit SBS projects",
           id: "edit-sbs-projects",
           values: ["verified", "partial"],
-          note: "MaterialCraft opens and saves SBS files, but the team has yet to establish compatibility across arbitrary graphs.",
+          note: "MaterialCraft can open SBS projects and offers a ZIP with the graph and its resources. Check that your nodes and images survive the transfer.",
           sources: [
             "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",
-            "https://github.com/storytold/materialcraft#readme",
+            "https://github.com/storytold/materialcraft/blob/c913d46dd0d04061be13b885212dc366e6a89123/crates/ui-egui/src/web_files/package_save.rs#L71-L113",
           ],
         },
         {
-          name: "Exposed controls",
+          name: "Adjust controls in the painting app",
           id: "exposed-controls",
-          values: ["verified", "verified"],
-          note: "Designer exposes controls to Substance apps. MaterialCraft keeps sliders and colors editable in TextureCraft.",
+          values: ["verified", "missing"],
+          note: "An artist can adjust the controls published from Designer in Substance Painter. Store TextureCraft can’t apply a MaterialCraft .mcmat file or change its sliders and colors.",
           sources: [
             "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/manage-parameters/exposing-a-parameter",
-            "https://github.com/storytold/materialcraft#readme",
+            "https://github.com/storytold/texturecraft/blob/ba453860ff28cca2a571b95cebbe19753a8713e5/crates/engine/src/link_cmds/link_job.rs#L352-L357",
           ],
         },
         {

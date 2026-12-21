@@ -121,7 +121,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Adjust a finish",
-        "Edit the material’s exposed controls from MaterialCraft",
+        "Change wear in the original MaterialCraft graph. Store TextureCraft can’t adjust its sliders",
         "Adjust the material on a fill layer",
       ],
       [
@@ -146,7 +146,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Let an artist adjust wear",
-        "Send a material with live controls to TextureCraft as .mcmat",
+        "Share the editable graph so the artist can adjust wear in MaterialCraft",
         "Expose the wear control and publish an SBSAR for a compatible app",
       ],
     ],
