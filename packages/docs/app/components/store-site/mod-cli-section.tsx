@@ -19,7 +19,7 @@ import { useStorePath } from "./store-site-flag";
 
 import "./mod-cli-section.css";
 
-const install = "npx skills add BuilderIO/agent-native@an-mod";
+const install = "npx an-mod skills install";
 const examples = [
   { repo: "t3", id: "simple-sidebar" },
   { repo: "opencode", id: "opencode-diff-bookmarks" },

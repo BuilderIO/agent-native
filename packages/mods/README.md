@@ -2,12 +2,12 @@
 
 Find source mods, inspect their patches and apply them on a review branch. Requires Node 22.18+, Git and a Git author identity. No Desktop installation or account is needed. Apps can have their own setup requirements.
 
-## Install the skill
+## Install the skills
 
 Run this once in your project and choose your coding agent.
 
 ```bash
-npx skills add BuilderIO/agent-native@an-mod
+npx an-mod skills install
 ```
 
 In your agent, ask for a personal copy of T3 Code with pinned chats that stay in place.
@@ -120,12 +120,6 @@ Run `init my-mod` after editing tracked files. Review `diff --base HEAD`, finish
 ## Companion skills
 
 Run `npx an-mod skills install` to copy the bundled skills with [Vercel's installer](https://skills.sh/docs/cli). Pass `--agent claude-code` to choose an agent, `--global` for a user-wide install, or `--yes` to skip confirmation. Run the command again to refresh the bundled copies.
-
-To install directly from GitHub, select the skills you want.
-
-```sh
-npx skills add BuilderIO/agent-native --skill an-mod an-install an-mod-add an-mod-search an-mod-publish
-```
 
 In an agent that supports slash commands, such as [Claude Code](https://code.claude.com/docs/en/skills), try one of these requests.
 
