@@ -587,6 +587,7 @@ export default function Root() {
   );
   useEffect(() => {
     if (
+      !import.meta.env.SSR &&
       import.meta.env.PROD &&
       import.meta.env.VITE_SITE_POSTHOG_TOKEN &&
       location.origin === SITE_URL
