@@ -143,6 +143,18 @@ export const artsQuestions: Record<string, Question[]> = {
       "https://github.com/tangency-labs/solidcraft/blob/dd93d97dabb9425838c3523bcd2a2a827ea37c09/docs/step-import.md#L34-L76",
     ],
     [
+      "Why is my STL the wrong size in the slicer?",
+      "**Import it in millimeters at 100% scale.** SolidCraft writes millimeter coordinates, but STL leaves the units unspecified. Check a known dimension before slicing. A one-inch feature should measure 25.4 mm. Higher mesh quality makes curves smoother without changing the scale.",
+      "How SolidCraft writes STL coordinates",
+      "https://github.com/tangency-labs/solidcraft/blob/dd93d97dabb9425838c3523bcd2a2a827ea37c09/crates/io/src/lib.rs#L1440-L1459",
+    ],
+    [
+      "Why are parts missing from a SolidCraft export?",
+      "**Read the export warning and check for skipped bodies.** STEP leaves out mesh bodies. If every body is a mesh, the export stops. When you export STL or 3MF, SolidCraft can save some bodies even if others fail. Reopen the file and compare the parts with the original design.",
+      "How SolidCraft handles mesh bodies in STEP exports",
+      "https://github.com/tangency-labs/solidcraft/blob/dd93d97dabb9425838c3523bcd2a2a827ea37c09/crates/io/src/lib.rs#L1739-L1772",
+    ],
+    [
       "What does a sheet-metal shop need from SolidCraft?",
       "**A flat pattern as DXF, plus a dimensioned drawing of the folded part.** Ask whether the shop wants bend lines included, and let it confirm the finished dimensions from the drawing before cutting.",
       "SolidCraft sheet metal and drawing tools",
@@ -188,9 +200,9 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Why does the entire case look metallic in my game engine?",
-      "**Check which channel the engine reads for metalness.** Compare it with the channel assigned to metallic areas in TextureCraft’s export template, then repack the maps if they differ.",
-      "TextureCraft export presets and channel packing",
-      "https://github.com/storytold/texturecraft#readme",
+      "**Check the metallic channel.** TextureCraft’s Unreal Engine (Packed) preset puts occlusion in red, roughness in green and metallic in blue. Unity’s metallic presets put metallic in red and smoothness in alpha. Keep the alpha channel. HDRP reads occlusion from green, while Standard and URP use a separate map.",
+      "TextureCraft’s Unreal and Unity export presets",
+      "https://github.com/storytold/texturecraft/blob/ba453860ff28cca2a571b95cebbe19753a8713e5/crates/formats/src/presets.rs#L101-L208",
     ],
     [
       "Will pen pressure work in TextureCraft on my Mac?",
@@ -309,6 +321,12 @@ export const artsQuestions: Record<string, Question[]> = {
       "https://ghostty.org/docs/features/shell-integration",
     ],
     [
+      "How do I find a failed test that scrolled out of view on Mac?",
+      "**Press ⌘F and type the test name.** In Ghostty, press Return to jump to the highlighted match in the terminal history. In Warp, Find searches the current pane. Leave the block filter off to search across commands.",
+      "How Ghostty navigates search results",
+      "https://github.com/ghostty-org/ghostty/blob/v1.4.0/macos/Sources/Ghostty/Surface%20View/SurfaceView.swift#L354-L382",
+    ],
+    [
       "Why do new Ghostty tabs open in my home folder?",
       "**Check that shell integration is enabled for the shell in the new tab.** Ghostty uses it to track the current folder so new tabs can open where you left off.",
       "How Ghostty tracks working directories",
@@ -321,10 +339,10 @@ export const artsQuestions: Record<string, Question[]> = {
       "https://ghostty.org/docs/config/keybind/reference",
     ],
     [
-      "Can I copy a command and its output together in Warp?",
-      "**Copy the block.** Warp groups each command with its output, so you can grab a failed test even after a long build has scrolled past.",
-      "Warp terminal blocks",
-      "https://docs.warp.dev/terminal/blocks/",
+      "Can I copy the output of an earlier Warp command without the command itself?",
+      "**Right-click the failed command’s block and choose Copy output.** You’ll get the error along with any other output from that command. To include the command in a bug report, choose the option to copy both.",
+      "Warp’s block actions",
+      "https://docs.warp.dev/terminal/blocks/block-actions/",
     ],
     [
       "Can I ask about just the error I selected in Ghostty?",
@@ -442,6 +460,12 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
   ],
   lucidchart: [
+    [
+      "How do I bring a diagram back into view after panning?",
+      "**Choose Reset view in Mermaid Live Editor.** In Graphviz Online, click RESET between the zoom buttons at the bottom right. Both controls recenter the drawing without changing its connections. Check the outermost labels before taking a screenshot.",
+      "Mermaid Live Editor’s view controls",
+      "https://github.com/mermaid-js/mermaid-live-editor/blob/2353aa0322e1ad236aa287ac78e38d0f3c2b770d/src/lib/components/PanZoomToolbar.svelte#L48-L50",
+    ],
     [
       "Will links in my Lucidchart diagram still work after a Visio export?",
       "**Web links survive the export.** Visio won’t keep links to pages or layers, and Lucid lists document and email actions as unsupported too. Keep the Lucidchart original if readers click through several pages to follow a process.",

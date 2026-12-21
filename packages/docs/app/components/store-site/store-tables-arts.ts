@@ -81,7 +81,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Send revisions back",
-        "Save a separate DXF and have the recipient check dimensions and linked drawings",
+        "Reopen the DXF copy. Check linked drawings and measure from two edges to the center of each hole",
         "Package the DWG and its references with eTransmit",
       ],
     ],
@@ -101,7 +101,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Hand off a part",
-        "Export STEP for a shop that needs the finished shape",
+        "Export STEP for machined solids. Check that every intended body appears in the file",
         "Send the native part file if the next designer needs the sketch history",
       ],
     ],
@@ -197,7 +197,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       [
         "Copy one failure",
         "With shell integration, hold ⌘ and triple-click the output, then press ⌘C",
-        "Copy the block containing the command and its output",
+        "Right-click the block to copy the output alone or include the command",
       ],
       [
         "Get help with an error",
