@@ -379,11 +379,33 @@ it("keeps additional tasks outside a matched comparison and withholds invalid me
   expect(separate.textContent).not.toContain("Excalidraw");
 });
 
+it("grades the two Mac file commands separately from the earlier copy check", () => {
+  const data = storeFieldwork("en-US", "finder");
+  assert.isDefined(data?.grid);
+  assert.isDefined(data.trial);
+  const apps = data.grid.apps;
+  expect(matchedTasks(apps, data.trial).map((row) => row.values)).toEqual([
+    [expect.closeTo(384.83, 2), expect.closeTo(355.01, 2)],
+    [expect.closeTo(373.83, 2), expect.closeTo(356, 2)],
+  ]);
+  expect(
+    data.trial.runs.map((run) => run.tasks.map((task) => task.ms.length)),
+  ).toEqual([
+    [4, 4],
+    [4, 4],
+  ]);
+  expect(speedRatios(apps, data.trial, "finder")).toEqual([
+    expect.closeTo(1.067, 3),
+    1,
+  ]);
+});
+
 it("links untimed checks to their evidence without implying a speed result", () => {
-  const trial = storeFieldwork("en-US", "finder")?.trial;
+  // oracle-change: Finder now has paired trials. The standalone ComfyUI check remains untimed.
+  const trial = storeFieldwork("en-US", "midjourney")?.trial;
   assert.isDefined(trial);
   const view = render(
-    <WorkflowTrial names={["Finder", "RustyFiles"]} trial={trial} />,
+    <WorkflowTrial names={["Midjourney", "ComfyUI"]} trial={trial} />,
   );
   // oracle-change: Checks without timings retain their result and evidence link inline.
   expect(view.queryByRole("figure")).toBeNull();
