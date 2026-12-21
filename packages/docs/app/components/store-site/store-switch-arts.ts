@@ -14,14 +14,14 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       {
         title: "What can you send back?", // i18n-ignore: English editorial edition only.
         detail:
-          "Send an IDML file if the next designer needs to keep editing. Try a spread with linked text frames and a placed photo first. Reopen it in InDesign and compare page breaks with a PDF of the original.",
+          "Try one spread with linked text frames and a photo. Export IDML, reopen it in InDesign and compare page breaks with a PDF of the original. Copy editorial notes separately. They disappear on export.",
         label: "DesignCraft’s layout limitations", // i18n-ignore: English editorial edition only.
         url: "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/docs/gaps.md#L42-L76",
       },
       {
         title: "Keep the linked artwork", // i18n-ignore: English editorial edition only.
         detail:
-          "An INDD file can show a photo preview even when the original is missing. Package the artwork with the document and run Preflight in InDesign before printing.",
+          "Package the linked artwork in InDesign before moving the document. Relink any missing photos in DesignCraft. After the return trip, run Preflight in InDesign before printing.",
         label: "Adobe’s packaging instructions", // i18n-ignore: English editorial edition only.
         url: "https://helpx.adobe.com/indesign/desktop/print/preflight/package-files-for-output.html",
       },

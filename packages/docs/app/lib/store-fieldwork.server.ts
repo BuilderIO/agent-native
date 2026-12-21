@@ -239,10 +239,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Searchable scans",
           id: "searchable-scans",
           values: ["verified", "verified"],
-          note: "PdfCraft can recognize a page range or turn a folder of scans into searchable copies.",
+          note: "PdfCraft can recognize a range of pages in one PDF. For a batch, select individual PDFs. Each searchable copy downloads separately.",
           sources: [
             "https://www.adobe.com/acrobat/online/ocr-pdf.html",
-            "https://github.com/storytold/pdfcraft#readme",
+            "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/crates/ui-egui/src/workflows/ocr_web.rs#L444-L519",
           ],
         },
         {
@@ -4116,7 +4116,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "IDML exchange",
           id: "idml-exchange",
           values: ["verified", "verified"],
-          note: "Both open and export IDML. DesignCraft drops editorial notes on export and turns endnotes into ordinary text.",
+          note: "Both editors open and export IDML. DesignCraft keeps endnote text and numbers, but the numbers won’t update if you insert another note. Save editorial notes separately before exporting.",
           sources: [
             "https://helpx.adobe.com/indesign/desktop/get-started/system-and-product-info/supported-file-formats.html",
             "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/crates/idml/src/export/story.rs#L425-L446",
@@ -4126,10 +4126,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Open INDD files",
           id: "open-indd-files",
           values: ["verified", "verified"],
-          note: "DesignCraft’s built-in converter opens INDD documents and INDT templates. Keep the original because you can’t save changes back to INDD.",
+          note: "DesignCraft converts INDD documents and INDT templates to IDML as it opens them. Check conversion warnings. If a file won’t open, export IDML from InDesign and try that copy.",
           sources: [
             "https://helpx.adobe.com/indesign/desktop/get-started/system-and-product-info/supported-file-formats.html",
-            "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/apps/designcraft-web/src/web.rs#L7-L11",
+            "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/crates/engine/src/cmd/interchange.rs#L485-L558",
           ],
         },
         {

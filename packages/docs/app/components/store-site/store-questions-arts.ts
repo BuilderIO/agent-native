@@ -16,13 +16,13 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I send an edited INDD file back to an InDesign user?",
-      "**DesignCraft imports INDD but exports editable layouts as IDML.** Reopen the IDML in InDesign and check the page breaks against a PDF of the original. If the client requires INDD, keep InDesign for the handoff.",
-      "DesignCraft file formats",
-      "https://github.com/storytold/designcraft#readme",
+      "**DesignCraft can’t save back to INDD.** Send an editable IDML file instead. If the client needs INDD, reopen the IDML in InDesign, check the layout and save a new INDD file. Keep the original.",
+      "DesignCraft’s IDML export",
+      "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/crates/ui-egui/src/menus/export.rs#L78-L95",
     ],
     [
       "Why can I see a photo in DesignCraft if its link is missing?",
-      "**An INDD file can contain a photo preview.** DesignCraft’s web editor can’t automatically load linked images or fonts from nearby folders. Keep the packaged originals and check the links in InDesign before printing.",
+      "**The photo may be a preview.** The Store edition won’t automatically find artwork or fonts beside the document. Relink the original photos in DesignCraft and check the fonts before exporting. Keep the artwork with the IDML in case any images still depend on external files.",
       "How DesignCraft loads linked files",
       "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/crates/engine/src/cmd/interchange.rs#L182-L205",
     ],

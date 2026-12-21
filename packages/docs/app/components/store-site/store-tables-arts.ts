@@ -11,7 +11,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Return an editable file",
-        "Export IDML and check page breaks in InDesign",
+        "Export IDML and check page breaks and endnote numbering in InDesign",
         "Send the original INDD with its linked artwork",
       ],
       [
