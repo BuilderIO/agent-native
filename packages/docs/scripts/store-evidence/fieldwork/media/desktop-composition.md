@@ -8,11 +8,11 @@ These results apply only to the signed Mac releases. Both apps used the same inp
 
 ## Accepted observations in milliseconds
 
-| Mac app | Task | Paired rounds in order |
-| --- | --- | --- |
-| Adobe After Effects | Step forward one frame | 90.352, 52.994, 67.424, 62.057, 539.933, 86.061 |
-| Adobe After Effects | Jump to the final frame | 70.560, 62.623, 71.115, 62.773, 64.184, 69.440 |
-| EffectCraft | Step forward one frame | 38.558, 45.380, 59.747, 35.217, 37.556, 41.304 |
-| EffectCraft | Jump to the final frame | 47.788, 60.433, 57.104, 38.773, 67.537, 54.805 |
+| Mac app             | Task                    | Paired rounds in order                          |
+| ------------------- | ----------------------- | ----------------------------------------------- |
+| Adobe After Effects | Step forward one frame  | 90.352, 52.994, 67.424, 62.057, 539.933, 86.061 |
+| Adobe After Effects | Jump to the final frame | 70.560, 62.623, 71.115, 62.773, 64.184, 69.440  |
+| EffectCraft         | Step forward one frame  | 38.558, 45.380, 59.747, 35.217, 37.556, 41.304  |
+| EffectCraft         | Jump to the final frame | 47.788, 60.433, 57.104, 38.773, 67.537, 54.805  |
 
 EffectCraft reached the next frame sooner in six of six pairs and the last frame sooner in five. This simple composition had one video layer and no effects. Complex previews and exports may behave differently.

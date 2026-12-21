@@ -8,11 +8,11 @@ These results apply only to the signed Mac releases. Both apps used the same inp
 
 ## Accepted observations in milliseconds
 
-| Mac app | Task | Paired rounds in order |
-| --- | --- | --- |
-| Adobe Lightroom | Rate a photo three stars | 43.374, 46.125, 79.456 |
-| Adobe Lightroom | Flag the photo as a pick | 42.241, 53.461, 46.949, 42.422, 46.617 |
-| LightCraft | Rate a photo three stars | 44.330, 38.511, 52.566 |
-| LightCraft | Flag the photo as a pick | 58.034, 41.382, 295.406, 45.352, 45.485 |
+| Mac app         | Task                     | Paired rounds in order                  |
+| --------------- | ------------------------ | --------------------------------------- |
+| Adobe Lightroom | Rate a photo three stars | 43.374, 46.125, 79.456                  |
+| Adobe Lightroom | Flag the photo as a pick | 42.241, 53.461, 46.949, 42.422, 46.617  |
+| LightCraft      | Rate a photo three stars | 44.330, 38.511, 52.566                  |
+| LightCraft      | Flag the photo as a pick | 58.034, 41.382, 295.406, 45.352, 45.485 |
 
 The median gaps were under 2 ms. Lightroom went first in every retained rating pair, so the small difference is inconclusive. We checked toolbar feedback only.

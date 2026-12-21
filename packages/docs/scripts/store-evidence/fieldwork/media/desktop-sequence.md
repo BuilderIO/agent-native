@@ -8,11 +8,11 @@ These results apply only to the signed Mac releases. Both apps used the same inp
 
 ## Accepted observations in milliseconds
 
-| Mac app | Task | Paired rounds in order |
-| --- | --- | --- |
-| Premiere Pro | Step forward one frame | 44.564, 39.504, 34.428, 59.869, 38.389 |
+| Mac app      | Task                                        | Paired rounds in order                           |
+| ------------ | ------------------------------------------- | ------------------------------------------------ |
+| Premiere Pro | Step forward one frame                      | 44.564, 39.504, 34.428, 59.869, 38.389           |
 | Premiere Pro | Return to the first frame at full sharpness | 1079.933, 1059.191, 1095.208, 1075.689, 1073.112 |
-| FilmCraft | Step forward one frame | 43.324, 36.118, 59.969, 305.901, 40.285 |
-| FilmCraft | Return to the first frame at full sharpness | 44.029, 39.557, 43.285, 40.571, 53.652 |
+| FilmCraft    | Step forward one frame                      | 43.324, 36.118, 59.969, 305.901, 40.285          |
+| FilmCraft    | Return to the first frame at full sharpness | 44.029, 39.557, 43.285, 40.571, 53.652           |
 
 Premiere Pro showed a softer first frame before it finished drawing. In three pairs where we could verify that earlier image, the correct frame was visible in about 47 ms in Premiere Pro and 43 ms in FilmCraft. The full second in the table measures the wait for final sharpness.
