@@ -435,6 +435,12 @@ export const artsQuestions: Record<string, Question[]> = {
   ],
   arc: [
     [
+      "Can I still sign in to Arc or move to Dia?",
+      "**Arc closes on December 22, 2026.** The Browser Company stopped accepting new accounts. If Arc still opens, export your data or import your setup into Dia before the shutdown. To move to Zen instead, keep the original Arc profile on your computer.",
+      "Arc shutdown dates and migration options",
+      "https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect",
+    ],
+    [
       "Can I import Arc Data Export.md directly into Zen?",
       "**Zen needs the local Arc profile for automatic import.** On Mac, go to Settings → General → Import Data, choose Arc, select a profile and choose Spaces and pinned tabs. If you only have the Markdown file, open it in a text editor and pin the links you want in each Zen workspace.",
       "How Zen finds Arc profiles",
