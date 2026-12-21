@@ -9,10 +9,10 @@ export const artsQuestions: Record<string, Question[]> = {
       "https://helpx.adobe.com/indesign/desktop/print/preflight/package-files-for-output.html",
     ],
     [
-      "Can I send a printer a PDF straight from DesignCraft?",
-      "**Ask the printer to check a sample first.** DesignCraft lists PDF/X-4 export. Confirm the shop’s bleed and color requirements and have it preflight the exported file before you send the full job.",
-      "DesignCraft’s export formats",
-      "https://github.com/storytold/designcraft#readme",
+      "How do I include bleed in a PDF for the printer?",
+      "Choose **File → Export PDF** and select the preset your printer requests. Under **Marks and Bleeds**, check **Include document bleed**. Bleed Marks only show where the bleed ends. Make sure the artwork extends past the trim edge, then ask the printer to preflight a sample.",
+      "DesignCraft’s bleed and PDF standard settings",
+      "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/crates/ui-egui/src/dialogs.rs#L1075-L1092",
     ],
     [
       "Can I send an edited INDD file back to an InDesign user?",

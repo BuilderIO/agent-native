@@ -279,10 +279,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Trusted timestamps",
           id: "trusted-timestamps",
           values: ["verified", "missing"],
-          note: "PdfCraft supports basic digital signatures but cannot request a timestamp from a server.",
+          note: "PdfCraft lists Digitally sign separately from Timestamp. Timestamp is unavailable. We haven’t verified saving a certificate-signed PDF in the Store edition.",
           sources: [
             "https://helpx.adobe.com/acrobat/desktop/e-sign-documents/fill-sign-documents/add-time-stamps.html",
-            "https://github.com/storytold/pdfcraft/blob/main/docs/gaps.md",
+            "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/crates/engine/src/catalog.rs#L383-L398",
           ],
         },
         {
@@ -4136,10 +4136,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Print PDF export",
           id: "print-pdf-export",
           values: ["verified", "verified"],
-          note: "DesignCraft offers PDF/X-4 for printers that accept it.",
+          note: "If the printer asks for PDF/X-4, choose that preset in DesignCraft. Commercial Printing adds crop and bleed marks but leaves the PDF standard set to None.",
           sources: [
             "https://helpx.adobe.com/indesign/desktop/print/print-production-and-file-creation/produce-print-ready-pdf-files.html",
-            "https://github.com/storytold/designcraft#readme",
+            "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/crates/ui-egui/src/dialogs.rs#L1001-L1016",
           ],
         },
         {

@@ -69,7 +69,7 @@ export const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Do I need Acrobat for a timestamped signature?",
-      "If the recipient requires a **trusted server timestamp**, keep Acrobat for that step. PdfCraft can sign a document but cannot request that timestamp.",
+      "If the recipient requires a **trusted server timestamp**, keep Acrobat for that step and configure a timestamp server. Adding a visible signature or typing a date in PdfCraft won’t meet that requirement.",
       "Signature support",
       "#matrix-trusted-timestamps",
     ],
