@@ -26,7 +26,21 @@ The table gives each paired round in milliseconds. Use the draft procedure below
 
 The Node clock included automation and checks. Startup, initial page load, data entry, outgoing navigation and screenshots were outside the timers. All 32 checks passed. We kept every measured pair after the pilot. Background load was uncontrolled.
 
-Chrome finished Find first in all eight pairs. For the form, Chrome finished first in six pairs, but Brave’s median was 0.613 ms lower. The median of each browser’s eight times and the count of individual wins answer different questions. These offline tests cannot predict general browsing speed.
+## Which browser finished first?
+
+Compare the two times in each row before counting wins. For the last column, take each browser’s median separately, then subtract the smaller median from the larger one.
+
+| Task                | Chrome first | Brave first | Lower median and difference |
+| ------------------- | -----------: | ----------: | --------------------------- |
+| Open the record     |            7 |           1 | Chrome by 7.32 ms           |
+| Download the file   |            2 |           6 | Brave by 0.58 ms            |
+| Return to the draft |            5 |           3 | Chrome by 1.40 ms           |
+| Find the record     |            8 |           0 | Chrome by 12.51 ms          |
+| Restore the form    |            6 |           2 | Brave by 0.61 ms            |
+
+In the fresh profiles, Chrome finished Find first in all four Chrome-first pairs and all four Brave-first pairs. Chrome restored the form first three times in each group. Chrome’s two middle restore times came from pairs 5 and 7, while Brave’s came from pairs 4 and 5. That gives Brave a lower median even though Chrome won more pairs.
+
+The first three tasks used two rounds per profile. The retained table doesn’t identify each profile or which browser ran first, so we only split the last two tasks by browser order. The local download included checking the filename and bytes. These tests cannot predict general browsing speed.
 
 ## Earlier browser series and Syncthing trials
 

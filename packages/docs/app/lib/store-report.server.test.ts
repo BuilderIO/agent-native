@@ -75,12 +75,14 @@ it("covers every guide once, including unverified cells and the four pilot matri
     // oracle-change: AppFlowy exports an individual document as Markdown without a mod.
     // oracle-change: Five Immich features require external access or machine learning. Store StackEdit lacks shared editing in the Notion comparison.
     // oracle-change: Free Excalidraw shares a snapshot but has no viewer role in live rooms.
-    supported: 338,
+    // oracle-change: Store openDAW blocks both microphone and hardware MIDI input.
+    supported: 336,
     // oracle-change: CADCraft rejects DWG. FilmCraft includes the H.264 fix but lacks speech recognition in three guides. Store SoundCraft lacks microphone input.
     // oracle-change: Store NoteCraft’s file picker cannot select a OneNote section for import.
     // oracle-change: Store drawDB lacks live coediting. Only Lucidchart includes it in the original checklist.
     partial: 58,
-    missing: 84,
+    // oracle-change: Importing existing audio and MIDI files does not enable either input.
+    missing: 86,
     unknown: 0,
   });
 });
@@ -237,7 +239,19 @@ it("requires one alternative to cover the whole checklist and separates uncertai
       missing: 5,
     },
   );
-  expect(outcomes).toEqual({ covered: 16, compromise: 40, unclear: 0 });
+  // oracle-change: Neither Store alternative covers Live’s microphone recording.
+  expect(comparisons.find((row) => row.slug === "ableton-live")?.outcome).toBe(
+    "compromise",
+  );
+  const live = storeFieldwork("en-US", "ableton-live")?.grid;
+  expect(live?.apps).toEqual(["Ableton Live", "openDAW", "Helio"]);
+  expect(
+    live?.rows.find((row) => row.id === "microphone-recording")?.values,
+  ).toEqual(["verified", "missing", "missing"]);
+  expect(
+    live?.rows.find((row) => row.id === "midi-performance-capture")?.values,
+  ).toEqual(["verified", "missing", "verified"]);
+  expect(outcomes).toEqual({ covered: 15, compromise: 41, unclear: 0 });
   expect(
     comparisons
       .filter((c) => c.outcome === "unclear")

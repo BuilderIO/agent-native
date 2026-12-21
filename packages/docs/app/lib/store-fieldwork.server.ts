@@ -97,22 +97,22 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Microphone recording",
           id: "microphone-recording",
-          values: ["verified", "verified", "missing"],
-          note: "Helio records MIDI from a keyboard. To record a vocal through a microphone, use Live or openDAW.",
+          values: ["verified", "missing", "missing"],
+          note: "Record vocals in Live. The Store edition of openDAW blocks microphone access, so import a recorded WAV. Helio records MIDI from a keyboard.",
           sources: [
             "https://www.ableton.com/en/live/compare-editions/",
-            "https://opendaw.org/",
+            "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
             "https://github.com/helio-fm/helio-sequencer/blob/3.18/Docs/getting-started.md",
           ],
         },
         {
-          name: "MIDI performance capture",
+          name: "Record a MIDI keyboard",
           id: "midi-performance-capture",
-          values: ["verified", "verified", "verified"],
-          note: "Helio can record a keyboard performance with F12. In openDAW you can capture MIDI alongside live audio.",
+          values: ["verified", "missing", "verified"],
+          note: "To record a MIDI keyboard, use Live or press F12 in Helio. The Store edition of openDAW blocks hardware MIDI. You can still import a MIDI file and edit the notes.",
           sources: [
             "https://www.ableton.com/en/live/compare-editions/",
-            "https://opendaw.org/",
+            "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
             "https://docs.helio.fm/print.html",
           ],
         },
@@ -1636,10 +1636,10 @@ const reports: Partial<Record<string, Report>> = {
     trial: {
       timing: { kind: "cli", apps: ["Claude Code", "OpenCode"] },
       scope:
-        "We measured command-line tasks from launch to exit. Both clients received the same scripted instructions. No AI model ran. We haven’t measured typing latency in either desktop app.",
+        "We timed the command-line tools from launch to exit. Both received the same prompts and followed scripted tool calls. No AI model ran. These results don’t measure the OpenCode web app in the Store.",
       metric: "Scripted CLI speed",
       summary:
-        "Both clients **returned the right release tag and applied the same one-line fix** in every measured round. OpenCode also requested a title on each run.",
+        "Both clients **returned the right release tag and applied the same one-line fix** in every measured round. OpenCode made one extra request for a title on each run. We couldn’t isolate how much time it added.",
       method:
         "December 20, 2026 · M4 Max · Claude Code 2.1.353 in bare mode and OpenCode 1.19.6. Six pairs per task after warmup, alternating which client ran first. We timed each fresh process from launch to exit. File checks ran afterward. The clients used different local protocols and startup paths. This test cannot predict the speed or quality of a model’s answers.",
       source: "dev/README.md",
@@ -2991,10 +2991,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Search across accounts",
           id: "search-across-accounts",
           values: ["unknown", "verified"],
-          note: "In Gmail on the web, switch accounts to search a second inbox. In Agent-Native Mail, you can ask for results from both accounts in one search.",
+          note: "Gmail’s Multiple inboxes setting groups mail by search criteria. We couldn’t verify one web search across two accounts. Search each separately. In Agent-Native Mail, select both inboxes under Accounts and search once. If one account fails to respond, the results may be incomplete.",
           sources: [
-            "https://support.google.com/accounts/answer/1721977?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+            "https://support.google.com/mail/answer/9694882?hl=en",
+            "https://github.com/BuilderIO/agent-native/blob/ba8ae9568069da3ef9a730ed445c408920cb4a9b/templates/mail/server/lib/list-inbox-emails.ts#L116-L177",
           ],
         },
         {
@@ -3142,10 +3142,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Calendar subscriptions",
           id: "calendar-subscriptions",
           values: ["verified", "verified"],
-          note: "Agent-Native Calendar treats subscribed ICS feeds as read-only. Make changes in the source calendar.",
+          note: "Agent-Native Calendar shows subscribed ICS events as read-only. A subscription alone won’t block bookings. To reserve the time, mark it Busy on your connected primary Google calendar.",
           sources: [
             "https://support.google.com/calendar/answer/37100?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
+            "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/templates/calendar/server/handlers/bookings.ts#L709-L906",
           ],
         },
       ],
@@ -3310,11 +3310,11 @@ const reports: Partial<Record<string, Report>> = {
     trial: {
       timing: { kind: "desktop", apps: ["Google Chrome", "Brave"] },
       scope:
-        "Chrome found the record first in all eight pairs on a local page. We timed the browser’s search function through selection and scrolling. Opening the Find bar, drawing the final frame and loading sites over the internet were outside that test.",
+        "On a local page with 4,000 rows, **Chrome found the record first in all eight pairs**, even when Brave ran first. Brave finished the small file download first in six of eight pairs. Neither test measures internet speed.",
       summary:
-        "Chrome opened the local HTML file first in seven of eight pairs. Both browsers restored every draft and form. Chrome restored the four fields first in six pairs, yet **Brave’s median was 0.61 ms lower**. The median uses each browser’s middle two times, so it can differ from the result in most pairs.",
+        "Chrome opened the file first in seven pairs and restored the draft first in five. Both browsers recovered every draft and form. Chrome restored the four fields first in six pairs, yet **Brave’s median was 0.61 ms lower**. Each median uses that browser’s two middle times, which can come from different pairs.",
       method:
-        "December 20, 2026 · M2 Pro · Chrome 159.0.8154.108 and Brave 1.101.67 (Chromium 159.0.8154.113). The record, download and draft tests used four profile pairs with two rounds each. A separate headless test used eight fresh profile pairs and alternated browser order. It checked the selection and scroll position after window.find, then verified all four form values after navigating back. All 80 checks passed. Times include automation and validation on local pages. They exclude internet latency and opening the Find bar.",
+        "December 20, 2026 · M2 Pro · Chrome 159.0.8154.108 and Brave 1.101.67 (Chromium 159.0.8154.113). The record, download and draft tests used four profile pairs with two rounds each. A separate headless test used eight fresh profile pairs and alternated browser order. We timed window.find through text selection and scrolling, excluding the Find bar and final screen paint. After navigating back, we checked every form value. All 80 checks passed. Timings include automation and validation.",
       source: "files/README.md",
       runs: [
         {
@@ -3928,10 +3928,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Editable AI exchange",
           id: "editable-ai-exchange",
           values: ["verified", "partial", "missing"],
-          note: "SVG-Edit opens SVG files, not Illustrator .ai files. Export the artwork as SVG before editing it there.",
+          note: "VectorCraft can recover layers and text from some .ai files. A PDF-compatible copy gives it another way to open the artwork, but you may lose editable objects. Export SVG for SVG-Edit.",
           sources: [
             "https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/save-artwork-in-illustrator-ai-format.html",
-            "https://github.com/storytold/vectorcraft#readme",
+            "https://github.com/storytold/vectorcraft/blob/c390b247d77ec5ee50ac5e2bde6acb41c7fa8b9d/crates/engine/src/cmd/fileio/load.rs#L260-L303",
             "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/extensions/ext-opensave/ext-opensave.js",
           ],
         },
@@ -3950,10 +3950,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "PDF/X delivery",
           id: "pdf-x-delivery",
           values: ["verified", "verified", "missing"],
-          note: "SVG-Edit can export a PDF, but it embeds a flattened PNG picture of the artwork, not a print-ready PDF/X file. Use Illustrator or VectorCraft PDF/X export for the printer.",
+          note: "Illustrator and VectorCraft offer PDF/X export. Ask the printer which preset to use and have them preflight a sample. SVG-Edit embeds a flattened PNG in its PDF.",
           sources: [
             "https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/pdf-x-standards-compatibility-general-options.html",
-            "https://github.com/storytold/vectorcraft#readme",
+            "https://github.com/storytold/vectorcraft/blob/c390b247d77ec5ee50ac5e2bde6acb41c7fa8b9d/crates/pdf/src/pdfx.rs#L155-L188",
             "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/packages/svgcanvas/core/svg-exec.js",
           ],
         },
@@ -6970,9 +6970,9 @@ const reports: Partial<Record<string, Report>> = {
     trial: {
       timing: { kind: "desktop", apps: ["DBeaver", "TablePlus"] },
       scope:
-        "TablePlus showed all 20 regional totals first in **six of six runs**. When we filtered the same 100,000 orders for the 20 largest purchases, each app finished first three times.",
+        "TablePlus showed all 20 regional totals **23–39 ms sooner** in six paired runs. For the 20 largest purchases, each app finished first three times.",
       summary:
-        "We timed the Mac apps from Command-Return until the headings and all 20 rows matched the expected result. The regional query took a median **92 ms in TablePlus and 119 ms in DBeaver**. For the largest purchases the medians were 89 and 96 ms. Both apps returned the same rows in the same order.",
+        "We timed each Mac app from Command-Return until the headings and all 20 rows matched the expected result. Both queried the same 100,000 synthetic orders locally. For the largest purchases, the widest lead was 9.61 ms for DBeaver and 16.18 ms for TablePlus. Both returned the same rows in the same order.",
       method:
         "December 20, 2026 · M5 Pro · TablePlus 27.5.0 (862), SQLite 3.54.1 · DBeaver Community 26.3.0, SQLite JDBC 3.55.0.0. Both used in-memory temporary storage. After warm-up we alternated the starting app after each valid pair. We excluded three pairs for uneven disk traffic. Times include drawing the grid and capturing the frame. The earlier CSV export test used a different clock and is reported separately in the methodology.",
       source: "sql/README.md",
@@ -7311,10 +7311,10 @@ const reports: Partial<Record<string, Report>> = {
     trial: {
       timing: { kind: "web-first", apps: ["tldraw", "Excalidraw"] },
       scope:
-        "On a board with 96 rectangles, **tldraw exported the PNG faster** and **Excalidraw reloaded faster** in all six pairs. Both restored every rectangle offline with its original ID and position.",
+        "On a board with 96 rectangles, **tldraw exported the PNG faster** and **Excalidraw reloaded faster** in all six pairs. After a warm offline reload, each editor restored its own 96 rectangle IDs and positions.",
       metric: "Export and reload speed",
       summary:
-        "We timed the full export from opening the menu through decoding the saved PNG. Excalidraw already showed a preview when its download button appeared. From that point on, it finished faster in every pair.",
+        "We timed export from opening the menu through decoding the saved PNG. Both images passed checks at all 96 positions. Padding and stroke styles differed. Excalidraw already showed a preview when its download button appeared. From that point on, it finished faster in every pair.",
       method:
         "December 20, 2026 · Apple M2 Pro · Chromium Headless 156 · tldraw 5.7.0 and Excalidraw 6917251. We alternated which editor went first in signed-out sessions with a warm cache and network access blocked. We excluded drawing from the grade because replaying the same inputs on a static image took about 99% as long. The screenshots show a separate five-object check from December 19 on an M4 Max in Chromium 159.",
       source: "boards/README.md",
@@ -7562,7 +7562,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Shared drafts",
           id: "shared-drafts",
           values: ["unknown", "missing"],
-          note: "The Store edition of StackEdit can’t sync a shared draft. Export a Markdown copy to send it to someone. Typora recommends third-party file sync. We couldn’t verify automatic merging in Typora.",
+          note: "Typora recommends syncing Markdown files through services such as iCloud Drive. We couldn’t verify live co-editing in stable Typora, so take turns editing the file. The Store edition of StackEdit can’t sync a shared draft. Export a Markdown copy for the next writer.",
           sources: ["https://support.typora.io/Sync/", "https://stackedit.io/"],
         },
       ],

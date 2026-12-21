@@ -46,7 +46,9 @@ The timer started before launching each sandboxed process and ended when it clos
 
 The [terminal capture](../../../../public/store-preview/workflows/claude-plugin.webp) shows a separate, untimed offline check on December 20. Claude Code 2.1.353 validated a synthetic release-tools plugin. The shell filtered the JSON response to show success and the names of the skill and agent. We replayed the recorded session in a terminal to capture it. Neither the skill nor the agent ran.
 
-### Repeat the file test
+### Repeat the December 19 file test
+
+The script below runs the earlier concurrent read test. The December 20 chart uses separate, alternating trials for the release tag and shipping edit. The CSVs record their results, including the checks performed after each process exited.
 
 Use an isolated Apple silicon Mac with Node 26 and the macOS sandbox utility. Use a clean temporary directory outside your home. The [test script](agents.ts.txt) uses only local responses. The fixture strings in its provider settings have no account privileges. No sign-in or API key is needed. The portable script expects the Claude executable in its working directory and omits private process logs.
 

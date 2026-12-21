@@ -191,7 +191,7 @@ export const questions: Partial<Record<string, Question[]>> = {
   illustrator: [
     [
       "Can I open an Illustrator file in VectorCraft?",
-      "**Yes, if the .ai file contains a PDF-compatible copy.** If it won’t open, ask the designer to save it again with Create PDF Compatible File enabled. Keep the original for revisions that depend on live effects.",
+      "**Try opening the entire .ai file with layers and editing data enabled.** VectorCraft can sometimes read the original objects even without a PDF copy. If that fails, ask the designer to save a copy with Create PDF Compatible File enabled. Keep the original for live effects.",
       "Adobe’s save options",
       "https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/save-artwork-in-illustrator-ai-format.html",
     ],

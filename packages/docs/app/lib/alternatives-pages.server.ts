@@ -47,6 +47,7 @@ import {
   formatMilliseconds,
   validSeries,
   desktopEditors,
+  editorLaunchNote,
   textNavigation,
   largeEditorTask,
   extensionHeading,
@@ -145,7 +146,9 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
     ];
   } else if (slug === "vs-code") {
     lines.push(
-      "Desktop editors · Readable text shows the interval between captures. Only readable text and the first visible edit count toward the grade.",
+      "Desktop editors · We graded two separate M2 Pro tests. We timed the first readable text after launch and the first visible edit in an already open file of the same size.",
+      "",
+      editorLaunchNote,
       "",
     );
     for (const { name, low, high, edit, save } of desktopEditors) {

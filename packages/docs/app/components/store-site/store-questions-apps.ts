@@ -99,6 +99,12 @@ export const appsQuestions: Record<string, Question[]> = {
   ],
   omnigraffle: [
     [
+      "Can I move a .graffle document into Graphviz Online?",
+      "**If you have the original .dot or .gv file, paste its text into Graphviz Online.** OmniGraffle can import some DOT diagrams, but Omni doesn’t list DOT as an export format. If you only have the .graffle file, use it as a reference and recreate each connection in DOT.",
+      "OmniGraffle’s import and export formats",
+      "https://www.omnigroup.com/omnigraffle/specs/",
+    ],
+    [
       "Can I keep two boxes on the same row in Graphviz?",
       "**Give both nodes the same rank.** With the default top-to-bottom layout, adding { rank=same Editor Legal } puts Editor and Legal side by side. In a left-to-right chart, they’ll share a column.",
       "Graphviz’s rank examples",
@@ -246,9 +252,9 @@ export const appsQuestions: Record<string, Question[]> = {
   superhuman: [
     [
       "Can I search both Gmail inboxes at once in Agent-Native Mail?",
-      "**Search by sender across your connected Gmail accounts.** When you find the thread, check which address you’re replying from.",
-      "Mail’s account and search features",
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+      "**Yes.** Leave both inboxes checked under Accounts. Type the sender’s address in the search bar and press Enter. Before replying, check which address you’re sending from.",
+      "How Mail submits a search",
+      "https://github.com/BuilderIO/agent-native/blob/ba8ae9568069da3ef9a730ed445c408920cb4a9b/templates/mail/app/components/layout/SearchBar.tsx#L284-L297",
     ],
     [
       "Does Mail’s Unanswered questions mod replace Superhuman’s Remind Me?",
@@ -290,9 +296,9 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Do I need a new email address to use Agent-Native Mail?",
-      "**Keep your existing address.** You can ask Mail to search both connected inboxes for a sender. If one inbox is unavailable, ask it to search the other account by name. In our simulation the combined search returned an error, while the other account still worked on its own.",
-      "Mail’s Gmail connections",
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+      "**Keep your existing address.** Connect both Gmail accounts and leave both checked under Accounts. Type at least three characters in the search bar and press Enter without picking a suggestion. In a separate test with simulated inboxes, asking the agent to search both returned an error when one was unavailable. Asking it to search just the working account succeeded.",
+      "How the Mail search action handles errors",
+      "https://github.com/BuilderIO/agent-native/blob/ba8ae9568069da3ef9a730ed445c408920cb4a9b/templates/mail/actions/search-emails.ts#L259-L283",
     ],
     [
       "Where can I find a message I archived in Gmail?",
@@ -348,9 +354,9 @@ export const appsQuestions: Record<string, Question[]> = {
   "google-calendar": [
     [
       "Should I subscribe to an ICS calendar or connect my Google account?",
-      "**Connect the account for a calendar you edit.** Agent-Native Calendar syncs with Google and also accepts read-only ICS subscriptions. Use the subscription for a schedule you only follow, such as a school calendar.",
-      "Calendar connections and subscriptions",
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
+      "**Connect the account for a calendar you edit.** To follow a school schedule, click + beside Other Calendars in Agent-Native Calendar, choose From URL, paste the school’s ICS feed link and click Add Calendar. Edit events at the source. Changes can take a few minutes to appear.",
+      "How to subscribe to a calendar by URL",
+      "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/templates/calendar/app/components/calendar/AddCalendarDialog.tsx#L434-L498",
     ],
     [
       "Can I collect a project brief when someone books a call?",

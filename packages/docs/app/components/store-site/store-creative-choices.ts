@@ -91,12 +91,12 @@ export const creativeChoices = {
       ],
       [
         "A client’s .ai file",
-        "**Opens PDF-compatible .ai files**. The project flags layer structure and live effects as possible losses when saving back.",
+        "**Open a copy of the whole document.** Check the Layers panel and try editing a word. A logo can look right even when the text has become paths.",
         "**Native .ai preserves Illustrator’s editing data**. Choose it when a collaborator needs to change an effect’s settings later.",
       ],
       [
         "A print handoff",
-        "**Export PDF/X** for a printer that accepts it. Ask which standard the shop needs before preparing the artwork.",
+        "**Ask the printer for a PDF/X preset.** Have the shop check a sample for fonts, color and transparency before sending the full job.",
         "**PDF/X-4 preserves live transparency**. For a PDF that must reopen in Illustrator, embedding Illustrator editing data increases file size.",
       ],
       [

@@ -240,9 +240,15 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Should a code reviewer get a separate workspace?",
-      "**Keep the reviewer in the same Conductor workspace** to comment on the current diff. Give a competing fix its own workspace so you can discard it independently.",
+      "**Keep the reviewer in the same Conductor workspace** to comment on the current diff. Give a competing fix its own workspace so you can compare the two diffs independently.",
       "Conductor’s guide to choosing a workspace",
       "https://www.conductor.build/docs/concepts/parallel-agents",
+    ],
+    [
+      "Does archiving a T3 Code thread delete my changes?",
+      "**Archiving hides the conversation and leaves the worktree in place.** You can undo the archive. If you delete the last thread linked to a worktree, T3 Code may also offer to remove that folder. Deleting the worktree can permanently erase unfinished edits. Commit changes you want to keep and copy important untracked files elsewhere first.",
+      "How T3 Code handles thread and worktree deletion",
+      "https://github.com/pingdotgg/t3code/blob/v0.1.16/apps/web/src/hooks/useThreadActions.ts#L641-L809",
     ],
     [
       "Do I need to install an agent before I use T3 Code?",
@@ -252,7 +258,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I close my laptop while T3 Code works?",
-      "**The host needs to stay awake.** If you want to close your laptop, run T3 Code on an always-on computer or server and connect remotely.",
+      "**The host needs to stay awake.** The Store runs T3 Code on your Mac. For work that should continue with the lid closed, set up T3 Code separately on an always-on computer and connect remotely.",
       "T3 Code remote access",
       "https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md",
     ],
