@@ -11,7 +11,7 @@ On December 20, 2026, we ran two queries against 100,000 synthetic orders on an 
 
 Build the database with [fixture.sql](fixture.sql) and connect both Mac apps to identical read-only copies. Use the built-in SQLite 3.54.1 in TablePlus and SQLite JDBC 3.55.0.0 in DBeaver. In each connection run `PRAGMA temp_store=MEMORY` and check that `PRAGMA temp_store` returns 2. We used this setting to avoid uneven temporary file traffic.
 
-Run [the regional query](query.sql) and verify all 20 regions in order with 5,000 orders apiece and matching totals in cents. For the second task, run the following query and check all IDs, regions and amounts against SQLite. The amounts run from 99,999 to 99,980 cents.
+Run [the regional query](query.sql) and check [all 20 totals](expected.csv) in order, with 5,000 orders per region. For the second task, compare every ID, region and amount against the [20 expected purchases](expected-largest.csv), from order 82321 to order 46420. We regenerated this reference from the fixture and independently checked the order and values using the formula for each purchase. The reference describes the expected grid, separate from the CSV export study below.
 
 ```sql
 SELECT id, region, cents FROM orders
@@ -50,6 +50,12 @@ The controlled block contains 17 pairs including two warm-ups. We excluded regio
 Reject if either side exceeds 8 MB of disk traffic, the difference reaches 0.50 MB, a timed swap-in occurs, a competing browser test interferes or a host sampling gap exceeds 500 ms. Outside CPU limits at the boundaries were 80% for a single process, 600% combined and a 100 percentage point difference between sides. Memory pressure stayed normal with zero swap activity.
 
 There were ten earlier setup and exploratory records, including warm-ups, reset mismatches, uneven disk activity and a stop before dispatch. We adjusted the TablePlus header tolerance to include the separator and tried an extra 1,100 ms delay before switching both clients to memory temporary storage and dropping the extra delay. No earlier times enter the medians.
+
+### How consistent were the differences?
+
+Subtract the TablePlus time from the DBeaver time in each accepted pair. TablePlus led by 23.34–39.21 ms on the regional report, including all three rounds when DBeaver went first. The largest-purchase results ranged from a 9.61 ms lead for DBeaver to a 16.18 ms lead for TablePlus. A lower median alone would hide the three wins on each side.
+
+As a sensitivity check, leave out one accepted pair per query and recompute the [speed grades](../../README.md) for all 36 combinations. TablePlus stays at 100 (A) and DBeaver ranges from 81.5 to 87.5 (B). The published grades use all six accepted pairs per query. These calculations add no observations.
 
 ## Separate CSV export study
 

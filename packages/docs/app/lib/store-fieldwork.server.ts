@@ -2991,9 +2991,9 @@ const reports: Partial<Record<string, Report>> = {
           name: "Search across accounts",
           id: "search-across-accounts",
           values: ["unknown", "verified"],
-          note: "In Gmail on the web, switch accounts to search a second inbox. In Agent-Native Mail, select both inboxes under Accounts and search once. If one account fails to respond, the results may be incomplete.",
+          note: "Gmail’s Multiple inboxes setting groups mail by search criteria. We couldn’t verify one web search across two accounts. Search each separately. In Agent-Native Mail, select both inboxes under Accounts and search once. If one account fails to respond, the results may be incomplete.",
           sources: [
-            "https://support.google.com/accounts/answer/1721977?hl=en",
+            "https://support.google.com/mail/answer/9694882?hl=en",
             "https://github.com/BuilderIO/agent-native/blob/ba8ae9568069da3ef9a730ed445c408920cb4a9b/templates/mail/server/lib/list-inbox-emails.ts#L116-L177",
           ],
         },
@@ -6970,9 +6970,9 @@ const reports: Partial<Record<string, Report>> = {
     trial: {
       timing: { kind: "desktop", apps: ["DBeaver", "TablePlus"] },
       scope:
-        "TablePlus showed all 20 regional totals first in **six of six runs**. When we filtered the same 100,000 orders for the 20 largest purchases, each app finished first three times.",
+        "TablePlus showed all 20 regional totals **23–39 ms sooner** in six paired runs. For the 20 largest purchases, each app finished first three times.",
       summary:
-        "We timed the Mac apps from Command-Return until the headings and all 20 rows matched the expected result. The regional query took a median **92 ms in TablePlus and 119 ms in DBeaver**. For the largest purchases the medians were 89 and 96 ms. Both apps returned the same rows in the same order.",
+        "We timed each Mac app from Command-Return until the headings and all 20 rows matched the expected result. Both queried the same 100,000 synthetic orders locally. For the largest purchases, the widest lead was 9.61 ms for DBeaver and 16.18 ms for TablePlus. Both returned the same rows in the same order.",
       method:
         "December 20, 2026 · M5 Pro · TablePlus 27.5.0 (862), SQLite 3.54.1 · DBeaver Community 26.3.0, SQLite JDBC 3.55.0.0. Both used in-memory temporary storage. After warm-up we alternated the starting app after each valid pair. We excluded three pairs for uneven disk traffic. Times include drawing the grid and capturing the frame. The earlier CSV export test used a different clock and is reported separately in the methodology.",
       source: "sql/README.md",
@@ -7562,7 +7562,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Shared drafts",
           id: "shared-drafts",
           values: ["unknown", "missing"],
-          note: "The Store edition of StackEdit can’t sync a shared draft. Export a Markdown copy to send it to someone. Typora recommends third-party file sync. We couldn’t verify automatic merging in Typora.",
+          note: "Typora recommends syncing Markdown files through services such as iCloud Drive. We couldn’t verify live co-editing in stable Typora, so take turns editing the file. The Store edition of StackEdit can’t sync a shared draft. Export a Markdown copy for the next writer.",
           sources: ["https://support.typora.io/Sync/", "https://stackedit.io/"],
         },
       ],
