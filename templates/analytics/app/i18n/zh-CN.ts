@@ -1403,6 +1403,7 @@ export default {
     googleSheetsExported: "已导出到 Google Sheets",
     openGoogleSheet: "打开表格",
     googleSheetsConnectRequired: "连接 Google Sheets 以导出此面板。",
+    googleSheetsReconnectRequired: "重新连接 Google Sheets 以导出此面板。",
     googleSheetsExportFailed: "无法导出到 Google Sheets：{{message}}",
     viewSql: "查看 SQL",
     dragToReorder: "拖动以重新排序",

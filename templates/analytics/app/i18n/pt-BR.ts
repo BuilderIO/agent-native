@@ -1504,6 +1504,8 @@ export default {
     openGoogleSheet: "Abrir planilha",
     googleSheetsConnectRequired:
       "Conecte o Google Sheets para exportar este painel.",
+    googleSheetsReconnectRequired:
+      "Reconecte o Google Sheets para exportar este painel.",
     googleSheetsExportFailed:
       "Não foi possível exportar para o Google Sheets: {{message}}",
     viewSql: "Ver SQL",

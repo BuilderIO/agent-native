@@ -479,11 +479,18 @@ export function SqlChartCard({
         toast.success(t("sqlDashboard.googleSheetsExported"));
       }
     } catch (error) {
-      if (
-        (error as { errorCode?: unknown } | null)?.errorCode ===
-        GOOGLE_SHEETS_NOT_CONNECTED_ERROR_CODE
-      ) {
-        toast.info(t("sqlDashboard.googleSheetsConnectRequired"));
+      const failure = error as {
+        errorCode?: unknown;
+        details?: { reason?: unknown };
+      } | null;
+      if (failure?.errorCode === GOOGLE_SHEETS_NOT_CONNECTED_ERROR_CODE) {
+        toast.info(
+          t(
+            failure.details?.reason === "reauthorize"
+              ? "sqlDashboard.googleSheetsReconnectRequired"
+              : "sqlDashboard.googleSheetsConnectRequired",
+          ),
+        );
         void navigate(GOOGLE_SHEETS_CONNECT_PATH);
         return;
       }

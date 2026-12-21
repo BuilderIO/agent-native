@@ -1520,6 +1520,8 @@ export default {
     openGoogleSheet: "Tabelle öffnen",
     googleSheetsConnectRequired:
       "Verbinde Google Sheets, um dieses Panel zu exportieren.",
+    googleSheetsReconnectRequired:
+      "Verbinde Google Sheets erneut, um dieses Panel zu exportieren.",
     googleSheetsExportFailed:
       "Export nach Google Sheets fehlgeschlagen: {{message}}",
     viewSql: "SQL anzeigen",

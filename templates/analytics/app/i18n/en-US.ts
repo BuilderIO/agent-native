@@ -1059,6 +1059,8 @@ export default {
     googleSheetsExported: "Exported to Google Sheets",
     openGoogleSheet: "Open sheet",
     googleSheetsConnectRequired: "Connect Google Sheets to export this panel.",
+    googleSheetsReconnectRequired:
+      "Reconnect Google Sheets to export this panel.",
     googleSheetsExportFailed: "Couldn't export to Google Sheets: {{message}}",
     viewSql: "View SQL",
     dragToReorder: "Drag to reorder",

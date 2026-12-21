@@ -30,7 +30,10 @@ import {
   useCredentialSaveScope,
   WhoField,
 } from "@agent-native/toolkit/app/settings";
-import { GOOGLE_SHEETS_EXPORT_SOURCE_ID } from "@shared/google-sheets-export";
+import {
+  GOOGLE_SHEETS_CONNECT_PATH,
+  GOOGLE_SHEETS_EXPORT_SOURCE_ID,
+} from "@shared/google-sheets-export";
 import {
   IconAlertCircle,
   IconApi,
@@ -2408,6 +2411,7 @@ export default function DataSources() {
         provider="google_sheets"
         label={t("dataSources.googleSheets")}
         connected={googleSheetsConnected}
+        returnPath={GOOGLE_SHEETS_CONNECT_PATH}
         scope="user"
         showDescription={false}
       />

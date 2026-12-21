@@ -189,7 +189,9 @@ export default defineAction({
         error.provider === "google_sheets"
       ) {
         fail(
-          "Google Sheets is not connected. Connect it on the Data Sources page, then export again.",
+          error.reason === "reauthorize"
+            ? "Google Sheets needs to be reconnected. Reconnect it on the Data Sources page, then export again."
+            : "Google Sheets is not connected. Connect it on the Data Sources page, then export again.",
           {
             errorCode: GOOGLE_SHEETS_NOT_CONNECTED_ERROR_CODE,
             statusCode: 409,
