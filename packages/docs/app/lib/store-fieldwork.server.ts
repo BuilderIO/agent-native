@@ -33,6 +33,19 @@ const openSlideExport = evidenceUrl.replace(
   "/fieldwork/office/README.md#open-slide-text-export",
 );
 
+const graphvizOnlineFeedback: Feedback = {
+  name: "Graphviz Online",
+  period: "2016–2025",
+  sources: [
+    { label: "GitHub", counts: [3, 5, 8] },
+    { label: "Hacker News", counts: [4, 0, 0] },
+    { label: "Blog", counts: [1, 0, 0] },
+  ],
+  takeaway:
+    "Users liked **trying DOT changes and sharing a graph by URL**. Most accounts came from the issue tracker, including older reports of large graphs failing to render or looking different from local output.",
+  href: "graphviz-online.md",
+};
+
 const drawDBFeedback: Feedback = {
   name: "drawDB",
   period: "2024–2026",
@@ -5434,23 +5447,7 @@ const reports: Partial<Record<string, Report>> = {
       },
       dedicatedFeedback("Mermaid Live Editor"),
       drawDBFeedback,
-      {
-        name: "Graphviz Online",
-        period: "2016–2025",
-        sources: [
-          {
-            label: "GitHub",
-            counts: [3, 5, 8],
-          },
-          {
-            label: "Hacker News",
-            counts: [4, 0, 0],
-          },
-        ],
-        takeaway:
-          "Users liked **trying DOT changes and sharing a graph by URL**. Most accounts came from the issue tracker, including older reports of large graphs failing to render or looking different from local output.",
-        href: "graphviz-online.md",
-      },
+      graphvizOnlineFeedback,
     ],
   },
   manus: {
@@ -6145,34 +6142,16 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "OmniGraffle",
-        period: "2009–2025",
+        period: "2006–2025",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [13, 6, 2],
-          },
+          { label: "Hacker News", counts: [23, 10, 12] },
+          { label: "Blog", counts: [1, 2, 0] },
         ],
         takeaway:
-          "People liked **placing objects precisely** and using stencils to make polished diagrams quickly. Occasional users questioned the price, and one found the precision tools slowed down early sketches.",
+          "People liked **placing objects precisely** and reusing stencils to draw wireframes quickly. Some teams struggled to edit together across platforms or stay on the same version. These Mac reports span 2006 to 2025, so older accounts may describe behavior that has since changed.",
         href: "omnigraffle.md",
       },
-      {
-        name: "Graphviz Online",
-        period: "2016–2025",
-        sources: [
-          {
-            label: "GitHub",
-            counts: [3, 5, 8],
-          },
-          {
-            label: "Hacker News",
-            counts: [4, 0, 0],
-          },
-        ],
-        takeaway:
-          "Users liked **trying DOT changes and sharing a graph by URL**. Most accounts came from the issue tracker, including older reports of large graphs failing to render or looking different from local output.",
-        href: "graphviz-online.md",
-      },
+      graphvizOnlineFeedback,
     ],
   },
   onenote: {

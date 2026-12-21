@@ -119,10 +119,12 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     // oracle-change: 59 Hacker News comments, 13 KVR posts and two personal accounts add 28 positive, 25 mixed and 21 negative Live reports.
     // oracle-change: The After Effects audit adds 9 positive, 65 mixed and 99 negative reports.
     // oracle-change: Ten TinyPNG and eleven Squoosh reports add 15 positive, four mixed and two negative experiences.
-    reports: 6311,
-    positive: 2248,
-    mixed: 1480,
-    negative: 2583,
+    // oracle-change: The researcher's Graphviz Online experience counts once across two guides.
+    // oracle-change: The 27 Mac OmniGraffle reports add 11 positive, six mixed and ten negative experiences.
+    reports: 6339,
+    positive: 2260,
+    mixed: 1486,
+    negative: 2593,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -299,6 +301,16 @@ it("requires one alternative to cover the whole checklist and separates uncertai
   }
 });
 
+it("uses the same Graphviz Online sample for both diagram guides", () => {
+  const sample = (slug: string) =>
+    storeFieldwork("en-US", slug)?.feedback?.find(
+      (item) => item.name === "Graphviz Online",
+    );
+  const graphviz = sample("omnigraffle");
+  assert.isDefined(graphviz);
+  expect(sample("lucidchart")).toEqual(graphviz);
+});
+
 it("splits the eligible feedback by forum without counting recurring products twice", () => {
   // oracle-change: The Sibelius desktop sample now qualifies alongside MuseScore.
   // oracle-change: TinyPNG now has 27 independent reports and qualifies alongside Squoosh.
@@ -314,7 +326,8 @@ it("splits the eligible feedback by forum without counting recurring products tw
       // oracle-change: Ableton Live now qualifies, so all 78 Hacker News comments count, including 36 positive.
       // oracle-change: With 166 troubleshooting accounts, After Effects leaves the scored split, including its original three Hacker News comments (one positive).
       // oracle-change: All 22 TinyPNG comments now count, including 13 positive.
-      original: { positive: 1263, total: 2991 },
+      // oracle-change: Of 24 new Mac OmniGraffle reports from Hacker News, ten are positive.
+      original: { positive: 1273, total: 3015 },
       // oracle-change: One new StackEdit report counts once across the Notion and Typora guides.
       // oracle-change: 156 additional Ghostty Hacker News reports count on the alternative side, including 61 positive.
       // oracle-change: Seven new Squoosh comments include six positive.
