@@ -26,7 +26,6 @@ import {
   developmentTitle,
   through,
 } from "../components/store-site/store-development";
-import { decoderMedian } from "../components/store-site/store-file-fidelity";
 import { sampleFindings } from "../components/store-site/store-editor-timing";
 import {
   hasGuideTimings,
@@ -34,6 +33,7 @@ import {
   type Feedback,
   type Trial,
 } from "../components/store-site/store-fieldwork";
+import { decoderMedian } from "../components/store-site/store-file-fidelity";
 import {
   publisherScreens,
   webScreens,

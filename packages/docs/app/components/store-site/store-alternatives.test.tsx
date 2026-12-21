@@ -5,13 +5,13 @@ import { assert, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
-import { hasGuideTimings } from "./store-fieldwork";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
 import { alternativeGuide } from "./store-alternative-guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives, alternativesForApp } from "./store-alternatives-data";
 import { appScreenshots, storeApps } from "./store-content";
+import { hasGuideTimings } from "./store-fieldwork";
 import { listingCopy } from "./store-listing-copy";
 import { modsForApp } from "./store-mods-data";
 
