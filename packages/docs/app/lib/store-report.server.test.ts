@@ -101,18 +101,17 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     categories.find((row) => row.name === "Audio and video"),
   ).toMatchObject({ products: 15, reports: 595 });
   expect(categories.find((row) => row.name === "Communication")).toMatchObject({
-    // oracle-change: Twelve additional Loom reports cover recording, editing and sharing.
-    reports: 195,
+    // oracle-change: Gmail adds 240 firsthand reports from four sources.
+    reports: 435,
     alternativeFeedback: { products: 0, positive: 0, mixed: 0, negative: 0 },
   });
   expect(overall).toMatchObject({
     products: 113,
-    // oracle-change: Loom adds eleven positive and one mixed report. StackEdit adds one positive report across two guides.
-    // oracle-change: One more mixed Audition report describes editing vocal syllables.
-    reports: 4874,
-    positive: 1803,
-    mixed: 967,
-    negative: 2104,
+    // oracle-change: The Gmail expansion excludes 22 unverified search snippets.
+    reports: 5114,
+    positive: 1897,
+    mixed: 1049,
+    negative: 2168,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -293,8 +292,8 @@ it("splits the eligible feedback by forum without counting recurring products tw
   expect(overall.forums).toEqual([
     {
       label: "Hacker News",
-      // oracle-change: Twelve Loom reports and one mixed Audition report add eleven positive outcomes to the original apps.
-      original: { positive: 952, total: 2110 },
+      // oracle-change: 123 of the additional Gmail reports came from Hacker News, including 47 positive reports.
+      original: { positive: 999, total: 2233 },
       // oracle-change: One new StackEdit report counts once across the Notion and Typora guides.
       alternative: { positive: 537, total: 1041 },
     },

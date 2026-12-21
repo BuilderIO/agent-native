@@ -3636,12 +3636,12 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Gmail",
-        period: "2008–2026",
+        period: "2007–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [25, 10, 26],
-          },
+          { label: "Hacker News", counts: [72, 39, 73] },
+          { label: "SiteJabber", counts: [38, 33, 17] },
+          { label: "SoftwareSuggest", counts: [7, 11, 0] },
+          { label: "Product Hunt", counts: [2, 9, 0] },
         ],
         takeaway:
           "Users relied on **search, labels and filters** to manage large inboxes. Some rarely saw spam, while others found scams in their inbox or had to rescue legitimate messages from the spam folder.",
