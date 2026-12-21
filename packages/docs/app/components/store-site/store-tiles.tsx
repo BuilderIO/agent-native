@@ -1,11 +1,12 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconChevronRight } from "@tabler/icons-react";
 import { useId, type ComponentProps, type ReactNode } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 
 import { type App, appScreenshots } from "./store-content";
-import { featuredTiles, type TileTheme } from "./store-palettes";
+import { listingText } from "./store-listing-copy";
+import type { TileTheme } from "./store-palettes";
 import { Rail } from "./store-rail";
+import { useFeaturedShelf } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
 
 const asset = "/store-preview/icons/";
@@ -31,7 +32,11 @@ export function AppIcon({ app, size }: { app: App; size: number }) {
       width={size}
       height={size}
       alt=""
-      className="shrink-0 object-contain"
+      className={
+        app.id === "immich"
+          ? "shrink-0 rounded-[22%] object-contain"
+          : "shrink-0 object-contain"
+      }
       style={{ width: size, height: size }}
     />
   );
@@ -45,6 +50,7 @@ export function FeatureCard({
   image,
   dimensions,
   eager = false,
+  carousel,
   closeUp,
   badge,
   action,
@@ -56,6 +62,7 @@ export function FeatureCard({
   image: string;
   dimensions?: { width: number; height: number };
   eager?: boolean;
+  carousel?: boolean;
   closeUp?: ReactNode;
   badge?: ReactNode;
   action: string;
@@ -95,7 +102,7 @@ export function FeatureCard({
               width={dimensions?.width}
               height={dimensions?.height}
               alt=""
-              className="mx-auto block max-h-[40cqw] max-w-full rounded-lg shadow-xl"
+              className={`mx-auto block max-w-full rounded-lg shadow-xl ${carousel ? "max-h-[30cqw]" : "max-h-[40cqw]"}`}
             />
           )}
           {!closeUp && badge && (
@@ -110,10 +117,12 @@ export function PromoTile({
   app,
   theme,
   eager,
+  carousel,
 }: {
   app: App;
   theme: TileTheme;
   eager?: boolean;
+  carousel?: boolean;
 }) {
   const t = useT();
   const path = useStorePath();
@@ -122,10 +131,11 @@ export function PromoTile({
       to={path("/apps/store/" + app.id)}
       theme={theme}
       name={app.name}
-      summary={t(`store.summaries.${app.id}`)}
+      summary={listingText(app.id, t).tagline}
       image={appScreenshots(app)[0]?.src ?? asset + app.icon}
       dimensions={appScreenshots(app)[0]}
       eager={eager}
+      carousel={carousel}
       action={t("store.view")}
     />
   );
@@ -145,7 +155,7 @@ export function AppRow({ app }: { app: App }) {
           {app.name}
         </span>
         <span className="line-clamp-2 text-sm leading-snug text-[var(--b-text-secondary)]">
-          {t(`store.summaries.${app.id}`)}
+          {listingText(app.id, t).tagline}
         </span>
       </span>
       <span
@@ -159,38 +169,28 @@ export function AppRow({ app }: { app: App }) {
 
 export function Shelf({
   title,
-  onSeeAll,
+  headingId,
+  action,
   children,
 }: {
   title: string;
-  onSeeAll?: (() => void) | undefined;
+  headingId?: string;
+  action?: ReactNode;
   children: ReactNode;
 }) {
-  const t = useT();
-  const heading = useId();
+  const id = useId();
+  const heading = headingId ?? id;
   return (
     <section className="flex flex-col gap-4" aria-labelledby={heading}>
       <div className="flex items-center justify-between gap-4">
         <h2
           id={heading}
-          className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]"
+          tabIndex={headingId ? -1 : undefined}
+          className="m-0 scroll-mt-20 [&#editor-mods]:scroll-mt-32 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]"
         >
           {title}
         </h2>
-        {onSeeAll && (
-          <button
-            type="button"
-            onClick={onSeeAll}
-            className="inline-flex cursor-pointer items-center gap-0.5 border-0 bg-transparent p-0 text-sm font-medium text-[var(--b-text-primary)] hover:opacity-75"
-          >
-            {t("store.seeAll")}
-            <IconChevronRight
-              size={16}
-              className="rtl:rotate-180"
-              aria-hidden
-            />
-          </button>
-        )}
+        {action}
       </div>
       {children}
     </section>
@@ -199,18 +199,24 @@ export function Shelf({
 
 export const rowGrid = "grid gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3";
 
-export function FeaturedApps({ eager = false }: { eager?: boolean }) {
+export function FeaturedApps({ discover = false }: { discover?: boolean }) {
+  const { key } = useLocation();
+  const { tiles, rows } = useFeaturedShelf();
   return (
-    <Rail>
-      {featuredTiles.map(({ item: app, theme }, index) => (
-        <PromoTile
-          key={app.id}
-          app={app}
-          theme={theme}
-          eager={eager && index < 2}
-        />
-      ))}
-    </Rail>
+    <>
+      <Rail restoreKey={key}>
+        {tiles.map(({ item: app, theme }, index) => (
+          <PromoTile
+            key={app.id}
+            app={app}
+            theme={theme}
+            carousel
+            eager={discover && index < 2}
+          />
+        ))}
+      </Rail>
+      {!discover && <AppRows list={rows} scroll />}
+    </>
   );
 }
 

@@ -43,6 +43,16 @@ import {
   type DocsLocale,
 } from "./components/docs-locale";
 import { isRedirectedDocsPath } from "./components/docs-slug-redirects";
+import { methodologyMarkdown } from "./components/store-site/benchmark-methodology";
+import {
+  benchmarkIndex,
+  benchmarkMethodology,
+  codingStudy,
+} from "./components/store-site/benchmark-pages";
+import {
+  alternatives,
+  alternativesPath,
+} from "./components/store-site/store-alternatives-data";
 import {
   appsMarkdown,
   buildStorePages,
@@ -52,6 +62,7 @@ import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
 import { buildAlternativesPages } from "./lib/alternatives-pages.server";
 import { storeMessages } from "./lib/store-messages.server";
+import { benchmarkRows } from "./lib/store-report.server";
 
 export const SITE_URL = "https://www.agent-native.com";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -96,7 +107,12 @@ function siteGeneratorOptions(rootDir: string): AgentWebVitePluginOptions {
     pages: () => buildAgentWebPages(rootDir),
     sitemapGroup: sitemapGroupForPage,
     llmsTxtPages(pages) {
-      const directories = ["/apps/", "/apps/alternatives/", "/apps/mods/"];
+      const directories = [
+        "/apps/",
+        "/apps/alternatives/",
+        benchmarkIndex.path,
+        "/apps/mods/",
+      ];
       return pages
         .filter((page) => !docsLocaleFromSegment(page.path.split("/")[1]))
         .map(({ path, title, description }) => ({
@@ -666,6 +682,7 @@ ${enUS.store.title} ${enUS.store.tagline}
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/skills.tsx")),
     },
     ...buildAlternativesPages(VITE_STORE_SITE),
+    ...(VITE_STORE_SITE === "false" ? [] : benchmarkPages()),
     ...buildSiteContentPages(loadSiteContentFromDisk(rootDir)),
     ...docsPages,
     ...localizedDocsPages,
@@ -769,4 +786,34 @@ function titleFromSlug(slug: string): string {
     .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(" ");
+}
+
+function benchmarkPages() {
+  return [
+    {
+      ...benchmarkIndex,
+      markdown: [
+        "# " + benchmarkIndex.title,
+        "",
+        benchmarkIndex.description,
+        "",
+        ...benchmarkRows().map(
+          ({ app, original, slug, id }) =>
+            `- [${app} vs. ${original}](${alternativesPath}${slug}/#score-${id})`,
+        ),
+        "",
+        `- [${benchmarkMethodology.title}](${benchmarkMethodology.path})`,
+        `- [${codingStudy.title}](${codingStudy.path}${codingStudy.hash})`,
+        "",
+        `## [All comparison guides](${alternativesPath})`,
+        "",
+        ...alternatives.map(({ name, path }) => `- [${name}](${path})`),
+        "",
+      ].join("\n"),
+    },
+    {
+      ...benchmarkMethodology,
+      markdown: methodologyMarkdown(),
+    },
+  ];
 }

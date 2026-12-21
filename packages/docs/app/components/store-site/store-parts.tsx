@@ -1,5 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconBrandAppleFilled, IconTerminal2 } from "@tabler/icons-react";
+import { IconDownload, IconTerminal2 } from "@tabler/icons-react";
 import { Link } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
@@ -18,7 +18,7 @@ export function MacDownload({
 }) {
   const t = useT();
   const downloadPath = useDesktopDownloadPath();
-  const Icon = linux ? IconTerminal2 : IconBrandAppleFilled;
+  const Icon = linux ? IconTerminal2 : IconDownload;
   return (
     <Link
       data-an-prefetch="render"
@@ -27,7 +27,7 @@ export function MacDownload({
       onClick={onClick}
     >
       <Icon size={compact ? 16 : 19} aria-hidden="true" />
-      {linux ? t("downloadPage.platforms.linux.primary") : t("store.download")}
+      {linux ? t("downloadPage.platforms.linux.primary") : t("header.download")}
     </Link>
   );
 }

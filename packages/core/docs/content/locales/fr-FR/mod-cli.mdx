@@ -5,24 +5,40 @@ description: "La Mod CLI vous donne une copie locale d'une application open sour
 
 # Mod CLI et compétences d'agent
 
-La Mod CLI vous donne une copie personnelle d'une application open source. Dans ce guide de démarrage rapide, vous ajouterez [Paste table](/apps/mods/excalidraw-paste-table/) à Excalidraw pour coller des cellules de tableur sur un canevas. Le changement vit sur une branche Git séparée.
+## Configurer les compétences d'agent {#skills}
+
+Lancez cette commande une fois dans le projet et choisissez votre agent de programmation.
+
+```bash
+npx an-mod skills install
+```
+
+Saisissez une de ces commandes dans le chat. L’agent télécharge la version prévue, applique le mod sur une branche Git distincte et lance l’application. Exécutez uniquement du code de confiance.
+
+```text
+/an-mod t3-code simple-sidebar
+/an-mod opencode opencode-diff-bookmarks
+```
 
 ## Configurer la CLI {#setup}
 
-Pour installer et lancer cette version d’Excalidraw, utilisez la dernière version de Node.js 22.x (à partir de 22.18) et Yarn Classic 1.22.22. Configurez votre nom et votre adresse e-mail dans Git. La CLI 0.1.0 peut indiquer qu’elle attend Node 24, mais cette application nécessite Node 22 ou une version antérieure.
+Node.js ≥ 22.18 · Git · T3 Code (Node.js 26.14.0, pnpm 12.26.0) · OpenCode (Bun 1.4.4)
 
-Exécutez `npx an-mod` ou utilisez le paquet `npx @agent-native/mods`.
+```bash
+npx an-mod@latest t3-code simple-sidebar
+```
+
+Utilisez `--plan` pour examiner les modifications, `--dir <parent>` pour choisir le dossier parent et `--foreground` pour attendre la fermeture de l’application.
 
 ## Essayer Paste table {#paste-table}
 
-Consultez les [sources d'Excalidraw](https://github.com/excalidraw/excalidraw) avant d'exécuter ses scripts.
+Excalidraw · Node.js 22.18+ (22.x) · Yarn Classic 1.22.22
 
-Avec `an-mod` 0.1.0, utilisez `find` et lancez `add` depuis la copie cible. Cet exemple suppose une installation dans le dossier par défaut.
+Consultez les [sources d'Excalidraw](https://github.com/excalidraw/excalidraw) avant d'exécuter ses scripts.
 
 ```bash
 npx an-mod install excalidraw
 npx an-mod find "paste table"
-cd ~/.agent-native/apps/excalidraw
 npx an-mod add excalidraw-paste-table --plan
 ```
 
@@ -33,23 +49,9 @@ npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
-Copiez deux lignes de cellules, collez-les sur le canevas et choisissez **Table**. Modifiez une cellule pour vérifier que le tableau fonctionne. Pour annuler le dernier changement, exécutez `npx an-mod rollback`.
+Copiez deux lignes de cellules, collez-les sur le canevas et choisissez **Table**. Modifiez une cellule pour vérifier que le tableau fonctionne. Pour annuler le dernier changement, exécutez `npx an-mod rollback --repo excalidraw`.
 
-## Configurer les compétences d'agent {#skills}
-
-Dans le dossier du projet, exécutez cette commande pour installer les quatre compétences.
-
-```bash
-npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
-```
-
-Si `npx an-mod --help` mentionne `skills install`, vous pouvez aussi utiliser ce raccourci.
-
-```bash
-npx an-mod skills install
-```
-
-L’installation rend les compétences disponibles. Si votre agent accepte les commandes commençant par une barre oblique, essayez les exemples un par un. Sinon, demandez-lui d’utiliser la compétence par son nom. Ignorez les étapes déjà effectuées dans le terminal.
+## Autres compétences
 
 | À essayer dans le chat                                             | Action de l’agent                                                                                                         |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
@@ -57,5 +59,3 @@ L’installation rend les compétences disponibles. Si votre agent accepte les c
 | [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Recherche Paste table et vérifie si le mod contient un correctif du code source.                                          |
 | [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | Applique le correctif sur une branche distincte et affiche les différences.                                               |
 | [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | Regroupe vos modifications sous le nom `my-mod` et affiche la destination. Tout envoi exige votre autorisation explicite. |
-
-La [référence CLI](/docs/mod-cli-reference/) liste les commandes, les options et les codes de sortie pour les scripts.

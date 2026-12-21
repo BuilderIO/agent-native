@@ -1,6 +1,6 @@
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import {
-  IconBrandAppleFilled,
+  IconDownload,
   IconBrandGithub,
   IconMenu2,
   IconLayoutSidebarRight,
@@ -23,8 +23,10 @@ import {
   sitePathForLocale,
 } from "../docs-locale";
 import MobileDocsNav from "../MobileDocsNav";
+import { benchmarkIndex } from "../store-site/benchmark-pages";
 import {
   useStorePath,
+  useDesktopDownloadPath,
   useKeepStorePreview,
   useStoreSite,
 } from "../store-site/store-site-flag";
@@ -148,7 +150,10 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
   };
   const download = {
     label: t("header.download"),
-    href: storePath("/download", appsDomainCutoverPreviewQuery(searchParams)),
+    href: useDesktopDownloadPath(
+      undefined,
+      appsDomainCutoverPreviewQuery(searchParams),
+    ),
     analyticsEvent: "nav_download_click",
   };
   const downloadButton = (
@@ -162,8 +167,8 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
         setMobileOpen(false);
       }}
     >
-      <IconBrandAppleFilled size={16} aria-hidden="true" />
-      {t("store.download")}
+      <IconDownload size={16} aria-hidden="true" />
+      {t("header.download")}
     </Button>
   );
   const docs = {
@@ -183,6 +188,15 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
             href: storePath("/apps/mods"),
             analyticsEvent: "nav_mods_click",
           },
+          ...(locale === "en-US"
+            ? [
+                {
+                  label: "Benchmarks", // i18n-ignore: English research pages only.
+                  href: storePath(benchmarkIndex.path),
+                  analyticsEvent: "nav_benchmarks_click",
+                },
+              ]
+            : []),
           {
             label: t("homepage.footer.framework"),
             href: storePath("/framework"),

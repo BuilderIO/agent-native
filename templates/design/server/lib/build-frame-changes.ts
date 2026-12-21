@@ -13,6 +13,8 @@ import {
   diffFrameAgainstCapture,
   reapplyChange,
   type ChangeAuthor,
+  type AnchoredChange,
+  isAnchored,
   type PendingChange,
 } from "../../shared/pending-changes.js";
 import { sourceContentHash } from "../../shared/source-workspace.js";
@@ -155,11 +157,12 @@ function capped(value: string, max: number): string {
   return value.length > max ? value.slice(0, max) : value;
 }
 
-export function describeChange(change: PendingChange): string {
+export function describeChange(change: AnchoredChange): string {
   const carriesMarkup =
     change.property === "add" || change.property === "remove";
   const max = carriesMarkup ? MAX_HTML_LENGTH : MAX_VALUE_LENGTH;
   return JSON.stringify({
+    nodeId: capped(change.nodeId, MAX_VALUE_LENGTH),
     file: capped(change.anchor.file, MAX_VALUE_LENGTH),
     line: change.anchor.line,
     column: change.anchor.column,
@@ -229,6 +232,7 @@ export async function buildPrompt(
         }),
         ...changes
           .filter((change) => change.frameId === frameId)
+          .filter(isAnchored)
           .map(describeChange),
         "```",
       ]

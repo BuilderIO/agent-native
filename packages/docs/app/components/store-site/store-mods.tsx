@@ -1,8 +1,22 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconArrowRight, IconChevronDown } from "@tabler/icons-react";
+import {
+  Command,
+  CommandInput,
+  CommandEmpty,
+  CommandItem,
+  CommandList,
+} from "@agent-native/toolkit/ui/command";
+import {
+  IconArrowRight,
+  IconChevronDown,
+  IconCheck,
+} from "@tabler/icons-react";
+import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 
-import { apps, canPromote } from "./store-content";
+import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
+import { apps, canPromote, supportsLargeCards } from "./store-content";
+import { listingCopy, listingText } from "./store-listing-copy";
 import { ModCloseUp } from "./store-mod-detail";
 import { modArtwork, modDetail } from "./store-mod-details";
 import { useModCopy } from "./store-mods-copy";
@@ -11,16 +25,18 @@ import {
   type ModAppId,
   modAppIds,
   featuredMods,
+  illustratedMods,
   showcasePairs,
   modImage,
   modIcon,
   mods,
   modsForApp,
 } from "./store-mods-data";
+import { MakeModAction } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
 import { themedTiles, tint, type TileTheme } from "./store-palettes";
 import { Rail } from "./store-rail";
-import { useModSearch } from "./store-search";
+import { isModNameMatch, matchesSearch, useModSearch } from "./store-search";
 import { useModShelf } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, FeatureCard, promoGrid, rowGrid } from "./store-tiles";
@@ -72,12 +88,8 @@ function ModTile({ mod, theme }: { mod: Mod; theme: TileTheme }) {
   ) : null;
 }
 
-const candidates = featuredMods.filter(
-  (mod) => canPromote(mod.app) && modImage(mod),
-);
-
 export function DiscoverMods({ previous }: { previous: readonly TileTheme[] }) {
-  const { picks, rows } = useModShelf(mods, candidates, true);
+  const { picks, rows } = useModShelf(mods, featuredMods, true);
   return (
     <>
       {picks.length > 0 && <ModPromoGrid list={picks} previous={previous} />}
@@ -90,9 +102,9 @@ export function DiscoverMods({ previous }: { previous: readonly TileTheme[] }) {
 // and packaged mods with a real capture. Everything else stays a compact row.
 const extraPromos: ReadonlySet<string> = new Set(["dbeaver-copy-mermaid"]);
 export function isPromoMod(mod: Mod) {
-  if (!canPromote(mod.app) || !modImage(mod)) return false;
+  if (!supportsLargeCards(mod.app) || !modImage(mod)) return false;
   return (
-    featuredMods.includes(mod) ||
+    illustratedMods.includes(mod) ||
     extraPromos.has(mod.id) ||
     "openApp" in mod ||
     !!modArtwork(mod) ||
@@ -160,7 +172,9 @@ export function ModRows({
         <span className="block text-[15px] font-semibold">
           {copy.name(mod.id)}
         </span>
-        <span className="line-clamp-2 text-sm text-[var(--b-text-secondary)]">
+        <span
+          className={`${summaries ? "block" : "line-clamp-2"} text-sm text-[var(--b-text-secondary)]`}
+        >
           {summaries?.[mod.id] ?? copy.summary(mod.id)}
         </span>
       </span>
@@ -181,7 +195,89 @@ const showcase: Mod[] = showcasePairs.flat().map((id) => {
   return mod;
 });
 
-// Store Mods tab: every real mod, filtered by app with the All apps dropdown.
+function ModAppFilter({
+  appId,
+  onSelect,
+}: {
+  appId: ModAppId | "all";
+  onSelect: (id: string) => void;
+}) {
+  const t = useT();
+  const allApps = t("store.all");
+  const search = t("store.search");
+  const appName = useAppName();
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const label = appId === "all" ? allApps : appName(appId);
+  const options = [
+    { id: "all", name: allApps },
+    ...modAppIds.map((id) => ({ id, name: appName(id) })),
+  ];
+  function changeOpen(value: boolean) {
+    setOpen(value);
+    if (!value) setQuery("");
+  }
+  return (
+    <Popover open={open} onOpenChange={changeOpen}>
+      <PopoverTrigger
+        aria-label={label + " · " + search}
+        className="inline-flex min-w-0 max-w-full cursor-pointer items-center gap-2 rounded-full border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-3.5 py-1.5 text-sm font-medium text-[var(--b-text-primary)] max-sm:min-h-11"
+      >
+        <span className="truncate">{label}</span>
+        <IconChevronDown
+          size={16}
+          aria-hidden
+          className="shrink-0 text-[var(--b-text-secondary)]"
+        />
+      </PopoverTrigger>
+      <PopoverContent
+        aria-label={search}
+        align="end"
+        collisionPadding={12}
+        className="builder-brand-tokens w-64 max-w-[calc(100vw-24px)] border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] p-0"
+      >
+        <Command
+          label={search}
+          loop
+          defaultValue={appId}
+          className="bg-[var(--b-bg-page)] text-[var(--b-text-primary)]"
+          filter={(value, search, keywords) =>
+            matchesSearch(search, [value, ...(keywords ?? [])]) ? 1 : 0
+          }
+        >
+          <CommandInput
+            autoFocus
+            placeholder={search}
+            value={query}
+            onValueChange={setQuery}
+            className="min-w-0 border-0 max-sm:text-base"
+          />
+          <CommandList className="max-h-[min(16rem,40dvh,calc(var(--radix-popover-content-available-height)-3rem))] overscroll-contain p-1">
+            <CommandEmpty className="break-words p-3 text-sm">
+              {t("search.noResults", { query })}
+            </CommandEmpty>
+            {options.map(({ id, name }) => (
+              <CommandItem
+                key={id}
+                value={id}
+                keywords={[name]}
+                onSelect={() => {
+                  changeOpen(false);
+                  onSelect(id);
+                }}
+                className="flex min-h-9 cursor-pointer items-center justify-between gap-2 px-3 text-sm data-[selected=true]:bg-[color-mix(in_srgb,currentColor_10%,transparent)] data-[selected=true]:text-[var(--b-text-primary)] max-sm:min-h-11"
+              >
+                {name}
+                {appId === id && <IconCheck aria-hidden size={16} />}
+              </CommandItem>
+            ))}
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
 export function ModsBrowser({
   previous,
   term,
@@ -194,6 +290,7 @@ export function ModsBrowser({
   appId: ModAppId | "all";
 }) {
   const t = useT();
+  const path = useStorePath();
   const copy = useModCopy();
   const appName = useAppName();
   const [params, setParams] = useSearchParams();
@@ -213,10 +310,16 @@ export function ModsBrowser({
   const isDefault = appId === "all" && !term && !selected;
   const { picks, rows } = useModShelf(
     list,
-    isDefault || term || selected ? [] : candidates,
+    isDefault || term || selected ? [] : featuredMods,
   );
   const tiles = themedTiles(isDefault ? showcase : picks, previous);
-  const sections = modAppIds.flatMap((id) => {
+  const exact = new Set(
+    term
+      ? rows.filter((mod) => isModNameMatch(term, mod, copy.name(mod.id)))
+      : [],
+  );
+  const hosts = new Set([...Array.from(exact, (mod) => mod.app), ...modAppIds]);
+  const sections = Array.from(hosts).flatMap((id) => {
     const items = rows.filter(
       (mod) => mod.app === id && !(isDefault && showcase.includes(mod)),
     );
@@ -224,7 +327,15 @@ export function ModsBrowser({
       ? [
           <section key={id} className="mt-3 flex flex-col gap-2">
             <h3 className="m-0 text-xl font-medium">{appName(id)}</h3>
-            <ModRows list={items} />
+            <ModRows
+              list={
+                exact.size
+                  ? items.sort(
+                      (a, b) => Number(exact.has(b)) - Number(exact.has(a)),
+                    )
+                  : items
+              }
+            />
           </section>,
         ]
       : [];
@@ -246,26 +357,7 @@ export function ModsBrowser({
         <h2 className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]">
           {t("store.modsShelf")}
         </h2>
-        <span className="relative inline-flex min-w-0 max-w-full">
-          <select
-            aria-label={copy.filterByApp}
-            value={appId}
-            onChange={(event) => setAppId(event.target.value)}
-            className="max-w-full cursor-pointer appearance-none rounded-full border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] py-1.5 pr-9 pl-3.5 text-sm font-medium text-[var(--b-text-primary)]"
-          >
-            <option value="all">{copy.allApps}</option>
-            {modAppIds.map((id) => (
-              <option key={id} value={id}>
-                {appName(id)}
-              </option>
-            ))}
-          </select>
-          <IconChevronDown
-            size={16}
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[var(--b-text-secondary)]"
-          />
-        </span>
+        <ModAppFilter appId={appId} onSelect={setAppId} />
       </div>
       {selected && (
         <article className="grid gap-6 rounded-2xl border border-solid border-[var(--b-border-default)] p-5 md:grid-cols-2">
@@ -327,10 +419,20 @@ export function ModsBrowser({
             </div>
           )}
           <div className="flex flex-col items-start justify-center gap-4">
-            <div className="flex items-center gap-3">
-              <AppBadge app={selected.app} size={36} />
-              {appName(selected.app)}
-            </div>
+            {apps.some((app) => app.id === selected.app) ? (
+              <Link
+                className="flex items-center gap-3 hover:underline"
+                to={path("/apps/store/" + selected.app + "/")}
+              >
+                <AppBadge app={selected.app} size={36} />
+                {appName(selected.app)}
+              </Link>
+            ) : (
+              <span className="flex items-center gap-3">
+                <AppBadge app={selected.app} size={36} />
+                {appName(selected.app)}
+              </span>
+            )}
             <h3 className="m-0 text-2xl font-semibold">
               {copy.name(selected.id)}
             </h3>
@@ -350,19 +452,99 @@ export function ModsBrowser({
       {!selected && !list.length && (
         <p role="status">{t("store.results")} · 0</p>
       )}
-      {sections}
+      {selected ? <ModHost mod={selected} /> : sections}
+      {!selected && list.length > 0 && <MakeModAction appId={appId} />}
     </section>
   );
 }
 
-// Detail page: only the mods that belong to this app, promo tiles first.
-export function StoreMods({ appId }: { appId: string }) {
+export function ModHost({ mod }: { mod: Mod }) {
+  const t = useT();
+  const path = useStorePath();
+  const host = apps.find((item) => item.id === mod.app);
+  if (!host) return null;
+  const product = listingCopy(host.id)?.alternative;
+  const summary = listingText(host.id, t).summary;
+  return (
+    <div className="mt-4 flex min-w-0 flex-col gap-10 border-t border-solid border-[var(--b-border-subtle)] pt-8">
+      <section className="flex min-w-0 items-start gap-4">
+        <Link
+          to={path("/apps/store/" + host.id)}
+          aria-label={host.name}
+          className="shrink-0"
+        >
+          <AppBadge app={mod.app} size={56} />
+        </Link>
+        <div className="flex min-w-0 flex-col gap-2">
+          <h2 className="m-0 text-2xl font-medium leading-tight tracking-[-0.025em]">
+            <Link
+              to={path("/apps/store/" + host.id)}
+              className="inline-flex items-center gap-2 text-[var(--b-text-primary)] no-underline hover:underline"
+            >
+              {t("store.modDetail.about", { app: host.name })}
+              <IconArrowRight
+                size={18}
+                aria-hidden
+                className="shrink-0 rtl:rotate-180"
+              />
+            </Link>
+          </h2>
+          <p className="m-0 max-w-prose text-base leading-relaxed">
+            {summary}{" "}
+            {product
+              ? t("store.modDetail.alternativeInfo", {
+                  app: host.name,
+                  product,
+                })
+              : t("store.modDetail.appInfo", { app: host.name })}
+          </p>
+        </div>
+      </section>
+      <StoreMods appId={host.id} current={mod} />
+    </div>
+  );
+}
+
+// Lead with visually distinct tools on hosts that have many illustrated mods.
+const detailPicks = new Set([
+  "excalidraw-tidy-diagram",
+  "excalidraw-paste-table",
+  "excalidraw-export-grid",
+  "excalidraw-code-window",
+  "openpencil-remap-fonts",
+  "openpencil-spacing-guides",
+  "openpencil-preview-breakpoints",
+  "openpencil-simulate-colorblindness",
+  "figcraft-merge-shades",
+  "figcraft-classic-tools",
+  "figcraft-check-tap-zones",
+  "figcraft-stress-test-text",
+  "photocraft-history-wipe",
+  "photocraft-darkroom",
+  "photocraft-separate-texture",
+  "photocraft-check-fringes",
+]);
+
+export function StoreMods({
+  appId,
+  current,
+}: {
+  appId: string;
+  current?: Mod;
+}) {
   const t = useT();
   const storePath = useStorePath();
-  const list = modsForApp(appId);
+  const list = modsForApp(appId)
+    .filter((mod) => mod.id !== current?.id)
+    .sort((a, b) => Number(!!modDetail(b)) - Number(!!modDetail(a)));
   if (!list.length) return null;
-  const promos = list.filter(isPromoMod);
-  const compact = list.filter((mod) => !isPromoMod(mod));
+  const candidates = list
+    .filter(isPromoMod)
+    .sort(
+      (a, b) => Number(detailPicks.has(b.id)) - Number(detailPicks.has(a.id)),
+    );
+  const promos = candidates.slice(0, 4);
+  const compact = list.filter((mod) => !promos.includes(mod));
   return (
     <section id="mods" className="flex scroll-mt-36 flex-col gap-5">
       <h2 className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]">
@@ -371,11 +553,17 @@ export function StoreMods({ appId }: { appId: string }) {
           to={storePath(modsHub.path, "?app=" + appId)}
           className="inline-flex items-center gap-2.5 text-[var(--b-text-primary)] no-underline hover:no-underline"
         >
-          {t("guides.mods")} <IconArrowRight size={18} aria-hidden />
+          {current
+            ? t("store.modDetail.more", {
+                app: apps.find((app) => app.id === appId)?.name ?? appId,
+              })
+            : t("guides.mods")}{" "}
+          <IconArrowRight size={18} aria-hidden className="rtl:rotate-180" />
         </Link>
       </h2>
       {promos.length > 0 && <ModPromoGrid list={promos} />}
       {compact.length > 0 && <ModRows list={compact} anchors />}
+      <MakeModAction appId={appId} />
     </section>
   );
 }

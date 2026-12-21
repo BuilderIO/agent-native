@@ -1,0 +1,1789 @@
+diff --git a/packages/excalidraw/actions/actionCodeWindow.tsx b/packages/excalidraw/actions/actionCodeWindow.tsx
+new file mode 100644
+index 0000000..d623809
+--- /dev/null
++++ b/packages/excalidraw/actions/actionCodeWindow.tsx
+@@ -0,0 +1,224 @@
++import React from "react";
++import { register } from "./register";
++import { CaptureUpdateAction } from "../store";
++import { syncInvalidIndices } from "../fractionalIndex";
++import {
++  CODE_LANGUAGES,
++  createCodeWindowElements,
++  findSelectedCodeWindow,
++  updateCodeWindowElements,
++  type CodeLanguage,
++} from "../element/codeWindow";
++import { viewportCoordsToSceneCoords } from "../utils";
++
++export const CodeWindowIcon = (
++  <svg
++    aria-hidden="true"
++    focusable="false"
++    role="img"
++    viewBox="0 0 20 20"
++    fill="none"
++    stroke="currentColor"
++    strokeWidth="1.5"
++    strokeLinecap="round"
++    strokeLinejoin="round"
++  >
++    <rect x="2" y="3" width="16" height="14" rx="2" />
++    <line x1="2" y1="7" x2="18" y2="7" />
++    <polyline points="7.5 10 5.5 12 7.5 14" />
++    <polyline points="12.5 10 14.5 12 12.5 14" />
++    <line x1="10.7" y1="9.6" x2="9.3" y2="14.4" />
++  </svg>
++);
++
++export const actionInsertCodeWindow = register({
++  name: "insertCodeWindow",
++  label: "toolBar.codeWindow",
++  icon: CodeWindowIcon,
++  trackEvent: { category: "element" },
++  perform: (elements, appState) => {
++    const center = viewportCoordsToSceneCoords(
++      {
++        clientX: appState.offsetLeft + appState.width / 2,
++        clientY: appState.offsetTop + appState.height / 2,
++      },
++      appState,
++    );
++    const width = 620;
++    const { elements: created, containerId } = createCodeWindowElements({
++      x: Math.round(center.x - width / 2),
++      y: Math.round(center.y - 120),
++      width,
++    });
++    return {
++      elements: syncInvalidIndices([...elements, ...created]),
++      appState: {
++        ...appState,
++        selectedElementIds: { [containerId]: true },
++        editingGroupId: null,
++        selectedGroupIds: {},
++        activeTool: {
++          type: "selection",
++          customType: null,
++          locked: appState.activeTool.locked,
++          lastActiveTool: null,
++        },
++      },
++      captureUpdate: CaptureUpdateAction.IMMEDIATELY,
++    };
++  },
++});
++
++export const actionCodeWindowLanguage = register({
++  name: "codeWindowLanguage",
++  label: "labels.codeWindowLanguage",
++  trackEvent: { category: "element" },
++  predicate: (elements, appState) =>
++    findSelectedCodeWindow(elements, appState.selectedElementIds) !== null,
++  perform: (elements, appState, value: CodeLanguage) => {
++    const found = findSelectedCodeWindow(elements, appState.selectedElementIds);
++    if (!found || !value) return false;
++    return {
++      elements: updateCodeWindowElements(elements, found.container.id, {
++        language: value,
++      }),
++      appState,
++      captureUpdate: CaptureUpdateAction.IMMEDIATELY,
++    };
++  },
++  PanelComponent: ({ elements, appState, updateData }) => {
++    const found = findSelectedCodeWindow(elements, appState.selectedElementIds);
++    if (!found) return null;
++    return (
++      <div
++        style={{
++          display: "flex",
++          flexDirection: "column",
++          gap: "6px",
++          width: "100%",
++        }}
++      >
++        <select
++          aria-label="Code language"
++          data-testid="code-window-language"
++          value={found.meta.language}
++          onChange={(e) => updateData(e.target.value as CodeLanguage)}
++          style={{
++            width: "100%",
++            height: "30px",
++            borderRadius: "6px",
++            border: "1px solid var(--default-border-color, #d0d7de)",
++            background: "var(--input-bg-color, transparent)",
++            color: "var(--text-primary-color, inherit)",
++            fontSize: "12px",
++            padding: "0 8px",
++          }}
++        >
++          {CODE_LANGUAGES.map((lang) => (
++            <option key={lang.id} value={lang.id}>
++              {lang.label}
++            </option>
++          ))}
++        </select>
++      </div>
++    );
++  },
++});
++
++export const actionToggleCodeWindowTrafficLights = register({
++  name: "toggleCodeWindowTrafficLights",
++  label: "labels.codeWindowTrafficLights",
++  icon: CodeWindowIcon,
++  trackEvent: { category: "element" },
++  predicate: (elements, appState) =>
++    findSelectedCodeWindow(elements, appState.selectedElementIds) !== null,
++  perform: (elements, appState) => {
++    const found = findSelectedCodeWindow(elements, appState.selectedElementIds);
++    if (!found) return false;
++    return {
++      elements: updateCodeWindowElements(elements, found.container.id, {
++        trafficLights: !found.meta.trafficLights,
++      }),
++      appState,
++      captureUpdate: CaptureUpdateAction.IMMEDIATELY,
++    };
++  },
++  PanelComponent: ({ elements, appState, updateData }) => {
++    const found = findSelectedCodeWindow(elements, appState.selectedElementIds);
++    if (!found) return null;
++    return (
++      <button
++        type="button"
++        data-testid="code-window-traffic-lights"
++        aria-pressed={found.meta.trafficLights}
++        onClick={() => updateData(null)}
++        style={{
++          width: "100%",
++          height: "30px",
++          borderRadius: "6px",
++          border: "1px solid var(--default-border-color, #d0d7de)",
++          background: found.meta.trafficLights
++            ? "var(--color-primary-light, #e0dfff)"
++            : "transparent",
++          color: "var(--text-primary-color, inherit)",
++          fontSize: "12px",
++          cursor: "pointer",
++          display: "flex",
++          alignItems: "center",
++          justifyContent: "space-between",
++          padding: "0 8px",
++        }}
++      >
++        <span>Window controls</span>
++        <span>{found.meta.trafficLights ? "On" : "Off"}</span>
++      </button>
++    );
++  },
++});
++
++export const actionToggleCodeWindowTheme = register({
++  name: "toggleCodeWindowTheme",
++  label: "labels.codeWindowTheme",
++  trackEvent: { category: "element" },
++  predicate: (elements, appState) =>
++    findSelectedCodeWindow(elements, appState.selectedElementIds) !== null,
++  perform: (elements, appState) => {
++    const found = findSelectedCodeWindow(elements, appState.selectedElementIds);
++    if (!found) return false;
++    return {
++      elements: updateCodeWindowElements(elements, found.container.id, {
++        theme: found.meta.theme === "dark" ? "light" : "dark",
++      }),
++      appState,
++      captureUpdate: CaptureUpdateAction.IMMEDIATELY,
++    };
++  },
++  PanelComponent: ({ elements, appState, updateData }) => {
++    const found = findSelectedCodeWindow(elements, appState.selectedElementIds);
++    if (!found) return null;
++    return (
++      <button
++        type="button"
++        data-testid="code-window-theme"
++        onClick={() => updateData(null)}
++        style={{
++          width: "100%",
++          height: "30px",
++          borderRadius: "6px",
++          border: "1px solid var(--default-border-color, #d0d7de)",
++          background: "transparent",
++          color: "var(--text-primary-color, inherit)",
++          fontSize: "12px",
++          cursor: "pointer",
++          display: "flex",
++          alignItems: "center",
++          justifyContent: "space-between",
++          padding: "0 8px",
++        }}
++      >
++        <span>Code theme</span>
++        <span>{found.meta.theme === "dark" ? "Dark" : "Light"}</span>
++      </button>
++    );
++  },
++});
+diff --git a/packages/excalidraw/actions/index.ts b/packages/excalidraw/actions/index.ts
+index a556bfb..c539186 100644
+--- a/packages/excalidraw/actions/index.ts
++++ b/packages/excalidraw/actions/index.ts
+@@ -90,3 +90,9 @@ export { actionToggleLinearEditor } from "./actionLinearEditor";
+ export { actionToggleSearchMenu } from "./actionToggleSearchMenu";
+
+ export { actionToggleCropEditor } from "./actionCropEditor";
++export {
++  actionInsertCodeWindow,
++  actionCodeWindowLanguage,
++  actionToggleCodeWindowTrafficLights,
++  actionToggleCodeWindowTheme,
++} from "./actionCodeWindow";
+diff --git a/packages/excalidraw/actions/types.ts b/packages/excalidraw/actions/types.ts
+index 71ac9f4..576856a 100644
+--- a/packages/excalidraw/actions/types.ts
++++ b/packages/excalidraw/actions/types.ts
+@@ -138,7 +138,11 @@ export type ActionName =
+   | "copyElementLink"
+   | "linkToElement"
+   | "cropEditor"
+-  | "wrapSelectionInFrame";
++  | "wrapSelectionInFrame"
++  | "insertCodeWindow"
++  | "codeWindowLanguage"
++  | "toggleCodeWindowTrafficLights"
++  | "toggleCodeWindowTheme";
+
+ export type PanelComponentProps = {
+   elements: readonly ExcalidrawElement[];
+diff --git a/packages/excalidraw/components/Actions.tsx b/packages/excalidraw/components/Actions.tsx
+index cd9120f..5367656 100644
+--- a/packages/excalidraw/components/Actions.tsx
++++ b/packages/excalidraw/components/Actions.tsx
+@@ -21,6 +21,9 @@ import type { AppClassProperties, AppProps, UIAppState, Zoom } from "../types";
+ import { capitalizeString, isTransparent } from "../utils";
+ import Stack from "./Stack";
+ import { ToolButton } from "./ToolButton";
++import { useExcalidrawActionManager } from "./App";
++import { actionInsertCodeWindow, CodeWindowIcon } from "../actions/actionCodeWindow";
++import { findSelectedCodeWindow } from "../element/codeWindow";
+ import { hasStrokeColor, toolIsArrow } from "../scene/comparisons";
+ import { trackEvent } from "../analytics";
+ import {
+@@ -248,6 +251,17 @@ export const SelectedShapeActions = ({
+           </div>
+         </fieldset>
+       )}
++      {!isEditingTextOrNewElement &&
++        findSelectedCodeWindow(targetElements, appState.selectedElementIds) && (
++          <fieldset>
++            <legend>{t("labels.codeWindow")}</legend>
++            <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
++              {renderAction("codeWindowLanguage")}
++              {renderAction("toggleCodeWindowTrafficLights")}
++              {renderAction("toggleCodeWindowTheme")}
++            </div>
++          </fieldset>
++        )}
+       {!isEditingTextOrNewElement && targetElements.length > 0 && (
+         <fieldset>
+           <legend>{t("labels.actions")}</legend>
+@@ -278,6 +292,7 @@ export const ShapesSwitcher = ({
+   UIOptions: AppProps["UIOptions"];
+ }) => {
+   const [isExtraToolsMenuOpen, setIsExtraToolsMenuOpen] = useState(false);
++  const actionManager = useExcalidrawActionManager();
+
+   const frameToolSelected = activeTool.type === "frame";
+   const laserToolSelected = activeTool.type === "laser";
+@@ -336,6 +351,15 @@ export const ShapesSwitcher = ({
+           />
+         );
+       })}
++      <ToolButton
++        className="Shape"
++        type="button"
++        icon={CodeWindowIcon}
++        title="Insert editable code window"
++        aria-label="Insert editable code window"
++        data-testid="toolbar-code-window-btn"
++        onClick={() => actionManager.executeAction(actionInsertCodeWindow)}
++      />
+       <div className="App-toolbar__divider" />
+
+       <DropdownMenu open={isExtraToolsMenuOpen}>
+diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
+index cf2ef3c..c5a44e5 100644
+--- a/packages/excalidraw/components/App.tsx
++++ b/packages/excalidraw/components/App.tsx
+@@ -1,5 +1,6 @@
+ import React, { useContext } from "react";
+ import { flushSync } from "react-dom";
++import { CODE_WINDOW_META_KEY, getCodeWindowMeta, getCodeWindowMinHeight, getCodeWindowPadding, reflowCodeEdits } from "../element/codeWindow";
+ 
+ import type { RoughCanvas } from "roughjs/bin/canvas";
+ import rough from "roughjs/bin/rough";
+@@ -31,6 +32,7 @@ import {
+   actionUnbindText,
+   actionBindText,
+   actionUngroup,
++  actionToggleCodeWindowTrafficLights,
+   actionLink,
+   actionToggleElementLock,
+   actionToggleLinearEditor,
+@@ -3900,7 +3902,12 @@ class App extends React.Component<AppProps, AppState> {
+        */
+       captureUpdate?: SceneData["captureUpdate"];
+     }) => {
+-      const nextElements = syncInvalidIndices(sceneData.elements ?? []);
++      const elements = sceneData.elements ?? [];
++      const nextElements = syncInvalidIndices(
++        sceneData.captureUpdate === CaptureUpdateAction.IMMEDIATELY
++          ? reflowCodeEdits(elements, this.scene.getElementsMapIncludingDeleted())
++          : elements,
++      );
+ 
+       if (
+         sceneData.captureUpdate &&
+@@ -4850,25 +4857,64 @@ class App extends React.Component<AppProps, AppState> {
+     const elementsMap = this.scene.getElementsMapIncludingDeleted();
+ 
+     const updateElement = (nextOriginalText: string, isDeleted: boolean) => {
+-      this.scene.replaceAllElements([
+-        // Not sure why we include deleted elements as well hence using deleted elements map
+-        ...this.scene.getElementsIncludingDeleted().map((_element) => {
+-          if (_element.id === element.id && isTextElement(_element)) {
+-            return newElementWith(_element, {
+-              originalText: nextOriginalText,
+-              isDeleted: isDeleted ?? _element.isDeleted,
+-              // returns (wrapped) text and new dimensions
+-              ...refreshTextDimensions(
+-                _element,
+-                getContainerElement(_element, elementsMap),
+-                elementsMap,
+-                nextOriginalText,
+-              ),
+-            });
++      const currentMap = this.scene.getElementsMapIncludingDeleted();
++      let updatedTextHeight = 0;
++      let codeContainerId: string | null = null;
++      let codeMeta: ReturnType<typeof getCodeWindowMeta> = null;
++      const mapped = this.scene.getElementsIncludingDeleted().map((_element) => {
++        if (_element.id === element.id && isTextElement(_element)) {
++          const container = getContainerElement(_element, currentMap);
++          const meta = getCodeWindowMeta(container);
++          const dims = refreshTextDimensions(
++            _element,
++            container,
++            currentMap,
++            nextOriginalText,
++          );
++          if (meta && container) {
++            codeContainerId = container.id;
++            codeMeta = meta;
++            updatedTextHeight = dims?.height ?? _element.height;
+           }
+-          return _element;
+-        }),
+-      ]);
++          return newElementWith(_element, {
++            originalText: nextOriginalText,
++            isDeleted: isDeleted ?? _element.isDeleted,
++            ...(meta
++              ? {
++                  customData: {
++                    ..._element.customData,
++                    [CODE_WINDOW_META_KEY]: meta,
++                  },
++                }
++              : {}),
++            ...dims,
++          });
++        }
++        return _element;
++      });
++      if (codeContainerId && codeMeta) {
++        const minH = getCodeWindowMinHeight(codeMeta, updatedTextHeight);
++        const pad = getCodeWindowPadding(codeMeta);
++        this.scene.replaceAllElements(
++          mapped.map((_el) => {
++            if (_el.id === codeContainerId && _el.height < minH) {
++              return newElementWith(_el, { height: minH });
++            }
++            if (_el.id === element.id && isTextElement(_el)) {
++              const container = mapped.find((c) => c.id === codeContainerId);
++              if (container) {
++                return newElementWith(_el, {
++                  x: container.x + pad.left,
++                  y: container.y + pad.top,
++                });
++              }
++            }
++            return _el;
++          }),
++        );
++      } else {
++        this.scene.replaceAllElements(mapped);
++      }
+     };
+ 
+     textWysiwyg({
+@@ -10897,6 +10943,7 @@ class App extends React.Component<AppProps, AppState> {
+       actionBindText,
+       actionWrapTextInContainer,
+       actionUngroup,
++      actionToggleCodeWindowTrafficLights,
+       CONTEXT_MENU_SEPARATOR,
+       actionAddToLibrary,
+       CONTEXT_MENU_SEPARATOR,
+diff --git a/packages/excalidraw/element/codeWindow.ts b/packages/excalidraw/element/codeWindow.ts
+new file mode 100644
+index 0000000..742f1af
+--- /dev/null
++++ b/packages/excalidraw/element/codeWindow.ts
+@@ -0,0 +1,893 @@
++import { FONT_FAMILY, SVG_NS } from "../constants";
++import { arrayToMap, getFontFamilyString, getFontString } from "../utils";
++import { newElement, newTextElement } from "./newElement";
++import { newElementWith } from "./mutateElement";
++import { isTextElement } from "./typeChecks";
++import {
++  computeBoundTextPosition,
++  getBoundTextElementId,
++  redrawTextBoundingBox,
++} from "./textElement";
++import { measureText } from "./textMeasurements";
++import { wrapText } from "./textWrapping";
++import type {
++  ElementsMap,
++  ExcalidrawElement,
++  ExcalidrawRectangleElement,
++  ExcalidrawTextElement,
++  ExcalidrawTextElementWithContainer,
++  NonDeletedExcalidrawElement,
++} from "./types";
++
++// Code palettes are chosen independently of the board theme. Counter the
++// dark canvas and SVG filter without the extra saturation used for photos.
++export const CODE_WINDOW_FILTER = "invert(100%) hue-rotate(180deg)";
++export const CODE_WINDOW_META_KEY = "codeWindow";
++export const CODE_WINDOW_PAD_X = 20;
++export const CODE_WINDOW_TITLEBAR_H = 38;
++export const CODE_WINDOW_TOP_WITH_CHROME = 52;
++export const CODE_WINDOW_TOP_NO_CHROME = 20;
++export const CODE_WINDOW_BOTTOM_PAD = 20;
++
++export type CodeLanguage =
++  | "typescript"
++  | "javascript"
++  | "python"
++  | "rust"
++  | "json"
++  | "bash"
++  | "css";
++
++export type CodeWindowTheme = "dark" | "light";
++
++export interface CodeWindowMeta {
++  readonly language: CodeLanguage;
++  readonly trafficLights: boolean;
++  readonly title: string;
++  readonly theme: CodeWindowTheme;
++}
++
++export const CODE_LANGUAGES: ReadonlyArray<{
++  readonly id: CodeLanguage;
++  readonly label: string;
++  readonly badge: string;
++  readonly defaultTitle: string;
++}> = [
++  { id: "typescript", label: "TypeScript", badge: "TS", defaultTitle: "app.ts" },
++  { id: "javascript", label: "JavaScript", badge: "JS", defaultTitle: "index.js" },
++  { id: "python", label: "Python", badge: "PY", defaultTitle: "main.py" },
++  { id: "rust", label: "Rust", badge: "RS", defaultTitle: "lib.rs" },
++  { id: "json", label: "JSON", badge: "JSON", defaultTitle: "config.json" },
++  { id: "bash", label: "Bash", badge: "SH", defaultTitle: "deploy.sh" },
++  { id: "css", label: "CSS", badge: "CSS", defaultTitle: "styles.css" },
++];
++
++export const DEFAULT_CODE_SNIPPET = [
++  "export async function fetchUser(id: string) {",
++  "  // Native editable code widget on canvas",
++  "  const res = await fetch(\`/api/users/${id}\`);",
++  "  if (!res.ok) throw new Error(\`HTTP ${res.status}\`);",
++  "  return (await res.json()) as User;",
++  "}",
++].join("\n");
++
++export const getCodeWindowMeta = (
++  element: ExcalidrawElement | null | undefined,
++): CodeWindowMeta | null => {
++  if (!element || element.isDeleted) {
++    return null;
++  }
++  const raw = element.customData?.[CODE_WINDOW_META_KEY] as
++    | Partial<CodeWindowMeta>
++    | undefined;
++  if (!raw || typeof raw.language !== "string") {
++    return null;
++  }
++  const validLang = CODE_LANGUAGES.some((l) => l.id === raw.language)
++    ? (raw.language as CodeLanguage)
++    : "typescript";
++  return {
++    language: validLang,
++    trafficLights: raw.trafficLights !== false,
++    title:
++      typeof raw.title === "string"
++        ? raw.title
++        : CODE_LANGUAGES.find((l) => l.id === validLang)?.defaultTitle ?? "code.ts",
++    theme: raw.theme === "light" ? "light" : "dark",
++  };
++};
++
++export const getCodeWindowPadding = (meta: CodeWindowMeta) => ({
++  left: CODE_WINDOW_PAD_X,
++  right: CODE_WINDOW_PAD_X,
++  top: meta.trafficLights
++    ? CODE_WINDOW_TOP_WITH_CHROME
++    : CODE_WINDOW_TOP_NO_CHROME,
++  bottom: CODE_WINDOW_BOTTOM_PAD,
++});
++
++export const getCodeWindowMinHeight = (
++  meta: CodeWindowMeta,
++  textHeight: number,
++) => {
++  const pad = getCodeWindowPadding(meta);
++  return Math.ceil(pad.top + Math.max(textHeight, 24) + pad.bottom);
++};
++
++interface CodePalette {
++  readonly bg: string;
++  readonly headerBg: string;
++  readonly border: string;
++  readonly divider: string;
++  readonly title: string;
++  readonly badgeBg: string;
++  readonly badgeText: string;
++  readonly plain: string;
++  readonly keyword: string;
++  readonly string: string;
++  readonly comment: string;
++  readonly number: string;
++  readonly type: string;
++  readonly fn: string;
++  readonly operator: string;
++  readonly property: string;
++}
++
++const DARK_PALETTE: CodePalette = {
++  bg: "#14161f",
++  headerBg: "#1a1d2a",
++  border: "#2f3447",
++  divider: "#262b3d",
++  title: "#9aa5ce",
++  badgeBg: "#24283b",
++  badgeText: "#a9b1d6",
++  plain: "#cdd6f4",
++  keyword: "#cba6f7",
++  string: "#a6e3a1",
++  comment: "#6c7086",
++  number: "#fab387",
++  type: "#89dceb",
++  fn: "#89b4fa",
++  operator: "#94e2d5",
++  property: "#f9e2af",
++};
++
++const LIGHT_PALETTE: CodePalette = {
++  bg: "#f8fafc",
++  headerBg: "#f1f5f9",
++  border: "#cbd5e1",
++  divider: "#e2e8f0",
++  title: "#475569",
++  badgeBg: "#e2e8f0",
++  badgeText: "#334155",
++  plain: "#1e293b",
++  keyword: "#7c3aed",
++  string: "#0a7f42",
++  comment: "#64748b",
++  number: "#d97706",
++  type: "#0284c7",
++  fn: "#2563eb",
++  operator: "#0d9488",
++  property: "#b45309",
++};
++
++export const getCodePalette = (theme: CodeWindowTheme): CodePalette =>
++  theme === "light" ? LIGHT_PALETTE : DARK_PALETTE;
++
++const KEYWORDS: Record<CodeLanguage, Set<string>> = {
++  typescript: new Set([
++    "export", "import", "from", "default", "async", "await", "function", "const",
++    "let", "var", "return", "if", "else", "for", "of", "in", "while", "switch",
++    "case", "break", "continue", "try", "catch", "finally", "throw", "new", "as",
++    "interface", "type", "class", "extends", "implements", "readonly", "public",
++    "private", "protected", "enum", "typeof", "keyof", "satisfies",
++  ]),
++  javascript: new Set([
++    "export", "import", "from", "default", "async", "await", "function", "const",
++    "let", "var", "return", "if", "else", "for", "of", "in", "while", "switch",
++    "case", "break", "continue", "try", "catch", "finally", "throw", "new",
++    "class", "extends", "typeof", "yield",
++  ]),
++  python: new Set([
++    "def", "class", "return", "if", "elif", "else", "for", "in", "while", "break",
++    "continue", "import", "from", "as", "with", "try", "except", "finally", "raise",
++    "async", "await", "lambda", "pass", "yield", "and", "or", "not", "is", "self",
++  ]),
++  rust: new Set([
++    "pub", "fn", "let", "mut", "const", "struct", "enum", "impl", "trait", "for",
++    "in", "if", "else", "match", "loop", "while", "return", "use", "mod", "crate",
++    "async", "await", "move", "ref", "where", "type", "self", "Self", "unsafe",
++  ]),
++  json: new Set([]),
++  bash: new Set([
++    "if", "then", "else", "elif", "fi", "for", "do", "done", "while", "case", "esac",
++    "function", "export", "local", "return", "exit", "set", "echo", "cd", "curl",
++  ]),
++  css: new Set(["@media", "@import", "@keyframes", "@layer", "!important"]),
++};
++
++const BUILTIN_TYPES: Record<CodeLanguage, Set<string>> = {
++  typescript: new Set(["string", "number", "boolean", "void", "unknown", "never", "any", "Promise", "Record", "Array", "Map", "Set", "Error", "Response"]),
++  javascript: new Set(["Promise", "Array", "Map", "Set", "Error", "Response", "Date", "JSON", "Math", "console"]),
++  python: new Set(["str", "int", "float", "bool", "list", "dict", "tuple", "set", "Optional", "Any", "Path"]),
++  rust: new Set(["String", "str", "usize", "isize", "u8", "u32", "u64", "i32", "i64", "f32", "f64", "bool", "Vec", "Option", "Result", "Box", "Arc"]),
++  json: new Set([]),
++  bash: new Set([]),
++  css: new Set(["flex", "grid", "block", "none", "auto", "solid", "center", "transparent"]),
++};
++
++const LITERALS = new Set(["true", "false", "null", "undefined", "None", "True", "False", "Some", "Ok", "Err"]);
++
++export interface CodeToken {
++  readonly text: string;
++  readonly color: string;
++}
++
++export const tokenizeCodeLine = (
++  line: string,
++  language: CodeLanguage,
++  theme: CodeWindowTheme,
++): CodeToken[] => {
++  const pal = getCodePalette(theme);
++  const kw = KEYWORDS[language];
++  const types = BUILTIN_TYPES[language];
++  const tokens: CodeToken[] = [];
++  const push = (text: string, color: string) => {
++    if (!text) return;
++    const prev = tokens[tokens.length - 1];
++    if (prev && prev.color === color) {
++      tokens[tokens.length - 1] = { text: prev.text + text, color };
++    } else {
++      tokens.push({ text, color });
++    }
++  };
++
++  let i = 0;
++  const n = line.length;
++  while (i < n) {
++    const ch = line[i];
++
++    // Comments
++    if (
++      ((language === "typescript" || language === "javascript" || language === "rust" || language === "css") &&
++        ch === "/" &&
++        line[i + 1] === "/") ||
++      ((language === "python" || language === "bash") && ch === "#")
++    ) {
++      push(line.slice(i), pal.comment);
++      break;
++    }
++    if (ch === "/" && line[i + 1] === "*") {
++      const end = line.indexOf("*/", i + 2);
++      const slice = end === -1 ? line.slice(i) : line.slice(i, end + 2);
++      push(slice, pal.comment);
++      i += slice.length;
++      continue;
++    }
++
++    // Strings
++    if (ch === '"' || ch === "'" || ch === "`") {
++      let j = i + 1;
++      while (j < n) {
++        if (line[j] === "\\" && j + 1 < n) {
++          j += 2;
++          continue;
++        }
++        if (line[j] === ch) {
++          j++;
++          break;
++        }
++        j++;
++      }
++      const slice = line.slice(i, j);
++      // JSON property key check
++      const rest = line.slice(j).trimStart();
++      const isJsonKey = language === "json" && ch === '"' && rest.startsWith(":");
++      push(slice, isJsonKey ? pal.property : pal.string);
++      i = j;
++      continue;
++    }
++
++    // Numbers
++    if (
++      (ch >= "0" && ch <= "9") ||
++      (ch === "#" && language === "css" && /[0-9a-fA-F]/.test(line[i + 1] ?? ""))
++    ) {
++      let j = i + 1;
++      while (j < n && /[0-9a-fA-FxX._a-zA-Z%]/.test(line[j])) j++;
++      push(line.slice(i, j), pal.number);
++      i = j;
++      continue;
++    }
++
++    // Bash variables
++    if (language === "bash" && ch === "$") {
++      let j = i + 1;
++      while (j < n && /[a-zA-Z0-9_{}]/.test(line[j])) j++;
++      push(line.slice(i, j), pal.type);
++      i = j;
++      continue;
++    }
++
++    // CSS at-rules / properties
++    if (language === "css" && (ch === "@" || ch === "." || ch === "-")) {
++      let j = i + 1;
++      while (j < n && /[a-zA-Z0-9_-]/.test(line[j])) j++;
++      const word = line.slice(i, j);
++      if (ch === "@") {
++        push(word, pal.keyword);
++      } else if (ch === ".") {
++        push(word, pal.type);
++      } else {
++        push(word, pal.property);
++      }
++      i = j;
++      continue;
++    }
++
++    // Identifiers / keywords / types / function calls
++    if (/[a-zA-Z_$]/.test(ch)) {
++      let j = i + 1;
++      while (j < n && /[a-zA-Z0-9_$-]/.test(line[j])) {
++        if (line[j] === "-" && language !== "css") break;
++        j++;
++      }
++      const word = line.slice(i, j);
++      const nextNonSpace = line.slice(j).trimStart()[0];
++      if (language === "css" && nextNonSpace === ":") {
++        push(word, pal.property);
++      } else if (kw.has(word)) {
++        push(word, pal.keyword);
++      } else if (LITERALS.has(word)) {
++        push(word, pal.number);
++      } else if (types.has(word) || /^[A-Z][a-zA-Z0-9_]*$/.test(word)) {
++        push(word, pal.type);
++      } else if (nextNonSpace === "(") {
++        push(word, pal.fn);
++      } else {
++        push(word, pal.plain);
++      }
++      i = j;
++      continue;
++    }
++
++    // Operators
++    const two = line.slice(i, i + 2);
++    if (two === "=>" || two === "->" || two === "::" || two === "==" || two === "!=" || two === "&&" || two === "||") {
++      push(two, pal.operator);
++      i += 2;
++      continue;
++    }
++    if ("=!<>+-*/%&|:".includes(ch)) {
++      push(ch, pal.operator);
++      i++;
++      continue;
++    }
++
++    push(ch, pal.plain);
++    i++;
++  }
++
++  return tokens;
++};
++
++const drawRoundedRectPath = (
++  ctx: CanvasRenderingContext2D,
++  x: number,
++  y: number,
++  w: number,
++  h: number,
++  r: number,
++) => {
++  const rad = Math.max(0, Math.min(r, w / 2, h / 2));
++  ctx.beginPath();
++  ctx.moveTo(x + rad, y);
++  ctx.lineTo(x + w - rad, y);
++  ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
++  ctx.lineTo(x + w, y + h - rad);
++  ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
++  ctx.lineTo(x + rad, y + h);
++  ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
++  ctx.lineTo(x, y + rad);
++  ctx.quadraticCurveTo(x, y, x + rad, y);
++  ctx.closePath();
++};
++
++export const drawCodeWindowChromeCanvas = (
++  ctx: CanvasRenderingContext2D,
++  element: ExcalidrawRectangleElement,
++  meta: CodeWindowMeta,
++) => {
++  const pal = getCodePalette(meta.theme);
++  const w = element.width;
++  const h = element.height;
++  const r = 12;
++  const badge =
++    CODE_LANGUAGES.find((l) => l.id === meta.language)?.badge ??
++    meta.language.toUpperCase();
++
++  ctx.save();
++
++  // Subtle card shadow + rounded window body
++  ctx.shadowColor =
++    meta.theme === "dark" ? "rgba(0, 0, 0, 0.32)" : "rgba(15, 23, 42, 0.14)";
++  ctx.shadowBlur = 16;
++  ctx.shadowOffsetY = 6;
++  drawRoundedRectPath(ctx, 0, 0, w, h, r);
++  ctx.fillStyle = pal.bg;
++  ctx.fill();
++
++  // Reset shadow for crisp interior chrome
++  ctx.shadowColor = "transparent";
++  ctx.shadowBlur = 0;
++  ctx.shadowOffsetY = 0;
++
++  if (meta.trafficLights) {
++    // Titlebar surface clipped to rounded card
++    ctx.save();
++    drawRoundedRectPath(ctx, 0, 0, w, h, r);
++    ctx.clip();
++    ctx.fillStyle = pal.headerBg;
++    ctx.fillRect(0, 0, w, CODE_WINDOW_TITLEBAR_H);
++    ctx.strokeStyle = pal.divider;
++    ctx.lineWidth = 1;
++    ctx.beginPath();
++    ctx.moveTo(0, CODE_WINDOW_TITLEBAR_H + 0.5);
++    ctx.lineTo(w, CODE_WINDOW_TITLEBAR_H + 0.5);
++    ctx.stroke();
++    ctx.restore();
++
++    // macOS traffic lights
++    const dots = [
++      { cx: 20, color: "#ff5f56" },
++      { cx: 38, color: "#ffbd2e" },
++      { cx: 56, color: "#27c93f" },
++    ];
++    for (const dot of dots) {
++      ctx.beginPath();
++      ctx.arc(dot.cx, CODE_WINDOW_TITLEBAR_H / 2, 5.5, 0, Math.PI * 2);
++      ctx.fillStyle = dot.color;
++      ctx.fill();
++    }
++
++    // Centered window title
++    if (meta.title.trim()) {
++      ctx.font = "500 12px -apple-system, BlinkMacSystemFont, sans-serif";
++      ctx.fillStyle = pal.title;
++      ctx.textAlign = "center";
++      ctx.textBaseline = "middle";
++      ctx.fillText(meta.title, w / 2, CODE_WINDOW_TITLEBAR_H / 2);
++    }
++  }
++
++  // Right-aligned language badge pill
++  ctx.font = "600 10px -apple-system, BlinkMacSystemFont, sans-serif";
++  const badgeTextW = ctx.measureText(badge).width;
++  const pillW = badgeTextW + 14;
++  const pillH = 20;
++  const pillX = w - pillW - 12;
++  const pillY = meta.trafficLights
++    ? (CODE_WINDOW_TITLEBAR_H - pillH) / 2
++    : 10;
++  if (pillX > (meta.trafficLights ? 72 : 12)) {
++    drawRoundedRectPath(ctx, pillX, pillY, pillW, pillH, 6);
++    ctx.fillStyle = pal.badgeBg;
++    ctx.fill();
++    ctx.fillStyle = pal.badgeText;
++    ctx.textAlign = "center";
++    ctx.textBaseline = "middle";
++    ctx.fillText(badge, pillX + pillW / 2, pillY + pillH / 2 + 0.5);
++  }
++
++  // Crisp 1px outer border
++  drawRoundedRectPath(ctx, 0.5, 0.5, w - 1, h - 1, r);
++  ctx.strokeStyle = pal.border;
++  ctx.lineWidth = 1;
++  ctx.stroke();
++
++  ctx.restore();
++};
++
++export const drawHighlightedCodeCanvas = (
++  ctx: CanvasRenderingContext2D,
++  meta: CodeWindowMeta,
++  lines: readonly string[],
++  horizontalOffset: number,
++  lineHeightPx: number,
++  verticalOffset: number,
++) => {
++  ctx.textAlign = "left";
++  for (let index = 0; index < lines.length; index++) {
++    const tokens = tokenizeCodeLine(lines[index], meta.language, meta.theme);
++    let cursorX = horizontalOffset;
++    const y = index * lineHeightPx + verticalOffset;
++    for (const token of tokens) {
++      ctx.fillStyle = token.color;
++      ctx.fillText(token.text, cursorX, y);
++      cursorX += ctx.measureText(token.text).width;
++    }
++  }
++};
++
++export const renderCodeWindowChromeSvg = (
++  doc: Document,
++  element: ExcalidrawRectangleElement,
++  meta: CodeWindowMeta,
++  offsetX: number,
++  offsetY: number,
++  degree: number,
++  cx: number,
++  cy: number,
++  opacity: number,
++): SVGGElement => {
++  const pal = getCodePalette(meta.theme);
++  const w = element.width;
++  const h = element.height;
++  const badge =
++    CODE_LANGUAGES.find((l) => l.id === meta.language)?.badge ??
++    meta.language.toUpperCase();
++
++  const g = doc.createElementNS(SVG_NS, "g");
++  g.setAttribute("data-code-window", meta.language);
++  g.setAttribute("data-traffic-lights", String(meta.trafficLights));
++  g.setAttribute(
++    "transform",
++    `translate(${offsetX || 0} ${offsetY || 0}) rotate(${degree} ${cx} ${cy})`,
++  );
++  if (opacity !== 1) {
++    g.setAttribute("opacity", `${opacity}`);
++  }
++
++  const card = doc.createElementNS(SVG_NS, "rect");
++  card.setAttribute("x", "0");
++  card.setAttribute("y", "0");
++  card.setAttribute("width", `${w}`);
++  card.setAttribute("height", `${h}`);
++  card.setAttribute("rx", "12");
++  card.setAttribute("ry", "12");
++  card.setAttribute("fill", pal.bg);
++  card.setAttribute("stroke", pal.border);
++  card.setAttribute("stroke-width", "1");
++  g.appendChild(card);
++
++  if (meta.trafficLights) {
++    const divider = doc.createElementNS(SVG_NS, "line");
++    divider.setAttribute("x1", "0");
++    divider.setAttribute("y1", `${CODE_WINDOW_TITLEBAR_H}`);
++    divider.setAttribute("x2", `${w}`);
++    divider.setAttribute("y2", `${CODE_WINDOW_TITLEBAR_H}`);
++    divider.setAttribute("stroke", pal.divider);
++    divider.setAttribute("stroke-width", "1");
++    g.appendChild(divider);
++
++    const dots = [
++      { cx: 20, color: "#ff5f56" },
++      { cx: 38, color: "#ffbd2e" },
++      { cx: 56, color: "#27c93f" },
++    ];
++    for (const dot of dots) {
++      const circle = doc.createElementNS(SVG_NS, "circle");
++      circle.setAttribute("cx", `${dot.cx}`);
++      circle.setAttribute("cy", `${CODE_WINDOW_TITLEBAR_H / 2}`);
++      circle.setAttribute("r", "5.5");
++      circle.setAttribute("fill", dot.color);
++      g.appendChild(circle);
++    }
++
++    if (meta.title.trim()) {
++      const titleEl = doc.createElementNS(SVG_NS, "text");
++      titleEl.textContent = meta.title;
++      titleEl.setAttribute("x", `${w / 2}`);
++      titleEl.setAttribute("y", `${CODE_WINDOW_TITLEBAR_H / 2 + 4}`);
++      titleEl.setAttribute("text-anchor", "middle");
++      titleEl.setAttribute("font-family", "-apple-system, BlinkMacSystemFont, sans-serif");
++      titleEl.setAttribute("font-size", "12px");
++      titleEl.setAttribute("fill", pal.title);
++      g.appendChild(titleEl);
++    }
++  }
++
++  const pillW = Math.max(28, badge.length * 7 + 14);
++  const pillH = 20;
++  const pillX = w - pillW - 12;
++  const pillY = meta.trafficLights ? (CODE_WINDOW_TITLEBAR_H - pillH) / 2 : 10;
++  if (pillX > (meta.trafficLights ? 72 : 12)) {
++    const pill = doc.createElementNS(SVG_NS, "rect");
++    pill.setAttribute("x", `${pillX}`);
++    pill.setAttribute("y", `${pillY}`);
++    pill.setAttribute("width", `${pillW}`);
++    pill.setAttribute("height", `${pillH}`);
++    pill.setAttribute("rx", "6");
++    pill.setAttribute("fill", pal.badgeBg);
++    g.appendChild(pill);
++
++    const pillText = doc.createElementNS(SVG_NS, "text");
++    pillText.textContent = badge;
++    pillText.setAttribute("x", `${pillX + pillW / 2}`);
++    pillText.setAttribute("y", `${pillY + 13.5}`);
++    pillText.setAttribute("text-anchor", "middle");
++    pillText.setAttribute("font-family", "-apple-system, BlinkMacSystemFont, sans-serif");
++    pillText.setAttribute("font-size", "10px");
++    pillText.setAttribute("font-weight", "600");
++    pillText.setAttribute("fill", pal.badgeText);
++    g.appendChild(pillText);
++  }
++
++  return g;
++};
++
++export const renderHighlightedCodeSvg = (
++  doc: Document,
++  element: ExcalidrawTextElement,
++  meta: CodeWindowMeta,
++  lines: readonly string[],
++  horizontalOffset: number,
++  lineHeightPx: number,
++  verticalOffset: number,
++  direction: string,
++  node: SVGGElement,
++) => {
++  for (let i = 0; i < lines.length; i++) {
++    const text = doc.createElementNS(SVG_NS, "text");
++    text.setAttribute("x", `${horizontalOffset}`);
++    text.setAttribute("y", `${i * lineHeightPx + verticalOffset}`);
++    text.setAttribute("font-family", getFontFamilyString(element));
++    text.setAttribute("font-size", `${element.fontSize}px`);
++    text.setAttribute("text-anchor", "start");
++    text.setAttribute("style", "white-space: pre;");
++    text.setAttribute("direction", direction);
++    text.setAttribute("dominant-baseline", "alphabetic");
++
++    const tokens = tokenizeCodeLine(lines[i], meta.language, meta.theme);
++    if (tokens.length === 0) {
++      text.textContent = "";
++    } else {
++      for (const token of tokens) {
++        const tspan = doc.createElementNS(SVG_NS, "tspan");
++        tspan.setAttribute("fill", token.color);
++        tspan.textContent = token.text;
++        text.appendChild(tspan);
++      }
++    }
++    node.appendChild(text);
++  }
++};
++
++export const findSelectedCodeWindow = (
++  elements: readonly ExcalidrawElement[],
++  selectedIds: Readonly<Record<string, true>>,
++): { container: ExcalidrawRectangleElement; meta: CodeWindowMeta } | null => {
++  const map = arrayToMap(elements);
++  for (const id of Object.keys(selectedIds)) {
++    if (!selectedIds[id]) continue;
++    const el = map.get(id);
++    if (!el || el.isDeleted) continue;
++    const container =
++      isTextElement(el) && el.containerId ? map.get(el.containerId) : el;
++    if (!container || container.type !== "rectangle" || container.isDeleted) {
++      continue;
++    }
++    const meta = getCodeWindowMeta(container);
++    if (meta) {
++      return { container: container as ExcalidrawRectangleElement, meta };
++    }
++  }
++  return null;
++};
++
++export const createCodeWindowElements = ({
++  x,
++  y,
++  width = 620,
++  language = "typescript",
++  trafficLights = true,
++  theme = "dark",
++  title,
++  code = DEFAULT_CODE_SNIPPET,
++}: {
++  x: number;
++  y: number;
++  width?: number;
++  language?: CodeLanguage;
++  trafficLights?: boolean;
++  theme?: CodeWindowTheme;
++  title?: string;
++  code?: string;
++}): {
++  elements: NonDeletedExcalidrawElement[];
++  containerId: string;
++  textId: string;
++} => {
++  const langInfo =
++    CODE_LANGUAGES.find((l) => l.id === language) ?? CODE_LANGUAGES[0];
++  const meta: CodeWindowMeta = {
++    language,
++    trafficLights,
++    title: title ?? langInfo.defaultTitle,
++    theme,
++  };
++  const pal = getCodePalette(theme);
++  const pad = getCodeWindowPadding(meta);
++  const fontSize = 15;
++  const fontFamily = FONT_FAMILY.Cascadia;
++  const wrapped = wrapText(
++    code,
++    getFontString({ fontFamily, fontSize }),
++    Math.max(120, width - pad.left - pad.right),
++  );
++  const baseText = newTextElement({
++    x: x + pad.left,
++    y: y + pad.top,
++    text: wrapped,
++    originalText: code,
++    fontSize,
++    fontFamily,
++    strokeColor: pal.plain,
++    textAlign: "left",
++    verticalAlign: "top",
++    customData: { [CODE_WINDOW_META_KEY]: meta },
++  });
++  const metrics = measureText(
++    wrapped,
++    getFontString(baseText),
++    baseText.lineHeight,
++  );
++  const height = Math.max(210, getCodeWindowMinHeight(meta, metrics.height));
++
++  const baseRect = newElement({
++    type: "rectangle",
++    x,
++    y,
++    width,
++    height,
++    strokeColor: pal.border,
++    backgroundColor: pal.bg,
++    fillStyle: "solid",
++    strokeWidth: 1,
++    roughness: 0,
++    roundness: { type: 3 },
++    customData: { [CODE_WINDOW_META_KEY]: meta },
++  });
++
++  const text = newElementWith(baseText, {
++    containerId: baseRect.id,
++    x: x + pad.left,
++    y: y + pad.top,
++    width: Math.max(metrics.width, width - pad.left - pad.right),
++    height: metrics.height,
++  });
++
++  const rect = newElementWith(baseRect, {
++    boundElements: [{ type: "text", id: text.id }],
++  });
++
++  return { elements: [rect, text], containerId: rect.id, textId: text.id };
++};
++
++// Desktop text edits carry ordinary label geometry. Reflow the changed pair
++// before history capture, without mutating the previous scene or caller data.
++export const reflowCodeEdits = (
++  elements: readonly ExcalidrawElement[],
++  current: Readonly<ElementsMap>,
++) => {
++  let next: ElementsMap | undefined;
++  for (const element of elements) {
++    if (!isTextElement(element) || !element.containerId || !getCodeWindowMeta(element)) {
++      continue;
++    }
++    const previous = current.get(element.id);
++    if (!previous || !isTextElement(previous) || previous.originalText === element.originalText) {
++      continue;
++    }
++    next ??= arrayToMap(elements);
++    const box = next.get(element.containerId);
++    if (!box || box.type !== "rectangle" || getBoundTextElementId(box) !== element.id ||
++        !getCodeWindowMeta(box)) {
++      continue;
++    }
++    const panel = { ...box };
++    const text = { ...element };
++    redrawTextBoundingBox(text, panel, next, false);
++    next.set(panel.id, panel);
++    next.set(text.id, text);
++  }
++  return next ? Array.from(next.values()) : elements;
++};
++
++export const updateCodeWindowElements = (
++  elements: readonly ExcalidrawElement[],
++  containerId: string,
++  patch: Partial<CodeWindowMeta>,
++): ExcalidrawElement[] => {
++  const map = arrayToMap(elements);
++  const container = map.get(containerId);
++  if (!container || container.type !== "rectangle" || container.isDeleted) {
++    return [...elements];
++  }
++  const prevMeta = getCodeWindowMeta(container);
++  if (!prevMeta) return [...elements];
++
++  const nextLanguage = patch.language ?? prevMeta.language;
++  const prevDefaultTitle =
++    CODE_LANGUAGES.find((l) => l.id === prevMeta.language)?.defaultTitle;
++  const nextDefaultTitle =
++    CODE_LANGUAGES.find((l) => l.id === nextLanguage)?.defaultTitle ?? prevMeta.title;
++  const nextTitle =
++    patch.title !== undefined
++      ? patch.title
++      : patch.language && prevMeta.title === prevDefaultTitle
++      ? nextDefaultTitle
++      : prevMeta.title;
++
++  const nextMeta: CodeWindowMeta = {
++    language: nextLanguage,
++    trafficLights: patch.trafficLights ?? prevMeta.trafficLights,
++    title: nextTitle,
++    theme: patch.theme ?? prevMeta.theme,
++  };
++  const pal = getCodePalette(nextMeta.theme);
++  const pad = getCodeWindowPadding(nextMeta);
++  const textId = getBoundTextElementId(container);
++  const textEl = textId ? map.get(textId) : undefined;
++
++  let nextHeight = container.height;
++  let updatedText: ExcalidrawTextElement | null = null;
++  const updatedRectBase = newElementWith(container, {
++    backgroundColor: pal.bg,
++    strokeColor: pal.border,
++    customData: {
++      ...container.customData,
++      [CODE_WINDOW_META_KEY]: nextMeta,
++    },
++  });
++
++  if (textEl && isTextElement(textEl) && !textEl.isDeleted) {
++    const maxW = Math.max(80, updatedRectBase.width - pad.left - pad.right);
++    const wrapped = wrapText(
++      textEl.originalText,
++      getFontString(textEl),
++      maxW,
++    );
++    const metrics = measureText(
++      wrapped,
++      getFontString(textEl),
++      textEl.lineHeight,
++    );
++    nextHeight = Math.max(
++      container.height,
++      getCodeWindowMinHeight(nextMeta, metrics.height),
++    );
++    const finalRect =
++      nextHeight !== updatedRectBase.height
++        ? newElementWith(updatedRectBase, { height: nextHeight })
++        : updatedRectBase;
++    const candidateMap = arrayToMap(elements);
++    candidateMap.set(finalRect.id, finalRect);
++    const candidateText = {
++      ...textEl,
++      text: wrapped,
++      width: metrics.width,
++      height: metrics.height,
++    } as ExcalidrawTextElementWithContainer;
++    const pos = computeBoundTextPosition(finalRect, candidateText, candidateMap);
++    updatedText = newElementWith(textEl, {
++      text: wrapped,
++      width: metrics.width,
++      height: metrics.height,
++      x: pos.x,
++      y: pos.y,
++      strokeColor: pal.plain,
++      customData: {
++        ...textEl.customData,
++        [CODE_WINDOW_META_KEY]: nextMeta,
++      },
++    });
++    return elements.map((el) => {
++      if (el.id === finalRect.id) return finalRect;
++      if (el.id === updatedText!.id) return updatedText!;
++      return el;
++    });
++  }
++
++  return elements.map((el) => (el.id === updatedRectBase.id ? updatedRectBase : el));
++};
+diff --git a/packages/excalidraw/element/textElement.ts b/packages/excalidraw/element/textElement.ts
+index de948d9..7183cda 100644
+--- a/packages/excalidraw/element/textElement.ts
++++ b/packages/excalidraw/element/textElement.ts
+@@ -29,6 +29,17 @@ import {
+ } from "./containerCache";
+ import type { ExtractSetType } from "../utility-types";
+ import { measureText } from "./textMeasurements";
++import { getCodeWindowMeta, getCodeWindowMinHeight, getCodeWindowPadding } from "./codeWindow";
++
++export const getBoundTextContainerHeight = (
++  container: ExcalidrawElement,
++  textHeight: number,
++) => {
++  const meta = getCodeWindowMeta(container);
++  return meta
++    ? getCodeWindowMinHeight(meta, textHeight)
++    : computeContainerDimensionForBoundText(textHeight, container.type);
++};
+ 
+ export const redrawTextBoundingBox = (
+   textElement: ExcalidrawTextElement,
+@@ -79,10 +90,7 @@ export const redrawTextBoundingBox = (
+     const maxContainerWidth = getBoundTextMaxWidth(container, textElement);
+ 
+     if (!isArrowElement(container) && metrics.height > maxContainerHeight) {
+-      const nextHeight = computeContainerDimensionForBoundText(
+-        metrics.height,
+-        container.type,
+-      );
++      const nextHeight = getBoundTextContainerHeight(container, metrics.height);
+       mutateElement(container, { height: nextHeight }, informMutation);
+       updateOriginalContainerCache(container.id, nextHeight);
+     }
+@@ -195,10 +203,7 @@ export const handleBindTextResize = (
+     }
+     // increase height in case text element height exceeds
+     if (nextHeight > maxHeight) {
+-      containerHeight = computeContainerDimensionForBoundText(
+-        nextHeight,
+-        container.type,
+-      );
++      containerHeight = getBoundTextContainerHeight(container, nextHeight);
+ 
+       const diff = containerHeight - container.height;
+       // fix the y coord when resizing from ne/nw/n
+@@ -347,6 +352,14 @@ export const getContainerCenter = (
+ };
+ 
+ export const getContainerCoords = (container: NonDeletedExcalidrawElement) => {
++  const codeMeta = getCodeWindowMeta(container);
++  if (codeMeta) {
++    const pad = getCodeWindowPadding(codeMeta);
++    return {
++      x: container.x + pad.left,
++      y: container.y + pad.top,
++    };
++  }
+   let offsetX = BOUND_TEXT_PADDING;
+   let offsetY = BOUND_TEXT_PADDING;
+ 
+@@ -475,6 +488,11 @@ export const getBoundTextMaxWidth = (
+     // Math.round(width / 2) - https://github.com/excalidraw/excalidraw/pull/6265
+     return Math.round(width / 2) - BOUND_TEXT_PADDING * 2;
+   }
++  const codeMeta = getCodeWindowMeta(container);
++  if (codeMeta) {
++    const pad = getCodeWindowPadding(codeMeta);
++    return Math.max(80, width - pad.left - pad.right);
++  }
+   return width - BOUND_TEXT_PADDING * 2;
+ };
+ 
+@@ -501,6 +519,11 @@ export const getBoundTextMaxHeight = (
+     // Math.round(height / 2) - https://github.com/excalidraw/excalidraw/pull/6265
+     return Math.round(height / 2) - BOUND_TEXT_PADDING * 2;
+   }
++  const codeMeta = getCodeWindowMeta(container);
++  if (codeMeta) {
++    const pad = getCodeWindowPadding(codeMeta);
++    return Math.max(0, height - pad.top - pad.bottom);
++  }
+   return height - BOUND_TEXT_PADDING * 2;
+ };
+ 
+diff --git a/packages/excalidraw/locales/en.json b/packages/excalidraw/locales/en.json
+index f14b797..3aceeb7 100644
+--- a/packages/excalidraw/locales/en.json
++++ b/packages/excalidraw/locales/en.json
+@@ -94,6 +94,10 @@
+     "madeWithExcalidraw": "Made with Excalidraw",
+     "group": "Group selection",
+     "ungroup": "Ungroup selection",
++    "codeWindow": "Code Window",
++    "codeWindowLanguage": "Language",
++    "codeWindowTrafficLights": "Toggle window controls",
++    "codeWindowTheme": "Toggle code theme",
+     "collaborators": "Collaborators",
+     "toggleGrid": "Toggle grid",
+     "addToLibrary": "Add to library",
+@@ -290,6 +294,7 @@
+     "link": "Add / Update link for a selected shape",
+     "eraser": "Eraser",
+     "frame": "Frame tool",
++    "codeWindow": "Insert editable code window",
+     "magicframe": "Wireframe to code",
+     "embeddable": "Web Embed",
+     "laser": "Laser pointer",
+diff --git a/packages/excalidraw/renderer/renderElement.ts b/packages/excalidraw/renderer/renderElement.ts
+index d93469c..feeb283 100644
+--- a/packages/excalidraw/renderer/renderElement.ts
++++ b/packages/excalidraw/renderer/renderElement.ts
+@@ -59,6 +59,12 @@ import { LinearElementEditor } from "../element/linearElementEditor";
+ 
+ import { getContainingFrame } from "../frame";
+ import { ShapeCache } from "../scene/ShapeCache";
++import {
++  CODE_WINDOW_FILTER,
++  drawCodeWindowChromeCanvas,
++  drawHighlightedCodeCanvas,
++  getCodeWindowMeta,
++} from "../element/codeWindow";
+ import { getVerticalOffset } from "../fonts";
+ import { isRightAngleRads } from "@excalidraw/math";
+ import { getCornerRadius } from "../shapes";
+@@ -387,12 +393,25 @@ const drawElementOnCanvas = (
+   renderConfig: StaticCanvasRenderConfig,
+   appState: StaticCanvasAppState,
+ ) => {
++  const codeMeta =
++    element.type === "rectangle" || element.type === "text"
++      ? getCodeWindowMeta(element)
++      : null;
++  if (codeMeta && appState.theme === THEME.DARK) {
++    // Export draws directly into a filtered context. On screen the CSS
++    // filter runs later, after the cached element canvas is composited.
++    context.filter = renderConfig.isExporting ? "none" : CODE_WINDOW_FILTER;
++  }
+   switch (element.type) {
+     case "rectangle":
+     case "iframe":
+     case "embeddable":
+     case "diamond":
+     case "ellipse": {
++      if (codeMeta && element.type === "rectangle") {
++        drawCodeWindowChromeCanvas(context, element, codeMeta);
++        break;
++      }
+       context.lineJoin = "round";
+       context.lineCap = "round";
+       rc.draw(ShapeCache.get(element)!);
+@@ -504,12 +523,23 @@ const drawElementOnCanvas = (
+           lineHeightPx,
+         );
+ 
+-        for (let index = 0; index < lines.length; index++) {
+-          context.fillText(
+-            lines[index],
++        if (codeMeta) {
++          drawHighlightedCodeCanvas(
++            context,
++            codeMeta,
++            lines,
+             horizontalOffset,
+-            index * lineHeightPx + verticalOffset,
++            lineHeightPx,
++            verticalOffset,
+           );
++        } else {
++          for (let index = 0; index < lines.length; index++) {
++            context.fillText(
++              lines[index],
++              horizontalOffset,
++              index * lineHeightPx + verticalOffset,
++            );
++          }
+         }
+         context.restore();
+         if (shouldTemporarilyAttach) {
+diff --git a/packages/excalidraw/renderer/staticSvgScene.ts b/packages/excalidraw/renderer/staticSvgScene.ts
+index b14faf7..35628e3 100644
+--- a/packages/excalidraw/renderer/staticSvgScene.ts
++++ b/packages/excalidraw/renderer/staticSvgScene.ts
+@@ -30,6 +30,12 @@ import type {
+ } from "../element/types";
+ import { getContainingFrame } from "../frame";
+ import { ShapeCache } from "../scene/ShapeCache";
++import {
++  CODE_WINDOW_FILTER,
++  getCodeWindowMeta,
++  renderCodeWindowChromeSvg,
++  renderHighlightedCodeSvg,
++} from "../element/codeWindow";
+ import type { RenderableElementsMap, SVGRenderConfig } from "../scene/types";
+ import type { AppState, BinaryFiles } from "../types";
+ import { getFontFamilyString, isRTL, isTestEnv } from "../utils";
+@@ -140,6 +146,32 @@ const renderElementToSvg = (
+     case "rectangle":
+     case "diamond":
+     case "ellipse": {
++      const codeMeta = element.type === "rectangle" ? getCodeWindowMeta(element) : null;
++      if (codeMeta && element.type === "rectangle") {
++        const node = renderCodeWindowChromeSvg(
++          svgRoot.ownerDocument!,
++          element,
++          codeMeta,
++          offsetX,
++          offsetY,
++          degree,
++          cx,
++          cy,
++          opacity,
++        );
++        if (renderConfig.exportWithDarkMode) {
++          node.setAttribute("filter", CODE_WINDOW_FILTER);
++        }
++        const g = maybeWrapNodesInFrameClipPath(
++          element,
++          root,
++          [node],
++          renderConfig.frameRendering,
++          elementsMap,
++        );
++        addToRoot(g || node, element);
++        break;
++      }
+       const shape = ShapeCache.generateElementShape(element, null);
+       const node = roughSVGDrawWithPrecision(
+         rsvg,
+@@ -631,19 +663,37 @@ const renderElementToSvg = (
+             : element.textAlign === "right" || direction === "rtl"
+             ? "end"
+             : "start";
+-        for (let i = 0; i < lines.length; i++) {
+-          const text = svgRoot.ownerDocument!.createElementNS(SVG_NS, "text");
+-          text.textContent = lines[i];
+-          text.setAttribute("x", `${horizontalOffset}`);
+-          text.setAttribute("y", `${i * lineHeightPx + verticalOffset}`);
+-          text.setAttribute("font-family", getFontFamilyString(element));
+-          text.setAttribute("font-size", `${element.fontSize}px`);
+-          text.setAttribute("fill", element.strokeColor);
+-          text.setAttribute("text-anchor", textAnchor);
+-          text.setAttribute("style", "white-space: pre;");
+-          text.setAttribute("direction", direction);
+-          text.setAttribute("dominant-baseline", "alphabetic");
+-          node.appendChild(text);
++        const codeTextMeta = getCodeWindowMeta(element);
++        if (codeTextMeta) {
++          if (renderConfig.exportWithDarkMode) {
++            node.setAttribute("filter", CODE_WINDOW_FILTER);
++          }
++          renderHighlightedCodeSvg(
++            svgRoot.ownerDocument!,
++            element,
++            codeTextMeta,
++            lines,
++            horizontalOffset,
++            lineHeightPx,
++            verticalOffset,
++            direction,
++            node,
++          );
++        } else {
++          for (let i = 0; i < lines.length; i++) {
++            const text = svgRoot.ownerDocument!.createElementNS(SVG_NS, "text");
++            text.textContent = lines[i];
++            text.setAttribute("x", `${horizontalOffset}`);
++            text.setAttribute("y", `${i * lineHeightPx + verticalOffset}`);
++            text.setAttribute("font-family", getFontFamilyString(element));
++            text.setAttribute("font-size", `${element.fontSize}px`);
++            text.setAttribute("fill", element.strokeColor);
++            text.setAttribute("text-anchor", textAnchor);
++            text.setAttribute("style", "white-space: pre;");
++            text.setAttribute("direction", direction);
++            text.setAttribute("dominant-baseline", "alphabetic");
++            node.appendChild(text);
++          }
+         }
+ 
+         const g = maybeWrapNodesInFrameClipPath(
+diff --git a/packages/excalidraw/element/textWysiwyg.tsx b/packages/excalidraw/element/textWysiwyg.tsx
+index a757086..e5666c0 100644
+--- a/packages/excalidraw/element/textWysiwyg.tsx
++++ b/packages/excalidraw/element/textWysiwyg.tsx
+@@ -27,10 +27,11 @@ import {
+   redrawTextBoundingBox,
+   getBoundTextMaxHeight,
+   getBoundTextMaxWidth,
+-  computeContainerDimensionForBoundText,
++  getBoundTextContainerHeight,
+   computeBoundTextPosition,
+   getBoundTextElement,
+ } from "./textElement";
++import { getCodeWindowMeta } from "./codeWindow";
+ import { wrapText } from "./textWrapping";
+ import {
+   actionDecreaseFontSize,
+@@ -187,10 +188,7 @@ export const textWysiwyg = ({
+ 
+         // autogrow container height if text exceeds
+         if (!isArrowElement(container) && height > maxHeight) {
+-          const targetContainerHeight = computeContainerDimensionForBoundText(
+-            height,
+-            container.type,
+-          );
++          const targetContainerHeight = getBoundTextContainerHeight(container, height);
+ 
+           mutateElement(container, { height: targetContainerHeight });
+           return;
+@@ -201,10 +199,7 @@ export const textWysiwyg = ({
+           container.height > originalContainerData.height &&
+           height < maxHeight
+         ) {
+-          const targetContainerHeight = computeContainerDimensionForBoundText(
+-            height,
+-            container.type,
+-          );
++          const targetContainerHeight = getBoundTextContainerHeight(container, height);
+           mutateElement(container, { height: targetContainerHeight });
+         } else {
+           const { y } = computeBoundTextPosition(
+@@ -268,7 +263,7 @@ export const textWysiwyg = ({
+         verticalAlign,
+         color: updatedTextElement.strokeColor,
+         opacity: updatedTextElement.opacity / 100,
+-        filter: "var(--theme-filter)",
++        filter: getCodeWindowMeta(updatedTextElement) ? "none" : "var(--theme-filter)",
+         maxHeight: `${editorMaxHeight}px`,
+       });
+       editable.scrollTop = 0;
+diff --git a/packages/excalidraw/tests/codeWindow.test.tsx b/packages/excalidraw/tests/codeWindow.test.tsx
+new file mode 100644
+index 0000000..67d9f44
+--- /dev/null
++++ b/packages/excalidraw/tests/codeWindow.test.tsx
+@@ -0,0 +1,82 @@
++import React from "react";
++import { Excalidraw } from "../index";
++import { KEYS } from "../keys";
++import { CaptureUpdateAction } from "../store";
++import { createCodeWindowElements } from "../element/codeWindow";
++import { mutateElement, newElementWith } from "../element/mutateElement";
++import { handleBindTextResize } from "../element/textElement";
++import { API } from "./helpers/api";
++import { Keyboard } from "./helpers/ui";
++import { getTextEditor } from "./queries/dom";
++import { act, render, unmountComponent } from "./test-utils";
++
++unmountComponent();
++
++describe("Code window", () => {
++  const { h } = window;
++  beforeEach(async () => {
++    await render(<Excalidraw theme="dark" handleKeyboardGlobally />);
++    API.setElements(createCodeWindowElements({ x: 50, y: 50 }).elements);
++  });
++
++  it("keeps renamed code below the title and traffic lights through resize", () => {
++    const [box, text] = h.elements;
++    if (text.type !== "text") throw new Error("Missing code");
++    const code = text.originalText.replace("fetchUser", "fetchProfile");
++    // The desktop editor command supplies ordinary bound-label coordinates.
++    act(() => {
++      h.app.updateScene({
++        captureUpdate: CaptureUpdateAction.IMMEDIATELY,
++        elements: [
++          box,
++          newElementWith(text, {
++            x: box.x + 5,
++            y: box.y + 5,
++            text: code,
++            originalText: code,
++          }),
++        ],
++      });
++    });
++    const check = () => {
++      const [panel, label] = h.elements;
++      expect(label).toMatchObject({
++        containerId: panel.id,
++        originalText: code,
++      });
++      expect(panel.boundElements).toContainEqual({
++        type: "text",
++        id: label.id,
++      });
++      expect(label.x - panel.x).toBe(20);
++      expect(label.y - panel.y).toBe(52);
++      expect(label.y + label.height + 20).toBeLessThanOrEqual(
++        panel.y + panel.height,
++      );
++    };
++    check();
++    for (const [width, height] of [
++      [320, 130],
++      [320, 430],
++      [790, 420],
++      [790, 128],
++    ]) {
++      act(() => {
++        const map = h.app.scene.getNonDeletedElementsMap();
++        const panel = map.get(box.id)!;
++        mutateElement(panel, { width, height });
++        handleBindTextResize(panel, map, "se");
++      });
++      check();
++    }
++  });
++
++  it("keeps light editor text on the dark code panel without a second inversion", async () => {
++    API.setSelectedElements([h.elements[1]]);
++    Keyboard.keyPress(KEYS.ENTER);
++    const editor = await getTextEditor(".excalidraw-wysiwyg");
++    expect(editor.style.filter).toBe("none");
++    expect(editor.style.color).toBe("rgb(205, 214, 244)");
++    expect(h.elements[0].backgroundColor).toBe("#14161f");
++  });
++});
+diff --git a/packages/excalidraw/element/textWysiwyg.test.tsx b/packages/excalidraw/element/textWysiwyg.test.tsx
+index 0842e30..d02da5e 100644
+--- a/packages/excalidraw/element/textWysiwyg.test.tsx
++++ b/packages/excalidraw/element/textWysiwyg.test.tsx
+@@ -886,7 +886,7 @@ describe("textWysiwyg", () => {
+ 
+       expect(text.fontFamily).toEqual(FONT_FAMILY.Excalifont);
+ 
+-      fireEvent.click(screen.getByTitle(/code/i));
++      fireEvent.click(screen.getByTitle("Code"));
+ 
+       expect(
+         (h.elements[1] as ExcalidrawTextElementWithContainer).fontFamily,
+@@ -1274,7 +1274,7 @@ describe("textWysiwyg", () => {
+       mouse.select(rectangle);
+       Keyboard.keyPress(KEYS.ENTER);
+ 
+-      fireEvent.click(screen.getByTitle(/code/i));
++      fireEvent.click(screen.getByTitle("Code"));
+ 
+       expect(
+         (h.elements[1] as ExcalidrawTextElementWithContainer).fontFamily,
+@@ -1302,7 +1302,7 @@ describe("textWysiwyg", () => {
+       mouse.select(rectangle);
+       Keyboard.keyPress(KEYS.ENTER);
+ 
+-      fireEvent.click(screen.getByTitle(/code/i));
++      fireEvent.click(screen.getByTitle("Code"));
+       expect(
+         (h.elements[1] as ExcalidrawTextElementWithContainer).fontFamily,
+       ).toEqual(FONT_FAMILY["Comic Shanns"]);

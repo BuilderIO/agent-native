@@ -2206,3 +2206,33 @@ adaptive layout mod with photo tiles and a solid background.
 Sample photos from Unsplash via picsum.photos.
 https://github.com/gelenmedya/rustyfiles/tree/e8df0b4388445d16aad6bc0143b88ce3465b6105
 See the MIT License above. These previews do not imply endorsement.
+
+OpenDesign (Apache-2.0), copyright 2026 Open Design contributors.
+OpenDesign is a trademark of its authors. No endorsement or trademark license is implied.
+The unmodified application icon identifies OpenDesign and is apps/web/public/app-icon.png at commit a23b2a34d55db8ffc1159d877993c630c1f55f5f:
+https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/web/public/app-icon.png
+Screenshots 1 and 2 (converted to WebP) are official upstream Product Tour captures from commit a23b2a34d55db8ffc1159d877993c630c1f55f5f:
+https://raw.githubusercontent.com/nexu-io/open-design/a23b2a34d55db8ffc1159d877993c630c1f55f5f/docs/screenshots/product-tour/studio-prototype-2026.webp
+https://raw.githubusercontent.com/nexu-io/open-design/a23b2a34d55db8ffc1159d877993c630c1f55f5f/docs/screenshots/product-tour/studio-slides-2026.png
+Screenshot 3 shows the template gallery in our local build of OpenDesign at ed27ee546ea8a3a99e8842dbf118c4ecce8073e1.
+Unofficial local build from upstream Apache-2.0 source; not made or endorsed by OpenDesign's authors.
+The Apache License, Version 2.0 text appears below under "HyperFrames, StackEdit and JSON Crack".
+
+Presenton (Apache-2.0), copyright 2025 presenton.
+Presenton is a trademark of its authors. No endorsement or trademark license is implied.
+The unmodified application icon identifies Presenton and is electron/build/icon.iconset/icon_256x256.png at commit 259ee3ad22195eb51f95b8ccb72d783457c14a4a:
+https://github.com/presenton/presenton/blob/259ee3ad22195eb51f95b8ccb72d783457c14a4a/electron/build/icon.iconset/icon_256x256.png
+Screenshots (converted to WebP) are official upstream captures from Presenton's documentation (https://docs.presenton.ai/user-guide/create-new-presentation):
+https://mintcdn.com/presenton-521d9e2f/a7GBkBOgfm-3ZeQM/images/cloud/editor.png
+https://mintcdn.com/presenton-521d9e2f/isevrd3o6JPIkznF/images/user-guide/creating-presentations/generation-workflow/open-source-generate-overview.png
+https://mintcdn.com/presenton-521d9e2f/isevrd3o6JPIkznF/images/user-guide/creating-presentations/cloud-closeups/outline-review.png
+Unofficial local build from upstream Apache-2.0 source (see upstream NOTICE for third-party dependency attributions); not made or endorsed by Presenton's authors.
+The Apache License, Version 2.0 text appears below under "HyperFrames, StackEdit and JSON Crack".
+
+Pireel 0.1.0, https://github.com/pireel/pireel (AGPL-3.0-only)
+The pireel.svg tile icon is original artwork made for this project under the license of this
+repository. It is not affiliated with or endorsed by Pireel or its authors.
+The pireel.webp, pireel-2.webp and pireel-3.webp screenshots show the product interface running locally. App names and
+marks belong to their respective owners.
+The demo clip uses James Wheeler’s photograph of Moraine Lake.
+https://www.pexels.com/photo/lake-and-mountain-417074/ (Pexels License)

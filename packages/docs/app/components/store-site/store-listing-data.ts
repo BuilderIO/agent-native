@@ -1,6 +1,19 @@
+import enUS from "../../i18n/en-US";
 import type { Listing } from "./store-listing-copy";
 
 export const listings: Readonly<Record<string, Listing | undefined>> = {
+  opendesign: {
+    overview: enUS.store.listing.opendesign.overview,
+    features: Object.values(enUS.store.listing.opendesign.features),
+  },
+  pireel: {
+    overview: enUS.store.listing.pireel.overview,
+    features: Object.values(enUS.store.listing.pireel.features),
+  },
+  presenton: {
+    overview: enUS.store.listing.presenton.overview,
+    features: Object.values(enUS.store.listing.presenton.features),
+  },
   audacity: {
     alternative: "Adobe Audition",
     overview:
@@ -37,7 +50,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     features: [
       "Compose images in layers",
       "Zoom in for detail work",
-      "Use the Navigator mod to keep the whole canvas in view",
+      "Keep the whole canvas in view with the built-in Navigator",
     ],
   },
   helio: {
@@ -184,13 +197,12 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   "open-webui": {
     alternative: "ChatGPT",
     overview:
-      "Open WebUI is a free, open-source alternative to ChatGPT for chatting with AI models you choose. It starts with nothing connected, and your conversations, prompts and notes stay in a private database on your Mac.",
+      "Open WebUI lets you chat with a model on your Mac or connect to a provider. If you use a remote model, your messages go to that provider.",
     features: [
       "Chat with a model you run yourself",
       "Connect a provider you already use",
       "Keep conversations in a private local database",
       "Save prompts and notes for later",
-      "Start with no account and no data leaving your Mac",
     ],
   },
   zen: {
@@ -289,13 +301,11 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   notecraft: {
     alternative: "Microsoft OneNote",
     overview:
-      "NoteCraft is a free, open-source alternative to Microsoft OneNote for keeping written notes, sketches and reference material together. Notebooks live in ordinary folders on your device, so you decide how to organize and back them up.",
+      "NoteCraft is a free, open-source alternative to Microsoft OneNote for sketching beside your notes. Use it as a scratchpad. Save your work elsewhere before refreshing or closing the tab.",
     features: [
       "Keep notes, sketches and references on one page",
       "Place a diagram beside meeting notes",
-      "Store notebooks in ordinary folders on your device",
-      "Organize and back up notebooks your own way",
-      "Edit as long as the tab stays open",
+      "Tag a paragraph or add a to-do",
     ],
   },
   wordcraft: {
@@ -349,7 +359,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   mailcraft: {
     alternative: "Microsoft Outlook",
     overview:
-      "MailCraft is a free, open-source alternative to Microsoft Outlook that brings messages, appointments, contacts and tasks into one window. It opens with a sample inbox offline, so you can explore the layout right away.",
+      "This offline demo of MailCraft lets you explore mail, appointments, contacts and tasks with sample messages. You can’t connect your Outlook inbox here.",
     features: [
       "Browse messages in a familiar folder and reading pane",
       "Keep appointments, contacts and tasks in one window",
@@ -372,7 +382,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   "code-server": {
     alternative: "Visual Studio Code",
     overview:
-      "VS Code (Open Source) uses code-server to open a local project in a private profile. Edit files, run terminal commands and review Git changes in the same window.",
+      "VS Code (OSS) uses code-server to open a local project in a private profile. Edit files, run terminal commands and review Git changes in the same window.",
     features: [
       "Browse project files in a familiar file tree",
       "Run commands in the built-in terminal",
@@ -420,13 +430,12 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   openclaw: {
     alternative: "Manus",
     overview:
-      "OpenClaw is a free, open-source alternative to Manus for chatting with AI agents. It runs on your Mac in a private folder, with channels and cron jobs kept off until you opt in.",
+      "OpenClaw is a free, open-source alternative to Manus for chatting with AI agents. It runs on your Mac in a private folder, with messaging channels and scheduled jobs disabled.",
     features: [
       "Chat with agents in the Control UI",
       "Inspect tool runs as agents work",
       "Manage local sessions on your Mac",
       "Keep your data in a private folder",
-      "Turn on channels and cron jobs when ready",
     ],
   },
   t3: {
@@ -754,6 +763,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   fontcraft: {
+    alternative: "Typeface",
     overview:
       "FontCraft helps you manage the fonts you choose for brands, publications and digital products. Bring your font folders into one visual library and compare how families set the same words.",
     features: [
@@ -800,9 +810,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   soundcraft: {
     alternative: "Adobe Audition",
     overview:
-      "SoundCraft is a free, open-source alternative to Adobe Audition for recording and editing multitrack audio. Each voice and instrument stays on its own track, so you can revise one part without recording the rest again.",
+      "SoundCraft is a free, open-source alternative to Adobe Audition for mixing multitrack audio. Record your voice in another app, then import the take and balance it against the music on a separate track.",
     features: [
-      "Record a performance onto multiple tracks",
+      "Automate track volume as the mix plays",
       "Arrange recordings alongside software instruments",
       "Mix everything into a finished track",
       "Revise one part without re-recording the rest",

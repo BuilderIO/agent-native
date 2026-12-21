@@ -11,11 +11,10 @@ export function useModCopy() {
   const s = (key: string, defaultValue: string) =>
     t(`store.mods.${key}`, { defaultValue });
   return {
-    allApps: s("allApps", "All apps"),
-    filterByApp: s("filterByApp", "Filter mods by app"),
     appName: (id: Exclude<ModAppId, "t3">) =>
       s(`app.${id}`, appNames.get(id) ?? id),
-    name: (id: string) => s(`${id}.name`, modName(id)),
+    name: (id: string) =>
+      t(`store.modNames.${id}`, { defaultValue: modName(id) }),
     summary: (id: string) => {
       const legacy = legacySummaryKeys[id];
       return legacy

@@ -1,14 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="coral" x1="0" y1="0" x2=".4" y2="1">
-      <stop stop-color="#ff8852"/>
-      <stop offset="1" stop-color="#dc263c"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="15" fill="url(#coral)"/>
-  <path fill="white" d="M9 20a9 9 0 0 1 9-9h28a9 9 0 0 1 9 9v19a9 9 0 0 1-9 9H30L18 56v-8a9 9 0 0 1-9-9Z"/>
-  <g fill="none" stroke="#de3037" stroke-width="4" stroke-linecap="round">
-    <circle cx="32" cy="29.5" r="5.5"/>
-    <path d="M37.5 24v8a3.5 3.5 0 0 0 7 0A13 13 0 1 0 35 42"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="bg" x1="0.16" y1="0" x2="0.87" y2="1"><stop offset="0.00" stop-color="#FF9A62"/><stop offset="1.00" stop-color="#E62F54"/></linearGradient><linearGradient id="gl" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".26"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="sh" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.6" flood-color="#0b0420" flood-opacity=".34"/></filter></defs>
+<rect width="64" height="64" rx="15" fill="url(#bg)"/><rect width="64" height="64" rx="15" fill="url(#gl)"/>
+
+<g filter="url(#sh)"><rect x="7" y="10" width="46" height="29" rx="5" fill="#fff"/></g>
+<rect x="12" y="15" width="19" height="4" rx="2" fill="#3B1530"/><rect x="12" y="22" width="22" height="2.6" rx="1.3" fill="#F4C4B6"/><rect x="12" y="27" width="16" height="2.6" rx="1.3" fill="#F4C4B6"/>
+<rect x="37" y="15" width="11" height="17" rx="2.5" fill="#FFD7C6"/><circle cx="42.5" cy="21" r="2.4" fill="#FF7A59"/><path d="M37 32L43 25.5L48 32Z" fill="#F0476C"/>
+<g filter="url(#sh)"><path d="M26 36.5h24a7 7 0 0 1 7 7v1a7 7 0 0 1-7 7H33l-7 5v-6.2a7 7 0 0 1-3-5.8v-1a7 7 0 0 1 3-6Z" fill="#2B1030"/></g>
+<g transform="translate(40 44.5) scale(0.85)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle r="2.7"/><path d="M2.7-2.7V1.5Q2.7 3.3 4.5 3.3Q6.8 3.3 6.8 0A6.8 6.8 0 1 0 3.4 5.9"/></g>
+<rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
 </svg>

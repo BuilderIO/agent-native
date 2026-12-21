@@ -146,7 +146,9 @@ async function runCalls(
       ...(resumed?.history ?? []),
     ],
     actions,
-    toolLimits: { timeoutMs: 1000 },
+    // A call on a slow CI runner has taken over a second, and a timed-out
+    // call fails these tests with a confusing missing-write assertion.
+    toolLimits: { timeoutMs: 4000 },
     ...(approveCalls
       ? {
           approvedToolCalls: calls.map(({ name, input }) =>

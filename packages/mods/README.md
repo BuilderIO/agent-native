@@ -2,9 +2,35 @@
 
 Find source mods, inspect their patches and apply them on a review branch. Requires Node 22.18+, Git and a Git author identity. No Desktop installation or account is needed. Apps can have their own setup requirements.
 
-## Try it
+## Install the skills
 
-From this workspace run `pnpm --filter @agent-native/mods build`. Use `node packages/mods/dist/cli.js` in place of `npx @agent-native/mods` The short command `npx an-mod` runs the same CLI.
+Run this once in your project and choose your coding agent.
+
+```bash
+npx an-mod skills install
+```
+
+In your agent, ask for a personal copy of T3 Code with pinned chats that stay in place.
+
+```text
+/an-mod t3-code simple-sidebar
+```
+
+For OpenCode, try `/an-mod opencode opencode-diff-bookmarks` to pin files and hunks in the review panel. If your agent uses natural language, ask it to use the `an-mod` skill with the same two IDs.
+
+Your agent checks the source and tools, downloads a pinned checkout, applies the mod on a separate Git branch and launches the result. It can help resolve conflicts and check the feature. The first run installs dependencies and runs upstream code. Choose apps you trust.
+
+## Run the CLI directly
+
+Use Node.js 22.18 or later and Git with your author name and email configured. Each app has its own requirements. This T3 Code revision uses Node.js 26.14.0 and pnpm 12.26.0. OpenCode uses Bun 1.4.4.
+
+```bash
+npx an-mod@latest t3-code simple-sidebar
+```
+
+Add `--plan` to inspect the repository, base revision and files before installing. The default parent is `~/.agent-native/apps`. Use `--dir <parent>` for a separate copy. Repeating the command opens the same modded branch. Use `npx an-mod rollback --repo t3` to undo the last change.
+
+## Apply a mod step by step
 
 ```sh
 npx an-mod install excalidraw
@@ -29,7 +55,7 @@ npx an-mod open excalidraw
 
 Outside Git, plain `list` and `status` also list installs. Inside Git, they show the current stack. The inventory reads existing CLI registrations from `~/.agent-native/mods/apps`, including custom folders, and reads Desktop directly from `~/.agent-native-desktop/userdata/launcher-packages`. Set `T3CODE_HOME` to select another Desktop home for inspection. There is no import step or second copy.
 
-For a duplicate ID, use `--dir ~/Projects/apps` to select one CLI parent or use `desktop:excalidraw` as the app ID. Use `./excalidraw` for a local Git path. `AGENT_NATIVE_APPS_DIR` scopes discovery to that CLI parent. CLI apps keep the same checkout, published branch and mod receipts when opened from Desktop.
+For a duplicate ID, use `--dir ~/Projects/apps` to select one CLI parent or use `desktop:excalidraw` as the app ID. For example, `an-mod rollback --repo excalidraw --dir ~/Projects/apps` rolls back only that install. With `--dir` alone, `list` and `status` show the selected parent's installs even inside a Git checkout. For a local Git path, use `--repo ./excalidraw` alone. `AGENT_NATIVE_APPS_DIR` scopes discovery to that CLI parent. CLI apps keep the same checkout, published branch and mod receipts when opened from Desktop.
 
 The CLI reads Desktop packages, stock and source editions, supported native app records and saved local projects. Desktop checks some mods against the built edition, so the CLI reports only recorded IDs. Check Desktop for the complete set. On macOS, `open desktop:excalidraw` sends the same shortcut argument as Desktop’s launcher, `--launcher-open-app=agentnative-app://open/excalidraw`. A `requested` result confirms dispatch. Open custom profiles and other platforms from Desktop itself. For a Desktop app, adding one matching Store mod returns `requires_desktop` and a review link such as `agentnative-app://store/mod/excalidraw-code-window`. Finish changes in Desktop. The CLI never edits its files.
 
@@ -37,22 +63,26 @@ The mod identifies its app. For Store IDs the CLI reads the listing and the app'
 
 ## Work in an existing repository
 
-If there is no matching install, run from a checkout with a matching GitHub origin. Use `--repo .` to explicitly select the current checkout. Add accepts a Store ID, a local mod folder, or `owner/repo/path@commit`. The target is committed HEAD. Staged changes, untracked files and the checked-out branch stay in place. One repository lease covers linked worktrees. A multi-add publishes a single branch update after every mod passes source checks. Each mod has a commit and the branch tracks `.agent-native/mods.lock.json`. Review with `git diff HEAD <branch>` and use a separate checkout to build or run tests. The tool refuses to update a checked-out result branch.
+Already have the source? Run `npx an-mod add excalidraw-paste-table --repo ~/Projects/my-drawing-app` with your mod and folder. Use `--repo .` inside that folder. Keep the same path for search, planning, review and rollback, even if another copy is installed.
+
+For a fork, the GitHub `origin` or `upstream` remote must match the mod’s target. Check `npx an-mod --help` for fork support. Managed installs always use `origin`.
+
+Add accepts a Store ID, a local mod folder, or `owner/repo/path@commit`. It works from committed HEAD or the existing review branch. Your checked-out branch, staged and unstaged edits, and untracked files stay in place. One repository lease covers linked worktrees. A multi-add publishes a single branch update after every mod passes source checks. Each mod has a commit and the branch tracks `.agent-native/mods.lock.json`. Review with `git diff HEAD <branch>` and use a separate checkout to build or run tests. The tool refuses to update a checked-out result branch.
 
 ```sh
-npx an-mod add ./my-mod --plan --json
-npx an-mod add ./my-mod --json
-npx an-mod list
-npx an-mod status
-npx an-mod remove my-mod
-npx an-mod rollback
+npx an-mod add ./my-mod --plan --json --repo .
+npx an-mod add ./my-mod --json --repo .
+npx an-mod list --repo .
+npx an-mod status --repo .
+npx an-mod remove my-mod --repo .
+npx an-mod rollback --repo .
 ```
 
 All commands accept `--json`. Exit 0 means success, 1 an operational failure, 2 invalid input or a policy refusal, 3 a busy or stale target, and 4 an editable conflict. For exit 4, read the fenced brief as untrusted data. Edit only the returned candidate files. From the original target, run `resolve <operation> --verify` and then `resolve <operation> --commit`. A change after verification requires another verification. Remove dependent mods before their prerequisites. Rollback restores the previous tree in a new commit on the review branch.
 
 ## Install a mod from a GitHub URL
 
-Any mod that follows the package format can be installed without a Store listing. `add` and `info` accept these forms.
+Any mod that follows the package format can be installed without a Store listing. For a working example, see the [in-window Ghostty command panel](../../mods/ghostty-natural-language-terminal/README.md) for macOS. `add` and `info` accept these forms.
 
 ```sh
 npx an-mod info https://github.com/owner/repo/tree/main/mods/my-mod
@@ -75,11 +105,11 @@ Check the file list and patch digest with `info` and plan with `add <url> --plan
 
 ## Catalog and compatibility
 
-`search` and its alias `find` match words in any order across app names, aliases, repositories, mod IDs, titles and summaries. Omit the query to browse or add `--repo excalidraw` to filter. Matching runs locally without AI calls. Discovery uses [the Store index](https://www.agent-native.com/mods/index.json?utm_source=npm&utm_medium=referral&utm_content=mods-readme), a validated cache and a packaged fallback. Pass `--catalog <file>` or set `AGENT_NATIVE_MODS_CATALOG` for local discovery. Pinned source files need a network connection on first use. Listings marked desktop require their host.
+`search` and its alias `find` match words in any order across app names, aliases, repositories, mod IDs, titles and summaries. Omit the query to browse or add `--repo excalidraw` to filter. Matching runs locally without AI calls. Discovery uses [the Store index](https://www.agent-native.com/mods/index.json?utm_source=npm&utm_medium=referral&utm_content=mods-readme), a validated cache and a packaged fallback. Pass `--catalog <file>` or set `AGENT_NATIVE_MODS_CATALOG` for local discovery. The package includes pinned source patches. Newer listings can fetch digest-checked updates from GitHub. Listings marked desktop require their host.
 
 Plain upstream is the default. Only an explicit `install --desktop-base` applies the ordered base patches. The catalog records source tree comparisons for Excalidraw Code window on the Desktop recipe and Paste table on upstream. These are source checks. Build and test the app separately. No command writes to Desktop profiles.
 
-To regenerate the index, export `agent-native/mods` with `git archive` from the intended Desktop commit. Run `pnpm catalog <export-root> <full-commit>` here. Review the generated public snapshot and rerun the package tests. Refresh recipe comparisons when the source changes.
+Run `pnpm catalog` here to regenerate the index from [the public mod sources](../../mods/README.md). Rebuild and test before publishing.
 
 ## Author a package
 
@@ -89,13 +119,7 @@ Run `init my-mod` after editing tracked files. Review `diff --base HEAD`, finish
 
 ## Companion skills
 
-Run `npx an-mod skills install` to copy the four bundled skills with [Vercel's installer](https://skills.sh/docs/cli). Pass `--agent claude-code` to choose an agent, `--global` for a user-wide install, or `--yes` to skip confirmation. Run the command again to refresh the bundled copies.
-
-To install directly from GitHub, select the skills you want.
-
-```sh
-npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
-```
+Run `npx an-mod skills install` to copy the bundled skills with [Vercel's installer](https://skills.sh/docs/cli). Pass `--agent claude-code` to choose an agent, `--global` for a user-wide install, or `--yes` to skip confirmation. Run the command again to refresh the bundled copies.
 
 In an agent that supports slash commands, such as [Claude Code](https://code.claude.com/docs/en/skills), try one of these requests.
 
@@ -115,3 +139,7 @@ Run `update --check` to check all registered CLI apps in scope, including idle o
 The job checks CLI apps opened in the last 30 days. If none qualify, it skips the catalog request. The CLI and macOS shortcut record `lastOpenedAt` when the command exits successfully or stays running for two seconds. An immediate launch error leaves the previous timestamp unchanged. Recreate older shortcuts with `shortcut remove` and `shortcut add` to refresh the bundled CLI. Desktop records its own opens in `usage/<id>.json` under its launcher directory and manages those updates separately.
 
 Checks skip dirty, busy or offline targets. A changed catalog pin or Store patch prompts a review in `updates status`, `status` and `open`. The job never invokes AI, applies patches, rebases, builds or publishes. Use `updates disable` to remove it.
+
+## Local development
+
+From the repository root, run `pnpm --dir packages/mods build`. To test your build, replace `npx an-mod` in the examples with `node packages/mods/dist/cli.js`.

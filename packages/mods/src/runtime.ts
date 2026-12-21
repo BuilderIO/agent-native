@@ -5,6 +5,7 @@ import {
   lstatSync,
   mkdirSync,
   readFileSync,
+  readdirSync,
   realpathSync,
   renameSync,
   rmSync,
@@ -145,7 +146,7 @@ function boot() {
   return null;
 }
 // Publish a populated directory. A contender cannot rename over a nonempty lease.
-export function withLease<T>(common: string, fn: (id: string) => T) {
+function acquireLease(common: string) {
   const parent = join(common, "agent-native"),
     lock = join(parent, "writer"),
     id = randomUUID(),
@@ -191,14 +192,76 @@ export function withLease<T>(common: string, fn: (id: string) => T) {
           "Repository is busy or its lease cannot be verified",
         );
     }
-    try {
-      return fn(id);
-    } finally {
-      if (current().id === id) {
-        renameSync(lock, staging);
-      }
-    }
   } finally {
     rmSync(staging, { recursive: true, force: true });
   }
+  return {
+    id,
+    directory: lock,
+    release() {
+      if (current().id === id) {
+        renameSync(lock, staging);
+        rmSync(staging, { recursive: true, force: true });
+      }
+    },
+  };
+}
+export function withLease<T>(
+  common: string,
+  fn: (id: string, directory: string) => T,
+) {
+  const lease = acquireLease(common);
+  try {
+    return fn(lease.id, lease.directory);
+  } finally {
+    lease.release();
+  }
+}
+export async function withAsyncLease<T>(common: string, fn: () => Promise<T>) {
+  const lease = acquireLease(common);
+  try {
+    return await fn();
+  } finally {
+    lease.release();
+  }
+}
+
+// Git reports detached HEAD during a rebase or bisect, even though the
+// operation still owns a branch. Its state is local to each worktree.
+function branchInUse(common: string, ref: string) {
+  const linked = join(common, "worktrees");
+  const dirs = [common];
+  if (lstatSync(linked, { throwIfNoEntry: false }))
+    for (const id of readdirSync(linked)) dirs.push(join(linked, id));
+  return dirs.some((dir) => {
+    const state = (file: string) => {
+      const path = join(dir, file);
+      return lstatSync(path, { throwIfNoEntry: false }) && read(path).trimEnd();
+    };
+    return (
+      state("rebase-merge/head-name") === ref ||
+      state("rebase-apply/head-name") === ref ||
+      state("rebase-merge/update-refs")?.split("\n").includes(ref) ||
+      state("BISECT_START") === ref.slice("refs/heads/".length)
+    );
+  });
+}
+
+export function checkoutMatches(
+  root: string,
+  head: string,
+  branch: string,
+  ref: string,
+) {
+  return (
+    git(root, ["rev-parse", "HEAD"]) === head &&
+    git(root, ["rev-parse", "--abbrev-ref", "HEAD"]) === branch &&
+    !git(root, ["worktree", "list", "--porcelain", "-z"])
+      .split("\0")
+      .includes("branch " + ref) &&
+    !branchInUse(
+      git(root, ["rev-parse", "--path-format=absolute", "--git-common-dir"]),
+      ref,
+    )
+  );
 }

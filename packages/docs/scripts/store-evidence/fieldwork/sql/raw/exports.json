@@ -1,0 +1,66 @@
+[
+  {
+    "app": "db",
+    "run": 0,
+    "file": "raw/db0.csv",
+    "bytes": 412,
+    "mtimeNs": "1797730414556197534",
+    "startMs": null
+  },
+  {
+    "app": "db",
+    "run": 1,
+    "file": "raw/db1.csv",
+    "bytes": 412,
+    "mtimeNs": "1797730447414485603",
+    "startMs": 1797730447248
+  },
+  {
+    "app": "db",
+    "run": 2,
+    "file": "raw/db2.csv",
+    "bytes": 412,
+    "mtimeNs": "1797730498069852740",
+    "startMs": 1797730497873
+  },
+  {
+    "app": "db",
+    "run": 3,
+    "file": "raw/db3.csv",
+    "bytes": 412,
+    "mtimeNs": "1797730503560867921",
+    "startMs": 1797730503394
+  },
+  {
+    "app": "tp",
+    "run": 0,
+    "file": "raw/tp0.csv",
+    "bytes": 405,
+    "mtimeNs": "1797729644908723311",
+    "startMs": null
+  },
+  {
+    "app": "tp",
+    "run": 1,
+    "file": "raw/tp1.csv",
+    "bytes": 405,
+    "mtimeNs": "1797730563464517884",
+    "startMs": 1797730563439
+  },
+  {
+    "app": "tp",
+    "run": 2,
+    "file": "raw/tp2.csv",
+    "bytes": 405,
+    "mtimeNs": "1797730574958010369",
+    "startMs": 1797730574940
+  },
+  {
+    "app": "tp",
+    "run": 3,
+    "file": "raw/tp3.csv",
+    "bytes": 405,
+    "mtimeNs": "1797730595697676387",
+    "startMs": 1797730595665
+  }
+]

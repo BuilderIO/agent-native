@@ -157,6 +157,7 @@ import { putSetting } from "../settings/store.js";
 import {
   AUTH_SIGNUP_DOMAIN_NOT_ALLOWED_CODE,
   AUTH_SIGNUP_INVITE_ONLY_CODE,
+  AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE,
   resolveNativeAuthCopy,
   signupDomainNotAllowedMessage,
 } from "../shared/auth-copy.js";
@@ -1995,7 +1996,7 @@ const EXPECTED_AUTH_FAILURE_PATTERNS: RegExp[] = [
   /already\s+(exists|registered|in\s+use)/i,
   /not\s+verified/i,
   /INVITE_ONLY|invite-only/i,
-  /SIGNUP_DOMAIN_NOT_ALLOWED/i,
+  /SIGNUP_DOMAIN_NOT_ALLOWED|SIGNUP_VERIFIED_EMAIL_REQUIRED/i,
   /sign[_ -]?up.*disabled|SIGNUP_DISABLED/i,
 ];
 
@@ -2113,6 +2114,7 @@ async function resumeIdentityRekeyForSession(email: string): Promise<void> {
 export function publicAuthError(
   error: unknown,
   fallback: string,
+  event?: H3Event,
 ): { message: string; statusCode?: number; code?: string } {
   const authError = error as { code?: unknown; message?: unknown };
   const message =
@@ -2139,6 +2141,16 @@ export function publicAuthError(
       ),
       statusCode: 403,
       code: AUTH_SIGNUP_DOMAIN_NOT_ALLOWED_CODE,
+    };
+  }
+  if (details.includes(AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE)) {
+    const copy = event
+      ? requestAuthCopy(event)
+      : resolveNativeAuthCopy(undefined);
+    return {
+      message: copy.signupVerifiedEmailRequired,
+      statusCode: 403,
+      code: AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE,
     };
   }
   if (details.includes(AUTH_SIGNUP_INVITE_ONLY_CODE)) {
@@ -2202,6 +2214,7 @@ export function publicAuthError(
 function publicAuthErrorFromPayload(
   payload: Record<string, unknown>,
   fallback: string,
+  event?: H3Event,
 ): { message: string; statusCode?: number; code?: string } {
   const payloadError =
     typeof payload.error === "string" ? payload.error : undefined;
@@ -2219,7 +2232,7 @@ function publicAuthErrorFromPayload(
       : payloadError && code !== payloadError
         ? payloadError
         : undefined;
-  return publicAuthError({ code, message }, fallback);
+  return publicAuthError({ code, message }, fallback, event);
 }
 
 function betterAuthErrorFallback(path: string): string {
@@ -2240,7 +2253,7 @@ function betterAuthErrorFallback(path: string): string {
 async function sanitizeBetterAuthErrorResponse(
   response: Response,
   fallback: string,
-  request: { path: string; method: string },
+  request: { path: string; method: string; event: H3Event },
 ): Promise<Response> {
   if (response.status < 400) return response;
   const payload = await response
@@ -2252,9 +2265,14 @@ async function sanitizeBetterAuthErrorResponse(
   }
   const rawPayload = payload as Record<string, unknown>;
 
-  const authError = publicAuthErrorFromPayload(rawPayload, fallback);
+  const authError = publicAuthErrorFromPayload(
+    rawPayload,
+    fallback,
+    request.event,
+  );
   if (
     authError.code !== AUTH_SIGNUP_INVITE_ONLY_CODE &&
+    authError.code !== AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE &&
     authError.code !== AUTH_SIGNUP_DOMAIN_NOT_ALLOWED_CODE
   ) {
     const code =
@@ -6672,7 +6690,7 @@ async function mountBetterAuthRoutes(
             flowId,
           });
         } catch (error: any) {
-          const authError = publicAuthError(error, AUTH_GOOGLE_FALLBACK);
+          const authError = publicAuthError(error, AUTH_GOOGLE_FALLBACK, event);
           const msg = authError.message;
           if (callbackFlowId) {
             setDesktopExchangeError(callbackFlowId, {
@@ -7854,7 +7872,7 @@ async function mountBetterAuthRoutes(
         response = await sanitizeBetterAuthErrorResponse(
           response as Response,
           betterAuthErrorFallback(reqPath),
-          { path: reqPath, method: getMethod(event) },
+          { path: reqPath, method: getMethod(event), event },
         );
         if (isMagicLinkVerification) {
           response = await inviteOnlyMagicLinkResponse(
@@ -8299,7 +8317,7 @@ async function mountBetterAuthRoutes(
         if (!isExpectedAuthFailure(e)) {
           captureAuthError(e, { route: "signup", email });
         }
-        const authError = publicAuthError(e, AUTH_SIGNUP_FALLBACK);
+        const authError = publicAuthError(e, AUTH_SIGNUP_FALLBACK, event);
         setResponseStatus(event, authError.statusCode ?? 500);
         return {
           error: authError.message,
@@ -8550,7 +8568,7 @@ function mountAuthFallbackRoutes(app: H3App): void {
         if (!isExpectedAuthFailure(e)) {
           captureAuthError(e, { route: "signup", email });
         }
-        const authError = publicAuthError(e, AUTH_SIGNUP_FALLBACK);
+        const authError = publicAuthError(e, AUTH_SIGNUP_FALLBACK, event);
         setResponseStatus(event, authError.statusCode ?? 500);
         return {
           error: authError.message,

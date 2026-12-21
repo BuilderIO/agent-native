@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "opendesign-comments",
+  "app": "opendesign",
+  "title": "Design feedback",
+  "description": "Tag @Claude in a comment to get feedback on your work without leaving the design.",
+  "summary": "Mention @Claude in an OpenDesign comment.",
+  "base": "ed27ee546ea8a3a99e8842dbf118c4ecce8073e1",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/icon.svg",
+  "screenshots": ["assets/icon.svg"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Let me ask @Claude for feedback in a design comment. Keep regular comments local and return replies to the matching comment on the project.",
+    "illustration": true
+  }
+}

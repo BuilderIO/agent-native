@@ -1,4 +1,4 @@
-import { apps } from "./store-content";
+import { canPromote } from "./store-content";
 
 export const mods = [
   { id: "simple-sidebar", app: "t3", width: 960, height: 600 },
@@ -77,9 +77,6 @@ export const mods = [
     height: 1000,
     openApp: true,
   },
-  { id: "brave-clean-toolbar", app: "brave", useAppIcon: true, openApp: true },
-  { id: "brave-compact-chrome", app: "brave", useAppIcon: true, openApp: true },
-  { id: "brave-vertical-tabs", app: "brave", useAppIcon: true, openApp: true },
   {
     id: "chrome-devtools-quick-ports",
     app: "chrome-devtools",
@@ -89,39 +86,21 @@ export const mods = [
   {
     id: "chrome-devtools-responsive-bar",
     app: "chrome-devtools",
-    width: 1280,
-    height: 800,
+    width: 2200,
+    height: 1116,
   },
   {
-    id: "codeedit-focused-defaults",
-    app: "codeedit",
-    width: 1280,
-    height: 800,
-    openApp: true,
-  },
-  {
-    id: "codeedit-minimal-chrome",
-    app: "codeedit",
-    useAppIcon: true,
-    openApp: true,
-  },
-  {
-    id: "codeedit-terminal-comfort",
-    app: "codeedit",
-    useAppIcon: true,
-    openApp: true,
-  },
-  {
-    id: "compositor-follow-system",
+    id: "compositor-compare-edits",
     app: "compositor",
-    useAppIcon: true,
+    width: 1180,
+    height: 840,
     openApp: true,
   },
   {
-    id: "compositor-navigator",
-    app: "compositor",
-    width: 1280,
-    height: 800,
+    id: "codeedit-review-changes",
+    app: "codeedit",
+    width: 1480,
+    height: 712,
     openApp: true,
   },
   { id: "dbeaver-copy-mermaid", app: "dbeaver", width: 1008, height: 630 },
@@ -169,7 +148,6 @@ export const mods = [
   {
     id: "ghostty-assistant-handoff",
     app: "ghostty",
-    useAppIcon: true,
     openApp: true,
   },
   {
@@ -177,12 +155,6 @@ export const mods = [
     app: "ghostty",
     width: 1792,
     height: 1120,
-    openApp: true,
-  },
-  {
-    id: "ghostty-macos-comfort",
-    app: "ghostty",
-    useAppIcon: true,
     openApp: true,
   },
   {
@@ -199,19 +171,19 @@ export const mods = [
     height: 1600,
     openApp: true,
   },
-  { id: "helio-custom-scale", app: "helio", useAppIcon: true, openApp: true },
   {
-    id: "lapce-focused-defaults",
-    app: "lapce",
-    useAppIcon: true,
+    id: "helio-arpeggio-patterns",
+    app: "helio",
+    width: 832,
+    height: 520,
     openApp: true,
   },
-  { id: "lapce-minimal-chrome", app: "lapce", useAppIcon: true, openApp: true },
+  { id: "helio-custom-scale", app: "helio", openApp: true },
   {
-    id: "lapce-modal-editing",
+    id: "lapce-review-changes",
     app: "lapce",
-    width: 1280,
-    height: 800,
+    width: 1480,
+    height: 712,
     openApp: true,
   },
   {
@@ -305,19 +277,6 @@ export const mods = [
     height: 960,
   },
   {
-    id: "rustyfiles-adaptive-layout",
-    app: "rustyfiles",
-    width: 2176,
-    height: 1360,
-    openApp: true,
-  },
-  {
-    id: "rustyfiles-solid-surface",
-    app: "rustyfiles",
-    useAppIcon: true,
-    openApp: true,
-  },
-  {
     id: "squoosh-choose-background",
     app: "squoosh",
     width: 2880,
@@ -327,7 +286,14 @@ export const mods = [
   { id: "squoosh-limit-size", app: "squoosh", width: 2240, height: 1400 },
   { id: "squoosh-presets", app: "squoosh", width: 2240, height: 1480 },
   { id: "storybook-story-jump", app: "storybook", width: 1280, height: 800 },
-  { id: "storybook-viewport-bar", app: "storybook", width: 1280, height: 800 },
+  {
+    id: "rustyfiles-compare-folders",
+    app: "rustyfiles",
+    width: 820,
+    height: 330,
+    openApp: true,
+  },
+  { id: "storybook-viewport-bar", app: "storybook", width: 2200, height: 1116 },
   { id: "univer-agent-mentions", app: "univer", width: 2320, height: 1652 },
   { id: "univer-compare-sheets", app: "univer", width: 2240, height: 1400 },
   { id: "univer-formula-auditor", app: "univer", width: 2400, height: 1500 },
@@ -336,27 +302,12 @@ export const mods = [
   { id: "univer-unpivot-columns", app: "univer", width: 1280, height: 800 },
   { id: "zed-agent-tasks", app: "zed", openApp: true },
   { id: "zed-compare-syntax", app: "zed", width: 1280, height: 800 },
-  {
-    id: "zed-minimal-focus",
-    app: "zed",
-    width: 1600,
-    height: 1000,
-    openApp: true,
-  },
   { id: "zed-open-workspace", app: "zed", width: 1440, height: 900 },
-  { id: "zed-quiet-defaults", app: "zed", useAppIcon: true, openApp: true },
   {
     id: "zen-agent-split-view",
     app: "zen",
     width: 1280,
     height: 800,
-    openApp: true,
-  },
-  {
-    id: "zen-arc-command-chrome",
-    app: "zen",
-    width: 1600,
-    height: 1000,
     openApp: true,
   },
   {
@@ -366,8 +317,6 @@ export const mods = [
     height: 860,
     openApp: true,
   },
-  { id: "zen-compact-sidebar", app: "zen", useAppIcon: true, openApp: true },
-  { id: "zen-dual-toolbar", app: "zen", useAppIcon: true, openApp: true },
   {
     id: "zen-link-scrolling",
     app: "zen",
@@ -375,7 +324,6 @@ export const mods = [
     height: 900,
     openApp: true,
   },
-  { id: "zen-right-sidebar", app: "zen", useAppIcon: true, openApp: true },
   {
     id: "zen-smart-history",
     app: "zen",
@@ -478,14 +426,14 @@ export const mods = [
   {
     id: "gridcraft-compare-sheets",
     app: "gridcraft",
-    width: 1280,
-    height: 800,
+    width: 704,
+    height: 440,
   },
   {
     id: "gridcraft-unpivot-columns",
     app: "gridcraft",
-    width: 1280,
-    height: 800,
+    width: 720,
+    height: 450,
   },
   {
     id: "hyperframes-copy-chapters",
@@ -536,19 +484,286 @@ export const mods = [
   { id: "clips-loop-selection", app: "clips", width: 1216, height: 760 },
   { id: "design-check-tap-zones", app: "design", width: 1056, height: 660 },
   { id: "design-stress-text", app: "design", width: 1472, height: 920 },
+  { id: "drawdb-copy-join", app: "drawdb", width: 1280, height: 800 },
+  { id: "drawdb-find-unindexed-keys", app: "drawdb", width: 1280, height: 800 },
+  { id: "stackedit-paste-table", app: "stackedit", width: 1280, height: 800 },
+  { id: "stackedit-check-anchors", app: "stackedit", width: 1568, height: 980 },
+  { id: "mermaid-rename-node", app: "mermaid", width: 1360, height: 850 },
+  { id: "mermaid-number-edges", app: "mermaid", width: 1360, height: 850 },
+  {
+    id: "plannotator-check-overlaps",
+    app: "plannotator",
+    width: 640,
+    height: 400,
+  },
+  {
+    id: "plannotator-check-anchors",
+    app: "plannotator",
+    width: 1144,
+    height: 715,
+  },
+  {
+    id: "open-webui-compare-answers",
+    app: "open-webui",
+    width: 880,
+    height: 550,
+  },
+  {
+    id: "open-webui-collect-code",
+    app: "open-webui",
+    width: 1088,
+    height: 680,
+  },
+  {
+    id: "svgedit-select-matching-paint",
+    app: "svgedit",
+    width: 1280,
+    height: 800,
+  },
+  { id: "svgedit-merge-shades", app: "svgedit", width: 1280, height: 800 },
+  { id: "graphviz-trace-branch", app: "graphviz", width: 1280, height: 800 },
+  { id: "graphviz-shortest-route", app: "graphviz", width: 1280, height: 800 },
+  { id: "jsoncrack-create-patch", app: "jsoncrack", width: 1280, height: 800 },
+  { id: "jsoncrack-find-outliers", app: "jsoncrack", width: 1280, height: 800 },
+  { id: "dbeaver-compare-results", app: "dbeaver", width: 1440, height: 900 },
+  {
+    id: "figcraft-check-tap-zones",
+    app: "figcraft",
+    width: 1600,
+    height: 1000,
+  },
+  {
+    id: "openpencil-preview-breakpoints",
+    app: "openpencil",
+    width: 1920,
+    height: 1200,
+  },
+  {
+    id: "openslide-speaker-teleprompter",
+    app: "openslide",
+    width: 1600,
+    height: 1000,
+  },
+  {
+    id: "hyperframes-zoom-clicks",
+    app: "hyperframes",
+    width: 1440,
+    height: 900,
+  },
+  {
+    id: "pdfcraft-interleave-scans",
+    app: "pdfcraft",
+    width: 2560,
+    height: 1600,
+  },
+  { id: "pdfcraft-split-spreads", app: "pdfcraft", width: 2560, height: 1600 },
+  { id: "jspaint-mirror-brush", app: "jspaint", width: 1280, height: 800 },
+  { id: "jspaint-tile-preview", app: "jspaint", width: 1280, height: 800 },
+  {
+    id: "deckcraft-estimate-pacing",
+    app: "deckcraft",
+    width: 2208,
+    height: 1380,
+  },
+  {
+    id: "deckcraft-flag-overflow",
+    app: "deckcraft",
+    width: 2208,
+    height: 1380,
+  },
+  { id: "wordcraft-find-repeats", app: "wordcraft", width: 2360, height: 1475 },
+  {
+    id: "wordcraft-check-acronyms",
+    app: "wordcraft",
+    width: 2360,
+    height: 1475,
+  },
+  {
+    id: "designcraft-size-cover",
+    app: "designcraft",
+    width: 2144,
+    height: 1340,
+  },
+  {
+    id: "designcraft-weigh-copies",
+    app: "designcraft",
+    width: 2144,
+    height: 1340,
+  },
+  { id: "cadcraft-total-paths", app: "cadcraft", width: 2144, height: 1340 },
+  { id: "cadcraft-group-circles", app: "cadcraft", width: 2144, height: 1340 },
+  { id: "filmcraft-copy-chapters", app: "filmcraft", width: 992, height: 620 },
+  { id: "filmcraft-zoom-clicks", app: "filmcraft", width: 2560, height: 1600 },
+  {
+    id: "soundcraft-select-alternates",
+    app: "soundcraft",
+    width: 1280,
+    height: 800,
+  },
+  {
+    id: "soundcraft-strum-chords",
+    app: "soundcraft",
+    width: 1056,
+    height: 660,
+  },
+  {
+    id: "materialcraft-find-dead-ends",
+    app: "materialcraft",
+    width: 2016,
+    height: 1260,
+  },
+  {
+    id: "materialcraft-trace-impact",
+    app: "materialcraft",
+    width: 2016,
+    height: 1260,
+  },
+  {
+    id: "effectcraft-find-gaps",
+    app: "effectcraft",
+    width: 2112,
+    height: 1320,
+  },
+  {
+    id: "effectcraft-find-busy-frames",
+    app: "effectcraft",
+    width: 2112,
+    height: 1320,
+  },
+  {
+    id: "notecraft-show-backlinks",
+    app: "notecraft",
+    width: 1280,
+    height: 800,
+  },
+  {
+    id: "notecraft-find-broken-links",
+    app: "notecraft",
+    width: 1280,
+    height: 800,
+  },
+  { id: "mailcraft-split-inbox", app: "mailcraft", width: 1280, height: 800 },
+  {
+    id: "mailcraft-check-audience",
+    app: "mailcraft",
+    width: 1280,
+    height: 800,
+  },
+  {
+    id: "vectorcraft-compare-gaps",
+    app: "vectorcraft",
+    width: 1280,
+    height: 800,
+  },
+  {
+    id: "vectorcraft-flag-fractional-edges",
+    app: "vectorcraft",
+    width: 1280,
+    height: 800,
+  },
+  {
+    id: "lightcraft-focus-peaking",
+    app: "lightcraft",
+    width: 1280,
+    height: 800,
+  },
+  {
+    id: "lightcraft-blink-compare",
+    app: "lightcraft",
+    width: 1280,
+    height: 800,
+  },
+  {
+    id: "solidcraft-check-bed-fit",
+    app: "solidcraft",
+    width: 960,
+    height: 600,
+  },
+  {
+    id: "solidcraft-compare-blanks",
+    app: "solidcraft",
+    width: 960,
+    height: 600,
+  },
+  {
+    id: "texturecraft-check-seams",
+    app: "texturecraft",
+    width: 960,
+    height: 600,
+  },
+  {
+    id: "texturecraft-budget-maps",
+    app: "texturecraft",
+    width: 960,
+    height: 600,
+  },
+  {
+    id: "photocraft-check-fringes",
+    app: "photocraft",
+    width: 1600,
+    height: 1000,
+  },
+  {
+    id: "posthog-rotate-dashboards",
+    app: "posthog",
+    width: 1920,
+    height: 1200,
+  },
+  { id: "opendesign-comments", app: "opendesign" },
+  {
+    id: "opendesign-check-tap-targets",
+    app: "opendesign",
+    width: 1312,
+    height: 820,
+  },
+  { id: "presenton-comments", app: "presenton" },
+  { id: "presenton-flag-overflow", app: "presenton", width: 1344, height: 840 },
+  { id: "pireel-import-captions", app: "pireel", width: 700, height: 438 },
+  { id: "pireel-correct-all", app: "pireel", width: 706, height: 652 },
+  {
+    id: "musescore-find-parallels",
+    app: "musescore",
+    width: 1600,
+    height: 1000,
+    openApp: true,
+  },
+  {
+    id: "musescore-check-page-turns",
+    app: "musescore",
+    width: 1600,
+    height: 1000,
+    openApp: true,
+  },
+  {
+    id: "audacity-detect-plosives",
+    app: "audacity",
+    width: 1600,
+    height: 1000,
+    openApp: true,
+  },
+  {
+    id: "audacity-tame-sibilance",
+    app: "audacity",
+    width: 1344,
+    height: 840,
+    openApp: true,
+  },
 ] as const;
 export type Mod = (typeof mods)[number];
 export type ModAppId = Mod["app"];
 
 export function modImage(mod: Mod) {
-  if (mod.id === "rustyfiles-adaptive-layout")
-    return "/store-preview/apps/rustyfiles-2.webp";
   if (mod.id === "last-project") return "/store-preview/mods/last-project.svg";
   if (mod.id === "squoosh-batch-compression")
     return "/store-preview/mods/squoosh-batch-compression-detail.webp";
+  if (
+    mod.id === "chrome-devtools-responsive-bar" ||
+    mod.id === "storybook-viewport-bar"
+  )
+    return "/store-preview/mods/" + mod.id + ".webp?v=7e0c4a20a2";
   return "width" in mod ? "/store-preview/mods/" + mod.id + ".webp" : undefined;
 }
-export const featuredMods = [
+export const illustratedMods = [
   "photocraft-darkroom",
   "pdfcraft-find-blanks",
   "zed-open-workspace",
@@ -593,14 +808,96 @@ export const featuredMods = [
   "photocraft-history-wipe",
   "mail-priority-inbox",
   "calendar-conflict-preview",
+  "appflowy-agent-mentions",
+  "cadcraft-group-circles",
+  "cadcraft-total-paths",
+  "comfyui-compare-workflows",
+  "comfyui-trace-inputs",
+  "deckcraft-estimate-pacing",
+  "deckcraft-flag-overflow",
+  "designcraft-size-cover",
+  "designcraft-weigh-copies",
+  "drawdb-copy-join",
+  "drawdb-find-unindexed-keys",
+  "effectcraft-find-busy-frames",
+  "effectcraft-find-gaps",
+  "figcraft-check-tap-zones",
+  "filmcraft-copy-chapters",
+  "filmcraft-zoom-clicks",
+  "graphviz-shortest-route",
+  "graphviz-trace-branch",
+  "gridcraft-compare-sheets",
+  "gridcraft-unpivot-columns",
+  "hyperframes-copy-chapters",
+  "hyperframes-zoom-clicks",
+  "jsoncrack-create-patch",
+  "jsoncrack-find-outliers",
+  "jspaint-mirror-brush",
+  "jspaint-tile-preview",
+  "lightcraft-blink-compare",
+  "lightcraft-focus-peaking",
+  "mailcraft-check-audience",
+  "mailcraft-split-inbox",
+  "materialcraft-find-dead-ends",
+  "materialcraft-trace-impact",
+  "memos-carry-unfinished",
+  "memos-split-headings",
+  "mermaid-number-edges",
+  "mermaid-rename-node",
+  "notecraft-find-broken-links",
+  "notecraft-show-backlinks",
+  "open-webui-collect-code",
+  "open-webui-compare-answers",
+  "opendesign-check-tap-targets",
+  "openpencil-export-sets",
+  "openpencil-preview-breakpoints",
+  "pdfcraft-interleave-scans",
+  "pdfcraft-split-spreads",
+  "photocraft-check-fringes",
+  "pireel-correct-all",
+  "pireel-import-captions",
+  "plannotator-check-anchors",
+  "plannotator-check-overlaps",
+  "posthog-pin-baseline",
+  "posthog-rotate-dashboards",
+  "presenton-flag-overflow",
+  "solidcraft-check-bed-fit",
+  "solidcraft-compare-blanks",
+  "soundcraft-select-alternates",
+  "soundcraft-strum-chords",
+  "squoosh-batch-compression",
+  "stackedit-check-anchors",
+  "stackedit-paste-table",
+  "svgedit-merge-shades",
+  "svgedit-select-matching-paint",
+  "texturecraft-budget-maps",
+  "texturecraft-check-seams",
+  "univer-highlight-duplicates",
+  "univer-keep-latest",
+  "univer-quick-pivot",
+  "vectorcraft-compare-gaps",
+  "vectorcraft-flag-fractional-edges",
+  "wordcraft-check-acronyms",
+  "wordcraft-find-repeats",
+  "rustyfiles-compare-folders",
+  "lapce-review-changes",
+  "helio-arpeggio-patterns",
+  "compositor-compare-edits",
+  "codeedit-review-changes",
 ].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
+
+export const featuredMods = illustratedMods.filter(
+  (mod) => canPromote(mod.app) && modImage(mod),
+);
 
 export const showcasePairs = [
   ["figcraft-classic-tools", "excalidraw-code-window"],
   ["squoosh-batch-compression", "zen-agent-split-view"],
   ["zen-ask-my-tabs", "figcraft-compare-gaps"],
-  ["excalidraw-dark", "zen-website-redesign"],
+  ["excalidraw-dark", "comfyui-trace-inputs"],
   ["photocraft-darkroom", "pdfcraft-find-blanks"],
+  ["comfyui-compare-workflows", "chrome-devtools-responsive-bar"],
+  ["svgedit-select-matching-paint", "zen-tab-cleanup"],
 ] as const satisfies readonly [Mod["id"], Mod["id"]][];
 
 // Apps that have at least one mod, in catalog order.
@@ -610,11 +907,6 @@ export const modsForApp = (app: string) =>
   mods.filter((mod) => mod.app === app);
 
 export function modIcon(mod: Mod) {
-  if ("useAppIcon" in mod) {
-    const host = apps.find((app) => app.id === mod.app);
-    if (!host) throw new Error("Missing Store app for " + mod.id);
-    return "/store-preview/icons/" + host.icon;
-  }
   const id =
     mod.id === "figcraft-agent-mentions" ||
     mod.id === "photocraft-agent-mentions"
@@ -622,5 +914,6 @@ export function modIcon(mod: Mod) {
       : mod.id === "figcraft-original-tabs"
         ? "original-tabs"
         : mod.id;
-  return "/store-preview/mods/icons/" + id + ".svg";
+  // Bump the Desktop artwork revision when replacing icons at the same paths.
+  return `/store-preview/mods/icons/${id}.svg?v=7e0c4a20a2`;
 }

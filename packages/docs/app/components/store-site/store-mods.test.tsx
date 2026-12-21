@@ -6,7 +6,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
 import { hasModDetail } from "./store-mod-details";
-import { ModsBrowser } from "./store-mods";
+import { ModsBrowser, StoreMods } from "./store-mods";
 import { mods, modsForApp, showcasePairs, type Mod } from "./store-mods-data";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
@@ -81,7 +81,8 @@ it("intersperses large screenshot pairs through the default Mods page", () => {
     ).toBeTruthy();
   }
   const grids = [...container.querySelectorAll('[id^="mod-"]:first-child')];
-  expect(grids).toHaveLength(5);
+  // oracle-change: Desktop interleaves seven pairs, including both ComfyUI workflows.
+  expect(grids).toHaveLength(7);
   for (const grid of grids) {
     expect(grid.parentElement?.nextElementSibling?.tagName).toBe("SECTION");
   }
@@ -98,6 +99,15 @@ it("renders the complete unique default listing on the server", () => {
   }
 });
 
+it.each(["mail", "calendar", "clips", "design"] as const)(
+  "lists every %s mod without promoting it in the Store",
+  (appId) => {
+    const { container } = browser({ appId });
+    expectEachModOnce(container, modsForApp(appId));
+    expect(promoPairs(container)).toEqual([]);
+  },
+);
+
 it("keeps a single app filter to its own mods without interspersed pairs", () => {
   const list = modsForApp("figcraft");
   const { container } = browser({ appId: "figcraft" });
@@ -108,7 +118,7 @@ it("keeps a single app filter to its own mods without interspersed pairs", () =>
   for (const mod of foreign) expect(counts.get(modHref(mod)) ?? 0).toBe(0);
 });
 
-it("shows no promo pairs while searching or viewing a selected mod", () => {
+it("keeps search compact and suggests only siblings below the selected mod", () => {
   const search = browser({ term: "sidebar" });
   expect(promoPairs(search.container)).toEqual([]);
   const squoosh = modsForApp("squoosh");
@@ -119,6 +129,33 @@ it("shows no promo pairs while searching or viewing a selected mod", () => {
   search.unmount();
   const { container } = browser({ selected, appId: "squoosh" });
   expect(container.querySelector("article")).toBeTruthy();
-  expect(promoPairs(container)).toEqual([]);
-  expectEachModOnce(container, squoosh);
+  // oracle-change: Show a short shelf of other Squoosh mods after the selection.
+  const related = container.querySelector("#mods");
+  expect(related?.querySelectorAll('[id^="mod-"]').length).toBeGreaterThan(0);
+  expect(related?.querySelector("#mod-" + selected.id)).toBeNull();
+  for (const card of related?.querySelectorAll('[id^="mod-"]') ?? []) {
+    expect(squoosh.some((mod) => card.id === "mod-" + mod.id)).toBe(true);
+  }
+});
+
+it("keeps every OpenPencil mod reachable with four large cards on app and mod pages", () => {
+  const list = modsForApp("openpencil");
+  const selected = list.find((mod) => mod.id === "openpencil-remap-fonts");
+  if (!selected) throw new Error("Missing Remap fonts");
+  for (const current of [undefined, selected]) {
+    const { container, unmount } = render(
+      <MemoryRouter>
+        <StoreMods appId="openpencil" {...(current ? { current } : {})} />
+      </MemoryRouter>,
+    );
+    expectEachModOnce(
+      container,
+      list.filter((mod) => mod !== current),
+    );
+    expect(container.querySelectorAll('div[id^="mod-"]')).toHaveLength(4);
+    expect(container.querySelectorAll('a[id^="mod-"]')).toHaveLength(
+      list.length - 4 - Number(Boolean(current)),
+    );
+    unmount();
+  }
 });

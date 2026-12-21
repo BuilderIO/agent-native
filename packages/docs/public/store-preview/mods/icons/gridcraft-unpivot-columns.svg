@@ -1,19 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
   <defs>
-    <linearGradient id="gc-unpivot-bg" x1="10" y1="2" x2="54" y2="62" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#22A85C"/>
-      <stop offset="1" stop-color="#136A38"/>
-    </linearGradient>
+  <linearGradient id="bg" x1=".2" x2=".74" y2="1"><stop offset="0%" stop-color="#58ebaa"/><stop offset="50%" stop-color="#079c82"/><stop offset="100%" stop-color="#134466"/></linearGradient>
+  <linearGradient id="gold" x2="0" y2="1"><stop offset="0%" stop-color="#fff9b3"/><stop offset="50%" stop-color="#ffd473"/><stop offset="100%" stop-color="#fb8c25"/></linearGradient>
   </defs>
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#gc-unpivot-bg)"/>
-  <rect x="10" y="12" width="44" height="12" rx="4" fill="#FFFFFF"/>
-  <rect x="12" y="14" width="12" height="8" rx="2" fill="#1F9D55"/>
-  <path d="M27 12v12M40 12v12" stroke="#C5E9D3" stroke-width="2.5"/>
-  <path d="M18 30v9a8 8 0 0 0 8 8h5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="m27 41 6 6-6 6" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="38" y="30" width="16" height="24" rx="4" fill="#FFFFFF"/>
-  <path d="M38 38h16M38 46h16" stroke="#C5E9D3" stroke-width="2.5"/>
-  <rect x="40" y="32" width="5" height="4" rx="1" fill="#1F9D55"/>
-  <rect x="40" y="40" width="5" height="4" rx="1" fill="#1F9D55"/>
-  <rect x="40" y="48" width="5" height="4" rx="1" fill="#1F9D55"/>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <g transform="rotate(-6 32 32)">
+  <rect x="9" y="7" width="18" height="46" rx="4" fill="#054460"/>
+  <rect x="9" y="6" width="17" height="15" rx="3" fill="#fff"/>
+  <rect x="9" y="23" width="17" height="13" rx="3" fill="#b7f8ec"/>
+  <rect x="9" y="38" width="17" height="14" rx="3" fill="#62dfc8"/>
+  <path fill="#154572" d="M9 52L26 36H52V52Z"/>
+  <path fill="url(#gold)" d="M9 52L26 36H55V52Z"/>
+  <path fill="#da7135" d="M9 52L26 36V52Z"/>
+  <path fill="none" d="M40 37V51" stroke="#b76521" stroke-width="2"/></g>
+  <path fill="none" d="M35 12Q48 12 48 25M42 22L48 28L54 22" stroke="#fff" stroke-width="4"/>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
 </svg>

@@ -5,24 +5,40 @@ description: "A Mod CLI oferece uma cópia local de um aplicativo de código abe
 
 # Mod CLI e habilidades do agente
 
-A Mod CLI oferece uma cópia pessoal de um aplicativo de código aberto. Neste início rápido, você adicionará [Paste table](/apps/mods/excalidraw-paste-table/) ao Excalidraw para colar células de planilha em uma tela. A mudança fica em uma branch do Git separada.
+## Configure as habilidades do agente {#skills}
+
+Execute este comando uma vez no projeto e escolha seu agente de programação.
+
+```bash
+npx an-mod skills install
+```
+
+Digite um destes comandos no chat. O agente baixa a versão indicada, aplica o mod em uma branch separada do Git e inicia o app. Execute apenas código em que você confia.
+
+```text
+/an-mod t3-code simple-sidebar
+/an-mod opencode opencode-diff-bookmarks
+```
 
 ## Configure a CLI {#setup}
 
-Para instalar e abrir esta versão do Excalidraw, use a versão mais recente do Node.js 22.x (a partir da 22.18) e o Yarn Classic 1.22.22. Configure seu nome e e-mail no Git. A CLI 0.1.0 pode avisar que espera o Node 24, mas o aplicativo exige o Node 22 ou anterior.
+Node.js ≥ 22.18 · Git · T3 Code (Node.js 26.14.0, pnpm 12.26.0) · OpenCode (Bun 1.4.4)
 
-Execute `npx an-mod` ou use o pacote `npx @agent-native/mods`.
+```bash
+npx an-mod@latest t3-code simple-sidebar
+```
+
+Use `--plan` para revisar as alterações, `--dir <parent>` para escolher a pasta principal e `--foreground` para aguardar o fechamento do app.
 
 ## Experimente o Paste table {#paste-table}
 
-Revise o [código-fonte do Excalidraw](https://github.com/excalidraw/excalidraw) antes de executar seus scripts.
+Excalidraw · Node.js 22.18+ (22.x) · Yarn Classic 1.22.22
 
-Com `an-mod` 0.1.0, use `find` e execute `add` na cópia de destino. O exemplo usa a pasta de instalação padrão.
+Revise o [código-fonte do Excalidraw](https://github.com/excalidraw/excalidraw) antes de executar seus scripts.
 
 ```bash
 npx an-mod install excalidraw
 npx an-mod find "paste table"
-cd ~/.agent-native/apps/excalidraw
 npx an-mod add excalidraw-paste-table --plan
 ```
 
@@ -33,23 +49,9 @@ npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
-Copie duas linhas de células, cole-as na tela e escolha **Table**. Edite uma célula para verificar que a tabela funciona. Para desfazer a última mudança, execute `npx an-mod rollback`.
+Copie duas linhas de células, cole-as na tela e escolha **Table**. Edite uma célula para verificar que a tabela funciona. Para desfazer a última mudança, execute `npx an-mod rollback --repo excalidraw`.
 
-## Configure as habilidades do agente {#skills}
-
-Execute este comando na pasta do projeto para instalar as quatro habilidades.
-
-```bash
-npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
-```
-
-Se `npx an-mod --help` listar `skills install`, você também pode usar este atalho.
-
-```bash
-npx an-mod skills install
-```
-
-A instalação disponibiliza as habilidades. Se o agente aceitar comandos com barra, experimente um exemplo por vez. Caso contrário, peça ao agente para usar a habilidade pelo nome. Pule as etapas que já concluiu no terminal.
+## Outras habilidades
 
 | Teste no chat                                                      | O que o agente faz                                                                                |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
@@ -57,5 +59,3 @@ A instalação disponibiliza as habilidades. Se o agente aceitar comandos com ba
 | [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Busca Paste table e verifica se inclui um patch de código-fonte.                                  |
 | [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | Aplica o patch em uma branch separada e mostra as alterações.                                     |
 | [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | Empacota as alterações como `my-mod` e mostra o destino. O envio exige sua autorização explícita. |
-
-A [referência da CLI](/docs/mod-cli-reference/) lista os comandos, as flags e os códigos de saída para scripts.

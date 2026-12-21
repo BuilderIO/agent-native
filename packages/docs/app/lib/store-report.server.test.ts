@@ -1,0 +1,307 @@
+import { assert, expect, it } from "vitest";
+
+import {
+  communitySample,
+  pilotIds,
+} from "../components/store-site/store-community-data";
+import { matchedTasks } from "../components/store-site/store-fieldwork";
+import { storeFieldwork } from "./store-fieldwork.server";
+import { storeReport } from "./store-report.server";
+
+const { overall, categories, comparisons } = storeReport();
+
+it("counts each alternative separately and locates the original on either side of a grid", () => {
+  // Figma is in the second column. Its nine supported rows give two sets
+  // of nine checks, even when both alternatives support the same task.
+  expect(comparisons.find((item) => item.slug === "figma")).toMatchObject({
+    alternatives: ["FigCraft", "OpenPencil"],
+    // oracle-change: Neither Store editor has live sessions. Only OpenPencil has partial library support.
+    supported: 10,
+    partial: 4,
+    missing: 4,
+    unknown: 0,
+  });
+  expect(
+    storeFieldwork("en-US", "autocad")?.grid?.rows.find(
+      (row) => row.id === "dwg-editing",
+    )?.values,
+  ).toEqual(["verified", "missing"]);
+  // oracle-change: The Store LightCraft picker excludes catalogs. EffectCraft can import a subset of After Effects projects.
+  expect(
+    storeFieldwork("en-US", "lightroom")?.grid?.rows.find(
+      (row) => row.id === "classic-catalog-migration",
+    )?.values,
+  ).toEqual(["verified", "missing"]);
+  expect(
+    storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
+      (row) => row.id === "open-aep-projects",
+    )?.values,
+  ).toEqual(["verified", "missing", "partial"]);
+  // Miro is in the first column. Excalidraw's layout mod is partial.
+  expect(comparisons.find((item) => item.slug === "miro")).toMatchObject({
+    alternatives: ["Excalidraw", "Mermaid Live Editor"],
+    supported: 7,
+    partial: 3,
+    missing: 4,
+    unknown: 0,
+  });
+});
+
+it("covers every guide once, including unverified cells and the four pilot matrices", () => {
+  expect(new Set(comparisons.map((row) => row.slug)).size).toBe(56);
+  expect(overall.guides).toBe(comparisons.length);
+  for (const field of ["supported", "partial", "missing", "unknown"] as const) {
+    expect(categories.reduce((n, row) => n + row[field], 0)).toBe(
+      overall[field],
+    );
+    expect(comparisons.reduce((n, row) => n + row[field], 0)).toBe(
+      overall[field],
+    );
+  }
+  for (const [slug, id] of [
+    ["lucidchart", "live-coediting"],
+    ["dbdiagram-io", "live-editing"],
+    ["dbdiagram-io", "version-history"],
+  ] as const) {
+    const grid = storeFieldwork("en-US", slug)?.grid;
+    const drawDB = grid?.apps.indexOf("drawDB") ?? -1;
+    expect(drawDB).toBeGreaterThanOrEqual(0);
+    expect(grid?.rows.find((row) => row.id === id)?.values[drawDB]).toBe(
+      "missing",
+    );
+  }
+  expect(overall).toMatchObject({
+    // oracle-change: Of seven unresolved editor cells, one has plugin support and six features are missing.
+    // oracle-change: Store Memos can copy text, but the ZIP download is blocked.
+    // oracle-change: AppFlowy exports an individual document as Markdown without a mod.
+    // oracle-change: Five Immich features require external access or machine learning. Store StackEdit lacks shared editing in the Notion comparison.
+    // oracle-change: Free Excalidraw shares a snapshot but has no viewer role in live rooms.
+    // oracle-change: Store openDAW blocks both microphone and hardware MIDI input.
+    // oracle-change: The four Figma library and collaboration checks reflect the Store builds.
+    // oracle-change: Store TextureCraft cannot edit exposed MaterialCraft controls.
+    // oracle-change: The standalone HyperFrames CLI render does not verify Store Studio export.
+    supported: 332,
+    // oracle-change: CADCraft rejects DWG. FilmCraft includes the H.264 fix but lacks speech recognition in three guides. Store SoundCraft lacks microphone input.
+    // oracle-change: Store NoteCraft’s file picker cannot select a OneNote section for import.
+    // oracle-change: Store drawDB lacks live coediting. Only Lucidchart includes it in the original checklist.
+    partial: 57,
+    // oracle-change: Importing existing audio and MIDI files does not enable either input.
+    // oracle-change: Linked material controls require the desktop MaterialCraft CLI.
+    missing: 90,
+    // oracle-change: MP4 delivery from the Store edition of HyperFrames remains unverified.
+    unknown: 1,
+  });
+});
+
+it("counts each product sample once, while keeping issue-only feedback out of the two-sided summary", () => {
+  // oracle-change: Eight new Sibelius desktop reports count here. The iPad sample stays separate.
+  // FilmCraft appears in three guides. MailCraft has only issue reports,
+  // and the other communications alternatives have no qualifying sample.
+  expect(
+    categories.find((row) => row.name === "Audio and video"),
+  ).toMatchObject({ products: 15, reports: 595 });
+  expect(categories.find((row) => row.name === "Communication")).toMatchObject({
+    // oracle-change: Twelve additional Loom reports cover recording, editing and sharing.
+    reports: 195,
+    alternativeFeedback: { products: 0, positive: 0, mixed: 0, negative: 0 },
+  });
+  expect(overall).toMatchObject({
+    products: 113,
+    // oracle-change: Loom adds eleven positive and one mixed report. StackEdit adds one positive report across two guides.
+    // oracle-change: One more mixed Audition report describes editing vocal syllables.
+    reports: 4874,
+    positive: 1803,
+    mixed: 967,
+    negative: 2104,
+  });
+  for (const row of [overall, ...categories])
+    expect(row.positive + row.mixed + row.negative).toBe(row.reports);
+});
+
+// oracle-change: The new TablePlus grid timings replace the CSV baseline in this guide only.
+it("scores only the two matched desktop queries for TablePlus", () => {
+  const trial = storeFieldwork("en-US", "tableplus")?.trial;
+  if (!trial) throw new Error("Missing query results");
+  const apps = ["TablePlus", "DBeaver"];
+  expect(matchedTasks(apps, trial)).toEqual([
+    {
+      task: "Group orders by region",
+      values: [expect.closeTo(92.477833, 5), expect.closeTo(119.0782915, 5)],
+    },
+    {
+      task: "Show the 20 largest purchases",
+      values: [expect.closeTo(88.757479, 5), expect.closeTo(96.0109795, 5)],
+    },
+  ]);
+  const [tablePlus, dbeaver] = apps.map(
+    (name) => trial.runs.find((run) => run.app === name)?.tasks,
+  );
+  if (!tablePlus || !dbeaver) throw new Error("Missing client");
+  for (const tasks of [tablePlus, dbeaver]) {
+    expect(tasks.map((t) => [t.ms.length, t.attempts])).toEqual([
+      [6, 7],
+      [6, 8],
+    ]);
+  }
+  expect(
+    tablePlus.map(
+      (t, i) =>
+        t.ms.filter((ms, j) => {
+          const other = dbeaver.at(i)?.ms.at(j);
+          if (other === undefined) throw new Error("Unpaired measurement");
+          return ms < other;
+        }).length,
+    ),
+  ).toEqual([6, 3]);
+});
+
+it("keeps the earlier DataGrip CSV export separate from query timings", () => {
+  const data = storeFieldwork("en-US", "datagrip");
+  assert.isDefined(data?.trial);
+  expect(
+    matchedTasks(["DataGrip", "DBeaver"], data.trial).map((r) => r.task),
+  ).toEqual(["Group orders by region", "Show the 20 largest purchases"]);
+  for (const run of data.trial.runs)
+    expect(run.tasks.map((t) => [t.ms.length, t.attempts])).toEqual([
+      [6, 6],
+      [6, 8],
+    ]);
+  const runs = data.additionalTrials?.[0]?.runs;
+  expect(runs?.map((r) => r.app)).toEqual(["DataGrip", "DBeaver"]);
+  for (const run of runs ?? []) {
+    expect(run.tasks).toHaveLength(1);
+    expect(run.tasks[0]?.task).toBe("Save a 20-row CSV after confirmation");
+    expect(run.tasks[0]?.ms).toHaveLength(3);
+  }
+});
+
+it("keeps the local OpenClaw edition distinct from upstream automation and names the tested FilmCraft export", () => {
+  expect(
+    storeFieldwork("en-US", "manus")?.grid?.rows.find(
+      (r) => r.id === "scheduled-reports",
+    )?.values,
+  ).toEqual(["verified", "missing"]);
+  expect(
+    storeFieldwork("en-US", "capcut")?.grid?.rows.find(
+      (r) => r.id === "h264-mp4-export",
+    )?.values,
+  ).toEqual(["verified", "verified"]);
+  for (const [slug, id] of [
+    ["capcut", "automatic-captions"],
+    ["final-cut-pro", "automatic-captions"],
+    ["premiere-pro", "speech-transcription"],
+    ["audition", "recording-retakes"],
+  ] as const) {
+    const row = storeFieldwork("en-US", slug)?.grid?.rows.find(
+      (item) => item.id === id,
+    );
+    expect(row?.values.at(-1)).toBe("missing");
+  }
+});
+
+it("uses the same feedback counts, links and takeaways when a product has a dedicated study", () => {
+  const names = new Set<string>();
+  for (const { slug } of comparisons) {
+    for (const sample of storeFieldwork("en-US", slug)?.feedback ?? []) {
+      const id = pilotIds[sample.name];
+      if (!id) continue;
+      const { sources, href, praise, criticism } = communitySample(id);
+      expect(sample).toMatchObject({
+        sources,
+        href,
+        takeaway: praise + " " + criticism,
+      });
+      names.add(sample.name);
+    }
+  }
+  expect(names).toEqual(
+    new Set([
+      "Compositor",
+      "Zed",
+      "Mermaid Live Editor",
+      "PhotoCraft",
+      "Excalidraw",
+    ]),
+  );
+});
+
+it("identifies eligible audio and video products and separates chart reports from the broader collection", () => {
+  const audio = categories.find((c) => c.name === "Audio and video");
+  // oracle-change: Audacity and MuseScore join FilmCraft with sufficient firsthand feedback.
+  // oracle-change: Eight Sibelius reports and one Audition report count on the original side.
+  expect(audio?.reports).toBe(595);
+  expect(audio?.alternativeFeedback).toMatchObject({
+    products: 3,
+    soleProduct: "",
+    positive: 48,
+    mixed: 36,
+    negative: 50,
+  });
+  for (const row of [...categories, overall]) {
+    for (const side of [row.originalFeedback, row.alternativeFeedback]) {
+      expect(Boolean(side.soleProduct)).toBe(side.products === 1);
+    }
+  }
+});
+
+it("requires one alternative to cover the whole checklist and separates uncertain results", () => {
+  const { outcomes } = storeReport();
+  // oracle-change: The Todoist comparison now has a confirmed team assignment gap.
+  // oracle-change: Local Immich lacks remote backup, remote sharing and machine learning.
+  expect(comparisons.find((row) => row.slug === "google-photos")).toMatchObject(
+    {
+      outcome: "compromise",
+      supported: 1,
+      missing: 5,
+    },
+  );
+  // oracle-change: Neither Store alternative covers Live’s microphone recording.
+  expect(comparisons.find((row) => row.slug === "ableton-live")?.outcome).toBe(
+    "compromise",
+  );
+  const live = storeFieldwork("en-US", "ableton-live")?.grid;
+  expect(live?.apps).toEqual(["Ableton Live", "openDAW", "Helio"]);
+  expect(
+    live?.rows.find((row) => row.id === "microphone-recording")?.values,
+  ).toEqual(["verified", "missing", "missing"]);
+  expect(
+    live?.rows.find((row) => row.id === "midi-performance-capture")?.values,
+  ).toEqual(["verified", "missing", "verified"]);
+  expect(outcomes).toEqual({ covered: 15, compromise: 41, unclear: 0 });
+  expect(
+    comparisons
+      .filter((c) => c.outcome === "unclear")
+      .map((c) => c.slug)
+      .sort(),
+  ).toEqual([]);
+  expect(comparisons.find((row) => row.slug === "todoist")?.outcome).toBe(
+    "compromise",
+  );
+  expect(comparisons.flatMap((c) => c.byApp)).toHaveLength(73);
+  for (const row of comparisons) {
+    expect(row.byApp.map((item) => item.app)).toEqual(row.alternatives);
+    for (const key of ["supported", "partial", "missing", "unknown"] as const)
+      expect(row.byApp.reduce((sum, item) => sum + item[key], 0)).toBe(
+        row[key],
+      );
+  }
+});
+
+it("splits the eligible feedback by forum without counting recurring products twice", () => {
+  // oracle-change: The Sibelius desktop sample now qualifies alongside MuseScore.
+  expect(storeReport().pairedGuides).toBe(31);
+  expect(overall.forums).toEqual([
+    {
+      label: "Hacker News",
+      // oracle-change: Twelve Loom reports and one mixed Audition report add eleven positive outcomes to the original apps.
+      original: { positive: 952, total: 2110 },
+      // oracle-change: One new StackEdit report counts once across the Notion and Typora guides.
+      alternative: { positive: 537, total: 1041 },
+    },
+    {
+      label: "Reddit",
+      original: { positive: 71, total: 175 },
+      alternative: { positive: 109, total: 300 },
+    },
+  ]);
+});

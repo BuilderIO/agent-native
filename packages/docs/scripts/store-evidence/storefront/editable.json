@@ -1,0 +1,119 @@
+{
+  "utc": "2026-12-19T23:04:10.553Z",
+  "browser": "159.0.8154.6",
+  "cpu": "Apple M4 Max",
+  "trials": [
+    {
+      "trial": 0,
+      "name": "FigCraft",
+      "ms": 36.5,
+      "textElements": 62,
+      "labelsMatch": true
+    },
+    {
+      "trial": 0,
+      "name": "OpenPencil",
+      "ms": 6,
+      "textElements": 62,
+      "labelsMatch": true
+    },
+    {
+      "trial": 1,
+      "name": "OpenPencil",
+      "ms": 1.7999999523162842,
+      "textElements": 62,
+      "labelsMatch": true
+    },
+    {
+      "trial": 1,
+      "name": "FigCraft",
+      "ms": 35.200000047683716,
+      "textElements": 62,
+      "labelsMatch": true
+    },
+    {
+      "trial": 2,
+      "name": "FigCraft",
+      "ms": 32.10000002384186,
+      "textElements": 62,
+      "labelsMatch": true
+    },
+    {
+      "trial": 2,
+      "name": "OpenPencil",
+      "ms": 1.7999999523162842,
+      "textElements": 62,
+      "labelsMatch": true
+    },
+    {
+      "trial": 3,
+      "name": "OpenPencil",
+      "ms": 1.2000000476837158,
+      "textElements": 62,
+      "labelsMatch": true
+    },
+    {
+      "trial": 3,
+      "name": "FigCraft",
+      "ms": 40.39999997615814,
+      "textElements": 62,
+      "labelsMatch": true
+    },
+    {
+      "trial": 4,
+      "name": "FigCraft",
+      "ms": 39.40000009536743,
+      "textElements": 62,
+      "labelsMatch": true
+    },
+    {
+      "trial": 4,
+      "name": "OpenPencil",
+      "ms": 1.3000000715255737,
+      "textElements": 62,
+      "labelsMatch": true
+    },
+    {
+      "trial": 5,
+      "name": "OpenPencil",
+      "ms": 1.100000023841858,
+      "textElements": 62,
+      "labelsMatch": true
+    },
+    {
+      "trial": 5,
+      "name": "FigCraft",
+      "ms": 33.60000002384186,
+      "textElements": 62,
+      "labelsMatch": true
+    },
+    {
+      "trial": 6,
+      "name": "FigCraft",
+      "ms": 37.800000071525574,
+      "textElements": 62,
+      "labelsMatch": true
+    },
+    {
+      "trial": 6,
+      "name": "OpenPencil",
+      "ms": 1.2000000476837158,
+      "textElements": 62,
+      "labelsMatch": true
+    },
+    {
+      "trial": 7,
+      "name": "OpenPencil",
+      "ms": 1.2999999523162842,
+      "textElements": 62,
+      "labelsMatch": true
+    },
+    {
+      "trial": 7,
+      "name": "FigCraft",
+      "ms": 37.699999928474426,
+      "textElements": 62,
+      "labelsMatch": true
+    }
+  ]
+}

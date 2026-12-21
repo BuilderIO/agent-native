@@ -26,6 +26,10 @@ vi.mock("@agent-native/core/settings", () => ({
   getUserSetting: getUserSettingMock,
 }));
 
+vi.mock("@agent-native/core/localization/user-locale", () => ({
+  resolveUserLocale: async () => "en-US",
+}));
+
 vi.mock("../server/lib/google-calendar.js", () => ({
   isConnected: isConnectedMock,
   getAuthStatus: getAuthStatusMock,

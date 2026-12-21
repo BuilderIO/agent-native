@@ -18,7 +18,7 @@ const anchor = z.object({
 const change = z.object({
   frameId: z.string(),
   nodeId: z.string(),
-  anchor,
+  anchor: anchor.optional(),
   property: z.string(),
   before: z.string(),
   after: z.string(),

@@ -1,0 +1,48 @@
+# ComfyUI · Community feedback
+
+People liked reusing a workflow once they had the pieces connected. Getting there took patience, particularly when a model needed more graphics memory than their setup could provide.
+
+[How we selected reports](README.md#community-feedback)
+
+| Date       | Source                                                       | Assessment | Experience                                                                                                                        |
+| ---------- | ------------------------------------------------------------ | ---------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-01 | [Hacker News](https://news.ycombinator.com/item?id=50712262) | Negative   | Ran out of graphics memory when the video loader decoded all the frames at once.                                                  |
+| 2026-10-25 | [Hacker News](https://news.ycombinator.com/item?id=50235604) | Positive   | Restored old film and digital photos, then finished them in Lightroom or Photoshop.                                               |
+| 2026-08-12 | [Hacker News](https://news.ycombinator.com/item?id=49274935) | Positive   | Found it easy to export a node workflow as JSON for use in other programs.                                                        |
+| 2026-08-11 | [Hacker News](https://news.ycombinator.com/item?id=49252931) | Mixed      | Switched loaders to generate video on a 64 GB MacBook Pro. A nine-second clip took over an hour.                                  |
+| 2026-08-05 | [Hacker News](https://news.ycombinator.com/item?id=49185135) | Positive   | Enjoyed running Flux locally.                                                                                                     |
+| 2026-06-25 | [Hacker News](https://news.ycombinator.com/item?id=48668446) | Positive   | Liked the interface after adjusting to it.                                                                                        |
+| 2026-06-12 | [Hacker News](https://news.ycombinator.com/item?id=48500381) | Positive   | Got ComfyUI working on an Intel Arc A770 after another interface broke during an update.                                          |
+| 2026-05-11 | [Hacker News](https://news.ycombinator.com/item?id=48091146) | Mixed      | Ran a large model on a 6 GB laptop GPU, but an image took over ten minutes with other apps closed.                                |
+| 2026-02-18 | [Hacker News](https://news.ycombinator.com/item?id=47056277) | Positive   | Got acceptable results through ZLUDA.                                                                                             |
+| 2026-01-11 | [Hacker News](https://news.ycombinator.com/item?id=46579677) | Negative   | Encountered Windows package conflicts and breakage after updates.                                                                 |
+| 2025-12-26 | [Hacker News](https://news.ycombinator.com/item?id=46392321) | Positive   | A newer build ran a video model that previously exhausted memory.                                                                 |
+| 2025-12-20 | [Hacker News](https://news.ycombinator.com/item?id=46333456) | Negative   | Could not get image combination working.                                                                                          |
+| 2025-12-07 | [Hacker News](https://news.ycombinator.com/item?id=46177979) | Positive   | Saw faster results with a supplied workflow.                                                                                      |
+| 2025-12-06 | [Hacker News](https://news.ycombinator.com/item?id=46175283) | Mixed      | Liked LoRA results but needed a workaround for AMD faults.                                                                        |
+| 2025-12-06 | [Hacker News](https://news.ycombinator.com/item?id=46176998) | Negative   | Waited 399 seconds for one image on a 24 GB MacBook Pro while the computer froze and audio cut out.                               |
+| 2025-10-26 | [Hacker News](https://news.ycombinator.com/item?id=45715324) | Positive   | Built custom nodes for OCR with encouraging results.                                                                              |
+| 2025-06-04 | [Hacker News](https://news.ycombinator.com/item?id=44183754) | Positive   | Used masks from Blender to keep generated textures within the outlines of a 3D model.                                             |
+| 2025-05-21 | [Hacker News](https://news.ycombinator.com/item?id=44050109) | Mixed      | Turned a photo into a short video locally, though the process used nearly all 32 GB of memory.                                    |
+| 2025-04-26 | [Hacker News](https://news.ycombinator.com/item?id=43807878) | Positive   | Turned basic Blender scenes into detailed renders.                                                                                |
+| 2025-01-07 | [Hacker News](https://news.ycombinator.com/item?id=42624289) | Positive   | Ran smoothly with an AMD card under WSL2.                                                                                         |
+| 2024-12-10 | [Hacker News](https://news.ycombinator.com/item?id=42376484) | Mixed      | Generated riggable models but saw waxy surfaces.                                                                                  |
+| 2024-12-10 | [Hacker News](https://news.ycombinator.com/item?id=42382915) | Positive   | Used a model trained on personal drawings to make a comic.                                                                        |
+| 2024-10-04 | [Hacker News](https://news.ycombinator.com/item?id=41738741) | Positive   | Ran two Flux variants on a 12 GB card without adjustments.                                                                        |
+| 2024-10-04 | [Hacker News](https://news.ycombinator.com/item?id=41740650) | Mixed      | Disabled smart loading to prevent memory failures with Flux.                                                                      |
+| 2024-10-03 | [Hacker News](https://news.ycombinator.com/item?id=41733285) | Negative   | Abandoned a model after a failed Mac Studio run.                                                                                  |
+| 2024-08-03 | [Hacker News](https://news.ycombinator.com/item?id=41145018) | Positive   | Successfully ran a local model with 12 GB of video memory.                                                                        |
+| 2024-02-24 | [Hacker News](https://news.ycombinator.com/item?id=39491037) | Mixed      | Ran three models on an 8 GB graphics card. Getting the best speed meant closing the desktop and controlling the machine remotely. |
+| 2024-02-23 | [Hacker News](https://news.ycombinator.com/item?id=39484528) | Mixed      | Had trouble setting up an AMD card, then got a simple 512 × 512 workflow running at nine iterations per second.                   |
+| 2024-02-13 | [Hacker News](https://news.ycombinator.com/item?id=39354496) | Positive   | Found Radeon setup easy and used it for a year.                                                                                   |
+| 2024-01-28 | [Hacker News](https://news.ycombinator.com/item?id=39171008) | Mixed      | Liked ControlNet progress but found SDXL game assets inadequate.                                                                  |
+| 2024-01-14 | [Hacker News](https://news.ycombinator.com/item?id=38986286) | Positive   | Loaded a node layout by dragging a screenshot from the documentation into ComfyUI.                                                |
+| 2024-01-03 | [Hacker News](https://news.ycombinator.com/item?id=38858699) | Positive   | Reported a major improvement to creative work.                                                                                    |
+| 2023-12-10 | [Hacker News](https://news.ycombinator.com/item?id=38590257) | Positive   | Cut image generation from about six seconds on a Mac Studio to under one second on an RTX 3080 Ti.                                |
+| 2023-12-07 | [Hacker News](https://news.ycombinator.com/item?id=38561783) | Mixed      | Used custom workflows to generate video but found another interface easier for simple tasks.                                      |
+| 2023-12-03 | [Hacker News](https://news.ycombinator.com/item?id=38503495) | Mixed      | Valued reusable custom workflows despite a steep start.                                                                           |
+| 2023-12-01 | [Hacker News](https://news.ycombinator.com/item?id=38490238) | Positive   | Combined several image adapters and a three-stage upscaler to produce a 2,048 × 2,048 image in 15 seconds.                        |
+| 2023-11-23 | [Hacker News](https://news.ycombinator.com/item?id=38395828) | Negative   | Couldn’t load a shared workflow in a hosted session when adding missing nodes required a restart.                                 |
+| 2023-11-20 | [Hacker News](https://news.ycombinator.com/item?id=38345684) | Positive   | Got the Krita plugin working with ComfyUI on Ubuntu after a manual installation.                                                  |
+| 2023-10-24 | [Hacker News](https://news.ycombinator.com/item?id=38005852) | Positive   | Learned how nodes fit together from a tutorial whose images could restore the full layout when dragged into the editor.           |
+| 2023-10-17 | [Hacker News](https://news.ycombinator.com/item?id=37921962) | Positive   | Ran SDXL on a 10 GB graphics card that struggled with the same model in another interface.                                        |

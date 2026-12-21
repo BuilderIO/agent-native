@@ -69,6 +69,16 @@ describe("Footer", () => {
     expect(hrefOf("Browse all apps")).toBe("/apps/");
     expect(hrefOf("Mods")).toBe("/apps/mods/");
     expect(hrefOf("Open-source alternatives")).toBe("/apps/alternatives/");
+    expect(hrefOf("Open Source App Benchmarks")).toBe("/oss-benchmarks/");
+    // oracle-change: The benchmark index replaces the former comparison report.
+    expect(
+      screen.queryByRole("link", { name: "Comparison report" }),
+    ).toBeNull();
+    for (const product of ["Figma", "Photoshop", "Excel"]) {
+      expect(hrefOf(product + " alternatives")).toBe(
+        "/apps/alternatives/" + product.toLowerCase() + "/",
+      );
+    }
     expect(hrefOf("Overview")).toBe("/framework/");
   });
 
@@ -98,6 +108,7 @@ describe("Footer", () => {
       expect.arrayContaining([
         "/es-es/apps/",
         "/es-es/apps/mods/",
+        "/es-es/apps/alternatives/excel/",
         "/es-es/articles/",
         "/es-es/use-cases/",
         "/es-es/about/",

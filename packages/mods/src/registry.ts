@@ -74,10 +74,10 @@ function readApp(file: string, app: Installed) {
     (app.launch.length === 0 ||
       (app.launch.length === 3 &&
         runner &&
-        ["npm", "yarn", "pnpm"].includes(runner) &&
+        ["npm", "yarn", "pnpm", "bun"].includes(runner) &&
         run === "run" &&
         script &&
-        ["start", "dev", "serve"].includes(script))) &&
+        ["start", "dev", "dev:desktop", "serve"].includes(script))) &&
       JSON.stringify(app.setup) ===
         JSON.stringify(runner ? setupArgs(runner) : []),
     "Invalid app launch or setup command",

@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
+import { once } from "node:events";
 import {
+  cpSync,
   mkdtempSync,
   readdirSync,
+  renameSync,
   rmSync,
   mkdirSync,
   writeFileSync,
@@ -10,7 +13,9 @@ import {
   existsSync,
   realpathSync,
   statSync,
+  utimesSync,
 } from "node:fs";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
@@ -85,7 +90,9 @@ function setup(t, runnable = false) {
     assert.equal(result.protocolVersion, 1);
     return result;
   }
-  function mod(id) {
+  function mod(id, target = "item.txt") {
+    const path = join(repo, target);
+    const original = readFileSync(path);
     const dir = join(home, id);
     mkdirSync(dir);
     const man = {
@@ -103,17 +110,17 @@ function setup(t, runnable = false) {
       target: { repo: "example/fixture", subdir: "." },
       metadata: {
         intent: "Include " + id,
-        checks: [{ file: "item.txt", includes: id }],
+        checks: [{ file: target, includes: id }],
       },
     };
     writeFileSync(join(dir, "mod.json"), JSON.stringify(man));
     writeFileSync(join(dir, "README.md"), id);
-    writeFileSync(file, id + "\n");
+    writeFileSync(path, id + "\n");
     writeFileSync(
       join(dir, "changes.patch"),
       execFileSync("git", ["diff", "--full-index"], { cwd: repo }),
     );
-    writeFileSync(file, "original\n");
+    writeFileSync(path, original);
     return dir;
   }
   return { home, call, base, repo, mod, env };
@@ -145,12 +152,17 @@ test("clone, plan, apply, edit a real conflict, verify, remove and roll back wit
   assert.equal(run(["status"]).commit, one.commit);
   const resolveOp = ["resolve", clash.operation];
   const file = join(clash.candidate, "item.txt");
-  writeFileSync(file, "first and second\n");
+  // Coarse timestamps can leave the same cached stat for a same-size rewrite.
+  git(root, "config", "core.checkStat", "minimal");
+  git(root, "config", "core.trustctime", "false");
+  writeFileSync(file, "first and second initial\n");
+  utimesSync(file, 1700000000, 1700000000);
   writeFileSync(join(clash.candidate, "extra"), "unsafe");
   run([...resolveOp, "--verify"], 2);
   rmSync(join(clash.candidate, "extra"));
   run([...resolveOp, "--verify"]);
   writeFileSync(file, "first and second changed\n");
+  utimesSync(file, 1700000000, 1700000000);
   run([...resolveOp, "--commit"], 3);
   run([...resolveOp, "--verify"]);
   const two = run([...resolveOp, "--commit"]);
@@ -179,6 +191,405 @@ test("clone, plan, apply, edit a real conflict, verify, remove and roll back wit
     git(root, "show", one.branch + ":item.txt"),
     "first and second changed",
   );
+});
+test("conflict resolution preserves separately staged edits in the detached candidate", (t) => {
+  const { repo, call, mod, home, env } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const first = run(["add", mod("first")]);
+  const { candidate, operation } = run(["add", mod("second")], 4);
+  const resolve = (flag, code) => run(["resolve", operation, flag], code);
+  const file = join(candidate, "item.txt");
+  writeFileSync(file, "first and second\n");
+  resolve("--verify");
+  for (const path of [file, join(candidate, "README.md")]) {
+    const original = readFileSync(path);
+    writeFileSync(path, "staged draft\n");
+    git(candidate, "add", path);
+    const staged = git(candidate, "write-tree");
+    writeFileSync(path, original);
+    for (const flag of ["--verify", "--commit"]) {
+      resolve(flag, 3);
+      assert.equal(git(candidate, "write-tree"), staged);
+      assert.deepEqual(readFileSync(path), original);
+      assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+    }
+    git(candidate, "add", path);
+  }
+  // Let another Git client stage a draft after the first index comparison.
+  const wrapper = join(home, "git");
+  writeFileSync(
+    wrapper,
+    `#!/bin/sh
+export PATH="$ORIGINAL_PATH"
+if [ "$1 $2" = "diff --cached" ] && [ ! -e "$HOME/staged" ]; then
+  git "$@" || exit 1
+  unset GIT_INDEX_FILE
+  draft=$(echo concurrent | git hash-object -w --stdin) || exit 1
+  git update-index --cacheinfo "100644,$draft,item.txt" && touch "$HOME/staged"
+  exit $?
+fi
+exec git "$@"
+`,
+    { mode: 0o755 },
+  );
+  env.ORIGINAL_PATH = env.PATH;
+  env.PATH = home + ":" + env.PATH;
+  resolve("--commit", 3);
+  assert.equal(git(candidate, "show", ":item.txt"), "concurrent");
+  assert.equal(readFileSync(file, "utf8"), "first and second\n");
+  assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+  git(candidate, "add", file);
+  assert.equal(resolve("--commit").mods.length, 2);
+});
+test("retry after a crash during staging recovers only the mod writer's index lock", (t) => {
+  const { home, repo, call, mod, env } = setup(t);
+  const first = call(["add", mod("first")], 0, repo);
+  const { candidate, operation } = call(["add", mod("second")], 4, repo);
+  const file = join(candidate, "item.txt");
+  writeFileSync(file, "first and second\n");
+  const verify = ["resolve", operation, "--verify"];
+  const lock =
+    git(
+      candidate,
+      "rev-parse",
+      "--path-format=absolute",
+      "--git-path",
+      "index",
+    ) + ".lock";
+  const hook = join(home, "interrupt.mjs");
+  writeFileSync(
+    hook,
+    `import fs from "node:fs";
+import { syncBuiltinESMExports } from "node:module";
+const rename = fs.renameSync;
+fs.renameSync = (from, to) => {
+  if (from === ${JSON.stringify(lock)}) process.kill(process.pid, "SIGKILL");
+  return rename(from, to);
+};
+syncBuiltinESMExports();
+`,
+  );
+  const crash = () => {
+    const result = spawnSync(
+      process.execPath,
+      ["--import", hook, cli, ...verify],
+      { cwd: repo, env },
+    );
+    assert.equal(result.signal, "SIGKILL");
+    assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+    assert.equal(readFileSync(file, "utf8"), "first and second\n");
+    return readFileSync(lock);
+  };
+  crash();
+  // A previous Git child may still own the old per-operation staging path.
+  const interrupted = join(
+    rootOf(repo).common,
+    "agent-native",
+    operation + ".index.lock",
+  );
+  writeFileSync(interrupted, "partial index", { flag: "wx" });
+  assert.equal(call(verify, 0, repo).state, "verified");
+  assert.equal(readFileSync(interrupted, "utf8"), "partial index");
+  const contents = crash();
+  rmSync(lock);
+  writeFileSync(lock, contents, { flag: "wx" });
+  call(verify, 3, repo);
+  assert.deepEqual(readFileSync(lock), contents);
+  rmSync(lock);
+  assert.equal(
+    call(["resolve", operation, "--commit"], 0, repo).mods.length,
+    2,
+  );
+});
+
+test("a failed ref update cannot turn verification into publication or replay an older edit", (t) => {
+  const { repo, call, mod } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const one = run(["add", mod("first")]);
+  const clash = run(["add", mod("second")], 4);
+  const file = join(clash.candidate, "item.txt");
+  const resolve = (mode, code) => run(["resolve", clash.operation, mode], code);
+
+  writeFileSync(file, "first and second\n");
+  resolve("--verify");
+  const lock = join(rootOf(repo).common, "refs/heads", one.branch + ".lock");
+  writeFileSync(lock, "", { flag: "wx" });
+  assert.match(resolve("--commit", 1).error, /cannot lock ref/);
+  rmSync(lock);
+  assert.equal(run(["status"]).commit, one.commit);
+
+  git(clash.candidate, "switch", "-qc", "personal");
+  writeFileSync(file, "staged personal edit\n");
+  git(clash.candidate, "add", "item.txt");
+  writeFileSync(file, "first and second\n");
+  for (const flag of ["--verify", "--commit"]) {
+    resolve(flag, 3);
+    assert.equal(
+      git(clash.candidate, "show", ":item.txt"),
+      "staged personal edit",
+    );
+    assert.equal(git(repo, "rev-parse", one.branch), one.commit);
+  }
+  git(clash.candidate, "switch", "-q", "--detach");
+  git(clash.candidate, "add", "item.txt");
+
+  writeFileSync(file, "first and second revised\n");
+  resolve("--commit", 3);
+  assert.equal(resolve("--verify").state, "verified");
+  assert.equal(run(["status"]).commit, one.commit);
+  const result = resolve("--commit");
+  assert.equal(
+    git(repo, "show", result.branch + ":item.txt"),
+    "first and second revised",
+  );
+  assert.equal(existsSync(clash.candidate), false);
+  assert.equal(run(["rollback"]).payload, one.payload);
+});
+for (const phase of ["--verify", "--commit"]) {
+  test(`switching the original branch during ${phase} keeps a multi-mod conflict retryable`, (t) => {
+    const { repo, call, mod } = setup(t);
+    const run = (args, code) => call(args, code, repo);
+    const first = run(["add", mod("first")]);
+    const { candidate, operation } = run(
+      ["add", mod("second"), mod("third", "README.md")],
+      4,
+    );
+    writeFileSync(join(candidate, "item.txt"), "first and second\n");
+    const resolve = (flag, code) => run(["resolve", operation, flag], code);
+    if (phase === "--commit") resolve("--verify");
+
+    // Switch to another branch at the same commit while Git stages the candidate.
+    git(repo, "branch", "other");
+    const hook = join(rootOf(repo).common, "hooks", "post-index-change");
+    writeFileSync(
+      hook,
+      '#!/bin/sh\ngit --git-dir="$HOME/fixture/.git" symbolic-ref HEAD refs/heads/other\n',
+      { mode: 0o755 },
+    );
+    resolve(phase, 3);
+    rmSync(hook);
+    assert.equal(git(repo, "branch", "--show-current"), "other");
+    assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+    git(repo, "switch", "-q", "main");
+    assert.equal(resolve("--verify").state, "verified");
+    assert.equal(run(["status"]).commit, first.commit);
+    assert.deepEqual(
+      resolve("--commit").mods.map((m) => [m.id, m.adapted]),
+      [
+        ["first", false],
+        ["second", true],
+        ["third", false],
+      ],
+    );
+  });
+}
+// Leave Git's real index and working files in place, but interrupt the
+// writer before it can record either a clean apply or a new conflict.
+function interruptApply(home, env, resolve) {
+  const wrapper = join(home, "git");
+  writeFileSync(
+    wrapper,
+    `#!/bin/sh
+export PATH="$ORIGINAL_PATH"
+if [ "$1 $2" = "apply --index" ]; then
+  shift
+  git apply --3way "$@" 2>/dev/null
+  exit 1
+fi
+exec git "$@"
+`,
+    { mode: 0o755 },
+  );
+  env.ORIGINAL_PATH = env.PATH;
+  env.PATH = home + ":" + env.PATH;
+  resolve("--commit", 1);
+  env.PATH = env.ORIGINAL_PATH;
+}
+test("retry reports the next conflict after Git wrote it before the interruption", (t) => {
+  const { repo, call, mod, home, env } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const first = run(["add", mod("first")]);
+  const { candidate, operation } = run(["add", mod("second"), mod("third")], 4);
+  const file = join(candidate, "item.txt");
+  const resolve = (flag, code) => run(["resolve", operation, flag], code);
+  writeFileSync(file, "first and second\n");
+  resolve("--verify");
+  interruptApply(home, env, resolve);
+  assert.ok(git(candidate, "ls-files", "-u", "item.txt"));
+  const note = join(candidate, "README.md");
+  writeFileSync(note, "private draft\n");
+  git(candidate, "add", note);
+  writeFileSync(note, "baseline\n");
+  resolve("--commit", 3);
+  assert.equal(git(candidate, "show", ":README.md"), "private draft");
+  git(candidate, "add", note);
+  const edited = "first and second with third\n";
+  writeFileSync(file, edited);
+  const next = resolve("--commit", 4);
+  assert.equal(next.failed, "third");
+  assert.equal(next.operation, operation);
+  assert.equal(next.candidate, candidate);
+  assert.equal(readFileSync(file, "utf8"), edited);
+  assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+  assert.equal(resolve("--verify").state, "verified");
+  const result = resolve("--commit");
+  assert.deepEqual(
+    result.mods.map((m) => [m.id, m.adapted]),
+    [
+      ["first", false],
+      ["second", true],
+      ["third", true],
+    ],
+  );
+  assert.equal(git(repo, "show", result.commit + ":item.txt"), edited.trim());
+});
+test("retry accepts a staged resolution among interrupted conflicts without losing a separate draft", (t) => {
+  const { repo, call, mod, home, env } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const note = join(repo, "README.md");
+  writeFileSync(note, "first note\n");
+  const first = mod("first");
+  writeFileSync(note, "third note\n");
+  const third = mod("third");
+  writeFileSync(note, "baseline\n");
+  const installed = run(["add", first]);
+  const { candidate, operation } = run(["add", mod("second"), third], 4);
+  const resolve = (flag, code) => run(["resolve", operation, flag], code);
+  const file = join(candidate, "item.txt");
+  writeFileSync(file, "first and second\n");
+  resolve("--verify");
+  interruptApply(home, env, resolve);
+  const other = join(candidate, "README.md");
+  writeFileSync(other, "separate draft\n");
+  git(candidate, "add", other);
+  writeFileSync(other, "first and third notes\n");
+  resolve("--verify", 3);
+  assert.equal(git(candidate, "show", ":README.md"), "separate draft");
+  assert.equal(readFileSync(other, "utf8"), "first and third notes\n");
+  git(candidate, "add", other);
+  const index = git(candidate, "ls-files", "--stage");
+  assert.equal(resolve("--commit", 4).failed, "third");
+  assert.equal(git(candidate, "ls-files", "--stage"), index);
+  assert.equal(git(repo, "rev-parse", installed.branch), installed.commit);
+  resolve("--verify", 2);
+  writeFileSync(file, "first and second and third\n");
+  assert.equal(resolve("--verify").state, "verified");
+  const { commit } = resolve("--commit");
+  assert.equal(
+    git(repo, "show", commit + ":README.md"),
+    "first and third notes",
+  );
+  assert.equal(
+    git(repo, "show", commit + ":item.txt"),
+    "first and second and third",
+  );
+});
+test("a conflict can adapt clean files from the same patch without replacing staged drafts", (t) => {
+  const { repo, call, mod } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const first = run(["add", mod("first")]);
+  const note = join(repo, "README.md");
+  writeFileSync(note, "second note\n");
+  const second = mod("second");
+  writeFileSync(note, "baseline\n");
+  const { candidate, operation } = run(["add", second], 4);
+  const resolve = (flag, code) => run(["resolve", operation, flag], code);
+  const clean = join(candidate, "README.md");
+  assert.equal(git(candidate, "show", ":README.md"), "second note");
+  writeFileSync(join(candidate, "item.txt"), "first and second\n");
+  writeFileSync(clean, "private draft\n");
+  git(candidate, "add", "README.md");
+  writeFileSync(clean, "edited note\n");
+  resolve("--verify", 3);
+  assert.equal(git(candidate, "show", ":README.md"), "private draft");
+  assert.equal(readFileSync(clean, "utf8"), "edited note\n");
+  assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+  writeFileSync(clean, "second note\n");
+  git(candidate, "add", "README.md");
+  writeFileSync(clean, "edited note\n");
+  assert.equal(resolve("--verify").state, "verified");
+  const result = resolve("--commit");
+  assert.equal(git(repo, "show", result.commit + ":README.md"), "edited note");
+  assert.equal(
+    git(repo, "show", result.commit + ":item.txt"),
+    "first and second",
+  );
+});
+test("retry keeps a clean trailing mod distinct from the resolved conflict", (t) => {
+  const { repo, call, mod, home, env } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const first = run(["add", mod("first")]);
+  const { candidate, operation } = run(
+    ["add", mod("second"), mod("third", "README.md")],
+    4,
+  );
+  writeFileSync(join(candidate, "item.txt"), "first and second\n");
+  const resolve = (flag, code) => run(["resolve", operation, flag], code);
+  resolve("--verify");
+  interruptApply(home, env, resolve);
+  assert.equal(git(candidate, "show", ":README.md"), "third");
+  assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+  const file = join(candidate, "README.md");
+  writeFileSync(file, "third with a private draft\n");
+  git(candidate, "add", file);
+  writeFileSync(file, "third\n");
+  resolve("--commit", 3);
+  assert.equal(
+    git(candidate, "show", ":README.md"),
+    "third with a private draft",
+  );
+  git(candidate, "add", file);
+  assert.equal(resolve("--verify").state, "verified");
+  assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+  const lock = join(rootOf(repo).common, "refs/heads", first.branch + ".lock");
+  writeFileSync(lock, "", { flag: "wx" });
+  assert.match(resolve("--commit", 1).error, /cannot lock ref/);
+  rmSync(lock);
+  assert.equal(resolve("--verify").state, "verified");
+  assert.deepEqual(
+    resolve("--commit").mods.map((m) => [m.id, m.adapted]),
+    [
+      ["first", false],
+      ["second", true],
+      ["third", false],
+    ],
+  );
+});
+test("retry after publication preserves newer candidate edits and finishes cleanup once", (t) => {
+  const { repo, call, mod } = setup(t);
+  const run = (args, code) => call(args, code, repo);
+  const first = run(["add", mod("first")]);
+  const { candidate, operation } = run(["add", mod("second")], 4);
+  const file = join(candidate, "item.txt");
+  const resolve = (flag, code) => run(["resolve", operation, flag], code);
+  writeFileSync(file, "first and second\n");
+  resolve("--verify");
+
+  // Block cleanup after Git has already advanced the review branch.
+  git(repo, "worktree", "lock", candidate);
+  resolve("--commit", 1);
+  const published = git(repo, "rev-parse", first.branch);
+  assert.equal(git(repo, "show", published + ":item.txt"), "first and second");
+  git(repo, "worktree", "unlock", candidate);
+
+  writeFileSync(file, "later edit\n");
+  resolve("--commit", 3);
+  assert.equal(readFileSync(file, "utf8"), "later edit\n");
+  assert.equal(git(repo, "rev-parse", first.branch), published);
+  git(candidate, "add", "item.txt");
+  writeFileSync(file, "first and second\n");
+  resolve("--verify", 3);
+  assert.equal(git(candidate, "show", ":item.txt"), "later edit");
+  git(candidate, "add", "item.txt");
+  const note = join(candidate, "note");
+  writeFileSync(note, "keep");
+  resolve("--commit", 3);
+  assert.equal(readFileSync(note, "utf8"), "keep");
+  rmSync(note);
+  assert.equal(resolve("--commit").commit, published);
+  assert.equal(existsSync(candidate), false);
+  assert.equal(resolve("--commit").commit, published);
+  assert.equal(run(["rollback"]).payload, first.payload);
 });
 test("retry after a stopped writer removes only its clean unpublished checkout", (t) => {
   if (process.platform !== "linux" && process.platform !== "darwin")
@@ -250,10 +661,15 @@ test("the public catalog distinguishes aliases, source mods and Desktop listings
   const data = catalogData(
     JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
   );
-  assert.equal(data.mods.length, 147);
-  const source = data.mods.filter((m) => m.source);
-  assert.equal(source.length, 64);
-  assert.equal(source.filter((m) => m.id !== m.source.id).length, 7);
+  const bases = new Map(data.apps.map((app) => [app.id, app.base]));
+  for (const mod of data.mods) {
+    assert.equal(mod.status, mod.source ? "source" : "desktop", mod.id);
+    assert.equal(listing(data, mod.id), mod);
+    if (mod.source) {
+      assert.equal(mod.source.base, bases.get(mod.app), mod.id);
+      assert.equal(listing(data, mod.source.id), mod);
+    }
+  }
   assert.equal(
     listing(data, "excalidraw-code"),
     listing(data, "excalidraw-code-window"),
@@ -371,6 +787,56 @@ test("a multi-add publishes nothing on conflict and refuses stale or checked-out
   assert.equal(call(["status"], 0, root).commit, published.commit);
 });
 
+test("rollback refuses a linked checkout opened while Git prepares the update", (t) => {
+  const { repo, home, mod, call } = setup(t);
+  const first = call(["add", mod("first")], 0, repo);
+  const review = join(home, "review");
+  git(repo, "worktree", "add", "-q", "--detach", review, first.branch);
+  const hook = join(rootOf(repo).common, "hooks", "reference-transaction");
+  writeFileSync(
+    hook,
+    `#!/bin/sh
+if [ "$1" = prepared ] && grep -q ' refs/heads/${first.branch}$'; then
+  unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
+  git -C "$HOME/review" switch -q ${first.branch}
+fi
+`,
+    { mode: 0o755 },
+  );
+  call(["rollback"], 3, repo);
+  rmSync(hook);
+  assert.equal(git(review, "branch", "--show-current"), first.branch);
+  assert.equal(git(review, "rev-parse", "HEAD"), first.commit);
+  assert.equal(git(review, "status", "--porcelain"), "");
+  git(review, "switch", "-q", "--detach");
+  assert.deepEqual(call(["rollback"], 0, repo).mods, []);
+});
+
+test("rollback leaves a review branch alone during rebase and bisect", (t) => {
+  const { repo, home, mod, call, env } = setup(t);
+  const first = call(["add", mod("first")], 0, repo);
+  const review = join(home, "review");
+  git(repo, "worktree", "add", "-q", review, first.branch);
+  const refused = () => {
+    assert.equal(git(review, "branch", "--show-current"), "");
+    call(["rollback"], 3, repo);
+    assert.equal(git(repo, "rev-parse", first.branch), first.commit);
+  };
+  git(review, "bisect", "start", "HEAD", "HEAD~2");
+  refused();
+  git(review, "bisect", "reset");
+  const paused = spawnSync("git", ["rebase", "-i", "HEAD~1"], {
+    cwd: review,
+    env: { ...env, GIT_SEQUENCE_EDITOR: "sed -i.bak 1s/^pick/edit/" },
+  });
+  assert.equal(paused.status, 0, String(paused.stderr));
+  refused();
+  git(review, "rebase", "--continue");
+  assert.equal(git(review, "branch", "--show-current"), first.branch);
+  git(review, "switch", "-q", "--detach");
+  assert.deepEqual(call(["rollback"], 0, repo).mods, []);
+});
+
 test("authoring captures the selected diff and excludes private state", (t) => {
   const { call } = setup(t);
   const { root } = call(["install", "example/fixture"]);
@@ -396,8 +862,22 @@ test("authoring captures the selected diff and excludes private state", (t) => {
 });
 
 test("an explicit offline catalog finds aliases, rejects host-only listings and handles manual checks", (t) => {
-  const { call } = setup(t);
+  const { call, repo } = setup(t);
   const args = ["--catalog", resolve("../docs/public/mods/index.json")];
+  git(repo, "remote", "add", "origin", "https://github.com/mine/drawing.git");
+  const find = ["search", "code window", "--repo", repo, ...args];
+  assert.deepEqual(call(find).mods, []);
+  git(
+    repo,
+    "remote",
+    "add",
+    "upstream",
+    "ssh://git@github.com/excalidraw/excalidraw.git",
+  );
+  assert.deepEqual(
+    call(find).mods.map((m) => m.id),
+    ["excalidraw-code-window"],
+  );
   assert.equal(
     call(["info", "excalidraw-code", ...args]).mod.id,
     "excalidraw-code-window",
@@ -782,6 +1262,31 @@ test("the inventory finds old custom installs and targets one live stack across 
   assert.deepEqual(readdirSync(desktop), ["installed.json"]);
 });
 
+test("a scoped rollback cannot fall back to another checkout", (t) => {
+  const { home, call, mod } = setup(t);
+  const first = join(home, "first");
+  const second = join(home, "second");
+  const install = (dir) =>
+    call(["install", "example/fixture", "--dir", dir]).root;
+  const here = install(first);
+  const there = install(second);
+  const ref = mod("blue");
+  const applied = call(["add", ref, "--dir", first]);
+  const other = call(["add", ref, "--dir", second]);
+  const scope = ["--dir", second];
+  call(["rollback", ...scope], 2, here);
+  call(["remove", "blue", "--repo", ".", ...scope], 2, here);
+  assert.equal(call(["status"], 0, here).commit, applied.commit);
+  assert.equal(call(["status"], 0, there).commit, other.commit);
+  assert.deepEqual(
+    call(["status", ...scope], 0, here).apps.map((a) => a.root),
+    [there],
+  );
+  call(["rollback", "--repo", "fixture", ...scope], 0, here);
+  assert.deepEqual(call(["status"], 0, there).mods, []);
+  assert.equal(call(["status"], 0, here).commit, applied.commit);
+});
+
 test("add refuses ambiguous installs, mixed metadata and changed origins before opening a transaction", (t) => {
   const { home, call, mod, repo } = setup(t);
   const ref = mod("first");
@@ -815,6 +1320,86 @@ test("add refuses ambiguous installs, mixed metadata and changed origins before 
   call([...add, "--dir", dir], 2, repo);
   assert.equal(call(["status"], 0, root).published, false);
   assert.equal(call(["status"], 0, other.root).published, false);
+});
+
+test("an explicit fork uses its GitHub upstream and leaves local work and other installs alone", (t) => {
+  const { call, mod, repo, env } = setup(t);
+  const ref = mod("color");
+  const second = mod("other");
+  const manifest = join(second, "mod.json");
+  const other = JSON.parse(readFileSync(manifest));
+  other.target.repo = "mine/fork";
+  writeFileSync(manifest, JSON.stringify(other));
+  const { root } = call(["install", "example/fixture"]);
+  git(repo, "remote", "add", "origin", "https://github.com/mine/fork.git");
+  git(repo, "remote", "add", "upstream", "git@github.com:Example/Fixture.git");
+  writeFileSync(join(repo, "README.md"), "custom\n");
+  git(repo, "add", "README.md");
+  execFileSync("git", ["commit", "-qm", "My fork"], { cwd: repo, env });
+  const head = git(repo, "rev-parse", "HEAD");
+  const item = join(repo, "item.txt");
+  writeFileSync(item, "staged\n");
+  git(repo, "add", "item.txt");
+  writeFileSync(item, "working\n");
+  writeFileSync(join(repo, "personal"), "private");
+  const index = git(repo, "write-tree");
+  const local = (...args) => call([...args, "--repo", repo]);
+  assert.equal(call(["add", ref, "--plan"], 0, repo).target, root);
+  assert.equal(local("add", ref, "--plan").target, repo);
+  const applied = local("add", ref);
+  assert.equal(local("status").repo, "example/fixture");
+  assert.match(
+    call(["add", second, "--repo", repo], 2).error,
+    /Existing mods target/,
+  );
+  assert.equal(local("status").commit, applied.commit);
+  assert.equal(git(repo, "show", applied.branch + ":item.txt"), "color");
+  assert.equal(git(repo, "show", applied.branch + ":README.md"), "custom");
+  assert.equal(
+    local("rollback").commit,
+    git(repo, "rev-parse", applied.branch),
+  );
+  assert.equal(git(repo, "show", applied.branch + ":item.txt"), "original");
+  assert.equal(git(repo, "rev-parse", "HEAD"), head);
+  assert.equal(git(repo, "branch", "--show-current"), "main");
+  assert.equal(git(repo, "write-tree"), index);
+  assert.equal(readFileSync(item, "utf8"), "working\n");
+  assert.equal(readFileSync(join(repo, "personal"), "utf8"), "private");
+  assert.equal(call(["status"], 0, root).published, false);
+});
+
+test("a folder, lookalike or managed install cannot impersonate a matching fork", (t) => {
+  const { home, call, mod, repo } = setup(t);
+  const add = ["add", mod("color"), "--repo"];
+  assert.match(call([...add, home], 1).error, /not a git repository/);
+  git(
+    repo,
+    "remote",
+    "add",
+    "origin",
+    "https://example.invalid/example/fixture.git",
+  );
+  git(
+    repo,
+    "remote",
+    "add",
+    "backup",
+    "https://github.com/example/fixture.git",
+  );
+  git(
+    repo,
+    "remote",
+    "add",
+    "upstream",
+    "https://github.com/another/fixture.git",
+  );
+  call([...add, repo], 2);
+  assert.equal(existsSync(join(repo, ".git/agent-native")), false);
+  const { root } = call(["install", "example/fixture"]);
+  git(root, "remote", "rename", "origin", "upstream");
+  git(root, "remote", "add", "origin", "https://github.com/mine/fork.git");
+  call([...add, root], 2);
+  assert.equal(call(["status"], 0, root).published, false);
 });
 
 test("Desktop source and project discovery follows the saved edition without executing its commands", (t) => {
@@ -970,6 +1555,91 @@ test("Excalidraw verifies a scoped runtime before setup and reuses the checkout 
   );
 });
 
+function writeFixtureCatalog(catalog, base, commit) {
+  writeFileSync(
+    catalog,
+    JSON.stringify({
+      schemaVersion: 1,
+      desktop: base,
+      apps: [
+        {
+          id: "fixture",
+          name: "Fixture",
+          repo: "example/fixture",
+          base: commit,
+        },
+      ],
+      mods: [],
+    }),
+  );
+}
+
+test("update checks close stalled Git transports and recheck edits before reporting", async (t) => {
+  const { home, call, env, base } = setup(t);
+  const { root } = call(["install", "example/fixture"]);
+  const catalog = join(home, "index.json");
+  writeFixtureCatalog(catalog, base, "b".repeat(40));
+  const args = ["update", "--check", "--catalog", catalog];
+  const server = createServer();
+  t.after(() => server.close());
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const modes = ["timeout", "edit", "switch origin"];
+  const origin = git(root, "config", "remote.origin.url");
+  const decoy = "https://github.com/other/fixture.git";
+  // On Windows child.kill forcibly terminates Node without delivering SIGINT.
+  if (process.platform !== "win32") modes.unshift("interrupt");
+  for (const mode of modes) {
+    await t.test(mode, { timeout: 15000 }, async (t) => {
+      const probe = spawn(process.execPath, [cli, ...args, "--json"], {
+        cwd: home,
+        env: {
+          ...env,
+          GIT_CONFIG_KEY_0:
+            "url.http://127.0.0.1:" + server.address().port + "/.insteadOf",
+          no_proxy: "127.0.0.1",
+        },
+      });
+      t.after(() => probe.kill());
+      let output = "";
+      probe.stdout.on("data", (chunk) => (output += chunk));
+      const exited = once(probe, "close");
+      const [request, response] = await once(server, "request", {
+        signal: t.signal,
+      });
+      t.after(() => request.socket.destroy());
+      const closed = once(request.socket, "close");
+      const draft = join(root, "draft");
+      if (mode === "edit" || mode === "switch origin") {
+        if (mode === "edit") writeFileSync(draft, "keep");
+        else git(root, "remote", "set-url", "origin", decoy);
+        server.once("request", (_, res) => res.end("ref: refs/heads/main\n"));
+        response.end(base + "\trefs/heads/main\n");
+      }
+      if (mode === "interrupt") probe.kill("SIGINT");
+      const [code] = await exited;
+      if (mode === "interrupt") assert.notEqual(code, 0);
+      else {
+        assert.equal(code, 0);
+        const report = JSON.parse(output).reports[0];
+        if (mode === "switch origin") {
+          assert.equal(report.skipped, "origin changed");
+          assert.equal(git(root, "config", "remote.origin.url"), decoy);
+          git(root, "remote", "set-url", "origin", origin);
+        } else
+          assert.equal(report.skipped, mode === "edit" ? "dirty" : "offline");
+        assert.equal(report.next, undefined);
+        if (mode === "edit") {
+          assert.equal(readFileSync(draft, "utf8"), "keep");
+          rmSync(draft);
+        }
+      }
+      await closed;
+      assert.equal(call(args).reports[0].upstream, true);
+    });
+  }
+});
+
 test("only successful launches including a copied shortcut mark use, and schedules ignore idle apps before loading the catalog", (t) => {
   const { home, call, base, env } = setup(t, true);
   const app = call(["install", "example/fixture"]);
@@ -996,24 +1666,7 @@ test("only successful launches including a copied shortcut mark use, and schedul
     save({ ...original, lastOpenedAt });
     assert.deepEqual(scheduled(), []);
   }
-  function pin(commit) {
-    writeFileSync(
-      catalog,
-      JSON.stringify({
-        schemaVersion: 1,
-        desktop: base,
-        apps: [
-          {
-            id: "fixture",
-            name: "Fixture",
-            repo: "example/fixture",
-            base: commit,
-          },
-        ],
-        mods: [],
-      }),
-    );
-  }
+  const pin = (commit) => writeFixtureCatalog(catalog, base, commit);
   pin("b".repeat(40));
   assert.equal(call(manual).reports[0].upstream, true);
   save({ ...original, launch: ["npm", "run", "start", "--unsafe"] });
@@ -1022,8 +1675,14 @@ test("only successful launches including a copied shortcut mark use, and schedul
   save(original);
   const entry = join(app.root, "start.js");
   const source = readFileSync(entry, "utf8");
-  writeFileSync(entry, "process.exit(1)");
   for (const flags of [["--foreground"], []]) {
+    // A slow foreground launcher can still fail after the background startup window.
+    writeFileSync(
+      entry,
+      flags.length
+        ? "setTimeout(() => process.exit(1), 2100)"
+        : "process.exit(1)",
+    );
     assert.match(call(["open", "fixture", ...flags], 1).error, /exited with 1/);
     assert.equal(registry().lastOpenedAt, undefined);
     assert.deepEqual(scheduled(), []);
@@ -1042,6 +1701,14 @@ test("only successful launches including a copied shortcut mark use, and schedul
       join(home, ".agent-native/apps"),
     ]);
   assert.match(status().next, /Updates available/);
+  const origin = join(home, "fixture.git");
+  renameSync(origin, origin + ".away");
+  assert.equal(scheduled()[0].skipped, "offline");
+  assert.equal(status().next, undefined);
+  renameSync(origin + ".away", origin);
+  assert.match(call(manual).reports[0].next, /Updates available/);
+  assert.match(status().next, /Updates available/);
+  assert.equal(registry().lastOpenedAt, result.lastOpenedAt);
   const dirty = join(app.root, "dirty");
   writeFileSync(dirty, "keep");
   assert.equal(scheduled()[0].skipped, "dirty");
@@ -1126,8 +1793,143 @@ test("catalog drift follows Store receipts and the current published commit", (t
     JSON.stringify({ enabled: true }),
   );
   assert.match(inspect().next, /npx an-mod info color/);
+  const origin = git(root, "config", "remote.origin.url");
+  const notice = () => call(["status"], 0, root).next;
+  assert.match(notice(), /npx an-mod info color/);
+  git(root, "config", "--unset-all", "remote.origin.url");
+  assert.equal(notice(), undefined);
+  git(
+    root,
+    "config",
+    "remote.origin.url",
+    "https://github.com/other/fixture.git",
+  );
+  assert.equal(notice(), undefined);
+  const mismatch = inspect();
+  assert.equal(mismatch.upstream, "unverified");
+  assert.deepEqual(mismatch.mods, []);
+  assert.equal(mismatch.next, undefined);
+  git(root, "remote", "set-url", "origin", origin);
+  assert.match(inspect().next, /npx an-mod info color/);
   call(["remove", "color"], 0, root);
   assert.equal(call(["status"], 0, root).next, undefined);
   call(["add", folder], 0, root);
   assert.deepEqual(inspect().mods, []);
+});
+
+test("skills setup distinguishes cancellation, exclusions and completed installs", (t) => {
+  if (process.platform === "win32") return t.skip("Uses a POSIX npx fixture");
+  const { home, env, call } = setup(t);
+  const npx = join(home, "npx");
+  env.PATH = home + ":" + env.PATH;
+  writeFileSync(npx, "#!/bin/sh\necho 'Installation cancelled'\n", {
+    mode: 0o755,
+  });
+  const args = ["skills", "install", "--agent", "codex"];
+  const result = spawnSync(process.execPath, [cli, ...args], {
+    cwd: home,
+    env,
+    encoding: "utf8",
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout, "Installation cancelled\n");
+  assert.equal(call(args, 2).state, "invalid");
+  writeFileSync(npx, "#!/bin/sh\nexit 1\n");
+  const install = [...args, "--yes"];
+  assert.equal(call(install, 1).state, "error");
+
+  const names = [
+    "an-mod",
+    "an-install",
+    "an-mod-add",
+    "an-mod-search",
+    "an-mod-publish",
+  ];
+  const report = names.map((name) => ({
+    name,
+    status: "installed",
+    agents: ["Codex"],
+  }));
+  const reply = () =>
+    writeFileSync(npx, `#!/bin/sh\necho '${JSON.stringify(report)}'\n`);
+  reply();
+  assert.deepEqual(call(install).skills, names);
+  report[4] = { name: "an-mod-publish", status: "skipped" };
+  reply();
+  const partial = call(install, 1);
+  assert.equal(partial.state, "error");
+  assert.deepEqual(partial.missing, ["an-mod-publish"]);
+  assert.deepEqual(partial.skills, names.slice(0, 4));
+  report[4] = { name: "an-mod-publish", status: "installed", agents: [] };
+  reply();
+  assert.deepEqual(call(install, 1).missing, ["an-mod-publish"]);
+});
+
+test("app and mod command checks its bundled target, installs, runs and reopens the same branch", (t) => {
+  const { home, env, mod, base } = setup(t, true);
+  const dir = mod("custom");
+  const patch = readFileSync(join(dir, "changes.patch"), "utf8");
+  const manifest = readFileSync(join(dir, "mod.json"), "utf8");
+  const app = { id: "fixture", name: "Fixture", repo: "example/fixture", base };
+  const item = {
+    app: "fixture",
+    id: "custom",
+    title: "Custom",
+    summary: "Change item",
+    status: "source",
+    source: {
+      id: "custom",
+      base,
+      version: 1,
+      patch: hash(patch),
+      identity: hash(patch),
+      manifest: hash(manifest),
+    },
+  };
+  const src = join(home, "packages/mods/src");
+  cpSync("src", src, { recursive: true });
+  const catalog = join(home, "packages/docs/public/mods");
+  mkdirSync(catalog, { recursive: true });
+  writeFileSync(
+    join(catalog, "index.json"),
+    JSON.stringify({
+      schemaVersion: 1,
+      repository: "BuilderIO/agent-native",
+      apps: [app, { ...app, id: "other" }],
+      mods: [item],
+    }),
+  );
+  const objects = join(home, ".agent-native/mods/objects");
+  mkdirSync(objects, { recursive: true });
+  for (const text of [manifest, patch])
+    writeFileSync(join(objects, hash(text)), text);
+  const run = (id, flags = [], status = 0) => {
+    const result = spawnSync(
+      process.execPath,
+      [join(src, "cli.ts"), id, "custom", "--json", "--foreground", ...flags],
+      {
+        env: {
+          ...env,
+          AGENT_NATIVE_MODS_CATALOG: "missing.json",
+          npm_config_offline: "true",
+        },
+        cwd: home,
+        encoding: "utf8",
+      },
+    );
+    assert.equal(result.status, status, result.stderr + result.stdout);
+    return JSON.parse(result.stdout);
+  };
+  assert.match(run("other", [], 2).error, /Mod targets/);
+  assert.equal(run("fixture", ["--plan"]).installed, false);
+  assert.equal(existsSync(join(home, ".agent-native/apps/fixture")), false);
+  const first = run("fixture");
+  assert.equal(first.state, "closed");
+  assert.equal(readFileSync(join(home, "ran"), "utf8"), first.cwd);
+  assert.equal(readFileSync(join(first.cwd, "item.txt"), "utf8"), "custom\n");
+  assert.equal(
+    readFileSync(join(first.root, "item.txt"), "utf8"),
+    "original\n",
+  );
+  assert.equal(run("fixture").commit, first.commit);
 });

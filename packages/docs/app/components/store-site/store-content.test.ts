@@ -17,32 +17,56 @@ import {
   mixApps,
   relatedApps,
 } from "./store-content";
-import { featuredMods, mods, modIcon, modImage } from "./store-mods-data";
+import { readStoreDestination, storeDestination } from "./store-destination";
+import {
+  featuredMods,
+  illustratedMods,
+  mods,
+  modIcon,
+  modImage,
+} from "./store-mods-data";
 
 describe("Store categories", () => {
   // oracle-change: Only the four curated Desktop picks rotate in Featured.
-  it("lists developer tools in the Desktop Store order", () => {
+  it("matches the Desktop Store shelves and featured apps", () => {
+    // oracle-change: Desktop now puts audio and video third and T3 Code first in developer tools.
+    expect(appGroups.map((group) => group.id)).toEqual([
+      "creative",
+      "develop",
+      "media",
+      "documents",
+      "data",
+      "utilities",
+      "communication",
+      "productivity",
+    ]);
+    // oracle-change: the homepage and Discover prerender four pairs.
     expect(featuredApps.map((app) => app.id)).toEqual([
       "excalidraw",
       "photocraft",
       "hyperframes",
       "figcraft",
+      "t3",
+      "appflowy",
+      "opencode",
+      "drawdb",
     ]);
     expect(
       appsInGroup("develop")
-        .slice(0, 2)
+        .slice(0, 3)
         .map((app) => app.id),
-    ).toEqual(["code-server", "chrome-devtools"]);
+    ).toEqual(["t3", "code-server", "chrome-devtools"]);
   });
   it("keeps audio tools in order when separating the Craft editors", () => {
     expect(mixApps(appsInGroup("media")).map((app) => app.id)).toEqual([
       "opendaw",
       "musescore",
       "helio",
-      "filmcraft",
       "audacity",
-      "soundcraft",
+      "filmcraft",
       "hyperframes",
+      "soundcraft",
+      "pireel",
       "effectcraft",
     ]);
   });
@@ -69,12 +93,17 @@ describe("Store categories", () => {
     for (const app of shown)
       expect(appScreenshots(app).length).toBeGreaterThan(0);
   });
-  it("recommends a sibling and two other categories without repeating the current app", () => {
+  // oracle-change: MailCraft and Super Productivity have only branded siblings.
+  it("recommends three categories, starting with a sibling when eligible", () => {
     for (const app of apps) {
       const picks = relatedApps(app);
       expect(picks.map((pick) => pick.id)).not.toContain(app.id);
       expect(new Set(picks.map(groupForApp)).size).toBe(3);
-      expect(picks.slice(0, 1).map(groupForApp)).toEqual([groupForApp(app)]);
+      const siblingIndex =
+        app.id === "mailcraft" || app.id === "super-productivity" ? -1 : 0;
+      expect(picks.map(groupForApp).indexOf(groupForApp(app))).toBe(
+        siblingIndex,
+      );
     }
   });
 
@@ -88,10 +117,13 @@ describe("Store categories", () => {
       "helio",
       "syncthing",
       "musescore",
-      "clips",
+      ...Object.keys(firstPartyNames),
       "storybook",
     ]) {
       expect(storeApps.some((app) => app.id === id)).toBe(true);
+      expect(storeApps.filter(eligibleApp).some((app) => app.id === id)).toBe(
+        false,
+      );
       expect(storeApps.flatMap(relatedApps).some((app) => app.id === id)).toBe(
         false,
       );
@@ -101,6 +133,11 @@ describe("Store categories", () => {
   it("lists every group once and preserves retired detail links outside browsing", () => {
     const expected = appGroups.flatMap((group) => [...group.ids]);
     for (const id of [
+      "anicraft",
+      "fontcraft",
+      "loopcraft",
+      "sculta",
+      "stencilcraft",
       "marimo",
       "readest",
       "opencut",
@@ -145,15 +182,38 @@ it("ships every advertised screenshot and unique mod destination", () => {
   // oracle-change: Desktop still promotes mods for existing Mailspring installations.
   const targets = new Set([...storeApps.map((app) => app.id), "mailspring"]);
   for (const mod of mods) expect(targets).toContain(mod.app);
-  for (const mod of featuredMods) expect(modImage(mod)).toBeTruthy();
+  for (const mod of illustratedMods) expect(modImage(mod)).toBeTruthy();
+  for (const mod of featuredMods)
+    expect(mod.app in firstPartyNames).toBe(false);
   expect(new Set(mods.map((m) => m.id)).size).toBe(mods.length);
   for (const path of [
     ...images,
     ...mods.map(modIcon),
     ...mods.map(modImage).filter(Boolean),
   ]) {
-    expect(existsSync(new URL("../../../public" + path, import.meta.url))).toBe(
-      true,
-    );
+    const asset = new URL("../../../public" + path, import.meta.url);
+    asset.search = "";
+    expect(existsSync(asset)).toBe(true);
+  }
+});
+
+it("keeps download selections routable and rejects retired offers", () => {
+  for (const mod of mods.filter((entry) => entry.app === "mailspring")) {
+    expect(storeDestination({ type: "mod", id: mod.id })).toBeUndefined();
+  }
+  for (const mod of mods.filter((entry) => entry.app !== "mailspring")) {
+    const target = storeDestination({ type: "mod", id: mod.id });
+    if (!target) throw new Error(`Missing download destination for ${mod.id}`);
+    expect(target.mod?.id).toBe(mod.id);
+    expect(readStoreDestination(target.hash)?.desktop).toBe(target.desktop);
+  }
+  for (const id of [
+    "codeedit-focused-defaults",
+    "compositor-navigator",
+    "lapce-modal-editing",
+    "rustyfiles-adaptive-layout",
+    "zen-arc-command-chrome",
+  ]) {
+    expect(readStoreDestination("#store=mod/" + id)).toBeUndefined();
   }
 });

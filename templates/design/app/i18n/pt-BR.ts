@@ -1766,6 +1766,7 @@ export default {
       copyOf: "Cópia de {{route}}",
       made: "Criada",
       differs: "Diferenças em relação ao ao vivo",
+      leftOut: "Omitido: sem local de origem",
       frames_one: "{{count}} quadro",
       frames_many: "{{count}} quadros",
       frames_other: "{{count}} quadros",

@@ -3,6 +3,12 @@ import type { Mod } from "./store-mods-data";
 
 // Keep the original T3 summary keys so translated locales stay intact.
 const names: Record<Mod["id"], string> = {
+  ...enUS.store.modNames,
+  "rustyfiles-compare-folders": "Compare folders",
+  "lapce-review-changes": "Review changes",
+  "helio-arpeggio-patterns": "Arpeggio patterns",
+  "compositor-compare-edits": "Compare edits",
+  "codeedit-review-changes": "Review changes",
   "clips-copy-chapters": "Copy chapters",
   "clips-loop-selection": "Loop selection",
   "design-check-tap-zones": "Check tap zones",
@@ -59,16 +65,8 @@ const names: Record<Mod["id"], string> = {
   "photocraft-agent-mentions": "Agent mentions",
   "appflowy-export-markdown": "Export Markdown",
   "brave-ask-my-tabs": "Compare selected tabs",
-  "brave-clean-toolbar": "Quiet toolbar and new tab",
-  "brave-compact-chrome": "Compact tabs and bookmarks",
-  "brave-vertical-tabs": "Vertical tabs",
   "chrome-devtools-quick-ports": "Quick Dev Server Presets",
   "chrome-devtools-responsive-bar": "Responsive Viewport Bar",
-  "codeedit-focused-defaults": "Focused editor defaults",
-  "codeedit-minimal-chrome": "Quiet workspace",
-  "codeedit-terminal-comfort": "Option as Meta",
-  "compositor-follow-system": "Match Mac appearance",
-  "compositor-navigator": "Show Navigator",
   "dbeaver-copy-mermaid": "Copy Mermaid",
   "excalidraw-agent-mentions": "Agent mentions",
   "excalidraw-export-grid": "Export grid",
@@ -83,13 +81,9 @@ const names: Record<Mod["id"], string> = {
   "figcraft-swatch-pinning": "Pinned Swatches",
   "ghostty-assistant-handoff": "Assistant scrollback & screen handoff",
   "ghostty-fix-this-error": "Fix errors",
-  "ghostty-macos-comfort": "macOS comfort & quick terminal",
   "ghostty-natural-language-terminal": "Suggest commands",
   "ghostty-toggle-tabs": "Toggle tabs",
   "helio-custom-scale": "Custom scale",
-  "lapce-focused-defaults": "Focused editor defaults",
-  "lapce-minimal-chrome": "Quiet workspace",
-  "lapce-modal-editing": "Vim controls",
   "mailspring-check-recipients": "Check recipients",
   "mailspring-palette": "Mail commands",
   "mailspring-smart-followups": "Follow-up nudges",
@@ -112,8 +106,6 @@ const names: Record<Mod["id"], string> = {
   "pdfcraft-agent-mentions": "Agent mentions",
   "pdfcraft-find-blanks": "Find blank pages",
   "photocraft-separate-texture": "Separate texture",
-  "rustyfiles-adaptive-layout": "Media folders as tiles",
-  "rustyfiles-solid-surface": "Solid windows",
   "squoosh-choose-background": "Choose background",
   "squoosh-crop-freely": "Crop freely",
   "squoosh-limit-size": "Limit size",
@@ -128,16 +120,10 @@ const names: Record<Mod["id"], string> = {
   "univer-unpivot-columns": "Unpivot columns",
   "zed-agent-tasks": "Ask from Zed",
   "zed-compare-syntax": "Compare syntax",
-  "zed-minimal-focus": "Minimal focus workspace",
   "zed-open-workspace": "Open workspace",
-  "zed-quiet-defaults": "Focused editor defaults",
   "zen-agent-split-view": "Agent Split View",
-  "zen-arc-command-chrome": "Arc-style command bar",
   "zen-ask-my-tabs": "Ask across tabs",
-  "zen-compact-sidebar": "Compact sidebar",
-  "zen-dual-toolbar": "Separate address bar",
   "zen-link-scrolling": "Link scrolling",
-  "zen-right-sidebar": "Right-hand tabs",
   "zen-smart-history": "Find a past visit",
   "zen-snooze-tabs": "Snooze tabs",
   "zen-tab-cleanup": "Archive idle tabs",
@@ -183,7 +169,7 @@ const summaries: Partial<Record<Mod["id"], string>> = {
   "hyperframes-copy-chapters":
     "Paste a finished list of chapter titles and timestamps straight into a video description.",
   "mailspring-split-inbox":
-    "Switch from a crowded inbox to conversations with people while newsletters wait in their own view.",
+    "For existing Mailspring installs. Switch from a crowded inbox to conversations with people while newsletters wait in their own view.",
   "memos-carry-unfinished":
     "Start a linked draft with only the unchecked tasks from a memo.",
   "memos-split-headings":
@@ -223,29 +209,14 @@ const summaries: Partial<Record<Mod["id"], string>> = {
   "appflowy-assistant": "Ask about selected text on a page.",
   "figcraft-agent-mentions": "Tag Claude or Codex in a design comment.",
   "photocraft-agent-mentions": "Tag Claude or Codex in a photo comment.",
-  "appflowy-export-markdown": "Keep headings, checklists, tables and code.",
+  "appflowy-export-markdown":
+    "Export an AppFlowy page or space to Markdown with headings, checklists, tables and code intact.",
   "brave-ask-my-tabs":
     "Check the sources and wording before sharing a question.",
-  "brave-clean-toolbar":
-    "Hide promotional cards and the Rewards, Wallet, VPN and Leo shortcuts. Keep Shields visible.",
-  "brave-compact-chrome":
-    "Use smaller horizontal tabs and keep bookmarks in view.",
-  "brave-vertical-tabs":
-    "Move tabs to the left and show a button to switch layouts.",
   "chrome-devtools-quick-ports":
     "Fill common localhost ports (Vite, Next.js, Astro, Storybook) in one click without scanning.",
   "chrome-devtools-responsive-bar":
-    "Switch the inspected page between 390px mobile, 768px tablet and full width in one click.",
-  "codeedit-focused-defaults":
-    "Hide the minimap, dim inactive splits and show an 80-column guide.",
-  "codeedit-minimal-chrome":
-    "Hide the jump bar and use compact navigation with monochrome icons.",
-  "codeedit-terminal-comfort":
-    "Use Option as Meta in the terminal and keep autosave on.",
-  "compositor-follow-system":
-    "Switch the editor between light and dark with macOS.",
-  "compositor-navigator":
-    "Show a map of the whole canvas when you zoom in past 300%.",
+    "Find elements that push a local page past the edge of the viewport.",
   "dbeaver-copy-mermaid":
     "Paste an editable database relationship diagram straight into a README.",
   "excalidraw-agent-mentions": "Tag @Claude or @ChatGPT on a diagram.",
@@ -270,20 +241,12 @@ const summaries: Partial<Record<Mod["id"], string>> = {
     "Capture terminal scrollback or screen output for an assistant with Cmd+Shift+A.",
   "ghostty-fix-this-error":
     "Select an error and press ⇧⌘I to ask Agent-Native how to fix it.",
-  "ghostty-macos-comfort":
-    "Use Option as Alt, copy-on-select, balanced padding and the Ctrl+` quick terminal.",
   "ghostty-natural-language-terminal":
     "Press ⌘I to describe what you want and ask Agent-Native for a shell command.",
   "ghostty-toggle-tabs":
     "Jump straight between logs and a shell even when six other tabs sit between them.",
   "helio-custom-scale":
     "Add a blues scale you can edit. Use this if you haven’t added custom scales yet.",
-  "lapce-focused-defaults":
-    "Enable autosave, format on save, colored bracket pairs and whitespace guides.",
-  "lapce-minimal-chrome":
-    "Hide breadcrumbs, sticky headers and the open editors list.",
-  "lapce-modal-editing":
-    "Edit with Vim keybindings and a visible mode indicator.",
   "mailspring-check-recipients":
     "For existing Mailspring installs. Catch a reply headed to the whole group and switch to the sender before sending.",
   "mailspring-palette":
@@ -303,14 +266,15 @@ const summaries: Partial<Record<Mod["id"], string>> = {
   "openpencil-agent-mentions":
     "Tag @Claude or @ChatGPT to edit text or layout in a design comment.",
   "openpencil-merge-shades":
-    "Turn six nearly identical grays into one consistent fill across the selection.",
+    "Match similar fills and strokes across a set of icons using the most common shade in each group.",
   "openpencil-remap-fonts":
     "Switch a page to a new typeface and map missing Semibold to Medium in one pass.",
   "openpencil-simulate-colorblindness":
     "See which red and green chart lines become indistinguishable without changing a single fill.",
-  "openpencil-spacing-guides": "Spot the one uneven gap in a row of cards.",
+  "openpencil-spacing-guides":
+    "Measure the space between pricing cards in pixels before moving anything.",
   "openpencil-stress-test-text":
-    "Stretch labels by 35% to see which buttons break when the design gets translated.",
+    "Preview longer, accented labels on a copy of your frame to catch clipped text before translation.",
   "openslide-agent-mentions":
     "Tag @Claude or @ChatGPT in a slide comment for suggestions about the selected text or region.",
   "openslide-loop-slides":
@@ -325,10 +289,6 @@ const summaries: Partial<Record<Mod["id"], string>> = {
   "pdfcraft-find-blanks":
     "Review likely blank pages in a double-sided scan and delete only the pages you select.",
   "photocraft-separate-texture": "Retouch skin texture and tone separately.",
-  "rustyfiles-adaptive-layout":
-    "Open photo and video folders as tiles and keep lists elsewhere.",
-  "rustyfiles-solid-surface":
-    "Use an opaque window background for better contrast.",
   "squoosh-choose-background":
     "Put a transparent logo on the exact brand color before exporting a JPEG.",
   "squoosh-crop-freely":
@@ -340,7 +300,7 @@ const summaries: Partial<Record<Mod["id"], string>> = {
   "storybook-story-jump":
     "Jump straight to any story from your local Storybook index directly from the top bar.",
   "storybook-viewport-bar":
-    "Preview stories at 390px mobile, 768px tablet or full width right from the Storybook toolbar.",
+    "Check whether a story spills past the selected width.",
   "univer-agent-mentions":
     "Tag @Claude or @ChatGPT in a cell comment and reply in the same thread.",
   "univer-compare-sheets":
@@ -357,22 +317,13 @@ const summaries: Partial<Record<Mod["id"], string>> = {
     "Save selected code with its file name and line number from Zed’s task runner.",
   "zed-compare-syntax":
     "See the one expression that changed inside a file full of formatting edits.",
-  "zed-minimal-focus": "Hide tabs, breadcrumbs, scrollbars and gutter icons.",
   "zed-open-workspace":
     "Open a VS Code workspace file and watch every local project folder appear together in Zed.",
-  "zed-quiet-defaults":
-    "Hide the minimap, disable telemetry and enable autosave, format on save and Git tabs.",
   "zen-agent-split-view": "Tile Zen beside your full Agent-Native chat window.",
-  "zen-arc-command-chrome":
-    "Float the address bar over a full-bleed page, Arc style.",
   "zen-ask-my-tabs":
     "Choose pages and edit exactly what goes to your assistant.",
-  "zen-compact-sidebar":
-    "Hide the sidebar until you hover over it. Keep the address bar visible.",
-  "zen-dual-toolbar": "Give the full address its own toolbar above the page.",
   "zen-link-scrolling":
     "Scroll two versions of a document together in split view.",
-  "zen-right-sidebar": "Move the tab sidebar to the right edge of the window.",
   "zen-smart-history": "Search a site within a date range from your keyboard.",
   "zen-snooze-tabs":
     "Send a research tab away until tomorrow morning and have it reopen in its workspace.",
@@ -393,6 +344,15 @@ const summaries: Partial<Record<Mod["id"], string>> = {
     "See more SQL and results with a smaller toolbar and compact, striped rows.",
   "syncthing-sync-help":
     "Review a report that omits folder names, paths and device IDs.",
+  "codeedit-review-changes":
+    "Step through code changes from the menu bar and mark what you’ve checked.",
+  "compositor-compare-edits":
+    "Drag a divider across two saved projects or images from the menu bar.",
+  "helio-arpeggio-patterns": "Try five arpeggio patterns on selected chords.",
+  "lapce-review-changes":
+    "Step through code changes from the menu bar and mark what you’ve checked.",
+  "rustyfiles-compare-folders":
+    "Find missing and changed files in two folders from the menu bar.",
   ...enUS.store.modSummaries,
 };
 

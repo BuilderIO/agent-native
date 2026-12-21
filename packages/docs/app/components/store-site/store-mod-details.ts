@@ -1,6 +1,5 @@
 import enUS from "../../i18n/en-US";
 import { storeApps } from "./store-content";
-import { listings } from "./store-listing-data";
 import { modImage, mods, type Mod } from "./store-mods-data";
 
 type ModFrame = {
@@ -30,7 +29,6 @@ export type ModComparisonDetail = ModArtwork & {
   key: keyof typeof enUS.store.modImages;
   workflow: string;
   before: string;
-  alternative?: string;
   discussion?: { url: string; key: keyof typeof workflows };
   theme: "light" | "dark";
   otherTheme?: { before: string; screenshot: string };
@@ -49,7 +47,6 @@ const details: Partial<
     height: 800,
     focus: { before: [380, 653], after: [0, 38], width: 355, height: 147 },
     theme: "light",
-    alternative: "Figma",
     discussion: {
       url: "https://forum.figma.com/ask-the-community-7/restore-the-old-top-tool-bar-18803",
       key: "toolbarDiscussion",
@@ -67,7 +64,6 @@ const details: Partial<
     height: 800,
     focus: { after: [884, 93], width: 394, height: 520 },
     theme: "light",
-    alternative: "Adobe Acrobat",
     before: "/store-preview/mods/pdfcraft-compare-ocr-before.webp",
     screenshot: "/store-preview/mods/pdfcraft-compare-ocr.webp",
   },
@@ -171,8 +167,6 @@ const discussions: Partial<Record<GuideId, string>> = {
     "https://community.adobe.com/questions-9/delete-blank-pages-1315904",
   "photocraft-separate-texture":
     "https://community.adobe.com/questions-712/updated-frequency-separation-action-for-ps-2024-1163950",
-  "squoosh-limit-size":
-    "https://community.adobe.com/questions-712/how-to-reduce-jpeg-file-in-less-kb-1085943",
   "univer-compare-sheets": "https://www.reddit.com/r/excel/comments/yd6xh5",
   "univer-match-names": "https://www.reddit.com/r/excel/comments/1i1fbw9",
   "univer-split-rows": "https://www.reddit.com/r/excel/comments/dn42xb",
@@ -190,12 +184,6 @@ const sisterMods: [GuideId, GuideId][] = [
   ["figcraft-stress-test-text", "openpencil-stress-test-text"],
 ];
 
-const alternatives: Partial<Record<Mod["app"], string>> = {
-  univer: "Microsoft Excel",
-  openslide: "Microsoft PowerPoint",
-  dbeaver: "DataGrip",
-};
-
 function isGuide(id: Mod["id"]): id is GuideId {
   return Object.hasOwn(enUS.store.modGuides, id);
 }
@@ -207,10 +195,28 @@ const comparisons: Partial<
       step: "before" | "after";
       width: number;
       height: number;
-      verifiedInApp: true;
+      verifiedInApp?: true;
     }
   >
 > = {
+  "excalidraw-tidy-diagram": {
+    step: "before",
+    width: 2880,
+    height: 1800,
+    verifiedInApp: true,
+  },
+  "squoosh-limit-size": {
+    step: "after",
+    width: 2880,
+    height: 1800,
+    verifiedInApp: true,
+  },
+  // The menu and live preview still need verification in a released Desktop build.
+  "svgedit-merge-shades": {
+    step: "after",
+    width: 2560,
+    height: 1600,
+  },
   "figcraft-simulate-colorblindness": {
     step: "before",
     width: 1728,
@@ -243,15 +249,52 @@ const comparisons: Partial<
   },
 };
 
+const detailSizes: Partial<Record<GuideId, [number, number]>> = {
+  "appflowy-export-markdown": [1920, 1200],
+  "dbeaver-copy-mermaid": [1440, 900],
+  "excalidraw-paste-table": [2048, 1280],
+  "opendaw-strip-silence": [2880, 1800],
+  "openpencil-merge-shades": [1280, 800],
+  "openslide-print-handouts": [2240, 1400],
+  "pdfcraft-find-blanks": [2560, 1600],
+  "photocraft-separate-texture": [2560, 1600],
+  "univer-formula-auditor": [2400, 1500],
+  "zed-compare-syntax": [1280, 800],
+  "code-server-vertical-tabs": [2880, 1800],
+};
+
+// Keep full guest captures separate from the cropped catalog artwork.
+const guideFrames: Partial<Record<GuideId, ModFrame>> = {
+  "squoosh-limit-size": {
+    screenshot: "/store-preview/mods/squoosh-limit-size-before.webp",
+    width: 2880,
+    height: 1800,
+  },
+  "excalidraw-tidy-diagram": {
+    screenshot: "/store-preview/mods/excalidraw-tidy-diagram-result.webp",
+    width: 2880,
+    height: 1800,
+  },
+  "svgedit-merge-shades": {
+    screenshot: "/store-preview/mods/svgedit-merge-shades-dialog.webp",
+    width: 2560,
+    height: 1600,
+  },
+};
+
 function workflowGuide(mod: Mod, copy: typeof enUS.store) {
   const id = mod.id;
   if (!isGuide(id) || !("width" in mod)) return;
   const screenshot = modImage(mod);
-  const alternative = alternatives[mod.app] ?? listings[mod.app]?.alternative;
-  if (!screenshot || !alternative) return;
+  if (!screenshot) return;
   const guide = copy.modGuides[id];
+  const size = detailSizes[id];
   const comparison = comparisons[id];
-  const original = { screenshot, width: mod.width, height: mod.height };
+  const original = guideFrames[id] ?? {
+    screenshot,
+    width: mod.width,
+    height: mod.height,
+  };
   const extra = comparison && {
     screenshot: `/store-preview/mods/${id}-${comparison.step}.webp`,
     width: comparison.width,
@@ -264,13 +307,21 @@ function workflowGuide(mod: Mod, copy: typeof enUS.store) {
   const sister = pair?.find((other) => other !== id);
   return {
     id,
-    alternative,
     ...(extra && comparison.step === "after" ? extra : original),
     before:
       before && "beforeAlt" in guide
         ? { ...before, alt: guide.beforeAlt }
         : undefined,
     verifiedInApp: comparison?.verifiedInApp,
+    secondary:
+      size && "detailAlt" in guide
+        ? {
+            screenshot: `/store-preview/mods/${id}-detail.webp`,
+            width: size[0],
+            height: size[1],
+            alt: guide.detailAlt,
+          }
+        : undefined,
     task: guide.task,
     alt: guide.alt,
     workflow: guide.workflow,

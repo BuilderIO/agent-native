@@ -33,6 +33,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- The first Local Whisper dictation after Clips opens now pastes every word.
 - A clip opened from a share link stays on screen after a brief server error, and retrying a comment no longer posts it twice.
 - Recording saved notifications fit their text and Copy link button again.
 
