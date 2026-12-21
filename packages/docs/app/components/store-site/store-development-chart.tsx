@@ -145,8 +145,12 @@ function MonthlyTrend({ item, metric }: { item: Project; metric: number }) {
     .join(" ");
   const period = (offset: number) => {
     const slice = values.slice(offset, offset + 3);
+    const first = slice.at(0);
+    const last = slice.at(2);
+    if (!first || !last)
+      throw new Error("Incomplete activity period for " + item.repo);
     return {
-      label: [slice[0], slice[2]]
+      label: [first, last]
         .map(({ month }) => format(month + "-01", true))
         .join("–"),
       total: slice.reduce((sum, { value }) => sum + value, 0),
