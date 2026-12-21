@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" role="img" aria-labelledby="title">
+  <title id="title">Three conversations in All. The invoice appears in both Clients and Billing.</title>
+  <rect width="560" height="300" fill="#f2f5fa" rx="18"/>
+  <g font-family="system-ui,sans-serif" font-size="20" fill="#162f46">
+    <text x="24" y="42" font-size="25" font-weight="700">3 conversations in All</text>
+    <text x="183" y="87" text-anchor="middle" font-size="18">Important</text>
+    <text x="304" y="87" text-anchor="middle" font-size="18">Clients</text>
+    <text x="400" y="87" text-anchor="middle" font-size="18">Billing</text>
+    <text x="495" y="87" text-anchor="middle" font-size="18">Other</text>
+    <g transform="translate(0 132)">
+      <rect x="14" y="-27" width="532" height="54" fill="#d0efe8" rx="8"/>
+      <text x="28" y="7" font-weight="600">Invoice</text>
+      <circle cx="183" r="3" fill="#9aacbf"/>
+      <g transform="translate(304 0)"><circle r="16" fill="#076556"/><path d="M-7 0l5 5 9-10" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3"/></g>
+      <g transform="translate(400 0)"><circle r="16" fill="#076556"/><path d="M-7 0l5 5 9-10" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3"/></g>
+      <circle cx="495" r="3" fill="#9aacbf"/>
+    </g>
+    <g transform="translate(0 192)">
+      <rect x="14" y="-27" width="532" height="54" fill="#fff" rx="8"/>
+      <text x="28" y="7" font-weight="600">Proof</text>
+      <g transform="translate(183 0)"><circle r="16" fill="#076556"/><path d="M-7 0l5 5 9-10" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3"/></g>
+      <circle cx="304" r="3" fill="#9aacbf"/>
+      <circle cx="400" r="3" fill="#9aacbf"/>
+      <circle cx="495" r="3" fill="#9aacbf"/>
+    </g>
+    <g transform="translate(0 252)">
+      <rect x="14" y="-27" width="532" height="54" fill="#fff" rx="8"/>
+      <text x="28" y="7" font-weight="600">News</text>
+      <circle cx="183" r="3" fill="#9aacbf"/>
+      <circle cx="304" r="3" fill="#9aacbf"/>
+      <circle cx="400" r="3" fill="#9aacbf"/>
+      <g transform="translate(495 0)"><circle r="16" fill="#076556"/><path d="M-7 0l5 5 9-10" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3"/></g>
+    </g>
+  </g>
+</svg>

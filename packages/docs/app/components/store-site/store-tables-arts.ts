@@ -56,7 +56,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Compress several photos",
-        "Add the Compress multiple images mod in Agent-Native for individual JPEGs or a ZIP",
+        "The optional Compress multiple images mod saves JPEGs or a ZIP without a file size target",
         "Upload several files together",
       ],
       [
@@ -76,12 +76,12 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Open an existing DWG",
-        "Check a real sheet carefully. The project tested the 2018 reader only on generated files",
+        "Ask the sender to export a DXF copy for the Store edition",
         "Use External References to find any missing linked drawings",
       ],
       [
         "Send revisions back",
-        "Save a separate DWG or DXF in the recipient’s version and check it in AutoCAD",
+        "Save a separate DXF and have the recipient check dimensions and linked drawings",
         "Package the DWG and its references with eTransmit",
       ],
     ],
@@ -232,7 +232,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       [
         "Prepare a report",
         "Start a session on your Mac and point it at a notes folder",
-        "Give the cloud computer access to the source material",
+        "Attach the notes to a one-off task. Manus analyzes them in a temporary sandbox",
       ],
       [
         "Repeat it every morning",
@@ -242,13 +242,18 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       [
         "Check where files go",
         "Inspect file reads and check what your model provider receives",
-        "Review what you upload or connect to the cloud computer",
+        "Save the report and any working files you need before the session ends",
       ],
     ],
   },
   arc: {
     columns: ["Zen", "Arc"],
     rows: [
+      [
+        "Move a sidebar",
+        "Import Spaces and pinned tabs from the local Arc profile. Reopen ordinary tabs yourself.",
+        "Save a Markdown list of links as a backup. Keep the original profile for direct import.",
+      ],
       [
         "Group project tabs",
         "Create a workspace and pin its daily tabs",

@@ -4,9 +4,9 @@ export const appsQuestions: Record<string, Question[]> = {
   outlook: [
     [
       "Can this edition of MailCraft read my live Outlook inbox?",
-      "**The Store edition of MailCraft only shows sample mail and appointments.** It works offline and can’t send or receive messages. The separate public beta lists Microsoft 365, Outlook.com and IMAP support. For a work inbox, check whether your organization allows the connection.",
+      "**The Store edition works offline.** You can explore a sample inbox, calendar, contacts and tasks. It can’t connect to a live mail provider. The separate native MailCraft app lists Microsoft 365, Outlook.com and IMAP support.",
       "MailCraft beta and account support",
-      "https://github.com/UCSLabs/mailcraft",
+      "https://github.com/UCSLabs/mailcraft/tree/v0.17.1#readme",
     ],
     [
       "Can I read an old Outlook archive without reconnecting the account?",
@@ -68,7 +68,7 @@ export const appsQuestions: Record<string, Question[]> = {
   chatgpt: [
     [
       "What do I need before I can start a chat in Open WebUI?",
-      "**Connect a model first.** For a local chat, download a model in Ollama and connect Open WebUI to it. For a hosted chat, enter your provider’s connection details.",
+      "**Create the local owner account on first launch.** The Store edition comes without a model. To get a reply, connect a model running in Ollama on your computer or enter a hosted provider’s connection details.",
       "Connect Open WebUI to Ollama",
       "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-ollama/",
     ],
@@ -219,10 +219,16 @@ export const appsQuestions: Record<string, Question[]> = {
       "https://docs.syncthing.net/users/faq.html",
     ],
     [
-      "Can Syncthing recover a file I accidentally overwrote?",
-      "**Check the other device’s version history.** Syncthing can archive the old copy there if versioning was already on when it received the change. Local edits don’t trigger versioning on the device you edited.",
+      "Can I recover a file I deleted or overwrote in Syncthing?",
+      "**Check the other device first.** If it’s still offline, copy the file outside the shared folder before reconnecting. If it already received the change, expand the folder there and open the Versions list. Select a saved copy by date and choose Restore. Only the receiving device’s built-in versioning can save a copy this way, and it must have been on before the change.",
       "Syncthing file versioning",
       "https://docs.syncthing.net/users/versioning.html",
+    ],
+    [
+      "Where do I restore a file I deleted in the Dropbox desktop app?",
+      "**Open Deleted files on dropbox.com.** Select the file and choose Restore to return it to its original folder. Recovery depends on your plan’s time limit. A permanently deleted file cannot be restored this way.",
+      "Dropbox’s file recovery instructions",
+      "https://help.dropbox.com/delete-restore/recover-deleted-files-folders#restore-a-file-or-folder",
     ],
     [
       "Does pairing two devices share all my folders?",
@@ -278,7 +284,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Do I need a new email address to use Agent-Native Mail?",
-      "**Connect your existing Gmail account.** You can add a second Gmail account and search both inboxes together.",
+      "**Keep your existing address.** You can ask Mail to search both connected inboxes for a sender. If one inbox is unavailable, ask it to search the other account by name. In our simulation the combined search returned an error, while the other account still worked on its own.",
       "Mail’s Gmail connections",
       "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
     ],
@@ -298,7 +304,7 @@ export const appsQuestions: Record<string, Question[]> = {
   loom: [
     [
       "What will I lose if I download a Loom video as an MP4?",
-      "**The MP4 keeps your trims but loses chapters, captions and calls to action.** Loom’s automatic cuts for filler words and silence also disappear. Save the captions separately and watch the download before replacing an embedded video.",
+      "**The MP4 keeps your trims but loses chapters, captions and calls to action.** Loom’s automatic cuts for filler words and silence also disappear. Keep a separate copy of the captions. In Clips, use Add transcript file on a recording you can edit. Check the timing against the downloaded video before replacing a shared link.",
       "What a Loom download includes",
       "https://support.atlassian.com/loom/docs/download-your-loom-video",
     ],
@@ -380,9 +386,9 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Will tasks I add on my laptop appear on my phone?",
-      "**Set up sync in Super Productivity first.** Tasks live on each device by default. You can sync through your own Dropbox account or a WebDAV server.",
-      "Super Productivity storage and sync",
-      "https://super-productivity.com/privacy/",
+      "**No. The Store edition keeps tasks on this device.** For automatic phone updates, use Todoist or set up a sync provider in the standalone Super Productivity app.",
+      "Sync options for standalone Super Productivity",
+      "https://super-productivity.com/docs/how-to/choose-sync-backend/",
     ],
     [
       "What happens if I miss a scheduled task in Super Productivity?",
@@ -394,7 +400,7 @@ export const appsQuestions: Record<string, Question[]> = {
   pixelmator: [
     [
       "Which file should I keep if I might go back to Pixelmator Pro?",
-      "**Keep the original PXD file.** That is where Pixelmator Pro preserves layers and formatting. Make a separate PSD for exchanging edits and a flat image as a reference for how the finished design should look.",
+      "**Keep the original PXD file.** That is where Pixelmator Pro preserves layers and formatting. In File → Export, choose Photoshop Document for the layered copy. Export a PNG as a visual reference. Check the PSD before relying on it.",
       "Apple’s guide to Pixelmator Pro files",
       "https://support.apple.com/guide/pixelmator-pro/open-a-document-pix3732b64d7/4.4/mac/26",
     ],
@@ -408,7 +414,7 @@ export const appsQuestions: Record<string, Question[]> = {
       "How can I tell whether a portrait mask survived the move to PhotoCraft?",
       "**Open a PSD copy and paint on the mask.** Switch between a light and a dark background to see whether you can still refine the edge around the hair.",
       "PhotoCraft’s PSD and mask support",
-      "https://github.com/storytold/photocraft/blob/42e4304695ac98c5d41786dff32a767945268b72/docs/file-format-parity.md",
+      "https://github.com/storytold/photocraft/blob/3d66f4ef4448acd3ff969884df052d4b8cacf2f7/docs/file-format-parity.md",
     ],
     [
       "Can I still change the wording on a PDF flyer in Pixelmator Pro?",
@@ -420,7 +426,7 @@ export const appsQuestions: Record<string, Question[]> = {
       "Can I keep layers when saving a TIFF in PhotoCraft?",
       "**Leave Discard Layers off in TIFF Options.** Reopen the copy in the receiving editor and check that the portrait and background can still move independently.",
       "PhotoCraft’s layered TIFF options",
-      "https://github.com/storytold/photocraft/blob/42e4304695ac98c5d41786dff32a767945268b72/docs/file-format-parity.md",
+      "https://github.com/storytold/photocraft/blob/3d66f4ef4448acd3ff969884df052d4b8cacf2f7/docs/file-format-parity.md",
     ],
   ],
   datagrip: [

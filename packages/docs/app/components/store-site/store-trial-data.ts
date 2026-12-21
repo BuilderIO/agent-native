@@ -10,7 +10,152 @@ export const palettes = [
 ] as const;
 
 // Original exercises for the English edition of each comparison.
+const monoClip = {
+  image: "/store-preview/samples/tide-waveform.svg",
+  width: 560,
+  height: 300,
+  alt: "Eight seconds of mono audio at 48 kHz. The same waveform repeats once per second.",
+  samples: [["Download the eight-second clip (WAV)", "tide.wav"]],
+} as const;
+
+const square = {
+  width: 560,
+  height: 264,
+  caption: // i18n-ignore: English editorial exercise
+    "This silent practice clip is separate from the footage in our export test.",
+} as const;
+const video = ["Download the clip (MP4)", "mint-square.mp4"] as const;
+const captions = {
+  ...square,
+  image: "/store-preview/samples/mint-captions.svg",
+  alt: "The square moves to the right. The first caption runs from 0.5 to 1.75 seconds and the second from 2.5 to 3.75 seconds.",
+  samples: [video, ["Download the subtitles (SRT)", "mint-square.srt"]],
+} as const;
+
 const trials = [
+  {
+    slug: "omnigraffle",
+    heading: "Which route reaches Publish?", // i18n-ignore: English editorial exercise
+    image: "/store-preview/samples/publication.svg",
+    width: 383,
+    height: 132,
+    alt: "Draft reaches Publish through Editor in two steps or through Art and Proof in three. Proof can also send work back to Art.",
+    instructions:
+      "Paste the DOT text into Graphviz Online. With the optional Shortest route mod enabled, right-click Draft, choose Shortest route and click Publish. The two arrows through Editor should light up.",
+    check:
+      "Press Escape. Delete the line containing Editor -> Publish and try again. The shortest route now goes through Art and Proof. Reverse the start and finish to see why the direction of each arrow matters.",
+    samples: [
+      ["Download the diagram source (DOT text)", "publication.dot.txt"],
+      ["Download the diagram (SVG)", "publication.svg"],
+    ],
+  },
+  {
+    slug: "superhuman",
+    heading: "Why do four tabs show only three conversations?", // i18n-ignore: English editorial exercise
+    image: "/store-preview/samples/inbox-tabs.svg",
+    width: 560,
+    height: 300,
+    alt: "The invoice appears in Clients and Billing. The proof request appears in Important and the newsletter in Other.",
+    instructions:
+      "In the worksheet, Clients is a pinned label and Billing is a saved search for subject:invoice. Find the conversation that matches both. Count it once in All.",
+    check:
+      "If you archive the invoice conversation, Clients and Billing both empty. The proof request and newsletter stay in All.",
+    samples: [["Download the tab worksheet (CSV)", "inbox-tabs.csv"]],
+  },
+  {
+    ...captions,
+    slug: "loom",
+    heading: "Do both captions still line up?", // i18n-ignore: English editorial exercise
+    caption: // i18n-ignore: English editorial exercise
+      "This four-second clip is silent. The words come from the subtitle file.",
+    instructions:
+      "Open the practice clip in Clips. In the Transcript panel, choose Add transcript file and select the SRT. Check that “Choose mint” disappears at 1.75 seconds and “Follow the square” starts at 2.5 seconds.",
+    check:
+      "In a copy of the SRT, change the first end time to 00:00:03,000. Try it on the practice clip. The first caption now ends at 2.5 seconds, just as the second begins.",
+  },
+  {
+    slug: "google-calendar",
+    heading: "Which meeting time still works?", // i18n-ignore: English editorial exercise
+    image: "/store-preview/samples/meeting-times.svg",
+    width: 560,
+    height: 326,
+    alt: "A meeting blocks 9:30 am in Los Angeles. Buffers rule out 9 and 10 am. Only 10:30 am, or 5:30 pm in London, remains.",
+    instructions:
+      "Find a half hour on March 15, 2027. One host works from 9 am to noon in Los Angeles and the other from 4 to 6 pm in London. Start on the hour or half hour.",
+    check:
+      "Block 4:30 to 5 pm in London and allow ten minutes on either side. Of the four original starts, only 10:30 am in Los Angeles (5:30 pm in London) still works.",
+    samples: [["Download the meeting times (CSV)", "meeting-times.csv"]],
+  },
+  {
+    slug: "pitch",
+    heading: "Can a teammate change just the title?", // i18n-ignore: English editorial exercise
+    image: "/store-preview/samples/openslide-boxes.svg",
+    width: 560,
+    height: 300,
+    alt: "Slide 2 with West harbor selected. B02 and Blue beacon are unchanged.",
+    instructions:
+      "Open our Open Slide export in the presentation app your teammate uses. On slide 2, change “East harbor” to “West harbor”. Save a copy and reopen it.",
+    check:
+      "Look for “West harbor” between “B02” and “Blue beacon”. You should still be able to select each text box separately. If your own deck comes through as one picture per slide, choose “Export as PPTX” in Open Slide.",
+    samples: [["Download the three-slide deck (PPTX)", "openslide-text.pptx"]],
+  },
+  {
+    ...captions,
+    slug: "capcut",
+    heading: "Will the words stay on the video?", // i18n-ignore: English editorial exercise
+    instructions:
+      "Import the clip and the SRT into FilmCraft. Change “Choose mint” to “Watch the square” and burn the captions into the video when you export.",
+    check:
+      "Open the movie in another player with subtitles turned off. At one second you should see the new words. At two seconds there should be no text. At three seconds you should see “Follow the square”.",
+  },
+  {
+    ...captions,
+    slug: "premiere-pro",
+    heading: "Did the subtitles shift by a frame?", // i18n-ignore: English editorial exercise
+    instructions:
+      "Create a 24 fps sequence starting at zero. Add the video and import its SRT file. Step through the start and end of each caption, counting the first video frame as zero.",
+    check:
+      "“Choose mint” should appear on frame 12 and disappear on frame 42. “Follow the square” should appear on frame 60 and disappear on frame 90. If the second line drifts, check the frame rate before retiming each cue.",
+  },
+  {
+    ...captions,
+    slug: "final-cut-pro",
+    heading: "Can the next editor change a caption?", // i18n-ignore: English editorial exercise
+    instructions:
+      "Give the editor the four-second movie and the SRT file separately. Import both at the start of a 24 fps timeline, then change only the second caption in FilmCraft.",
+    check:
+      "Export the revised SRT and open it as text. Check that the first line still reads “Choose mint” and the new line starts at 2.5 seconds. Send the revised file with the original movie.",
+  },
+  {
+    ...square,
+    slug: "after-effects",
+    heading: "Can a label follow the square?", // i18n-ignore: English editorial exercise
+    image: "/store-preview/samples/mint-motion.svg",
+    alt: "The square passes from left to right at a steady height on frames 24, 48 and 72.",
+    samples: [video],
+    instructions:
+      "Import the clip into a 640 × 360 composition at 24 fps. In EffectCraft, track the top left corner of the square and apply the motion to a text layer just above it.",
+    check:
+      "Pause at one, two and three seconds. The square moves 116 pixels to the right each second between those stops. If the label slips, check the track point. A corner gives the tracker more detail than a flat patch of color.",
+  },
+  {
+    ...monoClip,
+    slug: "ableton-live",
+    heading: "Will the loop stay on the beat?", // i18n-ignore: English editorial exercise
+    instructions:
+      "In openDAW, set the tempo to 120 BPM in 4/4. Place the clip at the start of bar two. It should fill four bars and end exactly where bar six begins.",
+    check:
+      "Export the whole session as a stereo WAV. Reopen it and loop just the section from 2 to 10 seconds. If you hear a pause when looping the whole file, check for silence at both ends.",
+  },
+  {
+    ...monoClip,
+    slug: "audition",
+    heading: "Did the mix change the level?", // i18n-ignore: English editorial exercise
+    instructions:
+      "Import the mono clip into SoundCraft, leave the pan centered and export a stereo WAV without normalization. Compare each channel’s peak with the original at the same meter scale.",
+    check:
+      "The source peaks at −7.9 dBFS. A 3 dB drop puts each channel near −10.9 dBFS. Check the mix before raising the fader, since a lower peak on each side doesn’t mean the stereo mix sounds 3 dB quieter.",
+  },
   {
     slug: "acrobat",
     heading: "What does a correction change on a scan?", // i18n-ignore: English editorial exercise
@@ -20,7 +165,7 @@ const trials = [
     height: 624,
     alt: "Harbor Press invoice HP-0462 for $1,405",
     instructions:
-      "This invoice is a single image. PdfCraft’s Recognize text adds a layer you can search for the invoice number. OCR Verify lets you correct a mistake in that layer.",
+      "Open this invoice in PdfCraft’s OCR Verify and run recognition. If it misreads HP-0462, drag a box around the number and right-click to choose Re-OCR this region. Correct any remaining errors, save and search for HP-0462.",
     check:
       "The customer still sees the original image. If the invoice itself is wrong, Acrobat Pro can edit the visible text on the scanned page.",
   },
@@ -40,15 +185,47 @@ const trials = [
   {
     slug: "illustrator",
     heading: "Will the next designer be able to edit the logo?", // i18n-ignore: English editorial exercise
-    samples: [["Download the sailboat (SVG, under 1 KB)", "regatta.svg"]],
+    samples: [
+      ["Download the sailboat (SVG, under 1 KB)", "regatta.svg"],
+      [
+        "Download the 12-shape drawing and both exports (ZIP)",
+        "svg-comparison.zip",
+      ],
+    ],
     image: "/store-preview/samples/regatta.svg",
     width: 560,
     height: 420,
     alt: "Regatta badge with a teal sail and an orange sail above a navy hull",
     instructions:
-      "In this SVG, the sails form a group, the hull is separate and the club name is editable text. That makes it easy to move the sails together or rename the club.",
+      "In the sailboat SVG, the sails form a group, the hull is separate and the club name is editable text. That makes it easy to move the sails together or rename the club.",
     check:
-      "If you’re sending an editable logo, reopen the saved SVG in the recipient’s editor. Can you still select the sails together and type a new name? The font can also change between devices.",
+      "If you’re sending an editable logo, reopen the saved SVG in the recipient’s editor. Can you still select the sails together and type a new name? The font can also change between devices. In the ZIP, select a blue rectangle in each file and see whether you can still change its corner radius.",
+  },
+  {
+    slug: "substance-3d-painter",
+    heading: "Did the brush change the surface?", // i18n-ignore: English editorial exercise
+    image: "/store-preview/samples/tile-maps.svg",
+    width: 560,
+    height: 350,
+    alt: "Distinct colors in our exported maps. Base color had 44, roughness 52, normal two and metallic and height one each. Only height was 16-bit.",
+    instructions:
+      "Import the square tile into TextureCraft, paint a stripe and export the texture maps. Open the base color and height images side by side.",
+    check:
+      "If you want a raised stripe, look for it in the height map. Our 16-bit height image held only one value, so it couldn’t give the stripe any relief.",
+    samples: [["Download the UV tile (OBJ)", "tile.obj"]],
+  },
+  {
+    slug: "sibelius",
+    heading: "Did the melody survive the export?", // i18n-ignore: English editorial exercise
+    image: "/store-preview/samples/tide.svg",
+    width: 560,
+    height: 408,
+    alt: "First bar of Tide Study. C, E, G and A rise to D, F sharp, A and B.",
+    instructions:
+      "Open Tide Study in MuseScore Studio. Select all eight bars, transpose up a major second and export a new MusicXML file. Reopen the exported copy.",
+    check:
+      "The first bar should read D, F♯, A, B. Look for the sharp in the key signature if you don’t see it beside the F. The last bar should end on D, one whole step above the original C.",
+    samples: [["Download Tide Study (MusicXML)", "tide.musicxml"]],
   },
   {
     slug: "figma",

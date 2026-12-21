@@ -187,11 +187,11 @@ export const interfaceReferences: Partial<Record<string, string>> = {
   tinypng: "https://tinypng.com/",
   manus: "https://manus.im/",
   "premiere-pro":
-    "https://helpx.adobe.com/premiere/desktop/edit-projects/edit-video-using-text-based-editing/overview-of-text-based-editing.html",
+    "https://helpx.adobe.com/premiere/desktop/get-started/customize-the-project-panel/customize-the-position-of-the-project-panel.html",
   "final-cut-pro":
     "https://support.apple.com/guide/final-cut-pro/final-cut-pro-interface-ver92bd100a/mac",
   audition:
-    "https://helpx.adobe.com/audition/desktop/workspace-and-setup/viewing-zooming-navigating-audio.html",
+    "https://helpx.adobe.com/audition/desktop/workspace-and-setup/viewing-zooming-navigating-audio.html#basic_components_of_the_editors",
   "ableton-live": "https://www.ableton.com/en/live-manual/12/first-steps/",
   sibelius: "https://www.avid.com/resource-center/sibelius-july-2025-release",
   illustrator:
@@ -207,7 +207,7 @@ export const interfaceReferences: Partial<Record<string, string>> = {
   "substance-3d-designer":
     "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/workspace/interface",
   "substance-3d-painter":
-    "https://store.steampowered.com/app/4329260/Substance_3D_Painter_2026/",
+    "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/home",
   pixelmator:
     "https://support.apple.com/guide/pixelmator-pro/pixelmator-pro-interface-pix96e754af4/4.4/mac/26",
 };

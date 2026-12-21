@@ -36,11 +36,11 @@ export const recommendations: Record<string, string> = {
   "final-cut-pro":
     "FilmCraft kept our zooms after a caption edit, making it a good choice for **MOV exports**. Keep the original Final Cut Pro library if another editor needs to move the interview and its connected cutaways together.",
   "premiere-pro":
-    "Keep Premiere Pro for an ongoing series. FilmCraft **can’t open a .prproj file**. It worked for a new captioned MOV, but the standard web editor couldn’t start our H.264 MP4 export.",
+    "Keep Premiere Pro for an ongoing series. FilmCraft **can’t open a .prproj file**. For a new cut, try FilmCraft with a short captioned scene and check the exported movie before you commit.",
   capcut:
-    "Pick FilmCraft for desktop tutorials where you fine-tune zooms and deliver a MOV. Stick with CapCut for **automatic captions on your phone** or a required H.264 MP4.",
+    "Pick FilmCraft for tutorials where you need fine control over zooms. Stick with CapCut for **automatic captions on your phone**.",
   autocad:
-    "Use CADCraft for **standalone DXF drawings** you can send directly to a shop. Keep AutoCAD if you need to edit a linked electrical plan in place while viewing the floor plan.",
+    "Use CADCraft when the shop accepts **standalone DXF drawings**. Keep AutoCAD for DWG delivery or for editing a linked electrical plan in place while viewing the floor plan.",
   solidworks:
     "SolidCraft saved **all nine features** of our plate and offers a separate STL export for printing. Keep supplier assemblies in SolidWorks so you can edit their mates. SolidCraft can’t open SLDASM files.",
   "substance-3d-painter":
@@ -98,9 +98,9 @@ export const recommendations: Record<string, string> = {
   notion:
     "Try AppFlowy for a personal task list you can sort by due date, or StackEdit for Markdown briefs. Keep projects in Notion when teammates need **access to linked records** as well as the brief.",
   "apple-notes":
-    "Choose Memos if you write in Markdown on your Mac and want to export notes and attachments together. Stay in Apple Notes if you **search inside scans** or share an iCloud checklist.",
+    "Choose Memos for a private Markdown notebook on your Mac. Keep a separate copy of your attachments. Stay in Apple Notes if you **search inside scans** or share an iCloud checklist.",
   onenote:
-    "Keep **drawings you’ll edit again** in OneNote. Refreshing the NoteCraft demo erased our new page. Use the demo for disposable sketches or capture an image before closing it.",
+    "Keep **drawings you’ll edit again** in OneNote. Use NoteCraft for a quick sketch during a call. Save a screenshot before refreshing or closing the tab.",
   typora:
     "Choose StackEdit if you like to check image paths beside the pictures they load. Stay with Typora if you want to **resize tables by dragging** and insert rows directly in the finished table.",
   "google-calendar":

@@ -21,6 +21,12 @@ export const artsQuestions: Record<string, Question[]> = {
       "https://github.com/storytold/designcraft#readme",
     ],
     [
+      "Why can I see a photo in DesignCraft if its link is missing?",
+      "**An INDD file can contain a photo preview.** DesignCraft’s web editor can’t automatically load linked images or fonts from nearby folders. Keep the packaged originals and check the links in InDesign before printing.",
+      "How DesignCraft loads linked files",
+      "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/crates/engine/src/cmd/interchange.rs#L182-L205",
+    ],
+    [
       "How do I keep a story flowing when I add a paragraph?",
       "**Link the text frames.** The extra copy can then flow into the next column. Check the end of the last frame for missing lines.",
       "Threaded text in DesignCraft",
@@ -36,13 +42,13 @@ export const artsQuestions: Record<string, Question[]> = {
   midjourney: [
     [
       "Can I rebuild a ComfyUI workflow from a finished image?",
-      "**Drag the original image onto the ComfyUI canvas.** If the file still contains the workflow, the nodes reappear. Some image services strip that information, so send the workflow JSON along with the image when sharing it.",
+      "**Open the workflow JSON or drop a PNG with embedded workflow data onto the canvas.** An ordinary Midjourney PNG can’t recreate the steps. A shared workflow may also need extra models or custom nodes.",
       "How ComfyUI stores workflows",
       "https://docs.comfy.org/basic-concepts/workflow",
     ],
     [
       "My Mac has no NVIDIA card. Can ComfyUI still run?",
-      "**ComfyUI runs on Apple silicon.** Check the model’s memory requirements before downloading it. Start with the image size in the example workflow.",
+      "**Yes. The Store edition runs on the CPU.** Open start-here-no-model.json under Workflows and run it offline to see a solid color inverted. For text-to-image generation, you’ll need to supply a compatible model.",
       "ComfyUI hardware requirements",
       "https://docs.comfy.org/installation/system_requirements",
     ],
@@ -74,13 +80,13 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I get a photo under 200 KB without cropping it?",
-      "**Try the optional Limit size mod in Squoosh.** Choose MozJPEG, enter 200 KB and click Fit. Our example came down to 198,558 bytes. Zoom in to check fine detail before saving.",
+      "**Use the optional Limit size mod in Squoosh.** Choose MozJPEG, enter 200 and click Fit. Wait for it to finish. An early download gave us the previous file. If Fit warns that it can’t reach 200,000 bytes, resize the photo and try again. Check the saved file size and fine detail.",
       "See the photo before and after compression",
       "/apps/mods/squoosh-limit-size/",
     ],
     [
       "Can I compress several photos at once in Squoosh?",
-      "**Select the photos together** with the optional Compress multiple images mod in Agent-Native. Save the JPEGs individually or download one ZIP.",
+      "**Select the photos together** with the optional Compress multiple images mod in Agent-Native. Save the JPEGs individually or download one ZIP. Batch compression uses default JPEG settings. To meet a size limit, use Fit on each photo separately.",
       "Compress multiple images",
       "/apps/mods/squoosh-batch-compression/",
     ],
@@ -99,10 +105,10 @@ export const artsQuestions: Record<string, Question[]> = {
   ],
   autocad: [
     [
-      "Can CADCraft save the older DWG version my contractor asked for?",
-      "**CADCraft writes DWG versions from 2000 through 2018.** Set Default Save Format to the contractor’s version, then use Save As to make a separate copy.",
-      "CADCraft’s file version table",
-      "https://github.com/storytold/cadcraft#readme",
+      "Why can I select a DWG file but not open it?",
+      "**The Store edition can’t read or write DWG.** The file picker still lists it. Ask the sender to export a DXF copy, or keep the job in AutoCAD if the contractor needs DWG back.",
+      "DWG support in the web build",
+      "https://github.com/storytold/craft-libs/blob/8fa4db64a9bb943520259ea95331a303ba788f21/crates/dwg/src/lib.rs#L1690-L1720",
     ],
     [
       "Why does my floor plan measure correctly on screen but print at the wrong size?",
@@ -117,24 +123,24 @@ export const artsQuestions: Record<string, Question[]> = {
       "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-7947385D-1A5D-4474-9AB9-FD5E46ADEF53.htm",
     ],
     [
-      "Is it safe to overwrite a 2018 DWG after opening it in CADCraft?",
-      "**Save a separate copy.** The project tested its 2018 reader only on generated files. Unsupported entities can disappear on save, so compare the copy in AutoCAD.",
-      "CADCraft’s DWG limitations",
-      "https://github.com/storytold/cadcraft#readme",
+      "Does changing Default Save Format convert an existing drawing?",
+      "**That setting applies to untitled drawings.** An existing drawing keeps its version when supported. Check the version of the saved copy before sending it to a contractor.",
+      "CADCraft’s save settings",
+      "https://github.com/storytold/cadcraft/blob/8c0f7658a3cadea9c9b303bd1cc80b5108328bc6/docs/file-format-parity.md#L71-L77",
     ],
     [
       "Can I return a DXF in Release 12 format?",
-      "**CADCraft reads R12 DXF but writes DXF versions from 2000 through 2018.** Check whether the shop can accept a newer version before editing.",
+      "**The oldest DXF you can save is 2000.** CADCraft can open ASCII R12, but binary R12 won’t load. Keep the source file because polyface meshes flatten into 3D polylines.",
       "CADCraft’s DXF version table",
-      "https://github.com/storytold/cadcraft#readme",
+      "https://github.com/storytold/cadcraft/blob/8c0f7658a3cadea9c9b303bd1cc80b5108328bc6/docs/file-format-parity.md#L80-L85",
     ],
   ],
   solidworks: [
     [
       "Can SolidCraft open a native SOLIDWORKS part or assembly?",
-      "**Plan on a STEP copy instead.** SolidCraft lists STEP import but does not list native SLDPRT or SLDASM import. Keep the SOLIDWORKS files if the next revision depends on the original sketches or assembly mates.",
-      "SolidCraft’s supported file formats",
-      "https://github.com/tangency-labs/solidcraft#readme",
+      "**Export a STEP copy from SOLIDWORKS.** SolidCraft can’t open SLDPRT or SLDASM files. An imported STEP assembly moves as one unit by default. To move the parts separately, choose Unlock Contents on the component menu and recreate the joints.",
+      "How SolidCraft imports STEP assemblies",
+      "https://github.com/tangency-labs/solidcraft/blob/dd93d97dabb9425838c3523bcd2a2a827ea37c09/docs/step-import.md#L34-L76",
     ],
     [
       "What does a sheet-metal shop need from SolidCraft?",

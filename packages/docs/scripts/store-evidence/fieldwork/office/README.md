@@ -297,4 +297,6 @@ To check the file, unzip the deck and follow the slide order in `ppt/presentatio
 
 WebKit logged one missing-file sandbox warning. The download completed and the archive passed its integrity check. The 8,222-byte file has SHA-256 `fb1ffe3d25a6eec9cee37ac4679e6a2508ae3e1bbea08cfde22f436eb67d64b1`.
 
+On a copy, we changed the title in `ppt/slides/slide2.xml` from “East harbor” to “West harbor” by editing its `a:t` element. We reopened the ZIP archive and parsed all 16 XML parts. The other 15 parts matched byte for byte, the other eight text strings stayed the same and all 36 position and size values were unchanged. The [practice deck](../../../../public/store-preview/samples/openslide-text.pptx) is the original export, before that edit.
+
 This check covers the structure of a text-only export. We did not open the file in PowerPoint, check font rendering there, test charts or animations, or measure performance.

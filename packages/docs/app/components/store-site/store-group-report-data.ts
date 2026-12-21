@@ -17,9 +17,9 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       {
         name: "Live collaboration", // i18n-ignore: English editorial edition only.
         values: ["verified", "verified", "missing"],
-        note: "Miro and hosted Excalidraw support simultaneous edits. Self-hosted Excalidraw needs a separate collaboration server. A Mermaid Live Editor link opens a separate copy.",
+        note: "Miro and hosted Excalidraw support live editing. On a regular Miro Free board, visitors with a public link can only view. Visitor editing requires a paid or Education plan. A Mermaid Live Editor link opens a separate copy.",
         sources: [
-          "https://miro.com/whiteboard/",
+          "https://help.miro.com/hc/en-us/articles/360012524559-Collaboration-with-Visitors",
           "https://github.com/excalidraw/excalidraw",
           "https://github.com/mermaid-js/mermaid-live-editor",
         ],

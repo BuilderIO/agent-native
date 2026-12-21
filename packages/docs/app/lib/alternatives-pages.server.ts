@@ -440,6 +440,13 @@ export function buildAlternativesPages(
                   ? [
                       "### Sample files",
                       "",
+                      "**" + trial.heading + "**",
+                      "",
+                      trial.instructions,
+                      "",
+                      trial.check,
+                      "",
+                      ...(trial.caption ? [trial.caption, ""] : []),
                       ...trial.samples.map(
                         ([label, file]) => "- " + sample(label, file),
                       ),
