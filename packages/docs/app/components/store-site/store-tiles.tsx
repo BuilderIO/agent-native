@@ -1,3 +1,4 @@
+import "./store-posters.css";
 import { useT } from "@agent-native/core/client/i18n";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
@@ -71,7 +72,9 @@ export function FeatureCard({
     <Link
       data-an-prefetch="viewport"
       to={to}
-      className={`group @container block h-full overflow-hidden rounded-2xl bg-linear-to-br no-underline hover:no-underline ${theme.surface}`}
+      data-art={theme.finish}
+      style={theme.style}
+      className="store-poster group @container block h-full overflow-hidden rounded-2xl no-underline hover:no-underline"
     >
       <div
         className={`flex h-full min-h-[215px] items-center justify-between gap-[3cqw] p-[5cqw] @min-[470px]:min-h-[255px] ${closeUp ? "@max-[500px]:flex-col-reverse @max-[500px]:gap-5" : ""}`}
@@ -86,9 +89,7 @@ export function FeatureCard({
           <p className="m-0 text-[clamp(13px,3cqw,16px)] leading-snug">
             {summary}
           </p>
-          <span
-            className={`mt-1 max-w-full rounded-full px-4 py-1.5 text-sm font-semibold ${theme.action}`}
-          >
+          <span className="mt-1 max-w-full rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-inherit">
             {action}
           </span>
         </div>

@@ -737,17 +737,20 @@ it("keeps Discover highlight colors when opening Apps and Mods", () => {
       container.querySelectorAll("#store-tabpanel a:has(h3)"),
       (link) => ({
         href: link.getAttribute("href"),
-        gradient: Array.from(link.classList)
-          .filter(
-            (token) => token.startsWith("from-") || token.startsWith("to-"),
-          )
-          .join(" "),
+        // oracle-change: poster stops now come from light and dark CSS variables.
+        gradient: link.getAttribute("style"),
+        finish: link.getAttribute("data-art"),
       }),
     );
   const discover = cards();
   // oracle-change: eight Featured tiles now precede the first category pair.
   const firstRows = discover.slice(0, featuredApps.length + 2);
   expect(firstRows).toHaveLength(10);
+  for (const card of discover) {
+    expect(card.gradient).toContain("--day-a:");
+    expect(card.gradient).toContain("--night-a:");
+    expect(card.finish).toMatch(/^(aurora|sorbet|silk|ribbon)$/);
+  }
   expect(new Set(firstRows.map((card) => card.gradient)).size).toBe(10);
   const modCards = discover.filter((card) =>
     card.href?.includes("/apps/mods/"),

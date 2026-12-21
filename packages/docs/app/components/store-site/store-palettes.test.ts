@@ -35,6 +35,24 @@ describe("Store highlight palettes", () => {
     expect(tiles[0]?.theme.family).not.toBe(tiles[1]?.theme.family);
   });
 
+  it("distinguishes neighboring hues without changing the catalog order", () => {
+    const items = [
+      "hyperframes",
+      "calendar",
+      "mail",
+      "plannotator",
+      "t3",
+      "dbeaver",
+    ].map((id) => ({ id }));
+    const tiles = themedTiles(items);
+    expect(tiles.map(({ item }) => item)).toEqual(items);
+    for (let i = 1; i < tiles.length; i++)
+      expect(tiles[i]?.theme.tone).not.toBe(tiles[i - 1]?.theme.tone);
+    expect(
+      new Set(featured.map((theme) => theme.finish)).size,
+    ).toBeGreaterThanOrEqual(3);
+  });
+
   it("separates neighboring rows of mods for the same app and keeps a partial row stable", () => {
     const items = Array.from({ length: 5 }, (_, i) => ({
       id: "mail-" + i,
