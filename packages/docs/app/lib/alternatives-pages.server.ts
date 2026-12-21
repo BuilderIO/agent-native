@@ -36,6 +36,7 @@ import {
 import { sampleFindings } from "../components/store-site/store-editor-timing";
 import {
   hasGuideTimings,
+  trialNames,
   matchedTasks,
   type Feedback,
   type Trial,
@@ -537,7 +538,7 @@ export function buildAlternativesPages(
                       "",
                     ]
                   : []),
-                ...performance(slug, names, fieldwork?.trial),
+                ...performance(slug, trialNames(fieldwork), fieldwork?.trial),
                 ...(fieldwork?.additionalTrials ?? []).flatMap((t) =>
                   performance(
                     slug,
