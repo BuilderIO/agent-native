@@ -247,7 +247,12 @@ export const appsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       [
         "Budget time",
         "Run a task timer and compare elapsed time with your estimate",
-        "Schedule a start time and duration on supported plans",
+        "Set a task duration in Quick Add on Pro or Business.",
+      ],
+      [
+        "Choose a project while typing",
+        "In the optional Quick capture mod, type #Studio and check the project name before saving.",
+        "Type #Studio in Quick Add and choose the project from the suggestions.",
       ],
       [
         "Keep a backup",

@@ -75,6 +75,11 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
         "Start from your team’s drawing template and dimension styles",
       ],
       [
+        "Count holes on one layer",
+        "With the optional Group circles mod, expand the diameter and check each circle’s layer.",
+        "On Mac, use Quick Select to count circles on the DRILL layer.",
+      ],
+      [
         "Open an existing DWG",
         "Ask the sender to export a DXF copy for the Store edition",
         "Use External References to find any missing linked drawings",

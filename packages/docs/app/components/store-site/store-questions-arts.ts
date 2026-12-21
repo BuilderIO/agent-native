@@ -105,6 +105,18 @@ export const artsQuestions: Record<string, Question[]> = {
   ],
   autocad: [
     [
+      "How do I count just the four holes in AutoCAD for Mac?",
+      "**Right-click the drawing and choose Quick Select.** Set the object type to Circle and filter by Layer equal to DRILL. Apply the filter and check the count at the command prompt.",
+      "Autodesk’s steps for counting objects on Mac",
+      "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-MAC-GettingStarted/files/GUID-0A6F9BA1-3B59-445A-9D4C-1514ED9BB102.htm",
+    ],
+    [
+      "Why does Total paths include a layer I hid?",
+      "**An empty selection includes hidden layers in the active space.** Select just the objects you want before opening Tools → Total paths. Overlapping paths count separately, so check for duplicates before using the length in an estimate.",
+      "What the Total paths mod counts",
+      "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/cadcraft/cadcraft-total-paths/README.md",
+    ],
+    [
       "Why can I select a DWG file but not open it?",
       "**The Store edition can’t read or write DWG.** The file picker still lists it. Ask the sender to export a DXF copy, or keep the job in AutoCAD if the contractor needs DWG back.",
       "DWG support in the web build",

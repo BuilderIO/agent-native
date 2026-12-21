@@ -106,21 +106,21 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   onenote: {
-    lead: "Keep the meeting notes in OneNote. Copy a paragraph into NoteCraft to sketch beside it during a call. Before refreshing or closing the tab, copy any new text back and attach a screenshot of the drawing to the original page.",
+    lead: "Keep the meeting notes in OneNote. Use NoteCraft to sketch beside a paragraph during a call. Before closing the tab, copy any new text back to OneNote and attach a copy of the sketch.",
     options: {
       notecraft: {
         fit: "Sketch beside a paragraph during a call.",
         detail:
-          "A screenshot keeps the picture but loses editable pen strokes. Draw directly on the OneNote page if you plan to revise the sketch later.",
+          "In NoteCraft, try File → Print → Save as PDF. Open the saved file and check that the text and pen marks appear together. If the download fails or anything is missing, take a screenshot before closing the tab. Draw directly in OneNote if you need to edit the strokes later.",
       },
     },
     notes: [
       {
         title: "Will the next person see the change?", // i18n-ignore: English editorial edition only.
         detail:
-          "For a shared meeting agenda, send a link to the OneNote page. Add a picture of your sketch there so colleagues see the decision and the drawing together. Changes made in NoteCraft won’t appear in that shared notebook.",
-        label: "Microsoft’s OneNote sync checks", // i18n-ignore: English editorial edition only.
-        url: "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/fix-issues-when-you-can-t-sync-onenote",
+          "Send a page link to colleagues who already have notebook access. If someone should see just this page, send a PDF. Changes made in NoteCraft won’t appear in the shared notebook.",
+        label: "Microsoft’s notebook sharing options", // i18n-ignore: English editorial edition only.
+        url: "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/how-to-share-a-onenote-notebook",
       },
     ],
   },
@@ -247,7 +247,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       appflowy: {
         fit: "Organize private project notes and records on your Mac.",
         detail:
-          "Unzip the Notion export first. Local AppFlowy can’t import the entire Notion ZIP. Check the column types it picked for your CSV and rebuild any formulas, views and relations you need. Change one due date and see whether it updates everywhere you expect.",
+          "Unzip the Notion export first. Local AppFlowy can’t import the entire Notion ZIP. Compare the CSV headers and a familiar row with the original database. Check IDs, dates and any hidden columns you need. Rebuild a relation and change one linked value to see whether its total updates.",
       },
       stackedit: {
         fit: "Revise a Markdown article alongside its formatted preview.",
@@ -274,9 +274,10 @@ export const docsGuides: Partial<Record<string, Reading>> = {
           "Enter January and February costs, chart the two months and double January’s figure. Check that the right bar grows. If someone needs to edit the workbook in Excel, verify that they can change the source cells and update the chart there too.",
       },
       univer: {
-        fit: "Sort and filter a working copy of a list.",
+        fit: "Turn monthly columns into a list you can filter.",
         detail:
-          "Enter two quotes from the same supplier and filter by supplier name. Add a comment to the higher price explaining which fee changed. Keep the original workbook if you need to return the comparison as an Excel file.",
+          "Enable the optional Unpivot columns mod. Paste the table into A1, select B1:D3 and right-click → Unpivot columns. Keep Rep as the only ID, name the attribute column Month and leave Skip blank values checked. Choose Create sheet. You should get five data rows totaling 100. Sam’s January zero stays in the list. Ava’s missing February figure drops out.",
+        example: "Rep\tJan\tFeb\tMar\nAva\t10\t\t30\nSam\t0\t20\t40",
       },
     },
     notes: [

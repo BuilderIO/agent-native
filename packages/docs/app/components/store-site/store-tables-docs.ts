@@ -56,8 +56,8 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Find it again",
-        "Search for an ingredient or browse the tag.",
-        "Search your notes or browse tags.",
+        "Search for an ingredient you typed into the memo or browse #dinner.",
+        "Search typed notes and text in scanned documents. Add a keyword for an ordinary photo.",
       ],
       [
         "Take a copy elsewhere",
@@ -121,8 +121,8 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Share a decision",
-        "Capture the sketch before refreshing or closing the tab.",
-        "Share the notebook and check that the page has synced.",
+        "Keep a PDF or screenshot of the sketch before closing the tab.",
+        "Send a page link to notebook members or a PDF to someone who only needs that page.",
       ],
       [
         "Revise the drawing tomorrow",
@@ -278,6 +278,12 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
   excel: {
     columns: ["GridCraft", "Univer Sheets", "Microsoft Excel"],
     rows: [
+      [
+        "Turn months into rows",
+        "With the optional Unpivot Columns mod, choose Data → Unpivot Columns and keep Rep as the ID.",
+        "The optional Unpivot columns mod creates a snapshot. Run it again when the source changes.",
+        "In Power Query, select Rep and choose Unpivot Other Columns to include future months on refresh.",
+      ],
       [
         "Compare monthly costs",
         "Chart the cells and watch the bars change as you edit.",
