@@ -630,6 +630,68 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: {
+          kind: "diagnostic",
+          apps: ["Adobe After Effects", "EffectCraft"],
+        },
+        metric: "Checking a composition frame by frame",
+        scope:
+          "EffectCraft reached the next frame sooner in six of six pairs and the last frame sooner in five. This simple composition had one video layer and no effects. Complex previews and exports may behave differently.",
+        summary:
+          "We checked the frame number and timecode in the viewer. Both editors reached frame 001 with Page Down and frame 143 with End.",
+        method:
+          "December 21, 2026 · M4 Max · After Effects 2027 (27.0.1.10) and EffectCraft 0.26.0 for Mac. Both viewers were at 100% and full resolution. All six pairs passed for each shortcut. We alternated which app went first after warmup and timed input through the second matching screen capture.",
+        source: "media/desktop-composition.md",
+        runs: [
+          {
+            app: "Adobe After Effects",
+            tasks: [
+              {
+                task: "Step forward one frame",
+                ms: [
+                  90.352125, 52.994292, 67.424417, 62.056542, 539.932958,
+                  86.060791,
+                ],
+              },
+              {
+                task: "Jump to the final frame",
+                ms: [
+                  70.560458, 62.62325, 71.114708, 62.773416, 64.184, 69.440459,
+                ],
+              },
+            ],
+          },
+          {
+            app: "EffectCraft",
+            tasks: [
+              {
+                task: "Step forward one frame",
+                ms: [
+                  38.558458, 45.380083, 59.746709, 35.217375, 37.555583,
+                  41.303834,
+                ],
+              },
+              {
+                task: "Jump to the final frame",
+                ms: [
+                  47.787875, 60.432916, 57.104458, 38.77275, 67.5375, 54.804959,
+                ],
+              },
+            ],
+          },
+        ],
+        images: [
+          {
+            app: "Adobe After Effects",
+            src: "/store-preview/workflows/after-effects-desktop.webp",
+            caption:
+              "After Effects shows the opening frame and one video layer in the composition.",
+          },
+        ],
+      },
+    ],
     feedback: [
       {
         name: "Adobe After Effects",
@@ -1157,7 +1219,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "SoundCraft kept the full eight-second clip. The left and right channels matched, each **3 dB below the mono source**.",
       method:
-        "December 19–20, 2026 · We aligned all 384,000 samples in each of three SoundCraft 0.21.0 exports at 48 kHz. A separate four-second, 24-bit test showed the same level change at both start positions. Audacity stalled while checking plug-ins. We didn’t run Audition.",
+        "December 19–20, 2026 · We aligned all 384,000 samples in each of three SoundCraft 0.21.0 exports at 48 kHz. A separate four-second, 24-bit test showed the same level change at both start positions. Audacity stalled while checking plug-ins. We didn’t test WAV export in Audition.",
       source: "media/README.md#what-changed-in-the-wav",
       runs: [
         {
@@ -1192,6 +1254,63 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["Adobe Audition", "SoundCraft"] },
+        metric: "Selecting audio and moving the cursor",
+        scope:
+          "The median gap for selecting the whole file was under 4 ms. SoundCraft showed the end position sooner in four of five pairs. These times cover the selection readouts only.",
+        summary:
+          "Both editors reported a 30-second selection after Select All. Pressing End from the beginning moved the cursor to 30 seconds with nothing selected.",
+        method:
+          "December 21, 2026 · M4 Max · Audition 2027 (27.0.1.2) and SoundCraft 0.21.0 for Mac. We kept six pairs for Select All and five for End. We alternated which app went first after warmup and timed input through the second matching screen capture.",
+        source: "media/desktop-selection.md",
+        runs: [
+          {
+            app: "Adobe Audition",
+            tasks: [
+              {
+                task: "Select all 30 seconds",
+                ms: [
+                  45.758208, 47.202334, 60.476, 55.310667, 233.387709,
+                  58.846208,
+                ],
+              },
+              {
+                task: "Place the cursor at 30 seconds",
+                ms: [69.789958, 45.431167, 56.755333, 210.016583, 48.698792],
+                attempts: 6,
+              },
+            ],
+          },
+          {
+            app: "SoundCraft",
+            tasks: [
+              {
+                task: "Select all 30 seconds",
+                ms: [
+                  61.347958, 62.207625, 45.492875, 38.859584, 71.710666,
+                  39.082959,
+                ],
+              },
+              {
+                task: "Place the cursor at 30 seconds",
+                ms: [49.519375, 56.532125, 39.924166, 35.764709, 37.042916],
+                attempts: 6,
+              },
+            ],
+          },
+        ],
+        images: [
+          {
+            app: "Adobe Audition",
+            src: "/store-preview/workflows/audition-desktop.webp",
+            caption:
+              "Audition shows the stereo waveform and selection readouts for the 30-second recording.",
+          },
+        ],
+      },
+    ],
     feedback: [
       {
         name: "Adobe Audition",
@@ -4651,6 +4770,59 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["Adobe Lightroom", "LightCraft"] },
+        metric: "Rating and flagging a local photo",
+        scope:
+          "The median gaps were under 2 ms. Lightroom went first in every retained rating pair, so the small difference is inconclusive. We checked toolbar feedback only.",
+        summary:
+          "Both editors showed three stars and a Pick flag. The shortcuts differ for picks. Press Z in Lightroom or P in LightCraft.",
+        method:
+          "December 21, 2026 · M4 Max · Lightroom 10.1 and LightCraft 0.22.0 for Mac. We kept three rating pairs and five flag pairs. The filmstrip was hidden for timing. We alternated which app went first after warmup and timed input through the second matching screen capture.",
+        source: "visual/desktop-ratings.md",
+        runs: [
+          {
+            app: "Adobe Lightroom",
+            tasks: [
+              {
+                task: "Rate a photo three stars",
+                ms: [43.373583, 46.124875, 79.456167],
+                attempts: 6,
+              },
+              {
+                task: "Flag the photo as a pick",
+                ms: [42.241417, 53.461167, 46.948917, 42.421833, 46.617208],
+                attempts: 6,
+              },
+            ],
+          },
+          {
+            app: "LightCraft",
+            tasks: [
+              {
+                task: "Rate a photo three stars",
+                ms: [44.330333, 38.510625, 52.565708],
+                attempts: 6,
+              },
+              {
+                task: "Flag the photo as a pick",
+                ms: [58.034375, 41.381583, 295.405959, 45.352042, 45.484791],
+                attempts: 6,
+              },
+            ],
+          },
+        ],
+        images: [
+          {
+            app: "Adobe Lightroom",
+            src: "/store-preview/workflows/lightroom-desktop.webp",
+            caption:
+              "Lightroom’s Local view shows the test JPEG with the rating stars and flags below it.",
+          },
+        ],
+      },
+    ],
     feedback: [
       {
         name: "Adobe Lightroom",
@@ -6694,6 +6866,62 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["Premiere Pro", "FilmCraft"] },
+        metric: "Stepping and returning to the first frame",
+        scope:
+          "Premiere Pro showed a softer first frame before it finished drawing. In three pairs where we could verify that earlier image, the correct frame was visible in about 47 ms in Premiere Pro and 43 ms in FilmCraft. The full second in the table measures the wait for final sharpness.",
+        summary:
+          "After a jump back to the start, FilmCraft reached its final image sooner in all five pairs. The single-frame step was close, with less than 4 ms between medians.",
+        method:
+          "December 21, 2026 · M4 Max · Premiere Pro 2027 (27.0.1.7) and FilmCraft 0.21.1 for Mac. Five verified pairs per shortcut. We measured the settled image in each program monitor. We alternated which app went first after warmup and timed input through the second matching screen capture.",
+        source: "media/desktop-sequence.md",
+        runs: [
+          {
+            app: "Premiere Pro",
+            tasks: [
+              {
+                task: "Step forward one frame",
+                ms: [44.564, 39.503917, 34.42825, 59.868667, 38.388709],
+                attempts: 6,
+              },
+              {
+                task: "Return to the first frame at full sharpness",
+                ms: [
+                  1079.933416, 1059.190875, 1095.207833, 1075.689334,
+                  1073.111834,
+                ],
+                attempts: 6,
+              },
+            ],
+          },
+          {
+            app: "FilmCraft",
+            tasks: [
+              {
+                task: "Step forward one frame",
+                ms: [43.3235, 36.118167, 59.969291, 305.901, 40.285084],
+                attempts: 6,
+              },
+              {
+                task: "Return to the first frame at full sharpness",
+                ms: [44.028834, 39.556625, 43.285083, 40.571291, 53.651584],
+                attempts: 6,
+              },
+            ],
+          },
+        ],
+        images: [
+          {
+            app: "Premiere Pro",
+            src: "/store-preview/workflows/premiere-pro-desktop.webp",
+            caption:
+              "Premiere Pro shows frame 000 of the six-second sequence above its timeline.",
+          },
+        ],
+      },
+    ],
     feedback: [
       {
         name: "Premiere Pro",
