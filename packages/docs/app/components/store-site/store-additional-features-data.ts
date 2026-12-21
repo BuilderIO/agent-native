@@ -1235,8 +1235,8 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "3MF printing",
         status: "verified",
-        note: "Keep multiple bodies together as parts of one object for the slicer.",
-        url: "https://github.com/tangency-labs/solidcraft/blob/97d97b0cb535c328de0f4f559961b2e1be29ff61/docs/book/src/guide/files.md?plain=1#L211-L215",
+        note: "SolidCraft exports one object per body by default. Check the arrangement in your slicer before printing.",
+        url: "https://github.com/tangency-labs/solidcraft/blob/dd93d97dabb9425838c3523bcd2a2a827ea37c09/docs/book/src/guide/files.md?plain=1#L181-L196",
         originalUrl:
           "https://help.solidworks.com/2025/english/solidworks/sldworks/t_exporting_3D_print_files.htm",
       },

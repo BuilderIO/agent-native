@@ -42,9 +42,9 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Do I have to redo the subtitles when I move an edit?",
-      "**Bring an SRT file into FilmCraft as a caption track.** FilmCraft aligns cue times to frames, so check a line near the end for drift. Export a separate SRT too if viewers need to turn captions off.",
+      "**Keep the SRT file.** Open your sequence in FilmCraft and choose File → Import to add the captions. FilmCraft rounds each start and end time to a frame. Check the first and last captions against the audio, then choose File → Export → Captions… and select the track and SRT format.",
       "FilmCraft’s caption import and export guide",
-      "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/captions.md",
+      "https://github.com/storytold/filmcraft/blob/b2853f13f27f3bafdaf96666f9c5f121bf98f7df/docs/captions.md",
     ],
     [
       "How do I send another Premiere editor the footage with my project?",
@@ -220,9 +220,9 @@ export const appsQuestions: Record<string, Question[]> = {
   dropbox: [
     [
       "What happens if two people edit the same file offline?",
-      "**Syncthing keeps both versions.** When it finds conflicting edits, it adds “sync-conflict” to one filename. Compare the copies and combine the changes yourself before deleting either one.",
+      "**Search the shared folder for “sync-conflict”.** By default, Syncthing gives the older edit this label and keeps the newer edit under the original name. If someone deleted the file while you edited it, your changes may survive only in the conflict copy. These copies sync too. Save them outside the shared folder before merging the edits under the original name.",
       "How Syncthing handles conflicts",
-      "https://docs.syncthing.net/users/syncing.html",
+      "https://docs.syncthing.net/users/syncing.html#conflicting-changes",
     ],
     [
       "Can I send photos to a second computer without its edits syncing back?",

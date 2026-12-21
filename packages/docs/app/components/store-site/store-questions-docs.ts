@@ -9,6 +9,12 @@ export const docsQuestions: Record<string, Question[]> = {
       "https://handbook.musescore.org/en_gb/file-management/working-with-musicxml-files",
     ],
     [
+      "Why does my B♭ clarinet part look a whole step higher after import?",
+      "**Check Concert pitch before transposing.** A written D for B♭ clarinet sounds like concert C. Toggle Concert pitch in MuseScore’s status bar. If that D becomes the expected C, the part is already correct. Transposing it again would change the music.",
+      "How MuseScore displays transposing instruments",
+      "https://handbook.musescore.org/en_gb/notation/pitch/transposition#working-with-transposing-instruments",
+    ],
+    [
       "Can I send the clarinet player just their part?",
       "**Open Parts from the full score.** Select the clarinet and choose Open selected. Check the rests and page turns in Page view, then export just the clarinet part as a PDF.",
       "Create, edit and export parts in MuseScore",
@@ -42,7 +48,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "How do I keep captions editable when I move a video?",
-      "**Export a separate caption file for each language before you leave Final Cut.** Burned-in words are hard to correct later. If you trim the opening in another editor, check the timing of the first line and the last.",
+      "**Choose File → Export Closed Captions.** Under Roles, select the SRT language you want. Set Start Time to Relative to Timeline so the captions start counting from the beginning of the movie. Absolute keeps the project timecode, which can put the first caption an hour into a four-second movie. Turn off Include Formatting for plain text.",
       "Apple’s caption export options",
       "https://support.apple.com/guide/final-cut-pro/export-closed-captions-ver245c7581b/mac",
     ],
@@ -301,6 +307,12 @@ export const docsQuestions: Record<string, Question[]> = {
       "https://www.ableton.com/en/manual/session-view/",
     ],
     [
+      "How can I export just the loop in openDAW?",
+      "**Set the loop boundaries, then choose Export → Mixdown → Loop Area.** Choose WAV and save the file. Entire song includes any empty bars before the music. For a reverb tail, leave room inside the loop or use Loop Area (two passes) to hear the first pass ring into the second. Only the second pass is saved.",
+      "How openDAW defines a mixdown section",
+      "https://github.com/andremichelle/openDAW/blob/8984bf5adf302d12e2da3a00200fc24e086d946e/packages/studio/core/src/MixdownSection.ts#L17-L48",
+    ],
+    [
       "Why is my exported vocal slightly late against the beat?",
       "**Try a PCM export such as WAV.** Live’s MP3 encoder adds a little silence at the start, which can throw off tracks lined up at the same starting point.",
       "Ableton’s MP3 timing notes",
@@ -325,6 +337,18 @@ export const docsQuestions: Record<string, Question[]> = {
       "**Start with room tone that contains the fan but no speech.** Use it to capture a noise profile, then preview a sentence and listen to the removed sound with Residue. If you hear words in that residue, reduce the effect.",
       "Audacity’s noise reduction controls",
       "https://manual.audacityteam.org/man/noise_reduction.html",
+    ],
+    [
+      "How do I separate two microphones recorded in one stereo file?",
+      "**In Audition’s Waveform Editor, choose Edit → Extract Channels to Mono Files.** Save the files ending in _L and _R separately. Import both at the same start time in your next editor so you can adjust each speaker’s level independently.",
+      "Adobe’s guide to extracting individual channels",
+      "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",
+    ],
+    [
+      "Why can I still hear the other microphone in my mono export?",
+      "**Exporting both microphones to mono mixes them together.** In a copy of your Audacity 4.0.2 project, open the stereo track’s … menu and choose Split stereo to center mono. For the left microphone, delete the lower track. Leave the upper track at 0 dB and export a mono WAV.",
+      "Audacity 4.0.2 track menu commands",
+      "https://github.com/audacity/audacity/blob/7472497768314bcd4c641ef6dc91e366d92b2fcc/src/trackedit/internal/trackedituiactions.cpp#L213-L293",
     ],
     [
       "What should I send a producer who wants to adjust the music later?",

@@ -115,16 +115,18 @@ const trials = [
     instructions:
       "Create a 24 fps sequence starting at zero. Add the video and import its SRT file. Step through the start and end of each caption, counting the first video frame as zero.",
     check:
-      "“Choose mint” should appear on frame 12 and disappear on frame 42. “Follow the square” should appear on frame 60 and disappear on frame 90. If the second line drifts, check the frame rate before retiming each cue.",
+      "Look for “Choose mint” on frames 12–41 and “Follow the square” on frames 60–89. Frames 42 and 90 should be clear. Each caption lasts 30 frames. If either shifts, check the sequence frame rate and where the clip starts.",
   },
   {
     ...captions,
     slug: "final-cut-pro",
+    caption: // i18n-ignore: English editorial exercise
+      "The diagram shows the original captions before your edit. This silent clip is separate from the footage in our export test.",
     heading: "Can the next editor change a caption?", // i18n-ignore: English editorial exercise
     instructions:
-      "Give the editor the four-second movie and the SRT file separately. Import both at the start of a 24 fps timeline, then change only the second caption in FilmCraft.",
+      "Put the movie at the start of a 24 fps sequence in FilmCraft. Import the SRT, double-click the second caption and change “Follow the square” to “Look right” in Text → Captions. Click outside the field, then choose File → Export → Captions… and save the track as SRT.",
     check:
-      "Export the revised SRT and open it as text. Check that the first line still reads “Choose mint” and the new line starts at 2.5 seconds. Send the revised file with the original movie.",
+      "Check that “Look right” still starts at 2.5 seconds in the SRT. Put the original movie at the start of a new 24 fps Final Cut project. Choose File → Import → Closed Captions, select the revised SRT and set Insertion Time to Relative to Timeline. At one second, check for “Choose mint”. At three seconds, double-click “Look right” to confirm you can edit it.",
   },
   {
     ...square,
@@ -143,18 +145,28 @@ const trials = [
     slug: "ableton-live",
     heading: "Will the loop stay on the beat?", // i18n-ignore: English editorial exercise
     instructions:
-      "In openDAW, set the tempo to 120 BPM in 4/4. Place the clip at the start of bar two. It should fill four bars and end exactly where bar six begins.",
+      "Set openDAW to 120 BPM in 4/4. Place the repeating clip from our test at bar two. Choose Export → Mixdown, select Entire song and save a stereo WAV. Reopen it and loop from 2 to 10 seconds.",
     check:
-      "Export the whole session as a stereo WAV. Reopen it and loop just the section from 2 to 10 seconds. If you hear a pause when looping the whole file, check for silence at both ends.",
+      "To hear a misplaced beat, replace the clip with the cue track. Each bar starts with a higher note. Count one, two, three, then four notes before the loop returns to the low note on the next downbeat.",
+    samples: [
+      ["Download the repeating clip (WAV)", "tide.wav"],
+      ["Download the four-bar cues (WAV)", "four-bar-cues.wav"],
+    ],
   },
   {
     ...monoClip,
     slug: "audition",
-    heading: "Did the mix change the level?", // i18n-ignore: English editorial exercise
+    heading: "Can you keep just one microphone?", // i18n-ignore: English editorial exercise
     instructions:
-      "Import the mono clip into SoundCraft, leave the pan centered and export a stereo WAV without normalization. Compare each channel’s peak with the original at the same meter scale.",
+      "Import the stereo sample into SoundCraft. Select the track and choose Track → Split into Mono. Select only the .L clip. Press ⌘⇧K for Export Clips as Files and click OK. Reopen the file. You should hear one low note followed by silence. Two high notes would mean the right channel came through too.",
     check:
-      "The source peaks at −7.9 dBFS. A 3 dB drop puts each channel near −10.9 dBFS. Check the mix before raising the fader, since a lower peak on each side doesn’t mean the stereo mix sounds 3 dB quieter.",
+      "Check for one channel, two seconds and a peak near −12 dBFS. For a separate level check, center the eight-second mono clip in SoundCraft and export a stereo mix without normalization. A 3 dB drop from the original −7.9 dBFS puts each side near −10.9 dBFS.",
+    caption: // i18n-ignore: English editorial exercise
+      "The waveform shows the eight-second mono clip. A 3 dB drop on each side doesn’t mean the stereo mix sounds 3 dB quieter.",
+    samples: [
+      ["Download the stereo sample (WAV)", "split-mics.wav"],
+      ["Download the mono clip (WAV)", "tide.wav"],
+    ],
   },
   {
     slug: "acrobat",
@@ -222,10 +234,13 @@ const trials = [
     height: 408,
     alt: "First bar of Tide Study. C, E, G and A rise to D, F sharp, A and B.",
     instructions:
-      "Open Tide Study in MuseScore Studio. Select all eight bars, transpose up a major second and export a new MusicXML file. Reopen the exported copy.",
+      "Open Tide Study in MuseScore Studio. Select all eight bars and choose Tools → Transpose. Under Transpose chromatically, choose By interval, Up and Major second. Check Transpose key signatures and click OK.",
     check:
-      "The first bar should read D, F♯, A, B. Look for the sharp in the key signature if you don’t see it beside the F. The last bar should end on D, one whole step above the original C.",
-    samples: [["Download Tide Study (MusicXML)", "tide.musicxml"]],
+      "Export MusicXML, reopen the copy and compare it with the D major reference. Look for two sharps in the key signature, D, F♯, A, B in the first bar and a final D. All 32 notes should be a whole step higher.",
+    samples: [
+      ["Download Tide Study (MusicXML)", "tide.musicxml"],
+      ["Download the D major reference (MusicXML)", "tide-in-d.musicxml"],
+    ],
   },
   {
     slug: "figma",

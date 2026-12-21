@@ -198,6 +198,12 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     columns: ["Audacity", "SoundCraft", "Adobe Audition"],
     rows: [
       [
+        "Keep only the left microphone",
+        "Choose Split stereo to center mono. Keep the upper track and export it in mono.",
+        "Choose Split into Mono and export the .L clip with Export Clips as Files.",
+        "Extract Channels to Mono Files and save the file ending in _L.",
+      ],
+      [
         "Find a distracting sound",
         "The optional Detect plosives mod marks pops to audition.",
         "Listen to the voice track on its own to locate the noise.",
