@@ -469,11 +469,11 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Adobe Acrobat",
-        period: "2015–2026",
+        period: "2009–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [7, 3, 9],
+            counts: [54, 78, 111],
           },
         ],
         takeaway:
