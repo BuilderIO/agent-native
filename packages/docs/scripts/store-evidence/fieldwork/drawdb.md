@@ -1,6 +1,6 @@
 # drawDB · Community feedback
 
-Almost every account came from a bug report. Importing, exporting and saving changes were recurring trouble spots. The sample tells us little about how often those jobs go smoothly.
+One developer imported all the SQLite tables but saw none of the views. Others hit errors with primary keys or PostgreSQL defaults. Most reports came from the issue tracker, so they tell us little about how often imports succeed.
 
 [How we selected reports](README.md#community-feedback)
 
@@ -29,3 +29,9 @@ Almost every account came from a bug report. Importing, exporting and saving cha
 | 2026-04-17 | [GitHub](https://github.com/drawdb-io/drawdb/issues/996)     | Negative   | Saw a broken table structure in Markdown output.                                |
 | 2025-04-10 | [Hacker News](https://news.ycombinator.com/item?id=43642408) | Mixed      | Liked the app but hesitated when copying a table prompted for clipboard access. |
 | 2025-04-09 | [Hacker News](https://news.ycombinator.com/item?id=43635494) | Negative   | A roughly 150-table MySQL project became slow and unreadable from overlaps.     |
+| 2025-04-09 | [Hacker News](https://news.ycombinator.com/item?id=43628402) | Mixed      | Imported the SQLite tables correctly but saw none of the views.                 |
+| 2025-04-09 | [Hacker News](https://news.ycombinator.com/item?id=43629313) | Negative   | Hit a primary key error importing an Entity Framework table from SQLite.        |
+| 2025-04-09 | [Hacker News](https://news.ycombinator.com/item?id=43630452) | Negative   | Hit errors importing PostgreSQL array defaults and a unique index.              |
+| 2025-04-09 | [Hacker News](https://news.ycombinator.com/item?id=43632416) | Negative   | Hiding the sidebar left no tabs for relationships or notes in the popover.      |
+| 2024-04-07 | [Hacker News](https://news.ycombinator.com/item?id=39957790) | Negative   | Lost six or seven tables when Flush Storage ran without confirmation.           |
+| 2024-04-07 | [Hacker News](https://news.ycombinator.com/item?id=39957981) | Negative   | Found the relationship labels confusing and wondered if 1 and n were reversed.  |

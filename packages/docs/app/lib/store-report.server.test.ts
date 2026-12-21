@@ -4,6 +4,7 @@ import {
   communitySample,
   pilotIds,
 } from "../components/store-site/store-community-data";
+import { matchedTasks } from "../components/store-site/store-fieldwork";
 import { storeFieldwork } from "./store-fieldwork.server";
 import { storeReport } from "./store-report.server";
 
@@ -63,29 +64,57 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   });
   expect(overall).toMatchObject({
     products: 113,
-    // oracle-change: Seven Squoosh and three TinyPNG reports add five positive and five negative outcomes.
-    reports: 4830,
-    positive: 1784,
-    mixed: 960,
-    negative: 2086,
+    // oracle-change: Six drawDB reports count once across two guides. Three more cover dbdiagram.io.
+    reports: 4839,
+    positive: 1786,
+    mixed: 961,
+    negative: 2092,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
 });
 
-it("uses the same warmed CSV workload and DBeaver baseline in both database guides", () => {
-  const { csvExports } = storeReport();
-  const first = csvExports.at(0),
-    second = csvExports.at(1);
-  if (!first || !second) throw new Error("Missing database guide");
-  expect(first.runs.find((r) => r.app === "DBeaver")).toEqual(
-    second.runs.find((r) => r.app === "DBeaver"),
+// oracle-change: The new TablePlus grid timings replace the CSV baseline in this guide only.
+it("scores only the two matched desktop queries for TablePlus", () => {
+  const trial = storeFieldwork("en-US", "tableplus")?.trial;
+  if (!trial) throw new Error("Missing query results");
+  const apps = ["TablePlus", "DBeaver"];
+  expect(matchedTasks(apps, trial)).toEqual([
+    {
+      task: "Group orders by region",
+      values: [expect.closeTo(92.477833, 5), expect.closeTo(119.0782915, 5)],
+    },
+    {
+      task: "Show the 20 largest purchases",
+      values: [expect.closeTo(88.757479, 5), expect.closeTo(96.0109795, 5)],
+    },
+  ]);
+  const [tablePlus, dbeaver] = apps.map(
+    (name) => trial.runs.find((run) => run.app === name)?.tasks,
   );
-  const runs = csvExports.flatMap((g) => g.runs);
-  expect(new Set(runs.map((r) => r.app))).toEqual(
-    new Set(["DataGrip", "DBeaver", "TablePlus"]),
-  );
-  for (const run of runs) {
+  if (!tablePlus || !dbeaver) throw new Error("Missing client");
+  for (const tasks of [tablePlus, dbeaver]) {
+    expect(tasks.map((t) => [t.ms.length, t.attempts])).toEqual([
+      [6, 7],
+      [6, 8],
+    ]);
+  }
+  expect(
+    tablePlus.map(
+      (t, i) =>
+        t.ms.filter((ms, j) => {
+          const other = dbeaver.at(i)?.ms.at(j);
+          if (other === undefined) throw new Error("Unpaired measurement");
+          return ms < other;
+        }).length,
+    ),
+  ).toEqual([6, 3]);
+});
+
+it("keeps the earlier DataGrip CSV export separate from query timings", () => {
+  const runs = storeFieldwork("en-US", "datagrip")?.trial?.runs;
+  expect(runs?.map((r) => r.app)).toEqual(["DataGrip", "DBeaver"]);
+  for (const run of runs ?? []) {
     expect(run.tasks).toHaveLength(1);
     expect(run.tasks[0]?.task).toBe("Save a 20-row CSV after confirmation");
     expect(run.tasks[0]?.ms).toHaveLength(3);
@@ -179,8 +208,8 @@ it("splits the eligible feedback by forum without counting recurring products tw
   expect(overall.forums).toEqual([
     {
       label: "Hacker News",
-      // oracle-change: Add 27 original and 26 alternative reports. Count StackEdit once across guides.
-      original: { positive: 934, total: 2073 },
+      // oracle-change: Three new dbdiagram.io reports include two positive outcomes. drawDB remains below the guide threshold.
+      original: { positive: 936, total: 2076 },
       // oracle-change: Squoosh now qualifies with 21 Hacker News reports, including 14 positive outcomes.
       alternative: { positive: 536, total: 1040 },
     },

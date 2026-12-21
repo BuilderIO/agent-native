@@ -24,6 +24,18 @@ function dedicatedFeedback(name: string): Feedback {
   };
 }
 
+const drawDBFeedback: Feedback = {
+  name: "drawDB",
+  period: "2024–2026",
+  sources: [
+    { label: "GitHub", counts: [0, 0, 21] },
+    { label: "Hacker News", counts: [0, 2, 6] },
+  ],
+  takeaway:
+    "One developer imported all the **SQLite tables** but saw none of the views. Others hit errors with primary keys or PostgreSQL defaults. Most reports came from the issue tracker, so they tell us little about how often imports succeed.",
+  href: "drawdb.md",
+};
+
 const filmCraftFeedback: Feedback = {
   name: "FilmCraft",
   period: "2026",
@@ -1969,7 +1981,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
       summary:
         "DataGrip and DBeaver exported **all 20 regional totals correctly** from 100,000 orders. DBeaver quoted the CSV headers, which matters for scripts that compare raw files.",
       method:
-        "December 19, 2026 · M5 · macOS 27.2 · DataGrip 2026.3.2 and DBeaver Community 26.3.0. The TablePlus comparison uses these same DBeaver results. Three saves per app after a warm-up, from the final click to the file’s modification time. This excludes query and setup time. Background load varied.",
+        "December 19, 2026 · M5 · macOS 27.2 · DataGrip 2026.3.2 and DBeaver Community 26.3.0. The export study also includes TablePlus. Its separate query test measures time to a visible result grid. Three saves per app after a warm-up, from the final click to the file’s modification time. This excludes query and setup time. Background load varied.",
       source: "sql/README.md",
       runs: [
         {
@@ -2160,11 +2172,11 @@ const reports: Partial<Record<string, Fieldwork>> = {
     feedback: [
       {
         name: "dbdiagram.io",
-        period: "2019–2026",
+        period: "2018–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [4, 0, 2],
+            counts: [6, 0, 3],
           },
           {
             label: "dbdiagram Community",
@@ -2172,26 +2184,10 @@ const reports: Partial<Record<string, Fieldwork>> = {
           },
         ],
         takeaway:
-          "Developers liked **sketching a schema in DBML** and sharing it as documentation. Support threads dominated this sample. A recurring frustration was having to rearrange tables after losing a saved layout.",
+          "Developers liked **sketching schemas in DBML** and revising them in team meetings. Several people in the support forum had to rearrange tables after losing a saved layout.",
         href: "dbdiagram-io.md",
       },
-      {
-        name: "drawDB",
-        period: "2025–2026",
-        sources: [
-          {
-            label: "GitHub",
-            counts: [0, 0, 21],
-          },
-          {
-            label: "Hacker News",
-            counts: [0, 1, 1],
-          },
-        ],
-        takeaway:
-          "Almost every account came from a bug report. **Importing, exporting and saving changes** were recurring trouble spots. The sample tells us little about how often those jobs go smoothly.",
-        href: "drawdb.md",
-      },
+      drawDBFeedback,
     ],
   },
   dropbox: {
@@ -4633,23 +4629,7 @@ const reports: Partial<Record<string, Fieldwork>> = {
         href: "lucidchart.md",
       },
       dedicatedFeedback("Mermaid Live Editor"),
-      {
-        name: "drawDB",
-        period: "2025–2026",
-        sources: [
-          {
-            label: "GitHub",
-            counts: [0, 0, 21],
-          },
-          {
-            label: "Hacker News",
-            counts: [0, 1, 1],
-          },
-        ],
-        takeaway:
-          "Almost every account came from a bug report. **Importing, exporting and saving changes** were recurring trouble spots. The sample tells us little about how often those jobs go smoothly.",
-        href: "drawdb.md",
-      },
+      drawDBFeedback,
       {
         name: "Graphviz Online",
         period: "2016–2025",
@@ -6899,18 +6879,32 @@ const reports: Partial<Record<string, Fieldwork>> = {
       ],
     },
     trial: {
+      scope:
+        "TablePlus showed all 20 regional totals first in **six of six runs**. When we filtered the same 100,000 orders for the 20 largest purchases, each app finished first three times.",
       summary:
-        "TablePlus and DBeaver **exported the same 20 regional totals** with different CSV formatting. Compare parsed values when automating the report.",
+        "We timed the Mac apps from Command-Return until the headings and all 20 rows matched the expected result. The regional query took a median **92 ms in TablePlus and 119 ms in DBeaver**. For the largest purchases the medians were 89 and 96 ms. Both apps returned the same rows in the same order.",
       method:
-        "December 19, 2026 · M5 · macOS 27.2 · DBeaver Community 26.3.0 and TablePlus 27.5.0 (862), using different SQLite versions. The DataGrip comparison uses these same DBeaver results. Three warm exports per app, timed from the final click dispatch to the file’s modification timestamp. Setup time is excluded. Background load was uncontrolled.",
+        "December 20, 2026 · M5 Pro · TablePlus 27.5.0 (862), SQLite 3.54.1 · DBeaver Community 26.3.0, SQLite JDBC 3.55.0.0. Both used in-memory temporary storage. After warm-up we alternated the starting app after each valid pair. We excluded three pairs for uneven disk traffic. Times include drawing the grid and capturing the frame. The earlier CSV export test used a different clock and is reported separately in the methodology.",
       source: "sql/README.md",
       runs: [
         {
           app: "DBeaver",
           tasks: [
             {
-              task: "Save a 20-row CSV after confirmation",
-              ms: [166.485603, 196.85274, 166.867921],
+              task: "Group orders by region",
+              attempts: 7,
+              ms: [
+                114.899875, 126.048292, 119.154291, 124.677291, 119.002292,
+                115.092958,
+              ],
+            },
+            {
+              task: "Show the 20 largest purchases",
+              attempts: 8,
+              ms: [
+                82.565416, 103.289792, 102.976709, 102.179, 89.842959,
+                83.825083,
+              ],
             },
           ],
         },
@@ -6918,8 +6912,18 @@ const reports: Partial<Record<string, Fieldwork>> = {
           app: "TablePlus",
           tasks: [
             {
-              task: "Save a 20-row CSV after confirmation",
-              ms: [25.517884, 18.010369, 32.676387],
+              task: "Group orders by region",
+              attempts: 7,
+              ms: [
+                91.5625, 93.687875, 79.94575, 93.393166, 94.087792, 90.846208,
+              ],
+            },
+            {
+              task: "Show the 20 largest purchases",
+              attempts: 8,
+              ms: [
+                87.721042, 88.973042, 86.793417, 88.712208, 99.453209, 88.80275,
+              ],
             },
           ],
         },
