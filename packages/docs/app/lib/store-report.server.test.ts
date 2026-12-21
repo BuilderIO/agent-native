@@ -97,9 +97,10 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   // oracle-change: Eight new Sibelius desktop reports count here. The iPad sample stays separate.
   // FilmCraft appears in three guides. MailCraft has only issue reports,
   // and the other communications alternatives have no qualifying sample.
+  // oracle-change: Ableton Live adds 74 verified desktop experiences across three sources.
   expect(
     categories.find((row) => row.name === "Audio and video"),
-  ).toMatchObject({ products: 15, reports: 595 });
+  ).toMatchObject({ products: 15, reports: 669 });
   expect(categories.find((row) => row.name === "Communication")).toMatchObject({
     // oracle-change: Gmail adds 240 firsthand reports from four sources.
     // oracle-change: Loom adds 79 firsthand reports to Communication.
@@ -114,10 +115,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     // oracle-change: Ghostty adds 191 reports and Warp adds 118. The 22 exclusions include an account-signup objection with no reported use.
     // oracle-change: Five independent AppFlowy reports add one positive, two mixed and two negative experiences.
     // oracle-change: 36 Hacker News comments, 41 G2 reviews and two blog posts add 28 positive, 44 mixed and seven negative Loom reports.
-    reports: 6043,
-    positive: 2196,
-    mixed: 1386,
-    negative: 2461,
+    // oracle-change: 59 Hacker News comments, 13 KVR posts and two personal accounts add 28 positive, 25 mixed and 21 negative Live reports.
+    reports: 6117,
+    positive: 2224,
+    mixed: 1411,
+    negative: 2482,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -234,7 +236,8 @@ it("identifies eligible audio and video products and separates chart reports fro
   const audio = categories.find((c) => c.name === "Audio and video");
   // oracle-change: Audacity and MuseScore join FilmCraft with sufficient firsthand feedback.
   // oracle-change: Eight Sibelius reports and one Audition report count on the original side.
-  expect(audio?.reports).toBe(595);
+  // oracle-change: The Ableton Live sample grows from 19 to 93 reports.
+  expect(audio?.reports).toBe(669);
   expect(audio?.alternativeFeedback).toMatchObject({
     products: 3,
     soleProduct: "",
@@ -303,7 +306,8 @@ it("splits the eligible feedback by forum without counting recurring products tw
       // oracle-change: The expanded 243-report Acrobat sample now clears the split threshold, so the full sample counts on the Hacker News original side, including 54 positive.
       // oracle-change: 96 additional Warp Hacker News reports count on the original side, including 35 positive.
       // oracle-change: Of the 36 new Loom comments on Hacker News, 23 are positive.
-      original: { positive: 1215, total: 2894 },
+      // oracle-change: Ableton Live now qualifies, so all 78 Hacker News comments count, including 36 positive.
+      original: { positive: 1251, total: 2972 },
       // oracle-change: One new StackEdit report counts once across the Notion and Typora guides.
       // oracle-change: 156 additional Ghostty Hacker News reports count on the alternative side, including 61 positive.
       alternative: { positive: 598, total: 1197 },

@@ -225,12 +225,11 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Ableton Live",
-        period: "2013–2026",
+        period: "2005–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [13, 2, 4],
-          },
+          { label: "Hacker News", counts: [36, 19, 23] },
+          { label: "KVR Audio Forum", counts: [4, 7, 2] },
+          { label: "Personal blog", counts: [1, 1, 0] },
         ],
         takeaway:
           "Musicians like **Session View** for layering samples and trying arrangements before committing to a song structure. Real-time routing earns praise, though some find Live hard to learn or want smoother **MIDI editing** and conversion.",
