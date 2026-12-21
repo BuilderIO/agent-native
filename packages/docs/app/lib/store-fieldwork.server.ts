@@ -2794,6 +2794,57 @@ const reports: Partial<Record<string, Report>> = {
       },
     ],
   },
+  figma: {
+    trial: {
+      timing: { kind: "diagnostic", apps: ["Figma", "OpenPencil"] },
+      metric: "Moving a rectangle and undoing the move",
+      scope:
+        "Both editors showed the correct coordinates in all six rounds of each task. The median gaps were smaller than one frame at 60 Hz. We left speed ungraded.",
+      summary:
+        "We moved a 100 × 100 rectangle ten units to the right with Shift-Right. In a separate test we pressed Command-Z to undo the move. We checked both position fields after each shortcut.",
+      method:
+        "December 21, 2026 · M4 Max · Figma 126.13.7 for Mac and the Store build of OpenPencil 0.19.0-beta.1 in Chrome 159.0.8154.108. We alternated the starting editor after warmup. Times include key dispatch and screen capture until the position fields matched in two consecutive frames. We did not time FigCraft.",
+      source: "visual/position.md",
+      runs: [
+        {
+          app: "Figma",
+          tasks: [
+            {
+              task: "Move the rectangle 10 units right",
+              ms: [
+                50.982958, 43.296125, 55.510917, 60.303667, 63.232166,
+                52.237041,
+              ],
+            },
+            {
+              task: "Undo the move",
+              ms: [
+                49.179333, 45.149583, 52.534333, 69.14475, 62.133, 71.844917,
+              ],
+            },
+          ],
+        },
+        {
+          app: "OpenPencil",
+          tasks: [
+            {
+              task: "Move the rectangle 10 units right",
+              ms: [
+                51.669667, 46.265459, 41.293083, 58.768833, 85.378417, 76.85,
+              ],
+            },
+            {
+              task: "Undo the move",
+              ms: [
+                44.98, 52.590584, 264.672167, 47.818541, 61.783541, 36.796916,
+              ],
+            },
+          ],
+        },
+      ],
+      images: [],
+    },
+  },
   "final-cut-pro": {
     grid: {
       apps: ["Final Cut Pro", "FilmCraft"],
@@ -5138,9 +5189,9 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "AppFlowy and StackEdit both **showed the final instruction** after four scrolls and returned to the title. We could not verify this task in Notion.",
+        "AppFlowy and StackEdit both **showed the final instruction** after four scrolls and returned to the title. The separate Notion test below covers text selection.",
       method:
-        "December 19–20, 2026 · We read the same event plan in AppFlowy’s public viewer and a Markdown recreation in StackEdit Reader. Notion blocked automated access. With StackEdit 5.15.4 we also checked Markdown rendering, a 100-paragraph paste and five undos. The Typora guide shares these checks.",
+        "December 19–20, 2026 · We read the same event plan in AppFlowy’s public viewer and a Markdown recreation in StackEdit Reader. We could not open that event plan in Notion. With StackEdit 5.15.4 we also checked Markdown rendering, a 100-paragraph paste and five undos. The Typora guide shares these checks.",
       source: "notes/README.md#reading-an-event-plan",
       runs: [
         {
@@ -5197,6 +5248,60 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["Notion", "StackEdit"] },
+        metric: "Selecting text in a note",
+        scope:
+          "Both editors selected the exact text in all six rounds. The median times differed by less than one frame at 60 Hz on both tasks, so we left speed ungraded.",
+        summary:
+          "With “South” selected, we pressed Command-Shift-Right to select the rest of the line. In a separate test we started with the whole line selected and pressed Shift-Left to leave out the period.",
+        method:
+          "December 21, 2026 · M4 Max · Notion 7.48.0 for Mac and StackEdit 5.15.4 in Chrome 159.0.8154.108. We alternated editors after warmup and timed each shortcut until two consecutive screenshots showed the expected selection. These times include screen capture. We did not time AppFlowy.",
+        source: "notes/notion-selection.md",
+        runs: [
+          {
+            app: "Notion",
+            tasks: [
+              {
+                task: "Select to the end of the line",
+                ms: [
+                  53.006375, 53.197084, 53.077542, 40.205542, 52.128166,
+                  29.389791,
+                ],
+              },
+              {
+                task: "Leave out the final period",
+                ms: [
+                  48.479708, 42.083792, 37.091667, 53.746625, 29.4265,
+                  33.412875,
+                ],
+              },
+            ],
+          },
+          {
+            app: "StackEdit",
+            tasks: [
+              {
+                task: "Select to the end of the line",
+                ms: [
+                  40.916708, 23.945292, 47.32525, 36.878625, 50.381166,
+                  45.727917,
+                ],
+              },
+              {
+                task: "Leave out the final period",
+                ms: [
+                  44.545916, 53.127541, 32.713917, 26.709625, 28.591167,
+                  24.852833,
+                ],
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+    ],
     feedback: [
       {
         name: "Notion",
@@ -5790,6 +5895,58 @@ const reports: Partial<Record<string, Report>> = {
         href: "open-slide.md",
       },
     ],
+  },
+  photoshop: {
+    trial: {
+      timing: { kind: "diagnostic", apps: ["Photoshop", "Compositor"] },
+      metric: "Duplicating a layer and undoing the copy",
+      scope:
+        "Photoshop updated the Layers panel sooner in all six rounds of both tasks. We measured only these two shortcuts on a small PNG. PhotoCraft was outside this comparison, so the results do not affect the grades.",
+      summary:
+        "We opened the same 512 × 512 image at 100% in both Mac apps. Command-J added a selected copy above the original. In a separate test, Command-Z removed the copy and selected the original again.",
+      method:
+        "December 21, 2026 · M4 Max · Photoshop 28.1.0 and Compositor 1.9.5 (91). We alternated the starting app after warmup and timed each shortcut through the second consecutive screenshot showing the expected layers and selection. Times include display and screen capture delays.",
+      source: "visual/layers.md",
+      runs: [
+        {
+          app: "Photoshop",
+          tasks: [
+            {
+              task: "Duplicate the layer",
+              ms: [
+                53.765709, 50.522, 52.078084, 41.145916, 38.164625, 44.615833,
+              ],
+            },
+            {
+              task: "Undo the duplication",
+              ms: [
+                49.881417, 47.545417, 52.701292, 53.168708, 44.938666, 57.79325,
+              ],
+            },
+          ],
+        },
+        {
+          app: "Compositor",
+          tasks: [
+            {
+              task: "Duplicate the layer",
+              ms: [
+                133.89375, 146.941291, 133.373416, 136.673125, 133.65075,
+                129.669375,
+              ],
+            },
+            {
+              task: "Undo the duplication",
+              ms: [
+                117.8255, 141.305375, 131.762042, 127.832041, 117.022959,
+                123.500416,
+              ],
+            },
+          ],
+        },
+      ],
+      images: [],
+    },
   },
   pixelmator: {
     grid: {

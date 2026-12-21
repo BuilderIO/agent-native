@@ -181,30 +181,27 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     reports: 48,
     feedback: 64,
   });
-  // oracle-change: A browser or mixed-edition trial cannot supply a desktop grade or task reading.
+  // oracle-change: The native Photoshop and Figma studies supply individual
+  // task readings for Compositor and Store OpenPencil, without a speed grade.
+  const readings: Record<string, { task: string; time: string }> = {
+    wordcraft: { task: "Save the edited DOCX", time: "238.64 ms" },
+    openpencil: { task: "Move the rectangle 10 units right", time: "55.22 ms" },
+    compositor: { task: "Duplicate the layer", time: "133.77 ms" },
+  };
   const held = [
     "figcraft",
-    "openpencil",
     "photocraft",
     "excalidraw",
     "mermaid",
     "code-server",
-    "wordcraft",
     "gridcraft",
     "deckcraft",
+    ...Object.keys(readings),
   ];
   for (const id of held) {
     const row = rows.find((entry) => entry.id === id);
     expect(row?.performance).toBeNull();
-    // oracle-change: The Store build of WordCraft now has a measured save time but no matched speed grade.
-    expect(row?.reading).toEqual(
-      id === "wordcraft"
-        ? {
-            task: "Save the edited DOCX",
-            time: "238.64 ms",
-          }
-        : undefined,
-    );
+    expect(row?.reading).toEqual(readings[id]);
   }
   const view = show(<StoreBenchmarks rows={rows} />);
   const weights = () =>
