@@ -1893,15 +1893,57 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
+      timing: { kind: "diagnostic", apps: ["ChatGPT", "Open WebUI"] },
+      metric: "Typing and undoing an unsent message",
       summary:
-        "Open WebUI **restored all three exchanges** in the same chat after a browser refresh.",
+        "The words appeared in a median of 54 ms in ChatGPT and 33 ms in Open WebUI. Undo took 34 ms and 19 ms respectively.",
+      scope:
+        "We measured only how soon the text changed on screen. We sent no messages and timed no model replies.",
       method:
-        "December 19, 2026 · We used scripted replies in standalone Open WebUI 0.14.3 and checked the saved chat after a refresh. The Store package uses 0.14.0. We didn’t test that build or ChatGPT.",
-      source: "dev/README.md",
+        "December 21, 2026 · M2 Pro · ChatGPT for Mac 26.1212.42035 in Temporary Chat and Store Open WebUI 0.14.0 running locally in Chrome Canary. We typed “harbor map” into an empty field and separately undid the whole edit. We checked the displayed text and the accessibility value. We kept six pairs per task and excluded three typing pairs for disk or paging activity.",
+      source: "dev/chat-editing.md",
       runs: [
         {
+          app: "ChatGPT",
+          tasks: [
+            {
+              task: "Type “harbor map”",
+              ms: [
+                53.748959, 59.375125, 39.759083, 43.358958, 55.217708,
+                56.291792,
+              ],
+              attempts: 9,
+            },
+            {
+              task: "Undo the draft",
+              ms: [
+                36.285166, 29.753334, 29.819083, 38.632125, 31.918541,
+                38.219042,
+              ],
+              attempts: 6,
+            },
+          ],
+        },
+        {
           app: "Open WebUI",
-          tasks: [{ task: "Show a scripted reply", ms: [223, 105, 85] }],
+          tasks: [
+            {
+              task: "Type “harbor map”",
+              ms: [
+                22.735625, 33.947542, 33.104834, 37.457125, 32.583917,
+                33.181166,
+              ],
+              attempts: 9,
+            },
+            {
+              task: "Undo the draft",
+              ms: [
+                19.803542, 39.852208, 17.727666, 19.162042, 35.047458,
+                14.082542,
+              ],
+              attempts: 6,
+            },
+          ],
         },
       ],
       images: [
@@ -1909,7 +1951,7 @@ const reports: Partial<Record<string, Report>> = {
           app: "Open WebUI",
           src: "/store-preview/workflows/dev-18785.webp",
           caption:
-            "The three order summaries after reloading Open WebUI. The replies came from a test script.",
+            "An earlier restore check in standalone Open WebUI 0.14.3. A script supplied these three replies. We used the Store edition for the typing test.",
         },
       ],
     },
