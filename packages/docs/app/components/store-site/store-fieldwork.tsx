@@ -18,6 +18,7 @@ import {
 import type { FeatureGrid } from "./store-photo-report-data";
 
 export type Trial = {
+  unranked?: boolean;
   scope?: string;
   metric?: string;
   local?: {
@@ -66,6 +67,7 @@ export function matchedTasks(names: readonly string[], trial: Trial) {
 }
 
 export function speedRatios(names: readonly string[], trial?: Trial) {
+  if (trial?.unranked) return names.map(() => null);
   const rows = trial ? matchedTasks(names, trial) : [];
   return names.map((_, i) => {
     if (rows.length < 2) return trial ? null : studyRatio(names[i] ?? "");
