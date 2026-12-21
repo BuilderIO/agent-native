@@ -98,7 +98,6 @@ export default defineAction({
     const result = await runBuilderAgent({
       prompt,
       projectId,
-      ...(userId ? { userId } : { userEmail }),
     });
 
     return {

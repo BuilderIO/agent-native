@@ -2179,7 +2179,6 @@ describe("Builder callback CSRF state", () => {
       await expect(
         runBuilderAgent({
           prompt: "Create an app",
-          userEmail: "dispatch+slack@integration.local",
         }),
       ).rejects.toThrow("Builder project ID is not configured");
       expect(fetchSpy).not.toHaveBeenCalled();
@@ -2194,7 +2193,6 @@ describe("Builder callback CSRF state", () => {
         runBuilderAgent({
           prompt: "Create an app",
           projectId: "project-123",
-          userEmail: "dispatch+slack@integration.local",
         }),
       ).rejects.toMatchObject({
         actionContractError: true,
@@ -2228,7 +2226,6 @@ describe("Builder callback CSRF state", () => {
         runBuilderAgent({
           prompt: "Create an app",
           projectId: "project-123",
-          userEmail: "brent@builder.io",
         }),
       ).rejects.toMatchObject({
         actionContractError: true,
@@ -2258,7 +2255,6 @@ describe("Builder callback CSRF state", () => {
       const error = await runBuilderAgent({
         prompt: "Create an app",
         projectId: "project-123",
-        userEmail: "brent@builder.io",
       }).catch((err: unknown) => err);
 
       expect(error).toBeInstanceOf(Error);
@@ -2281,8 +2277,6 @@ describe("Builder callback CSRF state", () => {
         process.env.BUILDER_USER_ID = "builder-user-123";
         process.env.BUILDER_API_HOST = "https://api.test.builder.io";
 
-        // A 403 or 404 is asked again as the connected user, so each call
-        // needs a body of its own to read.
         vi.stubGlobal(
           "fetch",
           vi.fn().mockImplementation(
@@ -2297,7 +2291,6 @@ describe("Builder callback CSRF state", () => {
         const error = await runBuilderAgent({
           prompt: "Create an app",
           projectId: "project-123",
-          userEmail: "brent@builder.io",
         }).catch((err: unknown) => err);
 
         expect(error).toMatchObject({ message: text, builderStatus: status });
@@ -2306,7 +2299,9 @@ describe("Builder callback CSRF state", () => {
       },
     );
 
-    it("attributes the branch to the requesting user, not the connected credential", async () => {
+    // Builder runs as the credential's owner and refuses a body naming anyone
+    // else, so an org member on the shared connection must not send their own.
+    it("names no user, so Builder runs as the credential's owner", async () => {
       process.env.BUILDER_PRIVATE_KEY = "bpk-test";
       process.env.BUILDER_PUBLIC_KEY = "pub-test";
       process.env.BUILDER_USER_ID = "builder-user-123";
@@ -2328,13 +2323,13 @@ describe("Builder callback CSRF state", () => {
       await runBuilderAgent({
         prompt: "Create an app",
         projectId: "project-123",
-        userEmail: "brent@builder.io",
       });
 
       expect(fetchSpy).toHaveBeenCalledTimes(1);
       const body = JSON.parse(fetchSpy.mock.calls[0][1].body);
-      expect(body.userEmail).toBe("brent@builder.io");
-      expect(body.userId).toBeUndefined();
+      // oracle-change: Builder refuses any identity but the credential owner's, so runs name no user and the email fallbacks are gone.
+      expect(body).not.toHaveProperty("userEmail");
+      expect(body).not.toHaveProperty("userId");
     });
 
     it("includes staged chat context in Builder's userPrompt", async () => {
@@ -2360,7 +2355,6 @@ describe("Builder callback CSRF state", () => {
         context:
           "## Dashboard: Customer Credit Usage Review\nDashboard id: dash-123",
         projectId: "project-123",
-        userEmail: "brent@builder.io",
       });
 
       const body = JSON.parse(fetchSpy.mock.calls[0][1].body);
@@ -2412,7 +2406,6 @@ describe("Builder callback CSRF state", () => {
         prompt: "Use the attached requirements",
         attachments,
         projectId: "project-123",
-        userEmail: "brent@builder.io",
       });
 
       const body = JSON.parse(fetchSpy.mock.calls[0][1].body);
@@ -2548,7 +2541,6 @@ describe("Builder callback CSRF state", () => {
       await runBuilderAgent({
         prompt: "Create an app",
         projectId: "project-123",
-        userEmail: "brent@builder.io",
       });
 
       const body = JSON.parse(fetchSpy.mock.calls[0][1].body);
@@ -2571,159 +2563,12 @@ describe("Builder callback CSRF state", () => {
         runBuilderAgent({
           prompt: "Create an app",
           projectId: "project-123",
-          userEmail: "brent@builder.io",
         }),
       ).rejects.toThrow("Builder agent run timed out after 30000ms");
       expect(fetchSpy).toHaveBeenCalledWith(
         expect.any(URL),
         expect.objectContaining({ signal: expect.any(AbortSignal) }),
       );
-    });
-
-    it("falls back to the credential user when the caller email is not a Space member", async () => {
-      process.env.BUILDER_PRIVATE_KEY = "bpk-test";
-      process.env.BUILDER_PUBLIC_KEY = "pub-test";
-      process.env.BUILDER_USER_ID = "builder-user-123";
-      process.env.BUILDER_API_HOST = "https://api.test.builder.io";
-
-      const fetchSpy = vi
-        .fn()
-        .mockResolvedValueOnce(
-          new Response(JSON.stringify({ error: "User not found" }), {
-            status: 404,
-            headers: { "Content-Type": "application/json" },
-          }),
-        )
-        .mockResolvedValueOnce(
-          new Response(
-            JSON.stringify({
-              branchName: "qa-branch",
-              projectId: "project-123",
-              url: "https://builder.io/app/projects/project-123/branch/qa-branch",
-              status: "processing",
-            }),
-            { status: 200, headers: { "Content-Type": "application/json" } },
-          ),
-        );
-      vi.stubGlobal("fetch", fetchSpy);
-
-      const result = await runBuilderAgent({
-        prompt: "Create an app",
-        projectId: "project-123",
-        userEmail: "dispatch+slack@integration.local",
-      });
-
-      expect(fetchSpy).toHaveBeenCalledTimes(2);
-      const first = JSON.parse(fetchSpy.mock.calls[0][1].body);
-      expect(first.userEmail).toBe("dispatch+slack@integration.local");
-      const second = JSON.parse(fetchSpy.mock.calls[1][1].body);
-      expect(second.userId).toBe("builder-user-123");
-      expect(second.userEmail).toBeUndefined();
-      expect(result.branchName).toBe("qa-branch");
-    });
-
-    it.each([400, 401, 422])(
-      "falls back to the credential user when Builder answers %i for an unknown email",
-      async (status) => {
-        process.env.BUILDER_PRIVATE_KEY = "bpk-test";
-        process.env.BUILDER_PUBLIC_KEY = "pub-test";
-        process.env.BUILDER_USER_ID = "builder-user-123";
-        process.env.BUILDER_API_HOST = "https://api.test.builder.io";
-
-        const fetchSpy = vi
-          .fn()
-          .mockResolvedValueOnce(
-            new Response(
-              JSON.stringify({
-                error: "User not found for the provided email",
-              }),
-              { status, headers: { "Content-Type": "application/json" } },
-            ),
-          )
-          .mockResolvedValueOnce(
-            new Response(
-              JSON.stringify({
-                branchName: "qa-branch",
-                projectId: "project-123",
-                url: "https://builder.io/app/projects/project-123/branch/qa-branch",
-                status: "processing",
-              }),
-              { status: 200, headers: { "Content-Type": "application/json" } },
-            ),
-          );
-        vi.stubGlobal("fetch", fetchSpy);
-
-        const result = await runBuilderAgent({
-          prompt: "Create an app",
-          projectId: "project-123",
-          userEmail: "qa-fleet@builder.io",
-        });
-
-        expect(fetchSpy).toHaveBeenCalledTimes(2);
-        const second = JSON.parse(fetchSpy.mock.calls[1][1].body);
-        expect(second.userId).toBe("builder-user-123");
-        expect(second.userEmail).toBeUndefined();
-        expect(result.branchName).toBe("qa-branch");
-      },
-    );
-
-    it("reports a typed membership failure when the email is unknown and no credential user exists", async () => {
-      process.env.BUILDER_PRIVATE_KEY = "bpk-test";
-      process.env.BUILDER_PUBLIC_KEY = "pub-test";
-      delete process.env.BUILDER_USER_ID;
-      process.env.BUILDER_API_HOST = "https://api.test.builder.io";
-
-      vi.stubGlobal(
-        "fetch",
-        vi.fn().mockResolvedValue(
-          new Response(
-            JSON.stringify({
-              error: "User not found for the provided email",
-            }),
-            { status: 400, headers: { "Content-Type": "application/json" } },
-          ),
-        ),
-      );
-
-      await expect(
-        runBuilderAgent({
-          prompt: "Create an app",
-          projectId: "project-123",
-          userEmail: "qa-fleet@builder.io",
-        }),
-      ).rejects.toMatchObject({
-        errorCode: "builder_space_membership_required",
-      });
-    });
-
-    it("does not blame the requester when the fallback user is also unknown", async () => {
-      process.env.BUILDER_PRIVATE_KEY = "bpk-test";
-      process.env.BUILDER_PUBLIC_KEY = "pub-test";
-      process.env.BUILDER_USER_ID = "builder-user-123";
-      process.env.BUILDER_API_HOST = "https://api.test.builder.io";
-      const fetchSpy = vi.fn().mockImplementation(
-        async () =>
-          new Response(JSON.stringify({ error: "User not found" }), {
-            status: 404,
-            headers: { "Content-Type": "application/json" },
-          }),
-      );
-      vi.stubGlobal("fetch", fetchSpy);
-
-      const error = await runBuilderAgent({
-        prompt: "Create an app",
-        projectId: "project-123",
-        userEmail: "qa-fleet@builder.io",
-      }).then(
-        () => null,
-        (failure: unknown) => failure,
-      );
-      expect(error).toBeInstanceOf(Error);
-      expect(error).not.toMatchObject({
-        errorCode: "builder_space_membership_required",
-      });
-      expect(String(error)).toContain("User not found");
-      expect(fetchSpy).toHaveBeenCalledTimes(2);
     });
 
     it("rejects a blank branchName from Builder instead of returning an unusable run", async () => {
@@ -2750,7 +2595,6 @@ describe("Builder callback CSRF state", () => {
         runBuilderAgent({
           prompt: "Create an app",
           projectId: "project-123",
-          userEmail: "dispatch+slack@integration.local",
         }),
       ).rejects.toThrow("Builder agent run returned a blank branchName");
     });
@@ -2779,7 +2623,6 @@ describe("Builder callback CSRF state", () => {
         runBuilderAgent({
           prompt: "Create an app",
           projectId: "project-123",
-          userEmail: "dispatch+slack@integration.local",
         }),
       ).rejects.toThrow("Builder agent run returned a malformed url");
     });
@@ -2808,7 +2651,6 @@ describe("Builder callback CSRF state", () => {
         runBuilderAgent({
           prompt: "Create an app",
           projectId: "project-123",
-          userEmail: "dispatch+slack@integration.local",
         }),
       ).rejects.toThrow("Builder agent run returned a non-Builder url");
     });

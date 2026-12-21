@@ -4074,17 +4074,13 @@ describe("startWorkspaceAppCreation", () => {
     expect(result.message).not.toContain(leakedProjectId);
   });
 
-  it("names the missing Builder membership instead of calling the failure temporary", async () => {
+  it("reports Builder's identity rejection as deterministic, not temporary", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
-    mocks.resolveBuilderCredentialsDetailed.mockResolvedValue(credentials());
-    mocks.runBuilderAgent.mockRejectedValue(
-      new ActionContractError(
-        "Builder could not find qa@example.com as a member of this Builder space.",
-        {
-          errorCode: "builder_space_membership_required",
-          statusCode: 400,
-        },
+    mocks.runBuilderAgent.mockRejectedValueOnce(
+      Object.assign(
+        new Error("A signed-in caller can only run the agent as themselves"),
+        { builderStatus: 403 },
       ),
     );
 
@@ -4093,13 +4089,33 @@ describe("startWorkspaceAppCreation", () => {
       orgId: "org-123",
     })) as { mode: string; reason: string; message: string };
 
-    expect(result.mode).toBe("builder-unavailable");
-    expect(result.reason).toBe("builder-error");
-    expect(result.message).toContain("member of the connected Builder space");
+    // oracle-change: runs no longer name the requester, so the email-lookup fallback and its membership copy are gone.
+    expect(result).toMatchObject({
+      mode: "builder-unavailable",
+      reason: "builder-rejected",
+      message: expect.stringContaining(
+        "A signed-in caller can only run the agent as themselves",
+      ),
+    });
     expect(result.message).not.toContain("temporary");
     expect(
       mocks.settings.get("dispatch-app-creation-settings:org:org-123"),
     ).toMatchObject({ pendingApps: [] });
+  });
+
+  it("calls a Builder outage temporary", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    mocks.runBuilderAgent.mockRejectedValueOnce(
+      Object.assign(new Error("Service Unavailable"), { builderStatus: 503 }),
+    );
+
+    await expect(create()).resolves.toMatchObject({
+      mode: "builder-unavailable",
+      reason: "builder-error",
+      message:
+        "Builder could not start the app branch. This is usually temporary — try again.",
+    });
   });
 
   it("classifies a disconnected Builder as builder-not-connected with a connect action", async () => {
@@ -4330,104 +4346,33 @@ describe("startWorkspaceAppCreation", () => {
     });
   }
 
-  it.each([
-    [400, "qa@example.test"],
-    [422, "member@example.test"],
-  ])(
-    "starts the branch after an email lookup rejection (%i)",
-    async (builderStatus, userEmail) => {
-      stubHostedRuntime();
-      stubBuilderProjectConfigured();
-      mocks.state.orgRole = "member";
-      mocks.resolveBuilderRequestAuthorization.mockResolvedValueOnce({
-        source: "legacy",
-        userId: "connected-space-user",
-      });
-      mocks.runBuilderAgent.mockRejectedValueOnce(
-        Object.assign(new Error("User not found for the provided email"), {
-          builderStatus,
-        }),
-      );
-      stubBuilderBranchStarted();
+  it("starts the branch for an organization member without naming them to Builder", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    mocks.state.orgRole = "member";
+    stubBuilderBranchStarted();
 
-      const result = await create("onboarding", {
-        userEmail,
-        orgId: "org-123",
-      });
+    const result = await create("onboarding", {
+      userEmail: "member@example.test",
+      orgId: "org-123",
+    });
 
-      expect(result).toMatchObject({ mode: "builder", appId: "onboarding" });
-      expect(mocks.resolveBuilderRequestAuthorization).toHaveBeenCalledWith({
-        requiredScope: "builder:agents:run",
-      });
-      expect(mocks.runBuilderAgent).toHaveBeenCalledTimes(2);
-      expect(mocks.runBuilderAgent).toHaveBeenNthCalledWith(
-        1,
-        expect.objectContaining({ projectId: leakedProjectId, userEmail }),
-      );
-      expect(mocks.runBuilderAgent).toHaveBeenNthCalledWith(
-        2,
+    expect(result).toMatchObject({ mode: "builder", appId: "onboarding" });
+    expect(mocks.runBuilderAgent).toHaveBeenCalledOnce();
+    const run = mocks.runBuilderAgent.mock.calls[0]?.[0];
+    expect(run).toMatchObject({ projectId: leakedProjectId });
+    expect(run).not.toHaveProperty("userEmail");
+    expect(run).not.toHaveProperty("userId");
+    expect(
+      mocks.settings.get("dispatch-app-creation-settings:org:org-123"),
+    ).toMatchObject({
+      pendingApps: [
         expect.objectContaining({
-          projectId: leakedProjectId,
-          userId: "connected-space-user",
+          id: "onboarding",
+          createdBy: "member@example.test",
         }),
-      );
-      expect(mocks.runBuilderAgent.mock.calls[1]?.[0]).not.toHaveProperty(
-        "userEmail",
-      );
-      expect(
-        mocks.settings.get("dispatch-app-creation-settings:org:org-123"),
-      ).toMatchObject({
-        pendingApps: [
-          expect.objectContaining({ id: "onboarding", createdBy: userEmail }),
-        ],
-      });
-    },
-  );
-
-  it("keeps missing workspace actor actionable and releases the reservation", async () => {
-    stubHostedRuntime();
-    stubBuilderProjectConfigured();
-    mocks.resolveBuilderRequestAuthorization.mockResolvedValueOnce({
-      source: "oauth",
+      ],
     });
-    mocks.runBuilderAgent.mockRejectedValueOnce(
-      Object.assign(new Error("User not found for the provided email"), {
-        builderStatus: 400,
-      }),
-    );
-
-    await expect(create()).resolves.toMatchObject({
-      mode: "builder-unavailable",
-      message: expect.stringContaining(
-        "check the connected account and space membership",
-      ),
-    });
-    expect(mocks.runBuilderAgent).toHaveBeenCalledOnce();
-    stubBuilderBranchStarted();
-    await expect(create()).resolves.toMatchObject({ mode: "builder" });
-  });
-
-  it("retains membership guidance when the fallback actor lookup fails", async () => {
-    stubHostedRuntime();
-    stubBuilderProjectConfigured();
-    mocks.resolveBuilderRequestAuthorization.mockRejectedValueOnce(
-      new Error("Unable to look up the workspace actor"),
-    );
-    mocks.runBuilderAgent.mockRejectedValueOnce(
-      Object.assign(new Error("User not found for the provided email"), {
-        builderStatus: 400,
-      }),
-    );
-
-    await expect(create()).resolves.toMatchObject({
-      mode: "builder-unavailable",
-      message: expect.stringContaining(
-        "check the connected account and space membership",
-      ),
-    });
-    expect(mocks.runBuilderAgent).toHaveBeenCalledOnce();
-    stubBuilderBranchStarted();
-    await expect(create()).resolves.toMatchObject({ mode: "builder" });
   });
 
   it("logs why Builder could not start the branch", async () => {

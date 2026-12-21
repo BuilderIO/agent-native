@@ -5344,10 +5344,6 @@ export function createCoreRoutesPlugin(
                 };
               }
 
-              const { resolveBuilderCredential: resolveBuilderCred } =
-                await import("./credential-provider.js");
-              const builderUserId =
-                (await resolveBuilderCred("BUILDER_USER_ID")) || undefined;
               // Server-controlled projectId — don't let clients target arbitrary
               // Builder projects with our private key. When this feature graduates
               // past the hardcoded preview, the projectId will come from
@@ -5361,8 +5357,6 @@ export function createCoreRoutesPlugin(
                     typeof body?.branchName === "string"
                       ? body.branchName
                       : undefined,
-                  userEmail,
-                  userId: builderUserId,
                 });
                 return result;
               } catch (e) {

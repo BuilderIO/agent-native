@@ -314,6 +314,45 @@ describe("CreateAppFlow", () => {
     expect(findButton(container, "Try again")).toBeTruthy();
   });
 
+  it("shows a Builder rejection as an error with no Try again control", async () => {
+    const message =
+      "Builder refused to start the app branch: A signed-in caller can only run the agent as themselves. Retrying will not help; ask a workspace admin to check the workspace's Builder connection and space membership.";
+    startWorkspaceAppCreationResponse.result = {
+      mode: "builder-unavailable",
+      reason: "builder-rejected",
+      message,
+      appId: "release-notes-tracker",
+      projectId: "proj_1",
+    };
+    await renderAndSubmit("Build a release notes tracker");
+
+    await act(async () => {
+      await vi.waitFor(() => expect(container.textContent).toContain(message));
+    });
+    expect(container.textContent).not.toContain("usually temporary");
+    expect(
+      Array.from(container.querySelectorAll("div")).some(
+        (el) =>
+          el.textContent.includes(message) &&
+          el.className.includes("border-destructive"),
+      ),
+    ).toBe(true);
+    expect(() => findButton(container, "Try again")).toThrow();
+  });
+
+  it("asks Builder for a short app id from a long sentence prompt", async () => {
+    await renderAndSubmit(
+      "Build a release notes tracker where team members can draft, review, and publish release notes",
+    );
+
+    const call = fetchSpy.mock.calls.find(([input]) =>
+      String(input).includes("start-workspace-app-creation"),
+    );
+    expect(JSON.parse(String(call?.[1]?.body))).toMatchObject({
+      appId: "release-notes-tracker",
+    });
+  });
+
   it("renders coming-soon messages neutrally with no Builder setup control", async () => {
     startWorkspaceAppCreationResponse.result = {
       mode: "coming-soon",

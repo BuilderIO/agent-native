@@ -18,21 +18,70 @@ export interface ChatFirstAppCreationPromptInput {
   additionalInstructions?: string[];
 }
 
-function slugify(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .replace(/^[^a-z]+/, "")
-    .slice(0, 48);
-}
+const APP_NAME_MAX_WORDS = 4;
+const APP_NAME_MAX_LENGTH = 48;
 
+// Words that frame the request rather than name the app.
+const APP_NAME_FILLER = new Set(
+  "a an the my our your me us we i please can could would you want need like to help build create make generate write set up new app application simple small basic quick".split(
+    " ",
+  ),
+);
+
+// A clause that starts here describes the app; the name is what came before.
+const APP_NAME_CLAUSE_BREAKS = new Set(
+  "where which that who whose when while so because if using via with".split(
+    " ",
+  ),
+);
+
+const APP_NAME_NEVER = new Set(
+  "a an the my our your their app application".split(" "),
+);
+
+const APP_NAME_TRAILING_CONNECTORS = new Set(
+  "for to of and or in on by from at about".split(" "),
+);
+
+/**
+ * Turns a natural-language app request into a short workspace app id: the
+ * first few naming words of its first sentence, cut at a word boundary.
+ * "Build a release notes tracker where team members can draft…" becomes
+ * "release-notes-tracker".
+ */
 export function titleFromChatFirstAppPrompt(prompt: string): string {
-  const cleaned = prompt
-    .replace(/\b(build|create|make|an?|the|app|tool|dashboard)\b/gi, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  return slugify(cleaned || "new-app") || "new-app";
+  const firstSentence = prompt.split(/[.!?\n]/)[0] ?? "";
+  const words = firstSentence
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]+/g, " ")
+    .split(/[\s-]+/)
+    .filter(Boolean);
+
+  const nameWords: string[] = [];
+  for (const word of words) {
+    if (APP_NAME_CLAUSE_BREAKS.has(word)) {
+      if (nameWords.length > 0) break;
+      continue;
+    }
+    if (nameWords.length === 0 && APP_NAME_FILLER.has(word)) continue;
+    if (nameWords.length === 0 && !/^[a-z]/.test(word)) continue;
+    if (APP_NAME_NEVER.has(word)) continue;
+    nameWords.push(word);
+    if (nameWords.length === APP_NAME_MAX_WORDS) break;
+  }
+  let last = nameWords.at(-1);
+  while (last !== undefined && APP_NAME_TRAILING_CONNECTORS.has(last)) {
+    nameWords.pop();
+    last = nameWords.at(-1);
+  }
+
+  let slug = "";
+  for (const word of nameWords) {
+    const next = slug ? `${slug}-${word}` : word;
+    if (next.length > APP_NAME_MAX_LENGTH) break;
+    slug = next;
+  }
+  return slug || "new-app";
 }
 
 export function buildChatFirstAppCreationPrompt(
