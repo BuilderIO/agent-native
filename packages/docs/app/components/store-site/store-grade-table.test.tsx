@@ -3,6 +3,7 @@ import { cleanup, render, within } from "@testing-library/react";
 import { afterEach, assert, expect, it } from "vitest";
 
 import { benchmarkRows } from "../../lib/store-report.server";
+import { methodologyMarkdown } from "./benchmark-methodology";
 import { comparedFiles, standardFor } from "./guides/formats";
 import { alternatives } from "./store-alternatives-data";
 import { guideScore } from "./store-file-results";
@@ -288,6 +289,20 @@ it("can leave user feedback out of the overall grade with one setting", () => {
   expect(rankingNote(rankApps([silent], on), true)).not.toContain("apart from");
   expect(weightsText(true)).toContain("user feedback for 10%");
   expect(weightsText(false)).toContain("doesn’t count toward the overall one");
+});
+
+it("shows user feedback beside the overall grade, not as a share of it", () => {
+  const product = appGrades(app, "PhotoCraft", full, undefined, "reports");
+  const panels = gradePanels({ product, products: [product] });
+  expect(panels.map(({ label }) => label)).toContain("User feedback");
+  const panel = panels.find(({ label }) => label === "Overall")?.panel;
+  const { container } = render(<>{panel}</>);
+  expect(container.textContent).toContain("Development11% of the grade");
+  expect(container.textContent).not.toContain("User feedback");
+  expect(weightsText()).toContain(
+    "User feedback has its own grade and doesn’t count toward the overall one.",
+  );
+  expect(methodologyMarkdown()).not.toMatch(/User feedback · \d+%/);
 });
 
 it("gives no overall score without a measured performance score", () => {
