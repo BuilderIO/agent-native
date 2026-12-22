@@ -110,7 +110,8 @@ it("adds StackEdit to the Typora guide’s rows and scores Typora the same on bo
     grid.rows.map(({ id }) => id).sort(),
   );
   expect(score.app).toBe("StackEdit");
-  expect(score.features).not.toBeNull();
+  // Two open rows could still change the letter, so Features waits.
+  expect(score.features).toBeNull();
   expect(originalScores).toEqual(shared.originalScores);
   expect(shared.rows.map(({ app }) => app)).toEqual(["MarkText", "Zettlr"]);
 });
