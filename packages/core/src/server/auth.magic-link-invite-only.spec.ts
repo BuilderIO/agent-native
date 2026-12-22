@@ -10,6 +10,11 @@ import {
 
 import { resetAppConfigForTests } from "../app-config/index.js";
 
+// On an invite-only workspace Better Auth refuses a stranger's magic link
+// inside verify and answers in JSON. These specs pin the page, the desktop
+// redirect, and the cases that keep JSON. They live outside auth.spec.ts,
+// which imports from templates/, so that they run in the mutation sandbox.
+
 beforeAll(async () => {
   await import("./auth.js");
   vi.resetModules();
