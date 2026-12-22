@@ -255,7 +255,7 @@ function Row({
           value == null ? (
             <span className={plain}>{text}</span>
           ) : (
-            <Grade value={value} />
+            <Grade value={value} standard={Boolean(item.standard)} />
           );
         return (
           <td

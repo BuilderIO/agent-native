@@ -3,15 +3,19 @@ import { cleanup, render, within } from "@testing-library/react";
 import { afterEach, assert, expect, it } from "vitest";
 
 import { benchmarkRows } from "../../lib/store-report.server";
+import { comparedFiles, standardFor } from "./guides/formats";
 import { alternatives } from "./store-alternatives-data";
 import { guideScore } from "./store-file-results";
+import { gradePanels } from "./store-grade-preview";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import {
   appValues,
+  comparesFiles,
   defaults,
   featureScore,
   fitScore,
   gradeColumns,
+  gradesMarkdown,
   missingGrades,
   originalValues,
   overallWeights,
@@ -177,6 +181,66 @@ it("keeps every grade column that applies to the page", () => {
   );
   expect(headers(web)).not.toContain("Compatibility");
   expect(headers(web)).toContain("Overall");
+});
+
+it("gives the original an A for its own file format, without a number", () => {
+  const scores = {
+    features: 80,
+    performance: 90,
+    feedback: 60,
+    development: 100,
+    compares: true,
+  };
+  expect(originalValues(scores).overall).toBeNull();
+  const standard = standardFor("photoshop", "Adobe Photoshop");
+  expect(standard).toBe(
+    "PSD is Photoshop’s own format, so it’s the standard we compare the others with. We didn’t measure it.",
+  );
+  // It counts as 100, and the other grades are still needed.
+  const own = originalValues({ ...scores, standard });
+  expect(own.overall).toBeCloseTo(32 + 20 + 18 + 10 + 6);
+  expect(
+    originalValues({ ...scores, standard, performance: null }).overall,
+  ).toBeNull();
+  expect(gradesMarkdown(own, Array(6).fill(true))).toContain(
+    "- Compatibility · A · Sets the standard. " + standard,
+  );
+
+  const product = originalGrades(
+    "Photoshop",
+    "Photoshop",
+    "",
+    { ...scores, standard },
+    "reports",
+  );
+  const view = render(
+    <GradeTable
+      products={[product]}
+      panels={(item) => gradePanels({ product: item, products: [product] })}
+    />,
+  );
+  const cell = cells(view, "Photoshop").at(
+    gradeColumns.indexOf("Compatibility"),
+  );
+  expect(cell).toContain("ASets the standard");
+  expect(cell).toContain(standard);
+  expect(cell).not.toContain("100");
+});
+
+it("records which files every guide compares", () => {
+  for (const { slug, name } of alternatives) {
+    const applies = comparesFiles(slug);
+    // Code editors compare extensions, and other guides have no files.
+    expect([slug, Boolean(comparedFiles[slug])]).toEqual([slug, applies]);
+    if (!applies) expect(standardFor(slug, name)).toBeUndefined();
+  }
+  expect(standardFor("lightroom", "Adobe Lightroom")).toBeUndefined();
+  expect(standardFor("after-effects", "Adobe After Effects")).toContain(
+    "After Effects’ own format",
+  );
+  expect(standardFor("acrobat", "Adobe Acrobat")).toMatch(
+    /^Adobe created PDF, .* We didn’t measure it\.$/,
+  );
 });
 
 it("can leave user feedback out of the overall grade with one setting", () => {
