@@ -7,6 +7,7 @@ import { docsI18nCatalog } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
+import { alternativesGuide } from "./guides";
 import { alternativeGuide } from "./store-alternative-guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives, alternativesForApp } from "./store-alternatives-data";
@@ -149,9 +150,9 @@ it("keeps app links and visible switching advice in the generated guides", async
   )?.markdown;
   for (const output of [html, markdown]) {
     // oracle-change: Secondary suggestions name the original product in both formats.
-    expect(output?.match(/Users love\b/g)).toHaveLength(3);
-    expect(output?.match(/Users miss\b/g)).toHaveLength(3);
-    expect(output).toContain("All eight reports came from GitHub issues");
+    // oracle-change: Every Compositor report is a bug report, so it has no summary of what people love or miss.
+    expect(output?.match(/Users love\b/g)).toHaveLength(2);
+    expect(output?.match(/Users miss\b/g)).toHaveLength(2);
     expect(output).toContain("Other alternatives to Adobe Photoshop");
     expect(output).toContain("https://www.photopea.com/");
     // oracle-change: Individual times and sources stay in the expanded chart.
@@ -611,16 +612,21 @@ it("gives every English comparison a table and sourced questions that start clos
     const table =
       html.split('aria-label="Grades for each app"')[1]?.split("</table>")[0] ??
       "";
-    expect(table.match(/scope="row"/g)).toHaveLength(1 + page.items.length);
-    for (const column of [
+    expect(table.match(/scope="row"/g)).toHaveLength(
+      1 + page.items.length + (alternativesGuide(slug)?.outside?.length ?? 0),
+    );
+    // oracle-change: A column is left out only while nobody on the page has that grade.
+    const columns = [
       "Overall",
       "Features",
       "Compatibility",
       "Performance",
       "User feedback",
       "Development",
-    ])
-      expect(table).toContain(">" + column + "</th>");
+    ].filter((column) => !table.includes(">" + column + "</th>"));
+    expect(columns).not.toContain("Features");
+    for (const column of columns)
+      expect(html).not.toMatch(new RegExp(" · " + column + " · [A-D] · "));
     expect(html).toContain('id="prices"');
     if (slug === "photoshop") {
       assert.include(html, "If you keep that plan for Lightroom");

@@ -129,11 +129,11 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(code).toContain("ms-vscode.extension-test-runner");
   expect(code).toContain("VS Code (OSS) · Features");
   // oracle-change: Every product has an Overall cell. It reads "Not yet graded" until every category has a grade.
-  for (const name of ["VS Code (OSS)", "Zed"])
-    // oracle-change: The link's name now includes the grade.
-    expect(code).toContain(
-      'aria-label="' + name + ' · Overall · Not yet graded"',
-    );
+  // oracle-change: Compatibility doesn’t apply to Zed, so it now has a grade in every category that does.
+  expect(code).toContain(
+    'aria-label="VS Code (OSS) · Overall · Not yet graded"',
+  );
+  expect(code).toMatch(/aria-label="Zed · Overall · A · /);
   expect(pages.get("claude-code")).toContain(
     'href="/apps/alternatives/conductor/#opencode-vs-t3-code"',
   );

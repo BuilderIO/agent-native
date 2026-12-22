@@ -26,6 +26,7 @@ import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
   communitySample,
   feedbackMarkdown,
+  feedbackMeaning,
   pilotIds,
 } from "../components/store-site/store-community-data";
 import {
@@ -43,11 +44,8 @@ import { isLinuxOnly } from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { storeDownloadHash } from "../components/store-site/store-destination";
 import {
-  activitySummary,
-  development,
-  developmentRule,
+  developmentMarkdown,
   developmentTitle,
-  through,
 } from "../components/store-site/store-development";
 import { sampleFindings } from "../components/store-site/store-editor-timing";
 import {
@@ -546,6 +544,8 @@ export function buildAlternativesPages(
             ? [
                 "## User feedback",
                 "",
+                feedbackMeaning,
+                "",
                 ...feedback.flatMap((item) => [
                   "### " +
                     (item.href ? link(item.name, item.href) : item.name) +
@@ -806,17 +806,9 @@ export function buildAlternativesPages(
                       "",
                     ]
                   : []),
-                "## " + developmentTitle + " · " + through,
+                "## " + developmentTitle,
                 "",
-                ...names.flatMap((name) => {
-                  const project = development(name),
-                    line = activitySummary(name);
-                  return project && line
-                    ? ["- " + link(line, project.url)]
-                    : [];
-                }),
-                "",
-                developmentRule,
+                ...developmentMarkdown(names),
                 "",
                 "## Customization",
                 "",

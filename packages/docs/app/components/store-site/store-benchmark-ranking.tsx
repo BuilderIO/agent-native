@@ -248,10 +248,7 @@ export function Ranking({
               {r.values.map((value, i) => (
                 <span key={i} className="hidden text-end lg:block">
                   {value != null ? (
-                    <Grade
-                      value={value}
-                      grade={i === 3 ? r.project?.grade : undefined}
-                    />
+                    <Grade value={value} />
                   ) : i === 2 && r.reading ? (
                     <span className={fine}>{text.observations}</span>
                   ) : (
