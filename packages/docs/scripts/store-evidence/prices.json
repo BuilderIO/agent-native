@@ -583,5 +583,20 @@
     "label": "Free",
     "note": "Free on your own server. Hosting by the Vikunja team starts at €4 a month.",
     "url": "https://vikunja.io/pricing/"
+  },
+  "LibreOffice Writer": {
+    "label": "Free",
+    "note": "Free and open source, with the full LibreOffice suite included.",
+    "url": "https://www.libreoffice.org/download/download-libreoffice/"
+  },
+  "ONLYOFFICE Document Editor": {
+    "label": "Free",
+    "note": "The desktop editors are free and open source. Hosting live editing on your own server may cost extra.",
+    "url": "https://www.onlyoffice.com/desktop.aspx"
+  },
+  "GenOffice Docs": {
+    "label": "Free",
+    "note": "Free and open source. The AI assistant uses your own key or a model on your computer.",
+    "url": "https://github.com/genspark-ai/genoffice"
   }
 }

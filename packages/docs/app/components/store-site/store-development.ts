@@ -57,14 +57,13 @@ function activity(name: string) {
   if (stats.mirror) return;
   if (stats.commits.length !== months.length)
     throw new Error("Incomplete activity for " + project.repo);
-  // Leave out the months before the code existed. An imported project can have
-  // changes that are older than its repository.
-  const created = months.findIndex(
-    (month) => month >= stats.created.slice(0, 7),
-  );
-  const changed = stats.commits.findIndex(Boolean);
-  const start = Math.min(...[created, changed].filter((i) => i >= 0));
-  if (!Number.isFinite(start)) return;
+  // Leave out the months before the code existed. A new project starts at its
+  // first change, because its repository can be made before any code is in it.
+  const start =
+    stats.created.slice(0, 7) < firstMonth
+      ? 0
+      : stats.commits.findIndex(Boolean);
+  if (start < 0) return;
   return {
     start,
     labels: months.slice(start).map((month) => monthLabel(month, "short")),

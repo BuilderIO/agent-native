@@ -11,9 +11,13 @@ export const arc: GuideData = {
       {
         id: "your-arc-spaces-imported",
         name: "Your Arc spaces, imported",
-        values: ["unknown", "verified", "unknown"],
+        values: ["unknown", "verified", "missing"],
         note: "We didn’t find a way to import from Arc in Brave. Arc: this was about leaving Arc, so it doesn’t apply.",
-        sources: ["", "https://zen-browser.app/release-notes/", ""],
+        sources: [
+          "",
+          "https://zen-browser.app/release-notes/",
+          "https://github.com/brave/brave-core/blob/master/chromium_src/chrome/browser/importer/importer_list.cc",
+        ],
       },
       {
         id: "a-space-for-each-project",
@@ -21,7 +25,7 @@ export const arc: GuideData = {
         values: ["verified", "verified", "partial"],
         note: "Brave: Named tab groups.",
         sources: [
-          "https://resources.arc.net/hc/en-us/articles/22513842649623-Arc-for-Windows-2023-2026-Release-Notes",
+          "https://resources.arc.net/hc/en-us/articles/44413129117591-Move-from-Arc-to-Dia",
           "https://docs.zen-browser.app/user-manual/workspaces",
           "https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md",
         ],
@@ -33,7 +37,7 @@ export const arc: GuideData = {
         values: ["verified", "verified", "partial"],
         note: "Brave: Containers are still arriving, or use a second profile window.",
         sources: [
-          "https://resources.arc.net/hc/en-us/articles/22513842649623-Arc-for-Windows-2023-2026-Release-Notes",
+          "https://resources.arc.net/hc/en-us/articles/44413129117591-Move-from-Arc-to-Dia",
           "https://docs.zen-browser.app/user-manual/workspaces",
           "https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md",
         ],
@@ -45,7 +49,7 @@ export const arc: GuideData = {
         values: ["verified", "verified", "partial"],
         note: "Brave: Tab groups.",
         sources: [
-          "",
+          "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
           "https://zen-browser.app/release-notes/",
           "https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md",
         ],
@@ -69,7 +73,7 @@ export const arc: GuideData = {
         values: ["verified", "verified", "unknown"],
         note: "Zen: It’s called Glance. We didn’t find a link preview in Brave.",
         sources: [
-          "https://resources.arc.net/hc/en-us/articles/22513842649623-Arc-for-Windows-2023-2026-Release-Notes",
+          "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
           "https://docs.zen-browser.app/user-manual/glance",
           "",
         ],
@@ -79,7 +83,11 @@ export const arc: GuideData = {
         id: "links-that-open-in-the-right-space",
         name: "Links that open in the right space",
         values: ["verified", "verified", "missing"],
-        sources: ["", "https://zen-browser.app/release-notes/", ""],
+        sources: [
+          "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
+          "https://zen-browser.app/release-notes/",
+          "",
+        ],
         note: "",
       },
       {
@@ -88,7 +96,7 @@ export const arc: GuideData = {
         values: ["verified", "verified", "partial"],
         note: "Zen: It’s also called Boosts. Brave: with an extension.",
         sources: [
-          "",
+          "https://www.engadget.com/the-arc-internet-browser-lets-you-customize-or-vandalize-any-website-130010555.html",
           "https://zen-browser.app/release-notes/",
           "https://brave.com/compare/chrome-vs-brave/",
         ],
@@ -99,7 +107,7 @@ export const arc: GuideData = {
         values: ["verified", "missing", "verified"],
         note: "Zen: It uses Firefox add-ons.",
         sources: [
-          "",
+          "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
           "https://docs.zen-browser.app/faq",
           "https://brave.com/compare/chrome-vs-brave/",
         ],
@@ -107,7 +115,7 @@ export const arc: GuideData = {
       {
         id: "netflix-and-other-protected-video",
         name: "Netflix and other protected video",
-        values: ["verified", "missing", "verified"],
+        values: ["unknown", "missing", "verified"],
         note: "Zen: Not on Mac or Windows in the current release. Brave: It asks once.",
         sources: [
           "",
@@ -121,7 +129,7 @@ export const arc: GuideData = {
         name: "iPhone and Android app",
         values: ["verified", "missing", "verified"],
         sources: [
-          "",
+          "https://resources.arc.net/hc/en-us/articles/25482329571479-Arc-for-iOS-Android-Arc-Search",
           "https://docs.zen-browser.app/faq",
           "https://brave.com/compare/chrome-vs-brave/",
         ],
@@ -130,10 +138,14 @@ export const arc: GuideData = {
       {
         id: "pinned-tabs-that-stay-put",
         name: "Pinned tabs that stay put",
-        values: ["verified", "verified", "verified"],
-        sources: ["", "https://zen-browser.app/release-notes/", ""],
+        values: ["verified", "verified", "partial"],
+        sources: [
+          "https://resources.arc.net/hc/en-us/articles/44413129117591-Move-from-Arc-to-Dia",
+          "https://zen-browser.app/release-notes/",
+          "https://github.com/brave/brave-core/pull/41994",
+        ],
         tested: [1],
-        note: "",
+        note: "Brave: The close shortcut also closes a pinned tab. A change is on the way.",
       },
       {
         id: "two-pages-side-by-side",
@@ -141,7 +153,7 @@ export const arc: GuideData = {
         values: ["verified", "verified", "verified"],
         note: "Zen: up to four.",
         sources: [
-          "https://resources.arc.net/hc/en-us/articles/22513842649623-Arc-for-Windows-2023-2026-Release-Notes",
+          "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
           "https://docs.zen-browser.app/user-manual/split-view",
           "https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md",
         ],

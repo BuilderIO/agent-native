@@ -180,8 +180,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   );
   // oracle-change: The native Photoshop and Figma studies supply individual
   // task readings for Compositor and Store OpenPencil, without a speed grade.
+  // oracle-change: The Word guide now compares five apps. The old save timing covered two of them
+  // and one checked task, below our three-task minimum, so WordCraft waits for a full test.
   const readings: Record<string, { task: string; time: string }> = {
-    wordcraft: { task: "Save the edited DOCX", time: "238.64 ms" },
     openpencil: { task: "Move the rectangle 10 units right", time: "55.22 ms" },
   };
   // oracle-change: PhotoCraft is graded on four tasks. Compositor ran two of them, so it has no grade.
@@ -197,6 +198,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     "code-server",
     "gridcraft",
     "deckcraft",
+    "wordcraft",
     ...Object.keys(readings),
   ];
   for (const id of held) {

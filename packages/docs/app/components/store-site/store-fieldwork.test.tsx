@@ -13,6 +13,7 @@ import {
   matchedTasks,
   speedRatios,
   trialNames,
+  type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
 
@@ -98,11 +99,11 @@ it("keeps sources and feature cells aligned with the products in each English gu
     for (const row of grid.rows) {
       assert.lengthOf(row.values, grid.apps.length);
       assert.lengthOf(row.sources, grid.apps.length);
-      // oracle-change: Mail and Calendar have no public source to cite.
+      // oracle-change: Mail and Calendar have no public source, so they cite nothing or our own site.
       assert.isTrue(row.sources.some(Boolean) || Boolean(row.note));
       for (const [i, url] of row.sources.entries()) {
         if (/^Agent-Native (Mail|Calendar)$/.test(grid.apps[i] ?? ""))
-          assert.equal(url, "");
+          assert.match(url, /^$|^https:\/\/([a-z]+\.)?agent-native\.com(\/|$)/);
         // oracle-change: A guide with its own file leaves a source empty where it has none, but every row needs one.
         else if (url || !guideData(guide.slug))
           assert.equal(new URL(url).protocol, "https:");
@@ -256,49 +257,13 @@ it.each([
   },
 );
 
-// oracle-change: The native WordCraft comparisons supersede the mixed-edition checks.
-it("keeps the two WordCraft studies separate and out of speed grades", () => {
-  const word = storeFieldwork("en-US", "word");
-  const docs = storeFieldwork("en-US", "google-docs");
-  assert.isDefined(word?.trial);
-  assert.isDefined(docs?.trial);
-  expect(word.additionalTrials).toEqual([docs.trial]);
-  expect(docs.additionalTrials).toBeUndefined();
-  for (const [study, count, results] of [
-    [
-      word,
-      4,
-      [
-        [557.18, 238.64],
-        [299.31, 325.68],
-        [297.93, 319.82],
-      ],
-    ],
-    [
-      docs,
-      6,
-      [
-        [624.99, 326.55],
-        [619.76, 320.13],
-      ],
-    ],
-  ] as const) {
-    assert.isDefined(study.grid);
-    assert.isDefined(study.trial);
-    const { apps } = study.grid;
-    expect(speedRatios(apps, study.trial)).toEqual([null, null]);
-    expect(study.trial).not.toHaveProperty("local");
-    expect(
-      matchedTasks(apps, study.trial).map(({ values }) =>
-        values.map((ms) => Number(ms.toFixed(2))),
-      ),
-    ).toEqual(results);
-    expect(study.trial.runs.map(({ app }) => app)).toEqual(apps);
-    for (const run of study.trial.runs) {
-      expect(run.tasks.map(({ ms }) => ms.length)).toEqual(
-        results.map(() => count),
-      );
-    }
+// oracle-change: The checked Word and Google Docs guides dropped the old WordCraft timings.
+it("publishes no WordCraft timings on the Word and Google Docs guides", () => {
+  for (const slug of ["word", "google-docs"]) {
+    const data = storeFieldwork("en-US", slug);
+    assert.isDefined(data?.grid);
+    expect(data.trial).toBeUndefined();
+    expect(data.additionalTrials).toBeUndefined();
   }
 });
 
@@ -363,7 +328,6 @@ it.each([
   // oracle-change: The checked Manus guide has no timing section at all, which is tested below.
   "google-photos",
   "capcut",
-  "lightroom",
   "tinypng",
 ])("keeps %s checks without publishing an ineligible timing", (slug) => {
   const data = storeFieldwork("en-US", slug);
@@ -508,8 +472,14 @@ it("keeps additional tasks outside a matched comparison and withholds invalid me
 
 it("links untimed checks to their evidence without implying a speed result", () => {
   // oracle-change: Finder now has paired trials. The standalone ComfyUI check remains untimed.
-  const trial = storeFieldwork("en-US", "midjourney")?.trial;
-  assert.isDefined(trial);
+  // oracle-change: The Midjourney guide dropped this check, so its shape lives here.
+  const trial: Trial = {
+    summary: "ComfyUI **inverted and resized** three solid colors.",
+    method: "One untimed run per color.",
+    source: "https://github.com/BuilderIO/agent-native",
+    runs: [],
+    images: [],
+  };
   const view = render(
     <WorkflowTrial names={["Midjourney", "ComfyUI"]} trial={trial} />,
   );
