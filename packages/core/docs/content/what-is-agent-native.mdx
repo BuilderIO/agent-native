@@ -1,36 +1,86 @@
 ---
 title: "What is Agent-Native?"
-description: "What Agent-Native is, why agents need UIs, how its shared action architecture works, and when to use it."
+description: "Free, open-source code for building web apps that people and AI agents can use and change together. What you can make, who it's for, and when to use a mod instead."
 ---
 
 # What is Agent-Native?
 
-Agent-Native is an open-source TypeScript framework for building autonomous
-agents with intuitive UIs. You define each capability once as an
-[action](/docs/actions-overview)—a typed function the agent uses as a tool and
-the UI calls from code.
+The Agent-Native framework is free, open-source code for building web apps that
+people and AI agents can use and change together.
 
-## Why build agents with UIs
+An **agent** is an AI that can do things, not only answer questions. In an
+Agent-Native app you can do a task by clicking, or ask the app's agent in a chat
+to do it. Both work on the same information.
 
-Coding agents can make a text box seem like enough. But the text box is only
-one part of their working environment. The codebase provides context, tools
-give them clear ways to act, and files, tests, and previews make the results
-visible.
+## What you'd make with it {#what-youd-make}
 
-Most knowledge work does not come with that structure. In a blank text box,
-people have to guess what the agent can do, what context it has, and what they
-should ask.
+You make your own web app. You decide what it keeps track of and what its
+screens look like. It could be a tracker for support requests, a booking list
+for a small studio, or a private dashboard for your team.
 
-A UI provides what the text box is missing. It makes the agent's capabilities
-visible, brings context and workflows into the experience, and lets people see
-and shape the work as it develops.
+A new app already has sign-in, a chat with an agent, and a place to keep its
+information. You add the rest.
 
-Agent-Native lets you build agents this way. The UI gives people clear starting
-points without reducing the agent to a fixed workflow. Because the agent and UI
-use the same capabilities, people can delegate work to the agent, inspect or
-change it in the UI, and move between the two without losing progress.
+## An example from start to finish {#example}
 
-## How Agent-Native works
+Say your team needs one place to track support requests.
+
+1. **Create the app.** You paste one prompt into a coding agent such as Claude
+   Code, Codex, or Cursor. It sets up a starter app on your computer. See
+   [Create an App with an AI Agent](/docs/create-with-an-agent).
+2. **Say what you want.** For example: "Add a page of support requests. Each one
+   has a title, a status, and an owner. Let people and the app's agent add and
+   assign them." Your coding agent writes the code.
+3. **Try it.** Open the app in your browser, add a request, and give it to
+   someone. If something is off, tell your coding agent what to change.
+4. **Ask the app's agent.** Connect an AI model, then type "Give the newest
+   request to Sam" in the app's chat. The agent does the same thing your button
+   does, and you can check the result on the page.
+5. **Put it online.** Until now the app runs only on your computer. To let
+   teammates sign in, you [deploy it](/docs/deploy-an-app). That needs a
+   database and a hosting service.
+
+The code is a folder you keep, so you can change the app later. The framework is
+free. AI model use and hosting can cost money.
+
+## Framework or mod? {#framework-or-mod}
+
+- **To use a ready-made app,** get one from the Store.
+- **To change an app that already exists,** use a mod. A mod is a change to an
+  app, such as a new look or an extra control.
+  [Browse mods](/apps/mods/).
+- **To build your own app,** use this framework.
+
+Four Store apps are built on the framework: Mail, Calendar, Clips, and Design.
+The others are existing open-source projects that agents can mod. Clips and
+Design are open source, so you can read their code. The new Mail and Calendar
+are early builds we host, and their code isn't public.
+
+## Who it's for {#when-should-you-use-agent-native}
+
+Agent-Native suits you when:
+
+- You want an app that fits how you work.
+- You want an agent to do real work in it, and you want to see, fix, and approve
+  what it does.
+- You write code, or you're willing to run a few commands while a coding agent
+  writes it for you. To install nothing, see
+  [Build in the cloud](/docs/getting-started?tab=cloud), where Builder.io hosts
+  the workspace.
+
+Pick something else when:
+
+- You only need one answer or one piece of text. Ask an AI chat.
+- The same fixed steps run every time. An ordinary automation is simpler.
+- An app you already use only needs a change. Use a mod.
+
+## Why an app needs both screens and an agent {#why-build-agents-with-uis}
+
+A chat box alone makes you guess what the agent can do and what it can see.
+Screens show you both. You can start a task with a click, hand it to the agent,
+then check or change the result yourself without losing your place.
+
+## How it works {#how-agent-native-works}
 
 <Video
   src="https://cdn.builder.io/o/assets%2Fc5b47d20f6a943e485717e5895739988%2Fc88d506c160142ae9b8618616ceedcea%2Fcompressed?apiKey=c5b47d20f6a943e485717e5895739988&token=c88d506c160142ae9b8618616ceedcea&alt=media&optimized=true"
@@ -39,62 +89,40 @@ change it in the UI, and move between the two without losing progress.
   caption="Watch a four-minute introduction to Agent-Native architecture."
 />
 
-Agent-Native connects the agent and UI through three shared foundations:
+The screens and the agent share three things:
 
-- **[Shared actions](/docs/actions-overview).** You define each capability once.
-  The agent calls it as a tool, and the UI calls it from code. Both paths use
-  the same validation, permissions, and implementation.
-- **[Shared data](/docs/server-database).** Actions read and update the same
-  data, so work done by the agent appears in the UI, and work done in the UI is
-  available to the agent.
-- **[Shared application state](/docs/context-awareness).** Application state
-  describes what is happening in the UI, such as the current page, selected
-  record, or active view. Agent-Native gives the relevant state to the agent as
-  context, so it understands what the person is working with.
+- **[Actions](/docs/actions-overview).** An action is one thing the app can do,
+  such as assigning a request. A developer or coding agent writes it once. Your
+  button and the agent both use it, with the same checks.
+- **[Data](/docs/server-database).** Both read and change the same database, so
+  neither one works from a separate copy.
+- **[Screen context](/docs/context-awareness).** The app can tell the agent
+  which page or item you're looking at, so "assign this one" makes sense.
 
-The agent does not click through the UI. It works through the same action layer
-as the UI.
-
-For example, a person can assign a support ticket through the UI or ask the
-agent to do it. Both paths run the same action and update the same ticket. The
-person can inspect or change the result in the UI, then let the agent continue
-from there.
-
-## When should you use Agent-Native?
-
-Agent-Native is a good fit when:
-
-- The agent should do real work, not only answer questions.
-- People need a UI to see what the agent can do and to inspect, edit, approve,
-  or share its work.
-- People should be able to move between the agent and UI without losing
-  progress or context.
-
-If you only need a single generated response, call a model directly. If the work
-follows a fixed, predictable sequence, ordinary application logic or automation
-is simpler. Use Agent-Native when the agent and UI both need an ongoing role in
-the same work.
+The agent doesn't click around your screens. It uses the actions directly.
 
 ## Next steps
 
 <Cards>
 
+### [Create an App with an AI Agent](/docs/create-with-an-agent)
+
+Paste one prompt and get a running app.
+
 ### [Getting Started](/docs/getting-started)
 
-Create an agent with a UI and call the same action from the agent and UI.
+Create the app yourself and write your first page.
 
 ### [Key Concepts](/docs/key-concepts)
 
-Learn how actions, SQL data, application context, access, and live sync fit
-together.
+The ideas a developer needs, in one map.
 
 ### [Agent Surfaces](/docs/agent-surfaces)
 
-See how agents work through a UI, chat, automation, or another agent.
+Work with agents through screens, chat, automation, or another agent.
 
 ### [Templates](/docs/cloneable-saas)
 
-Start from a complete open-source agent with a UI instead of starting from
-scratch.
+Start from a complete open-source app.
 
 </Cards>
