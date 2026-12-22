@@ -45,12 +45,33 @@ const graphvizOnlineFeedback: Feedback = {
   href: "graphviz-online.md",
 };
 
+const stackEditFeedback: Feedback = {
+  name: "StackEdit",
+  period: "2013–2026",
+  sources: [
+    {
+      label: "GitHub",
+      counts: [1, 0, 8],
+    },
+    {
+      label: "Hacker News",
+      counts: [21, 6, 4],
+    },
+    { label: "DEV Community", counts: [1, 0, 0] },
+    { label: "Bear Blog", counts: [1, 0, 0] },
+  ],
+  takeaway:
+    "Readers liked **live Markdown previews**, math support and saving work to Drive or GitHub. In one early report, following a link to a heading scrolled both the editor and the preview to that section. **Mobile editing** and sync occasionally disrupted typing. GitHub issues overrepresent bugs in this mixed sample.",
+  href: "stackedit.md",
+};
+
 const drawDBFeedback: Feedback = {
   name: "drawDB",
   period: "2024–2026",
   sources: [
     { label: "GitHub", counts: [0, 0, 21] },
     { label: "Hacker News", counts: [0, 2, 6] },
+    { label: "Huluohu", counts: [0, 1, 0] },
   ],
   takeaway:
     "One developer imported all the **SQLite tables** but saw none of the views. Others hit errors with primary keys or PostgreSQL defaults. Most reports came from the issue tracker, so they tell us little about how often imports succeed.",
@@ -802,6 +823,7 @@ const reports: Partial<Record<string, Report>> = {
             label: "Hacker News",
             counts: [15, 5, 4],
           },
+          { label: "TrustRadius", counts: [11, 7, 1] },
         ],
         takeaway:
           "Teams used **funnels and cohorts** to explore how people used a product. Some struggled to build the right chart or found the jump in price steep when they outgrew the free plan.",
@@ -5401,23 +5423,7 @@ const reports: Partial<Record<string, Report>> = {
           "People who tried **self-hosting** valued control of their data and access across devices. Some struggled with disconnects or maintenance. GitHub issues account for 19 of 26 reports and include desktop launch failures and lost edits.",
         href: "appflowy.md",
       },
-      {
-        name: "StackEdit",
-        period: "2013–2026",
-        sources: [
-          {
-            label: "GitHub",
-            counts: [1, 0, 8],
-          },
-          {
-            label: "Hacker News",
-            counts: [20, 6, 4],
-          },
-        ],
-        takeaway:
-          "Readers liked **live Markdown previews**, math support and saving work to Drive or GitHub. In one early report, following a link to a heading scrolled both the editor and the preview to that section. **Mobile editing** and sync occasionally disrupted typing. GitHub issues overrepresent bugs in this mixed sample.",
-        href: "stackedit.md",
-      },
+      stackEditFeedback,
     ],
   },
   omnigraffle: {
@@ -8011,23 +8017,7 @@ const reports: Partial<Record<string, Report>> = {
           "Users liked **in-place Markdown rendering** and editing ordinary files in synced folders. Criticism was scattered, with individual reports of **long-document glitches**, limited file organization and difficulty editing together.",
         href: "typora.md",
       },
-      {
-        name: "StackEdit",
-        period: "2013–2026",
-        sources: [
-          {
-            label: "GitHub",
-            counts: [1, 0, 8],
-          },
-          {
-            label: "Hacker News",
-            counts: [20, 6, 4],
-          },
-        ],
-        takeaway:
-          "Readers liked **live Markdown previews**, math support and saving work to Drive or GitHub. In one early report, following a link to a heading scrolled both the editor and the preview to that section. **Mobile editing** and sync occasionally disrupted typing. GitHub issues overrepresent bugs in this mixed sample.",
-        href: "stackedit.md",
-      },
+      stackEditFeedback,
     ],
   },
   warp: {
