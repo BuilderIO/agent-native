@@ -90,7 +90,7 @@ export const photocraft: AppGuide = {
   tradeoff:
     "Curves, masks and blend modes cover most everyday color work. **Automation is where the switch gets harder.** Photoshop plug-ins won’t load, and an action can stop partway through if it calls a command PhotoCraft doesn’t support. If you mostly open a photo, adjust it and export it, you may never run into either. If your week depends on a retouching panel or a batch action, check that first.",
   takeaway:
-    "**Switch if you mostly edit photos.** Color work, layers, masks and type all feel familiar, files open quickly and there’s no subscription. It’s also a good second editor for opening and fixing PSDs. PhotoCraft is still in early alpha, so keep backups.\n\n**Stay with Photoshop if you depend on clean cutouts, Generative Fill or warped Smart Objects.** PhotoCraft leaves background around fur and feathers, has no Generative Fill, and can flatten a warped mockup when you swap the picture inside. A free editor gets expensive quickly if you have to redo that work by hand.",
+    "**Switch if you mostly edit photos.** Color work, layers, masks and type all feel familiar, files open quickly and there’s no subscription. It’s also a good second editor for opening and fixing PSDs. PhotoCraft is still in early alpha, so keep backups.\n\n**Stay with Photoshop if you depend on clean cutouts, Generative Fill or warped Smart Objects.** PhotoCraft leaves background around fur and feathers, has no Generative Fill of its own, and can flatten a warped mockup when you swap the picture inside. A free editor gets expensive quickly if you have to redo that work by hand.",
   method: [
     [
       "Performance covers opening, saving and exporting one 340 MB PSD, plus a blur on a separate 4K PNG, all in the Mac apps on one M4 Max. We take the median of at least three runs per task. The apps ran one after another, not in alternating rounds.",
@@ -147,7 +147,7 @@ export const photocraft: AppGuide = {
             {
               label: "Photoshop",
               src: "/store-preview/guides/photocraft/photoshop-brush.webp",
-              alt: "Three smooth, looping brush strokes above a soft wave in Photoshop",
+              alt: "A smooth stroke with three loops above a soft wave in Photoshop",
               width: 2000,
               height: 1250,
             },
@@ -180,7 +180,7 @@ export const photocraft: AppGuide = {
       blocks: [
         {
           text: [
-            "This is the feature we’d miss most. Photoshop’s one click separates the owl from the trees and keeps the wispy feathers. **PhotoCraft leaves much of the background attached.** Drawing a box around the owl helps, but you’d still have to erase what’s behind the head and between the ears. For hair, fur or a stack of product photos, expect to paint the mask by hand.",
+            "This is the feature we’d miss most. Photoshop’s one click separates the owl from the background and keeps the wispy feathers. **PhotoCraft leaves much of it attached.** Drawing a box around the owl helps, but you’d still have to erase what’s behind the head and between the ears. For hair, fur or feathers, expect to paint the mask by hand.",
           ],
         },
         {
@@ -294,12 +294,17 @@ export const photocraft: AppGuide = {
         },
         {
           text: [
-            "PhotoCraft has no Generative Fill, so you can’t type a prompt to add an object or extend a scene. The ",
+            "PhotoCraft has no Generative Fill of its own, so you can’t type a prompt to add an object or extend a scene. The ",
             {
               text: "request for it",
               href: "https://github.com/storytold/photocraft/issues/41",
             },
-            " was still open in December 2026.",
+            " was still open in December 2026. ",
+            {
+              text: "OpenFill",
+              href: "https://github.com/beckettharriman/openfill",
+            },
+            ", a free add-on in beta, does both on a recent graphics card or an Apple silicon Mac. We haven’t tried it, and its notes only list PhotoCraft versions up to 0.23.",
           ],
         },
       ],
@@ -326,7 +331,7 @@ export const photocraft: AppGuide = {
   studies: {
     "color-adjustments": {
       heading: "Color adjustments",
-      body: "Hiding a single Hue/Saturation layer turns the gold clouds in this Hubble photograph turquoise. The two results are hard to tell apart by eye. Check Hue/Saturation layers when you open an existing PSD, because they can look different in PhotoCraft.",
+      body: "Hiding a single Hue/Saturation layer turns the gold clouds in this Hubble photograph turquoise. The two results are hard to tell apart by eye. In another test file, though, a Hue/Saturation layer came out noticeably different, so check those layers when you open an existing PSD.",
       images: [
         {
           label: "Original",

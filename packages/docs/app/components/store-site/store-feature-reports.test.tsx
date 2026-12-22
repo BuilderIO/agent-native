@@ -9,6 +9,7 @@ import readable from "../../../scripts/store-evidence/editors/readable/trials.js
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import designImports from "../../../scripts/store-evidence/fig-import/results.json";
 import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
+import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { feedbackFor, pilotIds } from "./store-community-data";
 import { TimingChart, BoardSamples } from "./store-editor-timing";
@@ -19,7 +20,8 @@ afterEach(cleanup);
 it.each(["vs-code", "miro"])(
   "keeps the %s comparison aligned with its sources",
   (slug) => {
-    const report = groupReport(slug);
+    // oracle-change: The VS Code guide now keeps its table in its own file.
+    const report = guideData(slug)?.grid ?? groupReport(slug);
     const guide = alternatives.find((x) => x.slug === slug);
     ok(report);
     ok(guide);
@@ -183,6 +185,19 @@ it("counts bug reports and support posts apart from user feedback", async () => 
       { label: "Hacker News", counts: [40, 0, 0], graded: false },
     ]).score,
   ).toBeNull();
+});
+
+it("names phone app reviews for what they are and holds unchecked letters", async () => {
+  const { currentReports, feedbackSummary, benchmarkFeedback } =
+    await import("./store-community-data");
+  const reports = (name: string) => currentReports({ name, sources: [] });
+  expect(feedbackSummary(reports("Google Sheets")).plus).toBe(
+    "plus 57 App Store reviews of the iPhone and iPad app, which we don’t score",
+  );
+  expect(benchmarkFeedback(reports("Google Sheets").sources).score).toBe(48);
+  const held = reports("Photoshop");
+  expect(benchmarkFeedback(held.sources).score).toBeNull();
+  expect(feedbackSummary(held).counts).toBeDefined();
 });
 
 it("links the feedback method once, below the last product", async () => {
@@ -405,31 +420,18 @@ it("distinguishes the tested button handoff from full design system support", as
       id === "libraries" ? "partial" : "missing",
     ]);
   }
-  const editors = groupReport("vs-code");
+  // oracle-change: The checked VS Code guide compares VS Code (OSS) and Zed, and no longer Lapce or CodeEdit.
+  const editors = guideData("vs-code")?.grid;
   ok(editors);
-
-  const lapce = editors.apps.indexOf("Lapce");
-  expect(
-    editors.rows.find((row) => row.id === "debugging")?.values[lapce],
-  ).toBe("partial");
-  // oracle-change: Lapce supports inline completions via a catalog plugin. CodeEdit’s debug console only shows task output.
-  expect(
-    editors.rows.find((row) => row.id === "ai-assistance")?.values[lapce],
-  ).toBe("partial");
-  const codeEdit = editors.apps.indexOf("CodeEdit");
-  for (const id of [
-    "debugging",
-    "live-collaboration",
-    "ai-assistance",
-    "vim-controls",
-    "remote-development",
-  ])
-    expect(editors.rows.find((row) => row.id === id)?.values[codeEdit]).toBe(
-      "missing",
-    );
-  expect(
-    editors.rows.find((row) => row.id === "live-collaboration")?.values[lapce],
-  ).toBe("missing");
+  expect(editors.apps).toEqual(["VS Code", "VS Code (OSS)", "Zed"]);
+  for (const [id, values] of [
+    ["vscode-extensions", ["verified", "partial", "missing"]],
+    ["panels", ["verified", "verified", "missing"]],
+    ["notebooks", ["verified", "verified", "partial"]],
+    ["merge", ["verified", "verified", "partial"]],
+    ["browser", ["verified", "verified", "missing"]],
+  ] as const)
+    expect(editors.rows.find((row) => row.id === id)?.values).toEqual(values);
   expect(
     groupReport("miro")?.rows.find((row) => row.id === "sticky-notes")
       ?.values[1],
@@ -553,7 +555,8 @@ it("links the tested Office files and distinguishes saved content from visible t
     .split(/\r?\n/)
     .slice(1);
   expect(rows).toHaveLength(60);
-  for (const ext of ["xlsx", "docx", "pptx"]) {
+  // oracle-change: The Excel page no longer shows the workbook checks, which used made-up files.
+  for (const ext of ["docx", "pptx"]) {
     const cases = rows.filter((r) => r.includes("." + ext + ","));
     expect(cases).toHaveLength(20);
     expect(cases.every((r) => r.includes(",pass,pass,pass,"))).toBe(true);
@@ -583,12 +586,10 @@ it("links the tested Office files and distinguishes saved content from visible t
     ).toBe("PK");
   }
   expect(view.getAllByAltText(/boxes instead of 東京/)).toHaveLength(2);
-  expect(view.getByText("586")).toBeTruthy();
   view.rerender(<OfficeFiles slug="excel" />);
-  expect(view.getByRole("img").getAttribute("alt")).toContain("X13");
+  expect(view.container.innerHTML).toBe("");
   view.rerender(<OfficeFiles slug="word" />);
   expect(view.getByRole("img").getAttribute("alt")).toContain("W10");
-  expect(view.queryByText("586")).toBeNull();
 });
 
 it("keeps the readable-text claim within every paired observation interval", () => {

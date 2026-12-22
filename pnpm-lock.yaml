@@ -5152,9 +5152,6 @@ importers:
       isbot:
         specifier: ^5
         version: 5.1.44
-      node-pty:
-        specifier: ^1.1.0
-        version: 1.1.0
       react:
         specifier: 19.2.7
         version: 19.2.7
@@ -5342,6 +5339,10 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.13.2)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@20.12.0)(jsdom@30.1.2(@noble/hashes@2.4.0)(canvas@3.2.3))(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.1)(tsx@4.21.0)(yaml@2.9.0))
+    optionalDependencies:
+      node-pty:
+        specifier: ^1.1.0
+        version: 1.1.0
 
   templates/clips:
     dependencies:

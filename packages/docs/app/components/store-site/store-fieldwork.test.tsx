@@ -3,20 +3,56 @@ import { render, cleanup, within } from "@testing-library/react";
 import { afterEach, assert, it, expect } from "vitest";
 
 import { storeFieldwork } from "../../lib/store-fieldwork.server";
+import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
 import {
   matchedTasks,
   speedRatios,
   trialNames,
+  type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
 afterEach(cleanup);
+
+const terminalTrial: Trial = {
+  unranked: true,
+  summary: "All eight copies contained exactly the three lines we wanted.",
+  method: "Four pairs per task.",
+  source: "dev/terminal.md",
+  images: [],
+  runs: [
+    {
+      app: "Warp",
+      tasks: [
+        {
+          task: "Find an offscreen line",
+          ms: [326.873, 325.358, 314.895, 346.012],
+        },
+        {
+          task: "Copy earlier output",
+          ms: [122.637, 122.357, 128.824, 123.52],
+        },
+      ],
+    },
+    {
+      app: "Ghostty",
+      tasks: [
+        {
+          task: "Find an offscreen line",
+          ms: [322.221, 321.277, 322.286, 318.256],
+        },
+        {
+          task: "Copy earlier output",
+          ms: [180.524, 166.05, 168.607, 169.62],
+        },
+      ],
+    },
+  ],
+};
 it("gives an app with only bug reports no bar and no grade", () => {
-  const item = storeFieldwork("en-US", "finder")?.feedback?.find(
-    ({ name }) => name === "RustyFiles",
-  );
-  assert.isDefined(item);
+  // oracle-change: RustyFiles now has user reports, so this uses an app with bug reports alone.
+  const item = { name: "Example", sources: [], bugReports: { GitHub: 5 } };
   const v = render(
     <UserFeedback id="reports" name={item.name} reports={item} />,
   );
@@ -94,10 +130,13 @@ it("keeps sources and feature cells aligned with the products in each English gu
       assert.lengthOf(row.values, grid.apps.length);
       assert.lengthOf(row.sources, grid.apps.length);
       // oracle-change: Mail and Calendar have no public source to cite.
+      assert.isTrue(row.sources.some(Boolean) || Boolean(row.note));
       for (const [i, url] of row.sources.entries()) {
         if (/^Agent-Native (Mail|Calendar)$/.test(grid.apps[i] ?? ""))
           assert.equal(url, "");
-        else assert.equal(new URL(url).protocol, "https:");
+        // oracle-change: A guide with its own file leaves a source empty where it has none, but every row needs one.
+        else if (url || !guideData(guide.slug))
+          assert.equal(new URL(url).protocol, "https:");
       }
     }
   }
@@ -405,7 +444,7 @@ it.each([
   // oracle-change: Gmail, Superhuman and Google Calendar tests covered older app versions and were removed.
   "loom",
   "outlook",
-  "manus",
+  // oracle-change: The checked Manus guide has no timing section at all, which is tested below.
   "google-photos",
   "capcut",
   "acrobat",
@@ -686,23 +725,33 @@ it("shows the isolated Cursor and Zed measurements without a speed grade", () =>
   expect(view.getByText(/Six of 20 pairs/)).toBeTruthy();
 });
 
-it("keeps the four terminal pairs separate from Ghostty’s launch diagnostic", () => {
+it.each(["vs-code", "warp", "conductor", "claude-code", "manus", "chatgpt"])(
+  "leaves old timings out of the %s guide",
+  (slug) => {
+    const data = storeFieldwork("en-US", slug);
+    assert.isDefined(data?.grid);
+    expect(data.trial).toEqual(guideData(slug)?.trial);
+    expect(data.additionalTrials ?? []).toEqual(
+      guideData(slug)?.additionalTrials ?? [],
+    );
+  },
+);
+
+it("matches the four terminal pairs without a speed grade", () => {
+  // oracle-change: The Warp guide no longer shows timings, so the same recorded runs live here.
   const data = storeFieldwork("en-US", "warp");
   assert.isDefined(data?.grid);
-  assert.isDefined(data.trial);
-  expect(data.trial.runs.map((r) => r.tasks.map((t) => t.ms.length))).toEqual([
+  const trial = terminalTrial;
+  expect(trial.runs.map((r) => r.tasks.map((t) => t.ms.length))).toEqual([
     [4, 4],
     [4, 4],
   ]);
-  const results = matchedTasks(data.grid.apps, data.trial);
+  const results = matchedTasks(data.grid.apps, trial);
   expect(results.map((row) => row.values.map((ms) => ms.toFixed(2)))).toEqual([
     ["326.12", "321.75"],
     ["123.08", "169.11"],
   ]);
-  expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null]);
-  expect(data.additionalTrials?.at(0)?.runs.map((r) => r.app)).toEqual([
-    "Ghostty",
-  ]);
+  expect(speedRatios(data.grid.apps, trial)).toEqual([null, null]);
 });
 
 it.each([

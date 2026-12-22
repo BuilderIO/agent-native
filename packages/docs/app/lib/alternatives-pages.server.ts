@@ -25,6 +25,7 @@ import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
   communitySample,
   feedbackMarkdown,
+  feedbackMeaning,
   pilotIds,
 } from "../components/store-site/store-community-data";
 import {
@@ -42,11 +43,8 @@ import { isLinuxOnly } from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { storeDownloadHash } from "../components/store-site/store-destination";
 import {
-  activitySummary,
-  development,
-  developmentRule,
+  developmentMarkdown,
   developmentTitle,
-  through,
 } from "../components/store-site/store-development";
 import { sampleFindings } from "../components/store-site/store-editor-timing";
 import {
@@ -114,8 +112,6 @@ const evidence = (folder: string) =>
 const link = (label: string, href: string) => `[${label}](${href})`;
 
 const compatibility: Partial<Record<string, string>> = {
-  excel:
-    "GridCraft kept all 160 formulas across 20 sample workbooks. Recalculation was checked only in GridCraft.",
   word: "All 20 sample documents kept the text and structure checked. In one document, WordCraft showed boxes for 東京 even though the saved text was intact.",
   powerpoint:
     "All 40 remaining slide titles across 20 sample decks stayed editable. One link lost its color and one deck displayed boxes for 東京 while preserving the text.",
@@ -185,7 +181,7 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
       ),
       "",
     ];
-  } else if (slug === "vs-code") {
+  } else if (slug === "vs-code" && !guideData(slug)) {
     lines.push(
       "Desktop editors · We graded two separate M2 Pro tests. We timed the first readable text after launch and the first visible edit in an already open file of the same size.",
       "",
@@ -545,6 +541,8 @@ export function buildAlternativesPages(
             ? [
                 "## User feedback",
                 "",
+                feedbackMeaning,
+                "",
                 ...feedback.flatMap((item) => [
                   "### " +
                     (item.href ? link(item.name, item.href) : item.name) +
@@ -790,17 +788,9 @@ export function buildAlternativesPages(
                       "",
                     ]
                   : []),
-                "## " + developmentTitle + " · " + through,
+                "## " + developmentTitle,
                 "",
-                ...names.flatMap((name) => {
-                  const project = development(name),
-                    line = activitySummary(name);
-                  return project && line
-                    ? ["- " + link(line, project.url)]
-                    : [];
-                }),
-                "",
-                developmentRule,
+                ...developmentMarkdown(names),
                 "",
                 "## Customization",
                 "",

@@ -926,7 +926,7 @@ function Grades({
                 {gradeText(item)}
               </span>
             ) : (
-              <Grade value={item.value} grade={item.grade} />
+              <Grade value={item.value} />
             )}
           </dd>
         </div>
@@ -1242,7 +1242,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const single = apps.length === 1;
   const original = originalGuide(guide.slug);
   const scores = page.scores ?? [];
-  const office = ["word", "excel", "powerpoint"].includes(guide.slug);
+  const office = ["word", "powerpoint"].includes(guide.slug);
   const additional = page.fieldwork?.additionalTrials ?? [];
   const extra = additional.at(0);
   const hasPrimary = hasGuideTimings(page.fieldwork?.trial);
@@ -1546,7 +1546,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </div>
         </section>
       )}
-      {scoreGrid && <Development showGrade={false} names={scoreGrid.apps} />}
+      {scoreGrid && <Development names={scoreGrid.apps} />}
       {scoreGrid && (
         <Customization
           names={scoreGrid.apps}

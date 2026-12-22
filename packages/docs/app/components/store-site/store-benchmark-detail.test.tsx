@@ -130,29 +130,34 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   const code = pages.get("vs-code");
   expect(code).toContain("Open VSX");
   expect(code).not.toMatch(/\d\/5 metrics/);
-  expect(code).toContain("6/10");
-  expect(code).toContain("ms-vscode.extension-test-runner");
+  // oracle-change: The checked VS Code guide compares extensions in its feature rows instead of the old catalog chart.
+  expect(code).toContain("Extensions with their own panels");
+  expect(code).not.toContain("ms-vscode.extension-test-runner");
   expect(code).toContain("VS Code (OSS) · Features");
   // oracle-change: Every product has an Overall cell. It reads "Not yet graded" until every category has a grade.
-  for (const name of ["VS Code (OSS)", "Zed"])
-    // oracle-change: The link's name now includes the grade.
-    expect(code).toContain(
-      'aria-label="' + name + ' · Overall · Not yet graded"',
-    );
+  // oracle-change: Compatibility doesn’t apply to Zed, so it now has a grade in every category that does.
+  // oracle-change: The checked guide leaves out the old timings, so nothing there has a Performance or Overall grade and the table says so.
+  expect(code).not.toMatch(/aria-label="[^"]+ · (Overall|Performance) · /);
+  expect(code).toContain("Performance and overall grades are coming.");
   // oracle-change: The OpenCode study is gone, so related guides link to the Conductor guide itself.
   expect(pages.get("claude-code")).toContain(
     'href="/apps/alternatives/conductor/"',
   );
-  expect(code).toContain("Zed · Performance");
+  expect(code).toContain("Zed · Features · B · ");
   for (const [html, original] of [
     [code, "Visual Studio Code"],
     [photo, "Adobe Photoshop"],
   ]) {
     expect(html).toContain('id="option-original"');
-    expect(html).toContain(original + " · Performance");
-    expect(html).toContain(original + " · User feedback");
+    // oracle-change: Only a guide with timings has a Performance column.
+    expect(html?.includes(original + " · Performance")).toBe(html === photo);
+    // oracle-change: Photoshop’s letter is on hold while its reports are checked.
+    if (html === code) expect(html).toContain(original + " · User feedback · ");
     const panels = [...(html ?? "").matchAll(/href="#(reports-[^"]+)"/g)];
-    expect(new Set(panels.map((panel) => panel[1])).size).toBeGreaterThan(1);
+    // oracle-change: Only a product with a User feedback grade links to its reports from the table.
+    const graded = html?.match(/ · User feedback · [A-D] · /g) ?? [];
+    expect(graded.length > 0).toBe(html === code);
+    expect(new Set(panels.map((panel) => panel[1])).size).toBe(graded.length);
     for (const panel of panels) expect(html).toContain('id="' + panel[1] + '"');
   }
   const fig = pages.get("figma");

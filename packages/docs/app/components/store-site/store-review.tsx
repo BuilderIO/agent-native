@@ -11,7 +11,7 @@ import { ComparisonQuestions } from "./store-comparison-questions";
 import { storeApps } from "./store-content";
 import { Customization } from "./store-customization";
 import { development } from "./store-development";
-import { Development, MonthlyChanges } from "./store-development-chart";
+import { Development } from "./store-development-chart";
 import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
 import { EditorWindows } from "./store-editor-windows";
@@ -32,6 +32,7 @@ import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
 import { reviewCopy as copy } from "./store-review-data";
+import { appValues, missingGrades } from "./store-scoring";
 import { AppIcon } from "./store-tiles";
 
 const text =
@@ -132,6 +133,7 @@ export function StoreReview({
             />
           </header>
           <GradeTable
+            note={missingGrades(review.name, appValues(guideScore(score)))}
             products={[
               appGrades(
                 app,
@@ -230,11 +232,10 @@ export function StoreReview({
               <FeedbackMethod />
             </section>
           )}
-          {review.activity ? (
-            <MonthlyChanges name={review.name} note={review.activity} />
-          ) : (
-            <Development names={[review.name]} />
-          )}
+          <Development
+            names={[review.name, original.name]}
+            note={review.activity}
+          />
           <Customization
             names={grid.apps}
             modLinks={

@@ -13,11 +13,12 @@ import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
   feedbackFor,
   feedbackMarkdown,
+  feedbackMeaning,
 } from "../components/store-site/store-community-data";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { editorPrice } from "../components/store-site/store-comparison-sources";
 import { dataDate } from "../components/store-site/store-data-date";
-import { newSince } from "../components/store-site/store-development";
+import { developmentMarkdown } from "../components/store-site/store-development";
 import { speedRatios } from "../components/store-site/store-fieldwork";
 import type { compatibilityResults } from "../components/store-site/store-file-results";
 import {
@@ -30,6 +31,7 @@ import {
   appValues,
   gradeCoverage,
   gradesMarkdown,
+  missingGrades,
   originalValues,
 } from "../components/store-site/store-scoring";
 import { ownReports } from "./store-fieldwork.server";
@@ -166,7 +168,7 @@ export function buildReviewPages(
       gradesMarkdown(grades[0], coverage.shown).join("\n"),
       "### " + original.name,
       gradesMarkdown(grades[1], coverage.shown).join("\n"),
-      ...(coverage.note ? [coverage.note] : []),
+      missingGrades(review.name, grades[0]),
       "## " + review.headline,
       review.body,
 
@@ -229,6 +231,7 @@ export function buildReviewPages(
         return `[${name} · ${price.label}](${price.url}) ${price.note}`;
       }),
       "## " + reviewCopy.voice,
+      feedbackMeaning,
       ...samples.flatMap((sample) => [
         "### " + sample.name,
         feedbackMarkdown(sample),
@@ -239,13 +242,8 @@ export function buildReviewPages(
       ...(project
         ? [
             "## Development",
-            ...(project.kind === "repository" && project.releases
-              ? [
-                  newSince(project),
-                  `Public releases in ${project.releases.released} of ${project.releases.counted} full months.`,
-                ]
-              : [project.active + " of 12 weeks with commits."]),
             review.activity,
+            developmentMarkdown([review.name, original.name]).join("\n"),
           ]
         : []),
       "## Would we switch?",
