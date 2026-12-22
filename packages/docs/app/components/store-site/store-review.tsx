@@ -20,6 +20,7 @@ import { GuideScores } from "./store-guide-scores";
 import { Highlights, Recommendation } from "./store-highlights";
 import { InterfaceGallery } from "./store-interface-gallery";
 import { StoreMods } from "./store-mods";
+import { modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
@@ -187,7 +188,17 @@ export function StoreReview({
             <CommunityReports app={review.id} only={review.id} />
           </section>
           <Development names={[review.name]} />
-          <Customization names={grid.apps} showGrade={false} />
+          <Customization
+            names={grid.apps}
+            showGrade={false}
+            modLinks={
+              new Map(
+                modsForApp(app.id).length
+                  ? [[review.name, { href: "#mods" }]]
+                  : [],
+              )
+            }
+          />
           <StoreMods appId={app.id} simple />
           <Recommendation heading={words.verdict} text={review.takeaway} />
           <ComparisonQuestions slug={review.id} />

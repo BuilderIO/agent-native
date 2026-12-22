@@ -100,6 +100,15 @@ it.each(reviews)(
     expect(csv).not.toContain(
       review.id === "photocraft" ? "Compositor" : "PhotoCraft",
     );
+    const customization = html
+      .split('id="customization"')[1]
+      ?.split("</section>")[0];
+    expect(customization?.match(/href="#mods"/g)).toHaveLength(1);
+    expect(customization).toContain(
+      `aria-label="Customize with mods · ${review.name}"`,
+    );
+    const mods = html.split('id="mods"')[1]?.split("</section>")[0];
+    expect(mods).toContain(`href="/apps/mods/?app=${review.id}"`);
     expect(html).toContain("Mods let you add features");
     const md = buildReviewPages(guideScore, siteUrl).find(
       (r) => r.path === review.path,

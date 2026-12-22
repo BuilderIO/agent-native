@@ -44,14 +44,15 @@ function customGrade(name: string) {
 
 export function Customization({
   names,
-  modHosts,
-  selectHost,
+  modLinks,
   showGrade = true,
 }: {
   showGrade?: boolean;
   names: readonly string[];
-  modHosts?: ReadonlyMap<string, string>;
-  selectHost?: (id: string) => void;
+  modLinks?: ReadonlyMap<
+    string,
+    { href: "#editor-mods" | "#mods"; onClick?: () => void }
+  >;
 }) {
   return (
     <section
@@ -64,7 +65,7 @@ export function Customization({
       <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {names.map((name) => {
           const item = options[name],
-            host = modHosts?.get(name),
+            modLink = modLinks?.get(name),
             grade = customGrade(name);
           if (!item) return null;
           return (
@@ -78,12 +79,12 @@ export function Customization({
               <p className="mt-2 mb-0 grow leading-relaxed text-[var(--b-text-secondary)]">
                 {item.note}
               </p>
-              {host && (
+              {modLink && (
                 <a
                   className="mt-2 inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline! focus-visible:underline!"
-                  href="#editor-mods"
+                  href={modLink.href}
                   aria-label={article.mods + " · " + name}
-                  onClick={() => selectHost?.(host)}
+                  onClick={modLink.onClick}
                 >
                   {article.mods} <IconArrowDown size={15} aria-hidden />
                 </a>

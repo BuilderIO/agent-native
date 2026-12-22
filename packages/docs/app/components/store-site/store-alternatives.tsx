@@ -1573,12 +1573,14 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         <Customization
           showGrade={!report}
           names={scoreGrid.apps}
-          modHosts={
+          modLinks={
             new Map(
-              modApps.map((app) => [screens.displayName(app.name), app.id]),
+              modApps.map((app) => [
+                screens.displayName(app.name),
+                { href: "#editor-mods", onClick: () => setModHost(app.id) },
+              ]),
             )
           }
-          selectHost={setModHost}
         />
       )}
       {modApps.map((app) => {
