@@ -15,7 +15,14 @@ const REQUIRED_TYPOGRAPHY_KEYS = [
   "bodyWeight",
 ];
 
-export function missingDesignSystemDataFields(value: unknown): string[] {
+export function validatedDesignSystemData(data: string): string {
+  let value: unknown;
+  try {
+    value = JSON.parse(data);
+  } catch {
+    throw new Error("data must be a valid JSON string");
+  }
+  let normalized = false;
   const missing: string[] = [];
   const record =
     value && typeof value === "object"
@@ -44,13 +51,31 @@ export function missingDesignSystemDataFields(value: unknown): string[] {
     missing.push("typography");
   } else {
     for (const key of REQUIRED_TYPOGRAPHY_KEYS) {
-      if (typeof typography[key] !== "string" || !typography[key]) {
+      const field = typography[key];
+      // Agents can send CSS weights as JSON numbers. The renderer reads strings.
+      if (
+        (key === "headingWeight" || key === "bodyWeight") &&
+        typeof field === "number"
+      ) {
+        if (field < 1 || field > 1000) {
+          throw new Error(`typography.${key} must be between 1 and 1000`);
+        }
+        typography[key] = String(field);
+        normalized = true;
+        continue;
+      }
+      if (typeof field !== "string" || !field) {
         missing.push(`typography.${key}`);
       }
     }
   }
 
-  return missing;
+  if (missing.length > 0) {
+    throw new Error(
+      "data is missing required design system field(s): " + missing.join(", "),
+    );
+  }
+  return normalized ? JSON.stringify(value) : data;
 }
 
 export type DesignSystemIndexingStatus = "ready" | "indexing" | "unavailable";
