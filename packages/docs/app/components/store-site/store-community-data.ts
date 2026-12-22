@@ -302,7 +302,7 @@ export type FeedbackGap = "few" | "checking" | "split";
 
 const reportsNeeded = 40;
 // Turn this on to take the letter away from every app that hasn’t been rechecked.
-const lettersNeedRecheck: boolean = false;
+export const lettersNeedRecheck: boolean = false;
 
 function pool(sources: readonly Counted[]) {
   const [positive, mixed, negative] = [0, 1, 2].map((i) =>

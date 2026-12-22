@@ -3,6 +3,7 @@ import {
   benchmarkMethodology,
   codingStudy,
 } from "./benchmark-pages";
+import { lettersNeedRecheck } from "./store-community-data";
 import {
   benchmarkFields,
   defaults,
@@ -42,7 +43,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(0),
         explanation:
-          "We give the most weight to tasks we can verify in the original app. Full support earns one point, partial support or a required mod earns half, and missing support earns zero. We leave out tasks we couldn’t verify, and give no grade when that’s more than one in five. The score is the points as a share of the remaining tasks.",
+          "We give the most weight to tasks we can verify in the original app. Full support earns one point, partial support or a required mod earns half, and missing support earns zero. The score is the points as a share of the list. Every “yes” needs a source or a test of our own. Without one, the row counts as unknown. When more than one row in five is unknown, we give no grade. Otherwise we work out the score without the unknown rows and again as if the app lacked those features. If both earn the same letter we show the lower number, and if not we give no grade. Some guides also have a longer list of features we checked for one app, which can lower that app’s grade but never raise it.",
         sources: [
           ["Feature checks", evidence + "README.md#feature-checks"],
           ["Comparison data", docs + "app/lib/store-report.server.ts"],
@@ -81,10 +82,20 @@ export const methodSections: MethodSection[] = [
       },
       {
         topic: topic(4),
-        explanation:
-          "We require 40 firsthand reports per source for each product and exclude bug trackers and support forums. Positive reports earn one point, mixed reports half and negative reports zero. We pool qualifying reports and round the average to a score out of 100. People with strong opinions may be overrepresented.",
+        explanation: `We need 40 firsthand reports in total across the sources we count. Bug trackers and support forums don’t count. Positive reports earn one point, mixed reports half and negative reports zero, and the score is the average out of 100. We work out the letter again without each source in turn, and give no grade if any result is more than one letter away. With 40 reports, the score is good to about 15 points either way. We changed this rule on December 22, 2026, because a few posts could switch a whole source on or off. ${lettersNeedRecheck ? "An app has no grade until we’ve rechecked it under the new rule." : "We’re rechecking every app under the new rule. Until we get to one, it keeps its earlier grade, which needed 40 reports from a single source."} People with strong opinions may be overrepresented.`,
         sources: [
           ["How we found reports", evidence + "fieldwork/README.md"],
+          [
+            "Source counts",
+            evidence + "community/december/feedback-counts.json",
+          ],
+        ],
+      },
+      {
+        topic: "How we collect reports",
+        explanation:
+          "For the apps we’ve rechecked, we search Hacker News and Bluesky for the app’s name alone on eight fixed dates, March 10 and September 10 from 2023 to 2026, and label everything we find. If that gives fewer than 40 opinions, we take every mention since January 2023 or since the app’s launch if that’s later. We read app store reviews in date order and keep the short ones. We couldn’t read some Reddit and review site posts again, so we labeled those from our own earlier summaries. Older posts can still appear as quotes without counting toward the grade.",
+        sources: [
           [
             "Source counts",
             evidence + "community/december/feedback-counts.json",

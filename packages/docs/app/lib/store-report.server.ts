@@ -1,4 +1,6 @@
 import { alternativesGuide } from "../components/store-site/guides";
+import { sharedEntry } from "../components/store-site/guides/comparisons";
+import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import {
   alternatives,
   type Comparison,
@@ -32,10 +34,18 @@ function readGuide(guide: Comparison) {
     slug === "vs-code" ? "VS Code" : slug === "photoshop" ? "Photoshop" : name;
   const original = grid.apps.indexOf(originalName);
   if (original < 0) throw new Error("Missing original product: " + slug);
+  const tracker = sharedEntry(additionalFeatures, slug);
+  const features = grid.apps.map((app, index) =>
+    featureScore(
+      grid.rows,
+      index,
+      app === tracker?.app ? tracker.rows.map(({ status }) => status) : [],
+    ),
+  );
   const byApp = grid.apps.map((app, index) => ({
     app,
     ...featureCounts(),
-    features: featureScore(grid.rows, index),
+    features: features.at(index) ?? null,
   }));
   for (const row of grid.rows) {
     for (const [index, status] of row.values.entries()) {
@@ -66,6 +76,7 @@ function readGuide(guide: Comparison) {
     fieldwork,
     grid,
     original,
+    originalFeatures: features.at(original) ?? null,
   };
 }
 const groups = {
@@ -81,7 +92,8 @@ export function guideScores(guide: Comparison) {
     Object.entries(groups).find(([, slugs]) =>
       slugs.includes(guide.slug),
     )?.[0] ?? "other";
-  const { byApp, products, fieldwork, grid, original } = readGuide(guide);
+  const { byApp, products, fieldwork, grid, original, originalFeatures } =
+    readGuide(guide);
   const trial = fieldwork?.trial;
   const ratios = speedRatios(
     grid.apps,
@@ -128,7 +140,7 @@ export function guideScores(guide: Comparison) {
   const ratio = ratios.at(original);
   const feedback = benchmarkFeedback(products.at(original)?.sources ?? []);
   const originalScores = {
-    features: featureScore(grid.rows, original),
+    features: originalFeatures,
     performance: ratio ? 100 / ratio : null,
     feedback: feedback.score,
     feedbackGap: feedback.gap,

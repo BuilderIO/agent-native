@@ -31,22 +31,48 @@ export const benchmarkFields = [
   "User feedback",
 ];
 export const notGraded = "Not yet graded";
-export function featureScore(
-  rows: readonly { values: readonly Status[] }[],
-  index: number,
-) {
-  const known = rows.flatMap(({ values }) => {
-    const status = values.at(index) ?? "unknown";
-    return status === "unknown" ? [] : [status];
-  });
-  if (!known.length || (rows.length - known.length) * 5 > rows.length)
-    return null;
-  const points = known.reduce(
+type FeatureRow = {
+  values: readonly Status[];
+  sources: readonly string[];
+  tested?: readonly number[];
+};
+function share(statuses: readonly Status[]) {
+  const points = statuses.reduce(
     (sum, status) =>
-      sum + (status === "verified" ? 1 : status === "missing" ? 0 : 0.5),
+      sum +
+      (status === "verified"
+        ? 1
+        : status === "missing" || status === "unknown"
+          ? 0
+          : 0.5),
     0,
   );
-  return (points * 100) / known.length;
+  return (points * 100) / statuses.length;
+}
+function cautiousShare(statuses: readonly Status[]) {
+  const known = statuses.filter((status) => status !== "unknown");
+  if (!known.length || (statuses.length - known.length) * 5 > statuses.length)
+    return null;
+  const worst = share(statuses);
+  return letterGrade(share(known)) === letterGrade(worst) ? worst : null;
+}
+/**
+ * The Features grade. A row we couldn’t check can’t raise it, and neither can
+ * the extra features we checked for one app only.
+ */
+export function featureScore(
+  rows: readonly FeatureRow[],
+  index: number,
+  extra: readonly Status[] = [],
+) {
+  const shared = rows.map(({ values, sources, tested }): Status => {
+    const status = values.at(index) ?? "unknown";
+    const backed = sources.at(index) || tested?.includes(index);
+    return status === "verified" && !backed ? "unknown" : status;
+  });
+  const score = cautiousShare(shared);
+  const longer = cautiousShare([...shared, ...extra]);
+  return score === null || longer === null ? null : Math.min(score, longer);
 }
 export const doesNotApply = "Doesn’t apply";
 
