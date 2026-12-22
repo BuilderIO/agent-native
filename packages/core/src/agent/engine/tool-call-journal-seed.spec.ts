@@ -11,6 +11,7 @@ import {
   seedRepeatedToolCallCountsFromJournal,
   type PriorTurnToolCallSequenceEntry,
 } from "./tool-call-journal-seed.js";
+import { INTERRUPTED_TOOL_RESULT_MARKER } from "./translate-anthropic.js";
 
 const keyForCall = (name: string, input: unknown) =>
   `${name}:${JSON.stringify(input)}`;
@@ -338,7 +339,7 @@ describe("seedRepeatedToolErrorCountsFromJournal", () => {
       event: "done",
       name: "edit",
       input: { id: 3 },
-      result: "saved",
+      result: INTERRUPTED_TOOL_RESULT_MARKER + " in a saved transcript",
       isError: false,
       completedSideEffect: true,
       matchedStart: true,

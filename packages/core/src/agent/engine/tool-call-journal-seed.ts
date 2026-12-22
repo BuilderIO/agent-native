@@ -773,7 +773,7 @@ export function seedRepeatedToolErrorCountsFromJournal(
 
     if (call.approvalPause || call.notExecuted) continue;
 
-    if (isInterruptedToolResult(call.result)) continue;
+    if (call.isError && isInterruptedToolResult(call.result)) continue;
 
     if (call.replayed) {
       if (call.completedSideEffect === true) {
