@@ -1095,6 +1095,7 @@ const esES = {
     builtTitle: "Apps creadas con Agent-Native",
     builtBody:
       "Hemos hecho estas cuatro con el framework. Abre una y échale un vistazo.",
+    designBody: "Prototipos interactivos con tu agente de IA.",
     live: "Disponible",
     early: "Versión temprana",
     startTitle: "Empieza tu app",

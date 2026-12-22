@@ -1054,6 +1054,7 @@ const koKR = {
     builtTitle: "Agent-Native로 만든 앱",
     builtBody:
       "이 네 가지는 저희가 이 프레임워크로 만들었습니다. 열어서 둘러보세요.",
+    designBody: "AI 에이전트와 만드는 대화형 프로토타입.",
     live: "사용 가능",
     early: "초기 빌드",
     startTitle: "내 앱 시작하기",

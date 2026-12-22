@@ -976,6 +976,7 @@ const zhCN = {
       "应用能做的每件事，你只需写一次，写成一个操作。按钮运行这段代码，智能体也运行它，规则相同。",
     builtTitle: "用 Agent-Native 构建的应用",
     builtBody: "这四个应用是我们用这个框架制作的。打开一个看看吧。",
+    designBody: "与 AI 智能体一起创建交互式原型。",
     live: "已上线",
     early: "早期版本",
     startTitle: "开始做你的应用",

@@ -1091,6 +1091,7 @@ const ptBR = {
       "Você escreve uma única vez cada coisa que seu app faz, como uma ação. O botão executa este código, e o agente também, com as mesmas regras.",
     builtTitle: "Apps criados com Agent-Native",
     builtBody: "Fizemos estes quatro com o framework. Abra um e dê uma olhada.",
+    designBody: "Protótipos interativos com seu agente de IA.",
     live: "Disponível",
     early: "Versão inicial",
     startTitle: "Comece seu app",

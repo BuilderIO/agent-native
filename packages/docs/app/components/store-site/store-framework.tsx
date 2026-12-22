@@ -520,7 +520,7 @@ function BuiltWith() {
             name={app.name}
             summary={
               app.id === "design"
-                ? t("siteContent.topics.design")
+                ? t("frameworkPage.designBody")
                 : listingText(app.id, t).tagline
             }
             image={app.image}
@@ -549,9 +549,7 @@ function CopyRow({
   const [copied, setCopied] = useState(false);
   const Icon = copied ? IconCheck : IconCopy;
   return (
-    <div
-      className={`flex items-start gap-3 rounded-xl border border-solid ${multiline ? "flex-col" : "max-sm:flex-col"} border-[var(--b-border-default)] bg-[var(--b-bg-inset)] p-4`}
-    >
+    <div className="flex flex-col items-start gap-3 rounded-xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-inset)] p-4">
       {multiline ? (
         <p className="m-0 min-w-0 text-pretty text-base leading-relaxed">
           {text.split(/(https:[!-~]+)/).map((part, index) =>
@@ -571,7 +569,7 @@ function CopyRow({
       ) : (
         <code
           dir="ltr"
-          className="min-w-0 flex-1 text-start font-[family-name:var(--b-font-mono)] text-sm leading-6 [overflow-wrap:anywhere]"
+          className="text-start font-[family-name:var(--b-font-mono)] text-sm leading-6 [overflow-wrap:anywhere]"
         >
           {text}
         </code>
@@ -649,7 +647,7 @@ function Start() {
             }}
           />
           <p className={storeMuted}>{t("frameworkPage.withTerminalNote")}</p>
-          <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
             <Link to={docs("getting-started")} className="underline">
               {t("frameworkPage.linkStart")}
             </Link>

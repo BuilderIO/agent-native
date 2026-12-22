@@ -1093,6 +1093,7 @@ const deDE = {
     builtTitle: "Apps, die mit Agent-Native gebaut sind",
     builtBody:
       "Diese vier haben wir mit dem Framework gebaut. Öffne eine und sieh dich um.",
+    designBody: "Interaktive Prototypen mit deinem KI-Agenten.",
     live: "Live",
     early: "Frühe Version",
     startTitle: "Starte deine App",

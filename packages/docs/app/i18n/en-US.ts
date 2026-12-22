@@ -1093,6 +1093,7 @@ const enUS = {
     builtTitle: "Apps built with Agent-Native",
     builtBody:
       "We made these four with the framework. Open one and look around.",
+    designBody: "Interactive prototypes with your AI agent.",
     live: "Live",
     early: "Early build",
     startTitle: "Start your app",

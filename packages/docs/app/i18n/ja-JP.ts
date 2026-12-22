@@ -1063,6 +1063,7 @@ const jaJP = {
     builtTitle: "Agent-Native で作られたアプリ",
     builtBody:
       "この 4 つは、私たちがこのフレームワークで作りました。開いて見てみてください。",
+    designBody: "AI エージェントと作るインタラクティブなプロトタイプ。",
     live: "公開中",
     early: "早期ビルド",
     startTitle: "アプリを作り始める",

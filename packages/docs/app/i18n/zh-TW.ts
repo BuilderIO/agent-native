@@ -980,6 +980,7 @@ const messages = {
       "應用程式能做的每件事，你只需寫一次，寫成一個動作。按鈕會執行這段程式碼，代理程式也會，規則相同。",
     builtTitle: "用 Agent-Native 打造的應用程式",
     builtBody: "這四個應用程式是我們用這個框架製作的。打開一個看看吧。",
+    designBody: "與 AI 代理一起建立互動式原型。",
     live: "已上線",
     early: "早期版本",
     startTitle: "開始做你的應用程式",

@@ -1110,6 +1110,7 @@ const frFR = {
     builtTitle: "Des applications créées avec Agent-Native",
     builtBody:
       "Nous avons créé ces quatre-là avec le framework. Ouvre-en une et regarde.",
+    designBody: "Prototypes interactifs avec ton agent IA.",
     live: "Disponible",
     early: "Version préliminaire",
     startTitle: "Lance ton application",
