@@ -151,7 +151,6 @@ export const indesign: GuideData = {
           "https://helpx.adobe.com/indesign/desktop/print/preflight/create-and-manage-preflight-profiles.html",
           "https://github.com/storytold/designcraft/blob/main/docs/target-app-parity.md",
         ],
-        tested: [1],
       },
       {
         id: "see-each-ink-before-printing",

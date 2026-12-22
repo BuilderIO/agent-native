@@ -7,7 +7,7 @@ export const immich: AppGuide = {
   path: "/apps/reviews/immich/",
   title: "Immich review: Can it replace Google Photos in 2027?",
   description:
-    "Immich gives your family a private photo library with phone backup, face search and shared albums. See what its guides and users say about it, and what you have to look after.",
+    "Immich suits families who want their own photo library and don't mind running a small server. Keep Google Photos if you'd rather not look after one.",
   edition: "Checked December 2026 · Immich 4.0.1, from its own guides",
   choice: "A free, open-source photo library that runs on your own computer",
   reason:
@@ -15,12 +15,12 @@ export const immich: AppGuide = {
   window: {
     src: "/store-preview/guides/immich/timeline-immich.webp",
     width: 2200,
-    height: 1418,
-    alt: "Immich's photo timeline in a browser and on two phones, with albums, favorites and the map in the sidebar",
+    height: 1375,
+    alt: "Immich's photo timeline in a browser, with albums, favorites and the map down the left and years down the right",
   },
   verdict: {
     intro:
-      "Immich is for people who want their whole photo history at home but don't want to give up the search, faces and phone backup they're used to in Google Photos. The photo side is familiar. The real question is whether you want to run a small server, because your photos are only as safe as the care you give it. We haven't run this version ourselves, so this review draws on Immich's guides, its release notes and what users say.",
+      "Immich is for people who want their whole photo history at home but don't want to give up the search, faces and phone backup they're used to in Google Photos. The photo side is familiar. The real question is whether you want to run a small server, because your photos are only as safe as the care you give it. We opened version 4.0.1 only to take pictures of its screens and didn't test it, so this review draws on Immich's guides, its release notes and what users say.",
     good: [
       "**Your photos stay in your house.** Phone backup, face groups and search by description all run on a server you own. Your library doesn't depend on one company's account rules or prices.",
       "**There's no monthly bill for space.** A bigger library means a bigger drive, not a bigger plan. Immich's makers also promise that no feature will ever go behind a payment.",
@@ -35,10 +35,9 @@ export const immich: AppGuide = {
   slides: [
     {
       src: "/store-preview/guides/immich/timeline-immich.webp",
-      alt: "Immich's photo timeline in a browser and on two phones",
+      alt: "A satellite photo of mountains above rows of wildlife photos in Immich's timeline, with years down the right side",
       caption:
-        "Immich puts your newest photos first, with the years down the side in the browser. This is Immich's own picture, from an older version.",
-      source: "https://immich.app/",
+        "Immich puts your newest photos first, with the years down the side. Photos: NASA.",
     },
     {
       src: "/store-preview/guides/google-photos/home-google-photos.webp",
@@ -49,7 +48,7 @@ export const immich: AppGuide = {
     },
   ],
   headline: "How does Immich compare with Google Photos on screen?",
-  body: "In Immich's own pictures, the layout is close. Photos run by date, and albums, favorites, the map and sharing are down the side. **The unfamiliar part is behind the scenes.** Someone has to set up the server, add an account for each person and keep an eye on the drive. This review is about that full version. The Immich in our Store is a smaller one, for browsing copies of your photos on one Linux computer.",
+  body: "On screen, the layout is close. Photos run by date, and albums, favorites, the map and sharing are down the side. **The unfamiliar part is behind the scenes.** Someone has to set up the server, add an account for each person and keep an eye on the drive. This review is about that full version. The Immich in our Store is a smaller one, for browsing copies of your photos on one Linux computer.",
   result:
     "Immich has no monthly fee and no storage limit except the size of your drive. Google gives you 15 GB free, shared with Gmail and Drive.",
   snag: "Immich needs a computer that stays on, a second copy of everything and someone to handle updates.",
@@ -155,19 +154,20 @@ export const immich: AppGuide = {
               label: "Immich",
               detail: "making a link",
               src: "/store-preview/guides/immich/share-link-immich.webp",
-              alt: "Immich's Create link window with fields for a password and an end date",
-              width: 808,
-              height: 1554,
+              alt: "Immich's window for sharing an album by link, with a password, an end date and a switch for guest uploads",
+              width: 2200,
+              height: 1375,
             },
           ],
         },
       ],
       credit: [
-        "Pictures: ",
+        "First picture: ",
         {
           text: "Immich's sharing guide",
           href: "https://docs.immich.app/features/sharing",
         },
+        ". Photos in the second: NASA.",
       ],
     },
   ],
