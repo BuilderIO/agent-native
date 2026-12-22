@@ -408,7 +408,7 @@ export const gridcraft: AppGuide = {
   ],
   compatibility: {
     heading: "Can GridCraft and Excel share the same files?",
-    body: "Usually, but check even a plain table. **Excel opened every XLSX workbook we checked after a save from GridCraft’s web version, without asking to repair any.** That doesn’t mean they all looked right, as the pictures above show. Someone else put about 400 real workbooks through GridCraft’s command-line tool and had the same result, though about a third of those files changed in some way. People do report trouble with pictures placed inside cells. Excel had to repair those workbooks or couldn’t open them, and one person lost every picture. Some PivotTables lose fields or disappear when GridCraft saves. GridCraft also drops slicers and timelines when it saves. Keep your original, and look at the copy in Excel before you send it.",
+    body: "Usually, but check even a plain table. **Excel opened every XLSX workbook we checked after a save from GridCraft’s web version, without asking to repair any.** Nine of the 20 looked different there, and only six looked right in both apps. Someone else put about 400 real workbooks through GridCraft’s command-line tool and had the same result, though about a third of those files changed in some way. People do report trouble with pictures placed inside cells. Excel had to repair those workbooks or couldn’t open them, and one person lost every picture. Some PivotTables lose fields or disappear when GridCraft saves. GridCraft also drops slicers and timelines when it saves. Keep your original, and look at the copy in Excel before you send it.",
     evidence: {
       label: "See the test of 400 workbooks",
       href: "https://github.com/storytold/gridcraft/issues/891",

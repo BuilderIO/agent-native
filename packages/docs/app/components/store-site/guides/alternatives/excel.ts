@@ -163,7 +163,7 @@ export const excelAlternatives: AlternativesGuide = {
           "Open GridCraft and **your hands already know where to go**, because the tabs, ribbon and formula bar sit where Excel puts them. It’s only months old, though, so keep a backup of anything that matters.",
         good: [
           "**It goes well past the basics.** Flash Fill and Forecast Sheet are here, and so are PivotTables, with some limits.",
-          "**Most files should still open in Excel.** Excel opened the workbooks we saved from GridCraft’s web version without a repair message, and their formulas kept working.",
+          "**Its files open in Excel.** Excel opened all 20 workbooks we saved from GridCraft’s web version without a repair message. Nine of them looked different there, though, so check anything you designed.",
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
         ],
         bad: [
@@ -287,7 +287,7 @@ export const excelAlternatives: AlternativesGuide = {
           "**It’s less eager to make dates.** Type a part number like 1-2 and it stays 1-2. Every other app here turned it into a date.",
         ],
         bad: [
-          "**Sending files back to Excel is the risk.** Excel asked to repair some of the workbooks we saved with LibreOffice’s command-line tool, so open your copy there before you send it.",
+          "**Sending files back to Excel is the risk.** Excel asked to repair 6 of the 20 workbooks we saved from it with a script, so open your copy there before you send it.",
           "**People call the interface clunky and dated.** Those used to Excel also say the change slows them down.",
           "**Some newer charts don’t work.** A Pareto chart stayed blank in our test, and a funnel chart came out slanted.",
         ],
@@ -392,12 +392,12 @@ export const excelAlternatives: AlternativesGuide = {
         intro:
           "The ribbon in GenOffice Sheets is close to Excel’s, so **you won’t hunt for much**, and an AI agent sits beside the sheet. It’s only months old, so keep a backup.",
         good: [
-          "**Files that go back to Excel are its strong point.** Designed templates saved with its command-line tool, which works without opening the app, looked the same there afterwards, though Excel asked to repair one of the other workbooks we saved. We haven’t tested saving from its own window, so check your first few.",
+          "**Files that go back to Excel are its strong point.** Of 20 workbooks saved with its command-line tool, which works without opening the app, 19 looked right in Excel. Excel asked to repair the other one. We haven’t tested saving from its own window, so check your first few.",
           "**It leaves macros in the file.** It can’t run them, but its command-line tool kept them when we saved.",
           "**It’s careful with codes in a CSV file.** 1-2 stayed as it was, and 00123 kept its zeros. Typing them is different: 1-2 becomes a date and 00123 loses its zeros.",
         ],
         bad: [
-          "**A designed workbook can be hard to read on screen.** Colored backgrounds often turn black and hide the text on them, though the colors stayed in the files we saved.",
+          "**A designed workbook can be hard to read on screen.** All eight designed templates we opened had black areas, often hiding the text, though the colors stayed in the files we saved.",
           "**It can’t run macros, refresh Power Query or let several people edit at once.** In December 2026 its team said live editing together wasn’t on the roadmap.",
         ],
         questions: [
@@ -481,6 +481,14 @@ export const excelAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Do Excel files survive the round trip?",
+    body: "**Plain tables mostly survive. Designed templates don’t.** We opened the same 20 workbooks in each app, changed one cell, saved, and opened the copy in Excel. A workbook passes only if it looks right in the app and again in Excel, and Excel doesn’t ask to repair it. The grade is the share that pass.\n\n**GenOffice Sheets: 9 of 20.** Its saved copies held up best, and 19 of them looked right in Excel. Excel asked to repair the other one. On screen it’s a different story: all eight designed templates had black areas, often with the text hidden. We made these copies with its command-line tool, not from its window.\n\n**LibreOffice Calc: 9 of 20, one short of a C.** Excel asked to repair six of its copies, all designed templates. Two of its other fails are about how things look, so judge them for yourself. In a sales table, 1,321 units sold became $1,321.00. In a company valuation workbook, a box of black text turned blue.\n\n**GridCraft: 6 of 20.** Excel opened every copy without complaint, but nine didn’t look right. Some templates lost their table colors, one chart turned into a different kind, and the state names in a census table disappeared. The valuation workbook failed here too, because a blue arrow came back black.\n\n**Univer Sheets: 0 of 20.** The open-source version has no way to open an Excel file. Its maker lists Office file conversion as part of the paid version.",
+    evidence: {
+      label: "See the paid features on Univer’s site",
+      href: "https://univer.ai/pricing/",
     },
   },
   outside: [
