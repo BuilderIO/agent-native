@@ -9,6 +9,7 @@ export function prerenderWorkers(): Plugin {
   return {
     name: "docs-prerender-workers",
     configurePreviewServer(server) {
+      // guard:allow-env-credential — React Router sets this build flag only while prerendering.
       if (process.env.IS_RR_BUILD_REQUEST !== "yes") return;
       const threads = Math.min(4, availableParallelism());
       if (threads < 2) return;
