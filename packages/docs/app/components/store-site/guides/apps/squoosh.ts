@@ -263,7 +263,7 @@ export const squoosh: AppGuide = {
     {
       name: "TinyPNG",
       love: "People love **big savings with no effort**, and results that still look good.",
-      miss: "One person gave up on it over **the cookies on its site**.",
+      miss: "Complaints are about **cookies**, text that turned see-through and what one person calls an “AI abomination”.",
       quotes: [
         {
           text: "Tinypng consistently creates better looking jpg and ping files than the Photoshop’s exporting algorithm- at the same filesize.",
@@ -271,21 +271,41 @@ export const squoosh: AppGuide = {
           href: "https://news.ycombinator.com/item?id=36964597",
         },
         {
+          text: "You also have things like https://tinypng.com which do (basically) lossy PNG for you. Works pretty well.",
+          source: "Hacker News, 2024",
+          href: "https://news.ycombinator.com/item?id=39563382",
+        },
+        {
           text: "I'm doing my own Web image optimization since TinyPNG has become laden w/ cookies.",
           source: "Bluesky, 2026",
           href: "https://bsky.app/profile/sogerald.bsky.social/post/3mbgnuiftlc27",
+        },
+        {
+          text: "Tinypng lost its soul with this AI abomination :(",
+          source: "Bluesky, 2026",
+          href: "https://bsky.app/profile/sahildave.com/post/3mqreaifxts2u",
         },
       ],
     },
     {
       name: "Squoosh",
       love: "People love **seeing the quality change before they save**, and how small the files come out.",
-      miss: "One person feels **the app has been abandoned**.",
+      miss: "They miss **doing many pictures at once**, and all the settings can be too much.",
       quotes: [
         {
           text: "I love squoosh! It’s been one of the few PWAs I have installed and actually use regularly.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46279333",
+        },
+        {
+          text: "https://squoosh.app/ has long been my go-to. UI is fantastic for letting me do the thing I most often am looking for, shrinking down large image files.",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=45696722",
+        },
+        {
+          text: "Squoosh is great but for average user dealing with so many peremeters feels overwhelming and provides odd results.",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=43600446",
         },
         {
           text: "Since their departure from Google, the CLI project was abandoned and it feels like the web app is as well.",
