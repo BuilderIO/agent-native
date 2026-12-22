@@ -2,12 +2,6 @@ import { IconChevronRight } from "@tabler/icons-react";
 import { Fragment, useState, type ReactNode } from "react";
 
 import type { AppReviewText, ReviewQuote, Verdict } from "./guides/types";
-import {
-  benchmarkFeedback,
-  feedbackSummary,
-  type Reports,
-} from "./store-community-data";
-import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
 import { InterfaceGallery } from "./store-interface-gallery";
 
@@ -15,54 +9,17 @@ import { InterfaceGallery } from "./store-interface-gallery";
 const copy = {
   good: "The good",
   bad: "The bad",
-  feedback: "User feedback",
   quote: "In their words",
-  more: " more from user reports",
+  more: " more user report highlight",
   like: "What people like",
   dislike: "What bothers them",
   sources: ["Source: ", "Sources: "],
 };
-const colors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
-const labels = ["positive", "mixed", "negative"];
 const heading = "m-0 text-base font-medium";
 const muted = "text-[var(--b-text-secondary)]";
 const body = "m-0 leading-relaxed text-pretty " + muted;
 const rule = "border-t border-[var(--b-border-subtle)]";
 const sourceLink = "underline! underline-offset-4";
-
-/** The bar needs 20 reports. With fewer, only the count shows. */
-function Feedback({ id, reports }: { id: string; reports: Reports }) {
-  const { counts, text, plus } = feedbackSummary(reports);
-  return (
-    <div id={id} className="min-w-0 flex-1 basis-52 scroll-mt-32">
-      <h4 className={"m-0 text-sm font-normal " + muted}>{copy.feedback}</h4>
-      {counts && (
-        <div className="mt-1 flex min-h-7 items-center gap-3.5">
-          <Grade value={benchmarkFeedback(reports.sources).score} />
-          <div
-            role="img"
-            aria-label={counts.map((n, i) => n + " " + labels[i]).join(", ")}
-            className="flex h-2 min-w-0 flex-1 gap-0.5"
-          >
-            {counts.map(
-              (n, i) =>
-                n > 0 && (
-                  <span
-                    key={i}
-                    className={"rounded-sm " + colors[i]}
-                    style={{ flex: n }}
-                  />
-                ),
-            )}
-          </div>
-        </div>
-      )}
-      <p className={"mt-1 mb-0 text-sm text-balance " + muted}>
-        {text + (plus ? ", " + plus : "")}
-      </p>
-    </div>
-  );
-}
 
 /** One person's exact words with a link to the post. */
 export function Quote({ quote }: { quote: Omit<ReviewQuote, "kind"> }) {
@@ -78,15 +35,30 @@ export function Quote({ quote }: { quote: Omit<ReviewQuote, "kind"> }) {
   );
 }
 
-/** The intro, then the good and the bad. Section pages and full reviews share it. */
+/** The good points, then the bad ones. Full reviews set them side by side. */
+export function GoodAndBad({
+  verdict,
+  className = "",
+}: {
+  verdict: Pick<Verdict, "good" | "bad">;
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      <Points label={copy.good} points={verdict.good} />
+      <Points label={copy.bad} points={verdict.bad} />
+    </div>
+  );
+}
+
+/** The intro, then the good and the bad. */
 export function VerdictText({ verdict }: { verdict: Verdict }) {
   return (
     <div className="min-w-0">
       <p className={body}>
         <Highlights text={verdict.intro} />
       </p>
-      <Points label={copy.good} points={verdict.good} />
-      <Points label={copy.bad} points={verdict.bad} />
+      <GoodAndBad verdict={verdict} />
     </div>
   );
 }
@@ -152,26 +124,31 @@ export function AppReview({
   text,
   slides,
   grades,
-  reports,
   feedbackId,
   actions,
 }: {
   text: AppReviewText;
   slides: Parameters<typeof InterfaceGallery>[0]["slides"];
   grades?: ReactNode;
-  reports?: Reports | undefined;
+  /** Where the User feedback grade goes. */
   feedbackId: string;
   actions: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const panel = feedbackId + "-more";
+  const [lead, ...rest] = text.quotes ?? [];
   const groups = (
     [
-      [copy.like, text.more?.like ?? []],
-      [copy.dislike, text.more?.dislike ?? []],
+      [copy.like, "good"],
+      [copy.dislike, "bad"],
     ] as const
-  ).filter(([, quotes]) => quotes.length > 0);
-  const count = groups.reduce((sum, [, quotes]) => sum + quotes.length, 0);
+  )
+    .map(
+      ([label, side]) =>
+        [label, rest.filter(({ kind }) => kind === side)] as const,
+    )
+    .filter(([, quotes]) => quotes.length > 0);
+  const count = rest.length;
   return (
     <div className="mt-6 flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:grid-rows-[auto_1fr_auto] lg:items-start lg:gap-x-11">
       {slides.length > 0 && (
@@ -188,20 +165,15 @@ export function AppReview({
           </div>
         </div>
       </div>
-      <div className={"min-w-0 pt-5 lg:col-start-1 " + rule}>
-        <div className="flex flex-wrap items-start gap-x-10 gap-y-5">
-          <div className="empty:hidden">
-            {grades}
-            {text.note && (
-              <p className={"mt-1 mb-0 text-sm " + muted}>{text.note}</p>
-            )}
-          </div>
-          {reports && <Feedback id={feedbackId} reports={reports} />}
-        </div>
-        {text.quote && (
+      <div
+        id={feedbackId}
+        className={"min-w-0 scroll-mt-32 pt-5 lg:col-start-1 " + rule}
+      >
+        {grades}
+        {lead && (
           <div className="mt-5">
             <h4 className={heading + " mb-1.5"}>{copy.quote}</h4>
-            <Quote quote={text.quote} />
+            <Quote quote={lead} />
             {count > 0 && (
               <button
                 type="button"
@@ -210,7 +182,7 @@ export function AppReview({
                 onClick={() => setOpen(!open)}
                 className="mt-2 flex min-h-11 cursor-pointer items-center gap-2 text-sm lg:min-h-8"
               >
-                {count + copy.more}
+                {count + copy.more + (count > 1 ? "s" : "")}
                 <IconChevronRight
                   size={15}
                   aria-hidden

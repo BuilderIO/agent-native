@@ -905,6 +905,7 @@ const sectionCopy = {
   good: "The good",
   bad: "The bad",
   review: "See our {{app}} breakdown",
+  full: "See our full {{app}} breakdown",
   further: "Further reading",
 };
 
@@ -1021,6 +1022,8 @@ function AppSections({
       feedbackFor(page.fieldwork, name, displayName(name)),
     )?.name;
   const overview = words?.overview ?? decision?.overview;
+  const { trial, additionalTrials = [] } = page.fieldwork ?? {};
+  const trials = [...(trial ? [trial] : []), ...additionalTrials];
   return (
     <section id="interface" className="scroll-mt-32 space-y-10">
       {english && (
@@ -1077,11 +1080,18 @@ function AppSections({
         const actions = (
           <>
             {app && apps.length > 1 && <StoreActions type="app" id={app.id} />}
-            {review && (
-              <Link to={review.path} className={outlined}>
-                {sectionCopy.review.replace("{{app}}", name)}
+            {text?.review && found ? (
+              <Link to={found.path} className={link}>
+                {sectionCopy.full.replace("{{app}}", name)}
                 <IconArrowRight size={16} aria-hidden />
               </Link>
+            ) : (
+              review && (
+                <Link to={review.path} className={outlined}>
+                  {sectionCopy.review.replace("{{app}}", name)}
+                  <IconArrowRight size={16} aria-hidden />
+                </Link>
+              )
             )}
             {item && !review && !text?.review && (
               <Link className={link} to={path(item.path)}>
@@ -1173,10 +1183,12 @@ function AppSections({
                       product={own}
                       products={grades}
                       grid={page.fieldwork?.grid}
+                      trials={trials}
+                      reports={reports}
+                      results={page.scores}
                     />
                   )
                 }
-                reports={reports}
                 feedbackId={"reports-" + id}
                 actions={actions}
               />

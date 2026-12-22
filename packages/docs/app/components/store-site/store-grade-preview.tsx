@@ -1,160 +1,239 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
-import { Popover, PopoverAnchor, PopoverContent } from "../ui/popover";
-import { development, releaseSummary } from "./store-development";
+import { guideScore } from "./store-benchmark-compatibility";
+import { feedbackSummary, type Reports } from "./store-community-data";
+import {
+  activityPeriod,
+  development,
+  months,
+  newSince,
+  releaseSummary,
+} from "./store-development";
 import { ChangesLine, chartPeak, hasChanges } from "./store-development-chart";
+import { matchedTasks, type Trial } from "./store-fieldwork";
 import { Grade } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
+import { formatDuration } from "./store-performance-reading";
 import { Mark } from "./store-photo-report";
 import type { FeatureGrid } from "./store-photo-report-data";
-import { gradeColumns } from "./store-scoring";
+import {
+  defaults,
+  gradeColumns,
+  notGraded,
+  type RankingRows,
+} from "./store-scoring";
 
 // i18n-ignore: English comparison guides.
 const copy = {
   can: "What {{app}} can do",
   releases: "{{app}} had ",
-  changes:
-    "Changes to its public code each month, on the same scale for every app here.",
-  features: "Features",
-  development: "Development",
-  go: {
-    Features: "See the features table",
-    Development: "See active development",
-  } as Partial<Record<string, string>>,
+  noReleases: "We haven’t found a public release history for {{app}}.",
+  changes: "Changes to its public code each month, {{period}}. ",
+  scale: "The line uses one scale for every app here.",
+  noFeatures: "We haven’t checked enough of {{app}}’s features to grade them.",
+  noFiles:
+    "We can’t grade this until we’ve run {{app}} through the same file tests as the others.",
+  files: "{{app}} got {{passed}} of {{total}}.",
+  noTimes: "We can’t grade this until we’ve timed {{app}} against the others.",
+  times: "How long each task took",
+  fewReports: "There aren’t enough reports to grade yet.",
+  held: "We’re still checking how we sorted these reports, so there’s no grade yet.",
+  oneSource: "Every report comes from {{source}}.",
+  sources: "From ",
+  reports: "What people say about {{app}}",
+  overall: "How {{app}}’s overall grade adds up",
+  weight: "{{n}}% of the grade",
+  noOverall: "{{app}} gets an overall grade once it also has {{list}}.",
+  method: "How we grade",
 };
-// Features, Performance, Compatibility, Development. User feedback has its own bar.
-const order = [0, 2, 1, 4];
+const go: Record<string, string> = {
+  Overall: copy.method,
+  Features: "See the features table",
+  Compatibility: "See the file tests",
+  Performance: "See the speed tests",
+  Development: "See active development",
+  "User feedback": "See what people say",
+};
+const feedbackColors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
+const feedbackLabels = ["positive", "mixed", "negative"];
+const muted = "text-[var(--b-text-secondary)]";
+const title = "m-0 mb-2 font-medium";
+const line = "m-0 text-sm " + muted;
+
+const about = (text: string, { name }: { name: string }) =>
+  text.replace("{{app}}", name);
+function list(items: string[]) {
+  return [items.slice(0, -1).join(", "), items.at(-1)]
+    .filter(Boolean)
+    .join(" and ");
+}
+
+// Only one panel is open at a time.
+let closeCurrent: (() => void) | undefined;
 
 /**
- * A grade that links to its section. Hover or Tab shows the preview, a click
- * goes there. On touch the first tap shows it and the second goes.
+ * A grade that links to its part of the page. A short hover or Tab shows the
+ * panel and a click goes there. On touch the first tap shows it and the second
+ * goes. The panel is always in the HTML. As a native popover it can't be cut
+ * off by a scrolling table, and nothing reaches it while it's closed.
  */
-function GradeLink({
+export function GradeLink({
+  name,
   label,
   href,
-  name,
-  cell,
-  preview,
+  go,
+  panel,
+  className = "",
+  children,
 }: {
+  name: string;
   label: string;
   href: string;
-  name: string;
-  cell: { value: number };
-  preview?: ReactNode;
+  go: string;
+  panel: ReactNode;
+  className?: string;
+  children: ReactNode;
 }) {
+  const id = useId();
   const [open, setOpen] = useState(false);
   const anchor = useRef<HTMLAnchorElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   const touch = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
-  const show = () => {
+  useEffect(() => {
+    const popover = box.current;
+    if (!open || !popover) return;
+    const place = () => {
+      const from = anchor.current?.getBoundingClientRect();
+      if (!from) return;
+      const above = from.top - popover.offsetHeight;
+      const edge = document.documentElement.clientWidth - 16;
+      popover.style.top = (above > 72 ? above : from.bottom) + "px";
+      popover.style.left =
+        Math.max(16, Math.min(from.left - 16, edge - popover.offsetWidth)) +
+        "px";
+    };
+    const close = () => setOpen(false);
+    const key = (event: KeyboardEvent) => event.key === "Escape" && close();
+    const press = ({ target }: PointerEvent) => {
+      const inside = [popover, anchor.current].some((el) =>
+        el?.contains(target as Node),
+      );
+      if (!inside) close();
+    };
+    closeCurrent?.();
+    closeCurrent = close;
+    popover.showPopover();
+    place();
+    document.addEventListener("keydown", key);
+    document.addEventListener("pointerdown", press);
+    addEventListener("scroll", place, true);
+    addEventListener("resize", place);
+    return () => {
+      if (closeCurrent === close) closeCurrent = undefined;
+      if (popover.isConnected) popover.hidePopover();
+      document.removeEventListener("keydown", key);
+      document.removeEventListener("pointerdown", press);
+      removeEventListener("scroll", place, true);
+      removeEventListener("resize", place);
+    };
+  }, [open]);
+  const later = (next: boolean) => {
     clearTimeout(timer.current);
-    setOpen(Boolean(preview));
+    timer.current = setTimeout(() => setOpen(next), 120);
   };
-  // Passing over a grade on the way elsewhere opens nothing.
-  const hover = () => {
-    clearTimeout(timer.current);
-    timer.current = setTimeout(show, 120);
-  };
-  // The delay leaves time to reach the preview with the mouse.
-  const hide = () => {
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setOpen(false), 120);
-  };
-  const mouse = {
-    onPointerEnter: (event: React.PointerEvent) =>
-      event.pointerType === "mouse" && hover(),
-    onPointerLeave: (event: React.PointerEvent) =>
-      event.pointerType === "mouse" && hide(),
+  const mouse = (next: boolean) => (event: React.PointerEvent) => {
+    if (event.pointerType === "mouse") later(next);
   };
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverAnchor asChild>
-        <a
-          ref={anchor}
-          href={href}
-          className="block rounded no-underline!"
-          {...mouse}
-          onPointerDown={(event) => {
-            touch.current = event.pointerType !== "mouse";
-          }}
-          onFocus={(event) => {
-            if (!touch.current && event.currentTarget.matches(":focus-visible"))
-              show();
-          }}
-          onBlur={hide}
-          onClick={(event) => {
-            if (touch.current && preview && !open) {
-              event.preventDefault();
-              show();
-            } else setOpen(false);
-            touch.current = false;
-          }}
-        >
-          <span className="sr-only">{name} </span>
-          <span className="block text-sm text-[var(--b-text-secondary)]">
-            {label}
-          </span>
-          <span className="mt-1 flex min-h-7 items-center">
-            <Grade value={cell.value} />
-          </span>
-        </a>
-      </PopoverAnchor>
-      {preview && (
-        <PopoverContent
-          side="top"
-          align="start"
-          collisionPadding={16}
-          aria-hidden
-          className="w-[min(348px,calc(100vw-32px))] p-4"
-          {...mouse}
-          onOpenAutoFocus={(event) => event.preventDefault()}
-          onCloseAutoFocus={(event) => event.preventDefault()}
-          onInteractOutside={(event) => {
-            if (anchor.current?.contains(event.target as Node))
-              event.preventDefault();
-          }}
-        >
-          {preview}
+    <div
+      className="contents"
+      onPointerEnter={mouse(true)}
+      onPointerLeave={mouse(false)}
+    >
+      <a
+        ref={anchor}
+        href={href}
+        aria-expanded={open}
+        aria-controls={id}
+        className={"no-underline! " + className}
+        onPointerDown={(event) => {
+          touch.current = event.pointerType !== "mouse";
+        }}
+        onFocus={(event) => {
+          if (!touch.current && event.currentTarget.matches(":focus-visible"))
+            setOpen(true);
+        }}
+        onBlur={({ relatedTarget }) => {
+          if (!box.current?.contains(relatedTarget)) later(false);
+        }}
+        onClick={(event) => {
+          clearTimeout(timer.current);
+          if (touch.current && !open) {
+            event.preventDefault();
+            setOpen(true);
+          } else setOpen(false);
+          touch.current = false;
+        }}
+      >
+        <span className="sr-only">{name + " " + label + " "}</span>
+        {children}
+      </a>
+      <div
+        ref={box}
+        id={id}
+        popover="manual"
+        className="inset-auto m-0 w-[min(364px,calc(100vw-32px))] overflow-visible border-0 bg-transparent p-0 py-2 text-start"
+      >
+        <div className="rounded-lg border border-border bg-popover p-4 text-base font-normal leading-normal whitespace-normal text-popover-foreground shadow-xl">
+          {panel}
           <a
             href={href}
             tabIndex={-1}
             onClick={() => setOpen(false)}
             className="mt-3 inline-block text-sm underline! underline-offset-4"
           >
-            {copy.go[label]}
+            {go}
           </a>
-        </PopoverContent>
-      )}
-    </Popover>
+        </div>
+      </div>
+    </div>
   );
 }
 
-function FeaturePreview({
+function FeaturePanel({
+  product,
+  products,
   grid,
-  name,
-  icons,
 }: {
-  grid: FeatureGrid;
-  name: string;
-  icons: Map<string, ReactNode>;
+  product: GradedProduct;
+  products: GradedProduct[];
+  grid: FeatureGrid | undefined;
 }) {
-  // The original alone, or an app beside the page's first pick.
-  const own = grid.apps.indexOf(name);
-  const columns = own > 1 ? [1, own] : [own];
+  const place = (item: GradedProduct | undefined) =>
+    grid && item
+      ? grid.apps.findIndex((app) => app === item.name || app === item.listed)
+      : -1;
+  const own = place(product);
+  if (!grid || own < 0)
+    return <p className={line}>{about(copy.noFeatures, product)}</p>;
+  // Beside the original, in the page's own order. The original stands alone.
+  const original = place(products.find(({ id }) => !id));
+  const columns = [...new Set([original, own])]
+    .filter((i) => i >= 0)
+    .sort((a, b) => a - b);
   return (
     <>
-      <p className="m-0 mb-2 font-medium">
-        {copy.can.replace("{{app}}", name)}
-      </p>
-      <table className="my-0 w-full text-sm text-[var(--b-text-secondary)]">
+      <p className={title}>{about(copy.can, product)}</p>
+      <table className={"my-0 w-full text-sm " + muted}>
         <thead>
           <tr>
             <td />
             {columns.map((i) => (
               <th key={i} scope="col" className="w-10 pb-1.5">
                 <span className="flex justify-center [&_img]:size-5!">
-                  {icons.get(grid.apps[i] ?? "")}
+                  {products.find((item) => place(item) === i)?.icon}
                 </span>
                 <span className="sr-only">{grid.apps[i]}</span>
               </th>
@@ -168,7 +247,7 @@ function FeaturePreview({
                 {row.name}
               </th>
               {columns.map((i) => (
-                <td key={i} className="py-1 text-center">
+                <td key={i} className="py-1 text-center align-middle">
                   <Mark status={row.values[i] ?? "unknown"} />
                 </td>
               ))}
@@ -180,77 +259,373 @@ function FeaturePreview({
   );
 }
 
-function DevelopmentPreview({
-  name,
-  names,
+function DevelopmentPanel({
+  product,
+  products,
 }: {
-  name: string;
-  names: string[];
+  product: GradedProduct;
+  products: GradedProduct[];
 }) {
-  const item = development(name);
-  if (!item) return null;
+  const item = development(product.name) ?? development(product.listed);
+  if (!item) return <p className={line}>{about(copy.noReleases, product)}</p>;
+  const charted = hasChanges(item) ? item : undefined;
   const peak = chartPeak(
-    names.flatMap((n) => development(n) ?? []).filter(hasChanges),
+    products
+      .flatMap(
+        ({ name, listed }) => development(name) ?? development(listed) ?? [],
+      )
+      .filter(hasChanges),
   );
+  const since = newSince(item);
   return (
     <>
-      <p className="m-0 font-medium">
-        {copy.releases.replace("{{app}}", name) + releaseSummary(item)}
+      <p className={title}>
+        {about(copy.releases, product) + releaseSummary(item)}
       </p>
-      {hasChanges(item) && (
+      {since && <p className={line}>{since}</p>}
+      {charted && (
         <>
           <div className="mt-3">
-            <ChangesLine item={item} peak={peak} />
+            <ChangesLine item={charted} peak={peak} />
           </div>
-          <p className="m-0 mt-2 text-sm text-[var(--b-text-secondary)]">
-            {[copy.changes, item.changes.scope].filter(Boolean).join(" ")}
+          <ol
+            aria-hidden
+            className={
+              "m-0 mt-1.5 flex list-none justify-between p-0 text-xs tabular-nums " +
+              muted
+            }
+          >
+            {charted.changes.commits.map((count, i) => (
+              <li key={months[i]} className="text-center">
+                <span className="block text-[var(--b-text-primary)]">
+                  {count.toLocaleString("en-US")}
+                </span>
+                {shortMonth(months[i] ?? "")}
+              </li>
+            ))}
+          </ol>
+          <p className={line + " mt-2"}>
+            {copy.changes.replace("{{period}}", activityPeriod)}
+            {charted.changes.scope ? charted.changes.scope + " " : ""}
+            {copy.scale}
           </p>
         </>
       )}
     </>
   );
 }
+const shortMonth = (month: string) =>
+  new Date(month + "-01T00:00:00Z").toLocaleDateString("en-US", {
+    month: "short",
+    timeZone: "UTC",
+  });
 
-/** The grades we have for one app. A missing one is left out. */
-export function PreviewGrades({
+/** Medians for the tasks this app and the original both ran. */
+function PerformancePanel({
+  product,
+  products,
+  trials,
+}: {
+  product: GradedProduct;
+  products: GradedProduct[];
+  trials: readonly Trial[];
+}) {
+  const timed = products.filter(({ name, listed }) =>
+    trials.some(({ runs }) =>
+      runs.some(({ app }) => app === name || app === listed),
+    ),
+  );
+  const original = timed.find(({ id }) => !id);
+  const other = timed.find((item) => item !== original);
+  const columns = [original, product === original ? other : product].flatMap(
+    (item) => (item && timed.includes(item) ? [item] : []),
+  );
+  const rows = trials.flatMap((trial) => {
+    const names = columns.flatMap(
+      ({ name, listed }) =>
+        trial.runs.find(({ app }) => app === name || app === listed)?.app ?? [],
+    );
+    return names.length === columns.length ? matchedTasks(names, trial) : [];
+  });
+  if (!timed.includes(product) || columns.length < 2 || !rows.length)
+    return <p className={line}>{about(copy.noTimes, product)}</p>;
+  return (
+    <>
+      <p className={title}>{copy.times}</p>
+      <table className={"my-0 w-full text-sm tabular-nums " + muted}>
+        <thead>
+          <tr>
+            <td />
+            {columns.map(({ name, icon }) => (
+              <th key={name} scope="col" className="ps-3 pb-1.5">
+                <span className="flex justify-end [&_img]:size-5!">{icon}</span>
+                <span className="sr-only">{name}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ task, values }) => (
+            <tr key={task}>
+              <th scope="row" className="py-1 text-start font-normal">
+                {task}
+              </th>
+              {values.map((ms, i) => (
+                <td
+                  key={columns[i]?.name}
+                  className="py-1 ps-3 text-end whitespace-nowrap"
+                >
+                  {formatDuration(ms)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}
+
+function FeedbackPanel({
+  product,
+  graded,
+  reports,
+}: {
+  product: GradedProduct;
+  graded: boolean;
+  reports: Reports | undefined;
+}) {
+  if (!reports) return <p className={line}>{copy.fewReports}</p>;
+  const { counts, text, plus } = feedbackSummary(reports);
+  const sources = reports.sources
+    .map(({ label, counts }) => ({
+      label,
+      total: counts.reduce((sum, n) => sum + n, 0),
+    }))
+    .filter(({ total }) => total > 0)
+    .sort((a, b) => b.total - a.total);
+  const held =
+    sources.length > 0 && reports.sources.every((s) => s.graded === false);
+  return (
+    <>
+      <p className={title}>{about(copy.reports, product)}</p>
+      {counts && (
+        <div aria-hidden className="mt-3 mb-2 flex h-2 gap-0.5">
+          {counts.map(
+            (n, i) =>
+              n > 0 && (
+                <span
+                  key={i}
+                  className={"rounded-sm " + feedbackColors[i]}
+                  style={{ flex: n }}
+                />
+              ),
+          )}
+        </div>
+      )}
+      <div className="grid gap-1.5">
+        <p className={line}>
+          {text + (plus ? ", " + plus : "")}.
+          {counts &&
+            " " + list(counts.map((n, i) => n + " " + feedbackLabels[i])) + "."}
+        </p>
+        {sources[0] && (
+          <p className={line}>
+            {sources.length === 1
+              ? copy.oneSource.replace("{{source}}", sources[0].label)
+              : copy.sources +
+                list(sources.map((s) => `${s.label} (${s.total})`)) +
+                "."}
+          </p>
+        )}
+        {!graded && (
+          <p className={line}>{held ? copy.held : copy.fewReports}</p>
+        )}
+      </div>
+    </>
+  );
+}
+
+type Graded = { label: string; value: number | null };
+
+function OverallPanel({
+  product,
+  graded,
+  grades,
+}: {
+  product: GradedProduct;
+  graded: boolean;
+  grades: Graded[];
+}) {
+  const missing = grades.filter(({ value }) => value === null);
+  if (!graded)
+    return (
+      <p className={line}>
+        {about(copy.noOverall, product).replace(
+          "{{list}}",
+          list(missing.map(({ label }) => label.toLowerCase())) +
+            (missing.length === 1 ? " graded" : " grades"),
+        )}
+      </p>
+    );
+  const weights = grades.map(({ label }) => weightOf[label] ?? 0);
+  const sum = weights.reduce((a, b) => a + b, 0);
+  return (
+    <>
+      <p className={title}>{about(copy.overall, product)}</p>
+      <table className={"my-0 w-full text-sm " + muted}>
+        <tbody>
+          {grades.map(({ label, value }, i) => (
+            <tr key={label}>
+              <th scope="row" className="py-1 text-start font-normal">
+                {label}
+              </th>
+              <td className="py-1 text-end">
+                {copy.weight.replace(
+                  "{{n}}",
+                  String(Math.round((100 * (weights[i] ?? 0)) / sum)),
+                )}
+              </td>
+              <td className="py-1 ps-3 text-end">
+                <Grade value={value} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}
+// Same order as the weights: features, files, speed, development, feedback.
+const weightOf: Partial<Record<string, number>> = Object.fromEntries(
+  [1, 2, 3, 5, 4].map((column, i) => [gradeColumns[column], defaults[i]]),
+);
+
+/**
+ * Every grade that applies to one product, in page order, each with its panel.
+ * One we don't have yet stays, and its panel says what's missing.
+ */
+export function gradePanels({
   product,
   products,
   grid,
+  trials = [],
+  reports,
+  results,
 }: {
   product: GradedProduct;
   products: GradedProduct[];
   grid?: FeatureGrid | undefined;
+  trials?: readonly Trial[];
+  reports?: Reports | undefined;
+  results?: RankingRows | undefined;
 }) {
-  const icons = new Map(products.map(({ name, icon }) => [name, icon]));
-  const cells = order.flatMap((i) => {
-    const cell = product.cells[i];
-    return cell?.value == null
-      ? []
-      : [{ ...cell, value: cell.value, label: gradeColumns[i + 1] ?? "" }];
-  });
-  if (!cells.length) return null;
-  return (
-    <div className="flex gap-6">
-      {cells.map((cell) => (
-        <GradeLink
-          key={cell.label}
-          label={cell.label}
-          href={"#" + cell.href}
-          name={product.name}
-          cell={cell}
-          preview={
-            cell.label === copy.features &&
-            grid?.apps.includes(product.name) ? (
-              <FeaturePreview grid={grid} name={product.name} icons={icons} />
-            ) : cell.label === copy.development ? (
-              <DevelopmentPreview
-                name={product.name}
-                names={products.map((p) => p.name)}
-              />
-            ) : undefined
-          }
+  const [features, files, speed, feedback, activity] = product.cells;
+  const grades = [features, files, speed, activity, feedback].flatMap(
+    (cell, i) => {
+      const label = gradeColumns[[1, 2, 3, 5, 4][i] ?? 0] ?? "";
+      return cell && cell.applies !== false
+        ? [{ label, value: cell.value ?? null, href: cell.href }]
+        : [];
+    },
+  );
+  const row = results?.find(({ id }) => id === product.id);
+  const compatibility = row && guideScore(row).compatibility;
+  const panels: Record<string, ReactNode> = {
+    Features: (
+      <FeaturePanel product={product} products={products} grid={grid} />
+    ),
+    Compatibility: compatibility?.total ? (
+      <>
+        <p className={title}>{compatibility.label}</p>
+        <p className={line}>
+          {about(copy.files, product)
+            .replace("{{passed}}", String(compatibility.passed))
+            .replace("{{total}}", String(compatibility.total))}
+        </p>
+      </>
+    ) : (
+      <p className={line}>{about(copy.noFiles, product)}</p>
+    ),
+    Performance: (
+      <PerformancePanel product={product} products={products} trials={trials} />
+    ),
+    Development: <DevelopmentPanel product={product} products={products} />,
+  };
+  return [
+    {
+      label: gradeColumns[0] ?? "",
+      value: product.overall,
+      href: "#scoring",
+      go: go.Overall ?? "",
+      panel: (
+        <OverallPanel
+          product={product}
+          graded={product.overall !== null}
+          grades={grades}
         />
-      ))}
+      ),
+    },
+    ...grades.map(({ label, value, href }) => {
+      // Nothing to jump to until the tests are on the page.
+      const untested =
+        value === null &&
+        (label === "Compatibility" || label === "Performance");
+      const target = untested ? "scoring" : href;
+      return {
+        label,
+        value,
+        href: "#" + target,
+        go: (target === "scoring" ? copy.method : go[label]) ?? "",
+        panel:
+          label === "User feedback" ? (
+            <FeedbackPanel
+              product={product}
+              graded={value !== null}
+              reports={reports}
+            />
+          ) : (
+            panels[label]
+          ),
+      };
+    }),
+  ];
+}
+
+/** Every grade for one app in a row, or three to a row on a phone. */
+export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
+  const item =
+    development(props.product.name) ?? development(props.product.listed);
+  const since = item && newSince(item);
+  return (
+    <div>
+      <div className="grid grid-cols-3 gap-x-3 gap-y-4 sm:flex sm:justify-between">
+        {gradePanels(props).map(({ label, value, ...rest }) => (
+          <GradeLink
+            key={label}
+            name={props.product.name}
+            label={label}
+            className="block rounded"
+            {...rest}
+          >
+            <span aria-hidden className={"block text-xs leading-5 " + muted}>
+              {label}
+            </span>
+            {value === null ? (
+              <span
+                className={"mt-1 block max-w-16 text-xs leading-snug " + muted}
+              >
+                {notGraded}
+              </span>
+            ) : (
+              <span className="mt-0.5 flex min-h-7 items-center">
+                <Grade value={value} />
+              </span>
+            )}
+          </GradeLink>
+        ))}
+      </div>
+      {since && <p className={line + " mt-2"}>{since}</p>}
     </div>
   );
 }
