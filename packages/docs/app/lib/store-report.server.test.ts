@@ -146,10 +146,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     // oracle-change: 66 Mac App Store reviews of OmniGraffle add 23 positive, 15 mixed and 28 negative reports.
     // oracle-change: Twelve more Painter accounts add three positive, two mixed and seven negative reports.
     // oracle-change: 18 SolidWorks and 12 Painter reports add 12 positive, six mixed and 12 negative accounts.
-    reports: 11253,
-    positive: 3060,
-    mixed: 2196,
-    negative: 5997,
+    // oracle-change: 19 Amplitude, three StackEdit and one drawDB report add 14 positive, eight mixed and one negative experience.
+    reports: 11276,
+    positive: 3074,
+    mixed: 2204,
+    negative: 5998,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -368,7 +369,8 @@ it("splits the eligible feedback by forum without counting recurring products tw
       // oracle-change: 110 new Immich accounts on Hacker News include 65 positive.
       // oracle-change: Super Productivity brings three existing Hacker News reports into the split, including two positive.
       // oracle-change: Ten T3 Code reports on Hacker News include six positive.
-      alternative: { positive: 677, total: 1327 },
+      // oracle-change: The StackEdit nested list report adds one positive comment across two guides.
+      alternative: { positive: 678, total: 1328 },
     },
     {
       label: "Reddit",
