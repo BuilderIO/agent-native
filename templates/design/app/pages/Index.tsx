@@ -142,10 +142,7 @@ import {
   writeDesignLibraryPrefs,
   type DesignLibraryPrefs,
 } from "@/lib/design-library-prefs";
-import {
-  navigateToDesignEditor,
-  warmDesignOpen,
-} from "@/lib/design-open-prefetch";
+import { warmDesignOpen } from "@/lib/design-open-prefetch";
 import {
   clearPendingGeneration,
   writePendingGeneration,
@@ -1049,7 +1046,7 @@ export default function Index() {
             })
             .catch(() => {});
           reportPromptSubmitted(result.id);
-          navigateToDesignEditor(navigate, `/design/${result.id}`);
+          void navigate(`/design/${result.id}`);
           return;
         } catch (error) {
           setNewDesignHandoffPending(false);
@@ -1184,7 +1181,7 @@ export default function Index() {
       homeSuggestionPromptTextRef.current = null;
       trace("persist", "new-design-handoff", { id });
       setNewDesignHandoffPending(true);
-      navigateToDesignEditor(navigate, `/design/${id}`);
+      void navigate(`/design/${id}`);
     },
     [
       createDesign,
@@ -1209,7 +1206,7 @@ export default function Index() {
     try {
       const { id, ready } = createDesign(t("home.untitledDesign"), "blank");
       await ready;
-      navigateToDesignEditor(navigate, `/design/${id}`);
+      void navigate(`/design/${id}`);
     } catch (error) {
       skipToEditorPendingRef.current = false;
       setNewDesignHandoffPending(false);
@@ -1273,7 +1270,7 @@ export default function Index() {
             queryKey: ["action", "list-designs"],
           });
           if (data?.id) {
-            navigateToDesignEditor(navigate, `/design/${data.id}`);
+            void navigate(`/design/${data.id}`);
           } else {
             setNewDesignHandoffPending(false);
           }
@@ -1623,9 +1620,7 @@ export default function Index() {
                         items={designs}
                         selectedIds={selectedDesignIds}
                         onSelectedIdsChange={setSelectedDesignIds}
-                        onOpen={(id) =>
-                          navigateToDesignEditor(navigate, `/design/${id}`)
-                        }
+                        onOpen={(id) => void navigate(`/design/${id}`)}
                         onIntent={warmDesignOpen}
                         presence={designPresence.data?.presence}
                         actions={{

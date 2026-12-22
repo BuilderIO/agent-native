@@ -10,7 +10,6 @@ import { useNavigate } from "react-router";
 
 import { DesignThumbnail } from "@/components/design/DesignThumbnail";
 import { isApplePlatform } from "@/hooks/useDesignHotkeys";
-import { navigateToDesignEditor } from "@/lib/design-open-prefetch";
 import { formatRelativeTime } from "@/lib/format-edited";
 
 const RESULT_LIMIT = 8;
@@ -150,7 +149,7 @@ export function DesignSidebarSearch() {
       query={query}
       onQueryChange={setQuery}
       onSelect={(result) => {
-        navigateToDesignEditor(navigate, `/design/${result.id}`);
+        void navigate(`/design/${result.id}`);
       }}
       inputRef={inputRef}
       maxLength={SEARCH_MAX_LENGTH}

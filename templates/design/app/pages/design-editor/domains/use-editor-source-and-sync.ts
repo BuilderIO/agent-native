@@ -45,7 +45,6 @@ import {
   DESIGN_IMPORT_FORMATS,
   requestImportFile,
 } from "@/lib/design-import-file-picker";
-import { navigateToDesignEditor } from "@/lib/design-open-prefetch";
 import type { PreparedFigImport } from "@/lib/fig-client-import";
 import { claimPendingDesignImport } from "@/lib/pending-import";
 
@@ -872,10 +871,7 @@ export function useEditorSourceAndSync({
               fileIds: result.files.map((f) => f.id),
             });
           }
-          navigateToDesignEditor(
-            navigate,
-            `/design/${result.designId ?? id}?editorView=overview`,
-          );
+          void navigate(`/design/${result.designId ?? id}?editorView=overview`);
         },
         onRetry: () => startImportFile(file),
         deps: {

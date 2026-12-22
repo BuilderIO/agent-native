@@ -42,10 +42,7 @@ import {
   writeDesignLibraryPrefs,
   type DesignLibraryPrefs,
 } from "@/lib/design-library-prefs";
-import {
-  navigateToDesignEditor,
-  warmDesignOpen,
-} from "@/lib/design-open-prefetch";
+import { warmDesignOpen } from "@/lib/design-open-prefetch";
 
 import { DesignLibraryControls } from "./DesignLibraryControls";
 import {
@@ -230,7 +227,7 @@ export function DesignLibraryPage({ archived }: { archived: boolean }) {
           items={designs}
           selectedIds={selectedIds}
           onSelectedIdsChange={setSelectedIds}
-          onOpen={(id) => navigateToDesignEditor(navigate, `/design/${id}`)}
+          onOpen={(id) => void navigate(`/design/${id}`)}
           onIntent={warmDesignOpen}
           presence={presence.data?.presence}
           actions={{

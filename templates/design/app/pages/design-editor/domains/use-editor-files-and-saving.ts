@@ -32,7 +32,6 @@ import type { FrameGeometry } from "@/components/design/multi-screen/types";
 import { useEditorPreferences } from "@/hooks/use-editor-preferences";
 import { isHostedInProcess } from "@/host/design-host-channel";
 import { recordSaveReplayOutcomes } from "@/lib/canvas-outcome-tracking";
-import { navigateToDesignEditor } from "@/lib/design-open-prefetch";
 import {
   acknowledgeDesignSaveOutboxEntry,
   createDesignSaveOutboxEntry,
@@ -952,9 +951,7 @@ export function useEditorFilesAndSaving({
             throw new Error("Missing copied design id");
           }
           clearEmbedAuthToken();
-          navigateToDesignEditor(navigate, `/design/${copiedId}${nextSearch}`, {
-            replace: true,
-          });
+          void navigate(`/design/${copiedId}${nextSearch}`, { replace: true });
         })
         .catch((error) => {
           postAuthSaveRef.current = null;
