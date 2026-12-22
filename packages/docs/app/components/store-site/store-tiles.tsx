@@ -3,7 +3,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 
-import { type App, appScreenshots } from "./store-content";
+import { type App, appScreenshots, homeCatalog } from "./store-content";
 import { listingText } from "./store-listing-copy";
 import type { TileTheme } from "./store-palettes";
 import { Rail } from "./store-rail";
@@ -24,6 +24,18 @@ export function StoreScreenshot({
   hero: boolean;
 }) {
   return <img {...props} loading={hero ? "eager" : "lazy"} decoding="async" />;
+}
+
+const copyWidths = [640, 960, 1400];
+
+// Smaller copies sit next to the original as name-640.webp and so on. Only the
+// Featured and Mods header pictures have them.
+export function smallerCopies(src: string, width: number) {
+  const copies = copyWidths
+    .filter((size) => size < width)
+    .map((size) => src.replace(".webp", `-${size}.webp`) + ` ${size}w`);
+  if (width <= 1400) copies.push(`${src} ${width}w`);
+  return copies.join(", ");
 }
 
 export function AppIcon({ app, size }: { app: App; size: number }) {
@@ -52,6 +64,7 @@ export function FeatureCard({
   summary,
   image,
   dimensions,
+  srcSet,
   eager = false,
   carousel,
   hero = false,
@@ -65,6 +78,7 @@ export function FeatureCard({
   summary: string;
   image: string;
   dimensions?: { width: number; height: number };
+  srcSet?: string | undefined;
   eager?: boolean;
   carousel?: boolean;
   hero?: boolean;
@@ -87,6 +101,12 @@ export function FeatureCard({
           <span className="store-hero-action">{action}</span>
           <StoreScreenshot
             hero={eager}
+            fetchPriority={eager ? "high" : undefined}
+            srcSet={srcSet}
+            sizes={
+              srcSet &&
+              "(min-width: 1280px) 684px, (min-width: 480px) 52vw, 80vw"
+            }
             src={image}
             width={dimensions?.width}
             height={dimensions?.height}
@@ -127,6 +147,11 @@ export function FeatureCard({
           {closeUp ?? (
             <StoreScreenshot
               hero={eager}
+              srcSet={srcSet}
+              sizes={
+                srcSet &&
+                "(min-width: 1280px) 310px, (min-width: 640px) 26vw, 47vw"
+              }
               src={image}
               width={dimensions?.width}
               height={dimensions?.height}
@@ -159,14 +184,20 @@ export function PromoTile({
 }) {
   const t = useT();
   const path = useStorePath();
+  const shot = appScreenshots(app).at(0);
   return (
     <FeatureCard
       to={path("/apps/store/" + app.id)}
       theme={theme}
       name={app.name}
       summary={listingText(app.id, t).tagline}
-      image={appScreenshots(app)[0]?.src ?? asset + app.icon}
-      dimensions={appScreenshots(app)[0]}
+      image={shot?.src ?? asset + app.icon}
+      dimensions={shot}
+      srcSet={
+        shot && homeCatalog.includes(app)
+          ? smallerCopies(shot.src, shot.width)
+          : undefined
+      }
       eager={eager}
       carousel={carousel}
       hero={hero}
@@ -258,7 +289,7 @@ export function FeaturedApps({ action }: { action?: ReactNode }) {
             <h2 id={id} className={storeTitle}>
               {t("store.featured")}
             </h2>
-            <div className="flex items-center gap-4">
+            <div className="flex min-h-9 items-center gap-4">
               {action}
               {controls}
             </div>

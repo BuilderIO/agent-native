@@ -1,4 +1,6 @@
-import { useShellSettled } from "../../shell-ready";
+import { useMemo } from "react";
+
+import { seededDraw, useStoreSeed } from "../../store-seed";
 import {
   appGroups,
   appsInGroup,
@@ -6,60 +8,49 @@ import {
   featuredApps,
   groupForApp,
   homeCatalog,
-  homeRows,
-  storeApps,
   type App,
   type AppGroupId,
 } from "./store-content";
 import {
   everydayMods,
   modAppIds,
-  mods,
   modsInGroup,
   type Mod,
 } from "./store-mods-data";
 import { modName } from "./store-mods-text";
-import { featuredTiles, themedTiles, type TileTheme } from "./store-palettes";
-
-// Keep the same ranking across filters, tabs and Back within a document.
-// SSR and the first hydration render both use the curated order.
-const rank = new Map<App | Mod, number>(
-  typeof window === "undefined"
-    ? []
-    : [...storeApps, ...mods].map((item) => [item, Math.random()]),
-);
+import { themedTiles, type TileTheme } from "./store-palettes";
 
 function categoryLead(app: App) {
   return app.id === "zen" || app.id === "zed";
 }
 
-function visitRank(item: App | Mod) {
-  return rank.get(item) ?? 0;
-}
-
-// Weighted sampling without replacement, using the existing per-visit draw.
-// Only Featured gets the boost. Category rows and mod rankings keep their order.
-function featuredRank(app: App) {
+// Weighted sampling without replacement. Only Featured gets the boost.
+// Category rows and mod rankings keep their order.
+function featuredRank(seed: number, app: App) {
   const group = groupForApp(app);
   const weight = group === "creative" || group === "develop" ? 1.4 : 1;
-  return visitRank(app) ** (1 / weight);
+  return seededDraw(seed, app.id) ** (1 / weight);
 }
 
 // Keep the category leads in place. All other illustrated homepage apps can
 // rotate into Featured, with the remaining apps filling the same compact rows.
-const picks = homeCatalog
-  .filter((app) => !categoryLead(app))
-  .sort((a, b) => featuredRank(b) - featuredRank(a))
-  .slice(0, featuredApps.length);
-const visit = {
-  picks,
-  tiles: themedTiles(picks, [], picks.length),
-  rows: homeCatalog.filter((app) => !picks.includes(app)),
-};
-const curated = { picks: featuredApps, tiles: featuredTiles, rows: homeRows };
+export function featuredPicks(seed: number) {
+  return homeCatalog
+    .filter((app) => !categoryLead(app))
+    .sort((a, b) => featuredRank(seed, b) - featuredRank(seed, a))
+    .slice(0, featuredApps.length);
+}
 
 export function useFeaturedShelf() {
-  return useShellSettled() ? visit : curated;
+  const seed = useStoreSeed();
+  return useMemo(() => {
+    const picks = featuredPicks(seed);
+    return {
+      picks,
+      tiles: themedTiles(picks, [], picks.length),
+      rows: homeCatalog.filter((app) => !picks.includes(app)),
+    };
+  }, [seed]);
 }
 
 function alike(a: App | Mod, b: App | Mod) {
@@ -71,7 +62,7 @@ function alike(a: App | Mod, b: App | Mod) {
 }
 
 function shelfItems<T extends App | Mod>(
-  mounted: boolean,
+  seed: number,
   items: readonly T[],
   candidates: readonly T[],
   shuffleRows = false,
@@ -80,7 +71,7 @@ function shelfItems<T extends App | Mod>(
   function score(item: T) {
     if (item === preferred) return -1;
     const niche = "app" in item && !everydayMods.includes(item);
-    return (mounted ? visitRank(item) : 0) + Number(niche);
+    return seededDraw(seed, item.id) + Number(niche);
   }
   function order(list: readonly T[]) {
     return [...list].sort((a, b) => score(a) - score(b));
@@ -102,19 +93,19 @@ export function useModShelf(
   candidates: readonly Mod[],
   shuffleRows = false,
 ) {
-  return shelfItems(useShellSettled(), items, candidates, shuffleRows);
+  return shelfItems(useStoreSeed(), items, candidates, shuffleRows);
 }
 
 export function useModShelves(
   previous: readonly TileTheme[] = [],
   category?: AppGroupId,
 ) {
-  const mounted = useShellSettled();
+  const seed = useStoreSeed();
   let above = previous;
   const shelves = appGroups.map(({ id }) => {
     const group = modsInGroup(id);
     const { picks, rows } = shelfItems(
-      mounted,
+      seed,
       category
         ? [...group].sort(
             (a, b) => modAppIds.indexOf(a.app) - modAppIds.indexOf(b.app),
@@ -131,14 +122,14 @@ export function useModShelves(
 }
 
 export function useAppShelves(discover: boolean) {
-  const mounted = useShellSettled();
+  const seed = useStoreSeed();
   const featured = useFeaturedShelf();
   // Featured shows one full-width card, so only that color sits above the shelves.
   let previous = featured.tiles.slice(0, 1).map((tile) => tile.theme);
   const shelves = appGroups.map(({ id }) => {
     const group = appsInGroup(id);
     const { picks, rows } = shelfItems(
-      mounted,
+      seed,
       group,
       group.filter((app) => eligibleApp(app) && !featured.picks.includes(app)),
       discover,

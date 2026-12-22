@@ -44,8 +44,12 @@ it.each(["change", "mod"] as const)(
   "reaches every original %s demo by keyboard among the added tabs",
   (kind) => {
     renderPlayer(kind);
-    const tabs = screen.getAllByRole("tab");
-    screen.getByRole("tab", { selected: true }).focus();
+    const all = screen.getAllByRole("tab");
+    const opener = screen.getByRole("tab", { selected: true });
+    opener.focus();
+    // oracle-change: the seed decides which film is open, so start from that tab.
+    const start = all.indexOf(opener);
+    const tabs = [...all.slice(start), ...all.slice(0, start)];
     const reached = new Set<string>();
     for (const tab of tabs) {
       expect(document.activeElement).toBe(tab);
@@ -90,7 +94,9 @@ it("pages the strip without changing the film and reveals the focused offscreen 
   renderPlayer("mod");
   const row = screen.getByRole("tablist").parentElement;
   if (!row) throw new Error("Missing tab strip scroll container");
-  const selected = screen.getByRole("tab", { selected: true });
+  const [selected] = screen.getAllByRole("tab");
+  assert.isDefined(selected);
+  fireEvent.click(selected);
   const scrollBy = vi.fn();
   Object.defineProperties(row, {
     clientWidth: { value: 360 },

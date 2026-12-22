@@ -13,6 +13,7 @@ import { afterEach, beforeEach, expect, it, onTestFinished, vi } from "vitest";
 
 import frFR from "../../i18n/fr-FR";
 import { ShellSettledProvider } from "../../shell-ready";
+import { StoreSeedProvider } from "../../store-seed";
 import { AppDetail } from "./store-apps";
 import {
   appGroups,
@@ -20,12 +21,14 @@ import {
   featuredApps,
   firstPartyNames,
   groupForApp,
+  homeCatalog,
   homeRows,
   storeApps,
 } from "./store-content";
 import { STORE_META, storeAppsMeta } from "./store-meta";
 import { modsInGroup } from "./store-mods-data";
 import { Rail } from "./store-rail";
+import { featuredPicks } from "./store-shelf";
 import { StorePages } from "./store-test-pages";
 import { FeaturedApps } from "./store-tiles";
 
@@ -102,52 +105,60 @@ it("shows each app once and accepts a localized category in search", () => {
   }
 });
 
-it("hydrates curated Featured links, then keeps one selection across the homepage and Apps page", async () => {
-  vi.resetModules();
-  // Equal draws make the modest category preference observable without
-  // a statistical test. Normal visit draws can select any eligible app.
-  const random = vi.spyOn(Math, "random").mockReturnValue(0.5);
-  onTestFinished(() => random.mockRestore());
-  const { StoreApps: VisitStore } = await import("./store-apps");
-  const { FeaturedApps: VisitFeatured } = await import("./store-tiles");
-  const { ShellSettledProvider: Settled } = await import("../../shell-ready");
-  random.mockRestore();
+const appLinks = (root: Element) =>
+  Array.from(
+    root.querySelectorAll<HTMLAnchorElement>('a[href*="/apps/"]'),
+    (link) => link.pathname + link.search,
+  );
 
-  const page = (mounted: boolean) => (
-    <Settled value={mounted}>
-      <MemoryRouter initialEntries={["/apps/"]}>
-        <VisitStore />
-      </MemoryRouter>
-    </Settled>
+function seeded(seed: number, at: string, settled: boolean) {
+  return (
+    <StoreSeedProvider value={seed}>
+      <ShellSettledProvider value={settled}>
+        <StorePages at={at} />
+      </ShellSettledProvider>
+    </StoreSeedProvider>
   );
-  const container = document.createElement("div");
-  container.innerHTML = renderToString(page(false));
-  document.body.append(container);
-  const links = (root: Element) =>
-    Array.from(
-      root.querySelectorAll<HTMLAnchorElement>('a[href*="/apps/store/"]'),
-      (link) => link.pathname,
-    );
+}
+
+// oracle-change: one server-drawn seed replaces the curated first render and the browser's own shuffle.
+it.each(["/apps/", "/apps/?category=creative", "/apps/mods/"])(
+  "keeps the server's order on %s through hydration for every seed",
+  (at) => {
+    const orders = new Set<string>();
+    for (const seed of [0, 1, 7, 123_456_789, 2 ** 31, 2 ** 32 - 1]) {
+      const container = document.createElement("div");
+      container.innerHTML = renderToString(seeded(seed, at, false));
+      document.body.append(container);
+      const order = appLinks(container);
+      orders.add(order.join());
+      const errors = vi.spyOn(console, "error");
+      const view = render(seeded(seed, at, false), {
+        container,
+        hydrate: true,
+      });
+      expect(appLinks(container)).toEqual(order);
+      view.rerender(seeded(seed, at, true));
+      expect(appLinks(container)).toEqual(order);
+      expect(errors).not.toHaveBeenCalled();
+      errors.mockRestore();
+      view.unmount();
+      container.remove();
+    }
+    expect(orders.size).toBe(6);
+  },
+);
+
+it("keeps one Featured selection across the homepage, filters and the Apps page", () => {
+  const { container } = render(seeded(42, "/apps/", true));
   const featured = () =>
-    links(screen.getByRole("region", { name: "store.featured" }));
-  const initial = featuredApps.map(
-    (app) => "/fr-fr/apps/store/" + app.id + "/",
-  );
-  expect(featured()).toEqual(initial);
-  const view = render(page(false), { container, hydrate: true });
-  expect(featured()).toEqual(initial);
-  view.rerender(page(true));
+    appLinks(screen.getByRole("region", { name: "store.featured" })).filter(
+      (href) => href.includes("/apps/store/"),
+    );
   const picks = featured();
   // oracle-change: the Featured carousel now spans four desktop pages.
   expect(picks).toHaveLength(8);
   expect(new Set(picks).size).toBe(8);
-  const favored = storeApps.filter((app) =>
-    ["creative", "develop"].includes(groupForApp(app)),
-  );
-  expect(favored.map((app) => "/fr-fr/apps/store/" + app.id + "/")).toEqual(
-    expect.arrayContaining(picks),
-  );
-  expect(picks.some((href) => !initial.includes(href))).toBe(true);
   const promos = Array.from(
     container.querySelectorAll<HTMLAnchorElement>(
       'a[href*="/apps/store/"]:has(h3)',
@@ -162,19 +173,37 @@ it("hydrates curated Featured links, then keeps one selection across the homepag
 
   const home = document.createElement("div");
   home.innerHTML = renderToString(
-    <Settled value>
+    <StoreSeedProvider value={42}>
       <MemoryRouter>
-        <VisitFeatured />
+        <FeaturedApps />
       </MemoryRouter>
-    </Settled>,
+    </StoreSeedProvider>,
   );
-  const catalog = links(home);
+  const catalog = appLinks(home);
   expect(catalog.slice(0, picks.length)).toEqual(picks);
   expect(catalog.sort()).toEqual(
     [...featuredApps, ...homeRows]
       .map((app) => "/fr-fr/apps/store/" + app.id + "/")
       .sort(),
   );
+});
+
+it("features creative and developer apps a little more often than the rest", () => {
+  const counts: Record<string, number[]> = { favored: [], other: [] };
+  for (const app of homeCatalog) {
+    if (app.id === "zen" || app.id === "zed") continue;
+    let times = 0;
+    for (let seed = 0; seed < 2000; seed++) {
+      const picks = featuredPicks(seed);
+      if (picks.includes(app)) times++;
+    }
+    const group = groupForApp(app);
+    const favored = group === "creative" || group === "develop";
+    counts[favored ? "favored" : "other"]?.push(times);
+    expect(times).toBeGreaterThan(400);
+  }
+  const { favored = [], other = [] } = counts;
+  expect(Math.min(...favored)).toBeGreaterThan(Math.max(...other));
 });
 
 it("returns to the same Featured page on Back, but starts a new visit at the first app", () => {
@@ -379,9 +408,6 @@ it("opens Desktop collection and search links", () => {
 });
 it("leads Discover with apps and links directly into a category", () => {
   const { container } = render(<StorePages at="/apps/" />);
-  expect(container.querySelector("li a")?.getAttribute("href")).toContain(
-    "/store/excalidraw/",
-  );
   // oracle-change: Discover keeps all apps in each category, including the Featured picks.
   const shelves = Array.from(container.querySelectorAll("section section"));
   expect(
@@ -731,7 +757,7 @@ it("gives neighboring highlights on Apps and Mods clearly different colors", () 
       .size,
   ).toBe(3);
   expect(
-    highlights.filter((card) => card.href?.includes("/apps/mods/")),
+    highlights.filter((card) => /\/apps\/mods\/|mod=/.test(card.href ?? "")),
   ).toHaveLength(2);
   discover.unmount();
   const modCards = cards(render(<StorePages at="/apps/mods/" />).container);

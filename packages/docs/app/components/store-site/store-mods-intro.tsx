@@ -7,7 +7,7 @@ import { useModCopy } from "./store-mods-copy";
 import { modIcon, mods } from "./store-mods-data";
 import { modHref, modsIntroId } from "./store-pages";
 import { useStorePath } from "./store-site-flag";
-import { StoreScreenshot } from "./store-tiles";
+import { smallerCopies, StoreScreenshot } from "./store-tiles";
 
 const mod = mods.find((entry) => entry.id === "photocraft-darkroom");
 const app = apps.find((entry) => entry.id === mod?.app);
@@ -18,10 +18,18 @@ function ModExample() {
   const copy = useModCopy();
   if (!mod || !app) return null;
   function shot(step: "before" | "after") {
+    const src = `/store-preview/mods/photocraft-darkroom-${step}.webp`;
     return (
       <StoreScreenshot
         hero
-        src={`/store-preview/mods/photocraft-darkroom-${step}.webp`}
+        fetchPriority="high"
+        src={src}
+        srcSet={smallerCopies(src, 1920)}
+        sizes={
+          step === "before"
+            ? "(min-width: 1024px) 260px, 40vw"
+            : "(min-width: 1024px) 500px, 76vw"
+        }
         width={1600}
         height={1000}
         alt={t(
