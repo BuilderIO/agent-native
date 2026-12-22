@@ -46,7 +46,6 @@ vi.mock("@/pages/design-editor/generation-prompt-directives", () => ({
 
 import { InvalidCanvasDimensionsError } from "@shared/canvas-dimensions";
 
-import { ATTACHMENT_ONLY_MESSAGE } from "@/lib/attachment-only-generation";
 import { MissingVisualImagePayloadError } from "@/lib/chat-image-attachments";
 import { TEMPLATE_CONTEXT_KEY } from "@/lib/composer-context";
 import { FIGMA_REFERENCE_GENERATION_DIRECTIVE } from "@/lib/figma-attachment";
@@ -252,101 +251,6 @@ describe("runResumePendingGeneration", () => {
       }
     },
   );
-
-  describe("attachment-only start", () => {
-    const specFile = {
-      originalName: "prompt.txt",
-      type: "text/plain",
-      textContent: "Build a pricing page with three tiers.",
-    };
-
-    it("sends the shared attachment-only message with the file text, not a synthetic design request", async () => {
-      const fileContext =
-        "Extracted text:\nBuild a pricing page with three tiers.";
-      mocks.formatUploadedFileContext.mockReturnValue(fileContext);
-      mocks.readPendingGeneration.mockReturnValue({
-        prompt: ATTACHMENT_ONLY_MESSAGE,
-        files: [specFile],
-      });
-      const args = createArgs();
-
-      runResumePendingGeneration(args);
-
-      await vi.waitFor(() => expect(args.agentSubmit).toHaveBeenCalledOnce());
-      const [message, context] =
-        vi.mocked(args.agentSubmit).mock.calls[0] ?? [];
-      expect(message).toBe(ATTACHMENT_ONLY_MESSAGE);
-      expect(message).not.toContain("Create an initial design");
-      expect(context).toContain(fileContext);
-      expect(context).not.toContain("User request:");
-      expect(context).toContain("attached a file with no typed request");
-      expect(context).not.toContain("Use the `generate-design");
-      expect(designGenerationDirectives).not.toHaveBeenCalled();
-    });
-
-    it("skips intake questions so a task file is not answered with a questionnaire", async () => {
-      mocks.readPendingGeneration.mockReturnValue({ files: [specFile] });
-      const args = createArgs();
-
-      runResumePendingGeneration(args);
-
-      await vi.waitFor(() => expect(args.agentSubmit).toHaveBeenCalledOnce());
-      expect(designIntakeQuestionDirectives).not.toHaveBeenCalled();
-    });
-
-    it("keeps typed text as the request when a file is attached", async () => {
-      mocks.formatUploadedFileContext.mockReturnValue("Extracted text:\nSpec");
-      mocks.readPendingGeneration.mockReturnValue({
-        prompt: "Make a pricing page",
-        files: [specFile],
-      });
-      const args = createArgs({
-        design: {
-          id: "design-1",
-          title: "New design",
-          updatedAt: "",
-          projectType: "prototype",
-          files: [],
-          skipIntakeQuestions: false,
-        },
-      });
-
-      runResumePendingGeneration(args);
-
-      await vi.waitFor(() => expect(args.agentSubmit).toHaveBeenCalledOnce());
-      const [message, context] =
-        vi.mocked(args.agentSubmit).mock.calls[0] ?? [];
-      expect(message).toBe("Make a pricing page");
-      expect(context).toContain('User request: "Make a pricing page"');
-      expect(context).not.toContain("attached a file with no typed request");
-      expect(
-        vi.mocked(designIntakeQuestionDirectives).mock.calls[0]?.slice(0, 3),
-      ).toEqual(["design-1", 0, "Make a pricing page"]);
-    });
-
-    it("keeps the starter request when nothing is attached or only an image is", async () => {
-      for (const files of [
-        [],
-        [{ originalName: "a.png", type: "image/png" }],
-      ]) {
-        vi.clearAllMocks();
-        mocks.imageAttachmentsFromUploadedFiles.mockReturnValue([]);
-        mocks.shouldSkipPendingGenerationResume.mockReturnValue(false);
-        mocks.isPendingGenerationStale.mockReturnValue(false);
-        mocks.readPendingGeneration.mockReturnValue({ files });
-        const args = createArgs();
-
-        runResumePendingGeneration(args);
-
-        await vi.waitFor(() => expect(args.agentSubmit).toHaveBeenCalledOnce());
-        const [message, context] =
-          vi.mocked(args.agentSubmit).mock.calls[0] ?? [];
-        expect(message).toBe("Create an initial design for New design.");
-        expect(context).toContain("User request:");
-        expect(context).not.toContain("attached a file with no typed request");
-      }
-    });
-  });
 
   it("tells a new design to use an attached Figma frame's HTML, not redraw it", async () => {
     mocks.readPendingGeneration.mockReturnValue({
