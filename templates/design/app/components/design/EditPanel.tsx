@@ -2515,7 +2515,7 @@ export const EditPanel = memo(function EditPanel({
               <DesignPropertyInspector
                 aria-label={t("designEditor.columnHead.inspector")}
                 tabIndex={0}
-                className="min-h-0 flex-1 overscroll-contain"
+                className="grab-scrollbar min-h-0 flex-1 overscroll-contain"
                 onWheelCapture={() => {
                   userScrollIntentRef.current = true;
                 }}

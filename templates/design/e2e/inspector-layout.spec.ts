@@ -175,15 +175,16 @@ test("reaches the inspector by Tab, scrolls it by keyboard, and keeps the sticky
     return { top: rect.top, bottom: rect.bottom };
   });
   const box = await header.boundingBox();
-  expect(box).not.toBeNull();
-  expect(box!.y).toBeGreaterThanOrEqual(frame.top - 1);
-  expect(box!.y + box!.height).toBeLessThanOrEqual(frame.bottom + 1);
+  if (!box) throw new Error("The inspector header is not visible");
+  expect(box.y).toBeGreaterThanOrEqual(frame.top - 1);
+  expect(box.y + box.height).toBeLessThanOrEqual(frame.bottom + 1);
 
   // Sticky content must not show the scrolled sections through the header.
   const headerAlpha = await header.evaluate((el) => {
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 1;
-    const ctx = canvas.getContext("2d")!;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Cannot measure the header background");
     ctx.fillStyle = getComputedStyle(el).backgroundColor;
     ctx.fillRect(0, 0, 1, 1);
     return ctx.getImageData(0, 0, 1, 1).data[3];
@@ -205,6 +206,8 @@ test.describe("native scrollbar", () => {
     expect(await scrollTop()).toBe(0);
     const track = await scroller.evaluate((el) => {
       const rect = el.getBoundingClientRect();
+      if (!(el instanceof HTMLElement))
+        throw new Error("Expected an HTML scroller");
       const gutter = el.offsetWidth - el.clientWidth;
       const x = rect.right - gutter / 2;
       const y = rect.bottom - 8;
