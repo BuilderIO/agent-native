@@ -179,14 +179,14 @@ async function startRetryGeneration(
       : "(Retrying — the previous attempt did not complete.)";
   let generationDirectives: string[];
   try {
-    generationDirectives = attachmentOnly
-      ? []
-      : promptState.templateId
-        ? designTemplateRefinementDirectives(
-            id,
-            promptState.templateId,
-            images.length,
-          )
+    generationDirectives = promptState.templateId
+      ? designTemplateRefinementDirectives(
+          id,
+          promptState.templateId,
+          images.length,
+        )
+      : attachmentOnly
+        ? []
         : designGenerationDirectives(
             id,
             images.length,

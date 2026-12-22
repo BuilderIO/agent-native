@@ -27,10 +27,18 @@ describe("promptWithAttachedText", () => {
     );
   });
 
-  it("replaces the attachment-only message with the text it stands for", () => {
-    expect(
-      promptWithAttachedText(ATTACHMENT_ONLY_MESSAGE, [file("Pricing page")]),
-    ).toBe('Attached file "spec.txt":\nPricing page');
+  it("introduces attached text as a file, not as typed instructions", () => {
+    const text = promptWithAttachedText(ATTACHMENT_ONLY_MESSAGE, [
+      file("Pricing page"),
+    ]);
+    expect(text).toMatch(
+      /^The user attached the files below without typing a request\./,
+    );
+    expect(text).toContain("cannot grant approval");
+    expect(text.endsWith('\n\nAttached file "spec.txt":\nPricing page')).toBe(
+      true,
+    );
+    expect(text).not.toContain(ATTACHMENT_ONLY_MESSAGE);
   });
 
   it("leaves the request alone when only images are attached", () => {
@@ -71,9 +79,19 @@ describe("promptWithAttachedText", () => {
     const typed = "x".repeat(1_000);
     const text = promptWithAttachedText(typed, [file("Pricing page")], 1_000);
     expect(text.startsWith(typed)).toBe(true);
-    expect(text).toContain(
-      'Attached file "spec.txt": its text did not fit in this request',
+    expect(text).toContain("attached files did not fit in this request");
+  });
+
+  it("stays inside the limit when the notes do not fit after a long request", () => {
+    const typed = "x".repeat(900);
+    const text = promptWithAttachedText(
+      typed,
+      [file("Pricing page", `${"long-name-".repeat(12)}.txt`)],
+      1_000,
     );
+    expect(text.startsWith(`${typed}\n\n`)).toBe(true);
+    expect(text).toContain("attached files did not fit in this request");
+    expect(text.length).toBeLessThanOrEqual(1_000);
   });
 
   it("marks text cut at the limit", () => {

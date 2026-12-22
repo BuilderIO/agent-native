@@ -1403,7 +1403,7 @@ describe("PromptPopover submit failure recovery", () => {
       });
 
       expect(onSubmit).toHaveBeenCalledTimes(1);
-      const composer = container!.querySelector(
+      const composer = container?.querySelector(
         '[data-testid="prompt-composer"]',
       );
       expect(composer?.getAttribute("data-initial-text")).toBe("");
