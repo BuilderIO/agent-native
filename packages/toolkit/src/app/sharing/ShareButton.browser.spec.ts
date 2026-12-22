@@ -16,14 +16,8 @@ describe("share invite suggestions", () => {
   ])(
     "keeps General access clickable at $width × $height while a long suggestion list is open",
     async (viewport) => {
-      const { page, goto } = await fixture.newPage(viewport);
+      const { page, errors, goto } = await fixture.newPage(viewport);
       try {
-        const errors: string[] = [];
-        page.on("pageerror", (error) => errors.push(error.message));
-        page.on("response", (response) => {
-          if (response.status() >= 400)
-            errors.push(`${response.status()} ${response.url()}`);
-        });
         await goto();
         const input = page.getByRole("combobox", {
           name: "Add people by email",
@@ -66,7 +60,6 @@ describe("share invite suggestions", () => {
         await page
           .getByRole("option", { name: "Anyone with the link" })
           .waitFor({ timeout: 3000 });
-        expect(errors).toEqual([]);
       } finally {
         await page.close();
       }
@@ -76,12 +69,6 @@ describe("share invite suggestions", () => {
   it("selects and scrolls to a suggestion from the keyboard", async () => {
     const { page, goto } = await fixture.newPage();
     try {
-      const errors: string[] = [];
-      page.on("pageerror", (error) => errors.push(error.message));
-      page.on("response", (response) => {
-        if (response.status() >= 400)
-          errors.push(`${response.status()} ${response.url()}`);
-      });
       await goto();
       const input = page.getByRole("combobox", { name: "Add people by email" });
       const list = page.getByRole("listbox");
@@ -105,7 +92,6 @@ describe("share invite suggestions", () => {
           .getByRole("combobox", { name: "General access" })
           .isVisible(),
       ).toBe(true);
-      expect(errors).toEqual([]);
     } finally {
       await page.close();
     }

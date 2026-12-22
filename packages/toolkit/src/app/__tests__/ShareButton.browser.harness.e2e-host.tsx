@@ -5,7 +5,7 @@ import path from "node:path";
 
 import type { Browser, BrowserType, Page } from "playwright";
 import { createServer, type ViteDevServer } from "vite";
-import { afterAll, beforeAll, expect } from "vitest";
+import { afterAll, afterEach, beforeAll, expect } from "vitest";
 
 const requireFromTemplate = createRequire(
   path.resolve(process.cwd(), "../../templates/chat/package.json"),
@@ -61,6 +61,11 @@ export function useShareBrowserFixture(chromium: BrowserType) {
   let server: ViteDevServer | undefined;
   let browser: Browser | undefined;
   let cacheDir: string | undefined;
+  const errors: string[] = [];
+
+  afterEach(() => {
+    expect(errors.splice(0)).toEqual([]);
+  });
 
   beforeAll(async () => {
     cacheDir = await mkdtemp(path.join(os.tmpdir(), "share-browser-vite-"));
@@ -115,6 +120,11 @@ export function useShareBrowserFixture(chromium: BrowserType) {
     async newPage(viewport?: { width: number; height: number }) {
       if (!server || !browser) throw new Error("Share fixture did not start");
       const page = await browser.newPage(viewport ? { viewport } : undefined);
+      page.on("pageerror", (error) => errors.push(error.message));
+      page.on("response", (response) => {
+        if (response.status() >= 400)
+          errors.push(`${response.status()} ${response.url()}`);
+      });
       try {
         await mockShareApi(page);
       } catch (error) {
@@ -128,6 +138,7 @@ export function useShareBrowserFixture(chromium: BrowserType) {
       }
       return {
         page,
+        errors,
         goto: (query = "") =>
           page.goto(new URL(`/share-test${query}`, base).toString()),
       };
