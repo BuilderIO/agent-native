@@ -227,11 +227,12 @@ export function SectionNav({
       {label}
     </option>
   ));
+  // The shadow hides rings that reach past the sides of the page as they scroll by.
   return (
     <nav
       ref={nav}
       aria-label={copy.nav}
-      className="sticky top-16 z-30 -mt-4 flex gap-5 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] py-3 text-sm whitespace-nowrap text-[var(--b-text-secondary)] md:-mt-8"
+      className="sticky top-16 z-30 -mt-4 flex gap-5 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] shadow-[-8px_0_var(--b-bg-page),8px_0_var(--b-bg-page)] py-3 text-sm whitespace-nowrap text-[var(--b-text-secondary)] md:-mt-8"
     >
       <select
         className="w-full min-w-0 bg-[var(--b-bg-page)] text-base text-[var(--b-text-primary)] lg:hidden"
