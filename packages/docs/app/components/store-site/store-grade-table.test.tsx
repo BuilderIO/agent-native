@@ -6,7 +6,17 @@ import { benchmarkRows } from "../../lib/store-report.server";
 import { alternatives } from "./store-alternatives-data";
 import { guideScore } from "./store-benchmark-compatibility";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
-import { defaults, fitScore } from "./store-scoring";
+import {
+  appValues,
+  defaults,
+  fitScore,
+  missingGrades,
+  originalValues,
+  overallWeights,
+  rankApps,
+  rankingNote,
+  weightsText,
+} from "./store-scoring";
 
 afterEach(cleanup);
 
@@ -96,6 +106,45 @@ it("leaves out a grade column only while nobody on the page has that grade", () 
   expect(
     weak.getByText("Performance and overall grades are coming."),
   ).toBeTruthy();
+});
+
+it("can leave user feedback out of the overall grade with one setting", () => {
+  const on = overallWeights(true);
+  const off = overallWeights(false);
+  expect(defaults).toEqual(on);
+  const measured = guideScore(full);
+  const silent = { ...measured, feedback: null };
+  expect(fitScore(silent, on).score).toBeNull();
+  // Without feedback the other four keep 40 : 20 : 20 : 10.
+  const [features = 0, files = 0, speed = 0, development = 0] =
+    measured.values.map((value) => value ?? 0);
+  const expected = (features * 4 + files * 2 + speed * 2 + development) / 9;
+  expect(fitScore(silent, off).score).toBeCloseTo(expected);
+  expect(fitScore(measured, off).score).toBeCloseTo(expected);
+  // The grade itself still shows, and every other category is still needed.
+  expect(fitScore(measured, off).values.at(4)).toBe(51);
+  expect(fitScore({ ...silent, performance: null }, off).score).toBeNull();
+
+  const original = {
+    features: 100,
+    performance: 80,
+    feedback: null,
+    development: 100,
+    compares: false,
+  };
+  expect(originalValues(original, on).overall).toBeNull();
+  expect(originalValues(original, off).overall).toBeCloseTo(660 / 7);
+
+  const gap = appValues(fitScore({ ...silent, performance: null }, off));
+  expect(missingGrades("PhotoCraft", gap, true)).toContain("more user reports");
+  expect(missingGrades("PhotoCraft", gap, false)).toBe(
+    "No overall grade yet. PhotoCraft needs speed tests.",
+  );
+  expect(rankApps([silent], on).ranked).toEqual([]);
+  expect(rankApps([silent], off).ranked).toHaveLength(1);
+  expect(rankingNote(rankApps([silent], on), true)).not.toContain("apart from");
+  expect(weightsText(true)).toContain("user feedback for 10%");
+  expect(weightsText(false)).toContain("doesn’t count toward the overall one");
 });
 
 it("gives no overall score without a measured performance score", () => {

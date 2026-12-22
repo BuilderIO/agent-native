@@ -246,6 +246,35 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(score("Brave")).toBe(braveScore);
 });
 
+it("ranks only apps with every grade and lists the rest with the grades they have", () => {
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const names = (heading: string) =>
+    [
+      ...(view
+        .getByRole("heading", { name: heading })
+        .parentElement?.querySelectorAll("a") ?? []),
+    ].map((row) => row.getAttribute("aria-label") ?? "");
+  const total = names("Rankings").length + names("Not ranked yet").length;
+  expect(total).toBe(benchmarkRows().length);
+  for (const label of names("Rankings"))
+    expect(label).not.toContain("Not yet graded");
+  for (const label of names("Not ranked yet")) {
+    expect(label).toContain("Overall Not yet graded");
+    expect(label).toMatch(/ · [\d.]+\/100/);
+  }
+  // Moving all the weight away from a missing grade ranks nobody new.
+  const unranked = names("Not ranked yet");
+  fireEvent.change(view.getByRole("slider", { name: "Features" }), {
+    target: { value: "100" },
+  });
+  expect(names("Not ranked yet")).toEqual(unranked);
+  // Nothing to rank still explains itself.
+  fireEvent.click(view.getByRole("button", { name: "Office" }));
+  expect(view.queryByRole("heading", { name: "Rankings" })).toBeNull();
+  expect(view.getByText(/^None of these apps has a grade in/)).toBeTruthy();
+  expect(names("Not ranked yet")).toHaveLength(3);
+});
+
 it("switches OpenPencil screenshots, captions and full-size links together", async () => {
   const slides = openPencilSlides;
   const next = slides.at(1);

@@ -59,6 +59,13 @@ import {
   buildStorePages,
   buildModPages,
 } from "./components/store-site/store-pages";
+import {
+  appValues,
+  gradeColumns,
+  gradesMarkdown,
+  rankApps,
+  rankingNote,
+} from "./components/store-site/store-scoring";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
 import {
@@ -809,6 +816,25 @@ function titleFromSlug(slug: string): string {
 }
 
 function benchmarkPages() {
+  const result = rankApps(benchmarkRows().map(guideScore));
+  const note = rankingNote(result);
+  const list = (title: string, rows: typeof result.ranked) =>
+    rows.length
+      ? [
+          "## " + title,
+          "",
+          ...rows.map((row) =>
+            [
+              `- [${row.app} vs. ${row.original}](${benchmarkHref(row)})`,
+              ...gradesMarkdown(
+                appValues(row),
+                gradeColumns.map(() => true),
+              ).map((line) => line.slice(2)),
+            ].join("; "),
+          ),
+          "",
+        ]
+      : [];
   return [
     ...buildReviewPages(guideScore, SITE_URL),
     {
@@ -818,10 +844,9 @@ function benchmarkPages() {
         "",
         benchmarkIndex.description,
         "",
-        ...benchmarkRows().map(
-          (row) => `- [${row.app} vs. ${row.original}](${benchmarkHref(row)})`,
-        ),
-        "",
+        ...(note ? [note, ""] : []),
+        ...list("Rankings", result.ranked),
+        ...list("Not ranked yet", result.unranked),
         `- [${benchmarkMethodology.title}](${benchmarkMethodology.path})`,
         `- [${codingStudy.title}](${codingStudy.path}${codingStudy.hash})`,
         "",
