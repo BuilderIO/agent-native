@@ -10,12 +10,12 @@ const guides = {
         alt: "A sunset in PhotoCraft with the Curves adjustment expanded",
       },
       original: {
-        src: "/store-preview/samples/curves-photoshop.webp",
+        src: "/store-preview/samples/curves-photoshop-window.webp",
         alt: "The same sunset in Photoshop with the Curves properties open",
       },
     },
     editor: {
-      src: "/store-preview/samples/lake-photoshop.webp",
+      src: "/store-preview/samples/lake-photoshop-window.webp",
       width: 3110,
       height: 1952,
       alt: "Photoshop with the same alpine lake photograph open",

@@ -62,7 +62,7 @@ export const photocraft: AppGuide = {
           "Curves opens above the layers. The tall graph is easy to drag, but it pushes the layer list down.",
       },
       {
-        src: "/store-preview/guides/photocraft/curves-photoshop.webp",
+        src: "/store-preview/guides/photocraft/curves-photoshop-window.webp",
         width: 1600,
         height: 972,
         alt: "The same sunset in Photoshop with the Curves properties open",

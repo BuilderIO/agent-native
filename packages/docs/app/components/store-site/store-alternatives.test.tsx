@@ -73,7 +73,7 @@ it("keeps app links and visible switching advice in the generated guides", async
     );
   expect(hero).toContain('loading="eager"');
   expect(html).toContain("lake-compositor.webp");
-  expect(html).toContain("lake-photoshop.webp");
+  expect(html).toContain("lake-photoshop-window.webp");
   // oracle-change: A three-way comparison offers both reviews without a single-app hero.
   expect(html).toContain('href="/apps/reviews/photocraft/"');
   expect(html).toContain('href="/apps/reviews/compositor/"');
