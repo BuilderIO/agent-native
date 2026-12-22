@@ -1,66 +1,63 @@
 ---
 title: "Customize an app with mods"
-description: "Add a mod to change how an app looks or works. Choose Get, keep working while it installs and remove it any time."
+description: "A mod changes how an app looks or works. Try a different toolbar in FigCraft, undo the change or describe a mod of your own."
 ---
 
 # Customize an app with mods
 
-A mod is a change to an app itself, such as a new look or a different control. Choose **Get** and the mod installs while you keep working. You manage your mods from one place.
+A mod changes how an app looks or works. **Classic UI**, for example, moves FigCraft's drawing tools from the bottom of the window to the top.
 
 ## How mods work
 
-Mods change the app you installed, not the files you create with it.
+You can [browse free mods](/apps/mods/) without signing in. To add or make a mod, you connect an AI account. An existing subscription to ChatGPT (Plus, Pro or Team) or Claude (Pro, Max or Team) works. Other providers may charge by usage. You don't need an Agent-Native account for FigCraft.
 
-- **Get:** Choose **Get** on a mod. A small progress circle shows while it installs.
-- **Keep working:** The mod installs in the background, so you can keep using the app.
-- **Reload:** The app reloads with the mod when it is ready.
+## Check what a mod does {#read-the-code-first}
+
+Click a mod's name to see what it changes and where to find the feature. **View code**, when available, shows the changes line by line. You can skip it. Only install mods you trust.
 
 ## Install a mod
 
-1. Open **Store → Mods** and find a mod. Each app's page in the Store also lists its mods.
-2. Choose **Get** beside the mod.
-3. The first time you open an app from the Store, a sheet may ask **Want to install any extensions as well?** Choose the optional mods you want, then choose **Open**. You can also choose **Skip for now** and add mods later.
-4. Keep using the app. The button shows **Queued** or **Installing…** with a progress circle, then **Installed** when it is done.
-5. When the mod is ready, the app reloads on its own.
+1. [Get FigCraft](/docs/desktop#local-apps-from-the-store) and save any open work.
+2. In Agent-Native, choose **Store → Mods**. Type **Classic UI** in **Search mods**.
+3. Check that the result says **for FigCraft**, then click **Get**.
+4. If **Connect AI to add mods** appears, choose **ChatGPT** or **Claude** and sign in. Choose **More providers** for other options. The install continues once you connect.
+5. When **Get** changes to **Manage**, open **My Apps → FigCraft**. Look for the toolbar across the top.
 
-To stop an install, hover over the progress circle and choose the **X**.
+![Classic UI for FigCraft in the Mods tab, with Get beside it and Make a mod and Manage installed mods above.](/screenshots/docs/mods-classic-ui.webp)
 
-If the app has unsaved work, it does not reload on top of it. You see a note to save your work and reopen the app, with a **Reopen** button for T3 Code. T3 Code reloads by itself once it has no active work.
-
-## Read the code first
-
-Some mods have a **View code** link. It shows exactly what the mod changes. A small style mod touches a few lines, so you can read all of it. Larger mods can add panels or commands. Read what a mod touches before you install it, the same way you would read a pull request.
+You can keep working during installation. To cancel, point to the spinning circle and click the square if it appears.
 
 ## Manage your mods
 
-Open **Store → Installed** and choose **Manage installed mods** to see the mods you have installed.
+For **Classic UI**, click the spiral icon at the top left of FigCraft and choose **View → Panels → Classic UI** to switch between the two layouts. The mod stays installed.
 
-- **Uninstall** removes a mod from **Manage installed mods**.
-- **Remove** takes a mod out of the app from its card in the Store. Some mods show **Pause** and **Resume** instead, so you can turn one off without losing it.
-- **Undo** reverses the last change a mod made to an app.
-- **Update** appears when a newer version of an installed mod is available.
-- **Roll back** returns T3 Code, or another app you changed from source, to the version before your last change.
+To manage any installed mod, choose **Store → Mods → Manage installed mods**. Under **Mods**, click **Manage** beside the mod's name.
+
+- **Turn it off temporarily.** Choose **Pause** if available. **Resume** turns it back on. If there's no **Pause**, remove the mod and **Get** it again later.
+- **Remove one mod.** Choose **Uninstall mod** and confirm if asked.
+- **Reverse the latest change to the app.** Choose **Undo last change** if available. If several mods were added together, the button says how many, such as **Undo 2 mods**, and removes all of them.
 
 ## Make your own mod
 
-You do not need to find a mod to get a change you want.
+1. Choose **Store → Mods → Make a mod** and select **FigCraft**. If you aren't asked to pick an app, FigCraft is already selected.
+2. Connect AI if asked. In the chat, describe one change and send it. For example, “Add a button beside the zoom level that resets the canvas to 100%. Leave the other controls alone.”
+3. The AI agent in the chat may apply the change automatically. If asked, choose **Review changes**, then **Apply** if it looks right. If you see **Build preview**, click it to try the change, then choose **Keep** or **Discard**.
+4. Open FigCraft from **My Apps** if it isn't on screen. Zoom in and try the new button. If it doesn't reset the zoom, tell the agent what happened in the same chat.
 
-1. In a supported app, choose **Make your own mod**.
-2. Describe the change in plain language.
-3. Review the changes and choose **Build preview** to try them in the app. Then choose **Keep** to save the change, or **Discard** to throw it away.
-
-Only mods you make yourself, and a few mods that open a detail page first, ask you to build a preview. A mod you install with **Get** does not have a separate preview step.
+To undo a change you kept, save your drawing first. In FigCraft's tab, open the three-dot **App options** menu at the top right and choose **History**. Point to an earlier version and click **Restore**. This takes the app back to that version, so it also undoes any changes made after it.
 
 ## Share a mod
 
-1. Make a change and choose **Keep** to save it.
-2. Choose **Publish mod** beside the change in the app's **History**. Your agent prepares a Store listing with a name, description and screenshots.
-3. Check the listing, then choose **Submit for review**. Only reviewers see it at this point.
-4. Once it's approved, choose **Publish on GitHub** to make the mod and its listing public.
+If **Publish mod** appears beside your current change in **App options → History**, click it to have your agent prepare a listing. Choose **Review mod listing** and check the text and screenshots for private details. To keep it private, stop before **Submit for review**.
 
-If you work from the terminal, you can [publish a mod to your own GitHub repository](/docs/mod-cli-publish) and share the link.
+## If something goes wrong
+
+- **You closed AI setup.** That cancels the request. Click **Get** or **Make a mod** again and finish connecting.
+- **The mod doesn't show up.** Check **View progress** if available. A clock means another change is going first. After installation, check the mod's page for where to find the new feature. If the app looks as if none of your mods are there, open **App options** and choose **Back to my version** if you see it.
+- **Unsaved work stops a reload.** Save your files, then choose **Reopen**. If there's no button, close the app's tab and open it again from **My Apps**.
+- **The app won't open after a mod.** For a mod from the Store, choose **Store → Mods → Manage installed mods**, then **Manage → Uninstall mod**. For a change you made yourself, choose **App options → History** and restore an earlier version. Then open the app from **My Apps**.
 
 ## Next steps
 
-- [Get started with desktop apps](/docs/desktop) if you have not installed Agent-Native yet.
-- [Browse all mods](/apps/mods) in the Store.
+- [Browse all mods](/apps/mods/) in the Store.
+- [Get started with desktop apps](/docs/desktop) to install Agent-Native on your Mac.
