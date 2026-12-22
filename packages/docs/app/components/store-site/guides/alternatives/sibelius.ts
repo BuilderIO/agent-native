@@ -11,10 +11,10 @@ export const sibeliusAlternatives: AlternativesGuide = {
       "Sibelius is Avid’s notation software, used to write, print and hand out sheet music. **Its strength is a working habit**: number pad, keyboard, next bar, without your hands ever leaving home.",
     slides: [
       {
-        src: "/store-preview/guides/sibelius-alternatives/sibelius-first-main.webp",
-        alt: "The free Sibelius First edition showing two pages of a wind octet by Carl Reinecke, dimmed behind a small Welcome to Sibelius window",
+        src: "/store-preview/guides/sibelius-alternatives/sibelius-ultimate-main.webp",
+        alt: "Sibelius Ultimate with a score for two guitars open, showing notes and tablature under the Notations tools",
         caption:
-          "Sibelius First, the free edition, the first time it opens. Close the welcome window and the score is ready to edit. This is Avid’s own picture. Sibelius is a trademark of Avid, which has no connection to this guide.",
+          "Two guitar parts in Sibelius Ultimate, the paid edition with the most features. This is Avid’s own picture. Sibelius is a trademark of Avid, which has no connection to this guide.",
         source:
           "https://resources.avid.com/SupportFiles/Sibelius/2025.10/Whats_New_in_Sibelius.pdf",
       },

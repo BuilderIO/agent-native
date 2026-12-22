@@ -6,10 +6,13 @@ export const t3: AppGuide = {
   name: "T3 Code",
   path: "/apps/reviews/t3/",
   title: "T3 Code review 2027: Can it replace Conductor?",
-  description: "T3 Code suits people on Windows, Linux or Android, and anyone who wants open source. Conductor suits Mac users who want agents running in the cloud. How the two compare.",
-  intro: "T3 Code and Conductor do the same basic job: they run several coding agents at once and keep their work apart. T3 Code also runs on Windows and Linux, and works from an Android phone as well as an iPhone. So what would you miss if you left Conductor?",
+  description:
+    "T3 Code suits people who run coding agents on Windows or Linux, or carry an Android phone. Keep Conductor if you want agents running in the cloud.",
+  intro:
+    "T3 Code and Conductor do the same basic job: they run several coding agents at once and keep their work apart. T3 Code also runs on Windows and Linux, and works from an Android phone as well as an iPhone. So what would you miss if you left Conductor?",
   verdict: {
-    intro: "T3 Code works like an inbox for your coding agents. A conversation moves out of the way while its agent is busy, then comes back to the top when it’s done or needs an answer. **It suits people who use more than one agent, or more than one kind of computer.** It’s still a beta, so expect a few rough edges.",
+    intro:
+      "T3 Code works like an inbox for your coding agents. A conversation moves out of the way while its agent is busy, then comes back to the top when it’s done or needs an answer. **It suits people who use more than one agent, or more than one kind of computer.** It’s still a beta, so expect a few rough edges.",
     good: [
       "**All your agents fit in one app.** Claude Code, Codex, OpenCode and others work side by side, and you can hand a conversation from one to another partway through. T3 Code uses the Claude or ChatGPT plan you already have. Conductor does this too, so it’s a reason to like T3 Code but not a reason to switch.",
       "**It runs on almost any computer, and on your phone.** There are versions for Mac, Windows and Linux, and apps for iPhone and Android. From your phone you can start a task, read the changes and approve an agent’s next step. Conductor needs a Mac, and its phone app is for iPhone only.",
@@ -21,9 +24,11 @@ export const t3: AppGuide = {
       "**It starts with few safeguards.** A new conversation works on the copy of the project you already have, and can change files without asking. Choose New worktree for a separate copy, and Supervised if you want T3 Code to ask first.",
     ],
   },
-  edition: "Checked December 2026 · T3 Code 0.1.17 (Beta) · Mac, Windows and Linux",
+  edition:
+    "Checked December 2026 · T3 Code 0.1.17 (Beta) · Mac, Windows and Linux",
   choice: "A free, open-source Conductor alternative for any computer",
-  reason: "T3 Code suits people who don’t want to settle on one agent or one computer. **It runs on Mac, Windows and Linux, and you can carry on from an iPhone or an Android phone.**",
+  reason:
+    "T3 Code suits people who don’t want to settle on one agent or one computer. **It runs on Mac, Windows and Linux, and you can carry on from an iPhone or an Android phone.**",
   window: {
     src: "/store-preview/guides/conductor/t3-thread.webp",
     width: 2880,
@@ -34,7 +39,8 @@ export const t3: AppGuide = {
     {
       src: "/store-preview/guides/conductor/t3-thread.webp",
       alt: "T3 Code with a list of conversations on the left, and one request being worked on by Claude, Codex, Muse and Gemini",
-      caption: "T3 Code lists conversations on the left. Here, one request is shared among four agents.",
+      caption:
+        "T3 Code lists conversations on the left. Here, one request is shared among four agents.",
       source: "https://t3.codes/",
       width: 2880,
       height: 1800,
@@ -43,10 +49,12 @@ export const t3: AppGuide = {
   originalLead: "/store-preview/guides/conductor/conductor-workspace.webp",
   headline: "How does T3 Code look next to Conductor?",
   body: "T3 Code starts from the conversation. Changed files, a terminal and a browser stay in panels until you want them. **Conductor starts from the job.** Each task gets a workspace, with the changed files and the pull request beside the chat.",
-  result: "If you often have several agents running, T3 Code’s list saves you from checking on each one. Whatever needs you is at the top.",
+  result:
+    "If you often have several agents running, T3 Code’s list saves you from checking on each one. Whatever needs you is at the top.",
   snag: "The end of a job is less obvious than in Conductor. T3 Code hides its commit and pull request buttons until you turn them on in the settings.",
   comparison: "Features: can T3 Code replace Conductor?",
-  tradeoff: "On your own computer, yes, for most people. T3 Code runs many agents side by side, as Conductor does, and adds Windows, Linux and Android. **What you give up is Conductor Cloud**, where agents keep going on a hosted computer. With T3 Code, you need another machine of your own that stays on.",
+  tradeoff:
+    "On your own computer, yes, for most people. T3 Code runs many agents side by side, as Conductor does, and adds Windows, Linux and Android. **What you give up is Conductor Cloud**, where agents keep going on a hosted computer. With T3 Code, you need another machine of your own that stays on.",
   stories: [
     {
       kind: "story",
@@ -62,7 +70,7 @@ export const t3: AppGuide = {
           images: [
             {
               label: "T3 Code",
-              src: "/store-preview/guides/t3/t3-task-setup.webp",
+              src: "/store-preview/guides/t3-review/t3-task-setup.webp",
               alt: "T3 Code’s message box, with Current checkout on the left below it, and the branch and Full access on the right",
               width: 1600,
               height: 640,
@@ -174,7 +182,7 @@ export const t3: AppGuide = {
           images: [
             {
               label: "T3 Code",
-              src: "/store-preview/guides/t3/t3-finish.webp",
+              src: "/store-preview/guides/t3-review/t3-finish.webp",
               alt: "A finished request in T3 Code, and a panel with the commit buttons turned on and 71 lines added",
               width: 1330,
               height: 384,
@@ -242,8 +250,10 @@ export const t3: AppGuide = {
       href: "https://github.com/pingdotgg/t3code/blob/main/docs/user/t3-json.md",
     },
   },
-  takeaway: "**Switch to T3 Code if you work on Windows or Linux**, carry an Android phone, or want an open-source app you can change.\n\n**Stay with Conductor if you want agents running in the cloud** without looking after a machine, or like having the last steps before a merge laid out for you. Both are free on your own computer, so you can try T3 Code for a week before you decide.",
-  activity: "**T3 Code is changing very quickly.** Its public code went from about 400 changes in June 2026 to more than 6,700 in November. The count includes automated changes. Fast work brings fixes sooner, but it also means the app you learn this month may look different next month.",
+  takeaway:
+    "**Switch to T3 Code if you work on Windows or Linux**, carry an Android phone, or want an open-source app you can change.\n\n**Stay with Conductor if you want agents running in the cloud** without looking after a machine, or like having the last steps before a merge laid out for you. Both are free on your own computer, so you can try T3 Code for a week before you decide.",
+  activity:
+    "**T3 Code is changing very quickly.** Its public code went from about 400 changes in June 2026 to more than 6,700 in November. The count includes automated changes. Fast work brings fixes sooner, but it also means the app you learn this month may look different next month.",
   method: [
     [
       "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. What we say about both apps comes from their makers’ documentation and from people who use them. We opened T3 Code for the picture of its message box, but we didn’t run any jobs in it, and we didn’t use a Conductor account.",
@@ -262,8 +272,7 @@ export const t3: AppGuide = {
     ],
   ],
   original: "conductor",
-  studies: {
-  },
+  studies: {},
   questions: [
     [
       "Can I use my Claude or ChatGPT plan with T3 Code?",

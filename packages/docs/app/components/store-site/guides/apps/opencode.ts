@@ -34,7 +34,17 @@ export const opencode: AppGuide = {
     height: 2000,
     alt: "OpenCode in a terminal, with added lines in green, five passing tests, and a side panel showing 3% of the conversation used",
   },
-  slides: [],
+  slides: [
+    {
+      src: "/store-preview/guides/claude-code/opencode-desktop.webp",
+      alt: "OpenCode desktop app with a finished dark mode request on the left and the new code on the right",
+      caption: "OpenCode’s desktop app puts the changes beside the chat.",
+      source:
+        "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
+      width: 1540,
+      height: 950,
+    },
+  ],
   originalLead: "/store-preview/guides/claude-code/claude-code-editor.webp",
   headline: "How does OpenCode feel next to Claude Code?",
   body: "If you know Claude Code, you can use OpenCode in minutes. You type a request, watch the steps and read the changes at the end. **OpenCode looks more like an app than a terminal**, with tabs along the top and a side panel that shows how full the conversation is. It also has a desktop app with the changes beside the chat.",
