@@ -3258,7 +3258,8 @@ describe("production Netlify site concurrency guard", () => {
     ]) {
       assert.doesNotMatch(String(step.if), /inputs\.caller/);
     }
-    const requiredMigration = steps[steps.indexOf(netlifyBuild) - 1]!;
+    const requiredMigration = steps.at(steps.indexOf(netlifyBuild) - 1);
+    assert(requiredMigration);
     assert.equal(releaseMigration.id, "release_migration");
     assert.equal(
       steps.indexOf(releaseMigration) + 1,
@@ -4742,7 +4743,7 @@ describe("production Netlify site concurrency guard", () => {
       "${{ steps.pause.outputs.cutover_acquired }}",
     );
     const restore = jobs["restore-netlify-builds"];
-    assert.deepEqual(restore?.needs, ["pause-netlify-builds", "deploy"]);
+    assert.deepEqual(restore.needs, ["pause-netlify-builds", "deploy"]);
     assert.match(String(restore?.if), /always\(\)/);
     assert.match(String(restore?.if), /!cancelled\(\)/);
     assert.equal(
@@ -4971,10 +4972,11 @@ describe("production Netlify site concurrency guard", () => {
       "Migrate docs production schema / production fw prebuilt deploy",
       jobNames.deploy,
     ]) {
+      assert(name);
       const stepFailed: EarlierRun = {
         id: 99,
         conclusion: "failure",
-        jobs: [{ name: name!, conclusion: "failure" }],
+        jobs: [{ name, conclusion: "failure" }],
       };
       assert.match(
         (await decide(published, [stepFailed])).text,
