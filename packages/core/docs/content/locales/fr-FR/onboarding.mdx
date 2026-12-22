@@ -64,14 +64,14 @@ Repérez **Setup** et **Connect an AI engine**. Le panneau disparaît une fois l
 
 Seule l’étape `llm` est obligatoire dans la liste par défaut. Les étapes disponibles dépendent de votre application et de sa configuration.
 
-| Identifiant de l’étape | Élément configuré |
-| ------------------- | ----------------------------------------------------------- |
-| `llm`               | La connexion au modèle |
-| `file-storage`      | [Importation et stockage de fichiers](/docs/file-uploads) |
-| `database`          | Une [connexion PostgreSQL](/docs/server-database#production) |
-| `auth`              | [Options de connexion](/docs/authentication) |
-| `email`             | [Envoi d’e-mails](/docs/deployment#email-provider) |
-| `github-repository` | Accès à un dépôt GitHub |
+| Identifiant de l’étape | Élément configuré                                            |
+| ---------------------- | ------------------------------------------------------------ |
+| `llm`                  | La connexion au modèle                                       |
+| `file-storage`         | [Importation et stockage de fichiers](/docs/file-uploads)    |
+| `database`             | Une [connexion PostgreSQL](/docs/server-database#production) |
+| `auth`                 | [Options de connexion](/docs/authentication)                 |
+| `email`                | [Envoi d’e-mails](/docs/deployment#email-provider)           |
+| `github-repository`    | Accès à un dépôt GitHub                                      |
 
 ### Ajouter une étape depuis un modèle d’application {#adding-a-step-from-a-template}
 
@@ -85,13 +85,13 @@ Un workspace partage peut-être déjà une connexion avec votre application. Con
 
 Chaque méthode possède les champs `id`, `label` et `kind`. Indiquez la méthode à privilégier avec `primary: true`. La plupart des types acceptent aussi un `payload`.
 
-| Type | Ce que l’utilisateur peut faire | Données transmises |
-| ------------------ | ------------------------------------------- | ----------------------------------------------------- |
+| Type               | Ce que l’utilisateur peut faire                       | Données transmises                                    |
+| ------------------ | ----------------------------------------------------- | ----------------------------------------------------- |
 | `link`             | Ouvrir une page de paramètres ou une URL de connexion | `{ url, external? }`                                  |
-| `form`             | Remplir des champs | `{ fields, writeScope? }`                             |
-| `builder-cli-auth` | Connecter Builder.io | `{ scope: "llm" \| "browser" \| "image-generation" }` |
-| `agent-task`       | Envoyer une consigne à un agent déjà connecté | `{ prompt }`                                          |
-| `file-storage`     | Configurer un stockage compatible avec Amazon S3 | Aucune |
+| `form`             | Remplir des champs                                    | `{ fields, writeScope? }`                             |
+| `builder-cli-auth` | Connecter Builder.io                                  | `{ scope: "llm" \| "browser" \| "image-generation" }` |
+| `agent-task`       | Envoyer une consigne à un agent déjà connecté         | `{ prompt }`                                          |
+| `file-storage`     | Configurer un stockage compatible avec Amazon S3      | Aucune                                                |
 
 Pour afficher une méthode avant qu’elle soit disponible, ajoutez `badge: "soon"` et `disabled: true`.
 
@@ -99,12 +99,12 @@ Pour afficher une méthode avant qu’elle soit disponible, ajoutez `badge: "soo
 
 Le framework enregistre ces routes sous `/_agent-native/onboarding`. Pour les [requêtes POST de même origine](/docs/http-api#csrf-cors) envoyées par votre application, incluez `Content-Type: application/json` ou `X-Agent-Native-CSRF: 1`.
 
-| Route | Fonction |
-| -------------------------- | ------------------------------------------------- |
-| `GET /steps`               | Lire les étapes et leur état d’avancement |
-| `GET /dismissed`           | Lire `dismissed` et `allComplete` |
-| `POST /dismiss`            | Masquer la liste |
-| `POST /reopen`             | Réafficher la liste |
+| Route                      | Fonction                                                   |
+| -------------------------- | ---------------------------------------------------------- |
+| `GET /steps`               | Lire les étapes et leur état d’avancement                  |
+| `GET /dismissed`           | Lire `dismissed` et `allComplete`                          |
+| `POST /dismiss`            | Masquer la liste                                           |
+| `POST /reopen`             | Réafficher la liste                                        |
 | `POST /steps/:id/complete` | Marquer une étape comme terminée sans connecter de service |
 
 ## Et ensuite ? {#whats-next}

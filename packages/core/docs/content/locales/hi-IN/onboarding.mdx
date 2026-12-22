@@ -64,14 +64,14 @@ export default function SetupPage() {
 
 डिफ़ॉल्ट चेकलिस्ट में सिर्फ़ `llm` ज़रूरी है। कौन से चरण उपलब्ध हैं, यह आपके ऐप और उसके कॉन्फ़िगरेशन पर निर्भर करता है।
 
-| चरण की आईडी | क्या सेट होता है |
-| ------------------- | ----------------------------------------------------------- |
-| `llm`               | मॉडल का कनेक्शन |
-| `file-storage`      | [फ़ाइल अपलोड और स्टोरेज](/docs/file-uploads) |
-| `database`          | [PostgreSQL कनेक्शन](/docs/server-database#production) |
-| `auth`              | [साइन इन के विकल्प](/docs/authentication) |
+| चरण की आईडी         | क्या सेट होता है                                        |
+| ------------------- | ------------------------------------------------------- |
+| `llm`               | मॉडल का कनेक्शन                                         |
+| `file-storage`      | [फ़ाइल अपलोड और स्टोरेज](/docs/file-uploads)            |
+| `database`          | [PostgreSQL कनेक्शन](/docs/server-database#production)  |
+| `auth`              | [साइन इन के विकल्प](/docs/authentication)               |
 | `email`             | [ईमेल भेजने की सुविधा](/docs/deployment#email-provider) |
-| `github-repository` | GitHub रिपॉज़िटरी का ऐक्सेस |
+| `github-repository` | GitHub रिपॉज़िटरी का ऐक्सेस                             |
 
 ### टेम्पलेट से चरण जोड़ें {#adding-a-step-from-a-template}
 
@@ -85,13 +85,13 @@ export default function SetupPage() {
 
 हर तरीके में `id`, `label` और `kind` होते हैं। पसंदीदा तरीके पर `primary: true` सेट करें। ज़्यादातर प्रकारों में `payload` भी दिया जा सकता है।
 
-| प्रकार | उपयोगकर्ता क्या कर सकता है | पेलोड |
-| ------------------ | ------------------------------------------- | ----------------------------------------------------- |
-| `link`             | सेटिंग पेज या साइन इन URL खोलना | `{ url, external? }`                                  |
-| `form`             | फ़ील्ड भरना | `{ fields, writeScope? }`                             |
-| `builder-cli-auth` | Builder.io कनेक्ट करना | `{ scope: "llm" \| "browser" \| "image-generation" }` |
-| `agent-task`       | पहले से कनेक्ट किए गए एजेंट को प्रॉम्प्ट भेजना | `{ prompt }`                                          |
-| `file-storage`     | Amazon S3 के साथ काम करने वाला स्टोरेज सेट करना | कोई नहीं |
+| प्रकार             | उपयोगकर्ता क्या कर सकता है                      | पेलोड                                                 |
+| ------------------ | ----------------------------------------------- | ----------------------------------------------------- |
+| `link`             | सेटिंग पेज या साइन इन URL खोलना                 | `{ url, external? }`                                  |
+| `form`             | फ़ील्ड भरना                                     | `{ fields, writeScope? }`                             |
+| `builder-cli-auth` | Builder.io कनेक्ट करना                          | `{ scope: "llm" \| "browser" \| "image-generation" }` |
+| `agent-task`       | पहले से कनेक्ट किए गए एजेंट को प्रॉम्प्ट भेजना  | `{ prompt }`                                          |
+| `file-storage`     | Amazon S3 के साथ काम करने वाला स्टोरेज सेट करना | कोई नहीं                                              |
 
 किसी तरीके को उपलब्ध होने से पहले दिखाने के लिए `badge: "soon"` और `disabled: true` जोड़ें।
 
@@ -99,12 +99,12 @@ export default function SetupPage() {
 
 फ़्रेमवर्क इन रूट को `/_agent-native/onboarding` के तहत रजिस्टर करता है। अपने ऐप से भेजे गए [एक ही ओरिजिन वाले POST अनुरोधों](/docs/http-api#csrf-cors) में `Content-Type: application/json` या `X-Agent-Native-CSRF: 1` शामिल करें।
 
-| रूट | उद्देश्य |
+| रूट                        | उद्देश्य                                          |
 | -------------------------- | ------------------------------------------------- |
-| `GET /steps`               | चरण और उनके पूरा होने की स्थिति पढ़ना |
-| `GET /dismissed`           | `dismissed` और `allComplete` पढ़ना |
-| `POST /dismiss`            | चेकलिस्ट छिपाना |
-| `POST /reopen`             | चेकलिस्ट फिर दिखाना |
+| `GET /steps`               | चरण और उनके पूरा होने की स्थिति पढ़ना             |
+| `GET /dismissed`           | `dismissed` और `allComplete` पढ़ना                |
+| `POST /dismiss`            | चेकलिस्ट छिपाना                                   |
+| `POST /reopen`             | चेकलिस्ट फिर दिखाना                               |
 | `POST /steps/:id/complete` | सेवा कनेक्ट किए बिना चरण को पूरा हुआ चिह्नित करना |
 
 ## आगे क्या है {#whats-next}

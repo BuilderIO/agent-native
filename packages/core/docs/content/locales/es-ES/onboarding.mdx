@@ -64,14 +64,14 @@ Busca **Setup** y **Connect an AI engine**. El panel se oculta al completar los 
 
 Solo `llm` es obligatorio en la lista predeterminada. Los pasos disponibles dependen de la aplicación y su configuración.
 
-| ID del paso | Qué configura |
-| ------------------- | ----------------------------------------------------------- |
-| `llm`               | La conexión al modelo |
-| `file-storage`      | [Subida y almacenamiento de archivos](/docs/file-uploads) |
-| `database`          | Una [conexión a PostgreSQL](/docs/server-database#production) |
-| `auth`              | [Opciones de inicio de sesión](/docs/authentication) |
+| ID del paso         | Qué configura                                                  |
+| ------------------- | -------------------------------------------------------------- |
+| `llm`               | La conexión al modelo                                          |
+| `file-storage`      | [Subida y almacenamiento de archivos](/docs/file-uploads)      |
+| `database`          | Una [conexión a PostgreSQL](/docs/server-database#production)  |
+| `auth`              | [Opciones de inicio de sesión](/docs/authentication)           |
 | `email`             | [Envío de correo electrónico](/docs/deployment#email-provider) |
-| `github-repository` | Acceso a un repositorio de GitHub |
+| `github-repository` | Acceso a un repositorio de GitHub                              |
 
 ### Añade un paso desde una plantilla {#adding-a-step-from-a-template}
 
@@ -85,13 +85,13 @@ Puede que un espacio de trabajo ya comparta una conexión con tu aplicación. Co
 
 Cada método tiene `id`, `label` y `kind`. Marca el preferido con `primary: true`. La mayoría de los tipos también aceptan un `payload`.
 
-| Tipo | Qué puede hacer el usuario | Carga útil |
-| ------------------ | ------------------------------------------- | ----------------------------------------------------- |
+| Tipo               | Qué puede hacer el usuario                                      | Carga útil                                            |
+| ------------------ | --------------------------------------------------------------- | ----------------------------------------------------- |
 | `link`             | Abrir una página de configuración o una URL de inicio de sesión | `{ url, external? }`                                  |
-| `form`             | Rellenar campos | `{ fields, writeScope? }`                             |
-| `builder-cli-auth` | Conectar Builder.io | `{ scope: "llm" \| "browser" \| "image-generation" }` |
-| `agent-task`       | Enviar una instrucción a un agente ya conectado | `{ prompt }`                                          |
-| `file-storage`     | Configurar almacenamiento compatible con Amazon S3 | Ninguna |
+| `form`             | Rellenar campos                                                 | `{ fields, writeScope? }`                             |
+| `builder-cli-auth` | Conectar Builder.io                                             | `{ scope: "llm" \| "browser" \| "image-generation" }` |
+| `agent-task`       | Enviar una instrucción a un agente ya conectado                 | `{ prompt }`                                          |
+| `file-storage`     | Configurar almacenamiento compatible con Amazon S3              | Ninguna                                               |
 
 Para mostrar un método antes de que esté disponible, añade `badge: "soon"` y `disabled: true`.
 
@@ -99,12 +99,12 @@ Para mostrar un método antes de que esté disponible, añade `badge: "soon"` y 
 
 El framework registra estas rutas en `/_agent-native/onboarding`. En las [solicitudes POST del mismo origen](/docs/http-api#csrf-cors) que envíe tu aplicación, incluye `Content-Type: application/json` o `X-Agent-Native-CSRF: 1`.
 
-| Ruta | Finalidad |
-| -------------------------- | ------------------------------------------------- |
-| `GET /steps`               | Leer los pasos y ver cuáles se han completado |
-| `GET /dismissed`           | Leer `dismissed` y `allComplete` |
-| `POST /dismiss`            | Ocultar la lista |
-| `POST /reopen`             | Volver a mostrar la lista |
+| Ruta                       | Finalidad                                               |
+| -------------------------- | ------------------------------------------------------- |
+| `GET /steps`               | Leer los pasos y ver cuáles se han completado           |
+| `GET /dismissed`           | Leer `dismissed` y `allComplete`                        |
+| `POST /dismiss`            | Ocultar la lista                                        |
+| `POST /reopen`             | Volver a mostrar la lista                               |
 | `POST /steps/:id/complete` | Marcar un paso como completado sin conectar un servicio |
 
 ## Qué sigue {#whats-next}

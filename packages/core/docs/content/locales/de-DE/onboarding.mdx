@@ -64,14 +64,14 @@ Achten Sie auf **Setup** und **Connect an AI engine**. Sobald alle Pflichtschrit
 
 In der Standardcheckliste ist nur `llm` erforderlich. Welche Schritte verfügbar sind, hängt von Ihrer App und ihrer Konfiguration ab.
 
-| Schritt-ID | Was eingerichtet wird |
-| ------------------- | ----------------------------------------------------------- |
-| `llm`               | Modellverbindung |
-| `file-storage`      | [Dateiupload und -speicherung](/docs/file-uploads) |
+| Schritt-ID          | Was eingerichtet wird                                     |
+| ------------------- | --------------------------------------------------------- |
+| `llm`               | Modellverbindung                                          |
+| `file-storage`      | [Dateiupload und -speicherung](/docs/file-uploads)        |
 | `database`          | [PostgreSQL-Verbindung](/docs/server-database#production) |
-| `auth`              | [Anmeldeoptionen](/docs/authentication) |
-| `email`             | [E-Mail-Versand](/docs/deployment#email-provider) |
-| `github-repository` | Zugriff auf ein GitHub-Repository |
+| `auth`              | [Anmeldeoptionen](/docs/authentication)                   |
+| `email`             | [E-Mail-Versand](/docs/deployment#email-provider)         |
+| `github-repository` | Zugriff auf ein GitHub-Repository                         |
 
 ### Einen Schritt aus einem Template hinzufügen {#adding-a-step-from-a-template}
 
@@ -85,13 +85,13 @@ Möglicherweise teilt ein Workspace bereits eine Verbindung mit Ihrer App. Prüf
 
 Jede Methode hat eine `id`, ein `label` und einen `kind`-Wert. Kennzeichnen Sie die bevorzugte Methode mit `primary: true`. Die meisten Arten akzeptieren auch ein `payload`.
 
-| Art | Möglichkeiten für Benutzer | Nutzdaten |
-| ------------------ | ------------------------------------------- | ----------------------------------------------------- |
-| `link`             | Eine Einstellungsseite oder Anmelde-URL öffnen | `{ url, external? }`                                  |
-| `form`             | Felder ausfüllen | `{ fields, writeScope? }`                             |
-| `builder-cli-auth` | Builder.io verbinden | `{ scope: "llm" \| "browser" \| "image-generation" }` |
+| Art                | Möglichkeiten für Benutzer                            | Nutzdaten                                             |
+| ------------------ | ----------------------------------------------------- | ----------------------------------------------------- |
+| `link`             | Eine Einstellungsseite oder Anmelde-URL öffnen        | `{ url, external? }`                                  |
+| `form`             | Felder ausfüllen                                      | `{ fields, writeScope? }`                             |
+| `builder-cli-auth` | Builder.io verbinden                                  | `{ scope: "llm" \| "browser" \| "image-generation" }` |
 | `agent-task`       | Einem bereits verbundenen Agenten einen Prompt senden | `{ prompt }`                                          |
-| `file-storage` | Mit Amazon S3 kompatiblen Speicher konfigurieren | Keine |
+| `file-storage`     | Mit Amazon S3 kompatiblen Speicher konfigurieren      | Keine                                                 |
 
 Um eine Methode schon vor ihrer Verfügbarkeit anzuzeigen, ergänzen Sie `badge: "soon"` und `disabled: true`.
 
@@ -99,12 +99,12 @@ Um eine Methode schon vor ihrer Verfügbarkeit anzuzeigen, ergänzen Sie `badge:
 
 Das Framework registriert diese Routen unter `/_agent-native/onboarding`. Geben Sie bei [POST-Anfragen Ihrer App vom selben Ursprung](/docs/http-api#csrf-cors) entweder `Content-Type: application/json` oder `X-Agent-Native-CSRF: 1` an.
 
-| Route | Zweck |
-| -------------------------- | ------------------------------------------------- |
-| `GET /steps`               | Schritte mit ihrem Bearbeitungsstatus abrufen |
-| `GET /dismissed`           | `dismissed` und `allComplete` lesen |
-| `POST /dismiss`            | Checkliste ausblenden |
-| `POST /reopen`             | Checkliste wieder einblenden |
+| Route                      | Zweck                                                                |
+| -------------------------- | -------------------------------------------------------------------- |
+| `GET /steps`               | Schritte mit ihrem Bearbeitungsstatus abrufen                        |
+| `GET /dismissed`           | `dismissed` und `allComplete` lesen                                  |
+| `POST /dismiss`            | Checkliste ausblenden                                                |
+| `POST /reopen`             | Checkliste wieder einblenden                                         |
 | `POST /steps/:id/complete` | Einen Schritt als erledigt markieren, ohne einen Dienst zu verbinden |
 
 ## Wie geht es weiter? {#whats-next}

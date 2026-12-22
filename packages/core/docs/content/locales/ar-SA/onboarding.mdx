@@ -64,14 +64,14 @@ export default function SetupPage() {
 
 الخطوة الوحيدة المطلوبة في القائمة الافتراضية هي `llm`. تعتمد الخطوات المتاحة على تطبيقك وإعداداته.
 
-| معرّف الخطوة | ما تضبطه الخطوة |
+| معرّف الخطوة        | ما تضبطه الخطوة                                             |
 | ------------------- | ----------------------------------------------------------- |
-| `llm`               | الاتصال بالنموذج |
-| `file-storage`      | [رفع الملفات وتخزينها](/docs/file-uploads) |
+| `llm`               | الاتصال بالنموذج                                            |
+| `file-storage`      | [رفع الملفات وتخزينها](/docs/file-uploads)                  |
 | `database`          | [اتصال بقاعدة PostgreSQL](/docs/server-database#production) |
-| `auth`              | [خيارات تسجيل الدخول](/docs/authentication) |
-| `email`             | [إرسال البريد الإلكتروني](/docs/deployment#email-provider) |
-| `github-repository` | الوصول إلى مستودع GitHub |
+| `auth`              | [خيارات تسجيل الدخول](/docs/authentication)                 |
+| `email`             | [إرسال البريد الإلكتروني](/docs/deployment#email-provider)  |
+| `github-repository` | الوصول إلى مستودع GitHub                                    |
 
 ### إضافة خطوة من قالب {#adding-a-step-from-a-template}
 
@@ -85,13 +85,13 @@ export default function SetupPage() {
 
 لكل طريقة معرّف `id` وتسمية `label` ونوع `kind`. حدّد الطريقة المفضّلة باستخدام `primary: true`. تقبل معظم الأنواع أيضًا حمولة بيانات `payload`.
 
-| النوع | ما يمكن للمستخدم فعله | حمولة البيانات |
-| ------------------ | ------------------------------------------- | ----------------------------------------------------- |
+| النوع              | ما يمكن للمستخدم فعله                   | حمولة البيانات                                        |
+| ------------------ | --------------------------------------- | ----------------------------------------------------- |
 | `link`             | فتح صفحة إعدادات أو عنوان لتسجيل الدخول | `{ url, external? }`                                  |
-| `form`             | تعبئة الحقول | `{ fields, writeScope? }`                             |
-| `builder-cli-auth` | توصيل Builder.io | `{ scope: "llm" \| "browser" \| "image-generation" }` |
-| `agent-task`       | إرسال طلب إلى وكيل متصل بالفعل | `{ prompt }`                                          |
-| `file-storage`     | إعداد تخزين متوافق مع Amazon S3 | لا شيء |
+| `form`             | تعبئة الحقول                            | `{ fields, writeScope? }`                             |
+| `builder-cli-auth` | توصيل Builder.io                        | `{ scope: "llm" \| "browser" \| "image-generation" }` |
+| `agent-task`       | إرسال طلب إلى وكيل متصل بالفعل          | `{ prompt }`                                          |
+| `file-storage`     | إعداد تخزين متوافق مع Amazon S3         | لا شيء                                                |
 
 لعرض طريقة قبل إتاحتها، أضف `badge: "soon"` و`disabled: true`.
 
@@ -99,12 +99,12 @@ export default function SetupPage() {
 
 يسجّل إطار العمل هذه المسارات ضمن `/_agent-native/onboarding`. في [طلبات POST من المصدر نفسه](/docs/http-api#csrf-cors) التي يرسلها تطبيقك، أدرج `Content-Type: application/json` أو `X-Agent-Native-CSRF: 1`.
 
-| المسار | الغرض |
-| -------------------------- | ------------------------------------------------- |
-| `GET /steps`               | قراءة الخطوات وحالة اكتمالها |
-| `GET /dismissed`           | قراءة `dismissed` و`allComplete` |
-| `POST /dismiss`            | إخفاء قائمة التحقّق |
-| `POST /reopen`             | إلغاء إخفاء القائمة |
+| المسار                     | الغرض                                       |
+| -------------------------- | ------------------------------------------- |
+| `GET /steps`               | قراءة الخطوات وحالة اكتمالها                |
+| `GET /dismissed`           | قراءة `dismissed` و`allComplete`            |
+| `POST /dismiss`            | إخفاء قائمة التحقّق                         |
+| `POST /reopen`             | إلغاء إخفاء القائمة                         |
 | `POST /steps/:id/complete` | وضع علامة اكتمال على خطوة من دون توصيل خدمة |
 
 ## الخطوات التالية {#whats-next}
