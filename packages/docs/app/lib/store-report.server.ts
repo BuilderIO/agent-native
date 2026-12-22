@@ -237,7 +237,13 @@ export function guideScores(guide: Comparison) {
       },
     ];
   });
-  return { rows, fieldwork, grid, original };
+  const ratio = ratios.at(original);
+  // The original has no feature, compatibility or development grade.
+  const originalScores = {
+    performance: ratio ? 100 / ratio : null,
+    feedback: benchmarkFeedback(products.at(original)?.sources ?? []).score,
+  };
+  return { rows, fieldwork, grid, original, originalScores };
 }
 
 export function benchmarkRows() {

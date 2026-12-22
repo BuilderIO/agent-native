@@ -8,7 +8,6 @@ import {
   StoreFilters,
   storeMuted,
   storePanel,
-  StoreSearch,
   useSeeAll,
 } from "./store-browse";
 import { appGroups } from "./store-content";
@@ -17,6 +16,7 @@ import { modAppIds, mods, modsInGroup } from "./store-mods-data";
 import { ModsIntro } from "./store-mods-intro";
 import { StoreActions } from "./store-open";
 import { StoreDisclaimer } from "./store-parts";
+import { StoreSearchBox } from "./store-search-box";
 import { useStorePath } from "./store-site-flag";
 
 const browseId = "browse";
@@ -51,7 +51,7 @@ export function StoreModsPage() {
     document.getElementById(browseId)?.scrollIntoView({ block: "start" });
   }, [target, settled]);
   const search = (
-    <StoreSearch
+    <StoreSearchBox
       label={t("store.searchMods")}
       value={query}
       onChange={setQuery}

@@ -24,7 +24,9 @@ it("withholds scores for issue-only samples", () => {
   const v = render(
     <>
       <GroupQuickReview guide={guide} group={f.grid} fieldwork={f} />
-      <FieldFeedback feedback={f.feedback} />
+      {f.feedback.map((item) => (
+        <FieldFeedback key={item.name} item={item} />
+      ))}
     </>,
   );
   // oracle-change: Sample sizes stay in the feedback section, with no numeric score for issue-only samples.
@@ -33,11 +35,8 @@ it("withholds scores for issue-only samples", () => {
     .find((el) => el.textContent.includes("—"));
   assert.isDefined(reports);
   expect(v.getByText(/28 reports/)).toBeTruthy();
+  // oracle-change: feedback now sits inside each app's section, which supplies the heading.
   expect(reports.getAttribute("href")).toBe("#reports");
-  // oracle-change: use the section name in navigation and headings.
-  expect(v.getByRole("heading", { name: "User feedback" }).id).toBe(
-    "sentiment",
-  );
   expect(reports.textContent).not.toContain("/100");
 });
 

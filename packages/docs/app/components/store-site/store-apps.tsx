@@ -17,7 +17,6 @@ import {
   StoreFilters,
   storeMuted,
   storePanel,
-  StoreSearch,
   useSeeAll,
 } from "./store-browse";
 import {
@@ -40,6 +39,7 @@ import { StoreDisclaimer } from "./store-parts";
 import { Rail } from "./store-rail";
 import { reviewCopy } from "./store-review-data";
 import { matchesSearch, useModSearch } from "./store-search";
+import { StoreSearchBox } from "./store-search-box";
 import { StoreSectionNav } from "./store-section-nav";
 import { useAppShelves } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
@@ -145,7 +145,7 @@ export function StoreApps() {
               </h1>
               <p className={storeMuted}>{t("store.intro")}</p>
             </div>
-            <StoreSearch
+            <StoreSearchBox
               label={t("store.search")}
               value={query}
               onChange={(value) => setParam("q", value)}

@@ -8,6 +8,7 @@ import { guideScore } from "../../lib/alternatives-pages.server";
 import { buildReviewPages } from "../../lib/store-review.server";
 import { loader } from "../../routes/apps.reviews.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
+import { reviews, reviewStudies } from "./guides";
 import { questions } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
 import { dataDate } from "./store-data-date";
@@ -15,8 +16,6 @@ import { matchedTasks } from "./store-fieldwork";
 import { listingGuides } from "./store-pages";
 import { EditorPrices } from "./store-quick-review";
 import { StoreReview } from "./store-review";
-import { reviews } from "./store-review-data";
-import { colorStudies, templateStudies } from "./store-template-study-data";
 
 it.each(reviews)(
   "keeps $name scores, edition and evidence together",
@@ -58,7 +57,7 @@ it.each(reviews)(
     expect(html).toContain('href="/download/#store=app/' + review.id + '"');
     const hero = html
       .split(">")
-      .find((tag) => tag.includes(`src="${review.image}"`));
+      .find((tag) => tag.includes(`src="${review.window.src}"`));
     expect(hero).toContain('loading="eager"');
     expect(html.split("</header>")[0]).toContain("lake-photoshop.webp");
     expect(html.split("</header>")[0]).toContain("lake-" + review.id + ".webp");
@@ -153,25 +152,30 @@ it.each(reviews)(
     )) {
       expect(html).toContain(`id="${href.slice(1)}"`);
     }
-    const colors = colorStudies[review.id];
-    expect(html).toContain(colors.body);
-    expect(md).toContain(colors.body);
-    for (const [, id] of colors.images) {
-      expect(html).toContain(id + ".webp");
-      expect(md).toContain(id + ".webp");
+    const studies = reviewStudies(review);
+    expect(studies.map(({ id }) => id)).toEqual(Object.keys(review.studies));
+    for (const study of studies) {
+      const text = study.kind === "edit" ? study.result : study.body;
+      expect(html).toContain(text);
+      expect(md).toContain(text);
+      expect(study.images.length).toBeGreaterThan(1);
+      expect(html).toContain(study.heading);
+      expect(md).toContain(study.heading);
+      for (const credit of study.kind === "images" ? study.credit : []) {
+        expect(html).toContain(
+          typeof credit === "string" ? credit : credit.text,
+        );
+      }
+      for (const { src, alt } of study.images) {
+        expect(html).toContain(src.split("/").at(-1));
+        expect(html).toContain(alt);
+        expect(md).toContain(src);
+      }
     }
-    expect(html).toContain(colors.contributor);
     expect(html).toContain("creativecommons.org/licenses/by/4.0/");
     expect(html + md).not.toMatch(
       /Lake Day|Lake Night|jungle-|info-label|SPIN → PLAY/,
     );
-    const study = templateStudies[review.id];
-    expect(html).toContain(study.question);
-    expect(md).toContain(study.result);
-    for (const { file, alt } of study.images) {
-      expect(html).toContain(file);
-      expect(html).toContain(alt);
-    }
     expect(md).not.toContain("undefined");
     const photo = review.id === "photocraft";
     expect(html.includes("Duplicate a layer")).toBe(!photo);

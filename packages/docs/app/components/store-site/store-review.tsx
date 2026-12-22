@@ -3,14 +3,12 @@ import { Link } from "react-router";
 import type { reviewReport } from "../../lib/store-review.server";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
+import { reviewOriginal, reviewStudies } from "./guides";
+import { GuideStudies } from "./guides/studies";
 import { guideScore } from "./store-benchmark-compatibility";
 import { CommunityReports } from "./store-community";
 import { ComparisonQuestions } from "./store-comparison-questions";
 import { storeApps } from "./store-content";
-import {
-  photoshopWorkspace as ps,
-  compositorSlides,
-} from "./store-design-comparisons";
 import { Development } from "./store-development-chart";
 import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
@@ -27,7 +25,6 @@ import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
 import { Customization, EditorPrices } from "./store-quick-review";
 import { reviewCopy as copy } from "./store-review-data";
-import { TemplateStudy, ColorStudy } from "./store-template-study";
 import { AppIcon } from "./store-tiles";
 
 const text =
@@ -39,7 +36,7 @@ const link = "w-fit text-sm font-medium underline! underline-offset-4";
 const words = {
   features: "See all three editors side by side", // i18n-ignore: English review routes only.
   verdict: "Would we switch?", // i18n-ignore: English review routes only.
-  context: "Compared with Photoshop", // i18n-ignore: English review routes only.
+  context: "Compared with ", // i18n-ignore: English review routes only.
   more: "See the benchmark methodology", // i18n-ignore: English review routes only.
   scores: "All benchmarks", // i18n-ignore: English review routes only.
 };
@@ -53,38 +50,29 @@ export function StoreReview({
 }: ReturnType<typeof reviewReport>) {
   const app = storeApps.find((entry) => entry.id === review.id);
   if (!app) throw new Error("Unknown editor");
-  const photo = review.id === "photocraft";
+  const original = reviewOriginal(review);
   const trial = trials.at(0);
-  if (!trial) throw new Error("Missing comparison for " + review.id);
-  const fieldwork = { trial, additionalTrials: trials.slice(1) };
+  const extras = trials.slice(1);
+  const fieldwork = trial && { trial, additionalTrials: extras };
+  const { compatibility } = review;
   const editors = [
     {
       name: app.name,
       icon: "/store-preview/icons/" + app.icon,
-      shot: {
-        src: review.image,
-        width: photo ? 1560 : 1300,
-        height: photo ? 1020 : 816,
-      },
-      alt: review.alt,
-      slides: photo
-        ? [{ ...ps.galleryPair.app, caption: ps.canvas }, ps.detail]
-        : compositorSlides,
+      shot: review.window,
+      alt: review.window.alt,
+      slides: review.slides,
     },
     {
-      name: ps.reference.name,
-      icon: "/store-preview/brands/photoshop.png",
-      shot: ps.editor,
-      alt: ps.editor.alt,
-      slides: photo
-        ? [
-            { ...ps.galleryPair.original, caption: ps.originalCanvas },
-            ps.originalDetail,
-          ]
-        : [
-            ps.originalDetail,
-            { ...ps.galleryPair.original, caption: ps.originalCanvas },
-          ],
+      name: original.name,
+      icon: original.icon,
+      shot: original.window,
+      alt: original.window.alt,
+      slides: [...original.slides].sort(
+        (a, b) =>
+          Number(b.src === review.originalLead) -
+          Number(a.src === review.originalLead),
+      ),
     },
   ];
   return (
@@ -117,7 +105,7 @@ export function StoreReview({
           </header>
           <div>
             <p className="mt-0 mb-3 text-sm text-[var(--b-text-secondary)]">
-              {words.context}
+              {words.context + original.name}
             </p>
             <GuideScores measuredOnly rows={[score]} fieldwork={fieldwork} />
           </div>
@@ -140,14 +128,14 @@ export function StoreReview({
             <p className={text}>{review.snag}</p>
           </section>
           <FeatureReport
-            slug="photoshop"
+            slug={review.original}
             intro={
               <div className="mt-3 mb-5 grid gap-3">
                 <p className={text}>
                   <Highlights text={review.tradeoff} />
                 </p>
                 <Link
-                  to="/apps/alternatives/photoshop/#matrix"
+                  to={`/apps/alternatives/${review.original}/#matrix`}
                   className={link}
                 >
                   {words.features}
@@ -157,35 +145,34 @@ export function StoreReview({
             grid={grid}
             score={guideScore(score).values[0] ?? null}
           />
-          <EditorPerformance
-            trial={trial}
-            extras={trials.slice(1)}
-            slug={review.id}
+          {trial && (
+            <EditorPerformance
+              trial={trial}
+              extras={extras}
+              slug={review.id}
+              text={original.performance}
+              summary={review.performance}
+            />
+          )}
+          <GuideStudies
+            studies={[...reviewStudies(review), ...(review.stories ?? [])]}
           />
-          <ColorStudy editor={review.id} />
-          <TemplateStudy editor={review.id} />
-          {photo ? (
+          {compatibility.samples ? (
             <PsdFidelity solo />
           ) : (
             <section id="file-compatibility" className={section}>
-              <h2 className={heading}>{copy.reader}</h2>
-              <p className={text}>{copy.caveat}</p>
-              <a
-                className={link}
-                href={evidenceUrl.replace(
-                  "README.md",
-                  "psd-import/compositor/README.md",
-                )}
-              >
-                {copy.read}
+              <h2 className={heading}>{compatibility.heading}</h2>
+              <p className={text}>{compatibility.body}</p>
+              <a className={link} href={compatibility.evidence.href}>
+                {compatibility.evidence.label}
               </a>
             </section>
           )}
 
-          <EditorPrices names={grid.apps} />
+          <EditorPrices names={grid.apps} plans={original.plans} />
           <section id="reports" className={section}>
             <h2 className={heading}>{copy.voice}</h2>
-            <CommunityReports app={review.id} only={review.id} />
+            <CommunityReports names={[review.name, original.name]} />
           </section>
           <Development names={[review.name]} />
           <Customization

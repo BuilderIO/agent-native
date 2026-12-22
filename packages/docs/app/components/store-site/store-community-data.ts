@@ -138,22 +138,17 @@ export function communitySample(id: Id) {
     };
   });
   const [name, icon, praise, criticism] = apps[id];
-  const topics =
-    id === "photocraft" || id === "photoshop" || id === "compositor"
-      ? [
-          { label: "What users love", body: praise }, // i18n-ignore: English editorial edition only.
-          { label: "What users miss", body: criticism }, // i18n-ignore: English editorial edition only.
-        ]
-      : undefined;
+  const topics = [
+    { label: "What users love", body: praise }, // i18n-ignore: English editorial edition only.
+    { label: "What users miss", body: criticism }, // i18n-ignore: English editorial edition only.
+  ].filter(({ body }) => body);
   return { name, icon, praise, criticism, sources, href, topics };
 }
 
 export function feedbackMarkdown(sample: ReturnType<typeof communitySample>) {
-  return (
-    sample.topics
-      ?.map(({ label, body }) => `**${label}**\n\n${body}`)
-      .join("\n\n") ?? sample.praise + " " + sample.criticism
-  );
+  return sample.topics
+    .map(({ label, body }) => `**${label}**\n\n${body}`)
+    .join("\n\n");
 }
 
 export function isSupportSource(label: string) {

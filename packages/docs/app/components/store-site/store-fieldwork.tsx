@@ -1,11 +1,9 @@
 import { PooledBreakdown } from "./store-community";
 import {
   benchmarkFeedback,
-  communityScore,
+  benchmarkSources,
   isSupportSource,
 } from "./store-community-data";
-import { DataDate } from "./store-data-date";
-import { EditorLabel } from "./store-editor-label";
 import { TimingChart, TimingSection } from "./store-editor-timing";
 import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
@@ -298,7 +296,6 @@ export function WorkflowTrial({
 }
 
 const copy = {
-  heading: "User feedback", // i18n-ignore: English editorial edition only.
   context:
     "The totals include support requests. We exclude them from scores because support forums attract more complaints.",
   timing: "Performance comparison",
@@ -322,61 +319,45 @@ const copy = {
   evidence: "Read the reports",
 };
 
-export function FieldFeedback({
-  feedback,
-  benchmark = false,
+export function feedbackFor(
+  fieldwork: Fieldwork | undefined,
+  ...names: string[]
+) {
+  return fieldwork?.feedback?.find((item) => names.includes(item.name));
+}
+
+export function FieldFeedbackGrade({
+  sources,
 }: {
-  feedback: Feedback[];
-  benchmark?: boolean;
+  sources: Feedback["sources"];
 }) {
-  const hasSupport = feedback.some((item) =>
-    item.sources.some((source) => isSupportSource(source.label)),
-  );
+  return <Grade value={benchmarkFeedback(sources).score} />;
+}
+
+/** One product's reports from a guide's own fieldwork. */
+export function FieldFeedback({ item }: { item: Feedback }) {
+  const { href, sources, takeaway } = item;
+  // The chart counts the sources the grade counts, or every source if none qualify.
+  const graded = benchmarkSources(sources);
   return (
-    <section
-      id="reports"
-      className="scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
-    >
-      <h2
-        id="sentiment"
-        className="m-0 scroll-mt-32 text-2xl font-medium tracking-tight"
-      >
-        {copy.heading}
-      </h2>
-      <div className="mt-5 grid gap-7 md:grid-cols-2">
-        {feedback.map(({ name, href, sources, takeaway }) => (
-          <article
-            key={name}
-            className="min-w-0 border-t border-[var(--b-border-subtle)] pt-4"
-          >
-            <h3 className="mt-0 mb-3 flex items-baseline justify-between gap-2 text-lg font-medium">
-              <EditorLabel name={name} />
-              <Grade
-                value={
-                  (benchmark ? benchmarkFeedback : communityScore)(sources)
-                    .score
-                }
-              />
-            </h3>
-            <p className="leading-relaxed text-[var(--b-text-secondary)]">
-              <Highlights text={takeaway} />
-            </p>
-            <PooledBreakdown sources={sources} />
-            <a
-              href={href}
-              className="mt-3 inline-block text-sm underline underline-offset-4"
-            >
-              {copy.evidence}
-            </a>
-          </article>
-        ))}
+    <>
+      <p className="m-0 leading-relaxed text-[var(--b-text-secondary)]">
+        <Highlights text={takeaway} />
+      </p>
+      <div>
+        <PooledBreakdown sources={graded.length ? graded : sources} />
+        <a
+          href={href}
+          className="mt-3 inline-block text-sm underline underline-offset-4"
+        >
+          {copy.evidence}
+        </a>
+        {sources.some(({ label }) => isSupportSource(label)) && (
+          <p className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]">
+            {copy.context}
+          </p>
+        )}
       </div>
-      {hasSupport && (
-        <p className="my-4 text-sm lg:max-w-[75%] text-[var(--b-text-secondary)]">
-          {copy.context}
-        </p>
-      )}
-      <DataDate section="sentiment" />
-    </section>
+    </>
   );
 }

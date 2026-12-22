@@ -1,5 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconChevronRight, IconSearch } from "@tabler/icons-react";
+import { IconChevronRight } from "@tabler/icons-react";
 import { useLayoutEffect, useRef } from "react";
 import { Link, useLocation } from "react-router";
 
@@ -13,37 +13,6 @@ export const storePanel =
   "flex flex-col gap-6 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
 export const shelfLink =
   "inline-flex shrink-0 items-center gap-1 border-0 bg-transparent p-0 text-sm font-medium text-[var(--b-text-primary)] no-underline hover:opacity-75 cursor-pointer";
-
-export function StoreSearch({
-  label,
-  value,
-  onChange,
-  className = "",
-}: {
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-  className?: string;
-}) {
-  return (
-    <label
-      className={
-        "flex w-full items-center gap-3 rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 py-3 focus-within:ring-2 " +
-        className
-      }
-    >
-      <IconSearch size={20} aria-hidden />
-      <input
-        aria-label={label}
-        type="search"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        placeholder={label}
-        className="min-w-0 w-full border-0 bg-transparent text-base outline-none"
-      />
-    </label>
-  );
-}
 
 export function StoreFilters({
   label,

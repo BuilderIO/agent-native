@@ -127,7 +127,23 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(code).not.toMatch(/\d\/5 metrics/);
   expect(code).toContain("6/10");
   expect(code).toContain("ms-vscode.extension-test-runner");
-  expect(code).toContain("VS Code (OSS) · Overall");
+  // oracle-change: An editor gets an overall grade only once its performance is measured.
+  expect(code).toContain("VS Code (OSS) · Features");
+  expect(code).not.toContain("VS Code (OSS) · Overall");
+  // oracle-change: The table shows an overall grade for every product or for none.
+  expect(code).not.toContain("Zed · Overall");
+  expect(code).toContain("Zed · Performance");
+  for (const [html, original] of [
+    [code, "Visual Studio Code"],
+    [photo, "Adobe Photoshop"],
+  ]) {
+    expect(html).toContain('id="option-original"');
+    expect(html).toContain(original + " · Performance");
+    expect(html).toContain(original + " · User feedback");
+    const panels = [...(html ?? "").matchAll(/href="#(reports-[^"]+)"/g)];
+    expect(new Set(panels.map((panel) => panel[1])).size).toBeGreaterThan(1);
+    for (const panel of panels) expect(html).toContain('id="' + panel[1] + '"');
+  }
   const fig = pages.get("figma");
   if (!fig) throw Error("Missing Figma guide");
   expect(fig).toContain("57 of 2,334");

@@ -1,0 +1,40 @@
+import type { Inline, Study } from "./types";
+
+const link = (text: string, href: string) => "[" + text + "](" + href + ")";
+export const inlineMarkdown = (parts: Inline[]) =>
+  parts
+    .map((part) =>
+      typeof part === "string" ? part : link(part.text, part.href),
+    )
+    .join("");
+
+export function studyMarkdown(study: Study) {
+  return (
+    study.kind === "edit"
+      ? [
+          "## " + study.heading,
+          study.result,
+          study.advice,
+          link(study.original.action, study.original.download),
+          ...study.images.map((image) => link(image.label, image.src)),
+          link(study.evidence.label, study.evidence.href),
+          ...(study.more
+            ? [
+                "### " + study.more.heading,
+                study.more.body,
+                link(study.more.label, study.more.href),
+              ]
+            : []),
+        ]
+      : [
+          "## " + study.heading,
+          ...(study.prompt ? ["> " + study.prompt] : []),
+          study.body,
+          ...(study.models ? [study.models] : []),
+          ...study.images.map((image) =>
+            link(image.label + " detail", image.src),
+          ),
+          inlineMarkdown(study.credit),
+        ]
+  ).join("\n\n");
+}

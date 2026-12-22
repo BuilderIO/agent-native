@@ -264,7 +264,7 @@ export type FeatureGrid = {
 };
 export function featureReport(
   slug: string,
-  editor?: "photocraft" | "compositor",
+  editor?: string,
 ): FeatureGrid | undefined {
   const editing =
     slug === "photoshop"
