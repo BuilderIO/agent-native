@@ -7,7 +7,6 @@ import {
   communitySample,
   communityScore,
   benchmarkFeedback,
-  isSupportSource,
 } from "../components/store-site/store-community-data";
 import { appGroups, groupForApp } from "../components/store-site/store-content";
 import { speedRatios } from "../components/store-site/store-fieldwork";
@@ -138,7 +137,6 @@ function summarize(name: string, guides: Guide[]) {
     addFeedback(totals, feedback);
     if (!includeInSplit) continue;
     for (const source of sources) {
-      if (isSupportSource(source.label)) continue;
       const forum = forums.find((f) => f.label === source.label);
       if (!forum) continue;
       const group = original ? forum.original : forum.alternative;
@@ -148,8 +146,7 @@ function summarize(name: string, guides: Guide[]) {
     const side = original ? originalFeedback : alternativeFeedback;
     side.soleProduct = side.products === 0 ? product : "";
     side.products++;
-    for (const { label, counts } of sources) {
-      if (isSupportSource(label)) continue;
+    for (const { counts } of sources) {
       side.positive += counts[0];
       side.mixed += counts[1];
       side.negative += counts[2];

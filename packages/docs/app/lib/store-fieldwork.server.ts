@@ -4,7 +4,9 @@ import sharedOffice from "../../scripts/store-evidence/fieldwork/office/shared.j
 import wordCraft from "../../scripts/store-evidence/fieldwork/office/wordcraft.json";
 import {
   communitySample,
+  currentReports,
   pilotIds,
+  type Reports,
 } from "../components/store-site/store-community-data";
 import type {
   Fieldwork,
@@ -277,7 +279,7 @@ const reports: Partial<Record<string, Report>> = {
           { label: "KVR Audio Forum", counts: [0, 1, 0] },
         ],
         takeaway:
-          "One Linux user enjoyed **arranging sample loops**. GitHub issues overrepresent breakage, with recurring reports of **audio dropouts**, monitoring going silent and instrument settings or timing changing when projects are exported or reopened.",
+          "One Linux user enjoyed **arranging sample loops**. Bug reports describe **audio dropouts**, monitoring going silent and instrument settings or timing changing when projects are exported or reopened.",
         href: "opendaw.md",
       },
       {
@@ -288,7 +290,7 @@ const reports: Partial<Record<string, Report>> = {
           { label: "Hacker News", counts: [0, 1, 1] },
         ],
         takeaway:
-          "Users appreciate **note-editing shortcuts** but want finer control over selection, rests and triplets. GitHub issues overrepresent failures, with recurring reports of **plugin scans** stalling, overlooking SoundFonts or needing to run again after restart.",
+          "Users appreciate **note-editing shortcuts** but want finer control over selection, rests and triplets. Bug reports describe **plugin scans** stalling, overlooking SoundFonts or needing to run again after restart.",
         href: "helio.md",
       },
     ],
@@ -472,7 +474,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "Users appreciate **smooth viewing** and a desktop option for occasional PDF work. GitHub issues skew toward breakage, with repeated reports of **soft text**, search arrows failing to advance and trouble saving filled or signed files.",
+          "Users appreciate **smooth viewing** and a desktop option for occasional PDF work. Bug reports describe **soft text**, search arrows failing to advance and trouble saving filled or signed files.",
         href: "pdfcraft.md",
       },
     ],
@@ -677,7 +679,7 @@ const reports: Partial<Record<string, Report>> = {
           { label: "Capterra", counts: [0, 5, 0] },
         ],
         takeaway:
-          "Artists used the **effects library** for rotation, particle animation and product shots. Editors seeking help reported **preview glitches**, render failures and plugin errors after upgrades. Troubleshooting accounts make up 166 of the 200 reports, so we couldn’t grade overall satisfaction.",
+          "Artists used the **effects library** for rotation, particle animation and product shots. Editors seeking help reported **preview glitches**, render failures and plugin errors after upgrades.",
         href: "adobe-after-effects.md",
       },
       {
@@ -694,7 +696,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "Users describe completing edits and short exports despite sluggish timelines or crashes. GitHub issues skew toward breakage, including **missing media** in apparently successful renders, **incorrect playback frames** and command windows repeatedly interrupting Windows users.",
+          "Users describe completing edits and short exports despite sluggish timelines or crashes. Bug reports describe **missing media** in apparently successful renders, **incorrect playback frames** and command windows repeatedly interrupting Windows users.",
         href: "hyperframes.md",
       },
       {
@@ -707,7 +709,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "GitHub issues overrepresent breakage and offer little evidence of recurring praise. Users report **missing layers** after vector imports, disappearing shapes or motion paths and **memory growth** during rendering that can exhaust available resources.",
+          "Bug reports describe **missing layers** after vector imports, disappearing shapes or motion paths and **memory growth** during rendering that can exhaust available resources.",
         href: "effectcraft.md",
       },
     ],
@@ -1409,7 +1411,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "GitHub issues overrepresent breakage and provide little evidence of recurring praise. Musicians describe **plugin problems** ranging from failed loads to silent rendered tracks, plus difficulty disabling **live monitoring** while keeping a track armed.",
+          "In bug reports, musicians describe **plugin problems** ranging from failed loads to silent rendered tracks, plus difficulty disabling **live monitoring** while keeping a track armed.",
         href: "soundcraft.md",
       },
     ],
@@ -2970,7 +2972,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "One developer built a **SQL spreadsheet** but needed substantial setup code. Almost all reports are upstream GitHub issues, which skew toward failures. Users describe **formulas pointing to the wrong rows** after sorting and results falling out of sync after inserting columns.",
+          "One developer built a **SQL spreadsheet** but needed substantial setup code. Bug reports describe **formulas pointing to the wrong rows** after sorting and results falling out of sync after inserting columns.",
         href: "univer-sheets.md",
       },
     ],
@@ -3300,7 +3302,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "GitHub issues overrepresent bugs and offer little evidence of recurring praise. Reports describe **slow or misleading context menus**, awkward tab navigation and **dock display problems** during recording or remote sessions.",
+          "Bug reports describe **slow or misleading context menus**, awkward tab navigation and **dock display problems** during recording or remote sessions.",
         href: "rustyfiles.md",
       },
     ],
@@ -4072,7 +4074,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "One developer built a **SQL spreadsheet** but needed substantial setup code. Almost all reports are upstream GitHub issues, which skew toward failures. Users describe **formulas pointing to the wrong rows** after sorting and results falling out of sync after inserting columns.",
+          "One developer built a **SQL spreadsheet** but needed substantial setup code. Bug reports describe **formulas pointing to the wrong rows** after sorting and results falling out of sync after inserting columns.",
         href: "univer-sheets.md",
       },
     ],
@@ -4259,7 +4261,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "One tester praised **familiar Illustrator controls**. Another preferred VectorCraft despite faster path effects in Inkscape. Most accounts were issue reports, including problems with pasted text, curve handles and PDF exports.",
+          "One tester praised **familiar Illustrator controls**. Another preferred VectorCraft despite faster path effects in Inkscape. Bug reports describe problems with pasted text, curve handles and PDF exports.",
         href: "vectorcraft.md",
       },
       {
@@ -4272,7 +4274,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "All the accounts came from GitHub issues. **Editing paths and ungrouping imported artwork** caused problems for several people. These reports highlight what to test on your own files, without showing how common failures are.",
+          "In bug reports, several people had trouble **editing paths and ungrouping imported artwork**.",
         href: "svg-edit.md",
       },
     ],
@@ -5094,7 +5096,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "Two mixed reports praised **research and PDF creation**. All 17 Trustpilot reports were negative, often about **credits running out** or refunds. OpenClaw’s sample came entirely from Hacker News, so the scores reflect different audiences.",
+          "Some people praised **research and PDF creation**. Others complained about **credits running out** or refunds.",
         href: "manus.md",
       },
       {
@@ -5389,7 +5391,7 @@ const reports: Partial<Record<string, Report>> = {
           { label: "Medium", counts: [0, 1, 0] },
         ],
         takeaway:
-          "People who tried **self-hosting** valued control of their data and access across devices. Some struggled with disconnects or maintenance. GitHub issues account for 19 of 26 reports and include desktop launch failures and lost edits.",
+          "People who tried **self-hosting** valued control of their data and access across devices. Some struggled with disconnects or maintenance. Bug reports include desktop launch failures and lost edits.",
         href: "appflowy.md",
       },
       stackEditFeedback,
@@ -5771,7 +5773,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "GitHub issues overrepresent bugs and provide little evidence of recurring praise. Users reported **account setup failures** across several providers and difficulty **tracking unread mail** when folders were collapsed or messages moved.",
+          "In bug reports, users described **account setup failures** across several providers and difficulty **tracking unread mail** when folders were collapsed or messages moved.",
         href: "mailcraft.md",
       },
     ],
@@ -5945,7 +5947,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "Users report that **editable PowerPoint exports** can preserve text but lose animations or video playback. Others saw text overlap in Google Slides. All reports come from **GitHub issues**, which overrepresent failures.",
+          "In bug reports, users say **editable PowerPoint exports** can preserve text but lose animations or video playback. Others saw text overlap in Google Slides.",
         href: "open-slide.md",
       },
     ],
@@ -6458,7 +6460,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "Users report that **editable PowerPoint exports** can preserve text but lose animations or video playback. Others saw text overlap in Google Slides. All reports come from **GitHub issues**, which overrepresent failures.",
+          "In bug reports, users say **editable PowerPoint exports** can preserve text but lose animations or video playback. Others saw text overlap in Google Slides.",
         href: "open-slide.md",
       },
     ],
@@ -7169,7 +7171,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "Four of five accounts came from **GitHub issues**, so problems dominate. One artist saw **harsher shadows after export**. Others flagged crashes and overlapping labels on Linux.",
+          "In bug reports, one artist saw **harsher shadows after export**. Others flagged crashes and overlapping labels on Linux.",
         href: "texturecraft.md",
       },
     ],
@@ -8446,8 +8448,11 @@ export function storeFieldwork(locale: string, slug?: string) {
     ...(data.feedback
       ? {
           feedback: data.feedback.map((row) => ({
-            ...row,
-            href: new URL(row.href, base).href,
+            period: row.period,
+            ...currentReports<Reports>({
+              ...row,
+              href: row.href && new URL(row.href, base).href,
+            }),
           })),
         }
       : {}),

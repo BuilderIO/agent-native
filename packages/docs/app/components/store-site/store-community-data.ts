@@ -1,6 +1,9 @@
 import counts from "../../../scripts/store-evidence/community/december/counts.json";
+import recounts from "../../../scripts/store-evidence/community/december/feedback-counts.json";
 import type { Feedback, Fieldwork } from "./store-fieldwork";
+import { letterGrade } from "./store-grade";
 import { evidenceUrl } from "./store-photo-report-data";
+import { notGraded } from "./store-scoring";
 
 type Id = keyof typeof counts;
 export const pilotIds: Partial<Record<string, Id>> = {
@@ -20,24 +23,24 @@ export const pilotIds: Partial<Record<string, Id>> = {
   Zed: "zed",
 };
 
-/** Where a sample leans on one community. */
+/** Where the Reddit reports lean on one community. */
 export const communityNotes: Partial<Record<Id, string>> = {
   photocraft:
-    "66 of the 77 reports come from r/ArtCraftAI. ArtCraft is the project behind PhotoCraft.",
+    "Most of the Reddit reports come from r/ArtCraftAI. ArtCraft is the project behind PhotoCraft.",
 };
 
 const apps: Record<Id, [string, string, string, string]> = {
   compositor: [
     "Compositor",
     "icons/compositor.svg",
-    "All eight reports came from GitHub issues. That’s too little evidence to say what people love about Compositor.",
+    "",
     "Users missed **precise text selection**. Resizing a few letters could change the whole layer. Some shortcuts failed on non-English keyboards.",
   ],
   openpencil: [
     "OpenPencil",
     "icons/openpencil.svg",
     "One person found it **a good fit for everyday Figma work**.",
-    "The other noticed **lag while sketching**. Two reports leave a lot unanswered.",
+    "Another noticed **lag while sketching**.",
   ],
   photocraft: [
     "PhotoCraft",
@@ -61,13 +64,13 @@ const apps: Record<Id, [string, string, string, string]> = {
     "Figma",
     "brands/figma.png",
     "Teams liked **editing together** and refining designs on one canvas.",
-    "Designers struggled with branching and prototyping. The Trustpilot reviews lean heavily toward **billing and support complaints**.",
+    "Designers struggled with branching and prototyping. Others complained about **billing and support**.",
   ],
   miro: [
     "Miro",
     "brands/miro.png",
     "**Live collaboration** helped more people join workshops.",
-    "Two Hacker News reports described **getting lost on large boards**.",
+    "Some described **getting lost on large boards**.",
   ],
   mermaid: [
     "Mermaid",
@@ -126,26 +129,104 @@ export function productIcon(id: Id) {
   return apps[id][1];
 }
 
+type Source = Feedback["sources"][number] & { href?: string };
+export type Reports = Omit<Feedback, "period" | "sources" | "href"> & {
+  sources: Source[];
+  href?: string | undefined;
+  note?: string | undefined;
+};
+
+function isRecounted(name: string): name is keyof typeof recounts {
+  return name in recounts;
+}
+const isTriple = (counts: number[]): counts is [number, number, number] =>
+  counts.length === 3;
+function triple(counts: number[], name: string) {
+  if (!isTriple(counts))
+    throw new Error("Incomplete community counts for " + name);
+  return counts;
+}
+
+/** Bug trackers and support forums are counted separately and never scored. */
+export function currentReports<T extends Reports>(item: T, name = item.name) {
+  if (isRecounted(name)) {
+    const { sources, ...rest } = recounts[name];
+    return {
+      ...item,
+      ...rest,
+      sources: sources.map(
+        (source): Source => ({
+          ...source,
+          counts: triple(source.counts, name),
+        }),
+      ),
+      href: undefined,
+      note: sources.some(({ label }) => label === "Reddit")
+        ? item.note
+        : undefined,
+    };
+  }
+  const bugReports: Record<string, number> = { ...item.bugReports };
+  for (const { label, counts } of item.sources)
+    if (isSupportSource(label))
+      bugReports[label] =
+        (bugReports[label] ?? 0) + counts.reduce((a, b) => a + b, 0);
+  return {
+    ...item,
+    bugReports,
+    sources: item.sources.filter(({ label }) => !isSupportSource(label)),
+  };
+}
+
 export function communitySample(id: Id) {
   const href = directory + id + ".md";
-  const sources = Object.entries(counts[id]).map(([key, values]) => {
+  const sources = Object.entries(counts[id]).map(([key, values]): Source => {
     const label = sourceNames[key] ?? key;
-    const [positive = 0, mixed = 0, negative = 0] = values as number[];
-    if (values.length !== 3)
-      throw new Error("Missing community counts for " + id);
-    const countsForSource: [number, number, number] = [
-      positive,
-      mixed,
-      negative,
-    ];
     return {
       label,
-      counts: countsForSource,
+      counts: triple(values, id),
       href: href + "#" + label.toLowerCase().replaceAll(" ", "-"),
     };
   });
-  const [name, icon, praise, criticism] = apps[id];
-  return { name, icon, love: praise, miss: criticism, sources, href };
+  const [name, icon, love, miss] = apps[id];
+  const product = Object.keys(pilotIds).find((key) => pilotIds[key] === id);
+  return {
+    icon,
+    ...currentReports<Reports>(
+      { name, love, miss, sources, href, note: communityNotes[id] },
+      product,
+    ),
+  };
+}
+
+const enoughReports = 5;
+export function feedbackSummary({ sources, bugReports }: Reports) {
+  const counts = [0, 1, 2].map((i) =>
+    sources.reduce((sum, source) => sum + (source.counts[i] ?? 0), 0),
+  );
+  const total = counts.reduce((a, b) => a + b, 0);
+  const left = Object.entries(bugReports ?? {})
+    .filter(([, n]) => n > 0)
+    .map(([label, n]) => {
+      const kind = label.startsWith("GitHub")
+        ? n === 1
+          ? " bug report"
+          : " bug reports"
+        : n === 1
+          ? " support post"
+          : " support posts";
+      return n + kind + " on " + label.replace(/ Issues$/, "");
+    });
+  const plus =
+    left.length > 0
+      ? "plus " + left.join(" and ") + ", which we don’t score"
+      : undefined;
+  return {
+    counts: total >= enoughReports ? counts : undefined,
+    text:
+      total >= enoughReports ? total + " reports" : "Not enough reviews yet",
+    plus,
+  };
 }
 
 export const feedbackLabels = { love: "Users love", miss: "Users miss" };
@@ -155,12 +236,22 @@ export function feedbackMarkdown({
   miss,
   takeaway,
   quotes = [],
-}: Pick<Feedback, "love" | "miss" | "takeaway" | "quotes">) {
+  ...reports
+}: Reports) {
   const topics = [
     [feedbackLabels.love, love],
     [feedbackLabels.miss, miss],
   ].flatMap(([label, body]) => (body ? [`**${label}**\n\n${body}`] : []));
+  const { text, plus } = feedbackSummary(reports);
+  const { score } = benchmarkFeedback(reports.sources);
+  const names = reports.sources.map(({ label }) => label).join(", ");
   return [
+    [
+      score === null ? notGraded : letterGrade(score) + " (" + score + ")",
+      text + (plus ? ", " + plus : ""),
+      ...(names ? ["Sources: " + names] : []),
+      ...(reports.note ? [reports.note] : []),
+    ].join(" · "),
     ...(topics.length ? topics : takeaway ? [takeaway] : []),
     ...quotes.map(
       ({ text, source, href }) => `> “${text}” [${source}](${href})`,
@@ -168,23 +259,16 @@ export function feedbackMarkdown({
   ].join("\n\n");
 }
 
-export type Reports = Omit<Feedback, "period" | "sources" | "href"> & {
-  sources: (Feedback["sources"][number] & { href?: string })[];
-  href?: string;
-  note?: string | undefined;
-};
-
 export function feedbackFor(
   fieldwork: Pick<Fieldwork, "feedback"> | undefined,
   ...names: string[]
 ): Reports | undefined {
   const own = fieldwork?.feedback?.find(({ name }) => names.includes(name));
-  if (own) return own;
+  if (own) return currentReports<Reports>(own);
   const name = names.find((entry) => pilotIds[entry]);
   const id = name && pilotIds[name];
   if (!id) return;
-  const { sources, love, miss } = communitySample(id);
-  return { name, sources, love, miss, note: communityNotes[id] };
+  return { ...communitySample(id), name };
 }
 
 export function isSupportSource(label: string) {
@@ -197,42 +281,29 @@ export function isSupportSource(label: string) {
   );
 }
 
-export function communityScore(
-  sources: readonly { label: string; counts: readonly number[] }[],
-) {
+type Counted = Pick<Source, "label" | "counts" | "graded">;
+export function communityScore(sources: readonly Counted[]) {
   let total = 0;
   let points = 0;
-  let issues = 0;
-  for (const { label, counts } of sources) {
-    if (counts.length !== 3)
-      throw new Error("Incomplete community counts for " + label);
-    const [positive = 0, mixed = 0, negative = 0] = counts;
-    const size = positive + mixed + negative;
-    total += size;
-    if (isSupportSource(label)) {
-      issues += size;
-      continue;
-    }
+  for (const {
+    counts: [positive, mixed, negative],
+  } of sources) {
+    total += positive + mixed + negative;
     points += positive + mixed / 2;
   }
-  const score =
-    total - issues >= 20 && issues * 2 <= total
-      ? Math.round((100 * points) / (total - issues))
-      : null;
-  return { total, issues, score };
+  return {
+    total,
+    score: total >= 20 ? Math.round((100 * points) / total) : null,
+  };
 }
 
 // The cross-guide ranking needs enough observations in each individual source.
-export function benchmarkSources<
-  T extends Parameters<typeof communityScore>[0][number],
->(sources: readonly T[]) {
+export function benchmarkSources<T extends Counted>(sources: readonly T[]) {
   return sources.filter(
-    ({ label, counts }) =>
-      !isSupportSource(label) && counts.reduce((sum, n) => sum + n, 0) >= 40,
+    ({ graded, counts }) =>
+      graded !== false && counts.reduce((sum, n) => sum + n, 0) >= 40,
   );
 }
-export function benchmarkFeedback(
-  sources: Parameters<typeof communityScore>[0],
-) {
+export function benchmarkFeedback(sources: readonly Counted[]) {
   return communityScore(benchmarkSources(sources));
 }
