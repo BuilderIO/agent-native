@@ -39,13 +39,13 @@ export function formatUploadedFileContext(files: UploadedFile[]): string {
       `${index + 1}. ${file.originalName} (${file.type}, ${(file.size / 1024).toFixed(1)}KB) at path: ${file.path}`,
     );
     const text = file.textContent?.trim();
-    if (text) {
+    if (text || file.textTruncated) {
       lines.push(
         `Extracted text${file.textTruncated ? " (truncated)" : ""}:\n${text}`,
       );
       if (file.textTruncated) {
         lines.push(
-          `Only the first ${text.length} characters were extracted and the rest of this file was not read; say so rather than guessing at it.`,
+          `Only the first ${text?.length ?? 0} characters were extracted and the rest of this file was not read; say so rather than guessing at it.`,
         );
       }
     } else if (file.textUnreadable) {
@@ -262,8 +262,14 @@ export function referenceImageContextDirectives(
 export function builderDesignEmbedSubmitData(
   message: string,
   images: readonly string[],
+  uploadedFileContext = "",
 ) {
-  const context = referenceImageContextDirectives(images.length).join("\n");
+  const context = [
+    ...referenceImageContextDirectives(images.length),
+    uploadedFileContext,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
   return {
     message,
     submit: true as const,

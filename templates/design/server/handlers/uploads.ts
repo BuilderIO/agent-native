@@ -13,6 +13,7 @@ import {
 } from "h3";
 import { nanoid } from "nanoid";
 
+import { capExtractedUploadText } from "../../shared/upload-limits.js";
 import {
   MAX_UPLOAD_BYTES,
   MAX_UPLOAD_FILES_PER_REQUEST,
@@ -271,12 +272,14 @@ export const uploadFiles = defineEventHandler(async (event) => {
     };
   }
 
-  return results.map((r) => {
-    const { _destPath: _unused, ...rest } = (
-      r as PromiseFulfilledResult<InternalUploadedFileResult>
-    ).value;
-    return rest;
-  });
+  return capExtractedUploadText(
+    results.map((r) => {
+      const { _destPath: _unused, ...rest } = (
+        r as PromiseFulfilledResult<InternalUploadedFileResult>
+      ).value;
+      return rest;
+    }),
+  );
 });
 
 export const deleteUploadedFile = defineEventHandler(async (event) => {

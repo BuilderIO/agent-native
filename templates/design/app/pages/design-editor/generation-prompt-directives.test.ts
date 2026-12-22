@@ -2,6 +2,7 @@ import { appendAgentChatContextToMessage } from "@agent-native/core/shared";
 import { DESIGN_MUTATION_REQUIRED_DIRECTIVE } from "@shared/mutation-turn";
 import { describe, expect, it } from "vitest";
 
+import { resolveAttachmentOnlyGenerationPrompt } from "@/lib/attachment-only-generation";
 import {
   agentChatContentFromImages,
   imageAttachmentsFromUploadedFiles,
@@ -62,6 +63,20 @@ describe("agentChatContentFromImages", () => {
   });
 });
 
+describe("attachment-only generation prompt", () => {
+  it("keeps the sentinel out of Design directives while retaining files", () => {
+    expect(
+      resolveAttachmentOnlyGenerationPrompt("Use the attached context.", [
+        { type: "application/pdf" },
+      ]),
+    ).toEqual({
+      attachmentOnly: true,
+      message: "Use the attached context.",
+      directivePrompt: "",
+    });
+  });
+});
+
 describe("builderDesignEmbedSubmitData", () => {
   it("includes reference pixels in the host submit envelope", () => {
     const image = "data:IMAGE/JPG;charset=binary;base64,AQID";
@@ -84,6 +99,20 @@ describe("builderDesignEmbedSubmitData", () => {
     expect(builderDesignEmbedSubmitData("Build a calendar", [])).toEqual({
       message: "Build a calendar",
       submit: true,
+    });
+  });
+
+  it("forwards extracted uploaded-file context to embed hosts", () => {
+    expect(
+      builderDesignEmbedSubmitData(
+        "Use the attached context.",
+        [],
+        "Extracted text:\nBuild a pricing page",
+      ),
+    ).toEqual({
+      message: "Use the attached context.",
+      submit: true,
+      context: "Extracted text:\nBuild a pricing page",
     });
   });
 });

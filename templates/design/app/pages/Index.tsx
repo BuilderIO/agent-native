@@ -119,6 +119,10 @@ import {
   DELETE_OLD_APP_CONTEXT,
   isAnStudioAppLimit,
 } from "@/lib/an-studio-limit";
+import {
+  ATTACHMENT_ONLY_DIRECTIVE,
+  resolveAttachmentOnlyGenerationPrompt,
+} from "@/lib/attachment-only-generation";
 import { pickForToday } from "@/lib/daily-pick";
 import { openDesignPath } from "@/lib/design-editor-route";
 import {
@@ -152,6 +156,7 @@ import {
   writeHomeLibraryHasRecents,
 } from "../home-library-state";
 import { useAnStudioFlag } from "../lib/an-studio";
+import { formatUploadedFileContext } from "./design-editor/generation-prompt-directives";
 
 type ProjectType = "prototype" | "other";
 interface Design {
@@ -1011,6 +1016,11 @@ export default function Index() {
         ? "home_suggestion"
         : "composer";
       const trimmedPrompt = prompt.trim();
+      const { attachmentOnly, message } = resolveAttachmentOnlyGenerationPrompt(
+        prompt,
+        files,
+      );
+      const fileContext = formatUploadedFileContext(files);
       const reportPromptSubmitted = (outputId: string) => {
         if (pendingOptions?.fromSkip) return;
         try {
@@ -1032,14 +1042,16 @@ export default function Index() {
 
       if (selectedTemplate && newDesignMode === "design") {
         setNewDesignHandoffPending(true);
-        const title = trimmedPrompt
-          ? derivePromptTitle(trimmedPrompt)
-          : selectedTemplate.title;
+        const title =
+          trimmedPrompt && !attachmentOnly
+            ? derivePromptTitle(trimmedPrompt)
+            : selectedTemplate.title;
+        const templatePrompt = files.length ? undefined : prompt;
         const templateBriefs = homeBriefsFor(options.contextItems);
         const retryKey = designTemplateRetryKey({
           templateId: selectedTemplate.id,
           title,
-          prompt,
+          prompt: templatePrompt,
           briefs: templateBriefs,
         });
         const previousRetry = templateCopyIdsRef.current.get(
@@ -1057,7 +1069,7 @@ export default function Index() {
             title,
             newId,
             retryKey,
-            ...(trimmedPrompt ? { prompt } : {}),
+            ...(templatePrompt ? { prompt: templatePrompt } : {}),
             ...(templateBriefs.length ? { briefs: templateBriefs } : {}),
           });
           if (!result.id) {
@@ -1069,7 +1081,7 @@ export default function Index() {
           if (currentRetry?.id === newId && currentRetry.key === retryKey) {
             templateCopyIdsRef.current.delete(selectedTemplate.id);
           }
-          if (trimmedPrompt) {
+          if (trimmedPrompt && !attachmentOnly) {
             handleGenerateDesignTitle(
               result.id,
               trimmedPrompt,
@@ -1081,6 +1093,17 @@ export default function Index() {
               queryKey: ["action", "list-designs"],
             })
             .catch(() => {});
+          if (files.length) {
+            writePendingGeneration(result.id, {
+              prompt: message,
+              files,
+              title: result.title ?? title,
+              source: "template",
+              templateId: selectedTemplate.id,
+              templateBaselineFiles: result.templateBaselineFiles,
+              ...options,
+            });
+          }
           reportPromptSubmitted(result.id);
           openDesignPath(navigate, `/design/${result.id}`);
           return;
@@ -1097,7 +1120,9 @@ export default function Index() {
         }
       }
 
-      const derivedTitle = derivePromptTitle(prompt);
+      const derivedTitle = attachmentOnly
+        ? t("home.untitledDesign")
+        : derivePromptTitle(prompt);
 
       const { id, title, ready } = createDesign(
         derivedTitle,
@@ -1105,13 +1130,25 @@ export default function Index() {
         homeBriefsFor(options.contextItems),
       );
       // The title action needs the saved design, and create-design is still in flight.
-      void ready.then(
-        () => handleGenerateDesignTitle(id, prompt, title),
-        // coercion-ok: a failed create reports itself, and there is no design to title.
-        () => {},
-      );
+      if (!attachmentOnly)
+        void ready.then(
+          () => handleGenerateDesignTitle(id, prompt, title),
+          // coercion-ok: a failed create reports itself, and there is no design to title.
+          () => {},
+        );
 
-      if (fullAppBuildingEnabled && newDesignMode === "app") {
+      if (
+        fullAppBuildingEnabled &&
+        newDesignMode === "app" &&
+        !attachmentOnly
+      ) {
+        const appPrompt = [
+          message,
+          ...(attachmentOnly ? [ATTACHMENT_ONLY_DIRECTIVE] : []),
+          fileContext,
+        ]
+          .filter(Boolean)
+          .join("\n\n");
         try {
           await ready;
         } catch (error) {
@@ -1126,12 +1163,12 @@ export default function Index() {
         void createFusionAppMutation
           .mutateAsync({
             designId: id,
-            prompt,
+            prompt: appPrompt,
           } as any)
           .then((result: any) => {
             if (result?.status !== "not-configured") return;
             sendToDesignAgentChat({
-              message: prompt,
+              message: appPrompt,
               context:
                 `The user's request is to build this design as a full app. ` +
                 `create-builder-app returned status "not-configured" for design ` +
@@ -1149,7 +1186,7 @@ export default function Index() {
             const limitNotice = anStudioLimitNotice(error, t, formatResetTime);
             if (limitNotice) {
               sendToDesignAgentChat({
-                message: prompt,
+                message: appPrompt,
                 context:
                   `Design ${id} could not start its app. ` +
                   (isAnStudioAppLimit(error)
@@ -1164,7 +1201,7 @@ export default function Index() {
               "app_limit_reached"
             ) {
               sendToDesignAgentChat({
-                message: prompt,
+                message: appPrompt,
                 context:
                   `Design ${id} could not start its app: ${message} ` +
                   `Offer to delete one of the user's older apps (list-designs, ` +
@@ -1175,7 +1212,7 @@ export default function Index() {
               return;
             }
             sendToDesignAgentChat({
-              message: prompt,
+              message: appPrompt,
               context:
                 `The user's request is to build this design as a full app. ` +
                 `Starting the full-app build for design ${id} failed: ` +
@@ -1186,7 +1223,7 @@ export default function Index() {
           });
       } else {
         writePendingGeneration(id, {
-          prompt,
+          prompt: message,
           files,
           title,
           skipQuestions: pendingOptions?.skipQuestions ?? false,
@@ -1208,7 +1245,8 @@ export default function Index() {
       }
 
       if (
-        !(fullAppBuildingEnabled && newDesignMode === "app") &&
+        (!(fullAppBuildingEnabled && newDesignMode === "app") ||
+          attachmentOnly) &&
         options.contextItems
       )
         acceptHomeContext.current(options.contextItems);

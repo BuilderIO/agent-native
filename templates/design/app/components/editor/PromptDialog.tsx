@@ -75,6 +75,7 @@ import {
   MAX_IMAGE_ATTACHMENT_MB,
   MAX_TOTAL_IMAGE_ATTACHMENT_BYTES,
   MAX_TOTAL_IMAGE_ATTACHMENT_MB,
+  capExtractedUploadText,
   MAX_UPLOAD_BYTES,
   MAX_UPLOAD_FILES_PER_REQUEST,
   MAX_UPLOAD_MB,
@@ -464,7 +465,7 @@ export default function PromptPopover({
             }),
           );
         }
-        return uploadedFiles;
+        return capExtractedUploadText(uploadedFiles);
       } catch (error) {
         const cleanupResults = await Promise.allSettled(
           uploadedFiles.map(deleteUploadedFile),

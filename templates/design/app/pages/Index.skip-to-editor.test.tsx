@@ -783,6 +783,37 @@ describe("Index skip to editor", () => {
     expect(shouldClose).toBe(false);
   });
 
+  it("keeps attachment-only files pending when copying a template", async () => {
+    const file = {
+      path: "brief.pdf",
+      originalName: "brief.pdf",
+      filename: "brief.pdf",
+      type: "application/pdf",
+      size: 100,
+      textContent: "Build a page from this brief.",
+    };
+    await act(async () => {
+      mocks.promptProps?.onTemplateChange("saved-template");
+    });
+    await act(async () => {
+      await mocks.promptProps?.onSubmit(
+        "Use the attached context.",
+        [file],
+        {},
+      );
+    });
+
+    expect(mocks.writePendingGeneration).toHaveBeenCalledWith(
+      "copied-design",
+      expect.objectContaining({
+        prompt: "Use the attached context.",
+        files: [file],
+        templateId: "saved-template",
+        templateBaselineFiles: [{ id: "file-1", contentHash: "baseline" }],
+      }),
+    );
+  });
+
   it("keeps the template-copy retry identity stable across a lost response", async () => {
     mocks.nanoid
       .mockReturnValueOnce("first-copy")
