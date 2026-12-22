@@ -9452,6 +9452,88 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.composerProps.setupCardVisible).toBe(false);
   });
 
+  it.each([
+    ["the account changed and changed back", false, "account"],
+    ["it lands after the account changed and changed back", true, "account"],
+    ["the chat moved to another backend", false, "backend"],
+  ] as const)(
+    "forgets a server-confirmed refusal when %s",
+    async (_name, late, change) => {
+      chatMocks.thread.messages = [
+        {
+          id: "plan-reply",
+          role: "assistant",
+          createdAt: new Date().toISOString(),
+          parts: [{ type: "text", text: "Plan" }],
+          metadata: { requestMode: "plan" },
+        },
+      ];
+      chatMocks.readiness = {
+        canChat: true,
+        missing: false,
+        setupHint: false,
+        answerRevision: 1,
+        state: "configured",
+      };
+      const start = Promise.withResolvers<{ runId: string }>();
+      const startRun = vi.fn<AgentTransport["startRun"]>(() => start.promise);
+      chatMocks.useRealChat = true;
+      chatMocks.useRealRoot = true;
+      await useRealComposer(startRun);
+      const props = baseProps();
+      const ref = createRef<AssistantChatHandle>();
+      await mount(props, ref);
+      const rerender = (next = props) =>
+        act(async () =>
+          root.render(<AgentKitAssistantChat {...next} ref={ref} />),
+        );
+      const refuse = () =>
+        act(async () => {
+          start.reject(
+            Object.assign(new Error("Setup required"), {
+              code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+              state: "missing",
+              status: 403,
+            }),
+          );
+          await flush();
+        });
+
+      await act(async () => {
+        ref.current?.implementPlan();
+        await vi.waitFor(() => expect(startRun).toHaveBeenCalledOnce());
+      });
+      if (!late) {
+        await refuse();
+        expect(chatMocks.composerProps.setupCardVisible).toBe(true);
+      }
+
+      const firstSession = chatMocks.session;
+      chatMocks.readiness = {
+        canChat: false,
+        missing: false,
+        setupHint: false,
+        answerRevision: 2,
+        state: "unavailable",
+      };
+      if (change === "account") {
+        chatMocks.session = {
+          authUserId: "user-2",
+          email: "second@example.test",
+          orgId: "workspace-2",
+        };
+        await rerender();
+        chatMocks.session = firstSession;
+        await rerender();
+      } else {
+        await rerender({ ...props, apiUrl: "https://other.example.test/chat" });
+      }
+      if (late) await refuse();
+      await flush();
+      expect(chatMocks.composerProps.setupCardVisible).toBe(false);
+    },
+  );
+
   it("keeps the unavailable setup card without a duplicate plan failure notice", async () => {
     chatMocks.thread.messages = [
       {

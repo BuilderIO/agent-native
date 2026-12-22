@@ -5,6 +5,7 @@ import {
   type ClientStatusResult,
 } from "./client-status-requests.js";
 import {
+  currentSessionIdentity,
   subscribeSessionInvalidation,
   subscribeSessionScope,
 } from "./session-identity.js";
@@ -356,8 +357,18 @@ function installInvalidationEvents(): void {
       publish(store, "unknown");
     }
   };
-  subscribeSessionInvalidation(resetSessionReadiness);
-  subscribeSessionScope(resetSessionReadiness);
+  let awaitingFirstIdentity = currentSessionIdentity() === undefined;
+  subscribeSessionInvalidation(() => {
+    awaitingFirstIdentity = false;
+    resetSessionReadiness();
+  });
+  subscribeSessionScope(() => {
+    const namesTheProbedSession = awaitingFirstIdentity;
+    awaitingFirstIdentity = false;
+    if (namesTheProbedSession) return;
+    resetSessionReadiness();
+    refreshStores();
+  });
   window.addEventListener("agent-engine:configured-changed", () => {
     for (const store of stores.values()) invalidateStore(store);
     refreshStores();
