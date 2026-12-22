@@ -117,6 +117,17 @@ const messages = {
     modsIntro: "你可以透過模組新增功能，或改變應用程式的外觀和操作方式。",
     modsDescription:
       "依應用程式或工作尋找模組，瞭解變更內容並在 Agent-Native 中開啟。",
+    modsWhat: {
+      title: "模組可以改變應用程式的外觀和操作方式",
+      body: "加入別人製作的模組，或描述你想要的變更，讓代理程式來完成。你可以隨時移除模組，也可以分享自己的模組供他人使用。商店中的許多免費開源應用程式都支援模組。",
+      developers:
+        "對開發者來說，它就像一個管理應用程式原始碼變更的套件管理工具。",
+      guide: "模組的運作方式",
+      browse: "瀏覽模組",
+      darkroomBefore: "一張高山湖泊照片，上方是選單，右側是固定的面板。",
+      darkroomAfter: "同一張照片填滿視窗，色彩面板和工具浮在上方。",
+      with: "{{app}} + {{mod}} 模組",
+    },
     univerLimit: "此版本的 Univer 無法匯入或匯出 Excel 檔案。",
     modGuides: {
       "photocraft-darkroom": {

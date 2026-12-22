@@ -97,6 +97,15 @@ You do not need to find a mod to get a change you want.
 
 Only mods you make yourself, and a few mods that open a detail page first, ask you to build a preview. A mod you install with **Get** does not have a separate preview step.
 
+## Share a mod
+
+1. Make a change and choose **Keep** to save it.
+2. Choose **Publish mod** beside the change in the app's **History**. Your agent prepares a Store listing with a name, description and screenshots.
+3. Check the listing, then choose **Submit for review**. Only reviewers see it at this point.
+4. Once it's approved, choose **Publish on GitHub** to make the mod and its listing public.
+
+If you work from the terminal, you can [publish a mod to your own GitHub repository](/docs/mod-cli-publish) and share the link.
+
 ## Next steps
 
 - [Get started with desktop apps](/docs/desktop) if you have not installed Agent-Native yet.
