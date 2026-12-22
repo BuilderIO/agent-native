@@ -101,9 +101,10 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   // oracle-change: 1054 more Mac reviews describe Final Cut Pro editing workflows.
   // oracle-change: Ableton Live adds 74 verified desktop experiences across three sources.
   // oracle-change: 24 more Sibelius desktop accounts cover notation and arranging.
+  // oracle-change: Add 12 Audition reports, one openDAW report and two Helio reports.
   expect(
     categories.find((row) => row.name === "Audio and video"),
-  ).toMatchObject({ products: 15, reports: 1920 });
+  ).toMatchObject({ products: 15, reports: 1935 });
   expect(categories.find((row) => row.name === "Communication")).toMatchObject({
     // oracle-change: Gmail adds 240 firsthand reports from four sources.
     // oracle-change: Loom adds 79 firsthand reports to Communication.
@@ -135,10 +136,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     // oracle-change: Outlook and Super Productivity add 33 positive, 17 mixed and 351 negative reports.
     // oracle-change: 797 Outlook reports and six Memos reports add 54 positive, 28 mixed and 721 negative experiences.
     // oracle-change: Conductor, T3 Code and Sibelius add 19 positive, 25 mixed and 7 negative reports.
-    reports: 11130,
-    positive: 3016,
-    mixed: 2166,
-    negative: 5948,
+    // oracle-change: The music samples add six positive, seven mixed and two negative reports.
+    reports: 11145,
+    positive: 3022,
+    mixed: 2173,
+    negative: 5950,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -259,7 +261,8 @@ it("identifies eligible audio and video products and separates chart reports fro
   // oracle-change: 195 After Effects accounts replace the 22 original rows.
   // oracle-change: Final Cut Pro adds 1054 verified reviews across Mac storefronts.
   // oracle-change: The Sibelius sample adds 24 desktop reports and keeps iPad reviews separate.
-  expect(audio?.reports).toBe(1920);
+  // oracle-change: The three music samples add 15 accounts outside issue trackers.
+  expect(audio?.reports).toBe(1935);
   expect(audio?.alternativeFeedback).toMatchObject({
     products: 3,
     soleProduct: "",

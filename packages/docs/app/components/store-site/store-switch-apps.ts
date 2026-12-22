@@ -179,7 +179,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   superhuman: {
-    lead: "If you use Superhuman’s Split Inbox for Gmail, **try Mail’s built-in tabs first**. You can turn labels and saved filters into tabs and archive with the keyboard. Keep Superhuman if you also need Microsoft 365 mail in the same app.",
+    lead: "If you use Superhuman’s Split Inbox for Gmail, **try the open-source Mail template**. It turns labels and saved filters into tabs. The hosted app may organize messages differently. Keep Superhuman if you also need Microsoft 365 mail in the same app.",
     options: {
       mail: {
         fit: "Organize Gmail with tabs and keyboard shortcuts.",
@@ -198,7 +198,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   gmail: {
-    lead: "Agent-Native Mail gives you another way to work through Gmail. You keep your Google account and address. If you’re looking to move your mailbox away from Google, changing the reading app alone won’t do that.",
+    lead: "The open-source Agent-Native Mail template lets you search several Gmail accounts together while keeping your addresses. This guide covers the template. The hosted app may offer different search options.",
     options: {
       mail: {
         fit: "Keep the conversation beside your reply.",
@@ -243,7 +243,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "google-calendar": {
-    lead: "Agent-Native Calendar connects to Google Calendar. You can try a different scheduling view while your team keeps using Google. If you only need a booking page, check the appointment schedules already available to your account.",
+    lead: "The open-source Agent-Native Calendar template connects to Google Calendar. This guide covers its scheduling rules. If you use the hosted app, check which calendars block bookings before you share a link.",
     options: {
       calendar: {
         fit: "Plan around a busy week.",
