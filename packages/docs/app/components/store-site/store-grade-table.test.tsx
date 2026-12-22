@@ -16,6 +16,7 @@ import {
   featureScore,
   fitScore,
   gradeColumns,
+  featuresText,
   gradesMarkdown,
   missingGrades,
   originalValues,
@@ -309,6 +310,18 @@ it("shows user feedback beside the overall grade, not as a share of it", () => {
     "User feedback has its own grade and doesn’t count toward the overall one.",
   );
   expect(methodologyMarkdown()).not.toMatch(/User feedback · \d+%/);
+});
+
+it("says why an app’s features grade can differ between pages", () => {
+  const why = ", so an app’s score can differ from page to page.";
+  expect(featuresText()).toBe(
+    "Each page scores the features people need when switching from that app" +
+      why,
+  );
+  expect(featuresText("Photoshop")).toBe(
+    "This page scores the features people need when switching from Photoshop" +
+      why,
+  );
 });
 
 it("gives no overall score without a measured performance score", () => {

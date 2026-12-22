@@ -29,6 +29,7 @@ import {
 import { reviewCopy } from "../components/store-site/store-review-data";
 import {
   appValues,
+  featuresText,
   gradeCoverage,
   gradesMarkdown,
   missingGrades,
@@ -173,6 +174,7 @@ export function buildReviewPages(
       "### " + original.name,
       gradesMarkdown(grades[1], coverage.shown).join("\n"),
       missingGrades(review.name, grades[0]),
+      featuresText(original.name),
       ...(verdict
         ? [
             "## " + reviewCopy.good,
