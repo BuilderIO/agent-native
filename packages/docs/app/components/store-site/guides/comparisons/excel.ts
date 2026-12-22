@@ -107,7 +107,7 @@ export const excel: GuideData = {
         id: "cell-formulas",
         name: "Cell formulas",
         values: ["verified", "verified", "verified", "verified", "verified"],
-        note: "All five calculate everyday formulas like SUM, IF and COUNTIF. The formulas we saved from GridCraft kept working in Excel.",
+        note: "All five calculate everyday formulas like SUM, IF and COUNTIF. The formulas we saved from GridCraft’s web version kept working in Excel.",
         sources: [
           "https://support.microsoft.com/en-us/excel/get-started/overview-of-formulas-in-excel",
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/function-parity.md",
@@ -203,7 +203,7 @@ export const excel: GuideData = {
     ],
     [
       "Can I send a file back to someone on Excel?",
-      "Yes from GenOffice Sheets, GridCraft and LibreOffice Calc. Files saved with GenOffice’s command-line tool changed the least. GridCraft can alter charts and table colors, and LibreOffice Calc can trigger a repair message, so check the saved copy in Excel first. The open-source version of Univer Sheets can’t save Excel files.",
+      "Yes from GenOffice Sheets, GridCraft and LibreOffice Calc. Files saved with GenOffice’s command-line tool changed the least. GridCraft can alter charts and table colors, and files saved with LibreOffice’s command-line tool can trigger a repair message, so check the saved copy in Excel first. The open-source version of Univer Sheets can’t save Excel files.",
       "How we tested the files",
       "#scoring",
     ],
