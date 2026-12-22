@@ -27,13 +27,15 @@ import { mods, modsForApp, type Mod } from "./store-mods-data";
 import { reviewFor, reviewCopy } from "./store-review-data";
 import type { useStorePath } from "./store-site-flag";
 
+export const modsIntroId = "what-are-mods";
+
 export function modsHubPage(
   messages: Pick<typeof enUS, "guides" | "store"> = enUS,
 ) {
   return {
     path: "/apps/mods/",
-    title: messages.guides.mods + " · Agent-Native",
-    description: messages.store.modsDescription,
+    title: messages.store.modsWhat.title + " · Agent-Native",
+    description: messages.store.modsWhat.body,
   };
 }
 export const modsHub = modsHubPage();
@@ -319,9 +321,14 @@ export function buildStorePages(storeFlag: string | undefined) {
     {
       ...modsHub,
       markdown: [
-        "# " + enUS.guides.mods,
+        "# " + enUS.store.modsWhat.title,
         "",
         modsHub.description,
+        "",
+        enUS.store.modsWhat.developers +
+          " [" +
+          enUS.store.modsWhat.guide +
+          "](/docs/mods/)",
         "",
         ...apps.flatMap((app) => {
           const list = modsForApp(app.id);

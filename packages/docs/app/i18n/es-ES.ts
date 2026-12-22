@@ -158,6 +158,19 @@ const esES = {
       "Los mods te permiten añadir funciones o cambiar el aspecto y el funcionamiento de la app.",
     modsDescription:
       "Busca mods por aplicación o tarea, consulta los cambios y ábrelos en Agent-Native.",
+    modsWhat: {
+      title: "Los mods cambian el aspecto y el funcionamiento de una app",
+      body: "Añade un mod creado por otra persona o describe el cambio que quieres y pide a tu agente que lo haga. Puedes quitar un mod cuando quieras o compartir el tuyo para que otros lo usen. Los mods funcionan con muchas de las apps gratuitas y de código abierto de la Tienda.",
+      developers:
+        "Para desarrolladores, es como un gestor de paquetes para cambios en el código fuente de una app.",
+      guide: "Cómo funcionan los mods",
+      browse: "Explorar mods",
+      darkroomBefore:
+        "Una foto de un lago de montaña con menús en la parte superior y paneles acoplados a la derecha.",
+      darkroomAfter:
+        "La misma foto ocupa toda la ventana, con un panel de color y herramientas flotando encima.",
+      with: "{{app}} con el mod {{mod}}",
+    },
     univerLimit:
       "Esta edición de Univer no permite importar ni exportar archivos de Excel.",
     modGuides: {

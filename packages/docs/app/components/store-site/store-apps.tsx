@@ -28,6 +28,7 @@ import {
 import { listingCopy, listingText, useListingCopy } from "./store-listing-copy";
 import { DiscoverMods, ModRows, ModsBrowser, StoreMods } from "./store-mods";
 import { mods, modAppIds, modsForApp } from "./store-mods-data";
+import { ModExamples, ModsIntro, ModsIntroLinks } from "./store-mods-intro";
 import { StoreActions } from "./store-open";
 import { listingGuides } from "./store-pages";
 import { tint } from "./store-palettes";
@@ -55,6 +56,7 @@ const muted = "m-0 text-[15px] leading-[1.45] text-[var(--b-text-secondary)]";
 const panel =
   "flex flex-col gap-6 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
 const tabs = ["discover", "apps", "mods"] as const;
+const browseId = "browse";
 type Tab = (typeof tabs)[number];
 
 const stars: Record<string, number> = snapshot.stars;
@@ -206,6 +208,7 @@ export function StoreApps() {
     else next.delete("q");
     setParams(next, { replace: true, preventScrollReset: true, state });
   }
+  const explain = tab === "mods" && !selected && !modApp && !query;
   const category =
     tab === "apps"
       ? appGroups.find((group) => group.id === params.get("category"))
@@ -315,12 +318,20 @@ export function StoreApps() {
         <GridInner className={panel}>
           <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_20rem]">
             <div>
-              <h1 className="m-0 mb-3 text-[length:var(--b-hero-title-size)] tracking-[-0.04em] leading-tight font-medium">
-                {tab === "mods" ? t("guides.mods") : t("store.storeName")}
-              </h1>
-              <p className={muted}>
-                {tab === "mods" ? t("store.modsDescription") : t("store.intro")}
-              </p>
+              {explain ? (
+                <ModsIntro />
+              ) : (
+                <>
+                  <h1 className="m-0 mb-3 text-[length:var(--b-hero-title-size)] tracking-[-0.04em] leading-tight font-medium">
+                    {tab === "mods" ? t("guides.mods") : t("store.storeName")}
+                  </h1>
+                  <p className={muted}>
+                    {tab === "mods"
+                      ? t("store.modsDescription")
+                      : t("store.intro")}
+                  </p>
+                </>
+              )}
             </div>
             <div className="flex min-w-0 flex-col items-start gap-3">
               <label className="flex w-full items-center gap-3 rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 py-3 focus-within:ring-2">
@@ -338,13 +349,16 @@ export function StoreApps() {
                   className="min-w-0 w-full border-0 bg-transparent text-base outline-none"
                 />
               </label>
+              {explain && <ModsIntroLinks browseId={browseId} />}
               {selected && <StoreActions type="mod" id={selected.id} />}
             </div>
           </div>
+          {explain && <ModExamples />}
           <div
+            id={browseId}
             role="tablist"
             aria-label={t("store.storeName")}
-            className="flex gap-1 overflow-x-auto border-0 border-b border-solid border-[var(--b-border-default)] [scrollbar-width:none]"
+            className="flex scroll-mt-24 gap-1 overflow-x-auto border-0 border-b border-solid border-[var(--b-border-default)] [scrollbar-width:none]"
           >
             {tabs.map((id, index) => (
               <Link

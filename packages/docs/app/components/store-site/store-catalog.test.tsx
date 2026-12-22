@@ -1,6 +1,12 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
@@ -11,7 +17,7 @@ import { STORE_META, storeAppsMeta, storeHubMeta } from "./store-meta";
 import { hasModDetail } from "./store-mod-details";
 import { modName } from "./store-mods-copy";
 import { mods } from "./store-mods-data";
-import { storeSharePath } from "./store-pages";
+import { modsIntroId, storeSharePath } from "./store-pages";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
   ...(await original<typeof import("@agent-native/core/client/i18n")>()),
@@ -195,8 +201,9 @@ it("links to the Mods catalog and renders every mod on the hub", () => {
       <StoreApps />
     </MemoryRouter>,
   );
+  // oracle-change: the Mods page heading now explains what mods do.
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
-    "guides.mods",
+    "store.modsWhat.title",
   );
   expect(
     screen.queryByRole("link", { name: "store.openInAgentNative" }),
@@ -205,7 +212,8 @@ it("links to the Mods catalog and renders every mod on the hub", () => {
     screen.queryByRole("link", { name: "store.modDetail.get" }),
   ).toBeNull();
   // Compare the DOM attributes directly. The selector engine missed links containing &.
-  const links = screen.getAllByRole("link");
+  // oracle-change: the explainer above the catalog repeats three mod links, so check the catalog panel only.
+  const links = within(screen.getByRole("tabpanel")).getAllByRole("link");
   for (const mod of mods) {
     const href = hasModDetail(mod)
       ? "/apps/mods/" + mod.id + "/"
@@ -213,6 +221,43 @@ it("links to the Mods catalog and renders every mod on the hub", () => {
     const matches = links.filter((item) => item.getAttribute("href") === href);
     expect(matches).toHaveLength(1);
     expect(matches[0]?.textContent).toContain(modName(mod.id));
+  }
+});
+
+it("explains mods on the main page and skips it for searches and app views", () => {
+  const hub = (search = "") =>
+    render(
+      <MemoryRouter initialEntries={["/apps/mods/" + search]}>
+        <StoreApps />
+      </MemoryRouter>,
+    );
+  const { container, unmount } = hub();
+  expect(container.querySelector("#" + modsIntroId)).toBeTruthy();
+  const visible = () =>
+    Array.from(
+      container.querySelectorAll<HTMLImageElement>("figure img[width='1600']"),
+    )
+      .filter((image) => !image.parentElement?.classList.contains("invisible"))
+      .map((image) => image.getAttribute("src"));
+  expect(visible()).toEqual([
+    "/store-preview/mods/photocraft-darkroom-before.webp",
+    "/store-preview/mods/photocraft-darkroom-after.webp",
+  ]);
+  fireEvent.click(screen.getByRole("button", { name: "Tidy diagram" }));
+  expect(visible()).toEqual([
+    "/store-preview/mods/excalidraw-tidy-diagram-before.webp",
+    "/store-preview/mods/excalidraw-tidy-diagram-result.webp",
+  ]);
+  const search = screen.getByRole("searchbox");
+  search.focus();
+  fireEvent.change(search, { target: { value: "sidebar" } });
+  expect(container.querySelector("#" + modsIntroId)).toBeNull();
+  expect(document.activeElement).toBe(search);
+  unmount();
+  for (const filter of ["?app=figcraft", "?q=table", "?mod=simple-sidebar"]) {
+    const view = hub(filter);
+    expect(view.container.querySelector("#" + modsIntroId)).toBeNull();
+    view.unmount();
   }
 });
 
@@ -237,7 +282,8 @@ it("only advertises the unfiltered English mod mirror and excludes filter text",
   );
   expect(french).toContainEqual({
     property: "og:description",
-    content: frFR.store.modsDescription,
+    // oracle-change: the Mods page description now explains what mods do.
+    content: frFR.store.modsWhat.body,
   });
   for (const key of ["app", "mod", "category", "q", "tab"]) {
     const tags = storeHubMeta("?" + key + "=private-text", true);

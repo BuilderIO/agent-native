@@ -1635,6 +1635,12 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             )}
             {page.locale === "en-US" && (
               <p className="m-0 max-w-[88ch] leading-relaxed text-[var(--b-text-secondary)]">
+                <Link
+                  className="text-[var(--b-text-primary)] underline! underline-offset-4"
+                  to={path(modGuide.about.path) + modGuide.about.hash}
+                >
+                  {modGuide.name}
+                </Link>
                 {modGuide.intro}
                 <Link
                   className="text-[var(--b-text-primary)] underline! underline-offset-4"
