@@ -18,7 +18,7 @@ import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
 import { EditorPrices } from "./store-quick-review";
 import { reviewCopy as copy, reviews } from "./store-review-data";
-import { AppIcon } from "./store-tiles";
+import { AppIcon, StoreScreenshot } from "./store-tiles";
 
 const text =
   "m-0 max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]";
@@ -74,7 +74,10 @@ export function StoreReview({
               </div>
             </div>
             <a href={review.image}>
-              <img
+              <StoreScreenshot
+                hero
+                width={photo ? 1560 : 1280}
+                height={photo ? 1020 : 800}
                 className="w-full rounded-lg"
                 src={review.image}
                 alt={review.alt}

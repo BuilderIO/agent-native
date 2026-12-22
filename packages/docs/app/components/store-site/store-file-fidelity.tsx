@@ -516,6 +516,7 @@ function BlendExample() {
                 <img
                   src={src}
                   loading="lazy"
+                  decoding="async"
                   alt={index ? article.red : article.purple}
                   className="absolute top-[-395%] left-[-80%] w-[320%] max-w-none!"
                 />

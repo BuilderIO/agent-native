@@ -48,6 +48,11 @@ it.each(reviews)(
     ])
       expect(html).toContain('id="' + id + '"');
     expect(html).toContain('href="/download/#store=app/' + review.id + '"');
+    const hero = html
+      .split(">")
+      .find((tag) => tag.includes(`src="${review.image}"`));
+    expect(hero).toContain('loading="eager"');
+    expect(hero).toContain('decoding="async"');
     expect(html).toContain(review.headline);
     expect(html).toContain(review.edition);
     expect(html).toContain(review.speed);
