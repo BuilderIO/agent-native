@@ -88,5 +88,5 @@ const copy = {
   unscored:
     "The checklist doesn’t cover every app with verified evidence. Grades use core features only.",
   method:
-    "Both grades use 75% core and 25% additional features. The linked original features set the baseline. Select a status to check the alternative’s support. We skip unverified rows for both apps.",
+    "The Features grade counts every row in the main list, and these extra features don’t change it. A row we couldn’t check is left out of that app’s grade. Select a status to check the alternative’s support.",
 };
