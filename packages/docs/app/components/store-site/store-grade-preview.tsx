@@ -47,7 +47,7 @@ const copy = {
   noTimes: "There’s no grade until the speed tests for {{app}} are finished.",
   times: "How long each task took",
   faster: "Lower is faster.",
-  fewReports: "There aren’t enough reports to grade yet.",
+  fewReports: "We’re still collecting reports. We grade once we have 40.",
   split: "The sources disagree too much for a grade.",
   held: "We’re still checking how we sorted these reports, so there’s no grade yet.",
   oneSource: "Every report comes from {{source}}.",
@@ -462,12 +462,14 @@ function FeedbackPanel({
         </div>
       )}
       <div className="grid gap-1.5">
-        <p className={line}>
-          {text}
-          {counts &&
-            ": " + list(counts.map((n, i) => n + " " + feedbackLabels[i]))}
-          .
-        </p>
+        {sources.length > 0 && (
+          <p className={line}>
+            {text}
+            {counts &&
+              ": " + list(counts.map((n, i) => n + " " + feedbackLabels[i]))}
+            .
+          </p>
+        )}
         {sources[0] && (
           <p className={line}>
             {sources.length === 1

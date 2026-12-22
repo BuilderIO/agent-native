@@ -156,7 +156,8 @@ it.each(products.filter((name) => totalFor(name) < 20))(
     const { container: card } = await showFeedback(name);
     expect(within(card).queryByRole("img")).toBeNull();
     expect(
-      within(card).getByText(/^(\d+ reports?|Not enough reviews yet)$/),
+      // oracle-change: Our search missed real posts, so we no longer say an app has too few reports.
+      within(card).getByText(/^(\d+ reports?|Still collecting reports)$/),
     ).toBeTruthy();
   },
 );
