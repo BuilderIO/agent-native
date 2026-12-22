@@ -69,6 +69,7 @@ import type { DesignBrief } from "@shared/design-briefs";
 import { designTemplateRetryKey } from "@shared/design-template-retry";
 import { FULL_APP_BUILDING_LAB } from "@shared/labs";
 import { derivePromptTitle } from "@shared/prompt-title";
+import { MAX_TEMPLATE_PROMPT_CHARS } from "@shared/template-prompt";
 import { IconChecks } from "@tabler/icons-react";
 import { useMutationState, useQueryClient } from "@tanstack/react-query";
 import { nanoid } from "nanoid";
@@ -185,7 +186,6 @@ const DELETE_DESIGN_MUTATION_KEY = ["design-home", "delete-design"];
 const RENAME_DESIGN_MUTATION_KEY = ["design-home", "rename-design"];
 const DESIGN_SEARCH_MAX_LENGTH = 200;
 const HOME_TEMPLATE_LIMIT = 8;
-const MAX_TEMPLATE_PROMPT_CHARS = 4_000;
 const RETURNING_DESIGN_PROMPT_TITLES = [
   "home.designNextPromptTitle",
   "home.designSomethingNewPromptTitle",

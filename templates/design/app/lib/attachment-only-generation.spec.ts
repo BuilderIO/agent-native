@@ -4,6 +4,7 @@ import type { UploadedFile } from "@/components/editor/PromptDialog";
 
 import {
   ATTACHMENT_ONLY_MESSAGE,
+  isAttachmentOnlyGeneration,
   promptTitleSource,
   promptWithAttachedText,
 } from "./attachment-only-generation";
@@ -32,8 +33,47 @@ describe("promptWithAttachedText", () => {
     ).toBe('Attached file "spec.txt":\nPricing page');
   });
 
-  it("leaves the request alone when no file has text", () => {
-    expect(promptWithAttachedText("Build this", [file()])).toBe("Build this");
+  it("leaves the request alone when only images are attached", () => {
+    expect(
+      promptWithAttachedText("Build this", [
+        { ...file(undefined, "photo.png"), type: "image/png" },
+      ]),
+    ).toBe("Build this");
+  });
+
+  it.each([
+    [{ textUnreadable: true }, "its text could not be read"],
+    [{ textUnsupported: true }, "text was not extracted from this file format"],
+    [{}, "it is empty or has no extractable text"],
+  ])("says why a file has no text (%o)", (status, reason) => {
+    const attached = { ...file(undefined, "brief.doc"), ...status };
+    for (const prompt of ["Build this", ATTACHMENT_ONLY_MESSAGE]) {
+      const text = promptWithAttachedText(prompt, [attached]);
+      expect(text).toContain(`Attached file "brief.doc": ${reason}`);
+      expect(text).not.toContain(ATTACHMENT_ONLY_MESSAGE);
+    }
+  });
+
+  it("keeps the whole typed request and cuts only attached text", () => {
+    const typed = `${"Make a long page. ".repeat(20)}END`;
+    const text = promptWithAttachedText(
+      typed,
+      [file("a".repeat(5_000), "a.txt"), file("b".repeat(5_000), "b.txt")],
+      1_000,
+    );
+    expect(text.startsWith(`${typed}\n\n`)).toBe(true);
+    expect(text).toContain('Attached file "a.txt"');
+    expect(text).toContain('Attached file "b.txt"');
+    expect(text.length).toBeLessThanOrEqual(1_000);
+  });
+
+  it("reports attached text that has no room at all", () => {
+    const typed = "x".repeat(1_000);
+    const text = promptWithAttachedText(typed, [file("Pricing page")], 1_000);
+    expect(text.startsWith(typed)).toBe(true);
+    expect(text).toContain(
+      'Attached file "spec.txt": its text did not fit in this request',
+    );
   });
 
   it("marks text cut at the limit", () => {
@@ -51,7 +91,22 @@ describe("promptTitleSource", () => {
     );
     expect(promptTitleSource("Landing page", files)).toBe("Landing page");
     expect(promptTitleSource(ATTACHMENT_ONLY_MESSAGE, [file()])).toBe(
-      ATTACHMENT_ONLY_MESSAGE,
+      "spec.txt",
     );
+  });
+});
+
+describe("isAttachmentOnlyGeneration", () => {
+  it("does not mistake an image with a missing or generic type for text", () => {
+    for (const type of ["", "application/octet-stream"]) {
+      const image = { ...file(undefined, "photo.PNG"), type };
+      expect(isAttachmentOnlyGeneration("", [image])).toBe(false);
+      expect(isAttachmentOnlyGeneration("", [image, file("Notes")])).toBe(true);
+    }
+    expect(
+      isAttachmentOnlyGeneration("", [
+        { ...file(undefined, "logo.svg"), type: "image/svg+xml" },
+      ]),
+    ).toBe(false);
   });
 });

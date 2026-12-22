@@ -527,6 +527,12 @@ export function resolveComposerModelStatusChecksEnabled(input: {
   });
 }
 
+const IMAGE_FILE_NAME = /\.(?:avif|bmp|gif|jpe?g|png|svg|tiff?|webp)$/i;
+
+function isImageFile(file: File): boolean {
+  return file.type.startsWith("image/") || IMAGE_FILE_NAME.test(file.name);
+}
+
 export async function buildPromptComposerSubmission(options: {
   text: string;
   attachments?: ReadonlyArray<unknown>;
@@ -576,7 +582,7 @@ export async function buildPromptComposerSubmission(options: {
   const attachmentOnly =
     options.inlineTextAttachments === false &&
     !rawText.trim() &&
-    files.some((file) => !file.type.startsWith("image/"));
+    files.some((file) => !isImageFile(file));
 
   return {
     text: attachmentOnly

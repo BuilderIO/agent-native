@@ -64,6 +64,7 @@ import {
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 
+import { ATTACHMENT_ONLY_MESSAGE } from "@/lib/attachment-only-generation";
 import {
   isVisualImageAttachment,
   MissingVisualImagePayloadError,
@@ -528,7 +529,12 @@ export default function PromptPopover({
       options: PromptComposerSubmitOptions,
     ) => {
       if (submittingRef.current) return;
-      const recoveryText = inline ? (draftTextRef.current ?? text) : text;
+      const recoveryText =
+        text === ATTACHMENT_ONLY_MESSAGE
+          ? (draftTextRef.current ?? "")
+          : inline
+            ? (draftTextRef.current ?? text)
+            : text;
       const submissionScope = recoveryScope;
       submittingRef.current = true;
       setSubmitting(true);

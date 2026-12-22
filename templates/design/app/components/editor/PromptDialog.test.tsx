@@ -16,6 +16,7 @@ import {
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { ATTACHMENT_ONLY_MESSAGE } from "../../lib/attachment-only-generation";
 import { MAX_UPLOAD_BYTES } from "../../lib/upload-limits";
 import PromptPopover from "./PromptDialog";
 
@@ -1388,6 +1389,29 @@ describe("PromptPopover submit failure recovery", () => {
     expect(composer?.getAttribute("data-initial-text-key")).not.toBe("");
     expect(composer?.getAttribute("data-initial-text-key")).not.toBe("0");
   });
+
+  it.each([false, true])(
+    "restores an empty prompt when a file-only submission fails (inline %s)",
+    async (inline) => {
+      const onSubmit = vi.fn().mockRejectedValue(new Error("network down"));
+      await renderPopover({ onSubmit, inline });
+
+      await act(async () => {
+        await Promise.resolve(
+          mockComposer.current?.onSubmit(ATTACHMENT_ONLY_MESSAGE, [], [], {}),
+        ).catch(() => {});
+      });
+
+      expect(onSubmit).toHaveBeenCalledTimes(1);
+      const composer = container!.querySelector(
+        '[data-testid="prompt-composer"]',
+      );
+      expect(composer?.getAttribute("data-initial-text")).toBe("");
+      expect(composer?.getAttribute("data-initial-text-key")).toMatch(
+        /^restore:/,
+      );
+    },
+  );
 
   it("does not surface a restore when onSubmit succeeds", async () => {
     const onSubmit = vi.fn().mockResolvedValue(undefined);

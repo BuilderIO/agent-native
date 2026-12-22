@@ -1,39 +1,80 @@
 import { ATTACHMENT_ONLY_MESSAGE } from "@agent-native/core/shared";
 
 import type { UploadedFile } from "@/components/editor/PromptDialog";
+import {
+  isVisualImageAttachment,
+  type VisualImageAttachment,
+} from "@/lib/chat-image-attachments";
 
 export { ATTACHMENT_ONLY_MESSAGE };
 
+function isImageFile(file: VisualImageAttachment): boolean {
+  return file.type?.startsWith("image/") || isVisualImageAttachment(file);
+}
+
 export function isAttachmentOnlyGeneration(
   prompt: string | undefined,
-  files: readonly Pick<UploadedFile, "type">[],
+  files: readonly VisualImageAttachment[],
 ): boolean {
   const trimmedPrompt = prompt?.trim();
   if (trimmedPrompt && trimmedPrompt !== ATTACHMENT_ONLY_MESSAGE) return false;
-  return files.some((file) => !file.type.startsWith("image/"));
+  return files.some((file) => !isImageFile(file));
 }
 
 export const MAX_ATTACHED_TEXT_CHARS = 120_000;
+
+function missingTextNote(file: UploadedFile): string {
+  const reason = file.textContent?.trim()
+    ? "its text did not fit in this request"
+    : file.textUnreadable
+      ? "its text could not be read"
+      : file.textUnsupported
+        ? "text was not extracted from this file format"
+        : "it is empty or has no extractable text";
+  return `Attached file "${file.originalName}": ${reason}; say so rather than guessing at its contents.`;
+}
+
+function attachedTextBlock(file: UploadedFile, room: number): string {
+  const note = missingTextNote(file);
+  const text = file.textContent?.trim();
+  if (!text) return note;
+  const name = `Attached file "${file.originalName}"`;
+  const full = `${name}${file.textTruncated ? " (truncated)" : ""}:\n${text}`;
+  if (full.length <= room) return full;
+  const marker = "\n(truncated)";
+  const start = `${name}:\n`;
+  const textRoom = room - start.length - marker.length;
+  return textRoom > 0 ? start + text.slice(0, textRoom) + marker : note;
+}
 
 export function promptWithAttachedText(
   prompt: string,
   files: readonly UploadedFile[],
   maxChars = MAX_ATTACHED_TEXT_CHARS,
 ): string {
-  const blocks = files.flatMap((file) => {
-    const text = file.textContent?.trim();
-    return text
-      ? [
-          `Attached file "${file.originalName}"${file.textTruncated ? " (truncated)" : ""}:\n${text}`,
-        ]
-      : [];
+  const attached = files.filter(
+    (file) => file.textContent?.trim() || !isImageFile(file),
+  );
+  if (attached.length === 0) return prompt;
+  const parts = isAttachmentOnlyGeneration(prompt, files) ? [] : [prompt];
+  const separator = "\n\n";
+  const noteLengths = attached.map(
+    (file) => missingTextNote(file).length + separator.length,
+  );
+  let spare =
+    maxChars -
+    parts.join("").length -
+    noteLengths.reduce((total, length) => total + length, 0);
+  attached.forEach((file, index) => {
+    const reserved = noteLengths[index]!;
+    const block = attachedTextBlock(
+      file,
+      Math.max(0, spare) + reserved - separator.length,
+    );
+    spare -= block.length + separator.length - reserved;
+    parts.push(block);
   });
-  if (blocks.length === 0 || prompt.length >= maxChars) return prompt;
-  const typed = isAttachmentOnlyGeneration(prompt, files) ? [] : [prompt];
-  const full = [...typed, ...blocks].join("\n\n");
-  if (full.length <= maxChars) return full;
-  const marker = "\n(truncated)";
-  return full.slice(0, maxChars - marker.length) + marker;
+  return parts.join(separator);
 }
 
 export function promptTitleSource(
@@ -42,7 +83,11 @@ export function promptTitleSource(
 ): string {
   if (!isAttachmentOnlyGeneration(prompt, files)) return prompt;
   const text = files.find((file) => file.textContent?.trim())?.textContent;
-  return text?.trim().slice(0, 2_000) ?? prompt;
+  return (
+    text?.trim().slice(0, 2_000) ??
+    files.find((file) => !isImageFile(file))?.originalName ??
+    prompt
+  );
 }
 
 export const ATTACHMENT_ONLY_DIRECTIVE =
