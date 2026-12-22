@@ -245,6 +245,13 @@ export const weightsText = (countsFeedback = feedbackCountsTowardOverall) =>
     : "Features count four times as much as development. File or extension compatibility and performance each count twice as much. User feedback has its own grade and doesn’t count toward the overall one.") +
   ` An app gets an overall grade once it has a grade in ${everyCategory(countsFeedback)}. A score of 90 earns an A, 75 a B and 50 a C.`;
 
+/** Why an app's Features score can differ between pages. A review names the app it replaces. */
+export const featuresText = (original?: string) =>
+  (original
+    ? `This page scores the features people need when switching from ${original}`
+    : "Each page scores the features people need when switching from that app") +
+  ", so an app’s score can differ from page to page.";
+
 /** Why some apps on the ranking page have no place in it. */
 export function rankingNote(
   { ranked, unranked }: ReturnType<typeof rankApps>,
