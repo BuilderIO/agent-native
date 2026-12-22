@@ -103,7 +103,7 @@ export const superhumanAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Agent-Native Mail is a free inbox made for Gmail that splits your mail into tabs, one of the habits Superhuman is known for. It has an assistant too, which needs an AI account of your own and may cost money. We haven’t connected a Gmail account to it yet, or checked whether it has shortcuts, snoozing or scheduled sending. Test the ones you rely on before you cancel anything.",
+          "Agent-Native Mail is a free inbox made for Gmail that splits your mail into tabs, one of the habits Superhuman is known for. We haven’t connected a Gmail account to it yet, or checked whether it has shortcuts, snoozing or scheduled sending. Test the ones you rely on before you cancel anything.",
         good: [
           "**Split tabs don’t cost anything here.** Give a big client or a project a tab of its own, and that mail stops getting lost among the rest. You’ll have to set your tabs up again, because the ones you made in Superhuman won’t come across.",
           "**You can add features one at a time.** These add-ons are called mods. Priority Inbox puts important conversations first. Unanswered questions points out questions your reply hasn’t answered.",
