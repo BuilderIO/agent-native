@@ -115,17 +115,20 @@
 @container (width >= 390px) {
   .store-hero {
     min-height: clamp(180px, 30cqw, 300px);
-    padding-block: clamp(16px, 5cqw, 30px) 72px;
+    justify-content: center;
+    padding-block: calc(clamp(8px, 2.5cqw, 15px) + 18.25px);
     padding-inline: 5% calc(60% + clamp(16px, 3cqw, 32px));
   }
   .store-hero h3 {
     margin-inline-end: 0;
     min-height: 0;
   }
+  .store-hero p {
+    margin-bottom: 16px;
+  }
   .store-hero-action {
-    top: auto;
-    bottom: 11%;
-    inset-inline: 5% auto;
+    position: static;
+    align-self: start;
   }
   .store-hero img {
     position: absolute;
