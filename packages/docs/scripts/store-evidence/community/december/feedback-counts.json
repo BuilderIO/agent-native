@@ -406,7 +406,16 @@
     ]
   },
   "Compositor": {
-    "sources": [],
+    "sources": [
+      {
+        "label": "OSXDaily",
+        "counts": [1, 1, 2]
+      },
+      {
+        "label": "ProVideo Coalition",
+        "counts": [1, 0, 0]
+      }
+    ],
     "bugReports": {
       "GitHub": 28
     }
