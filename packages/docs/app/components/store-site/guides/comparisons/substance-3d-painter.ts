@@ -231,6 +231,18 @@ export const substance3dPainter: GuideData = {
       "TextureCraft’s guide to linked materials",
       "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/features.md#layers-masks-and-smart-materials",
     ],
+    [
+      "Will it look right in my game?",
+      "**Check the texture settings before you blame the paint.** Engines pack shine and metal into different color channels, and one wrong choice can turn a whole prop to chrome. TextureCraft and Material Maker list exports for Unreal, Unity and Godot, and ArmorPaint for Unreal and Unity. Painter lets a studio save its own export template. Look at the result in the engine before you texture the rest.",
+      "TextureCraft’s export presets",
+      "https://github.com/storytold/texturecraft/blob/v0.7.4/crates/formats/src/presets.rs",
+    ],
+    [
+      "Can I change how it works?",
+      "**Yes, in all three alternatives.** They’re open source, so anyone can change the apps themselves. In the Store, TextureCraft also has mods, small additions that estimate how much memory your textures will use or check that a tiling texture’s edges match.",
+      "Browse the mods",
+      "/apps/mods",
+    ],
   ],
   gridIntro:
     "**TextureCraft lists most of a painter’s daily tools.** We haven’t compared ArmorPaint and Material Maker tool by tool yet, so they aren’t in this table.",
