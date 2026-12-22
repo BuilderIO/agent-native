@@ -241,7 +241,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   }
   // oracle-change: Compositor skipped two graded tasks, so it stays ungraded.
   expect(score("Compositor")).toBe("Not yet graded");
-  expect(score("Zed")).toBe("A99");
+  expect(score("Zed")).toBe("A99.2");
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
   expect(score("Zed")).toBe(zedScore);
