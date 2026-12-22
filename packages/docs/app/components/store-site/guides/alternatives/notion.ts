@@ -269,9 +269,9 @@ export const notionAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
-            text: "…because it felt the snappiest, but they've got a lot of telemetry and tracking so I forked to remove that…",
-            source: "Hacker News, 2025",
-            url: "https://news.ycombinator.com/item?id=46035835",
+            text: "…it also lacks basic quality of life features like formatting parts of a text in board mode, comments like miro, and scroll to zoom where you mouse is",
+            source: "Bluesky, 2026",
+            url: "https://bsky.app/profile/techdesign.rocks/post/3mevh7sx4pk2v",
           },
         ],
         questions: [
