@@ -172,7 +172,7 @@ describe("query-agent-native-analytics", () => {
     [
       "invalid_query",
       "[invalid_query; recovery=rewrite_once]",
-      "it was not sent to the warehouse",
+      "it was not sent to the warehouse. Either the syntax is invalid, such as an unclosed string or parenthesis, or it uses valid SQL this action does not support",
     ],
   ] as const)(
     "maps source validation code %s to safe recovery without echoing SQL",

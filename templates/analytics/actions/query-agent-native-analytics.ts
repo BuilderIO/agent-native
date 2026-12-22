@@ -213,7 +213,7 @@ function queryFailure(error: unknown): QueryFailure {
         return {
           ...QUERY_FAILURES.invalid_query,
           message:
-            "The first-party Analytics action could not parse this SQL, so it was not sent to the warehouse. Fix the syntax, such as an unclosed string, comment, or parenthesis, then make one corrected attempt.",
+            "The first-party Analytics action could not read this SQL, so it was not sent to the warehouse. Either the syntax is invalid, such as an unclosed string or parenthesis, or it uses valid SQL this action does not support, such as a table function or a grouped join. Fix or rewrite that part, then make one corrected attempt.",
         };
     }
   }
