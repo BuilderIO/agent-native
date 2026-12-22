@@ -90,7 +90,7 @@ export const figma: OriginalGuide = {
       kind: "images",
       id: "older-files",
       heading: "Will your older Figma files open?",
-      body: "They should open in FigCraft and OpenPencil, but look closely in OpenPencil. **Files saved from Figma in 2022 or earlier often lost their photos, icons or button colors there.** FigCraft showed them properly. These pictures were exported with each app’s command-line tool, and each app’s web version showed this food app the same way as its own export. The files from 2023 and later that OpenPencil opened kept their pictures.",
+      body: "They should open in FigCraft and OpenPencil, but look closely in OpenPencil. **Files saved from Figma in 2022 or earlier often showed blank photos, missing icons or the wrong colors there.** FigCraft showed them properly. These pictures were exported with each app’s command-line tool, and each app’s web version showed this food app the same way as its own export. The files from 2023 and later that OpenPencil opened kept their pictures.",
       images: [
         {
           label: "FigCraft",

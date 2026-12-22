@@ -190,7 +190,7 @@ export const figmaAlternatives: AlternativesGuide = {
           "FigCraft puts everything where Figma does, so your hands work before you’ve read a thing. The big difference is that it’s an app with files on your own computer. **There’s no account, no cloud and nobody else’s cursor, unless you invite them.**",
         good: [
           "**You can go from sketch to handoff in one free app.** Draw the screens, link them into a prototype and show a developer the sizes, colors and code.",
-          "**Old Figma files come in well.** A food app from 2022 opened in FigCraft’s web version with every photo and color in place. OpenPencil’s web version lost its photos.",
+          "**Old Figma files come in well.** A food app from 2022 opened in FigCraft’s web version with every photo and color in place. OpenPencil’s web version showed blanks where the photos should be.",
           "**It tells you what it couldn’t bring in.** You get a list after an import. It may not catch everything, so compare a page or two with the original.",
         ],
         bad: [
@@ -292,7 +292,7 @@ export const figmaAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**You can’t show a client how it works.** Screens can’t be linked into a prototype yet. If you present flows, that decides it.",
-          "**Figma files from 2022 or earlier can lose their photos.** Icons and button colors went missing in our command-line tests too, and a food app lost its photos in the web version as well. Two big kits didn’t open in the command-line tool. Try a few of your oldest files before you commit.",
+          "**Figma files from 2022 or earlier can show blank photos.** Icons were missing and button colors were wrong in our command-line tests too, and a food app had blank photos in the web version as well. The photos were still in the file. Two big kits didn’t open in the command-line tool. Try a few of your oldest files before you commit.",
           "**You can’t make a new text or color style.** You can use the ones already in a file, and you can still make variables for colors and sizes. There’s no find and replace either. Building a design system here would be slow going.",
         ],
         quotes: [
@@ -328,21 +328,21 @@ export const figmaAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I get rid of the stripes in my OpenPencil export?",
-            a: "Yes. They’re the layout columns, which Figma leaves out of a saved picture. Switch off the layout guide on each frame, then export again.",
+            a: "Yes. They’re the layout columns, which Figma leaves out of a saved picture. Switch off the layout guide on each frame, then export again. OpenPencil’s makers say version 0.19.0, now in beta, leaves them out by itself.",
             sources: [
               [
                 "The report about stripes",
                 "https://github.com/open-pencil/open-pencil/issues/2855",
               ],
               [
-                "OpenPencil’s Figma features",
-                "https://openpencil.dev/reference/figma-compatibility",
+                "What’s new in the OpenPencil 0.19.0 beta",
+                "https://github.com/open-pencil/open-pencil/releases/tag/v0.19.0-beta.1",
               ],
             ],
           },
           {
             q: "Do I have to pay for the AI in OpenPencil?",
-            a: "It depends what you already have. The app is free, and the AI runs on your ChatGPT plan, your own key or credits from an OpenPencil Cloud plan. You can ignore the chat and just design.",
+            a: "It depends what you already have. The app is free, and you can connect your ChatGPT plan, another AI account or a model on your computer. OpenPencil’s cloud plans include credits. You can ignore the chat and just design.",
             sources: [
               [
                 "OpenPencil on AI services",
@@ -418,7 +418,7 @@ export const figmaAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can you send the design back to someone on Figma?",
-    body: "**From OpenPencil, probably. From FigCraft, not reliably.** If someone needs a Figma file back, use OpenPencil and check the copy before you send it. If you work in FigCraft, save in its own format and keep the original.\n\nWe put 21 public Figma files through both apps’ command-line tools. In each one that opened, we tried to change a line of text, then saved a new Figma file. OpenPencil refused one of those changes because the font was missing. Every copy OpenPencil saved kept its layers, text and components when we opened it there again. Most of FigCraft’s lost some.\n\nOut of 21 files, FigCraft opened **20**, showed **15** properly and kept everything after saving in **6**. OpenPencil opened **19**, showed **8** properly and kept everything in **19**. Neither has a grade yet, because the saved copies still have to be opened in Figma. We’ve done that with one from each app. OpenPencil’s looked like the original on the two screens we compared, and FigCraft’s was nearly empty.\n\nOpening is the other way round. **FigCraft shows older files properly**, while OpenPencil often loses their photos, icons and button colors. OpenPencil can also print layout columns over a design as stripes. We haven’t tested files in Agent-Native Design, which can’t save Figma files.",
+    body: "**From OpenPencil, probably. From FigCraft, not reliably.** If someone needs a Figma file back, use OpenPencil and check the copy before you send it. If you work in FigCraft, save in its own format and keep the original.\n\nWe put 21 public Figma files through both apps’ command-line tools. In each one that opened, we tried to change a line of text, then saved a new Figma file. OpenPencil refused one of those changes because the font was missing. Every copy OpenPencil saved kept its layers, text and components when we opened it there again. Most of FigCraft’s lost some.\n\nOut of 21 files, FigCraft opened **20**, showed **15** properly and still had the same number of layers, text layers and component copies after saving in **6**. OpenPencil opened **19**, showed **8** properly and kept those counts in **19**. Matching counts don’t prove a design looks the same. Neither has a grade yet, because the saved copies still have to be opened in Figma. We’ve done that with one from each app. OpenPencil’s looked like the original on the two screens we compared, and FigCraft’s was nearly empty.\n\nOpening is the other way round. **FigCraft shows older files properly**, while OpenPencil often shows blank photos, missing icons or the wrong colors. OpenPencil 0.18.0 can also print layout columns over a design as stripes. Its makers say the 0.19.0 beta fixes that. We haven’t tested files in Agent-Native Design, which can’t save Figma files.",
     evidence: {
       label: "OpenPencil’s note on Figma files",
       href: "https://openpencil.dev/reference/file-format",
