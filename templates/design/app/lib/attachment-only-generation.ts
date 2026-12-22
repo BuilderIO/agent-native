@@ -67,10 +67,7 @@ export function promptWithAttachedText(
     noteLengths.reduce((total, length) => total + length, 0);
   attached.forEach((file, index) => {
     const reserved = noteLengths[index]!;
-    const block = attachedTextBlock(
-      file,
-      Math.max(0, spare) + reserved - separator.length,
-    );
+    const block = attachedTextBlock(file, spare + reserved - separator.length);
     spare -= block.length + separator.length - reserved;
     parts.push(block);
   });

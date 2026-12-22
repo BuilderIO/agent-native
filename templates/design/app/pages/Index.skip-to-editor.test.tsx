@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import { MAX_TEMPLATE_PROMPT_CHARS } from "@shared/template-prompt";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
@@ -796,8 +797,8 @@ describe("Index skip to editor", () => {
             originalName: "pasted-text-1.txt",
             filename: "pasted-text-1.txt",
             type: "text/plain",
-            size: 5_000,
-            textContent: `Pricing page. ${"Three tiers. ".repeat(400)}`,
+            size: 40_000,
+            textContent: `Pricing page. ${"Three tiers. ".repeat(3_000)}`,
           },
         ],
         {},
@@ -808,7 +809,7 @@ describe("Index skip to editor", () => {
     expect(request.title).toContain("Pricing page");
     expect(request.prompt).toContain("Three tiers.");
     expect(request.prompt).not.toContain("Use the attached context.");
-    expect(request.prompt).toHaveLength(4_000);
+    expect(request.prompt).toHaveLength(MAX_TEMPLATE_PROMPT_CHARS);
     expect(request.prompt.endsWith("(truncated)")).toBe(true);
   });
 
