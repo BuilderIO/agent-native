@@ -6,8 +6,13 @@ import { Grade, display } from "./store-grade";
 import {
   benchmarkFields,
   defaults,
+  doesNotApply,
+  feedbackCountsTowardOverall,
   fitScore,
+  gradeText,
   notGraded,
+  rankApps,
+  rankingNote,
   type RankedApp,
 } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
@@ -20,7 +25,9 @@ export {
 } from "./store-scoring";
 const text = {
   heading: "Benchmark scores", // i18n-ignore: English research edition.
-  adjust: "Score weights",
+  adjust: feedbackCountsTowardOverall
+    ? "Score weights"
+    : "Score weights, without user feedback",
   reset: "Reset",
   fields: benchmarkFields,
   gap: "Adjust the weights above to match what matters to you.",
@@ -28,9 +35,8 @@ const text = {
   cli: "Scripted CLI speed",
   overall: "Overall",
   leaderboard: "Rankings",
-  order:
-    "Apps with an overall grade come first. The rest are in order of performance, then by name.",
   original: "Compared with",
+  unranked: "Not ranked yet",
   app: "App",
 };
 const colors = ["#168477", "#75bfa4", "#daaa49", "#7197c6", "#aa8acc"];
@@ -68,23 +74,19 @@ export function Ranking({
 }) {
   const [weights, setWeights] = useState(defaults);
   const path = useStorePath();
-  const sorted = rows
-    .map((row) => fitScore(row, weights))
-    .sort(
-      (a, b) =>
-        (b.score ?? -1) - (a.score ?? -1) ||
-        (b.performance ?? -1) - (a.performance ?? -1) ||
-        (a.app < b.app ? -1 : 1),
-    );
-  const items = sorted.map((r) => {
-    const icon = storeApps.find((app) => app.id === r.id);
-    if (!icon) throw new Error("Missing benchmark app " + r.id);
-    return {
-      ...r,
-      icon,
-      href: benchmarkHref(r, path),
-    };
-  });
+  const result = rankApps(rows, weights);
+  const note = rankingNote(result);
+  // Weights do nothing while every app is missing a grade.
+  const canRank = [...result.ranked, ...result.unranked].some(
+    (row) => row.complete,
+  );
+  const listed = (row: Scored) => {
+    const icon = storeApps.find((app) => app.id === row.id);
+    if (!icon) throw new Error("Missing benchmark app " + row.id);
+    return { ...row, icon, href: benchmarkHref(row, path) };
+  };
+  const ranked = result.ranked.map(listed);
+  const unranked = result.unranked.map(listed);
   return (
     <section className={rule + " pt-6"}>
       <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-8">
@@ -95,25 +97,29 @@ export function Ranking({
             </h2>
             {children}
           </div>
-          <div className="relative mt-6 text-xs tabular-nums md:flex md:gap-1 md:ps-7">
-            {[0, 25, 50, 75, 100].map((n) => (
-              <div
-                key={n}
-                aria-hidden
-                className={
-                  "absolute inset-x-0 ms-7 hidden border-b border-[var(--b-border-subtle)] md:block " +
-                  muted
-                }
-                style={{ top: 24 + (100 - n) * 1.9 }}
-              >
-                <span className="absolute end-full me-2 -translate-y-1/2">
-                  {n}
-                </span>
-              </div>
-            ))}
-            {items
-              .filter((r) => r.score !== null)
-              .map((r) => (
+          {note && (
+            <p className={"mt-4 mb-0 max-w-[74ch] leading-relaxed " + muted}>
+              {note}
+            </p>
+          )}
+          {ranked.length > 0 && (
+            <div className="relative mt-6 text-xs tabular-nums md:flex md:gap-1 md:ps-7">
+              {[0, 25, 50, 75, 100].map((n) => (
+                <div
+                  key={n}
+                  aria-hidden
+                  className={
+                    "absolute inset-x-0 ms-7 hidden border-b border-[var(--b-border-subtle)] md:block " +
+                    muted
+                  }
+                  style={{ top: 24 + (100 - n) * 1.9 }}
+                >
+                  <span className="absolute end-full me-2 -translate-y-1/2">
+                    {n}
+                  </span>
+                </div>
+              ))}
+              {ranked.map((r) => (
                 <a
                   key={r.id}
                   href={r.href}
@@ -147,132 +153,172 @@ export function Ranking({
                   </span>
                 </a>
               ))}
-          </div>
-        </div>
-        <div className="lg:border-s lg:border-[var(--b-border-subtle)] lg:ps-7">
-          <div className="mb-4 flex items-center justify-between">
-            <h3 className="m-0 text-lg font-medium">{text.adjust}</h3>
-            <button
-              type="button"
-              className="cursor-pointer text-xs underline! underline-offset-4"
-              onClick={() => setWeights(defaults)}
-            >
-              {text.reset}
-            </button>
-          </div>
-          {text.fields.map((label, i) => (
-            <label key={label} className="mb-3 block text-sm">
-              <span className="flex items-center gap-2">
-                <span
-                  aria-hidden
-                  className="h-2 w-4"
-                  style={{ background: colors[i] }}
-                />
-                {label}
-                <span className="ms-auto tabular-nums">{weights[i]}%</span>
-              </span>
-              <input
-                className="mt-1 block w-full cursor-pointer"
-                type="range"
-                min="0"
-                max="100"
-                step="1"
-                aria-label={label}
-                value={weights[i]}
-                style={{ accentColor: colors[i] }}
-                onChange={(event) =>
-                  setWeights(
-                    redistribute(weights, i, event.currentTarget.valueAsNumber),
-                  )
-                }
-              />
-            </label>
-          ))}
-          <p className={fine + " mt-4 leading-relaxed"}>{text.gap}</p>
-        </div>
-      </div>
-      <div className={rule + " mt-7 pt-6"}>
-        <h2 className="m-0 text-2xl font-medium tracking-tight">
-          {text.leaderboard}
-        </h2>
-        {items.some((r) => r.score === null) && (
-          <p className={fine + " mt-2 mb-0 leading-relaxed"}>{text.order}</p>
-        )}
-        <div className="mt-5 grid grid-cols-[1fr_1fr_6rem] items-center gap-2 text-sm lg:grid-cols-[1.45fr_1.3fr_6rem_repeat(5,1fr)]">
-          {[text.app, text.original, text.overall, ...text.fields].map(
-            (field, i) => (
-              <span
-                className={
-                  fine +
-                  (i > 1 ? " text-end" : "") +
-                  (i > 2 ? " hidden lg:block" : "")
-                }
-                key={field}
-              >
-                {field}
-              </span>
-            ),
+            </div>
           )}
-          {items.map((r) => (
-            <a
-              key={r.id}
-              href={r.href}
-              aria-label={[
-                r.app,
-                r.original,
-                text.overall +
-                  " " +
-                  (r.score === null ? notGraded : display(r.score)),
-                ...text.fields.map(
-                  (field, i) =>
-                    (r.id === "opencode" && i === 2 ? text.cli : field) +
-                    " " +
-                    (i === 2 && r.reading
-                      ? text.observations
-                      : display(r.values[i] ?? null)),
-                ),
-              ].join(", ")}
-              className={
-                "group col-span-full grid grid-cols-subgrid items-center py-3 tabular-nums hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 " +
-                rule
-              }
-            >
-              <span className="flex min-w-0 items-center gap-2 font-medium">
-                <AppIcon app={r.icon} size={22} />
-                <span className="[overflow-wrap:anywhere] group-hover:underline">
-                  {r.app}
-                </span>
-              </span>
-              <span className={muted}>{r.original}</span>
-              <span className="text-end">
-                {r.score === null ? (
-                  <span className={fine + " whitespace-nowrap"}>
-                    {notGraded}
-                  </span>
-                ) : (
-                  <Grade value={r.score} />
-                )}
-              </span>
-              {r.values.map((value, i) => (
-                <span key={i} className="hidden text-end lg:block">
-                  {value != null ? (
-                    <Grade value={value} />
-                  ) : i === 2 && r.reading ? (
-                    <span className={fine}>{text.observations}</span>
-                  ) : (
-                    display(null)
-                  )}
-                  {r.id === "opencode" && i === 2 && (
-                    <span className={"block " + fine} title={text.cli}>
-                      CLI
-                    </span>
-                  )}
-                </span>
-              ))}
-            </a>
-          ))}
         </div>
+        {canRank && (
+          <div className="lg:border-s lg:border-[var(--b-border-subtle)] lg:ps-7">
+            <div className="mb-4 flex items-center justify-between">
+              <h3 className="m-0 text-lg font-medium">{text.adjust}</h3>
+              <button
+                type="button"
+                className="cursor-pointer text-xs underline! underline-offset-4"
+                onClick={() => setWeights(defaults)}
+              >
+                {text.reset}
+              </button>
+            </div>
+            {text.fields.slice(0, weights.length).map((label, i) => (
+              <label key={label} className="mb-3 block text-sm">
+                <span className="flex items-center gap-2">
+                  <span
+                    aria-hidden
+                    className="h-2 w-4"
+                    style={{ background: colors[i] }}
+                  />
+                  {label}
+                  <span className="ms-auto tabular-nums">
+                    {Math.round(weights[i] ?? 0)}%
+                  </span>
+                </span>
+                <input
+                  className="mt-1 block w-full cursor-pointer"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  aria-label={label}
+                  value={weights[i]}
+                  style={{ accentColor: colors[i] }}
+                  onChange={(event) =>
+                    setWeights(
+                      redistribute(
+                        weights,
+                        i,
+                        event.currentTarget.valueAsNumber,
+                      ),
+                    )
+                  }
+                />
+              </label>
+            ))}
+            <p className={fine + " mt-4 leading-relaxed"}>{text.gap}</p>
+          </div>
+        )}
       </div>
+      {[
+        [text.leaderboard, ranked] as const,
+        [text.unranked, unranked] as const,
+      ].map(
+        ([title, items]) =>
+          items.length > 0 && (
+            <div key={title} className={rule + " mt-7 pt-6"}>
+              <h2 className="m-0 text-2xl font-medium tracking-tight">
+                {title}
+              </h2>
+              <div className="mt-5 grid grid-cols-[1fr_1fr_6rem] items-center gap-2 text-sm lg:grid-cols-[1.45fr_1.3fr_6rem_repeat(5,1fr)]">
+                {[text.app, text.original, text.overall, ...text.fields].map(
+                  (field, i) => (
+                    <span
+                      className={
+                        fine +
+                        (i > 1 ? " text-end" : "") +
+                        (i > 2 ? " hidden lg:block" : "")
+                      }
+                      key={field}
+                    >
+                      {field}
+                    </span>
+                  ),
+                )}
+                {items.map((item) => (
+                  <Row key={item.id} item={item} />
+                ))}
+              </div>
+            </div>
+          ),
+      )}
     </section>
+  );
+}
+
+type Scored = ReturnType<typeof fitScore>;
+type Listed = Scored & {
+  icon: Parameters<typeof AppIcon>[0]["app"];
+  href: string;
+};
+
+function Row({ item: r }: { item: Listed }) {
+  const cells = text.fields.map((field, i) => {
+    const value = r.values[i] ?? null;
+    return {
+      label: r.id === "opencode" && i === 2 ? text.cli : field,
+      value,
+      text:
+        i === 2 && r.reading
+          ? text.observations
+          : gradeText({ value, applies: i !== 1 || r.compares }),
+    };
+  });
+  const overall = r.complete ? doesNotApply : notGraded;
+  return (
+    <a
+      href={r.href}
+      aria-label={[
+        r.app,
+        r.original,
+        text.overall + " " + (r.score === null ? overall : display(r.score)),
+        ...cells.map((cell) => cell.label + " " + cell.text),
+      ].join(", ")}
+      className={
+        "group col-span-full grid grid-cols-subgrid items-center py-3 tabular-nums hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 " +
+        rule
+      }
+    >
+      <span className="flex min-w-0 items-center gap-2 font-medium">
+        <AppIcon app={r.icon} size={22} />
+        <span className="[overflow-wrap:anywhere] group-hover:underline">
+          {r.app}
+        </span>
+      </span>
+      <span className={muted}>{r.original}</span>
+      <span className="text-end">
+        {r.score === null ? (
+          <span className={fine + " whitespace-nowrap"}>{overall}</span>
+        ) : (
+          <Grade value={r.score} />
+        )}
+      </span>
+      {cells.map(({ value, text: words }, i) => (
+        <span key={i} className="hidden text-end lg:block">
+          {value === null ? (
+            <span className={fine}>{words}</span>
+          ) : (
+            <Grade value={value} />
+          )}
+          {r.id === "opencode" && i === 2 && (
+            <span className={"block " + fine} title={text.cli}>
+              CLI
+            </span>
+          )}
+        </span>
+      ))}
+      {r.score === null && (
+        <span className="col-span-full flex flex-wrap gap-x-5 gap-y-1 lg:hidden">
+          {cells.map(
+            ({ label, value }) =>
+              value !== null && (
+                <span
+                  key={label}
+                  className={"flex items-baseline gap-1.5 " + fine}
+                >
+                  {label}
+                  <Grade value={value} />
+                </span>
+              ),
+          )}
+        </span>
+      )}
+    </a>
   );
 }

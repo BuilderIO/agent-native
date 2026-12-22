@@ -49,7 +49,7 @@ npx an-mod@latest opencode opencode-diff-bookmarks
 | `shortcut add <app>`    | 在 `~/Applications` 中建立一個 macOS 啟動器。                                                                                                      |
 | `shortcut remove <app>` | 移除啟動器並保留原始碼檢出。                                                                                                                       |
 | `search`, `find`        | 搜尋 ID、標題、摘要和應用程式。多詞查詢請加引號。                                                                                                  |
-| `skills install`        | 安裝五項[代理程式技能](/docs/mod-cli/#skills)。 `--agent <name>`, `--global`, `--yes`, `--json --yes`                                              |
+| `skills install`        | 安裝五項[代理程式技能](/docs/skills/#skills)。 `--agent <name>`, `--global`, `--yes`, `--json --yes`                                               |
 | `info <ref>`            | 用 ID 或 source ID 查看商店條目。                                                                                                                  |
 
 探索過程先試即時索引，再試已驗證的快取，再試內建目錄。取得未快取的原始碼檔案仍需要連線。
@@ -94,7 +94,7 @@ npx an-mod updates disable
 
 審查分支追蹤 `.agent-native/mods.lock.json`。它記錄上游提交、儲存庫、原始碼樹、有序基底修補檔和每個 mod 的收據。每份收據包含 ID、來源、摘要、意圖、檢查以及是否需要修復。請結合修補檔一起審查該檔案。
 
-除非你在安裝時要求 `--desktop-base`，否則 CLI 從普通上游開始。這個選項會套用目錄中有序的基底修補檔。它不會更動 Agent-Native Desktop 設定檔。僅主機條目請用 [Desktop](/docs/mods/)。原始碼變更請分享[固定的 Git 參照](/docs/mod-cli-publish/#share)，或在 Git 中審查該分支。
+除非你在安裝時要求 `--desktop-base`，否則 CLI 從普通上游開始。這個選項會套用目錄中有序的基底修補檔。它不會更動 Agent-Native Desktop 設定檔。僅主機條目請用 [Desktop](/apps/mods/)。原始碼變更請分享[固定的 Git 參照](/docs/mod-cli-publish/#share)，或在 Git 中審查該分支。
 
 ## 結束代碼 {#exit-codes}
 

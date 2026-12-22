@@ -706,7 +706,6 @@ const jaJP = {
     },
     storeName: "ストア",
     discover: "見つける",
-    appsAndMods: "アプリと Mod",
     openInApp: "アプリで開く",
     openInAgentNative: "Agent-Native で開く",
     seeAllMods: "すべての Mod を見る",
@@ -966,6 +965,7 @@ const jaJP = {
   },
   docs: {
     navigateAria: "ドキュメントを移動",
+    pages: "ページ",
     onThisPage: "このページ",
     copyMarkdown: "ドキュメントをMarkdownとしてコピー",
     copiedMarkdown: "Markdownをコピーしました",
@@ -3510,7 +3510,10 @@ const jaJP = {
     },
   },
   nav: {
-    modCli: "Mod CLI とスキル",
+    mods: "Mod",
+    cli: "CLI",
+    legacyApps: "旧アプリ",
+    headlessApps: "画面のないアプリ",
     modStart: "クイックスタート",
     modInstall: "アプリの複製と起動",
     modStack: "Mod の検索と組み合わせ",

@@ -1,24 +1,11 @@
 ---
-title: "Mod CLI und Agent Skills"
-description: "Die Mod CLI gibt Ihnen eine lokale Kopie einer Open-Source-App. Fügen Sie ein Feature auf einem Git-Branch aus Ihrem Terminal oder mit einem Coding-Agenten hinzu."
+title: "Mod CLI"
+description: "Laden Sie über die Befehlszeile eine Open-Source-App herunter, wenden Sie einen Mod an und starten Sie Ihre eigene Kopie."
 ---
 
-# Mod CLI und Agent Skills
+# Mod CLI
 
-## Richten Sie Agent Skills ein {#skills}
-
-Führen Sie den Befehl einmal im Projekt aus und wählen Sie Ihren Coding-Agenten.
-
-```bash
-npx an-mod skills install
-```
-
-Geben Sie im Chat einen dieser Befehle ein. Der Agent lädt die gewählte Version herunter, wendet den Mod in einem eigenen Git-Branch an und startet die App. Führen Sie nur Code aus, dem Sie vertrauen.
-
-```text
-/an-mod t3-code simple-sidebar
-/an-mod opencode opencode-diff-bookmarks
-```
+Die [Skills](/docs/skills/) führen diese CLI für Sie aus. Verwenden Sie sie direkt in Skripten oder wenn Sie jeden Schritt selbst ausführen möchten.
 
 ## Richten Sie die CLI ein {#setup}
 
@@ -50,12 +37,3 @@ npx an-mod open excalidraw
 ```
 
 Kopieren Sie zwei Zeilen mit Zellen, fügen Sie sie auf der Zeichenfläche ein und wählen Sie **Table**. Bearbeiten Sie eine Zelle, um zu prüfen, ob die Tabelle funktioniert. Um die letzte Änderung rückgängig zu machen, führen Sie `npx an-mod rollback --repo excalidraw` aus.
-
-## Weitere Skills
-
-| Im Chat ausprobieren                                               | Aktion des Agenten                                                                                             |
-| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | Richtet eine bearbeitbare Kopie von Excalidraw ein und zeigt ihren Pfad an.                                    |
-| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Sucht nach Paste table und prüft, ob ein Quellcode-Patch vorliegt.                                             |
-| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | Wendet den Patch auf einem eigenen Branch an und zeigt dir die Änderungen.                                     |
-| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | Verpackt die Änderungen als `my-mod` und zeigt das Ziel an. Ein Push erfordert deine ausdrückliche Zustimmung. |
