@@ -25,7 +25,7 @@ function useLegacyFragmentRedirect(pathname: string, hash: string) {
     try {
       ownId = decodeURIComponent(ownId);
     } catch {
-      // A malformed escape cannot name a section on this page.
+      return;
     }
     if (document.getElementById(ownId)) return;
     if (target.startsWith("/docs/")) {

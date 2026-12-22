@@ -10,7 +10,6 @@ import {
   isDocsNavItemActive,
 } from "./docsNavState";
 
-/** The pages inside one docs section, for the sidebar and the phone menu. */
 export default function DocsNavTree({
   items,
   onNavigate,

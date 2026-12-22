@@ -79,7 +79,6 @@ export function applyDocsSsrCacheKeyHeaders(
 export function isCloudGettingStartedPath(url: URL): boolean {
   const pathname = normalizeDocsCachePathname(url.pathname);
   return (
-    // The guide lived at /docs/, whose loader redirects this tab.
     /\/docs(?:\/getting-started)?$/.test(pathname) &&
     url.searchParams.get("tab") === "cloud"
   );

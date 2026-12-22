@@ -126,7 +126,6 @@ export function resolveFragmentRedirect(
 ): string | undefined {
   const bare = hash.startsWith("#") ? hash.slice(1) : hash;
   if (!bare) return undefined;
-  // Getting Started was the page at /docs/, so its section links still arrive there.
   if (slug === "index") return `/docs/getting-started#${bare}`;
   return DOCS_FRAGMENT_REDIRECTS[slug]?.[bare];
 }

@@ -20,7 +20,6 @@ export const DOCS_LOCALES = [
   "ar-SA",
 ] as const;
 export type DocsLocale = (typeof DOCS_LOCALES)[number];
-/** The page at /docs/ itself. */
 export const DOCS_HOME_SLUG = "index";
 export const DOCS_LOCALE_METADATA = LOCALE_METADATA;
 export { localeDirection };

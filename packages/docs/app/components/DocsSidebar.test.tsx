@@ -296,7 +296,6 @@ describe("DocsSidebar", () => {
     expect(buttonForLabel(docker, "Hosting Providers")).toContain(marked);
     expect(buttonForLabel(docker, "Database providers")).not.toContain(marked);
 
-    // Notifications is listed under Toolkit and under Integrations.
     const shared = renderSidebar("/docs/notifications/");
     for (const label of ["Toolkit", "Integrations"])
       expect(buttonForLabel(shared, label)).toContain(marked);

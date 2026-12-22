@@ -18,7 +18,6 @@ function itemContainsActive(item: NavItem, pathname: string): boolean {
   );
 }
 
-/** The section the page belongs to. The docs start page belongs to none. */
 export function getActiveDocsNavSection(
   sections: NavSection[],
   pathname: string,

@@ -10,7 +10,6 @@ import DocsNavTree from "./DocsNavTree";
 const DESKTOP_NAV_QUERY = "(min-width: 1024px)";
 const MENU_ID = "mobile-docs-nav-menu";
 
-/** The sidebar's sections and pages, for widths without room for a sidebar. */
 export default function MobileDocsNav() {
   const [open, setOpen] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);

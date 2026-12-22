@@ -16,7 +16,6 @@ export type NavItem = {
 export type NavSection = {
   id: "apps" | "skills" | "framework";
   title: string;
-  /** The section's first page, where its link goes. */
   to: string;
   items: NavItem[];
 };
@@ -89,7 +88,6 @@ const FRAMEWORK_ITEMS: NavItemConfig[] = [
   { id: "key-concepts", labelKey: "keyConcepts", slug: "key-concepts" },
 ];
 
-/** Collapsible groups shown under the first Framework pages, in order. */
 const FRAMEWORK_GROUPS: NavGroupConfig[] = [
   {
     id: "deployment",
@@ -1324,7 +1322,6 @@ function toNavItems(
     .filter((item): item is NavItem => item !== null);
 }
 
-/** The docs' three sections. Every menu, at every width, reads this list. */
 export function getDocsNavSections(
   locale: unknown = DEFAULT_DOCS_LOCALE,
   t: Translate = enMessage,

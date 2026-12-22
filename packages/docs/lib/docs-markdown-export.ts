@@ -512,7 +512,6 @@ const blockFormatters: Record<
   columns: formatColumns,
   wireframe: formatWireframe,
   diagram: formatDiagram,
-  // The two tabs only switch this page between its local and browser versions.
   "getting-started-paths": () => "",
 };
 
