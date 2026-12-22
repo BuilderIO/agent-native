@@ -137,6 +137,8 @@ export function ModExamples() {
                   <AppIcon app={current.app} size={20} />
                 ) : (
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={modIcon(current.mod)}
                     alt=""
                     width={20}
