@@ -509,7 +509,9 @@ export interface AssistantChatProps {
   /**
    * How much earlier tool work the built-in runtime carries into follow-up
    * messages. When omitted, Core's defaults apply (64 tool calls, 256 KiB in
-   * total, 64 KiB per value). Changing a limit value rebuilds the transport;
+   * total, 64 KiB per value). Only positive safe integers override defaults.
+   * The per-value limit is capped at the total byte budget.
+   * Changing a limit value rebuilds the transport;
    * a new object with the same values does not reset the active chat. Hosts
    * that supply `runtime` or `createTransport` configure this themselves.
    */
