@@ -36,6 +36,7 @@ vi.mock("./federation.js", () => ({
 
 import {
   checkWorkspaceAppAccess,
+  currentWorkspaceAppInventoryForAccessList,
   checkWorkspaceAppAccessFromRows,
   isWorkspaceAppAccessAllowed,
   WORKSPACE_APP_ACCESS_UNAVAILABLE,
@@ -1141,6 +1142,207 @@ describe("isWorkspaceAppAccessAllowed", () => {
       }),
     );
     expect(mocks.execute).not.toHaveBeenCalled();
+  });
+
+  it.each(["auto", "database"])(
+    "lists apps discovered after startup with %s authorization",
+    async (store) => {
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE_AUTH_MODE", "shared");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_ACCESS_STORE", store);
+      vi.stubEnv("A2A_SECRET", "test-a2a-secret");
+      vi.stubEnv(
+        "AGENT_NATIVE_WORKSPACE_APPS_JSON",
+        JSON.stringify([{ id: "dispatch" }, { id: "programs" }]),
+      );
+      vi.stubEnv(
+        "AGENT_NATIVE_ORG_DIRECTORY_URL",
+        "https://dispatch.example.test",
+      );
+      const fetchMock = vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            inventoryKind: "org-access",
+            apps: [{ id: "programs" }, { id: "new-live-app" }],
+          }),
+          { headers: { "content-type": "application/json" } },
+        ),
+      );
+      vi.stubGlobal("fetch", fetchMock);
+
+      const ids = await currentWorkspaceAppInventoryForAccessList({
+        email: "member@example.com",
+        orgId: null,
+      });
+
+      if (ids?.status !== "available")
+        throw new Error("Expected an authenticated app inventory");
+      expect(ids.apps.map((app) => app.id).sort()).toEqual([
+        "new-live-app",
+        "programs",
+      ]);
+      expect(fetchMock).toHaveBeenCalledOnce();
+      expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
+        "/_agent-native/actions/list-workspace-apps",
+      );
+    },
+  );
+
+  it("keeps verified dynamic app metadata for the access settings list", async () => {
+    vi.stubEnv("A2A_SECRET", "test-a2a-secret");
+    vi.stubEnv(
+      "AGENT_NATIVE_ORG_DIRECTORY_URL",
+      "https://dispatch.example.test",
+    );
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            inventoryKind: "org-access",
+            apps: [
+              {
+                id: "dynamic-app",
+                name: "Dynamic App",
+                path: "/dynamic-app",
+                owner: "unrelated@example.test",
+                visibility: "private",
+              },
+            ],
+          }),
+          { headers: { "content-type": "application/json" } },
+        ),
+      ),
+    );
+    await expect(
+      currentWorkspaceAppInventoryForAccessList({
+        email: "inventory@example.test",
+        orgId: null,
+      }),
+    ).resolves.toEqual({
+      status: "available",
+      apps: [
+        {
+          mode: "all",
+          id: "dynamic-app",
+          name: "Dynamic App",
+          description: null,
+          path: "/dynamic-app",
+        },
+      ],
+    });
+  });
+
+  it("reports a failed registry read instead of returning an unfiltered app inventory", async () => {
+    vi.stubEnv("A2A_SECRET", "test-a2a-secret");
+    vi.stubEnv(
+      "AGENT_NATIVE_ORG_DIRECTORY_URL",
+      "https://dispatch.example.test",
+    );
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(new Response("Unavailable", { status: 503 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      currentWorkspaceAppInventoryForAccessList({
+        email: "admin@example.com",
+        orgId: null,
+      }),
+    ).resolves.toMatchObject({
+      status: "unavailable",
+      reason: "registry-http-error",
+    });
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
+      "orgAccessInventory=true",
+    );
+  });
+
+  it("rejects an ordinary app list returned by an older Dispatch during mixed-version rollout", async () => {
+    vi.stubEnv("A2A_SECRET", "test-a2a-secret");
+    vi.stubEnv(
+      "AGENT_NATIVE_ORG_DIRECTORY_URL",
+      "https://dispatch.example.test",
+    );
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify([{ id: "visible-to-caller" }]), {
+        headers: { "content-type": "application/json" },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      currentWorkspaceAppInventoryForAccessList({
+        email: "admin@example.com",
+        orgId: null,
+      }),
+    ).resolves.toMatchObject({
+      status: "unavailable",
+      reason: "registry-malformed-response",
+    });
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it("rejects a normal list wrapped in apps without the admin inventory marker", async () => {
+    vi.stubEnv("A2A_SECRET", "test-a2a-secret");
+    vi.stubEnv(
+      "AGENT_NATIVE_ORG_DIRECTORY_URL",
+      "https://dispatch.example.test",
+    );
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue(
+          new Response(JSON.stringify({ apps: [{ id: "filtered" }] })),
+        ),
+    );
+
+    await expect(
+      currentWorkspaceAppInventoryForAccessList({
+        email: "admin@example.com",
+        orgId: null,
+      }),
+    ).resolves.toMatchObject({
+      status: "unavailable",
+      reason: "registry-malformed-response",
+    });
+  });
+
+  it("requests the admin inventory so disabled mounted apps remain manageable", async () => {
+    vi.stubEnv("A2A_SECRET", "test-a2a-secret");
+    vi.stubEnv(
+      "AGENT_NATIVE_ORG_DIRECTORY_URL",
+      "https://dispatch.example.test",
+    );
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          inventoryKind: "org-access",
+          apps: [
+            { id: "disabled-mounted", orgEnabled: false },
+            { id: "live-mounted", orgEnabled: true },
+          ],
+        }),
+        { headers: { "content-type": "application/json" } },
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const ids = await currentWorkspaceAppInventoryForAccessList({
+      email: "admin@example.com",
+      orgId: null,
+    });
+    if (ids?.status !== "available")
+      throw new Error("Expected an authenticated app inventory");
+    expect(ids.apps.map((app) => app.id).sort()).toEqual([
+      "disabled-mounted",
+      "live-mounted",
+    ]);
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
+      "orgAccessInventory=true",
+    );
   });
 
   it("signs user registry reads with the deployment secret when an org secret exists", async () => {

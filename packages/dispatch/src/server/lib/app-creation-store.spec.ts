@@ -18,6 +18,7 @@ import {
   listAvailableWorkspaceTemplates,
   listOrganizationVisibleWorkspaceApps,
   listWorkspaceApps,
+  listWorkspaceAppsForOrgAccessInventory,
   getWorkspaceInfo,
   scaffoldWorkspaceAppFromTemplate,
   setAppCreationSettings,
@@ -116,17 +117,23 @@ const mocks = vi.hoisted(() => {
       }),
     })),
     getDb: vi.fn(() => ({
-      select: vi.fn(() => ({
+      select: vi.fn((fields: Record<string, unknown>) => ({
         from: vi.fn(() => ({
           where: vi.fn(async () =>
-            state.workspaceApps
-              .filter(
-                (app) =>
-                  app.org_id === "org-123" &&
-                  app.visibility === "org" &&
-                  app.org_enabled === 1,
-              )
-              .map((app) => ({ id: String(app.id) })),
+            "orgId" in fields
+              ? state.workspaceApps.map((app) => ({
+                  id: app.id,
+                  orgId: app.org_id,
+                  orgEnabled: app.org_enabled,
+                }))
+              : state.workspaceApps
+                  .filter(
+                    (app) =>
+                      app.org_id === "org-123" &&
+                      app.visibility === "org" &&
+                      app.org_enabled === 1,
+                  )
+                  .map((app) => ({ id: String(app.id) })),
           ),
         })),
       })),
@@ -845,6 +852,192 @@ describe("listWorkspaceApps", () => {
       warn.mockRestore();
     },
   );
+
+  it("fails admin access inventory on a denied gateway instead of trusting the manifest", async () => {
+    const fetchMock = vi.fn(
+      async () => new Response("denied", { status: 403 }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("WORKSPACE_GATEWAY_URL", "http://127.0.0.1:8080");
+    stubManifest([
+      { id: "dispatch", name: "Dispatch", path: "/dispatch" },
+      { id: "retired", name: "Retired", path: "/retired" },
+    ]);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      await expect(
+        runWithRequestContext(
+          { userEmail: "admin@example.test", orgId: "org-123" },
+          () => listWorkspaceAppsForOrgAccessInventory(),
+        ),
+      ).rejects.toMatchObject({
+        statusCode: 403,
+        errorCode: "workspace_gateway_rejected",
+      });
+      expect(fetchMock).toHaveBeenCalledOnce();
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
+  it("includes mounted shared apps and Dispatch without current-org records in the admin inventory", async () => {
+    vi.stubEnv("WORKSPACE_GATEWAY_URL", "");
+    stubManifest([
+      { id: "dispatch", name: "Dispatch", path: "/dispatch" },
+      { id: "shared", name: "Shared", path: "/shared" },
+    ]);
+    mocks.state.workspaceApps = [
+      {
+        id: "shared",
+        owner_email: "other@example.test",
+        org_id: "other-org",
+        visibility: "org",
+        org_enabled: 1,
+      },
+    ];
+
+    const apps = await runWithRequestContext(
+      { userEmail: "admin@example.test", orgId: "org-123" },
+      () => listWorkspaceAppsForOrgAccessInventory(),
+    );
+    expect(apps.map((app) => app.id).sort()).toEqual(["dispatch", "shared"]);
+    for (const app of apps) {
+      expect(Object.keys(app).sort()).toEqual(["id", "name", "path"]);
+      expect(app).not.toHaveProperty("owner");
+      expect(app).not.toHaveProperty("visibility");
+      expect(app).not.toHaveProperty("createdBy");
+    }
+    expect(
+      mocks.executedSql.filter((sql) => /\b(UPDATE|DELETE)\b/i.test(sql)),
+    ).toEqual([]);
+  });
+
+  it("uses the local manifest for a verified same-origin hosted gateway without self-fetching", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("WORKSPACE_GATEWAY_URL", "https://workspace.example.test");
+    stubManifest([
+      { id: "dispatch", name: "Dispatch", path: "/dispatch" },
+      { id: "shared", name: "Shared", path: "/shared" },
+    ]);
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    const apps = await runWithRequestContext(
+      {
+        userEmail: "admin@example.test",
+        orgId: "org-123",
+        requestOrigin: "https://workspace.example.test",
+      },
+      () => listWorkspaceAppsForOrgAccessInventory(),
+    );
+    expect(apps.map((app) => app.id).sort()).toEqual(["dispatch", "shared"]);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("uses the deployment manifest for a domainless organization", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("WORKSPACE_GATEWAY_URL", "https://workspace.example.test");
+    stubManifest();
+    mocks.getOrgDomain.mockResolvedValueOnce(null);
+    const apps = await runWithRequestContext(
+      { userEmail: "admin@example.test", orgId: "org-123" },
+      listWorkspaceAppsForOrgAccessInventory,
+    );
+    expect(apps.map((app) => app.id)).toEqual(["dispatch"]);
+  });
+
+  it("scopes live mounts to the admin's organization and retains disabled apps without writing", async () => {
+    vi.stubEnv("WORKSPACE_GATEWAY_URL", "http://127.0.0.1:8080");
+    vi.stubEnv("APP_BASE_PATH", "/dispatch");
+    stubManifest([{ id: "retired", name: "Retired", path: "/retired" }]);
+    mocks.settings.set("dispatch-app-creation-settings:org:alpha", {
+      archivedAppIds: ["alpha"],
+    });
+    const fetchMock = vi.fn(async (_url: URL) =>
+      Response.json(
+        ["alpha", "beta", "new"].map((id) => ({
+          id,
+          name: id,
+          path: "/" + id,
+        })),
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    mocks.state.workspaceApps = ["alpha", "beta"].map((id) => ({
+      id,
+      org_id: id,
+      visibility: "private",
+      org_enabled: false,
+    }));
+    for (const orgId of ["alpha", "beta"]) {
+      const apps = await runWithRequestContext(
+        { userEmail: "admin@example.test", orgId },
+        listWorkspaceAppsForOrgAccessInventory,
+      );
+      expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
+        "http://127.0.0.1:8080/_workspace/apps",
+      );
+      expect(apps.map((app) => app.id).sort()).toEqual([orgId, "new"]);
+      expect(apps.find((app) => app.id === orgId)?.orgEnabled).toBe(false);
+    }
+    expect(
+      mocks.executedSql.filter((sql) =>
+        /\b(INSERT|UPDATE|DELETE)\b/i.test(sql),
+      ),
+    ).toEqual([]);
+  });
+
+  it("requests an admin inventory upstream and falls back to configuration for a legacy filtered response", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("A2A_SECRET", "test-deployment-secret");
+    vi.stubEnv("WORKSPACE_GATEWAY_URL", "https://workspace.example.test");
+    stubManifest();
+    const fetchMock = vi.fn(async (_url: URL) =>
+      Response.json([{ id: "filtered", path: "/filtered", name: "Filtered" }]),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const apps = await runWithRequestContext(
+      { userEmail: "admin@example.test", orgId: "org-123" },
+      listWorkspaceAppsForOrgAccessInventory,
+    );
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
+      "orgAccessInventory=true",
+    );
+    expect(apps.map((app) => app.id)).toEqual(["dispatch"]);
+  });
+
+  it("uses configured inventory when a partial gateway result drops a mount", async () => {
+    vi.stubEnv("WORKSPACE_GATEWAY_URL", "http://127.0.0.1:8080");
+    stubManifest();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        Response.json([
+          { id: "dispatch", path: "/dispatch", url: "not-a-url" },
+          { id: "live", path: "/live" },
+        ]),
+      ),
+    );
+    const apps = await runWithRequestContext(
+      { userEmail: "admin@example.test", orgId: "org-123" },
+      listWorkspaceAppsForOrgAccessInventory,
+    );
+    expect(apps.map((app) => app.id)).toEqual(["dispatch"]);
+  });
+
+  it("refuses non-admin inventory requests before gateway discovery", async () => {
+    mocks.state.orgRole = "member";
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(
+      runWithRequestContext(
+        { userEmail: "member@example.test", orgId: "org-123" },
+        listWorkspaceAppsForOrgAccessInventory,
+      ),
+    ).rejects.toMatchObject({ statusCode: 403 });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
 
   it("derives manifest app URLs from the Vercel preview when no workspace origin is configured", async () => {
     stubNoPendingContext();
