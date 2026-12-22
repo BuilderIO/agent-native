@@ -18,11 +18,14 @@ export const notGraded = "Not yet graded";
 export const doesNotApply = "Doesn’t apply";
 
 const noFiles = new Set([
+  "amplitude",
   "arc",
   "chatgpt",
   "claude-code",
   "conductor",
+  "datagrip",
   "google-chrome",
+  "tableplus",
   "warp",
 ]);
 const codeEditors = new Set(["vs-code", "cursor"]);
@@ -125,7 +128,6 @@ const everyGrade = ({ overall, cells }: ProductGrades): GradeValue[] => [
   ...cells,
 ];
 
-/** A column shows once any product on the page has that grade. */
 export function gradeCoverage(products: ProductGrades[]) {
   const columns = gradeColumns.map((label, i) => {
     const items = products.flatMap((product) => everyGrade(product)[i] ?? []);
@@ -135,21 +137,20 @@ export function gradeCoverage(products: ProductGrades[]) {
       applies: items.some(({ applies }) => applies !== false),
     };
   });
-  const [overall, ...rest] = columns.filter((c) => !c.shown && c.applies);
-  const names = (
-    overall?.label === gradeColumns[0]
-      ? [...rest, overall]
-      : overall
-        ? [overall, ...rest]
-        : []
-  ).map(({ label }) => label.toLowerCase());
+  const missing = columns
+    .filter((column) => !column.shown && column.applies)
+    .map(({ label }) => label.toLowerCase());
+  const names = [
+    ...missing.filter((name) => name !== "overall"),
+    ...missing.filter((name) => name === "overall"),
+  ];
   const list = [names.slice(0, -1).join(", "), names.at(-1)]
     .filter(Boolean)
     .join(" and ");
   return {
     shown: columns.map((column) => column.shown),
     note: list
-      ? list[0]?.toUpperCase() +
+      ? list.charAt(0).toUpperCase() +
         list.slice(1) +
         (names.length > 1 ? " grades are coming." : " grade is coming.")
       : products.some((product) => product.overall === null)

@@ -23,6 +23,30 @@ export function alternativesGuide(slug: string | undefined) {
   return alternatives.find((page) => page.slug === slug);
 }
 
+export function productText(page: AlternativesGuide, id: string) {
+  return id === "original"
+    ? page.original
+    : new Map(Object.entries(page.apps)).get(id);
+}
+
+export function outsideApp(name: string) {
+  return alternatives
+    .flatMap(({ outside = [] }) => outside)
+    .find((app) => app.name === name);
+}
+
+export function inPageOrder<T extends { id: string }>(
+  slug: string,
+  apps: readonly T[],
+) {
+  const order = Object.keys(alternativesGuide(slug)?.apps ?? {});
+  const place = ({ id }: T) => {
+    const index = order.indexOf(id);
+    return index < 0 ? order.length : index;
+  };
+  return [...apps].sort((a, b) => place(a) - place(b));
+}
+
 export function reviewFor(id: string | undefined) {
   return reviews.find((review) => review.id === id);
 }

@@ -14,7 +14,7 @@ import {
   feedbackFor,
   feedbackMarkdown,
 } from "../components/store-site/store-community-data";
-import { questions } from "../components/store-site/store-comparison-questions";
+import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { editorPrice } from "../components/store-site/store-comparison-sources";
 import { dataDate } from "../components/store-site/store-data-date";
 import { newSince } from "../components/store-site/store-development";
@@ -32,6 +32,7 @@ import {
   gradesMarkdown,
   originalValues,
 } from "../components/store-site/store-scoring";
+import { ownReports } from "./store-fieldwork.server";
 import { guideScores } from "./store-report.server";
 
 function requiredCell<T>(cells: T[], index: number) {
@@ -80,7 +81,7 @@ export function reviewReport(review: AppGuide) {
       ? [
           {
             ...shared,
-            scope: review.speed,
+            ...(review.speed && { scope: review.speed }),
             runs: shared.runs.filter((run) => pair.apps.includes(run.app)),
           },
         ]
@@ -124,7 +125,10 @@ export function reviewReport(review: AppGuide) {
     originalScores,
     grid: pair,
     trials,
-    feedback: fieldwork?.feedback,
+    feedback: [
+      ...(review.reports ?? []).map(ownReports),
+      ...(fieldwork?.feedback ?? []),
+    ],
     speeds,
     related,
   };
@@ -141,7 +145,7 @@ export function buildReviewPages(
       score: row,
       grid,
       trials,
-      feedback = [],
+      feedback,
       related,
       originalScores,
     } = reviewReport(review);
@@ -168,14 +172,18 @@ export function buildReviewPages(
 
       review.result,
       review.snag,
-      "[" +
-        reviewCopy.proof +
-        "](" +
-        evidenceUrl.replace(
-          "README.md",
-          "fieldwork/visual/README.md#" + review.proof,
-        ) +
-        ")",
+      ...(review.proof
+        ? [
+            "[" +
+              reviewCopy.proof +
+              "](" +
+              evidenceUrl.replace(
+                "README.md",
+                "fieldwork/visual/README.md#" + review.proof,
+              ) +
+              ")",
+          ]
+        : []),
       "## " + review.comparison,
       review.tradeoff,
       ...grid.rows.map(
@@ -201,8 +209,7 @@ export function buildReviewPages(
       ...reviewSections(review).map(studyMarkdown),
       "## " + review.compatibility.heading,
       `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`,
-      "## Performance",
-      review.edition,
+      ...(trials.length ? ["## Performance", review.edition] : []),
       ...trials.flatMap((t) => [
         t.scope,
         t.summary,
@@ -215,7 +222,7 @@ export function buildReviewPages(
         t.method,
         "[Measurements](" + t.source + ")",
       ]),
-      dataDate("performance"),
+      ...(trials.length ? [dataDate("performance")] : []),
       "## " + reviewCopy.cost,
       ...grid.apps.map((name) => {
         const price = editorPrice(name);
@@ -244,7 +251,7 @@ export function buildReviewPages(
       "## Would we switch?",
       review.takeaway,
       "## Frequently asked questions",
-      ...(questions[review.id] ?? []).flatMap(
+      ...(questionsFor(review.id) ?? []).flatMap(
         ([question, answer, label, href]) => [
           "### " + question,
           answer,

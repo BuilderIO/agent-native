@@ -1,3 +1,6 @@
+import type { Question } from "../store-comparison-questions";
+import type { GuideFeedback } from "./comparisons/types";
+
 // The shape of every comparison guide. Owners fill these in, the two templates
 // draw them. Data only: no JSX, no functions, no class names.
 
@@ -76,7 +79,7 @@ export type OriginalGuide = {
   slug: string;
   name: string;
   icon: string;
-  window: GuideWindow;
+  window?: GuideWindow;
   slides: GuideSlide[];
   /** What the original costs and what its plan includes. */
   plans: string;
@@ -84,7 +87,7 @@ export type OriginalGuide = {
   choices: [name: string, href: string, fit: string][];
   /** Label for links to the alternatives page. */
   guideLink: string;
-  performance: PerformanceText & { summary: string };
+  performance?: PerformanceText & { summary: string };
   /** In page order. */
   studies: Study[];
 };
@@ -132,7 +135,7 @@ export type AppGuide = {
   intro?: string;
   /** Leave out to drop the launch test from this review. */
   launch?: string;
-  speed: string;
+  speed?: string;
   choice: string;
   reason: string;
   /** The full app window. */
@@ -149,7 +152,7 @@ export type AppGuide = {
   body: string;
   result: string;
   snag: string;
-  proof: string;
+  proof?: string;
   comparison: string;
   tradeoff: string;
   /** A blank line starts a new paragraph. */
@@ -162,12 +165,14 @@ export type AppGuide = {
   /** The original this review leads with. */
   original: string;
   /** Performance in one or two sentences. */
-  performance: string;
+  performance?: string;
   /** Replaces parts of the original’s performance notes. */
   performanceText?: Partial<PerformanceText>;
   compatibility: Compatibility;
   /** Worked examples of single features, shown after the image comparisons. */
   stories?: StoryStudy[];
+  questions?: Question[];
+  reports?: GuideFeedback[];
   /** Keyed by the original’s study id. */
   studies: Record<string, StudyText>;
 };
@@ -188,7 +193,16 @@ export type AlternativesGuide = {
   slug: string;
   lead?: string;
   overview?: string;
+  heroNote?: string;
   original: ProductSection;
-  /** Keyed by app id. */
   apps: Record<string, ProductSection>;
+  outside?: OutsideApp[];
+};
+
+export type OutsideApp = {
+  id: string;
+  name: string;
+  icon: string;
+  href: string;
+  action: string;
 };

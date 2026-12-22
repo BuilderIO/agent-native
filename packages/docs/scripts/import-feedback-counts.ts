@@ -10,9 +10,12 @@ const siteNames: Record<string, string> = {
 };
 
 function cells(line: string) {
-  return [...line.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)].map(
-    ([, quoted, plain]) => quoted?.replaceAll('""', '"') ?? plain ?? "",
-  );
+  return [...line.matchAll(/(?:^|,)("(?:[^"]|"")*"|[^,]*)/g)].map((match) => {
+    const text = match.at(1) ?? "";
+    return text.startsWith('"')
+      ? text.slice(1, -1).replaceAll('""', '"')
+      : text;
+  });
 }
 const [header = "", ...lines] = readFileSync(input, "utf8")
   .trim()
@@ -28,7 +31,7 @@ type Product = {
   sources: { label: string; counts: number[]; graded?: false }[];
   bugReports?: Record<string, number>;
 };
-const products: Record<string, Product> = {};
+const products = new Map<string, Product>();
 for (const line of lines) {
   const values = cells(line);
   const row = Object.fromEntries(columns.map((name, i) => [name, values[i]]));
@@ -38,7 +41,7 @@ for (const line of lines) {
   const sources = parts(row["counts_by_source"]).map((part) => {
     const match = part.match(/^(.+) (\d+)\/(\d+)\/(\d+)$/);
     if (!match) throw new Error("Unreadable source for " + product);
-    const label = match[1] ?? "";
+    const label = match.at(1) ?? "";
     const counts = match.slice(2).map(Number);
     const total = counts.reduce((a, b) => a + b, 0);
     if (isGraded && graded.includes(label) !== total >= 40)
@@ -60,10 +63,10 @@ for (const line of lines) {
     ...(Object.keys(bugReports).length > 0 && { bugReports }),
   };
   const name = siteNames[product] ?? product;
-  const existing = products[name];
+  const existing = products.get(name);
   if (existing && JSON.stringify(existing) !== JSON.stringify(next))
     throw new Error("Two different counts for " + product);
-  products[name] = next;
+  products.set(name, next);
 }
 writeFileSync(
   new URL(
@@ -71,9 +74,7 @@ writeFileSync(
     import.meta.url,
   ),
   JSON.stringify(
-    Object.fromEntries(
-      Object.entries(products).sort(([a], [b]) => a.localeCompare(b)),
-    ),
+    Object.fromEntries([...products].sort(([a], [b]) => a.localeCompare(b))),
     null,
     2,
   ) + "\n",

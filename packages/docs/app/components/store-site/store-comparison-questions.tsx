@@ -1,5 +1,7 @@
 import { IconChevronDown } from "@tabler/icons-react";
 
+import { reviewFor } from "./guides";
+import { guideData } from "./guides/comparisons";
 import { Highlights } from "./store-highlights";
 import { evidenceUrl } from "./store-photo-report-data";
 import { appsQuestions } from "./store-questions-apps";
@@ -12,7 +14,7 @@ export type Question = [
   label: string,
   href: string,
 ];
-export const questions: Partial<Record<string, Question[]>> = {
+const questions: Partial<Record<string, Question[]>> = {
   ...appsQuestions,
   ...artsQuestions,
   ...docsQuestions,
@@ -482,8 +484,14 @@ export const questions: Partial<Record<string, Question[]>> = {
   ],
 };
 
+export function questionsFor(slug: string) {
+  return (
+    guideData(slug)?.questions ?? reviewFor(slug)?.questions ?? questions[slug]
+  );
+}
+
 export function ComparisonQuestions({ slug }: { slug: string }) {
-  const items = questions[slug];
+  const items = questionsFor(slug);
   if (!items) return null;
   return (
     <section

@@ -1,3 +1,4 @@
+import { alternativesGuide } from "../components/store-site/guides";
 import {
   alternatives,
   type Comparison,
@@ -216,14 +217,19 @@ export function guideScores(guide: Comparison) {
     const app = guide.apps.find(
       (a) => a.name === row.app || a.name === row.app + " Browser",
     );
-    if (!app) return [];
+    const outside = alternativesGuide(guide.slug)?.outside?.find(
+      ({ name }) => name === row.app,
+    );
+    const id = app?.id ?? outside?.id;
+    if (!id) return [];
     const sources = products[index]?.sources ?? [];
     const feedback = benchmarkFeedback(sources);
     return [
       {
         ...row,
         category,
-        id: app.id,
+        id,
+        outside: Boolean(outside),
         slug: guide.slug,
         original: guide.name,
         performance: ratio ? 100 / ratio : null,
@@ -253,8 +259,11 @@ export function guideScores(guide: Comparison) {
 export function benchmarkRows() {
   return alternatives.flatMap((guide) =>
     guideScores(guide).rows.filter(
-      ({ category, id }) =>
-        category !== "other" && id !== "univer" && id !== "openslide",
+      ({ category, id, outside }) =>
+        !outside &&
+        category !== "other" &&
+        id !== "univer" &&
+        id !== "openslide",
     ),
   );
 }

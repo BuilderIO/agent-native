@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { Highlights } from "./store-highlights";
 import { StoreScreenshot } from "./store-tiles";
 
 type EditorWindow = {
@@ -9,7 +10,13 @@ type EditorWindow = {
   alt: string;
   caption?: string | undefined;
 };
-export function EditorWindows({ windows }: { windows: EditorWindow[] }) {
+export function EditorWindows({
+  windows,
+  note,
+}: {
+  windows: EditorWindow[];
+  note?: string | undefined;
+}) {
   const [active, setActive] = useState(0);
   const step = 13 / Math.max(1, windows.length - 1);
   const offset = (windows.length - 1) * step;
@@ -79,6 +86,11 @@ export function EditorWindows({ windows }: { windows: EditorWindow[] }) {
             </button>
           ))}
         </div>
+      )}
+      {note && (
+        <p className="mt-3 mb-0 text-center text-sm text-[var(--b-text-secondary)]">
+          <Highlights text={note} />
+        </p>
       )}
     </div>
   );
