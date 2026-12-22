@@ -70,6 +70,8 @@ import {
 } from "./store-grade-table";
 import { groupReport } from "./store-group-report-data";
 import {
+  Credits,
+  FileCompatibility,
   HowWeGrade,
   Prices,
   RelatedGuides,
