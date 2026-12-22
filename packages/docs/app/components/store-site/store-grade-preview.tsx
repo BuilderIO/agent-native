@@ -585,7 +585,8 @@ export function gradePanels({
         ]
       : [];
   });
-  const [, files, , feedback] = product.cells;
+  const files = product.cells.at(1);
+  const feedback = product.cells.at(3);
   const row = results?.find(({ id }) => id === product.id);
   const compatibility = row && guideScore(row).compatibility;
   const tested = row && comparedFiles[row.slug]?.tested;
