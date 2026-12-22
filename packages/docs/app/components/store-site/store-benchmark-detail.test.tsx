@@ -12,6 +12,7 @@ import { loader as legacyReport } from "../../routes/apps.alternatives.report";
 import { loader } from "../../routes/oss-benchmarks.$app";
 import { benchmarkIndex } from "./benchmark-pages";
 import { StoreAlternatives } from "./store-alternatives";
+import { decodeHtml } from "./store-test-pages";
 
 const site = "https://www.agent-native.com";
 
@@ -109,7 +110,7 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     for (const row of rows.filter((r) => r.slug === slug)) {
       expect(page.scores).toContainEqual(row);
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
-      expect(html).toContain(row.app);
+      expect(decodeHtml(html)).toContain(row.app);
     }
     for (const reading of rows.flatMap((r) =>
       r.slug === slug && r.reading ? [r.reading] : [],

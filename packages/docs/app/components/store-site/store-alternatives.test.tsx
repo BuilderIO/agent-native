@@ -21,6 +21,7 @@ import { appScreenshots, storeApps } from "./store-content";
 import { hasGuideTimings } from "./store-fieldwork";
 import { listingCopy } from "./store-listing-copy";
 import { modsForApp } from "./store-mods-data";
+import { decodeHtml } from "./store-test-pages";
 
 const siteUrl = "https://www.agent-native.com";
 
@@ -150,7 +151,9 @@ it("keeps app links and visible switching advice in the generated guides", async
   // oracle-change: The actual migration test is now the lead, without generic FAQs.
   // oracle-change: The visible lead highlights key phrases while metadata stays plain.
   expect(page.description).not.toContain("**");
-  expect(html.replace(/<\/?strong[^>]*>/g, "")).toContain(page.description);
+  expect(decodeHtml(html.replace(/<\/?strong[^>]*>/g, ""))).toContain(
+    page.description,
+  );
   expect(html).not.toContain("How can I customize");
   expect(html.split('id="score-photocraft"')[0]).not.toContain(
     'href="/download/#store=app/photocraft"',
@@ -255,7 +258,7 @@ it.each([
     // oracle-change: Both editors are visible before the core matrix. The optional prose comparison follows it.
     // oracle-change: Credit the official panel guide independently of our own captures.
     assert(page.decision);
-    expect(html).toContain(page.decision.reference.url);
+    expect(decodeHtml(html)).toContain(page.decision.reference.url);
     expect(html.indexOf(page.decision.reference.label)).toBeGreaterThan(
       html.indexOf('id="interface"'),
     );
@@ -382,14 +385,15 @@ it.each([
       (entry) => entry.path === path,
     )?.markdown;
     // oracle-change: Design guides now introduce the request inline beside the mod examples.
-    expect(html).toContain(page.decision ? choice.prompt : "<blockquote");
+    const shown = decodeHtml(html);
+    expect(shown).toContain(page.decision ? choice.prompt : "<blockquote");
     expect(markdown).toContain("> " + choice.prompt);
     expect(html).toContain(
       "/apps/mods/?app=" + page.items[0]?.path.split("/").at(-2),
     );
     if (slug === "photoshop") {
       // oracle-change: The PSD handoff section replaces the old two-editor summary.
-      for (const content of [html, markdown]) {
+      for (const content of [shown, markdown]) {
         assert.isDefined(content);
         for (const term of [
           "/apps/reviews/photocraft/",
@@ -409,12 +413,12 @@ it.each([
         const phrase = parts.at(1);
         assert.isDefined(phrase);
         expect(phrase.trim()).toBeTruthy();
-        expect(html).toContain(">" + phrase + "</strong>");
+        expect(shown).toContain(">" + phrase + "</strong>");
         expect(markdown).toContain("**" + phrase + "**");
       }
     }
     expect(html).not.toContain("**");
-    for (const content of [html, markdown]) {
+    for (const content of [shown, markdown]) {
       if (!content) throw new Error("No comparison content");
       expect(content).toContain("Where they differ");
       for (const { url } of [...choice.voices, ...choice.sources])
@@ -542,8 +546,8 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   const words =
     alternativesGuide("miro")?.apps.excalidraw?.review?.intro.split("**")[0];
   assert.isDefined(words);
-  expect(intro).not.toContain(words);
-  expect(html).toContain(words);
+  expect(decodeHtml(intro)).not.toContain(words);
+  expect(decodeHtml(html)).toContain(words);
   expect(intro).not.toContain("agentnative-app:");
   // oracle-change: Both editors now appear before any install action.
   // oracle-change: The checked guide introduces each app with its own first picture.
@@ -627,7 +631,7 @@ it.each(["capcut", "google-photos"])(
     } else {
       assert.isDefined(perspective?.source);
       expect(markdown).toContain(perspective.text);
-      expect(html).toContain(perspective.source.url);
+      expect(decodeHtml(html)).toContain(perspective.source.url);
       expect(markdown).toContain(perspective.source.url);
     }
 
