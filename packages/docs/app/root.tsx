@@ -68,7 +68,6 @@ import {
   docsAlternateLinksForPath,
   docsMarkdownPathForPath,
 } from "./components/docs-seo";
-import { DocsSections } from "./components/store-site/desktop-guides";
 import { STORE_META } from "./components/store-site/store-meta";
 import {
   STORE_PREVIEW_INIT_SCRIPT,
@@ -374,7 +373,6 @@ function DocsChrome({ children }: { children: React.ReactNode }) {
       )}
       <SnackbarProvider>
         <SiteHeader starCount={starCount} />
-        <DocsSections />
         {children}
         <Footer />
         <ConsentBanner privacyPolicyHref="/privacy" />

@@ -126,18 +126,6 @@ status = 301
 force = true
 
 [[redirects]]
-from = "/docs/getting-started"
-to = "/docs/"
-status = 301
-force = true
-
-[[redirects]]
-from = "/:locale/docs/getting-started"
-to = "/:locale/docs/"
-status = 301
-force = true
-
-[[redirects]]
 from = "/docs/resources"
 to = "/docs/agent-resources/"
 status = 301
