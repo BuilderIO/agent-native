@@ -24,14 +24,12 @@ export const squoosh: AppGuide = {
       alt: "A butterfly photo split between the original and the smaller copy in Squoosh",
       caption:
         "Drag the line in Squoosh to compare. The original is on the left, the smaller copy on the right. Photo: Wilfredo Rodríguez, public domain.",
-      source: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
     },
     {
       src: "/store-preview/guides/squoosh/resize-squoosh.webp",
       alt: "Squoosh's Resize settings open beside the butterfly photo, with the width set to 1200",
       caption:
         "A camera photo is often far wider than the page it's for. Type the width you need in Squoosh and the file shrinks again. Photo: Wilfredo Rodríguez, public domain.",
-      source: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
     },
   ],
   headline: "How does Squoosh feel next to TinyPNG?",
@@ -251,7 +249,7 @@ export const squoosh: AppGuide = {
     {
       name: "TinyPNG",
       love: "People love **big savings with no effort**, and results that still look good.",
-      miss: "The complaints are about **the 5 MB limit**, lost colors and cookies, from one person each.",
+      miss: "The complaints are about **the 5 MB limit**, lost colors and cookies.",
       quotes: [
         {
           text: "Tinypng consistently creates better looking jpg and ping files than the Photoshop’s exporting algorithm- at the same filesize.",

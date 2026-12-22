@@ -17,7 +17,6 @@ export const tinypng: OriginalGuide = {
       alt: "TinyPNG's start page, which accepts up to 20 images of 5 MB each",
       caption:
         "TinyPNG's start page, which accepts up to 20 images of 5 MB each.",
-      source: "https://tinypng.com/",
       width: 2200,
       height: 843,
     },
