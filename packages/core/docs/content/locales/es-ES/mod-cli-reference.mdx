@@ -49,7 +49,7 @@ Usa `list --apps` para encontrar las instalaciones de la CLI y Desktop. Si hay I
 | `shortcut add <app>`    | Crea un lanzador de macOS en `~/Applications`.                                                                                                                                                                            |
 | `shortcut remove <app>` | Quita el lanzador y conserva el checkout de fuente.                                                                                                                                                                       |
 | `search`, `find`        | Busca IDs, títulos, resúmenes y aplicaciones. Entrecomilla una consulta de varias palabras.                                                                                                                               |
-| `skills install`        | Instala las cinco [habilidades del agente](/docs/mod-cli/#skills). `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                                  |
+| `skills install`        | Instala las cinco [habilidades del agente](/docs/skills/#skills). `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                                   |
 | `info <ref>`            | Inspecciona una entrada de la tienda con su ID o ID de fuente.                                                                                                                                                            |
 
 El descubrimiento prueba el índice en vivo, luego una caché validada y luego el catálogo incluido. Obtener archivos de fuente no cacheados aún requiere conexión.
@@ -94,7 +94,7 @@ npx an-mod updates disable
 
 La rama de revisión registra `.agent-native/mods.lock.json`. Registra el commit upstream, el repositorio, los árboles de fuente, los parches base ordenados y un recibo por cada mod. Los recibos incluyen el ID, la fuente, el digest, la intención, las comprobaciones y si se necesitó una reparación. Revisa el archivo junto con el parche.
 
-La CLI parte del upstream simple salvo que solicites `--desktop-base` en el momento de la instalación. Esa opción aplica los parches base ordenados del catálogo. Deja intactos los perfiles de Agent-Native Desktop. Usa [Desktop](/docs/mods/) para entradas solo del host. Para cambios de fuente, comparte la [referencia de Git fijada](/docs/mod-cli-publish/#share) o revisa la rama en Git.
+La CLI parte del upstream simple salvo que solicites `--desktop-base` en el momento de la instalación. Esa opción aplica los parches base ordenados del catálogo. Deja intactos los perfiles de Agent-Native Desktop. Usa [Desktop](/apps/mods/) para entradas solo del host. Para cambios de fuente, comparte la [referencia de Git fijada](/docs/mod-cli-publish/#share) o revisa la rama en Git.
 
 ## Códigos de salida {#exit-codes}
 

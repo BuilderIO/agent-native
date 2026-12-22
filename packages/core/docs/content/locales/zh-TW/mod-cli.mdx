@@ -1,24 +1,11 @@
 ---
-title: "Mod CLI 與 Agent Skills"
-description: "Mod CLI 讓你在本機擁有一份開放原始碼應用程式的副本。在終端機或使用程式碼代理時，可以在 Git 分支上新增功能。"
+title: "Mod CLI"
+description: "使用命令列下載開放原始碼應用程式、套用模組並執行你自己的副本。"
 ---
 
-# Mod CLI 與 Agent Skills
+# Mod CLI
 
-## 設定 Agent Skills {#skills}
-
-在專案中執行一次以下指令，並選擇程式設計代理程式。
-
-```bash
-npx an-mod skills install
-```
-
-在聊天中輸入以下任一指令。代理程式會下載指定版本，在獨立的 Git 分支套用模組並啟動應用程式。請只執行您信任的程式碼。
-
-```text
-/an-mod t3-code simple-sidebar
-/an-mod opencode opencode-diff-bookmarks
-```
+這些[技能](/docs/skills/)會替你執行此 CLI。撰寫指令碼或想自己執行每一步時，可以直接使用它。
 
 ## 設定 CLI {#setup}
 
@@ -50,12 +37,3 @@ npx an-mod open excalidraw
 ```
 
 複製兩列儲存格，將它們貼到畫布上並選擇**表格**。編輯一個儲存格以確認表格可用。要復原上一次變更，請執行 `npx an-mod rollback --repo excalidraw`。
-
-## 其他技能
-
-| 在聊天中試用                                                       | 代理程式的操作                                               |
-| ------------------------------------------------------------------ | ------------------------------------------------------------ |
-| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | 準備可編輯的 Excalidraw 副本並顯示路徑。                     |
-| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | 尋找 Paste table 並檢查是否提供原始碼修補檔。                |
-| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | 在獨立的分支上套用修補檔並顯示差異。                         |
-| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | 將變更封裝為 `my-mod` 並預覽發佈位置。推送前需要你明確授權。 |
