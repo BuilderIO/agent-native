@@ -76,6 +76,7 @@ import { recommendations } from "../components/store-site/store-recommendations"
 import { reviewCopy } from "../components/store-site/store-review-data";
 import {
   appValues,
+  gradeCoverage,
   gradesMarkdown,
   originalValues,
 } from "../components/store-site/store-scoring";
@@ -281,6 +282,14 @@ export function buildAlternativesPages(
       const report =
         locale === "en-US" && guide ? guideScores(guide) : undefined;
       const fieldwork = report?.fieldwork;
+      const results = (report?.rows ?? []).map((row) => ({
+        ...guideScore(row),
+        row,
+      }));
+      const coverage = gradeCoverage([
+        originalValues(report?.originalScores),
+        ...results.map(appValues),
+      ]);
       const slug = locale === "en-US" ? guide?.slug : undefined;
       const original = originalGuide(slug);
       const trial = slug ? comparisonTrial(slug) : undefined;
@@ -330,12 +339,14 @@ export function buildAlternativesPages(
                   ? [
                       "### " + guide.name,
                       "",
-                      ...gradesMarkdown(originalValues(report.originalScores)),
+                      ...gradesMarkdown(
+                        originalValues(report.originalScores),
+                        coverage.shown,
+                      ),
                       "",
                     ]
                   : []),
-                ...(report?.rows.flatMap((row) => {
-                  const result = guideScore(row);
+                ...results.flatMap(({ row, ...result }) => {
                   const { compatibility } = result;
                   return [
                     "### " +
@@ -348,7 +359,7 @@ export function buildAlternativesPages(
                         ),
                       ),
                     "",
-                    ...gradesMarkdown(appValues(result)),
+                    ...gradesMarkdown(appValues(result), coverage.shown),
                     "- Feature checks · " +
                       row.supported +
                       " supported, " +
@@ -373,7 +384,8 @@ export function buildAlternativesPages(
                       : []),
                     "",
                   ];
-                }) ?? []),
+                }),
+                ...(coverage.note ? [coverage.note, ""] : []),
                 link(
                   benchmarkMethodology.title,
                   url(benchmarkMethodology.path),

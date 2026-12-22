@@ -15,6 +15,20 @@ export const benchmarkFields = [
   "User feedback",
 ];
 export const notGraded = "Not yet graded";
+export const doesNotApply = "Doesn’t apply";
+
+const noFiles = new Set([
+  "arc",
+  "chatgpt",
+  "claude-code",
+  "conductor",
+  "google-chrome",
+  "warp",
+]);
+const codeEditors = new Set(["vs-code", "cursor"]);
+export function comparesFiles(slug: string, hasResult = false) {
+  return codeEditors.has(slug) ? hasResult : !noFiles.has(slug);
+}
 
 export function fitScore(row: RankedApp, weights: number[]) {
   const project = development(row.app);
@@ -34,10 +48,13 @@ export function fitScore(row: RankedApp, weights: number[]) {
       : null,
     row.feedback,
   ];
-  const sum =
-    row.performance === null
-      ? 0
-      : weights.reduce((n, w, i) => n + (values[i] === null ? 0 : w), 0);
+  const compares = comparesFiles(row.slug, Boolean(row.compatibility?.total));
+  const complete = values.every(
+    (value, i) => value !== null || (i === 1 && !compares),
+  );
+  const sum = !complete
+    ? 0
+    : weights.reduce((n, w, i) => n + (values[i] === null ? 0 : w), 0);
   const parts = values.map((v, i) =>
     sum ? ((v ?? 0) * (weights[i] ?? 0)) / sum : 0,
   );
@@ -48,16 +65,19 @@ export function fitScore(row: RankedApp, weights: number[]) {
     score: sum ? parts.reduce((a, b) => a + b, 0) : null,
     project,
     total,
+    compares,
   };
 }
 
 export type OriginalScores = {
   performance: number | null;
   feedback: number | null;
+  compares: boolean;
 };
 export type GradeValue = {
   value: number | null | undefined;
   grade?: string | undefined;
+  applies?: boolean;
 };
 export type ProductGrades = { overall: number | null; cells: GradeValue[] };
 export const gradeColumns = [
@@ -74,9 +94,13 @@ export function originalValues(
 ): ProductGrades {
   return {
     overall: null,
-    cells: [null, null, scores?.performance, scores?.feedback, null].map(
-      (value) => ({ value }),
-    ),
+    cells: [
+      { value: null },
+      { value: null, applies: scores?.compares ?? true },
+      { value: scores?.performance },
+      { value: scores?.feedback },
+      { value: null },
+    ],
   };
 }
 
@@ -87,20 +111,63 @@ export function appValues(
   return {
     overall: result?.score ?? null,
     cells: [
-      ...[features, files, speed, feedback].map((value) => ({ value })),
+      { value: features },
+      { value: files, applies: result?.compares ?? true },
+      { value: speed },
+      { value: feedback },
       { value: development, grade: result?.project?.grade },
     ],
   };
 }
 
-export function gradeText({ value, grade }: GradeValue) {
+const everyGrade = ({ overall, cells }: ProductGrades): GradeValue[] => [
+  { value: overall },
+  ...cells,
+];
+
+/** A column shows once any product on the page has that grade. */
+export function gradeCoverage(products: ProductGrades[]) {
+  const columns = gradeColumns.map((label, i) => {
+    const items = products.flatMap((product) => everyGrade(product)[i] ?? []);
+    return {
+      label,
+      shown: items.some(({ value }) => value != null),
+      applies: items.some(({ applies }) => applies !== false),
+    };
+  });
+  const [overall, ...rest] = columns.filter((c) => !c.shown && c.applies);
+  const names = (
+    overall?.label === gradeColumns[0]
+      ? [...rest, overall]
+      : overall
+        ? [overall, ...rest]
+        : []
+  ).map(({ label }) => label.toLowerCase());
+  const list = [names.slice(0, -1).join(", "), names.at(-1)]
+    .filter(Boolean)
+    .join(" and ");
+  return {
+    shown: columns.map((column) => column.shown),
+    note: list
+      ? list[0]?.toUpperCase() +
+        list.slice(1) +
+        (names.length > 1 ? " grades are coming." : " grade is coming.")
+      : products.some((product) => product.overall === null)
+        ? "An app gets an overall grade once it has a grade in every category."
+        : undefined,
+  };
+}
+
+export function gradeText({ value, grade, applies }: GradeValue) {
   return value == null
-    ? notGraded
+    ? applies === false
+      ? doesNotApply
+      : notGraded
     : (grade ?? letterGrade(value)) + " · " + display(value) + "/100";
 }
 
-export function gradesMarkdown({ overall, cells }: ProductGrades) {
-  return [{ value: overall }, ...cells].map(
-    (item, i) => "- " + gradeColumns[i] + " · " + gradeText(item),
+export function gradesMarkdown(product: ProductGrades, shown: boolean[]) {
+  return everyGrade(product).flatMap((item, i) =>
+    shown[i] ? ["- " + gradeColumns[i] + " · " + gradeText(item)] : [],
   );
 }

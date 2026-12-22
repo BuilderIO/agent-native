@@ -28,6 +28,7 @@ import {
 import { reviewCopy } from "../components/store-site/store-review-data";
 import {
   appValues,
+  gradeCoverage,
   gradesMarkdown,
   originalValues,
 } from "../components/store-site/store-scoring";
@@ -146,6 +147,8 @@ export function buildReviewPages(
     } = reviewReport(review);
     const result = guideScore(row);
     const { project } = result;
+    const grades = [appValues(result), originalValues(originalScores)] as const;
+    const coverage = gradeCoverage([...grades]);
     const samples = [review.name, original.name].flatMap((name) => {
       const item = feedbackFor({ feedback }, name);
       return item ? [item] : [];
@@ -156,10 +159,10 @@ export function buildReviewPages(
 
       "## Grades",
       "### " + review.name,
-      gradesMarkdown(appValues(result)).join("\n"),
+      gradesMarkdown(grades[0], coverage.shown).join("\n"),
       "### " + original.name,
-      gradesMarkdown(originalValues(originalScores)).join("\n"),
-      reviewCopy.scope,
+      gradesMarkdown(grades[1], coverage.shown).join("\n"),
+      ...(coverage.note ? [coverage.note] : []),
       "## " + review.headline,
       review.body,
 

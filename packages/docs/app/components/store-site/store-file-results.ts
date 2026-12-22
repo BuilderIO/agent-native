@@ -93,8 +93,7 @@ export function compatibilityResults(cases: string) {
     ].includes(row.slug)
       ? fileResult(row.app)
       : undefined;
-    const result = fitScore({ ...row, compatibility }, defaults);
-    return result.values.includes(null) ? { ...result, score: null } : result;
+    return fitScore({ ...row, compatibility }, defaults);
   }
   return { fileResult, officeCases, guideScore };
 }

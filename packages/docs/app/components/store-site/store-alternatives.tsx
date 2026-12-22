@@ -56,7 +56,12 @@ import {
 } from "./store-fieldwork";
 import { DesignFidelity, PsdFidelity } from "./store-file-fidelity";
 import { Grade } from "./store-grade";
-import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
+import {
+  appGrades,
+  GradeTable,
+  originalGrades,
+  type GradedProduct,
+} from "./store-grade-table";
 import { groupReport } from "./store-group-report-data";
 import {
   HowWeGrade,
@@ -87,7 +92,12 @@ import { FeatureReport } from "./store-photo-report";
 import { featureReport } from "./store-photo-report-data";
 import { recommendations } from "./store-recommendations";
 import { reviewCopy } from "./store-review-data";
-import { notGraded, type OriginalScores } from "./store-scoring";
+import {
+  gradeColumns,
+  gradeCoverage,
+  gradeText,
+  type OriginalScores,
+} from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
 import {
   AppIcon,
@@ -852,32 +862,33 @@ const sectionCopy = {
   unique: "What’s unique about ",
   good: "The good",
   bad: "The bad",
-  features: "Features",
-  development: "Development",
-  performance: "Performance",
   review: "See our {{app}} breakdown",
   further: "Further reading",
 };
 
-function Grades({ row }: { row: RankingRows[number] }) {
-  const { values, project } = guideScore(row);
-  const grades: [string, number | null | undefined, string | undefined][] = [
-    [sectionCopy.features, values[0], undefined],
-    [sectionCopy.development, values[3], project?.grade],
-    [sectionCopy.performance, values[2], undefined],
-  ];
+function Grades({
+  product,
+  shown,
+}: {
+  product: GradedProduct;
+  shown: boolean[];
+}) {
+  const grades = [0, 4, 2].flatMap((i) =>
+    shown[i + 1] ? [[gradeColumns[i + 1], product.cells[i]] as const] : [],
+  );
+  if (!grades.length) return null;
   return (
     <dl className="m-0 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-      {grades.map(([label, value, grade]) => (
+      {grades.map(([label, item = { value: null }]) => (
         <div key={label} className="flex items-center gap-2">
           <dt className="text-[var(--b-text-secondary)]">{label}</dt>
           <dd className="m-0">
-            {value == null ? (
+            {item.value == null ? (
               <span className="text-xs text-[var(--b-text-secondary)]">
-                {notGraded}
+                {gradeText(item)}
               </span>
             ) : (
-              <Grade value={value} {...(grade ? { grade } : {})} />
+              <Grade value={item.value} grade={item.grade} />
             )}
           </dd>
         </div>
@@ -912,14 +923,15 @@ function AppSections({
   apps,
   page,
   screens,
-  scores,
+  grades,
 }: {
   guide: Comparison;
   apps: Comparison["apps"];
   page: Page;
   screens: ReturnType<typeof guideScreens>;
-  scores: RankingRows;
+  grades: GradedProduct[];
 }) {
+  const { shown } = gradeCoverage(grades);
   const path = useStorePath();
   const t = useT();
   const english = page.locale === "en-US";
@@ -969,7 +981,7 @@ function AppSections({
         const review = found?.original === guide.slug ? found : undefined;
         const reports = feedbackFor(page.fieldwork, name, displayName(name));
         const option = app && page.reading?.options[app.id];
-        const row = app && scores.find((entry) => entry.id === app.id);
+        const graded = app && grades.find((entry) => entry.id === app.id);
         const shots = app && !english ? appScreenshots(app) : [];
         const shot = shots.at(1) ?? (apps.length > 1 ? shots.at(0) : undefined);
         const notes = text
@@ -1078,7 +1090,7 @@ function AppSections({
                   </>
                 )}
                 {option?.example && <ExampleCode text={option.example} />}
-                {english && row && <Grades row={row} />}
+                {english && graded && <Grades product={graded} shown={shown} />}
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                   {app && apps.length > 1 && (
                     <StoreActions type="app" id={app.id} />
@@ -1180,6 +1192,28 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       : desktopEditors
         ? "extension-catalog"
         : undefined;
+  const products = [
+    originalGrades(
+      guide.name,
+      screens.displayName(guide.name),
+      `/store-preview/brands/${guide.slug}.png`,
+      page.originalScores,
+      "reports-original",
+      originalSection(guide, page, screens).length > 0
+        ? "#option-original"
+        : undefined,
+    ),
+    ...apps.map((app) =>
+      appGrades(
+        app,
+        screens.displayName(app.name),
+        scores.find(({ id }) => id === app.id),
+        page.fieldwork,
+        "reports-" + app.id,
+        "#option-" + app.id,
+      ),
+    ),
+  ];
   const titleFor = useGuideTitle();
   const [modHost, setModHost] = useState("");
   const scoreGrid =
@@ -1250,30 +1284,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         />
       </div>
       {page.locale === "en-US" && scores.length > 0 && (
-        <GradeTable
-          products={[
-            originalGrades(
-              guide.name,
-              screens.displayName(guide.name),
-              `/store-preview/brands/${guide.slug}.png`,
-              page.originalScores,
-              "reports-original",
-              originalSection(guide, page, screens).length > 0
-                ? "#option-original"
-                : undefined,
-            ),
-            ...apps.map((app) =>
-              appGrades(
-                app,
-                screens.displayName(app.name),
-                scores.find(({ id }) => id === app.id),
-                page.fieldwork,
-                "reports-" + app.id,
-                "#option-" + app.id,
-              ),
-            ),
-          ]}
-        />
+        <GradeTable products={products} />
       )}
       {page.locale === "en-US" && (
         <SectionNav
@@ -1294,7 +1305,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         apps={apps}
         page={page}
         screens={screens}
-        scores={scores}
+        grades={products}
       />
 
       {page.locale === "en-US" && (
