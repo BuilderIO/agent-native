@@ -8,11 +8,13 @@ import { warpAlternatives } from "./alternatives/warp";
 import { compositor } from "./apps/compositor";
 import { openclaw } from "./apps/openclaw";
 import { photocraft } from "./apps/photocraft";
+import { squoosh } from "./apps/squoosh";
 import { chatgpt } from "./originals/chatgpt";
 import { claudeCode } from "./originals/claude-code";
 import { conductor } from "./originals/conductor";
 import { manus } from "./originals/manus";
 import { photoshop } from "./originals/photoshop";
+import { tinypng } from "./originals/tinypng";
 import { vsCode } from "./originals/vs-code";
 import { warp } from "./originals/warp";
 import type {
@@ -31,12 +33,13 @@ const originals: OriginalGuide[] = [
   conductor,
   manus,
   photoshop,
+  tinypng,
   vsCode,
   warp,
 ];
 
 /** App reviews, in listing order. */
-export const reviews: AppGuide[] = [photocraft, compositor, openclaw];
+export const reviews: AppGuide[] = [photocraft, compositor, openclaw, squoosh];
 
 const alternatives: AlternativesGuide[] = [
   chatgptAlternatives,
