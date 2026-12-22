@@ -446,6 +446,32 @@ async function readStoredOAuthCredentialState<
   };
 }
 
+function stateReadOptions<T>(
+  options: {
+    allowLegacy?: boolean;
+    legacyAccountKey?: boolean;
+    validateCredential?: (credential: T) => boolean;
+  },
+  now: number,
+) {
+  return {
+    now,
+    ...(options.allowLegacy !== undefined
+      ? { allowLegacy: options.allowLegacy }
+      : {}),
+    ...(options.legacyAccountKey !== undefined
+      ? { legacyAccountKey: options.legacyAccountKey }
+      : {}),
+    ...(options.validateCredential
+      ? { validateCredential: options.validateCredential }
+      : {}),
+  };
+}
+
+const readStoredOAuthCredentialStateAfterRefresh: typeof readStoredOAuthCredentialState =
+  (...args) =>
+    runOutsideActionInvocation(() => readStoredOAuthCredentialState(...args));
+
 function publicCredentialState<T extends OAuthCredential>(
   state: StoredOAuthCredentialState<T>,
 ): OAuthCredentialState<T> {
@@ -728,12 +754,10 @@ export async function resolveOAuthCredentialAccess<
           state.storageVersion,
           refreshed,
         );
-        const latest = await readStoredOAuthCredentialState<T>(identity, {
-          allowLegacy: options.allowLegacy,
-          legacyAccountKey: options.legacyAccountKey,
-          now: dependencies.now(),
-          validateCredential: options.validateCredential,
-        });
+        const latest = await readStoredOAuthCredentialStateAfterRefresh<T>(
+          identity,
+          stateReadOptions(options, dependencies.now()),
+        );
         if (!saved && latest.kind === "connected") {
           return {
             state: latest,
@@ -760,12 +784,10 @@ export async function resolveOAuthCredentialAccess<
           await dependencies.sleep(waitMs);
           continue;
         }
-        const latest = await readStoredOAuthCredentialState<T>(identity, {
-          allowLegacy: options.allowLegacy,
-          legacyAccountKey: options.legacyAccountKey,
-          now: dependencies.now(),
-          validateCredential: options.validateCredential,
-        });
+        const latest = await readStoredOAuthCredentialStateAfterRefresh<T>(
+          identity,
+          stateReadOptions(options, dependencies.now()),
+        );
         if (latest.kind === "connected") {
           if (options.forceRefresh && latest.revision === baselineRevision) {
             if (
@@ -777,9 +799,8 @@ export async function resolveOAuthCredentialAccess<
                 latest,
                 options.legacyAccountKey === true,
               );
-              const reconnect = await readStoredOAuthCredentialState<T>(
-                identity,
-                {
+              const reconnect =
+                await readStoredOAuthCredentialStateAfterRefresh<T>(identity, {
                   ...(options.allowLegacy !== undefined
                     ? { allowLegacy: options.allowLegacy }
                     : {}),
@@ -790,8 +811,7 @@ export async function resolveOAuthCredentialAccess<
                   ...(options.validateCredential
                     ? { validateCredential: options.validateCredential }
                     : {}),
-                },
-              );
+                });
               if (
                 reconnect.kind === "connected" &&
                 reconnect.revision !== latest.revision
@@ -836,12 +856,10 @@ export async function resolveOAuthCredentialAccess<
             latest,
             options.legacyAccountKey === true,
           );
-          const reconnect = await readStoredOAuthCredentialState<T>(identity, {
-            allowLegacy: options.allowLegacy,
-            legacyAccountKey: options.legacyAccountKey,
-            now: dependencies.now(),
-            validateCredential: options.validateCredential,
-          });
+          const reconnect = await readStoredOAuthCredentialStateAfterRefresh<T>(
+            identity,
+            stateReadOptions(options, dependencies.now()),
+          );
           if (
             reconnect.kind === "connected" &&
             reconnect.revision !== latest.revision
@@ -909,6 +927,12 @@ async function readStoredTokenBundle<T>(
     tokens: stored.tokens as unknown as T,
   };
 }
+
+// Reads after the provider has rotated the token decide whether the new token
+// is saved, so they finish even if the agent run was cancelled meanwhile.
+const readStoredTokenBundleAfterRefresh: typeof readStoredTokenBundle = (
+  ...args
+) => runOutsideActionInvocation(() => readStoredTokenBundle(...args));
 
 /**
  * Refresh a flat OAuth token row under the lifecycle lease, with provider
@@ -1015,7 +1039,7 @@ export async function resolveOAuthTokenBundleAccess<T = OAuthCredentialTokens>(
         true,
       );
       if (stillOwnsLease !== "acquired") {
-        snapshot = await readStoredTokenBundle<T>(
+        snapshot = await readStoredTokenBundleAfterRefresh<T>(
           identity,
           options.storageOwner,
         );
@@ -1025,7 +1049,7 @@ export async function resolveOAuthTokenBundleAccess<T = OAuthCredentialTokens>(
         continue;
       }
 
-      const latestBeforeSave = await readStoredTokenBundle<T>(
+      const latestBeforeSave = await readStoredTokenBundleAfterRefresh<T>(
         identity,
         options.storageOwner,
       );
@@ -1051,7 +1075,7 @@ export async function resolveOAuthTokenBundleAccess<T = OAuthCredentialTokens>(
         snapshot.storageVersion,
         refreshed as unknown as Record<string, unknown>,
       );
-      const latest = await readStoredTokenBundle<T>(
+      const latest = await readStoredTokenBundleAfterRefresh<T>(
         identity,
         options.storageOwner,
       );

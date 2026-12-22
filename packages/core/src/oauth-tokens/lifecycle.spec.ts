@@ -45,12 +45,14 @@ vi.mock("./store.js", () => ({
   ),
   getOAuthTokenSnapshot: vi.fn(
     async (provider: string, accountId: string, owner: string) => {
+      throwIfCurrentActionAborted();
       const row = state.rows.get(rowKey(provider, accountId));
       return row?.owner === owner ? structuredClone(row) : null;
     },
   ),
   getOAuthTokenSnapshotForUserOwner: vi.fn(
     async (provider: string, accountId: string, owner: string) => {
+      throwIfCurrentActionAborted();
       const row = state.rows.get(rowKey(provider, accountId));
       return row?.owner.toLowerCase() === owner.toLowerCase() &&
         row.owner.toLowerCase().startsWith("user:")
@@ -227,25 +229,25 @@ describe("OAuth credential lifecycle", () => {
       owner: { scope: "user", id: "Alice@Example.com" },
     };
 
-    const bundle = await actionExecutionStorage!.run(
-      { frame, failures: new WeakMap() },
-      () =>
-        resolveOAuthTokenBundleAccess(sigmaIdentity, {
-          storageOwner: "Alice@Example.com",
-          shouldRefresh: () => true,
-          leaseMs: 3_000,
-          waitMs: 1,
-          maxWaitMs: 2_000,
-          refresh: async (tokens: Record<string, unknown>) => {
-            cancel.abort();
-            return {
-              ...tokens,
-              access_token: "fresh-access-token",
-              refresh_token: "rotated-refresh-token",
-              expiry_date: Date.now() + 3_600_000,
-            };
-          },
-        }),
+    const storage = actionExecutionStorage;
+    if (!storage) throw new Error("No AsyncLocalStorage.");
+    const bundle = await storage.run({ frame, failures: new WeakMap() }, () =>
+      resolveOAuthTokenBundleAccess(sigmaIdentity, {
+        storageOwner: "Alice@Example.com",
+        shouldRefresh: () => true,
+        leaseMs: 3_000,
+        waitMs: 1,
+        maxWaitMs: 2_000,
+        refresh: async (tokens: Record<string, unknown>) => {
+          cancel.abort();
+          return {
+            ...tokens,
+            access_token: "fresh-access-token",
+            refresh_token: "rotated-refresh-token",
+            expiry_date: Date.now() + 3_600_000,
+          };
+        },
+      }),
     );
 
     expect(bundle).toMatchObject({ access_token: "fresh-access-token" });
@@ -255,6 +257,53 @@ describe("OAuth credential lifecycle", () => {
     expect(
       [...state.settings.values()].every((lease) => lease.holder === ""),
     ).toBe(true);
+  });
+
+  it("stops a cancelled agent run before the remote refresh starts", async () => {
+    state.rows.set(rowKey("sigma", "sigma-account"), {
+      tokens: {
+        access_token: "expired-access-token",
+        refresh_token: "old-refresh-token",
+        expiry_date: Date.now() - 1_000,
+      },
+      owner: "Alice@Example.com",
+      revision: 4,
+      legacyRevision: 4,
+      storageVersion: "sigma-storage-4",
+    });
+    const cancel = new AbortController();
+    cancel.abort();
+    const frame = {
+      key: {},
+      run: async () => undefined,
+      handlerEntered: true,
+      writeEntered: false,
+      changeEntered: false,
+      writeObserved: false,
+      context: { caller: "tool", signal: cancel.signal },
+    } as never;
+    const refresh = vi.fn(async (tokens: Record<string, unknown>) => tokens);
+
+    const storage = actionExecutionStorage;
+    if (!storage) throw new Error("No AsyncLocalStorage.");
+    await expect(
+      storage.run({ frame, failures: new WeakMap() }, () =>
+        resolveOAuthTokenBundleAccess(
+          {
+            provider: "sigma",
+            accountId: "sigma-account",
+            resource: "provider-api",
+            owner: { scope: "user", id: "Alice@Example.com" },
+          },
+          {
+            storageOwner: "Alice@Example.com",
+            shouldRefresh: () => true,
+            refresh,
+          },
+        ),
+      ),
+    ).rejects.toThrow(/aborted/i);
+    expect(refresh).not.toHaveBeenCalled();
   });
 
   it("coalesces concurrent flat token refreshes and persists the rotated bundle", async () => {

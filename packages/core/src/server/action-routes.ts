@@ -1719,11 +1719,9 @@ function mountActionRoutesInternal(
                       },
                     }
                   : {}),
-                ...(event.req?.signal
-                  ? {
-                      signal: event.req.signal,
-                      signalSource: "http-request" as const,
-                    }
+                ...(event.req?.signal ? { signal: event.req.signal } : {}),
+                ...((event.req as { signal?: AbortSignal } | undefined)?.signal
+                  ? { signalSource: "http-request" as const }
                   : {}),
                 actionName: name,
                 ...(caller === "mcp"
