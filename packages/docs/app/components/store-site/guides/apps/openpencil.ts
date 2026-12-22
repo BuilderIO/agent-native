@@ -146,6 +146,22 @@ export const openpencil: AppGuide = {
     "older-files": {
       heading: "Can you open your older Figma files?",
       body: "Be careful. **Older designs can show blank photos, missing icons or the wrong colors in OpenPencil.** In our tests that happened with files from 2022 or earlier. This food app showed blank spaces instead of photos, in the web version and in these command-line exports. The photos were still in the file, and FigCraft showed them. The files from 2023 and later that OpenPencil opened kept their pictures.",
+      images: [
+        {
+          label: "FigCraft",
+          src: img + "food-app-figcraft.webp",
+          width: 1652,
+          height: 849,
+          alt: "Four food app screens exported from FigCraft with photos of pancakes, salads and soups",
+        },
+        {
+          label: "OpenPencil",
+          src: img + "food-app-openpencil.webp",
+          width: 1652,
+          height: 849,
+          alt: "The same four food app screens exported from OpenPencil, with blank areas where the photos should be",
+        },
+      ],
     },
     "auto-layout": {
       heading: "Will you need to learn new controls?",

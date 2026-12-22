@@ -160,19 +160,6 @@ export const figcraft: AppGuide = {
         },
       ],
     },
-    "older-files": {
-      heading: "Can you bring in your Figma files?",
-      body: "Usually, including old ones. **This food app from 2022 opened with every photo and color in place**, both in FigCraft’s web version and in the command-line tool that exported this picture. If you use pattern fills, check those. One designer’s file came in with a message that patterns weren’t supported. You can now make patterns in FigCraft, but its notes say they’re left out when you save a Figma file.",
-      images: [
-        {
-          label: "FigCraft",
-          src: img + "food-app-figcraft.webp",
-          width: 1652,
-          height: 849,
-          alt: "Four food app screens exported from FigCraft with photos of pancakes, salads and soups",
-        },
-      ],
-    },
     "auto-layout": {
       heading: "Will you need to learn new controls?",
       body: "No. Direction, size, gap and padding sit where Figma puts them. **If you know Figma’s auto layout, you know FigCraft’s**, shown here in its web version.",
@@ -195,6 +182,27 @@ export const figcraft: AppGuide = {
     },
   },
   stories: [
+    {
+      kind: "images",
+      id: "older-files",
+      heading: "Can you bring in your Figma files?",
+      body: "Usually, including old ones. **This food app from 2022 opened with every photo and color in place**, both in FigCraft’s web version and in the command-line tool that exported this picture. If you use pattern fills, check those. One designer’s file came in with a message that patterns weren’t supported. You can now make patterns in FigCraft, but its notes say they’re left out when you save a Figma file.",
+      images: [
+        {
+          label: "FigCraft",
+          src: img + "food-app-figcraft.webp",
+          width: 1652,
+          height: 849,
+          alt: "Four food app screens exported from FigCraft with photos of pancakes, salads and soups",
+        },
+      ],
+      credit: [
+        {
+          ...food,
+          text: "Social Food App by Daniyal Ahmadi for Tuts+, with photos from Unsplash",
+        },
+      ],
+    },
     {
       kind: "images",
       id: "prototype",
