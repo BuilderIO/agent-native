@@ -32,6 +32,26 @@ function scrub(movementX: number) {
 }
 
 describe("Number Field part", () => {
+  it("keeps the input render state and frame styling in sync when stepping", () => {
+    render(
+      <NumberField
+        aria-label="Columns"
+        defaultValue={1}
+        className={({ value }) => (value === 1 ? "single" : "multiple")}
+        style={({ value }) => ({ order: value ?? 0 })}
+        render={(props, state) => <input {...props} data-count={state.value} />}
+      />,
+    );
+    const input = screen.getByRole("textbox", { name: "Columns" });
+    const frame = input.closest<HTMLElement>(".number-field");
+    expect(frame?.classList.contains("single")).toBe(true);
+    expect(frame?.style.order).toBe("1");
+    fireEvent.keyDown(input, { key: "ArrowUp" });
+    expect(input.dataset.count).toBe("2");
+    expect(frame?.classList.contains("multiple")).toBe(true);
+    expect(frame?.style.order).toBe("2");
+  });
+
   it("draws Input's frame at surface by default, with the input bare inside it", () => {
     render(<NumberField aria-label="Quantity" defaultValue={2} />);
     const input = screen.getByRole("textbox", { name: "Quantity" });
@@ -389,7 +409,7 @@ describe("Number Field part", () => {
     fireEvent.pointerMove(window, { pointerId: 7, clientX: 0, movementX: 5 });
     fireEvent.pointerMove(window, { pointerId: 7, clientX: 0, movementX: 6 });
     fireEvent.pointerUp(window, { pointerId: 7, clientX: 0 });
-    delete (document as Partial<Document>).pointerLockElement;
+    Reflect.deleteProperty(document, "pointerLockElement");
     expect(screen.getByRole("textbox", { name: "Width" })).toHaveProperty(
       "value",
       "51",
@@ -416,7 +436,7 @@ describe("Number Field part", () => {
     });
     expect(document.body.requestPointerLock).not.toBe(lock);
     fireEvent.pointerUp(window, { pointerId: 7 });
-    delete (navigator as Partial<Navigator>).webdriver;
+    Reflect.deleteProperty(navigator, "webdriver");
     expect(document.body.requestPointerLock).toBe(lock);
   });
 

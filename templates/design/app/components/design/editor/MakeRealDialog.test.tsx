@@ -29,6 +29,9 @@ vi.mock("@agent-native/toolkit/app/settings", () => ({
   ),
 }));
 
+vi.mock("../../../lib/an-studio", () => ({
+  useAnStudioEnabled: () => false,
+}));
 vi.mock("@agent-native/core/shared", () => ({
   withBuilderUtmTrackingParams: (url: string) => url,
 }));

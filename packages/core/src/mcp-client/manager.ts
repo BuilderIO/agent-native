@@ -148,6 +148,8 @@ interface ServerEntry {
   tools: McpTool[];
   error?: string;
   connectErrorStatus?: number;
+  /** When a failed connection may next be retried in the background. */
+  retryAfter?: number;
   /** Why each listed tool left out of `tools` cannot be offered. */
   unusableTools?: string[];
   pendingRequests: number;
@@ -399,6 +401,18 @@ export type McpToolAuthorizationResolver = (
   tool: McpTool,
 ) => ActionAuthorize<Record<string, unknown>> | undefined;
 
+function newServerEntry(id: string, config: McpServerConfig): ServerEntry {
+  return {
+    id,
+    config,
+    client: null,
+    transport: null,
+    tools: [],
+    pendingRequests: 0,
+    pendingRequestsDrained: Promise.resolve(),
+  };
+}
+
 function sameServerConfig(a: McpServerConfig, b: McpServerConfig): boolean {
   const typeA = a.type ?? "stdio";
   const typeB = b.type ?? "stdio";
@@ -473,6 +487,20 @@ type SdkModules = {
 };
 
 const DEFAULT_MCP_CONNECT_TIMEOUT_MS = 5_000;
+// A server that refused our credentials will refuse them again until someone
+// reconnects it, and a workspace connection's token is read per request, so a
+// reconnect does not change the server's config. Retry it, but rarely.
+const FAILED_SERVER_RETRY_MS = 30_000;
+const REFUSED_SERVER_RETRY_MS = 5 * 60_000;
+
+export interface McpReconfigureOptions {
+  /**
+   * `"background"` retries an unchanged server left in an error state without
+   * holding the caller: it has no tools to offer, so a chat turn loses nothing
+   * by starting without it.
+   */
+  failedServers?: "await" | "background";
+}
 
 function mcpConnectTimeoutMs(configured?: number): number {
   const raw =
@@ -556,6 +584,10 @@ export class McpClientManager {
   private resolveToolAuthorization?: McpToolAuthorizationResolver;
   private reconfigureQueue: Promise<unknown> = Promise.resolve();
   private readonly toolRefreshes = new Map<string, Promise<void>>();
+  private readonly failedServerRetries = new Map<
+    ServerEntry,
+    AbortController
+  >();
 
   constructor(config: McpConfig | null, options: McpClientManagerOptions = {}) {
     this.config = config;
@@ -697,32 +729,83 @@ export class McpClientManager {
         `[mcp-client] Duplicate server ID '${id}' — overwriting previous registration`,
       );
     }
-    const entry: ServerEntry = {
-      id,
-      config: cfg,
-      client: null,
-      transport: null,
-      tools: [],
-      pendingRequests: 0,
-      pendingRequestsDrained: Promise.resolve(),
-    };
+    const entry = newServerEntry(id, cfg);
     this.servers.set(id, entry);
+    await this.connectEntry(entry, sdk);
+  }
+
+  private async connectEntry(
+    entry: ServerEntry,
+    sdk: SdkModules,
+    signal = this.signal,
+  ): Promise<void> {
     try {
-      await this.connectServer(entry, sdk);
+      await this.connectServer(entry, sdk, signal);
       console.log(
-        `[mcp-client] connected to ${id}: ${entry.tools.length} tools`,
+        `[mcp-client] connected to ${entry.id}: ${entry.tools.length} tools`,
       );
     } catch (err: any) {
       entry.error = formatMcpConnectError(err);
       const status = httpStatusFromError(err);
       if (status !== undefined) entry.connectErrorStatus = status;
-      console.warn(`[mcp-client] failed to connect to ${id}: ${entry.error}`);
+      entry.retryAfter =
+        Date.now() +
+        (status === 401 || status === 403
+          ? REFUSED_SERVER_RETRY_MS
+          : FAILED_SERVER_RETRY_MS);
+      console.warn(
+        `[mcp-client] failed to connect to ${entry.id}: ${entry.error}`,
+      );
     }
+  }
+
+  private retryFailedServerInBackground(failed: ServerEntry): void {
+    if (this.failedServerRetries.has(failed)) return;
+    if ((failed.retryAfter ?? 0) > Date.now()) return;
+    // Closing the failed entry aborts this, so a connect with no timeout
+    // cannot outlive a stop or a reconfigure that dropped the server.
+    const retry = new AbortController();
+    this.failedServerRetries.set(failed, retry);
+    void this.reconnectFailedServer(failed, retry.signal)
+      .catch((error) => {
+        console.warn(
+          `[mcp-client] background retry of ${failed.id} failed:`,
+          error,
+        );
+      })
+      .finally(() => {
+        this.failedServerRetries.delete(failed);
+      });
+  }
+
+  private async reconnectFailedServer(
+    failed: ServerEntry,
+    cancelled: AbortSignal,
+  ): Promise<void> {
+    const sdk = await this.loadSdk((failed.config.type ?? "stdio") === "stdio");
+    if (!sdk || cancelled.aborted) return;
+    const fresh = newServerEntry(failed.id, failed.config);
+    const signal = this.signal
+      ? AbortSignal.any([this.signal, cancelled])
+      : cancelled;
+    await this.connectEntry(fresh, sdk, signal);
+    // A reconfigure or stop that ran meanwhile already decided this server.
+    if (this.servers.get(failed.id) !== failed) {
+      await this.closeEntry(fresh);
+      return;
+    }
+    this.servers.set(failed.id, fresh);
+    this.emitChange();
+    // A runtime error leaves the failed entry's client open, possibly with
+    // tool calls still running on it.
+    await failed.pendingRequestsDrained;
+    await this.closeEntry(failed);
   }
 
   private async connectServer(
     entry: ServerEntry,
     sdk: SdkModules,
+    signal: AbortSignal | undefined,
   ): Promise<void> {
     const cfg = entry.config;
     const { Client } = sdk;
@@ -929,7 +1012,7 @@ export class McpClientManager {
         Promise.resolve(client.connect(transport)),
         `MCP server ${entry.id} connect`,
         timeoutMs,
-        this.signal,
+        signal,
       );
       if (callbackError) {
         // Auto-negotiation can report its rejected probe before fallback succeeds.
@@ -947,7 +1030,7 @@ export class McpClientManager {
         Promise.resolve(client.listTools()),
         `MCP server ${entry.id} tools/list`,
         timeoutMs,
-        this.signal,
+        signal,
       );
       if (callbackError) throw callbackError;
       const { tools, unusableTools } = readListedTools(entry.id, listed);
@@ -968,6 +1051,7 @@ export class McpClientManager {
   }
 
   private async closeEntry(entry: ServerEntry): Promise<void> {
+    this.failedServerRetries.get(entry)?.abort();
     if (entry.client) entry.client.onerror = undefined;
     if (entry.transport) entry.transport.onerror = undefined;
     await safelyClose(entry.client);
@@ -1076,14 +1160,17 @@ export class McpClientManager {
     }
   }
 
-  async reconfigure(newConfig: McpConfig | null): Promise<{
+  async reconfigure(
+    newConfig: McpConfig | null,
+    options: McpReconfigureOptions = {},
+  ): Promise<{
     added: string[];
     removed: string[];
     unchanged: string[];
     reconnected: string[];
   }> {
     const task = this.reconfigureQueue.then(() =>
-      this.reconfigureInternal(newConfig),
+      this.reconfigureInternal(newConfig, options),
     );
     this.reconfigureQueue = task.catch(() => {
       /* failures surface on the caller, not on the queue */
@@ -1091,7 +1178,10 @@ export class McpClientManager {
     return task;
   }
 
-  private async reconfigureInternal(newConfig: McpConfig | null): Promise<{
+  private async reconfigureInternal(
+    newConfig: McpConfig | null,
+    options: McpReconfigureOptions,
+  ): Promise<{
     added: string[];
     removed: string[];
     unchanged: string[];
@@ -1107,6 +1197,7 @@ export class McpClientManager {
     const removed: string[] = [];
     const unchanged: string[] = [];
     const reconnected: string[] = [];
+    const retryLater: ServerEntry[] = [];
 
     for (const id of Object.keys(prevServers)) {
       if (!(id in nextServers)) {
@@ -1115,8 +1206,14 @@ export class McpClientManager {
         reconnected.push(id);
       } else {
         const entry = this.servers.get(id);
-        if (entry?.error) reconnected.push(id);
-        else unchanged.push(id);
+        if (entry?.error && options.failedServers === "background") {
+          unchanged.push(id);
+          retryLater.push(entry);
+        } else if (entry?.error) {
+          reconnected.push(id);
+        } else {
+          unchanged.push(id);
+        }
       }
     }
     for (const id of Object.keys(nextServers)) {
@@ -1151,6 +1248,7 @@ export class McpClientManager {
     }
 
     this.emitChange();
+    for (const entry of retryLater) this.retryFailedServerInBackground(entry);
     return { added, removed, unchanged, reconnected };
   }
 

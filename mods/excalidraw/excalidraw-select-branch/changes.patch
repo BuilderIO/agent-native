@@ -1,0 +1,302 @@
+diff --git a/packages/excalidraw/actions/actionSelectBranch.ts b/packages/excalidraw/actions/actionSelectBranch.ts
+new file mode 100644
+index 0000000..23e629e
+--- /dev/null
++++ b/packages/excalidraw/actions/actionSelectBranch.ts
+@@ -0,0 +1,77 @@
++import { getNonDeletedElements } from "../element";
++import { selectGroupsForSelectedElements } from "../groups";
++import { CaptureUpdateAction } from "../store";
++import type { AppClassProperties, AppState } from "../types";
++import { register } from "./register";
++
++const branch = (app: AppClassProperties, state: Readonly<AppState>) => {
++  const selected = app.scene.getSelectedElements(state);
++  const root = selected[0];
++  if (
++    selected.length !== 1 ||
++    root.locked ||
++    !["rectangle", "diamond", "ellipse"].includes(root.type)
++  )
++    return null;
++  const map = app.scene.getNonDeletedElementsMap();
++  const outgoing = new Map<string, { id: string; to: string }[]>();
++  const parents = new Map<string, Set<string>>();
++  for (const edge of map.values()) {
++    if (edge.type !== "arrow" || !edge.startBinding || !edge.endBinding)
++      continue;
++    const from = edge.startBinding.elementId;
++    const to = edge.endBinding.elementId;
++    const target = map.get(to);
++    if (
++      !map.has(from) ||
++      !target ||
++      target.locked ||
++      !["rectangle", "diamond", "ellipse"].includes(target.type)
++    )
++      continue;
++    if (!parents.has(to)) parents.set(to, new Set());
++    parents.get(to)!.add(from);
++    if (!edge.locked) {
++      if (!outgoing.has(from)) outgoing.set(from, []);
++      outgoing.get(from)!.push({ id: edge.id, to });
++    }
++  }
++  const visited = new Set([root.id]);
++  for (const id of visited) {
++    for (const edge of outgoing.get(id) ?? []) {
++      if (parents.get(edge.to)!.size === 1) visited.add(edge.to);
++    }
++  }
++  if (visited.size === 1) return null;
++  const ids: Record<string, true> = {};
++  for (const id of visited) {
++    ids[id] = true;
++    for (const edge of outgoing.get(id) ?? []) {
++      if (visited.has(edge.to)) ids[edge.id] = true;
++    }
++  }
++  return ids;
++};
++
++export const actionSelectBranch = register({
++  name: "selectBranch",
++  label: "labels.selectBranch",
++  trackEvent: false,
++  predicate: (_, state, props, app) => !!branch(app, state),
++  perform: (elements, state, value, app) => {
++    const selectedElementIds = branch(app, state);
++    if (!selectedElementIds) return false;
++    return {
++      appState: {
++        ...selectGroupsForSelectedElements(
++          { editingGroupId: state.editingGroupId, selectedElementIds },
++          getNonDeletedElements(elements),
++          state,
++          app,
++        ),
++        selectedLinearElement: null,
++      },
++      captureUpdate: CaptureUpdateAction.NEVER,
++    };
++  },
++});
+diff --git a/packages/excalidraw/actions/index.ts b/packages/excalidraw/actions/index.ts
+index a556bfb..8fde293 100644
+--- a/packages/excalidraw/actions/index.ts
++++ b/packages/excalidraw/actions/index.ts
+@@ -7,4 +7,5 @@ export {
+ } from "./actionZindex";
+ export { actionSelectAll } from "./actionSelectAll";
++export { actionSelectBranch } from "./actionSelectBranch";
+ export { actionDuplicateSelection } from "./actionDuplicateSelection";
+ export {
+diff --git a/packages/excalidraw/actions/types.ts b/packages/excalidraw/actions/types.ts
+index 71ac9f4..71722f9 100644
+--- a/packages/excalidraw/actions/types.ts
++++ b/packages/excalidraw/actions/types.ts
+@@ -54,4 +54,5 @@ export type ActionName =
+   | "copyStyles"
+   | "selectAll"
++  | "selectBranch"
+   | "pasteStyles"
+   | "gridMode"
+diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
+index cf2ef3c..fbfb05e 100644
+--- a/packages/excalidraw/components/App.tsx
++++ b/packages/excalidraw/components/App.tsx
+@@ -28,4 +28,5 @@ import {
+   actionToggleGridMode,
+   actionToggleStats,
++  actionSelectBranch,
+   actionToggleZenMode,
+   actionUnbindText,
+@@ -10908,4 +10909,7 @@ class App extends React.Component<AppProps, AppState> {
+       actionFlipHorizontal,
+       actionFlipVertical,
++      ...(this.actionManager.isActionEnabled(actionSelectBranch)
++        ? [actionSelectBranch]
++        : []),
+       CONTEXT_MENU_SEPARATOR,
+       actionToggleLinearEditor,
+diff --git a/packages/excalidraw/locales/de-DE.json b/packages/excalidraw/locales/de-DE.json
+index 5ce9764..5c80cda 100644
+--- a/packages/excalidraw/locales/de-DE.json
++++ b/packages/excalidraw/locales/de-DE.json
+@@ -136,4 +136,5 @@
+     "sidebarLock": "Seitenleiste offen lassen",
+     "selectAllElementsInFrame": "Alle Elemente im Rahmen auswählen",
++    "selectBranch": "Zweig auswählen",
+     "removeAllElementsFromFrame": "Alle Elemente aus dem Rahmen entfernen",
+     "eyeDropper": "Farbe von der Zeichenfläche auswählen",
+diff --git a/packages/excalidraw/locales/en.json b/packages/excalidraw/locales/en.json
+index f14b797..96e1414 100644
+--- a/packages/excalidraw/locales/en.json
++++ b/packages/excalidraw/locales/en.json
+@@ -151,4 +151,5 @@
+     "sidebarLock": "Keep sidebar open",
+     "selectAllElementsInFrame": "Select all elements in frame",
++    "selectBranch": "Select branch",
+     "removeAllElementsFromFrame": "Remove all elements from frame",
+     "eyeDropper": "Pick color from canvas",
+diff --git a/packages/excalidraw/locales/es-ES.json b/packages/excalidraw/locales/es-ES.json
+index ab71528..832ce63 100644
+--- a/packages/excalidraw/locales/es-ES.json
++++ b/packages/excalidraw/locales/es-ES.json
+@@ -136,4 +136,5 @@
+     "sidebarLock": "Mantener barra lateral abierta",
+     "selectAllElementsInFrame": "Seleccionar todos los elementos en el marco",
++    "selectBranch": "Seleccionar rama",
+     "removeAllElementsFromFrame": "Eliminar todos los elementos del marco",
+     "eyeDropper": "Seleccionar un color del lienzo",
+diff --git a/packages/excalidraw/locales/fr-FR.json b/packages/excalidraw/locales/fr-FR.json
+index 674204d..d1e06e0 100644
+--- a/packages/excalidraw/locales/fr-FR.json
++++ b/packages/excalidraw/locales/fr-FR.json
+@@ -136,4 +136,5 @@
+     "sidebarLock": "Maintenir la barre latérale ouverte",
+     "selectAllElementsInFrame": "Sélectionner tous les éléments du cadre",
++    "selectBranch": "Sélectionner la branche",
+     "removeAllElementsFromFrame": "Supprimer tous les éléments du cadre",
+     "eyeDropper": "Choisir la couleur depuis la toile",
+diff --git a/packages/excalidraw/locales/ja-JP.json b/packages/excalidraw/locales/ja-JP.json
+index 611a8c6..5b64dbf 100644
+--- a/packages/excalidraw/locales/ja-JP.json
++++ b/packages/excalidraw/locales/ja-JP.json
+@@ -136,4 +136,5 @@
+     "sidebarLock": "サイドバーを開いたままにする",
+     "selectAllElementsInFrame": "フレーム内のすべての要素を選択",
++    "selectBranch": "分岐を選択",
+     "removeAllElementsFromFrame": "フレーム内のすべての要素を削除",
+     "eyeDropper": "キャンバスから色を選択",
+diff --git a/packages/excalidraw/locales/ko-KR.json b/packages/excalidraw/locales/ko-KR.json
+index bb518ea..4502f4c 100644
+--- a/packages/excalidraw/locales/ko-KR.json
++++ b/packages/excalidraw/locales/ko-KR.json
+@@ -136,4 +136,5 @@
+     "sidebarLock": "사이드바 유지",
+     "selectAllElementsInFrame": "프레임의 모든 요소 선택",
++    "selectBranch": "분기 선택",
+     "removeAllElementsFromFrame": "프레임의 모든 요소 삭제",
+     "eyeDropper": "캔버스에서 색상 고르기",
+diff --git a/packages/excalidraw/locales/pt-BR.json b/packages/excalidraw/locales/pt-BR.json
+index b9701b0..92cc88a 100644
+--- a/packages/excalidraw/locales/pt-BR.json
++++ b/packages/excalidraw/locales/pt-BR.json
+@@ -136,4 +136,5 @@
+     "sidebarLock": "Manter barra lateral aberta",
+     "selectAllElementsInFrame": "Selecionar todos os elementos no quadro",
++    "selectBranch": "Selecionar ramificação",
+     "removeAllElementsFromFrame": "Remover todos os elementos do quadro",
+     "eyeDropper": "Escolher cor da tela",
+diff --git a/packages/excalidraw/locales/ru-RU.json b/packages/excalidraw/locales/ru-RU.json
+index 41df7d7..8a90435 100644
+--- a/packages/excalidraw/locales/ru-RU.json
++++ b/packages/excalidraw/locales/ru-RU.json
+@@ -136,4 +136,5 @@
+     "sidebarLock": "Держать боковую панель открытой",
+     "selectAllElementsInFrame": "",
++    "selectBranch": "Выбрать ветвь",
+     "removeAllElementsFromFrame": "",
+     "eyeDropper": "Взять образец цвета с холста",
+diff --git a/packages/excalidraw/locales/sv-SE.json b/packages/excalidraw/locales/sv-SE.json
+index d5a788f..aa42711 100644
+--- a/packages/excalidraw/locales/sv-SE.json
++++ b/packages/excalidraw/locales/sv-SE.json
+@@ -136,4 +136,5 @@
+     "sidebarLock": "Håll sidofältet öppet",
+     "selectAllElementsInFrame": "Markera alla element i rutan",
++    "selectBranch": "Markera gren",
+     "removeAllElementsFromFrame": "Ta bort alla element från rutan",
+     "eyeDropper": "Välj färg från canvas",
+diff --git a/packages/excalidraw/locales/zh-CN.json b/packages/excalidraw/locales/zh-CN.json
+index 19d7157..a434a2c 100644
+--- a/packages/excalidraw/locales/zh-CN.json
++++ b/packages/excalidraw/locales/zh-CN.json
+@@ -136,4 +136,5 @@
+     "sidebarLock": "侧边栏常驻",
+     "selectAllElementsInFrame": "选择画框中的所有元素",
++    "selectBranch": "选择分支",
+     "removeAllElementsFromFrame": "分离出画框中的所有元素",
+     "eyeDropper": "从画布上取色",
+diff --git a/packages/excalidraw/tests/SelectBranch.test.tsx b/packages/excalidraw/tests/SelectBranch.test.tsx
+new file mode 100644
+index 0000000..3c8eb08
+--- /dev/null
++++ b/packages/excalidraw/tests/SelectBranch.test.tsx
+@@ -0,0 +1,75 @@
++import React from "react";
++import { Pointer } from "./helpers/ui";
++import { GlobalTestState, fireEvent, screen, render } from "./test-utils";
++import { Excalidraw } from "../index";
++import { API } from "./helpers/api";
++import { convertToExcalidrawElements } from "../data/transform";
++
++it("drags the branch with its internal arrow but stops before a shared join", async () => {
++  await render(<Excalidraw />);
++  const { h } = window;
++  const arrow = (from: string, to: string) => ({
++    type: "arrow" as const,
++    x: 110,
++    y: 70,
++    start: { id: from },
++    end: { id: to },
++  });
++  const elements = convertToExcalidrawElements(
++    [
++      {
++        type: "rectangle",
++        id: "a",
++        x: 50,
++        y: 80,
++        width: 120,
++        height: 60,
++        label: { text: "Start" },
++      },
++      { type: "rectangle", id: "b", x: 280, y: 35, width: 100, height: 60 },
++      { type: "rectangle", id: "c", x: 520, y: 300, width: 100, height: 60 },
++      {
++        type: "rectangle",
++        id: "d",
++        x: 610,
++        y: 100,
++        width: 100,
++        height: 60,
++        locked: true,
++      },
++      arrow("a", "b"),
++      arrow("b", "c"),
++      arrow("d", "c"),
++    ],
++    { regenerateIds: false },
++  );
++  API.setElements(elements);
++  const node = (id: string) => h.elements.find((el) => el.id === id)!;
++  const initial = h.elements.map((el) => [el.x, el.y]);
++  API.setSelectedElements([node("a")]);
++  fireEvent.contextMenu(GlobalTestState.interactiveCanvas, {
++    clientX: 50,
++    clientY: 100,
++  });
++  fireEvent.click(screen.getByText("Select branch"));
++  const edge = elements.find(
++    (el) => el.type === "arrow" && el.startBinding?.elementId === "a",
++  )!;
++  expect(h.state.selectedElementIds).toEqual({
++    a: true,
++    b: true,
++    [edge.id]: true,
++  });
++  expect(h.elements.map((el) => [el.x, el.y])).toEqual(initial);
++  const mouse = new Pointer("mouse");
++  const before = ["a", "b", "c", "d"].map((id) => node(id).x);
++  mouse.downAt(50, 100);
++  mouse.moveTo(65, 110);
++  mouse.moveTo(90, 130);
++  mouse.upAt();
++  const delta = node("a").x - before[0];
++  expect(delta).toBeGreaterThan(0);
++  expect(node("b").x).toBe(before[1] + delta);
++  expect(node("c").x).toBe(before[2]);
++  expect(node("d").x).toBe(before[3]);
++});

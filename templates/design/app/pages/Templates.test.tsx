@@ -390,7 +390,10 @@ describe("Design template library", () => {
   it("restores focus and clears only preview URL state via Escape", async () => {
     await render(<Templates />, "/templates?search=template&keep=fixture");
     const trigger = get("button", "Saved template");
+    expect(trigger.getAttribute("aria-haspopup")).toBe("dialog");
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
     await preview();
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
     expect(container.querySelector("[data-location]")?.textContent).toBe(
       "?search=template&keep=fixture&templateId=saved",
     );
@@ -400,6 +403,7 @@ describe("Design template library", () => {
       );
     });
     expect(named("dialog")).toHaveLength(0);
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
     expect(container.querySelector("[data-location]")?.textContent).toBe(
       "?search=template&keep=fixture",
     );
@@ -414,10 +418,10 @@ describe("Design template library", () => {
       "viewer,editor,admin",
     );
     expect(share()?.getAttribute("data-opened")).toBe("false");
-    await click(get("menuitem", "designEditor.share"));
+    await click(get("menuitem", "designEditor.share…"));
     expect(share()?.getAttribute("data-opened")).toBe("true");
     await openMenu();
-    await click(get("menuitem", "home.delete"));
+    await click(get("menuitem", "home.delete…"));
     expect(get("alertdialog")).toBeTruthy();
     await click(get("button", "home.cancel"));
     expect(mocks.remove).not.toHaveBeenCalled();

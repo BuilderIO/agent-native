@@ -454,6 +454,39 @@ describe("captureDashboardPanel", () => {
     expect(capture.truncated).toBe(false);
   });
 
+  it("keeps a table's subtotal level column, which marks its total rows", async () => {
+    mocks.getDashboard.mockResolvedValue(
+      dashboard([
+        {
+          id: "revenue",
+          title: "Revenue",
+          source: "bigquery",
+          chartType: "table",
+          width: 2,
+          sql: "SELECT region, revenue, level, owner FROM revenue",
+          config: {
+            subtotalKey: "level",
+            columns: [{ key: "region" }, { key: "revenue" }],
+          },
+        },
+      ]),
+    );
+    mocks.resolvePanel.mockResolvedValue(
+      result([
+        { region: "EMEA", revenue: 10, level: 0, owner: "Ann" },
+        { region: null, revenue: 10, level: 1, owner: null },
+      ]),
+    );
+
+    const capture = await captureDashboardPanel(
+      { dashboardId: "growth", panelId: "revenue" },
+      CTX,
+    );
+
+    expect(capture.columns).toEqual(["region", "revenue", "level"]);
+    expect(capture.chart.subtotalKey).toBe("level");
+  });
+
   it("keeps the first columns a chart draws when it draws too many", async () => {
     const wide = Object.fromEntries([
       ["day", "2026-11-03"],
@@ -733,6 +766,7 @@ describe("fitting a capture to the result limit", () => {
     expect(() => fitCaptureToChars(capture, 100)).toThrow(PanelCaptureError);
   });
 });
+// oracle-change: readDashboardPanelRows is reverted with Analytics columns on Content collections; its cases go with it, and the kept-chart cases above stay.
 
 describe("dashboardPanelStatus", () => {
   it("reports the sharing and each panel's fingerprint without running a query", async () => {

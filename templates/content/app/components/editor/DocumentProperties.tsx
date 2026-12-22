@@ -29,6 +29,7 @@ import type {
   DocumentProperty,
   DocumentPropertyRelationTarget,
 } from "@shared/api";
+import { databaseOptionsInRoom } from "@shared/database-table-column-sizing";
 import { CONTENT_DEPENDENCIES, CONTENT_SUB_ITEMS } from "@shared/labs";
 import { privateMediaIdFromSrc } from "@shared/private-media";
 import {
@@ -181,6 +182,7 @@ import { cn } from "@/lib/utils";
 
 import { ContentIcon } from "../icons/ContentIcon";
 import { BuilderArticleAutosavePanel } from "./database-sources/BuilderArticleAutosave";
+import { useShownChoice } from "./database/after-next-paint";
 import {
   ColumnFillCellActions,
   columnFillCellLabel,
@@ -200,7 +202,13 @@ import {
   databaseRowPropertyLayout,
 } from "./database/row-view-layout";
 import { databaseSortDirectionLabel } from "./database/sort-direction";
-import type { DatabaseFilter, DatabaseSort } from "./database/types";
+import { measureDatabaseLabel } from "./database/table-column-widths";
+import type {
+  DatabaseFilter,
+  DatabaseFiltersChange,
+  DatabaseSort,
+  DatabaseSortsChange,
+} from "./database/types";
 import { DocumentSubItems } from "./DocumentSubItems";
 import { EmojiPicker } from "./EmojiPicker";
 import { imageUploadErrorMessage, uploadImageFile } from "./image-upload";
@@ -442,6 +450,7 @@ export function displayValue(
   displayOptions: {
     interactiveRelations?: boolean;
     interactiveUrls?: boolean;
+    optionsRoom?: number | undefined;
   } = {},
 ) {
   const value = property.value;
@@ -571,6 +580,19 @@ export function displayValue(
   if (type === "multi_select" && Array.isArray(value)) {
     if (value.length === 0)
       return <span className="text-muted-foreground/70">{empty}</span>;
+    if (
+      presentation === "compact" &&
+      displayOptions.optionsRoom !== undefined
+    ) {
+      return (
+        <CountedOptionPills
+          options={value
+            .map((id) => optionById(property, id))
+            .filter((option) => option != null)}
+          room={displayOptions.optionsRoom}
+        />
+      );
+    }
     return (
       <span
         className={cn(
@@ -643,6 +665,41 @@ function OptionPill({
       <span className={propertyValueTextClass(presentation)}>
         {option.name}
       </span>
+    </span>
+  );
+}
+
+function CountedOptionPills({
+  options,
+  room,
+}: {
+  options: readonly DocumentPropertyOption[];
+  room: number;
+}) {
+  const { shown, fullWidth } = databaseOptionsInRoom(
+    options.map((option) => option.name),
+    room,
+    measureDatabaseLabel,
+  );
+  const hidden = options.filter((_, index) => !shown.includes(index));
+  return (
+    <span
+      className="inline-flex max-w-full min-w-0 flex-nowrap items-center gap-1 overflow-hidden"
+      data-fit-width={fullWidth}
+    >
+      {options
+        .filter((_, index) => shown.includes(index))
+        .map((option) => (
+          <OptionPill key={option.id} option={option} />
+        ))}
+      {hidden.length > 0 ? (
+        <span
+          className="shrink-0 text-xs font-medium text-muted-foreground"
+          title={hidden.map((option) => option.name).join(", ")}
+        >
+          +{hidden.length}
+        </span>
+      ) : null}
     </span>
   );
 }
@@ -1764,8 +1821,8 @@ export function PropertyManagementPopover({
   sources?: ContentDatabaseSource[];
   sorts?: DatabaseSort[];
   filters?: DatabaseFilter[];
-  onSortsChange?: (sorts: DatabaseSort[]) => void;
-  onFiltersChange?: (filters: DatabaseFilter[]) => void;
+  onSortsChange?: DatabaseSortsChange;
+  onFiltersChange?: DatabaseFiltersChange;
   onMoveLeft?: () => void | Promise<void>;
   onMoveRight?: () => void | Promise<void>;
   onHide?: () => void | Promise<void>;
@@ -1781,10 +1838,21 @@ export function PropertyManagementPopover({
     onSortsChange &&
     onFiltersChange
   );
+  const [shownSorts, showSorts] = useShownChoice(sorts ?? []);
+  const [shownFilters, showFilters] = useShownChoice(filters ?? []);
+  const chooseSorts = (change: (current: DatabaseSort[]) => DatabaseSort[]) => {
+    onSortsChange?.(change);
+    showSorts(change(shownSorts));
+  };
+  const chooseFilters = (
+    change: (current: DatabaseFilter[]) => DatabaseFilter[],
+  ) => {
+    onFiltersChange?.(change);
+    showFilters(change(shownFilters));
+  };
   const columnKey = property.definition.id;
-  const columnSort =
-    (sorts ?? []).find((sort) => sort.key === columnKey) ?? null;
-  const columnFilterCount = (filters ?? []).filter(
+  const columnSort = shownSorts.find((sort) => sort.key === columnKey) ?? null;
+  const columnFilterCount = shownFilters.filter(
     (filter) => filter.key === columnKey,
   ).length;
   const quickFilters = databaseQuickFilterOptionsForColumn(
@@ -2179,9 +2247,9 @@ export function PropertyManagementPopover({
                       key={quickFilter.operator}
                       onSelect={(event) => {
                         event.preventDefault();
-                        onFiltersChange?.(
+                        chooseFilters((current) =>
                           upsertDatabaseQuickFilter(
-                            filters ?? [],
+                            current,
                             columnKey,
                             property.definition.name,
                             quickFilter.operator,
@@ -2196,11 +2264,8 @@ export function PropertyManagementPopover({
                     <DropdownMenuItem
                       onSelect={(event) => {
                         event.preventDefault();
-                        onFiltersChange?.(
-                          clearDatabaseFiltersForColumn(
-                            filters ?? [],
-                            columnKey,
-                          ),
+                        chooseFilters((current) =>
+                          clearDatabaseFiltersForColumn(current, columnKey),
                         );
                       }}
                     >
@@ -2222,9 +2287,9 @@ export function PropertyManagementPopover({
                   <DropdownMenuItem
                     onSelect={(event) => {
                       event.preventDefault();
-                      onSortsChange?.(
+                      chooseSorts((current) =>
                         upsertDatabaseSort(
-                          sorts ?? [],
+                          current,
                           columnKey,
                           property.definition.name,
                           "asc",
@@ -2246,9 +2311,9 @@ export function PropertyManagementPopover({
                   <DropdownMenuItem
                     onSelect={(event) => {
                       event.preventDefault();
-                      onSortsChange?.(
+                      chooseSorts((current) =>
                         upsertDatabaseSort(
-                          sorts ?? [],
+                          current,
                           columnKey,
                           property.definition.name,
                           "desc",
@@ -2271,8 +2336,8 @@ export function PropertyManagementPopover({
                     <DropdownMenuItem
                       onSelect={(event) => {
                         event.preventDefault();
-                        onSortsChange?.(
-                          clearDatabaseSort(sorts ?? [], columnKey),
+                        chooseSorts((current) =>
+                          clearDatabaseSort(current, columnKey),
                         );
                       }}
                     >
@@ -4622,12 +4687,13 @@ function OptionValueEditor({
 
   async function setSelected(next: string | string[]) {
     setSelectedIds(Array.isArray(next) ? next : next ? [next] : []);
-    await setValue.mutateAsync({
+    const saved = setValue.mutateAsync({
       documentId,
       propertyId: property.definition.id,
       value: next,
     });
     if (property.definition.type !== "multi_select") onDone();
+    await saved;
   }
 
   async function addOption(name = optionQuery) {

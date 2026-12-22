@@ -2,16 +2,14 @@ import {
   createError,
   defineEventHandler,
   getRouterParam,
-  sendRedirect,
   setResponseHeaders,
 } from "h3";
 
 import {
   DESKTOP_RELEASE_CACHE_HEADERS,
-  getDesktopDownloadManifest,
   getDesktopReleaseError,
-  isDesktopUpdaterAsset,
-  type DesktopReleaseChannel,
+  isDesktopUpdateMetadataAsset,
+  legacyNoUpdateManifest,
 } from "../../../../lib/desktop-releases";
 import { publicApiError } from "../../../../lib/public-api-errors";
 
@@ -31,50 +29,30 @@ function safeAssetName(value: string | undefined): string {
   return asset;
 }
 
-function assetNameCandidates(assetName: string): string[] {
-  const candidates = [assetName];
-  if (/^Agent-Native-.+-mac\.zip\.blockmap$/i.test(assetName)) {
-    candidates.push(assetName.replace(/^Agent-Native-/i, "Agent.Native-"));
-  }
-  return candidates;
-}
-
-function parseUpdatePath(value: string | undefined): {
-  channel: DesktopReleaseChannel;
-  assetName: string;
-} {
+function parseUpdatePath(value: string | undefined): string {
   const segments = (value ?? "").split("/");
-  if (segments[0] === "nightly") {
-    return { channel: "nightly", assetName: segments.slice(1).join("/") };
-  }
-  return { channel: "production", assetName: value ?? "" };
+  return segments[0] === "nightly"
+    ? segments.slice(1).join("/")
+    : (value ?? "");
 }
 
 export default defineEventHandler(async (event) => {
   try {
-    const request = parseUpdatePath(getRouterParam(event, "asset"));
-    const assetName = safeAssetName(request.assetName);
-    if (!isDesktopUpdaterAsset(assetName)) {
-      throw createError({
-        statusCode: 404,
-        statusMessage: "Desktop update asset not found",
-      });
-    }
-
-    const manifest = await getDesktopDownloadManifest(request.channel);
-    const candidateNames = assetNameCandidates(assetName);
-    const asset = manifest.assets.find((item) =>
-      candidateNames.includes(item.name),
+    const assetName = safeAssetName(
+      parseUpdatePath(getRouterParam(event, "asset")),
     );
-    if (!asset) {
+    if (!isDesktopUpdateMetadataAsset(assetName)) {
       throw createError({
         statusCode: 404,
         statusMessage: "Desktop update asset not found",
       });
     }
 
-    setResponseHeaders(event, DESKTOP_RELEASE_CACHE_HEADERS);
-    return sendRedirect(event, asset.url, 302);
+    setResponseHeaders(event, {
+      ...DESKTOP_RELEASE_CACHE_HEADERS,
+      "content-type": "text/yaml; charset=utf-8",
+    });
+    return legacyNoUpdateManifest();
   } catch (error) {
     const e = getDesktopReleaseError(error);
     const statusCode = e.statusCode;

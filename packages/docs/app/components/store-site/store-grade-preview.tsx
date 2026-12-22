@@ -1,0 +1,667 @@
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+
+import { feedbackSummary, type Reports } from "./store-community-data";
+import {
+  development,
+  newSince,
+  releaseSummary,
+  type ProductDevelopment,
+} from "./store-development";
+import { ChangesLine, chartPeak, hasChanges } from "./store-development-chart";
+import { matchedTasks, type Trial } from "./store-fieldwork";
+import { guideScore } from "./store-file-results";
+import { Grade } from "./store-grade";
+import type { GradedProduct } from "./store-grade-table";
+import { Mark } from "./store-photo-report";
+import type { FeatureGrid } from "./store-photo-report-data";
+import { defaults, gradeColumns, type RankingRows } from "./store-scoring";
+
+// i18n-ignore: English comparison guides.
+const copy = {
+  can: "What {{app}} can do",
+  releases: "{{app}} had ",
+  noReleases: "We haven’t found a public release history for {{app}}.",
+  tooFewMonths:
+    "We could check too few months of {{app}}’s releases to grade them.",
+  noVersions:
+    "{{app}} has no numbered versions or dated release notes, so we can’t grade its releases.",
+  noMonth: "{{app}} hasn’t been out for a full month yet, so there’s no grade.",
+  changes:
+    "Changes to its public code each month, {{period}}, automated ones included. ",
+  scale: "The line uses one scale for every app here. ",
+  line: "It doesn’t affect the grade.",
+  oneLine: "The line doesn’t affect the grade.",
+  half: "Partial support or a mod counts as half.",
+  share:
+    "The score is the share that are positive, with mixed reports counting as half.",
+  noFeatures: "We haven’t checked enough of {{app}}’s features to grade them.",
+  noFiles: "There’s no grade until the file tests for {{app}} are finished.",
+  reference:
+    "We compare the others with {{app}}. Its own grade has to wait until we’ve tested the copies it saves.",
+  noTimes: "There’s no grade until the speed tests for {{app}} are finished.",
+  times: "How long each task took",
+  faster: "Lower is faster.",
+  fewReports: "There aren’t enough reports to grade yet.",
+  held: "We’re still checking how we sorted these reports, so there’s no grade yet.",
+  oneSource: "Every report comes from {{source}}.",
+  reports: "What people say about {{app}}",
+  overall: "How {{app}}’s overall grade adds up",
+  weight: "{{n}}% of the grade",
+  noOverall: "{{app}} gets an overall grade once it also has {{list}}.",
+  method: "How we grade",
+};
+const go: Partial<Record<string, string>> = {
+  Overall: copy.method,
+  Features: "See the features table",
+  Compatibility: "See the file tests",
+  Performance: "See the speed tests",
+  Development: "See active development",
+  "User feedback": "See what people say",
+};
+// By guide. Any other result shows its own label.
+const fileTests: Partial<Record<string, string>> = {
+  photoshop:
+    "{{passed}} of {{total}} sample PSDs looked the same or very close.",
+  figma: "{{passed}} of {{total}} sample .fig previews looked almost the same.",
+  "vs-code": "{{passed}} of {{total}} extensions we looked for were available.",
+};
+const feedbackColors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
+const feedbackLabels = ["positive", "mixed", "negative"];
+const muted = "text-[var(--b-text-secondary)]";
+const title = "m-0 mb-2 font-medium";
+const line = "m-0 text-sm " + muted;
+
+const about = (text: string, { name }: { name: string }) =>
+  text.replace("{{app}}", name);
+function list(items: string[]) {
+  return [items.slice(0, -1).join(", "), items.at(-1)]
+    .filter(Boolean)
+    .join(" and ");
+}
+
+// Only one panel is open at a time.
+let closeCurrent: (() => void) | undefined;
+
+/**
+ * A grade that links to its part of the page. A short hover or Tab shows the
+ * panel and a click goes there. On touch the first tap shows it and the second
+ * goes. The panel is always in the HTML. As a native popover it can't be cut
+ * off by a scrolling table, and nothing reaches it while it's closed.
+ */
+export function GradeLink({
+  name,
+  label,
+  href,
+  go,
+  panel,
+  side = "top",
+  className = "",
+  children,
+}: {
+  name: string;
+  label: string;
+  href: string;
+  go: string;
+  panel: ReactNode;
+  /** Where the panel opens when there's room. A table's goes below its row. */
+  side?: "top" | "bottom";
+  className?: string;
+  children: ReactNode;
+}) {
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  const anchor = useRef<HTMLAnchorElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const touch = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => {
+    const popover = box.current;
+    if (!open || !popover) return;
+    const place = () => {
+      const from = anchor.current?.getBoundingClientRect();
+      if (!from) return;
+      const above = from.top - popover.offsetHeight;
+      const edge = document.documentElement.clientWidth - 16;
+      const fits = {
+        top: above > 72,
+        bottom: from.bottom + popover.offsetHeight < innerHeight,
+      };
+      const up = side === "top" ? fits.top : !fits.bottom && fits.top;
+      popover.style.top = (up ? above : from.bottom) + "px";
+      popover.style.left =
+        Math.max(16, Math.min(from.left - 16, edge - popover.offsetWidth)) +
+        "px";
+    };
+    const close = () => setOpen(false);
+    const key = (event: KeyboardEvent) => event.key === "Escape" && close();
+    const press = ({ target }: PointerEvent) => {
+      const inside = [popover, anchor.current].some((el) =>
+        el?.contains(target as Node),
+      );
+      if (!inside) close();
+    };
+    closeCurrent?.();
+    closeCurrent = close;
+    popover.showPopover();
+    place();
+    document.addEventListener("keydown", key);
+    document.addEventListener("pointerdown", press);
+    addEventListener("scroll", place, true);
+    addEventListener("resize", place);
+    return () => {
+      if (closeCurrent === close) closeCurrent = undefined;
+      if (popover.isConnected) popover.hidePopover();
+      document.removeEventListener("keydown", key);
+      document.removeEventListener("pointerdown", press);
+      removeEventListener("scroll", place, true);
+      removeEventListener("resize", place);
+    };
+  }, [open, side]);
+  const later = (next: boolean) => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setOpen(next), 120);
+  };
+  const mouse = (next: boolean) => (event: React.PointerEvent) => {
+    if (event.pointerType === "mouse") later(next);
+  };
+  return (
+    <div
+      className="contents"
+      onPointerEnter={mouse(true)}
+      onPointerLeave={mouse(false)}
+    >
+      <a
+        ref={anchor}
+        href={href}
+        aria-expanded={open}
+        aria-controls={id}
+        className={"no-underline! " + className}
+        onPointerDown={(event) => {
+          touch.current = event.pointerType !== "mouse";
+        }}
+        onFocus={(event) => {
+          if (!touch.current && event.currentTarget.matches(":focus-visible"))
+            setOpen(true);
+        }}
+        onBlur={({ relatedTarget }) => {
+          if (!box.current?.contains(relatedTarget)) later(false);
+        }}
+        onClick={(event) => {
+          clearTimeout(timer.current);
+          if (touch.current && !open) {
+            event.preventDefault();
+            setOpen(true);
+          } else setOpen(false);
+          touch.current = false;
+        }}
+      >
+        <span className="sr-only">{name + " " + label + " "}</span>
+        {children}
+      </a>
+      <div
+        ref={box}
+        id={id}
+        popover="manual"
+        className="inset-auto m-0 w-[min(364px,calc(100vw-32px))] overflow-visible border-0 bg-transparent p-0 py-2 text-start"
+      >
+        <div className="rounded-lg border border-border bg-popover p-4 text-base font-normal leading-normal whitespace-normal text-popover-foreground shadow-xl">
+          {panel}
+          <a
+            href={href}
+            tabIndex={-1}
+            onClick={() => setOpen(false)}
+            className="mt-3 inline-block text-sm underline! underline-offset-4"
+          >
+            {go}
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FeaturePanel({
+  product,
+  products,
+  grid,
+}: {
+  product: GradedProduct;
+  products: GradedProduct[];
+  grid: FeatureGrid | undefined;
+}) {
+  const place = (item: GradedProduct | undefined) =>
+    grid && item
+      ? grid.apps.findIndex((app) => app === item.name || app === item.listed)
+      : -1;
+  const own = place(product);
+  if (!grid || own < 0)
+    return <p className={line}>{about(copy.noFeatures, product)}</p>;
+  // Beside the original, in the page's own order. The original stands alone.
+  const columns = products.flatMap((item) =>
+    item === product || !item.id ? (place(item) >= 0 ? [place(item)] : []) : [],
+  );
+  return (
+    <>
+      <p className={title}>{about(copy.can, product)}</p>
+      <table className={"my-0 w-full text-sm " + muted}>
+        <thead>
+          <tr>
+            <td />
+            {columns.map((i) => (
+              <th key={i} scope="col" className="w-10 pb-1.5">
+                <span className="flex justify-center [&_img]:size-5!">
+                  {products.find((item) => place(item) === i)?.icon}
+                </span>
+                <span className="sr-only">{grid.apps[i]}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {grid.rows.map((row) => (
+            <tr key={row.id}>
+              <th scope="row" className="py-1 text-start font-normal">
+                {row.name}
+              </th>
+              {columns.map((i) => (
+                <td key={i} className="py-1 text-center align-middle">
+                  <Mark status={row.values[i] ?? "unknown"} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className={line + " mt-2"}>{copy.half}</p>
+    </>
+  );
+}
+
+function DevelopmentPanel({
+  product,
+  products,
+}: {
+  product: GradedProduct;
+  products: GradedProduct[];
+}) {
+  const item = development(product.name) ?? development(product.listed);
+  if (!item) return <p className={line}>{about(copy.noReleases, product)}</p>;
+  const charted = hasChanges(item) ? item : undefined;
+  const charts = products
+    .flatMap(
+      ({ name, listed }) => development(name) ?? development(listed) ?? [],
+    )
+    .filter(hasChanges);
+  return (
+    <>
+      <p className={title}>{about(releaseLine(item), product)}</p>
+      {charted && (
+        <>
+          <div className="mt-3">
+            <ChangesLine item={charted} peak={chartPeak(charts)} alone />
+          </div>
+          <ol
+            aria-hidden
+            className={
+              "m-0 mt-1.5 flex list-none justify-between p-0 text-xs tabular-nums " +
+              muted
+            }
+          >
+            {charted.changes.commits.map((count, i) => (
+              <li key={charted.changes.labels[i]} className="text-center">
+                <span className="block text-[var(--b-text-primary)]">
+                  {count.toLocaleString("en-US")}
+                </span>
+                {charted.changes.labels[i]}
+              </li>
+            ))}
+          </ol>
+          <p className={line + " mt-2"}>
+            {copy.changes.replace("{{period}}", charted.changes.period)}
+            {charted.changes.scope ? charted.changes.scope + " " : ""}
+            {charts.length > 1 ? copy.scale + copy.line : copy.oneLine}
+          </p>
+        </>
+      )}
+    </>
+  );
+}
+function releaseLine(item: ProductDevelopment) {
+  const { counted, first, unversioned } = item.releases ?? {};
+  if (item.score !== null) return copy.releases + releaseSummary(item);
+  if (unversioned) return copy.noVersions;
+  if (!item.releases) return copy.noReleases;
+  return first && !counted ? copy.noMonth : copy.tooFewMonths;
+}
+
+/** Medians for the tasks this app and the original both ran. */
+function PerformancePanel({
+  product,
+  products,
+  trials,
+  taskLabels,
+}: {
+  product: GradedProduct;
+  products: GradedProduct[];
+  trials: readonly Trial[];
+  taskLabels: Record<string, string>;
+}) {
+  const timed = products.filter(({ name, listed }) =>
+    trials.some(({ runs }) =>
+      runs.some(({ app }) => app === name || app === listed),
+    ),
+  );
+  const original = timed.find(({ id }) => !id);
+  const other = timed.find((item) => item !== original);
+  const columns = timed.filter(
+    (item) =>
+      item === original || item === (product === original ? other : product),
+  );
+  const rows = trials.flatMap((trial) => {
+    const names = columns.flatMap(
+      ({ name, listed }) =>
+        trial.runs.find(({ app }) => app === name || app === listed)?.app ?? [],
+    );
+    return names.length === columns.length ? matchedTasks(names, trial) : [];
+  });
+  if (!timed.includes(product) || columns.length < 2 || !rows.length)
+    return <p className={line}>{about(copy.noTimes, product)}</p>;
+  return (
+    <>
+      <p className="m-0 font-medium">{copy.times}</p>
+      <p className={line + " mb-2"}>{copy.faster}</p>
+      <table className={"my-0 w-full text-sm tabular-nums " + muted}>
+        <thead>
+          <tr>
+            <td />
+            {columns.map(({ name, icon }) => (
+              <th key={name} scope="col" className="ps-3 pb-1.5">
+                <span className="flex justify-end [&_img]:size-5!">{icon}</span>
+                <span className="sr-only">{name}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ task, values }) => (
+            <tr key={task}>
+              <th scope="row" className="py-1 text-start font-normal">
+                {taskLabels[task] ?? task}
+              </th>
+              {values.map((ms, i) => (
+                <td
+                  key={columns[i]?.name}
+                  className="py-1 ps-3 text-end whitespace-nowrap"
+                >
+                  {shortTime(ms, Math.min(...values))}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}
+
+/** One unit per task, so its times are easy to compare. */
+function shortTime(ms: number, smallest: number) {
+  if (smallest >= 100) return (ms / 1000).toFixed(2) + " s";
+  return ms.toFixed(smallest >= 10 ? 0 : 1) + " ms";
+}
+
+function FeedbackPanel({
+  product,
+  graded,
+  reports,
+}: {
+  product: GradedProduct;
+  graded: boolean;
+  reports: Reports | undefined;
+}) {
+  if (!reports) return <p className={line}>{copy.fewReports}</p>;
+  const { counts, text, plus } = feedbackSummary(reports);
+  const sources = reports.sources
+    .map(({ label, counts }) => ({
+      label,
+      total: counts.reduce((sum, n) => sum + n, 0),
+    }))
+    .filter(({ total }) => total > 0)
+    .sort((a, b) => b.total - a.total);
+  const held =
+    sources.length > 0 && reports.sources.every((s) => s.graded === false);
+  return (
+    <>
+      <p className={title}>{about(copy.reports, product)}</p>
+      {counts && (
+        <div aria-hidden className="mt-3 mb-2 flex h-2 gap-0.5">
+          {counts.map(
+            (n, i) =>
+              n > 0 && (
+                <span
+                  key={i}
+                  className={"rounded-sm " + feedbackColors[i]}
+                  style={{ flex: n }}
+                />
+              ),
+          )}
+        </div>
+      )}
+      <div className="grid gap-1.5">
+        <p className={line}>
+          {text}
+          {counts &&
+            ": " + list(counts.map((n, i) => n + " " + feedbackLabels[i]))}
+          .
+        </p>
+        {sources[0] && (
+          <p className={line}>
+            {sources.length === 1
+              ? copy.oneSource.replace("{{source}}", sources[0].label)
+              : list(sources.map((s) => `${s.total} from ${s.label}`)) + "."}
+          </p>
+        )}
+        {plus && (
+          <p className={line}>{plus[0]?.toUpperCase() + plus.slice(1)}.</p>
+        )}
+        {graded ? (
+          <p className={line}>{copy.share}</p>
+        ) : (
+          <p className={line}>{held ? copy.held : copy.fewReports}</p>
+        )}
+      </div>
+    </>
+  );
+}
+
+type Graded = { label: string; value: number | null };
+
+function OverallPanel({
+  product,
+  graded,
+  grades,
+}: {
+  product: GradedProduct;
+  graded: boolean;
+  grades: Graded[];
+}) {
+  const missing = grades.filter(({ value }) => value === null);
+  if (!graded)
+    return (
+      <p className={line}>
+        {about(copy.noOverall, product).replace(
+          "{{list}}",
+          list(missing.map(({ label }) => label.toLowerCase())) +
+            (missing.length === 1 ? " graded" : " grades"),
+        )}
+      </p>
+    );
+  const weights = grades.map(({ label }) => weightOf[label] ?? 0);
+  const sum = weights.reduce((a, b) => a + b, 0);
+  return (
+    <>
+      <p className={title}>{about(copy.overall, product)}</p>
+      <table className={"my-0 w-full text-sm " + muted}>
+        <tbody>
+          {grades.map(({ label, value }, i) => (
+            <tr key={label}>
+              <th scope="row" className="py-1 text-start font-normal">
+                {label}
+              </th>
+              <td className="py-1 text-end">
+                {copy.weight.replace(
+                  "{{n}}",
+                  String(Math.round((100 * (weights[i] ?? 0)) / sum)),
+                )}
+              </td>
+              <td className="py-1 ps-3 text-end">
+                <Grade value={value} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}
+// Same order as the weights: features, files, speed, development, feedback.
+const weightOf: Partial<Record<string, number>> = Object.fromEntries(
+  [1, 2, 3, 5, 4].map((column, i) => [gradeColumns[column], defaults[i]]),
+);
+
+/**
+ * Every grade that applies to one product, in page order, each with its panel.
+ * One we don't have yet stays, and its panel says what's missing.
+ */
+export function gradePanels({
+  product,
+  products,
+  grid,
+  trials = [],
+  reports,
+  results,
+  taskLabels = {},
+}: {
+  product: GradedProduct;
+  products: GradedProduct[];
+  grid?: FeatureGrid | undefined;
+  trials?: readonly Trial[];
+  reports?: Reports | undefined;
+  results?: RankingRows | undefined;
+  /** Short names for long timed tasks. */
+  taskLabels?: Record<string, string> | undefined;
+}) {
+  // Development comes before user feedback here, unlike in the table.
+  const grades = [0, 1, 2, 4, 3].flatMap((i) => {
+    const cell = product.cells.at(i);
+    return cell && cell.applies !== false
+      ? [
+          {
+            label: gradeColumns.at(i + 1) ?? "",
+            value: cell.value ?? null,
+            href: cell.href,
+          },
+        ]
+      : [];
+  });
+  const row = results?.find(({ id }) => id === product.id);
+  const compatibility = row && guideScore(row).compatibility;
+  const panels: Record<string, ReactNode> = {
+    Features: (
+      <FeaturePanel product={product} products={products} grid={grid} />
+    ),
+    Compatibility: (
+      <p className={line}>
+        {compatibility?.total
+          ? (
+              fileTests[row?.slug ?? ""] ??
+              compatibility.label + ": {{passed}} of {{total}}."
+            )
+              .replace("{{passed}}", String(compatibility.passed))
+              .replace("{{total}}", String(compatibility.total))
+          : about(product.id ? copy.noFiles : copy.reference, product)}
+      </p>
+    ),
+    Performance: (
+      <PerformancePanel
+        product={product}
+        products={products}
+        trials={trials}
+        taskLabels={taskLabels}
+      />
+    ),
+    Development: <DevelopmentPanel product={product} products={products} />,
+  };
+  return [
+    {
+      label: gradeColumns.at(0) ?? "",
+      value: product.overall,
+      href: "#scoring",
+      go: go.Overall ?? "",
+      panel: (
+        <OverallPanel
+          product={product}
+          graded={product.overall !== null}
+          grades={grades}
+        />
+      ),
+    },
+    ...grades.map(({ label, value, href }) => {
+      // Nothing to jump to until the tests are on the page.
+      const untested =
+        value === null &&
+        (label === "Compatibility" || label === "Performance");
+      const target = untested ? "scoring" : href;
+      return {
+        label,
+        value,
+        href: "#" + target,
+        go: (target === "scoring" ? copy.method : go[label]) ?? "",
+        panel:
+          label === "User feedback" ? (
+            <FeedbackPanel
+              product={product}
+              graded={value !== null}
+              reports={reports}
+            />
+          ) : (
+            panels[label]
+          ),
+      };
+    }),
+  ];
+}
+
+/** Every grade for one app in a row, or three to a row on a phone. */
+export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
+  const item =
+    development(props.product.name) ?? development(props.product.listed);
+  const since = item && newSince(item);
+  // The table at the top of the page says what isn't graded yet.
+  const graded = gradePanels(props).filter(({ value }) => value !== null);
+  if (!graded.length && !since) return null;
+  return (
+    <div>
+      <div className="flex flex-wrap gap-x-9 gap-y-4">
+        {graded.map(({ label, value, ...rest }) => (
+          <GradeLink
+            key={label}
+            name={props.product.name}
+            label={label}
+            className="block rounded"
+            {...rest}
+          >
+            <span aria-hidden className={"block text-xs leading-5 " + muted}>
+              {label}
+            </span>
+            <span className="mt-0.5 flex min-h-7 items-center">
+              <Grade value={value} />
+            </span>
+          </GradeLink>
+        ))}
+      </div>
+      {since && <p className={line + " mt-2"}>{since}</p>}
+    </div>
+  );
+}

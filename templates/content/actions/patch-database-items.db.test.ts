@@ -337,10 +337,11 @@ describe("patch-database-items", () => {
       title: "Renamed",
       content: "Row body stays put",
     });
-    const comments = await getDb()
-      .select()
-      .from(schema.documentComments)
-      .where(eq(schema.documentComments.documentId, rows[0].documentId));
+    const { storedComments } =
+      await import("../server/lib/document-comment-mirror.test-fixture.js");
+    const comments = await storedComments(
+      ({ documentId }) => documentId === body?.id,
+    );
     expect(
       comments.map((comment: { content: string }) => comment.content),
     ).toEqual(["Keep me"]);

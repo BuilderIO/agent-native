@@ -6,11 +6,11 @@ import { cn } from "@/lib/utils";
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 
 const toastWidthClasses =
-  "group-[.toaster]:!w-fit group-[.toaster]:!min-w-[min(20rem,calc(100vw_-_2rem))] group-[.toaster]:!max-w-[var(--width)] group-[.toaster]:!gap-3 group-[.toaster]:!break-normal";
+  "group-[.an-sonner-toaster]:!w-fit group-[.an-sonner-toaster]:!min-w-[min(20rem,calc(100vw_-_2rem))] group-[.an-sonner-toaster]:!max-w-[var(--width)] group-[.an-sonner-toaster]:!gap-3 group-[.an-sonner-toaster]:!break-normal";
 const toastContentClasses =
-  "group-[.toast]:!min-w-0 group-[.toast]:!flex-1 group-[.toast]:!basis-auto group-[.toast]:break-words";
+  "group-[.an-sonner-toast]:!min-w-0 group-[.an-sonner-toast]:!flex-1 group-[.an-sonner-toast]:!basis-auto group-[.an-sonner-toast]:break-words";
 const toastButtonClasses =
-  "group-[.toast]:!shrink-0 group-[.toast]:!whitespace-nowrap";
+  "group-[.an-sonner-toast]:!shrink-0 group-[.an-sonner-toast]:!whitespace-nowrap";
 
 const Toaster = ({ className, toastOptions, ...props }: ToasterProps) => {
   const { theme = "system" } = useTheme();
@@ -20,7 +20,7 @@ const Toaster = ({ className, toastOptions, ...props }: ToasterProps) => {
     <Sonner
       theme={theme as ToasterProps["theme"]}
       className={cn(
-        "toaster group [--width:min(36rem,calc(100vw_-_2rem))]",
+        "an-sonner-toaster group [--width:min(36rem,calc(100vw_-_2rem))]",
         className,
       )}
       toastOptions={{
@@ -29,23 +29,25 @@ const Toaster = ({ className, toastOptions, ...props }: ToasterProps) => {
           ...classNames,
           toast: cn(
             toastWidthClasses,
-            "group toast group-[.toaster]:bg-card group-[.toaster]:text-foreground group-[.toaster]:border group-[.toaster]:border-border group-[.toaster]:shadow-lg group-[.toaster]:rounded-lg group-[.toaster]:text-[13px] group-[.toaster]:font-medium group-[.toaster]:px-4 group-[.toaster]:py-3",
+            "group an-sonner-toast group-[.an-sonner-toaster]:bg-card group-[.an-sonner-toaster]:text-foreground group-[.an-sonner-toaster]:border group-[.an-sonner-toaster]:border-border group-[.an-sonner-toaster]:shadow-lg group-[.an-sonner-toaster]:rounded-lg group-[.an-sonner-toaster]:text-[13px] group-[.an-sonner-toaster]:font-medium group-[.an-sonner-toaster]:px-4 group-[.an-sonner-toaster]:py-3",
             classNames?.toast,
           ),
-          title: cn("group-[.toast]:break-words", classNames?.title),
+          title: cn("group-[.an-sonner-toast]:break-words", classNames?.title),
           description: cn(
-            "group-[.toast]:break-words group-[.toast]:text-muted-foreground",
+            "group-[.an-sonner-toast]:break-words group-[.an-sonner-toast]:text-muted-foreground",
             classNames?.description,
           ),
           content: cn(toastContentClasses, classNames?.content),
           actionButton: cn(
             toastButtonClasses,
-            "group-[.toast]:!bg-transparent group-[.toast]:!text-[hsl(210,80%,65%)] group-[.toast]:!text-[13px] group-[.toast]:!font-bold group-[.toast]:!tracking-normal group-[.toast]:!px-0 group-[.toast]:!ms-4 group-[.toast]:hover:!text-[hsl(210,80%,75%)]",
+            // guard:allow-raw-color — Mail's existing toast link colors; this change only renames the group class.
+            "group-[.an-sonner-toast]:!bg-transparent group-[.an-sonner-toast]:!text-[hsl(210,80%,65%)] group-[.an-sonner-toast]:!text-[13px] group-[.an-sonner-toast]:!font-bold group-[.an-sonner-toast]:!tracking-normal group-[.an-sonner-toast]:!px-0 group-[.an-sonner-toast]:!ms-4 group-[.an-sonner-toast]:hover:!text-[hsl(210,80%,75%)]",
             classNames?.actionButton,
           ),
           cancelButton: cn(
             toastButtonClasses,
-            "group-[.toast]:!bg-transparent group-[.toast]:!text-[hsl(220,10%,50%)] group-[.toast]:!text-[13px] group-[.toast]:!font-bold group-[.toast]:!tracking-normal group-[.toast]:!px-0 group-[.toast]:!ms-4 group-[.toast]:hover:!text-[hsl(220,10%,70%)]",
+            // guard:allow-raw-color — Mail's existing toast link colors; this change only renames the group class.
+            "group-[.an-sonner-toast]:!bg-transparent group-[.an-sonner-toast]:!text-[hsl(220,10%,50%)] group-[.an-sonner-toast]:!text-[13px] group-[.an-sonner-toast]:!font-bold group-[.an-sonner-toast]:!tracking-normal group-[.an-sonner-toast]:!px-0 group-[.an-sonner-toast]:!ms-4 group-[.an-sonner-toast]:hover:!text-[hsl(220,10%,70%)]",
             classNames?.cancelButton,
           ),
         },

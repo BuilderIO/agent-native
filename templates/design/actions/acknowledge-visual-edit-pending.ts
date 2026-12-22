@@ -8,6 +8,10 @@ import "../server/db/index.js";
 import { assertVisualEditBoardDataSize } from "../server/lib/visual-edit-capability.js";
 import { withDesignSourceMutationTransaction } from "../server/source-workspace.js";
 import {
+  readTokenStore,
+  writeTokenStore,
+} from "../shared/design-token-store.js";
+import {
   parseHandoffRecords,
   sameHandoffRecordValue,
 } from "../shared/visual-edit-handoff.js";
@@ -153,12 +157,22 @@ export default defineAction({
             baseline && typeof baseline === "object" && !Array.isArray(baseline)
               ? { ...(baseline as Record<string, unknown>) }
               : {};
-          for (const tweak of acknowledgedTweaks)
-            nextBaseline[tweak.id] = tweak.value;
-          const nextData = JSON.stringify({
-            ...data,
-            tweakSourceBaseline: nextBaseline,
-          });
+          const store = readTokenStore(data);
+          const nextTokenBaseline = { ...store.baseline };
+          for (const tweak of acknowledgedTweaks) {
+            if (tweak.id in store.items) {
+              nextTokenBaseline[tweak.id] = String(tweak.value);
+            } else nextBaseline[tweak.id] = tweak.value;
+          }
+          const withBaseline = { ...data, tweakSourceBaseline: nextBaseline };
+          const nextData = JSON.stringify(
+            acknowledgedTweaks.some((tweak) => tweak.id in store.items)
+              ? writeTokenStore(withBaseline, {
+                  ...store,
+                  baseline: nextTokenBaseline,
+                })
+              : withBaseline,
+          );
           assertVisualEditBoardDataSize(nextData);
           const saved = await tx
             .update(schema.designs)

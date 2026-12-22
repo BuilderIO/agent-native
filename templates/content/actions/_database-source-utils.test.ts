@@ -21,7 +21,8 @@ import {
 import { BUILDER_CMS_UNPUBLISHED_CHANGES_KEY } from "./_builder-cms-unpublished-changes";
 import { resolveBuilderCmsWriteEffect } from "./_builder-cms-write-adapter";
 import {
-  assertBuilderCmsContinuationIdentity,
+  builderCmsContinuationIdentityProblem,
+  builderCmsContinuationNeedsRestart,
   buildBuilderLocalOutboundChangeSets,
   builderBodyChangeForLocalContent,
   builderBodyChangeForSourceSnapshotDocument,
@@ -107,6 +108,27 @@ describe("Builder body hydration failure evidence", () => {
     );
 
     expect(evidence.retryable).toBe(false);
+  });
+
+  it("retries a read Content's own database timed out on", () => {
+    const timeout = Object.assign(
+      new Error("DB connect timed out after 15000ms (connection terminated)"),
+      { name: "DbTimeoutError", code: "CONNECT_TIMEOUT" },
+    );
+
+    expect(builderBodyHydrationFailureEvidence(timeout)).toMatchObject({
+      reason: "transient_read_failure",
+      providerStatus: "database",
+      retryable: true,
+    });
+  });
+
+  it("keeps a body Content can't convert terminal", () => {
+    expect(
+      builderBodyHydrationFailureEvidence(
+        new Error("The body has a block Content can't read."),
+      ),
+    ).toMatchObject({ reason: "conversion_failed", retryable: false });
   });
 });
 
@@ -216,29 +238,121 @@ function item(id: string, title: string): ContentDatabaseItem {
 }
 
 describe("database source helpers", () => {
-  it("rejects saved continuation identity drift and cross-page overlap", () => {
-    expect(() =>
-      assertBuilderCmsContinuationIdentity({
+  it("finds saved continuation identity drift and cross-page overlap", () => {
+    expect(
+      builderCmsContinuationIdentityProblem({
         continueOffset: 1,
         activeReadSourceRowIds: ["entry-1", "entry-2"],
       }),
-    ).toThrow(/exceeds its saved provider offset/);
-    expect(() =>
-      assertBuilderCmsContinuationIdentity({
+    ).toMatch(/exceeds its saved provider offset/);
+    expect(
+      builderCmsContinuationIdentityProblem({
         continueOffset: 2,
         activeReadSourceRowIds: ["entry-1", "entry-2"],
         entries: [{ id: "entry-2" }, { id: "entry-3" }],
       }),
-    ).toThrow(/repeated an entry from an earlier page/);
+    ).toMatch(/repeated an entry from an earlier page/);
   });
 
   it("accepts a provider offset beyond the normalized source row count", () => {
-    expect(() =>
-      assertBuilderCmsContinuationIdentity({
+    expect(
+      builderCmsContinuationIdentityProblem({
         continueOffset: 2,
         activeReadSourceRowIds: ["entry-1"],
       }),
-    ).not.toThrow();
+    ).toBeNull();
+  });
+
+  it("restarts a continuation only when Builder's collection no longer matches it", () => {
+    const progress = {
+      requestedLimit: 10_000,
+      pageSize: 100,
+      startOffset: 100,
+      nextOffset: 100,
+      fetchedEntryCount: 100,
+      hasMore: false,
+      partial: false,
+      readMode: "builder-api" as const,
+    };
+    const failedRead = (errorCode?: string) => ({
+      state: "error" as const,
+      entries: [],
+      fetchedAt: "2026-12-04T16:45:25.952Z",
+      message: "Builder read failed.",
+      ...(errorCode ? { errorCode } : {}),
+      progress,
+    });
+    const continuation = {
+      continueOffset: 100,
+      activeReadSourceRowIds: ["entry-1"],
+      savedCollectionCount: 587,
+    };
+    expect(
+      builderCmsContinuationNeedsRestart({
+        ...continuation,
+        read: failedRead("builder_source_changed"),
+      }),
+    ).toBe(true);
+    expect(
+      builderCmsContinuationNeedsRestart({
+        ...continuation,
+        read: failedRead("builder_source_continuation_mismatch"),
+      }),
+    ).toBe(true);
+    expect(
+      builderCmsContinuationNeedsRestart({
+        ...continuation,
+        read: failedRead("builder_upstream_failed"),
+      }),
+    ).toBe(false);
+    expect(
+      builderCmsContinuationNeedsRestart({
+        ...continuation,
+        read: failedRead(),
+      }),
+    ).toBe(false);
+    expect(
+      builderCmsContinuationNeedsRestart({
+        ...continuation,
+        savedCollectionCount: undefined,
+        read: failedRead("builder_source_continuation_mismatch"),
+      }),
+    ).toBe(false);
+    expect(
+      builderCmsContinuationNeedsRestart({
+        ...continuation,
+        read: failedRead("builder_response_invalid"),
+      }),
+    ).toBe(false);
+    expect(
+      builderCmsContinuationNeedsRestart({
+        continueOffset: 0,
+        activeReadSourceRowIds: [],
+        savedCollectionCount: 587,
+        read: failedRead("builder_source_changed"),
+      }),
+    ).toBe(false);
+    expect(
+      builderCmsContinuationNeedsRestart({
+        ...continuation,
+        read: {
+          state: "live",
+          entries: [
+            {
+              id: "entry-1",
+              model: "blog-article",
+              title: "Repeated",
+              urlPath: "/blog/repeated",
+              updatedAt: "2026-12-04T16:45:25.952Z",
+              sourceValues: {},
+            },
+          ],
+          fetchedAt: "2026-12-04T16:45:25.952Z",
+          message: null,
+          progress,
+        },
+      }),
+    ).toBe(true);
   });
 
   it("page-scopes primary Builder rows without truncating secondary federation", () => {

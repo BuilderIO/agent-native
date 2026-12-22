@@ -62,7 +62,42 @@ function authorizationHeader(): string {
   return `Basic ${Buffer.from(`${apiKey}:`).toString("base64")}`;
 }
 
-async function getJson<T>(url: string, operation: string): Promise<T> {
+export function redactFailureText(text: string): string {
+  return text
+    .replace(/https?:\/\/\S+/g, "[url]")
+    .replace(/[^\s@]+@[^\s@]+/g, "[email]");
+}
+
+export function safeFailureCause(error: unknown): string {
+  const message = error instanceof Error ? error.message : String(error);
+  return redactFailureText(message.split("\n")[0]).slice(0, 300);
+}
+
+export function requestFailure(request: string, error: unknown): Error {
+  const cause = error instanceof Error ? error.cause : undefined;
+  const code =
+    cause &&
+    typeof cause === "object" &&
+    "code" in cause &&
+    typeof cause.code === "string" &&
+    /^[A-Z0-9_]+$/.test(cause.code)
+      ? ` (${cause.code})`
+      : "";
+  return new Error(`${request} failed: ${safeFailureCause(error)}${code}`, {
+    cause: error,
+  });
+}
+
+function mailosaurFailure(url: string, error: unknown): Error {
+  const { host, pathname } = new URL(url);
+  const path = pathname.replace(
+    /^\/api\/messages\/[^/]+$/,
+    "/api/messages/:id",
+  );
+  return requestFailure(`Mailosaur request GET ${host}${path}`, error);
+}
+
+async function getJson<T>(url: string): Promise<T> {
   let response: Response;
   try {
     response = await fetch(url, {
@@ -72,9 +107,8 @@ async function getJson<T>(url: string, operation: string): Promise<T> {
       },
       signal: AbortSignal.timeout(15_000),
     });
-  } catch (err) {
-    const detail = err instanceof Error ? err.message : String(err);
-    throw new Error(`mailosaur ${operation}: ${detail}`, { cause: err });
+  } catch (error) {
+    throw mailosaurFailure(url, error);
   }
   if (!response.ok) {
     const message = `Mailosaur API returned HTTP ${response.status}.`;
@@ -83,8 +117,14 @@ async function getJson<T>(url: string, operation: string): Promise<T> {
     }
     throw new Error(message);
   }
+  let text: string;
   try {
-    return (await response.json()) as T;
+    text = await response.text();
+  } catch (error) {
+    throw mailosaurFailure(url, error);
+  }
+  try {
+    return JSON.parse(text) as T;
   } catch {
     throw new Error("Mailosaur API returned invalid JSON.");
   }
@@ -116,7 +156,7 @@ async function listMessages(receivedAfter: number) {
   });
   const result = await getJson<
     MailosaurMessageList | MailosaurMessageSummary[]
-  >(`${MAILOSAUR_API}/messages?${params.toString()}`, "list messages");
+  >(`${MAILOSAUR_API}/messages?${params.toString()}`);
   return Array.isArray(result) ? result : (result.items ?? []);
 }
 
@@ -149,7 +189,6 @@ export async function waitForVerificationEmail(
     if (summary) {
       return getJson<MailosaurMessage>(
         `${MAILOSAUR_API}/messages/${encodeURIComponent(summary.id)}`,
-        "get message",
       );
     }
     await new Promise((resolve) => setTimeout(resolve, EMAIL_POLL_INTERVAL_MS));

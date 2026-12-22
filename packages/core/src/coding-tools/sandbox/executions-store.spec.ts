@@ -58,7 +58,7 @@ function baseInput(overrides: Record<string, unknown> = {}) {
 }
 
 beforeEach(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await pglite.exec(`
     CREATE TABLE organizations (id TEXT PRIMARY KEY, identity_authority TEXT, identity_id TEXT);
     CREATE TABLE org_members (org_id TEXT, email TEXT, role TEXT, federation_removal_pending_at BIGINT);
@@ -111,6 +111,62 @@ describe("sandbox executions store", () => {
       .run("not-json", row.id);
     const malformed = await getSandboxExecutionInternal(row.id);
     expect(malformed!.allowedActionNames).toEqual([]);
+  });
+
+  it("keeps an org-shared read policy and what the run read, and reads a damaged policy as the strictest", async () => {
+    const plain = await createSandboxExecution(baseInput());
+    expect(plain.credentialPolicy).toBeNull();
+    expect(plain.credentialUsesJson).toBeNull();
+
+    const row = await createSandboxExecution(
+      baseInput({
+        credentialPolicy: {
+          credentialScope: "org",
+          readsOnly: true,
+          orgCredentialsOnly: true,
+          bridgeTools: ["provider-api-request", "provider-api-request"],
+        },
+      }),
+    );
+    expect(row.credentialPolicy).toEqual({
+      credentialScope: "org",
+      readsOnly: true,
+      orgCredentialsOnly: true,
+      bridgeTools: ["provider-api-request"],
+    });
+
+    const use = {
+      kind: "stored" as const,
+      key: "GITHUB_TOKEN",
+      scope: "org",
+      scopeId: "org-1",
+    };
+    await claimSandboxExecution(row.id, "token-a", 90_000);
+    await finalizeSandboxExecution(row.id, "token-a", {
+      status: "succeeded",
+      stdout: "rows",
+      exitCode: 0,
+      credentialUses: [use],
+    });
+    expect(await getSandboxExecutionInternal(row.id)).toMatchObject({
+      credentialUsesJson: JSON.stringify([use]),
+    });
+
+    for (const damaged of ["not-json", '{"bridgeTools":[1]}', "{}"]) {
+      await pglite
+        .prepare(
+          "UPDATE sandbox_executions SET credential_policy = ? WHERE id = ?",
+        )
+        .run(damaged, row.id);
+      expect(await getSandboxExecutionInternal(row.id)).toMatchObject({
+        credentialPolicy: {
+          credentialScope: "org",
+          readsOnly: true,
+          orgCredentialsOnly: true,
+          bridgeTools: [],
+        },
+      });
+    }
   });
 
   it("scopes owner reads: another owner cannot see the row", async () => {

@@ -12,11 +12,23 @@ import * as React from "react";
 import { swappable } from "../../design-system/primitives.js";
 import { cn } from "../../utils.js";
 import { labelChildren } from "./button-label.js";
-import { partClassName } from "./part-class.js";
 import { splitProps } from "./props.js";
 
+export interface ButtonState extends BaseButton.State {
+  loading: boolean;
+}
+
 export interface ButtonProps
-  extends Omit<BaseButton.Props, "color">, ButtonOwnProps {}
+  extends
+    Omit<BaseButton.Props, "color" | "className" | "style" | "render">,
+    ButtonOwnProps {
+  className?: string | ((state: ButtonState) => string | undefined) | undefined;
+  style?:
+    | React.CSSProperties
+    | ((state: ButtonState) => React.CSSProperties | undefined)
+    | undefined;
+  render?: useRender.ComponentProps<"button", ButtonState>["render"];
+}
 
 export type IconButtonProps = ButtonProps;
 
@@ -40,18 +52,29 @@ export type IconButtonLinkProps = ButtonLinkProps;
 function createButton(part: "button" | "icon-button", displayName: string) {
   const component = React.forwardRef<HTMLButtonElement, ButtonProps>(
     (props, ref) => {
-      const [attributes, { className, disabled, ...rest }] = splitProps(
-        buttonProps,
-        props,
-      );
+      const [attributes, { className, style, render, disabled, ...rest }] =
+        splitProps(buttonProps, props);
       const loading = props.loading === true;
+      const state: ButtonState = {
+        disabled: disabled === true || loading,
+        loading,
+      };
       return (
         <BaseButton
           ref={ref}
           {...rest}
           {...attributes}
-          className={partClassName(part, className)}
-          disabled={disabled === true || loading}
+          className={cn(
+            part,
+            typeof className === "function" ? className(state) : className,
+          )}
+          style={typeof style === "function" ? style(state) : style}
+          render={
+            typeof render === "function"
+              ? (props) => render(props, state)
+              : render
+          }
+          disabled={state.disabled}
           aria-busy={loading || rest["aria-busy"]}
         >
           {part === "button" ? labelChildren(rest.children) : rest.children}

@@ -29,7 +29,31 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** The avatar with the props from the controls, showing its initials. */
-export const Playground: Story = {};
+export const Playground: Story = {
+  render: (args) => (
+    <div className="flex flex-wrap items-center gap-5 text-xs">
+      <span className="flex items-center gap-2">
+        <Avatar {...args}>
+          <AvatarImage
+            src={
+              new URL(
+                "../../../../../templates/assets/public/library-presets/prismatic-paper-cut/kirigami.webp",
+                import.meta.url,
+              ).href
+            }
+            alt="Aperture Lab"
+          />
+          <AvatarFallback>AL</AvatarFallback>
+        </Avatar>
+        Aperture Lab
+      </span>
+      <span className="flex items-center gap-2 text-fg-muted">
+        <Avatar {...args} />
+        Fallback
+      </span>
+    </div>
+  ),
+};
 
 /** Both variants in every color, then in high contrast. */
 export const Variants: Story = {

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "univer-highlight-duplicates",
+  "app": "univer",
+  "title": "Highlight duplicates",
+  "description": "Spot repeated values or rows and copy clean data to a new sheet.",
+  "summary": "Spot repeated values or rows and copy clean data to a new sheet.",
+  "base": "fbd23961232b6704a14c4ff91ab567f20d89023e",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Highlight repeated values or whole rows in the selection, ignoring case and extra spaces. Clear highlights with Escape. Copy unique rows or trim spaces on a new sheet with one undo."
+  }
+}

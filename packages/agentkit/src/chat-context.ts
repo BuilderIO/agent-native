@@ -21,6 +21,33 @@ export interface AgentKitMessageParts {
   context: string;
 }
 
+export interface AgentKitGuidedAnswer {
+  question: string;
+  answer: string;
+}
+
+export function readAgentKitGuidedAnswers(
+  value: unknown,
+): AgentKitGuidedAnswer[] | undefined {
+  if (!Array.isArray(value) || value.length === 0) return undefined;
+  const answers: AgentKitGuidedAnswer[] = [];
+  for (const entry of value) {
+    if (
+      !entry ||
+      typeof entry !== "object" ||
+      !("question" in entry) ||
+      typeof entry.question !== "string" ||
+      !entry.question.trim() ||
+      !("answer" in entry) ||
+      typeof entry.answer !== "string" ||
+      !entry.answer.trim()
+    )
+      return undefined;
+    answers.push({ question: entry.question, answer: entry.answer });
+  }
+  return answers;
+}
+
 export function appendAgentChatContextToMessage(
   message: string,
   context: string,

@@ -5,7 +5,11 @@ The default surface is static. A linked card uses native link navigation and nee
 ```tsx
 import { Card } from "@agent-native/toolkit/ui/base-ui/card";
 
-<Card render={<a href="/projects/research" />}>Research workspace</Card>;
+export function Example() {
+  return (
+    <Card render={<a href="/projects/research" />}>Research workspace</Card>
+  );
+}
 ```
 
 [Radix Themes · Card](https://www.radix-ui.com/themes/docs/components/card)

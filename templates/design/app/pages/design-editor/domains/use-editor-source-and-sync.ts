@@ -39,6 +39,7 @@ import {
   isOptedInDesignHistoryHotkey,
   isShowKeyboardShortcutsHotkey,
   useDesignHotkeys,
+  type UseDesignHotkeysProps,
 } from "@/hooks/useDesignHotkeys";
 import {
   DESIGN_IMPORT_FORMATS,
@@ -599,7 +600,7 @@ export function useEditorSourceAndSync({
         ?.connectionId ?? "")
     : "";
 
-  useDesignHotkeys({
+  const hotkeys = {
     enabled:
       !hostOwnsChrome &&
       !responsiveInteractActive &&
@@ -795,7 +796,8 @@ export function useEditorSourceAndSync({
     onToggleRulers:
       viewMode === "overview" ? () => toggleViewSetting("rulers") : undefined,
     onShowKeyboardShortcuts: handleToggleKeyboardShortcuts,
-  });
+  } satisfies UseDesignHotkeysProps;
+  useDesignHotkeys(hotkeys);
 
   useEffect(() => {
     clearAutoRetryTimer();
@@ -1594,9 +1596,6 @@ export function useEditorSourceAndSync({
   }, [selectedLayerTargets]);
   useEffect(() => {
     if (canvasBackground) return;
-    // A throwaway element, not the raw token: the token is space-separated
-    // HSL, which the colour parser rejects. After a frame, because next-themes
-    // sets the `dark` class in an ancestor effect React runs after this one.
     const frame = requestAnimationFrame(() => {
       const probe = document.createElement("span");
       probe.style.cssText =
@@ -1903,6 +1902,7 @@ export function useEditorSourceAndSync({
   }, [activeLocalhostConnectionResult?.connections, overviewScreens]);
 
   return {
+    hotkeys,
     frameToolDraws,
     setFrameToolDraws,
     handleFrameTool,

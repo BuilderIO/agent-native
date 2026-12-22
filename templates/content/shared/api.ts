@@ -5,6 +5,7 @@ import type { BlocksFieldIdentity } from "./blocks-field-identity";
 import type { BuilderBodyDiff } from "./builder-body-diff";
 import type { GitHubPullRequestsProblemCode } from "./github-pull-requests";
 import type {
+  GitHubSourceMode,
   GitHubSourceProblemCode,
   GitHubSourceSkipReason,
 } from "./github-source";
@@ -95,6 +96,12 @@ export interface DocumentSourceInfo {
   updatedAt?: string;
   /** For GitHub-linked pages, the file on GitHub. */
   url?: string;
+  writeMode?: "review";
+  syncState?: "conflicted" | "taking-file";
+  githubWriteBack?: {
+    pullRequest?: { number: number; url: string };
+    note?: { reason: "waiting" | "refused"; message: string; line?: number };
+  };
 }
 
 export type SyncState = "idle" | "linked" | "syncing" | "error" | "conflict";
@@ -743,6 +750,7 @@ export interface ContentDatabaseItem {
   sourceRecord?: ContentDatabaseSourceRow;
   canonicalKey?: string | null;
   sourceOverlays?: ContentDatabaseSourceOverlay[];
+  ambiguousSourceIds?: string[];
   rowRevision?: string;
   /**
    * Generation of each property, by property ID. It goes up on every change,
@@ -1197,6 +1205,7 @@ export interface ContentDatabaseSource {
     lastReadPartial?: boolean;
     lastReadHasMore?: boolean;
     lastReadNextOffset?: number;
+    activeReadStartedAt?: string;
     lastReadSuspiciousEmpty?: boolean;
     sourceFetchState?: "idle" | "fetching" | "error";
     allowDraftWrites?: boolean;
@@ -1224,7 +1233,7 @@ export interface ContentGitHubSourceStatus {
   branch: string;
   path: string;
   folderUrl: string;
-  mode: "view_only";
+  mode: GitHubSourceMode;
   /** The commit every row matches, once a sync has finished. */
   syncedCommitSha: string | null;
   syncedAt: string | null;
@@ -1755,6 +1764,7 @@ export interface SuggestSourceJoinKeyRequest {
 export interface SourceJoinSampleMatch {
   primaryRaw: string;
   secondaryRaw: string;
+  ambiguous?: boolean;
   normalized: string;
   matched: boolean;
 }
@@ -1780,6 +1790,7 @@ export interface RefreshContentDatabaseSourceRequest {
   sourceId?: string;
   fullRefresh?: boolean;
   finishBuilderPagination?: boolean;
+  builderContinuationRetry?: boolean;
   expectedBuilderContinuationOffset?: number;
 }
 
@@ -2142,6 +2153,7 @@ export interface ProcessBuilderBodyHydrationRequest {
   documentId?: string;
   limit?: number;
   retryFailed?: boolean;
+  retryTerminal?: boolean;
 }
 
 export interface ProcessBuilderBodyHydrationResponse {

@@ -11,7 +11,7 @@ export interface DesignSystemDefinition {
   /** Base UI primitives this design system draws its own way, by export name. */
   primitives?: DesignSystemPrimitiveOverrides | undefined;
   theme?: DesignSystemTheme;
-  /** `controls: "base-ui"` draws AgentKit's tooltips, icon buttons, dialogs, skeletons and spinners with Base UI parts. Absent, AgentKit is unchanged. */
+  /** Also use Base UI for shared host controls and notifications. AgentKit itself always uses Base UI. */
   agentKit?: DesignSystemAgentKit;
 }
 

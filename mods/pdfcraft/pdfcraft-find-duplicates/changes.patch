@@ -1,0 +1,250 @@
+diff --git a/crates/engine/src/commands.rs b/crates/engine/src/commands.rs
+index f41cbdc..4df686c 100644
+--- a/crates/engine/src/commands.rs
++++ b/crates/engine/src/commands.rs
+@@ -458,2 +458,3 @@ pub const COMMANDS: &[CommandSpec] = &[
+     c("page.replace", "Replace pages…", PAGES, None, Assembly, "replace"),
++    c("page.find_duplicates", "Find duplicate pages", PAGES, None, Document, "file-search"),
+     c("page.extract", "Extract pages…", PAGES, None, PageExtraction, "file-output"),
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index d5ff9df..2e18d0f 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -521,2 +521,3 @@ impl PdfCraftApp {
+             redact_props: None,
++            duplicates: None,
+             redact_search: RedactSearchDraft::default(),
+@@ -840,2 +841,3 @@ impl PdfCraftApp {
+         craft::quit::web::hold_leave(self.work_at_risk());
++        self.poll_duplicates(ctx);
+         self.poll_print();
+diff --git a/crates/ui-egui/src/commands.rs b/crates/ui-egui/src/commands.rs
+index 76729bd..1fa1aa6 100644
+--- a/crates/ui-egui/src/commands.rs
++++ b/crates/ui-egui/src/commands.rs
+@@ -695,2 +695,3 @@ impl PdfCraftApp {
+             "page.boxes" => self.open_page_boxes(ctx, false),
++            "page.find_duplicates" => self.find_duplicates(ctx),
+             "page.extract" => self.open_extract(ctx),
+diff --git a/crates/ui-egui/src/duplicates.rs b/crates/ui-egui/src/duplicates.rs
+new file mode 100644
+index 0000000..4019143
+--- /dev/null
++++ b/crates/ui-egui/src/duplicates.rs
+@@ -0,0 +1,177 @@
++use std::collections::{HashMap, HashSet, hash_map::DefaultHasher};
++use std::hash::Hasher;
++
++use craft::ui::buttons::Button;
++use craft::ui::contract::Show;
++use craft::ui::display::Text;
++use pdfcraft_engine::DocId;
++use pdfcraft_render::{PageRenderer, Pixels, RenderRequest, RequestKind};
++
++use crate::{PdfCraftApp, RightPanel};
++
++pub(crate) struct Search {
++    doc: DocId,
++    generation: u64,
++    scan: Option<Scan>,
++    copies: Vec<usize>,
++    originals: Vec<usize>,
++    skipped: usize,
++}
++
++struct Scan {
++    renderer: PageRenderer,
++    protected: HashSet<usize>,
++    seen: HashMap<(u32, u32, u64), usize>,
++    next: usize,
++}
++
++impl Search {
++    pub(crate) fn show(&self, ui: &mut egui::Ui, count: usize) -> bool {
++        if let Some(scan) = &self.scan {
++            let label = crate::i18n::fmt(tl!("Checking {n} of {total}"), &[("n", &(scan.next + 1).to_string()), ("total", &count.to_string())]);
++            Text::new(label).show(ui);
++            return Button::new(tl!("Cancel").to_owned()).show(ui).clicked();
++        }
++        if self.copies.is_empty() {
++            Text::new(tl!("No duplicates found")).show(ui);
++        } else {
++            Text::new(tl!("Review visual matches")).show(ui);
++            for (copy, original) in self.copies.iter().zip(&self.originals).take(3) {
++                let label = crate::i18n::fmt(tl!("Page {a} matches page {b}"), &[("a", &(copy + 1).to_string()), ("b", &(original + 1).to_string())]);
++                Text::new(label).show(ui);
++            }
++            if self.copies.len() > 3 {
++                Text::new(crate::i18n::fmt(tl!("And {n} more"), &[("n", &(self.copies.len() - 3).to_string())])).show(ui);
++            }
++        }
++        if self.skipped > 0 {
++            Text::new(crate::i18n::fmt(tl!("Pages skipped: {n}"), &[("n", &self.skipped.to_string())])).show(ui);
++        }
++        Button::new(tl!("Done").to_owned()).show(ui).clicked()
++    }
++}
++
++fn pixels(renderer: &mut PageRenderer, page: usize, scale: f32) -> Option<Pixels> {
++    let out = renderer.render(RenderRequest { page, kind: RequestKind::Pixels, tile: None, scale, tag: 0, preview: false });
++    (out.error.is_none() && out.warnings.is_empty() && !out.rgba.is_empty()).then_some(out.rgba)
++}
++
++impl PdfCraftApp {
++    pub(crate) fn find_duplicates(&mut self, ctx: &egui::Context) {
++        let Some((_, id)) = self.active_ids() else { return };
++        let Some(doc) = self.session.get(id) else { return };
++        let Some(config) = self.session.render_config(id) else { return };
++        let protected = doc
++            .info
++            .annotations
++            .iter()
++            .map(|a| a.page)
++            .chain(doc.info.links.iter().map(|link| link.page))
++            .chain(doc.form.iter().flat_map(|field| field.widgets.iter().filter_map(|w| w.page)))
++            .collect();
++        self.duplicates = Some(Search {
++            doc: id,
++            generation: doc.edit_generation(),
++            scan: Some(Scan { renderer: PageRenderer::new(doc.display.clone(), config.on_screen()), protected, seen: HashMap::new(), next: 0 }),
++            copies: Vec::new(),
++            originals: Vec::new(),
++            skipped: 0,
++        });
++        self.choose_right_panel(Some(RightPanel::Pages));
++        ctx.request_repaint();
++    }
++
++    pub(crate) fn poll_duplicates(&mut self, ctx: &egui::Context) {
++        let Some(mut search) = self.duplicates.take() else { return };
++        let Some((index, id)) = self.active_ids() else { return };
++        let Some(doc) = self.session.get(id) else { return };
++        if search.doc != id || self.right() != Some(RightPanel::Pages) || search.generation != doc.edit_generation() || self.modal_open() {
++            return;
++        }
++        let Some(scan) = &mut search.scan else {
++            if self.views[index].selected.items == search.copies || search.copies.is_empty() {
++                self.duplicates = Some(search);
++            }
++            return;
++        };
++        let page = scan.next;
++        let Some(info) = doc.info.pages.get(page) else { return };
++        let scale = 1024.0 / info.width.max(info.height).max(1.0);
++        if let Some(image) = (!scan.protected.contains(&page)).then(|| pixels(&mut scan.renderer, page, scale)).flatten() {
++            let mut hash = DefaultHasher::new();
++            hash.write(&image);
++            let key = (info.width.to_bits(), info.height.to_bits(), hash.finish());
++            let first = *scan.seen.entry(key).or_insert(page);
++            // Retain only page indices. A hash hit needs a second render and full pixel comparison.
++            if first != page {
++                match pixels(&mut scan.renderer, first, scale) {
++                    Some(original) if image == original => {
++                        search.copies.push(page);
++                        search.originals.push(first);
++                    }
++                    Some(_) => {}
++                    None => search.skipped += 1,
++                }
++            }
++        } else {
++            search.skipped += 1;
++        }
++        scan.next += 1;
++        if scan.next < doc.info.pages.len() {
++            ctx.request_repaint();
++        } else {
++            search.scan = None;
++            if let Some(&first) = search.copies.first() {
++                let view = &mut self.views[index];
++                view.go_to_page(first);
++                view.select_pages(&search.copies);
++                view.panel_followed = None;
++                if view.organize {
++                    view.open_organize();
++                }
++                if let Some(focus) = view.pages_focus_id {
++                    ctx.memory_mut(|m| m.request_focus(focus));
++                }
++            }
++        }
++        self.duplicates = Some(search);
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn finds_only_later_copies_and_supports_delete_and_undo() {
++        let ctx = egui::Context::default();
++        let mut app = PdfCraftApp::new(&ctx);
++        let pdf = app.session.create_from_text("Packet", "Invoice 41\u{c}Invoice 42\u{c}Invoice 41\u{c}Invoice 41").unwrap();
++        app.open_bytes(&ctx, "packet.pdf", None, pdf.to_vec()).unwrap();
++        let (index, id) = app.active_ids().unwrap();
++        app.views[index].select_pages(&[1]);
++        assert!(app.execute(&ctx, "page.find_duplicates"));
++        app.poll_duplicates(&ctx);
++        assert_eq!(app.views[index].target_pages(), [1]);
++        app.choose_right_panel(None);
++        app.poll_duplicates(&ctx);
++        assert!(app.duplicates.is_none());
++        assert_eq!(app.views[index].target_pages(), [1]);
++        assert!(app.execute(&ctx, "page.find_duplicates"));
++        for _ in 0..4 {
++            app.poll_duplicates(&ctx);
++        }
++        assert_eq!(app.views[index].target_pages(), [2, 3]);
++        assert!(app.execute(&ctx, "page.delete"));
++        app.confirm_delete_pages(&ctx);
++        assert_eq!(app.session.get(id).unwrap().info.pages.len(), 2);
++        assert!(app.execute(&ctx, "page.find_duplicates"));
++        app.poll_duplicates(&ctx);
++        app.poll_duplicates(&ctx);
++        assert!(app.duplicates.as_ref().unwrap().copies.is_empty());
++        assert!(app.execute(&ctx, "edit.undo"));
++        assert_eq!(app.session.get(id).unwrap().info.pages.len(), 4);
++        app.poll_duplicates(&ctx);
++        assert!(app.duplicates.is_none());
++    }
++}
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 8a35f51..c997582 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -52,2 +52,3 @@ pub use create_ui::Clip;
+ pub use sign_ui::{DigitalIdEntry, SignDraft, SignGraphic, SignStep};
++mod duplicates;
+ mod dialogs;
+@@ -744,2 +745,3 @@ pub struct PdfCraftApp {
+     pub redact_props: Option<RedactPrefs>,
++    duplicates: Option<duplicates::Search>,
+     pub redact_search: RedactSearchDraft,
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 45b2f02..4e4cc50 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -171,2 +171,3 @@ const PAGES: &[&str] = &[
+     SEP,
++    "page.find_duplicates",
+     "page.insert_blank",
+diff --git a/crates/ui-egui/src/panels/pages.rs b/crates/ui-egui/src/panels/pages.rs
+index 2d78361..3168fc2 100644
+--- a/crates/ui-egui/src/panels/pages.rs
++++ b/crates/ui-egui/src/panels/pages.rs
+@@ -37,2 +37,8 @@ pub(super) fn body(app: &mut PdfCraftApp, ui: &mut egui::Ui) -> PanelResult {
+ 
++    if let Some(search) = &app.duplicates {
++        if search.show(ui, count) {
++            app.duplicates = None;
++        }
++    }
++
+     let source = crate::canvas::pictures::DocPages::new(&app.session, id);
+@@ -101,2 +107,5 @@ pub(super) fn body(app: &mut PdfCraftApp, ui: &mut egui::Ui) -> PanelResult {
+         let menu = Menu::context(tl!("Pages"), &output.response).show(ui, |ui, _| {
++            if MenuItem::new(tl!("Find duplicate pages")).show(ui).ran {
++                result.command = Some("page.find_duplicates");
++            }
+             if MenuItem::new(tl!("Extract pages")).show(ui).ran {

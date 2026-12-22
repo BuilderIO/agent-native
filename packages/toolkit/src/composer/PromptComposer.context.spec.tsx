@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import { getByRole } from "@testing-library/react";
 import { waitFor } from "@testing-library/react";
 import type { Editor } from "@tiptap/core";
 import React, { act } from "react";
@@ -436,9 +437,9 @@ describe("controlled composer context", () => {
     const dialog = document.querySelector('[role="dialog"]')!;
     expect(dialog.textContent).toContain("Reference a document");
     expect(editor.textContent).toBe("");
-    const option = dialog.querySelector<HTMLButtonElement>(
-      '[role="radio"][value="brief"]',
-    )!;
+    const option = getByRole(dialog as HTMLElement, "radio", {
+      name: "Project brief",
+    });
     await act(async () => {
       option.click();
       await new Promise((resolve) => setTimeout(resolve, 0));
@@ -805,23 +806,22 @@ describe("controlled composer context", () => {
         '[data-agent-native-composer-popover="true"]',
       )!;
       expect(panel).not.toBeNull();
-      if (plusMenu) {
-        expect(panel.classList.contains("w-64")).toBe(true);
-        expect(panel.style.width).toBe("");
-      } else {
-        expect(panel.style.width).toBe("700px");
-      }
+      // oracle-change: Base UI applies width through the popup token and sizes context menus independently of editor width.
+      expect(panel.classList.contains("w-64")).toBe(plusMenu);
+      expect(panel.style.width).toBe("");
+      expect(panel.style.getPropertyValue("--popover-width")).toBe(
+        plusMenu ? "" : "700px",
+      );
       const observation = observations.find(({ target }) => target === frame)!;
       expect(observation).toBeDefined();
       for (const width of [324, 280, 700]) {
         bounds = { ...bounds, width };
         await act(async () => observation.resize());
-        if (plusMenu) {
-          expect(panel.style.width).toBe("");
-          expect(panel.classList.contains("w-64")).toBe(true);
-        } else {
-          expect(panel.style.width).toBe(`${width}px`);
-        }
+        expect(panel.style.width).toBe("");
+        expect(panel.classList.contains("w-64")).toBe(plusMenu);
+        expect(panel.style.getPropertyValue("--popover-width")).toBe(
+          plusMenu ? "" : `${width}px`,
+        );
         if (!plusMenu) {
           await act(
             async () => new Promise((resolve) => setTimeout(resolve, 0)),
@@ -838,9 +838,8 @@ describe("controlled composer context", () => {
         await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
         // oxlint-disable-next-line vitest/no-conditional-expect -- it.each shares this flow; only the @ and / panels use the popper
         expect(popperPosition(panel)).toEqual({ x: 120, y: 160 + 150 + 8 });
-        expect(panel.style.maxHeight).toContain(
-          "--radix-popover-content-available-height",
-        );
+        // oxlint-disable-next-line vitest/no-conditional-expect -- only mentions and slash commands track the floating popover height.
+        expect(panel.style.maxHeight).toContain("--available-height");
       } else {
         expect(panel.style.maxHeight).toBe("446px");
       }
@@ -1405,10 +1404,12 @@ describe("controlled composer context", () => {
     expect(editor.className).toContain(
       "max-h-[var(--agentkit-composer-editor-max-height,10rem)]",
     );
-    expect(send.className).toContain(
-      "size-[var(--agentkit-composer-primary-control-size,1.75rem)]",
+    expect(send.style.inlineSize).toBe(
+      "var(--agentkit-composer-primary-control-size, 1.75rem)",
     );
-    expect(send.className).not.toContain("h-7");
+    expect(send.style.blockSize).toBe(
+      "var(--agentkit-composer-primary-control-size, 1.75rem)",
+    );
   });
 
   it("bounds the attachment strip and keeps overflow scrollable", async () => {
@@ -1519,7 +1520,7 @@ describe("controlled composer context", () => {
         window.innerWidth = 324;
         window.dispatchEvent(new Event("resize"));
       });
-      expect(panel.style.width).toBe("292px");
+      expect(panel.style.getPropertyValue("--popover-width")).toBe("292px");
     } finally {
       window.innerWidth = previousWidth;
       measure.mockRestore();
@@ -1598,9 +1599,12 @@ describe("controlled composer context", () => {
       await pressEnter();
       expect(
         container.querySelector(
-          '[data-notice="context-submission"][role="alert"]',
+          '[data-notice="provider-status-unavailable"][role="alert"]',
         )?.textContent,
       ).toContain("agentChat.setup.providerStatusUnavailable");
+      expect(
+        container.querySelectorAll("[data-agent-composer-notice]"),
+      ).toHaveLength(1);
       expect(editor.textContent).toBe("Keep this question");
       expect(editor.getAttribute("contenteditable")).toBe("true");
       expect(onSubmit).not.toHaveBeenCalled();
@@ -1609,7 +1613,7 @@ describe("controlled composer context", () => {
       expect(onSubmit.mock.calls[0]?.[0]).toBe("Keep this question");
       expect(editor.textContent).toBe("");
       expect(
-        container.querySelector('[data-notice="context-submission"]'),
+        container.querySelector("[data-agent-composer-notice]"),
       ).toBeNull();
     },
   );
@@ -2195,7 +2199,7 @@ describe("controlled composer context", () => {
         expect(sendButton.disabled).toBe(false);
         expect(sendButton.getAttribute("aria-busy")).toBeNull();
         const statuses = Array.from(
-          container.querySelectorAll('[role="status"]'),
+          container.querySelectorAll('[role="status"], [role="alert"]'),
         ).filter((status) => status.textContent?.trim());
         expect(statuses).toHaveLength(1);
         expect(statuses[0]?.textContent).toContain(
@@ -2214,6 +2218,52 @@ describe("controlled composer context", () => {
       }
     },
   );
+
+  it("checks the host's readiness source before and while sending", async () => {
+    const source = {
+      statusUrl: "https://clips.example.test/_agent-native/agent-engine/status",
+      credentials: "include" as const,
+    };
+    const composerRef = React.createRef<TiptapComposerHandle>();
+    const onSubmit = vi.fn();
+    const useReadiness = vi.fn((..._args: unknown[]) => ({
+      state: "configured" as const,
+      missing: false,
+    }));
+    const fetchReadiness = vi.fn(async () => "configured" as const);
+    await act(async () =>
+      root.render(
+        <ComposerRuntimeAdaptersProvider
+          adapters={{
+            models: {
+              useAgentEngineConfigured: useReadiness,
+              fetchAgentEngineConfiguredState: fetchReadiness,
+            },
+          }}
+        >
+          <PromptComposer
+            composerRef={composerRef}
+            onSubmit={onSubmit}
+            showModelSelector={false}
+            requireAgentEngine
+            agentEngineSource={source}
+            includeDefaultSlashSkills={false}
+          />
+        </ComposerRuntimeAdaptersProvider>,
+      ),
+    );
+    await act(async () =>
+      expect(await composerRef.current?.submitWithText("Ready")).toBe(true),
+    );
+
+    expect(useReadiness).toHaveBeenLastCalledWith(true, { source });
+    expect(fetchReadiness).toHaveBeenCalledWith(true, {
+      fresh: false,
+      timeoutMs: 10_000,
+      source,
+    });
+    expect(onSubmit).toHaveBeenCalledOnce();
+  });
 
   it("resumes an unchanged draft after a blocked send becomes configured", async () => {
     const composerRef = React.createRef<TiptapComposerHandle>();

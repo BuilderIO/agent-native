@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import {
   angleFromDraggedEndpoint,
   gradientLineEndpoints,
+  gradientOverlayLocalPoint,
+  gradientStopHandlePoint,
   gradientStopPoints,
   stopPercentFromDraggedPoint,
 } from "./multi-screen/gradient-overlay-geometry";
@@ -87,6 +89,37 @@ describe("gradientStopPoints", () => {
     ]);
     expect(points[0].position).toBe(25);
     expect(points[1].position).toBe(75);
+  });
+});
+
+describe("canvas gradient handles", () => {
+  it("keeps both end stops away from the angle handles without moving their values", () => {
+    const angle = 35;
+    const stops = gradientStopPoints(angle, 200, 100, [
+      { position: 0 },
+      { position: 100 },
+    ]);
+    expect(stops).toHaveLength(2);
+    for (const stop of stops) {
+      const handle = gradientStopHandlePoint(stop, angle, 2);
+      expect(Math.hypot(handle.x - stop.x, handle.y - stop.y)).toBeCloseTo(28);
+      expect(stopPercentFromDraggedPoint(handle, angle, 200, 100)).toBeCloseTo(
+        stop.position,
+      );
+    }
+  });
+
+  it("maps scaled pointers back to the local gradient axis of a rotated frame", () => {
+    const local = gradientOverlayLocalPoint(
+      { x: 500 - 40, y: 300 + 100 },
+      { left: 400, top: 100, width: 200, height: 400 },
+      200,
+      100,
+      90,
+    );
+    expect(local.x).toBeCloseTo(150);
+    expect(local.y).toBeCloseTo(70);
+    expect(stopPercentFromDraggedPoint(local, 90, 200, 100)).toBeCloseTo(75);
   });
 });
 

@@ -671,7 +671,8 @@ async function turnIntoAutoLayout(
   await layerButton(page, name).click();
   await page.keyboard.press("Shift+A");
   const heading = page.getByRole("heading", {
-    name: "Auto layout",
+    // oracle-change: the Auto layout section merged into the Layout section
+    name: "Layout",
     exact: true,
   });
   await expect(heading).toBeVisible();
@@ -695,7 +696,8 @@ async function setFlowPosition(page: Page, name: string) {
 }
 
 async function setDimension(page: Page, axis: "W" | "H", value: number) {
-  const field = page.getByRole("textbox", {
+  // oracle-change: W and H are token fields with the combobox role
+  const field = page.getByRole("combobox", {
     name: new RegExp(`^${axis}(?: size in pixels)?$`),
   });
   await expect(field).toBeVisible();
@@ -705,12 +707,12 @@ async function setDimension(page: Page, axis: "W" | "H", value: number) {
 
 async function setSizingMode(page: Page, axis: "W" | "H", mode: string) {
   await waitForSelectionRouteToCommit(page);
-  const button = page.getByRole("button", {
-    name: new RegExp(`^${axis}(?: sizing mode —| \\d+(?:\\.\\d+)? )`),
-  });
-  await expect(button).toBeVisible();
-  await button.click();
-  await page.getByRole("menuitem", { name: mode, exact: true }).click();
+  const field = page.getByRole("combobox", { name: `${axis} size in pixels` });
+  await expect(field).toBeVisible();
+  await field.click();
+  // oracle-change: sizing modes are rows of the W/H token field list, not a separate menu
+  await page.getByRole("option", { name: mode, exact: true }).click();
+  await expect(page.getByRole("option")).toHaveCount(0);
 }
 
 async function waitForSelectionRouteToCommit(page: Page) {
@@ -795,31 +797,16 @@ test("a drawn empty Frame refreshes its inspector after auto layout", async ({
   );
   await page.setViewportSize({ width: 2800, height: 1600 });
   await gotoEditor(page, designId);
-  const existingFiles = new Set(
-    (await readDesign(page, designId)).files?.map((file) => file.id),
-  );
-
-  await pickFrameMode(page, "Page");
-  const start = await emptyBoardPoint(page);
-  await page.mouse.move(start.x, start.y);
-  await page.mouse.down();
-  await page.mouse.move(start.x + 190, start.y + 150, { steps: 12 });
-  await page.mouse.up();
-  let screenId = "";
-  await expect
-    .poll(async () => {
-      const added = (await readDesign(page, designId)).files?.find(
-        (file) =>
-          !existingFiles.has(file.id) && file.filename !== "__board__.html",
-      );
-      screenId = added?.id ?? "";
-      return screenId || null;
-    })
-    .not.toBeNull();
+  // oracle-change: the toolbar no longer draws Pages, so the Screen is the design's own
+  const screenId = (await readDesign(page, designId)).files?.find(
+    (file) => file.filename === "index.html",
+  )?.id;
+  if (!screenId) throw new Error("Fixture design has no Screen");
   await selectScreenLayer(page, screenId);
   await page.keyboard.press("Shift+A");
   const rootLayout = page
-    .getByRole("heading", { name: "Auto layout", exact: true })
+    // oracle-change: the Auto layout section merged into the Layout section
+    .getByRole("heading", { name: "Layout", exact: true })
     .locator("xpath=ancestor::section");
   await expect(rootLayout).toBeVisible();
   await rootLayout
@@ -882,7 +869,8 @@ test("a drawn empty Frame refreshes its inspector after auto layout", async ({
   expect(workspaceTag).toMatch(/flex-direction:\s*row/i);
   expect(live).toEqual({ display: "flex", flexDirection: "row" });
   await expect(
-    workspaceLayout.getByRole("textbox", { name: "Gap", exact: true }),
+    // oracle-change: Gap is a token field with the combobox role
+    workspaceLayout.getByRole("combobox", { name: "Gap", exact: true }),
   ).toBeVisible();
   await test.info().attach("auto-layout-selection-readback", {
     body: JSON.stringify({ designId, screenId, workspaceId, live }, null, 2),
@@ -926,7 +914,8 @@ test("sizing mode actions survive the selected layer route update", async ({
     "Route sizing frame",
     "Horizontal",
   );
-  const gap = layout.getByRole("textbox", { name: "Gap", exact: true });
+  // oracle-change: Gap is a token field with the combobox role
+  const gap = layout.getByRole("combobox", { name: "Gap", exact: true });
   await gap.fill("16");
   await gap.press("Enter");
   await waitForSelectionRouteToCommit(page);
@@ -956,15 +945,17 @@ test("sizing mode actions survive the selected layer route update", async ({
   await setSizingMode(page, "H", "Hug contents");
   await app.settled();
 
+  // oracle-change: W and H are token fields whose text shows the Fill or Hug mode
   await expect(
-    page.getByRole("button", { name: /^W \d+(?:\.\d+)? Fill$/ }),
-  ).toBeVisible();
+    page.getByRole("combobox", { name: "W size in pixels" }),
+  ).toHaveValue("Fill");
   await expect(
-    page.getByRole("button", { name: /^H \d+(?:\.\d+)? Hug$/ }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("menuitem", { name: "Hug contents" }),
-  ).toHaveCount(0);
+    page.getByRole("combobox", { name: "H size in pixels" }),
+  ).toHaveValue("Hug");
+  // oracle-change: the sizing list is a listbox of options, so the closed list has no Hug contents option
+  await expect(page.getByRole("option", { name: "Hug contents" })).toHaveCount(
+    0,
+  );
   const after = await app.savedNodes(designId);
   const style = styleOf(after.get(frameId));
   // oracle-change: Fill container in a column auto layout parent stretches across the cross axis (width auto, align-self stretch) instead of writing width 100%
@@ -1100,9 +1091,10 @@ test("Fill container on a horizontal auto-layout child takes the width its fixed
   await setSizingMode(app.page, "W", "Fill container");
   await app.settled();
 
+  // oracle-change: W is a token field whose text shows Fill; the 930 width is checked on the rendered rect below
   await expect(
-    app.page.getByRole("button", { name: /^W 930 Fill$/ }),
-  ).toBeVisible();
+    app.page.getByRole("combobox", { name: "W size in pixels" }),
+  ).toHaveValue("Fill");
   const after = await app.savedNodes(id);
   expect(styleOf(after.get("main"))).toEqual({
     ...styleOf(before.get("main")),

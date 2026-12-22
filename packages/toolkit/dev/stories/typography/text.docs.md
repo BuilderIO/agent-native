@@ -5,9 +5,13 @@ Choose the element according to its role in the document. Use `as="p"` for a par
 ```tsx
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 
-<Text as="p" textStyle="body">
-  Your recording is ready.
-</Text>;
+export function Example() {
+  return (
+    <Text as="p" textStyle="body">
+      Your recording is ready.
+    </Text>
+  );
+}
 ```
 
 [Radix Themes · Text](https://www.radix-ui.com/themes/docs/components/text)

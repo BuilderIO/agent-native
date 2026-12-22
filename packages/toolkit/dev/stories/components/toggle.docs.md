@@ -5,10 +5,16 @@ Bind `pressed` to the current selection so keyboard shortcuts and toolbar action
 ```tsx
 import { Toggle } from "@agent-native/toolkit/ui/base-ui/toggle";
 import { IconBold } from "@tabler/icons-react";
+import { useState } from "react";
 
-<Toggle aria-label="Bold" pressed={bold} onPressedChange={setBold}>
-  <IconBold aria-hidden />
-</Toggle>;
+export function ToggleExample() {
+  const [bold, setBold] = useState(false);
+  return (
+    <Toggle aria-label="Bold" pressed={bold} onPressedChange={setBold}>
+      <IconBold aria-hidden />
+    </Toggle>
+  );
+}
 ```
 
 [Base UI behavior and API](https://base-ui.com/react/components/toggle)

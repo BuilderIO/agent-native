@@ -166,6 +166,7 @@ export function renderSingleScreenCanvas({
     handleActiveRuntimeVerificationSnapshot,
     designFusionUrl,
     fusionAppStarting,
+    fusionRunReloadNonce,
     selectedCanvasSelector,
     selectedCanvasSelectorCandidates,
     others,
@@ -224,6 +225,8 @@ export function renderSingleScreenCanvas({
   } = editorEditCommands;
   const {
     responsiveInteractActive,
+    interactLocationEnabled,
+    interactRoutePathFor,
     interactZoom,
     interactPreviewSize,
     previewColorScheme,
@@ -342,13 +345,23 @@ export function renderSingleScreenCanvas({
         deviceFrame={deviceFrame}
         sourceType={activeCanvasSourceType}
         previewUrlOverride={
-          !activeScreenSnapshotOnly && activeCanvasSourceType === "localhost"
-            ? previewUrlAtLiveRoute(
-                activeScreenPreviewUrl ?? undefined,
-                liveRoutePathsByScreenIdRef.current[activeFile.id],
-              )
-            : undefined
+          activeScreenSnapshotOnly
+            ? undefined
+            : activeCanvasSourceType === "localhost"
+              ? previewUrlAtLiveRoute(
+                  activeScreenPreviewUrl ?? undefined,
+                  liveRoutePathsByScreenIdRef.current[activeFile.id],
+                )
+              : interactLocationEnabled &&
+                  responsiveInteractActive &&
+                  activeCanvasSourceType === "fusion"
+                ? previewUrlAtLiveRoute(
+                    activeScreenPreviewUrl ?? undefined,
+                    interactRoutePathFor(activeFile.id),
+                  )
+                : undefined
         }
+        reportRouteInInteract={interactLocationEnabled}
         previewUrlSourceKey={`${activeFile.id}:${activeScreenPreviewUrl ?? ""}`}
         bridgeUrl={activeScreenBridgeUrl}
         connectionId={
@@ -383,7 +396,9 @@ export function renderSingleScreenCanvas({
         }
         onRuntimeReload={handleActiveScreenRuntimeReload}
         previewColorScheme={previewColorScheme}
-        previewReloadNonce={screenReloadNonces[activeFile.id] ?? 0}
+        previewReloadNonce={
+          (screenReloadNonces[activeFile.id] ?? 0) + fusionRunReloadNonce
+        }
         onPreviewThemeStatus={handlePreviewThemeStatus}
         publicVisualEdit={!activeScreenSnapshotOnly && publicVisualEdit}
         externalSnapshotHtml={

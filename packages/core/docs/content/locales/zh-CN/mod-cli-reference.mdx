@@ -1,0 +1,107 @@
+---
+title: "Mod CLI 参考"
+description: "Mod CLI 管理源码工作副本、补丁栈和审查分支。本参考涵盖命令、标志、锁文件和退出代码。"
+---
+
+# Mod CLI 参考
+
+```bash
+npx an-mod --help
+npx an-mod find "paste table" --json
+```
+
+如果 CLI 支持自动选择应用，并且只有一个匹配的安装副本，可以在任意目录中运行以下命令。
+
+```bash
+npx an-mod search "paste table"
+npx an-mod add excalidraw-paste-table --plan
+```
+
+[快速入门](/docs/mod-cli/)
+
+## `an-mod <app> <mod>`
+
+```bash
+npx an-mod@latest t3-code simple-sidebar --plan
+npx an-mod@latest opencode opencode-diff-bookmarks
+```
+
+使用 `--plan` 预览更改，用 `--dir <parent>` 指定父目录，用 `--foreground` 等待应用退出。
+
+## 通用标志 {#flags}
+
+| 标志               | 含义                                                                                                                              |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `--help`           | 显示命令列表。运行 `help` 或省略命令效果相同。                                                                                    |
+| `--json`           | 返回包含 `protocolVersion` 和 `state` 的机器可读输出。每个命令都可用。                                                            |
+| `--repo <target>`  | 选择已安装的应用或 Git 工作副本。提供商店 ID 时，`add` 使用模组的目标应用。如果有多个匹配项，请用 `--dir` 指定 CLI 副本的父目录。 |
+| `--dir <parent>`   | 覆盖 `AGENT_NATIVE_APPS_DIR` 或默认的 `~/.agent-native/apps`。`install`、`open`、`shortcut` 以及接受 `--repo` 的命令都接受。      |
+| `--catalog <file>` | 为 `install`、`search`、`info`、`add` 或 `update` 使用本地索引。覆盖 `AGENT_NATIVE_MODS_CATALOG`。                                |
+
+## 应用与发现 {#apps}
+
+用 `list --apps` 查找 CLI 和 Desktop 已安装的应用。如果 ID 重复，请用 `--dir` 选择 CLI 文件夹，或指定 `desktop:excalidraw`。在 macOS 上，`open` 可以在 Desktop 默认配置中启动应用。请在 Desktop 中管理其模组。对于匹配的商店模组，`add` 会返回查看链接。
+
+| 命令                    | 行为                                                                                                                                               |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `install <app>`         | 克隆目录别名或 `owner/repo@ref`。ref 可省略。用 `--no-setup` 跳过自动设置，用 `--dock` 创建 macOS 启动器，用 `--desktop-base` 应用可用的桌面配方。 |
+| `open <app>`            | 启动已注册应用。用 `--foreground` 让它保持连接终端。                                                                                               |
+| `shortcut add <app>`    | 在 `~/Applications` 中创建一个 macOS 启动器。                                                                                                      |
+| `shortcut remove <app>` | 移除启动器并保留源码工作副本。                                                                                                                     |
+| `search`, `find`        | 搜索 ID、标题、摘要和应用。多词查询请加引号。                                                                                                      |
+| `skills install`        | 安装五项[智能体技能](/docs/skills/#skills)。 `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                 |
+| `info <ref>`            | 用 ID 或 source ID 查看商店条目。                                                                                                                  |
+
+发现过程先试实时索引，再试已验证的缓存，再试内置目录。获取未缓存的源码文件仍需要连接。
+
+## 栈命令 {#stack}
+
+| 命令                  | 行为                                                                           |
+| --------------------- | ------------------------------------------------------------------------------ |
+| `add <ref>...`        | 按顺序应用 1 到 100 个商店 ID、本地文件夹或 Git 引用。用 `--plan` 先查看步骤。 |
+| `list`, `status`      | 返回相同的分支、提交、工作副本和栈详情。                                       |
+| `resolve <operation>` | 在 `--verify` 和 `--commit` 中恰选一个。提交需要之前已验证的候选树。           |
+| `remove <id>...`      | 移除 1 到 100 个已安装 ID。请先移除依赖它的更改。                              |
+| `rollback`            | 在新提交中恢复上一次本地结果。                                                 |
+
+对于不在商店中的 mod，`add` 和 `info` 也接受 GitHub URL 或 `github:owner/repo/path[@ref]`。参见[从 GitHub URL 安装任意 mod](/docs/mod-cli-stack/#github)。
+
+## 编写 {#authoring}
+
+| 命令                                 | 行为                                                                        |
+| ------------------------------------ | --------------------------------------------------------------------------- |
+| `diff`                               | 打印已跟踪的补丁。`--base <ref>` 默认是 HEAD。                              |
+| `init <id>`                          | 从差异在 `.agent-native/mods/<id>` 下创建一个包。接受相同的 `--base` 选项。 |
+| `validate [dir]`                     | 检查本地包并返回其清单和摘要。目录默认是当前文件夹。                        |
+| `publish [dir] --to owner/repo/path` | 为所选文件夹或当前目录推送一个审查分支。用 `--dry-run` 预览而不推送。       |
+
+## 更新检查 {#updates}
+
+定时检查仅涵盖最近 30 天内打开过的 CLI 应用。通过 `open` 或 macOS 快捷方式启动时会记录 `lastOpenedAt`。用 `update --check` 检查包括闲置应用在内的所有应用，用 `updates status` 查看变化。检查不会调用 AI 或执行变基。
+
+`update --check` 把已注册应用与目录进行比较。调度器还会传入 `--scheduled` 以跳过未到期的运行。检查会跳过有未提交更改、忙碌或离线的目标，并且从不应用 mod。
+
+```bash
+npx an-mod update --check
+npx an-mod updates enable --weekly
+npx an-mod updates status
+npx an-mod updates disable
+```
+
+`updates enable` 使用已构建的 CLI 和已安装的 Node 运行时。请选择 `--daily`（默认）或 `--weekly`（周一）。用户任务通过 launchd、systemd 用户计时器或 Windows 任务计划程序在本地时间上午 10 点运行。
+
+## 锁文件与桌面版 {#lockfile}
+
+审查分支跟踪 `.agent-native/mods.lock.json`。它记录上游提交、仓库、源码树、有序基线补丁和每个 mod 的收据。每份收据包含 ID、来源、摘要、意图、检查以及是否需要修复。请结合补丁一起审查该文件。
+
+除非你在安装时请求 `--desktop-base`，否则 CLI 从普通上游开始。该选项应用目录中有序的基线补丁。它不会动 Agent-Native Desktop 的配置文件。仅主机条目请用 [Desktop](/apps/mods/)。源码更改请分享[固定的 Git 引用](/docs/mod-cli-publish/#share)，或在 Git 中审查该分支。
+
+## 退出代码 {#exit-codes}
+
+| 代码 | 下一步                                                         |
+| ---- | -------------------------------------------------------------- |
+| 0    | 命令成功。更改后请测试应用行为。                               |
+| 1    | 查看运行错误，例如失败的 Git 命令。                            |
+| 2    | 修正无效输入或查看策略拒绝。                                   |
+| 3    | 目标忙碌或已过期。等其他操作结束后再刷新状态并重新计划。       |
+| 4    | [修复候选](/docs/mod-cli-stack/#conflicts)，验证后再提交修复。 |

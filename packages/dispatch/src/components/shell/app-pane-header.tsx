@@ -1,4 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { AppStageBadge } from "@agent-native/toolkit/app/shared";
 import {
   Menu,
   MenuLinkItem,
@@ -67,7 +68,10 @@ export function AppPaneHeader({
         color={app.color}
         size="md"
       />
-      <span className="dispatch-pane-header__title">{app.name}</span>
+      <span className="flex min-w-0 flex-1 items-center gap-1.5">
+        <span className="dispatch-pane-header__title">{app.name}</span>
+        <AppStageBadge appId={app.id} />
+      </span>
       {href ? (
         <Menu>
           <MenuTrigger

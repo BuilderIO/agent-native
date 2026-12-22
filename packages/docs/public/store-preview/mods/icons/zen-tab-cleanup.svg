@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+  <linearGradient id="bg" x1=".2" x2=".74" y2="1"><stop offset="0%" stop-color="#ffe07a"/><stop offset="50%" stop-color="#ff9134"/><stop offset="100%" stop-color="#cf3a2a"/></linearGradient>
+  <linearGradient id="front" x2="0" y2="1"><stop offset="0%" stop-color="#ffdc83"/><stop offset="100%" stop-color="#ff9339"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <rect x="8" y="30" width="48" height="26" rx="6" fill="#943121"/>
+  <path fill="#712d35" d="M8 33L14 14Q15 11 18 11H46Q49 11 50 14L56 33Z"/>
+  <rect x="17" y="9" width="30" height="24" rx="4" fill="#65ceb9" transform="rotate(-8 32 32)"/>
+  <rect x="14" y="16" width="36" height="23" rx="4" fill="#ffc079" transform="rotate(6 32 32)"/>
+  <rect x="12" y="22" width="40" height="18" rx="4" fill="#fff9ed"/>
+  <path fill="none" d="M18 27H37" stroke="#fbb568" stroke-width="3"/>
+  <path fill="url(#front)" d="M8 32H23C23 42 41 42 41 32H56V47Q56 53 50 53H14Q8 53 8 47Z"/>
+  <rect x="24" y="43" width="16" height="5" rx="2.5" fill="#9c4026"/>
+  <rect x="25" y="43" width="14" height="2" rx="1" fill="#7a2928"/>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
+</svg>

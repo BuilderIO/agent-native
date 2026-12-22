@@ -77,7 +77,7 @@ test("ignores an earlier verification email for the same address", async () => {
   }
 });
 
-test("keeps the Mailosaur operation label when a request rejects", async () => {
+await test("keeps the Mailosaur operation label when a request rejects", async () => {
   const previousFetch = globalThis.fetch;
   const previousApiKey = process.env.MAILOSAUR_API_KEY;
   const previousServerId = process.env.MAILOSAUR_SERVER_ID;
@@ -99,7 +99,10 @@ test("keeps the Mailosaur operation label when a request rejects", async () => {
       waitForVerificationEmail(email, Date.now()),
       (error: unknown) => {
         const message = (error as Error).message;
-        assert.equal(message, "mailosaur list messages: fetch failed");
+        assert.equal(
+          message,
+          "Mailosaur request GET mailosaur.com/api/messages failed: fetch failed",
+        );
         assert.equal((error as Error).cause, rejection);
         return true;
       },
@@ -109,7 +112,10 @@ test("keeps the Mailosaur operation label when a request rejects", async () => {
       waitForVerificationEmail(email, Date.now()),
       (error: unknown) => {
         const message = (error as Error).message;
-        assert.equal(message, "mailosaur get message: fetch failed");
+        assert.equal(
+          message,
+          "Mailosaur request GET mailosaur.com/api/messages/:id failed: fetch failed",
+        );
         assert.equal((error as Error).cause, rejection);
         return true;
       },

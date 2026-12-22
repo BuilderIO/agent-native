@@ -1,3 +1,5 @@
+import { purple, purpleDark, violet, violetDark } from "@radix-ui/colors";
+
 import {
   FOUNDATIONS,
   TEXT_STYLE_DEFINITIONS,
@@ -90,6 +92,22 @@ export const LAYERS = {
 
 const px = (value: number) => `${value}px`;
 
+export const CANVAS_SELECTION_LIGHT_ROLES = {
+  "--canvas-component-line": purple.purple10,
+  "--canvas-instance-line": purple.purple9,
+  "--canvas-variant-line": violet.violet10,
+  "--canvas-component-label": purple.purple11,
+  "--canvas-variant-label": violet.violet11,
+} as const satisfies TokenMap;
+
+export const CANVAS_SELECTION_DARK_ROLES = {
+  "--canvas-component-line": purpleDark.purple10,
+  "--canvas-instance-line": purpleDark.purple9,
+  "--canvas-variant-line": violetDark.violet10,
+  "--canvas-component-label": purpleDark.purple11,
+  "--canvas-variant-label": violetDark.violet11,
+} as const satisfies TokenMap;
+
 export function staticPrimitives(): TokenMap {
   const tokens: TokenMap = {};
   SIZE_RAMP.forEach((value, index) => {
@@ -100,6 +118,9 @@ export function staticPrimitives(): TokenMap {
       `calc(${px(value)} * var(--radius-factor))`;
   });
   tokens["--radius-full"] = "9999px";
+  tokens["--canvas-component-badge"] = purple.purple10;
+  tokens["--canvas-instance-badge"] = purple.purple9;
+  tokens["--canvas-variant-badge"] = violet.violet10;
   for (const { step, size, lineHeight, letterSpacing } of TYPE_RAMP) {
     tokens[`--font-size-${step}`] = px(size);
     tokens[`--line-height-${step}`] = px(lineHeight);

@@ -1,6 +1,8 @@
 export {
+  DEFAULT_SEMANTIC_CHUNK_LIMIT,
   getSearchableResource,
   listSearchableResources,
+  MAX_SEMANTIC_CHUNK_LIMIT,
   registerSearchableResource,
   searchIndexMigration,
   unregisterSearchableResource,

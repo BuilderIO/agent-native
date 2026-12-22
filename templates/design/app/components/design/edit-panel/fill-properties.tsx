@@ -9,18 +9,18 @@ import {
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import {
+  EyeClosedIcon,
+  EyeOpenIcon,
+  MinusIcon,
+  PlusIcon,
+} from "@radix-ui/react-icons";
 import { parseCssColor, withCssColorOpacity } from "@shared/color-utils";
 import {
   gradientStopWithFillOpacity,
   readGradientFillOpacity,
 } from "@shared/gradient-opacity";
-import {
-  IconEye,
-  IconEyeOff,
-  IconMinus,
-  IconPlus,
-  IconWaveSine,
-} from "@tabler/icons-react";
+import { IconWaveSine } from "@tabler/icons-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { DEFAULT_SHAPE_FILL } from "../canvas-primitive-style";
@@ -86,6 +86,7 @@ import {
   useRowDragReorder,
 } from "./inspector-controls";
 import { authoredStyleValue } from "./interaction-state-helpers";
+import { hideLayoutGuideFromFills } from "./layout-guide";
 import { ColorInput, PanelSection } from "./panel-primitives";
 import { colorHasVisibleAlpha, cssColorOrFallback } from "./position-helpers";
 import { isMixedValue, isVectorShapeSelection } from "./selection-helpers";
@@ -184,9 +185,9 @@ export function shouldUseTextFill(
 }
 
 export function FillProperties({
-  element,
-  onStyleChange,
-  onStylesChange,
+  element: selectedElement,
+  onStyleChange: commitStyle,
+  onStylesChange: commitStyles,
   shaderContext,
   onRemoveShaderFill,
   breakpointOverrideContext,
@@ -218,6 +219,10 @@ export function FillProperties({
   capturedStyleTargets?: CapturedStyleTarget[];
   uploadScopeKey?: string;
 }) {
+  const { element, onStyleChange, onStylesChange } = useMemo(
+    () => hideLayoutGuideFromFills(selectedElement, commitStyle, commitStyles),
+    [selectedElement, commitStyle, commitStyles],
+  );
   const t = useT();
   const tokenSource = useDesignColorTokenSource();
   const commitImageFillPatch = (
@@ -707,12 +712,6 @@ export function FillProperties({
   return (
     <PanelSection
       title={t("editPanel.sections.fill")}
-      onEmptyTitleClick={
-        !hideAddFill && (onAddFill || !isTextFillElement || fillIsMixed)
-          ? addFill
-          : undefined
-      }
-      emptyTitleActionLabel={t("editPanel.labels.addFill")}
       actions={
         <>
           {!hideAddFill && (onAddFill || !isTextFillElement || fillIsMixed) ? (
@@ -720,7 +719,7 @@ export function FillProperties({
               label={t("editPanel.labels.addFill")}
               onClick={addFill}
             >
-              <IconPlus />
+              <PlusIcon />
             </SectionIconButton>
           ) : null}
         </>
@@ -740,7 +739,7 @@ export function FillProperties({
           }
         </Text>
       ) : hasVisibleFill ? (
-        <div className="space-y-2">
+        <div className="flex flex-col gap-2">
           {nativeFillRows.map((instance, index) => {
             const definition = nativeFill.definitions.find(
               (item) =>
@@ -841,7 +840,7 @@ export function FillProperties({
                       })
                     }
                   >
-                    {instance.enabled ? <IconEye /> : <IconEyeOff />}
+                    {instance.enabled ? <EyeOpenIcon /> : <EyeClosedIcon />}
                   </SectionIconButton>
                   <SectionIconButton
                     label={t("editPanel.labels.removeLayer")}
@@ -853,7 +852,7 @@ export function FillProperties({
                       })
                     }
                   >
-                    <IconMinus />
+                    <MinusIcon />
                   </SectionIconButton>
                 </div>
                 <InspectorControlPopoverContent
@@ -907,7 +906,7 @@ export function FillProperties({
                 label={t("editPanel.labels.removeLayer")}
                 onClick={onRemoveShaderFill}
               >
-                <IconMinus />
+                <MinusIcon />
               </SectionIconButton>
             </div>
           ) : null}
@@ -1024,7 +1023,7 @@ export function FillProperties({
                 onClick={handleFillVisibilityToggle}
                 activateOnPointerDown
               >
-                {isHidden ? <IconEyeOff /> : <IconEye />}
+                {isHidden ? <EyeClosedIcon /> : <EyeOpenIcon />}
               </SectionIconButton>
               <SectionIconButton
                 label={t("editPanel.labels.removeLayer")}
@@ -1036,7 +1035,7 @@ export function FillProperties({
                   );
                 }}
               >
-                <IconMinus />
+                <MinusIcon />
               </SectionIconButton>
               {!isVectorFillElement && !isTextFillElement ? (
                 <div className="absolute inset-y-0 end-14 z-10 flex w-2 items-center justify-center">
@@ -1496,13 +1495,13 @@ export function FillProperties({
                       onClick={() => setLayerHidden(!hidden)}
                       activateOnPointerDown
                     >
-                      {hidden ? <IconEyeOff /> : <IconEye />}
+                      {hidden ? <EyeClosedIcon /> : <EyeOpenIcon />}
                     </SectionIconButton>
                     <SectionIconButton
                       label={t("editPanel.labels.removeLayer")}
                       onClick={() => removeLayer()}
                     >
-                      <IconMinus />
+                      <MinusIcon />
                     </SectionIconButton>
                   </div>
                 );

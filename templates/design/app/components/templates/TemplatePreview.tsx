@@ -1,4 +1,4 @@
-import { IconTemplate } from "@tabler/icons-react";
+import { LayoutIcon } from "@radix-ui/react-icons";
 import { lazy, Suspense, useMemo, type ComponentProps } from "react";
 
 import { cn } from "@/lib/utils";
@@ -28,7 +28,7 @@ export function TemplatePreview(
               props.className,
             )}
           >
-            <IconTemplate className="text-fg-subtle" />
+            <LayoutIcon className="text-fg-subtle" />
           </div>
         }
       >

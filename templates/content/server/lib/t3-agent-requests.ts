@@ -17,6 +17,7 @@ import { addCommentWithGuard } from "../../actions/add-comment.js";
 import { getDb, schema } from "../db/index.js";
 import { readCommentAiSource } from "./comment-ai.js";
 import { T3_CODE_SUBMISSION_SOURCE } from "./comment-submission-source.js";
+import type { DocumentCommentRow } from "./document-comment-store.js";
 import { firstRow } from "./first-row.js";
 
 export type T3AgentRequestRow = typeof schema.t3AgentRequests.$inferSelect;
@@ -173,7 +174,7 @@ function commentAuthor(comment: {
 
 function backgroundAuthor(
   comment: Pick<
-    typeof schema.documentComments.$inferSelect,
+    DocumentCommentRow,
     | "authorName"
     | "authorEmail"
     | "actorKind"
@@ -582,6 +583,11 @@ function threadLinkFrom(value: unknown): string | null {
   return typeof link === "string" && link ? link : null;
 }
 
+function runIdFrom(value: unknown): string | null {
+  const runId = field(value, "runId");
+  return typeof runId === "string" && runId ? runId : null;
+}
+
 async function moveTags(
   row: T3AgentRequestRow,
   moved: { baseRunOrdinal: number; t3RunId: string | null },
@@ -681,6 +687,7 @@ async function startRequest(
       t3ThreadId,
       t3ThreadTitle: threadTitle,
       t3ThreadLink: threadLinkFrom(launched),
+      t3RunId: runIdFrom(launched),
       baseRunOrdinal: 0,
       model: agent.model,
       error: null,

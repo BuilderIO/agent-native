@@ -165,7 +165,7 @@ describe("AgentActivityItem replay privacy", () => {
           expect(error?.hasAttribute("title")).toBe(false);
           expect(
             container.querySelector(
-              ".agentkit-activity-row .agentkit-disclosure-icon-slot > svg",
+              ".agentkit-activity-row .conversation-activity-icon > svg",
             )?.classList,
           ).toContain("tabler-icon-alert-triangle");
         } else {
@@ -2204,13 +2204,7 @@ describe("AgentKitChat interactions", () => {
       );
       expect(moreActions).toHaveLength(3);
       await act(async () => {
-        moreActions[0]?.dispatchEvent(
-          new PointerEvent("pointerdown", {
-            bubbles: true,
-            button: 0,
-            pointerType: "mouse",
-          }),
-        );
+        moreActions[0]?.click();
         await Promise.resolve();
       });
       expect(
@@ -2225,13 +2219,7 @@ describe("AgentKitChat interactions", () => {
         await Promise.resolve();
       });
       await act(async () => {
-        moreActions[1]?.dispatchEvent(
-          new PointerEvent("pointerdown", {
-            bubbles: true,
-            button: 0,
-            pointerType: "mouse",
-          }),
-        );
+        moreActions[1]?.click();
         await Promise.resolve();
       });
       await act(async () => {

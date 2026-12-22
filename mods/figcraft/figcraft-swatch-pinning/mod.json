@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "figcraft-swatch-pinning",
+  "app": "figcraft",
+  "title": "Pinned Swatches",
+  "description": "Right-click a swatch to pin or unpin it. Pinned colors come first in every file.",
+  "summary": "Pin favorite color swatches in the color picker and reuse them across files.",
+  "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Use one color picker grid. Put pinned swatches first across files and reloads. Right-click to pin or unpin, click to apply, and Shift+click a pin to move it first."
+  }
+}

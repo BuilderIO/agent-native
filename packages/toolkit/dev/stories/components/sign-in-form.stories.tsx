@@ -2,12 +2,17 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import { Link } from "../../../src/ui/base-ui/link.js";
-import { SignInForm } from "../../../src/ui/base-ui/sign-in-form.js";
+import {
+  SignInForm,
+  type SignInFormProps,
+} from "../../../src/ui/base-ui/sign-in-form.js";
 import guide from "./sign-in-form.docs.md?raw";
+
+const EmailSignInForm: React.ComponentType<SignInFormProps> = SignInForm;
 
 const meta = {
   title: "Patterns/Sign In Form",
-  component: SignInForm,
+  component: EmailSignInForm,
   parameters: {
     layout: "centered",
     docs: { description: { component: guide } },
@@ -31,7 +36,7 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof SignInForm>;
+} satisfies Meta<SignInFormProps>;
 
 export default meta;
 

@@ -5,8 +5,10 @@ import {
   CommentPeek,
   CommentPeekAuthor,
   CommentPeekAvatar,
+  CommentPeekAvatars,
   CommentPeekBody,
   CommentPeekHeader,
+  CommentPeekMeta,
   CommentPeekTime,
 } from "../../../src/ui/base-ui/comment-peek.js";
 import {
@@ -26,25 +28,40 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** The first comment of a thread, placed beside its pin by the owner. */
+const AUTHORS = ["Shawn McClelland", "Tiana Rego"];
+
+/** On hover the pin's own frame grows up and to the right into the card. */
 export const Default: Story = {
   render: (args) => (
-    <div style={{ display: "grid", gap: 4, justifyItems: "start" }}>
+    <div style={{ position: "relative", paddingBlockStart: 120 }}>
       <CommentPin aria-label="Comment" aria-describedby="peek-story">
-        <CommentPinAvatar>
-          <ReviewAuthorAvatar name="Shawn McClelland" size={24} decorative />
-        </CommentPinAvatar>
+        {AUTHORS.map((name) => (
+          <CommentPinAvatar key={name}>
+            <ReviewAuthorAvatar name={name} size={24} decorative />
+          </CommentPinAvatar>
+        ))}
       </CommentPin>
-      <CommentPeek {...args} id="peek-story">
-        <CommentPeekHeader>
-          <CommentPeekAvatar>
-            <ReviewAuthorAvatar name="Shawn McClelland" size={24} decorative />
-          </CommentPeekAvatar>
-          <CommentPeekAuthor>Shawn McClelland</CommentPeekAuthor>
-          <CommentPeekTime>4 min. ago</CommentPeekTime>
-        </CommentPeekHeader>
-        <CommentPeekBody>This is another comment</CommentPeekBody>
-      </CommentPeek>
+      <div style={{ position: "absolute", left: 0, bottom: 0 }}>
+        <CommentPeek
+          {...args}
+          id="peek-story"
+          pinSize={{ width: 48, height: 28 }}
+        >
+          <CommentPeekAvatars>
+            {AUTHORS.map((name) => (
+              <CommentPeekAvatar key={name}>
+                <ReviewAuthorAvatar name={name} size={24} decorative />
+              </CommentPeekAvatar>
+            ))}
+          </CommentPeekAvatars>
+          <CommentPeekHeader>
+            <CommentPeekAuthor>Shawn McClelland</CommentPeekAuthor>
+            <CommentPeekTime>4 min. ago</CommentPeekTime>
+          </CommentPeekHeader>
+          <CommentPeekBody>This is another comment</CommentPeekBody>
+          <CommentPeekMeta>1 reply</CommentPeekMeta>
+        </CommentPeek>
+      </div>
     </div>
   ),
 };

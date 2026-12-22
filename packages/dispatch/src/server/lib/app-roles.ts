@@ -19,7 +19,7 @@ let dispatchAccess: AppRoles<"admin", "administer"> | undefined;
 
 function getDispatchAccess(): AppRoles<"admin", "administer"> {
   return (dispatchAccess ??= defineAppRoles(dispatchAccessDescriptor, {
-    allowOrgAdmins: true,
+    allowOrgAdmins: dispatchAccessDescriptor.orgAdminsHaveAccess,
   }));
 }
 

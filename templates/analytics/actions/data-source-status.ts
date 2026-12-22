@@ -1,6 +1,7 @@
 import { defineAction } from "@agent-native/core/action";
 import {
   getWorkspaceConnectionProvider,
+  isOwnerBoundOAuthProvider,
   listWorkspaceConnectionProvidersForTemplate,
 } from "@agent-native/core/connections";
 import { buildDeepLink } from "@agent-native/core/server";
@@ -31,11 +32,10 @@ const DATA_SOURCES_SETUP_LINK = buildDeepLink({
   view: "data-sources",
   to: "/data-sources",
 });
-// dbt's org token and environment ID are saved on the Semantic Layer page.
 const DBT_SETUP_LINK = buildDeepLink({
   app: APP_ID,
-  view: "semantic-layer",
-  to: "/semantic-layer",
+  view: "settings",
+  to: "/settings/integrations/dbt",
 });
 
 function dataSourceSetupLink(provider: string): string {
@@ -140,11 +140,11 @@ function workspaceConnectionsForProviderStatus(
   connections: SerializedWorkspaceConnection[],
   userEmail: string,
 ): SerializedWorkspaceConnection[] {
-  if (providerId !== "bigquery") return connections;
+  if (!isOwnerBoundOAuthProvider(providerId)) return connections;
   const ownerEmail = userEmail.trim().toLowerCase();
   return connections.filter(
     (connection) =>
-      connection.provider !== "bigquery" ||
+      connection.provider !== providerId ||
       connection.config?.credentialMode !== "oauth" ||
       connection.ownerEmail?.trim().toLowerCase() === ownerEmail,
   );
