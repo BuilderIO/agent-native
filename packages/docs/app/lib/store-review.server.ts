@@ -1,4 +1,6 @@
 import {
+  alternativesGuide,
+  outsideApp,
   reviewFor,
   reviewOriginal,
   reviews,
@@ -121,6 +123,14 @@ export function reviewReport(review: AppGuide) {
           ? { name: other.name + " review", path: other.path, icon }
           : { name: app.name, path: "/apps/store/" + app.id + "/", icon };
       }),
+    // These links stay on this site, so an app outside the Store needs a review.
+    ...(alternativesGuide(guide.slug)?.outside ?? []).flatMap((app) => {
+      const other = app.id === review.id ? undefined : reviewFor(app.id);
+      const icon = "/store-preview/icons/" + app.icon;
+      return other
+        ? [{ name: other.name + " review", path: other.path, icon }]
+        : [];
+    }),
   ];
   return {
     review,
@@ -129,7 +139,9 @@ export function reviewReport(review: AppGuide) {
     grid: pair,
     trials,
     feedback: [
-      ...(review.features ? [] : (review.reports ?? []).map(ownReports)),
+      ...(review.features || review.table
+        ? []
+        : (review.reports ?? []).map(ownReports)),
       ...(fieldwork?.feedback ?? []),
     ],
     speeds,
@@ -144,6 +156,7 @@ export function buildReviewPages(
   return reviews.map((review) => {
     const canonical = new URL(review.path, siteUrl);
     const original = reviewOriginal(review);
+    const outside = outsideApp(review.name);
     const {
       score: row,
       grid,
@@ -253,7 +266,9 @@ export function buildReviewPages(
           `[${label}](${new URL(href, canonical).href})`,
         ],
       ),
-      "[Get " + review.name + "](/apps/store/" + review.id + "/)",
+      outside
+        ? `[${outside.action}](${outside.href})`
+        : "[Get " + review.name + "](/apps/store/" + review.id + "/)",
       "## " + reviewCopy.related,
       ...related.map(
         ({ name, path }) => `- [${name}](${new URL(path, canonical).href})`,

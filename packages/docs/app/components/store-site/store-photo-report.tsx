@@ -240,7 +240,7 @@ export function FeatureReport({
                   );
                   const pair = slug === "figma" || slug === "photoshop";
                   const listed = app ?? outsideApp(name);
-                  const review = reviewFor(app?.id);
+                  const review = reviewFor(listed?.id);
                   const href =
                     (review?.original === slug ? review.path : undefined) ??
                     (pair && i === 2

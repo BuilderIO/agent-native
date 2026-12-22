@@ -17,6 +17,7 @@ import {
 import { feedbackFor } from "./store-community-data";
 import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
+import { storeApps } from "./store-content";
 import { dataDate } from "./store-data-date";
 import { matchedTasks } from "./store-fieldwork";
 import { Prices } from "./store-guide-parts";
@@ -63,7 +64,10 @@ it.each(reviews)(
       "file-compatibility",
     ])
       expect(html).toContain('id="' + id + '"');
-    expect(html).toContain('href="/download/#store=app/' + review.id + '"');
+    const listed = storeApps.some(({ id }) => id === review.id);
+    expect(html.includes('href="/download/#store=app/' + review.id + '"')).toBe(
+      listed,
+    );
     // oracle-change: A review can bring its own matched pair of windows.
     const windows = review.pairs?.windows.map(({ src }) => src) ?? [
       review.window.src,
@@ -298,7 +302,7 @@ it("rejects an editor with no price in both the table and review Markdown", () =
   }
 });
 
-it.each(reviews)(
+it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
   "links to the $name review only from English listings",
   (review) => {
     expect(listingGuides(review.id, "en-US").readingPath).toBe(review.path);
