@@ -129,6 +129,20 @@ it.each(reviews)(
     const md = buildReviewPages(guideScore, siteUrl).find(
       (r) => r.path === review.path,
     )?.markdown;
+    const { verdict } = review;
+    for (const output of [html, md])
+      for (const label of ["The good", "The bad"])
+        expect(output?.includes(label)).toBe(Boolean(verdict));
+    if (verdict) {
+      const prose = html.replace(/<[^>]+>/g, "").replaceAll("&#x27;", "'");
+      for (const text of [verdict.intro, ...verdict.good, ...verdict.bad]) {
+        expect(prose).toContain(text.replaceAll("**", ""));
+        expect(md).toContain(text);
+      }
+      expect(html.indexOf("The good")).toBeLessThan(
+        html.indexOf('id="interface"'),
+      );
+    }
     expect(md).toContain(review.result);
     expect(md).toContain("### " + original.name + "\n\n- ");
     expect(md?.includes("## Performance")).toBe(timed);
@@ -209,15 +223,14 @@ it.each(reviews)(
     ).toContain(dataDate("performance"));
     expect(html).toContain("creativecommons.org/licenses/by/4.0/");
     const photo = review.id === "photocraft";
+    // oracle-change: PhotoCraft’s rechecked reports complete its grades, so the line about what’s missing is gone.
     for (const output of [html, md])
-      expect(output).toContain(
-        photo
-          ? "No overall grade yet. PhotoCraft needs more user reports."
-          : "No overall grade yet. Compositor needs ",
+      expect(output?.match(/No overall grade yet\. \w+ needs/)?.at(0)).toBe(
+        photo ? undefined : "No overall grade yet. Compositor needs",
       );
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
-      photo ? "curves-photoshop.webp" : "riviera-photoshop.webp",
+      photo ? "curves-photoshop-window.webp" : "riviera-photoshop.webp",
     );
     expect(csv).not.toContain(photo ? "Compositor" : "PhotoCraft");
     expect(html.includes("Duplicate a layer")).toBe(!photo);
@@ -227,8 +240,8 @@ it.each(reviews)(
     // oracle-change: Compositor ran two of the four graded tasks, so it has no
     // performance grade and therefore no overall grade.
     expect([overall, values[2]].map((v) => v?.toFixed(1))).toEqual(
-      // oracle-change: PhotoCraft needs more user reports before it gets an overall grade.
-      photo ? [undefined, "83.0"] : [undefined, undefined],
+      // oracle-change: PhotoCraft now has a grade in every category.
+      photo ? ["77.7", "83.0"] : [undefined, undefined],
     );
     // The bars run in the trial’s order, not the review’s.
     const bars = html

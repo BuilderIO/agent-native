@@ -84,8 +84,25 @@ export function releaseSummary({ score, releases }: ProductDevelopment) {
       : releases?.first && !releases.counted
         ? "no full month since its first release, so not yet graded"
         : "too few months we could check, so not yet graded";
-  const known = releases.counted - (releases.unknown ?? 0);
-  return `public releases in ${releases.released} of ${known} ${known === 1 ? "month" : "months"}`;
+  const { counted, released, unknown = 0, first } = releases;
+  const known = counted - unknown;
+  const every = released === known;
+  if (unknown)
+    return every
+      ? `a public release in all ${known} months we could check, out of the last ${counted}`
+      : `public releases in ${released} of the ${known} months we could check, out of the last ${counted}`;
+  // The first, partial month never counts, so say which months do.
+  const since =
+    first && counted < 12
+      ? `since ${monthLabel(first.slice(0, 7))} ${first.slice(0, 4)}`
+      : undefined;
+  if (every)
+    return since
+      ? `a public release in every full month ${since}`
+      : `a public release in each of the last ${counted} months`;
+  return since
+    ? `public releases in ${released} of ${counted} full months ${since}`
+    : `public releases in ${released} of the last ${counted} months`;
 }
 
 export function changesText({ changes }: ProductDevelopment) {

@@ -159,9 +159,12 @@ export function buildReviewPages(
       const item = feedbackFor({ feedback }, name);
       return item ? [item] : [];
     });
+    const { verdict } = review;
+    const list = (points: string[]) =>
+      points.map((point) => "- " + point).join("\n");
     const markdown = [
       "# " + review.title,
-      review.intro ?? review.description,
+      verdict?.intro ?? review.intro ?? review.description,
 
       "## Grades",
       "### " + review.name,
@@ -169,6 +172,14 @@ export function buildReviewPages(
       "### " + original.name,
       gradesMarkdown(grades[1], coverage.shown).join("\n"),
       missingGrades(review.name, grades[0]),
+      ...(verdict
+        ? [
+            "## " + reviewCopy.good,
+            list(verdict.good),
+            "## " + reviewCopy.bad,
+            list(verdict.bad),
+          ]
+        : []),
       "## " + review.headline,
       review.body,
 
