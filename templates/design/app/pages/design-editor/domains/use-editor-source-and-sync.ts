@@ -41,6 +41,7 @@ import {
   useDesignHotkeys,
   type UseDesignHotkeysProps,
 } from "@/hooks/useDesignHotkeys";
+import { openDesignPath } from "@/lib/design-editor-route";
 import {
   DESIGN_IMPORT_FORMATS,
   requestImportFile,
@@ -871,7 +872,10 @@ export function useEditorSourceAndSync({
               fileIds: result.files.map((f) => f.id),
             });
           }
-          void navigate(`/design/${result.designId ?? id}?editorView=overview`);
+          openDesignPath(
+            navigate,
+            `/design/${result.designId ?? id}?editorView=overview`,
+          );
         },
         onRetry: () => startImportFile(file),
         deps: {
