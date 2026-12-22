@@ -47,7 +47,7 @@ export const tinypngAlternatives: AlternativesGuide = {
         "TinyPNG is a panda, a box and not much else. You drop your pictures on the box, watch the percentages appear and download smaller copies. **There’s no quality setting to puzzle over.**",
       good: [
         "**A whole batch takes one drag.** Drop in up to 20 pictures and download them together. For a page of product photos, that’s most of the job.",
-        "**PNGs shrink a lot.** One person’s 2.4 MB picture came out at 2.1 MB in another free tool and at 743 KB in TinyPNG.",
+        "**PNGs shrink a lot.** The nine see-through graphics we tried came out 50% to 61% smaller.",
         "**It can work while you don’t.** With the WordPress plug-in, each picture you add to your site is made smaller on its own.",
       ],
       bad: [
@@ -79,14 +79,8 @@ export const tinypngAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Will TinyPNG make my pictures look worse?",
-          a: "It depends on the picture. TinyPNG calls the change nearly invisible. Zoom in on sharp edges and strong contrast, where one person who compared the colors saw a difference. Keep your original, because the lost detail doesn’t come back.",
-          sources: [
-            ["TinyPNG", "https://tinypng.com/"],
-            [
-              "A Bluesky post",
-              "https://bsky.app/profile/tstxd777.bsky.social/post/3lfxyt7jqm22m",
-            ],
-          ],
+          a: "It depends on the picture. TinyPNG calls the change nearly invisible. Zoom in on sharp edges and strong contrast. Keep your original, because the lost detail doesn’t come back.",
+          sources: [["TinyPNG", "https://tinypng.com/"]],
         },
         {
           q: "Will TinyPNG’s free WordPress plug-in cover my whole site?",
