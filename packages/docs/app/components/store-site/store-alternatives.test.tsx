@@ -813,8 +813,8 @@ it.each(["tinypng", "lucidchart", "outlook"])(
       html.matchAll(/<[i]mg\s[^>]*loading="eager"[^>]*>/g),
       (match) => match[0],
     );
-    // oracle-change: The checked Lucidchart guide compares four products, and the checked TinyPNG guide opens with both app windows.
-    const count = { tinypng: 2, lucidchart: 4, outlook: 1 }[slug];
+    // oracle-change: The checked Lucidchart guide compares four products, and the checked TinyPNG and Outlook guides open with both app windows.
+    const count = { tinypng: 2, lucidchart: 4, outlook: 2 }[slug];
     expect(screenshots).toHaveLength(count ?? 0);
     for (const screenshot of screenshots) {
       const alt = screenshot.match(/alt="([^"]+)"/)?.[1];
@@ -825,7 +825,8 @@ it.each(["tinypng", "lucidchart", "outlook"])(
     expect(html).toContain('href="' + src + '"');
     // oracle-change: The checked TinyPNG guide replaced the old size-limit test, so its 199 kB result is gone.
     expect(html).not.toContain("199 kB");
-    expect(html.includes("sample inbox can’t send or receive mail")).toBe(
+    // oracle-change: The checked Outlook guide says this in its answer about the Store version.
+    expect(html.includes("opens a sample mailbox with invented mail")).toBe(
       slug === "outlook",
     );
   },

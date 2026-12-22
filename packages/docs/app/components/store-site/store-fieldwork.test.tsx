@@ -247,8 +247,7 @@ it.each([
   "solidworks",
   "substance-3d-painter",
   // oracle-change: Gmail, Superhuman and Google Calendar tests covered older app versions and were removed.
-  "loom",
-  "outlook",
+  // oracle-change: The checked Loom and Outlook guides have no timing section.
   // oracle-change: The checked Manus guide has no timing section at all, which is tested below.
   "capcut",
   // oracle-change: The checked TinyPNG guide has no timing section, which is tested with the other photo guides.
