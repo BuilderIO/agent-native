@@ -10,6 +10,7 @@ import {
 } from "@agent-native/core/collab";
 import { accessFilter, assertAccess } from "@agent-native/core/sharing";
 import { and, eq } from "drizzle-orm";
+import { parseFragment, type DefaultTreeAdapterTypes as Tree } from "parse5";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -60,17 +61,17 @@ const editBlocksSchema = z.preprocess(
     .min(1),
 );
 
+const stableIdPattern =
+  /\sdata-agent-native-node-id\s*=\s*(?:"[^"]*"|'[^']*'|[^\s/>]+)/gi;
+
 function stripStableNodeIdAttributes(value: string): {
   content: string;
   indexMap: number[];
 } {
-  const stableIdPattern =
-    /\sdata-agent-native-node-id\s*=\s*(?:"[^"]*"|'[^']*'|[^\s/>]+)/gi;
   let content = "";
   const indexMap: number[] = [];
   let cursor = 0;
-  let match: RegExpExecArray | null;
-  while ((match = stableIdPattern.exec(value))) {
+  for (const match of value.matchAll(stableIdPattern)) {
     const chunk = value.slice(cursor, match.index);
     for (let i = 0; i < chunk.length; i += 1) {
       content += chunk[i];
@@ -137,6 +138,63 @@ function findUniqueStableIdAgnosticSpan(
   return { start: originalStart, end: originalEnd };
 }
 
+function preserveLiveNodeIds(live: string, replacement: string, index: number) {
+  function ambiguous(): never {
+    throw new ApplyEditConflictError(
+      `Edit ${index + 1}: cannot uniquely place a stable node ID. Re-read the current file and edit a smaller span.`,
+      "ambiguous",
+    );
+  }
+
+  const attribute = "data-agent-native-node-id";
+  function elements(html: string) {
+    const paths = new Map<string, Tree.Element | null>();
+    const ids = new Map<string, string>();
+    function visit(parent: Tree.ParentNode, prefix: string) {
+      for (const node of parent.childNodes) {
+        if (!("tagName" in node)) continue;
+        const path = `${prefix}/${node.tagName}`;
+        paths.set(path, paths.has(path) ? null : node);
+        const location = node.sourceCodeLocation?.attrs?.[attribute];
+        if (location) {
+          ids.set(path, html.slice(location.startOffset, location.endOffset));
+        }
+        visit(node, path);
+      }
+    }
+    visit(parseFragment(html, { sourceCodeLocationInfo: true }), "");
+    if (ids.size !== (html.match(stableIdPattern)?.length ?? 0)) ambiguous();
+    return { paths, ids };
+  }
+
+  const before = elements(live);
+  const after = elements(replacement);
+  const patches: { start: number; end: number; text: string }[] = [];
+  for (const path of new Set([...before.ids.keys(), ...after.ids.keys()])) {
+    const id = before.ids.get(path);
+    const target = after.paths.get(path);
+    const tag = target?.sourceCodeLocation?.startTag;
+    if (!id || !tag || !target) ambiguous();
+    for (let key = path; key; key = key.slice(0, key.lastIndexOf("/"))) {
+      if (!before.paths.get(key) || !after.paths.get(key)) ambiguous();
+    }
+    const existing = tag.attrs?.[attribute];
+    const start =
+      existing?.startOffset ?? tag.startOffset + 1 + target.tagName.length;
+    patches.push({
+      start,
+      end: existing?.endOffset ?? start,
+      text: existing ? id : " " + id,
+    });
+  }
+  for (const { start, end, text } of patches.sort(
+    (a, b) => b.start - a.start,
+  )) {
+    replacement = replacement.slice(0, start) + text + replacement.slice(end);
+  }
+  return replacement;
+}
+
 function applyOneEditWithStableIdFallback(
   content: string,
   edit: DesignEdit,
@@ -149,7 +207,12 @@ function applyOneEditWithStableIdFallback(
     if (error.kind === "not_found") {
       const span = findUniqueStableIdAgnosticSpan(content, edit.search, index);
       if (span) {
-        return `${content.slice(0, span.start)}${edit.replace}${content.slice(span.end)}`;
+        const replacement = preserveLiveNodeIds(
+          content.slice(span.start, span.end),
+          edit.replace,
+          index,
+        );
+        return `${content.slice(0, span.start)}${replacement}${content.slice(span.end)}`;
       }
     }
     throw error;
