@@ -13,6 +13,7 @@ import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
   feedbackFor,
   feedbackMarkdown,
+  feedbackMeaning,
 } from "../components/store-site/store-community-data";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { editorPrice } from "../components/store-site/store-comparison-sources";
@@ -229,6 +230,7 @@ export function buildReviewPages(
         return `[${name} · ${price.label}](${price.url}) ${price.note}`;
       }),
       "## " + reviewCopy.voice,
+      feedbackMeaning,
       ...samples.flatMap((sample) => [
         "### " + sample.name,
         feedbackMarkdown(sample),

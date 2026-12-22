@@ -185,6 +185,19 @@ it("counts bug reports and support posts apart from user feedback", async () => 
   ).toBeNull();
 });
 
+it("names phone app reviews for what they are and holds unchecked letters", async () => {
+  const { currentReports, feedbackSummary, benchmarkFeedback } =
+    await import("./store-community-data");
+  const reports = (name: string) => currentReports({ name, sources: [] });
+  expect(feedbackSummary(reports("Google Sheets")).plus).toBe(
+    "plus 57 App Store reviews of the iPhone and iPad app, which we don’t score",
+  );
+  expect(benchmarkFeedback(reports("Google Sheets").sources).score).toBe(48);
+  const held = reports("Photoshop");
+  expect(benchmarkFeedback(held.sources).score).toBeNull();
+  expect(feedbackSummary(held).counts).toBeDefined();
+});
+
 it("links the feedback method once, below the last product", async () => {
   const { FeedbackMethod } = await import("./store-community");
   const method = render(<FeedbackMethod />);
