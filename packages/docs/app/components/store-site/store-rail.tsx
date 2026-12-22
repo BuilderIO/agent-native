@@ -146,8 +146,7 @@ export function Rail({
         ref={rail}
         className={`m-0 grid grid-flow-col ${hero ? "auto-cols-[100%]" : count > 1 ? "auto-cols-[88%] sm:auto-cols-[calc((100%-1rem)/2)]" : "auto-cols-[100%] sm:auto-cols-[calc((100%-1rem)/2)]"} list-none snap-x snap-mandatory gap-x-4 overflow-x-auto overscroll-x-contain p-0 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${layout}`}
       >
-        {/* Snap targets belong to slots. Otherwise the browser follows the
-            first server-rendered item when the visit order takes over. */}
+        {/* Snap targets belong to slots, so a filtered list keeps its position. */}
         {items.map((child, index) => (
           <li
             key={index}

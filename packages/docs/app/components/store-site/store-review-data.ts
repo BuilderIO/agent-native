@@ -23,7 +23,6 @@ export const reviewCopy = {
   proof: "See the editing results",
   voice: "User feedback",
   methodology: "How we grade",
-  scope: "An app gets an overall grade once it has a grade in every category.",
   cost: "What does it cost?",
   plans:
     "Adobe’s Photography plan includes Photoshop and Lightroom for $19.99 a month on an annual US plan, billed monthly. If you keep that plan for Lightroom, switching editors saves you nothing. Prices checked in December 2026.",

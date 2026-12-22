@@ -4,6 +4,7 @@ import { Link } from "react-router";
 
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { reviews } from "./guides";
+import { feedbackMeaning } from "./store-community-data";
 import { editorPrice } from "./store-comparison-sources";
 import { Highlights } from "./store-highlights";
 import { reviewCopy } from "./store-review-data";
@@ -13,9 +14,9 @@ const copy = {
   nav: "On this page",
   method: "Sources and grading",
   weights:
-    "Features count for 40%, file or extension compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%. An app gets an overall grade once it has a grade in every category. A score of 90 earns an A, 75 a B and 50 a C. The development letter also accounts for how recently the project was active.",
+    "Features count for 40%, file or extension compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%. An app gets an overall grade once it has a grade in every category. A score of 90 earns an A, 75 a B and 50 a C.",
   feedback:
-    "For user feedback, we count sources with at least 40 firsthand reports each and exclude support forums. The full sample is still linked with each app.",
+    "The grade counts sources with at least 40 firsthand reports each. The bar shows every firsthand report we read. We never score bug trackers, support forums or reviews of a phone app we don’t compare.",
 };
 
 const section =
@@ -25,7 +26,6 @@ const heading = "m-0 text-2xl font-medium tracking-tight";
 const sectionLabels = {
   interface: "The apps",
   matrix: "Features",
-  "office-files": "Compatibility",
   "file-compatibility": "Compatibility",
   "extension-catalog": "Compatibility",
   performance: "Performance",
@@ -182,7 +182,11 @@ export function HowWeGrade({ children }: { children: ReactNode }) {
         </summary>
         <div className="grid gap-4 pb-6 text-[var(--b-text-secondary)]">
           <p className={text}>{copy.weights}</p>
-          <p className={text}>{copy.feedback}</p>
+          <p className={text}>
+            <Highlights
+              text={`**User feedback.** ${feedbackMeaning} ${copy.feedback}`}
+            />
+          </p>
           {children}
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-[var(--b-text-primary)] [&_a]:underline! [&_a]:underline-offset-4">
             <Link to={path(benchmarkMethodology.path)}>

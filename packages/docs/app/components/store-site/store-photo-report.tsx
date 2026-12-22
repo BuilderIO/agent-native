@@ -15,7 +15,8 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "../ui/tooltip";
-import { reviewFor } from "./guides";
+import { outsideApp, reviewFor } from "./guides";
+import { sharedEntry } from "./guides/comparisons";
 import { AdditionalFeatures } from "./store-additional-features";
 import { additionalFeatures } from "./store-additional-features-data";
 import { DataDate } from "./store-data-date";
@@ -26,7 +27,7 @@ import {
   evidenceNote,
   evidenceUrl,
   featureReport,
-  featureIntros,
+  featureIntro,
   labels,
   reportCopy,
   type Status,
@@ -82,7 +83,8 @@ export function FeatureReport({
   const report = useMemo(() => grid ?? featureReport(slug), [grid, slug]);
   const [expanded, setExpanded] = useState<string[]>([]);
   const [more, setMore] = useState(false);
-  const tracker = additionalFeatures[slug];
+  const tracker = sharedEntry(additionalFeatures, slug);
+  const summary = featureIntro(slug);
   // A two-column checklist is only comparable when both products line up.
   const combined =
     tracker &&
@@ -157,10 +159,14 @@ export function FeatureReport({
         <Grade value={score ?? null} />
       </div>
       {intro ??
-        (showIntro && featureIntros[slug] && (
-          <p className="mt-3 mb-5 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
-            <Highlights text={featureIntros[slug]} />
-          </p>
+        (showIntro && summary && (
+          <div className="mt-3 mb-5 grid gap-3 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
+            {summary.split("\n\n").map((paragraph) => (
+              <p key={paragraph} className="m-0">
+                <Highlights text={paragraph} />
+              </p>
+            ))}
+          </div>
         ))}
       <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pb-3">
         <ul className="m-0 flex flex-wrap gap-x-5 gap-y-2 p-0 text-sm text-[var(--b-text-secondary)]">
@@ -233,13 +239,14 @@ export function FeatureReport({
                     (a) => a.name === name || a.name === name + " Browser",
                   );
                   const pair = slug === "figma" || slug === "photoshop";
+                  const listed = app ?? outsideApp(name);
                   const review = reviewFor(app?.id);
                   const href =
                     (review?.original === slug ? review.path : undefined) ??
                     (pair && i === 2
                       ? "/apps/store/" + name.toLowerCase() + "/"
-                      : app && !pair && !grid
-                        ? "#option-" + app.id
+                      : listed && !pair && !grid
+                        ? "#option-" + listed.id
                         : undefined);
                   const label = <EditorLabel name={name} compact />;
                   return (
