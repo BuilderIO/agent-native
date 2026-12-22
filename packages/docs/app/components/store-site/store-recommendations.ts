@@ -46,7 +46,7 @@ export const recommendations: Record<string, string> = {
   "substance-3d-painter":
     "Keep Painter for **editable SPP layers**. For a new prop in TextureCraft, check the exported maps in your renderer. Our brushstroke showed up in base color while metallic and height stayed uniform.",
   "substance-3d-designer":
-    "Use Designer for **SBSAR delivery** or a bitmap you need today. MaterialCraft works for previewing finishes, but we saw no download in three browser export attempts.",
+    "Use Designer for **SBSAR delivery**. For a fixed surface, try MaterialCraft for Mac. It saved a 16-bit height map in our test. Check every map you need before handing the files to another artist.",
   tldraw:
     "Choose Excalidraw for new flowcharts with **labeled arrows** that follow boxes as you move them. Keep existing diagrams in tldraw if you need editable shapes, since our paste into Excalidraw left only text.",
   pixelmator:

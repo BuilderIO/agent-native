@@ -1471,9 +1471,9 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "CADCraft saved a **closed four-vertex polyline and a circle** in the DXF. Undo removed the circle. Redo restored the original file byte for byte.",
+        "On Mac, **Zoom Window** isolated the center mark on the practice plate. **Zoom Extents** brought back all four holes and the full border.",
       method:
-        "December 19, 2026 · Three exports from CADCraft 0.21.0 in Chromium were identical. We checked Undo and Redo separately. We didn’t test the desktop edition or AutoCAD.",
+        "December 22, 2026 · We opened the five-circle DXF in CADCraft 0.21.0 on an M2 Pro Mac. The opening and restored views matched pixel for pixel. We didn’t run AutoCAD.",
       source: "cad/README.md",
       runs: [],
       images: [
@@ -1481,7 +1481,7 @@ const reports: Partial<Record<string, Report>> = {
           app: "CADCraft",
           src: "/store-preview/workflows/cad-drawing.webp",
           caption:
-            "The rectangular outline and circle in CADCraft before saving.",
+            "A separate drawing in the web editor with a rectangular outline and one circle.",
         },
       ],
     },
@@ -6871,7 +6871,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Bitmap export",
           id: "bitmap-export",
           values: ["verified", "partial"],
-          note: "Designer exports finished maps. MaterialCraft documents bitmap export, but no download appeared during three browser attempts. Its command-line tool exported a 16-bit PNG height map from a different template.",
+          note: "Designer exports finished maps. MaterialCraft for Mac saved a 16-bit height PNG from the Atomic graph. We saw no download during three separate attempts in the web editor.",
           sources: [
             "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/exporting-bitmaps",
             "https://github.com/storytold/materialcraft#readme",
@@ -6893,9 +6893,9 @@ const reports: Partial<Record<string, Report>> = {
       timing: { kind: "diagnostic", apps: ["MaterialCraft CLI"] },
       metric: "Exporting a height map with the MaterialCraft CLI",
       summary:
-        "All three command-line exports from the Atomic template produced the same **16-bit height map**. The 1,024 × 1,024 PNG contained 19,092 distinct values. The time includes starting the program. We saw no download in three separate attempts in the browser editor.",
+        "MaterialCraft for Mac exported a **16-bit height map** from the Atomic graph. The 1,024 × 1,024 PNG contained 19,092 gray levels and matched all three command-line exports byte for byte.",
       method:
-        "19 December 2026 · Shared Apple silicon Mac, macOS 27.2, uncontrolled load. MaterialCraft 0.5.0 standalone web build and CLI 0.5.0 (c913d46). Headless Chromium 156 recorded two SBS attempts and one MCRAFT attempt. Only the CLI export is timed, from process launch through exit, excluding graph creation and rendering. Desktop and the commercial alternative were untested.",
+        "December 22, 2026 · We verified one untimed export in MaterialCraft 0.5.0 on an M4 Max Mac. The December 19 timings cover only the 0.5.0 command-line export, including startup, under uncontrolled load. We didn’t test Substance 3D Designer.",
       source: "cad/README.md#read-the-measurements",
       runs: [
         {
@@ -6911,15 +6911,15 @@ const reports: Partial<Record<string, Report>> = {
       images: [
         {
           app: "MaterialCraft",
-          src: "/store-preview/workflows/cad-graph.webp",
+          src: "/store-preview/workflows/materialcraft-mac-graph.webp",
           caption:
-            "The Atomic graph with its cube and height previews in the web build.",
+            "MaterialCraft for Mac shows the Atomic graph above the cube and height previews.",
         },
         {
           app: "MaterialCraft",
-          src: "/store-preview/workflows/cad-export.webp",
+          src: "/store-preview/workflows/materialcraft-mac-export.webp",
           caption:
-            "Both outputs were selected in the PNG export dialog. No download event followed during observation.",
+            "We selected both outputs at 16 bits. Height produced a PNG. Brightness Value produced no separate image.",
         },
       ],
     },
@@ -7011,9 +7011,9 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "TextureCraft exported **five 1,024 × 1,024 PNGs**. The stroke appeared in base color, but the metallic and height maps stayed uniform.",
+        "In TextureCraft for Mac, the red checkmark appeared in both the 3D and UV views. Of the **five 1,024 × 1,024 PNGs**, base color and roughness showed the stroke. Metallic and height matched the blank tile.",
       method:
-        "December 19, 2026 · We imported a UV tile into TextureCraft 0.7.3 for the web and painted one stroke. All three ZIP exports matched byte for byte. We didn’t test the desktop edition or Substance 3D Painter.",
+        "December 22, 2026 · On an M2 Pro Mac, TextureCraft 0.7.3 rejected the OBJ when opened directly. We imported it through New Project and compared exports before and after one stroke. We didn’t test Substance 3D Painter.",
       source: "cad/README.md",
       runs: [],
       images: [
@@ -7021,13 +7021,13 @@ const reports: Partial<Record<string, Report>> = {
           app: "TextureCraft",
           src: "/store-preview/workflows/cad-blank.webp",
           caption:
-            "The imported tile before painting, shown in 3D and UV views.",
+            "The sample tile in the web editor before painting, shown in 3D and UV views.",
         },
         {
           app: "TextureCraft",
           src: "/store-preview/workflows/cad-stroke.webp",
           caption:
-            "A single light stroke appears along the right edge in both views.",
+            "In the web editor, a single light stroke appears along the right edge in both views.",
         },
       ],
     },

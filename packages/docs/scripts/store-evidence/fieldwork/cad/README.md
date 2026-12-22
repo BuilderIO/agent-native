@@ -1,6 +1,43 @@
-# CAD and materials · December 19, 2026 Pacific time
+# CAD and materials · December 19–22, 2026
 
-We checked what the standalone web editions saved on a shared Apple silicon Mac running macOS 27.2. The only timed task shown in the guides is a separate MaterialCraft command-line export. We did not run the desktop editors or their commercial counterparts. These checks give no basis for a speed ranking.
+## Mac desktop checks
+
+We ran each task once in the native Apple silicon editor on December 22. We checked the results without timing the apps. We didn’t run AutoCAD, Substance 3D Painter or Substance 3D Designer.
+
+### [CADCraft 0.21.0](https://github.com/storytold/cadcraft/releases/tag/v0.21.0) on M2 Pro
+
+Open the [five-circle practice plate](../../../../public/store-preview/samples/five-circles.dxf). The 120 × 60 border encloses four holes on DRILL and a center mark on MARK. Choose **View → Zoom → Window** and click opposite corners around the yellow mark at (60, 30). Then choose **View → Zoom → Extents**. The first view change isolated the center circle. The second restored the full plate. The opening and restored images matched byte for byte.
+
+### [TextureCraft 0.7.3](https://github.com/storytold/texturecraft/releases/tag/v0.7.3) on M2 Pro
+
+Opening [tile.obj](inputs/tile.obj) directly in macOS failed. Importing the same file into a new project worked.
+
+1. Choose **File → New Project** and select the OBJ as the 3D mesh. Use Default (OpenPBR), 1,024 × 1,024 and OpenGL normals. Leave Rebuild mesh UVs off.
+2. Export the blank tile using **File → Export Textures**. For both exports use the Default set, texture-set resolution, Document channels + Normal + AO (No Alpha) and infinite dilation. Use separate empty folders.
+3. On Layer 1 set the brush base color to sRGB `#EB1010`, metallic to 0 and roughness to 0.30. Set size to 13, flow and stroke opacity to 100 and spacing to 10.
+4. Drag once from (18%, 50%) through (40%, 73%) to (83%, 25%) of the UV square, measured from the top left. The red checkmark appeared in both views. Export again.
+
+Each export produced five 1,024 × 1,024 PNGs. No separate ambient occlusion file appeared. We counted a pixel once if any component differed from the blank export at the same position.
+
+| Map        | Changed pixels | Result                                   |
+| ---------- | -------------: | ---------------------------------------- |
+| Base color |        143,595 | Red checkmark                            |
+| Roughness  |        144,044 | Checkmark with lower roughness           |
+| Normal     |          4,325 | Red and green each differed by one level |
+| Metallic   |              0 | Uniform black                            |
+| Height     |              0 | Uniform 16-bit value of 32,768           |
+
+We checked the recorded counts against the saved histograms. The original texture exports were removed after the run, so we couldn’t repeat the pixel comparison independently.
+
+### [MaterialCraft 0.5.0](https://github.com/storytold/materialcraft/releases/tag/v0.5.0) on M4 Max
+
+Generate the sample with the bundled command-line tool in an empty folder. Run `materialcraft-cli new atomics Dial.sbs --size 1024 --name Dial`. Open the SBS in the Mac editor. Right-click Dial in Explorer, choose Export outputs, and select PNG and 16 bits. Leave both outputs selected with automatic color space and export into an empty directory.
+
+The editor saved one file, `Dial_height.png`. The height preview was 512 pixels wide. The saved PNG was 1,024 × 1,024 with 16 bits per channel, full opacity and 19,092 distinct gray levels. Its SHA-256 matched all three earlier command-line height exports in [the records](measurements.json). Brightness Value displayed 0.7 and produced no separate bitmap. This check covers one graph and one image output.
+
+## Earlier web and command-line checks
+
+On December 19 we checked the standalone web editions on a shared Apple silicon Mac running macOS 27.2. Only a separate MaterialCraft command-line export was timed. These checks give no basis for a speed ranking.
 
 ## Read the measurements
 
