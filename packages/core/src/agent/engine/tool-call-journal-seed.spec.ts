@@ -298,6 +298,36 @@ describe("seedRepeatedToolErrorCountsFromJournal", () => {
     expect(seedErrors(calls).failureStreaks.get("edit")).toBe(1);
   });
 
+  it.each([false, true])(
+    "preserves distinct failures across an interrupted result with isError=%s",
+    (isError) => {
+      const call = {
+        event: "done",
+        name: "read",
+        input: {},
+        matchedStart: true,
+      } as const;
+      const result = seedErrors([
+        { ...call, result: "bad field", isError: true },
+        { ...call, result: INTERRUPTED_TOOL_RESULT_MARKER, isError },
+        { ...call, result: "bad filter", isError: true },
+      ]);
+      expect(result.failureStreaks.get("read")).toBe(2);
+      expect(result.sameTool.get("read")).toEqual(
+        new Map([
+          ["bad field", 1],
+          ["bad filter", 1],
+        ]),
+      );
+      expect(result.sameArguments).toEqual(
+        new Map([
+          ["read:{}:bad field", 1],
+          ["read:{}:bad filter", 1],
+        ]),
+      );
+    },
+  );
+
   it("keeps changing errors across continuation and resets only a successful tool", () => {
     const calls: PriorTurnToolCallSequenceEntry[] = [
       {
@@ -339,7 +369,7 @@ describe("seedRepeatedToolErrorCountsFromJournal", () => {
       event: "done",
       name: "edit",
       input: { id: 3 },
-      result: INTERRUPTED_TOOL_RESULT_MARKER + " in a saved transcript",
+      result: "Saved transcript: " + INTERRUPTED_TOOL_RESULT_MARKER,
       isError: false,
       completedSideEffect: true,
       matchedStart: true,

@@ -289,7 +289,7 @@ describe("update-dashboard saves that outlive their read", () => {
       },
     ];
 
-    it.each(["tool", "cli"] as const)(
+    it.each(["tool", "cli", "automation"] as const)(
       "rejects unfenced %s pointer ops and points it at mutate-dashboard",
       async (caller) => {
         save(dashboard(panel("a")));
@@ -310,7 +310,7 @@ describe("update-dashboard saves that outlive their read", () => {
       },
     );
 
-    it.each(["tool", "cli"] as const)(
+    it.each(["tool", "cli", "automation"] as const)(
       "does not reapply fenced %s pointer ops over a dashboard that changed",
       async (caller) => {
         save(dashboard(panel("a")));
@@ -333,7 +333,7 @@ describe("update-dashboard saves that outlive their read", () => {
       },
     );
 
-    it.each(["tool", "cli"] as const)(
+    it.each(["tool", "cli", "automation"] as const)(
       "applies fenced %s pointer ops to the version they were read from",
       async (caller) => {
         save(dashboard(panel("a")));
