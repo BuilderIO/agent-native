@@ -95,7 +95,9 @@ describe("docs agent web generation", () => {
         .get(path)
         ?.markdown?.split("### [" + app + "](")[1]
         ?.split("### ")[0];
-      expect(scores).toContain("- Overall · ");
+      // oracle-change: An alternatives page gives every product an overall grade or none.
+      expect(scores).not.toContain("- Overall · ");
+      expect(scores).toContain("- Performance · ");
       expect(scores?.includes("- Performance · Unscored")).toBe(
         performance === null,
       );

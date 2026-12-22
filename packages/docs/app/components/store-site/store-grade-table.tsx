@@ -1,13 +1,8 @@
 import type { ReactNode } from "react";
 
 import { guideScore } from "./store-benchmark-compatibility";
-import { FeedbackGrade, hasFeedback } from "./store-community";
 import type { App } from "./store-content";
-import {
-  feedbackFor,
-  type Fieldwork,
-  FieldFeedbackGrade,
-} from "./store-fieldwork";
+import type { Fieldwork } from "./store-fieldwork";
 import { Grade, letterGrade } from "./store-grade";
 import { copy as scoreCopy, scoreLinks } from "./store-guide-scores";
 import type { RankingRows } from "./store-scoring";
@@ -16,15 +11,19 @@ import { AppIcon } from "./store-tiles";
 // i18n-ignore: English comparison guides.
 const copy = {
   app: "App",
-  note: "There’s no overall grade until we’ve measured performance.",
+  note: "Nobody gets an overall grade here, because we haven’t graded every product in every category.",
   columns: [
-    "Overall",
     "Features",
     "Compatibility",
     "Performance",
     "Development",
     "User feedback",
   ],
+};
+
+export type OriginalScores = {
+  performance: number | null;
+  feedback: number | null;
 };
 
 function Row({
@@ -61,6 +60,7 @@ function Row({
 export function GradeTable({
   slug,
   original,
+  originalScores,
   apps,
   scores,
   fieldwork,
@@ -68,6 +68,7 @@ export function GradeTable({
 }: {
   slug: string;
   original: string;
+  originalScores?: OriginalScores | undefined;
   apps: App[];
   scores: RankingRows;
   fieldwork?: Fieldwork | undefined;
@@ -80,13 +81,19 @@ export function GradeTable({
     return { app, row, result: row && guideScore(row) };
   });
   const name = "flex w-fit items-center gap-3 whitespace-nowrap";
-  const reports = feedbackFor(fieldwork, original);
+  const speedLink = rows.flatMap(({ row }) =>
+    row ? [scoreLinks(row, fieldwork)[3]] : [],
+  )[0];
   const label = (
     <>
       <img
         alt=""
         src={`/store-preview/brands/${slug}.png`}
         className="size-7 rounded-[22%] object-contain"
+        loading="lazy"
+        decoding="async"
+        width={28}
+        height={28}
       />
       {original}
     </>
@@ -122,21 +129,24 @@ export function GradeTable({
                 )
               }
             >
-              {copy.columns.map((_, i) =>
-                i === 5 && (reports || hasFeedback(original)) ? (
+              {copy.columns.map((column, i) => {
+                const [value, target] =
+                  i === 2
+                    ? [originalScores?.performance, speedLink]
+                    : i === 4
+                      ? [originalScores?.feedback, "reports-original"]
+                      : [];
+                if (value == null || !target) return null;
+                return (
                   <a
-                    key={i}
-                    href="#reports"
-                    aria-label={original + " · " + copy.columns[i]}
+                    key={column}
+                    href={"#" + target}
+                    aria-label={original + " · " + column}
                   >
-                    {reports ? (
-                      <FieldFeedbackGrade sources={reports.sources} />
-                    ) : (
-                      <FeedbackGrade name={original} />
-                    )}
+                    <Grade value={value} />
                   </a>
-                ) : null,
-              )}
+                );
+              })}
             </Row>
             {rows.map(({ app, row, result }) => (
               <Row
@@ -150,19 +160,23 @@ export function GradeTable({
                 }
               >
                 {copy.columns.map((label, i) => {
-                  const value = i ? result?.values[i - 1] : result?.score;
+                  const value = result?.values[i];
                   if (!row || !result || value == null) return null;
                   return (
                     <a
                       key={label}
-                      href={"#" + scoreLinks(row, fieldwork)[i]}
+                      href={
+                        "#" +
+                        (i === 4
+                          ? "reports-" + app.id
+                          : scoreLinks(row, fieldwork)[i + 1])
+                      }
                       aria-label={app.name + " · " + label}
                     >
                       <Grade
-                        large={i === 0}
                         value={value}
                         grade={
-                          i === 4 && result.project
+                          i === 3 && result.project
                             ? result.project.grade
                             : letterGrade(value)
                         }
@@ -175,11 +189,9 @@ export function GradeTable({
           </tbody>
         </table>
       </div>
-      {rows.every(({ result }) => result?.score == null) && (
-        <p className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]">
-          {copy.note}
-        </p>
-      )}
+      <p className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]">
+        {copy.note}
+      </p>
     </div>
   );
 }

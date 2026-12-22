@@ -51,7 +51,8 @@ export function StoreReview({
   const app = storeApps.find((entry) => entry.id === review.id);
   if (!app) throw new Error("Unknown editor");
   const original = reviewOriginal(review);
-  const [trial, ...extras] = trials;
+  const trial = trials.at(0);
+  const extras = trials.slice(1);
   const fieldwork = trial && { trial, additionalTrials: extras };
   const { compatibility } = review;
   const editors = [

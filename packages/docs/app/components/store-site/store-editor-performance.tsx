@@ -100,18 +100,18 @@ export function EditorPerformance({
                     <span className="mb-0.5 text-xs font-medium">
                       {text.shortLabels?.[row.task] ?? row.task}
                     </span>
-                    {names.map((name, i) => (
+                    {row.values.map((value, i) => (
                       <span
-                        key={name}
+                        key={names[i]}
                         className="block h-1.5 rounded-sm bg-[var(--b-border-subtle)]"
                       >
                         <span
                           className={
                             "block h-full rounded-sm " +
-                            timingColor(names, name)
+                            timingColor(names, names.at(i) ?? "")
                           }
                           style={{
-                            width: (100 * fastest) / row.values[i] + "%",
+                            width: (100 * fastest) / value + "%",
                           }}
                         />
                       </span>

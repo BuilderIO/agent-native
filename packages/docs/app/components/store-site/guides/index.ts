@@ -46,9 +46,10 @@ export function reviewStudies(review: AppGuide): Study[] {
     .map((study) => {
       const images = study.images.filter(({ label }) => names.includes(label));
       const text = review.studies[study.id];
+      if (study.kind === "images") return { ...study, images, ...text };
       // A follow-up belongs to the page that wrote it, so it is never inherited.
-      return study.kind === "edit"
-        ? { ...study, images, more: undefined, ...text }
-        : { ...study, images, ...text };
+      const own = { ...study, images };
+      delete own.more;
+      return { ...own, ...text };
     });
 }

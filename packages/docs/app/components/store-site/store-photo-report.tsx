@@ -232,8 +232,9 @@ export function FeatureReport({
                     (a) => a.name === name || a.name === name + " Browser",
                   );
                   const pair = slug === "figma" || slug === "photoshop";
+                  const review = reviewFor(app?.id);
                   const href =
-                    reviewFor(app?.id)?.path ??
+                    (review?.original === slug ? review.path : undefined) ??
                     (pair && i === 2
                       ? "/apps/store/" + name.toLowerCase() + "/"
                       : app && !pair && !grid

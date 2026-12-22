@@ -60,7 +60,7 @@ import {
 } from "./store-fieldwork";
 import { DesignFidelity, PsdFidelity } from "./store-file-fidelity";
 import { Grade } from "./store-grade";
-import { GradeTable } from "./store-grade-table";
+import { GradeTable, type OriginalScores } from "./store-grade-table";
 import { groupReport } from "./store-group-report-data";
 import { copy as scoreCopy } from "./store-guide-scores";
 import { Highlights, Recommendation } from "./store-highlights";
@@ -104,6 +104,7 @@ import { StoreTrial } from "./store-trials";
 type Page = ReturnType<typeof comparisonPage> & {
   fieldwork?: Fieldwork | undefined;
   scores?: RankingRows | undefined;
+  originalScores?: OriginalScores | undefined;
 };
 const panel =
   "flex flex-col gap-10 md:gap-14 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
@@ -523,7 +524,7 @@ function ReadingNotes({ choice }: { choice: NonNullable<Page["choice"]> }) {
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h2 className="m-0 text-2xl font-medium tracking-tight">
-          Further reading
+          {sectionCopy.further}
         </h2>
         <button
           type="button"
@@ -848,6 +849,7 @@ export function guideScreens(
     roster.find(
       (product) =>
         name === product + " Browser" ||
+        name === product.replace(/^VS /, "Visual Studio ") ||
         name === "Adobe " + product ||
         name === "Microsoft " + product ||
         name === product.replace(/^Microsoft /, "") + " for the web",
@@ -948,14 +950,15 @@ const sectionCopy = {
   performance: "Performance",
   people: "What people say about ",
   review: ": the full review",
+  further: "Further reading",
 };
 
 function Grades({ row }: { row: RankingRows[number] }) {
   const { values, project } = guideScore(row);
-  const grades: [string, number | null | undefined, string?][] = [
-    [sectionCopy.features, values[0]],
+  const grades: [string, number | null | undefined, string | undefined][] = [
+    [sectionCopy.features, values[0], undefined],
     [sectionCopy.development, values[3], project?.grade],
-    [sectionCopy.performance, values[2]],
+    [sectionCopy.performance, values[2], undefined],
   ];
   return (
     <dl className="m-0 flex flex-wrap gap-x-6 gap-y-3 text-sm">
@@ -1059,7 +1062,8 @@ function AppSections({
         const item = app && page.items.at(i);
         if (app && !item)
           throw new Error("Missing comparison item for " + app.id);
-        const review = english ? reviewFor(app?.id) : undefined;
+        const found = english ? reviewFor(app?.id) : undefined;
+        const review = found?.original === guide.slug ? found : undefined;
         const reports = feedbackFor(page.fieldwork, name, displayName(name));
         const option = app && page.reading?.options[app.id];
         const row = app && scores.find((entry) => entry.id === app.id);
@@ -1220,9 +1224,12 @@ function AppSections({
             </div>
             {english && (reports || hasFeedback(displayName(name))) && (
               <div
-                id={name === firstFeedback ? "reports" : undefined}
+                id={"reports-" + (app?.id ?? "original")}
                 className="mt-8 scroll-mt-32 rounded-xl border border-[var(--b-border-subtle)] p-5"
               >
+                {name === firstFeedback && (
+                  <span id="reports" className="block scroll-mt-32" />
+                )}
                 <h4 className="mt-0 mb-4 flex items-baseline justify-between gap-3 text-lg font-medium">
                   {sectionCopy.people + name}
                   {reports ? (
@@ -1346,6 +1353,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         <GradeTable
           slug={guide.slug}
           original={guide.name}
+          originalScores={page.originalScores}
           apps={apps}
           scores={scores}
           fieldwork={page.fieldwork}
@@ -1379,7 +1387,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         />
       )}
       {original && scoreGrid ? (
-        <EditorPrices names={scoreGrid.apps} plans={original?.plans} />
+        <EditorPrices names={scoreGrid.apps} plans={original.plans} />
       ) : (
         scoreGrid && (
           <GroupQuickReview

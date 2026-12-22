@@ -1,6 +1,6 @@
 import type { OriginalGuide } from "../types";
 
-// i18n-ignore: Guide copy is published in English only.
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const photoshop: OriginalGuide = {
   slug: "photoshop",
   name: "Photoshop",

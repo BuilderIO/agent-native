@@ -159,6 +159,13 @@ it.each(reviews)(
       expect(html).toContain(text);
       expect(md).toContain(text);
       expect(study.images.length).toBeGreaterThan(1);
+      expect(html).toContain(study.heading);
+      expect(md).toContain(study.heading);
+      for (const credit of study.kind === "images" ? study.credit : []) {
+        expect(html).toContain(
+          typeof credit === "string" ? credit : credit.text,
+        );
+      }
       for (const { src, alt } of study.images) {
         expect(html).toContain(src.split("/").at(-1));
         expect(html).toContain(alt);

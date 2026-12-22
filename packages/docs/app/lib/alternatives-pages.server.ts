@@ -325,9 +325,35 @@ export function buildAlternativesPages(
             ? [
                 "## Benchmark scores",
                 "",
+                ...(guide && report?.rows.length
+                  ? [
+                      "### " + guide.name,
+                      "",
+                      ...(
+                        [
+                          [
+                            benchmarkFields[2],
+                            report.originalScores.performance,
+                          ],
+                          [benchmarkFields[4], report.originalScores.feedback],
+                        ] as const
+                      ).map(
+                        ([field, value]) =>
+                          "- " +
+                          field +
+                          " · " +
+                          (value === null
+                            ? "Unscored"
+                            : letterGrade(value) +
+                              " · " +
+                              display(value) +
+                              "/100"),
+                      ),
+                      "",
+                    ]
+                  : []),
                 ...(report?.rows.flatMap((row) => {
-                  const { score, values, project, compatibility } =
-                    guideScore(row);
+                  const { values, project, compatibility } = guideScore(row);
                   return [
                     "### " +
                       link(
@@ -339,19 +365,17 @@ export function buildAlternativesPages(
                         ),
                       ),
                     "",
-                    ...[score, ...values].map((value, i) => {
-                      const label =
-                        i === 0 ? "Overall" : benchmarkFields[i - 1];
+                    ...values.map((value, i) => {
                       const grade =
                         value === null
                           ? "Unscored"
-                          : (i === 4 && project
+                          : (i === 3 && project
                               ? project.grade
                               : letterGrade(value)) +
                             " · " +
                             display(value) +
                             "/100";
-                      return "- " + label + " · " + grade;
+                      return "- " + benchmarkFields[i] + " · " + grade;
                     }),
                     "- Core features · " +
                       row.supported +

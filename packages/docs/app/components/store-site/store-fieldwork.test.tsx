@@ -35,6 +35,7 @@ it("withholds scores for issue-only samples", () => {
     .find((el) => el.textContent.includes("—"));
   assert.isDefined(reports);
   expect(v.getByText(/28 reports/)).toBeTruthy();
+  // oracle-change: feedback now sits inside each app's section, which supplies the heading.
   expect(reports.getAttribute("href")).toBe("#reports");
   expect(reports.textContent).not.toContain("/100");
 });

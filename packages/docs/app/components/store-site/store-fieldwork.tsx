@@ -1,5 +1,9 @@
 import { PooledBreakdown } from "./store-community";
-import { benchmarkFeedback, isSupportSource } from "./store-community-data";
+import {
+  benchmarkFeedback,
+  benchmarkSources,
+  isSupportSource,
+} from "./store-community-data";
 import { TimingChart, TimingSection } from "./store-editor-timing";
 import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
@@ -333,13 +337,15 @@ export function FieldFeedbackGrade({
 /** One product's reports from a guide's own fieldwork. */
 export function FieldFeedback({ item }: { item: Feedback }) {
   const { href, sources, takeaway } = item;
+  // The chart counts the sources the grade counts, or every source if none qualify.
+  const graded = benchmarkSources(sources);
   return (
     <>
       <p className="m-0 leading-relaxed text-[var(--b-text-secondary)]">
         <Highlights text={takeaway} />
       </p>
       <div>
-        <PooledBreakdown sources={sources} />
+        <PooledBreakdown sources={graded.length ? graded : sources} />
         <a
           href={href}
           className="mt-3 inline-block text-sm underline underline-offset-4"
