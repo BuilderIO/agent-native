@@ -7,7 +7,7 @@ export const deckcraft: AppGuide = {
   path: "/apps/reviews/deckcraft/",
   title: "DeckCraft review: can it replace PowerPoint in 2027?",
   description:
-    "DeckCraft is a free app that opens PowerPoint decks in a window you already know how to use. See what still looks right, what to rehearse and who should switch.",
+    "DeckCraft suits people who write and give their own talks. Keep PowerPoint if several people edit the same deck or you rely on video, macros or animations.",
   edition:
     "DeckCraft 0.20.0, tested on a Mac in December 2026. Also runs on Windows, Linux and in a browser",
   choice: "A free, open-source PowerPoint alternative",
