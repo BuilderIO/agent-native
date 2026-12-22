@@ -45,7 +45,7 @@ const guides: Partial<Record<string, Reading>> = {
   ...appsGuides,
   ...artsGuides,
   arc: {
-    lead: "Zen can import Spaces and pinned tabs directly from an Arc profile on Mac or Windows. If all you have is Arc Data Export.md, you can rebuild your sidebar one Space at a time. Both routes work without mods.",
+    lead: "Zen can import Spaces and pinned tabs directly from an Arc profile on Mac or Windows. If all you have is Arc Data Export.md, you can rebuild your sidebar one Space at a time. Arc for Mac and Windows stopped working on December 22, 2026, so keep it installed until your tabs are safe.",
     options: {
       zen: {
         fit: "Bring your Arc Spaces into a Firefox-based browser with vertical tabs.",
@@ -57,14 +57,14 @@ const guides: Partial<Record<string, Reading>> = {
       {
         title: "Save a copy of your sidebar", // i18n-ignore: English editorial edition only.
         detail:
-          "Arc set December 22, 2026 as its shutdown date. If Arc still opens, go to Settings → Advanced → Export Data. Keep Arc Data Export.md private. On Mac, save your Easels separately under Window → View Library → Easels → Export All Easels. Arc can’t export Boosts.",
-        label: "Arc’s export instructions", // i18n-ignore: English editorial edition only.
-        url: "https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc",
+          "Arc for Mac and Windows stopped working on December 22, 2026, and every Arc account was deactivated. Its maker says the app still opens to a signed-out screen where you can export your data as a list of links. Do that before you remove Arc, and keep the file private. We haven’t tested the export since the shutdown.",
+        label: "What Arc’s maker says still works", // i18n-ignore: English editorial edition only.
+        url: "https://arc.net/",
       },
       {
         title: "Import from the original computer", // i18n-ignore: English editorial edition only.
         detail:
-          "On Mac, open Settings → General → Import Data in Zen and choose Arc. Select a profile or All profiles, then choose Spaces and pinned tabs. Check Essentials for Favorites and look for overflow among the pins. Split views arrive as separate tabs. Compare nested folders with your saved links before removing Arc.",
+          "On Mac, open Settings → General → Import Data in Zen and choose Arc. Select a profile or All profiles, then choose Spaces and pinned tabs. Check Essentials for Favorites and look for overflow among the pins. Split views arrive as separate tabs. Compare nested folders with your saved links before removing Arc. We haven’t tested this import since Arc shut down.",
         label: "How Zen imports Arc profiles", // i18n-ignore: English editorial edition only.
         url: "https://github.com/zen-browser/desktop/blob/1.26b/src/zen/migration/ZenProfileMigrators.sys.mjs#L89-L96",
       },
