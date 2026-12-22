@@ -74,6 +74,7 @@ import {
   getAgentEngineReadinessAnswerRevision,
   isAgentChatAiSetupRequiredError,
   isLocalRuntimeEngine,
+  rememberAgentEngineSetupRefusal,
   useAgentEngineConfigured,
   type AgentEngineConfiguredState,
 } from "@agent-native/core/client/agent-chat";
@@ -2243,6 +2244,7 @@ const AgentKitAssistantChatBody = forwardRef<
         };
         serverConfirmedSetupMissingForScopeRef.current = refusal;
         setServerConfirmedSetupMissingForScope(refusal);
+        rememberAgentEngineSetupRefusal(readinessSource);
       }
     },
     [readinessSource, setupRefusalScope],
@@ -4708,10 +4710,8 @@ const AgentKitAssistantChatBody = forwardRef<
         setDeferredProviderSubmissionFailureId(null);
         setPendingProviderSubmissionVersion((version) => version + 1);
       } catch (error) {
-        if (active) {
-          rememberServerSetupRefusal(error);
-          dispatchSetupRequiredEvent(error, props.tabId, threadId);
-        }
+        rememberServerSetupRefusal(error);
+        dispatchSetupRequiredEvent(error, props.tabId, threadId);
         if (isSubmissionExpiredError(error)) {
           const submissions = await updateDeferredProviderSubmissions(
             threadId,

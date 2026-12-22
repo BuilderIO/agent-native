@@ -181,6 +181,7 @@ export {
   invalidateAgentEngineReadiness,
   isAgentChatAiSetupRequiredError,
   isLocalRuntimeEngine,
+  rememberAgentEngineSetupRefusal,
   requireAgentEngineConfiguredForDispatch,
   subscribeAgentEngineReadiness,
   LOCAL_RUNTIME_ENGINE_IDS,

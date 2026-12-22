@@ -129,6 +129,7 @@ const chatMocks = vi.hoisted(() => ({
   persistThreadSnapshot: vi.fn(async () => undefined),
   readiness: { canChat: true, missing: false, state: "configured" },
   readinessOptions: null as unknown,
+  rememberSetupRefusal: vi.fn(),
   fetchProviderState: vi.fn(async () => chatMocks.readiness.state),
   fileUploadStatus: {
     data: { configured: true },
@@ -766,6 +767,7 @@ vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => {
     ...actual,
     getAgentEngineReadinessAnswerRevision: () =>
       chatMocks.readiness.answerRevision ?? 0,
+    rememberAgentEngineSetupRefusal: chatMocks.rememberSetupRefusal,
     readAssistantChatComposerDraft: (key: string) =>
       chatMocks.composerDrafts.get(key) ?? null,
     writeAssistantChatComposerDraft: vi.fn((key: string, text: string) => {
@@ -1239,6 +1241,7 @@ beforeEach(() => {
   chatMocks.failureRunIds = ["run-1"];
   chatMocks.connectionError = null;
   chatMocks.readinessOptions = null;
+  chatMocks.rememberSetupRefusal.mockReset();
   chatMocks.setupCardProps = null;
   chatMocks.setupCardPropsHistory = [];
   chatMocks.providerGateProps = null;
@@ -7975,7 +7978,7 @@ describe("AgentKitAssistantChat host behavior", () => {
   it("shows the setup card when deferred replay is refused for missing setup", async () => {
     const threadId = chatMocks.threadId;
     const encodedThreadId = Array.from(threadId, (character) =>
-      character.codePointAt(0)!.toString(16),
+      character.charCodeAt(0).toString(16),
     ).join("-");
     const stateKey = `agentkit-deferred-provider-submissions:${encodedThreadId}`;
     chatMocks.readiness = {
@@ -8000,15 +8003,34 @@ describe("AgentKitAssistantChat host behavior", () => {
         },
       ],
     });
-    chatMocks.control.sendMessage.mockRejectedValueOnce(
-      Object.assign(new Error("Setup required"), {
+    const props = baseProps();
+    const missingSetupEvents: unknown[] = [];
+    const recordMissingSetup = (event: Event) =>
+      missingSetupEvents.push((event as CustomEvent<unknown>).detail);
+    window.addEventListener("agent-chat:missing-api-key", recordMissingSetup);
+    onTestFinished(() =>
+      window.removeEventListener(
+        "agent-chat:missing-api-key",
+        recordMissingSetup,
+      ),
+    );
+    chatMocks.control.sendMessage.mockImplementationOnce(async () => {
+      chatMocks.thread.messages = [
+        {
+          id: "optimistic-user",
+          role: "user",
+          parts: [{ type: "text", text: "Send this after reconnecting" }],
+        },
+      ];
+      await act(async () => root.render(<AgentKitAssistantChat {...props} />));
+      throw Object.assign(new Error("Setup required"), {
         code: "AGENT_CHAT_AI_SETUP_REQUIRED",
         state: "missing",
         status: 403,
-      }),
-    );
+      });
+    });
 
-    await mount(baseProps());
+    await mount(props);
     await flush();
 
     await vi.waitFor(() =>
@@ -8018,6 +8040,13 @@ describe("AgentKitAssistantChat host behavior", () => {
     );
     expect(chatMocks.setupCardProps).toMatchObject({ attached: true });
     expect(chatMocks.providerGateProps).toBeNull();
+    expect(missingSetupEvents).toContainEqual({
+      tabId: props.tabId,
+      threadId,
+    });
+    expect(chatMocks.rememberSetupRefusal).toHaveBeenCalledWith(
+      expect.objectContaining({ credentials: "include" }),
+    );
   });
 
   it("keeps a failed deferred send visible until the user retries or dismisses it", async () => {
