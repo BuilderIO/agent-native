@@ -139,7 +139,10 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   // oracle-change: Every product has an Overall cell. It reads "Not yet graded" until every category has a grade.
   // oracle-change: Compatibility doesn’t apply to Zed, so it now has a grade in every category that does.
   // oracle-change: The checked guide leaves out the old timings, so nothing there has a Performance or Overall grade and the table says so.
-  expect(code).not.toMatch(/aria-label="[^"]+ · (Overall|Performance) · /);
+  // oracle-change: The table shows every grade column that applies, so those cells read “Not yet graded” instead of leaving the column out.
+  expect(code).not.toMatch(
+    /aria-label="[^"]+ · (Overall|Performance) · [A-D] · /,
+  );
   expect(code).toContain("Performance and overall grades are coming.");
   // oracle-change: The OpenCode study is gone, so related guides link to the Conductor guide itself.
   expect(pages.get("claude-code")).toContain(
@@ -153,14 +156,13 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     expect(html).toContain('id="option-original"');
     // oracle-change: Only a guide with timings has a Performance column.
     expect(html?.includes(original + " · Performance")).toBe(html === photo);
-    // oracle-change: Photoshop’s letter is on hold while its reports are checked.
-    expect(html?.includes(original + " · User feedback · ")).toBe(
-      html === code,
-    );
+    // oracle-change: Photoshop’s reports have been rechecked, so it has a letter again.
+    expect(html).toContain(original + " · User feedback · ");
     const panels = [...(html ?? "").matchAll(/href="#(reports-[^"]+)"/g)];
     // oracle-change: Only a product with a User feedback grade links to its reports from the table.
     const graded = html?.match(/ · User feedback · [A-D] · /g) ?? [];
-    expect(graded.length > 0).toBe(html === code);
+    // oracle-change: PhotoCraft’s reports were rechecked, so the Photoshop page has a User feedback grade too.
+    expect(graded.length).toBeGreaterThan(0);
     expect(new Set(panels.map((panel) => panel[1])).size).toBe(graded.length);
     for (const panel of panels) expect(html).toContain('id="' + panel[1] + '"');
   }

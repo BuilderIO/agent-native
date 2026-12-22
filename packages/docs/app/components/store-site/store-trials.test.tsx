@@ -27,26 +27,10 @@ it.each([
   ).toBeGreaterThan(0);
 });
 
-it("offers a single scan and a separate two-page comparison for Acrobat", () => {
-  render(<StoreTrial slug="acrobat" />);
-  // oracle-change: The scan and the matching pair must download distinct PDFs.
-  for (const [name, pages] of [
-    [/scanned invoice/, 1],
-    [/matching pages/, 2],
-  ] as const) {
-    const link = screen.getByRole("link", { name });
-    expect(link.hasAttribute("download")).toBe(true);
-    const file = readFileSync(
-      resolve("public", "." + link.getAttribute("href")),
-      "latin1",
-    );
-    expect(file.startsWith("%PDF-")).toBe(true);
-    expect(file.match(/\/Type\s*\/Page\b/g)).toHaveLength(pages);
-  }
-  const image = screen.getByRole("img");
-  expect(
-    readFileSync(resolve("public", "." + image.getAttribute("src"))).length,
-  ).toBeGreaterThan(0);
+it("leaves the old exercise off a guide with its own page file", () => {
+  // oracle-change: The checked Acrobat guide replaced the scan exercise and its two practice PDFs.
+  const { container } = render(<StoreTrial slug="acrobat" />);
+  expect(container.innerHTML).toBe("");
 });
 
 it.each(["lightroom"])(

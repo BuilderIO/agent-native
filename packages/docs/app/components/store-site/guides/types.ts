@@ -135,6 +135,8 @@ export type AppGuide = {
   edition: string;
   /** Opening paragraph, when it differs from the search description. */
   intro?: string;
+  /** The short review near the top. Grades and report totals come from the template. */
+  verdict?: Verdict;
   /** Leave out to drop the launch test from this review. */
   launch?: string;
   speed?: string;
@@ -171,12 +173,39 @@ export type AppGuide = {
   /** Replaces parts of the original’s performance notes. */
   performanceText?: Partial<PerformanceText>;
   compatibility: Compatibility;
-  /** Worked examples of single features, shown after the image comparisons. */
-  stories?: StoryStudy[];
+  /** This review’s own examples, shown after the shared image comparisons. */
+  stories?: (ImageStudy | StoryStudy)[];
   questions?: Question[];
   reports?: GuideFeedback[];
+  /** Feature notes that differ from the alternatives page, keyed by row id. */
+  notes?: Record<string, string>;
   /** Keyed by the original’s study id. */
   studies: Record<string, StudyText>;
+};
+
+/** What using an app is like, then its good and bad points. `**bold**` marks the scannable part. */
+export type Verdict = { intro: string; good: string[]; bad: string[] };
+
+/** An exact quote. A mixed one fits neither kind, so leave it out. */
+export type ReviewQuote = {
+  kind: "good" | "bad";
+  text: string;
+  source: string;
+  url: string;
+};
+
+/** One app's written review on an alternatives page. */
+export type AppReviewText = Verdict & {
+  /** The first one leads and the rest open below it. Leave out when nobody has said anything useful yet. */
+  quotes?: ReviewQuote[];
+  /** The original’s button. Other apps already have one. */
+  link?: [label: string, url: string];
+  /** Questions about this app only. */
+  questions: {
+    q: string;
+    a: string;
+    sources: [label: string, url: string][];
+  }[];
 };
 
 /** One product's part of an alternatives page. Leave out what isn't known. */
@@ -188,6 +217,8 @@ export type ProductSection = {
   bad?: string;
   /** Replaces the gallery from the app’s review or listing. */
   slides?: GuideSlide[];
+  /** Replaces `unique`, `good` and `bad`, and draws the review layout. */
+  review?: AppReviewText;
 };
 
 /** The words on one alternatives page. */

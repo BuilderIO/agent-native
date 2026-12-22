@@ -22,6 +22,7 @@ import {
   alternativesPath,
   type Comparison,
 } from "./store-alternatives-data";
+import { AppReview } from "./store-app-review";
 import type { RankingRows } from "./store-benchmark-ranking";
 import { editorChoice } from "./store-choices";
 import { UserFeedback } from "./store-community";
@@ -60,6 +61,7 @@ import {
 import { DesignFidelity, PsdFidelity } from "./store-file-fidelity";
 import { guideScore } from "./store-file-results";
 import { Grade } from "./store-grade";
+import { PreviewGrades } from "./store-grade-preview";
 import {
   appGrades,
   GradeTable,
@@ -902,6 +904,7 @@ const sectionCopy = {
   good: "The good",
   bad: "The bad",
   review: "See our {{app}} breakdown",
+  full: "See our full {{app}} breakdown",
   further: "Further reading",
 };
 
@@ -965,6 +968,9 @@ function originalSection(
     : [];
 }
 
+const outlined =
+  "inline-flex items-center gap-2 rounded-lg border border-[var(--b-border-default)] px-4 py-2 text-sm font-medium hover:border-[var(--b-text-secondary)]";
+
 /** One section per product, the original first. */
 function AppSections({
   guide,
@@ -1015,6 +1021,8 @@ function AppSections({
       feedbackFor(page.fieldwork, name, displayName(name)),
     )?.name;
   const overview = words?.overview ?? decision?.overview;
+  const { trial, additionalTrials = [] } = page.fieldwork ?? {};
+  const trials = [...(trial ? [trial] : []), ...additionalTrials];
   return (
     <section id="interface" className="scroll-mt-32 space-y-10">
       {english && (
@@ -1067,6 +1075,70 @@ function AppSections({
             {name}
           </>
         );
+        const own = id === "original" ? grades[0] : graded;
+        const actions = (
+          <>
+            {app && apps.length > 1 && <StoreActions type="app" id={app.id} />}
+            {text?.review && found ? (
+              <Link to={found.path} className={link}>
+                {sectionCopy.full.replace("{{app}}", name)}
+                <IconArrowRight size={16} aria-hidden />
+              </Link>
+            ) : (
+              review && (
+                <Link to={review.path} className={outlined}>
+                  {sectionCopy.review.replace("{{app}}", name)}
+                  <IconArrowRight size={16} aria-hidden />
+                </Link>
+              )
+            )}
+            {item && !review && !text?.review && (
+              <Link className={link} to={path(item.path)}>
+                {t("store.modDetail.about", { app: name })}
+                <IconArrowRight size={15} aria-hidden />
+              </Link>
+            )}
+            {english && highlight && app?.id === highlight.app && (
+              <Link className={link} to={modHref(path, highlight)}>
+                {modName(highlight.id)} mod
+                <IconArrowRight size={16} aria-hidden />
+              </Link>
+            )}
+            {outside && (
+              <a href={outside.href} className={text?.review ? outlined : link}>
+                {outside.action}
+                <IconArrowUpRight size={16} aria-hidden />
+              </a>
+            )}
+            {text?.review?.link && (
+              <a href={text.review.link[1]} className={outlined}>
+                {text.review.link[0]}
+                <IconArrowUpRight size={16} aria-hidden />
+              </a>
+            )}
+            {!listed && decision && (
+              <a href={decision.reference.url} className={link}>
+                {decision.reference.label}
+                <IconArrowUpRight size={16} aria-hidden />
+              </a>
+            )}
+            {english && publisher?.app === displayName(name) && (
+              <a href={publisher.source} className={link}>
+                {article.source}
+                <IconArrowUpRight size={15} aria-hidden />
+              </a>
+            )}
+            {!listed && reference && (
+              <a href={reference} className={link}>
+                {article.view + guide.name + article.workspace}
+                <IconArrowUpRight size={15} aria-hidden />
+              </a>
+            )}
+          </>
+        );
+        const gradeRow = english && graded && (
+          <Grades product={graded} shown={shown} />
+        );
         return (
           <section
             key={id}
@@ -1097,122 +1169,99 @@ function AppSections({
                 <Highlights text={text.intro} />
               </p>
             )}
-            <div
-              className={
-                slides.length > 0 || shot
-                  ? "mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
-                  : "mt-4"
-              }
-            >
-              {slides.length > 0 ? (
-                <div className="min-w-0">
-                  <InterfaceGallery slides={slides} />
-                </div>
-              ) : (
-                app &&
-                shot && (
-                  <StoreScreenshot
-                    {...(guideIllustration(page, app.id) ?? {
-                      ...shot,
-                      alt: app.name,
-                    })}
-                    hero={false}
-                    className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"
-                  />
-                )
-              )}
-              <div className="flex min-w-0 max-w-prose flex-col items-start gap-5">
-                {notes.map(
-                  ([heading, copy]) =>
-                    copy && (
-                      <div key={heading}>
-                        <h4 className="m-0 mb-1 text-base font-medium">
-                          {heading}
-                        </h4>
+            {english && name === firstFeedback && (
+              <span id="reports" className="block scroll-mt-32" />
+            )}
+            {text?.review ? (
+              <AppReview
+                text={text.review}
+                slides={slides}
+                grades={
+                  own && (
+                    <PreviewGrades
+                      product={own}
+                      products={grades}
+                      grid={page.fieldwork?.grid}
+                      trials={trials}
+                      reports={reports}
+                      results={page.scores}
+                      taskLabels={
+                        originalGuide(guide.slug)?.performance?.shortLabels
+                      }
+                    />
+                  )
+                }
+                feedbackId={"reports-" + id}
+                actions={actions}
+              />
+            ) : (
+              <div
+                className={
+                  slides.length > 0 || shot
+                    ? "mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
+                    : "mt-4"
+                }
+              >
+                {slides.length > 0 ? (
+                  <div className="min-w-0">
+                    <InterfaceGallery slides={slides} />
+                  </div>
+                ) : (
+                  app &&
+                  shot && (
+                    <StoreScreenshot
+                      {...(guideIllustration(page, app.id) ?? {
+                        ...shot,
+                        alt: app.name,
+                      })}
+                      hero={false}
+                      className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"
+                    />
+                  )
+                )}
+                <div className="flex min-w-0 max-w-prose flex-col items-start gap-5">
+                  {notes.map(
+                    ([heading, copy]) =>
+                      copy && (
+                        <div key={heading}>
+                          <h4 className="m-0 mb-1 text-base font-medium">
+                            {heading}
+                          </h4>
+                          <p className={body}>
+                            <Highlights text={copy} />
+                          </p>
+                        </div>
+                      ),
+                  )}
+                  {!text && item && (
+                    <>
+                      {option ? (
                         <p className={body}>
-                          <Highlights text={copy} />
+                          <Highlights text={option.detail} />
                         </p>
-                      </div>
-                    ),
-                )}
-                {!text && item && (
-                  <>
-                    {option ? (
-                      <p className={body}>
-                        <Highlights text={option.detail} />
-                      </p>
-                    ) : item.features ? (
-                      <ul className="m-0 grid gap-x-6 gap-y-1 ps-4 text-[var(--b-text-secondary)] sm:grid-cols-2">
-                        {item.features.map((feature) => (
-                          <li key={feature} className="list-disc">
-                            {feature}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className={body}>{item.description}</p>
-                    )}
-                  </>
-                )}
-                {option?.example && <ExampleCode text={option.example} />}
-                {english && graded && <Grades product={graded} shown={shown} />}
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-                  {app && apps.length > 1 && (
-                    <StoreActions type="app" id={app.id} />
+                      ) : item.features ? (
+                        <ul className="m-0 grid gap-x-6 gap-y-1 ps-4 text-[var(--b-text-secondary)] sm:grid-cols-2">
+                          {item.features.map((feature) => (
+                            <li key={feature} className="list-disc">
+                              {feature}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className={body}>{item.description}</p>
+                      )}
+                    </>
                   )}
-                  {review && (
-                    <Link
-                      to={review.path}
-                      className="inline-flex items-center gap-2 rounded-lg border border-[var(--b-border-default)] px-4 py-2 text-sm font-medium hover:border-[var(--b-text-secondary)]"
-                    >
-                      {sectionCopy.review.replace("{{app}}", name)}
-                      <IconArrowRight size={16} aria-hidden />
-                    </Link>
-                  )}
-                  {item && !review && (
-                    <Link className={link} to={path(item.path)}>
-                      {t("store.modDetail.about", { app: name })}
-                      <IconArrowRight size={15} aria-hidden />
-                    </Link>
-                  )}
-                  {english && highlight && app?.id === highlight.app && (
-                    <Link className={link} to={modHref(path, highlight)}>
-                      {modName(highlight.id)} mod
-                      <IconArrowRight size={16} aria-hidden />
-                    </Link>
-                  )}
-                  {outside && (
-                    <a href={outside.href} className={link}>
-                      {outside.action}
-                      <IconArrowUpRight size={16} aria-hidden />
-                    </a>
-                  )}
-                  {!listed && decision && (
-                    <a href={decision.reference.url} className={link}>
-                      {decision.reference.label}
-                      <IconArrowUpRight size={16} aria-hidden />
-                    </a>
-                  )}
-                  {english && publisher?.app === displayName(name) && (
-                    <a href={publisher.source} className={link}>
-                      {article.source}
-                      <IconArrowUpRight size={15} aria-hidden />
-                    </a>
-                  )}
-                  {!listed && reference && (
-                    <a href={reference} className={link}>
-                      {article.view + guide.name + article.workspace}
-                      <IconArrowUpRight size={15} aria-hidden />
-                    </a>
-                  )}
+                  {option?.example && <ExampleCode text={option.example} />}
+                  {gradeRow}
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                    {actions}
+                  </div>
                 </div>
               </div>
-            </div>
-            {english && reports && (
+            )}
+            {english && reports && !text?.review && (
               <div className="mt-8">
-                {name === firstFeedback && (
-                  <span id="reports" className="block scroll-mt-32" />
-                )}
                 <UserFeedback
                   id={"reports-" + id}
                   name={name}

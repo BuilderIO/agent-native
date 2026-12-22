@@ -1,3 +1,6 @@
+import { acrobat } from "./acrobat";
+import { amplitude } from "./amplitude";
+import { appleNotes } from "./apple-notes";
 import { arc } from "./arc";
 import { chatgpt } from "./chatgpt";
 import { claudeCode } from "./claude-code";
@@ -7,12 +10,20 @@ import { finder } from "./finder";
 import { googleChrome } from "./google-chrome";
 import { manus } from "./manus";
 import { midjourney } from "./midjourney";
+import { notion } from "./notion";
+import { onenote } from "./onenote";
+import { pitch } from "./pitch";
 import { pixelmator } from "./pixelmator";
+import { powerpoint } from "./powerpoint";
+import { todoist } from "./todoist";
 import type { GuideData } from "./types";
 import { vsCode } from "./vs-code";
 import { warp } from "./warp";
 
 const pages: GuideData[] = [
+  acrobat,
+  amplitude,
+  appleNotes,
   arc,
   chatgpt,
   claudeCode,
@@ -22,7 +33,12 @@ const pages: GuideData[] = [
   googleChrome,
   manus,
   midjourney,
+  notion,
+  onenote,
+  pitch,
   pixelmator,
+  powerpoint,
+  todoist,
   vsCode,
   warp,
 ];

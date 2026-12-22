@@ -19,10 +19,9 @@ https://www.lpi.usra.edu/resources/apollo/images/print/AS11/40/5878.jpg
 https://science.nasa.gov/resource/apollo-11-bootprint/
 lightcraft-compare.png — LightCraft 0.22.0 showing those two frames in Compare, with 5878 rated and picked.
 rail-figma-editor.png — Our Figma capture of the original Fern Rail ticket with SVG export settings open. The same capture appears in scripts/store-evidence/rail-ticket.
-summit-photocraft.webp and summit-photoshop.webp — Our captures of the same layered Summit document. Mountain photograph from https://www.pexels.com/photo/417173/.
 storefront-figcraft.webp and storefront-figma.webp — Our captures of the same fictional audio shop imported from a single SVG in FigCraft and Figma.
-lake-photocraft.webp and lake-photoshop.webp — Our captures of the same alpine lake photograph from https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=2700.
-curves-photocraft.webp and curves-photoshop.webp — Our captures of Curves on the same sunset photograph from https://images.pexels.com/photos/189349/pexels-photo-189349.jpeg?auto=compress&cs=tinysrgb&w=2700.
+lake-photocraft.webp and lake-photoshop-window.webp — Our captures of the same alpine lake photograph from https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=2700.
+curves-photocraft.webp and curves-photoshop-window.webp — Our captures of Curves on the same sunset photograph from https://images.pexels.com/photos/189349/pexels-photo-189349.jpeg?auto=compress&cs=tinysrgb&w=2700.
 psd/ — Photoshop and PhotoCraft exports and pixel comparisons of psd-tools fixtures. Sources and license in scripts/store-evidence/psd-import/.
 fig-files/ — Embedded previews, matched renders and difference images. See scripts/store-evidence/fig-files/manifest.json for each source and logs/ for repository licenses.
 storefront/ — Fictional Aural designs and exports. Source artwork and prompt in scripts/store-evidence/storefront/.

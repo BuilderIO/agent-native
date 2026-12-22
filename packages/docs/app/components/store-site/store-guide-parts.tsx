@@ -9,6 +9,7 @@ import { feedbackMeaning } from "./store-community-data";
 import { editorPrice } from "./store-comparison-sources";
 import { Highlights } from "./store-highlights";
 import { reviewCopy } from "./store-review-data";
+import { weightsText } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
 
 const copy = {
@@ -16,10 +17,8 @@ const copy = {
   method: "Sources and grading",
   credits: "Credits",
   license: "License",
-  weights:
-    "Features count for 40%, file or extension compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%. An app gets an overall grade once it has a grade in every category. A score of 90 earns an A, 75 a B and 50 a C.",
   feedback:
-    "The grade counts sources with at least 40 firsthand reports each. The bar shows every firsthand report we read. We never score bug trackers, support forums or reviews of a phone app we don’t compare.",
+    "The grade needs at least 40 firsthand reports. The bar shows every firsthand report we read. We never score bug trackers, support forums or reviews of a phone app we don’t compare.",
 };
 
 const section =
@@ -239,7 +238,7 @@ export function HowWeGrade({ children }: { children: ReactNode }) {
           />
         </summary>
         <div className="grid gap-4 pb-6 text-[var(--b-text-secondary)]">
-          <p className={text}>{copy.weights}</p>
+          <p className={text}>{weightsText()}</p>
           <p className={text}>
             <Highlights
               text={`**User feedback.** ${feedbackMeaning} ${copy.feedback}`}

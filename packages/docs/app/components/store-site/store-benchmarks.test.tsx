@@ -62,7 +62,6 @@ it.each([390, 1440])(
       event.preventDefault();
     });
     for (const [bar, row, href] of [
-      // oracle-change: PhotoCraft has no overall score until it has enough user reports, so only its row links to it.
       [
         // oracle-change: The checked Claude Code guide has no timings, so OpenCode has only a row.
         undefined,
@@ -70,7 +69,7 @@ it.each([390, 1440])(
         "/apps/alternatives/claude-code/#score-opencode",
       ],
       [
-        undefined,
+        /^PhotoCraft · /,
         /^PhotoCraft, Adobe Photoshop, Overall /,
         "/apps/reviews/photocraft/",
       ],
@@ -140,8 +139,8 @@ it("filters both rankings and links to the methodology", () => {
   expect(view.getAllByRole("link", { name: /^GridCraft/ })).toHaveLength(1);
   expect(view.queryByRole("link", { name: /^VS Code \(OSS\)/ })).toBeNull();
   fireEvent.click(view.getByRole("button", { name: "Creative" }));
-  // oracle-change: PhotoCraft has no overall score yet.
-  expect(view.getAllByRole("link", { name: /^PhotoCraft/ })).toHaveLength(1);
+  // oracle-change: PhotoCraft has a grade in every category, so it’s in the chart as well as the table.
+  expect(view.getAllByRole("link", { name: /^PhotoCraft/ })).toHaveLength(2);
   expect(view.queryByRole("link", { name: /^GridCraft/ })).toBeNull();
 });
 
@@ -213,13 +212,22 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     view
       .getByRole("link", { name: (name) => name.startsWith(app + ", ") })
       .querySelector(":scope > span:nth-child(3)")?.textContent;
+  const order = view
+    .getAllByRole("link")
+    .map((item) => item.getAttribute("aria-label")?.split(", ")[0] ?? "");
+  const place = (app: string) => order.indexOf(app);
+  // oracle-change: Ranked apps come first and the rest follow by name, so the order doesn’t suggest a place.
+  expect(place("PhotoCraft")).toBeGreaterThan(-1);
+  expect(place("PhotoCraft")).toBeLessThan(place("Compositor"));
+  expect(place("Compositor")).toBeLessThan(place("GridCraft"));
+  expect(place("GridCraft")).toBeLessThan(place("OpenCode"));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
   // oracle-change: Brave is no longer timed, so DBeaver, which has every grade, covers the weights.
   const dbeaverScore = score("DBeaver");
   // oracle-change: An app without a measured performance score has no overall score.
   expect(dbeaverScore).toMatch(/^[A-D]\d/);
-  // oracle-change: An app without enough user reports has no overall score either.
-  expect(score("PhotoCraft")).toBe("Not yet graded");
+  // oracle-change: PhotoCraft’s rechecked reports complete its grades.
+  expect(score("PhotoCraft")).toBe("B77.7");
   expect(score("GridCraft")).toBe("Not yet graded");
   fireEvent.change(view.getByRole("slider", { name: "User feedback" }), {
     target: { value: "100" },
@@ -247,6 +255,35 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
   expect(score("DBeaver")).toBe(dbeaverScore);
+});
+
+it("ranks only apps with every grade and lists the rest with the grades they have", () => {
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const names = (heading: string) =>
+    [
+      ...(view
+        .getByRole("heading", { name: heading })
+        .parentElement?.querySelectorAll("a") ?? []),
+    ].map((row) => row.getAttribute("aria-label") ?? "");
+  const total = names("Rankings").length + names("Not ranked yet").length;
+  expect(total).toBe(benchmarkRows().length);
+  for (const label of names("Rankings"))
+    expect(label).not.toContain("Not yet graded");
+  for (const label of names("Not ranked yet")) {
+    expect(label).toContain("Overall Not yet graded");
+    expect(label).toMatch(/ · [\d.]+\/100/);
+  }
+  // Moving all the weight away from a missing grade ranks nobody new.
+  const unranked = names("Not ranked yet");
+  fireEvent.change(view.getByRole("slider", { name: "Features" }), {
+    target: { value: "100" },
+  });
+  expect(names("Not ranked yet")).toEqual(unranked);
+  // Nothing to rank still explains itself.
+  fireEvent.click(view.getByRole("button", { name: "Office" }));
+  expect(view.queryByRole("heading", { name: "Rankings" })).toBeNull();
+  expect(view.getByText(/^None of these apps has a grade in/)).toBeTruthy();
+  expect(names("Not ranked yet")).toHaveLength(3);
 });
 
 it("switches OpenPencil screenshots, captions and full-size links together", async () => {

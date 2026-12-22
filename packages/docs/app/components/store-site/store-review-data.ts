@@ -1,6 +1,8 @@
 // The comparison and the individual reviews use the same test records.
 // These notes explain how those results affect a particular job.
 export const reviewCopy = {
+  good: "The good",
+  bad: "The bad",
   related: "Related guides", // i18n-ignore: English editorial reviews and their Markdown mirrors only.
   link: "Read the review and benchmarks", // i18n-ignore: Only English listings and comparisons link to the reviews.
   guide: "Compare free Photoshop alternatives",
