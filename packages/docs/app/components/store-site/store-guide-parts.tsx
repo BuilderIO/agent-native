@@ -102,7 +102,7 @@ export function SectionNav({
       {links.map(([id, label]) => (
         <a
           key={id}
-          className="hidden lg:block hover:text-[var(--b-text-primary)] aria-[current=location]:text-[var(--b-text-primary)] last:ms-auto last:text-blue-300 light:last:text-blue-800"
+          className="hidden lg:block hover:text-[var(--b-text-primary)] aria-[current=location]:text-[var(--b-text-primary)] last:ms-auto last:text-[var(--b-text-link)]"
           aria-current={active === id ? "location" : undefined}
           href={"#" + id}
         >
