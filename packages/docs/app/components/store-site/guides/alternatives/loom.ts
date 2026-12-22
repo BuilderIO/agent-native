@@ -96,7 +96,7 @@ export const loomAlternatives: AlternativesGuide = {
   apps: {
     clips: {
       intro:
-        "Agent-Native Clips is a free, open-source screen recorder with trimming and share links. It’s still in beta, and you connect the storage for your videos yourself.",
+        "Agent-Native Clips is a free, open-source screen recorder with trimming and share links. We make Agent-Native Clips. It’s still in beta, and you connect the storage for your videos yourself.",
       slides: [
         {
           src: "/store-preview/guides/loom-alternatives/clips-cut.webp",
@@ -123,7 +123,7 @@ export const loomAlternatives: AlternativesGuide = {
         good: [
           "**You can undo a cut.** Trim the start, or ask the assistant to cut silences and filler words. If you don’t like the result, you can undo it later.",
           "**You can cover up a password you showed by mistake.** New recordings are public unless you or an admin choose otherwise, so set this one to private first. Draw a box over the password and check that it’s covered everywhere it appears. The box alone doesn’t remove it from the video. Burning it in does, but that deletes the original and can’t be undone. When you’re sure, choose Burn in, and check the result before you share.",
-          "**You can bring videos over from Loom.** Paste the link of a public Loom video and Clips saves a copy in your library, with the transcript if Loom provides one.",
+          "**You can bring videos over from Loom.** Paste the link of a public Loom video. Clips saves a copy if Loom makes the file available, along with any public transcript. If Loom doesn’t, the video still plays from there, so keep the original.",
         ],
         bad: [
           "**You need storage to get everything working.** You connect Builder.io, which has a free tier, or your own storage account such as Amazon S3. If those words mean nothing to you, Loom will be easier.",
@@ -140,7 +140,7 @@ export const loomAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I cancel Loom after importing my videos into Clips?",
-            a: "Check each one first. Clips’ guide says it saves a copy of a public Loom video in your library. We haven’t tried it, so open every copy in Clips and play it before you cancel.",
+            a: "Check each one first. Clips saves a copy only if Loom makes the video file available. Otherwise it plays the video from Loom, so you’d need to keep the original there. We haven’t tried it, so open every video in Clips and play it before you cancel.",
             sources: [
               [
                 "Clips documentation",

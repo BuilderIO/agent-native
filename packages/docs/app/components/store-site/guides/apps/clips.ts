@@ -21,7 +21,7 @@ export const clips: AppGuide = {
       "**Your company can run its own copy.** The code is open source, and the videos can sit in storage you control. There are apps for Mac, Windows and Linux, a web version and a Chrome extension.",
     ],
     bad: [
-      "**New recordings start out public.** Anyone with the link can watch until you change that, and the web recorder tries to copy the link for you when you finish. Check who can see a video before you paste it anywhere.",
+      "**New recordings start out public, unless you or an admin choose otherwise.** Anyone with the link can watch until you change that, and the web recorder tries to copy the link for you when you finish. Check who can see a video before you paste it anywhere.",
       "**Hiding details took us several tries.** Making the cover permanent failed twice on one recording and worked on another. Leave yourself time, and watch the finished video before you send it.",
       "**Test joining and downloading before you switch.** One person couldn’t join a 12-minute video to a 3-minute one, and that report was still open on December 22, 2026. Our own short edited video was still being prepared for download when we stopped waiting, though that may have been our test browser.",
     ],
@@ -67,7 +67,7 @@ export const clips: AppGuide = {
   takeaway:
     "**Switch to Agent-Native Clips if you’ve hit Loom’s 25-video limit, only pay to trim, or want your videos in storage you control.** Record one short walkthrough first, and send it to someone you trust.\n\n**Stay with Loom if you record on your phone, already pay for it and make long videos, or don’t want to think about storage.** Stay, too, if your team relies on Loom’s summaries every day.",
   feedback:
-    "We used our own copy of Agent-Native Clips in a test browser, with an invented list of orders. We didn’t use a camera, join videos, import from Loom or try the desktop apps. We also didn’t try passwords, comments, view counts, browser logs or AI titles. Saving an edited copy hadn’t finished when we stopped waiting, and it may have been our test browser. Those parts come from the public documentation and code. Loom’s side comes from its pricing and help pages, because we haven’t used a Loom account. Nothing has been timed, so there’s no overall grade. We make Agent-Native Clips.",
+    "We used our own copy of Agent-Native Clips in a test browser, with an invented list of orders. We didn’t use a camera, join videos, import from Loom or try the desktop apps. We also didn’t try passwords, comments, view counts, browser logs or AI titles. Saving an edited copy hadn’t finished when we stopped waiting, and it may have been our test browser. Those parts come from the public documentation and code. Loom’s side comes from its pricing and help pages, because we haven’t used a Loom account. We make Agent-Native Clips.",
   original: "loom",
   studies: {},
   stories: [

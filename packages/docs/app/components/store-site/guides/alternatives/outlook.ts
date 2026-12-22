@@ -133,10 +133,9 @@ export const outlookAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Your company may not let it in.** One person’s work account refused it because their employer doesn’t allow outside apps. Ask your IT team first.",
-          "**Some Outlook.com addresses can’t send.** Microsoft has switched off the route it uses for many newer accounts. Their mail waits in the Outbox, and you’d have to send it from a browser.",
+          "**Some Outlook.com addresses can’t send.** Microsoft has switched off the route it uses for many newer accounts. Their mail waits in the Outbox. You can send it from Outlook on the web instead.",
           "**Some everyday tools are missing.** There’s no Snooze button, Quick Steps or Focused Inbox, and it can’t save your mail back out as a .pst.",
         ],
-        note: "New: first released October 2026",
         quotes: [
           {
             kind: "good",
