@@ -17,6 +17,7 @@ import {
   needsNoFixProof,
   parseProofCommand,
   parseReports,
+  bindMergeBase,
 } from "./feedback-fix-proof.ts";
 
 const SCRIPT = resolve(import.meta.dirname, "feedback-fix-proof.ts");
@@ -612,5 +613,55 @@ describe("feedback-fix-proof", () => {
 
   it("has nothing to check without a Reports section", () => {
     assert.equal(gate("## Summary\nhi\n").status, 0);
+  });
+});
+
+describe("bindMergeBase", () => {
+  const dir = mkdtempSync(join(tmpdir(), "feedback-fix-proof-merge-"));
+  after(() => rmSync(dir, { recursive: true, force: true }));
+  const g = (...args: string[]) =>
+    spawnSync("git", args, { cwd: dir, encoding: "utf8" }).stdout.trim();
+  g("init", "-q", "-b", "main");
+  g("config", "user.email", "t@example.com");
+  g("config", "user.name", "t");
+  writeFileSync(join(dir, "a.txt"), "a\n");
+  g("add", "-A");
+  g("commit", "-qm", "first");
+  const firstParent = g("rev-parse", "HEAD");
+  g("checkout", "-q", "-b", "pr");
+  writeFileSync(join(dir, "a.test.ts"), "");
+  g("add", "-A");
+  g("commit", "-qm", "pr");
+  const prHead = g("rev-parse", "HEAD");
+  g("checkout", "-q", "main");
+  g("merge", "-q", "--no-ff", "-m", "merge ref", "pr");
+  // The base branch moves after the pull request event, so the event's base
+  // sha is not the merge commit's first parent.
+  g("checkout", "-q", "-b", "later", firstParent);
+  writeFileSync(join(dir, "prod.txt"), "x\n");
+  g("add", "-A");
+  g("commit", "-qm", "later");
+  const staleBase = g("rev-parse", "HEAD");
+  g("checkout", "-q", "main");
+
+  it("binds to the merge commit's real first parent", () => {
+    assert.deepEqual(bindMergeBase(prHead, staleBase, dir), {
+      ok: true,
+      base: firstParent,
+    });
+  });
+
+  it("keeps the given base when HEAD is the PR head", () => {
+    g("checkout", "-q", "pr");
+    assert.deepEqual(bindMergeBase(prHead, staleBase, dir), {
+      ok: true,
+      base: staleBase,
+    });
+    g("checkout", "-q", "main");
+  });
+
+  it("fails closed when HEAD is not this PR head or a merge of it", () => {
+    const result = bindMergeBase(staleBase, firstParent, dir);
+    assert.equal(result.ok, false);
   });
 });

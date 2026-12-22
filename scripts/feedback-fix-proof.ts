@@ -36,6 +36,33 @@ import { fileURLToPath } from "node:url";
 export const TEST_PATH =
   /(^|\/)(__tests__|e2e)\/|^tests?\/|\.(test|spec|e2e)\.[cm]?[jt]sx?$|^\.changeset\/.+\.md$/;
 
+// HEAD is either the PR head itself (keep the given base) or the merge commit
+// of that head into the base branch (use its first parent). Anything else means
+// the checkout is not this PR head, so nothing can be proven.
+export function bindMergeBase(
+  prHead: string,
+  givenBase: string,
+  cwd?: string,
+): { ok: true; base: string } | { ok: false; reason: string } {
+  const run = (...args: string[]) =>
+    spawnSync("git", args, { encoding: "utf8", cwd }).stdout.trim();
+  const [head, ...parents] = run(
+    "rev-list",
+    "--parents",
+    "-n",
+    "1",
+    "HEAD",
+  ).split(" ");
+  if (head === prHead) return { ok: true, base: givenBase };
+  if (parents.length === 2 && parents[1] === prHead) {
+    return { ok: true, base: parents[0] };
+  }
+  return {
+    ok: false,
+    reason: `HEAD ${head} is neither PR head ${prHead} nor a merge of it (parents: ${parents.join(", ") || "none"})`,
+  };
+}
+
 export const DOC_PATH = /(^|\/)(docs|changelog)\/.+\.mdx?$|(^|\/)README\.mdx?$/;
 
 const RIDES_ALONG = /^\.changeset\/|(^|\/)changelog\//;
@@ -265,11 +292,23 @@ function main() {
     process.exit(2);
   }
 
-  const base =
+  let base =
     process.env.BASE_SHA ||
     spawnSync("git", ["merge-base", "HEAD", "origin/main"], {
       encoding: "utf8",
     }).stdout.trim();
+  // On a pull request merge ref, the workflow base can differ from the merge
+  // commit's real first parent when the base branch moved after the event.
+  // Bind to the actual parent, and fail closed if the checkout is not this head.
+  const prHead = process.env.PR_HEAD_SHA;
+  if (prHead) {
+    const bound = bindMergeBase(prHead, base);
+    if (!bound.ok) {
+      console.error(`feedback-fix-proof: could not run: ${bound.reason}`);
+      process.exit(2);
+    }
+    base = bound.base;
+  }
   if (!base) {
     console.error(
       "feedback-fix-proof: could not run: set BASE_SHA or fetch origin/main",
