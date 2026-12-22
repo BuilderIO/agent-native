@@ -39,7 +39,10 @@ const monthLabel = (month: string, style: "long" | "short" = "long") =>
     timeZone: "UTC",
   });
 const [firstMonth = "", lastMonth = ""] = [months.at(0), months.at(-1)];
-export const activityPeriod = `${monthLabel(firstMonth)} to ${monthLabel(lastMonth)} ${lastMonth.slice(0, 4)}`;
+const periodFrom = (first: string) =>
+  (first === lastMonth ? "" : monthLabel(first) + " to ") +
+  `${monthLabel(lastMonth)} ${lastMonth.slice(0, 4)}`;
+export const activityPeriod = periodFrom(firstMonth);
 
 function activity(name: string) {
   const project = projects.find((item) => item.name === name);
@@ -49,8 +52,19 @@ function activity(name: string) {
   if (stats.mirror) return;
   if (stats.commits.length !== months.length)
     throw new Error("Incomplete activity for " + project.repo);
+  // Leave out the months before the code existed. An imported project can have
+  // changes that are older than its repository.
+  const created = months.findIndex(
+    (month) => month >= stats.created.slice(0, 7),
+  );
+  const changed = stats.commits.findIndex(Boolean);
+  const start = Math.min(...[created, changed].filter((i) => i >= 0));
+  if (!Number.isFinite(start)) return;
   return {
-    commits: stats.commits,
+    start,
+    labels: months.slice(start).map((month) => monthLabel(month, "short")),
+    period: periodFrom(months[start] ?? ""),
+    commits: stats.commits.slice(start),
     archived: stats.archived,
     scope: project.scope,
     url: "https://github.com/" + stats.repo,
@@ -107,10 +121,7 @@ export function releaseSummary({ score, releases }: ProductDevelopment) {
 
 export function changesText({ changes }: ProductDevelopment) {
   return changes?.commits
-    .map(
-      (count, i) =>
-        `${monthLabel(months[i] ?? "", "short")} ${count.toLocaleString("en-US")}`,
-    )
+    .map((count, i) => `${changes.labels[i]} ${count.toLocaleString("en-US")}`)
     .join(", ");
 }
 
