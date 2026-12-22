@@ -1,5 +1,6 @@
 import type { GuideData } from "./types";
 
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const excel: GuideData = {
   slug: "excel",
   grid: {
@@ -53,8 +54,8 @@ export const excel: GuideData = {
       {
         id: "pivottables",
         name: "PivotTables",
-        values: ["verified", "verified", "verified", "verified", "mod"],
-        note: "A PivotTable sums up a long list by group. GridCraft’s covers the basics but has no calculated items, and a Distinct Count turns into a plain Count if you refresh it in Excel. People also report PivotTables that Excel couldn’t open after GridCraft saved them. Univer Sheets can make a one-time summary with the Quick pivot mod.",
+        values: ["verified", "partial", "verified", "verified", "mod"],
+        note: "A PivotTable sums up a long list by group. GridCraft can make them, according to its documentation, but we haven’t tested them. It has no calculated items, some PivotTables lose fields or disappear when it saves, and a Distinct Count turns into a plain Count if you refresh it in Excel. Univer Sheets can make a one-time summary with the Quick pivot mod.",
         sources: [
           "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data",
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/target-app-parity.md",
@@ -118,7 +119,7 @@ export const excel: GuideData = {
     ],
   },
   gridIntro:
-    "For everyday work, **four of the five cover the basics**: formulas, filters, Excel files, charts and PivotTables. Excel pulls ahead when you need macros, Power Query or several people in one workbook.",
+    "For everyday work, **four of the five cover the basics**: formulas, filters, Excel files and ordinary charts. Excel pulls ahead when you need macros, Power Query or several people in one workbook.",
   feedback: [
     {
       name: "Microsoft Excel",

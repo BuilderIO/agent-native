@@ -51,6 +51,41 @@
   - @agent-native/toolkit@0.18.0
   - @agent-native/recap-cli@0.5.21
 
+## 0.246.0
+
+### Minor Changes
+
+- cd65324: Classify explicit Builder credit-limit failures as `quota_exhausted` in model-call metrics and run-error telemetry.
+
+### Patch Changes
+
+- aa292a9: Expose A2A task errors, task IDs, and timeout-recovery control through the public APIs.
+- 542c1d6: Skip the early session cookie probe in opaque-origin frames.
+- e20798a: Expose manual retry for agent runs stopped at the continuation limit.
+- 66e06d9: Add people suggestions to Chat composer mentions.
+- 8919994: Retry the Dispatch workspace-app registry and the workspace apps gateway when a cold upstream answers 502/503/504 or drops the connection, so app previews stop failing with 503 while Dispatch boots. Server-rendered app entry routes now redirect to the app's configured `homePath` instead of `/home`, and a composer notice's dismiss button stays on the message's line.
+- e8ad119: Chat now explains when saved connections cannot be read instead of showing a generic internal server error.
+- 6cabeda: Apps with `leanPrompt: true` now give A2A and `ask_app` receivers compact, lazily loaded resources by default, and delegated prompts no longer build a database schema block they cannot use. An explicit `lazyContext: false` still loads full resources.
+- 2f1c6d6: Polish Dispatch identity, members and Usage surfaces:
+  - A sign-in through the identity authority replaces an email-derived placeholder name with the display name the authority sends, so profiles and member lists show "Dave Buster" instead of a raw email.
+  - Avatar initials share one helper that reads names by word ("Dave Buster" → "DB") and an email's local part without its `+tag` or domain.
+  - App roles can declare `orgAdminsHaveAccess`; Dispatch does, so an unassigned org owner or admin reads "Full access" instead of "Not assigned" in the members list, and the server policy comes from the same flag.
+  - The Dispatch sidebar Usage button opens Settings › Usage, the same page as the account menu. Credit amounts on the Admin › Metrics chart axis stay on one line ("0 credits", not "0credits").
+  - The Builder credit panel on Settings › Usage shows its skeleton only while the balance is loading, and a failed read shows Retry at once instead of a skeleton through three retries.
+  - New app describes access in plain words ("All saved keys", "2 keys and 1 resource pack") instead of "all keys · no resources", and its access step scrolls as one panel within the viewport instead of clipping resource cards.
+  - A Builder-managed Dispatch workspace's account menu no longer offers Create organization.
+
+- be6e6cf: Stop returning internal ranking metadata from agent tool-search results so models do not infer a nonexistent tool name from it.
+- Release all public npm packages with a patch version bump.
+- e349e97: Generated chat apps now list `node-pty` as an optional dependency, so `pnpm install` continues on Linux machines without `make` while terminal support is kept when the native module compiles.
+- f50ea26: Use the target app audience when probing workspace peer authorization.
+- 8fa618a: Allow a queued submission replay to reuse its receipt when the same run was already admitted.
+- 5878065: Retry Builder gateway internal errors that arrive coded as `invalid_request` or `invalid_request_error`. Malformed-request errors remain terminal.
+- Updated dependencies
+  - @agent-native/actions@0.1.21
+  - @agent-native/agentkit@0.246.0
+  - @agent-native/recap-cli@0.5.132
+
 ## 0.245.5
 
 ### Patch Changes
@@ -4144,30 +4179,5 @@
   - @agent-native/toolkit@0.20.4
   - @agent-native/agentkit@0.2.4
   - @agent-native/recap-cli@0.5.34
-
-## 0.182.0
-
-### Minor Changes
-
-- 0b6c132: Add an Agent directory for connecting hosted and A2A agent backends.
-
-### Patch Changes
-
-- 9e54751: Add a shared per-app status map (`getAppStatus`) and drive the sidebar header
-  badge from it, so an app moves from Alpha to Beta by flipping one entry.
-- 04d0b20: Add the `alg` and `crv` columns Better Auth 1.7 writes on every minted JWKS key, to both the Drizzle auth schema and the framework release migrations. Without them the Drizzle adapter rejected the key mint that runs on the first `/get-session`, so an app on core 0.180.0 with no signing key yet failed every session check. The framework health report now checks the two columns as well.
-- 421910f: Return deterministic client errors for disabled Creative Context and preserve the singular app-role setter for existing integrations.
-- 116c315: Keep embedded Design editor agent chat aligned with the shared sidebar and use concise OpenAI model labels.
-- Release all public npm packages with a patch version bump.
-- edd959b: Open OAuth popups on an inert same-origin HTTP page so embedded browsers can apply their normal popup security policy before the provider redirect.
-- 280a620: Persist the auto-generated local development auth secret in `<app>/.agent-native/dev-auth-secret` (mode 0600, created exclusively, reused across restarts, never written into env files) so local sign-in sessions and the auto-created dev account survive dev-server restarts, and make the workspace dev gateway print its root directory, the real per-app URLs, and an explicit notice when its requested port is already in use.
-- 8f24597: Keep review comment actions and attachments in one compact composer row.
-- Updated dependencies [901376b]
-- Updated dependencies [b35949b]
-- Updated dependencies [116c315]
-- Updated dependencies
-  - @agent-native/agentkit@0.2.3
-  - @agent-native/toolkit@0.20.3
-  - @agent-native/recap-cli@0.5.33
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).
