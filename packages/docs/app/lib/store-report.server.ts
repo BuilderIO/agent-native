@@ -10,6 +10,7 @@ import {
   benchmarkFeedback,
 } from "../components/store-site/store-community-data";
 import { appGroups, groupForApp } from "../components/store-site/store-content";
+import { development } from "../components/store-site/store-development";
 import { speedRatios } from "../components/store-site/store-fieldwork";
 import { performanceReading } from "../components/store-site/store-performance-reading";
 import { featureReport } from "../components/store-site/store-photo-report-data";
@@ -247,10 +248,11 @@ export function guideScores(guide: Comparison) {
     ];
   });
   const ratio = ratios.at(original);
-  // The original has no feature, compatibility or development grade.
+  // The original has no feature or compatibility grade.
   const originalScores = {
     performance: ratio ? 100 / ratio : null,
     feedback: benchmarkFeedback(products.at(original)?.sources ?? []).score,
+    development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
   };
   return { rows, fieldwork, grid, original, originalScores };

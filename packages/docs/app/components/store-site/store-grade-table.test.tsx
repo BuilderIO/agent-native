@@ -23,7 +23,7 @@ const photoshop = (feedback: number | null) =>
     "Adobe Photoshop",
     "Photoshop",
     "",
-    { performance: null, feedback, compares: true },
+    { performance: null, feedback, development: null, compares: true },
     "reports",
   );
 const cells = (view: ReturnType<typeof render>, name: string) => {

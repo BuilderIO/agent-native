@@ -42,13 +42,7 @@ export function fitScore(row: RankedApp, weights: number[]) {
       ? (row.compatibility.passed * 100) / row.compatibility.total
       : null,
     row.performance,
-    project
-      ? project.kind === "repository" && project.releases
-        ? project.releases.score
-        : project.archived
-          ? 0
-          : (project.active * 100) / 12
-      : null,
+    project?.score ?? null,
     row.feedback,
   ];
   const compares = comparesFiles(row.slug, Boolean(row.compatibility?.total));
@@ -75,11 +69,11 @@ export function fitScore(row: RankedApp, weights: number[]) {
 export type OriginalScores = {
   performance: number | null;
   feedback: number | null;
+  development: number | null;
   compares: boolean;
 };
 export type GradeValue = {
   value: number | null | undefined;
-  grade?: string | undefined;
   applies?: boolean;
 };
 export type ProductGrades = { overall: number | null; cells: GradeValue[] };
@@ -102,7 +96,7 @@ export function originalValues(
       { value: null, applies: scores?.compares ?? true },
       { value: scores?.performance },
       { value: scores?.feedback },
-      { value: null },
+      { value: scores?.development },
     ],
   };
 }
@@ -118,7 +112,7 @@ export function appValues(
       { value: files, applies: result?.compares ?? true },
       { value: speed },
       { value: feedback },
-      { value: development, grade: result?.project?.grade },
+      { value: development },
     ],
   };
 }
@@ -159,12 +153,12 @@ export function gradeCoverage(products: ProductGrades[]) {
   };
 }
 
-export function gradeText({ value, grade, applies }: GradeValue) {
+export function gradeText({ value, applies }: GradeValue) {
   return value == null
     ? applies === false
       ? doesNotApply
       : notGraded
-    : (grade ?? letterGrade(value)) + " · " + display(value) + "/100";
+    : letterGrade(value) + " · " + display(value) + "/100";
 }
 
 export function gradesMarkdown(product: ProductGrades, shown: boolean[]) {

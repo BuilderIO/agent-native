@@ -18,7 +18,7 @@ import {
 import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { editorPrice } from "../components/store-site/store-comparison-sources";
 import { dataDate } from "../components/store-site/store-data-date";
-import { newSince } from "../components/store-site/store-development";
+import { developmentMarkdown } from "../components/store-site/store-development";
 import { speedRatios } from "../components/store-site/store-fieldwork";
 import type { compatibilityResults } from "../components/store-site/store-file-results";
 import {
@@ -241,13 +241,8 @@ export function buildReviewPages(
       ...(project
         ? [
             "## Development",
-            ...(project.kind === "repository" && project.releases
-              ? [
-                  newSince(project),
-                  `Public releases in ${project.releases.released} of ${project.releases.counted} full months.`,
-                ]
-              : [project.active + " of 12 weeks with commits."]),
             review.activity,
+            developmentMarkdown([review.name, original.name]).join("\n"),
           ]
         : []),
       "## Would we switch?",

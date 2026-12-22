@@ -11,7 +11,7 @@ import { ComparisonQuestions } from "./store-comparison-questions";
 import { storeApps } from "./store-content";
 import { Customization } from "./store-customization";
 import { development } from "./store-development";
-import { Development, MonthlyChanges } from "./store-development-chart";
+import { Development } from "./store-development-chart";
 import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
 import { EditorWindows } from "./store-editor-windows";
@@ -228,11 +228,10 @@ export function StoreReview({
               <FeedbackMethod />
             </section>
           )}
-          {review.activity ? (
-            <MonthlyChanges name={review.name} note={review.activity} />
-          ) : (
-            <Development names={[review.name]} />
-          )}
+          <Development
+            names={[review.name, original.name]}
+            note={review.activity}
+          />
           <Customization
             names={grid.apps}
             modLinks={
