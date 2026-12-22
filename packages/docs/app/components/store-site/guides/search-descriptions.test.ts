@@ -26,7 +26,7 @@ it("titles every English comparison with its heading and says who each app suits
     const content = searchDescriptions[slug];
     expect(tags).toContainEqual({ name: "description", content });
     // Google cuts longer descriptions off.
-    expect(content?.length, slug).toBeLessThanOrEqual(160);
+    expect(content?.length).toBeLessThanOrEqual(160);
     expect(content).not.toContain("**");
   }
 });
