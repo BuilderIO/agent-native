@@ -1048,7 +1048,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Sidebar migration",
           id: "sidebar-migration",
           values: ["verified", "verified"],
-          note: "On Mac, Zen 1.26b reads the original Arc profile to rebuild Spaces, nonempty folders and pins. Deep folders can flatten. Favorites go to Essentials or overflow into pinned tabs. The Markdown export is for manual recovery.",
+          note: "On Mac, Zen 1.26b reads the original Arc profile to rebuild Spaces, nonempty folders and pins. Deep folders can flatten. Favorites go to Essentials or overflow into pinned tabs. Arc’s exported list of links is for manual recovery. We haven’t tested either since Arc shut down on December 22, 2026.",
           sources: [
             "https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc",
             "https://github.com/zen-browser/desktop/blob/a9b6d24f890de22ec0ea6b547d278431a2c02ed1/src/zen/migration/ZenMigrationUtils.sys.mjs#L286-L497",
@@ -1058,7 +1058,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Separate sign-ins",
           id: "separate-sign-ins",
           values: ["verified", "verified"],
-          note: "Arc associates Spaces with profiles. Zen uses containers for additional Arc profiles. Check each sign-in after importing and assign different default containers to separate accounts.",
+          note: "Arc associated Spaces with profiles. Zen uses containers for additional Arc profiles. Check each sign-in after importing and assign different default containers to separate accounts.",
           sources: [
             "https://resources.arc.net/hc/en-us/articles/22513842649623-Arc-for-Windows-2023-2026-Release-Notes",
             "https://docs.zen-browser.app/user-manual/workspaces",
@@ -1088,7 +1088,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Link previews",
           id: "link-previews",
           values: ["verified", "verified"],
-          note: "Arc calls this Peek. Zen’s Glance opens external links over pinned tabs and lets you move them into a split.",
+          note: "Arc called this Peek. Zen’s Glance opens external links over pinned tabs and lets you move them into a split.",
           sources: [
             "https://resources.arc.net/hc/en-us/articles/22513842649623-Arc-for-Windows-2023-2026-Release-Notes",
             "https://docs.zen-browser.app/user-manual/glance",
@@ -1098,7 +1098,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Split tabs",
           id: "split-tabs",
           values: ["verified", "verified"],
-          note: "Both display pages side by side. Zen can show up to four tabs together.",
+          note: "Both were built to show pages side by side. Zen can show up to four tabs together.",
           sources: [
             "https://resources.arc.net/hc/en-us/articles/22513842649623-Arc-for-Windows-2023-2026-Release-Notes",
             "https://docs.zen-browser.app/user-manual/split-view",

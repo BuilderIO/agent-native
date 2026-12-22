@@ -435,10 +435,10 @@ export const artsQuestions: Record<string, Question[]> = {
   ],
   arc: [
     [
-      "Can I still sign in to Arc or move to Dia?",
-      "**Arc closes on December 22, 2026.** The Browser Company stopped accepting new accounts. If Arc still opens, export your data or import your setup into Dia before the shutdown. To move to Zen instead, keep the original Arc profile on your computer.",
-      "Arc shutdown dates and migration options",
-      "https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect",
+      "Can I still use Arc or move to Dia?",
+      "**No, Arc for Mac and Windows stopped working on December 22, 2026.** You can no longer sign in, and it gets no more updates. You can still import your setup into Dia while Arc is installed on your computer. To move to Zen instead, keep Arc and its original profile until the import is done.",
+      "Arc’s shutdown notice",
+      "https://arc.net/",
     ],
     [
       "Can I import Arc Data Export.md directly into Zen?",
@@ -454,8 +454,8 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Does an Arc Markdown export include my Easels?",
-      "**Export your Easels separately.** On a Mac, download the Easels you created as a ZIP, unzip it and open index.html. If someone else owns a shared Easel, ask them for a copy.",
-      "Arc’s instructions for saving Easels",
+      "**No, Easels had their own export.** On a Mac, Arc saved the ones you created as a ZIP. Unzip it and open index.html to see them. Arc’s shutdown notice mentions only a list of links, so we can’t say whether Easels still export. If someone else owns a shared Easel, ask them for a copy.",
+      "Arc’s instructions for saving Easels, written before the shutdown",
       "https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc",
     ],
     [
@@ -465,10 +465,10 @@ export const artsQuestions: Record<string, Question[]> = {
       "https://docs.zen-browser.app/user-manual/glance",
     ],
     [
-      "How do I save links from just one Arc folder?",
-      "**Right-click the folder and choose Copy All Links.** On a Mac, hold Option while the menu is open to copy Markdown links with their titles.",
-      "Arc’s folder export options",
-      "https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc",
+      "Can I still get my tabs out of Arc?",
+      "**Yes, if Arc is still installed.** Its maker says the app opens to a signed-out screen where you can export your data as a list of links. Save the whole list, then keep the links you want. We haven’t tested this since the shutdown.",
+      "Exporting tabs after the shutdown",
+      "https://arc.net/",
     ],
     [
       "Can I stay signed in to two accounts on the same site in Zen?",

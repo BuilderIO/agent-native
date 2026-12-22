@@ -66,8 +66,8 @@
   },
   "Arc": {
     "label": "Unavailable",
-    "note": "New accounts are closed. Arc shuts down on December 22, 2026.",
-    "url": "https://arc.net/farewell"
+    "note": "Arc for Mac and Windows stopped working on December 22, 2026.",
+    "url": "https://arc.net/"
   },
   "Audacity": {
     "label": "Free",

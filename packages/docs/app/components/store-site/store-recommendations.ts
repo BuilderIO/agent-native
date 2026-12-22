@@ -81,7 +81,7 @@ export const recommendations: Record<string, string> = {
     "For a sideways scan, PdfCraft can **rotate just that page** in a packet. Its OCR corrections change what search finds. Use Acrobat Pro to correct a number the customer sees or add a trusted timestamp.",
   "google-docs":
     "Keep the Google Doc for **a record of who changed each passage**. A DOCX download captures one version. WordCraft suits offline reviews where each editor returns a separate copy.",
-  arc: "**Export your Easels separately** before moving to Zen. Arc’s Markdown export leaves them out. In Zen, give each workspace its own default container to keep work and personal sign-ins separate.",
+  arc: "**Keep Arc installed until your tabs are in Zen.** Arc stopped working on December 22, 2026, but Zen’s importer reads the profile it left on your computer. In Zen, give each workspace its own default container to keep work and personal sign-ins separate.",
   "google-chrome":
     "Brave blocks **third-party ads by default**. Choose it if your extensions work there and you can pair your devices with Brave Sync. Keep Chrome to open your computer’s tabs on a phone through your Google Account.",
   finder:
