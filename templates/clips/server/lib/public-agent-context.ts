@@ -48,7 +48,6 @@ import { isLoomRecordingSource } from "../../shared/loom.js";
 import { storedSegmentsUnreadable } from "../../shared/transcript-segments.js";
 import { resolveTranscriptPresentation } from "../../shared/transcript-status.js";
 import { getDb, schema } from "../db/index.js";
-import { playbackTranscript } from "./playback-transcript.js";
 import { buildAgentEditedTimeline } from "./agent-edited-timeline.js";
 import {
   openAgentFrameRange,
@@ -58,6 +57,7 @@ import {
 } from "./agent-frame-range.js";
 import { recordAgentView } from "./agent-views.js";
 import { isSupportedImageMimeType } from "./image-signature.js";
+import { playbackTranscript } from "./playback-transcript.js";
 import {
   RecordingMediaFetchError,
   sanitizeRecordingMediaError,
