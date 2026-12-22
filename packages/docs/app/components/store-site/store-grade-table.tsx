@@ -81,9 +81,6 @@ export function GradeTable({
     return { app, row, result: row && guideScore(row) };
   });
   const name = "flex w-fit items-center gap-3 whitespace-nowrap";
-  const speedLink = rows.flatMap(({ row }) =>
-    row ? [scoreLinks(row, fieldwork)[3]] : [],
-  )[0];
   const label = (
     <>
       <img
@@ -132,7 +129,7 @@ export function GradeTable({
               {copy.columns.map((column, i) => {
                 const [value, target] =
                   i === 2
-                    ? [originalScores?.performance, speedLink]
+                    ? [originalScores?.performance, "performance"]
                     : i === 4
                       ? [originalScores?.feedback, "reports-original"]
                       : [];
