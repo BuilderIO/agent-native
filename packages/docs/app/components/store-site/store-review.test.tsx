@@ -13,6 +13,7 @@ import { prices } from "./store-comparison-sources";
 import { dataDate } from "./store-data-date";
 import { matchedTasks } from "./store-fieldwork";
 import { listingGuides } from "./store-pages";
+import { EditorPrices } from "./store-quick-review";
 import { StoreReview } from "./store-review";
 import { reviews } from "./store-review-data";
 import { colorStudies, templateStudies } from "./store-template-study-data";
@@ -201,11 +202,16 @@ it("does not route unknown apps to a default review", () => {
   expect(result.init?.status).toBe(404);
 });
 
-it("stops generating review Markdown when a compared editor has no price", () => {
+it("rejects an editor with no price in both the table and review Markdown", () => {
   const price = prices.Compositor;
   assert.isDefined(price);
   try {
     delete prices.Compositor;
+    expect(() =>
+      renderToStaticMarkup(
+        <EditorPrices names={["Photoshop", "Compositor"]} />,
+      ),
+    ).toThrow("Missing price for Compositor");
     expect(() =>
       buildReviewPages(guideScore, "https://www.agent-native.com"),
     ).toThrow("Missing price for Compositor");

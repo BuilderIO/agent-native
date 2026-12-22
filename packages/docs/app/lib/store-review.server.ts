@@ -4,7 +4,7 @@ import {
   feedbackMarkdown,
 } from "../components/store-site/store-community-data";
 import { questions } from "../components/store-site/store-comparison-questions";
-import { prices } from "../components/store-site/store-comparison-sources";
+import { editorPrice } from "../components/store-site/store-comparison-sources";
 import { dataDate } from "../components/store-site/store-data-date";
 import type { compatibilityResults } from "../components/store-site/store-file-results";
 import {
@@ -126,8 +126,6 @@ export function buildReviewPages(
           "fieldwork/visual/README.md#" + review.proof,
         ) +
         ")",
-      colorMarkdown(review.id),
-      templateMarkdown(review.id),
       "## " + review.comparison,
       review.tradeoff,
       ...grid.rows.map(
@@ -150,11 +148,6 @@ export function buildReviewPages(
           "\n\n" +
           item.note,
       ),
-      "## " +
-        (review.id === "photocraft" ? "PSD compatibility" : reviewCopy.reader),
-      review.id === "photocraft"
-        ? "PhotoCraft opened 26 sample PSDs. Of 22 comparable exports, 12 matched Photoshop exactly and five had only small color differences. Three 32-bit images and a different artboard crop were excluded. [See all 26 results](/store-preview/samples/psd/results.csv)"
-        : reviewCopy.caveat,
       "## Performance",
       review.edition,
       ...trials.flatMap((t) => [
@@ -170,10 +163,16 @@ export function buildReviewPages(
         "[Measurements](" + t.source + ")",
       ]),
       dataDate("performance"),
+      colorMarkdown(review.id),
+      templateMarkdown(review.id),
+      "## " +
+        (review.id === "photocraft" ? "PSD compatibility" : reviewCopy.reader),
+      review.id === "photocraft"
+        ? "PhotoCraft opened 26 sample PSDs. Of 22 comparable exports, 12 matched Photoshop exactly and five had only small color differences. Three 32-bit images and a different artboard crop were excluded. [See all 26 results](/store-preview/samples/psd/results.csv)"
+        : reviewCopy.caveat,
       "## Pricing",
       ...grid.apps.map((name) => {
-        const price = prices[name];
-        if (!price) throw new Error("Missing price for " + name);
+        const price = editorPrice(name);
         return `[${name} · ${price.label}](${price.url}) ${price.note}`;
       }),
       "## " + reviewCopy.voice,

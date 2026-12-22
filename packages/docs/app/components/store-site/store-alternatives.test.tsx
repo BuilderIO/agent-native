@@ -86,6 +86,26 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain('href="#matrix"');
   expect(html).toContain('id="matrix"');
   expect(html).toContain('id="matrix-psd-handoff"');
+  const sections = ["matrix", "performance", "file-compatibility"];
+  const nav = html
+    .match(/<nav[^>]*>.*?<\/nav>/gs)
+    ?.find((n) => n.includes('href="#matrix"'));
+  assert.isDefined(nav);
+  for (const [markup, pattern] of [
+    [html, / id="([^"]+)"/g],
+    [nav, / href="#([^"]+)"/g],
+    [nav, / value="([^"]+)"/g],
+  ] as const) {
+    const ids = [...markup.matchAll(pattern)]
+      .map((match) => match[1])
+      .filter((id) => sections.some((section) => section === id));
+    expect(ids).toEqual(sections);
+  }
+  for (const id of ["color-adjustments", "template-test"]) {
+    expect(html.indexOf('id="' + id + '"')).toBeGreaterThan(
+      html.indexOf('id="performance"'),
+    );
+  }
   expect(html).toContain("mod=photocraft-history-wipe");
   expect(html).toContain("Partial");
   expect(html).toContain("Toggle Last State");

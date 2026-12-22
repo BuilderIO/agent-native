@@ -296,8 +296,8 @@ export function SectionNav({
     ["matrix", "Features"],
     ["prices", "Pricing"],
     ...(office ? [["office-files", "Compatibility"]] : []),
-    ...(pair ? [["file-compatibility", "File imports"]] : []),
     ...(performance ? [["performance", "Performance"]] : []),
+    ...(pair ? [["file-compatibility", "File imports"]] : []),
     ["reports", "User feedback"],
     ["development", "Development"],
     ["customization", "Customization"],
@@ -1334,14 +1334,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
 
       {decision && guide.slug === "figma" && <DesignSamples />}
       {group && guide.slug === "miro" && <BoardSamples />}
-      {decision && guide.slug === "photoshop" && (
-        <>
-          <ColorStudy editor="photoshop" />
-          <TemplateStudy editor="photoshop" />
-          <PsdFidelity />
-        </>
-      )}
-      {decision && guide.slug === "figma" && <DesignFidelity />}
       {page.locale === "en-US" && <OfficeFiles slug={guide.slug} />}
       {page.locale === "en-US" && !decision && comparisonTrial(guide.slug) && (
         <details className="group scroll-mt-32" id="sample-files">
@@ -1403,6 +1395,14 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       )}
       {guide.slug === "tldraw" && <DiagramTrial reverse={page.reverse} />}
       {group && guide.slug === "miro" && <DiagramTiming />}
+      {decision && guide.slug === "photoshop" && (
+        <>
+          <ColorStudy editor="photoshop" />
+          <TemplateStudy editor="photoshop" />
+          <PsdFidelity />
+        </>
+      )}
+      {decision && guide.slug === "figma" && <DesignFidelity />}
       {page.fieldwork?.feedback && (
         <FieldFeedback benchmark feedback={page.fieldwork.feedback} />
       )}

@@ -10,7 +10,7 @@ import {
   benchmarkFeedback,
   pilotIds,
 } from "./store-community-data";
-import { options, prices } from "./store-comparison-sources";
+import { editorPrice, options, prices } from "./store-comparison-sources";
 import {
   development,
   developmentTitle,
@@ -179,40 +179,36 @@ export function EditorPrices({ names }: { names: readonly string[] }) {
       </p>
       <dl className="m-0 max-w-3xl">
         {names.map((name) => {
-          const price = prices[name];
+          const price = editorPrice(name);
           return (
-            price && (
-              <div
-                className="grid grid-cols-[1fr_auto] gap-2 border-b border-[var(--b-border-subtle)] py-3"
-                key={name}
-              >
-                <dt>
-                  {reviews.some((review) => review.name === name) ? (
-                    <a
-                      className="hover:underline"
-                      href={
-                        reviews.find((review) => review.name === name)?.path
-                      }
-                    >
-                      {name}
-                    </a>
-                  ) : (
-                    name
-                  )}
-                </dt>
-                <dd className="m-0">
+            <div
+              className="grid grid-cols-[1fr_auto] gap-2 border-b border-[var(--b-border-subtle)] py-3"
+              key={name}
+            >
+              <dt>
+                {reviews.some((review) => review.name === name) ? (
                   <a
-                    className="text-sm font-medium underline! underline-offset-4"
-                    href={price.url}
+                    className="hover:underline"
+                    href={reviews.find((review) => review.name === name)?.path}
                   >
-                    {price.label}
+                    {name}
                   </a>
-                </dd>
-                <dd className="col-span-2 m-0 text-sm text-[var(--b-text-secondary)]">
-                  <Highlights text={price.note} />
-                </dd>
-              </div>
-            )
+                ) : (
+                  name
+                )}
+              </dt>
+              <dd className="m-0">
+                <a
+                  className="text-sm font-medium underline! underline-offset-4"
+                  href={price.url}
+                >
+                  {price.label}
+                </a>
+              </dd>
+              <dd className="col-span-2 m-0 text-sm text-[var(--b-text-secondary)]">
+                <Highlights text={price.note} />
+              </dd>
+            </div>
           );
         })}
       </dl>

@@ -21,6 +21,7 @@ import {
 } from "../components/store-site/store-comparison";
 import { questions } from "../components/store-site/store-comparison-questions";
 import {
+  editorPrice,
   options,
   prices,
   desktopSuites,
@@ -322,10 +323,6 @@ export function buildAlternativesPages(
                     link(review.name, url(review.path)) + " · " + review.reason,
                 ),
                 "",
-                colorMarkdown("photoshop"),
-                "",
-                templateMarkdown("photoshop"),
-                "",
               ]
             : []),
           ...(slug
@@ -461,7 +458,8 @@ export function buildAlternativesPages(
                 "### Price and customization",
                 "",
                 ...names.flatMap((name) => {
-                  const price = prices[name],
+                  const price =
+                      slug === "photoshop" ? editorPrice(name) : prices[name],
                     custom = options[name];
                   return price && custom
                     ? [
@@ -631,6 +629,14 @@ export function buildAlternativesPages(
                 ...(reverse ? [reverse, ""] : []),
                 ...(slug ? ["### Methodology", ""] : []),
                 diagram.method,
+                "",
+              ]
+            : []),
+          ...(slug === "photoshop"
+            ? [
+                colorMarkdown("photoshop"),
+                "",
+                templateMarkdown("photoshop"),
                 "",
               ]
             : []),
