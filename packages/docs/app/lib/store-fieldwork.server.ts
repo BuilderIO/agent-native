@@ -6449,7 +6449,7 @@ const reports: Partial<Record<string, Report>> = {
             label: "Hacker News",
             counts: [8, 4, 29],
           },
-          { label: "Mac App Store", counts: [25, 32, 486] },
+          { label: "Mac App Store", counts: [37, 41, 834] },
         ],
         takeaway:
           "People liked seeing **mail and calendars together**. When search missed mail from a known sender, one person spent ten minutes scrolling to the right day. Others had trouble opening or sending attachments.",
@@ -8744,7 +8744,7 @@ const reports: Partial<Record<string, Report>> = {
       },
       {
         name: "Super Productivity",
-        period: "2021–2026",
+        period: "2020–2026",
         sources: [
           {
             label: "GitHub",
@@ -8754,9 +8754,12 @@ const reports: Partial<Record<string, Report>> = {
             label: "Hacker News",
             counts: [2, 1, 0],
           },
+          { label: "Mac App Store", counts: [16, 6, 0] },
+          { label: "Lemmy", counts: [4, 2, 3] },
+          { label: "AlternativeTo", counts: [1, 0, 0] },
         ],
         takeaway:
-          "Users liked the **focus timer** for staying on task. Others reported missing sync emails and tasks disappearing from the Today view or landing on the wrong date.",
+          "People used the **task timer** to see where their workday went. Some synced tasks across devices with Dropbox or WebDAV. One person could no longer edit tasks after syncing a local file through Nextcloud. The Store version keeps tasks on one device.",
         href: "super-productivity.md",
       },
     ],
