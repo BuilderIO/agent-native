@@ -5,7 +5,7 @@ export const manusAlternatives: AlternativesGuide = {
   slug: "manus",
   lead: "Manus takes a job, such as researching fifty suppliers, and comes back with a finished report while you do something else. OpenClaw can take on the same kind of job on your own computer, with the AI model you choose. The app is free, but you become the person who sets it up and keeps an eye on it.",
   overview:
-    "With Manus you hand over a job and come back to something finished. **OpenClaw is the assistant you text**, in chat apps such as WhatsApp or Telegram, and it works on your own computer. Getting there takes some setup.",
+    "**Manus shows you the finished work beside the files it made.** With the full version of OpenClaw, you can ask for something in a WhatsApp conversation and get the answer there. The version in the Agent-Native Store leaves chat apps out.",
   original: {
     intro:
       "Manus is a hosted assistant that plans a job, works through it on its own cloud computer, and hands back something finished.",

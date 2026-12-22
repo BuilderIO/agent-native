@@ -5,7 +5,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
   slug: "claude-code",
   lead: "Claude Code reads your project, edits the files and runs the commands, and you need a paid Claude plan or an API account to use it. OpenCode does the same job with almost any model, including free ones and the ones on your own machine. Switching is easier than you might expect. Whether you should depends on the models you like.",
   overview:
-    "**OpenCode will feel familiar within minutes.** You ask in plain English, and either one reads your project, edits the files and runs the commands while you watch. What’s different is OpenCode’s list of models, because you choose which one does the work.",
+    "Both let you watch the code change as you work. **Claude Code can show you several jobs at a glance**, with the ones waiting for you first. **OpenCode’s desktop app puts the changes beside the chat**, so you can read the request and the new code together.",
   original: {
     intro:
       "Claude Code is Anthropic’s own coding agent, built around Claude models and included in every paid Claude plan.",
