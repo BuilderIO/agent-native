@@ -48,7 +48,6 @@ import {
   benchmarkHref,
   benchmarkIndex,
   benchmarkMethodology,
-  codingStudy,
 } from "./components/store-site/benchmark-pages";
 import {
   alternatives,
@@ -848,7 +847,6 @@ function benchmarkPages() {
         ...list("Rankings", result.ranked),
         ...list("Not ranked yet", result.unranked),
         `- [${benchmarkMethodology.title}](${benchmarkMethodology.path})`,
-        `- [${codingStudy.title}](${codingStudy.path}${codingStudy.hash})`,
         "",
         `## [All comparison guides](${alternativesPath})`,
         "",

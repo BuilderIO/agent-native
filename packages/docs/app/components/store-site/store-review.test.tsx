@@ -112,7 +112,8 @@ it.each(reviews)(
     const csv = decodeURIComponent(
       html.split("data:text/csv;charset=utf-8,")[1]?.split('"')[0] ?? "",
     );
-    expect(csv).toContain(review.name);
+    // oracle-change: Only a review with timings has a table to download.
+    expect(csv.includes(review.name)).toBe(timed);
     const customization = html
       .split('id="customization"')[1]
       ?.split("</section>")[0];
@@ -215,7 +216,7 @@ it.each(reviews)(
       );
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
-      photo ? "curves-photoshop.webp" : "riviera-photoshop.webp",
+      photo ? "curves-photoshop-window.webp" : "riviera-photoshop.webp",
     );
     expect(csv).not.toContain(photo ? "Compositor" : "PhotoCraft");
     expect(html.includes("Duplicate a layer")).toBe(!photo);
