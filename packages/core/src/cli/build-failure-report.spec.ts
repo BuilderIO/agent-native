@@ -61,7 +61,7 @@ describe("buildStepFailureReport", () => {
         label: "deploy-build",
         exitCode: 1,
         signal,
-        template,
+        ...(template !== undefined ? { template } : {}),
       });
     const killed = report("SIGKILL");
     const terminated = report("SIGTERM");
