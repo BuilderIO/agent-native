@@ -128,7 +128,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         bad: [
           "**Bugs can cost you time or work.** People report crashes. One found version 0.24.6 painfully slow until they set it to use their graphics card and more memory. Save often and keep the original.",
           "**Quick strokes with a small, hard brush can have corners.** A fast mouse stroke came out as short straight lines in our test. Some artists say the brushes don’t work for them at all.",
-          "**Cutouts need cleaning up.** It left background around an owl’s feathers that Photoshop removed in one click, so you’d be finishing the mask by hand.",
+          "**Cutouts need cleaning up.** In our test with its command-line tool, it left background around an owl’s feathers that Photoshop removed in one click, so you’d be finishing the mask by hand.",
         ],
         quotes: [
           {
