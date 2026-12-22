@@ -1082,6 +1082,9 @@ const reports: Partial<Record<string, Report>> = {
             label: "Hacker News",
             counts: [5, 2, 1],
           },
+          { label: "Lemmy", counts: [3, 1, 0] },
+          { label: "Zenn", counts: [1, 0, 0] },
+          { label: "avonture.be", counts: [1, 0, 0] },
         ],
         takeaway:
           "People liked capturing notes **without picking a folder**. Reports of connection problems came from the public demo and self-hosted installations. The Store edition saves notes on your Mac.",
@@ -6449,7 +6452,7 @@ const reports: Partial<Record<string, Report>> = {
             label: "Hacker News",
             counts: [8, 4, 29],
           },
-          { label: "Mac App Store", counts: [37, 41, 834] },
+          { label: "Mac App Store", counts: [86, 68, 1555] },
         ],
         takeaway:
           "People liked seeing **mail and calendars together**. When search missed mail from a known sender, one person spent ten minutes scrolling to the right day. Others had trouble opening or sending attachments.",

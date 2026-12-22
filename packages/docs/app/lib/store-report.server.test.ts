@@ -108,7 +108,8 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     // oracle-change: Loom adds 79 firsthand reports to Communication.
     // oracle-change: 543 Outlook for Mac reviews add firsthand mail and calendar experiences.
     // oracle-change: 369 more Outlook for Mac accounts describe specific mail and calendar tasks.
-    reports: 1426,
+    // oracle-change: 797 additional Outlook for Mac reports cover mail and calendar tasks.
+    reports: 2223,
     alternativeFeedback: { products: 0, positive: 0, mixed: 0, negative: 0 },
   });
   expect(overall).toMatchObject({
@@ -131,10 +132,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     // oracle-change: The new Final Cut Pro reviews include 183 positive, 191 mixed and 680 negative experiences.
     // oracle-change: OneNote and Outlook for Mac add 304 positive, 263 mixed and 1425 negative reviews.
     // oracle-change: Outlook and Super Productivity add 33 positive, 17 mixed and 351 negative reports.
-    reports: 10276,
-    positive: 2943,
-    mixed: 2113,
-    negative: 5220,
+    // oracle-change: 797 Outlook reports and six Memos reports add 54 positive, 28 mixed and 721 negative experiences.
+    reports: 11079,
+    positive: 2997,
+    mixed: 2141,
+    negative: 5941,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
