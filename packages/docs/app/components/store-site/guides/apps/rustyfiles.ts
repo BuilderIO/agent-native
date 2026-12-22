@@ -46,9 +46,9 @@ export const rustyfiles: AppGuide = {
     },
   ],
   headline: "Does it feel at home on a Mac?",
-  body: "It’s laid out the way you’d expect: places on the left, files on the right, tabs along the top. It keeps Finder’s habits too, down to the space bar and the color tags.",
+  body: "It’s laid out the way you’d expect: places on the left, files on the right, tabs along the top. **It keeps Finder’s habits too**, down to the space bar and the color tags.",
   result: "What feels familiar: tabs, columns, tags and previews.",
-  snag: "Your desktop still belongs to Finder, and AirDrop is tucked inside the right-click menu, under Send with Ferry. **Think of it as a second tool, not a replacement.**",
+  snag: "Your desktop still belongs to Finder, and AirDrop is tucked inside the right-click menu, under Send with Ferry. Think of it as a second tool, not a replacement.",
   comparison: "Features",
   tradeoff:
     "RustyFiles is better for handling a lot of files at once. Finder is better connected to iCloud and the rest of your Mac.",
@@ -267,7 +267,10 @@ export const rustyfiles: AppGuide = {
   reports: [
     {
       name: "RustyFiles",
-      miss: "It’s too early for a score. The app only became public in November 2026. We found two people praising it on Bluesky, and one likes that it’s “incredibly fast, has a clean UI, dual panes, and instant file previews.” Everything else was on its own bug tracker, where people mostly go when something is wrong.",
+      love: "",
+      miss: "",
+      takeaway:
+        "It’s too early for a score. The app only became public in November 2026. We found two people praising it on Bluesky, and one likes that it’s “incredibly fast, has a clean UI, dual panes, and instant file previews.” Everything else was on its own bug tracker, where people mostly go when something is wrong.",
       quotes: [
         {
           text: "incredibly fast, has a clean UI, dual panes, and instant file previews",

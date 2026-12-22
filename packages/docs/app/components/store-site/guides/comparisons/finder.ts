@@ -173,7 +173,9 @@ export const finder: GuideData = {
     },
     {
       name: "RustyFiles",
-      miss: "It’s too early to say.",
+      love: "",
+      miss: "",
+      takeaway: "It’s too early to say.",
       quotes: [
         {
           text: "incredibly fast",

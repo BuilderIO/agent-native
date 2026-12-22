@@ -242,7 +242,7 @@ export const zen: AppGuide = {
     {
       name: "Zen",
       love: "**The way it organizes a day.**",
-      miss: "**Polish and speed.** Some see it use a lot of memory. The data-loss report is one person’s account, and the same post describes a falling-out with Zen’s author.",
+      miss: "**Polish and speed.** Some see it use a lot of memory. The data-loss report is one person’s account, and the same post describes a falling-out with Zen’s author. Still, turn on sync and keep a backup.",
       quotes: [
         {
           text: "It was almost feature complete for what I needed and haven’t looked back",
