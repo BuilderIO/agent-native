@@ -7,7 +7,7 @@ export const helio: AppGuide = {
   path: "/apps/reviews/helio/",
   title: "Helio review: A free, calm place to write music in 2027",
   description:
-    "Helio is a free app for writing melodies and chords. See how it compares with Ableton Live, where people run into trouble, and who will enjoy it.",
+    "Helio suits people who think in melodies and chords and want a quiet place to work them out. Keep Ableton Live to record, perform or mix.",
   edition: "Tested December 2026 · Helio 3.18 for Mac",
   choice: "A free, quiet app for writing melodies and chords",
   reason:
@@ -191,7 +191,7 @@ export const helio: AppGuide = {
     {
       name: "Helio",
       love: "**People love how Helio looks and how little it gets in the way.** One composer who was about to go back to paper for some peace wrote to its maker to say Helio is now their most opened music app.",
-      miss: "**They miss clearer controls, and plug-ins that just work.** We’ve found too few reports to grade it yet.",
+      miss: "**They miss clearer controls, and plug-ins that just work.**",
       quotes: [
         {
           text: "I really liked the UI of this app. It feels very smooth and looks amazing",

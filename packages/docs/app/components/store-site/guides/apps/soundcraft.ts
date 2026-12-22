@@ -8,7 +8,7 @@ export const soundcraft: AppGuide = {
   title:
     "SoundCraft review: A free mixing studio compared with Audition in 2027",
   description:
-    "SoundCraft gives you a full mixing desk for nothing. See where it can replace Audition, and the long-recording bug to know about first.",
+    "SoundCraft suits mixing voices that are already clean with music. Keep Audition if you rescue noisy recordings or share sessions with a team.",
   edition:
     "Tested December 2026 · SoundCraft 0.21.0 on a Mac with Apple silicon",
   choice:

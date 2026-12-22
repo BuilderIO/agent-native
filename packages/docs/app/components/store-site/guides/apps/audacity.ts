@@ -7,7 +7,7 @@ export const audacity: AppGuide = {
   path: "/apps/reviews/audacity/",
   title: "Audacity review: Is it a good free alternative to Audition in 2027?",
   description:
-    "Audacity records, cleans up and cuts audio for free. See where it beats Adobe Audition, what version 4 left out, and who should wait before switching.",
+    "Audacity suits people who record and clean up speech and want to stop paying. Keep Audition if you process files by the folder or trade sessions.",
   edition: "December 2026 · Audacity 4.0.2 for Mac, Windows and Linux",
   choice: "A free audio editor for recording, cleaning up and cutting speech",
   reason:

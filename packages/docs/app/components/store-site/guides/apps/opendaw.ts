@@ -8,7 +8,7 @@ export const opendaw: AppGuide = {
   title:
     "openDAW review: Can a free browser studio replace Ableton Live in 2027?",
   description:
-    "openDAW is a free music studio that runs in a browser with no account. See what you can make in it, what it can’t connect to, and who should stay with Ableton Live.",
+    "openDAW suits people starting out, teaching or sketching ideas on any computer. Keep Ableton Live if you play live, record a band or rely on plug-ins.",
   edition: "Tested December 2026 · openDAW 0.5.2",
   choice: "A free music studio that opens in your browser",
   reason:
@@ -172,7 +172,7 @@ export const opendaw: AppGuide = {
     {
       name: "openDAW",
       love: "**The surprise is that it runs in a browser at all.**",
-      miss: "**They miss their plug-ins, and a way in without the internet.** We’ve found too few reports to grade it yet.",
+      miss: "**They miss their plug-ins, and a way in without the internet.**",
       quotes: [
         {
           text: "Only played around for 10 minutes, but OMG!! It's so good! How is this possible in a browser?!",

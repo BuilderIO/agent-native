@@ -193,7 +193,7 @@ export const abletonLive: GuideData = {
     },
     {
       name: "openDAW",
-      love: "Few people have written about openDAW yet. **What they like is that it runs in a browser at all.**",
+      love: "**People like that it runs in a browser at all.**",
       miss: "**They miss their own plug-ins and a way to work offline.**",
       quotes: [
         {
@@ -210,7 +210,7 @@ export const abletonLive: GuideData = {
     },
     {
       name: "Helio",
-      love: "Few people have written about Helio yet. **What they like is its smooth, uncluttered look**, and the chord tool that suggests what fits.",
+      love: "**People like its smooth, uncluttered look**, and the chord tool that suggests what fits.",
       miss: "**They miss clearer controls.** Even people who like the look say it takes some learning.",
       quotes: [
         {
@@ -261,5 +261,5 @@ export const abletonLive: GuideData = {
   takeaway:
     "**Choose openDAW** if you make beats and arrangements with built-in sounds, teach music, or want something you can open in a browser on any computer.\n\n**Choose Helio** if you write melodies first and worry about production later.\n\n**Stay with Ableton Live** if you perform, record singers or instruments, or have years of sounds tied up in plug-ins. You pay for it once, and neither free app replaces those things today.",
   method:
-    "Ableton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using openDAW and Helio, from their source code and from the makers’ own help pages. A feedback score needs 40 firsthand reports, and only Ableton Live has that many. Bug trackers attract people with problems, so they’re quoted and never scored.\n\nPerformance has no grade because the three haven’t been timed on one Mac yet: importing an orchestral score, changing its busiest part and exporting the result.",
+    "Ableton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using openDAW and Helio, from their source code and from the makers’ own help pages. A feedback score needs 40 firsthand reports, and we’re still collecting them for openDAW and Helio. Bug trackers attract people with problems, so they’re quoted and never scored.\n\nPerformance has no grade because the three haven’t been timed on one Mac yet: importing an orchestral score, changing its busiest part and exporting the result.",
 };

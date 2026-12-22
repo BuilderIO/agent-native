@@ -196,7 +196,7 @@ export const audition: GuideData = {
     },
     {
       name: "SoundCraft",
-      miss: "It’s early, and few people have written about SoundCraft yet. **Those who have miss polish and stability.**",
+      miss: "**People miss polish and stability.** It’s still early software.",
       quotes: [
         {
           text: "I spent some time with Soundcraft. It is no way a clone, or even a blurry reflection of any of the leading DAWs like Ableton, FL Studio, Logic, etc. It has some passing resemblance to Reaper, but Soundcraft isn't even close in usability and cohesiveness",
@@ -246,5 +246,5 @@ export const audition: GuideData = {
   takeaway:
     "**Choose Audacity** if you record and clean up voices: podcasts, narration, lectures, interviews. For most of that work you won’t miss Audition.\n\n**Choose SoundCraft** if your recordings are already clean and you want to mix them properly with music.\n\n**Stay with Audition** if you rescue difficult recordings for a living, rely on particular plug-ins, or trade projects with a team that uses Adobe’s apps.",
   method:
-    "Audition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages. A feedback score needs 40 firsthand reports. Audition and Audacity have that many, though some of Audacity’s are older than the current version. SoundCraft doesn’t.\n\nPerformance has no grade because the demanding jobs haven’t been timed on one Mac: opening an hour-long recording, limiting it and mixing twelve tracks. Moving session files between the apps hasn’t been tested either, so there’s no grade for it.",
+    "Audition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages. A feedback score needs 40 firsthand reports. Some of Audacity’s are older than the current version. We’re still collecting reports for SoundCraft.\n\nPerformance has no grade because the demanding jobs haven’t been timed on one Mac: opening an hour-long recording, limiting it and mixing twelve tracks. Moving session files between the apps hasn’t been tested either, so there’s no grade for it.",
 };
