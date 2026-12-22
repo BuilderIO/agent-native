@@ -2,23 +2,20 @@ import {
   type GridSizePickerOwnProps,
   gridSizePickerProps,
 } from "@agent-native/design-system";
+import { ColumnsIcon, RowsIcon } from "@radix-ui/react-icons";
 import * as React from "react";
 
 import { cn } from "../../utils.js";
 import { isComposingKey } from "../is-composing-key.js";
 import { Button } from "./button.js";
 import { useControlledValue } from "./controlled-value.js";
+import { InputSlot } from "./input.js";
+import { InspectorSelectPopup } from "./inspector.js";
 import { NumberField } from "./number-field.js";
 import { observeFieldsetDisabled } from "./observe-fieldset-disabled.js";
 import { Popover, PopoverPopup, PopoverTrigger } from "./popover.js";
 import { splitProps } from "./props.js";
-import {
-  Select,
-  SelectPopup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "./select.js";
+import { Select, SelectItem, SelectTrigger } from "./select.js";
 import { activeElementInRoot } from "./surface-target.js";
 
 /** A grid's tracks: `rows` is `"auto"` when rows are added as content needs them. */
@@ -146,6 +143,7 @@ const GridSizePicker = React.forwardRef<HTMLButtonElement, GridSizePickerProps>(
     const [preview, setPreview] = React.useState<Corner | null>(null);
     const [cursor, setCursor] = React.useState<Corner>(() => cornerOf(value));
     const fixedRows = React.useRef(value.rows === "auto" ? 1 : value.rows);
+    const rowsInput = React.useRef<HTMLInputElement>(null);
     React.useEffect(() => {
       if (value.rows !== "auto") fixedRows.current = value.rows;
     }, [value.rows]);
@@ -264,10 +262,7 @@ const GridSizePicker = React.forwardRef<HTMLButtonElement, GridSizePickerProps>(
           aria-label={labels.popup}
         >
           <div className="grid-size-picker-panel">
-            <div
-              className="grid-size-picker-fields"
-              data-auto={value.rows === "auto" ? "" : undefined}
-            >
+            <div className="grid-size-picker-fields">
               <NumberField
                 aria-label={labels.columns}
                 min={1}
@@ -278,45 +273,61 @@ const GridSizePicker = React.forwardRef<HTMLButtonElement, GridSizePickerProps>(
                 onValueChange={(columns) => {
                   if (columns !== null) commit({ ...value, columns });
                 }}
-              />
+              >
+                <InputSlot side="left" aria-hidden>
+                  <ColumnsIcon />
+                </InputSlot>
+              </NumberField>
               <span className="grid-size-picker-times" aria-hidden>
                 ×
               </span>
-              {value.rows === "auto" ? null : (
-                <NumberField
-                  aria-label={labels.rows}
-                  min={1}
-                  step={1}
-                  smallStep={1}
-                  format={TRACK_FORMAT}
-                  value={value.rows}
-                  onValueChange={(rows) => {
-                    if (rows !== null) commit({ ...value, rows });
-                  }}
-                />
-              )}
-              <Select
-                aria-label={labels.rowSizing}
-                items={[
-                  { value: "auto", label: labels.auto },
-                  { value: "fixed", label: labels.fixed },
-                ]}
-                value={value.rows === "auto" ? "auto" : "fixed"}
-                onValueChange={(mode) => {
-                  commit({
-                    ...value,
-                    rows: mode === "auto" ? "auto" : fixedRows.current,
-                  });
+              <NumberField
+                ref={rowsInput}
+                aria-label={labels.rows}
+                min={1}
+                step={1}
+                smallStep={1}
+                format={TRACK_FORMAT}
+                placeholder={labels.auto}
+                value={value.rows === "auto" ? null : value.rows}
+                onValueChange={(rows) => {
+                  if (rows !== null) commit({ ...value, rows });
+                }}
+                onValueCommitted={(rows) => {
+                  if (rows === null && value.rows !== "auto")
+                    commit({ ...value, rows: "auto" });
                 }}
               >
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectPopup>
-                  <SelectItem value="auto">{labels.auto}</SelectItem>
-                  <SelectItem value="fixed">{labels.fixed}</SelectItem>
-                </SelectPopup>
-              </Select>
+                <InputSlot side="left" aria-hidden>
+                  <RowsIcon />
+                </InputSlot>
+                <InputSlot side="right" className="grid-size-picker-sizing">
+                  <Select
+                    aria-label={labels.rowSizing}
+                    items={[
+                      { value: "auto", label: labels.auto },
+                      { value: "fixed", label: labels.fixed },
+                    ]}
+                    value={value.rows === "auto" ? "auto" : "fixed"}
+                    onValueChange={(mode) => {
+                      commit({
+                        ...value,
+                        rows: mode === "auto" ? "auto" : fixedRows.current,
+                      });
+                    }}
+                  >
+                    <SelectTrigger variant="ghost" />
+                    <InspectorSelectPopup
+                      anchor={() =>
+                        rowsInput.current?.closest(".number-field") ?? null
+                      }
+                    >
+                      <SelectItem value="auto">{labels.auto}</SelectItem>
+                      <SelectItem value="fixed">{labels.fixed}</SelectItem>
+                    </InspectorSelectPopup>
+                  </Select>
+                </InputSlot>
+              </NumberField>
             </div>
             <div
               role="grid"

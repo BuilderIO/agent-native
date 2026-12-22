@@ -1,0 +1,13 @@
+#!/bin/zsh
+set -eu
+base="$PWD/.tmp"
+port=$2
+home="$base/runs/$3"
+
+case "$1" in
+oc) bin="$base/oc/opencode";;
+tc) bin="$base/tc/t3-0.1.17-darwin-arm64/t3";;
+esac
+shift 3
+cd "$home/demo-repo"
+exec /usr/bin/env -i HOME="$home" PATH=/usr/bin:/bin:/usr/sbin:/sbin TMPDIR="$home/tmp" USER=pilot SHELL=/bin/sh LANG=en_US.UTF-8 XDG_CONFIG_HOME="$home/config" XDG_DATA_HOME="$home/data" XDG_CACHE_HOME="$home/cache" XDG_STATE_HOME="$home/state" T3CODE_HOME="$home/t3" OPENCODE_DISABLE_AUTOUPDATE=1 OPENCODE_DISABLE_MODELS_FETCH=1 OPENCODE_DISABLE_DEFAULT_PLUGINS=1 GIT_CONFIG_NOSYSTEM=1 /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)(allow network-inbound network-bind (local ip "localhost:'$port'"))(allow network-outbound (remote ip "localhost:'$port'"))(deny file-write*)(allow file-write* (subpath "'$home'")(literal "/dev/null"))(deny file-read-data (require-all (subpath "/Users") (require-not (subpath "'$base'"))))(deny mach-lookup (global-name "com.apple.securityd")(global-name "com.apple.lsd.open"))' "$bin" "$@"

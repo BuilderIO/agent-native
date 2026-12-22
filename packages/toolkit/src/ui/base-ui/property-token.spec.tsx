@@ -16,15 +16,18 @@ it("persists a stable ID and fallback, follows catalog edits, and detaches the l
       },
     },
   );
+  expect(result.current.status).toBe("literal");
   result.current.assign(inset.id);
   const property = change.mock.calls[0][0];
   expect(property).toEqual({ token: "space-2", value: 8 });
   rerender({ tokens: [{ ...inset, label: "Roomy", value: 12 }], property });
+  expect(result.current.status).toBe("bound");
   expect(result.current.token?.label).toBe("Roomy");
   expect(result.current.resolved).toBe(12);
   result.current.detach();
   expect(change).toHaveBeenLastCalledWith({ value: 12 });
   rerender({ tokens: [], property });
+  expect(result.current.status).toBe("missing");
   expect(result.current.token).toBeUndefined();
   expect(result.current.id).toBe("space-2");
   result.current.detach();

@@ -34,6 +34,20 @@ describe("applyEdits", () => {
     ).toThrow(/matched 2 places/);
   });
 
+  it("names the lines of every ambiguous match so the next search can be unique", () => {
+    const html = `<ul>\n<li>x</li>\n<li>y</li>\n<li>x</li>\n</ul>`;
+    expect(() =>
+      applyEdits(html, [{ search: `<li>x</li>`, replace: `z` }]),
+    ).toThrow(/starting at line 2, 4/);
+  });
+
+  it("caps the listed ambiguous match lines", () => {
+    const html = Array.from({ length: 12 }, () => `<i>a</i>`).join("\n");
+    expect(() =>
+      applyEdits(html, [{ search: `<i>a</i>`, replace: `z` }]),
+    ).toThrow(/line 1, 2, 3, 4, 5, 6, 7, 8, \+4 more/);
+  });
+
   it("throws with guidance when search is not found", () => {
     const edit = () =>
       applyEdits(`<p>hi</p>`, [{ search: `<p>nope</p>`, replace: `x` }]);
@@ -75,9 +89,21 @@ describe("applyEdits", () => {
     );
   });
 
-  it("resolves self-overlapping exact matches via whitespace-flexible fallback", () => {
-    const { content } = applyEdits(`aaa`, [{ search: `aa`, replace: `b` }]);
-    expect(content).toBe(`ba`);
+  it.each([
+    ["exact", "aaa", "aa"],
+    ["whitespace-flexible", "a a a", "a  a"],
+  ])("rejects overlapping %s matches", (_kind, content, search) => {
+    expect(() => applyEdits(content, [{ search, replace: "b" }])).toThrow(
+      /matched 2 places/,
+    );
+  });
+
+  it("treats offsets in one leading whitespace run as one flexible match", () => {
+    expect(
+      applyEdits("start\n    color: red; end", [
+        { search: "\n  color: red;", replace: " UPDATED" },
+      ]).content,
+    ).toBe("start UPDATED end");
   });
 
   it("throws ambiguous when both strategies find multiple matches", () => {

@@ -1,8 +1,31 @@
+import { restoreSignedCanvasImageUrls } from "@shared/canvas-image-url";
+import { DESIGN_OUTPUT_ACTIONS } from "@shared/generation-output-receipt";
 import { shouldUseLiveFileContent } from "@shared/html-content";
 import DiffMatchPatch from "diff-match-patch";
 import type * as Y from "yjs";
 
 const { DIFF_DELETE, DIFF_EQUAL } = DiffMatchPatch;
+
+export function subscribeDesignOutputSync(
+  target: EventTarget,
+  refreshVisibleSource: () => void | Promise<void>,
+) {
+  const onToolDone = (event: Event) => {
+    const detail = (
+      event as CustomEvent<{ tool?: unknown; completedSideEffect?: unknown }>
+    ).detail;
+    if (
+      detail.completedSideEffect !== true ||
+      typeof detail.tool !== "string" ||
+      !DESIGN_OUTPUT_ACTIONS.has(detail.tool)
+    )
+      return;
+
+    void refreshVisibleSource();
+  };
+  target.addEventListener("agent-native:tool-done", onToolDone);
+  return () => target.removeEventListener("agent-native:tool-done", onToolDone);
+}
 
 export function shouldRebaseCollabDocFromStoredContent({
   liveContent,
@@ -83,9 +106,10 @@ export function writeCollabText(
   next: string,
   origin: unknown,
 ): boolean {
+  const clean = restoreSignedCanvasImageUrls(next);
   const current = ytext.toJSON();
-  if (current === next) return false;
-  const diffs = diffMatchPatch.diff_main(current, next);
+  if (current === clean) return false;
+  const diffs = diffMatchPatch.diff_main(current, clean);
   ydoc.transact(() => {
     let cursor = 0;
     for (const [operation, text] of diffs) {

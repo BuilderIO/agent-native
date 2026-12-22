@@ -69,6 +69,8 @@ const messages = {
       cancel: "取消",
       save: "儲存",
       saveFailed: "無法儲存變更，請再試一次。",
+      adminOnly: "只有組織擁有者和管理員可以變更 Brain 設定。",
+      adminStatusFailed: "無法驗證您的組織角色。在完成驗證前，設定為唯讀。",
       loadFailed: "無法載入 Brain 設定。",
       retry: "再試一次",
     },
@@ -321,6 +323,7 @@ const messages = {
     emptyTitle: "連線 Brain 的第一個來源",
     emptyDetail:
       "新增已核准的 Slack 通道、Granola Team-space 來源、GitHub 儲存庫、Clips 匯出、手動匯入或簽名的 Webhook。",
+    rotationConflictDetail: "來源已變更。請重新載入頁面，然後重試權杖輪換。",
     actionFailedTitle: "來源操作失敗",
     actionFailedDetail: "檢查來源憑證、通道允許清單和最新的同步錯誤。",
     advancedTitle: "進階來源程式碼控制",

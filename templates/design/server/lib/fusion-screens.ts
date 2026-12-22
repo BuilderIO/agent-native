@@ -50,7 +50,14 @@ function titleFromPath(path: string): string {
   const trimmed = path.replace(/^\/+|\/+$/g, "");
   if (!trimmed) return "Home";
   const last = trimmed.split("/").pop() ?? trimmed;
-  return last.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  // Unicode-aware word starts, as in shared/shell-screens.ts: `\b\w` only
+  // knows ASCII, so "über" became "üBer".
+  return last
+    .replace(/[-_]+/g, " ")
+    .replace(
+      /(^|[^\p{L}\p{M}\p{N}])(\p{L})/gu,
+      (_, before: string, letter: string) => `${before}${letter.toUpperCase()}`,
+    );
 }
 
 /** A screen is named after its route ("home.html" shows as "Home"). */
@@ -68,7 +75,7 @@ function legacyScreenFilename(path: string): string {
  * own authored file with the same name (a user's "home.html"); sync must
  * never adopt and overwrite that, so it gets a unique name instead.
  */
-function isAppScreenFile(file: { content: string | null }): boolean {
+export function isAppScreenFile(file: { content: string | null }): boolean {
   return /^(?:https?:\/\/\S+|\/\S*)$/.test((file.content ?? "").trim());
 }
 

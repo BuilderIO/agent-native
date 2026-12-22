@@ -24,6 +24,7 @@ export const COMPUTED_DOCUMENT_PROPERTY_TYPES = [
   "created_by",
   "last_edited_time",
   "last_edited_by",
+  "form_response",
 ] as const;
 
 export const DOCUMENT_PROPERTY_TYPES = [
@@ -49,6 +50,104 @@ export function normalizeRelationIds(value: unknown): string[] {
   return ids;
 }
 
+export function isSubItemsParentProperty(definition: {
+  type: string;
+  options: DocumentPropertyOptions;
+}): boolean {
+  return (
+    definition.type === "relation" &&
+    definition.options.relation?.parent === true
+  );
+}
+
+export const SUB_ITEM_LOOP_MESSAGE =
+  "A row can't be nested under itself or under one of its own sub-items.";
+
+export const SUB_ITEM_ERROR_CODES: readonly string[] = [
+  "SUB_ITEM_LOOP",
+  "SUB_ITEM_ONE_PARENT",
+];
+
+export const DEPENDENCY_ROLES = ["blocked_by", "blocking"] as const;
+export type DependencyRole = (typeof DEPENDENCY_ROLES)[number];
+
+export function dependencyRole(definition: {
+  type: string;
+  options: DocumentPropertyOptions;
+}): DependencyRole | null {
+  if (definition.type !== "relation") return null;
+  const role = definition.options.relation?.dependency;
+  return role === "blocked_by" || role === "blocking" ? role : null;
+}
+
+export function isBlockedByProperty(definition: {
+  type: string;
+  options: DocumentPropertyOptions;
+}): boolean {
+  return dependencyRole(definition) === "blocked_by";
+}
+
+export function isBlockingProperty(definition: {
+  type: string;
+  options: DocumentPropertyOptions;
+}): boolean {
+  return dependencyRole(definition) === "blocking";
+}
+
+export function dependencyColumnConflict(
+  definitions: ReadonlyArray<{ type: string; optionsJson: string | null }>,
+  role: DependencyRole,
+): string | null {
+  const roles = new Set(
+    definitions.map((definition) =>
+      dependencyRole({
+        type: definition.type,
+        options: parsePropertyOptions(definition.optionsJson),
+      }),
+    ),
+  );
+  if (roles.has(role)) {
+    return role === "blocked_by"
+      ? "This collection already has a Blocked by column."
+      : "This collection already has a Blocking column.";
+  }
+  if (role === "blocking" && !roles.has("blocked_by")) {
+    return "Make the Blocked by column first: Blocking is worked out from it.";
+  }
+  return null;
+}
+
+export const BLOCKING_FILTER_MESSAGE =
+  "Blocking can't be filtered on yet, because it isn't stored. Filter on Blocked by instead.";
+
+export function blockingPropertyIds(
+  definitions: ReadonlyArray<{
+    id: string;
+    type: string;
+    optionsJson?: string | null;
+  }>,
+): Set<string> {
+  return new Set(
+    definitions
+      .filter((definition) =>
+        isBlockingProperty({
+          type: definition.type,
+          options: parsePropertyOptions(definition.optionsJson),
+        }),
+      )
+      .map((definition) => definition.id),
+  );
+}
+
+export const DEPENDENCY_LOOP_MESSAGE =
+  "A row can't be blocked by itself, or by a row it already blocks directly or through other rows.";
+
+export const DEPENDENCY_ERROR_CODES: readonly string[] = [
+  "DEPENDENCY_LOOP",
+  "DEPENDENCY_ROW_NOT_EDITABLE",
+  "DEPENDENCY_CHANGED",
+];
+
 export const CREATABLE_DOCUMENT_PROPERTY_TYPES = [
   "text",
   "number",
@@ -70,6 +169,7 @@ export const CREATABLE_DOCUMENT_PROPERTY_TYPES = [
   "created_by",
   "last_edited_time",
   "last_edited_by",
+  "form_response",
 ] as const satisfies readonly DocumentPropertyType[];
 
 export const FILES_PROPERTY_TYPES = [
@@ -134,6 +234,8 @@ export interface DocumentPropertyOptions {
   formula?: string;
   relation?: {
     databaseId?: string | null;
+    parent?: boolean;
+    dependency?: DependencyRole;
   };
   blocks?: {
     primary?: boolean;
@@ -204,6 +306,7 @@ export const DOCUMENT_PROPERTY_TYPE_LABELS: Record<
   created_by: "Created by",
   last_edited_time: "Last edited time",
   last_edited_by: "Last edited by",
+  form_response: "Form",
 };
 
 export const DOCUMENT_PROPERTY_VISIBILITY_LABELS: Record<
@@ -214,6 +317,26 @@ export const DOCUMENT_PROPERTY_VISIBILITY_LABELS: Record<
   hide_when_empty: "Hide when empty",
   always_hide: "Always hide",
 };
+
+export const CONTENT_FORM_RESPONSE_ANONYMOUS = "anonymous";
+
+export interface ContentFormResponse {
+  viewId: string;
+  form: string;
+  sender: string;
+}
+
+export function contentFormResponseValue(response: ContentFormResponse) {
+  return [response.viewId, response.form, response.sender];
+}
+
+export function readContentFormResponse(
+  value: DocumentPropertyValue | undefined,
+): ContentFormResponse | null {
+  if (!Array.isArray(value) || value.length !== 3) return null;
+  const [viewId, form, sender] = value as [string, string, string];
+  return viewId && sender ? { viewId, form, sender } : null;
+}
 
 export function isComputedPropertyType(
   type: DocumentPropertyType,
@@ -351,6 +474,11 @@ export function parsePropertyOptions(
                 typeof parsed.relation.databaseId === "string"
                   ? parsed.relation.databaseId
                   : null,
+              ...(parsed.relation.parent === true ? { parent: true } : {}),
+              ...(parsed.relation.dependency === "blocked_by" ||
+              parsed.relation.dependency === "blocking"
+                ? { dependency: parsed.relation.dependency }
+                : {}),
             }
           : undefined,
       blocks:

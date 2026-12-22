@@ -1,8 +1,8 @@
 import type { TweakDefinition } from "@shared/api";
 import {
-  isDirectCssVarSelectionKey,
-  resolveTweaksToCssVars,
-} from "@shared/resolve-tweaks";
+  pendingTokenChanges,
+  type TokenStore,
+} from "@shared/design-token-store";
 import type { TweakSelections } from "@shared/resolve-tweaks";
 
 export interface TweakHandoffChange {
@@ -13,22 +13,12 @@ export interface TweakHandoffChange {
   cssVar?: string;
 }
 
-/**
- * The delta between the source baseline and the board, in the terms the
- * preview renders: a direct CSS-variable selection overrides the declared
- * tweak that writes the same variable, so that variable's change is reported
- * once, from its effective value, and the shadowed tweak is not.
- */
 export function getTweakHandoffChanges(args: {
   tweaks: TweakDefinition[];
   before: TweakSelections;
   after: TweakSelections;
 }): TweakHandoffChange[] {
-  const isDirect = (key: string) =>
-    isDirectCssVarSelectionKey(key) &&
-    Object.prototype.hasOwnProperty.call(args.after, key);
-  const declared = args.tweaks.flatMap((tweak) => {
-    if (tweak.cssVar && isDirect(tweak.cssVar)) return [];
+  return args.tweaks.flatMap((tweak) => {
     const oldValue = args.before[tweak.id] ?? tweak.defaultValue;
     const newValue = args.after[tweak.id] ?? tweak.defaultValue;
     if (Object.is(oldValue, newValue)) return [];
@@ -42,28 +32,18 @@ export function getTweakHandoffChanges(args: {
       },
     ];
   });
-  const beforeVars = new Map(
-    Object.entries(resolveTweaksToCssVars(args.tweaks, args.before)),
-  );
-  const afterVars = new Map(
-    Object.entries(resolveTweaksToCssVars(args.tweaks, args.after)),
-  );
-  const direct = Object.keys(args.after).flatMap((cssVar) => {
-    const newValue = afterVars.get(cssVar);
-    if (!isDirect(cssVar) || newValue === undefined) return [];
-    const oldValue = beforeVars.get(cssVar) ?? "(source default)";
-    if (oldValue === newValue) return [];
-    return [
-      {
-        id: cssVar,
-        label: cssVar,
-        oldValue,
-        newValue,
-        cssVar,
-      },
-    ];
-  });
-  return [...declared, ...direct];
+}
+
+export function getTokenHandoffChanges(
+  store: TokenStore,
+): TweakHandoffChange[] {
+  return pendingTokenChanges(store).map(({ cssVar, oldValue, newValue }) => ({
+    id: cssVar,
+    label: cssVar,
+    oldValue,
+    newValue,
+    cssVar,
+  }));
 }
 
 export function formatTweakHandoffPrompt(args: {

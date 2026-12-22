@@ -4,6 +4,7 @@ import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
+import { getDb } from "../server/db/index.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
 import type {
   ContentDatabaseSource,
@@ -22,6 +23,7 @@ import {
   resyncMockSourceSnapshot,
   resolveDatabaseForSourceMutation,
   seedSecondarySourceFields,
+  sourceFederation,
   storeSecondarySourceRows,
   updateReadOnlySourceMetadata,
 } from "./_database-source-utils.js";
@@ -37,6 +39,7 @@ import {
 } from "./_github-source-freshness.js";
 import { githubSyncSummary, syncGitHubSource } from "./_github-source.js";
 import { serializeDatabase } from "./_property-utils.js";
+import { readDetailsSourceEntries } from "./change-content-database-source-role.js";
 
 export function sourceRefreshSummary(args: {
   snapshot: ContentDatabaseSource | null;
@@ -111,7 +114,13 @@ export default defineAction({
       .boolean()
       .optional()
       .describe(
-        "Internal Builder continuation mode. Read every remaining page from the persisted continuation offset.",
+        "Internal Builder continuation mode. Read the next page from the persisted continuation offset.",
+      ),
+    builderContinuationRetry: z
+      .boolean()
+      .optional()
+      .describe(
+        "Internal Builder continuation mode. Someone clicked Retry, so the continued read's webhook events say it was started by hand.",
       ),
     expectedBuilderContinuationOffset: z
       .number()
@@ -122,6 +131,7 @@ export default defineAction({
         "Internal Builder pagination guard. Continue only when the persisted source still expects this offset.",
       ),
   }),
+  mcpTool: "search",
   run: async (
     args,
   ): Promise<
@@ -156,6 +166,7 @@ export default defineAction({
       const result = await syncGitHubSource({
         sourceId: source.id,
         budgetMs: args.fullRefresh === true ? 25_000 : 6_000,
+        trigger: "manual",
         throwConnectionErrors: true,
         throwUnexpectedErrors: true,
       }).catch((error: unknown) => {
@@ -191,6 +202,7 @@ export default defineAction({
       const result = await syncGitHubPullRequests({
         sourceId: source.id,
         budgetMs: args.fullRefresh === true ? 25_000 : 10_000,
+        trigger: "manual",
         throwConnectionErrors: true,
         throwUnexpectedErrors: true,
       }).catch((error: unknown) => {
@@ -216,6 +228,67 @@ export default defineAction({
       githubChanged = result.state !== "busy";
     } else if (source.sourceType === "mock-local") {
       await resyncMockSourceSnapshot({ database, source, now });
+    } else if (
+      (source.sourceType === "builder-cms" ||
+        source.sourceType === "local-table") &&
+      sourceFederation(source)?.role === "secondary"
+    ) {
+      const claim = await claimReadOnlySourceRefresh({
+        requireDetails: true,
+        sourceId: source.id,
+        now,
+      });
+      skippedOverlappingRefresh = !claim;
+      if (claim) {
+        const target = {
+          sourceId: source.id,
+          sourceType: source.sourceType,
+          sourceTable: source.sourceTable,
+          now,
+        } as const;
+        const refreshClaimId = claim.claimId;
+        try {
+          const read = await readDetailsSourceEntries({
+            source,
+            sourceType: source.sourceType,
+            limit: 500,
+            offset: 0,
+          });
+          await getDb().transaction(async (tx) => {
+            await storeSecondarySourceRows({
+              ...target,
+              tx,
+              ownerEmail: database.ownerEmail,
+              entries: read.entries,
+              refreshClaimId,
+            });
+            await seedSecondarySourceFields({
+              ...target,
+              tx,
+              ownerEmail: database.ownerEmail,
+              modelFields: read.modelFields,
+              sampleEntry: read.entries[0],
+            });
+            await updateReadOnlySourceMetadata({
+              ...target,
+              tx,
+              fetchedAt: read.fetchedAt ?? now,
+              message: read.message,
+              refreshClaimId,
+            });
+          });
+          sourceRefreshed = true;
+        } catch (error) {
+          await recordReadOnlySourceRefreshFailure({
+            sourceId: source.id,
+            refreshClaimId,
+            message: error instanceof Error ? error.message : String(error),
+            now: new Date().toISOString(),
+          });
+          announceSourceChange(database.documentId);
+          throw error;
+        }
+      }
     } else if (source.sourceType === "builder-cms") {
       const claimedSource = await claimBuilderCmsSourceRefresh({
         source,
@@ -229,6 +302,11 @@ export default defineAction({
           now,
           runFullRefresh: args.fullRefresh === true,
           finishPagination: args.finishBuilderPagination === true,
+          trigger:
+            args.finishBuilderPagination === true &&
+            args.builderContinuationRetry !== true
+              ? "background"
+              : "manual",
           refreshClaimId: claimedSource.claimId,
         }).catch(async (error: unknown) => {
           await releaseBuilderCmsSourceRefreshClaim({

@@ -180,6 +180,10 @@ vi.mock("@/components/meetings/meeting-history-row", () => ({
   }) => <div data-meeting-id={meeting.id}>{meeting.title}</div>,
   MeetingHistoryRowSkeleton: () => <div>history-skeleton</div>,
 }));
+vi.mock("@/components/meetings/meeting-notes-setup-card", () => ({
+  isNotesSetupError: () => false,
+  MeetingNotesSetupCard: () => null,
+}));
 vi.mock("@/components/meetings/quick-ask-sidebar", () => ({
   QuickAskSidebar: () => null,
 }));

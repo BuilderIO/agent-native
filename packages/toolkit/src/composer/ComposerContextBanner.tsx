@@ -1,7 +1,7 @@
 import { IconPlus, IconSparkles, IconX } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
-import { Button } from "../ui/button.js";
+import { Button, IconButton } from "../ui/base-ui/button.js";
 import { cn } from "../utils.js";
 
 interface ComposerContextBannerBaseProps {
@@ -40,18 +40,18 @@ export function ComposerContextBanner({
       aria-label={ariaLabel}
       data-agent-composer-slot="context-banner"
       className={cn(
-        "agent-composer-context-banner mx-auto mb-2 flex w-full max-w-3xl items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 py-2 text-xs text-muted-foreground",
+        "agent-composer-context-banner mx-auto mb-2 flex w-full max-w-3xl items-center gap-1.5 rounded-lg border border-line bg-surface-canvas px-2.5 py-2 text-xs text-fg-muted",
         className,
       )}
     >
-      <span className="shrink-0 text-primary">
+      <span className="shrink-0 text-fg-brand">
         {icon ?? <IconSparkles aria-hidden="true" className="size-4" />}
       </span>
       <span className="min-w-0 flex-1">{children}</span>
       <Button
-        className="shrink-0 px-1.5"
+        className="shrink-0"
         onClick={onAddContext}
-        size="xs"
+        size="sm"
         type="button"
         variant="outline"
       >
@@ -61,16 +61,16 @@ export function ComposerContextBanner({
         </span>
       </Button>
       {onDismiss ? (
-        <Button
+        <IconButton
           aria-label={dismissLabel}
           className="shrink-0"
           onClick={onDismiss}
-          size="icon-xs"
+          size="sm"
           type="button"
           variant="ghost"
         >
           <IconX aria-hidden="true" />
-        </Button>
+        </IconButton>
       ) : null}
     </aside>
   );

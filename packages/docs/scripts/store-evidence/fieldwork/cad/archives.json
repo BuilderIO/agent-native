@@ -1,0 +1,22 @@
+{
+  "cad": [
+    "https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-web-0.21.0.zip",
+    "196dcb94489b088079790378ee331765d7abf4738da262563ceb08019b408ee3"
+  ],
+  "solid": [
+    "https://github.com/tangency-labs/solidcraft/releases/download/v0.62.0/solidcraft-web-0.62.0.zip",
+    "7b001200cafa7a9c2b7227c6cbebaf0ca48876e858c1766d51d06ec6e7cdeb8e"
+  ],
+  "texture": [
+    "https://github.com/storytold/texturecraft/releases/download/v0.7.3/texturecraft-web-0.7.3.zip",
+    "ea71c7c287b6677c04d00c2b74957206679dc54454273330f79855cc144280d0"
+  ],
+  "material": [
+    "https://github.com/storytold/materialcraft/releases/download/v0.5.0/materialcraft-web-0.5.0.zip",
+    "fe7f3c7295f7ab709702c5c8f23beee7b68eafdf06e73d55208fc29d7fa57120"
+  ],
+  "cli": [
+    "https://github.com/storytold/materialcraft/releases/download/v0.5.0/materialcraft-cli-0.5.0-macos-universal.zip",
+    "8eb943f46ea2b32de7a54a8579f54fce3b4257cb09fc3c99fb34d786a9b75d0c"
+  ]
+}

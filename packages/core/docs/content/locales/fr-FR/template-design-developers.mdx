@@ -108,18 +108,15 @@ action <name>`.
 | `hydrate-figma-paste-images`  | Résoudre les références d'image d'un collage du presse-papiers Figma                                                                                |
 | `fill-figma-paste-image`      | Remplir une image Figma manquante après un collage avec une image importée                                                                          |
 
-### Points de rupture et états d'écran
+### États d'écran
 
-| Action                  | Ce qu'elle fait                                            |
-| ----------------------- | ---------------------------------------------------------- |
-| `add-breakpoint`        | Ajouter un point de rupture responsive                     |
-| `remove-breakpoint`     | Supprimer un point de rupture responsive                   |
-| `set-active-breakpoint` | Définir quel point de rupture est en cours de modification |
-| `create-design-state`   | Enregistrer un état alternatif nommé, comme vide ou erreur |
-| `apply-design-state`    | Appliquer un état enregistré                               |
-| `capture-design-state`  | Capturer l'état actuel comme instantané nommé              |
-| `list-design-states`    | Lister les états enregistrés                               |
-| `delete-design-state`   | Supprimer un état enregistré                               |
+| Action                 | Ce qu'elle fait                                            |
+| ---------------------- | ---------------------------------------------------------- |
+| `create-design-state`  | Enregistrer un état alternatif nommé, comme vide ou erreur |
+| `apply-design-state`   | Appliquer un état enregistré                               |
+| `capture-design-state` | Capturer l'état actuel comme instantané nommé              |
+| `list-design-states`   | Lister les états enregistrés                               |
+| `delete-design-state`  | Supprimer un état enregistré                               |
 
 ### Composants
 
@@ -465,11 +462,11 @@ rendu. Le panneau des couches reflète cette séparation : les écrans sont des
 cadres de premier niveau, avec des couches DOM/code imbriquées pour l'écran
 actif.
 
-Chaque écran est un seul document rendu à différentes largeurs, pas des
-copies séparées par point de rupture : un cadre de base (le plus large) se
-répercute vers le bas, et les modifications faites à un point de rupture
-actif plus étroit persistent comme des surcharges limitées à cette largeur
-par-dessus.
+Chaque écran est un seul document. Il s'adapte à la largeur grâce à sa propre
+mise en page (retour à la ligne, remplir et ajuster au contenu, tailles
+minimales et maximales, colonnes de grille automatiques), et non par des
+surcharges propres à chaque largeur. Les cadres d'appareil et les écrans
+redimensionnés prévisualisent ce même document à d'autres largeurs.
 
 ## Extensions de l'éditeur
 

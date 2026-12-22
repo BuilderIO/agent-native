@@ -16,6 +16,7 @@ vi.mock("../db/client.js", async () => {
     transaction: transactionMock,
   };
   return {
+    getEnclosingTransactionDbExec: () => undefined,
     getDbExec: () => db,
     getScopedDbExec: () => undefined,
     getScopedTransactionDbExec: () => undefined,
@@ -430,7 +431,7 @@ describe("automation run history", () => {
     });
     const update = executeMock.mock.calls[1]?.[0] as DbExecStatement;
 
-    const pglite = await createTestPglite();
+    const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await pglite.exec(`CREATE TABLE automation_runs (
         id TEXT PRIMARY KEY,
@@ -473,7 +474,7 @@ describe("automation run history", () => {
       expectedRunId: "old-worker",
     });
     const attach = executeMock.mock.calls[2]![0] as DbExecStatement;
-    const pglite = await createTestPglite();
+    const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await pglite.exec(`CREATE TABLE automation_runs (
         id TEXT PRIMARY KEY, status TEXT NOT NULL, run_id TEXT, thread_id TEXT,
@@ -785,7 +786,7 @@ describe("automation run history", () => {
   });
 
   it("keeps failure alerts suppressed across skipped runs", async () => {
-    const pglite = await createTestPglite();
+    const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await pglite.exec(`CREATE TABLE automation_runs (
         id TEXT, owner TEXT, automation TEXT, path TEXT, app_id TEXT,
@@ -998,7 +999,7 @@ describe("automation run history", () => {
     await processPendingAutomationFailureAlerts();
 
     const recovery = executeMock.mock.calls[0]?.[0] as DbExecStatement;
-    const pglite = await createTestPglite();
+    const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await pglite.exec(`CREATE TABLE automation_runs (
         failure_alert_state TEXT NOT NULL,
@@ -1345,7 +1346,7 @@ describe("automation run history", () => {
       .map((call) => call[0] as DbExecStatement)
       .find((statement) => statement.sql.startsWith("DELETE FROM"))!;
 
-    const pglite = await createTestPglite();
+    const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await pglite.exec(`CREATE TABLE automation_runs (
         id TEXT PRIMARY KEY, owner TEXT NOT NULL, automation TEXT NOT NULL,
@@ -1407,7 +1408,7 @@ describe("automation run history", () => {
       .map((call) => call[0] as DbExecStatement)
       .find((statement) => statement.sql.startsWith("DELETE FROM"))!;
 
-    const pglite = await createTestPglite();
+    const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await pglite.exec(`CREATE TABLE automation_runs (
         id TEXT PRIMARY KEY, owner TEXT NOT NULL, automation TEXT NOT NULL,

@@ -1,6 +1,10 @@
 import type { DispatchExtensionConfig } from "@agent-native/dispatch/components";
+import type { ReactNode } from "react";
 
-export const dispatchExtensions = {
+export const dispatchExtensions: DispatchExtensionConfig = {
   navItems: [],
+  utilityLinks: [],
   queryKeys: [],
-} satisfies DispatchExtensionConfig;
+};
+
+export const dispatchOverlay: ReactNode = null;

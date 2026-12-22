@@ -29,16 +29,17 @@ vi.mock("@agent-native/toolkit/app/settings", () => ({
   ),
 }));
 
+vi.mock("../../../lib/an-studio", () => ({
+  useAnStudioEnabled: () => false,
+}));
 vi.mock("@agent-native/core/shared", () => ({
   withBuilderUtmTrackingParams: (url: string) => url,
 }));
 
-vi.mock("@/components/ui/dialog", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/dialog", () => ({
   Dialog: ({ open, children }: { open: boolean; children: ReactNode }) =>
     open ? <div>{children}</div> : null,
-  DialogContent: ({ children }: { children: ReactNode }) => (
-    <div>{children}</div>
-  ),
+  DialogPopup: ({ children }: { children: ReactNode }) => <div>{children}</div>,
   DialogDescription: ({ children }: { children: ReactNode }) => (
     <p>{children}</p>
   ),
@@ -51,7 +52,14 @@ vi.mock("@/components/ui/dialog", () => ({
   DialogTitle: ({ children }: { children: ReactNode }) => <h2>{children}</h2>,
 }));
 
-vi.mock("@/components/ui/button", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/button", () => ({
+  ButtonLink: ({
+    children,
+    ...props
+  }: {
+    children: ReactNode;
+    [key: string]: unknown;
+  }) => <a {...props}>{children}</a>,
   Button: ({
     children,
     ...props
@@ -61,12 +69,13 @@ vi.mock("@/components/ui/button", () => ({
   }) => <button {...props}>{children}</button>,
 }));
 
-vi.mock("@/components/ui/input", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/input", () => ({
   Input: (props: Record<string, unknown>) => <input {...props} />,
 }));
 
-vi.mock("@/components/ui/label", () => ({
-  Label: ({
+vi.mock("@agent-native/toolkit/ui/base-ui/field", () => ({
+  Field: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+  FieldLabel: ({
     children,
     ...props
   }: {
@@ -75,7 +84,7 @@ vi.mock("@/components/ui/label", () => ({
   }) => <label {...props}>{children}</label>,
 }));
 
-vi.mock("@/components/ui/spinner", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/spinner", () => ({
   Spinner: () => <span data-testid="spinner" />,
 }));
 

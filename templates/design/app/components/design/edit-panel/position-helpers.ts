@@ -3,6 +3,8 @@ import {
   withCssColorOpacity,
 } from "@shared/color-utils";
 
+import { isMixedValue } from "./selection-helpers";
+
 export function cssLengthNumber(
   value: string | undefined,
   fallback = 0,
@@ -22,6 +24,7 @@ export function cssColorOrFallback(
   const normalized = value?.trim();
   if (
     !normalized ||
+    isMixedValue(normalized) ||
     normalized === "none" ||
     normalized === "transparent" ||
     normalized === "rgba(0, 0, 0, 0)"
@@ -185,7 +188,7 @@ export function swatchStyle(value: string | undefined) {
     background:
       value && value !== "none"
         ? value
-        : "linear-gradient(135deg, hsl(var(--muted)) 0 45%, hsl(var(--border)) 45% 55%, hsl(var(--muted)) 55% 100%)",
+        : "linear-gradient(135deg, var(--surface-sunken) 0 45%, var(--line-default) 45% 55%, var(--surface-sunken) 55% 100%)",
   };
 }
 

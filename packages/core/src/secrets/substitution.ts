@@ -33,10 +33,11 @@ import {
   getRequestUserEmail,
 } from "../server/request-context.js";
 import { GEMINI_API_KEY, LEGACY_GEMINI_API_KEY } from "./key-aliases.js";
+import { KEY_REFERENCE_PATTERN } from "./key-reference.js";
 import { getRequiredSecret, type SecretScope } from "./register.js";
 import { readAppSecret, readAppSecretMeta } from "./storage.js";
 
-const KEY_REFERENCE_REGEX = /\$\{keys\.([A-Za-z0-9_-]+)\}/g;
+const KEY_REFERENCE_REGEX = new RegExp(KEY_REFERENCE_PATTERN, "g");
 
 function isWorkspaceFallbackEnabled(): boolean {
   const v = process.env.AGENT_NATIVE_KEYS_WORKSPACE_FALLBACK;
@@ -237,7 +238,7 @@ const DEFAULT_PROVIDER_ORIGINS: Partial<Record<string, readonly string[]>> = {
   GONG_ACCESS_KEY: ["https://api.gong.io"],
   GONG_ACCESS_SECRET: ["https://api.gong.io"],
   SENTRY_AUTH_TOKEN: ["https://sentry.io"],
-  TWITTER_BEARER_TOKEN: ["https://api.x.com", "https://api.twitter.com"],
+  TWITTER_BEARER_TOKEN: ["https://api.twitterapi.io"],
 };
 
 export function registeredUrlAllowlist(name: string): string[] | null {

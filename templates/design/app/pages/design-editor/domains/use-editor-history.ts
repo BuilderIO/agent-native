@@ -21,6 +21,7 @@ import {
 import { type StyleChangeMeta } from "@/components/design/EditPanel";
 import type { FrameGeometry } from "@/components/design/multi-screen/types";
 import type { ElementInfo } from "@/components/design/types";
+import { isDesignHotkeyEditableTarget } from "@/hooks/useDesignHotkeys";
 import {
   type DesignHostMessage,
   getDesignHostChannel,
@@ -71,6 +72,7 @@ import {
 import { handleHostChatState } from "../host-chat-state";
 import {
   DEFAULT_INSPECTOR_WIDTH,
+  fitDockedPanelWidths,
   resolveInspectorWidth,
 } from "../inspector-width";
 import { scopedLayerStateId } from "../layer-state-scope";
@@ -79,7 +81,10 @@ import {
   nextDesignLeftPanel,
   visibleLeftPanel,
 } from "../left-panel-tabs";
-import { DEFAULT_LEFT_SIDEBAR_WIDTH } from "../left-sidebar-width";
+import {
+  DEFAULT_LEFT_SIDEBAR_WIDTH,
+  resolveLeftSidebarWidth,
+} from "../left-sidebar-width";
 import {
   getPendingVisualEditCount,
   pendingLiveEditFrameTargets,
@@ -135,6 +140,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     minimalUiByDefault,
     minimalUiLocked,
     mode,
+    hostChat,
   } = editorCore;
 
   const hostChatGeneratingRef = useRef(false);
@@ -184,9 +190,16 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   const [applyingViaHost, setApplyingViaHost] = useState(false);
   const [designLeftPanel, setDesignLeftPanel] =
     useState<DesignLeftPanel | null>(DEFAULT_DESIGN_LEFT_PANEL);
-  const activeLeftPanel = visibleLeftPanel(mode, designLeftPanel);
+  const activeLeftPanel = visibleLeftPanel(
+    mode,
+    designLeftPanel,
+    true,
+    hostChat,
+  );
   const editorModeRef = useRef(mode);
   editorModeRef.current = mode;
+  const hostChatRef = useRef(hostChat);
+  hostChatRef.current = hostChat;
   const setActiveLeftPanelState = useCallback(
     (next: SetStateAction<DesignLeftPanel | null>) => {
       setDesignLeftPanel((current) =>
@@ -194,6 +207,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
           editorModeRef.current,
           current,
           typeof next === "function" ? next(current) : next,
+          hostChatRef.current,
         ),
       );
     },
@@ -211,7 +225,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     },
     [],
   );
-  const [leftSidebarWidth, setLeftSidebarWidthState] = useState(() =>
+  const [storedLeftSidebarWidth, setLeftSidebarWidthState] = useState(() =>
     storedSidebarWidthOr(
       readStoredSidebarWidth(LEFT_SIDEBAR_WIDTH_STORAGE_KEY),
       DEFAULT_LEFT_SIDEBAR_WIDTH,
@@ -223,7 +237,9 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
       DEFAULT_INSPECTOR_WIDTH,
     ),
   );
-  const rightSidebarWidth = resolveInspectorWidth(storedRightSidebarWidth);
+  const [viewportWidth, setViewportWidth] = useState<number | null>(() =>
+    typeof window === "undefined" ? null : window.innerWidth,
+  );
   const setLeftSidebarWidth = useCallback((width: number) => {
     setLeftSidebarWidthState(width);
     writeStoredSidebarWidth(LEFT_SIDEBAR_WIDTH_STORAGE_KEY, width);
@@ -234,6 +250,24 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   }, []);
   const [minimalUiRequested, setMinimalUi] = useState(minimalUiByDefault);
   const minimalUi = minimalUiRequested || minimalUiLocked;
+  const leftPanelDocked = !hostOwnsChrome && !minimalUi;
+  const resolvedLeftSidebarWidth = resolveLeftSidebarWidth(
+    storedLeftSidebarWidth,
+  );
+  const fittedPanelWidths =
+    viewportWidth === null
+      ? null
+      : fitDockedPanelWidths({
+          left: leftPanelDocked ? resolvedLeftSidebarWidth : 0,
+          right: resolveInspectorWidth(storedRightSidebarWidth),
+          viewportWidth,
+        });
+  const leftSidebarWidth =
+    leftPanelDocked && fittedPanelWidths
+      ? fittedPanelWidths.left
+      : resolvedLeftSidebarWidth;
+  const rightSidebarWidth =
+    fittedPanelWidths?.right ?? resolveInspectorWidth(storedRightSidebarWidth);
   const collapseLeftPanel = useCallback(() => setMinimalUi(true), []);
   const [isMobileViewport, setIsMobileViewport] = useState(false);
   const leftSidebarContentRef = useRef<HTMLDivElement | null>(null);
@@ -614,9 +648,14 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 767px)");
     const update = () => setIsMobileViewport(mediaQuery.matches);
+    const updateViewportWidth = () => setViewportWidth(window.innerWidth);
     update();
     mediaQuery.addEventListener("change", update);
-    return () => mediaQuery.removeEventListener("change", update);
+    window.addEventListener("resize", updateViewportWidth);
+    return () => {
+      mediaQuery.removeEventListener("change", update);
+      window.removeEventListener("resize", updateViewportWidth);
+    };
   }, []);
   const minimalUiRequestedRef = useRef(minimalUiRequested);
   minimalUiRequestedRef.current = minimalUiRequested;
@@ -624,7 +663,11 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   useEffect(() => {
     if (isMobileViewport) {
       minimalUiBeforePhoneRef.current = minimalUiRequestedRef.current;
-      setMinimalUi(true);
+      const focusedElement = document.activeElement;
+      const editingInSidebar =
+        leftSidebarContentRef.current?.contains(focusedElement) &&
+        isDesignHotkeyEditableTarget(focusedElement);
+      if (!editingInSidebar) setMinimalUi(true);
       return;
     }
     const before = minimalUiBeforePhoneRef.current;
@@ -927,7 +970,11 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
       const activeHistoryFileId = activeFileIdForUndoRef.current;
       if (
         activeHistoryFileId &&
-        changes.some((change) => change.fileId === activeHistoryFileId)
+        changes.some(
+          (change) =>
+            change.fileId === activeHistoryFileId &&
+            change.before !== change.after,
+        )
       ) {
         undoManagerRef.current?.clear(true, false);
         localContentUndoStackRef.current =

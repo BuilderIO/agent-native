@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "openpencil-remap-fonts",
+  "app": "openpencil",
+  "title": "Remap fonts",
+  "description": "Switch a page to a new typeface and map missing Semibold to Medium in one pass.",
+  "summary": "Switch a page to a new typeface and map missing Semibold to Medium in one pass.",
+  "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Remap fonts to the Text menu in OpenPencil. List the families and weights used on the page or in the selection, suggest available replacements for missing weights, and apply my choices in one undo step."
+  }
+}

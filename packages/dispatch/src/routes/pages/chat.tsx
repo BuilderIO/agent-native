@@ -15,9 +15,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
 import { ActionQueryError } from "../../components/action-query-error";
+import { useDispatchAppMentionProps } from "../../components/app-mentions";
 import { ChatActionSuggestions } from "../../components/chat-action-suggestions";
 import { DispatchChatHomeApps } from "../../components/chat-home-apps";
 import { useDispatchExtensions } from "../../components/layout/Layout";
+import { AppEmptyState } from "../../components/shell/app-empty-state";
+import { useChatPaneApp } from "../../components/shell/chat-pane-context";
 import { Skeleton } from "../../components/ui/skeleton";
 import { submitOverviewPrompt } from "../../lib/overview-chat";
 
@@ -139,7 +142,9 @@ export default function ChatRoute() {
   );
   const handledStateIds = useRef(new Set<string>());
   const extensions = useDispatchExtensions();
-  const suppressInlineOpenApp =
+  const appMentionProps = useDispatchAppMentionProps();
+  const paneApp = useChatPaneApp();
+  const chatFirstMode =
     extensions?.chatFirst === true ||
     readChatFirstMode() ||
     new URLSearchParams(location.search).get("chatFirst") === "1";
@@ -320,9 +325,10 @@ export default function ChatRoute() {
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-background">
+    <div className="dispatch-chat-panel flex h-full min-h-0 flex-col bg-background">
       <AgentChatHome
         key={agent ? `agent-${agent.id}` : "dispatch"}
+        {...appMentionProps}
         className="flex-1 min-h-0"
         contentClassName="max-w-none"
         surfaceClassName="dispatch-chat-panel"
@@ -332,9 +338,10 @@ export default function ChatRoute() {
         scope={agentScope}
         threadUrlSync={threadUrlSync}
         showHeader={false}
+        showPageHeader={!chatFirstMode}
         showTabBar={false}
         dynamicSuggestions={false}
-        suppressInlineOpenApp={suppressInlineOpenApp}
+        suppressInlineOpenApp={chatFirstMode}
         suggestions={
           agent || routeThreadId || activePrompt?.message
             ? []
@@ -348,16 +355,20 @@ export default function ChatRoute() {
           defaultValue:
             "Route work, inspect status, or create something new from one place.",
         })}
-        centerComposerWhenEmpty={!activePrompt?.message && !routeThreadId}
+        centerComposerWhenEmpty={
+          !activePrompt?.message && !routeThreadId && !paneApp
+        }
         composerLayoutVariant={
-          activePrompt?.message || routeThreadId ? "default" : "hero"
+          activePrompt?.message || routeThreadId || paneApp ? "default" : "hero"
         }
         composerPlaceholder={
           agent
             ? `Ask ${agent.name}...`
-            : t("dispatch.pages.chatPromptPlaceholder", {
-                defaultValue: "Tell Dispatch what you’d like to make happen…",
-              })
+            : paneApp && !routeThreadId
+              ? t("mvpHome.placeholderApp", { name: paneApp.name })
+              : routeThreadId || activePrompt?.message
+                ? t("mvpHome.placeholderReply")
+                : t("mvpHome.placeholderNewChat")
         }
         homeIntroSlot={
           agent ? (
@@ -366,13 +377,13 @@ export default function ChatRoute() {
               {agent.description ? <p>{agent.description}</p> : null}
             </div>
           ) : !activePrompt?.message && !routeThreadId ? (
-            <div className="dispatch-chat-intro">
-              <h1>
-                {t("dispatch.pages.chatHomeTitle", {
-                  defaultValue: "What should we do today?",
-                })}
-              </h1>
-            </div>
+            paneApp ? (
+              <AppEmptyState app={paneApp} />
+            ) : (
+              <div className="dispatch-chat-intro">
+                <h1>{t("mvpHome.homeTitle")}</h1>
+              </div>
+            )
           ) : null
         }
         threadFooterSlot={({ threadId }) =>
@@ -381,7 +392,10 @@ export default function ChatRoute() {
           ) : null
         }
         afterComposerSlot={
-          !agent && !prompt?.message && !threadUrlSync.routeThreadId ? (
+          !agent &&
+          !paneApp &&
+          !prompt?.message &&
+          !threadUrlSync.routeThreadId ? (
             <DispatchChatHomeApps />
           ) : null
         }

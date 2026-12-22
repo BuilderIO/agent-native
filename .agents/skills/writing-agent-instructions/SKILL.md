@@ -25,13 +25,15 @@ the agent act correctly, with everything deep pushed into skills. Aim for these
 sections and little else:
 
 - **Purpose line** — one sentence on what the app is and the primary workflow.
+- **Skills index** — a list of the skills that exist and when to read each one.
 - **Core rules** — the handful of invariants that must always hold (data in SQL,
   operations go through actions, AI goes through the agent chat, schema changes
   are additive). Short, imperative bullets.
 - **Application-state keys** — the `navigation`/selection/focus keys the agent
   reads to know what the user is looking at, with their shape.
 - **Action table** — a compact table of action name -> purpose (see below).
-- **Skills index** — a list of the skills that exist and when to read each one.
+
+Update the action table and skills index when their entries change.
 
 If a section is growing past a screen, it belongs in a skill. `AGENTS.md`
 answers "what is this app and what can I do," not "how exactly do I do the hard
@@ -52,17 +54,20 @@ Two consequences worth designing around:
 - **Put the skills list second, right after the purpose line.** It is the
   pointer to every deferred skill. If it lands in the truncated tail, the agent
   cannot discover any of the depth you carefully moved out.
-- **Markdown tables cost more than they look.** Prettier pads table cells to
-  align columns, and that invisible whitespace counts against the cap — enough
-  padding in a wide action table to push a file back over it on its own. Both
-  `**/AGENTS.md` and `**/SKILL.md` are in `.prettierignore` for this reason;
-  keep them there and write table rows unpadded.
+- **Markdown tables cost more than they look.** Wide aligned tables add
+  padding whitespace that counts against the byte/word cap — write concise
+  tables and verify with `pnpm fmt:check` (`oxfmt`) and `pnpm guard:doc-budgets`.
 
 ```markdown
 # Projects App
 
 One workspace for projects, tasks, and notes. Agent and UI share the same SQL
 data and the same actions.
+
+## Skills
+
+- `project-imports` — read before importing legacy CSV exports.
+- `sharing` — read before exposing a project to other users.
 
 ## Core Rules
 
@@ -82,11 +87,6 @@ data and the same actions.
 | `list-projects` | List accessible projects |
 | `create-project` | Create a project |
 | `update-project` | Rename or archive a project |
-
-## Skills
-
-- `project-imports` — read before importing legacy CSV exports.
-- `sharing` — read before exposing a project to other users.
 ```
 
 ## Single-source AGENTS.md (CLAUDE.md is a symlink)
@@ -163,16 +163,16 @@ is relevant.
 
 ## Say each thing once, in the layer that owns it
 
-Current-generation models do not need a rule repeated in the system prompt, the
-instructions, and the tool description. Repetition is not reinforcement — it is
-three chances to disagree with each other, and the model spends effort
-reconciling them before it can act. Pick the owning layer:
+Keep a passage when it changes an agent's decision or explains a constraint the
+agent cannot get from the tool schema or code. Update the owning layer and
+replace any duplicate guidance with a pointer.
 
 | Layer | Owns |
 | --- | --- |
 | System prompt / `AGENTS.md` | Which capabilities exist, and policy spanning tools: turn shape, what to do first, invariants that hold every turn |
 | Tool / action description | How to call it, argument and result semantics, what to say about a result, when this tool rather than a sibling |
 | Skill | Multi-step workflows, worked examples, field references, edge cases |
+| `memory/MEMORY.md` | Per-user preferences and corrections. See [`capture-learnings`](../capture-learnings/SKILL.md) |
 
 The common mistake is restating a tool's mechanics as a numbered core rule.
 Deferred tools are loaded through `tool-search`, so the model always reads the
@@ -348,32 +348,6 @@ clearly fake test data. Tell agents which approved channel to use instead:
 deployment env vars for deploy-level secrets, `app_secrets` /
 `saveCredential` / `resolveCredential` for scoped API keys, `oauth_tokens` for
 OAuth, and `${keys.NAME}` substitution for extension/automation outbound HTTP.
-
-## What goes where
-
-- **AGENTS.md** — applies to the whole app, every turn: purpose, core rules,
-  state keys, action index, skills index.
-- **Skills** — reusable how-to for a specific pattern, loaded on demand. Applies
-  to everyone working in the app.
-- **Memory (`memory/MEMORY.md`)** — per-user preferences and corrections, not
-  authored guidance. See **capture-learnings**.
-
-## Do
-
-- Keep `AGENTS.md` to roughly one screen of orientation; link out for depth.
-- Update the action table and skills index whenever you add an action or skill.
-- Write every SKILL.md description with an explicit "Use when…".
-- Use tables for any enumerable set (actions, state keys, field types).
-
-## Don't
-
-- Don't duplicate skill content inside `AGENTS.md` — point to the skill.
-- Don't maintain two instruction files; symlink `CLAUDE.md` to `AGENTS.md`.
-- Don't write vague descriptions ("helps with projects") — they won't trigger.
-- Don't document niche/buried UI behaviors in instructions; let code and UI
-  carry those.
-- Don't paste real credentials, credential-looking dummy strings, private
-  Builder/internal data, or customer data into examples. Use placeholders.
 
 ## Related Skills
 

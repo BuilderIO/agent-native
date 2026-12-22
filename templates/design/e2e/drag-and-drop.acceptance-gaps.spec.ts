@@ -232,6 +232,7 @@ test("Option-dragging a root Screen previews, creates, and persists a duplicate"
     .then((r) => r.json())
     .then((result) => result.files.length);
   await expect(page.locator("[data-screen-card]").first()).toBeVisible();
+  await expect(page.locator(".loading-screen")).toBeHidden({ timeout: 60_000 });
   await page.locator("[data-frame-label]").first().click({ force: true });
   const source = page.locator("[data-frame-drag-surface]").first();
   await expect(source).toBeVisible();

@@ -224,10 +224,10 @@ function save(documentId: string, content: string, userEmail = OWNER) {
   );
 }
 
-async function get(id: string, email = "") {
+async function get(id: string, email = "", search = "") {
   session.email = email;
   try {
-    return await readMedia(`http://content.test/media/${id}`);
+    return await readMedia(`http://content.test/media/${id}${search}`);
   } finally {
     session.email = "";
   }
@@ -506,6 +506,37 @@ describe("private media references", () => {
     );
   });
 
+  it("reads an image's bytes out of storage, for the page's readers only", async () => {
+    const id = mediaId();
+    await uploaded(id, OWNER);
+    redirects.add(id);
+    const stored = vi
+      .spyOn(globalThis, "fetch")
+      .mockImplementation(async () => new Response(new Uint8Array([7, 8, 9])));
+    try {
+      expect((await get(id, OTHER, "?bytes=1")).status).toBe(404);
+      expect(stored).not.toHaveBeenCalled();
+
+      const response = await get(id, OWNER, "?bytes=1");
+      expect(response.status).toBe(200);
+      expect(response.headers.get("content-type")).toBe("image/png");
+      expect(response.headers.get("cache-control")).toBe("private, no-store");
+      expect([...new Uint8Array(await response.arrayBuffer())]).toEqual([
+        7, 8, 9,
+      ]);
+      expect(stored.mock.calls.map(([url]) => url)).toEqual([
+        "https://storage.test/signed",
+      ]);
+
+      stored.mockResolvedValueOnce(new Response(null, { status: 403 }));
+      expect((await get(id, OWNER, "?bytes=1")).status).toBe(502);
+      stored.mockResolvedValueOnce(new Response(new Uint8Array([7, 8])));
+      expect((await get(id, OWNER, "?bytes=1")).status).toBe(502);
+    } finally {
+      stored.mockRestore();
+    }
+  });
+
   it("binds images when update-document saves a body", async () => {
     const id = mediaId();
     await uploaded(id, OWNER);
@@ -627,6 +658,9 @@ describe("private media references", () => {
       new Uint8Array([1, 2, 3]),
     );
     expect(opened.headers.get("cache-control")).toBe("private, no-store");
+    const policy = "cross-origin-resource-policy";
+    expect(opened.headers.get(policy)).toBe("cross-origin");
+    expect((await get(id, OWNER)).headers.get(policy)).toBeNull();
     expect((await get(`${unbound}?agent_access=${token}`)).status).toBe(404);
     expect(
       (await get(`${id}?agent_access=${token.slice(0, -2)}AA`)).status,
@@ -634,6 +668,44 @@ describe("private media references", () => {
     vi.useFakeTimers({ toFake: ["Date"], now: Date.now() + 61 * 60_000 });
     try {
       expect((await get(`${id}?agent_access=${token}`)).status).toBe(404);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("opens an image read by its link alone only by that link, whoever's cookie comes along", async () => {
+    const id = mediaId();
+    await uploaded(id, OWNER);
+    const content = body(id);
+    const page = await document({ content });
+    await share(page);
+    await save(page, content);
+    const agent = await runWithRequestContext(
+      { userEmail: SHARED, requestOrigin: "https://content.test" },
+      () => getDocumentAction.run({ id: page }, { caller: "mcp" }),
+    );
+    const token =
+      new URL(agent.privateMediaLinks?.links[0]?.url ?? "").searchParams.get(
+        "agent_access",
+      ) ?? "";
+
+    expect((await get(id, OWNER)).status).toBe(200);
+    expect((await get(id, OWNER, "?link_only=1")).status).toBe(404);
+    expect((await get(id, SHARED, "?bytes=1&link_only=1")).status).toBe(404);
+    const opened = await get(
+      id,
+      OWNER,
+      `?agent_access=${token}&bytes=1&link_only=1`,
+    );
+    expect(opened.status).toBe(200);
+    expect(new Uint8Array(await opened.arrayBuffer())).toEqual(
+      new Uint8Array([1, 2, 3]),
+    );
+    vi.useFakeTimers({ toFake: ["Date"], now: Date.now() + 61 * 60_000 });
+    try {
+      const lapsed = `?agent_access=${token}&bytes=1&link_only=1`;
+      expect((await get(id, OWNER, lapsed)).status).toBe(404);
+      expect((await get(id, OWNER, `?agent_access=${token}`)).status).toBe(200);
     } finally {
       vi.useRealTimers();
     }
@@ -672,14 +744,26 @@ describe("private media references", () => {
     await db
       .insert(schema.privateMediaReferences)
       .values(ids.map((id) => ({ documentId: page, mediaId: id })));
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
-      getDocumentAction.run({ id: page }, { caller: "mcp" }),
-    );
-    expect(result.privateMediaLinks?.links).toHaveLength(200);
-    expect(result.privateMediaLinks?.links[199]?.src).toBe(
-      `/api/private-media/${ids[199]}`,
-    );
-    expect(result.privateMediaLinks?.omitted).toBe(1);
+    const read = (offset?: number) =>
+      runWithRequestContext({ userEmail: OWNER }, () =>
+        getDocumentAction.run(
+          { id: page, ...(offset === undefined ? {} : { offset }) },
+          { caller: "mcp" },
+        ),
+      );
+    const linked: string[] = [];
+    let result = await read();
+    for (;;) {
+      expect(result.privateMediaLinks?.omitted).toBe(1);
+      linked.push(...(result.privateMediaLinks?.links ?? []).map((l) => l.src));
+      const next = result.contentPage?.nextOffset;
+      if (next === undefined) break;
+      result = await read(next);
+    }
+    expect(linked).toHaveLength(200);
+    expect(new Set(linked).size).toBe(200);
+    expect(linked[199]).toBe(`/api/private-media/${ids[199]}`);
+    expect(linked).not.toContain(`/api/private-media/${ids[200]}`);
   });
 
   it("gives image links to an agent reading a private page by its share link", async () => {

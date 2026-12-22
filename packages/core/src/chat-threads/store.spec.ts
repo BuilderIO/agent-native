@@ -8,6 +8,7 @@ const emitChatThreadChangeMock = vi.hoisted(() => vi.fn());
 const lockThreadRunSlotMock = vi.hoisted(() => vi.fn());
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => ({
     execute: executeMock,
     transaction: async (
@@ -3214,6 +3215,49 @@ describe("chat thread store", () => {
     expect(unknown?.queueOrderStale).toBe(true);
   });
 
+  it("answers a claim or steer for an already-promoted message with its run instead of an error", async () => {
+    if (!row) throw new Error("thread row missing");
+    row.thread_data = JSON.stringify({
+      queuedMessages: [],
+      messages: [
+        {
+          message: {
+            id: "user-promoted",
+            role: "user",
+            metadata: {
+              custom: {
+                agentNativeQueuedMessageId: "queued-promoted",
+                submittedRunId: "run-promoted",
+              },
+            },
+          },
+        },
+      ],
+    });
+
+    for (const mutation of [
+      { type: "claim" as const, messageId: "queued-promoted", claimId: "c-1" },
+      { type: "steer" as const, messageId: "queued-promoted" },
+    ]) {
+      const result = await mutateThreadQueuedMessages("thread-1", mutation);
+      expect(result?.alreadySubmitted).toBe(true);
+      expect(result?.submittedRunId).toBe("run-promoted");
+    }
+    await expect(
+      mutateThreadQueuedMessages("thread-1", {
+        type: "claim",
+        messageId: "queued-never-existed",
+        claimId: "c-2",
+      }),
+    ).rejects.toThrow("Unknown queued message: queued-never-existed");
+    await expect(
+      mutateThreadQueuedMessages("thread-1", {
+        type: "steer",
+        messageId: "queued-never-existed",
+      }),
+    ).rejects.toThrow("Unknown queued message: queued-never-existed");
+  });
+
   it("refuses to reorder a message that is being promoted", async () => {
     for (const id of ["queued-a", "queued-b"]) {
       await mutateThreadQueuedMessages("thread-1", {
@@ -3756,6 +3800,85 @@ describe("chat thread store", () => {
     ).rejects.toMatchObject({
       code: "queued_message_already_submitted",
       submittedRunId: "run-winner",
+    });
+  });
+
+  it("accepts an idempotent queued submission replay for the same run", async () => {
+    const actor = { email: "user@example.com", anonymous: false };
+    const tx = {
+      execute: executeMock,
+    } as unknown as Parameters<typeof markQueuedSubmissionSubmitted>[0];
+    const submissionPayload = {
+      threadId: "thread-1",
+      id: "queued-rich-payload-replay",
+      text: "Run once",
+      options: { model: "test-model", mode: "plan" },
+      metadata: { custom: { source: "composer" } },
+    };
+    await mutateThreadQueuedMessages(
+      "thread-1",
+      {
+        type: "append",
+        message: submissionPayload,
+        hashInput: submissionPayload,
+      },
+      { actor },
+    );
+
+    const persist = () =>
+      markQueuedSubmissionSubmitted(tx, {
+        threadId: submissionPayload.threadId,
+        messageId: submissionPayload.id,
+        runId: "run-queued-promotion",
+        actor,
+        message: {
+          id: submissionPayload.id,
+          threadId: submissionPayload.threadId,
+          text: submissionPayload.text,
+        },
+        messageIsQueueProjection: true,
+      });
+
+    await persist();
+    await expect(persist()).resolves.toBeUndefined();
+    await expect(
+      markQueuedSubmissionSubmitted(tx, {
+        threadId: submissionPayload.threadId,
+        messageId: submissionPayload.id,
+        runId: "run-queued-promotion",
+        actor,
+        hashInput: { ...submissionPayload, text: "Changed prompt" },
+      }),
+    ).rejects.toMatchObject({ code: "queued_message_id_conflict" });
+    await expect(
+      markQueuedSubmissionSubmitted(tx, {
+        threadId: submissionPayload.threadId,
+        messageId: submissionPayload.id,
+        runId: "different-run",
+        actor,
+        message: {
+          id: submissionPayload.id,
+          threadId: submissionPayload.threadId,
+          text: submissionPayload.text,
+        },
+        messageIsQueueProjection: true,
+      }),
+    ).rejects.toMatchObject({
+      code: "queued_message_already_submitted",
+      submittedRunId: "run-queued-promotion",
+    });
+    await expect(
+      getQueuedSubmissionReceipt(
+        submissionPayload.threadId,
+        submissionPayload.id,
+      ),
+    ).resolves.toMatchObject({
+      state: "submitted",
+      submittedRunId: "run-queued-promotion",
+      payloadHash: hashQueuedSubmissionPayload(
+        submissionPayload.threadId,
+        submissionPayload,
+      ),
     });
   });
 

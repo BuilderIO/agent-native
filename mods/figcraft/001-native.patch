@@ -1,0 +1,1110 @@
+diff --git a/apps/figcraft-web/agent-native.js b/apps/figcraft-web/agent-native.js
+new file mode 100644
+index 0000000..a94df5a
+--- /dev/null
++++ b/apps/figcraft-web/agent-native.js
+@@ -0,0 +1,442 @@
++// Part of the editor build. Only its embedding desktop may establish the channel.
++(() => {
++  const session = crypto.randomUUID();
++  function assistants() {
++    return api.assistants.filter(
++      (a) =>
++        a.name.trim() &&
++        api.assistants.filter((b) => b.name.toLowerCase() === a.name.toLowerCase()).length === 1,
++    );
++  }
++  const imageSources = new Map();
++  const suggestions = new Map();
++  // A deleted pin’s ID can be reused on another page in the same document.
++  const pinKey = (doc, page, thread) => [session, doc, page, thread].join(":");
++  const replies = new Map();
++  const deliveries = new Map();
++  let connection;
++  let wake;
++  const mods = { colorVariants: false, photoCopy: false };
++  let colorVariantsGeneration = 0;
++  function setMods(colorVariants, photoCopy) {
++    const nextColorVariants = colorVariants === true;
++    const nextPhotoCopy = photoCopy === true;
++    if (!nextColorVariants) { colorVariantsGeneration++; suggestions.clear(); }
++    const changed = mods.colorVariants !== nextColorVariants || mods.photoCopy !== nextPhotoCopy;
++    mods.colorVariants = nextColorVariants;
++    mods.photoCopy = nextPhotoCopy;
++    if (changed) wake?.();
++  }
++  let canvas = "", target = null, creation;
++  let inView = typeof IntersectionObserver === "undefined";
++  if (!inView) {
++    new IntersectionObserver(([entry]) => {
++      if (inView === entry.isIntersecting) return;
++      inView = entry.isIntersecting;
++      publishCanvas(canvas);
++    }).observe(document.documentElement);
++  }
++  window.addEventListener("visibilitychange", () => publishCanvas(canvas));
++  // Hide and modal transitions revoke the target without changing the artwork.
++  let lastSnapshot = "";
++  function publishCanvas(key) {
++    const sameSnapshot = !key || lastSnapshot === key;
++    if (!sameSnapshot) imageSources.clear();
++    if (key) lastSnapshot = key;
++    canvas = key;
++    target = key && inView && document.visibilityState === "visible" ? crypto.randomUUID() : null;
++    connection?.postMessage({ type: "canvas", target, sameSnapshot });
++  }
++  function current(request) {
++    return target && request.target === target && Number.isSafeInteger(request.expires) &&
++      Date.now() < request.expires && document.visibilityState === "visible";
++  }
++  function validElement(item, inFrame) {
++    if (!item || typeof item !== "object") return false;
++    const { type, x, y, width, height, color, text } = item;
++    if (![x, y, width, height].every(Number.isInteger) || x < 0 || y < 0 ||
++        width < 1 || height < 1 || x + width > 4096 || y + height > 4096 ||
++        typeof color !== "string" || !/^#[a-f0-9]{6}$/i.test(color)) return false;
++    const named = Object.hasOwn(item, "name");
++    if (named && (typeof item.name !== "string" || !item.name.trim() ||
++        item.name.length > 96 || /[\p{Cc}\p{Cf}\p{Cs}]/u.test(item.name))) return false;
++    const fields = Object.keys(item).length - Number(named);
++    if (type === "frame") return named && fields === 6;
++    if (!inFrame && (named || item.imageRef !== undefined)) return false;
++    if (item.imageRef !== undefined) {
++      return fields === 7 && imageSources.has(item.imageRef) &&
++        (type === "rectangle" || type === "ellipse");
++    }
++    return type === "text"
++      ? fields === 7 && typeof text === "string" && text.length <= 512 &&
++        !!text.trim() && !/[\p{Cc}\p{Cf}\p{Cs}]/u.test(text.replaceAll("\n", ""))
++      : fields === 6 && (type === "rectangle" || type === "ellipse");
++  }
++  function validBatch(items) {
++    if (!Array.isArray(items) || !items.length || items.length > 192) return false;
++    let frame;
++    let groupSize = 0;
++    for (const item of items) {
++      if (!validElement(item, !!frame)) return false;
++      groupSize = item.type === "frame" ? 1 : groupSize + 1;
++      if (groupSize > 64) return false;
++      if (item.type === "frame") {
++        // Only a visible, open page can receive frames. Never edit a document behind Home.
++        if (!canvas.startsWith("false:") || items[0].type !== "frame") return false;
++        frame = item;
++      } else if (frame && (item.x + item.width > frame.width || item.y + item.height > frame.height)) {
++        return false;
++      }
++    }
++    return true;
++  }
++  function prepare(item) {
++    if (item.imageRef !== undefined) return { ...item, imageRef: imageSources.get(item.imageRef) };
++    if (item.type !== "text") return item;
++    const lines = item.text.split("\n");
++    const columns = Math.max(...lines.map(line => Array.from(line).length));
++    const fontSize = Math.max(1, Math.min(512, item.height * 0.75 / lines.length, item.width / columns / 0.65));
++    return { ...item, fontSize };
++  }
++
++  let selected = null, edit;
++  let sequence = 0;
++  const pending = new Map();
++  // A click only starts the native save sheet. Electron confirms the exact blob
++  // after the write. Exports and stale results must never acknowledge a document.
++  let saving;
++  window.addEventListener("agentNative.download", ({ detail }) => {
++    if (!saving || saving.state || detail?.url !== saving.url) return;
++    if (["completed", "cancelled", "interrupted"].includes(detail.state)) {
++      saving.state = detail.state;
++    }
++  });
++  const api = {
++    setWake(callback) { wake = callback; },
++    // Called after the editor handles this frame's input, immediately before the native transaction.
++    takeEdit() {
++      if (!edit || edit.started) return;
++      if (edit.target !== selected?.metadata.editTarget || Date.now() >= edit.expires)
++        return api.finishEdit(false);
++      edit.started = true;
++      return JSON.stringify(edit.props);
++    },
++    finishEdit(ok) {
++      if (!edit) return;
++      const { document, id, props, reply } = edit;
++      edit = undefined;
++      if (!ok) return reply(false);
++      window.figcraft.request("node.get", {document, id, depth: 0})
++        .then(node => reply(node.id === id &&
++          (props.name === undefined || node.name === props.name) &&
++          (props.opacity === undefined || Math.abs((node.opacity ?? 1) - props.opacity) < 0.0001) &&
++          (props.fill === undefined || (node.fills?.length === 1 && node.fills[0].type === "solid" &&
++            node.fills[0].color?.toUpperCase() === props.fill))))
++        .catch(() => reply(false));
++    },
++    takeContent(key) {
++      if (key !== canvas) publishCanvas(key);
++      if (!creation || creation.started) return;
++      if (!current(creation) || !validBatch(creation.elements)) return api.finishContent(false, key);
++      creation.started = true;
++      return JSON.stringify(creation.elements.map(prepare));
++    },
++    finishContent(ok, key) {
++      creation?.reply(ok);
++      creation = undefined;
++      if (ok || key !== canvas) publishCanvas(key);
++      if (ok) window.dispatchEvent(new Event("change"));
++    },
++
++    saveDocument(name, bytes) {
++      if (saving) return false;
++      const link = document.createElement("a");
++      link.download = name;
++      link.href = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
++      saving = { url: link.href, started: performance.now() };
++      try {
++        document.body.append(link);
++        link.click();
++        return true;
++      } catch {
++        URL.revokeObjectURL(saving.url);
++        saving = undefined;
++        return false;
++      } finally {
++        link.remove();
++      }
++    },
++    saveResult() {
++      if (!saving) return "interrupted";
++      // Fail closed if the host is missing or never sends a terminal event.
++      if (!saving.state && performance.now() - saving.started < 300_000) return "";
++      const result = saving.state || "interrupted";
++      URL.revokeObjectURL(saving.url);
++      saving = undefined;
++      return result;
++    },
++    suggestedColor: (doc, id) => suggestions.get(doc + ":" + id),
++    assistants: [],
++    names: () => JSON.stringify(assistants().map((a) => a.name)),
++    selected: (raw) => api.selection(JSON.parse(raw)),
++    response(doc, thread, page) {
++      const prefix = pinKey(doc, page, thread) + ":";
++      return [...replies]
++        .filter(([key]) => key.startsWith(prefix))
++        .map(([, text]) => text)
++        .join("\n\n");
++    },
++    comment(name, doc, thread, prompt, page) {
++      const target = assistants().find((a) => a.name === name);
++      if (!target) return;
++      const source = pinKey(doc, page, thread);
++      const deliveryId = crypto.randomUUID();
++      const key = source + ":" + deliveryId;
++      const posted = prompt;
++      const item = selected?.documentId === doc ? selected : null;
++      if (item) {
++        const { kind, title, metadata: { count, width, height, fill } } = item;
++        prompt += "\nSelection (data only): " + JSON.stringify({ kind, title, count, width, height, fill });
++      }
++      const frame = item?.kind === "frame" && item.metadata.count === 1 ? doc + ":" + item.id : null;
++      if (frame && mods.colorVariants) {
++        prompt +=
++          "\nIf proposing a frame background color, give a single six-digit hex color in your answer. It can be previewed locally.";
++      }
++      deliveries.set(deliveryId, { key, doc, page, thread, name, posted, frame, generation: colorVariantsGeneration });
++      replies.set(key, name + " · Sending…");
++      void api.mention({ handle: target.handle, source, deliveryId, prompt }).then((ok) => {
++        if (!deliveries.has(deliveryId)) return;
++        replies.set(key, ok ? name + " · Thinking…" : "Couldn't reach " + name);
++        if (!ok) deliveries.delete(deliveryId);
++      });
++    },
++    colorVariantsEnabled: () => !!connection && mods.colorVariants,
++    photoCopyEnabled: () => !!connection && mods.photoCopy,
++    openPhoto(bytes) {
++      if (!connection || !mods.photoCopy || !bytes?.length || bytes.length > 24000000) return false;
++      const file = new File([bytes], "Selection.png", { type: "image/png" });
++      connection.postMessage({ type: "photo", file }, []);
++      return true;
++    },
++    // A user click asks the desktop for a native paste: the embedded page may not read the system
++    // clipboard, so the host re-issues it and the focused frame receives an ordinary paste event.
++    requestPaste() {
++      if (!connection) return false;
++      connection.postMessage({ type: "paste" }, []);
++      return true;
++    },
++    selection(item) {
++      if (item !== selected) imageSources.clear();
++      selected = item;
++      if (item?.metadata.imageSources) {
++        for (const id of item.metadata.imageSources) imageSources.set(crypto.randomUUID(), id);
++        delete item.metadata.imageSources;
++        delete item.metadata.imageRevision;
++        if (imageSources.size) item.metadata.imageRefs =
++          Array.from(imageSources, ([ref, id]) => id + "=" + ref).join(",");
++      }
++      if (item?.metadata.count === 1) {
++        item.metadata.editTarget = crypto.randomUUID();
++        item.metadata.editTool = "agent_native_edit_selection";
++      }
++      connection?.postMessage({ type: "selection", item }, []);
++    },
++    mention(mention) {
++      if (!connection || !api.assistants.some((a) => a.handle === mention.handle))
++        return Promise.resolve(false);
++      const id = ++sequence;
++      return new Promise((resolve) => {
++        const timeout = setTimeout(() => {
++          pending.delete(id);
++          resolve(false);
++        }, 30000);
++        pending.set(id, (ok) => {
++          clearTimeout(timeout);
++          resolve(ok);
++        });
++        connection.postMessage({ type: "mention", mention, id }, []);
++      });
++    },
++  };
++  window.agentNative = api;
++  window.addEventListener("message", (event) => {
++    if (
++      window === parent ||
++      event.origin !== location.protocol + "//app" ||
++      event.source !== parent ||
++      event.data?.channel !== "agent-native:editor" ||
++      !event.ports[0]
++    )
++      return;
++    if (creation) api.finishContent(false, canvas);
++    if (edit) api.finishEdit(false);
++    connection?.close();
++    connection = event.ports[0];
++    api.assistants = [];
++    setMods(false, false);
++    const port = connection;
++    publishCanvas(canvas);
++    port.onmessage = ({ data }) => {
++      if (port !== connection || !data) return;
++      if (data.type === "figcraftMods") {
++        setMods(data.colorVariants, data.photoCopy);
++        return;
++      }
++      if (data?.type === "createContent") {
++        const reply = (ok) => port.postMessage({ type: "editResult", id: data.id, ok });
++        const { elements } = data;
++        if (creation || !current(data) || !validBatch(elements)) return reply(false);
++        creation = { target: data.target, expires: data.expires, elements, reply };
++        wake?.();
++        return;
++      }
++      if (data.type === "editSelection") {
++        const reply = (ok) => port.postMessage({ type: "editResult", id: data.id, ok });
++        if (edit || !selected || !data.target || selected.metadata.editTarget !== data.target ||
++            selected.metadata.count !== 1 || !Number.isSafeInteger(data.expires) ||
++            Date.now() >= data.expires) return reply(false);
++        const props = {};
++        if (typeof data.name === "string" && data.name.trim() && data.name.length <= 96)
++          props.name = data.name;
++        if (Number.isFinite(data.opacity) && data.opacity >= 0 && data.opacity <= 1)
++          props.opacity = data.opacity;
++        if (typeof data.fill === "string" && /^#[0-9a-f]{6}$/i.test(data.fill))
++          props.fill = data.fill.toUpperCase();
++        if (!Object.keys(props).length) return reply(false);
++        const document = Number(selected.documentId), id = Number(selected.id);
++        if (!Number.isSafeInteger(document) || !Number.isSafeInteger(id) ||
++            !window.figcraft?.request) return reply(false);
++        edit = { document, id, props, reply, target: data.target, expires: data.expires };
++        wake?.();
++        return;
++      }
++      if (data.type === "readElements") {
++        const reply = (ok, body) => port.postMessage({ type: "editResult", id: data.id, ok, data: body });
++        if (!current(data) || !window.figcraft?.request) return reply(false);
++        // Every node on every page with its own size, so clipped and off-screen objects are exact.
++        window.figcraft.request("document.inspect", { depth: 16, allPages: true, fields: ["name","type","absoluteBounds","x","y","width","height","clip"] }).then((doc) => {
++          if (!current(data) || !Array.isArray(doc?.pages)) return reply(false);
++          let truncated = !!doc.truncated;
++          const selected = new Set((doc.selection ?? []).map(String));
++          const elements = [];
++          const walk = (nodes, page, depth) => {
++            for (const n of nodes ?? []) {
++              if (elements.length >= 2000) { truncated = true; return; }
++              if (n.childCount > (n.children?.length ?? 0)) truncated = true;
++              const b = n.absoluteBounds ?? {};
++              elements.push({ id: String(n.id), name: String(n.name ?? "").slice(0, 96), type: n.type, page, depth, selected: selected.has(String(n.id)),
++                x: b.x ?? n.x, y: b.y ?? n.y, width: n.width ?? b.width, height: n.height ?? b.height,
++                ...(n.clip ? { clip: true } : {}) });
++              walk(n.children, page, depth + 1);
++            }
++          };
++          for (const page of doc.pages) {
++            if (page.childCount > (page.children?.length ?? 0)) truncated = true;
++            walk(page.children, String(page.name ?? "").slice(0, 96), 0);
++          }
++          reply(true, { available: true, elements, ...(truncated ? { truncated: true } : {}) });
++        }, () => reply(false));
++        return;
++      }
++      if (data.type === "assistants") {
++        api.assistants = data.assistants;
++        window.dispatchEvent(new Event("agentNative.assistantsChanged"));
++      }
++      if (data.type === "reply") {
++        const delivery = deliveries.get(data.deliveryId);
++        if (!delivery) return;
++        deliveries.delete(data.deliveryId);
++        const { key, doc, page, thread, name, posted, frame } = delivery;
++        const run = (command, params) => window.figcraft.request("engine.execute", {
++          document: Number(doc),
++          command,
++          params,
++        });
++        // Only a live original post can receive a native reply. Loading or undoing never sends.
++        return run("comment.list", { page }).then(async ({ comments }) => {
++          const root = comments.find(c => String(c.id) === thread);
++          if (!root || ![root, ...root.replies].some(m => m.text === posted)) return;
++          await run("comment.reply", {
++            id: Number(thread),
++            author: name + " (assistant)",
++            text: data.text,
++          });
++          const colors = mods.colorVariants && delivery.generation === colorVariantsGeneration && data.text.match(/#[0-9a-f]{6}\b/gi);
++          if (frame && colors?.length === 1) suggestions.set(frame, colors[0]);
++        }).then(() => replies.delete(key), () => replies.set(key, name + " · " + data.text));
++      }
++      if (data.type === "result") {
++        pending.get(data.id)?.(data.ok === true);
++        pending.delete(data.id);
++      }
++    };
++    api.selection(selected);
++  });
++  // A proposal is an ordinary editable frame. Never delete a copy changed after creation.
++  const copies = new Map();
++  const editor = (document) => ({
++    get: (id) => window.figcraft.request("node.get", { document, id, depth: 32 }),
++    run: (command, params) =>
++      window.figcraft.request("engine.execute", { document, command, params }),
++  });
++  api.proposals = (doc) => JSON.stringify([...(copies.get(doc)?.keys() ?? [])]);
++  api.decide = (doc, key, keep) => {
++    const id = Number(key);
++    const group = copies.get(doc);
++    const original = group?.get(id);
++    if (!original) return;
++    group.delete(id);
++    if (keep) return;
++    queueMicrotask(async () => {
++      const { get, run } = editor(Number(doc));
++      try {
++        if (JSON.stringify(await get(id)) !== original) return;
++        await run("edit.delete", { ids: [id] });
++      } catch {
++        group.set(id, original);
++      }
++    });
++  };
++  api.preview = (doc, key) => {
++    const activePort = connection;
++    const activeGen = colorVariantsGeneration;
++    if (!activePort || !mods.colorVariants) return false;
++    const previewActive = () =>
++      connection === activePort && colorVariantsGeneration === activeGen && mods.colorVariants;
++    queueMicrotask(async () => {
++      if (!previewActive()) return;
++      const document = Number(doc),
++        id = Number(key);
++      const { get, run } = editor(document);
++      const source = await get(id);
++      if (!previewActive()) return;
++      if (source.locked || source.type.toLowerCase() !== "frame") return;
++      const fill = api.suggestedColor(doc, key) ?? "#A0CEEC";
++      const result = await run("command.batch", {
++        label: "Preview color variant",
++        commands: [
++          {
++            command: "edit.duplicate",
++            as: "copy",
++            params: { ids: [id], dx: source.width + 48, dy: 0 },
++          },
++          {
++            command: "node.set",
++            params: {
++              ids: [{ $ref: "copy", field: "ids/0" }],
++              props: { fill, name: source.name + " · " + fill },
++            },
++          },
++        ],
++      });
++      const copy = result[0].ids[0];
++      const group = copies.get(doc) ?? new Map();
++      copies.set(doc, group);
++      group.set(copy, JSON.stringify(await get(copy)));
++      await run("select.set", { ids: [id, copy] });
++      await run("view.zoomSelection", {});
++    });
++    return true;
++  };
++})();
+diff --git a/apps/figcraft-web/index.html b/apps/figcraft-web/index.html
+index 9d55537..955e388 100644
+--- a/apps/figcraft-web/index.html
++++ b/apps/figcraft-web/index.html
+@@ -1,6 +1,8 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
++  <link data-trunk rel="copy-file" href="agent-native.js">
++  <script src="./agent-native.js"></script>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+   <title>FigCraft</title>
+diff --git a/apps/figcraft-web/src/web.rs b/apps/figcraft-web/src/web.rs
+index b741a54..3329aa7 100644
+--- a/apps/figcraft-web/src/web.rs
++++ b/apps/figcraft-web/src/web.rs
+@@ -5,6 +5,251 @@ use figcraft_engine::cmd::file::FileSnapshot;
+ use figcraft_ui_egui::{ContentsFuture, Delivery, FigApp, Services, TextFuture};
+ use wasm_bindgen::JsCast as _;
+
++#[wasm_bindgen::prelude::wasm_bindgen]
++extern "C" {
++    #[wasm_bindgen(js_namespace = agentNative, js_name = takeContent)]
++    fn take_content(key: &str) -> Option<String>;
++    #[wasm_bindgen(js_namespace = agentNative, js_name = takeEdit)]
++    fn take_edit() -> Option<String>;
++    #[wasm_bindgen(js_namespace = agentNative, js_name = finishEdit)]
++    fn finish_edit(ok: bool);
++    #[wasm_bindgen(js_namespace = agentNative, js_name = finishContent)]
++    fn finish_content(ok: bool, key: &str);
++    #[wasm_bindgen(js_namespace = agentNative, js_name = setWake)]
++    fn set_wake(callback: wasm_bindgen::JsValue);
++    #[wasm_bindgen(catch, js_namespace = agentNative, js_name = saveDocument)]
++    fn save_document(name: &str, bytes: &[u8]) -> Result<bool, wasm_bindgen::JsValue>;
++    #[wasm_bindgen(js_namespace = agentNative, js_name = saveResult)]
++    fn save_result() -> String;
++    #[wasm_bindgen(js_namespace = agentNative, js_name = names)]
++    fn assistant_names_json() -> String;
++    #[wasm_bindgen(js_namespace = agentNative, js_name = comment)]
++    fn notify_assistant(name: &str, doc: &str, thread: &str, text: &str, page: &str);
++    #[wasm_bindgen(js_namespace = agentNative, js_name = selected)]
++    fn report_selection(data: &str);
++    #[wasm_bindgen(js_namespace = agentNative, js_name = response)]
++    fn response(doc: &str, thread: &str, page: &str) -> String;
++    #[wasm_bindgen(js_namespace = agentNative, js_name = colorVariantsEnabled)]
++    fn color_variants_enabled() -> bool;
++    #[wasm_bindgen(js_namespace = agentNative, js_name = photoCopyEnabled)]
++    fn photo_copy_enabled() -> bool;
++    #[wasm_bindgen(js_namespace = agentNative, js_name = preview)]
++    fn preview_layout(doc: &str, id: &str);
++    #[wasm_bindgen(js_namespace = agentNative, js_name = proposals)]
++    fn proposals(doc: &str) -> String;
++    #[wasm_bindgen(js_namespace = agentNative, js_name = decide)]
++    fn decide(doc: &str, id: &str, accept: bool);
++}
++
++thread_local! {
++    static PENDING_SAVE: std::cell::RefCell<Option<(String, FileSnapshot)>> = const { std::cell::RefCell::new(None) };
++}
++
++fn finish_save(fig: &mut FigApp, ctx: &egui::Context) {
++    PENDING_SAVE.with_borrow_mut(|pending| {
++        if pending.is_none() { return; }
++        let result = save_result();
++        if result.is_empty() {
++            ctx.request_repaint_after(std::time::Duration::from_millis(150));
++            return;
++        }
++        let Some((name, file)) = pending.take() else { return };
++        match result.as_str() {
++            "completed" => fig.document_stored(&name, file),
++            "cancelled" => fig.toast("Save cancelled"),
++            _ => fig.document_not_stored(&name, "the file write could not be confirmed. Try saving again."),
++        }
++    });
++}
++
++// Ask and Save both own the document until the close flow settles.
++fn editing_blocked(fig: &FigApp) -> bool {
++    fig.ui.close_tab.is_some() || fig.ui.confirm_close || fig.ui.save_on_close
++        || PENDING_SAVE.with_borrow(Option::is_some)
++        || fig.ui.view_only.is_some() || fig.ui.present.is_some()
++        || fig.ui.present_active.is_some() || !fig.framework_dialogs.stack().is_empty()
++        || fig.session.ds().is_ok_and(|d| d.interaction.is_some() || d.text_edit.is_some() || d.preview.is_some())
++}
++
++fn canvas_key(fig: &FigApp) -> String {
++    let s = &fig.session;
++    let doc = s.ds().ok();
++    if editing_blocked(fig) {
++        return String::new();
++    }
++    // Even doc.list advances ds.revision. Follow immutable document snapshots instead, so a
++    // Desktop tab refresh cannot invalidate an outstanding request for the same canvas.
++    thread_local! {
++        static LAST: std::cell::RefCell<(std::sync::Weak<figcraft_engine::doc::Document>, u64)> =
++            const { std::cell::RefCell::new((std::sync::Weak::new(), 0)) };
++    }
++    let version = doc.map_or(0, |d| LAST.with_borrow_mut(|(prior, version)| {
++        let snapshot = std::sync::Arc::downgrade(&d.doc);
++        if !prior.ptr_eq(&snapshot) {
++            *prior = snapshot;
++            *version = version.wrapping_add(1);
++        }
++        *version
++    }));
++    format!("{}:{}:{}:{}:{version}", fig.ui.home, s.document_selection_revision(), doc.map_or(0, |d| d.uid), doc.map_or(0, |d| d.page.0))
++}
++
++fn create_content(fig: &mut FigApp, ctx: &egui::Context) {
++    let Some(raw) = take_content(&canvas_key(fig)) else { return };
++    let ok = create_design(&mut fig.session, &raw).is_some();
++    if ok {
++        fig.ui.home = false;
++        if let Ok(ds) = fig.session.ds_mut() {
++            if fig.canvas.rect.is_positive() {
++                ds.view.vw = f64::from(fig.canvas.rect.width());
++                ds.view.vh = f64::from(fig.canvas.rect.height());
++            }
++            ds.zoom_to_fit();
++        }
++    }
++    finish_content(ok, &canvas_key(fig));
++    ctx.request_repaint();
++}
++
++fn selected_image(ds: &figcraft_engine::DocState, id: figcraft_engine::doc::NodeId) -> Option<&figcraft_engine::doc::color::Paint> {
++    use figcraft_engine::doc::color::PaintKind;
++    if !ds.selection.iter().take(10).any(|&source| source == id) || ds.doc.page_of(id) != Some(ds.page) {
++        return None;
++    }
++    let node = ds.doc.node(id)?;
++    if !node.visible || node.opacity <= 0.0 || ds.doc.ancestors(id).iter().any(|&parent| {
++        ds.doc.node(parent).is_none_or(|n| !n.visible || n.opacity <= 0.0)
++    }) { return None; }
++    let paint = node.fills.iter().rev().find(|p| p.visible && p.opacity > 0.0)?;
++    let PaintKind::Image(image) = &paint.kind else { return None };
++    ds.doc.images.contains_key(&image.image).then_some(paint)
++}
++
++fn create_design(s: &mut figcraft_engine::Session, raw: &str) -> Option<()> {
++    use figcraft_engine::BatchStep;
++    use serde_json::{Value, json};
++    let items = serde_json::from_str::<Vec<Value>>(raw).ok()?;
++    if !(1..=192).contains(&items.len()) { return None; }
++    // A frame starts a screen. Its following layers use local coordinates and
++    // can only reference a parent created by this transaction.
++    let screens = items.first()?["type"] == "frame";
++    let mut parent = None;
++    let mut offset = (0.0, 0.0);
++    if screens {
++        let ds = s.ds().ok()?;
++        if let Some(bounds) = ds.doc.page_content_bounds(ds.page) {
++            offset = (bounds.x1 + 64.0, bounds.y0);
++        }
++    }
++    let mut steps = Vec::with_capacity(items.len());
++    for item in &items {
++        let kind = item["type"].as_str()?;
++        if !matches!(kind, "rectangle" | "ellipse" | "text" | "frame") { return None; }
++        let mut node = json!({"type":kind, "props":{"x":item["x"], "y":item["y"], "width":item["width"], "height":item["height"], "fill":item["color"]}});
++        if kind == "frame" {
++            if !screens { return None; }
++            parent = Some(steps.len());
++            node["name"] = json!(item["name"].as_str()?);
++            node["props"]["x"] = json!(item["x"].as_f64()? + offset.0);
++            node["props"]["y"] = json!(item["y"].as_f64()? + offset.1);
++        } else if let Some(index) = parent {
++            node["parent"] = json!({"$step": index});
++            if let Some(name) = item.get("name") { node["name"] = json!(name.as_str()?); }
++        }
++        // Count the frame itself, or all steps for a drawing without frames.
++        if steps.len() - parent.unwrap_or(0) >= 64 { return None; }
++        if let Some(source) = item.get("imageRef") {
++            if !screens || !matches!(kind, "rectangle" | "ellipse") { return None; }
++            let id = figcraft_engine::doc::NodeId(source.as_str()?.parse().ok()?);
++            let paint = selected_image(s.ds().ok()?, id)?;
++            node["props"].as_object_mut()?.remove("fill");
++            node["props"]["fills"] = json!([paint]);
++        }
++        if kind == "text" {
++            node["characters"] = item["text"].clone();
++            node["props"]["fontSize"] = item["fontSize"].clone();
++        }
++        steps.push(BatchStep::new("node.create", node));
++    }
++    if screens {
++        return s.batch("Add frames", &steps).ok().map(|_| ());
++    }
++    let previous = s.active;
++    let next = s.docs.len();
++    let name = (1..).map(|n| format!("Design {n}")).find(|name| !s.docs.iter().any(|d| d.doc.name == *name))?;
++    s.execute("file.new", &json!({"name":name})).ok()?;
++    if s.active != next { return None; }
++    if s.batch("Create design", &steps).is_err() {
++        let _ = s.execute("file.close", &json!({"index":next}));
++        s.active = previous;
++        return None;
++    }
++    Some(())
++}
++
++fn native_frame(fig: &FigApp, ctx: &egui::Context) {
++    thread_local! { static LAST: std::cell::RefCell<String> = const { std::cell::RefCell::new(String::new()) }; }
++    let ds = fig.session.ds().ok().filter(|_| !fig.ui.home && !editing_blocked(fig));
++    let selection = ds.and_then(|ds| {
++        let id = ds.selection.first()?;
++        let n = ds.doc.node(*id)?;
++        let count = ds.selection.len();
++        let kind = n.kind.type_name().to_lowercase();
++        let title = if count>1 { format!("{count} layers") } else if n.name.is_empty() { kind.clone() } else { n.name.chars().take(96).collect() };
++        let mut metadata = serde_json::json!({"count":count, "width":n.width, "height":n.height,
++            "ids":ds.selection.iter().take(10).map(|x|x.0.to_string()).collect::<Vec<_>>().join(",")});
++        if count == 1 && n.visible && n.opacity > 0.0
++            && let [paint] = n.fills.as_slice() && paint.visible && paint.opacity > 0.0
++            && let Some(color) = paint.solid_color()
++        {
++            metadata["fill"] = serde_json::json!(format!("#{}", color.to_hex()));
++        }
++        // Four id=UUID pairs fit the shell's 256-character metadata field.
++        let sources: Vec<_> = ds.selection.iter().take(10).filter(|&&id| selected_image(ds, id).is_some())
++            .take(4).map(|id| id.0.to_string()).collect();
++        if !sources.is_empty() {
++            metadata["imageSources"] = serde_json::json!(sources);
++            metadata["imageRevision"] = serde_json::json!(canvas_key(fig));
++        }
++        Some(serde_json::json!({"documentId": ds.uid.to_string(), "id": id.0.to_string(), "title": title, "kind":kind, "metadata":metadata}))
++    }).unwrap_or_default().to_string();
++    LAST.with(|last| {
++        if *last.borrow()!=selection { report_selection(&selection); *last.borrow_mut()=selection; }
++    });
++    let Some(ds)=ds else { return };
++    let doc=ds.uid.to_string();
++    let ids: Vec<u64> = serde_json::from_str(&proposals(&doc)).unwrap_or_default();
++    for id in ids {
++        let Ok(node_id)=serde_json::from_value(serde_json::json!(id)) else {continue}; let Some(node)=ds.doc.world_bounds(node_id) else {continue};
++        let anchor=fig.to_screen((node.x0+node.x1)*0.5,node.y1)+egui::vec2(0.0,9.0);
++        if !fig.canvas.rect.contains(anchor) {continue;}
++        egui::Area::new(egui::Id::unique(("native_review",ds.uid,id))).order(egui::Order::Foreground)
++            .pivot(egui::Align2::CENTER_TOP).fixed_pos(anchor).show(ctx,|ui|{
++              egui::Frame::popup(ui.style()).corner_radius(9).show(ui,|ui|{
++                 ui.horizontal(|ui|{
++                    if ui.small_button("Discard").clicked(){decide(&doc,&id.to_string(),false);}
++                    if ui.small_button("Keep").clicked(){decide(&doc,&id.to_string(),true);}
++                 });
++              });
++            });
++    }
++}
++
++// Refresh the selection token after input, then mutate synchronously on this same frame.
++// A queued page API command could otherwise run behind a newly opened close dialog.
++fn edit_selection(fig: &mut FigApp, ctx: &egui::Context) {
++    let Some(raw) = take_edit() else { return };
++    let ok = (|| {
++        if fig.ui.home || editing_blocked(fig) { return None; }
++        let [id] = fig.session.ds().ok()?.selection.as_slice() else { return None };
++        let props: serde_json::Value = serde_json::from_str(&raw).ok()?;
++        let params = serde_json::json!({"ids":[id.0], "props":props});
++        fig.session.execute("node.set", &params).ok()
++    })().is_some();
++    finish_edit(ok);
++    ctx.request_repaint();
++}
++
+ const CANVAS_ID: &str = "figcraft_canvas";
+ const LOADING_ID: &str = "figcraft_loading";
+ /// What the page shows once it stopped on an internal error (styled in `index.html`).
+@@ -69,6 +314,9 @@ pub fn start() {
+                 options,
+                 Box::new(move |cc| {
+                     // The UI runtime FigCraft's egui UI is hosted by; the page owns the canvas, so it has no window system.
++                    let repaint = cc.egui_ctx.clone();
++                    let wake = wasm_bindgen::closure::Closure::<dyn Fn()>::new(move || repaint.request_repaint());
++                    set_wake(wake.into_js_value());
+                     figcraft_ui_egui::framework::install_headless(&cc.egui_ctx);
+                     if let Some(rs) = &cc.wgpu_render_state {
+                         log::info!("figcraft-web: wgpu backend {:?}", rs.adapter.get_info().backend);
+@@ -275,6 +523,7 @@ impl eframe::App for WebShell {
+     /// so hidden tabs still advance autosave, live and control deadlines without painting, and
+     /// report unsaved changes to the host. `FigApp::ui` does not repeat it.
+     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
++        finish_save(&mut self.fig, ctx);
+         // Every frame, hidden or not, starts here: what the last one left is what a panic keeps.
+         UNSAVED.with(|u| u.try_borrow_mut().map(|mut u| u.follow(&self.fig.session))).ok();
+         // Files the host sent join the app's own open queue (a dropped file's), and its answers to
+@@ -317,6 +566,9 @@ impl eframe::App for WebShell {
+     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+         self.fig.control_queue.extend(crate::api::take_requests());
+         self.fig.ui(ui);
++        create_content(&mut self.fig, ui.ctx());
++        native_frame(&self.fig,ui.ctx());
++        edit_selection(&mut self.fig, ui.ctx());
+         // The fonts on this computer that text asked for this frame are read; once one is in,
+         // auto-sizing text measured in a fallback fits it.
+         crate::local_fonts::load_wanted(ui.ctx());
+@@ -380,11 +632,41 @@ impl Services for WebServices {
+         if let Some(bridge) = &self.host {
+             return bridge.post_document(name, bytes, file, now_ms(), &self.ctx);
+         }
+-        if self.download(name, bytes) { Delivery::Saved } else { Delivery::Refused }
++        if !save_document(name, bytes).unwrap_or(false) {
++            return Delivery::Refused;
++        }
++        PENDING_SAVE.set(Some((name.to_owned(), file)));
++        self.ctx.request_repaint();
++        Delivery::Pending
+     }
+     fn host_file(&self) -> Option<String> {
+         self.host.as_ref()?.host_file()
+     }
++    fn assistant_response(&self, doc: u64, thread: u64, page: u64) -> String { response(&doc.to_string(), &thread.to_string(), &page.to_string()) }
++    fn assistant_names(&self) -> Vec<String> { serde_json::from_str(&assistant_names_json()).unwrap_or_default() }
++    fn mention_assistant(&self, name: &str, doc: u64, thread: u64, text: &str, page: u64) {
++        notify_assistant(name, &doc.to_string(), &thread.to_string(), text, &page.to_string());
++    }
++    fn color_variants_enabled(&self) -> bool { color_variants_enabled() }
++    fn photo_copy_enabled(&self) -> bool { photo_copy_enabled() }
++    fn preview_layout(&self, doc: u64, id: u64) {
++        if color_variants_enabled() { preview_layout(&doc.to_string(), &id.to_string()); }
++    }
++    fn request_system_paste(&mut self) -> bool {
++        let Some(window) = web_sys::window() else { return false };
++        let Ok(api) = js_sys::Reflect::get(&window, &"agentNative".into()) else { return false };
++        let Ok(method) = js_sys::Reflect::get(&api, &"requestPaste".into()) else { return false };
++        method.dyn_ref::<js_sys::Function>().and_then(|ask| ask.call0(&api).ok()).and_then(|ok| ok.as_bool()).unwrap_or(false)
++    }
++    fn edit_photo(&mut self, png: &[u8]) {
++        if !photo_copy_enabled() { return; }
++        let Some(window) = web_sys::window() else { return };
++        let Ok(api) = js_sys::Reflect::get(&window, &"agentNative".into()) else { return };
++        let Ok(method) = js_sys::Reflect::get(&api, &"openPhoto".into()) else { return };
++        if let Some(open) = method.dyn_ref::<js_sys::Function>() {
++            let _ = open.call1(&api, &js_sys::Uint8Array::from(png));
++        }
++    }
+     fn clipboard_set_text(&mut self, s: &str) {
+         figcraft_ui_egui::egui_copy_text(&self.ctx, s);
+     }
+diff --git a/crates/ui-egui/src/canvas/comments.rs b/crates/ui-egui/src/canvas/comments.rs
+index 527de58..922214a 100644
+--- a/crates/ui-egui/src/canvas/comments.rs
++++ b/crates/ui-egui/src/canvas/comments.rs
+@@ -848,6 +848,29 @@ fn escape(app: &mut FigApp, ctx: &egui::Context) -> bool {
+     true
+ }
+
++fn with_assistants(app: &FigApp, mut people: Vec<String>) -> Vec<String> {
++    for name in app.services.assistant_names().into_iter().rev() {
++        if !people.iter().any(|p| p.eq_ignore_ascii_case(&name)) { people.insert(0, name); }
++    }
++    people
++}
++
++// Deliver on a successful user post only. Loading, syncing and editing a file cannot send.
++fn notify_assistants(app: &FigApp, id: u64, text: &str) {
++    if app.control_synthetic { return; }
++    let Ok(ds) = app.session.ds() else { return };
++    let Some(pin) = ds.doc.comment(id) else { return };
++    let people = ds.doc.comment_people();
++    let names = app.services.assistant_names();
++    let refs = names.iter().map(String::as_str).collect::<Vec<_>>();
++    let ranges = mention_ranges(text, &refs);
++    for name in names.iter().filter(|n| !people.iter().any(|p| p.eq_ignore_ascii_case(n))) {
++        if ranges.iter().any(|r| text[r.clone()].trim_start_matches('@').eq_ignore_ascii_case(name)) {
++            app.services.mention_assistant(name, ds.uid, id, text, pin.page.0);
++        }
++    }
++}
++
+ /// The draft's composer next to its pin at `at` (screen), kept inside `bounds`; posting adds the
+ /// comment (on `page` when given, else the current one) and shows its thread. The editor and the
+ /// presenter both draw it here.
+@@ -857,7 +880,7 @@ fn escape(app: &mut FigApp, ctx: &egui::Context) -> bool {
+ fn draft_composer(app: &mut FigApp, ctx: &egui::Context, at: Pos2, bounds: Rect, target: Option<(NodeId, NodeId)>) {
+     let Some((x, y, mut text)) = app.ui.comments.draft.clone() else { return };
+     let t = Tokens::get(ctx);
+-    let people = app.session.doc().map(|d| d.comment_people()).unwrap_or_default();
++    let people = with_assistants(app, app.session.doc().map(|d| d.comment_people()).unwrap_or_default());
+     let me = me(app);
+     let mut pick = std::mem::take(&mut app.ui.comments.mention);
+     let mut post = false;
+@@ -878,6 +901,7 @@ fn draft_composer(app: &mut FigApp, ctx: &egui::Context, at: Pos2, bounds: Rect,
+             app.ui.comments.draft = None;
+             if let Some(id) = r.get("id").and_then(Value::as_u64) {
+                 app.ui.comments.show(id);
++                notify_assistants(app, id, text.trim());
+             }
+         } else if let Some(d) = &mut app.ui.comments.draft {
+             d.2 = text;
+@@ -915,7 +939,8 @@ pub fn thread(app: &mut FigApp, ctx: &egui::Context, id: u64, anchor: Pos2, boun
+         app.ui.comments.close();
+         return;
+     };
+-    let people = ds.doc.comment_people();
++    let response = app.services.assistant_response(ds.uid, id, c.page.0);
++    let people = with_assistants(app, ds.doc.comment_people());
+     let me = me(app);
+     if c.is_unread(&me) && !previewing {
+         app.run("comment.markRead", json!({"id": id}));
+@@ -969,6 +994,11 @@ pub fn thread(app: &mut FigApp, ctx: &egui::Context, id: u64, anchor: Pos2, boun
+                 for (i, m) in c.messages().enumerate() {
+                     message(ui, &cx, i, m, &mut editing, &mut pick, &mut act);
+                 }
++                if !response.is_empty() {
++                    ui.separator();
++                    ui.label(&response);
++                    ui.ctx().request_repaint_after(std::time::Duration::from_millis(500));
++                }
+             });
+             if composer(ui, reply_id(id), &mut reply, tr("Reply"), &people, &me, &mut pick) {
+                 act = Some(Act::Run("comment.reply", json!({"id": id, "text": reply.trim()})));
+@@ -999,9 +1029,13 @@ pub fn thread(app: &mut FigApp, ctx: &egui::Context, id: u64, anchor: Pos2, boun
+         }
+         Some(Act::Run(cmd, p)) => {
+             let thread_deleted = cmd == "comment.delete" && p.get("reply").is_none();
++            let posted = p.get("text").and_then(Value::as_str).unwrap_or_default().to_owned();
+             if app.run(cmd, p).is_some() {
+                 match cmd {
+-                    "comment.reply" => app.ui.comments.reply.clear(),
++                    "comment.reply" => {
++                        notify_assistants(app, id, &posted);
++                        app.ui.comments.reply.clear();
++                    },
+                     "comment.edit" => {
+                         app.ui.comments.editing = None;
+                         app.ui.comments.mention = MentionPick::default();
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index bdd11ae..782d86c 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -234,6 +234,9 @@ pub fn invoke(app: &mut FigApp, id: &str) {
+                 app.ui.text_copy = rich;
+             }
+         }
++        // Nothing of ours to paste: only the system clipboard can have something, and the web page
++        // cannot read it, so the desktop pastes natively and the paste event does the rest.
++        "edit.paste" if !app.control_synthetic && app.session.clipboard.nodes.is_empty() && app.session.clipboard.props.is_none() && app.session.clipboard.paint.is_none() && app.services.request_system_paste() => {}
+         "edit.paste" => paste(app, None, None),
+         "edit.pasteReplace" => clipboard::paste_replace(app),
+         "file.close" if app.session.ds().is_ok_and(|d| d.is_dirty() && d.branch_of.is_none()) => {
+@@ -634,6 +637,32 @@ pub fn popups(app: &mut FigApp, ctx: &egui::Context) {
+                         separator(ui);
+                         continue;
+                     }
++                    #[cfg(target_arch = "wasm32")]
++                    if *id == COPY_AS && app.services.color_variants_enabled()
++                        && let Ok(ds) = app.session.ds()
++                        && let [node] = ds.selection.as_slice()
++                        && ds.doc.node(*node).is_some_and(|n| matches!(n.kind,figcraft_doc::NodeKind::Frame) && !n.locked)
++                        && item(ui, "Preview color variant", "", true, false, &t) {
++                        app.services.preview_layout(ds.uid, node.0);
++                        close = true;
++                    }
++                    #[cfg(target_arch = "wasm32")]
++                    if *id == COPY_AS && app.services.photo_copy_enabled()
++                        && item(ui, "Edit copy in PhotoCraft", "", has_sel, false, &t) {
++                        if !app.control_synthetic {
++                            let ids = app.session.selection();
++                            let image = app.session.doc().ok().and_then(|d| {
++                                let mut pix = figcraft_engine::cmd::file::copy_png(d, &ids)?;
++                                figcraft_render::to_srgb(&mut pix, d.color_profile);
++                                figcraft_render::encode_png(&pix).ok()
++                            });
++                            match image {
++                                Some(bytes) if bytes.len() <= 24_000_000 => app.services.edit_photo(&bytes),
++                                _ => app.toast("Could not export selection"),
++                            }
++                        }
++                        close = true;
++                    }
+                     if *id == COPY_AS {
+                         let copy_items = [
+                             (tr("Copy as CSS"), "edit.copyAsCss"),
+diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
+index f0defc5..4a53d0d 100644
+--- a/crates/ui-egui/src/services.rs
++++ b/crates/ui-egui/src/services.rs
+@@ -47,6 +47,16 @@ pub trait Services {
+     fn pick_folder(&mut self, _title: &str) -> DialogFuture {
+         Box::pin(std::future::ready(None))
+     }
++    fn assistant_response(&self, _doc: u64, _thread: u64, _page: u64) -> String { String::new() }
++    fn assistant_names(&self) -> Vec<String> { Vec::new() }
++    fn mention_assistant(&self, _name: &str, _doc: u64, _thread: u64, _text: &str, _page: u64) {}
++    fn color_variants_enabled(&self) -> bool { false }
++    fn photo_copy_enabled(&self) -> bool { false }
++    fn preview_layout(&self, _doc: u64, _id: u64) {}
++    fn edit_photo(&mut self, _png: &[u8]) {}
++    /// Ask the embedding desktop to run a native paste for this user click, so the browser's own
++    /// paste event carries the system clipboard. False when there is no embedding desktop.
++    fn request_system_paste(&mut self) -> bool { false }
+     fn clipboard_set_text(&mut self, _s: &str) {}
+     /// Give native services access to the window context for platform clipboard output.
+     fn set_egui_context(&mut self, _ctx: &egui::Context) {}
+diff --git a/crates/ui-egui/src/canvas/comments.rs b/crates/ui-egui/src/canvas/comments.rs
+index 922214a..ea26de1 100644
+--- a/crates/ui-egui/src/canvas/comments.rs
++++ b/crates/ui-egui/src/canvas/comments.rs
+@@ -816,11 +816,14 @@ fn message(
+ }
+ 
+ /// The popover's place next to a pin's spot, inside `bounds`.
+-fn popover_pos(anchor: Pos2, bounds: Rect) -> Pos2 {
++pub(crate) fn popover_pos(anchor: Pos2, bounds: Rect) -> Pos2 {
+     let mut p = anchor + vec2(PIN + 8.0, -PIN);
+     if p.x + POPOVER_W > bounds.max.x - 8.0 {
+         p.x = anchor.x - POPOVER_W - 8.0;
+     }
++    // A canvas narrower than the popover still keeps its left edge on the canvas, never over the
++    // Layers panel beside it.
++    p.x = p.x.clamp(bounds.min.x + 8.0, (bounds.max.x - POPOVER_W - 8.0).max(bounds.min.x + 8.0));
+     p.y = p.y.clamp(bounds.min.y + 8.0, (bounds.max.y - 200.0).max(bounds.min.y + 8.0));
+     p
+ }
+diff --git a/crates/ui-egui/src/comments_tests.rs b/crates/ui-egui/src/comments_tests.rs
+index b2911d5..11fb884 100644
+--- a/crates/ui-egui/src/comments_tests.rs
++++ b/crates/ui-egui/src/comments_tests.rs
+@@ -9,7 +9,7 @@ use egui::{Event, Key, Modifiers, Pos2, pos2, vec2};
+ use figcraft_engine::Session;
+ use serde_json::{Value, json};
+ 
+-use crate::comments::{cluster, insert_mention, mention_matches, mention_query, start_draft};
++use crate::comments::{cluster, insert_mention, mention_matches, mention_query, popover_pos, start_draft};
+ use crate::present_tests::{Ui, id};
+ use crate::{FigApp, Services};
+ 
+@@ -488,3 +488,13 @@ fn copy_for_ai_skips_resolved_threads_in_the_panel_list() {
+     assert!(!text.contains("Old resolved"), "{text}");
+     assert!(text.contains("comment.reply") && text.contains("comment.resolve"), "{text}");
+ }
++
++#[test]
++fn the_popover_stays_on_a_narrow_canvas() {
++    // A ~300 px canvas beside the Layers panel: the popover never starts left of the canvas.
++    let bounds = egui::Rect::from_min_max(pos2(260.0, 0.0), pos2(560.0, 900.0));
++    for x in [270.0, 400.0, 540.0] {
++        let p = popover_pos(pos2(x, 300.0), bounds);
++        assert!(p.x >= bounds.min.x + 8.0, "anchor {x}: popover at {} is over the Layers panel", p.x);
++    }
++}
+diff --git a/crates/ui-egui/src/toolbar.rs b/crates/ui-egui/src/toolbar.rs
+index 2861109..1685886 100644
+--- a/crates/ui-egui/src/toolbar.rs
++++ b/crates/ui-egui/src/toolbar.rs
+@@ -39,6 +39,7 @@ fn glyph_rect(r: Rect) -> Rect {
+     Rect::from_center_size(r.center(), vec2(GLYPH, GLYPH))
+ }
+ 
++#[derive(Clone, Copy)]
+ struct Group {
+     key: &'static str,
+     /// The flyout button's name for screen readers.
+@@ -194,6 +195,20 @@ fn main_width(groups: &[Group], board: bool) -> f32 {
+     PAD * 2.0 + tools + (groups.len() as f32 + gaps) * GAP + TOOL_CELL + DIVIDER + end
+ }
+ 
++/// The tool groups in drawing order. When the pill is narrower than its items (a split-screen
++/// editor pane), Comment moves up next to Move so it stays on screen; everything else keeps its
++/// order and stays reachable by scrolling the pill.
++fn comment_up_front(groups: &[Group], overflowing: bool) -> Vec<Group> {
++    let mut out = groups.to_vec();
++    if overflowing {
++        if let Some(i) = out.iter().position(|g| g.key == "comment") {
++            let comment = out.remove(i);
++            out.insert(1.min(out.len()), comment);
++        }
++    }
++    out
++}
++
+ /// The main toolbar pill: the tool groups with their flyouts, Actions, then the
+ /// Draw · Design · Prototype · Animation · Inspect mode switcher (on a board, its two buttons).
+ fn main_toolbar(app: &mut FigApp, ui: &mut Ui, canvas: Rect, t: &Tokens, board: bool) {
+@@ -201,6 +216,8 @@ fn main_toolbar(app: &mut FigApp, ui: &mut Ui, canvas: Rect, t: &Tokens, board:
+     let width = main_width(groups, board);
+     let rect = pill(ui, &mut app.ui.nav, canvas, width, t);
+     let cy = rect.center().y;
++    let ordered = comment_up_front(groups, width > rect.width() && !app.services.assistant_names().is_empty());
++    let groups = &ordered[..];
+     let scroll = pill_scroll(ui, rect, width);
+     let outer_clip = ui.clip_rect();
+     ui.set_clip_rect(rect.intersect(outer_clip));
+@@ -738,6 +755,28 @@ mod tests {
+         assert_eq!(pill_rect(Rect::from_min_size(pos2(0.0, 0.0), vec2(4.0, 4.0)), full).width(), 0.0);
+     }
+ 
++    /// On a ~300 px canvas (the editor pane beside the sidebar and chat) the first screenful of the
++    /// pill holds Move and Comment; wide canvases keep the usual order.
++    #[test]
++    fn comment_stays_on_screen_in_a_narrow_pill() {
++        let narrow = Rect::from_min_size(pos2(0.0, 0.0), vec2(300.0, 900.0));
++        let width = main_width(GROUPS, false);
++        let pill = pill_rect(narrow, width);
++        let order = comment_up_front(GROUPS, width > pill.width());
++        let mut x = PAD;
++        let mut shown = vec![];
++        for g in order {
++            if x + TOOL_CELL <= pill.width() {
++                shown.push(g.key);
++            }
++            x += TOOL_CELL + if g.has_flyout() { FLYOUT_GAP + FLYOUT_W } else { 0.0 } + GAP;
++        }
++        assert!(shown.contains(&"comment"), "{shown:?}");
++        let keys = |v: Vec<Group>| v.iter().map(|g| g.key).collect::<Vec<_>>();
++        assert_eq!(keys(comment_up_front(GROUPS, false)), keys(GROUPS.to_vec()));
++        assert_eq!(comment_up_front(GROUPS, true).len(), GROUPS.len());
++    }
++
+     /// The width the pill asks for is the width its items take — the groups, Actions, the divider
+     /// and the end (the mode switcher, or a board's two buttons), PAD in from either end and one
+     /// GAP apart — so its last item ends exactly PAD from its right edge.
+diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
+index f4c5c94..2bb2d3d 100644
+--- a/crates/ui-egui/src/app/commands.rs
++++ b/crates/ui-egui/src/app/commands.rs
+@@ -95,7 +95,13 @@ impl FigApp {
+ 
+     /// Show command `id`'s error.
+     pub(crate) fn failed(&mut self, id: &str, e: &figcraft_engine::EngineError) {
+-        let msg = e.to_string();
++        let msg = match e {
++            // Play or Preview with no frame to start from: say what to do, not the engine's parameter error.
++            figcraft_engine::EngineError::BadParams { cmd, msg } if matches!(cmd.as_str(), "proto.present" | "proto.preview") && msg == "no frame to present" => {
++                crate::i18n::tr("Add a frame to play your prototype").to_string()
++            }
++            _ => e.to_string(),
++        };
+         // A plugin's failure text may carry CR or terminal controls: log it escaped.
+         log::warn!("{id}: {}", msg.escape_debug());
+         self.show_error(msg);
+diff --git a/crates/ui-egui/src/present_tests.rs b/crates/ui-egui/src/present_tests.rs
+index 8788317..f7aea04 100644
+--- a/crates/ui-egui/src/present_tests.rs
++++ b/crates/ui-egui/src/present_tests.rs
+@@ -262,3 +262,24 @@ fn full_window_presenter_shares_the_player() {
+     assert!(u.app.ui.preview.is_none());
+     assert!(crate::control::handle(&mut u.app, &u.ctx, "ui.set", &json!({"presentScroll": [0, 1]})).is_err(), "nothing presented");
+ }
++
++#[test]
++fn play_and_preview_without_a_frame_say_what_to_do() {
++    let friendly = Some("Add a frame to play your prototype");
++    for cmd in ["proto.present", "proto.preview"] {
++        let mut u = Ui::new(Session::new());
++        assert!(u.app.run(cmd, json!({})).is_none());
++        assert_eq!(u.app.ui.last_error.as_deref(), friendly, "{cmd}");
++    }
++    // Other failures keep the engine's text.
++    let mut u = Ui::new(Session::new());
++    u.app.run("proto.preview", json!({"start": 987_654}));
++    assert!(u.app.ui.last_error.as_deref().is_some_and(|e| e.contains("proto.preview")), "{:?}", u.app.ui.last_error);
++}
++
++#[test]
++fn play_with_a_frame_opens_the_player_without_an_error() {
++    let (mut u, a, _, _) = setup();
++    assert_eq!(u.app.run("proto.present", json!({})).unwrap()["start"], json!(a));
++    assert_eq!(u.app.ui.last_error, None);
++}

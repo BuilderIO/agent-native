@@ -1,7 +1,91 @@
+@import "@agent-native/design-system/themes/dispatch.css";
+@import "./shell.css";
+@import "./home.css";
+@import "./conversation.css";
+
 @source "../components/**/*.{js,mjs,ts,tsx}";
 @source "../hooks/**/*.{js,mjs,ts,tsx}";
 @source "../routes/**/*.{js,mjs,ts,tsx}";
 @source "../../../toolkit/src/app/chat/chat-first/**/*.{ts,tsx}";
+
+/* The dispatch theme declares these (design-system `themes/dispatch.css`):
+   opaque ones as `H S% L%` triplets, the translucent fills as full colors. */
+@theme inline {
+  --color-dispatch-hover: var(--dispatch-hover);
+  --color-dispatch-selected: var(--dispatch-selected);
+  --color-dispatch-faint: hsl(var(--dispatch-faint));
+  --color-dispatch-side-icon: hsl(var(--dispatch-side-icon));
+  --color-dispatch-icon: hsl(var(--dispatch-icon));
+  --color-dispatch-icon-strong: hsl(var(--dispatch-icon-strong));
+  --color-dispatch-working: hsl(var(--dispatch-working));
+}
+
+.dispatch-shell {
+  font-size: 0.8125rem;
+  font-weight: 450;
+  line-height: 1.45;
+  letter-spacing: 0.003em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Zero-specificity scope so an app mark's own glyph stroke wins. */
+:where(.dispatch-shell) svg.tabler-icon {
+  stroke-width: 1.25;
+}
+
+.dispatch-app-mark {
+  --dispatch-app-mark-tile: 18px;
+  --dispatch-app-mark-radius: 5px;
+  --dispatch-app-mark-glyph: 11px;
+  --dispatch-app-mark-stroke: 2;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--dispatch-app-mark-tile);
+  block-size: var(--dispatch-app-mark-tile);
+  border-radius: var(--dispatch-app-mark-radius);
+  color: var(--dispatch-app-mark-color);
+  background: color-mix(
+    in srgb,
+    var(--dispatch-app-mark-color) 15%,
+    hsl(var(--card))
+  );
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--dispatch-app-mark-color) 35%, hsl(var(--card)));
+}
+
+.dispatch-app-mark > svg {
+  inline-size: var(--dispatch-app-mark-glyph);
+  block-size: var(--dispatch-app-mark-glyph);
+  stroke-width: var(--dispatch-app-mark-stroke);
+}
+
+.dispatch-app-mark[data-size="sm"] {
+  --dispatch-app-mark-tile: 14px;
+  --dispatch-app-mark-radius: 4px;
+  --dispatch-app-mark-glyph: 9px;
+}
+
+.dispatch-app-mark[data-size="md"] {
+  --dispatch-app-mark-tile: 22px;
+  --dispatch-app-mark-radius: 6px;
+  --dispatch-app-mark-glyph: 13px;
+}
+
+.dispatch-app-mark[data-size="lg"] {
+  --dispatch-app-mark-tile: 28px;
+  --dispatch-app-mark-radius: 7px;
+  --dispatch-app-mark-glyph: 15px;
+  --dispatch-app-mark-stroke: 1.75;
+}
+
+.dispatch-app-mark[data-size="xl"] {
+  --dispatch-app-mark-tile: 44px;
+  --dispatch-app-mark-radius: 11px;
+  --dispatch-app-mark-glyph: 22px;
+  --dispatch-app-mark-stroke: 1.6;
+}
 
 :root {
   --dispatch-brand-blue: 200 97% 39%;
@@ -67,123 +151,5 @@
 @media (max-width: 767px) {
   .dispatch-chat-first-surface {
     position: relative;
-  }
-}
-
-.dispatch-chat-panel.agentkit-chat[data-empty="true"][data-empty-composer-placement="center"] {
-  justify-content: center;
-  padding-bottom: clamp(4rem, 12vh, 8rem);
-}
-
-.dispatch-chat-intro {
-  display: grid;
-  width: 100%;
-  max-width: min(750px, 90%);
-  gap: 0.5rem;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.dispatch-chat-intro h1 {
-  margin: 0;
-  color: hsl(var(--foreground));
-  font-size: 2.25rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  line-height: 1.12;
-}
-
-.dispatch-chat-intro p {
-  margin: 0;
-  color: hsl(var(--muted-foreground));
-  font-size: 0.9375rem;
-  line-height: 1.5;
-}
-
-.dispatch-chat-panel.agentkit-chat[data-empty="true"][data-empty-composer-placement="center"]
-  .agent-chat-scroll {
-  flex: 0 0 auto;
-  min-height: 0;
-  overflow: visible;
-}
-
-.dispatch-chat-panel.agentkit-chat[data-empty="true"][data-empty-composer-placement="center"]
-  .agent-composer-area {
-  width: 100%;
-  max-width: min(750px, 100%);
-  padding: 0;
-}
-
-.dispatch-chat-panel.agentkit-chat[data-empty="true"][data-empty-composer-placement="center"]
-  .agent-composer-root {
-  min-height: 7.875rem;
-  border-color: hsl(var(--border));
-  border-radius: 1rem;
-  background: hsl(var(--card));
-  box-shadow: none;
-}
-
-.dark
-  .dispatch-chat-panel.agentkit-chat[data-empty="true"][data-empty-composer-placement="center"]
-  .agent-composer-root {
-  box-shadow: none;
-}
-
-.dispatch-chat-panel.agentkit-chat[data-empty="true"][data-empty-composer-placement="center"]
-  .agent-composer-prosemirror {
-  min-height: 5.0625rem;
-  font-size: 1rem;
-  line-height: 1.625rem;
-}
-
-/* The surface class sits on an ancestor of the AgentKit section, so the
-   centered home state is matched by descendant selectors. */
-.dispatch-chat-panel
-  .agentkit-chat[data-empty="true"][data-empty-composer-placement="center"]
-  .dispatch-chat-intro {
-  padding-top: clamp(2rem, 8vh, 4rem);
-}
-
-/* The card's host can be wider than the composer stack, which agentkit caps
-   at the lane width minus 2rem. The cap mirrors that stack width and then
-   subtracts the same 2rem inset the percentage term does. */
-.dispatch-chat-panel
-  .agentkit-chat[data-empty="true"][data-empty-composer-placement="center"]
-  .agent-builder-setup-card--attached {
-  inline-size: min(
-    calc(100% - 2rem),
-    calc(
-      var(
-          --agentkit-transcript-lane-width,
-          var(--agent-kit-conversation-max-width, 47rem)
-        ) -
-        4rem
-    )
-  );
-}
-
-@media (max-width: 767px) {
-  .dispatch-chat-panel.agentkit-chat[data-empty="true"][data-empty-composer-placement="center"] {
-    padding: 1rem;
-    padding-bottom: 5rem;
-  }
-
-  .dispatch-chat-panel.agentkit-chat[data-empty="true"][data-empty-composer-placement="center"]
-    .dispatch-chat-intro {
-    width: 100%;
-  }
-
-  .dispatch-chat-intro h1 {
-    font-size: 1.75rem;
-  }
-
-  .dispatch-chat-panel.agentkit-chat[data-empty="true"][data-empty-composer-placement="center"]
-    .agent-composer-area {
-    width: 100%;
-  }
-
-  .dispatch-chat-panel.agentkit-chat[data-empty="true"][data-empty-composer-placement="center"]
-    .agent-composer-root {
-    min-height: 6.75rem;
   }
 }

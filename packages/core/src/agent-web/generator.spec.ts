@@ -34,6 +34,25 @@ describe("agent web generators", () => {
     );
   });
 
+  it("curates only the short page directory", () => {
+    const files = buildAgentWebStaticFiles({
+      siteName: "Example",
+      siteUrl: "https://example.com",
+      config,
+      pages: [
+        { path: "/one/", title: "One", markdown: "First article" },
+        { path: "/two/", title: "Two", markdown: "Second article" },
+      ],
+      llmsTxtPages: (pages) => pages.filter((page) => page.path === "/one/"),
+    });
+    const output = new Map(files.map((file) => [file.path, file.content]));
+    expect(output.get("llms.txt")).toContain("/one/");
+    expect(output.get("llms.txt")).not.toContain("/two/");
+    expect(output.get("llms-full.txt")).toContain("Second article");
+    expect(output.get("sitemap.xml")).toContain("/two/");
+    expect(output.get("two.md")).toContain("Second article");
+  });
+
   it("builds an absolute sitemap with lastmod", () => {
     const sitemap = buildSitemapXml(
       [

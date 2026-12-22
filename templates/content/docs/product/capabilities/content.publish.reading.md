@@ -25,7 +25,7 @@ evidence:
     "../../../app/__tests__/public-document-route.test.ts",
   ]
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Public reading
@@ -61,7 +61,7 @@ Given a published destination has been withdrawn, when a reader follows its stab
 
 ## Current evidence
 
-Implementation evidence: `app/routes/p.$id.tsx` and `app/__tests__/public-document-route.test.ts` cover current public route behavior. Donor evidence does not yet prove full renderer fidelity, publication-version integration, or all fallback cases, so this record remains `in_progress`.
+`app/routes/p.$id.tsx` and `app/__tests__/public-document-route.test.ts` cover the public route. Signed-out readers get a reader view with the page's path, its public sub-pages, and a way to sign up, public page blocks stay current when page data changes, and each signed-out reader of a public page's Clip has their own request budget. This does not yet prove full renderer fidelity, publication-version integration, or all fallback cases, so this record remains `in_progress`.
 
 ## Proof plan
 

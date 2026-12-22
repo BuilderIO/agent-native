@@ -1,4 +1,5 @@
 import { appApiPath } from "@agent-native/core/client/api-path";
+import { callAction } from "@agent-native/core/client/hooks";
 
 import { parseUploadResponse, type ImportResult } from "@/lib/design-import";
 import { MAX_UPLOAD_BYTES } from "@/lib/upload-limits";
@@ -42,23 +43,48 @@ export interface UploadDesignFileOptions {
   onProgress?: (progress: DesignFileUploadProgress) => void;
 }
 
-function postMultipart<T extends ImportResult>({
-  designId,
-  file,
-  hydrateFileIds,
-  fallbackErrorMessage,
-  onProgress,
-}: {
-  designId: string;
-  file: File;
+type FigUploadOptions = UploadDesignFileOptions & {
   hydrateFileIds?: string[];
-  fallbackErrorMessage: string;
-  onProgress?: (progress: DesignFileUploadProgress) => void;
-}): Promise<T> {
-  return new Promise((resolve, reject) => {
+  uploadId: string;
+};
+
+async function recoverFigUpload<T extends ImportResult>(
+  { designId, uploadId }: FigUploadOptions,
+  failure: unknown,
+): Promise<T> {
+  const receipt = await callAction<{
+    designId: string;
+    uploadId: string;
+    result: T | null;
+  }>("get-fig-upload-result", { designId, uploadId }).catch(() => {
+    throw failure;
+  });
+  if (
+    receipt.uploadId === uploadId &&
+    receipt.designId === designId &&
+    receipt.result?.designId === designId
+  ) {
+    return receipt.result;
+  }
+  throw failure;
+}
+
+function postMultipart<T extends ImportResult>(
+  options: FigUploadOptions,
+): Promise<T> {
+  const {
+    designId,
+    file,
+    hydrateFileIds,
+    fallbackErrorMessage,
+    onProgress,
+    uploadId,
+  } = options;
+  return new Promise<T>((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     const form = new FormData();
     form.append("designId", designId);
+    form.append("uploadId", uploadId);
     if (hydrateFileIds) form.append("hydrateFileIds", hydrateFileIds.join(","));
     form.append("file", file, file.name);
 
@@ -69,6 +95,7 @@ function postMultipart<T extends ImportResult>({
       ),
       true,
     );
+    xhr.setRequestHeader("X-Agent-Native-CSRF", "1");
     xhr.withCredentials = true;
     xhr.timeout = 5 * 60 * 1000;
 
@@ -92,7 +119,11 @@ function postMultipart<T extends ImportResult>({
           text: async () => xhr.responseText,
         },
         fallbackErrorMessage,
-      ).then(resolve, reject);
+      ).then((result) => {
+        if (xhr.status >= 500)
+          reject(new Error(result.error || fallbackErrorMessage));
+        else resolve(result);
+      }, reject);
     });
     xhr.addEventListener("error", () =>
       reject(new Error(fallbackErrorMessage)),
@@ -104,25 +135,22 @@ function postMultipart<T extends ImportResult>({
       reject(new Error(fallbackErrorMessage)),
     );
     xhr.send(form);
-  });
+  }).catch((failure: unknown) => recoverFigUpload<T>(options, failure));
 }
 
 class ChunkStorageUnavailableError extends Error {}
 
-async function postFigChunks<T extends ImportResult>({
-  designId,
-  file,
-  hydrateFileIds,
-  fallbackErrorMessage,
-  onProgress,
-}: {
-  designId: string;
-  file: File;
-  hydrateFileIds?: string[];
-  fallbackErrorMessage: string;
-  onProgress?: (progress: DesignFileUploadProgress) => void;
-}): Promise<T> {
-  const uploadId = crypto.randomUUID().replace(/-/g, "");
+async function postFigChunks<T extends ImportResult>(
+  options: FigUploadOptions,
+): Promise<T> {
+  const {
+    designId,
+    file,
+    hydrateFileIds,
+    fallbackErrorMessage,
+    onProgress,
+    uploadId,
+  } = options;
   const total = file.size;
   const chunkCount = Math.ceil(total / FIG_CHUNK_BYTES);
   let last: T | undefined;
@@ -145,32 +173,32 @@ async function postFigChunks<T extends ImportResult>({
       }
     }
 
-    const response = await fetch(
-      appApiPath(`/api/import-design-file?${params.toString()}`),
-      {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/octet-stream" },
-        body: file.slice(start, end),
-      },
-    ).catch(() => {
+    try {
+      const response = await fetch(
+        appApiPath(`/api/import-design-file?${params.toString()}`),
+        {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/octet-stream" },
+          body: file.slice(start, end),
+        },
+      );
+      const text = await response.text();
+      if (response.status === 503 && /"storageUnavailable":true/.test(text)) {
+        throw new ChunkStorageUnavailableError(text);
+      }
+      if (response.status >= 500 && isFinal)
+        throw new Error(fallbackErrorMessage);
+      last = await parseUploadResponse<T>(
+        { ok: response.ok, status: response.status, text: async () => text },
+        fallbackErrorMessage,
+      );
+    } catch (error) {
+      if (error instanceof ChunkStorageUnavailableError) throw error;
+      if (isFinal)
+        return recoverFigUpload<T>(options, new Error(fallbackErrorMessage));
       throw new Error(fallbackErrorMessage);
-    });
-
-    const text = await response.text().catch(() => {
-      throw new Error(fallbackErrorMessage);
-    });
-    if (response.status === 503 && /"storageUnavailable":true/.test(text)) {
-      throw new ChunkStorageUnavailableError(text);
     }
-    last = await parseUploadResponse<T>(
-      {
-        ok: response.ok,
-        status: response.status,
-        text: async () => text,
-      },
-      fallbackErrorMessage,
-    );
     if (last?.error) return last;
     onProgress?.({
       loaded: end,
@@ -190,12 +218,16 @@ async function uploadFig<T extends ImportResult>(options: {
   fallbackErrorMessage: string;
   onProgress?: (progress: DesignFileUploadProgress) => void;
 }): Promise<T> {
-  if (options.file.size <= MAX_UPLOAD_BYTES) return postMultipart<T>(options);
+  const upload = {
+    ...options,
+    uploadId: crypto.randomUUID().replace(/-/g, ""),
+  };
+  if (options.file.size <= MAX_UPLOAD_BYTES) return postMultipart<T>(upload);
   try {
-    return await postFigChunks<T>(options);
+    return await postFigChunks<T>(upload);
   } catch (error) {
     if (error instanceof ChunkStorageUnavailableError) {
-      return postMultipart<T>(options);
+      return postMultipart<T>(upload);
     }
     throw error;
   }

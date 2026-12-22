@@ -1,5 +1,6 @@
 import { resolveGoogleProviderCredentialCandidates } from "../server/google-oauth-credentials.js";
 import { startIntervalJob } from "../server/interval-job.js";
+import { resolveOAuthTokenBundleAccess } from "./lifecycle.js";
 import { listOAuthAccounts, saveOAuthTokens } from "./store.js";
 
 const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
@@ -38,6 +39,7 @@ async function refreshOne(refreshToken: string): Promise<RefreshResponse> {
         client_secret: credentials.clientSecret,
         grant_type: "refresh_token",
       }),
+      redirect: "error",
       signal: AbortSignal.timeout(REFRESH_REQUEST_TIMEOUT_MS),
     });
     lastStatusText = res.statusText;
@@ -59,6 +61,41 @@ async function refreshOne(refreshToken: string): Promise<RefreshResponse> {
     throw new Error(err);
   }
   throw new Error(lastStatusText);
+}
+
+export function resolveStoredGoogleAccountTokens(
+  accountId: string,
+  ownerEmail: string,
+): Promise<GoogleTokens> {
+  return resolveOAuthTokenBundleAccess<GoogleTokens>(
+    {
+      provider: "google",
+      accountId,
+      resource: "google-broker",
+      owner: { scope: "user", id: ownerEmail },
+    },
+    {
+      storageOwner: ownerEmail,
+      shouldRefresh: (tokens, now) =>
+        Boolean(
+          tokens.refresh_token &&
+          typeof tokens.expiry_date === "number" &&
+          tokens.expiry_date <= now,
+        ),
+      refresh: async (tokens) => {
+        if (!tokens.refresh_token)
+          throw new Error("Google account has no refresh token");
+        const refreshed = await refreshOne(tokens.refresh_token);
+        return {
+          ...tokens,
+          access_token: refreshed.access_token,
+          expiry_date: Date.now() + refreshed.expires_in * 1000,
+          token_type: refreshed.token_type,
+          ...(refreshed.scope !== undefined && { scope: refreshed.scope }),
+        };
+      },
+    },
+  );
 }
 
 export async function refreshExpiringGoogleTokens(

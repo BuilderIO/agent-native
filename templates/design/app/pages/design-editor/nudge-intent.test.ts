@@ -506,6 +506,21 @@ describe("resolveElementNudgeIntent", () => {
     ]);
   });
 
+  it("moves an RTL row child toward the visual right on ArrowRight", () => {
+    const content = `<!doctype html><html><body>
+      <section data-agent-native-node-id="row" style="display:flex;direction:rtl">
+        <div data-agent-native-node-id="alpha">Alpha</div>
+        <div data-agent-native-node-id="beta">Beta</div>
+        <div data-agent-native-node-id="gamma">Gamma</div>
+      </section>
+    </body></html>`;
+    expect(orderAfterNudge(content, "beta", "right")).toEqual([
+      "beta",
+      "alpha",
+      "gamma",
+    ]);
+  });
+
   it("leaves the flow untouched on the cross axis of a row", () => {
     expect(orderAfterNudge(ROW_SCREEN, "beta", "up")).toEqual({
       kind: "none",
@@ -660,20 +675,31 @@ describe("resolveElementNudgeIntent", () => {
     ]);
   });
 
-  it("reorders along the rendered axis for a stylesheet-driven flex column", () => {
-    const content = `<!doctype html><html><body>
-      <section data-agent-native-node-id="col" class="col">
+  it.each([
+    { displaySource: "stylesheet", displayAttribute: "" },
+    {
+      displaySource: "inline style",
+      displayAttribute: ' style="display:flex"',
+    },
+  ])(
+    "reorders along the rendered flex axis with display from $displaySource",
+    ({ displayAttribute }) => {
+      const content = `<!doctype html><html><head>
+      <style>.col { display: flex; flex-direction: column; }</style>
+    </head><body>
+      <section data-agent-native-node-id="col" class="col"${displayAttribute}>
         <div data-agent-native-node-id="alpha">Alpha</div>
         <div data-agent-native-node-id="beta">Beta</div>
       </section>
     </body></html>`;
-    expect(orderAfterNudge(content, "alpha", "down", "flex", "column")).toEqual(
-      ["beta", "alpha"],
-    );
-    expect(
-      orderAfterNudge(content, "alpha", "right", "flex", "column"),
-    ).toEqual({ kind: "none" });
-  });
+      expect(
+        orderAfterNudge(content, "alpha", "down", "flex", "column"),
+      ).toEqual(["beta", "alpha"]);
+      expect(
+        orderAfterNudge(content, "alpha", "right", "flex", "column"),
+      ).toEqual({ kind: "none" });
+    },
+  );
 
   it("follows a reversed rendered direction", () => {
     const content = `<!doctype html><html><body>

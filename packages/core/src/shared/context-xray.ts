@@ -1,5 +1,10 @@
 export const CONTEXT_XRAY_MANIFEST_KEY = "context_xray:manifest";
 
+export const CORE_CONTEXT_LEAVE_OUT_ITEMS = {
+  personalInstructions: "personal-instructions",
+  memory: "memory",
+} as const;
+
 export type ContextDirectiveAction = "pin" | "evict" | "summarize";
 export type ContextDirectiveCreator = "user" | "agent";
 export type ContextSegmentType =

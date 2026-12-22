@@ -9,9 +9,14 @@ const {
   linkMirroredReviewReplies,
   listMirroredResourceIds,
   mirrorReviewComments,
+  moveMirroredReviewAnchors,
 } = await import("./mirror.js");
-const { __resetReviewInitForTests, ensureReviewTables, getReviewCommentById } =
-  await import("./store.js");
+const {
+  __resetReviewInitForTests,
+  ensureReviewTables,
+  getReviewCommentById,
+  listReviewCommentReactors,
+} = await import("./store.js");
 type ReviewCommentCopy = import("./mirror.js").ReviewCommentCopy;
 type DbExec = import("../db/client.js").DbExec;
 
@@ -411,6 +416,130 @@ describe("linkMirroredReviewReplies", () => {
   });
 });
 
+describe("moveMirroredReviewAnchors", () => {
+  it("moves each live comment on the resource to its new anchor", async () => {
+    const moving = copy({ anchor: { x: 1, y: 1 } });
+    const deleted = copy({ anchor: { x: 2, y: 2 } });
+    const elsewhere = copy({ anchor: { x: 3, y: 3 } });
+    await mirrorReviewComments(DECK, [moving, deleted]);
+    await mirrorReviewComments({ ...DECK, resourceId: "deck-moved" }, [
+      elsewhere,
+    ]);
+    await deleteMirroredReviewComments(DECK, [deleted.id]);
+    const before = await stored(moving.id);
+    const deletedBefore = await stored(deleted.id);
+
+    expect(
+      await moveMirroredReviewAnchors(DECK, [
+        { id: moving.id, anchor: { x: 11, y: 21 } },
+        { id: deleted.id, anchor: { x: 12, y: 22 } },
+        { id: elsewhere.id, anchor: { x: 13, y: 23 } },
+      ]),
+    ).toEqual({ moved: 1 });
+
+    expect(await stored(moving.id)).toMatchObject({
+      anchor: { x: 11, y: 21 },
+      anchorKind: "slide-point",
+      anchorVersion: 1,
+      revision: (before?.revision ?? 0) + 1,
+    });
+    expect(await stored(deleted.id)).toEqual(deletedBefore);
+    expect((await stored(elsewhere.id))?.anchor).toEqual({ x: 3, y: 3 });
+    expect(await moveMirroredReviewAnchors(DECK, [])).toEqual({ moved: 0 });
+  });
+
+  it("keeps when a comment was last edited, if asked", async () => {
+    const moving = copy({ anchor: { x: 1, y: 1 } });
+    await mirrorReviewComments(DECK, [moving]);
+
+    expect(
+      await moveMirroredReviewAnchors(
+        DECK,
+        [{ id: moving.id, anchor: { x: 11, y: 21 } }],
+        { keepUpdatedAt: true },
+      ),
+    ).toEqual({ moved: 1 });
+
+    expect(await stored(moving.id)).toMatchObject({
+      anchor: { x: 11, y: 21 },
+      updatedAt: moving.updatedAt,
+    });
+  });
+
+  it("moves more comments than one statement takes", async () => {
+    const deck = { ...DECK, resourceId: "deck-many-moved" };
+    const many = Array.from({ length: 101 }, (_, x) =>
+      copy({ anchor: { x, y: 0 } }),
+    );
+    await mirrorReviewComments(deck, many);
+
+    expect(
+      await moveMirroredReviewAnchors(
+        deck,
+        many.map((comment, x) => ({ id: comment.id, anchor: { x, y: 1 } })),
+      ),
+    ).toEqual({ moved: 101 });
+    const anchors = await Promise.all(
+      many.map(async (comment) => (await stored(comment.id))?.anchor),
+    );
+    expect(anchors).toEqual(many.map((_, x) => ({ x, y: 1 })));
+  });
+});
+
+describe("listReviewCommentReactors", () => {
+  it("names who reacted with what on each comment, and gives the rest none", async () => {
+    const reacted = copy({
+      reactions: [
+        { actorEmail: "sam@example.com", reaction: "👍" },
+        { actorEmail: "ana@example.com", reaction: "👍" },
+        { actorEmail: "sam@example.com", reaction: "🎉" },
+      ],
+    });
+    const quiet = copy({ reactions: [] });
+    await mirrorReviewComments(DECK, [reacted, quiet]);
+
+    const reactors = await listReviewCommentReactors([
+      reacted.id,
+      quiet.id,
+      "never-written",
+    ]);
+
+    expect(Object.keys(reactors).sort()).toEqual(
+      [reacted.id, quiet.id, "never-written"].sort(),
+    );
+    expect(reactors[reacted.id]?.["👍"]?.sort()).toEqual([
+      "ana@example.com",
+      "sam@example.com",
+    ]);
+    expect(reactors[reacted.id]?.["🎉"]).toEqual(["sam@example.com"]);
+    expect(reactors[quiet.id]).toEqual({});
+    expect(reactors["never-written"]).toEqual({});
+    expect(await listReviewCommentReactors([])).toEqual({});
+  });
+
+  it("names people in the order the app says they reacted", async () => {
+    const comment = copy({
+      reactions: [
+        {
+          actorEmail: "ana@example.com",
+          reaction: "👍",
+          createdAt: "2026-11-01T11:00:00.000Z",
+        },
+        {
+          actorEmail: "sam@example.com",
+          reaction: "👍",
+          createdAt: "2026-11-01T10:00:00.000Z",
+        },
+      ],
+    });
+    await mirrorReviewComments(DECK, [comment]);
+
+    expect(await listReviewCommentReactors([comment.id])).toEqual({
+      [comment.id]: { "👍": ["sam@example.com", "ana@example.com"] },
+    });
+  });
+});
+
 describe("listMirroredResourceIds", () => {
   it("pages through the resources with comments the kit hasn't deleted", async () => {
     const resource = (resourceId: string) => ({
@@ -436,9 +565,10 @@ describe("listMirroredResourceIds", () => {
 });
 
 describe("deleteMirroredReviewComments", () => {
-  it("clears what a deleted comment said", async () => {
+  it("clears what a deleted comment said and who reacted to it", async () => {
     const comment = copy();
-    await mirrorReviewComments(DECK, [comment]);
+    const kept = copy();
+    await mirrorReviewComments(DECK, [comment, kept]);
 
     expect(
       await deleteMirroredReviewComments(DECK, [comment.id], "sam@example.com"),
@@ -451,6 +581,10 @@ describe("deleteMirroredReviewComments", () => {
       deletedBy: "sam@example.com",
       revision: 2,
     });
+    expect(await reactionsOn(comment.id)).toEqual([]);
+    expect(await reactionsOn(kept.id)).toEqual([
+      { actor_email: "sam@example.com", reaction: "👍" },
+    ]);
     expect(
       await deleteMirroredReviewComments(DECK, [comment.id], "sam@example.com"),
     ).toEqual({ deleted: 0 });
@@ -469,6 +603,7 @@ describe("deleteMirroredReviewComments", () => {
       deleted: 2,
     });
     expect((await stored(second.id))?.status).toBe("deleted");
+    expect(await reactionsOn(second.id)).toEqual([]);
     expect((await stored(elsewhere.id))?.status).toBe("open");
   });
 });

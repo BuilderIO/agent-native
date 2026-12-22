@@ -171,6 +171,50 @@ describe("localhost bridge browser relay", () => {
     expect(fetchImpl).toHaveBeenCalledTimes(2);
   });
 
+  it.each(["write-file", "apply-edit"] as const)(
+    "preserves the conflict code when the bridge rejects a stale %s",
+    async (operation) => {
+      const relPath = "index.html";
+      const input =
+        operation === "apply-edit"
+          ? { patch: { search: "old", replace: "new" } }
+          : { content: "new" };
+      const payload = {
+        ...input,
+        expectedVersionHash: "previous",
+        requireExpectedVersionHash: true,
+      };
+      const fetchImpl = vi
+        .fn()
+        .mockResolvedValueOnce(
+          Response.json(relay(operation, { relPath, payload })),
+        )
+        .mockResolvedValueOnce(
+          Response.json({ error: "version conflict" }, { status: 409 }),
+        );
+      const proxy = createLocalhostBridgeFetchProxy(transport, fetchImpl, {
+        origin: pageOrigin,
+      });
+      const response = await proxy(
+        `${pageOrigin}/_agent-native/actions/write-local-file`,
+        {
+          method: "POST",
+          body: JSON.stringify({
+            designId: transport.designId,
+            connectionId: transport.connectionId,
+            relPath,
+            ...payload,
+          }),
+        },
+      );
+      expect(response.status).toBe(409);
+      await expect(response.json()).resolves.toEqual({
+        error: "version conflict",
+        errorCode: "local_file_version_conflict",
+      });
+    },
+  );
+
   it("flattens an apply-edit patch before sending it to the bridge", async () => {
     const fetchImpl = vi.fn(
       async (input: RequestInfo | URL, init?: RequestInit) => {

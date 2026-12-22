@@ -3,6 +3,11 @@ import {
   MAX_TOOL_RESULT_IMAGE_BASE64_CHARS,
   MAX_TOOL_RESULT_IMAGES,
 } from "@agent-native/core/agent/tool-result-images";
+import {
+  captureHeight,
+  captureWidth,
+  collectPageDiagnostics,
+} from "@agent-native/core/design-harness";
 import { uploadFile } from "@agent-native/core/file-upload";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { accessFilter } from "@agent-native/core/sharing";
@@ -25,37 +30,17 @@ export interface ScreenshotViewport {
   heightPx: number;
 }
 
-export interface DiagnosticsOverflowEntry {
-  selector: string;
-  overflowPx: number;
-  kind: "viewport-horizontal" | "container";
-}
-
-export interface DiagnosticsContrastEntry {
-  selector: string;
-  text: string;
-  ratio: number;
-  requiredRatio: number;
-  foreground: string;
-  background: string;
-}
-
-export interface DiagnosticsZeroSizeEntry {
-  selector: string;
-  reason: "zero-size" | "off-screen";
-}
-
-export interface ScreenshotDiagnostics {
+export type {
+  DiagnosticsOverflowEntry,
+  DiagnosticsContrastEntry,
+  DiagnosticsZeroSizeEntry,
+} from "@agent-native/core/design-harness";
+export interface ScreenshotDiagnostics extends ReturnType<
+  typeof collectPageDiagnostics
+> {
   viewport: ScreenshotViewport;
-  documentWidthPx: number;
-  documentHeightPx: number;
-  horizontalOverflowPx: number;
-  overflowingElements: DiagnosticsOverflowEntry[];
-  lowContrastText: DiagnosticsContrastEntry[];
-  brokenImages: string[];
   fontLoadFailures: string[];
   consoleErrors: string[];
-  zeroSizeOrOffscreen: DiagnosticsZeroSizeEntry[];
 }
 
 export type ScreenshotUploadError =
@@ -163,265 +148,56 @@ async function liveContent(
   ).content;
 }
 
-// Contrast math — exported at module scope purely so it is unit-testable
-// without a browser. `collectPageDiagnostics` below duplicates this exact
-// logic in its own closure: Playwright's `page.evaluate` serializes a
-// function via `Function#toString()` and runs it inside the page, where it
-// cannot reference anything from this module's outer scope, so the
-// evaluate-context copy cannot simply call these exports. Keep the two copies
-// in sync if the WCAG math changes.
-
-/** WCAG relative luminance for one sRGB channel triplet (0-255 each). */
-export function relativeLuminance(r: number, g: number, b: number): number {
-  const channel = (v: number) => {
-    const c = v / 255;
-    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
-  };
-  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+interface NotAttached {
+  screenshot: ScreenshotResult;
+  reason: "too_large" | "jpeg_failed";
 }
 
-export function contrastRatio(fg: number[], bg: number[]): number {
-  const l1 = relativeLuminance(fg[0], fg[1], fg[2]) + 0.05;
-  const l2 = relativeLuminance(bg[0], bg[1], bg[2]) + 0.05;
-  return l1 > l2 ? l1 / l2 : l2 / l1;
+function widthsOf(screenshots: ScreenshotResult[]): string {
+  return screenshots.map((s) => `${s.viewport.widthPx}px`).join(", ");
 }
 
-export function parseRgbColor(color: string): number[] | null {
-  const m = color.match(
-    /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+))?\)/,
+/** Tells the agent which screenshots it did not get inline or were not saved. */
+function describeUndelivered(
+  screenshots: ScreenshotResult[],
+  notAttached: NotAttached[],
+): string | undefined {
+  const sentences: string[] = [];
+  for (const reason of ["too_large", "jpeg_failed"] as const) {
+    const shots = notAttached
+      .filter((entry) => entry.reason === reason)
+      .map((entry) => entry.screenshot);
+    if (shots.length === 0) continue;
+    const why =
+      reason === "too_large"
+        ? "was too large to attach inline"
+        : "could not be attached inline because re-encoding it as JPEG failed";
+    const hint = shots.some((s) => s.url) ? "; open its url to view it" : "";
+    sentences.push(`The ${widthsOf(shots)} screenshot ${why}${hint}.`);
+  }
+  const codes = new Set(
+    screenshots.flatMap((s) => (s.uploadError ? [s.uploadError.code] : [])),
   );
-  if (!m) return null;
-  const alpha = m[4] !== undefined ? Number.parseFloat(m[4]) : 1;
-  if (alpha === 0) return null;
-  return [Number(m[1]), Number(m[2]), Number(m[3])];
-}
-
-/**
- * A background `parseRgbColor` cannot read and that is not transparent, such
- * as `oklch()` or `color(display-p3 ...)`. The contrast check makes no claim
- * about text on it: judging against the page behind would be a guess.
- * `collectPageDiagnostics` duplicates this.
- */
-export function isUnreadableOpaqueColor(color: string): boolean {
-  const value = color.trim().toLowerCase();
-  if (!value || value === "transparent") return false;
-  if (parseRgbColor(value)) return false;
-  return !/^(?:rgba?|oklch|color)\([^)]*(?:,|\/)\s*0(?:\.0+)?%?\s*\)$/.test(
-    value,
-  );
-}
-
-export function requiredContrastRatio(
-  fontSizePx: number,
-  fontWeight: number,
-): number {
-  const isLarge =
-    fontSizePx >= 24 || (fontSizePx >= 18.66 && fontWeight >= 700);
-  return isLarge ? 3 : 4.5;
-}
-
-function collectPageDiagnostics(): {
-  documentWidthPx: number;
-  documentHeightPx: number;
-  horizontalOverflowPx: number;
-  overflowingElements: DiagnosticsOverflowEntry[];
-  lowContrastText: DiagnosticsContrastEntry[];
-  brokenImages: string[];
-  zeroSizeOrOffscreen: DiagnosticsZeroSizeEntry[];
-} {
-  function describeSelector(el: Element): string {
-    if (el.id) return `#${el.id}`;
-    const nodeId = el.getAttribute("data-agent-native-node-id");
-    if (nodeId) return `[data-agent-native-node-id="${nodeId}"]`;
-    const cls = (el.getAttribute("class") || "").trim().split(/\s+/)[0];
-    return cls
-      ? `${el.tagName.toLowerCase()}.${cls}`
-      : el.tagName.toLowerCase();
-  }
-
-  function relativeLuminance(r: number, g: number, b: number): number {
-    const channel = (v: number) => {
-      const c = v / 255;
-      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
-    };
-    return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
-  }
-
-  function contrastRatio(fg: number[], bg: number[]): number {
-    const l1 = relativeLuminance(fg[0], fg[1], fg[2]) + 0.05;
-    const l2 = relativeLuminance(bg[0], bg[1], bg[2]) + 0.05;
-    return l1 > l2 ? l1 / l2 : l2 / l1;
-  }
-
-  function parseRgb(color: string): number[] | null {
-    const m = color.match(
-      /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+))?\)/,
-    );
-    if (!m) return null;
-    const alpha = m[4] !== undefined ? Number.parseFloat(m[4]) : 1;
-    if (alpha === 0) return null;
-    return [Number(m[1]), Number(m[2]), Number(m[3])];
-  }
-
-  function isUnreadableOpaqueColor(color: string): boolean {
-    const value = color.trim().toLowerCase();
-    if (!value || value === "transparent") return false;
-    if (parseRgb(value)) return false;
-    return !/^(?:rgba?|oklch|color)\([^)]*(?:,|\/)\s*0(?:\.0+)?%?\s*\)$/.test(
-      value,
+  for (const code of codes) {
+    const shots = screenshots.filter((s) => s.uploadError?.code === code);
+    sentences.push(
+      `The ${widthsOf(shots)} screenshot was not saved (${code}), so it has no url.`,
     );
   }
-
-  function effectiveBackground(el: Element): number[] | null {
-    let node: Element | null = el;
-    while (node) {
-      const style = getComputedStyle(node);
-      const rgb = parseRgb(style.backgroundColor);
-      if (rgb) return rgb;
-      if (isUnreadableOpaqueColor(style.backgroundColor)) return null;
-      node = node.parentElement;
-    }
-    return [255, 255, 255];
-  }
-
-  const docWidth = document.documentElement.scrollWidth;
-  const docHeight = document.documentElement.scrollHeight;
-  const viewportWidth = window.innerWidth;
-  const horizontalOverflowPx = Math.max(0, docWidth - viewportWidth);
-
-  const overflowingElements: DiagnosticsOverflowEntry[] = [];
-  const lowContrastText: DiagnosticsContrastEntry[] = [];
-  const brokenImages: string[] = [];
-  const zeroSizeOrOffscreen: DiagnosticsZeroSizeEntry[] = [];
-
-  const all = document.querySelectorAll<HTMLElement>("body *");
-  let overflowCount = 0;
-  let contrastCount = 0;
-  let zeroSizeCount = 0;
-  const MAX_FINDINGS_PER_KIND = 25;
-
-  for (const el of Array.from(all)) {
-    const rect = el.getBoundingClientRect();
-
-    if (
-      overflowCount < MAX_FINDINGS_PER_KIND &&
-      rect.right > viewportWidth + 1 &&
-      rect.width > 0
-    ) {
-      overflowingElements.push({
-        selector: describeSelector(el),
-        overflowPx: Math.round(rect.right - viewportWidth),
-        kind: "viewport-horizontal",
-      });
-      overflowCount++;
-    } else if (overflowCount < MAX_FINDINGS_PER_KIND && el.parentElement) {
-      const parentRect = el.parentElement.getBoundingClientRect();
-      const parentStyle = getComputedStyle(el.parentElement);
-      const parentOverflow = `${parentStyle.overflowX} ${parentStyle.overflowY}`;
-      const allowsOverflow = /(auto|scroll|visible)/.test(parentOverflow);
-      if (
-        !allowsOverflow &&
-        rect.width > 0 &&
-        rect.right - parentRect.right > 4
-      ) {
-        overflowingElements.push({
-          selector: describeSelector(el),
-          overflowPx: Math.round(rect.right - parentRect.right),
-          kind: "container",
-        });
-        overflowCount++;
-      }
-    }
-
-    if (zeroSizeCount < MAX_FINDINGS_PER_KIND) {
-      const hasText = (el.textContent || "").trim().length > 0;
-      const style = getComputedStyle(el);
-      const isDisplayed =
-        style.display !== "none" &&
-        style.visibility !== "hidden" &&
-        Number.parseFloat(style.opacity || "1") > 0;
-      if (hasText && isDisplayed && el.children.length === 0) {
-        if (rect.width === 0 || rect.height === 0) {
-          zeroSizeOrOffscreen.push({
-            selector: describeSelector(el),
-            reason: "zero-size",
-          });
-          zeroSizeCount++;
-        } else if (
-          rect.right < 0 ||
-          rect.bottom < 0 ||
-          rect.left > viewportWidth + docWidth
-        ) {
-          zeroSizeOrOffscreen.push({
-            selector: describeSelector(el),
-            reason: "off-screen",
-          });
-          zeroSizeCount++;
-        }
-      }
-    }
-
-    if (contrastCount < MAX_FINDINGS_PER_KIND) {
-      const isLeafWithText =
-        el.children.length === 0 && (el.textContent || "").trim().length >= 2;
-      if (isLeafWithText && rect.width > 0 && rect.height > 0) {
-        const style = getComputedStyle(el);
-        const fg = parseRgb(style.color);
-        const bg = fg ? effectiveBackground(el) : null;
-        if (fg && bg) {
-          const ratio = contrastRatio(fg, bg);
-          const fontSizePx = Number.parseFloat(style.fontSize || "16");
-          const fontWeight = Number.parseInt(style.fontWeight || "400", 10);
-          const isLarge =
-            fontSizePx >= 24 || (fontSizePx >= 18.66 && fontWeight >= 700);
-          const required = isLarge ? 3 : 4.5;
-          if (ratio < required) {
-            lowContrastText.push({
-              selector: describeSelector(el),
-              text: (el.textContent || "").trim().slice(0, 60),
-              ratio: Math.round(ratio * 100) / 100,
-              requiredRatio: required,
-              foreground: style.color,
-              background: `rgb(${bg[0]}, ${bg[1]}, ${bg[2]})`,
-            });
-            contrastCount++;
-          }
-        }
-      }
-    }
-  }
-
-  for (const img of Array.from(document.querySelectorAll("img"))) {
-    if (
-      !(img as HTMLImageElement).complete ||
-      (img as HTMLImageElement).naturalWidth === 0
-    ) {
-      brokenImages.push(img.getAttribute("src") || describeSelector(img));
-    }
-  }
-
-  return {
-    documentWidthPx: docWidth,
-    documentHeightPx: docHeight,
-    horizontalOverflowPx,
-    overflowingElements,
-    lowContrastText,
-    brokenImages,
-    zeroSizeOrOffscreen,
-  };
+  return sentences.length > 0 ? sentences.join(" ") : undefined;
 }
 
 export default defineAction({
   description:
     "Render a design screen's stored HTML in headless Chromium and return a " +
     "viewable screenshot URL plus a computed diagnostics report (real DOM/CSS " +
-    "contrast ratios, horizontal/container overflow, broken images, zero-size " +
+    "contrast ratios, clipped text, target bounds, overflow, broken images, zero-size " +
     "or off-screen text, console errors) for each requested viewport (default: " +
     "1280px desktop + 375px mobile). Use this for the Phase 5 visual pass — " +
     "the diagnostics are actionable immediately, and screenshots are saved " +
     "at durable URLs for review. Requires a headless Chromium binary; in hosted/serverless " +
     "deploys where one isn't available, returns `{ ok: false, reason }` " +
-    "instead of throwing — fall back to a manual by-eye pass in that case. Agent/MCP calls include screenshot image attachments for visual inspection. Prefer one call with widths [600,375] for the HubSpot desktop/mobile completion pass. Optional templatePreview=hubspot-email renders documented tokens with fake sample values/contact defaults for browser-layout checks only, not HubSpot compilation or inbox proof; source and HTML export stay unchanged.",
+    "instead of throwing — fall back to a manual by-eye pass in that case. Agent calls (in-app and MCP) receive the screenshots inline as images; a screenshot that could not be saved has an empty url and a top-level message. Prefer one call with widths [600,375] for the HubSpot desktop/mobile completion pass. Optional templatePreview=hubspot-email renders documented tokens with fake sample values/contact defaults for browser-layout checks only, not HubSpot compilation or inbox proof; source and HTML export stay unchanged.",
   schema: z
     .object({
       designId: z
@@ -454,15 +230,22 @@ export default defineAction({
         .describe(
           "Optional in-memory recipient samples for templatePreview=hubspot-email only: an array of at most 8 unique {field, value} entries, with contact.field names and values of at most 500 characters. For example, [{field: 'contact.firstname', value: 'Alex'}]. Fields must match supported personalization_token calls in this frame; unknown or unused fields fail. Omit a field to use its literal default. No source or QA frame is saved.",
         ),
+      targetNodeIds: z
+        .array(z.string().min(1).max(256))
+        .max(25)
+        .optional()
+        .describe(
+          "Measure up to 25 data-agent-native-node-id values (HTML id for unstamped elements) at every viewport. Missing or ambiguous IDs are reported. Omit for general diagnostics.",
+        ),
       widths: z
-        .array(z.number().int().min(200).max(3840))
+        .array(captureWidth)
         .optional()
         .describe(
           "Viewport widths in px to render. Defaults to [1280, 375] (desktop + mobile). " +
             "Height is derived per width using standard device aspect ratios.",
         ),
       heights: z
-        .array(z.number().int().min(200).max(4096))
+        .array(captureHeight)
         .optional()
         .describe(
           "Exact viewport heights in px, matched index-for-index against `widths`. " +
@@ -484,6 +267,7 @@ export default defineAction({
     ),
   readOnly: true,
   http: { method: "POST" },
+  mcpTool: "search",
   run: async (
     {
       designId,
@@ -491,6 +275,7 @@ export default defineAction({
       filename,
       widths,
       heights,
+      targetNodeIds,
       templatePreview,
       sampleContactValues,
     },
@@ -633,14 +418,17 @@ export default defineAction({
     // limit, so the agent's capture is 1x. export-png runs this action with its
     // own ctx and returns no inline image to the model: its file is for a
     // person, so it keeps the 2x export scale even when the agent asked.
+    // Only the in-app loop and the MCP server turn `_agentImages` into image
+    // blocks; A2A and WebMCP would get an unreadable note or raw base64.
     const exportingPng = ctx?.actionName === "export-png";
-    const forAgent = ctx?.caller === "tool" && !exportingPng;
+    const forAgent =
+      (ctx?.caller === "tool" || ctx?.caller === "mcp") && !exportingPng;
     const inlineAgentImages = new Map<ScreenshotResult, InlineAgentImage>();
-    const oversizeForAgent: number[] = [];
+    const notAttached: NotAttached[] = [];
 
     try {
       for (const viewport of viewports) {
-        if (ctx?.signal?.aborted) break;
+        ctx?.signal?.throwIfAborted();
         const context = await measure(
           "setup-context",
           () =>
@@ -692,7 +480,7 @@ export default defineAction({
           );
           const pageDiagnostics = await measure(
             "diagnostics",
-            () => page.evaluate(collectPageDiagnostics),
+            () => page.evaluate(collectPageDiagnostics, targetNodeIds ?? []),
             viewport.widthPx,
           );
           const png = await measure(
@@ -754,29 +542,35 @@ export default defineAction({
           if (forAgent && inlineAgentImages.size < MAX_TOOL_RESULT_IMAGES) {
             const inline = await measure(
               "agent-image",
-              async (): Promise<InlineAgentImage | undefined> => {
+              async (): Promise<InlineAgentImage | NotAttached["reason"]> => {
                 if (png.byteLength <= MAX_INLINE_AGENT_IMAGE_BYTES) {
                   return {
                     data: png.toString("base64"),
                     mediaType: "image/png",
                   };
                 }
-                const jpeg = await page
-                  .screenshot({
+                let jpeg: Buffer;
+                try {
+                  jpeg = await page.screenshot({
                     type: "jpeg",
                     quality: 80,
                     fullPage: true,
                     timeout: 30_000,
-                  })
-                  .catch(() => undefined);
-                return jpeg && jpeg.byteLength <= MAX_INLINE_AGENT_IMAGE_BYTES
+                  });
+                } catch {
+                  return "jpeg_failed";
+                }
+                return jpeg.byteLength <= MAX_INLINE_AGENT_IMAGE_BYTES
                   ? { data: jpeg.toString("base64"), mediaType: "image/jpeg" }
-                  : undefined;
+                  : "too_large";
               },
               viewport.widthPx,
             );
-            if (inline) inlineAgentImages.set(screenshot, inline);
-            else oversizeForAgent.push(viewport.widthPx);
+            if (typeof inline === "string") {
+              notAttached.push({ screenshot, reason: inline });
+            } else {
+              inlineAgentImages.set(screenshot, inline);
+            }
           }
           if (
             screenshots.length === 1 &&
@@ -802,19 +596,69 @@ export default defineAction({
       });
     }
 
-    const totalIssues = screenshots.reduce((sum, s) => {
-      const d = s.diagnostics;
-      return (
-        sum +
-        (d.horizontalOverflowPx > 0 ? 1 : 0) +
-        d.overflowingElements.length +
-        d.lowContrastText.length +
-        d.brokenImages.length +
-        d.fontLoadFailures.length +
-        d.consoleErrors.length +
-        d.zeroSizeOrOffscreen.length
+    const repairHints = new Set<string>();
+    let totalIssues = 0;
+    function report(count: number, hint: string) {
+      totalIssues += count;
+      if (count) repairHints.add(hint);
+    }
+    // Contrast pairs, broken images and failed fonts don't change with width,
+    // so each counts once for the page rather than once per capture.
+    const contrastPairs = new Set<string>();
+    const unmeasuredText = new Set<string>();
+    const failedResources = new Set<string>();
+    for (const { diagnostics: d } of screenshots) {
+      report(
+        d.targets.filter((target) => target.status !== "resolved").length,
+        "Read get-design-snapshot and verify the target IDs before editing.",
       );
-    }, 0);
+      report(
+        d.clippedText.length,
+        "Check clippedBy and clippedPx for intentional cropping. For lost text, adjust the wrapper or wrapping and recheck the same viewports.",
+      );
+      report(
+        Number(d.horizontalOverflowPx > 0) + d.overflowingElements.length,
+        "Compare overflow and container widths. Let oversized children shrink or wrap.",
+      );
+      report(
+        d.consoleErrors.length,
+        "Review resource loading and console errors before judging the layout.",
+      );
+      report(
+        d.zeroSizeOrOffscreen.length,
+        "Check whether off-screen or zero-size text should be visible at this width.",
+      );
+      for (const f of d.lowContrastText) {
+        contrastPairs.add(
+          [
+            f.selector,
+            f.text,
+            f.foreground,
+            f.background,
+            f.requiredRatio,
+          ].join("|"),
+        );
+      }
+      for (const f of d.unmeasuredContrastText) {
+        unmeasuredText.add([f.selector, f.text, f.reason].join("|"));
+      }
+      for (const src of d.brokenImages) failedResources.add(`image|${src}`);
+      for (const url of d.fontLoadFailures) failedResources.add(`font|${url}`);
+    }
+    report(
+      contrastPairs.size,
+      "Check the rendered background and adjust color tokens to meet requiredRatio.",
+    );
+    report(
+      unmeasuredText.size,
+      "Judge unmeasuredContrastText by eye in the screenshot: an image or gradient shows through, or a color could not be resolved.",
+    );
+    report(
+      failedResources.size,
+      "Review resource loading and console errors before judging the layout.",
+    );
+
+    const message = describeUndelivered(screenshots, notAttached);
 
     return {
       ok: true as const,
@@ -839,27 +683,12 @@ export default defineAction({
             }),
           }
         : {}),
-      ...(ctx?.caller === "mcp" &&
-      screenshots.some((screenshot) => screenshot.url.startsWith("https://"))
-        ? {
-            _agentImages: screenshots
-              .filter((screenshot) => screenshot.url.startsWith("https://"))
-              .slice(0, MAX_TOOL_RESULT_IMAGES)
-              .map((screenshot) => ({
-                url: screenshot.url,
-                label: `${file.filename} (${screenshot.viewport.widthPx}px)`,
-              })),
-          }
-        : {}),
-      ...(oversizeForAgent.length > 0
-        ? {
-            message: `The ${oversizeForAgent.map((w) => `${w}px`).join(", ")} screenshot was too large to attach inline; open its url to view it.`,
-          }
-        : {}),
+      ...(message ? { message } : {}),
       screenshots,
       summary: {
         viewportsRendered: screenshots.length,
         totalDiagnosticIssues: totalIssues,
+        repairHints: [...repairHints],
       },
     };
   },

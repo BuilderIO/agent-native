@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 
 import {
   LOAD_TIMEOUT_MS,
+  catalogTemplateScope,
   listAdvertised,
   loadAppCatalogs,
   type AppCatalog,
@@ -13,6 +14,14 @@ import type { MCPConfig } from "./build-server.js";
 // off the production MCP catalog for other reasons remain; each says why.
 const CARDS_WITHOUT_A_TARGET: Record<string, { why: string; tools: string[] }> =
   {
+    analytics: {
+      why: "Seeding demo and starter dashboards stays in the app, so the actions set mcpTool: false.",
+      tools: [
+        "ensure-demo-dashboards",
+        "ensure-native-v2-dashboards",
+        "ensure-risk-meeting-dashboard",
+      ],
+    },
     design: {
       why: "The action sets mcpTool: false.",
       tools: ["show-design-questions"],
@@ -90,10 +99,9 @@ describe("default template catalogs when organization tools opt in", () => {
         }
         expect(missing).toEqual(
           Object.fromEntries(
-            Object.entries(CARDS_WITHOUT_A_TARGET).map(([appId, { tools }]) => [
-              appId,
-              [...tools].sort(),
-            ]),
+            Object.entries(CARDS_WITHOUT_A_TARGET)
+              .filter(([appId]) => catalogTemplateScope.includes(appId))
+              .map(([appId, { tools }]) => [appId, [...tools].sort()]),
           ),
         );
       } finally {
@@ -116,12 +124,13 @@ describe("default template catalogs when organization tools opt in", () => {
     expect(implicit.map((app) => app.appId)).toEqual([]);
   });
 
-  it(
-    "keeps Brain's existing default catalog when its policy is explicit",
-    async () => {
-      const brain = apps.find((app) => app.appId === "brain");
-      const surface = brain?.surfaces[0];
-      if (!surface) throw new Error("Brain catalog surface is missing");
+  it.for(["brain", "clips"])(
+    "keeps %s's existing default catalog when its policy is explicit",
+    async (appId, { skip }) => {
+      catalogTemplateScope.skipExcluded(appId, skip);
+      const app = apps.find((candidate) => candidate.appId === appId);
+      const surface = app?.surfaces[0];
+      if (!surface) throw new Error(`${appId} catalog surface is missing`);
       const config = surface.config;
       const { connectorCatalog: _catalog, ...implicit } = config;
       vi.stubEnv("AGENT_MODE", "production");
@@ -142,7 +151,11 @@ describe("default template catalogs when organization tools opt in", () => {
 
   it(
     "keeps each default list exactly, adding only mounted organization tools",
-    async () => {
+    async ({ skip }) => {
+      skip(
+        catalogTemplateScope.isScoped && apps.length === 0,
+        "No app in AGENT_NATIVE_TEST_APPS has an agent-chat catalog",
+      );
       expect(apps.length).toBeGreaterThan(0);
       vi.stubEnv("AGENT_MODE", "production");
       vi.stubEnv("AGENT_PROD_CODE_EXECUTION", "off");

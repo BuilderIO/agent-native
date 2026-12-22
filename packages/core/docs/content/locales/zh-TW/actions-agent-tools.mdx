@@ -92,6 +92,14 @@ export default createAgentChatPlugin({
 
 正式環境的 `run-code` 評估器使用強化的 QuickJS，而不是 Node 子行程。它不是作業系統容器：主機函式仍是受信任的能力並負責驗證與授權，而評估器會限制來賓程式碼資源與橋接呼叫。
 
+### 唯讀工具協調 {#tool-orchestration}
+
+`sandboxed` 和 `trusted` 模式都會在註冊 `run-code` 時一併註冊 `tool-orchestration` 和 `get-code-execution`。開發環境啟用 Code 模式後也能使用這些工具。
+
+使用 `tool-orchestration` 整合並摘要多次讀取的結果，無須把每個中間結果都傳回對話。和 `run-code` 不同，它只呼叫符合條件的唯讀工具。可在應用程式動作中設定 `readOnly: true`、使用會推斷為唯讀的 HTTP `GET` 路由，或將 `planMode` 的效果設為 `"read"`。需要核准，或設有 `agentTool: false`、`uiOnly: true`、`toolCallable: false` 或 `allowInPlanMode: false` 的動作會被排除。寫入請直接呼叫原生工具。若也要關閉內建資料庫工具，請設定 `frameworkTools: { database: "off" }`。
+
+協調沙箱提供以下函式： `toolSearch`, `toolCall`, `appAction`, `providerFetch`, `providerFetchAll`, `providerSearchAll`, `webFetch`, `webRead`, `workspaceRead`, `workspaceReadMeta`, `workspaceList`. 預設限制為 32 次子工具呼叫、60 秒和 50,000 個輸出字元；上限為 128 次呼叫、120 秒和 100,000 個字元。每次 `providerFetchAll` 呼叫最多擷取 20 頁。
+
 ## 接下來呢
 
 - [**Actions：存取與授權**](/docs/actions-access-control) — 本頁面的工具層級控管所補充的逐 action 存取控制軸

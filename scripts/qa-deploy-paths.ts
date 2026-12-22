@@ -1778,6 +1778,7 @@ async function deployToNetlify(
       netlifyCliArgs([
         "deploy",
         "--prod",
+        "--no-build",
         "--dir=dist",
         "--functions=.netlify/functions-internal",
       ]),

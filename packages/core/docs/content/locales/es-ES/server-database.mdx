@@ -80,9 +80,22 @@ DATABASE_URL=pglite:./data/pglite
 
 [PGlite](https://pglite.dev/) ejecuta una base de datos Postgres WASM dentro del mismo proceso. Le permite detectar problemas de esquema exclusivos de Postgres antes de desplegar, manteniendo una configuración tan sencilla como la del valor predeterminado PGlite. Al igual que PGlite, es almacenamiento solo local. No lo use para producción ni para entornos compartidos.
 
+#### Extensiones de PGlite {#pglite-extensions}
+
+PGlite solo carga extensiones al crear el cliente. Regístralas con `configurePgliteExtensions` antes del primer acceso a la base de datos, en un módulo que importen todos los puntos de entrada (por ejemplo `server/db/index.ts`), y luego actívalas con `CREATE EXTENSION` en una migración que se ejecute después del registro:
+
+```ts
+import { configurePgliteExtensions } from "@agent-native/core/db";
+import { pg_textsearch } from "@electric-sql/pglite-pg_textsearch";
+
+configurePgliteExtensions({ pg_textsearch });
+```
+
+Registrarlas cuando ya existe un cliente de PGlite lanza un error. PostgreSQL alojado ignora el registro, así que instala la extensión en ese servidor por separado.
+
 ### Base de datos de producción {#production}
 
-Configure `DATABASE_URL` en su archivo `.env` o en el entorno del proveedor de despliegue para conectar una base de datos PostgreSQL alojada. Las opciones administradas habituales incluyen [Neon](/docs/neon), [Supabase](/docs/supabase), [Amazon RDS for PostgreSQL](/docs/aws-rds), [Cloud SQL for PostgreSQL](/docs/cloud-sql) y [Azure Database for PostgreSQL](/docs/azure-postgresql). Consulta la guía [Plain Postgres](/docs/postgres) para otros servicios administrados y servidores PostgreSQL autohospedados:
+Configure `DATABASE_URL` en su archivo `.env` o en el entorno del proveedor de despliegue para conectar una base de datos PostgreSQL alojada. Las opciones administradas habituales incluyen [Neon](/docs/neon), [Supabase](/docs/supabase), [Prisma Postgres](/docs/prisma-postgres), [Amazon RDS for PostgreSQL](/docs/aws-rds), [Cloud SQL for PostgreSQL](/docs/cloud-sql) y [Azure Database for PostgreSQL](/docs/azure-postgresql). Consulta la guía [Plain Postgres](/docs/postgres) para otros servicios administrados y servidores PostgreSQL autohospedados:
 
 ```bash
 # Neon Postgres
@@ -360,6 +373,14 @@ await db
   .set({ done: true })
   .where(eq(schema.tasks.id, taskId));
 ```
+
+## Cancelación de la base de datos {#cancellation}
+
+Cuando se cancela una acción, `getDb()` y `getDbExec()` impiden que se inicien nuevas sentencias ordinarias antes de que el driver las acepte. Esta protección no interrumpe una sentencia que el driver ya haya aceptado, que todavía puede completarse.
+
+Las sentencias de Drizzle que esperan en una cola de transacción vuelven a comprobarse después de adquirirla, por lo que no se inician si la acción se canceló durante la espera. Las transacciones fallan en la siguiente sentencia protegida o antes del commit. El driver puede revertir una transacción cuyo callback falla, pero la cancelación no garantiza deshacer el trabajo ya confirmado. La limpieza necesaria, incluido el rollback y la restauración del timeout, sigue ejecutándose.
+
+Estas garantías se aplican a los helpers de base de datos del framework llamados dentro de una acción. No cubren el acceso directo al driver ni el trabajo iniciado fuera del contexto de la acción. Para efectos secundarios personalizados que no sean de base de datos, usa `throwIfActionAborted(ctx)` de `@agent-native/core/action`; consulta [Contexto de ejecución](/docs/actions-run-context#cancellation).
 
 ## Delimitar Datos a Usuarios {#scoping}
 

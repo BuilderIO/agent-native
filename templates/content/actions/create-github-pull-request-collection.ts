@@ -221,6 +221,7 @@ async function bringInPullRequests({
     sync = await syncGitHubPullRequests({
       sourceId,
       budgetMs: FIRST_SYNC_BUDGET_MS,
+      trigger: "link",
     });
   } catch (error) {
     if (error instanceof ActionContractError) throw error;

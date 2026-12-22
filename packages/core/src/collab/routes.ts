@@ -30,6 +30,25 @@ function readStateVector(encoded: string): Uint8Array | null {
   }
 }
 
+/**
+ * Seeds a doc nothing has written yet, before a state read answers. True once
+ * the doc holds a seed, this one or one that got there first.
+ */
+export type CollabUnwrittenSeeder = (docId: string) => Promise<boolean>;
+
+const UNWRITTEN_DOC_STATE = Y.encodeStateAsUpdate(new Y.Doc());
+
+function isUnwrittenDocState(state: Uint8Array): boolean {
+  return (
+    state.length === UNWRITTEN_DOC_STATE.length &&
+    state.every((byte, index) => byte === UNWRITTEN_DOC_STATE[index])
+  );
+}
+
+function isEmptyStateVector(stateVector: Uint8Array): boolean {
+  return Y.decodeStateVector(stateVector).size === 0;
+}
+
 export const getCollabState = defineEventHandler(async (event: H3Event) => {
   setResponseHeader(event, "Cache-Control", "private, no-store");
   const docId = getRouterParam(event, "docId");
@@ -56,20 +75,38 @@ export const getCollabState = defineEventHandler(async (event: H3Event) => {
       activityBaseline = { status: "unavailable" };
     }
   }
-  let state: Uint8Array;
-  // Sent with a diff, so the client can check this doc holds all it has.
-  let serverStateVector: Uint8Array | null = null;
+  let clientStateVector: Uint8Array | null = null;
   if (encodedStateVector !== null) {
-    const stateVector = readStateVector(encodedStateVector);
-    if (!stateVector) {
+    clientStateVector = readStateVector(encodedStateVector);
+    if (!clientStateVector) {
       setResponseStatus(event, 400);
       return { error: "stateVector must be a base64-encoded Yjs state vector" };
     }
-    const diff = await manager.getIncUpdateWithStateVector(docId, stateVector);
-    state = diff.update;
-    serverStateVector = diff.stateVector;
-  } else {
-    state = await manager.getState(docId);
+  }
+  const readState = async (): Promise<{
+    state: Uint8Array;
+    serverStateVector: Uint8Array | null;
+  }> => {
+    if (!clientStateVector) {
+      return { state: await manager.getState(docId), serverStateVector: null };
+    }
+    const diff = await manager.getIncUpdateWithStateVector(
+      docId,
+      clientStateVector,
+    );
+    return { state: diff.update, serverStateVector: diff.stateVector };
+  };
+  let { state, serverStateVector } = await readState();
+  const seedUnwritten = event.context._collabSeedUnwritten as
+    | CollabUnwrittenSeeder
+    | undefined;
+  if (
+    seedUnwritten &&
+    isUnwrittenDocState(state) &&
+    (!clientStateVector || isEmptyStateVector(clientStateVector)) &&
+    (await seedUnwritten(docId))
+  ) {
+    ({ state, serverStateVector } = await readState());
   }
   return {
     docId,

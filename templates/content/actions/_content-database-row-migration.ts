@@ -8,6 +8,8 @@ import { schema } from "../server/db/index.js";
 import { syncAnalyticsChartCitations } from "../server/lib/analytics-chart-citations.js";
 import { documentAttributionActor } from "../server/lib/document-attribution.js";
 import { lockLegacyBodyWrites } from "../server/lib/document-body-revision.js";
+import { assertInteractiveHtmlBlocks } from "../server/lib/interactive-html-blocks.js";
+import { syncPageLinks } from "../server/lib/page-links.js";
 import { syncPrivateMediaReferences } from "../server/lib/private-media-references.js";
 import { assertNoNewlySharedVideoIds } from "../server/lib/video-block-ids.js";
 import {
@@ -25,6 +27,7 @@ import {
   assertAgentsMayEditPagesText,
   type CallProvenance,
 } from "./_document-agent-lock.js";
+import { assertLocalFolderAllowsPagesEdit } from "./_document-source.js";
 
 const propertyType = z.enum(["text", "url", "date", "multi_select"]);
 export const MAX_MIGRATION_ROWS = 250;
@@ -228,7 +231,7 @@ export async function snapshotMigration(tx: any, databaseId: string) {
 export function validatePlan(
   plan: MigrationPlan,
   snapshot: Awaited<ReturnType<typeof snapshotMigration>>,
-  options: { checkTimestamps?: boolean } = {},
+  options: { checkTimestamps?: boolean; ctx?: CallProvenance | undefined } = {},
 ) {
   if (
     plan.databaseId !== snapshot.database.id ||
@@ -324,6 +327,11 @@ export function validatePlan(
     )
       throw new Error(`Stale row ${row.documentId}.`);
     assertNoNewlySharedVideoIds(persisted.document.content, row.content);
+    assertInteractiveHtmlBlocks(
+      options.ctx,
+      persisted.document.content,
+      row.content,
+    );
     if (
       duplicate(row.propertyValues.map((v) => v.propertyId)) ||
       duplicate(row.protectedPropertyValues.map((v) => v.propertyId))
@@ -570,6 +578,10 @@ export async function applyMigration(
     plan.rows.map((row) => row.documentId),
     ctx,
   );
+  await assertLocalFolderAllowsPagesEdit(
+    tx,
+    plan.rows.map((row) => row.documentId),
+  );
   for (const row of plan.rows) {
     const updated = await tx
       .update(schema.documents)
@@ -592,6 +604,11 @@ export async function applyMigration(
       userEmail: documentAttributionActor(),
     });
     await syncAnalyticsChartCitations(tx, {
+      documentId: row.documentId,
+      before: priorBodies.get(row.documentId),
+      after: row.content,
+    });
+    await syncPageLinks(tx, {
       documentId: row.documentId,
       before: priorBodies.get(row.documentId),
       after: row.content,

@@ -4,7 +4,10 @@ import path from "node:path";
 
 import ts from "typescript";
 
-import { requireAddedLines } from "./changed-lines.mjs";
+import {
+  GUARD_EXIT_COULD_NOT_RUN,
+  requireAddedLines,
+} from "./changed-lines.mjs";
 
 export function requireSourceChanges(
   root: string,
@@ -40,6 +43,38 @@ export function isHandwrittenSource(relativeFile: string): boolean {
     ) &&
     !/\.(?:generated|gen|min)\.[cm]?[jt]sx?$/.test(name)
   );
+}
+
+export const MIN_OPT_OUT_REASON_LENGTH = 10;
+
+const TEST_FILE = /\.(?:spec|test)\.[cm]?[jt]sx?$/;
+export const BUILD_OUTPUT_PATH =
+  /(?:^|\/)(?:node_modules|dist|build|coverage|\.output|\.generated)\//;
+
+export function hasTestFileSuffix(relPath: string): boolean {
+  return TEST_FILE.test(relPath) && !BUILD_OUTPUT_PATH.test(relPath);
+}
+
+export function scriptKind(file: string): ts.ScriptKind {
+  if (/\.[cm]?tsx$/.test(file)) return ts.ScriptKind.TSX;
+  if (/\.[cm]?ts$/.test(file)) return ts.ScriptKind.TS;
+  if (/\.jsx$/.test(file)) return ts.ScriptKind.JSX;
+  return ts.ScriptKind.JS;
+}
+
+export function readGuardSource(
+  guard: string,
+  absPath: string,
+  rel: string,
+): string {
+  try {
+    return readFileSync(absPath, "utf8");
+  } catch (error) {
+    console.error(
+      `${guard}: could not read ${rel}: ${(error as Error).message}`,
+    );
+    process.exit(GUARD_EXIT_COULD_NOT_RUN);
+  }
 }
 
 export function isTestSource(file: string): boolean {

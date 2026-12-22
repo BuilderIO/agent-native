@@ -26,6 +26,9 @@ vi.mock("../server/db/index.js", () => ({
     }),
   }),
 }));
+vi.mock("../server/lib/design-file-order.js", () => ({
+  readDesignFilesInEditorOrder: async () => mocks.dbRows(),
+}));
 vi.mock("../server/lib/design-export.js", () => ({
   buildStandaloneHtml: () => "<html></html>",
   buildSvgForeignObject: () => "<svg></svg>",

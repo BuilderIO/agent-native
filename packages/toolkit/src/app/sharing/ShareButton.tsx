@@ -72,8 +72,8 @@ import type {
   Ref,
   UIEvent as ReactUIEvent,
 } from "react";
-import { toast } from "sonner";
 
+import { toast } from "../shared/toast.js";
 import { AccessRequestsSection } from "./AccessRequestsSection.js";
 import {
   agentLinkExpiresAt,
@@ -286,6 +286,7 @@ type OrgMemberSearch = ShareButtonOrgMemberSearch;
 type Share = ShareButtonShare;
 
 const STAGED_EMAIL = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
+const USER_SHARE_PRINCIPAL = /^[^\s@]+@[^\s@]+$/;
 const BUTTON_BASE =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0";
 const SHARE_SECTION_LABEL = "text-xs font-medium text-muted-foreground";
@@ -674,10 +675,11 @@ export function ShareButton(props: ShareButtonProps) {
       <PopoverContent
         align="end"
         sideOffset={6}
+        aria-label={triggerLabel}
         {...(props.popoverProps ?? {})}
         data-agent-native-share-overlay=""
         className={cn(
-          "z-[2000] max-h-[var(--radix-popover-content-available-height)] w-[384px] max-w-[calc(100vw-1rem)] overflow-y-auto rounded-lg p-4 shadow-lg",
+          "z-[2000] max-h-[var(--radix-popover-content-available-height)] w-[384px] max-w-[calc(100vw-1rem)] overflow-y-auto rounded-lg p-3 shadow-lg sm:p-4",
           SHARE_POPOVER_SURFACE,
           props.popoverClassName,
         )}
@@ -1380,14 +1382,17 @@ export function SharePeopleInvite({
     groupSuggestions,
     agentSuggestions,
     selectGroup,
+    selectedGroup,
     selectedAgent,
     selectAgent,
     handleAdd,
     data,
   } = controller;
-  const hasInvitees = stagedInvites
-    ? staged.length > 0
-    : inviteEmail.trim().length > 0;
+  const canAddTyped =
+    selectedGroup !== null ||
+    selectedAgent !== null ||
+    USER_SHARE_PRINCIPAL.test(inviteEmail.trim());
+  const hasInvitees = stagedInvites ? staged.length > 0 : canAddTyped;
   const stage = (email: string) => {
     const next = email.trim().toLowerCase();
     if (!STAGED_EMAIL.test(next)) return false;
@@ -1410,7 +1415,7 @@ export function SharePeopleInvite({
     <>
       {canManage ? (
         <div className="space-y-2">
-          <div className="flex items-start gap-1.5">
+          <div className="flex flex-wrap items-start gap-1.5">
             <MemberAutocomplete
               value={inviteEmail}
               open={suggestionsOpen && !basicSharingOnly}
@@ -1433,16 +1438,17 @@ export function SharePeopleInvite({
                 if (shareError) setShareError(null);
               }}
               onSubmit={() => {
-                if (!stagedInvites || !stage(inviteEmail)) handleAdd();
+                if (stagedInvites && stage(inviteEmail)) return;
+                if (canAddTyped) handleAdd();
               }}
               leading={
                 staged.length > 0
                   ? staged.map((email) => (
                       <span
                         key={email}
-                        className="inline-flex shrink-0 items-center gap-1 rounded bg-muted px-1.5 py-0.5 text-xs text-foreground"
+                        className="inline-flex min-w-0 max-w-full items-center gap-1 rounded bg-muted px-1.5 py-0.5 text-xs text-foreground"
                       >
-                        {email}
+                        <span className="min-w-0 break-all">{email}</span>
                         <button
                           type="button"
                           aria-label={t("agentChat.share.removeInvitee", {
@@ -1454,7 +1460,7 @@ export function SharePeopleInvite({
                               previous.filter((value) => value !== email),
                             )
                           }
-                          className="text-muted-foreground hover:text-foreground"
+                          className="shrink-0 text-muted-foreground hover:text-foreground"
                         >
                           <IconX size={12} aria-hidden />
                         </button>
@@ -1512,7 +1518,7 @@ export function SharePeopleInvite({
               type="button"
               onClick={() => (stagedInvites ? shareStaged() : handleAdd())}
               disabled={!hasInvitees}
-              className="shrink-0"
+              className="ms-auto shrink-0"
             >
               {stagedInvites
                 ? t("agentChat.share.share", { defaultValue: "Share" })
@@ -2116,11 +2122,13 @@ function MemberAutocomplete({
   };
 
   return (
-    <div className="min-w-0 flex-1">
+    <div className="contents">
       <div
         className={cn(
-          "flex min-w-0 flex-1 items-center overflow-hidden rounded-md border border-input bg-card focus-within:ring-1 focus-within:ring-ring",
-          leading ? "min-h-9 flex-wrap gap-1 ps-1.5" : "h-9",
+          "flex min-w-0 flex-[1_1_20rem] items-center overflow-hidden rounded-md border border-input bg-card focus-within:ring-1 focus-within:ring-ring",
+          leading
+            ? "min-h-9 flex-wrap gap-1 ps-1.5"
+            : "h-9 max-[359px]:h-auto max-[359px]:min-h-9 max-[359px]:flex-wrap",
         )}
       >
         {leading}
@@ -2152,7 +2160,10 @@ function MemberAutocomplete({
           }}
           onKeyDown={handleKeyDown}
           autoComplete="off"
-          className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+          className={cn(
+            "h-full min-w-0 flex-1 bg-transparent px-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none max-[359px]:h-9 max-[359px]:basis-full",
+            leading && "h-8 min-w-32 basis-32 max-w-full",
+          )}
         />
         {search.isLoading ? (
           <IconLoader2
@@ -2167,7 +2178,7 @@ function MemberAutocomplete({
       {listOpen ? (
         <div
           className={cn(
-            "mt-1 rounded-md border p-1 shadow-lg",
+            "order-last min-w-0 basis-full rounded-md border p-1 shadow-lg",
             SHARE_POPOVER_SURFACE,
           )}
         >

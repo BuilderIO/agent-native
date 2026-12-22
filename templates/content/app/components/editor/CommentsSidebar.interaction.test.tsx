@@ -73,6 +73,17 @@ vi.mock("@/hooks/use-comments", async () => {
 vi.mock("@/hooks/use-mention-members", () => ({
   useMentionMembers: () => ({ data: [] }),
 }));
+const notify = vi.hoisted(() => vi.fn());
+vi.mock("sonner", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("sonner")>();
+  return {
+    ...actual,
+    toast: Object.assign((...args: Parameters<typeof actual.toast>) => {
+      notify(...args);
+      return actual.toast(...args);
+    }, actual.toast),
+  };
+});
 vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/client/hooks")>()),
   useAvatarUrl: () => null,
@@ -97,12 +108,19 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useFormatters: () => ({
     formatDate: (date: Date | string) => new Date(date).toISOString(),
   }),
-  useT: () => (key: string, params?: { count?: number; name?: string }) =>
-    key === "comments.proposalEditCount"
-      ? `${key}:${params?.count}`
-      : key === "comments.aiAttribution"
-        ? `${key}:${params?.name}`
-        : key,
+  useT:
+    () =>
+    (
+      key: string,
+      params?: { count?: number; name?: string; old?: string; new?: string },
+    ) =>
+      key === "comments.proposalEditCount"
+        ? `${key}:${params?.count}`
+        : key === "comments.aiAttribution"
+          ? `${key}:${params?.name}`
+          : key === "comments.suggestionReplaceWith"
+            ? `${key}: “${params?.old}” → “${params?.new}”`
+            : key,
 }));
 vi.mock("@agent-native/toolkit/app/review", async (importOriginal) => ({
   ...(await importOriginal<
@@ -389,6 +407,19 @@ describe("comment review interactions", () => {
       ).not.toBeNull();
     },
   );
+  it("keeps the title an agent gave its proposal", () => {
+    render(null, [], "inline", {
+      suggestions: ["one", "two"].map((id) => ({
+        ...proposalSuggestion(id),
+        actorKind: "agent" as const,
+      })),
+    });
+    expect(
+      container.querySelector(
+        "[data-suggestion-proposal='proposal'] > button[aria-expanded]",
+      )?.textContent,
+    ).toContain("Suggest edits");
+  });
   it("keeps an expanded proposal open and counts the edits left after its first is accepted", () => {
     const members = ["one", "two", "three"].map((id) => proposalSuggestion(id));
     const header = () =>
@@ -397,7 +428,9 @@ describe("comment review interactions", () => {
       );
     render(null, [], "inline", { suggestions: members });
     expect(header()?.getAttribute("aria-expanded")).toBe("false");
-    expect(header()?.textContent).toContain("comments.proposalEditCount:3");
+    expect(header()?.textContent).toBe(
+      "comments.suggestionscomments.proposalEditCount:3",
+    );
     act(() => header()!.click());
     expect(header()?.getAttribute("aria-expanded")).toBe("true");
 
@@ -442,8 +475,13 @@ describe("comment review interactions", () => {
   });
   describe("review units", () => {
     const source = "Teh team will recieve the files.";
-    const piece = (id: string, reviewUnit: string, find: string) => {
-      const from = source.indexOf(find);
+    const piece = (
+      id: string,
+      reviewUnit: string,
+      find: string,
+      text = source,
+    ) => {
+      const from = text.indexOf(find);
       return {
         ...proposalSuggestion(id),
         metadata: { reviewUnit },
@@ -451,9 +489,9 @@ describe("comment review interactions", () => {
           {
             id: `operation-${id}`,
             kind: "replace_text",
-            before: { markdown: source, changedText: find },
+            before: { markdown: text, changedText: find },
             after: {
-              markdown: source.replace(find, find.toUpperCase()),
+              markdown: text.replace(find, find.toUpperCase()),
               changedText: find.toUpperCase(),
             },
             anchor: { from, to: from + find.length },
@@ -584,6 +622,120 @@ describe("comment review interactions", () => {
       );
     });
 
+    it("hands focus on to the card past a proposal decided from the keyboard", () => {
+      const onDecideSuggestionProposal = vi.fn();
+      const members = [
+        piece("one", "k:0", "Teh"),
+        piece("two", "k:1", "recieve"),
+      ];
+      const lone = {
+        ...piece("three", "k:2", "files"),
+        proposalId: null,
+      } as ResourceSuggestion;
+      const options = { onDecideSuggestionProposal };
+      render(null, [], "history", {
+        ...options,
+        suggestions: [...members, lone],
+      });
+      const acceptAll = container.querySelector<HTMLButtonElement>(
+        "[data-suggestion-proposal-decision='accepted']",
+      );
+      if (!acceptAll) throw new Error("The proposal has no Accept all");
+      acceptAll.focus();
+      act(() => {
+        acceptAll.dispatchEvent(
+          new MouseEvent("click", { bubbles: true, cancelable: true }),
+        );
+      });
+      expect(onDecideSuggestionProposal).toHaveBeenCalledWith(
+        "proposal",
+        "accepted",
+        members,
+      );
+
+      render(null, [], "history", { ...options, suggestions: [lone] });
+      expect(container.querySelector("[data-suggestion-proposal]")).toBeNull();
+      const next = container.querySelector(
+        "[data-suggestion-id='three'] [data-thread-card]",
+      );
+      expect(next).not.toBeNull();
+      expect(document.activeElement).toBe(next);
+    });
+
+    it("finds the decided card again when deciding a proposal's first rebuilds the group", () => {
+      const onDecideSuggestionProposal = vi.fn();
+      const one = piece("one", "k:0", "Teh");
+      const two = piece("two", "k:1", "recieve");
+      const lone = {
+        ...piece("three", "k:2", "files"),
+        proposalId: null,
+      } as ResourceSuggestion;
+      const options = { onDecideSuggestionProposal, activeSuggestionId: "one" };
+      render(null, [], "inline", {
+        ...options,
+        suggestions: [one, two, lone],
+      });
+      const cardOf = (id: string) =>
+        container.querySelector(
+          `[data-suggestion-id='${id}'] [data-thread-card]`,
+        );
+      const before = cardOf("one");
+      expect(before).not.toBeNull();
+      const accept = acceptIn("one");
+      accept.focus();
+      act(() => {
+        accept.dispatchEvent(
+          new MouseEvent("click", { bubbles: true, cancelable: true }),
+        );
+      });
+
+      render(null, [], "inline", {
+        ...options,
+        suggestions: [{ ...one, status: "accepted" }, two, lone],
+      });
+      const rebuilt = cardOf("one");
+      expect(rebuilt).not.toBeNull();
+      expect(rebuilt).not.toBe(before);
+      expect(document.activeElement).toBe(rebuilt);
+    });
+
+    it("keeps focus on a proposal that stays listed after Accept all", () => {
+      const onDecideSuggestionProposal = vi.fn();
+      const members = [
+        piece("one", "k:0", "Teh"),
+        piece("two", "k:1", "recieve"),
+      ];
+      const options = { onDecideSuggestionProposal };
+      render(null, [], "history", { ...options, suggestions: members });
+      act(() => replyState.setHistoryFilters({ status: "all" }));
+      const acceptAll = container.querySelector<HTMLButtonElement>(
+        "[data-suggestion-proposal-decision='accepted']",
+      );
+      if (!acceptAll) throw new Error("The proposal has no Accept all");
+      acceptAll.focus();
+      act(() => {
+        acceptAll.dispatchEvent(
+          new MouseEvent("click", { bubbles: true, cancelable: true }),
+        );
+      });
+
+      render(null, [], "history", {
+        ...options,
+        suggestions: members.map((member) => ({
+          ...member,
+          status: "accepted" as const,
+        })),
+      });
+      expect(
+        container.querySelector("[data-suggestion-proposal-decision]"),
+      ).toBeNull();
+      const header = container.querySelector(
+        "[data-suggestion-proposal='proposal'] > button[aria-expanded]",
+      );
+      expect(header).not.toBeNull();
+      expect(document.activeElement).toBe(header);
+    });
+
     it("shows what a one-piece unit replaces, where cards would read alike", () => {
       render(null, [], "inline", {
         suggestions: [piece("one", "k:0", "Teh"), piece("two", "k:1", "files")],
@@ -592,16 +744,19 @@ describe("comment review interactions", () => {
         onDecideSuggestionProposal: vi.fn(),
       });
       const card = container.querySelector("[data-suggestion-id='one']");
-      expect(card?.textContent).toContain("comments.suggestionWith: “TEH”");
-      expect(card?.textContent).toContain("comments.suggestionReplace: “Teh”");
+      expect(card?.textContent).toContain(
+        "comments.suggestionReplaceWith: “Teh” → “TEH”",
+      );
     });
 
     it("opens a unit's card when a later piece is commented on", () => {
+      const long =
+        "Teh team that looks after the shared drive will, once the quarterly review is finished and signed off by everyone, recieve the files.";
       render(null, [], "inline", {
         suggestions: [
-          piece("one", "k:0", "Teh"),
-          piece("two", "k:0", "recieve"),
-          piece("three", "k:1", "files"),
+          piece("one", "k:0", "Teh", long),
+          piece("two", "k:0", "recieve", long),
+          piece("three", "k:1", "files", long),
         ],
         activeSuggestionId: "one",
         alignToAnchors: false,
@@ -899,7 +1054,10 @@ describe("comment review interactions", () => {
     expect(badge("one")?.textContent).toContain("Codex");
     expect(
       badge("one")?.querySelector("[aria-label]")?.getAttribute("aria-label"),
-    ).toContain("comments.aiAttribution:writer.");
+    ).toContain("comments.aiAttribution:Writer.");
+    expect(
+      container.querySelector("[data-suggestion-id='one']")?.textContent,
+    ).toContain("Writer");
     expect(badge("two")?.getAttribute("data-comment-ai-attribution")).toBe(
       "agent",
     );
@@ -1325,7 +1483,7 @@ describe("comment review interactions", () => {
       expect(document.activeElement).toBe(next);
     });
 
-    describe("Arrivals in an open card", () => {
+    describe("Scrolling a capped card", () => {
       const entry = (id: string) => {
         const root = thread("one").comments.find(
           (comment) => comment.id === "one-root",
@@ -1340,6 +1498,7 @@ describe("comment review interactions", () => {
         },
       ];
       const entryTops: Record<string, number> = { "one-root": 0 };
+      const entryHeights: Record<string, number> = {};
       const GROUP = { top: 500, bottom: 800 };
       const BODY_HEIGHT = 384;
       const DECISION_HEIGHT = 48;
@@ -1362,7 +1521,10 @@ describe("comment review interactions", () => {
             if (this.hasAttribute("data-comment-thread-body"))
               return at(0, BODY_HEIGHT);
             const entryId = this.getAttribute("data-comment-entry");
-            if (entryId) return at((entryTops[entryId] ?? 0) - scrolled);
+            if (entryId) {
+              const top = (entryTops[entryId] ?? 0) - scrolled;
+              return at(top, top + (entryHeights[entryId] ?? 0));
+            }
             if (this.hasAttribute("data-suggestion-proposal"))
               return at(GROUP.top - scrolled, GROUP.bottom - scrolled);
             if (this.hasAttribute("data-suggestion-group-decision")) {
@@ -1413,6 +1575,83 @@ describe("comment review interactions", () => {
         expect(scroller.scrollTop).toBe(
           GROUP.bottom - (BODY_HEIGHT - DECISION_HEIGHT),
         );
+      });
+
+      it("shows the newest entry whole above the reply box when the thread opens", () => {
+        entryTops.answer = 40;
+        entryTops.mention = 330;
+        entryHeights.mention = 90;
+        render(null, withEntries("answer", "mention"));
+        const newest = body().querySelector('[data-comment-entry="mention"]');
+        if (!newest) throw new Error("Thread one has no newest entry");
+        expect(newest.getBoundingClientRect().bottom).toBeGreaterThan(
+          BODY_HEIGHT,
+        );
+
+        render("one", withEntries("answer", "mention"));
+
+        expect(
+          container.querySelector('[data-thread-card="one"] .ProseMirror'),
+        ).not.toBeNull();
+        const shown = newest.getBoundingClientRect();
+        expect(shown.top).toBeGreaterThanOrEqual(0);
+        expect(shown.bottom).toBeLessThanOrEqual(BODY_HEIGHT);
+      });
+
+      it("keeps the newest entry whole as an opened card reflows, until the reader scrolls", () => {
+        const observed: Array<{
+          callback: ResizeObserverCallback;
+          targets: Element[];
+        }> = [];
+        const RealResizeObserver = globalThis.ResizeObserver;
+        globalThis.ResizeObserver = class {
+          private readonly record: (typeof observed)[number];
+          constructor(callback: ResizeObserverCallback) {
+            this.record = { callback, targets: [] };
+            observed.push(this.record);
+          }
+          observe(target: Element) {
+            this.record.targets.push(target);
+          }
+          unobserve() {}
+          disconnect() {
+            this.record.targets = [];
+          }
+        } as unknown as typeof ResizeObserver;
+        try {
+          entryTops.answer = 40;
+          entryTops.mention = 200;
+          entryHeights.mention = 90;
+          render(null, withEntries("answer", "mention"));
+          const scroller = body();
+          render("one", withEntries("answer", "mention"));
+          expect(scroller.scrollTop).toBe(0);
+          const newest = scroller.querySelector(
+            '[data-comment-entry="mention"]',
+          );
+          if (!newest) throw new Error("Thread one has no newest entry");
+          const reflow = (mentionTop: number) => {
+            entryTops.mention = mentionTop;
+            act(() => {
+              for (const { callback, targets } of observed) {
+                if (targets.includes(scroller))
+                  callback([], {} as ResizeObserver);
+              }
+            });
+          };
+
+          reflow(500);
+          const shown = newest.getBoundingClientRect();
+          expect(shown.top).toBeGreaterThanOrEqual(0);
+          expect(shown.bottom).toBeLessThanOrEqual(BODY_HEIGHT);
+
+          scroller.dispatchEvent(new WheelEvent("wheel", { bubbles: true }));
+          scroller.scrollTop = 50;
+          reflow(700);
+          expect(scroller.scrollTop).toBe(50);
+        } finally {
+          globalThis.ResizeObserver = RealResizeObserver;
+        }
       });
 
       it("leaves a reader who scrolled alone until something new arrives", () => {
@@ -1550,6 +1789,52 @@ describe("comment review interactions", () => {
     );
   });
 
+  it("opens a clicked card, unless the click ends a selection of its words", () => {
+    const onActivateThread = vi.fn();
+    render(null, [thread("one"), thread("two")], "inline", {
+      onActivateThread,
+    });
+    const card = (id: string) => {
+      const element = container.querySelector<HTMLElement>(
+        `[data-thread-card="${id}"]`,
+      );
+      if (!element) throw new Error(`No card for ${id}`);
+      return element;
+    };
+
+    getSelection()?.selectAllChildren(card("one"));
+    act(() => card("one").click());
+    getSelection()?.setBaseAndExtent(container, 0, card("one"), 1);
+    act(() => card("one").click());
+    expect(onActivateThread).not.toHaveBeenCalled();
+
+    getSelection()?.selectAllChildren(card("two"));
+    act(() => card("one").click());
+    expect(onActivateThread).toHaveBeenLastCalledWith("one");
+
+    getSelection()?.removeAllRanges();
+    act(() => card("two").click());
+    expect(onActivateThread).toHaveBeenLastCalledWith("two");
+  });
+
+  it("opens a comment on the first click on already selected words", () => {
+    const onActivateThread = vi.fn();
+    render(null, [thread("one")], "inline", { onActivateThread });
+    const card = container.querySelector<HTMLElement>(
+      '[data-thread-card="one"]',
+    );
+    if (!card) throw new Error("Missing comment card");
+
+    getSelection()?.selectAllChildren(card);
+    expect(getSelection()?.toString()).toBeTruthy();
+    act(() => {
+      card.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+      card.click();
+    });
+    expect(onActivateThread).toHaveBeenCalledWith("one");
+    getSelection()?.removeAllRanges();
+  });
+
   it("holds a suggested request's place until its suggestion loads", () => {
     const commentAi = suggestedCommentAi("suggestion-one");
 
@@ -1682,6 +1967,32 @@ describe("comment review interactions", () => {
       documentId: "fixture",
     });
     expect(replyDraft.draft.text).toBe(sent);
+    expect(notify).toHaveBeenCalledWith("comments.aiBusyInThread");
+  });
+
+  it("says AI is still working when Send to AI comes during its run", async () => {
+    const start = vi.fn();
+    actions.modelsReady = true;
+    render("one", undefined, "inline", {
+      commentAi: {
+        ...commentAiWith(start),
+        startingThreadIds: new Set(["one"]),
+      },
+    });
+    await type("one more thing");
+    act(() =>
+      replyDraft.setAiDraft({
+        mode: "suggest",
+        selection: { model: "model", engine: "engine", provider: "provider" },
+      }),
+    );
+    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+    await clickAiSend();
+
+    expect(notify).toHaveBeenCalledWith("comments.aiBusyInThread");
+    expect(actions.create).not.toHaveBeenCalled();
+    expect(start).not.toHaveBeenCalled();
+    expect(replyDraft.draft.text).toContain("one more thing");
   });
 
   it("restores the draft of a busy AI reply even when taking the reply back fails", async () => {

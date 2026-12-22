@@ -106,6 +106,21 @@ describe("resolveOverviewScreenSourceType", () => {
     ).toBe("localhost");
   });
 
+  it("holds only the running app in a fusion design", () => {
+    expect(
+      resolveOverviewScreenSourceType({ sourceType: "fusion" }, "fusion"),
+    ).toBe("fusion");
+    expect(
+      resolveOverviewScreenSourceType(
+        { content: "<main>Captured</main>" },
+        "fusion",
+      ),
+    ).toBe("inline");
+    expect(
+      resolveOverviewScreenSourceType({ sourceType: "inline" }, "fusion"),
+    ).toBe("inline");
+  });
+
   it("prefers an explicit source type over bridge metadata", () => {
     expect(
       resolveOverviewScreenSourceType({

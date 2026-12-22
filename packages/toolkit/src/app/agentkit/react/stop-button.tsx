@@ -2,7 +2,8 @@ import { hasActiveAgentRuns } from "@agent-native/agentkit";
 import { IconPlayerStopFilled } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 
-import { Tooltip } from "../../../design-system/index.js";
+import { Tooltip } from "../../../agentkit.js";
+import { IconButton } from "../../../ui/base-ui/button.js";
 import {
   useAgentKit,
   useAgentKitControl,
@@ -14,7 +15,7 @@ import {
 // renders as the send-button slot), so Stop steps down to secondary and the
 // row never shows two identical primaries. A draft hides Stop instead.
 const STOP_BESIDE_PRIMARY =
-  "[[data-agent-composer-slot=toolbar]:has([data-agent-composer-slot=send-button])_&]:bg-secondary [[data-agent-composer-slot=toolbar]:has([data-agent-composer-slot=send-button])_&]:text-secondary-foreground";
+  "[[data-agent-composer-slot=toolbar]:has([data-agent-composer-slot=send-button])_&]:bg-fill-neutral [[data-agent-composer-slot=toolbar]:has([data-agent-composer-slot=send-button])_&]:text-fg";
 
 // Stands in for the run key while a submission has no run id yet, so the
 // deferred stop stays busy across the run registering.
@@ -70,8 +71,14 @@ export function useAgentKitStopButton(options: {
     <Tooltip
       content={label}
       trigger={
-        <button
+        <IconButton
           type="button"
+          size="md"
+          style={{
+            inlineSize:
+              "var(--agentkit-composer-primary-control-size, 1.75rem)",
+            blockSize: "var(--agentkit-composer-primary-control-size, 1.75rem)",
+          }}
           onClick={(event) => {
             if (stoppingRef.current === activeRunKey) return;
             // Enter and Space fire a click with no pointer detail.
@@ -106,10 +113,10 @@ export function useAgentKitStopButton(options: {
           aria-busy={stopping || undefined}
           disabled={stopping}
           data-agent-composer-slot="stop-button"
-          className={`flex size-[var(--agentkit-composer-primary-control-size,2rem)] shrink-0 items-center justify-center rounded-[var(--agent-kit-radius-sm,0.5rem)] bg-primary text-primary-foreground transition-[opacity,background-color,color] duration-150 hover:opacity-90 disabled:cursor-default disabled:opacity-35 ${STOP_BESIDE_PRIMARY}`}
+          className={`shrink-0 ${STOP_BESIDE_PRIMARY}`}
         >
           <IconPlayerStopFilled aria-hidden="true" className="size-4" />
-        </button>
+        </IconButton>
       }
     />
   );

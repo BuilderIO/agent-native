@@ -15,6 +15,12 @@ import { z } from "zod";
 import { schema } from "../server/db/index.js";
 import "../server/db/index.js";
 import { withDesignSourceMutationTransaction } from "../server/source-workspace.js";
+import {
+  readTokenStore,
+  tokenCssVars,
+  writeTokenStore,
+  withoutTokenKeys,
+} from "../shared/design-token-store.js";
 import { readTweakSelectionsRevision } from "../shared/resolve-tweaks.js";
 
 const errors = defineActionErrors(
@@ -28,7 +34,7 @@ function firstOrUndefined<T>(rows: T[]): T | undefined {
 
 export default defineAction({
   description:
-    "Discard pending design edits without applying them to source: reset tweak selections to tweakSourceBaseline and clear the exact visual-edit handoff revision and publisherId. Read get-visual-edit-pending first and pass its tweakSelectionsRevision as expectedTweakSelectionsRevision; the action rejects a stale selection snapshot instead of discarding a newer collaborator tweak. The handoff author or design owner can clear it; a design-scoped browser capability can clear only the handoff published by that same browser session. Clearing another publisher's handoff requires owner access. A frontend-only local-preview clear returns cleared=false and handoffPending=true when a collaborator's handoff remains; it does not discard that shared handoff or its tweaks.",
+    "Discard pending design edits without applying them to source: reset tweak selections to tweakSourceBaseline (design tokens are never reset) and clear the exact visual-edit handoff revision and publisherId. Read get-visual-edit-pending first and pass its tweakSelectionsRevision as expectedTweakSelectionsRevision; the action rejects a stale selection snapshot instead of discarding a newer collaborator tweak. The handoff author or design owner can clear it; a design-scoped browser capability can clear only the handoff published by that same browser session. Clearing another publisher's handoff requires owner access. A frontend-only local-preview clear returns cleared=false and handoffPending=true when a collaborator's handoff remains; it does not discard that shared handoff or its tweaks.",
   mcpAnnotations: {
     readOnlyHint: false,
     destructiveHint: true,
@@ -151,7 +157,7 @@ export default defineAction({
           },
         );
       }
-      const nextSelections = (baseline ?? {}) as Record<string, unknown>;
+      const tokenStore = readTokenStore(data);
 
       const pendingRows = await tx
         .select({
@@ -246,8 +252,11 @@ export default defineAction({
         };
       }
       const nextData = JSON.stringify({
-        ...data,
-        tweakSelections: nextSelections,
+        ...writeTokenStore(data, {
+          ...tokenStore,
+          baseline: tokenCssVars(tokenStore),
+        }),
+        tweakSelections: withoutTokenKeys(baseline),
         tweakSelectionsRevision: tweakSelectionsRevision + 1,
       });
       const updatedDesign = await tx

@@ -23,6 +23,41 @@ describe("applySlideContentEdits", () => {
     expect(result.applied).toEqual(["replace:object"]);
   });
 
+  it("keeps a whole text run's inline style when changing the selected box's words", async () => {
+    const content =
+      '<div data-slide-object-id="title" style="font-family: Geist"> <span data-slide-inline-style="true" style="font-family: Poppins; color: red">Old</span> </div>';
+    const result = await applySlideContentEdits(content, [
+      { objectId: "title", replace: "New &amp; improved", expectedMatches: 1 },
+    ]);
+
+    expect(result.content).toBe(content.replace("Old", "New &amp; improved"));
+  });
+
+  it.each(["", "<strong>New</strong>"])(
+    "honors an explicit replacement of inline formatting with %j",
+    async (replace) => {
+      const result = await applySlideContentEdits(
+        '<div data-slide-object-id="title"><span data-slide-inline-style="true" style="font-weight: 700">Old</span></div>',
+        [{ objectId: "title", replace }],
+      );
+      expect(result.content).toBe(
+        `<div data-slide-object-id="title">${replace}</div>`,
+      );
+    },
+  );
+
+  it.each([
+    '<span data-slide-inline-style="true" style="font-weight: 700">Old</span> title',
+    '<span data-slide-inline-style="true" data-slide-object-id="nested">Old</span>',
+    '<span data-slide-inline-style="true"><strong>Old</strong></span>',
+  ])("still replaces structured content in full: %s", async (inner) => {
+    const result = await applySlideContentEdits(
+      `<div data-slide-object-id="title">${inner}</div>`,
+      [{ objectId: "title", replace: "New" }],
+    );
+    expect(result.content).toBe('<div data-slide-object-id="title">New</div>');
+  });
+
   it("requires a unique object id for selected-object edits", async () => {
     await expect(
       applySlideContentEdits('<div data-slide-object-id="title">One</div>', [

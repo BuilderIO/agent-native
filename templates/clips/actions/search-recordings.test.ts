@@ -13,6 +13,7 @@ import {
 } from "vitest";
 
 import * as schema from "../server/db/schema.js";
+import { reviewComments } from "../server/lib/recording-comments.js";
 
 vi.mock("@agent-native/core", () => ({
   defineAction: (options: unknown) => options,
@@ -21,6 +22,11 @@ vi.mock("@agent-native/core", () => ({
 vi.mock("@agent-native/core/server", () => ({ buildDeepLink: vi.fn() }));
 vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: () => null,
+  getRequestOrgId: () => null,
+}));
+vi.mock("../server/lib/search-lanes.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../server/lib/search-lanes.js")>()),
+  indexedWordSearch: async () => ({ ready: false, reason: "index-not-ready" }),
 }));
 vi.mock("../server/db/index.js", async () => ({
   getDb: () => db,
@@ -78,16 +84,16 @@ async function seedMatch(
     updatedAt: now,
   });
   if (source === "comment")
-    await db.insert(schema.recordingComments).values({
+    await db.insert(reviewComments).values({
       id: "comment-" + id,
-      organizationId: "fake-workspace",
-      recordingId: id,
-      threadId: "thread-" + id,
+      resourceType: "recording",
+      resourceId: id,
+      threadId: "comment-" + id,
+      status: "open",
+      anchorJson: JSON.stringify({ videoTimestampMs: 1000 }),
       authorEmail: "owner@example.test",
-      content: "Fake needle discussion " + id,
-      videoTimestampMs: 1000,
+      body: "Fake needle discussion " + id,
       createdAt: now,
-      updatedAt: now,
     });
   if (source === "transcript")
     await db.insert(schema.recordingTranscripts).values({
@@ -100,19 +106,25 @@ async function seedMatch(
       updatedAt: now,
     });
 }
+it("searches without opening an app view in chat", () => {
+  expect((action as { mcpApp?: unknown }).mcpApp).toEqual({
+    compactCatalog: true,
+  });
+});
+
 describe("recording search with PostgreSQL queries", () => {
   beforeAll(async () => {
     db = drizzle(client, { schema });
     for (const table of [
       schema.recordings,
       schema.recordingTranscripts,
-      schema.recordingComments,
+      reviewComments,
     ])
       await createQueryTable(table);
     vi.spyOn(Date, "now").mockReturnValue(Date.parse(now));
   });
   beforeEach(async () => {
-    await db.delete(schema.recordingComments);
+    await db.delete(reviewComments);
     await db.delete(schema.recordingTranscripts);
     await db.delete(schema.recordings);
   });

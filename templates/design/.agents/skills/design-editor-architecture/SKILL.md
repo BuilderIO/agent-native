@@ -21,7 +21,7 @@ component.
 
 The component is split three ways. `app/pages/DesignEditor.tsx` is a short
 shell that calls 21 `useEditor*` hooks in a fixed order and returns
-`renderDesignEditorView(...)`. The hooks (`design-editor/domains/use-editor-*.ts`)
+`useDesignEditorView(...)`. The hooks (`design-editor/domains/use-editor-*.ts`)
 hold the state declarations, effects, and the `useCallback` wrappers that
 gather arguments. `design-editor/design-editor-view.tsx` lays out the page and
 calls the render functions in `design-editor/view/` (menus, sidebars, canvas
@@ -58,7 +58,7 @@ gather arguments.
 | Lock / hide a layer                       | `commands/toggle-layer-locked.ts`, `commands/toggle-layer-hidden.ts`                                                                     |
 | Export                                    | `commands/render-png-blob.ts`, `download-pdf.ts`, `download-svg.ts`, `copy-as-figma-svg.ts`                                              |
 | Save / persistence                        | `commands/save-file-content.ts`, `commands/apply-file-content-update.ts`                                                                 |
-| Breakpoints                               | `responsive-breakpoints` skill; `derive/design-breakpoints.ts`                                                                           |
+| Width previews                            | `responsive-layout` skill; `derive/design-breakpoints.ts`                                                                                |
 | Canvas speed, memory, previews vs editors | `design-editor-performance` skill; `multi-screen/culling.ts`                                                                             |
 
 A `screen-` prefix means the command is addressed by an explicit `screenId`

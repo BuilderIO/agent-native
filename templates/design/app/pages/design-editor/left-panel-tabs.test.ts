@@ -4,6 +4,7 @@ import {
   agentPanelAvailable,
   DEFAULT_DESIGN_LEFT_PANEL,
   isLeftPanelTab,
+  leftPanelTabs,
   nextDesignLeftPanel,
   showsLeftPanelTabs,
   visibleLeftPanel,
@@ -52,6 +53,18 @@ describe("left panel tabs", () => {
   it("lets a request made in Interact set the tab Design returns to", () => {
     expect(nextDesignLeftPanel("interact", "agent", "file")).toBe("file");
     expect(nextDesignLeftPanel("edit", "file", "agent")).toBe("agent");
+  });
+
+  it("drops the Agent tab when a host chat owns the pane", () => {
+    expect(leftPanelTabs(false)).toEqual(["agent", "file", "library"]);
+    expect(leftPanelTabs(true)).toEqual(["file", "library"]);
+    expect(visibleLeftPanel("edit", "agent", true, true)).toBe("file");
+    expect(visibleLeftPanel("interact", "library", true, true)).toBe("file");
+    expect(visibleLeftPanel("edit", "library", true, true)).toBe("library");
+    expect(nextDesignLeftPanel("edit", "file", "agent", true)).toBe("file");
+    expect(nextDesignLeftPanel("edit", "file", "library", true)).toBe(
+      "library",
+    );
   });
 
   it("accepts only the three tab ids from the tab row", () => {

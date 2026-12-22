@@ -1,0 +1,355 @@
+diff --git a/packages/core/src/app/routes/presenter.tsx b/packages/core/src/app/routes/presenter.tsx
+index 1722b75..5eba18b 100644
+--- a/packages/core/src/app/routes/presenter.tsx
++++ b/packages/core/src/app/routes/presenter.tsx
+@@ -22,10 +22,13 @@ import {
+   useState,
+ } from 'react';
+ import { useNavigate, useParams } from 'react-router-dom';
+-import { buttonVariants } from '@/components/ui/button';
++import { Button, buttonVariants } from '@/components/ui/button';
+ import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
++import { Input } from '@/components/ui/input';
++import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+ import { hasModifier, isBackwardKey, isForwardKey, isTypingTarget } from '@/lib/keys';
++import { getEffectivePagePlan } from '@/lib/local-store';
+ import { useDocumentTitle } from '@/lib/use-document-title';
+ import { format, useLocale } from '@/lib/use-locale';
+ import { useNow } from '@/lib/use-now';
+@@ -55,6 +58,7 @@ export function Presenter() {
+   const { slideId = '' } = useParams();
+   const { slide, error } = useSlideModule(slideId);
+   useDocumentTitle(slide?.meta?.title);
++  const [targets, setTargets] = useState(() => readTargets(slideId));
+ 
+   // Presenter view is a passive mirror of the projection window. It only
+   // tracks the index it last heard about; navigation buttons send commands
+@@ -93,6 +97,7 @@ export function Presenter() {
+   const prevSlideIdRef = useRef(slideId);
+   if (prevSlideIdRef.current !== slideId) {
+     prevSlideIdRef.current = slideId;
++    setTargets(readTargets(slideId));
+     if (state) setLocalStart(state.startedAt);
+     setLocalPageTimes(createPageTimes(Date.now()));
+     setState(null);
+@@ -194,6 +199,13 @@ export function Presenter() {
+   const total = pages.length;
+   const index = Math.max(0, Math.min(total - 1, state?.index ?? 0));
+   const note = slide.notes?.[index];
++  const plan = getEffectivePagePlan(slideId, total);
++  const pageKey = plan[index]?.pageKey ?? `src-${index}`;
++  const durations = plan.map(
++    (page) =>
++      targets[page.pageKey] ??
++      (page.kind === 'source' ? pageBudget(slide.durations, page.sourceIndex) : undefined),
++  );
+   const blackout = state?.blackout ?? null;
+   const startedAt = ownStart ?? state?.startedAt ?? localStart;
+   const pageTimes = state?.pageTimes ?? localPageTimes;
+@@ -263,7 +275,7 @@ export function Presenter() {
+         onSwitchDeck={switchDeck}
+         scheduleDelta={
+           slide.durations && (
+-            <ScheduleDelta pageTimes={pageTimes} durations={slide.durations} index={index} />
++            <ScheduleDelta pageTimes={pageTimes} durations={durations} index={index} />
+           )
+         }
+       />
+@@ -274,11 +286,10 @@ export function Presenter() {
+       >
+         <div className="presenter-columns flex min-h-full flex-col gap-4 lg:grid lg:h-full lg:grid-rows-[minmax(0,1fr)] lg:gap-5">
+           <div className="flex min-h-0 flex-col gap-4">
+-            <NowShowing
+-              pageTimes={pageTimes}
+-              index={index}
+-              budget={pageBudget(slide.durations, index)}
+-              showBudget={slide.durations !== undefined}
++            <section
++              aria-label={t.presenter.nowShowing}
++              className="relative w-full shrink-0 overflow-hidden rounded-[8px] bg-black shadow-[0_20px_50px_-24px_oklch(0_0_0/0.9)] ring-1 ring-white/10"
++              style={{ aspectRatio: `${CANVAS_WIDTH}/${CANVAS_HEIGHT}` }}
+             >
+               <SlideCanvas flat design={slide.design}>
+                 <SlidePageProvider index={index} total={total}>
+@@ -299,10 +310,25 @@ export function Presenter() {
+                   {blackout === 'black' ? t.presenter.blackScreen : t.presenter.whiteScreen}
+                 </div>
+               )}
+-            </NowShowing>
++            </section>
+ 
+             <div className="presenter-row grid shrink-0 gap-4 sm:grid-cols-[minmax(0,1fr)_30%]">
+               <PresenterConsole
++                timing={
++                  <SlideTime
++                    key={pageKey}
++                    pageTimes={pageTimes}
++                    index={index}
++                    budget={pageBudget(durations, index)}
++                    onSave={(seconds) => {
++                      const next = { ...targets };
++                      if (seconds === undefined) delete next[pageKey];
++                      else next[pageKey] = seconds;
++                      localStorage.setItem(targetKey(slideId), JSON.stringify(next));
++                      setTargets(next);
++                    }}
++                  />
++                }
+                 index={index}
+                 total={total}
+                 stepIndex={stepIndex}
+@@ -360,80 +386,138 @@ export function Presenter() {
+   );
+ }
+ 
+-// The canvas arrives as `children` so the once-a-second tick re-renders only
+-// this frame's chrome, not the slide preview inside it.
+-function NowShowing({
++function targetKey(slideId: string) {
++  return `open-slide:rehearsal:${slideId}`;
++}
++
++function readTargets(slideId: string): Record<string, number> {
++  try {
++    const saved: Record<string, number> = JSON.parse(
++      localStorage.getItem(targetKey(slideId)) ?? '{}',
++    );
++    return Object.fromEntries(
++      Object.entries(saved).filter(
++        ([, seconds]) =>
++          typeof seconds === 'number' && Number.isSafeInteger(seconds) && seconds > 0,
++      ),
++    );
++  } catch {
++    return {};
++  }
++}
++
++function shortTime(seconds: number) {
++  return formatClock(seconds).replace(/^0(?=\d:)/, '');
++}
++
++const timingLabels = {
++  en: {
++    setTarget: 'Set target',
++    targetSeconds: 'Slide target (seconds)',
++    saveError: 'Could not save the target.',
++  },
++  es: {
++    setTarget: 'Fijar objetivo',
++    targetSeconds: 'Objetivo (segundos)',
++    saveError: 'No se pudo guardar el objetivo.',
++  },
++  ja: {
++    setTarget: '目標を設定',
++    targetSeconds: '目標時間（秒）',
++    saveError: '目標を保存できませんでした。',
++  },
++  'zh-CN': {
++    setTarget: '设置目标',
++    targetSeconds: '目标时间（秒）',
++    saveError: '无法保存目标时间。',
++  },
++  'zh-TW': {
++    setTarget: '設定目標',
++    targetSeconds: '目標時間（秒）',
++    saveError: '無法儲存目標時間。',
++  },
++};
++
++function SlideTime({
+   pageTimes,
+   index,
+   budget,
+-  showBudget,
+-  children,
++  onSave,
+ }: {
+   pageTimes: PageTimes;
+   index: number;
+   budget: number | undefined;
+-  showBudget: boolean;
+-  children: ReactNode;
++  onSave: (seconds?: number) => void;
+ }) {
+   const t = useLocale();
+-  const now = useNow(showBudget);
+-  const elapsed = Math.floor(pageElapsedMs(pageTimes, index, now) / 1000);
++  const labels = timingLabels[t.id];
++  const elapsed = Math.floor(pageElapsedMs(pageTimes, index, useNow()) / 1000);
+   const over = budget !== undefined && elapsed > budget;
+-  const pct = budget ? Math.min(1, elapsed / budget) : 0;
++  const [open, setOpen] = useState(false);
++  const [failed, setFailed] = useState(false);
++  function save(seconds?: number) {
++    try {
++      onSave(seconds);
++      setOpen(false);
++    } catch {
++      setFailed(true);
++    }
++  }
+   return (
+-    <>
+-      <section
+-        aria-label={t.presenter.nowShowing}
+-        className={cn(
+-          'relative w-full shrink-0 overflow-hidden rounded-[8px] bg-black shadow-[0_20px_50px_-24px_oklch(0_0_0/0.9)]',
+-          over ? 'ring-2 ring-destructive' : 'ring-1 ring-white/10',
+-        )}
+-        style={{ aspectRatio: `${CANVAS_WIDTH}/${CANVAS_HEIGHT}` }}
+-      >
+-        {children}
+-      </section>
+-      {showBudget && (
+-        <div className="flex h-5 shrink-0 items-center gap-3">
+-          <span className="eyebrow">{t.presenter.slideTime}</span>
+-          {budget !== undefined && (
+-            <div
+-              role="progressbar"
+-              aria-label={t.presenter.slideTime}
+-              aria-valuemin={0}
+-              aria-valuemax={budget}
+-              aria-valuenow={Math.min(budget, elapsed)}
+-              className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/10"
+-            >
+-              <div
+-                key={index}
+-                className={cn(
+-                  'h-full w-full origin-left motion-safe:transition-transform motion-safe:duration-1000 motion-safe:ease-linear',
+-                  over ? 'bg-destructive' : 'bg-foreground/60',
+-                )}
+-                style={{ transform: `scaleX(${pct})` }}
+-              />
+-            </div>
+-          )}
+-          <span
+-            className={cn(
+-              'ml-auto font-mono text-[12px] tabular-nums',
+-              over ? 'text-destructive' : 'text-muted-foreground',
+-            )}
+-          >
+-            {formatClock(elapsed)}
+-            {budget !== undefined && ` / ${formatClock(budget)}`}
+-          </span>
+-          {over && budget !== undefined && (
+-            <span
+-              title={format(t.presenter.overBudget, { time: formatClock(elapsed - budget) })}
+-              className="rounded-[3px] border border-destructive/40 bg-destructive/15 px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-destructive"
+-            >
+-              +{formatClock(elapsed - budget)}
++    <Popover
++      open={open}
++      onOpenChange={(value) => {
++        setOpen(value);
++        setFailed(false);
++      }}
++    >
++      <PopoverTrigger className="slide-time flex flex-col items-start gap-1 self-start rounded-md hover:bg-white/5">
++        <span className="eyebrow">{t.presenter.slideTime}</span>
++        <span className={cn(READOUT, 'gap-2')}>
++          <span className={cn(over && 'text-amber-300')}>{shortTime(elapsed)}</span>
++          <span className="text-foreground/40">/</span>
++          {budget === undefined ? (
++            <span className="text-sm tracking-normal text-muted-foreground">
++              {labels.setTarget}
+             </span>
++          ) : (
++            <span className="text-muted-foreground">{shortTime(budget)}</span>
+           )}
+-        </div>
+-      )}
+-    </>
++          <ChevronDown className="size-4 text-muted-foreground" />
++        </span>
++      </PopoverTrigger>
++      <PopoverContent align="end" className="dark">
++        <form
++          className="grid gap-3"
++          onSubmit={(event) => {
++            event.preventDefault();
++            save(Number(new FormData(event.currentTarget).get('seconds')));
++          }}
++        >
++          <label htmlFor="slide-target" className="grid gap-2 text-sm">
++            {labels.targetSeconds}
++            <Input
++              type="number"
++              name="seconds"
++              id="slide-target"
++              min={1}
++              max={86400}
++              required
++              defaultValue={budget}
++            />
++          </label>
++          {failed && <span role="alert">{labels.saveError}</span>}
++          <div className="flex justify-end gap-2">
++            <Button type="button" variant="ghost" size="sm" onClick={() => save()}>
++              {t.presenter.reset}
++            </Button>
++            <Button type="submit" size="sm">
++              {t.common.save}
++            </Button>
++          </div>
++        </form>
++      </PopoverContent>
++    </Popover>
+   );
+ }
+ 
+@@ -679,6 +763,7 @@ const READOUT =
+   'nums flex h-[1em] items-center font-heading text-[clamp(26px,8cqw,44px)] leading-none font-medium tracking-[-0.03em]';
+ 
+ function PresenterConsole({
++  timing,
+   index,
+   total,
+   stepIndex,
+@@ -696,6 +781,7 @@ function PresenterConsole({
+   onTogglePause,
+   onResetTimer,
+ }: {
++  timing: ReactNode;
+   index: number;
+   total: number;
+   stepIndex: number;
+@@ -751,6 +837,7 @@ function PresenterConsole({
+         <SlideCounter total={total} current={index} onJump={onJump} />
+       </div>
+ 
++      {timing}
+       <div className="flex flex-col gap-3">
+         <DeckProgress
+           total={total}
+diff --git a/packages/core/src/app/styles.css b/packages/core/src/app/styles.css
+index 58f1b1e..f8732d1 100644
+--- a/packages/core/src/app/styles.css
++++ b/packages/core/src/app/styles.css
+@@ -429,7 +429,7 @@ html[data-translucent] body {
+   .presenter-columns {
+     --notes-min: clamp(300px, 30cqw, 480px);
+     --fit-preview: calc((100cqh - 38px) * var(--slide-ar) / 1.3);
+-    --fit-console: calc((100cqh - 176px) * var(--slide-ar));
++    --fit-console: calc((100cqh - 204px) * var(--slide-ar));
+     grid-template-columns:
+       min(calc(100cqw - 20px - var(--notes-min)), var(--fit-preview), var(--fit-console))
+       minmax(0, 1fr);
+@@ -443,6 +443,16 @@ html[data-translucent] body {
+   .presenter-next {
+     width: min(45cqw, 100cqw - 16px - 288px, (100cqh - 22px) * var(--slide-ar));
+   }
++  @container (max-height: 231px) {
++    .slide-time {
++      flex-direction: row;
++      align-items: center;
++      gap: 8px;
++    }
++    .slide-time > :last-child {
++      font-size: 18px;
++    }
++  }
+   @container (max-width: 439px) {
+     .presenter-next {
+       display: none;

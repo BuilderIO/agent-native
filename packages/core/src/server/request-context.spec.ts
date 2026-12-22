@@ -7,6 +7,7 @@ import {
   getRequestOrgId,
   getRequestBuilderStorageCredentialOrgId,
   getRequestTimezone,
+  getRequestLocale,
   getRequestContext,
   getCredentialContext,
   hasRequestContext,
@@ -183,6 +184,21 @@ describe("server/request-context", () => {
             expect(getRequestContext()?.identitySessionToken).toBeUndefined();
           }),
       );
+    });
+  });
+
+  describe("getRequestLocale", () => {
+    it("returns the locale the requesting UI resolved", () => {
+      return runWithRequestContext({ locale: "de-DE" }, () => {
+        expect(getRequestLocale()).toBe("de-DE");
+      });
+    });
+
+    it("is undefined outside a request or without a locale", () => {
+      expect(getRequestLocale()).toBeUndefined();
+      return runWithRequestContext({ userEmail: "alice@example.com" }, () => {
+        expect(getRequestLocale()).toBeUndefined();
+      });
     });
   });
 

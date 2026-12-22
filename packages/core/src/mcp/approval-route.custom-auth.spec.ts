@@ -107,7 +107,7 @@ const getSession = vi.fn(async (event: H3Event) =>
 );
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await ensureApprovalTable();
 });
 

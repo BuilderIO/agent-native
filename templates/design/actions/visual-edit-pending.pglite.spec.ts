@@ -691,6 +691,49 @@ describe("visual-edit handoff records", () => {
     });
   });
 
+  it("keeps every design token when it discards tweaks, in new and older data", async () => {
+    for (const [designId, tokenData] of [
+      [
+        "design_clear_keeps_tokens",
+        {
+          tokens: {
+            items: { "--color-gray-950": { value: "#0a0a0a", type: "color" } },
+            order: ["--color-gray-950"],
+            imports: [],
+            baseline: { "--color-gray-950": "#000000" },
+          },
+        },
+      ],
+      [
+        "design_clear_keeps_legacy_tokens",
+        {
+          tweakSelections: { "--color-gray-950": "#0a0a0a" },
+          tokenTypes: { "--color-gray-950": "color" },
+        },
+      ],
+    ] as const) {
+      await getDbExec().execute({
+        sql: `INSERT INTO designs (id, title, data, owner_email, visibility)
+              VALUES ($1, 'Clear edits', $2, 'owner@example.com', 'private')`,
+        args: [designId, JSON.stringify(tokenData)],
+      });
+      accessState.role = "owner";
+
+      await expect(clearPendingEdits({ designId })).resolves.toMatchObject({
+        cleared: true,
+        resetTweakSelections: true,
+      });
+
+      const data = await readDesignData(designId);
+      expect(data.tokens.items["--color-gray-950"]).toMatchObject({
+        value: "#0a0a0a",
+        type: "color",
+      });
+      expect(data.tweakSelections).toEqual({});
+      expect(data.tokens.baseline["--color-gray-950"]).toBe("#0a0a0a");
+    }
+  });
+
   it("refuses to clear tweak selections newer than the handoff snapshot", async () => {
     const designId = "design_clear_tweak_revision_conflict";
     await seedDesign(designId, { accent: "#00dff6" });

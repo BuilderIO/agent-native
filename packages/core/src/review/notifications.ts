@@ -10,6 +10,7 @@ import {
   renderEmail,
 } from "../server/email-template.js";
 import { sendEmail } from "../server/email.js";
+import { getUserSetting } from "../settings/user-settings.js";
 import { filterRecipientsByResourceAccess } from "../sharing/recipients.js";
 import { commentExcerpt } from "./plain-text.js";
 import {
@@ -28,6 +29,45 @@ import {
 import type { ReviewComment } from "./types.js";
 
 export const REVIEW_NOTIFICATION_PREFS_KEY = "activity-notification-prefs";
+
+/** What a person gets emailed about on comments, stored as `commentNotifications` in their prefs. */
+export const REVIEW_COMMENT_NOTIFICATION_MODES = [
+  "all",
+  "mentions",
+  "none",
+] as const;
+export type ReviewCommentNotificationMode =
+  (typeof REVIEW_COMMENT_NOTIFICATION_MODES)[number];
+
+export function parseReviewCommentNotificationMode(
+  value: unknown,
+): ReviewCommentNotificationMode {
+  return (
+    REVIEW_COMMENT_NOTIFICATION_MODES.find((mode) => mode === value) ?? "all"
+  );
+}
+
+async function filterByCommentNotificationMode(
+  emails: string[],
+  preferenceKey: string,
+  { mentioned, isReply }: { mentioned: Set<string>; isReply: boolean },
+): Promise<string[]> {
+  const kept = await Promise.all(
+    emails.map(async (email) => {
+      const normalized = email.trim().toLowerCase();
+      const prefs = await getUserSetting(normalized, preferenceKey);
+      const mode = parseReviewCommentNotificationMode(
+        prefs?.commentNotifications,
+      );
+      if (mode === "none") return null;
+      if (mode === "mentions" && !isReply && !mentioned.has(normalized)) {
+        return null;
+      }
+      return email;
+    }),
+  );
+  return kept.filter((email): email is string => email !== null);
+}
 
 const LOG_LABEL = "[review] comment notification";
 
@@ -69,9 +109,10 @@ export type ReviewNotificationResult = ActivityNotificationResult;
 
 export async function notifyReviewComment(
   comment: ReviewComment,
-): Promise<ReviewNotificationResult> {
+): Promise<ReviewNotificationResult | null> {
+  const send = getReviewableResource(comment.resourceType)?.email?.send;
   return runActivityNotification(LOG_LABEL, () =>
-    deliverReviewCommentEmails(comment),
+    send ? send(comment) : deliverReviewCommentEmails(comment),
   );
 }
 
@@ -80,6 +121,11 @@ export async function notifyReviewCommentWithReceipt(
 ): Promise<ReviewNotificationResult | null> {
   try {
     if (await reviewCommentNotificationCompleted(comment.id)) return null;
+    if (getReviewableResource(comment.resourceType)?.email?.send) {
+      return (await markReviewCommentNotificationCompleted(comment.id))
+        ? await notifyReviewComment(comment)
+        : null;
+    }
     const result = await runActivityNotification(LOG_LABEL, () =>
       deliverReviewCommentEmails(comment, true),
     );
@@ -136,14 +182,19 @@ async function deliverReviewCommentEmails(
   const url = await resourceUrl(comment);
   const title = await resourceTitle(comment);
   const emailSettings = getReviewableResource(comment.resourceType)?.email;
+  const preferenceKey =
+    emailSettings?.preferenceKey ?? REVIEW_NOTIFICATION_PREFS_KEY;
+  const unmuted = isReply
+    ? await filterUnmutedReviewThreadRecipients(comment.threadId, allowed)
+    : allowed;
 
   return notifyActivity({
-    candidates: isReply
-      ? await filterUnmutedReviewThreadRecipients(comment.threadId, allowed)
-      : allowed,
+    candidates: await filterByCommentNotificationMode(unmuted, preferenceKey, {
+      mentioned,
+      isReply,
+    }),
     actorEmail: comment.authorEmail,
-    preferenceKey:
-      emailSettings?.preferenceKey ?? REVIEW_NOTIFICATION_PREFS_KEY,
+    preferenceKey,
     logLabel: LOG_LABEL,
     send: async (to) => {
       const wasMentioned = mentioned.has(to);

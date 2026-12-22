@@ -104,8 +104,10 @@ export function releaseStaleBodyLock() {
  * by Dialog and AlertDialog.
  */
 export function useDialogCloseCleanup(isOpen: boolean) {
+  const hasOpened = React.useRef(false);
   React.useEffect(() => {
     if (isOpen) {
+      hasOpened.current = true;
       // Most callers close a dialog by unmounting it (`{open ? <Dialog .../> :
       // null}`), so the guard has to be the unmount itself, not a later render
       // with open=false. Neither path may cancel these: the menu's cleanup is
@@ -119,6 +121,7 @@ export function useDialogCloseCleanup(isOpen: boolean) {
         }
       };
     }
+    if (!hasOpened.current) return undefined;
     // The unlock order depends on exit animations, so check again after them
     // rather than once: the dialog's own cleanup, then the menu's.
     for (const delay of [0, 150, 600]) {

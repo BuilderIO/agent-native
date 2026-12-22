@@ -1,6 +1,13 @@
 export * from "./config.js";
 
 export {
+  getHostChat,
+  isEmbeddedInHostChat,
+  submitToHostChat,
+  useHostChat,
+} from "./client/host-chat.js";
+
+export {
   addContextToAgentChat,
   appendAgentChatContextToMessage,
   clearAgentChatContext,
@@ -122,6 +129,8 @@ export {
   type ActionMcpAppPermissions,
   type ActionMcpAppResourceConfig,
   type ActionMcpAppResourceMeta,
+  type ActionMcpAppResultView,
+  type ActionMcpAppResultViewRead,
 } from "./action.js";
 export { isAgentCaller, isOutsideAgentCall } from "./action-caller.js";
 export {
@@ -181,7 +190,9 @@ export {
 export {
   embedApp,
   MCP_APP_REQUEST_ORIGIN_CSP_SOURCE,
+  type EmbedAppDisplay,
   type EmbedAppOptions,
+  type EmbedResultViewOptions,
 } from "./mcp/embed-app.js";
 export {
   embedRoute,

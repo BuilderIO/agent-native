@@ -25,7 +25,7 @@ Auth is powered by **Better Auth** with account-first design. Every new user cre
 | **`AUTH_SKIP_EMAIL_VERIFICATION=1`** | QA/preview escape hatch for password-fallback accounts. Signup skips email verification and does not send the signup verification email. Local dev/test skips verification by default; set `AUTH_SKIP_EMAIL_VERIFICATION=0` only when testing verification itself. It does not change magic-link delivery. Give test accounts a test-identity address, such as `an-e2e-probe-you@example.com` or one containing `+qa-test-bot-` (the rule is `isTestIdentityEmail` in `packages/core/src/shared/qa-test-email.ts`), so they stay out of metrics. Test identities still get sign-in, verification, password-reset, and org-invitation mail, but no share notices or other app email. |
 | **`auth.requireEmailVerification`** | Declares the password-signup verification policy for any environment, production included, via `defineAppConfig({ auth: { requireEmailVerification: false } })` or `AUTH_REQUIRE_EMAIL_VERIFICATION=0`. A declared value outranks `AUTH_SKIP_EMAIL_VERIFICATION` and the per-environment default. `false` accepts an unverified address as a login credential; `true` with no email provider disables password signup instead of stranding accounts on a verification nobody can deliver. |
 | **`AUTH_MAGIC_LINK=0`** | Force the email/password fallback even when outbound email is ready. |
-| **`AUTH_DISABLED=true`** | Skip login/signup entirely — every request runs as `dev@local.test`. For local dev, cloud previews, and internal demos only; not for production with real users. |
+| **`AUTH_DISABLED=true`** | Skip login/signup entirely — every request runs as `dev@local.test`. Only for local development on a loopback (`localhost`) server. Never set it on a hosted or cloud preview, demo, or production deployment: anyone who can reach the server gets full access. Hosted previews use real sign-in (`AUTH_SKIP_EMAIL_VERIFICATION=1` removes the email wait for QA). |
 | **`ACCESS_TOKEN` / `ACCESS_TOKENS`** | Static bearer fallback for MCP/connect clients that cannot use OAuth. Not browser auth and never a token login page.         |
 | **Custom**                | Pass your own `getSession` to `autoMountAuth(app, { getSession })`.                                                                     |
 
@@ -118,14 +118,18 @@ settings or `PUT /_agent-native/org/auth-provider` with `{ provider: "google" }`
 Enabling it revokes current Better Auth and legacy sessions; password signup,
 password login, and non-Google social sessions are rejected for that org.
 
-Agents manage membership through two core actions in the `orgAdministration`
-tool group. `list-organization-members` reads members, and pending invitations for
-owners and admins. `invite-organization-member` sends one member invitation through the
+Agents manage membership through core actions in the `orgAdministration`
+tool group. `list-organization-members` reads members, and pending invitations
+(with ids) for owners and admins. `invite-organization-member` sends one member invitation through the
 same path as Settings > Members. It emails a real person, so it sets
 `needsApproval: true` with `allowPersistentApproval: false`: every call asks the
-user, and "always allow" is not offered. It cannot grant admin; owners invite
-admins from settings. Role changes, removal, and revoking an invitation have no
-agent tool. Keep it that way unless the new tool follows the same approval rule.
+user, "always allow" is not offered, and no-approvals mode does not skip it. It
+cannot grant admin; owners invite admins from settings.
+`change-organization-member-role` and
+`cancel-organization-invitation` call the same `changeOrgMemberRole` and
+`cancelOrgInvitation` functions as the Settings routes, with the same approval
+rule. Removal has no agent tool. Keep it that way unless the new tool follows
+the same approval rule.
 Actions that create, change, or revoke a credential, or change who may use an
 app or what they may do in it, follow the same rule. The gate holds on every
 surface: over HTTP only the signed-in app UI runs such a call (see the `actions`

@@ -9,7 +9,10 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { assertDesignSystemWorkflowsEnabled } from "../server/lib/design-system-workflows.js";
-import { missingDesignSystemDataFields } from "../shared/design-system-validation.js";
+import {
+  parseDesignSystemJson,
+  validatedDesignSystemData,
+} from "./_design-system-data.js";
 
 export default defineAction({
   description:
@@ -37,27 +40,12 @@ export default defineAction({
         "Free-form guidance the agent should follow whenever it generates slides using this design system (tone, voice, layout preferences, dos and don'ts).",
       ),
   }),
+  mcpTool: "search",
   run: async ({ title, description, data, assets, customInstructions }) => {
     await assertDesignSystemWorkflowsEnabled();
-    let parsedData: unknown;
-    try {
-      parsedData = JSON.parse(data);
-    } catch {
-      throw new Error("data must be a valid JSON string");
-    }
-    const missingFields = missingDesignSystemDataFields(parsedData);
-    if (missingFields.length > 0) {
-      throw new Error(
-        "data is missing required design system field(s): " +
-          missingFields.join(", "),
-      );
-    }
+    const validatedData = validatedDesignSystemData(data);
     if (assets) {
-      try {
-        JSON.parse(assets);
-      } catch {
-        throw new Error("assets must be a valid JSON string");
-      }
+      parseDesignSystemJson("assets", assets);
     }
 
     const db = getDb();
@@ -89,7 +77,7 @@ export default defineAction({
       id,
       title,
       description: description ?? null,
-      data,
+      data: validatedData,
       assets: assets ?? null,
       customInstructions: customInstructions ?? "",
       isDefault,

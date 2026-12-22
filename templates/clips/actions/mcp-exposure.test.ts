@@ -1,5 +1,9 @@
+import { readdirSync, readFileSync } from "node:fs";
+
 import type { ActionRunContext } from "@agent-native/core/action";
 import { describe, expect, it, vi } from "vitest";
+
+import { CLIPS_CONNECTOR_CATALOG } from "../server/lib/clips-connector-catalog.js";
 
 const stored = vi.hoisted(() => ({
   recording: null as Record<string, unknown> | null,
@@ -18,9 +22,6 @@ vi.mock("../server/lib/transcript-versions.js", async (importOriginal) => ({
   >()),
   hasImportedTranscript: vi.fn(
     async () => stored.recording?.transcript === "imported",
-  ),
-  hasFinishedNativeTranscript: vi.fn(
-    async () => stored.recording?.transcript === "finished",
   ),
 }));
 
@@ -128,6 +129,7 @@ const IN_APP_ONLY = [
   "remove-recording-context",
   "request-recording-context",
   "retry-recording-media-cleanup",
+  "save-browser-transcript",
   "set-embed-duration",
   "set-recording-context-window",
   "start-meeting-recording",
@@ -140,6 +142,13 @@ const IN_APP_ONLY = [
   "update-recording-context",
 ] as const;
 
+const SCRIPT_READS = [
+  "get-recording-player-data",
+  "list-recordings",
+  "search-meetings",
+  "search-recordings",
+] as const;
+
 const REDACTION = {
   id: "box-1",
   kind: "redact",
@@ -150,7 +159,6 @@ const REDACTION = {
 };
 const REDACTED = { editsJson: JSON.stringify({ overlays: [REDACTION] }) };
 const IMPORTED = { transcript: "imported" };
-const FINISHED = { transcript: "finished" };
 const EXPIRES = "2026-12-01T00:00:00.000Z";
 const LATER = "2026-12-31T00:00:00.000Z";
 const SOONER = "2026-11-25T00:00:00.000Z";
@@ -219,11 +227,6 @@ const WIDENS_ACCESS = [
     REDACTED,
   ],
   ["request-transcript", { recordingId: "rec-1", regenerate: true }, IMPORTED],
-  [
-    "save-browser-transcript",
-    { recordingId: "rec-1", fullText: "Hello", overwriteReady: true },
-    FINISHED,
-  ],
 ] as const;
 
 const KEEPS_ACCESS = [
@@ -289,16 +292,18 @@ const KEEPS_ACCESS = [
   ["request-transcript", { recordingId: "rec-1" }, IMPORTED],
   ["request-transcript", { recordingId: "rec-1", regenerate: true }, {}],
   ["request-transcript", { recordingId: "rec-1", regenerate: true }, null],
-  ["save-browser-transcript", { recordingId: "rec-1", fullText: "Hello" }, {}],
-  [
-    "save-browser-transcript",
-    { recordingId: "rec-1", fullText: "Hello", overwriteReady: true },
-    IMPORTED,
-  ],
+] as const;
+
+const CALLED_BY_DESKTOP_OVER_HTTP = [
+  "save-browser-transcript",
+  "start-meeting-recording",
+  "stop-meeting-recording",
 ] as const;
 
 type Exposure = {
   mcpTool?: boolean | "search";
+  mcpScript?: "read" | "write";
+  readOnly?: boolean;
   needsApproval?:
     | boolean
     | ((args: unknown, ctx?: ActionRunContext) => boolean | Promise<boolean>);
@@ -384,4 +389,36 @@ describe("Clips actions over MCP", () => {
   it.each(IN_APP_ONLY)("keeps %s in the app, off MCP", async (name) => {
     expect((await load(name)).mcpTool).toBe(false);
   });
+
+  it("opens only its recording, transcript and meeting-search reads to MCP scripts", () => {
+    const dir = new URL("./", import.meta.url);
+    const declared = readdirSync(dir)
+      .filter(
+        (file) => file.endsWith(".ts") && !/\.(test|spec)\.ts$/.test(file),
+      )
+      .filter((file) =>
+        /^\s*mcpScript:/m.test(readFileSync(new URL(file, dir), "utf8")),
+      )
+      .map((file) => file.slice(0, -".ts".length))
+      .sort();
+    expect(declared).toEqual([...SCRIPT_READS]);
+  });
+
+  it.each(SCRIPT_READS)(
+    "lets MCP scripts call %s, a listed read that asks for no approval",
+    async (name) => {
+      const action = await load(name);
+      expect(CLIPS_CONNECTOR_CATALOG).toContain(name);
+      expect(action.mcpScript).toBe("read");
+      expect(action.readOnly).toBe(true);
+      expect(action.needsApproval).toBeUndefined();
+    },
+  );
+
+  it.each(CALLED_BY_DESKTOP_OVER_HTTP)(
+    "never asks before %s, which Clips' desktop app calls over HTTP and can't approve",
+    async (name) => {
+      expect((await load(name)).needsApproval).toBeUndefined();
+    },
+  );
 });

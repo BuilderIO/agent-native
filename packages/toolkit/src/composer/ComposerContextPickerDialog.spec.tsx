@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
 
+import { getByRole } from "@testing-library/react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { TooltipProvider } from "../ui/tooltip.js";
+import { TooltipProvider } from "../ui/base-ui/tooltip.js";
 import {
   ComposerContextMenu,
   type ComposerContextPickerConfig,
@@ -164,7 +165,7 @@ async function choose(title: string) {
   const label = Array.from(
     dialog()!.querySelectorAll<HTMLLabelElement>("label"),
   ).find((element) => element.textContent === title)!;
-  const checkbox = document.getElementById(label.htmlFor)!;
+  const checkbox = document.getElementById(label.htmlFor) as HTMLInputElement;
   await act(async () => checkbox.click());
   return checkbox;
 }
@@ -499,16 +500,19 @@ describe("shared context URL dialog", () => {
     expect(row("Attach source").querySelector("svg")).toBeNull();
     await act(async () => row("Attach source").click());
     await tick();
-    expect(dialog()).not.toBeNull();
+    const pickerDialog = getByRole(document.body, "dialog", {
+      name: "Attach source",
+    });
     expect(
-      dialog()!
-        .querySelector('[role="radio"][value="system-a"]')
-        ?.getAttribute("aria-checked"),
+      getByRole(pickerDialog, "searchbox", { name: "Search design systems" }),
+    ).toBe(document.activeElement);
+    expect(
+      getByRole(pickerDialog, "radio", { name: "System A" }).getAttribute(
+        "aria-checked",
+      ),
     ).toBe("true");
     await act(async () =>
-      dialog()!
-        .querySelector<HTMLElement>('[role="radio"][value="system-b"]')!
-        .click(),
+      getByRole(pickerDialog, "radio", { name: "System B" }).click(),
     );
     await tick();
     expect(onSelect).toHaveBeenCalledWith(
@@ -604,7 +608,7 @@ describe("shared context URL dialog", () => {
     await browse();
     expect(button("Attach").disabled).toBe(true);
     const existing = await choose("First frame");
-    expect(existing.getAttribute("aria-checked")).toBe("true");
+    expect(existing.checked).toBe(true);
     expect(existing.hasAttribute("disabled")).toBe(true);
     await choose("Second frame");
     expect(config.presentation.onAttach).not.toHaveBeenCalled();
@@ -745,10 +749,9 @@ describe("shared context URL dialog", () => {
     await render(multiple());
     await open();
 
-    const overlay = Array.from(
-      document.querySelectorAll<HTMLElement>('[data-state="open"]'),
-    ).find((element) => element.className.includes("backdrop-blur-sm"));
-    expect(overlay?.className).toContain("bg-background/85");
+    expect(
+      document.querySelector(".dialog-backdrop[data-open]"),
+    ).not.toBeNull();
   });
   it("uses URL-only mode without a list, keeps caret navigation, and restores focus on Escape", async () => {
     const select = vi.fn().mockResolvedValue(false);

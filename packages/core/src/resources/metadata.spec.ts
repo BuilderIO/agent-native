@@ -6,9 +6,13 @@ import {
   getSkillNameFromPath,
   isSkillPath,
   isRemoteAgentPath,
+  parseFrontmatter,
+  parseFrontmatterBoolean,
   parseRemoteAgentManifest,
   parseRemoteAgentUrl,
   remoteAgentResourcePath,
+  setFrontmatterField,
+  skillFolderFromPath,
 } from "./metadata.js";
 
 describe("resource metadata", () => {
@@ -313,5 +317,105 @@ describe("resource metadata", () => {
     ).toBe("skill");
     expect(getResourceKind("agents/researcher/context/brief.md")).toBe("file");
     expect(getResourceKind("agents/researcher.md")).toBe("agent");
+  });
+
+  it("finds the folder a skill's SKILL.md stands for", () => {
+    expect(skillFolderFromPath("skills/review/SKILL.md")).toBe(
+      "skills/review/",
+    );
+    expect(skillFolderFromPath("skills/team/review/SKILL.md")).toBe(
+      "skills/team/review/",
+    );
+    expect(
+      skillFolderFromPath("agents/researcher/skills/interviews/SKILL.md"),
+    ).toBe("agents/researcher/skills/interviews/");
+    const withoutFolder = [
+      "skills/review.md",
+      "skills/SKILL.md",
+      "skills/review/SKILL.md.bak",
+      "skills/review/notes.md",
+      "trash/skills/id-1/skills/review/SKILL.md",
+      "agents/skills/review/SKILL.md",
+      "agents/a/b/skills/review/SKILL.md",
+    ];
+    expect(
+      withoutFolder.filter((path) => skillFolderFromPath(path) !== null),
+    ).toEqual([]);
+  });
+});
+
+describe("setFrontmatterField", () => {
+  const content = [
+    "---",
+    "name: release",
+    "description: Ship safely",
+    "allowed-tools:",
+    "  - Read",
+    "  - Bash(npm test *)",
+    "metadata:",
+    "  owner: docs",
+    "",
+    "user-invocable: true",
+    "---",
+    "# Body",
+    "",
+  ].join("\n");
+
+  function edit(key: string, value: string | undefined, source = content) {
+    const parsed = parseFrontmatter(source);
+    if (!parsed) throw new Error("expected frontmatter");
+    const updated = setFrontmatterField(parsed, key, value);
+    return updated.raw + updated.body;
+  }
+
+  it("changes one field and keeps lists, maps and spacing as written", () => {
+    expect(edit("user-invocable", "false")).toBe(
+      content.replace("user-invocable: true", "user-invocable: false"),
+    );
+    expect(edit("name", "release-notes")).toBe(
+      content.replace("name: release", "name: release-notes"),
+    );
+  });
+
+  it("adds a missing field before the closing fence", () => {
+    expect(edit("disable-model-invocation", "true")).toBe(
+      content.replace(
+        "user-invocable: true\n---",
+        "user-invocable: true\ndisable-model-invocation: true\n---",
+      ),
+    );
+  });
+
+  it("removes a field, list lines included", () => {
+    expect(edit("allowed-tools", undefined)).toBe(
+      content.replace("allowed-tools:\n  - Read\n  - Bash(npm test *)\n", ""),
+    );
+    expect(edit("missing", undefined)).toBe(content);
+  });
+
+  it("keeps Windows line endings", () => {
+    const crlf = "---\r\nname: a\r\nmodel: inherit\r\n---\r\nBody";
+    expect(edit("name", "b", crlf)).toBe(
+      "---\r\nname: b\r\nmodel: inherit\r\n---\r\nBody",
+    );
+  });
+
+  it("refreshes fields to match the new text", () => {
+    const parsed = parseFrontmatter(content);
+    if (!parsed) throw new Error("expected frontmatter");
+    const updated = setFrontmatterField(parsed, "user-invocable", "false");
+    expect(
+      updated.fields.find((field) => field.key === "user-invocable")?.value,
+    ).toBe("false");
+  });
+});
+
+describe("parseFrontmatterBoolean", () => {
+  it("reads the yes/no spellings Claude Code accepts", () => {
+    expect(parseFrontmatterBoolean("Yes")).toBe(true);
+    expect(parseFrontmatterBoolean("off")).toBe(false);
+    expect(parseFrontmatterBoolean("0")).toBe(false);
+    expect(parseFrontmatterBoolean(undefined)).toBeUndefined();
+    expect(parseFrontmatterBoolean("perhaps")).toBeUndefined();
   });
 });

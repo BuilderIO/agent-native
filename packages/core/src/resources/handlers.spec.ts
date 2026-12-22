@@ -13,7 +13,8 @@ const mockResourceList = vi.fn();
 const mockResourceListAccessible = vi.fn();
 const mockResourceListOrganization = vi.fn();
 const mockResourceMove = vi.fn();
-const mockResourceMoveIfCurrent = vi.fn();
+const mockResourceMoveSkillIfCurrent = vi.fn();
+const mockResourceDeleteSkillIfCurrent = vi.fn();
 const mockResourceStoredPathsTaken = vi.fn();
 const mockIsSameLocalWorkspaceFile = vi.fn();
 const mockResourceEffectiveContext = vi.fn();
@@ -25,6 +26,7 @@ const mockUploadFile = vi.fn();
 const mockCanUpdateAutomationResource = vi.fn();
 
 vi.mock("./store.js", () => ({
+  ResourcePathTakenError: class ResourcePathTakenError extends Error {},
   SHARED_OWNER: "__shared__",
   WORKSPACE_OWNER: "__workspace__",
   organizationIdFromResourceOwner: (owner: string) =>
@@ -67,10 +69,13 @@ vi.mock("./store.js", () => ({
   resourceListOrganization: (...args: any[]) =>
     mockResourceListOrganization(...args),
   resourceMove: (...args: any[]) => mockResourceMove(...args),
-  resourceMoveIfCurrent: (...args: unknown[]) =>
-    mockResourceMoveIfCurrent(...args),
+  resourceMoveSkillIfCurrent: (...args: unknown[]) =>
+    mockResourceMoveSkillIfCurrent(...args),
+  resourceDeleteSkillIfCurrent: (...args: unknown[]) =>
+    mockResourceDeleteSkillIfCurrent(...args),
   resourceStoredPathsTaken: (...args: unknown[]) =>
     mockResourceStoredPathsTaken(...args),
+  resourceStoredSpellings: async () => [],
   resourceEffectiveContext: (...args: any[]) =>
     mockResourceEffectiveContext(...args),
   ensurePersonalDefaults: (...args: any[]) =>
@@ -206,7 +211,8 @@ describe("resource handlers", () => {
     mockResourcePutIfCurrent.mockReset().mockResolvedValue(null);
     mockResourcePutIfSnapshot.mockReset().mockResolvedValue(null);
     mockResourceDeleteIfCurrent.mockResolvedValue(true);
-    mockResourceMoveIfCurrent.mockReset();
+    mockResourceMoveSkillIfCurrent.mockReset();
+    mockResourceDeleteSkillIfCurrent.mockReset();
     mockCanWriteLocalWorkspaceResourcePath.mockResolvedValue(false);
     mockIsLocalWorkspaceResourceId.mockReturnValue(false);
     mockIsLegacyOrganizationWorkspaceFile.mockReturnValue(false);
@@ -2683,27 +2689,83 @@ Legacy webhook.`,
         path: `trash/skills/${skill.id}/${skill.path}`,
       };
       mockResourceGet.mockResolvedValue(skill);
-      mockResourceMoveIfCurrent.mockResolvedValue(trashed);
+      mockResourceMoveSkillIfCurrent.mockResolvedValue(trashed);
 
       const event = { _params: { id: skill.id }, context: {} };
       await expect(
         handleDeleteResource({ ...event, _query: { trashSkill: "true" } }),
       ).resolves.toEqual({ ok: true });
-      expect(mockResourceMoveIfCurrent).toHaveBeenLastCalledWith(
+      expect(mockResourceMoveSkillIfCurrent).toHaveBeenLastCalledWith(
         skill,
         trashed.path,
+        { orgId: null },
       );
       expect(mockResourceDeleteIfCurrent).not.toHaveBeenCalled();
 
       mockResourceGet.mockResolvedValue(trashed);
-      mockResourceMoveIfCurrent.mockResolvedValue(skill);
+      mockResourceMoveSkillIfCurrent.mockResolvedValue(skill);
       await expect(
         handleUpdateResource({ ...event, _body: { restoreSkill: true } }),
       ).resolves.toEqual(withRevision(skill));
-      expect(mockResourceMoveIfCurrent).toHaveBeenLastCalledWith(
+      expect(mockResourceMoveSkillIfCurrent).toHaveBeenLastCalledWith(
         trashed,
         skill.path,
+        { orgId: null },
       );
+    });
+
+    it("refuses to restore a whole deployment's skill for one organization", async () => {
+      mockGetOrgContext.mockResolvedValue({
+        email: "test@test.com",
+        orgId: "org-1",
+        orgName: "Org One",
+        role: "admin",
+      });
+      mockResourceGet.mockResolvedValue({
+        id: "skill-1",
+        path: "trash/skills/skill-1/skills/review/SKILL.md",
+        owner: "__shared__",
+        content: "Review the current task",
+        metadata: null,
+      });
+
+      await expect(
+        handleUpdateResource({
+          _params: { id: "skill-1" },
+          _body: { restoreSkill: true },
+          context: {},
+        }),
+      ).resolves.toEqual({
+        error:
+          "This is an inherited app default, so an organization can't restore it.",
+      });
+      expect(lastStatus).toBe(403);
+      expect(mockResourceMoveSkillIfCurrent).not.toHaveBeenCalled();
+    });
+
+    it("deletes a skill with its folder only when asked to", async () => {
+      const skill = {
+        id: "skill-1",
+        path: "skills/review/SKILL.md",
+        owner: "test@test.com",
+        content: "Review the current task",
+        metadata: null,
+      };
+      mockResourceGet.mockResolvedValue(skill);
+      mockResourceDeleteSkillIfCurrent.mockResolvedValue(true);
+      const event = { _params: { id: skill.id }, context: {} };
+
+      await expect(
+        handleDeleteResource({ ...event, _query: { skillFolder: "true" } }),
+      ).resolves.toEqual({ ok: true });
+      expect(mockResourceDeleteSkillIfCurrent).toHaveBeenCalledWith(skill, {
+        orgId: null,
+      });
+      expect(mockResourceDeleteIfCurrent).not.toHaveBeenCalled();
+
+      await handleDeleteResource(event);
+      expect(mockResourceDeleteIfCurrent).toHaveBeenCalledWith(skill);
+      expect(mockResourceDeleteSkillIfCurrent).toHaveBeenCalledTimes(1);
     });
 
     it("deletes resource and returns ok", async () => {
@@ -2940,7 +3002,7 @@ Legacy webhook.`,
     it("stores text uploads in SQL", async () => {
       const resource = {
         id: "doc",
-        path: "/café/note.md",
+        path: "café/note.md",
         owner: "test@test.com",
         content: "# Note",
         mimeType: "text/markdown",
@@ -2956,7 +3018,7 @@ Legacy webhook.`,
             type: "text/markdown",
             data: Buffer.from("# Note"),
           },
-          { name: "path", data: new TextEncoder().encode("/café/note.md") },
+          { name: "path", data: new TextEncoder().encode("café/note.md") },
         ],
       });
 
@@ -2965,7 +3027,7 @@ Legacy webhook.`,
       expect(mockResourcePut).not.toHaveBeenCalled();
       expect(mockResourcePutIfAbsent).toHaveBeenCalledWith(
         "test@test.com",
-        "/café/note.md",
+        "café/note.md",
         "# Note",
         "text/markdown",
       );
@@ -3000,30 +3062,30 @@ Legacy webhook.`,
     it("uploads under the next free name instead of replacing a taken one", async () => {
       mockResourceGetByPath.mockImplementation(
         async (_owner: string, path: string) =>
-          path === "/notes.md" ? storedAt("/notes.md", "# Theirs") : null,
+          path === "notes.md" ? storedAt("notes.md", "# Theirs") : null,
       );
       mockResourcePutIfAbsent.mockImplementation(
         async (_owner: string, path: string, content: string) =>
-          path === "/notes.md" ? null : storedAt(path, content),
+          path === "notes.md" ? null : storedAt(path, content),
       );
 
       const result = await handleUploadResource(
-        textUpload("/notes.md", "# Mine"),
+        textUpload("notes.md", "# Mine"),
       );
 
       expect(lastStatus).toBe(201);
       expect(mockResourcePut).not.toHaveBeenCalled();
       expect(mockResourcePutIfAbsent).toHaveBeenLastCalledWith(
         "test@test.com",
-        "/notes-2.md",
+        "notes-2.md",
         "# Mine",
         "text/markdown",
       );
-      expect(result).toMatchObject({ path: "/notes-2.md", content: "# Mine" });
+      expect(result).toMatchObject({ path: "notes-2.md", content: "# Mine" });
     });
 
     it("takes the name after the one another upload claimed first", async () => {
-      const stored = new Map([["/notes.md", storedAt("/notes.md", "# A")]]);
+      const stored = new Map([["notes.md", storedAt("notes.md", "# A")]]);
       mockResourceGetByPath.mockImplementation(
         async (_owner: string, path: string) => stored.get(path) ?? null,
       );
@@ -3033,7 +3095,7 @@ Legacy webhook.`,
       );
       mockResourcePutIfAbsent.mockImplementation(
         async (_owner: string, path: string, content: string) => {
-          if (path === "/notes-2.md" && !stored.has(path)) {
+          if (path === "notes-2.md" && !stored.has(path)) {
             stored.set(path, storedAt(path, "# B"));
           }
           if (stored.has(path)) return null;
@@ -3043,19 +3105,19 @@ Legacy webhook.`,
         },
       );
 
-      const result = await handleUploadResource(textUpload("/notes.md", "# C"));
+      const result = await handleUploadResource(textUpload("notes.md", "# C"));
 
       expect(lastStatus).toBe(201);
-      expect(result).toMatchObject({ path: "/notes-3.md", content: "# C" });
-      expect(stored.get("/notes-2.md")).toMatchObject({ content: "# B" });
+      expect(result).toMatchObject({ path: "notes-3.md", content: "# C" });
+      expect(stored.get("notes-2.md")).toMatchObject({ content: "# B" });
     });
 
     it("counts a resent upload already stored under a numbered name as done", async () => {
-      const earlier = storedAt("/notes-3.md", "# C");
+      const earlier = storedAt("notes-3.md", "# C");
       const stored = new Map([
-        ["/notes.md", storedAt("/notes.md", "# A")],
-        ["/notes-2.md", storedAt("/notes-2.md", "# B")],
-        ["/notes-3.md", earlier],
+        ["notes.md", storedAt("notes.md", "# A")],
+        ["notes-2.md", storedAt("notes-2.md", "# B")],
+        ["notes-3.md", earlier],
       ]);
       mockResourceGetByPath.mockImplementation(
         async (_owner: string, path: string) => stored.get(path) ?? null,
@@ -3080,24 +3142,24 @@ Legacy webhook.`,
       );
       mockResourcePutIfAbsent.mockResolvedValue(null);
 
-      const result = await handleUploadResource(textUpload("/notes.md", "# C"));
+      const result = await handleUploadResource(textUpload("notes.md", "# C"));
 
       expect(lastStatus).toBe(200);
       expect(result).toEqual(withRevision(earlier));
       expect(mockResourcePutIfAbsent).toHaveBeenCalledTimes(1);
       expect(mockResourceStoredPathsTaken).toHaveBeenCalledWith(
         "test@test.com",
-        ["/notes-2.md", "/notes-3.md"],
+        ["notes-2.md", "notes-3.md"],
         { holding: { content: "# C", mimeType: "text/markdown" } },
       );
     });
 
     it("counts a resent text upload that's already there as done", async () => {
-      const existing = storedAt("/notes.md", "# Mine");
+      const existing = storedAt("notes.md", "# Mine");
       mockResourceGetByPath.mockResolvedValue(existing);
 
       const result = await handleUploadResource(
-        textUpload("/notes.md", "# Mine"),
+        textUpload("notes.md", "# Mine"),
       );
 
       expect(lastStatus).toBe(200);
@@ -3114,9 +3176,17 @@ Legacy webhook.`,
       });
       mockResourceGetByPath.mockImplementation(
         async (owner: string, path: string) =>
-          owner === "__shared__" && path === "/shared.md"
-            ? storedAt("/shared.md", "# Old", "__shared__")
+          owner === "__shared__" && path === "shared.md"
+            ? storedAt("shared.md", "# Old", "__shared__")
             : null,
+      );
+      mockResourceStoredPathsTaken.mockImplementation(
+        async (owner: string, paths: string[]) =>
+          new Set(
+            owner === "__shared__"
+              ? paths.filter((path) => path === "shared.md")
+              : [],
+          ),
       );
       mockResourcePutIfAbsent.mockImplementation(
         async (owner: string, path: string, content: string) =>
@@ -3125,7 +3195,7 @@ Legacy webhook.`,
 
       const result = await handleUploadResource({
         _multipart: [
-          ...textUpload("/shared.md", "# New")._multipart,
+          ...textUpload("shared.md", "# New")._multipart,
           { name: "shared", data: new TextEncoder().encode("true") },
         ],
       });
@@ -3134,7 +3204,7 @@ Legacy webhook.`,
       expect(mockResourcePutIfAbsent).toHaveBeenCalledTimes(1);
       expect(result).toMatchObject({
         owner: "__organization__:org-1",
-        path: "/shared-2.md",
+        path: "shared-2.md",
       });
     });
 
@@ -3145,7 +3215,7 @@ Legacy webhook.`,
         orgName: "Test",
         role: "admin",
       });
-      const legacyPaths = new Set(["/shared.md", "/shared-2.md"]);
+      const legacyPaths = new Set(["shared.md", "shared-2.md"]);
       mockResourceGetByPath.mockImplementation(
         async (owner: string, path: string) =>
           owner === "__shared__" && legacyPaths.has(path)
@@ -3167,7 +3237,7 @@ Legacy webhook.`,
 
       const result = await handleUploadResource({
         _multipart: [
-          ...textUpload("/shared.md", "# New")._multipart,
+          ...textUpload("shared.md", "# New")._multipart,
           { name: "shared", data: new TextEncoder().encode("true") },
         ],
       });
@@ -3175,7 +3245,7 @@ Legacy webhook.`,
       expect(lastStatus).toBe(201);
       expect(result).toMatchObject({
         owner: "__organization__:org-1",
-        path: "/shared-3.md",
+        path: "shared-3.md",
       });
       expect(mockResourceStoredPathsTaken).toHaveBeenCalledWith(
         "__shared__",
@@ -3190,13 +3260,13 @@ Legacy webhook.`,
       );
 
       const result = await handleUploadResource(
-        textUpload("/notes.md", "# Mine"),
+        textUpload("notes.md", "# Mine"),
       );
 
       expect(lastStatus).toBe(409);
       expect(result).toMatchObject({
         errorCode: "name_taken",
-        details: { name: "/notes.md", suggestion: "/notes-2.md" },
+        details: { name: "notes.md", suggestion: "notes-2.md" },
       });
       expect(mockResourcePut).not.toHaveBeenCalled();
     });
@@ -3226,7 +3296,7 @@ Legacy webhook.`,
       });
       const resource = {
         id: "img",
-        path: "/photo.png",
+        path: "photo.png",
         owner: "test@test.com",
         content: "https://cdn.example.test/photo.png",
         mimeType: "image/png",
@@ -3248,7 +3318,7 @@ Legacy webhook.`,
       expect(lastStatus).toBe(201);
       expect(mockResourcePutIfAbsent).toHaveBeenCalledWith(
         "test@test.com",
-        "/photo.png",
+        "photo.png",
         "https://cdn.example.test/photo.png",
         "image/png",
       );
@@ -3282,7 +3352,7 @@ Legacy webhook.`,
 
       expect(mockResourcePutIfAbsent).toHaveBeenCalledWith(
         "__organization__:org-1",
-        "/shared.md",
+        "shared.md",
         "# Shared",
         "text/markdown",
       );

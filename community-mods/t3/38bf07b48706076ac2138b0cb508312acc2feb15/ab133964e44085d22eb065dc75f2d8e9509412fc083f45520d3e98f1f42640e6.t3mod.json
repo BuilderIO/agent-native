@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "app": "t3",
+  "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+  "name": "Wider scrollbars",
+  "instructions": "Makes the app scrollbars 10px wide so they are easier to grab.",
+  "patch": "diff --git a/apps/web/src/index.css b/apps/web/src/index.css\n--- a/apps/web/src/index.css\n+++ b/apps/web/src/index.css\n@@ -96,7 +96,7 @@ html[data-mobile-composer-route-transition=\"true\"]::view-transition-old(t3-mobil\n }\n \n :root {\n-  --app-scrollbar-width: 6px;\n+  --app-scrollbar-width: 10px;\n   --appearance-contrast-base: 100%;\n   --appearance-contrast-boost: 0%;\n   --appearance-contrast-border-boost: 0%;\n"
+}

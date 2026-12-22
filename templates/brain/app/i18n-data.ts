@@ -77,6 +77,10 @@ const enUS = {
       cancel: "Cancel",
       save: "Save",
       saveFailed: "Couldn't save the change. Try again.",
+      adminOnly:
+        "Only organization owners and admins can change Brain settings.",
+      adminStatusFailed:
+        "We couldn't verify your organization role. Settings are read-only until it can be checked.",
       loadFailed: "Couldn't load Brain settings.",
       retry: "Try again",
     },
@@ -344,6 +348,8 @@ const enUS = {
     emptyTitle: "Connect Brain's first source",
     emptyDetail:
       "Add an approved Slack channel, Granola Team-space source, GitHub repo, Clips export, manual import, or signed webhook.",
+    rotationConflictDetail:
+      "The source changed. Reload the page and retry the rotation.",
     actionFailedTitle: "Source action failed",
     actionFailedDetail:
       "Check source credentials, channel allow-lists, and the latest sync error.",
@@ -986,6 +992,8 @@ const baseMessagesByLocale = {
         cancel: "取消",
         save: "保存",
         saveFailed: "无法保存更改，请重试。",
+        adminOnly: "只有组织所有者和管理员可以更改 Brain 设置。",
+        adminStatusFailed: "无法验证您的组织角色。在完成验证前，设置为只读。",
         loadFailed: "无法加载 Brain 设置。",
         retry: "重试",
       },
@@ -1201,6 +1209,10 @@ const baseMessagesByLocale = {
         cancel: "Cancelar",
         save: "Guardar",
         saveFailed: "No se pudo guardar el cambio. Inténtalo de nuevo.",
+        adminOnly:
+          "Solo los propietarios y administradores de la organización pueden cambiar la configuración de Brain.",
+        adminStatusFailed:
+          "No se pudo verificar tu rol en la organización. La configuración es de solo lectura hasta que se pueda verificar.",
         loadFailed: "No se pudo cargar la configuración de Brain.",
         retry: "Reintentar",
       },
@@ -1426,6 +1438,10 @@ const baseMessagesByLocale = {
         cancel: "Annuler",
         save: "Enregistrer",
         saveFailed: "Impossible d'enregistrer la modification. Réessayez.",
+        adminOnly:
+          "Seuls les propriétaires et administrateurs de l'organisation peuvent modifier les paramètres de Brain.",
+        adminStatusFailed:
+          "Impossible de vérifier votre rôle dans l'organisation. Les paramètres restent en lecture seule jusqu'à la vérification.",
         loadFailed: "Impossible de charger les paramètres de Brain.",
         retry: "Réessayer",
       },
@@ -1652,6 +1668,10 @@ const baseMessagesByLocale = {
         save: "Speichern",
         saveFailed:
           "Die Änderung konnte nicht gespeichert werden. Versuche es erneut.",
+        adminOnly:
+          "Nur Inhaber und Administratoren der Organisation können die Brain-Einstellungen ändern.",
+        adminStatusFailed:
+          "Deine Organisationsrolle konnte nicht überprüft werden. Die Einstellungen bleiben bis zur Überprüfung schreibgeschützt.",
         loadFailed: "Brain-Einstellungen konnten nicht geladen werden.",
         retry: "Erneut versuchen",
       },
@@ -1875,6 +1895,10 @@ const baseMessagesByLocale = {
         cancel: "キャンセル",
         save: "保存",
         saveFailed: "変更を保存できませんでした。もう一度お試しください。",
+        adminOnly:
+          "Brain の設定を変更できるのは、組織のオーナーと管理者のみです。",
+        adminStatusFailed:
+          "組織での役割を確認できませんでした。確認が完了するまで設定は読み取り専用です。",
         loadFailed: "Brain の設定を読み込めませんでした。",
         retry: "再試行",
       },
@@ -2094,6 +2118,9 @@ const baseMessagesByLocale = {
         cancel: "취소",
         save: "저장",
         saveFailed: "변경 사항을 저장하지 못했습니다. 다시 시도하세요.",
+        adminOnly: "조직 소유자와 관리자만 Brain 설정을 변경할 수 있습니다.",
+        adminStatusFailed:
+          "조직 역할을 확인할 수 없습니다. 확인될 때까지 설정은 읽기 전용입니다.",
         loadFailed: "Brain 설정을 불러오지 못했습니다.",
         retry: "다시 시도",
       },
@@ -2314,6 +2341,10 @@ const baseMessagesByLocale = {
         cancel: "Cancelar",
         save: "Salvar",
         saveFailed: "Não foi possível salvar a alteração. Tente novamente.",
+        adminOnly:
+          "Somente proprietários e administradores da organização podem alterar as configurações do Brain.",
+        adminStatusFailed:
+          "Não foi possível verificar sua função na organização. As configurações ficam somente para leitura até a verificação.",
         loadFailed: "Não foi possível carregar as configurações do Brain.",
         retry: "Tentar novamente",
       },
@@ -2537,6 +2568,9 @@ const baseMessagesByLocale = {
         cancel: "रद्द करें",
         save: "सहेजें",
         saveFailed: "बदलाव सहेजा नहीं जा सका। फिर से कोशिश करें।",
+        adminOnly: "केवल संगठन के मालिक और एडमिन Brain सेटिंग बदल सकते हैं।",
+        adminStatusFailed:
+          "आपकी संगठन भूमिका सत्यापित नहीं हो सकी। सत्यापन होने तक सेटिंग केवल पढ़ने के लिए रहेंगी।",
         loadFailed: "Brain सेटिंग्स लोड नहीं हो सकीं।",
         retry: "फिर से कोशिश करें",
       },
@@ -2755,6 +2789,9 @@ const baseMessagesByLocale = {
         cancel: "إلغاء",
         save: "حفظ",
         saveFailed: "تعذّر حفظ التغيير. حاول مرة أخرى.",
+        adminOnly: "لا يمكن تغيير إعدادات Brain إلا لمالكي المؤسسة ومسؤوليها.",
+        adminStatusFailed:
+          "تعذّر التحقق من دورك في المؤسسة. ستظل الإعدادات للقراءة فقط حتى يتم التحقق.",
         loadFailed: "تعذّر تحميل إعدادات Brain.",
         retry: "إعادة المحاولة",
       },
@@ -3113,6 +3150,8 @@ const exactEnglishDebtOverrides: Partial<
     sources: {
       actionFailedDetail:
         "تحقق من بيانات اعتماد المصدر وقوائم القنوات المسموح بها وآخر خطأ في المزامنة.",
+      rotationConflictDetail:
+        "تغيّر المصدر. أعد تحميل الصفحة ثم أعد محاولة تدوير الرمز.",
       actionFailedTitle: "فشل إجراء المصدر",
       advancedDescription:
         "تصفية المصادر والتحقق من جاهزية الاتصال وتشغيل عمليات مزامنة الصيانة عندما لا تكون قائمة المصادر العادية كافية.",
@@ -3544,6 +3583,8 @@ const exactEnglishDebtOverrides: Partial<
     sources: {
       actionFailedDetail:
         "Überprüfen Sie die Anmeldeinformationen der Quelle, die Kanalzulassungslisten und den letzten Synchronisierungsfehler.",
+      rotationConflictDetail:
+        "Die Quelle wurde geändert. Laden Sie die Seite neu und versuchen Sie die Tokenrotation erneut.",
       actionFailedTitle: "Quellaktion fehlgeschlagen",
       advancedDescription:
         "Filtern Sie Quellen, prüfen Sie die Verbindungsbereitschaft und führen Sie Wartungssynchronisierungen durch, wenn die normale Quellenliste nicht ausreicht.",
@@ -3993,6 +4034,8 @@ const exactEnglishDebtOverrides: Partial<
     sources: {
       actionFailedDetail:
         "Verifique las credenciales de origen, las listas de canales permitidos y el último error de sincronización.",
+      rotationConflictDetail:
+        "La fuente ha cambiado. Recarga la página y vuelve a intentar rotar el token.",
       actionFailedTitle: "Error en la acción de origen",
       advancedDescription:
         "Filtre fuentes, verifique la preparación de la conexión y ejecute sincronizaciones de mantenimiento cuando la lista de fuentes normal no sea suficiente.",
@@ -4439,6 +4482,8 @@ const exactEnglishDebtOverrides: Partial<
     sources: {
       actionFailedDetail:
         "Vérifiez les informations d'identification de la source, les listes d'autorisation des canaux et la dernière erreur de synchronisation.",
+      rotationConflictDetail:
+        "La source a changé. Rechargez la page et réessayez de renouveler le jeton.",
       actionFailedTitle: "L'action source a échoué",
       advancedDescription:
         "Filtrez les sources, vérifiez l'état de préparation de la connexion et exécutez des synchronisations de maintenance lorsque la liste de sources normale n'est pas suffisante.",
@@ -4867,6 +4912,8 @@ const exactEnglishDebtOverrides: Partial<
     sources: {
       actionFailedDetail:
         "स्रोत क्रेडेंशियल, चैनल अनुमति-सूचियाँ और नवीनतम सिंक त्रुटि की जाँच करें।",
+      rotationConflictDetail:
+        "स्रोत बदल गया है। पेज फिर से लोड करें और टोकन बदलने का पुनः प्रयास करें।",
       actionFailedTitle: "स्रोत कार्रवाई विफल रही",
       advancedDescription:
         "स्रोतों को फ़िल्टर करें, कनेक्शन की तैयारी की जाँच करें, और सामान्य स्रोत सूची पर्याप्त न होने पर रखरखाव सिंक चलाएँ।",
@@ -5287,6 +5334,8 @@ const exactEnglishDebtOverrides: Partial<
     sources: {
       actionFailedDetail:
         "ソース認証情報、チャネル許可リスト、最新の同期エラーを確認します。",
+      rotationConflictDetail:
+        "ソースが変更されました。ページを再読み込みし、トークンのローテーションを再試行してください。",
       actionFailedTitle: "ソースアクションが失敗しました",
       advancedDescription:
         "ソースをフィルタリングし、接続の準備状況を確認し、通常のソース リストでは不十分な場合はメンテナンス同期を実行します。",
@@ -5715,6 +5764,8 @@ const exactEnglishDebtOverrides: Partial<
     sources: {
       actionFailedDetail:
         "소스 자격 증명, 채널 허용 목록 및 최신 동기화 오류를 확인하세요.",
+      rotationConflictDetail:
+        "소스가 변경되었습니다. 페이지를 새로고침한 후 토큰 교체를 다시 시도하세요.",
       actionFailedTitle: "소스 작업 실패",
       advancedDescription:
         "소스를 필터링하고, 연결 준비 상태를 확인하고, 일반 소스 목록이 충분하지 않은 경우 유지 관리 동기화를 실행하세요.",
@@ -6148,6 +6199,8 @@ const exactEnglishDebtOverrides: Partial<
     sources: {
       actionFailedDetail:
         "Verifique as credenciais de origem, as listas de permissões de canais e o erro de sincronização mais recente.",
+      rotationConflictDetail:
+        "A fonte foi alterada. Recarregue a página e tente rotacionar o token novamente.",
       actionFailedTitle: "Falha na ação de origem",
       advancedDescription:
         "Filtre fontes, verifique a disponibilidade da conexão e execute sincronizações de manutenção quando a lista normal de fontes não for suficiente.",
@@ -6560,6 +6613,7 @@ const exactEnglishDebtOverrides: Partial<
     },
     sources: {
       actionFailedDetail: "检查源凭据、通道允许列表和最新的同步错误。",
+      rotationConflictDetail: "来源已更改。请重新加载页面，然后重试令牌轮换。",
       actionFailedTitle: "源操作失败",
       advancedDescription:
         "过滤源，检查连接准备情况，并在正常源列表不够时运行维护同步。",

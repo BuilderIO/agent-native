@@ -78,6 +78,8 @@ Mounted at `/_agent-native/notifications/*` by `core-routes-plugin`, all session
 - `POST   /notifications/read-all`
 - `DELETE /notifications/:id`
 
+To dismiss a notification, call the `archive-notification` action with an `id` from `manage-notifications` `action=list`. It archives the row, which is what the notifications menu does. `DELETE` removes the row permanently.
+
 ## UI
 
 ```tsx

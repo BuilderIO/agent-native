@@ -1,6 +1,9 @@
 const messages = {
   "settingsOrg.inviteAdminExplanation":
     "Only admins can invite others. Ask your admin for help inviting others, or have them make you an admin too.",
+  "settingsOrg.onlyAdminsCanInvite": "Only admins can invite members",
+  "settingsOrg.invitationPolicyInvalid":
+    "The saved invitation setting is invalid, so only admins can invite. Choose a setting to repair it.",
   "settingsApiKeys.approvedOrigins": "Approved origins",
   "settingsApiKeys.originsHint":
     "One exact HTTPS origin per line. Empty blocks forwarding. Local loopback HTTP is allowed.",
@@ -26,6 +29,8 @@ const messages = {
   "composer.contextLoadFailed": "Could not load context.",
   "composer.contextLinkRequired": "Enter a link.",
   "composer.submitFailed": "Could not submit. Try again.",
+  "composer.buildingDesignChanges": "Building design changes",
+  "composer.cancelSend": "Cancel",
   "composer.attachmentsRemainAfterSubmit":
     "The message was sent, but some attachments remain. Remove them before sending again.",
   "composer.addContext": "Add context",
@@ -64,6 +69,24 @@ const messages = {
   "agent.failureReason.budget": "Ran out of time",
   "agent.failureReason.response": "No usable result",
   "agent.closed": "closed",
+  "approvals.noApprovals": "No approvals",
+  "approvals.noApprovalsDescription":
+    "Run actions without asking, in this app's chat and for agents you connect from outside. Locked actions still ask, and outside agents still go through the review page where an action requires it.",
+  "approvals.actionsTitle": "Actions that can ask",
+  "approvals.actionsDescription":
+    "Choose which actions ask before they run in this app's chat. Agents you connect from outside, like Claude Code, still ask unless No approvals is on.",
+  "approvals.ask": "Ask",
+  "approvals.dontAsk": "Don't ask",
+  "approvals.someCalls": "Asks for some calls",
+  "approvals.locked": "Locked",
+  "approvals.lockedReason":
+    "The app doesn't let you turn this off. It asks whenever this action needs approval.",
+  "approvals.coveredByNoApprovals": "Not asking while No approvals is on.",
+  "approvals.saveError": "Couldn't save this choice. Try again.",
+  "approvals.loadError": "Couldn't load the actions.",
+  "approvals.retry": "Retry",
+  "approvals.empty": "No action in this app asks for approval.",
+  "approvals.askLabel": "Ask before {{action}} runs",
   "approval.alwaysAllow": "Always allow",
   "approval.alwaysAllowHint": "Approve and always allow this exact command",
   "approval.alwaysAllowAction": "Always allow this action",
@@ -133,6 +156,9 @@ const messages = {
   "observability.summaryExpired":
     "No summary has appeared yet. You can retry, but the agent may still be working.",
   "onboarding.back": "Back",
+  "onboarding.authSocialSignInLabel": "Configure social sign-in on the host",
+  "onboarding.authSocialSignInDescription":
+    "Set GOOGLE_SIGN_IN_CLIENT_ID and GOOGLE_SIGN_IN_CLIENT_SECRET, or GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET, for Google sign-in. Set GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET for GitHub sign-in.",
   "onboarding.chooseRole": "Choose your role",
   "onboarding.customizeRole": "Let’s customize this for you.",
   "onboarding.roleQuestion": "What best describes your role?",
@@ -243,6 +269,7 @@ const messages = {
     "Use Builder.io (free) or configure your own S3-compatible object storage.",
   "onboarding.fileStorage.reconnectBuilder": "Use Builder.io",
   "onboarding.fileStorage.custom": "Use custom keys",
+  "onboarding.fileStorage.setUp": "Set up storage",
   "onboarding.fileStorage.customDescription":
     "Configure an S3-compatible bucket with a stable public URL.",
   "onboarding.capability.voiceInput.label": "Voice input",
@@ -287,6 +314,13 @@ const messages = {
   "common.agent": "Agent",
   "common.you": "You",
   "agentPanel.mode": "Mode",
+  "agentPanel.hostChatFailed": "Couldn't send this to the chat. Try again.",
+  "agentPanel.hostChatDraft":
+    "This chat can't hold a draft. Type your request in the chat.",
+  "agentPanel.hostChatAttachments":
+    "This chat can't receive these attachments.",
+  "agentPanel.hostChatTextOnly":
+    "Sent the text only. This chat can't receive attachments.",
   "agentPanel.uiMode": "UI",
   "agentPanel.keyScope": "Key scope",
   "agentPanel.personalKeyScope": "Personal",
@@ -608,6 +642,9 @@ const messages = {
   "mentions.sections.connectedAgents": "Connected Agents",
   "mentions.sections.files": "Files",
   "mentions.sections.other": "Other",
+  "mentions.keyHintClose": "esc close",
+  "mentions.keyHintMove": "↑↓ move",
+  "mentions.keyHintPick": "↵ tag",
   "mentions.skills": "Skills",
   "mentions.typeToSearch": "Type to search...",
   "pastedText.characters": "{{formattedCount}} chars",
@@ -729,14 +766,18 @@ const messages = {
     "This app can't safely retry your saved prompt yet. Update the app, then try again.",
   "errorMessages.runInterrupted": "The agent stopped before finishing.",
   "errorMessages.runFailed": "The agent run failed.",
+  "errorMessages.writeOutcomeUnknown":
+    "I stopped before running a write action again because an earlier attempt may have already saved changes and I could not confirm the result. Check what was saved before retrying.",
   "errorMessages.runUnverified":
     "This chat lost track of the agent, which may still be running. Reload to see its progress.",
+  "errorMessages.credentialStoreLookupFailed":
+    "Could not read your saved connections. Reconnect the connection if the issue continues.",
   "errorMessages.runSignedOut":
     "You're signed out, so this chat can't follow the agent. Sign in again, then reload.",
   "errorMessages.malformedRequestAttachment":
     "The model rejected an attached file, so this message was never sent. Remove the attachment and retry — a PDF, a plain-text file, or a JPEG, PNG, GIF, or WebP image is read directly; other formats have to be uploaded and linked instead.",
   "errorMessages.invalidAttachment":
-    "The model provider rejected this attachment's format or size. For images, export a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported file format or paste the relevant text, then attach it again.",
+    "The model provider couldn't read this attachment. For images, use a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported format or paste the relevant text. If it's a URL, make sure it's publicly accessible and hasn't expired, then attach it again.",
   "errorMessages.noProviderConnected":
     "No LLM provider is connected. Open Settings > Agent > AI providers, then connect Builder.io or add a provider key.",
   "errorMessages.openBuilderSpaceSettings": "Open Builder space settings",
@@ -754,6 +795,10 @@ const messages = {
   "errorMessages.providerTransientRejection":
     "The AI provider temporarily refused this request. This usually clears within a minute — retry.",
   "errorMessages.startNewChat": "Start new chat",
+  "errorMessages.outOfCreditsUntil":
+    "You're out of credits until {{time}}. Messages to the agent need credits.",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "Your workspace is out of credits until {{time}}. The agent needs credits to reply.",
   "errorMessages.addCreditsInBuilder": "Add credits in Builder",
   "feedback.inaccurate": "Inaccurate",
   "feedback.keyboardHint": "{{shortcut}} Enter to send",
@@ -1278,7 +1323,7 @@ const messages = {
   "recovery.continueUnavailable":
     "This run can't be continued anymore. Send a message to keep going.",
   "errorMessages.invalidAttachmentNamed":
-    "The model provider rejected {{name}} because its format or size is unsupported. For images, export a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported format or paste the relevant text, then retry.",
+    "The model provider couldn't read {{name}}. For images, use a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported format or paste the relevant text. If it's a URL, make sure it's publicly accessible and hasn't expired, then attach it again.",
   "recovery.resendVerificationEmail": "Resend app account verification email",
   "recovery.sendingVerificationEmail": "Sending...",
   "recovery.verificationEmailRequested":
@@ -1301,6 +1346,10 @@ const messages = {
   "recovery.forking": "Forking...",
   "recovery.newChatHint":
     "If retry lands on the same error, start a new chat session and continue from what already changed.",
+  "recovery.peerEndpointBlocked": "Peer connection blocked",
+  "recovery.peerEndpointBlockedHint":
+    "Network policy blocked the peer agent’s configured address. A workspace administrator can review the connection.",
+  "recovery.timeoutHistory": "Timeout history",
   "recovery.backgroundTimeout":
     "The previous background agent run reached its time limit before finishing. The partial work was preserved; continue or retry to pick up from here.",
   "recovery.noProgress":
@@ -2860,6 +2909,7 @@ const messages = {
   "settingsShell.openNav": "Open settings menu",
   "settingsShell.page.apiKeys": "API keys",
   "settingsShell.page.appGeneral": "General",
+  "settingsShell.page.approvals": "Approvals",
   "settingsShell.page.apps": "Apps",
   "settingsShell.page.audit": "Audit log",
   "settingsShell.page.auth": "Authentication",
@@ -2952,10 +3002,6 @@ const messages = {
   "settingsResources.skills.emptyTitle": "No skills yet",
   "settingsResources.skills.orgEmpty": "No shared skills yet",
   "settingsResources.skills.add": "Add skill",
-  "settingsResources.skills.describe": "Describe it to the agent",
-  "settingsResources.skills.upload": "Upload a skill file",
-  "settingsResources.skills.describePlaceholder":
-    "A skill that reviews pull requests for security issues",
   "settingsResources.skills.personalHint": "Only you have these.",
   "settingsResources.skills.orgHint":
     "Shared with everyone at {{org}}. Your switches are just for you.",
@@ -3003,6 +3049,73 @@ const messages = {
     "Couldn't change how {{name}} starts for people.",
   "settingsResources.skills.addForMe": "Add for me",
   "settingsResources.skills.addForEveryone": "Add for everyone",
+  "settingsResources.skills.import.title": "Add a skill",
+  "settingsResources.skills.import.intro":
+    "Paste a GitHub link or a skill's text, say what you want, or drop its files.",
+  "settingsResources.skills.import.boxLabel":
+    "GitHub link, skill text or description",
+  "settingsResources.skills.import.boxPlaceholder":
+    "https://github.com/owner/repo, a SKILL.md, or what the skill should do",
+  "settingsResources.skills.import.hintGithub":
+    "Lists the skills at this link so you can pick.",
+  "settingsResources.skills.import.hintSkill":
+    "Shows the skill before it's added.",
+  "settingsResources.skills.import.hintDescription":
+    "The agent will write a skill from this description.",
+  "settingsResources.skills.import.dropHint":
+    "Drop a folder, ZIP, Claude .skill file or SKILL.md here",
+  "settingsResources.skills.import.chooseFiles": "Choose files",
+  "settingsResources.skills.import.chooseFolder": "Choose a folder",
+  "settingsResources.skills.import.cancel": "Cancel",
+  "settingsResources.skills.import.findSkills": "Find skills",
+  "settingsResources.skills.import.preview": "Preview",
+  "settingsResources.skills.import.askAgent": "Have the agent write it",
+  "settingsResources.skills.import.yourFiles": "your files",
+  "settingsResources.skills.import.pastedText": "the pasted text",
+  "settingsResources.skills.import.found_one":
+    "Found {{count}} skill in {{source}}.",
+  "settingsResources.skills.import.found_other":
+    "Found {{count}} skills in {{source}}.",
+  "settingsResources.skills.import.noneFound":
+    "No skill found in {{source}}. A skill is a folder with a SKILL.md file in it.",
+  "settingsResources.skills.import.listLabel": "Skills found",
+  "settingsResources.skills.import.files_one": "{{count}} file",
+  "settingsResources.skills.import.files_other": "{{count}} files",
+  "settingsResources.skills.import.flagsIntro":
+    "Read the flagged lines before you add. They can be harmless, but a skill can carry instructions you didn't write.",
+  "settingsResources.skills.import.flagHidden":
+    "Hidden characters in {{path}}, line {{line}}",
+  "settingsResources.skills.import.flagOverride":
+    "Text telling the agent to ignore its instructions in {{path}}, line {{line}}",
+  "settingsResources.skills.import.flagNetwork":
+    "A script that reaches the internet: {{path}}, line {{line}}",
+  "settingsResources.skills.import.skippedBinary_one":
+    "Skipped {{count}} file that isn't text.",
+  "settingsResources.skills.import.skippedBinary_other":
+    "Skipped {{count}} files that aren't text.",
+  "settingsResources.skills.import.skippedOutside_one":
+    "Skipped {{count}} file outside any skill.",
+  "settingsResources.skills.import.skippedOutside_other":
+    "Skipped {{count}} files outside any skill.",
+  "settingsResources.skills.import.back": "Back",
+  "settingsResources.skills.import.added": "Added {{name}}",
+  "settingsResources.skills.import.addedMany_one": "Added {{count}} skill",
+  "settingsResources.skills.import.addedMany_other": "Added {{count}} skills",
+  "settingsResources.skills.import.empty": "No files found there.",
+  "settingsResources.skills.import.oneZip":
+    "Add one ZIP or .skill file at a time.",
+  "settingsResources.skills.import.readFailed": "Couldn't read {{name}}.",
+  "settingsResources.skills.import.timedOut":
+    "Reading that took too long. Try again, or link to one skill's folder.",
+  "settingsResources.skills.import.tooManyFiles":
+    "That's {{files}} files, over the 300-file limit.",
+  "settingsResources.skills.import.tooLarge":
+    "These files add up to {{size}}, over the 10 MB limit.",
+  "settingsResources.skills.import.connectGithub": "Connect GitHub",
+  "settingsResources.skills.flagged_one": "{{count}} flag",
+  "settingsResources.skills.flagged_other": "{{count}} flags",
+  "settingsResources.skills.flaggedHint":
+    "Flagged when it was added. Check these lines before relying on it.",
   "settingsResources.skills.offFor_one": "Off for {{off}} of {{count}} person",
   "settingsResources.skills.offFor_other":
     "Off for {{off}} of {{count}} people",
@@ -3276,6 +3389,45 @@ const messages = {
   "settingsModel.chatgptSelectAccount": "ChatGPT account",
   "settingsModel.chatgptUsageLimit":
     "Your ChatGPT plan usage limit has been reached.",
+  "settingsModel.t3CodeTitle": "T3 Code",
+  "settingsModel.t3CodeDescription":
+    "Tag Claude Code and Codex in comments. They run on your own plans, on your computer, through T3 Code.",
+  "settingsModel.t3CodeConnect": "Connect",
+  "settingsModel.t3CodeReadOnly": "Read only",
+  "settingsModel.t3CodeCanStart": "Can start threads",
+  "settingsModel.t3CodeReadOnlyHint":
+    "Read only can't start threads. Reconnect and choose Supervised or higher so your agents can reply.",
+  "settingsModel.t3CodeNoAgents":
+    "T3 Code has no Claude Code or Codex signed in.",
+  "settingsModel.t3CodeSignInAgain":
+    "T3 asks you to sign in again on {{date}}.",
+  "settingsModel.t3CodeReconnectHint":
+    "T3 Code ended this sign-in. Reconnect to tag your agents again.",
+  "settingsModel.t3CodeUnreachable":
+    "Can't reach T3 Code. Check that it's running and T3 Connect is on for this computer.",
+  "settingsModel.t3CodeDialogTitle": "Connect T3 Code",
+  "settingsModel.t3CodeDialogDescription":
+    "Your tags go to T3 Code on your computer. Your Claude Code and Codex sign-ins stay there; this app never sees them.",
+  "settingsModel.t3CodeDialogStep1":
+    "On the computer your agents will run on, open T3 Code's Settings › Sharing & access, choose Use in another app (MCP), then Something else…, and copy the URL.",
+  "settingsModel.t3CodeDialogStep2":
+    "Paste it here. T3 Connect has to be on, so this app can reach your computer.",
+  "settingsModel.t3CodeAddressLabel": "T3 Code MCP URL",
+  "settingsModel.t3CodeAccessHint":
+    "Next, T3 Code asks what this app may do. Choose Supervised or higher so your agents can reply.",
+  "settingsModel.t3CodeContinue": "Continue to T3 Code",
+  "settingsModel.t3CodeChecking": "Checking…",
+  "settingsModel.t3CodeAddressHttp":
+    "Use the https address T3 Connect gives you. A plain http address can't finish signing in.",
+  "settingsModel.t3CodeAddressInvalid":
+    "That isn't a web address. Copy it with Copy MCP URL in T3 Code.",
+  "settingsModel.t3CodeAddressNotMcp":
+    "The address should end in /mcp. Copy it with Copy MCP URL in T3 Code.",
+  "settingsModel.t3CodeAddressUnreachable":
+    "Can't reach T3 Code at that address. Turn on T3 Connect for this computer in T3 Code, and use the address Copy MCP URL gives you.",
+  "settingsModel.t3CodeDisconnectTitle": "Disconnect T3 Code?",
+  "settingsModel.t3CodeDisconnectDescription":
+    "Claude Code and Codex leave your @ menu, and T3 Code is asked to end this sign-in. You can connect again anytime.",
   "settingsModel.checkAgain": "Check again",
   "settingsModel.checkedJustNow": "Checked just now.",
   "settingsModel.checkedOn": "Checked {{date}}.",
@@ -3552,6 +3704,7 @@ const messages = {
   "mcpApps.openInNewTab": "Open in new tab",
   "mcpApps.initFailed": "Failed to initialize MCP App.",
   "mcpApps.readOnly": "This saved MCP App is read-only.",
+  "markdown.opensInNewTab": "(opens in a new tab)",
   "iframeEmbed.blocked": "Embed blocked",
   "iframeEmbed.missingSrc": "Missing source",
   "iframeEmbed.crossOrigin": "Cross-origin URL not allowed",
@@ -3561,6 +3714,8 @@ const messages = {
   "toolCells.showEarlierLines": "Show {{count}} earlier lines",
   "toolCells.showMoreLines": "Show {{count}} more lines",
   "toolCells.partial": "Partial",
+  "toolCells.callPeer": "Call {{agent}}",
+  "toolCells.notRun": "Not run",
   "toolCells.timedOut": "Timed out",
   "toolCells.exitCode": "Exit code {{code}}",
   "toolCells.copyOutput": "Copy output",
@@ -3699,9 +3854,9 @@ const messages = {
   "composer.modelDescription.auto": "Uses the default model",
   "composer.modelDescription.claude-opus-5-5":
     "Most capable Claude model for complex work",
-  "composer.modelDescription.gpt-6-1-sol":
+  "composer.modelDescription.gpt-6-2-sol":
     "Most capable GPT model for complex reasoning",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gemini-4-carbon":
     "Most capable Gemini model for complex work",
   "composer.modelDescription.claude-sonnet-5-5":
     "Balanced speed and capability for everyday work",
@@ -3711,7 +3866,7 @@ const messages = {
     "Fastest Claude model for quick tasks",
   "composer.modelDescription.gpt-6-luna":
     "Fast, lower-cost GPT model for everyday tasks",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "Fast Gemini model for everyday tasks",
   "composer.modelDescription.gpt-5-4-mini": "Small, low-cost GPT model",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -3865,7 +4020,29 @@ const messages = {
     "Showing the last {{shown}} of {{total}} points",
   "sqlDashboard.chartPointLimitNewest":
     "Showing the newest {{shown}} of {{total}} points",
+  "sqlDashboard.waterfallTotal": "Total",
+  "sqlDashboard.subtotalLabel": "Total",
+  "sqlDashboard.waterfallSubtotal": "Subtotal",
+  "sqlDashboard.waterfallIncrease": "Increase",
+  "sqlDashboard.waterfallDecrease": "Decrease",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "Rows not drawn (non-numeric x or y): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "Rows not drawn (missing, zero or negative value): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "Rows not drawn (link to the same node): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "Rows not drawn (would close a loop): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "Rows not drawn (non-numeric value): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "Rows not drawn (no source and target columns): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Collapse description",
+  "sqlDashboard.columnConditionalFormat": "Color by value",
+  "sqlDashboard.columnConditionalFormatOff": "Off",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "Higher is better",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "Lower is better",
+  "sqlDashboard.columnConditionalFormatRules": "Custom rules",
   "sqlDashboard.columnFormat": "Format",
   "sqlDashboard.columnFormatCurrency": "Currency",
   "sqlDashboard.columnFormatDate": "Date",
@@ -3880,6 +4057,7 @@ const messages = {
   "sqlDashboard.columnShow": 'Show "{{name}}"',
   "sqlDashboard.columnShowHidden": "Show hidden columns",
   "sqlDashboard.drilldownChartPoints": "Chart points",
+  "sqlDashboard.metricShowRows": "Show the data for this number",
   "sqlDashboard.drilldownNextPage": "Next page of chart points",
   "sqlDashboard.drilldownPageRange": "Showing {{start}}–{{end}} of {{total}}",
   "sqlDashboard.drilldownPreviousPage": "Previous page of chart points",
@@ -4019,6 +4197,91 @@ const messages = {
   "filters.views.yours": "Your views",
   "filters.views.team": "Shared with everyone",
   "filters.views.menu": "Options for {{name}}",
+  "filters.menu.title": "Filter",
+  "filters.menu.where": "Where",
+  "filters.menu.either": "either",
+  "filters.menu.both": "both",
+  "filters.menu.allOf": "all of",
+  "filters.menu.wholeGroup": "for the whole group",
+  "filters.menu.everyLine": "for every line",
+  "filters.menu.joinLabel": "“{{word}}” before {{line}}. Change",
+  "filters.menu.theGroup": "the group",
+  "filters.menu.nowWord": "Now “{{word}}”",
+  "filters.menu.nowWordWhole": "Now “{{word}}” {{scope}}",
+  "filters.menu.boxEither": "Group: either is enough",
+  "filters.menu.boxAll": "Group: every line must be true",
+  "filters.menu.addFilter": "Add filter",
+  "filters.menu.addGroup": "Add group",
+  "filters.menu.addToGroup": "Add to group",
+  "filters.menu.already": "{{field}} is already a filter",
+  "filters.menu.closeLine": "Close this filter",
+  "filters.menu.removeLine": "Remove filter: {{line}}",
+  "filters.menu.removed": "Removed {{line}}",
+  "filters.menu.cleared": "Filters cleared",
+  "filters.menu.moreFor": "More for {{line}}",
+  "filters.menu.moreForGroup": "More for this group",
+  "filters.menu.turnIntoGroup": "Turn into group",
+  "filters.menu.groupWith": "Group {{line}} with",
+  "filters.menu.takeOut": "Take out of group",
+  "filters.menu.takenOut": "Taken out of the group",
+  "filters.menu.ungroup": "Ungroup",
+  "filters.menu.ungrouped": "Ungrouped",
+  "filters.menu.removeGroup": "Remove group",
+  "filters.menu.duplicated": "Duplicated",
+  "filters.menu.dragHandle": "Drag {{line}}",
+  "filters.menu.dragStart": "Picked up {{line}}",
+  "filters.menu.dragOver": "{{line}}: {{place}}",
+  "filters.menu.dragBefore": "before {{line}}",
+  "filters.menu.dragEndOfList": "at the end",
+  "filters.menu.dragEndOfGroup": "at the end of the group",
+  "filters.menu.dragEnd": "Dropped {{line}}",
+  "filters.menu.dragCancel": "Put {{line}} back",
+  "filters.menu.cantMoveThere":
+    "Groups go two deep at most, so it can't go there",
+  "filters.menu.clear": "Clear filters",
+  "filters.menu.remove": "Remove",
+  "filters.menu.duplicate": "Duplicate",
+  "filters.menu.none": "No filters.",
+  "settingsShell.appGroup.connectToYourAgent": "Connect to your agent",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Show a one-click prompt to open and drive this app from Claude, ChatGPT, Codex, Cursor, or CLI agents.",
+  "settingsShell.appGroup.googleBrokerRevoke": "Revoke",
+  "settingsShell.appGroup.googleBrokerAccount": "Choose Google account",
+  "settingsShell.appGroup.googleBrokerAllow": "Allow listing IDs",
+  "settingsShell.appGroup.googleBroker": "Cross-app Google access",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "Allow approved apps to use Google services through Dispatch.",
+  "settingsShell.appGroup.googleSuiteConnect": "Connect Google once",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Connecting Gmail or Calendar asks for both together, so the same Google account works in Mail and Calendar without a second sign-in.",
+  "googleServices.ready": "Ready",
+  "googleServices.allow": "Allow",
+  "googleServices.reconnect": "Reconnect",
+  "googleServices.retry": "Retry",
+  "googleServices.loadFailed": "Couldn't check Google access.",
+  "connectAgent.pillLabel": "Connect all your agents",
+  "connectAgent.copiedLabel": "Copied prompt",
+  "connectAgent.copyFailed": "Could not copy prompt",
+  "connectAgent.menuItem": "Connect to your agent",
+  "connectAgent.copiedToast":
+    "Prompt copied — paste into Claude, ChatGPT, Codex, or your agent",
+  "connectAgent.pillAriaLabel": "Copy prompt to connect this app to your agent",
+  "approvalsTab.askBeforeRowChanges": "Ask before agents change rows",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "Agents ask you before they change rows in a collection.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "No approvals is on, so agents don't ask.",
+  "notifications.title": "Notifications",
+  "notifications.markAllRead": "Mark all read",
+  "notifications.empty": "No notifications yet.",
+  "notifications.browserPrompt": "Get a system popup for new notifications.",
+  "notifications.enableBrowser": "Enable",
+  "notifications.dismiss": "Dismiss notification",
+  "notifications.unread_one": "{{count}} unread",
+  "notifications.unread_other": "{{count}} unread",
+  "notifications.severity.info": "Info",
+  "notifications.severity.warning": "Warning",
+  "notifications.severity.critical": "Critical",
 } as const;
 
 export default messages;

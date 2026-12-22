@@ -27,8 +27,10 @@ import {
   IconDots,
   IconFilter,
   IconInbox,
+  IconLink,
   IconArrowsMaximize,
   IconArrowsMinimize,
+  IconSparkles,
   IconTrash,
 } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -63,6 +65,10 @@ import {
   type LabelPickerAction,
   type LabelPickerRequest,
 } from "@/components/email/LabelPicker";
+import {
+  SUMMARY_KEYS,
+  ThreadSummaryCard,
+} from "@/components/email/ThreadSummaryCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Tooltip,
@@ -78,6 +84,7 @@ import {
   applyDraftSaveResult,
   useComposeState,
 } from "@/hooks/use-compose-state";
+import { useCopyEmailLink } from "@/hooks/use-copy-email-link";
 import {
   useThreadMessages,
   useArchiveEmail,
@@ -99,6 +106,7 @@ import {
   useKeyboardShortcuts,
 } from "@/hooks/use-keyboard-shortcuts";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useThreadSummaryPanel } from "@/hooks/use-thread-summary";
 import { setUndoAction, setUndoToastId, UNDO_DURATION } from "@/hooks/use-undo";
 import { emailHasFixedWidthLayout } from "@/lib/designed-email";
 import {
@@ -107,7 +115,11 @@ import {
 } from "@/lib/email-image-policy";
 import { getLabelStyle } from "@/lib/label-colors";
 import { mailLabelDisplayName } from "@/lib/label-display";
-import { mailThreadHref, mailViewHref } from "@/lib/mail-routes";
+import {
+  mailThreadHref,
+  mailViewHasThreadLinks,
+  mailViewHref,
+} from "@/lib/mail-routes";
 import { isMcpEmbedSurface } from "@/lib/mcp-embed";
 import {
   buildForwardDraft,
@@ -216,6 +228,7 @@ export function EmailThread({
   const compose = useComposeState();
   const queryClient = useQueryClient();
   const priorityFeedback = useAiPriorityFeedback();
+  const copyEmailLink = useCopyEmailLink();
 
   useEffect(() => {
     if (!threadId) return;
@@ -276,7 +289,8 @@ export function EmailThread({
       .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
   }, [accountEmail, threadId, queryClient]);
 
-  const { data: threadMessages } = useThreadMessages(threadId, accountEmail);
+  const { data: threadMessages, isFetching: threadFetching } =
+    useThreadMessages(threadId, accountEmail);
 
   const previewMessage = useMemo(() => {
     if (!threadId || !threads.length) return undefined;
@@ -357,6 +371,13 @@ export function EmailThread({
   } | null>(null);
 
   const hasFullBody = !!(email?.bodyHtml || email?.body);
+
+  const summaryPanel = useThreadSummaryPanel({
+    accountEmail: email?.accountEmail || accountEmail || "local",
+    threadId,
+    threadMessages,
+    messagesSettled: !!threadMessages && !threadFetching,
+  });
 
   const [userToggles, setUserToggles] = useState<Record<string, boolean>>({});
 
@@ -449,6 +470,12 @@ export function EmailThread({
   }, [messages.length, focusedIndex]);
   const focusedRef = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  const { open: summaryOpen, toggle: toggleSummaryPanel } = summaryPanel;
+  const toggleSummary = useCallback(() => {
+    if (!summaryOpen) scrollContainerRef.current?.scrollTo({ top: 0 });
+    toggleSummaryPanel();
+  }, [summaryOpen, toggleSummaryPanel]);
 
   const scrolledForRef = useRef<string | undefined>(undefined);
   const lastMessageRef = useRef<HTMLDivElement>(null);
@@ -1196,6 +1223,7 @@ export function EmailThread({
         key: "u",
         handler: () => email && setCurrentEmailReadState(!email.isRead),
       },
+      { key: "i", handler: toggleSummary },
     ],
     !!threadId,
   );
@@ -1476,6 +1504,27 @@ export function EmailThread({
               <div className="hidden sm:flex items-center gap-0.5 ml-auto shrink-0">
                 <ActionTooltip
                   label={
+                    summaryPanel.open
+                      ? t("mail.summary.hide")
+                      : t("mail.summary.summarize")
+                  }
+                  keys={SUMMARY_KEYS}
+                >
+                  <button
+                    type="button"
+                    onClick={toggleSummary}
+                    aria-pressed={summaryPanel.open}
+                    aria-label={t("mail.summary.summarize")}
+                    className={cn(
+                      "flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-accent transition-colors",
+                      summaryPanel.open && "bg-accent text-foreground",
+                    )}
+                  >
+                    <IconSparkles className="h-4 w-4" />
+                  </button>
+                </ActionTooltip>
+                <ActionTooltip
+                  label={
                     isAiFiltered
                       ? t("mail.aiFilter.keepButton")
                       : t("mail.aiFilter.filterButton")
@@ -1559,6 +1608,23 @@ export function EmailThread({
                       className="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
                     >
                       <IconTrash className="h-4 w-4" />
+                    </button>
+                  </ActionTooltip>
+                )}
+                {threadId && mailViewHasThreadLinks(view) && (
+                  <ActionTooltip label={t("mail.actions.copyLink")}>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void copyEmailLink(
+                          threadId,
+                          email.accountEmail ?? accountEmail,
+                        )
+                      }
+                      aria-label={t("mail.actions.copyLink")}
+                      className="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+                    >
+                      <IconLink className="h-4 w-4" />
                     </button>
                   </ActionTooltip>
                 )}
@@ -1689,6 +1755,15 @@ export function EmailThread({
         className="mail-thread-scroll flex-1 overflow-y-auto px-(--mail-thread-gutter) pb-4"
       >
         <div className="max-w-3xl mx-auto pt-1.5 space-y-1.5">
+          {summaryPanel.open && (
+            <ThreadSummaryCard
+              summary={summaryPanel.summary}
+              pending={summaryPanel.pending}
+              error={summaryPanel.error}
+              onHide={summaryPanel.toggle}
+              onRetry={summaryPanel.retry}
+            />
+          )}
           {!hasFullBody && messages.length > 0 && (
             <ThreadMessageSkeleton compact />
           )}
@@ -2268,6 +2343,7 @@ export const ExpandedMessageCard = forwardRef<
         {email.bodyHtml ? (
           <HtmlEmailBody
             html={email.bodyHtml}
+            messageId={attachmentNamesOnly ? undefined : email.id}
             senderEmail={email.from.email}
             searchTerm={searchTerm}
             activeLocalIdx={activeLocalIdx}
@@ -3007,7 +3083,10 @@ function isSafeEmailUrl(value: string, kind: "link" | "image"): boolean {
   }
 }
 
-function sanitizeEmailHtml(html: string): SanitizedEmailHtml {
+function sanitizeEmailHtml(
+  html: string,
+  messageId?: string,
+): SanitizedEmailHtml {
   const parser = new DOMParser();
   const doc = parser.parseFromString(html, "text/html");
 
@@ -3038,6 +3117,20 @@ function sanitizeEmailHtml(html: string): SanitizedEmailHtml {
         continue;
       }
       if (name === "src" && !isSafeEmailUrl(attr.value, "image")) {
+        // Gmail's CID resolver emits a relative attachment URL. Only restore
+        // that exact image route for this message, under the app's API base.
+        const attachment =
+          /^\/api\/attachments\?messageId=([^&]+)&id=[\w-]+(?:%3D){0,2}&mimeType=image%2F(?:png|jpeg|gif|webp)$/.exec(
+            attr.value,
+          );
+        if (
+          el.tagName === "IMG" &&
+          messageId &&
+          attachment?.[1] === encodeURIComponent(messageId)
+        ) {
+          el.setAttribute("src", appApiPath(attr.value));
+          continue;
+        }
         el.removeAttribute(attr.name);
         continue;
       }
@@ -3091,11 +3184,13 @@ function parsedEmailFrameDocument(iframe: HTMLIFrameElement | null) {
 
 export function HtmlEmailBody({
   html,
+  messageId,
   senderEmail,
   searchTerm,
   activeLocalIdx,
 }: {
   html: string;
+  messageId?: string;
   senderEmail?: string;
   searchTerm?: string;
   activeLocalIdx?: number | null;
@@ -3110,7 +3205,10 @@ export function HtmlEmailBody({
   } | null>(null);
   const { resolvedTheme } = useTheme();
   const isDark = getResolvedTheme(resolvedTheme) === "dark";
-  const sanitizedHtml = useMemo(() => sanitizeEmailHtml(html), [html]);
+  const sanitizedHtml = useMemo(
+    () => sanitizeEmailHtml(html, messageId),
+    [html, messageId],
+  );
   const hasDesignedBg = useMemo(() => emailHasDesignedBackground(html), [html]);
   const IFRAME_BG = hasDesignedBg || !isDark ? IFRAME_BG_LIGHT : IFRAME_BG_DARK;
   const { data: settings } = useSettings();

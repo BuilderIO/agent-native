@@ -37,6 +37,46 @@ function fromArgs({
   return { variant, color, highContrast, title, description };
 }
 
+function previewToasts(name: string, args: ToastArgs): ToastOptions[] {
+  const sample = fromArgs(args);
+  switch (name) {
+    case "Stacked":
+      return [
+        { title: "Export started", color: "info" },
+        { title: "Two files skipped", color: "warning" },
+        { title: "Export finished", color: "success" },
+      ];
+    case "Promise":
+      return [
+        {
+          title: "Published",
+          description: "The homepage is live.",
+          color: "success",
+        },
+      ];
+    case "With action":
+      return [
+        {
+          title: "Layer deleted",
+          actionProps: {
+            children: "Undo",
+            onClick: () => toast.add({ title: "Layer restored" }),
+          },
+        },
+      ];
+    case "Steps aside for focus":
+      return [{ title: "Comment posted" }];
+    case "Anchored in a canvas":
+      return [{ title: "Frame exported", description: "Saved as Cover.png." }];
+    case "Variants":
+      return [{ ...sample, variant: "solid" }];
+    case "Colors":
+      return [{ ...sample, color: "success" }];
+    default:
+      return [sample];
+  }
+}
+
 const meta = {
   title: "Components/Toast",
   component: Toaster,
@@ -56,12 +96,32 @@ const meta = {
   },
   argTypes: controls.argTypes,
   decorators: [
-    (Story, { args }) => (
-      <>
-        <Story />
-        <Toaster closeLabel={args.closeLabel} regionLabel={args.regionLabel} />
-      </>
-    ),
+    function Preview(Story, { args, name }) {
+      const { title, description, variant, color, highContrast } = args;
+      React.useEffect(() => {
+        const ids = previewToasts(name, {
+          title,
+          description,
+          variant,
+          color,
+          highContrast,
+          closeLabel: "Dismiss",
+          regionLabel: "Notifications",
+        }).map((item) => toast.add({ ...item, timeout: 0 }));
+        return () => {
+          for (const id of ids) toast.close(id);
+        };
+      }, [name, title, description, variant, color, highContrast]);
+      return (
+        <>
+          <Story />
+          <Toaster
+            closeLabel={args.closeLabel}
+            regionLabel={args.regionLabel}
+          />
+        </>
+      );
+    },
   ],
 } satisfies Meta<ToastArgs>;
 
@@ -116,8 +176,9 @@ export const Variants: Story = {
           {VARIANTS.map((variant) => (
             <Button
               key={variant}
-              variant="soft"
-              color="gray"
+              variant={variant}
+              color={args.color}
+              highContrast={highContrast}
               onClick={() =>
                 toast.add({ ...fromArgs(args), variant, highContrast })
               }

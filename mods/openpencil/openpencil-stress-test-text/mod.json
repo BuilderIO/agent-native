@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "openpencil-stress-test-text",
+  "app": "openpencil",
+  "title": "Stress test text",
+  "description": "Stretch labels by 35% to see which buttons break when the design gets translated.",
+  "summary": "Stretch labels by 35% to see which buttons break when the design gets translated.",
+  "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Select one frame and choose Text → Stress test text or press Alt+Shift+T. Compare the original with a temporary copy whose labels are 35% longer. Press Escape or toggle the command again to dismiss the copy."
+  }
+}
