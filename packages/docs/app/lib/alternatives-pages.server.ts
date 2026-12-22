@@ -338,10 +338,14 @@ export function buildAlternativesPages(
           "",
           ...(slug === "photoshop"
             ? [
-                ...reviews.map(
-                  (review) =>
-                    link(review.name, url(review.path)) + " · " + review.reason,
-                ),
+                ...reviews
+                  .filter(({ original }) => original === slug)
+                  .map(
+                    (review) =>
+                      link(review.name, url(review.path)) +
+                      " · " +
+                      review.reason,
+                  ),
                 "",
               ]
             : []),
