@@ -163,7 +163,10 @@ export function comparisonPage(
         ? "Keep the original Excalidraw file if you plan to revise the diagram. Pasting either version back into Excalidraw gave us the labels in a single text box. The boxes and arrows were only editable when we pasted into tldraw."
         : undefined,
     primaryId: primary?.id,
-    shot: choice?.artwork ?? appScreenshots(primary ?? cover.cover).at(0) ?? cover.shot,
+    shot:
+      choice?.artwork ??
+      appScreenshots(primary ?? cover.cover).at(0) ??
+      cover.shot,
     imageAlt: decision?.alt ?? (primary ?? cover.cover).name,
     hub: copy.hub,
     appsLabel: store.apps,

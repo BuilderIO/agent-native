@@ -263,7 +263,7 @@ export const onenote: GuideData = {
     {
       name: "NoteCraft",
       love: "**NoteCraft feels like the OneNote replacement some people were waiting for.** Three say so, each while reporting something that’s missing.",
-      miss: "**Trouble installing or starting NoteCraft came up most** in the bug reports we read, then fonts and formatting, then bringing in OneNote notebooks. Everything we have comes from its bug list, where people go when something breaks.",
+      miss: "**Trouble installing or starting NoteCraft came up most** in the bug reports we read, then fonts and formatting, then bringing in OneNote notebooks. These points and quotes come from its bug list, where people go when something breaks.",
       quotes: [
         {
           text: "I love the app! I've finally found an alternative to OneNote. Unfortunately, I can't really use it yet because the touch and pen support isn't working properly",
