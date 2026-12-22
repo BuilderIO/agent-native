@@ -2,6 +2,8 @@ import excelUniver from "../../scripts/store-evidence/fieldwork/office/excel-uni
 import powerpointOpenSlide from "../../scripts/store-evidence/fieldwork/office/powerpoint-open-slide.json";
 import sharedOffice from "../../scripts/store-evidence/fieldwork/office/shared.json";
 import wordCraft from "../../scripts/store-evidence/fieldwork/office/wordcraft.json";
+import { guideData } from "../components/store-site/guides/comparisons";
+import type { GuideFeedback } from "../components/store-site/guides/comparisons/types";
 import {
   communitySample,
   currentReports,
@@ -8433,7 +8435,18 @@ const reports: Partial<Record<string, Report>> = {
     ],
   },
 };
+export function ownReports(item: GuideFeedback) {
+  return { period: "", ...currentReports<Reports>({ ...item, sources: [] }) };
+}
 export function storeFieldwork(locale: string, slug?: string) {
+  const own = locale === "en-US" ? guideData(slug) : undefined;
+  if (own)
+    return {
+      grid: own.grid,
+      ...(own.trial && { trial: own.trial }),
+      ...(own.additionalTrials && { additionalTrials: own.additionalTrials }),
+      feedback: own.feedback.map(ownReports),
+    };
   const data = locale === "en-US" && slug ? reports[slug] : undefined;
   if (!data) return undefined;
   const base = evidenceUrl.replace("README.md", "fieldwork/");
