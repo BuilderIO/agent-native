@@ -3,6 +3,7 @@ import {
   isLabStateEnabled,
   useLabStates,
 } from "@agent-native/core/client/labs";
+import { ATTACHMENT_ONLY_MESSAGE } from "@agent-native/core/shared";
 import {
   preparePromptComposerAgentHandoff,
   useSendToAgentChat,
@@ -1083,7 +1084,9 @@ export function SlashCommandMenu({
       options: PromptComposerSubmitOptions,
     ) => {
       const trimmed = prompt.trim();
-      if (!trimmed) return;
+      const message =
+        trimmed || (files.length > 0 ? ATTACHMENT_ONLY_MESSAGE : "");
+      if (!message) return;
       if (!runGeneratePromptIfAllowed(suggestingRef.current, () => {})) {
         setGenerateOpen(false);
         return;
@@ -1108,7 +1111,7 @@ export function SlashCommandMenu({
           model: options.model,
           engine: options.engine,
           effort: options.effort,
-          message: trimmed,
+          message,
           context: `The user is asking you to generate content for their document (id: ${documentId}). Use the update-document action to write the generated markdown content. Do NOT use db-exec or raw SQL - use \`update-document --id ${documentId} --content "..."\` (and \`--title\` if appropriate).${content ? `\n\nCurrent document content:\n${content}` : "\n\nThe document is currently empty."}`,
           submit: true,
         });

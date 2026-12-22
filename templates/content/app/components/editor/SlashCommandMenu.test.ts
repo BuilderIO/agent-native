@@ -315,7 +315,7 @@ describe("generate command affordances", () => {
     agentChat.send.mockClear();
     agentChat.composerPrompt = ATTACHMENT_ONLY_MESSAGE;
     agentChat.composerFiles = [
-      new File(["Build a page"], "prompt.txt", { type: "text/plain" }),
+      new File(["%PDF-1.7"], "brief.pdf", { type: "application/pdf" }),
     ];
     const container = document.createElement("div");
     document.body.appendChild(container);
@@ -388,9 +388,9 @@ describe("generate command affordances", () => {
         attachments: [
           {
             type: "file",
-            name: "prompt.txt",
-            contentType: "text/plain",
-            data: "data:text/plain;base64,QnVpbGQgYSBwYWdl",
+            name: "brief.pdf",
+            contentType: "application/pdf",
+            data: "data:application/pdf;base64,JVBERi0xLjc=",
           },
         ],
         submit: true,
