@@ -25,7 +25,6 @@ const heading = "m-0 text-2xl font-medium tracking-tight";
 const sectionLabels = {
   interface: "The apps",
   matrix: "Features",
-  "office-files": "Compatibility",
   "file-compatibility": "Compatibility",
   "extension-catalog": "Compatibility",
   performance: "Performance",

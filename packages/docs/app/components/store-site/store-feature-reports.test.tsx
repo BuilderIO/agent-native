@@ -555,52 +555,13 @@ it("keeps launch uncertainty visible and excludes the four warm-ups", async () =
   );
 });
 
-it("links the tested Office files and distinguishes saved content from visible text", async () => {
-  const { OfficeFiles } = await import("./store-office-files");
-  const view = render(<OfficeFiles />);
-  const rows = readFileSync(
-    "scripts/store-evidence/fieldwork/office/fidelity/cases.csv",
-    "utf8",
-  )
-    .trim()
-    .split(/\r?\n/)
-    .slice(1);
-  expect(rows).toHaveLength(60);
-  // oracle-change: The Excel page no longer shows the workbook checks, which used made-up files.
-  for (const ext of ["docx", "pptx"]) {
-    const cases = rows.filter((r) => r.includes("." + ext + ","));
-    expect(cases).toHaveLength(20);
-    expect(cases.every((r) => r.includes(",pass,pass,pass,"))).toBe(true);
-    const href = view
-      .getByRole("link", {
-        name: "Originals · 20 " + ext.toUpperCase() + " files",
-      })
-      .getAttribute("href");
-    expect(href).toBe("/store-preview/samples/office/" + ext + ".zip");
-    const exportsPath = "/store-preview/samples/office/" + ext + "-exports.zip";
-    expect(
-      view
-        .getByRole("link", {
-          name: "Edited exports · 20 " + ext.toUpperCase() + " files",
-        })
-        .getAttribute("href"),
-    ).toBe(exportsPath);
-    expect(
-      readFileSync("public" + exportsPath)
-        .subarray(0, 2)
-        .toString(),
-    ).toBe("PK");
-    expect(
-      readFileSync("public" + href)
-        .subarray(0, 2)
-        .toString(),
-    ).toBe("PK");
-  }
-  expect(view.getAllByAltText(/boxes instead of 東京/)).toHaveLength(2);
-  view.rerender(<OfficeFiles slug="excel" />);
-  expect(view.container.innerHTML).toBe("");
-  view.rerender(<OfficeFiles slug="word" />);
-  expect(view.getByRole("img").getAttribute("alt")).toContain("W10");
+// oracle-change: The Word, Excel and PowerPoint file checks used made-up files, so those pages no longer show them or a grade from them.
+it("gives the Office apps no Compatibility grade without tests on real files", async () => {
+  const { fileResult } = await import("./store-file-results");
+  for (const app of ["WordCraft", "GridCraft", "DeckCraft"])
+    expect(fileResult(app), app).toBeUndefined();
+  for (const app of ["PhotoCraft", "FigCraft", "VS Code (OSS)"])
+    expect(fileResult(app), app).toBeDefined();
 });
 
 it("keeps the readable-text claim within every paired observation interval", () => {
