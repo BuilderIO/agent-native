@@ -6,6 +6,7 @@ import type {
   AlternativesGuide,
   AppGuide,
   OriginalGuide,
+  StoryStudy,
   Study,
 } from "./types";
 
@@ -35,6 +36,16 @@ export function reviewOriginal(review: AppGuide): OriginalGuide {
   const original = originalGuide(review.original);
   if (!original) throw new Error("Unknown original: " + review.original);
   return original;
+}
+
+/** Image comparisons, this review's own stories, then the edited file. */
+export function reviewSections(review: AppGuide): (Study | StoryStudy)[] {
+  const studies = reviewStudies(review);
+  return [
+    ...studies.filter(({ kind }) => kind === "images"),
+    ...(review.stories ?? []),
+    ...studies.filter(({ kind }) => kind === "edit"),
+  ];
 }
 
 /** The original's studies with the review's own text and two products' images. */

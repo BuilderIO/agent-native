@@ -35,6 +35,26 @@ export type EditStudy = {
 
 export type Study = ImageStudy | EditStudy;
 
+/** `label` is a product name or "Original"; `detail` follows a product name. */
+export type StoryImage = GuideImage & {
+  detail?: string;
+  width: number;
+  height: number;
+};
+
+/** A worked example told in turns: some text, then the pictures it describes. */
+export type StoryStudy = {
+  kind: "story";
+  id: string;
+  heading: string;
+  blocks: (
+    | { text: Inline[] }
+    // Three pictures share a row, four make two rows.
+    | { images: StoryImage[]; square?: boolean }
+  )[];
+  credit?: Inline[];
+};
+
 export type PerformanceText = {
   scope: string;
   method: string;
@@ -81,6 +101,9 @@ export type GuideSlide = {
   alt: string;
   caption: string;
   source?: string;
+  /** Pixel size, for close-ups that aren’t 8:5. */
+  width?: number;
+  height?: number;
 };
 
 export type Compatibility = {
@@ -99,7 +122,10 @@ export type AppGuide = {
   title: string;
   description: string;
   edition: string;
-  launch: string;
+  /** Opening paragraph, when it differs from the search description. */
+  intro?: string;
+  /** Leave out to drop the launch test from this review. */
+  launch?: string;
   speed: string;
   choice: string;
   reason: string;
@@ -108,6 +134,11 @@ export type AppGuide = {
   slides: GuideSlide[];
   /** `src` of the original’s close-up to show first. */
   originalLead?: string;
+  /** Matched pictures made for this review: the app’s, then the original’s. */
+  pairs?: {
+    windows: [app: GuideWindow, original: GuideWindow];
+    slides: [app: GuideSlide, original: GuideSlide];
+  };
   headline: string;
   body: string;
   result: string;
@@ -115,15 +146,22 @@ export type AppGuide = {
   proof: string;
   comparison: string;
   tradeoff: string;
+  /** A blank line starts a new paragraph. */
   takeaway: string;
   feedback: string;
+  /** More paragraphs for How we grade. */
+  method?: Inline[][];
+  /** What the monthly changes mean. Shows them as bars. */
+  activity?: string;
   /** The original this review leads with. */
   original: string;
   /** Performance in one or two sentences. */
   performance: string;
+  /** Replaces parts of the original’s performance notes. */
+  performanceText?: Partial<PerformanceText>;
   compatibility: Compatibility;
-  /** Optional worked examples of single features. */
-  stories?: Study[];
+  /** Worked examples of single features, shown after the image comparisons. */
+  stories?: StoryStudy[];
   /** Keyed by the original’s study id. */
   studies: Record<string, StudyText>;
 };

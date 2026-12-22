@@ -411,7 +411,7 @@ describe("standalone scaffold — chat template", { timeout: 180_000 }, () => {
     }
   });
 
-  it("allows required native builds through pnpm-workspace.yaml", async () => {
+  it("keeps node-pty optional and allows native builds through pnpm-workspace.yaml", async () => {
     await createApp("test-app", { template: "chat" });
     const root = path.join(tmpDir, "test-app");
     const pkg = readPkg(root);
@@ -421,6 +421,8 @@ describe("standalone scaffold — chat template", { timeout: 180_000 }, () => {
     );
 
     expect(pkg.pnpm).toBeUndefined();
+    expect(pkg.optionalDependencies?.["node-pty"]).toBeDefined();
+    expect(pkg.dependencies?.["node-pty"]).toBeUndefined();
     expect(workspaceYaml).toContain("allowBuilds:");
     expect(workspaceYaml).toContain("node-pty: true");
     expect(workspaceYaml).toContain("node-pty@*:");

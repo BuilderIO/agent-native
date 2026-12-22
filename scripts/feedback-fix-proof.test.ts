@@ -278,6 +278,19 @@ describe("needsNoFixProof", () => {
       false,
     );
     assert.equal(needsNoFixProof([".agents/skills/x/SKILL.md"]), false);
+    assert.equal(
+      needsNoFixProof(["templates/analytics/.builder/skills/learn/SKILL.md"]),
+      true,
+    );
+    for (const path of [
+      "templates/analytics/.builder/skills/SKILL.md",
+      "templates/analytics/.builder/skills/learn/nested/SKILL.md",
+      "templates/analytics/.builder/skills/learn/helper.md",
+      "xtemplates/analytics/.builder/skills/learn/SKILL.md",
+      "packages/core/src/templates/builder-code-starter/.builder/skills/x/SKILL.md",
+    ]) {
+      assert.equal(needsNoFixProof([path]), false, path);
+    }
     assert.equal(needsNoFixProof(["templates/mail/AGENTS.md"]), false);
     assert.equal(needsNoFixProof(["packages/core/docs/app.ts"]), false);
     assert.equal(needsNoFixProof([]), false);

@@ -196,7 +196,7 @@ function designMutationId(variables: unknown) {
 
 function readDesignSearchFilter(search: string, urlFilter?: DesignFilter) {
   if (urlFilter) return urlFilter;
-  const stored = readStoredDesignFilter() ?? "mine";
+  const stored = readStoredDesignFilter() ?? "all";
   return search.trim() && stored === "mine" ? "all" : stored;
 }
 

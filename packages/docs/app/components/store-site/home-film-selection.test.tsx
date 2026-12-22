@@ -4,7 +4,6 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, assert, expect, it } from "vitest";
 
-import { ShellSettledProvider } from "../../shell-ready";
 import {
   selectHomeFilmOpeners,
   useHomeFilmSelection,
@@ -84,34 +83,26 @@ function Player({ inView, opener }: { inView: boolean; opener: number }) {
   );
 }
 
-function view(settled: boolean, inView = false, opener = 3) {
-  return (
-    <ShellSettledProvider value={settled}>
-      <Player inView={inView} opener={opener} />
-    </ShellSettledProvider>
-  );
+function view(inView = false, opener = 3) {
+  return <Player inView={inView} opener={opener} />;
 }
 
-it("hydrates on the curated poster and keeps the opener once playback starts", () => {
+// oracle-change: the server picks the opener, so hydration no longer swaps posters.
+it("hydrates on the server's opener and keeps it once playback starts", () => {
   const container = document.createElement("div");
-  container.innerHTML = renderToString(view(false));
-  expect(container.textContent).toBe("0:false");
-  const { rerender } = render(view(false), { container, hydrate: true });
-  expect(container.textContent).toBe("0:false");
-  rerender(view(true));
+  container.innerHTML = renderToString(view());
   expect(container.textContent).toBe("3:false");
-  rerender(view(true, true));
+  const { rerender } = render(view(), { container, hydrate: true });
+  expect(container.textContent).toBe("3:false");
+  rerender(view(true));
   expect(container.textContent).toBe("3:true");
-  rerender(view(true, false, 1));
+  rerender(view(false, 1));
   expect(container.textContent).toBe("3:true");
 });
 
-it.each(["manual", "visible"])(
-  "preserves an early %s selection of tab zero",
-  (mode) => {
-    const { rerender } = render(view(false, mode === "visible"));
-    if (mode === "manual") fireEvent.click(screen.getByRole("button"));
-    rerender(view(true));
-    expect(screen.getByRole("button").textContent).toBe("0:true");
-  },
-);
+it("keeps an early click on another film", () => {
+  const { rerender } = render(view());
+  fireEvent.click(screen.getByRole("button"));
+  rerender(view(true));
+  expect(screen.getByRole("button").textContent).toBe("0:true");
+});

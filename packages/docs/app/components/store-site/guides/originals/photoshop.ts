@@ -16,7 +16,7 @@ export const photoshop: OriginalGuide = {
       src: "/store-preview/samples/curves-photoshop.webp",
       alt: "The same sunset in Photoshop with the Curves properties open",
       caption:
-        "Photoshop gives Curves its own panel, with the image and adjustment layers visible alongside it.",
+        "Photoshop puts Curves in the same spot with a shorter graph, so more of the layer list stays in view.",
     },
     {
       src: "/store-preview/samples/riviera-photoshop.webp",
@@ -45,16 +45,18 @@ export const photoshop: OriginalGuide = {
     summary:
       "Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the large PSD, while Compositor needed just over a second.",
     scope:
-      "Graded on opening a 340 MB PSD and writing a full-size PNG on one M4 Max",
+      "Graded on opening, saving and exporting a 340 MB PSD, plus blurring a separate 4K PNG, on one M4 Max. We haven’t timed saving or blur in Compositor.",
     method:
-      "Only open and PNG export count toward the grade. The other tasks show what to expect in individual apps. For each task we divide the editor’s median time by the fastest median. The score is 100 divided by the median of those ratios. Each small chart compares speed within one task.",
+      "The grade covers opening, PNG export, saving a PSD and blur. Every editor needs all four, so Compositor isn’t graded until we time it on saving and blur. For each task we divide the editor’s median time by the fastest median. We combine those ratios with a geometric mean, and the score is 100 divided by that. Launch and layer shortcuts carry no weight. Each small chart compares speed within one task.",
     limits:
-      "We tested on one M4 Max with warm caches. Test order, different zoom levels and low scratch space may have affected the results. PNG timing starts at the final Save confirmation, so it excludes earlier preparation. Photoshop showed a scratch space warning at every launch. The launch times include that delay and carry no weight in the grade.",
+      "We tested on one M4 Max with warm caches. The apps ran one after another, not in alternating rounds. That order, different zoom levels and low scratch space may have affected the results. PNG timing starts at the final Save confirmation, so it excludes earlier preparation. Photoshop showed a scratch space warning at every launch. The launch times include that delay and carry no weight in the grade.",
     evidence: "Test files and measurements",
     extraEvidence: "Layer shortcut tests",
     shortLabels: {
       "Open a 340 MB PSD": "Open PSD",
       "Write PNG after Save": "Write PNG",
+      "Save a layered PSD": "Save PSD",
+      "Repeat a 20 px Gaussian blur on a separate 4K PNG": "Blur",
     },
   },
   studies: [

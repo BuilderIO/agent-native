@@ -36,9 +36,8 @@ import { fileURLToPath } from "node:url";
 export const TEST_PATH =
   /(^|\/)(__tests__|e2e)\/|^tests?\/|\.(test|spec|e2e)\.[cm]?[jt]sx?$|^\.changeset\/.+\.md$/;
 
-// HEAD is either the PR head itself (keep the given base) or the merge commit
-// of that head into the base branch (use its first parent). Anything else means
-// the checkout is not this PR head, so nothing can be proven.
+// Gate code must come from the base the merge commit was built on, which can
+// differ from the event's base sha when main moved after the PR opened.
 export function bindMergeBase(
   prHead: string,
   givenBase: string,
@@ -63,7 +62,8 @@ export function bindMergeBase(
   };
 }
 
-export const DOC_PATH = /(^|\/)(docs|changelog)\/.+\.mdx?$|(^|\/)README\.mdx?$/;
+export const DOC_PATH =
+  /(^|\/)(docs|changelog)\/.+\.mdx?$|(^|\/)README\.mdx?$|^templates\/[^/]+\/\.builder\/skills\/[^/]+\/SKILL\.md$/;
 
 const RIDES_ALONG = /^\.changeset\/|(^|\/)changelog\//;
 

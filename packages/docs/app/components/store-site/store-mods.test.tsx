@@ -11,7 +11,7 @@ import { hasModDetail } from "./store-mod-details";
 import { ModsBrowser, StoreMods } from "./store-mods";
 import { modName } from "./store-mods-copy";
 import {
-  featuredMods,
+  everydayMods,
   mods,
   modsForApp,
   modsInGroup,
@@ -77,6 +77,7 @@ function promoPairs(container: HTMLElement) {
   return [...grids.values()];
 }
 
+// oracle-change: each shelf leads with a mod from the everyday list.
 // oracle-change: the default Mods page now has one Discover-style shelf per category instead of seven showcase pairs between app lists.
 it("shelves every mod once under its app's Store category", () => {
   const { container } = browser({});
@@ -93,7 +94,7 @@ it("shelves every mod once under its app's Store category", () => {
     const rows = [...shelf.querySelectorAll('ul a[id^="mod-"]')];
     expect(cards).toHaveLength(2);
     for (const card of cards)
-      expect(featuredMods.some((mod) => card.id === "mod-" + mod.id)).toBe(
+      expect(everydayMods.some((mod) => card.id === "mod-" + mod.id)).toBe(
         true,
       );
     expect([...cards, ...rows].map((item) => item.id).sort()).toEqual(

@@ -55,6 +55,15 @@ export function validSeries({
   );
 }
 
+/** Combines task ratios so no single task decides the score. */
+export function geometricMean(ratios: readonly number[]) {
+  if (!ratios.length || ratios.some((ratio) => !(ratio > 0)))
+    throw new Error("Invalid task ratio");
+  return Math.exp(
+    ratios.reduce((sum, ratio) => sum + Math.log(ratio), 0) / ratios.length,
+  );
+}
+
 export function medianMs(ms: number[]) {
   if (!validSeries({ ms })) throw new Error("Invalid task measurement");
   const times = [...ms].sort((a, b) => a - b);

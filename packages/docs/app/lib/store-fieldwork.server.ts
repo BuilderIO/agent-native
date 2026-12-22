@@ -104,6 +104,7 @@ type RecordedTrial = Trial &
 
 function publicTrial(record: RecordedTrial, base: string): Trial {
   const { timing, summary, method, source, images, scope, metric } = record;
+  const { geometric, graded } = record;
   const checks = { summary, method, source: base + source, images };
   // An absent trial lets older consumers fall back to unrelated studies.
   if (!timing) return { ...checks, unranked: true, runs: [] };
@@ -111,6 +112,8 @@ function publicTrial(record: RecordedTrial, base: string): Trial {
     ...checks,
     ...(scope && { scope }),
     ...(metric && { metric }),
+    ...(geometric && { geometric }),
+    ...(graded && { graded }),
     ...(timing.kind === "diagnostic" && { unranked: true }),
     runs: record.runs.filter(({ app }) => timing.apps.includes(app)),
   };
@@ -5952,13 +5955,14 @@ const reports: Partial<Record<string, Report>> = {
         kind: "desktop",
         apps: ["Photoshop", "PhotoCraft", "Compositor"],
       },
+      geometric: true,
       metric: "Opening a 340 MB PSD and writing a full-size PNG",
       scope:
         "Photoshop and PhotoCraft displayed the image in about four tenths of a second. Compositor took about 1.2 seconds and needed File → Import. All three wrote identical pixels, though Photoshop produced the smallest PNG and finished sooner after we clicked Save.",
       summary:
         "We used an uncompressed 4096 × 3072 PSD with eight full-size raster layers. One opaque layer hides the others. Compositor listed all eight by name. We verified every exported PNG against the original composite. The file tests throughput on simple artwork, with no editable type or effects.",
       method:
-        "December 22, 2026 · M4 Max, 48 GB, macOS 27.2. Open ran from Return to two matching canvas captures with each app already running. PhotoCraft 0.24.6 went first at 33.3% zoom, then Photoshop 28.1.0 at 50% and Compositor 1.9.5 at 56.9%. For PNG we timed the last confirmation through the last file change, using Quick Export in Photoshop, Save As in PhotoCraft and Export in Compositor, in that order. Preparation before Save and compression settings can differ. Warm caches, fixed order, different zoom levels and scratch space warnings in the first two editors limit the comparison. Only the two shared file tasks count toward the performance grade.",
+        "December 22, 2026 · M4 Max, 48 GB, macOS 27.2. Open ran from Return to two matching canvas captures with each app already running. PhotoCraft 0.24.6 went first at 33.3% zoom, then Photoshop 28.1.0 at 50% and Compositor 1.9.5 at 56.9%. For PNG we timed the last confirmation through the last file change, using Quick Export in Photoshop, Save As in PhotoCraft and Export in Compositor, in that order. Preparation before Save and compression settings can differ. Warm caches, fixed order, different zoom levels and scratch space warnings in the first two editors limit the comparison. The grade also counts saving and blur. We haven’t timed those in Compositor, so it isn’t graded yet.",
       source: "visual/large-psd.md",
       runs: [
         {
@@ -5997,7 +6001,8 @@ const reports: Partial<Record<string, Report>> = {
     },
     additionalTrials: [
       {
-        timing: { kind: "diagnostic", apps: ["Photoshop", "PhotoCraft"] },
+        timing: { kind: "desktop", apps: ["Photoshop", "PhotoCraft"] },
+        graded: true,
         metric: "Saving a layered PSD and repeating a blur",
         scope:
           "PhotoCraft finished writing the layered copy about 65 ms sooner at the median. All eight layers matched the originals in every saved file. The two editors were too close to call on Gaussian blur.",
@@ -6016,7 +6021,7 @@ const reports: Partial<Record<string, Report>> = {
                 attempts: 5,
               },
               {
-                task: "Repeat a 20 px Gaussian blur",
+                task: "Repeat a 20 px Gaussian blur on a separate 4K PNG",
                 ms: [129.212, 133.128, 116.136],
               },
             ],
@@ -6026,7 +6031,7 @@ const reports: Partial<Record<string, Report>> = {
             tasks: [
               { task: "Save a layered PSD", ms: [575.836, 787.62, 755.542] },
               {
-                task: "Repeat a 20 px Gaussian blur",
+                task: "Repeat a 20 px Gaussian blur on a separate 4K PNG",
                 ms: [151.382, 130.274, 132.261],
               },
             ],

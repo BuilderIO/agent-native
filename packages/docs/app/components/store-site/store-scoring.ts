@@ -22,7 +22,13 @@ export function fitScore(row: RankedApp, weights: number[]) {
       ? (row.compatibility.passed * 100) / row.compatibility.total
       : null,
     row.performance,
-    project ? (project.archived ? 0 : (project.active * 100) / 12) : null,
+    project
+      ? project.kind === "repository" && project.releases
+        ? project.releases.score
+        : project.archived
+          ? 0
+          : (project.active * 100) / 12
+      : null,
     row.feedback,
   ];
   const sum = weights.reduce((n, w, i) => n + (values[i] === null ? 0 : w), 0);

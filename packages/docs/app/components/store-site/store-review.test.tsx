@@ -8,7 +8,7 @@ import { guideScore } from "../../lib/alternatives-pages.server";
 import { buildReviewPages } from "../../lib/store-review.server";
 import { loader } from "../../routes/apps.reviews.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
-import { reviews, reviewStudies } from "./guides";
+import { reviews, reviewSections, reviewStudies } from "./guides";
 import { questions } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
 import { dataDate } from "./store-data-date";
@@ -55,12 +55,17 @@ it.each(reviews)(
     ])
       expect(html).toContain('id="' + id + '"');
     expect(html).toContain('href="/download/#store=app/' + review.id + '"');
+    // oracle-change: A review can bring its own matched pair of windows.
+    const windows = review.pairs?.windows.map(({ src }) => src) ?? [
+      review.window.src,
+      "/store-preview/samples/lake-photoshop.webp",
+    ];
     const hero = html
       .split(">")
-      .find((tag) => tag.includes(`src="${review.window.src}"`));
+      .find((tag) => tag.includes(`src="${windows[0]}"`));
     expect(hero).toContain('loading="eager"');
-    expect(html.split("</header>")[0]).toContain("lake-photoshop.webp");
-    expect(html.split("</header>")[0]).toContain("lake-" + review.id + ".webp");
+    for (const src of windows)
+      expect(html.split("</header>")[0]).toContain(src);
     expect(hero).toContain('decoding="async"');
     expect(html).toContain(review.headline);
     const intro = html.split('id="interface"')[1]?.split("</p>")[0];
@@ -71,7 +76,7 @@ it.each(reviews)(
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
       review.id === "photocraft"
-        ? "lake-photoshop.webp"
+        ? "curves-photoshop.webp"
         : "riviera-photoshop.webp",
     );
     expect(html.split("</header>")[0]).not.toContain(review.edition);
@@ -117,7 +122,8 @@ it.each(reviews)(
     );
     const mods = html.split('id="mods"')[1]?.split("</section>")[0];
     expect(mods).toContain(`href="/apps/mods/?app=${review.id}"`);
-    expect(html).toContain("Mods let you add features");
+    // oracle-change: The review explains mods in its own words.
+    expect(html).toContain("Mods change how an app looks or works.");
     const md = buildReviewPages(guideScore, siteUrl).find(
       (r) => r.path === review.path,
     )?.markdown;
@@ -180,6 +186,28 @@ it.each(reviews)(
     const photo = review.id === "photocraft";
     expect(html.includes("Duplicate a layer")).toBe(!photo);
     expect(html.includes("Save a layered PSD")).toBe(photo);
+    // The review and the alternatives page read the same grade.
+    const { score: overall, values } = guideScore(report.score);
+    // oracle-change: Compositor ran two of the four graded tasks, so it has no
+    // performance grade and therefore no overall grade.
+    expect([overall, values[2]].map((v) => v?.toFixed(1))).toEqual(
+      photo ? ["76.1", "83.0"] : [undefined, undefined],
+    );
+    // The bars run in the trial’s order, not the review’s.
+    const bars = html
+      .split('id="performance"')[1]
+      ?.split("<details")[0]
+      ?.replace(/<[^>]+>/g, "");
+    expect(bars).toMatch(
+      photo
+        ? /PhotoshopA97\.9PhotoCraftB83/
+        : /PhotoshopA97\.9CompositorNot yet graded/,
+    );
+    expect(html.includes("New: first released October 2026")).toBe(photo);
+    for (const section of reviewSections(review)) {
+      expect(html).toContain('id="' + section.id + '"');
+      expect(md).toContain("## " + section.heading);
+    }
     expect(html).not.toContain("Median read");
     const trial = report.trials[0];
     assert(trial);

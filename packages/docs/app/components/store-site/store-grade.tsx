@@ -1,7 +1,7 @@
 export const gradeColors: Record<string, string> = {
   A: "text-emerald-300 light:text-emerald-800",
-  B: "text-blue-300 light:text-blue-800",
-  C: "text-orange-300 light:text-orange-800",
+  B: "text-emerald-300 light:text-emerald-800",
+  C: "text-amber-300 light:text-amber-800",
   D: "text-rose-300 light:text-rose-800",
 };
 

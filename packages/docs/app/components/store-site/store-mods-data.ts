@@ -495,8 +495,8 @@ export const mods = [
     width: 1280,
     height: 800,
   },
-  { id: "immich-compare-details", app: "immich", width: 1280, height: 800 },
-  { id: "immich-rank-sharpness", app: "immich", width: 1280, height: 800 },
+  { id: "immich-compare-details", app: "immich", width: 1408, height: 880 },
+  { id: "immich-rank-sharpness", app: "immich", width: 1408, height: 880 },
   { id: "posthog-pin-baseline", app: "posthog", width: 1600, height: 1000 },
   { id: "univer-keep-latest", app: "univer", width: 1280, height: 800 },
   { id: "clips-copy-chapters", app: "clips", width: 1184, height: 740 },
@@ -910,6 +910,34 @@ export const illustratedMods = [
 export const featuredMods = illustratedMods.filter(
   (mod) => canPromote(mod.app) && modImage(mod),
 );
+
+// Lead each shelf with a mod that makes sense without knowing the app's field.
+export const everydayMods = [
+  "excalidraw-tidy-diagram",
+  "figcraft-classic-tools",
+  "excalidraw-dark",
+  "simple-sidebar",
+  "browser-element-picker",
+  "zed-open-workspace",
+  "pireel-correct-all",
+  "opendaw-strip-silence",
+  "pireel-import-captions",
+  "univer-highlight-duplicates",
+  "pdfcraft-find-blanks",
+  "wordcraft-find-repeats",
+  "univer-compare-sheets",
+  "posthog-rotate-dashboards",
+  "posthog-pin-baseline",
+  "graphviz-shortest-route",
+  "zen-snooze-tabs",
+  "brave-ask-my-tabs",
+  "zen-tab-cleanup",
+  "mailcraft-split-inbox",
+  "mailcraft-check-audience",
+  "mailspring-smart-followups",
+  "super-productivity-quick-capture",
+  "super-productivity-freshstart",
+].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
 
 // Apps that have at least one mod, in catalog order.
 export const modAppIds = [...new Set(mods.map((mod) => mod.app))];
