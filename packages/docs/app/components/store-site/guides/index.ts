@@ -1,7 +1,15 @@
+import { acrobatAlternatives } from "./alternatives/acrobat";
+import { amplitudeAlternatives } from "./alternatives/amplitude";
 import { photoshopAlternatives } from "./alternatives/photoshop";
+import { pitchAlternatives } from "./alternatives/pitch";
+import { powerpointAlternatives } from "./alternatives/powerpoint";
 import { compositor } from "./apps/compositor";
 import { photocraft } from "./apps/photocraft";
+import { acrobat } from "./originals/acrobat";
+import { amplitude } from "./originals/amplitude";
 import { photoshop } from "./originals/photoshop";
+import { pitch } from "./originals/pitch";
+import { powerpoint } from "./originals/powerpoint";
 import type {
   AlternativesGuide,
   AppGuide,
@@ -12,12 +20,24 @@ import type {
 
 // Listed by hand: the sitemap plugin loads this in plain Node, where
 // import.meta.glob does not exist.
-const originals: OriginalGuide[] = [photoshop];
+const originals: OriginalGuide[] = [
+  acrobat,
+  amplitude,
+  photoshop,
+  pitch,
+  powerpoint,
+];
 
 /** App reviews, in listing order. */
 export const reviews: AppGuide[] = [photocraft, compositor];
 
-const alternatives: AlternativesGuide[] = [photoshopAlternatives];
+const alternatives: AlternativesGuide[] = [
+  acrobatAlternatives,
+  amplitudeAlternatives,
+  photoshopAlternatives,
+  pitchAlternatives,
+  powerpointAlternatives,
+];
 
 export function alternativesGuide(slug: string | undefined) {
   return alternatives.find((page) => page.slug === slug);
