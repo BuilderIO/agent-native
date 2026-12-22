@@ -1,0 +1,54 @@
+import { photoshopAlternatives } from "./alternatives/photoshop";
+import { compositor } from "./apps/compositor";
+import { photocraft } from "./apps/photocraft";
+import { photoshop } from "./originals/photoshop";
+import type {
+  AlternativesGuide,
+  AppGuide,
+  OriginalGuide,
+  Study,
+} from "./types";
+
+// Listed by hand: the sitemap plugin loads this in plain Node, where
+// import.meta.glob does not exist.
+const originals: OriginalGuide[] = [photoshop];
+
+/** App reviews, in listing order. */
+export const reviews: AppGuide[] = [photocraft, compositor];
+
+const alternatives: AlternativesGuide[] = [photoshopAlternatives];
+
+export function alternativesGuide(slug: string | undefined) {
+  return alternatives.find((page) => page.slug === slug);
+}
+
+export function reviewFor(id: string | undefined) {
+  return reviews.find((review) => review.id === id);
+}
+
+export function originalGuide(slug: string | undefined) {
+  return originals.find((original) => original.slug === slug);
+}
+
+/** The original an app review leads with. */
+export function reviewOriginal(review: AppGuide): OriginalGuide {
+  const original = originalGuide(review.original);
+  if (!original) throw new Error("Unknown original: " + review.original);
+  return original;
+}
+
+/** The original's studies with the review's own text and two products' images. */
+export function reviewStudies(review: AppGuide): Study[] {
+  const original = reviewOriginal(review);
+  const names = [original.name, review.name];
+  return original.studies
+    .filter((study) => study.id in review.studies)
+    .map((study) => {
+      const images = study.images.filter(({ label }) => names.includes(label));
+      const text = review.studies[study.id];
+      // A follow-up belongs to the page that wrote it, so it is never inherited.
+      return study.kind === "edit"
+        ? { ...study, images, more: undefined, ...text }
+        : { ...study, images, ...text };
+    });
+}

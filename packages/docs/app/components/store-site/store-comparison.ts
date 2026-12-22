@@ -29,28 +29,11 @@ export function guideTitle(
   locale: string,
   fallback: string,
 ) {
-  if (locale === "en-US") {
-    if (guide.slug === "vs-code") return "Open-source alternatives to VS Code";
-    if (guide.slug === "capcut") return "FilmCraft vs. CapCut";
-    if (guide.slug === "arc") return "Moving from Arc to Zen Browser";
-    if (guide.slug === "google-photos") return "Immich vs Google Photos";
-    if (guide.slug === "onenote")
-      return "NoteCraft for quick sketches alongside OneNote";
-    if (guide.slug === "google-calendar")
-      return "Using Agent-Native Calendar with Google Calendar";
-    if (guide.slug === "gmail") return "Using Agent-Native Mail with Gmail";
-    if (guide.slug === "superhuman") return "Agent-Native Mail vs Superhuman";
-    if (guide.slug === "chatgpt") return "Open WebUI as a ChatGPT alternative";
-    if (guide.slug === "outlook")
-      return "Inside the MailCraft demo for Outlook users";
-    if (guide.slug === "amplitude") return "PostHog vs Amplitude";
-    if (guide.slug === "powerpoint")
-      return "DeckCraft and Open Slide, free PowerPoint alternatives";
-  }
-  return (
-    (locale === "en-US" ? editorChoice(guide.slug)?.title : undefined) ??
-    fallback
-  );
+  return locale === "en-US"
+    ? "Best free " +
+        guide.name.replace(/^(Adobe|Microsoft) /, "") +
+        " alternatives in 2027" // i18n-ignore: English editorial edition only.
+    : fallback;
 }
 
 export function comparisonPage(

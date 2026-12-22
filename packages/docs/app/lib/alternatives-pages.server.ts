@@ -8,6 +8,8 @@ import {
   benchmarkMethodology,
   codingStudy,
 } from "../components/store-site/benchmark-pages";
+import { reviews, originalGuide } from "../components/store-site/guides";
+import { studyMarkdown } from "../components/store-site/guides/markdown";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
@@ -72,15 +74,8 @@ import {
   labels,
 } from "../components/store-site/store-photo-report-data";
 import { recommendations } from "../components/store-site/store-recommendations";
-import {
-  reviewCopy,
-  reviews,
-} from "../components/store-site/store-review-data";
+import { reviewCopy } from "../components/store-site/store-review-data";
 import { benchmarkFields } from "../components/store-site/store-scoring";
-import {
-  colorMarkdown,
-  templateMarkdown,
-} from "../components/store-site/store-template-study-data";
 import {
   comparisonTrial,
   drawings,
@@ -286,6 +281,7 @@ export function buildAlternativesPages(
         locale === "en-US" && guide ? guideScores(guide) : undefined;
       const fieldwork = report?.fieldwork;
       const slug = locale === "en-US" ? guide?.slug : undefined;
+      const original = originalGuide(slug);
       const trial = slug ? comparisonTrial(slug) : undefined;
       const diagram = messages[locale].alternatives.diagram;
       const sample = (label: string, file: string) =>
@@ -632,14 +628,10 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...(slug === "photoshop"
-            ? [
-                colorMarkdown("photoshop"),
-                "",
-                templateMarkdown("photoshop"),
-                "",
-              ]
-            : []),
+          ...(original?.studies ?? []).flatMap((study) => [
+            studyMarkdown(study),
+            "",
+          ]),
           ...(finding
             ? [
                 "## File compatibility",
@@ -823,20 +815,20 @@ export function buildAlternativesPages(
               ? [modGuide.example, "", "> " + choice.prompt, ""]
               : []),
           ]),
-          ...(slug === "photoshop" && guide
+          ...(original && guide
             ? [
                 "## " +
                   store.otherAlternatives.replace("{{product}}", guide.name),
                 "",
                 reviewCopy.outside,
                 "",
-                ...reviewCopy.choices.map(
+                ...original.choices.map(
                   ([name, href, fit]) => "- " + link(name, href) + " " + fit,
                 ),
                 "",
               ]
             : []),
-          ...(verdict ? ["## Our recommendation", "", verdict, ""] : []),
+          ...(verdict ? ["## Would we switch?", "", verdict, ""] : []),
           ...(faq?.length
             ? [
                 "## Frequently asked questions",

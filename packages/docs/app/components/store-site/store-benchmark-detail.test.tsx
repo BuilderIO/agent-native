@@ -127,7 +127,10 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(code).not.toMatch(/\d\/5 metrics/);
   expect(code).toContain("6/10");
   expect(code).toContain("ms-vscode.extension-test-runner");
-  expect(code).toContain("VS Code (OSS) · Overall");
+  // oracle-change: An editor gets an overall grade only once its performance is measured.
+  expect(code).toContain("VS Code (OSS) · Features");
+  expect(code).not.toContain("VS Code (OSS) · Overall");
+  expect(code).toContain("Zed · Overall");
   const fig = pages.get("figma");
   if (!fig) throw Error("Missing Figma guide");
   expect(fig).toContain("57 of 2,334");

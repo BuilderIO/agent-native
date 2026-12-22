@@ -15,6 +15,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "../ui/tooltip";
+import { reviewFor } from "./guides";
 import { AdditionalFeatures } from "./store-additional-features";
 import { additionalFeatures } from "./store-additional-features-data";
 import { DataDate } from "./store-data-date";
@@ -31,7 +32,6 @@ import {
   type Status,
   type FeatureGrid,
 } from "./store-photo-report-data";
-import { reviewFor } from "./store-review-data";
 
 const marks = {
   verified: [

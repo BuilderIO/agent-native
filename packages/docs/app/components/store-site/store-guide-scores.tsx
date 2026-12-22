@@ -6,13 +6,41 @@ import { Grade, letterGrade, gradeColors } from "./store-grade";
 import { validSeries } from "./store-performance-reading";
 import { benchmarkFields, type RankingRows } from "./store-scoring";
 
-const copy = {
+export const copy = {
   overall: "Overall", // i18n-ignore: English comparison guides.
-  unscored: "Unscored",
+  unscored: "Not yet graded",
 
   activity: "Development",
   cli: "Scripted CLI speed",
 };
+/** Where each grade on a row sends the reader. */
+export function scoreLinks(
+  row: RankingRows[number],
+  fieldwork: Fieldwork | undefined,
+) {
+  const timed = [fieldwork?.trial, ...(fieldwork?.additionalTrials ?? [])].some(
+    (trial) =>
+      trial?.runs.find((run) => run.app === row.app)?.tasks.some(validSeries),
+  );
+  const files =
+    row.slug === "vs-code"
+      ? "extension-catalog"
+      : ["figma", "photoshop"].includes(row.slug)
+        ? "file-compatibility"
+        : "office-files";
+  return [
+    "scoring",
+    "matrix",
+    guideScore(row).compatibility ||
+    (row.slug === "photoshop" && row.id === "compositor")
+      ? files
+      : "scoring",
+    timed || row.performance !== null ? "performance" : "scoring",
+    "development",
+    "reports",
+  ];
+}
+
 export function GuideScores({
   rows,
   showName = false,
@@ -27,35 +55,8 @@ export function GuideScores({
   return (
     <div className="divide-y divide-[var(--b-border-subtle)] border-t border-[var(--b-border-subtle)]">
       {rows.map((row) => {
-        const { score, values, project, compatibility } = guideScore(row);
-        const tasks = [
-          fieldwork?.trial,
-          ...(fieldwork?.additionalTrials ?? []),
-        ].reduce(
-          (n, trial) =>
-            n +
-            (trial?.runs
-              .find((run) => run.app === row.app)
-              ?.tasks.filter(validSeries).length ?? 0),
-          0,
-        );
-
-        const files =
-          row.slug === "vs-code"
-            ? "extension-catalog"
-            : ["figma", "photoshop"].includes(row.slug)
-              ? "file-compatibility"
-              : "office-files";
-        const hrefs = [
-          "scoring",
-          "matrix",
-          compatibility || (row.slug === "photoshop" && row.id === "compositor")
-            ? files
-            : "scoring",
-          tasks || row.performance !== null ? "performance" : "scoring",
-          "development",
-          "reports",
-        ];
+        const { score, values, project } = guideScore(row);
+        const hrefs = scoreLinks(row, fieldwork);
         return (
           <section
             key={row.id}

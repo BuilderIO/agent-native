@@ -414,7 +414,8 @@ it("names guide destinations and keeps app badges off directory links", async ()
     // oracle-change: A guide shows the named product’s mark, paired with the app only for direct comparisons.
     expect(card).toContain("/store-preview/brands/" + guide.slug + ".png");
   }
-  expect(html).toContain("FigCraft vs. Figma");
+  // oracle-change: Every English comparison now uses one title pattern.
+  expect(html).toContain("Best free Figma alternatives in 2027");
   // oracle-change: The 2027 edition compares free editors across photo and design work.
   expect(html).toContain("Best free Photoshop alternatives in 2027");
 });
@@ -444,15 +445,19 @@ it("lets readers compare Miro alternatives before offering either app", async ()
     expect(content).not.toContain("Moving an existing board");
     // oracle-change: A single feature matrix replaces the duplicated prose table.
     expect(content).toContain("Feature comparison");
-    expect(content.indexOf("Feature comparison")).toBeLessThan(
-      content.indexOf("Our recommendation"),
-    );
+    // oracle-change: The verdict is now a question, also named in the page navigation.
+    const verdict = content.lastIndexOf("Would we switch?");
+    expect(content.indexOf("Feature comparison")).toBeLessThan(verdict);
     expect(content).toContain("https://help.miro.com/");
     for (const app of ["excalidraw", "mermaid"]) {
       const get = content.indexOf("/download/#store=app/" + app);
-      // oracle-change: Compare first, then show each editor before migration and workshop advice.
-      expect(get).toBeGreaterThan(content.indexOf("Customize the source"));
-      expect(get).toBeLessThan(content.indexOf("Our recommendation"));
+      // oracle-change: Each app's Get button now sits in its own section, below its screenshots.
+      expect(get).toBeGreaterThan(
+        content === html
+          ? html.indexOf('id="option-' + app + '"')
+          : content.indexOf("Customize the source"),
+      );
+      expect(get).toBeLessThan(verdict);
       expect(content).toContain("/apps/store/" + app + "/");
     }
   }
@@ -469,7 +474,7 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   }
 });
 
-it("shows only WordCraft above the Google Docs alternative heading", async () => {
+it("shows Google Docs above its alternatives heading", async () => {
   const slug = "google-docs";
   const path = "/apps/alternatives/google-docs/";
   const page = await loader({
@@ -486,10 +491,10 @@ it("shows only WordCraft above the Google Docs alternative heading", async () =>
   );
   const [opening, heading] = html.split("<h1");
   assert.isDefined(heading);
-  expect(opening).toContain("/store-preview/icons/wordcraft.png");
-  expect(opening).not.toContain("/store-preview/brands/google-docs.png");
+  // oracle-change: Each comparison opens with the product readers want to replace.
+  expect(opening).toContain("/store-preview/brands/google-docs.png");
   expect(heading.split("</h1>")[0]).toContain(
-    "A free, open-source alternative to Google Docs",
+    "Best free Google Docs alternatives in 2027",
   );
 });
 
@@ -513,11 +518,10 @@ it.each(["capcut", "google-photos"])(
     expect(firstAction).toBeGreaterThan(0);
 
     const app = slug === "capcut" ? "FilmCraft" : "Immich";
-    expect(page.title).toContain(app);
     expect(page.title).toContain(
       slug === "capcut" ? "CapCut" : "Google Photos",
     );
-    const table = html.indexOf('role="table"');
+    const table = html.indexOf('id="matrix"');
     // oracle-change: Readers now see the interface before the matrix and the verdict after feedback.
     const gallery = html.indexOf('id="interface"');
     expect(gallery).toBeGreaterThan(firstAction);
@@ -539,9 +543,8 @@ it.each(["capcut", "google-photos"])(
     expect(page.description).not.toContain("x64");
     expect(html).not.toContain("**");
     const opening = html.split("<h1")[0];
-    // oracle-change: Only the app named above the subtitle gets a hero icon.
-    expect(opening).not.toContain("/store-preview/brands/");
-    expect(opening).toContain("/store-preview/icons/");
+    // oracle-change: Each comparison opens with the product readers want to replace.
+    expect(opening).toContain("/store-preview/brands/" + slug + ".png");
     // oracle-change: CapCut readers see the optional Zoom clicks tool in the opening screenshot.
     const heroSrc =
       slug === "capcut"
@@ -625,10 +628,11 @@ it("gives every English comparison a table and sourced questions that start clos
     for (const match of html.matchAll(/href="#([^"]+)"/g)) {
       expect(html).toContain('id="' + match[1] + '"');
     }
+    // oracle-change: User feedback now sits inside each app's section, before the matrix.
     const ids = [
       "interface",
+      ...(html.includes('id="reports"') ? ["reports"] : []),
       "matrix",
-      "reports",
       "development",
       "customization",
       ...(html.includes('id="editor-mods"') ? ["editor-mods"] : []),
@@ -645,7 +649,7 @@ it("gives every English comparison a table and sourced questions that start clos
     for (const row of page.scores ?? []) {
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
     }
-    if (timed) ids.splice(2, 0, "performance");
+    if (timed) ids.splice(ids.indexOf("matrix") + 1, 0, "performance");
     expect(html.includes('id="performance"')).toBe(timed);
     expect(html).not.toMatch(/More tasks ·\s*·/);
     expect(html).not.toMatch(/5\.59 seconds|1\.42 seconds/);
@@ -724,7 +728,7 @@ it("keeps the two read-only query examples available in the DataGrip guide and M
     </AgentNativeI18nProvider>,
   );
   // The CSV screenshots now belong to a supplemental trial.
-  const gallery = html.split('id="interface"')[1]?.split("</section>")[0];
+  const gallery = html.split('id="interface"')[1]?.split('id="matrix"')[0];
   expect(gallery).toContain("/store-preview/workflows/sql-dg-after.webp");
   expect(gallery).toContain("/store-preview/workflows/sql-db-after.webp");
   const example = page.reading?.options.dbeaver?.example;

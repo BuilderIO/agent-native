@@ -2,6 +2,7 @@ import { IconArrowDown, IconChevronDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
 import { benchmarkMethodology } from "./benchmark-pages";
+import { reviews } from "./guides";
 import { pairedFeatures } from "./store-additional-features";
 import { additionalFeatures } from "./store-additional-features-data";
 import type { Comparison } from "./store-alternatives-data";
@@ -22,7 +23,7 @@ import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
 import { performanceReading } from "./store-performance-reading";
 import { type FeatureGrid, type Status } from "./store-photo-report-data";
-import { reviews, reviewCopy } from "./store-review-data";
+import { reviewCopy } from "./store-review-data";
 
 const green = "text-emerald-300 light:text-emerald-800";
 const yellow = "text-amber-200 light:text-amber-800";
@@ -165,7 +166,13 @@ function Metric({
   );
 }
 
-export function EditorPrices({ names }: { names: readonly string[] }) {
+export function EditorPrices({
+  names,
+  plans,
+}: {
+  names: readonly string[];
+  plans?: string;
+}) {
   return (
     <section
       id="prices"
@@ -175,7 +182,7 @@ export function EditorPrices({ names }: { names: readonly string[] }) {
         {reviewCopy.cost}
       </h2>
       <p className="m-0 max-w-[74ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
-        {reviewCopy.plans}
+        {plans}
       </p>
       <dl className="m-0 max-w-3xl">
         {names.map((name) => {

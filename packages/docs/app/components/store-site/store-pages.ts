@@ -4,6 +4,7 @@ import {
   sitePathForLocale,
   type DocsLocale,
 } from "../docs-locale";
+import { reviewFor } from "./guides";
 import { alternativesForApp } from "./store-alternatives-data";
 import { appDescriptions, appHighlights } from "./store-app-descriptions";
 import {
@@ -24,7 +25,7 @@ import {
 import { modExample } from "./store-mod-examples";
 import { modName, modSummary } from "./store-mods-copy";
 import { mods, modsForApp, type Mod } from "./store-mods-data";
-import { reviewFor, reviewCopy } from "./store-review-data";
+import { reviewCopy } from "./store-review-data";
 import type { useStorePath } from "./store-site-flag";
 
 export function modsHubPage(

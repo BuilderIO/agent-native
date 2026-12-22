@@ -5,8 +5,8 @@ import {
   type MetaFunction,
 } from "react-router";
 
+import { reviewFor } from "../components/store-site/guides";
 import { StoreReview } from "../components/store-site/store-review";
-import { reviewFor } from "../components/store-site/store-review-data";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { reviewReport } from "../lib/store-review.server";
 import { SITE_URL, withDefaultSocialImage } from "../seo";
@@ -23,7 +23,8 @@ export function loader({
 
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
   if (!loaderData) return [{ name: "robots", content: "noindex" }];
-  const { title, description, path, image, alt, name } = loaderData.review;
+  const { title, description, path, window, name } = loaderData.review;
+  const { src: image, alt } = window;
   const url = SITE_URL + path;
   return withDefaultSocialImage([
     { title },

@@ -117,12 +117,21 @@ it("keeps the raw SVG observations outside the browser board comparison", () => 
     }
 });
 
-// oracle-change: Each product now pools reports once and links only to sources with evidence.
 const samples = {
-  photocraft: ["photocraft", "photoshop", "compositor"],
-  figcraft: ["figcraft", "figma", "openpencil"],
-  miro: ["miro", "excalidraw", "mermaid"],
-  "vs-code": ["vscode", "code-server", "lapce", "codeedit", "zed"],
+  PhotoCraft: "photocraft",
+  Photoshop: "photoshop",
+  Compositor: "compositor",
+  FigCraft: "figcraft",
+  Figma: "figma",
+  OpenPencil: "openpencil",
+  Miro: "miro",
+  Excalidraw: "excalidraw",
+  "Mermaid Live Editor": "mermaid",
+  "VS Code": "vscode",
+  "VS Code (OSS)": "code-server",
+  Lapce: "lapce",
+  CodeEdit: "codeedit",
+  Zed: "zed",
 } as const;
 const anchors: Record<string, string> = {
   hn: "hacker-news",
@@ -135,14 +144,14 @@ const anchors: Record<string, string> = {
 };
 it.each(Object.entries(samples))(
   "pools %s reports and links to each contributing source",
-  async (app, ids) => {
+  async (name, id) => {
     const { CommunityReports } = await import("./store-community");
-    const view = render(<CommunityReports app={app} />);
+    const view = render(<CommunityReports names={[name]} />);
     expect(view.getByText("Last updated December 2026")).toBeTruthy();
     const cards = view.getAllByRole("article");
-    expect(cards).toHaveLength(ids.length);
-    for (const [index, id] of ids.entries()) {
-      const card = cards.at(index);
+    expect(cards).toHaveLength(1);
+    {
+      const card = cards.at(0);
       ok(card);
       const sources = counts[id];
       const links = Array.from(card.querySelectorAll("a"), (link) =>
@@ -152,14 +161,21 @@ it.each(Object.entries(samples))(
         Object.keys(sources).map((key) => id + ".md#" + anchors[key]),
       );
       expect(card.closest("details")).toBeNull();
-      const values = Object.values<number[]>(sources);
+      // oracle-change: The chart covers the same sources as the grade: 40 or more
+      // reports and no support threads. With none, it shows every report.
+      const graded = Object.entries<number[]>(sources).filter(
+        ([key, n]) => key !== "github" && n.reduce((a, b) => a + b, 0) >= 40,
+      );
+      const values = graded.length
+        ? graded.map(([, n]) => n)
+        : Object.values<number[]>(sources);
       const total = values.flat().reduce((a, b) => a + b, 0);
       expect(
         within(card).getByText(
           total ? total + " reports" : "No firsthand reports",
         ),
       ).toBeTruthy();
-      if (!total) continue;
+      if (!total) return;
       for (const [i, label] of ["Positive", "Mixed", "Negative"].entries()) {
         const count = values.reduce((sum, source) => sum + (source[i] ?? 0), 0);
         expect(within(card).getByText(count + " " + label)).toBeTruthy();
@@ -169,7 +185,7 @@ it.each(Object.entries(samples))(
 );
 it("checks figcraft community evidence", async () => {
   const { CommunityReports } = await import("./store-community");
-  const view = render(<CommunityReports app="figcraft" />);
+  const view = render(<CommunityReports names={["FigCraft"]} />);
   expect(
     view.getByRole("link", {
       name: /FigCraft · Reddit · 15 Positive, 5 Mixed, 5 Negative/,
@@ -193,7 +209,7 @@ it("checks figcraft community evidence", async () => {
 
 it("checks vs-code community evidence", async () => {
   const { CommunityReports } = await import("./store-community");
-  const view = render(<CommunityReports app="vs-code" />);
+  const view = render(<CommunityReports names={["CodeEdit", "Zed"]} />);
   expect(view.getByText("No firsthand reports")).toBeTruthy();
   expect(
     view.getByRole("link", {
@@ -204,7 +220,7 @@ it("checks vs-code community evidence", async () => {
 
 it("checks photocraft community evidence", async () => {
   const { CommunityReports } = await import("./store-community");
-  const view = render(<CommunityReports app="photocraft" />);
+  const view = render(<CommunityReports names={["PhotoCraft", "Photoshop"]} />);
   expect(
     view.getByRole("link", {
       name: /PhotoCraft · Reddit · 30 Positive, 19 Mixed, 28 Negative/,
@@ -344,7 +360,8 @@ it("tracks the current section while reading a comparison", async () => {
 
   // oracle-change: Desktop links and the mobile section picker follow the same scroll position.
   const picker = view.getByRole("combobox") as HTMLSelectElement;
-  const overview = view.getByRole("link", { name: "Interface" });
+  // oracle-change: The interface section now holds one block per app.
+  const overview = view.getByRole("link", { name: "The apps" });
   fireEvent.scroll(window);
   expect(overview.getAttribute("aria-current")).toBe("location");
   expect(picker.value).toBe("interface");
