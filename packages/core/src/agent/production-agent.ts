@@ -840,7 +840,6 @@ async function readAppStateForBrowserTab<T>(
   return (await readAppState(tabKey)) as T | null;
 }
 
-/** Called with the caught error when a credential read throws. */
 type OwnerKeyLookupFailureHandler = (cause: unknown) => void;
 
 async function getOwnerApiKeyDetailed(

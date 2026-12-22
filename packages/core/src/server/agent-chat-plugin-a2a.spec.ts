@@ -1658,7 +1658,7 @@ describe("agent-team processor credential-store failures", () => {
           },
         },
       };
-      createAgentChatPlugin({
+      await createAgentChatPlugin({
         actions: () => ({}),
         a2aAgentDelegation: false,
         frameworkTools: "minimal",
