@@ -1,15 +1,33 @@
 import { createHash, randomUUID } from "node:crypto";
 
+import { runOutsideActionInvocation } from "../action-frame.js";
 import { isEncryptedSecretValue } from "../secrets/crypto.js";
-import { mutateSetting } from "../settings/store.js";
+import { mutateSetting as mutateSettingGuarded } from "../settings/store.js";
 import {
-  deleteOAuthTokensIfRevision,
+  deleteOAuthTokensIfRevision as deleteOAuthTokensIfRevisionGuarded,
   getOAuthTokenSnapshot,
   getOAuthTokenSnapshotForUserOwner,
-  replaceOAuthTokensIfRevision,
-  saveOAuthTokens,
+  replaceOAuthTokensIfRevision as replaceOAuthTokensIfRevisionGuarded,
+  saveOAuthTokens as saveOAuthTokensGuarded,
   type OAuthTokenSnapshot,
 } from "./store.js";
+
+// A refresh has already rotated the provider's token, and a lease must be
+// released, so these writes finish even after the calling agent run is
+// cancelled; otherwise the new token is lost and the account must reconnect.
+const mutateSetting: typeof mutateSettingGuarded = (...args) =>
+  runOutsideActionInvocation(() => mutateSettingGuarded(...args));
+const saveOAuthTokens: typeof saveOAuthTokensGuarded = (...args) =>
+  runOutsideActionInvocation(() => saveOAuthTokensGuarded(...args));
+const replaceOAuthTokensIfRevision: typeof replaceOAuthTokensIfRevisionGuarded =
+  (...args) =>
+    runOutsideActionInvocation(() =>
+      replaceOAuthTokensIfRevisionGuarded(...args),
+    );
+const deleteOAuthTokensIfRevision: typeof deleteOAuthTokensIfRevisionGuarded = (
+  ...args
+) =>
+  runOutsideActionInvocation(() => deleteOAuthTokensIfRevisionGuarded(...args));
 
 const DEFAULT_EXPIRY_SKEW_MS = 60_000;
 const DEFAULT_LEASE_MS = 15_000;

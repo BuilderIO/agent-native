@@ -184,6 +184,7 @@ export function throwIfCurrentActionAborted(): void {
     frame;
     frame = frame.parent
   ) {
+    if (frame.context?.signalSource === "http-request") continue;
     frame.context?.signal?.throwIfAborted();
   }
 }

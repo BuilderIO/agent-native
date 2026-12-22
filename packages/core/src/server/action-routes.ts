@@ -1719,7 +1719,12 @@ function mountActionRoutesInternal(
                       },
                     }
                   : {}),
-                ...(event.req?.signal ? { signal: event.req.signal } : {}),
+                ...(event.req?.signal
+                  ? {
+                      signal: event.req.signal,
+                      signalSource: "http-request" as const,
+                    }
+                  : {}),
                 actionName: name,
                 ...(caller === "mcp"
                   ? mcpCallAttribution({

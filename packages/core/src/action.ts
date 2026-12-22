@@ -290,6 +290,12 @@ export interface ActionRunContext {
   blockedA2ATargets?: Map<string, string>;
   attachments?: AgentChatAttachment[];
   signal?: AbortSignal;
+  /**
+   * Where `signal` comes from. `http-request` marks a client disconnect, which
+   * does not cancel the action's own database work; only an agent run's
+   * cancellation does.
+   */
+  signalSource?: "http-request";
   actionName?: string;
   /** Present only on frontend GETs authorized by a scoped directory-widget read capability. */
   mcpDirectoryWidgetReadOnly?: true;

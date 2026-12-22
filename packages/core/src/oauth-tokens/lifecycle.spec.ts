@@ -1,5 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import {
+  actionExecutionStorage,
+  throwIfCurrentActionAborted,
+} from "../action-frame.js";
+
 const state = vi.hoisted(() => ({
   rows: new Map<
     string,
@@ -63,6 +68,7 @@ vi.mock("./store.js", () => ({
       expectedStorageVersion: string,
       tokens: Record<string, unknown>,
     ) => {
+      throwIfCurrentActionAborted();
       const key = rowKey(provider, accountId);
       const row = state.rows.get(key);
       if (
@@ -118,6 +124,7 @@ vi.mock("../settings/store.js", async (importOriginal) => ({
         current: Record<string, unknown> | null,
       ) => Record<string, unknown> | Promise<Record<string, unknown>>,
     ) => {
+      throwIfCurrentActionAborted();
       const previous = state.mutationTail;
       let release!: () => void;
       state.mutationTail = new Promise<void>((resolve) => {
@@ -191,6 +198,65 @@ beforeEach(() => {
 });
 
 describe("OAuth credential lifecycle", () => {
+  it("still saves a rotated token and releases its lease after the agent run is cancelled", async () => {
+    state.rows.set(rowKey("sigma", "sigma-account"), {
+      tokens: {
+        access_token: "expired-access-token",
+        refresh_token: "old-refresh-token",
+        expiry_date: Date.now() - 1_000,
+      },
+      owner: "Alice@Example.com",
+      revision: 4,
+      legacyRevision: 4,
+      storageVersion: "sigma-storage-4",
+    });
+    const cancel = new AbortController();
+    const frame = {
+      key: {},
+      run: async () => undefined,
+      handlerEntered: true,
+      writeEntered: false,
+      changeEntered: false,
+      writeObserved: false,
+      context: { caller: "tool", signal: cancel.signal },
+    } as never;
+    const sigmaIdentity: OAuthCredentialIdentity = {
+      provider: "sigma",
+      accountId: "sigma-account",
+      resource: "provider-api",
+      owner: { scope: "user", id: "Alice@Example.com" },
+    };
+
+    const bundle = await actionExecutionStorage!.run(
+      { frame, failures: new WeakMap() },
+      () =>
+        resolveOAuthTokenBundleAccess(sigmaIdentity, {
+          storageOwner: "Alice@Example.com",
+          shouldRefresh: () => true,
+          leaseMs: 3_000,
+          waitMs: 1,
+          maxWaitMs: 2_000,
+          refresh: async (tokens: Record<string, unknown>) => {
+            cancel.abort();
+            return {
+              ...tokens,
+              access_token: "fresh-access-token",
+              refresh_token: "rotated-refresh-token",
+              expiry_date: Date.now() + 3_600_000,
+            };
+          },
+        }),
+    );
+
+    expect(bundle).toMatchObject({ access_token: "fresh-access-token" });
+    expect(
+      state.rows.get(rowKey("sigma", "sigma-account"))?.tokens,
+    ).toMatchObject({ refresh_token: "rotated-refresh-token" });
+    expect(
+      [...state.settings.values()].every((lease) => lease.holder === ""),
+    ).toBe(true);
+  });
+
   it("coalesces concurrent flat token refreshes and persists the rotated bundle", async () => {
     const sigmaIdentity: OAuthCredentialIdentity = {
       provider: "sigma",

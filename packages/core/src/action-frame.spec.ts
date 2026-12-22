@@ -57,6 +57,29 @@ describe("throwIfCurrentActionAborted", () => {
     );
   });
 
+  it("ignores a disconnected web request but still stops on an agent cancel", () => {
+    const disconnect = new AbortController();
+    const requestFrame: ActionExecutionFrame = {
+      ...frame(),
+      context: {
+        caller: "frontend",
+        signal: disconnect.signal,
+        signalSource: "http-request",
+      },
+    };
+    disconnect.abort();
+    expect(() =>
+      inFrame(requestFrame, throwIfCurrentActionAborted),
+    ).not.toThrow();
+
+    const cancel = new AbortController();
+    const agentFrame = frame(requestFrame, cancel.signal);
+    cancel.abort();
+    expect(() => inFrame(agentFrame, throwIfCurrentActionAborted)).toThrow(
+      /aborted/i,
+    );
+  });
+
   it("allows frames without a cancellation signal", () => {
     expect(() => inFrame(frame(), throwIfCurrentActionAborted)).not.toThrow();
   });
