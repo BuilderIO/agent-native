@@ -584,12 +584,96 @@ const detailPicks = new Set([
   "photocraft-check-fringes",
 ]);
 
+// i18n-ignore: English reviews only.
+const reviewMods = {
+  title: "Mods",
+  all: "See all mods",
+  lead: "Mods change how an app looks or works.",
+  get: " Get one below, or ",
+  make: "make your own",
+  describe: " by describing the change you want. ",
+  what: "What are mods?",
+  action: "Get mod",
+};
+
+/** An app's mods in its review: a picture, what it does and a way to get it. */
+export function ReviewMods({ appId }: { appId: string }) {
+  const path = useStorePath();
+  const copy = useModCopy();
+  const list = modsForApp(appId);
+  if (!list.length) return null;
+  const link = "underline! underline-offset-4";
+  return (
+    <section
+      id="mods"
+      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+    >
+      <div className="flex items-center justify-between gap-5">
+        <h2 className="m-0 text-2xl font-medium tracking-tight">
+          {reviewMods.title}
+        </h2>
+        <Link
+          to={path(modsHub.path, "?app=" + appId)}
+          className="inline-flex items-center gap-1.5 text-[15px] whitespace-nowrap text-[var(--b-text-primary)] no-underline hover:underline"
+        >
+          {reviewMods.all}
+          <IconArrowRight size={15} aria-hidden />
+        </Link>
+      </div>
+      <p className="mt-4 mb-0 max-w-[72ch] leading-relaxed text-[var(--b-text-secondary)]">
+        <span className="text-[var(--b-text-primary)]">{reviewMods.lead}</span>
+        {reviewMods.get}
+        <Link className={link} to="/docs/mods/#make-your-own-mod">
+          {reviewMods.make}
+        </Link>
+        {reviewMods.describe}
+        <Link className={link} to={path(modsHub.path)}>
+          {reviewMods.what}
+        </Link>
+      </p>
+      <div className="mt-8 grid gap-x-11 gap-y-8 lg:grid-cols-2">
+        {list.map((mod) => (
+          <div
+            key={mod.id}
+            id={"mod-" + mod.id}
+            className="grid min-w-0 scroll-mt-32 items-center gap-4 sm:grid-cols-2 sm:gap-6"
+          >
+            <img
+              loading="lazy"
+              decoding="async"
+              width={570}
+              height={400}
+              src={modImage(mod) ?? modIcon(mod)}
+              alt=""
+              className="aspect-[285/200] w-full rounded-[10px] border border-solid border-[var(--b-border-default)] object-cover object-left-top"
+            />
+            <div className="min-w-0">
+              <h3 className="m-0 flex items-center gap-2 text-[17px] font-medium">
+                <AppBadge app={mod.app} size={20} />
+                {copy.name(mod.id)}
+              </h3>
+              <p className="mt-2 mb-3.5 text-[15px] leading-normal text-[var(--b-text-secondary)]">
+                {copy.summary(mod.id)}
+              </p>
+              <Link
+                to={modHref(path, mod)}
+                aria-label={reviewMods.action + " · " + copy.name(mod.id)}
+                className="inline-flex rounded-md bg-[var(--b-text-primary)] px-3.5 py-2 text-sm font-medium whitespace-nowrap text-[var(--b-bg-page)] no-underline hover:no-underline"
+              >
+                {reviewMods.action}
+              </Link>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function StoreMods({
   appId,
-  simple = false,
   current,
 }: {
-  simple?: boolean;
   appId: string;
   current?: Mod;
 }) {
@@ -604,7 +688,7 @@ export function StoreMods({
     .sort(
       (a, b) => Number(detailPicks.has(b.id)) - Number(detailPicks.has(a.id)),
     );
-  const promos = simple ? [] : candidates.slice(0, current ? 4 : 2);
+  const promos = candidates.slice(0, current ? 4 : 2);
   const compact = list.filter((mod) => !promos.includes(mod));
   return (
     <section id="mods" className="flex scroll-mt-36 flex-col gap-5">

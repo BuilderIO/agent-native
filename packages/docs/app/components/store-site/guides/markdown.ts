@@ -1,4 +1,4 @@
-import type { Inline, Study } from "./types";
+import type { Inline, StoryStudy, Study } from "./types";
 
 const link = (text: string, href: string) => "[" + text + "](" + href + ")";
 export const inlineMarkdown = (parts: Inline[]) =>
@@ -8,7 +8,22 @@ export const inlineMarkdown = (parts: Inline[]) =>
     )
     .join("");
 
-export function studyMarkdown(study: Study) {
+export function studyMarkdown(study: Study | StoryStudy) {
+  if (study.kind === "story")
+    return [
+      "## " + study.heading,
+      ...study.blocks.flatMap((block) =>
+        "text" in block
+          ? [inlineMarkdown(block.text)]
+          : block.images.map((image) =>
+              link(
+                [image.label, image.detail].filter(Boolean).join(" "),
+                image.src,
+              ),
+            ),
+      ),
+      ...(study.credit ? [inlineMarkdown(study.credit)] : []),
+    ].join("\n\n");
   return (
     study.kind === "edit"
       ? [

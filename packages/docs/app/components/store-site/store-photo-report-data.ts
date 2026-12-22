@@ -79,7 +79,7 @@ const reports: Partial<Record<string, Report>> = {
         "Open a layered PSD",
         "verified",
         "verified",
-        "PhotoCraft opened all 26 sample PSDs. Layers can remain editable even when effects look different, especially patterns and color adjustments.",
+        "Layers can remain editable even when effects look different, especially patterns and color adjustments.",
         samples + "riviera.psd",
         psd,
       ],

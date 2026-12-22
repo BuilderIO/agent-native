@@ -790,11 +790,18 @@ it("uses the same PSD import and PNG write observations for all three native edi
       [215.449, 400.59, 407.583],
     ].map((r) => r.map((v) => expect.closeTo(v, 3))),
   );
-  // oracle-change: Grade the two shared desktop file operations, excluding launch and pair-only diagnostics.
-  expect(speedRatios(apps, trial)).toEqual([
-    1,
-    expect.closeTo((418.804 / 378.908 + 400.59 / 215.449) / 2, 4),
-    expect.closeTo((1209.352 / 378.908 + 407.583 / 215.449) / 2, 4),
+  const extras = storeFieldwork("en-US", "photoshop")?.additionalTrials;
+  // oracle-change: Saving and blur now count for the two editors that ran them,
+  // and a geometric mean combines the tasks. Compositor skipped two of them, so
+  // it has no grade. Launch and layer shortcuts stay out.
+  expect(speedRatios(apps, trial, "photoshop", extras)).toEqual([
+    expect.closeTo((820.844 / 755.542) ** (1 / 4), 4),
+    expect.closeTo(
+      ((418.804 / 378.908) * (400.59 / 215.449) * (132.261 / 129.212)) **
+        (1 / 4),
+      4,
+    ),
+    null,
   ]);
 });
 

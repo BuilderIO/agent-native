@@ -77,7 +77,8 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain('href="/apps/reviews/compositor/"');
   // oracle-change: The 2027 edition compares free editors across photo and design work.
   expect(html).toContain("Best free Photoshop alternatives in 2027");
-  expect(html).toContain("opening a 340 MB PSD and writing a full-size PNG");
+  // oracle-change: The grade now covers four tasks, including saving and blur.
+  expect(html).toContain("opening, saving and exporting a 340 MB PSD");
   // oracle-change: Installed visitors can open the app inside the Get dialog.
   expect(html).not.toContain('href="agentnative-app:');
   expect(html).toContain("layered PSD");
@@ -112,7 +113,8 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain("Partial");
   expect(html).toContain("Toggle Last State");
   // oracle-change: The feature summary keeps the version and method in the linked evidence.
-  expect(html).toContain("PhotoCraft opened all 26 sample PSDs");
+  // oracle-change: The file count moved from the feature note to PSD compatibility.
+  expect(html).toContain("PhotoCraft opened all 26 files");
   expect(html).toContain("photocraft/editing/README.md");
   // oracle-change: One support mark accepts primary sources or direct results.
   expect(html).toContain(

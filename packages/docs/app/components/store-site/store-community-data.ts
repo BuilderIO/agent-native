@@ -20,6 +20,12 @@ export const pilotIds: Partial<Record<string, Id>> = {
   Zed: "zed",
 };
 
+/** Where a sample leans on one community. */
+export const communityNotes: Partial<Record<Id, string>> = {
+  photocraft:
+    "66 of the 77 reports come from r/ArtCraftAI. ArtCraft is the project behind PhotoCraft.",
+};
+
 const apps: Record<Id, [string, string, string, string]> = {
   compositor: [
     "Compositor",
@@ -36,7 +42,7 @@ const apps: Record<Id, [string, string, string, string]> = {
   photocraft: [
     "PhotoCraft",
     "icons/photocraft.png",
-    "Photoshop users felt at home with **layers and masks**. Some kept PhotoCraft handy for quick file conversions.",
+    "Photoshop users felt at home with **layers and masks**. Several praised its speed.",
     "Artists wanted **smoother brush strokes**. They reported lag and jagged edges. Others struggled to get a clean cutout with Select Subject.",
   ],
   photoshop: [
@@ -165,6 +171,7 @@ export function feedbackMarkdown({
 export type Reports = Omit<Feedback, "period" | "sources" | "href"> & {
   sources: (Feedback["sources"][number] & { href?: string })[];
   href?: string;
+  note?: string | undefined;
 };
 
 export function feedbackFor(
@@ -177,7 +184,7 @@ export function feedbackFor(
   const id = name && pilotIds[name];
   if (!id) return;
   const { sources, love, miss } = communitySample(id);
-  return { name, sources, love, miss };
+  return { name, sources, love, miss, note: communityNotes[id] };
 }
 
 export function isSupportSource(label: string) {

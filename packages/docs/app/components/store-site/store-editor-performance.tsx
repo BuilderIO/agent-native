@@ -5,12 +5,15 @@ import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
 import { TimingChart, timingColor } from "./store-editor-timing";
 import {
+  gradedTasks,
   matchedTasks,
   MeasurementsDownload,
   speedRatios,
   type Trial,
 } from "./store-fieldwork";
 import { Grade } from "./store-grade";
+import { Highlights } from "./store-highlights";
+import { notGraded } from "./store-scoring";
 
 // i18n-ignore: Only English reviews and the en-US Photoshop report render this chart.
 const copy = {
@@ -26,17 +29,22 @@ export function EditorPerformance({
   slug,
   text,
   summary,
+  speeds,
 }: {
   trial: Trial;
   extras: Trial[];
   slug: string;
   text: PerformanceText;
   summary: string;
+  /** Ratios from the full guide, when this page shows only some of its editors. */
+  speeds?: Record<string, number | null>;
 }) {
   const names = trial.runs.map((r) => r.app);
-  const ratios = speedRatios(names, trial);
+  const ratios = speeds
+    ? names.map((name) => speeds[name] ?? null)
+    : speedRatios(names, trial, undefined, extras);
   // The bars above grade these tasks, so the small charts show the same ones.
-  const graded = matchedTasks(names, trial);
+  const graded = gradedTasks(names, trial, extras);
   const rows = [trial, ...extras].flatMap((t) => {
     const participants = t.runs.map((r) => r.app);
     return matchedTasks(participants, t).map((row) => ({
@@ -51,7 +59,7 @@ export function EditorPerformance({
     >
       <h2 className="m-0 text-2xl font-medium tracking-tight">{copy.title}</h2>
       <p className="mt-3 mb-4 max-w-[74ch] leading-relaxed text-[var(--b-text-secondary)]">
-        {summary}
+        <Highlights text={summary} />
       </p>
       <div className="mt-3 mb-5 flex flex-wrap justify-between gap-2 text-sm text-[var(--b-text-secondary)]">
         <span>{text.scope}</span>
@@ -60,24 +68,31 @@ export function EditorPerformance({
       <div className="mb-5 grid gap-4">
         {names.map((name, i) => {
           const ratio = ratios[i];
-          if (!ratio) return null;
-          const score = 100 / ratio;
+          const score = ratio ? 100 / ratio : null;
           return (
             <div
               key={name}
-              className="grid grid-cols-[minmax(7.5rem,32%)_1fr_4.5rem] items-center gap-3 text-sm sm:grid-cols-[11rem_1fr_5rem] sm:text-base"
+              className="grid grid-cols-[minmax(7.5rem,32%)_1fr_4.5rem] items-center gap-3 text-sm sm:grid-cols-[11rem_1fr_5.5rem] sm:text-base"
             >
               <EditorLabel name={name} compact="inline" />
               <span className="h-3 overflow-hidden rounded-sm bg-[var(--b-border-subtle)]">
-                <span
-                  className={
-                    "block h-full rounded-sm " + timingColor(names, name)
-                  }
-                  style={{ width: score + "%" }}
-                />
+                {score !== null && (
+                  <span
+                    className={
+                      "block h-full rounded-sm " + timingColor(names, name)
+                    }
+                    style={{ width: score + "%" }}
+                  />
+                )}
               </span>
               <span className="text-end tabular-nums">
-                <Grade value={score} />
+                {score === null ? (
+                  <span className="text-xs text-[var(--b-text-secondary)] sm:whitespace-nowrap">
+                    {notGraded}
+                  </span>
+                ) : (
+                  <Grade value={score} />
+                )}
               </span>
             </div>
           );
@@ -102,13 +117,13 @@ export function EditorPerformance({
                     </span>
                     {row.values.map((value, i) => (
                       <span
-                        key={names[i]}
+                        key={row.names[i]}
                         className="block h-1.5 rounded-sm bg-[var(--b-border-subtle)]"
                       >
                         <span
                           className={
                             "block h-full rounded-sm " +
-                            timingColor(names, names.at(i) ?? "")
+                            timingColor(names, row.names.at(i) ?? "")
                           }
                           style={{
                             width: (100 * fastest) / value + "%",

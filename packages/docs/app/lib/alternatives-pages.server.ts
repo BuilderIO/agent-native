@@ -744,7 +744,7 @@ export function buildAlternativesPages(
                   ? [
                       "## Performance",
                       "",
-                      "The speed grades cover the two tasks all three editors completed on the same file. Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the PSD.",
+                      "The speed grades cover opening, PNG export, saving and blur. We combine the task ratios with a geometric mean. Compositor isn’t graded because we haven’t timed saving or blur in it. Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the PSD.",
                       "",
                     ]
                   : []),

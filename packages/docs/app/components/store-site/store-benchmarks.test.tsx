@@ -191,15 +191,12 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     wordcraft: { task: "Save the edited DOCX", time: "238.64 ms" },
     openpencil: { task: "Move the rectangle 10 units right", time: "55.22 ms" },
   };
-  // oracle-change: Both editors have a shared two-task desktop file score.
+  // oracle-change: PhotoCraft is graded on four tasks. Compositor ran two of them, so it has no grade.
   expect(rows.find((r) => r.id === "photocraft")?.performance).toBeCloseTo(
-    67.46,
+    83.035,
     2,
   );
-  expect(rows.find((r) => r.id === "compositor")?.performance).toBeCloseTo(
-    39.3,
-    1,
-  );
+  expect(rows.find((r) => r.id === "compositor")?.performance).toBeNull();
   const held = [
     "figcraft",
     "excalidraw",
@@ -248,9 +245,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   for (const row of rows.filter(({ id }) => held.includes(id))) {
     expect(score(row.app)).toBe("Not yet graded");
   }
-  // oracle-change: File task performance is now available even without a compatibility grade.
-  expect(score("Compositor")).toBe("D39.3");
-  expect(score("PhotoCraft")).toBe("C67.5");
+  // oracle-change: Compositor skipped two graded tasks, so it stays ungraded.
+  expect(score("Compositor")).toBe("Not yet graded");
+  expect(score("PhotoCraft")).toBe("B83");
   expect(score("Brave")).toBe("A96");
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);

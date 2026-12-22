@@ -111,6 +111,7 @@ export function UserFeedback({
         {graded.length > 0 && graded.length !== sources.length && (
           <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
             {article.inGrade} {graded.map((source) => source.label).join(", ")}
+            {reports.note && ". " + reports.note}
           </p>
         )}
         {linked.length > 0 && (

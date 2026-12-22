@@ -13,4 +13,6 @@ With Node and an authenticated GitHub CLI, run `node collect.mjs 2026-12-20` her
 
 ## Grade
 
+PhotoCraft is graded on public releases. We take the full calendar months since its first public release, at most the last 12, and score the share that had at least one. [Monthly counts](releases.json) come from its GitHub releases, nightly builds included, collected December 22, 2026 and dated in UTC. PhotoCraft first shipped during October 2026, so that month is partial and November is the only full month so far. It had ten releases, three of them nightly builds. The rest of this section covers every other product.
+
 The first applicable rule wins. Archived repositories receive D. A requires at least ten active weeks including one of the latest two. B requires at least six including one of the latest four. C means at least one other active week. D means none. See [grading code](../../../app/components/store-site/store-development.ts). The adjustable ranking uses the active fraction directly, with archived repositories at zero.

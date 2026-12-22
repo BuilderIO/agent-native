@@ -2,8 +2,8 @@ import { Link } from "react-router";
 
 import type { reviewReport } from "../../lib/store-review.server";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { reviewOriginal, reviewStudies } from "./guides";
-import { GuideStudies } from "./guides/studies";
+import { reviewOriginal, reviewSections } from "./guides";
+import { GuideStudies, InlineText } from "./guides/studies";
 import { guideScore } from "./store-benchmark-compatibility";
 import { FeedbackMethod, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
@@ -11,7 +11,7 @@ import { ComparisonQuestions } from "./store-comparison-questions";
 import { storeApps } from "./store-content";
 import { Customization } from "./store-customization";
 import { development } from "./store-development";
-import { Development } from "./store-development-chart";
+import { Development, MonthlyChanges } from "./store-development-chart";
 import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
 import { EditorWindows } from "./store-editor-windows";
@@ -25,7 +25,7 @@ import {
 } from "./store-guide-parts";
 import { Highlights, Recommendation } from "./store-highlights";
 import { InterfaceGallery } from "./store-interface-gallery";
-import { StoreMods } from "./store-mods";
+import { ReviewMods } from "./store-mods";
 import { modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { StoreDisclaimer } from "./store-parts";
@@ -41,7 +41,8 @@ const section =
 const heading = "m-0 text-2xl font-medium tracking-tight";
 const link = "w-fit text-sm font-medium underline! underline-offset-4";
 const words = {
-  features: "Compare every alternative to ",
+  compare: "Compare more ",
+  alternatives: " alternatives side by side",
   verdict: "Would we switch?", // i18n-ignore: English review routes only.
 };
 
@@ -52,6 +53,7 @@ export function StoreReview({
   grid,
   trials,
   feedback = [],
+  speeds,
   related,
 }: ReturnType<typeof reviewReport>) {
   const app = storeApps.find((entry) => entry.id === review.id);
@@ -60,7 +62,7 @@ export function StoreReview({
   const trial = trials.at(0);
   const extras = trials.slice(1);
   const fieldwork = trial && { trial, additionalTrials: extras };
-  const { compatibility } = review;
+  const { compatibility, pairs } = review;
   const reports = [
     { id: "reports-" + review.id, name: review.name },
     { id: "reports-original", name: original.name },
@@ -68,24 +70,27 @@ export function StoreReview({
     const item = feedbackFor({ feedback }, product.name);
     return item ? [{ ...product, item }] : [];
   });
+  const windows = pairs?.windows ?? [review.window, original.window];
   const editors = [
     {
       name: app.name,
       icon: "/store-preview/icons/" + app.icon,
-      shot: review.window,
-      alt: review.window.alt,
-      slides: review.slides,
+      shot: windows[0],
+      alt: windows[0].alt,
+      slides: pairs ? [pairs.slides[0]] : review.slides,
     },
     {
       name: original.name,
       icon: original.icon,
-      shot: original.window,
-      alt: original.window.alt,
-      slides: [...original.slides].sort(
-        (a, b) =>
-          Number(b.src === review.originalLead) -
-          Number(a.src === review.originalLead),
-      ),
+      shot: windows[1],
+      alt: windows[1].alt,
+      slides: pairs
+        ? [pairs.slides[1]]
+        : [...original.slides].sort(
+            (a, b) =>
+              Number(b.src === review.originalLead) -
+              Number(a.src === review.originalLead),
+          ),
     },
   ];
   return (
@@ -102,7 +107,7 @@ export function StoreReview({
                 </span>
               </h1>
               <p className="m-0 text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)]">
-                {review.description}
+                {review.intro ?? review.description}
               </p>
 
               <div className="flex flex-wrap items-center gap-5">
@@ -176,18 +181,16 @@ export function StoreReview({
                   to={`/apps/alternatives/${review.original}/#matrix`}
                   className={link}
                 >
-                  {words.features + original.name}
+                  {words.compare + original.name + words.alternatives}
                 </Link>
               </div>
             }
             grid={grid}
             score={guideScore(score).values[0] ?? null}
           />
-          <GuideStudies
-            studies={[...reviewStudies(review), ...(review.stories ?? [])]}
-          />
+          <GuideStudies studies={reviewSections(review)} />
           {compatibility.samples ? (
-            <PsdFidelity solo />
+            <PsdFidelity solo={compatibility} />
           ) : (
             <section id="file-compatibility" className={section}>
               <h2 className={heading}>{compatibility.heading}</h2>
@@ -202,8 +205,9 @@ export function StoreReview({
               trial={trial}
               extras={extras}
               slug={review.id}
-              text={original.performance}
+              text={{ ...original.performance, ...review.performanceText }}
               summary={review.performance}
+              speeds={speeds}
             />
           )}
           <Prices names={grid.apps} plans={original.plans} />
@@ -216,7 +220,11 @@ export function StoreReview({
               <FeedbackMethod />
             </section>
           )}
-          <Development names={[review.name]} />
+          {review.activity ? (
+            <MonthlyChanges name={review.name} note={review.activity} />
+          ) : (
+            <Development names={[review.name]} />
+          )}
           <Customization
             names={grid.apps}
             modLinks={
@@ -227,7 +235,7 @@ export function StoreReview({
               )
             }
           />
-          <StoreMods appId={app.id} simple />
+          <ReviewMods appId={app.id} />
           <Recommendation heading={words.verdict} text={review.takeaway} />
           <ComparisonQuestions slug={review.id} />
 
@@ -251,6 +259,14 @@ export function StoreReview({
           <HowWeGrade>
             <p className={text}>{review.edition}</p>
             <p className={text}>{review.feedback}</p>
+            {review.method?.map((parts, i) => (
+              <p
+                key={i}
+                className={text + " [&_a]:underline! [&_a]:underline-offset-4"}
+              >
+                <InlineText parts={parts} />
+              </p>
+            ))}
             <a
               className={link}
               href={evidenceUrl.replace(

@@ -291,7 +291,7 @@ export const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Is PhotoCraft faster than Photoshop?",
-      "**It depends on the job.** The two were close on blur and opening a large file. PhotoCraft saved the PSD a little sooner, while Photoshop wrote the PNG in about half the time.",
+      "**Not overall.** The two feel much the same when you open or save a large PSD, or blur a 4K image. Exporting a PNG takes about 1.9 times as long in PhotoCraft.",
       "Compare the timings",
       "#performance",
     ],
@@ -303,9 +303,15 @@ export const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Can I change a mask after reopening a project?",
-      "**Yes.** PhotoCraft kept the mask separate from the underlying photograph. Even where the preview lagged behind, we could recover the original pixels.",
+      "**Yes.** The mask stays separate from the photograph, so you can paint hidden parts back in. If the canvas looks out of date, reopen the project to refresh it.",
       "See how the editors compare",
       "#interface",
+    ],
+    [
+      "Can PhotoCraft remove a background?",
+      "**Yes, with some cleanup.** One click often leaves background behind. Drawing a box around the subject works better, though fine hair and feathers still need a hand-painted mask.",
+      "Compare the cutouts",
+      "#cutouts",
     ],
   ],
   compositor: [

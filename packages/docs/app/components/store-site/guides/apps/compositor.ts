@@ -65,8 +65,12 @@ export const compositor: AppGuide = {
   takeaway:
     "**Compositor makes sense for Mac users who design their own graphics.** For a podcast cover or tour poster, you can keep one editable project and export a fresh image for each release. We’d steer clear of Compositor for client PSDs. Even when every layer was present, the color or lettering could change enough to spoil the design.",
   feedback:
-    "Compositor’s grade covers features, file speed and development. Its PSD reader decoded 23 of 26 files, but we haven’t compared all those images with Photoshop’s output. We left compatibility and user feedback ungraded because the image comparisons and independent reports are too limited.",
+    "Compositor has no overall grade yet. We timed opening a PSD and writing a PNG, but not saving or blur, so we can’t grade its performance. Its PSD reader decoded 23 of 26 files, but we haven’t compared all those images with Photoshop’s output. We left compatibility and user feedback ungraded because the image comparisons and independent reports are too limited.",
   original: "photoshop",
+  performanceText: {
+    scope:
+      "Opening a 340 MB PSD and writing a full-size PNG on one M4 Max. Performance grades also need saving and blur, which we haven’t timed in Compositor.",
+  },
   performance:
     "Compositor took 1.2 seconds to import the layered file, about three times as long as Photoshop. Both wrote identical PNG pixels in under half a second.",
   studies: {
